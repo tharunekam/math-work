@@ -252,6 +252,10 @@ At dacc5d967838cabf1570ea26d68a392c2cde5948, Lean jointly imported 253 precompil
 
 GitHub Actions run 47318763436 at 0886e1aa155f40388baff9305060e9645a1e235a successfully rebuilt 79 Git-bound source inputs from an empty worker object directory and audited both selected roots. `verification/HOSTED_CHECK_0886.json` contains complete native output and the verified artifact digest. Independently, the two- and three-left-leaf modules check 3 and 27 distinct proposed words. `W19SimultaneousTables` aligns finite observation prefixes across actual heterogeneous winning games at the same exposed option. `W19UniformAvoidance.allFinite` forces avoidance of any finite checked family on one common subsequence. The wins may depend on the chosen finite family. The physical root table extraction and positive-table enumeration are ready for the bounded-case join.
 
+## Genuine inside root traces with at most four cuts
+
+`W19InsideFiveCuts.triangle` forces a physical triangle in any original winning payoff whose accepted actual traces are inside with at most four left cuts. A separate replay covers the unique 1/0 record, plus 273 kernel-checked words for 2/1, 3/2 and 4/3. Table completeness applies to real root reads and the chronological weave. `W19InsideFiveCuts.thin` preserves a winning restricted payoff on one subsequence and eliminates all 274 paired records. Every remaining accepted inside trace has at least 5 left and 4 right cuts. Full argument in `SMALL_INSIDE_TRACES.md`. The isolated new graph witness draft is the next hosted check request.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
