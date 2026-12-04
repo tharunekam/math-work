@@ -105,3 +105,7 @@ The kernel checked the exact five-policy row data for cell 17: all 130 lower/upp
 ### Factored concrete energy check
 
 The first monolithic cell 17 coefficient check was killed (signal 9, no Lean verdict). The replacement is justified by the checked FactorPullback theorem: verify the neighbor matrix and the remaining product separately for each policy, then compare the smaller residual. The two generators are saved so the concrete source can be reconstructed from its independently verified packet.
+
+### Stronger outer split and sparse affine policy decoder
+
+The kernel checked an exhaustive split that retains pair mass at least 11/50 on every true bit as well as available support at most 1/2. Forgetting the extra inequality returns exactly the earlier branch. It also checked a total Lean decoder for the shared signed-vector and row-policy format; concrete byte strings remain independently checked before use.
