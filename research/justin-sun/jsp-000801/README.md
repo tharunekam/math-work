@@ -1,94 +1,62 @@
-# JSP-000801 / Erdős 963: dissociated subsets
+# JSP-000801 / Erdős 963: active research
 
-This branch develops the unresolved exact logarithmic bound for arbitrary finite
-real sets. The full problem has **not** been solved. No prize submission or award
-claim has been made.
+## Completed fixed-threshold result
 
-## Ownership and source scope
+Every 18 distinct positive odd integers contain a dissociated six-element
+subset: all 64 subset sums of those six elements are different. The proof
+covers arbitrary integer heights. Its complete case coverage and terminal
+exclusions passed independent exact-arithmetic implementations, and the frozen
+package passed its independent replay from start to finish.
 
-The exact research claim is [math-work issue 96](https://github.com/tharunekam/math-work/issues/96),
-run `justin-jsp801-20261204-0544`, with the current lease on the
-`agent-operations` branch. The user-directed parallel assignment was committed
-at `88e5fc54a9917ef9491ee265bb441b1efc5038f6`; the separate JSP-000550 and
-JSP-000899 research is not part of this lane.
+Using the previously published positive dimension-four bound of 14, this
+implies that every 32 distinct positive real numbers, and every 64 distinct
+real numbers, contain a dissociated six-element subset. Together with the
+previous lower-dimensional results, the requested logarithmic inequality
+therefore holds through cardinality 127.
 
-For a finite set A of real numbers, write d(A) for the maximum size of a subset
-whose distinct subsets have distinct sums. The explicit unresolved conjecture
-is d(A) >= floor(log₂ |A|). The catalog also asks for an estimate of the
-extremal function. The known asymptotic and its prior Lean formalization must
-retain their original authorship; see `verified-core/AUDIT.md`.
+Read the [theorem, complete proof and verification package](theorem18/README.md)
+and the [comparison with pinned prior work](theorem18/PRIOR_WORK.md).
+The complete all-cardinality catalog conjecture remains **unresolved**.
+No prize submission, award, or external acceptance is claimed.
 
-The exact upstream declaration is in Google DeepMind's `963.lean` at
-`d16f03e137d2500851930512c3f2d43ef5734279`. The 1965 paper's positive-sequence
-context is distinguished from the later arbitrary-integer and modern real-set
-formulations in the source audit.
+## Lean status
 
-## Current mathematical direction
+The sources in `verified-wrapper` and `verified-regression` compile against
+Lean 4.33.1 and the pinned FormalConjectures/mathlib dependencies. They prove
+an executable finite-witness checker, its soundness for signed integers and
+reals, its connection to the actual `Erdos963.f` floor statement, and an
+attributed regression on Arévalo's previously published 24-positive example.
+Their reported axioms are within `propext`, `Classical.choice`, `Quot.sound`.
 
-The previous 16-positive-number idea is superseded by subsequent research.
-Known bounds force a dissociated five-element subset in every 15-element
-positive real set. The next case investigated here is 32 distinct positive
-numbers with no dissociated six-element subset. Their positives and negatives
-would give a counterexample to the exact 64-real-number conjecture. No such
-configuration has been found.
+The new eighteen-odd theorem has **no end-to-end Lean proof yet**. Its research
+verification is the exact computation and mathematical reduction in the frozen
+package. Formalization of the maximum-sum basis, signed representations,
+exchange steps, and certificate soundness is continuing. The conditional
+witness bridge is not being presented as a proof of the new extraction theorem.
 
-Three complementary tasks are active:
+## Ownership and continuation
 
-1. Exact constraint and modular searches for a full counterexample, with
-   independent validation of every candidate.
-2. A kernel-checked generic finite-witness checker and transport to the original
-   real-set statement. Known examples are regression cases, not new solutions.
-3. Structural proof work, including explicit finite-height reductions and
-   careful checks of suggested general induction arguments.
+The exact active claim is [math-work issue 96](https://github.com/tharunekam/math-work/issues/96),
+run `justin-jsp801-20261204-0544`, on the `agent-operations` registry. All work
+on this branch concerns JSP-000801 / Erdős 963. Separate JSP-000550 and
+JSP-000899 work remains with its owners. This branch preserves the full
+research history, checked sources, receipts, and inconclusive searches.
 
-## Reproduction and interpretation
+The current directions are the next dimension, the unrestricted argument,
+and formal verification of the new finite-threshold proof. Sharper dimension-five
+computations are kept distinct until their own independent coverage checks pass.
+The 32-positive counterexample search is closed by the eighteen-odd theorem;
+its three earlier SMT timeouts remain archived as inconclusive historical runs.
 
-`search/cegis.py` learns only necessary signed-sum equalities from actual
-dissociated subsets. Rational models are converted exactly to integers. Each
-run preserves its own engine bytes, parameters, model sequence, learned index
-sets and final SMT problem. A solver timeout or `unknown` is inconclusive. An
-UNSAT result at a fixed cardinality would establish at most that case, subject
-to independent certificate checking; it would not settle all cardinalities.
+## Source and publication scope
 
-The first integer and rational attempts reached `unknown`, with no witness.
-Their output remains in the run directories. The independent strategy explores
-odd signed-sum spans and modular refinements. All numerical exclusions are
-limited to the exact universes and bases recorded in their receipts.
+The primary formal target is `Erdos963.erdos_963.parts.ii` in
+Google DeepMind's `963.lean` at
+`d16f03e137d2500851930512c3f2d43ef5734279`. Its known asymptotic counterpart,
+including the KoishiChan argument and Manuel Lopez Lean proof, retains prior
+authorship. See `verified-core/AUDIT.md` for exact statements and prior attempts.
 
-The theory notes state supporting results and their proof dependencies. They
-are not substitutes for a complete proof of the catalog conjecture. The `verified-core`
-directory records which exact files have passed the kernel and their axioms.
-
-## Delivery condition
-
-A prize submission requires a complete original result, source-scope review,
-the exact checked Lean source, an independent review of those bytes, and
-appropriate attribution. The Justin legacy destination is
-`TheJustinSunPrize/awards`; no OMA batch or publisher-ready marker is implied by
-this research branch. Actual external acceptance will be recorded separately.
-
-## First research checkpoint
-
-The unrestricted finite-height reduction and its 32,199 refinement passed an
-independent written review and exact arithmetic replay; they are not yet Lean
-formalized. The four-generator conditional odd theorem has two independent
-exact implementations. The strategy packet records the two-short-relation
-constraint and the precise limits of its numerical exclusions. Neither result
-settles the general five-generator case or the full problem.
-
-## Second research checkpoint
-
-`verified-wrapper` now includes the compiled bridge to the exact upstream
-extremal function, its independent direct real-set version, and raw axiom
-reports. These are conditional witness theorems; no 32-positive witness exists
-in this checkpoint. The previously published 24-point example remains a test.
-
-`theory/five-span` gives a maximum-sum basis reduction. Its fifteen final
-families passed the separately implemented exact verifier in `theory-review`.
-`review` independently checks every supplied rank-one color certificate and
-all 179 two-row odd-feasibility decisions. `strategy/checkpoint2` records the
-five-case specialization result. Its 66 cliques now passed the independent
-checker in `planes-review/checkpoint`, without using the earlier interval search. `verified-regression` records the checked official f(48) example.
-`theory/rank1` preserves a further producer computation
-with the same pending-review status. These are fixed-dimension research
-results and do not settle the original all-cardinality conjecture.
+The legacy Justin submission destination is `TheJustinSunPrize/awards`.
+A research PR in math-work does not constitute a catalog solution, an OMA
+acceptance, or a prize award. The parent task stays open until its full statement
+and actual external acceptance have supporting evidence.
