@@ -1,0 +1,82 @@
+--- hosted-lean-counter-ledger-v1/run_hosted.py
++++ hosted-lean-counter-templates-v1/run_hosted.py
+@@ -40,7 +40,9 @@
+     "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+     "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+     "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+-    "CounterLedgerConservation35Review": "bf734c2fe75a34f69e81c0afff1e8129c7bf4ef65242a83411f228dbb77178de"
++    "CounterLedgerConservation35Review": "bf734c2fe75a34f69e81c0afff1e8129c7bf4ef65242a83411f228dbb77178de",
++    "CounterTemplateInstances35Review": "16499133494777b37f836b060c755758418cc3cf2de8f231e2d841f20c16589a",
++    "CounterTerminals35Review": "3ac1fd4516a1489047640c4daedaf5569bdafcc61a84054447516288e46589d2"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -61,14 +63,20 @@
+     ],
+     "CounterLedgerConservation35Review": [
+         "SignedGateAssembly35Review"
++    ],
++    "CounterTemplateInstances35Review": [
++        "CounterLedgerConservation35Review"
++    ],
++    "CounterTerminals35Review": [
++        "SignedGateAssembly35Review"
+     ]
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+-PACKET_KIND = "hosted_counter_ledger"
++PACKET_KIND = "hosted_counter_templates"
+ PACKET_REVISION = 1
+-THEOREM_COUNT = 56
+-NEW_THEOREM_COUNT = 2
+-DEPENDENCY_THEOREM_COUNT = 54
++THEOREM_COUNT = 66
++NEW_THEOREM_COUNT = 10
++DEPENDENCY_THEOREM_COUNT = 56
+ ORIGINAL_PREFIX = "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/"
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ FORBIDDEN_TOKENS = {
+@@ -85,7 +93,9 @@
+     "Encoding35": 480,
+     "CounterGates35Review": 120,
+     "SignedGateAssembly35Review": 300,
+-    "CounterLedgerConservation35Review": 300
++    "CounterLedgerConservation35Review": 300,
++    "CounterTemplateInstances35Review": 300,
++    "CounterTerminals35Review": 300
+ }
+ AUDIT_SECONDS = 180
+ COMPILE_SECONDS = 1500
+@@ -200,7 +210,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated counter ledger v1 request")
++            "Expected the isolated counter templates v1 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -227,7 +237,7 @@
+         require(policy["declared_theorems"] == module["declarations"], "Theorem inventory mismatch: " + name)
+         seen.extend(module["declarations"])
+     require(len(seen) == THEOREM_COUNT and len(set(seen)) == THEOREM_COUNT,
+-            "Expected exactly 56 distinct helper theorems")
++            "Expected exactly 66 distinct helper theorems")
+     require(sha(packet / "reference/pinned-statement.lean") == PINS["statement_sha256"], "Reference statement changed")
+     require(sha(packet / "reference/lake-manifest.json") == PINS["manifest_sha256"], "Reference manifest changed")
+     return data
+@@ -564,10 +574,10 @@
+                "compile_ledger": ledger, "evidence_commit": validation.get("evidence_commit"),
+                "request_sha256": sha(packet / "helper-request.json"), "source_sha256": MODULE_HASHES,
+                "limitations": [
+-    "CounterLedgerConservation35Review proves conditional conservation for weighted lists of signed half and full adders. The two public lemmas quantify over the assignment, ledger and boundary occurrences.",
+-    "Application to a saved network requires its own permutation certificate and the connection of its clauses to the assembled gates. No such concrete network is included in this request.",
+-    "All six modules must compile and all 56 allowed-axiom reports must pass. The five dependencies previously passed 54 reports.",
+-    "The current request gives a conditional helper result. It supplies no official target verdict, complete A214294 solution or publication intent."
++    "The six structural claims check 640 and 385 signed occurrences and transport the template conservation equation under arbitrary literal maps. Their satisfaction premises use assembled Lean gate formulas.",
++    "The four terminal claims give the seven-bit residue and six-bit exact predicates, including under signed substitution. Exact equality of the 20 saved DIMACS blocks and the corresponding combined Lean formulas remains a distinct obligation.",
++    "All eight modules and 66 allowed-axiom reports must pass. Six dependency modules and 56 reports previously passed. Partial audit reports do not establish whole-request acceptance.",
++    "This is a conditional research-helper request. The physical target, other budget orbits, official verdict and publication remain separate."
+ ]}
+     save(results / "research-helper-receipt.json", receipt)
+     print(json.dumps(receipt, indent=2))
