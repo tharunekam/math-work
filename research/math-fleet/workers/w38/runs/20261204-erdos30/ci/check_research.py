@@ -125,20 +125,37 @@ for source, package_root, module in modules:
     if not compile_source(source, package_root, module):
         ok = False
 
-if ok:
-    guard = (results / 'ResearchGuard.log').read_text()
-    reports = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", guard)
-    empty = re.findall(r"'([^']+)' does not depend on any axioms", guard)
-    expected = re.findall(r'^#print axioms (.+)$', (root / 'ci/ResearchGuard.lean').read_text(), re.M)
+def audit_guard(module):
+    guard_text = (results / (module + '.log')).read_text()
+    reports = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", guard_text)
+    empty = re.findall(r"'([^']+)' does not depend on any axioms", guard_text)
+    guard_file = root / 'ci' / (module + '.lean')
+    expected = re.findall(r'^#print axioms (.+)$', guard_file.read_text(), re.M)
     found = {name for name, _ in reports} | set(empty)
     allowed = {'propext', 'Classical.choice', 'Quot.sound'}
     unexpected = {a.strip() for _, names in reports for a in names.split(',')
                   if a.strip() and a.strip() not in allowed}
-    ok = set(expected) == found and not unexpected
-    receipt['axiom_reports'] = reports
-    receipt['axiom_free'] = empty
-    receipt['missing_axiom_reports'] = sorted(set(expected) - found)
-    receipt['unexpected_axioms'] = sorted(unexpected)
+    details = {'axiom_reports': reports, 'axiom_free': empty,
+               'missing_axiom_reports': sorted(set(expected) - found),
+               'unexpected_axioms': sorted(unexpected)}
+    return set(expected) == found and not unexpected, details
+
+if ok:
+    ok, audit = audit_guard('ResearchGuard')
+    receipt.update(audit)
+
+core_source = root / 'ci/VerifiedCoreGuard.lean'
+core_modules = set(re.findall(r'^import (\w+)$', core_source.read_text(), re.M))
+passed = {Path(step['source']).stem for step in receipt['steps'] if step['exit_code'] == 0}
+if core_modules <= passed:
+    core_ok = compile_source(core_source, root / 'ci', 'VerifiedCoreGuard')
+    core_step = receipt['steps'].pop()
+    details = {}
+    if core_ok:
+        core_ok, details = audit_guard('VerifiedCoreGuard')
+    receipt['verified_core'] = {'succeeded': core_ok, 'step': core_step,
+                                'modules': sorted(core_modules), **details}
+    ok = ok and core_ok
 
 receipt['kernel_commands_and_axiom_audit_succeeded'] = ok
 receipt['completed_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()

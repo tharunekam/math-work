@@ -1,0 +1,72 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:14:3: error: Application type mismatch: The argument
+  Finset.range L
+has type
+  Finset ℕ
+but is expected to have type
+  Finset (ZMod M)
+in the application
+  {i ∈ Finset.range L | t + i ∈ S}
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:20:11: error: Application type mismatch: The argument
+  Finset.range L
+has type
+  Finset ℕ
+but is expected to have type
+  Finset (ZMod M)
+in the application
+  {i ∈ Finset.range L | t + i ∈ S}
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:21:11: error: Application type mismatch: The argument
+  A
+has type
+  Finset (ZMod M)
+but is expected to have type
+  Finset ℕ
+in the application
+  Finset.image Nat.succ A
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:32:20: error: Type mismatch
+  A
+has type
+  Finset (ZMod M)
+but is expected to have type
+  Set ℕ
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:18:70: error: unsolved goals
+M : ℕ
+inst✝ : NeZero M
+S : Finset (ZMod M)
+hs : IsSidon ↑S
+L : ℕ
+hL : L ≤ M
+t : ZMod M
+A : Finset (ZMod M) := {i ∈ sorry | t + i ∈ S}
+B : Finset ℕ := Finset.image Nat.succ sorry
+htranslate : IsSidon {z | t + z ∈ S}
+⊢ windowCount S L t ≤ (Finset.Icc 1 L).maxSidonSubsetCard
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:69:19: warning: declaration uses `sorry`
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:59:8: warning: declaration uses `sorry`
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:95:8: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_bij' (fun i x => i) fun t x => ↑t.val`
+  ∑ x ∈ ?m.115, ?m.117 x = ∑ x ∈ ?m.116, ?m.118 x
+with the goal
+  ∑ i ∈ Finset.range M, χ (-↑i) = ∑ t, χ (-t)
+
+Note: The full type of `Finset.sum_bij' (fun i x => i) fun t x => ↑t.val` is
+  (∀ a ∈ ?m.115, a ∈ ?m.116) →
+    (∀ a ∈ ?m.116, ↑a.val ∈ ?m.115) →
+      (∀ a ∈ ?m.115, ↑a.val = a) →
+        (∀ a ∈ ?m.116, ↑a.val = a) →
+          (∀ a ∈ ?m.115, ?m.117 a = ?m.118 a) → ∑ x ∈ ?m.115, ?m.117 x = ∑ x ∈ ?m.116, ?m.118 x
+
+M : ℕ
+inst✝ : NeZero M
+χ : AddChar (ZMod M) ℂ
+hχ : χ ≠ 0
+hunit : ∀ (t : ZMod M), ‖χ t‖ = 1
+K : ℕ
+hK : K ≤ M
+⊢ ∑ i ∈ Finset.range M, χ (-↑i) = ∑ t, χ (-t)
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowApplication.lean:143:17: error: Application type mismatch: The argument
+  add_le_add_left (mul_le_mul_of_nonneg_left hnorm (Real.sqrt_nonneg ?m.233)) ?m.234
+has type
+  √?m.233 * (↑K / 2) + ?m.234 ≤ √?m.233 * ‖∑ i ∈ Finset.range L, χ (-↑i)‖ + ?m.234
+but is expected to have type
+  ↑S.card * ↑L + √↑S.card * (↑K / 2) ≤ ↑S.card * ↑L + √↑S.card * ‖∑ i ∈ Finset.range L, χ (-↑i)‖
+in the application
+  le_trans (add_le_add_left (mul_le_mul_of_nonneg_left hnorm (Real.sqrt_nonneg ?m.233)) ?m.234)

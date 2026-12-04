@@ -11,13 +11,13 @@ namespace W38.WindowOscillation
 variable {M : ℕ} [NeZero M]
 
 private def windowCount (S : Finset (ZMod M)) (L : ℕ) (t : ZMod M) : ℕ :=
-  ((Finset.range L).filter fun i => t + (i : ZMod M) ∈ S).card
+  ((Finset.range L).filter fun (i : ℕ) => t + (i : ZMod M) ∈ S).card
 
 private theorem window_count_le_extremum (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod M)))
     (L : ℕ) (hL : L ≤ M) (t : ZMod M) :
     windowCount S L t ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 L) := by
   classical
-  let A := (Finset.range L).filter (fun i => t + (i : ZMod M) ∈ S)
+  let A := (Finset.range L).filter (fun (i : ℕ) => t + (i : ZMod M) ∈ S)
   let B := A.image Nat.succ
   have htranslate : IsSidon {z : ZMod M | t + z ∈ S} := by
     intro a ha c hc b hb d hd he
@@ -92,7 +92,8 @@ theorem complementary_interval_norm (χ : AddChar (ZMod M) ℂ) (hχ : χ ≠ 0)
   have hperiod : (∑ i ∈ Finset.range M, χ (-(i : ZMod M))) = 0 := by
     calc
       _ = ∑ t : ZMod M, χ (-t) := by
-        apply Finset.sum_bij' (fun i _ => (i : ZMod M)) (fun t _ => t.val)
+        apply Finset.sum_bij' (s := Finset.range M) (t := (Finset.univ : Finset (ZMod M)))
+          (fun (i : ℕ) _ => (i : ZMod M)) (fun (t : ZMod M) _ => t.val)
         · intro i _; exact Finset.mem_univ _
         · intro t _; exact Finset.mem_range.mpr t.val_lt
         · intro i hi; exact ZMod.val_natCast_of_lt (Finset.mem_range.mp hi)
@@ -140,7 +141,7 @@ theorem cyclic_window_complementary_lower (S : Finset (ZMod M)) (hs : IsSidon (S
     · rwa [complementary_interval_norm χ hχ hunit K hK]
   have h := cyclic_window_fourier_lower S hs χ hχ hunit L hLK
   rw [hmarks] at h
-  exact le_trans (add_le_add_left (mul_le_mul_of_nonneg_left hnorm (Real.sqrt_nonneg _)) _) h
+  exact le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hnorm (Real.sqrt_nonneg _))) h
 
 /-- For the Bose period, the complement of an rb-window gives a growing
 additive gain over b-r when r/sqrt(b) grows in the short-window regime. -/
