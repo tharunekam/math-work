@@ -152,8 +152,7 @@ theorem degree_cell_bounds
   have h14 := hd (R 6)
   have h15 := hd (R 7)
   norm_num [degree, L, R, adj, univ_eq,
-    Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at
-    h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+    Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
   norm_num [univ_eq, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at hw_sum
   have hsum05 : 2 / 3 ≤ mass w base0 + mass w base5 := by
     norm_num [mass, base0, base5, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
