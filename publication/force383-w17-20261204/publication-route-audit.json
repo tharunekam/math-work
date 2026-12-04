@@ -1,0 +1,37 @@
+{
+  "publisher_source_blob": "5451a327c823235339a1132db3a3ccd2f8461dc0",
+  "source_path": "tools/oma_publish.py",
+  "mode": {
+    "method": "GET",
+    "path": "https://lefttosolve.com/api/submit",
+    "required_response_fields": [
+      "mode",
+      "enabled",
+      "receipts.open",
+      "limits"
+    ],
+    "mutation": false
+  },
+  "earlier_prs": {
+    "method": "GET",
+    "path": "/api/pending",
+    "parameters": {
+      "view": "earliest",
+      "paths": "exact proof paths",
+      "by": "tharunekam"
+    }
+  },
+  "signed_receipts": {
+    "method": "GET",
+    "path": "/api/queue",
+    "parameters": {
+      "view": "earliest",
+      "paths": "exact proof paths"
+    },
+    "required_response_fields": {
+      "live": true,
+      "earliest": "object"
+    }
+  },
+  "monitoring_correction": "Earlier pending-route snapshots do not by themselves establish the absence of signed receipts; no duplicate POST/PR retry is authorized while intake is active."
+}
