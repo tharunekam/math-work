@@ -254,3 +254,7 @@ In addition to the eight canonical crown regions, the complete arithmetic root c
 ### Twenty-six checked root witnesses and independent original H2 attempt
 
 Eight crown cases and eighteen other arithmetic roots have zero-exit receipts. All four exact child routers now pass Lean. The frozen direct proof of the original H2 fits the positive file size limit, passes official lint and independently reproduces 9464 coefficient checks. It is not yet officially accepted. Start direct and repaired four-stratum original checkers against fresh upstream a3677bae. The earlier H3 verdict revealed the whole-row transfer and fin_cases interval obligations; their exact fixes are in the frozen candidates. No upstream PR or completed H2 is claimed.
+
+### Actual kernel receipts for the compact crown dispatch and region four
+
+Region four adds the 27th distinct root witness; its eleven leaves passed in 286.45 seconds. The compact crown dispatcher itself passed with standard axioms, as did the repaired finite interval proof. The original four child verdicts are retained beside the improved sources to make the precise failure and repair auditable. Independent Actions are active on the exact original theorem and corrected five-file batch.

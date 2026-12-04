@@ -17,13 +17,15 @@ For policy k put Mₖ(x)=Dₖ²S²−25Q(Aₖx). The certificate supplies strict
 
 The Lean energy checker can avoid transmitting the expanded 13-by-13 pullback of every policy. It uses marks 0,7,8,17,21,36,47,63,69,81,101,104,106. All unordered pair sums are distinct. Substituting powers of a common integer base into the polynomial therefore assigns each of the 91 coefficients its own digit position. A separately proved coefficient bound prevents carries from changing signs. A single integer mask checks those signs, with a generic kernel theorem connecting that Boolean result back to the ordinary real polynomial and its graph energy.
 
-## The proposed original-checker batch
+## Direct proof and independent batch verification
 
-One reduction and four positive child proofs make the result independently checkable within upstream's per-file limits. The parent splits on three actual pair comparisons; the four children cover cells 16–31, 0–7, 8–11 and 12–15, respectively. They imply the original target, without adding an assumption to it. The original checker has already accepted the parent reduction. The whole result is complete only when the original checker accepts all four precisely staged positive files. Their lint verdicts and the exact external cover are separate evidence, and must never be substituted for those kernel verdicts.
+The frozen direct candidate addresses the original H2 with a single positive file. It has 104 affine leaves and 947 selectors across all 32 regions. Each decoded packet was replayed from the actual Lean source, including all 9,464 coefficient inequalities. Its raw numeric encoding is 487,836 bytes. The original linter accepts it. The complete kernel verdict is still pending.
 
-## Evidence to reproduce
+An alternate proof uses an accepted four-way reduction on three pair comparisons. Its four children cover cells 16–31, 0–7, 8–11, and 12–15 respectively. It uses the common crown witness on eight regions, so only 96 affine leaves and 925 selectors remain. The four child routers and the common eight-crown proof have independent successful kernel receipts. Neither these receipts nor the direct numerical replay substitute for the original full checker.
 
-- `search-checkpoints/vega13-exact-32-v3-20261204T100538Z.tar.gz` contains the exact inputs, standard-library checker, complete contexts and independent wire replay. Its SHA256 is `ced13fd6ac595d734dc775a1c4403edc19f0c4eb5348b6a1056d52f7b584d011`.
-- `search-checkpoints/four-stratum-linted-v3.tar.xz` contains the exact five Lean files being checked (SHA256 `e7a43457eee3c8181ee57a2c13826adc8f8ec815ea22a4270f664aa07dd32a33`).
-- `search-checkpoints/upstream-accepted-parent-reduction.tar.xz` contains the parent source, full stdout and original kernel verdict; the other verification receipts are tracked individually.
-- The read-only independent runner is [Actions run 47313614056](https://github.com/tharunekam/math-work/actions/runs/47313614056). Its results are tied to the archived file digests, Lean 4.33.1, the precise Mathlib and Formal Conjectures commits, and the unmodified upstream checker.
+## Frozen inputs and live checks
+
+- [Exact direct candidate check](https://github.com/tharunekam/math-work/actions/runs/47316650689): the worker archive `search-checkpoints/direct-original-signature-raw-v4.tar.xz` has SHA-256 `2d53030e8219cda043969c3b1ec62a4c83ce0041dc653bb5f9aa88c6e5d7a82b` and contains the genuine Lean source plus two independent reports.
+- [Corrected five-file check](https://github.com/tharunekam/math-work/actions/runs/47316650637): `search-checkpoints/four-stratum-linted-v4.tar.xz` has SHA-256 `62656fdfd2be85526a3c5cf36ffbb83ad0a4a150c0309732c9701b592ebcbd08`.
+- The exact rational inputs and standalone replay are in `search-checkpoints/vega13-pareto-20261204T102409Z.tar.gz` (SHA-256 `4f9cdbb09c675df19368be999adef73d2e037d366e01706062cca109d9a9cc6d`). Independent older inputs remain under `search-checkpoints/vega13-exact-32-v3-20261204T100538Z.tar.gz`.
+- [First complete batch attempt](https://github.com/tharunekam/math-work/actions/runs/47313614056): the parent was accepted, but none of its four original positive files passed. A dependent rewrite in the common transfer and non-normalized finite-index hypotheses in the interval dispatcher were diagnosed. The corrected batch uses whole-constraint equality and explicit finite contradiction proofs. No upstream submission is justified by a partial verdict.
