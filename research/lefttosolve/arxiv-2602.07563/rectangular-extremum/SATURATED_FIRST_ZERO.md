@@ -5,13 +5,17 @@ Let \(3\le k<m\) be integers. Normalize the spectral variable to \(u=z/m\) for a
 \boxed{\quad 1+\frac{m-k}{m(k-1)}<r_{m,k}
 <1+\frac{m-k+1}{m(k-2)}.\quad} \tag{1}
 \]
+The enclosure has width \(u_2-u_1=(m-1)/[m(k-1)(k-2)]\), so it locates the zero to *uniform additive error less than* \(1/[(k-1)(k-2)]\) at every board height, including arbitrarily large \(m\). In particular the estimate is uniform in the aspect ratio.
+
 The equality case \(m=k\) has its separate [square proof](../SQUARE_FIRST_ZERO.md). The theorem concerns the rational continuation, not convergence of the original exponential integral to the right of its first pole. It locates the first **real** zero and does not bound nonreal zeros by itself. For every fixed surplus \(m-k\ge1\), \(r_{m,k}-1=\Theta(k^{-2})\). If \(k\to\infty\) and \(m-k\to\infty\), the two bounds squeeze to
 \[
 r_{m,k}-1\sim\frac{m-k}{mk}.
 \]
 In particular if \(m/k\to\gamma>1\), then \(k(r_{m,k}-1)\to1-1/\gamma\). Reflection gives the same conclusions for a \(k\)-by-\(m\) board.
 
-Put \(a=m-k\), \(q=k-2\), and let \(u_1,u_2\) denote the two endpoints of (1). The surplus-one case has a double pole at \(u_2\), settled with both explicit leading coefficients in [FIRST_TWO_POLES.md](FIRST_TWO_POLES.md). Below assume \(a\ge2\).
+Put \(a=m-k\), \(q=k-2\), and let \(u_1,u_2\) denote the two endpoints of (1). The surplus-one case has a double pole at \(u_2\), settled with both explicit leading coefficients in [FIRST_TWO_POLES.md](FIRST_TWO_POLES.md). Below assume \(a>1\); for integer dimensions this means \(a\ge2\).
+
+The same enclosures hold for the **algebraically continued recurrence** at every real height \(m\ge k+1\). For fixed integer \(k\), both the original triangular transform and the finite residual-chain transform are rational functions of \((m,u)\); the binomial coefficients in the latter are at fixed integer particle counts. Their stripped identity holds at infinitely many integer heights, hence holds identically after clearing denominators. For \(m>k+1\), all transition weights remain nonnegative and the strict ordering \(2a>a+1\) used below still holds; the endpoint \(m=k+1\) is the independently proved double-pole case. Probability statements about physical boards use integer dimensions.
 
 ## Divisors and the first pole
 
@@ -46,7 +50,7 @@ Let \(W=\prod_{s=2}^k A_s>0\). This is the transfer of the sole maximal path to 
 \[
 S=\sum_{s=2}^k h_s\prod_{j=2}^{s-1}g_j.
 \]
-All \(g_j\) which occur are positive since \(a\ge2\). To control the subtraction of \(q(q+1)\), set \(f_s=(k-s)(k-s-1)/s\). Direct algebra gives the key identity
+All \(g_j\) which occur are positive since \(a>1\). To control the subtraction of \(q(q+1)\), set \(f_s=(k-s)(k-s-1)/s\). Direct algebra gives the key identity
 \[
 h_s+g_sf_s-f_{s-1}=\frac{m-s+1}{s-1}>0. \tag{4}
 \]
