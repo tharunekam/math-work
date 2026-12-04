@@ -45,3 +45,13 @@ An expanded search enumerated 1,852 induced bipartite patterns with an isolated 
 The threshold corollary with isolated mass>=1/5 and color mass>=1/5 is retained only as a general finite-graph lemma; those two conditions cannot jointly hold under H2 strict independence. The actual cost-cap interface is the relevant one for strict admissible weights.
 
 The exact region tree for complement case0 is still incomplete. Hundreds of rational leaves and exact linear-contradiction leaves are independently checked, but open branches remain. A compact quadratic certificate checker is being developed because decimal multipliers alone would exceed one upstream proof file's size limit. No full target or full case completion is claimed.
+
+## Exact certificate execution and durable search snapshot
+
+`support/Leaf00.initial.lean` is the first kernel-checked concrete mixed-endpoint polynomial certificate. It clears all rational denominators, proves the 83-generator identity by `ring`, proves every generator nonnegative, and derives a nonnegative margin among six endpoints. The file has only the three standard axioms; its receipt transparently retains documentation/deprecation/unused-variable style warnings. The concrete graph wrapper is still being integrated separately.
+
+`support/QuadraticCertificate.lean` proves a generic executable checker for integer quadratic matrices, products, squares, and density generators. Its kernel-checked soundness theorem infers polynomial nonnegativity from coefficientwise nonnegative residuals; residual coefficients are computed rather than stored. This supports much smaller certificates with rounded integer multipliers, without trusting a numerical solver.
+
+The lossless archive `search-checkpoints/cell00-partial-audited-564-leaves.tar.xz` includes an immutable independently audited tree, all 564 original exact rational leaf certificates, 105 exact linear closures, eight explicit pending regions, and the search/verifier code. The archive and manifest digests are recorded. This is a partial search checkpoint, not a completed case or H2 proof. Later running search may have additional leaves beyond this immutable snapshot.
+
+The 32-cell outer partition was also independently checked against all 28 exact graph edges. Its pair ordering differs from the crown-template indexing; the recorded mapping is [0,4,1,2,3].
