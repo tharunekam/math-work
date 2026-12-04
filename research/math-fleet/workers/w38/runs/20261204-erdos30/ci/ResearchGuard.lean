@@ -1,3 +1,4 @@
+import BoseSevenCompression
 import PrimePowerFourierWindows
 import WindowApplication
 import BoseFourierRuler
@@ -145,3 +146,9 @@ import CyclicBoundary
 #print axioms W38.WindowOscillation.integer_gain_of_mass_bound
 #print axioms W38.PrimePowerFourierWindows.prime_power_integer_gain
 #print axioms W38.PrimePowerFourierWindows.powers_of_two_window
+#print axioms W38.BoseSevenCompression.initial_is_parent_lift
+#print axioms W38.BoseSevenCompression.compressed_sum_unique
+#print axioms W38.BoseSevenCompression.order_preserved
+#print axioms W38.BoseSevenCompression.full_parent_crops
+#print axioms W38.BoseSevenCompression.crop_and_compressed_spans
+#print axioms W38.BoseSevenCompression.minimum_span_in_order
