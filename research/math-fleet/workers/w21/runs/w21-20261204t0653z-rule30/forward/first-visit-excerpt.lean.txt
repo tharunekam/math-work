@@ -1,0 +1,47 @@
+-- Exact excerpts; source and source digest recorded in SOURCE.json.
+-- This text is an audit excerpt, not a separately compiled Lean module.
+
+def probe (lag : Option Nat) (s : Nat) (i : Int) : Bool :=
+  match lag with
+  | none => cell s i
+  | some p => xor (cell s i) (cell (s+p) i)
+
+def radius (lag : Option Nat) : Nat := lag.getD 0
+
+private theorem supported {lag t i} (hit : probe lag t i=true) : -(t+radius lag : Nat)≤ i := by
+  apply Int.le_of_not_gt
+  intro left
+  cases lag with
+  | none => simp [radius] at left; simp [probe,cell_eq_false_of_lt _ _ left] at hit
+  | some p =>
+    simp only [radius,Option.getD_some] at left
+    simp [probe,cell_eq_false_of_lt _ _ left,cell_eq_false_of_lt t i (by omega)] at hit
+
+def Front (lag : Option Nat) (t : Nat) (q r : Int) : Prop :=
+  probe lag t q=true ∧ ∀ i, q < i → i ≤ r → probe lag t i=false
+
+theorem first_visit {w : Nat} {lag t q r} (base : Front lag t q r) (h : Nat)
+    (room : q+2*(h:Int)≤r) (left : -(w:Int)+radius lag≤q+h)
+    (east : q+h≤ -(radius lag:Int))
+    (margin : q+h+2*(t+radius lag+(q+h))≤min (r-h) (-(radius lag:Int)))
+    (positive : 0<h) :
+    ∀ z<t+h, row w z ≠ row w (t+h) := by
+  intro z hz same
+  let f := q+(h:Int)
+  have fh := propagate base h room
+  have copied : Front lag z f (min (r-h) (-(radius lag:Int))) := by
+    constructor
+    · exact (detect same lag left east).trans fh.1
+    · intro i lo hi
+      rw [detect same lag (by dsimp [f] at lo;omega) (by omega)]
+      exact fh.2 i lo (by omega)
+  by_cases after : t≤z
+  · have earlier := propagate base (z-t) (by omega)
+    rw [Nat.add_sub_of_le after] at earlier
+    have miss := earlier.2 f (by dsimp [f];omega) (by dsimp [f];omega)
+    exact Bool.noConfusion (copied.1.symm.trans miss)
+  · have bound := supported copied.1
+    have again := propagate copied (t-z) (by dsimp [f] at *;omega)
+    rw [Nat.add_sub_of_le (by omega : z≤t)] at again
+    have miss := base.2 (f+(t-z:Nat)) (by dsimp [f];omega) (by dsimp [f] at *;omega)
+    exact Bool.noConfusion (again.1.symm.trans miss)
