@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T12:07:49.270Z",
+  "updated_at": "2026-12-04T13:56:00Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -161,6 +161,14 @@
       "exit_status": 0,
       "receipt": "receipts/hosted-25ee4bc-CubicProjectiveClosure.json",
       "hosted_audit_receipt": "receipts/hosted-25ee4bc-CubicProjectiveClosure.json"
+    },
+    {
+      "file": "GridMetricSecondDifference.lean",
+      "theorems": 3,
+      "source_sha256": "1a79e93b87423a45cf0404d80be74bd1ff341b058591d510762e31cf258e8c45",
+      "exit_status": 0,
+      "hosted_audit_receipt": "receipts/grid-metric-helper-47331407706-run-audit.json",
+      "scope": "Research-helper CI success; raw archive not independently unpacked in this session"
     }
   ],
   "approved_axioms": [
@@ -170,8 +178,9 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "Formalize the 18-to-19 projective implication for the tripartite grid and the accompanying real metric stress",
-    "Investigate whether actual dense configurations force an appropriate geometric realization, or characterize other grid realizations where the metric stress vanishes. Do not assume integer indexing or controlled neighborhood scale."
+    "Audit GridMetricMoment.lean research-helper CI; formalize arbitrary-grid 18-to-19 closure and stress as appropriate.",
+    "Handle exceptional smooth real cubic through isotropic tangent point with nontrivial unramified 2-torsion radical; study rational coefficient cancellation or another circuit.",
+    "Prove unrestricted density/geometry extraction; original Erdős 104 remains unproved."
   ],
   "prose_results": [
     {
@@ -248,46 +257,48 @@
       "scope": "Ordinary mathematics and exact symbolic computations, not Lean verification of the grid result. No global extraction or metric closeness established.",
       "independent_cubic_family_argument": "grid-cubic-jacobian-and-local-closure.md",
       "symbolic_replay": "grid-generation2-checker-replay.json"
+    },
+    {
+      "file": "large-smooth-cubic-grid-rigidity.md",
+      "result": "Fixed-metric large smooth-cubic grid nonzero-stress window by independent translated odd divisor square classes; uniform threshold 65372165; exact classification of the empty odd-divisor exceptional case.",
+      "status": "New ordinary mathematical derivation, not independently reviewed or formally verified",
+      "scope": "Nondegenerate full smooth real dual group-law grid, nonempty odd isotropic intersection support; no unrestricted density extraction or uniform geometric scale."
     }
   ],
   "hosted_verification": {
-    "run_id": 47298036758,
-    "head_sha": "25ee4bc9f7f4430173135980af545575dc7cbde4",
-    "url": "https://github.com/tharunekam/math-work/actions/runs/47298036758",
+    "run_id": 47331407706,
+    "head_sha": "d1b62ad920c486e75d9eeb81932ab90d68b0d040",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47331407706",
     "status": "completed",
     "conclusion": "success",
-    "receipt": "receipts/hosted-research-25ee4bc.json",
-    "archive": "receipts/hosted-research-25ee4bc.zip",
-    "archive_sha256": "87888a653d5beb5fded8dc4f9e98706dac8f86175d612856a2f34312b24d6bae",
-    "accepted_file_count": 19,
-    "all_source_hashes_and_standard_axiom_audits_passed": true
+    "receipt": "receipts/grid-metric-helper-47331407706-run-audit.json",
+    "archive_sha256": "53cb2b0dd030e210c8821b05e65c378c3dc1355c57d72d01b6c02d3ad9fd19b8",
+    "accepted_file_count": 20,
+    "all_source_hashes_and_standard_axiom_audits_passed": true,
+    "archive_independently_unpacked": false,
+    "artifact_id": 15839264724
   },
   "independent_review": "independent-math-review.md",
-  "distinct_audited_theorems": 99,
+  "distinct_audited_theorems": 102,
   "pending_verification": [
     {
-      "file": "GridMetricSecondDifference.lean",
-      "theorems": 3,
-      "source_sha256": "1a79e93b87423a45cf0404d80be74bd1ff341b058591d510762e31cf258e8c45",
-      "status": "strict lint repair, fresh pinned check pending",
-      "hosted_run_id": 47329500445,
-      "head_sha": "a52f6ec4b784d651016e6c68c3161616fc3cf6ae",
-      "hosted_run_url": "https://github.com/tharunekam/math-work/actions/runs/47329500445",
-      "previous_attempt": "https://github.com/tharunekam/math-work/actions/runs/47329500445",
-      "diagnostic_receipt": "receipts/grid-metric-helper-47329500445-diagnostic.json"
+      "file": "GridMetricMoment.lean",
+      "theorems": 2,
+      "source_sha256": "18839c790dfffab03833a537392310b983f217ec3569ad360e48e3c25aab3dbc",
+      "status": "Unverified new Lean candidate; manifest added for pinned research-helper CI. Do not count until actual passing run audited."
     }
   ],
   "latest_hosted_attempt": {
-    "run_id": 47329500445,
-    "head_sha": "a52f6ec4b784d651016e6c68c3161616fc3cf6ae",
-    "url": "https://github.com/tharunekam/math-work/actions/runs/47329500445",
+    "run_id": 47331407706,
+    "head_sha": "d1b62ad920c486e75d9eeb81932ab90d68b0d040",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47331407706",
     "status": "completed",
-    "conclusion": "failure",
-    "accepted_file_count": 19,
-    "diagnostic": "receipts/grid-metric-helper-47329500445-diagnostic.json"
+    "conclusion": "success",
+    "accepted_file_count": 20,
+    "receipt": "receipts/grid-metric-helper-47331407706-run-audit.json"
   },
-  "local_runtime_note": "A shared local direct-Lean check timed out after600s with no output, although the exact DensityPreservingBins source passed two fresh hosted checks. Prefer pinned hosted verification for current integrations; local waits must be bounded.",
-  "next_research_note": "nonprojective-grid-metric-rigidity.md",
+  "local_runtime_note": "Current session lacks local Lean and GitHub shell DNS; verified prior repaired helper via successful public CI logs and artifact metadata. Read-only one-shot hosted planner executed unchanged against both full registries, acquired generation 4 via CAS. Browser/site access unavailable in this session; no new site lease or claim made.",
+  "next_research_note": "large-smooth-cubic-grid-rigidity.md",
   "site_coordination": "site-prior-work-update-1210502.json",
   "metric_exceptional_locus": {
     "note": "grid-metric-exceptional-locus.md",
@@ -308,5 +319,13 @@
     "note": "nonprojective-grid-metric-rigidity.md",
     "status": "ordinary mathematics",
     "scope": "Every nondegenerate nineteen-cell concurrency arrangement; exact parallel-redrawing homothety, nonzero stress coefficient, generic metric local rigidity. No fixed-metric or unrestricted density conclusion."
+  },
+  "smooth_cubic_metric": {
+    "note": "large-smooth-cubic-grid-rigidity.md",
+    "minimum_m": 65372165,
+    "polynomial_degree": 2179072,
+    "fiber_pole_bound": 65372160,
+    "status": "ordinary mathematics, independent review pending",
+    "exception": "Empty odd divisor of isotropic line product: the cubic passes through [0:0:1], each conjugate isotropic line tangent at another point; common nontrivial unramified square class."
   }
 }
