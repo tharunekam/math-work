@@ -65,3 +65,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 15
 
 [THIRTEEN-ENDPOINT-CHECKPOINT.md](THIRTEEN-ENDPOINT-CHECKPOINT.md) supersedes the pending fourteen-endpoint and Lean-reproduction items in checkpoint14. Fourteen diameter endpoints are completely excluded at n18/d8, leaving at most13. Rational true-length ratios and low-degree progression families now satisfy the original bound by reviewed ordinary proofs. New affine and ramification restrictions are preserved. The unchanged real Lean helper reproduced successfully in316.95 seconds, with original timeout history retained. Full n18 and original target still open; operations generation2 and W05 worker-only generation17 remain live.
+
+## Resumed checkpoint 16
+
+[TWELVE-SITE-CORE-CHECKPOINT.md](TWELVE-SITE-CORE-CHECKPOINT.md) saves the reviewed C13 rigidity and diameter-cover<=6 reduction, giving every n18/d8 candidate a12-site <=7-distance core. It also excludes binary leaf-cycle cases (all C5+8 and six C7+6 shapes), proves the single totally real Galois-orbit palette family for every cardinality, and records fixed-direction-rank, CM unit degree<=9 and strict rational true-length theorems. Exact root replays and independent audits included. Full n18 and original target remain open; no prize/solution PR. Both ownership generations remain live; further ternary leaf work is not yet claimed here.

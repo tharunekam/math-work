@@ -78,3 +78,5 @@ Thirteenth checkpoint: GLOBAL-PALETTE-CHECKPOINT.md preserves reviewed global pa
 Fourteenth checkpoint: EIGHTEEN-SITE-CHECKPOINT.md records reviewed finite geometry, precise partial Lean receipts and arithmetic constraints. Full target remains open and unsubmitted.
 
 Fifteenth checkpoint: THIRTEEN-ENDPOINT-CHECKPOINT.md saves the complete fourteen-endpoint exclusion, true-length and low-degree progression theorems, arithmetic restrictions, and resolved Lean-helper reproduction. Full target remains open and unsubmitted.
+
+Sixteenth checkpoint: TWELVE-SITE-CORE-CHECKPOINT.md records the twelve-site-core reduction, further leaf exclusions, all-cardinality Galois and CM field families, and explicit direction-rank restrictions. Full original target remains open.
