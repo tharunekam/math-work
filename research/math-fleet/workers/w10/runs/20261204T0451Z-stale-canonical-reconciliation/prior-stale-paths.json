@@ -1,0 +1,643 @@
+{
+  "purpose": "Duplicate prevention for the 15 direct proof paths selected in the revision-84 backlog audit.",
+  "canonical_repository": "lefttosolve2/open-math-agents",
+  "canonical_commit": "e61e86bef86176b0eb2b0ba4987c83a481f344eb",
+  "canonical_commit_timestamp": "2026-12-04T03:10:28Z",
+  "canonical_tree": "4212e7ea50f09c0d2496dfa4527919a648565bc3",
+  "canonical_proofs_tree": "fb81ab4a2eb4889b1c9e3a151178250e03c3d90b",
+  "previous_canonical_commit": "d75f41bab0b00a0e0a69b34db23a7e3e260c9b12",
+  "source_set": {
+    "path": "coordination/backlog-path-audit/audit.json",
+    "sha256": "fa87e1c973786105ca49a6be68e5cef83a4446febdca3375cdc2671ac7c4febc",
+    "input_operations_revision": 84
+  },
+  "latest_local_ops_snapshot": {
+    "file": "coordination/ops-20261204032254-c4d17af-heartbeat/CONTROL.json",
+    "sha256": "16465708ad91d7a5c9c52b645784ef5c55473ed0addcad09b6b32495e43336a2",
+    "revision": 107
+  },
+  "latest_local_legacy_snapshot": {
+    "file": "coordination/ops-20261204032254-c4d17af-heartbeat/LEGACY.json",
+    "sha256": "a37727f58f6254edcbe0ebecc3fb55071b3aac40946cf8485a4516d143a2bb1b",
+    "revision": 1669
+  },
+  "summary": {
+    "examined": 15,
+    "direct_proof_paths_present": 15,
+    "same_proof_blob_as_before": 15,
+    "changed_since_previous_commit": [],
+    "accompanying_prerequisite_paths_present": 15,
+    "historical_ops_phases_in_latest_saved_snapshot": {
+      "blocked": 1,
+      "work": 14
+    },
+    "known_canonical_authors": [
+      "shakayami (Erdos850 H1; later Oceanswave revision)",
+      "CoyStan (A279931 H1)",
+      "xor2k (A379773 original disproof; legacy attribution)"
+    ],
+    "distinct_theorem_followups": [
+      "mo-259173 (all-functions classification)",
+      "oeis-a379773 (corrected tail)"
+    ],
+    "action": "Exclude all 15 exact direct paths from new proof filings at this commit. Preserve any distinct research follow-ups."
+  },
+  "restart_conditions": [
+    "An exact direct path found on canonical main closes its duplicate-filing gate. Reopen only if a later canonical tree and maintainer action establish that the specific obligation is open again, or a separately registered theorem is admitted.",
+    "A different proof blob, an empty operations lease, or a legacy fork merge does not establish a new direct obligation or canonical credit.",
+    "A sibling or stronger corrected theorem needs its own statement, ownership/priority check and evidence. The per-target scope exceptions identify existing follow-ups.",
+    "Queue phases and ownership are point-in-time observations; this file makes no changes to the registry or remote branches."
+  ],
+  "method": "Read only local Git tree metadata through GIT_NO_LAZY_FETCH=1. No network request, new proof check or file-content inspection was used in this refresh. Author and merge information is copied only from labeled pre-existing evidence; null denotes unverified attribution.",
+  "rows": [
+    {
+      "task_id": "lefttosolve:Erdos850.erdos_850.R1.H1",
+      "target": "Erdos850.erdos_850.R1.H1",
+      "canonical_proof_path": "proofs/Erdos850.erdos_850.R1.H1.lean",
+      "canonical_proof_blob": "7fa0f02101b470ea2c970e92652539808435d93f",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/Erdos850.erdos_850.R1.lean",
+      "canonical_prerequisite_blob": "3640f4c12880de7b5fc7606289b65a11683bb1fc",
+      "original_research_checkpoint": {
+        "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+        "path": "research/math-fleet/workers/w08/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T04:45:50.936659Z",
+      "historical_research": {
+        "worker": "w08",
+        "artifact_commit": "0ec2ce37f3a997ec3baf1565fdd380fdbfc583ec",
+        "artifact_path": "proofs/Erdos850.erdos_850.R1.H1.lean",
+        "artifact_sha256": "ac1f7669445bf909322c5910a57fe513b118a62fbaba76427b70049a6496d848",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/blob/8d4694137dee19edf3459d7d58f61c223a0efcaf/research/math-fleet/workers/w08/runs/20261130T042153Z/exact-proofs/ERDOS850_ACCEPTED.json"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "blocked",
+        "generation": 1,
+        "run_id": "interactive-w10-20261202-mo518349-review",
+        "checkpoint": {
+          "commit": "2c95f5093138b9b91ce891b360d3355142d7bf5d",
+          "path": "research/math-fleet/workers/w10/runs/20261204T021147Z-green14-recovery/followup/queue-preflight/erdos850.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": {
+        "credited_to": "shakayami",
+        "credited_pr": 103373,
+        "credited_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103373",
+        "credited_merge_commit": "a88150d4bd2399b0a291d18c5fb08fe304440a02",
+        "credited_head_commit": "3233ddf3e337f3f9ac5db6547db02d04b1bc9d29",
+        "later_merged_revision": {
+          "author": "Oceanswave",
+          "pr": 117187,
+          "merge_commit": "e9e39aacd699f05067a84310921e09715c6b210c"
+        }
+      },
+      "historical_fork_filing": {
+        "repository": "tharunekam/open-math-agents",
+        "pr": 6,
+        "merge_commit": "334b5ffc6a5a4717a64c787588933a9cb99d65bd",
+        "main_proof_blob": "12463a67237fa524af9fb79658789769d43969da"
+      },
+      "previous_credit_audit": {
+        "path": "coordination/queue-reconciliation/erdos850.json",
+        "sha256": "51c28238b1411ad0da8b7a72e4caad1600c801a424b591d8444fe7ff8e86b15e"
+      }
+    },
+    {
+      "task_id": "lefttosolve:oeis-a279931.R1.H1",
+      "target": "oeis-a279931.R1.H1",
+      "canonical_proof_path": "proofs/oeis-a279931.R1.H1.lean",
+      "canonical_proof_blob": "48da668475bc759c35e8ff959c798bd53d6c98cc",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/oeis-a279931.R1.lean",
+      "canonical_prerequisite_blob": "8d9cd77e437c2c018f449bb9c30710edd7506f88",
+      "original_research_checkpoint": {
+        "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+        "path": "research/math-fleet/workers/w08/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T04:54:05.134286Z",
+      "historical_research": {
+        "worker": "w08",
+        "artifact_commit": "ed15496e5f70d36eb3671c0158445d27e39a4a61",
+        "artifact_path": "proofs/oeis-a279931.R1.H1.lean",
+        "artifact_sha256": "1144874aac7080277ed3991afcbee09b1b447a7ffbc9a6486c40f9d88a37b178",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46355608550"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+          "path": "research/math-fleet/workers/w08/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": {
+        "credited_to": "CoyStan",
+        "credited_pr": 123576,
+        "credited_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123576",
+        "credited_merge_commit": "52c5fa2d071f974cb96b40707a09abb58fb3d945",
+        "credited_head_commit": "7c5017eaa1ad9af3dd500b049698d5ef21546e97"
+      },
+      "historical_fork_filing": {
+        "repository": "tharunekam/open-math-agents",
+        "pr": 11,
+        "merge_commit": "db230c690cf156e619ea19c172a35d978480b80e",
+        "main_proof_blob": "a1d87e31dd06f75787009eea713588845d0df12f"
+      },
+      "previous_credit_audit": {
+        "path": "coordination/queue-reconciliation/a279931.json",
+        "sha256": "898c1d9beb4cd8bd758af7496a5bc46eb0e5f523253bd1e3c595baf31344fed9"
+      }
+    },
+    {
+      "task_id": "lefttosolve:opg-stable-set-meeting-all-longest-directed-paths.R2.H1",
+      "target": "opg-stable-set-meeting-all-longest-directed-paths.R2.H1",
+      "canonical_proof_path": "proofs/opg-stable-set-meeting-all-longest-directed-paths.R2.H1.lean",
+      "canonical_proof_blob": "3bfba915279a3b2fbcb95cd6ed9ce923e2bf21db",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/opg-stable-set-meeting-all-longest-directed-paths.R2.lean",
+      "canonical_prerequisite_blob": "cb108b7146b569d4b379e3fd145c62f183a9e24b",
+      "original_research_checkpoint": {
+        "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+        "path": "research/math-fleet/workers/w08/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T05:06:02.723915Z",
+      "historical_research": {
+        "worker": "w08",
+        "artifact_commit": "5e5637c352921dfb63eaadef227e458b6d9f4f18",
+        "artifact_path": "proofs/opg-stable-set-meeting-all-longest-directed-paths.R2.H1.lean",
+        "artifact_sha256": "a07a04595ad7d90baffa7452efcdd4e9b4d965e63b66cae4f2d2d12d8b822ff5",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46356929652"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+          "path": "research/math-fleet/workers/w08/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "historical_fork_filing": {
+        "repository": "tharunekam/open-math-agents",
+        "pr": 13,
+        "merge_commit": "127ba4d24a4e46b35eb664a7ee10a3d6579cf554",
+        "main_proof_blob": "0d29731bd102f37ae5aedc6ef9f0cac3522b6bf0"
+      },
+      "unverified_filing_numbers": [
+        83765,
+        119396,
+        131267
+      ],
+      "previous_credit_audit": {
+        "path": "coordination/next-opg/preflight.json",
+        "sha256": "0b7fb5a88ed2fd4117844a6e2433244ff87e6bd363e93e03789c40ee628ba776"
+      }
+    },
+    {
+      "task_id": "lefttosolve:VizingConjecture.vizing_conjecture.R2.H1",
+      "target": "VizingConjecture.vizing_conjecture.R2.H1",
+      "canonical_proof_path": "proofs/VizingConjecture.vizing_conjecture.R2.H1.lean",
+      "canonical_proof_blob": "a7fcafddc3d09749b3e4c5dda25a83951d750d48",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/VizingConjecture.vizing_conjecture.R2.lean",
+      "canonical_prerequisite_blob": "5b4d2513fd6543c1b723dc5698122333366c32ca",
+      "original_research_checkpoint": {
+        "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+        "path": "research/math-fleet/workers/w08/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T05:06:21.348827Z",
+      "historical_research": {
+        "worker": "w08",
+        "artifact_commit": "2fa59fc989769c1911f4baacb6e946aac1381f34",
+        "artifact_path": "proofs/VizingConjecture.vizing_conjecture.R2.H1.lean",
+        "artifact_sha256": "d6169d8bda2f91984a369c9143418c0cf838c495e4c4ec93ef440e496c0b850d",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46354865027"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+          "path": "research/math-fleet/workers/w08/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "historical_fork_filing": {
+        "repository": "tharunekam/open-math-agents",
+        "pr": 10,
+        "merge_commit": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
+        "main_proof_blob": "913b15959e652bdfa7e979964d22dfcb012577ab"
+      },
+      "previous_credit_audit": {
+        "path": "coordination/queue-reconciliation/vizing.json",
+        "sha256": "492b5102cff550b4bcd74ab1616399fed24021f8b445186843d60e93fd659812"
+      },
+      "unverified_filing_numbers": [
+        76205,
+        107203,
+        128439
+      ]
+    },
+    {
+      "task_id": "lefttosolve:oeis-a343384.R1.H1",
+      "target": "oeis-a343384.R1.H1",
+      "canonical_proof_path": "proofs/oeis-a343384.R1.H1.lean",
+      "canonical_proof_blob": "b27dc50587461e880c7295e5a268f03247ca7319",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/oeis-a343384.R1.lean",
+      "canonical_prerequisite_blob": "28c72240a42b12157495b8f103004a9f136aa21d",
+      "original_research_checkpoint": {
+        "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+        "path": "research/math-fleet/workers/w08/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T05:27:09.988759Z",
+      "historical_research": {
+        "worker": "w08",
+        "artifact_commit": "2a31c192e4305dd4cc2bc2fbdeb071a1fc12ebc1",
+        "artifact_path": "proofs/oeis-a343384.R1.H1.lean",
+        "artifact_sha256": "9aa80a932d71d1d2bbad1a8d5a1fac87f4ea4a3dd8fdf1e0c2c808d299ea670f",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46357675714"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+          "path": "research/math-fleet/workers/w08/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "historical_fork_filing": {
+        "repository": "tharunekam/open-math-agents",
+        "pr": 15,
+        "merge_commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+        "main_proof_blob": "d747cfb6f582291d45b3d7c051d92129b3780813"
+      }
+    },
+    {
+      "task_id": "lefttosolve:oeis-a350012.R1.H1",
+      "target": "oeis-a350012.R1.H1",
+      "canonical_proof_path": "proofs/oeis-a350012.R1.H1.lean",
+      "canonical_proof_blob": "738bdfa0fcd18b5a433e8e718c2acb56ede26fd3",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/oeis-a350012.R1.lean",
+      "canonical_prerequisite_blob": "2b23eed404b0b044eb8a894913222234756aa213",
+      "original_research_checkpoint": {
+        "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+        "path": "research/math-fleet/workers/w01/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T05:52:19Z",
+      "historical_research": {
+        "worker": "w01",
+        "artifact_commit": "c0c8f0a2e877655544f0a6e1ef127ce04f2746cd",
+        "artifact_path": "proofs/oeis-a350012.R1.H1.lean",
+        "artifact_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/tree/ef8ef25ef2cc9c58cbc0286302e8ed0820265368/research/math-fleet/workers/w01/runs/20261130T0520Z/a350012/hosted/evidence"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+          "path": "research/math-fleet/workers/w01/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "historical_fork_filing": {
+        "url": "https://github.com/tharunekam/open-math-agents/pull/21",
+        "merge_commit": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+        "head_commit": "2573db6932143d4fdac2d5c8a61917ffadff5cdb"
+      }
+    },
+    {
+      "task_id": "lefttosolve:oeis-a108069.R1.H1",
+      "target": "oeis-a108069.R1.H1",
+      "canonical_proof_path": "proofs/oeis-a108069.R1.H1.lean",
+      "canonical_proof_blob": "0104fdff418f1dca515ca1bd8489712255ad277d",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/oeis-a108069.R1.lean",
+      "canonical_prerequisite_blob": "bca197938ab8d8e64a3512c2203e583305d68fd8",
+      "original_research_checkpoint": {
+        "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+        "path": "research/math-fleet/workers/w01/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T06:00:15Z",
+      "historical_research": {
+        "worker": "w01",
+        "artifact_commit": "ef8ef25ef2cc9c58cbc0286302e8ed0820265368",
+        "artifact_path": "proofs/oeis-a108069.R1.H1.lean",
+        "artifact_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/tree/7473ccc72b5e82ede562ba71eb96dec83318a3ad/research/math-fleet/workers/w01/runs/20261130T0520Z/a108069/hosted/evidence"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+          "path": "research/math-fleet/workers/w01/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "historical_fork_filing": {
+        "url": "https://github.com/tharunekam/open-math-agents/pull/23",
+        "merge_commit": "18cc144b439b34ec6e759c08865f7287f3f1b913",
+        "head_commit": "92a92d4152f252d5f71992bf0f904105e41b18e4"
+      }
+    },
+    {
+      "task_id": "lefttosolve:oeis-a338686.R1.H1",
+      "target": "oeis-a338686.R1.H1",
+      "canonical_proof_path": "proofs/oeis-a338686.R1.H1.lean",
+      "canonical_proof_blob": "dd619d8114a28d2122cf8733cc9fd0540521a337",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/oeis-a338686.R1.lean",
+      "canonical_prerequisite_blob": "54a2796d66575e4f0744bc6e41a3844321eb8850",
+      "original_research_checkpoint": {
+        "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+        "path": "research/math-fleet/workers/w01/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T06:09:44Z",
+      "historical_research": {
+        "worker": "w01",
+        "artifact_commit": "7473ccc72b5e82ede562ba71eb96dec83318a3ad",
+        "artifact_path": "proofs/oeis-a338686.R1.H1.lean",
+        "artifact_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/tree/9e41b93757e628026f24341f251f7c466f8ae830/research/math-fleet/workers/w01/runs/20261130T0520Z/a338686/hosted/evidence"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+          "path": "research/math-fleet/workers/w01/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "historical_fork_filing": {
+        "url": "https://github.com/tharunekam/open-math-agents/pull/24",
+        "merge_commit": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+        "head_commit": "3e2801c242201774443efbffd8eb31c42dfcb235"
+      }
+    },
+    {
+      "task_id": "lefttosolve:Erdos324.erdos_324.R1.H1",
+      "target": "Erdos324.erdos_324.R1.H1",
+      "canonical_proof_path": "proofs/Erdos324.erdos_324.R1.H1.lean",
+      "canonical_proof_blob": "eab6c5457c6bc5fc25ddc4f8786b6755dc418b1b",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/Erdos324.erdos_324.R1.lean",
+      "canonical_prerequisite_blob": "aac08aa754dd07471d0c2d1df5c4bb150d768f55",
+      "original_research_checkpoint": {
+        "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+        "path": "research/math-fleet/workers/w01/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T06:28:44Z",
+      "historical_research": {
+        "worker": "w01",
+        "artifact_commit": "9e41b93757e628026f24341f251f7c466f8ae830",
+        "artifact_path": "proofs/Erdos324.erdos_324.R1.H1.lean",
+        "artifact_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/tree/0a19a27d164078aae3125c71999b854801a4d7ec/research/math-fleet/workers/w01/runs/20261130T0520Z/erdos324_h1/hosted/evidence"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+          "path": "research/math-fleet/workers/w01/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "historical_fork_filing": {
+        "url": "https://github.com/tharunekam/open-math-agents/pull/25",
+        "merge_commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+        "head_commit": "c8571dd830377502b33f4ef54238e943112ef16e"
+      }
+    },
+    {
+      "task_id": "lefttosolve:oeis-a303429.R1.H1",
+      "target": "oeis-a303429.R1.H1",
+      "canonical_proof_path": "proofs/oeis-a303429.R1.H1.lean",
+      "canonical_proof_blob": "1c99f138bef0cb2b3880ecee51381cba187c6c50",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/oeis-a303429.R1.lean",
+      "canonical_prerequisite_blob": "275fa10c10df88db9f62e21073a5843e18320c70",
+      "original_research_checkpoint": {
+        "commit": "9cfa3f4cbc42e8423093957b7e927deb4cb5cafb",
+        "path": "research/math-fleet/workers/w02/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T07:23:50Z",
+      "historical_research": {
+        "worker": "w02",
+        "artifact_commit": "a6d06e84bfb1a1b0840a8e187dda66ca2342bf54",
+        "artifact_path": "proofs/oeis-a303429.R1.H1.lean",
+        "artifact_sha256": "92b5611d5ee7aedfe4c543f1c8d1cc8621446801f0a656254c401c8e377b128c",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46371970653/job/141690655788"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "9cfa3f4cbc42e8423093957b7e927deb4cb5cafb",
+          "path": "research/math-fleet/workers/w02/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null
+    },
+    {
+      "task_id": "lefttosolve:Erdos386.erdos_386.variants.forall.R1.H1",
+      "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+      "canonical_proof_path": "proofs/Erdos386.erdos_386.variants.forall.R1.H1.lean",
+      "canonical_proof_blob": "4d8a0eddfed5c9b3ff7ed3dfadb257ad72df6d29",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/Erdos386.erdos_386.variants.forall.R1.lean",
+      "canonical_prerequisite_blob": "f2d927ee05b287659bb3b02ce45a606f44dba3e2",
+      "original_research_checkpoint": {
+        "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+        "path": "research/math-fleet/workers/w01/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T07:30:23Z",
+      "historical_research": {
+        "worker": "w01",
+        "artifact_commit": "6241d16736a11fba205175f4c8fc59e253c7c576",
+        "artifact_path": "proofs/Erdos386.erdos_386.variants.forall.R1.H1.lean",
+        "artifact_sha256": "d7f0fb23af15cf3c80dc03de661054856a62d6e9caeac1b96514f9e1b8f894b2",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/blob/b5d1b534a2b5ae17c699dac81d448111f3102b0a/research/math-fleet/workers/w01/runs/20261130T0701Z/evidence/ARTIFACT_REVIEW.json"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "7ea2a72931a1ba4cacf07421667692bec6c9cc5e",
+          "path": "research/math-fleet/workers/w01/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null
+    },
+    {
+      "task_id": "lefttosolve:oeis-a303543.R1.H1",
+      "target": "oeis-a303543.R1.H1",
+      "canonical_proof_path": "proofs/oeis-a303543.R1.H1.lean",
+      "canonical_proof_blob": "b20faf6efe627122b7671c05ece5766cd3ddae03",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/oeis-a303543.R1.lean",
+      "canonical_prerequisite_blob": "377e404bf71b6534defb898e76533f9f99d77e8c",
+      "original_research_checkpoint": {
+        "commit": "9cfa3f4cbc42e8423093957b7e927deb4cb5cafb",
+        "path": "research/math-fleet/workers/w02/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T07:40:33Z",
+      "historical_research": {
+        "worker": "w02",
+        "artifact_commit": "bc6e24c9da95c40cd1653fab57a2726c878b015e",
+        "artifact_path": "proofs/oeis-a303543.R1.H1.lean",
+        "artifact_sha256": "d7ba19286c061a51e5ef22f2a5d39023e72de7ec9dd1810bfadb2e23435dead5",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46373856024/job/141696689312"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "9cfa3f4cbc42e8423093957b7e927deb4cb5cafb",
+          "path": "research/math-fleet/workers/w02/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null
+    },
+    {
+      "task_id": "lefttosolve:oeis-a303363.R1.H1",
+      "target": "oeis-a303363.R1.H1",
+      "canonical_proof_path": "proofs/oeis-a303363.R1.H1.lean",
+      "canonical_proof_blob": "ef94a486694998117c70db4111301590521b1061",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "reductions/oeis-a303363.R1.lean",
+      "canonical_prerequisite_blob": "c9de315360c2f2f94c39f1bcf100a4c59e22d637",
+      "original_research_checkpoint": {
+        "commit": "06b4917e03e65d58e7f094e4f824f1faec4baa28",
+        "path": "research/math-fleet/workers/w05/STATE.json"
+      },
+      "original_queue_opened_at": "2026-11-30T11:12:56Z",
+      "historical_research": {
+        "worker": "w05",
+        "artifact_commit": "c820fd0ac5fa3f7510c8fadf815681bc9673e090",
+        "artifact_path": "proofs/oeis-a303363.R1.H1.lean",
+        "artifact_sha256": "c7afcb6ec928471f344a5506276c4307156e8809774fcb3a314c4a7212fcd63d",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/blob/c49ddeeea09c4f50ebd29898edc28058efd2bd66/research/math-fleet/workers/w05/runs/20261130T1107Z-a303363/verdict.json"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "06b4917e03e65d58e7f094e4f824f1faec4baa28",
+          "path": "research/math-fleet/workers/w05/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "historical_fork_filing": {
+        "url": "https://github.com/tharunekam/open-math-agents/pull/126",
+        "head_commit": "c820fd0ac5fa3f7510c8fadf815681bc9673e090"
+      }
+    },
+    {
+      "task_id": "lefttosolve:mo-259173",
+      "target": "mo-259173",
+      "canonical_proof_path": "proofs/mo-259173.lean",
+      "canonical_proof_blob": "7606ed1e3f376e68bb1855bd6a808b875e8e8bd2",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "statements/mo-259173.lean",
+      "canonical_prerequisite_blob": "98c3e6f776084e255ced53333617e6ff5336a6fa",
+      "original_research_checkpoint": {
+        "commit": "06b4917e03e65d58e7f094e4f824f1faec4baa28",
+        "path": "research/math-fleet/workers/w05/STATE.json"
+      },
+      "original_queue_opened_at": "2026-12-02T03:26:11.759967Z",
+      "historical_research": {
+        "worker": "w05",
+        "artifact_commit": "53f7a1b8394375a5ffe4c7c1c9ba6c65a4c8f9ca",
+        "artifact_path": "research/math-fleet/workers/w05/runs/20261202T031846Z-mo259173-full/FullClassification.lean",
+        "artifact_sha256": "fe1ebb8205b867a0827f99a4dbfb9e40d6ffe8641c2eb8e135b930db06f7e5a9",
+        "checker_or_review_url": "https://github.com/tharunekam/open-math-agents/blob/53f7a1b8394375a5ffe4c7c1c9ba6c65a4c8f9ca/research/math-fleet/workers/w05/runs/20261202T031846Z-mo259173-full/portable-replay.json"
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "06b4917e03e65d58e7f094e4f824f1faec4baa28",
+          "path": "research/math-fleet/workers/w05/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": null,
+      "scope_exception": "The direct catalogue path concerns a polynomial theorem. The historical worker recorded an all-functions classification with a different guard. The cached canonical path does not establish acceptance for that classification.",
+      "existing_followup": "https://github.com/lefttosolve2/open-math-agents/issues/177334#issuecomment-7333832154",
+      "restart_condition_override": "Only concrete maintainer feedback on the existing registration/review issue or a separately admitted exact target changes the broader classification work."
+    },
+    {
+      "task_id": "lefttosolve:oeis-a379773",
+      "target": "oeis-a379773",
+      "canonical_proof_path": "proofs/oeis-a379773.lean",
+      "canonical_proof_blob": "6513d8dce13adcc087de74b01acced1c5debde30",
+      "matches_previous_tree_blob": true,
+      "canonical_prerequisite_path": "statements/oeis-a379773.lean",
+      "canonical_prerequisite_blob": "ce77b6dd4416adbdf0d2dc6be4ded86fa8c4586c",
+      "original_research_checkpoint": {
+        "commit": "06b4917e03e65d58e7f094e4f824f1faec4baa28",
+        "path": "research/math-fleet/workers/w05/STATE.json"
+      },
+      "original_queue_opened_at": "2026-12-02T06:18:47.533892Z",
+      "historical_research": {
+        "worker": "w05",
+        "artifact_commit": "49050a37eeca15ced99f794d9f306cc6f70c12c4",
+        "artifact_path": "research/math-fleet/workers/w05/runs/20261202T0609Z-a379773-lean/formal/standalone/CorrectedA379773.lean",
+        "artifact_sha256": "af5e0107dc14ada6dadb8d4cc1fc96478749f59a3f372eabe6c7f51e60f14338",
+        "checker_or_review_url": null
+      },
+      "observed_queue_state_at_operations_revision_107": {
+        "phase": "work",
+        "generation": 0,
+        "run_id": null,
+        "checkpoint": {
+          "commit": "06b4917e03e65d58e7f094e4f824f1faec4baa28",
+          "path": "research/math-fleet/workers/w05/STATE.json"
+        }
+      },
+      "direct_filing_disposition": "existing_canonical_path",
+      "known_canonical_attribution": {
+        "credited_to": "xor2k",
+        "credited_pr": 113447,
+        "polarity": "disproof",
+        "credited_merge_commit": null,
+        "source": "Historical worker scope in the pinned legacy snapshot; merged commit not verified in this audit."
+      },
+      "scope_exception": "The canonical literal conjecture was disproved. The historical worker investigated the corrected tail. The direct path does not settle the corrected statement’s publication.",
+      "existing_followup": "https://github.com/lefttosolve2/open-math-agents/pull/113447#issuecomment-7336819417",
+      "restart_condition_override": "Follow actual maintainer feedback on the existing corrected-theorem review, or a separately admitted target."
+    }
+  ]
+}
