@@ -39,8 +39,8 @@ jobs:
           test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
           test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = "$MATHLIB"
           printf 'research=%s\nformal-conjectures=%s\nmathlib=%s\n' "$GITHUB_SHA" "$FORMAL" "$MATHLIB" > results/revisions.txt
-          for name in DivisorTail CrossShift PrimeProgression ConditionedTail; do git -C research show "$GITHUB_SHA:research/math-fleet/workers/w49/runs/20261204T2217Z-erdos647/$name.lean" > "formal/$name.lean"; done
-          sha256sum formal/{DivisorTail,CrossShift,PrimeProgression,ConditionedTail}.lean formal/lake-manifest.json > results/inputs.sha256
+          for name in DivisorTail CrossShift PrimeProgression ConditionedTail Bonferroni MarkedPrimes; do git -C research show "$GITHUB_SHA:research/math-fleet/workers/w49/runs/20261204T2217Z-erdos647/$name.lean" > "formal/$name.lean"; done
+          sha256sum formal/{DivisorTail,CrossShift,PrimeProgression,ConditionedTail,Bonferroni,MarkedPrimes}.lean formal/lake-manifest.json > results/inputs.sha256
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
           curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
           printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
@@ -62,7 +62,7 @@ jobs:
           tar -C "$base" -cf - . | docker import - w49-lean:local > results/rootfs-image.txt
           toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
           failed=0
-          for name in DivisorTail CrossShift PrimeProgression ConditionedTail; do
+          for name in DivisorTail CrossShift PrimeProgression ConditionedTail Bonferroni MarkedPrimes; do
             printf '%s\n' "lake env lean --json $name.lean" > "results/$name.command"
             rc=0
             docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
@@ -81,7 +81,7 @@ jobs:
           valid={'propext','Classical.choice','Quot.sound'}
           pat=re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])")
           audits={}
-          for name in ['DivisorTail','CrossShift','PrimeProgression','ConditionedTail']:
+          for name in ['DivisorTail','CrossShift','PrimeProgression','ConditionedTail','Bonferroni','MarkedPrimes']:
               src=Path('formal/'+name+'.lean').read_text().splitlines()
               goals={i:line.split()[-1] for i,line in enumerate(src,1) if line.startswith('#print axioms ')}
               assert goals, name
