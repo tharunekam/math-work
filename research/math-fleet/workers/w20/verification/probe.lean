@@ -1,4 +1,18 @@
-import Mathlib
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2
+
+/-!
+# The force383 reduction
+
+After the forced primes are removed, a counterexample satisfies one of two
+residual balances. A forest of prime successors bounds each Euler product.
+Composite terminal costs use two prime factors. Pure terminal costs use a finite
+Mersenne list and a convergent tail. A conservative floor, an additive estimate, or a rounded
+product closes each leaf. Short lists of dyadic exponents omit only certified composites. Each branch checks the complete ordered list of
+candidates admitted by the divisor and abundance bounds.
+
+The reduction `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2` was read at revision
+`f9ea568c5c40573e7a550f4486500563deba3bc2`.
+-/
 
 open scoped BigOperators
 
@@ -311,57 +325,6 @@ theorem charge_antitone {a b : ℕ} (ha : 1 < a) (hab : a ≤ b) :
     (by linarith : 0 < (a : ℚ) - 1)).mpr
   nlinarith
 
-/-- A seed z with 2p dividing z-1 has a negligible charge for large p. -/
-theorem seed_charge_bound {p z : ℕ} (hp : 0 < p) (hz : 2 * p + 1 ≤ z) :
-    charge z ≤ ((p : ℚ) + 1) / p := by
-  have hpq : (0 : ℚ) < p := by exact_mod_cast hp
-  have hzq : 2 * (p : ℚ) + 1 ≤ z := by exact_mod_cast hz
-  dsimp [charge]
-  apply (div_le_div_iff₀ (by linarith : 0 < (z : ℚ) - 1) hpq).mpr
-  nlinarith
-
-/-- If at most k terminals remain beyond a cutoff, their charges admit this
-    conservative upper bound. A separate integer certificate supplies k. -/
-theorem charge_product_le_pow (E : Finset ℕ) (M k : ℕ) (hM : 1 < M)
-    (cut : ∀ r ∈ E, M ≤ r) (card : E.card ≤ k) :
-    (∏ r ∈ E, charge r) ≤ charge M ^ k := by
-  calc
-    (∏ r ∈ E, charge r) ≤ ∏ _r ∈ E, charge M :=
-      Finset.prod_le_prod
-        (fun r hr => charge_nonneg (lt_of_lt_of_le hM (cut r hr)))
-        (fun r hr => charge_antitone hM (cut r hr))
-    _ = charge M ^ E.card := by simp
-    _ ≤ charge M ^ k := pow_le_pow_right₀ (charge_one_le hM) card
-
-/-- Interface for a finite terminal knapsack certificate: bound the small
-    terminals by B and count the remaining terminals. This lemma deliberately
-    leaves the finite certificate and token-count proof as explicit hypotheses. -/
-theorem charge_knapsack_bound (E : Finset ℕ) (M k : ℕ) (B : ℚ)
-    (hM : 1 < M) (large : ∀ r ∈ E, 1 < r)
-    (small : (∏ r ∈ E.filter (fun r => r ≤ M), charge r) ≤ B)
-    (card : (E \ E.filter (fun r => r ≤ M)).card ≤ k) :
-    (∏ r ∈ E, charge r) ≤ B * charge M ^ k := by
-  classical
-  let S := E.filter (fun r => r ≤ M)
-  have sub : S ⊆ E := Finset.filter_subset _ _
-  have cut : ∀ r ∈ E \ S, M ≤ r := by
-    intro r hr
-    obtain ⟨hrE, hrS⟩ := Finset.mem_sdiff.mp hr
-    have notle : ¬ r ≤ M := by
-      intro h
-      exact hrS (Finset.mem_filter.mpr ⟨hrE, h⟩)
-    omega
-  have tail := charge_product_le_pow (E \ S) M k hM cut card
-  have nonneg : 0 ≤ ∏ r ∈ S, charge r :=
-    Finset.prod_nonneg (fun r hr => charge_nonneg (large r (sub hr)))
-  calc
-    (∏ r ∈ E, charge r) =
-        (∏ r ∈ E \ S, charge r) * (∏ r ∈ S, charge r) :=
-      (Finset.prod_sdiff sub).symm
-    _ ≤ charge M ^ k * B :=
-      mul_le_mul tail small nonneg (pow_nonneg (charge_nonneg hM) k)
-    _ = B * charge M ^ k := by ring
-
 /-- Removing z from a terminal product costs at most its single terminal charge,
     whether or not z was terminal. This avoids counting its factor three twice. -/
 theorem terminal_charge_erase_le (E : Finset ℕ) (z : ℕ)
@@ -392,48 +355,6 @@ section
 open scoped BigOperators
 
 namespace FleetTerminalTokenCount
-
-/-- An odd prime's total valuation in terminal successors is bounded by its
-    valuation in the fixed odd numerator; powers of two contribute nothing. -/
-theorem odd_prime_budget (E : Finset ℕ) (k D q : ℕ)
-    (hD : D ≠ 0) (hq : q.Prime) (hq2 : q ≠ 2)
-    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
-    (∑ r ∈ E, (r + 1).factorization q) ≤ D.factorization q := by
-  have hprod : (∏ r ∈ E, (r + 1)) ≠ 0 :=
-    Finset.prod_ne_zero_iff.mpr (fun r _ => Nat.succ_ne_zero r)
-  have hpow : (2 : ℕ) ^ k ≠ 0 := by positivity
-  have h := (Nat.factorization_prime_le_iff_dvd hprod (mul_ne_zero hpow hD)).mpr
-    budget q hq
-  rw [Nat.factorization_prod_apply (fun r _ => Nat.succ_ne_zero r),
-    Nat.factorization_mul hpow hD, Finsupp.add_apply,
-    Nat.Prime.factorization_pow Nat.prime_two, Finsupp.single_apply] at h
-  simpa [Ne.symm hq2] using h
-
-/-- A terminal using at least one odd token counts against the total token
-    multiplicity, including multiplicity of three. Pure powers of two must be
-    handled separately and are intentionally excluded by the `uses` hypothesis. -/
-theorem card_le_odd_token_budget (E Q : Finset ℕ) (k D : ℕ)
-    (hD : D ≠ 0)
-    (primes : ∀ q ∈ Q, q.Prime ∧ q ≠ 2)
-    (uses : ∀ r ∈ E, ∃ q ∈ Q, q ∣ r + 1)
-    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
-    E.card ≤ ∑ q ∈ Q, D.factorization q := by
-  classical
-  have one (r : ℕ) (hr : r ∈ E) :
-      1 ≤ ∑ q ∈ Q, (r + 1).factorization q := by
-    obtain ⟨q, hq, hd⟩ := uses r hr
-    have lower := (primes q hq).1.factorization_pos_of_dvd
-      (Nat.succ_ne_zero r) hd
-    change 0 < (r + 1).factorization q at lower
-    have upper : (r + 1).factorization q ≤ ∑ t ∈ Q, (r + 1).factorization t :=
-      Finset.single_le_sum (fun t _ => Nat.zero_le _) hq
-    exact (Nat.succ_le_of_lt lower).trans upper
-  calc
-    E.card = ∑ _r ∈ E, 1 := by simp
-    _ ≤ ∑ r ∈ E, ∑ q ∈ Q, (r + 1).factorization q := Finset.sum_le_sum one
-    _ = ∑ q ∈ Q, ∑ r ∈ E, (r + 1).factorization q := Finset.sum_comm
-    _ ≤ ∑ q ∈ Q, D.factorization q := Finset.sum_le_sum (fun q hq =>
-      odd_prime_budget E k D q hD (primes q hq).1 (primes q hq).2 budget)
 
 /-- Cancel the seed's factor three and the reserved successor's factor three. -/
 theorem cancel_reserved_nine (E : Finset ℕ) (k D : ℕ)
@@ -603,20 +524,6 @@ theorem erase_balance (p v a d b r : ℕ) (R : Finset ℕ)
     _ = (2 ^ a * d) * (2 ^ (p - (v + a)) * (b * r) *
         (∏ s ∈ R.erase r, s)) := by ring
 
-/-- A remaining prime does not divide the updated fixed numerator. -/
-theorem erase_regular (R : Finset ℕ) (D d b r : ℕ)
-    (hD : D = d * b) (hr : r ∈ R)
-    (pr : ∀ s ∈ R, s.Prime ∧ ¬ s ∣ D) :
-    ∀ s ∈ R.erase r, s.Prime ∧ ¬ s ∣ b * r := by
-  intro s hs
-  obtain ⟨hsr, hsR⟩ := Finset.mem_erase.mp hs
-  obtain ⟨sp, snD⟩ := pr s hsR
-  refine ⟨sp, ?_⟩
-  intro h
-  rcases sp.dvd_mul.mp h with hb | hrdiv
-  · exact snD (hD.symm ▸ dvd_mul_of_dvd_right hb d)
-  · exact hsr ((Nat.prime_dvd_prime_iff_eq sp (pr r hr).1).mp hrdiv)
-
 /-- The exact rational Euler product supplied by a positive natural balance. -/
 theorem ratio_identity (p v c : ℕ) (R : Finset ℕ)
     (hv : v ≤ p) (pos : ∀ r ∈ R, 0 < r)
@@ -716,25 +623,6 @@ theorem dyadic_spacing (r0 r a b d : ℕ) (lt : r0 < r)
       _ = r + 1 := form.symm
   omega
 
-theorem same_cost_spacing (r0 r : ℕ) (lt : r0 < r)
-    (same : oddCost r = oddCost r0) : 2 * r0 + 1 ≤ r := by
-  apply dyadic_spacing r0 r ((r0 + 1).factorization 2)
-    ((r + 1).factorization 2) (oddCost r0) lt
-  · exact (Nat.ordProj_mul_ordCompl_eq_self (r0 + 1) 2).symm
-  · have eq := (Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2).symm
-    change r + 1 = 2 ^ (r + 1).factorization 2 * oddCost r at eq
-    simpa only [same] using eq
-
-/-- The generic charge of every later prime of a fixed odd cost is already
-    bounded by the first prime's Euler factor, and hence by its refined charge. -/
-theorem later_same_cost_charge_le (r0 r : ℕ) (hr0 : 1 < r0) (lt : r0 < r)
-    (same : oddCost r = oddCost r0) :
-    ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤ ((r0 : ℚ) + 1) / r0 := by
-  have gap : 2 * (r0 : ℚ) + 1 ≤ r := by exact_mod_cast same_cost_spacing r0 r lt same
-  have rr0 : (1 : ℚ) < r0 := by exact_mod_cast hr0
-  apply (div_le_div_iff₀ (by linarith : 0 < (r : ℚ) - 1)
-    (by linarith : 0 < (r0 : ℚ))).mpr
-  nlinarith
 
 /-- Prime-free conversion of the successor divisibility budget to an odd-cost
     product budget, suitable for the scalar knapsack certificate. -/
@@ -825,42 +713,6 @@ section
 
 namespace FleetDivisorEnumeration
 
-/-- All subproducts, with repeated prime tokens permitted in the input. -/
-def subproducts : List ℕ → Finset ℕ
-  | [] => {1}
-  | p :: ps => subproducts ps ∪ (subproducts ps).image (fun d => p * d)
-
-theorem mem_subproducts_dvd (ps : List ℕ) {d : ℕ}
-    (hd : d ∈ subproducts ps) : d ∣ ps.prod := by
-  induction ps generalizing d with
-  | nil => simpa [subproducts] using hd
-  | cons p ps ih =>
-    simp only [subproducts, Finset.mem_union] at hd
-    rcases hd with hd | hd
-    · exact dvd_mul_of_dvd_right (ih hd) p
-    · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hd
-      exact Nat.mul_dvd_mul_left p (ih ha)
-
-/-- Primality of the tokens makes the finite subproduct list complete. -/
-theorem dvd_mem_subproducts (ps : List ℕ)
-    (primes : ∀ p ∈ ps, p.Prime) {d : ℕ} (hd : d ∣ ps.prod) :
-    d ∈ subproducts ps := by
-  induction ps generalizing d with
-  | nil =>
-    have hd1 : d = 1 := Nat.dvd_one.mp hd
-    simp [subproducts, hd1]
-  | cons p ps ih =>
-    have pp := primes p (by simp)
-    have rest : ∀ q ∈ ps, q.Prime := fun q hq => primes q (by simp [hq])
-    change d ∣ p * ps.prod at hd
-    by_cases hpd : p ∣ d
-    · obtain ⟨a, rfl⟩ := hpd
-      have ha : a ∣ ps.prod := Nat.dvd_of_mul_dvd_mul_left pp.pos hd
-      apply Finset.mem_union_right
-      exact Finset.mem_image.mpr ⟨a, ih rest ha, rfl⟩
-    · have co : d.Coprime p := (pp.coprime_iff_not_dvd.mpr hpd).symm
-      have smaller : d ∣ ps.prod := co.dvd_of_dvd_mul_left hd
-      exact Finset.mem_union_left _ (ih rest smaller)
 
 /-- Binary extraction independent of a particular factorization API. -/
 theorem exists_two_pow_mul_odd (n : ℕ) :
@@ -886,14 +738,6 @@ theorem odd_component_dvd {a d k D n : ℕ}
   have total : d ∣ 2 ^ k * D := dn.trans budget
   exact ((Nat.coprime_two_right.mpr odd).pow_right k).dvd_of_dvd_mul_left total
 
-/-- A power bound makes the exponent enumeration complete. -/
-theorem exponent_lt_of_bound {a d n A : ℕ} (hd : 0 < d)
-    (form : n = 2 ^ a * d) (bound : n < 2 ^ A) : a < A := by
-  have power : 2 ^ a ≤ n := by
-    rw [form]
-    exact Nat.le_mul_of_pos_right _ hd
-  exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp (power.trans_lt bound)
-
 end FleetDivisorEnumeration
 
 end
@@ -901,12 +745,6 @@ end
 section
 
 namespace FleetSuccessorCertificates
-
-/-- A proper divisor is a kernel-checkable certificate of compositeness. -/
-theorem not_prime_of_factor {n d : ℕ} (hd : 1 < d) (hdn : d < n)
-    (div : d ∣ n) : ¬ n.Prime := by
-  intro prime
-  rcases (Nat.dvd_prime prime).mp div with one | self <;> omega
 
 /-- Finite composite exclusions certify a lower bound for every prime parent. -/
 theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
@@ -1380,44 +1218,6 @@ theorem all_true_of_mem {α : Type*} (f : α → Bool) (xs : List α)
     · exact h.1
     · exact ih h.2 hx
 
-/-- A failed local check or exhausted depth returns false. A successful leaf
-    closes the state; otherwise every listed successor must close. -/
-def close (leafOK : State → Bool) (children : State → Option (List State)) :
-    ℕ → State → Bool
-  | 0, _ => false
-  | fuel + 1, s =>
-      if leafOK s then true
-      else match children s with
-        | none => false
-        | some cs => cs.all (close leafOK children fuel)
-
-/-- The finite evaluator cannot certify a counterexample once the two local
-    mathematical interfaces have been proved. This theorem does not assume
-    that those interfaces hold for any particular numerical implementation. -/
-theorem close_sound
-    (Bad : State → Prop)
-    (leafOK : State → Bool) (children : State → Option (List State))
-    (leaf_sound : ∀ s, leafOK s = true → ¬ Bad s)
-    (step_sound : ∀ s cs, children s = some cs → Bad s →
-      ∃ t ∈ cs, Bad t) :
-    ∀ fuel s, close leafOK children fuel s = true → ¬ Bad s := by
-  intro fuel
-  induction fuel with
-  | zero =>
-    intro s h
-    simp [close] at h
-  | succ fuel ih =>
-    intro s h bad
-    by_cases leaf : leafOK s = true
-    · exact leaf_sound s leaf bad
-    · cases next : children s with
-      | none => simp [close, leaf, next] at h
-      | some cs =>
-        have accepted : cs.all (close leafOK children fuel) = true := by
-          simpa [close, leaf, next] using h
-        obtain ⟨t, ht, counterexample⟩ := step_sound s cs next bad
-        exact ih t (all_true_of_mem _ _ accepted ht) counterexample
-
 end FleetCertificate
 
 end
@@ -1608,15 +1408,6 @@ def rawChoices (s : State) : List Choice :=
   (divisorList s.tokens).eraseDups.flatMap (fun d =>
     choiceRange d s.lower (cutoff s) exponentLimit 1)
 
-theorem rawChoices_complete (s : State) (d a : ℕ)
-    (hd : d ∈ divisorList s.tokens) (ha : 0 < a) (hb : a ≤ exponentLimit)
-    (lower : s.lower ≤ d * 2 ^ a - 1) (upper : d * 2 ^ a - 1 ≤ cutoff s) :
-    (⟨d, a⟩ : Choice) ∈ rawChoices s := by
-  apply List.mem_flatMap.mpr
-  refine ⟨d, ?_, ?_⟩
-  · simpa using hd
-  · exact choiceRange_complete d s.lower (cutoff s) exponentLimit 1 a
-      (by omega) (by omega) lower upper
 
 def choiceActive (composite : ℕ → Bool) (s : State) (c : Choice) : Bool :=
   decide (s.lower ≤ c.value ∧ c.value ≤ cutoff s ∧ composite c.value = false ∧
@@ -1642,37 +1433,10 @@ def childList (composite : ℕ → Bool) (s : State) : List State :=
 def children (composite : ℕ → Bool) (s : State) : Option (List State) :=
   if branchChecks composite s then some (childList composite s) else none
 
-theorem children_checks (composite : ℕ → Bool) (s : State) (cs : List State)
-    (h : children composite s = some cs) : branchChecks composite s = true := by
-  by_cases checks : branchChecks composite s = true
-  · exact checks
-  · simp [children, checks] at h
 
-theorem children_list (composite : ℕ → Bool) (s : State) (cs : List State)
-    (h : children composite s = some cs) : childList composite s = cs := by
-  have checks := children_checks composite s cs h
-  simpa [children, checks] using h
 
-theorem children_gate (composite : ℕ → Bool) (s : State) (cs : List State)
-    (h : children composite s = some cs) : stepGate s = true := by
-  have checked := children_checks composite s cs h
-  simp only [branchChecks, Bool.and_eq_true] at checked
-  exact checked.1
 
-theorem choice_valid_of_children (composite : ℕ → Bool) (s : State) (cs : List State)
-    (h : children composite s = some cs) (c : Choice) (hc : c ∈ rawChoices s)
-    (active : choiceActive composite s c = true) : choiceValid s c = true := by
-  have checked := children_checks composite s cs h
-  simp only [branchChecks, Bool.and_eq_true] at checked
-  have row := all_true_of_mem _ _ checked.2 hc
-  simpa [active] using row
 
-theorem choice_child_mem (composite : ℕ → Bool) (s : State) (cs : List State)
-    (h : children composite s = some cs) (c : Choice) (hc : c ∈ rawChoices s)
-    (active : choiceActive composite s c = true) : c.child s ∈ cs := by
-  rw [← children_list composite s cs h]
-  apply List.mem_map.mpr
-  exact ⟨c, List.mem_filter.mpr ⟨hc, active⟩, rfl⟩
 
 theorem choice_valid_facts (s : State) (c : Choice) (h : choiceValid s c = true) :
     0 < c.oddPart ∧ 0 < c.dyadicExponent ∧
@@ -1707,15 +1471,6 @@ theorem ceilDiv_cover (a b : ℕ) (hb : 0 < b) : a ≤ ceilDiv a b * b := by
   unfold ceilDiv
   omega
 
-def lookup : ℕ → List (ℕ × ℕ) → ℕ
-  | _, [] => 0
-  | k, (a, b) :: rest => if k = a then b else lookup k rest
-
-/-- Retain subproduct enumeration order. The historical API name is kept;
-    potentialChecks validates every divisor transition independently. No
-    well-founded sort is used during kernel reduction. -/
-def sortedDivisors (s : State) : List ℕ :=
-  (divisorList s.tokens).eraseDups
 
 def chargeNum (composite : ℕ → Bool) (r : ℕ) : ℕ :=
   (r + 1) * (parentFloor composite r + 1)
@@ -1730,55 +1485,10 @@ def chargeCheck (composite : ℕ → Bool) (r C : ℕ) : Bool :=
   decide (1 < r ∧ 0 < chargeDen composite r ∧
     scale * chargeNum composite r ≤ C * chargeDen composite r)
 
-def makePrices (composite : ℕ → Bool) (s : State) (ds : List ℕ) : List (ℕ × ℕ) :=
-  ds.map (fun d => (d, if 1 < d then roundedCharge composite (dyadicFloor composite d s.lower)
-    else scale))
 
-def priceChecks (composite : ℕ → Bool) (s : State) (ds : List ℕ)
-    (C : ℕ → ℕ) : Bool :=
-  ds.all (fun d => if 1 < d then chargeCheck composite (dyadicFloor composite d s.lower) (C d)
-    else true)
 
-def nextPotential (ds : List ℕ) (C : ℕ → ℕ) (prior : List (ℕ × ℕ)) (e : ℕ) : ℕ :=
-  ds.foldl (fun B d => if 1 < d ∧ d ∣ e then
-    max B (ceilDiv (C d * lookup (e / d) prior) scale) else B) scale
 
-/-- The generation routine is deliberately separate from validation. A bug
-    in sorting or generation cannot bypass the checked inequalities below. -/
-def makePotentials (ds : List ℕ) (C : ℕ → ℕ) : List (ℕ × ℕ) :=
-  ds.foldl (fun prior e => (e, nextPotential ds C prior e) :: prior) []
 
-def potentialChecks (ds : List ℕ) (C B : ℕ → ℕ) : Bool :=
-  ds.all (fun e => decide (scale ≤ B e) &&
-    ds.all (fun d => decide (1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e)))
-
-/-- Every scalar divisor transition required by DivisorKnapsack follows from
-    the finite Boolean table, once divisor enumeration is known complete. -/
-theorem potentialChecks_sound (D : ℕ) (ds : List ℕ) (C B : ℕ → ℕ)
-    (complete : ∀ e : ℕ, e ∣ D → e ∈ ds)
-    (h : potentialChecks ds C B = true) :
-    (∀ e : ℕ, e ∣ D → scale ≤ B e) ∧
-    (∀ e : ℕ, e ∣ D → ∀ d : ℕ, 1 < d → d ∣ e →
-      C d * B (e / d) ≤ scale * B e) := by
-  constructor
-  · intro e he
-    have row := all_true_of_mem _ _ h (complete e he)
-    simp only [Bool.and_eq_true] at row
-    exact of_decide_eq_true row.1
-  · intro e he d hd de
-    have row := all_true_of_mem _ _ h (complete e he)
-    simp only [Bool.and_eq_true] at row
-    have entry := all_true_of_mem _ _ row.2 (complete d (de.trans he))
-    have implication : 1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e :=
-      of_decide_eq_true entry
-    exact implication ⟨hd, de⟩
-
-theorem priceChecks_sound (composite : ℕ → Bool) (s : State) (ds : List ℕ)
-    (C : ℕ → ℕ) (h : priceChecks composite s ds C = true)
-    (d : ℕ) (hd : d ∈ ds) (nontrivial : 1 < d) :
-    chargeCheck composite (dyadicFloor composite d s.lower) (C d) = true := by
-  have row := all_true_of_mem _ _ h hd
-  simpa [nontrivial] using row
 
 def smallPureExponents : List ℕ := [2, 3, 5, 7, 13, 17, 19, 31]
 
@@ -1819,27 +1529,8 @@ structure BoundsPacket where
   combined : ℕ
   deriving Repr
 
-def makeBounds (composite : ℕ → Bool) (s : State) : BoundsPacket :=
-  let ds := sortedDivisors s
-  let prices := makePrices composite s ds
-  let potentials := makePotentials ds (fun d => lookup d prices)
-  let pure := roundedPure composite s.lower
-  { divisors := ds
-    prices := prices
-    potentials := potentials
-    pure := pure
-    combined := ceilDiv (lookup s.budget potentials * pure) scale }
 
-def leafOK (composite : ℕ → Bool) (s : State) : Bool :=
-  let p := makeBounds composite s
-  smallPureCheck composite &&
-    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
-    potentialChecks p.divisors (fun d => lookup d p.prices) (fun e => lookup e p.potentials) &&
-    purePriceChecks composite s.lower &&
-    decide (p.combined * s.needDen < scale * s.needNum)
 
-def search (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
-  close (leafOK composite) (children composite) fuel s
 
 def no383Initial : State := ⟨[3, 3, 3, 3, 31, 47, 127], 27, 414⟩
 def with281Initial : State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
@@ -2211,61 +1902,6 @@ theorem Witness.choice_abundance {s : State} (w : Witness s) (r a d : ℕ)
       _ = (P * B) * (9 * s.budget * r) := by rw [balance]; ring
   exact Nat.lt_of_mul_lt_mul_left prod
 
-/-- Every semantic counterexample follows an accepted branch. The Boolean
-    procedure is allowed to retain composite or otherwise spurious choices. -/
-theorem children_sound (composite : ℕ → Bool)
-    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State) (cs : List State)
-    (accepted : children composite s = some cs) (counterexample : Counterexample s) :
-    ∃ t ∈ cs, Counterexample t := by
-  obtain ⟨w⟩ := counterexample
-  have gate := children_gate composite s cs accepted
-  have gateFacts : s.needDen < s.needNum ∧ cutoff s + 1 < 2 ^ exponentLimit ∧
-      cutoff s < huge ∧ 3 < s.lower := of_decide_eq_true gate
-  have nonempty : w.support.Nonempty := ⟨w.reserved, w.reserved_mem⟩
-  let r := w.support.min' nonempty
-  have member : r ∈ w.support := w.support.min'_mem nonempty
-  have minimum : ∀ q ∈ w.support, r ≤ q := fun q hq => w.support.min'_le q hq
-  have upper := w.minimum_le_cutoff r minimum gateFacts.1
-  have small : r < huge := upper.trans_lt gateFacts.2.2.1
-  have distinct : w.reserved ≠ r := by have := w.reserved_large; omega
-  obtain ⟨a, d, apos, dpos, _dodd, form, divides⟩ :=
-    FleetMinimumTerminal.minimum_dyadic_extraction w.p s.exponent s.budget w.support
-      r w.reserved w.primes_three member minimum w.reserved_mem distinct
-      w.seed_three w.reserve_three w.balance
-  have enumerated : d ∈ divisorList s.tokens :=
-    divisorList_complete s.tokens w.token_primes divides
-  have powbound : 2 ^ a < 2 ^ exponentLimit := by
-    have lower : 2 ^ a ≤ 2 ^ a * d := by
-      simpa only [Nat.mul_one] using
-        Nat.mul_le_mul_left (2 ^ a) (Nat.succ_le_of_lt dpos)
-    rw [← form] at lower
-    exact lower.trans_lt ((Nat.succ_le_succ upper).trans_lt gateFacts.2.1)
-  have amax : a < exponentLimit := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp powbound
-  let c : Choice := ⟨d, a⟩
-  have value : c.value = r := by dsimp [c, Choice.value]; rw [Nat.mul_comm d]; omega
-  have raw : c ∈ rawChoices s := rawChoices_complete s d a enumerated apos (by omega)
-      (by simpa only [← value, c, Choice.value] using (w.support_primes r member).2)
-      (by simpa only [← value, c, Choice.value] using upper)
-  have live : composite r = false := composite_false_of_prime composite sound r
-    (w.support_primes r member).1
-  have abundant := w.choice_abundance r a d member dpos form
-  have active : choiceActive composite s c = true := by
-    apply decide_eq_true
-    rw [value]
-    exact ⟨(w.support_primes r member).2, upper, live, abundant⟩
-  have valid := choice_valid_facts s c (choice_valid_of_children composite s cs accepted c raw active)
-  have next := w.erase r a d (c.rest s) member small form dpos valid.2.2.1.symm
-    valid.2.2.2.2 valid.2.2.2.1
-    (fun q hq => by
-      obtain ⟨ne, hq⟩ := Finset.mem_erase.mp hq
-      have lower := minimum q hq
-      omega)
-  refine ⟨c.child s, choice_child_mem composite s cs accepted c raw active, ?_⟩
-  have same : c.child s = ⟨r :: c.rest s, s.exponent + a, r + 1⟩ := by
-    simp only [Choice.child, value, c]
-  rw [same]
-  exact ⟨next⟩
-
 end FleetCertificate
 
 end
@@ -2358,9 +1994,6 @@ theorem refinedCharge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
 theorem refinedCharge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     0 ≤ refinedCharge composite r := zero_le_one.trans (refinedCharge_one_le composite r hr)
 
-theorem charge_le_generic (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
-    charge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) :=
-  refinedCharge_le_coarse composite r hr
 
 theorem charge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     1 ≤ charge composite r := refinedCharge_one_le composite r hr
@@ -2733,22 +2366,10 @@ theorem linearChecks_sound (composite : ℕ → Bool) (s : State) (m : ℕ) (W :
     simpa only [Bool.and_eq_true, and_assoc] using entry
   exact ⟨of_decide_eq_true row.1, row.2.1, of_decide_eq_true row.2.2⟩
 
-def linearWeights (composite : ℕ → Bool) (s : State) (m : ℕ) : List (ℕ × ℕ) :=
-  s.tokens.map (fun q => (q, linearIncrement composite s.lower m q))
 
 def linearRounded (ps : List ℕ) (W : ℕ → ℕ) : ℕ :=
   ps.foldl (fun B q => ceilDiv (B * (scale + W q)) scale) scale
 
-def leafOKLinear (composite : ℕ → Bool) (s : State) : Bool :=
-  let m := linearMinimum s.tokens
-  let weights := linearWeights composite s m
-  let W := fun q => lookup q weights
-  let nonpure := linearRounded s.tokens W
-  let pure := roundedPure composite s.lower
-  let combined := ceilDiv (nonpure * pure) scale
-  smallPureCheck composite && linearChecks composite s m W &&
-    purePriceChecks composite s.lower &&
-    decide (combined * s.needDen < scale * s.needNum)
 
 end FleetCertificate
 
@@ -2967,21 +2588,6 @@ theorem Witness.false_of_nonpure_cap {s : State} (w : Witness s)
     exact (div_lt_div_iff₀ hs hd).mpr (by simpa only [mul_comm] using crossed)
   exact (not_lt_of_ge bounded) ((w.need_lt_refined_terminals composite sound).trans' final)
 
-theorem leafOKLinear_sound (composite : ℕ → Bool)
-    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State)
-    (accepted : leafOKLinear composite s = true) : ¬ Counterexample s := by
-  rintro ⟨w⟩
-  let m := linearMinimum s.tokens
-  let W := fun q => lookup q (linearWeights composite s m)
-  let nonpure := linearRounded s.tokens W
-  have checks : smallPureCheck composite = true ∧ linearChecks composite s m W = true ∧
-      purePriceChecks composite s.lower = true ∧
-      decide (ceilDiv (nonpure * roundedPure composite s.lower) scale * s.needDen <
-        scale * s.needNum) = true := by
-    simpa only [leafOKLinear, Bool.and_eq_true, and_assoc] using accepted
-  exact w.false_of_nonpure_cap composite sound nonpure
-    (w.nonpure_linear_bound composite sound m W checks.2.1)
-    checks.1 checks.2.2.1 (of_decide_eq_true checks.2.2.2)
 
 end FleetCertificate
 
@@ -3064,15 +2670,6 @@ theorem checkPlan_sound {α : Type*} (Bad : α → Prop) (firstLeaf secondLeaf :
               · exact closed t (List.mem_append.mpr (Or.inr ht))
             · simp [checkPlan, child, arity] at accepted
 
-theorem checkPlan_root_sound {α : Type*} (Bad : α → Prop)
-    (firstLeaf secondLeaf : α → Bool) (children : α → Option (List α))
-    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
-    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
-    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t)
-    (code : List ℕ) (root : α)
-    (accepted : checkPlan firstLeaf secondLeaf children code [root] = true) : ¬ Bad root :=
-  checkPlan_sound Bad firstLeaf secondLeaf children first_sound second_sound step_sound
-    code [root] accepted root List.mem_cons_self
 
 end FleetCertificate
 
@@ -3268,16 +2865,7 @@ theorem collectValidChildren_eq {α β : Type*} (active valid : α → Bool)
       cases ht : xs.all (fun y => if active y then valid y else true) <;>
       simp [collectValidChildren, List.all_cons, List.filter_cons, ha, hv, ih, ht]
 
-def childrenFused (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  if stepGate s then
-    collectValidChildren (choiceActive composite s) (choiceValid s)
-      (fun c => c.child s) (rawChoices s)
-  else none
 
-theorem childrenFused_eq (composite : ℕ → Bool) (s : State) :
-    childrenFused composite s = children composite s := by
-  cases gate : stepGate s <;>
-    simp [childrenFused, children, branchChecks, childList, gate, collectValidChildren_eq]
 
 end FleetCertificate
 
@@ -3345,12 +2933,7 @@ theorem eagerChildrenWith_eq (next : State → Option (List State)) (s : State) 
   | none => simp only [eagerChildrenWith, h]
   | some cs => simp only [eagerChildrenWith, h, forceChildStates_eq]
 
-def eagerChildren (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  eagerChildrenWith (children composite) s
 
-theorem eagerChildren_eq (composite : ℕ → Bool) (s : State) :
-    eagerChildren composite s = children composite s :=
-  eagerChildrenWith_eq (children composite) s
 
 end FleetCertificate
 
@@ -3360,122 +2943,15 @@ section
 
 namespace FleetCertificate
 
-private theorem bounded_any_eq_mem (a : ℕ) (xs : List ℕ) :
-    xs.any (fun b => a == b) = true ↔ a ∈ xs := by
-  constructor
-  · intro h
-    obtain ⟨b, hb, eq⟩ := List.any_eq_true.mp h
-    rw [LawfulBEq.eq_of_beq eq]
-    exact hb
-  · intro h
-    exact List.any_eq_true.mpr ⟨a, h, by simp⟩
 
-private theorem bounded_seen_eq (keep : ℕ → Bool) (a : ℕ)
-    (hit : keep a = true) (xs : List ℕ) :
-    (xs.filter keep).any (fun b => a == b) = xs.any (fun b => a == b) := by
-  cases left : (xs.filter keep).any (fun b => a == b) with
-  | true =>
-    have member := (List.mem_filter.mp ((bounded_any_eq_mem _ _).mp left)).1
-    exact ((bounded_any_eq_mem _ _).mpr member).symm
-  | false =>
-    cases right : xs.any (fun b => a == b) with
-    | false => rfl
-    | true =>
-      have member := (bounded_any_eq_mem _ _).mp right
-      have yes := (bounded_any_eq_mem a (xs.filter keep)).mpr
-        (List.mem_filter.mpr ⟨member, hit⟩)
-      rw [left] at yes
-      contradiction
 
-/-- Filtering leaves all retained first occurrences in exactly the original
-    order. The accumulator invariant also permits an already-seen prefix. -/
-theorem bounded_eraseDups_filter (keep : ℕ → Bool) (xs : List ℕ) :
-    (xs.filter keep).eraseDups = xs.eraseDups.filter keep := by
-  have inv (as acc : List ℕ) :
-      List.eraseDupsBy.loop (fun a b : ℕ => a == b) (as.filter keep) (acc.filter keep) =
-      (List.eraseDupsBy.loop (fun a b : ℕ => a == b) as acc).filter keep := by
-    induction as generalizing acc with
-    | nil => simp only [List.filter_nil, List.eraseDupsBy.loop, List.filter_reverse]
-    | cons a as ih =>
-      cases hk : keep a with
-      | true =>
-        have same := bounded_seen_eq keep a hk acc
-        cases seen : acc.any (fun b => a == b) with
-        | true =>
-          simpa only [List.filter_cons_of_pos hk, List.eraseDupsBy.loop, same, seen]
-            using ih acc
-        | false =>
-          simpa only [List.filter_cons_of_pos hk, List.eraseDupsBy.loop, same, seen]
-            using ih (a :: acc)
-      | false =>
-        have miss : ¬ keep a = true := by
-          intro h
-          rw [hk] at h
-          contradiction
-        cases seen : acc.any (fun b => a == b) with
-        | true =>
-          simpa only [List.filter_cons_of_neg miss, List.eraseDupsBy.loop, seen]
-            using ih acc
-        | false =>
-          simpa only [List.filter_cons_of_neg miss, List.eraseDupsBy.loop, seen]
-            using ih (a :: acc)
-  exact inv xs []
-
-private theorem bounded_flatMap_filter {α β : Type*} (keep : α → Bool)
-    (f : α → List β) (vanish : ∀ a, keep a = false → f a = []) (xs : List α) :
-    (xs.filter keep).flatMap f = xs.flatMap f := by
-  induction xs with
-  | nil => rfl
-  | cons a xs ih =>
-    cases h : keep a with
-    | true => simp only [List.filter_cons_of_pos h, List.flatMap_cons, ih]
-    | false =>
-      have miss : ¬ keep a = true := by
-        intro e
-        rw [h] at e
-        contradiction
-      simp only [List.filter_cons_of_neg miss, List.flatMap_cons, vanish a h, List.nil_append, ih]
 
 def boundedDivisorFit (U d : ℕ) : Bool := decide (d * 2 - 1 ≤ U)
 
-theorem choiceRange_fails_first (d N U : ℕ) (miss : boundedDivisorFit U d = false) :
-    choiceRange d N U exponentLimit 1 = [] := by
-  have outside : ¬ d * 2 - 1 ≤ U := by
-    intro inside
-    have yes : boundedDivisorFit U d = true := decide_eq_true inside
-    rw [miss] at yes
-    contradiction
-  change choiceRange d N U (59+1) 1 = []
-  rw [choiceRange, if_neg (by simpa only [pow_one] using outside)]
 
-def rawChoicesBounded (s : State) : List Choice :=
-  let U := cutoff s
-  (((divisorList s.tokens).filter (boundedDivisorFit U)).eraseDups).flatMap
-    (fun d => choiceRange d s.lower U exponentLimit 1)
 
-theorem rawChoicesBounded_eq (s : State) : rawChoicesBounded s = rawChoices s := by
-  let U := cutoff s
-  let ds := divisorList s.tokens
-  let keep := boundedDivisorFit U
-  let generate := fun d => choiceRange d s.lower U exponentLimit 1
-  change ((ds.filter keep).eraseDups).flatMap generate = ds.eraseDups.flatMap generate
-  exact (congrArg (fun zs : List ℕ => zs.flatMap generate)
-    (bounded_eraseDups_filter keep ds)).trans
-      (bounded_flatMap_filter keep generate
-        (fun d missed => choiceRange_fails_first d s.lower U missed) ds.eraseDups)
 
-def childrenFusedBounded (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  if stepGate s then
-    collectValidChildren (choiceActive composite s) (choiceValid s)
-      (fun c => c.child s) (rawChoicesBounded s)
-  else none
 
-theorem childrenFusedBounded_eq (composite : ℕ → Bool) (s : State) :
-    childrenFusedBounded composite s = children composite s := by
-  have e : childrenFusedBounded composite s = childrenFused composite s := by
-    unfold childrenFusedBounded childrenFused
-    rw [rawChoicesBounded_eq]
-  exact e.trans (childrenFused_eq composite s)
 
 end FleetCertificate
 
@@ -3570,20 +3046,9 @@ theorem roundedPure_eq_concretePureTable (N : ℕ) :
   · simpa only [pureRepresentative, concretePureTable, if_neg h0, if_neg h1, if_neg h2, if_neg h3, if_neg h4, if_neg h5, if_neg h6, if_pos h7] using pureEntry7
   simpa only [pureRepresentative, concretePureTable, if_neg h0, if_neg h1, if_neg h2, if_neg h3, if_neg h4, if_neg h5, if_neg h6, if_neg h7] using pureEntry8
 
-def leafOKLinearTable (s : State) : Bool :=
-  let nonpure := linearRounded s.tokens (linearIncrement isComposite s.lower (linearMinimum s.tokens))
-  let cap := ceilDiv (nonpure * concretePureTable s.lower) scale
-  decide (cap * s.needDen < scale * s.needNum)
 
-theorem leafOKLinearTable_sound (small : smallPureCheck isComposite = true)
-    (s : State) (accepted : leafOKLinearTable s = true) : ¬ Counterexample s := by
-  apply leafOKLinearDirect_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) small s
-  simpa only [leafOKLinearTable, leafOKLinearDirect, roundedPure_eq_concretePureTable] using accepted
 
 end FleetCertificate.ShortPureTable
-
-#print axioms FleetCertificate.ShortPureTable.roundedPure_eq_concretePureTable
-#print axioms FleetCertificate.ShortPureTable.leafOKLinearTable_sound
 
 end
 
@@ -3706,14 +3171,8 @@ end FleetCertificate.SharedPrice
 
 end
 
-
 section
 
-/- UNCOMPILED RESEARCH ALTERNATIVE. Requires Core/Engine, ChildrenFused,
-EagerChildren and BoundedChoices (only executable/equality parts). Bound the
-suffix once per input token, then form only products within the global cutoff.
-Zero factors are handled explicitly: every subset of the suffix contributes
-one zero in the include branch, including suffix products beyond the cutoff. -/
 namespace FleetCertificate
 
 /-- Reuse the same cutoff recursively. A positive token contributes only suffix
@@ -3816,28 +3275,9 @@ theorem boundedDivisorFit_iff (U d : ℕ) :
   have eq : d * 2 - 1 ≤ U ↔ d ≤ (U + 1) / 2 := by omega
   simp only [boundedDivisorFit, eq]
 
-def rawChoicesTruncated (s : State) : List Choice :=
-  let U := cutoff s
-  forceChildNat U (fun upper =>
-    (truncatedDivisors ((upper + 1) / 2) s.tokens).eraseDups.flatMap
-      (fun d => choiceRange d s.lower upper exponentLimit 1))
 
-theorem rawChoicesTruncated_eq (s : State) : rawChoicesTruncated s = rawChoices s := by
-  rw [← rawChoicesBounded_eq]
-  have fit : boundedDivisorFit (cutoff s) = fun d => decide (d ≤ (cutoff s + 1) / 2) :=
-    funext (boundedDivisorFit_iff (cutoff s))
-  simp only [rawChoicesTruncated, forceChildNat_eq, truncatedDivisors_eq,
-    rawChoicesBounded, fit]
 
-def childrenFusedTruncated (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  if stepGate s then collectValidChildren (choiceActive composite s) (choiceValid s)
-    (fun c => c.child s) (rawChoicesTruncated s)
-  else none
 
-theorem childrenFusedTruncated_eq (composite : ℕ → Bool) (s : State) :
-    childrenFusedTruncated composite s = children composite s := by
-  rw [← childrenFused_eq]
-  simp only [childrenFusedTruncated, rawChoicesTruncated_eq, childrenFused]
 
 end FleetCertificate
 
@@ -3845,10 +3285,6 @@ end
 
 section
 
-/- UNCOMPILED RESEARCH ALTERNATIVE. Requires Core, Engine, ChildrenFused and
-EagerChildren (only their executable/equality prefixes). Raw divisor/dyadic
-candidate generation, order and range are left unchanged. A precomputed
-threshold replaces the per-candidate abundance power/product test. -/
 namespace FleetCertificate
 
 /-- Zero denotes an impossible strict abundance comparison. Otherwise the
@@ -3909,20 +3345,7 @@ theorem choiceActiveAt_eq (composite : ℕ → Bool) (s : State) (c : Choice) :
     simp [choiceActiveAt, choiceActive, hc, choice_abundance_lower_iff, and_assoc,
       and_left_comm, and_comm]
 
-def childrenAbundanceFloor (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  if stepGate s then forceChildNat (cutoff s) (fun U =>
-    forceChildNat (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) (fun F =>
-      collectValidChildren (choiceActiveAt composite s.lower U F) (choiceValid s)
-        (fun c => c.child s) (rawChoices s)))
-  else none
 
-theorem childrenAbundanceFloor_eq (composite : ℕ → Bool) (s : State) :
-    childrenAbundanceFloor composite s = children composite s := by
-  have predicate : choiceActiveAt composite s.lower (cutoff s)
-      (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) = choiceActive composite s :=
-    funext (choiceActiveAt_eq composite s)
-  rw [← childrenFused_eq]
-  simp only [childrenAbundanceFloor, forceChildNat_eq, predicate, childrenFused]
 
 end FleetCertificate
 
@@ -3930,28 +3353,9 @@ end
 
 section
 
-/- Compose the separately checked truncated enumeration and abundance floor.
-    The cutoff is exposed once, before both candidate generation and testing. -/
 namespace FleetCertificate
 
-def childrenCombinedFast (bad : ℕ → Bool) (s : State) : Option (List State) :=
-  forceChildNat (cutoff s) (fun U =>
-    if decide (s.needDen < s.needNum ∧ U + 1 < 2 ^ exponentLimit ∧ U < huge ∧ 3 < s.lower) then
-      forceChildNat (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) (fun F =>
-        collectValidChildren (choiceActiveAt bad s.lower U F) (choiceValid s)
-          (fun c => c.child s) ((truncatedDivisors ((U + 1) / 2) s.tokens).eraseDups.flatMap
-            (fun d => choiceRange d s.lower U exponentLimit 1)))
-    else none)
 
-theorem childrenCombinedFast_eq (bad : ℕ → Bool) (s : State) :
-    childrenCombinedFast bad s = children bad s := by
-  have pred : choiceActiveAt bad s.lower (cutoff s)
-      (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) = choiceActive bad s :=
-    funext (choiceActiveAt_eq bad s)
-  have raw := rawChoicesTruncated_eq s
-  simp only [rawChoicesTruncated, forceChildNat_eq] at raw
-  rw [← childrenFused_eq]
-  simp only [childrenCombinedFast, forceChildNat_eq, pred, raw, childrenFused, stepGate] <;> rfl
 
 end FleetCertificate
 
@@ -3959,27 +3363,9 @@ end
 
 section
 
-/- UNCOMPILED NUMERICAL ALTERNATIVE. Requires Core, Engine, Bounds, and Linear.
-The singleton charge uses the dyadic floor and the generic reciprocal bound;
-no parent candidate is scanned. Token increments are added, not rounded in a
-product. A separate semantic proof justifies the cheaper comparison. -/
 namespace FleetCertificate
 
-def coarseSumIncrement (composite : ℕ → Bool) (N m q : ℕ) : ℕ :=
-  max (ceilDiv (2 * scale) (dyadicFloor composite q N - 1))
-    (ceilDiv scale (linearLower N m q - 1))
 
-def coarseSumTotal (composite : ℕ → Bool) (s : State) : ℕ :=
-  (s.tokens.map (coarseSumIncrement composite s.lower (linearMinimum s.tokens))).sum
-
-/-- If U is the sum of the S-scaled token increments, nonpure product ≤S/(S-U).
-The extra numerator unit in (P+1) covers the fixed correction in State.need. -/
-def leafOKCoarseSum (composite : ℕ → Bool) (s : State) : Bool :=
-  let U := coarseSumTotal composite s
-  let P := roundedPure composite s.lower
-  let T := 2 ^ s.exponent
-  let K := 9 * s.budget
-  decide (U < scale ∧ K ≤ 2 * T ∧ (P + 1) * T < K * (scale - U))
 
 end FleetCertificate
 
@@ -3987,10 +3373,6 @@ end
 
 section
 
-/- UNCOMPILED V3 REPLACEMENT for CoarseSumSemantics.lean (same public API). Uses CertificateCoarseSum, LinearLeafSemantics,
-LinearDirectSemantics and their mathematical dependencies. The cheap leaf is a
-sufficient cap using only the original dyadic scan and the universal charge
-bound; a code-1 leaf may still use the existing full direct producer. -/
 open scoped BigOperators Classical
 
 namespace FleetCertificate
@@ -4035,32 +3417,6 @@ theorem coarseSum_price (composite : ℕ → Bool) (r W : ℕ) (large : 1 < r)
   rw [generic, Nat.cast_add, add_div, div_self hs.ne']
   simpa only [add_comm] using add_le_add_left excess 1
 
-theorem coarseSumChecks_by_construction (composite : ℕ → Bool) (s : State)
-    (primes : ∀ q ∈ s.tokens, q.Prime) (large : 3 < s.lower) :
-    linearChecks composite s (linearMinimum s.tokens)
-      (coarseSumIncrement composite s.lower (linearMinimum s.tokens)) = true := by
-  let m := linearMinimum s.tokens
-  let W := coarseSumIncrement composite s.lower m
-  apply linear_all_intro
-  intro q hq
-  let r := dyadicFloor composite q s.lower
-  let L := linearLower s.lower m q
-  have rlarge : 1 < r := dyadicFloor_one_lt_of_token composite q s.lower (primes q hq)
-  have rden : 0 < r - 1 := by omega
-  have Lge : s.lower ≤ L := le_max_left _ _
-  have Lden : 0 < L - 1 := by omega
-  have first : ceilDiv (2 * scale) (r - 1) ≤ W q := le_max_left _ _
-  have second : ceilDiv scale (L - 1) ≤ W q := le_max_right _ _
-  have firstPaid := (ceilDiv_cover (2 * scale) (r - 1) rden).trans
-    (Nat.mul_le_mul_right (r - 1) first)
-  have secondPaid := (ceilDiv_cover scale (L - 1) Lden).trans
-    (Nat.mul_le_mul_right (L - 1) second)
-  have row : (decide (m ≤ q) && chargeCheck composite r (scale + W q) &&
-      decide (scale ≤ W q * (L - 1))) = true := by
-    simp only [Bool.and_eq_true]
-    exact ⟨⟨decide_eq_true (linearMinimum_le s.tokens q hq),
-      coarseSum_price composite r (W q) rlarge firstPaid⟩, decide_eq_true secondPaid⟩
-  exact row
 
 /-- Multiplying out shows that the omitted terms in
     product(1+x_i) * (1-sum x_i) ≤ 1 all have the favorable sign. -/
@@ -4230,15 +3586,6 @@ theorem Witness.false_of_checked_sum {s : State} (w : Witness s)
   have last : (P : ℚ) / D < s.need := (div_lt_div_iff₀ dpos hd).mpr crossedQ
   exact (not_lt_of_ge bound) ((w.need_lt_refined_terminals composite sound).trans' last)
 
-theorem leafOKCoarseSum_sound (composite : ℕ → Bool)
-    (sound : ∀ n, composite n = true → ¬ n.Prime)
-    (small : smallPureCheck composite = true) (s : State)
-    (accepted : leafOKCoarseSum composite s = true) : ¬ Counterexample s := by
-  rintro ⟨w⟩
-  exact w.false_of_checked_sum composite sound small (linearMinimum s.tokens)
-    (coarseSumIncrement composite s.lower (linearMinimum s.tokens))
-    (coarseSumChecks_by_construction composite s w.token_primes w.lower_large)
-    (of_decide_eq_true accepted)
 
 end FleetCertificate
 
@@ -4246,9 +3593,6 @@ end
 
 section
 
-/- UNCOMPILED HYBRID PRODUCER. The existing validated price table is reused
-rather than duplicated. On a cache hit the exact refined price is available
-without scanning; a miss uses the coarse charge and performs no parent scan. -/
 namespace FleetCertificate.SharedPrice
 
 def cacheCoarseIncrement (bad : ℕ → Bool) (t : PriceTree) (N m q : ℕ) : ℕ :=
@@ -4271,9 +3615,6 @@ end
 
 section
 
-/- UNCOMPILED. Requires CertificateCachedCoarseSum, the verified shared-price
-query API, and CoarseSumSemanticsV3 in place of the older CoarseSumSemantics.
-Cache soundness is used only on hits; misses use the universal coarse price. -/
 namespace FleetCertificate.SharedPrice
 
 theorem cacheCoarseChecks (bad : ℕ → Bool) (t : PriceTree) (valid : treeValid bad t = true)
@@ -4330,6 +3671,7 @@ theorem cacheCoarseSumLeaf_sound (bad : ℕ → Bool)
 end FleetCertificate.SharedPrice
 
 end
+
 section
 
 namespace FleetCertificate.SharedPrice
@@ -4380,22 +3722,606 @@ theorem hotHybridPureLeaf_sound (small : smallPureCheck isComposite = true) (s :
 
 end FleetCertificate.SharedPrice
 
-#print axioms FleetCertificate.SharedPrice.hotTable_valid
-#print axioms FleetCertificate.SharedPrice.hotPureLeaf_eq
-#print axioms FleetCertificate.SharedPrice.hotPureLeaf_sound
-
 end
-
-
-#print axioms FleetCertificate.childrenCombinedFast_eq
-#print axioms FleetCertificate.SharedPrice.hotHybridPureLeaf_sound
 
 section
 
-/- Optional zero-scan price tier. A validated table hit uses the exact price.
-On a miss use a conservative bound without evaluating any primality oracle or
-searching through powers. The cap at 2^100 handles arbitrary numerical states:
-the generic dyadic oracle has only 100 units of fuel. -/
+open scoped BigOperators
+
+namespace FleetFiniteExclusions
+
+def forbiddenFactors : Finset ℕ :=
+  {5, 7, 11, 13, 17, 19, 23, 29, 41, 43, 53, 59, 67, 71, 83, 139, 157, 199}
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem forbiddenFactors_spec :
+    ∀ q ∈ forbiddenFactors,
+      Nat.Prime q ∧ q ≤ 199 ∧ q ≠ 127 ∧ ¬ q ∣ 2 ∧ ¬ q ∣ 1062153 := by
+  decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem bounded_candidate_table :
+    ∀ r : Fin 414, Nat.Prime r.val → 199 ≤ r.val →
+      r.val = 281 ∨ r.val = 383 ∨ ∃ q ∈ forbiddenFactors, q ∣ r.val + 1 := by
+  decide +kernel
+
+theorem prime_dvd_product_iff (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ) :
+    q ∣ ∏ r ∈ R, r ↔ ∃ r ∈ R, q ∣ r := by
+  classical
+  induction R using Finset.induction_on with
+  | empty => simp [hq.not_dvd_one]
+  | @insert a R ha ih =>
+    rw [Finset.prod_insert ha, hq.dvd_mul, ih]
+    simp only [Finset.mem_insert]
+    constructor
+    · rintro (h | ⟨r, hr, h⟩)
+      · exact ⟨a, Or.inl rfl, h⟩
+      · exact ⟨r, Or.inr hr, h⟩
+    · rintro ⟨r, hr, h⟩
+      rcases hr with rfl | hr
+      · exact Or.inl h
+      · exact Or.inr ⟨r, hr, h⟩
+
+theorem prime_dvd_product_mem (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r) (hdiv : q ∣ ∏ r ∈ R, r) : q ∈ R := by
+  obtain ⟨r, hr, hqr⟩ := (prime_dvd_product_iff q hq R).mp hdiv
+  have hqeq : q = r := (Nat.prime_dvd_prime_iff_eq hq (hR r hr)).mp hqr
+  simpa [hqeq] using hr
+
+theorem prime_factor_succ_mem (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    {r q : ℕ} (hr : r ∈ R) (hq : Nat.Prime q)
+    (hq2 : ¬ q ∣ 2) (hqC : ¬ q ∣ 1062153) (hqr : q ∣ r + 1) : q ∈ R := by
+  have hdprod : q ∣ ∏ s ∈ R, (s + 1) :=
+    hqr.trans (Finset.dvd_prod_of_mem (fun s : ℕ => s + 1) hr)
+  have hdleft : q ∣ (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) :=
+    dvd_mul_of_dvd_right hdprod _
+  rw [heq] at hdleft
+  rcases hq.dvd_mul.mp hdleft with hdc | hdR
+  · rcases hq.dvd_mul.mp hdc with hd2 | hdC
+    · exact (hq2 (hq.dvd_of_dvd_pow hd2)).elim
+    · exact (hqC hdC).elim
+  · exact prime_dvd_product_mem q hq R hR hdR
+
+theorem no_199 (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (hlow : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) : 199 ∉ R := by
+  intro h199
+  have h5 : 5 ∈ R := prime_factor_succ_mem p R hR heq h199
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have := hlow 5 h5 (by norm_num)
+  omega
+
+theorem small_member_candidates (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (hlow : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    {r : ℕ} (hr : r ∈ R) (hr127 : r ≠ 127) (hr414 : r < 414) :
+    r = 281 ∨ r = 383 := by
+  have ht := bounded_candidate_table ⟨r, hr414⟩ (hR r hr) (hlow r hr hr127)
+  rcases ht with h281 | h383 | ⟨q, hq, hqr⟩
+  · exact Or.inl h281
+  · exact Or.inr h383
+  · obtain ⟨hqp, hqle, hq127, hq2, hqC⟩ := forbiddenFactors_spec q hq
+    have hqm := prime_factor_succ_mem p R hR heq hr hqp hq2 hqC hqr
+    have hqge := hlow q hqm hq127
+    have hqeq : q = 199 := by omega
+    subst q
+    exact (no_199 p R hR hlow heq hqm).elim
+
+end FleetFiniteExclusions
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetInitialSupport
+
+def no281State : FleetCertificate.State := ⟨[3, 3, 3, 3, 31, 47, 127], 27, 414⟩
+def with281State : FleetCertificate.State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
+
+/-- A positive exact balance excludes every element whose individual Euler
+    factor exceeds the available ratio. The coefficient check is purely finite
+    natural arithmetic and can be reused at other initial cutoffs. -/
+theorem member_lower_of_coefficient (p v c N : ℕ) (R : Finset ℕ)
+    (vp : v ≤ p) (positive : ∀ r ∈ R, 0 < r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - v) * c * (∏ r ∈ R, r))
+    (coefficient : ∀ r : ℕ, r < N → c * r < 2 ^ v * (r + 1)) :
+    ∀ r ∈ R, N ≤ r := by
+  classical
+  intro r hr
+  let A := ∏ s ∈ R.erase r, (s + 1)
+  let B := ∏ s ∈ R.erase r, s
+  let P := 2 ^ (p - v)
+  have bp : 0 < B := Finset.prod_pos
+    (fun s hs => positive s (Finset.mem_of_mem_erase hs))
+  have pp : 0 < P := by dsimp [P]; positivity
+  have ba : B ≤ A := FleetGapAfter383.prod_id_le_prod_succ (R.erase r)
+  have pb : 0 < P * B := Nat.mul_pos pp bp
+  have power : 2 ^ p = 2 ^ v * P := by
+    dsimp [P]
+    rw [← pow_add]
+    congr 1
+    omega
+  have left : (∏ s ∈ R, (s + 1)) = (r + 1) * A :=
+    (Finset.mul_prod_erase R (fun s : ℕ => s + 1) hr).symm
+  have right : (∏ s ∈ R, s) = r * B :=
+    (Finset.mul_prod_erase R (fun s : ℕ => s) hr).symm
+  have scalar : (2 ^ v * P + 1) * ((r + 1) * A) = P * c * (r * B) := by
+    simpa only [power, left, right] using balance
+  have bound : P * B * (2 ^ v * (r + 1)) ≤ P * B * (c * r) := by
+    calc
+      P * B * (2 ^ v * (r + 1)) = (2 ^ v * P) * ((r + 1) * B) := by ring
+      _ ≤ (2 ^ v * P) * ((r + 1) * A) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ ba)
+      _ ≤ (2 ^ v * P + 1) * ((r + 1) * A) :=
+        Nat.mul_le_mul_right _ (Nat.le_succ _)
+      _ = P * B * (c * r) := by rw [scalar]; ring
+  by_contra! small
+  have strict := Nat.mul_lt_mul_of_pos_left (coefficient r small) pb
+  omega
+
+theorem gap_no281_no383 (p : ℕ) (R : Finset ℕ)
+    (primes : ∀ r ∈ R, r.Prime)
+    (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (no281 : 281 ∉ R) (no383 : 383 ∉ R) :
+    ∀ r ∈ R.erase 127, 414 ≤ r := by
+  intro r hr
+  by_contra! small
+  have member := Finset.mem_of_mem_erase hr
+  have ne := Finset.ne_of_mem_erase hr
+  rcases FleetFiniteExclusions.small_member_candidates p R primes first_gap
+      balance member ne small with a | b
+  · exact no281 (a ▸ member)
+  · exact no383 (b ▸ member)
+
+theorem balance_after127 (p : ℕ) (R : Finset ℕ) (large : 27 ≤ p)
+    (member : 127 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    (2 ^ p + 1) * (∏ r ∈ R.erase 127, (r + 1)) =
+      2 ^ (p - 27) * 134893431 * (∏ r ∈ R.erase 127, r) := by
+  have reduced := FleetResidualStep.erase_balance p 20 7 1 1062153 127 R
+    (by decide) (by omega) member (by norm_num) (by simpa using balance)
+  norm_num at reduced
+  exact reduced
+
+theorem balance_after127_281 (p : ℕ) (R : Finset ℕ) (large : 28 ≤ p)
+    (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    (2 ^ p + 1) * (∏ r ∈ (R.erase 127).erase 281, (r + 1)) =
+      2 ^ (p - 28) * 268830171 * (∏ r ∈ (R.erase 127).erase 281, r) := by
+  have first := balance_after127 p R (by omega) member127 balance
+  have member : 281 ∈ R.erase 127 := by simp [member281]
+  have reduced := FleetResidualStep.erase_balance p 27 1 141 956691 281 (R.erase 127)
+    (by decide) (by omega) member (by norm_num) (by simpa using first)
+  norm_num at reduced
+  exact reduced
+
+theorem gap_after127_281 (p : ℕ) (R : Finset ℕ) (large : 28 ≤ p)
+    (positive : ∀ r ∈ R, 0 < r) (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    ∀ r ∈ (R.erase 127).erase 281, 681 ≤ r := by
+  apply member_lower_of_coefficient p 28 268830171 681 ((R.erase 127).erase 281)
+    large (fun r hr => positive r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr)))
+    (balance_after127_281 p R large member127 member281 balance)
+  intro r hr
+  norm_num
+  omega
+
+def no281_witness (p : ℕ) (R : Finset ℕ) (z : ℕ)
+    (pp : p.Prime) (big : FleetCertificate.huge ≤ p)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (member127 : 127 ∈ R) (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (no281 : 281 ∉ R) (no383 : 383 ∉ R)
+    (seed_member : z ∈ R) (seed_large : FleetCertificate.huge ≤ z)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (unique : ∀ r ∈ R, ∀ i ∈ R, ∀ j ∈ R,
+      r ∣ i + 1 → r ∣ j + 1 → i = j) :
+    FleetCertificate.Witness no281State := by
+  have cutoff : 1000 ≤ FleetCertificate.huge := by norm_num [FleetCertificate.huge]
+  have zne : z ≠ 127 := by omega
+  have reduced := balance_after127 p R (by omega) member127 balance
+  refine {
+    p := p
+    support := R.erase 127
+    reserved := z
+    p_prime := pp
+    p_large := big
+    exponent_small := by norm_num [no281State, FleetCertificate.huge]
+    lower_large := by norm_num [no281State]
+    token_primes := by norm_num [no281State]
+    support_primes := ?_
+    reserved_mem := Finset.mem_erase.mpr ⟨zne, seed_member⟩
+    reserved_large := seed_large
+    seed_three := seed
+    reserve_three := reserve
+    unique_parent := ?_
+    balance := ?_
+  }
+  · intro r hr
+    exact ⟨(primes r (Finset.mem_of_mem_erase hr)).1,
+      gap_no281_no383 p R (fun r hr => (primes r hr).1) first_gap balance no281 no383 r hr⟩
+  · intro r hr i hi j hj first second
+    exact unique r (Finset.mem_of_mem_erase hr) i (Finset.mem_of_mem_erase hi)
+      j (Finset.mem_of_mem_erase hj) first second
+  · exact reduced
+
+def with281_witness (p : ℕ) (R : Finset ℕ) (z : ℕ)
+    (pp : p.Prime) (big : FleetCertificate.huge ≤ p)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (seed_member : z ∈ R) (seed_large : FleetCertificate.huge ≤ z)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (unique : ∀ r ∈ R, ∀ i ∈ R, ∀ j ∈ R,
+      r ∣ i + 1 → r ∣ j + 1 → i = j) :
+    FleetCertificate.Witness with281State := by
+  have cutoff : 1000 ≤ FleetCertificate.huge := by norm_num [FleetCertificate.huge]
+  have zne127 : z ≠ 127 := by omega
+  have zne281 : z ≠ 281 := by omega
+  have reduced := balance_after127_281 p R (by omega) member127 member281 balance
+  refine {
+    p := p
+    support := (R.erase 127).erase 281
+    reserved := z
+    p_prime := pp
+    p_large := big
+    exponent_small := by norm_num [with281State, FleetCertificate.huge]
+    lower_large := by norm_num [with281State]
+    token_primes := by norm_num [with281State]
+    support_primes := ?_
+    reserved_mem := Finset.mem_erase.mpr ⟨zne281, Finset.mem_erase.mpr ⟨zne127, seed_member⟩⟩
+    reserved_large := seed_large
+    seed_three := seed
+    reserve_three := reserve
+    unique_parent := ?_
+    balance := ?_
+  }
+  · intro r hr
+    exact ⟨(primes r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr))).1,
+      gap_after127_281 p R (by omega) (fun r hr => (primes r hr).1.pos)
+        member127 member281 balance r hr⟩
+  · intro r hr i hi j hj first second
+    exact unique r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr))
+      i (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hi))
+      j (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hj)) first second
+  · exact reduced
+
+end FleetInitialSupport
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetInitialSupport
+
+theorem no383_root_split (p : ℕ) (pp : p.Prime) (big : 2 ^ 200 ≤ p)
+    (pm : p % 3 = 2) (R : Finset ℕ)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (member127 : 127 ∈ R) (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (no383 : 383 ∉ R) :
+    (281 ∉ R ∧ FleetCertificate.Counterexample no281State) ∨
+      (281 ∈ R ∧ FleetCertificate.Counterexample with281State) := by
+  have large : 20000 < p := (show 20000 < 2 ^ 200 by norm_num).trans_le big
+  have regular : ∀ r ∈ R, r.Prime ∧ 2 < r ∧ ¬ r ∣ 1062153 := by
+    intro r hr
+    have rp := (primes r hr).1
+    have lower := (primes r hr).2
+    refine ⟨rp, by omega, ?_⟩
+    intro divisor
+    change r ∣ 3 ^ 6 * 31 * 47 at divisor
+    rcases rp.dvd_mul.mp divisor with h | h
+    · rcases rp.dvd_mul.mp h with h | h
+      · have bound := Nat.le_of_dvd (by decide : 0 < 3) (rp.dvd_of_dvd_pow h)
+        omega
+      · have bound := Nat.le_of_dvd (by decide : 0 < 31) h
+        omega
+    · have bound := Nat.le_of_dvd (by decide : 0 < 47) h
+      omega
+  have unique :=
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1.unique_parent
+      regular (by decide : 0 < 1062153) (by positivity : 0 < 2 ^ p + 1) balance
+  obtain ⟨⟨z, member, _seed_divisor, order, residue, _class⟩, _second⟩ :=
+    ResidualRoots.window_support p R pp large pm (fun r hr => (primes r hr).1) balance
+  have order_lower := Nat.le_of_dvd
+    (Nat.sub_pos_of_lt (primes z member).1.one_lt) order
+  have seed_large : FleetCertificate.huge ≤ z := by
+    change 2 ^ 200 ≤ z
+    omega
+  have odd := pp.odd_of_ne_two (by omega)
+  have seed : 3 ∣ 2 ^ p + 1 := by simpa using odd.nat_add_dvd_pow_add_pow 2 1
+  have reserve : 3 ∣ z + 1 := by omega
+  by_cases member281 : 281 ∈ R
+  · exact Or.inr ⟨member281, ⟨with281_witness p R z pp big primes
+      member127 member281 balance member seed_large seed reserve unique⟩⟩
+  · exact Or.inl ⟨member281, ⟨no281_witness p R z pp big primes member127 first_gap
+      balance member281 no383 member seed_large seed reserve unique⟩⟩
+
+/-- Closing the two concrete finite-certificate roots proves the exact upstream
+    H2, including its gap conclusion, with no additional hypothesis on p or R. -/
+theorem solution_of_root_exclusions
+    (no_left : ¬ FleetCertificate.Counterexample no281State)
+    (no_right : ¬ FleetCertificate.Counterexample with281State) :
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2.H2 := by
+  intro p pp big pm R primes balance member127 first_gap
+  have member383 : 383 ∈ R := by
+    by_contra no383
+    rcases no383_root_split p pp big pm R primes balance member127 first_gap no383 with
+      ⟨_, left⟩ | ⟨_, right⟩
+    · exact no_left left
+    · exact no_right right
+  refine ⟨member383, ?_⟩
+  exact FleetGapAfter383.gap_after_383 p R
+    ((show 20 ≤ 2 ^ 200 by norm_num).trans big)
+    (fun r hr => (primes r hr).1.pos) member127 member383 balance
+
+end FleetInitialSupport
+
+end
+
+section
+
+section
+
+namespace FleetCertificate.PowerBands
+
+structure Band where
+  top : ℕ
+  powers : List ℕ
+
+/-- Every skipped exponent up to top has a proved compositeness witness. -/
+def validBand (bad : ℕ → Bool) (d : ℕ) (b : Band) : Bool :=
+  (List.range b.top).all (fun k => decide (k+1 ∈ b.powers) || bad (d * 2^(k+1)-1))
+
+theorem power_mem (bad : ℕ → Bool) (sound : ∀ n, bad n = true → ¬ n.Prime)
+    (d a : ℕ) (b : Band) (valid : validBand bad d b = true)
+    (pos : 0 < a) (top : a ≤ b.top) (prime : (d*2^a-1).Prime) : a ∈ b.powers := by
+  cases a with
+  | zero => omega
+  | succ k =>
+    have hit := all_true_of_mem _ _ valid (List.mem_range.mpr (show k < b.top by omega))
+    have h : decide (k+1 ∈ b.powers) = true ∨ bad (d*2^(k+1)-1) = true := by
+      simpa only [Bool.or_eq_true] using hit
+    exact h.elim of_decide_eq_true (fun x => False.elim (sound _ x prime))
+
+inductive Table where
+  | empty
+  | node (d : ℕ) (b : Band) (l r : Table)
+
+def valid (bad : ℕ → Bool) : Table → Bool
+  | .empty => true
+  | .node d b l r => validBand bad d b && valid bad l && valid bad r
+
+def get (d : ℕ) : Table → Option Band
+  | .empty => none
+  | .node k b l r => if d < k then get d l else if k < d then get d r else some b
+
+theorem get_valid (bad : ℕ → Bool) (d : ℕ) (tab : Table) (h : valid bad tab = true)
+    (b : Band) (eq : get d tab = some b) : validBand bad d b = true := by
+  induction tab with
+  | empty => simp [get] at eq
+  | node k c l r hl hr =>
+    simp only [valid, Bool.and_eq_true] at h
+    by_cases less : d < k
+    · exact hl h.1.2 (by simpa only [get, if_pos less] using eq)
+    · by_cases more : k < d
+      · exact hr h.2 (by simpa only [get, if_neg less, if_pos more] using eq)
+      · have same : d = k := by omega
+        subst k
+        have bc : c = b := Option.some.inj (by simpa only [get, if_neg less, if_neg more] using eq)
+        simpa only [← bc] using h.1.1
+
+def powersFor (tab : Table) (d N U : ℕ) : List Choice :=
+  match get d tab with
+  | none => choiceRange d N U exponentLimit 1
+  | some b =>
+    if U < d * 2^(b.top+1)-1 then
+      (b.powers.filter (fun a => let r := d*2^a-1; decide (N ≤ r ∧ r ≤ U))).map (fun a => ⟨d,a⟩)
+    else choiceRange d N U exponentLimit 1
+
+theorem powersFor_complete (bad : ℕ → Bool) (sound : ∀ n, bad n = true → ¬ n.Prime)
+    (t : Table) (h : valid bad t = true) (d a N U : ℕ)
+    (pos : 0 < a) (bound : a ≤ exponentLimit) (lo : N ≤ d * 2^a - 1)
+    (hi : d * 2^a - 1 ≤ U) (pp : (d * 2^a - 1).Prime) :
+    (⟨d,a⟩ : Choice) ∈ powersFor t d N U := by
+  have ordinary := choiceRange_complete d N U exponentLimit 1 a (by omega) (by omega) lo hi
+  cases eq : get d t with
+  | none => simpa only [powersFor, eq] using ordinary
+  | some b =>
+    by_cases use : U < d * 2^(b.top+1)-1
+    · have fits : a ≤ b.top := by
+        by_contra! contrary
+        have p := Nat.pow_le_pow_right (by decide : 0 < 2) (show b.top+1 ≤ a by omega)
+        have cross := Nat.sub_le_sub_right (Nat.mul_le_mul_left d p) 1
+        omega
+      have inband := power_mem bad sound d a b (get_valid bad d t h b eq) pos fits pp
+      simp only [powersFor, eq, if_pos use, List.mem_map, List.mem_filter]
+      exact ⟨a, ⟨inband, decide_eq_true ⟨lo, hi⟩⟩, rfl⟩
+    · simpa only [powersFor, eq, if_neg use] using ordinary
+
+def divisorPowers (t : Table) (s : State) : List Choice :=
+  let U := cutoff s
+  ((divisorList s.tokens).filter (boundedDivisorFit U)).eraseDups.flatMap (fun d =>
+    powersFor t d s.lower U)
+
+theorem divisorPowers_complete (bad : ℕ → Bool) (sound : ∀ n, bad n = true → ¬ n.Prime)
+    (t : Table) (valid : PowerBands.valid bad t = true) (s : State) (d a : ℕ)
+    (member : d ∈ divisorList s.tokens) (pos : 0 < a) (bound : a ≤ exponentLimit)
+    (lo : s.lower ≤ d * 2^a - 1) (hi : d * 2^a - 1 ≤ cutoff s)
+    (pp : (d * 2^a - 1).Prime) : (⟨d,a⟩ : Choice) ∈ divisorPowers t s := by
+  have pow : 2^1 ≤ (2:ℕ)^a := Nat.pow_le_pow_right (by decide) (by omega)
+  have fit : boundedDivisorFit (cutoff s) d = true := by
+    apply decide_eq_true
+    change d * 2^1 - 1 ≤ cutoff s
+    exact (Nat.sub_le_sub_right (Nat.mul_le_mul_left d pow) 1).trans hi
+  apply List.mem_flatMap.mpr
+  refine ⟨d, ?_, powersFor_complete bad sound t valid d a s.lower (cutoff s) pos bound lo hi pp⟩
+  have inList : d ∈ (divisorList s.tokens).filter (boundedDivisorFit (cutoff s)) := List.mem_filter.mpr ⟨member,fit⟩
+  simpa using inList
+
+end FleetCertificate.PowerBands
+
+end
+
+section
+
+namespace FleetCertificate
+
+def coveredChildren (composite : ℕ → Bool) (gen : State → List Choice) (s : State) :
+    Option (List State) :=
+  if stepGate s then collectValidChildren (choiceActive composite s) (choiceValid s)
+    (fun c => c.child s) (gen s) else none
+
+private theorem coveredChildren_checked (composite : ℕ → Bool) (gen : State → List Choice)
+    (s : State) (cs : List State) (h : coveredChildren composite gen s = some cs) :
+    stepGate s = true ∧
+    (gen s).all (fun c => if choiceActive composite s c then choiceValid s c else true) = true ∧
+    ((gen s).filter (choiceActive composite s)).map (fun c => c.child s) = cs := by
+  unfold coveredChildren at h
+  cases gate : stepGate s with
+  | false => simp [gate] at h
+  | true =>
+    simp only [gate, if_true, collectValidChildren_eq] at h
+    split at h
+    next ok => exact ⟨rfl,ok,Option.some.inj h⟩
+    next => contradiction
+
+theorem coveredChildren_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (gen : State → List Choice)
+    (covers : ∀ s d a, d ∈ divisorList s.tokens → 0 < a → a ≤ exponentLimit →
+      s.lower ≤ d * 2^a - 1 → d * 2^a - 1 ≤ cutoff s → (d * 2^a - 1).Prime →
+      (⟨d,a⟩ : Choice) ∈ gen s) (s : State) (cs : List State)
+    (accepted : coveredChildren composite gen s = some cs) (counterexample : Counterexample s) :
+    ∃ t ∈ cs, Counterexample t := by
+  obtain ⟨w⟩ := counterexample
+  have parts := coveredChildren_checked composite gen s cs accepted
+  have gate := parts.1
+  have gateFacts : s.needDen < s.needNum ∧ cutoff s + 1 < 2 ^ exponentLimit ∧
+      cutoff s < huge ∧ 3 < s.lower := of_decide_eq_true gate
+  have nonempty : w.support.Nonempty := ⟨w.reserved, w.reserved_mem⟩
+  let r := w.support.min' nonempty
+  have member : r ∈ w.support := w.support.min'_mem nonempty
+  have minimum : ∀ q ∈ w.support, r ≤ q := fun q hq => w.support.min'_le q hq
+  have upper := w.minimum_le_cutoff r minimum gateFacts.1
+  have small : r < huge := upper.trans_lt gateFacts.2.2.1
+  have distinct : w.reserved ≠ r := by have := w.reserved_large; omega
+  obtain ⟨a, d, apos, dpos, _dodd, form, divides⟩ :=
+    FleetMinimumTerminal.minimum_dyadic_extraction w.p s.exponent s.budget w.support
+      r w.reserved w.primes_three member minimum w.reserved_mem distinct
+      w.seed_three w.reserve_three w.balance
+  have enumerated : d ∈ divisorList s.tokens :=
+    divisorList_complete s.tokens w.token_primes divides
+  have powbound : 2 ^ a < 2 ^ exponentLimit := by
+    have lower : 2 ^ a ≤ 2 ^ a * d := by
+      simpa only [Nat.mul_one] using
+        Nat.mul_le_mul_left (2 ^ a) (Nat.succ_le_of_lt dpos)
+    rw [← form] at lower
+    exact lower.trans_lt ((Nat.succ_le_succ upper).trans_lt gateFacts.2.1)
+  have amax : a < exponentLimit := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp powbound
+  let c : Choice := ⟨d, a⟩
+  have value : c.value = r := by dsimp [c, Choice.value]; rw [Nat.mul_comm d]; omega
+  have raw : c ∈ gen s := covers s d a enumerated apos (by omega)
+      (by simpa only [← value, c, Choice.value] using (w.support_primes r member).2)
+      (by simpa only [← value, c, Choice.value] using upper)
+      (by simpa only [← value, c, Choice.value] using (w.support_primes r member).1)
+  have live : composite r = false := composite_false_of_prime composite sound r
+    (w.support_primes r member).1
+  have abundant := w.choice_abundance r a d member dpos form
+  have active : choiceActive composite s c = true := by
+    apply decide_eq_true
+    rw [value]
+    exact ⟨(w.support_primes r member).2, upper, live, abundant⟩
+  have row := all_true_of_mem _ _ parts.2.1 raw
+  have good : choiceValid s c = true := by simpa only [active, if_true] using row
+  have valid := choice_valid_facts s c good
+  have next := w.erase r a d (c.rest s) member small form dpos valid.2.2.1.symm
+    valid.2.2.2.2 valid.2.2.2.1
+    (fun q hq => by
+      obtain ⟨ne, hq⟩ := Finset.mem_erase.mp hq
+      have lower := minimum q hq
+      omega)
+  have belongs : c.child s ∈ cs := by
+    rw [← parts.2.2]
+    exact List.mem_map.mpr ⟨c, List.mem_filter.mpr ⟨raw, active⟩, rfl⟩
+  refine ⟨c.child s, belongs, ?_⟩
+  have same : c.child s = ⟨r :: c.rest s, s.exponent + a, r + 1⟩ := by
+    simp only [Choice.child, value, c]
+  rw [same]
+  exact ⟨next⟩
+
+end FleetCertificate
+
+end
+
+section
+
+namespace FleetCertificate.PowerBands
+open W20ShortFactorDispatch
+def popularBands : Table := (.node 262111 ⟨28,[1,21]⟩ (.node 8191 ⟨28,[1,5,7]⟩ (.node 1151 ⟨29,[2,10]⟩ (.node 751 ⟨24,[3,13,21]⟩ (.node 127 ⟨41,[1,25]⟩ (.node 3 ⟨43,[1,2,3,4,6,7,11,18,34,38,43]⟩ (.node 1 ⟨48,[1,2,3,5,7,13,17,19,31]⟩ .empty .empty) (.node 9 ⟨35,[1,3,4,7,13,15,21]⟩ .empty .empty)) (.node 381 ⟨33,[1,2,7,9,11,17,21,27]⟩ (.node 281 ⟨38,[2,38]⟩ .empty .empty) .empty)) (.node 991 ⟨32,[3,11]⟩ (.node 843 ⟨35,[2,4,6,7,10,20,24,28]⟩ (.node 761 ⟨36,[22,30]⟩ .empty .empty) .empty) (.node 1143 ⟨21,[4,12,19]⟩ (.node 1123 ⟨28,[7,19]⟩ .empty .empty) .empty))) (.node 6007 ⟨24,[13]⟩ (.node 3369 ⟨22,[1,3,9,13,15]⟩ (.node 2251 ⟨23,[5]⟩ (.node 1523 ⟨25,[2,14,24]⟩ .empty .empty) (.node 2283 ⟨24,[4,7,8,22]⟩ .empty .empty)) (.node 4603 ⟨26,[]⟩ (.node 3967 ⟨32,[1,5,9,17]⟩ .empty .empty) .empty)) (.node 6737 ⟨22,[2,4]⟩ (.node 6143 ⟨25,[2,8,12,14]⟩ (.node 6091 ⟨30,[5,11,19,23,29]⟩ .empty .empty) .empty) (.node 7933 ⟨31,[3,7]⟩ (.node 7927 ⟨28,[21,25]⟩ .empty .empty) .empty)))) (.node 53951 ⟨29,[10]⟩ (.node 24573 ⟨24,[3,16,24]⟩ (.node 23781 ⟨24,[6]⟩ (.node 16381 ⟨29,[11]⟩ (.node 11901 ⟨23,[1,11,23]⟩ .empty .empty) (.node 18429 ⟨19,[1,7,19]⟩ .empty .empty)) (.node 24571 ⟨31,[5,23]⟩ (.node 23799 ⟨23,[3,5,13]⟩ .empty .empty) .empty)) (.node 36857 ⟨24,[4,10,12,18]⟩ (.node 35687 ⟨23,[4]⟩ (.node 26947 ⟨32,[9,21]⟩ .empty .empty) .empty) (.node 49143 ⟨23,[3,23]⟩ (.node 48767 ⟨27,[6,26]⟩ .empty .empty) .empty))) (.node 142621 ⟨19,[3]⟩ (.node 73713 ⟨25,[6,7,11,12,15,22]⟩ (.node 63487 ⟨21,[]⟩ (.node 63463 ⟨24,[]⟩ .empty .empty) .empty) (.node 131071 ⟨30,[5,9,19,23]⟩ (.node 126943 ⟨31,[7,11,15]⟩ .empty .empty) .empty)) (.node 194911 ⟨15,[7]⟩ (.node 146301 ⟨21,[1,5,11,19]⟩ (.node 143743 ⟨29,[3,27]⟩ .empty .empty) .empty) (.node 196583 ⟨23,[4,12]⟩ (.node 195071 ⟨19,[6]⟩ .empty .empty) .empty))))) (.node 2080387 ⟨14,[5,13]⟩ (.node 1007491 ⟨21,[7,21]⟩ (.node 589711 ⟨20,[1,9]⟩ (.node 503809 ⟨19,[5]⟩ (.node 393213 ⟨25,[10,18,19]⟩ (.node 380829 ⟨19,[7]⟩ .empty .empty) (.node 431229 ⟨18,[4,11,16]⟩ .empty .empty)) (.node 524287 ⟨26,[1,5]⟩ (.node 524221 ⟨27,[19,27]⟩ .empty .empty) .empty)) (.node 786333 ⟨18,[7,15]⟩ (.node 786271 ⟨22,[11,17]⟩ (.node 780287 ⟨17,[8]⟩ .empty .empty) .empty) (.node 1006729 ⟨17,[1,7,9,17]⟩ (.node 786431 ⟨25,[]⟩ .empty .empty) .empty))) (.node 1149943 ⟨18,[3,15]⟩ (.node 1048447 ⟨26,[1,13,17]⟩ (.node 1040257 ⟨18,[17]⟩ (.node 1015423 ⟨18,[3]⟩ .empty .empty) .empty) (.node 1140967 ⟨17,[9]⟩ (.node 1048573 ⟨25,[11,23]⟩ .empty .empty) .empty)) (.node 1572663 ⟨19,[]⟩ (.node 1572607 ⟨21,[13]⟩ (.node 1179421 ⟨17,[1,5]⟩ .empty .empty) .empty) (.node 2031103 ⟨21,[3]⟩ (.node 1572861 ⟨21,[1,9,11,19]⟩ .empty .empty) .empty)))) (.node 16248703 ⟨17,[7]⟩ (.node 3449829 ⟨15,[1,8]⟩ (.node 3145341 ⟨22,[1,7,18,21]⟩ (.node 2358841 ⟨22,[3,15]⟩ (.node 2096893 ⟨23,[]⟩ .empty .empty) (.node 3121087 ⟨24,[]⟩ .empty .empty)) (.node 3145721 ⟨18,[6]⟩ (.node 3145719 ⟨22,[1,11,13]⟩ .empty .empty) .empty)) (.node 8123383 ⟨21,[]⟩ (.node 6904451 ⟨22,[22]⟩ (.node 4194271 ⟨25,[3,15]⟩ .empty .empty) .empty) (.node 12582813 ⟨14,[7,8]⟩ (.node 9199543 ⟨21,[]⟩ .empty .empty) .empty))) (.node 33554167 ⟨21,[5]⟩ (.node 16777183 ⟨22,[]⟩ (.node 16646017 ⟨15,[1,9]⟩ (.node 16248823 ⟨19,[]⟩ .empty .empty) .empty) (.node 33548287 ⟨21,[]⟩ (.node 25161727 ⟨15,[]⟩ .empty .empty) .empty)) (.node 536866807 ⟨17,[17]⟩ (.node 67108351 ⟨18,[3,15]⟩ (.node 66584449 ⟨12,[]⟩ .empty .empty) .empty) (.node 2147483647 ⟨17,[]⟩ (.node 2147477503 ⟨16,[15]⟩ .empty .empty) .empty))))))
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+theorem popularBands_valid : valid isComposite popularBands = true := by decide +kernel
+theorem fastChildren_sound (s : State) (cs : List State)
+    (ok : coveredChildren isComposite (divisorPowers popularBands) s = some cs) (h : Counterexample s) :
+    ∃ t ∈ cs, Counterexample t :=
+  coveredChildren_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) _
+    (divisorPowers_complete isComposite (@W20ShortFactorDispatch.isComposite_sound) popularBands popularBands_valid) s cs ok h
+end FleetCertificate.PowerBands
+
+end
+
+section
+
+namespace FleetCertificate.PowerBands
+open W20ShortFactorDispatch
+def maskedChildren (s : State) : Option (List State) :=
+  forceChildNat (cutoff s) (fun U =>
+    if decide (s.needDen < s.needNum ∧ U+1 < 2^exponentLimit ∧ U < huge ∧ 3 < s.lower) then
+      forceChildNat (abundanceFloor (2^s.exponent) (9*s.budget)) (fun F =>
+        collectValidChildren (choiceActiveAt isComposite s.lower U F) (choiceValid s)
+          (fun c => c.child s) ((truncatedDivisors ((U+1)/2) s.tokens).eraseDups.flatMap
+            (fun d => powersFor popularBands d s.lower U)))
+    else none)
+
+theorem maskedChildren_sound (s : State) (cs : List State)
+    (ok : maskedChildren s = some cs) (bad : Counterexample s) : ∃ t ∈ cs, Counterexample t := by
+  have pred : choiceActiveAt isComposite s.lower (cutoff s)
+      (abundanceFloor (2^s.exponent) (9*s.budget)) = choiceActive isComposite s :=
+    funext (choiceActiveAt_eq isComposite s)
+  have fit : boundedDivisorFit (cutoff s) = fun d => decide (d ≤ (cutoff s+1)/2) :=
+    funext (boundedDivisorFit_iff (cutoff s))
+  apply fastChildren_sound s cs _ bad
+  simpa only [maskedChildren, coveredChildren, forceChildNat_eq, pred, truncatedDivisors_eq,
+    divisorPowers, fit, stepGate] using ok
+
+end FleetCertificate.PowerBands
+
+end
+
+section
+
 namespace FleetCertificate.SharedPrice
 
 private theorem zeroScan_stop_or_exhaust (p : ℕ → Bool) (fuel start : ℕ) :
@@ -4515,9 +4441,6 @@ end
 
 section
 
-/- Append after the checked hot-table, short pure cap, additive hybrid and
-full direct hot leaf. The second opcode selects a disjunction; it evaluates
-the full leaf only after the hybrid leaf fails. -/
 namespace FleetCertificate.SharedPrice
 open W20ShortFactorDispatch
 
@@ -4548,35 +4471,33 @@ end FleetCertificate.SharedPrice
 
 end
 
-#print axioms FleetCertificate.SharedPrice.zeroScanFloor_le
+
+#print axioms FleetCertificate.PowerBands.maskedChildren_sound
 #print axioms FleetCertificate.SharedPrice.hotZeroScanPureLeaf_sound
 #print axioms FleetCertificate.SharedPrice.hotAdaptivePureLeaf_sound
-
-section
-
 namespace FleetCertificate.ForestChunks
 open W20ShortFactorDispatch
 private def Safe (s : State) : Prop := ¬ Counterexample s
 private def Every (xs : List State) : Prop := ∀ s ∈ xs, Safe s
-private theorem singleton {s : State} (h : Safe s) : Every [s] := by
+private theorem sg {s : State} (h : Safe s) : Every [s] := by
   intro t ht
   rcases List.mem_singleton.mp ht with rfl
   exact h
-private theorem join {xs ys : List State} (a : Every xs) (b : Every ys) :
+private theorem jn {xs ys : List State} (a : Every xs) (b : Every ys) :
     Every (xs ++ ys) := by
   intro s hs
   rcases List.mem_append.mp hs with h | h
   · exact a s h
   · exact b s h
-private def B := eagerChildrenWith (childrenCombinedFast isComposite)
+private def B := eagerChildrenWith PowerBands.maskedChildren
 private def L0 := SharedPrice.hotZeroScanPureLeaf
 private def L1 := SharedPrice.hotAdaptivePureLeaf
 private theorem B_sound (s : State) (cs : List State)
     (accepted : B s = some cs) (bad : Counterexample s) : ∃ t ∈ cs, Counterexample t := by
-  have eq : B s = children isComposite s :=
-    (eagerChildrenWith_eq (childrenCombinedFast isComposite) s).trans (childrenCombinedFast_eq isComposite s)
-  exact children_sound isComposite (@W20ShortFactorDispatch.isComposite_sound)
-    s cs (eq.symm.trans accepted) bad
+  have h : PowerBands.maskedChildren s = some cs :=
+    (eagerChildrenWith_eq PowerBands.maskedChildren s).symm.trans accepted
+  exact PowerBands.maskedChildren_sound s cs h bad
+
 private theorem sm : smallPureCheck isComposite = true := by decide +kernel
 private theorem block (ops : List ℕ) (xs : List State)
     (h : checkPlan L0 L1 B ops xs = true) : Every xs :=
@@ -4589,166 +4510,658 @@ private theorem split (s : State) {xs : List State} (h : Every xs)
   intro bad
   obtain ⟨t, ht, next⟩ := B_sound s xs v bad
   exact h t ht next
-#print axioms singleton
-#print axioms join
-#print axioms B_sound
-#print axioms sm
-#print axioms block
-#print axioms split
 
 
 
 
 
 
-private def a1 : State := ⟨[751,3,3,3,3,31,127],31,752⟩
-private def a2 : State := ⟨[991,751,3,3,3,3,127],36,992⟩
-private def a3 : State := ⟨[3967,751,3,3,3,3,127],38,3968⟩
-private def a4 : State := ⟨[761,751,3,3,3,31],32,762⟩
-private def a5 : State := ⟨[991,761,751,3,3,3],37,992⟩
-private def a6 : State := ⟨[8191,991,761,751,3,3,3],50,8192⟩
-private def a7 : State := ⟨[6143,991,761,751,3,3],48,6144⟩
-private def a8 : State := ⟨[1151,991,761,751,3],44,1152⟩
-private def a9 : State := ⟨[8191,1151,991,761,751,3],57,8192⟩
-private def a10 : State := ⟨[6143,1151,991,761,751],55,6144⟩
-private def a11 : State := ⟨[6007,1151,991,761,3],47,6008⟩
-private def a12 : State := ⟨[8191,6007,1151,991,761,3],60,8192⟩
-private def a13 : State := ⟨[6143,6007,1151,991,761],58,6144⟩
-private def a14 : State := ⟨[8191,6143,6007,1151,991,761],71,8192⟩
-private def a15 : State := ⟨[131071,8191,6143,6007,1151,991,761],88,131072⟩
-private def a16 : State := ⟨[24571,8191,6007,1151,991,761],73,24572⟩
-private def a17 : State := ⟨[131071,24571,8191,6007,1151,991,761],90,131072⟩
-private def a18 : State := ⟨[2029567,131071,24571,8191,6007,1151,761],101,2029568⟩
-private def a19 : State := ⟨[1178623,131071,24571,8191,6007,991,761],100,1178624⟩
-private def a20 : State := ⟨[1751821,131071,24571,8191,6007,991],91,1751822⟩
-private def a21 : State := ⟨[4562563,131071,24571,8191,6007,761],92,4562564⟩
-private def a22 : State := ⟨[1048447,131071,24571,6007,1151,991,761],97,1048448⟩
-private def a23 : State := ⟨[28029151,1048447,131071,24571,6007,991],102,28029152⟩
-private def a24 : State := ⟨[4562563,1048447,131071,24571,6007,761],99,4562564⟩
-private def a25 : State := ⟨[49209343,1048447,131071,24571,1151,991,761],110,49209344⟩
-private def a26 : State := ⟨[18285307,1048447,131071,24571,1151,991],99,18285308⟩
-private def a27 : State := ⟨[4194271,1048447,24571,6007,1151,991,761],102,4194272⟩
-private def a28 : State := ⟨[4194271,24571,8191,6007,1151,991,761],95,4194272⟩
-private def a29 : State := ⟨[524287,24571,8191,6007,1151,991,761],92,524288⟩
-private def a30 : State := ⟨[1178623,24571,8191,6007,991,761],83,1178624⟩
-private def a31 : State := ⟨[1751821,24571,8191,6007,991],74,1751822⟩
-private def a32 : State := ⟨[262111,24571,6007,1151,991,761],78,262112⟩
-private def a33 : State := ⟨[1048447,24571,6007,1151,991,761],80,1048448⟩
-private def a34 : State := ⟨[786271,8191,6007,1151,991,761],78,786272⟩
-private def a35 : State := ⟨[262111,6143,6007,1151,991,761],76,262112⟩
-private def a36 : State := ⟨[7927,6143,6007,1151,761],61,7928⟩
-private def a37 : State := ⟨[24571,6007,1151,991,761],60,24572⟩
-private def a38 : State := ⟨[36527,6007,1151,991],51,36528⟩
-private def a39 : State := ⟨[7927,6007,1151,761,3],50,7928⟩
-private def a40 : State := ⟨[9011,1151,991,761],46,9012⟩
-private def a41 : State := ⟨[7927,1151,761,751,3],47,7928⟩
-private def a42 : State := ⟨[4603,991,761,751,3],46,4604⟩
-private def a43 : State := ⟨[6911,991,761,751],45,6912⟩
-private def a44 : State := ⟨[6007,991,761,3,3,3],40,6008⟩
-private def a45 : State := ⟨[9011,991,761,3,3],39,9012⟩
-private def a46 : State := ⟨[7927,761,751,3,3,3],40,7928⟩
-private def a47 : State := ⟨[3967,761,751,3,3,3],39,3968⟩
-private def a48 : State := ⟨[6143,761,751,3,3,31],43,6144⟩
-private def a49 : State := ⟨[1487,761,751,3,3],36,1488⟩
-private def a50 : State := ⟨[1151,761,751,3,31],39,1152⟩
-private def a51 : State := ⟨[4463,761,751,3],36,4464⟩
-private def a52 : State := ⟨[863,761,751,31],37,864⟩
-private def a53 : State := ⟨[3347,761,751],34,3348⟩
-private def a54 : State := ⟨[6007,761,3,3,3,31],35,6008⟩
-private def a55 : State := ⟨[1523,751,3,3,3,31],33,1524⟩
-private def a56 : State := ⟨[1487,751,3,3,3,127],35,1488⟩
-private def a57 : State := ⟨[1151,751,3,3,31,127],38,1152⟩
-private def a58 : State := ⟨[4463,751,3,3,127],35,4464⟩
-private def a59 : State := ⟨[863,751,3,31,127],36,864⟩
-private def a60 : State := ⟨[3347,751,3,127],33,3348⟩
-private def a61 : State := ⟨[2591,751,31,127],36,2592⟩
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga0 : Every [a2,a3] := block [7,0,6,0,0,1,1,8,0,0,10,0,1,7,0,1,0,5,1,1,1,0,0,0,9,0,0,7,0,1,0,5,1,5,1,1,0,4,1,0,0,0,0,6,1,1,0,1,0,6,1,1,0,1,0,1,0,1,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga1 : Every [a6,a7] := block [0,1] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga2 : Every [a9,a10] := block [5,1,0,3,0,5,1,4,5,0,1,4,1,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga3 : Every [a12] := block [4,0,3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga4 : Every [a15] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga5 : Every [a18,a19,a20,a21] := block [4,0,5,0,0,0,4,1,6,1,3,2,0,4,1,0,4,5,0,0,0,3,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga6 : Every [a23,a24,a25,a26] := block [0,6,3,3,0,4,0,0,0,3,1,0,1] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga7 : Every [a27] := block [10,3,1,1,3,1,5,2,2,2,3,1,0,1,8,5,0,4,4,1,0,0,1,9,7,4,1,1,1,1,1,4,1,1,1,0,1,0,1,7,4,0,0,3,3,0,4,3,0,0,2,4,0,0,5,3,1,0,3,2,3,0,5,0,7,6,4,1,1,1,4,1,2,0,1,1,1,5,1,5,3,1,1,3,1,0,1,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha22 : Safe a22 := split a22 (join ga6 ga7) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga8 : Every [a28] := block [1] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha17 : Safe a17 := split a17 (join ga5 (join (singleton ha22) ga8)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga9 : Every [a29,a30,a31,a32,a33,a34] := block [8,0,0,0,0,7,0,0,0,1,0,0,0,0,8,8,0,1,0,0,7,1,4,4,0,0,0,1,0,7,4,0,0,6,1,3,0,1,0,2,0,0,6,1,3,1,0,0,0,0,0,1,8,7,4,0,0,4,0,1,4,1,0,0,6,0,5,2,1,0,0,1,0,1,0,0,6,1,3,3,0,1,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha16 : Safe a16 := split a16 (join (singleton ha17) ga9) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga10 : Every [a35] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha14 : Safe a14 := split a14 (join ga4 (join (singleton ha16) ga10)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga11 : Every [a36,a37] := block [4,0,6,6,0,0,5,4,0,0,0,4,1,0,4,1,0,0,0,1,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha13 : Safe a13 := split a13 (join (singleton ha14) ga11) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga12 : Every [a38,a39] := block [0,4,6,0,1,0,9,9,1,0,1,0,1,0,0,0,0,0,1,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha11 : Safe a11 := split a11 (join ga3 (join (singleton ha13) ga12)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga13 : Every [a40,a41,a42] := block [0,5,5,1,0,3,0,1,0,9,6,4,0,0,0,0,5,0,0,0,3,0,4,0,0,0,0,6,9,9,0,0,0,0,0,8,0,0,0,0,0,0,0,0,6,5,1,0,7,6,4,0,4,3,1,0,1,3,2,3,1,1,0,0,1,1,4,4,0,1,3,5,1,1,0,0,0,0,0,0,1,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha8 : Safe a8 := split a8 (join ga2 (join (singleton ha11) ga13)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga14 : Every [a43,a44,a45,a46] := block [0,6,0,1,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha5 : Safe a5 := split a5 (join ga1 (join (singleton ha8) ga14)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga15 : Every [a47,a48,a49,a50,a51] := block [1,0,5,0,0,0,9,0,8,0,0,1,0,7,0,0,5,0,0,0,0,0,0,0,1,1,0,1,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga16 : Every [a52,a53,a54] := block [6,0,6,5,0,5,6,1,0,6,6,0,1,0,6,0,1,1,0,0,0,6,7,0,5,1,1,0,4,1,0,1,5,3,0,5,0,7,0,1,1,0,7,1,1,0,4,1,1,1,7,0,1,0,1,0,4,4,4,3,1,0,1,0,0,1,0,0,0,1,1,3,0,0,4,0,4,3,4,0,4,0,0,0,1,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha4 : Safe a4 := split a4 (join (singleton ha5) (join ga15 ga16)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga17 : Every [a55,a56,a57,a58,a59,a60,a61] := block [5,1,0,0,3,1,7,1,7,1,0,0,1,0,6,0,1,0,0,0,0,0,6,8,0,0,1,1,0,0,0,1,1,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha1 : Safe a1 := split a1 (join ga0 (join (singleton ha4) ga17)) (by decide +kernel)
-theorem no281_child751_absent : ¬ Counterexample a1 := ha1
 
-#print axioms no281_child751_absent
+
+/-- Low-bit prefix code. Zero: one bit; one: two bits. A branch with
+    opcode 2 through 8 uses five bits. Other opcodes carry five literal bits
+    after the all-ones escape. The count retains trailing zero opcodes. -/
+private def decodeOpcodes : ℕ → ℕ → List ℕ
+  | 0, _ => []
+  | n + 1, x =>
+    if x % 2 = 0 then 0 :: decodeOpcodes n (x / 2)
+    else if x % 4 = 1 then 1 :: decodeOpcodes n (x / 4)
+    else if x % 32 = 31 then (x / 32 % 32) :: decodeOpcodes n (x / 1024)
+    else (2 + x / 4 % 8) :: decodeOpcodes n (x / 32)
+
+/-- Compact notation for a proposed child state. Each split checks the whole
+    ordered list of children against the actual state transition. -/
+private def child (s : State) (r a : ℕ) : State :=
+  ⟨r :: removeCost ((r+1) / 2^a) s.tokens, s.exponent+a, r+1⟩
+
+
+/-- The low six bits record the dyadic exponent. The remaining bits record the
+    candidate prime. A split accepts this proposed vector only when the actual
+    child function returns precisely these states in this order. -/
+private def cv (s : State) (entries : List ℕ) : List State :=
+  entries.map (fun x => child s (x/64) (x%64))
+
+private def ss (xs : List State) (offset count : ℕ) : List State :=
+  (xs.drop offset).take count
+
+/-- Each slice supplies its own kernel decision at the concrete application.
+    Taking the slice from a named child vector avoids recomputing successors. -/
+private theorem vg (xs : List State) (offset count size data : ℕ)
+    (checked : checkPlan L0 L1 B (decodeOpcodes size data) (ss xs offset count) = true :=
+      by decide +kernel) : Every (ss xs offset count) :=
+  block _ _ checked
+
+private theorem vs (s : State) {xs : List State} (covered : Every xs)
+    (checked : B s = some xs := by decide +kernel) : Safe s :=
+  split s covered checked
+
+private def a0 : State := no383Initial
+private def ca0 := cv a0 [48068,63429,48705,97474,36034,47555,95172,73671,35649,27588,55237,214210,41411,165829]
+private def a1 := child a0 751 4
+private def ca1 := cv a1 [63429,253895,48705,97474,95172,73671,285636,55237,214210,165829]
+private def a63 := child a1 761 1
+private def ca63 := cv a63 [63429,253895,393163,95172,73671,285636,55237,214210,384451]
+private def a64 := child a63 991 5
+private def ca64 := cv a64 [524237,393163,73671,442312,384451,576706,507331]
+private def a67 := child a64 1151 7
+private def ca67 := cv a67 [524237,393163,384451,576706,507331,294594]
+private def a84 := child a67 6007 3
+private def ca84 := cv a84 [524237,393163,2337732,507331]
+private def a89 := child a84 6143 11
+private def ca89 := cv a89 [524237,507331,1572546]
+private def a90 := child a89 8191 13
+private def ca90 := cv a90 [8388561,1572546,16775109]
+private def a92 := child a90 24571 2
+private def ca92 := cv a92 [8388561,33554387,75431882,112116545,16775109,67100615,50321349]
+private def a93 := child a92 131071 17
+private def ca93 := cv a93 [129892299,75431882,112116545,292004034,67100615,268433349]
+private def a118 := child a93 1048447 7
+private def ca118 := cv a118 [1793865669,292004034,3149397965,1170259650,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha118 : Safe a118 := vs a118 (jn (vg ca118 0 4 13 9900014054) (vg ca118 4 1 88 4482209293521070476689229425442407242116267181847595189098953865308324500974281071967))
+#print axioms ha118
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha93 : Safe a93 := vs a93 (jn (vg ca93 0 4 24 8139576306286904267) (jn (sg ha118) (vg ca93 5 1 1 1)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha92 : Safe a92 := vs a92 (jn (sg ha93) (vg ca92 1 6 85 111781401268216783605513482747351730818019782570954388024859))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha90 : Safe a90 := vs a90 (jn (vg ca90 0 1 1 0) (jn (sg ha92) (vg ca90 2 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha89 : Safe a89 := vs a89 (jn (sg ha90) (vg ca89 1 2 21 586681891462347))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha84 : Safe a84 := vs a84 (jn (vg ca84 0 1 4 459) (jn (sg ha89) (vg ca84 2 2 22 283993951933654)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha67 : Safe a67 := vs a67 (jn (vg ca67 0 2 16 744059815727) (jn (sg ha84) (vg ca67 3 3 84 52937726291054973766541406757536508143589575123093294996742327262)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha64 : Safe a64 := vs a64 (jn (vg ca64 0 2 2 2) (jn (sg ha67) (vg ca64 3 4 8 166)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha63 : Safe a63 := vs a63 (jn (sg ha64) (jn (vg ca63 1 5 29 83324938878580857) (vg ca63 6 3 88 7034215083425751477753190198557992429771244255878994916540581575891)))
+#print axioms ha63
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1 : Safe a1 := vs a1 (jn (vg ca1 0 2 61 398402312613959745144338267162063731598551) (jn (sg ha63) (vg ca1 3 7 35 743882915732470058543)))
+private def a614 := child a0 563 2
+private def ca614 := cv a614 [63429,253895,48705,97474,47555,95172,73671,285636,55237,214210,144066]
+private def a615 := child a614 991 5
+private def ca615 := cv a615 [393163,97474,73671,442312,438849,144066]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha615 : Safe a615 := vs a615 (jn (vg ca615 0 2 15 1163810606) (vg ca615 2 4 90 5094549474451861936979364068567558018790859118226508424987496838541568319))
+private def a722 := child a614 761 1
+private def ca722 := cv a722 [63429,253895,393163,95172,73671,285636,144066]
+private def a723 := child a722 991 5
+private def ca723 := cv a723 [524237,393163,73671,144066,576452,648513,876609,507331]
+private def a744 := child a723 2251 2
+private def ca744 := cv a744 [524237,393163,876609,507331,1141569,1728706]
+private def a754 := child a744 6143 11
+private def ca754 := cv a754 [524237,2337732,507331,1728706,1572546,2358849]
+private def a775 := child a754 7927 3
+private def ca775 := cv a775 [524237,2337732,4609989,1728706,1572546,2358849]
+private def a776 := child a775 8191 13
+private def ca776 := cv a776 [8388561,2337732,4609989,1728706,1572546,2358849,1048385,12581315]
+private def a795 := child a776 24571 2
+private def ca795 := cv a795 [8388561,33554387,2337732,18702279,4609989,16775109,12581315]
+private def a817 := child a795 72031 5
+private def ca817 := cv a817 [8388561,33554387,50331602,18702279,37404616,16775109,12581315,50321349,9219905]
+private def a818 := child a817 131071 17
+private def ca818 := cv a818 [33554387,50331602,18702279,37404616,97406918,16775109,67100615,12581315,50321349,9219905]
+private def a896 := child a818 262111 5
+private def ca896 := cv a896 [33554387,50331602,18702279,37404616,97406918,50321349,268433349,33550145]
+private def a897 := child a896 524287 19
+private def ca897 := cv a897 [50331602,37404616,97406918,50321349,301928390,268433349,67108673,201326145]
+private def a909 := child a897 786271 5
+private def ca909 := cv a909 [97406918,268433349,67108673,1073739717,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha909 : Safe a909 := vs a909 (jn (vg ca909 0 4 95 582271478422600385610823940883706797996970678819387215549298108721345689346063859) (vg ca909 4 1 2 7))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha897 : Safe a897 := vs a897 (jn (vg ca897 0 3 11 156791503) (jn (sg ha909) (vg ca897 4 4 18 503511004)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha896 : Safe a896 := vs a896 (jn (sg ha897) (vg ca896 1 7 77 40240612069814817642480465141272953507545976427020043871037978958))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha818 : Safe a818 := vs a818 (jn (vg ca818 0 5 77 1750036147823946777007126723739670878377537172712290623) (jn (sg ha896) (jn (vg ca818 6 3 21 132521957092582) (vg ca818 9 1 89 4535413686087544779930838236642396195368506183661775278712675735021737792224763))))
+private def a1243 := child a817 144061 1
+private def ca1243 := cv a1243 [33554387,50331602,18702279,37404616,97406918,16775109,67100615,12581315,50321349]
+private def a1287 := child a1243 262111 5
+private def ca1287 := cv a1287 [33554387,50331602,18702279,37404616,97406918,50321349,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1287 : Safe a1287 := vs a1287 (jn (vg ca1287 0 6 34 3649067969744335481156509023) (vg ca1287 6 1 69 13592228533836437610039459413202641189202249415241563455))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1243 : Safe a1243 := vs a1243 (jn (vg ca1243 0 5 43 13519343506130423703501987069115) (jn (sg ha1287) (vg ca1243 6 3 13 5003241020382)))
+#print axioms ha1243
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha817 : Safe a817 := vs a817 (jn (sg ha818) (jn (vg ca817 1 7 31 1127974226112432) (sg ha1243)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha795 : Safe a795 := vs a795 (jn (vg ca795 0 4 21 14632685584703) (jn (sg ha817) (vg ca795 5 2 2 1)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha776 : Safe a776 := vs a776 (jn (vg ca776 0 4 18 71031363486) (jn (sg ha795) (vg ca776 5 3 75 6528308057583088017762774096614461168597997622444863664987087)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha775 : Safe a775 := vs a775 (jn (sg ha776) (vg ca775 1 5 8 120))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha754 : Safe a754 := vs a754 (jn (vg ca754 0 2 20 11377970971) (jn (sg ha775) (vg ca754 3 3 3 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha744 : Safe a744 := vs a744 (jn (vg ca744 0 1 9 15447) (jn (sg ha754) (vg ca744 2 4 16 19502310)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha723 : Safe a723 := vs a723 (jn (vg ca723 0 3 20 31923348314045) (jn (sg ha744) (vg ca723 4 4 12 13208)))
+private def a1529 := child a722 1151 7
+private def ca1529 := cv a1529 [524237,253895,144066,576452,294594]
+private def a1541 := child a1529 2251 2
+private def ca1541 := cv a1541 [524237,253895,294594]
+private def a1543 := child a1541 3967 7
+private def ca1543 := cv a1543 [524237,294594,507713]
+private def a1545 := child a1543 4603 2
+private def ca1545 := cv a1545 [524237,4609989,507713]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1545 : Safe a1545 := vs a1545 (jn (vg ca1545 0 2 88 364780889369608527637896761973882692793571311464407005694999949041878343123) (vg ca1545 2 1 31 8891447353573524124949455))
+#print axioms ha1545
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1543 : Safe a1543 := vs a1543 (jn (vg ca1543 0 1 1 1) (jn (sg ha1545) (vg ca1543 2 1 8 1372647)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1541 : Safe a1541 := vs a1541 (jn (vg ca1541 0 1 1 1) (jn (sg ha1543) (vg ca1541 2 1 2 39)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1529 : Safe a1529 := vs a1529 (jn (vg ca1529 0 2 11 39214694) (jn (sg ha1541) (vg ca1529 3 2 2 2)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha722 : Safe a722 := vs a722 (jn (sg ha723) (jn (vg ca722 1 3 9 175257) (jn (sg ha1529) (vg ca722 5 2 6 678))))
+private def a1687 := child a614 743 3
+private def ca1687 := cv a1687 [393163,48705,97474,73671,144066,190146,285249]
+private def a1689 := child a1687 761 1
+private def ca1689 := cv a1689 [524237,393163,144066,576452,190146,760772,285249]
+private def a1708 := child a1689 6143 11
+private def ca1708 := cv a1708 [524237,576452,760772,1572546]
+private def a1709 := child a1708 8191 13
+private def ca1709 := cv a1709 [576452,760772,1572546,1048385]
+private def a1710 := child a1709 9007 4
+private def ca1710 := cv a1710 [760772,1572546,1048385,1152833]
+private def a1711 := child a1710 11887 4
+private def ca1711 := cv a1711 [1572546,1048385,1152833,1521473]
+private def a1734 := child a1711 18013 1
+private def ca1734 := cv a1734 [8388561,1572546,1521473,9222595]
+private def a1736 := child a1734 24571 2
+private def ca1736 := cv a1736 [8388561,33554387,16775109,67100615,24344517,9222595,50321349]
+private def a1737 := child a1736 131071 17
+private def ca1737 := cv a1737 [33554387,16775109,67100615,24344517,50321349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1737 : Safe a1737 := vs a1737 (jn (vg ca1737 0 1 95 71646195110706307849829924666380224368629937335079093208808781320985122504869903423987) (vg ca1737 1 4 66 27088145492646120378193408662268143983252575068180151986667))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1736 : Safe a1736 := vs a1736 (jn (sg ha1737) (vg ca1736 1 6 68 864948788027484641900954405349559024645789009656928878288589))
+private def a1967 := child a1734 23773 1
+private def ca1967 := cv a1967 [8388561,33554387,16775109,67100615,9222595]
+private def a1968 := child a1967 131071 17
+private def ca1968 := cv a1968 [33554387,100646856,67100615,194748359,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1968 : Safe a1968 := vs a1968 (vg ca1968 0 5 96 7593579564908368928173863785401155536115912099275170072153237143541111)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1967 : Safe a1967 := vs a1967 (jn (sg ha1968) (vg ca1967 1 4 53 102330603158709210935490978558328068288064701))
+#print axioms ha1967
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1734 : Safe a1734 := vs a1734 (jn (vg ca1734 0 1 1 0) (jn (sg ha1736) (jn (sg ha1967) (vg ca1734 3 1 1 0))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1711 : Safe a1711 := vs a1711 (jn (vg ca1711 0 2 22 779847087523606333) (jn (sg ha1734) (vg ca1711 3 1 1 1)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1710 : Safe a1710 := vs a1710 (jn (sg ha1711) (vg ca1710 1 3 5 2733))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1709 : Safe a1709 := vs a1709 (jn (sg ha1710) (vg ca1709 1 3 3 9))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1708 : Safe a1708 := vs a1708 (jn (sg ha1709) (vg ca1708 1 3 3 5))
+private def a2131 := child a1689 2251 2
+private def ca2131 := cv a2131 [524237,760772,4564933,2337732,4609989,1728706]
+private def a2132 := child a2131 8191 13
+private def ca2132 := cv a2132 [8388561,33554387,12173256,4564933,18702279,37404616,4609989,16775109,12581315]
+private def a2133 := child a2132 131071 17
+private def ca2133 := cv a2133 [33554387,50331602,12173256,18702279,37404616,16775109,67100615,12581315]
+private def a2136 := child a2133 190207 8
+private def ca2136 := cv a2136 [33554387,50331602,18702279,37404616,16775109,67100615,12581315,73039425]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2136 : Safe a2136 := vs a2136 (jn (vg ca2136 0 7 96 8091815016488923003924485316049280523884679129194991850688374597747241419963) (vg ca2136 7 1 1 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2133 : Safe a2133 := vs a2133 (jn (vg ca2133 0 2 2 1) (jn (sg ha2136) (vg ca2133 3 5 21 555357574073)))
+private def a2286 := child a2132 72031 5
+private def ca2286 := cv a2286 [8388561,33554387,50331602,12173256,18702279,37404616,16775109,67100615,12581315,9219905]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2286 : Safe a2286 := vs a2286 (jn (vg ca2286 0 3 72 517287704378188201482118004762565881027590822316078931) (jn (vg ca2286 3 3 63 31688048569141261439840016145616229870191001177769095035) (vg ca2286 6 4 64 1955214139323468561692328532259587522078306107440705399)))
+#print axioms ha2286
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2132 : Safe a2132 := vs a2132 (jn (sg ha2133) (jn (vg ca2132 1 5 31 29991353439510390421814) (jn (sg ha2286) (vg ca2132 7 2 6 1107))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2131 : Safe a2131 := vs a2131 (jn (sg ha2132) (vg ca2131 1 5 72 55419778607890670701259141119092668435822248465123896023))
+private def a2565 := child a1689 2971 2
+private def ca2565 := cv a2565 [524237,393163,576452,2337732,1521091]
+private def a2566 := child a2565 8191 13
+private def ca2566 := cv a2566 [576452,2337732,1521091,6084549,1048385]
+private def a2567 := child a2566 9007 4
+private def ca2567 := cv a2567 [8388561,33554387,18702279,37404616,6084549,24338375,9126852,16775109,12581315]
+private def a2568 := child a2567 131071 17
+private def ca2568 := cv a2568 [33554387,50331602,18702279,37404616,24338375,9126852,73015239,16775109,67100615,12581315]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2568 : Safe a2568 := vs a2568 (jn (vg ca2568 0 7 92 7098197269726313758448799557583699897405790503333876267566856366579895) (vg ca2568 7 3 88 1182338012115290916283403993327041025791439839070026235137818248705396031))
+private def a2752 := child a2567 95071 5
+private def ca2752 := cv a2752 [8388561,33554387,50331602,18702279,37404616,16775109,67100615,12581315,48676291,73014466]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2752 : Safe a2752 := vs a2752 (jn (vg ca2752 0 3 87 2240968865745724027167624691083676597879178168215294315001230906424156787) (jn (vg ca2752 3 2 20 3074442702987654639) (jn (vg ca2752 5 2 84 132097608304540627251137753322313579741823780148169960602242584262129024319) (vg ca2752 7 3 19 1309815664524783))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2567 : Safe a2567 := vs a2567 (jn (sg ha2568) (jn (vg ca2567 1 3 3 2) (jn (sg ha2752) (vg ca2567 5 4 16 22655851181))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2566 : Safe a2566 := vs a2566 (jn (sg ha2567) (vg ca2566 1 4 45 849526896345782454160712674083089741))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2565 : Safe a2565 := vs a2565 (jn (sg ha2566) (vg ca2565 1 4 56 45464666296483817350315827987734806285169619))
+private def a3081 := child a1689 4457 1
+private def ca3081 := cv a3081 [524237,576452,1140930]
+private def a3082 := child a3081 8191 13
+private def ca3082 := cv a3082 [576452,1140930,1048385]
+private def a3083 := child a3082 9007 4
+private def ca3083 := cv a3083 [1140930,1048385,1152833]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3083 : Safe a3083 := vs a3083 (jn (vg ca3083 0 1 66 511949334731386956387075861817432277376592254975435) (vg ca3083 1 2 35 6280151636078842791005084623))
+#print axioms ha3083
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3082 : Safe a3082 := vs a3082 (jn (sg ha3083) (vg ca3082 1 2 2 5))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3081 : Safe a3081 := vs a3081 (jn (sg ha3082) (vg ca3081 1 2 2 1))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1689 : Safe a1689 := vs a1689 (jn (vg ca1689 0 1 18 186182181801583) (jn (sg ha1708) (jn (sg ha2131) (jn (vg ca1689 3 1 1 1) (jn (sg ha2565) (jn (vg ca1689 5 1 1 0) (sg ha3081)))))))
+private def a3189 := child a1687 1523 2
+private def ca3189 := cv a3189 [524237,393163,144066,576452,190146,285249,389826,584769]
+private def a3192 := child a3189 2251 2
+private def ca3192 := cv a3192 [524237,393163,190146,760772,285249,389826,584769]
+private def a3195 := child a3192 2971 2
+private def ca3195 := cv a3195 [524237,393163,389826,584769,1521091]
+private def a3231 := child a3195 6091 2
+private def ca3231 := cv a3231 [524237,393163,1728706,1521091]
+private def a3283 := child a3231 6143 11
+private def ca3283 := cv a3283 [524237,4609989,1521091,1572546]
+private def a3284 := child a3283 8191 13
+private def ca3284 := cv a3284 [8388561,33554387,4609989,6084549,24338375,12474309,16775109]
+private def a3285 := child a3284 131071 17
+private def ca3285 := cv a3285 [33554387,24338375,12474309,100646856,16775109,67100615]
+private def a3299 := child a3285 194911 5
+private def ca3299 := cv a3299 [33554387,24338375,100646856,67100615,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3299 : Safe a3299 := vs a3299 (vg ca3299 0 5 96 4662922147740418880553707465208056920746751897793230470698773060695858099)
+private def a3397 := child a3285 262111 5
+private def ca3397 := cv a3397 [33554387,24338375,100646856,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3397 : Safe a3397 := vs a3397 (jn (vg ca3397 0 3 61 1525633755389344718383305370459652682921242573261) (vg ca3397 3 1 36 349611794429813120147763951))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3285 : Safe a3285 := vs a3285 (jn (vg ca3285 0 2 13 304507325) (jn (sg ha3299) (jn (vg ca3285 3 1 1 0) (jn (sg ha3397) (vg ca3285 5 1 1 0)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3284 : Safe a3284 := vs a3284 (jn (sg ha3285) (vg ca3284 1 6 95 8458891961142474483235987077011609098338930130461843957849156114449575270767838))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3283 : Safe a3283 := vs a3283 (jn (sg ha3284) (vg ca3283 1 3 25 5950640262414750558))
+#print axioms ha3283
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3231 : Safe a3231 := vs a3231 (jn (vg ca3231 0 1 51 2962877787760605998620675660731223) (jn (sg ha3283) (vg ca3231 2 2 2 2)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3195 : Safe a3195 := vs a3195 (jn (vg ca3195 0 2 35 341666906351296078167095) (jn (sg ha3231) (vg ca3195 3 2 2 1)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3192 : Safe a3192 := vs a3192 (jn (vg ca3192 0 2 2 5) (jn (sg ha3195) (vg ca3192 3 4 10 179578)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3189 : Safe a3189 := vs a3189 (jn (vg ca3189 0 2 2 0) (jn (sg ha3192) (vg ca3189 3 5 15 2729277806)))
+private def a3645 := child a1687 1151 7
+private def ca3645 := cv a3645 [524237,144066,576452,190146,294594]
+private def a3647 := child a3645 2251 2
+private def ca3647 := cv a3647 [524237,190146,760772,294594]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3647 : Safe a3647 := vs a3647 (jn (vg ca3647 0 3 92 605256626749580781971999764340728669517693820944076950508108879311163034823101) (vg ca3647 3 1 13 45727300971))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3645 : Safe a3645 := vs a3645 (jn (vg ca3645 0 1 1 0) (jn (sg ha3647) (vg ca3645 2 3 19 319230641159518)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1687 : Safe a1687 := vs a1687 (jn (vg ca1687 0 1 1 0) (jn (sg ha1689) (jn (sg ha3189) (jn (sg ha3645) (vg ca1687 4 3 11 2968403)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha614 : Safe a614 := vs a614 (jn (sg ha615) (jn (vg ca614 1 1 1 0) (jn (sg ha722) (jn (vg ca614 3 1 4 303) (jn (sg ha1687) (vg ca614 5 6 23 10340133005127339))))))
+#print axioms ha614
+private def a3806 := child a0 743 3
+private def ca3806 := cv a3806 [48068,48705,97474,73671,55237,190146]
+private def a3807 := child a3806 751 4
+private def ca3807 := cv a3807 [393163,48705,97474,73671,55237,190146,285249,384451]
+private def a3912 := child a3807 1151 7
+private def ca3912 := cv a3912 [524237,393163,97474,190146,285249,384451,576706,294594]
+private def a3915 := child a3912 1523 2
+private def ca3915 := cv a3915 [524237,190146,760772,384451,294594,389826]
+private def a3917 := child a3915 2971 2
+private def ca3917 := cv a3917 [524237,384451,294594,389826,1521091]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3917 : Safe a3917 := vs a3917 (jn (vg ca3917 0 2 91 146023635143801324786540740994363124253344027637836534404241388219520701) (vg ca3917 2 3 19 5921441116659))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3915 : Safe a3915 := vs a3915 (jn (vg ca3915 0 1 1 0) (jn (sg ha3917) (vg ca3915 2 4 33 206297730759154947461004442)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3912 : Safe a3912 := vs a3912 (jn (vg ca3912 0 2 2 0) (jn (sg ha3915) (vg ca3912 3 5 16 19954047319)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3807 : Safe a3807 := vs a3807 (jn (vg ca3807 0 2 91 1089682410128657340141281483335084512725795844591963804463806) (jn (vg ca3807 2 1 13 22171035) (jn (sg ha3912) (vg ca3807 4 4 4 5))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3806 : Safe a3806 := vs a3806 (jn (sg ha3807) (vg ca3806 1 5 12 42677423))
+private def a4097 := child a0 557 1
+private def ca4097 := cv a4097 [48068,48705,97474,36034,73671]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4097 : Safe a4097 := vs a4097 (jn (vg ca4097 0 3 31 656178271568455171543) (vg ca4097 3 2 80 558190802433025970745498248724456584146186029437408897663756935837079))
+private def a4209 := child a0 431 4
+private def ca4209 := cv a4209 [48068,63429,253895,48705,97474,36034,47555,95172,110274,330946]
+private def a4210 := child a4209 751 4
+private def ca4210 := cv a4210 [524237,63429,253895,503873,393163,48705,97474,95172,110274,330946,384451,576706]
+private def a4212 := child a4210 991 5
+private def ca4212 := cv a4212 [524237,393163,1765318,330946,661955,384451,576706,507331]
+private def a4228 := child a4212 6143 11
+private def ca4228 := cv a4228 [524237,1765318,507331,1572546]
+private def a4229 := child a4228 8191 13
+private def ca4229 := cv a4229 [8388561,1765318,12208193,1572546,1048385]
+private def a4237 := child a4229 24571 2
+private def ca4237 := cv a4237 [8388561,1765318,14012610,12208193,16775109]
+private def a4243 := child a4237 27583 6
+private def ca4243 := cv a4243 [33554387,129892299,95262785,67100615,50321349,225959879]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4243 : Safe a4243 := vs a4243 (jn (vg ca4243 0 4 80 7900118135536922814779035501425499767680627913903243925897887120824415583) (vg ca4243 4 2 43 368130283675535030925232925042030632620759))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4237 : Safe a4237 := vs a4237 (jn (vg ca4237 0 1 5 659) (jn (sg ha4243) (vg ca4237 2 3 3 0)))
+#print axioms ha4237
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4229 : Safe a4229 := vs a4229 (jn (vg ca4229 0 3 7 102) (jn (sg ha4237) (vg ca4229 4 1 21 4417303633651)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4228 : Safe a4228 := vs a4228 (jn (sg ha4229) (vg ca4228 1 3 12 3086238))
+private def a4425 := child a4212 6007 3
+private def ca4425 := cv a4425 [524237,393163,3121095,1765318,661955,507331]
+private def a4426 := child a4425 8191 13
+private def ca4426 := cv a4426 [8388561,3121095,12484553,1765318,12177350,9226691,1048385,12581315]
+private def a4489 := child a4426 16381 1
+private def ca4489 := cv a4489 [8388561,33554387,50331602,12484553,49938379,14012610,21018945,12177350,48709576,9226691,36906949,25161155]
+private def a4490 := child a4489 131071 17
+private def ca4490 := cv a4490 [33554387,50331602,12484553,49938379,14012610,21018945,129892299,12177350,48709576,9226691,36906949,73813958,25161155]
+private def a4578 := child a4490 218947 2
+private def ca4578 := cv a4578 [33554387,50331602,129892299,48709576,36906949,73813958,25161155,268433349]
+private def a4579 := child a4578 524287 19
+private def ca4579 := cv a4579 [50331602,129892299,48709576,73813958,268433349,448403397,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4579 : Safe a4579 := vs a4579 (jn (vg ca4579 0 6 71 15800328842403091808075381816430954544379209579112193172741363) (vg ca4579 6 2 59 226822132576045519280597611352102543818259351))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4578 : Safe a4578 := vs a4578 (jn (sg ha4579) (vg ca4578 1 7 20 2940701223009621))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4490 : Safe a4490 := vs a4490 (jn (vg ca4490 0 4 87 1941421786220460537172609465652394397484568822033388119038246239) (jn (sg ha4578) (vg ca4490 5 8 85 35530521082181861301952869476318739827639557141593981680784561707)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4489 : Safe a4489 := vs a4489 (jn (sg ha4490) (vg ca4489 1 11 44 40023566165653042458225852105))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4426 : Safe a4426 := vs a4426 (jn (vg ca4426 0 6 62 96231524649582598648530621323747848849708530) (jn (sg ha4489) (vg ca4426 7 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4425 : Safe a4425 := vs a4425 (jn (sg ha4426) (vg ca4425 1 5 36 78984359257997121241639467))
+#print axioms ha4425
+private def a4897 := child a4212 7927 3
+private def ca4897 := cv a4897 [524237,3121095,1765318,661955,576706]
+private def a4898 := child a4897 8191 13
+private def ca4898 := cv a4898 [8388561,3121095,1765318,661955,576706,1048385]
+private def a5038 := child a4898 16381 1
+private def ca5038 := cv a5038 [8388561,3121095,12484553,1765318,14012610,12208193]
+private def a5047 := child a5038 27583 6
+private def ca5047 := cv a5047 [8388561,33554387,50331602,12484553,49938379,12208193,18456519,25161155,14122435]
+private def a5048 := child a5047 131071 17
+private def ca5048 := cv a5048 [33554387,50331602,12484553,49938379,12208193,18456519,73249474,25161155,14122435]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5048 : Safe a5048 := vs a5048 (jn (vg ca5048 0 4 68 27984503425043711120382029183267963021231662959515671) (jn (vg ca5048 4 4 45 3170894595375423181582621492365047) (vg ca5048 8 1 52 14256248134692336954839770298394512522591)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5047 : Safe a5047 := vs a5047 (jn (sg ha5048) (vg ca5047 1 8 23 89862006351460))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5038 : Safe a5038 := vs a5038 (jn (vg ca5038 0 3 8 1047) (jn (sg ha5047) (vg ca5038 4 2 2 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4898 : Safe a4898 := vs a4898 (jn (vg ca4898 0 4 85 258933412429786603764075168220459006284087575351633513469145180) (jn (vg ca4898 4 1 54 55005879517024690716631420300891593211175460764283) (sg ha5038)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4897 : Safe a4897 := vs a4897 (jn (sg ha4898) (vg ca4897 1 4 4 20))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4212 : Safe a4212 := vs a4212 (jn (vg ca4212 0 1 15 986057190743) (jn (sg ha4228) (jn (vg ca4212 2 3 22 12745180641201118) (jn (sg ha4425) (jn (vg ca4212 6 1 1 1) (sg ha4897))))))
+private def a5304 := child a4210 1523 2
+private def ca5304 := cv a5304 [524237,253895,110274,384451,389826]
+private def a5306 := child a5304 3967 7
+private def ca5306 := cv a5306 [524237,384451,389826,507713]
+private def a5308 := child a5306 6007 3
+private def ca5308 := cv a5308 [524237,1765318,389826,507713]
+private def a5311 := child a5308 6091 2
+private def ca5311 := cv a5311 [524237,1765318,507713]
+private def a5312 := child a5311 8191 13
+private def ca5312 := cv a5312 [8388561,33554387,8124357,12474309,16775109,67100615]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5312 : Safe a5312 := vs a5312 (jn (vg ca5312 0 3 94 246179602158409224085162263993821810076467134399323168611553948277421848179) (vg ca5312 3 3 26 50515285894188842330607))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5311 : Safe a5311 := vs a5311 (jn (sg ha5312) (vg ca5311 1 2 19 5016829653738957))
+#print axioms ha5311
+private def a5452 := child a5308 7933 1
+private def ca5452 := cv a5452 [524237,1765318,4061635]
+private def a5453 := child a5452 8191 13
+private def ca5453 := cv a5453 [8388561,1765318,4061635,16775109]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5453 : Safe a5453 := vs a5453 (vg ca5453 0 4 96 7231897460896443882988181699750039130259842304247865326819869957606)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5452 : Safe a5452 := vs a5452 (jn (sg ha5453) (vg ca5452 1 2 2 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5308 : Safe a5308 := vs a5308 (jn (vg ca5308 0 2 2 1) (jn (sg ha5311) (sg ha5452)))
+private def a5552 := child a5306 6091 2
+private def ca5552 := cv a5552 [524237,1765318,507713]
+private def a5555 := child a5552 7933 1
+private def ca5555 := cv a5555 [524237,1765318,4061635]
+private def a5556 := child a5555 8191 13
+private def ca5556 := cv a5556 [8388561,1765318,12474309,4061635,16775109]
+private def a5558 := child a5556 27583 6
+private def ca5558 := cv a5558 [8388561,33554387,12474309,4061635,16775109,14122435]
+private def a5559 := child a5558 131071 17
+private def ca5559 := cv a5559 [33554387,12474309,64987079,16775109,67100615,14122435]
+private def a5561 := child a5559 194911 5
+private def ca5561 := cv a5561 [33554387,64987079,16775109,67100615,225959879]
+private def a5562 := child a5561 524287 19
+private def ca5562 := cv a5562 [393740237,64987079,67100615,225959879,268433349,67108673]
+private def a5602 := child a5562 1048447 7
+private def ca5602 := cv a5602 [393740237,225959879,268433349,67108673,1073739717,134201153]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5602 : Safe a5602 := vs a5602 (jn (vg ca5602 0 5 15 21059757773) (vg ca5602 5 1 84 4619065948092915758352100638473688884998447986433095127750325290367415))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5562 : Safe a5562 := vs a5562 (jn (vg ca5562 0 2 39 716084606272525385118496622) (jn (sg ha5602) (vg ca5562 3 3 12 140426617)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5561 : Safe a5561 := vs a5561 (jn (sg ha5562) (vg ca5561 1 4 14 1402749679))
+private def a5729 := child a5559 262111 5
+private def ca5729 := cv a5729 [33554387,64987079,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5729 : Safe a5729 := vs a5729 (jn (vg ca5729 0 2 15 676520563) (vg ca5729 2 1 84 2307216901761416817374673172999667514382043328806845981705319703338174886771))
+private def a5830 := child a5559 220663 3
+private def ca5830 := cv a5830 [33554387,64987079,16775109,67100615]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5830 : Safe a5830 := vs a5830 (jn (vg ca5830 0 2 96 4765273760745059780702760040825198381641861901729727203562204291639927576442327) (vg ca5830 2 2 8 306991))
+#print axioms ha5830
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5559 : Safe a5559 := vs a5559 (jn (vg ca5559 0 1 1 1) (jn (sg ha5561) (jn (vg ca5559 2 1 1 0) (jn (sg ha5729) (jn (vg ca5559 4 1 1 0) (sg ha5830))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5558 : Safe a5558 := vs a5558 (jn (sg ha5559) (vg ca5558 1 5 66 117743169539693931512476780854401149285584636761752362606))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5556 : Safe a5556 := vs a5556 (jn (vg ca5556 0 1 1 0) (jn (sg ha5558) (vg ca5556 2 3 3 2)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5555 : Safe a5555 := vs a5555 (jn (sg ha5556) (vg ca5555 1 2 2 1))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5552 : Safe a5552 := vs a5552 (jn (vg ca5552 0 2 2 1) (sg ha5555))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5306 : Safe a5306 := vs a5306 (jn (vg ca5306 0 1 1 1) (jn (sg ha5308) (jn (sg ha5552) (vg ca5306 3 1 1 1))))
+private def a6007 := child a5304 1723 2
+private def ca6007 := cv a6007 [524237,4063179]
+private def a6008 := child a6007 8191 13
+private def ca6008 := cv a6008 [8388561,33554387,16252877,11919811,14114759,16775109]
+private def a6009 := child a6008 131071 17
+private def ca6009 := cv a6009 [33554387,16252877,11919811,14114759,16775109,67100615]
+private def a6021 := child a6009 253951 13
+private def ca6021 := cv a6021 [33554387,67100615,268433349,32505665]
+private def a6022 := child a6021 524287 19
+private def ca6022 := cv a6022 [393740237,67100615,268433349,520091589,67108673]
+private def a6024 := child a6022 1048447 7
+private def ca6024 := cv a6024 [393740237,1596981198,268433349,520091589,2080366535,1073739717]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6024 : Safe a6024 := vs a6024 (jn (vg ca6024 0 2 43 694963882742554550710666169785783) (vg ca6024 2 4 70 250994297753185616832150799672856998114923074286097498363749840703355))
+private def a6140 := child a6022 1048573 1
+private def ca6140 := cv a6140 [393740237,1596981198,268433349,520091589,2080366535]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6140 : Safe a6140 := vs a6140 (vg ca6140 0 5 96 9428406621549624524888143277369920242826683347326499579348214819635179451522187201805235)
+#print axioms ha6140
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6022 : Safe a6022 := vs a6022 (jn (vg ca6022 0 1 1 0) (jn (sg ha6024) (jn (vg ca6022 2 2 2 1) (sg ha6140))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6021 : Safe a6021 := vs a6021 (jn (sg ha6022) (vg ca6021 1 3 18 742427064220815))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6009 : Safe a6009 := vs a6009 (jn (vg ca6009 0 1 11 29946831) (jn (sg ha6021) (vg ca6009 2 4 83 958969550559300090573199369902922698101921556931845598714049899)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6008 : Safe a6008 := vs a6008 (jn (sg ha6009) (vg ca6008 1 5 84 1674180704221037383741065802200741429173637286444759019387198668748947530145485))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6007 : Safe a6007 := vs a6007 (jn (sg ha6008) (vg ca6007 1 1 1 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5304 : Safe a5304 := vs a5304 (jn (vg ca5304 0 1 1 1) (jn (sg ha5306) (jn (sg ha6007) (vg ca5304 3 2 6 38315))))
+private def a6433 := child a4210 1723 2
+private def ca6433 := cv a6433 [524237,253895,503873,393163,761799,384451,576706,661569]
+private def a6435 := child a6433 3967 7
+private def ca6435 := cv a6435 [524237,393163,384451,576706,661569,507713,1523265]
+private def a6526 := child a6435 6007 3
+private def ca6526 := cv a6526 [524237,393163,661569,507713,1523265]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6526 : Safe a6526 := vs a6526 (jn (vg ca6526 0 3 45 799572940302154444828497820759) (vg ca6526 3 2 82 1646689492599170187197482053430341709905265793653385052736690931))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6435 : Safe a6435 := vs a6435 (jn (vg ca6435 0 2 90 277238536751880469435293479158381584716896828688834739778255653116245171) (jn (sg ha6526) (vg ca6435 3 4 15 142169977)))
+#print axioms ha6435
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6433 : Safe a6433 := vs a6433 (jn (vg ca6433 0 1 1 1) (jn (sg ha6435) (vg ca6433 2 6 21 1423670066917)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4210 : Safe a4210 := vs a4210 (jn (vg ca4210 0 1 1 0) (jn (sg ha4212) (jn (vg ca4210 2 4 61 16462375715456857704362250802572984061972268132671) (jn (sg ha5304) (jn (vg ca4210 7 1 4 4527) (jn (sg ha6433) (vg ca4210 9 3 3 5)))))))
+private def a6750 := child a4209 563 2
+private def ca6750 := cv a6750 [524237,253895,503873,110274,144066,576452]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6750 : Safe a6750 := vs a6750 (jn (vg ca6750 0 4 35 1558167018231642877962074020541) (vg ca6750 4 2 66 51412609201982496722775929244293924488165115576576367))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4209 : Safe a4209 := vs a4209 (jn (sg ha4210) (jn (vg ca4209 1 4 57 6764567016414592795148653973539013008370821531) (jn (sg ha6750) (vg ca4209 6 4 29 218211605379125255379))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha0 : Safe a0 := vs a0 (jn (sg ha1) (jn (vg ca0 1 3 20 644215784281519) (jn (sg ha614) (jn (sg ha3806) (jn (vg ca0 6 2 4 685) (jn (sg ha4097) (jn (sg ha4209) (vg ca0 10 4 8 152815))))))))
+theorem no383_initial_absent : ¬ Counterexample a0 := ha0
+#print axioms no383_initial_absent
 end FleetCertificate.ForestChunks
 
 end
