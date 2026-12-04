@@ -1,0 +1,199 @@
+name: Build the complete Green14 gap-112 theorem
+'on':
+  push:
+    branches:
+    - research/math-fleet/w42
+    paths:
+    - .github/workflows/w42-green14-gap112-assembly.yml
+    - research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/build.py
+permissions:
+  contents: read
+concurrency:
+  group: w42-green14-gap112-assembly
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+    - name: Read the exact assembly and fixed source manifests
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: ${{ github.sha }}
+        path: evidence
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/recovery-graph/recovery-dag.json
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave4-recheck/request.json
+    - name: Read the pinned installer and runtime verifier
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: fd77c9ea60b9ce8235f937d2b7acde6bb46a552a
+        path: support
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /cleanup/mo387302-checker-refresh-20261204/verify.py
+          /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+    - name: Check out the pinned Formal Conjectures package
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+        path: formal
+        persist-credentials: false
+    - name: Read the exact original proof sources
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: tharunekam/math-work
+        ref: b1fe5883a0074cd8cb7c83e687cd74edff2d3f29
+        path: archive
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /verification/oma-recovery-20261203/followup/green14/proofs/
+          /verification/oma-recovery-20261203/followup/green14/reductions/
+    - name: Read the canonical ancestor reductions
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: lefttosolve2/open-math-agents
+        ref: 7d709da61b9f54d236127fe217cfd46d6ebdb04f
+        path: canonical
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /reductions/Green14.W_3_15*.lean
+    - name: Reconstruct every source and build the common reduction modules
+      run: python3 -I evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/build.py
+        prepare
+    - name: Preserve exact build output and command receipts
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: gap112-base-${{ github.run_id }}
+        path: output/
+        retention-days: 14
+        if-no-files-found: error
+        overwrite: true
+  leaves:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+    - name: Read the exact assembly and fixed source manifests
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: ${{ github.sha }}
+        path: evidence
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/recovery-graph/recovery-dag.json
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave4-recheck/request.json
+    - name: Read the pinned installer and runtime verifier
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: fd77c9ea60b9ce8235f937d2b7acde6bb46a552a
+        path: support
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /cleanup/mo387302-checker-refresh-20261204/verify.py
+          /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+    - name: Check out the pinned Formal Conjectures package
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+        path: formal
+        persist-credentials: false
+    - name: Download this run's common compiled reduction modules
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: gap112-base-${{ github.run_id }}
+        path: base
+    - name: Compile the selected leaf certificates in sequence
+      run: python3 -I evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/build.py
+        leaves --shard ${{ matrix.shard }}
+    - name: Preserve exact build output and command receipts
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: gap112-leaves-${{ github.run_id }}-${{ matrix.shard }}
+        path: output/
+        retention-days: 14
+        if-no-files-found: error
+        overwrite: true
+  link:
+    needs:
+    - prepare
+    - leaves
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+    - name: Read the exact assembly and fixed source manifests
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: ${{ github.sha }}
+        path: evidence
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/recovery-graph/recovery-dag.json
+          /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave4-recheck/request.json
+    - name: Read the pinned installer and runtime verifier
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: fd77c9ea60b9ce8235f937d2b7acde6bb46a552a
+        path: support
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /cleanup/mo387302-checker-refresh-20261204/verify.py
+          /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+    - name: Check out the pinned Formal Conjectures package
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+        path: formal
+        persist-credentials: false
+    - name: Download this run's common compiled reduction modules
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: gap112-base-${{ github.run_id }}
+        path: base
+    - name: Download each independently compiled leaf group
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        pattern: gap112-leaves-${{ github.run_id }}-*
+        path: leaf-artifacts
+        merge-multiple: false
+    - name: Link all 56 leaves, replay the final theorem and audit its axioms
+      run: python3 -I evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/build.py
+        link
+    - name: Preserve exact build output and command receipts
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: gap112-final-${{ github.run_id }}
+        path: output/
+        retention-days: 14
+        if-no-files-found: error
+        overwrite: true
