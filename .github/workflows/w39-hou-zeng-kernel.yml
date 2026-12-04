@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [four, three, secondthree, fermat]
+        group: [secondthree]
     timeout-minutes: 65
     env:
       GROUP: ${{ matrix.group }}
@@ -50,9 +50,9 @@ jobs:
           cd formal
           lake exe cache get
       - name: Compile the shared lemmas
-        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --phase support
-      - name: Compile the upper bound or Fermat criterion
-        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --phase upper
+        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase support
+      - name: Compile the upper bound
+        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase upper
       - name: Preserve proof diagnostics before-exact
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -64,10 +64,38 @@ jobs:
             results/*.lean
             results/OMAStatements/*.lean
           if-no-files-found: warn
-      - name: Compile the exact count or Fermat witness
-        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --phase exact
+      - name: Compile Lucas certificate batch 1
+        id: prime_batch_1
+        run: timeout --kill-after=20s 22m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase prime-batch-1
+      - name: Preserve proof diagnostics prime-batch-1
+        if: ${{ !cancelled() && steps.prime_batch_1.outcome != 'skipped' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-hou-zeng-${{ matrix.group }}-prime-batch-1-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/result*.json
+            results/*.log
+            results/*.lean
+            results/OMAStatements/*.lean
+          if-no-files-found: warn
+      - name: Compile Lucas certificate batch 2
+        id: prime_batch_2
+        run: timeout --kill-after=20s 22m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase prime-batch-2
+      - name: Preserve proof diagnostics prime-batch-2
+        if: ${{ !cancelled() && steps.prime_batch_2.outcome != 'skipped' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-hou-zeng-${{ matrix.group }}-prime-batch-2-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/result*.json
+            results/*.log
+            results/*.lean
+            results/OMAStatements/*.lean
+          if-no-files-found: warn
+      - name: Compile the lower bound and exact count
+        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase exact
       - name: Check statements and their axiom reports
-        run: timeout --kill-after=20s 5m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --phase audit
+        run: timeout --kill-after=20s 5m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase audit
       - name: Preserve proof diagnostics final
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

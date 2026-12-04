@@ -39,7 +39,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check(formal, results, commands, group="all", phase="all"):
+def check(formal, results, commands, group="all", phase="all", split_exact=False):
     packet = Path(__file__).resolve().parent
     require(output(["git", "rev-parse", "HEAD"], formal) == FORMAL, "formal-conjectures pin")
     require(hashlib.sha256((formal / "lake-manifest.json").read_bytes()).hexdigest() == LOCK,
@@ -121,22 +121,50 @@ def check(formal, results, commands, group="all", phase="all"):
     if any(key != "fermat" for key in selected):
         names.append(witness_name)
         support.append("WitnessLower.lean")
+        if split_exact:
+            support.append("FastWitness.lean")
+            names.extend(["HouZengCertificate.witnessAt_of_fast",
+                          "HouZengCertificate.count_ge_of_card_witnesses"])
     jobs = [("support", "OMAStatements/S_oeis_a154404.lean"), ("support", helper.name)]
     jobs.extend(("support", f) for f in support)
     audit_lines = []
     checks = []
     checked_counts = {}
+    split_sources = {}
+    original_exact_sha256 = {}
     for key in selected:
         spec = cases[key]
         upper, exact = spec["sources"]
-        jobs.extend([("upper", upper), ("exact", exact)])
+        jobs.append(("upper", upper))
+        if split_exact and key != "fermat":
+            canonical = packet / exact
+            original_exact_sha256[exact] = hashlib.sha256(canonical.read_bytes()).hexdigest()
+            chunks = json.loads(subprocess.check_output(
+                ["node", str(packet / "split_finite.mjs"), str(canonical)], text=True))
+            for chunk in chunks:
+                filename = chunk["name"] + ".lean"
+                require(filename not in split_sources, f"duplicate split module {filename}")
+                split_sources[filename] = chunk["source"]
+                namespace = re.search(r"^namespace (\w+)$", chunk["source"], re.MULTILINE)
+                require(namespace, f"missing namespace in {filename}")
+                for theorem in re.findall(r"^theorem (\w+) :", chunk["source"], re.MULTILINE):
+                    names.append(f"{namespace[1]}.{theorem}")
+                jobs.append((chunk["phase"], filename))
+        else:
+            jobs.append(("exact", exact))
         audit_lines.append("import " + Path(exact).stem)
         checks.extend(spec["checks"])
         names.extend(spec["names"])
         checked_counts.update(spec["counts"])
     modules = [filename for _, filename in jobs[2:]]
     for filename in modules:
-        shutil.copyfile(packet / filename, results / filename)
+        if filename in split_sources:
+            (results / filename).write_text(split_sources[filename])
+        else:
+            shutil.copyfile(packet / filename, results / filename)
+    names = list(dict.fromkeys(names))
+    if split_sources:
+        audit_lines.append("attribute [local irreducible] OMA.S_oeis_a154404.a")
     audit_lines.extend(checks)
     audit_lines += ["#print axioms " + name for name in names]
     audit = results / "Audit.lean"
@@ -181,9 +209,11 @@ def check(formal, results, commands, group="all", phase="all"):
                 "toolchain": version, "statement_git_blob": STATEMENT_BLOB}
     if phase == "audit":
         preceding = []
-        for earlier in ("support", "upper", "exact"):
+        prime_phases = ["prime-batch-1", "prime-batch-2"] if split_sources else []
+        for earlier in ("support", "upper", *prime_phases, "exact"):
             previous = json.loads((results / f"result-{earlier}.json").read_bytes())
-            require(previous["group"] == group and previous["phase"] == earlier and
+            require(previous.get("split_exact", False) == split_exact and
+                    previous["group"] == group and previous["phase"] == earlier and
                     previous["status"] == "stage_passed", f"missing successful {earlier} stage")
             preceding.extend(previous["commands"])
         commands[:0] = preceding
@@ -205,6 +235,8 @@ def check(formal, results, commands, group="all", phase="all"):
             "toolchain": version, "formal_commit": FORMAL, "mathlib_commit": MATHLIB,
             "statement_git_blob": STATEMENT_BLOB,
             "helper_sha256": hashlib.sha256(helper.read_bytes()).hexdigest(), "axioms": reports}
+    if original_exact_sha256:
+        record["original_exact_sha256"] = original_exact_sha256
     if "fermat" in selected:
         record.update(fermat_residual=str(sample), fermat_base=2)
     if group == "all":
@@ -220,17 +252,22 @@ def main():
     parser.add_argument("--formal", required=True, type=Path)
     parser.add_argument("--results", required=True, type=Path)
     parser.add_argument("--group", choices=("all", "four", "three", "secondthree", "fermat"), default="all")
-    parser.add_argument("--phase", choices=("all", "support", "upper", "exact", "audit"), default="all")
+    parser.add_argument("--split-exact", action="store_true",
+                        help="compile finite Lucas certificates and witness counts in separate modules")
+    parser.add_argument("--phase", default="all",
+                        choices=("all", "support", "upper", "prime-batch-1", "prime-batch-2", "exact", "audit"))
     args = parser.parse_args()
+    if args.phase.startswith("prime-batch-") and (not args.split_exact or args.group == "fermat"):
+        parser.error("prime batches require --split-exact and a finite-count group")
     results = args.results.resolve()
     results.mkdir(parents=True, exist_ok=True)
     commands = []
     try:
-        record = check(args.formal.resolve(), results, commands, args.group, args.phase)
+        record = check(args.formal.resolve(), results, commands, args.group, args.phase, args.split_exact)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         record = {"status": "failed", "error": str(error), "root_established": False,
                   "official_checked": False}
-    record.update(commands=commands, group=args.group, phase=args.phase)
+    record.update(commands=commands, group=args.group, phase=args.phase, split_exact=args.split_exact)
     output_file = "result.json" if args.phase in {"all", "audit"} else f"result-{args.phase}.json"
     (results / output_file).write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record), flush=True)

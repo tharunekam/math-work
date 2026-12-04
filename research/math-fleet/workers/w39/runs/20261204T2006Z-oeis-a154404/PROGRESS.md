@@ -65,3 +65,7 @@ Exact run47423765409 was cancelled and exposes no artifact or usable complete jo
 ## Accepted mixed-certificate helper (2026-12-04)
 
 [Lean job 145391131356](https://github.com/tharunekam/math-work/actions/runs/47433077056/job/145391131356) checked the Fermat rejection criterion, equivalence of mixed rejection certificates to `a n = 0`, and a specific base-2 rejection for residual 1427247692705959880439315947500961989719490561. Seven compiler commands exited zero. The 23 axiom reports name only `propext`, `Classical.choice`, and `Quot.sound`. The raw runner log and its parsed result are preserved under `review/kernel-fermat-47433077056/`. This is a verification tool: no integer has been shown to have zero representations, and the original conjecture remains open.
+
+## Finite proof repair
+
+The `secondthree` job on run 47433077056 terminated with a runner shutdown signal at 22:00:46 UTC, after the upper bound passed. It did not report a Lean source error. The retry compiles each larger Lucas certificate in its own module, then compiles three individual prime/Fibonacci/Catalan witness terms and the final small-set cardinality argument. The mathematical target remains `a 923076444540835 = 3`. The other unfinished jobs and the successful Fermat job are excluded from this retry. No finite equality is asserted on the strength of the new source alone.
