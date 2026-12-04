@@ -1,0 +1,6 @@
+import W19PostCutTranscript
+#print axioms W19PostCutTranscript.subLabels
+#print axioms W19PostCutTranscript.rootLabels
+#print axioms W19PostCutTranscript.nativeLabels
+#print axioms W19PostCutTranscript.orderAfterCut
+#print axioms W19PostCutTranscript.physicalOrderAfterCut

@@ -1,0 +1,3 @@
+import W19StagedGraphAlternative
+#print axioms W19StagedGraphAlternative.family
+#print axioms W19StagedGraphAlternative.graph
