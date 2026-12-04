@@ -104,8 +104,10 @@ theorem fill_apply {U : Set R} (s : Template K R C U) (pick : C → R)
     (ho : ∀ c, pick c ∉ U) (i : K) [DecidableEq K] :
     fill s pick ho i = if i = newSlot s then pick (newCol s) else Rows s i := by
   classical
-  change (if i = newSlot s then _ else _) = _
-  split_ifs <;> rfl
+  have h₀ : fill s pick ho i =
+      @ite R (i = newSlot s) (Classical.propDecidable _) (pick (newCol s)) (Rows s i) := rfl
+  rw [h₀]
+  by_cases hi : i = newSlot s <;> simp only [hi,if_true,if_false]
 
 theorem fillPrice {U : Set R} (s : Template K R C U) (w : R → C → ℝ)
     (pick : C → R) (ho : ∀ c, pick c ∉ U) :

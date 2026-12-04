@@ -67,6 +67,8 @@ theorem cubeIntegral {ι : Type*} [Fintype ι] {h : ℝ} (hh : 0 < h) (B : ℝ)
   apply integral_congr_ae
   apply Filter.Eventually.of_forall
   intro x
+  change (ENNReal.ofReal (h^Fintype.card ι * Real.exp (-(h * ∑ i, x i)))).toReal • Y x =
+    h^Fintype.card ι • (Real.exp (-(h * ∑ i, x i)) • Y x)
   rw [ENNReal.toReal_ofReal (mul_nonneg (pow_nonneg hh.le _) (Real.exp_nonneg _)), smul_smul]
 
 /-- Coordinate split: cheap clocks fill the cube, clocks in the complement
