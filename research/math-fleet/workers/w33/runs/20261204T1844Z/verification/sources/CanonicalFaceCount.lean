@@ -1851,11 +1851,10 @@ lemma sum_faceDefect_eq_four_canonical_difference (H : SimpleGraph (Cube n))
        ((Finset.univ.filter (fun v : Cube n => lowerFaceRoot v i j ∧ oppositeTwoFace H v i j)).card : ℝ)) := by
   rw [sum_orbit_invariant_eq_four_lower_roots (fun v => faceDefect H v i j) hij
     (fun v => faceDefect_flip_root H hfree v hij)]
-  have hcard (p : Cube n → Prop) :
-      ((Finset.univ.filter p).card : ℝ) = ∑ v : Cube n, if p v then (1 : ℝ) else 0 := by
-    rw [Finset.card_filter]
-    push_cast <;> rfl
-  rw [hcard, hcard, ← Finset.sum_sub_distrib]
+  -- Expand the actual filters in place, retaining their concrete
+  -- DecidablePred instances for both conjunctions.
+  simp only [Finset.card_filter, Nat.cast_sum]
+  rw [← Finset.sum_sub_distrib]
   congr 1
   apply Finset.sum_congr rfl
   intro v _

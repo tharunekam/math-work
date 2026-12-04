@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T23:20:16.308783+00:00",
+  "recorded_at_utc": "2026-12-04T23:23:30.284458+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -301,6 +301,11 @@
       "kind": "short_certificate_obstructions",
       "result": "Independent thinning and deterministic sensitivity pruning destroy almost-open wide cylinders while retaining part of any hypothetical fixed surplus. An unconditional majority-gauge construction has excess of order 1/√n and directional density uniformly near half on every transverse face of dimension at least 5log₂ n. Sparse patches block exact short certificates even after inclusion-maximal completion within O(n^-5) of global density.",
       "verification": "Three ordinary proof notes. The constructed graphs are not proved to be exact global maximizers; vanishing surplus is not a counterexample to Erdos86."
+    },
+    {
+      "kind": "abstract_pair_obstruction_verified",
+      "result": "PositivePairCorrelation.lean proved all four abstract finite-sign-moment results, including subset_mean_sq_le_gram and pair_threshold_card_lt. A fixed multislice attains the matching second-moment identity in ordinary mathematics. CanonicalFaceCount.lean failed at one indicator/cardinality rewrite; zero accepted declarations for that file.",
+      "verification": "34 raw artifact hashes plus independent nonce/location replay; 4/4 standard-axiom reports accepted for standalone source. Exact root not verified."
     }
   ],
   "verifier": {
@@ -308,7 +313,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "run19 in progress",
+    "status": "run19 archived; run20 pending",
     "official_checked": false,
     "attempts": [
       {
@@ -563,12 +568,25 @@
         "artifact_sha256": "0cf37bdc2c9c35734a53b43aacc6fbb4432989bc25c19a22ce5ee2d6d75b274b",
         "status": "partial_pass_signed_geometry_standalone_failed",
         "receipt": "receipts/run-47443531565/result.json"
+      },
+      {
+        "run_id": 47445363268,
+        "commit": "b514e77d33d43760a32e3f5e294d9088e3c79c8e",
+        "compile_exit_codes": [
+          1,
+          0
+        ],
+        "allowed_axiom_audits": 4,
+        "distinct_accepted_declarations": 4,
+        "artifact_sha256": "98290c2327e27dbdbb57b45e75c400d26105e533100dca909c00c9dc5a0113fc",
+        "status": "partial_pass_pair_correlation_canonical_count_failed",
+        "receipt": "receipts/run-47445363268/result.json"
       }
     ],
-    "active_run": 47445363268,
-    "pending_request_sha256": "48edcc20287d32dc950f772a6afd99c7cf2a924499c40187955c1b227d214732"
+    "active_run": null,
+    "pending_request_sha256": "2efa843b7584207c467481c98bbde0272089f0bb138c9dbb1cc2b5344240e814"
   },
-  "remaining": "Unrestricted root remains open. Need an upper bound on positive defect or a global obstruction to positive density of rooted empty rectangles. Canonical face counts and the independent pair obstruction are being checked.",
+  "remaining": "Unrestricted root open. Verified signed graph energy (run18) and separately the sign-pair bound (run19). Need to rule out a fixed positive global density surplus; testing canonical face counting repair and exact coordinate-cut replacement helpers.",
   "coordination": {
     "operations_lease_last_write": "c07126e5703e57c3ec7190252708651266db5e41",
     "site_exact_registration": true,

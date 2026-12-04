@@ -210,3 +210,7 @@ Root and independent reviewer checked the full-parent cylinder cut inequality, d
 ## 2026-12-04T23:15:55.261867+00:00 — actual signed face energy and third-file failure
 
 Run 47443531565 returned [0,0,1]; the first two sources established 84 distinct targets. The independent source failed at two natural/real finite-cardinality casts. The next packet uses the accepted 84-target prefix, introduces nine canonical-face targets and checks the revised four-target independent source separately. Neither packet checks the open conjecture.
+
+## 2026-12-04T23:23:30.284458+00:00 — abstract pair bound compiled
+
+Run 47445363268 returned exit codes [1,0]. Canonical counting had one failed filter-card rewrite. PositivePairCorrelation passed the four requested declarations; all 34 raw file hashes and all four location-specific axiom checks replayed. The next packet tests canonical counting again along with the global subcube replacement argument. The exact regular-odd construction shows that even an optimal graph within that restricted class can require 2(n−1)/3 bits to certify an open direction; its true density surplus vanishes.
