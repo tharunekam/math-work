@@ -57,7 +57,7 @@ private def axis {L M : ℕ} [NeZero M] (h : L ≤ M) (a : Fin M) :
           simpa only [axisFn, Fin.cases_zero, Fin.cases_succ] using e
         have bad := congrArg (fun i : Fin (M + 1) => i.val) he
         change 0 = (a + includeIndex h v).val + 1 at bad
-        omega
+        exact (Nat.succ_ne_zero _ bad.symm).elim
     | succ u =>
       cases y using Fin.cases with
       | zero => simp [axisFn]
