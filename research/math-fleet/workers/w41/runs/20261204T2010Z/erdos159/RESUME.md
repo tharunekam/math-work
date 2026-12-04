@@ -14,89 +14,62 @@ the unmodified compare-and-swap planner before mutations; a previous run's
 checkpoint or expired lease does not authorize overwriting a live new owner.
 Keep all other workers' entries and branches untouched.
 
-## Completed Lean milestone
+## Compiled mathematics and active verification
 
-Sixteen modules and their sixteen independent signature guards passed the
-pinned runner at source commit
-`e5959b660477a6e1849824c7e3b6cad879440277`, run `47424429086`:
-https://github.com/tharunekam/math-work/actions/runs/47424429086
+The expanded packet passed the pinned Lean checker at source
+`e228a1a679c4628bc55133b568ec34f36cbe34f1`, run
+https://github.com/tharunekam/math-work/actions/runs/47438176307 .
+All 25 source modules compiled with empty stdout and stderr. All 25
+independent signature guards passed. The 122 requested axiom reports
+occurred exactly once each and used only the three allowed axioms.
+The complete original receipt and source are in `verification/attempt-17/`;
+receipt SHA256: `3e13399d9b36f9f9ff28d89849ddadcd5af2e3abc37fb05ba1a8937bf129c2c0`.
 
-All sixty-three named axiom reports passed with only `propext`,
-`Classical.choice`, and `Quot.sound`. Source compilation stdout/stderr and
-guard stderr were empty. The original complete receipt is
-`verification/attempt-10/receipt.json`, with SHA256
-`768d73d9a98e698aa7e653acaa4ffdb78c60cfbe9483be86288b62fdb1b34f3e`.
-Read `verification/VERIFIED_HELPERS.md` for precise scope and runtime pins.
-There is no outstanding compiler failure in this source packet.
+The packet proves the exact private-swap gain/loss characterization, a
+weighted estimate for vertices with two support roots, cross-pair
+capacity, and the independence number of the residual avoiding positive
+roots. The earlier restricted all-private theorem is also checked:
+if every root of maximum I in a finite C4-free graph has a private neighbor,
+then `|V|² ≤ 16 |I|³`. That hypothesis is not automatic. No compile failure
+remains in this packet. The canonical root has not passed an official check.
 
-The strongest closed graph result is `all_private_card_sq_le_sixteen_cube`:
-for finite C4-free G, maximum independent I, and a private neighbor for every
-root of I, `|V|^2 <= 16*|I|^3`. Its existential-selector version retains the
-same structural assumption. The proof identifies an actual representative
-graph edge count, proves its cubic square bound, and combines it with the
-private cover. This all-private assumption is not available in the root.
+## What the mathematics now reduces to
 
-General checked tools include global exchanges, endpoint deletion, private
-charging, finite uniform counting/averaging, the C4-free edge bound, and the
-disjoint-trace coupling. Reuse these compiled results; do not rebuild or
-rewrite them without a concrete mathematical or verification reason.
+Write J for the roots of I with private neighbors, Z for the rest, j=|J|,
+z=|Z|, a=|I|. In a minimum counterexample to n≤C a^p with 3/2<p<2 and
+C a^(p−3/2)≥12, more than (C/4)j a^(p−1) mixed outside vertices must have
+support size between three and 1+(4/C)a^(2−p) (strict upper cutoff).
+Their abundance has not been ruled out. The exponent claimed in the
+canonical theorem does not follow from the results here.
 
-## New hand-proved results, not yet Lean formalized
+1. `research/expansion-exchanges.md` and its independent review derive
+   the residual recurrence, the cutoff, the boundary inequalities for a
+   neutral exchange, and a sharp critical-witness displacement threshold.
+   `research/criticality.md` and `research/frozen-critical.md` list the
+   conditions under which the criticality reductions are valid.
+2. `research/lex-private.md` and `research/lex-two-support.md` give the
+   private exchange counts with one selected representative per positive
+   root. In the weighted exact-two inequality, M has one positive and one
+   zero root; A has two positive roots; all counted vertices must satisfy
+   the specified avoidance conditions.
+3. `research/simultaneous-positive-swaps.md` uses an independent collection
+   of representatives to swap several roots. It bounds eligible one-zero
+   vertices by twice the actual number of lost roots. `witness-hit-obstruction.md`
+   explains why any single neutral-exchange boundary may miss the
+   moderately supported family completely.
+4. `research/asymmetric-exchange-barrier.md` constructs incidence graphs
+   which meet extensive local exchange and expansion constraints but
+   have a larger independent point side. The designated I in this
+   construction is not maximum. Use the global maximum condition, or the
+   full minimum-counterexample constraints, for any proposed next step.
 
-Read these together with their independent reviews and exact process receipts:
-
-1. `research/lex-private.md`: exact private-fiber updates under a private
-   swap. A maximum set maximizing the number of positive private fibers
-   satisfies `|Gain| <= |Loss|`, where a singleton that gains a simultaneous
-   replacement is not a loss. This bounds mixed two-support vertices by a
-   directed representative-edge budget. The combined arbitrary all-positive
-   support bound is `|Q_J|+|M| <= s+3e`.
-2. `research/lex-two-support.md`: for exactly two positive support roots,
-   each far vertex excludes both orientations of its distinct representative
-   edge from the actual loss budget. Thus
-   `2*|A_far|+|M_far| <= 2e` and
-   `|A|+|M|+|A_far| <= s+2e`.
-3. `research/criticality.md`: edge-minimal spanning reduction preserves
-   order and independence number and yields alpha-criticality. A critical
-   edge witness maximizing overlap with a fixed maximum set has an exact
-   Hall-tight-set restriction. A genuine minimum-order counterexample also
-   retains its derived independent-set neighborhood expansion. Do not
-   simultaneously assume edge-maximal C4 saturation and edge-minimal
-   alpha-criticality.
-4. `research/frozen-critical.md`: a nonempty-edge alpha-critical C4-free
-   graph has no frozen maximum independent set of size at most four. This
-   has two independent hand reviews. The unrestricted no-frozen question
-   remains unresolved here, and would not itself give the required power
-   estimate. The note records exact bounded examples and the limitations
-   of uniform and selective subdivision constructions.
-
-The last exact-two run checked 172,510 graphs and 564,940 maximum independent
-sets. This includes exhaustive labeled C4-free graphs through seven vertices,
-400 specified-seed samples on larger orders, and 73 targeted completions.
-Only the first range is exhaustive over all graphs. Finite absence of a
-counterexample to the stronger arbitrary-support guess is not a proof.
-
-## The actual missing mathematics
-
-The fixed positive exponent still needs a general structural estimate.
-Supports entirely in zero-private roots and mixed supports with at least
-three roots are uncontrolled by the new private-optimality balances.
-The all-positive-support bound `s+2e` for arbitrary support size also remains
-unproved; only its exact-two version has been established by hand.
-
-Two useful next directions are to formalize the exact swap/budget interface
-and to research the zero-private case with the actual minimal-counterexample
-expansion retained. Any new mathematical assertion needs an independent
-proof review and a counterexample search appropriate to its hypotheses.
-These are research directions, not asserted reductions that solve the root.
-
-Avoid recorded dead ends: bounded local exchanges are automatically blocked
-below the sharp `r^2` anchor threshold; uniform-support bounds optimize only
-to logarithmic savings when r grows; unique maximum sets need not have
-independence at least half the order; edge-critical odd cycles have only two
-positive private roots; two-anchor matchings and special polarity families
-do not provide the universal theorem. Read the saved original brief and all
-research notes before repeating a construction.
+Prioritize the full global maximum condition on mixed vertices with growing
+support and the quantitative cost of hitting them across actual critical
+witnesses or residual maximum sets. A family beaten by a much larger
+independent set only obstructs the specific local rules it satisfies.
+Avoid re-running failed compiler revisions and finite searches without a
+new hypothesis or a specific diagnostic. The full source and failed
+receipts are kept for exactly this purpose.
 
 ## Execution and publishing
 

@@ -4,7 +4,46 @@
 one `sorry`. This packet is research infrastructure and a restricted graph
 theorem, not an official problem submission.
 
-## Successful pinned run
+## Current 25-module pinned run
+
+Source `e228a1a679c4628bc55133b568ec34f36cbe34f1` passed at
+https://github.com/tharunekam/math-work/actions/runs/47438176307 , job
+`145408628855`. Artifact `15896274006` contained the original sources,
+guards, runner, exact arguments and working directories for every command,
+runtime revisions, and stdout/stderr. They are archived here in
+`attempt-17/`; all contained checksums and the source commit were validated
+after download. Receipt SHA256:
+`3e13399d9b36f9f9ff28d89849ddadcd5af2e3abc37fb05ba1a8937bf129c2c0`.
+Original ZIP SHA256:
+`ca9087a4ba0a76068ca4d1b1edc5bbca4b766ec068b55e867b99d2081390637b`.
+
+All 25 source modules compiled with empty stdout and stderr. All 25 literal
+type guards passed, their stderr was empty, their stdout contained no
+warnings, and each of the 122 requested named declarations was reported
+once with only `propext`, `Classical.choice`, and `Quot.sound`. All recorded
+commands exited zero. Lean, Formal Conjectures, and Mathlib pins match the
+ones in the historical receipt below.
+
+The new weighted theorem `far_two_support_weighted_bound` uses a maximum
+independent set I maximizing the number of roots with nonempty private
+fibers. Choose one private representative for each positive root and form
+the graph H induced on them. Let A consist of outside vertices with exactly
+two positive support roots that avoid both representatives. Let M consist
+of outside vertices with one positive and one zero support root that avoid
+the positive representative. Then `2|A|+|M|≤2|E(H)|`. The proof charges
+vertices in A to distinct edges and rules out both orientations of those
+edges as actual private losses. M is bounded by the remaining oriented
+losses. Existence of a maximum I with the stated optimum is also proved.
+
+For an arbitrary subset J of a maximum independent I (no C4 assumption),
+the graph induced on vertices outside J with no neighbor in J has
+independence number `|I ∖ J|`. The cross-pair budget for disjoint J,Z in a
+C4-free graph is also checked. These do not bound the remaining mixed
+vertices with three or more support roots. The earlier 17-module/72-report
+receipt is retained in `attempt-11`; failed source revisions and exact
+diagnostics are preserved in attempts 12–16.
+
+## Historical 16-module pinned run
 
 - Source commit: `e5959b660477a6e1849824c7e3b6cad879440277`
 - Workflow: https://github.com/tharunekam/math-work/actions/runs/47424429086
@@ -57,7 +96,7 @@ uniform support counting and averaging, a C4-free edge bound, and the general
 disjoint-neighbor-trace coupling. These may support continued research, but
 do not supply the fixed positive exponent required by the exact root.
 
-## Current mathematical gap
+## Mathematical gap at the 16-module checkpoint
 
 The separately reviewed private-optimality notes control mixed supports of
 size two and record exact finite checks. Supports entirely in zero-private
