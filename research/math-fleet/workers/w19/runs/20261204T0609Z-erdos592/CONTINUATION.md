@@ -400,6 +400,12 @@ For the next six/five-cut layer the independent executable classification lists 
 
 An exploratory search then checked the next seven/six-cut layer of 177,147 static profile pairs. First-match totals were 117884 S, 25295 U, 26310 adjacent-host, and 7658 residual searches. Every residual returned a replayable three-owner schedule. The Python experiment neither completes a new Lean lower bound nor resolves arbitrary lengths.
 
+## Height three forces seven left cuts and six right cuts
+
+`W19SevenCutCountergraph.failure_iff` applies at the original Ramsey predicate on ω^(ω³). On any prescribed infinite reservoir and at every floor, a countergraph supplies a positive inside win and an actual edge trace with at least seven left and six right cuts. All numerical labels on that trace belong to the very winning subsequence. Both theorem and helper certificate passed exact-pin native Lean and declaration audits. For the six/five layer, 19,024 pairs meet general analytic lemmas, and each of the 659 residual pairs has an explicit word accepted by the physical game checker. The native case split covers every one of the 19,683 pairs, bringing the excluded levels to 22,144 records in total.
+
+`W19SharedSeed.flatFamilyTriangle` proves all games with X=1ⁿ++12321 and Y=1ⁿ++1111. The n=0 case uses a 21-move witness, and the n=1 case has a 27-move witness beginning with a shared leaf on each of the three owners, which supports arbitrarily many additional matching unit gaps. `W19UnitPrefixGraft` proves the general extension. These are uniform physical game results for their specified families. Mixed profiles in general remain open. Hosted run 47337178814 on 3b9c91fe independently passed its four earlier roots, 217 source inputs and 221 commands. The five-root hosted request in this commit adds the new seven/six theorem, universal bicliques, countable pentagon books and the shared-start results.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
