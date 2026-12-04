@@ -1,0 +1,12 @@
+function audit(H=60,N=12,G=32){
+const abs=a=>a<0n?-a:a,C=a=>a*a*a,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a};
+function norm(p){let g=p.reduce(gcd);if(p[2]<0n)g=-g;return p.map(x=>x/g)}
+function seq(a,b,N){let D=C(b)-C(a),S=a*a+a*b+b*b,x=12n*S,y=36n*S*(a+b),p=[x,y,1n],out=[];for(let n=2;n<=N;n++){let [u,v,w]=p,h=u-x*w,r=v-y*w;if(h===0n){if(r!==0n)throw Error("infinity");h=2n*y;r=3n*x*x}let d=h*h*w,t=r*r*w-h*h*(u+x*w);p=norm([h*t,r*(x*d-t)-y*h*d,h*d]);[u,v,w]=p;if(v*v*w!==C(u)-432n*D*D*C(w))throw Error("Weierstrass equation");let q=norm([36n*D*w+v,36n*D*w-v,6n*u]);if(C(q[0])+C(q[1])!==D*C(q[2]))throw Error("inverse map");out.push(q)}return out}
+function floorcube(z){z=abs(z);if(!z)return 0n;let r=1n<<BigInt(Math.ceil(z.toString(2).length/3));while(true){let s=(2n*r+z/(r*r))/3n;if(s>=r){if(C(r)>z||C(r+1n)<=z)throw Error("bad bracket");return r}r=s}}
+let labels=seq(2n,1n,G).flatMap((p,i)=>[[i+2,p[0],p[2]],[i+2,p[1],p[2]]]);let generic=0,same=0;for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){let [n,a,b]=labels[i],[m,c,d]=labels[j];if(n===m){same++;continue}let z=C(a*d)+C(c*b)-C(b*d);if(C(floorcube(z))===abs(z))throw Error("generic cube");generic++}
+const V=new Map(),adj=[];function v(a,b){let g=gcd(a,b);a/=g;b/=g;let k=a+"/"+b;if(!V.has(k)){V.set(k,{id:V.size,a,b});adj.push(new Set())}return V.get(k).id}
+function e(a,b,c){let i=v(a,b),j=v(c,b);adj[i].add(j);adj[j].add(i)}
+let seeds=0,points=0,quartets=0;for(let a=1;a<=H;a++)for(let b=1;b<=H;b++){if(a===b||gcd(BigInt(a),BigInt(b))!==1n)continue;seeds++;for(let [u,v,w] of seq(BigInt(a),BigInt(b),N)){points++;if(u*v>=0n)continue;let y=u>0n?u:v,z=u>0n?-v:-u,t=BigInt(b)*w,x=BigInt(a)*w;if(new Set([t,x,y,z].map(String)).size!==4)throw Error("degenerate");if(C(t)+C(z)!==C(x)+C(y))throw Error("bad quartet");quartets++;e(x,t,y);e(x,z,y);e(t,x,z);e(t,y,z)}}
+let vs=[...V.values()],wedges=0,triangles=0,edges=0,maxDegree=0;for(let i=0;i<adj.length;i++){let ns=[...adj[i]];edges+=ns.length;maxDegree=Math.max(maxDegree,ns.length);for(let j=0;j<ns.length;j++)for(let k=j+1;k<ns.length;k++){wedges++;let {a,b}=vs[ns[j]],{a:c,b:d}=vs[ns[k]],z=C(a*d)+C(c*b)-C(b*d);if(z>0n&&C(floorcube(z))===z)triangles++}}
+return {H,N,G,seeds,points,quartets,vertices:V.size,edges:edges/2,maxDegree,wedges,triangles,genericCrossIndexNoncubes:generic,sameIndex:same,method:"Independent affine Weierstrass addition, all wedges checked by exact integer cube root without modular sieve."}}
+console.log(JSON.stringify(audit(),null,2));
