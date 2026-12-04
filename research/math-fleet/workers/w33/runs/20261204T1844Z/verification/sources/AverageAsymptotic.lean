@@ -891,7 +891,7 @@ theorem cubeDensity_tendsto_half_of_average_evenFaces_isLittleO
   have hdiff : Tendsto (fun n : ℕ => cubeDensity (H n) - (1 / 2 : ℝ))
       atTop (𝓝 (0 : ℝ)) := by
     rw [tendsto_zero_iff_abs_tendsto_zero]
-    simpa only [Real.sqrt_sq_eq_abs, Real.sqrt_zero] using hsq.sqrt
+    simpa only [Real.sqrt_sq_eq_abs, Real.sqrt_zero, Function.comp_def] using hsq.sqrt
   simpa only [sub_add_cancel, zero_add] using
     hdiff.add (tendsto_const_nhds (x := (1 / 2 : ℝ)))
 

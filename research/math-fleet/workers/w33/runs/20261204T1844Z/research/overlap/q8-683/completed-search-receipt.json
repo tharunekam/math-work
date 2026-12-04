@@ -1,0 +1,216 @@
+{
+  "status": "BOUNDED_SEARCH_COMPLETED_NO_VALID_WITNESS",
+  "python": "3.12.16",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "reference_repository": "minamominamoto/c4free-hypercube",
+  "reference_commit": "b94577fd5e06e62e1c6895b7e4d2b0abeaea411b",
+  "reference_git_blob_verified": "c25ed4e330d02571c90e8a188d1fc0b6b86d39e0",
+  "commands": [
+    "g++ -O3 -std=c++17 -Wall -Wextra w33-research/overlap/q8-683/search_cover.cpp -o w33-research/overlap/q8-683/search_cover",
+    "w33-research/overlap/q8-683/search_cover w33-research/overlap/q8-683/seed-bits.txt w33-research/overlap/q8-683/best-infeasible.json 900 860820261204 > w33-research/overlap/q8-683/cover-search.log 2>&1",
+    "python -u w33-research/overlap/q8-683/search_neighborhood_milp.py > w33-research/overlap/q8-683/milp-search.log 2>&1",
+    "python -u w33-research/overlap/q8-683/search_neighborhood_milp.py --facet-bounds > w33-research/overlap/q8-683/facet-milp-search.log 2>&1",
+    "python w33-research/overlap/q8-683/check_candidate.py w33-research/overlap/q8-683/best-infeasible.json --allow-infeasible",
+    "python w33-research/overlap/q8-683/verify_seed_neighborhood.py > w33-research/overlap/q8-683/seed-neighborhood-verification-receipt.json",
+    "python w33-research/overlap/q8-683/verify_seed_pair_neighborhood.py > w33-research/overlap/q8-683/seed-pair-neighborhood-verification-receipt.json"
+  ],
+  "command_working_directory": "/workspace/scratch/0e5953ea306e",
+  "cover_search_summary": {
+    "elapsed": "900",
+    "moves": "340453481",
+    "restarts": "68",
+    "best_uncovered": "2",
+    "result": "NO_WITNESS_FOUND_NO_NONEXISTENCE_CLAIM"
+  },
+  "reference_verification": {
+    "path": "/workspace/scratch/0e5953ea306e/w33-research/overlap/q8-683/reference-q8-682.json",
+    "sha256": "217065d6ba028419f699e1088105ba0e42bbe88332d79c4df24fce0202574b54",
+    "n": 8,
+    "vertices": 256,
+    "edges": 682,
+    "c4_free": true,
+    "square_cycles": 0,
+    "face_histogram": {
+      "1": 301,
+      "3": 1491
+    },
+    "degree_histogram": {
+      "4": 2,
+      "5": 168,
+      "6": 86
+    },
+    "degree_energy": 7328,
+    "empty_minus_opposite_faces": 0,
+    "bad_faces_base_direction_direction": [],
+    "all_vertex_pairs_checked": 32640,
+    "scope": "Only c4_free=true constitutes a square-free graph witness. No search outcome proves a global upper bound."
+  },
+  "best_infeasible_candidate_verification": {
+    "path": "/workspace/scratch/0e5953ea306e/w33-research/overlap/q8-683/best-infeasible.json",
+    "sha256": "f9d4a9bb8493bbc4606df36e28e5aaa7acb215eca135265005ddaf430efa0642",
+    "n": 8,
+    "vertices": 256,
+    "edges": 683,
+    "c4_free": false,
+    "square_cycles": 2,
+    "face_histogram": {
+      "1": 296,
+      "2_adjacent": 5,
+      "3": 1489,
+      "4": 2
+    },
+    "degree_histogram": {
+      "4": 1,
+      "5": 168,
+      "6": 87
+    },
+    "degree_energy": 7348,
+    "empty_minus_opposite_faces": 0,
+    "bad_faces_base_direction_direction": [
+      [
+        6,
+        0,
+        6
+      ],
+      [
+        6,
+        6,
+        7
+      ]
+    ],
+    "all_vertex_pairs_checked": 32640,
+    "scope": "Only c4_free=true constitutes a square-free graph witness. No search outcome proves a global upper bound."
+  },
+  "generic_milp": {
+    "method": "0/1 MILP: all 1792 face sums <=3; total edges=683; at most r deletions from immutable 682 seed",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "seed_sha256": "217065d6ba028419f699e1088105ba0e42bbe88332d79c4df24fce0202574b54",
+    "variables": 1024,
+    "face_constraints": 1792,
+    "target_edges": 683,
+    "probes": [
+      {
+        "maximum_removed_seed_edges": 1,
+        "maximum_symmetric_difference": 3,
+        "time_limit_seconds": 15,
+        "elapsed_seconds": 0.28579611300028773,
+        "status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      },
+      {
+        "maximum_removed_seed_edges": 2,
+        "maximum_symmetric_difference": 5,
+        "time_limit_seconds": 20,
+        "elapsed_seconds": 20.045031380000182,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      },
+      {
+        "maximum_removed_seed_edges": 3,
+        "maximum_symmetric_difference": 7,
+        "time_limit_seconds": 30,
+        "elapsed_seconds": 30.027133782999954,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      },
+      {
+        "maximum_removed_seed_edges": 4,
+        "maximum_symmetric_difference": 9,
+        "time_limit_seconds": 45,
+        "elapsed_seconds": 45.00874552099958,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      },
+      {
+        "maximum_removed_seed_edges": 6,
+        "maximum_symmetric_difference": 13,
+        "time_limit_seconds": 60,
+        "elapsed_seconds": 60.010466040999745,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      },
+      {
+        "maximum_removed_seed_edges": 8,
+        "maximum_symmetric_difference": 17,
+        "time_limit_seconds": 60,
+        "elapsed_seconds": 60.0122643600007,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      },
+      {
+        "maximum_removed_seed_edges": 12,
+        "maximum_symmetric_difference": 25,
+        "time_limit_seconds": 60,
+        "elapsed_seconds": 60.01382477200059,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      }
+    ],
+    "scope": "Numerical bounded-neighborhood searches. Solver status2 is its infeasibility report for that stated neighborhood; no independently checkable unsatisfiability certificate is produced. Timeouts have no mathematical upper-bound implication."
+  },
+  "facet_milp": {
+    "method": "0/1 MILP: all 1792 face sums <=3; total edges=683; at most r deletions from immutable 682 seed",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "seed_sha256": "217065d6ba028419f699e1088105ba0e42bbe88332d79c4df24fce0202574b54",
+    "variables": 1024,
+    "face_constraints": 1792,
+    "target_edges": 683,
+    "facet_bounds": {
+      "Q7": 304,
+      "Q6": 132,
+      "direction_minimum": 75
+    },
+    "total_constraints": 1930,
+    "probes": [
+      {
+        "maximum_removed_seed_edges": 4,
+        "maximum_symmetric_difference": 9,
+        "time_limit_seconds": 60,
+        "elapsed_seconds": 60.03131147300155,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      },
+      {
+        "maximum_removed_seed_edges": 8,
+        "maximum_symmetric_difference": 17,
+        "time_limit_seconds": 90,
+        "elapsed_seconds": 90.02282931000082,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      },
+      {
+        "maximum_removed_seed_edges": 682,
+        "maximum_symmetric_difference": 1365,
+        "time_limit_seconds": 120,
+        "elapsed_seconds": 120.03235175900045,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_node_count": null,
+        "has_candidate": false
+      }
+    ],
+    "scope": "Numerical bounded-neighborhood searches. Solver status2 is its infeasibility report for that stated neighborhood; no independently checkable unsatisfiability certificate is produced. Timeouts have no mathematical upper-bound implication."
+  },
+  "exact_neighborhood_fact": "The verified coloring and disjoint-clause certificates exclude every 683-edge augmentation with at most five seed deletions; any such graph differs from this seed in at least thirteen edges.",
+  "scope": "No 683-edge square-free witness was found unless c4_free is explicitly true above. An infeasible incumbent is not a graph witness. Timeouts do not establish nonexistence. The exact local-neighborhood computation is not a global upper bound and is not Lean verified. Erdos86.erdos_86 remains open."
+}

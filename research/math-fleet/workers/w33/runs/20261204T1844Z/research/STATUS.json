@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T21:01:42.931565+00:00",
+  "recorded_at_utc": "2026-12-04T21:12:38.222301+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -141,6 +141,26 @@
       "kind": "regular_odd_edit_operator_obstruction",
       "result": "Explicit even-dimensional (n/2+1)-regular C4-free graphs satisfy both star conditions and global degree-energy minimality at their edge count, but remain distance at least(n\u2212sqrt(n)\u22122)2^n/4 from odd-face graphs and have signed norm at least n\u22122.",
       "verification": "Ordinary construction independently reviewed. All69888star choices checked in dimensions4,6,8. Density excess1/n vanishes; no global edge optimum, fixed positive density gap, or root theorem is claimed."
+    },
+    {
+      "kind": "support_even_face_bounds_verified",
+      "result": "Weighted support-restricted L2 and bilinear bounds, the minimum of the two support budgets, and the masked-output block bound are Lean verified.",
+      "verification": "Run47424567018 SupportBlock.lean exit0,56 allowed-axiom audits,34checksums for the complete two-file run. The other source failed independently; no blanket success is claimed."
+    },
+    {
+      "kind": "regular_sharp_operator_obstruction",
+      "result": "For the regular star-optimal family, every vertex has exactly(n\u22121)(n\u22124)/2 even faces, the signed operator norm is exactly n\u22122, and S1=2\u00b71.",
+      "verification": "Ordinary incidence and gauge proof independently reviewed, using the already Lean-verified general uniform even-face inequality. This identifies signed cancellation as the lost information, not a root proof."
+    },
+    {
+      "kind": "sparse_star_quadratic_defect_limit",
+      "result": "Full-generator lifts of lexicographically extremal affine-plane-free quotient graphs have density tending to0, satisfy both star conditions, and have D/(2^n n\u00b2)\u21921/8.",
+      "verification": "Ordinary fiber-noninterference, objective scaling, density-Hales\u2013Jewett, and degree-moment proof reviewed. Prior w07 quadratic below-half examples are explicitly attributed; no density-qualified counterexample is claimed."
+    },
+    {
+      "kind": "checkerboard_mixture_barrier",
+      "result": "Recursive checkerboard mixtures of zero-defect pieces and regular below-half pieces have D\u22642^n n^(3/2)/8 whenever final density is at least half.",
+      "verification": "Ordinary exact convex-average and degree-moment proof reviewed. Applies only to the specified construction class, not all star optima or extremizers."
     }
   ],
   "verifier": {
@@ -148,7 +168,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run12 failed on one negated-equality elaboration; packet13 fixes it and adds an independent conditional average-even-face asymptotic interface.99 requested audits across two sources. Root remains1sorry.",
+    "status": "SupportBlock fully passed56audits in run13. Packet14 corrects the sole Function.comp_def elaboration issue in AverageAsymptotic,43audits. Root remains1sorry.",
     "official_checked": false,
     "attempts": [
       {
@@ -317,10 +337,28 @@
         "receipt_path": "receipts/run-47422913839",
         "official_checked": false,
         "failure_scope": "One elaboration error: hij.symm on a negated equality. Corrected to Ne.symm hij. Entire failed source is rejected; prior40 audited lemmas remain verified by run11."
+      },
+      {
+        "run_id": 47424567018,
+        "commit": "cf46f3c6a09db0360ae19bc93b50cc28c1536cbd",
+        "status": "exploratory_compile_failed",
+        "compile_exit_codes": [
+          0,
+          1
+        ],
+        "allowed_axiom_audits": 56,
+        "artifact_id": 15888469492,
+        "artifact_zip_sha256": "f4e0fbfa0519c209230dd9be61a508084fbc0074e28f20757296ab6e6d84a82a",
+        "receipt_path": "receipts/run-47424567018",
+        "official_checked": false,
+        "file_results": {
+          "SupportBlock.lean": "Fully passed all56 requested audits.",
+          "AverageAsymptotic.lean": "One elaboration error: composition versus lambda after sqrt/abs simplification. Entire failed file rejected."
+        }
       }
     ],
     "active_run": null,
-    "pending_request_sha256": "f834222d7752157546a9da618ab537026a3252e1cd866eae54d0d5897349e443"
+    "pending_request_sha256": "0e5143a8e5740d803fc4939b4f08a51ea89a306ba6c608a94486b91a27a90ca7"
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {
@@ -331,9 +369,12 @@
   "prior_fleet_audit": "research/prior-fleet-audit-20261204T2050Z.json",
   "supporting_search": {
     "target": "A square-free683-edge Q8 witness",
-    "status": "IN_PROGRESS_NO_VALID_WITNESS",
+    "status": "BOUNDED_SEARCH_COMPLETED_NO_VALID_WITNESS",
     "seed": "Published682-edge witness at immutable minamominamoto/c4free-hypercube commit b94577fd5e06e62e1c6895b7e4d2b0abeaea411b",
     "scope": "Bounded construction search under existing Erdos86 claim; timeouts imply no nonexistence statement.",
-    "plan": "overlap/q8-683/SEARCH_PLAN.md"
+    "plan": "overlap/q8-683/SEARCH_PLAN.md",
+    "certified_local_obstruction": "Exact critical-face and coloring certificates show every683-edge C4-free graph removes\u22656 and adds\u22657 edges relative to the immutable682 seed; symmetric difference\u226513. Ordinary exhaustive certificate, not Lean or global nonexistence.",
+    "completed_receipt": "overlap/q8-683/completed-search-receipt.json",
+    "search_summary": "900seconds,340453481cover moves,68restarts; best683candidate has2C4s. Generic/facet MILP yielded no feasible candidate. All timeouts remain inconclusive."
   }
 }
