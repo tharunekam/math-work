@@ -81,3 +81,7 @@ The 1,612 endpoint leaves of the original cover can be replaced by five certific
 ### Affine selector soundness in Lean
 
 Lean checked doubled_mass, half_of_margin, and half_of_mixture. Any positive finite mixture suffices; the integer mixing weights need no common normalization. The generic lemma does not by itself verify a concrete packet.
+
+### Cell 17 closes in 63 nodes
+
+The checked tree has 31 exhaustive splits, 13 quadratic leaves, 14 structural pattern leaves and five linear contradictions. The portable archive includes all four smaller exact cells (2, 17, 18 and 19), referenced leaf data and verification receipts. Together with cell 0, five of the 32 complementary regions now have completely replayed external arithmetic proofs. This is not an upstream checker verdict.
