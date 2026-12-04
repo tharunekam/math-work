@@ -1,4 +1,4 @@
-import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1
+import SevenInitialBudget
 import Mathlib.NumberTheory.Fermat
 import SevenHigh
 
@@ -62,11 +62,11 @@ theorem initial_cases {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
       exact ⟨r,S2 r hr hr2 (hn3 (by omega)) hd,hr3,by omega⟩
     · right
       intro hd
-      apply OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.budget_kernel3 hP h3P E (Finset.Subset.rfl)
+      apply SevenInitialBudget.budget_kernel3 hP h3P E (Finset.Subset.rfl)
       change 3 * 3 ^ 7 ∣ (2^m+1) * ∏ p ∈ P, (p+1)
       exact Nat.mul_dvd_mul (three_dvd_two_pow_add_one hoddm) hd
   have hled : ¬ 3 ^ 8 ∣ ∏ p ∈ P, (p + 1) := fun hd =>
-    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.budget_kernel3 hP h3P E
+    SevenInitialBudget.budget_kernel3 hP h3P E
       (Finset.Subset.rfl) (hd.mul_left _)
   have C : Ctx P m :=
     { hP := hP

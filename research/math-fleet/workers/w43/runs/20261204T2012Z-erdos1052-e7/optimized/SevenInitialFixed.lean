@@ -1,4 +1,4 @@
-import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1
+import SevenInitialBudget
 import SevenFixed
 
 /-! Exponent-seven initial configurations adapted from @nocluetoday PR #52334,
@@ -39,10 +39,10 @@ theorem initial1 {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   have h23 := S1 23 (by norm_num) (by norm_num) (hn3 (by norm_num)) 137 h137 (by decide)
   have hseedDiv : 5 ∣ 2^m+1 :=
     (by decide : 5 ∣ 2^2+1).trans
-      (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.two_pow_add_one_dvd_of_odd_mul hbig)
+      (SevenInitialBudget.two_pow_add_one_dvd_of_odd_mul hbig)
   have h5 := S2 5 (by norm_num) (by norm_num) (hn3 (by norm_num)) hseedDiv
   have hled : ¬ 3 ^ 8 ∣ ∏ p ∈ P, (p + 1) := fun hd =>
-    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.budget_kernel3 hP h3P E
+    SevenInitialBudget.budget_kernel3 hP h3P E
       (Finset.Subset.rfl) (hd.mul_left _)
   have C : Ctx (anchor := 5) P m :=
     { hP := hP
@@ -95,10 +95,10 @@ theorem initial2 {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   have h23 := S1 23 (by norm_num) (by norm_num) (hn3 (by norm_num)) 137 h137 (by decide)
   have hseedDiv : 17 ∣ 2^m+1 :=
     (by decide : 17 ∣ 2^4+1).trans
-      (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.two_pow_add_one_dvd_of_odd_mul hbig)
+      (SevenInitialBudget.two_pow_add_one_dvd_of_odd_mul hbig)
   have h17 := S2 17 (by norm_num) (by norm_num) (hn3 (by norm_num)) hseedDiv
   have hled : ¬ 3 ^ 8 ∣ ∏ p ∈ P, (p + 1) := fun hd =>
-    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.budget_kernel3 hP h3P E
+    SevenInitialBudget.budget_kernel3 hP h3P E
       (Finset.Subset.rfl) (hd.mul_left _)
   have C : Ctx (anchor := 17) P m :=
     { hP := hP
@@ -151,12 +151,12 @@ theorem initial3 {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   have h23 := S1 23 (by norm_num) (by norm_num) (hn3 (by norm_num)) 137 h137 (by decide)
   have hseedDiv : 257 ∣ 2^m+1 :=
     (by decide : 257 ∣ 2^8+1).trans
-      (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.two_pow_add_one_dvd_of_odd_mul hbig)
+      (SevenInitialBudget.two_pow_add_one_dvd_of_odd_mul hbig)
   have h257 := S2 257 (by norm_num) (by norm_num) (hn3 (by norm_num)) hseedDiv
   have h43 := S1 43 (by norm_num) (by norm_num) (hn3 (by norm_num)) 257 h257 (by decide)
   have h11 := S1 11 (by norm_num) (by norm_num) (hn3 (by norm_num)) 43 h43 (by decide)
   have hled : ¬ 3 ^ 8 ∣ ∏ p ∈ P, (p + 1) := fun hd =>
-    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.budget_kernel3 hP h3P E
+    SevenInitialBudget.budget_kernel3 hP h3P E
       (Finset.Subset.rfl) (hd.mul_left _)
   have C : Ctx (anchor := 257) P m :=
     { hP := hP

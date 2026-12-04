@@ -1,0 +1,7 @@
+# Verified residue-potential edge inequalities
+
+SevenResiduePotential.lean passes Lean 4.33.1 with warnings as errors, memory cap 2048 MiB, in 30.166 seconds; peak child RSS 1,509,224 KiB. The source SHA256 is e23cb8a7019df13cf0ab8536d58982e51d88e47274719f2d67c0560209535dac. The receipt and full stdout are preserved alongside the source. Each printed recursive audit reports only propext, Classical.choice, and Quot.sound.
+
+For beta(q,a)=(q+1)/(q-a), the module proves its abundance lower bound, ordinary B upper bound, monotonicity in a, the edge inequality whenever p+1=mq and 1+b<=ma, the large-m coefficient guard, and preservation of an edge bound by taking the minimum of two potentials. These are rational algebraic statements. The finite residue table, prime transition classification, candidate envelopes, and integrated stronger checker are not yet proved here. There is no concrete full search certificate or exact catalog solution in this module.
+
+SevenInitialBudget.lean independently verifies four small accepted helper copies with original proof bodies and source attribution; its receipt records 22.711 seconds and standard axioms. InitialHigh and InitialFixed now import that narrow helper instead of the large fourth accepted reduction during development. Their updated bridge proofs have not yet been compiled. The complete final upstream dependency chain remains a required final verification step.
