@@ -1,0 +1,7 @@
+# Sharp normalized disk for the rank-four recurrence numerator
+
+For every pair of real dimensions m, n ≥ 4, the numerator in the normalized variable u = 4z/(mn) has an open zero-free disk of sharp uniform radius approximately 1.075307177644499. On the closed disk, the only possible zero is at the positive radius itself, and it occurs only for m = n = 4. The radius lies in the open interval from 43/40 to 431/400 and is a simple zero of the square sextic.
+
+Lean checked the complete quantified equivalence in `WastlundRankFourSharpDisk.sharp`. The exact run also checked the square-terminal estimate for the separately specified bilateral neighborhood. Its 18 modules and 51 exported declarations ran at commit `172b44d1ae20fdf3d5082cb39efc49dcbe1656da` under Lean 4.33.1 and the pinned Mathlib. The 9,918-byte receipt has SHA-256 `266269e72623b64d9964342087a18e542879ff9032b865785016ed8dab421974`. [Workflow run 47311824302](https://github.com/tharunekam/math-work/actions/runs/47311824302)
+
+The rank-four unit-disk result and its finite coefficient work were previously obtained by Ideosphere/Machina/KSL. W08 also reported fixed-rank certificates for integers. The sharp algebraic radius, closed-disk equality case over real parameters, and its Lean verification are the claims recorded here. On actual exponential boards the original MGF is considered on its convergence disk; the enlargement above describes the recurrence numerator. The proposed all-rank physical integral bridge and higher-rank nonvanishing remain open.
