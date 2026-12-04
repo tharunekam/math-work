@@ -1,0 +1,55 @@
+name: Math fleet w17 bounded residual capacity search
+on:
+  push:
+    branches: [research/math-fleet/w17]
+    paths:
+      - .github/workflows/math-fleet-w17-capacity-search.yml
+      - research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/degree_cover/search_mixed_branch.py
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w17-capacity-search
+  cancel-in-progress: true
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w17'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lead: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - name: Load immutable research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/degree_cover/
+            /research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/equality_face.py
+      - name: Prepare bounded exact search
+        shell: bash
+        working-directory: research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/degree_cover/
+        run: |
+          set -euo pipefail
+          if ! python3 -c 'import ctypes; ctypes.CDLL("libz3.so.4")'; then
+            sudo apt-get -qq update
+            sudo apt-get -y -qq install libz3-4
+          fi
+          g++ -O2 -std=c++17 half_oracle.cpp -o half_oracle
+      - name: Search one maximum-degree case
+        working-directory: research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/degree_cover/
+        env:
+          LEAD: ${{ matrix.lead }}
+        run: timeout -k 5s 320s python3 -u -B search_mixed_branch.py --lead "$LEAD" --seconds 225 --limit 2500 --timeout 8500 --out "$GITHUB_WORKSPACE/receipt"
+      - name: Preserve exact branch result and linear query
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w17-residual-vertex-${{ matrix.lead }}-${{ github.sha }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 30
