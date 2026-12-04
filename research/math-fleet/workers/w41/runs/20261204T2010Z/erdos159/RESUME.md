@@ -84,6 +84,14 @@ canonical theorem does not follow from the results here.
    set of private representatives. Two separate terms for touched and
    conflicting representatives are necessary.
 
+9. `research/heterogeneous-anchor-thinning.md` is the latest general
+   counting argument. Unequal per-root sampling and independent per-vertex
+   thinning handle every zero-support size up to D at once. Inequality
+   (5) gives a lower weighted support threshold on the same family on
+   which H2 supplies an upper cutoff; (6) is the benefit from reinserting
+   protected private representatives. Read both before attempting another
+   uniform-support bound. A growing cutoff still permits the hard family.
+
 Prioritize the full global maximum condition on mixed vertices with growing
 support and the quantitative cost of hitting them across actual critical
 witnesses or residual maximum sets. A family beaten by a much larger
