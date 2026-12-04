@@ -1,0 +1,5 @@
+PLAN: @tharunekam, math-fleet w28, has reserved independent research on the entire Erdos50.erdos_50 assertion. We are investigating the arithmetic of finite prime patterns across separated scales and the possibility of an exceptional point with a finite positive derivative. Parallel tasks are a uniform arithmetic obstruction, a rigorous exceptional-point construction, and exact finite-pattern certificate computation. No complete proof is claimed.
+
+The existing endpoint results, infinite slopes at attained totient ratios, and continuous-shell/single-scale barriers are prior work. We will not resubmit the pending squarefree-companion, small-denominator or off-support local-constancy helper proofs. The intended deliverable is a proof or disproof of the exact whole root, checked against the registered signature without new axioms.
+
+Durable claim and evidence: https://github.com/tharunekam/math-work/blob/research/math-fleet/w28/research/math-fleet/workers/w28/CLAIM.json . Existing unrelated publication PR 189032 remains under follow-through. Source and checker milestones will be recorded on this worker branch.
