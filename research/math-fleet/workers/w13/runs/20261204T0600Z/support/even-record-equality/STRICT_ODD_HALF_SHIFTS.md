@@ -1,0 +1,5 @@
+# Shift bounds for a strict record with odd half
+
+Let \(n=360360t>42\) and \(r=2a<n\) with \(a\) odd. Assume \(r+\tau(r)=n+2\) and that \(r\) is a strict record of \(m+\tau(m)\). Put \(k=n-r\). Then \(k\ge6\) and \(\tau(a)\ge4\). Indeed, the existing Lean theorem `W13RecordPlateau.wheel_score_lower` gives \((n-6)+\tau(n-6)\ge n+2\). An attaining index \(r>n-6\) would therefore have an earlier score at least as large. The identity \(\tau(2a)=2\tau(a)\) gives \(k=2\tau(a)-2\). [Checked score bound](../../analysis/RecordPlateau.lean) · [Checked halving identity](TwoTimesOdd.lean)
+
+If \(t\) is odd and \(n>264\), then **\(k\ge10\)** and **\(\tau(a)\ge6\)**. Indeed \(n\equiv8\bmod16\), so \(16\mid n-8\). Since \(16^2<n-8\), the five divisors of 16 and their complementary divisors in \(n-8\) are ten distinct divisors. Thus the score at \(n-8\) is at least \(n+2\), forcing \(k\ge8\) for a strict attaining record. Since \(n\equiv0\bmod4\) and \(r=2a\equiv2\bmod4\), this gives \(k\equiv2\bmod4\) and hence \(k\ge10\). These arguments use a strict record assumption on \(r\) and do not assert it is the last record before \(n\).
