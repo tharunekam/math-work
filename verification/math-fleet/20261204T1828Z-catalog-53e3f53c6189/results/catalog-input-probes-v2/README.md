@@ -1,9 +1,9 @@
-# Exact input probes v2: row, exterior and boundary checks passed; covers OOM
+# Exact input probes v2: row, exterior and boundary checks passed; mixed first-row batch OOM
 
 Run: https://github.com/tharunekam/math-work/actions/runs/47413708386
 Source: 69d76461375a19c93fabb6d5529271821392335a
 
-The repaired generic row soundness theorem passed in 3.20 seconds. The three exterior-overlap probes passed in 3.81 seconds and four boundary probes passed in 6.21 seconds. In total 14 of 15 modules compiled and the successful-module audit produced 103 allowed reports. The 16-cover FirstProbe module was OOM-killed with exit -9 after 48.68 seconds; its cgroup oom/oom_kill counters increased from zero to one. No compiler error or timeout was reported. The whole 119-report request therefore remains failed.
+The repaired generic row soundness theorem passed in 3.20 seconds. The three exterior-overlap probes passed in 3.81 seconds and four boundary probes passed in 6.21 seconds. In total 14 of 15 modules compiled and the successful-module audit produced 103 allowed reports. The mixed first-16-row FirstProbe module (2 covers, 10 conflicts and 4 tile-hole clauses) was OOM-killed with exit -9 after 48.68 seconds; its cgroup oom/oom_kill counters increased from zero to one. No compiler error or timeout was reported. The whole 119-report request therefore remains failed.
 
 The exact 46,765-byte receipt has SHA256 97c2c84ace632527157ec3be2985d5a6caa76a0bc304d26541c5c7d9a7646089. Independent integrity verification passed for the actual 32,200,907-byte ZIP, SHA256 fc6ad61304933d67b110c23bba5827d37458cef5b2b4c8cca6137ffd4e8043dc. Exact request/driver/shell, console receipt, ledger, source/log/object hashes and the missing failed object all match. The acceptance reader correctly reports failure.
 
