@@ -157,3 +157,7 @@ The first scoped check [47404757053](https://github.com/tharunekam/math-work/act
 ## Successor run: balanced and lopsided core lift
 
 Read [BalancedCoreLift.md](BalancedCoreLift.md). Balanced bipartite colors bound both endpoint counts by half the local core degree. Exact safe-color degree quotas reduce to an integral flow; sparse degree-two components give the trimmed singleton parity matching gate (56). Opposite-color rectangles intersect in at most one variable; the deduplicated long-clause lopsided criterion (58) implies an exceptional-pair matching bound. Finite parity tests (105 C5, 170 Paley17) validate the gate and show 17 strict reductions in each graph. All this is written mathematics. The corrected InterfaceCore draft's recheck is [47405312563](https://github.com/tharunekam/math-work/actions/runs/47405312563). Parent remains open.
+
+## Successor run: verified recurrent interface core
+
+Pinned run 47405312563 passed Support, JointWitnessHall and all six InterfaceCore declarations (11 total audits), no Lean warnings/errors and no unauthorized axioms. Promoted unchanged source SHA-256 `2e6d8779672e12a1eac504e6c5b74e2a60b6f1844e0009ce886aa135153bad89` with full receipt [HostedHelperCheck.run47405312563.json](HostedHelperCheck.run47405312563.json). There are now 25 verified helper records and no pending checks. The new degree/flow/parity/lopsided results in BalancedCoreLift.md are written mathematical arguments, not covered by this kernel receipt. Parent remains IN_PROGRESS with two holes, no official checker verdict or submission.
