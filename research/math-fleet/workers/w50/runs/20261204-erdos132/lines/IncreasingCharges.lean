@@ -17,7 +17,7 @@ theorem increasing_charges {α β : Type*} [LinearOrder β] (s : Finset α) (f :
     (s.card + 1 - t) * (s.card + 2 - t) ≤ ∑ x ∈ s, w x := by
   classical
   induction s using Finset.strongInductionOn with
-  | H s ih =>
+  | _ s ih =>
     obtain he | hn := s.eq_empty_or_nonempty
     · subst s
       simp [Nat.sub_eq_zero_of_le ht]

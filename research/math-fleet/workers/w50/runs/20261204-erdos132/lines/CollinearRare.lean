@@ -36,7 +36,7 @@ theorem ordered_edges_le_twice_pred (A : Finset Plane) (hc : Collinear ℝ (A : 
     (d : ℝ) : (A.offDiag.filter (fun p => dist p.1 p.2 = d)).card ≤ 2 * (A.card - 1) := by
   classical
   obtain hA | hA := A.eq_empty_or_nonempty
-  · simp [hA, pairMultiplicity]
+  · simp [hA]
   obtain ⟨f, hf⟩ := line_coordinate A hc
   have hfInj := coordinate_injective hf
   obtain ⟨m, hm, hmax⟩ := A.exists_max_image f hA
@@ -57,11 +57,11 @@ theorem ordered_edges_le_twice_pred (A : Finset Plane) (hc : Collinear ℝ (A : 
       · have hm' : a ≠ m := by
           rintro rfl
           exact (not_lt_of_ge (hmax b hb)) h
-        simpa [T, code, h] using (And.intro hm' ha)
+        simpa [T, code, h] using (And.intro ha hm')
       · have hm' : b ≠ m := by
           rintro rfl
           exact h (lt_of_le_of_ne (hmax a ha) hne)
-        simpa [T, code, h] using (And.intro hm' hb)
+        simpa [T, code, h] using (And.intro hb hm')
     · rintro ⟨a,b⟩ hab ⟨u,v⟩ huv he
       obtain ⟨ha, hb, hne, hd⟩ := data hab
       obtain ⟨hu, hv, hne', hd'⟩ := data huv
@@ -80,9 +80,7 @@ theorem ordered_edges_le_twice_pred (A : Finset Plane) (hc : Collinear ℝ (A : 
 
 theorem multiplicity_le_pred (A : Finset Plane) (hc : Collinear ℝ (A : Set Plane))
     (d : ℝ) : pairMultiplicity A d ≤ A.card - 1 := by
-  have h := ordered_edges_le_twice_pred A hc d
-  unfold pairMultiplicity
-  omega
+  exact Nat.div_le_of_le_mul (ordered_edges_le_twice_pred A hc d)
 
 private theorem realized_pos {A : Finset Plane} {d : ℝ}
     (h : d ∈ A.offDiag.image (fun p => dist p.1 p.2)) : 1 ≤ pairMultiplicity A d := by
