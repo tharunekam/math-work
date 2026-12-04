@@ -14,8 +14,8 @@ noncomputable def dilateCoordinates (K : Type*) [CommRing K] (ι : Type*) (u : K
   AlgEquiv.ofAlgHom
     (MvPolynomial.aeval fun i : ι => MvPolynomial.C (u : K) * MvPolynomial.X i)
     (MvPolynomial.aeval fun i : ι => MvPolynomial.C (↑u⁻¹ : K) * MvPolynomial.X i)
-    (by ext i; simp [MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
-    (by ext i; simp [MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
+    (by ext i; simp [-MvPolynomial.algebraMap_eq, MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
+    (by ext i; simp [-MvPolynomial.algebraMap_eq, MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
 
 /-- Normalization of the rational generic fiber can be chosen so that all of
 its independent coordinates are images of elements of the original algebra. -/
@@ -42,6 +42,7 @@ theorem exists_lifted_generic_normalization (A B : Type*) [CommRing A] [CommRing
     refine ⟨x, hx.trans ?_⟩
     change (b : A) • h (MvPolynomial.X i) = g (MvPolynomial.X i)
     rw [hval]
-    simp [g, d, dilateCoordinates, u, Algebra.smul_def, MvPolynomial.C_eq_algebraMap]
+    simp [g, d, dilateCoordinates, u, Algebra.smul_def, MvPolynomial.C_eq_algebraMap,
+      -MvPolynomial.algebraMap_eq]
 
 end ProfiniteDomain.Components

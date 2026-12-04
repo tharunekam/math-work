@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T15:20:41Z",
+  "updated_at": "2026-12-04T16:19:03.931Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -525,7 +525,36 @@
         47332206309,
         47332474105
       ]
+    },
+    "revised_checks": {
+      "integer-open-height": {
+        "status": "REQUESTED_REPAIR",
+        "sha256": "bf2003eac9bbb4181957f8443b87bf9386854d70c5121ff351f78752a8cbb108",
+        "previous_failed_run": 47331993225,
+        "requested_helpers": [
+          "ProfiniteDomain.Components.height_maximal_mvPolynomial_of_base",
+          "ProfiniteDomain.Components.height_maximal_integer_away",
+          "ProfiniteDomain.Components.localDimension_eq_global_of_integer_open_normalization",
+          "ProfiniteDomain.Components.exists_common_integral_multiple",
+          "ProfiniteDomain.Components.exists_integral_multiple_generators",
+          "ProfiniteDomain.Components.integral_image_of_unit_multiple"
+        ]
+      },
+      "normalization-cover": {
+        "status": "REQUESTED_REPAIR",
+        "sha256": "bf5bad6bba2497cd43ee3fb35ca8f39d6f41f6c937d1d4ae699e0358c8a1d952",
+        "previous_failed_run": 47332474105,
+        "requested_helpers": [
+          "ProfiniteDomain.Components.exists_common_integral_multiple",
+          "ProfiniteDomain.Components.exists_integral_multiple_generators",
+          "ProfiniteDomain.Components.integral_image_of_unit_multiple",
+          "ProfiniteDomain.Components.integral_on_one_open_of_generator_multiples",
+          "ProfiniteDomain.Components.exists_one_integral_open",
+          "ProfiniteDomain.Components.dilateCoordinates",
+          "ProfiniteDomain.Components.exists_lifted_generic_normalization"
+        ]
+      }
     }
   },
-  "next_action": "Rational affine principal-chart half-error is kernel verified. Extend the leading estimate to general finite-field components (not just rational charts); finish integer-open-height and normalization-cover diagnostics, then mixed-characteristic component count. Exact registered solution remains unverified and unsubmitted."
+  "next_action": "Await exact pinned compiler results for explicit finite-type principal localization and normalization-cover elaboration repairs; archive receipts and audit requested declarations. Continue missing general leading coefficient and mixed-characteristic count only after these checks."
 }

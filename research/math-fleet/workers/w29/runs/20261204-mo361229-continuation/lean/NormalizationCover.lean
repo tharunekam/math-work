@@ -46,7 +46,7 @@ theorem exists_one_integral_open {C A C' A' : Type*} [CommRing C] [CommRing A]
       [Algebra A B] [Algebra L B] [IsScalarTower C A B] [IsScalarTower C L B]
       [IsLocalization.Away (algebraMap C A (c : C)) B],
       IsUnit (algebraMap C L (c : C)) → Algebra.IsIntegral L B := by
-  obtain ⟨t, c, ht, hm⟩ := exists_integral_multiple_generators (C' := C') (A' := A') M
+  obtain ⟨t, c, ht, hm⟩ := exists_integral_multiple_generators (A := A) (C' := C') (A' := A') M
   refine ⟨c, ?_⟩
   intro L B _ _ _ _ _ _ _ _ _ hc
   exact integral_on_one_open_of_generator_multiples (c : C) hc t ht hm

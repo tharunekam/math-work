@@ -38,6 +38,9 @@ Its finite-type closed residues preclude the localization from being a field. -/
 theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localization.Away z))
     [P.IsMaximal] : P.height = 1 := by
   let C := Localization.Away z
+  let : Algebra.FiniteType ℤ C := by
+    change Algebra.FiniteType ℤ (Localization.Away z)
+    infer_instance
   have hpow : Submonoid.powers z ≤ nonZeroDivisors ℤ := powers_le_nonZeroDivisors_of_noZeroDivisors hz
   let : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors C hpow
   let : IsPrincipalIdealRing C := ⟨fun I => by
@@ -61,6 +64,9 @@ theorem localDimension_eq_global_of_integer_open_normalization (z : ℤ) (hz : z
     [FaithfulSMul (MvPolynomial (Fin n) (Localization.Away z)) A]
     (m : Ideal A) [m.IsMaximal] : ringKrullDim (Localization.AtPrime m) = ringKrullDim A := by
   let C := Localization.Away z
+  let : Algebra.FiniteType ℤ C := by
+    change Algebra.FiniteType ℤ (Localization.Away z)
+    infer_instance
   let D := MvPolynomial (Fin n) C
   have hpow : Submonoid.powers z ≤ nonZeroDivisors ℤ := powers_le_nonZeroDivisors_of_noZeroDivisors hz
   let : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors C hpow

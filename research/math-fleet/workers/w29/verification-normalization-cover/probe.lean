@@ -741,7 +741,7 @@ theorem exists_one_integral_open {C A C' A' : Type*} [CommRing C] [CommRing A]
       [Algebra A B] [Algebra L B] [IsScalarTower C A B] [IsScalarTower C L B]
       [IsLocalization.Away (algebraMap C A (c : C)) B],
       IsUnit (algebraMap C L (c : C)) → Algebra.IsIntegral L B := by
-  obtain ⟨t, c, ht, hm⟩ := exists_integral_multiple_generators (C' := C') (A' := A') M
+  obtain ⟨t, c, ht, hm⟩ := exists_integral_multiple_generators (A := A) (C' := C') (A' := A') M
   refine ⟨c, ?_⟩
   intro L B _ _ _ _ _ _ _ _ _ hc
   exact integral_on_one_open_of_generator_multiples (c : C) hc t ht hm
@@ -759,8 +759,8 @@ noncomputable def dilateCoordinates (K : Type*) [CommRing K] (ι : Type*) (u : K
   AlgEquiv.ofAlgHom
     (MvPolynomial.aeval fun i : ι => MvPolynomial.C (u : K) * MvPolynomial.X i)
     (MvPolynomial.aeval fun i : ι => MvPolynomial.C (↑u⁻¹ : K) * MvPolynomial.X i)
-    (by ext i; simp [MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
-    (by ext i; simp [MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
+    (by ext i; simp [-MvPolynomial.algebraMap_eq, MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
+    (by ext i; simp [-MvPolynomial.algebraMap_eq, MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
 
 /-- Normalization of the rational generic fiber can be chosen so that all of
 its independent coordinates are images of elements of the original algebra. -/
@@ -787,7 +787,8 @@ theorem exists_lifted_generic_normalization (A B : Type*) [CommRing A] [CommRing
     refine ⟨x, hx.trans ?_⟩
     change (b : A) • h (MvPolynomial.X i) = g (MvPolynomial.X i)
     rw [hval]
-    simp [g, d, dilateCoordinates, u, Algebra.smul_def, MvPolynomial.C_eq_algebraMap]
+    simp [g, d, dilateCoordinates, u, Algebra.smul_def, MvPolynomial.C_eq_algebraMap,
+      -MvPolynomial.algebraMap_eq]
 
 end ProfiniteDomain.Components
 
