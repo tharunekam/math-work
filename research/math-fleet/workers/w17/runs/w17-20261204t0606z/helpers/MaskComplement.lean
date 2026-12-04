@@ -43,7 +43,10 @@ theorem choose_complement {V : Type*} [Fintype V] [DecidableEq V]
     simp [choose, hz, hzj]
   · by_cases hzj : z = j
     · subst z
-      simp [choose, hj, hm] <;> ring
+      have hjc : j ∉ (insert j I)ᶜ := by simp
+      simp only [choose, if_neg hjc, if_neg hj, if_pos rfl]
+      rw [hm]
+      ring
     · simp [choose, hz, hzj]
 
 theorem sparse_mask_of_pair {V : Type*} [Fintype V] [DecidableEq V]
