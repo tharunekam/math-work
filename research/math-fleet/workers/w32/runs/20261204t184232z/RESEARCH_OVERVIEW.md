@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated:2026-12-04T20:57:00Z.
+Updated:2026-12-04T21:11:18Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -32,7 +32,7 @@ Independent review:[universal-dvr-palette-independent-review.md](audit/universal
 
 The prime-power proof is elementary: coordinate projections reduce to one point-fiber mask; separate internal and outside contributions handle unit-valued palettes, while two opposite-axis pins or a common strip handle nonunit-only palettes. Every exponent is covered. There is no remaining higher-prime-power or correlated-CRT gap.
 
-[weighted-palette-transport-crt.md](audit/weighted-palette-transport-crt.md) proves exact set-to-weight transport and arbitrary-correlated CRT tensorization. The same local proof applies to finite chain rings and DVR quotients, and CRT extends it to finite-index Dedekind quotients. A recorded square-zero non-chain local ring counterexample shows why that ring hypothesis is necessary.
+[finite-weighted-peeling-proof.md](audit/finite-weighted-peeling-proof.md) now proves exact set-to-weight transfer by finite support induction, with no calculus. Two independent reviews accept the cap decrement, strict support reduction, and unequal-total scaling. It is the current Lean route. [weighted-palette-transport-crt.md](audit/weighted-palette-transport-crt.md) retains the earlier valid continuous proof and the same arbitrary-correlated CRT deduction. The same local proof applies to finite chain rings and DVR quotients, and CRT extends it to finite-index Dedekind quotients. A recorded square-zero non-chain local ring counterexample shows why that ring hypothesis is necessary.
 
 [universal-mixed-residue-envelope.md](audit/universal-mixed-residue-envelope.md) combines the now-unrestricted split component with all inert and2-adic norm weights. For every FIXED integer modulus M and actual squared-norm paletteD,
   sqrt(|A||B|) <= M^2 Omega_M(D).
@@ -70,7 +70,7 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
-2. Formalize the now-complete universal modular theorem: generic two-pin injection, unit-slice counts, projection reduction, and exponent descent. The ordinary proof is complete; the Lean proof is still in progress.
+2. Finish the prime-power candidate check, then formalize finite weighted peeling and correlated CRT. The full ordinary theorem is proved; kernel verification of the complete modular theorem remains in progress.
 3. The212-declaration candidate includes a complete proof body for the universal prime-power product-palette theorem, after repairing the203-stage diagnostics. Compiler acceptance is pending;106 remains the authoritative verified count. The weighted transfer and full CRT theorem still need Lean formalization. Maintain the distinction between verified helper statements and the unresolved root.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 

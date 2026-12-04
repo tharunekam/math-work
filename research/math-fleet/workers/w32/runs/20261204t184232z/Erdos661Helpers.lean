@@ -2871,7 +2871,8 @@ def zmodScale (d n : ℕ) : ZMod n →+ ZMod (d * n) :=
 lemma zmodScale_intCast (d n : ℕ) (z : ℤ) :
     zmodScale d n (z : ZMod n) =
       (d : ZMod (d * n)) * (z : ZMod (d * n)) := by
-  simp only [zmodScale, ZMod.lift_coe] <;> rfl
+  simp only [zmodScale, ZMod.lift_coe]
+  rfl
 
 theorem zmodScale_injective (d n : ℕ) [NeZero d] :
     Function.Injective (zmodScale d n) := by
@@ -3438,6 +3439,9 @@ theorem ringProductPalette_zero_point_fiber_bound_of_common_strips
     A.card * B.card ≤
       (Fintype.card R) ^ 2 * (ringProductPalette A B).card ^ 2 := by
   classical
+  let : Fintype Rˣ :=
+    Fintype.ofInjective (fun u : Rˣ => (u : R))
+      (fun _ _ h => Units.ext h)
   let D := ringProductPalette A B
   let U := D.filter (IsUnit : R → Prop)
   let N := D.filter (fun d => ¬ IsUnit d)
@@ -3494,9 +3498,6 @@ theorem ringProductPalette_zero_point_fiber_bound_of_common_strips
         intro h₂
         exact hnot ⟨h₁, h₂⟩
       · exact Or.inl (hunit _ h₁)
-    let : Fintype Rˣ :=
-      Fintype.ofInjective (fun u : Rˣ => (u : R))
-        (fun _ _ h => Units.ext h)
     have hunitCard : Fintype.card Rˣ ≤ Fintype.card R :=
       Fintype.card_le_of_injective (fun u : Rˣ => (u : R))
         (fun _ _ h => Units.ext h)
@@ -3629,15 +3630,15 @@ lemma zmodProductReductionLeft_primePower_isUnit
     (t : ZMod (p * p ^ e))
     (ht : zmodProductReductionLeft p (p ^ e) t ≠ 0) :
     IsUnit t := by
-  let : NeZero (p * p ^ e) :=
-    ⟨mul_ne_zero hp.ne_zero (pow_ne_zero e hp.ne_zero)⟩
-  obtain ⟨z, rfl⟩ := ZMod.natCast_zmod_surjective t
-  have hz : (z : ZMod p) ≠ 0 := by
-    simpa only [map_natCast] using ht
-  have hu : IsUnit (z : ZMod (p ^ (e + 1))) :=
-    primePowerReduction_isUnit hp (Nat.succ_ne_zero e) _
-      (by simpa only [map_natCast] using hz)
-  simpa only [pow_succ'] using hu
+  let E : ZMod (p * p ^ e) ≃+* ZMod (p ^ (e + 1)) :=
+    ZMod.ringEquivCongr (pow_succ' p e).symm
+  have hred := DFunLike.congr_fun (primePowerReduction_succ_product p e) t
+  change primePowerReduction p (e + 1) (Nat.succ_ne_zero e) (E t) =
+    zmodProductReductionLeft p (p ^ e) t at hred
+  have hu : IsUnit (E t) :=
+    primePowerReduction_isUnit hp (Nat.succ_ne_zero e) (E t)
+      (by rw [hred]; exact ht)
+  simpa only [RingEquiv.symm_apply_apply] using hu.map E.symm
 
 /-- The universal product-palette inequality at every prime-power modulus.
 This is a finite-ring theorem; it is not the real Euclidean Erdos661 target. -/
@@ -3650,8 +3651,10 @@ theorem prime_power_ringProductPalette_card_mul_bound
   intro e
   induction e with
   | zero =>
-      simpa only [pow_zero, one_pow, one_mul] using
-        ringProductPalette_zmod_one_card_mul_bound
+      rw [pow_zero]
+      intro A B
+      simpa only [one_pow, one_mul] using
+        ringProductPalette_zmod_one_card_mul_bound A B
   | succ e ih =>
       rw [pow_succ' p e]
       intro A B
