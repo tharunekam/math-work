@@ -644,6 +644,7 @@ open NumberField IsDedekindDomain
 variable (K A : Type*) [Field K] [NumberField K] [CommRing A]
 variable [Algebra (RingOfIntegers K) A] [Algebra.FiniteType ℤ A]
 
+omit [NumberField K] in
 /-- The contraction of a closed point to the coefficient ring is maximal. -/
 theorem coefficientIdeal_isMaximal (m : MaximalSpectrum A) :
     (m.asIdeal.comap (algebraMap (RingOfIntegers K) A)).IsMaximal := by
@@ -761,7 +762,11 @@ theorem closedPointFiber_finite (p : HeightOneSpectrum (RingOfIntegers K)) (n : 
   let f : ClosedPointFiber K A p n →
       {m : MaximalSpectrum A // Nat.card (A ⧸ m.asIdeal) = Ideal.absNorm p.asIdeal ^ n} :=
     fun m => ⟨m.1, closedPointFiber_card K A p n m⟩
-  exact Finite.of_injective f (fun _ _ h => Subtype.ext (congrArg Subtype.val h))
+  apply Finite.of_injective f
+  intro x y h
+  apply Subtype.ext
+  exact congrArg (fun z : {m : MaximalSpectrum A //
+    Nat.card (A ⧸ m.asIdeal) = Ideal.absNorm p.asIdeal ^ n} => z.1) h
 
 /-- A genuine reindexing of every closed point by coefficient prime and relative degree. -/
 noncomputable def closedPointFiberEquiv :
