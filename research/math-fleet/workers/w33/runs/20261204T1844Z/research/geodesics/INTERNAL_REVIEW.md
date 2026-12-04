@@ -202,3 +202,7 @@ Root read the finite Q5/Q6 empty-face arguments and their published edge-count i
 ## Exact signed-face candidate review at 2026-12-04T23:03:09.560010+00:00
 
 The four-corner source defines empty/opposite via actual H.Adj on coordinate neighbors. Its graph pair identity requires distinct directions and no C4; the exact row-to-degree step also requires H≤hypercube. The geometric defect definition divides the ordered rooted sum by eight rather than silently equating different face conventions. The separate abstract pair obstruction is division-free before the final positive-denominator step. Both graph candidates retain the byte-identical accepted run17 prefix. A read-only receipt replay utility independently validated the prior mixed and successful artifacts without any writes inside the raw receipt. Run18 acceptance pending.
+
+## Pointwise global replacements at 2026-12-04T23:10:53.661176+00:00
+
+Root and independent reviewer checked the full-parent cylinder cut inequality, direct parent splice, killed-walk/Dirichlet consequence, arbitrary subcube boundary parity retention, positive-certificate bound, and pointwise codimension-o(n) facet conclusion. These are finite inequalities for actual global edge maximizers; neither a short certificate nor a density contradiction is claimed. Run18 is compiling the separate signed-face Lean packet.
