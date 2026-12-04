@@ -24,7 +24,7 @@ theorem testBit_mask_of_mem {c : Std.Sat.CNF.Clause Nat} {l : Nat × Bool}
   | nil => simp at hm
   | cons hd tl ih =>
     rcases List.mem_cons.mp hm with rfl | h
-    · simp [mask, Nat.testBit_two_pow]
+    · simp [mask]
     · simp [mask, ih h]
 
 theorem holds_index (v : Nat → Bool) (l : Nat × Bool) (h : v l.1 = l.2) :

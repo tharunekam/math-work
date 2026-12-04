@@ -52,17 +52,26 @@ theorem unitsFor_hold {h : Coloring} (first second : Bool)
   · exact ha
   · cases first <;> exact hb
 
+theorem outcome_of_case_unsat {first second : Bool}
+    (closed : ∀ v, ¬ Std.Sat.CNF.Sat v (caseCNF first second)) (h : Coloring)
+    (hp : Packet h)
+    (h67 : h 6 7 8 = false) (h78 : h 7 8 9 = false)
+    (hl : h 5 6 7 = true) (hr : h 8 9 10 = true)
+    (ha : h 12 13 14 = first)
+    (hb : (if first then h 10 11 12 else h 6 9 11) = second) : Outcome h := by
+  apply Classical.byContradiction
+  intro hn
+  exact closed (denseValue h)
+    (denseCNF_sat _ hp hn (unitsFor_hold first second h67 h78 hl hr ha hb))
+
 theorem outcome_of_cases_unsat (closed : ∀ first second v,
     ¬ Std.Sat.CNF.Sat v (caseCNF first second)) (h : Coloring)
     (hp : Packet h)
     (h67 : h 6 7 8 = false) (h78 : h 7 8 9 = false)
     (hl : h 5 6 7 = true) (hr : h 8 9 10 = true) : Outcome h := by
-  apply Classical.byContradiction
-  intro hn
   let first := h 12 13 14
   let second := if first then h 10 11 12 else h 6 9 11
-  exact closed first second (denseValue h)
-    (denseCNF_sat _ hp hn (unitsFor_hold first second h67 h78 hl hr rfl rfl))
+  exact outcome_of_case_unsat (closed first second) h hp h67 h78 hl hr rfl rfl
 
 end W40Cases
 #print axioms W40Cases.outcome_of_cases_unsat
