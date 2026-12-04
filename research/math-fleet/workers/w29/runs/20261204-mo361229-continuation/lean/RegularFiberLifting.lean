@@ -12,7 +12,7 @@ theorem reduced_of_regular_local_quotient {A : Type*} [CommRing A] [IsNoetherian
   let I : Ideal A := Ideal.span {r}
   have reg_pow (n : ℕ) : Function.Injective (fun x : A ↦ r ^ n * x) := by
     induction n with
-    | zero => simpa only [pow_zero, one_mul] using (Function.injective_id : Function.Injective (id : A → A))
+    | zero => intro x y h; simpa only [pow_zero, one_mul] using h
     | succ n ih =>
       intro x y h
       exact ih (hr (by simpa only [pow_succ', mul_assoc] using h))
@@ -34,6 +34,6 @@ theorem reduced_of_regular_local_quotient {A : Type*} [CommRing A] [IsNoetherian
   constructor
   intro a ha
   apply (I.iInf_pow_eq_bot_of_isLocalRing hproper).le
-  exact Submodule.mem_iInf.mpr fun n ↦ membership n a ha
+  exact Ideal.mem_iInf.mpr fun n ↦ membership n a ha
 
 end ProfiniteDomain.Reducedness

@@ -24,8 +24,9 @@ theorem finite_injection_contracts_power {A B : Type*} [CommRing A] [CommRing B]
     rw [Ideal.smul_top_eq_map]
     exact hx
   rw [hk (k + 1) (by omega), show k + 1 - k = 1 by omega, pow_one] at hx'
-  have hmem : g x ∈ I • LinearMap.range g :=
-    (smul_mono_right _ inf_le_right) hx'
+  have hle : I • (I ^ k • (⊤ : Submodule A B) ⊓ LinearMap.range g) ≤ I • LinearMap.range g :=
+    smul_mono_right _ inf_le_right
+  have hmem : g x ∈ I • LinearMap.range g := hle hx'
   have hm : Submodule.map g (I • (⊤ : Submodule A A)) = I • LinearMap.range g := by
     rw [Submodule.map_smul'', Submodule.map_top]
   rw [← hm, Ideal.smul_eq_mul, Ideal.mul_top] at hmem
@@ -54,7 +55,7 @@ theorem reduced_completion_of_power_detection (R : Type) [CommRing R] (p : ℕ) 
     (detect : ∀ I : FinIdeal R, ∃ J : FinIdeal R, J.1 ≤ I.1 ∧
       ∀ x : R, x ^ p ∈ J.1 → x ∈ I.1) : IsReduced (profCompl R) := by
   apply Ideal.isRadical_bot_iff.mp
-  apply (Ideal.isRadical_iff_pow_one_lt (⊥ : Ideal (profCompl R)) p hp).mpr
+  apply (Ideal.isRadical_iff_pow_one_lt (I := (⊥ : Ideal (profCompl R))) p hp).mpr
   intro x hx
   change x ^ p = 0 at hx
   change x = 0
