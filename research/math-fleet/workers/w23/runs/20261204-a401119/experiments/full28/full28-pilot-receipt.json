@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a401119",
+  "dimension": 28,
+  "scope": "Bounded sixteen-class midpoint-stratified pilot. The other residual classes were not searched by this job. A six-input witness proves an individual rejection; a sampled survivor is unresolved.",
+  "restriction_inventory": {
+    "script": "a145021a69398beedcbb26c0809fed67e1e71211",
+    "result": "6cd28c31a726d4e4937c9afb95e9ba5968e36ba5",
+    "candidates": "2e5bc94c42ae2343639d16934484a24847432c65",
+    "sha256": "acbb6e8dbd0f20c206e78c4e7c658717d474c0fc0df9a41de7d426ace0da5830"
+  },
+  "artifacts": [
+    {
+      "name": "full28-probe.cpp",
+      "sha": "b9f192cc3de89af881e1108c9d8451d5b1879046",
+      "bytes": 8170
+    },
+    {
+      "name": "full28-verify.py",
+      "sha": "8629e273d0a84ca4cb0f039314fbdb4cadc4041a",
+      "bytes": 4341
+    },
+    {
+      "name": "full28-measure.py",
+      "sha": "d74f1dd34feb4872bb3af8086588d0ed5d719b09",
+      "bytes": 979
+    },
+    {
+      "name": "full28-pilot.tsv",
+      "sha": "59d91c876ac18f9d0c0ad0d002ebc80b79a73976",
+      "bytes": 1643
+    },
+    {
+      "name": "full28-pilot-time.json",
+      "sha": "e1a30fc46078e2b5ca1a8656a880eccd5e4f5a60",
+      "bytes": 336
+    },
+    {
+      "name": "full28-pilot-replay.txt",
+      "sha": "9018fa0d32ab29041fa43c303a9c33c86a503418",
+      "bytes": 337
+    }
+  ],
+  "compile_command": "g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic full28-probe.cpp -o full28-probe",
+  "compile_exit": 0,
+  "rusage": {
+    "command": [
+      "timeout",
+      "--signal=KILL",
+      "120s",
+      "./full28-probe",
+      "full28-residual-candidates.txt",
+      "benchmark",
+      "16",
+      "0",
+      "524288",
+      "100"
+    ],
+    "max_rss_kib_linux": 33664,
+    "returncode": 0,
+    "system_seconds": 0.074414,
+    "user_seconds": 0.517251,
+    "wall_seconds": 0.6967576140013989
+  },
+  "metadata": {
+    "schema": "A401119-full28-probe-v1",
+    "subfield_poly": "16427",
+    "eta": "512",
+    "torus_generator": "183729277",
+    "product_generator": "99383505",
+    "mode": "benchmark",
+    "count": "16",
+    "id": "0",
+    "sample_limit": "524288",
+    "soft_wall": "100",
+    "input_multiplier": "10368889",
+    "setup_seconds": "0.147271",
+    "scheduled": "16",
+    "processed": "16",
+    "rejected": "16",
+    "unresolved_after_sample": "0",
+    "unprocessed": "0",
+    "pairs_evaluated": "1061513",
+    "elapsed_seconds": "0.678269"
+  },
+  "independent_verifier_command": "python3 full28-verify.py full28-residual-candidates.txt full28-pilot.tsv",
+  "independent_verifier_exit": 0,
+  "rejection_rate_in_pilot": 1,
+  "full_powers_independently_replayed": 96,
+  "input_pairs": {
+    "total": 1061513,
+    "min": 19389,
+    "median": 62790.5,
+    "max": 111494,
+    "mean": 66344.5625
+  },
+  "resource_estimate": {
+    "extrapolation_only": true,
+    "non_setup_seconds_in_pilot": 0.530998,
+    "estimated_seconds_for_20384_at_pilot_mean": 676.491452,
+    "peak_rss_kib": 33664,
+    "suggested_shards": 8,
+    "suggested_internal_soft_seconds_per_shard": 180,
+    "suggested_external_hard_seconds_per_shard": 240,
+    "suggested_max_concurrent_processes": 2,
+    "automatic_retries": false
+  },
+  "subgroup_checks": [
+    "GF(2^14) Rabin irreducibility and base generator order.",
+    "Trace(eta)=1 and u^q=u+1, u^2=u+eta.",
+    "Complete uniqueness of small norm-one generator cycle and exact product-generator order.",
+    "CRT exponent residues checked on all elements in both small cyclic groups and every computed discrete logarithm.",
+    "All 524288 input pairs checked via component decomposition/recomposition and Frobenius.",
+    "Each returned six-input witness verified by ordinary raw-field powers, then by separate Python long-product arithmetic."
+  ],
+  "lean_verified": false,
+  "full_campaign_started": false
+}
