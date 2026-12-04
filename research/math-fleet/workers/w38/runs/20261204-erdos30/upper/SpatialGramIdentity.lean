@@ -11,6 +11,7 @@ namespace W38.SpatialQuartic
 
 variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
 
+omit [DecidableEq E] in
 theorem sum_square (x : E → ℝ) :
     (∑ e, x e) ^ 2 = ∑ e, ∑ f, x e * x f := by
   rw [pow_two, Finset.sum_mul]
@@ -84,6 +85,7 @@ theorem pair_inter_card [DecidableEq V] (s t : Finset V)
         simp at hm
       omega
 
+omit [Fintype E] in
 theorem incidence_pair_overlap [DecidableEq V] (edge : E → Finset V)
     (hinj : Function.Injective edge) (hcard : ∀ e, (edge e).card = 2)
     (e f : E) :
@@ -131,7 +133,7 @@ theorem two_uniform_edge_disjoint_gram_identity [DecidableEq V]
       have hc := hcard e
       simp only [Finset.inter_self, Finset.card_empty] at hzero
       omega
-    simp only [if_pos rfl, if_neg hn]
+    simp only [if_neg hn, ite_true]
     ring
   · by_cases hd : Disjoint (edge e) (edge f) <;> simp [hef, hd]
 
