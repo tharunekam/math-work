@@ -1,0 +1,60 @@
+name: W39 grouped Fibonacci lift lemmas
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-lifted-row-kernel.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lifted-row/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lifted-row
+    steps:
+      - name: Check out the grouped-lift proof and archived certificate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lifted-row/
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/two-row/check.py
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers/five-shifts/positive.json
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - name: Check out the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean and Mathlib runtime
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          lake exe cache get
+      - name: Compile the generic lemmas, one lifted hole and the axiom audit
+        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check.py" --formal formal --results results
+      - name: Preserve grouped-lift sources and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-grouped-lift-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.lean
+            results/*.json
+            results/*.jsonl
+            results/*.log
+          if-no-files-found: warn

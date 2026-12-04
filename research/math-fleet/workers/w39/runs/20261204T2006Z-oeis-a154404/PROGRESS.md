@@ -147,3 +147,7 @@ A product tree extracted smaller divisors through 2,000,000 and reverified the t
 ## Factor the modulus and reuse actual lifts
 
 Forty-three additional verified proper factors and cross-cell redundancy removal reduce the five-positive modulus to 6,286 bits (48 fresh coordinates), and the zero-plus-four modulus to 17,933 bits (179 fresh coordinates). These are independently checked new progressions; `theory/joint-row-covers/five-shifts/factored` contains exact CRT integers, independent modular proofs with no possible prime equalities, reproducible search and receipts. The site desk was checked afresh: exact problem lead, zero other researchers, no listed teammates; internal lane ownership remains current.
+
+
+## Grouped lift formalization
+The new `lifted-row` checker compiles the generic period and lifted-divisor argument and the first archived two-lift fiber (s = 232 mod 10080, Catalan shift 5). Results are pending; this does not yet certify all 91 holes or solve the root.
