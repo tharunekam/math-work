@@ -57,3 +57,7 @@ The original remains open; earlier headings retain their historical scope.
 ## Checkpoint fourteen
 
 [Checkpoint fourteen](CHECKPOINT_FOURTEEN_REVIEW.md). The original remains open.
+
+## Checkpoint fifteen
+
+[Reviewed checkpoint](CHECKPOINT_FIFTEEN_REVIEW.md), [compact covers and projections](COMPACT_AND_PROJECTED_REVIEW.md), and [oriented norm and point controls](ORIENTED_AND_SEARCH_REVIEW.md).

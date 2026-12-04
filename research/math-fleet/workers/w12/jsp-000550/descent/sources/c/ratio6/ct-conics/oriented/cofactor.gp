@@ -1,0 +1,10 @@
+read("legendre.gp");read("cofactor_data.gp");
+[T,X1,Y1]=apply(decode,class308Edge);
+[chi,XC,YC]=apply(decode,class308Chi);
+if(X1^2-A*Y1^2!=Bp*T,error("oriented relative norm"));
+if(XC^2-A*YC^2!=chi||nfeltnorm(nf,chi)!=1,error("auxiliary norm"));
+ff=idealfactor(nf,T);sp=select(j->ff[j,2]%2,vector(matsize(ff)[1],j,j));
+pdiag=vector(#sp,j,my(P=ff[sp[j],1]);[P[1],P[3],P[4]]);goal=[[2,12,1],[2,3,1],[3,2,1],[3,2,2],[37,1,1],[47,1,1],[107,1,1],[173,1,1],[293,1,1],[8431,1,1],[17977,1,1]];
+if(pdiag!=goal,error("cofactor places"));
+print("REDUCED ODD-VALUATION PLACES ",pdiag);
+print("VERIFIED AUXILIARY UNIT NORM ",nfeltnorm(nf,chi));

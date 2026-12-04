@@ -22,27 +22,25 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint fourteen](descent/CHECKPOINT_FOURTEEN_REVIEW.md) completes the
-[coefficient-two matching pairing](ratio-two/COMPLETE_MATCHING_PAIRING.md):
-its value is zero. The seven-dimensional constructed subspace is isotropic,
-but the unrestricted Selmer computation, full rank bound and missing global
-points remain unresolved. The exact full-place calculation is preserved.
+[Checkpoint fifteen](descent/CHECKPOINT_FIFTEEN_REVIEW.md) supplies three
+compact coefficient-two quartics, a small elliptic search model and three
+exact positive search controls. All three points belong to the known
+subgroup. The unrestricted rank upper bound and missing points remain open.
 
-The [coefficient-six next conic](ratio-six/SECOND_CONIC_AND_CONTROL.md)
-is proved soluble. Coordinates and the intended pairing are outstanding.
-Its content-ideal method passes an exact same-first-quartic known-zero
-control. [Projected LCM separation](all-length/PROJECTED_LCMS.md) gives
-new necessary conditions at large heights, without an original contradiction.
+Two explicit coefficient-six norm changes reduce the missing conic point
+to fourteen locally soluble reciprocal factors, with a complete exact
+formula recovering the original coordinates from witnesses. The witnesses
+are not all known, and the intended pairing is unresolved. At length five,
+108 projected-site certificates imply large excess prime contributions
+without an original contradiction. The preceding complete matching pairing
+is zero. The complete coefficients 4/3 and 3 and prior root exclusions
+remain intact. Five full length-five cases and arbitrary lengths are open.
 
-The complete coefficient cases4/3 and3, root exclusions coefficient2/class4
-and coefficient6/class40, and all28 kernel-checked Lean research sources
-are retained. Five full length-five coefficients and arbitrary lengths
-remain unresolved. No complete original submission, organizer acceptance,
-award or original-solution upstream merge is claimed.
+Kernel-checked research files: 30. New successfully checked files: ExactPairingJacobi, DoubleProjection. No complete Justin submission, acceptance, award or original-solution merge.
 
 ## Checked results retained
 
-The packet retains 27 kernel-checked Lean sources. In particular,
+The packet retains 30 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -67,7 +65,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The five archives in [reproduction](reproduction/) preserve the successive
+The thirteen archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact
@@ -75,7 +73,7 @@ principal-ideal identities and the ambiguous S-class formula replace the
 unfinished degree-18 BNF certification attempt. Randomized local-search
 failure and Sha-parity heuristics are not used as proof inputs.
 
-The next active coefficient is4; ratio 2 continues in a separate arithmetic subtask. The task is a complete treatment of the remaining coefficient ratios
+The current separate arithmetic tasks address coefficients 2 and 6 and the degree-36 certification gap. The task is a complete treatment of the remaining coefficient ratios
 or a general argument that reaches the original all-length target. Every
 scheduled continuation checks the current checkpoint and operations ownership
 before beginning and defers to a live owner. Only a complete eligible original

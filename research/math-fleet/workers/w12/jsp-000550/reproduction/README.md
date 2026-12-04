@@ -170,3 +170,7 @@ The coefficient-six norm timeout and known-zero control have their exact
 scope recorded. Neither determines the still-unknown intended pairing.
 The new projected-LCM theorems depend on the mathematical proof, not
 on finite searches. The original problem remains open.
+
+## Checkpoint fifteen
+
+Extract `compact-covers-and-oriented-norms.tar.gz` after the preceding twelve archives. `CHECKPOINT_FIFTEEN_MANIFEST.json` lists all members. Six actual root CAS/Python replays, exact mathematical reviews, and two successful Lean receipts are preserved. The direct pair and reciprocal Magma timeouts are recorded as a failed discovery attempt.

@@ -1,0 +1,7 @@
+# Integral binary quartics for the three missing matching cosets
+
+For each reduced binary quartic in small_quartics.json, integral_quartics.json provides a nonzero field element v and an integral binary quartic g. The exact equation g=v²g_compact preserves the homogeneous parameters (X,Z) and takes W to vW. All elements in the new file are given in the ascending power basis of the generator of pairpoly. Coefficients are in increasing order of the power of X. Their maximum integral-basis coordinates are respectively 6823, 14188 and 10444 for masks 8404992, 10649644 and 2277420.
+
+For discovery, the content of the five coefficients yields a fractional ideal with local exponent ceiling(−v_P(content)/2). An archimedean lattice reduction selected a short element from this ideal after weighting each embedding by its largest coefficient. The verifier checks the resulting identities directly, tests integrality in the maximal order, and measures actual coordinate heights. It uses the preceding compact models as its only arithmetic witnesses. Run verify_integral_quartics.py --gp /absolute/path/to/gp with the PARI runtime library path set to reproduce integral_quartic_replay.json.
+
+The separate point_search_8404992.m gives the first model as a short Magma input for finite-place binary-quartic minimisation followed by a number-field point search. The certified outputs above concern the exact rescalings and coefficient heights. No rational point or global rank conclusion follows from the rescaling.

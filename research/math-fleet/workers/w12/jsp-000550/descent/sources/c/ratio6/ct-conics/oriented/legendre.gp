@@ -1,0 +1,14 @@
+read("../second_data.gp");
+read("legendre_data.gp");
+field=Polrev([1464045597,-1193818905,153028845,118465335,-7770735,-9127485,-3334095,-291645,712215,-56715,-27481,2885,635,-95,-5,1],y);
+nf=nfinit(field);
+decode(v)=Mod(Polrev(v[2..16],y),field)/v[1];
+[A,B]=apply(decode,c308Input);
+[Bp,X0,Y0]=apply(decode,class308Legendre);
+if(X0^2-A*Y0^2!=B*Bp,error("Legendre relation"));
+if(nfeltnorm(nf,A)!=-2||nfeltnorm(nf,B)!=14177639161936963496220633||nfeltnorm(nf,Bp)!=3*621077860407229,error("absolute norms"));
+rdeg=idealfactor(nf,Bp);if(matsize(rdeg)!=[2,2],error("target support"));
+redP=vector(2,j,my(P=rdeg[j,1],z=nfmodpr(nf,A,P));[P[1],P[4],rdeg[j,2],issquare(z)]);
+if(redP!=[[3,1,1,1],[621077860407229,1,1,1]],error("non-split target"));
+print("LEGENDRE EXACT NORMS ",[nfeltnorm(nf,A),nfeltnorm(nf,B),nfeltnorm(nf,Bp)]);
+print("ORIENTED TARGET PRIME DATA ",redP);

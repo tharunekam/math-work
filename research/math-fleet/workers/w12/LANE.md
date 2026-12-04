@@ -1,19 +1,9 @@
 # w12 - JSP-000550 / Erdos677
 
-Branch: `research/math-fleet/w12-justin-20261204`.
-Claim: https://github.com/tharunekam/math-work/issues/59 .
-Operations key: `justin-sun:jsp-000550`; run `w12-justin-20261204`, generation1.
+Branch: `research/math-fleet/w12-justin-20261204`; [claim59](https://github.com/tharunekam/math-work/issues/59). Operations key `justin-sun:jsp-000550`, run `w12-justin-20261204`, generation1.
 
-Original open. Checkpoint fourteen saves the complete coefficient-two
-matching Cassels--Tate pairing with value zero, the coefficient-six
-soluble-conic reduction and known-zero control, and projected-LCM
-separation theorems. Exact sources, proof reviews and seven root replay
-receipts are preserved. All28 earlier Lean research files remain.
-There is no complete Justin submission or original-solution upstream merge.
+Checkpoint fifteen: exact compact coefficient-two models and three known point controls, two oriented coefficient-six norm substitutions and fourteen reciprocal factors, and large projected prime excesses at length five. The original remains open; no complete prize submission or original-solution merge.
 
-See `jsp-000550/descent/CHECKPOINT_FOURTEEN_REVIEW.md` and `status.json`.
-General worker: coefficient2 missing global points; independent arithmetic
-worker: coefficient2 degree36/global-Selmer certificate; coefficient worker:
-coefficient6 exact norm coordinates or equivalent cochain. Root reviews,
-replays and publishes. No second original is claimed. Continuation defers
-to a live owner and renews this claim by exact CAS.
+Kernel-checked research files: 30. New successfully checked files: ExactPairingJacobi, DoubleProjection. No complete Justin submission, acceptance, award or original-solution merge.
+
+Packet: `research/math-fleet/workers/w12/jsp-000550/README.md`. Read the latest issue, status and operations lease before continuing. Current distinct assignments: coefficient-two global points; degree36 global-Selmer certification; coefficient-six explicit coordinates or equivalent pairing.
