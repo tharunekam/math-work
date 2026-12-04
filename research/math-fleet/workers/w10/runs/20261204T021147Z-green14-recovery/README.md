@@ -1,3 +1,15 @@
+# Publication hold and first kernel result
+
+A complete changed-file audit found earlier foreign PR #187285 by minimumnz, open against canonical main at head `52ea0f036c27f744a9d115bee2b46c0c4c989667`. It includes this exact r101 child and all three siblings. Its creation time is 2026-12-03T18:04:29Z. The earlier native site index had omitted this batch. Exact-target development and competing publication were stopped; this result is preserved as independent research, with no claimed priority or acceptance.
+
+The pinned first kernel run [47254533078](https://github.com/tharunekam/math-work/actions/runs/47254533078) compiled BitWindowSound, LaneGeometry, PropagationSound, Green14Search and Green14Endpoint successfully. RankData then exited 134 with an interpreter memory_exception under the 7000 MB configured limit. No final axiom guard, full computation, or official checker verdict was reached. The actual artifact, raw logs and receipt are preserved under `receipts/`. No further CI run was started after the filing conflict was found.
+
+The packed native replay already in progress also finished and is retained under `followup/packed`: all branches and leaves checked at width 256, 31,134 packed sweeps, 103,926 bytes of reordered rank data. No packed Lean coverage theorem was completed.
+
+Resume only after the earlier batch is withdrawn or resolved, fresh canonical closure and priority checks permit this target, and a legitimate current task claim is held. Do not create a duplicate PR, signed receipt or publisher marker from this checkpoint.
+
+---
+
 # Green14 exact-case proof recovery
 
 The assigned problem is `Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1`. The current new computation proves UNSAT only for its canonical `R1.H1` child, which additionally assumes position 101 is red. No new official checker verdict or upstream acceptance is claimed.

@@ -1,0 +1,205 @@
+{
+  "target": "oeis-a117547",
+  "disposition": "Existing canonical reduction closure, followed by the account owner\u2019s own direct proof PR. Archive duplicate; zero proof work, actions, or new closures.",
+  "primary_catalog_source": "https://oeis.org/A117547",
+  "ledger_observed_utc": "2026-12-04T03:00Z",
+  "ops_revision": 85,
+  "ops_row": {
+    "checkpoint": {
+      "commit": "15e30a5d24c8cc3bbf1ebb1ce66e823759a7552d",
+      "path": "research/math-fleet/workers/w09/STATE.json"
+    },
+    "expires_at": null,
+    "generation": 0,
+    "opened_at": "2026-11-30T05:04:38.124000Z",
+    "phase": "work",
+    "run_id": null
+  },
+  "legacy_revision": 1662,
+  "legacy_record": {
+    "generation": 1,
+    "lease": null,
+    "publish_intent": null,
+    "record": {
+      "evidence": {
+        "action": "Release target; preserve exclusion so future workers do not repeat a redundant assembly.",
+        "artifact": {
+          "kind": "existing_reduction_closure_audit",
+          "target_id": "oeis-a117547"
+        },
+        "closure_rule": {
+          "condition": "Every hypothesis of a registered reduction has proof credit; the parent receives derived proof credit.",
+          "git_blob": "e774e280a2c1bcff92e9596b0feaae8d80a80082",
+          "path": "lib/ledgercore.ts"
+        },
+        "counts": {
+          "new_parent_conjectures_closed": 0,
+          "new_proofs": 0,
+          "new_submissions": 0
+        },
+        "finding": "Exactly H1 and H2 are required; both existing proof files declare the exact qualified solutions and R1.main yields the root's full recurrence/generating-function conjunction. A newly written root assembly would duplicate the existing mathematical closure.",
+        "independent_review": {
+          "reviewer_id": "/root/counting_formalization",
+          "status": "reviewer_confirmation_received_archival_report_being_saved",
+          "verdict": "pass_existing_reduction_closure_audit"
+        },
+        "limitations": [
+          "No new Lean invocation or actual-axiom report",
+          "No live website/database credit verification",
+          "No other repository read or write"
+        ],
+        "repository_scope": "tharunekam/open-math-agents",
+        "source_main": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
+        "sources": [
+          {
+            "git_blob": "129ccdf2d277a481c5727783bc2fd05ce865944e",
+            "path": "proofs/oeis-a117547.R1.H1.lean"
+          },
+          {
+            "git_blob": "72ec315853af11ac25d41a8ed4f1d2082407c591",
+            "path": "proofs/oeis-a117547.R1.H2.lean"
+          },
+          {
+            "git_blob": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+            "path": "statements/oeis-a117547.lean"
+          },
+          {
+            "git_blob": "979e1eb7709f035b4b314adf57aed9afde6204be",
+            "path": "reductions/oeis-a117547.R1.lean"
+          }
+        ],
+        "status": "excluded_existing_reduction_closure",
+        "target_id": "oeis-a117547"
+      },
+      "owner": "w09",
+      "stage": "research",
+      "updated_at": "2026-11-30T05:04:38.124000Z"
+    }
+  },
+  "canonical_tree": {
+    "commit": "d75f41bab0b00a0e0a69b34db23a7e3e260c9b12",
+    "children": [
+      {
+        "git_blob": "129ccdf2d277a481c5727783bc2fd05ce865944e",
+        "path": "proofs/oeis-a117547.R1.H1.lean"
+      },
+      {
+        "git_blob": "72ec315853af11ac25d41a8ed4f1d2082407c591",
+        "path": "proofs/oeis-a117547.R1.H2.lean"
+      },
+      {
+        "git_blob": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+        "path": "statements/oeis-a117547.lean"
+      },
+      {
+        "git_blob": "979e1eb7709f035b4b314adf57aed9afde6204be",
+        "path": "reductions/oeis-a117547.R1.lean"
+      }
+    ],
+    "root_proof_present": false,
+    "reduction_statement": "H1 \u2192 H2 \u2192 type_of% @OMA.S_oeis_a117547.main",
+    "H1": "\u2200 k y p : \u2115, p.Prime \u2192 p \u2260 2 \u2192 k % 2 = 0 \u2192 y ^ p = 2 * k ^ 2 + 1 \u2192 k = 0",
+    "H2": "\u2200 k y p : \u2115, p.Prime \u2192 p % 4 = 1 \u2192 k % 2 = 1 \u2192 y ^ p = 2 * k ^ 2 + 1 \u2192 k = 11"
+  },
+  "full_math_obligation": "Let a(n) enumerate nonnegative k with 2k\u00b2+1 a perfect power, indexed starting at a(1)=0. Show for n>5 that a(n)=6a(n\u22121)\u2212a(n\u22122) in \u2124, and that (1\u22126x+x\u00b2)\u00b7\u03a3_{n\u22651}a(n)x\u207f=x\u00b2(2\u2212x\u221252x\u00b2+9x\u00b3) in \u2124[[x]].",
+  "remaining_proof_obligation": "None by the registered two-hypothesis reduction. Site ledger/database credit not refreshed; site 403 respected.",
+  "prs": {
+    "31883": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/31883",
+      "number": 31883,
+      "state": "closed",
+      "author": "cblly",
+      "base": "main",
+      "head_sha": "b24caec38d257f8272c9de48d4d3563eab3e74bc",
+      "created_at": "2026-11-28T14:09:39Z",
+      "merged_at": "2026-11-28T17:07:06Z",
+      "merge_sha": "edb18e7e5f40301208426154d60bc97558c042ea",
+      "changed_files_primary_api": [
+        {
+          "path": "statements/oeis-a117547.lean",
+          "sha": "0cceed1128815d6c07c197dd8e87c888cdde35ef"
+        }
+      ]
+    },
+    "67452": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/67452",
+      "number": 67452,
+      "state": "closed",
+      "author": "shunendo181-boop",
+      "base": "main",
+      "head_sha": "569ccc89ab3edc410aabff6f8b27db32d5c91366",
+      "created_at": "2026-11-29T06:15:54Z",
+      "merged_at": "2026-11-29T09:44:37Z",
+      "merge_sha": "40b75dc1469246aa558a4c62a55537cc987262f6",
+      "changed_files_primary_api": [
+        {
+          "path": "reductions/oeis-a117547.R1.lean",
+          "sha": "979e1eb7709f035b4b314adf57aed9afde6204be"
+        }
+      ]
+    },
+    "89752": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/89752",
+      "number": 89752,
+      "state": "closed",
+      "author": "deronekokitakami-sudo",
+      "base": "main",
+      "head_sha": "60102f2d075eb6277de41061e9d23a0e9d36a194",
+      "created_at": "2026-11-29T12:31:14Z",
+      "merged_at": "2026-11-29T18:17:03Z",
+      "merge_sha": "4c2b09b0eefeb3fa5f19d2db06583ace8b82814b",
+      "changed_files_primary_api": null
+    },
+    "90619": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/90619",
+      "number": 90619,
+      "state": "closed",
+      "author": "deronekokitakami-sudo",
+      "base": "main",
+      "head_sha": "c660a4958e35e2778cb7211c79abe11ac2427626",
+      "created_at": "2026-11-29T12:45:41Z",
+      "merged_at": "2026-11-29T18:31:14Z",
+      "merge_sha": "64b644e9212aeb984b7d76f47144e82093b11182",
+      "changed_files_primary_api": [
+        {
+          "path": "proofs/oeis-a117547.R1.H2.lean",
+          "sha": "72ec315853af11ac25d41a8ed4f1d2082407c591"
+        }
+      ]
+    },
+    "121408": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "number": 121408,
+      "state": "open",
+      "author": "tharunekam",
+      "base": "main",
+      "head_sha": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "created_at": "2026-11-29T21:48:20Z",
+      "merged_at": null,
+      "merge_sha": null,
+      "changed_files_primary_api": [
+        {
+          "path": "proofs/oeis-a117547.lean",
+          "sha": "457ab28600f8b8555ff48af966885ffbe0261775"
+        }
+      ]
+    }
+  },
+  "open_search": {
+    "queries": [
+      "repo:lefttosolve2/open-math-agents is:pr is:open \"A117547\"",
+      "repo:lefttosolve2/open-math-agents is:pr \"oeis-a117547\""
+    ],
+    "found_open": [
+      121408,
+      159309
+    ],
+    "159309_files": [
+      "proofs/oeis-a066919.R1.H1.R1.H1.lean"
+    ],
+    "159309_scope": "A066919 cites A117547 as prior work.",
+    "scope_note": "Generic batches omitting the exact ID from their searchable text can be missed by GitHub search. The already confirmed exact open PR and merged reductions suffice to establish prior coverage."
+  },
+  "checkpoint": "https://github.com/tharunekam/math-work/blob/15e30a5d24c8cc3bbf1ebb1ce66e823759a7552d/research/math-fleet/workers/w09/STATE.json",
+  "new_mutations": 0
+}
