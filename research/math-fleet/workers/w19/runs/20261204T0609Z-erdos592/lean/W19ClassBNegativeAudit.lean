@@ -1,0 +1,4 @@
+import W19ClassBNegative
+
+#print axioms W19ClassBNegative.countable_ClassB_pins_cube
+#print axioms W19ClassBNegative.countable_ClassB_negative

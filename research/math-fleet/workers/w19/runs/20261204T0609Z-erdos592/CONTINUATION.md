@@ -96,6 +96,14 @@ W19AlignedGeometry proves all six interval maxima on the same owner trees for X=
 
 For the published four-level 21-run pattern, the finite search distinguishes two translations. With prescribed maximum of every run, the entire closure has 1,780 states and 5,476 labeled transitions; the accepting triple is absent. Requiring only the final point in each interior run admits a concrete 36-letter triple. The Python recipe contains both and checks positive witnesses by direct projection. W19PatternAutomaton and W19FourRunCertificate are explicit independent Lean verification drafts. Neither model alone proves the pattern unavoidable in a full ordinal copy.
 
+## Class B is proved for all countable exponents
+
+W19ClassBNegative.countable_ClassB_pins_cube and countable_ClassB_negative are now kernel verified and independently audited. For EVERY countable β ≥ 3 that is not additively principal, a pinning map from ω^β to ω³ gives the negative answer for the exact canonical predicate. There is no literature hypothesis or surjectivity assumption. Class A was verified previously. This discharges two classes in the five-way ordinal partition; the remaining classes include the open three-summand family, and class counts do not measure progress on the root proof.
+
+W19MarkedCuts certifies that each required marked-positive child in a genuine 591 Reads completion contributes a cut, while a wholly unselected subtree is plain. W19NestFirstClocks verifies the three arbitrary-length clock phases for a nested family. W19PatternAutomaton checks finite transition invariants in general. The large four-level certificate's first combined-array reduction was killed with exit -9; the generic theorem passed, but the specific certificate is still a draft. A targeted static run-maximum search on all 1,662 height-three patterns within two interior edits of the three adjacent-level collapses of the four-level pattern found a triangle in each. No generality beyond this stated neighborhood is inferred.
+
+FREEDOM_LEMMA_REVIEW.md gives two ordinary counterexamples to an auxiliary unrestricted freedom assertion in the archived prepublication TeX. The fixed-length family has lexicographic type α² for α=ω^ω, even though each two-letter fiber has type strictly below α. This isolates an obstacle to using that archived extraction step as written. It is not a counterexample to the published partition theorem or an ordinal classification.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
