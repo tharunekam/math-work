@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Focused offline weighted V2 repair checks; no Lean, controls or network."""
+import argparse
+import ast
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import yaml
+
+sys.dont_write_bytecode = True
+OLD_SOURCE = "1a982713e93bfbea1cc9c3f2bbd619759c762cef4119a81439dffbd8512736bd"
+NEW_SOURCE = "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730"
+FAILURE = "113815e1f53cf1d13b117bfdf95d81ba2cf6f0eabb4e3a15c474e3900f142258"
+OLD_MANIFEST = "f40fdcd2ce6105d1c2c66eaf379eb02004d1dbc8376a523d2eb3cb4e12c975ab"
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def manifest_check(folder):
+    value = json.loads((folder / "MANIFEST.json").read_text())
+    names = set()
+    for row in value["files"]:
+        rel = Path(row["path"])
+        assert not rel.is_absolute() and ".." not in rel.parts and row["path"] not in names
+        names.add(row["path"])
+        f = folder / rel
+        assert f.is_file() and not f.is_symlink()
+        assert f.stat().st_size == row["bytes"] and sha(f) == row["sha256"]
+    assert {str(f.relative_to(folder)) for f in folder.rglob("*") if f.is_file()} == names | {"MANIFEST.json"}
+    return {"sha256": sha(folder / "MANIFEST.json"), "bound_files": len(names),
+            "bound_bytes": sum(row["bytes"] for row in value["files"])}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--packet", type=Path, default=Path(__file__).resolve().parent.parent)
+    ap.add_argument("--output", type=Path)
+    ap.add_argument("--check-manifest", action="store_true")
+    args = ap.parse_args()
+    p = args.packet.resolve(); w = p.parent
+    old = w / "hosted-lean-weighted-network-v1"
+    source = w / "c3333-weighted-network-review-v2"
+    checks = {}
+    for f in p.rglob("*.py"): ast.parse(f.read_text(), filename=str(f))
+    for f in p.rglob("*.json"): json.loads(f.read_text())
+    subprocess.run(["bash", "-n", str(p / "run_hosted.sh")], check=True, timeout=15)
+    checks["python_json_shell_syntax"] = "PASS"
+    spec = importlib.util.spec_from_file_location("weighted_v2_driver", p / "run_hosted.py")
+    d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
+    r = d.request(p); before = json.loads((old / "helper-request.json").read_text())
+    assert r["packet_kind"] == "hosted_weighted_network" and r["packet_revision"] == 2
+    assert (d.THEOREM_COUNT, d.DEPENDENCY_THEOREM_COUNT, d.NEW_THEOREM_COUNT) == (65, 54, 11)
+    assert [len(m["declarations"]) for m in r["modules"]] == [23, 7, 7, 6, 11, 11]
+    assert r["pins"] == before["pins"] == d.PINS
+    assert d.ORIGINAL_MODULES == ["Geometry35", "Sinz35", "Encoding35"]
+    assert d.ALLOWED_AXIOMS == {"propext", "Classical.choice", "Quot.sound"}
+    assert len(r["modules"]) == 6 and r["hosted_job_started"] is False and r["new_modules_kernel_checked"] is False
+    for m, prior in zip(r["modules"], before["modules"], strict=True):
+        for field in ["name", "source", "imports", "local_imports", "declarations"]:
+            assert m[field] == prior[field]
+        assert (p / m["source"]).read_bytes() == (w / m["local_review_source"]).read_bytes()
+        if m["name"] != "WeightedNetwork35Review":
+            assert (p / m["source"]).read_bytes() == (old / prior["source"]).read_bytes()
+        if m["name"] in d.ORIGINAL_MODULES:
+            for field in ["original_path", "source_commit", "source_repository"]:
+                assert m[field] == prior[field]
+    name = "derived/WeightedNetwork35Review.lean"
+    a = (old / name).read_text(); b = (p / name).read_text()
+    expected = a
+    for left, right in [("(variable : ℕ)", "(idx : ℕ)"), ("(variable, true)", "(idx, true)")]:
+        assert expected.count(left) == 1
+        expected = expected.replace(left, right, 1)
+    assert b == expected and sha(old / name) == OLD_SOURCE and sha(p / name) == NEW_SOURCE
+    assert (p / name).read_bytes() == (source / "WeightedNetwork35Review.lean").read_bytes()
+    assert re.findall(r"^#print axioms (.+)$", a, re.M) == re.findall(r"^#print axioms (.+)$", b, re.M)
+    assert re.search(r"\bset_option\b", d.lean_code(b)) is None
+    audit = d.audit_source(r)
+    assert audit == (p / "review/A214294IndependentHelperAudit.lean").read_text() == (old / "review/A214294IndependentHelperAudit.lean").read_text()
+    checks["same_six_modules_65_statements_imports_pins_and_audit"] = "PASS"
+    checks["exact_two_token_alpha_rename_and_five_dependency_sources_unchanged"] = "PASS"
+    raw = p / "reference/failed-weighted-v1-helper-receipt.json"
+    assert sha(raw) == FAILURE and raw.stat().st_size == 75911
+    failure = json.loads(raw.read_text())
+    assert failure["helper_check_passed"] is False and failure["pinned_inputs_verified"] is True
+    assert failure["evidence_commit"] == "f1880e92b3cf549c1e68fd2dd20cb25f9625646b"
+    assert failure["request_sha256"] == sha(old / "helper-request.json")
+    assert failure["diagnostic_failed_modules"] == ["WeightedNetwork35Review"] and failure["diagnostic_skipped_modules"] == []
+    assert failure["diagnostic_audit_scope"] == "successful_modules_only" and failure["observed_axiom_report_count"] == 54
+    assert failure["compile_ledger"]["audit"]["kernel_compile_success"] is True
+    rows = {row["module"]: row for row in failure["compile_ledger"]["modules"]}
+    all_dependency_names = [n for m in r["modules"][:5] for n in m["declarations"]]
+    assert set(failure["axioms"]) == set(all_dependency_names)
+    for m in r["modules"][:5]:
+        assert rows[m["name"]]["kernel_compile_success"] is True and rows[m["name"]]["source_sha256"] == m["sha256"]
+        assert all(set(failure["axioms"][n]) <= d.ALLOWED_AXIOMS for n in m["declarations"])
+    failed = rows["WeightedNetwork35Review"]; errors = failed["compiler_errors"]
+    assert failed["exit_code"] == 1 and failed["stopped_for"] is None and failed["source_sha256"] == OLD_SOURCE
+    assert len(errors) == 101 and [e["pos"]["line"] for e in errors[:3]] == [19, 19, 20]
+    assert errors[0]["data"] == "unexpected token 'variable'; expected '_' or identifier"
+    assert all(e["data"] == "Unknown identifier `bitValue`" for e in errors[3:-1])
+    assert "maximum number of errors" in errors[-1]["data"]
+    assert failed["cgroup_memory_events_before"] == failed["cgroup_memory_events_after"]
+    integrity = json.loads((p / "reference/failed-weighted-v1-artifact-integrity.json").read_text())
+    assert integrity["integrity_passed"] is True and integrity["raw_receipt_sha256"] == FAILURE
+    assert integrity["zip_bytes"] == 1135321 and integrity["zip_sha256"] == "5007f29ca10539cba1600db5f7a886de5b48d16bdfb49f5a046d0b88b8aa58cb"
+    signed_raw = p / "reference/actual-signed-v2-helper-receipt.json"
+    assert sha(signed_raw) == "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8"
+    signed = json.loads(signed_raw.read_text())
+    assert signed["helper_check_passed"] is True and signed["observed_axiom_report_count"] == 54
+    for m in r["modules"][:5]: assert signed["source_sha256"][m["name"]] == m["sha256"]
+    checks["genuine_false_receipt_primary_parse_error_cascade_and_54_allowed_reports"] = "PASS"
+    checks["genuine_signed_v2_success_and_weighted_v1_artifact_integrity"] = "PASS"
+    delta = {OLD_SOURCE: NEW_SOURCE, "PACKET_REVISION = 1": "PACKET_REVISION = 2",
+             "Expected the isolated weighted network v1 request": "Expected the isolated weighted network v2 request"}
+    assert json.loads((p / "review/update-map.json").read_text())["driver_exact_replacements"] == delta
+    expected = (old / "run_hosted.py").read_text()
+    for left, right in delta.items():
+        assert expected.count(left) == 1
+        expected = expected.replace(left, right, 1)
+    assert (p / "run_hosted.py").read_text() == expected
+    assert (p / "run_hosted.sh").read_bytes() == (old / "run_hosted.sh").read_bytes()
+    assert d.COMPILE_SECONDS == 1500 and d.AUDIT_SECONDS == 180 and d.MODULE_SECONDS["WeightedNetwork35Review"] == 300
+    assert d.RESERVE_BYTES == 512 * 1024 * 1024
+    checks["whole_driver_only_three_metadata_changes_same_strict_gates_and_caps"] = "PASS"
+    expected = (old / "replay.yml").read_text().replace("hosted-lean-weighted-network-v1", "hosted-lean-weighted-network-v2")
+    assert (p / "replay.yml").read_text() == expected
+    workflow = yaml.load(expected, Loader=yaml.BaseLoader)
+    remote = "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2"
+    paths = [".github/workflows/c3333-weighted-network.yml"] + [remote + "/" + n for n in ["run_hosted.py", "run_hosted.sh", "helper-request.json"]]
+    paths += [remote + "/" + m["source"] for m in r["modules"]] + [remote + "/reference/" + n for n in ["pinned-statement.lean", "lake-manifest.json"]]
+    assert workflow["on"]["push"]["paths"] == paths and len(paths) == 12 and r["publication"]["remote_packet"] == remote
+    assert workflow["on"]["push"]["branches"] == ["verification/math-fleet/20261204-c3333-53e3f53c6189"]
+    assert workflow["concurrency"] == {"group": "c3333-weighted-network-53e3f53c6189", "cancel-in-progress": "false"}
+    assert workflow["permissions"] == {"contents": "read"}
+    checks["workflow_prefix_only_twelve_exact_paths_same_finalizer_and_group"] = "PASS"
+    provenance = json.loads((p / "source-provenance.json").read_text())
+    for name, row in provenance["packet_inputs"].items():
+        f = p / name
+        assert f.stat().st_size == row["bytes"] and sha(f) == row["sha256"]
+    for row in provenance["protected_workspace_files"]:
+        f = w / row["path"]
+        assert f.stat().st_size == row["bytes"] and sha(f) == row["sha256"]
+    assert manifest_check(old)["sha256"] == OLD_MANIFEST
+    assert manifest_check(source)["sha256"] == provenance["repair_source_manifest_sha256"]
+    assert (p / "reference/weighted-source-v2-MANIFEST.json").read_bytes() == (source / "MANIFEST.json").read_bytes()
+    for f in p.rglob("*"):
+        if f.is_file(): assert re.search(rb"Automation_[0-9a-f]{32}", f.read_bytes()) is None
+    checks["frozen_source_provenance_and_protected_manifests"] = "PASS"
+    result = {"status": "WEIGHTED_V2_FOCUSED_STATIC_PASS_REPAIR_UNCOMPILED", "packet_revision": 2,
+        "module_count": 6, "theorem_count": 65, "dependency_theorem_count": 54, "new_theorem_count": 11,
+        "request_sha256": sha(p / "helper-request.json"), "driver_sha256": sha(p / "run_hosted.py"),
+        "workflow_sha256": sha(p / "replay.yml"), "checks": checks,
+        "manifest_checked": manifest_check(p) if args.check_manifest else None,
+        "lean_executed": False, "kernel_checked": False, "controls_rerun": False, "network_requests": 0,
+        "git_writes": 0, "hosted_jobs_started": 0, "official_checked": False, "full_root_accepted": False, "publication_ready": False}
+    if args.output: args.output.write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__": main()

@@ -1,0 +1,92 @@
+--- CrossExtension35Review.v1.lean
++++ CrossExtension35Review.v2.lean
+@@ -14,17 +14,17 @@
+ 
+ namespace Packing35.CrossExtensionReview
+ 
+-theorem positive_literal (assign : ℕ → Bool) (variable : ℕ) :
+-    literalValue assign (variable, true) = assign variable := by
+-  change (assign variable == true) = assign variable
+-  cases (assign variable) <;> rfl
++theorem positive_literal (assign : ℕ → Bool) (idx : ℕ) :
++    literalValue assign (idx, true) = assign idx := by
++  change (assign idx == true) = assign idx
++  cases (assign idx) <;> rfl
+ 
+ /-- Write only the next two allocator IDs, with sum first and carry second. -/
+ def writeFresh (assign : ℕ → Bool) (bound : ℕ) (sumBit carryBit : Bool)
+-    (variable : ℕ) : Bool :=
+-  if variable = bound + 1 then sumBit
+-  else if variable = bound + 2 then carryBit
+-  else assign variable
++    (idx : ℕ) : Bool :=
++  if idx = bound + 1 then sumBit
++  else if idx = bound + 2 then carryBit
++  else assign idx
+ 
+ theorem writeFresh_sum (assign : ℕ → Bool) (bound : ℕ) (sumBit carryBit : Bool) :
+     writeFresh assign bound sumBit carryBit (bound + 1) = sumBit := by
+@@ -36,10 +36,10 @@
+   simp [writeFresh, different]
+ 
+ theorem writeFresh_old (assign : ℕ → Bool) (bound : ℕ) (sumBit carryBit : Bool)
+-    (variable : ℕ) (small : variable ≤ bound) :
+-    writeFresh assign bound sumBit carryBit variable = assign variable := by
+-  have not_sum : variable ≠ bound + 1 := by omega
+-  have not_carry : variable ≠ bound + 2 := by omega
++    (idx : ℕ) (small : idx ≤ bound) :
++    writeFresh assign bound sumBit carryBit idx = assign idx := by
++  have not_sum : idx ≠ bound + 1 := by omega
++  have not_carry : idx ≠ bound + 2 := by omega
+   simp [writeFresh, not_sum, not_carry]
+ 
+ theorem writeFresh_literal (assign : ℕ → Bool) (bound : ℕ) (sumBit carryBit : Bool)
+@@ -51,11 +51,11 @@
+ 
+ /-- Any earlier formula using only already allocated IDs retains its truth value. -/
+ theorem writeFresh_formula (assign : ℕ → Bool) (bound : ℕ) (sumBit carryBit : Bool)
+-    (formula : CNF ℕ) (bounded : ∀ variable, CNF.VarMem variable formula → variable ≤ bound) :
++    (formula : CNF ℕ) (bounded : ∀ idx, CNF.VarMem idx formula → idx ≤ bound) :
+     formula.eval (writeFresh assign bound sumBit carryBit) = formula.eval assign := by
+   exact CNF.eval_congr (writeFresh assign bound sumBit carryBit) assign formula
+-    (fun variable member => writeFresh_old assign bound sumBit carryBit variable
+-      (bounded variable member))
++    (fun idx member => writeFresh_old assign bound sumBit carryBit idx
++      (bounded idx member))
+ 
+ def freshHalf (assign : ℕ → Bool) (bound : ℕ) (a b : Signed ℕ) : ℕ → Bool :=
+   writeFresh assign bound
+@@ -74,11 +74,11 @@
+     (a_small : a.1 ≤ bound) (b_small : b.1 ≤ bound) :
+     (halfInstance a b (bound + 1, true) (bound + 2, true)).eval
+       (freshHalf assign bound a b) = true ∧
+-      ∀ variable, variable ≤ bound → freshHalf assign bound a b variable = assign variable := by
+-  have preserved : ∀ variable, variable ≤ bound →
+-      freshHalf assign bound a b variable = assign variable := by
+-    intro variable small
+-    exact writeFresh_old assign bound _ _ variable small
++      ∀ idx, idx ≤ bound → freshHalf assign bound a b idx = assign idx := by
++  have preserved : ∀ idx, idx ≤ bound →
++      freshHalf assign bound a b idx = assign idx := by
++    intro idx small
++    exact writeFresh_old assign bound _ _ idx small
+   have old_a : literalValue (freshHalf assign bound a b) a = literalValue assign a := by
+     unfold literalValue
+     rw [preserved a.1 a_small]
+@@ -98,11 +98,11 @@
+     (a_small : a.1 ≤ bound) (b_small : b.1 ≤ bound) (c_small : c.1 ≤ bound) :
+     (fullInstance a b c (bound + 1, true) (bound + 2, true)).eval
+       (freshFull assign bound a b c) = true ∧
+-      ∀ variable, variable ≤ bound → freshFull assign bound a b c variable = assign variable := by
+-  have preserved : ∀ variable, variable ≤ bound →
+-      freshFull assign bound a b c variable = assign variable := by
+-    intro variable small
+-    exact writeFresh_old assign bound _ _ variable small
++      ∀ idx, idx ≤ bound → freshFull assign bound a b c idx = assign idx := by
++  have preserved : ∀ idx, idx ≤ bound →
++      freshFull assign bound a b c idx = assign idx := by
++    intro idx small
++    exact writeFresh_old assign bound _ _ idx small
+   have old_a : literalValue (freshFull assign bound a b c) a = literalValue assign a := by
+     unfold literalValue
+     rw [preserved a.1 a_small]

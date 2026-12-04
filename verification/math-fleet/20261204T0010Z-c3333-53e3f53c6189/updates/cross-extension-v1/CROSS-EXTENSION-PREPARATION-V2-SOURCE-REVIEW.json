@@ -1,0 +1,117 @@
+{
+  "status": "STATIC_REPAIR_REVIEW_COMPLETE_KNOWN_RESERVED_BINDER_REMOVED_SOURCE_UNCOMPILED",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_at": "2026-12-04T06:08:09.429158+00:00",
+  "source_packet": "c3333-cross-extension-preparation-v2",
+  "exact_files": {
+    "c3333-cross-extension-preparation-v2/MANIFEST.json": {
+      "bytes": 2616,
+      "sha256": "62701b5064947a12dfdd1e80630733fd7f8f377a455e69e40fdf27987a9513b9"
+    },
+    "c3333-cross-extension-preparation-v2/CrossExtension35Review.lean": {
+      "bytes": 6588,
+      "sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc"
+    },
+    "c3333-cross-extension-preparation-v2/REPAIR.json": {
+      "bytes": 1603,
+      "sha256": "c2f6d529d078fbc116706698de52934b096c0f2b4cd3f95f6aff5891359b01bf"
+    },
+    "c3333-cross-extension-preparation-v2/allocation-check.json": {
+      "bytes": 3684,
+      "sha256": "ffa145131f329dd526eb34f7265627ea6d7505ee813580e33736466f1217e79d"
+    },
+    "CROSS-EXTENSION-PREPARATION-V1-SOURCE-REVIEW.json": {
+      "bytes": 9634,
+      "sha256": "24715e88e221f59780f196fce64446037da5c495d4e48908c82b4a615bace2e3"
+    },
+    "CROSS-EXTENSION-PREPARATION-V1-SOURCE-REVIEW-CORRECTION.json": {
+      "bytes": 4833,
+      "sha256": "edc2b9ae3105dc6493271b71a7c35ef63e9b3ab79a8651d0a7643b37134b2fc4"
+    }
+  },
+  "sealed_inventory": {
+    "total_files": 9,
+    "total_bytes": 43026,
+    "manifest_bindings_match": true,
+    "manifest_inventory_exact": true
+  },
+  "prior_review_correction": "The original V1 no-blocker conclusion was wrong: I missed the reserved keyword variable used as a binder. That conclusion is retracted in the separate correction report, which remains unchanged. V1 must not launch unchanged.",
+  "actual_trigger": {
+    "module": "WeightedNetwork35Review",
+    "run_id": 47276293475,
+    "receipt_sha256": "113815e1f53cf1d13b117bfdf95d81ba2cf6f0eabb4e3a15c474e3900f142258",
+    "first_error": "unexpected token 'variable'; expected '_' or identifier",
+    "error_observed_in_extension_module": false
+  },
+  "repair_review": {
+    "exact_code_identifier_rename": true,
+    "code_token_replacements": 42,
+    "old_identifier": "variable",
+    "new_identifier": "idx",
+    "comments_and_all_other_code_bytes_unchanged": true,
+    "all_nine_statement_and_proof_terms_preserved_modulo_bound_identifier_rename": true,
+    "remaining_unescaped_reserved_variable_binders_in_repaired_code": false,
+    "theorem_names": [
+      "positive_literal",
+      "writeFresh_sum",
+      "writeFresh_carry",
+      "writeFresh_old",
+      "writeFresh_literal",
+      "writeFresh_formula",
+      "half_fresh_extension",
+      "full_fresh_extension",
+      "seven_bits_three_iff"
+    ],
+    "axiom_print_names": [
+      "positive_literal",
+      "writeFresh_sum",
+      "writeFresh_carry",
+      "writeFresh_old",
+      "writeFresh_literal",
+      "writeFresh_formula",
+      "half_fresh_extension",
+      "full_fresh_extension",
+      "seven_bits_three_iff"
+    ],
+    "import_unchanged": "SignedGateAssembly35Review",
+    "no_additional_change_required_to_resolve_this_known_syntax_blocker": true
+  },
+  "nine_lemma_source_read": {
+    "all_nine_repaired_bodies_read": true,
+    "positive_literal": "The definition is Boolean equality to true; its two cases match the intended identity.",
+    "writeFresh_sum_carry_old": "Two fresh natural IDs are distinct and exceed bound; Nat arithmetic and simp target the two conditionals.",
+    "writeFresh_literal": "Variable-level equality preserves either literal polarity.",
+    "writeFresh_formula": "The call matches the cached pinned CNF.eval_congr assignment-first/assignment-second/formula/support-agreement signature.",
+    "half_full_extension": "The checked signed gate equivalences use the same XOR/AND or nested XOR/majority expressions as the constructors. The input bounds give preservation before either output is written.",
+    "seven_bits_three_iff": "Seven positive binary weights give the stated representation of three; the source enumerates 128 closed Boolean cases with ordinary decide.",
+    "signed_and_repeated_inputs": "No input distinctness or injectivity is assumed. Repeated and complemented inputs use the same preserved underlying assignment values. Outputs are positive literals at bound+1 and bound+2.",
+    "further_concrete_type_or_API_blocker_identified": false,
+    "limitation": "This is a manual source-shape assessment, not a successful parser/elaborator/kernel run."
+  },
+  "dependency": {
+    "signed_v2_source_sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+    "genuine_signed_v2_receipt_sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8",
+    "cached_std_cnf_api_sha256": "3a7adef51325558e2529fdab9cacf6ddd2aa991ca501e8e945d9bd6eaeec4228"
+  },
+  "remaining_gates": [
+    "Compile and audit the nine repaired generic lemmas against the exact successful dependency closure.",
+    "If an actual tactic error arises from inferred Bool arguments in writeFresh applications, make the XOR/AND/majority arguments explicit and unfold only freshHalf/freshFull; no such error has been observed.",
+    "Define and prove the exact 66-step concrete fold, allocation bounds, clause support and preservation invariant.",
+    "Prove boundary-input agreement and compose with weighted conservation and saved units only after genuine acceptance of the exact weighted source."
+  ],
+  "allocation_scope": "The unchanged selected ledger evidence describes 66 gates allocating IDs9151..9282 from starting bound9150. It does not prove a Lean fold or support theorem.",
+  "weighted_source_result_assumed": false,
+  "original_v1_report_modified": false,
+  "frozen_packet_modified": false,
+  "preparation_checker_rerun": false,
+  "lean_executed": false,
+  "network_accessed": false,
+  "hosted_jobs_started": 0,
+  "new_modules_kernel_checked": false,
+  "concrete_66_step_fold_implemented": false,
+  "allocation_and_support_bounds_kernel_checked": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

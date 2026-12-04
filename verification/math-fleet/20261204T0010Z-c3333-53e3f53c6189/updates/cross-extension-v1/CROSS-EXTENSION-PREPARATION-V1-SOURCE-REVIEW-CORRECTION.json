@@ -1,0 +1,94 @@
+{
+  "status": "SUPERSEDING_CORRECTION_EXTENSION_V1_HAS_A_CONCRETE_SYNTAX_BLOCKER_DO_NOT_LAUNCH",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_at": "2026-12-04T06:01:22.499586+00:00",
+  "supersedes": "CROSS-EXTENSION-PREPARATION-V1-SOURCE-REVIEW.json",
+  "superseded_sha256": "24715e88e221f59780f196fce64446037da5c495d4e48908c82b4a615bace2e3",
+  "original_review_preserved": true,
+  "correction": "My prior PASS_NO_CONCRETE_SOURCE_OR_API_BLOCKER_FOUND conclusion was wrong. I missed the reserved Lean keyword variable used as an unescaped local binder and in its references. The genuine Weighted V1 compiler rejected the same binder spelling. Extension V1 contains this concrete syntax blocker and must not be launched unchanged.",
+  "responsibility": "This was a static-review miss, not an observed Lean success or a limitation that makes the previous no-blocker conclusion valid.",
+  "evidence": {
+    "run_id": 47276293475,
+    "evidence_commit": "f1880e92b3cf549c1e68fd2dd20cb25f9625646b",
+    "helper_check_passed": false,
+    "observed_axiom_report_count": 54,
+    "module": "WeightedNetwork35Review",
+    "exit_code": 1,
+    "elapsed_seconds": 19.016932408999992,
+    "source_sha256": "1a982713e93bfbea1cc9c3f2bbd619759c762cef4119a81439dffbd8512736bd",
+    "error_count": 101,
+    "first_three_errors": [
+      {
+        "line": 19,
+        "column": 34,
+        "data": "unexpected token 'variable'; expected '_' or identifier"
+      },
+      {
+        "line": 19,
+        "column": 42,
+        "data": "unexpected token ':'; expected '(', '[', '{' or '⦃'"
+      },
+      {
+        "line": 20,
+        "column": 55,
+        "data": "unexpected token ','; expected '(', '[', '{' or '⦃'"
+      }
+    ],
+    "unknown_bitValue_errors": 97,
+    "last_message": "maximum number of errors (100; from option `maxErrors`) reached, exiting"
+  },
+  "distinction": "The quoted compiler diagnostics were observed in WeightedNetwork35Review, not in CrossExtension35Review. Extension V1 has not been compiled; its same unescaped reserved binder is identified by source inspection.",
+  "exact_inputs": {
+    "CROSS-EXTENSION-PREPARATION-V1-SOURCE-REVIEW.json": {
+      "bytes": 9634,
+      "sha256": "24715e88e221f59780f196fce64446037da5c495d4e48908c82b4a615bace2e3"
+    },
+    "c3333-cross-extension-preparation-v1/MANIFEST.json": {
+      "bytes": 1762,
+      "sha256": "24cb9983ae29cd44babe6d293083ef1bb05de945b46b7cbb195468e442fc6f15"
+    },
+    "c3333-cross-extension-preparation-v1/CrossExtension35Review.lean": {
+      "bytes": 6798,
+      "sha256": "d162894d72ae5a1e1198ef2f1ead64a883fa7c7cac331a5c23f7d9ba5097152d"
+    },
+    "c3333-cross-extension-preparation-v2/CrossExtension35Review.lean": {
+      "bytes": 6588,
+      "sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc"
+    },
+    "c3333-cross-extension-preparation-v2/REPAIR.json": {
+      "bytes": 1603,
+      "sha256": "c2f6d529d078fbc116706698de52934b096c0f2b4cd3f95f6aff5891359b01bf"
+    },
+    "hosted-lean-weighted-network-v2/reference/failed-weighted-v1-helper-receipt.json": {
+      "bytes": 75911,
+      "sha256": "113815e1f53cf1d13b117bfdf95d81ba2cf6f0eabb4e3a15c474e3900f142258"
+    }
+  },
+  "corrected_disposition": {
+    "extension_v1_launch_blocked": true,
+    "extension_v1_kernel_checked": false,
+    "previous_no_mandatory_repairs_claim_retracted": true,
+    "required_repair": "Rename the reserved binder and its bound references to a valid identifier, preserving scope and all mathematical content.",
+    "new_extension_source": "c3333-cross-extension-preparation-v2/CrossExtension35Review.lean",
+    "proposed_v2_change_is_exact_code_identifier_rename": true,
+    "code_token_replacements": 42,
+    "comments_unchanged": true,
+    "proposed_v2_names_statements_and_proofs_preserved_modulo_bound_identifier_rename": true,
+    "v2_kernel_checked": false,
+    "v2_whole_packet_or_hosted_acceptance_asserted": false
+  },
+  "surviving_scope": "The earlier reasoning about signed/repeated input preservation, the pinned API shape and the allocation data remains static analysis only. No theorem proof body or entire extension file has been accepted by Lean. The concrete fold and kernel allocation/support obligations are still absent.",
+  "weighted_result": "Weighted V1 is genuinely failed with only the 54 dependency reports. Its parse error prevents any claim that the eleven weighted proofs were validated. The minimal V2 repair is a new uncompiled source.",
+  "actions": {
+    "original_report_modified": false,
+    "frozen_sources_modified": false,
+    "lean_executed": false,
+    "network_accessed": false,
+    "hosted_jobs_started": 0,
+    "state_control_or_target_lease_changed": false
+  },
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

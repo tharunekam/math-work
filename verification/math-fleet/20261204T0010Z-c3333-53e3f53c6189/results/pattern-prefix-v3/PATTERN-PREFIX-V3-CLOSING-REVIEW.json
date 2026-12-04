@@ -1,0 +1,306 @@
+{
+  "status": "FOCUSED_CLOSING_STATIC_PASS_DIAGNOSTIC_PREFIXES_UNCOMPILED",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_at": "2026-12-04T06:06:37.256914+00:00",
+  "packet": "hosted-lean-pattern-prefix-v3",
+  "scope": "Read-only review of exact prefix construction, namespace/report closure, sealed manifest, complete runtime/workflow deltas and current launch/result-builder profiles. No proof-body re-review, Lean execution or full-module acceptance.",
+  "packet_inventory": {
+    "total_files_including_manifest": 39,
+    "total_bytes_including_manifest": 502123,
+    "bound_files_excluding_manifest": 38,
+    "bound_bytes_excluding_manifest": 494879
+  },
+  "exact_files": {
+    "hosted-lean-pattern-prefix-v3/MANIFEST.json": {
+      "bytes": 7244,
+      "sha256": "39a1d1f7fcf7149300ccb2a570e770ddd0e6576e255dde13648ad732ccd0f5a1"
+    },
+    "hosted-lean-pattern-prefix-v3/helper-request.json": {
+      "bytes": 15041,
+      "sha256": "9de1e035d21dab93c1cadae7b19ba28b255e10745699d33efd2a4dd1a878e16b"
+    },
+    "hosted-lean-pattern-prefix-v3/run_hosted.py": {
+      "bytes": 32450,
+      "sha256": "a73b1381bed52beee04ae281a9866cfb6bc98d30f3017069fd2c6d10f6894894"
+    },
+    "hosted-lean-pattern-prefix-v3/replay.yml": {
+      "bytes": 10725,
+      "sha256": "c7b2814a52e1f7277add455d001a4444815d2bbe2e721199826362c339cb48c6"
+    },
+    "hosted-lean-pattern-prefix-v3/run_hosted.sh": {
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    "c3333-pattern-prefix-diagnostic-v3/MANIFEST.json": {
+      "bytes": 7283,
+      "sha256": "aa074ace168dc4062418a25de73514cb3b7965ba967b917fc351eabd4881a270"
+    },
+    "c3333-pattern-prefix-diagnostic-v3/prefix-construction.json": {
+      "bytes": 9088,
+      "sha256": "665ff36ee1221673be5b17d612ecce0acfe0718911d36b8b8725cb2f413d44a7"
+    },
+    "prepare_pattern_prefix_launch.py": {
+      "bytes": 9470,
+      "sha256": "0ab9cfac20f1ca945792f55f6acbf46232a14b4ce2b7d17e16d39f9a9ce4439b"
+    },
+    "prepare_completed_results.py": {
+      "bytes": 17815,
+      "sha256": "39edb9180a04ea9957946785d50e66dee6484662d4b7d8135564727bda9a4a96"
+    }
+  },
+  "module_inventory": [
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "bytes": 9201,
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "theorem_count": 23
+    },
+    {
+      "name": "PhysicalSymmetry35Review",
+      "source": "derived/PhysicalSymmetry35Review.lean",
+      "sha256": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+      "bytes": 15254,
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "theorem_count": 37
+    },
+    {
+      "name": "PatternPrefixFReview",
+      "source": "derived/PatternPrefixFReview.lean",
+      "sha256": "7d5344b22b976ef0ec9a6cd6039bd5c8762bcc52fc4224792075d6b2f36aea0a",
+      "bytes": 22772,
+      "imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "local_imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "theorem_count": 8
+    },
+    {
+      "name": "PatternPrefixGReview",
+      "source": "derived/PatternPrefixGReview.lean",
+      "sha256": "44f4d5e5115adfa404bf68bf35dee526431ee620d5c15bac9af04d48bb69c887",
+      "bytes": 27815,
+      "imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "local_imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "theorem_count": 13
+    },
+    {
+      "name": "PatternPrefixHReview",
+      "source": "derived/PatternPrefixHReview.lean",
+      "sha256": "10d565835d3caf14ac13ea99a776069359216f95624f6403ef3edce865e588a0",
+      "bytes": 31116,
+      "imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "local_imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "theorem_count": 17
+    }
+  ],
+  "prefix_construction": {
+    "full_source": "c3333-pattern-normalization-review-v4/PatternNormalization35Review.lean",
+    "full_source_bytes": 36435,
+    "full_source_sha256": "3a42f9fb0eb56740c040531538f17fe64cdfef6a339bcf6364a3d92ced77be45",
+    "prefixes": [
+      {
+        "module": "PatternPrefixFReview",
+        "cut_end_byte_exclusive": 22152,
+        "last_marker": "transposeIndex_no_fixed",
+        "reports": 8,
+        "markers": 8
+      },
+      {
+        "module": "PatternPrefixGReview",
+        "cut_end_byte_exclusive": 27035,
+        "last_marker": "pattern_bounds",
+        "reports": 13,
+        "markers": 13
+      },
+      {
+        "module": "PatternPrefixHReview",
+        "cut_end_byte_exclusive": 30207,
+        "last_marker": "representativeFlags_eq",
+        "reports": 17,
+        "markers": 16
+      }
+    ],
+    "exact_byte_reconstruction_verified": true,
+    "only_changes": "Ordinary leading diagnostic comment, one namespace-opening rename per source, and explicit axiom reports plus the matching namespace close appended after the original marker.",
+    "first_noncomment_command_each": "import PhysicalSymmetry35Review",
+    "namespace_openings_and_matching_closings_read": true,
+    "distinct_namespaces": "Packing35.PatternPrefixFReview, Packing35.PatternPrefixGReview, Packing35.PatternPrefixHReview",
+    "cut_boundaries_follow_complete_original_declarations": true,
+    "definitions_data_options_and_proof_bodies_unchanged": true,
+    "missing_H_marker_explained": "pattern_inside has a theorem and axiom report but no original #check; H therefore correctly has 17 reports and 16 progress markers.",
+    "independently_compilable_shape_without_cross_prefix_imports": true,
+    "kernel_compilation_not_observed": true
+  },
+  "genuine_failure_evidence": {
+    "full_v6": {
+      "run_id": 47274716696,
+      "checked_commit": "d560b54641fa42cf24e2a841edbb47b043f151b4",
+      "receipt_bytes": 55623,
+      "receipt_sha256": "bb42e2bf84768b3b2f1f5b239fc73783e58f4ef8f6e8da3b4b397b5a2cb58871",
+      "helper_check_passed": false,
+      "observed_reports": 165,
+      "failed_module": "PatternNormalization35Review",
+      "exit_code": -9,
+      "elapsed_seconds": 890.105164296,
+      "cgroup_before": {
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "cgroup_after": {
+        "max": 44,
+        "oom": 1,
+        "oom_kill": 1
+      },
+      "compiler_errors": [],
+      "unobserved_internal_boundary_inferred": false
+    },
+    "prior_prefix_v2": {
+      "run_id": 47272520641,
+      "receipt_sha256": "1fb935b2e54ef58c1c06aeab5892a6be0f512deb77eff2c0edbd4a6ea1f484f2",
+      "helper_check_passed": false,
+      "observed_reports": 64,
+      "prefix_C_passed": true,
+      "prefix_D_and_E_oom": true
+    },
+    "retained_Geometry_and_Physical_exact_sources_and_60_allowed_reports_bound": true,
+    "prior_failure_or_subset_success_accepts_new_request": false
+  },
+  "runtime_and_workflow_review": {
+    "complete_actual_driver_diff_read": true,
+    "driver_delta": "F/G/H source/import/cap inventories replace C/D/E; revision, counts, matching labels and diagnostic limitations change. Execution, source policy, dependency scheduling, pin authentication, diagnostics, audit and strict acceptance logic remain unchanged.",
+    "complete_actual_workflow_diff_read": true,
+    "workflow_delta": "Packet prefix changes to V3 and exact C/D/E source triggers become F/G/H. Existing dedicated diagnostic workflow, own-branch restriction and concurrency group remain.",
+    "shell_byte_identical": true,
+    "finalizer_byte_identical": true,
+    "original_source_authentication_modules": [
+      "Geometry35"
+    ],
+    "required_modules": 5,
+    "required_unique_reports": 98,
+    "dependency_reports": 60,
+    "diagnostic_reports": 38,
+    "source_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "total_absolute_seconds": 1500,
+    "per_prefix_cap_seconds": 180,
+    "memory_limit_gib": 6,
+    "strict_gate": "All five exact source modules and the complete 98-name allowed-axiom audit are required for diagnostic acceptance. Failed/skipped rows and partial audits remain false.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "publication_identity": {
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "remote_packet": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v3",
+    "workflow_path": ".github/workflows/c3333-pattern-prefix.yml",
+    "workflow_name": "C3333 Pattern prefix diagnostics",
+    "concurrency_group": "c3333-pattern-prefix-53e3f53c6189"
+  },
+  "builder_review": {
+    "launch_builder": "prepare_pattern_prefix_launch.py",
+    "launch_builder_sha256": "0ab9cfac20f1ca945792f55f6acbf46232a14b4ce2b7d17e16d39f9a9ce4439b",
+    "launch_findings": "Version 3 binds F8/G13/H17, the exact source and packet manifests, genuine full-V6 false receipt before parsing, its integrity reference, and the two successful dependency source hashes. Only the existing dedicated prefix workflow is replaced; all nonworkflow paths are intended new and root remote absence preflight remains mandatory. No full Pattern or new mathematical progress is claimed.",
+    "completed_result_builder": "prepare_completed_results.py",
+    "completed_result_builder_sha256": "39edb9180a04ea9957946785d50e66dee6484662d4b7d8135564727bda9a4a96",
+    "result_findings": "The explicit V3 diagnostic profile requires 23+37+8+13+17=98 reports. It removes union/new-research-credit fields, preserves full_pattern_module_checked/full_pattern_acceptance/mathematical_progress_increment_asserted=false, and identifies the full source as 26 reports.",
+    "builders_executed": false,
+    "remote_parent_absence_preflight_performed": false,
+    "concrete_blockers_identified": []
+  },
+  "closing_check": {
+    "command": "python3 -B review/static_check.py --packet . --check-manifest",
+    "workdir": "/workspace/scratch/53e3f53c6189/hosted-lean-pattern-prefix-v3",
+    "actual_checker_invocations_by_this_review": 1,
+    "actual_checker_exit_code": 0,
+    "prior_sandbox_startup_attempt_failed_before_checker_execution": true,
+    "startup_failure": "bwrap: No space left on device. Root restored capacity before the one actual check; reviewer deleted no files.",
+    "static_group_count": 13,
+    "result": {
+      "status": "PATTERN_PREFIX_DIAGNOSTIC_STATIC_PASS_UNCOMPILED",
+      "packet_revision": 3,
+      "diagnostic_only": true,
+      "module_count": 5,
+      "theorem_count": 98,
+      "dependency_theorem_count": 60,
+      "new_theorem_count": 38,
+      "full_pattern_module_checked": false,
+      "request_sha256": "9de1e035d21dab93c1cadae7b19ba28b255e10745699d33efd2a4dd1a878e16b",
+      "driver_sha256": "a73b1381bed52beee04ae281a9866cfb6bc98d30f3017069fd2c6d10f6894894",
+      "workflow_sha256": "c7b2814a52e1f7277add455d001a4444815d2bbe2e721199826362c339cb48c6",
+      "checks": {
+        "python_json_shell_syntax": "PASS",
+        "exact_five_module_98_report_closure_original_geometry_only": "PASS",
+        "two_successful_dependency_sources_and_pins_unchanged": "PASS",
+        "exact_prefix_byte_reconstruction_distinct_namespaces_and_38_diagnostic_reports": "PASS",
+        "exact_98_name_full_diagnostic_audit": "PASS",
+        "actual_previous_prefix_v2_C_passed_D_E_oom_and_64_partial_reports": "PASS",
+        "previous_diagnostic_result_not_conflated_with_full_module_acceptance": "PASS",
+        "genuine_v6_failure_oom_and_60_selected_allowed_reports": "PASS",
+        "actual_artifact_integrity_reference": "PASS",
+        "whole_runtime_delta_inventory_identity_scope_only_same_strict_gates": "PASS",
+        "prefix_caps_180_same_1320_source_180_audit_and_cgroup_controls": "PASS",
+        "diagnostic_workflow_group_eleven_paths_same_finalizer_and_permissions": "PASS",
+        "frozen_source_packet_provenance_and_protected_manifests": "PASS"
+      },
+      "manifest_checked": {
+        "sha256": "39a1d1f7fcf7149300ccb2a570e770ddd0e6576e255dde13648ad732ccd0f5a1",
+        "bound_files": 38,
+        "bound_bytes": 494879
+      },
+      "lean_executed": false,
+      "kernel_checked": false,
+      "controls_rerun": false,
+      "network_requests": 0,
+      "git_writes": 0,
+      "hosted_jobs_started": 0,
+      "official_checked": false,
+      "full_root_accepted": false,
+      "publication_ready": false
+    }
+  },
+  "diagnostic_only": true,
+  "full_pattern_module_checked": false,
+  "full_pattern_acceptance": false,
+  "full_pattern_required_reports": 26,
+  "full_bridge_required_reports": 191,
+  "mathematical_progress_increment_asserted": false,
+  "review_actions": {
+    "frozen_inputs_modified": false,
+    "own_new_root_review_artifact_only": true,
+    "lean_executed": false,
+    "controls_rerun": false,
+    "generators_rerun": false,
+    "network_accessed": false,
+    "hosted_jobs_started": 0,
+    "zip_copies": 0,
+    "state_control_or_target_lease_changed": false
+  },
+  "new_hosted_result_observed": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
