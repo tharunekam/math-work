@@ -54,8 +54,10 @@ theorem all_degrees {m n k : ℕ} (z : ℂ) (hk : 0 < k) (hm : k < m) (hn : k �
     · exact base hk hm hn hz J hi
     · exact first_center hk hm hn hz J hi
     · intro l hl
-      have h := WastlundQueueActualCentered.row hk hm hn hi hl hz
-        (WastlundQueuePhysicalGeometry.normalize hk hm hn hi hl hz)
+      have hnorm : gain J t x (l+1)*(1+((l:ℂ)+1)*gamma m n k J z)=1 := by
+        simpa only [Nat.cast_add,Nat.cast_one] using
+          (WastlundQueuePhysicalGeometry.normalize hk hm hn hi hl hz)
+      have h := WastlundQueueActualCentered.row hk hm hn hi hl hz hnorm
       dsimp only [carry,WastlundQueueCenteredPivot.A,keep,s,p,gain,fraction,J] at h ⊢
       push_cast at h ⊢
       exact h
