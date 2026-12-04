@@ -9,14 +9,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: a214294-isolated-shared-w30
+  group: a214294-isolated-integration-w30
   cancel-in-progress: false
 jobs:
   profile:
     strategy:
       fail-fast: false
       matrix:
-        profile: [shared-c09, shared-all, diagonal]
+        profile: [physical-stack, upper-stack, wcf-seam, shared-c09, shared-all, diagonal-local, corner-signatures, corner-transversals, forced14-all]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:

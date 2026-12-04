@@ -32,11 +32,33 @@ theorem compress_mem (t : Task) (xs : List Task) : t∈compress xs ↔ t∈xs :=
         · exact member
     · rw [compress,if_neg head,List.mem_cons,List.mem_cons,ih]
 
-def unique (tasks : List Task) : List Task :=
-  compress (tasks.mergeSort (fun a b => decide (orderCode a≤orderCode b)))
+/-- Structural radix partition on the low 34 ordering bits. Equality in
+the last bucket is tested on complete records, including for larger IDs. -/
+def radix : Nat → List Task → List Task
+  | 0, xs => compress xs
+  | k+1, a::b::rest =>
+    let xs := a::b::rest
+    radix k (xs.filter (fun t => !(orderCode t).testBit k)) ++
+      radix k (xs.filter (fun t => (orderCode t).testBit k))
+  | _+1, xs => xs
 
-theorem unique_mem (t : Task) (xs : List Task) : t∈unique xs ↔ t∈xs := by
-  rw [unique,compress_mem,List.mem_mergeSort]
+theorem radix_mem (n : Nat) (t : Task) (xs : List Task) : t∈radix n xs ↔ t∈xs := by
+  induction n generalizing xs with
+  | zero => exact compress_mem t xs
+  | succ n ih =>
+    cases xs with
+    | nil => rfl
+    | cons a xs =>
+      cases xs with
+      | nil => rfl
+      | cons b rest =>
+        change t∈(radix n _ ++ radix n _) ↔ _
+        rw [List.mem_append,ih,ih,List.mem_filter,List.mem_filter]
+        cases flag : (orderCode t).testBit n <;> simp
+
+def unique (tasks : List Task) : List Task := radix 34 tasks
+
+theorem unique_mem (t : Task) (xs : List Task) : t∈unique xs ↔ t∈xs := radix_mem 34 t xs
 
 def digitTasks (child : Children) (f : Bool) (t : Task) (d : PairDigit) : List Task :=
   let a := child t.src d

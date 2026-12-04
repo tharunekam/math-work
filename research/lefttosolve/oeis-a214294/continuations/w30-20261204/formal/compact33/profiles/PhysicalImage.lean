@@ -25,14 +25,20 @@ theorem group_bit (g : Gp) (r d : Nat) (hd : d<3) :
   have eq := Finset.ext_iff.mp (digit_exact g r) d
   simpa only [rows,rasterRows,Finset.mem_filter,Finset.mem_range,hd,true_and,decide_eq_true_eq] using eq
 
-private theorem first_lane (g : Gp) : lane g 0=g.first := rfl
-private theorem middle_lane (g : Gp) : lane g 1=g.middle := rfl
+private theorem lane_member (g : Gp) (r d : Nat) (hd : d<3) :
+    (digit g r).val.testBit d=true ↔ r∈lane g d := by
+  rw [group_bit g r d hd,decide_eq_true_eq]
+
+private theorem first_bit (g : Gp) (r : Nat) : (digit g r).val.testBit 0=true ↔ r∈g.first :=
+  lane_member g r 0 (by decide)
+
+private theorem middle_bit (g : Gp) (r : Nat) : (digit g r).val.testBit 1=true ↔ r∈g.middle :=
+  lane_member g r 1 (by decide)
 
 theorem current_bit (s : Boundary) (g : Gp) (r : Nat) :
     merged (carryDigit s r) (digit g r) = decide (r∈s.now∪g.first) := by
   apply bool_ext
-  simp only [merged,carryDigit,pair_low,group_bit g r 0 (by decide),first_lane,
-    Bool.or_eq_true,decide_eq_true_eq,Finset.mem_union]
+  simp only [merged,carryDigit,pair_low,Bool.or_eq_true,first_bit,decide_eq_true_eq,Finset.mem_union]
 
 theorem next_digit (s : Boundary) (g : Gp) (r : Nat) :
     destDigit (carryDigit s r) (digit g r) = carryDigit (advance s g) r := by
@@ -59,12 +65,12 @@ theorem allowed_row (h : Nat) (r : Nat) (target : Rows) (obs : Option Rows) (emp
   constructor
   · rintro ⟨x,y⟩
     have hx : r ∈ s.now := of_decide_eq_true (by simpa only [carryDigit,pair_low] using x)
-    have hy : r ∈ g.first := of_decide_eq_true (by simpa only [group_bit g r 0 (by decide),first_lane] using y)
+    have hy : r ∈ g.first := (first_bit g r).mp y
     exact Finset.disjoint_left.mp fit.1 hx hy
   constructor
   · rintro ⟨x,y⟩
     have hx : r ∈ s.next := of_decide_eq_true (by simpa only [carryDigit,pair_high] using x)
-    have hy : r ∈ g.middle := of_decide_eq_true (by simpa only [group_bit g r 1 (by decide),middle_lane] using y)
+    have hy : r ∈ g.middle := (middle_bit g r).mp y
     exact Finset.disjoint_left.mp fit.2.1 hx hy
   · rw [current_bit]
     by_cases core : r<h

@@ -6,3 +6,4 @@ import UpperStack
 #print axioms CapDP.UpperChart.staged_history
 #print axioms CapDP.BandRun.nine_two_five
 #print axioms CapDP.BandProduct.physical_inclusion
+#print axioms CapDP.BandProduct.decode_word

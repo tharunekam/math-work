@@ -292,6 +292,7 @@
         "PhysicalProjection",
         "InterfaceProjection",
         "BitFrontier",
+        "LowerStack",
         "Symmetry",
         "RowMachine",
         "RowGeometry",
@@ -659,6 +660,62 @@
       "control": "Diagonal",
       "audit": "AuditDiagonal",
       "physical_theorems": 21
+    },
+    "diagonal-local": {
+      "core": "Compact33",
+      "dependencies": [
+        "Diagonal"
+      ],
+      "control": "DiagonalLocal",
+      "audit": "AuditDiagonalLocal"
+    },
+    "corner-transversals": {
+      "core": "Compact33",
+      "dependencies": [],
+      "control": "CornerTransversals",
+      "audit": "AuditCornerTransversals"
+    },
+    "corner-signatures": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "RowMachine",
+        "SymbolicImage"
+      ],
+      "control": "CornerSignatures",
+      "audit": "AuditCornerSignatures",
+      "native_exact_signatures": 27194
+    },
+    "forced14-all": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "RowMachine",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "CornerTransversals",
+        "Forced14Data",
+        "Forced14Check00",
+        "Forced14Check01",
+        "Forced14Check02",
+        "Forced14Check03",
+        "Forced14Check04",
+        "Forced14Check05",
+        "Forced14Check06",
+        "Forced14Check07",
+        "Forced14Check08",
+        "Forced14Check09",
+        "Forced14Check10",
+        "Forced14Check11",
+        "Forced14Check12"
+      ],
+      "control": "Forced14Checked",
+      "audit": "AuditForced14",
+      "actual_requests": 290
     }
   },
   "files": {
@@ -811,8 +868,8 @@
       "sha256": "0e61a3614a6f28462832f13855ea5cd0e12e6c92f5962066cce2fd0cddac323d"
     },
     "PhysicalImage.lean": {
-      "bytes": 9825,
-      "sha256": "1fcf1a8fd6a461ec2cebb6be3f3a727c956a1dd0e55f2a8c9d229cb69d311607"
+      "bytes": 9967,
+      "sha256": "399cf4ed8f35269c3831ffe24d64df882ccad9870f0aec4e8bfd06e6dad9a53a"
     },
     "WeightedImage.lean": {
       "bytes": 6806,
@@ -823,8 +880,8 @@
       "sha256": "e3f1b670c6c2bb258948f73a23841db86c8b2b72c3243ea03fe5c5ec832cc56c"
     },
     "WeightedSeam.lean": {
-      "bytes": 5458,
-      "sha256": "d859b7af03aa651696289210f8ff9478dcdfbc64e88118a542443030a09c7487"
+      "bytes": 5460,
+      "sha256": "d20e078083487887b1b1473f607ed8f7e717551ca865db4afd596a93a675a209"
     },
     "WeightedC3B0Plus1.lean": {
       "bytes": 3498,
@@ -907,16 +964,16 @@
       "sha256": "977eaa1840383f3620aa0399a9660daac47366b6c6e3bede489f1f00d5518f82"
     },
     "PhysicalStack.lean": {
-      "bytes": 20962,
-      "sha256": "8278719c7c2358d47c5b6041c39f9daa28e2caaae765af922a6d43ab1ea36abb"
+      "bytes": 21106,
+      "sha256": "9b02818ddfdbc92bb90ad1ad8e316c9837a97b5271ba172e14db6fc56b2f63ac"
     },
     "AuditPhysicalStack.lean": {
       "bytes": 275,
       "sha256": "f1d164fb80bdc52dcf10f7de9913dde76b605e5d207814529999c1dc4435b35b"
     },
     "AuditUpperStack.lean": {
-      "bytes": 349,
-      "sha256": "aba8e58b36c9f5d7d878b5625264e366b75f6be1a20d031deef296a696d395b1"
+      "bytes": 393,
+      "sha256": "a1144c14806dce406bf842ebfba0b93d18a1dd4cb6908025aee1fa082b94ae59"
     },
     "WCF16B2SC00.lean": {
       "bytes": 842,
@@ -1055,12 +1112,12 @@
       "sha256": "ec6526c7aadb5d6974b6f7d0ac9db8e7b6c32cd87557dfbc033e78a10862035e"
     },
     "UpperStack.lean": {
-      "bytes": 135618,
-      "sha256": "e04d0e1a6829e446b1742cc3d91f4f0b1b9fcb56c933f4439db6c3c6a80356d4"
+      "bytes": 79332,
+      "sha256": "567e2a0d1e6fad21d6bd990904aece8deb2b5ba13ffc75aa097cb0b61c322ccc"
     },
     "SharedMoves.lean": {
-      "bytes": 4628,
-      "sha256": "c984a37e5fd63d5a40243e2719e37ff248bea944586943902567008559a7cd1a"
+      "bytes": 5409,
+      "sha256": "2ecd0d7c33081ee07e1e81beab70ecaf81c434afa20d243b702848244817b33a"
     },
     "WCF16B2SharedData.lean": {
       "bytes": 1100,
@@ -1083,12 +1140,100 @@
       "sha256": "244df54f8fe7503bf9942d7478d4f13f2d2be1bf93e4423f35b38de370162382"
     },
     "Diagonal.lean": {
-      "bytes": 6983,
-      "sha256": "da7c1f26ab4ca0729ea28e5bbf22889bb6a76c2f3bb9c96cbdf6ae74fa2a7986"
+      "bytes": 7019,
+      "sha256": "ee1e5572340fe0408582c6582d3e277a49edf09da749410fd7020d10f904b087"
     },
     "AuditDiagonal.lean": {
       "bytes": 1075,
       "sha256": "e6fa966fa7e0d51fd3707eac96570397c531b6b2de853a9db0a9c54b49eb054c"
+    },
+    "DiagonalLocal.lean": {
+      "bytes": 8127,
+      "sha256": "eec718e41708db7718d3bae2288bcf186280df8aa85dd0dcec4c0b328b6d181a"
+    },
+    "AuditDiagonalLocal.lean": {
+      "bytes": 803,
+      "sha256": "00a8863937136effde222374902e9348ec0029c9ea411d452dfebb598cfc433b"
+    },
+    "CornerSignatures.lean": {
+      "bytes": 45416,
+      "sha256": "b3429aadaeaf320214cf54960d71e1514f70c0f88fff6e7aeb6905890cc682ba"
+    },
+    "CornerTransversals.lean": {
+      "bytes": 2426,
+      "sha256": "e082fdd7d2b93dc3463aa664546b977bd4d3adb7ea1cacbe2dcac855d1eee46a"
+    },
+    "Forced14Check00.lean": {
+      "bytes": 125,
+      "sha256": "4d068edebe71f4faa9116f2b55304df4e571f907556d4773f1990c1cb332a742"
+    },
+    "Forced14Check01.lean": {
+      "bytes": 127,
+      "sha256": "4faf50970527e364bb4ca964d2a2ef1297ac7737ed5abfd2de2d866e35da4579"
+    },
+    "Forced14Check02.lean": {
+      "bytes": 127,
+      "sha256": "39ab0ce321952fb254be6ab6f9bb384b6e11506d3685bab2f18ca02dc18a243f"
+    },
+    "Forced14Check03.lean": {
+      "bytes": 127,
+      "sha256": "e78b6c54eca5e845309f021c668a487462d2f8531f51235e19f244e3472ae110"
+    },
+    "Forced14Check04.lean": {
+      "bytes": 127,
+      "sha256": "10cbc1a8809d07f8f064153ee3b6e72a4db57a8a28ab9a9ff2accfaa363a5c07"
+    },
+    "Forced14Check05.lean": {
+      "bytes": 129,
+      "sha256": "12359ffd45e2472dcb5e6d31ecfd6aa21e9b1059dd38e53c0e3804f77e0990f8"
+    },
+    "Forced14Check06.lean": {
+      "bytes": 129,
+      "sha256": "7c5af94a9a3237c9b67df3d83c48ba0e72c538e9f49d00afefb44927a62fe213"
+    },
+    "Forced14Check07.lean": {
+      "bytes": 129,
+      "sha256": "d4e38b396a749b7820cae04e4d71b39e65b7aaa6ccaccbb599673a06636e5daf"
+    },
+    "Forced14Check08.lean": {
+      "bytes": 129,
+      "sha256": "64ff0c7e504bbcce1e94c55cee03f729c347b9f5444a0544c4811ca13c7a1e9d"
+    },
+    "Forced14Check09.lean": {
+      "bytes": 129,
+      "sha256": "0c6ae235c47973e6c2d8193aeb343a6d33084862c9956105f7b8693e8be1a95b"
+    },
+    "Forced14Check10.lean": {
+      "bytes": 129,
+      "sha256": "6988f08acb669102052e0f683c577ce40bd7bf266f08cd9691b38dc525e03e9e"
+    },
+    "Forced14Check11.lean": {
+      "bytes": 129,
+      "sha256": "24032f7d4096d5ef9a4eabbd254c68fad977e44f0f653ab6f7ef32ee7360cd49"
+    },
+    "Forced14Check12.lean": {
+      "bytes": 128,
+      "sha256": "9a11059dd91cab366c4661ca913d9c889cf4924269c8fcd8c0047fcf6bf489a9"
+    },
+    "Forced14Checked.lean": {
+      "bytes": 2414,
+      "sha256": "2795e40dfe472149f9bbd4ac7cd612dc8424ade2dc2da1724ccff04e274d69a9"
+    },
+    "Forced14Data.lean": {
+      "bytes": 44137,
+      "sha256": "715ca6351455d1ef30f7abc6a7a6638fa6dad9591bdce5c8ecef7cc72390138a"
+    },
+    "AuditCornerTransversals.lean": {
+      "bytes": 124,
+      "sha256": "536971b0e14ad99bfdbf8c722ac87babba4bec7447cb37277848acb1c5c04ecd"
+    },
+    "AuditCornerSignatures.lean": {
+      "bytes": 441,
+      "sha256": "d51c9171732975c2d52a9914d86aca0647677b4f7c2df6d95f0dd79ff57d2a77"
+    },
+    "AuditForced14.lean": {
+      "bytes": 220,
+      "sha256": "19657ae1536d4981702d8c134dc8876f8db210767844bd5478202832dbea7666"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"

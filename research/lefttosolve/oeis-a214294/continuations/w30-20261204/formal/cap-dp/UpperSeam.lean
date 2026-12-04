@@ -99,36 +99,38 @@ theorem physical_clear {F : Family} (valid : IsPacking 33 F) :
       (CapDP.LowerPhysical.upper_subset _ _ ((endpoint_second ..).mp west))
       (CapDP.LowerPhysical.upper_subset _ _ ((endpoint_first ..).mp east))
 
+private theorem matched_rows (F : Family) (c : Nat) (occupied : Rows) (hc : c<33)
+    (matchRow : ∀ r<16, r∈occupied ↔ (r,c)∈covered F) :
+    Finset.range 16 \ occupied=localHoles F false c := by
+  ext r
+  constructor
+  · intro hit
+    obtain ⟨row,gap⟩ := Finset.mem_sdiff.mp hit
+    have hr := Finset.mem_range.mp row
+    have on : (r,c)∈board 33 := mem_board.mpr ⟨by change r<33; omega,hc⟩
+    exact Finset.mem_filter.mpr ⟨row,Finset.mem_sdiff.mpr
+      ⟨on,fun occupiedCell => gap ((matchRow r hr).mpr occupiedCell)⟩⟩
+  · intro hit
+    obtain ⟨row,hole⟩ := Finset.mem_filter.mp hit
+    exact Finset.mem_sdiff.mpr ⟨row,fun occupiedRow =>
+      (Finset.mem_sdiff.mp hole).2 ((matchRow r (Finset.mem_range.mp row)).mp occupiedRow)⟩
+
 theorem seam_rows {F : Family} (valid : IsPacking 33 F) :
     Finset.range 16 \ ((finish valid false).now∪(finish valid true).next) = localHoles F false 16 ∧
     Finset.range 16 \ ((finish valid false).next∪(finish valid true).now) = localHoles F false 17 := by
   constructor
-  · ext r
-    by_cases hr : r<16
-    · have on : (r,16)∈board 33 := mem_board.mpr ⟨by omega,by decide⟩
-      have joint := split_covered valid r 16 (by decide)
-      have w := (endpoint_first valid false r).trans (core_cover valid false r _ hr)
-      have e := (endpoint_second valid true r).trans (core_cover valid true r _ hr)
-      change r∈(finish valid false).now ↔ (r,16)∈covered (family F false) at w
-      change r∈(finish valid true).next ↔ (r,16)∈covered (family F true) at e
-      change _ ↔ (r,16)∈covered (family F false) ∨ (r,16)∈covered (family F true) at joint
-      simp only [Finset.mem_sdiff,Finset.mem_range,hr,true_and,Finset.mem_union,localHoles,
-        Finset.mem_filter,holes,absCol,Bool.false_eq_true,↓reduceIte,on]
-      tauto
-    · simp [localHoles,hr]
-  · ext r
-    by_cases hr : r<16
-    · have on : (r,17)∈board 33 := mem_board.mpr ⟨by omega,by decide⟩
-      have joint := split_covered valid r 17 (by decide)
-      have w := (endpoint_second valid false r).trans (core_cover valid false r _ hr)
-      have e := (endpoint_first valid true r).trans (core_cover valid true r _ hr)
-      change r∈(finish valid false).next ↔ (r,17)∈covered (family F false) at w
-      change r∈(finish valid true).now ↔ (r,15)∈covered (family F true) at e
-      change _ ↔ (r,17)∈covered (family F false) ∨ (r,15)∈covered (family F true) at joint
-      simp only [Finset.mem_sdiff,Finset.mem_range,hr,true_and,Finset.mem_union,localHoles,
-        Finset.mem_filter,holes,absCol,Bool.false_eq_true,↓reduceIte,on]
-      tauto
-    · simp [localHoles,hr]
+  · apply matched_rows F 16 _ (by decide : 16<33)
+    intro r hr
+    rw [Finset.mem_union]
+    exact (or_congr ((endpoint_first valid false r).trans (core_cover valid false r _ hr))
+      ((endpoint_second valid true r).trans (core_cover valid true r _ hr))).trans
+      (split_covered valid r 16 (by decide : 16<33)).symm
+  · apply matched_rows F 17 _ (by decide : 17<33)
+    intro r hr
+    rw [Finset.mem_union]
+    exact (or_congr ((endpoint_second valid false r).trans (core_cover valid false r _ hr))
+      ((endpoint_first valid true r).trans (core_cover valid true r _ hr))).trans
+      (split_covered valid r 17 (by decide : 17<33)).symm
 
 theorem seam_card {F : Family} (valid : IsPacking 33 F) :
     vacancies 16 (finish valid false) (finish valid true) =

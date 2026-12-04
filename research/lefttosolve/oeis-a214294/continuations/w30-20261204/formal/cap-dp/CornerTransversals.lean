@@ -1,0 +1,61 @@
+import Mathlib
+
+namespace CapDP.CornerTransversals
+
+/-- Coordinates in the 14-square use the injective local code 16*r+c. -/
+def clause : Nat → List Nat
+  | 0 => [0,3,35]
+  | 1 => [0,3,48]
+  | 2 => [0,35,50]
+  | 3 => [0,48,50]
+  | 4 => [2,3,32,35]
+  | 5 => [2,3,32,48]
+  | 6 => [2,32,35,50]
+  | 7 => [2,32,48,50]
+  | _ => []
+
+def meets (H : Finset Nat) (k : Nat) : Bool := (clause k).any (fun v => decide (v∈H))
+
+def listed (H : Finset Nat) : Prop :=
+  H={0,2} ∨ H={0,32} ∨ H={3,50} ∨ H={35,48}
+
+/-- The eight transversals are the Boolean dual of the four possible pairs. -/
+theorem bool_dual : ∀ a b c d e f g : Bool,
+    (((a||d||f) && (a||d||g) && (a||f||e) && (a||g||e) &&
+      (b||d||c||f) && (b||d||c||g) && (b||c||f||e) && (b||c||g||e)) =
+     ((a&&b)||(a&&c)||(d&&e)||(f&&g))) := by decide +kernel
+
+theorem meets_iff (H : Finset Nat) (k : Nat) :
+    meets H k = true ↔ ∃ v∈clause k, v∈H := by simp [meets]
+
+private theorem eq_pair (H : Finset Nat) (bound : H.card≤2) (a b : Nat)
+    (diff : a≠b) (ha : a∈H) (hb : b∈H) : H={a,b} := by
+  have sub : ({a,b} : Finset Nat)⊆H := by
+    intro x hx
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl
+    · exact ha
+    · exact hb
+  have sz : ({a,b} : Finset Nat).card=2 := by simp [diff]
+  exact (Finset.eq_of_subset_of_card_le sub (by omega)).symm
+
+/-- H is the whole hole set, including any cells outside the seven named positions. -/
+theorem whole_set (H : Finset Nat) (bound : H.card≤2)
+    (hit : ∀ k : Fin 8, meets H k=true) : listed H := by
+  have h0 := (meets_iff H 0).mp (hit 0)
+  have h1 := (meets_iff H 1).mp (hit 1)
+  have h2 := (meets_iff H 2).mp (hit 2)
+  have h3 := (meets_iff H 3).mp (hit 3)
+  have h4 := (meets_iff H 4).mp (hit 4)
+  have h5 := (meets_iff H 5).mp (hit 5)
+  have h6 := (meets_iff H 6).mp (hit 6)
+  have h7 := (meets_iff H 7).mp (hit 7)
+  simp [clause,or_and_right,exists_or] at h0 h1 h2 h3 h4 h5 h6 h7
+  have pair : (0∈H ∧ 2∈H) ∨ (0∈H ∧ 32∈H) ∨ (3∈H ∧ 50∈H) ∨ (35∈H ∧ 48∈H) := by tauto
+  rcases pair with p | p | p | p
+  · exact Or.inl (eq_pair H bound 0 2 (by decide) p.1 p.2)
+  · exact Or.inr (Or.inl (eq_pair H bound 0 32 (by decide) p.1 p.2))
+  · exact Or.inr (Or.inr (Or.inl (eq_pair H bound 3 50 (by decide) p.1 p.2)))
+  · exact Or.inr (Or.inr (Or.inr (eq_pair H bound 35 48 (by decide) p.1 p.2)))
+
+end CapDP.CornerTransversals

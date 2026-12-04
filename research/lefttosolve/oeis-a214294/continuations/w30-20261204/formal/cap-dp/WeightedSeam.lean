@@ -54,7 +54,7 @@ theorem excludes_path (child : Children) (dead : ∀ i, child 0 i=0)
     · simp only [excluded,if_neg bad] at check
       have westRow := List.all_eq_true.mp check w (List.mem_finRange w)
       have eastRow := List.all_eq_true.mp westRow e (List.mem_finRange e)
-      have allowed : FitsPair w e ∧ seamCharge m w e≤seamCharge m w e+n := ⟨clear,by omega⟩
+      have allowed : FitsPair w e ∧ seamCharge m w e ≤ seamCharge m w e+n := ⟨clear,by omega⟩
       have rem : seamCharge m w e+n-seamCharge m w e=n := by omega
       simp only [if_pos allowed,rem] at eastRow
       exact ih eastRow west east

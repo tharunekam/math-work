@@ -39,8 +39,11 @@ theorem emptyMask (F : Family) (r c : Nat) : r∉actualMask F 0 c := by
 
 theorem split_covered {F : Family} (valid : IsPacking 33 F) (r c : Nat) (hc : c<33) :
     (r,c)∈covered F ↔ (r,c)∈covered (family F false) ∨ (r,32-c)∈covered (family F true) := by
+  change (r,c)∈covered F ↔ (r,c)∈covered (chart F 0 16 false) ∨
+    (r,32-c)∈covered (chart F 0 15 true)
   have st := CapDP.LowerPhysical.registered_split valid 0 r c hc
-  simpa only [Nat.zero_add,emptyMask,false_or] using st
+  rw [Nat.zero_add r] at st
+  exact st.trans (or_iff_right (emptyMask F r c))
 
 theorem bound_column {F : Family} {rev : Bool} {r c : Nat}
     (h : (r,c)∈covered (family F rev)) : c<width rev+2 := by
