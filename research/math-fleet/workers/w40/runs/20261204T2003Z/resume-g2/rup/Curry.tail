@@ -1,0 +1,23 @@
+namespace W40LeafSemantic
+open W40Rules W40Atoms W40Coloring
+
+def curryClause (v : Atom → Bool) : AtomClause → Prop
+  | [] => False
+  | (a, true) :: c => (v a ≠ true) → curryClause v c
+  | (a, false) :: c => v a = true → curryClause v c
+
+theorem curry_of_eval (v : Atom → Bool) (c : AtomClause)
+    (hs : Std.Sat.CNF.Clause.eval v c = true) : curryClause v c := by
+  induction c with
+  | nil => simp at hs
+  | cons l c ih =>
+    obtain ⟨a,b⟩ := l
+    cases b <;> intro hv <;> apply ih <;> cases he : v a <;>
+      simp_all [Std.Sat.CNF.Clause.eval_cons]
+
+theorem sound {h : Coloring} {units : List W40Rules.Unit}
+    (hp : Packet h) (hn : ¬ Outcome h) (hu : UnitsHold h units)
+    (r : Rule) (hr : r.Valid units) : curryClause (atomValue h) r.clause :=
+  curry_of_eval _ _ (clause_sound hp hn hu hr)
+
+end W40LeafSemantic

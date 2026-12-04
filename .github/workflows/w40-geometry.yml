@@ -1,0 +1,89 @@
+name: W40 Erdős 107 geometric proof
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-geometry.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/assembly/compile_complete.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/assembly/research_job.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/assembly/assemble_cover.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/semantic_base.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/semantic_modular.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/semantic_leaf.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/Curry.tail
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/compile_leaf.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/verify_semantic.py
+permissions:
+  contents: read
+jobs:
+  geometry:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -eu
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $PACKET/checker/inputs/runtime/elan-init.sh" | sha256sum -c
+          sh "$PACKET/checker/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Prove each assigned case from coloring hypotheses
+        run: |
+          set -eu
+          lean="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+          "$lean" --version | grep -F '819816b2'
+          python3 "$PACKET/resume-g2/assembly/research_job.py" leaf "$lean" stage --shard "$SHARD"
+      - name: Preserve the kernel modules, source and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-geometry-leaves-${{ matrix.shard }}
+          path: |
+            stage/build/
+            stage/receipts/
+          retention-days: 7
+  assemble:
+    needs: geometry
+    runs-on: ubuntu-24.04
+    env:
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -eu
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $PACKET/checker/inputs/runtime/elan-init.sh" | sha256sum -c
+          sh "$PACKET/checker/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: artifacts
+          pattern: w40-geometry-leaves-*
+      - name: Check the complete research proof against the pinned H1 declaration
+        run: |
+          set -eu
+          lean="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+          python3 "$PACKET/resume-g2/assembly/research_job.py" link "$lean" stage --artifacts artifacts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-complete-research-proof-${{ github.sha }}
+          path: |
+            stage/build/Complete.lean
+            stage/build/Cover.lean
+            stage/build/complete-receipt.json
+          if-no-files-found: error
