@@ -1,0 +1,9 @@
+W01MO364725.SplitTree.unit_minor (y w hp hm : ℤ) (hy : y = 0 ∨ y = 1) (hw : w = 0 ∨ w = 1) (hp_bit : hp = 0 ∨ hp = 1)
+  (hm_bit : hm = 0 ∨ hm = 1) :
+  ∃ a b c d,
+    a < b ∧
+      b < c ∧
+        c < d ∧
+          have M := (chart y w hp hm).submatrix id ![a, b, c, d];
+          M.det = 1 ∨ M.det = -1
+'W01MO364725.SplitTree.unit_minor' depends on axioms: [propext, Classical.choice, Quot.sound]

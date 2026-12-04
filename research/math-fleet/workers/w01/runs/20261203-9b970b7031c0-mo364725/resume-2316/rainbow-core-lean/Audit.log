@@ -1,0 +1,11 @@
+W01MO364725.RainbowCore.unit_minor (δ : Fin 10 → ℤ)
+  (bounds : ∀ (i : Fin 10), min 0 (types 1 i) ≤ δ i ∧ δ i ≤ max 0 (types 1 i)) (middle : δ 5 = 1 ∨ δ 5 = 2)
+  (tetra : -δ 7 ≠ δ 8 ∧ δ 2 - δ 7 + δ 8 = δ 5 ∨ -δ 6 ≠ δ 9 ∧ δ 1 - δ 6 + δ 9 = δ 5) :
+  ∃ a b c d,
+    a < b ∧
+      b < c ∧
+        c < d ∧
+          have M := (chart δ).submatrix id ![a, b, c, d];
+          M.det = 1 ∨ M.det = -1
+'W01MO364725.RainbowCore.arithmetic_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W01MO364725.RainbowCore.unit_minor' depends on axioms: [propext, Classical.choice, Quot.sound]

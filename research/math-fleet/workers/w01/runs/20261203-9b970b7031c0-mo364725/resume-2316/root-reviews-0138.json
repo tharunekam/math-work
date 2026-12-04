@@ -1,0 +1,47 @@
+{
+  "reviewed_at": "2026-12-04T01:38:48Z",
+  "reviewer": "root",
+  "original_solved": false,
+  "official_catalog_checker_run": false,
+  "three_component_geometry": {
+    "source": "dense-geometry/THREE-EDGE-COMPONENTS.md",
+    "sha256": "e0ee84ee775a747e486a153285a790c0ffb4d69356718deaec8eb909d837a113",
+    "independent_review": "three-component-review/AUDIT.md",
+    "audit_sha256": "d3aafbb124f7f8a0dece8fa7f7a1522a3c1329035ec7080ef1a904dd166cb241",
+    "review_receipt_sha256": "7a8ea069f448bd296bfd234342ba7096dc71d41ff104ac106a78cfefeab639b2",
+    "status": "Independent complete ordinary review accepted; root also reviewed exact physical hypotheses and split mechanism.",
+    "scope": "Integral completion of actual three-dimensional acyclic complexes with an apex leaving at most three ordinary edge components after repeated anchor elimination. No universal bound on that count is established.",
+    "checks": [
+      "Two independent integer support algorithms give identical counts and the same six saturated representatives among all 4194304 supports. All four actual tetrahedron face types are retained even when their coefficients cancel.",
+      "The forced monochrome tetrahedron supplies distinct original physical rainbow nodes. Removing one satisfied tree edge preserves an integral basis of the projection kernel and exposes the necessary fourth coordinate.",
+      "The ten-core split has 288 possible signed rows for each forced tetrahedron pattern; root independently expanded every four-determinant. The actual lift uses retained tree pivots rather than identifying physical nodes.",
+      "The pure-unit case uses the two-row algebraic classification and absence of physical rainbow. It does not assume arbitrary new signings after contracting a mixed pure unit."
+    ]
+  },
+  "split_tree_lean": {
+    "source": "split-tree-lean/SplitTree.lean",
+    "sha256": "99eac2ba70559c59044dfebd9184f624155be54225c055726d456eb54b79458d",
+    "receipt_sha256": "6ea0639b4c1bb2c71b3fea6c9764c7e16a5e163c9199b0fc1629353226470d59",
+    "manifest_sha256": "c0574831284ed619cb85918d929f4eaafb8687c4d83f1375dcb29873fa22d4ba",
+    "review": "Root read literal matrix, binary bounds, four strictly increasing indices, determinant conclusion and axiom/kernel replay logs; inputs match independent 16-case certificate.",
+    "kernel_checked": true,
+    "official_catalog_checked": false,
+    "limitation": "Local check_det tactic macro is kernel checked but should be expanded if later incorporated into a submission subject to macro restrictions. Supplementary CLI search timeout is disclosed; direct replayFromImports succeeded."
+  },
+  "rainbow_core_lean": {
+    "source": "rainbow-core-lean/RainbowCore.lean",
+    "sha256": "6c39bbd8dab1e3d5e779069721c15b7c8587f08cb6fc5af9a8cec621dad3e587",
+    "arithmetic_sha256": "b5677b3190279fdf86df0e2c96964176db48ec066a12f5bf9868b4baf7bebef2",
+    "receipt_sha256": "955d15a119c9ca6c6169ae187908587eb00a908af5d1c93cc8f98b7e328196b3",
+    "manifest_sha256": "892350b0ec6c598e29cbe3ee179491d0a3ef774cb37d0317b514a405c97c57ae",
+    "review": "Root read final cleaned sources: the ten literal columns, signed cut bounds, middle split, two tetrahedron alternatives, six exact determinant identities, arithmetic cover and strictly increasing witness indices match the ordinary theorem. Source elaboration, fresh import and compiled kernel replay succeeded with only standard axioms.",
+    "kernel_checked": true,
+    "official_catalog_checked": false,
+    "limitation": "This proves the finite determinant lemma. It does not formalize the entire simplicial completion construction."
+  },
+  "common_exterior_cycle": {
+    "source": "dense-geometry/COMMON-EXTERIOR-CYCLE.md",
+    "sha256": "f6789e80ac67753d92ce4e00b020d00d7ce88c802f5aaecdd89838f3534b0b9a",
+    "status": "Author ordinary proof and symbolic certificate saved; complete independent review not claimed in this checkpoint."
+  }
+}

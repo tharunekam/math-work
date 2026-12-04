@@ -1,0 +1,55 @@
+{
+  "status": "kernel_checked_research_lemma",
+  "original": "mo-364725",
+  "original_status": "open",
+  "official_catalog_checker_run": false,
+  "declaration": "W01MO364725.SplitTree.unit_minor",
+  "theorem_scope": "Four strictly increasing Fin 8 indices give determinant 1 or -1 of four columns of the stated literal integer matrix for every assignment of y,w,hp,hm in {0,1}.",
+  "source_sha256": "99eac2ba70559c59044dfebd9184f624155be54225c055726d456eb54b79458d",
+  "compiled_module_sha256": "a8a219a5955d2b899c89a3e5120c1a142caa95c58a1d29bd19eda590f5a03f16",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    "bash run-lean.sh --version",
+    "bash run-lean.sh -o SplitTree.olean SplitTree.lean",
+    "bash run-lean.sh Audit.lean",
+    "bash run-lean.sh KernelReplay.lean",
+    "python check_grounding.py"
+  ],
+  "checks": {
+    "source_elaboration": "passed",
+    "independent_process_import_and_axioms": "passed",
+    "replay_of_compiled_declarations_against_imports": "passed",
+    "entrywise_and_signed_witness_comparison": "passed",
+    "assignments": 16,
+    "entries_compared": 512
+  },
+  "checker_detail": "The public theorem has the three displayed axioms. For the supplementary declaration replay, the CLI directory search exceeded a 50-second inspection budget, so KernelReplay.lean invokes its same replayFromImports procedure directly on SplitTree. That replay exited zero.",
+  "geometry_source_sha256": "4ce6c1345fc113fe8bc5122c0d58452083c4966775ed4e88855807d4e38ea6f5",
+  "independent_receipt_sha256": "3eff60d515dcea2e93c47f845a449d88e9533d37edb6b6a80c3cf1e6ca70698d",
+  "source_and_check_hashes": {
+    "SplitTree.lean": "99eac2ba70559c59044dfebd9184f624155be54225c055726d456eb54b79458d",
+    "Audit.lean": "50458606e1443e6e6aa4a3e3401f028ba971743ee0e67a92ecbacc041d8a2740",
+    "KernelReplay.lean": "3344af89e4853ec4f720ef24d33a27a6edd3c60f54644850bd07636190cbed78",
+    "README.md": "b0e1c372eedf3994b2a3a3911b04877fe41ce7c4bbbd33647eb5c1b2dacde6d8",
+    "replay.sh": "262a71a47568120220482977cf7ef18b3a04332f32f7f31548717cb9134f2d14",
+    "run-lean.sh": "47b67603b1659066e5e9e816053218a51cd07730f92ed4ff6139bf458f9b2abb",
+    "check_grounding.py": "100b307df3082dc5d372b0bb833513720a0f0adefd16aeada739db1a4cd0b686",
+    "seal.py": "19b0a0b8be302f4cbdc469c89021d03b1f3feacda885d19cdb83635da0d72a26",
+    "input-receipt.json": "3eff60d515dcea2e93c47f845a449d88e9533d37edb6b6a80c3cf1e6ca70698d",
+    "SplitTree.log": "35114347e1bf55c538ba74ef9bddef0a7dcfc2fdb373347d1b0aee80883922e3",
+    "Audit.log": "1b351d6adb1aa18c6c23597c192312d24d22d0f06c2737129ddd20b27a550a57",
+    "KernelReplay.log": "facbe02d5c9f817c25b7e5512a34a64b1fcf9eed9e4fe3ac890986dd45b14722",
+    "grounding.log": "01c36b38e84c1719bcf68a02d388773a21e454d6f208f2941608774d11d8d79b",
+    "toolchain.log": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+    "SplitTree.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "Audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "KernelReplay.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}
