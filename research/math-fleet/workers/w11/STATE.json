@@ -5,8 +5,8 @@
   "research_branch": "research/math-fleet/w11",
   "run_id": "w11-cbfd38c57a6f-20261204-complete-proofs",
   "started_at": "2026-12-04T00:11:50Z",
-  "updated_at": "2026-12-04T01:45:04Z",
-  "status": "all_current_proofs_official_checked_finishing_publication_handoffs",
+  "updated_at": "2026-12-04T01:52:46Z",
+  "status": "accepted_proofs_in_publisher_intake_next_classification_active",
   "current_run_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs",
   "targets": [
     {
@@ -63,7 +63,7 @@
       "target_id": "oeis-a164735.R1.H2.R1.H2",
       "role": "lead",
       "status": "official_checked",
-      "public_lease_held": true,
+      "public_lease_held": false,
       "others_working_at_claim": 0,
       "private_lease_token_published": false,
       "official_checked": true,
@@ -74,7 +74,7 @@
         "note": 1054417,
         "status": "reported_checked_unfiled_after_PR_timeout"
       },
-      "publication_status": "worker_handoff_saved_intake_pending",
+      "publication_status": "publisher_intake_merged",
       "discovery_claim": false,
       "attempt": 3,
       "prior_publication_reconciliation": {
@@ -89,13 +89,16 @@
       "verdict_sha256": "25b1984e24a9354b06474efb6fcb25efae8c5b7f0d22bfe4552020f8689d7d6f",
       "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47244781261",
       "publisher_ready": true,
-      "upstream_merged": false
+      "upstream_merged": false,
+      "lease_release_reason": "other",
+      "publisher_intake_commit": "991627b520ee88fcfae88d50e817431773c90969",
+      "handoff_commit": "bb8207596b6d034be93ef0408bc033b3490fd195"
     },
     {
       "target_id": "oeis-a220947.R1.H1",
       "status": "official_checked",
       "role": "lead",
-      "public_lease_held": true,
+      "public_lease_held": false,
       "others_working_at_claim": 0,
       "private_lease_token_published": false,
       "proof_sha256": "5797296f2a0dcd2ae70c8c5be1ea6d8acc6ec740e530db0e2dd9a845a58c6107",
@@ -113,7 +116,34 @@
       "receipt_path": "research/math-fleet/workers/w11/runs/20261204-a220947-official-checked",
       "verdict_sha256": "c75516883b15a3fa115da3b26f642726efe31e0401e71648bbd9bdbef249fd2e",
       "publisher_ready": true,
-      "publication_status": "worker_handoff_saved_intake_pending"
+      "publication_status": "publisher_intake_merged",
+      "lease_release_reason": "other",
+      "publisher_intake_commit": "991627b520ee88fcfae88d50e817431773c90969",
+      "handoff_commit": "bb8207596b6d034be93ef0408bc033b3490fd195"
+    },
+    {
+      "target_id": "oeis-a164735.R1.H2.R1.H1",
+      "status": "unbounded_arithmetic_Lean_development_check_requested",
+      "role": "lead",
+      "public_lease_held": true,
+      "others_working_at_claim": 0,
+      "private_lease_token_published": false,
+      "official_checked": false,
+      "coverage_complete": false,
+      "root_solved": false,
+      "development_packet_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01",
+      "prior_checked_bridge": {
+        "author": "billylubanski",
+        "repository": "billylubanski/open-math-agents",
+        "commit": "9bcbb465a8b4c731475b6fb589f2a359ad185b46",
+        "path": "reductions/oeis-a164735.R1.H2.R1.H1.R1.lean",
+        "status": "prior_author_reports_checked_unfiled_after_PR_502_recovering_and_verifying",
+        "notes": [
+          1104585,
+          1105616
+        ]
+      },
+      "next_action": "Replay ordinary Lean arithmetic helpers; recover and credit existing bridge; solve exact remaining arithmetic leaves; run unchanged official checker for exact registered target."
     }
   ],
   "coordination": {
@@ -129,7 +159,7 @@
     "official checker execution"
   ],
   "completion_rule": "Complete exact statement, accepted unmodified official checker, independent review, durable source and receipts, publisher handoff or actual publication, and canonical completion tracking.",
-  "next_action": "Read the three official checker verdicts, repair concrete diagnostics, archive accepted exact bytes and release leases, then merge eligible proofs into publisher intake while tracking existing submissions.",
+  "next_action": "Continue Kaprekar coverage Lean work and monitor publisher intake through signed receipt or PR and canonical landing; do not duplicate existing publication intents.",
   "submissions": [
     {
       "target_id": "mo-341854",
@@ -147,9 +177,27 @@
   ],
   "research_candidate": {
     "target_id": "oeis-a164735.R1.H2.R1.H1",
-    "status": "unbounded_SMT_classification_UNSAT_under_independent_model_review",
+    "status": "unbounded_arithmetic_Lean_development_check_requested",
+    "role": "lead",
+    "public_lease_held": true,
+    "others_working_at_claim": 0,
+    "private_lease_token_published": false,
     "official_checked": false,
-    "not_a_Lean_proof": true
+    "coverage_complete": false,
+    "root_solved": false,
+    "development_packet_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01",
+    "prior_checked_bridge": {
+      "author": "billylubanski",
+      "repository": "billylubanski/open-math-agents",
+      "commit": "9bcbb465a8b4c731475b6fb589f2a359ad185b46",
+      "path": "reductions/oeis-a164735.R1.H2.R1.H1.R1.lean",
+      "status": "prior_author_reports_checked_unfiled_after_PR_502_recovering_and_verifying",
+      "notes": [
+        1104585,
+        1105616
+      ]
+    },
+    "next_action": "Replay ordinary Lean arithmetic helpers; recover and credit existing bridge; solve exact remaining arithmetic leaves; run unchanged official checker for exact registered target."
   },
   "held_candidates": [
     {
