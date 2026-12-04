@@ -1,6 +1,6 @@
 {
   "previous_control": "0d5275699692714a8ba61248d71a19284c85ddb3",
-  "revision": 279,
+  "revision": 280,
   "schema_version": 1,
   "tasks": {
     "cleanup:a401609-research-876-1000-archive": {
@@ -206,11 +206,15 @@
       "run_id": "w10-20261204-degree-geometry"
     },
     "cleanup:w15-shutdown-pr-retries-20261204": {
-      "checkpoint": null,
-      "expires_at": "2026-12-04T07:41:49.756706Z",
+      "checkpoint": {
+        "commit": "2f785fb4fbfdfb57e8ae3b3dfa6bc857940d5070",
+        "path": "research/math-fleet/workers/w15/runs/20261204T0600Z-startup/retry-blocker.json"
+      },
+      "expires_at": null,
       "generation": 1,
       "opened_at": "2026-12-04T06:11:49.756706Z",
-      "phase": "work",
+      "phase": "blocked",
+      "reason": "All three original job reruns returned HTTP 403 Resource not accessible by integration; signed-in Brave workflow menu exposes no rerun control. Runner shutdown, not an observed Lean failure. Preserve source bytes. Resume on new authorized retry or actual changed CI/review evidence.",
       "run_id": "w15-20261204"
     },
     "cleanup:w21-merge-reconciliation-and-pr177886-metadata-20261204": {
