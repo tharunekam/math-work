@@ -19,8 +19,8 @@ theorem infinite_represented {M u v : ℕ} (hM : 0 < M)
 and repeated primes. -/
 theorem infinite_prime_power_product (a b c p q r : ℕ) (hp : p.Prime) (hq : q.Prime) :
     Set.Infinite {n : ℕ | n ≡ r [MOD 2^a * p^b * q^c] ∧ Rep n} := by
-  apply infinite_represented (u := p) (v := q) (Nat.mul_pos
-    (Nat.mul_pos (pow_pos (by decide) _) (pow_pos hp.pos _)) (pow_pos hq.pos _))
+  apply infinite_represented (M := 2^a * p^b * q^c) (u := p) (v := q) (Nat.mul_pos
+    (Nat.mul_pos (pow_pos (by decide : 0 < (2 : ℕ)) a) (pow_pos hp.pos b)) (pow_pos hq.pos c))
   intro l hl hd
   rcases hl.dvd_mul.mp hd with h | h
   · rcases hl.dvd_mul.mp h with h | h

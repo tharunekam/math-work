@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Nat.Fib.Basic
+public import Mathlib.Data.Nat.ModEq
 public import Mathlib.Data.Nat.Prime.Basic
 
 public section
