@@ -19,3 +19,7 @@ If ε≤1/16, take J=7. Even on this single octave the hole requires at least 2^
 This does not exclude countably many intervals or address arbitrary nonperiodic holes. In particular, a measured upper bound for a particular periodic construction must control its interval count as well as its period. The finite 257-cell certificate in GridBlockers.md applies on a narrower slope window.
 
 The natural-number numerator and denominator estimates have separate Lean declarations in DyadicPhases.lean. The circle-measure argument in this note is an ordinary mathematical proof.
+
+## The optimum for a single closed arc is attained
+
+The exact threshold over all periods is **one half**, and the unit-period union of closed intervals from each integer to that integer plus one half attains it. To see this directly, write the translation modulo one as t in [0,1). If t<1/2, use a sufficiently small positive term of the sequence so the translated point is still below 1/2. If t≥1/2, first try the pattern point 1/2. The value t+s/2 is at least 1; if it is at most 3/2 it hits the next closed arc. Otherwise t+s/4 is greater than 1 because s/4≤1/2, and is less than 3/2 because t<1. This covers the endpoints s=1 and s=2 as well. The necessary half-width for every possible period and this matching upper construction are both proved in the theorem `Erdos120.SharpSemicircle.sharp_single_arc` in SharpSemicircle.lean. The finite-interval count inequalities in this note are separate arguments.
