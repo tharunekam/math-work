@@ -54,7 +54,8 @@ private theorem pickBand_ok (bad : ℕ → Bool) (q n v : ℕ) (bands : List Pri
   induction bands with
   | nil => simp [pickBand] at found
   | cons b rest ih =>
-    have both := Bool.and_eq_true.mp (show (bandValid bad q b && rest.all (bandValid bad q)) = true from valid)
+    have both : bandValid bad q b = true ∧ rest.all (bandValid bad q) = true := by
+      simpa only [List.all_cons, Bool.and_eq_true] using valid
     by_cases h : b.low ≤ n ∧ n ≤ b.high
     · have hv : b.price = v := Option.some.inj (by simpa only [pickBand, if_pos h] using found)
       have val : dyadicFloor bad q b.low = b.high ∧ roundedCharge bad b.high = b.price :=
@@ -109,6 +110,7 @@ def cachedLeaf (bad : ℕ → Bool) (t : PriceTree) (s : State) : Bool :=
 
 theorem cachedLeaf_eq (bad : ℕ → Bool) (t : PriceTree) (valid : treeValid bad t = true) (s : State) :
     cachedLeaf bad t s = leafOKLinearDirect bad s := by
-  simp only [cachedLeaf, cached_eq bad t valid, leafOKLinearDirect, linearIncrement]
+  simp only [cachedLeaf, cached_eq bad t valid, leafOKLinearDirect]
+  rfl
 
 end FleetCertificate.SharedPrice
