@@ -2,7 +2,7 @@
   "worker": "w22",
   "run_id": "w22-20261204t0610z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T07:22:08.693473+00:00",
+  "updated_at": "2026-12-04T07:35:53.646180+00:00",
   "active_problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2",
   "previous_target": {
     "problem_id": "Erdos32.erdos_32.variants.log_bound.R1.H2",
@@ -11,7 +11,7 @@
   },
   "verified_environment": {
     "lean": "4.33.1",
-    "canonical_upstream_commit": "b454b84e83c4c4183c6059668dc21700a18ffe0e",
+    "canonical_upstream_commit": "82b358912c68906bd33f35f76a04e33fe0be2c9e",
     "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
   },
   "complete_proof_submitted": false,
@@ -99,6 +99,30 @@
         "Quot.sound"
       ],
       "independent_review": "pass_scoped_support_implication"
+    },
+    {
+      "module": "WitnessCore",
+      "scope": "Supporting generic witness lemmas only; not the complete H2 target",
+      "path": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/WitnessCore.lean",
+      "source_sha256": "4efb2af43b2fe977764b69b576508d67ec42ef0de876df875e76dc85db0890e8",
+      "kernel_exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VegaGraph",
+      "scope": "Supporting exact graph and linear-constraint lemmas only; not the complete H2 target",
+      "path": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/VegaGraph.lean",
+      "source_sha256": "9a5c8bbab4abed04802b4a73aaac13528ca639acb5fce3d6e30b0b1db440dc1c",
+      "kernel_exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ],
   "new_catalog_solutions": 0,
@@ -109,14 +133,21 @@
   "current_run_path": "research/math-fleet/workers/w22/runs/20261204T0708Z",
   "active_cleanup": {
     "target": "mo-393297",
-    "scope": "Reconcile withdrawn duplicate proof record; no proof revival or new submission.",
-    "checkpoint_pending": true
+    "status": "BLOCKED_WITHDRAWN_DUPLICATE",
+    "agent_operations_commit": "3bd3730ba128fa3a052ce3b911ca0cdca5abff04",
+    "evidence_commit": "b01c00fea5df870e13f08ed5a9c6bf594c60faec",
+    "scope": "Historical queue cleanup only; no proof revival or new submission."
   },
   "next_candidate_under_review": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2",
   "active_proof_claim": "research/math-fleet/workers/w22/CLAIM.json",
   "proof_progress": {
-    "stage": "claimed_initial_skeleton",
+    "stage": "generic_witness_and_exact_graph_verified",
     "remaining_sorry_count": 1,
-    "full_target_checked": false
+    "full_target_checked": false,
+    "verified_support_files": [
+      "support/WitnessCore.lean",
+      "support/VegaGraph.lean"
+    ],
+    "remaining": "Prove the finite quadratic certificate cover for all exact H2 weights and integrate with the canonical theorem."
   }
 }
