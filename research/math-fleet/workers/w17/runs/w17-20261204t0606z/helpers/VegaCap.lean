@@ -437,3 +437,130 @@ theorem outside_regular_cap_of_obstruction (w : V → ℝ)
   linarith
 
 end MathFleetVegaCap
+
+namespace MathFleetVegaCap
+
+def boundaryNat (z : V) : ℕ :=
+  match z with
+  | Sum.inl p => if p.val = 1 ∨ p.val = 4 ∨ p.val = 6 ∨ p.val = 7 then 3 else 1
+  | Sum.inr t =>
+    if t.val = 6 ∨ t.val = 7 then 1
+    else if t.val = 2 ∨ t.val = 5 then 6 else 5
+
+noncomputable def boundaryCap (z : V) : ℝ :=
+  3 * (boundaryNat z : ℝ) / 146
+
+def boundaryMaskI : Finset V :=
+  {Sum.inl 0, Sum.inl 1, Sum.inl 2, Sum.inl 7,
+   Sum.inr 1, Sum.inr 3, Sum.inr 5, Sum.inr 6}
+
+def boundaryMaskJ : Finset V :=
+  {Sum.inl 3, Sum.inl 4, Sum.inl 5, Sum.inl 6,
+   Sum.inr 0, Sum.inr 2, Sum.inr 4, Sum.inr 7}
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem boundary_upper_I (r : ℝ) :
+    Q (fill boundaryCap boundaryMaskI (Sum.inl 6) r) +
+      Q (fun z => boundaryCap z - fill boundaryCap boundaryMaskI (Sum.inl 6) r z) =
+        414 / 5329 + (9 / 73) * r := by
+  simp only [Q_expansion]
+  norm_num [fill, boundaryCap, boundaryNat, boundaryMaskI,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem boundary_upper_J (r : ℝ) :
+    Q (fill boundaryCap boundaryMaskJ (Sum.inl 7) r) +
+      Q (fun z => boundaryCap z - fill boundaryCap boundaryMaskJ (Sum.inl 7) r z) =
+        414 / 5329 + (9 / 73) * r := by
+  simp only [Q_expansion]
+  norm_num [fill, boundaryCap, boundaryNat, boundaryMaskJ,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+theorem boundary_cap_pair (w : V → ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
+    (hcap : ∀ z, w z ≤ boundaryCap z) :
+    ∃ (S : Finset V) (j : V), j ∉ S ∧
+      (∑ z ∈ S, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ S, w z) ≤ w j ∧
+      25 * (Q (choose w S j) + Q (fun z => w z - choose w S j z)) < 2 := by
+  have htotalcap : (∑ z, boundaryCap z) = 75 / 73 := by
+    have hn : (∑ z, boundaryNat z) = 50 := by decide
+    have hr : (∑ z, (boundaryNat z : ℝ)) = 50 := by exact_mod_cast hn
+    change (∑ z, (3 : ℝ) * (boundaryNat z : ℝ) / 146) = 75 / 73
+    rw [← Finset.sum_div, ← Finset.mul_sum, hr]
+    norm_num
+  have hIconst : (∑ z ∈ boundaryMaskI, boundaryCap z) = 75 / 146 := by
+    have hn : (∑ z ∈ boundaryMaskI, boundaryNat z) = 25 := by decide
+    have hr : (∑ z ∈ boundaryMaskI, (boundaryNat z : ℝ)) = 25 := by exact_mod_cast hn
+    change (∑ z ∈ boundaryMaskI, (3 : ℝ) * (boundaryNat z : ℝ) / 146) = 75 / 146
+    rw [← Finset.sum_div, ← Finset.mul_sum, hr]
+    norm_num
+  have hJconst : (∑ z ∈ boundaryMaskJ, boundaryCap z) = 75 / 146 := by
+    have hn : (∑ z ∈ boundaryMaskJ, boundaryNat z) = 25 := by decide
+    have hr : (∑ z ∈ boundaryMaskJ, (boundaryNat z : ℝ)) = 25 := by exact_mod_cast hn
+    change (∑ z ∈ boundaryMaskJ, (3 : ℝ) * (boundaryNat z : ℝ) / 146) = 75 / 146
+    rw [← Finset.sum_div, ← Finset.mul_sum, hr]
+    norm_num
+  have hIcap : (∑ z ∈ boundaryMaskI, w z) ≤ 75 / 146 := by
+    calc
+      _ ≤ ∑ z ∈ boundaryMaskI, boundaryCap z := Finset.sum_le_sum (fun z _ => hcap z)
+      _ = 75 / 146 := hIconst
+  have hJcap : (∑ z ∈ boundaryMaskJ, w z) ≤ 75 / 146 := by
+    calc
+      _ ≤ ∑ z ∈ boundaryMaskJ, boundaryCap z := Finset.sum_le_sum (fun z _ => hcap z)
+      _ = 75 / 146 := hJconst
+  have hdiffsum : (∑ z, boundaryCap z - w z) = 2 / 73 := by
+    rw [Finset.sum_sub_distrib, htotalcap, hsum]
+    norm_num
+  have hpivot (j : V) (hj : boundaryNat j = 3) : (5 : ℝ) / 146 ≤ w j := by
+    have hle : boundaryCap j - w j ≤ ∑ z, boundaryCap z - w z :=
+      Finset.single_le_sum (fun z _ => sub_nonneg.mpr (hcap z)) (Finset.mem_univ j)
+    have hc : boundaryCap j = 9 / 146 := by
+      rw [boundaryCap, hj]
+      norm_num
+    rw [hdiffsum, hc] at hle
+    linarith
+  have hp6 := hpivot (Sum.inl 6) (by decide)
+  have hp7 := hpivot (Sum.inl 7) (by decide)
+  have hcompl : boundaryMaskIᶜ = boundaryMaskJ := by decide
+  have htotal := Finset.sum_compl_add_sum boundaryMaskI w
+  rw [hcompl, hsum] at htotal
+  by_cases hm : (∑ z ∈ boundaryMaskI, w z) ≤ 1 / 2
+  · let r : ℝ := 1 / 2 - ∑ z ∈ boundaryMaskI, w z
+    have hr : 0 ≤ r := by dsimp [r]; linarith
+    have hrmax : r ≤ 1 / 73 := by dsimp [r]; linarith
+    have hp : r ≤ w (Sum.inl 6) := by linarith
+    refine ⟨boundaryMaskI, Sum.inl 6, by decide, hm, hp, ?_⟩
+    change 25 * (Q (fill w boundaryMaskI (Sum.inl 6) r) +
+      Q (fun z => w z - fill w boundaryMaskI (Sum.inl 6) r z)) < 2
+    have he := pair_le_weighted_upper w boundaryCap hw hcap boundaryMaskI (Sum.inl 6) r hr hp
+    rw [boundary_upper_I] at he
+    nlinarith
+  · have hmJ : (∑ z ∈ boundaryMaskJ, w z) ≤ 1 / 2 := by linarith
+    let r : ℝ := 1 / 2 - ∑ z ∈ boundaryMaskJ, w z
+    have hr : 0 ≤ r := by dsimp [r]; linarith
+    have hrmax : r ≤ 1 / 73 := by dsimp [r]; linarith
+    have hp : r ≤ w (Sum.inl 7) := by linarith
+    refine ⟨boundaryMaskJ, Sum.inl 7, by decide, hmJ, hp, ?_⟩
+    change 25 * (Q (fill w boundaryMaskJ (Sum.inl 7) r) +
+      Q (fun z => w z - fill w boundaryMaskJ (Sum.inl 7) r z)) < 2
+    have he := pair_le_weighted_upper w boundaryCap hw hcap boundaryMaskJ (Sum.inl 7) r hr hp
+    rw [boundary_upper_J] at he
+    nlinarith
+
+theorem outside_boundary_cap_of_obstruction (w : V → ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
+    (hobs : ∀ (S : Finset V) (j : V), j ∉ S →
+      (∑ z ∈ S, w z) ≤ 1 / 2 →
+      1 / 2 - (∑ z ∈ S, w z) ≤ w j →
+      2 < 25 * (Q (choose w S j) + Q (fun z => w z - choose w S j z))) :
+    ∃ z, boundaryCap z < w z := by
+  classical
+  by_contra! hcap
+  obtain ⟨S, j, hj, hS, hp, hE⟩ := boundary_cap_pair w hw hsum hcap
+  have hbad := hobs S j hj hS hp
+  linarith
+
+end MathFleetVegaCap
