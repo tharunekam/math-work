@@ -1,1 +1,22 @@
-The Lean files in positive/, counting/, lifting/ and periods/ are development candidates under verification in Lean 4.33.1. No whole-problem submission is ready. Separate result logs accompany verified sources as available.
+# What has been verified
+
+The registered statement is the universal assertion in statements/oeis-a154258.lean. The official upstream submission would go in proofs/oeis-a154258.lean. The root is open.
+
+## Lean support theorems
+
+Lean 4.33.1, toolchain commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+
+* At source commit befc374ed5042479bb581b4f97f176c74b98a7f8, the hosted runner rebuilt CoverBridge, PeriodicHoles, Positive, Counting, RankLift, Orientation, Classification and LocalCriterion in dependency order. All eight exited zero with clean compiler output, and the axiom reports contain only propext, Classical.choice and Quot.sound or subsets. The stdout and machine-readable receipt are in verification/hosted-befc374e.*. [GitHub Actions run](https://github.com/tharunekam/math-work/actions/runs/47441212300)
+* finite-certificate/receipt.json records a local pinned kernel check of the finite proper-divisor certificate theorem and a separate successful application to the text of the registered statement with the certificate and its bounds as explicit hypotheses. The generator refuses represented or out-of-domain inputs.
+
+## Computations and mathematical arguments
+
+* odd-search/both-100b.json and aggregate.py cover exactly 99,999,999,996 integers. All n from 5 through 100 billion were represented in the deterministic C++ searches. Individual receipts retain the parity, endpoints, segment counts and fallback populations. The scalar SymPy checks independently test selected windows. The 100-billion bound is computational.
+* even-search/ contains the two-orientation census through 10 billion and independent checks of the 44 one-orientation inputs. Each is represented in the original problem. Orientation.lean checks two particularly restrictive examples.
+* cover-sat/ contains three unsatisfiable finite prime-cover instances. The independent even-case verifier consumed all bytes and returned cover=0, nodes=990669, leaves=802821. finite-cover/ and lifting/ hold separate necessary conditions for a periodic obstruction. crt-search/ and height-smt/ record bounded searches on specific actual inputs.
+* analysis/ contains the first-moment proof, the fixed-class density argument using Lee's second moment, and the sparse-class asymptotic. These analytic deductions have been independently reviewed at the level of mathematical arguments. The Lean progression criterion is in criterion/LocalCriterion.lean.
+
+## Additional local kernel receipts
+
+* finite-prefix/FinitePrefix.lean proves the exact pointwise representation predicate throughout the interval stated in finite-prefix/receipt.json. Its reflection proof checks the table of Fibonacci shifts and the primality decision procedure inside the kernel. As of commit 128fe802 the range is 5 to 1,028 inclusive.
+* density/SupportDensity.lean verifies the finite Cauchy–Schwarz step that turns first- and second-moment inequalities into a lower bound on the cardinality of the positive support. The analytic first and second moment hypotheses must still be supplied to apply it.
