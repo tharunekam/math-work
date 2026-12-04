@@ -1,0 +1,3 @@
+import W19CountableDownlift
+#print axioms W19CountableDownlift.exists_small
+#print axioms W19CountableDownlift.add_four_transfer

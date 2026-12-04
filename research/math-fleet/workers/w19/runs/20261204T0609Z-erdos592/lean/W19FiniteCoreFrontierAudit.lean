@@ -1,0 +1,2 @@
+import W19FiniteCoreFrontier
+#print axioms W19FiniteCoreFrontier.iff_of_finite_negatives

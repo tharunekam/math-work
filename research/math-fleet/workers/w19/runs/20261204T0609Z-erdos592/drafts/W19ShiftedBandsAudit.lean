@@ -1,0 +1,3 @@
+import W19ShiftedBands
+#print axioms W19ShiftedBands.finite_tail
+#print axioms W19ShiftedBands.negative_band_of_suffix
