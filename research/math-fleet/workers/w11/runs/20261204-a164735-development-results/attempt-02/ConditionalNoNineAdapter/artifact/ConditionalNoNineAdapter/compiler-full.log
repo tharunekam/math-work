@@ -1,0 +1,2022 @@
+W11DevelopmentConditionalNoNineAdapter.lean:59:41: warning: Try `simp at hd` instead of `simpa using hd`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+W11DevelopmentConditionalNoNineAdapter.lean:85:44: error: unsolved goals
+L H i : ℕ
+hl : 1 ≤ L
+hh : H ≤ 9
+⊢ ((((if 10 - ↑H = ↑i then 1 else 0) - if 9 - ↑H = ↑i then 1 else 0) + if ↑L - ↑1 = ↑i then 1 else 0) -
+      if ↑L = ↑i then 1 else 0) =
+    (((if 10 - ↑H = ↑i then 1 else 0) - if 9 - ↑H = ↑i then 1 else 0) + if ↑L - 1 = ↑i then 1 else 0) -
+      if ↑L = ↑i then 1 else 0
+W11DevelopmentConditionalNoNineAdapter.lean:107:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:107:2: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `simp`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+W11DevelopmentConditionalNoNineAdapter.lean:120:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:121:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentConditionalNoNineAdapter.lean:122:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+W11DevelopmentConditionalNoNineAdapter.lean:133:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:134:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentConditionalNoNineAdapter.lean:135:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+W11DevelopmentConditionalNoNineAdapter.lean:146:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:147:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentConditionalNoNineAdapter.lean:141:1111: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 4 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 4 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+      (max (min (↑(h 0) + ↑(h 1)) (↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+        (max (min (↑(h 0) + ↑(h 1) + ↑(h 2)) (↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+          (max (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3)) (↑(h 7) + ↑(h 8) + ↑(h 9)))
+            (max (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4)) (↑(h 8) + ↑(h 9)))
+              (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5)) ↑(h 9))))))
+W11DevelopmentConditionalNoNineAdapter.lean:148:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:148:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:148:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:149:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:159:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:160:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentConditionalNoNineAdapter.lean:154:931: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 5 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 5 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+      (max (min (↑(h 0) + ↑(h 1)) (↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+        (max (min (↑(h 0) + ↑(h 1) + ↑(h 2)) (↑(h 7) + ↑(h 8) + ↑(h 9)))
+          (max (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3)) (↑(h 8) + ↑(h 9)))
+            (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4)) ↑(h 9)))))
+W11DevelopmentConditionalNoNineAdapter.lean:161:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:161:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:161:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:162:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:172:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:173:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentConditionalNoNineAdapter.lean:167:751: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 6 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 6 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+      (max (min (↑(h 0) + ↑(h 1)) (↑(h 7) + ↑(h 8) + ↑(h 9)))
+        (max (min (↑(h 0) + ↑(h 1) + ↑(h 2)) (↑(h 8) + ↑(h 9))) (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3)) ↑(h 9))))
+W11DevelopmentConditionalNoNineAdapter.lean:174:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:174:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:174:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:175:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:185:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:186:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentConditionalNoNineAdapter.lean:180:571: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 7 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 7 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 7) + ↑(h 8) + ↑(h 9)))
+      (max (min (↑(h 0) + ↑(h 1)) (↑(h 8) + ↑(h 9))) (min (↑(h 0) + ↑(h 1) + ↑(h 2)) ↑(h 9)))
+W11DevelopmentConditionalNoNineAdapter.lean:187:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:187:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:187:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:188:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:198:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:199:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentConditionalNoNineAdapter.lean:193:391: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 8 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 8 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 8) + ↑(h 9))) (min (↑(h 0) + ↑(h 1)) ↑(h 9))
+W11DevelopmentConditionalNoNineAdapter.lean:200:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:200:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:200:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:201:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentConditionalNoNineAdapter.lean:211:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentConditionalNoNineAdapter.lean:212:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentConditionalNoNineAdapter.lean:213:4: error: `simp` made no progress
+W11DevelopmentConditionalNoNineAdapter.lean:218:43: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:349:5: warning: Variable name `c0000` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0000
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:350:5: warning: Variable name `c0001` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0001
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:351:5: warning: Variable name `c0002` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0002
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:352:5: warning: Variable name `c0003` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0003
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:353:5: warning: Variable name `c0004` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0004
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:354:5: warning: Variable name `c0005` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0005
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:355:5: warning: Variable name `c0006` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0006
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:356:5: warning: Variable name `c0007` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0007
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:357:5: warning: Variable name `c0008` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0008
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:358:5: warning: Variable name `c0009` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0009
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:359:5: warning: Variable name `c0010` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0010
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:360:5: warning: Variable name `c0011` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0011
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:361:5: warning: Variable name `c0012` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0012
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:362:5: warning: Variable name `c0013` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0013
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:363:5: warning: Variable name `c0014` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0014
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:364:5: warning: Variable name `c0015` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0015
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:365:5: warning: Variable name `c0016` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0016
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:366:5: warning: Variable name `c0017` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0017
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:367:5: warning: Variable name `c0018` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0018
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:368:5: warning: Variable name `c0019` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0019
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:369:5: warning: Variable name `c0020` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0020
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:370:5: warning: Variable name `c0021` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0021
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:371:5: warning: Variable name `c0022` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0022
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:372:5: warning: Variable name `c0023` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0023
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:373:5: warning: Variable name `c0024` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0024
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:374:5: warning: Variable name `c0025` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0025
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:375:5: warning: Variable name `c0026` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0026
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:376:5: warning: Variable name `c0027` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0027
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:377:5: warning: Variable name `c0028` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0028
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:378:5: warning: Variable name `c0029` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0029
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:379:5: warning: Variable name `c0030` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0030
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:380:5: warning: Variable name `c0031` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0031
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:381:5: warning: Variable name `c0032` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0032
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:382:5: warning: Variable name `c0033` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0033
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:383:5: warning: Variable name `c0034` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0034
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:384:5: warning: Variable name `c0035` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0035
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:385:5: warning: Variable name `c0036` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0036
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:386:5: warning: Variable name `c0037` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0037
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:387:5: warning: Variable name `c0038` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0038
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:388:5: warning: Variable name `c0039` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0039
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:389:5: warning: Variable name `c0040` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0040
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:390:5: warning: Variable name `c0041` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0041
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:391:5: warning: Variable name `c0042` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0042
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:392:5: warning: Variable name `c0043` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0043
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:393:5: warning: Variable name `c0044` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0044
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:394:5: warning: Variable name `c0045` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0045
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:395:5: warning: Variable name `c0046` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0046
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:396:5: warning: Variable name `c0047` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0047
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:397:5: warning: Variable name `c0048` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0048
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:398:5: warning: Variable name `c0049` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0049
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:399:5: warning: Variable name `c0050` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0050
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:400:5: warning: Variable name `c0051` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0051
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:401:5: warning: Variable name `c0052` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0052
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:402:5: warning: Variable name `c0053` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0053
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:403:5: warning: Variable name `c0054` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0054
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:404:5: warning: Variable name `c0055` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0055
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:405:5: warning: Variable name `c0056` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0056
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:406:5: warning: Variable name `c0057` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0057
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:407:5: warning: Variable name `c0058` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0058
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:408:5: warning: Variable name `c0059` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0059
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:409:5: warning: Variable name `c0060` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0060
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:410:5: warning: Variable name `c0061` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0061
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:411:5: warning: Variable name `c0062` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0062
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:412:5: warning: Variable name `c0063` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0063
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:413:5: warning: Variable name `c0064` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0064
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:414:5: warning: Variable name `c0065` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0065
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:415:5: warning: Variable name `c0066` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0066
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:416:5: warning: Variable name `c0067` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0067
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:417:5: warning: Variable name `c0068` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0068
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:418:5: warning: Variable name `c0069` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0069
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:419:5: warning: Variable name `c0070` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0070
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:420:5: warning: Variable name `c0071` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0071
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:421:5: warning: Variable name `c0072` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0072
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:422:5: warning: Variable name `c0073` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0073
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:423:5: warning: Variable name `c0074` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0074
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:424:5: warning: Variable name `c0075` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0075
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:425:5: warning: Variable name `c0076` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0076
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:426:5: warning: Variable name `c0077` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0077
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:427:5: warning: Variable name `c0078` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0078
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:428:5: warning: Variable name `c0079` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0079
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:429:5: warning: Variable name `c0080` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0080
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:430:5: warning: Variable name `c0081` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0081
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:431:5: warning: Variable name `c0082` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0082
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:432:5: warning: Variable name `c0083` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0083
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:433:5: warning: Variable name `c0084` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0084
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:434:5: warning: Variable name `c0085` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0085
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:435:5: warning: Variable name `c0086` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0086
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:436:5: warning: Variable name `c0087` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0087
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:437:5: warning: Variable name `c0088` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0088
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:438:5: warning: Variable name `c0089` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0089
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:439:5: warning: Variable name `c0090` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0090
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:440:5: warning: Variable name `c0091` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0091
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:441:5: warning: Variable name `c0092` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0092
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:442:5: warning: Variable name `c0093` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0093
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:443:5: warning: Variable name `c0094` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0094
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:444:5: warning: Variable name `c0095` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0095
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:445:5: warning: Variable name `c0096` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0096
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:446:5: warning: Variable name `c0097` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0097
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:447:5: warning: Variable name `c0098` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0098
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:448:5: warning: Variable name `c0099` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0099
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:449:5: warning: Variable name `c0100` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0100
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:450:5: warning: Variable name `c0101` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0101
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:451:5: warning: Variable name `c0102` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0102
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:452:5: warning: Variable name `c0103` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0103
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:453:5: warning: Variable name `c0104` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0104
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:454:5: warning: Variable name `c0105` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0105
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:455:5: warning: Variable name `c0106` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0106
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:456:5: warning: Variable name `c0107` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0107
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:457:5: warning: Variable name `c0108` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0108
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:458:5: warning: Variable name `c0109` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0109
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:459:5: warning: Variable name `c0110` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0110
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:460:5: warning: Variable name `c0111` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0111
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:461:5: warning: Variable name `c0112` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0112
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:462:5: warning: Variable name `c0113` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0113
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:463:5: warning: Variable name `c0114` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0114
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:464:5: warning: Variable name `c0115` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0115
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:465:5: warning: Variable name `c0116` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0116
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:466:5: warning: Variable name `c0117` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0117
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:467:5: warning: Variable name `c0118` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0118
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:468:5: warning: Variable name `c0119` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0119
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:469:5: warning: Variable name `c0120` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0120
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:470:5: warning: Variable name `c0121` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0121
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:471:5: warning: Variable name `c0122` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0122
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:472:5: warning: Variable name `c0123` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0123
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:473:5: warning: Variable name `c0124` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0124
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:474:5: warning: Variable name `c0125` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0125
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:475:5: warning: Variable name `c0126` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0126
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:476:5: warning: Variable name `c0127` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0127
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:477:5: warning: Variable name `c0128` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0128
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:478:5: warning: Variable name `c0129` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0129
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:479:5: warning: Variable name `c0130` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0130
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:480:5: warning: Variable name `c0131` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0131
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:481:5: warning: Variable name `c0132` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0132
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:482:5: warning: Variable name `c0133` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0133
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:483:5: warning: Variable name `c0134` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0134
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:484:5: warning: Variable name `c0135` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0135
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:485:5: warning: Variable name `c0136` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0136
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:486:5: warning: Variable name `c0137` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0137
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:487:5: warning: Variable name `c0138` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0138
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:488:5: warning: Variable name `c0139` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0139
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:489:5: warning: Variable name `c0140` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0140
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:490:5: warning: Variable name `c0141` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0141
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:491:5: warning: Variable name `c0142` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0142
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:492:5: warning: Variable name `c0143` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0143
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:493:5: warning: Variable name `c0144` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0144
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:494:5: warning: Variable name `c0145` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0145
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:495:5: warning: Variable name `c0146` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0146
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:496:5: warning: Variable name `c0147` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0147
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:497:5: warning: Variable name `c0148` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0148
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:498:5: warning: Variable name `c0149` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0149
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:499:5: warning: Variable name `c0150` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0150
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:500:5: warning: Variable name `c0151` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0151
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:501:5: warning: Variable name `c0152` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0152
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:502:5: warning: Variable name `c0153` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0153
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:503:5: warning: Variable name `c0154` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0154
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:504:5: warning: Variable name `c0155` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0155
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:505:5: warning: Variable name `c0156` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0156
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:506:5: warning: Variable name `c0157` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0157
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:507:5: warning: Variable name `c0158` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0158
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:508:5: warning: Variable name `c0159` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0159
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:509:5: warning: Variable name `c0160` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0160
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:510:5: warning: Variable name `c0161` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0161
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:511:5: warning: Variable name `c0162` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0162
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:512:5: warning: Variable name `c0163` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0163
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:513:5: warning: Variable name `c0164` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0164
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:514:5: warning: Variable name `c0165` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0165
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:515:5: warning: Variable name `c0166` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0166
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:516:5: warning: Variable name `c0167` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0167
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:517:5: warning: Variable name `c0168` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0168
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:518:5: warning: Variable name `c0169` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0169
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:519:5: warning: Variable name `c0170` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0170
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:520:5: warning: Variable name `c0171` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0171
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:521:5: warning: Variable name `c0172` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0172
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:522:5: warning: Variable name `c0173` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0173
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:523:5: warning: Variable name `c0174` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c0174
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨0, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨0, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨1, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨1, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨2, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨2, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨3, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨3, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨4, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨4, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨5, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨5, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨6, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨6, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨7, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨7, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨8, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨8, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:561:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e_1 ≥ 0
+  d_1 ≥ 0
+  d_1 - e_1 ≥ 1
+  c_1 ≥ 0
+  b_1 ≥ 0
+  a_1 ≥ 0
+  z ≥ 0
+  y ≥ 0
+  x ≥ 0
+  w ≥ 0
+  v ≥ 0
+  u ≥ 0
+  t ≥ 1
+  s ≥ 1
+  r ≥ 0
+  q ≥ 0
+  q ≥ 0
+  p ≥ 0
+  p ≥ 0
+  o ≥ 0
+  o ≥ 0
+  m ≥ 0
+  m ≥ 0
+  j ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - q ≤ -1
+  f ≥ 0
+  e ≥ 1
+  d ≥ 1
+  c ≥ 1
+  b ≥ 1
+  0 ≤ a ≤ 1
+  0 ≤ a - f - g - i - j - m - o - p - q - r + u + v + w + x + y + z + a_1 + b_1 + c_1 ≤ 1
+  a + u + v + w + x + y + z + a_1 + b_1 + c_1 ≥ 0
+where
+ a := ↑(l 0)
+ b := ↑(E h L0)
+ c := ↑(E h H0)
+ d := ↑(E k L1)
+ e := ↑(E k H1)
+ f := ↑(k 1)
+ g := ↑(k 2)
+ i := ↑(k 3)
+ j := ↑(k 4)
+ m := ↑(k 5)
+ o := ↑(k 6)
+ p := ↑(k 7)
+ q := ↑(k 8)
+ r := ↑(k 9)
+ s := ↑(E l L2)
+ t := ↑(E l H2)
+ u := ↑(l 1)
+ v := ↑(l 2)
+ w := ↑(l 3)
+ x := ↑(l 4)
+ y := ↑(l 5)
+ z := ↑(l 6)
+ a_1 := ↑(l 7)
+ b_1 := ↑(l 8)
+ c_1 := ↑(l 9)
+ d_1 := ↑(h ((fun i => i) ⟨9, ⋯⟩))
+ e_1 := ↑(k ((fun i => i) ⟨9, ⋯⟩))
+W11DevelopmentConditionalNoNineAdapter.lean:842:4: error: Type mismatch
+  hne'
+has type
+  ↑(k 0) ≠ ↑(h 0) ∨
+    ↑(k 1) ≠ ↑(h 1) ∨
+      ↑(k 2) ≠ ↑(h 2) ∨
+        ↑(k 3) ≠ ↑(h 3) ∨
+          ↑(k 4) ≠ ↑(h 4) ∨ ↑(k 5) ≠ ↑(h 5) ∨ ↑(k 6) ≠ ↑(h 6) ∨ ↑(k 7) ≠ ↑(h 7) ∨ ↑(k 8) ≠ ↑(h 8) ∨ ↑(k 9) ≠ ↑(h 9)
+but is expected to have type
+  ↑(k 0) ≠ ↑(h 0) ∧ True ∨
+    ↑(k 1) ≠ ↑(h 1) ∧ True ∨
+      ↑(k 2) ≠ ↑(h 2) ∧ True ∨
+        ↑(k 3) ≠ ↑(h 3) ∧ True ∨
+          ↑(k 4) ≠ ↑(h 4) ∧ True ∨
+            ↑(k 5) ≠ ↑(h 5) ∧ True ∨
+              ↑(k 6) ≠ ↑(h 6) ∧ True ∨ ↑(k 7) ≠ ↑(h 7) ∧ True ∨ ↑(k 8) ≠ ↑(h 8) ∧ True ∨ ↑(k 9) ≠ ↑(h 9) ∧ True
+W11DevelopmentConditionalNoNineAdapter.lean:843:4: error: Type mismatch
+  hub'
+has type
+  ↑(h 1) ≠ ↑(h 8) ∨ ↑(h 2) ≠ ↑(h 7) ∨ ↑(h 3) ≠ ↑(h 6) ∨ ↑(h 4) ≠ ↑(h 5)
+but is expected to have type
+  ↑(h 1) ≠ ↑(h 8) ∧ True ∨ ↑(h 2) ≠ ↑(h 7) ∧ True ∨ ↑(h 3) ≠ ↑(h 6) ∧ True ∨ ↑(h 4) ≠ ↑(h 5) ∧ True
+W11DevelopmentConditionalNoNineAdapter.lean:848:0: information: W11_DEVELOPMENT_3a677c03f9dc41dc6d43085bc53ea264
+W11DevelopmentConditionalNoNineAdapter.lean:849:0: information: 'MathFleetW11.KaprekarNoNineApplication.noNine_natural' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

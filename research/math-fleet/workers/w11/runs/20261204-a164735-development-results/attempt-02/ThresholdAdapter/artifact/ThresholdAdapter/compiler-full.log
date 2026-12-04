@@ -1,0 +1,257 @@
+W11DevelopmentThresholdAdapter.lean:52:41: warning: Try `simp at hd` instead of `simpa using hd`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+W11DevelopmentThresholdAdapter.lean:78:44: error: unsolved goals
+L H i : ℕ
+hl : 1 ≤ L
+hh : H ≤ 9
+⊢ ((((if 10 - ↑H = ↑i then 1 else 0) - if 9 - ↑H = ↑i then 1 else 0) + if ↑L - ↑1 = ↑i then 1 else 0) -
+      if ↑L = ↑i then 1 else 0) =
+    (((if 10 - ↑H = ↑i then 1 else 0) - if 9 - ↑H = ↑i then 1 else 0) + if ↑L - 1 = ↑i then 1 else 0) -
+      if ↑L = ↑i then 1 else 0
+W11DevelopmentThresholdAdapter.lean:100:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:100:2: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+W11DevelopmentThresholdAdapter.lean:113:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:114:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentThresholdAdapter.lean:115:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+W11DevelopmentThresholdAdapter.lean:126:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:127:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentThresholdAdapter.lean:128:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+W11DevelopmentThresholdAdapter.lean:139:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:140:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentThresholdAdapter.lean:134:1111: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 4 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 4 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+      (max (min (↑(h 0) + ↑(h 1)) (↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+        (max (min (↑(h 0) + ↑(h 1) + ↑(h 2)) (↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+          (max (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3)) (↑(h 7) + ↑(h 8) + ↑(h 9)))
+            (max (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4)) (↑(h 8) + ↑(h 9)))
+              (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5)) ↑(h 9))))))
+W11DevelopmentThresholdAdapter.lean:141:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:141:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:141:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:142:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:152:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:153:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentThresholdAdapter.lean:147:931: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 5 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 5 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+      (max (min (↑(h 0) + ↑(h 1)) (↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+        (max (min (↑(h 0) + ↑(h 1) + ↑(h 2)) (↑(h 7) + ↑(h 8) + ↑(h 9)))
+          (max (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3)) (↑(h 8) + ↑(h 9)))
+            (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4)) ↑(h 9)))))
+W11DevelopmentThresholdAdapter.lean:154:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:154:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:154:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:155:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:165:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:166:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentThresholdAdapter.lean:160:751: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 6 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 6 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)))
+      (max (min (↑(h 0) + ↑(h 1)) (↑(h 7) + ↑(h 8) + ↑(h 9)))
+        (max (min (↑(h 0) + ↑(h 1) + ↑(h 2)) (↑(h 8) + ↑(h 9))) (min (↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3)) ↑(h 9))))
+W11DevelopmentThresholdAdapter.lean:167:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:167:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:167:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:168:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:178:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:179:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentThresholdAdapter.lean:173:571: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 7 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 7 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 7) + ↑(h 8) + ↑(h 9)))
+      (max (min (↑(h 0) + ↑(h 1)) (↑(h 8) + ↑(h 9))) (min (↑(h 0) + ↑(h 1) + ↑(h 2)) ↑(h 9)))
+W11DevelopmentThresholdAdapter.lean:180:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:180:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:180:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:181:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:191:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:192:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentThresholdAdapter.lean:186:391: error: unsolved goals
+n : ℕ
+h : Fin 10 → ℕ
+hw : ∑ j, h j = n
+hsum : n = h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9
+hn : ↑n = ↑(h 0) + ↑(h 1) + ↑(h 2) + ↑(h 3) + ↑(h 4) + ↑(h 5) + ↑(h 6) + ↑(h 7) + ↑(h 8) + ↑(h 9)
+⊢ ↑({x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} | 8 + ↑x < 10}.sup fun j =>
+        min (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with x ≤ j, h x)
+          (∑ x ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} with 8 + ↑j ≤ ↑x, h x)) =
+    max (min (↑(h 0)) (↑(h 8) + ↑(h 9))) (min (↑(h 0) + ↑(h 1)) ↑(h 9))
+W11DevelopmentThresholdAdapter.lean:193:37: warning: This simp argument is unused:
+  max_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_left_comm, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:193:48: warning: This simp argument is unused:
+  max_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:193:63: warning: This simp argument is unused:
+  max_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_eq_left, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:194:6: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := positivity) only [max_assoc, max_left_comm, max_comm, max_eq_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W11DevelopmentThresholdAdapter.lean:204:27: error: Unknown identifier `sup_eq_max`
+W11DevelopmentThresholdAdapter.lean:205:24: error: `recursive` is not a field of structure `Mathlib.Tactic.RingNF.Config`
+W11DevelopmentThresholdAdapter.lean:206:4: error: `simp` made no progress
+W11DevelopmentThresholdAdapter.lean:211:43: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+W11DevelopmentThresholdAdapter.lean:325:0: information: W11_DEVELOPMENT_e54814443aea6e25a23d7dc97984bac1
+W11DevelopmentThresholdAdapter.lean:326:0: information: 'MathFleetW11.KaprekarThresholdAdapter.phase_facts' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
