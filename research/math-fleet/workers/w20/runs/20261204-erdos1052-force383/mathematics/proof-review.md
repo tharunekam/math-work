@@ -1,0 +1,26 @@
+# Erdős 1052: why 383 must occur in this residual support
+
+This note concerns the registered `H2` reduction proved by `OMA.solution`, not the parent Erdős problem. The exact target path and type are recorded in `submissions/clean-single-file.request.json`.
+
+The starting data are a prime `p ≥ 2^200` with `p ≡ 2 (mod 3)`, a finite set `R` of primes at least 107, `127 ∈ R`, and `r ≥ 199` for each other member. The balance is
+
+`(2^p + 1) ∏(r+1) = 2^(p−20) · 1062153 · ∏r`.
+
+The target says `383 ∈ R` and `r ≥ 414` for each member other than 127 and 383.
+
+## Where to read the proof
+
+1. `FleetInitialSupport.no383_root_split` reduces absence of 383 to two unconditional counterexample states, distinguished by membership of 281. The witness carries the residual balance, a reserved prime, and the remaining support. It is not supplied as an outside numerical assumption.
+2. `FleetCertificate.children_sound` shows that a real counterexample at a branch persists at an enumerated child. Select its least residual prime `r`. The balance and divisibility give `r+1 = 2^a d`, where `d` divides the state's odd budget. A proved ratio bound limits `r`. The finite enumeration includes the corresponding `d,a`, and removing `r` gives the child witness. A proposed composite is discarded only through a valid compositeness implication; the argument does not assume that all unmarked candidates are prime.
+3. The leaf proof compares the Euler product required by the balance against an upper bound from terminal primes. Joint odd parts of the terminal costs divide the remaining budget. A singleton token is charged its own price; a composite cost draws on at least two prime tokens. Pure powers of two are handled separately. `Witness.false_of_nonpure_cap` and the two sound leaf tests turn a strictly insufficient bound into an actual contradiction. The fixed-point and cached computations in submitted code are integer inequalities justified by those lemmas.
+4. `FleetCertificate.ForestChunks.no383_initial_absent` and `.with281_initial_absent` apply the branch and leaf proofs to every state. The submitted checker compares each proposed split against the **entire ordered list** returned by the branch function and checks each short group with Lean kernel reduction. Certificate construction and Python replay supply no axioms. `FleetInitialSupport.solution_of_root_exclusions` then rules out absence of 383.
+5. Once 383 is present, product monotonicity in the original balance gives `51539607552 (r+1) ≤ 51664184073 r` for any other `r` except 127. It is false when `r ≤ 413`; `FleetGapAfter383.gap_after_383` gives the required bound.
+
+## Evidence for the two finite cases
+
+| Under 383 absent | Initial tokens | Exponent | Initial lower bound | States | Research checker |
+|---|---|---:|---:|---:|---|
+| 281 absent | 3,3,3,3,31,47,127 | 27 | 414 | 6,889 | [exit 0, 309.509 s](https://github.com/tharunekam/math-work/actions/runs/47305214122) |
+| 281 present | 3,3,3,31,127,281 | 28 | 681 | 39,903 | [exit 0, 1,243.190 s](https://github.com/tharunekam/math-work/actions/runs/47307243733) |
+
+The [exact-signature integration check](https://github.com/tharunekam/math-work/actions/runs/47292796789) establishes that these two exclusions suffice. Both root receipts report only `propext`, `Classical.choice`, and `Quot.sound`. Those are independent research checks. The [clean single-file official run](https://github.com/tharunekam/math-work/actions/runs/47311595894) separately checks the actual 523,852-byte submission (`544367fa520bcea713da7d4be6ce6c1dba28d90dc7aecd70f93e1fe1f06e9ce1`). Its nonce-bound verdict, source hash, clean Git tree, and recorded exit code govern publication.
