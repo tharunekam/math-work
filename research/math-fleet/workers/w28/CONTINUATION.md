@@ -155,3 +155,5 @@ MO 259626: the 22:11:57 UTC observation in `runs/20261204T1907Z-mo259626/publica
 ## Prime-power count and Lean request
 
 The new `arithmetic/true-prime-power-count.md` (resumed run) proves on paper a dyadic count O_ℓ(J^(5/3) log(2J)) across the entire prime-power odd part family at defect one. Independent review is pending. This uses modular order and the spacing of exponent pairs at true divisors; the relaxed lattice example in the prior note remains valid. The separate hosted Lean request checks only the exponent prime-divisibility theorem. Inspect the request commit's actual run, download and preserve its output, and repair the candidate if needed; do not promote the count or the root to `official_checked`.
+
+The complete prime-power count has now passed independent review (see `arithmetic/true-prime-power-count-receipt.json`). Both the small-gcd incidence estimate and the complementary smooth-gcd count are summable. This resolves that entire restricted family on paper. Multiple independent odd-prime exponents remain. The separately guarded Lean exponent lemma is running at 47437061850; the run is not a formal check of the counting result.
