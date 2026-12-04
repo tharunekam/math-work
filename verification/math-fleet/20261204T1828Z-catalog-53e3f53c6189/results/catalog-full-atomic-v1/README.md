@@ -19,7 +19,7 @@ The eight inherited modules are explicitly labeled reused_verified, bound to the
 - Exact raw receipt: 50,390 bytes; SHA-256 d926adb8aa624be0099aba9971917a9ce2c8770cd67ef250636f8f03e83f5ce7.
 - Exact artifact: 79,979,777 bytes; SHA-256 484817499d0ef0730375db073be1bb6040991ef7b1f52a52cbbe09d28a70703d.
 - The authoritative acceptance result is sharded-receipt-readback.json. The legacy fresh-only reader does not understand this mixed-reuse sharded schema and is not used to judge acceptance.
-- compile-ledger.json, audit-coverage.json and required-declarations.txt preserve complete named accounting. artifact-integrity.json preserves the verified artifact member hashes. The separate source and per-group audit records are being committed without compiled binary objects.
+- compile-ledger.json, audit-coverage.json and required-declarations.txt preserve complete named accounting. artifact-integrity.json preserves the verified artifact member hashes. All 79 generated proof source files, 78 raw group-audit logs and 78 bounded group receipts are preserved here, with exact byte/hash indexes. The final 91-report audit is also preserved. Compiled binary objects remain in the hash-verified workflow artifact.
 
 ## Scope
 
