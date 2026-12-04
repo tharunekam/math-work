@@ -1,0 +1,165 @@
+{
+  "checker_commit": "f821b6aec5d23c700cd82c18e23908f4a8f1167e",
+  "checker_repository": "lefttosolve2/open-math-agents",
+  "checks": [
+    {
+      "expected_lint": {
+        "errors": [],
+        "file": "reductions/oeis-a261176.R1.H2.R1.lean",
+        "hypotheses": [
+          "\u2203 f : Fin 11 \u00d7 Fin 11 \u2192 \u2115, Function.Injective f \u2227\n    (\u2200 p, 1 \u2264 f p \u2227 f p \u2264 11 ^ 2) \u2227 cost 11 f \u2264 429467",
+          "\u2200 n : \u2115, 7 \u2264 n \u2192 n \u2264 23 \u2192 n \u2260 11 \u2192\n    \u2203 f : Fin n \u00d7 Fin n \u2192 \u2115, Function.Injective f \u2227\n      (\u2200 p, 1 \u2264 f p \u2227 f p \u2264 n ^ 2) \u2227 cost n f \u2264 data.getD (n - 1) 0"
+        ],
+        "imports": "OMAReductions.R_oeis_a261176_R1",
+        "kind": "open",
+        "module": "OMAReductions.R_oeis_a261176_R1_H2_R1",
+        "needsReduction": "oeis-a261176.R1",
+        "ok": true,
+        "polarity": "proof",
+        "prerequisite": "reductions/oeis-a261176.R1.lean",
+        "problem": "oeis-a261176.R1.H2.R1",
+        "target": "OMA.R_oeis_a261176_R1.H2",
+        "theorem": "OMA.R_oeis_a261176_R1_H2_R1.main",
+        "type": "reduction"
+      },
+      "role": "new_reduction",
+      "source_sha256": "d4abdaaf95ba3d981553cad4b66d5c3a3961744a7576722c11695d3431ff75b7"
+    },
+    {
+      "expected_lint": {
+        "errors": [],
+        "file": "proofs/oeis-a261176.R1.H2.R1.H2.lean",
+        "imports": "OMAReductions.R_oeis_a261176_R1_H2_R1",
+        "kind": "open",
+        "needsReduction": "oeis-a261176.R1.H2.R1",
+        "ok": true,
+        "polarity": "proof",
+        "prerequisite": "reductions/oeis-a261176.R1.H2.R1.lean",
+        "problem": "oeis-a261176.R1.H2.R1.H2",
+        "target": "OMA.R_oeis_a261176_R1_H2_R1.H2",
+        "theorem": "OMA.solution",
+        "type": "step"
+      },
+      "role": "dependent_proof",
+      "source_sha256": "ed98a800dfa00b33a9d3bd3bf03983aaa6f59941a09b98a98b8c4315663dbd15"
+    }
+  ],
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "formal_repository": "google-deepmind/formal-conjectures",
+  "inputs": [
+    {
+      "bytes": 1399,
+      "canonical_blob_at_pin": null,
+      "git_blob": "86a88827d801f60f31fc5148ac97c717f8932351",
+      "input_path": "inputs/reductions/oeis-a261176.R1.H2.R1.lean",
+      "origin": "candidate_reduction",
+      "path": "reductions/oeis-a261176.R1.H2.R1.lean",
+      "sha256": "d4abdaaf95ba3d981553cad4b66d5c3a3961744a7576722c11695d3431ff75b7"
+    },
+    {
+      "bytes": 28060,
+      "canonical_blob_at_pin": null,
+      "git_blob": "ce15549be05b77ed63cbfa622bdb98ad4ef335ea",
+      "input_path": "inputs/proofs/oeis-a261176.R1.H2.R1.H2.lean",
+      "origin": "candidate_proof",
+      "path": "proofs/oeis-a261176.R1.H2.R1.H2.lean",
+      "sha256": "ed98a800dfa00b33a9d3bd3bf03983aaa6f59941a09b98a98b8c4315663dbd15"
+    },
+    {
+      "bytes": 1566,
+      "canonical_blob_at_pin": "36354c75458d96fd7f50b811e7edab17ea4696eb",
+      "git_blob": "36354c75458d96fd7f50b811e7edab17ea4696eb",
+      "input_path": "inputs/statements/oeis-a261176.lean",
+      "origin": "canonical",
+      "path": "statements/oeis-a261176.lean",
+      "sha256": "4eda800772abf671b04d985e54a80f5f52d0d617aa40d91e0028a1eafa3ae9e5"
+    },
+    {
+      "bytes": 4938,
+      "canonical_blob_at_pin": "1960ae229fdca92b4e5ac8331e69124397f61166",
+      "git_blob": "1960ae229fdca92b4e5ac8331e69124397f61166",
+      "input_path": "inputs/reductions/oeis-a261176.R1.lean",
+      "origin": "canonical",
+      "path": "reductions/oeis-a261176.R1.lean",
+      "sha256": "5abe75fa33859fcd581712b36b2245d67219cef027577263af93f98c161e5206"
+    }
+  ],
+  "mode": "checked_reduction_then_dependent_proof",
+  "packet_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/delacorte-layouts",
+  "publication_status": "awaiting_prerequisite",
+  "purpose": "Original official checker: first a new exact reduction, then its dependent explicit finite-layout proof",
+  "runtime": {
+    "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    }
+  },
+  "schema_version": 3,
+  "scope": {
+    "checked_claim": "Explicit upper-bound layouts at orders 7\u201323 except 11",
+    "full_root_solved": false,
+    "new_reduction_remaining_H1": "Order 11 upper bound 429467 remains unresolved; archival layout has 429647",
+    "original_H2_solved": false,
+    "root_remaining_H3": "Universal lower bounds/optimality remain unresolved"
+  },
+  "trusted_checker_files": [
+    {
+      "git_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "path": "data/catalog.json"
+    },
+    {
+      "git_blob": "59b2553869490d189666e27e2829ef474745ade8",
+      "path": "data/extra.json"
+    },
+    {
+      "git_blob": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+      "path": "data/extra2.json"
+    },
+    {
+      "git_blob": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+      "path": "data/extra3.json.gz"
+    },
+    {
+      "git_blob": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+      "path": "data/placeholders.json"
+    },
+    {
+      "git_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+      "path": "tools/check.sh"
+    },
+    {
+      "git_blob": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+      "path": "tools/large_proofs.txt"
+    },
+    {
+      "git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "path": "tools/lint.py"
+    },
+    {
+      "git_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "path": "tools/oma_audit.lean"
+    },
+    {
+      "git_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "path": "tools/oma_stage.lean"
+    },
+    {
+      "git_blob": "a13369755aaf056681e56e446673c55d7fbd145d",
+      "path": "tools/proof_checkout.py"
+    }
+  ],
+  "upstream_merged": false,
+  "workflow_path": ".github/workflows/w11-delacorte-check.yml"
+}
