@@ -1,0 +1,58 @@
+[
+  {
+    "expected_type": "\u2200 (t h w r q : \u2124), -(t + r) \u2264 q \u2192 -w + r \u2264 q + h \u2192 q + h + 2 * (t + r + (q + h)) \u2264 -r \u2192 t + h + 4 * r \u2264 2 * w",
+    "marker_line": 16,
+    "name": "MathFleetW21Rule30.front_certificate_age_bound_int",
+    "nonce": "W21_RULE30_AUDIT_cd8df9370e8abca513101c551ef54f6b",
+    "report_line": 17
+  },
+  {
+    "expected_type": "\u2200 (t : \u2115) (i : \u2124), i < -(t : \u2124) \u2192 _root_.Rule30.state t i = false",
+    "marker_line": 21,
+    "name": "MathFleetW21Rule30.state_eq_false_of_lt_neg_time",
+    "nonce": "W21_RULE30_AUDIT_c6acf9dd0ead4a6c99fd3968703c0051",
+    "report_line": 22
+  },
+  {
+    "expected_type": "\u2200 {lag : Option \u2115} {t : \u2115} {i : \u2124}, _root_.MathFleetW21Rule30.lagProbe lag t i = true \u2192 -((t + _root_.MathFleetW21Rule30.lagRadius lag : \u2115) : \u2124) \u2264 i",
+    "marker_line": 26,
+    "name": "MathFleetW21Rule30.lagProbe_left_support",
+    "nonce": "W21_RULE30_AUDIT_066dd709bcdcf5125e816826f89a995f",
+    "report_line": 27
+  },
+  {
+    "expected_type": "\u2200 {lag : Option \u2115} (t h w : \u2115) (q : \u2124), _root_.MathFleetW21Rule30.lagProbe lag t q = true \u2192 -(w : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2264 q + (h : \u2124) \u2192 q + (h : \u2124) + 2 * ((t : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) + (q + (h : \u2124))) \u2264 -(_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2192 t + h + 4 * _root_.MathFleetW21Rule30.lagRadius lag \u2264 2 * w",
+    "marker_line": 31,
+    "name": "MathFleetW21Rule30.actual_front_certificate_age_bound",
+    "nonce": "W21_RULE30_AUDIT_3734e4a972a85b5cd8312fdd1b2057fe",
+    "report_line": 32
+  },
+  {
+    "expected_type": "\u2200 (p : \u2115), 0 < p \u2192 \u2200 (t : \u2115), _root_.MathFleetW21Rule30.lagBandDifferent p t 0",
+    "marker_line": 36,
+    "name": "MathFleetW21Rule30.lag_band_edge",
+    "nonce": "W21_RULE30_AUDIT_684932aba22cf937d9b7db465b776ee9",
+    "report_line": 37
+  },
+  {
+    "expected_type": "\u2200 (p : \u2115), 0 < p \u2192 \u2200 (m : \u2115), 0 < m \u2192 \u2200 (s : \u2115), \u2203 u : \u2115, s \u2264 u \u2227 u \u2264 s + m \u2227 (_root_.MathFleetW21Rule30.lagBandDifferent p u (2 * m - 1) \u2228 _root_.MathFleetW21Rule30.lagBandDifferent p u (2 * m))",
+    "marker_line": 41,
+    "name": "MathFleetW21Rule30.lag_band_pair_hit",
+    "nonce": "W21_RULE30_AUDIT_8b5eafe037b5f5ed0de3ee8e665de4f8",
+    "report_line": 42
+  },
+  {
+    "expected_type": "\u2200 (hit : \u2115 \u2192 \u2115 \u2192 Prop) [DecidableRel hit], (\u2200 m : \u2115, 1 \u2264 m \u2192 \u2200 a : \u2115, \u2203 t : \u2115, a \u2264 t \u2227 t < a + m + 1 \u2227 hit t m) \u2192 \u2200 (J A : \u2115), 1 \u2264 J \u2192 \u2203 t : \u2115, A \u2264 t \u2227 t < A + 2 ^ J \u2227 J \u2264 2 * ((Finset.Ico 1 (2 ^ J)).filter (hit t)).card",
+    "marker_line": 46,
+    "name": "MathFleetW21Rule30.lag_band_dyadic_count",
+    "nonce": "W21_RULE30_AUDIT_6166257c3bd7ce824ce874ebadfe0eaa",
+    "report_line": 47
+  },
+  {
+    "expected_type": "\u2200 (p J A : \u2115), 0 < p \u2192 1 \u2264 J \u2192 2 * 2 ^ J \u2264 A \u2192 \u2203 t : \u2115, A \u2264 t \u2227 t < A + 2 ^ J \u2227 \u2203 sites : Finset \u2124, J + 2 \u2264 2 * sites.card \u2227 \u2200 i \u2208 sites, -((t + p : \u2115) : \u2124) \u2264 i \u2227 i \u2264 -((t + p : \u2115) : \u2124) + ((2 * ((2 ^ J : \u2115) - 1) : \u2115) : \u2124) \u2227 i < 0 \u2227 _root_.Rule30.state t i \u2260 _root_.Rule30.state (t + p) i",
+    "marker_line": 51,
+    "name": "MathFleetW21Rule30.canonical_all_lags_western_hamming_peak",
+    "nonce": "W21_RULE30_AUDIT_e38d471b2e0e2717d119748027e0f429",
+    "report_line": 52
+  }
+]
