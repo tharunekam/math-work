@@ -26,7 +26,7 @@ The final combined regression run passed **37 tests** at source commit [07db1df8
 
 Two delegated reviewers independently examined the code and tests under the same repository account. Their review is recorded in [verification.json](verification.json). These are code and publication-decision tests; provider writes are mocked.
 
-A separate [official Lean checker run](https://github.com/tharunekam/math-work/actions/runs/47403552628) checks the three first reductions individually against pinned canonical commit `73dd523b64377657f4bfec945569d635342cb89c`. Its raw verdicts must be recorded before claiming a fresh official check. This checkpoint does not claim that run has finished or that any child has landed.
+A separate [official Lean checker run](https://github.com/tharunekam/math-work/actions/runs/47403552628) checks the three first reductions individually against pinned canonical commit `73dd523b64377657f4bfec945569d635342cb89c`. The run succeeded: all three exact reductions passed with only `propext`. [Raw verdicts and ready packets](PUBLICATION.md) are preserved. No new canonical child merge is confirmed.
 
 ## CLI deployment and publication handoff
 
