@@ -5,6 +5,19 @@ OrdinalCardinalRamsey (ω^β) (ω^β) 3. The worker's status is IN_PROGRESS.
 Target.lean still has its two explicit research placeholders. No local helper
 receipt is an official checker result for the full target.
 
+## Current frontier for the three-term case
+
+The target asks for every countable β. The first open exponent is β = ω³, whose graph has order type ω^(ω³). A strictly stronger hypothesis on the graph can give an actual independent full copy there.
+
+| Scope | Verified outcome | Lean declaration |
+|---|---|---|
+| Any countable nonzero γ, α = ω^(ω^γ), in every Lean universe | A triangle-free graph on α has an independent subset of type α inside every full suborder containing no induced pentagon. Every countergraph consequently contains an induced pentagon in every full suborder. | [W19UniversalPentagonRamsey](lean/W19UniversalPentagonRamsey.lean) |
+| A countable principal carrier, a full suborder and a triangle-free graph in the base universe | Absence of even one induced K(k,δ), for a finite k and proper δ, with an increasing δ side inside that suborder yields an independent full copy. | [W19ExcludedOrderedBiclique](lean/W19ExcludedOrderedBiclique.lean) |
+| The first open carrier, ω^(ω³) | The negative Builder outcome yields an independent full copy. A countergraph forces a positive inside edge with at least 6 left cuts and 5 right cuts. Every numerical move on the actual trace lies on the winning sequence within any prescribed infinite reservoir. | [W19BuilderCaseComplete](lean/W19BuilderCaseComplete.lean) and [W19SixCutReservoir](lean/W19SixCutReservoir.lean) |
+| The first limit carrier, ω^(ω^ω) | The negative Builder outcome yields an independent full copy. All outside wins and first branchings directly into leaves are excluded. Mixed inside games with higher crossed branches remain. | [W19LimitBuilderCase](lean/W19LimitBuilderCase.lean), [W19LimitInsideReduction](lean/W19LimitInsideReduction.lean) and [W19MixedLeafSplitExclusion](lean/W19MixedLeafSplitExclusion.lean) |
+
+The 2,461 excluded height-three records consist of one zero-right case and 2,460 distinct explicit table entries. The complete table and its reproducible independent audit are in [the physical key inventory](research-notes/six-cut-inventory/README.md). The [cross-host handoff](finite-model/CROSS_HOST_SUCCESSOR.md) identifies fixed records that escape several sufficient criteria. Increasing the number of checked finite plays alone does not prove the unbounded game. The finite sides and ordered right sides of the forced bicliques can vary across the size parameters.
+
 ## Results that can be used directly
 
 | Hypothesis | Conclusion | Exact checked declaration |

@@ -372,6 +372,12 @@ Run w19-20261204-1237 obtained operations generation six using expected-parent u
 
 `W19SixCutReservoir.failure_iff` strengthens earlier statements: every numerical Builder label on the 6/5-cut witness belongs to the range of the **same** strictly increasing winning sequence, and therefore to the prescribed infinite reservoir H. The earlier theorem only stated containment of the sequence and floor-sorting of the trace separately. The independent physical key inventory found exactly 2,460 explicit entries and one zero-right case handled by its own proof. `W19ExcludedOrderedBiclique.independent` proves a full-order independent subset in a prescribed full suborder if even one finite-side ordered induced biclique is absent; `.height_three` instantiates the first open carrier.
 
+## Every principal countergraph has induced pentagons in every full suborder
+
+`W19UniversalPentagonRamsey.on_full_set` delivers an actual α-type independent subset in any prescribed full suborder of a triangle-free graph containing no induced C5, for α = ω^(ω^γ), every countable γ ≠ 0, in the **same unrestricted Lean universe as the registered theorem**. Its companion `countergraph` reformulates this necessity at the original Ramsey predicate. `W19PrincipalPentagons.centers` gives the stronger geometric statement: a full subset of centers has, over each edge within it, a full set of opposite vertices of actual induced pentagons in the original suborder. At base universe `W19PrincipalPatterns.anchored` chooses one edge whose opposite vertices carry every ordered induced K(k,δ), finite k and proper δ. This substantially strengthens the earlier first-limit-only theorem. It does not rule out countergraphs carrying all of these configurations.
+
+The independent hosted run 47334495027 on 59c6f0188dd0eb1a0675f9b7364ab804adbd5ade completed 226 commands across 222 source inputs. Its exact root set included W19SixCutCountergraph, W19PentagonCommonRanks and W19MixedInsideBCOpening. The narrower 47335219234 queued request was superseded by the six-root 47335778533 replay, which started before this new request.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

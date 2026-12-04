@@ -1,0 +1,3 @@
+import W19UniversalPentagonRamsey
+#print axioms W19UniversalPentagonRamsey.on_full_set
+#print axioms W19UniversalPentagonRamsey.countergraph

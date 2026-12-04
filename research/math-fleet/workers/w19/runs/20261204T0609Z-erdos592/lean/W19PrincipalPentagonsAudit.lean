@@ -1,0 +1,3 @@
+import W19PrincipalPentagons
+#print axioms W19PrincipalPentagons.centers
+#print axioms W19PrincipalPentagons.independent

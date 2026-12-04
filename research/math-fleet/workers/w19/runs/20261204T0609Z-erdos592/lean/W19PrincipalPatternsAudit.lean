@@ -1,0 +1,3 @@
+import W19PrincipalPatterns
+#print axioms W19PrincipalPatterns.anchored
+#print axioms W19PrincipalPatterns.height_three
