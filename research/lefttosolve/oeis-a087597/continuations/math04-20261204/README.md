@@ -4,6 +4,21 @@ The goal is to prove that infinitely many triangular integers have a triangular 
 
 **Status: research in progress.** No full-root candidate, new Lean run, official checker verdict, submission or acceptance is claimed for this continuation.
 
+## Reviewed mathematical progress
+
+The following are ordinary mathematical results with independently reviewed arguments. Their scope is narrower than the infinitude target. The proofs involving Siegel's or Ridout's theorem are not accompanied here by Lean formalizations of those dependencies.
+
+- [Fixed decimal templates](pell/sparse-exponents.md): for any fixed collection of words with affine repetition counts, infinitely many simultaneous triangular successes imply success for every sufficiently large parameter. The proof reduces sparse powers to integral points on a fixed curve. It gives no effective cutoff.
+- [Extremal size](pell/extreme-pell.md) and [lower scale](pell/scale-bound.md): the sharp supremum of D(m)/m for positive integers is 33/70. For each positive epsilon, every sufficiently large triangular input satisfies D(m) > m^(1/2-epsilon); the exponent one half is sharp. These are constraints on possible solutions, not proofs that there are infinitely many.
+- [Fixed crossed recurrences](pell/crossed-closure.md): writing x^2=8m+1 and y^2=8D(m)+1, no one fixed choice of positive u,v and signs s,t can produce an unbounded valid orbit through x'=4u*q*y+s*x, y'=4v*q*x+t*y with q=10^digits(m). Individual extensions can succeed. The proof does not cover a rule whose parameters change between steps.
+- [Exact transfer calculations](construction/variable-width-transfers.md) and [rational endpoint restrictions](cyclic/endpoint-review.md) record additional precisely bounded exclusions and their reproducible computations. A variable-width input example is recorded separately in [variable-word.md](cyclic/variable-word.md); its output has not been proved triangular infinitely often.
+
+The [independent review](independent/pell-and-transfer-review.md) identifies the exact reviewed source hashes and distinguishes mathematical arguments from finite computations. Diagnostic suffix computations and other auxiliary files are research evidence only. Historical W07 helper Lean sources retain their original attribution and their own source hashes. Their existing receipt is referenced rather than represented as a new run.
+
+## Current constructive opening
+
+The earlier W07 work excludes integer-polynomial index families, but it does **not** exclude every genuine denominator-three index P(10^k)/3. Some leading coefficients and endpoint patterns survive; the published cubic, quartic and quintic searches cover specified finite scopes. The current positive investigation seeks an exact polynomial-square identity in an unexcluded class, or a variable-parameter construction outside the fixed crossed recurrence. Finding one candidate still requires a full digit-identity proof, growth, exact statement comparison, and an official same-byte Lean check.
+
 ## Ownership and prior work
 
 This continuation resumed the existing queue row after the earlier W07 hand-back. The claim is `lefttosolve:oeis-a087597`, run `math04-review-20261204`, generation 1, recorded at 2026-12-04T03:04:55Z in operations revision 94, commit `eb9b9818822eb81909988c028e22e2f722cc75e4`. The prior fleet snapshot was revision 1663 at `998060c901f5adb967db71d701d611a90cf17a82`; its target lease and publication intent were null and its head was rechecked immediately before the claim. Current registries determine current ownership.
