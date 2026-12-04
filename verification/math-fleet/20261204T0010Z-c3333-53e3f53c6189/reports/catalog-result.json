@@ -1,0 +1,196 @@
+{
+  "schema": "c3333-catalog-local-recovery-v1",
+  "started_at_utc": "2026-12-04T00:35:14.593852+00:00",
+  "scope": "Previously claimed <=3-hole 17x17 corner catalog completeness only; no full-board/root search.",
+  "source_gist_revision": "495a5e2f373c278093b098f5fce14fea72b1bca0",
+  "math_work_source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+  "total_wall_budget_seconds": 120,
+  "solver_wall_budget_seconds": 60,
+  "per_output_file_limit_bytes": 67108864,
+  "disk_reserve_bytes": 536870912,
+  "network_access": false,
+  "commands": [
+    {
+      "name": "solver",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/53e3f53c6189/c3333-catalog-review/recover_catalog.py",
+        "--solver-child"
+      ],
+      "timeout_seconds": 70,
+      "exit_code": 0,
+      "elapsed_seconds": 1.104577658999915,
+      "stopped_for": null,
+      "stdout": "solver.stdout.log",
+      "stderr": "solver.stderr.log"
+    },
+    {
+      "name": "drat-trim",
+      "command": [
+        "/workspace/scratch/53e3f53c6189/c3333-verifier/drat-trim/drat-trim",
+        "/workspace/scratch/53e3f53c6189/c3333-catalog-review/catalog-proof.cnf",
+        "/workspace/scratch/53e3f53c6189/c3333-catalog-review/catalog-proof.drat",
+        "-i",
+        "-t",
+        "25",
+        "-L",
+        "/workspace/scratch/53e3f53c6189/c3333-catalog-review/catalog-proof.lrat",
+        "-c",
+        "/workspace/scratch/53e3f53c6189/c3333-catalog-review/input-core.cnf"
+      ],
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.9039448280000215,
+      "stopped_for": null,
+      "stdout": "drat-trim.stdout.log",
+      "stderr": "drat-trim.stderr.log"
+    },
+    {
+      "name": "original-rup-checker",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/53e3f53c6189/c3333-catalog-review/source/check_lrat.mjs",
+        "/workspace/scratch/53e3f53c6189/c3333-catalog-review/catalog-proof.cnf",
+        "/workspace/scratch/53e3f53c6189/c3333-catalog-review/catalog-proof.lrat"
+      ],
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "elapsed_seconds": 0.7040397730002041,
+      "stopped_for": null,
+      "stdout": "original-rup-checker.stdout.log",
+      "stderr": "original-rup-checker.stderr.log"
+    }
+  ],
+  "externally_verified": true,
+  "original_positive_rup_checker_passed": true,
+  "official_checked": false,
+  "kernel_checked": false,
+  "full_root_solved": false,
+  "sources": [
+    {
+      "name": "prior_model.py",
+      "frozen_path": "/workspace/scratch/53e3f53c6189/a214294-review/research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/prior_model.py",
+      "frozen_sha256": "2cb74b952b001e58b5a0bdc4ff22fe4d324cbac80eede9f14c92e20bdb8f7643",
+      "copied_published_sha256": "2cb74b952b001e58b5a0bdc4ff22fe4d324cbac80eede9f14c92e20bdb8f7643",
+      "restored_final_crlf_only": false
+    },
+    {
+      "name": "endpoint.py",
+      "frozen_path": "/workspace/scratch/53e3f53c6189/a214294-review/research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/endpoint.py",
+      "frozen_sha256": "9b6ce5ebdd40410f1a1d6fa000804056bdaf9db47175f23c1991180d309ddb22",
+      "copied_published_sha256": "9b6ce5ebdd40410f1a1d6fa000804056bdaf9db47175f23c1991180d309ddb22",
+      "restored_final_crlf_only": false
+    },
+    {
+      "name": "system_geometry.py",
+      "frozen_path": "/workspace/scratch/53e3f53c6189/a214294-review/research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/system_geometry.py",
+      "frozen_sha256": "6bf8715a14e411598f8395dc8d7fe7b5c784edcaaa2c0d4d5761bbee2fe07e45",
+      "copied_published_sha256": "6bf8715a14e411598f8395dc8d7fe7b5c784edcaaa2c0d4d5761bbee2fe07e45",
+      "restored_final_crlf_only": false
+    },
+    {
+      "name": "audit.py",
+      "frozen_path": "/workspace/scratch/53e3f53c6189/a214294-review/research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/audit.py",
+      "frozen_sha256": "7029c1b20d54ccbe325778a9212ae41b3913eb013c90482c355d46781d2b3ce9",
+      "copied_published_sha256": "7029c1b20d54ccbe325778a9212ae41b3913eb013c90482c355d46781d2b3ce9",
+      "restored_final_crlf_only": false
+    },
+    {
+      "name": "check_lrat.mjs",
+      "frozen_path": "/workspace/scratch/53e3f53c6189/a214294-review/research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/check_lrat.mjs",
+      "frozen_sha256": "85148216448a5364afb1f22bdd297cf3298874fe4aa8476568bd3012bd586071",
+      "copied_published_sha256": "fb33a5c3d8b98f5feca0f57d531d069aad219d7f045bb187bd7ca71324541508",
+      "restored_final_crlf_only": true
+    },
+    {
+      "name": "fixed-hashes.json",
+      "frozen_path": "/workspace/scratch/53e3f53c6189/a214294-review/research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/fixed-hashes.json",
+      "frozen_sha256": "b473864683bd3e59688452424b26d405bb951df424973d74722521c091937b5d",
+      "copied_published_sha256": "b473864683bd3e59688452424b26d405bb951df424973d74722521c091937b5d",
+      "restored_final_crlf_only": false
+    },
+    {
+      "name": "local-controls.json",
+      "frozen_path": "/workspace/scratch/53e3f53c6189/a214294-review/research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/local-controls.json",
+      "frozen_sha256": "b67c488c439d8b19c87dbfd61c20f4533512fc408a2c8fb250c078e1a15b23d4",
+      "copied_published_sha256": "b67c488c439d8b19c87dbfd61c20f4533512fc408a2c8fb250c078e1a15b23d4",
+      "restored_final_crlf_only": false
+    }
+  ],
+  "cnf_sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839",
+  "cnf_bytes": 722828,
+  "variables": 2308,
+  "input_clauses": 56519,
+  "legal_placements": 1152,
+  "physical_positive_controls": 662,
+  "geometry_clause_audit_passed": true,
+  "published_old_trimmed_proof_sha256": "be90842516c26b7946084643895ff26427685c0893793cff6431826ff01eefd2",
+  "old_solver": "CaDiCaL 2.1.2",
+  "new_solver": "installed PySAT CaDiCaL 3.0.0; proof-byte equality with old certificate is not required",
+  "solver_result": {
+    "status": "UNSAT_REPORTED_WITH_TRACE",
+    "elapsed_seconds": 0.875114116000077,
+    "limited_calls": 21,
+    "solver": "CaDiCaL 3.0.0 via PySAT cadical300",
+    "python_sat_version": "1.9.dev24",
+    "pysolvers_sha256": "a74dd4a5b1b3959f181514130a12282324841f3a1e934092d4ac3437cc68cd91",
+    "parameters": {
+      "seed": 0,
+      "conflict_budget_per_call": 1500,
+      "with_proof": true
+    },
+    "extra_assumptions": [],
+    "extra_clauses": [],
+    "solver_stats": {
+      "restarts": 1214,
+      "conflicts": 30180,
+      "decisions": 66195,
+      "propagations": 4085754
+    },
+    "proof_format": "binary DRAT",
+    "proof_bytes": 3270129,
+    "proof_sha256": "f268b4e91a68052f746537129a1e82be24b05414b24e17079d773d816c79ed8c",
+    "cnf_sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839",
+    "stopped_for": null,
+    "proof_checked": false
+  },
+  "checker_repository": "https://github.com/marijnheule/drat-trim",
+  "checker_revision": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+  "checker_binary_sha256": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+  "checker_source_sha256": "d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee",
+  "checker_source_modified": false,
+  "rat_lemmas": 0,
+  "original_checker_sha256": "fb33a5c3d8b98f5feca0f57d531d069aad219d7f045bb187bd7ca71324541508",
+  "original_checker_result": {
+    "cnf": "/workspace/scratch/53e3f53c6189/c3333-catalog-review/catalog-proof.cnf",
+    "proof": "/workspace/scratch/53e3f53c6189/c3333-catalog-review/catalog-proof.lrat",
+    "inputClauses": 56519,
+    "derived": 19836,
+    "empty": true
+  },
+  "original_frozen_sources_unchanged": true,
+  "certificate_files": [
+    {
+      "path": "catalog-proof.cnf",
+      "bytes": 722828,
+      "sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839"
+    },
+    {
+      "path": "catalog-proof.drat",
+      "bytes": 3270129,
+      "sha256": "f268b4e91a68052f746537129a1e82be24b05414b24e17079d773d816c79ed8c"
+    },
+    {
+      "path": "catalog-proof.lrat",
+      "bytes": 9135355,
+      "sha256": "cf02ae24978ef32d7808d20ee6757ee9ac489f734fa608b233b90973a06a2cce"
+    },
+    {
+      "path": "input-core.cnf",
+      "bytes": 308129,
+      "sha256": "ff02d0a727a7926baed392922323e0bf89a1b56dc51f37b88eed493f57f1f600"
+    }
+  ],
+  "finished_at_utc": "2026-12-04T00:35:17.517321+00:00",
+  "wall_seconds_including_rebuild": 2.9234616409999035
+}

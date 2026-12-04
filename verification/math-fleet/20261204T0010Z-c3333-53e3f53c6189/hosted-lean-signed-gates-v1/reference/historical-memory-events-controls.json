@@ -1,0 +1,61 @@
+{
+  "kind": "isolated_cgroup_memory_reader_controls",
+  "driver_sha256": "32daa75023027b2641469157ef9ca397a128b8456ab756b336c1e95480617ee7",
+  "helper_source_sha256": "9a212811df7b8e123bb3163821594a6f0a05f2f62e26a0b7b24d08daeaf8b968",
+  "control_script_sha256": "fb9dd28fde8e7e9c08e1593342eb9c2e29231f0fddf82a1fca3a3535bf3fc1a5",
+  "cases": [
+    {
+      "case": "raw_counts_preserved",
+      "passed": true,
+      "result_is_null": false,
+      "read_bound": 4097,
+      "accepted_byte_cap": 4096,
+      "descriptor_closed_if_opened": true
+    },
+    {
+      "case": "unavailable_open",
+      "passed": true,
+      "result_is_null": true,
+      "read_bound": 4097,
+      "accepted_byte_cap": 4096,
+      "descriptor_closed_if_opened": true
+    },
+    {
+      "case": "unavailable_read",
+      "passed": true,
+      "result_is_null": true,
+      "read_bound": 4097,
+      "accepted_byte_cap": 4096,
+      "descriptor_closed_if_opened": true
+    },
+    {
+      "case": "oversized",
+      "passed": true,
+      "result_is_null": true,
+      "read_bound": 4097,
+      "accepted_byte_cap": 4096,
+      "descriptor_closed_if_opened": true
+    },
+    {
+      "case": "invalid_ascii",
+      "passed": true,
+      "result_is_null": true,
+      "read_bound": 4097,
+      "accepted_byte_cap": 4096,
+      "descriptor_closed_if_opened": true
+    },
+    {
+      "case": "empty",
+      "passed": true,
+      "result_is_null": true,
+      "read_bound": 4097,
+      "accepted_byte_cap": 4096,
+      "descriptor_closed_if_opened": true
+    }
+  ],
+  "actual_cgroup_reads": 0,
+  "compiler_invocations": 0,
+  "proof_receipts_created": 0,
+  "acceptance_predicates_exercised_or_modified": false,
+  "scope": "Only optional diagnostic read behavior; no kernel or process-success evidence."
+}

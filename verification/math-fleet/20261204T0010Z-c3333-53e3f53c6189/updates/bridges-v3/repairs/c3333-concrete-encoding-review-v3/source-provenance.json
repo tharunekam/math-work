@@ -1,0 +1,75 @@
+{
+  "kind": "concrete_catalog_compiler_repair_v3",
+  "old_source": {
+    "path": "c3333-concrete-encoding-review-v2/ConcreteCatalog35Review.lean",
+    "bytes": 8055,
+    "sha256": "b58e832c8b344d31dab50b46bd98d3cbb9debd16270e9a676f80f58a410a7123"
+  },
+  "new_source": {
+    "path": "c3333-concrete-encoding-review-v3/ConcreteCatalog35Review.lean",
+    "bytes": 8657,
+    "sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28"
+  },
+  "prior_packet_manifest_sha256": "ee650e9eef4250c3de4858256824b44da9ef04587dc5967d8f99e499a9be98b7",
+  "actual_failure": {
+    "run_id": 47255646826,
+    "evidence_commit": "52c8169a6a2179a7942c6aac32ac6b0111738bde",
+    "request_sha256": "961bc3cb2821b01c70fc5c0206fa3214fd4e8da6f3192e1491b7ef9182ae26b1",
+    "original_receipt_path": "bridge-observations/47255646826/recovered/research-helper-receipt.json",
+    "receipt_copy": "failure-receipt.json",
+    "receipt_bytes": 101923,
+    "receipt_sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e",
+    "helper_check_passed": false,
+    "kernel_compile_success": false,
+    "module_exit_code": 1,
+    "failed_source_sha256": "b58e832c8b344d31dab50b46bd98d3cbb9debd16270e9a676f80f58a410a7123",
+    "errors": [
+      {
+        "v2_line": 158,
+        "occurrences": 4,
+        "actual_compiler_message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 ≤ j ≤ 1\n  0 ≤ i ≤ 1\n  0 ≤ h ≤ 14\n  0 ≤ g ≤ 14\n  15*g + h ≥ 0\n  30*g + 2*h + i ≥ 0\n  0 ≤ f ≤ 1\n  0 ≤ e ≤ 14\n  0 ≤ d ≤ 14\n  15*d + e ≥ 0\n  30*d + 2*e + f ≥ 0\n  -1 ≤ 60*d + 4*e + 2*f - 60*g - 4*h - 2*i - j ≤ 0\nwhere\n d := ↑↑r\n e := ↑↑c\n f := ↑↑a\n g := ↑↑r'\n h := ↑↑c'\n i := ↑↑a'\n j := ↑↑b'"
+      },
+      {
+        "v2_line": 165,
+        "occurrences": 4,
+        "actual_compiler_message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 ≤ e ≤ 16\n  0 ≤ d ≤ 16\n  0 ≤ b ≤ 16\n  -16 ≤ 17*b - 17*d - e ≤ 0\nwhere\n b := ↑↑r\n d := ↑↑r'\n e := ↑↑c'"
+      }
+    ]
+  },
+  "changes": {
+    "proof_bodies": [
+      "internalCode_injective",
+      "holeCode_injective"
+    ],
+    "method": "Prove quadrant equality separately, preserve equal-code same with an explicit quadrant-value equality, derive one Nat coordinate equality at a time, then use nested Prod.ext/Fin.ext."
+  },
+  "theorem_statements_unchanged": true,
+  "definitions_unchanged": true,
+  "other_nine_proof_bodies_unchanged": true,
+  "protected_snapshot_hashes": {
+    "c3333-concrete-encoding-review/ConcreteCatalog35Review.lean": "476d23b8aa53df79aa544065155b8700c025259c41d0304919de4b6875e61eb1",
+    "c3333-concrete-encoding-review/MANIFEST.json": "8662421f34eff09d1ec26cbfb064fbab1d29fcad179ec6a29395825ca9467cef",
+    "c3333-concrete-encoding-review-v2/ConcreteCatalog35Review.lean": "b58e832c8b344d31dab50b46bd98d3cbb9debd16270e9a676f80f58a410a7123",
+    "c3333-concrete-encoding-review-v2/MANIFEST.json": "ee650e9eef4250c3de4858256824b44da9ef04587dc5967d8f99e499a9be98b7",
+    "hosted-lean-review-v4/MANIFEST.json": "a9f0dd2f768d44db94b82382b68fc0949bbe48dfabbefd614991d162cf93e892",
+    "hosted-lean-bridges-v2/MANIFEST.json": "82ec77468481c7e1f5ea3c564d9d8d71cbc9d66beb2903d1a0b1090c5010d200"
+  },
+  "independent_source_reviews": [
+    {
+      "reviewer": "lean_packet_v2",
+      "source_sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+      "result": "Read the exact two proof bodies and diff. No concrete blocker: the q equality subproof isolates only Fin 4 tags; the outer equal-code hypothesis survives, hqv is explicit, and each omega call receives one Nat equality goal with prior digit equalities retained. Prod.ext/Fin.ext nesting matches both nested product types. Statements, definitions and import are identical.",
+      "scope": "Read-only source review, not Lean elaboration or kernel acceptance."
+    }
+  ],
+  "frozen_sources_or_packets_modified": false,
+  "network_used": false,
+  "lean_executed": false,
+  "solver_run": false,
+  "finite_correspondence_audit_rerun": false,
+  "kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "next_required_evidence": "Genuine hosted compilation and eleven axiom reports for this exact V3 source."
+}

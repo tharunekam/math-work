@@ -1,0 +1,164 @@
+{
+  "all_controls_passed": true,
+  "bound_inputs": {
+    "existing_readback": {
+      "bytes": 2910,
+      "path": "hosted-observations/lean-47249685853/receipt-readback.json",
+      "sha256": "85c06b105d5454595d79952853b250722ff9c72bc6711a501eb25bcbde1f6e76"
+    },
+    "hosted_driver": {
+      "bytes": 26253,
+      "path": "hosted-lean-review-v4/run_hosted.py",
+      "sha256": "568507a89e6181f550d4a2e926f52804bfea9dc4e47384ff954b67bea6fe60b3"
+    },
+    "hosted_workflow": {
+      "bytes": 11006,
+      "path": "hosted-lean-review-v4/replay.yml",
+      "sha256": "4a9bda92a323690b2886f53fe28ef30ca97fd1ae9fc9654a353bc850766189bd"
+    },
+    "identity": {
+      "bytes": 378,
+      "path": "hosted-observations/lean-expected-identity.json",
+      "sha256": "68967ceade004fd9e0b11a513193e21ddf35e883b96dce0d0f6113f2aa9d4a43"
+    },
+    "job": {
+      "bytes": 2162,
+      "path": "hosted-observations/lean-job.json",
+      "sha256": "e911b7879d2e2a8513b18feeb3803b772e0ab9250b5ea18d16e7fc9f3a01b0ac"
+    },
+    "real_receipt": {
+      "bytes": 23547,
+      "path": "hosted-observations/lean-47249685853/research-helper-receipt.json",
+      "sha256": "01ba7a25c60f2d254f82a4d0d329ffd3f8dbe1931fca8aaf71bf0f1265416a40"
+    },
+    "request": {
+      "bytes": 9245,
+      "path": "hosted-lean-review-v4/helper-request.json",
+      "sha256": "e6069bc58af0a3211e5579b404f4e1692fce617d9c67820463d77e169c8d3a81"
+    },
+    "run": {
+      "bytes": 14274,
+      "path": "hosted-observations/lean-run.json",
+      "sha256": "0ae82ec5d400bf373155a800a042967a145a69a50005002c3abc9bc487474e1b"
+    }
+  },
+  "control_count": 11,
+  "controls": [
+    {
+      "detail": "Observed job lacks the exact expected head",
+      "name": "missing_raw_job_head_sha",
+      "outcome": "controlled ValueError",
+      "passed": true
+    },
+    {
+      "detail": "Observed run is for another repository",
+      "name": "wrong_repository",
+      "outcome": "controlled ValueError",
+      "passed": true
+    },
+    {
+      "detail": "Unexpected workflow path",
+      "name": "wrong_workflow_path",
+      "outcome": "controlled ValueError",
+      "passed": true
+    },
+    {
+      "detail": "Unexpected workflow attempt",
+      "name": "wrong_run_attempt",
+      "outcome": "controlled ValueError",
+      "passed": true
+    },
+    {
+      "name": "audit_nonzero_exit_despite_success_boolean",
+      "outcome": "failed assessment",
+      "passed": true,
+      "rejected_gate": "audit_compiled"
+    },
+    {
+      "name": "audit_error_and_stop_diagnostics_despite_success_boolean",
+      "outcome": "failed assessment",
+      "passed": true,
+      "rejected_gate": "audit_compiled"
+    },
+    {
+      "name": "audit_source_hash_mismatch",
+      "outcome": "failed assessment",
+      "passed": true,
+      "rejected_gate": "audit_compiled"
+    },
+    {
+      "name": "null_compile_ledger",
+      "outcome": "failed assessment",
+      "passed": true,
+      "rejected_gate": "well_formed_compile_ledger"
+    },
+    {
+      "name": "main_nonobject_run_retains_false_receipt",
+      "outcome": "main returned 1 with false readback held only in memory",
+      "passed": true,
+      "raw_false_receipt_saved_before_assessment": true
+    },
+    {
+      "name": "main_nonobject_job_retains_false_receipt",
+      "outcome": "main returned 1 with false readback held only in memory",
+      "passed": true,
+      "raw_false_receipt_saved_before_assessment": true
+    },
+    {
+      "name": "main_malformed_steps_are_nonacceptance_metadata",
+      "outcome": "main returned 1 with false readback held only in memory",
+      "passed": true,
+      "raw_false_receipt_saved_before_assessment": true
+    }
+  ],
+  "created_utc": "2026-12-04T02:29:19.537611+00:00",
+  "expected_commit": "a965ee1ac49aedfb53bac1c8cfe30328cd0778f1",
+  "fixture_invariants": {
+    "axioms_allowed": false,
+    "exit_code": 1,
+    "finalizer_exit": 1,
+    "full_root_accepted": false,
+    "helper_check_passed": false,
+    "kernel_compile_success": false,
+    "official_checked": false,
+    "official_tools_check_sh_run": false,
+    "pinned_inputs_verified": false,
+    "publication_ready": false
+  },
+  "full_root_accepted": false,
+  "kind": "offline_failure_only_hosted_observer_review",
+  "official_checked": false,
+  "publication_ready": false,
+  "reviewed_source": {
+    "bytes": 11472,
+    "path": "recover_hosted_receipt.py",
+    "sha256": "bfda9bd8c96aeb35dc2d8af001d6c775881e3b2f5a0e1420c4024e65109b4d35"
+  },
+  "schema_version": 1,
+  "scope": {
+    "accepted_fixture_constructed": false,
+    "accepted_receipt_assessed": false,
+    "existing_accepted_readback_use": "Read-only provenance binding; this review did not reproduce or create acceptance.",
+    "existing_real_receipt_use": "Parsed only as the schema-preserving basis for explicitly false in-memory fixtures; never assessed unchanged.",
+    "files_written": [
+      "hosted-observations/OBSERVER_REVIEW.json"
+    ],
+    "lean_executed": false,
+    "limitations": "This is a targeted observer source review and failure-path regression record. It is not independent kernel validation, a complete adversarial audit, or official/full-target acceptance.",
+    "main_failure_paths_exercised_with_memory_only_io": true,
+    "network_used": false,
+    "recovery_output_files_written": false,
+    "sat_search_executed": false,
+    "synthetic_receipt_written": false
+  },
+  "source_review": [
+    "Raw run and job head_sha are mandatory; a missing job head is no longer substituted with the expected commit.",
+    "Mandatory expected-identity input binds repository, branch, workflow name and path, run and job IDs, job name, and run attempt.",
+    "Audit and module rows share strict compile checks, including exit zero, no stop or compiler/JSON errors, source hash, and an olean hash; the audit source hash is derived from the frozen request with the hosted driver construction.",
+    "Malformed compile-ledger structures produce a false gate rather than escaping assessment.",
+    "Exact recovered receipt bytes are preserved before metadata assessment. Nonobject run/job metadata and malformed step entries now produce a controlled failure or safe informational summary.",
+    "V4 delivery intentionally uses request packet_revision 3; no revision discrepancy was found.",
+    "The actual saved job step list is partial. Its completeness flag is informational and is explicitly excluded from acceptance evidence."
+  ],
+  "status": "reported_observer_regressions_closed"
+}

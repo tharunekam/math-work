@@ -1,0 +1,130 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "CounterGates35Review"
+  ],
+  "module_failures": [
+    {
+      "module": "SignedGateAssembly35Review",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47265903145-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/SignedGateAssembly35Review.olean",
+        "/packet/derived/SignedGateAssembly35Review.lean"
+      ],
+      "timeout_seconds": 300,
+      "elapsed_seconds": 3.003056049999998,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "0ca2fd74c7481a1b44dbc01059a00d81d94821e7ba9aa236bd6cace7e8d0adcc",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Invalid field `eval`: The environment does not contain `List.eval`, so it is not possible to project the field `eval` from an expression\n  rest\nof type `List (Literal \u03b1)`",
+          "endPos": {
+            "column": 19,
+            "line": 59
+          },
+          "fileName": "/packet/derived/SignedGateAssembly35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "lean.invalidField._namedError",
+          "pos": {
+            "column": 15,
+            "line": 59
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "02d828e497d3f4f783f25ee261dbb9b0a740bcbe505bc1dedd732190e553c5f2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CounterGates35Review"
+      ]
+    }
+  ],
+  "axiom_reports": 43,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "8f7fbbdefa7b5d1cae2e74b06d4c4b1324b174ef",
+  "run_id": 47265903145,
+  "job_id": 144816319913,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47265903145",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47265903145/job/144816319913",
+  "receipt_bytes": 20622,
+  "receipt_sha256": "6e6faefa2cecef689fae2c4e992142c8d33c0a27ca5d927474f7f7df2f88e056",
+  "input_sha256": {
+    "logs": "c984871a9d01976ad0bde1ec959e9a4481612501c28f9d8424180f9819a2c210",
+    "request": "e056a3eae836da3e65ec081cece3eaac733bd54e6981916b99c84c7d54879a4f",
+    "run": "c9063cfefe355fc27d5e5683ff4753975d8d4b2181ac8970027e96d27247994b",
+    "job": "fe858e3861f4717c40f64df57e2ef4091180691fbad8161f5201507a6f1846c7",
+    "identity": "c100173787e8ee2bd3464707e4117ddfd58cd0b681b0dc6f81f7fd4316bc1ee6"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-signed-gates.yml",
+    "workflow_name": "C3333 signed gate assembly",
+    "job_name": "helpers",
+    "run_id": 47265903145,
+    "job_id": 144816319913,
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}

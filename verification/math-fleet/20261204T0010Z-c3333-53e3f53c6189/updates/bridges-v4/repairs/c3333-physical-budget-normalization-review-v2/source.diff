@@ -1,0 +1,29 @@
+--- c3333-physical-budget-normalization-review/PhysicalBudgetNormalization35Review.lean
++++ c3333-physical-budget-normalization-review-v2/PhysicalBudgetNormalization35Review.lean
+@@ -76,12 +76,23 @@
+   cases g with
+   | identity => exact identity_preserves
+   | rot90 => exact hRT
+-  | rot180 => exact preserves_comp _ _ hRT hRT
++  | rot180 =>
++      change Preserves (fun F =>
++        reflectFamily (transposeFamily (reflectFamily (transposeFamily F))))
++      exact preserves_comp
++        (fun F => reflectFamily (transposeFamily F))
++        (fun F => reflectFamily (transposeFamily F)) hRT hRT
+   | rot270 => exact hTR
+   | reflectRows => exact reflectFamily_preserves
+-  | reflectColumns => exact preserves_comp _ _ transposeFamily_preserves hRT
++  | reflectColumns =>
++      change Preserves (fun F => transposeFamily (reflectFamily (transposeFamily F)))
++      exact preserves_comp transposeFamily
++        (fun F => reflectFamily (transposeFamily F)) transposeFamily_preserves hRT
+   | transpose => exact transposeFamily_preserves
+-  | antiTranspose => exact preserves_comp _ _ reflectFamily_preserves hTR
++  | antiTranspose =>
++      change Preserves (fun F => reflectFamily (transposeFamily (reflectFamily F)))
++      exact preserves_comp reflectFamily
++        (fun F => transposeFamily (reflectFamily F)) reflectFamily_preserves hTR
+ 
+ theorem transform_isPacking (g : BudgetNormalization.D4) (F : Family)
+     (packing : IsPacking 35 F) : IsPacking 35 (transform g F) :=

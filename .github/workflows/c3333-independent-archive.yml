@@ -1,0 +1,54 @@
+name: C3333 independent certificate archive
+on:
+  push:
+    branches:
+      - verification/math-fleet/20261204-c3333-53e3f53c6189
+    paths:
+      - .github/workflows/c3333-independent-archive.yml
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted/run_hosted.py
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted/requirements.txt
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted/clrat_to_drat.c
+permissions:
+  contents: read
+concurrency:
+  group: c3333-independent-archive-53e3f53c6189
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Read the exact verification commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189
+      - name: Read the pinned original mathematical inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d29d7f9d190fbd19a99c676c38194ee0cb184cfe
+          path: repro/a214294-review
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w10/runs/20261203T1455Z-new-math
+      - name: Install exact hashed solver wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --require-hashes --target "$GITHUB_WORKSPACE/repro/review-deps" -r "$GITHUB_WORKSPACE/evidence/verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted/requirements.txt"
+      - name: Reproduce and independently verify the exact CNF certificate
+        timeout-minutes: 28
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 "$GITHUB_WORKSPACE/evidence/verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted/run_hosted.py"
+      - name: Preserve the checked certificate and receipts
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c3333-certificate-${{ github.sha }}
+          path: repro/results/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 90

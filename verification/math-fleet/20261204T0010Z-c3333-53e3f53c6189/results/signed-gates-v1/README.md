@@ -1,0 +1,9 @@
+# Actual completed bridge check
+
+Hosted run [47265903145](https://github.com/tharunekam/math-work/actions/runs/47265903145) checked commit `8f7fbbdefa7b5d1cae2e74b06d4c4b1324b174ef`. Its conclusion is **failure**; strict helper acceptance is **false**. The exact receipt records 43 axiom reports. The downloaded artifact, frozen request, complete compilation ledger, source hashes, successful compiler outputs and logs were independently matched.
+
+The earlier successful ten-module check contains 69 reports. When this 5-module check passes all 54 reports, the union with that original check covers 12 distinct modules and 86 distinct declarations; 37 reports overlap. This comparison does not assert that any other active or unsuccessful packet passed.
+
+These are conditional research helpers. The complete A214294 target is still open: physical interpretation of the strengthened CNF, the full kernel certificate connection and 39 other budget orbits remain. No A214294 official acceptance, publisher-ready marker or target lease is claimed.
+
+Original MO341854 and MO503885 submissions retain their existing publication intents and PRs. Included publication records are exact historical or freshly observed evidence, not an upstream merge assertion.

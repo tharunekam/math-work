@@ -1,0 +1,46 @@
+--- c3333-concrete-encoding-review-v2/ConcreteCatalog35Review.lean
++++ c3333-concrete-encoding-review-v3/ConcreteCatalog35Review.lean
+@@ -152,17 +152,36 @@
+ theorem internalCode_injective :
+     Function.Injective (fun qt : Fin 4 × InternalSlot => internalCode qt.1 qt.2) := by
+   rintro ⟨q, r, c, a, b⟩ ⟨q', r', c', a', b'⟩ same
+-  -- Split only the sparse quadrant digit; the coordinate digits stay symbolic.
+-  fin_cases q <;> fin_cases q' <;>
+-    simp [internalCode] at same <;>
+-    simp only [Prod.mk.injEq, Fin.ext_iff] <;> omega
++  have hq : q = q' := by
++    fin_cases q <;> fin_cases q' <;> first
++      | rfl
++      | exfalso
++        simp [internalCode] at same
++        omega
++  have hqv : q.val = q'.val := congrArg Fin.val hq
++  dsimp [internalCode] at same
++  -- Keep the equal-code hypothesis and expose one arithmetic goal at a time.
++  have hr : r.val = r'.val := by omega
++  have hc : c.val = c'.val := by omega
++  have ha : a.val = a'.val := by omega
++  have hb : b.val = b'.val := by omega
++  exact Prod.ext hq (Prod.ext (Fin.ext hr)
++    (Prod.ext (Fin.ext hc) (Prod.ext (Fin.ext ha) (Fin.ext hb))))
+ 
+ theorem holeCode_injective :
+     Function.Injective (fun qp : Fin 4 × LocalCell => holeCode qp.1 qp.2) := by
+   rintro ⟨q, r, c⟩ ⟨q', r', c'⟩ same
+-  fin_cases q <;> fin_cases q' <;>
+-    simp [holeCode] at same <;>
+-    simp only [Prod.mk.injEq, Fin.ext_iff] <;> omega
++  have hq : q = q' := by
++    fin_cases q <;> fin_cases q' <;> first
++      | rfl
++      | exfalso
++        simp [holeCode] at same
++        omega
++  have hqv : q.val = q'.val := congrArg Fin.val hq
++  dsimp [holeCode] at same
++  have hr : r.val = r'.val := by omega
++  have hc : c.val = c'.val := by omega
++  exact Prod.ext hq (Prod.ext (Fin.ext hr) (Fin.ext hc))
+ 
+ theorem internalCode_ne_holeCode (q q' : Fin 4) (t : InternalSlot) (p : LocalCell) :
+     internalCode q t ≠ holeCode q' p := by

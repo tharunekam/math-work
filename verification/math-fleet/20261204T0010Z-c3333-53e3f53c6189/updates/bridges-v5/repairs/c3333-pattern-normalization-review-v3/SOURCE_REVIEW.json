@@ -1,0 +1,30 @@
+{
+  "kind": "focused_independent_kernel_mode_source_review",
+  "status": "NO_CONCRETE_SOURCE_OR_POLICY_BLOCKER_V3_UNCOMPILED",
+  "reviewer": "/root/direct_rup_witnesses",
+  "source": {
+    "path": "PatternNormalization35Review.lean",
+    "bytes": 34580,
+    "sha256": "43edc5cc8dc98d69f7679093d7dd313c4c139394ba50c4eaec7626700a397162"
+  },
+  "pinned_implementation": {
+    "path": "reference/Lean-Elab-Tactic-Decide.lean",
+    "bytes": 9135,
+    "sha256": "99e84ce67778157e77d7261aa25b64ed72da16e9d1f60031cf2aa26f5ea6ee68"
+  },
+  "findings": [
+    "The pinned cfg.kernel branch calls doKernel, constructs the ordinary mkDecideProof, and synchronously checks it through mkAuxLemma with Elab.async=false before returning the checked lemma constant.",
+    "The nativeEqTrue path is confined to cfg.native, and kernel plus native together is rejected. No new axiom mechanism is introduced by the selected branch.",
+    "The actual source diff contains only fourteen decide-to-decide+kernel options and an explanatory comment; statements, data, 24 reports and14 progress markers remain unchanged.",
+    "preprocessPropToDecide explicitly zeta-reduces the local evenIndex lets used by the existing enumeration proofs.",
+    "The change removes the default doElab whnf pass."
+  ],
+  "limitations": [
+    "This static review does not establish a memory bound, runtime bound, kernel acceptance or a successful hosted run.",
+    "The next actual bounded compile remains the acceptance gate."
+  ],
+  "additional_lookup_performed_by_reviewer": false,
+  "lean_or_tests_executed_by_reviewer": false,
+  "reviewer_edited_source": false,
+  "reading_completed_before_folder_rename": true
+}

@@ -1,0 +1,148 @@
+--- hosted-lean-bridges-v3/run_hosted.py
++++ hosted-lean-bridges-v4/run_hosted.py
+@@ -45,8 +45,8 @@
+     "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+     "PhysicalSymmetry35Review": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+     "BudgetNormalization35Review": "5e30ba167a36dd86e81c455f6cc14ed9be5ea6e43827106c3f451bfc81cbca2d",
+-    "PhysicalBudgetNormalization35Review": "f3187f21f4513d4867f855c73c9444dbe0e0d12f3e872c69ea5e87227b1ca4f1",
+-    "PatternNormalization35Review": "77beb8a805c47507feca3406d9f44eb4b410ca3bedf0403fb9218cad710652ae"
++    "PhysicalBudgetNormalization35Review": "c8fd6b1893ab6d9d58f0e78b1d88a58e5bb116617fc6763cb5a09afe26a2a048",
++    "PatternNormalization35Review": "edecf966208d136bc33127c89062fd1e220c63fcc13d9ab2012b13e0326ad8b9"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -92,7 +92,7 @@
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+ PACKET_KIND = "hosted_lean_bridges"
+-PACKET_REVISION = 3
++PACKET_REVISION = 4
+ THEOREM_COUNT = 189
+ NEW_THEOREM_COUNT = 136
+ DEPENDENCY_THEOREM_COUNT = 53
+@@ -233,7 +233,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated hosted bridge v3 request")
++            "Expected the isolated hosted bridge v4 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -357,6 +357,22 @@
+     return messages, bad_lines
+ 
+ 
++def read_cgroup_memory_events():
++    """Optional bounded raw diagnostics; unavailable data is never a proof gate."""
++    try:
++        descriptor = os.open("/sys/fs/cgroup/memory.events",
++                             os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
++        try:
++            raw = os.read(descriptor, 4097)
++        finally:
++            os.close(descriptor)
++        if not raw or len(raw) > 4096:
++            return None
++        return raw.decode("ascii")
++    except (OSError, UnicodeError):
++        return None
++
++
+ def compile_one(lean, name, source, output, env, cap, deadline):
+     log = output / (name + ".jsonl")
+     stderr_log = output / (name + ".stderr.log")
+@@ -368,10 +384,13 @@
+     remaining = max(0.0, min(cap, deadline - started))
+     stopped = None
+     code = 125
++    memory_before = None
++    memory_after = None
+     with log.open("w") as stdout, stderr_log.open("w") as stderr:
+         if remaining <= 0:
+             stopped = "compile_deadline"
+         else:
++            memory_before = read_cgroup_memory_events()
+             process = subprocess.Popen(command, cwd=source.parent, env=env, stdout=stdout,
+                                        stderr=stderr, start_new_session=True)
+             while process.poll() is None:
+@@ -389,6 +408,7 @@
+                     break
+                 time.sleep(0.2)
+             code = process.wait()
++            memory_after = read_cgroup_memory_events()
+     messages, bad_lines = parse_messages(log)
+     errors = [m for m in messages if m.get("severity") == "error"]
+     success = (code == 0 and stopped is None and not errors and not bad_lines
+@@ -398,7 +418,9 @@
+            "stopped_for": stopped, "kernel_compile_success": success,
+            "source_sha256": sha(source), "compiler_errors": errors,
+            "json_parse_error_lines": bad_lines, "stdout_sha256": sha(log),
+-           "stderr_sha256": sha(stderr_log)}
++           "stderr_sha256": sha(stderr_log),
++           "cgroup_memory_events_before": memory_before,
++           "cgroup_memory_events_after": memory_after}
+     if success:
+         row["olean_sha256"] = sha(object_path)
+     return row
+--- hosted-lean-bridges-v3/replay.yml
++++ hosted-lean-bridges-v4/replay.yml
+@@ -5,23 +5,23 @@
+       - verification/math-fleet/20261204-c3333-53e3f53c6189
+     paths:
+       - .github/workflows/c3333-independent-bridges.yml
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/run_hosted.py
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/run_hosted.sh
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/helper-request.json
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Geometry35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Sinz35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Encoding35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Component35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Projection35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/RegionEncoding35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/ConcreteCatalog35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/CounterGates35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/PhysicalSymmetry35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/BudgetNormalization35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/PhysicalBudgetNormalization35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/PatternNormalization35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/reference/pinned-statement.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/reference/lake-manifest.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/run_hosted.py
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/run_hosted.sh
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/helper-request.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Geometry35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Sinz35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Encoding35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Component35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Projection35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/RegionEncoding35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/ConcreteCatalog35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/CounterGates35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/PhysicalSymmetry35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/BudgetNormalization35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/PhysicalBudgetNormalization35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/PatternNormalization35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/reference/pinned-statement.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/reference/lake-manifest.json
+ permissions:
+   contents: read
+ concurrency:
+@@ -33,7 +33,7 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 80
+     env:
+-      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3
++      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4
+       GIT_OPTIONAL_LOCKS: '0'
+       GIT_TERMINAL_PROMPT: '0'
+       MATHLIB_NO_CACHE_ON_UPDATE: '1'
+@@ -53,7 +53,7 @@
+           path: evidence
+           fetch-depth: 1
+           persist-credentials: false
+-          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3
++          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4
+       - name: Read the original three dependencies at the frozen source commit
+         timeout-minutes: 3
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

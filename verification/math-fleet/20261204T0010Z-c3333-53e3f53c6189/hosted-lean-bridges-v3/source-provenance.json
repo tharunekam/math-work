@@ -1,0 +1,1060 @@
+{
+  "schema_version": 1,
+  "packet_kind": "hosted_lean_bridges",
+  "packet_revision": 3,
+  "status": "FROZEN_PREPARATION_PENDING_REAL_LEAN_RUN",
+  "target": "oeis-a214294",
+  "research_helpers_only": true,
+  "publication_identity": {
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "remote_packet": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3",
+    "workflow_path": ".github/workflows/c3333-independent-bridges.yml"
+  },
+  "runtime_baseline": {
+    "packet": "hosted-lean-bridges-v2",
+    "manifest": {
+      "bytes": 14293,
+      "sha256": "82ec77468481c7e1f5ea3c564d9d8d71cbc9d66beb2903d1a0b1090c5010d200"
+    },
+    "driver": {
+      "bytes": 33149,
+      "sha256": "c48406a261328fea4e00a3dad40a39ffe3283c571216b674bb03da70a5bc1d9a"
+    },
+    "permitted_changes": [
+      "four exact repaired source hash constants",
+      "packet revision 2 to 3",
+      "matching request-validation error label"
+    ],
+    "scheduling_compiler_audit_receipt_acceptance_functions_byte_identical": true,
+    "shell_byte_identical": true,
+    "finalizer_run_sha256": "bdc3343318bd0cad9b16fcfd95c865912e0f4e567281c26ffc6cd9d0ccdc84ec",
+    "prior_controls_reused_not_rerun": true
+  },
+  "genuine_failure": {
+    "run_id": 47255646826,
+    "job_id": 144782132065,
+    "evidence_commit": "52c8169a6a2179a7942c6aac32ac6b0111738bde",
+    "receipt_bytes": 101923,
+    "receipt_sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e",
+    "failed_modules": [
+      "ConcreteCatalog35Review",
+      "CounterGates35Review",
+      "PhysicalSymmetry35Review",
+      "BudgetNormalization35Review"
+    ],
+    "skipped_modules": [
+      "PhysicalBudgetNormalization35Review",
+      "PatternNormalization35Review"
+    ],
+    "diagnostic_compiled_modules": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35",
+      "Component35Review",
+      "Projection35Review",
+      "RegionEncoding35Review"
+    ],
+    "diagnostic_audit_scope": "successful_modules_only",
+    "observed_axiom_report_count": 53,
+    "accepted": false
+  },
+  "prior_artifact_integrity_report": {
+    "bytes": 14565,
+    "sha256": "f59efba2080c7c5ae3f71696df0467386148ff213c9e86021def7e2b62d4930d"
+  },
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "declarations": [
+        "Packing35.mem_board",
+        "Packing35.mem_shape",
+        "Packing35.vCells_card",
+        "Packing35.covered_subset",
+        "Packing35.cover_card",
+        "Packing35.area",
+        "Packing35.packing_subset",
+        "Packing35.exact_fifteen_subpacking",
+        "Packing35.anchor_orient_injective",
+        "Packing35.slot_inj",
+        "Packing35.slot_legal",
+        "Packing35.shape_representable",
+        "Packing35.select_compatible",
+        "Packing35.projection_covers",
+        "Packing35.projection_holes",
+        "Packing35.upper_of_finite_bound",
+        "Packing35.disproof_of_finite_bound",
+        "Packing35.disproof_of_exact_hole_refutation",
+        "Packing35.code_point",
+        "Packing35.point_inside",
+        "Packing35.pointCode_inj",
+        "Packing35.encodedHoles_card",
+        "Packing35.mem_encodedHoles"
+      ],
+      "bytes": 9201,
+      "original_path": "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/Geometry35.lean",
+      "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+      "source_repository": "tharunekam/math-work",
+      "local_review_source": "hosted-lean-review-v4/derived/Geometry35.lean",
+      "source_status": "previously_compiled_in_exact_v4_hosted_run",
+      "previous_hosted_run_id": 47249685853,
+      "previous_receipt_sha256": "01ba7a25c60f2d254f82a4d0d329ffd3f8dbe1931fca8aaf71bf0f1265416a40",
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": []
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "declarations": [
+        "Packing35.prefix_succ",
+        "Packing35.prefix_le_total",
+        "Packing35.prefix_mono_succ",
+        "Packing35.counter_seed",
+        "Packing35.counter_carry",
+        "Packing35.counter_step",
+        "Packing35.counter_overflow"
+      ],
+      "bytes": 2315,
+      "original_path": "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/Sinz35.lean",
+      "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+      "source_repository": "tharunekam/math-work",
+      "local_review_source": "hosted-lean-review-v4/derived/Sinz35.lean",
+      "source_status": "previously_compiled_in_exact_v4_hosted_run",
+      "previous_hosted_run_id": 47249685853,
+      "previous_receipt_sha256": "01ba7a25c60f2d254f82a4d0d329ffd3f8dbe1931fca8aaf71bf0f1265416a40",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ]
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "declarations": [
+        "Packing35.slotCode_lt",
+        "Packing35.slotCode_inj",
+        "Packing35.varCode_inj",
+        "Packing35.slotsAt_iff",
+        "Packing35.Primitive.physical",
+        "Packing35.formula_physical",
+        "Packing35.disproof_of_unsat"
+      ],
+      "bytes": 7868,
+      "original_path": "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/Encoding35.lean",
+      "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+      "source_repository": "tharunekam/math-work",
+      "local_review_source": "hosted-lean-review-v4/derived/Encoding35.lean",
+      "source_status": "previously_compiled_in_exact_v4_hosted_run",
+      "previous_hosted_run_id": 47249685853,
+      "previous_receipt_sha256": "01ba7a25c60f2d254f82a4d0d329ffd3f8dbe1931fca8aaf71bf0f1265416a40",
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ]
+    },
+    {
+      "name": "Component35Review",
+      "source": "derived/Component35Review.lean",
+      "bytes": 2684,
+      "sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+      "declarations": [
+        "Packing35.ComponentReview.uncovered_of_closed_small",
+        "Packing35.ComponentReview.subset_holes_of_closed_small",
+        "Packing35.ComponentReview.impossible_of_catalog_separator"
+      ],
+      "source_commit": null,
+      "local_review_source": "hosted-lean-review-v4/derived/Component35Review.lean",
+      "source_status": "previously_compiled_in_exact_v4_hosted_run",
+      "previous_hosted_run_id": 47249685853,
+      "previous_receipt_sha256": "01ba7a25c60f2d254f82a4d0d329ffd3f8dbe1931fca8aaf71bf0f1265416a40",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_imports": []
+    },
+    {
+      "name": "Projection35Review",
+      "source": "derived/Projection35Review.lean",
+      "bytes": 5589,
+      "sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+      "declarations": [
+        "Packing35.ProjectionReview.project_subset",
+        "Packing35.ProjectionReview.project_isPacking",
+        "Packing35.ProjectionReview.project_covers",
+        "Packing35.ProjectionReview.regionHoles_eq",
+        "Packing35.ProjectionReview.packing_tile_size",
+        "Packing35.ProjectionReview.region_covered_or_hole",
+        "Packing35.ProjectionReview.region_hole_or_unique_tile",
+        "Packing35.ProjectionReview.impossible_of_physical_catalog_separator"
+      ],
+      "source_commit": null,
+      "local_review_source": "hosted-lean-review-v4/derived/Projection35Review.lean",
+      "source_status": "previously_compiled_in_exact_v4_hosted_run",
+      "previous_hosted_run_id": 47249685853,
+      "previous_receipt_sha256": "01ba7a25c60f2d254f82a4d0d329ffd3f8dbe1931fca8aaf71bf0f1265416a40",
+      "imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "local_imports": [
+        "Geometry35",
+        "Component35Review"
+      ]
+    },
+    {
+      "name": "RegionEncoding35Review",
+      "source": "derived/RegionEncoding35Review.lean",
+      "bytes": 7923,
+      "sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+      "declarations": [
+        "Packing35.RegionEncodingReview.project_tile_representable",
+        "Packing35.RegionEncodingReview.hole_value_iff",
+        "Packing35.RegionEncodingReview.Primitive.physical",
+        "Packing35.RegionEncodingReview.formula_physical",
+        "Packing35.RegionEncodingReview.physical_not_unsat_relabel"
+      ],
+      "source_commit": null,
+      "local_review_source": "hosted-lean-review-v4/derived/RegionEncoding35Review.lean",
+      "source_status": "previously_compiled_in_exact_v4_hosted_run",
+      "previous_hosted_run_id": 47249685853,
+      "previous_receipt_sha256": "01ba7a25c60f2d254f82a4d0d329ffd3f8dbe1931fca8aaf71bf0f1265416a40",
+      "imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Projection35Review",
+        "Encoding35"
+      ]
+    },
+    {
+      "name": "ConcreteCatalog35Review",
+      "source": "derived/ConcreteCatalog35Review.lean",
+      "bytes": 8657,
+      "sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+      "declarations": [
+        "Packing35.ConcreteCatalogReview.mem_allSlots",
+        "Packing35.ConcreteCatalogReview.quadrant_inside",
+        "Packing35.ConcreteCatalogReview.slot_inside",
+        "Packing35.ConcreteCatalogReview.no_cross_spans",
+        "Packing35.ConcreteCatalogReview.quadrant_meeting_split",
+        "Packing35.ConcreteCatalogReview.quadrant_catalog_complete",
+        "Packing35.ConcreteCatalogReview.quadrant_catalog_injective",
+        "Packing35.ConcreteCatalogReview.quadrant_formula_physical",
+        "Packing35.ConcreteCatalogReview.internalCode_injective",
+        "Packing35.ConcreteCatalogReview.holeCode_injective",
+        "Packing35.ConcreteCatalogReview.internalCode_ne_holeCode"
+      ],
+      "source_commit": null,
+      "local_review_source": "c3333-concrete-encoding-review-v3/ConcreteCatalog35Review.lean",
+      "source_status": "corrected_after_actual_bridge_v2_failure_uncompiled",
+      "local_review_manifest": "c3333-concrete-encoding-review-v3/MANIFEST.json",
+      "local_review_manifest_sha256": "a1fe217dc4feb791e7e9077f135f21356b2fe19e644e5c2c0503f6fac79685af",
+      "imports": [
+        "RegionEncoding35Review"
+      ],
+      "local_imports": [
+        "RegionEncoding35Review"
+      ],
+      "previous_source_sha256": "b58e832c8b344d31dab50b46bd98d3cbb9debd16270e9a676f80f58a410a7123",
+      "actual_failed_run_id": 47255646826,
+      "actual_failure_receipt_sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e"
+    },
+    {
+      "name": "CounterGates35Review",
+      "source": "derived/CounterGates35Review.lean",
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+      "declarations": [
+        "Packing35.CounterGatesReview.half_formula_iff",
+        "Packing35.CounterGatesReview.full_formula_iff",
+        "Packing35.CounterGatesReview.half_addition",
+        "Packing35.CounterGatesReview.full_addition",
+        "Packing35.CounterGatesReview.half_extension",
+        "Packing35.CounterGatesReview.full_extension"
+      ],
+      "source_commit": null,
+      "local_review_source": "c3333-counter-gates-review-v2/CounterGates35Review.lean",
+      "source_status": "corrected_after_actual_bridge_v2_failure_uncompiled",
+      "local_review_manifest": "c3333-counter-gates-review-v2/MANIFEST.json",
+      "local_review_manifest_sha256": "4a5d4b20d121e06672135a02301ce629450e63c9eca60c8fa9168111b7d607b9",
+      "imports": [
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Encoding35"
+      ],
+      "previous_source_sha256": "0e67f745aeaff82fbb9d2f537a6fda02e6bcf744c3a4d43deec6da08bbb735d0",
+      "actual_failed_run_id": 47255646826,
+      "actual_failure_receipt_sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e"
+    },
+    {
+      "name": "PhysicalSymmetry35Review",
+      "source": "derived/PhysicalSymmetry35Review.lean",
+      "bytes": 15254,
+      "sha256": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+      "declarations": [
+        "Packing35.PhysicalSymmetryReview.transposeCell_involutive",
+        "Packing35.PhysicalSymmetryReview.flipRow_involutive",
+        "Packing35.PhysicalSymmetryReview.flipRow_inside",
+        "Packing35.PhysicalSymmetryReview.reflectCell_involutive",
+        "Packing35.PhysicalSymmetryReview.cell_injective",
+        "Packing35.PhysicalSymmetryReview.mem_mapTile_iff",
+        "Packing35.PhysicalSymmetryReview.mapTile_twice",
+        "Packing35.PhysicalSymmetryReview.mapTile_injective",
+        "Packing35.PhysicalSymmetryReview.mapTile_card",
+        "Packing35.PhysicalSymmetryReview.mapFamily_card",
+        "Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff",
+        "Packing35.PhysicalSymmetryReview.transpose_mem_board",
+        "Packing35.PhysicalSymmetryReview.reflect_mem_board",
+        "Packing35.PhysicalSymmetryReview.reflectCell_on_board",
+        "Packing35.PhysicalSymmetryReview.rotate90_cell_on_board",
+        "Packing35.PhysicalSymmetryReview.transpose_shape",
+        "Packing35.PhysicalSymmetryReview.reflect_shape",
+        "Packing35.PhysicalSymmetryReview.transpose_legal",
+        "Packing35.PhysicalSymmetryReview.reflect_legal",
+        "Packing35.PhysicalSymmetryReview.mapFamily_isPacking",
+        "Packing35.PhysicalSymmetryReview.transpose_isPacking",
+        "Packing35.PhysicalSymmetryReview.reflect_isPacking",
+        "Packing35.PhysicalSymmetryReview.covered_mapFamily",
+        "Packing35.PhysicalSymmetryReview.holes_mapFamily",
+        "Packing35.PhysicalSymmetryReview.holes_card_mapFamily",
+        "Packing35.PhysicalSymmetryReview.mapTile_inter",
+        "Packing35.PhysicalSymmetryReview.transpose_preserves",
+        "Packing35.PhysicalSymmetryReview.reflect_preserves",
+        "Packing35.PhysicalSymmetryReview.rotate90_preserves",
+        "Packing35.PhysicalSymmetryReview.transpose_corner",
+        "Packing35.PhysicalSymmetryReview.reflect_corner",
+        "Packing35.PhysicalSymmetryReview.regionBudget_mapFamily",
+        "Packing35.PhysicalSymmetryReview.transpose_cornerBudget",
+        "Packing35.PhysicalSymmetryReview.reflect_cornerBudget",
+        "Packing35.PhysicalSymmetryReview.transpose_budgets",
+        "Packing35.PhysicalSymmetryReview.reflect_budgets",
+        "Packing35.PhysicalSymmetryReview.rotate90_budgets"
+      ],
+      "source_commit": null,
+      "local_review_source": "c3333-physical-symmetry-review-v2/PhysicalSymmetry35Review.lean",
+      "source_status": "corrected_after_actual_bridge_v2_failure_uncompiled",
+      "local_review_manifest": "c3333-physical-symmetry-review-v2/MANIFEST.json",
+      "local_review_manifest_sha256": "477a2970eacbcf29e1e6fe231c4bb827e77fe5f683b7f879bbd94720a52f5a65",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "previous_source_sha256": "1f205ce86980814551c859afc1a45f9b9dca3f8b938edaec131e7fa1da02f573",
+      "actual_failed_run_id": 47255646826,
+      "actual_failure_receipt_sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e"
+    },
+    {
+      "name": "BudgetNormalization35Review",
+      "source": "derived/BudgetNormalization35Review.lean",
+      "bytes": 20813,
+      "sha256": "5e30ba167a36dd86e81c455f6cc14ed9be5ea6e43827106c3f451bfc81cbca2d",
+      "declarations": [
+        "Packing35.BudgetNormalization.d4_card",
+        "Packing35.BudgetNormalization.compose_associative",
+        "Packing35.BudgetNormalization.compose_identity",
+        "Packing35.BudgetNormalization.compose_inverse",
+        "Packing35.BudgetNormalization.act_identity",
+        "Packing35.BudgetNormalization.act_compose",
+        "Packing35.BudgetNormalization.act_inverse",
+        "Packing35.BudgetNormalization.squareMap_compose",
+        "Packing35.BudgetNormalization.sourceCorner_geometric",
+        "Packing35.BudgetNormalization.sourceCorner_bijective",
+        "Packing35.BudgetNormalization.sourceCorner_faithful",
+        "Packing35.BudgetNormalization.sourceCorner_preserves_adjacency",
+        "Packing35.BudgetNormalization.total_act",
+        "Packing35.BudgetNormalization.cross_act",
+        "Packing35.BudgetNormalization.admissible_act",
+        "Packing35.BudgetNormalization.admissible_coordinate_bounds",
+        "Packing35.BudgetNormalization.corner_total_add_cross",
+        "Packing35.BudgetNormalization.admissible_finite_lift",
+        "Packing35.BudgetNormalization.enumeration_complete",
+        "Packing35.BudgetNormalization.mem_directed_iff",
+        "Packing35.BudgetNormalization.directed_card",
+        "Packing35.BudgetNormalization.representatives_card",
+        "Packing35.BudgetNormalization.directed_total_counts",
+        "Packing35.BudgetNormalization.representative_total_counts",
+        "Packing35.BudgetNormalization.normalize_has_witness",
+        "Packing35.BudgetNormalization.total_normalize",
+        "Packing35.BudgetNormalization.cross_normalize",
+        "Packing35.BudgetNormalization.representatives_admissible",
+        "Packing35.BudgetNormalization.normalization_check",
+        "Packing35.BudgetNormalization.representatives_fixed",
+        "Packing35.BudgetNormalization.normalization_minimal",
+        "Packing35.BudgetNormalization.normalization_invariant",
+        "Packing35.BudgetNormalization.representative_orbits_disjoint",
+        "Packing35.BudgetNormalization.normalize_mem_representatives",
+        "Packing35.BudgetNormalization.natural_forty_cases",
+        "Packing35.BudgetNormalization.normalization_idempotent",
+        "Packing35.BudgetNormalization.orbit_iff_normalize_eq",
+        "Packing35.BudgetNormalization.normalized_image_exact",
+        "Packing35.BudgetNormalization.c3333_is_representative",
+        "Packing35.BudgetNormalization.c3333_fixed",
+        "Packing35.BudgetNormalization.representatives_erase_c3333_card",
+        "Packing35.BudgetNormalization.remaining_total_counts"
+      ],
+      "source_commit": null,
+      "local_review_source": "c3333-budget-normalization-review-v2/BudgetNormalization35Review.lean",
+      "source_status": "corrected_after_actual_bridge_v2_failure_uncompiled",
+      "local_review_manifest": "c3333-budget-normalization-review-v2/MANIFEST.json",
+      "local_review_manifest_sha256": "0088c3ae7ae534f222deac88ffb203dfe73c372fdb601b8e2939fe55d5206986",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_imports": [],
+      "previous_source_sha256": "d3f53d4f4e2f24434d4e2915e1fb2715b2ff50282f722afc13472d12641cd41c",
+      "actual_failed_run_id": 47255646826,
+      "actual_failure_receipt_sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e"
+    },
+    {
+      "name": "PhysicalBudgetNormalization35Review",
+      "source": "derived/PhysicalBudgetNormalization35Review.lean",
+      "bytes": 9712,
+      "sha256": "f3187f21f4513d4867f855c73c9444dbe0e0d12f3e872c69ea5e87227b1ca4f1",
+      "declarations": [
+        "Packing35.PhysicalBudgetNormalizationReview.identity_preserves",
+        "Packing35.PhysicalBudgetNormalizationReview.transposeFamily_preserves",
+        "Packing35.PhysicalBudgetNormalizationReview.reflectFamily_preserves",
+        "Packing35.PhysicalBudgetNormalizationReview.preserves_comp",
+        "Packing35.PhysicalBudgetNormalizationReview.transform_preserves",
+        "Packing35.PhysicalBudgetNormalizationReview.transform_isPacking",
+        "Packing35.PhysicalBudgetNormalizationReview.transform_card",
+        "Packing35.PhysicalBudgetNormalizationReview.transform_holes_card",
+        "Packing35.PhysicalBudgetNormalizationReview.transform_budgets",
+        "Packing35.PhysicalBudgetNormalizationReview.transform_admissible",
+        "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_budgets",
+        "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_preserves",
+        "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_budget_case",
+        "Packing35.PhysicalBudgetNormalizationReview.physical_normal_form",
+        "Packing35.PhysicalBudgetNormalizationReview.physical_forty_case_reduction",
+        "Packing35.PhysicalBudgetNormalizationReview.physical_fifteen_hole_case_reduction"
+      ],
+      "source_commit": null,
+      "local_review_source": "c3333-physical-budget-normalization-review/PhysicalBudgetNormalization35Review.lean",
+      "source_status": "prepared_uncompiled",
+      "local_review_manifest": "c3333-physical-budget-normalization-review/MANIFEST.json",
+      "local_review_manifest_sha256": "e04a992633fc9428baf0101be4be61d8e00527144ed9e3550bf31df9695bed93",
+      "imports": [
+        "BudgetNormalization35Review",
+        "PhysicalSymmetry35Review"
+      ],
+      "local_imports": [
+        "BudgetNormalization35Review",
+        "PhysicalSymmetry35Review"
+      ]
+    },
+    {
+      "name": "PatternNormalization35Review",
+      "source": "derived/PatternNormalization35Review.lean",
+      "bytes": 31306,
+      "sha256": "77beb8a805c47507feca3406d9f44eb4b410ca3bedf0403fb9218cad710652ae",
+      "declarations": [
+        "Packing35.PatternNormalizationReview.catalogRows_size",
+        "Packing35.PatternNormalizationReview.transposeRows_size",
+        "Packing35.PatternNormalizationReview.catalogIndex_bounded",
+        "Packing35.PatternNormalizationReview.transposeRaw_bounded",
+        "Packing35.PatternNormalizationReview.transposeIndex_involutive",
+        "Packing35.PatternNormalizationReview.transposeIndex_no_fixed",
+        "Packing35.PatternNormalizationReview.representatives_card",
+        "Packing35.PatternNormalizationReview.representatives_lower",
+        "Packing35.PatternNormalizationReview.normalizeIndex_mem",
+        "Packing35.PatternNormalizationReview.pattern_card",
+        "Packing35.PatternNormalizationReview.pattern_bounds",
+        "Packing35.PatternNormalizationReview.pattern_inside",
+        "Packing35.PatternNormalizationReview.pattern_transpose",
+        "Packing35.PatternNormalizationReview.pattern_no_fixed",
+        "Packing35.PatternNormalizationReview.representativeFlags_eq",
+        "Packing35.PatternNormalizationReview.representativeFlag_mem",
+        "Packing35.PatternNormalizationReview.nwHoles_transpose",
+        "Packing35.PatternNormalizationReview.transpose_c3333",
+        "Packing35.PatternNormalizationReview.normalizeFamily_choice",
+        "Packing35.PatternNormalizationReview.normalizeFamily_preserves",
+        "Packing35.PatternNormalizationReview.normalizeFamily_c3333",
+        "Packing35.PatternNormalizationReview.normalizeFamily_pattern",
+        "Packing35.PatternNormalizationReview.physical_pattern_normalization",
+        "Packing35.PatternNormalizationReview.physical_normalization_clause"
+      ],
+      "source_commit": null,
+      "local_review_source": "c3333-pattern-normalization-review/PatternNormalization35Review.lean",
+      "source_status": "prepared_uncompiled",
+      "local_review_manifest": "c3333-pattern-normalization-review/MANIFEST.json",
+      "local_review_manifest_sha256": "9a2a45e2c4757daf74dd7a03d62e1abdc95990e195c0f10c48c433e7a496737c",
+      "imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "local_imports": [
+        "PhysicalSymmetry35Review"
+      ]
+    }
+  ],
+  "module_count": 12,
+  "new_module_count": 6,
+  "repaired_module_count": 4,
+  "new_theorem_count": 136,
+  "dependency_theorem_count": 53,
+  "total_theorem_count": 189,
+  "bounds": {
+    "absolute_compile_seconds": 1500,
+    "module_window_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "reserve_disk_bytes": 536870912,
+    "unchanged_from_v2": true
+  },
+  "offline_review_references": {
+    "reference/BudgetNormalization35Review-MANIFEST.json": {
+      "bytes": 2341,
+      "sha256": "0becb2aa9f0f96f2b4d447d57721dc648ed62af2a59c8d2b016b6e41fd9bbe17"
+    },
+    "reference/BudgetNormalization35Review-STATIC_REVIEW.json": {
+      "bytes": 2225,
+      "sha256": "d73325320c36cac89c463c95134187597917c7a3b08ea4c9d11388d6e7cb5bbb"
+    },
+    "reference/BudgetNormalization35Review-bridge-v2-source.lean": {
+      "bytes": 20581,
+      "sha256": "d3f53d4f4e2f24434d4e2915e1fb2715b2ff50282f722afc13472d12641cd41c"
+    },
+    "reference/BudgetNormalization35Review-declaration-inventory.json": {
+      "bytes": 2694,
+      "sha256": "c185e77f71d6bd6c9aca5b69c7b54b9d1b5f0e1c3904ce548b441802205fafc8"
+    },
+    "reference/BudgetNormalization35Review-repaired-MANIFEST.json": {
+      "bytes": 2023,
+      "sha256": "0088c3ae7ae534f222deac88ffb203dfe73c372fdb601b8e2939fe55d5206986"
+    },
+    "reference/BudgetNormalization35Review-repaired-STATIC_REVIEW.json": {
+      "bytes": 1221,
+      "sha256": "eb54cec424e30ed1add960df723e5a99ac0ab574bf7c8c3e045c1bb79747a19d"
+    },
+    "reference/BudgetNormalization35Review-repaired-source-provenance.json": {
+      "bytes": 3901,
+      "sha256": "16f26fea6040524ccd24346cd7d5c9828a37e78b2501d0b2ce53742963b3a1ce"
+    },
+    "reference/BudgetNormalization35Review-repaired-source.diff": {
+      "bytes": 856,
+      "sha256": "499d9026d7ed7fa1d056e54ba2d5b8597e27840e7125754e704e2414be255195"
+    },
+    "reference/BudgetNormalization35Review-source-provenance.json": {
+      "bytes": 3171,
+      "sha256": "2b8fd12813a4a59753702e8f1961a3c08bf01531cc1ad96584f8925d3bad1360"
+    },
+    "reference/ConcreteCatalog35Review-bridge-v2-source.lean": {
+      "bytes": 8055,
+      "sha256": "b58e832c8b344d31dab50b46bd98d3cbb9debd16270e9a676f80f58a410a7123"
+    },
+    "reference/ConcreteCatalog35Review-repaired-MANIFEST.json": {
+      "bytes": 1942,
+      "sha256": "a1fe217dc4feb791e7e9077f135f21356b2fe19e644e5c2c0503f6fac79685af"
+    },
+    "reference/ConcreteCatalog35Review-repaired-STATIC_REVIEW.json": {
+      "bytes": 2151,
+      "sha256": "6f9d2010f9061eb8713356e11654b55d8400aadf75d76b217d44613d132fa3aa"
+    },
+    "reference/ConcreteCatalog35Review-repaired-source-provenance.json": {
+      "bytes": 4397,
+      "sha256": "efceee89bfbe003ade13de996bdf329e70a0e8ebb8768ab6c47fe7ed14851cf7"
+    },
+    "reference/ConcreteCatalog35Review-repaired-source.diff": {
+      "bytes": 1916,
+      "sha256": "c47d77a402dfb50c2030cedfa3fefe3e6b23c0d33a85052f1c126809a00d4cb1"
+    },
+    "reference/ConcreteCatalog35Review-v1-CONCRETE_REVIEW.json": {
+      "bytes": 6327,
+      "sha256": "97fecc0da55e58fdd54e66c3dcabeacd635e601513da24d033a892058ba006c7"
+    },
+    "reference/ConcreteCatalog35Review-v1-MANIFEST.json": {
+      "bytes": 2523,
+      "sha256": "8662421f34eff09d1ec26cbfb064fbab1d29fcad179ec6a29395825ca9467cef"
+    },
+    "reference/ConcreteCatalog35Review-v1-STATIC_REVIEW.json": {
+      "bytes": 1302,
+      "sha256": "cbaefbe678cd8f1c92e20fa30e3103f2c642146563b070938a4f2423705f98ad"
+    },
+    "reference/ConcreteCatalog35Review-v1-source-provenance.json": {
+      "bytes": 7201,
+      "sha256": "fb6d1d0d3a829cd0b08ec8bafd3c243fc3f1318e90747f702de63d4ebbd0e48c"
+    },
+    "reference/ConcreteCatalog35Review-v1-source.lean": {
+      "bytes": 7881,
+      "sha256": "476d23b8aa53df79aa544065155b8700c025259c41d0304919de4b6875e61eb1"
+    },
+    "reference/ConcreteCatalog35Review-v2-MANIFEST.json": {
+      "bytes": 1941,
+      "sha256": "ee650e9eef4250c3de4858256824b44da9ef04587dc5967d8f99e499a9be98b7"
+    },
+    "reference/ConcreteCatalog35Review-v2-STATIC_REVIEW.json": {
+      "bytes": 2284,
+      "sha256": "fd617d06d0dd3844752a1c75d2f4ab43fd35316e4caec787eec362941657d5e9"
+    },
+    "reference/ConcreteCatalog35Review-v2-source-provenance.json": {
+      "bytes": 8535,
+      "sha256": "38546dbad4dc20c5fb1262dac50f1e221c23bb8e9f1ed54cfe49fb7e8001c942"
+    },
+    "reference/ConcreteCatalog35Review-v2-source.diff": {
+      "bytes": 2038,
+      "sha256": "e3ba1c2b9a4255c08726a16d52d6ffafcb924ecd05cdff869a731e522433f2c2"
+    },
+    "reference/CounterGates35Review-MANIFEST.json": {
+      "bytes": 985,
+      "sha256": "e4acf3aa4ffa41a4a23648913bbcde3d4e931a11e465a6f9337b1f21e7cd7b9d"
+    },
+    "reference/CounterGates35Review-bridge-v2-source.lean": {
+      "bytes": 3903,
+      "sha256": "0e67f745aeaff82fbb9d2f537a6fda02e6bcf744c3a4d43deec6da08bbb735d0"
+    },
+    "reference/CounterGates35Review-gate-tables.json": {
+      "bytes": 11820,
+      "sha256": "dafe432d0fb27c1efbec48bbd459d6cc6d4d45b009216cd136b7bbb52280d400"
+    },
+    "reference/CounterGates35Review-repaired-MANIFEST.json": {
+      "bytes": 2189,
+      "sha256": "4a5d4b20d121e06672135a02301ce629450e63c9eca60c8fa9168111b7d607b9"
+    },
+    "reference/CounterGates35Review-repaired-repair-provenance.json": {
+      "bytes": 969,
+      "sha256": "1c71e530f8080c04bc2b6246dc8df28cabad02d3024da9e2a05b0983cbb5ac43"
+    },
+    "reference/CounterGates35Review-repaired-source.diff": {
+      "bytes": 1818,
+      "sha256": "1930ccadd00b1710c1232ff83590d5e2d9b81b4e3b063effac494264b0480500"
+    },
+    "reference/CounterGates35Review-source-provenance.json": {
+      "bytes": 871,
+      "sha256": "e6347a4c83afd7768c7a022afadbd6fcd20e52538659a83d7c119eb940ab8bf7"
+    },
+    "reference/PatternNormalization35Review-MANIFEST.json": {
+      "bytes": 3624,
+      "sha256": "9a2a45e2c4757daf74dd7a03d62e1abdc95990e195c0f10c48c433e7a496737c"
+    },
+    "reference/PatternNormalization35Review-STATIC_REVIEW.json": {
+      "bytes": 9563,
+      "sha256": "fa440146db994a1fc8b192e441a251094d7e6f261bf6362792b193d8a190df81"
+    },
+    "reference/PatternNormalization35Review-TABLE_AUDIT.json": {
+      "bytes": 4213,
+      "sha256": "fc126718c8c6532f3e44dc2c71b4c54ce76218a13fc1ef09ebdbce2765cfffe3"
+    },
+    "reference/PatternNormalization35Review-source-provenance.json": {
+      "bytes": 11060,
+      "sha256": "c707c3f16c12fa76a5f910155ad2682d1eb9eeb458a580dc8541713189ee1359"
+    },
+    "reference/PhysicalBudgetNormalization35Review-MANIFEST.json": {
+      "bytes": 2102,
+      "sha256": "e04a992633fc9428baf0101be4be61d8e00527144ed9e3550bf31df9695bed93"
+    },
+    "reference/PhysicalBudgetNormalization35Review-SOURCE_REVIEW.json": {
+      "bytes": 1006,
+      "sha256": "cece69343cbd9fa83dcfa96b56139f62f20eb1d5e992bb599d7c60e69cbf7acc"
+    },
+    "reference/PhysicalBudgetNormalization35Review-STATIC_REVIEW.json": {
+      "bytes": 1849,
+      "sha256": "abe8e9983fc48e9e0856aeca4e2097a6b49d61b097f6fa9c181ae2dd0d1fcd9e"
+    },
+    "reference/PhysicalBudgetNormalization35Review-declaration-inventory.json": {
+      "bytes": 1418,
+      "sha256": "2b9d5fd89a7a17790994d8116c2e3bea028c52bf4b35086a76c980781c30268b"
+    },
+    "reference/PhysicalBudgetNormalization35Review-source-provenance.json": {
+      "bytes": 2972,
+      "sha256": "c88f92e77f18b0c3b745a7b572abe81f9e35d3b1660bf819514537d5f27021f5"
+    },
+    "reference/PhysicalSymmetry35Review-MANIFEST.json": {
+      "bytes": 2018,
+      "sha256": "1df116be334afb515a4dc1f1518366cd7f492b426b5a50ff0d7ed290394b1e9e"
+    },
+    "reference/PhysicalSymmetry35Review-STATIC_REVIEW.json": {
+      "bytes": 4717,
+      "sha256": "4124c2ac082e56cb09d49aa458a61efc825291945a509a84a21c313051e82bd1"
+    },
+    "reference/PhysicalSymmetry35Review-bridge-v2-source.lean": {
+      "bytes": 15185,
+      "sha256": "1f205ce86980814551c859afc1a45f9b9dca3f8b938edaec131e7fa1da02f573"
+    },
+    "reference/PhysicalSymmetry35Review-finite-audit.json": {
+      "bytes": 8139,
+      "sha256": "06809bc8188d10e078852633d224824e243403bc618c26866b52efb6c9b959c9"
+    },
+    "reference/PhysicalSymmetry35Review-repaired-MANIFEST.json": {
+      "bytes": 3252,
+      "sha256": "477a2970eacbcf29e1e6fe231c4bb827e77fe5f683b7f879bbd94720a52f5a65"
+    },
+    "reference/PhysicalSymmetry35Review-repaired-STATIC_REVIEW.json": {
+      "bytes": 3286,
+      "sha256": "b1d14a3853eed90541eab063eb29cbda49c30335b463876258e11e3cb6c9e346"
+    },
+    "reference/PhysicalSymmetry35Review-repaired-source-provenance.json": {
+      "bytes": 9444,
+      "sha256": "ddb74cf365e056a40ca11575c920d41bc03bf3de4ba565c0ad470a5c3a85d6fd"
+    },
+    "reference/PhysicalSymmetry35Review-repaired-source.diff": {
+      "bytes": 931,
+      "sha256": "318a79f987a8a5be245af63d2d6259d99190ff60bbcba8de0876bee837e14028"
+    },
+    "reference/PhysicalSymmetry35Review-source-provenance.json": {
+      "bytes": 5447,
+      "sha256": "d9a34700a5909422795bd7aacf9a253eba61f306446297ca455d38b1266bf3c5"
+    },
+    "reference/external-counter-network-MANIFEST.json": {
+      "bytes": 1969,
+      "sha256": "22b8b87579180959f6221234cb86e720650e00b8a7923b006182670f8434a8e4"
+    },
+    "reference/external-counter-network-NETWORK_REVIEW.json": {
+      "bytes": 2700,
+      "sha256": "9276346c77675ed357ea2f5a20882cedc8e3e11c28f5cfa0a8d1911545ac9956"
+    },
+    "reference/external-counter-network-UNIVERSAL_ARGUMENT.md": {
+      "bytes": 8503,
+      "sha256": "126f3d4ebde4b035f9e15bf370f7283e9dc4b32979f5df8cce0f696c7584c504"
+    },
+    "reference/lake-manifest.json": {
+      "bytes": 3152,
+      "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+    },
+    "reference/pinned-statement.lean": {
+      "bytes": 2838,
+      "sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5"
+    },
+    "reference/prior-bridge-v1-MANIFEST.json": {
+      "bytes": 11142,
+      "sha256": "b3ce29356a326a520a3bc244e8291985e2405376d93a1c249f20a94599830b7a"
+    },
+    "reference/prior-bridge-v1-STATIC_REVIEW.json": {
+      "bytes": 2198,
+      "sha256": "7c24718874a9d94efcd92ea326037179e7a869401c6bc8a92a33d219cc2075dd"
+    },
+    "reference/prior-bridge-v1-failure-identity.json": {
+      "bytes": 381,
+      "sha256": "a2998c30fa4a9a9bd73eb86136aaf1650b330623e05cb0902e884679a8fc6567"
+    },
+    "reference/prior-bridge-v1-failure-job.json": {
+      "bytes": 4441,
+      "sha256": "43591b557afd9588efb66063e5f6c0167e5a21889c1a31d40de2aaaa3897e018"
+    },
+    "reference/prior-bridge-v1-failure-readback.json": {
+      "bytes": 7941,
+      "sha256": "4a31b60fb4e72b5e7f21614709d65c0102e32da1526b56110cf2e0569eda1e65"
+    },
+    "reference/prior-bridge-v1-failure-receipt.json": {
+      "bytes": 27010,
+      "sha256": "546291bbfb8bf779e4a6c478c0b67fd99a6af5dbae9a1931ac50915b72e39996"
+    },
+    "reference/prior-bridge-v1-failure-run.json": {
+      "bytes": 14982,
+      "sha256": "f6b1173ba593c6020a2eca6b9e60aa0ff4dabcb4cd2aa038db0addfa40eba77f"
+    },
+    "reference/prior-bridge-v1-helper-request.json": {
+      "bytes": 21345,
+      "sha256": "4e0ae7fdbe8c81716ce614c29634d81be898820d93478b994a732fd7b1fb9f8d"
+    },
+    "reference/prior-bridge-v1-receipt-console-controls.json": {
+      "bytes": 2084,
+      "sha256": "59e15b0baacd93c731b3db1bfd2a0e131d3575cc0921a9d6ee82d7f96d86bbaf"
+    },
+    "reference/prior-bridge-v1-source-provenance.json": {
+      "bytes": 33687,
+      "sha256": "742d5111e19034278cd0947c914e47d3f980f450671f474518a4cdb0343ac631"
+    },
+    "reference/prior-bridge-v2-MANIFEST.json": {
+      "bytes": 14293,
+      "sha256": "82ec77468481c7e1f5ea3c564d9d8d71cbc9d66beb2903d1a0b1090c5010d200"
+    },
+    "reference/prior-bridge-v2-STATIC_REVIEW.json": {
+      "bytes": 2606,
+      "sha256": "e5531657b29cdca6b7c986ff12314093f320ce3481f2b54e50f0afc07cd1f2d1"
+    },
+    "reference/prior-bridge-v2-artifact-integrity.json": {
+      "bytes": 14565,
+      "sha256": "f59efba2080c7c5ae3f71696df0467386148ff213c9e86021def7e2b62d4930d"
+    },
+    "reference/prior-bridge-v2-check_diagnostic_scheduler.py": {
+      "bytes": 6620,
+      "sha256": "cd57f417775b8c889387d4c897fcfd8d04a83b57d10a6e8fdff75b6294eccf82"
+    },
+    "reference/prior-bridge-v2-check_receipt_console.py": {
+      "bytes": 7402,
+      "sha256": "9f645ee009a503c1e71196757d649a044b46eacf88672485f2793d2def94ee97"
+    },
+    "reference/prior-bridge-v2-diagnostic-scheduler-controls.json": {
+      "bytes": 4808,
+      "sha256": "ec47125d4236f13b2573d9c7e3d1ad8279fa5c015904104ac540082ad3b387de"
+    },
+    "reference/prior-bridge-v2-failure-identity.json": {
+      "bytes": 380,
+      "sha256": "b48a000b09942b0cce9ba0f808d2ac0063b89f26712b1e5060a12ceed5ca7155"
+    },
+    "reference/prior-bridge-v2-failure-job.json": {
+      "bytes": 4440,
+      "sha256": "8eb855b03fc019efd49f40ad241969576c776134718eca7f18243891a9827549"
+    },
+    "reference/prior-bridge-v2-failure-readback.json": {
+      "bytes": 71692,
+      "sha256": "d45da5818de047a36e37d179ee2cb7c8d35b35fa19819bd32d9388ffb1972edb"
+    },
+    "reference/prior-bridge-v2-failure-receipt.json": {
+      "bytes": 101923,
+      "sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e"
+    },
+    "reference/prior-bridge-v2-failure-run.json": {
+      "bytes": 14996,
+      "sha256": "9f6edd9a3d9058cd70a12a34ddba3f6bc6560c224045de0d09141be7c62e5bc4"
+    },
+    "reference/prior-bridge-v2-helper-request.json": {
+      "bytes": 23456,
+      "sha256": "961bc3cb2821b01c70fc5c0206fa3214fd4e8da6f3192e1491b7ef9182ae26b1"
+    },
+    "reference/prior-bridge-v2-receipt-console-controls.json": {
+      "bytes": 2084,
+      "sha256": "517971102c0b98ec9471809fed9129764a4903bfcd3096331709d73fbef85999"
+    },
+    "reference/prior-bridge-v2-source-provenance.json": {
+      "bytes": 39487,
+      "sha256": "9abfe0ad3e29b83d272b39290c442901c15bf7893cea398b5be123f3d01fa267"
+    },
+    "reference/prior-v4-MANIFEST.json": {
+      "bytes": 6511,
+      "sha256": "a9f0dd2f768d44db94b82382b68fc0949bbe48dfabbefd614991d162cf93e892"
+    },
+    "reference/prior-v4-helper-request.json": {
+      "bytes": 9245,
+      "sha256": "e6069bc58af0a3211e5579b404f4e1692fce617d9c67820463d77e169c8d3a81"
+    },
+    "reference/prior-v4-job.json": {
+      "bytes": 2162,
+      "sha256": "e911b7879d2e2a8513b18feeb3803b772e0ab9250b5ea18d16e7fc9f3a01b0ac"
+    },
+    "reference/prior-v4-receipt-console-controls.json": {
+      "bytes": 4628,
+      "sha256": "414ff977f78506b1d678d2b9cbe45b610453eeecd941747a7546ce0d89db1c89"
+    },
+    "reference/prior-v4-research-helper-receipt.json": {
+      "bytes": 23547,
+      "sha256": "01ba7a25c60f2d254f82a4d0d329ffd3f8dbe1931fca8aaf71bf0f1265416a40"
+    },
+    "reference/prior-v4-run.json": {
+      "bytes": 14274,
+      "sha256": "0ae82ec5d400bf373155a800a042967a145a69a50005002c3abc9bc487474e1b"
+    }
+  },
+  "protected_workspace_manifests": [
+    {
+      "path": "hosted-lean-review/MANIFEST.json",
+      "bytes": 3050,
+      "sha256": "9c6dd7588af0e631e1171fad59385bc5585047f364d8fda1f4fbf0cc4e18a7d8"
+    },
+    {
+      "path": "hosted-lean-review-v2/MANIFEST.json",
+      "bytes": 5166,
+      "sha256": "eb1c42a4f6c4a5c44cc938c31ab0b46108f5ce6ee3b18bba7887ec2e7f4632a1"
+    },
+    {
+      "path": "hosted-lean-review-v3/MANIFEST.json",
+      "bytes": 5980,
+      "sha256": "2e4d61abfece2be6b71cc5e3316d94b8ee04a23cfdce8407936d860d0ef2b750"
+    },
+    {
+      "path": "hosted-lean-review-v4/MANIFEST.json",
+      "bytes": 6511,
+      "sha256": "a9f0dd2f768d44db94b82382b68fc0949bbe48dfabbefd614991d162cf93e892"
+    },
+    {
+      "path": "hosted-lean-bridges-v1/MANIFEST.json",
+      "bytes": 11142,
+      "sha256": "b3ce29356a326a520a3bc244e8291985e2405376d93a1c249f20a94599830b7a"
+    },
+    {
+      "path": "hosted-lean-bridges-v2/MANIFEST.json",
+      "bytes": 14293,
+      "sha256": "82ec77468481c7e1f5ea3c564d9d8d71cbc9d66beb2903d1a0b1090c5010d200"
+    },
+    {
+      "path": "final-handoff/HANDOFF-MANIFEST.json",
+      "bytes": 34038,
+      "sha256": "5f6b988a8de98fa851ef81b6b4684d63c240a9e081d46a2aba1e7584598081cf"
+    },
+    {
+      "path": "final-transport/index.json",
+      "bytes": 15456,
+      "sha256": "2d9e49d018868e3d1d82b96d0e3397d577619ddd3048dc7b525fe25515178629"
+    },
+    {
+      "path": "c3333-concrete-encoding-review-v2/MANIFEST.json",
+      "bytes": 1941,
+      "sha256": "ee650e9eef4250c3de4858256824b44da9ef04587dc5967d8f99e499a9be98b7"
+    },
+    {
+      "path": "c3333-counter-gates-review/MANIFEST.json",
+      "bytes": 985,
+      "sha256": "e4acf3aa4ffa41a4a23648913bbcde3d4e931a11e465a6f9337b1f21e7cd7b9d"
+    },
+    {
+      "path": "c3333-physical-symmetry-review/MANIFEST.json",
+      "bytes": 2018,
+      "sha256": "1df116be334afb515a4dc1f1518366cd7f492b426b5a50ff0d7ed290394b1e9e"
+    },
+    {
+      "path": "c3333-budget-normalization-review/MANIFEST.json",
+      "bytes": 2341,
+      "sha256": "0becb2aa9f0f96f2b4d447d57721dc648ed62af2a59c8d2b016b6e41fd9bbe17"
+    },
+    {
+      "path": "c3333-physical-budget-normalization-review/MANIFEST.json",
+      "bytes": 2102,
+      "sha256": "e04a992633fc9428baf0101be4be61d8e00527144ed9e3550bf31df9695bed93"
+    },
+    {
+      "path": "c3333-pattern-normalization-review/MANIFEST.json",
+      "bytes": 3624,
+      "sha256": "9a2a45e2c4757daf74dd7a03d62e1abdc95990e195c0f10c48c433e7a496737c"
+    },
+    {
+      "path": "c3333-concrete-encoding-review-v3/MANIFEST.json",
+      "bytes": 1942,
+      "sha256": "a1fe217dc4feb791e7e9077f135f21356b2fe19e644e5c2c0503f6fac79685af"
+    },
+    {
+      "path": "c3333-counter-gates-review-v2/MANIFEST.json",
+      "bytes": 2189,
+      "sha256": "4a5d4b20d121e06672135a02301ce629450e63c9eca60c8fa9168111b7d607b9"
+    },
+    {
+      "path": "c3333-physical-symmetry-review-v2/MANIFEST.json",
+      "bytes": 3252,
+      "sha256": "477a2970eacbcf29e1e6fe231c4bb827e77fe5f683b7f879bbd94720a52f5a65"
+    },
+    {
+      "path": "c3333-budget-normalization-review-v2/MANIFEST.json",
+      "bytes": 2023,
+      "sha256": "0088c3ae7ae534f222deac88ffb203dfe73c372fdb601b8e2939fe55d5206986"
+    }
+  ],
+  "review_tools": {
+    "review/A214294IndependentHelperAudit.lean": {
+      "bytes": 22466,
+      "sha256": "d12a85906ae427b798f557268f0f24e79e5bfa474919b4af4892ba03c802d0b2"
+    },
+    "review/runtime-changes.diff": {
+      "bytes": 7463,
+      "sha256": "e54709cf8f927ee82b40cf62c0dc2219568187e927a110deb2a8f34f40093478"
+    },
+    "review/static_check.py": {
+      "bytes": 22957,
+      "sha256": "c27e2d5718959d99e9149e6009477ddf44f2eeb2d18f8786a4685bad4b6229f2"
+    }
+  },
+  "prepared_files": {
+    "run_hosted.py": {
+      "bytes": 33149,
+      "sha256": "f1f39e22cf78640e2e17750c8246693eed073488b002a2b55f29b783a5170a27"
+    },
+    "run_hosted.sh": {
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    "replay.yml": {
+      "bytes": 11521,
+      "sha256": "2ac1c7361ab4ca628daac64ae15a6fef15f0b54de74fc0315bfbe661340a720d"
+    },
+    "helper-request.json": {
+      "bytes": 25441,
+      "sha256": "5e22ec7d966e6d835740fae4d8ccf8135ce28c16126c14b5ece5b0e1697a4292"
+    },
+    "README.md": {
+      "bytes": 8335,
+      "sha256": "a8618d6bdca288e46a8ebacf4623d3cbfe0f26d0efbaeec549a590471fe23913"
+    },
+    "SOURCE_REVIEW.md": {
+      "bytes": 6923,
+      "sha256": "82028dc1a231a7a56ea42c5b6f3f0c32157035ce26ada85921b1c42e7af3d8fe"
+    }
+  },
+  "source_reviews": [
+    {
+      "module": "ConcreteCatalog35Review",
+      "reviewers": [
+        "projection_cnf_bridge",
+        "lean_packet_v2",
+        "parent root"
+      ],
+      "scope": "Two actual injectivity proof repairs; no concrete static blocker; no Lean run."
+    },
+    {
+      "module": "CounterGates35Review",
+      "reviewers": [
+        "parent root",
+        "lean_packet_v2",
+        "direct_rup_witnesses"
+      ],
+      "scope": "Exact source diff and pinned Array.all_toList/CNF.eval orientation inspected; no concrete static blocker."
+    },
+    {
+      "module": "PhysicalSymmetry35Review",
+      "reviewers": [
+        "lean_packet_v2",
+        "parent root"
+      ],
+      "scope": "Exact two residual-goal proof repairs; all definitions and 37 statements unchanged."
+    },
+    {
+      "module": "BudgetNormalization35Review",
+      "reviewers": [
+        "direct_rup_witnesses",
+        "parent root"
+      ],
+      "scope": "Explicit computable Fintype instance over unchanged eight-element list; all 42 theorem bodies unchanged."
+    }
+  ],
+  "independent_closing_review": {
+    "status": "performed_after_manifest_seal_outside_frozen_packet",
+    "reviewer": "direct_rup_witnesses"
+  },
+  "external_counter_network": {
+    "lean_module": false,
+    "theorem_report_count": 0,
+    "scope": "Separate computational evidence only."
+  },
+  "prior_v4_receipt_validated": true,
+  "prior_bridge_v2_failure_receipt_validated": true,
+  "new_modules_kernel_checked": false,
+  "corrected_modules_kernel_checked": false,
+  "lean_executed_during_preparation": false,
+  "network_requests": 0,
+  "git_writes": 0,
+  "hosted_jobs_started": 0,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "remaining_obligations": [
+    "Pinned bounded Lean compilation of all twelve modules and all 189 actual allowed axiom reports",
+    "Conditional research bridges only. Physical symmetries and finite budget/pattern normalization do not derive geometric admissibility or catalog completeness. Concrete region core semantics and primitive adder gates do not justify all saved counter, selector, strengthening, numbering and auxiliary-extension obligations. Catalog membership remains explicit for the NW normalization clause. No complete finite-case refutation or official target theorem is supplied."
+  ]
+}

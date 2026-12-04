@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-04T00:24:45.412486+00:00",
+  "kind": "hosted_external_cnf_certificate_archive",
+  "evidence_commit": "0c833a904e51302f102718fe1b4fc91989b8b949",
+  "run_id": "47235994808",
+  "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+  "checker_repository": "https://github.com/marijnheule/drat-trim",
+  "checker_revision": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+  "checker_source_modified": false,
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "commands": [
+    {
+      "name": "reconstruct",
+      "command": [
+        "/usr/bin/python3.12",
+        "/home/runner/work/math-work/math-work/repro/c3333-replay/rebuild_exact_cnf.py"
+      ],
+      "started_at": "2026-12-04T00:24:45.420360+00:00",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 3.000971854999989,
+      "stdout": "reconstruct.stdout.log",
+      "stderr": "reconstruct.stderr.log",
+      "finished_at": "2026-12-04T00:24:48.421356+00:00"
+    },
+    {
+      "name": "replay",
+      "command": [
+        "/usr/bin/python3.12",
+        "/home/runner/work/math-work/math-work/repro/c3333-replay/replay_with_proof.py",
+        "--seconds",
+        "900"
+      ],
+      "started_at": "2026-12-04T00:24:48.428447+00:00",
+      "timeout_seconds": 960,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 177.02869851800006,
+      "stdout": "replay.stdout.log",
+      "stderr": "replay.stderr.log",
+      "finished_at": "2026-12-04T00:27:45.457168+00:00"
+    },
+    {
+      "name": "checker-init",
+      "command": [
+        "git",
+        "init",
+        "/home/runner/work/math-work/math-work/repro/drat-trim"
+      ],
+      "started_at": "2026-12-04T00:27:45.457822+00:00",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 1.0007953920001,
+      "stdout": "checker-init.stdout.log",
+      "stderr": "checker-init.stderr.log",
+      "finished_at": "2026-12-04T00:27:46.458642+00:00"
+    },
+    {
+      "name": "checker-fetch",
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/math-work/math-work/repro/drat-trim",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "https://github.com/marijnheule/drat-trim.git",
+        "2e3b2dc0ecf938addbd779d42877b6ed69d9a985"
+      ],
+      "started_at": "2026-12-04T00:27:46.459180+00:00",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 1.0007965270001478,
+      "stdout": "checker-fetch.stdout.log",
+      "stderr": "checker-fetch.stderr.log",
+      "finished_at": "2026-12-04T00:27:47.459998+00:00"
+    },
+    {
+      "name": "checker-checkout",
+      "command": [
+        "git",
+        "-C",
+        "/home/runner/work/math-work/math-work/repro/drat-trim",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "started_at": "2026-12-04T00:27:47.460597+00:00",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 1.0007646249998743,
+      "stdout": "checker-checkout.stdout.log",
+      "stderr": "checker-checkout.stderr.log",
+      "finished_at": "2026-12-04T00:27:48.461384+00:00"
+    },
+    {
+      "name": "checker-build",
+      "command": [
+        "gcc",
+        "/home/runner/work/math-work/math-work/repro/drat-trim/drat-trim.c",
+        "-D_DEFAULT_SOURCE",
+        "-std=c99",
+        "-O2",
+        "-o",
+        "/home/runner/work/math-work/math-work/repro/drat-trim/drat-trim"
+      ],
+      "started_at": "2026-12-04T00:27:48.464040+00:00",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 4.001316759000019,
+      "stdout": "checker-build.stdout.log",
+      "stderr": "checker-build.stderr.log",
+      "finished_at": "2026-12-04T00:27:52.465377+00:00"
+    },
+    {
+      "name": "negative-control",
+      "command": [
+        "/home/runner/work/math-work/math-work/repro/drat-trim/drat-trim",
+        "/home/runner/work/math-work/math-work/repro/results/negative-control.cnf",
+        "/home/runner/work/math-work/math-work/repro/results/negative-control.drat",
+        "-t",
+        "10"
+      ],
+      "started_at": "2026-12-04T00:27:52.466251+00:00",
+      "timeout_seconds": 120,
+      "exit_code": 1,
+      "stopped_for": null,
+      "elapsed_seconds": 1.0006041809999715,
+      "stdout": "negative-control.stdout.log",
+      "stderr": "negative-control.stderr.log",
+      "finished_at": "2026-12-04T00:27:53.466877+00:00"
+    },
+    {
+      "name": "verify-raw",
+      "command": [
+        "/home/runner/work/math-work/math-work/repro/drat-trim/drat-trim",
+        "/home/runner/work/math-work/math-work/repro/c3333-replay/complete-c3333.cnf",
+        "/home/runner/work/math-work/math-work/repro/c3333-replay/complete-c3333.drat",
+        "-i",
+        "-t",
+        "600",
+        "-L",
+        "/home/runner/work/math-work/math-work/repro/core.clrat",
+        "-C",
+        "-c",
+        "/home/runner/work/math-work/math-work/repro/results/input-core.cnf"
+      ],
+      "started_at": "2026-12-04T00:27:53.467650+00:00",
+      "timeout_seconds": 660,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 120.0201501470001,
+      "stdout": "verify-raw.stdout.log",
+      "stderr": "verify-raw.stderr.log",
+      "finished_at": "2026-12-04T00:29:53.487823+00:00"
+    },
+    {
+      "name": "adapter-build",
+      "command": [
+        "gcc",
+        "/home/runner/work/math-work/math-work/evidence/verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted/clrat_to_drat.c",
+        "-D_DEFAULT_SOURCE",
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-o",
+        "/home/runner/work/math-work/math-work/repro/clrat_to_drat"
+      ],
+      "started_at": "2026-12-04T00:29:53.488808+00:00",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 1.0008393810001053,
+      "stdout": "adapter-build.stdout.log",
+      "stderr": "adapter-build.stderr.log",
+      "finished_at": "2026-12-04T00:29:54.489670+00:00"
+    },
+    {
+      "name": "convert",
+      "command": [
+        "/home/runner/work/math-work/math-work/repro/clrat_to_drat",
+        "/home/runner/work/math-work/math-work/repro/core.clrat",
+        "352737",
+        "/home/runner/work/math-work/math-work/repro/results/addition-only-format-metrics.json"
+      ],
+      "started_at": "2026-12-04T00:29:54.490363+00:00",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 2.0008382299999994,
+      "stdout": "addition-only.drat",
+      "stderr": "convert.stderr.log",
+      "finished_at": "2026-12-04T00:29:56.491225+00:00"
+    },
+    {
+      "name": "verify-compact",
+      "command": [
+        "/home/runner/work/math-work/math-work/repro/drat-trim/drat-trim",
+        "/home/runner/work/math-work/math-work/repro/c3333-replay/complete-c3333.cnf",
+        "/home/runner/work/math-work/math-work/repro/results/addition-only.drat",
+        "-i",
+        "-U",
+        "-t",
+        "300"
+      ],
+      "started_at": "2026-12-04T00:29:56.491864+00:00",
+      "timeout_seconds": 360,
+      "exit_code": 0,
+      "stopped_for": null,
+      "elapsed_seconds": 134.02205314399998,
+      "stdout": "verify-compact.stdout.log",
+      "stderr": "verify-compact.stderr.log",
+      "finished_at": "2026-12-04T00:32:10.513940+00:00"
+    }
+  ],
+  "absolute_work_limit_seconds": 1620,
+  "cnf_sha256_expected": "83be4fa72fd7888a6969e7b51327f42ec8f9a302f2052955ad7c01e83268871a",
+  "verified": true,
+  "official_checked": false,
+  "kernel_checked": false,
+  "full_root_solved": false,
+  "scope": "Strengthened C3333X3 CNF only; semantic bridges and the other 39 budget orbits remain unproved.",
+  "pysolvers_sha256": "a74dd4a5b1b3959f181514130a12282324841f3a1e934092d4ac3437cc68cd91",
+  "checker_binary_sha256": "27ffa0afa91e9cbf9ecc5066c57690ddcb0144a754e3dec3789b65fdac5e7e74",
+  "raw_drat_sha256": "80b37a68226f4059a7400d901de5948684f5816d9df97f199c1bd299f443c40c",
+  "compact_drat_sha256": "5ea3a4cc31f834b9f7b0d08085c5423f951d781f4505062802b30da10172badf",
+  "compact_drat_bytes": 64367174,
+  "clrat_sha256": "d5b7f3c07c6d6eca63363313ddc9e06fef9e1ae473265cb388bd66c8aab3f68e",
+  "cnf_sha256": "83be4fa72fd7888a6969e7b51327f42ec8f9a302f2052955ad7c01e83268871a",
+  "finished_at": "2026-12-04T00:32:11.176602+00:00"
+}

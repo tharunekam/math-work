@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "OFFLINE_RECEIPT_CONSOLE_CONTROLS_PASSED",
+  "checked_utc": "2026-12-04T02:25:29.193904+00:00",
+  "workflow_sha256": "510b41c13cd770262a0bc6c1281b199c1905510f893a41e1f6c6c9b630701ed3",
+  "finalizer_run_sha256": "bdc3343318bd0cad9b16fcfd95c865912e0f4e567281c26ffc6cd9d0ccdc84ec",
+  "receipt_driver_sha256": "a5dd19824d8bdbc629b2cab27f65271994ce14728fb414c8576fd21d76e37512",
+  "control_script_sha256": "5d8d42f3c209ea6411bde6d720d06cf4a820889adca4abe7d1e9f6d7ac55ce0a",
+  "emission_limit_bytes": 524288,
+  "cases": [
+    {
+      "case": "minimal_false_missing_checkout",
+      "driver_fixture": "absent_checkout",
+      "expected_exit_code": 125,
+      "observed_exit_code": 125,
+      "explicit_nonzero_exit_preserved": true,
+      "base64_line_count": 1,
+      "byte_exact_round_trip": true,
+      "sha256_and_byte_length_match": true,
+      "receipt_sha256": "47687132229638a036125aabe2e3623ddc9160ace9b11ff209a3328a7b254a40",
+      "receipt_bytes": 434,
+      "helper_check_passed": false,
+      "status": "CHECKOUT_OR_SETUP_FAILED",
+      "original_artifact_preserved": false,
+      "private_environment_canary_absent": true
+    },
+    {
+      "case": "actual_prepared_empty_results",
+      "driver_fixture": "actual_bridge_v1_receipt_driver_with_empty_results",
+      "expected_exit_code": 37,
+      "observed_exit_code": 37,
+      "explicit_nonzero_exit_preserved": true,
+      "base64_line_count": 1,
+      "byte_exact_round_trip": true,
+      "sha256_and_byte_length_match": true,
+      "receipt_sha256": "1ce234f45a375efbc69e73ffab81996780b51f2b88bd3db676d24dbfd893fe3b",
+      "receipt_bytes": 14474,
+      "helper_check_passed": false,
+      "status": null,
+      "original_artifact_preserved": false,
+      "private_environment_canary_absent": true
+    }
+  ],
+  "network_requests": 0,
+  "lean_invocations": 0,
+  "hosted_jobs_started": 0,
+  "kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "scope": "Receipt-byte observability and failure-exit controls only; no proof compilation or acceptance."
+}
