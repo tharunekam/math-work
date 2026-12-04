@@ -1,0 +1,244 @@
+{
+  "review_status": "PASS",
+  "reviewer_agent": "/root/upstream_audit",
+  "completed_utc": "2026-12-04T19:33:25.125396+00:00",
+  "source_file": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/UnitaryStructure.lean",
+  "source_sha256": "fbddc83e0681258b0073bcaf7cd8efeef2c2a2d5c29f2c32b696a7fc9c7e6301",
+  "source_bytes": 28240,
+  "source_unchanged_during_review": true,
+  "original_receipt_file": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/UnitaryStructure.receipt.json",
+  "original_receipt_sha256": "de43d5bac623aa9cb622eb531b592fe5cd386502ecee8a93a1de8a62b09ab813",
+  "source_matches_original_receipt": true,
+  "assembly_provenance": [
+    {
+      "file": "UnitaryDivisors.lean",
+      "sha256": "10957093b1a089b93479de598ca38884db750ccee4063f6ef7e827c3859a44c2",
+      "matches_original_receipt": true,
+      "non_import_body_present_verbatim": true,
+      "non_import_body_present_after_documented_comment_normalization": true,
+      "normalization": "None."
+    },
+    {
+      "file": "BinaryBudget.lean",
+      "sha256": "f4b11fdb1226179dda253e332fab961969ae8c220b447492926569928d9c206d",
+      "matches_original_receipt": true,
+      "non_import_body_present_verbatim": false,
+      "non_import_body_present_after_documented_comment_normalization": true,
+      "normalization": "BinaryBudget module-comment opener /-! changed to ordinary-comment opener /-; declaration text unchanged."
+    },
+    {
+      "file": "UnitaryEvenness.lean",
+      "sha256": "44f45f6ac21cc5927deef216754b60be0f1691e7221993fbc52530166e703694",
+      "matches_original_receipt": true,
+      "non_import_body_present_verbatim": true,
+      "non_import_body_present_after_documented_comment_normalization": true,
+      "normalization": "None."
+    },
+    {
+      "file": "RepeatedPartAbundance.lean",
+      "sha256": "a06656302c3f07f8cb82ab2d9554749a8a1a9bcc42fdb02184da80dabed69b45",
+      "matches_original_receipt": true,
+      "non_import_body_present_verbatim": true,
+      "non_import_body_present_after_documented_comment_normalization": true,
+      "normalization": "None."
+    }
+  ],
+  "fresh_independent_compilation": true,
+  "command": [
+    "lean",
+    "-DwarningAsError=true",
+    "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/UnitaryStructure.lean"
+  ],
+  "cwd": "/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures",
+  "environment_script": "/workspace/scratch/0cb2449a39b6/lean-env/environment.sh",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_checkout_head_at_review": "c591bde1c5b8a2ec83e4be4e088435b3e8ffca28",
+  "upstream_definition_file": "/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/FormalConjectures/ErdosProblems/1052.lean",
+  "upstream_definition_file_sha256": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+  "upstream_definition": "Erdos1052.IsUnitaryPerfect n := (sum i in Erdos1052.properUnitaryDivisors n, i = n) and 0 < n; properUnitaryDivisors n filters Finset.Ico 1 n by d divides n and Nat.Coprime d (n/d).",
+  "exact_main_quantifiers": "For every n : Nat, Erdos1052.IsUnitaryPerfect n implies there exists p in n.primeFactors such that Odd p and n.factorization p = 1.",
+  "exit_status": 0,
+  "elapsed_seconds": 59.566,
+  "stdout": "'Erdos1052.W36.sum_unitaryDivisors_eq_sum_proper_add_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_sum_unitaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_div_unitaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_eq_prod_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_prod_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.primePowerComponent_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_primePowerComponents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.primePowerComponents_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'UnitaryPerfectResearch.two_pow_card_dvd_successor_prod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'UnitaryPerfectResearch.component_count_le_binary_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'UnitaryPerfectResearch.binary_successor_dvd_odd_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.not_isUnitaryPerfect_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.two_le_card_primePowerComponents_of_isUnitaryPerfect' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos1052.W36.even_of_isUnitaryPerfect_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.binary_exponent_pos_of_isUnitaryPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_square_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_square_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_square_prefix_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_square_subproduct_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_base_square_product_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.repeated_part_abundance_lt_four_thirds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleet.W36.Abundance.binary_times_repeated_abundance_lt_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleet.W36.Abundance.exists_simple_component_of_rational_balance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos1052.W36.binary_odd_decomposition_of_isUnitaryPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.div_binary_power_eq_odd_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.odd_binary_quotient_of_isUnitaryPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.rational_binary_odd_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.exists_odd_prime_factorization_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "forbidden_source_tokens_after_comment_removal": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0
+  },
+  "axiom_dependencies": {
+    "Erdos1052.W36.sum_unitaryDivisors_eq_sum_proper_add_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.isUnitaryPerfect_iff_sum_unitaryDivisors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.sum_div_unitaryDivisors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.sum_unitaryDivisors_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.sum_unitaryDivisors_prime_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.sum_unitaryDivisors_eq_prod_primeFactors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.isUnitaryPerfect_iff_prod_primeFactors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.primePowerComponent_injOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.isUnitaryPerfect_iff_primePowerComponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.primePowerComponents_injOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnitaryPerfectResearch.two_pow_card_dvd_successor_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnitaryPerfectResearch.component_count_le_binary_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnitaryPerfectResearch.binary_successor_dvd_odd_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.not_isUnitaryPerfect_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.two_le_card_primePowerComponents_of_isUnitaryPerfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.even_of_isUnitaryPerfect_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.binary_exponent_pos_of_isUnitaryPerfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_square_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_square_prefix_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_square_prefix_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_square_subproduct_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_base_square_product_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.repeated_part_abundance_lt_four_thirds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.binary_times_repeated_abundance_lt_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.exists_simple_component_of_rational_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.binary_odd_decomposition_of_isUnitaryPerfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.div_binary_power_eq_odd_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.odd_binary_quotient_of_isUnitaryPerfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.rational_binary_odd_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052.W36.exists_odd_prime_factorization_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "printed_axiom_report_count": 30,
+  "unexpected_axioms": [],
+  "mathematical_review": [
+    "The proof uses the imported exact upstream IsUnitaryPerfect definition. There is no local replacement definition and no extra external hypothesis of evenness, positivity, a component bound, or a finite repeated background. Positivity is part of the upstream predicate.",
+    "The all-unitary-divisors filter includes n for positive n. Erasing n gives exactly the upstream proper-unitary-divisors finset; adding n to its sum gives the exact sigma-star(n)=2n equation.",
+    "Coprime multiplicativity is proved via the product bijection on divisor pairs. A prime power has precisely the unitary divisors 1 and itself. Nat.multiplicative_factorization therefore yields the exact product over maximal prime-power components.",
+    "Prime-power components have positive exponents and distinct prime bases. Their image is injective, so no accidental multiplicities or collapsing components are used.",
+    "Independent evenness is proved in the assembled source: at least two components are necessary, while an odd solution would make the successor product divisible by at least 4 although 2*n has binary valuation one. The imported upstream evenness declaration contains an incomplete proof, but is not used; the final axiom audit excludes sorryAx.",
+    "The rational balance divides the natural product equation by n, explicitly using n > 0 and nonzero prime powers. The binary component is separated because independent evenness establishes 2 in n.primeFactors and n.factorization 2 > 0.",
+    "Every remaining prime is odd and at least three, with exponent at least one. The already independently reviewed repeated-part inequality forces at least one of those exponents to equal one. Membership in n.primeFactors supplies primality and divisibility of n."
+  ],
+  "scope": "A full exact-upstream structural theorem: every unitary perfect number has an odd prime factor to exponent one. The rational abundance identity and independent evenness are proved without relying on upstream incomplete theorems.",
+  "limitations": [
+    "This proves existence of a simple odd component, not a bound on their number, their primes, or the binary exponent.",
+    "The source does not prove finiteness of all unitary perfect numbers.",
+    "Thirty selected declarations, including the final theorem and all assembled main results, have fresh transitive axiom reports; not every intermediate lemma is separately printed."
+  ],
+  "root_completed": false,
+  "exact_upstream_definition_bridge_included": true,
+  "official_root_checker_run": false
+}
