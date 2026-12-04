@@ -8,7 +8,7 @@ Start new and resumed chats from the [exact-problem operations queue](https://gi
 
 ## Objective and evidence standard
 
-Ten named workers advance independent mathematical obligations through research, proof development, verification, and authorized GitHub submission. Prefer tractable known results and useful remaining steps. Continue a substantial attempt across scheduled runs instead of restarting the literature search every hour. When a result is finished, select the next eligible obligation.
+An existing worker ID identifies an earlier claim and its checkpoint. Finish that exact mathematical obligation through proof development, verification, and delivery. Resume the last substantive attempt and its stated gaps. After delivery, take further work from the operations queue.
 
 Every worker must distinguish these outcomes. The registry uses the machine stages implemented by `tools/coordination.py`; a partial helper is a scope label on a research record, not an extra unimplemented transition:
 
