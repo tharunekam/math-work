@@ -1,0 +1,5 @@
+# Dimension26 finite-field rejection campaign
+
+This folder records an ordinary computational study, not a Lean proof. The initial inventory contains39359 sorted unit-exponent representatives after the complete degree13 restriction, removal of known families, and previously archived norm/sparse rejection certificates. The remaining candidates represent Frobenius and multiplicative-inverse classes. Each new rejection must exhibit three disjoint input pairs, giving six distinct points in a single derivative fiber. Unresolved candidates are never treated as four-uniform.
+
+Files include the deterministic modular inventory and a C++17 bounded scanner. Its search uses discrete logarithms; every emitted collision is independently replayed using carryless polynomial multiplication and full binary exponentiation. A stratified96-representative trial found96 witnesses. Root and runtime reviewer independently inspected the immutable source. No full campaign has started at this checkpoint. Positive cases, full n26 counts and the all-dimensions conjecture still need mathematical proof.
