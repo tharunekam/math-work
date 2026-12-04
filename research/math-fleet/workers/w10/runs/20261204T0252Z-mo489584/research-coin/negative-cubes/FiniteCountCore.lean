@@ -1304,8 +1304,8 @@ theorem partner_mass_le (O : Finset ℕ) (m : ℕ → ℕ) (k L : ℕ) (hc : ∀
   have hrich : (∑ a ∈ O, if k ≤ m a then L else 0) = (O.filter (fun a => k ≤ m a)).card*L := by
     rw [← Finset.sum_filter]
     simp
-  simpa only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hrich, Nat.mul_comm O.card]
-    using hsum
+  rw [Nat.mul_comm (k-1) O.card]
+  simpa [Finset.sum_add_distrib, nsmul_eq_mul, hrich] using hsum
 
 /-- A quantitative surplus in the signed strip gives the number of rich
 negative offsets in the format used by the final integer-scale argument. -/
@@ -1338,7 +1338,9 @@ theorem exists_grid_perfect_power (C n floor : ℕ) (hC : 0 < C) (hn : 0 < n) :
     ∃ z W : ℕ, floor ≤ z ∧ floor ≤ W ∧ 0 < W ∧ C*W = z^n := by
   let t := max floor 1
   have ht : floor ≤ t := le_max_left _ _
-  have htpos : 0 < t := le_max_right _ _
+  have htpos : 0 < t := by
+    have htone : 1 ≤ t := le_max_right floor 1
+    omega
   have htpow := Nat.le_self_pow (by omega : n ≠ 0) t
   have hCpow : 1 ≤ C^(n-1) := Nat.pow_pos hC
   have hz : t ≤ C*t := by

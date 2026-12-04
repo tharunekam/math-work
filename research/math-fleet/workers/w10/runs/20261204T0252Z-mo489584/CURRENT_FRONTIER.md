@@ -1,3 +1,9 @@
+## Active update 2026-12-04T05:42:39.700049+00:00: core batch 5
+
+The actual preceding receipts are preserved under `research-coin/core-check/receipt-4`. The complete paper candidate remains a candidate until the registered root has an official verdict. The analytic core is now kernel checked, with all 28 declarations using only permitted foundational axioms. Batch 5 checks the corrected original-hypothesis profile, expanded finite cube chain, normal-word factorial counts, and analytic signed-grid endpoint.
+
+Current ownership: root handles factorial fibers and the finite cumulative-word sandwich; fleet_review_audit handles normal-word upper bounds and critical growth; lean_runtime handles signed rows and the integer-scale finite contradiction; prize_target_scout handles analytic signed mass and final theorem assembly. Preserve these divisions. Continue all compiler repairs without publishing a partial proof as a solved root.
+
 ## Active update 2026-12-04T05:35:52.077694+00:00: core batch 4
 
 The actual preceding receipts are preserved under `research-coin/core-check/receipt-3`. The complete paper candidate remains a candidate until the registered root has an official verdict. The analytic core is now kernel checked, with all 28 declarations using only permitted foundational axioms. Batch 4 checks the corrected original-hypothesis profile, expanded finite cube chain, normal-word factorial counts, and analytic signed-grid endpoint.

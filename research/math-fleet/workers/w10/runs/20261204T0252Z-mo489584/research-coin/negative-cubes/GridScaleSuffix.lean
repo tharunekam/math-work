@@ -7,7 +7,9 @@ theorem exists_grid_perfect_power (C n floor : ℕ) (hC : 0 < C) (hn : 0 < n) :
     ∃ z W : ℕ, floor ≤ z ∧ floor ≤ W ∧ 0 < W ∧ C*W = z^n := by
   let t := max floor 1
   have ht : floor ≤ t := le_max_left _ _
-  have htpos : 0 < t := le_max_right _ _
+  have htpos : 0 < t := by
+    have htone : 1 ≤ t := le_max_right floor 1
+    omega
   have htpow := Nat.le_self_pow (by omega : n ≠ 0) t
   have hCpow : 1 ≤ C^(n-1) := Nat.pow_pos hC
   have hz : t ≤ C*t := by

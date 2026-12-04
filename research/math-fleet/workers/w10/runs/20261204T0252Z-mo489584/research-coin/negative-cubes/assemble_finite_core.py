@@ -17,8 +17,8 @@ PARTS = (
     (HERE / 'FiniteApplication.lean', 'c8ec473856169926e1dc4b8244d78f6c3f29d8da4d28b3142056c6aeb2fe35ae'),
     (HERE / 'IntegerScale.lean', 'd56d5ada9a39c1876dd92566c5d1b0fbd4ea01359ab244cf1714e198a5d8d7e0'),
     (HERE / 'UniformPartners.lean', 'd2cb67a7e7cea841b1cd5f4a9f61ef3bf1d566f05fc3c65af9bfee9b25e2c72c'),
-    (HERE / 'PureCubeCount.lean', 'fa47227bb49596b600d4b42c5b3eee61c8f8bc1d16527b81dc21619a5182bbcc'),
-    (HERE / 'GridScaleSuffix.lean', 'bd40b62b83b8620e2fa8f87c38c5187591dd862261cafb7ce989c64b55b51358'),
+    (HERE / 'PureCubeCount.lean', '9398555ecc24050374891f6e0d2367408da12e2af203ad39868eb74c8faa7fcb'),
+    (HERE / 'GridScaleSuffix.lean', 'dce807e9688bb5f3ce13e7569d280a4ac979cb2cb420e173ddaf7fe013061d26'),
 )
 IMPORT = b'import Mathlib\n\n'
 NAMESPACE = b'namespace OMA.CoinCube489584\n\nopen OMA.S_mo_489584\n\n'

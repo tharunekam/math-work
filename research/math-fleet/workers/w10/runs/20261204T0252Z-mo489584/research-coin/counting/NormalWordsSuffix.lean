@@ -63,7 +63,7 @@ theorem normal_fiber_card_eq {S : Set ℕ} (hu : UniqueSSR S)
     obtain ⟨w, hw⟩ := exists_word_of_length (V.map (fun a => a/p)) H hlen
     have hencoded : List.ofFn (fun i => p*w i) = V := by
       calc
-        _ = (List.ofFn w).map (fun a => p*a) := by simp
+        _ = (List.ofFn w).map (fun a => p*a) := by simp [Function.comp_def]
         _ = (V.map (fun a => a/p)).map (fun a => p*a) := by rw [hw]
         _ = V := map_mul_div_eq p V hdiv
     have hs (i : Fin H) : p*w i ∈ S := by
@@ -72,7 +72,7 @@ theorem normal_fiber_card_eq {S : Set ℕ} (hu : UniqueSSR S)
       exact (hR (p*n)).1.1 _ (hmem _ hi)
     have hscale : p * (∑ i, w i) = p*n := by
       calc
-        _ = (List.ofFn (fun i => p*w i)).sum := by simp [Finset.mul_sum]
+        _ = (List.ofFn (fun i => p*w i)).sum := by simp only [List.sum_ofFn, Finset.mul_sum]
         _ = V.sum := by rw [hencoded]
         _ = (R (p*n)).toList.sum := hV.sum_eq
         _ = p*n := by

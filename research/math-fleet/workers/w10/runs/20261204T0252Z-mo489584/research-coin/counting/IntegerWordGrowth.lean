@@ -128,7 +128,7 @@ theorem subcritical_affine_error (h l CM CL : ℕ) (hl : h+2 ≤ l) (M L : ℕ �
   calc
     _ ≤ ((C₀:ℝ)+n)/v := (le_div_iff₀ hvpos).2 (by simpa only [mul_comm] using hc)
     _ = (C₀:ℝ)/v+(1/(v:ℝ))*(n:ℝ) := by ring
-    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_right hrec (Nat.cast_nonneg n)) _
+    _ ≤ _ := add_le_add le_rfl (mul_le_mul_of_nonneg_right hrec (Nat.cast_nonneg n))
 
 end OMA.CoinWordGrowth489584
 

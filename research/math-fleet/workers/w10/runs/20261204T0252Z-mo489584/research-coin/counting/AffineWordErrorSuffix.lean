@@ -62,7 +62,7 @@ theorem affine_error_of_word_sandwich (h l CM CL a b c₀ c₁ : ℕ)
   calc
     _ ≤ _ := herr n
     _ = (c₀:ℝ)+(((a+1*M n)^h*(c₁*b+c₁*L n):ℕ):ℝ) := by rw [heq,Nat.cast_add]
-    _ ≤ (c₀:ℝ)+(C+ε*n) := add_le_add_left (hC n) _
+    _ ≤ (c₀:ℝ)+(C+ε*n) := add_le_add le_rfl (hC n)
     _ = _ := by ring
 
 end OMA.CoinWordGrowth489584

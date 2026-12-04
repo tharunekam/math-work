@@ -14,6 +14,7 @@ finite = base / "research-coin/negative-cubes/FiniteCountCore.lean"
 sources = [word, finite] + [folder / name for name in (
     "PermutationWords.lean", "NormalWordsSuffix.lean", "CriticalWordCountSuffix.lean",
     "ScaledWordLinksSuffix.lean", "ScaledInitialSuffix.lean", "OriginalWordGrowthSuffix.lean",
+    "FactorialWordLowerSuffix.lean", "WordAsymptoticSuffix.lean",
 )]
 text = ""
 pieces = []

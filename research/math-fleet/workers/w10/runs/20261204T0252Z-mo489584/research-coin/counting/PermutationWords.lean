@@ -23,7 +23,7 @@ theorem card_le_factorial_of_permutations {α : Type*} [DecidableEq α]
   calc
     F.card = (F.image encode).card := (Finset.card_image_of_injective F hinj).symm
     _ ≤ L.permutations.toFinset.card := Finset.card_le_card hsub
-    _ ≤ L.permutations.length := List.toFinset_card_le
+    _ ≤ L.permutations.length := List.toFinset_card_le L.permutations
     _ = L.length.factorial := List.length_permutations L
 
 /-- Every distinct ordering occurs when a tuple family is exactly one

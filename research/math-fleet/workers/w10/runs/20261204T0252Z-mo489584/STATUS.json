@@ -3,11 +3,11 @@
   "target": "mo-489584",
   "run_id": "w10-20261204-mo489584",
   "generation": 1,
-  "updated_utc": "2026-12-04T05:35:52.077694+00:00",
+  "updated_utc": "2026-12-04T05:42:39.700049+00:00",
   "stage": "complete_paper_candidate_formalization_in_progress",
   "claim_commit": "0b56eb184db76566d07cc8c42e18e557ac79ee64",
-  "heartbeat_commit": "35566d3afcbcf34754bac8854489dd966ac01113",
-  "lease_expires_at": "2026-12-04T06:50:47Z",
+  "heartbeat_commit": "0b5bb139e0bc4945c26c6fb348d07f1a30e5f94c",
+  "lease_expires_at": "2026-12-04T07:07:03Z",
   "scope": "Full bounded-shortest-length case; preserve earlier w05 work and exclude the public 4369*2^v family.",
   "root_solved": false,
   "official_checked": false,
@@ -32,7 +32,7 @@
   "publication_hold_observation": {
     "target": "mo-238755",
     "pr": 186865,
-    "observed_utc": "2026-12-04T04:43:33Z",
+    "observed_utc": "2026-12-04T05:40:55Z",
     "state": "open",
     "merged": false,
     "head": "3b74f7425ab983f688b7a622e047b04d9dc71489"
@@ -78,23 +78,23 @@
     "root_receipt": null,
     "review": "research-coin/structural/INDEPENDENT_FULL_CLOSURE_AUDIT.md",
     "new_contradiction": "research-coin/structural/NEGATIVE_OFFSET_CUBE_CONTRADICTION.md",
-    "simplified_profile": "research-coin/profile/CESARO_FINITE_KERNEL.md"
+    "simplified_profile": "research-coin/profile/CESARO_FINITE_KERNEL.md",
+    "formal_source_complete": true,
+    "root_source": "research-coin/integration/RegisteredMO489584.lean",
+    "root_source_sha256": "6ad6ff512fd956e08addf3499c938ae3e70aa3f86860b72ad7413295ee169e98"
   },
   "next_pinned_check": {
     "status": "requested",
-    "batch": 4,
+    "batch": 5,
     "manifest": "research-coin/core-check/FROZEN_CHECK_INPUT.json",
-    "manifest_sha256": "9f8a51284d3cd22b33800f2ef0b6e3f4a884e326ecd22161a4a795bd9bc97a17",
+    "manifest_sha256": "4376cc4c5618e775579dd50cb8166f12bc2e61cdf568ab64602c3d5dc8a95d12",
     "sources": [
-      "research-coin/negative-cubes/FiniteCountCore.lean",
-      "research-coin/profile/ProfileCore.lean",
-      "research-coin/counting/NormalCountCore.lean",
-      "research-coin/analytic/AnalyticSigned.lean"
+      "research-coin/integration/RegisteredMO489584.lean"
     ],
     "workflow": ".github/workflows/w10-mo489584-core-check.yml",
     "official_checked": false
   },
-  "standalone_checked_count": 6,
+  "standalone_checked_count": 7,
   "core_check_1": {
     "run_id": 47271034874,
     "job_id": 144833403595,
@@ -149,5 +149,32 @@
     "status": "standalone_checked",
     "official_checked": false,
     "declarations": 28
+  },
+  "profile_core": {
+    "source": "research-coin/profile/ProfileCore.lean",
+    "source_sha256": "5edd3635ff8b3c39ec609a2b6393f0717c0a5fd2ac7740b9532c27ac5d188c9e",
+    "status": "standalone_checked",
+    "receipt": "research-coin/profile/ProfileCore.check.json",
+    "kernel_log_sha256": "0a6003c611d89c4322f9bd21df981a9a34c8d16937e2f68fb46fcbe325ca3c81",
+    "declarations": 36,
+    "scope": "Full reduction from the original positivity, successor, gap and UniqueSSR hypotheses to binary or the genuine periodic bounded-rank profile.",
+    "official_checked": false
+  },
+  "core_check_4": {
+    "run_id": 47275107782,
+    "job_id": 144846853089,
+    "evidence_commit": "442bf5f4a785096c3062345e9322105b94b23f6b",
+    "conclusion": "failure",
+    "receipt_directory": "research-coin/core-check/receipt-4",
+    "checked": [
+      "ProfileCore.lean"
+    ],
+    "failed": [
+      "FiniteCountCore.lean",
+      "NormalCountCore.lean",
+      "AnalyticSigned.lean"
+    ],
+    "artifact_sha256": "c63a35727e6d30fe93c1ec961b7bfe136fec3d5bedd2868408fa8fdd12cf916b",
+    "failure_detail": "Original-profile chain passed all36 audits. Finite2, normal5, analytic10 errors repaired in exact current candidates. Full original registered theorem now assembled for first end-to-end standalone check."
   }
 }

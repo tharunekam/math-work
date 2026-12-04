@@ -1157,7 +1157,7 @@ theorem subcritical_affine_error (h l CM CL : ℕ) (hl : h+2 ≤ l) (M L : ℕ �
   calc
     _ ≤ ((C₀:ℝ)+n)/v := (le_div_iff₀ hvpos).2 (by simpa only [mul_comm] using hc)
     _ = (C₀:ℝ)/v+(1/(v:ℝ))*(n:ℝ) := by ring
-    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_right hrec (Nat.cast_nonneg n)) _
+    _ ≤ _ := add_le_add le_rfl (mul_le_mul_of_nonneg_right hrec (Nat.cast_nonneg n))
 
 end OMA.CoinWordGrowth489584
 
@@ -1231,7 +1231,7 @@ theorem affine_error_of_word_sandwich (h l CM CL a b c₀ c₁ : ℕ)
   calc
     _ ≤ _ := herr n
     _ = (c₀:ℝ)+(((a+1*M n)^h*(c₁*b+c₁*L n):ℕ):ℝ) := by rw [heq,Nat.cast_add]
-    _ ≤ (c₀:ℝ)+(C+ε*n) := add_le_add_left (hC n) _
+    _ ≤ (c₀:ℝ)+(C+ε*n) := add_le_add le_rfl (hC n)
     _ = _ := by ring
 
 end OMA.CoinWordGrowth489584
@@ -2532,8 +2532,8 @@ theorem partner_mass_le (O : Finset ℕ) (m : ℕ → ℕ) (k L : ℕ) (hc : ∀
   have hrich : (∑ a ∈ O, if k ≤ m a then L else 0) = (O.filter (fun a => k ≤ m a)).card*L := by
     rw [← Finset.sum_filter]
     simp
-  simpa only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hrich, Nat.mul_comm O.card]
-    using hsum
+  rw [Nat.mul_comm (k-1) O.card]
+  simpa [Finset.sum_add_distrib, nsmul_eq_mul, hrich] using hsum
 
 /-- A quantitative surplus in the signed strip gives the number of rich
 negative offsets in the format used by the final integer-scale argument. -/
@@ -2566,7 +2566,9 @@ theorem exists_grid_perfect_power (C n floor : ℕ) (hC : 0 < C) (hn : 0 < n) :
     ∃ z W : ℕ, floor ≤ z ∧ floor ≤ W ∧ 0 < W ∧ C*W = z^n := by
   let t := max floor 1
   have ht : floor ≤ t := le_max_left _ _
-  have htpos : 0 < t := le_max_right _ _
+  have htpos : 0 < t := by
+    have htone : 1 ≤ t := le_max_right floor 1
+    omega
   have htpow := Nat.le_self_pow (by omega : n ≠ 0) t
   have hCpow : 1 ≤ C^(n-1) := Nat.pow_pos hC
   have hz : t ≤ C*t := by
@@ -2607,7 +2609,7 @@ theorem card_le_factorial_of_permutations {α : Type*} [DecidableEq α]
   calc
     F.card = (F.image encode).card := (Finset.card_image_of_injective F hinj).symm
     _ ≤ L.permutations.toFinset.card := Finset.card_le_card hsub
-    _ ≤ L.permutations.length := List.toFinset_card_le
+    _ ≤ L.permutations.length := List.toFinset_card_le L.permutations
     _ = L.length.factorial := List.length_permutations L
 
 /-- Every distinct ordering occurs when a tuple family is exactly one
@@ -2763,7 +2765,7 @@ theorem normal_fiber_card_eq {S : Set ℕ} (hu : UniqueSSR S)
     obtain ⟨w, hw⟩ := exists_word_of_length (V.map (fun a => a/p)) H hlen
     have hencoded : List.ofFn (fun i => p*w i) = V := by
       calc
-        _ = (List.ofFn w).map (fun a => p*a) := by simp
+        _ = (List.ofFn w).map (fun a => p*a) := by simp [Function.comp_def]
         _ = (V.map (fun a => a/p)).map (fun a => p*a) := by rw [hw]
         _ = V := map_mul_div_eq p V hdiv
     have hs (i : Fin H) : p*w i ∈ S := by
@@ -2772,7 +2774,7 @@ theorem normal_fiber_card_eq {S : Set ℕ} (hu : UniqueSSR S)
       exact (hR (p*n)).1.1 _ (hmem _ hi)
     have hscale : p * (∑ i, w i) = p*n := by
       calc
-        _ = (List.ofFn (fun i => p*w i)).sum := by simp [Finset.mul_sum]
+        _ = (List.ofFn (fun i => p*w i)).sum := by simp only [List.sum_ofFn, Finset.mul_sum]
         _ = V.sum := by rw [hencoded]
         _ = (R (p*n)).toList.sum := hV.sum_eq
         _ = p*n := by
@@ -3048,3 +3050,214 @@ end OMA.CoinWordCount489584
 
 #print axioms OMA.CoinWordCount489584.card_normal_orderedPrefix_le
 #print axioms OMA.CoinWordCount489584.original_word_growth
+
+/- Append after NormalWordsSuffix and the original amount-count estimates. -/
+namespace OMA.CoinNormalCount489584
+
+open OMA.S_mo_489584 OMA.CoinMaximum489584 OMA.CoinAnalytic489584
+open OMA.CoinPermutation489584 OMA.CoinAmountCount489584
+
+/-- All but a controlled number of totals have a pure, square-free shortest
+payment of maximal eventual length. Each such total contributes exactly H!
+ordered words to the same cumulative count used by the analytic argument. -/
+theorem factorial_word_lower {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    (p q A N X : ℕ) (hp : 0 < p) (hq : 0 < q)
+    (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s)
+    (htail : ∀ n ≥ N, (R (p*n)).card ≤ q+1) :
+    (q+1).factorial*X ≤ (orderedPrefix {s | p*s ∈ S} (q+1) X).card +
+      (q+1).factorial*(N+(A+2)*(A+(denomPrefix {s | p*s ∈ S} X).card+1)^q) := by
+  classical
+  let V := A+(denomPrefix {s | p*s ∈ S} X).card+1
+  let U := Finset.range (X+1)
+  let E₀ := Finset.range N
+  let E₁ := U.filter (fun n => (R (p*n)).card ≤ q)
+  let E₂ := U.filter (fun n => (R (p*n)).card ≤ q+1 ∧
+    ∃ s ∈ R (p*n), ¬p ∣ s)
+  let E₃ := U.filter (fun n => (R (p*n)).card ≤ q+1 ∧
+    ∃ s T, R (p*n) = s ::ₘ s ::ₘ T)
+  let E := E₀ ∪ E₁ ∪ E₂ ∪ E₃
+  let G := U \ E
+  let F := orderedPrefix {s | p*s ∈ S} (q+1) X
+  have h₁ : E₁.card ≤ V^q :=
+    card_low_amounts p A X q hp hdiv R (fun n => (hR n).1)
+  have h₂ : E₂.card ≤ A*V^q :=
+    card_mixed_amounts p A X q hp hdiv R (fun n => (hR n).1)
+  have h₃ : E₃.card ≤ V^q := by
+    have h := card_repeated_amounts p A X (q-1) hp hdiv R (fun n => (hR n).1)
+    have he : q-1+2 = q+1 := by omega
+    have hf : q-1+1 = q := by omega
+    simpa only [he,hf] using h
+  have hE : E.card ≤ N+(A+2)*V^q := calc
+    E.card ≤ (E₀ ∪ E₁ ∪ E₂).card+E₃.card := Finset.card_union_le _ _
+    _ ≤ (E₀ ∪ E₁).card+E₂.card+E₃.card :=
+      Nat.add_le_add_right (Finset.card_union_le _ _) _
+    _ ≤ (E₀.card+E₁.card)+E₂.card+E₃.card :=
+      Nat.add_le_add_right (Nat.add_le_add_right (Finset.card_union_le _ _) _) _
+    _ ≤ (N+V^q)+A*V^q+V^q := by
+      have h₀ : E₀.card = N := Finset.card_range N
+      rw [h₀]
+      exact Nat.add_le_add (Nat.add_le_add (Nat.add_le_add_left h₁ N) h₂) h₃
+    _ = N+(A+2)*V^q := by ring
+  have hgood (n : ℕ) (hn : n ∈ G) :
+      (wordFiber S p (q+1) X n).card = (q+1).factorial := by
+    obtain ⟨hnU,hnE⟩ := Finset.mem_sdiff.mp hn
+    have hnX : n ≤ X := Nat.lt_succ_iff.mp (Finset.mem_range.mp hnU)
+    have hnN : N ≤ n := by
+      by_contra! hlt
+      apply hnE
+      exact Finset.mem_union_left _ (Finset.mem_union_left _
+        (Finset.mem_union_left _ (Finset.mem_range.mpr hlt)))
+    have hmax := htail n hnN
+    have hnotlow : ¬(R (p*n)).card ≤ q := by
+      intro hc
+      apply hnE
+      exact Finset.mem_union_left _ (Finset.mem_union_left _
+        (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hnU,hc⟩)))
+    have hcard : (R (p*n)).card = q+1 := by omega
+    have hpure : ∀ a ∈ R (p*n), p ∣ a := by
+      intro a ha
+      by_contra hd
+      apply hnE
+      exact Finset.mem_union_left _ (Finset.mem_union_right _
+        (Finset.mem_filter.mpr ⟨hnU,hmax,a,ha,hd⟩))
+    have hnd : (R (p*n)).Nodup := by
+      by_contra hbad
+      obtain ⟨a,T,he⟩ := repeated_of_not_nodup (R (p*n)) hbad
+      apply hnE
+      exact Finset.mem_union_right _
+        (Finset.mem_filter.mpr ⟨hnU,hmax,a,T,he⟩)
+    exact normal_fiber_card_eq hu R hR hp hnX hcard hnd hpure
+  have htotal : (∑ n ∈ U, (wordFiber S p (q+1) X n).card) = F.card := by
+    apply word_sum_fiber_total F (fun w => ∑ i, w i) X
+    intro w hw
+    exact (mem_orderedPrefix.mp hw).2
+  have hG : (q+1).factorial*G.card ≤ F.card := calc
+    _ = ∑ _n ∈ G, (q+1).factorial := by simp [Nat.mul_comm]
+    _ = ∑ n ∈ G, (wordFiber S p (q+1) X n).card :=
+      Finset.sum_congr rfl (fun n hn => (hgood n hn).symm)
+    _ ≤ ∑ n ∈ U, (wordFiber S p (q+1) X n).card :=
+      Finset.sum_le_sum_of_subset_of_nonneg Finset.sdiff_subset
+        (fun _ _ _ => Nat.zero_le _)
+    _ = F.card := htotal
+  have hcover : U ⊆ G ∪ E := by
+    intro n hn
+    by_cases he : n ∈ E
+    · exact Finset.mem_union_right _ he
+    · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hn,he⟩)
+  have hcard : X+1 ≤ G.card+E.card := by
+    calc
+      X+1 = U.card := (Finset.card_range _).symm
+      _ ≤ (G ∪ E).card := Finset.card_le_card hcover
+      _ ≤ G.card+E.card := Finset.card_union_le _ _
+  have hcount : X ≤ G.card+(N+(A+2)*V^q) := by omega
+  calc
+    (q+1).factorial*X ≤ (q+1).factorial*(G.card+(N+(A+2)*V^q)) :=
+      Nat.mul_le_mul_left _ hcount
+    _ = (q+1).factorial*G.card+(q+1).factorial*(N+(A+2)*V^q) := by ring
+    _ ≤ F.card+(q+1).factorial*(N+(A+2)*V^q) := Nat.add_le_add_right hG _
+
+end OMA.CoinNormalCount489584
+
+#print axioms OMA.CoinNormalCount489584.factorial_word_lower
+
+/- Append after the original-word growth and factorial lower-count theorems. -/
+namespace OMA.CoinNormalCount489584
+
+open OMA.S_mo_489584 OMA.CoinMaximum489584 OMA.CoinAnalytic489584
+open OMA.CoinWordCount489584 OMA.CoinWordGrowth489584
+
+theorem factorial_word_upper {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    (p q X L : ℕ) (hp : 0 < p)
+    (hlinks : ∀ b : ℕ, (R (p*b)).card < q+1 →
+      ((denomPrefix {s | p*s ∈ S} X).filter (fun a =>
+        (R (p*(b+a))).card ≤ (R (p*b)).card)).card ≤ L) :
+    (orderedPrefix {s | p*s ∈ S} (q+1) X).card ≤
+      (q+1).factorial*(X+1)+(q+1)*L*(denomPrefix {s | p*s ∈ S} X).card^q := by
+  classical
+  let D := {s | p*s ∈ S}
+  let W := orderedPrefix D (q+1) X
+  let val := fun w : Fin (q+1) → ℕ => (R (p*∑ i, w i)).card
+  let G := W.filter (fun w => val w = q+1)
+  let E := W.filter (fun w => val w < q+1)
+  have hcover : W ⊆ G ∪ E := by
+    intro w hw
+    have hS := (mem_orderedPrefix.mp hw).1
+    have hrep := scaled_word_isRep (p := p) w hS rfl
+    have hc : val w ≤ q+1 := by
+      have hlen : (List.ofFn (fun i => p*w i) : Multiset ℕ).card = q+1 := by simp
+      exact ((hR _).2 _ hrep).trans hlen.le
+    by_cases he : val w = q+1
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hw,he⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hw,by omega⟩)
+  have hG : G.card ≤ (q+1).factorial*(X+1) := card_normal_orderedPrefix_le hu R hR p (q+1) X hp
+  have hE : E.card ≤ (q+1)*L*(denomPrefix D X).card^q := by
+    simpa only [Nat.succ_sub_one] using
+      card_nonoptimal_orderedPrefix R hR p X (q+1) L (q+1) le_rfl hlinks
+  exact (Finset.card_le_card hcover).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add hG hE))
+
+private theorem abs_of_finite_word_counts (q A N X M L B : ℕ)
+    (hlo : (q+1).factorial*X ≤ B+(q+1).factorial*(N+(A+2)*(A+M+1)^q))
+    (hhi : B ≤ (q+1).factorial*(X+1)+(q+1)*L*M^q) :
+    |(B:ℝ)-((q+1).factorial:ℝ)*(X:ℝ)| ≤
+    ((((q+1).factorial*N+(q+1).factorial)+
+      ((q+1).factorial*(A+2)+(q+1))*((A+1)+M)^q*(1+L) : ℕ):ℝ) := by
+  let F := (q+1).factorial
+  let c₀ := F*N+F
+  let c₁ := F*(A+2)+(q+1)
+  let K := ((A+1)+M)^q
+  let E := c₀+c₁*K*(1+L)
+  have hcF : F*(A+2) ≤ c₁ := Nat.le_add_right _ _
+  have hcH : q+1 ≤ c₁ := Nat.le_add_left _ _
+  have hK : M^q ≤ K := Nat.pow_le_pow_left (Nat.le_add_left _ _) q
+  have hle : F*(N+(A+2)*(A+M+1)^q) ≤ E := calc
+    _ = F*N+(F*(A+2))*K := by
+      rw [show A+M+1=(A+1)+M by omega]
+      dsimp only [K]
+      ring
+    _ ≤ c₀+c₁*K*(1+L) := by
+      apply Nat.add_le_add (Nat.le_add_right _ _)
+      have hh := Nat.mul_le_mul (Nat.mul_le_mul_right K hcF) (show 1 ≤ 1+L by omega)
+      simpa only [Nat.mul_one] using hh
+  have hup : F+(q+1)*L*M^q ≤ E := calc
+    _ = F+(q+1)*M^q*L := by ring
+    _ ≤ c₀+c₁*K*(1+L) := Nat.add_le_add (Nat.le_add_left _ _)
+      (Nat.mul_le_mul (Nat.mul_le_mul hcH hK) (by omega))
+  have hl : F*X ≤ B+E := hlo.trans (Nat.add_le_add_left hle B)
+  have hh : B ≤ F*X+E := calc
+    B ≤ F*(X+1)+(q+1)*L*M^q := hhi
+    _ = F*X+(F+(q+1)*L*M^q) := by ring
+    _ ≤ F*X+E := Nat.add_le_add_left hup _
+  have hlr : (F:ℝ)*(X:ℝ) ≤ (B:ℝ)+(E:ℝ) := by exact_mod_cast hl
+  have hhr : (B:ℝ) ≤ (F:ℝ)*(X:ℝ)+(E:ℝ) := by exact_mod_cast hh
+  change |(B:ℝ)-(F:ℝ)*(X:ℝ)| ≤ (E:ℝ)
+  exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+/-- The exact factorial slope of the source's pure ordered words on all
+natural prefixes, using the global original shortest-payment family. -/
+theorem factorial_word_asymptotic {S : Set ℕ} (hu : UniqueSSR S)
+    (hpos : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    (p q A N : ℕ) (hp : 0 < p) (hq : 0 < q)
+    (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s)
+    (htail : ∀ n ≥ N, (R (p*n)).card ≤ q+1)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < q+1) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ n : ℕ,
+      |((orderedPrefix {s | p*s ∈ S} (q+1) n).card : ℝ) -
+        ((q+1).factorial:ℝ)*(n:ℝ)| ≤ C+ε*(n:ℝ) := by
+  let D := {s | p*s ∈ S}
+  let M := fun n => (denomPrefix D n).card
+  let B := fun n => ((orderedPrefix D (q+1) n).card : ℝ)
+  let F := (q+1).factorial
+  obtain ⟨L,CM,CL,hM,hL,hlinks⟩ := original_word_growth hu hpos R hR p q (q+2) hp le_rfl hprof
+  apply affine_error_of_word_sandwich q (q+2) CM CL (A+1) 1
+    (F*N+F) (F*(A+2)+(q+1)) le_rfl M L B F hM hL
+  intro n
+  exact abs_of_finite_word_counts q A N n (M n) (L n) (orderedPrefix D (q+1) n).card
+    (factorial_word_lower hu R hR p q A N n hp hq hdiv htail)
+    (factorial_word_upper hu R hR p q n (L n) hp (hlinks n))
+
+end OMA.CoinNormalCount489584
+
+#print axioms OMA.CoinNormalCount489584.factorial_word_upper
+#print axioms OMA.CoinNormalCount489584.factorial_word_asymptotic

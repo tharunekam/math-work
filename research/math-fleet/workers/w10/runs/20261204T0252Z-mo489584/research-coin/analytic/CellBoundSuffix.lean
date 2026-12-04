@@ -84,7 +84,9 @@ theorem eventual_denomCell_lower (D : Set ℕ) {H : ℕ} (hH : 0 < H)
   refine ⟨κ / (8 * Real.exp 1), by positivity, ?_⟩
   intro a ha
   let b : ℝ := a
-  have hb : 1 ≤ b := by exact_mod_cast ha
+  have hb : 1 ≤ b := by
+    change (1 : ℝ) ≤ (a : ℝ)
+    exact_mod_cast ha
   let M := (b+1)^(α-1) * Real.exp (-(b+1))
   have hM : 0 < M := by dsimp [M]; positivity
   let δ := M / (8 * Real.Gamma α)

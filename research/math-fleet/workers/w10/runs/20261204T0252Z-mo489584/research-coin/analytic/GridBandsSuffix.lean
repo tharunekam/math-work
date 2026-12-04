@@ -32,10 +32,10 @@ theorem sum_cells_le_band (D : Set ℕ) (r W : ℕ) :
     have hab : a = b := by
       rcases lt_trichotomy a b with h | h | h
       · have hx := Nat.mul_le_mul_right W (show a+1 ≤ b from h)
-        omega
+        exact False.elim ((not_lt_of_ge (ha.2.2.trans hx)) hb.2.1)
       · exact h
       · have hx := Nat.mul_le_mul_right W (show b+1 ≤ a from h)
-        omega
+        exact False.elim ((not_lt_of_ge (hb.2.2.trans hx)) ha.2.1)
     subst b
     rfl
 
@@ -59,7 +59,6 @@ theorem lower_denomBand (D : Set ℕ) {α K : ℝ} (hα : α ≤ 1) (hK : 0 ≤ 
       dsimp [A]
       rw [Real.mul_rpow (by norm_num : 0 ≤ (2:ℝ)) hr'.le, Real.rpow_sub_one hr'.ne']
       field_simp
-      <;> ring
     _ = ∑ _a ∈ Finset.Ico r (2*r), A := by simp [hn]
     _ ≤ ∑ a ∈ Finset.Ico r (2*r), ((denomCell D a W).card : ℝ) := Finset.sum_le_sum hf
     _ ≤ (denomBand D r W).card := by exact_mod_cast sum_cells_le_band D r W
@@ -77,7 +76,7 @@ theorem grid_target_cell_bounds {D : Set ℕ} {z s W : ℕ} (hW : 0 < W)
   · exact hd
   · constructor <;> nlinarith only [hl, hu, hquot, hrem, hdiv']
 
-private theorem grid_target_index {q r W : ℕ} (hW : 0 < W) {w : Fin q → ℕ}
+private theorem grid_target_index {q r W : ℕ} (_hW : 0 < W) {w : Fin q → ℕ}
     (hw : ∀ i, w i ≤ 2*r*W) : (∑ i, w i)/W + 3 ≤ (2*q+3)*r ∨ r = 0 := by
   by_cases hr : r = 0
   · exact Or.inr hr

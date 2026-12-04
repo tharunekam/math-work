@@ -48,7 +48,6 @@ theorem tendsto_denomination_test (D : Set ℕ) {H : ℕ} (hH : 0 < H) {c : ℝ}
     intro k _
     rw [Real.mul_rpow hc.le (by positivity)]
     field_simp
-    <;> ring
   rw [← he]
   exact tendsto_finite_polynomial_moment _ _ _ _ P (tendsto_denomination_monomial D hH c hB)
 
@@ -94,7 +93,8 @@ theorem gammaTest_lower {α a b : ℝ} (hα : 0 < α) (hα' : α ≤ 1)
   have hb := integral_lower_on_interval (gammaTest α J) (gammaTest_integrable hα J)
     (by linarith : 0 < a+1/4) (by linarith : a+1/4 ≤ a+3/4) hm hpos' hlow
   have hg : IntegrableOn (gammaWeight α) (Set.Ioi 0) := by
-    simpa [gammaWeight] using reference_monomial_integrable hα 0
+    change IntegrableOn (fun t : ℝ => t^(α-1) * Real.exp (-t)) (Set.Ioi 0)
+    simpa using reference_monomial_integrable hα 0
   have hgi : (∫ t in Set.Ioi 0, gammaWeight α t) = Real.Gamma α := by
     simpa [gammaWeight] using reference_monomial_moment hα 0
   have he (t : ℝ) : gammaTest α J t = gammaTest α P t + b * gammaWeight α t := by

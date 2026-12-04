@@ -6,8 +6,8 @@ import re
 
 root = Path(__file__).resolve().parent
 sources = [
-    ("AnalyticCells.lean", "098e5b58b0ab3707f14747d7d41ca2f516dafdf8dcde2f2832b52ffafc6f2235"),
-    ("GridDisplaysSuffix.lean", "c41bc9b65dc1dbe8dc3e8754d0da487525bdd826f6519c33333aef66823ff739"),
+    ("AnalyticCells.lean", "051ebd4f20cd186af03cb295f51999564f69f81794fe822fbd13cee3d7ac7506"),
+    ("GridDisplaysSuffix.lean", "0ecdac1f97640d48e3c5e3fef4f8e14569fccdb91094b7591575c536c3a2b52b"),
 ]
 parts = []
 for filename, expected in sources:

@@ -636,7 +636,6 @@ theorem tendsto_denomination_test (D : Set ℕ) {H : ℕ} (hH : 0 < H) {c : ℝ}
     intro k _
     rw [Real.mul_rpow hc.le (by positivity)]
     field_simp
-    <;> ring
   rw [← he]
   exact tendsto_finite_polynomial_moment _ _ _ _ P (tendsto_denomination_monomial D hH c hB)
 
@@ -682,7 +681,8 @@ theorem gammaTest_lower {α a b : ℝ} (hα : 0 < α) (hα' : α ≤ 1)
   have hb := integral_lower_on_interval (gammaTest α J) (gammaTest_integrable hα J)
     (by linarith : 0 < a+1/4) (by linarith : a+1/4 ≤ a+3/4) hm hpos' hlow
   have hg : IntegrableOn (gammaWeight α) (Set.Ioi 0) := by
-    simpa [gammaWeight] using reference_monomial_integrable hα 0
+    change IntegrableOn (fun t : ℝ => t^(α-1) * Real.exp (-t)) (Set.Ioi 0)
+    simpa using reference_monomial_integrable hα 0
   have hgi : (∫ t in Set.Ioi 0, gammaWeight α t) = Real.Gamma α := by
     simpa [gammaWeight] using reference_monomial_moment hα 0
   have he (t : ℝ) : gammaTest α J t = gammaTest α P t + b * gammaWeight α t := by
@@ -785,7 +785,9 @@ theorem eventual_denomCell_lower (D : Set ℕ) {H : ℕ} (hH : 0 < H)
   refine ⟨κ / (8 * Real.exp 1), by positivity, ?_⟩
   intro a ha
   let b : ℝ := a
-  have hb : 1 ≤ b := by exact_mod_cast ha
+  have hb : 1 ≤ b := by
+    change (1 : ℝ) ≤ (a : ℝ)
+    exact_mod_cast ha
   let M := (b+1)^(α-1) * Real.exp (-(b+1))
   have hM : 0 < M := by dsimp [M]; positivity
   let δ := M / (8 * Real.Gamma α)
@@ -881,10 +883,10 @@ theorem sum_cells_le_band (D : Set ℕ) (r W : ℕ) :
     have hab : a = b := by
       rcases lt_trichotomy a b with h | h | h
       · have hx := Nat.mul_le_mul_right W (show a+1 ≤ b from h)
-        omega
+        exact False.elim ((not_lt_of_ge (ha.2.2.trans hx)) hb.2.1)
       · exact h
       · have hx := Nat.mul_le_mul_right W (show b+1 ≤ a from h)
-        omega
+        exact False.elim ((not_lt_of_ge (hb.2.2.trans hx)) ha.2.1)
     subst b
     rfl
 
@@ -908,7 +910,6 @@ theorem lower_denomBand (D : Set ℕ) {α K : ℝ} (hα : α ≤ 1) (hK : 0 ≤ 
       dsimp [A]
       rw [Real.mul_rpow (by norm_num : 0 ≤ (2:ℝ)) hr'.le, Real.rpow_sub_one hr'.ne']
       field_simp
-      <;> ring
     _ = ∑ _a ∈ Finset.Ico r (2*r), A := by simp [hn]
     _ ≤ ∑ a ∈ Finset.Ico r (2*r), ((denomCell D a W).card : ℝ) := Finset.sum_le_sum hf
     _ ≤ (denomBand D r W).card := by exact_mod_cast sum_cells_le_band D r W
@@ -926,7 +927,7 @@ theorem grid_target_cell_bounds {D : Set ℕ} {z s W : ℕ} (hW : 0 < W)
   · exact hd
   · constructor <;> nlinarith only [hl, hu, hquot, hrem, hdiv']
 
-private theorem grid_target_index {q r W : ℕ} (hW : 0 < W) {w : Fin q → ℕ}
+private theorem grid_target_index {q r W : ℕ} (_hW : 0 < W) {w : Fin q → ℕ}
     (hw : ∀ i, w i ≤ 2*r*W) : (∑ i, w i)/W + 3 ≤ (2*q+3)*r ∨ r = 0 := by
   by_cases hr : r = 0
   · exact Or.inr hr

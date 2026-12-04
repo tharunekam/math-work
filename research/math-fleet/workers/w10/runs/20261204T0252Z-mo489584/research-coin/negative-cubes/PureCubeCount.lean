@@ -69,8 +69,8 @@ theorem partner_mass_le (O : Finset ℕ) (m : ℕ → ℕ) (k L : ℕ) (hc : ∀
   have hrich : (∑ a ∈ O, if k ≤ m a then L else 0) = (O.filter (fun a => k ≤ m a)).card*L := by
     rw [← Finset.sum_filter]
     simp
-  simpa only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hrich, Nat.mul_comm O.card]
-    using hsum
+  rw [Nat.mul_comm (k-1) O.card]
+  simpa [Finset.sum_add_distrib, nsmul_eq_mul, hrich] using hsum
 
 /-- A quantitative surplus in the signed strip gives the number of rich
 negative offsets in the format used by the final integer-scale argument. -/

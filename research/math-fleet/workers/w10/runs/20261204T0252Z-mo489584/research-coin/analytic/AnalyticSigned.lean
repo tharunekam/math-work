@@ -636,7 +636,6 @@ theorem tendsto_denomination_test (D : Set ℕ) {H : ℕ} (hH : 0 < H) {c : ℝ}
     intro k _
     rw [Real.mul_rpow hc.le (by positivity)]
     field_simp
-    <;> ring
   rw [← he]
   exact tendsto_finite_polynomial_moment _ _ _ _ P (tendsto_denomination_monomial D hH c hB)
 
@@ -682,7 +681,8 @@ theorem gammaTest_lower {α a b : ℝ} (hα : 0 < α) (hα' : α ≤ 1)
   have hb := integral_lower_on_interval (gammaTest α J) (gammaTest_integrable hα J)
     (by linarith : 0 < a+1/4) (by linarith : a+1/4 ≤ a+3/4) hm hpos' hlow
   have hg : IntegrableOn (gammaWeight α) (Set.Ioi 0) := by
-    simpa [gammaWeight] using reference_monomial_integrable hα 0
+    change IntegrableOn (fun t : ℝ => t^(α-1) * Real.exp (-t)) (Set.Ioi 0)
+    simpa using reference_monomial_integrable hα 0
   have hgi : (∫ t in Set.Ioi 0, gammaWeight α t) = Real.Gamma α := by
     simpa [gammaWeight] using reference_monomial_moment hα 0
   have he (t : ℝ) : gammaTest α J t = gammaTest α P t + b * gammaWeight α t := by
@@ -785,7 +785,9 @@ theorem eventual_denomCell_lower (D : Set ℕ) {H : ℕ} (hH : 0 < H)
   refine ⟨κ / (8 * Real.exp 1), by positivity, ?_⟩
   intro a ha
   let b : ℝ := a
-  have hb : 1 ≤ b := by exact_mod_cast ha
+  have hb : 1 ≤ b := by
+    change (1 : ℝ) ≤ (a : ℝ)
+    exact_mod_cast ha
   let M := (b+1)^(α-1) * Real.exp (-(b+1))
   have hM : 0 < M := by dsimp [M]; positivity
   let δ := M / (8 * Real.Gamma α)
@@ -881,10 +883,10 @@ theorem sum_cells_le_band (D : Set ℕ) (r W : ℕ) :
     have hab : a = b := by
       rcases lt_trichotomy a b with h | h | h
       · have hx := Nat.mul_le_mul_right W (show a+1 ≤ b from h)
-        omega
+        exact False.elim ((not_lt_of_ge (ha.2.2.trans hx)) hb.2.1)
       · exact h
       · have hx := Nat.mul_le_mul_right W (show b+1 ≤ a from h)
-        omega
+        exact False.elim ((not_lt_of_ge (hb.2.2.trans hx)) ha.2.1)
     subst b
     rfl
 
@@ -908,7 +910,6 @@ theorem lower_denomBand (D : Set ℕ) {α K : ℝ} (hα : α ≤ 1) (hK : 0 ≤ 
       dsimp [A]
       rw [Real.mul_rpow (by norm_num : 0 ≤ (2:ℝ)) hr'.le, Real.rpow_sub_one hr'.ne']
       field_simp
-      <;> ring
     _ = ∑ _a ∈ Finset.Ico r (2*r), A := by simp [hn]
     _ ≤ ∑ a ∈ Finset.Ico r (2*r), ((denomCell D a W).card : ℝ) := Finset.sum_le_sum hf
     _ ≤ (denomBand D r W).card := by exact_mod_cast sum_cells_le_band D r W
@@ -926,7 +927,7 @@ theorem grid_target_cell_bounds {D : Set ℕ} {z s W : ℕ} (hW : 0 < W)
   · exact hd
   · constructor <;> nlinarith only [hl, hu, hquot, hrem, hdiv']
 
-private theorem grid_target_index {q r W : ℕ} (hW : 0 < W) {w : Fin q → ℕ}
+private theorem grid_target_index {q r W : ℕ} (_hW : 0 < W) {w : Fin q → ℕ}
     (hw : ∀ i, w i ≤ 2*r*W) : (∑ i, w i)/W + 3 ≤ (2*q+3)*r ∨ r = 0 := by
   by_cases hr : r = 0
   · exact Or.inr hr
@@ -975,9 +976,14 @@ theorem mem_signedDisplays {D : Set ℕ} {q X W : ℕ} {w : Fin q → ℕ} {s : 
     (w,s) ∈ signedDisplays D q X W ↔
       (∀ i, w i ∈ D ∧ w i ≤ X) ∧ (s ∈ D ∧ s ≤ X) ∧
         (∑ i, w i)+W ≤ s ∧ s ≤ (∑ i, w i)+3*W := by
-  simp only [signedDisplays, Finset.mem_filter, Finset.mem_product, Fintype.mem_piFinset,
-    mem_denomPrefix]
-  tauto
+  constructor
+  · intro he
+    obtain ⟨hp, hstrip⟩ := Finset.mem_filter.mp he
+    obtain ⟨hw, hs⟩ := Finset.mem_product.mp hp
+    exact ⟨fun i => mem_denomPrefix.mp (Fintype.mem_piFinset.mp hw i), mem_denomPrefix.mp hs, hstrip⟩
+  · rintro ⟨hw, hs, hstrip⟩
+    exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+      ⟨Fintype.mem_piFinset.mpr (fun i => mem_denomPrefix.mpr (hw i)), mem_denomPrefix.mpr hs⟩, hstrip⟩
 
 private noncomputable def gridWords (D : Set ℕ) (q r W : ℕ) : Finset (Fin q → ℕ) :=
   Fintype.piFinset (fun _ => denomBand D r W)
@@ -1036,11 +1042,11 @@ theorem sum_grid_words_le_signedDisplays (D : Set ℕ) {q W : ℕ} (hq : 0 < q) 
         _ ≤ _ := Nat.pow_le_pow_right (by decide) h
     have ej : j = k := by
       rcases lt_trichotomy j k with h | h | h
-      · have := hp j k h
-        omega
+      · have hsep := hp j k h
+        exact False.elim ((not_lt_of_ge (hj.2.2.trans hsep)) hk.2.1)
       · exact h
-      · have := hp k j h
-        omega
+      · have hsep := hp k j h
+        exact False.elim ((not_lt_of_ge (hk.2.2.trans hsep)) hj.2.1)
     subst k
     rfl
 
@@ -1084,14 +1090,14 @@ private theorem grid_scale_lower (D : Set ℕ) (q : ℕ) {W r : ℕ} (hW : 0 < W
         rw [Real.mul_rpow hd hr'.le]
         ring
       _ ≤ _ := (mul_le_mul_of_nonneg_left hl
-        (mul_nonneg hK.le (Real.rpow_nonneg hW'.le _))).trans (cells i (by dsimp [i]; omega) hi)
+        (mul_nonneg hK.le (Real.rpow_nonneg hW'.le _))).trans (cells i (Nat.succ_le_succ (Nat.zero_le _)) hi)
   change (u^q*v)*(W:ℝ) ≤ _
   calc
     _ = (u*(W:ℝ)^α*(r:ℝ)^α)^q*T := (grid_scale_cancellation q (u := u) (v := v) hW' hr').symm
     _ ≤ ((denomBand D r W).card : ℝ)^q*T :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by dsimp [u]; positivity) hband q) hT
     _ = ∑ _w ∈ gridWords D q r W, T := by
-      simp [gridWords, Fintype.card_piFinset_const]
+      simp [gridWords]
     _ ≤ _ := Finset.sum_le_sum hden
 
 /-- For any requested incidence rate the signed strip at cutoff X=CW contains
@@ -1124,7 +1130,7 @@ theorem eventual_signedDisplays_lower (D : Set ℕ) {q : ℕ} (hq : 0 < q) {c : 
     have hU : (2*q+3)*2^j ≤ C := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right
       (by decide) (Finset.mem_range.mp hj).le)
     have hmem := Finset.mem_Icc.mpr ⟨hi,(by omega : i ≤ C)⟩
-    simpa only [W, Nat.cast_succ] using hn i hmem
+    simpa only [α, W, Nat.cast_succ] using hn i hmem
   have hlast := sum_grid_words_le_signedDisplays D hq hW J
   have hr : (K:ℝ)*(W:ℝ) ≤ ((signedDisplays D q (C*W) W).card : ℝ) := calc
     _ ≤ (J:ℝ)*v*(W:ℝ) := mul_le_mul_of_nonneg_right hslope (Nat.cast_nonneg _)
