@@ -11,7 +11,7 @@ abbrev Source := Dim → Dim → Dim → ℤ
 abbrev Final := Dim → Dim → Spec → ℤ
 
 def lookup {l : ℕ} (c : Tensor) (p q : Dim) (k : Fin l) : ℤ :=
-  ((c[p.val]!)[q.val]!).getD k.val 0
+  ((c.getD p.val #[]).getD q.val #[]).getD k.val 0
 
 def entry {l : ℕ} (M : Block) (p : Fin l) (i : Dim) : ℤ :=
   (M.getD p.val #[]).getD i.val 0
