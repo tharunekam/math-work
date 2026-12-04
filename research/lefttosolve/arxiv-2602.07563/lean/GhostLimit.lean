@@ -34,12 +34,12 @@ theorem weightedError {ι : Type*} [Fintype ι] {h B : ℝ} (hh : 0 ≤ h) (hB :
     apply neg_nonpos.mpr
     exact mul_nonneg hh (add_nonneg (Finset.sum_nonneg fun i _ => hx.1 i)
       (mul_nonneg (Nat.cast_nonneg _) hB)))
-  change ‖(∫ x, (weight h B outside • F) x ∂μ) - (∫ x, F x ∂μ)‖ ≤ _
+  change ‖(∫ x : ι → ℝ, ((weight (ι := ι) h B outside) • F) x ∂μ) - (∫ x, F x ∂μ)‖ ≤ _
   rw [← integral_sub hwi hi]
   simpa only [sub_smul, one_smul, Pi.smul_apply, μ] using
     stratum_error hh hB outside F hb
 
-/-- Quantitative small-rate expansion on the actual iid exponential ghost
+/- Quantitative small-rate expansion on the actual iid exponential ghost
 board. The conditions say that the observable vanishes below degree d and
 reads only the enabled coordinates on each exact-size stratum. -/
 set_option maxHeartbeats 3000000 in
@@ -93,7 +93,9 @@ theorem expansion {ι : Type*} [Fintype ι] [DecidableEq ι] {h B : ℝ} (hh : 0
     have hadd' : (Fintype.card S : ℝ) + (Fintype.card {i // i ∉ S} : ℝ) =
         (Fintype.card ι : ℝ) := by exact_mod_cast hadd
     rw [hcur, hcard, smul_smul, inv_mul_cancel₀ (pow_ne_zero _ hh.ne'), one_smul]
-    simpa only [hadd', hcard, limit] using
+    have hdadd : (d : ℝ) + (Fintype.card {i // i ∉ S} : ℝ) = (Fintype.card ι : ℝ) := by
+      simpa only [hcard] using hadd'
+    simpa only [hcard, hdadd, limit] using
       weightedError hh.le hB (Fintype.card {i // i ∉ S}) (F S) (hF S) (hbF S)
   change ‖(h ^ d)⁻¹ • (∫ x, Y x ∂μ) - ∑ S ∈ (Finset.univ : Finset ι).powersetCard d, limit S‖ ≤ _
   rw [hpartition]
