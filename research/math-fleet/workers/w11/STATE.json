@@ -5,27 +5,26 @@
   "research_branch": "research/math-fleet/w11",
   "run_id": "w11-cbfd38c57a6f-20261204-complete-proofs",
   "started_at": "2026-12-04T00:11:50Z",
-  "updated_at": "2026-12-04T01:11:30Z",
-  "status": "official_checked_pair_ready_for_publisher_next_problems_active",
+  "updated_at": "2026-12-04T01:13:55Z",
+  "status": "publisher_handoff_complete_next_proof_in_progress",
   "current_run_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs",
   "targets": [
     {
       "target_id": "mo-344265.R1.H1",
-      "status": "official_attempt02_rejected_attempt03_prepared",
+      "status": "official_attempt03_requested",
       "role": "checker",
-      "proof_sha256": "823dcbe4011c7188e82d92e293fb615f9602114c0e522654db958c50cc538ba9",
+      "proof_sha256": "3cfe8be24d9e64e72fd122115267b8b00bc600303b5f876e7a7c6053c279157d",
       "public_lease_held": true,
       "private_lease_token_published": false,
       "parent_root_remaining": "mo-344265.R1.H2",
       "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47238158858",
-      "attempt": 2,
+      "attempt": 3,
       "earlier_submission": {
         "receipt_sequence": 10877,
         "handle": "irreg",
         "received_at": "2026-12-03T14:58:59.933Z"
       },
-      "publication_status": "hold_earlier_signed_receipt_no_duplicate",
-      "next_proof_sha256": "3cfe8be24d9e64e72fd122115267b8b00bc600303b5f876e7a7c6053c279157d"
+      "publication_status": "hold_earlier_signed_receipt_no_duplicate"
     },
     {
       "target_id": "oeis-a261176.R1.H2",
@@ -35,7 +34,7 @@
       "reduction_sha256": "d4abdaaf95ba3d981553cad4b66d5c3a3961744a7576722c11695d3431ff75b7",
       "proof_path": "proofs/oeis-a261176.R1.H2.R1.H2.lean",
       "proof_sha256": "ed98a800dfa00b33a9d3bd3bf03983aaa6f59941a09b98a98b8c4315663dbd15",
-      "public_lease_held": true,
+      "public_lease_held": false,
       "private_lease_token_published": false,
       "parent_root_remaining": "Order 11 original bound 429467; no root completion claimed",
       "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47238814337",
@@ -45,10 +44,22 @@
       ],
       "receipt_path": "research/math-fleet/workers/w11/runs/20261204-delacorte-official-checked",
       "publisher_ready": true,
-      "publication_status": "handoff_prepared_intake_pending",
+      "publication_status": "publisher_intake_merged",
       "original_H2_solved": false,
       "root_solved": false,
-      "upstream_merged": false
+      "upstream_merged": false,
+      "lease_release_reason": "reduced",
+      "publisher_intake_commit": "abf554100c145c6e69417969cb4b1f154bc95832",
+      "handoff_commit": "fa0e1e8d228f7d6487920bb590b6b5913e8f2ae3"
+    },
+    {
+      "target_id": "oeis-a164735.R1.H2.R1.H2",
+      "role": "lead",
+      "status": "proving_complete_infinite_Kaprekar_cycle_families",
+      "public_lease_held": true,
+      "others_working_at_claim": 0,
+      "private_lease_token_published": false,
+      "official_checked": false
     }
   ],
   "coordination": {
@@ -64,7 +75,7 @@
     "official checker execution"
   ],
   "completion_rule": "Complete exact statement, accepted unmodified official checker, independent review, durable source and receipts, publisher handoff or actual publication, and canonical completion tracking.",
-  "next_action": "Merge the accepted two-file Delacorte packet into current publisher intake, release exact desk leases, repair final Lindemann API issue, and continue eligible complete targets.",
+  "next_action": "Complete and check the infinite Kaprekar family proof, build polynomial certificates, finish independent Lindemann checking, and track the paired Delacorte publication to canonical main.",
   "submissions": [
     {
       "target_id": "mo-341854",
@@ -105,9 +116,10 @@
       "reason": "Original official lint does not enable step-disproof submissions",
       "proof_sha256": "e007c344fcbf1d9425999f4a8f77f24cd248f5a45cb41ffc90c4b23bbc6e5b63",
       "report_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/a337036-false-step-review/FALSE_STEP_REPORT.md",
-      "public_lease_held": true,
+      "public_lease_held": false,
       "existing_root_refuted": true,
-      "new_root_closure": false
+      "new_root_closure": false,
+      "lease_release_reason": "statement_seems_false"
     }
   ]
 }
