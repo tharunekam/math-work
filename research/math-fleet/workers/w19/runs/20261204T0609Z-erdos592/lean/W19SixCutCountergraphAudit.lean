@@ -1,0 +1,3 @@
+import W19SixCutCountergraph
+#print axioms W19SixCutCountergraph.refine
+#print axioms W19SixCutCountergraph.failure_iff

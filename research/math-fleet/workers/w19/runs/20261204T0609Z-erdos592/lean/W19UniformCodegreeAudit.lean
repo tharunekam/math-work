@@ -1,0 +1,4 @@
+import W19UniformCodegree
+#print axioms W19UniformCodegree.independent
+#print axioms W19UniformCodegree.local_alternative
+#print axioms W19UniformCodegree.common_infinite

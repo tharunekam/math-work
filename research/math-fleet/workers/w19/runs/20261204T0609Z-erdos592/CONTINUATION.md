@@ -4,7 +4,7 @@ The exact whole target remains **IN_PROGRESS and unsolved**. No official root ch
 
 ## Ownership and entry points
 
-Read the newest worker STATE.json and CLAIM.json on `research/math-fleet/w19`, then fresh operations and legacy registries. Foreground run `w19-20261204-0607` holds generation 1 of `lefttosolve:Erdos592.erdos_592`; its live expiry must be read from the registry. Never adopt this run identity while it remains active. Preserve other workers and use fresh compare-and-swap updates. Read the current fleet guide before resuming.
+Read the newest worker STATE.json and CLAIM.json on `research/math-fleet/w19`, then fresh operations and legacy registries. Generation 1 was the initial foreground run. The current owner, generation, expiry and checkpoint must be read from the live operations registry. Each successor must use its own run identity. Preserve other workers and use fresh compare-and-swap updates. Read the current fleet guide before resuming.
 
 ## Exact objective
 
@@ -343,6 +343,12 @@ Absence of a strict interior peak is equivalent to realization by this alternati
 All nine batches of 243 five-left/four-right-cut three-player words pass the exact Lean word checker. The combined direct coverage check exceeded this machine's memory limit. Until the finite lookup is refactored and verified, the previously proven lower bound on a genuine surviving edge is five left cuts and four right cuts. The fixed-record triangle construction now covers a maximal interior left gap whenever its right-adjacent right gap is at least that large. Last-host and first-host maxima also yield triangles. A strict interior peak excludes one alternating itinerary only.
 
 At the first limit, any countergraph forces a real shared split in the mixed game. It also forces either an induced countably infinite biclique with two vertices on one side, or an induced once-subdivided countably infinite complete graph. The winning inside game produces a genuine edge in an induced pentagon with a full-order-type set of opposite vertices. Its three intermediate vertices can all avoid any prescribed finite set. An independent hosted checker passed all 205 commands at fada1178. The unrestricted original theorem still has two open obligations.
+
+## The six/five-cut obstruction holds for the original ordinal graph
+
+`W19SixCutCountergraph.failure_iff` proves any countergraph at the first open exponent β = ω³ forces an actual winning inside game and has a genuine edge with at least six left and five right cuts, on every prescribed infinite numerical reservoir and from every floor. All 2,187 new words and the full finite lookup have been verified by the kernel. Nine separate table lookups avoid the memory growth of the first combined checker. Alongside 274 earlier record pairs, this removes 2,461 finite record pairs.
+
+At the first limit α = ω^(ω^ω), `W19UniformCodegree.independent` gives an independent set of type α under any fixed proper ordinal bound on the common-neighbor order types of distinct pairs. It requires no triangle assumption. Hence every triangle-free countergraph has cofinally large common neighborhoods inside every full suborder. In `W19PentagonCommonRanks.game` a single genuine mixed-game edge supports, for every θ < α, an induced complete bipartite graph with two centers and an independent side of type greater than θ formed by opposite vertices of pentagons over that edge. Each pentagon retains three fresh interior vertices relative to a prescribed finite list. `W19MixedInsideBC.alternate` independently handles the B/C descent after a shared first handoff. The two obligations of the all-countable-β target remain open.
 
 ## Runtime pins and publication
 
