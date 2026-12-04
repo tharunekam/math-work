@@ -1,0 +1,141 @@
+{
+  "generator": {
+    "graph_edges": 41,
+    "maximal_independent": 30,
+    "induced_C5": 158,
+    "LP_points": 400,
+    "benchmark_size": 1522,
+    "generated_templates": 94,
+    "greedy_order": [
+      77,
+      61,
+      66,
+      8,
+      50,
+      34,
+      56,
+      2,
+      83,
+      93,
+      62,
+      78,
+      43,
+      65,
+      52
+    ],
+    "benchmark_proportions": [
+      {
+        "templates": 1,
+        "covered": 61,
+        "benchmark_size": 1522
+      },
+      {
+        "templates": 4,
+        "covered": 163,
+        "benchmark_size": 1522
+      },
+      {
+        "templates": 8,
+        "covered": 227,
+        "benchmark_size": 1522
+      },
+      {
+        "templates": 15,
+        "covered": 309,
+        "benchmark_size": 1522
+      },
+      {
+        "templates": 94,
+        "covered": 573,
+        "benchmark_size": 1522
+      }
+    ],
+    "exploratory_carving": {
+      "completed": true,
+      "certified_pieces": 48,
+      "LPs": 398,
+      "remaining_polyhedra": 191,
+      "by_template": [
+        {
+          "tid": 0,
+          "input": 1,
+          "intersected": 1,
+          "disjoint": 0,
+          "unresolved": 5
+        },
+        {
+          "tid": 1,
+          "input": 5,
+          "intersected": 5,
+          "disjoint": 0,
+          "unresolved": 24
+        },
+        {
+          "tid": 2,
+          "input": 24,
+          "intersected": 23,
+          "disjoint": 1,
+          "unresolved": 109
+        },
+        {
+          "tid": 3,
+          "input": 109,
+          "intersected": 19,
+          "disjoint": 90,
+          "unresolved": 191
+        }
+      ]
+    },
+    "scope": "LP and coverage diagnostics use floating point and are not a global proof. Run the independent BigInt verifier on certificate JSON."
+  },
+  "exact_verification": {
+    "checked_cells": 94,
+    "exact_rational_witnesses": 94,
+    "edges": 41,
+    "independent_sets": 443,
+    "induced_cycles": 158,
+    "result": "Each stated conditional fixed-mask cell is valid by an exact polynomial identity and nonnegative products.",
+    "global_cover": false,
+    "lean_checked": false
+  },
+  "initial_outer_simplex_benchmark": [
+    {
+      "shape": "weights",
+      "depth": 12,
+      "leaves": 4096,
+      "mask_certified": 0,
+      "unresolved": 4096,
+      "uncertified_volume_of_outer_simplex": 1
+    },
+    {
+      "shape": "degreeDeficit",
+      "depth": 12,
+      "leaves": 4096,
+      "mask_certified": 0,
+      "unresolved": 4096,
+      "uncertified_volume_of_outer_simplex": 1
+    }
+  ],
+  "independent_chains": {
+    "method": "Four seeded hit-and-run chains in the linear polytope, filtered for remaining degree and Q bounds; exploratory, no stationarity claim or rigorous volume estimate.",
+    "lengths": [
+      300,
+      300,
+      300,
+      300
+    ],
+    "covered_by_first_4": [
+      38,
+      23,
+      31,
+      35
+    ],
+    "covered_by_first_15": [
+      75,
+      82,
+      52,
+      55
+    ]
+  },
+  "limits": "No global cover, no kernel verification of these particular 94 certificate cells, no hobs witness. The first four cover calculations used numerical LPs; only the conditional mask proofs and their rational examples were checked exactly with BigInt."
+}

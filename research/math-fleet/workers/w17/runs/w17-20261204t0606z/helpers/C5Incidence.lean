@@ -1038,7 +1038,7 @@ theorem near_cycle_sparse_mask {W : Type} [Fintype W] [DecidableEq W]
     if v ∈ Mask (i,b) then w v else if v = p (i,b) then r i b else 0
   let cost : C → Bool → ℝ := fun i b =>
     ∑ x : W, ∑ v : W, if G.Adj x v then f i b x * f i b v else 0
-  have hsym : ∀ x y, G.Adj x y → G.Adj y x := fun _ _ h => G.symm h
+  have hsym : ∀ x y, G.Adj x y → G.Adj y x := fun _ _ h => h.symm
   have he : 0 ≤ e := Finset.sum_nonneg (fun v _ => hw v)
   have ht : 0 ≤ tau := Finset.sum_nonneg (fun v _ => hw v)
   have hy : (∑ i, y i) = 1 - e := class_partition_mass G.Adj c w hsum
