@@ -1,0 +1,15 @@
+# Connector-only caller
+
+This is a transport supplement, not a second ownership policy. The original planner and the reviewed host decide whether a proposal exists. Research starts only after the authenticated writer's fresh dual-registry checks, normal compare-and-swap and exact readback, including the post-CAS legacy check.
+
+## Workflow result without a local executor
+
+1. The genuine scheduled session keeps its actual run identity. Write the request JSON as described in README.md, using a fresh attempt integer when a same-session replan is needed.
+2. Fetch Actions runs for the exact request commit with event push. Fetch that run's jobs, then the proposal job's logs with the dedicated GitHub tool. A failed HTTP read, integrity error or original no-change decision does not authorize a claim.
+3. Read decode-log.js at this deployment's immutable commit. Its expected Git blob is3794fc7c63a3a576d42e1bec02559974c535397f and SHA-256 c4a7590130bcae3e5513bddc3926b0800b106de8bc41ea41d9ef1f70e8939314. Compare the returned Git blob before evaluating this reviewed pure JavaScript. It needs no filesystem, Node modules or network. For example, evaluate its source plus `;return decodeW53SuccessorLog;` with Function and invoke it on the exact job-log string.
+4. The return value binds the raw original CLI stdout, byte length and SHA-256, and provides the parsed original proposal. It rejects missing/reordered/truncated/duplicated/tampered frames. Compare its digest to the job receipt, require the exact requested run ID/operation/task/generation and the checked event's driver/source identities. Never print the entire registry to the user.
+5. Fresh-read both current coordination refs and their exact control blobs. They must equal the original proposal's expected modern head/blob and exact legacy head/blob. Create a Git blob from proposal.content and require the returned Git SHA to equal proposal.new_blob. Base the new tree and commit on that exact modern parent, changing only research/agent-operations/CONTROL.json. Update the modern branch with expected_sha=expected_head, force=false.
+6. Read back the immutable commit and live ref/control. Verify the new blob and exact target run/generation/phase/expiry/checkpoint. Reread the live legacy control and hold/reconcile any conflicting target ownership, acceptance or publication intent introduced across the non-atomic two-ref interval. A timeout requires readback before any retry. A moved head requires a new original proposal for the same actual session, not a fabricated new identity.
+7. Renew every ten minutes with the exact-owned successor heartbeat request; release at handoff with the exact-owned release request and immutable W53 checkpoint. All are read-only proposals until separately applied. Current interactive generation4 must continue using its existing guard, not this successor identity.
+
+The decoder was checked in the functions JavaScript runtime against standard empty/abc SHA-256 vectors and independently under Node crypto for11 lengths through100,000 bytes, one multi-chunk proposal and four damaged-frame cases. The separate test receipt records actual outcomes.

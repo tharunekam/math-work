@@ -1,0 +1,59 @@
+name: W53 exact research successor proposal
+on:
+  push:
+    branches: [research/math-fleet/w53]
+    paths: [research/math-fleet/workers/w53/continuation-host/request.json]
+  workflow_dispatch:
+    inputs:
+      request_json:
+        description: JSON request from the actual W53 hourly session
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  proposal:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w53'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Read snapshots and run the pinned original planner
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REQUEST_JSON: ${{ inputs.request_json }}
+        run: |
+          python3 -I - <<'PY'
+          import base64, hashlib, json, os, pathlib, re, subprocess, sys, urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  raise ValueError("unexpected GitHub redirect")
+          commit = os.environ["GITHUB_SHA"]
+          if not re.fullmatch("[0-9a-f]{40}", commit):
+              raise ValueError("invalid workflow commit")
+          path = "research/math-fleet/workers/w53/continuation-host/driver.py"
+          url = "https://api.github.com/repos/tharunekam/math-work/contents/" + path + "?ref=" + commit
+          req = urllib.request.Request(url, method="GET", headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]})
+          with urllib.request.build_opener(NoRedirect()).open(req, timeout=25) as response:
+              body = response.read(65537)
+          if len(body) > 65536:
+              raise ValueError("driver response exceeds limit")
+          item = json.loads(body)
+          raw = base64.b64decode("".join(item["content"].splitlines()), validate=True)
+          if item["path"] != path or item["type"] != "file" or item["encoding"] != "base64" or item["size"] != len(raw):
+              raise ValueError("unexpected driver file")
+          if hashlib.sha256(raw).hexdigest() != "67a478e5814fd2cda5383643e2d9f028d0b0f149054b38d9814e915bc93c70f6":
+              raise ValueError("unreviewed driver bytes")
+          local = pathlib.Path(os.environ["RUNNER_TEMP"]) / "continuation-host-driver.py"
+          local.write_bytes(raw)
+          keep = ("GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_SHA", "GITHUB_EVENT_NAME",
+                  "GITHUB_TOKEN", "RUNNER_TEMP", "REQUEST_JSON")
+          subprocess.run([sys.executable, "-I", str(local)],
+                         env={key: os.environ[key] for key in keep}, check=True, timeout=150)
+          PY
+      - name: Retain the decision and any original proposal
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w53-successor-proposal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w53-successor-proposal/*.json
+          if-no-files-found: error
+          retention-days: 2
