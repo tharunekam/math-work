@@ -49,7 +49,7 @@ theorem card_positiveRepeatedSource_le
   calc
     _ ≤ ∑ _q ∈ A ×ˢ A, 6 :=
       Finset.sum_le_sum (fun _ _ => card_sumTripleFiber_le_six hB3 _)
-    _ = _ := by simp [pow_two, Nat.mul_comm, Nat.mul_left_comm]
+    _ = _ := by simp [pow_two, Nat.mul_comm]
 
 theorem card_negativeRepeatedSource_le
     {A : Finset ℕ} (hB3 : IsB3 A) (s : ℤ) :
@@ -58,7 +58,7 @@ theorem card_negativeRepeatedSource_le
   calc
     _ ≤ ∑ _q ∈ A ×ˢ A, 6 :=
       Finset.sum_le_sum (fun _ _ => card_sumTripleFiber_le_six hB3 _)
-    _ = _ := by simp [pow_two, Nat.mul_comm, Nat.mul_left_comm]
+    _ = _ := by simp [pow_two, Nat.mul_comm]
 
 theorem card_positiveRepeatedCover_le
     {A : Finset ℕ} (hB3 : IsB3 A) (s : ℤ) :

@@ -5,11 +5,11 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-04T22:22:35Z",
+  "timestamp": "2026-12-04T22:36:31Z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "e6ddb1be6298dcbe9d2cf1da7e9de4a1dd5ddaf6",
+  "operations_claim_commit": "e5754d2e41292af87452b2d444dbf7659064acfa",
   "generation": 1,
-  "expires_at": "2026-12-04T23:43:58Z",
+  "expires_at": "2026-12-05T00:04:35Z",
   "upstream_path": "proofs/Erdos241.erdos_241.lean",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "scope": "Full B3 asymptotic f(N,3) ~ N^(1/3), with repetitions allowed.",
@@ -36,11 +36,14 @@
     "exact mixed-triple universe and signed block packing counts",
     "generic pruning and incidence bounds",
     "finite arithmetic for the packing covariance argument",
-    "incident pair cardinalities and triple permutation counts"
+    "incident pair cardinalities and triple permutation counts",
+    "ordered covers of six-tuples with repeated positive or negative coordinates",
+    "ordered covers of six-tuples with a coordinate shared by the two signs",
+    "conditional two-step recurrence and weighted-moment obstruction"
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Check the 304-declaration request, repair any direct finite helper errors, and continue toward the open coefficient-one root without claiming a formal result for the written group analysis.",
+  "next_action": "Inspect the exact 346-declaration request and address direct proof errors. The original coefficient-one asymptotic remains open.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "fac77e3b29c9f8c4c8a709d546b297b212020981",
@@ -85,55 +88,73 @@
   },
   "pending_development_check": {
     "status": "requested_unverified",
-    "requested_at": "2026-12-04T22:22:35Z",
-    "module_count": 42,
-    "requested_declarations": 304,
-    "request_sha256": "8079368e2c550342a926ce91a63585b81954012b6184af9cabf62921c117876e",
+    "requested_at": "2026-12-04T22:36:31Z",
+    "module_count": 47,
+    "requested_declarations": 346,
+    "request_sha256": "721b5db9da52fe029c63c8f1bd0768517dc4e64cd1c8249885af0af55f7f1c4c",
     "new_modules": [
-      "W34PerfectRecurrence"
+      "W34GroupFourier",
+      "W34GroupSigned",
+      "W34CyclotomicModes",
+      "W34SignedTransform",
+      "W34OddGroupGap"
     ],
     "driver_sha256": "a3adf16687f1ccf4784640ff33daea607dd86f0d4e1ccc661723f7b8b8ba6cf7",
     "source_sha256": {
-      "W34SixCoordinates": "9ef0508cb45c506e0d170e322a6d6c75d9bdbc08210e0763d6e0534b7f5b15cd",
-      "W34Pruning": "1d70a431960d5ab1517152ff1cb0d5eee0d7fe7aab82ab2a83f547e3c031766c",
-      "W34PerfectRecurrence": "a84c411de6893a162da675a6111fed6929cb390c3163bb8f5f23938097bc5fad"
+      "W34CoordinateIncidence": "2a04395a605969b5fc3e203f765ca75481eb2fa59c78c74e7e9573b4b00ba97d",
+      "W34SixFiberCover": "b97b7734488a371fb46572f3c66b61999259bc1b72f1b00f09f51b673c2b6a21",
+      "W34RepeatedExceptions": "adaa66fe7cbca98afdf6d67915e05ef551b9996cbe9ac9c80b53b3f5f246b6db",
+      "W34SignedPairCounts": "7459a756826b9ed7e7f7109f340ec3949a1c7705e35455315de7ff01e99aeb78",
+      "W34GroupFourier": "d017b5d8d615b69fe683482a56b65ccb51c59b324bdd6d279bb0fcf6509d8daa",
+      "W34GroupSigned": "255e58fae2b40ef5a338ddccdc8f629d3a814db7e17c6227af7cbbe4fc4e3ae5",
+      "W34CyclotomicModes": "8c1c7a4ab88b8aa791d1ace23f2058825583a56ea97443089b1a4fb1fdd3a975",
+      "W34SignedTransform": "315a51d814a5b663f6a265786f93780b958756e88dac8693b5c966a013a7d681",
+      "W34OddGroupGap": "cc7b76a9ccd2c9d78d39a74f8c43877037c6e44584180dc056ced35e3537c70d"
     },
     "repairs": [
-      "Split the two Pruning atom-tag cases so tauto is used only in the one remaining disjunction goal.",
-      "Expose the negated cardinality equality before rewriting it in SixCoordinates."
+      "Split each conditional finite-set fiber before summing its cardinality in CoordinateIncidence.",
+      "Use explicit positive and negative tag-split finite-set identities before applying the SignedPairCounts rewrites; two new audited lemmas expose these identities.",
+      "Match the explicit triple-label sums on both sides of SixFiberCover's integer equality.",
+      "Remove the two unused Nat.mul_left_comm simp arguments in RepeatedExceptions."
     ],
-    "prior_failed_run_id": 47436041512,
+    "prior_failed_run_id": 47437590412,
     "upstream_prerequisite": "FormalConjectures.ErdosProblems.«241»",
     "prerequisite_scope": "Pinned definition import only; upstream admitted conjectures are not used as proofs.",
     "finite_energy_gap_candidate": "For a repeated-multiset B3 set A with 6 <= |A| and nonzero integer t, E6(A,t) < (2-1/5000)|A|^3 + 67|A|^2, and its non-strict consequence.",
     "finite_energy_gap_checked": false,
-    "packing_scope": "The packing/covariance and exceptional six-tuple counting candidates remain under development. The previous exact run accepted 182 of 301 declarations with all 27 passing compile logs empty. The coefficient-one Erdős 241 root asymptotic remains open.",
+    "packing_scope": "The full finite packing and energy-gap candidate remains unverified until the complete dependency chain passes. This receipt does not prove the original interval asymptotic.",
     "official_checked": false,
-    "perfect_recurrence_scope": "Three conditional arithmetic and finite-sum obstructions. No Fourier, B3, or arithmetic-realization bridge is formalized by this module."
+    "perfect_recurrence_scope": "Three conditional arithmetic and finite-sum obstructions. No Fourier, B3, or arithmetic-realization bridge is formalized by this module.",
+    "additional_scope": "The new 40-declaration finite-group chain concerns signed-sum coverage under explicit odd finite abelian group and B3 hypotheses. Its Fourier, spatial, cyclotomic, transform and noncoverage statements remain candidates for this exact run. The existing PerfectRecurrence module has passed as conditional arithmetic only. Neither the written hole divergence nor the interval coefficient-one conjecture is proved by the current receipt."
   },
   "latest_failed_development_check": {
     "status": "development_failed",
-    "commit": "ffa41d0d9da68578f73a8e9703c161dc4452e6e7",
-    "run_id": 47436041512,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47436041512",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47436041512/artifacts/15896590988",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47436041512/artifact/development-receipt.json",
-    "receipt_git_blob": "706ccb6294727a111afdab572c1e8439eb7ae56f",
-    "receipt_sha256": "a73994d6e5a6b464b0ed2736b33a0d579945ff5366480f68db86c72319b06bc3",
-    "requested_modules": 41,
-    "requested_declarations": 301,
-    "passing_modules": 27,
-    "passed_declarations": 182,
+    "commit": "987d7f3ec1d4e4513b79955578ede7546be27780",
+    "run_id": 47437590412,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47437590412",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47437590412/artifacts/15895349330",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47437590412/artifact/development-receipt.json",
+    "receipt_git_blob": "8f369e42e90654848ded733dc6e4cd4427fea39f",
+    "receipt_sha256": "bcb4d29daa766dfd111ce0cb6b4d8e56a6e00d024b382169b6bbf495da64455d",
+    "requested_modules": 42,
+    "requested_declarations": 304,
+    "passing_modules": 32,
+    "passed_declarations": 216,
     "standard_axioms_only": true,
-    "empty_passing_compile_logs": true,
-    "empty_passing_compile_log_count": 27,
-    "style_warning_count": 0,
-    "style_warnings": [],
-    "failed_modules": [
+    "empty_passing_compile_logs": false,
+    "empty_passing_compile_log_count": 31,
+    "style_warning_count": 2,
+    "style_warnings": [
       {
-        "module": "W34Pruning",
-        "error": "compile exited 1"
-      },
+        "module": "W34RepeatedExceptions",
+        "headers": [
+          "/home/runner/work/_temp/w34-lean-oj7oi2dy/W34RepeatedExceptions.lean:52:45: warning: This simp argument is unused:",
+          "/home/runner/work/_temp/w34-lean-oj7oi2dy/W34RepeatedExceptions.lean:61:45: warning: This simp argument is unused:"
+        ],
+        "path": "module-37/compile.log"
+      }
+    ],
+    "failed_modules": [
       {
         "module": "W34CoordinateIncidence",
         "error": "compile exited 1"
@@ -167,18 +188,6 @@
         "error": "compile exited 1"
       },
       {
-        "module": "W34SixCoordinates",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34RepeatedExceptions",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34CrossExceptions",
-        "error": "compile exited 1"
-      },
-      {
         "module": "W34SixFiberCover",
         "error": "compile exited 1"
       },
@@ -188,35 +197,41 @@
       }
     ],
     "directly_failed_modules": [
-      "W34Pruning",
-      "W34SixCoordinates"
+      "W34CoordinateIncidence",
+      "W34SignedPairCounts",
+      "W34SixFiberCover"
     ],
-    "dependent_import_failures": 12,
+    "dependent_import_failures": 7,
     "official_checked": false
   },
   "latest_partial_development_check": {
     "status": "partial_pass_with_overall_development_failure",
-    "commit": "ffa41d0d9da68578f73a8e9703c161dc4452e6e7",
-    "run_id": 47436041512,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47436041512",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47436041512/artifacts/15896590988",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47436041512/artifact/development-receipt.json",
-    "receipt_git_blob": "706ccb6294727a111afdab572c1e8439eb7ae56f",
-    "receipt_sha256": "a73994d6e5a6b464b0ed2736b33a0d579945ff5366480f68db86c72319b06bc3",
-    "requested_modules": 41,
-    "requested_declarations": 301,
-    "passing_modules": 27,
-    "passed_declarations": 182,
+    "commit": "987d7f3ec1d4e4513b79955578ede7546be27780",
+    "run_id": 47437590412,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47437590412",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47437590412/artifacts/15895349330",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47437590412/artifact/development-receipt.json",
+    "receipt_git_blob": "8f369e42e90654848ded733dc6e4cd4427fea39f",
+    "receipt_sha256": "bcb4d29daa766dfd111ce0cb6b4d8e56a6e00d024b382169b6bbf495da64455d",
+    "requested_modules": 42,
+    "requested_declarations": 304,
+    "passing_modules": 32,
+    "passed_declarations": 216,
     "standard_axioms_only": true,
-    "empty_passing_compile_logs": true,
-    "empty_passing_compile_log_count": 27,
-    "style_warning_count": 0,
-    "style_warnings": [],
-    "failed_modules": [
+    "empty_passing_compile_logs": false,
+    "empty_passing_compile_log_count": 31,
+    "style_warning_count": 2,
+    "style_warnings": [
       {
-        "module": "W34Pruning",
-        "error": "compile exited 1"
-      },
+        "module": "W34RepeatedExceptions",
+        "headers": [
+          "/home/runner/work/_temp/w34-lean-oj7oi2dy/W34RepeatedExceptions.lean:52:45: warning: This simp argument is unused:",
+          "/home/runner/work/_temp/w34-lean-oj7oi2dy/W34RepeatedExceptions.lean:61:45: warning: This simp argument is unused:"
+        ],
+        "path": "module-37/compile.log"
+      }
+    ],
+    "failed_modules": [
       {
         "module": "W34CoordinateIncidence",
         "error": "compile exited 1"
@@ -250,18 +265,6 @@
         "error": "compile exited 1"
       },
       {
-        "module": "W34SixCoordinates",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34RepeatedExceptions",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34CrossExceptions",
-        "error": "compile exited 1"
-      },
-      {
         "module": "W34SixFiberCover",
         "error": "compile exited 1"
       },
@@ -271,10 +274,11 @@
       }
     ],
     "directly_failed_modules": [
-      "W34Pruning",
-      "W34SixCoordinates"
+      "W34CoordinateIncidence",
+      "W34SignedPairCounts",
+      "W34SixFiberCover"
     ],
-    "dependent_import_failures": 12,
+    "dependent_import_failures": 7,
     "official_checked": false
   }
 }

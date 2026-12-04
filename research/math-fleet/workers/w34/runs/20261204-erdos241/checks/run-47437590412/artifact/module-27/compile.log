@@ -1,0 +1,96 @@
+/home/runner/work/_temp/w34-lean-oj7oi2dy/W34SignedPairCounts.lean:128:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {z ∈ blockDomain ?P ?Q | ?i ∈ {z.snd.1, z.snd.2} ∧ ?j ∈ {z.snd.1, z.snd.2}}.card
+in the target expression
+  {x ∈ blockDomain P Q | i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}}.card +
+      {x ∈ blockDomain Q P | i = x.fst ∧ j = x.fst}.card =
+    Q.card
+
+P Q : Finset ℕ
+i j : ℕ
+hi : i ∈ P
+hj : j ∈ P
+hij : i ≠ j
+⊢ {x ∈ blockDomain P Q | i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}}.card +
+      {x ∈ blockDomain Q P | i = x.fst ∧ j = x.fst}.card =
+    Q.card
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun a => instDecidableAnd
+  has type
+    (a : Triple) → Decidable (i ∈ positiveLabels (Sum.inl a) ∧ j ∈ positiveLabels (Sum.inl a))
+  but is expected to have type
+    DecidablePred fun x => i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}
+  in the application
+    @Finset.filter Triple (fun x => i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}) fun a => instDecidableAnd
+/home/runner/work/_temp/w34-lean-oj7oi2dy/W34SignedPairCounts.lean:138:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {z ∈ blockDomain ?P ?Q | ?i ∈ {z.snd.1, z.snd.2} ∧ ?j ∈ {z.snd.1, z.snd.2}}.card
+in the target expression
+  0 + {x ∈ blockDomain Q P | i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}}.card = P.card
+
+P Q : Finset ℕ
+i j : ℕ
+hi : i ∈ Q
+hj : j ∈ Q
+hij : i ≠ j
+⊢ 0 + {x ∈ blockDomain Q P | i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}}.card = P.card
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun a => instDecidableAnd
+  has type
+    (a : Triple) → Decidable (i ∈ negativeLabels (Sum.inr a) ∧ j ∈ negativeLabels (Sum.inr a))
+  but is expected to have type
+    DecidablePred fun x => i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}
+  in the application
+    @Finset.filter Triple (fun x => i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}) fun a => instDecidableAnd
+/home/runner/work/_temp/w34-lean-oj7oi2dy/W34SignedPairCounts.lean:202:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {z ∈ properDomain A | i ∈ {z.snd.1, z.snd.2} ∧ j ∈ {z.snd.1, z.snd.2}}.card
+in the target expression
+  {x ∈ properDomain A | i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}}.card +
+      {x ∈ properDomain A | i = x.fst ∧ j = x.fst}.card =
+    A.card - 2
+
+A : Finset ℕ
+i j : ℕ
+hi : i ∈ A
+hj : j ∈ A
+hij : i ≠ j
+⊢ {x ∈ properDomain A | i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}}.card +
+      {x ∈ properDomain A | i = x.fst ∧ j = x.fst}.card =
+    A.card - 2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun a => instDecidableAnd
+  has type
+    (a : Triple) → Decidable (i ∈ positiveLabels (Sum.inl a) ∧ j ∈ positiveLabels (Sum.inl a))
+  but is expected to have type
+    DecidablePred fun x => i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}
+  in the application
+    @Finset.filter Triple (fun x => i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}) fun a => instDecidableAnd
+/home/runner/work/_temp/w34-lean-oj7oi2dy/W34SignedPairCounts.lean:211:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {z ∈ properDomain A | i ∈ {z.snd.1, z.snd.2} ∧ j ∈ {z.snd.1, z.snd.2}}.card
+in the target expression
+  0 + {x ∈ properDomain A | i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}}.card = A.card - 2
+
+A : Finset ℕ
+i j : ℕ
+hi : i ∈ A
+hj : j ∈ A
+hij : i ≠ j
+⊢ 0 + {x ∈ properDomain A | i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}}.card = A.card - 2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun a => instDecidableAnd
+  has type
+    (a : Triple) → Decidable (i ∈ negativeLabels (Sum.inr a) ∧ j ∈ negativeLabels (Sum.inr a))
+  but is expected to have type
+    DecidablePred fun x => i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}
+  in the application
+    @Finset.filter Triple (fun x => i ∈ {x.snd.1, x.snd.2} ∧ j ∈ {x.snd.1, x.snd.2}) fun a => instDecidableAnd

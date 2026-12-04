@@ -50,7 +50,8 @@ theorem mem_properCover
     have hwSum := sum_of_distinctOrdering hQ hw
     dsimp only [z, w] at hzSum hwSum
     dsimp only [tripleValue] at hs
-    change ((P.sum id : ℕ) : ℤ) - ((Q.sum id : ℕ) : ℤ) = s
+    change (((tripleLabels (positiveTriple p)).sum id : ℕ) : ℤ) -
+      (((tripleLabels (negativeTriple p)).sum id : ℕ) : ℤ) = s
     omega
   have hMap : assembleSix (z, w) = p := by
     rcases p with ⟨⟨c, f⟩, ⟨⟨a, b⟩, ⟨d, e⟩⟩⟩

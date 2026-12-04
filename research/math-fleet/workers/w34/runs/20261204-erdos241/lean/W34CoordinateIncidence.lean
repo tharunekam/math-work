@@ -21,7 +21,13 @@ theorem card_sigma_filter_fst
     ((Q.sigma S).filter (fun t => x = t.1)).card =
       if x ∈ Q then (S x).card else 0 := by
   rw [Finset.filter_sigma, Finset.card_sigma]
-  simp [Finset.filter_const]
+  simp only [Finset.filter_const]
+  calc
+    _ = ∑ y ∈ Q, if x = y then (S y).card else 0 := by
+      apply Finset.sum_congr rfl
+      intro y _
+      by_cases h : x = y <;> simp [h]
+    _ = _ := by simp
 
 theorem card_blockDomain_pair (P Q : Finset ℕ) (x : ℕ) :
     ((blockDomain P Q).filter (fun t => x = t.2.1 ∨ x = t.2.2)).card =

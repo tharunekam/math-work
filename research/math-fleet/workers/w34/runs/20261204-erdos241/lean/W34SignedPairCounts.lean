@@ -118,14 +118,44 @@ theorem card_blockDomain_both (P Q : Finset ℕ) (i j : ℕ) :
   rw [blockDomain, Finset.filter_sigma, Finset.card_sigma]
   exact Finset.sum_const_nat (fun _ _ => rfl)
 
+/-- Split the two positive roles using membership extensionality, independent of decision instances. -/
+theorem positive_pair_tag_split (L R : Finset Triple) (i j : ℕ) :
+    ((L.disjSum R).filter
+      (fun a => i ∈ positiveLabels a ∧ j ∈ positiveLabels a)).card =
+        (L.filter (fun z => i ∈ ({z.2.1, z.2.2} : Finset ℕ) ∧
+          j ∈ ({z.2.1, z.2.2} : Finset ℕ))).card +
+        (R.filter (fun z => i = z.1 ∧ j = z.1)).card := by
+  rw [card_filter_disjSum]
+  apply congrArg₂ Nat.add
+  · apply congrArg Finset.card
+    ext z
+    simp only [Finset.mem_filter, positiveLabels]
+  · apply congrArg Finset.card
+    ext z
+    simp only [Finset.mem_filter, positiveLabels, Finset.mem_singleton]
+
+/-- Split the two negative roles using membership extensionality, independent of decision instances. -/
+theorem negative_pair_tag_split (L R : Finset Triple) (i j : ℕ) :
+    ((L.disjSum R).filter
+      (fun a => i ∈ negativeLabels a ∧ j ∈ negativeLabels a)).card =
+        (L.filter (fun z => i = z.1 ∧ j = z.1)).card +
+        (R.filter (fun z => i ∈ ({z.2.1, z.2.2} : Finset ℕ) ∧
+          j ∈ ({z.2.1, z.2.2} : Finset ℕ))).card := by
+  rw [card_filter_disjSum]
+  apply congrArg₂ Nat.add
+  · apply congrArg Finset.card
+    ext z
+    simp only [Finset.mem_filter, negativeLabels, Finset.mem_singleton]
+  · apply congrArg Finset.card
+    ext z
+    simp only [Finset.mem_filter, negativeLabels]
+
 /-- Two positive labels use the singleton choices from the negative part. -/
 theorem card_block_positive_pair
     {P Q : Finset ℕ} {i j : ℕ} (hi : i ∈ P) (hj : j ∈ P) (hij : i ≠ j) :
     ((blockAtoms P Q).filter
       (fun a => i ∈ positiveLabels a ∧ j ∈ positiveLabels a)).card = Q.card := by
-  rw [blockAtoms, card_filter_disjSum]
-  simp only [positiveLabels, Finset.mem_singleton]
-  rw [card_blockDomain_both, card_singleton_double_filter _ hij, card_bothPairs hij]
+  rw [blockAtoms, positive_pair_tag_split, card_blockDomain_both, card_singleton_double_filter _ hij, card_bothPairs hij]
   simp [hi, hj]
 
 /-- Two negative labels use the singleton choices from the positive part. -/
@@ -133,9 +163,7 @@ theorem card_block_negative_pair
     {P Q : Finset ℕ} {i j : ℕ} (hi : i ∈ Q) (hj : j ∈ Q) (hij : i ≠ j) :
     ((blockAtoms P Q).filter
       (fun a => i ∈ negativeLabels a ∧ j ∈ negativeLabels a)).card = P.card := by
-  rw [blockAtoms, card_filter_disjSum]
-  simp only [negativeLabels, Finset.mem_singleton]
-  rw [card_singleton_double_filter _ hij, card_blockDomain_both, card_bothPairs hij]
+  rw [blockAtoms, negative_pair_tag_split, card_singleton_double_filter _ hij, card_blockDomain_both, card_bothPairs hij]
   simp [hi, hj]
 
 /-- An opposite-sign pair can choose either of its two further labels. -/
@@ -197,18 +225,14 @@ theorem card_universe_positive_pair
     {A : Finset ℕ} {i j : ℕ} (hi : i ∈ A) (hj : j ∈ A) (hij : i ≠ j) :
     ((universeAtoms A).filter
       (fun a => i ∈ positiveLabels a ∧ j ∈ positiveLabels a)).card = A.card - 2 := by
-  rw [universeAtoms, card_filter_disjSum]
-  simp only [positiveLabels, Finset.mem_singleton]
-  rw [card_properDomain_both hi hj hij, card_singleton_double_filter _ hij, Nat.add_zero]
+  rw [universeAtoms, positive_pair_tag_split, card_properDomain_both hi hj hij, card_singleton_double_filter _ hij, Nat.add_zero]
 
 /-- The ambient capacity of a specified negative-negative pair is m-2. -/
 theorem card_universe_negative_pair
     {A : Finset ℕ} {i j : ℕ} (hi : i ∈ A) (hj : j ∈ A) (hij : i ≠ j) :
     ((universeAtoms A).filter
       (fun a => i ∈ negativeLabels a ∧ j ∈ negativeLabels a)).card = A.card - 2 := by
-  rw [universeAtoms, card_filter_disjSum]
-  simp only [negativeLabels, Finset.mem_singleton]
-  rw [card_singleton_double_filter _ hij, card_properDomain_both hi hj hij, Nat.zero_add]
+  rw [universeAtoms, negative_pair_tag_split, card_singleton_double_filter _ hij, card_properDomain_both hi hj hij, Nat.zero_add]
 
 /-- The ambient capacity of a specified opposite-sign pair is 2(m-2). -/
 theorem card_universe_opposite_pair
