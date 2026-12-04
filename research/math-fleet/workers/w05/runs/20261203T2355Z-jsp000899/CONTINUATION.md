@@ -93,3 +93,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 22
 
 [RATIONAL-CORES-AND-EIGHT-SITE-PATHS.md](RATIONAL-CORES-AND-EIGHT-SITE-PATHS.md) At least 26 rational-angle sites are forced onto a circle plus possibly its center; sufficient mixed-core criterion. Two partial finite certificates now pass Lean, eleven checked source files total. Eight-site constant-turn path excluded for m13; 176 whole forest patterns remain at this checkpoint. Full target open.
+
+## Resumed checkpoint 23
+
+[FIVE-PLUS-EIGHT-CHECKPOINT.md](FIVE-PLUS-EIGHT-CHECKPOINT.md) All 181 assignments and all 22 hull patterns for the five-plus-eight diameter split are excluded, leaving 154 disconnected thirteen-endpoint patterns. Full n18 and original open. Eleven partial Lean files checked.
