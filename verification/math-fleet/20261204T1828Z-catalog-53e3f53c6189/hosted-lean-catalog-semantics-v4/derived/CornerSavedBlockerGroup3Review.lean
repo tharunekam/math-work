@@ -1,0 +1,14 @@
+import CornerSavedBlockerDataReview
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 20000000
+
+namespace Packing35.CornerSavedBlockerReview
+
+/-- Linear signed-row certificates for saved positions 498 through 661. -/
+theorem saved_group3_certified :
+    certifyRows (savedRows.toList.drop 498) (savedKinds.toList.drop 498) = true := by
+  decide +kernel
+
+#print axioms saved_group3_certified
+end Packing35.CornerSavedBlockerReview

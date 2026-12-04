@@ -1,0 +1,88 @@
+{
+  "kind": "actual_semantics_v3_source_errors_and_minimal_repairs",
+  "prior_run": 47412713859,
+  "prior_job": 145320223353,
+  "source_commit": "232516957d963249fbf49c7a90532dbdb1892476",
+  "raw_receipt_bytes": 84250,
+  "raw_receipt_sha256": "c079ce2c86e3478b1256064997dcf0d70b63eb1722d0c14c4cc03fbe59a40313",
+  "compiled_modules": 19,
+  "observed_partial_axiom_reports": 179,
+  "audit_scope": "successful_modules_only",
+  "whole_request_passed": false,
+  "errors": [
+    {
+      "module": "CornerBlockerNumericReview",
+      "source_sha256": "79a5c5a62ddf28a6456eaf94a03ecc96025a53300a008825b927aed8ea26fc32",
+      "elapsed_seconds": 3.4035986060000027,
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Tactic `rewrite` failed: motive is not type correct:\n  fun _a => decide (CornerIncidenceReview.point p ∈ CornerBlockerReview.nwHoles F) = decide _a\nError: Application type mismatch: The argument\n  Finset.decidableMem (↑p) (encodedHoles F)\nhas type\n  Decidable (↑p ∈ encodedHoles F)\nbut is expected to have type\n  Decidable _a\nin the application\n  @decide _a (Finset.decidableMem (↑p) (encodedHoles F))\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nF : Family\np : CornerIncidenceReview.Position\ninside : CornerIncidenceReview.point p ∈ CornerBlockerReview.region\nmem : ↑p ∈ encodedHoles F ↔ CornerIncidenceReview.point p ∈ CornerBlockerReview.nwHoles F\n⊢ decide (CornerIncidenceReview.point p ∈ CornerBlockerReview.nwHoles F) = decide (↑p ∈ encodedHoles F)",
+          "endPos": {
+            "column": 9,
+            "line": 89
+          },
+          "fileName": "/packet/derived/CornerBlockerNumericReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 6,
+            "line": 89
+          },
+          "severity": "error"
+        }
+      ],
+      "stdout_sha256": "6081228b585dcbc01aa6b8a70569726371d4cef936c8b43cef9f41431ca45a85",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "CornerSavedBlockerDataReview",
+      "source_sha256": "1a57d4b24b93da34d64fe134103e6c4db9400a9e81541ed63245d2a1227e75e1",
+      "elapsed_seconds": 6.205498179000017,
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Unknown constant `Bool.and_eq_true.mp`",
+          "endPos": {
+            "column": 27,
+            "line": 1446
+          },
+          "fileName": "/packet/derived/CornerSavedBlockerDataReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "lean.unknownIdentifier._namedError",
+          "pos": {
+            "column": 8,
+            "line": 1446
+          },
+          "severity": "error"
+        }
+      ],
+      "stdout_sha256": "ee73e67b4a298d2ef44b2bd65cf5723fdae7826f640c59559254e68f04e40ad3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "repairs": {
+    "CornerSavedBlockerDataReview": {
+      "bytes": 63090,
+      "sha256": "e0151a80b1554940533b567e0df27001e3c25b6e55c71c6b12f0df7661b84236",
+      "blob": "5ac901fc5cab692459f1a29758cf61294cc69ee8",
+      "change": "Bool.and_eq_true.mp h becomes Bool.and_eq_true_iff.mp h; the new name occurs in the exact accepted CatalogRupCore source."
+    },
+    "CornerBlockerNumericReview": {
+      "bytes": 10025,
+      "sha256": "232710a22c6ca66c36167c92893fb94433e1934868ba8dd9ad6b6d9bde585e9f",
+      "blob": "d1f69aeace7654c6e926d0994fdebdd308631b1d",
+      "change": "Replace rw [mem] with Bool.eq_iff_iff.mpr and decide_eq_true_iff applied to mem.symm; no rewrite through a dependent Decidable instance."
+    }
+  },
+  "other_29_module_hashes_preserved": true,
+  "resource_policy_unchanged": true,
+  "blocker_candidate_manifest_blob": "75d3e3cf28564eef4c4815d6695256646589644f",
+  "candidate_kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "full_target": false,
+  "publication_ready": false
+}

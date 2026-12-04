@@ -1,0 +1,69 @@
+{
+  "kind": "actual_source_error_and_minimal_repair",
+  "prior_run": 47411501474,
+  "prior_job": 145315915769,
+  "source_commit": "7044b387a5f85a22cf7d50e7b1167f85bde3b1ea",
+  "raw_receipt_bytes": 45037,
+  "raw_receipt_sha256": "ea86b06f6be55fa0c3cefb6de4e30eb7cfa8f5062fe1663a121eb7a2bb3075c5",
+  "raw_receipt_blob": "f128d8ce91a0054ebf8d66ae07fc11bd07781900",
+  "failed_module": "CornerPrefixRowReview",
+  "failed_source_sha256": "333eeafeaade1ad080c956b3ecb55123448be00194cff43e7ab14d888ca380a6",
+  "compiler_errors": [
+    {
+      "caption": "",
+      "data": "Type mismatch: After simplification, term\n  good\n has type\n  (decide q.valid && List.all q.clause fun lit => List.contains saved lit) = true\nbut is expected to have type\n  (decide q.valid && decide ((List.all q.clause fun lit => List.contains saved lit) = true)) = true",
+      "endPos": {
+        "column": 43,
+        "line": 53
+      },
+      "fileName": "/packet/derived/CornerPrefixRowReview.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 6,
+        "line": 53
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Application type mismatch: The argument\n  included\nhas type\n  decide ((List.all q.clause fun lit => List.contains saved lit) = true) = true\nbut is expected to have type\n  List.all ?m.116 ?m.115 = true\nin the application\n  List.all_eq_true.mp included",
+      "endPos": {
+        "column": 50,
+        "line": 57
+      },
+      "fileName": "/packet/derived/CornerPrefixRowReview.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 42,
+        "line": 57
+      },
+      "severity": "error"
+    }
+  ],
+  "explanation": "The equality in the local accepted annotation bound to the second operand of &&. Lean consequently expected a coerced Boolean decide(all = true), and included had the wrong type. Parenthesizing the entire Boolean conjunction before = true restores the intended type.",
+  "changed_source_blob": "96ac6f55c7e4010a6665079e1c730db3470871ea",
+  "changed_source_sha256": "cc163a0718c202966f9d5f83f8c1072db8bae14c71effcda3eb16ad9e8bb70b1",
+  "changed_source_bytes": 2570,
+  "source_change": "Add only the opening and closing parentheses around decide q.valid && q.clause.all (...).",
+  "other_lean_sources_changed": false,
+  "resource_policy_changed": false,
+  "incidence": {
+    "source_sha256": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4",
+    "source_blob": "5cab1cea745e5d23e62405222b4c1116d9242da7",
+    "compiled": true,
+    "seconds": 7.005776655000005,
+    "all_21_axiom_reports_present": true,
+    "all_axioms_allowed": true,
+    "same_source_as_semantics_v3": true
+  },
+  "probe_results": "First, exterior and boundary probe modules were skipped because their local row-soundness dependency failed; they have no probe acceptance from this run.",
+  "candidate_kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "full_target": false,
+  "publication_ready": false
+}

@@ -1,0 +1,493 @@
+{
+  "schema_version": 2,
+  "target": "oeis-a214294",
+  "packet_kind": "hosted_northwest_catalog_input_probes",
+  "packet_revision": 2,
+  "research_helpers_only": true,
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "new_theorem_count": 45,
+  "dependency_theorem_count": 74,
+  "total_theorem_count": 119,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "new_modules_kernel_checked": false,
+  "hosted_job_started": false,
+  "modules": [
+    {
+      "name": "CatalogRupCore",
+      "source": "derived/CatalogRupCore.lean",
+      "bytes": 5809,
+      "sha256": "db29a5f0c8e10a3c101cb788fa34e486505ef219640289b35d0fb615dbce7862",
+      "declarations": [
+        "Packing35.CatalogRupCore.bit_inj",
+        "Packing35.CatalogRupCore.denied_mark",
+        "Packing35.CatalogRupCore.denied_start",
+        "Packing35.CatalogRupCore.go_sound",
+        "Packing35.CatalogRupCore.validStep_sound",
+        "Packing35.CatalogRupCore.scan_at",
+        "Packing35.CatalogRupCore.scan_append",
+        "Packing35.CatalogRupCore.impossible"
+      ],
+      "imports": [
+        "Std.Sat.CNF",
+        "Mathlib.Data.Nat.Bitwise"
+      ],
+      "local_imports": []
+    },
+    {
+      "name": "CatalogRup35Review",
+      "source": "derived/CatalogRup35Review.lean",
+      "bytes": 1990,
+      "sha256": "2fcfe5d94731846c07e1166517f31db0d562f4ea0cd829674ac3deb7e1dcc771",
+      "declarations": [
+        "Packing35.CatalogRupReview.step_sound",
+        "Packing35.CatalogRupReview.impossible"
+      ],
+      "imports": [
+        "CatalogRupCore"
+      ],
+      "local_imports": [
+        "CatalogRupCore"
+      ]
+    },
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "declarations": [
+        "Packing35.mem_board",
+        "Packing35.mem_shape",
+        "Packing35.vCells_card",
+        "Packing35.covered_subset",
+        "Packing35.cover_card",
+        "Packing35.area",
+        "Packing35.packing_subset",
+        "Packing35.exact_fifteen_subpacking",
+        "Packing35.anchor_orient_injective",
+        "Packing35.slot_inj",
+        "Packing35.slot_legal",
+        "Packing35.shape_representable",
+        "Packing35.select_compatible",
+        "Packing35.projection_covers",
+        "Packing35.projection_holes",
+        "Packing35.upper_of_finite_bound",
+        "Packing35.disproof_of_finite_bound",
+        "Packing35.disproof_of_exact_hole_refutation",
+        "Packing35.code_point",
+        "Packing35.point_inside",
+        "Packing35.pointCode_inj",
+        "Packing35.encodedHoles_card",
+        "Packing35.mem_encodedHoles"
+      ],
+      "bytes": 9201,
+      "original_path": "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/Geometry35.lean",
+      "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+      "source_repository": "tharunekam/math-work",
+      "local_review_source": "hosted-lean-review-v4/derived/Geometry35.lean",
+      "source_status": "accepted_in_exact_v11_partial_audit",
+      "previous_hosted_run_id": 47287306446,
+      "previous_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "most_recent_successful_module_run_id": 47307224294,
+      "most_recent_successful_module_receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69"
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "declarations": [
+        "Packing35.prefix_succ",
+        "Packing35.prefix_le_total",
+        "Packing35.prefix_mono_succ",
+        "Packing35.counter_seed",
+        "Packing35.counter_carry",
+        "Packing35.counter_step",
+        "Packing35.counter_overflow"
+      ],
+      "bytes": 2315,
+      "original_path": "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/Sinz35.lean",
+      "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+      "source_repository": "tharunekam/math-work",
+      "local_review_source": "hosted-lean-review-v4/derived/Sinz35.lean",
+      "source_status": "accepted_in_exact_v11_partial_audit",
+      "previous_hosted_run_id": 47287306446,
+      "previous_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "most_recent_successful_module_run_id": 47307224294,
+      "most_recent_successful_module_receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69"
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "declarations": [
+        "Packing35.slotCode_lt",
+        "Packing35.slotCode_inj",
+        "Packing35.varCode_inj",
+        "Packing35.slotsAt_iff",
+        "Packing35.Primitive.physical",
+        "Packing35.formula_physical",
+        "Packing35.disproof_of_unsat"
+      ],
+      "bytes": 7868,
+      "original_path": "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/Encoding35.lean",
+      "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+      "source_repository": "tharunekam/math-work",
+      "local_review_source": "hosted-lean-review-v4/derived/Encoding35.lean",
+      "source_status": "accepted_in_exact_v11_partial_audit",
+      "previous_hosted_run_id": 47287306446,
+      "previous_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ],
+      "most_recent_successful_module_run_id": 47307224294,
+      "most_recent_successful_module_receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69"
+    },
+    {
+      "name": "Component35Review",
+      "source": "derived/Component35Review.lean",
+      "bytes": 2684,
+      "sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+      "declarations": [
+        "Packing35.ComponentReview.uncovered_of_closed_small",
+        "Packing35.ComponentReview.subset_holes_of_closed_small",
+        "Packing35.ComponentReview.impossible_of_catalog_separator"
+      ],
+      "source_commit": null,
+      "local_review_source": "hosted-lean-review-v4/derived/Component35Review.lean",
+      "source_status": "accepted_in_exact_v11_partial_audit",
+      "previous_hosted_run_id": 47287306446,
+      "previous_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_imports": [],
+      "most_recent_successful_module_run_id": 47307224294,
+      "most_recent_successful_module_receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69"
+    },
+    {
+      "name": "Projection35Review",
+      "source": "derived/Projection35Review.lean",
+      "bytes": 5589,
+      "sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+      "declarations": [
+        "Packing35.ProjectionReview.project_subset",
+        "Packing35.ProjectionReview.project_isPacking",
+        "Packing35.ProjectionReview.project_covers",
+        "Packing35.ProjectionReview.regionHoles_eq",
+        "Packing35.ProjectionReview.packing_tile_size",
+        "Packing35.ProjectionReview.region_covered_or_hole",
+        "Packing35.ProjectionReview.region_hole_or_unique_tile",
+        "Packing35.ProjectionReview.impossible_of_physical_catalog_separator"
+      ],
+      "source_commit": null,
+      "local_review_source": "hosted-lean-review-v4/derived/Projection35Review.lean",
+      "source_status": "accepted_in_exact_v11_partial_audit",
+      "previous_hosted_run_id": 47287306446,
+      "previous_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+      "imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "local_imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "most_recent_successful_module_run_id": 47307224294,
+      "most_recent_successful_module_receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69"
+    },
+    {
+      "name": "RegionEncoding35Review",
+      "source": "derived/RegionEncoding35Review.lean",
+      "bytes": 7923,
+      "sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+      "declarations": [
+        "Packing35.RegionEncodingReview.project_tile_representable",
+        "Packing35.RegionEncodingReview.hole_value_iff",
+        "Packing35.RegionEncodingReview.Primitive.physical",
+        "Packing35.RegionEncodingReview.formula_physical",
+        "Packing35.RegionEncodingReview.physical_not_unsat_relabel"
+      ],
+      "source_commit": null,
+      "local_review_source": "hosted-lean-review-v4/derived/RegionEncoding35Review.lean",
+      "source_status": "accepted_in_exact_v11_partial_audit",
+      "previous_hosted_run_id": 47287306446,
+      "previous_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+      "imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "most_recent_successful_module_run_id": 47307224294,
+      "most_recent_successful_module_receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69"
+    },
+    {
+      "name": "ConcreteCatalog35Review",
+      "source": "derived/ConcreteCatalog35Review.lean",
+      "bytes": 8657,
+      "sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+      "declarations": [
+        "Packing35.ConcreteCatalogReview.mem_allSlots",
+        "Packing35.ConcreteCatalogReview.quadrant_inside",
+        "Packing35.ConcreteCatalogReview.slot_inside",
+        "Packing35.ConcreteCatalogReview.no_cross_spans",
+        "Packing35.ConcreteCatalogReview.quadrant_meeting_split",
+        "Packing35.ConcreteCatalogReview.quadrant_catalog_complete",
+        "Packing35.ConcreteCatalogReview.quadrant_catalog_injective",
+        "Packing35.ConcreteCatalogReview.quadrant_formula_physical",
+        "Packing35.ConcreteCatalogReview.internalCode_injective",
+        "Packing35.ConcreteCatalogReview.holeCode_injective",
+        "Packing35.ConcreteCatalogReview.internalCode_ne_holeCode"
+      ],
+      "source_commit": null,
+      "local_review_source": "c3333-concrete-encoding-review-v3/ConcreteCatalog35Review.lean",
+      "source_status": "accepted_in_exact_v11_partial_audit",
+      "local_review_manifest": "c3333-concrete-encoding-review-v3/MANIFEST.json",
+      "local_review_manifest_sha256": "a1fe217dc4feb791e7e9077f135f21356b2fe19e644e5c2c0503f6fac79685af",
+      "imports": [
+        "RegionEncoding35Review"
+      ],
+      "local_imports": [
+        "RegionEncoding35Review"
+      ],
+      "previous_source_sha256": "b58e832c8b344d31dab50b46bd98d3cbb9debd16270e9a676f80f58a410a7123",
+      "actual_failed_run_id": 47255646826,
+      "actual_failure_receipt_sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e",
+      "most_recent_successful_module_run_id": 47307224294,
+      "most_recent_successful_module_receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69",
+      "previous_hosted_run_id": 47287306446,
+      "previous_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c"
+    },
+    {
+      "name": "CornerIncidenceReview",
+      "source": "derived/CornerIncidenceReview.lean",
+      "bytes": 11019,
+      "sha256": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4",
+      "declarations": [
+        "Packing35.CornerIncidenceReview.point_mem",
+        "Packing35.CornerIncidenceReview.nw_inside",
+        "Packing35.CornerIncidenceReview.selected_iff",
+        "Packing35.CornerIncidenceReview.slots_nodup",
+        "Packing35.CornerIncidenceReview.catalog_nodup",
+        "Packing35.CornerIncidenceReview.mem_catalog",
+        "Packing35.CornerIncidenceReview.catalog_length",
+        "Packing35.CornerIncidenceReview.shapeAt_injective",
+        "Packing35.CornerIncidenceReview.catalog_complete",
+        "Packing35.CornerIncidenceReview.tileCode_injective",
+        "Packing35.CornerIncidenceReview.holeCode_injective",
+        "Packing35.CornerIncidenceReview.tileCode_ne_holeCode",
+        "Packing35.CornerIncidenceReview.physical_tile",
+        "Packing35.CornerIncidenceReview.physical_hole",
+        "Packing35.CornerIncidenceReview.physical_hole_nw",
+        "Packing35.CornerIncidenceReview.Primitive.physical",
+        "Packing35.CornerIncidenceReview.tileCode_lt",
+        "Packing35.CornerIncidenceReview.holeCode_lt",
+        "Packing35.CornerIncidenceReview.Primitive.ids_bounded",
+        "Packing35.CornerIncidenceReview.Primitive.physical_extension",
+        "Packing35.CornerIncidenceReview.formula_physical"
+      ],
+      "imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ],
+      "local_imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ]
+    },
+    {
+      "name": "CatalogInput35",
+      "source": "derived/CatalogInput35.lean",
+      "bytes": 1675191,
+      "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ]
+    },
+    {
+      "name": "CornerPrefixRowReview",
+      "source": "derived/CornerPrefixRowReview.lean",
+      "bytes": 2570,
+      "sha256": "cc163a0718c202966f9d5f83f8c1072db8bae14c71effcda3eb16ad9e8bb70b1",
+      "declarations": [
+        "Packing35.CornerPrefixRowReview.check_sound"
+      ],
+      "imports": [
+        "CornerIncidenceReview",
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CornerIncidenceReview",
+        "CatalogRup35Review"
+      ],
+      "source_blob": "96ac6f55c7e4010a6665079e1c730db3470871ea"
+    },
+    {
+      "name": "CornerPrefixFirstProbeReview",
+      "source": "derived/CornerPrefixFirstProbeReview.lean",
+      "bytes": 3301,
+      "sha256": "e4f9ee723ce72e310e38562d2f7fef17c7329c2101e84d571fcfb49f6bd419ea",
+      "declarations": [
+        "Packing35.CornerPrefixProbeReview.saved_row_1",
+        "Packing35.CornerPrefixProbeReview.saved_row_2",
+        "Packing35.CornerPrefixProbeReview.saved_row_3",
+        "Packing35.CornerPrefixProbeReview.saved_row_4",
+        "Packing35.CornerPrefixProbeReview.saved_row_5",
+        "Packing35.CornerPrefixProbeReview.saved_row_6",
+        "Packing35.CornerPrefixProbeReview.saved_row_7",
+        "Packing35.CornerPrefixProbeReview.saved_row_8",
+        "Packing35.CornerPrefixProbeReview.saved_row_9",
+        "Packing35.CornerPrefixProbeReview.saved_row_10",
+        "Packing35.CornerPrefixProbeReview.saved_row_11",
+        "Packing35.CornerPrefixProbeReview.saved_row_12",
+        "Packing35.CornerPrefixProbeReview.saved_row_13",
+        "Packing35.CornerPrefixProbeReview.saved_row_14",
+        "Packing35.CornerPrefixProbeReview.saved_row_15",
+        "Packing35.CornerPrefixProbeReview.saved_row_16"
+      ],
+      "imports": [
+        "CornerPrefixRowReview",
+        "CatalogInput35"
+      ],
+      "local_imports": [
+        "CornerPrefixRowReview",
+        "CatalogInput35"
+      ]
+    },
+    {
+      "name": "CornerPrefixExteriorProbeReview",
+      "source": "derived/CornerPrefixExteriorProbeReview.lean",
+      "bytes": 875,
+      "sha256": "b448e24250b75aa41ccae58b6bb6466399a65e461065ba2b77fa7c570636d611",
+      "declarations": [
+        "Packing35.CornerPrefixProbeReview.saved_row_583",
+        "Packing35.CornerPrefixProbeReview.saved_row_1822",
+        "Packing35.CornerPrefixProbeReview.saved_row_5135"
+      ],
+      "imports": [
+        "CornerPrefixRowReview",
+        "CatalogInput35"
+      ],
+      "local_imports": [
+        "CornerPrefixRowReview",
+        "CatalogInput35"
+      ]
+    },
+    {
+      "name": "CornerPrefixBoundaryProbeReview",
+      "source": "derived/CornerPrefixBoundaryProbeReview.lean",
+      "bytes": 1094,
+      "sha256": "ed9787312562375cb12904656cd4ec688ee0105490f6962345d0edc49c018ef2",
+      "declarations": [
+        "Packing35.CornerPrefixProbeReview.saved_row_53837",
+        "Packing35.CornerPrefixProbeReview.saved_row_53838",
+        "Packing35.CornerPrefixProbeReview.saved_row_53839",
+        "Packing35.CornerPrefixProbeReview.saved_row_53840"
+      ],
+      "imports": [
+        "CornerPrefixRowReview",
+        "CatalogInput35"
+      ],
+      "local_imports": [
+        "CornerPrefixRowReview",
+        "CatalogInput35"
+      ]
+    }
+  ],
+  "resource_policy": {
+    "module_seconds": {
+      "CatalogRupCore": 180,
+      "CatalogRup35Review": 180,
+      "Geometry35": 180,
+      "Sinz35": 180,
+      "Encoding35": 180,
+      "Component35Review": 180,
+      "Projection35Review": 180,
+      "RegionEncoding35Review": 180,
+      "ConcreteCatalog35Review": 180,
+      "CornerIncidenceReview": 240,
+      "CatalogInput35": 180,
+      "CornerPrefixRowReview": 180,
+      "CornerPrefixFirstProbeReview": 180,
+      "CornerPrefixExteriorProbeReview": 180,
+      "CornerPrefixBoundaryProbeReview": 180
+    },
+    "global_source_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "global_seconds": 1500,
+    "memory": "6g",
+    "cpus": 2
+  },
+  "publication": {
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "remote_packet": "verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-input-probes-v2",
+    "workflow_path": ".github/workflows/c3333-catalog-input-probes.yml"
+  },
+  "baseline": {
+    "prior_pinned_dependency_source_commit": "11d05b8c7337e60e56504abecbd3c007f1759811",
+    "accepted_input_table_run": 47405204675,
+    "accepted_input_source_sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+    "prior_incidence_run": 47405204447,
+    "prior_incidence_result": "One product-list membership error; new source supplies explicit membership.",
+    "previous_input_probe_run": 47411501474,
+    "previous_input_probe_source_commit": "7044b387a5f85a22cf7d50e7b1167f85bde3b1ea",
+    "previous_input_probe_receipt_sha256": "ea86b06f6be55fa0c3cefb6de4e30eb7cfa8f5062fe1663a121eb7a2bb3075c5",
+    "previous_input_probe_receipt_blob": "f128d8ce91a0054ebf8d66ae07fc11bd07781900",
+    "previous_input_probe_whole_request_passed": false,
+    "previous_incidence_module_passed": true,
+    "previous_incidence_source_sha256": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4"
+  },
+  "missing_obligation": "This revision repairs only the Boolean-conjunction annotation in the saved-row soundness lemma. The three bounded input-probe modules were skipped after that source error and still require actual kernel checks. The full saved-row scan, complete concrete kernel catalog refutation, and final A214294 theorem remain separate obligations.",
+  "generation": {
+    "generator_sha256": "08a75da3d5a2ef58f2d72931063634e9514764c9db260814d472e9e5d3d98a49",
+    "archive_path": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/certificates/c3333-catalog-review.tar.gz",
+    "archive_bytes": 3914109,
+    "archive_sha256": "aae7185f798d5be46e24f148c8d2940bc980be5f2a87d76aca851d80163e9612",
+    "required_generated_module": {
+      "name": "CatalogInput35",
+      "source": "derived/CatalogInput35.lean",
+      "bytes": 1675191,
+      "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ]
+    }
+  },
+  "full_target": false
+}
