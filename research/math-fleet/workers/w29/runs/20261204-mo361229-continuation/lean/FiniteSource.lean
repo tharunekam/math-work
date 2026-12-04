@@ -5,6 +5,7 @@ import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.Ideal.Quotient.Index
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Localization.Submodule
+import Mathlib.RingTheory.Spectrum.Maximal.Localization
 
 namespace ProfiniteDomainResearch
 
