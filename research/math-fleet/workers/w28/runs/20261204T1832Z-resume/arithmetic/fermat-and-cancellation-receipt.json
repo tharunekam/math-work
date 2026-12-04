@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "target": "Erdos50.erdos_50",
+  "recorded_at": "2026-12-04T21:12:36Z",
+  "status": "independently_reviewed_paper_results",
+  "formal_checked": false,
+  "official_root_verdict": null,
+  "full_root_proved": false,
+  "files": {
+    "fermat-core-gap.md": {
+      "bytes": 6395,
+      "sha256": "05ab215527a0444724faef7c37b20d309d662c1e4582e9d576b9108ca930af0e",
+      "git_blob": "e02b68c8e74668f6d0c61690bbcd553a800dda79",
+      "path": "research/math-fleet/workers/w28/runs/20261204T1832Z-resume/arithmetic/fermat-core-gap.md"
+    },
+    "fermat-core-gap-independent-review.md": {
+      "bytes": 4242,
+      "sha256": "8d4cffb0f129cbe1fad47ce7fe26cee7e221142014632106cbec2b2d5b1fa9a7",
+      "git_blob": "2661f50858f20f274470649e5934e97126f4b637",
+      "path": "research/math-fleet/workers/w28/runs/20261204T1832Z-resume/arithmetic/fermat-core-gap-independent-review.md"
+    },
+    "cancellation-and-marked-scale-landings.original.md": {
+      "bytes": 10157,
+      "sha256": "81fc6052e9dfac8d717fbad050c81577b2a9be6f825838487f786f3d020104d0",
+      "git_blob": "5e84981f58e75ac17bd2f0f6eb721dd734fa2fe5",
+      "path": "research/math-fleet/workers/w28/runs/20261204T1832Z-resume/arithmetic/cancellation-and-marked-scale-landings.original.md"
+    },
+    "cancellation-and-marked-scale-landings.md": {
+      "bytes": 10199,
+      "sha256": "2b2158313a255c13b284e83aef07c3589012d2d96368ae38da3fd70815e1d247",
+      "git_blob": "43c73e02250ef7fdfc9e494aebddac4c81f58c85",
+      "path": "research/math-fleet/workers/w28/runs/20261204T1832Z-resume/arithmetic/cancellation-and-marked-scale-landings.md"
+    },
+    "cancellation-and-marked-scale-independent-review.md": {
+      "bytes": 6889,
+      "sha256": "583d4ef0c726df3f4583b986c74529cdccdca8f3ca573596384cff5a8c25d122",
+      "git_blob": "22fb731e6d9ab5596dcfa65f105f024c2908635a",
+      "path": "research/math-fleet/workers/w28/runs/20261204T1832Z-resume/arithmetic/cancellation-and-marked-scale-independent-review.md"
+    }
+  },
+  "fermat_claims": [
+    "For each fixed J, squarefree totient ratios with at most J non-Fermat prime factors have an explicit uniform positive gap from3/4.",
+    "For a fixed squarefree non-Fermat core H coprime to6, the gap is at least exp(-1000H), even when all formal Fermat indices except5 are allowed.",
+    "With T0=1,T(i+1)=2max(1,J)Ti exp(1000Ti), gap½exp(-1000TJ) is valid for at mostJ exceptional factors.",
+    "The five eligible pure-Fermat patterns are exactly the consecutive prefixes from the empty product to5*17*257*65537. No assumption about the existence of further Fermat primes is used."
+  ],
+  "cancellation_claims": [
+    "At rankr withs cancelled primes, the reciprocal weighted first moment of gcd(n,φ(n)) is at most binom(r,s)r^s(C_x loglog(3Q))^r.",
+    "This yields summable close landing weights in the stated low-rank, sufficiently cancelling sector without any prescribed prime marks.",
+    "The factorial-tail estimate gives an offset allowance depending on rank which can be smaller than every fixed inverse power.",
+    "Under the explicit occupancy of every prescribed geometric-scale prime interval, landing weights are summable at offsets down to exp(-c(loglogq)^2), for c<1/(2loglambda).",
+    "The finite-band version retains explicit extreme endpoints and the stated positive rank threshold."
+  ],
+  "independent_review": {
+    "fermat": "PASS",
+    "cancellation": "PASS for all quantitative assertions; wording clarified",
+    "clarification": {
+      "original": "For r log(r/(eB_Q))≫log Q the permissible offsets may be superpolynomially small in Q.",
+      "replacement": "Along any sequence with r log(r/(eB_Q))/log Q→∞, the permissible offsets extend to scales smaller than every fixed power of Q.",
+      "scope": "Only this explanatory sentence changed after the review; original source is preserved adjacent. Exact condition(5) and proofs are unchanged."
+    }
+  },
+  "remaining_gap": "Unbounded numbers of non-Fermat factors, inadequate cancellation, unoccupied prime scales, and offsets not controlled by the rank bound. No complete count of all true defect-one landings; no contradiction to strict prime-fibre limits."
+}
