@@ -1,0 +1,41 @@
+All times below are program-reported wall seconds except the explicitly named search_sec field, which excludes its precomputation. The compiler invocation was g++ -O3 -march=native -std=c++20 <source> -o <name>. Commands were run in the task workspace with the appropriate path prefix.
+
+odd_search 64 18   exit 0
+N=64 max=127 goal=18 found=0 nodes=2454066 search_sec=0.269657
+odd_search 64 15   exit 0
+N=64 max=127 goal=15 found=0 nodes=5120096 search_sec=0.671637
+odd_search 64 14   exit 0
+1 3 5 7 9 11 13 15 17 19 21 23 27 29
+N=64 max=127 goal=14 found=1 nodes=15 search_sec=0.000153049
+
+python check_small.py   exit 0
+n=12, odd upper endpoint=23, independently verified maximum=12
+n=16, odd upper endpoint=31, independently verified maximum=14
+n=20, odd upper endpoint=39, independently verified maximum=14
+14-element odd witness, k=5, dissociated=508, checked=2002
+14-element odd witness, k=6, dissociated=0, checked=3003
+
+quotients basis 14 1 3 5 11 21   exit 0
+fixed basis threshold=14 found=1 visited=11
+1 3 5 11 21 7 9 13 15 17 19 23 27 29
+quotients basis 15 1 3 5 11 21   exit 0
+fixed basis threshold=15 found=0 visited=856
+
+quotients 100000 3214 0   exit 0
+tries=100000 seed=3214 mode=0 threshold=18 admitted=1089 maxbase=339 maxdegree=45 tested_prefixes=16879 heavy=21311 seconds=1.07997
+quotients 2000000 962 1   exit 0
+tries=2000000 seed=962 mode=1 threshold=18 admitted=67263 maxbase=801 maxdegree=45 tested_prefixes=809361 heavy=961193 seconds=49.0989
+quotients 2000000 1401 2   exit 0
+tries=2000000 seed=1401 mode=2 threshold=18 admitted=387713 maxbase=897 maxdegree=45 tested_prefixes=1956612 heavy=1879614 seconds=98.4748
+quotients 500000 417 3   exit 0
+tries=500000 seed=417 mode=3 threshold=18 admitted=379883 maxbase=179 maxdegree=45 tested_prefixes=1527553 heavy=1298021 seconds=65.1695
+
+quotients enumerate 63 18   exit 0
+enumerated odd basis maximum=63 threshold=18 tested=102178 bounded_skips=21783 hit=0 seconds=148.07
+
+smallrows   exit 0
+primitive_orbits=18 maximum_exterior_clique=11
+rowpairs   exit 0
+first=18 second=3960 distinct_wedges=50858 nondegenerate=49425 max=25 with13=1514
+
+The sampled quotient runs can overlap one another. Their tested counts must not be added as independent distinct bases. No run found an 18-element odd obstruction. No result here establishes the catalog statement, an actual counterexample, or an awardable Lean solution. Source snapshots preserve the core algorithms; the added enumerate/basis command modes and return 0 in smallrows do not affect earlier modes.
