@@ -89,9 +89,23 @@ normalized dimension, so a quarter-height bound alone does not close the root.
 
 `joins/ROOM_IMPROVEMENT.md` strengthens this construction to a full B of
 room: the negative mask N is at most the original offset u. An independent
-paper review and exact finite replay agree. The height-six corridor search
-and a general signed-digit pressure estimate are in progress; their full
-startup and induction conditions are not yet established here.
+paper review and exact finite replay agree. The height-six corridor is now
+complete as a paper theorem with all 25 finite gates replayed, initially for
+dimensions at least nineteen with room below 0.882B. Further exact gates
+extend height five to dimension fourteen and height six to dimension
+seventeen with room below B.
+
+`algebra/ONE_SIDED_BRIDGE.md` proves the first-offset bridge for all bit
+lengths, conditional on the stated corridor bounds. Its finite automaton
+and an independently implemented replay agree in both terminal-carry cases.
+Only the longer competing payment needs protected prefixes.
+
+`joins/DUAL_INDUCTION.md` is an independently audited all-height induction
+conditional on a finite base through height 21,999. Its signed-digit pressure
+and entropy estimates have exact integer verifiers. That finite base is not
+proved here. Later attempts to sharpen it remain separately labeled research.
+Thus the remaining main obligation is the finite startup of the corridor
+argument, followed by complete Lean formalization and the official root check.
 
 ## New checked finite-mask helper
 
