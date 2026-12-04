@@ -32,9 +32,16 @@ def negativeLabels : Atom → Finset ℕ
 /-- The unsigned support is the union of the two signed supports. -/
 theorem atomLabels_eq_union (a : Atom) :
     atomLabels a = positiveLabels a ∪ negativeLabels a := by
-  cases a <;> ext i <;>
-    (simp only [atomLabels, positiveLabels, negativeLabels,
-      Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]; tauto)
+  cases a with
+  | inl t =>
+    ext i
+    simp only [atomLabels, positiveLabels, negativeLabels,
+      Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
+    tauto
+  | inr t =>
+    ext i
+    simp only [atomLabels, positiveLabels, negativeLabels,
+      Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
 
 /-- Every atom in the proper universe has exactly three labels in the ambient set. -/
 theorem atomLabels_mem_universe {A : Finset ℕ} {a : Atom}

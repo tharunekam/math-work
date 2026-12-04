@@ -79,6 +79,7 @@ theorem tripleLabels_card_three_iff (p : OrderedTriple) :
 theorem tripleLabels_card_ne_three_iff (p : OrderedTriple) :
     (tripleLabels p).card ≠ 3 ↔
       p.1.1 = p.1.2 ∨ p.1.1 = p.2 ∨ p.1.2 = p.2 := by
+  change (¬ (tripleLabels p).card = 3) ↔ _
   rw [tripleLabels_card_three_iff]
   tauto
 
