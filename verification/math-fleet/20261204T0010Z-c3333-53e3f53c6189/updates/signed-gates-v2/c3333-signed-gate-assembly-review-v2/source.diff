@@ -1,0 +1,11 @@
+--- SignedGateAssembly35Review.v1.lean
++++ SignedGateAssembly35Review.v2.lean
+@@ -56,7 +56,7 @@
+       change (literalValue assign (substituteLiteral substitution lit) ||
+         (substituteClause substitution rest).eval assign) =
+         ((literalValue assign (substitution lit.1) == lit.2) ||
+-          rest.eval (fun i => literalValue assign (substitution i)))
++          CNF.Clause.eval (fun i => literalValue assign (substitution i)) rest)
+       rw [substituteLiteral_eval, ih]
+ 
+ theorem substituteCNF_eval {α : Type u} {β : Type v}
