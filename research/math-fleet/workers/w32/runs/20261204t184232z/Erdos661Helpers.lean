@@ -954,14 +954,14 @@ namespace Fleet661
 noncomputable def radicalColumn (h : ℕ) (x : ℝ) :
     Finset (EuclideanSpace ℝ (Fin 2)) := by
   classical
-  exact (Finset.Icc 1 h).image (fun j =>
+  exact (Finset.Icc 1 h).image (fun (j : ℕ) =>
     (WithLp.toLp 2 ![x, Real.sqrt (j : ℝ)] :
       EuclideanSpace ℝ (Fin 2)))
 
 noncomputable def shiftedRadicalColumn (h : ℕ) (x u v : ℝ) :
     Finset (EuclideanSpace ℝ (Fin 2)) := by
   classical
-  exact (Finset.Icc 1 h).image (fun k =>
+  exact (Finset.Icc 1 h).image (fun (k : ℕ) =>
     (WithLp.toLp 2 ![x + u, Real.sqrt (k : ℝ) + v] :
       EuclideanSpace ℝ (Fin 2)))
 
@@ -1033,5 +1033,121 @@ theorem nat_sq_le_four_mul_radicalColumn_crossDistanceSet_card
   (nat_sq_le_four_mul_columnSquaredDistances_card h hh u v).trans
     (Nat.mul_le_mul_left 4
       (columnSquaredDistances_card_le_crossDistanceSet h x u v))
+
+end Fleet661
+
+namespace Fleet661
+
+noncomputable def elekesBlock (m s : ℕ) :
+    Finset (EuclideanSpace ℝ (Fin 2)) := by
+  classical
+  exact (Finset.Icc 1 s).biUnion (fun (i : ℕ) =>
+    (Finset.Icc (s ^ 2 + 1 - i ^ 2) (s ^ 2 + m * s - i ^ 2)).image
+      (fun (j : ℕ) => (WithLp.toLp 2 ![(i : ℝ), Real.sqrt (j : ℝ)] :
+        EuclideanSpace ℝ (Fin 2))))
+
+noncomputable def shiftedElekesBlock (m s : ℕ) (u v : ℝ) :
+    Finset (EuclideanSpace ℝ (Fin 2)) := by
+  classical
+  exact (Finset.Icc 1 s).biUnion (fun (i : ℕ) =>
+    (Finset.Icc (s ^ 2 + 1 - i ^ 2) (s ^ 2 + m * s - i ^ 2)).image
+      (fun (j : ℕ) => (WithLp.toLp 2 ![(i : ℝ) + u, Real.sqrt (j : ℝ) + v] :
+        EuclideanSpace ℝ (Fin 2))))
+
+lemma radicalColumn_subset_elekesBlock (m s : ℕ) (hs : 1 ≤ s) :
+    radicalColumn (m * s) (s : ℝ) ⊆ elekesBlock m s := by
+  classical
+  intro P hP
+  obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hP
+  refine Finset.mem_biUnion.mpr
+    ⟨s, Finset.mem_Icc.mpr ⟨hs, le_rfl⟩, ?_⟩
+  refine Finset.mem_image.mpr ⟨j, ?_, rfl⟩
+  simpa only [Nat.add_sub_cancel_left] using hj
+
+lemma shiftedRadicalColumn_subset_shiftedElekesBlock
+    (m s : ℕ) (hs : 1 ≤ s) (u v : ℝ) :
+    shiftedRadicalColumn (m * s) (s : ℝ) u v ⊆
+      shiftedElekesBlock m s u v := by
+  classical
+  intro P hP
+  obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hP
+  refine Finset.mem_biUnion.mpr
+    ⟨s, Finset.mem_Icc.mpr ⟨hs, le_rfl⟩, ?_⟩
+  refine Finset.mem_image.mpr ⟨j, ?_, rfl⟩
+  simpa only [Nat.add_sub_cancel_left] using hj
+
+lemma crossDistanceSet_mono
+    {X : Type*} [MetricSpace X]
+    {A B A' B' : Finset X} (hA : A ⊆ A') (hB : B ⊆ B') :
+    Erdos661.crossDistanceSet A B ⊆ Erdos661.crossDistanceSet A' B' := by
+  classical
+  intro d hd
+  obtain ⟨⟨a, b⟩, hab, rfl⟩ := Finset.mem_image.mp hd
+  obtain ⟨ha, hb⟩ := Finset.mem_product.mp hab
+  exact Finset.mem_image.mpr
+    ⟨(a, b), Finset.mem_product.mpr ⟨hA ha, hB hb⟩, rfl⟩
+
+/-- The last columns already force the square-root lower bound
+for the complete blocks and any real translation. -/
+theorem elekesBlock_crossDistanceSet_card_lower
+    (m s : ℕ) (hs : 1 ≤ s) (u v : ℝ) :
+    (m * s) * (m * s - Nat.sqrt (m * s)) ≤
+      2 * (Erdos661.crossDistanceSet (elekesBlock m s)
+        (shiftedElekesBlock m s u v)).card := by
+  have hcolumn :=
+    radicalColumn_crossDistanceSet_card_lower (m * s) (s : ℝ) u v
+  have hsubset := crossDistanceSet_mono
+    (radicalColumn_subset_elekesBlock m s hs)
+    (shiftedRadicalColumn_subset_shiftedElekesBlock m s hs u v)
+  exact hcolumn.trans (Nat.mul_le_mul_left 2 (Finset.card_le_card hsubset))
+
+/-- A literal Elekes block and any real translate determine at least
+one quarter of the square of the final-column height in cross distances. -/
+theorem nat_sq_le_four_mul_elekesBlock_crossDistanceSet_card
+    (m s : ℕ) (hs : 1 ≤ s) (hms : 4 ≤ m * s) (u v : ℝ) :
+    (m * s) ^ 2 ≤
+      4 * (Erdos661.crossDistanceSet (elekesBlock m s)
+        (shiftedElekesBlock m s u v)).card := by
+  have hcolumn :=
+    nat_sq_le_four_mul_radicalColumn_crossDistanceSet_card
+      (m * s) hms (s : ℝ) u v
+  have hsubset := crossDistanceSet_mono
+    (radicalColumn_subset_elekesBlock m s hs)
+    (shiftedRadicalColumn_subset_shiftedElekesBlock m s hs u v)
+  exact hcolumn.trans (Nat.mul_le_mul_left 4 (Finset.card_le_card hsubset))
+
+lemma euclidean_pair_add (a b u v : ℝ) :
+    (WithLp.toLp 2 ![a, b] : EuclideanSpace ℝ (Fin 2)) +
+        WithLp.toLp 2 ![u, v] =
+      WithLp.toLp 2 ![a + u, b + v] := by
+  apply PiLp.ext
+  intro i
+  fin_cases i <;> rfl
+
+/-- The coordinate definition is exactly translation by the vector (u,v). -/
+theorem shiftedElekesBlock_eq_image_add
+    (m s : ℕ) (u v : ℝ) :
+    shiftedElekesBlock m s u v =
+      (elekesBlock m s).image (fun P =>
+        P + (WithLp.toLp 2 ![u, v] : EuclideanSpace ℝ (Fin 2))) := by
+  classical
+  ext z
+  constructor
+  · intro hz
+    obtain ⟨i, hi, hzi⟩ := Finset.mem_biUnion.mp hz
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hzi
+    refine Finset.mem_image.mpr
+      ⟨(WithLp.toLp 2 ![(i : ℝ), Real.sqrt (j : ℝ)] :
+        EuclideanSpace ℝ (Fin 2)), ?_, ?_⟩
+    · exact Finset.mem_biUnion.mpr
+        ⟨i, hi, Finset.mem_image.mpr ⟨j, hj, rfl⟩⟩
+    · exact euclidean_pair_add (i : ℝ) (Real.sqrt (j : ℝ)) u v
+  · intro hz
+    obtain ⟨P, hP, rfl⟩ := Finset.mem_image.mp hz
+    obtain ⟨i, hi, hPi⟩ := Finset.mem_biUnion.mp hP
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hPi
+    refine Finset.mem_biUnion.mpr
+      ⟨i, hi, Finset.mem_image.mpr ⟨j, hj, ?_⟩⟩
+    exact (euclidean_pair_add (i : ℝ) (Real.sqrt (j : ℝ)) u v).symm
 
 end Fleet661
