@@ -31,7 +31,7 @@ theorem normalized_fiber_parity {K : Type*} [Field K] [CharP K 2] [Finite K]
     have e : (x : K) + 1 = (x : K) := congrArg Subtype.val hx
     exact one_ne_zero (add_left_cancel (e.trans (add_zero (x : K)).symm))⟩
   have he := Equiv.Perm.card_fixedPoints_modEq (p := 2) (n := 1) hf
-  rw [Fintype.card_eq_zero] at he
+  rw [show Fintype.card (Function.fixedPoints f) = 0 from Fintype.card_eq_zero] at he
   change S.ncard % 2 = 0
   rw [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card]
   exact he
@@ -58,7 +58,7 @@ theorem normalized_six_iff_gt_four (n d : ℕ) :
       (ncard_differenceFiber_le_diffUnif n d 1 b one_ne_zero)
   · intro h
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     have hb (b : GaloisField 2 n) : (differenceFiber d 1 b).ncard ≤ 4 := by
       have he := normalized_fiber_parity d b
       have hs := hnone b
