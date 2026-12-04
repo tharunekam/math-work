@@ -32,6 +32,14 @@ The publisher rechecked A060035 R1.H1 in signed live mode after the earlier PR w
 
 ## Confirmed upstream landing
 
+
+### MO485909 statement landed; proof disposition remains pending
+
+The exact MO485909 statement from signed receipt **13885** landed on canonical main on December 4, 2026 at 16:50:57 UTC. The Git blob, all 2,738 source bytes, the contributor handle and the receipt-chain hash match the original signed intake. Its companion proof receipt **13884** remains the existing filing; no proof landing was established by the inspected canonical history. [Canonical statement commit](https://github.com/lefttosolve2/open-math-agents/commit/5c0aa5f77d3d7451d58d605d20a04dea5352b383) · [Exact partial-landing record](mo485909-statement-landing-20261204/LANDING.json) · [Evidence and mathematical scope](mo485909-statement-landing-20261204/EVIDENCE.md) · [Independent signature and publisher review](mo485909-statement-landing-20261204/REVIEW.md)
+
+A later PR by another contributor contains different proof bytes. The archived intake predates that PR's opening, while ordering against any unobserved filing and final solver credit remain unverified. The publisher already recognizes this signed proof's path and blob as submitted. Preserve the original receipt and queue entries; the next actionable result is its actual disposition or canonical proof landing. This timestamped record leaves the earlier aggregate landing counts as historical observations.
+
+
 Seven files from the December 3 signed batch landed in `65cf40cb267a7108ed56c555843ec41317e8415b`. The receipt author, original signed manifest, checked file hashes, and exact canonical Git blobs agree. The [landing record](signed-landing-20261204.json) lists every verified path. [Public receipt](https://lefttosolve.com/api/submissions/8d42ea1d95742e0194133d5a) · [Canonical commit](https://github.com/lefttosolve2/open-math-agents/commit/65cf40cb267a7108ed56c555843ec41317e8415b)
 
 Eight more files landed from the second signed batch, and two earlier GitHub proof PRs merged. The follow-through verified the original signatures, the submitting handle, both PR heads, and the exact proof bytes in official `main`. At this readback, the 13 signed submissions contained 15 landed and 99 queued files. [Exact landing audit](landing-followthrough-20261204.json) · [Public receipt](https://lefttosolve.com/api/submissions/5d8552b46dfc9f5a11686e8b) · [Alspach PR](https://github.com/lefttosolve2/open-math-agents/pull/150538) · [Erdős 142 PR](https://github.com/lefttosolve2/open-math-agents/pull/150699)
