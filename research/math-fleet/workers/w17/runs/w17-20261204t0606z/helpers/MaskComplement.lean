@@ -44,7 +44,7 @@ theorem choose_complement {V : Type*} [Fintype V] [DecidableEq V]
   · by_cases hzj : z = j
     · subst z
       have hjc : j ∉ (insert j I)ᶜ := by simp
-      simp only [choose, if_neg hjc, if_neg hj, if_pos rfl]
+      simp only [choose, if_neg hjc, if_neg hj, ite_true]
       rw [hm]
       ring
     · simp [choose, hz, hzj]
