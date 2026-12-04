@@ -218,3 +218,7 @@ Run 47445363268 returned exit codes [1,0]. Canonical counting had one failed fil
 ## 2026-12-04T23:37:18.111266+00:00 — replacement checker receipt
 
 For any globally maximal square-free H⊆Q_n, any coordinate subcube T, and any square-free cube competitor K, the formal inequality 2e_K(T)≤2e_H(T)+e_H(∂T) holds. The Lean proof constructs the two complementary parity-gated trial graphs, proves both square-free and compares their edge counts by global maximality. Run 47447475013 returned [0]. Every raw checksum and the location-bound axiom results were replayed. The original conjecture remains IN_PROGRESS with one root placeholder.
+
+## 2026-12-04T23:38:45.905316+00:00 — coordinate sorting at exact maxima
+
+In Q3 every maximum omits precisely one edge on each face. Two parallel copies of a horizontal edge cannot both be absent because they lie on a mixed face. Hence the union receiver of either layer sorting contains the whole transverse square, for every axis. More generally the receiver density averages at least ρ+(nρ²−ρ)/(2(n−1)); comparing the mean to the transverse extremal density yields the bad-axis and edit-distance bounds in COORDINATE_COMPRESSION_OBSTRUCTION.md. Using the stronger numerical upper bound 0.59088405 from Zhou et al., arXiv:2611.27284v2 (https://arxiv.org/abs/2611.27284), any sequence with liminf ρ≥1/2 has bad-axis liminf at least (0.625−0.59088405)/(1−0.59088405)>0.0833. The estimate concerns failed sorting, not an improved bound on cube density.
