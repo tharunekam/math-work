@@ -1,0 +1,144 @@
+--- original-47317723865-driver.py
++++ exact-fork-head-driver.py
+@@ -94,6 +94,9 @@
+     request = json.loads((packet / "request.json").read_text(encoding="utf-8"))
+     require(request.get("schema_version") == 1, "unsupported request schema")
+     require(SHA1.fullmatch(request["checker_commit"]) is not None, "checker commit must be immutable")
++    for name in ("submission_commit", "submission_parent", "submission_tree"):
++        require(SHA1.fullmatch(request[name]) is not None, "immutable submission identity missing: " + name)
++    require(request["submission_parent"] == request["checker_commit"], "submission must descend directly from canonical checker pin")
+     require(request["formal_commit"] == FORMAL_COMMIT, "runtime change requires runner review")
+     require(TARGET.fullmatch(request["target_id"]) is not None, "invalid target ID")
+     proof_path = "proofs/" + request["target_id"] + ".lean"
+@@ -136,7 +139,11 @@
+ 
+ def stage_inputs(checker, packet, request, results):
+     proof_path = request["expected_lint"]["file"]
+-    require(tree_entry(checker, proof_path) is None, "proof already exists at the canonical pin")
++    require(tree_entry(checker, proof_path) == request["proof_git_blob"], "committed submission proof blob differs")
++    committed_proof = subprocess.check_output(["git", "-C", str(checker), "show", "HEAD:" + proof_path])
++    require(sha256(committed_proof) == request["proof_sha256"] and
++            committed_proof == relative(packet, request["proof_input"]).read_bytes(),
++            "exact submission commit proof differs from reviewed bytes")
+     # This canonical helper only calculates the direct lint prerequisite paths.
+     names = subprocess.check_output([sys.executable, "-I", "tools/proof_checkout.py", "--prerequisites", proof_path], cwd=checker, text=True).splitlines()
+     actual = {}
+@@ -158,33 +165,35 @@
+         archived.write_bytes(data)
+     destination = checker / proof_path
+     destination.parent.mkdir(parents=True, exist_ok=True)
+-    shutil.copyfile(relative(packet, request["proof_input"]), destination)
++    destination.write_bytes(committed_proof)
+     shutil.copyfile(destination, results / "proof.lean")
+     write_json(results / "source-inputs.json", [identity(destination, proof_path)] + [canonical_identity(checker, p) for p in sorted(actual)])
+ 
+ 
+ def clean_submission_tree(checker, packet, request, results):
+-    # The staged tree is exactly what will be used for the fork commit.
+-    # The canonical checker still reads the prerequisites from the immutable HEAD.
++    # Verify the actual committed fork tree, with no generated or staged addition.
+     path = request["expected_lint"]["file"]
+     branch = "batch/erdos1052-force383-w20"
+-    parent = git(checker, "rev-parse", "HEAD")
+-    require(parent == request["checker_commit"], "submission parent changed")
++    head = git(checker, "rev-parse", "HEAD")
++    parent = git(checker, "rev-parse", "HEAD^")
++    require(head == request["submission_commit"], "wrong exact submission commit")
++    require(parent == request["submission_parent"] == request["checker_commit"], "wrong canonical submission parent")
+     require(git(checker, "symbolic-ref", "--short", "HEAD") == branch, "wrong submission checkout")
+-    git(checker, "add", "--sparse", "--", path)
+-    require(git(checker, "diff", "--cached", "--name-status", "--no-renames", "HEAD") == "A\t" + path,
+-            "submission index must add only the requested proof")
+-    require(git(checker, "diff", "--name-only", "--") == "", "tracked working files differ from staged snapshot")
++    require(git(checker, "diff-tree", "--no-commit-id", "--name-status", "-r", "--no-renames", parent, head) == "A\t" + path,
++            "committed submission must add only the requested proof")
++    require(git(checker, "diff", "--cached", "--name-only", "HEAD") == "", "submission index differs from exact commit")
++    require(git(checker, "diff", "--name-only", "HEAD", "--") == "", "tracked working files differ from exact commit")
+     tree = git(checker, "write-tree")
++    require(tree == request["submission_tree"] == git(checker, "rev-parse", "HEAD^{tree}"), "wrong exact submission tree")
+     blob = git(checker, "rev-parse", tree + ":" + path)
+-    require(blob == blob_sha(relative(packet, request["proof_input"]).read_bytes()), "wrong staged proof blob")
+-    require(SHA1.fullmatch(tree) is not None, "invalid staged tree id")
+-    record = {"branch":branch, "parent":parent, "base_tree":git(checker,"rev-parse","HEAD^{tree}"),
+-              "tree":tree,"only_change":{"path":path,"status":"A","blob":blob},
+-              "proof_sha256":request["proof_sha256"]}
++    require(blob == request["proof_git_blob"] == blob_sha(relative(packet, request["proof_input"]).read_bytes()),
++            "wrong committed proof blob")
++    record = {"branch": branch, "commit": head, "parent": parent,
++              "base_tree": git(checker, "rev-parse", parent + "^{tree}"),
++              "tree": tree, "only_change": {"path": path, "status": "A", "blob": blob},
++              "proof_sha256": request["proof_sha256"], "checked_actual_fork_commit": True}
+     write_json(results / "clean-submission-tree.json", record)
+     return record
+-
+ 
+ def invoke(argv, cwd, results, label, env, timeout):
+     start = time.monotonic()
+@@ -200,6 +209,7 @@
+             probe = subprocess.run(cap + ["/usr/bin/true"], cwd=cwd, capture_output=True, text=True,
+                                    timeout=20) if shutil.which("systemd-run") and shutil.which("sudo") else None
+             used = probe is not None and probe.returncode == 0
++            require(used, "the original successful 6 GiB / no-swap production scope is required")
+             if used:
+                 scope_unit = "w20-proof-" + str(os.getpid()) + ".scope"
+                 cap = cap[:3] + ["--unit=" + scope_unit] + cap[3:]
+@@ -306,6 +316,7 @@
+ 
+ def run(args):
+     packet, checker, formal, results = [p.resolve() for p in (args.packet, args.checker, args.formal, args.results)]
++    canonical = args.canonical.resolve()
+     results.mkdir(parents=True, exist_ok=True)
+     outcome = {"schema_version": 1, "status": "infrastructure_fault", "official_checked": False,
+                "upstream_merged": False, "started_at": utc(), "github_sha": os.environ.get("GITHUB_SHA"),
+@@ -314,7 +325,9 @@
+         request = request_at(packet)
+         outcome.update(target_id=request["target_id"], proof_sha256=request["proof_sha256"],
+                        checker_commit=request["checker_commit"], formal_commit=FORMAL_COMMIT)
+-        require(git(checker, "rev-parse", "HEAD") == request["checker_commit"], "wrong canonical checkout")
++        require(git(canonical, "rev-parse", "HEAD") == request["checker_commit"], "wrong canonical checker checkout")
++        require(git(checker, "rev-parse", "HEAD") == request["submission_commit"], "wrong committed submission checkout")
++        outcome["submission_commit"] = request["submission_commit"]
+         evidence_head = git(packet, "rev-parse", "HEAD")
+         require(evidence_head == os.environ.get("GITHUB_SHA", evidence_head), "wrong evidence checkout")
+         outcome["evidence_commit"] = evidence_head
+@@ -324,10 +337,13 @@
+         require(git(formal, "rev-parse", "HEAD") == FORMAL_COMMIT, "wrong runtime checkout")
+         require(json.loads((checker / "data/catalog.json").read_text())["meta"]["upstreamCommit"] == FORMAL_COMMIT, "canonical catalog requires a new runtime; review runner pins")
+         before = [canonical_identity(checker, p) for p in TRUSTED_PATHS]
++        trusted = [canonical_identity(canonical, p) for p in TRUSTED_PATHS]
++        require(before == trusted, "fork checker bytes differ from independently checked-out canonical checker")
++        write_json(results / "canonical-checker-inputs.json", trusted)
+         write_json(results / "checker-before.json", before)
+         # Switching a sparse checkout reapplies skip-worktree. Switch before
+         # materializing canonical reductions, then check each file remains on disk.
+-        git(checker, "switch", "-c", "batch/erdos1052-force383-w20", request["checker_commit"])
++        git(checker, "switch", "-c", "batch/erdos1052-force383-w20", request["submission_commit"])
+         stage_inputs(checker, packet, request, results)
+         clean_tree = clean_submission_tree(checker, packet, request, results)
+         for item in request["prerequisites"]:
+@@ -396,6 +412,7 @@
+         require(verdict.get("reason") == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "unexpected official acceptance reason")
+         outcome["axioms"] = audited_axioms(verdict, request["expected_lint"]["theorem"])
+         require(git(checker, "symbolic-ref", "--short", "HEAD") == clean_tree["branch"] and
++                git(checker, "rev-parse", "HEAD") == request["submission_commit"] and
+                 git(checker, "write-tree") == clean_tree["tree"] and
+                 git(checker, "diff", "--name-only", "--") == "" and
+                 sha256((checker/request["expected_lint"]["file"]).read_bytes()) == request["proof_sha256"],
+@@ -436,7 +453,7 @@
+     prepare = commands.add_parser("prepare")
+     prepare.add_argument("--packet", type=Path, required=True)
+     check = commands.add_parser("run")
+-    for name in ("packet", "checker", "formal", "results"):
++    for name in ("packet", "checker", "canonical", "formal", "results"):
+         check.add_argument("--" + name, type=Path, required=True)
+     receipt = commands.add_parser("archive")
+     receipt.add_argument("--results", type=Path, required=True)
+@@ -444,7 +461,7 @@
+     args = parser.parse_args()
+     if args.op == "prepare":
+         request = request_at(args.packet.resolve())
+-        values = {"checker_commit": request["checker_commit"], "formal_commit": FORMAL_COMMIT}
++        values = {"checker_commit": request["checker_commit"], "submission_commit": request["submission_commit"], "formal_commit": FORMAL_COMMIT}
+         if os.environ.get("GITHUB_OUTPUT"):
+             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+                 for key, value in values.items():

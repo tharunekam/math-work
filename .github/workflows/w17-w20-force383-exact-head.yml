@@ -1,0 +1,100 @@
+name: W17 fresh canonical check of exact w20 submission
+on:
+  push:
+    branches: [verification/w17-publish-w20-20261204]
+    paths:
+      - verification/w17-w20-force383-exact-head-20261204/**
+      - .github/workflows/w17-w20-force383-exact-head.yml
+permissions:
+  contents: read
+concurrency:
+  group: w17-w20-force383-exact-head
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/w17-publish-w20-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PACKET: verification/w17-w20-force383-exact-head-20261204
+    steps:
+      - name: Read the exact immutable verification packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w17-w20-force383-exact-head-20261204/
+            /.github/workflows/w17-w20-force383-exact-head.yml
+      - name: Validate exact source identities before provisioning
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/driver.py" prepare --packet "evidence/$PACKET"
+      - name: Read the unmodified pinned canonical checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.request.outputs.checker_commit }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+      - name: Read the exact clean fork submission commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.request.outputs.submission_commit }}
+          path: checker
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+      - name: Read the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.request.outputs.formal_commit }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean compiler using the archived official installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results/bootstrap
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$PACKET/elan-init.sh" | sha256sum --check | tee results/bootstrap/installer-check.log
+          sh "evidence/$PACKET/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee results/bootstrap/installer.log
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee results/bootstrap/toolchain-install.log
+          "$HOME/.elan/bin/elan" --version | tee results/bootstrap/elan-version.log
+      - name: Run unmodified canonical lint and kernel checker on exact fork HEAD
+        shell: bash
+        run: |
+          python3 -I "evidence/$PACKET/driver.py" run \
+            --packet "evidence/$PACKET" --canonical canonical \
+            --checker checker --formal formal --results results
+      - name: Preserve complete raw receipt in logs and artifact
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp evidence/.github/workflows/w17-w20-force383-exact-head.yml results/workflow.yml
+          python3 -I "evidence/$PACKET/driver.py" archive --results results --output receipt.zip
+      - name: Upload complete fresh checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w17-w20-exact-head-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/
+            receipt.zip
+          if-no-files-found: error
+          retention-days: 90
