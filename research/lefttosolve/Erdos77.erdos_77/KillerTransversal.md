@@ -37,3 +37,88 @@ A caution: individual realizability or killability does not imply simultaneous k
 Recomputed SHA-256 of nine exact frozen sources at 3656ed25d5fdb7e0cc35edf37b250f0b552ee02a (ThresholdCloning.Checkpoint2, CliqueDeletion, CommonNeighborhood, RamseyBounds.Checkpoint3, CoupledMoments, Support, JointWitnessHall, InterfaceCore, ShortCore). All matched STATE and their actual receipts; the last hosted receipt has 17 passing declaration audits. The new draft formalizes signed contraposition, concatenation, pin compatibility via closure override and its simultaneous-killer consequence. It is not yet kernel-checked. Local Lean is absent and direct git networking fails DNS; the existing pinned hosted development checker is used. No independent subagent tool available.
 
 The separated-scale missing estimate is now a bound on the matching cost of self-complementary SCC separators and charged long groups, or a graph-specific bound on tagged killer conflict degrees enabling (65) with cost below delta. No such estimate has been obtained. No unconditional whole-sequence convergence, explicit value, official parent check or upstream submission.
+
+## 5. Executed finite validation
+
+The exact companion JS function bodies were executed, including the original 619 critical graph/prefix cases and 500 reproducible small synthetic formula tests. The synthetic cases compare exact compatibility, closure override, SCC-only deletion and independent-transversal existence against exhaustive Boolean assignment enumeration. The critical cases compare the (64) whole-component/greedy-hit charge with SCC localization plus greedy compatible killer selection, and check every realized rectangle and Hall bound. See [test source](killer_transversal_test.js) and [actual output](killer_transversal_test.json). Results:
+
+```
+{
+  "C5": {
+    "cases": 105,
+    "sccStrict": 0,
+    "sccMatchingStrict": 0,
+    "better": 0,
+    "worse": 0,
+    "groupCount": 0,
+    "killerPins": 0,
+    "best": null
+  },
+  "Paley17": {
+    "cases": 514,
+    "sccStrict": 15,
+    "sccMatchingStrict": 3,
+    "better": 3,
+    "worse": 0,
+    "groupCount": 0,
+    "killerPins": 0,
+    "best": {
+      "E": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "l": 3,
+      "old": 4,
+      "new": 2,
+      "drop": 2,
+      "B": [
+        3,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "C": [
+        3,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        1,
+        4,
+        6,
+        9,
+        2,
+        8
+      ],
+      "M": [
+        3,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  "synthetic": {
+    "cases": 500,
+    "unsat": 0,
+    "strict": 0,
+    "pinChecks": 5000,
+    "compatible": 3823,
+    "transversalChecks": 500,
+    "successfulTransversals": 417,
+    "craftedCases": 2
+  }
+}
+```
+
+These finite samples are tests, not proofs of the separated-scale estimate. No dominance is claimed if either test produces a worse matching bound; retain the minimum of all valid certificates.
