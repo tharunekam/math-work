@@ -1,0 +1,823 @@
+{
+  "status": "finite_exhaustive_exact_arithmetic",
+  "observed_at": "2026-12-04T08:17:44.026953+00:00",
+  "source_sha256": "622c6b8b33911e4fb610c8ebd8ef91e731bd8a39e0409d8b9570031740b7a939",
+  "command": [
+    "python3",
+    "erdos50-research/finite_prime_jumps.py"
+  ],
+  "range": {
+    "all_primes_through": 71,
+    "maximum_prefix_patterns": 524288
+  },
+  "definitions": {
+    "J_plus": "p * Pr(x <= R_(p-) < x*p/(p-1))",
+    "J_minus": "p * Pr(x*(p-1)/p <= R_(p-) < x)",
+    "R_(p-)": "Product (1-1/q)^B_q over all primes q<p, independently Pr(B_q=1)=1/q.",
+    "exact_weight": "A selected subset m has numerator product(q-1 for unselected q) and denominator product(q for all q<p)."
+  },
+  "method": "Enumerate every selected-prime subset; compare integer cross-products with the specified half-open endpoints; sum integer probability numerators. Normalization is checked at every cutoff.",
+  "scope": "These are finite exact values only. They do not establish divergence, convergence, a derivative, or the full Erdos50 root. The decimal columns are display approximations of the accompanying exact fractions.",
+  "rows": [
+    {
+      "prime": 2,
+      "prefix_patterns": 1,
+      "common_probability_denominator": 1,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 1,
+          "left_pattern_count": 0,
+          "right_probability_numerator": 1,
+          "left_probability_numerator": 0,
+          "J_plus_exact": "2",
+          "J_minus_exact": "0",
+          "J_plus_display": 2.0,
+          "J_minus_display": 0.0
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 1,
+          "left_pattern_count": 0,
+          "right_probability_numerator": 1,
+          "left_probability_numerator": 0,
+          "J_plus_exact": "2",
+          "J_minus_exact": "0",
+          "J_plus_display": 2.0,
+          "J_minus_display": 0.0
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 0,
+          "left_pattern_count": 0,
+          "right_probability_numerator": 0,
+          "left_probability_numerator": 0,
+          "J_plus_exact": "0",
+          "J_minus_exact": "0",
+          "J_plus_display": 0.0,
+          "J_minus_display": 0.0
+        }
+      ]
+    },
+    {
+      "prime": 3,
+      "prefix_patterns": 2,
+      "common_probability_denominator": 2,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 1,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 1,
+          "left_probability_numerator": 1,
+          "J_plus_exact": "3/2",
+          "J_minus_exact": "3/2",
+          "J_plus_display": 1.5,
+          "J_minus_display": 1.5
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 1,
+          "left_pattern_count": 0,
+          "right_probability_numerator": 1,
+          "left_probability_numerator": 0,
+          "J_plus_exact": "3/2",
+          "J_minus_exact": "0",
+          "J_plus_display": 1.5,
+          "J_minus_display": 0.0
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 1,
+          "left_pattern_count": 0,
+          "right_probability_numerator": 1,
+          "left_probability_numerator": 0,
+          "J_plus_exact": "3/2",
+          "J_minus_exact": "0",
+          "J_plus_display": 1.5,
+          "J_minus_display": 0.0
+        }
+      ]
+    },
+    {
+      "prime": 5,
+      "prefix_patterns": 4,
+      "common_probability_denominator": 6,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 0,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 0,
+          "left_probability_numerator": 1,
+          "J_plus_exact": "0",
+          "J_minus_exact": "5/6",
+          "J_plus_display": 0.0,
+          "J_minus_display": 0.8333333333333334
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 1,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 2,
+          "left_probability_numerator": 1,
+          "J_plus_exact": "5/3",
+          "J_minus_exact": "5/6",
+          "J_plus_display": 1.6666666666666667,
+          "J_minus_display": 0.8333333333333334
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 1,
+          "left_pattern_count": 0,
+          "right_probability_numerator": 2,
+          "left_probability_numerator": 0,
+          "J_plus_exact": "5/3",
+          "J_minus_exact": "0",
+          "J_plus_display": 1.6666666666666667,
+          "J_minus_display": 0.0
+        }
+      ]
+    },
+    {
+      "prime": 7,
+      "prefix_patterns": 8,
+      "common_probability_denominator": 30,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 1,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 2,
+          "left_probability_numerator": 4,
+          "J_plus_exact": "7/15",
+          "J_minus_exact": "14/15",
+          "J_plus_display": 0.4666666666666667,
+          "J_minus_display": 0.9333333333333333
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 0,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 0,
+          "left_probability_numerator": 2,
+          "J_plus_exact": "0",
+          "J_minus_exact": "7/15",
+          "J_plus_display": 0.0,
+          "J_minus_display": 0.4666666666666667
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 2,
+          "left_pattern_count": 0,
+          "right_probability_numerator": 9,
+          "left_probability_numerator": 0,
+          "J_plus_exact": "21/10",
+          "J_minus_exact": "0",
+          "J_plus_display": 2.1,
+          "J_minus_display": 0.0
+        }
+      ]
+    },
+    {
+      "prime": 11,
+      "prefix_patterns": 16,
+      "common_probability_denominator": 210,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 1,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 12,
+          "left_probability_numerator": 2,
+          "J_plus_exact": "22/35",
+          "J_minus_exact": "11/105",
+          "J_plus_display": 0.6285714285714286,
+          "J_minus_display": 0.10476190476190476
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 1,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 8,
+          "left_probability_numerator": 12,
+          "J_plus_exact": "44/105",
+          "J_minus_exact": "22/35",
+          "J_plus_display": 0.41904761904761906,
+          "J_minus_display": 0.6285714285714286
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 2,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 54,
+          "left_probability_numerator": 1,
+          "J_plus_exact": "99/35",
+          "J_minus_exact": "11/210",
+          "J_plus_display": 2.8285714285714287,
+          "J_minus_display": 0.05238095238095238
+        }
+      ]
+    },
+    {
+      "prime": 13,
+      "prefix_patterns": 32,
+      "common_probability_denominator": 2310,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 2,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 128,
+          "left_probability_numerator": 12,
+          "J_plus_exact": "832/1155",
+          "J_minus_exact": "26/385",
+          "J_plus_display": 0.7203463203463204,
+          "J_minus_display": 0.06753246753246753
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 1,
+          "left_pattern_count": 2,
+          "right_probability_numerator": 80,
+          "left_probability_numerator": 128,
+          "J_plus_exact": "104/231",
+          "J_minus_exact": "832/1155",
+          "J_plus_display": 0.45021645021645024,
+          "J_minus_display": 0.7203463203463204
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 3,
+          "left_pattern_count": 1,
+          "right_probability_numerator": 544,
+          "left_probability_numerator": 6,
+          "J_plus_exact": "3536/1155",
+          "J_minus_exact": "13/385",
+          "J_plus_display": 3.0614718614718615,
+          "J_minus_display": 0.033766233766233764
+        }
+      ]
+    },
+    {
+      "prime": 17,
+      "prefix_patterns": 64,
+      "common_probability_denominator": 30030,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 2,
+          "left_pattern_count": 3,
+          "right_probability_numerator": 176,
+          "left_probability_numerator": 272,
+          "J_plus_exact": "136/1365",
+          "J_minus_exact": "2312/15015",
+          "J_plus_display": 0.09963369963369964,
+          "J_minus_display": 0.15397935397935397
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 2,
+          "left_pattern_count": 2,
+          "right_probability_numerator": 1008,
+          "left_probability_numerator": 1520,
+          "J_plus_exact": "408/715",
+          "J_minus_exact": "2584/3003",
+          "J_plus_display": 0.5706293706293706,
+          "J_minus_display": 0.8604728604728604
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 3,
+          "left_pattern_count": 3,
+          "right_probability_numerator": 5848,
+          "left_probability_numerator": 136,
+          "J_plus_exact": "49708/15015",
+          "J_minus_exact": "1156/15015",
+          "J_plus_display": 3.3105561105561105,
+          "J_minus_display": 0.07698967698967699
+        }
+      ]
+    },
+    {
+      "prime": 19,
+      "prefix_patterns": 128,
+      "common_probability_denominator": 510510,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 4,
+          "left_pattern_count": 5,
+          "right_probability_numerator": 4304,
+          "left_probability_numerator": 4528,
+          "J_plus_exact": "40888/255255",
+          "J_minus_exact": "43016/255255",
+          "J_plus_display": 0.1601849131260896,
+          "J_minus_display": 0.16852167440402735
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 4,
+          "left_pattern_count": 4,
+          "right_probability_numerator": 17184,
+          "left_probability_numerator": 25328,
+          "J_plus_exact": "54416/85085",
+          "J_minus_exact": "240616/255255",
+          "J_plus_display": 0.6395486866075102,
+          "J_minus_display": 0.9426495073553897
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 5,
+          "left_pattern_count": 5,
+          "right_probability_numerator": 94312,
+          "left_probability_numerator": 2264,
+          "J_plus_exact": "895964/255255",
+          "J_minus_exact": "21508/255255",
+          "J_plus_display": 3.5100742394860043,
+          "J_minus_display": 0.08426083720201367
+        }
+      ]
+    },
+    {
+      "prime": 23,
+      "prefix_patterns": 256,
+      "common_probability_denominator": 9699690,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 4,
+          "left_pattern_count": 8,
+          "right_probability_numerator": 77568,
+          "left_probability_numerator": 84368,
+          "J_plus_exact": "297344/1616615",
+          "J_minus_exact": "970232/4849845",
+          "J_plus_display": 0.18393000188665823,
+          "J_minus_display": 0.20005422853720067
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 5,
+          "left_pattern_count": 5,
+          "right_probability_numerator": 318528,
+          "left_probability_numerator": 448416,
+          "J_plus_exact": "174432/230945",
+          "J_minus_exact": "1718928/1616615",
+          "J_plus_display": 0.7552967156682326,
+          "J_minus_display": 1.0632884143720056
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 6,
+          "left_pattern_count": 8,
+          "right_probability_numerator": 1697666,
+          "left_probability_numerator": 42184,
+          "J_plus_exact": "19523159/4849845",
+          "J_minus_exact": "485116/4849845",
+          "J_plus_display": 4.025522258958792,
+          "J_minus_display": 0.10002711426860034
+        }
+      ]
+    },
+    {
+      "prime": 29,
+      "prefix_patterns": 512,
+      "common_probability_denominator": 223092870,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 10,
+          "left_pattern_count": 10,
+          "right_probability_numerator": 1570848,
+          "left_probability_numerator": 1857056,
+          "J_plus_exact": "7592432/37182145",
+          "J_minus_exact": "26927312/111546435",
+          "J_plus_display": 0.20419564282802943,
+          "J_minus_display": 0.2414000232279947
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 6,
+          "left_pattern_count": 8,
+          "right_probability_numerator": 6830976,
+          "left_probability_numerator": 1046016,
+          "J_plus_exact": "33016384/37182145",
+          "J_minus_exact": "5055744/37182145",
+          "J_plus_display": 0.8879634028644663,
+          "J_minus_display": 0.13597235985175143
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 12,
+          "left_pattern_count": 11,
+          "right_probability_numerator": 37280828,
+          "left_probability_numerator": 928530,
+          "J_plus_exact": "41582462/8580495",
+          "J_minus_exact": "47241/391391",
+          "J_plus_display": 4.846161206317351,
+          "J_minus_display": 0.12070027159541226
+        }
+      ]
+    },
+    {
+      "prime": 31,
+      "prefix_patterns": 1024,
+      "common_probability_denominator": 6469693230,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 15,
+          "left_pattern_count": 19,
+          "right_probability_numerator": 53826720,
+          "left_probability_numerator": 52923296,
+          "J_plus_exact": "55620944/215656441",
+          "J_minus_exact": "820311088/3234846615",
+          "J_plus_display": 0.2579145966709151,
+          "J_minus_display": 0.25358577565817597
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 10,
+          "left_pattern_count": 14,
+          "right_probability_numerator": 186380160,
+          "left_probability_numerator": 36119424,
+          "J_plus_exact": "192592832/215656441",
+          "J_minus_exact": "997952/5766215",
+          "J_plus_display": 0.8930539292355288,
+          "J_minus_display": 0.1730688155054919
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 20,
+          "left_pattern_count": 21,
+          "right_probability_numerator": 1048784764,
+          "left_probability_numerator": 26461748,
+          "J_plus_exact": "16256163842/3234846615",
+          "J_minus_exact": "410157094/3234846615",
+          "J_plus_display": 5.025327558537115,
+          "J_minus_display": 0.12679336698627364
+        }
+      ]
+    },
+    {
+      "prime": 37,
+      "prefix_patterns": 2048,
+      "common_probability_denominator": 200560490130,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 26,
+          "left_pattern_count": 29,
+          "right_probability_numerator": 1359882624,
+          "left_probability_numerator": 841414944,
+          "J_plus_exact": "8385942848/33426748355",
+          "J_minus_exact": "5188725488/33426748355",
+          "J_plus_display": 0.2508752200165956,
+          "J_minus_display": 0.15522674933542754
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 16,
+          "left_pattern_count": 19,
+          "right_probability_numerator": 506343936,
+          "left_probability_numerator": 930414720,
+          "J_plus_exact": "446064896/4775249765",
+          "J_minus_exact": "1147511488/6685349671",
+          "J_plus_display": 0.0934118460712599,
+          "J_minus_display": 0.17164569461156612
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 36,
+          "left_pattern_count": 34,
+          "right_probability_numerator": 31336086852,
+          "left_probability_numerator": 420711760,
+          "J_plus_exact": "27605600322/4775249765",
+          "J_minus_exact": "222376216/2865149859",
+          "J_plus_display": 5.780975169997207,
+          "J_minus_display": 0.07761416573079852
+        }
+      ]
+    },
+    {
+      "prime": 41,
+      "prefix_patterns": 4096,
+      "common_probability_denominator": 7420738134810,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 42,
+          "left_pattern_count": 50,
+          "right_probability_numerator": 50065926336,
+          "left_probability_numerator": 31595589888,
+          "J_plus_exact": "342117163296/1236789689135",
+          "J_minus_exact": "215903197568/1236789689135",
+          "J_plus_display": 0.27661708882394853,
+          "J_minus_display": 0.17456743006889136
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 27,
+          "left_pattern_count": 30,
+          "right_probability_numerator": 17043250176,
+          "left_probability_numerator": 23457520128,
+          "J_plus_exact": "6850718208/72752334655",
+          "J_minus_exact": "22899007744/176684241305",
+          "J_plus_display": 0.09416492598466976,
+          "J_minus_display": 0.12960413206557986
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 61,
+          "left_pattern_count": 61,
+          "right_probability_numerator": 1128652973672,
+          "left_probability_numerator": 15797989212,
+          "J_plus_exact": "173965307972/27897511785",
+          "J_minus_exact": "107952926282/1236789689135",
+          "J_plus_display": 6.235871833757521,
+          "J_minus_display": 0.08728478837618815
+        }
+      ]
+    },
+    {
+      "prime": 43,
+      "prefix_patterns": 8192,
+      "common_probability_denominator": 304250263527210,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 81,
+          "left_pattern_count": 87,
+          "right_probability_numerator": 2050491008640,
+          "left_probability_numerator": 1290318330048,
+          "J_plus_exact": "2939037112384/10141675450907",
+          "J_minus_exact": "840661942304/4609852477685",
+          "J_plus_display": 0.2897979852156631,
+          "J_minus_display": 0.18236200537292857
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 45,
+          "left_pattern_count": 54,
+          "right_probability_numerator": 891323647488,
+          "left_probability_numerator": 949772282880,
+          "J_plus_exact": "6387819473664/50708377254535",
+          "J_minus_exact": "1361340272128/10141675450907",
+          "J_plus_display": 0.12597168001649509,
+          "J_minus_display": 0.13423228525876868
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 123,
+          "left_pattern_count": 114,
+          "right_probability_numerator": 45170050385516,
+          "left_probability_numerator": 645167220392,
+          "J_plus_exact": "138736583326942/21732161680515",
+          "J_minus_exact": "13871095238428/152125131763605",
+          "J_plus_display": 6.383929282623222,
+          "J_minus_display": 0.09118214115983808
+        }
+      ]
+    },
+    {
+      "prime": 47,
+      "prefix_patterns": 16384,
+      "common_probability_denominator": 13082761331670030,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 150,
+          "left_pattern_count": 152,
+          "right_probability_numerator": 88283792476800,
+          "left_probability_numerator": 52579389061632,
+          "J_plus_exact": "138311274880320/436092044389001",
+          "J_minus_exact": "17907473086208/94802618345435",
+          "J_plus_display": 0.31716073856404536,
+          "J_minus_display": 0.18889217828307264
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 80,
+          "left_pattern_count": 94,
+          "right_probability_numerator": 45066522507264,
+          "left_probability_numerator": 40562171301888,
+          "J_plus_exact": "20765946645504/128262365996765",
+          "J_minus_exact": "16723000449024/114761064312895",
+          "J_plus_display": 0.1619021018685072,
+          "J_minus_display": 0.14572015821872208
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 234,
+          "left_pattern_count": 211,
+          "right_probability_numerator": 1898223851793464,
+          "left_probability_numerator": 26290045747396,
+          "J_plus_exact": "3431404655165108/503183128141155",
+          "J_minus_exact": "32516635529674/344283192938685",
+          "J_plus_display": 6.819395292209631,
+          "J_minus_display": 0.09444735089192995
+        }
+      ]
+    },
+    {
+      "prime": 53,
+      "prefix_patterns": 32768,
+      "common_probability_denominator": 614889782588491410,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 243,
+          "left_pattern_count": 266,
+          "right_probability_numerator": 3141538678765824,
+          "left_probability_numerator": 2437297297335936,
+          "J_plus_exact": "27750258329098112/102481630431415235",
+          "J_minus_exact": "161875635036096/770538574672295",
+          "J_plus_display": 0.2707827560146956,
+          "J_minus_display": 0.21008115668309096
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 123,
+          "left_pattern_count": 153,
+          "right_probability_numerator": 2386022507182080,
+          "left_probability_numerator": 1870973102435328,
+          "J_plus_exact": "7908642456576/38454645565259",
+          "J_minus_exact": "16526929071512064/102481630431415235",
+          "J_plus_display": 0.20566156157010296,
+          "J_minus_display": 0.161267233961237
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 397,
+          "left_pattern_count": 391,
+          "right_probability_numerator": 86858539027684448,
+          "left_probability_numerator": 1218665364639328,
+          "J_plus_exact": "100076142792766864/13367169186706335",
+          "J_minus_exact": "787673955193712/7498655885225505",
+          "J_plus_display": 7.486711763347224,
+          "J_minus_display": 0.10504201916314826
+        }
+      ]
+    },
+    {
+      "prime": 59,
+      "prefix_patterns": 65536,
+      "common_probability_denominator": 32589158477190044730,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 429,
+          "left_pattern_count": 458,
+          "right_probability_numerator": 160591391556744192,
+          "left_probability_numerator": 128123295684430080,
+          "J_plus_exact": "143558971240119808/493775128442273405",
+          "J_minus_exact": "251975814846045824/1086305282573001491",
+          "J_plus_display": 0.2907375502954339,
+          "J_minus_display": 0.23195672421772712
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 204,
+          "left_pattern_count": 244,
+          "right_probability_numerator": 137923437633970176,
+          "left_probability_numerator": 96534009551425536,
+          "J_plus_exact": "1356247136734040064/5431526412865007455",
+          "J_minus_exact": "949251093922351104/5431526412865007455",
+          "J_plus_display": 0.24969907787277984,
+          "J_minus_display": 0.1747669111345889
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 725,
+          "left_pattern_count": 708,
+          "right_probability_numerator": 4515259558092273880,
+          "left_probability_numerator": 64062297926154016,
+          "J_plus_exact": "918621772163600548/112376408542034637",
+          "J_minus_exact": "1889837788821543472/16294579238595022365",
+          "J_plus_display": 8.174507301681457,
+          "J_minus_display": 0.1159795390325459
+        }
+      ]
+    },
+    {
+      "prime": 61,
+      "prefix_patterns": 131072,
+      "common_probability_denominator": 1922760350154212639070,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 812,
+          "left_pattern_count": 857,
+          "right_probability_numerator": 9360096999953283072,
+          "left_probability_numerator": 7489802641138269696,
+          "J_plus_exact": "95160986166191711232/320460058359035439845",
+          "J_minus_exact": "76146326851572408576/320460058359035439845",
+          "J_plus_display": 0.29695116032081514,
+          "J_minus_display": 0.2376156555718403
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 367,
+          "left_pattern_count": 430,
+          "right_probability_numerator": 8769358632535695360,
+          "left_probability_numerator": 5661642011212947456,
+          "J_plus_exact": "17831029219489247232/64092011671807087969",
+          "J_minus_exact": "57560027113998299136/320460058359035439845",
+          "J_plus_display": 0.2782098541514932,
+          "J_minus_display": 0.17961685274833683
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 1413,
+          "left_pattern_count": 1385,
+          "right_probability_numerator": 261907960161677777112,
+          "left_probability_numerator": 3744940285910870712,
+          "J_plus_exact": "10524628175139884324/1266640546873657865",
+          "J_minus_exact": "38073559573427185572/320460058359035439845",
+          "J_plus_display": 8.309088321163362,
+          "J_minus_display": 0.11880906397005808
+        }
+      ]
+    },
+    {
+      "prime": 67,
+      "prefix_patterns": 262144,
+      "common_probability_denominator": 117288381359406970983270,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 1404,
+          "left_pattern_count": 1513,
+          "right_probability_numerator": 563233102535606177280,
+          "left_probability_numerator": 116970569593139092992,
+          "J_plus_exact": "1257887262329520462592/3909612711980232366109",
+          "J_minus_exact": "186595908636674267392/2792580508557308832935",
+          "J_plus_display": 0.32174216603986744,
+          "J_minus_display": 0.06681845270526243
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 608,
+          "left_pattern_count": 722,
+          "right_probability_numerator": 565264358395048083456,
+          "left_probability_numerator": 227441425237434040320,
+          "J_plus_exact": "6312118668744703598592/19548063559901161830545",
+          "J_minus_exact": "507952516363602690048/3909612711980232366109",
+          "J_plus_display": 0.32290250384149144,
+          "J_minus_display": 0.1299239985605436
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 2541,
+          "left_pattern_count": 2538,
+          "right_probability_numerator": 15715291365429004654968,
+          "left_probability_numerator": 58487671985777530664,
+          "J_plus_exact": "21461100678401681788/2390615575382311585",
+          "J_minus_exact": "14731857229500355468/440933764509048763095",
+          "J_plus_display": 8.977227831777004,
+          "J_minus_display": 0.03341059001436038
+        }
+      ]
+    },
+    {
+      "prime": 71,
+      "prefix_patterns": 524288,
+      "common_probability_denominator": 7858321551080267055879090,
+      "observations": [
+        {
+          "x": "3/4",
+          "right_pattern_count": 2535,
+          "left_pattern_count": 2748,
+          "right_probability_numerator": 36884571269910311503872,
+          "left_probability_numerator": 7464058863417655269888,
+          "J_plus_exact": "436467426693938686129152/1309720258513377842646515",
+          "J_minus_exact": "399659260409240968448/5926336011372750419215",
+          "J_plus_display": 0.3332524055093712,
+          "J_minus_display": 0.06743783336656702
+        },
+        {
+          "x": "5/6",
+          "right_pattern_count": 1064,
+          "left_pattern_count": 1241,
+          "right_probability_numerator": 39874365767854432567296,
+          "left_probability_numerator": 15217027166837742796800,
+          "J_plus_exact": "471846661586277452046336/1309720258513377842646515",
+          "J_minus_exact": "36013630961515991285760/261944051702675568529303",
+          "J_plus_display": 0.36026522344691814,
+          "J_minus_display": 0.1374859659053985
+        },
+        {
+          "x": "1/2",
+          "right_pattern_count": 4793,
+          "left_pattern_count": 4793,
+          "right_probability_numerator": 1037064823803045658257872,
+          "left_probability_numerator": 3732190093962946237672,
+          "J_plus_exact": "36815801245008120868154456/3929160775540133527939545",
+          "J_minus_exact": "132492748335684591437356/3929160775540133527939545",
+          "J_plus_display": 9.36988923288514,
+          "J_minus_display": 0.03372036826807401
+        }
+      ]
+    }
+  ]
+}

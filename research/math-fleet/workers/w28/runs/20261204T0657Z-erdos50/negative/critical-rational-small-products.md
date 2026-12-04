@@ -30,3 +30,11 @@ No control of all patterns \(d>KP\) is asserted. The admissible \(\eta_0\) may d
 D'=\frac{Dp}{\gcd(D,p-1)}.
 \]
 Thus the surviving families must build a large product of selected primes *after* all such cancellations. The probability weights of their original cylinders remain the exact weights involving \(\varphi(d)\).
+
+**Known arithmetic of the surviving denominators.** Erdős, Luca and Pomerance, *On the proportion of numbers coprime to a given integer*, Lemma 1, Algorithm A, and Theorems 4 and 6, prove that \(D\) is squarefree, \(\gcd(D,\varphi(D))=1\), and its largest prime equals the largest prime of \(d\). The reduced pair \((u,D)\) determines \(d\) uniquely, and \(\omega(d)\le v_2(u)+2\). All primes of \(d\) lie in the finite set \(S(D)\) of prime divisors of \(D\) and their recursively iterated prime divisors of \(p-1\). Their proof of Theorem 4 gives \(\#S(D)\le 1+\log D/\log 2\), and the total number of possible numerators per denominator is \(D^{o(1)}\). Thus, at a common cutoff, the prior odds of all patterns with a given denominator obey
+\[
+\sum_{d:\,\mathrm{den}(\varphi(d)/d)=D}\frac1{\varphi(d)}
+\le \frac1{\varphi(D)}\prod_{p\in S(D),\ p\nmid D}\frac p{p-1}
+\ll \frac{\log\log(3D)}{\varphi(D)}.
+\]
+The inequality uses \(D\mid d\) and sums over every subset of the remaining prime factors. The product of \(j\) such factors is maximal on the first \(j\) primes, so Mertens' bound gives \(O(\log(2j))\). These estimates count all numerators and give no factor proportional to the width of an interval about a prescribed \(x\). [Primary source](https://math.dartmouth.edu/~carlp/PDF/gcdnphin14.pdf).

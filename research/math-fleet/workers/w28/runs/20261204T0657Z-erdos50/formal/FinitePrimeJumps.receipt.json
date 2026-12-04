@@ -1,0 +1,92 @@
+{
+  "status": "standalone_pinned_kernel_check",
+  "official_root_verdict": null,
+  "scope": "Integer-weight insertion and the strict finite-prefix CDF jump identities on the right and left half-open intervals. The infinite-law differentiation criterion is outside the checked declarations.",
+  "source": "erdos50-research/formal/FinitePrimeJumps.lean",
+  "source_sha256": "8b29f5809039a7a3e59b608167d676aaa2146659119e1da11eb17dc4886ea1e4",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "command": [
+    "lean",
+    "--json",
+    "--stdin"
+  ],
+  "guard_and_audit_suffix": "\nsection\nopen MathFleet.W28.FinitePrimeJumps\nexample (prime : Nat) : insertFactor prime [] = [] := rfl\nexample (prime : Nat) (state : Prefix) (rest : List Prefix) :\n    insertFactor prime (state :: rest) =\n      ⟨state.numerator, state.denominator, ((prime : Int)-1)*state.weight⟩ ::\n      ⟨state.numerator*(prime-1), state.denominator*prime, state.weight⟩ ::\n      insertFactor prime rest := rfl\nexample (a : Int) (b : Nat) : cdfNumerator a b [] = 0 := rfl\nexample (a : Int) (b : Nat) (s : Prefix) (tail : List Prefix) :\n    cdfNumerator a b (s :: tail) =\n    (if (s.numerator : Int)*b < a*s.denominator then s.weight else 0) +\n      cdfNumerator a b tail := rfl\nexample (a c : Int) (b d : Nat) : windowNumerator a b c d [] = 0 := rfl\nexample (a c : Int) (b d : Nat) (s : Prefix) (tail : List Prefix) :\n    windowNumerator a b c d (s :: tail) =\n    (if a*s.denominator ≤ (s.numerator : Int)*b ∧ (s.numerator : Int)*d < c*s.denominator\n     then s.weight else 0) + windowNumerator a b c d tail := rfl\nexample (a : Int) (b q : Nat) (hq : 2 ≤ q) (states : List Prefix) :\n    cdfNumerator a b (insertFactor q states) =\n      (q : Int) * cdfNumerator a b states +\n      windowNumerator a b (a*q) (b*(q-1)) states :=\n  MathFleet.W28.FinitePrimeJumps.right_jump a b q hq states\nexample (a : Int) (b q : Nat) (hq : 2 ≤ q) (states : List Prefix) :\n    cdfNumerator (a*(q-1 : Nat)) (b*q) (insertFactor q states) =\n      (q : Int) * cdfNumerator (a*(q-1 : Nat)) (b*q) states +\n      windowNumerator (a*(q-1 : Nat)) (b*q) a b states :=\n  MathFleet.W28.FinitePrimeJumps.left_jump a b q hq states\nend\n#print \"W28_FINITE_JUMPS_9a839b6d682bd9fee851f28b37087b0c\"\n#print axioms _root_.MathFleet.W28.FinitePrimeJumps.right_jump\n#print axioms _root_.MathFleet.W28.FinitePrimeJumps.left_jump\n",
+  "guarded_sha256": "94545342688a9f2265717d9b59c570929682afb275837d55d970641b2d6f79ce",
+  "checked_utc": "2026-12-04T08:23:57.362376+00:00",
+  "exit_code": 0,
+  "stderr": "",
+  "messages": [
+    {
+      "caption": "",
+      "data": "W28_FINITE_JUMPS_9a839b6d682bd9fee851f28b37087b0c",
+      "endPos": {
+        "column": 6,
+        "line": 132
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 132
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.FinitePrimeJumps.right_jump' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 133
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 133
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.FinitePrimeJumps.left_jump' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 134
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 134
+      },
+      "severity": "information"
+    }
+  ],
+  "axiom_audits": [
+    {
+      "declaration": "MathFleet.W28.FinitePrimeJumps.right_jump",
+      "line": 133,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "MathFleet.W28.FinitePrimeJumps.left_jump",
+      "line": 134,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
