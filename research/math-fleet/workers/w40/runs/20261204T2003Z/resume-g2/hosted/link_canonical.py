@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from unittest.mock import patch
@@ -68,4 +69,16 @@ def execute():
     compile_with_module_docstring(tree/'TREE.json', compiler, terms, records, env)
     report=json.loads((terms/'complete-receipt.json').read_bytes())
     if report['standalone'] or report['root']['exit_code']!=0:raise ValueError('Canonical import required')
+    source = HERE.parent.parent / 'proofs' / (report['target'] + '.lean')
+    shutil.copyfile(source, terms / 'WorkerSolution.lean')
+    with patch.dict(os.environ, LEAN_PATH=env['LEAN_PATH']):
+        receipt = compile_complete.build(Path(compiler), terms, 'WorkerSolution')
+    expected = "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    if receipt['stdout'].strip() != expected:
+        raise ValueError('Unexpected worker theorem axiom report: ' + receipt['stdout'])
+    receipt.update(worker_path='proofs/' + source.name, target=report['target'],
+                   reduction_git_blob=report['reduction_git_blob'], toolchain=report['toolchain'],
+                   complete_source_sha256=report['root']['source_sha256'],
+                   complete_olean_sha256=report['root']['olean_sha256'], official_checker=False)
+    (terms / 'worker-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
 if __name__=='__main__':execute()
