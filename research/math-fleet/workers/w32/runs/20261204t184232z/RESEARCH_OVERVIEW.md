@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T21:38:47Z.
+Updated: 2026-12-04T21:42:18Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -81,6 +81,13 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 
 [fixed-prime-cm-sieve-obstruction.md](audit/fixed-prime-cm-sieve-obstruction.md) applies the unconditional Tsfasman–Vlăduţ inequality to degree-growing totally real fields and their quadratic CM extensions. For every fixed prime-norm cutoff, the logarithm of the CM envelope factor divided by the inert-prime sieve gain has a lower limit of at least 1.602537 per degree, using the stronger published inequality. No bounded-root-discriminant hypothesis is needed. This excludes that fixed-prime upper-bound mechanism only: arbitrary growing cutoffs, renormalized infinite Euler constants, and actual norm-value counts remain separate questions.
+
+
+### Actual quadratic disk counts and the CM algebraic obstruction
+
+[quadratic-disk-bernays-constants.md](audit/quadratic-disk-bernays-constants.md) derives the exact principal-form constant and includes the lattice covolume. For the exactly balanced, disjoint positive/negative half-disk sets A_R and -A_R, actual cross distances have fixed-field coefficient 8 E_Delta / pi, whose minimum is approximately 1.4089968671. An explicit row construction realizes every sufficiently interior norm except an O(R) loss. A separate deduction from Blomer–Granville's uniform estimates excludes moving fundamental discriminants for this family; it does not substitute varying fields into a fixed-field error term. Sparse masks, separated disks and arbitrary bipartite colorings are outside the result.
+
+[cm-integral-norm-obstruction.md](audit/cm-integral-norm-obstruction.md) gives the exact finite criterion for integral CM norms in the Shimura class group. Integral split-prime exponents remain bounded; their generated subgroup alone is insufficient. The positive norm-genus quotient has order 2^max(t-1,0), with t the number of finite ramified primes, and the narrow norm index is treated separately. A deterministic saturation condition realizes all allowed unit cosets. The Q(sqrt(-23)), norm-two example shows why vanishing genus obstruction alone does not imply an integral representation. These algebraic facts are proved and reviewed; the required asymptotic norm-element distribution is still under analytic review.
 
 ## Remaining research paths
 
