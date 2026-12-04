@@ -198,3 +198,13 @@ Cell 4 now has an exhaustive eleven-leaf rational certificate. The remaining ext
 ### The kernel has checked the top-level reduction
 
 CanonicalRegions proves the exact upstream H2 from all strengthened complementary cells, plus the canonical evaluation of each outer row. Its only diagnostic is a module documentation style warning. AffineClosure proves that both encoded contradiction tags are valid and that a signed split preserves the context, including the strictness of reused rows.
+
+### Exact affine case completion: 8
+
+Cell 8: 8 exhaustive splits, 9 quadratic leaves, 181 positive selectors, and 4706 checked row implications. Binary packet size 30884 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 31 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### Thirty-one external regions and an actual compressed policy pilot
+
+Cell 8 cleared nine quadratic leaves and 4706 row implications, leaving only outer cell 12 outside the exact rational cover. Lean checked all five real compressed policy frames from the cell 17 pilot. The wire-level strict closure example also passed. These are intermediate receipts; the exact H2 proof remains open.
