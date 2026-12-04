@@ -1,0 +1,23 @@
+name: JSP801 mixed even 13 replay
+on:
+  push:
+    branches: [research/jsp801-host-g13-20261204t2154z]
+    paths: [.github/workflows/jsp801-g13-replay.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [2,4,6,8,10,12]
+    steps:
+      - run: |
+          git init work
+          cd work
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          bash research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-even13/replay.sh ${{ matrix.k }}
