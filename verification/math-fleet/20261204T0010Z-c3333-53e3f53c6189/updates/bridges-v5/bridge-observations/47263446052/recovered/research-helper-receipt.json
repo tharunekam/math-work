@@ -1,0 +1,1514 @@
+{
+  "kind": "independent_conditional_helpers",
+  "created_utc": "2026-12-04T04:09:47.241019+00:00",
+  "target": "oeis-a214294",
+  "research_helpers_only": true,
+  "official_checked": false,
+  "official_tools_check_sh_run": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "packet_kind": "hosted_lean_bridges",
+  "packet_revision": 4,
+  "module_count": 12,
+  "theorem_count": 189,
+  "new_theorem_count": 136,
+  "dependency_theorem_count": 53,
+  "kernel_compile_success": false,
+  "axioms_allowed": false,
+  "pinned_inputs_verified": true,
+  "helper_check_passed": false,
+  "exit_code": 1,
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "axioms": {
+    "Packing35.mem_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.mem_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.vCells_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.covered_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.cover_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.area": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.packing_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.exact_fifteen_subpacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.anchor_orient_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slot_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slot_legal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.shape_representable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.select_compatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.projection_covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.projection_holes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.upper_of_finite_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.disproof_of_finite_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.disproof_of_exact_hole_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.code_point": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.point_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.pointCode_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.encodedHoles_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.mem_encodedHoles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.prefix_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.prefix_le_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.prefix_mono_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.counter_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.counter_carry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.counter_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.counter_overflow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slotCode_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.slotCode_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.varCode_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slotsAt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.Primitive.physical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.formula_physical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.disproof_of_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ComponentReview.uncovered_of_closed_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ComponentReview.subset_holes_of_closed_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ComponentReview.impossible_of_catalog_separator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ProjectionReview.project_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ProjectionReview.project_isPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ProjectionReview.project_covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ProjectionReview.regionHoles_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ProjectionReview.packing_tile_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ProjectionReview.region_covered_or_hole": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ProjectionReview.region_hole_or_unique_tile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ProjectionReview.impossible_of_physical_catalog_separator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.RegionEncodingReview.project_tile_representable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.RegionEncodingReview.hole_value_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.RegionEncodingReview.Primitive.physical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.RegionEncodingReview.formula_physical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.RegionEncodingReview.physical_not_unsat_relabel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.mem_allSlots": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.quadrant_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.slot_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.no_cross_spans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.quadrant_meeting_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.quadrant_catalog_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.quadrant_catalog_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.quadrant_formula_physical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.internalCode_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.holeCode_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.ConcreteCatalogReview.internalCode_ne_holeCode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.half_formula_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.full_formula_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.half_addition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.full_addition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.half_extension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.full_extension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transposeCell_involutive": [],
+    "Packing35.PhysicalSymmetryReview.flipRow_involutive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.flipRow_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflectCell_involutive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.cell_injective": [],
+    "Packing35.PhysicalSymmetryReview.mem_mapTile_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapFamily_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_mem_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_mem_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflectCell_on_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.rotate90_cell_on_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_legal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_legal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapFamily_isPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_isPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_isPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.covered_mapFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.holes_mapFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.holes_card_mapFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.rotate90_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.regionBudget_mapFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_cornerBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_cornerBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.rotate90_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.d4_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.compose_associative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.compose_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.compose_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.act_identity": [],
+    "Packing35.BudgetNormalization.act_compose": [],
+    "Packing35.BudgetNormalization.act_inverse": [
+      "propext"
+    ],
+    "Packing35.BudgetNormalization.squareMap_compose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.sourceCorner_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.sourceCorner_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.sourceCorner_faithful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.sourceCorner_preserves_adjacency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.total_act": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.cross_act": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.admissible_act": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.admissible_coordinate_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.corner_total_add_cross": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.admissible_finite_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.enumeration_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.mem_directed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.directed_card": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.representatives_card": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.directed_total_counts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.representative_total_counts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.normalize_has_witness": [],
+    "Packing35.BudgetNormalization.total_normalize": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.cross_normalize": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.representatives_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.normalization_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.representatives_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.normalization_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.normalization_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.representative_orbits_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.normalize_mem_representatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.natural_forty_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.normalization_idempotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.orbit_iff_normalize_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.normalized_image_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.c3333_is_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.c3333_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.representatives_erase_c3333_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.BudgetNormalization.remaining_total_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.identity_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.transposeFamily_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.reflectFamily_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.preserves_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.transform_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.transform_isPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.transform_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.transform_holes_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.transform_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.transform_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_budget_case": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.physical_normal_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.physical_forty_case_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalBudgetNormalizationReview.physical_fifteen_hole_case_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "missing_axiom_reports": [
+    "Packing35.PatternNormalizationReview.catalogIndex_bounded",
+    "Packing35.PatternNormalizationReview.catalogRows_size",
+    "Packing35.PatternNormalizationReview.normalizeFamily_c3333",
+    "Packing35.PatternNormalizationReview.normalizeFamily_choice",
+    "Packing35.PatternNormalizationReview.normalizeFamily_pattern",
+    "Packing35.PatternNormalizationReview.normalizeFamily_preserves",
+    "Packing35.PatternNormalizationReview.normalizeIndex_mem",
+    "Packing35.PatternNormalizationReview.nwHoles_transpose",
+    "Packing35.PatternNormalizationReview.pattern_bounds",
+    "Packing35.PatternNormalizationReview.pattern_card",
+    "Packing35.PatternNormalizationReview.pattern_inside",
+    "Packing35.PatternNormalizationReview.pattern_no_fixed",
+    "Packing35.PatternNormalizationReview.pattern_transpose",
+    "Packing35.PatternNormalizationReview.physical_normalization_clause",
+    "Packing35.PatternNormalizationReview.physical_pattern_normalization",
+    "Packing35.PatternNormalizationReview.representativeFlag_mem",
+    "Packing35.PatternNormalizationReview.representativeFlags_eq",
+    "Packing35.PatternNormalizationReview.representatives_card",
+    "Packing35.PatternNormalizationReview.representatives_lower",
+    "Packing35.PatternNormalizationReview.transposeIndex_involutive",
+    "Packing35.PatternNormalizationReview.transposeIndex_no_fixed",
+    "Packing35.PatternNormalizationReview.transposeRaw_bounded",
+    "Packing35.PatternNormalizationReview.transposeRows_size",
+    "Packing35.PatternNormalizationReview.transpose_c3333"
+  ],
+  "duplicate_axiom_reports": [],
+  "audit_json_parse_error_lines": [],
+  "diagnostic_audit_scope": "successful_modules_only",
+  "observed_axiom_report_count": 165,
+  "diagnostic_compiled_modules": [
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "Component35Review",
+    "Projection35Review",
+    "RegionEncoding35Review",
+    "ConcreteCatalog35Review",
+    "CounterGates35Review",
+    "PhysicalSymmetry35Review",
+    "BudgetNormalization35Review",
+    "PhysicalBudgetNormalization35Review"
+  ],
+  "diagnostic_failed_modules": [
+    "PatternNormalization35Review"
+  ],
+  "diagnostic_skipped_modules": [],
+  "compile_ledger": {
+    "started_utc": "2026-12-04T04:03:54.200224+00:00",
+    "research_helpers_only": true,
+    "official_checked": false,
+    "full_root_accepted": false,
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "dependency_heads": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    },
+    "runtime_pins_verified": true,
+    "source_hashes_verified": true,
+    "statement_olean_sha256": "b59385569e8c063ff9d79627cf6454d38008afe94624cb53205f7fba22e1af84",
+    "absolute_compile_budget_seconds": 1500,
+    "module_compile_budget_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "free_space_reserve_bytes": 536870912,
+    "diagnostic_continuation": true,
+    "modules": [
+      {
+        "module": "Geometry35",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Geometry35.olean",
+          "/packet/derived/Geometry35.lean"
+        ],
+        "timeout_seconds": 480,
+        "elapsed_seconds": 4.20422228999999,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "631a5dbd00a92dae711e06c0936c9bfbce12d50557937556217b67265a050240",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": []
+      },
+      {
+        "module": "Sinz35",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Sinz35.olean",
+          "/packet/derived/Sinz35.lean"
+        ],
+        "timeout_seconds": 480,
+        "elapsed_seconds": 3.2034429680000187,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "fe999a6050a93c8e71ef82cd005e9e1f2ad0cd78c19ee5d2148512ade94f3ef5",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Geometry35"
+        ]
+      },
+      {
+        "module": "Encoding35",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Encoding35.olean",
+          "/packet/derived/Encoding35.lean"
+        ],
+        "timeout_seconds": 480,
+        "elapsed_seconds": 4.003766181999993,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "d9d1bd9e8f848cfebf4ff38c09e26b0cafedc6c645225857d0647163790bc286",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Sinz35"
+        ]
+      },
+      {
+        "module": "Component35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Component35Review.olean",
+          "/packet/derived/Component35Review.lean"
+        ],
+        "timeout_seconds": 300,
+        "elapsed_seconds": 3.003274470000008,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "8a4008dfab5613e0966830fe17016d268e81f6e04701147bb2627ffba076ea8f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "3ce95d4b8a4ed5c5da195178ae75dcb1f7924d438da93a72274cd1080e5df0a7",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": []
+      },
+      {
+        "module": "Projection35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Projection35Review.olean",
+          "/packet/derived/Projection35Review.lean"
+        ],
+        "timeout_seconds": 300,
+        "elapsed_seconds": 3.2037771859999964,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "d5a5c200fc2950182289682fbc5cbe1d50d517f7634e9b3f9156d92d034246d2",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "edc18c85e342b0f4a40e4b5bbac250f88797f4a0747981fb23d33896d1e854bc",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Geometry35",
+          "Component35Review"
+        ]
+      },
+      {
+        "module": "RegionEncoding35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/RegionEncoding35Review.olean",
+          "/packet/derived/RegionEncoding35Review.lean"
+        ],
+        "timeout_seconds": 300,
+        "elapsed_seconds": 3.403772239999995,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "7432cf46ef5daeb00c916fab1ce5fc44fc55376aef2ad4a1c7d181116df11f61",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "99cbd9d10604aaea89d5c6e7668a940a6e68191b68a74704bddbda44dad98ee3",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Projection35Review",
+          "Encoding35"
+        ]
+      },
+      {
+        "module": "ConcreteCatalog35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/ConcreteCatalog35Review.olean",
+          "/packet/derived/ConcreteCatalog35Review.lean"
+        ],
+        "timeout_seconds": 300,
+        "elapsed_seconds": 7.207114880999995,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "43ce18a403474e2a78f4888e5772470305c483388db6fef922d301721e8d0a00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "86a1d15bdfa0967f7d30efec2e9f6f912a4bfaa1941d82482d9cdf580cab8558",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "RegionEncoding35Review"
+        ]
+      },
+      {
+        "module": "CounterGates35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/CounterGates35Review.olean",
+          "/packet/derived/CounterGates35Review.lean"
+        ],
+        "timeout_seconds": 120,
+        "elapsed_seconds": 3.2037623679999854,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "01da10efa4bc0a5df266d29eba67c6dec6be07f504ae19ffb9a98ef26f6b54f8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "d8e227c7d34ff95f03330f1021fea534424dc0677e467b3a5610debf64e004db",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Encoding35"
+        ]
+      },
+      {
+        "module": "PhysicalSymmetry35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/PhysicalSymmetry35Review.olean",
+          "/packet/derived/PhysicalSymmetry35Review.lean"
+        ],
+        "timeout_seconds": 300,
+        "elapsed_seconds": 4.004302352999986,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "564d6a6b7f90dc4d67bc344cb077d56d9de7c1a55d1a526d32a92dced1e1cf66",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "aad1eb0d45f304af900ad1715b0fb8e83e1efdcdb4414ba392885f5deb81ce42",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Geometry35"
+        ]
+      },
+      {
+        "module": "BudgetNormalization35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/BudgetNormalization35Review.olean",
+          "/packet/derived/BudgetNormalization35Review.lean"
+        ],
+        "timeout_seconds": 900,
+        "elapsed_seconds": 97.88804676499998,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "5e30ba167a36dd86e81c455f6cc14ed9be5ea6e43827106c3f451bfc81cbca2d",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "50a418512266dca562bf1ed640c0a14f828feb852d093a53903c318ab4203557",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "1cd2596b3f155f1a98fb0abfb2dc83b30cfd48bc94d264d37e4030354898cea4",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": []
+      },
+      {
+        "module": "PhysicalBudgetNormalization35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/PhysicalBudgetNormalization35Review.olean",
+          "/packet/derived/PhysicalBudgetNormalization35Review.lean"
+        ],
+        "timeout_seconds": 180,
+        "elapsed_seconds": 3.0033926549999705,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "c8fd6b1893ab6d9d58f0e78b1d88a58e5bb116617fc6763cb5a09afe26a2a048",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "bba286164a206a1b6234083a3d7d945e0b7b07a096326c7d40fd2adfd693e3b9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "cdc21803ec0b807f5dca8cff35675a67625233305e7c30ed1b92e40291909be1",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "BudgetNormalization35Review",
+          "PhysicalSymmetry35Review"
+        ]
+      },
+      {
+        "module": "PatternNormalization35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/PatternNormalization35Review.olean",
+          "/packet/derived/PatternNormalization35Review.lean"
+        ],
+        "timeout_seconds": 900,
+        "elapsed_seconds": 212.98909539599998,
+        "exit_code": -9,
+        "stopped_for": null,
+        "kernel_compile_success": false,
+        "source_sha256": "edecf966208d136bc33127c89062fd1e220c63fcc13d9ab2012b13e0326ad8b9",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 77\noom 1\noom_kill 1\noom_group_kill 0\nsock_throttled 0\n",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "PhysicalSymmetry35Review"
+        ]
+      }
+    ],
+    "all_modules_compiled": false,
+    "audit_scope": "successful_modules_only",
+    "audit_module_names": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35",
+      "Component35Review",
+      "Projection35Review",
+      "RegionEncoding35Review",
+      "ConcreteCatalog35Review",
+      "CounterGates35Review",
+      "PhysicalSymmetry35Review",
+      "BudgetNormalization35Review",
+      "PhysicalBudgetNormalization35Review"
+    ],
+    "audit_theorem_names": [
+      "Packing35.mem_board",
+      "Packing35.mem_shape",
+      "Packing35.vCells_card",
+      "Packing35.covered_subset",
+      "Packing35.cover_card",
+      "Packing35.area",
+      "Packing35.packing_subset",
+      "Packing35.exact_fifteen_subpacking",
+      "Packing35.anchor_orient_injective",
+      "Packing35.slot_inj",
+      "Packing35.slot_legal",
+      "Packing35.shape_representable",
+      "Packing35.select_compatible",
+      "Packing35.projection_covers",
+      "Packing35.projection_holes",
+      "Packing35.upper_of_finite_bound",
+      "Packing35.disproof_of_finite_bound",
+      "Packing35.disproof_of_exact_hole_refutation",
+      "Packing35.code_point",
+      "Packing35.point_inside",
+      "Packing35.pointCode_inj",
+      "Packing35.encodedHoles_card",
+      "Packing35.mem_encodedHoles",
+      "Packing35.prefix_succ",
+      "Packing35.prefix_le_total",
+      "Packing35.prefix_mono_succ",
+      "Packing35.counter_seed",
+      "Packing35.counter_carry",
+      "Packing35.counter_step",
+      "Packing35.counter_overflow",
+      "Packing35.slotCode_lt",
+      "Packing35.slotCode_inj",
+      "Packing35.varCode_inj",
+      "Packing35.slotsAt_iff",
+      "Packing35.Primitive.physical",
+      "Packing35.formula_physical",
+      "Packing35.disproof_of_unsat",
+      "Packing35.ComponentReview.uncovered_of_closed_small",
+      "Packing35.ComponentReview.subset_holes_of_closed_small",
+      "Packing35.ComponentReview.impossible_of_catalog_separator",
+      "Packing35.ProjectionReview.project_subset",
+      "Packing35.ProjectionReview.project_isPacking",
+      "Packing35.ProjectionReview.project_covers",
+      "Packing35.ProjectionReview.regionHoles_eq",
+      "Packing35.ProjectionReview.packing_tile_size",
+      "Packing35.ProjectionReview.region_covered_or_hole",
+      "Packing35.ProjectionReview.region_hole_or_unique_tile",
+      "Packing35.ProjectionReview.impossible_of_physical_catalog_separator",
+      "Packing35.RegionEncodingReview.project_tile_representable",
+      "Packing35.RegionEncodingReview.hole_value_iff",
+      "Packing35.RegionEncodingReview.Primitive.physical",
+      "Packing35.RegionEncodingReview.formula_physical",
+      "Packing35.RegionEncodingReview.physical_not_unsat_relabel",
+      "Packing35.ConcreteCatalogReview.mem_allSlots",
+      "Packing35.ConcreteCatalogReview.quadrant_inside",
+      "Packing35.ConcreteCatalogReview.slot_inside",
+      "Packing35.ConcreteCatalogReview.no_cross_spans",
+      "Packing35.ConcreteCatalogReview.quadrant_meeting_split",
+      "Packing35.ConcreteCatalogReview.quadrant_catalog_complete",
+      "Packing35.ConcreteCatalogReview.quadrant_catalog_injective",
+      "Packing35.ConcreteCatalogReview.quadrant_formula_physical",
+      "Packing35.ConcreteCatalogReview.internalCode_injective",
+      "Packing35.ConcreteCatalogReview.holeCode_injective",
+      "Packing35.ConcreteCatalogReview.internalCode_ne_holeCode",
+      "Packing35.CounterGatesReview.half_formula_iff",
+      "Packing35.CounterGatesReview.full_formula_iff",
+      "Packing35.CounterGatesReview.half_addition",
+      "Packing35.CounterGatesReview.full_addition",
+      "Packing35.CounterGatesReview.half_extension",
+      "Packing35.CounterGatesReview.full_extension",
+      "Packing35.PhysicalSymmetryReview.transposeCell_involutive",
+      "Packing35.PhysicalSymmetryReview.flipRow_involutive",
+      "Packing35.PhysicalSymmetryReview.flipRow_inside",
+      "Packing35.PhysicalSymmetryReview.reflectCell_involutive",
+      "Packing35.PhysicalSymmetryReview.cell_injective",
+      "Packing35.PhysicalSymmetryReview.mem_mapTile_iff",
+      "Packing35.PhysicalSymmetryReview.mapTile_twice",
+      "Packing35.PhysicalSymmetryReview.mapTile_injective",
+      "Packing35.PhysicalSymmetryReview.mapTile_card",
+      "Packing35.PhysicalSymmetryReview.mapFamily_card",
+      "Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff",
+      "Packing35.PhysicalSymmetryReview.transpose_mem_board",
+      "Packing35.PhysicalSymmetryReview.reflect_mem_board",
+      "Packing35.PhysicalSymmetryReview.reflectCell_on_board",
+      "Packing35.PhysicalSymmetryReview.rotate90_cell_on_board",
+      "Packing35.PhysicalSymmetryReview.transpose_shape",
+      "Packing35.PhysicalSymmetryReview.reflect_shape",
+      "Packing35.PhysicalSymmetryReview.transpose_legal",
+      "Packing35.PhysicalSymmetryReview.reflect_legal",
+      "Packing35.PhysicalSymmetryReview.mapFamily_isPacking",
+      "Packing35.PhysicalSymmetryReview.transpose_isPacking",
+      "Packing35.PhysicalSymmetryReview.reflect_isPacking",
+      "Packing35.PhysicalSymmetryReview.covered_mapFamily",
+      "Packing35.PhysicalSymmetryReview.holes_mapFamily",
+      "Packing35.PhysicalSymmetryReview.holes_card_mapFamily",
+      "Packing35.PhysicalSymmetryReview.mapTile_inter",
+      "Packing35.PhysicalSymmetryReview.transpose_preserves",
+      "Packing35.PhysicalSymmetryReview.reflect_preserves",
+      "Packing35.PhysicalSymmetryReview.rotate90_preserves",
+      "Packing35.PhysicalSymmetryReview.transpose_corner",
+      "Packing35.PhysicalSymmetryReview.reflect_corner",
+      "Packing35.PhysicalSymmetryReview.regionBudget_mapFamily",
+      "Packing35.PhysicalSymmetryReview.transpose_cornerBudget",
+      "Packing35.PhysicalSymmetryReview.reflect_cornerBudget",
+      "Packing35.PhysicalSymmetryReview.transpose_budgets",
+      "Packing35.PhysicalSymmetryReview.reflect_budgets",
+      "Packing35.PhysicalSymmetryReview.rotate90_budgets",
+      "Packing35.BudgetNormalization.d4_card",
+      "Packing35.BudgetNormalization.compose_associative",
+      "Packing35.BudgetNormalization.compose_identity",
+      "Packing35.BudgetNormalization.compose_inverse",
+      "Packing35.BudgetNormalization.act_identity",
+      "Packing35.BudgetNormalization.act_compose",
+      "Packing35.BudgetNormalization.act_inverse",
+      "Packing35.BudgetNormalization.squareMap_compose",
+      "Packing35.BudgetNormalization.sourceCorner_geometric",
+      "Packing35.BudgetNormalization.sourceCorner_bijective",
+      "Packing35.BudgetNormalization.sourceCorner_faithful",
+      "Packing35.BudgetNormalization.sourceCorner_preserves_adjacency",
+      "Packing35.BudgetNormalization.total_act",
+      "Packing35.BudgetNormalization.cross_act",
+      "Packing35.BudgetNormalization.admissible_act",
+      "Packing35.BudgetNormalization.admissible_coordinate_bounds",
+      "Packing35.BudgetNormalization.corner_total_add_cross",
+      "Packing35.BudgetNormalization.admissible_finite_lift",
+      "Packing35.BudgetNormalization.enumeration_complete",
+      "Packing35.BudgetNormalization.mem_directed_iff",
+      "Packing35.BudgetNormalization.directed_card",
+      "Packing35.BudgetNormalization.representatives_card",
+      "Packing35.BudgetNormalization.directed_total_counts",
+      "Packing35.BudgetNormalization.representative_total_counts",
+      "Packing35.BudgetNormalization.normalize_has_witness",
+      "Packing35.BudgetNormalization.total_normalize",
+      "Packing35.BudgetNormalization.cross_normalize",
+      "Packing35.BudgetNormalization.representatives_admissible",
+      "Packing35.BudgetNormalization.normalization_check",
+      "Packing35.BudgetNormalization.representatives_fixed",
+      "Packing35.BudgetNormalization.normalization_minimal",
+      "Packing35.BudgetNormalization.normalization_invariant",
+      "Packing35.BudgetNormalization.representative_orbits_disjoint",
+      "Packing35.BudgetNormalization.normalize_mem_representatives",
+      "Packing35.BudgetNormalization.natural_forty_cases",
+      "Packing35.BudgetNormalization.normalization_idempotent",
+      "Packing35.BudgetNormalization.orbit_iff_normalize_eq",
+      "Packing35.BudgetNormalization.normalized_image_exact",
+      "Packing35.BudgetNormalization.c3333_is_representative",
+      "Packing35.BudgetNormalization.c3333_fixed",
+      "Packing35.BudgetNormalization.representatives_erase_c3333_card",
+      "Packing35.BudgetNormalization.remaining_total_counts",
+      "Packing35.PhysicalBudgetNormalizationReview.identity_preserves",
+      "Packing35.PhysicalBudgetNormalizationReview.transposeFamily_preserves",
+      "Packing35.PhysicalBudgetNormalizationReview.reflectFamily_preserves",
+      "Packing35.PhysicalBudgetNormalizationReview.preserves_comp",
+      "Packing35.PhysicalBudgetNormalizationReview.transform_preserves",
+      "Packing35.PhysicalBudgetNormalizationReview.transform_isPacking",
+      "Packing35.PhysicalBudgetNormalizationReview.transform_card",
+      "Packing35.PhysicalBudgetNormalizationReview.transform_holes_card",
+      "Packing35.PhysicalBudgetNormalizationReview.transform_budgets",
+      "Packing35.PhysicalBudgetNormalizationReview.transform_admissible",
+      "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_budgets",
+      "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_preserves",
+      "Packing35.PhysicalBudgetNormalizationReview.normalizeFamily_budget_case",
+      "Packing35.PhysicalBudgetNormalizationReview.physical_normal_form",
+      "Packing35.PhysicalBudgetNormalizationReview.physical_forty_case_reduction",
+      "Packing35.PhysicalBudgetNormalizationReview.physical_fifteen_hole_case_reduction"
+    ],
+    "audit_source_sha256": "25744a13dadabcf5954eb6e827dfc1cb14190977c779764c2c3c289b94e68c17",
+    "audit": {
+      "module": "A214294IndependentHelperAudit",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47263446052-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/A214294IndependentHelperAudit.olean",
+        "/out/A214294IndependentHelperAudit.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 3.2054956859999493,
+      "exit_code": 0,
+      "stopped_for": null,
+      "kernel_compile_success": true,
+      "source_sha256": "25744a13dadabcf5954eb6e827dfc1cb14190977c779764c2c3c289b94e68c17",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "ac682cfdeb2dc44cd085153fe94bb6ec502b104a57efde9836034f7866ef4b70",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 77\noom 1\noom_kill 1\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 77\noom 1\noom_kill 1\noom_group_kill 0\nsock_throttled 0\n",
+      "olean_sha256": "dd1816adee125af912d606276692fac566925f5e6ec0641b4862e436e5487cd2",
+      "scheduler_action": "compile"
+    },
+    "finished_utc": "2026-12-04T04:09:46.741179+00:00"
+  },
+  "evidence_commit": "7262075ba324965594048b333ca6dc12f2a30f4e",
+  "request_sha256": "2c7444390adc96984677ecd059dd946697a9309254878e2c3804a2a2e3d5f9b8",
+  "source_sha256": {
+    "Geometry35": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+    "Sinz35": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+    "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+    "Component35Review": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+    "Projection35Review": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+    "RegionEncoding35Review": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+    "ConcreteCatalog35Review": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+    "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+    "PhysicalSymmetry35Review": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+    "BudgetNormalization35Review": "5e30ba167a36dd86e81c455f6cc14ed9be5ea6e43827106c3f451bfc81cbca2d",
+    "PhysicalBudgetNormalization35Review": "c8fd6b1893ab6d9d58f0e78b1d88a58e5bb116617fc6763cb5a09afe26a2a048",
+    "PatternNormalization35Review": "edecf966208d136bc33127c89062fd1e220c63fcc13d9ab2012b13e0326ad8b9"
+  },
+  "limitations": [
+    "Physical symmetry transports actual whole footprints and holes; geometric lower bounds are not derived here.",
+    "Finite forty-case normalization retains explicit admissibility inequalities on actual corner counts.",
+    "NW-pattern normalization retains actual saved-catalog membership and C3333 corner counts; it chooses an oriented packing and does not assume an invariant packing.",
+    "Concrete region core semantics do not supply the complete saved numeric formula, all variable injections, counters, selectors or strengthening clauses.",
+    "CounterGates35Review proves primitive half/full-adder clause schemas only; the external counter-network audit is not a Lean module or a kernel proof.",
+    "The retained geometry, component, projection and region-encoding bridges keep their stated finite-bound, closure, catalog, separator and relabel hypotheses.",
+    "The prior successful V4 receipt applies only to its exact previous sources; all twelve modules and all 189 reports must pass again in this job.",
+    "After a module failure, independent modules may compile and receive a partial axiom audit; that diagnostic subset is never whole-request acceptance.",
+    "This job supplies neither a complete A214294 disproof nor an official target verdict or publication intent."
+  ]
+}

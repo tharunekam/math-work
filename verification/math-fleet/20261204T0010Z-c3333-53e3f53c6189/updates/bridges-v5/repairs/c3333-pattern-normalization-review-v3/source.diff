@@ -1,0 +1,126 @@
+--- PatternNormalization35Review.v2.lean
++++ PatternNormalization35Review.v3.lean
+@@ -7,7 +7,7 @@
+ 662-row source catalog. The representative list is exactly the lower-flag
+ choice used by the saved final 329-literal normalization clause.
+ 
+-Ordinary decide checks the retained finite table facts and two explicit
++Explicit kernel-mode decide checks the retained finite table facts and two explicit
+ representative-list identities. Representative cardinality and membership use
+ an injective even-index enumeration, so their proof bodies do not decide a
+ 329-element Finset construction once per catalog row. Normalization membership
+@@ -16,9 +16,10 @@
+ catalog membership as explicit premises. It chooses F or the full-board
+ transpose of F; it never assumes a packing is itself invariant.
+ 
+-V2 UNCOMPILED SOURCE: the original V1 process exited -9 without compiler
+-messages in hosted run 47259166210. Its cause is unconfirmed. This V2 has not
+-run in Lean. No kernel acceptance, catalog completeness,
++V3 UNCOMPILED SOURCE: V2 exited -9 in hosted run 47263446052, with a recorded
++cgroup OOM-kill increment and no compiler messages. V3 changes only the finite
++decide mode to +kernel, avoiding the additional elaborator reduction. This V3
++has not run in Lean. No kernel acceptance, catalog completeness,
+ auxiliary-variable extension theorem, UNSAT or target result is claimed.
+ -/
+ 
+@@ -750,19 +751,19 @@
+ 
+ def transposeRaw (i : PatternIndex) : ℕ := transposeRows[i.val]!
+ 
+-theorem catalogRows_size : catalogRows.size = 658 := by decide
++theorem catalogRows_size : catalogRows.size = 658 := by decide +kernel
+ 
+ #check catalogRows_size
+ 
+-theorem transposeRows_size : transposeRows.size = 658 := by decide
++theorem transposeRows_size : transposeRows.size = 658 := by decide +kernel
+ 
+ #check transposeRows_size
+ 
+-theorem catalogIndex_bounded : ∀ i : PatternIndex, catalogIndex i < 662 := by decide
++theorem catalogIndex_bounded : ∀ i : PatternIndex, catalogIndex i < 662 := by decide +kernel
+ 
+ #check catalogIndex_bounded
+ 
+-theorem transposeRaw_bounded : ∀ i : PatternIndex, transposeRaw i < 658 := by decide
++theorem transposeRaw_bounded : ∀ i : PatternIndex, transposeRaw i < 658 := by decide +kernel
+ 
+ #check transposeRaw_bounded
+ 
+@@ -770,12 +771,12 @@
+   ⟨transposeRaw i, transposeRaw_bounded i⟩
+ 
+ theorem transposeIndex_involutive :
+-    ∀ i : PatternIndex, transposeIndex (transposeIndex i) = i := by decide
++    ∀ i : PatternIndex, transposeIndex (transposeIndex i) = i := by decide +kernel
+ 
+ #check transposeIndex_involutive
+ 
+ theorem transposeIndex_no_fixed :
+-    ∀ i : PatternIndex, transposeIndex i ≠ i := by decide
++    ∀ i : PatternIndex, transposeIndex i ≠ i := by decide +kernel
+ 
+ #check transposeIndex_no_fixed
+ 
+@@ -808,7 +809,7 @@
+ theorem representatives_card : representatives.card = 329 := by
+   let evenIndex : Fin 329 → PatternIndex := fun j => ⟨2 * j.val, by omega⟩
+   have enumerated :
+-      representativeIndices = (List.finRange 329).map evenIndex := by decide
++      representativeIndices = (List.finRange 329).map evenIndex := by decide +kernel
+   have injective : Function.Injective evenIndex := by
+     intro i j same
+     have values : 2 * i.val = 2 * j.val := congrArg Fin.val same
+@@ -827,9 +828,9 @@
+     i ∈ representatives ↔ i.val < (transposeIndex i).val := by
+   let evenIndex : Fin 329 → PatternIndex := fun j => ⟨2 * j.val, by omega⟩
+   have enumerated :
+-      representativeIndices = (List.finRange 329).map evenIndex := by decide
++      representativeIndices = (List.finRange 329).map evenIndex := by decide +kernel
+   have numeric_lower : ∀ i : PatternIndex,
+-      i.val % 2 = 0 ↔ i.val < (transposeIndex i).val := by decide
++      i.val % 2 = 0 ↔ i.val < (transposeIndex i).val := by decide +kernel
+   intro i
+   have member_iff : i ∈ representatives ↔ ∃ j : Fin 329, evenIndex j = i := by
+     simp only [representatives, List.mem_toFinset, enumerated, List.mem_map,
+@@ -871,12 +872,12 @@
+ 
+ #check normalizeIndex_mem
+ 
+-theorem pattern_card : ∀ i : PatternIndex, (pattern i).card = 3 := by decide
++theorem pattern_card : ∀ i : PatternIndex, (pattern i).card = 3 := by decide +kernel
+ 
+ #check pattern_card
+ 
+ theorem pattern_bounds : ∀ i : PatternIndex, ∀ p ∈ pattern i,
+-    p.1 < 17 ∧ p.2 < 17 := by decide
++    p.1 < 17 ∧ p.2 < 17 := by decide +kernel
+ 
+ #check pattern_bounds
+ 
+@@ -890,14 +891,14 @@
+ 
+ theorem pattern_transpose : ∀ i : PatternIndex,
+     PhysicalSymmetryReview.mapTile PhysicalSymmetryReview.transposeCell (pattern i) =
+-      pattern (transposeIndex i) := by decide
++      pattern (transposeIndex i) := by decide +kernel
+ 
+ #check pattern_transpose
+ 
+ /-- A finite fact about these three-cell sets, not about full packings. -/
+ theorem pattern_no_fixed : ∀ i : PatternIndex,
+     PhysicalSymmetryReview.mapTile PhysicalSymmetryReview.transposeCell (pattern i) ≠
+-      pattern i := by decide
++      pattern i := by decide +kernel
+ 
+ #check pattern_no_fixed
+ 
+@@ -930,7 +931,7 @@
+ ]
+ 
+ theorem representativeFlags_eq :
+-    representativeFlags = representativeIndices.map flag := by decide
++    representativeFlags = representativeIndices.map flag := by decide +kernel
+ 
+ #check representativeFlags_eq
+ 
