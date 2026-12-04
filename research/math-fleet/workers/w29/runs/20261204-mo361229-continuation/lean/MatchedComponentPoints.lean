@@ -19,12 +19,13 @@ theorem exists_matchingPoint_on_component (e : profCompl R ≃+* profCompl S)
     ∃ (r : MaximalSpectrum R) (s : MaximalSpectrum S),
       P.1 ≤ s.1 ∧ f ∉ s.1 ∧ (∀ J : Ideal S, J.IsPrime → J ≤ s.1 → P.1 ≤ J) ∧
       Nonempty (Completed r ≃+* Completed s) ∧ Nonempty ((R ⧸ r.1) ≃+* (S ⧸ s.1)) := by
-  letI : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
-  letI : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := ℤ) (B := S)
-  letI : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
+  let : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
+  let : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := ℤ) (B := S)
+  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
   obtain ⟨s, hPs, hfs, hprivate⟩ := Components.exists_closedPoint_on_only_component P f hf
   obtain ⟨σ, hσ⟩ := exists_closedPointMatching e
-  refine ⟨σ.symm s, s, hPs, hfs, Components.le_every_prime_below_private_closedPoint P s hprivate, ?_⟩
-  simpa using hσ (σ.symm s)
+  obtain ⟨r, rfl⟩ := σ.surjective s
+  exact ⟨r, σ r, hPs, hfs, Components.le_every_prime_below_private_closedPoint P (σ r) hprivate,
+    hσ r⟩
 
 end ProfiniteDomain.Decomposition

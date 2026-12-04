@@ -656,7 +656,7 @@ private theorem exists_separator (P : Ideal A) (hp : P.IsPrime)
     refine ⟨x * y, fun h => (hp.mem_or_mem h).elim hxP hyP, ?_⟩
     intro J hJ
     rcases Finset.mem_insert.mp hJ with rfl | hJ
-    · exact Q.mul_mem_right y hxQ
+    · exact J.mul_mem_right y hxQ
     · exact J.mul_mem_left x (hy J hJ)
 
 /-- Every basic open meeting a given irreducible component contains a closed point
@@ -686,7 +686,7 @@ theorem exists_closedPoint_on_only_component [IsNoetherianRing A] [IsJacobsonRin
   by_contra hne
   have hmem : Q.1 ∈ others := by
     apply Finset.mem_erase.mpr
-    exact ⟨hne, by simpa using Q.property⟩
+    exact ⟨hne, by simp⟩
   exact hafM (M.mul_mem_right f (hQM (ha Q.1 hmem)))
 
 /-- At a closed point private to a component, the entire interval of primes
@@ -696,7 +696,7 @@ theorem le_every_prime_below_private_closedPoint
     (P : minimalPrimes A) (m : MaximalSpectrum A)
     (hprivate : ∀ Q : minimalPrimes A, Q.1 ≤ m.1 → Q = P)
     (J : Ideal A) (hJ : J.IsPrime) (hJm : J ≤ m.1) : P.1 ≤ J := by
-  letI : J.IsPrime := hJ
+  let : J.IsPrime := hJ
   obtain ⟨Q, hQ, hQJ⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal A)) (J := J) bot_le
   have heq := hprivate ⟨Q, hQ⟩ (hQJ.trans hJm)
   exact (congrArg Subtype.val heq) ▸ hQJ
@@ -720,13 +720,133 @@ theorem exists_matchingPoint_on_component (e : profCompl R ≃+* profCompl S)
     ∃ (r : MaximalSpectrum R) (s : MaximalSpectrum S),
       P.1 ≤ s.1 ∧ f ∉ s.1 ∧ (∀ J : Ideal S, J.IsPrime → J ≤ s.1 → P.1 ≤ J) ∧
       Nonempty (Completed r ≃+* Completed s) ∧ Nonempty ((R ⧸ r.1) ≃+* (S ⧸ s.1)) := by
-  letI : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
-  letI : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := ℤ) (B := S)
-  letI : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
+  let : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
+  let : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := ℤ) (B := S)
+  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
   obtain ⟨s, hPs, hfs, hprivate⟩ := Components.exists_closedPoint_on_only_component P f hf
   obtain ⟨σ, hσ⟩ := exists_closedPointMatching e
-  refine ⟨σ.symm s, s, hPs, hfs, Components.le_every_prime_below_private_closedPoint P s hprivate, ?_⟩
-  simpa using hσ (σ.symm s)
+  obtain ⟨r, rfl⟩ := σ.surjective s
+  exact ⟨r, σ r, hPs, hfs, Components.le_every_prime_below_private_closedPoint P (σ r) hprivate,
+    hσ r⟩
+
+end ProfiniteDomain.Decomposition
+
+
+
+
+namespace ProfiniteDomain.Components
+
+variable {A : Type*} [CommRing A]
+
+/-- The point of a closed affine subscheme determined by an ambient prime
+containing the defining ideal. -/
+def quotientPoint (I : Ideal A) (q : PrimeSpectrum A) (hIq : I ≤ q.asIdeal) :
+    PrimeSpectrum (A ⧸ I) :=
+  ⟨q.asIdeal.map (Ideal.Quotient.mk I), Ideal.isPrime_map_quotientMk_of_isPrime hIq⟩
+
+/-- If every prime below a point contains I, quotienting by I preserves its
+entire interval of generalizations, including its specialization order. -/
+def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
+    (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
+    Set.Iic m ≃o Set.Iic (quotientPoint I m (h m le_rfl)) where
+  toFun q := ⟨quotientPoint I q.1 (h q.1 q.2), Ideal.map_mono q.2⟩
+  invFun q := by
+    let mk := Ideal.Quotient.mk I
+    refine ⟨⟨q.1.asIdeal.comap mk, Ideal.comap_isPrime mk q.1.asIdeal⟩, ?_⟩
+    have hle : q.1.asIdeal.comap mk ≤ (m.asIdeal.map mk).comap mk :=
+      Ideal.comap_mono q.2
+    exact hle.trans_eq (Ideal.comap_map_mk (h m le_rfl))
+  left_inv q := Subtype.ext (PrimeSpectrum.ext_iff.mpr (Ideal.comap_map_mk (h q.1 q.2)))
+  right_inv q := Subtype.ext (PrimeSpectrum.ext_iff.mpr
+    (Ideal.map_comap_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective q.1.asIdeal))
+  map_rel_iff' := by
+    intro q r
+    change q.1.asIdeal.map (Ideal.Quotient.mk I) ≤ r.1.asIdeal.map (Ideal.Quotient.mk I) ↔
+      q.1.asIdeal ≤ r.1.asIdeal
+    rw [Ideal.map_le_iff_le_comap, Ideal.comap_map_mk (h r.1 r.2)]
+
+/-- The ambient local ring and the local ring of the closed subscheme have
+equal Krull dimension under the interval hypothesis. -/
+theorem localDimension_eq_quotient (I : Ideal A) (m : PrimeSpectrum A)
+    (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
+    ringKrullDim (Localization.AtPrime m.asIdeal) =
+      ringKrullDim (Localization.AtPrime (quotientPoint I m (h m le_rfl)).asIdeal) := by
+  let q := quotientPoint I m (h m le_rfl)
+  let ambient := IsLocalization.AtPrime.primeSpectrumOrderIso
+    (Localization.AtPrime m.asIdeal) m.asIdeal
+  let component := IsLocalization.AtPrime.primeSpectrumOrderIso
+    (Localization.AtPrime q.asIdeal) q.asIdeal
+  exact Order.krullDim_eq_of_orderIso ((ambient.trans (quotientPrimeInterval I m h)).trans component.symm)
+
+/-- Each irreducible component has closed points in every basic open meeting
+it at which its own local dimension equals the ambient local dimension. -/
+theorem exists_closedPoint_with_component_dimension [IsNoetherianRing A] [IsJacobsonRing A]
+    (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
+    ∃ (m : MaximalSpectrum A) (hPm : P.1 ≤ m.asIdeal), f ∉ m.asIdeal ∧
+      ringKrullDim (Localization.AtPrime m.toPrimeSpectrum.asIdeal) =
+        ringKrullDim (Localization.AtPrime (quotientPoint P.1 m.toPrimeSpectrum hPm).asIdeal) := by
+  obtain ⟨m, hPm, hfm, hprivate⟩ := exists_closedPoint_on_only_component P f hf
+  refine ⟨m, hPm, hfm, localDimension_eq_quotient P.1 m.toPrimeSpectrum ?_⟩
+  intro q hqm
+  exact le_every_prime_below_private_closedPoint P m hprivate q.asIdeal q.isPrime hqm
+
+end ProfiniteDomain.Components
+
+
+
+
+namespace ProfiniteDomain.Components
+
+variable {A : Type*} [CommRing A]
+
+/-- Uniform ambient dimension at closed points implies equidimensionality
+provided each integral component has its global dimension at its closed points. -/
+theorem equidimensional_of_closedPoint_dimension [IsNoetherianRing A] [IsJacobsonRing A]
+    (d : WithBot ℕ∞)
+    (ambient : ∀ m : MaximalSpectrum A,
+      ringKrullDim (Localization.AtPrime m.toPrimeSpectrum.asIdeal) = d)
+    (integralDimensionFormula : ∀ (P : minimalPrimes A) (n : MaximalSpectrum (A ⧸ P.1)),
+      ringKrullDim (Localization.AtPrime n.toPrimeSpectrum.asIdeal) = ringKrullDim (A ⧸ P.1))
+    (P : minimalPrimes A) : ringKrullDim (A ⧸ P.1) = d := by
+  have hone : (1 : A) ∉ P.1 := fun h => P.property.1.1.ne_top ((Ideal.eq_top_iff_one _).mpr h)
+  obtain ⟨m, hPm, _, heq⟩ := exists_closedPoint_with_component_dimension P 1 hone
+  let n : MaximalSpectrum (A ⧸ P.1) :=
+    ⟨m.asIdeal.map (Ideal.Quotient.mk P.1),
+     Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective (by simpa using hPm)⟩
+  exact (integralDimensionFormula P n).symm.trans (heq.symm.trans (ambient m))
+
+end ProfiniteDomain.Components
+
+namespace ProfiniteDomain.Decomposition
+
+open OMA.S_mo_361229
+
+variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
+
+/-- Component dimension transfer separates the two classical dimension inputs
+from the reconstruction of closed points. The first input computes local
+dimension at closed points of the integral schemes in question. The second
+computes the dimension of each completed stalk. -/
+theorem componentDimension_eq_of_localFormulas (e : profCompl R ≃+* profCompl S)
+    (sourceDimension : ∀ r : MaximalSpectrum R,
+      ringKrullDim (Localization.AtPrime r.toPrimeSpectrum.asIdeal) = ringKrullDim R)
+    (componentDimension : ∀ (P : minimalPrimes S) (n : MaximalSpectrum (S ⧸ P.1)),
+      ringKrullDim (Localization.AtPrime n.toPrimeSpectrum.asIdeal) = ringKrullDim (S ⧸ P.1))
+    (sourceCompletion : ∀ r : MaximalSpectrum R,
+      ringKrullDim (Completed r) = ringKrullDim (Localization.AtPrime r.toPrimeSpectrum.asIdeal))
+    (targetCompletion : ∀ s : MaximalSpectrum S,
+      ringKrullDim (Completed s) = ringKrullDim (Localization.AtPrime s.toPrimeSpectrum.asIdeal))
+    (P : minimalPrimes S) : ringKrullDim (S ⧸ P.1) = ringKrullDim R := by
+  let : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
+  let : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := ℤ) (B := S)
+  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
+  apply Components.equidimensional_of_closedPoint_dimension (ringKrullDim R) _ componentDimension P
+  intro s
+  obtain ⟨σ, hσ⟩ := exists_closedPointMatching e
+  obtain ⟨r, rfl⟩ := σ.surjective s
+  obtain ⟨g⟩ := (hσ r).1
+  exact (targetCompletion (σ r)).symm.trans
+    ((ringKrullDim_eq_of_ringEquiv g).symm.trans ((sourceCompletion r).trans (sourceDimension r)))
 
 end ProfiniteDomain.Decomposition
 
@@ -735,3 +855,13 @@ end ProfiniteDomain.Decomposition
 #print axioms ProfiniteDomain.Components.le_every_prime_below_private_closedPoint
 
 #print axioms ProfiniteDomain.Decomposition.exists_matchingPoint_on_component
+
+#print axioms ProfiniteDomain.Components.quotientPrimeInterval
+
+#print axioms ProfiniteDomain.Components.localDimension_eq_quotient
+
+#print axioms ProfiniteDomain.Components.exists_closedPoint_with_component_dimension
+
+#print axioms ProfiniteDomain.Components.equidimensional_of_closedPoint_dimension
+
+#print axioms ProfiniteDomain.Decomposition.componentDimension_eq_of_localFormulas

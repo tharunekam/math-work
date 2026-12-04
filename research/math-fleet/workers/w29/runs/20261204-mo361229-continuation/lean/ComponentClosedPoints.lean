@@ -28,7 +28,7 @@ private theorem exists_separator (P : Ideal A) (hp : P.IsPrime)
     refine ⟨x * y, fun h => (hp.mem_or_mem h).elim hxP hyP, ?_⟩
     intro J hJ
     rcases Finset.mem_insert.mp hJ with rfl | hJ
-    · exact Q.mul_mem_right y hxQ
+    · exact J.mul_mem_right y hxQ
     · exact J.mul_mem_left x (hy J hJ)
 
 /-- Every basic open meeting a given irreducible component contains a closed point
@@ -58,7 +58,7 @@ theorem exists_closedPoint_on_only_component [IsNoetherianRing A] [IsJacobsonRin
   by_contra hne
   have hmem : Q.1 ∈ others := by
     apply Finset.mem_erase.mpr
-    exact ⟨hne, by simpa using Q.property⟩
+    exact ⟨hne, by simp⟩
   exact hafM (M.mul_mem_right f (hQM (ha Q.1 hmem)))
 
 /-- At a closed point private to a component, the entire interval of primes
@@ -68,7 +68,7 @@ theorem le_every_prime_below_private_closedPoint
     (P : minimalPrimes A) (m : MaximalSpectrum A)
     (hprivate : ∀ Q : minimalPrimes A, Q.1 ≤ m.1 → Q = P)
     (J : Ideal A) (hJ : J.IsPrime) (hJm : J ≤ m.1) : P.1 ≤ J := by
-  letI : J.IsPrime := hJ
+  let : J.IsPrime := hJ
   obtain ⟨Q, hQ, hQJ⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal A)) (J := J) bot_le
   have heq := hprivate ⟨Q, hQ⟩ (hQJ.trans hJm)
   exact (congrArg Subtype.val heq) ▸ hQJ

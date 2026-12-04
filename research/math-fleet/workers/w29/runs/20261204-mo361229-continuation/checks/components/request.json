@@ -5,18 +5,23 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "mo-361229",
   "source_input": "probe.lean",
-  "source_sha256": "bd1290e6a6f15f55c7191e7008214764d380c5b6b272e6ae8a7ba27993a936f2",
+  "source_sha256": "40fec0cf9f8cb505abe1457480ec1a85e6490f0f1b18acd22676a4ea76ae7a68",
   "import_module": "OMAStatements.S_mo_361229",
   "timeout_seconds": 900,
   "expected_prerequisite": {
     "path": "statements/mo-361229.lean",
     "git_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef"
   },
-  "purpose": "Recognize closed points lying on just one irreducible component in any specified basic open, and match such a point across the registered profinite isomorphism.",
+  "purpose": "Choose a closed point private to each component and compare its ambient and component local Krull dimensions, then deduce component equidimensionality under explicit stalk and completion dimension formulas.",
   "inspect_target_inventory": true,
   "requested_helper_axiom_reports": [
     "ProfiniteDomain.Components.exists_closedPoint_on_only_component",
     "ProfiniteDomain.Components.le_every_prime_below_private_closedPoint",
-    "ProfiniteDomain.Decomposition.exists_matchingPoint_on_component"
+    "ProfiniteDomain.Decomposition.exists_matchingPoint_on_component",
+    "ProfiniteDomain.Components.quotientPrimeInterval",
+    "ProfiniteDomain.Components.localDimension_eq_quotient",
+    "ProfiniteDomain.Components.exists_closedPoint_with_component_dimension",
+    "ProfiniteDomain.Components.equidimensional_of_closedPoint_dimension",
+    "ProfiniteDomain.Decomposition.componentDimension_eq_of_localFormulas"
   ]
 }
