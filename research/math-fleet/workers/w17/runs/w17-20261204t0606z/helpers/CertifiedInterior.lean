@@ -9712,7 +9712,11 @@ theorem RemainingCutInterior_of_c5_interior
   intro w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight
     hfar hlit hbox hanti hmantel hshore
   by_cases hc : HasDeletedC5Collar w
-  · exact deleted_c5_collar_mask w hw hs (fun S hS => (hind S hS).le) hc
+  · obtain ⟨I,j,hj,hI,hp,hQ⟩ :=
+      deleted_c5_collar_mask w hw hs (fun S hS => (hind S hS).le) hc
+    refine ⟨I,j,hj,hI,hp,?_⟩
+    change 25 * MathFleetVegaCap.Q (MathFleetVegaCap.choose w I j) ≤ 1
+    rwa [shift_mask_energy]
   · exact hr w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight
       hfar hlit hbox hanti hmantel hshore hc
 
@@ -9806,7 +9810,10 @@ theorem RemainingC5Interior_of_certified_interior
   intro w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight
     hfar hlit hbox hanti hmantel hshore hcollar
   by_cases he : HasExactMaskRegion w
-  · exact exact_mask_region_sparse w he
+  · obtain ⟨I,j,hj,hI,hp,hQ⟩ := exact_mask_region_sparse w he
+    refine ⟨I,j,hj,hI,hp,?_⟩
+    change 25 * MathFleetVegaCap.Q (MathFleetVegaCap.choose w I j) ≤ 1
+    rwa [shift_mask_energy]
   · exact hr w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight
       hfar hlit hbox hanti hmantel hshore hcollar he
 
