@@ -53,9 +53,9 @@ MODULE_HASHES = {
     "PatternRepresentatives35Review": "547f26b0dd2aa56e1d2d8c324ddf22888707cc78eb1a4874c7f0a911a963633d",
     "PatternBounds35Review": "0c8582d9dd98751f51b59c585c5fff91a14d058559a44df4558201289b295bda",
     "CornerBlockerReview": "49a23a0d105afcb4f964120d759a39e64ac05a44911a3ba42e0e182ba32aabac",
-    "CornerSavedBlockerReview": "285a9176d28e33eff2bff1eb1af9e778160eaa420049aaf25c1df8b2d3d31ad0",
+    "CornerSavedBlockerReview": "8588b4435c973eb05f67855c868d3b7aea7e8f1ed765ccf560bb04c1f14c69f2",
     "CornerIncidenceReview": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4",
-    "CornerBlockerNumericReview": "79a5c5a62ddf28a6456eaf94a03ecc96025a53300a008825b927aed8ea26fc32"
+    "CornerBlockerNumericReview": "73c05d90220cef5e078a535877b9bcd10a94e2969083f8cd0997aa6dfe08912c"
 }
 MODULES = list(MODULE_HASHES)
 MODULE_IMPORTS = {
@@ -138,7 +138,7 @@ MODULE_IMPORTS = {
 }
 ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
 PACKET_KIND = "hosted_northwest_catalog_semantics"
-PACKET_REVISION = 3
+PACKET_REVISION = 4
 THEOREM_COUNT = 206
 NEW_THEOREM_COUNT = 91
 DEPENDENCY_THEOREM_COUNT = 115
@@ -288,7 +288,7 @@ def source_policy(path):
 def request(packet):
     data = json.loads((packet / "helper-request.json").read_text())
     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
-            "Expected the isolated northwest catalog semantics repair revision 3 request")
+            "Expected the isolated northwest catalog semantics repair revision 4 request")
     require(data["pins"] == PINS, "Request pins changed")
     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False

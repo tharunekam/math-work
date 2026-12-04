@@ -86,7 +86,7 @@ theorem physical_holes (F : Family) (p : CornerIncidenceReview.Position) :
   rw [CornerIncidenceReview.physical_hole_nw,nw_region]
   change decide (CornerIncidenceReview.point p ∈ CornerBlockerReview.nwHoles F) =
     decide (p.val ∈ encodedHoles F)
-  rw [mem]
+  exact decide_eq_decide.mpr mem.symm
 
 theorem physical_on_region (F : Family) (p : Cell)
     (inside : p ∈ CornerBlockerReview.region) :

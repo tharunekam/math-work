@@ -1466,14 +1466,190 @@ private theorem canonicalBlocker_spec (kind : BlockerKind) :
       List.mem_map, List.mem_filter, decide_eq_true_eq, Finset.mem_union,
       Finset.mem_image, Finset.mem_sdiff, rawGrid_mem, hd]
 
+private def orderedRow (n : ℕ) : Prop :=
+  savedRows[n]! = canonicalBlocker (savedKinds[n]!)
+
+private def orderedBlock (start count : ℕ) : Prop :=
+  ∀ j : Fin count, orderedRow (start + j.val)
+
+private theorem appendBlock (start a b : ℕ)
+    (left : orderedBlock start a) (right : orderedBlock (start + a) b) :
+    orderedBlock start (a + b) := by
+  intro j
+  by_cases h : j.val < a
+  · exact left ⟨j.val,h⟩
+  · have under : j.val - a < b := by
+      have bound := j.isLt
+      omega
+    have shift : (start + a) + (j.val - a) = start + j.val := by omega
+    have result : orderedRow ((start + a) + (j.val - a)) :=
+      right ⟨j.val - a,under⟩
+    simpa only [shift] using result
+
+private def checked0 : orderedBlock 0 26 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked26 : orderedBlock 26 1 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked27 : orderedBlock 27 1 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked28 : orderedBlock 28 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked60 : orderedBlock 60 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked92 : orderedBlock 92 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked124 : orderedBlock 124 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked156 : orderedBlock 156 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked188 : orderedBlock 188 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked220 : orderedBlock 220 10 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked230 : orderedBlock 230 1 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked231 : orderedBlock 231 1 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked232 : orderedBlock 232 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked264 : orderedBlock 264 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked296 : orderedBlock 296 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked328 : orderedBlock 328 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked360 : orderedBlock 360 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked392 : orderedBlock 392 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked424 : orderedBlock 424 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked456 : orderedBlock 456 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked488 : orderedBlock 488 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked520 : orderedBlock 520 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked552 : orderedBlock 552 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked584 : orderedBlock 584 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked616 : orderedBlock 616 32 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private def checked648 : orderedBlock 648 14 := by
+  unfold orderedBlock orderedRow
+  decide +kernel
+
+private theorem allOrdered : orderedBlock 0 662 := by
+  have through27 : orderedBlock 0 27 :=
+    appendBlock 0 26 1 checked0 checked26
+  have through28 : orderedBlock 0 28 :=
+    appendBlock 0 27 1 through27 checked27
+  have through60 : orderedBlock 0 60 :=
+    appendBlock 0 28 32 through28 checked28
+  have through92 : orderedBlock 0 92 :=
+    appendBlock 0 60 32 through60 checked60
+  have through124 : orderedBlock 0 124 :=
+    appendBlock 0 92 32 through92 checked92
+  have through156 : orderedBlock 0 156 :=
+    appendBlock 0 124 32 through124 checked124
+  have through188 : orderedBlock 0 188 :=
+    appendBlock 0 156 32 through156 checked156
+  have through220 : orderedBlock 0 220 :=
+    appendBlock 0 188 32 through188 checked188
+  have through230 : orderedBlock 0 230 :=
+    appendBlock 0 220 10 through220 checked220
+  have through231 : orderedBlock 0 231 :=
+    appendBlock 0 230 1 through230 checked230
+  have through232 : orderedBlock 0 232 :=
+    appendBlock 0 231 1 through231 checked231
+  have through264 : orderedBlock 0 264 :=
+    appendBlock 0 232 32 through232 checked232
+  have through296 : orderedBlock 0 296 :=
+    appendBlock 0 264 32 through264 checked264
+  have through328 : orderedBlock 0 328 :=
+    appendBlock 0 296 32 through296 checked296
+  have through360 : orderedBlock 0 360 :=
+    appendBlock 0 328 32 through328 checked328
+  have through392 : orderedBlock 0 392 :=
+    appendBlock 0 360 32 through360 checked360
+  have through424 : orderedBlock 0 424 :=
+    appendBlock 0 392 32 through392 checked392
+  have through456 : orderedBlock 0 456 :=
+    appendBlock 0 424 32 through424 checked424
+  have through488 : orderedBlock 0 488 :=
+    appendBlock 0 456 32 through456 checked456
+  have through520 : orderedBlock 0 520 :=
+    appendBlock 0 488 32 through488 checked488
+  have through552 : orderedBlock 0 552 :=
+    appendBlock 0 520 32 through520 checked520
+  have through584 : orderedBlock 0 584 :=
+    appendBlock 0 552 32 through552 checked552
+  have through616 : orderedBlock 0 616 :=
+    appendBlock 0 584 32 through584 checked584
+  have through648 : orderedBlock 0 648 :=
+    appendBlock 0 616 32 through616 checked616
+  have through662 : orderedBlock 0 662 :=
+    appendBlock 0 648 14 through648 checked648
+  exact through662
+
 /-- This checks every saved row against its original catalog-pattern label. -/
 theorem saved_rows_match : ∀ i : Fin 662,
     (savedRows[i.val]!).toFinset = literalSet (savedKinds[i.val]!) := by
-  have checked : ∀ i : Fin 662,
-      savedRows[i.val]! = canonicalBlocker (savedKinds[i.val]!) := by
-    decide +kernel
   intro i
-  rw [checked i]
+  have matched : savedRows[i.val]! = canonicalBlocker (savedKinds[i.val]!) := by
+    simpa only [orderedRow,Nat.zero_add] using allOrdered i
+  rw [matched]
   exact canonicalBlocker_spec _
 
 theorem saved_blockers_physical (a : ℕ → Bool) (H : Tile) (inside : H ⊆ region)
