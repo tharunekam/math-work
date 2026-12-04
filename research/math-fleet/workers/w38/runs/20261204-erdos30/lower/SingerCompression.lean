@@ -3,7 +3,8 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Rat.Defs
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Tactic.NormNum
 
 /-!
 An exact finite certificate for a nonuniform puncture of a Singer ruler.
@@ -89,7 +90,7 @@ theorem exact_compression_lengths :
     (∑ i, newGaps i) = 18 ∧ output 5 - output 0 = 17 := by decide
 
 theorem exact_repair_budget :
-    (10 : ℚ) - 65 + 2 * 3 * 73 / 9 = -19 / 3 := by decide
+    (10 : ℚ) - 65 + 2 * 3 * 73 / 9 = -19 / 3 := by norm_num
 
 def dilated (u : Fin 72) (i : Fin 9) : ℕ :=
   ((u.val + 1) * singer i) % 73
