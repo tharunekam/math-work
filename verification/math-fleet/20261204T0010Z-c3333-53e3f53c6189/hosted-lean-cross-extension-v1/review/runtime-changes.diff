@@ -1,0 +1,84 @@
+--- hosted-lean-signed-gates-v2/run_hosted.py
++++ hosted-lean-cross-extension-v1/run_hosted.py
+@@ -39,7 +39,8 @@
+     "Sinz35": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+     "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+     "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+-    "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
++    "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
++    "CrossExtension35Review": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -57,14 +58,17 @@
+     ],
+     "SignedGateAssembly35Review": [
+         "CounterGates35Review"
++    ],
++    "CrossExtension35Review": [
++        "SignedGateAssembly35Review"
+     ]
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+-PACKET_KIND = "hosted_signed_gate_assembly"
+-PACKET_REVISION = 2
+-THEOREM_COUNT = 54
+-NEW_THEOREM_COUNT = 11
+-DEPENDENCY_THEOREM_COUNT = 43
++PACKET_KIND = "hosted_cross_extension"
++PACKET_REVISION = 1
++THEOREM_COUNT = 63
++NEW_THEOREM_COUNT = 9
++DEPENDENCY_THEOREM_COUNT = 54
+ ORIGINAL_PREFIX = "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/"
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ FORBIDDEN_TOKENS = {
+@@ -80,7 +84,8 @@
+     "Sinz35": 480,
+     "Encoding35": 480,
+     "CounterGates35Review": 120,
+-    "SignedGateAssembly35Review": 300
++    "SignedGateAssembly35Review": 300,
++    "CrossExtension35Review": 180
+ }
+ AUDIT_SECONDS = 180
+ COMPILE_SECONDS = 1500
+@@ -195,7 +200,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated signed gate assembly v2 request")
++            "Expected the isolated cross extension v1 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -222,7 +227,7 @@
+         require(policy["declared_theorems"] == module["declarations"], "Theorem inventory mismatch: " + name)
+         seen.extend(module["declarations"])
+     require(len(seen) == THEOREM_COUNT and len(set(seen)) == THEOREM_COUNT,
+-            "Expected exactly 54 distinct helper theorems")
++            "Expected exactly 63 distinct helper theorems")
+     require(sha(packet / "reference/pinned-statement.lean") == PINS["statement_sha256"], "Reference statement changed")
+     require(sha(packet / "reference/lake-manifest.json") == PINS["manifest_sha256"], "Reference manifest changed")
+     return data
+@@ -559,12 +564,14 @@
+                "compile_ledger": ledger, "evidence_commit": validation.get("evidence_commit"),
+                "request_sha256": sha(packet / "helper-request.json"), "source_sha256": MODULE_HASHES,
+                "limitations": [
+-    "SignedGateAssembly35Review establishes signed literal substitution, finite gate conjunction and one exact fourteen-clause saved example.",
+-    "Repeated and complemented inputs are permitted without an injectivity premise; no fresh-output construction is proved.",
+-    "Weighted network telescoping, binary output uniqueness, exact complete gate-ledger correspondence and physical boundary predicates remain separate.",
+-    "The retained Geometry35, Sinz35 and Encoding35 helpers keep their existing conditional hypotheses.",
+-    "Prior exact dependency receipts do not accept this new request; all five modules and all 54 reports must pass again.",
+-    "Partial diagnostic audits are never whole-request acceptance. This job supplies no official target verdict, complete A214294 disproof or publication intent."
++    "CrossExtension35Review proves generic fresh-output assignment, preservation of earlier bounded variables, signed literals and formulas, and half/full gate extension under explicit input-ID bounds.",
++    "Repeated and complemented input literals are allowed; outputs use the distinct fresh IDs bound+1 and bound+2.",
++    "The seven-bit lemma characterizes weighted value three. No concrete 66-step cross-network fold, allocation/support invariant or full 903-clause extension is implemented.",
++    "This request imports no WeightedNetwork35Review and assumes no pending weighted hosted success.",
++    "Physical boundary meanings, other counter networks, complete strengthened CNF, kernel refutation and official target remain separate obligations.",
++    "Prior dependency success does not accept this request; all six exact sources and all 63 reports must pass again.",
++    "The retained Geometry35, Sinz35 and Encoding35 helpers retain their existing conditional hypotheses. Partial diagnostic audits are never whole-request acceptance.",
++    "This job supplies no official target verdict, complete A214294 disproof or publication intent."
+ ]}
+     save(results / "research-helper-receipt.json", receipt)
+     print(json.dumps(receipt, indent=2))

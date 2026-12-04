@@ -1,0 +1,201 @@
+{
+  "kind": "independent_static_source_review_of_uncompiled_cross_extension_preparation",
+  "status": "PASS_NO_CONCRETE_SOURCE_OR_API_BLOCKER_FOUND",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_at": "2026-12-04T05:53:58.732324+00:00",
+  "preparation": "c3333-cross-extension-preparation-v1",
+  "sealed_inputs": {
+    "c3333-cross-extension-preparation-v1/MANIFEST.json": {
+      "bytes": 1762,
+      "sha256": "24cb9983ae29cd44babe6d293083ef1bb05de945b46b7cbb195468e442fc6f15"
+    },
+    "c3333-cross-extension-preparation-v1/CrossExtension35Review.lean": {
+      "bytes": 6798,
+      "sha256": "d162894d72ae5a1e1198ef2f1ead64a883fa7c7cac331a5c23f7d9ba5097152d"
+    },
+    "c3333-cross-extension-preparation-v1/DESIGN.md": {
+      "bytes": 6042,
+      "sha256": "9d85fdaa067c34319f3da53904514253cb25cdbbe1d4f9474fd91e83eb2fdc35"
+    },
+    "c3333-cross-extension-preparation-v1/allocation-check.json": {
+      "bytes": 3277,
+      "sha256": "e7dcdb497d4891ccfadc28f1d659e95d0c301fda73c948fe8edd51f6c7866bc6"
+    },
+    "c3333-cross-extension-preparation-v1/check_preparation.py": {
+      "bytes": 6271,
+      "sha256": "fe031e349f9329e895c56b640a4dbb88fe69a9d8bb1e0c6925533a783a818348"
+    },
+    "c3333-signed-gate-assembly-review-v2/SignedGateAssembly35Review.lean": {
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
+    },
+    "c3333-signed-gate-assembly-review-v2/reference/Std-Sat-CNF-Basic.lean": {
+      "bytes": 7358,
+      "sha256": "3a7adef51325558e2529fdab9cacf6ddd2aa991ca501e8e945d9bd6eaeec4228"
+    },
+    "bridge-observations/47267141299/recovered/research-helper-receipt.json": {
+      "bytes": 21307,
+      "sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8"
+    },
+    "c3333-weighted-network-review/cross-gates.jsonl": {
+      "bytes": 20367,
+      "sha256": "c5769e337b87690f1f51a5292246afab30b1471190c950618ccbd662fb4ea098"
+    },
+    "c3333-weighted-network-review/cross-network.json": {
+      "bytes": 13904,
+      "sha256": "b55cd85e99bf53e23f165320f32606132129cf4bd31b334a3a76438db8dc9544"
+    },
+    "c3333-counter-network-review/gates.jsonl": {
+      "bytes": 321187,
+      "sha256": "5d3f7906d3111ef4c16cb5a087dbdf523626833ee9c5a5b75b0dd6233cdc187f"
+    }
+  },
+  "manifest_file_bindings_match": true,
+  "manifest_inventory_exact": true,
+  "review_basis": "Read all nine theorem bodies, the exact genuine Signed V2 dependency source, cached pinned Std CNF API, DESIGN.md, allocation-check.json and its producer. Independently read back the selected 66 gate records and allocator conditions. No Lean execution.",
+  "lemma_reviews": [
+    {
+      "name": "positive_literal",
+      "finding": "Bool equality to true matches literalValue's definition; the two Boolean cases close by reflexivity."
+    },
+    {
+      "name": "writeFresh_sum",
+      "finding": "The first conditional writes bound + 1; the simp proof matches the definition."
+    },
+    {
+      "name": "writeFresh_carry",
+      "finding": "Nat arithmetic excludes equality of bound + 2 with bound + 1; the second conditional writes the carry."
+    },
+    {
+      "name": "writeFresh_old",
+      "finding": "variable <= bound excludes both fresh output IDs and preserves the original assignment."
+    },
+    {
+      "name": "writeFresh_literal",
+      "finding": "Unfolding literalValue and rewriting preservation of lit.1 is sufficient for either polarity."
+    },
+    {
+      "name": "writeFresh_formula",
+      "finding": "The exact cached CNF.eval_congr signature is assignment-first, assignment-second, formula-third, support agreement-fourth. All supplied arguments and CNF.VarMem bounds match."
+    },
+    {
+      "name": "half_fresh_extension",
+      "finding": "The chosen XOR/AND values match the checked halfInstance_iff. Bounded inputs retain their signed truth values; both outputs are positive literals at the two fresh IDs."
+    },
+    {
+      "name": "full_fresh_extension",
+      "finding": "The chosen nested XOR/three-pair majority values match the checked fullInstance_iff exactly, including Boolean grouping. The same preservation argument handles all inputs."
+    },
+    {
+      "name": "seven_bits_three_iff",
+      "finding": "The seven weights are 1,2,4,8,16,32,64; the asserted unique representation is the expected 3. The proof has 128 Boolean cases followed by ordinary decide."
+    }
+  ],
+  "signed_and_repeated_inputs": {
+    "no_distinctness_or_injectivity_hypothesis": true,
+    "repeated_input_variables_supported_by_proof_shape": true,
+    "independently_complemented_input_literals_supported_by_proof_shape": true,
+    "reason": "Preservation depends only on each underlying variable ID. Repeated inputs and opposite polarities reuse the same unchanged assignment value. Input bounds make each input distinct from both new output IDs; bound + 1 and bound + 2 are distinct over Nat.",
+    "output_polarity_scope": "The local extension constructors write positive sum/carry outputs. They do not assert a generic extension theorem for arbitrarily complemented outputs.",
+    "no_new_kernel_acceptance_asserted": true
+  },
+  "genuine_dependency_evidence": {
+    "helper_check_passed": true,
+    "module_count": 5,
+    "theorem_count": 54,
+    "evidence_commit": "a78be2d1a88df4fb667b658f2b2dcf30b2e5360e",
+    "module_row": {
+      "module": "SignedGateAssembly35Review",
+      "exit_code": 0,
+      "kernel_compile_success": true,
+      "source_sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
+    }
+  },
+  "allocation_readback": {
+    "selected_equals_first_66_ledger_rows": true,
+    "gate_count": 66,
+    "kinds": {
+      "full": 62,
+      "half": 4
+    },
+    "failed_per_gate_allocation_or_input_rows": [],
+    "output_ids_exactly_9151_through_9282": true,
+    "initial_literals_exactly_1082_through_1150": true,
+    "output_bits": [
+      9217,
+      9251,
+      9267,
+      9275,
+      9279,
+      9281,
+      9282
+    ],
+    "units": [
+      [
+        9217
+      ],
+      [
+        9251
+      ],
+      [
+        -9267
+      ],
+      [
+        -9275
+      ],
+      [
+        -9279
+      ],
+      [
+        -9281
+      ],
+      [
+        -9282
+      ]
+    ]
+  },
+  "allocation_interpretation": "The selected records exactly match the first 66 pinned ledger rows: 62 full gates and 4 half gates. At index j, allocator_before = 9150 + 2*j; inputs are positive absolute IDs at most this bound, and outputs are the next two IDs. The generated range is exactly 9151..9282. This finite data inspection is not a Lean allocation/support theorem or a proof that the proposed fold has been implemented.",
+  "remaining_obligations": [
+    "Define the actual 66-step assignment fold over the exact saved gate list, selecting freshHalf or freshFull with bound 9150 + 2*j.",
+    "Prove in Lean the concrete gate-list allocation and input-bound certificate, linked to the exact source-level Gate list.",
+    "Prove each instantiated gate formula's CNF.VarMem support is contained in its input/output IDs; propagate the bound through assembly, using the cached VarMem_append API if convenient.",
+    "Induct over the fold to preserve the original assignment on IDs <= 9150, satisfaction of every earlier gate, and the support bound at the current allocator.",
+    "Prove agreement of the 69 boundary literals and hence the concrete input-count expression.",
+    "Only after separately obtaining genuine acceptance of the exact Weighted source, combine its conservation theorem with the input-count-three hypothesis and seven_bits_three_iff, then derive the saved units and exact 903-clause formula."
+  ],
+  "minimal_elaboration_risks": [
+    {
+      "location": "half_fresh_extension and full_fresh_extension",
+      "status": "Plausible fallback only; no concrete mismatch found",
+      "detail": "Several exact writeFresh_old/sum/carry applications leave the two Bool arguments as underscores and rely on definitional unfolding of freshHalf/freshFull. This appears valid for the current ordinary definitions. If actual elaboration cannot infer those arguments, use explicit XOR/AND or XOR/majority arguments and simpa only [freshHalf] or [freshFull] using the corresponding writeFresh lemma. No statement change is needed."
+    },
+    {
+      "location": "seven_bits_three_iff",
+      "status": "Unmeasured tactic elaboration only",
+      "detail": "The proof performs 128 small closed cases. No excessive table or array reduction is present, and no reason for a resource increase was identified. Ordinary compilation must still confirm tactic execution and resource use."
+    }
+  ],
+  "mandatory_prelaunch_source_repairs_identified": [],
+  "prospective_acceptance": "A future hosted request must compile these nine declarations and audit their actual axioms against the pinned five-module dependency closure. This review alone does not discharge that gate.",
+  "actions": {
+    "frozen_source_or_packet_changes": false,
+    "external_writes": false,
+    "own_root_level_review_artifact_only": true,
+    "preparation_checker_rerun": false,
+    "generators_rerun": false,
+    "lean_executed": false,
+    "network_accessed": false,
+    "solver_used": false,
+    "hosted_job_started": false,
+    "state_control_or_target_lease_changed": false
+  },
+  "generic_source_independently_reviewed": true,
+  "concrete_66_step_fold_implemented": false,
+  "allocation_and_support_bounds_kernel_checked": false,
+  "weighted_source_result_assumed": false,
+  "new_modules_kernel_checked": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
