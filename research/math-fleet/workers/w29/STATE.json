@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T20:33:57Z",
+  "updated_at": "2026-12-04T20:39:12Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -691,14 +691,15 @@
       },
       "bertini": {
         "status": "REQUESTED_REPAIR",
-        "sha256": "d44c340b4565db898e6378f429c14af471ef62eccbccf7df916c534e8772806f",
+        "sha256": "b2b4ca73e83b4d8a18285bd1c8584a3381aa6e421593f2d0ce1fc242a0db273b",
         "requested_helpers": [
           "Algebra.exists_isGeometricallyIrreducible_genericLine",
           "Field.exists_primitive_hypersurface_model",
           "Field.exists_nonempty_algHom_of_hypersurface_model",
-          "MvPolynomial.exists_away_irreducible_map"
+          "MvPolynomial.exists_away_irreducible_map",
+          "Algebra.exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence"
         ],
-        "previous_failed_run": 47414684366
+        "previous_failed_run": 47418694782
       },
       "minpoly-geometric": {
         "status": "VERIFIED",
@@ -1231,7 +1232,7 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/hypersurface-relative-count/47418694937/summary.json"
       },
       "closed-point-counts": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "d4ebf5de67d10ae360b053153a4865e0af6f921c71919f15e2468c3db9386e3e",
         "requested_helpers": [
           "ProfiniteDomain.ClosedPointCounts.finite_degree_stratum",
@@ -1243,19 +1244,25 @@
           "ProfiniteDomain.ClosedPointCounts.residue_weight_eq",
           "ProfiniteDomain.ClosedPointCounts.coefficient_weight"
         ],
-        "previous_failed_run": 47418806928
+        "previous_failed_run": 47418806928,
+        "run": 47419432735,
+        "source_commit": "dc3cf4bd38a79f1e461bb93994aafbffd540a461",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 24,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/closed-point-counts/47419432735/summary.json"
       },
       "hypersurface-points": {
         "status": "REQUESTED_REPAIR",
-        "sha256": "f95421b9dc7e40fbea0f43f6a514e6f7fca0c731f9c5b3f0ee2e4e943b29b983",
+        "sha256": "e8c4fa816b5e087ec869493c0a6a8f48fef9184d1d49dc614c48d40ac4b118b6",
         "requested_helpers": [
           "ProfiniteDomain.PointBounds.hypersurface_hom_equiv_zeroSet",
           "ProfiniteDomain.PointBounds.card_hypersurface_quotient_hom_eq_zeroSet"
         ],
-        "previous_failed_run": 47418952880
+        "previous_failed_run": 47419885674
       },
       "finite-constants": {
-        "status": "REQUESTED",
+        "status": "VERIFIED",
         "sha256": "0fbe59d915f22ab42d098d632e31b8a70134132333d750b9c377fe702826c57d",
         "requested_helpers": [
           "finite_separableClosure_kernel_aux_domain",
@@ -1268,10 +1275,16 @@
           "ProfiniteDomain.FiniteConstants.algebraicClosure_card_eq_pow",
           "ProfiniteDomain.FiniteConstants.separableClosure_over_constants_eq_bot",
           "ProfiniteDomain.FiniteConstants.fractionRing_constants_finite"
-        ]
+        ],
+        "run": 47419164337,
+        "source_commit": "59977e7597cf747c44ac00f15a085d79829fb3aa",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 4,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/finite-constants/47419164337/summary.json"
       },
       "closed-point-fiber-mass": {
-        "status": "REQUESTED",
+        "status": "VERIFIED",
         "sha256": "74de5f48943069cc3ae20b662b9f88ff2c8b64f70e79eb09cf93c5e7772f146f",
         "requested_helpers": [
           "ProfiniteDomain.ClosedPointCounts.finite_degree_stratum",
@@ -1285,11 +1298,17 @@
           "ProfiniteDomain.DegreeMass.sum_by_degree",
           "ProfiniteDomain.DegreeMass.normalized_coefficients_error",
           "ProfiniteDomain.ClosedPointFiberMass.actual_fiber_mass_error"
-        ]
+        ],
+        "run": 47419432843,
+        "source_commit": "dc3cf4bd38a79f1e461bb93994aafbffd540a461",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 30,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/closed-point-fiber-mass/47419432843/summary.json"
       },
       "fiber-quotients": {
-        "status": "REQUESTED",
-        "sha256": "767855ff9122576be59bf39b4d4b9e2043496ee9633f46af43eb7bf65ada561c",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "e134be9c760a331fea792f428fe437490e256a1ff0f1b1954db949d9086f75a4",
         "requested_helpers": [
           "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientIdeal_isMaximal",
           "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrime",
@@ -1325,15 +1344,51 @@
           "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientDegreeFiber_finite",
           "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientFiberSigmaEquiv",
           "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientDegreeSigmaEquiv"
-        ]
+        ],
+        "previous_failed_run": 47419885884
       },
       "generic-line-specialization": {
-        "status": "REQUESTED",
-        "sha256": "ab01d3d5db85b9015dfd667bbbe2fe2d2de94983f34408aa3febabae334f2b78",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "692be226156ec0a5dfd71abd0134d0b9521059c2e4bb98ab2548a09ff01b67d0",
         "requested_helpers": [
           "MvPolynomial.exists_away_irreducible_map",
           "ProfiniteDomain.GenericLine.genericLinePolynomialCoordinates_scaled",
           "ProfiniteDomain.GenericLine.exists_away_genericLine_absolutelyIrreducible"
+        ],
+        "previous_failed_run": 47419885855
+      },
+      "good-line-curve-bound": {
+        "status": "REQUESTED",
+        "sha256": "9ac420ffc3fffddc8c30c9d2ebd7206485839abd5b7a7fe18eedc83e7254a5a3",
+        "requested_helpers": [
+          "ProfiniteDomain.PointBounds.eval_scaledLinePlanePolynomial",
+          "ProfiniteDomain.PointBounds.scaledLineFiber_equiv_planeZeros",
+          "ProfiniteDomain.PointBounds.exists_scaledLineFiber_error_of_absolutelyIrreducible"
+        ]
+      },
+      "hypersurface-relative-threshold": {
+        "status": "REQUESTED",
+        "sha256": "b388e8464bd7646dc4523594929d53d066813e1a0fc8b9987eec9af855bacc3f",
+        "requested_helpers": [
+          "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
+          "Polynomial.Bivariate.exists_card_ge_of_monic",
+          "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
+          "MvPolynomial.exists_monic_normalization",
+          "Polynomial.Bivariate.exists_card_all_frobenius_le_add_mul_sqrt",
+          "Polynomial.Bivariate.exists_card_le_of_monic",
+          "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
+          "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible",
+          "ProfiniteDomain.PointBounds.sum_card_scaledLineFibers",
+          "ProfiniteDomain.PointBounds.relative_error_of_general_incidence",
+          "ProfiniteDomain.PointBounds.schwartzZippel_of_card_lower_bound",
+          "ProfiniteDomain.PointBounds.sum_error_le_good_bad",
+          "ProfiniteDomain.PointBounds.card_monic_scaledLineFiber_le",
+          "ProfiniteDomain.PointBounds.schwartzZippel_fintype_card_lower_bound",
+          "ProfiniteDomain.PointBounds.scaledParameterEquiv",
+          "ProfiniteDomain.PointBounds.scaledParameter_bad_fraction",
+          "ProfiniteDomain.PointBounds.monic_hypersurface_relative_error_of_scaled_lines",
+          "ProfiniteDomain.PointBounds.exists_nat_threshold_sqrt_error",
+          "ProfiniteDomain.PointBounds.exists_monic_hypersurface_relative_error_threshold"
         ]
       }
     }

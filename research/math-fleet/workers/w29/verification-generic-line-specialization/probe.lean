@@ -412,7 +412,8 @@ theorem exists_away_genericLine_absolutelyIrreducible
   let RS := Bivariate.equivMvPolynomial S (P.map lamS.toRingHom)
   have hRS : RS.map (algebraMap S E) =
       Bivariate.equivMvPolynomial E (P.map (MvPolynomial.aeval Λ).toRingHom) := by
-    rw [RS, map_planePolynomial, Polynomial.map_map, hlam]
+    dsimp only [RS]
+    rw [map_planePolynomial, Polynomial.map_map, hlam]
   have hΛzero : ΛS 0 = X := by
     apply Polynomial.map_injective (algebraMap S E) hinj
     rw [hΛS]
@@ -423,8 +424,11 @@ theorem exists_away_genericLine_absolutelyIrreducible
     apply Polynomial.map_injective (algebraMap S E) hinj
     simp only [Polynomial.map_mul, Polynomial.map_add, Polynomial.map_C, Polynomial.map_X,
       hΛS, ← IsScalarTower.algebraMap_apply D S E]
-    exact genericLinePolynomialCoordinates_scaled _
-      (fun i => (map_ne_zero_iff _ (IsFractionRing.injective D E)).mpr (hp i)) i
+    have hpE (j : Fin n) : algebraMap D E (p j 0) ≠ 0 := by
+      intro h
+      exact hp j ((IsFractionRing.injective D E) (h.trans (map_zero _).symm))
+    exact genericLinePolynomialCoordinates_scaled (E := E) (n := n)
+      (fun i j => algebraMap D E (p i j)) hpE i
   obtain ⟨f, hf0, hf⟩ := MvPolynomial.exists_away_irreducible_map.{_, _, _, _, w}
     S E (AlgebraicClosure E) (Fin 2) RS (by
       rwa [← MvPolynomial.map_map, hRS])
@@ -472,7 +476,8 @@ theorem exists_away_genericLine_absolutelyIrreducible
       Bivariate.equivMvPolynomial F
         (P.map (MvPolynomial.aeval
           (genericLinePolynomialCoordinates (fun i j => φ (p i j)))).toRingHom) := by
-    rw [RS, map_planePolynomial, Polynomial.map_map, hlamF]
+    dsimp only [RS]
+    rw [map_planePolynomial, Polynomial.map_map, hlamF]
   refine ⟨by rw [← hRF]; exact totalDegree_map_le _ _, ?_⟩
   have hunit : IsUnit ((algebraMap F (AlgebraicClosure F)).comp φS.toRingHom f) :=
     isUnit_iff_ne_zero.mpr (by simpa using hφSf)

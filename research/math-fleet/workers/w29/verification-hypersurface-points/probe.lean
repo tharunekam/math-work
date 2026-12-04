@@ -33,7 +33,7 @@ theorem hypersurface_hom_relation (P : Polynomial (MvPolynomial ι k))
   rw [hcoeff]
   change Polynomial.eval₂ (φ.toRingHom.comp (AdjoinRoot.of P))
     (φ (AdjoinRoot.root P)) P = 0
-  exact (Polynomial.hom_eval₂ (AdjoinRoot.of P) φ.toRingHom P
+  exact (Polynomial.hom_eval₂ P (AdjoinRoot.of P) φ.toRingHom
     (AdjoinRoot.root P)).symm.trans (by rw [AdjoinRoot.eval₂_root, map_zero])
 
 /-- Actual algebra maps from the hypersurface quotient correspond bijectively

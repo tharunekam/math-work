@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "target_id": "mo-361229",
+  "lane": "fiber-quotients",
+  "status": "COMPILER_REJECTED_NEW_HELPERS_NOT_ACCEPTED",
+  "parent_problem_solved": false,
+  "exact_target_acceptance": false,
+  "run_id": 47419885884,
+  "job_id": 145345315961,
+  "commit": "ed646757041de37c5f6683213a8fb7c6aad0505c",
+  "zip_blob": "04792500aec369b73eeea5efd48914a51ea10bb1",
+  "zip_bytes": 39423,
+  "zip_sha256": "fa750dc16cdee68a59ef9afe8e270d94b4f865e38d6e1e3c13a6f6fd0af34b1f",
+  "manifest_entries": 36,
+  "source_sha256": "767855ff9122576be59bf39b4d4b9e2043496ee9633f46af43eb7bf65ada561c",
+  "result": {
+    "checker_commit": "2ca7d2f4845b4991546c3ccb44a2289b88c7e0a5",
+    "compiler_exit_code": 1,
+    "compiler_success": false,
+    "exact_target_acceptance": false,
+    "finished_at": "2026-12-04T20:36:30.146755+00:00",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "github_run_attempt": "1",
+    "github_run_id": "47419885884",
+    "github_sha": "ed646757041de37c5f6683213a8fb7c6aad0505c",
+    "import_module": "OMAStatements.S_mo_361229",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mode": "research_only",
+    "official_checked": false,
+    "parent_problem_solved": false,
+    "schema_version": 1,
+    "sorry_or_custom_commands_may_be_present": true,
+    "source_sha256": "767855ff9122576be59bf39b4d4b9e2043496ee9633f46af43eb7bf65ada561c",
+    "started_at": "2026-12-04T20:34:27.095390+00:00",
+    "status": "research_compile_failure",
+    "target_id": "mo-361229",
+    "upstream_merged": false
+  },
+  "invocation": {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "512",
+      "--memory",
+      "6g",
+      "--user",
+      "1001:1001",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+      "-v",
+      "/usr:/usr:ro",
+      "-v",
+      "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+      "-v",
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-fiber-quotients:/probe:ro",
+      "-v",
+      "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+      "-e",
+      "LANG=C.UTF-8",
+      "-e",
+      "HOME=/tmp",
+      "-e",
+      "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+      "-w",
+      "/home/runner/work/math-work/math-work/formal",
+      "w29-lean-probe-rootfs:local",
+      "lake",
+      "env",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lean",
+      "-j1",
+      "--json",
+      "/probe/probe.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "elapsed_seconds": 18.099,
+    "exit_code": 1,
+    "finished_at": "2026-12-04T20:36:29.751875+00:00",
+    "started_at": "2026-12-04T20:36:11.652932+00:00",
+    "timed_out": false
+  },
+  "errors": [
+    {
+      "caption": "",
+      "data": "unexpected token '('; expected '}'",
+      "endPos": {
+        "column": 5,
+        "line": 831
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": true,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 49,
+        "line": 830
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "expected structure",
+      "endPos": {
+        "column": 49,
+        "line": 830
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 9,
+        "line": 830
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\nR : Type u_1\nA : Type u_2\ninst✝² : CommRing R\ninst✝¹ : CommRing A\ninst✝ : Algebra R A\np : Ideal R\nm : Ideal A\nh : p ≤ Ideal.comap (algebraMap R A) m\nthis : Algebra (R ⧸ p) (A ⧸ m) := Ideal.Quotient.algebraQuotientOfLEComap h\n⊢ let this := Ideal.Quotient.algebraQuotientOfLEComap h;\n  ((A ⧸ Ideal.map (algebraMap R A) p) ⧸ Ideal.map (Ideal.Quotient.mk (Ideal.map (algebraMap R A) p)) m) ≃ₐ[R ⧸ p] A ⧸ m",
+      "endPos": {
+        "column": 49,
+        "line": 830
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 79,
+        "line": 828
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "failed to synthesize instance of type class\n  Algebra (𝓞 K ⧸ p.asIdeal) (A ⧸ (↑((coefficientQuotientEquiv K A p) M)).asIdeal)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+      "endPos": {
+        "column": 49,
+        "line": 948
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "lean.synthInstanceFailed._namedError",
+      "pos": {
+        "column": 19,
+        "line": 947
+      },
+      "severity": "error"
+    }
+  ],
+  "warnings": [
+    {
+      "caption": "",
+      "data": "automatically included section variable(s) unused in theorem `ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientRing_finiteType`:\n  [NumberField K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NumberField K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+      "endPos": {
+        "column": 66,
+        "line": 847
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.unusedSectionVars",
+      "pos": {
+        "column": 0,
+        "line": 842
+      },
+      "severity": "warning"
+    }
+  ],
+  "reports": [
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientIdeal_isMaximal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrime' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrime_asIdeal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidueMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidueMap_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidueMap_mk' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidueAlgebra_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidue_finite' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidue_moduleFinite' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.residueDegree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.residueDegree_pos' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.residue_card_eq_norm_pow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiber_card' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiber_zero_isEmpty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiber_finite' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiberEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.quotientClosedPointsEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.quotientResidueAlgEquiv' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientRing_finiteType' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrime_eq_iff_map_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientEquiv_asIdeal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueEquiv' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrimeFiber_finrank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueDegree_symm' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueDegree_eq' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueDegree_pos' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidue_card' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientDegreeFiberEquiv' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientDegreeFiber_card' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientDegreeFiber_finite' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientFiberSigmaEquiv' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientDegreeSigmaEquiv' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+  ],
+  "repair": "Parenthesize the parent RingEquiv expression in the AlgEquiv structure refinement, install the canonical local residue algebra before taking its underlying equivalence in the cardinality theorem, and omit the unused NumberField section assumption from quotient finite type."
+}

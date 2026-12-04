@@ -44,8 +44,9 @@ noncomputable def quotientResidueAlgEquiv (R A : Type*) [CommRing R] [CommRing A
     ((A ⧸ p.map (algebraMap R A)) ⧸
       m.map (Ideal.Quotient.mk (p.map (algebraMap R A)))) ≃ₐ[R ⧸ p] (A ⧸ m) := by
   let : Algebra (R ⧸ p) (A ⧸ m) := Ideal.Quotient.algebraQuotientOfLEComap h
-  refine { __ := DoubleQuot.quotQuotEquivQuotOfLE
-    (Ideal.map_le_iff_le_comap.mpr h), commutes' := ?_ }
+  refine
+    { __ := (DoubleQuot.quotQuotEquivQuotOfLE (Ideal.map_le_iff_le_comap.mpr h))
+      commutes' := ?_ }
   rintro ⟨r⟩
   rfl
 
@@ -56,6 +57,7 @@ variable [Algebra (RingOfIntegers K) A] [Algebra.FiniteType ℤ A]
 abbrev coefficientQuotientRing (p : HeightOneSpectrum (RingOfIntegers K)) :=
   A ⧸ p.asIdeal.map (algebraMap (RingOfIntegers K) A)
 
+omit [NumberField K] in
 theorem coefficientQuotientRing_finiteType (p : HeightOneSpectrum (RingOfIntegers K)) :
     Algebra.FiniteType (RingOfIntegers K ⧸ p.asIdeal) (coefficientQuotientRing K A p) := by
   let : Algebra.FiniteType (RingOfIntegers K) A :=
@@ -160,6 +162,9 @@ theorem coefficientQuotientResidue_card
     (M : MaximalSpectrum (coefficientQuotientRing K A p)) :
     Nat.card ((coefficientQuotientRing K A p) ⧸ M.asIdeal) =
       Nat.card (A ⧸ (coefficientQuotientEquiv K A p M).1.asIdeal) := by
+  let : Algebra (RingOfIntegers K ⧸ p.asIdeal)
+    (A ⧸ (coefficientQuotientEquiv K A p M).1.asIdeal) :=
+    coefficientPrimeFiberResidueAlgebra K A p (coefficientQuotientEquiv K A p M)
   simpa only [Equiv.symm_apply_apply] using
     Nat.card_congr (coefficientQuotientResidueEquiv K A p
       (coefficientQuotientEquiv K A p M)).toEquiv
