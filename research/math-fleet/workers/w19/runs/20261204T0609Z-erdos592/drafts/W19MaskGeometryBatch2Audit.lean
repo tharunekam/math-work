@@ -1,0 +1,9 @@
+import W19MaskGeometryBatch2
+#print axioms W19MaskGeometryBatch2.p11131233213.certified
+#print axioms W19MaskGeometryBatch2.p11131233223.certified
+#print axioms W19MaskGeometryBatch2.p11132132112.certified
+#print axioms W19MaskGeometryBatch2.p11132132121.certified
+#print axioms W19MaskGeometryBatch2.p11132132122.certified
+#print axioms W19MaskGeometryBatch2.p11132133113.certified
+#print axioms W19MaskGeometryBatch2.p11132133123.certified
+#print axioms W19MaskGeometryBatch2.p11132232212.certified

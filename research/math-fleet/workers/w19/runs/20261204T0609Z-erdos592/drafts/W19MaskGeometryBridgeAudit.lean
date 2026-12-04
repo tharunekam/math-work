@@ -1,0 +1,2 @@
+import W19MaskGeometryBridge
+#print axioms W19MaskGeometryBridge.triangle
