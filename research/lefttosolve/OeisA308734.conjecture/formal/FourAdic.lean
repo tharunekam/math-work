@@ -1,6 +1,12 @@
 import FormalConjectures.OEIS.«308734»
 import Mathlib
 
+/-! # Descent by four for Sun's restricted four-square predicate
+
+A representation of a multiple of four either descends or has four odd roots.
+For multiples of eight the odd alternative is impossible.
+-/
+
 namespace A308734Research
 
 open OeisA308734

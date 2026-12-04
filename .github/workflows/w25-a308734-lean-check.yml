@@ -26,7 +26,7 @@ jobs:
         [
           {
             "name": "FourAdic",
-            "sha256": "c3c9e407db48df119b5ee801f4b4a59a253cb1f3d271feb3a024c9e1b5a1e50a",
+            "sha256": "ab6ed5dc664298ea817d23f4e0ea1cada82296d26d43bfd74d8ceeadee0200a3",
             "declarations": [
               "A308734Research.four_mul_iff",
               "A308734Research.eight_mul_iff",
@@ -36,7 +36,7 @@ jobs:
           },
           {
             "name": "WitnessCheck",
-            "sha256": "92c2dd4170580688aee0eb1d8f78a70558605c5dabd037552fd8c5f8e56a4127",
+            "sha256": "da4eacadde83474183cfda1b48ce9c52fac1758e75db8ee51ff3f1a834a54321",
             "declarations": [
               "A308734Research.witness_iff",
               "A308734Research.checkFrom_sound",
@@ -48,6 +48,17 @@ jobs:
             "sha256": "a83d8bf1de22caf199f738bd418c67bde217ef64400fe22e8e5d4853677ca0f2",
             "declarations": [
               "A308734Research.prime_square_norm_lift"
+            ]
+          },
+          {
+            "name": "OffsetBarrier",
+            "sha256": "6e2572d4edc291c8ddcd4b17361b917115f85a9d90fef5dbd4118f58e9a74e72",
+            "declarations": [
+              "A308734Research.exists_represented_gap",
+              "A308734Research.restricted_offsets_unbounded"
+            ],
+            "requires": [
+              "PrimeSquareLift"
             ]
           }
         ]
@@ -140,17 +151,17 @@ jobs:
               log.write_bytes(run.stdout)
               if run.returncode:
                   print(run.stdout.decode(errors="replace"), flush=True)
-                  raise SystemExit(f"{log.name}: Lean exited {run.returncode}")
+                  raise RuntimeError(f"{log.name}: Lean exited {run.returncode}")
               return run.stdout.decode()
 
-          for spec in json.loads(env["MODULES_JSON"]):
+          def check_module(spec):
               name = spec["name"]
               filename = name + ".lean"
               path = Path(env["SOURCE_DIR"]) / filename
               src = (root / "evidence" / path).read_bytes()
               digest = hashlib.sha256(src).hexdigest()
               if digest != spec["sha256"]:
-                  raise SystemExit(f"{path}: SHA-256 mismatch")
+                  raise RuntimeError(f"{path}: SHA-256 mismatch")
               (work / filename).write_bytes(src)
               (out / filename).write_bytes(src)
               lean(["-o", str(work / (name + ".olean")), str(work / filename)], out / (name + ".compile.log"))
@@ -170,11 +181,29 @@ jobs:
                   elif message == f"'{decl}' does not depend on any axioms":
                       axioms = []
                   else:
-                      raise SystemExit(f"unrecognized output for {decl}: {message}")
+                      raise RuntimeError(f"unrecognized output for {decl}: {message}")
                   if set(axioms) - allow:
-                      raise SystemExit(f"{decl} uses a disallowed axiom: {axioms}")
+                      raise RuntimeError(f"{decl} uses a disallowed axiom: {axioms}")
                   record["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
-              receipt["modules"].append(record)
+              return record
+          failures = []
+          checked = set()
+          for spec in json.loads(env["MODULES_JSON"]):
+              missing = set(spec.get("requires", [])) - checked
+              if missing:
+                  failures.append({"module": spec["name"], "error": "prerequisite failed", "missing": sorted(missing)})
+                  print(f"Skipped {spec['name']}: prerequisite failed {sorted(missing)}", flush=True)
+                  continue
+              try:
+                  receipt["modules"].append(check_module(spec))
+                  checked.add(spec["name"])
+              except Exception as error:
+                  failures.append({"module": spec["name"], "error": str(error)})
+                  print(f"FAILED {spec['name']}: {error}", flush=True)
+          if failures:
+              receipt.update(result="incomplete_failed_checks", failures=failures)
+              (out / "partial-diagnostics.json").write_text(json.dumps(receipt, indent=2) + "\n")
+              raise SystemExit("One or more exact-source checks failed; no success receipt issued")
           receipt["result"] = "standalone_compile_and_axiom_checks_passed"
           raw = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
           (out / "receipt.json").write_bytes(raw)

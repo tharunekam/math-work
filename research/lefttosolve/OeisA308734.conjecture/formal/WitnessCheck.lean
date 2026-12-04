@@ -1,6 +1,11 @@
 import FormalConjectures.OEIS.«308734»
 import Mathlib
 
+/-! # Finite witness certificates for Sun's restricted four-square predicate
+
+Consecutive lists of explicit exponent and root tuples certify exact intervals.
+-/
+
 namespace A308734Research
 
 open OeisA308734
@@ -29,9 +34,12 @@ def checkFrom (lo : ℕ) : List Witness → Bool
 theorem witness_iff (n : ℕ) : A n ↔ ∃ w : Witness, w.check n = true := by
   constructor
   · rintro ⟨a, b, c, d, x, y, h⟩
-    exact ⟨⟨a, b, c, d, x, y⟩, by simpa [Witness.check, Witness.value] using h⟩
+    refine ⟨⟨a, b, c, d, x, y⟩, ?_⟩
+    apply decide_eq_true
+    exact h
   · rintro ⟨w, hw⟩
-    exact ⟨w.a, w.b, w.c, w.d, w.x, w.y, by simpa [Witness.check, Witness.value] using hw⟩
+    have hv : n = w.value := of_decide_eq_true hw
+    exact ⟨w.a, w.b, w.c, w.d, w.x, w.y, hv⟩
 
 /-- Every entry of a passing list proves the original predicate at its position. -/
 theorem checkFrom_sound {lo : ℕ} {ws : List Witness} (h : checkFrom lo ws = true)
