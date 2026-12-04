@@ -1,0 +1,331 @@
+{
+  "kind": "bounded_clause_derived_prefix_pilot_preflight",
+  "created_utc": "2026-12-04T21:05:04.904085+00:00",
+  "all_preflight_checks_passed": true,
+  "source_policy_passed": true,
+  "driver_request_consistency_passed": true,
+  "exact_source_hashes_sizes_and_git_blobs_passed": true,
+  "import_topology_and_candidate_gate_passed": true,
+  "audit_inventory_passed": true,
+  "workflow_yaml_and_finalizer_python_passed": true,
+  "shell_syntax_passed": true,
+  "fresh_serial_compilation_policy_passed": true,
+  "accepted_rss_monitor_adaptation_verified": true,
+  "synthetic_rss_guard_integration_check": {
+    "used_lean": false,
+    "configured_test_guard_kib": 1,
+    "production_guard_kib": 6000000,
+    "stopped_for": "process_rss_limit",
+    "observed_peak_rss_kib": 308,
+    "kernel_compile_success": false,
+    "fresh_process_invoked": true,
+    "unaccepted_object_quarantined": false,
+    "stopped_object_absent_from_build": true
+  },
+  "exact_archive_input_plan_and_probe_regeneration_passed": true,
+  "generation_elapsed_seconds": {
+    "input": 8.872526907000065,
+    "prefix": 0.9834078069998213
+  },
+  "complete_gap_free_plan_rows": 53840,
+  "complete_plan_blocks": 215,
+  "pilot_rows": 623,
+  "module_count": 19,
+  "theorem_count": 116,
+  "new_theorem_count": 8,
+  "dependency_theorem_count": 108,
+  "expected_audit_source_sha256": "af3a7b7aebdb73558e56bcae71d0b5ec3b156574039e3dfda3ec3ecb83a44af5",
+  "modules": [
+    {
+      "name": "CatalogRupCore",
+      "bytes": 5809,
+      "sha256": "db29a5f0c8e10a3c101cb788fa34e486505ef219640289b35d0fb615dbce7862",
+      "git_blob": "5c5f17e55289e7019f83867514ba3bba454c79db",
+      "theorems": 8,
+      "imports": [
+        "Std.Sat.CNF",
+        "Mathlib.Data.Nat.Bitwise"
+      ]
+    },
+    {
+      "name": "CatalogRup35Review",
+      "bytes": 1990,
+      "sha256": "2fcfe5d94731846c07e1166517f31db0d562f4ea0cd829674ac3deb7e1dcc771",
+      "git_blob": "05941f294d8d22428d914459d79ce56944ef3d58",
+      "theorems": 2,
+      "imports": [
+        "CatalogRupCore"
+      ]
+    },
+    {
+      "name": "Geometry35",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "git_blob": "7051cd52fca1778f2b19182c39df9c31f0e1c47e",
+      "theorems": 23,
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ]
+    },
+    {
+      "name": "Sinz35",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "git_blob": "9ffe805e2fd88dc5b54cea06b5d3e84267732bdc",
+      "theorems": 7,
+      "imports": [
+        "Geometry35"
+      ]
+    },
+    {
+      "name": "Encoding35",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "git_blob": "74f0fab5cc2cab044d96ac8cd901acb81f871601",
+      "theorems": 7,
+      "imports": [
+        "Sinz35"
+      ]
+    },
+    {
+      "name": "Component35Review",
+      "bytes": 2684,
+      "sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+      "git_blob": "94af9296a1b38af7279089e78e2be61fb53f5d6e",
+      "theorems": 3,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "name": "Projection35Review",
+      "bytes": 5589,
+      "sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+      "git_blob": "e15a3fbe12e3f7eceaf7a8bfa44a26da0797b160",
+      "theorems": 8,
+      "imports": [
+        "Geometry35",
+        "Component35Review"
+      ]
+    },
+    {
+      "name": "RegionEncoding35Review",
+      "bytes": 7923,
+      "sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+      "git_blob": "2f4d2306466815181ed94d15fa4ed4bdcedf584d",
+      "theorems": 5,
+      "imports": [
+        "Projection35Review",
+        "Encoding35"
+      ]
+    },
+    {
+      "name": "ConcreteCatalog35Review",
+      "bytes": 8657,
+      "sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+      "git_blob": "206ade4e3df93404d57f00f86fe9b8873a769cba",
+      "theorems": 11,
+      "imports": [
+        "RegionEncoding35Review"
+      ]
+    },
+    {
+      "name": "CornerIncidenceReview",
+      "bytes": 11019,
+      "sha256": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4",
+      "git_blob": "5cab1cea745e5d23e62405222b4c1116d9242da7",
+      "theorems": 21,
+      "imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ]
+    },
+    {
+      "name": "CatalogInput35",
+      "bytes": 1675191,
+      "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+      "git_blob": "615cfb7ddcafe04adc105c40309a4fa9c7cd5b75",
+      "theorems": 0,
+      "imports": [
+        "CatalogRup35Review"
+      ]
+    },
+    {
+      "name": "CornerPrefixRowReview",
+      "bytes": 2570,
+      "sha256": "cc163a0718c202966f9d5f83f8c1072db8bae14c71effcda3eb16ad9e8bb70b1",
+      "git_blob": "96ac6f55c7e4010a6665079e1c730db3470871ea",
+      "theorems": 1,
+      "imports": [
+        "CornerIncidenceReview",
+        "CatalogRup35Review"
+      ]
+    },
+    {
+      "name": "CornerSlotDecodeReview",
+      "bytes": 2649,
+      "sha256": "4f972d832847f5ee3ecd3f519e4b147f3b96c91fb79e9fd26cf85bf70e6e1b78",
+      "git_blob": "51d7f53fec2f2f9836a7ed3f8c456e389555016d",
+      "theorems": 6,
+      "imports": [
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.SplitIfs"
+      ]
+    },
+    {
+      "name": "CornerFastIncidenceReview",
+      "bytes": 4866,
+      "sha256": "06f54624c175dee8e86efa8714bbe6a756293fcd1cdb1058c88f6a5aac958616",
+      "git_blob": "117fc367c5de3d46fda56744d85234885db06f07",
+      "theorems": 6,
+      "imports": [
+        "CornerPrefixRowReview",
+        "CornerSlotDecodeReview"
+      ]
+    },
+    {
+      "name": "CornerClauseWitnessReview",
+      "bytes": 1418,
+      "sha256": "86ed09a995f4aa3f32485e074da8326288dcfa586c9188d59395d64d97547b97",
+      "git_blob": "843a953a4e00dea86ae0a73ab7961e169fbde259",
+      "theorems": 1,
+      "imports": [
+        "CornerFastIncidenceReview"
+      ]
+    },
+    {
+      "name": "CornerDerivedPrefixReview",
+      "bytes": 886,
+      "sha256": "258190c1df277d7bc5d64815f91cbfc8b8969c454d5c67dc3118bec0ad989787",
+      "git_blob": "6542d30fc3e0ea72a2eb1b5614a8c85281f79adc",
+      "theorems": 1,
+      "imports": [
+        "CornerClauseWitnessReview",
+        "CatalogInput35"
+      ]
+    },
+    {
+      "name": "CornerDerivedPrefixCoverProbeReview",
+      "bytes": 750,
+      "sha256": "17697992bc92f80e64ebf423f6d1ffbef785cc7faa64262c819c5fecab34e561",
+      "git_blob": "09ff95bc187f63da22e43a40629d8e552e8b4124",
+      "theorems": 2,
+      "imports": [
+        "CornerDerivedPrefixReview"
+      ]
+    },
+    {
+      "name": "CornerDerivedPrefixInteriorProbeReview",
+      "bytes": 761,
+      "sha256": "498167caa81ac2a15bbe1933441daac164f01f4feb52248b3dd7b8fed0bd218d",
+      "git_blob": "be075de01a7155029c4c8ad16686819b924c50b6",
+      "theorems": 2,
+      "imports": [
+        "CornerDerivedPrefixReview"
+      ]
+    },
+    {
+      "name": "CornerDerivedPrefixExteriorProbeReview",
+      "bytes": 761,
+      "sha256": "86885fd260d109941e35b1903b59f4122d4e5099488f6dccd9c06c26a7140379",
+      "git_blob": "c3d1c81439f58d01e4cc74d93ed9b87922dd4b6a",
+      "theorems": 2,
+      "imports": [
+        "CornerDerivedPrefixReview"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "path": "run_hosted.py",
+      "bytes": 39132,
+      "sha256": "771bcae9af112ac30bc72608a6ac871a71869aae8080b2b1c3e88b70cdbb8eb6",
+      "git_blob": "9d576893c5297f73302ce72266ed609f06fa93dd"
+    },
+    {
+      "path": "run_hosted.sh",
+      "bytes": 7873,
+      "sha256": "aa09995ce24c7b7621013d8774dff8f65ec28bfd3df39fb771b245d314eedd5a",
+      "git_blob": "e454b158f1d6a5929e29bc98db5176ef2f93da5e"
+    },
+    {
+      "path": "helper-request.json",
+      "bytes": 39979,
+      "sha256": "d4b5c9b3862eb23d200f8a653a472d83a394a89ad14c734f197d361c1b1fa2d8",
+      "git_blob": "822218b592d6919a2f101f88f6a7ca85fcbc95f4"
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 9008,
+      "sha256": "02ceb21f873b43adb49dd57c3fd8311b7267e21a772958898fa35b602cc4b25f",
+      "git_blob": "e5c2a367e64ba1f09803acabe103ca881576899a"
+    },
+    {
+      "path": "build_certificate.py",
+      "bytes": 7723,
+      "sha256": "08a75da3d5a2ef58f2d72931063634e9514764c9db260814d472e9e5d3d98a49",
+      "git_blob": "0e4bc04a20b3c27e594dfb0044becc90d2e67696"
+    },
+    {
+      "path": "generate_prefix_pilot.py",
+      "bytes": 10022,
+      "sha256": "086acf1755ce94e2dcda643f30c2bc62b929d772bfb940e37a51e1e5ff68507b",
+      "git_blob": "0e310fd48d7d7447be58742eb877bf5db93cdce2"
+    },
+    {
+      "path": "prefix-interval-plan.json",
+      "bytes": 81552,
+      "sha256": "760e0fc0ff0cff1466228d30da23cdadb1a053d6711be77002c78f556e062fd7",
+      "git_blob": "729b72b08a125a6ee513959021414e0cc75cb4b7"
+    },
+    {
+      "path": "workflow.yml",
+      "bytes": 9870,
+      "sha256": "3be47ef9a578dec7a2b340def038c8e5db9525989ba3f6422598d1a9d118857e",
+      "git_blob": "23ed2681cbc357ce543710277241009bdd6d72b7"
+    },
+    {
+      "path": "reference/pinned-statement.lean",
+      "bytes": 2838,
+      "sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+      "git_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37"
+    },
+    {
+      "path": "reference/lake-manifest.json",
+      "bytes": 3152,
+      "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+      "git_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6"
+    },
+    {
+      "path": "reference/clause-witness-replay.py",
+      "bytes": 10217,
+      "sha256": "a0f08557b62d7d6b2c1b923134703928c62365683f13be92ab87895fcbd5a142",
+      "git_blob": "e94b398de6469e033c60c9bfb00a25671c1b71ce"
+    },
+    {
+      "path": "reference/accepted-rss-monitor.py",
+      "bytes": 27658,
+      "sha256": "590bf4c05d17e05758120da863781c2d4b73007b427851eed69f761e33214b84",
+      "git_blob": "ca65ba6767034f374625dc414078cd8680e841d5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4880,
+      "sha256": "8f0d7c083e80717ca7bbc622a79fe178f5d9cb84917c2f4b5e6706c042a7f1f0",
+      "git_blob": "31399a9f65359ecdb081d00b2a72de76db3c4a78"
+    },
+    {
+      "path": "preflight.py",
+      "bytes": 11977,
+      "sha256": "00432894e8618588148be5a73dff29168cc64bbb49a5abf6041356aa887525a6",
+      "git_blob": "f0965068111ff8c6cdca8c599dfb35ad35184746"
+    }
+  ],
+  "new_lean_modules_compiled": false,
+  "full_kernel_scan_launched": false,
+  "hosted_job_started": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "scope": "Executed source/data preparation and a synthetic non-Lean guard check only. No proof acceptance is claimed."
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "independent_sharded_catalog_reader_handoff",
+  "revision": 1,
+  "proof_scope": "Exact original 56519-clause catalog CNF, conditional on complete actual artifact verification; not official target acceptance",
+  "pinned_run": 47422269576,
+  "pinned_job": 145353592077,
+  "pinned_commit": "aa613ffbd9ef33b0ab94d2bd4fc0bbf2bb11e9e3",
+  "request_sha256": "ff6115b73aecc11ddd6252a13bbcc3db92a7c4c0572f5225687a04e38acd036e",
+  "packet_manifest_blob_sha": "a153953bb0f1b83fc5c07e3c90db181d74b1b4d9",
+  "packet_prefix": "verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-full-atomic-v1",
+  "required_inventory": {
+    "unique_declarations": 19927,
+    "raw_audit_reports": 20005,
+    "permitted_repeated_group_summaries": 78,
+    "positive_trace_steps": 19836,
+    "groups": 78,
+    "source_modules": 87,
+    "compiled_or_reused_proof_and_audit_outputs": 166
+  },
+  "files": [
+    {
+      "name": "sharded_catalog_reader.py",
+      "blob_sha": "0d1b60d72f621399a23855459d8867f338a972e4",
+      "bytes": 40819,
+      "sha256": "1bddd8dbc6d5167450c5122e69940e31988936767747bab80c9bf1ecb98261f0"
+    },
+    {
+      "name": "mixed_reuse_reader.py",
+      "blob_sha": "d8ff454f217cfa03f50e7c71e2446bbc02ebef17",
+      "bytes": 43874,
+      "sha256": "00690347f1392cf479d2a7fda6a7b6726f3cf8b47ef60814100d761604bedb21"
+    },
+    {
+      "name": "sharded_reader_preflight.py",
+      "blob_sha": "0b687ae8dad5a4ebf0bfa50c2249f5425223b9cd",
+      "bytes": 8775,
+      "sha256": "e7fda2f5044e7a703d5ea892c002ea7b3afc01eab1b235ee9cbd322ba7f334ce"
+    },
+    {
+      "name": "sharded-reader-preflight.json",
+      "blob_sha": "3ab7442ab0bdff315c0b11cef970dbcc42e72aa3",
+      "bytes": 1175,
+      "sha256": "d5914e749d98ff659249bb863bbd1951d240833c2dd1581028f136f56e3b81a2"
+    }
+  ],
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-catalog-full-atomic.yml",
+    "workflow_name": "C3333 complete atomic catalog refutation",
+    "job_name": "helpers",
+    "run_id": 47422269576,
+    "job_id": 145353592077,
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "preflight_passed": true,
+  "actual_complete_artifact_checked": false,
+  "reader_cli": "python3 sharded_catalog_reader.py --logs JOB_LOGS --packet PACKET_DIR --packet-manifest MANIFEST_JSON --run RUN_JSON --job JOB_JSON --identity IDENTITY_JSON --commit aa613ffbd9ef33b0ab94d2bd4fc0bbf2bb11e9e3 --output OUTPUT_DIR --artifacts ARTIFACT_METADATA_JSON --zip -",
+  "stdin_is_raw_zip": true,
+  "base_reader_must_be_sibling": true,
+  "required_packet_files": "The 18 files named by the frozen packet manifest whose paths begin with packet_prefix, materialized relative to that prefix; MANIFEST.json is supplied separately. The 19th manifest entry is the workflow outside that prefix and need not be materialized locally. Generated Lean sources are verified from the artifact.",
+  "raw_metadata_required": true,
+  "artifact_in_memory_api": "verify_artifact_bytes(ARCHIVE_BYTES, artifact_metadata, raw_receipt_bytes, receipt, request, profile, run, job, Path(packet_dir), static_files, prior, prior_table, prior_rows)",
+  "no_new_lean_execution": true,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "in_memory_cli_adapter": "Run reader.main() with normal CLI argv and --zip -, temporarily assigning sys.stdin = io.TextIOWrapper(io.BytesIO(ARCHIVE_BYTES)); restore sys.stdin and sys.argv afterward. No ZIP file is written. The public verify_artifact_bytes API is also available, but main combines receipt and artifact gates and preserves the raw receipt."
+}

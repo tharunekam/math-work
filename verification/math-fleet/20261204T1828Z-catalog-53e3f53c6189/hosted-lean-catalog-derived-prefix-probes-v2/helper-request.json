@@ -1,0 +1,909 @@
+{
+  "schema_version": 2,
+  "target": "oeis-a214294",
+  "packet_kind": "hosted_northwest_clause_derived_prefix_probes",
+  "packet_revision": 2,
+  "research_helpers_only": true,
+  "prepared_against_research_head": "8605e7bfe740b69e67df8c43e2d6fa9f6bf89deb",
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "new_theorem_count": 8,
+  "dependency_theorem_count": 108,
+  "total_theorem_count": 116,
+  "module_count": 19,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "new_modules_kernel_checked": false,
+  "hosted_job_started": false,
+  "modules": [
+    {
+      "name": "CatalogRupCore",
+      "source": "derived/CatalogRupCore.lean",
+      "bytes": 5809,
+      "sha256": "db29a5f0c8e10a3c101cb788fa34e486505ef219640289b35d0fb615dbce7862",
+      "declarations": [
+        "Packing35.CatalogRupCore.bit_inj",
+        "Packing35.CatalogRupCore.denied_mark",
+        "Packing35.CatalogRupCore.denied_start",
+        "Packing35.CatalogRupCore.go_sound",
+        "Packing35.CatalogRupCore.validStep_sound",
+        "Packing35.CatalogRupCore.scan_at",
+        "Packing35.CatalogRupCore.scan_append",
+        "Packing35.CatalogRupCore.impossible"
+      ],
+      "imports": [
+        "Std.Sat.CNF",
+        "Mathlib.Data.Nat.Bitwise"
+      ],
+      "local_imports": [],
+      "source_blob": "5c5f17e55289e7019f83867514ba3bba454c79db",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "db29a5f0c8e10a3c101cb788fa34e486505ef219640289b35d0fb615dbce7862",
+        "olean_sha256": "768e418df3d32ddf4f60ad30fe3aae511ea96b8936ab6f37b7a90b41f40141be",
+        "olean_bytes": 481184,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CatalogRup35Review",
+      "source": "derived/CatalogRup35Review.lean",
+      "bytes": 1990,
+      "sha256": "2fcfe5d94731846c07e1166517f31db0d562f4ea0cd829674ac3deb7e1dcc771",
+      "declarations": [
+        "Packing35.CatalogRupReview.step_sound",
+        "Packing35.CatalogRupReview.impossible"
+      ],
+      "imports": [
+        "CatalogRupCore"
+      ],
+      "local_imports": [
+        "CatalogRupCore"
+      ],
+      "source_blob": "05941f294d8d22428d914459d79ce56944ef3d58",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "2fcfe5d94731846c07e1166517f31db0d562f4ea0cd829674ac3deb7e1dcc771",
+        "olean_sha256": "5dc0a68a42b28b818625974de45bbda7b8c92289c45d01082ce15c7d0fa1fab7",
+        "olean_bytes": 163032,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "declarations": [
+        "Packing35.mem_board",
+        "Packing35.mem_shape",
+        "Packing35.vCells_card",
+        "Packing35.covered_subset",
+        "Packing35.cover_card",
+        "Packing35.area",
+        "Packing35.packing_subset",
+        "Packing35.exact_fifteen_subpacking",
+        "Packing35.anchor_orient_injective",
+        "Packing35.slot_inj",
+        "Packing35.slot_legal",
+        "Packing35.shape_representable",
+        "Packing35.select_compatible",
+        "Packing35.projection_covers",
+        "Packing35.projection_holes",
+        "Packing35.upper_of_finite_bound",
+        "Packing35.disproof_of_finite_bound",
+        "Packing35.disproof_of_exact_hole_refutation",
+        "Packing35.code_point",
+        "Packing35.point_inside",
+        "Packing35.pointCode_inj",
+        "Packing35.encodedHoles_card",
+        "Packing35.mem_encodedHoles"
+      ],
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "source_blob": "7051cd52fca1778f2b19182c39df9c31f0e1c47e",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+        "olean_sha256": "631a5dbd00a92dae711e06c0936c9bfbce12d50557937556217b67265a050240",
+        "olean_bytes": 989928,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "declarations": [
+        "Packing35.prefix_succ",
+        "Packing35.prefix_le_total",
+        "Packing35.prefix_mono_succ",
+        "Packing35.counter_seed",
+        "Packing35.counter_carry",
+        "Packing35.counter_step",
+        "Packing35.counter_overflow"
+      ],
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "source_blob": "9ffe805e2fd88dc5b54cea06b5d3e84267732bdc",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+        "olean_sha256": "fe999a6050a93c8e71ef82cd005e9e1f2ad0cd78c19ee5d2148512ade94f3ef5",
+        "olean_bytes": 125464,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "declarations": [
+        "Packing35.slotCode_lt",
+        "Packing35.slotCode_inj",
+        "Packing35.varCode_inj",
+        "Packing35.slotsAt_iff",
+        "Packing35.Primitive.physical",
+        "Packing35.formula_physical",
+        "Packing35.disproof_of_unsat"
+      ],
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ],
+      "source_blob": "74f0fab5cc2cab044d96ac8cd901acb81f871601",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+        "olean_sha256": "d9d1bd9e8f848cfebf4ff38c09e26b0cafedc6c645225857d0647163790bc286",
+        "olean_bytes": 1182376,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "Component35Review",
+      "source": "derived/Component35Review.lean",
+      "bytes": 2684,
+      "sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+      "declarations": [
+        "Packing35.ComponentReview.uncovered_of_closed_small",
+        "Packing35.ComponentReview.subset_holes_of_closed_small",
+        "Packing35.ComponentReview.impossible_of_catalog_separator"
+      ],
+      "imports": [
+        "Mathlib"
+      ],
+      "local_imports": [],
+      "source_blob": "94af9296a1b38af7279089e78e2be61fb53f5d6e",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+        "olean_sha256": "3ce95d4b8a4ed5c5da195178ae75dcb1f7924d438da93a72274cd1080e5df0a7",
+        "olean_bytes": 33672,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "Projection35Review",
+      "source": "derived/Projection35Review.lean",
+      "bytes": 5589,
+      "sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+      "declarations": [
+        "Packing35.ProjectionReview.project_subset",
+        "Packing35.ProjectionReview.project_isPacking",
+        "Packing35.ProjectionReview.project_covers",
+        "Packing35.ProjectionReview.regionHoles_eq",
+        "Packing35.ProjectionReview.packing_tile_size",
+        "Packing35.ProjectionReview.region_covered_or_hole",
+        "Packing35.ProjectionReview.region_hole_or_unique_tile",
+        "Packing35.ProjectionReview.impossible_of_physical_catalog_separator"
+      ],
+      "imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "local_imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "source_blob": "e15a3fbe12e3f7eceaf7a8bfa44a26da0797b160",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+        "olean_sha256": "edc18c85e342b0f4a40e4b5bbac250f88797f4a0747981fb23d33896d1e854bc",
+        "olean_bytes": 105696,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "RegionEncoding35Review",
+      "source": "derived/RegionEncoding35Review.lean",
+      "bytes": 7923,
+      "sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+      "declarations": [
+        "Packing35.RegionEncodingReview.project_tile_representable",
+        "Packing35.RegionEncodingReview.hole_value_iff",
+        "Packing35.RegionEncodingReview.Primitive.physical",
+        "Packing35.RegionEncodingReview.formula_physical",
+        "Packing35.RegionEncodingReview.physical_not_unsat_relabel"
+      ],
+      "imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "source_blob": "2f4d2306466815181ed94d15fa4ed4bdcedf584d",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+        "olean_sha256": "99cbd9d10604aaea89d5c6e7668a940a6e68191b68a74704bddbda44dad98ee3",
+        "olean_bytes": 408032,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "ConcreteCatalog35Review",
+      "source": "derived/ConcreteCatalog35Review.lean",
+      "bytes": 8657,
+      "sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+      "declarations": [
+        "Packing35.ConcreteCatalogReview.mem_allSlots",
+        "Packing35.ConcreteCatalogReview.quadrant_inside",
+        "Packing35.ConcreteCatalogReview.slot_inside",
+        "Packing35.ConcreteCatalogReview.no_cross_spans",
+        "Packing35.ConcreteCatalogReview.quadrant_meeting_split",
+        "Packing35.ConcreteCatalogReview.quadrant_catalog_complete",
+        "Packing35.ConcreteCatalogReview.quadrant_catalog_injective",
+        "Packing35.ConcreteCatalogReview.quadrant_formula_physical",
+        "Packing35.ConcreteCatalogReview.internalCode_injective",
+        "Packing35.ConcreteCatalogReview.holeCode_injective",
+        "Packing35.ConcreteCatalogReview.internalCode_ne_holeCode"
+      ],
+      "imports": [
+        "RegionEncoding35Review"
+      ],
+      "local_imports": [
+        "RegionEncoding35Review"
+      ],
+      "source_blob": "206ade4e3df93404d57f00f86fe9b8873a769cba",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+        "olean_sha256": "86a1d15bdfa0967f7d30efec2e9f6f912a4bfaa1941d82482d9cdf580cab8558",
+        "olean_bytes": 1555744,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CornerIncidenceReview",
+      "source": "derived/CornerIncidenceReview.lean",
+      "bytes": 11019,
+      "sha256": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4",
+      "declarations": [
+        "Packing35.CornerIncidenceReview.point_mem",
+        "Packing35.CornerIncidenceReview.nw_inside",
+        "Packing35.CornerIncidenceReview.selected_iff",
+        "Packing35.CornerIncidenceReview.slots_nodup",
+        "Packing35.CornerIncidenceReview.catalog_nodup",
+        "Packing35.CornerIncidenceReview.mem_catalog",
+        "Packing35.CornerIncidenceReview.catalog_length",
+        "Packing35.CornerIncidenceReview.shapeAt_injective",
+        "Packing35.CornerIncidenceReview.catalog_complete",
+        "Packing35.CornerIncidenceReview.tileCode_injective",
+        "Packing35.CornerIncidenceReview.holeCode_injective",
+        "Packing35.CornerIncidenceReview.tileCode_ne_holeCode",
+        "Packing35.CornerIncidenceReview.physical_tile",
+        "Packing35.CornerIncidenceReview.physical_hole",
+        "Packing35.CornerIncidenceReview.physical_hole_nw",
+        "Packing35.CornerIncidenceReview.Primitive.physical",
+        "Packing35.CornerIncidenceReview.tileCode_lt",
+        "Packing35.CornerIncidenceReview.holeCode_lt",
+        "Packing35.CornerIncidenceReview.Primitive.ids_bounded",
+        "Packing35.CornerIncidenceReview.Primitive.physical_extension",
+        "Packing35.CornerIncidenceReview.formula_physical"
+      ],
+      "imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ],
+      "local_imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ],
+      "source_blob": "5cab1cea745e5d23e62405222b4c1116d9242da7",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4",
+        "olean_sha256": "33078e926ad2468738795a8069b120de19464c09d7d7a2db1420d8466290af2d",
+        "olean_bytes": 717040,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CatalogInput35",
+      "source": "derived/CatalogInput35.lean",
+      "bytes": 1675191,
+      "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ],
+      "source_blob": null,
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+        "olean_sha256": "a483ea4e4a944703ecf5ac81ed5e0ff0b03779db7542fe335d8cb53d938f82f4",
+        "olean_bytes": 121532976,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CornerPrefixRowReview",
+      "source": "derived/CornerPrefixRowReview.lean",
+      "bytes": 2570,
+      "sha256": "cc163a0718c202966f9d5f83f8c1072db8bae14c71effcda3eb16ad9e8bb70b1",
+      "declarations": [
+        "Packing35.CornerPrefixRowReview.check_sound"
+      ],
+      "imports": [
+        "CornerIncidenceReview",
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CornerIncidenceReview",
+        "CatalogRup35Review"
+      ],
+      "source_blob": "96ac6f55c7e4010a6665079e1c730db3470871ea",
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "cc163a0718c202966f9d5f83f8c1072db8bae14c71effcda3eb16ad9e8bb70b1",
+        "olean_sha256": "31aacf9f8f46ac5703dc931988d38b3975137c1d3194af9ef6ad775ae40882cc",
+        "olean_bytes": 95616,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CornerSlotDecodeReview",
+      "source": "derived/CornerSlotDecodeReview.lean",
+      "bytes": 2649,
+      "sha256": "4f972d832847f5ee3ecd3f519e4b147f3b96c91fb79e9fd26cf85bf70e6e1b78",
+      "source_blob": "51d7f53fec2f2f9836a7ed3f8c456e389555016d",
+      "declarations": [
+        "Packing35.CornerSlotDecodeReview.rank_lt",
+        "Packing35.CornerSlotDecodeReview.decode_rank",
+        "Packing35.CornerSlotDecodeReview.decode_admissible",
+        "Packing35.CornerSlotDecodeReview.rank_decode",
+        "Packing35.CornerSlotDecodeReview.rank_injective",
+        "Packing35.CornerSlotDecodeReview.decode_injective"
+      ],
+      "imports": [
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "local_imports": [],
+      "role": "accepted_dependency_fresh_compile",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "4f972d832847f5ee3ecd3f519e4b147f3b96c91fb79e9fd26cf85bf70e6e1b78",
+        "olean_sha256": "b22cd1259c7845d36e26ed44d55050aa069a7efebf22db711a98e60a8def666f",
+        "olean_bytes": 847488,
+        "all_named_reports_allowed": true
+      },
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CornerFastIncidenceReview",
+      "source": "derived/CornerFastIncidenceReview.lean",
+      "bytes": 4866,
+      "sha256": "06f54624c175dee8e86efa8714bbe6a756293fcd1cdb1058c88f6a5aac958616",
+      "source_blob": "117fc367c5de3d46fda56744d85234885db06f07",
+      "declarations": [
+        "Packing35.CornerFastIncidenceReview.catalog_coordinates",
+        "Packing35.CornerFastIncidenceReview.coordinates_get",
+        "Packing35.CornerFastIncidenceReview.shapeAt_fast",
+        "Packing35.CornerFastIncidenceReview.fastValid_iff",
+        "Packing35.CornerFastIncidenceReview.fastClause_eq",
+        "Packing35.CornerFastIncidenceReview.fastCheck_sound"
+      ],
+      "imports": [
+        "CornerPrefixRowReview",
+        "CornerSlotDecodeReview"
+      ],
+      "local_imports": [
+        "CornerPrefixRowReview",
+        "CornerSlotDecodeReview"
+      ],
+      "role": "accepted_dependency_fresh_compile",
+      "compile_policy": "fresh",
+      "prior_evidence": {
+        "label": "whole_verified_accepted_fast_cover_helper_packet",
+        "run_id": 47418730806,
+        "evidence_commit": "9c2c993a1024c1e126e0eaa06d1c3d76d0fc5962",
+        "raw_receipt_blob": "c32aeb14bc5ef46c7c342a38a3c7453e88ce0e26",
+        "raw_receipt_sha256": "7cba971b9409626402b77bbbc6d44ec6c204e3c9256bc7c89240835cdf332900",
+        "artifact_integrity_blob": "c7be4cb7cd9470e5e3dec52e327b6f1e3cee827b",
+        "all_23_gates_readback_blob": "5426e2b33dfebb7a8a5ee61fc3674f542c88287b",
+        "artifact_id": 15884768715,
+        "artifact_zip_sha256": "791b5892bc063c569dc18288923eba5d84cf3c4410c09d0d8e442e285b736537",
+        "whole_request_passed": true,
+        "source_sha256": "06f54624c175dee8e86efa8714bbe6a756293fcd1cdb1058c88f6a5aac958616",
+        "olean_sha256": "741663ad766288ef8541b6a6a8c129facf17996b87d1a84ae58856d20e34f608",
+        "olean_bytes": 179864,
+        "all_named_reports_allowed": true
+      }
+    },
+    {
+      "name": "CornerClauseWitnessReview",
+      "source": "derived/CornerClauseWitnessReview.lean",
+      "bytes": 1418,
+      "sha256": "86ed09a995f4aa3f32485e074da8326288dcfa586c9188d59395d64d97547b97",
+      "source_blob": "843a953a4e00dea86ae0a73ab7961e169fbde259",
+      "declarations": [
+        "Packing35.CornerClauseWitnessReview.clauseCheck_sound"
+      ],
+      "imports": [
+        "CornerFastIncidenceReview"
+      ],
+      "local_imports": [
+        "CornerFastIncidenceReview"
+      ],
+      "role": "pending_clause_derived_witness_candidate",
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CornerDerivedPrefixReview",
+      "source": "derived/CornerDerivedPrefixReview.lean",
+      "bytes": 886,
+      "sha256": "258190c1df277d7bc5d64815f91cbfc8b8969c454d5c67dc3118bec0ad989787",
+      "source_blob": "6542d30fc3e0ea72a2eb1b5614a8c85281f79adc",
+      "declarations": [
+        "Packing35.CornerDerivedPrefixReview.scan_physical"
+      ],
+      "imports": [
+        "CornerClauseWitnessReview",
+        "CatalogInput35"
+      ],
+      "local_imports": [
+        "CornerClauseWitnessReview",
+        "CatalogInput35"
+      ],
+      "role": "pending_actual_row_semantic_bridge",
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CornerDerivedPrefixCoverProbeReview",
+      "source": "derived/CornerDerivedPrefixCoverProbeReview.lean",
+      "bytes": 750,
+      "sha256": "17697992bc92f80e64ebf423f6d1ffbef785cc7faa64262c819c5fecab34e561",
+      "source_blob": "09ff95bc187f63da22e43a40629d8e552e8b4124",
+      "declarations": [
+        "Packing35.CornerDerivedPrefixReview.checked_00060",
+        "Packing35.CornerDerivedPrefixReview.physical_00060"
+      ],
+      "imports": [
+        "CornerDerivedPrefixReview"
+      ],
+      "local_imports": [
+        "CornerDerivedPrefixReview"
+      ],
+      "role": "pending_bounded_prefix_pilot",
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CornerDerivedPrefixInteriorProbeReview",
+      "source": "derived/CornerDerivedPrefixInteriorProbeReview.lean",
+      "bytes": 761,
+      "sha256": "498167caa81ac2a15bbe1933441daac164f01f4feb52248b3dd7b8fed0bd218d",
+      "source_blob": "be075de01a7155029c4c8ad16686819b924c50b6",
+      "declarations": [
+        "Packing35.CornerDerivedPrefixReview.checked_28848",
+        "Packing35.CornerDerivedPrefixReview.physical_28848"
+      ],
+      "imports": [
+        "CornerDerivedPrefixReview"
+      ],
+      "local_imports": [
+        "CornerDerivedPrefixReview"
+      ],
+      "role": "pending_bounded_prefix_pilot",
+      "compile_policy": "fresh"
+    },
+    {
+      "name": "CornerDerivedPrefixExteriorProbeReview",
+      "source": "derived/CornerDerivedPrefixExteriorProbeReview.lean",
+      "bytes": 761,
+      "sha256": "86885fd260d109941e35b1903b59f4122d4e5099488f6dccd9c06c26a7140379",
+      "source_blob": "c3d1c81439f58d01e4cc74d93ed9b87922dd4b6a",
+      "declarations": [
+        "Packing35.CornerDerivedPrefixReview.checked_53424",
+        "Packing35.CornerDerivedPrefixReview.physical_53424"
+      ],
+      "imports": [
+        "CornerDerivedPrefixReview"
+      ],
+      "local_imports": [
+        "CornerDerivedPrefixReview"
+      ],
+      "role": "pending_bounded_prefix_pilot",
+      "compile_policy": "fresh"
+    }
+  ],
+  "resource_policy": {
+    "module_seconds": {
+      "CatalogRupCore": 180,
+      "CatalogRup35Review": 180,
+      "Geometry35": 180,
+      "Sinz35": 180,
+      "Encoding35": 180,
+      "Component35Review": 180,
+      "Projection35Review": 180,
+      "RegionEncoding35Review": 180,
+      "ConcreteCatalog35Review": 180,
+      "CornerIncidenceReview": 240,
+      "CatalogInput35": 180,
+      "CornerPrefixRowReview": 180,
+      "CornerSlotDecodeReview": 180,
+      "CornerFastIncidenceReview": 180,
+      "CornerClauseWitnessReview": 180,
+      "CornerDerivedPrefixReview": 180,
+      "CornerDerivedPrefixCoverProbeReview": 180,
+      "CornerDerivedPrefixInteriorProbeReview": 180,
+      "CornerDerivedPrefixExteriorProbeReview": 180
+    },
+    "global_source_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "global_seconds": 1500,
+    "memory": "6g",
+    "cpus": 2,
+    "lean_threads": 1,
+    "parallel_compiles": 1,
+    "process_rss_abort_kib": 6000000,
+    "sample_interval_seconds": 0.2,
+    "scheduling": "serial; failed clause-derived or generic bridge modules block every dependent probe; the three probes are independent of one another"
+  },
+  "publication": {
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "remote_packet": "verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-derived-prefix-probes-v2",
+    "workflow_path": ".github/workflows/c3333-catalog-derived-prefix-probes.yml",
+    "proposal_only": true
+  },
+  "generation": {
+    "generator_sha256": "08a75da3d5a2ef58f2d72931063634e9514764c9db260814d472e9e5d3d98a49",
+    "archive_path": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/certificates/c3333-catalog-review.tar.gz",
+    "archive_bytes": 3914109,
+    "archive_sha256": "aae7185f798d5be46e24f148c8d2940bc980be5f2a87d76aca851d80163e9612",
+    "required_generated_module": {
+      "name": "CatalogInput35",
+      "source": "derived/CatalogInput35.lean",
+      "bytes": 1675191,
+      "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ]
+    }
+  },
+  "schedule": [
+    "Regenerate the exact original input table and the exact interval plan / four new probe sources from pinned generators and archive.",
+    "Fresh-compile all 19 modules serially under 6 GiB / 2 CPUs / Lean -j1; no helper object reuse.",
+    "Compile and audit the clause-derived witness wrapper before treating its generic bridge or dependent probes as accepted.",
+    "Check only the three bounded intervals, recording elapsed time, sampled VmHWM, memory.events and the RSS guard outcome.",
+    "Audit all 116 requested names on success; retain explicitly partial diagnostics after any failure.",
+    "Keep full-prefix execution disabled. Use the measured blocks to choose later bounded batches covering all 215 intervals."
+  ],
+  "missing_obligation": "The remaining prefix blocks, complete suffix binding, complete concrete RUP replay and final A214294 statement require their own accepted evidence.",
+  "scope": "This packet checks three bounded portions (623 rows) of the actual original incidence prefix under full-footprint physical semantics, using clause-derived candidate words. The 215-interval plan covers all 53,840 indices as a preparation artifact; it is not a complete Lean prefix certificate. All objects are freshly compiled.",
+  "next_step_after_success": "Review all three real timing/RSS/guard results, preserve their exact accepted certificates, then schedule the remaining contiguous blocks in bounded serial batches. Compose all 215 closed scan certificates using CatalogRupCore.scan_append before claiming a full prefix.",
+  "compilation_mode": "fresh_source",
+  "binary_dependency_reuse": false,
+  "clause_derivation": {
+    "source_blob": "843a953a4e00dea86ae0a73ab7961e169fbde259",
+    "source_sha256": "86ed09a995f4aa3f32485e074da8326288dcfa586c9188d59395d64d97547b97",
+    "exact_archive_replay_receipt_blob": "003fc841ef6bf136697becf03d10976b6a7ff7df",
+    "semantic_gate": "Packing35.CornerFastIncidenceReview.fastCheck_sound",
+    "external_lean_witness_trie": false,
+    "prior_status": "uncompiled candidate; must pass its own source compile in this packet"
+  },
+  "pilot_modules": [
+    "CornerDerivedPrefixCoverProbeReview",
+    "CornerDerivedPrefixInteriorProbeReview",
+    "CornerDerivedPrefixExteriorProbeReview"
+  ],
+  "prefix_generation": {
+    "generator": "generate_prefix_pilot.py",
+    "bytes": 10022,
+    "sha256": "086acf1755ce94e2dcda643f30c2bc62b929d772bfb940e37a51e1e5ff68507b",
+    "git_blob": "0e310fd48d7d7447be58742eb877bf5db93cdce2",
+    "mirror": "reference/clause-witness-replay.py",
+    "mirror_sha256": "a0f08557b62d7d6b2c1b923134703928c62365683f13be92ab87895fcbd5a142",
+    "interval_plan": "prefix-interval-plan.json",
+    "interval_plan_bytes": 81552,
+    "interval_plan_sha256": "760e0fc0ff0cff1466228d30da23cdadb1a053d6711be77002c78f556e062fd7",
+    "generated_sources": {
+      "CornerDerivedPrefixReview": {
+        "bytes": 886,
+        "sha256": "258190c1df277d7bc5d64815f91cbfc8b8969c454d5c67dc3118bec0ad989787"
+      },
+      "CornerDerivedPrefixCoverProbeReview": {
+        "bytes": 750,
+        "sha256": "17697992bc92f80e64ebf423f6d1ffbef785cc7faa64262c819c5fecab34e561"
+      },
+      "CornerDerivedPrefixInteriorProbeReview": {
+        "bytes": 761,
+        "sha256": "498167caa81ac2a15bbe1933441daac164f01f4feb52248b3dd7b8fed0bd218d"
+      },
+      "CornerDerivedPrefixExteriorProbeReview": {
+        "bytes": 761,
+        "sha256": "86885fd260d109941e35b1903b59f4122d4e5099488f6dccd9c06c26a7140379"
+      }
+    }
+  },
+  "full_prefix_plan": {
+    "rows": 53840,
+    "blocks": 215,
+    "max_rows_per_block": 256,
+    "max_covers_per_block": 3,
+    "selected_pilots": {
+      "cover_dense": {
+        "number": 1,
+        "start": 60,
+        "count": 111,
+        "end_exclusive": 171,
+        "covers": 3,
+        "conflicts": 84,
+        "tile_holes": 24,
+        "max_cover_literals": 9,
+        "exterior_only_conflicts": 0,
+        "cover_rows": [
+          61,
+          98,
+          135
+        ],
+        "certificate_name": "Packing35.CornerDerivedPrefixReview.checked_00060",
+        "pilot_module": "CornerDerivedPrefixCoverProbeReview"
+      },
+      "interior": {
+        "number": 117,
+        "start": 28848,
+        "count": 256,
+        "end_exclusive": 29104,
+        "covers": 3,
+        "conflicts": 225,
+        "tile_holes": 28,
+        "max_cover_literals": 21,
+        "exterior_only_conflicts": 2,
+        "cover_rows": [
+          28853,
+          28890,
+          28969
+        ],
+        "certificate_name": "Packing35.CornerDerivedPrefixReview.checked_28848",
+        "pilot_module": "CornerDerivedPrefixInteriorProbeReview"
+      },
+      "exterior": {
+        "number": 213,
+        "start": 53424,
+        "count": 256,
+        "end_exclusive": 53680,
+        "covers": 0,
+        "conflicts": 256,
+        "tile_holes": 0,
+        "max_cover_literals": 0,
+        "exterior_only_conflicts": 165,
+        "cover_rows": [],
+        "certificate_name": "Packing35.CornerDerivedPrefixReview.checked_53424",
+        "pilot_module": "CornerDerivedPrefixExteriorProbeReview"
+      }
+    },
+    "selected_pilot_rows": 623,
+    "full_scan_execution_enabled": false,
+    "full_prefix_kernel_checked": false
+  },
+  "rss_monitor": {
+    "origin_run_id": 47417252507,
+    "origin_source_blob": "ca65ba6767034f374625dc414078cd8680e841d5",
+    "origin_source_sha256": "590bf4c05d17e05758120da863781c2d4b73007b427851eed69f761e33214b84",
+    "source": "/proc/<lean-pid>/status VmHWM",
+    "sample_interval_seconds": 0.2,
+    "guard_kib": 6000000,
+    "termination": "SIGTERM to process group, then SIGKILL after 2 seconds if needed",
+    "measurement_limit": "Greatest observed process high-water RSS; a peak after the final sample may be missed. Container OOM and memory.events remain independent diagnostics.",
+    "parallel_headroom_claimed": false,
+    "origin_serial_guard_kib": 4500000,
+    "guard_adjustment": {
+      "prior_prefix_run": 47423807134,
+      "prior_receipt_blob": "a3f7e0d74aa09de79800e6a3513c71567f7de381",
+      "observed_dependency_peaks_kib": {
+        "Geometry35": 5420428,
+        "Component35Review": 5393724
+      },
+      "prior_stop_reason": "process_rss_limit before any new proof ran",
+      "hard_container_limit_kib": 6291456,
+      "proof_granularity_changed": false
+    }
+  },
+  "guard_only_retry": {
+    "source_commit": "1675395c48242cdd675f39368a4eea004e976634",
+    "raw_receipt_blob": "a3f7e0d74aa09de79800e6a3513c71567f7de381",
+    "raw_receipt_sha256": "bd506ecd81bfc90c129c3976c013c6fb959609c3aec28b484272c02617b47bf9",
+    "prior_guard_kib": 4500000,
+    "new_guard_kib": 6000000,
+    "all_19_lean_source_hashes_unchanged": true,
+    "all_intervals_unchanged": true,
+    "all_probe_caps_unchanged": true,
+    "serial_execution": true
+  }
+}
