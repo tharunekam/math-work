@@ -1,0 +1,6076 @@
+{
+  "schema_version": 3,
+  "target": "oeis-a214294",
+  "packet_kind": "hosted_northwest_catalog_atomic_pilots",
+  "packet_revision": 1,
+  "research_helpers_only": true,
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "full_catalog_refutation_kernel_checked": false,
+  "new_theorem_count": 34,
+  "dependency_theorem_count": 12,
+  "total_theorem_count": 46,
+  "modules": [
+    {
+      "name": "CatalogRupCore",
+      "source": "derived/CatalogRupCore.lean",
+      "bytes": 5809,
+      "sha256": "db29a5f0c8e10a3c101cb788fa34e486505ef219640289b35d0fb615dbce7862",
+      "declarations": [
+        "Packing35.CatalogRupCore.bit_inj",
+        "Packing35.CatalogRupCore.denied_mark",
+        "Packing35.CatalogRupCore.denied_start",
+        "Packing35.CatalogRupCore.go_sound",
+        "Packing35.CatalogRupCore.validStep_sound",
+        "Packing35.CatalogRupCore.scan_at",
+        "Packing35.CatalogRupCore.scan_append",
+        "Packing35.CatalogRupCore.impossible"
+      ],
+      "imports": [
+        "Std.Sat.CNF",
+        "Mathlib.Data.Nat.Bitwise"
+      ],
+      "local_imports": [],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogRup35Review",
+      "source": "derived/CatalogRup35Review.lean",
+      "bytes": 1990,
+      "sha256": "2fcfe5d94731846c07e1166517f31db0d562f4ea0cd829674ac3deb7e1dcc771",
+      "declarations": [
+        "Packing35.CatalogRupReview.step_sound",
+        "Packing35.CatalogRupReview.impossible"
+      ],
+      "imports": [
+        "CatalogRupCore"
+      ],
+      "local_imports": [
+        "CatalogRupCore"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogInput35",
+      "source": "derived/CatalogInput35.lean",
+      "bytes": 1675191,
+      "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogDerived35",
+      "source": "derived/CatalogDerived35.lean",
+      "bytes": 1730674,
+      "sha256": "5debb87362576706056338c44603cc6a6874adfacbbc9a68b2c36b091430784c",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogHints35",
+      "source": "derived/CatalogHints35.lean",
+      "bytes": 5483685,
+      "sha256": "20ffc64b670f059ffedce8c541df9b10aeccb121f486b2482e7a78ddca9a1242",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogDatabase35",
+      "source": "derived/CatalogDatabase35.lean",
+      "bytes": 390,
+      "sha256": "11060a53b96148db52edb8f6f178dbd9d1e2ae1634efa2d7817681dd8422be1c",
+      "declarations": [],
+      "imports": [
+        "CatalogInput35",
+        "CatalogDerived35",
+        "CatalogHints35"
+      ],
+      "local_imports": [
+        "CatalogInput35",
+        "CatalogDerived35",
+        "CatalogHints35"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogProbeFirst35",
+      "source": "derived/CatalogProbeFirst35.lean",
+      "bytes": 306,
+      "sha256": "0a6bded881ab9983bdc1197d29ee6bc89f21064ce5c4655b1bd2ab5a6dd5663e",
+      "declarations": [
+        "Packing35.CatalogRupReview.probe_first"
+      ],
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogProbeWorst35",
+      "source": "derived/CatalogProbeWorst35.lean",
+      "bytes": 306,
+      "sha256": "7f85f85c5790d2b2e331678bfd441c129b2c554eb3225b5677dd8c77b2ebe1b8",
+      "declarations": [
+        "Packing35.CatalogRupReview.probe_worst"
+      ],
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogPilotAtomicSingle",
+      "source": "derived/CatalogPilotAtomicSingle.lean",
+      "bytes": 322,
+      "sha256": "36cdbeb76f2a5a97c289bd53a123ab5ece87298e70ce0ebf3c89376f8729c628",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.atomic_single_16595"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogPilotAtomicMulti",
+      "source": "derived/CatalogPilotAtomicMulti.lean",
+      "bytes": 8238,
+      "sha256": "a3c4fd77b96feed6cbd0882e07fccb03ac05891fb22313a08db1a014933930c6",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.atomic_multi_12384",
+        "Packing35.CatalogRupReview.atomic_multi_12385",
+        "Packing35.CatalogRupReview.atomic_multi_12386",
+        "Packing35.CatalogRupReview.atomic_multi_12387",
+        "Packing35.CatalogRupReview.atomic_multi_12388",
+        "Packing35.CatalogRupReview.atomic_multi_12389",
+        "Packing35.CatalogRupReview.atomic_multi_12390",
+        "Packing35.CatalogRupReview.atomic_multi_12391",
+        "Packing35.CatalogRupReview.atomic_multi_12392",
+        "Packing35.CatalogRupReview.atomic_multi_12393",
+        "Packing35.CatalogRupReview.atomic_multi_12394",
+        "Packing35.CatalogRupReview.atomic_multi_12395",
+        "Packing35.CatalogRupReview.atomic_multi_12396",
+        "Packing35.CatalogRupReview.atomic_multi_12397",
+        "Packing35.CatalogRupReview.atomic_multi_12398",
+        "Packing35.CatalogRupReview.atomic_multi_12399",
+        "Packing35.CatalogRupReview.atomic_multi_12400",
+        "Packing35.CatalogRupReview.atomic_multi_12401",
+        "Packing35.CatalogRupReview.atomic_multi_12402",
+        "Packing35.CatalogRupReview.atomic_multi_12403",
+        "Packing35.CatalogRupReview.atomic_multi_12404",
+        "Packing35.CatalogRupReview.atomic_multi_12405",
+        "Packing35.CatalogRupReview.atomic_multi_12406",
+        "Packing35.CatalogRupReview.atomic_multi_12407",
+        "Packing35.CatalogRupReview.atomic_multi_12408",
+        "Packing35.CatalogRupReview.atomic_multi_12409",
+        "Packing35.CatalogRupReview.atomic_multi_12410",
+        "Packing35.CatalogRupReview.atomic_multi_12411",
+        "Packing35.CatalogRupReview.atomic_multi_12412",
+        "Packing35.CatalogRupReview.atomic_multi_12413",
+        "Packing35.CatalogRupReview.atomic_multi_12414",
+        "Packing35.CatalogRupReview.atomic_multi_12415",
+        "Packing35.CatalogRupReview.atomic_multi_composed"
+      ],
+      "execution_kind": "fresh_compile"
+    }
+  ],
+  "resource_policy": {
+    "global_seconds": 480,
+    "audit_reserve_seconds": 90,
+    "parallel_proof_groups": 0,
+    "parallel_pilot_compiles": 1,
+    "memory": "6g",
+    "cpus": 2,
+    "process_rss_abort_kib": 4500000,
+    "possible_two_worker_rss_kib": 2200000,
+    "module_seconds": {
+      "CatalogRupCore": 0,
+      "CatalogRup35Review": 0,
+      "CatalogInput35": 0,
+      "CatalogDerived35": 0,
+      "CatalogHints35": 0,
+      "CatalogDatabase35": 0,
+      "CatalogProbeFirst35": 0,
+      "CatalogProbeWorst35": 0,
+      "CatalogPilotAtomicSingle": 90,
+      "CatalogPilotAtomicMulti": 240
+    }
+  },
+  "reuse": {
+    "run_id": 47405204675,
+    "job_id": 145293814551,
+    "artifact_id": 15878942896,
+    "evidence_commit": "11d05b8c7337e60e56504abecbd3c007f1759811",
+    "zip_bytes": 69577286,
+    "zip_sha256": "0877018afcee963ef87d64b567173ba3eb3dac56163d9d74b5539a8746249c16",
+    "receipt_bytes": 19746,
+    "receipt_sha256": "e72955d82779adf99dfe57bce0b62b109c352c34fa158fc63b637a4b4b0b0364",
+    "reference_integrity_sha256": "08b5eba38955711125964ebd2413f95f37fea79b34a76c5c076ccd5d1b2bb7b1",
+    "request_sha256": "353a00803db8f9d7681adfb245df4ec3153f2019ede7c37d80edcdd33bbea334",
+    "driver_sha256": "daa9b5b06d4d2c15a3ca5ebcd49f7830bce86c141c355a10fbbe700ab97119f6",
+    "shell_sha256": "fe691785a5e3de072be55432d0cb001bb3012556968c14ae30a5b5866c99a7d0",
+    "module_names": [
+      "CatalogRupCore",
+      "CatalogRup35Review",
+      "CatalogInput35",
+      "CatalogDerived35",
+      "CatalogHints35",
+      "CatalogDatabase35",
+      "CatalogProbeFirst35",
+      "CatalogProbeWorst35"
+    ],
+    "olean_sha256": {
+      "CatalogRupCore": "768e418df3d32ddf4f60ad30fe3aae511ea96b8936ab6f37b7a90b41f40141be",
+      "CatalogRup35Review": "5dc0a68a42b28b818625974de45bbda7b8c92289c45d01082ce15c7d0fa1fab7",
+      "CatalogInput35": "a483ea4e4a944703ecf5ac81ed5e0ff0b03779db7542fe335d8cb53d938f82f4",
+      "CatalogDerived35": "abdf7d36f8ffc05f554e22b06d022f140d7df51178913018c2884aaf442f77af",
+      "CatalogHints35": "ae7b462ac16dc5a9bd5627831ada26ac003641f7f8d19bf2f73051c6dbdb566e",
+      "CatalogDatabase35": "36efa3a74d5e6bdb6bd7209fb3c38387d0e3fd73fbfbc30943858d03fb32f1cc",
+      "CatalogProbeFirst35": "21af7a77a7a84874900d47c54d67fac2721db9bf479159fd5e488744af2427dc",
+      "CatalogProbeWorst35": "420f6e51f9438fd3467344d96ce2b38f1a5ab3b73eac60c0e077760f3877520d"
+    }
+  },
+  "generation": {
+    "base_generator_sha256": "08a75da3d5a2ef58f2d72931063634e9514764c9db260814d472e9e5d3d98a49",
+    "archive_path": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/certificates/c3333-catalog-review.tar.gz",
+    "archive_bytes": 3914109,
+    "archive_sha256": "aae7185f798d5be46e24f148c8d2940bc980be5f2a87d76aca851d80163e9612",
+    "manifest": {
+      "mode": "bounded_atomic_pilots",
+      "archive_sha256": "aae7185f798d5be46e24f148c8d2940bc980be5f2a87d76aca851d80163e9612",
+      "cnf_sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839",
+      "lrat_sha256": "cf02ae24978ef32d7808d20ee6757ee9ac489f734fa608b233b90973a06a2cce",
+      "input_clauses": 56519,
+      "derived_clauses": 19836,
+      "hints": 1183030,
+      "final_dense_index": 76354,
+      "original_empty_id": 95902,
+      "literal_width": 13,
+      "hint_width": 17,
+      "length_width": 16,
+      "positive_monotone_replay_passed": true,
+      "all_entry_roundtrips_passed": true,
+      "kernel_checked": false,
+      "official_checked": false,
+      "full_root_accepted": false,
+      "ordered_modules": [
+        "CatalogRupCore",
+        "CatalogRup35Review",
+        "CatalogInput35",
+        "CatalogDerived35",
+        "CatalogHints35",
+        "CatalogDatabase35",
+        "CatalogProbeFirst35",
+        "CatalogProbeWorst35",
+        "CatalogPilotAtomicSingle",
+        "CatalogPilotAtomicMulti"
+      ],
+      "required_reports": [
+        "Packing35.CatalogRupReview.step_sound",
+        "Packing35.CatalogRupReview.impossible",
+        "Packing35.CatalogRupReview.probe_first",
+        "Packing35.CatalogRupReview.probe_worst",
+        "Packing35.CatalogRupReview.atomic_single_16595",
+        "Packing35.CatalogRupReview.atomic_multi_12384",
+        "Packing35.CatalogRupReview.atomic_multi_12385",
+        "Packing35.CatalogRupReview.atomic_multi_12386",
+        "Packing35.CatalogRupReview.atomic_multi_12387",
+        "Packing35.CatalogRupReview.atomic_multi_12388",
+        "Packing35.CatalogRupReview.atomic_multi_12389",
+        "Packing35.CatalogRupReview.atomic_multi_12390",
+        "Packing35.CatalogRupReview.atomic_multi_12391",
+        "Packing35.CatalogRupReview.atomic_multi_12392",
+        "Packing35.CatalogRupReview.atomic_multi_12393",
+        "Packing35.CatalogRupReview.atomic_multi_12394",
+        "Packing35.CatalogRupReview.atomic_multi_12395",
+        "Packing35.CatalogRupReview.atomic_multi_12396",
+        "Packing35.CatalogRupReview.atomic_multi_12397",
+        "Packing35.CatalogRupReview.atomic_multi_12398",
+        "Packing35.CatalogRupReview.atomic_multi_12399",
+        "Packing35.CatalogRupReview.atomic_multi_12400",
+        "Packing35.CatalogRupReview.atomic_multi_12401",
+        "Packing35.CatalogRupReview.atomic_multi_12402",
+        "Packing35.CatalogRupReview.atomic_multi_12403",
+        "Packing35.CatalogRupReview.atomic_multi_12404",
+        "Packing35.CatalogRupReview.atomic_multi_12405",
+        "Packing35.CatalogRupReview.atomic_multi_12406",
+        "Packing35.CatalogRupReview.atomic_multi_12407",
+        "Packing35.CatalogRupReview.atomic_multi_12408",
+        "Packing35.CatalogRupReview.atomic_multi_12409",
+        "Packing35.CatalogRupReview.atomic_multi_12410",
+        "Packing35.CatalogRupReview.atomic_multi_12411",
+        "Packing35.CatalogRupReview.atomic_multi_12412",
+        "Packing35.CatalogRupReview.atomic_multi_12413",
+        "Packing35.CatalogRupReview.atomic_multi_12414",
+        "Packing35.CatalogRupReview.atomic_multi_12415",
+        "Packing35.CatalogRupReview.atomic_multi_composed"
+      ],
+      "chunks": [
+        {
+          "start": 16595,
+          "dense_start": 73114,
+          "count": 1,
+          "hints": 1186,
+          "original_first": 87594,
+          "original_last": 87594
+        },
+        {
+          "start": 12384,
+          "dense_start": 68903,
+          "count": 32,
+          "hints": 9425,
+          "original_first": 80008,
+          "original_last": 80041
+        }
+      ],
+      "files": {
+        "CatalogInput35.lean": {
+          "bytes": 1675191,
+          "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f"
+        },
+        "CatalogDerived35.lean": {
+          "bytes": 1730674,
+          "sha256": "5debb87362576706056338c44603cc6a6874adfacbbc9a68b2c36b091430784c"
+        },
+        "CatalogHints35.lean": {
+          "bytes": 5483685,
+          "sha256": "20ffc64b670f059ffedce8c541df9b10aeccb121f486b2482e7a78ddca9a1242"
+        },
+        "CatalogDatabase35.lean": {
+          "bytes": 390,
+          "sha256": "11060a53b96148db52edb8f6f178dbd9d1e2ae1634efa2d7817681dd8422be1c"
+        },
+        "CatalogProbeFirst35.lean": {
+          "bytes": 306,
+          "sha256": "0a6bded881ab9983bdc1197d29ee6bc89f21064ce5c4655b1bd2ab5a6dd5663e"
+        },
+        "CatalogProbeWorst35.lean": {
+          "bytes": 306,
+          "sha256": "7f85f85c5790d2b2e331678bfd441c129b2c554eb3225b5677dd8c77b2ebe1b8"
+        },
+        "CatalogPilotAtomicSingle.lean": {
+          "bytes": 322,
+          "sha256": "36cdbeb76f2a5a97c289bd53a123ab5ece87298e70ce0ebf3c89376f8729c628"
+        },
+        "CatalogPilotAtomicMulti.lean": {
+          "bytes": 8238,
+          "sha256": "a3c4fd77b96feed6cbd0882e07fccb03ac05891fb22313a08db1a014933930c6"
+        }
+      },
+      "pilot_modules": [
+        {
+          "module": "CatalogPilotAtomicSingle",
+          "steps": [
+            {
+              "start": 16595,
+              "dense_start": 73114,
+              "count": 1,
+              "hints": 1186,
+              "original_first": 87594,
+              "original_last": 87594
+            }
+          ],
+          "chunks": [
+            {
+              "start": 16595,
+              "dense_start": 73114,
+              "count": 1,
+              "hints": 1186,
+              "original_first": 87594,
+              "original_last": 87594
+            }
+          ],
+          "hints": 1186,
+          "declarations": [
+            "Packing35.CatalogRupReview.atomic_single_16595"
+          ],
+          "symbolic_composition": false
+        },
+        {
+          "module": "CatalogPilotAtomicMulti",
+          "steps": [
+            {
+              "start": 12384,
+              "dense_start": 68903,
+              "count": 1,
+              "hints": 362,
+              "original_first": 80008,
+              "original_last": 80008
+            },
+            {
+              "start": 12385,
+              "dense_start": 68904,
+              "count": 1,
+              "hints": 556,
+              "original_first": 80009,
+              "original_last": 80009
+            },
+            {
+              "start": 12386,
+              "dense_start": 68905,
+              "count": 1,
+              "hints": 276,
+              "original_first": 80010,
+              "original_last": 80010
+            },
+            {
+              "start": 12387,
+              "dense_start": 68906,
+              "count": 1,
+              "hints": 308,
+              "original_first": 80011,
+              "original_last": 80011
+            },
+            {
+              "start": 12388,
+              "dense_start": 68907,
+              "count": 1,
+              "hints": 328,
+              "original_first": 80012,
+              "original_last": 80012
+            },
+            {
+              "start": 12389,
+              "dense_start": 68908,
+              "count": 1,
+              "hints": 728,
+              "original_first": 80013,
+              "original_last": 80013
+            },
+            {
+              "start": 12390,
+              "dense_start": 68909,
+              "count": 1,
+              "hints": 278,
+              "original_first": 80014,
+              "original_last": 80014
+            },
+            {
+              "start": 12391,
+              "dense_start": 68910,
+              "count": 1,
+              "hints": 258,
+              "original_first": 80015,
+              "original_last": 80015
+            },
+            {
+              "start": 12392,
+              "dense_start": 68911,
+              "count": 1,
+              "hints": 244,
+              "original_first": 80016,
+              "original_last": 80016
+            },
+            {
+              "start": 12393,
+              "dense_start": 68912,
+              "count": 1,
+              "hints": 290,
+              "original_first": 80017,
+              "original_last": 80017
+            },
+            {
+              "start": 12394,
+              "dense_start": 68913,
+              "count": 1,
+              "hints": 156,
+              "original_first": 80019,
+              "original_last": 80019
+            },
+            {
+              "start": 12395,
+              "dense_start": 68914,
+              "count": 1,
+              "hints": 294,
+              "original_first": 80020,
+              "original_last": 80020
+            },
+            {
+              "start": 12396,
+              "dense_start": 68915,
+              "count": 1,
+              "hints": 359,
+              "original_first": 80021,
+              "original_last": 80021
+            },
+            {
+              "start": 12397,
+              "dense_start": 68916,
+              "count": 1,
+              "hints": 285,
+              "original_first": 80022,
+              "original_last": 80022
+            },
+            {
+              "start": 12398,
+              "dense_start": 68917,
+              "count": 1,
+              "hints": 292,
+              "original_first": 80023,
+              "original_last": 80023
+            },
+            {
+              "start": 12399,
+              "dense_start": 68918,
+              "count": 1,
+              "hints": 138,
+              "original_first": 80024,
+              "original_last": 80024
+            },
+            {
+              "start": 12400,
+              "dense_start": 68919,
+              "count": 1,
+              "hints": 280,
+              "original_first": 80025,
+              "original_last": 80025
+            },
+            {
+              "start": 12401,
+              "dense_start": 68920,
+              "count": 1,
+              "hints": 295,
+              "original_first": 80026,
+              "original_last": 80026
+            },
+            {
+              "start": 12402,
+              "dense_start": 68921,
+              "count": 1,
+              "hints": 195,
+              "original_first": 80027,
+              "original_last": 80027
+            },
+            {
+              "start": 12403,
+              "dense_start": 68922,
+              "count": 1,
+              "hints": 298,
+              "original_first": 80028,
+              "original_last": 80028
+            },
+            {
+              "start": 12404,
+              "dense_start": 68923,
+              "count": 1,
+              "hints": 311,
+              "original_first": 80029,
+              "original_last": 80029
+            },
+            {
+              "start": 12405,
+              "dense_start": 68924,
+              "count": 1,
+              "hints": 375,
+              "original_first": 80030,
+              "original_last": 80030
+            },
+            {
+              "start": 12406,
+              "dense_start": 68925,
+              "count": 1,
+              "hints": 207,
+              "original_first": 80032,
+              "original_last": 80032
+            },
+            {
+              "start": 12407,
+              "dense_start": 68926,
+              "count": 1,
+              "hints": 255,
+              "original_first": 80033,
+              "original_last": 80033
+            },
+            {
+              "start": 12408,
+              "dense_start": 68927,
+              "count": 1,
+              "hints": 284,
+              "original_first": 80034,
+              "original_last": 80034
+            },
+            {
+              "start": 12409,
+              "dense_start": 68928,
+              "count": 1,
+              "hints": 248,
+              "original_first": 80035,
+              "original_last": 80035
+            },
+            {
+              "start": 12410,
+              "dense_start": 68929,
+              "count": 1,
+              "hints": 352,
+              "original_first": 80036,
+              "original_last": 80036
+            },
+            {
+              "start": 12411,
+              "dense_start": 68930,
+              "count": 1,
+              "hints": 4,
+              "original_first": 80037,
+              "original_last": 80037
+            },
+            {
+              "start": 12412,
+              "dense_start": 68931,
+              "count": 1,
+              "hints": 417,
+              "original_first": 80038,
+              "original_last": 80038
+            },
+            {
+              "start": 12413,
+              "dense_start": 68932,
+              "count": 1,
+              "hints": 296,
+              "original_first": 80039,
+              "original_last": 80039
+            },
+            {
+              "start": 12414,
+              "dense_start": 68933,
+              "count": 1,
+              "hints": 186,
+              "original_first": 80040,
+              "original_last": 80040
+            },
+            {
+              "start": 12415,
+              "dense_start": 68934,
+              "count": 1,
+              "hints": 270,
+              "original_first": 80041,
+              "original_last": 80041
+            }
+          ],
+          "chunks": [
+            {
+              "start": 12384,
+              "dense_start": 68903,
+              "count": 32,
+              "hints": 9425,
+              "original_first": 80008,
+              "original_last": 80041
+            }
+          ],
+          "hints": 9425,
+          "declarations": [
+            "Packing35.CatalogRupReview.atomic_multi_12384",
+            "Packing35.CatalogRupReview.atomic_multi_12385",
+            "Packing35.CatalogRupReview.atomic_multi_12386",
+            "Packing35.CatalogRupReview.atomic_multi_12387",
+            "Packing35.CatalogRupReview.atomic_multi_12388",
+            "Packing35.CatalogRupReview.atomic_multi_12389",
+            "Packing35.CatalogRupReview.atomic_multi_12390",
+            "Packing35.CatalogRupReview.atomic_multi_12391",
+            "Packing35.CatalogRupReview.atomic_multi_12392",
+            "Packing35.CatalogRupReview.atomic_multi_12393",
+            "Packing35.CatalogRupReview.atomic_multi_12394",
+            "Packing35.CatalogRupReview.atomic_multi_12395",
+            "Packing35.CatalogRupReview.atomic_multi_12396",
+            "Packing35.CatalogRupReview.atomic_multi_12397",
+            "Packing35.CatalogRupReview.atomic_multi_12398",
+            "Packing35.CatalogRupReview.atomic_multi_12399",
+            "Packing35.CatalogRupReview.atomic_multi_12400",
+            "Packing35.CatalogRupReview.atomic_multi_12401",
+            "Packing35.CatalogRupReview.atomic_multi_12402",
+            "Packing35.CatalogRupReview.atomic_multi_12403",
+            "Packing35.CatalogRupReview.atomic_multi_12404",
+            "Packing35.CatalogRupReview.atomic_multi_12405",
+            "Packing35.CatalogRupReview.atomic_multi_12406",
+            "Packing35.CatalogRupReview.atomic_multi_12407",
+            "Packing35.CatalogRupReview.atomic_multi_12408",
+            "Packing35.CatalogRupReview.atomic_multi_12409",
+            "Packing35.CatalogRupReview.atomic_multi_12410",
+            "Packing35.CatalogRupReview.atomic_multi_12411",
+            "Packing35.CatalogRupReview.atomic_multi_12412",
+            "Packing35.CatalogRupReview.atomic_multi_12413",
+            "Packing35.CatalogRupReview.atomic_multi_12414",
+            "Packing35.CatalogRupReview.atomic_multi_12415",
+            "Packing35.CatalogRupReview.atomic_multi_composed"
+          ],
+          "symbolic_composition": true
+        }
+      ],
+      "candidate_partition": {
+        "chunk_size": 32,
+        "chunk_count": 620,
+        "positive_additions": 19836,
+        "hints": 1183030,
+        "kernel_checked": false,
+        "all_chunks": [
+          {
+            "start": 0,
+            "dense_start": 56519,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56520,
+            "original_last": 56563
+          },
+          {
+            "start": 32,
+            "dense_start": 56551,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56564,
+            "original_last": 56599
+          },
+          {
+            "start": 64,
+            "dense_start": 56583,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56600,
+            "original_last": 56635
+          },
+          {
+            "start": 96,
+            "dense_start": 56615,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56636,
+            "original_last": 56668
+          },
+          {
+            "start": 128,
+            "dense_start": 56647,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56669,
+            "original_last": 56701
+          },
+          {
+            "start": 160,
+            "dense_start": 56679,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56702,
+            "original_last": 56736
+          },
+          {
+            "start": 192,
+            "dense_start": 56711,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56737,
+            "original_last": 56771
+          },
+          {
+            "start": 224,
+            "dense_start": 56743,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56772,
+            "original_last": 56807
+          },
+          {
+            "start": 256,
+            "dense_start": 56775,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56809,
+            "original_last": 56846
+          },
+          {
+            "start": 288,
+            "dense_start": 56807,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56847,
+            "original_last": 56887
+          },
+          {
+            "start": 320,
+            "dense_start": 56839,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56888,
+            "original_last": 56937
+          },
+          {
+            "start": 352,
+            "dense_start": 56871,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56938,
+            "original_last": 56980
+          },
+          {
+            "start": 384,
+            "dense_start": 56903,
+            "count": 32,
+            "hints": 64,
+            "original_first": 56983,
+            "original_last": 57035
+          },
+          {
+            "start": 416,
+            "dense_start": 56935,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57036,
+            "original_last": 57074
+          },
+          {
+            "start": 448,
+            "dense_start": 56967,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57075,
+            "original_last": 57123
+          },
+          {
+            "start": 480,
+            "dense_start": 56999,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57127,
+            "original_last": 57169
+          },
+          {
+            "start": 512,
+            "dense_start": 57031,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57170,
+            "original_last": 57213
+          },
+          {
+            "start": 544,
+            "dense_start": 57063,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57214,
+            "original_last": 57260
+          },
+          {
+            "start": 576,
+            "dense_start": 57095,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57261,
+            "original_last": 57307
+          },
+          {
+            "start": 608,
+            "dense_start": 57127,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57309,
+            "original_last": 57359
+          },
+          {
+            "start": 640,
+            "dense_start": 57159,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57360,
+            "original_last": 57415
+          },
+          {
+            "start": 672,
+            "dense_start": 57191,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57417,
+            "original_last": 57470
+          },
+          {
+            "start": 704,
+            "dense_start": 57223,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57471,
+            "original_last": 57542
+          },
+          {
+            "start": 736,
+            "dense_start": 57255,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57549,
+            "original_last": 57625
+          },
+          {
+            "start": 768,
+            "dense_start": 57287,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57633,
+            "original_last": 57709
+          },
+          {
+            "start": 800,
+            "dense_start": 57319,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57710,
+            "original_last": 57813
+          },
+          {
+            "start": 832,
+            "dense_start": 57351,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57817,
+            "original_last": 57902
+          },
+          {
+            "start": 864,
+            "dense_start": 57383,
+            "count": 32,
+            "hints": 64,
+            "original_first": 57909,
+            "original_last": 58021
+          },
+          {
+            "start": 896,
+            "dense_start": 57415,
+            "count": 32,
+            "hints": 64,
+            "original_first": 58029,
+            "original_last": 58150
+          },
+          {
+            "start": 928,
+            "dense_start": 57447,
+            "count": 32,
+            "hints": 64,
+            "original_first": 58153,
+            "original_last": 58265
+          },
+          {
+            "start": 960,
+            "dense_start": 57479,
+            "count": 32,
+            "hints": 206,
+            "original_first": 58277,
+            "original_last": 58366
+          },
+          {
+            "start": 992,
+            "dense_start": 57511,
+            "count": 32,
+            "hints": 433,
+            "original_first": 58367,
+            "original_last": 58672
+          },
+          {
+            "start": 1024,
+            "dense_start": 57543,
+            "count": 32,
+            "hints": 479,
+            "original_first": 58673,
+            "original_last": 58744
+          },
+          {
+            "start": 1056,
+            "dense_start": 57575,
+            "count": 32,
+            "hints": 699,
+            "original_first": 58745,
+            "original_last": 58798
+          },
+          {
+            "start": 1088,
+            "dense_start": 57607,
+            "count": 32,
+            "hints": 1296,
+            "original_first": 58809,
+            "original_last": 59070
+          },
+          {
+            "start": 1120,
+            "dense_start": 57639,
+            "count": 32,
+            "hints": 617,
+            "original_first": 59073,
+            "original_last": 59111
+          },
+          {
+            "start": 1152,
+            "dense_start": 57671,
+            "count": 32,
+            "hints": 953,
+            "original_first": 59112,
+            "original_last": 59168
+          },
+          {
+            "start": 1184,
+            "dense_start": 57703,
+            "count": 32,
+            "hints": 978,
+            "original_first": 59169,
+            "original_last": 59205
+          },
+          {
+            "start": 1216,
+            "dense_start": 57735,
+            "count": 32,
+            "hints": 1389,
+            "original_first": 59206,
+            "original_last": 59248
+          },
+          {
+            "start": 1248,
+            "dense_start": 57767,
+            "count": 32,
+            "hints": 1369,
+            "original_first": 59249,
+            "original_last": 59285
+          },
+          {
+            "start": 1280,
+            "dense_start": 57799,
+            "count": 32,
+            "hints": 1551,
+            "original_first": 59286,
+            "original_last": 59322
+          },
+          {
+            "start": 1312,
+            "dense_start": 57831,
+            "count": 32,
+            "hints": 1634,
+            "original_first": 59323,
+            "original_last": 59356
+          },
+          {
+            "start": 1344,
+            "dense_start": 57863,
+            "count": 32,
+            "hints": 1472,
+            "original_first": 59357,
+            "original_last": 59441
+          },
+          {
+            "start": 1376,
+            "dense_start": 57895,
+            "count": 32,
+            "hints": 634,
+            "original_first": 59445,
+            "original_last": 59513
+          },
+          {
+            "start": 1408,
+            "dense_start": 57927,
+            "count": 32,
+            "hints": 795,
+            "original_first": 59514,
+            "original_last": 59581
+          },
+          {
+            "start": 1440,
+            "dense_start": 57959,
+            "count": 32,
+            "hints": 893,
+            "original_first": 59582,
+            "original_last": 59713
+          },
+          {
+            "start": 1472,
+            "dense_start": 57991,
+            "count": 32,
+            "hints": 1050,
+            "original_first": 59714,
+            "original_last": 59757
+          },
+          {
+            "start": 1504,
+            "dense_start": 58023,
+            "count": 32,
+            "hints": 1125,
+            "original_first": 59758,
+            "original_last": 59807
+          },
+          {
+            "start": 1536,
+            "dense_start": 58055,
+            "count": 32,
+            "hints": 905,
+            "original_first": 59809,
+            "original_last": 59852
+          },
+          {
+            "start": 1568,
+            "dense_start": 58087,
+            "count": 32,
+            "hints": 2107,
+            "original_first": 59854,
+            "original_last": 59897
+          },
+          {
+            "start": 1600,
+            "dense_start": 58119,
+            "count": 32,
+            "hints": 1214,
+            "original_first": 59898,
+            "original_last": 59934
+          },
+          {
+            "start": 1632,
+            "dense_start": 58151,
+            "count": 32,
+            "hints": 880,
+            "original_first": 59935,
+            "original_last": 59990
+          },
+          {
+            "start": 1664,
+            "dense_start": 58183,
+            "count": 32,
+            "hints": 419,
+            "original_first": 59992,
+            "original_last": 60257
+          },
+          {
+            "start": 1696,
+            "dense_start": 58215,
+            "count": 32,
+            "hints": 829,
+            "original_first": 60261,
+            "original_last": 60324
+          },
+          {
+            "start": 1728,
+            "dense_start": 58247,
+            "count": 32,
+            "hints": 919,
+            "original_first": 60325,
+            "original_last": 60361
+          },
+          {
+            "start": 1760,
+            "dense_start": 58279,
+            "count": 32,
+            "hints": 1413,
+            "original_first": 60362,
+            "original_last": 60395
+          },
+          {
+            "start": 1792,
+            "dense_start": 58311,
+            "count": 32,
+            "hints": 2317,
+            "original_first": 60396,
+            "original_last": 60463
+          },
+          {
+            "start": 1824,
+            "dense_start": 58343,
+            "count": 32,
+            "hints": 530,
+            "original_first": 60464,
+            "original_last": 60578
+          },
+          {
+            "start": 1856,
+            "dense_start": 58375,
+            "count": 32,
+            "hints": 560,
+            "original_first": 60579,
+            "original_last": 60670
+          },
+          {
+            "start": 1888,
+            "dense_start": 58407,
+            "count": 32,
+            "hints": 1102,
+            "original_first": 60671,
+            "original_last": 60734
+          },
+          {
+            "start": 1920,
+            "dense_start": 58439,
+            "count": 32,
+            "hints": 623,
+            "original_first": 60735,
+            "original_last": 60886
+          },
+          {
+            "start": 1952,
+            "dense_start": 58471,
+            "count": 32,
+            "hints": 2285,
+            "original_first": 60887,
+            "original_last": 60938
+          },
+          {
+            "start": 1984,
+            "dense_start": 58503,
+            "count": 32,
+            "hints": 1187,
+            "original_first": 60939,
+            "original_last": 61022
+          },
+          {
+            "start": 2016,
+            "dense_start": 58535,
+            "count": 32,
+            "hints": 803,
+            "original_first": 61024,
+            "original_last": 61114
+          },
+          {
+            "start": 2048,
+            "dense_start": 58567,
+            "count": 32,
+            "hints": 1757,
+            "original_first": 61131,
+            "original_last": 61188
+          },
+          {
+            "start": 2080,
+            "dense_start": 58599,
+            "count": 32,
+            "hints": 2028,
+            "original_first": 61189,
+            "original_last": 61225
+          },
+          {
+            "start": 2112,
+            "dense_start": 58631,
+            "count": 32,
+            "hints": 3148,
+            "original_first": 61226,
+            "original_last": 61267
+          },
+          {
+            "start": 2144,
+            "dense_start": 58663,
+            "count": 32,
+            "hints": 2599,
+            "original_first": 61268,
+            "original_last": 61306
+          },
+          {
+            "start": 2176,
+            "dense_start": 58695,
+            "count": 32,
+            "hints": 1237,
+            "original_first": 61307,
+            "original_last": 61350
+          },
+          {
+            "start": 2208,
+            "dense_start": 58727,
+            "count": 32,
+            "hints": 1952,
+            "original_first": 61351,
+            "original_last": 61384
+          },
+          {
+            "start": 2240,
+            "dense_start": 58759,
+            "count": 32,
+            "hints": 1352,
+            "original_first": 61385,
+            "original_last": 61426
+          },
+          {
+            "start": 2272,
+            "dense_start": 58791,
+            "count": 32,
+            "hints": 1423,
+            "original_first": 61427,
+            "original_last": 61476
+          },
+          {
+            "start": 2304,
+            "dense_start": 58823,
+            "count": 32,
+            "hints": 2558,
+            "original_first": 61477,
+            "original_last": 61509
+          },
+          {
+            "start": 2336,
+            "dense_start": 58855,
+            "count": 32,
+            "hints": 1859,
+            "original_first": 61510,
+            "original_last": 61544
+          },
+          {
+            "start": 2368,
+            "dense_start": 58887,
+            "count": 32,
+            "hints": 4238,
+            "original_first": 61545,
+            "original_last": 61623
+          },
+          {
+            "start": 2400,
+            "dense_start": 58919,
+            "count": 32,
+            "hints": 1810,
+            "original_first": 61624,
+            "original_last": 61657
+          },
+          {
+            "start": 2432,
+            "dense_start": 58951,
+            "count": 32,
+            "hints": 1319,
+            "original_first": 61658,
+            "original_last": 61709
+          },
+          {
+            "start": 2464,
+            "dense_start": 58983,
+            "count": 32,
+            "hints": 1031,
+            "original_first": 61710,
+            "original_last": 61771
+          },
+          {
+            "start": 2496,
+            "dense_start": 59015,
+            "count": 32,
+            "hints": 619,
+            "original_first": 61772,
+            "original_last": 61826
+          },
+          {
+            "start": 2528,
+            "dense_start": 59047,
+            "count": 32,
+            "hints": 1744,
+            "original_first": 61827,
+            "original_last": 61867
+          },
+          {
+            "start": 2560,
+            "dense_start": 59079,
+            "count": 32,
+            "hints": 903,
+            "original_first": 61868,
+            "original_last": 61914
+          },
+          {
+            "start": 2592,
+            "dense_start": 59111,
+            "count": 32,
+            "hints": 2033,
+            "original_first": 61915,
+            "original_last": 61946
+          },
+          {
+            "start": 2624,
+            "dense_start": 59143,
+            "count": 32,
+            "hints": 1757,
+            "original_first": 61947,
+            "original_last": 61986
+          },
+          {
+            "start": 2656,
+            "dense_start": 59175,
+            "count": 32,
+            "hints": 580,
+            "original_first": 62001,
+            "original_last": 62111
+          },
+          {
+            "start": 2688,
+            "dense_start": 59207,
+            "count": 32,
+            "hints": 1388,
+            "original_first": 62112,
+            "original_last": 62184
+          },
+          {
+            "start": 2720,
+            "dense_start": 59239,
+            "count": 32,
+            "hints": 1020,
+            "original_first": 62185,
+            "original_last": 62299
+          },
+          {
+            "start": 2752,
+            "dense_start": 59271,
+            "count": 32,
+            "hints": 973,
+            "original_first": 62300,
+            "original_last": 62394
+          },
+          {
+            "start": 2784,
+            "dense_start": 59303,
+            "count": 32,
+            "hints": 1287,
+            "original_first": 62397,
+            "original_last": 62442
+          },
+          {
+            "start": 2816,
+            "dense_start": 59335,
+            "count": 32,
+            "hints": 1633,
+            "original_first": 62443,
+            "original_last": 62477
+          },
+          {
+            "start": 2848,
+            "dense_start": 59367,
+            "count": 32,
+            "hints": 2982,
+            "original_first": 62478,
+            "original_last": 62512
+          },
+          {
+            "start": 2880,
+            "dense_start": 59399,
+            "count": 32,
+            "hints": 1204,
+            "original_first": 62513,
+            "original_last": 62591
+          },
+          {
+            "start": 2912,
+            "dense_start": 59431,
+            "count": 32,
+            "hints": 1233,
+            "original_first": 62592,
+            "original_last": 62628
+          },
+          {
+            "start": 2944,
+            "dense_start": 59463,
+            "count": 32,
+            "hints": 1271,
+            "original_first": 62629,
+            "original_last": 62663
+          },
+          {
+            "start": 2976,
+            "dense_start": 59495,
+            "count": 32,
+            "hints": 1428,
+            "original_first": 62664,
+            "original_last": 62700
+          },
+          {
+            "start": 3008,
+            "dense_start": 59527,
+            "count": 32,
+            "hints": 1105,
+            "original_first": 62701,
+            "original_last": 62744
+          },
+          {
+            "start": 3040,
+            "dense_start": 59559,
+            "count": 32,
+            "hints": 2926,
+            "original_first": 62747,
+            "original_last": 62784
+          },
+          {
+            "start": 3072,
+            "dense_start": 59591,
+            "count": 32,
+            "hints": 2409,
+            "original_first": 62786,
+            "original_last": 62822
+          },
+          {
+            "start": 3104,
+            "dense_start": 59623,
+            "count": 32,
+            "hints": 1446,
+            "original_first": 62823,
+            "original_last": 62863
+          },
+          {
+            "start": 3136,
+            "dense_start": 59655,
+            "count": 32,
+            "hints": 1303,
+            "original_first": 62868,
+            "original_last": 62912
+          },
+          {
+            "start": 3168,
+            "dense_start": 59687,
+            "count": 32,
+            "hints": 1770,
+            "original_first": 62913,
+            "original_last": 62946
+          },
+          {
+            "start": 3200,
+            "dense_start": 59719,
+            "count": 32,
+            "hints": 2192,
+            "original_first": 62947,
+            "original_last": 62990
+          },
+          {
+            "start": 3232,
+            "dense_start": 59751,
+            "count": 32,
+            "hints": 2478,
+            "original_first": 62991,
+            "original_last": 63031
+          },
+          {
+            "start": 3264,
+            "dense_start": 59783,
+            "count": 32,
+            "hints": 1833,
+            "original_first": 63032,
+            "original_last": 63122
+          },
+          {
+            "start": 3296,
+            "dense_start": 59815,
+            "count": 32,
+            "hints": 1460,
+            "original_first": 63123,
+            "original_last": 63184
+          },
+          {
+            "start": 3328,
+            "dense_start": 59847,
+            "count": 32,
+            "hints": 603,
+            "original_first": 63187,
+            "original_last": 63237
+          },
+          {
+            "start": 3360,
+            "dense_start": 59879,
+            "count": 32,
+            "hints": 728,
+            "original_first": 63239,
+            "original_last": 63319
+          },
+          {
+            "start": 3392,
+            "dense_start": 59911,
+            "count": 32,
+            "hints": 968,
+            "original_first": 63320,
+            "original_last": 63513
+          },
+          {
+            "start": 3424,
+            "dense_start": 59943,
+            "count": 32,
+            "hints": 1007,
+            "original_first": 63514,
+            "original_last": 63546
+          },
+          {
+            "start": 3456,
+            "dense_start": 59975,
+            "count": 32,
+            "hints": 1283,
+            "original_first": 63547,
+            "original_last": 63606
+          },
+          {
+            "start": 3488,
+            "dense_start": 60007,
+            "count": 32,
+            "hints": 1609,
+            "original_first": 63607,
+            "original_last": 63647
+          },
+          {
+            "start": 3520,
+            "dense_start": 60039,
+            "count": 32,
+            "hints": 1909,
+            "original_first": 63650,
+            "original_last": 63685
+          },
+          {
+            "start": 3552,
+            "dense_start": 60071,
+            "count": 32,
+            "hints": 2239,
+            "original_first": 63686,
+            "original_last": 63720
+          },
+          {
+            "start": 3584,
+            "dense_start": 60103,
+            "count": 32,
+            "hints": 1151,
+            "original_first": 63721,
+            "original_last": 63777
+          },
+          {
+            "start": 3616,
+            "dense_start": 60135,
+            "count": 32,
+            "hints": 2083,
+            "original_first": 63779,
+            "original_last": 63852
+          },
+          {
+            "start": 3648,
+            "dense_start": 60167,
+            "count": 32,
+            "hints": 1166,
+            "original_first": 63853,
+            "original_last": 63884
+          },
+          {
+            "start": 3680,
+            "dense_start": 60199,
+            "count": 32,
+            "hints": 1762,
+            "original_first": 63885,
+            "original_last": 63988
+          },
+          {
+            "start": 3712,
+            "dense_start": 60231,
+            "count": 32,
+            "hints": 1451,
+            "original_first": 63989,
+            "original_last": 64028
+          },
+          {
+            "start": 3744,
+            "dense_start": 60263,
+            "count": 32,
+            "hints": 1930,
+            "original_first": 64029,
+            "original_last": 64067
+          },
+          {
+            "start": 3776,
+            "dense_start": 60295,
+            "count": 32,
+            "hints": 1712,
+            "original_first": 64068,
+            "original_last": 64107
+          },
+          {
+            "start": 3808,
+            "dense_start": 60327,
+            "count": 32,
+            "hints": 1422,
+            "original_first": 64108,
+            "original_last": 64140
+          },
+          {
+            "start": 3840,
+            "dense_start": 60359,
+            "count": 32,
+            "hints": 1457,
+            "original_first": 64141,
+            "original_last": 64177
+          },
+          {
+            "start": 3872,
+            "dense_start": 60391,
+            "count": 32,
+            "hints": 1397,
+            "original_first": 64178,
+            "original_last": 64221
+          },
+          {
+            "start": 3904,
+            "dense_start": 60423,
+            "count": 32,
+            "hints": 1991,
+            "original_first": 64222,
+            "original_last": 64254
+          },
+          {
+            "start": 3936,
+            "dense_start": 60455,
+            "count": 32,
+            "hints": 2545,
+            "original_first": 64255,
+            "original_last": 64299
+          },
+          {
+            "start": 3968,
+            "dense_start": 60487,
+            "count": 32,
+            "hints": 2823,
+            "original_first": 64300,
+            "original_last": 64341
+          },
+          {
+            "start": 4000,
+            "dense_start": 60519,
+            "count": 32,
+            "hints": 1190,
+            "original_first": 64342,
+            "original_last": 64400
+          },
+          {
+            "start": 4032,
+            "dense_start": 60551,
+            "count": 32,
+            "hints": 3436,
+            "original_first": 64401,
+            "original_last": 64475
+          },
+          {
+            "start": 4064,
+            "dense_start": 60583,
+            "count": 32,
+            "hints": 2942,
+            "original_first": 64476,
+            "original_last": 64507
+          },
+          {
+            "start": 4096,
+            "dense_start": 60615,
+            "count": 32,
+            "hints": 1147,
+            "original_first": 64508,
+            "original_last": 64728
+          },
+          {
+            "start": 4128,
+            "dense_start": 60647,
+            "count": 32,
+            "hints": 617,
+            "original_first": 64729,
+            "original_last": 64900
+          },
+          {
+            "start": 4160,
+            "dense_start": 60679,
+            "count": 32,
+            "hints": 1041,
+            "original_first": 64910,
+            "original_last": 65087
+          },
+          {
+            "start": 4192,
+            "dense_start": 60711,
+            "count": 32,
+            "hints": 901,
+            "original_first": 65088,
+            "original_last": 65196
+          },
+          {
+            "start": 4224,
+            "dense_start": 60743,
+            "count": 32,
+            "hints": 346,
+            "original_first": 65197,
+            "original_last": 65396
+          },
+          {
+            "start": 4256,
+            "dense_start": 60775,
+            "count": 32,
+            "hints": 1289,
+            "original_first": 65403,
+            "original_last": 65535
+          },
+          {
+            "start": 4288,
+            "dense_start": 60807,
+            "count": 32,
+            "hints": 914,
+            "original_first": 65537,
+            "original_last": 65588
+          },
+          {
+            "start": 4320,
+            "dense_start": 60839,
+            "count": 32,
+            "hints": 1261,
+            "original_first": 65589,
+            "original_last": 65653
+          },
+          {
+            "start": 4352,
+            "dense_start": 60871,
+            "count": 32,
+            "hints": 1474,
+            "original_first": 65654,
+            "original_last": 65692
+          },
+          {
+            "start": 4384,
+            "dense_start": 60903,
+            "count": 32,
+            "hints": 1690,
+            "original_first": 65693,
+            "original_last": 65727
+          },
+          {
+            "start": 4416,
+            "dense_start": 60935,
+            "count": 32,
+            "hints": 1560,
+            "original_first": 65729,
+            "original_last": 65764
+          },
+          {
+            "start": 4448,
+            "dense_start": 60967,
+            "count": 32,
+            "hints": 2021,
+            "original_first": 65765,
+            "original_last": 65798
+          },
+          {
+            "start": 4480,
+            "dense_start": 60999,
+            "count": 32,
+            "hints": 749,
+            "original_first": 65799,
+            "original_last": 65849
+          },
+          {
+            "start": 4512,
+            "dense_start": 61031,
+            "count": 32,
+            "hints": 626,
+            "original_first": 65851,
+            "original_last": 65903
+          },
+          {
+            "start": 4544,
+            "dense_start": 61063,
+            "count": 32,
+            "hints": 1134,
+            "original_first": 65904,
+            "original_last": 65958
+          },
+          {
+            "start": 4576,
+            "dense_start": 61095,
+            "count": 32,
+            "hints": 1736,
+            "original_first": 65960,
+            "original_last": 65995
+          },
+          {
+            "start": 4608,
+            "dense_start": 61127,
+            "count": 32,
+            "hints": 1498,
+            "original_first": 65997,
+            "original_last": 66041
+          },
+          {
+            "start": 4640,
+            "dense_start": 61159,
+            "count": 32,
+            "hints": 2045,
+            "original_first": 66042,
+            "original_last": 66080
+          },
+          {
+            "start": 4672,
+            "dense_start": 61191,
+            "count": 32,
+            "hints": 1747,
+            "original_first": 66081,
+            "original_last": 66139
+          },
+          {
+            "start": 4704,
+            "dense_start": 61223,
+            "count": 32,
+            "hints": 1205,
+            "original_first": 66140,
+            "original_last": 66172
+          },
+          {
+            "start": 4736,
+            "dense_start": 61255,
+            "count": 32,
+            "hints": 821,
+            "original_first": 66173,
+            "original_last": 66210
+          },
+          {
+            "start": 4768,
+            "dense_start": 61287,
+            "count": 32,
+            "hints": 1247,
+            "original_first": 66211,
+            "original_last": 66244
+          },
+          {
+            "start": 4800,
+            "dense_start": 61319,
+            "count": 32,
+            "hints": 1085,
+            "original_first": 66245,
+            "original_last": 66280
+          },
+          {
+            "start": 4832,
+            "dense_start": 61351,
+            "count": 32,
+            "hints": 1372,
+            "original_first": 66281,
+            "original_last": 66329
+          },
+          {
+            "start": 4864,
+            "dense_start": 61383,
+            "count": 32,
+            "hints": 804,
+            "original_first": 66330,
+            "original_last": 66364
+          },
+          {
+            "start": 4896,
+            "dense_start": 61415,
+            "count": 32,
+            "hints": 1364,
+            "original_first": 66365,
+            "original_last": 66397
+          },
+          {
+            "start": 4928,
+            "dense_start": 61447,
+            "count": 32,
+            "hints": 1712,
+            "original_first": 66398,
+            "original_last": 66458
+          },
+          {
+            "start": 4960,
+            "dense_start": 61479,
+            "count": 32,
+            "hints": 1200,
+            "original_first": 66468,
+            "original_last": 66644
+          },
+          {
+            "start": 4992,
+            "dense_start": 61511,
+            "count": 32,
+            "hints": 1867,
+            "original_first": 66646,
+            "original_last": 66707
+          },
+          {
+            "start": 5024,
+            "dense_start": 61543,
+            "count": 32,
+            "hints": 1744,
+            "original_first": 66710,
+            "original_last": 66750
+          },
+          {
+            "start": 5056,
+            "dense_start": 61575,
+            "count": 32,
+            "hints": 2104,
+            "original_first": 66751,
+            "original_last": 66783
+          },
+          {
+            "start": 5088,
+            "dense_start": 61607,
+            "count": 32,
+            "hints": 1923,
+            "original_first": 66784,
+            "original_last": 66818
+          },
+          {
+            "start": 5120,
+            "dense_start": 61639,
+            "count": 32,
+            "hints": 1352,
+            "original_first": 66819,
+            "original_last": 66863
+          },
+          {
+            "start": 5152,
+            "dense_start": 61671,
+            "count": 32,
+            "hints": 1138,
+            "original_first": 66864,
+            "original_last": 66897
+          },
+          {
+            "start": 5184,
+            "dense_start": 61703,
+            "count": 32,
+            "hints": 1910,
+            "original_first": 66898,
+            "original_last": 66944
+          },
+          {
+            "start": 5216,
+            "dense_start": 61735,
+            "count": 32,
+            "hints": 970,
+            "original_first": 66945,
+            "original_last": 67080
+          },
+          {
+            "start": 5248,
+            "dense_start": 61767,
+            "count": 32,
+            "hints": 2641,
+            "original_first": 67085,
+            "original_last": 67129
+          },
+          {
+            "start": 5280,
+            "dense_start": 61799,
+            "count": 32,
+            "hints": 1923,
+            "original_first": 67132,
+            "original_last": 67178
+          },
+          {
+            "start": 5312,
+            "dense_start": 61831,
+            "count": 32,
+            "hints": 594,
+            "original_first": 67179,
+            "original_last": 67211
+          },
+          {
+            "start": 5344,
+            "dense_start": 61863,
+            "count": 32,
+            "hints": 954,
+            "original_first": 67212,
+            "original_last": 67260
+          },
+          {
+            "start": 5376,
+            "dense_start": 61895,
+            "count": 32,
+            "hints": 2755,
+            "original_first": 67261,
+            "original_last": 67340
+          },
+          {
+            "start": 5408,
+            "dense_start": 61927,
+            "count": 32,
+            "hints": 2685,
+            "original_first": 67341,
+            "original_last": 67373
+          },
+          {
+            "start": 5440,
+            "dense_start": 61959,
+            "count": 32,
+            "hints": 2679,
+            "original_first": 67377,
+            "original_last": 67415
+          },
+          {
+            "start": 5472,
+            "dense_start": 61991,
+            "count": 32,
+            "hints": 3462,
+            "original_first": 67416,
+            "original_last": 67464
+          },
+          {
+            "start": 5504,
+            "dense_start": 62023,
+            "count": 32,
+            "hints": 71,
+            "original_first": 67469,
+            "original_last": 67513
+          },
+          {
+            "start": 5536,
+            "dense_start": 62055,
+            "count": 32,
+            "hints": 186,
+            "original_first": 67514,
+            "original_last": 67594
+          },
+          {
+            "start": 5568,
+            "dense_start": 62087,
+            "count": 32,
+            "hints": 110,
+            "original_first": 67605,
+            "original_last": 67717
+          },
+          {
+            "start": 5600,
+            "dense_start": 62119,
+            "count": 32,
+            "hints": 668,
+            "original_first": 67756,
+            "original_last": 67934
+          },
+          {
+            "start": 5632,
+            "dense_start": 62151,
+            "count": 32,
+            "hints": 1329,
+            "original_first": 67935,
+            "original_last": 67975
+          },
+          {
+            "start": 5664,
+            "dense_start": 62183,
+            "count": 32,
+            "hints": 2146,
+            "original_first": 67976,
+            "original_last": 68016
+          },
+          {
+            "start": 5696,
+            "dense_start": 62215,
+            "count": 32,
+            "hints": 1450,
+            "original_first": 68017,
+            "original_last": 68059
+          },
+          {
+            "start": 5728,
+            "dense_start": 62247,
+            "count": 32,
+            "hints": 3539,
+            "original_first": 68063,
+            "original_last": 68101
+          },
+          {
+            "start": 5760,
+            "dense_start": 62279,
+            "count": 32,
+            "hints": 696,
+            "original_first": 68102,
+            "original_last": 68160
+          },
+          {
+            "start": 5792,
+            "dense_start": 62311,
+            "count": 32,
+            "hints": 64,
+            "original_first": 68161,
+            "original_last": 68203
+          },
+          {
+            "start": 5824,
+            "dense_start": 62343,
+            "count": 32,
+            "hints": 64,
+            "original_first": 68222,
+            "original_last": 68371
+          },
+          {
+            "start": 5856,
+            "dense_start": 62375,
+            "count": 32,
+            "hints": 64,
+            "original_first": 68372,
+            "original_last": 68441
+          },
+          {
+            "start": 5888,
+            "dense_start": 62407,
+            "count": 32,
+            "hints": 64,
+            "original_first": 68442,
+            "original_last": 68561
+          },
+          {
+            "start": 5920,
+            "dense_start": 62439,
+            "count": 32,
+            "hints": 64,
+            "original_first": 68562,
+            "original_last": 68599
+          },
+          {
+            "start": 5952,
+            "dense_start": 62471,
+            "count": 32,
+            "hints": 101,
+            "original_first": 68600,
+            "original_last": 68731
+          },
+          {
+            "start": 5984,
+            "dense_start": 62503,
+            "count": 32,
+            "hints": 63,
+            "original_first": 68732,
+            "original_last": 68904
+          },
+          {
+            "start": 6016,
+            "dense_start": 62535,
+            "count": 32,
+            "hints": 64,
+            "original_first": 68905,
+            "original_last": 69078
+          },
+          {
+            "start": 6048,
+            "dense_start": 62567,
+            "count": 32,
+            "hints": 96,
+            "original_first": 69080,
+            "original_last": 69124
+          },
+          {
+            "start": 6080,
+            "dense_start": 62599,
+            "count": 32,
+            "hints": 65,
+            "original_first": 69128,
+            "original_last": 69176
+          },
+          {
+            "start": 6112,
+            "dense_start": 62631,
+            "count": 32,
+            "hints": 67,
+            "original_first": 69177,
+            "original_last": 69247
+          },
+          {
+            "start": 6144,
+            "dense_start": 62663,
+            "count": 32,
+            "hints": 64,
+            "original_first": 69251,
+            "original_last": 69404
+          },
+          {
+            "start": 6176,
+            "dense_start": 62695,
+            "count": 32,
+            "hints": 63,
+            "original_first": 69406,
+            "original_last": 69538
+          },
+          {
+            "start": 6208,
+            "dense_start": 62727,
+            "count": 32,
+            "hints": 1061,
+            "original_first": 69539,
+            "original_last": 69597
+          },
+          {
+            "start": 6240,
+            "dense_start": 62759,
+            "count": 32,
+            "hints": 2429,
+            "original_first": 69598,
+            "original_last": 69634
+          },
+          {
+            "start": 6272,
+            "dense_start": 62791,
+            "count": 32,
+            "hints": 1476,
+            "original_first": 69635,
+            "original_last": 69667
+          },
+          {
+            "start": 6304,
+            "dense_start": 62823,
+            "count": 32,
+            "hints": 1581,
+            "original_first": 69668,
+            "original_last": 69705
+          },
+          {
+            "start": 6336,
+            "dense_start": 62855,
+            "count": 32,
+            "hints": 1600,
+            "original_first": 69706,
+            "original_last": 69742
+          },
+          {
+            "start": 6368,
+            "dense_start": 62887,
+            "count": 32,
+            "hints": 1763,
+            "original_first": 69743,
+            "original_last": 69777
+          },
+          {
+            "start": 6400,
+            "dense_start": 62919,
+            "count": 32,
+            "hints": 1905,
+            "original_first": 69778,
+            "original_last": 69812
+          },
+          {
+            "start": 6432,
+            "dense_start": 62951,
+            "count": 32,
+            "hints": 1523,
+            "original_first": 69813,
+            "original_last": 69850
+          },
+          {
+            "start": 6464,
+            "dense_start": 62983,
+            "count": 32,
+            "hints": 1670,
+            "original_first": 69851,
+            "original_last": 69893
+          },
+          {
+            "start": 6496,
+            "dense_start": 63015,
+            "count": 32,
+            "hints": 1683,
+            "original_first": 69894,
+            "original_last": 69927
+          },
+          {
+            "start": 6528,
+            "dense_start": 63047,
+            "count": 32,
+            "hints": 1348,
+            "original_first": 69928,
+            "original_last": 69962
+          },
+          {
+            "start": 6560,
+            "dense_start": 63079,
+            "count": 32,
+            "hints": 1627,
+            "original_first": 69963,
+            "original_last": 70001
+          },
+          {
+            "start": 6592,
+            "dense_start": 63111,
+            "count": 32,
+            "hints": 1493,
+            "original_first": 70002,
+            "original_last": 70079
+          },
+          {
+            "start": 6624,
+            "dense_start": 63143,
+            "count": 32,
+            "hints": 1099,
+            "original_first": 70080,
+            "original_last": 70117
+          },
+          {
+            "start": 6656,
+            "dense_start": 63175,
+            "count": 32,
+            "hints": 997,
+            "original_first": 70118,
+            "original_last": 70158
+          },
+          {
+            "start": 6688,
+            "dense_start": 63207,
+            "count": 32,
+            "hints": 1446,
+            "original_first": 70159,
+            "original_last": 70193
+          },
+          {
+            "start": 6720,
+            "dense_start": 63239,
+            "count": 32,
+            "hints": 1834,
+            "original_first": 70194,
+            "original_last": 70229
+          },
+          {
+            "start": 6752,
+            "dense_start": 63271,
+            "count": 32,
+            "hints": 1189,
+            "original_first": 70230,
+            "original_last": 70433
+          },
+          {
+            "start": 6784,
+            "dense_start": 63303,
+            "count": 32,
+            "hints": 432,
+            "original_first": 70434,
+            "original_last": 70784
+          },
+          {
+            "start": 6816,
+            "dense_start": 63335,
+            "count": 32,
+            "hints": 868,
+            "original_first": 70785,
+            "original_last": 70888
+          },
+          {
+            "start": 6848,
+            "dense_start": 63367,
+            "count": 32,
+            "hints": 1198,
+            "original_first": 70889,
+            "original_last": 70925
+          },
+          {
+            "start": 6880,
+            "dense_start": 63399,
+            "count": 32,
+            "hints": 1859,
+            "original_first": 70926,
+            "original_last": 70977
+          },
+          {
+            "start": 6912,
+            "dense_start": 63431,
+            "count": 32,
+            "hints": 2588,
+            "original_first": 70978,
+            "original_last": 71012
+          },
+          {
+            "start": 6944,
+            "dense_start": 63463,
+            "count": 32,
+            "hints": 1457,
+            "original_first": 71013,
+            "original_last": 71046
+          },
+          {
+            "start": 6976,
+            "dense_start": 63495,
+            "count": 32,
+            "hints": 1497,
+            "original_first": 71048,
+            "original_last": 71082
+          },
+          {
+            "start": 7008,
+            "dense_start": 63527,
+            "count": 32,
+            "hints": 1321,
+            "original_first": 71083,
+            "original_last": 71119
+          },
+          {
+            "start": 7040,
+            "dense_start": 63559,
+            "count": 32,
+            "hints": 2544,
+            "original_first": 71120,
+            "original_last": 71152
+          },
+          {
+            "start": 7072,
+            "dense_start": 63591,
+            "count": 32,
+            "hints": 1317,
+            "original_first": 71153,
+            "original_last": 71188
+          },
+          {
+            "start": 7104,
+            "dense_start": 63623,
+            "count": 32,
+            "hints": 949,
+            "original_first": 71189,
+            "original_last": 71231
+          },
+          {
+            "start": 7136,
+            "dense_start": 63655,
+            "count": 32,
+            "hints": 1377,
+            "original_first": 71234,
+            "original_last": 71270
+          },
+          {
+            "start": 7168,
+            "dense_start": 63687,
+            "count": 32,
+            "hints": 1080,
+            "original_first": 71271,
+            "original_last": 71307
+          },
+          {
+            "start": 7200,
+            "dense_start": 63719,
+            "count": 32,
+            "hints": 2102,
+            "original_first": 71308,
+            "original_last": 71344
+          },
+          {
+            "start": 7232,
+            "dense_start": 63751,
+            "count": 32,
+            "hints": 1051,
+            "original_first": 71345,
+            "original_last": 71434
+          },
+          {
+            "start": 7264,
+            "dense_start": 63783,
+            "count": 32,
+            "hints": 777,
+            "original_first": 71435,
+            "original_last": 71527
+          },
+          {
+            "start": 7296,
+            "dense_start": 63815,
+            "count": 32,
+            "hints": 967,
+            "original_first": 71528,
+            "original_last": 71562
+          },
+          {
+            "start": 7328,
+            "dense_start": 63847,
+            "count": 32,
+            "hints": 259,
+            "original_first": 71563,
+            "original_last": 71615
+          },
+          {
+            "start": 7360,
+            "dense_start": 63879,
+            "count": 32,
+            "hints": 1415,
+            "original_first": 71616,
+            "original_last": 71724
+          },
+          {
+            "start": 7392,
+            "dense_start": 63911,
+            "count": 32,
+            "hints": 3706,
+            "original_first": 71725,
+            "original_last": 71763
+          },
+          {
+            "start": 7424,
+            "dense_start": 63943,
+            "count": 32,
+            "hints": 2075,
+            "original_first": 71764,
+            "original_last": 71799
+          },
+          {
+            "start": 7456,
+            "dense_start": 63975,
+            "count": 32,
+            "hints": 2382,
+            "original_first": 71800,
+            "original_last": 71838
+          },
+          {
+            "start": 7488,
+            "dense_start": 64007,
+            "count": 32,
+            "hints": 2672,
+            "original_first": 71839,
+            "original_last": 71918
+          },
+          {
+            "start": 7520,
+            "dense_start": 64039,
+            "count": 32,
+            "hints": 3255,
+            "original_first": 71919,
+            "original_last": 71954
+          },
+          {
+            "start": 7552,
+            "dense_start": 64071,
+            "count": 32,
+            "hints": 2513,
+            "original_first": 71955,
+            "original_last": 71997
+          },
+          {
+            "start": 7584,
+            "dense_start": 64103,
+            "count": 32,
+            "hints": 1762,
+            "original_first": 71999,
+            "original_last": 72036
+          },
+          {
+            "start": 7616,
+            "dense_start": 64135,
+            "count": 32,
+            "hints": 1610,
+            "original_first": 72037,
+            "original_last": 72069
+          },
+          {
+            "start": 7648,
+            "dense_start": 64167,
+            "count": 32,
+            "hints": 757,
+            "original_first": 72070,
+            "original_last": 72103
+          },
+          {
+            "start": 7680,
+            "dense_start": 64199,
+            "count": 32,
+            "hints": 1914,
+            "original_first": 72104,
+            "original_last": 72138
+          },
+          {
+            "start": 7712,
+            "dense_start": 64231,
+            "count": 32,
+            "hints": 1600,
+            "original_first": 72139,
+            "original_last": 72176
+          },
+          {
+            "start": 7744,
+            "dense_start": 64263,
+            "count": 32,
+            "hints": 2985,
+            "original_first": 72177,
+            "original_last": 72221
+          },
+          {
+            "start": 7776,
+            "dense_start": 64295,
+            "count": 32,
+            "hints": 3369,
+            "original_first": 72222,
+            "original_last": 72258
+          },
+          {
+            "start": 7808,
+            "dense_start": 64327,
+            "count": 32,
+            "hints": 1930,
+            "original_first": 72259,
+            "original_last": 72294
+          },
+          {
+            "start": 7840,
+            "dense_start": 64359,
+            "count": 32,
+            "hints": 1433,
+            "original_first": 72295,
+            "original_last": 72338
+          },
+          {
+            "start": 7872,
+            "dense_start": 64391,
+            "count": 32,
+            "hints": 4784,
+            "original_first": 72339,
+            "original_last": 72371
+          },
+          {
+            "start": 7904,
+            "dense_start": 64423,
+            "count": 32,
+            "hints": 5954,
+            "original_first": 72375,
+            "original_last": 72415
+          },
+          {
+            "start": 7936,
+            "dense_start": 64455,
+            "count": 32,
+            "hints": 2493,
+            "original_first": 72416,
+            "original_last": 72524
+          },
+          {
+            "start": 7968,
+            "dense_start": 64487,
+            "count": 32,
+            "hints": 2006,
+            "original_first": 72525,
+            "original_last": 72562
+          },
+          {
+            "start": 8000,
+            "dense_start": 64519,
+            "count": 32,
+            "hints": 1440,
+            "original_first": 72563,
+            "original_last": 72607
+          },
+          {
+            "start": 8032,
+            "dense_start": 64551,
+            "count": 32,
+            "hints": 1233,
+            "original_first": 72608,
+            "original_last": 72653
+          },
+          {
+            "start": 8064,
+            "dense_start": 64583,
+            "count": 32,
+            "hints": 1981,
+            "original_first": 72655,
+            "original_last": 72689
+          },
+          {
+            "start": 8096,
+            "dense_start": 64615,
+            "count": 32,
+            "hints": 2074,
+            "original_first": 72690,
+            "original_last": 72724
+          },
+          {
+            "start": 8128,
+            "dense_start": 64647,
+            "count": 32,
+            "hints": 1862,
+            "original_first": 72725,
+            "original_last": 72758
+          },
+          {
+            "start": 8160,
+            "dense_start": 64679,
+            "count": 32,
+            "hints": 2587,
+            "original_first": 72759,
+            "original_last": 72798
+          },
+          {
+            "start": 8192,
+            "dense_start": 64711,
+            "count": 32,
+            "hints": 1882,
+            "original_first": 72799,
+            "original_last": 72831
+          },
+          {
+            "start": 8224,
+            "dense_start": 64743,
+            "count": 32,
+            "hints": 1777,
+            "original_first": 72832,
+            "original_last": 72867
+          },
+          {
+            "start": 8256,
+            "dense_start": 64775,
+            "count": 32,
+            "hints": 2034,
+            "original_first": 72868,
+            "original_last": 72902
+          },
+          {
+            "start": 8288,
+            "dense_start": 64807,
+            "count": 32,
+            "hints": 1699,
+            "original_first": 72903,
+            "original_last": 72947
+          },
+          {
+            "start": 8320,
+            "dense_start": 64839,
+            "count": 32,
+            "hints": 1583,
+            "original_first": 72948,
+            "original_last": 72981
+          },
+          {
+            "start": 8352,
+            "dense_start": 64871,
+            "count": 32,
+            "hints": 1707,
+            "original_first": 72982,
+            "original_last": 73022
+          },
+          {
+            "start": 8384,
+            "dense_start": 64903,
+            "count": 32,
+            "hints": 1708,
+            "original_first": 73023,
+            "original_last": 73067
+          },
+          {
+            "start": 8416,
+            "dense_start": 64935,
+            "count": 32,
+            "hints": 2686,
+            "original_first": 73069,
+            "original_last": 73142
+          },
+          {
+            "start": 8448,
+            "dense_start": 64967,
+            "count": 32,
+            "hints": 1491,
+            "original_first": 73149,
+            "original_last": 73197
+          },
+          {
+            "start": 8480,
+            "dense_start": 64999,
+            "count": 32,
+            "hints": 2994,
+            "original_first": 73198,
+            "original_last": 73282
+          },
+          {
+            "start": 8512,
+            "dense_start": 65031,
+            "count": 32,
+            "hints": 4693,
+            "original_first": 73283,
+            "original_last": 73348
+          },
+          {
+            "start": 8544,
+            "dense_start": 65063,
+            "count": 32,
+            "hints": 4247,
+            "original_first": 73349,
+            "original_last": 73382
+          },
+          {
+            "start": 8576,
+            "dense_start": 65095,
+            "count": 32,
+            "hints": 2107,
+            "original_first": 73383,
+            "original_last": 73417
+          },
+          {
+            "start": 8608,
+            "dense_start": 65127,
+            "count": 32,
+            "hints": 1856,
+            "original_first": 73418,
+            "original_last": 73465
+          },
+          {
+            "start": 8640,
+            "dense_start": 65159,
+            "count": 32,
+            "hints": 2475,
+            "original_first": 73466,
+            "original_last": 73506
+          },
+          {
+            "start": 8672,
+            "dense_start": 65191,
+            "count": 32,
+            "hints": 2039,
+            "original_first": 73507,
+            "original_last": 73545
+          },
+          {
+            "start": 8704,
+            "dense_start": 65223,
+            "count": 32,
+            "hints": 4098,
+            "original_first": 73546,
+            "original_last": 73582
+          },
+          {
+            "start": 8736,
+            "dense_start": 65255,
+            "count": 32,
+            "hints": 2626,
+            "original_first": 73583,
+            "original_last": 73622
+          },
+          {
+            "start": 8768,
+            "dense_start": 65287,
+            "count": 32,
+            "hints": 1854,
+            "original_first": 73623,
+            "original_last": 73668
+          },
+          {
+            "start": 8800,
+            "dense_start": 65319,
+            "count": 32,
+            "hints": 2713,
+            "original_first": 73669,
+            "original_last": 73705
+          },
+          {
+            "start": 8832,
+            "dense_start": 65351,
+            "count": 32,
+            "hints": 694,
+            "original_first": 73706,
+            "original_last": 73903
+          },
+          {
+            "start": 8864,
+            "dense_start": 65383,
+            "count": 32,
+            "hints": 1335,
+            "original_first": 73904,
+            "original_last": 73935
+          },
+          {
+            "start": 8896,
+            "dense_start": 65415,
+            "count": 32,
+            "hints": 1704,
+            "original_first": 73937,
+            "original_last": 73970
+          },
+          {
+            "start": 8928,
+            "dense_start": 65447,
+            "count": 32,
+            "hints": 2974,
+            "original_first": 73973,
+            "original_last": 74012
+          },
+          {
+            "start": 8960,
+            "dense_start": 65479,
+            "count": 32,
+            "hints": 1482,
+            "original_first": 74014,
+            "original_last": 74158
+          },
+          {
+            "start": 8992,
+            "dense_start": 65511,
+            "count": 32,
+            "hints": 2605,
+            "original_first": 74159,
+            "original_last": 74193
+          },
+          {
+            "start": 9024,
+            "dense_start": 65543,
+            "count": 32,
+            "hints": 621,
+            "original_first": 74194,
+            "original_last": 74247
+          },
+          {
+            "start": 9056,
+            "dense_start": 65575,
+            "count": 32,
+            "hints": 214,
+            "original_first": 74248,
+            "original_last": 74333
+          },
+          {
+            "start": 9088,
+            "dense_start": 65607,
+            "count": 32,
+            "hints": 388,
+            "original_first": 74334,
+            "original_last": 74546
+          },
+          {
+            "start": 9120,
+            "dense_start": 65639,
+            "count": 32,
+            "hints": 2034,
+            "original_first": 74554,
+            "original_last": 74594
+          },
+          {
+            "start": 9152,
+            "dense_start": 65671,
+            "count": 32,
+            "hints": 2673,
+            "original_first": 74595,
+            "original_last": 74645
+          },
+          {
+            "start": 9184,
+            "dense_start": 65703,
+            "count": 32,
+            "hints": 2496,
+            "original_first": 74646,
+            "original_last": 74683
+          },
+          {
+            "start": 9216,
+            "dense_start": 65735,
+            "count": 32,
+            "hints": 1505,
+            "original_first": 74684,
+            "original_last": 74720
+          },
+          {
+            "start": 9248,
+            "dense_start": 65767,
+            "count": 32,
+            "hints": 2025,
+            "original_first": 74721,
+            "original_last": 74758
+          },
+          {
+            "start": 9280,
+            "dense_start": 65799,
+            "count": 32,
+            "hints": 2385,
+            "original_first": 74759,
+            "original_last": 74797
+          },
+          {
+            "start": 9312,
+            "dense_start": 65831,
+            "count": 32,
+            "hints": 2422,
+            "original_first": 74798,
+            "original_last": 74830
+          },
+          {
+            "start": 9344,
+            "dense_start": 65863,
+            "count": 32,
+            "hints": 2937,
+            "original_first": 74831,
+            "original_last": 74864
+          },
+          {
+            "start": 9376,
+            "dense_start": 65895,
+            "count": 32,
+            "hints": 2462,
+            "original_first": 74865,
+            "original_last": 74907
+          },
+          {
+            "start": 9408,
+            "dense_start": 65927,
+            "count": 32,
+            "hints": 688,
+            "original_first": 74910,
+            "original_last": 75044
+          },
+          {
+            "start": 9440,
+            "dense_start": 65959,
+            "count": 32,
+            "hints": 1548,
+            "original_first": 75045,
+            "original_last": 75083
+          },
+          {
+            "start": 9472,
+            "dense_start": 65991,
+            "count": 32,
+            "hints": 1586,
+            "original_first": 75084,
+            "original_last": 75119
+          },
+          {
+            "start": 9504,
+            "dense_start": 66023,
+            "count": 32,
+            "hints": 1664,
+            "original_first": 75120,
+            "original_last": 75155
+          },
+          {
+            "start": 9536,
+            "dense_start": 66055,
+            "count": 32,
+            "hints": 1938,
+            "original_first": 75156,
+            "original_last": 75192
+          },
+          {
+            "start": 9568,
+            "dense_start": 66087,
+            "count": 32,
+            "hints": 1686,
+            "original_first": 75193,
+            "original_last": 75230
+          },
+          {
+            "start": 9600,
+            "dense_start": 66119,
+            "count": 32,
+            "hints": 877,
+            "original_first": 75231,
+            "original_last": 75267
+          },
+          {
+            "start": 9632,
+            "dense_start": 66151,
+            "count": 32,
+            "hints": 1388,
+            "original_first": 75268,
+            "original_last": 75302
+          },
+          {
+            "start": 9664,
+            "dense_start": 66183,
+            "count": 32,
+            "hints": 2099,
+            "original_first": 75304,
+            "original_last": 75337
+          },
+          {
+            "start": 9696,
+            "dense_start": 66215,
+            "count": 32,
+            "hints": 1996,
+            "original_first": 75338,
+            "original_last": 75370
+          },
+          {
+            "start": 9728,
+            "dense_start": 66247,
+            "count": 32,
+            "hints": 2277,
+            "original_first": 75371,
+            "original_last": 75405
+          },
+          {
+            "start": 9760,
+            "dense_start": 66279,
+            "count": 32,
+            "hints": 1763,
+            "original_first": 75406,
+            "original_last": 75439
+          },
+          {
+            "start": 9792,
+            "dense_start": 66311,
+            "count": 32,
+            "hints": 1708,
+            "original_first": 75440,
+            "original_last": 75472
+          },
+          {
+            "start": 9824,
+            "dense_start": 66343,
+            "count": 32,
+            "hints": 1332,
+            "original_first": 75474,
+            "original_last": 75508
+          },
+          {
+            "start": 9856,
+            "dense_start": 66375,
+            "count": 32,
+            "hints": 1498,
+            "original_first": 75509,
+            "original_last": 75588
+          },
+          {
+            "start": 9888,
+            "dense_start": 66407,
+            "count": 32,
+            "hints": 1842,
+            "original_first": 75589,
+            "original_last": 75626
+          },
+          {
+            "start": 9920,
+            "dense_start": 66439,
+            "count": 32,
+            "hints": 1234,
+            "original_first": 75629,
+            "original_last": 75752
+          },
+          {
+            "start": 9952,
+            "dense_start": 66471,
+            "count": 32,
+            "hints": 1983,
+            "original_first": 75753,
+            "original_last": 75789
+          },
+          {
+            "start": 9984,
+            "dense_start": 66503,
+            "count": 32,
+            "hints": 2504,
+            "original_first": 75790,
+            "original_last": 75825
+          },
+          {
+            "start": 10016,
+            "dense_start": 66535,
+            "count": 32,
+            "hints": 1651,
+            "original_first": 75834,
+            "original_last": 75872
+          },
+          {
+            "start": 10048,
+            "dense_start": 66567,
+            "count": 32,
+            "hints": 1973,
+            "original_first": 75873,
+            "original_last": 75915
+          },
+          {
+            "start": 10080,
+            "dense_start": 66599,
+            "count": 32,
+            "hints": 2215,
+            "original_first": 75916,
+            "original_last": 75985
+          },
+          {
+            "start": 10112,
+            "dense_start": 66631,
+            "count": 32,
+            "hints": 1053,
+            "original_first": 75986,
+            "original_last": 76032
+          },
+          {
+            "start": 10144,
+            "dense_start": 66663,
+            "count": 32,
+            "hints": 2445,
+            "original_first": 76033,
+            "original_last": 76071
+          },
+          {
+            "start": 10176,
+            "dense_start": 66695,
+            "count": 32,
+            "hints": 1345,
+            "original_first": 76072,
+            "original_last": 76122
+          },
+          {
+            "start": 10208,
+            "dense_start": 66727,
+            "count": 32,
+            "hints": 1850,
+            "original_first": 76123,
+            "original_last": 76176
+          },
+          {
+            "start": 10240,
+            "dense_start": 66759,
+            "count": 32,
+            "hints": 2160,
+            "original_first": 76182,
+            "original_last": 76222
+          },
+          {
+            "start": 10272,
+            "dense_start": 66791,
+            "count": 32,
+            "hints": 2223,
+            "original_first": 76223,
+            "original_last": 76274
+          },
+          {
+            "start": 10304,
+            "dense_start": 66823,
+            "count": 32,
+            "hints": 4061,
+            "original_first": 76275,
+            "original_last": 76308
+          },
+          {
+            "start": 10336,
+            "dense_start": 66855,
+            "count": 32,
+            "hints": 3262,
+            "original_first": 76309,
+            "original_last": 76370
+          },
+          {
+            "start": 10368,
+            "dense_start": 66887,
+            "count": 32,
+            "hints": 2714,
+            "original_first": 76371,
+            "original_last": 76421
+          },
+          {
+            "start": 10400,
+            "dense_start": 66919,
+            "count": 32,
+            "hints": 1341,
+            "original_first": 76422,
+            "original_last": 76489
+          },
+          {
+            "start": 10432,
+            "dense_start": 66951,
+            "count": 32,
+            "hints": 1003,
+            "original_first": 76490,
+            "original_last": 76532
+          },
+          {
+            "start": 10464,
+            "dense_start": 66983,
+            "count": 32,
+            "hints": 2044,
+            "original_first": 76533,
+            "original_last": 76581
+          },
+          {
+            "start": 10496,
+            "dense_start": 67015,
+            "count": 32,
+            "hints": 1506,
+            "original_first": 76582,
+            "original_last": 76615
+          },
+          {
+            "start": 10528,
+            "dense_start": 67047,
+            "count": 32,
+            "hints": 1984,
+            "original_first": 76616,
+            "original_last": 76650
+          },
+          {
+            "start": 10560,
+            "dense_start": 67079,
+            "count": 32,
+            "hints": 2322,
+            "original_first": 76651,
+            "original_last": 76708
+          },
+          {
+            "start": 10592,
+            "dense_start": 67111,
+            "count": 32,
+            "hints": 559,
+            "original_first": 76715,
+            "original_last": 76867
+          },
+          {
+            "start": 10624,
+            "dense_start": 67143,
+            "count": 32,
+            "hints": 653,
+            "original_first": 76868,
+            "original_last": 77007
+          },
+          {
+            "start": 10656,
+            "dense_start": 67175,
+            "count": 32,
+            "hints": 1599,
+            "original_first": 77008,
+            "original_last": 77173
+          },
+          {
+            "start": 10688,
+            "dense_start": 67207,
+            "count": 32,
+            "hints": 2253,
+            "original_first": 77174,
+            "original_last": 77226
+          },
+          {
+            "start": 10720,
+            "dense_start": 67239,
+            "count": 32,
+            "hints": 2108,
+            "original_first": 77227,
+            "original_last": 77261
+          },
+          {
+            "start": 10752,
+            "dense_start": 67271,
+            "count": 32,
+            "hints": 1343,
+            "original_first": 77264,
+            "original_last": 77314
+          },
+          {
+            "start": 10784,
+            "dense_start": 67303,
+            "count": 32,
+            "hints": 208,
+            "original_first": 77316,
+            "original_last": 77392
+          },
+          {
+            "start": 10816,
+            "dense_start": 67335,
+            "count": 32,
+            "hints": 1122,
+            "original_first": 77394,
+            "original_last": 77525
+          },
+          {
+            "start": 10848,
+            "dense_start": 67367,
+            "count": 32,
+            "hints": 853,
+            "original_first": 77532,
+            "original_last": 77572
+          },
+          {
+            "start": 10880,
+            "dense_start": 67399,
+            "count": 32,
+            "hints": 1746,
+            "original_first": 77573,
+            "original_last": 77614
+          },
+          {
+            "start": 10912,
+            "dense_start": 67431,
+            "count": 32,
+            "hints": 2493,
+            "original_first": 77615,
+            "original_last": 77650
+          },
+          {
+            "start": 10944,
+            "dense_start": 67463,
+            "count": 32,
+            "hints": 2547,
+            "original_first": 77651,
+            "original_last": 77695
+          },
+          {
+            "start": 10976,
+            "dense_start": 67495,
+            "count": 32,
+            "hints": 2356,
+            "original_first": 77696,
+            "original_last": 77755
+          },
+          {
+            "start": 11008,
+            "dense_start": 67527,
+            "count": 32,
+            "hints": 2091,
+            "original_first": 77756,
+            "original_last": 77789
+          },
+          {
+            "start": 11040,
+            "dense_start": 67559,
+            "count": 32,
+            "hints": 3026,
+            "original_first": 77790,
+            "original_last": 77849
+          },
+          {
+            "start": 11072,
+            "dense_start": 67591,
+            "count": 32,
+            "hints": 1791,
+            "original_first": 77856,
+            "original_last": 77888
+          },
+          {
+            "start": 11104,
+            "dense_start": 67623,
+            "count": 32,
+            "hints": 1587,
+            "original_first": 77889,
+            "original_last": 77930
+          },
+          {
+            "start": 11136,
+            "dense_start": 67655,
+            "count": 32,
+            "hints": 2844,
+            "original_first": 77931,
+            "original_last": 77972
+          },
+          {
+            "start": 11168,
+            "dense_start": 67687,
+            "count": 32,
+            "hints": 3193,
+            "original_first": 77974,
+            "original_last": 78005
+          },
+          {
+            "start": 11200,
+            "dense_start": 67719,
+            "count": 32,
+            "hints": 3426,
+            "original_first": 78006,
+            "original_last": 78047
+          },
+          {
+            "start": 11232,
+            "dense_start": 67751,
+            "count": 32,
+            "hints": 1904,
+            "original_first": 78055,
+            "original_last": 78129
+          },
+          {
+            "start": 11264,
+            "dense_start": 67783,
+            "count": 32,
+            "hints": 1483,
+            "original_first": 78130,
+            "original_last": 78165
+          },
+          {
+            "start": 11296,
+            "dense_start": 67815,
+            "count": 32,
+            "hints": 1707,
+            "original_first": 78166,
+            "original_last": 78198
+          },
+          {
+            "start": 11328,
+            "dense_start": 67847,
+            "count": 32,
+            "hints": 1373,
+            "original_first": 78199,
+            "original_last": 78231
+          },
+          {
+            "start": 11360,
+            "dense_start": 67879,
+            "count": 32,
+            "hints": 2062,
+            "original_first": 78232,
+            "original_last": 78264
+          },
+          {
+            "start": 11392,
+            "dense_start": 67911,
+            "count": 32,
+            "hints": 2220,
+            "original_first": 78265,
+            "original_last": 78330
+          },
+          {
+            "start": 11424,
+            "dense_start": 67943,
+            "count": 32,
+            "hints": 1410,
+            "original_first": 78331,
+            "original_last": 78369
+          },
+          {
+            "start": 11456,
+            "dense_start": 67975,
+            "count": 32,
+            "hints": 1969,
+            "original_first": 78370,
+            "original_last": 78406
+          },
+          {
+            "start": 11488,
+            "dense_start": 68007,
+            "count": 32,
+            "hints": 1550,
+            "original_first": 78407,
+            "original_last": 78442
+          },
+          {
+            "start": 11520,
+            "dense_start": 68039,
+            "count": 32,
+            "hints": 3862,
+            "original_first": 78443,
+            "original_last": 78488
+          },
+          {
+            "start": 11552,
+            "dense_start": 68071,
+            "count": 32,
+            "hints": 3983,
+            "original_first": 78489,
+            "original_last": 78523
+          },
+          {
+            "start": 11584,
+            "dense_start": 68103,
+            "count": 32,
+            "hints": 2873,
+            "original_first": 78525,
+            "original_last": 78564
+          },
+          {
+            "start": 11616,
+            "dense_start": 68135,
+            "count": 32,
+            "hints": 3895,
+            "original_first": 78565,
+            "original_last": 78606
+          },
+          {
+            "start": 11648,
+            "dense_start": 68167,
+            "count": 32,
+            "hints": 1112,
+            "original_first": 78607,
+            "original_last": 78690
+          },
+          {
+            "start": 11680,
+            "dense_start": 68199,
+            "count": 32,
+            "hints": 889,
+            "original_first": 78691,
+            "original_last": 78804
+          },
+          {
+            "start": 11712,
+            "dense_start": 68231,
+            "count": 32,
+            "hints": 759,
+            "original_first": 78805,
+            "original_last": 78979
+          },
+          {
+            "start": 11744,
+            "dense_start": 68263,
+            "count": 32,
+            "hints": 1343,
+            "original_first": 78998,
+            "original_last": 79070
+          },
+          {
+            "start": 11776,
+            "dense_start": 68295,
+            "count": 32,
+            "hints": 2038,
+            "original_first": 79101,
+            "original_last": 79180
+          },
+          {
+            "start": 11808,
+            "dense_start": 68327,
+            "count": 32,
+            "hints": 2938,
+            "original_first": 79182,
+            "original_last": 79222
+          },
+          {
+            "start": 11840,
+            "dense_start": 68359,
+            "count": 32,
+            "hints": 1918,
+            "original_first": 79258,
+            "original_last": 79344
+          },
+          {
+            "start": 11872,
+            "dense_start": 68391,
+            "count": 32,
+            "hints": 1882,
+            "original_first": 79345,
+            "original_last": 79376
+          },
+          {
+            "start": 11904,
+            "dense_start": 68423,
+            "count": 32,
+            "hints": 2315,
+            "original_first": 79377,
+            "original_last": 79412
+          },
+          {
+            "start": 11936,
+            "dense_start": 68455,
+            "count": 32,
+            "hints": 1533,
+            "original_first": 79413,
+            "original_last": 79453
+          },
+          {
+            "start": 11968,
+            "dense_start": 68487,
+            "count": 32,
+            "hints": 1551,
+            "original_first": 79454,
+            "original_last": 79489
+          },
+          {
+            "start": 12000,
+            "dense_start": 68519,
+            "count": 32,
+            "hints": 1651,
+            "original_first": 79490,
+            "original_last": 79527
+          },
+          {
+            "start": 12032,
+            "dense_start": 68551,
+            "count": 32,
+            "hints": 2003,
+            "original_first": 79528,
+            "original_last": 79559
+          },
+          {
+            "start": 12064,
+            "dense_start": 68583,
+            "count": 32,
+            "hints": 2281,
+            "original_first": 79560,
+            "original_last": 79607
+          },
+          {
+            "start": 12096,
+            "dense_start": 68615,
+            "count": 32,
+            "hints": 1943,
+            "original_first": 79608,
+            "original_last": 79670
+          },
+          {
+            "start": 12128,
+            "dense_start": 68647,
+            "count": 32,
+            "hints": 3583,
+            "original_first": 79671,
+            "original_last": 79739
+          },
+          {
+            "start": 12160,
+            "dense_start": 68679,
+            "count": 32,
+            "hints": 5275,
+            "original_first": 79740,
+            "original_last": 79773
+          },
+          {
+            "start": 12192,
+            "dense_start": 68711,
+            "count": 32,
+            "hints": 7552,
+            "original_first": 79774,
+            "original_last": 79818
+          },
+          {
+            "start": 12224,
+            "dense_start": 68743,
+            "count": 32,
+            "hints": 6880,
+            "original_first": 79819,
+            "original_last": 79855
+          },
+          {
+            "start": 12256,
+            "dense_start": 68775,
+            "count": 32,
+            "hints": 4330,
+            "original_first": 79857,
+            "original_last": 79900
+          },
+          {
+            "start": 12288,
+            "dense_start": 68807,
+            "count": 32,
+            "hints": 7004,
+            "original_first": 79901,
+            "original_last": 79936
+          },
+          {
+            "start": 12320,
+            "dense_start": 68839,
+            "count": 32,
+            "hints": 5818,
+            "original_first": 79937,
+            "original_last": 79971
+          },
+          {
+            "start": 12352,
+            "dense_start": 68871,
+            "count": 32,
+            "hints": 6356,
+            "original_first": 79972,
+            "original_last": 80007
+          },
+          {
+            "start": 12384,
+            "dense_start": 68903,
+            "count": 32,
+            "hints": 9425,
+            "original_first": 80008,
+            "original_last": 80041
+          },
+          {
+            "start": 12416,
+            "dense_start": 68935,
+            "count": 32,
+            "hints": 2349,
+            "original_first": 80042,
+            "original_last": 80090
+          },
+          {
+            "start": 12448,
+            "dense_start": 68967,
+            "count": 32,
+            "hints": 788,
+            "original_first": 80091,
+            "original_last": 80133
+          },
+          {
+            "start": 12480,
+            "dense_start": 68999,
+            "count": 32,
+            "hints": 627,
+            "original_first": 80134,
+            "original_last": 80260
+          },
+          {
+            "start": 12512,
+            "dense_start": 69031,
+            "count": 32,
+            "hints": 1902,
+            "original_first": 80261,
+            "original_last": 80332
+          },
+          {
+            "start": 12544,
+            "dense_start": 69063,
+            "count": 32,
+            "hints": 1973,
+            "original_first": 80333,
+            "original_last": 80365
+          },
+          {
+            "start": 12576,
+            "dense_start": 69095,
+            "count": 32,
+            "hints": 1602,
+            "original_first": 80366,
+            "original_last": 80466
+          },
+          {
+            "start": 12608,
+            "dense_start": 69127,
+            "count": 32,
+            "hints": 3512,
+            "original_first": 80467,
+            "original_last": 80513
+          },
+          {
+            "start": 12640,
+            "dense_start": 69159,
+            "count": 32,
+            "hints": 3525,
+            "original_first": 80514,
+            "original_last": 80550
+          },
+          {
+            "start": 12672,
+            "dense_start": 69191,
+            "count": 32,
+            "hints": 1862,
+            "original_first": 80551,
+            "original_last": 80589
+          },
+          {
+            "start": 12704,
+            "dense_start": 69223,
+            "count": 32,
+            "hints": 2338,
+            "original_first": 80590,
+            "original_last": 80628
+          },
+          {
+            "start": 12736,
+            "dense_start": 69255,
+            "count": 32,
+            "hints": 1018,
+            "original_first": 80629,
+            "original_last": 80677
+          },
+          {
+            "start": 12768,
+            "dense_start": 69287,
+            "count": 32,
+            "hints": 65,
+            "original_first": 80678,
+            "original_last": 80788
+          },
+          {
+            "start": 12800,
+            "dense_start": 69319,
+            "count": 32,
+            "hints": 64,
+            "original_first": 80789,
+            "original_last": 80880
+          },
+          {
+            "start": 12832,
+            "dense_start": 69351,
+            "count": 32,
+            "hints": 310,
+            "original_first": 80883,
+            "original_last": 80979
+          },
+          {
+            "start": 12864,
+            "dense_start": 69383,
+            "count": 32,
+            "hints": 64,
+            "original_first": 80982,
+            "original_last": 81088
+          },
+          {
+            "start": 12896,
+            "dense_start": 69415,
+            "count": 32,
+            "hints": 1460,
+            "original_first": 81107,
+            "original_last": 81291
+          },
+          {
+            "start": 12928,
+            "dense_start": 69447,
+            "count": 32,
+            "hints": 2057,
+            "original_first": 81301,
+            "original_last": 81387
+          },
+          {
+            "start": 12960,
+            "dense_start": 69479,
+            "count": 32,
+            "hints": 1783,
+            "original_first": 81388,
+            "original_last": 81562
+          },
+          {
+            "start": 12992,
+            "dense_start": 69511,
+            "count": 32,
+            "hints": 1738,
+            "original_first": 81583,
+            "original_last": 81664
+          },
+          {
+            "start": 13024,
+            "dense_start": 69543,
+            "count": 32,
+            "hints": 2714,
+            "original_first": 81665,
+            "original_last": 81701
+          },
+          {
+            "start": 13056,
+            "dense_start": 69575,
+            "count": 32,
+            "hints": 2323,
+            "original_first": 81702,
+            "original_last": 81736
+          },
+          {
+            "start": 13088,
+            "dense_start": 69607,
+            "count": 32,
+            "hints": 2112,
+            "original_first": 81738,
+            "original_last": 81774
+          },
+          {
+            "start": 13120,
+            "dense_start": 69639,
+            "count": 32,
+            "hints": 2455,
+            "original_first": 81775,
+            "original_last": 81810
+          },
+          {
+            "start": 13152,
+            "dense_start": 69671,
+            "count": 32,
+            "hints": 1816,
+            "original_first": 81811,
+            "original_last": 81844
+          },
+          {
+            "start": 13184,
+            "dense_start": 69703,
+            "count": 32,
+            "hints": 2097,
+            "original_first": 81845,
+            "original_last": 81879
+          },
+          {
+            "start": 13216,
+            "dense_start": 69735,
+            "count": 32,
+            "hints": 2041,
+            "original_first": 81880,
+            "original_last": 81914
+          },
+          {
+            "start": 13248,
+            "dense_start": 69767,
+            "count": 32,
+            "hints": 2304,
+            "original_first": 81915,
+            "original_last": 81957
+          },
+          {
+            "start": 13280,
+            "dense_start": 69799,
+            "count": 32,
+            "hints": 945,
+            "original_first": 81959,
+            "original_last": 82001
+          },
+          {
+            "start": 13312,
+            "dense_start": 69831,
+            "count": 32,
+            "hints": 1073,
+            "original_first": 82002,
+            "original_last": 82047
+          },
+          {
+            "start": 13344,
+            "dense_start": 69863,
+            "count": 32,
+            "hints": 2416,
+            "original_first": 82049,
+            "original_last": 82093
+          },
+          {
+            "start": 13376,
+            "dense_start": 69895,
+            "count": 32,
+            "hints": 2308,
+            "original_first": 82094,
+            "original_last": 82179
+          },
+          {
+            "start": 13408,
+            "dense_start": 69927,
+            "count": 32,
+            "hints": 1781,
+            "original_first": 82180,
+            "original_last": 82213
+          },
+          {
+            "start": 13440,
+            "dense_start": 69959,
+            "count": 32,
+            "hints": 1868,
+            "original_first": 82214,
+            "original_last": 82249
+          },
+          {
+            "start": 13472,
+            "dense_start": 69991,
+            "count": 32,
+            "hints": 2045,
+            "original_first": 82250,
+            "original_last": 82283
+          },
+          {
+            "start": 13504,
+            "dense_start": 70023,
+            "count": 32,
+            "hints": 3931,
+            "original_first": 82284,
+            "original_last": 82321
+          },
+          {
+            "start": 13536,
+            "dense_start": 70055,
+            "count": 32,
+            "hints": 1722,
+            "original_first": 82322,
+            "original_last": 82376
+          },
+          {
+            "start": 13568,
+            "dense_start": 70087,
+            "count": 32,
+            "hints": 2116,
+            "original_first": 82377,
+            "original_last": 82475
+          },
+          {
+            "start": 13600,
+            "dense_start": 70119,
+            "count": 32,
+            "hints": 2987,
+            "original_first": 82476,
+            "original_last": 82521
+          },
+          {
+            "start": 13632,
+            "dense_start": 70151,
+            "count": 32,
+            "hints": 2507,
+            "original_first": 82522,
+            "original_last": 82562
+          },
+          {
+            "start": 13664,
+            "dense_start": 70183,
+            "count": 32,
+            "hints": 2654,
+            "original_first": 82563,
+            "original_last": 82596
+          },
+          {
+            "start": 13696,
+            "dense_start": 70215,
+            "count": 32,
+            "hints": 1893,
+            "original_first": 82597,
+            "original_last": 82630
+          },
+          {
+            "start": 13728,
+            "dense_start": 70247,
+            "count": 32,
+            "hints": 2161,
+            "original_first": 82631,
+            "original_last": 82711
+          },
+          {
+            "start": 13760,
+            "dense_start": 70279,
+            "count": 32,
+            "hints": 1872,
+            "original_first": 82712,
+            "original_last": 82744
+          },
+          {
+            "start": 13792,
+            "dense_start": 70311,
+            "count": 32,
+            "hints": 1824,
+            "original_first": 82745,
+            "original_last": 82780
+          },
+          {
+            "start": 13824,
+            "dense_start": 70343,
+            "count": 32,
+            "hints": 1150,
+            "original_first": 82781,
+            "original_last": 82818
+          },
+          {
+            "start": 13856,
+            "dense_start": 70375,
+            "count": 32,
+            "hints": 1909,
+            "original_first": 82819,
+            "original_last": 82852
+          },
+          {
+            "start": 13888,
+            "dense_start": 70407,
+            "count": 32,
+            "hints": 3379,
+            "original_first": 82853,
+            "original_last": 82888
+          },
+          {
+            "start": 13920,
+            "dense_start": 70439,
+            "count": 32,
+            "hints": 2007,
+            "original_first": 82889,
+            "original_last": 82922
+          },
+          {
+            "start": 13952,
+            "dense_start": 70471,
+            "count": 32,
+            "hints": 2065,
+            "original_first": 82923,
+            "original_last": 82960
+          },
+          {
+            "start": 13984,
+            "dense_start": 70503,
+            "count": 32,
+            "hints": 1686,
+            "original_first": 82961,
+            "original_last": 83020
+          },
+          {
+            "start": 14016,
+            "dense_start": 70535,
+            "count": 32,
+            "hints": 2471,
+            "original_first": 83022,
+            "original_last": 83058
+          },
+          {
+            "start": 14048,
+            "dense_start": 70567,
+            "count": 32,
+            "hints": 2400,
+            "original_first": 83060,
+            "original_last": 83097
+          },
+          {
+            "start": 14080,
+            "dense_start": 70599,
+            "count": 32,
+            "hints": 2081,
+            "original_first": 83098,
+            "original_last": 83134
+          },
+          {
+            "start": 14112,
+            "dense_start": 70631,
+            "count": 32,
+            "hints": 3744,
+            "original_first": 83135,
+            "original_last": 83168
+          },
+          {
+            "start": 14144,
+            "dense_start": 70663,
+            "count": 32,
+            "hints": 1561,
+            "original_first": 83169,
+            "original_last": 83206
+          },
+          {
+            "start": 14176,
+            "dense_start": 70695,
+            "count": 32,
+            "hints": 3408,
+            "original_first": 83207,
+            "original_last": 83244
+          },
+          {
+            "start": 14208,
+            "dense_start": 70727,
+            "count": 32,
+            "hints": 2093,
+            "original_first": 83245,
+            "original_last": 83278
+          },
+          {
+            "start": 14240,
+            "dense_start": 70759,
+            "count": 32,
+            "hints": 1554,
+            "original_first": 83280,
+            "original_last": 83351
+          },
+          {
+            "start": 14272,
+            "dense_start": 70791,
+            "count": 32,
+            "hints": 1346,
+            "original_first": 83365,
+            "original_last": 83432
+          },
+          {
+            "start": 14304,
+            "dense_start": 70823,
+            "count": 32,
+            "hints": 1720,
+            "original_first": 83436,
+            "original_last": 83565
+          },
+          {
+            "start": 14336,
+            "dense_start": 70855,
+            "count": 32,
+            "hints": 1739,
+            "original_first": 83569,
+            "original_last": 83627
+          },
+          {
+            "start": 14368,
+            "dense_start": 70887,
+            "count": 32,
+            "hints": 2233,
+            "original_first": 83628,
+            "original_last": 83714
+          },
+          {
+            "start": 14400,
+            "dense_start": 70919,
+            "count": 32,
+            "hints": 2099,
+            "original_first": 83715,
+            "original_last": 83751
+          },
+          {
+            "start": 14432,
+            "dense_start": 70951,
+            "count": 32,
+            "hints": 1789,
+            "original_first": 83752,
+            "original_last": 83787
+          },
+          {
+            "start": 14464,
+            "dense_start": 70983,
+            "count": 32,
+            "hints": 2937,
+            "original_first": 83788,
+            "original_last": 83822
+          },
+          {
+            "start": 14496,
+            "dense_start": 71015,
+            "count": 32,
+            "hints": 2634,
+            "original_first": 83823,
+            "original_last": 83857
+          },
+          {
+            "start": 14528,
+            "dense_start": 71047,
+            "count": 32,
+            "hints": 2124,
+            "original_first": 83858,
+            "original_last": 83893
+          },
+          {
+            "start": 14560,
+            "dense_start": 71079,
+            "count": 32,
+            "hints": 1897,
+            "original_first": 83894,
+            "original_last": 83933
+          },
+          {
+            "start": 14592,
+            "dense_start": 71111,
+            "count": 32,
+            "hints": 2067,
+            "original_first": 83934,
+            "original_last": 83983
+          },
+          {
+            "start": 14624,
+            "dense_start": 71143,
+            "count": 32,
+            "hints": 4418,
+            "original_first": 83987,
+            "original_last": 84088
+          },
+          {
+            "start": 14656,
+            "dense_start": 71175,
+            "count": 32,
+            "hints": 3022,
+            "original_first": 84090,
+            "original_last": 84219
+          },
+          {
+            "start": 14688,
+            "dense_start": 71207,
+            "count": 32,
+            "hints": 1956,
+            "original_first": 84223,
+            "original_last": 84433
+          },
+          {
+            "start": 14720,
+            "dense_start": 71239,
+            "count": 32,
+            "hints": 3509,
+            "original_first": 84437,
+            "original_last": 84508
+          },
+          {
+            "start": 14752,
+            "dense_start": 71271,
+            "count": 32,
+            "hints": 2609,
+            "original_first": 84509,
+            "original_last": 84541
+          },
+          {
+            "start": 14784,
+            "dense_start": 71303,
+            "count": 32,
+            "hints": 2018,
+            "original_first": 84542,
+            "original_last": 84577
+          },
+          {
+            "start": 14816,
+            "dense_start": 71335,
+            "count": 32,
+            "hints": 1528,
+            "original_first": 84578,
+            "original_last": 84622
+          },
+          {
+            "start": 14848,
+            "dense_start": 71367,
+            "count": 32,
+            "hints": 65,
+            "original_first": 84623,
+            "original_last": 84718
+          },
+          {
+            "start": 14880,
+            "dense_start": 71399,
+            "count": 32,
+            "hints": 70,
+            "original_first": 84719,
+            "original_last": 84786
+          },
+          {
+            "start": 14912,
+            "dense_start": 71431,
+            "count": 32,
+            "hints": 146,
+            "original_first": 84793,
+            "original_last": 84877
+          },
+          {
+            "start": 14944,
+            "dense_start": 71463,
+            "count": 32,
+            "hints": 594,
+            "original_first": 84882,
+            "original_last": 85173
+          },
+          {
+            "start": 14976,
+            "dense_start": 71495,
+            "count": 32,
+            "hints": 2620,
+            "original_first": 85174,
+            "original_last": 85214
+          },
+          {
+            "start": 15008,
+            "dense_start": 71527,
+            "count": 32,
+            "hints": 1720,
+            "original_first": 85215,
+            "original_last": 85257
+          },
+          {
+            "start": 15040,
+            "dense_start": 71559,
+            "count": 32,
+            "hints": 2396,
+            "original_first": 85258,
+            "original_last": 85294
+          },
+          {
+            "start": 15072,
+            "dense_start": 71591,
+            "count": 32,
+            "hints": 2081,
+            "original_first": 85295,
+            "original_last": 85328
+          },
+          {
+            "start": 15104,
+            "dense_start": 71623,
+            "count": 32,
+            "hints": 2912,
+            "original_first": 85329,
+            "original_last": 85371
+          },
+          {
+            "start": 15136,
+            "dense_start": 71655,
+            "count": 32,
+            "hints": 1498,
+            "original_first": 85372,
+            "original_last": 85437
+          },
+          {
+            "start": 15168,
+            "dense_start": 71687,
+            "count": 32,
+            "hints": 1064,
+            "original_first": 85438,
+            "original_last": 85544
+          },
+          {
+            "start": 15200,
+            "dense_start": 71719,
+            "count": 32,
+            "hints": 1708,
+            "original_first": 85545,
+            "original_last": 85584
+          },
+          {
+            "start": 15232,
+            "dense_start": 71751,
+            "count": 32,
+            "hints": 2492,
+            "original_first": 85585,
+            "original_last": 85630
+          },
+          {
+            "start": 15264,
+            "dense_start": 71783,
+            "count": 32,
+            "hints": 2617,
+            "original_first": 85631,
+            "original_last": 85665
+          },
+          {
+            "start": 15296,
+            "dense_start": 71815,
+            "count": 32,
+            "hints": 2076,
+            "original_first": 85666,
+            "original_last": 85697
+          },
+          {
+            "start": 15328,
+            "dense_start": 71847,
+            "count": 32,
+            "hints": 2302,
+            "original_first": 85698,
+            "original_last": 85732
+          },
+          {
+            "start": 15360,
+            "dense_start": 71879,
+            "count": 32,
+            "hints": 2337,
+            "original_first": 85733,
+            "original_last": 85773
+          },
+          {
+            "start": 15392,
+            "dense_start": 71911,
+            "count": 32,
+            "hints": 2459,
+            "original_first": 85774,
+            "original_last": 85807
+          },
+          {
+            "start": 15424,
+            "dense_start": 71943,
+            "count": 32,
+            "hints": 3799,
+            "original_first": 85808,
+            "original_last": 85846
+          },
+          {
+            "start": 15456,
+            "dense_start": 71975,
+            "count": 32,
+            "hints": 2608,
+            "original_first": 85847,
+            "original_last": 85889
+          },
+          {
+            "start": 15488,
+            "dense_start": 72007,
+            "count": 32,
+            "hints": 1583,
+            "original_first": 85890,
+            "original_last": 85929
+          },
+          {
+            "start": 15520,
+            "dense_start": 72039,
+            "count": 32,
+            "hints": 2784,
+            "original_first": 85930,
+            "original_last": 85971
+          },
+          {
+            "start": 15552,
+            "dense_start": 72071,
+            "count": 32,
+            "hints": 2263,
+            "original_first": 85973,
+            "original_last": 86006
+          },
+          {
+            "start": 15584,
+            "dense_start": 72103,
+            "count": 32,
+            "hints": 2395,
+            "original_first": 86007,
+            "original_last": 86038
+          },
+          {
+            "start": 15616,
+            "dense_start": 72135,
+            "count": 32,
+            "hints": 3952,
+            "original_first": 86039,
+            "original_last": 86077
+          },
+          {
+            "start": 15648,
+            "dense_start": 72167,
+            "count": 32,
+            "hints": 2401,
+            "original_first": 86078,
+            "original_last": 86112
+          },
+          {
+            "start": 15680,
+            "dense_start": 72199,
+            "count": 32,
+            "hints": 1326,
+            "original_first": 86113,
+            "original_last": 86151
+          },
+          {
+            "start": 15712,
+            "dense_start": 72231,
+            "count": 32,
+            "hints": 3604,
+            "original_first": 86152,
+            "original_last": 86189
+          },
+          {
+            "start": 15744,
+            "dense_start": 72263,
+            "count": 32,
+            "hints": 1845,
+            "original_first": 86190,
+            "original_last": 86223
+          },
+          {
+            "start": 15776,
+            "dense_start": 72295,
+            "count": 32,
+            "hints": 2806,
+            "original_first": 86224,
+            "original_last": 86284
+          },
+          {
+            "start": 15808,
+            "dense_start": 72327,
+            "count": 32,
+            "hints": 3947,
+            "original_first": 86285,
+            "original_last": 86321
+          },
+          {
+            "start": 15840,
+            "dense_start": 72359,
+            "count": 32,
+            "hints": 4871,
+            "original_first": 86322,
+            "original_last": 86372
+          },
+          {
+            "start": 15872,
+            "dense_start": 72391,
+            "count": 32,
+            "hints": 2050,
+            "original_first": 86383,
+            "original_last": 86461
+          },
+          {
+            "start": 15904,
+            "dense_start": 72423,
+            "count": 32,
+            "hints": 1973,
+            "original_first": 86462,
+            "original_last": 86505
+          },
+          {
+            "start": 15936,
+            "dense_start": 72455,
+            "count": 32,
+            "hints": 1363,
+            "original_first": 86507,
+            "original_last": 86710
+          },
+          {
+            "start": 15968,
+            "dense_start": 72487,
+            "count": 32,
+            "hints": 1313,
+            "original_first": 86711,
+            "original_last": 86807
+          },
+          {
+            "start": 16000,
+            "dense_start": 72519,
+            "count": 32,
+            "hints": 1573,
+            "original_first": 86809,
+            "original_last": 86848
+          },
+          {
+            "start": 16032,
+            "dense_start": 72551,
+            "count": 32,
+            "hints": 2272,
+            "original_first": 86849,
+            "original_last": 86894
+          },
+          {
+            "start": 16064,
+            "dense_start": 72583,
+            "count": 32,
+            "hints": 2327,
+            "original_first": 86895,
+            "original_last": 86937
+          },
+          {
+            "start": 16096,
+            "dense_start": 72615,
+            "count": 32,
+            "hints": 3783,
+            "original_first": 86938,
+            "original_last": 86998
+          },
+          {
+            "start": 16128,
+            "dense_start": 72647,
+            "count": 32,
+            "hints": 3391,
+            "original_first": 87002,
+            "original_last": 87058
+          },
+          {
+            "start": 16160,
+            "dense_start": 72679,
+            "count": 32,
+            "hints": 2656,
+            "original_first": 87059,
+            "original_last": 87095
+          },
+          {
+            "start": 16192,
+            "dense_start": 72711,
+            "count": 32,
+            "hints": 2321,
+            "original_first": 87096,
+            "original_last": 87128
+          },
+          {
+            "start": 16224,
+            "dense_start": 72743,
+            "count": 32,
+            "hints": 3787,
+            "original_first": 87129,
+            "original_last": 87174
+          },
+          {
+            "start": 16256,
+            "dense_start": 72775,
+            "count": 32,
+            "hints": 3284,
+            "original_first": 87175,
+            "original_last": 87208
+          },
+          {
+            "start": 16288,
+            "dense_start": 72807,
+            "count": 32,
+            "hints": 3642,
+            "original_first": 87209,
+            "original_last": 87240
+          },
+          {
+            "start": 16320,
+            "dense_start": 72839,
+            "count": 32,
+            "hints": 5408,
+            "original_first": 87241,
+            "original_last": 87283
+          },
+          {
+            "start": 16352,
+            "dense_start": 72871,
+            "count": 32,
+            "hints": 3442,
+            "original_first": 87284,
+            "original_last": 87327
+          },
+          {
+            "start": 16384,
+            "dense_start": 72903,
+            "count": 32,
+            "hints": 2591,
+            "original_first": 87328,
+            "original_last": 87391
+          },
+          {
+            "start": 16416,
+            "dense_start": 72935,
+            "count": 32,
+            "hints": 3351,
+            "original_first": 87392,
+            "original_last": 87425
+          },
+          {
+            "start": 16448,
+            "dense_start": 72967,
+            "count": 32,
+            "hints": 2880,
+            "original_first": 87426,
+            "original_last": 87464
+          },
+          {
+            "start": 16480,
+            "dense_start": 72999,
+            "count": 32,
+            "hints": 2592,
+            "original_first": 87465,
+            "original_last": 87498
+          },
+          {
+            "start": 16512,
+            "dense_start": 73031,
+            "count": 32,
+            "hints": 5780,
+            "original_first": 87499,
+            "original_last": 87532
+          },
+          {
+            "start": 16544,
+            "dense_start": 73063,
+            "count": 32,
+            "hints": 5992,
+            "original_first": 87533,
+            "original_last": 87570
+          },
+          {
+            "start": 16576,
+            "dense_start": 73095,
+            "count": 32,
+            "hints": 7719,
+            "original_first": 87571,
+            "original_last": 87610
+          },
+          {
+            "start": 16608,
+            "dense_start": 73127,
+            "count": 32,
+            "hints": 4769,
+            "original_first": 87611,
+            "original_last": 87648
+          },
+          {
+            "start": 16640,
+            "dense_start": 73159,
+            "count": 32,
+            "hints": 3253,
+            "original_first": 87649,
+            "original_last": 87722
+          },
+          {
+            "start": 16672,
+            "dense_start": 73191,
+            "count": 32,
+            "hints": 3396,
+            "original_first": 87723,
+            "original_last": 87770
+          },
+          {
+            "start": 16704,
+            "dense_start": 73223,
+            "count": 32,
+            "hints": 3229,
+            "original_first": 87771,
+            "original_last": 87806
+          },
+          {
+            "start": 16736,
+            "dense_start": 73255,
+            "count": 32,
+            "hints": 3162,
+            "original_first": 87807,
+            "original_last": 87841
+          },
+          {
+            "start": 16768,
+            "dense_start": 73287,
+            "count": 32,
+            "hints": 2764,
+            "original_first": 87842,
+            "original_last": 87875
+          },
+          {
+            "start": 16800,
+            "dense_start": 73319,
+            "count": 32,
+            "hints": 3481,
+            "original_first": 87876,
+            "original_last": 87955
+          },
+          {
+            "start": 16832,
+            "dense_start": 73351,
+            "count": 32,
+            "hints": 1368,
+            "original_first": 87958,
+            "original_last": 88239
+          },
+          {
+            "start": 16864,
+            "dense_start": 73383,
+            "count": 32,
+            "hints": 1837,
+            "original_first": 88240,
+            "original_last": 88383
+          },
+          {
+            "start": 16896,
+            "dense_start": 73415,
+            "count": 32,
+            "hints": 1592,
+            "original_first": 88391,
+            "original_last": 88489
+          },
+          {
+            "start": 16928,
+            "dense_start": 73447,
+            "count": 32,
+            "hints": 2385,
+            "original_first": 88551,
+            "original_last": 88612
+          },
+          {
+            "start": 16960,
+            "dense_start": 73479,
+            "count": 32,
+            "hints": 3860,
+            "original_first": 88613,
+            "original_last": 88654
+          },
+          {
+            "start": 16992,
+            "dense_start": 73511,
+            "count": 32,
+            "hints": 2769,
+            "original_first": 88655,
+            "original_last": 88692
+          },
+          {
+            "start": 17024,
+            "dense_start": 73543,
+            "count": 32,
+            "hints": 2820,
+            "original_first": 88696,
+            "original_last": 88734
+          },
+          {
+            "start": 17056,
+            "dense_start": 73575,
+            "count": 32,
+            "hints": 4207,
+            "original_first": 88735,
+            "original_last": 88767
+          },
+          {
+            "start": 17088,
+            "dense_start": 73607,
+            "count": 32,
+            "hints": 3746,
+            "original_first": 88768,
+            "original_last": 88816
+          },
+          {
+            "start": 17120,
+            "dense_start": 73639,
+            "count": 32,
+            "hints": 3329,
+            "original_first": 88817,
+            "original_last": 88849
+          },
+          {
+            "start": 17152,
+            "dense_start": 73671,
+            "count": 32,
+            "hints": 4395,
+            "original_first": 88850,
+            "original_last": 88888
+          },
+          {
+            "start": 17184,
+            "dense_start": 73703,
+            "count": 32,
+            "hints": 2427,
+            "original_first": 88889,
+            "original_last": 88943
+          },
+          {
+            "start": 17216,
+            "dense_start": 73735,
+            "count": 32,
+            "hints": 83,
+            "original_first": 88946,
+            "original_last": 89048
+          },
+          {
+            "start": 17248,
+            "dense_start": 73767,
+            "count": 32,
+            "hints": 166,
+            "original_first": 89049,
+            "original_last": 89239
+          },
+          {
+            "start": 17280,
+            "dense_start": 73799,
+            "count": 32,
+            "hints": 201,
+            "original_first": 89241,
+            "original_last": 89464
+          },
+          {
+            "start": 17312,
+            "dense_start": 73831,
+            "count": 32,
+            "hints": 168,
+            "original_first": 89472,
+            "original_last": 89616
+          },
+          {
+            "start": 17344,
+            "dense_start": 73863,
+            "count": 32,
+            "hints": 199,
+            "original_first": 89617,
+            "original_last": 89864
+          },
+          {
+            "start": 17376,
+            "dense_start": 73895,
+            "count": 32,
+            "hints": 1315,
+            "original_first": 89933,
+            "original_last": 90061
+          },
+          {
+            "start": 17408,
+            "dense_start": 73927,
+            "count": 32,
+            "hints": 1545,
+            "original_first": 90062,
+            "original_last": 90100
+          },
+          {
+            "start": 17440,
+            "dense_start": 73959,
+            "count": 32,
+            "hints": 1781,
+            "original_first": 90101,
+            "original_last": 90135
+          },
+          {
+            "start": 17472,
+            "dense_start": 73991,
+            "count": 32,
+            "hints": 2848,
+            "original_first": 90136,
+            "original_last": 90168
+          },
+          {
+            "start": 17504,
+            "dense_start": 74023,
+            "count": 32,
+            "hints": 2625,
+            "original_first": 90169,
+            "original_last": 90232
+          },
+          {
+            "start": 17536,
+            "dense_start": 74055,
+            "count": 32,
+            "hints": 2094,
+            "original_first": 90233,
+            "original_last": 90277
+          },
+          {
+            "start": 17568,
+            "dense_start": 74087,
+            "count": 32,
+            "hints": 1417,
+            "original_first": 90278,
+            "original_last": 90310
+          },
+          {
+            "start": 17600,
+            "dense_start": 74119,
+            "count": 32,
+            "hints": 1196,
+            "original_first": 90311,
+            "original_last": 90351
+          },
+          {
+            "start": 17632,
+            "dense_start": 74151,
+            "count": 32,
+            "hints": 1712,
+            "original_first": 90353,
+            "original_last": 90405
+          },
+          {
+            "start": 17664,
+            "dense_start": 74183,
+            "count": 32,
+            "hints": 1073,
+            "original_first": 90406,
+            "original_last": 90465
+          },
+          {
+            "start": 17696,
+            "dense_start": 74215,
+            "count": 32,
+            "hints": 1441,
+            "original_first": 90468,
+            "original_last": 90544
+          },
+          {
+            "start": 17728,
+            "dense_start": 74247,
+            "count": 32,
+            "hints": 1931,
+            "original_first": 90549,
+            "original_last": 90611
+          },
+          {
+            "start": 17760,
+            "dense_start": 74279,
+            "count": 32,
+            "hints": 1672,
+            "original_first": 90612,
+            "original_last": 90647
+          },
+          {
+            "start": 17792,
+            "dense_start": 74311,
+            "count": 32,
+            "hints": 3399,
+            "original_first": 90648,
+            "original_last": 90683
+          },
+          {
+            "start": 17824,
+            "dense_start": 74343,
+            "count": 32,
+            "hints": 2735,
+            "original_first": 90684,
+            "original_last": 90724
+          },
+          {
+            "start": 17856,
+            "dense_start": 74375,
+            "count": 32,
+            "hints": 2634,
+            "original_first": 90725,
+            "original_last": 90763
+          },
+          {
+            "start": 17888,
+            "dense_start": 74407,
+            "count": 32,
+            "hints": 3252,
+            "original_first": 90764,
+            "original_last": 90796
+          },
+          {
+            "start": 17920,
+            "dense_start": 74439,
+            "count": 32,
+            "hints": 3200,
+            "original_first": 90797,
+            "original_last": 90832
+          },
+          {
+            "start": 17952,
+            "dense_start": 74471,
+            "count": 32,
+            "hints": 3647,
+            "original_first": 90833,
+            "original_last": 90871
+          },
+          {
+            "start": 17984,
+            "dense_start": 74503,
+            "count": 32,
+            "hints": 3223,
+            "original_first": 90872,
+            "original_last": 90904
+          },
+          {
+            "start": 18016,
+            "dense_start": 74535,
+            "count": 32,
+            "hints": 3429,
+            "original_first": 90905,
+            "original_last": 90937
+          },
+          {
+            "start": 18048,
+            "dense_start": 74567,
+            "count": 32,
+            "hints": 3915,
+            "original_first": 90938,
+            "original_last": 90971
+          },
+          {
+            "start": 18080,
+            "dense_start": 74599,
+            "count": 32,
+            "hints": 2659,
+            "original_first": 90972,
+            "original_last": 91011
+          },
+          {
+            "start": 18112,
+            "dense_start": 74631,
+            "count": 32,
+            "hints": 2570,
+            "original_first": 91012,
+            "original_last": 91046
+          },
+          {
+            "start": 18144,
+            "dense_start": 74663,
+            "count": 32,
+            "hints": 3409,
+            "original_first": 91047,
+            "original_last": 91083
+          },
+          {
+            "start": 18176,
+            "dense_start": 74695,
+            "count": 32,
+            "hints": 3224,
+            "original_first": 91084,
+            "original_last": 91117
+          },
+          {
+            "start": 18208,
+            "dense_start": 74727,
+            "count": 32,
+            "hints": 5160,
+            "original_first": 91118,
+            "original_last": 91154
+          },
+          {
+            "start": 18240,
+            "dense_start": 74759,
+            "count": 32,
+            "hints": 3224,
+            "original_first": 91155,
+            "original_last": 91188
+          },
+          {
+            "start": 18272,
+            "dense_start": 74791,
+            "count": 32,
+            "hints": 3091,
+            "original_first": 91189,
+            "original_last": 91223
+          },
+          {
+            "start": 18304,
+            "dense_start": 74823,
+            "count": 32,
+            "hints": 3026,
+            "original_first": 91224,
+            "original_last": 91262
+          },
+          {
+            "start": 18336,
+            "dense_start": 74855,
+            "count": 32,
+            "hints": 1492,
+            "original_first": 91263,
+            "original_last": 91306
+          },
+          {
+            "start": 18368,
+            "dense_start": 74887,
+            "count": 32,
+            "hints": 3307,
+            "original_first": 91307,
+            "original_last": 91344
+          },
+          {
+            "start": 18400,
+            "dense_start": 74919,
+            "count": 32,
+            "hints": 2469,
+            "original_first": 91345,
+            "original_last": 91377
+          },
+          {
+            "start": 18432,
+            "dense_start": 74951,
+            "count": 32,
+            "hints": 1563,
+            "original_first": 91378,
+            "original_last": 91411
+          },
+          {
+            "start": 18464,
+            "dense_start": 74983,
+            "count": 32,
+            "hints": 2827,
+            "original_first": 91412,
+            "original_last": 91443
+          },
+          {
+            "start": 18496,
+            "dense_start": 75015,
+            "count": 32,
+            "hints": 1963,
+            "original_first": 91444,
+            "original_last": 91485
+          },
+          {
+            "start": 18528,
+            "dense_start": 75047,
+            "count": 32,
+            "hints": 1150,
+            "original_first": 91486,
+            "original_last": 91529
+          },
+          {
+            "start": 18560,
+            "dense_start": 75079,
+            "count": 32,
+            "hints": 751,
+            "original_first": 91530,
+            "original_last": 91572
+          },
+          {
+            "start": 18592,
+            "dense_start": 75111,
+            "count": 32,
+            "hints": 3169,
+            "original_first": 91573,
+            "original_last": 91605
+          },
+          {
+            "start": 18624,
+            "dense_start": 75143,
+            "count": 32,
+            "hints": 3004,
+            "original_first": 91606,
+            "original_last": 91726
+          },
+          {
+            "start": 18656,
+            "dense_start": 75175,
+            "count": 32,
+            "hints": 1737,
+            "original_first": 91728,
+            "original_last": 91789
+          },
+          {
+            "start": 18688,
+            "dense_start": 75207,
+            "count": 32,
+            "hints": 1564,
+            "original_first": 91791,
+            "original_last": 91825
+          },
+          {
+            "start": 18720,
+            "dense_start": 75239,
+            "count": 32,
+            "hints": 2116,
+            "original_first": 91826,
+            "original_last": 91864
+          },
+          {
+            "start": 18752,
+            "dense_start": 75271,
+            "count": 32,
+            "hints": 2684,
+            "original_first": 91869,
+            "original_last": 91912
+          },
+          {
+            "start": 18784,
+            "dense_start": 75303,
+            "count": 32,
+            "hints": 3214,
+            "original_first": 91913,
+            "original_last": 91974
+          },
+          {
+            "start": 18816,
+            "dense_start": 75335,
+            "count": 32,
+            "hints": 5148,
+            "original_first": 91976,
+            "original_last": 92014
+          },
+          {
+            "start": 18848,
+            "dense_start": 75367,
+            "count": 32,
+            "hints": 2486,
+            "original_first": 92016,
+            "original_last": 92076
+          },
+          {
+            "start": 18880,
+            "dense_start": 75399,
+            "count": 32,
+            "hints": 2064,
+            "original_first": 92077,
+            "original_last": 92112
+          },
+          {
+            "start": 18912,
+            "dense_start": 75431,
+            "count": 32,
+            "hints": 3163,
+            "original_first": 92113,
+            "original_last": 92146
+          },
+          {
+            "start": 18944,
+            "dense_start": 75463,
+            "count": 32,
+            "hints": 2228,
+            "original_first": 92147,
+            "original_last": 92190
+          },
+          {
+            "start": 18976,
+            "dense_start": 75495,
+            "count": 32,
+            "hints": 2749,
+            "original_first": 92191,
+            "original_last": 92227
+          },
+          {
+            "start": 19008,
+            "dense_start": 75527,
+            "count": 32,
+            "hints": 4944,
+            "original_first": 92228,
+            "original_last": 92271
+          },
+          {
+            "start": 19040,
+            "dense_start": 75559,
+            "count": 32,
+            "hints": 3979,
+            "original_first": 92272,
+            "original_last": 92303
+          },
+          {
+            "start": 19072,
+            "dense_start": 75591,
+            "count": 32,
+            "hints": 3091,
+            "original_first": 92304,
+            "original_last": 92342
+          },
+          {
+            "start": 19104,
+            "dense_start": 75623,
+            "count": 32,
+            "hints": 2714,
+            "original_first": 92343,
+            "original_last": 92377
+          },
+          {
+            "start": 19136,
+            "dense_start": 75655,
+            "count": 32,
+            "hints": 2841,
+            "original_first": 92378,
+            "original_last": 92409
+          },
+          {
+            "start": 19168,
+            "dense_start": 75687,
+            "count": 32,
+            "hints": 3421,
+            "original_first": 92410,
+            "original_last": 92931
+          },
+          {
+            "start": 19200,
+            "dense_start": 75719,
+            "count": 32,
+            "hints": 315,
+            "original_first": 92944,
+            "original_last": 93004
+          },
+          {
+            "start": 19232,
+            "dense_start": 75751,
+            "count": 32,
+            "hints": 224,
+            "original_first": 93005,
+            "original_last": 93065
+          },
+          {
+            "start": 19264,
+            "dense_start": 75783,
+            "count": 32,
+            "hints": 364,
+            "original_first": 93067,
+            "original_last": 93126
+          },
+          {
+            "start": 19296,
+            "dense_start": 75815,
+            "count": 32,
+            "hints": 1367,
+            "original_first": 93127,
+            "original_last": 93227
+          },
+          {
+            "start": 19328,
+            "dense_start": 75847,
+            "count": 32,
+            "hints": 644,
+            "original_first": 93233,
+            "original_last": 93513
+          },
+          {
+            "start": 19360,
+            "dense_start": 75879,
+            "count": 32,
+            "hints": 474,
+            "original_first": 93515,
+            "original_last": 93730
+          },
+          {
+            "start": 19392,
+            "dense_start": 75911,
+            "count": 32,
+            "hints": 343,
+            "original_first": 93731,
+            "original_last": 94318
+          },
+          {
+            "start": 19424,
+            "dense_start": 75943,
+            "count": 32,
+            "hints": 313,
+            "original_first": 94319,
+            "original_last": 94658
+          },
+          {
+            "start": 19456,
+            "dense_start": 75975,
+            "count": 32,
+            "hints": 559,
+            "original_first": 94659,
+            "original_last": 94810
+          },
+          {
+            "start": 19488,
+            "dense_start": 76007,
+            "count": 32,
+            "hints": 531,
+            "original_first": 94814,
+            "original_last": 94952
+          },
+          {
+            "start": 19520,
+            "dense_start": 76039,
+            "count": 32,
+            "hints": 1926,
+            "original_first": 94961,
+            "original_last": 95038
+          },
+          {
+            "start": 19552,
+            "dense_start": 76071,
+            "count": 32,
+            "hints": 1905,
+            "original_first": 95039,
+            "original_last": 95074
+          },
+          {
+            "start": 19584,
+            "dense_start": 76103,
+            "count": 32,
+            "hints": 2327,
+            "original_first": 95075,
+            "original_last": 95113
+          },
+          {
+            "start": 19616,
+            "dense_start": 76135,
+            "count": 32,
+            "hints": 3492,
+            "original_first": 95114,
+            "original_last": 95151
+          },
+          {
+            "start": 19648,
+            "dense_start": 76167,
+            "count": 32,
+            "hints": 2652,
+            "original_first": 95152,
+            "original_last": 95183
+          },
+          {
+            "start": 19680,
+            "dense_start": 76199,
+            "count": 32,
+            "hints": 3168,
+            "original_first": 95184,
+            "original_last": 95226
+          },
+          {
+            "start": 19712,
+            "dense_start": 76231,
+            "count": 32,
+            "hints": 766,
+            "original_first": 95227,
+            "original_last": 95264
+          },
+          {
+            "start": 19744,
+            "dense_start": 76263,
+            "count": 32,
+            "hints": 3400,
+            "original_first": 95265,
+            "original_last": 95298
+          },
+          {
+            "start": 19776,
+            "dense_start": 76295,
+            "count": 32,
+            "hints": 3364,
+            "original_first": 95299,
+            "original_last": 95334
+          },
+          {
+            "start": 19808,
+            "dense_start": 76327,
+            "count": 28,
+            "hints": 4321,
+            "original_first": 95335,
+            "original_last": 95902
+          }
+        ]
+      },
+      "distinct_pilot_steps": 33,
+      "base_generator_sha256": "08a75da3d5a2ef58f2d72931063634e9514764c9db260814d472e9e5d3d98a49",
+      "pilot_generator_sha256": "38295da6cd41a4727771c20e2f15a943d442aaff9480497c1c2a0c6cc983fa74"
+    },
+    "pilot_generator_sha256": "38295da6cd41a4727771c20e2f15a943d442aaff9480497c1c2a0c6cc983fa74"
+  },
+  "publication": {
+    "ready": false,
+    "official_checked": false,
+    "reason": "Bounded individual-step memory and composition pilots only; no full CNF refutation or physical interpretation is asserted."
+  },
+  "scope": {
+    "purpose": "Measure normalization memory for individually checked steps and symbolic scan_append composition of the 9,425-hint block that exceeded the prior guard.",
+    "full_trace_additions": 19836,
+    "candidate_partition_chunks": 620,
+    "distinct_pilot_steps": 33,
+    "pilot_theorems": 34,
+    "full_trace_checked": false,
+    "physical_interpretation_checked": false,
+    "full_scan_enabled": false,
+    "prior_failed_run": 47415517489,
+    "prior_failed_receipt_sha256": "fb0170186708b419d40295e9dc985c515b9f77759f98721dcc345ea1b3f5c9c4"
+  },
+  "pilot_modules": [
+    {
+      "module": "CatalogPilotAtomicSingle",
+      "steps": [
+        {
+          "start": 16595,
+          "dense_start": 73114,
+          "count": 1,
+          "hints": 1186,
+          "original_first": 87594,
+          "original_last": 87594
+        }
+      ],
+      "chunks": [
+        {
+          "start": 16595,
+          "dense_start": 73114,
+          "count": 1,
+          "hints": 1186,
+          "original_first": 87594,
+          "original_last": 87594
+        }
+      ],
+      "hints": 1186,
+      "declarations": [
+        "Packing35.CatalogRupReview.atomic_single_16595"
+      ],
+      "symbolic_composition": false
+    },
+    {
+      "module": "CatalogPilotAtomicMulti",
+      "steps": [
+        {
+          "start": 12384,
+          "dense_start": 68903,
+          "count": 1,
+          "hints": 362,
+          "original_first": 80008,
+          "original_last": 80008
+        },
+        {
+          "start": 12385,
+          "dense_start": 68904,
+          "count": 1,
+          "hints": 556,
+          "original_first": 80009,
+          "original_last": 80009
+        },
+        {
+          "start": 12386,
+          "dense_start": 68905,
+          "count": 1,
+          "hints": 276,
+          "original_first": 80010,
+          "original_last": 80010
+        },
+        {
+          "start": 12387,
+          "dense_start": 68906,
+          "count": 1,
+          "hints": 308,
+          "original_first": 80011,
+          "original_last": 80011
+        },
+        {
+          "start": 12388,
+          "dense_start": 68907,
+          "count": 1,
+          "hints": 328,
+          "original_first": 80012,
+          "original_last": 80012
+        },
+        {
+          "start": 12389,
+          "dense_start": 68908,
+          "count": 1,
+          "hints": 728,
+          "original_first": 80013,
+          "original_last": 80013
+        },
+        {
+          "start": 12390,
+          "dense_start": 68909,
+          "count": 1,
+          "hints": 278,
+          "original_first": 80014,
+          "original_last": 80014
+        },
+        {
+          "start": 12391,
+          "dense_start": 68910,
+          "count": 1,
+          "hints": 258,
+          "original_first": 80015,
+          "original_last": 80015
+        },
+        {
+          "start": 12392,
+          "dense_start": 68911,
+          "count": 1,
+          "hints": 244,
+          "original_first": 80016,
+          "original_last": 80016
+        },
+        {
+          "start": 12393,
+          "dense_start": 68912,
+          "count": 1,
+          "hints": 290,
+          "original_first": 80017,
+          "original_last": 80017
+        },
+        {
+          "start": 12394,
+          "dense_start": 68913,
+          "count": 1,
+          "hints": 156,
+          "original_first": 80019,
+          "original_last": 80019
+        },
+        {
+          "start": 12395,
+          "dense_start": 68914,
+          "count": 1,
+          "hints": 294,
+          "original_first": 80020,
+          "original_last": 80020
+        },
+        {
+          "start": 12396,
+          "dense_start": 68915,
+          "count": 1,
+          "hints": 359,
+          "original_first": 80021,
+          "original_last": 80021
+        },
+        {
+          "start": 12397,
+          "dense_start": 68916,
+          "count": 1,
+          "hints": 285,
+          "original_first": 80022,
+          "original_last": 80022
+        },
+        {
+          "start": 12398,
+          "dense_start": 68917,
+          "count": 1,
+          "hints": 292,
+          "original_first": 80023,
+          "original_last": 80023
+        },
+        {
+          "start": 12399,
+          "dense_start": 68918,
+          "count": 1,
+          "hints": 138,
+          "original_first": 80024,
+          "original_last": 80024
+        },
+        {
+          "start": 12400,
+          "dense_start": 68919,
+          "count": 1,
+          "hints": 280,
+          "original_first": 80025,
+          "original_last": 80025
+        },
+        {
+          "start": 12401,
+          "dense_start": 68920,
+          "count": 1,
+          "hints": 295,
+          "original_first": 80026,
+          "original_last": 80026
+        },
+        {
+          "start": 12402,
+          "dense_start": 68921,
+          "count": 1,
+          "hints": 195,
+          "original_first": 80027,
+          "original_last": 80027
+        },
+        {
+          "start": 12403,
+          "dense_start": 68922,
+          "count": 1,
+          "hints": 298,
+          "original_first": 80028,
+          "original_last": 80028
+        },
+        {
+          "start": 12404,
+          "dense_start": 68923,
+          "count": 1,
+          "hints": 311,
+          "original_first": 80029,
+          "original_last": 80029
+        },
+        {
+          "start": 12405,
+          "dense_start": 68924,
+          "count": 1,
+          "hints": 375,
+          "original_first": 80030,
+          "original_last": 80030
+        },
+        {
+          "start": 12406,
+          "dense_start": 68925,
+          "count": 1,
+          "hints": 207,
+          "original_first": 80032,
+          "original_last": 80032
+        },
+        {
+          "start": 12407,
+          "dense_start": 68926,
+          "count": 1,
+          "hints": 255,
+          "original_first": 80033,
+          "original_last": 80033
+        },
+        {
+          "start": 12408,
+          "dense_start": 68927,
+          "count": 1,
+          "hints": 284,
+          "original_first": 80034,
+          "original_last": 80034
+        },
+        {
+          "start": 12409,
+          "dense_start": 68928,
+          "count": 1,
+          "hints": 248,
+          "original_first": 80035,
+          "original_last": 80035
+        },
+        {
+          "start": 12410,
+          "dense_start": 68929,
+          "count": 1,
+          "hints": 352,
+          "original_first": 80036,
+          "original_last": 80036
+        },
+        {
+          "start": 12411,
+          "dense_start": 68930,
+          "count": 1,
+          "hints": 4,
+          "original_first": 80037,
+          "original_last": 80037
+        },
+        {
+          "start": 12412,
+          "dense_start": 68931,
+          "count": 1,
+          "hints": 417,
+          "original_first": 80038,
+          "original_last": 80038
+        },
+        {
+          "start": 12413,
+          "dense_start": 68932,
+          "count": 1,
+          "hints": 296,
+          "original_first": 80039,
+          "original_last": 80039
+        },
+        {
+          "start": 12414,
+          "dense_start": 68933,
+          "count": 1,
+          "hints": 186,
+          "original_first": 80040,
+          "original_last": 80040
+        },
+        {
+          "start": 12415,
+          "dense_start": 68934,
+          "count": 1,
+          "hints": 270,
+          "original_first": 80041,
+          "original_last": 80041
+        }
+      ],
+      "chunks": [
+        {
+          "start": 12384,
+          "dense_start": 68903,
+          "count": 32,
+          "hints": 9425,
+          "original_first": 80008,
+          "original_last": 80041
+        }
+      ],
+      "hints": 9425,
+      "declarations": [
+        "Packing35.CatalogRupReview.atomic_multi_12384",
+        "Packing35.CatalogRupReview.atomic_multi_12385",
+        "Packing35.CatalogRupReview.atomic_multi_12386",
+        "Packing35.CatalogRupReview.atomic_multi_12387",
+        "Packing35.CatalogRupReview.atomic_multi_12388",
+        "Packing35.CatalogRupReview.atomic_multi_12389",
+        "Packing35.CatalogRupReview.atomic_multi_12390",
+        "Packing35.CatalogRupReview.atomic_multi_12391",
+        "Packing35.CatalogRupReview.atomic_multi_12392",
+        "Packing35.CatalogRupReview.atomic_multi_12393",
+        "Packing35.CatalogRupReview.atomic_multi_12394",
+        "Packing35.CatalogRupReview.atomic_multi_12395",
+        "Packing35.CatalogRupReview.atomic_multi_12396",
+        "Packing35.CatalogRupReview.atomic_multi_12397",
+        "Packing35.CatalogRupReview.atomic_multi_12398",
+        "Packing35.CatalogRupReview.atomic_multi_12399",
+        "Packing35.CatalogRupReview.atomic_multi_12400",
+        "Packing35.CatalogRupReview.atomic_multi_12401",
+        "Packing35.CatalogRupReview.atomic_multi_12402",
+        "Packing35.CatalogRupReview.atomic_multi_12403",
+        "Packing35.CatalogRupReview.atomic_multi_12404",
+        "Packing35.CatalogRupReview.atomic_multi_12405",
+        "Packing35.CatalogRupReview.atomic_multi_12406",
+        "Packing35.CatalogRupReview.atomic_multi_12407",
+        "Packing35.CatalogRupReview.atomic_multi_12408",
+        "Packing35.CatalogRupReview.atomic_multi_12409",
+        "Packing35.CatalogRupReview.atomic_multi_12410",
+        "Packing35.CatalogRupReview.atomic_multi_12411",
+        "Packing35.CatalogRupReview.atomic_multi_12412",
+        "Packing35.CatalogRupReview.atomic_multi_12413",
+        "Packing35.CatalogRupReview.atomic_multi_12414",
+        "Packing35.CatalogRupReview.atomic_multi_12415",
+        "Packing35.CatalogRupReview.atomic_multi_composed"
+      ],
+      "symbolic_composition": true
+    }
+  ]
+}
