@@ -121,6 +121,28 @@ def verify_decoder():
     return {"two_extremal_inputs": endpoint_checks, "ordered_singleton_ages": pair_checks}
 
 
+def finite_rejection():
+    """Compare two driven windows, using the actual row only at the onset."""
+    row = {0}
+    onset = 7
+    for t in range(onset):
+        row = {j for j in range(-t - 1, t + 2)
+               if (j - 1 in row) ^ ((j in row) or (j + 1 in row))}
+    seed = sum(1 << (j - 1) for j in row if j > 0)
+    word = (0, 1)
+    i, j = 28, 35
+    p = len(word)
+    earlier, later = onset + p * i, onset + p * j
+    rows = forced_rows(word, seed, later)
+    east_i = tuple(rows[p*i+r] & 1 for r in range(later))
+    east_j = tuple(rows[p*j+r] & 1 for r in range(later))
+    assert east_i == east_j
+    return {"onset": onset, "clock": word, "east_seed": seed,
+            "epoch_indices": [i, j], "ages": [earlier, later],
+            "identical_east_samples": later, "center_agreement_impossible_through": 2 * later}
+
+
 if __name__ == "__main__":
     print(json.dumps({"parity": verify_parity(), "strip": verify_strip(),
-                      "decoder": verify_decoder()}, indent=2))
+                      "decoder": verify_decoder(), "finite_rejection": finite_rejection()},
+                     indent=2))
