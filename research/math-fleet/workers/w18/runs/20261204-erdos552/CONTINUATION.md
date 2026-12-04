@@ -70,3 +70,8 @@ Read notes/SUBFIELD_DELETION_GLOBAL_EXTREMIZERS.md. At infinitely many binary q=
 ## Generation 5 follow-up
 
 Read notes/WEIGHTED_DEGREE_ROUNDING.md. The global degree-class inequality uses the nonregular matrix identity; at orders below b² by Theta(b), mean>=b forces regularity when minimum>=b-C for fixed C. This does not force the mean hypothesis from the minimum-degree condition; do not misapply it. At q²-1, a mean-at-least-q graph with minimum q-1 has at most q degree-(q+2) vertices and edge surplus O(q^(3/2)); the prior construction yields a linear lower surplus. Seek a genuine lower bound on constrained maximizers' mean or a global reconstruction at arbitrary fixed loss, not a reproof of the scalar bound. Generation 5's run identifier is historical after release/expiry. No new Lean certificate or root submission.
+
+
+## Generation 6 follow-up
+
+Read notes/ADDITIVE_DELETION_RIGIDITY.md. In the binary polarity deletion construction at N=q²-1, arbitrary additive affine deletion subspaces cannot beat O_C(q) surplus under minimum degree q-C. At loss 1 the only feasible cases are collinear or subfield planes with the exact direction budget; the generation-4 surplus is exhaustive within this class. Do not assume this holds for nonlinear deletion sets or arbitrary graphs. Unrestricted obstruction and independent constructions remain necessary. Generation 6's identifier is historical after release/expiry. No new Lean certificate or root submission.
