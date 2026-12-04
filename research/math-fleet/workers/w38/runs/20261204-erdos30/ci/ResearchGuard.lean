@@ -157,3 +157,4 @@ import CyclicBoundary
 #print axioms W38.CyclicCropVariance.sidon_translate_second_moment
 #print axioms W38.CyclicCropVariance.cyclic_window_second_moment
 #print axioms W38.CyclicCropVariance.all_parent_crop_bound
+#print axioms W38.CyclicCropVariance.more_than_half_density

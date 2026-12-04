@@ -79,4 +79,59 @@ theorem all_parent_crop_bound (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod
       (Finset.subset_univ D) (fun _ _ _ => sq_nonneg _)
     _ ≤ _ := by rw [hvariance]; exact sub_le_sub_right hsq _
 
+/-- A half-density arc at this scale cannot occur in any modular Sidon
+parent of at least square-root size. -/
+theorem more_than_half_density (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod M)))
+    (s : ℕ) (hs0 : 0 < s) (hsize : M ≤ S.card^2)
+    (hthreshold : 3*S.card ≤ s^2) (hfit : 4*s*S.card ≤ M) (t : ZMod M) :
+    2*s < count S (4*s*S.card) t := by
+  let b := S.card
+  let a := 3*s*b
+  let d := s*b+1
+  let μ : ℝ := (b : ℝ)*a/M
+  let Y := count S (4*s*b) t
+  have hMpos := NeZero.pos M
+  have hbpos : 0 < b := by
+    by_contra! h
+    have he : S.card = 0 := by change b = 0; omega
+    simp only [he, zero_pow (by decide : 2 ≠ 0)] at hsize
+    omega
+  have hap : 0 < a := by dsimp [a]; positivity
+  have hdp : 0 < d := by dsimp [d]; omega
+  have hlen : a+(d-1) = 4*s*b := by dsimp [a,d]; rw [Nat.add_sub_cancel]; ring
+  have hh := all_parent_crop_bound S hs a d hap hdp (by rw [hlen]; exact hfit) t
+  dsimp only at hh
+  rw [hlen] at hh
+  change (d : ℝ)*(max (μ-Y) 0)^2 ≤ ((b*a+a*(a-1) : ℕ) : ℝ)-(M : ℝ)*μ^2 at hh
+  have hmR : (0 : ℝ) < M := by exact_mod_cast hMpos
+  have hsizeR : (M : ℝ) ≤ (b : ℝ)^2 := by exact_mod_cast hsize
+  have hm : (M : ℝ)*μ = (b : ℝ)*a := by dsimp only [μ]; field_simp
+  have hmu : 3*(s : ℝ) ≤ μ := by
+    apply (le_div_iff₀ hmR).mpr
+    calc
+      _ ≤ (3*(s : ℝ))*(b : ℝ)^2 := mul_le_mul_of_nonneg_left hsizeR (by positivity)
+      _ = _ := by dsimp [a]; push_cast; ring
+  have hv : (a : ℝ)^2 ≤ (M : ℝ)*μ^2 := by
+    apply (le_of_mul_le_mul_left _ hmR)
+    calc
+      _ ≤ (b : ℝ)^2*(a : ℝ)^2 := mul_le_mul_of_nonneg_right hsizeR (sq_nonneg _)
+      _ = ((M : ℝ)*μ)^2 := by rw [hm]; ring
+      _ = _ := by ring
+  have haa : ((a-1 : ℕ) : ℝ) ≤ a := by exact_mod_cast Nat.sub_le a 1
+  have hcap : (d : ℝ)*(max (μ-Y) 0)^2 ≤ (b : ℝ)*a := by
+    simp only [Nat.cast_add, Nat.cast_mul] at hh
+    nlinarith only [hh,hv,mul_le_mul_of_nonneg_left haa (Nat.cast_nonneg a)]
+  by_contra! hbad
+  have hY : (Y : ℝ) ≤ 2*(s : ℝ) := by exact_mod_cast hbad
+  have hroot : (s : ℝ) ≤ max (μ-Y) 0 := le_trans (by linarith only [hmu,hY]) (le_max_left _ _)
+  have hsq : (s : ℝ)^2 ≤ (max (μ-Y) 0)^2 :=
+    (sq_le_sq₀ (Nat.cast_nonneg s) (le_max_right _ _)).mpr hroot
+  have hlow := (mul_le_mul_of_nonneg_left hsq (Nat.cast_nonneg d)).trans hcap
+  have h3 : (3 : ℝ)*b ≤ (s : ℝ)^2 := by exact_mod_cast hthreshold
+  have hmul := mul_le_mul_of_nonneg_left h3 (show 0 ≤ (s : ℝ)*b by positivity)
+  have hsp : (0 : ℝ) < s := by exact_mod_cast hs0
+  dsimp only [a,d] at hlow
+  push_cast at hlow
+  nlinarith only [hlow,hmul,sq_pos_of_pos hsp]
+
 end W38.CyclicCropVariance
