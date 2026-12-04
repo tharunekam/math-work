@@ -1,0 +1,259 @@
+{
+  "formula": "H(X)=F0(F0(X))>>2; F0(X)=(X>>1) xor (X or (X<<1))",
+  "successor_table": [
+    0,
+    0,
+    9,
+    1,
+    2,
+    10,
+    3,
+    11,
+    4,
+    12,
+    5,
+    13,
+    6,
+    6,
+    15,
+    7
+  ],
+  "nonterminating_cycle": [
+    5,
+    10
+  ],
+  "fixed_set": [
+    0,
+    1,
+    3,
+    6,
+    12,
+    13,
+    25,
+    27,
+    50,
+    55,
+    100,
+    111,
+    200,
+    222
+  ],
+  "odd_to_odd_fixed_set": [
+    3,
+    13,
+    27
+  ],
+  "finite_closure_table": [
+    {
+      "tail": 0,
+      "extensions": [
+        {
+          "x": 0,
+          "H_x": 0,
+          "fixed": true
+        },
+        {
+          "x": 1,
+          "H_x": 1,
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "tail": 1,
+      "extensions": [
+        {
+          "x": 2,
+          "H_x": 3,
+          "fixed": false
+        },
+        {
+          "x": 3,
+          "H_x": 3,
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "tail": 3,
+      "extensions": [
+        {
+          "x": 6,
+          "H_x": 6,
+          "fixed": true
+        },
+        {
+          "x": 7,
+          "H_x": 6,
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "tail": 6,
+      "extensions": [
+        {
+          "x": 12,
+          "H_x": 12,
+          "fixed": true
+        },
+        {
+          "x": 13,
+          "H_x": 13,
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "tail": 12,
+      "extensions": [
+        {
+          "x": 24,
+          "H_x": 25,
+          "fixed": false
+        },
+        {
+          "x": 25,
+          "H_x": 25,
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "tail": 13,
+      "extensions": [
+        {
+          "x": 26,
+          "H_x": 27,
+          "fixed": false
+        },
+        {
+          "x": 27,
+          "H_x": 27,
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "tail": 25,
+      "extensions": [
+        {
+          "x": 50,
+          "H_x": 50,
+          "fixed": true
+        },
+        {
+          "x": 51,
+          "H_x": 50,
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "tail": 27,
+      "extensions": [
+        {
+          "x": 54,
+          "H_x": 55,
+          "fixed": false
+        },
+        {
+          "x": 55,
+          "H_x": 55,
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "tail": 50,
+      "extensions": [
+        {
+          "x": 100,
+          "H_x": 100,
+          "fixed": true
+        },
+        {
+          "x": 101,
+          "H_x": 100,
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "tail": 55,
+      "extensions": [
+        {
+          "x": 110,
+          "H_x": 111,
+          "fixed": false
+        },
+        {
+          "x": 111,
+          "H_x": 111,
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "tail": 100,
+      "extensions": [
+        {
+          "x": 200,
+          "H_x": 200,
+          "fixed": true
+        },
+        {
+          "x": 201,
+          "H_x": 200,
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "tail": 111,
+      "extensions": [
+        {
+          "x": 222,
+          "H_x": 222,
+          "fixed": true
+        },
+        {
+          "x": 223,
+          "H_x": 222,
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "tail": 200,
+      "extensions": [
+        {
+          "x": 400,
+          "H_x": 401,
+          "fixed": false
+        },
+        {
+          "x": 401,
+          "H_x": 400,
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "tail": 222,
+      "extensions": [
+        {
+          "x": 444,
+          "H_x": 445,
+          "fixed": false
+        },
+        {
+          "x": 445,
+          "H_x": 444,
+          "fixed": false
+        }
+      ]
+    }
+  ],
+  "universal_bridge": "PrefixExtensionClassification.lean contains a proof attempt: H commutes with >>1, then strong induction classifies all finite fixed points. Canonical compilation pending."
+}
