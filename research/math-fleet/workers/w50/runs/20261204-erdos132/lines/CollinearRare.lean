@@ -125,3 +125,9 @@ theorem pred_card_le_rare (A : Finset Plane) (hc : Collinear ℝ (A : Set Plane)
     exact coordinate_injective hf ha' hb' (by linarith)
 
 end Erdos132.CollinearRare
+
+#print axioms Erdos132.CollinearRare.line_coordinate
+#print axioms Erdos132.CollinearRare.ordered_edges_le_twice_pred
+#print axioms Erdos132.CollinearRare.multiplicity_le_pred
+#print axioms Erdos132.CollinearRare.rare_eq_realized
+#print axioms Erdos132.CollinearRare.pred_card_le_rare

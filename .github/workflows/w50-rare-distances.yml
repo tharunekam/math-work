@@ -64,7 +64,7 @@ jobs:
           cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           failed=0
-          for module in finite/TriangularModels ChordSpectrum lines/CollinearRare lines/LineOutliers lines/IncreasingCharges lines/RankBound lines/LinearBound; do
+          for module in finite/TriangularModels ChordSpectrum lines/GapCounting lines/CollinearRare lines/LineOutliers lines/IncreasingCharges lines/OutlierChargeCore lines/Progression lines/SingleOutlier lines/RankBound lines/LinearBound; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
