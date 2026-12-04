@@ -4391,6 +4391,245 @@ end
 #print axioms FleetCertificate.SharedPrice.hotHybridPureLeaf_sound
 
 section
+
+section
+
+namespace FleetCertificate.PowerBands
+
+structure Band where
+  top : ℕ
+  powers : List ℕ
+
+/-- Every skipped exponent up to top has a proved compositeness witness. -/
+def validBand (bad : ℕ → Bool) (d : ℕ) (b : Band) : Bool :=
+  (List.range b.top).all (fun k => decide (k+1 ∈ b.powers) || bad (d * 2^(k+1)-1))
+
+theorem power_mem (bad : ℕ → Bool) (sound : ∀ n, bad n = true → ¬ n.Prime)
+    (d a : ℕ) (b : Band) (valid : validBand bad d b = true)
+    (pos : 0 < a) (top : a ≤ b.top) (prime : (d*2^a-1).Prime) : a ∈ b.powers := by
+  cases a with
+  | zero => omega
+  | succ k =>
+    have hit := all_true_of_mem _ _ valid (List.mem_range.mpr (show k < b.top by omega))
+    have h : decide (k+1 ∈ b.powers) = true ∨ bad (d*2^(k+1)-1) = true := by
+      simpa only [Bool.or_eq_true] using hit
+    exact h.elim of_decide_eq_true (fun x => False.elim (sound _ x prime))
+
+inductive Table where
+  | empty
+  | node (d : ℕ) (b : Band) (l r : Table)
+
+def valid (bad : ℕ → Bool) : Table → Bool
+  | .empty => true
+  | .node d b l r => validBand bad d b && valid bad l && valid bad r
+
+def get (d : ℕ) : Table → Option Band
+  | .empty => none
+  | .node k b l r => if d < k then get d l else if k < d then get d r else some b
+
+theorem get_valid (bad : ℕ → Bool) (d : ℕ) (tab : Table) (h : valid bad tab = true)
+    (b : Band) (eq : get d tab = some b) : validBand bad d b = true := by
+  induction tab with
+  | empty => simp [get] at eq
+  | node k c l r hl hr =>
+    simp only [valid, Bool.and_eq_true] at h
+    by_cases less : d < k
+    · exact hl h.1.2 (by simpa only [get, if_pos less] using eq)
+    · by_cases more : k < d
+      · exact hr h.2 (by simpa only [get, if_neg less, if_pos more] using eq)
+      · have same : d = k := by omega
+        subst k
+        have bc : c = b := Option.some.inj (by simpa only [get, if_neg less, if_neg more] using eq)
+        simpa only [← bc] using h.1.1
+
+def powersFor (tab : Table) (d N U : ℕ) : List Choice :=
+  match get d tab with
+  | none => choiceRange d N U exponentLimit 1
+  | some b =>
+    if U < d * 2^(b.top+1)-1 then
+      (b.powers.filter (fun a => let r := d*2^a-1; decide (N ≤ r ∧ r ≤ U))).map (fun a => ⟨d,a⟩)
+    else choiceRange d N U exponentLimit 1
+
+theorem powersFor_complete (bad : ℕ → Bool) (sound : ∀ n, bad n = true → ¬ n.Prime)
+    (t : Table) (h : valid bad t = true) (d a N U : ℕ)
+    (pos : 0 < a) (bound : a ≤ exponentLimit) (lo : N ≤ d * 2^a - 1)
+    (hi : d * 2^a - 1 ≤ U) (pp : (d * 2^a - 1).Prime) :
+    (⟨d,a⟩ : Choice) ∈ powersFor t d N U := by
+  have ordinary := choiceRange_complete d N U exponentLimit 1 a (by omega) (by omega) lo hi
+  cases eq : get d t with
+  | none => simpa only [powersFor, eq] using ordinary
+  | some b =>
+    by_cases use : U < d * 2^(b.top+1)-1
+    · have fits : a ≤ b.top := by
+        by_contra! contrary
+        have p := Nat.pow_le_pow_right (by decide : 0 < 2) (show b.top+1 ≤ a by omega)
+        have cross := Nat.sub_le_sub_right (Nat.mul_le_mul_left d p) 1
+        omega
+      have inband := power_mem bad sound d a b (get_valid bad d t h b eq) pos fits pp
+      simp only [powersFor, eq, if_pos use, List.mem_map, List.mem_filter]
+      exact ⟨a, ⟨inband, decide_eq_true ⟨lo, hi⟩⟩, rfl⟩
+    · simpa only [powersFor, eq, if_neg use] using ordinary
+
+def divisorPowers (t : Table) (s : State) : List Choice :=
+  let U := cutoff s
+  ((divisorList s.tokens).filter (boundedDivisorFit U)).eraseDups.flatMap (fun d =>
+    powersFor t d s.lower U)
+
+theorem divisorPowers_complete (bad : ℕ → Bool) (sound : ∀ n, bad n = true → ¬ n.Prime)
+    (t : Table) (valid : PowerBands.valid bad t = true) (s : State) (d a : ℕ)
+    (member : d ∈ divisorList s.tokens) (pos : 0 < a) (bound : a ≤ exponentLimit)
+    (lo : s.lower ≤ d * 2^a - 1) (hi : d * 2^a - 1 ≤ cutoff s)
+    (pp : (d * 2^a - 1).Prime) : (⟨d,a⟩ : Choice) ∈ divisorPowers t s := by
+  have pow : 2^1 ≤ (2:ℕ)^a := Nat.pow_le_pow_right (by decide) (by omega)
+  have fit : boundedDivisorFit (cutoff s) d = true := by
+    apply decide_eq_true
+    change d * 2^1 - 1 ≤ cutoff s
+    exact (Nat.sub_le_sub_right (Nat.mul_le_mul_left d pow) 1).trans hi
+  apply List.mem_flatMap.mpr
+  refine ⟨d, ?_, powersFor_complete bad sound t valid d a s.lower (cutoff s) pos bound lo hi pp⟩
+  have inList : d ∈ (divisorList s.tokens).filter (boundedDivisorFit (cutoff s)) := List.mem_filter.mpr ⟨member,fit⟩
+  simpa using inList
+
+end FleetCertificate.PowerBands
+
+end
+
+section
+
+namespace FleetCertificate
+
+def coveredChildren (composite : ℕ → Bool) (gen : State → List Choice) (s : State) :
+    Option (List State) :=
+  if stepGate s then collectValidChildren (choiceActive composite s) (choiceValid s)
+    (fun c => c.child s) (gen s) else none
+
+private theorem coveredChildren_checked (composite : ℕ → Bool) (gen : State → List Choice)
+    (s : State) (cs : List State) (h : coveredChildren composite gen s = some cs) :
+    stepGate s = true ∧
+    (gen s).all (fun c => if choiceActive composite s c then choiceValid s c else true) = true ∧
+    ((gen s).filter (choiceActive composite s)).map (fun c => c.child s) = cs := by
+  unfold coveredChildren at h
+  cases gate : stepGate s with
+  | false => simp [gate] at h
+  | true =>
+    simp only [gate, if_true, collectValidChildren_eq] at h
+    split at h
+    next ok => exact ⟨rfl,ok,Option.some.inj h⟩
+    next => contradiction
+
+theorem coveredChildren_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (gen : State → List Choice)
+    (covers : ∀ s d a, d ∈ divisorList s.tokens → 0 < a → a ≤ exponentLimit →
+      s.lower ≤ d * 2^a - 1 → d * 2^a - 1 ≤ cutoff s → (d * 2^a - 1).Prime →
+      (⟨d,a⟩ : Choice) ∈ gen s) (s : State) (cs : List State)
+    (accepted : coveredChildren composite gen s = some cs) (counterexample : Counterexample s) :
+    ∃ t ∈ cs, Counterexample t := by
+  obtain ⟨w⟩ := counterexample
+  have parts := coveredChildren_checked composite gen s cs accepted
+  have gate := parts.1
+  have gateFacts : s.needDen < s.needNum ∧ cutoff s + 1 < 2 ^ exponentLimit ∧
+      cutoff s < huge ∧ 3 < s.lower := of_decide_eq_true gate
+  have nonempty : w.support.Nonempty := ⟨w.reserved, w.reserved_mem⟩
+  let r := w.support.min' nonempty
+  have member : r ∈ w.support := w.support.min'_mem nonempty
+  have minimum : ∀ q ∈ w.support, r ≤ q := fun q hq => w.support.min'_le q hq
+  have upper := w.minimum_le_cutoff r minimum gateFacts.1
+  have small : r < huge := upper.trans_lt gateFacts.2.2.1
+  have distinct : w.reserved ≠ r := by have := w.reserved_large; omega
+  obtain ⟨a, d, apos, dpos, _dodd, form, divides⟩ :=
+    FleetMinimumTerminal.minimum_dyadic_extraction w.p s.exponent s.budget w.support
+      r w.reserved w.primes_three member minimum w.reserved_mem distinct
+      w.seed_three w.reserve_three w.balance
+  have enumerated : d ∈ divisorList s.tokens :=
+    divisorList_complete s.tokens w.token_primes divides
+  have powbound : 2 ^ a < 2 ^ exponentLimit := by
+    have lower : 2 ^ a ≤ 2 ^ a * d := by
+      simpa only [Nat.mul_one] using
+        Nat.mul_le_mul_left (2 ^ a) (Nat.succ_le_of_lt dpos)
+    rw [← form] at lower
+    exact lower.trans_lt ((Nat.succ_le_succ upper).trans_lt gateFacts.2.1)
+  have amax : a < exponentLimit := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp powbound
+  let c : Choice := ⟨d, a⟩
+  have value : c.value = r := by dsimp [c, Choice.value]; rw [Nat.mul_comm d]; omega
+  have raw : c ∈ gen s := covers s d a enumerated apos (by omega)
+      (by simpa only [← value, c, Choice.value] using (w.support_primes r member).2)
+      (by simpa only [← value, c, Choice.value] using upper)
+      (by simpa only [← value, c, Choice.value] using (w.support_primes r member).1)
+  have live : composite r = false := composite_false_of_prime composite sound r
+    (w.support_primes r member).1
+  have abundant := w.choice_abundance r a d member dpos form
+  have active : choiceActive composite s c = true := by
+    apply decide_eq_true
+    rw [value]
+    exact ⟨(w.support_primes r member).2, upper, live, abundant⟩
+  have row := all_true_of_mem _ _ parts.2.1 raw
+  have good : choiceValid s c = true := by simpa only [active, if_true] using row
+  have valid := choice_valid_facts s c good
+  have next := w.erase r a d (c.rest s) member small form dpos valid.2.2.1.symm
+    valid.2.2.2.2 valid.2.2.2.1
+    (fun q hq => by
+      obtain ⟨ne, hq⟩ := Finset.mem_erase.mp hq
+      have lower := minimum q hq
+      omega)
+  have belongs : c.child s ∈ cs := by
+    rw [← parts.2.2]
+    exact List.mem_map.mpr ⟨c, List.mem_filter.mpr ⟨raw, active⟩, rfl⟩
+  refine ⟨c.child s, belongs, ?_⟩
+  have same : c.child s = ⟨r :: c.rest s, s.exponent + a, r + 1⟩ := by
+    simp only [Choice.child, value, c]
+  rw [same]
+  exact ⟨next⟩
+
+end FleetCertificate
+
+end
+
+section
+
+namespace FleetCertificate.PowerBands
+open W20ShortFactorDispatch
+def popularBands : Table := (.node 262111 ⟨28,[1,21]⟩ (.node 8191 ⟨28,[1,5,7]⟩ (.node 1151 ⟨29,[2,10]⟩ (.node 751 ⟨24,[3,13,21]⟩ (.node 127 ⟨41,[1,25]⟩ (.node 3 ⟨43,[1,2,3,4,6,7,11,18,34,38,43]⟩ (.node 1 ⟨48,[1,2,3,5,7,13,17,19,31]⟩ .empty .empty) (.node 9 ⟨35,[1,3,4,7,13,15,21]⟩ .empty .empty)) (.node 381 ⟨33,[1,2,7,9,11,17,21,27]⟩ (.node 281 ⟨38,[2,38]⟩ .empty .empty) .empty)) (.node 991 ⟨32,[3,11]⟩ (.node 843 ⟨35,[2,4,6,7,10,20,24,28]⟩ (.node 761 ⟨36,[22,30]⟩ .empty .empty) .empty) (.node 1143 ⟨21,[4,12,19]⟩ (.node 1123 ⟨28,[7,19]⟩ .empty .empty) .empty))) (.node 6007 ⟨24,[13]⟩ (.node 3369 ⟨22,[1,3,9,13,15]⟩ (.node 2251 ⟨23,[5]⟩ (.node 1523 ⟨25,[2,14,24]⟩ .empty .empty) (.node 2283 ⟨24,[4,7,8,22]⟩ .empty .empty)) (.node 4603 ⟨26,[]⟩ (.node 3967 ⟨32,[1,5,9,17]⟩ .empty .empty) .empty)) (.node 6737 ⟨22,[2,4]⟩ (.node 6143 ⟨25,[2,8,12,14]⟩ (.node 6091 ⟨30,[5,11,19,23,29]⟩ .empty .empty) .empty) (.node 7933 ⟨31,[3,7]⟩ (.node 7927 ⟨28,[21,25]⟩ .empty .empty) .empty)))) (.node 53951 ⟨29,[10]⟩ (.node 24573 ⟨24,[3,16,24]⟩ (.node 23781 ⟨24,[6]⟩ (.node 16381 ⟨29,[11]⟩ (.node 11901 ⟨23,[1,11,23]⟩ .empty .empty) (.node 18429 ⟨19,[1,7,19]⟩ .empty .empty)) (.node 24571 ⟨31,[5,23]⟩ (.node 23799 ⟨23,[3,5,13]⟩ .empty .empty) .empty)) (.node 36857 ⟨24,[4,10,12,18]⟩ (.node 35687 ⟨23,[4]⟩ (.node 26947 ⟨32,[9,21]⟩ .empty .empty) .empty) (.node 49143 ⟨23,[3,23]⟩ (.node 48767 ⟨27,[6,26]⟩ .empty .empty) .empty))) (.node 142621 ⟨19,[3]⟩ (.node 73713 ⟨25,[6,7,11,12,15,22]⟩ (.node 63487 ⟨21,[]⟩ (.node 63463 ⟨24,[]⟩ .empty .empty) .empty) (.node 131071 ⟨30,[5,9,19,23]⟩ (.node 126943 ⟨31,[7,11,15]⟩ .empty .empty) .empty)) (.node 194911 ⟨15,[7]⟩ (.node 146301 ⟨21,[1,5,11,19]⟩ (.node 143743 ⟨29,[3,27]⟩ .empty .empty) .empty) (.node 196583 ⟨23,[4,12]⟩ (.node 195071 ⟨19,[6]⟩ .empty .empty) .empty))))) (.node 2080387 ⟨14,[5,13]⟩ (.node 1007491 ⟨21,[7,21]⟩ (.node 589711 ⟨20,[1,9]⟩ (.node 503809 ⟨19,[5]⟩ (.node 393213 ⟨25,[10,18,19]⟩ (.node 380829 ⟨19,[7]⟩ .empty .empty) (.node 431229 ⟨18,[4,11,16]⟩ .empty .empty)) (.node 524287 ⟨26,[1,5]⟩ (.node 524221 ⟨27,[19,27]⟩ .empty .empty) .empty)) (.node 786333 ⟨18,[7,15]⟩ (.node 786271 ⟨22,[11,17]⟩ (.node 780287 ⟨17,[8]⟩ .empty .empty) .empty) (.node 1006729 ⟨17,[1,7,9,17]⟩ (.node 786431 ⟨25,[]⟩ .empty .empty) .empty))) (.node 1149943 ⟨18,[3,15]⟩ (.node 1048447 ⟨26,[1,13,17]⟩ (.node 1040257 ⟨18,[17]⟩ (.node 1015423 ⟨18,[3]⟩ .empty .empty) .empty) (.node 1140967 ⟨17,[9]⟩ (.node 1048573 ⟨25,[11,23]⟩ .empty .empty) .empty)) (.node 1572663 ⟨19,[]⟩ (.node 1572607 ⟨21,[13]⟩ (.node 1179421 ⟨17,[1,5]⟩ .empty .empty) .empty) (.node 2031103 ⟨21,[3]⟩ (.node 1572861 ⟨21,[1,9,11,19]⟩ .empty .empty) .empty)))) (.node 16248703 ⟨17,[7]⟩ (.node 3449829 ⟨15,[1,8]⟩ (.node 3145341 ⟨22,[1,7,18,21]⟩ (.node 2358841 ⟨22,[3,15]⟩ (.node 2096893 ⟨23,[]⟩ .empty .empty) (.node 3121087 ⟨24,[]⟩ .empty .empty)) (.node 3145721 ⟨18,[6]⟩ (.node 3145719 ⟨22,[1,11,13]⟩ .empty .empty) .empty)) (.node 8123383 ⟨21,[]⟩ (.node 6904451 ⟨22,[22]⟩ (.node 4194271 ⟨25,[3,15]⟩ .empty .empty) .empty) (.node 12582813 ⟨14,[7,8]⟩ (.node 9199543 ⟨21,[]⟩ .empty .empty) .empty))) (.node 33554167 ⟨21,[5]⟩ (.node 16777183 ⟨22,[]⟩ (.node 16646017 ⟨15,[1,9]⟩ (.node 16248823 ⟨19,[]⟩ .empty .empty) .empty) (.node 33548287 ⟨21,[]⟩ (.node 25161727 ⟨15,[]⟩ .empty .empty) .empty)) (.node 536866807 ⟨17,[17]⟩ (.node 67108351 ⟨18,[3,15]⟩ (.node 66584449 ⟨12,[]⟩ .empty .empty) .empty) (.node 2147483647 ⟨17,[]⟩ (.node 2147477503 ⟨16,[15]⟩ .empty .empty) .empty))))))
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+theorem popularBands_valid : valid isComposite popularBands = true := by decide +kernel
+theorem fastChildren_sound (s : State) (cs : List State)
+    (ok : coveredChildren isComposite (divisorPowers popularBands) s = some cs) (h : Counterexample s) :
+    ∃ t ∈ cs, Counterexample t :=
+  coveredChildren_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) _
+    (divisorPowers_complete isComposite (@W20ShortFactorDispatch.isComposite_sound) popularBands popularBands_valid) s cs ok h
+end FleetCertificate.PowerBands
+
+end
+
+section
+
+namespace FleetCertificate.PowerBands
+open W20ShortFactorDispatch
+def maskedChildren (s : State) : Option (List State) :=
+  forceChildNat (cutoff s) (fun U =>
+    if decide (s.needDen < s.needNum ∧ U+1 < 2^exponentLimit ∧ U < huge ∧ 3 < s.lower) then
+      forceChildNat (abundanceFloor (2^s.exponent) (9*s.budget)) (fun F =>
+        collectValidChildren (choiceActiveAt isComposite s.lower U F) (choiceValid s)
+          (fun c => c.child s) ((truncatedDivisors ((U+1)/2) s.tokens).eraseDups.flatMap
+            (fun d => powersFor popularBands d s.lower U)))
+    else none)
+
+theorem maskedChildren_sound (s : State) (cs : List State)
+    (ok : maskedChildren s = some cs) (bad : Counterexample s) : ∃ t ∈ cs, Counterexample t := by
+  have pred : choiceActiveAt isComposite s.lower (cutoff s)
+      (abundanceFloor (2^s.exponent) (9*s.budget)) = choiceActive isComposite s :=
+    funext (choiceActiveAt_eq isComposite s)
+  have fit : boundedDivisorFit (cutoff s) = fun d => decide (d ≤ (cutoff s+1)/2) :=
+    funext (boundedDivisorFit_iff (cutoff s))
+  apply fastChildren_sound s cs _ bad
+  simpa only [maskedChildren, coveredChildren, forceChildNat_eq, pred, truncatedDivisors_eq,
+    divisorPowers, fit, stepGate] using ok
+
+end FleetCertificate.PowerBands
+
+end
+
+#print axioms FleetCertificate.PowerBands.maskedChildren_sound
 namespace FleetCertificate.ForestChunks
 open W20ShortFactorDispatch
 private def Safe (s : State) : Prop := ¬ Counterexample s
@@ -4405,15 +4644,15 @@ private theorem join {xs ys : List State} (a : Every xs) (b : Every ys) :
   rcases List.mem_append.mp hs with h | h
   · exact a s h
   · exact b s h
-private def B := eagerChildrenWith (childrenCombinedFast isComposite)
+private def B := eagerChildrenWith PowerBands.maskedChildren
 private def L0 := SharedPrice.hotHybridPureLeaf
 private def L1 := SharedPrice.hotPureLeaf
 private theorem B_sound (s : State) (cs : List State)
     (accepted : B s = some cs) (bad : Counterexample s) : ∃ t ∈ cs, Counterexample t := by
-  have eq : B s = children isComposite s :=
-    (eagerChildrenWith_eq (childrenCombinedFast isComposite) s).trans (childrenCombinedFast_eq isComposite s)
-  exact children_sound isComposite (@W20ShortFactorDispatch.isComposite_sound)
-    s cs (eq.symm.trans accepted) bad
+  have h : PowerBands.maskedChildren s = some cs :=
+    (eagerChildrenWith_eq PowerBands.maskedChildren s).symm.trans accepted
+  exact PowerBands.maskedChildren_sound s cs h bad
+
 private theorem sm : smallPureCheck isComposite = true := by decide +kernel
 private theorem block (ops : List ℕ) (xs : List State)
     (h : checkPlan L0 L1 B ops xs = true) : Every xs :=
