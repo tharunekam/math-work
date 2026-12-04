@@ -1,9 +1,17 @@
-# Standalone Lean proof of the A071324 median theorem
+# Verified single-file A071324 median theorem
 
-`A071324Median.lean` contains the statement, the supporting lemmas, and the theorem `A071324.median : A071324.MedianConjecture`. Its only Lean import is Mathlib. The theorem states that some real threshold c makes the positive integers with χ(n)/n > c have natural density exactly 1/2. The original statement is also preserved in `A071324Statement.lean`.
+`A071324Median.lean` is a complete 94,700-byte proof importing only `Mathlib`. The original 1,048-byte statement is its exact prefix. The full declaration is `A071324.median : A071324.MedianConjecture`, with no hypotheses. SHA-256: `02050124bc45d1a06b94464568abe96facb2320647d27cfb0a2cd306511644b2`.
 
-The standalone source is 94,700 bytes with SHA-256 `02050124bc45d1a06b94464568abe96facb2320647d27cfb0a2cd306511644b2`. Its first 1,048 bytes equal the original statement, whose SHA-256 is `ff3bd03c574cdebd29d672194cf938ddbfe02a645af61c44eb1f7aa4eb69b0ff`. The source was generated from the previously compiled 20-module proof. To reproduce it from an extracted modular artifact, run `python3 generate.py PATH/TO/raw`. The generator verifies the input manifest and each original module. [Verified modular run](https://github.com/tharunekam/math-work/actions/runs/47268400476)
+## Actual check
 
-The dedicated GitHub Actions workflow checks the standalone file under Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The compiler reads one proof module and then a generated audit that imports that module. The audit checks the same 41 declarations as the modular run and ends with `example : A071324.MedianConjecture := A071324.median`. Staging and receipt validation both verify the bundle and the original statement prefix.
+[Run 47270149793](https://github.com/tharunekam/math-work/actions/runs/47270149793), job 144830490335, compiled the exact standalone source at commit `090ad3b74372aa000513e87416b6007de5b14cf1` using Lean 4.33.1 and the pinned Mathlib environment. The compiler, isolated runner and audit exited zero. All 41 declarations were audited; the root depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
-The workflow records `unregistered_standalone_target_kernel_check` in its receipt. A passing result requires successful runner, compiler and audit exits, a valid source-bound audit, and transitive axiom reports within `propext`, `Classical.choice`, and `Quot.sound`. The receipt records LeftToSolve registration, its official checker, and canonical acceptance separately as false.
+The [raw evidence and independent review](../verification/run-47270149793) preserve all 22 original ZIP members and the exact receipt. A second internal agent rebuilt the bundle from the previously checked 20-module artifact and replayed the receipt byte for byte. The 19 style/deprecation/unused warnings introduce no admitted theorem.
+
+## Reproducible packaging
+
+`generate.py` removes only import lines after the first frozen statement module and bounds each subsequent checked module in an anonymous section. It preserves all proof bodies and names; no private declaration required renaming. `generation.json` binds every input source, deterministic transformation and resulting file. The separate workflow independently checks this transformed file; it does not infer success from the modular proof.
+
+To use the file, place it in a Lean 4.33.1 project with the pinned Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474` and compile it with Lean. The exact reproducible hosted environment is recorded in the workflow and original evidence.
+
+This is a complete mathematical target kernel proof. The original question has not yet been registered or accepted in the Left to Solve catalogue. Follow ../PUBLICATION.md; do not file a dependent canonical proof before its statement has been accepted.
