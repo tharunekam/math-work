@@ -37,10 +37,10 @@ theorem odd_automorphism_four_slots_fixed {K : Type*} [Field K] [CharP K 2] [Fin
     have hcard4 : ({x, x + 1, σ x, σ x + 1} : Set K).ncard = 4 := by
       have h0 : x ∉ ({x + 1, σ x, σ x + 1} : Set K) := by
         simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
-        exact ⟨hneq x, hfix.symm, hcom⟩
+        exact ⟨hneq x, fun h => hfix h.symm, hcom⟩
       have h1 : x + 1 ∉ ({σ x, σ x + 1} : Set K) := by
         simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
-        exact ⟨hshift.symm, fun h => hfix (add_right_cancel h).symm⟩
+        exact ⟨fun h => hshift h.symm, fun h => hfix (add_right_cancel h).symm⟩
       rw [Set.ncard_insert_of_notMem h0, Set.ncard_insert_of_notMem h1,
         Set.ncard_pair (hneq (σ x))]
     have hsub : ({x, x + 1, σ x, σ x + 1} : Set K) ⊆ S := by
