@@ -1,0 +1,49 @@
+name: Erdős 120 worker lemmas
+on:
+  push:
+    branches: [research/math-fleet/w52]
+    paths:
+      - 'research/math-fleet/workers/w52/erdos120/*.lean'
+      - '.github/workflows/erdos120-w52.yml'
+permissions:
+  contents: read
+concurrency:
+  group: erdos120-w52-lean
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w52/erdos120
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile research lemmas against the original catalog definitions
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lean --version
+          lake exe cache get
+          lake build FormalConjectures.ErdosProblems.120
+          for source in ../evidence/research/math-fleet/workers/w52/erdos120/*.lean; do
+            echo "$source"
+            sha256sum "$source"
+            lake env lean -DwarningAsError=true "$source"
+          done
