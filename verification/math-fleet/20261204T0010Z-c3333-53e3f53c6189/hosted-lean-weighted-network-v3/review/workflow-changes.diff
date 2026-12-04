@@ -1,0 +1,49 @@
+--- hosted-lean-weighted-network-v2/replay.yml
++++ hosted-lean-weighted-network-v3/replay.yml
+@@ -5,17 +5,17 @@
+       - verification/math-fleet/20261204-c3333-53e3f53c6189
+     paths:
+       - .github/workflows/c3333-weighted-network.yml
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/run_hosted.py
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/run_hosted.sh
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/helper-request.json
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/derived/Geometry35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/derived/Sinz35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/derived/Encoding35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/derived/CounterGates35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/derived/SignedGateAssembly35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/derived/WeightedNetwork35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/reference/pinned-statement.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2/reference/lake-manifest.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/run_hosted.py
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/run_hosted.sh
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/helper-request.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/derived/Geometry35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/derived/Sinz35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/derived/Encoding35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/derived/CounterGates35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/derived/SignedGateAssembly35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/derived/WeightedNetwork35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/reference/pinned-statement.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3/reference/lake-manifest.json
+ permissions:
+   contents: read
+ concurrency:
+@@ -27,7 +27,7 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 80
+     env:
+-      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2
++      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3
+       GIT_OPTIONAL_LOCKS: '0'
+       GIT_TERMINAL_PROMPT: '0'
+       MATHLIB_NO_CACHE_ON_UPDATE: '1'
+@@ -47,7 +47,7 @@
+           path: evidence
+           fetch-depth: 1
+           persist-credentials: false
+-          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2
++          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v3
+       - name: Read the original three dependencies at the frozen source commit
+         timeout-minutes: 3
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
