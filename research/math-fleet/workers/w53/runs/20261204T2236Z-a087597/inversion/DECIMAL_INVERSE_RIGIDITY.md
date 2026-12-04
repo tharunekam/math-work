@@ -87,7 +87,9 @@ On a line containing infinitely many solutions write \(k=vj+r,\ L=uj+s\), with \
 \[
 t^2=F(U)=B(10^rU^v)+8a10^sU^u,\qquad F(0)=B(0).
 \]
-This is a rational polynomial square. Repeat the preceding 2-adic argument in one variable, replacing \(E\) by \((F(U)-F(0))/F(0)\) and using distinct monomials \(U^i\). Now \(v_2(E)\ge j-O(1)\), \(t\ll10^{O(j)}\), and the same height calculation applies. An infinite subspace cannot give a nonzero polynomial relation among the \(U^i\) alone since the \(U\) are distinct. It therefore supplies \(t=P(U)\) on an infinite subsequence for a rational polynomial \(P\), hence \(F=P^2\) identically.
+The earlier Math04 square-at-powers lemma already shows that this is a rational polynomial square, using Siegel’s theorem. [Prior proof](https://github.com/tharunekam/math-work/blob/3b8abd80546beb7ad54eab21bf4d2f08e04cfce5/research/lefttosolve/oeis-a087597/continuations/math04-20261204/pell/sparse-exponents.md).
+
+There is also a direct specialization of the argument above. Repeat the 2-adic expansion in one variable, replacing \(E\) by \((F(U)-F(0))/F(0)\) and using distinct monomials \(U^i\). Now \(v_2(E)\ge j-O(1)\), \(t\ll10^{O(j)}\), and the same height calculation applies. An infinite subspace cannot give a nonzero polynomial relation among the \(U^i\) alone since the \(U\) are distinct. It therefore supplies \(t=P(U)\) on an infinite subsequence for a rational polynomial \(P\), hence \(F=P^2\) identically.
 
 For a branch with a borrow, \(X=10^rU^v\) preserves the coefficient valuation \(-1\) at the first borrowed exponent. The added monomial has coefficient integral at eleven, including any coincidence of exponents. The minimum valuation of the coefficients of \(F\) is exactly \(-1\). For a rational polynomial square this minimum is twice the minimum for its root, since after scaling to valuation zero a nonzero polynomial over \(\mathbb F_{11}\) has nonzero square. The contradiction proves the finiteness assertion for every \(Q\) with a negative coefficient.
 
@@ -97,7 +99,7 @@ For any branch, \(\deg F=u\) because \(9(8m+1)\) lies between positive constants
 
 - D. Ridout, “Rational approximations to algebraic numbers,” *Mathematika* **4** (1957), 125–131. [Publisher](https://doi.org/10.1112/S0025579300001182).
 - H. P. Schlickewei, “On linear forms with algebraic coefficients and diophantine equations,” *Journal of Number Theory* **9** (1977), 381–392. [Publisher](https://doi.org/10.1016/0022-314X(77)90073-7).
-- J.-H. Evertse, “Diophantine equations and Diophantine approximation,” section on the \(p\)-adic Subspace Theorem. [Author's explicit statement](https://pub.math.leidenuniv.nl/~evertsejh/02-stieltjes.pdf).
+- J.-H. Evertse, “Diophantine equations and Diophantine approximation,” section on the \(p\)-adic Subspace Theorem. [Author's account](https://pub.math.leidenuniv.nl/~evertsejh/02-stieltjes.pdf). His “The p-adic Subspace Theorem,” Theorem 1.1 with the number of forms equal to the number of variables, gives the precise primitive-integer product inequality used here. [Theorem 1.1](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf).
 
 ## Finite polynomial enumeration and controls
 
@@ -110,3 +112,13 @@ The independent implementation rebuilt each output at a fixed decimal width larg
 - [Original program](inverse_polynomial.py) and [output](quadratic-9-12.json), run with arguments “quadratic 9 12”.
 - [Independent program](audit_inverse.py) and [output](audit-9-12.json), run with arguments “9 12”.
 - [Decimal branch controls](check_controls.py) and [output](controls.json). The positive control has \(Q=X/10\) and actual square \((1-4X)^2=1-8X+16X^2\). A borrowed control has \(Q=(X-8)(X-7)/2\), even \(k\ge4\), and the input word formed by concatenating \(4,(09)^{k/2-1},02,7^{k-2},91\). Repeating the leading four leaves \(B(X)=961-(5000X+280X^2)/11\) unchanged. In this example both the constant square test and the inverse digit tests pass, and the first-borrow valuation is \(-1\).
+
+For the linear index \(f=aX+c\), write \(B_1=8u_1,\ B_2=8u_2\), where \(u_1,u_2\) are signed digit sums on the integer packets \(5a(2c+1)\) and \(5a^2\). Assume \(a>0,\ c\ge0\). The first packet is nonzero and its signed sum is nonzero because its most significant nonzero digit exceeds the largest possible absolute value of the entire lower tail in positional value. Hence \(p_1\ne0\). The degree option \(h=2\) would require \(2p_1p_2=0\) at degree three with \(p_2\ne0\), so only \(h=1\) remains. With \(p_0^2=B_0\) this is exactly the necessary condition
+\[
+\frac{2u_1^2-B_0u_2}{B_0a_0}\in 10^\mathbb Z
+\]
+where \(a_0\) is the terminal input digit in the low-to-high walk.
+
+The [specialized enumerator](linear_indices.cpp) checked all \(1\le a\le10^6,\ 0\le c\le10^6\). The 1,000,001,000,000 parameter choices reduce to 54 feasible low states as \(c\) varies and 137,110,211 complete sign paths after the two further packets. None meets the displayed condition. The products and squares in that condition use signed 128-bit integer arithmetic. For the stated bounds both \(|u_1|\) and \(|u_2|\) are at most \(5\cdot10^6(2\cdot10^6+1)\), and \(B_0\le9+80T_{10^6}\); these bounds are within the arithmetic capacity. The [full result](linear-1m.json) and [smaller run](linear-100k.json) give exact bounds. At \(1\le a\le100,\ 0\le c\le100\), the general rational-polynomial search and the specialized program both give 10,100 indices, 3,048 complete sign paths, and zero candidates.
+
+The separate [quadratic-index search](search_quadratic.py) with \(f=aX^2+bX+c,\ 1\le a,b\le70,\ 0\le c\le100000\) covers 490,004,900 parameter choices. Enumerating the low packet alone leaves 41 possible constants \(c\). Across the 200,900 remaining indices there are 1,179,523 complete sign paths with nonzero leading digit and square constant. The exact square and decimal-top search found no candidate. [Result](quadratic-70-100k.json).
