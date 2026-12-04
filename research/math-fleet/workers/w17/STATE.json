@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T06:38:06Z",
+  "updated_at": "2026-12-04T06:43:38Z",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "PROOF_RESEARCH",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -60,20 +60,98 @@
     "details": "Local Lean remains blocked by ENOSPC; actual immutable GitHub Actions checks now work with pinned Lean4.33.1/Mathlib. Four generic helpers passed kernel and allowed-axiom checks. Full target unverified.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Kernel-check the maxweight <=1/15 certificate and independent-weight >=21/62 certificate; continue the larger-weight case.",
+  "next_action": "Repair finite Sum/Fin simplification in cap proof; add regular-cap certificate; continue remaining weight-domain analysis.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
   "helper_verification": {
-    "run_id": 47281969140,
-    "evidence_commit": "8ac5eed08d625d87b0101a3a1e1fd0198d34583c",
-    "source_sha256": "4cd83937f4368e69a9aa20afe31abb4b4d2d2ffdfaf2afed5bf84fc198e88382",
-    "helper_kernel_checked": true,
-    "helper_count": 4,
-    "target_verified": false
+    "run_id": 47282852178,
+    "evidence_commit": "05905371429017b4647c981c8e70a164aa42532b",
+    "helper_count": 12,
+    "verified_files": [
+      {
+        "axioms": {
+          "MathFleetVegaMasks.choose_complement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaMasks.complement_feasible": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaMasks.complement_mass": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaMasks.sparse_mask_of_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "file": "MaskComplement.lean",
+        "helper_kernel_checked": true,
+        "kernel_exit_code": 0,
+        "source_bytes": 2523,
+        "source_sha256": "4cd83937f4368e69a9aa20afe31abb4b4d2d2ffdfaf2afed5bf84fc198e88382"
+      },
+      {
+        "axioms": {
+          "MathFleetVegaStructure.adj_symmetric": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.adj_triangle_free": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.certNat_column": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.certNat_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.certNat_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.exists_independent_ge": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.exists_neighborhood_ge": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.exists_neighborhood_ge_of_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "file": "VegaStructure.lean",
+        "helper_kernel_checked": true,
+        "kernel_exit_code": 0,
+        "source_bytes": 4181,
+        "source_sha256": "6a53d9ada00a7c1ed62dfe2420d5d0cdb6fd370ef11ef47b769652195cd11773"
+      }
+    ],
+    "target_verified": false,
+    "aggregate_success": false
   },
   "pending_helpers": [
-    "VegaStructure.lean",
     "VegaCap.lean"
   ]
 }
