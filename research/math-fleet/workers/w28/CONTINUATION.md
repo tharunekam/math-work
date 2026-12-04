@@ -185,3 +185,5 @@ The first integrated check (47439848155) found one Lean error: obsolete identifi
 ## Small dividing primes close every fixed-third-exponent fibre
 
 The reviewed `arithmetic/small-prefix-order-incidence.md` supersedes the conditional fixed-c conclusion of the earlier odd-directions note. The whole fibre with fixed ℓ,r,c now has summable weight, and the union through c≤max(T,b)^(1/5−ε) also converges. This uses a lower bound on the product of small true prime factors, and a uniform lattice count including collinear exponent points. With three unrestricted exponents the J^(8/3) upper bound remains too large. The repaired independently guarded global Lean comparison is run 47441678364; the proof of these counting estimates is on paper only. Consult `CURRENT_RESULTS.md` as well as the actual receipts.
+
+Lean did not accept the submitted standalone packet in run 47441678364. The full ZIP, raw commands, logs and content digests are archived under `runs/20261204T2235Z-primitive-series`. The exact square-prime descent, individual chain estimate, primitive comparison and finiteness equivalence. The registered derivative question remains open.
