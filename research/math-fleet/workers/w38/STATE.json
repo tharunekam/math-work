@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T23:06:06.195Z",
+  "updated_at": "2026-12-04T23:07:42.920Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -89,14 +89,14 @@
     "endpoint_realizability": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/endpoint-realizability.md"
   },
   "latest_mathematical_progress": {
-    "result": "An independently reviewed ordinary argument constructs a feasible degree-four moment matrix for the specified Boolean equality encoding, with a cardinality surplus of order n^(1/4).",
-    "verification": "64 kernel-checked research declarations include the closed-period lift into the upstream extremal function and the missing-difference functional obstruction. One unused simp argument was removed for the next run. Eight additional finite-field and cyclic declarations await verification.",
-    "lower": "A normalized Singer ruler with q+1 marks extends to q+2 by appending its period. A uniform rectangle bound proves this gain is sharp throughout an o(v) extension while retaining all but o(q) marks. A separate polynomial divisibility criterion characterizes sparse arcs.",
-    "scope": "The full Erdős 30 statement about actual integer Sidon sets remains open."
+    "result": "For every natural N and every prime power q, the actual Sidon extremal function satisfies sqrt(N)-h(N) ≤ |q-sqrt(N)|. The finite-field construction also yields h(q²)≥q+1.",
+    "verification": "Pinned Lean 4.33.1 checked 78 declarations at source 7ad89427efc4908dc2252a6d1cdff1ded9754da8. All 13 source modules produced empty compiler output. The guard reported 76 declarations using only the three permitted axioms and two axiom-free declarations. All 14 commands exited zero.",
+    "upper": "An independently reviewed ordinary proof constructs degree-four pseudoexpectations with an n^(1/4) surplus. A stronger missing-difference constraint separates them. The general fixed-lag functional implication is kernel checked.",
+    "scope": "The all-N bound concerns actual sets. A subpolynomial bound on the nearest-prime-power distance and the required upper bound for actual sets remain open here. There is no submitted Erdős 30 root proof."
   },
   "kernel_research": {
-    "status": "PASS_64_ONE_LINTER_WARNING_FIXED_IN_SOURCE",
-    "theorem_count": 64,
+    "status": "PASS_78",
+    "theorem_count": 78,
     "scope": "Seven research modules covering finite Sidon and Singer constructions, displacement, the two-uniform disjoint Gram identity, the four-phase frame, and all weighted cross-window correlations of a perfect difference set. The full Erdős 30 target remains open.",
     "full_countermodel_checked": false,
     "full_root_checked": false,
@@ -109,7 +109,11 @@
       "upper/SpatialGramIdentity.lean",
       "lower/WindowCorrelation.lean",
       "upper/MissingDifferenceLocalizer.lean",
-      "lower/SingerBoundary.lean"
+      "lower/SingerBoundary.lean",
+      "lower/CyclicBoundary.lean",
+      "lower/BoseChowlaField.lean",
+      "lower/CyclicWindowLower.lean",
+      "lower/PrimePowerIntervals.lean"
     ],
     "workflow": ".github/workflows/w38-sidon-research.yml",
     "failed_run": 47408485839,
@@ -126,6 +130,59 @@
       "axiom_audit_completed": false
     },
     "successful_run": {
+      "scope": "Pinned research compiler and axiom audit; Erdos30.erdos_30 remains open.",
+      "verified_at": "2026-12-04T23:06:24.354408+00:00",
+      "run_id": 47443368136,
+      "job_id": 145426670052,
+      "artifact_id": 15899575061,
+      "source_commit": "7ad89427efc4908dc2252a6d1cdff1ded9754da8",
+      "zip_bytes": 1184332,
+      "zip_sha256": "80948b4e46ba2b63ff06888b8d8b78f5fee1b39d93f50ef81cd1afccbf243b02",
+      "receipt_sha256": "33b45f4295fb44f5cee48eb1cbc93d71609e137df2e09ff9e22675403b2f44b6",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "zero_exit_commands": 14,
+      "all_compiled_source_and_olean_hashes_verified": true,
+      "compiler_log_bytes": {
+        "CubicPsdTools": 0,
+        "FiniteSidonChecks": 0,
+        "SingerCompression": 0,
+        "InvolutionCubicOrbit": 0,
+        "DisplacementPlateau": 0,
+        "SpatialGramIdentity": 0,
+        "WindowCorrelation": 0,
+        "MissingDifferenceLocalizer": 0,
+        "SingerBoundary": 0,
+        "CyclicBoundary": 0,
+        "BoseChowlaField": 0,
+        "CyclicWindowLower": 0,
+        "PrimePowerIntervals": 0,
+        "ResearchGuard": 7666
+      },
+      "compiled_theorems_with_complete_axiom_audit": 78,
+      "permitted_axiom_reports": 76,
+      "axiom_free": 2,
+      "source_warnings": {},
+      "complete_success": true,
+      "checked_theorems": 78,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47443368136",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47443368136/RESEARCH_KERNEL_RECEIPT.json"
+    },
+    "passed_theorem_count": 78,
+    "pending_theorem_count": 0,
+    "latest_failed_run": {
+      "run": 47442675002,
+      "job": 145424165683,
+      "artifact": 15899140327,
+      "bytes": 886650,
+      "sha": "95d3ee167758147b476ec470fa7ee9f61c17c3c1d68e2f8ed5eba3c4ab96a751",
+      "commit": "14ffc23e89d7599c86bad7d469191b0341e56c9f",
+      "count": 72,
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47442675002/ROOT_VERIFIED_RECEIPT.json",
+      "failure": "CyclicBoundary compiled cleanly. The pinned Lean elaborator needed an explicit ambient set type for the finite-field existential. It was supplied in both relevant statements."
+    },
+    "prior_successful_run": {
       "scope": "Pinned research compiler and axiom audit; Erdos30.erdos_30 remains open.",
       "verified_at": "2026-12-04T22:47:29.748912+00:00",
       "run_id": 47440080186,
@@ -163,42 +220,7 @@
       "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47440080186/RESEARCH_KERNEL_RECEIPT.json",
       "checked_theorems": 64
     },
-    "passed_theorem_count": 64,
-    "pending_theorem_count": 14,
-    "latest_failed_run": {
-      "run": 47442675002,
-      "job": 145424165683,
-      "artifact": 15899140327,
-      "bytes": 886650,
-      "sha": "95d3ee167758147b476ec470fa7ee9f61c17c3c1d68e2f8ed5eba3c4ab96a751",
-      "commit": "14ffc23e89d7599c86bad7d469191b0341e56c9f",
-      "count": 72,
-      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47442675002/ROOT_VERIFIED_RECEIPT.json",
-      "failure": "CyclicBoundary compiled cleanly. The pinned Lean elaborator needed an explicit ambient set type for the finite-field existential. It was supplied in both relevant statements."
-    },
-    "prior_successful_run": {
-      "run_id": 47437302540,
-      "job_id": 145405632859,
-      "artifact_id": 15894498345,
-      "source_commit": "7c409fce232a627c1ae3e302432af19bcb83960a",
-      "url": "https://github.com/tharunekam/math-work/actions/runs/47437302540",
-      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47437302540/RESEARCH_KERNEL_RECEIPT.json",
-      "archive_sha256": "96ad11f0750b94d34ff2f08b218e817fe24827a93be43c94ec731079bcbf0e8b",
-      "receipt_sha256": "3f0ebef1dce0a737b9c8d32f63e921a600c92e107d30990e895b7cbe1413314d",
-      "zero_exit_commands": 8,
-      "checked_theorems": 49,
-      "axiom_reports": 47,
-      "axiom_free_theorems": 2,
-      "unexpected_axioms": [],
-      "missing_axiom_reports": [],
-      "clean_stdout_for_all_seven_source_modules": true
-    },
-    "pending_modules": [
-      "lower/CyclicBoundary.lean",
-      "lower/BoseChowlaField.lean",
-      "lower/CyclicWindowLower.lean",
-      "lower/PrimePowerIntervals.lean"
-    ],
+    "pending_modules": [],
     "intermediate_diagnostics": {
       "run": 47442921438,
       "job": 145425610823,
@@ -245,19 +267,21 @@
     "spacing_rank_formula": "The negative eighth moment is an exact weighted sum over delayed returns to lines through one point of the Singer plane, with a boundary correction valid for every window length. The uniform estimate for that sum remains open.",
     "singer_boundary": "A normalized Singer ruler with q+1 marks extends to q+2 by appending its period. A uniform rectangle bound proves this gain is sharp throughout an o(v) extension while retaining all but o(q) marks. A separate polynomial divisibility criterion characterizes sparse arcs.",
     "prime_power_square": {
-      "status": "SOURCE_PUSHED_CHECK_PENDING",
+      "status": "KERNEL_VERIFIED",
       "claim": "For every prime power q=p^e, e>0, the actual upstream maximum Sidon cardinality on [1,q²] is at least q+1.",
       "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/BoseChowlaField.lean",
-      "attribution": "Field-side argument adapted from Tomas Ortega's Apache-2.0 BoseChowla.lean, blob c30c353d4ef1ab460692af539de5bd5849193343."
+      "attribution": "Field-side argument adapted from Tomas Ortega's Apache-2.0 BoseChowla.lean, blob c30c353d4ef1ab460692af539de5bd5849193343.",
+      "checker_run": 47443368136
     },
     "nearest_prime_power": {
       "status": "ORDINARY_PROOF",
       "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-lower.md",
       "claim": "The actual deficit sqrt(N)-h(N) is at most the distance from sqrt(N) to any prime power q. For q²>N this uses averaging translated arcs, and for q²≤N it uses the augmented finite-field ruler.",
       "formal_source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/PrimePowerIntervals.lean",
-      "formal_status": "PENDING_COMPILER",
+      "formal_status": "KERNEL_VERIFIED",
       "envelope": "At N=(a+1)b−1 between consecutive prime powers a<b, the strongest of all these integer guarantees is exactly a+1. The q=7 example explicitly supplies seven Sidon marks in [1,42].",
-      "review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-independent-review.md"
+      "review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-independent-review.md",
+      "checker_run": 47443368136
     },
     "consecutive_gaps": {
       "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-consecutive-gap-lower.md",
