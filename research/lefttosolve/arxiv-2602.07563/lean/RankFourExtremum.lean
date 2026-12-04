@@ -28,7 +28,8 @@ theorem derivative_expansion (x : ℝ) :
   rw [(squarePolynomial.hasDerivAt x).deriv]
   simp only [squarePolynomial, map_add, derivative_C, derivative_C_mul_X,
     derivative_C_mul_X_pow, eval_add, eval_mul, eval_C, eval_X, eval_pow, eval_zero]
-  norm_num <;> ring
+  norm_num
+  ring
 
 theorem derivative_negative {x : ℝ} (hx : x ≤ 9/8) : deriv squareSextic x < 0 := by
   have hy : 0 ≤ 9/8 - x := sub_nonneg.mpr hx
@@ -41,7 +42,8 @@ theorem square_strictAnti : StrictAntiOn squareSextic (Iic (9/8 : ℝ)) := by
         (fun x => (squarePolynomial.hasDerivAt x).continuousAt)
     exact hc.continuousOn
   · intro x hx
-    exact derivative_negative (interior_subset hx)
+    have hinc : interior (Iic (9/8 : ℝ)) ⊆ Iic (9/8 : ℝ) := interior_subset
+    exact derivative_negative (Set.mem_Iic.mp (hinc hx))
 
 /-- The algebraic obstruction is a unique simple zero in its rational isolating interval. -/
 theorem existsUnique_simple_zero :

@@ -21,7 +21,9 @@ theorem succLimit (d : ℕ) (G U V : ℝ → ℂ) {r s : ℝ} (hr : 0 < r) (hs :
     simpa using (tendsto_const_nhds (x := a)).add h0
   have hl := (hplus r).inv₀ hr.ne'
   have ht : Tendsto (fun h : ℝ => s/(s+h)) (𝓝[>] 0) (𝓝 1) := by
-    simpa [hs.ne'] using (tendsto_const_nhds (x := s)).div (hplus s) hs.ne'
+    have hx := (tendsto_const_nhds (x := s)).div (hplus s) hs.ne'
+    change Tendsto (fun h : ℝ => s/(s+h)) (𝓝[>] 0) (𝓝 (s/s)) at hx
+    rwa [div_self hs.ne'] at hx
   have rhs : Tendsto (fun h => (r+h)⁻¹ • scaled d U h + (s/(s+h)) • scaled (d+1) V h)
       (𝓝[>] 0) (𝓝 (r⁻¹ • u + v)) := by
     simpa using (hl.smul hu).add (ht.smul hv)
@@ -45,7 +47,9 @@ theorem zeroLimit (G V : ℝ → ℂ) {s : ℝ} (hs : 0 < s) (v : ℂ)
   have hplus : Tendsto (fun h : ℝ => s+h) (𝓝[>] 0) (𝓝 s) := by
     simpa using (tendsto_const_nhds (x := s)).add h0
   have ht : Tendsto (fun h : ℝ => s/(s+h)) (𝓝[>] 0) (𝓝 1) := by
-    simpa [hs.ne'] using (tendsto_const_nhds (x := s)).div hplus hs.ne'
+    have hx := (tendsto_const_nhds (x := s)).div hplus hs.ne'
+    change Tendsto (fun h : ℝ => s/(s+h)) (𝓝[>] 0) (𝓝 (s/s)) at hx
+    rwa [div_self hs.ne'] at hx
   have h : Tendsto (fun x => (s/(s+x)) • V x) (𝓝[>] 0) (𝓝 v) := by simpa using ht.smul hv
   apply h.congr'
   have hp : ∀ᶠ h : ℝ in 𝓝[>] 0, 0 < h := self_mem_nhdsWithin
