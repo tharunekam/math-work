@@ -117,3 +117,7 @@ The original remains open; earlier headings retain their historical scope.
 ## Checkpoint 29
 
 [Checkpoint 29](CHECKPOINT_TWENTY_NINE_REVIEW.md).
+
+## Checkpoint 30
+
+[Checkpoint 30](CHECKPOINT_THIRTY_REVIEW.md).

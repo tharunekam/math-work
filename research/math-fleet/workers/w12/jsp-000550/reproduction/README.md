@@ -230,3 +230,7 @@ The twenty-sixth archive, complete-seven-fifth-binomial-ratios.tar.gz, contains 
 ## Checkpoint 29
 
 The twenty-seventh archive, kernel-overlaps-and-specialization-receipts.tar.gz, contains the kernel overlap recheck, arithmetic audits, generic pencil and specialized finite-field receipts. See CHECKPOINT_TWENTY_NINE_MANIFEST.json.
+
+## Checkpoint 30
+
+The twenty-eighth archive, seventeen-elliptic-specializations.tar.gz, contains the finite elliptic reductions at seventeen prime/coefficient pairs. See CHECKPOINT_THIRTY_MANIFEST.json.
