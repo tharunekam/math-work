@@ -71,6 +71,9 @@ def search_page(prs, total=None, more=False, cursor=None):
 
 class BatchPriority(TestCase):
     def setUp(self):
+        recovery = mock.patch.object(publisher, "load_dependency_recovery", return_value=None)
+        recovery.start()
+        self.addCleanup(recovery.stop)
         self.latin = batch(183710, LATIN_BATCH, "IvanWest33", "bb55b7fcdfad713a2d1be13dddc6571d4efd3686",
                            "  [BATCH] 9 files: 5 MO direct proofs + 4 closing step proofs")
         self.oeis = batch(185742, OEIS_BATCH, "green-notes", "b49e8d83862ea50dabc67a4fcd2222a2a427fdba")

@@ -1,0 +1,35 @@
+name: Publisher regression checks
+on:
+  push:
+    branches: [cleanup/publisher-green14-dependency-retry-20261204]
+    paths:
+      - tools/oma_publish.py
+      - tests/test_oma_publish*.py
+      - verification/oma-publication/dependency-retries.json
+      - cleanup/publisher-green14-dependency-retry-20261204/**
+      - .github/workflows/publisher-regressions.yml
+  pull_request:
+    paths:
+      - tools/oma_publish.py
+      - tests/test_oma_publish*.py
+      - verification/oma-publication/dependency-retries.json
+      - .github/workflows/publisher-regressions.yml
+permissions:
+  contents: read
+jobs:
+  publisher:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read the exact proposed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prepare the ownership checkpoint without writing the registry
+        if: github.event_name == 'push'
+        run: python3 cleanup/publisher-green14-dependency-retry-20261204/plan_heartbeat.py
+      - name: Run publisher regression tests
+        run: python3 -m unittest discover -s tests -p 'test_oma_publish*.py' -v

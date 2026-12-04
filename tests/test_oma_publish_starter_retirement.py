@@ -16,6 +16,11 @@ RETIRED = MANIFEST["retired_upstream_batch"]
 
 
 class StarterRetirementTests(TestCase):
+    def setUp(self):
+        recovery = mock.patch.object(publisher, "load_dependency_recovery", return_value=None)
+        recovery.start()
+        self.addCleanup(recovery.stop)
+
     def mock_archive(self, stack, manifest):
         def read_manifest(repo, revision, path):
             if path == f"{publisher.RECOVERY}/manifest.json":

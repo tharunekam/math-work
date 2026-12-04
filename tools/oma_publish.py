@@ -28,9 +28,10 @@ CONTROL = "research/math-fleet/CONTROL.json"
 RECOVERY = "verification/oma-recovery-20261203"
 READY = "verification/oma-publication/ready.json"
 BATCH_HOLDS = "verification/oma-publication/batch-holds.json"
+DEPENDENCY_RETRIES = "verification/oma-publication/dependency-retries.json"
 STATE_REF = "refs/remotes/oma-publisher"
 RECHECK = {"partially_landed", "earlier_pr", "upstream_inputs_changed", "upstream_target_changed",
-           "overlapping_pr", "worker_handoff_changed", "site_overlap"}
+           "overlapping_pr", "worker_handoff_changed", "site_overlap", "dependency_recovery_hold"}
 SOURCE_PATH = re.compile(r"(?:proofs|reductions|statements)/[A-Za-z0-9_.'-]{1,200}\.lean")
 WORKER = re.compile(r"w(?:0[1-9]|10)")
 GIT_SHA = re.compile(r"[0-9a-f]{40}")
@@ -220,7 +221,7 @@ def read_site_submission(directory, entry):
 
 
 def site_submissions(state_dir, state, dry_run):
-    active, historical = set(), set()
+    active, historical, origins = set(), set(), set()
     observations = {}
     for path in sorted((state_dir / "site-submissions").glob("*/index.json")):
         entry = json.loads(path.read_bytes())
@@ -248,14 +249,23 @@ def site_submissions(state_dir, state, dry_run):
             disposition = row.get("state", "queued")
             counts[disposition] = counts.get(disposition, 0) + 1
             historical.add((row["path"], row["gitBlob"]))
+            origins.add((submission, row["path"], row["gitBlob"]))
             if disposition in {"queued", "claimed", "quarantined"}:
                 active.add(row["path"])
         for row in record.get("rejected", []):
+            binding = entry["files"].get(row["path"])
+            if not binding:
+                raise Unavailable("the rejected site entry differs from the signed manifest")
             if row["reason"] in {"already_received", "identical_to_an_earlier_receipt"}:
+                origins.add((submission, row["path"], binding["gitBlob"]))
                 historical.add((row["path"], entry["files"][row["path"]]["gitBlob"]))
                 counts["earlier_receipt"] = counts.get("earlier_receipt", 0) + 1
         observations[submission] = counts
     state["site_submissions"] = observations
+    state["site_receipt_origins"] = [
+        {"submission": submission, "path": path, "gitBlob": blob}
+        for submission, path, blob in sorted(origins)
+    ]
     return active, historical
 
 
@@ -1204,6 +1214,7 @@ def summarize(state):
         ],
         "checked_candidates": len(state["receipts"]),
         "site_submissions": state.get("site_submissions", {}),
+        "dependency_recovery": state.get("dependency_recovery"),
     }
 
 
@@ -1235,6 +1246,257 @@ def sync_fork_main(oma, canonical, dry_run):
     return {"status": "current" if after == canonical else "retry", "head": after, "upstream": canonical}
 
 
+
+def load_dependency_recovery(math_work, main):
+    """Load the individually bound children of the original Green14 signed submission."""
+    manifest_path = DEPENDENCY_RETRIES
+    if not tree(math_work, main, [manifest_path]):
+        return None
+    plan = repo_json(math_work, main, manifest_path)
+    keys = {"schema_version", "submission", "source_batch", "archive_root", "files"}
+    archive_root = f"{RECOVERY}/followup/green14"
+    if (not isinstance(plan, dict) or set(plan) != keys
+            or type(plan["schema_version"]) is not int or plan["schema_version"] != 1
+            or plan["submission"] != "7719e93de7a058b756cf5aac" or plan["archive_root"] != archive_root
+            or not isinstance(plan["files"], list) or len(plan["files"]) != 73):
+        raise ValueError("invalid Green14 dependency recovery manifest")
+
+    batch = plan["source_batch"]
+    if (not isinstance(batch, dict) or set(batch) != {"branch", "head", "base", "files"}
+            or batch["branch"] != "oma/batch-20261203-041200-c20e"
+            or batch["head"] != "3068e3a67b9dc1d8f3383aa8c026fce1603d7a2f"
+            or batch["base"] != "f6ec3c6df0c893033ce2e71a42890c0e9ee359bd"
+            or not isinstance(batch["files"], dict) or len(batch["files"]) != 76):
+        raise ValueError("invalid source batch for Green14 recovery")
+    # Bind the complete original inventory, including the three files outside the retry list.
+    inventory = json.dumps(batch["files"], sort_keys=True, separators=(",", ":")).encode()
+    if sha256(inventory) != "db93a664db32aa062d0fdb31ce5c9d366bff122c78d9a4dd09ab8993fff242af":
+        raise ValueError("the original Green14 batch inventory changed")
+
+    text_fields = {"path", "git_blob", "sha256", "source", "receipt", "receipt_sha256", "target", "reason"}
+    rows, paths, sequences = [], set(), set()
+    for row in plan["files"]:
+        if (not isinstance(row, dict) or set(row) != text_fields | {"seq", "prerequisite"}
+                or any(not isinstance(row[key], str) for key in text_fields)
+                or type(row["seq"]) is not int or row["seq"] < 1):
+            raise ValueError("invalid dependency retry entry")
+        path = row["path"]
+        parent = row["prerequisite"]
+        if (path in paths or row["seq"] in sequences or not SOURCE_PATH.fullmatch(path)
+                or not path.startswith(("proofs/", "reductions/"))
+                or batch["files"].get(path) != row["git_blob"] or not DIGEST.fullmatch(row["sha256"])
+                or not DIGEST.fullmatch(row["receipt_sha256"]) or row["source"] != f"{archive_root}/{path}"
+                or not row["receipt"].startswith(f"{archive_root}/receipts/")
+                or not isinstance(parent, dict) or set(parent) != {"path", "git_blob"}):
+            raise ValueError(f"invalid dependency retry bindings for {path}")
+        stem = Path(path).stem
+        if path.startswith("reductions/"):
+            target, _, revision = stem.rpartition(".")
+            if not re.fullmatch(r"R[1-9][0-9]*", revision):
+                raise ValueError(f"invalid reduction revision for {path}")
+            reason = f"lint: unknown reduction target {target}"
+        else:
+            target = stem
+            reason = None
+        parent_id, _, hypothesis = target.rpartition(".")
+        if (not re.fullmatch(r"H[1-9][0-9]*", hypothesis)
+                or not re.fullmatch(r"Green14\.W_3_15(?:\.R[1-9][0-9]*\.H[1-9][0-9]*)*\.R[1-9][0-9]*",
+                                    parent_id)):
+            raise ValueError(f"unrecognized Green14 hypothesis in {path}")
+        parent_path = f"reductions/{parent_id}.lean"
+        if reason is None:
+            reason = f"lint: a step needs its reduction merged first: wait for {parent_path} on main before filing {path}"
+        if (row["target"] != target or row["reason"] != reason or parent["path"] != parent_path
+                or parent_path not in batch["files"] or parent["git_blob"] != batch["files"][parent_path]):
+            raise ValueError(f"incorrect rejected target or canonical prerequisite for {path}")
+
+        candidate = archive_candidate(math_work, main, archive_root, path, row["source"], row["sha256"],
+                                      row["receipt"], row["receipt_sha256"])
+        raw = candidate["source"]
+        expected_blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+        verdict = accepted_receipt(git_blob(math_work, main, row["receipt"]), path)
+        if expected_blob != row["git_blob"] or verdict.get("prerequisite") != parent_path:
+            raise ValueError(f"archived checker inputs disagree with the dependency retry for {path}")
+        rows.append({**row, **candidate})
+        paths.add(path)
+        sequences.add(row["seq"])
+    return {**plan, "files": rows}
+
+
+def dependency_receipt_matches(record, row, plan):
+    """Confirm one exact terminal outcome in the live signed submission returned by the site."""
+    if (not isinstance(record, dict) or record.get("state") != "live"
+            or record.get("id") != plan["submission"] or record.get("handle") != OWNER
+            or not isinstance(record.get("manifest"), str) or not isinstance(record.get("signature"), str)
+            or not isinstance(record.get("receipts"), list)):
+        return False
+    signature = record["signature"].strip().splitlines()
+    if (len(signature) < 3 or signature[0] != "-----BEGIN SSH SIGNATURE-----"
+            or signature[-1] != "-----END SSH SIGNATURE-----"):
+        return False
+    lines = record["manifest"].splitlines()
+    file_prefix = f"file {row['path']} "
+    file_line = f"{file_prefix}{row['git_blob']} {row['sha256']}"
+    if (lines[:2] != ["lefttosolve submission v1", f"handle {OWNER}"]
+            or [line for line in lines if line.startswith(file_prefix)] != [file_line]):
+        return False
+    matches = []
+    for receipt in record["receipts"]:
+        if not isinstance(receipt, dict):
+            return False
+        if receipt.get("seq") == row["seq"] or receipt.get("path") == row["path"]:
+            matches.append(receipt)
+    if len(matches) != 1:
+        return False
+    expected = {"seq": row["seq"], "path": row["path"], "gitBlob": row["git_blob"],
+                "sha256": row["sha256"], "handle": OWNER, "submission": plan["submission"],
+                "state": "rejected", "reason": row["reason"]}
+    return type(matches[0].get("seq")) is int and all(matches[0].get(key) == value for key, value in expected.items())
+
+
+def dependency_parent_current(row, upstream):
+    """Check the exact parent and the child's vacancy against the canonical snapshot."""
+    child = row["path"]
+    parent = row["prerequisite"]
+    paths = (parent["path"], child)
+    return (not upstream.get("checker_changes") and upstream_paths_known(upstream, paths)
+            and not set(paths).intersection(upstream.get("changed_files", ()))
+            and upstream["files"].get(parent["path"]) == parent["git_blob"]
+            and child not in upstream["files"])
+
+
+def dependency_reserved_paths(math_work, rows):
+    """Check both exact-task registries, including a reduction's actual target."""
+    operations = f"{STATE_REF}/operations"
+    git(math_work, "fetch", "--no-tags", "--no-write-fetch-head", "origin",
+        f"+refs/heads/math-fleet-control:{STATE_REF}/control",
+        f"+refs/heads/agent-operations:{operations}", timeout=45)
+    legacy = repo_json(math_work, f"{STATE_REF}/control", CONTROL)["targets"]
+    tasks = repo_json(math_work, operations, "research/agent-operations/CONTROL.json")["tasks"]
+    reserved = set()
+    for row in rows:
+        for target in {row["target"], Path(row["path"]).stem}:
+            task = tasks.get(f"lefttosolve:{target}", {})
+            expiry = task.get("expires_at")
+            if (target_reserved(legacy.get(target, {}))
+                    or (expiry is not None and dt.datetime.fromisoformat(expiry) > dt.datetime.now(dt.UTC))):
+                reserved.add(row["path"])
+    return reserved
+
+
+def dependency_spent_paths(state, plan):
+    """A second confirmed signed filing consumes an approved retry."""
+    approved = {(row["path"], row["git_blob"]) for row in plan["files"]}
+    return {row["path"] for row in state.get("site_receipt_origins", [])
+            if row["submission"] != plan["submission"]
+            and (row["path"], row["gitBlob"]) in approved}
+
+
+def retire_dependency_source(plan, state):
+    """Freeze only the explicitly bound original batch; retain its dedup history."""
+    if plan is None:
+        return set()
+    source = plan["source_batch"]
+    batch = state["batches"].get(source["branch"])
+    if batch is not None:
+        if (batch.get("head") != source["head"] or batch.get("base") != source["base"]
+                or batch.get("files") != source["files"]):
+            raise Unavailable("the prerequisite recovery batch no longer matches its reviewed inventory")
+        batch["status"] = "retired"
+        batch["retirement"] = "individual dependency recovery; original signed filing preserved"
+    return set(source["files"].items())
+
+
+def recover_dependencies(args, main, control, upstream, state_file, state, plan, site, site_active):
+    """Recheck approved terminal prerequisite failures one canonical level at a time."""
+    if plan is None:
+        return False
+    report = {"as_of": timestamp(), "source_submission": plan["submission"], "approved": len(plan["files"]),
+              "status": "awaiting live signed queue"}
+    state["dependency_recovery"] = report
+    if site is None:
+        return False
+    if upstream.get("checker_changes"):
+        report["status"] = "awaiting current checker inputs"
+        return False
+    code, original = site_request(f"/api/submissions/{plan['submission']}")
+    if code != 200:
+        raise Unavailable(f"the original dependency receipt is unavailable (HTTP {code})")
+    spent = dependency_spent_paths(state, plan)
+    source = plan["source_batch"]
+    other_batches = {path for batch in state["batches"].values()
+                     if not (batch["branch"] == source["branch"] and batch["head"] == source["head"])
+                     and batch.get("status") not in {"retired", "closed", "landed", "dependency_recovery_hold"}
+                     for path in batch["files"]}
+    # Passing no tracked batches ensures their open PRs are checked as well.
+    occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [])
+    occupied.update(known_open_batch_paths(args.math_work, main))
+    occupied.update(other_batches)
+    occupied.update(site_active)
+    occupied.update(spent)
+    occupied.update(dependency_reserved_paths(args.math_work, plan["files"]))
+    candidates = []
+    for row in plan["files"]:
+        cached = state["receipts"].get(row["digest"], {})
+        if (row["path"] in occupied or not dependency_parent_current(row, upstream)
+                or not dependency_receipt_matches(original, row, plan)
+                or (cached.get("status") in {"rejected", "fault"}
+                    and cached.get("next_attempt", 0) > time.time())):
+            continue
+        candidates.append(row)
+    if candidates:
+        priority = set(earlier_paths([row["path"] for row in candidates]))
+        priority.update(site_earliest([row["path"] for row in candidates]))
+        candidates = [row for row in candidates if row["path"] not in priority]
+    report.update(status="awaiting prerequisites or filing priority" if not candidates else "ready for checker",
+                  consumed=len(spent), eligible=len(candidates))
+    if args.dry_run or not candidates:
+        return False
+    accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, candidates,
+                            state["receipts"])
+    report["freshly_accepted"] = len(accepted)
+    if not accepted:
+        report["status"] = "awaiting accepted fresh check"
+        return False
+
+    current = fetch_upstream(args.oma, True)
+    # Checking can take minutes. Refresh every authority before preparing a send.
+    active, _ = site_submissions(args.state_dir, state, False)
+    occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [])
+    occupied.update(known_open_batch_paths(args.math_work, main))
+    occupied.update(active)
+    occupied.update(dependency_spent_paths(state, plan))
+    occupied.update(dependency_reserved_paths(args.math_work, accepted.values()))
+    occupied.update(earlier_paths(accepted))
+    occupied.update(site_earliest(accepted))
+    code, settings = site_request("/api/submit")
+    if (code != 200 or settings.get("mode") != "live" or not settings.get("enabled")
+            or not settings.get("receipts", {}).get("open")):
+        report["status"] = "live queue changed during checking"
+        return False
+    code, original = site_request(f"/api/submissions/{plan['submission']}")
+    if code != 200:
+        raise Unavailable(f"the original dependency receipt is unavailable (HTTP {code})")
+    accepted = {path: row for path, row in accepted.items()
+                if path not in occupied and dependency_parent_current(row, current)
+                and dependency_receipt_matches(original, row, plan)}
+    if not accepted:
+        report["status"] = "prerequisite or filing priority changed during checking"
+        return False
+    # The temporary retry never enters the ordinary batch journal. The signed
+    # submission index is written before POST and governs ambiguous sends.
+    batch = prepare_batch(args.oma, upstream["head"], accepted, args.state_dir)
+    live_site = dict(site, limits=settings["limits"])
+    sent = consider_batch(args.math_work, args.oma, current, batch, state_file, state,
+                          True, occupied, site=live_site)
+    report.update(status=batch["status"], files=batch["files"])
+    if batch.get("site_submission"):
+        report["submission"] = batch["site_submission"]
+    if batch.get("error"):
+        report["error"] = batch["error"]
+    return sent
+
+
 def publish(args, state_file, state, priority_paths=None):
     site, site_active, site_history = None, set(), set()
     if getattr(args, "site_key", None) is not None:
@@ -1250,6 +1512,8 @@ def publish(args, state_file, state, priority_paths=None):
             site = {"key": args.site_key, "limits": settings["limits"], "directory": args.state_dir}
     main, control, upstream = fetch_context(args, site is not None)
     load_starter_batches(args.math_work, args.oma, main, state["batches"])
+    dependency_plan = load_dependency_recovery(args.math_work, main)
+    dependency_history = retire_dependency_source(dependency_plan, state)
     state.pop("error", None)
     canonical = upstream.get("canonical", upstream["head"])
     checker_changes = upstream.get("checker_changes", [])
@@ -1264,6 +1528,14 @@ def publish(args, state_file, state, priority_paths=None):
             state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
         except Unavailable as error:
             state["fork_main"] = {"status": "retry", "error": str(error)}
+    try:
+        if recover_dependencies(args, main, control, upstream, state_file, state,
+                                dependency_plan, site, site_active):
+            return
+    except (Unavailable, ValueError, KeyError) as error:
+        # A problem in this recovery queue must not stall unrelated handoffs.
+        # consider_batch handles an uncertain POST itself and returns True.
+        state.setdefault("dependency_recovery", {}).update(status="waiting", error=str(error))
     for batch in state["batches"].values():
         batch.setdefault("status", "ready")
     batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
@@ -1289,6 +1561,18 @@ def publish(args, state_file, state, priority_paths=None):
     sent = False
     for batch in batches:
         files = set(batch["files"].items())
+        if files & dependency_history:
+            # A cached ready batch must not bypass the signed recovery lane.
+            # Keep an existing open PR covered; only split a closed/unsent batch.
+            try:
+                pr = existing_pr(batch["branch"])
+                if pr and pr["state"] == "open":
+                    record_status(batch, upstream["files"], pr)
+                else:
+                    batch["status"] = "dependency_recovery_hold"
+            except (Unavailable, ValueError, KeyError) as error:
+                failure(batch, error)
+            continue
         if files <= site_history:
             batch["status"] = "site_tracked"
             if upstream_paths_known(upstream, batch["files"]):
@@ -1312,6 +1596,7 @@ def publish(args, state_file, state, priority_paths=None):
     historical_blobs = {(path, oid) for batch in batches if batch["status"] not in RECHECK
                         for path, oid in batch["files"].items()}
     historical_blobs.update(site_history)
+    historical_blobs.update(dependency_history)
     active_targets = {target for target, entry in control["targets"].items() if target_reserved(entry)}
     candidates = {}
     archive = tuple(archived_ready(args.math_work, main))
