@@ -1,0 +1,3 @@
+import W19SchipperusTwoPositive
+
+#print axioms W19SchipperusTwoPositive.ordinalCardinalRamsey_double_omega_square

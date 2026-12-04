@@ -95,6 +95,23 @@ The following are specifications for the remaining construction, not assumed axi
 - **Pointwise product bound.** For S ⊆ I ×lex A, if each ordered fiber has type ≤ B, then `typeLT S ≤ B * typeLT I`. Choose an order embedding from each fiber into B and assemble them with the unchanged first coordinate.
 - **Two-color indivisibility of omega powers.** Any Boolean vertex coloring of an order of type at least ω^a has a color class of type at least ω^a. A complete accepted proof already appears as `Erdos591Proof.vertexPartition`, about lines 225–283 of the immutable source at commit `618a8ba165fb9d0097808c5bf546444d1790f289`, credited to @aliuyar1234. It is proved by ordinal induction, not by a literature hypothesis. Its current source is in universe zero; a port must use lifted natural rows or an explicit universe transport.
 - **Full infinite-index set.** Apply that indivisibility theorem to the finite-fiber/infinite-fiber partition of S; the finite side is too small by item 1, so the infinite side has full type. Apply the product bound and left multiplication cancellation.
-- **Limit decomposition.** For countable limit η with `¬ IsPrincipal (· + ·) η`, use the sorted expanded CNF to obtain ρ ≥ σ ≥ ω and η = ρ+σ. Countability of ρ and σ follows from their ordinal bounds by cardinal monotonicity. `W19ThreeSummands.expandedExponents_sum` and `expandedExponents_sorted` already give the finite coefficient expansion, but this last-summand decomposition is still to be proved.
+- **Limit decomposition.** For countable limit η with `¬ IsPrincipal (· + ·) η`, use the sorted expanded CNF to obtain ρ ≥ σ ≥ ω and η = ρ+σ. Countability of ρ and σ follows from their ordinal bounds by cardinal monotonicity. `W19ThreeSummands.expandedExponents_sum` and `expandedExponents_sorted` already give the finite coefficient expansion, and the new `W19DecomposableLimit` draft now supplies this last-summand argument, pending its own checker receipt.
 
 Once these obligations and the actual map are checked, ordinal zero/successor/limit cases can assemble the complete countable ClassB theorem. Classes C, D, and E still require their own Ramsey proofs; completing ClassB would not justify a full 592 answer or upstream solution submission.
+
+## 6. Draft completion and verification boundary
+
+The complete proposed ClassB proof chain has now been written in disjoint source modules:
+
+| Module | Mathematical role | Verification requirement |
+| --- | --- | --- |
+| `W19SpeckerNegative` | Accepted finite-exponent countergraph, including the cube | Clean narrow-import build and three axiom prints |
+| `W19PinningTransfer` | Arbitrary pinning-map countergraph transfer | Root-owned source and audit |
+| `W19PrincipalPartition` | All-universe omega-power vertex indivisibility and small complement | Root-owned source and audit |
+| `W19PinningSquare` | Construct countable principal-order maps to omega squared | Seven axiom prints after dependencies pass |
+| `W19PinningSuccessor` | Blockwise omega-product lift and successor exponents | Ten axiom prints after dependencies pass |
+| `W19PinningLimit` | Explicit infinite-tail product maps | Eight axiom prints after dependencies pass |
+| `W19DecomposableLimit` | Last-CNF-summand decomposition and countability transport | Two axiom prints after the checked arithmetic dependency |
+| `W19ClassBNegative` | Full countable ClassB assembly and the exact hB interface | Final source build and two axiom prints after the entire chain passes |
+
+The owned drafts contain no placeholder proofs or new axioms. This syntactic fact does not establish that they elaborate. The individual manifests intentionally retain `DRAFT_UNVERIFIED` until the actual dependency builds, source compilation, forbidden-token checks and axiom audits have succeeded. Compiler repairs, source hashes and receipts must remain synchronized. No full ClassB result, and no full Erdős 592 solution, is claimed by merely writing this chain.

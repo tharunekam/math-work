@@ -155,6 +155,7 @@ theorem infinite_full_fibers {A : Type u} [LinearOrder A] [WellFoundedLT A]
     apply lt_of_le_of_ne (Ordinal.type_set_le (fiber S n))
     intro heq
     have hle := Finset.le_sup (f := id) (hgood.mem_toFinset.mpr heq)
+    change n ≤ hgood.toFinset.sup id at hle
     dsimp only [N] at hn
     omega
   let Q : Set (NatProduct A) := {p | p ∈ S ∧ N ≤ row p}

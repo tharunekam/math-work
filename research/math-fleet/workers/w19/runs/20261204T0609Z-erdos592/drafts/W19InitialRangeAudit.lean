@@ -1,0 +1,5 @@
+import W19InitialRange
+
+#print axioms W19InitialRange.ordinal_lt_three_cases
+#print axioms W19InitialRange.omega_square_exponent
+#print axioms W19InitialRange.iff_before_first_open

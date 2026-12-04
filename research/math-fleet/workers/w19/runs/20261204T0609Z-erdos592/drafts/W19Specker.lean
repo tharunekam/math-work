@@ -739,8 +739,15 @@ universe u
 
 /-- Specker's accepted theorem expressed with the exact Erdos592 wrapper. -/
 theorem Ramsey_two : W19OrdinalFrontier.Ramsey (2 : Ordinal.{u}) := by
-  simpa only [W19OrdinalFrontier.Ramsey, Ordinal.opow_natCast] using
-    ordinalCardinalRamsey_omega_sq.{u}
+  have he : ((2 : ℕ) : Ordinal.{u}) = 2 := by norm_num
+  have hp : (ω : Ordinal.{u}) ^ (2 : Ordinal.{u}) = ω ^ (2 : ℕ) := by
+    calc
+      (ω : Ordinal.{u}) ^ (2 : Ordinal.{u}) = ω ^ ((2 : ℕ) : Ordinal.{u}) :=
+        congrArg (fun e : Ordinal.{u} => (ω : Ordinal.{u}) ^ e) he.symm
+      _ = (ω : Ordinal.{u}) ^ (2 : ℕ) := Ordinal.opow_natCast _ 2
+  unfold W19OrdinalFrontier.Ramsey
+  rw [hp]
+  exact ordinalCardinalRamsey_omega_sq.{u}
 
 /-- All three exponents below three are now covered by actual proofs. -/
 theorem ClassA_positive {β : Ordinal.{u}} (hβ : W19OrdinalFrontier.ClassA β) :

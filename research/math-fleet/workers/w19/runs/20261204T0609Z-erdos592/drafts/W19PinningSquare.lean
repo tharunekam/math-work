@@ -110,6 +110,7 @@ theorem full_type_infinite_fibers {V : Type u}
   have htail (n : ℕ) (hn : N ≤ n) : {x : V | x ∈ S ∧ key x = n}.Finite := by
     by_contra hnf
     have hle := Finset.le_sup (f := id) (hgood.mem_toFinset.mpr hnf)
+    change n ≤ hgood.toFinset.sup id at hle
     dsimp only [N] at hn
     omega
   let P : Set V := {x | x ∈ S ∧ key x < N}
@@ -175,10 +176,13 @@ theorem exists_pinning_natSquare {V : Type u} [LinearOrder V] [WellFoundedLT V]
   have hcofinal (x : V) : ∃ n : ℕ, x ≤ bound n := by
     obtain ⟨n, rfl⟩ := henum x
     exact ⟨n, he n⟩
-  let key : V → ℕ := fun x => Nat.find (hcofinal x)
-  have hkey (x : V) : x ≤ bound (key x) := Nat.find_spec (hcofinal x)
+  let eligible (x : V) (n : ℕ) : Prop := x ≤ bound n
+  let dec (x : V) : DecidablePred (eligible x) := Classical.decPred _
+  let key : V → ℕ := fun x : V => @Nat.find (eligible x) (dec x) (hcofinal x)
+  have hkey (x : V) : x ≤ bound (key x) :=
+    @Nat.find_spec (eligible x) (dec x) (hcofinal x)
   have hm : Monotone key := fun x y hxy =>
-    Nat.find_min' (hcofinal x) (hxy.trans (hkey y))
+    @Nat.find_min' (eligible x) (dec x) (hcofinal x) (key y) (hxy.trans (hkey y))
   let f : V → NatSquare.{u} := fun x => toLex (ULift.up (key x), ULift.up (code x))
   refine ⟨f, ?_⟩
   intro S hS

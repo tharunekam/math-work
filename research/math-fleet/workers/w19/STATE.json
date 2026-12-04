@@ -21,7 +21,7 @@
     "No mechanical CI failure established on queued fleet PRs 177886, 179310, 179759, 189032; mergeability unknown is not a conflict.",
     "Pinned installed runtime: Lean4.33.1; FC9097e2f90e66d2f6244209cb1c07f7120d17ec53; Mathlib0df444a360eaa60ab8c11dca51a86af692955474. Building private output path with shared dependency caches."
   ],
-  "next_action": "Finish kernel/audit checks on known-region pinning constructions; extract the full ClassB ordinal decomposition; extend the arbitrary-length constant-Y schedule to a finite shared signature and resolve varying-Y/adaptive realization.",
+  "next_action": "Verify the ClassA/ClassB and initial-range proof chain. Prove actual-game opening and causal selection lemmas for finite-signature flat histories, and extend to nonconstant Y and mixed exponents. Verify the aligned-rounds nonconstant certificate in Lean.",
   "claim_timestamp": "2026-12-04T06:09:13Z",
   "operations_generation": 1,
   "operations_registration_commit": "77c8efb856ecb9b2affc06f71fe841a7f4efab50",
@@ -36,12 +36,16 @@
     "unverified_development_modules": [
       "W19Specker",
       "W19SpeckerNegative",
-      "W19PinningTransfer",
       "W19PinningSquare",
       "W19PinningSuccessor",
       "W19PinningLimit",
       "W19DecomposableLimit",
-      "W19ClassBNegative"
+      "W19ClassBNegative",
+      "W19CertificateSoundness",
+      "W19AlignedRounds",
+      "W19ChangPositive",
+      "W19SchipperusTwoPositive",
+      "W19InitialRange"
     ],
     "verified_partial_modules": [
       "W19TurnScheduling",
@@ -57,25 +61,26 @@
       "W19GapTree",
       "W19GapTreeRealization",
       "W19SmallRamsey",
-      "W19PrincipalPartition"
+      "W19PrincipalPartition",
+      "W19PinningTransfer",
+      "W19EventModel"
     ],
     "superseded_drafts": [
       "W19OrdinalCore"
     ]
   },
-  "updated_at": "2026-12-04T07:45:34Z",
+  "updated_at": "2026-12-04T07:58:04Z",
   "last_milestone": {
-    "kind": "verified_small_ramsey_and_all_length_constant_profile_model",
-    "audited_declarations": 9,
-    "ordinary_finite_model_theorem": "Every common X word over {1,2,3} and constant Y height1,2,3 has a successful synchronous schedule, for arbitrary finite length.",
-    "lean_event_certification": false,
-    "official_root_check": false,
-    "whole_target_solved": false,
+    "kind": "verified_pinning_and_event_model_with_coherent_flat_signature",
     "verified_modules": [
-      "W19SmallRamsey",
-      "W19PrincipalPartition"
+      "W19PinningTransfer",
+      "W19EventModel"
     ],
-    "additional_ordinary_result": "Unequal-length constant-one profiles with a common finite signature admit a synchronous schedule; no adaptive-game conclusion."
+    "audited_declarations": 19,
+    "ordinary_result": "A common signature from at most 126 values suffices for completed constant-Y schedules with different, unbounded pair lengths.",
+    "native_flat_strategy_proved": false,
+    "official_root_check": false,
+    "whole_target_solved": false
   },
   "milestones": [
     {
@@ -137,6 +142,20 @@
       "scope": "Preserved exact accepted finite-case ports for fresh checking; ordinary all-length flat-Y two-level and general-Y conditional constructions; stronger finite-feature and completion-order exclusions. No root solution.",
       "official_root_check": false,
       "commit": "4ae6f071761af100a7031da47455f0ddd49a0f17"
+    },
+    {
+      "kind": "verified_small_ramsey_and_all_length_constant_profile_model",
+      "audited_declarations": 9,
+      "ordinary_finite_model_theorem": "Every common X word over {1,2,3} and constant Y height1,2,3 has a successful synchronous schedule, for arbitrary finite length.",
+      "lean_event_certification": false,
+      "official_root_check": false,
+      "whole_target_solved": false,
+      "verified_modules": [
+        "W19SmallRamsey",
+        "W19PrincipalPartition"
+      ],
+      "additional_ordinary_result": "Unequal-length constant-one profiles with a common finite signature admit a synchronous schedule; no adaptive-game conclusion.",
+      "commit": "5b8e75c2e8d1d9c72bd279c19422e91487fa330c"
     }
   ],
   "continuation": "runs/20261204T0609Z-erdos592/CONTINUATION.md",
