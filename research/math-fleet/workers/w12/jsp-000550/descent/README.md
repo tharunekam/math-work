@@ -101,3 +101,7 @@ The original remains open; earlier headings retain their historical scope.
 ## Checkpoint 25
 
 [Checkpoint 25](CHECKPOINT_TWENTY_FIVE_REVIEW.md).
+
+## Checkpoint 26
+
+[Checkpoint 26](CHECKPOINT_TWENTY_SIX_REVIEW.md).

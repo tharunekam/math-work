@@ -214,3 +214,7 @@ The twenty-second archive, three-halves-fifth-binomial-complete.tar.gz, contains
 ## Checkpoint 25
 
 The twenty-third archive, disjoint-five-intervals-complete.tar.gz, contains all remaining five-term ratio proofs, the bounded-index argument, high-precision enclosures, independent root replays and finite enumeration with their receipts. See CHECKPOINT_TWENTY_FIVE_MANIFEST.json.
+
+## Checkpoint 26
+
+The twenty-fourth archive, all-six-term-lcm-repetitions.tar.gz, contains the complete six-term proof including the exact reduction in Lean, four elliptic models, eight lattices and two independent terminal enumerations with their receipts. See CHECKPOINT_TWENTY_SIX_MANIFEST.json.
