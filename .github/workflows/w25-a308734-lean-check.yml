@@ -42,6 +42,13 @@ jobs:
               "A308734Research.checkFrom_sound",
               "A308734Research.interval_iff"
             ]
+          },
+          {
+            "name": "PrimeSquareLift",
+            "sha256": "a83d8bf1de22caf199f738bd418c67bde217ef64400fe22e8e5d4853677ca0f2",
+            "declarations": [
+              "A308734Research.prime_square_norm_lift"
+            ]
           }
         ]
       GIT_TERMINAL_PROMPT: '0'
@@ -150,7 +157,7 @@ jobs:
               print(f"Compiled {filename} (exit 0, SHA-256 {digest})", flush=True)
               record = {"path": str(path), "sha256": digest, "bytes": len(src), "compile_exit": 0, "declarations": {}}
               for decl in spec["declarations"]:
-                  driver = f"import {name}\n#print axioms {decl}\n"
+                  driver = f"import {name}\n/-! Exact auxiliary axiom audit. -/\n#print axioms {decl}\n"
                   audit = work / "HelperAxiomAudit.lean"
                   audit.write_text(driver)
                   (out / (decl + ".audit.lean")).write_text(driver)

@@ -1,0 +1,17 @@
+{
+  "reviewer": "root independent replay and source review",
+  "observed_at": "2026-12-04T06:41:18Z",
+  "scope": "Computational arithmetic certificates; no Lean receipt and no full-root verdict",
+  "checks": [
+    {
+      "command": "python research/lefttosolve/OeisA308734.conjecture/obstruction/verify_offset_certificate.py research/lefttosolve/OeisA308734.conjecture/obstruction/cutoff-1M-certificate.json",
+      "exit": 0,
+      "stdout": "verified cutoff=1000000, n_decimal_digits=923, distinct_offsets=1047, modulo_8_excluded=955, exact_odd_valuation_blockers=92, largest_prime=1063"
+    },
+    {
+      "command": "python research/lefttosolve/OeisA308734.conjecture/obstruction/verify_high_search.py research/lefttosolve/OeisA308734.conjecture/obstruction/targeted-60bit.json",
+      "exit": 0,
+      "stdout": "explicit witnesses verified for 96 distinct finalists\nn=1328751298693695175, exhaustive original smooth-exponent offsets=66750, {'mod8': 66010, 'bad_prime': 725, 'explicit_norm': 15}"
+    }
+  ]
+}
