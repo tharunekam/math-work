@@ -31,7 +31,7 @@ theorem no_common_period_for_left_edge
     | zero => simp
     | succ n ih =>
       rw [show (N j + (n+1))*P+r = ((N j+n)*P+r)+P by ring]
-      exact (clock j _ (by have h := mul_ge (N j+n); omega)).trans ih
+      exact (clock j _ (by have h := mul_ge (N j+n); omega)).trans (ih (by omega))
   let w (j : ℤ) (r : Fin P) := d j (N j * P + r.val)
   let next (r : Fin P) : Fin P := ⟨(r.val+1)%P, Nat.mod_lt _ hp⟩
   let G (a b : Fin P → Bool) (r : Fin P) := xor (b (next r)) (a r || b r)

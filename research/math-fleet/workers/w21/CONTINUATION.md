@@ -24,3 +24,7 @@ The 39-declaration receipt proves that unbounded *actual* spatial witnesses, inc
 Push only substantive changes and exact receipts. Keep all research on w21. If the full root is proved, verify original upstream statement and full OMA checker on the exact clean source, then submit the exact [batch] PR against lefttosolve2/open-math-agents:main. Inspect existing PRs after any write error before retry. Never report MERGED until GitHub confirms. Move to a new deconflicted target only after a genuine handoff or completion under the fleet's ordinary ownership rules.
 
 Earlier cleanup: MO341854, existing upstream PR #177886, official OMA accepted receipt in the earlier w21 run. It remained open when last checked, and w10 already follows it. Avoid duplicate status posts or independent monitoring jobs.
+
+## Exact compiler handoff
+
+Sponsor-kit all-past check: run 47307935538. Canonical quantified western peak (finite count repair): run 47307934972. The separate black-diagonal request at commit 6ce177ec failed in CanonicalPhaseWords with an unapplied induction hypothesis at line 34, after four successful compilation units; full receipt under verification-run-47306156781. This checkpoint sends its one-line repair as request 9e7dc79bec9eeca86177878bf18d0b888d0e25137c744d916e0983ddaea1427f. The next run number comes from the current branch Actions API; avoid duplicate dispatch.
