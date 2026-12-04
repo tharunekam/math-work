@@ -1,0 +1,148 @@
+name: Certify the sixteen q2552 quadrant signatures
+on:
+  push:
+    branches: [research/math-fleet/w30]
+    paths:
+      - .github/workflows/a214294-q2552.yml
+      - research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/q2552.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: a214294-q2552-w30
+  cancel-in-progress: false
+env:
+  PACKET: research/lefttosolve/oeis-a214294/continuations/w30-20261204
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Read pinned CaDiCaL 2.1.3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          path: source
+          persist-credentials: false
+      - name: Build one binary for the fifteen cases
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          mkdir solver-packet
+          (cd source && ./configure && make -j2) > solver-packet/build.log 2>&1
+          cp source/build/cadical solver-packet/
+          (cd solver-packet && ./cadical --version > version.txt && sha256sum cadical > sha256)
+      - name: Preserve pinned solver
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: q2552-solver-${{ github.run_id }}-${{ github.run_attempt }}
+          path: solver-packet/
+          if-no-files-found: error
+          retention-days: 30
+  cases:
+    needs: solver
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [p01, p02, p03, p10, p11, p12, p13, p20, p21, p22, p23, p30, p31, p32, p33]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Read runner and archived input hashes
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/oeis-a214294/continuations/w30-20261204
+      - name: Check out frozen W10 models and independent proof checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: baff14066af3401d231f9ac785a589d1e6b4abf1
+          path: archive
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/packing33/
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packing33/
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packets.json
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packets/verified-full-board-consequences.tar.xz.part*
+            /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/trim.py
+            /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/check_lrat.mjs
+      - name: Restore matching solver
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: q2552-solver-${{ github.run_id }}-${{ github.run_attempt }}
+          path: solver/build
+      - name: Run and verify this signature
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          test "$(git -C job rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C archive rev-parse HEAD)" = baff14066af3401d231f9ac785a589d1e6b4abf1
+          (cd solver/build && sha256sum -c sha256 && chmod +x cadical)
+          python3 -I "job/$PACKET/compute/q2552.py" case "$CASE"
+      - name: Preserve the case formula, checked proof or witness, and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: q2552-case-${{ matrix.case }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/
+            !results/*.raw.lrat.gz
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 1
+      - name: Preserve incomplete or unchecked raw traces separately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: q2552-trace-${{ matrix.case }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/*.raw.lrat.gz
+          if-no-files-found: ignore
+          retention-days: 30
+          compression-level: 0
+  coverage:
+    needs: cases
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Read the receipt builder and expected sixteen hashes
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/oeis-a214294/continuations/w30-20261204
+      - name: Read the pinned independent LRAT verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: baff14066af3401d231f9ac785a589d1e6b4abf1
+          path: archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/check_lrat.mjs
+      - name: Restore the fifteen evidence archives
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: q2552-case-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packets
+      - name: Bind the original p00 artifact and replay all sixteen proofs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C job rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C archive rev-parse HEAD)" = baff14066af3401d231f9ac785a589d1e6b4abf1
+          python3 -I "job/$PACKET/compute/q2552.py" aggregate
+      - name: Publish the exact coverage receipt including outstanding cases
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: q2552-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: coverage/
+          if-no-files-found: warn
+          retention-days: 30
