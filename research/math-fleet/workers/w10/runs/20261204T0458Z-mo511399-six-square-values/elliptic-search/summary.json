@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-12-04T05:09Z",
+  "goal": "Three distinct positive integer coefficients and six distinct positive integer x with the cubic product square.",
+  "exact_sixth_found": false,
+  "status": "bounded_research_only",
+  "pell_parameters": "Solutions (33t+23)^2-33s^2=-32 with t>0; enumerate four reduced seeds (1,1),(10,2),(34,6),(109,19) under multiplication by 23+4sqrt(33), accept U=23 mod33.",
+  "group": "Use X=abc*x,Y=abc*y; known positive-square P0,P1,P2,P3,P4,P5 correspond to x=0,t,(21t+13-3s)/2,4t+1,(21t+13+3s)/2,(16t^2+20t+5)(144t^3+276t^2+157t+24). Empirically for first five specializations T=(-ab,0), P1=-P0+T, P4=P0+P2+P3+T, P5=-P0-2P3+T. Search three point generators P0,P2,P3, all 2-torsion, modulo sign.",
+  "lattice": [
+    {
+      "curves": 20,
+      "l1_radius": 18,
+      "coeffs_mod_sign_per_curve": 4236,
+      "torsion_candidates_per_curve": 16944,
+      "all_finished": true
+    },
+    {
+      "curves_requested": 8,
+      "curves_completed": 7,
+      "l1_radius": 44,
+      "coeffs_mod_sign_per_completed_curve": 58784,
+      "torsion_candidates_per_completed_curve": 235136,
+      "cpu_cutoff_seconds": 90,
+      "interrupted_curve": 8,
+      "complete_rows": "lattice-8-r44.txt"
+    }
+  ],
+  "positive_integer_hits": "Known five per completed curve; none additional.",
+  "two_division": "All 31 nonzero binary combinations of P0,P2,P3 and two independent 2-torsion points on first160 curves tested via square roots of X-e_i, explicit halves doubled exactly. Only t=4 admitted additional nontrivial halves, mask3.",
+  "odd_saturation": "For each of first160 curves and ell=3,5,7,11,13, three independent good-prime reduction row certificates exclude an ell-divisible nontrivial combination of P0,P2,P3 modulo ell. Each p has ell dividing #E(Fp) exactly once; multiplying by #E(Fp)/ell gives row. Does not bound full Mordell-Weil rank.",
+  "rational_search": "First eight Pell curves, -min(v,300000) <= u <= 300000, 1<=v<=16384, gcd(u,v)=1; allowed denominator criterion and modular-square sieve then exact GMP squares. 78 of 156 t=4 points lay outside bounded initial projected subgroup (including a half); no new x beyond the bounded first five subgroup pool on next four curves. Each supplied compact pool point independently squared in original polynomial.",
+  "pool_reproduction": {
+    "three-curves-points.tsv.gz": {
+      "bytes": 23883,
+      "sha256": "4d7f80b046a5fcca4dbb152bd87e4992fedbc79c97717961fe9e840f15801863"
+    },
+    "first-five-r8-500bit.tsv.gz": {
+      "bytes": 392676,
+      "sha256": "4b17fc22877aafeb6ff4d3b3ee586f4f4e89633f5f4049040bc0367154bd5d57"
+    }
+  },
+  "pool_commands": [
+    "python -B export_points.py three-curves-points.tsv.gz --radius 3 --curves 3",
+    "python -B basis_pool.py first-five-r8-500bit.tsv.gz 5 8 500"
+  ],
+  "seed_group": "All71 independently generated primitive tuples (seed-71-input.tsv), all signed combinations of P0 and four/five known integral points through L1<=6, all four 2-torsion translations. Additional fifths on known triples (1,5,26):17480760, (1,10,1407):96236, (1,55,276):4870844. No sixth. Four selected large c tuples also L1<=7 with no further positive square inputs.",
+  "limits": "Arithmetic search at stated finite bounds. Additional independent rational points, larger combinations, other specializations and triples remain possible. No proof or canonical submission."
+}
