@@ -7424,16 +7424,16 @@ theorem anticomplete_fractional {V : Type} [Fintype V] [DecidableEq V]
     (hdis : Disjoint A T)
     (hA : ∀ x ∈ A, ∀ y ∈ A, ¬ G.Adj x y)
     (hAT : ∀ x ∈ A, ∀ y ∈ T, ¬ G.Adj x y)
-    (hlo : 11/50 ≤ ∑ x ∈ A, w x) (hhi : (∑ x ∈ A, w x) ≤ 1/2)
+    (hlo : 5429/25000 ≤ ∑ x ∈ A, w x) (hhi : (∑ x ∈ A, w x) ≤ 1/2)
     (hcap : 1/2 ≤ (∑ x ∈ A, w x) + ∑ x ∈ T, w x) :
     ∃ s : V → ℝ, (∀ x, 0 ≤ s x ∧ s x ≤ w x) ∧
-      (∑ x, s x) = 1/2 ∧ Q G s ≤ 49/1250 := by
+      (∑ x, s x) = 1/2 ∧ Q G s ≤ 49999041/1250000000 := by
   classical
   let r : ℝ := 1/2 - ∑ x ∈ A, w x
   let b : ℝ := ∑ x ∈ T, w x
   have hr : 0 ≤ r := sub_nonneg.mpr hhi
   have hrb : r ≤ b := by dsimp only [r,b]; linarith only [hcap]
-  have hsmall : r ≤ 7/25 := by dsimp only [r]; linarith only [hlo]
+  have hsmall : r ≤ 7071/25000 := by dsimp only [r]; linarith only [hlo]
   have hscale : ∃ c : ℝ, 0 ≤ c ∧ c ≤ 1 ∧ c*b = r := by
     by_cases hb : b = 0
     · refine ⟨0, le_refl _, by norm_num, ?_⟩
@@ -7494,7 +7494,7 @@ theorem anticomplete_fractional {V : Type} [Fintype V] [DecidableEq V]
   rw [hfm] at hM
   refine ⟨s, hs, hsm, ?_⟩
   rw [hQ]
-  have hplus : 0 ≤ 7/25+r := by linarith only [hr]
+  have hplus : 0 ≤ 7071/25000+r := by linarith only [hr]
   nlinarith only [hM, mul_nonneg (sub_nonneg.mpr hsmall) hplus]
 
 theorem anticomplete_mask {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
@@ -7504,11 +7504,11 @@ theorem anticomplete_mask {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (hdis : Disjoint A T)
     (hA : ∀ x ∈ A, ∀ y ∈ A, ¬ G.Adj x y)
     (hAT : ∀ x ∈ A, ∀ y ∈ T, ¬ G.Adj x y)
-    (hlo : 11/50 ≤ ∑ x ∈ A, w x) (hhi : (∑ x ∈ A, w x) ≤ 1/2)
+    (hlo : 5429/25000 ≤ ∑ x ∈ A, w x) (hhi : (∑ x ∈ A, w x) ≤ 1/2)
     (hcap : 1/2 ≤ (∑ x ∈ A, w x) + ∑ x ∈ T, w x) :
     ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ x ∈ I, w x) ≤ 1/2 ∧
       1/2 - (∑ x ∈ I, w x) ≤ w j ∧ Q G
-        (fun x => if x ∈ I then w x else if x = j then 1/2 - (∑ v ∈ I, w v) else 0) ≤ 49/1250 := by
+        (fun x => if x ∈ I then w x else if x = j then 1/2 - (∑ v ∈ I, w v) else 0) ≤ 49999041/1250000000 := by
   classical
   obtain ⟨s, hs, hm, hQ⟩ := anticomplete_fractional G hTF w hw A T hdis hA hAT hlo hhi hcap
   obtain ⟨I, j, hj, hI, hcap', hE⟩ := half_to_mask G w s hs hm
@@ -7619,7 +7619,7 @@ def HasMantelFill (w : MathFleetVegaStructure.V → ℝ) : Prop :=
   ∃ A T : Finset MathFleetVegaStructure.V, Disjoint A T ∧
     (∀ x ∈ A, ∀ y ∈ A, ¬ graph.Adj x y) ∧
     (∀ x ∈ A, ∀ y ∈ T, ¬ graph.Adj x y) ∧
-    11/50 ≤ (∑ x ∈ A, w x) ∧ (∑ x ∈ A, w x) ≤ 1/2 ∧
+    5429/25000 ≤ (∑ x ∈ A, w x) ∧ (∑ x ∈ A, w x) ≤ 1/2 ∧
     1/2 ≤ (∑ x ∈ A, w x) + ∑ x ∈ T, w x
 
 def HasCheapShorePair (w : MathFleetVegaStructure.V → ℝ) : Prop :=
@@ -7696,7 +7696,7 @@ theorem H1_of_cut_interior (hr : RemainingCutInterior) : H1 := by
       MathFleetVegaStructure.adj_triangle_free w hw A T hd ha hat hl hh hc
     apply from_mask
     refine ⟨I,j,hj,hi,hp,?_⟩
-    change MathFleetVegaStructure.Q (MathFleetVegaStructure.choose w I j) ≤ 49/1250 at he
+    change MathFleetVegaStructure.Q (MathFleetVegaStructure.choose w I j) ≤ 49999041/1250000000 at he
     linarith only [he]
   by_cases hp : HasCheapShorePair w
   · obtain ⟨A,B,hd,ha,hb,hpa,hpb⟩ := hp
@@ -9612,13 +9612,479 @@ end VegaSparseHalfCertificate
 -- Append after the existing worker helpers, C5DeletionCombined,
 -- C5DeletionCatalog and C5DeletionRounding.  This adds a proved regional
 -- reduction; it does not close the still-open global residual.
+
+namespace MathFleetC5Deletion
+noncomputable section
+open scoped BigOperators
+
+theorem fraction_complement (X : C → ℝ)
+    (hsum : (∑ j, X j) = 1) (hpos : ∀ j, 0 < X j) (i : C) :
+    fraction X i false + fraction X (i+4) true = 1 := by
+  rw [sum_fin5] at hsum
+  fin_cases i
+  · change ((1:ℝ)/2-X 0-X 2)/X 3 + ((1:ℝ)/2-X 4-X 1)/X 3 = 1
+    rw [← add_div]
+    apply (div_eq_iff (ne_of_gt (hpos 3))).mpr
+    linarith only [hsum]
+  · change ((1:ℝ)/2-X 1-X 3)/X 4 + ((1:ℝ)/2-X 0-X 2)/X 4 = 1
+    rw [← add_div]
+    apply (div_eq_iff (ne_of_gt (hpos 4))).mpr
+    linarith only [hsum]
+  · change ((1:ℝ)/2-X 2-X 4)/X 0 + ((1:ℝ)/2-X 1-X 3)/X 0 = 1
+    rw [← add_div]
+    apply (div_eq_iff (ne_of_gt (hpos 0))).mpr
+    linarith only [hsum]
+  · change ((1:ℝ)/2-X 3-X 0)/X 1 + ((1:ℝ)/2-X 2-X 4)/X 1 = 1
+    rw [← add_div]
+    apply (div_eq_iff (ne_of_gt (hpos 1))).mpr
+    linarith only [hsum]
+  · change ((1:ℝ)/2-X 4-X 1)/X 2 + ((1:ℝ)/2-X 3-X 0)/X 2 = 1
+    rw [← add_div]
+    apply (div_eq_iff (ne_of_gt (hpos 2))).mpr
+    linarith only [hsum]
+
+theorem reassigned_triplet_bound (y z : C → ℝ) (e : ℝ)
+    (hy : (∑ i, y i) = 1-e)
+    (hind : ∀ i, y i+y (i+2) ≤ (2:ℝ)/5)
+    (hz : ∀ i, 0 ≤ z i) (hsz : (∑ i, z i) = e)
+    (he : e ≤ (1:ℝ)/40) (i : C) (b : Bool) :
+    3*((y i+z i)+(y (i+2)+z (i+2)))+
+      (y (pivot i b)+z (pivot i b)) ≤ (3:ℝ)/2 := by
+  have hyu := (good_mass_bounds y e hy hind (pivot i b)).2
+  have hyp := hind i
+  have hzpart : 3*(z i+z (i+2))+z (pivot i b) ≤ 3*e := by
+    have h0 := hz 0
+    have h1 := hz 1
+    have h2 := hz 2
+    have h3 := hz 3
+    have h4 := hz 4
+    rw [sum_fin5] at hsz
+    fin_cases i <;> cases b
+    · change 3*(z 0+z 2)+z 3 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 0+z 2)+z 4 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 1+z 3)+z 4 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 1+z 3)+z 0 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 2+z 4)+z 0 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 2+z 4)+z 1 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 3+z 0)+z 1 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 3+z 0)+z 2 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 4+z 1)+z 2 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+    · change 3*(z 4+z 1)+z 3 ≤ 3*e
+      linarith only [hsz,h0,h1,h2,h3,h4]
+  linarith only [hyu,hyp,hzpart,he]
+
+theorem fraction_bounds_fortieth (X y z : C → ℝ) (e : ℝ)
+    (hsplit : ∀ i, X i=y i+z i)
+    (hy : (∑ i, y i) = 1-e)
+    (hind : ∀ i, y i+y (i+2) ≤ (2:ℝ)/5)
+    (hz : ∀ i, 0 ≤ z i) (hsz : (∑ i, z i) = e)
+    (he : e ≤ (1:ℝ)/40) :
+    (∀ i, 0 < X i) ∧ (∀ i b, (1:ℝ)/3 ≤ fraction X i b ∧
+      fraction X i b ≤ (2:ℝ)/3) := by
+  have hpos (i : C) : 0 < X i := by
+    have hl := (good_mass_bounds y e hy hind i).1
+    rw [hsplit]
+    linarith only [hl,hz i,he]
+  have hsumX : (∑ i, X i) = 1 := by
+    simp_rw [hsplit]
+    rw [Finset.sum_add_distrib,hy,hsz]
+    ring
+  have hlo (i : C) (b : Bool) : (1:ℝ)/3 ≤ fraction X i b := by
+    have ht := reassigned_triplet_bound y z e hy hind hz hsz he i b
+    have ht' : 3*(X i+X (i+2))+X (pivot i b) ≤ (3:ℝ)/2 := by
+      simpa only [hsplit] using ht
+    unfold fraction residual
+    apply (le_div_iff₀ (hpos (pivot i b))).mpr
+    linarith only [ht']
+  refine ⟨hpos, ?_⟩
+  intro i b
+  constructor
+  · exact hlo i b
+  · cases b with
+    | false =>
+        have hc := fraction_complement X hsumX hpos i
+        linarith only [hc,hlo (i+4) true]
+    | true =>
+        have hi : (i+1)+4 = i := by fin_cases i <;> decide
+        have hc := fraction_complement X hsumX hpos (i+1)
+        rw [hi] at hc
+        linarith only [hc,hlo (i+1) false]
+
+theorem pairMean_illegal_fortieth (lam : C → Bool → ℝ)
+    (hlam : ∀ i b, 1/3 ≤ lam i b ∧ lam i b ≤ 2/3)
+    (hcomp : ∀ i, lam i false+lam (i+4) true = 1)
+    (x y : C) (h : ¬ cycAdj x y) : pairMean lam x y ≤ 7/15 := by
+  have hsq (i : C) (b : Bool) : (lam i b)^2 ≤ (2:ℝ)/3*lam i b := by
+    have h := hlam i b
+    have hp := mul_nonneg (show 0 ≤ lam i b by linarith only [h.1])
+      (sub_nonneg.mpr h.2)
+    nlinarith only [hp]
+  have hc0 : lam 0 false+lam 4 true = 1 := hcomp 0
+  have hs0f := hsq 0 false
+  have hs0t := hsq 0 true
+  have hc1 : lam 1 false+lam 0 true = 1 := hcomp 1
+  have hs1f := hsq 1 false
+  have hs1t := hsq 1 true
+  have hc2 : lam 2 false+lam 1 true = 1 := hcomp 2
+  have hs2f := hsq 2 false
+  have hs2t := hsq 2 true
+  have hc3 : lam 3 false+lam 2 true = 1 := hcomp 3
+  have hs3f := hsq 3 false
+  have hs3t := hsq 3 true
+  have hc4 : lam 4 false+lam 3 true = 1 := hcomp 4
+  have hs4f := hsq 4 false
+  have hs4t := hsq 4 true
+  have h0f := hlam 0 false
+  have h0t := hlam 0 true
+  have h1f := hlam 1 false
+  have h1t := hlam 1 true
+  have h2f := hlam 2 false
+  have h2t := hlam 2 true
+  have h3f := hlam 3 false
+  have h3t := hlam 3 true
+  have h4f := hlam 4 false
+  have h4t := hlam 4 true
+  fin_cases x <;> fin_cases y <;>
+    norm_num [cycAdj, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4, Fin.ext_iff] at h <;>
+    norm_num [pairMean, mean10, sum_fin5, coeff, pivot, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4, Fin.ext_iff] <;>
+    nlinarith only [h0f, h0t, h1f, h1t, h2f, h2t, h3f, h3t, h4f, h4t, hc0,hc1,hc2,hc3,hc4,hs0f,hs0t,hs1f,hs1t,hs2f,hs2t,hs3f,hs3t,hs4f,hs4t]
+
+theorem class_mean_comparison_fortieth (lam : C → Bool → ℝ) (X : C → ℝ)
+    (E : C → C → ℝ)
+    (hlam : ∀ i b, 1/3 ≤ lam i b ∧ lam i b ≤ 2/3)
+    (hcomp : ∀ i, lam i false+lam (i+4) true = 1)
+    (hE : ∀ x y, 0 ≤ E x y)
+    (hcap : ∀ x y, cycAdj x y → E x y ≤ X x * X y) :
+    mean10 (classCost lam E) ≤ mean10 (classCost lam (template X)) -
+      (1/15) * missing X E + (7/15) * illegal E := by
+  have hp (x y : C) :
+      pairMean lam x y * E x y ≤ pairMean lam x y * template X x y -
+        (1/15) * (if cycAdj x y then X x * X y - E x y else 0) +
+        (7/15) * (if cycAdj x y then 0 else E x y) := by
+    by_cases h : cycAdj x y
+    · have hμ := pairMean_legal lam (fun i b => ⟨(hlam i b).1, by linarith only [(hlam i b).2]⟩) x y h
+      have hd := sub_nonneg.mpr (hcap x y h)
+      have hm := mul_nonneg (sub_nonneg.mpr hμ) hd
+      simp only [template, if_pos h, mul_zero, add_zero]
+      nlinarith only [hm]
+    · have hμ := pairMean_illegal_fortieth lam hlam hcomp x y h
+      have hm := mul_le_mul_of_nonneg_right hμ (hE x y)
+      simpa only [template, if_neg h, mul_zero, sub_zero, zero_add] using hm
+  have h := Finset.sum_le_sum (fun x (_ : x ∈ (Finset.univ : Finset C)) =>
+    Finset.sum_le_sum (fun y (_ : y ∈ (Finset.univ : Finset C)) => hp x y))
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at h
+  rw [mean_classCost, mean_classCost]
+  exact h
+
+theorem exists_class_half_fortieth (X : C → ℝ) (E : C → C → ℝ)
+    (hsum : (∑ j, X j) = 1)
+    (hpos : ∀ j, 0 < X j)
+    (hlam : ∀ i b, (1:ℝ)/3 ≤ fraction X i b ∧ fraction X i b ≤ (2:ℝ)/3)
+    (hE : ∀ x y, 0 ≤ E x y)
+    (hcap : ∀ x y, cycAdj x y → E x y ≤ X x * X y)
+    (hdefect : illegal E ≤ missing X E / 7) :
+    ∃ a : C → ℝ, (∀ j, 0 ≤ a j ∧ a j ≤ 1) ∧
+      (∑ j, a j * X j) = 1/2 ∧
+      (∑ x, ∑ y, a x * a y * E x y) ≤ 1/25 := by
+  have hcmp := class_mean_comparison_fortieth (fraction X) X E hlam
+    (fraction_complement X hsum hpos) hE hcap
+  have hideal := template_mean_le X hsum hpos
+  have hmean : mean10 (classCost (fraction X) E) ≤ 1/25 := by
+    linarith only [hcmp, hideal, hdefect]
+  have hex : ∃ i b, classCost (fraction X) E i b ≤ 1/25 := by
+    by_contra h
+    push_neg at h
+    unfold mean10 at hmean
+    rw [sum_fin5] at hmean
+    linarith only [hmean, h 0 false, h 0 true, h 1 false, h 1 true,
+      h 2 false, h 2 true, h 3 false, h 3 true, h 4 false, h 4 true]
+  obtain ⟨i,b,h⟩ := hex
+  exact ⟨coeff (fraction X) i b, fun j => coeff_bounds _ (fun i b => ⟨(hlam i b).1, by linarith only [(hlam i b).2]⟩) i j b,
+    half_mass X hpos i b, h⟩
+
+end
+end MathFleetC5Deletion
+
+namespace MathFleetC5Deletion
+open scoped BigOperators
+universe u
+variable {V : Type u} [Fintype V] [DecidableEq V]
+
+theorem charge_constant_one_fortieth
+    (I D e L : ℝ)
+    (he : e ≤ (1 : ℝ) / 40) (hL : 0 ≤ L)
+    (hcharge : ((7 : ℝ) / 40) * I ≤ 2 * e * L)
+    (hmissing : 2 * L ≤ D) :
+    I ≤ D / 7 := by
+  have hsmall : 2 * e * L ≤ L / 20 := by nlinarith
+  nlinarith
+
+section FortiethVertex
+variable (R : V → V → Prop) [DecidableRel R]
+variable (g : V → Fin 5) (w : V → ℝ)
+variable (bad : V → Prop) [DecidablePred bad]
+
+theorem ordered_illegal_le_missing_seventh
+    (hw : ∀ u, 0 ≤ w u)
+    (hsym : ∀ u v, R u v ↔ R v u)
+    (htri : ∀ u v z : V, R u v → R u z → R v z → False)
+    (hlegal : ∀ u v, R u v → (¬ bad u ∨ ¬ bad v) →
+      cycleAdj (g u) (g v))
+    (hy : ∀ j : Fin 5,
+      (7 : ℝ) / 40 ≤ goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w j)
+    (he : (∑ u : V, if bad u then w u else 0) ≤ (1 : ℝ) / 40) :
+    (∑ u : V, ∑ v : V,
+      if R u v ∧ ¬ cycleAdj (g u) (g v) then w u * w v else 0) ≤
+    (∑ u : V, ∑ v : V,
+      if cycleAdj (g u) (g v) ∧ ¬ R u v then w u * w v else 0) / 7 := by
+  classical
+  let G : Finset V := Finset.univ.filter (fun z => ¬ bad z)
+  let l : V → ℝ := missingGood R g G w
+  let wB : V → ℝ := fun u => if bad u then w u else 0
+  let K : V → V → Prop := fun u v => R u v ∧ ¬ cycleAdj (g u) (g v)
+  let F : V → V → ℝ := fun u v =>
+    if cycleAdj (g u) (g v) ∧ ¬ R u v then w u * w v else 0
+  let e : ℝ := ∑ u : V, wB u
+  let L : ℝ := ∑ u : V, wB u * l u
+  let I : ℝ := ∑ u : V, ∑ v : V, if K u v then w u * w v else 0
+  let D : ℝ := ∑ u : V, ∑ v : V, F u v
+  have hwB (u : V) : 0 ≤ wB u := by
+    dsimp [wB]
+    split_ifs <;> simp_all
+  have hl (u : V) : 0 ≤ l u :=
+    missingGood_nonneg R g G w (fun z hz => hw z) u
+  have hLn : 0 ≤ L := by
+    exact Finset.sum_nonneg (fun u hu => mul_nonneg (hwB u) (hl u))
+  have hF (u v : V) : 0 ≤ F u v := by
+    dsimp [F]
+    split_ifs
+    · exact mul_nonneg (hw u) (hw v)
+    · exact le_rfl
+  have hFs (u v : V) : F u v = F v u := by
+    by_cases ha : cycleAdj (g u) (g v)
+    · have ha' : cycleAdj (g v) (g u) := (cycleAdj_symm (g u) (g v)).mp ha
+      by_cases hr : R u v
+      · have hr' : R v u := (hsym u v).mp hr
+        simp [F, ha, ha', hr, hr']
+      · have hr' : ¬ R v u := fun h => hr ((hsym u v).mpr h)
+        simp [F, ha, ha', hr, hr', mul_comm]
+    · have ha' : ¬ cycleAdj (g v) (g u) :=
+        fun h => ha ((cycleAdj_symm (g u) (g v)).mpr h)
+      simp [F, ha, ha']
+  have hL :
+      L = ∑ u : V, ∑ v : V, if bad u ∧ ¬ bad v then F u v else 0 := by
+    change (∑ u : V, wB u * l u) = _
+    apply Finset.sum_congr rfl
+    intro u hu
+    dsimp [wB, l, missingGood, G]
+    rw [Finset.mul_sum, Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro v hv
+    by_cases hbu : bad u <;> by_cases hbV : bad v <;>
+      by_cases ha : cycleAdj (g u) (g v) <;> by_cases hr : R u v <;>
+      simp [F, hbu, hbV, ha, hr]
+  have hmissing : 2 * L ≤ D := by
+    have h := twice_cut_le_total F bad hF hFs
+    rw [← hL] at h
+    exact h
+  have hI :
+      (∑ u : V, ∑ v : V, if K u v then wB u * wB v else 0) = I := by
+    change (∑ u : V, ∑ v : V, if K u v then wB u * wB v else 0) =
+      ∑ u : V, ∑ v : V, if K u v then w u * w v else 0
+    apply Finset.sum_congr rfl
+    intro u hu
+    apply Finset.sum_congr rfl
+    intro v hv
+    by_cases hk : K u v
+    · have hbu : bad u := by
+        by_contra h
+        exact hk.2 (hlegal u v hk.1 (Or.inl h))
+      have hbV : bad v := by
+        by_contra h
+        exact hk.2 (hlegal u v hk.1 (Or.inr h))
+      simp only [hk, if_true, wB, hbu, hbV]
+    · simp only [hk, if_false]
+  have hc := finite_charge_bound Finset.univ wB l K ((7 : ℝ) / 40)
+    (fun u hu => hwB u) (fun u hu => hl u)
+    (fun u hu v hv h =>
+      illegal_pair_charge R g G w (fun z hz => hw z)
+        ((7 : ℝ) / 40) hy htri u v h.1 h.2)
+  rw [hI] at hc
+  have hc' : ((7 : ℝ) / 40) * I ≤ 2 * e * L := by
+    simpa only [e, L] using hc
+  have he' : e ≤ (1 : ℝ) / 40 := he
+  change I ≤ D / 7
+  exact charge_constant_one_fortieth I D e L he' hLn hc' hmissing
+
+end FortiethVertex
+
+theorem class_illegal_le_missing_seventh
+    (R : V → V → Prop) [DecidableRel R] (g : V → Fin 5) (w : V → ℝ)
+    (bad : V → Prop) [DecidablePred bad]
+    (hw : ∀ u, 0 ≤ w u)
+    (hsym : ∀ u v, R u v ↔ R v u)
+    (htri : ∀ u v z : V, R u v → R u z → R v z → False)
+    (hlegal : ∀ u v, R u v → (¬ bad u ∨ ¬ bad v) →
+      cycleAdj (g u) (g v))
+    (hy : ∀ j : Fin 5,
+      (7 : ℝ) / 40 ≤ goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w j)
+    (he : (∑ u : V, if bad u then w u else 0) ≤ (1 : ℝ) / 40) :
+    (∑ i : Fin 5, ∑ j : Fin 5,
+      if ¬ cycleAdj i j then classEnergy R g w i j else 0) ≤
+    (∑ i : Fin 5, ∑ j : Fin 5, if cycleAdj i j then
+      classMass g w i * classMass g w j - classEnergy R g w i j else 0) / 7 := by
+  rw [class_illegal_identity, class_missing_identity]
+  exact ordered_illegal_le_missing_seventh R g w bad hw hsym htri hlegal hy he
+
+theorem exists_half_of_deleted_c5_coloring_fortieth
+    (R : V → V → Prop) [DecidableRel R]
+    (g : V → Fin 5) (w : V → ℝ)
+    (bad : V → Prop) [DecidablePred bad]
+    (hw : ∀ u, 0 ≤ w u) (hwtotal : (∑ u : V, w u) = 1)
+    (hsym : ∀ u v, R u v ↔ R v u)
+    (htri : ∀ u v z : V, R u v → R u z → R v z → False)
+    (hlegal : ∀ u v, R u v → (¬ bad u ∨ ¬ bad v) →
+      cycleAdj (g u) (g v))
+    (hind : ∀ i : Fin 5,
+      goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w i +
+      goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w (i+2) ≤ 2/5)
+    (he : (∑ u : V, if bad u then w u else 0) ≤ (1 : ℝ) / 40) :
+    ∃ f : V → ℝ, (∀ u, 0 ≤ f u ∧ f u ≤ w u) ∧
+      (∑ u : V, f u) = 1/2 ∧
+      (∑ u : V, ∑ v : V, if R u v then f u * f v else 0) ≤ 1/25 := by
+  classical
+  let y : Fin 5 → ℝ :=
+    goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w
+  let z : Fin 5 → ℝ := classMass g (fun u => if bad u then w u else 0)
+  let e : ℝ := ∑ u : V, if bad u then w u else 0
+  let X : Fin 5 → ℝ := classMass g w
+  let E : Fin 5 → Fin 5 → ℝ := classEnergy R g w
+  have hsplit (i : Fin 5) : X i = y i + z i :=
+    classMass_good_bad g w bad i
+  have hsumX : (∑ i : Fin 5, X i) = 1 :=
+    (classMass_sum g w).trans hwtotal
+  have hsumz : (∑ i : Fin 5, z i) = e :=
+    classMass_sum g (fun u => if bad u then w u else 0)
+  have hsumy : (∑ i : Fin 5, y i) = 1-e := by
+    have h : (∑ i : Fin 5, X i) =
+        (∑ i : Fin 5, y i) + (∑ i : Fin 5, z i) := by
+      simp_rw [hsplit]
+      exact Finset.sum_add_distrib
+    linarith only [h, hsumX, hsumz]
+  have hz (i : Fin 5) : 0 ≤ z i := by
+    apply classMass_nonneg
+    intro u
+    split_ifs <;> simp_all
+  have hfb := fraction_bounds_fortieth X y z e hsplit hsumy hind hz hsumz he
+  have hgood : ∀ i : Fin 5,
+      (7 : ℝ)/40 ≤ goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w i := by
+    intro i
+    have h := (good_mass_bounds y e hsumy hind i).1
+    change (7:ℝ)/40 ≤ y i
+    linarith only [h,he]
+  have henergy := classEnergy_bounds R g w hw
+  have hdefect : illegal E ≤ missing X E / 7 := by
+    have h := class_illegal_le_missing_seventh R g w bad hw hsym htri hlegal hgood he
+    change (∑ i : Fin 5, ∑ j : Fin 5,
+        if ¬ cycleAdj i j then E i j else 0) ≤
+      (∑ i : Fin 5, ∑ j : Fin 5, if cycleAdj i j then
+        X i * X j - E i j else 0) / 7 at h
+    have hie (i j : Fin 5) :
+        (if ¬ cycleAdj i j then E i j else 0) =
+          (if cycAdj i j then 0 else E i j) := by
+      by_cases ha : cycleAdj i j
+      · have ha' : cycAdj i j := ha
+        simp [ha, ha']
+      · have ha' : ¬ cycAdj i j := ha
+        simp [ha, ha']
+    simp_rw [hie] at h
+    simpa only [illegal, missing, cycAdj, cycleAdj] using h
+  obtain ⟨a, ha, hamass, hacost⟩ := exists_class_half_fortieth X E hsumX hfb.1 hfb.2
+    (fun i j => (henergy i j).1)
+    (fun i j hij => (henergy i j).2) hdefect
+  refine ⟨fun u => w u * a (g u), ?_, ?_, ?_⟩
+  · intro u
+    constructor
+    · exact mul_nonneg (hw u) (ha (g u)).1
+    · calc
+        w u * a (g u) ≤ w u * 1 :=
+          mul_le_mul_of_nonneg_left (ha (g u)).2 (hw u)
+        _ = w u := mul_one _
+  · rw [← lift_class_mass g w a]
+    exact hamass
+  · rw [← lift_class_cost R g w a]
+    exact hacost
+
+theorem exists_half_of_deleted_c5_fortieth
+    (R : V → V → Prop) [DecidableRel R]
+    (g : V → Fin 5) (w : V → ℝ)
+    (bad : V → Prop) [DecidablePred bad]
+    (hw : ∀ u, 0 ≤ w u) (hwtotal : (∑ u : V, w u) = 1)
+    (hsym : ∀ u v, R u v ↔ R v u)
+    (htri : ∀ u v z : V, R u v → R u z → R v z → False)
+    (hlegal : ∀ u v, R u v → (¬ bad u ∨ ¬ bad v) →
+      cycleAdj (g u) (g v))
+    (hind : ∀ S : Finset V,
+      (∀ u ∈ S, ∀ v ∈ S, ¬ R u v) → (∑ u ∈ S, w u) ≤ (2 : ℝ)/5)
+    (he : (∑ u : V, if bad u then w u else 0) ≤ (1 : ℝ)/40) :
+    ∃ f : V → ℝ, (∀ u, 0 ≤ f u ∧ f u ≤ w u) ∧
+      (∑ u : V, f u) = 1/2 ∧
+      (∑ u : V, ∑ v : V, if R u v then f u * f v else 0) ≤ 1/25 := by
+  apply exists_half_of_deleted_c5_coloring_fortieth R g w bad hw hwtotal hsym htri hlegal
+  · exact goodClassMass_pair_le_two_fifths R g w bad hlegal hind
+  · exact he
+
+end MathFleetC5Deletion
+
+namespace MathFleetC5Deletion
+open scoped BigOperators
+
+theorem deleted_c5_mask_fortieth {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (g : V → Fin 5) (w : V → ℝ)
+    (bad : V → Prop) [DecidablePred bad]
+    (hw : ∀ u, 0 ≤ w u) (hwtotal : (∑ u : V, w u) = 1)
+    (hlegal : ∀ u v, G.Adj u v → (¬ bad u ∨ ¬ bad v) →
+      cycleAdj (g u) (g v))
+    (hind : ∀ S : Finset V,
+      (∀ u ∈ S, ∀ v ∈ S, ¬ G.Adj u v) → (∑ u ∈ S, w u) ≤ (2 : ℝ)/5)
+    (he : (∑ u : V, if bad u then w u else 0) ≤ (1 : ℝ)/40) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ u ∈ I, w u) ≤ 1/2 ∧
+      1/2 - (∑ u ∈ I, w u) ≤ w j ∧
+      25 * MathFleetFractionalRounding.Q G
+        (fun u => if u ∈ I then w u else if u = j then
+          1/2 - (∑ v ∈ I, w v) else 0) ≤ 1 := by
+  classical
+  obtain ⟨f, hf, hmass, hcost⟩ := exists_half_of_deleted_c5_fortieth G.Adj g w bad
+    hw hwtotal (fun u v => ⟨fun h => h.symm, fun h => h.symm⟩)
+    (fun u v z huv huz hvz => hTF u v z huv hvz huz)
+    hlegal hind he
+  obtain ⟨I, j, hj, hI, hp, hQ⟩ :=
+    MathFleetFractionalRounding.half_to_mask G w f hf hmass
+  refine ⟨I, j, hj, hI, hp, ?_⟩
+  have hc : MathFleetFractionalRounding.Q G f ≤ (1 : ℝ)/25 := hcost
+  nlinarith only [hc, hQ]
+
+end MathFleetC5Deletion
+
 namespace MathFleetCanonicalVega
 open scoped BigOperators
 
 def HasDeletedC5Collar (w : MathFleetVegaStructure.V → ℝ) : Prop :=
   ∃ k : Fin 103,
     (∑ u : MathFleetVegaStructure.V,
-      if u ∉ (MathFleetC5DeletionVega.collarColorings k).good then w u else 0) ≤ (1 : ℝ)/50
+      if u ∉ (MathFleetC5DeletionVega.collarColorings k).good then w u else 0) ≤ (1 : ℝ)/40
 
 theorem deleted_c5_collar_mask
     (w : MathFleetVegaStructure.V → ℝ)
@@ -9640,7 +10106,7 @@ theorem deleted_c5_collar_mask
     intro u v hR hgood
     apply c.legal u v hR
     simpa only [not_not] using hgood
-  obtain ⟨I, j, hj, hI, hp, hQ⟩ := MathFleetC5Deletion.deleted_c5_mask
+  obtain ⟨I, j, hj, hI, hp, hQ⟩ := MathFleetC5Deletion.deleted_c5_mask_fortieth
     graph MathFleetVegaStructure.adj_triangle_free c.label w
     (fun u => u ∉ c.good) hw hsum hlegal hind he
   exact ⟨I, j, hj, hI, hp, hQ⟩
@@ -9648,7 +10114,7 @@ theorem deleted_c5_collar_mask
 theorem no_collar_mass_gt
     (w : MathFleetVegaStructure.V → ℝ) (h : ¬ HasDeletedC5Collar w)
     (k : Fin 103) :
-    (1 : ℝ)/50 <
+    (1 : ℝ)/40 <
       (∑ u : MathFleetVegaStructure.V,
         if u ∉ (MathFleetC5DeletionVega.collarColorings k).good then w u else 0) := by
   exact lt_of_not_ge (fun he => h ⟨k, he⟩)
