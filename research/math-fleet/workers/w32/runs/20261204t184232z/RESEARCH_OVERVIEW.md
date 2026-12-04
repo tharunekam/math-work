@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T22:28:18Z.
+Updated: 2026-12-04T22:33:53Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -122,6 +122,9 @@ The active construction search now targets difference-dependent residue agreemen
 [Finite nonuniform CM windows](audit/cm-nonuniform-split-prime-windows.md) gives the exact guaranteed allocation bound, degree-uniform covering-radius limits and short-span restrictions. [All norm fibers with a small rotation](audit/cm-small-rotation-full-norm-fiber.md) gives an actual exp(o(d)) bound for every bounded-house integral norm fiber if a nontorsion norm-one element has sublinear logarithmic denominator. [Small-house actual palettes](audit/cm-small-house-actual-palette.md) gives a uniform linear lower bound for fixed R<2 and a partial theorem at the R=2 threshold. [High-mass spectral flips](audit/high-mass-zero-flip-palette.md) treats homometric layers, radial phase selections, and a polynomial fiber bound in the coefficient mass. [Review and numerical evidence](audit/finite-windows-and-inverse-spectra-review.md) documents the scope of these results.
 
 [Exact bounded-capacity criterion](audit/exact-bounded-capacity-construction-criterion.md) adds five verified declarations for oversampling, exact trimming, monotonicity and all-cardinality equivalence. Pinned [run 47437038845](https://github.com/tharunekam/math-work/actions/runs/47437038845) accepted all 243 declarations with zero Lean warnings or errors.
+
+
+[Mixed-signature norm windows](audit/mixed-signature-norm-boost-tails.md) and [the sharp nonconvex image inequality](audit/nonconvex-mixed-window-inequality.md) treat quadratic extensions with both complex and real split archimedean places. [The positive all-cardinality construction](audit/mixed-signature-diamond-construction.md) uses disks and diamonds, with sufficient coefficient 2 E_mix; no sequence making that coefficient vanish is known here. [Cyclotomic closures at fixed house](audit/bounded-house-cyclotomic-closures-palette.md) and [finite-rank phase sums](audit/finite-rank-phase-sums-palette.md) give actual linear or rank-dependent lower bounds under their stated hypotheses. [Matrix and radical-grid rigidity](research/radical-grid-and-rational-matrix-rigidity.md) handles an arbitrary real opposing color for the complete Elekes configuration. [Review](audit/mixed-signature-and-phase-sums-review.md).
 
 ## Remaining research paths
 
