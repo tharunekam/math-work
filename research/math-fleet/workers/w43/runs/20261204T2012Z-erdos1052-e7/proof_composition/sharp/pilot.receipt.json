@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "phase": "combined",
+  "completed_utc": "2026-12-04T22:21:56.776759+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "resource_caps": {
+    "lean_threads": 1,
+    "lean_memory_limit_mib": 6144,
+    "per_module_wall_timeout_seconds": 750
+  },
+  "resource_measurement": "os.wait4 Linux ru_maxrss KiB",
+  "commands": [
+    {
+      "module": "SharpPackedSound",
+      "command": [
+        "lean",
+        "-j1",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/0cb2449a39b6/audit/seven-data-split-build/SharpPackedSound.olean",
+        "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/proof_composition/sharp/pilot_generated/SharpPackedSound.lean"
+      ],
+      "cwd": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/proof_composition/sharp/pilot_generated",
+      "source_sha256": "1e750b30244938616b12a36620d6aa6022be76b5403f4a892fc36941f51dc02a",
+      "source_unchanged_during_compile": true,
+      "source_bytes": 2121,
+      "exit_status": 0,
+      "timed_out": false,
+      "elapsed_seconds": 242.205405,
+      "peak_rss_kib": 4542268,
+      "stdout": "'SevenHigh.PackingPilot.Child0.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SevenHigh.PackingPilot.Child1.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SevenHigh.PackingPilot.Root.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem SevenHigh.PackingPilot.Root.excluded : \u2200 {m : \u2115} {P : Finset \u2115},\n  SevenHigh.Ctx P m \u2192\n    SevenHigh.St P [7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547] [3] 7934 \u2192 False :=\nfun {m} {P} C =>\n  SevenHigh.sharpSound C\n    [([63463, 10333, 7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547], 63464),\n      ([131071, 10333, 7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547], 131072)]\n    (fun A B hAB hstate =>\n      Or.casesOn\n        (Eq.mp\n          (Eq.trans SevenHigh.PackingPilot.Root.excluded._simp_1_1\n            (congr\n              (congrArg Or\n                (Prod.mk.injEq A B [63463, 10333, 7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547]\n                  63464))\n              (Eq.trans SevenHigh.PackingPilot.Root.excluded._simp_1_1\n                (Eq.trans\n                  (congr\n                    (congrArg Or\n                      (Prod.mk.injEq A B\n                        [131071, 10333, 7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547] 131072))\n                    SevenHigh.PackingPilot.Root.excluded._simp_1_2)\n                  (or_false\n                    (A = [131071, 10333, 7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547] \u2227\n                      B = 131072))))))\n          hAB)\n        (fun h0 =>\n          And.casesOn h0 fun left right =>\n            Eq.ndrec (motive := fun A => SevenHigh.St P A [3] B \u2192 False)\n              (fun hstate =>\n                Eq.ndrec (motive := fun B =>\n                  SevenHigh.St P [63463, 10333, 7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547] [3]\n                      B \u2192\n                    False)\n                  (fun hstate => SevenHigh.PackingPilot.Child0.excluded C hstate) (Eq.symm right) hstate)\n              (Eq.symm left) hstate)\n        fun h1 =>\n        And.casesOn h1 fun left right =>\n          Eq.ndrec (motive := fun A => SevenHigh.St P A [3] B \u2192 False)\n            (fun hstate =>\n              Eq.ndrec (motive := fun B =>\n                SevenHigh.St P [131071, 10333, 7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547] [3]\n                    B \u2192\n                  False)\n                (fun hstate => SevenHigh.PackingPilot.Child1.excluded C hstate) (Eq.symm right) hstate)\n            (Eq.symm left) hstate)\n    64 [7933, 5503, 5167, 3967, 43, 31, 19, 17, 13, 11, 7, 5, 23, 137, 547] 7934 SevenHigh.PackingPilot.Root.certificate\n    SevenHigh.PackingPilot.Root.checked\n",
+      "stderr": "",
+      "forbidden_tokens_outside_comments": [],
+      "olean_sha256": "857c1b3931f165acb9678da1919ec60db75c4a6d6999987fae443ed7539df0ec"
+    }
+  ],
+  "axiom_reports": [
+    [
+      "SevenHigh.PackingPilot.Child0.excluded",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "SevenHigh.PackingPilot.Child1.excluded",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "SevenHigh.PackingPilot.Root.excluded",
+      "propext, Classical.choice, Quot.sound"
+    ]
+  ],
+  "axiom_free_reports": [],
+  "unapproved_axioms": [],
+  "fixture_nodes": 15,
+  "fixture_sha256": "8c77e35f17850880488eae73b2ca3da81ec590555d31a4f7ab29aeb06baf0e78",
+  "packing_manifest_sha256": "df44d880e526925a5990d95eb5df131e35e21ebd90a2fc28f7b0f04159c60209",
+  "driver_sha256": "5e4cd9b2e3e0391852199b1ade70f49f6b6b77d1988079480769775b12642ca5",
+  "resource_runner_sha256": "6eb3f199bbb8762a5077c18899b254d5e34315c0239cf91b33b72b428a19dd11",
+  "data_dependencies": {
+    "SevenHighData": {
+      "source_sha256": "b94f4da7df70dffdfb7e5fac0e1e27748d30b432aa2a685c1c33a3a15a24171f",
+      "olean_sha256": "3937e4f7660518abd7006c7259f82781422eb3438d653d1e8287563f37a8edcb",
+      "receipt_sha256": "f973dc2c395d96323f7fb20ba3a8713eb83d36a879abefe7f21773ecc8c14c73"
+    },
+    "SevenFixedData": {
+      "source_sha256": "ba7fe17397bc8bb8c24cd086e8ae626c28d72ddf4ace9af270c77265b2ee61ea",
+      "olean_sha256": "e8a9f97efbe8ddbab7f85b24a198f11e6ba983f92564bec8ef284ba86eb1aa05",
+      "receipt_sha256": "e753a5d93ba11b4d5e534946effc40dfadd5049025f55f440efb04b174b539f7"
+    }
+  },
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "full_e7_certificate_proved": false,
+  "exact_catalog_target_proved": false,
+  "scope": "One fifteen-node subtree excluded via separately checked packed chunks and opaque child theorem references; full exponent-seven certificate remains open.",
+  "phase_receipts": {
+    "data": "82d3f3b7ca87c4cb8a3c844efb8acccefd23668b2d2dd9abc40df004d88407e1",
+    "proofs": "3649afc7010050590e689f1288bc4c23add89a507bd348ce5cf3c29da5b1f96d",
+    "sound": "9544fcae381dd312cb8e8192bf0bf1772856598fd84187ec727bfb4c8a2f0035"
+  }
+}

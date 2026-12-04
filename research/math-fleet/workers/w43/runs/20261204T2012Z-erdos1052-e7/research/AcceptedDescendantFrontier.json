@@ -1,0 +1,174 @@
+{
+  "time": "2026-12-04T22:16:14.702711+00:00",
+  "upstream_main": "e96059cd712c0485b7881be7211deb3d0b3f41e4",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+  "proof_files": 245,
+  "reduction_files": 171,
+  "parse_exceptions": [],
+  "alternatives": [
+    {
+      "reduction": ".R1",
+      "declared_hypotheses": 3,
+      "open_leaf_count": 3,
+      "resolved_by_existing_proofs": 1,
+      "children": [
+        {
+          "suffix": ".R1.H1",
+          "minimum_open_leaves": 2
+        },
+        {
+          "suffix": ".R1.H2",
+          "minimum_open_leaves": 0
+        },
+        {
+          "suffix": ".R1.H3",
+          "minimum_open_leaves": 1
+        }
+      ],
+      "unresolved_leaves": [
+        {
+          "suffix": ".R1.H1.R1.H1.R1.H3.R2.H1",
+          "statement": "\u2203 B : \u2115, \u2200 p k e C, ((p = 5 \u2227 k = 1 \u2227 e = 3 \u2227 C = 405) \u2228\n    (p = 11 \u2227 k = 2 \u2227 e = 3 \u2227 C = 891) \u2228 (p = 17 \u2227 k = 1 \u2227 e = 2 \u2227 C = 459)) \u2192\n  \u2200 T : Finset \u2115, (\u2200 x \u2208 T, Nat.Prime x \u2227 x \u2209 ({2, 3, 23, 137, 547} : Finset \u2115)) \u2192 p \u2209 T \u2192 Odd ((\u2211 x \u2208 T, (x+1).factorization 2)+k+7) \u2192\n  ((\u2211 x \u2208 T, (x+1).factorization 2)+k+7).factorization 3 = 0 \u2192 (\u2211 x \u2208 T, (x+1).factorization 3) = e \u2192\n  (2^((\u2211 x \u2208 T, (x+1).factorization 2)+k+7)+1)*(\u220f x \u2208 T, (x+1)) = 2^((\u2211 x \u2208 T, (x+1).factorization 2))*C*(\u220f x \u2208 T, x) \u2192\n  (T.filter (fun q => \u00ac 3 \u2223 q+1 \u2227 q \u2223 (2^((\u2211 x \u2208 T, (x+1).factorization 2)+k+7)+1))).card \u2264 B"
+        },
+        {
+          "suffix": ".R1.H1.R1.H1.R1.H3.R2.H2",
+          "statement": "\u2203 B : \u2115, \u2200 p k e C, ((p = 5 \u2227 k = 1 \u2227 e = 3 \u2227 C = 405) \u2228\n    (p = 11 \u2227 k = 2 \u2227 e = 3 \u2227 C = 891) \u2228 (p = 17 \u2227 k = 1 \u2227 e = 2 \u2227 C = 459)) \u2192\n  \u2200 T : Finset \u2115, (\u2200 x \u2208 T, Nat.Prime x \u2227 x \u2209 ({2, 3, 23, 137, 547} : Finset \u2115)) \u2192 p \u2209 T \u2192 Odd ((\u2211 x \u2208 T, (x+1).factorization 2)+k+7) \u2192\n  ((\u2211 x \u2208 T, (x+1).factorization 2)+k+7).factorization 3 = 0 \u2192 (\u2211 x \u2208 T, (x+1).factorization 3) = e \u2192\n  (2^((\u2211 x \u2208 T, (x+1).factorization 2)+k+7)+1)*(\u220f x \u2208 T, (x+1)) = 2^((\u2211 x \u2208 T, (x+1).factorization 2))*C*(\u220f x \u2208 T, x) \u2192\n  (T.filter (fun q => \u00ac 3 \u2223 q+1 \u2227 \u2203 y \u2208 T, q \u2223 y+1)).card \u2264 B"
+        },
+        {
+          "suffix": ".R1.H3.R3.H1.R2.H4",
+          "statement": "\u2203 A : \u2115, \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192\n  \n    (5 \u2264 n.primeFactors.card \u2192 6 \u2264 padicValNat 2 n) \u2192\n    2 ^ padicValNat 2 n + 1 \u2223 n / 2 ^ padicValNat 2 n \u2192\n    (5 \u2264 n.primeFactors.card \u2192 \u00ac 3 \u2223 n \u2192\n      12 \u2264 padicValNat 2 n \u2227 Even (padicValNat 2 n) \u2227 12 \u2264 (n.primeFactors.erase 2).card) \u2192\n    (\u2200 p, p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 3) \u2192\n  n.factorization 3 = 7 \u2192 1048576 \u2223 padicValNat 2 n \u2192\n  5 \u2223 n \u2192 7 \u2223 n \u2192 Squarefree (2 ^ padicValNat 2 n + 1) \u2192\n  (\u2200 r \u2208 ({36,61,77,90,125,178,184,226,459} : Finset \u2115),\n    padicValNat 2 n % (2 * 2 ^ r) \u2260 2 ^ r) \u2192\n  (\u2203 q : \u2115, q.Prime \u2227 q % 3 = 2 \u2227 q \u2223 2 ^ padicValNat 2 n + 1 \u2227\n    (\u2200 p : \u2115, p.Prime \u2192 p \u2223 2 ^ padicValNat 2 n + 1 \u2192 p % 3 = 2 \u2192 p = q) \u2227\n    \u2200 d : \u2115, 2 \u2223 d \u2192 padicValNat 2 n % (2*d) = d \u2192 q \u2223 2 ^ d + 1) \u2192\n  padicValNat 2 n \u2264 A"
+        }
+      ]
+    },
+    {
+      "reduction": ".R2",
+      "declared_hypotheses": 2,
+      "open_leaf_count": 4,
+      "resolved_by_existing_proofs": 1,
+      "children": [
+        {
+          "suffix": ".R2.H1",
+          "minimum_open_leaves": 0
+        },
+        {
+          "suffix": ".R2.H2",
+          "minimum_open_leaves": 4
+        }
+      ],
+      "unresolved_leaves": [
+        {
+          "suffix": ".R2.H2.R2.H1",
+          "statement": "\u2203 A : \u2115, \u2200 a : \u2115, 262 \u2264 a \u2192 a % 2 = 1 \u2192 \u00ac 5 \u2223 2 ^ a + 1 \u2192\n    (\u2200 d, 10 \u2264 d \u2192 d \u2264 257 \u2192 d \u2209 ({11, 13} : Finset \u2115) \u2192 a % (2 * d) \u2260 d) \u2192\n    (a.primeFactors.filter (fun p => p % 3 = 2)).card \u2264 4 \u2192\n    3 \u2223 2 ^ a + 1 \u2192\n    (\u2200 d, 10 \u2264 d \u2192 d \u2264 257 \u2192 Odd d \u2192 d \u2260 11 \u2192 d \u2260 13 \u2192 \u00ac d \u2223 a) \u2192\n    (a.primeFactors.filter (\u00b7 \u2264 257)).card \u2264 1 \u2192\n    \u00ac 27 \u2223 a \u2192\n    (\u2200 p \u2208 ({5, 7, 11, 13} : Finset \u2115), \u00ac p ^ 2 \u2223 a) \u2192\n    \u2200 r s : \u2115, r.Prime \u2192 s.Prime \u2192 r \u2260 s \u2192\n      r \u2209 ({2, 3, 5, 7, 23, 137, 547} : Finset \u2115) \u2192 s \u2209 ({2, 3, 5, 7, 23, 137, 547} : Finset \u2115) \u2192\n      5 \u2223 r + 1 \u2192 \u00ac 7 \u2223 r + 1 \u2192 7 \u2223 s + 1 \u2192 \u00ac 5 \u2223 s + 1 \u2192\n      ((9 \u2223 a \u2228 11 \u2223 a \u2228 13 \u2223 a) \u2192 r = 19) \u2192\n      \u2200 Q : Finset \u2115, (\u2200 p \u2208 Q, p.Prime \u2227 p \u2260 r \u2227 p \u2260 s \u2227\n        p \u2209 ({2, 3, 5, 7, 23, 137, 547} : Finset \u2115) \u2227 \u00ac 5 \u2223 p + 1 \u2227 \u00ac 7 \u2223 p + 1) \u2192\n        (2 ^ a + 1).factorization 3 + (r + 1).factorization 3 + (s + 1).factorization 3 +\n          \u2211 p \u2208 Q, (p + 1).factorization 3 = 4 \u2192\n        (r + 1).factorization 3 + (s + 1).factorization 3 + \u2211 p \u2208 Q, (p + 1).factorization 3 \u2264 3 \u2192\n        (2 ^ a + 1) * 4096 * ((r + 1) / 5) * ((s + 1) / 7) * \u220f p \u2208 Q, (p + 1) =\n          2 ^ (a + 1) * 81 * r * s * \u220f p \u2208 Q, p \u2192 a \u2264 A"
+        },
+        {
+          "suffix": ".R2.H2.R2.H2",
+          "statement": "\u2203 A : \u2115, \u2200 a : \u2115, 262 \u2264 a \u2192 a % 8 = 4 \u2192 \u00ac 5 \u2223 2 ^ a + 1 \u2192\n    (\u2200 d, 10 \u2264 d \u2192 d \u2264 257 \u2192 d \u2209 ({11, 13} : Finset \u2115) \u2192 a % (2 * d) \u2260 d) \u2192\n    (\u2200 k, 3 \u2264 k \u2192 k \u2264 63 \u2192 Odd k \u2192 \u00ac k \u2223 a) \u2192\n    \u2200 r s : \u2115, r.Prime \u2192 s.Prime \u2192 r \u2260 s \u2192\n      r \u2209 ({2, 3, 5, 7, 17, 23, 137, 547} : Finset \u2115) \u2192\n      s \u2209 ({2, 3, 5, 7, 17, 23, 137, 547} : Finset \u2115) \u2192\n      5 \u2223 r + 1 \u2192 \u00ac 7 \u2223 r + 1 \u2192 \u00ac 17 \u2223 r + 1 \u2192\n      7 \u2223 s + 1 \u2192 \u00ac 5 \u2223 s + 1 \u2192 \u00ac 17 \u2223 s + 1 \u2192\n      \u2200 Q' : Finset \u2115, (\u2200 p \u2208 Q', p.Prime \u2227 p \u2260 r \u2227 p \u2260 s \u2227\n        p \u2209 ({2, 3, 5, 7, 17, 23, 137, 547} : Finset \u2115) \u2227\n        \u00ac 5 \u2223 p + 1 \u2227 \u00ac 7 \u2223 p + 1 \u2227 \u00ac 17 \u2223 p + 1) \u2192\n        (r + 1).factorization 3 + (s + 1).factorization 3 + \u2211 p \u2208 Q', (p + 1).factorization 3 = 2 \u2192\n        (2 ^ a + 1) * 8192 * ((r + 1) / 5) * ((s + 1) / 7) * \u220f p \u2208 Q', (p + 1) =\n          2 ^ (a + 1) * 153 * r * s * \u220f p \u2208 Q', p \u2192 a \u2264 A"
+        },
+        {
+          "suffix": ".R2.H2.R2.H3",
+          "statement": "\u2203 A : \u2115, \u2200 a : \u2115, 262 \u2264 a \u2192 a % 16 = 8 \u2192 \u00ac 5 \u2223 2 ^ a + 1 \u2192\n    (\u2200 d, 10 \u2264 d \u2192 d \u2264 257 \u2192 d \u2209 ({11, 13} : Finset \u2115) \u2192 a % (2 * d) \u2260 d) \u2192\n    (\u2200 k, 3 \u2264 k \u2192 k \u2264 31 \u2192 Odd k \u2192 \u00ac k \u2223 a) \u2192\n    \u2200 r s : \u2115, r.Prime \u2192 s.Prime \u2192 r \u2260 s \u2192\n      r \u2209 ({2, 3, 5, 7, 11, 23, 43, 137, 257, 547} : Finset \u2115) \u2192\n      s \u2209 ({2, 3, 5, 7, 11, 23, 43, 137, 257, 547} : Finset \u2115) \u2192\n      5 \u2223 r + 1 \u2192 \u00ac 7 \u2223 r + 1 \u2192 7 \u2223 s + 1 \u2192 \u00ac 5 \u2223 s + 1 \u2192\n      (\u2200 x \u2208 ({11, 43, 257} : Finset \u2115), \u00ac x \u2223 r + 1 \u2227 \u00ac x \u2223 s + 1) \u2192\n      \u2200 Q' : Finset \u2115, (\u2200 p \u2208 Q', p.Prime \u2227 p \u2260 r \u2227 p \u2260 s \u2227\n        p \u2209 ({2, 3, 5, 7, 11, 23, 43, 137, 257, 547} : Finset \u2115) \u2227\n        \u00ac 5 \u2223 p + 1 \u2227 \u00ac 7 \u2223 p + 1 \u2227 \u00ac 11 \u2223 p + 1 \u2227 \u00ac 43 \u2223 p + 1 \u2227 \u00ac 257 \u2223 p + 1) \u2192\n        (r + 1).factorization 3 + (s + 1).factorization 3 + \u2211 p \u2208 Q', (p + 1).factorization 3 = 2 \u2192\n        (2 ^ a + 1) * 131072 * ((r + 1) / 5) * ((s + 1) / 7) * \u220f p \u2208 Q', (p + 1) =\n          2 ^ (a + 1) * 2313 * r * s * \u220f p \u2208 Q', p \u2192 a \u2264 A"
+        },
+        {
+          "suffix": ".R2.H2.R2.H4",
+          "statement": "\u2203 A : \u2115, \u2200 a : \u2115, 262 \u2264 a \u2192 1048576 \u2223 a \u2192 \u00ac 5 \u2223 2 ^ a + 1 \u2192\n    \u2200 r s : \u2115, r.Prime \u2192 s.Prime \u2192 r \u2260 s \u2192\n      r \u2209 ({2, 3, 5, 7, 23, 137, 547} : Finset \u2115) \u2192 s \u2209 ({2, 3, 5, 7, 23, 137, 547} : Finset \u2115) \u2192\n      5 \u2223 r + 1 \u2192 \u00ac 7 \u2223 r + 1 \u2192 7 \u2223 s + 1 \u2192 \u00ac 5 \u2223 s + 1 \u2192\n      \u2200 Q : Finset \u2115, (\u2200 p \u2208 Q, p.Prime \u2227 p \u2260 r \u2227 p \u2260 s \u2227\n        p \u2209 ({2, 3, 5, 7, 23, 137, 547} : Finset \u2115) \u2227 \u00ac 5 \u2223 p + 1 \u2227 \u00ac 7 \u2223 p + 1) \u2192\n        (r + 1).factorization 3 + (s + 1).factorization 3 + \u2211 p \u2208 Q, (p + 1).factorization 3 = 4 \u2192\n        (\u2203 q \u2208 insert r (insert s Q), 2 ^ 34 \u2264 q \u2227 q % 3 = 2 \u2227 2 ^ 22 \u2223 q - 1 \u2227\n          q \u2223 2 ^ a + 1 \u2227 (\u2200 p \u2208 insert r (insert s Q), \u00ac q \u2223 p + 1) \u2227\n          \u2211 p \u2208 (insert r (insert s Q)).erase q, (p + 1).factorization 3 \u2264 3) \u2192\n        (2 ^ a + 1) * 4096 * ((r + 1) / 5) * ((s + 1) / 7) * \u220f p \u2208 Q, (p + 1) =\n          2 ^ (a + 1) * 81 * r * s * \u220f p \u2208 Q, p \u2192 a \u2264 A"
+        }
+      ]
+    },
+    {
+      "reduction": ".R3",
+      "declared_hypotheses": 4,
+      "open_leaf_count": 9,
+      "resolved_by_existing_proofs": 2,
+      "children": [
+        {
+          "suffix": ".R3.H1",
+          "minimum_open_leaves": 2
+        },
+        {
+          "suffix": ".R3.H2",
+          "minimum_open_leaves": 0
+        },
+        {
+          "suffix": ".R3.H3",
+          "minimum_open_leaves": 0
+        },
+        {
+          "suffix": ".R3.H4",
+          "minimum_open_leaves": 7
+        }
+      ],
+      "unresolved_leaves": [
+        {
+          "suffix": ".R3.H1.R3.H1.R1.H2",
+          "statement": "\u2203 K : \u2115, \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 p, p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 3) \u2192\n    n.factorization 3 = 7 \u2192 262 \u2264 padicValNat 2 n \u2192\n    (\u2200 d, 10 \u2264 d \u2192 d \u2264 257 \u2192 d \u2209 ({11, 13} : Finset \u2115) \u2192 padicValNat 2 n % (2 * d) \u2260 d) \u2192\n    (\u2200 d \u2208 ({512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144,\n        524288} : Finset \u2115), padicValNat 2 n % (2 * d) \u2260 d) \u2192\n    (\u00ac1291 \u2223 n) \u2192 (\u00ac1048576 \u2223 padicValNat 2 n) \u2192 padicValNat 2 n % 2 = 0 \u2192\n    (((n.primeFactors.erase 2).erase 3).filter (fun p => p % 3 = 1)).card \u2264 K"
+        },
+        {
+          "suffix": ".R3.H1.R3.H2.R1.H2",
+          "statement": "\u2203 K : \u2115, \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192\n    (\u2200 p, p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n \u2194 p = 3) \u2192\n    n.factorization 3 = 7 \u2192 262 \u2264 padicValNat 2 n \u2192\n    (\u2200 d, 10 \u2264 d \u2192 d \u2264 257 \u2192 d \u2209 ({11, 13} : Finset \u2115) \u2192 padicValNat 2 n % (2 * d) \u2260 d) \u2192\n    (((padicValNat 2 n).primeFactors.filter (fun p => p % 3 = 2)).card \u2264 4) \u2192\n    (\u00ac1291 \u2223 n) \u2192 padicValNat 2 n % 2 = 1 \u2192\n    (((n.primeFactors.erase 2).erase 3).filter (fun p => p % 3 = 1)).card \u2264 K"
+        },
+        {
+          "suffix": ".R3.H4.R1.H1.R1.H1.R1.H1.R1.H1",
+          "statement": "let v (k j : \u2115) (U : Finset \u2115) := 2^k*3^j*(\u220ff\u2208U,f)-1\n  \u2203 W : \u2115\u2192\u2115\u2192\u2115\u2192\u2115\u2192Finset \u2115\u2192Prop, W 47 19 0 262144 {11,13,17,19} \u2227\n  (\u2200 b c D X, \u00acW 0 b c D X) \u2227 \u2200 l b c D X, W (l+1) b c D X \u2192\n  let K := 3^(c+1)*(\u220ff\u2208X,f)\n  2*K \u2264 D \u2228 \u2203 z H e : \u2115, \u2203 cost : \u2115\u2192\u211a, \u2203 rate : \u211a,\n  2 \u2264 e \u2227 2 \u2264 H \u2227 ((D:\u211a)/K)/2 \u2264 1 \u2227 2/((H:\u211a)-1) \u2264 rate \u2227\n  (\u2200 f\u2208X, 2/((H:\u211a)-1) \u2264 cost f) \u2227\n  (\u2200 k : Fin e, let q:=2^k.val-1; q<z \u2228 \u00acq.Prime \u2228 q\u2208({23,137,547}:Finset \u2115)) \u2227\n  (\u2200 j : Fin (c+2), \u2200 U\u2208X.powerset, let q:=v 1 j U\n   1 \u2264 j.val \u2192 min (b+1) z \u2264 q \u2192 q \u2264 max (z-1) H \u2192 q%2097152=1 \u2192 \u00acq.Prime) \u2227\n  (\u2200 k : Fin ((H+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let q:=v k j U\n   1 \u2264 k.val \u2192 z \u2264 q \u2192 q \u2264 H \u2192 q.Prime \u2192 j.val\u22600 \u2228 U.Nonempty \u2192\n   2/((q:\u211a)-1) \u2264 (j.val:\u211a)*rate+\u2211f\u2208U,cost f) \u2227\n  (1:\u211a)/(max 2097153 (min H (6*z-1)):\u2115)+8/(3*((2:\u211a)^e-2))+\n   ((c:\u211a)*rate+\u2211f\u2208X,cost f)<1-((D:\u211a)/K)/2-1/(2:\u211a)^100 \u2227\n  \u2200 k : Fin ((z+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let y:=v k j U\n   1 \u2264 k.val \u2192 b<y \u2192 y<z \u2192 y.Prime \u2192 y\u2209({23,137,547}:Finset \u2115) \u2192\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        },
+        {
+          "suffix": ".R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+          "statement": "let v (k j : \u2115) (U : Finset \u2115) := 2^k*3^j*(\u220ff\u2208U,f)-1\n  \u2203 W : \u2115\u2192\u2115\u2192\u2115\u2192\u2115\u2192Finset \u2115\u2192Prop, W 46 43 0 8388608 {5,13,17,31,43} \u2227\n  (\u2200 b c D X, \u00acW 0 b c D X) \u2227 \u2200 l b c D X, W (l+1) b c D X \u2192\n  let K := 3^(c+1)*(\u220ff\u2208X,f)\n  2*K \u2264 D \u2228 \u2203 z H e : \u2115, \u2203 cost : \u2115\u2192\u211a, \u2203 rate : \u211a,\n  2 \u2264 e \u2227 2 \u2264 H \u2227 ((D:\u211a)/K)/2 \u2264 1 \u2227 2/((H:\u211a)-1) \u2264 rate \u2227\n  (\u2200 f\u2208X, 2/((H:\u211a)-1) \u2264 cost f) \u2227\n  (\u2200 k : Fin e, let q:=2^k.val-1; q<z \u2228 \u00acq.Prime \u2228 q\u2208({23,137,547}:Finset \u2115)) \u2227\n  (\u2200 j : Fin (c+2), \u2200 U\u2208X.powerset, let q:=v 1 j U\n   1 \u2264 j.val \u2192 min (b+1) z \u2264 q \u2192 q \u2264 max (z-1) H \u2192 q%2097152=1 \u2192 \u00acq.Prime) \u2227\n  (\u2200 k : Fin ((H+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let q:=v k j U\n   1 \u2264 k.val \u2192 z \u2264 q \u2192 q \u2264 H \u2192 q.Prime \u2192 j.val\u22600 \u2228 U.Nonempty \u2192\n   2/((q:\u211a)-1) \u2264 (j.val:\u211a)*rate+\u2211f\u2208U,cost f) \u2227\n  (1:\u211a)/(max 2097153 (min H (6*z-1)):\u2115)+8/(3*((2:\u211a)^e-2))+\n   ((c:\u211a)*rate+\u2211f\u2208X,cost f)<1-((D:\u211a)/K)/2-1/(2:\u211a)^100 \u2227\n  \u2200 k : Fin ((z+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let y:=v k j U\n   1 \u2264 k.val \u2192 b<y \u2192 y<z \u2192 y.Prime \u2192 y\u2209({23,137,547}:Finset \u2115) \u2192\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        },
+        {
+          "suffix": ".R3.H4.R1.H1.R1.H1.R1.H1.R1.H3",
+          "statement": "let v (k j : \u2115) (U : Finset \u2115) := 2^k*3^j*(\u220ff\u2208U,f)-1\n  \u2203 W : \u2115\u2192\u2115\u2192\u2115\u2192\u2115\u2192Finset \u2115\u2192Prop, W 45 67 0 16777216 {5,11,13,61,67} \u2227\n  (\u2200 b c D X, \u00acW 0 b c D X) \u2227 \u2200 l b c D X, W (l+1) b c D X \u2192\n  let K := 3^(c+1)*(\u220ff\u2208X,f)\n  2*K \u2264 D \u2228 \u2203 z H e : \u2115, \u2203 cost : \u2115\u2192\u211a, \u2203 rate : \u211a,\n  2 \u2264 e \u2227 2 \u2264 H \u2227 ((D:\u211a)/K)/2 \u2264 1 \u2227 2/((H:\u211a)-1) \u2264 rate \u2227\n  (\u2200 f\u2208X, 2/((H:\u211a)-1) \u2264 cost f) \u2227\n  (\u2200 k : Fin e, let q:=2^k.val-1; q<z \u2228 \u00acq.Prime \u2228 q\u2208({23,137,547}:Finset \u2115)) \u2227\n  (\u2200 j : Fin (c+2), \u2200 U\u2208X.powerset, let q:=v 1 j U\n   1 \u2264 j.val \u2192 min (b+1) z \u2264 q \u2192 q \u2264 max (z-1) H \u2192 q%2097152=1 \u2192 \u00acq.Prime) \u2227\n  (\u2200 k : Fin ((H+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let q:=v k j U\n   1 \u2264 k.val \u2192 z \u2264 q \u2192 q \u2264 H \u2192 q.Prime \u2192 j.val\u22600 \u2228 U.Nonempty \u2192\n   2/((q:\u211a)-1) \u2264 (j.val:\u211a)*rate+\u2211f\u2208U,cost f) \u2227\n  (1:\u211a)/(max 2097153 (min H (6*z-1)):\u2115)+8/(3*((2:\u211a)^e-2))+\n   ((c:\u211a)*rate+\u2211f\u2208X,cost f)<1-((D:\u211a)/K)/2-1/(2:\u211a)^100 \u2227\n  \u2200 k : Fin ((z+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let y:=v k j U\n   1 \u2264 k.val \u2192 b<y \u2192 y<z \u2192 y.Prime \u2192 y\u2209({23,137,547}:Finset \u2115) \u2192\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        },
+        {
+          "suffix": ".R3.H4.R1.H1.R1.H1.R1.H2.R1.H1",
+          "statement": "let v (k j : \u2115) (U : Finset \u2115) := 2^k*3^j*(\u220ff\u2208U,f)-1\n  \u2203 W : \u2115\u2192\u2115\u2192\u2115\u2192\u2115\u2192Finset \u2115\u2192Prop, W 46 37 2 8388608 {11,13,31,37} \u2227\n  (\u2200 b c D X, \u00acW 0 b c D X) \u2227 \u2200 l b c D X, W (l+1) b c D X \u2192\n  let K := 3^(c+1)*(\u220ff\u2208X,f)\n  2*K \u2264 D \u2228 \u2203 z H e : \u2115, \u2203 cost : \u2115\u2192\u211a, \u2203 rate : \u211a,\n  2 \u2264 e \u2227 2 \u2264 H \u2227 ((D:\u211a)/K)/2 \u2264 1 \u2227 2/((H:\u211a)-1) \u2264 rate \u2227\n  (\u2200 f\u2208X, 2/((H:\u211a)-1) \u2264 cost f) \u2227\n  (\u2200 k : Fin e, let q:=2^k.val-1; q<z \u2228 \u00acq.Prime \u2228 q\u2208({23,137,547}:Finset \u2115)) \u2227\n  (\u2200 j : Fin (c+2), \u2200 U\u2208X.powerset, let q:=v 1 j U\n   1 \u2264 j.val \u2192 min (b+1) z \u2264 q \u2192 q \u2264 max (z-1) H \u2192 q%2097152=1 \u2192 \u00acq.Prime) \u2227\n  (\u2200 k : Fin ((H+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let q:=v k j U\n   1 \u2264 k.val \u2192 z \u2264 q \u2192 q \u2264 H \u2192 q.Prime \u2192 j.val\u22600 \u2228 U.Nonempty \u2192\n   2/((q:\u211a)-1) \u2264 (j.val:\u211a)*rate+\u2211f\u2208U,cost f) \u2227\n  (1:\u211a)/(max 2097153 (min H (6*z-1)):\u2115)+8/(3*((2:\u211a)^e-2))+\n   ((c:\u211a)*rate+\u2211f\u2208X,cost f)<1-((D:\u211a)/K)/2-1/(2:\u211a)^100 \u2227\n  \u2200 k : Fin ((z+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let y:=v k j U\n   1 \u2264 k.val \u2192 b<y \u2192 y<z \u2192 y.Prime \u2192 y\u2209({23,137,547}:Finset \u2115) \u2192\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        },
+        {
+          "suffix": ".R3.H4.R1.H1.R1.H1.R1.H2.R1.H2",
+          "statement": "let v (k j : \u2115) (U : Finset \u2115) := 2^k*3^j*(\u220ff\u2208U,f)-1\n  \u2203 W : \u2115\u2192\u2115\u2192\u2115\u2192\u2115\u2192Finset \u2115\u2192Prop, W 46 43 2 16777216 {13,19,31,43} \u2227\n  (\u2200 b c D X, \u00acW 0 b c D X) \u2227 \u2200 l b c D X, W (l+1) b c D X \u2192\n  let K := 3^(c+1)*(\u220ff\u2208X,f)\n  2*K \u2264 D \u2228 \u2203 z H e : \u2115, \u2203 cost : \u2115\u2192\u211a, \u2203 rate : \u211a,\n  2 \u2264 e \u2227 2 \u2264 H \u2227 ((D:\u211a)/K)/2 \u2264 1 \u2227 2/((H:\u211a)-1) \u2264 rate \u2227\n  (\u2200 f\u2208X, 2/((H:\u211a)-1) \u2264 cost f) \u2227\n  (\u2200 k : Fin e, let q:=2^k.val-1; q<z \u2228 \u00acq.Prime \u2228 q\u2208({23,137,547}:Finset \u2115)) \u2227\n  (\u2200 j : Fin (c+2), \u2200 U\u2208X.powerset, let q:=v 1 j U\n   1 \u2264 j.val \u2192 min (b+1) z \u2264 q \u2192 q \u2264 max (z-1) H \u2192 q%2097152=1 \u2192 \u00acq.Prime) \u2227\n  (\u2200 k : Fin ((H+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let q:=v k j U\n   1 \u2264 k.val \u2192 z \u2264 q \u2192 q \u2264 H \u2192 q.Prime \u2192 j.val\u22600 \u2228 U.Nonempty \u2192\n   2/((q:\u211a)-1) \u2264 (j.val:\u211a)*rate+\u2211f\u2208U,cost f) \u2227\n  (1:\u211a)/(max 2097153 (min H (6*z-1)):\u2115)+8/(3*((2:\u211a)^e-2))+\n   ((c:\u211a)*rate+\u2211f\u2208X,cost f)<1-((D:\u211a)/K)/2-1/(2:\u211a)^100 \u2227\n  \u2200 k : Fin ((z+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let y:=v k j U\n   1 \u2264 k.val \u2192 b<y \u2192 y<z \u2192 y.Prime \u2192 y\u2209({23,137,547}:Finset \u2115) \u2192\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        },
+        {
+          "suffix": ".R3.H4.R1.H1.R1.H1.R1.H2.R1.H3",
+          "statement": "let v (k j : \u2115) (U : Finset \u2115) := 2^k*3^j*(\u220ff\u2208U,f)-1\n  \u2203 W : \u2115\u2192\u2115\u2192\u2115\u2192\u2115\u2192Finset \u2115\u2192Prop, W 46 47 1 67108864 {11,13,19,31,47} \u2227\n  (\u2200 b c D X, \u00acW 0 b c D X) \u2227 \u2200 l b c D X, W (l+1) b c D X \u2192\n  let K := 3^(c+1)*(\u220ff\u2208X,f)\n  2*K \u2264 D \u2228 \u2203 z H e : \u2115, \u2203 cost : \u2115\u2192\u211a, \u2203 rate : \u211a,\n  2 \u2264 e \u2227 2 \u2264 H \u2227 ((D:\u211a)/K)/2 \u2264 1 \u2227 2/((H:\u211a)-1) \u2264 rate \u2227\n  (\u2200 f\u2208X, 2/((H:\u211a)-1) \u2264 cost f) \u2227\n  (\u2200 k : Fin e, let q:=2^k.val-1; q<z \u2228 \u00acq.Prime \u2228 q\u2208({23,137,547}:Finset \u2115)) \u2227\n  (\u2200 j : Fin (c+2), \u2200 U\u2208X.powerset, let q:=v 1 j U\n   1 \u2264 j.val \u2192 min (b+1) z \u2264 q \u2192 q \u2264 max (z-1) H \u2192 q%2097152=1 \u2192 \u00acq.Prime) \u2227\n  (\u2200 k : Fin ((H+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let q:=v k j U\n   1 \u2264 k.val \u2192 z \u2264 q \u2192 q \u2264 H \u2192 q.Prime \u2192 j.val\u22600 \u2228 U.Nonempty \u2192\n   2/((q:\u211a)-1) \u2264 (j.val:\u211a)*rate+\u2211f\u2208U,cost f) \u2227\n  (1:\u211a)/(max 2097153 (min H (6*z-1)):\u2115)+8/(3*((2:\u211a)^e-2))+\n   ((c:\u211a)*rate+\u2211f\u2208X,cost f)<1-((D:\u211a)/K)/2-1/(2:\u211a)^100 \u2227\n  \u2200 k : Fin ((z+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let y:=v k j U\n   1 \u2264 k.val \u2192 b<y \u2192 y<z \u2192 y.Prime \u2192 y\u2209({23,137,547}:Finset \u2115) \u2192\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        },
+        {
+          "suffix": ".R3.H4.R1.H1.R1.H1.R1.H2.R1.H4",
+          "statement": "let v (k j : \u2115) (U : Finset \u2115) := 2^k*3^j*(\u220ff\u2208U,f)-1\n  \u2203 W : \u2115\u2192\u2115\u2192\u2115\u2192\u2115\u2192Finset \u2115\u2192Prop, W 47 37 2 262144 {11,13,37} \u2227\n  (\u2200 b c D X, \u00acW 0 b c D X) \u2227 \u2200 l b c D X, W (l+1) b c D X \u2192\n  let K := 3^(c+1)*(\u220ff\u2208X,f)\n  2*K \u2264 D \u2228 \u2203 z H e : \u2115, \u2203 cost : \u2115\u2192\u211a, \u2203 rate : \u211a,\n  2 \u2264 e \u2227 2 \u2264 H \u2227 ((D:\u211a)/K)/2 \u2264 1 \u2227 2/((H:\u211a)-1) \u2264 rate \u2227\n  (\u2200 f\u2208X, 2/((H:\u211a)-1) \u2264 cost f) \u2227\n  (\u2200 k : Fin e, let q:=2^k.val-1; q<z \u2228 \u00acq.Prime \u2228 q\u2208({23,137,547}:Finset \u2115)) \u2227\n  (\u2200 j : Fin (c+2), \u2200 U\u2208X.powerset, let q:=v 1 j U\n   1 \u2264 j.val \u2192 min (b+1) z \u2264 q \u2192 q \u2264 max (z-1) H \u2192 q%2097152=1 \u2192 \u00acq.Prime) \u2227\n  (\u2200 k : Fin ((H+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let q:=v k j U\n   1 \u2264 k.val \u2192 z \u2264 q \u2192 q \u2264 H \u2192 q.Prime \u2192 j.val\u22600 \u2228 U.Nonempty \u2192\n   2/((q:\u211a)-1) \u2264 (j.val:\u211a)*rate+\u2211f\u2208U,cost f) \u2227\n  (1:\u211a)/(max 2097153 (min H (6*z-1)):\u2115)+8/(3*((2:\u211a)^e-2))+\n   ((c:\u211a)*rate+\u2211f\u2208X,cost f)<1-((D:\u211a)/K)/2-1/(2:\u211a)^100 \u2227\n  \u2200 k : Fin ((z+1).log2+1), \u2200 j : Fin (c+1), \u2200 U\u2208X.powerset, let y:=v k j U\n   1 \u2264 k.val \u2192 b<y \u2192 y<z \u2192 y.Prime \u2192 y\u2209({23,137,547}:Finset \u2115) \u2192\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))"
+        }
+      ]
+    }
+  ],
+  "scope": "Read-only audit of accepted descendant files. Explicitly separates a directly accepted proof from an AND/OR route via reductions. Does not claim or edit any descendant; unresolved leaf statements are hypotheses of accepted reductions, not theorems.",
+  "low_even_complete_route": [
+    {
+      "type": "reduction",
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+      "blob": "e56b0ba6004c3c6dec266d5a954fe210baf7f0d8"
+    },
+    {
+      "type": "proof",
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+      "blob": "957666e1130c31ef22402ef63cd4cbe65f68ea10"
+    },
+    {
+      "type": "reduction",
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+      "blob": "ce5ec1a2c0247e55c962f43830722a68197a45fb"
+    },
+    {
+      "type": "proof",
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+      "blob": "74225ad8222c9fc7a6cf79b47b1ead6eed99687f"
+    },
+    {
+      "type": "proof",
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+      "blob": "31d44e1f47b36b0706c257f3800b2ab894722347"
+    },
+    {
+      "type": "proof",
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.lean",
+      "blob": "69153e88779d147b4b7d48575d6f20b7ebcd2125"
+    }
+  ],
+  "low_even_scope": "Existing accepted reduction/proof graph closes R1.H2 with its upstream residue exclusions. This is not a proof of our stronger fixed initial checker conditions without those exclusions, and does not close the exact catalog target."
+}

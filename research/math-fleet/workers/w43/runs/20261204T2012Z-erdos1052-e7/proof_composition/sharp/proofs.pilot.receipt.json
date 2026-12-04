@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "phase": "proofs",
+  "completed_utc": "2026-12-04T22:17:44.585008+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "resource_caps": {
+    "lean_threads": 1,
+    "lean_memory_limit_mib": 6144,
+    "per_module_wall_timeout_seconds": 750
+  },
+  "resource_measurement": "os.wait4 Linux ru_maxrss KiB",
+  "commands": [
+    {
+      "module": "SevenHigh",
+      "command": [
+        "lean",
+        "-j1",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/0cb2449a39b6/audit/seven-data-split-build/SevenHigh.olean",
+        "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenHigh.lean"
+      ],
+      "cwd": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized",
+      "source_sha256": "b67b071f77ff8a2bd803a7ceb798fde363ff32f27460b35e7d0464236f3f679c",
+      "source_unchanged_during_compile": true,
+      "source_bytes": 39598,
+      "exit_status": 0,
+      "timed_out": false,
+      "elapsed_seconds": 299.287146,
+      "peak_rss_kib": 5029716,
+      "stdout": "'SevenHigh.sharpSound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "forbidden_tokens_outside_comments": [],
+      "olean_sha256": "891847542bced5a54279ccc38d0c9fba1750834b64cdd3ed08f539df1bf206a7"
+    },
+    {
+      "module": "SevenFixed",
+      "command": [
+        "lean",
+        "-j1",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/0cb2449a39b6/audit/seven-data-split-build/SevenFixed.olean",
+        "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenFixed.lean"
+      ],
+      "cwd": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized",
+      "source_sha256": "6941db53322e1553f152eb4823d73aa9d7a96ea60ca21f42cb895a262b3d88af",
+      "source_unchanged_during_compile": true,
+      "source_bytes": 37885,
+      "exit_status": 0,
+      "timed_out": false,
+      "elapsed_seconds": 222.26275,
+      "peak_rss_kib": 4510844,
+      "stdout": "'SevenFixed.sharpSound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "forbidden_tokens_outside_comments": [],
+      "olean_sha256": "2e8564b25da2777ce035c1f77e428af08acbf6a9ad8c03b8f4fc7224a3de9acd"
+    }
+  ],
+  "axiom_reports": [
+    [
+      "SevenHigh.sharpSound",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "SevenFixed.sharpSound",
+      "propext, Classical.choice, Quot.sound"
+    ]
+  ],
+  "axiom_free_reports": [],
+  "unapproved_axioms": [],
+  "fixture_nodes": 15,
+  "fixture_sha256": "8c77e35f17850880488eae73b2ca3da81ec590555d31a4f7ab29aeb06baf0e78",
+  "packing_manifest_sha256": "df44d880e526925a5990d95eb5df131e35e21ebd90a2fc28f7b0f04159c60209",
+  "driver_sha256": "5e4cd9b2e3e0391852199b1ade70f49f6b6b77d1988079480769775b12642ca5",
+  "resource_runner_sha256": "6eb3f199bbb8762a5077c18899b254d5e34315c0239cf91b33b72b428a19dd11",
+  "data_dependencies": {
+    "SevenHighData": {
+      "source_sha256": "b94f4da7df70dffdfb7e5fac0e1e27748d30b432aa2a685c1c33a3a15a24171f",
+      "olean_sha256": "3937e4f7660518abd7006c7259f82781422eb3438d653d1e8287563f37a8edcb",
+      "receipt_sha256": "f973dc2c395d96323f7fb20ba3a8713eb83d36a879abefe7f21773ecc8c14c73"
+    },
+    "SevenFixedData": {
+      "source_sha256": "ba7fe17397bc8bb8c24cd086e8ae626c28d72ddf4ace9af270c77265b2ee61ea",
+      "olean_sha256": "e8a9f97efbe8ddbab7f85b24a198f11e6ba983f92564bec8ef284ba86eb1aa05",
+      "receipt_sha256": "e753a5d93ba11b4d5e534946effc40dfadd5049025f55f440efb04b174b539f7"
+    }
+  },
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "full_e7_certificate_proved": false,
+  "exact_catalog_target_proved": false,
+  "scope": "Exact source-derived fifteen-node conditional subtree pilot; no full exponent-seven certificate."
+}
