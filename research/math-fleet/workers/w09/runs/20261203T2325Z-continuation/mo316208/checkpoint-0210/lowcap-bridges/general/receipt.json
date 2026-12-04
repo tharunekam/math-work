@@ -1,0 +1,41 @@
+{
+  "checked": "2026-12-04T01:53:28.625684+00:00",
+  "source_hashes": {
+    "general_bulk.py": "5ec02813d6b1bbb1fe5f6ba66f6aa49b98a6ffca090ab3800c40d683040c6561",
+    "general/matching.cpp": "03de5252d8e4959230e3028c2c925c30f1f789eb34b8892637196ee39801a97f",
+    "general/replay_q.py": "62a6ccdea3ddfa9e32cc0f1a27cb6bac0c78da91392d34de98e628106c355725",
+    "general/smoke.py": "f583762d548cb2176c4d26caaacf8de7e3555d25b1f03cf5894d453249f47308",
+    "general/Q-menus.json": "a53e27b855266bd9a1a0a4866b75c5f900c65a5874bc7c5e5d3a6d0b6b99aa98",
+    "general/Q-universal.json": "c4974a6d619b5c6a066e764ede49f102f7ee1b62a695f54d850b064f1b769a67",
+    "general/README.md": "e78405b149c77f34f3a727bd2f61aef4ab81b1f8e8f622acde45ed3c35730eda",
+    "../periodic/bulk-candidate-8-7.json": "e8fc32bd9d8ce21c94ab778ee12ed39087eb4580042c7f04a741f9a31ab6c142"
+  },
+  "period": 8,
+  "phase_interval": [
+    18,
+    25
+  ],
+  "distinct_zero_lower_forests": 185,
+  "compressed_lower_forests": 48,
+  "covered_upper_bijections_each_phase": 24,
+  "phase_upper_pairs": 192,
+  "finite_open_slot_transfers": 3330,
+  "minimum_m": 2,
+  "C_min_tested": 26,
+  "first_base": "C+34",
+  "prefix_through_128_suffices_if": "C<=95",
+  "width": 48,
+  "fresh_offset_bounds": [
+    -2,
+    65
+  ],
+  "upper_certified": false,
+  "root_proof": false,
+  "commands": [
+    "g++ -O3 -std=c++20 general/matching.cpp -o general/matching",
+    "python general_bulk.py ../periodic/bulk-candidate-8-7.json --output general/Q-menus.json --limit 32",
+    "python general/replay_q.py",
+    "python general/smoke.py"
+  ],
+  "reproduction": "Regeneration with updated generic backend exactly matched all serialized Q menu bytes."
+}
