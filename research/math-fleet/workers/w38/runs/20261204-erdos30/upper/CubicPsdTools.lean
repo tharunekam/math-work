@@ -116,8 +116,7 @@ theorem sum_centered_eq_zero [Nonempty ι] (a : ι → ℝ) :
   have hc : (Fintype.card ι : ℝ) ≠ 0 := by
     exact Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  field_simp
-  <;> ring
+  field_simp; ring
 
 theorem affine_normalization
     (c a_z μ b k x_z : ℝ) (a x : ι → ℝ) :

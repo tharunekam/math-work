@@ -2,8 +2,6 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finset.Prod
 
-open scoped BigOperators
-
 namespace W38.FiniteSidonChecks
 
 def marks : Fin 5 → ℕ := ![0, 1, 4, 9, 11]
@@ -42,6 +40,8 @@ def CyclicDifferenceUnique (p : Fin 5 → ℕ) : Prop :=
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 2000000 in
 theorem no_cyclic_extension :
-    ∀ y : Fin 21, ¬ CyclicDifferenceUnique (extension y) := by decide
+    ∀ y : Fin 21, ¬ CyclicDifferenceUnique (extension y) := by
+  unfold CyclicDifferenceUnique
+  decide
 
 end W38.FiniteSidonChecks
