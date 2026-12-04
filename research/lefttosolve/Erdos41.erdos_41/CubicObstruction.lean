@@ -1,6 +1,6 @@
 module
 
-public import PrefixCompactness
+public import DecidablePrefixes
 public import OMAReductions.R_Erdos41_erdos_41_R2
 
 /-!
@@ -53,5 +53,12 @@ theorem root_iff_finite_deadline_obstruction :
       ⟨f, hf, hc, hr.symm ▸ hB⟩
     obtain ⟨n, hn⟩ := h D
     exact hn (hp n)
+
+/-- The original research question has a computable finite witness for each
+proposed cubic bound. No uniform bound on the witness depth is asserted. -/
+theorem root_iff_computable_deadline_obstruction :
+    (type_of% @Erdos41.erdos_41) ↔
+      ∀ D : ℕ, ∃ n : ℕ, prefixExists (fun i => D * (i+1)^3) n = false := by
+  simpa only [← prefixExists_spec, Bool.not_eq_true] using root_iff_finite_deadline_obstruction
 
 end Erdos41.PrefixSearch

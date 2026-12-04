@@ -2,6 +2,7 @@ module
 
 public import FormalConjectures.ErdosProblems.«41»
 public import Mathlib.Order.KonigLemma
+public import Mathlib.Data.Fintype.Pi
 
 /-!
 # Finite prefixes of an infinite B₃ sequence
@@ -10,11 +11,11 @@ A deadline is an inclusive upper bound on each individual term. The same deadlin
 are used at every depth. This makes prefix restriction a finite inverse system.
 -/
 
-public section
+@[expose] public section
 
 namespace Erdos41.PrefixSearch
 
-private theorem hereditary {A B : Set ℕ} (h : NtupleCondition B 3) (hAB : A ⊆ B) :
+theorem b3_of_subset {A B : Set ℕ} (h : NtupleCondition B 3) (hAB : A ⊆ B) :
     NtupleCondition A 3 := by
   intro I J hI hJ
   exact h I J (fun x hx => hAB (hI x hx)) (fun x hx => hAB (hJ x hx))
@@ -27,12 +28,12 @@ def Prefix (cap : ℕ → ℕ) (n : ℕ) :=
     NtupleCondition (Set.range fun i => (f i).val) 3}
 
 instance (cap : ℕ → ℕ) (n : ℕ) : Finite (Prefix cap n) := by
-  unfold Prefix
-  infer_instance
+  classical
+  exact Finite.of_injective (fun f : Prefix cap n => f.val) Subtype.val_injective
 
 def restrict {cap : ℕ → ℕ} {i j : ℕ} (h : i ≤ j) (p : Prefix cap j) : Prefix cap i := by
   refine ⟨fun a => p.val (Fin.castLE h a), fun a b hab => p.property.1 hab, ?_⟩
-  apply hereditary p.property.2
+  apply b3_of_subset p.property.2
   rintro _ ⟨a, rfl⟩
   exact ⟨Fin.castLE h a, rfl⟩
 
@@ -43,7 +44,7 @@ theorem infinite_iff_all_prefixes (cap : ℕ → ℕ) :
   constructor
   · rintro ⟨f, hf, hc, hB⟩ n
     refine ⟨⟨fun i => ⟨f i, Nat.lt_succ_of_le (hc i)⟩, fun i j hij => hf hij, ?_⟩⟩
-    apply hereditary hB
+    apply b3_of_subset hB
     rintro _ ⟨i, rfl⟩
     exact ⟨i.val, rfl⟩
   · intro hn

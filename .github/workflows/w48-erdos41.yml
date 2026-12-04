@@ -69,7 +69,7 @@ jobs:
           leanbin=$(elan which lean)
           cd "$stage"
           result=0
-          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness CubicObstruction SignedPacking IntervalPacking Multiscale; do
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction SignedPacking IntervalPacking Multiscale; do
             echo "Compiling $module"
             sha256sum "$module.lean"
             "$leanbin" -o "$module.olean" "$module.lean" || result=1
@@ -79,8 +79,12 @@ jobs:
           echo 'import IntervalPacking' >> Audit.lean
           echo 'import SignedPacking' >> Audit.lean
           echo 'import Multiscale' >> Audit.lean
+          echo '#print axioms Erdos41.PrefixSearch.infinite_iff_all_prefixes' >> Audit.lean
+          echo '#print axioms Erdos41.PrefixSearch.prefixExists_spec' >> Audit.lean
+          echo '#print axioms Erdos41.PrefixSearch.root_iff_computable_deadline_obstruction' >> Audit.lean
           echo '#print axioms Erdos41.IntervalPacking.signed_interval_packing' >> Audit.lean
           echo '#print axioms Erdos41.IntervalPacking.enumeration_span' >> Audit.lean
+          echo '#print axioms Erdos41.cubic_enumeration_translated_window' >> Audit.lean
           echo '#print axioms Erdos41.positive_differences_uniformly_sparse' >> Audit.lean
           echo '#print axioms Erdos41.no_brauer_in_positiveDifferences' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.root_iff_finite_deadline_obstruction' >> Audit.lean

@@ -1,5 +1,12 @@
 import FormalConjectures.ErdosProblems.«41»
 
+/-!
+# Additive relations among positive differences of a B₃ set
+
+The endpoints of two increasing pairs determine which of their short linear
+combinations occur again as differences, ruling out a four-term Brauer pattern.
+-/
+
 namespace Erdos41
 
 /-- Lengths of increasing pairs of points in `A`. -/

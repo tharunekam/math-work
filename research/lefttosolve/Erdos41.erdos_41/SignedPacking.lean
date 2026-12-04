@@ -1,5 +1,12 @@
 import FormalConjectures.ErdosProblems.«41»
 
+/-!
+# Signed sums and difference windows for infinite B₃ sets
+
+Uncancelled signed triples are unique after ordering their positive entries. Counting their
+images in translated intervals gives a uniform sparsity bound for positive differences.
+-/
+
 namespace Erdos41
 
 /-- In an uncancelled signed sum the negative summand is uniquely determined.
@@ -142,7 +149,7 @@ theorem translated_difference_window {A : Set ℕ} (hA : NtupleCondition A 3)
   have hsum := adaptive_signed_packing hA pairs anchors D (L+H) hpair hanchor
   have hle : ∑ _p ∈ pairs, (s.card-1) ≤ ∑ p ∈ pairs, (anchors p).card :=
     Finset.sum_le_sum (fun _p _ => Finset.pred_card_le_card_erase)
-  simp only [Finset.sum_const, smul_eq_mul] at hle
+  simp only [Finset.sum_const, Nat.nsmul_eq_mul] at hle
   rw [Nat.mul_comm] at hle
   omega
 
@@ -192,5 +199,65 @@ theorem positive_differences_uniformly_sparse {A : Set ℕ} (hA : NtupleConditio
   simp only [Nat.add_sub_cancel] at hfin
   rw [Nat.mul_assoc 2 K t.card] at hK
   omega
+
+/-- A cubic enumeration would force a uniform `O(k²)` pair count in every
+translated difference window of width `k³`. This finite bound keeps the actual
+endpoint `f k` and allows the window width to be chosen independently. -/
+theorem enumeration_window_pair_bound {f : ℕ → ℕ} (hf : StrictMono f)
+    (hA : NtupleCondition (Set.range f) 3) (k D H : ℕ) (hk : 0 < k)
+    (pairs : Finset (ℕ × ℕ))
+    (hp : ∀ p ∈ pairs, p.1 ∈ Set.range f ∧ p.2 ∈ Set.range f ∧
+      p.1 + D < p.2 ∧ p.2 ≤ p.1 + D + H) :
+    pairs.card ≤ (k + 1)^2 + (f k + H) / k := by
+  classical
+  let s := (Finset.range (k+1)).image f
+  have hs : s.card = k+1 := by simp [s, Finset.card_image_of_injective _ hf.injective]
+  have hmem {x : ℕ} (hx : x ∈ Set.range f) (hxl : x ≤ f k) : x ∈ s := by
+    obtain ⟨i, rfl⟩ := hx
+    exact Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr (by have := hf.le_iff_le.mp hxl; omega), rfl⟩
+  let large := pairs.filter (fun p => f k < p.2)
+  have hl := translated_difference_window hA s large (f k) D H (by
+    intro x hx
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
+    exact ⟨⟨i,rfl⟩, hf.monotone (by have := Finset.mem_range.mp hi; omega)⟩) (by
+    intro p hm
+    obtain ⟨hmp, hkb⟩ := Finset.mem_filter.mp hm
+    obtain ⟨ha, hb, hd, hh⟩ := hp p hmp
+    exact ⟨ha, hb, hkb, hd, hh⟩)
+  rw [hs, Nat.add_sub_cancel, Nat.mul_comm] at hl
+  have hlarge := (Nat.le_div_iff_mul_le hk).mpr hl
+  have hsmall : pairs \ large ⊆ s ×ˢ s := by
+    intro p hm
+    obtain ⟨hmp, hnot⟩ := Finset.mem_sdiff.mp hm
+    obtain ⟨ha, hb, hd, _⟩ := hp p hmp
+    have hbk : p.2 ≤ f k := by
+      by_contra! h
+      exact hnot (Finset.mem_filter.mpr ⟨hmp, h⟩)
+    exact Finset.mem_product.mpr ⟨hmem ha (by omega), hmem hb hbk⟩
+  have hsml := Finset.card_le_card hsmall
+  rw [Finset.card_product, hs, ← Nat.pow_two] at hsml
+  have hdecomp : (pairs \ large).card + large.card = pairs.card :=
+    Finset.card_sdiff_add_card_eq_card (Finset.filter_subset ..)
+  omega
+
+/-- At a cubic enumeration scale, every interval of length `k³` in the
+positive differences carries at most `(8d³+5)k²` representing pairs. -/
+theorem cubic_enumeration_translated_window {f : ℕ → ℕ} (hf : StrictMono f)
+    (hA : NtupleCondition (Set.range f) 3) {d k : ℕ} (hk : 0 < k)
+    (hcubic : f k ≤ (d * (k+1))^3) (D : ℕ) (pairs : Finset (ℕ × ℕ))
+    (hp : ∀ p ∈ pairs, p.1 ∈ Set.range f ∧ p.2 ∈ Set.range f ∧
+      p.1 + D < p.2 ∧ p.2 ≤ p.1 + D + k^3) : pairs.card ≤ (8*d^3+5)*k^2 := by
+  have hsucc : k+1 ≤ 2*k := by omega
+  have hsq : (k+1)^2 ≤ 4*k^2 := calc
+    _ ≤ (2*k)^2 := Nat.pow_le_pow_left hsucc _
+    _ = _ := by ring
+  have hcap : f k + k^3 ≤ k * ((8*d^3+1)*k^2) := calc
+    _ ≤ (d*(2*k))^3 + k^3 := Nat.add_le_add_right
+      (hcubic.trans (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ hsucc) _)) _
+    _ = _ := by ring
+  calc
+    _ ≤ (k+1)^2 + (f k + k^3) / k := enumeration_window_pair_bound hf hA k D (k^3) hk pairs hp
+    _ ≤ 4*k^2 + (8*d^3+1)*k^2 := Nat.add_le_add hsq (Nat.div_le_of_le_mul hcap)
+    _ = _ := by ring
 
 end Erdos41
