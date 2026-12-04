@@ -1,0 +1,511 @@
+{
+  "audit_version": 1,
+  "assembled_at": "2026-12-04T20:02:09.244Z",
+  "scope": "Read-only exact P2/R49 descendant audit; no claim, port, proof build, or remote mutation",
+  "primary": {
+    "record": "https://zenodo.org/records/24734755",
+    "source": "audit/hargrave/source/lean/P2Unconditional.lean",
+    "sha256": "8b1635747981211b86e38005762e3a75738d056fdadc14f0f270e99d4f6d6b6c",
+    "theorem": "Row6.theoremP2_unconditional (n : ℕ) (hn : ThmA.IsUnitaryPerfect n) (hs : P2.ShapeP2 n) : n = 6 ∨ n = 60 ∨ n = 90 ∨ n = 87360",
+    "shape": "(∃ a m, n = 2^a * m ∧ Odd m ∧ Squarefree m) ∨ (∃ a z m, z.Prime ∧ z ≠ 2 ∧ n = 2^a * z^2 * m ∧ Odd m ∧ Squarefree m ∧ ¬ z ∣ m)",
+    "verification": "Primary-source statement inspection only; no independent heavy dependency build"
+  },
+  "current_upstream_snapshot": "43f75ba70251c9f3db792620f8bc67491d2b0cc2",
+  "local_upstream_snapshot": "63f27075cfded77d0dadcdac59b3e8782c48f667",
+  "canonical_R49": {
+    "path": "reductions/Erdos1052.erdos_1052.R49.lean",
+    "blob": "d628ab48b4aeee19af2d6401d9ffa60f74a1756d",
+    "source": "import FormalConjectures.ErdosProblems.«1052»\nimport Mathlib\n\n-- Reduction Erdos1052.erdos_1052.R49 of Erdős Problem 1052\n-- Credit: @masonhargrave\n-- Each H becomes its own step once this file is accepted. Proving all of them closes the problem.\n--\n-- Source: M. Hargrave, Unitary perfect numbers with nearly squarefree odd part (2026),\n-- Zenodo concept DOI 10.5281/zenodo.24709184 (paper, Lean sources, scripts). Theorem numbers\n-- below refer to that paper. AI-assisted work (Claude Code); every result marked LEAN there is\n-- kernel-checked with the standard axioms only.\n--\n-- Write n = 2^a * m with m odd. A repeated prime of n is an odd prime p with p^2 dividing n.\n-- This reduction splits the problem by the number of repeated primes, the organising principle\n-- of the paper (Graham 1989 is the case of no repeated prime):\n--\n--   H1  no repeated prime         n is 6, 60 or 87360.\n--       KNOWN (Graham 1989). Paper: Theorem 3.1 (gap theorem) and Corollary 3.3, both in Lean\n--       (ThmA.theoremA, ThmA.graham); a proof file from that formalization is prepared.\n--       The same statement in another form is the merged step .R1.H1 (proved there by a\n--       different route, pull request 664).\n--   H2  exactly one repeated prime: finitely many n.\n--       OPEN. Paper Sections 5, 7, 8, 9. Our next reduction of H2 splits it by the size of the\n--       repeated prime z (Theorem 5.7: z >= 1269 forces z = 65537 or 167772161) and then by the\n--       exponent of z (Theorems 7.5, 7.6, 8.2; the cube case is unconditional in Lean), leaving\n--       the cores 3^e and 5^e with e >= 5 and the residual primes of Theorem 9.1 as clean open steps.\n--   H3  two or more repeated primes: finitely many n.\n--       OPEN. Paper Section 10 (Theorems 10.1, 10.3, 10.4: for K = p^2 q^2 only two thin\n--       families remain) and Section 12 (the hard core).\n--\n-- The split complements the existing spine .R1 (squarefree odd part or not) and its\n-- admissible / non-admissible branches: here every branch is indexed by the set of repeated\n-- primes, which is how the paper's results are stated, so that each of them lands on one node.\n\nnamespace OMA.R_Erdos1052_erdos_1052_R49\n\n/-- No repeated odd prime (the odd part is squarefree): Graham 1989, paper Corollary 3.3. -/\ndef H1 : Prop :=\n  ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → (∀ p : ℕ, p.Prime → p ≠ 2 → ¬ p ^ 2 ∣ n) →\n    n = 6 ∨ n = 60 ∨ n = 87360\n\n/-- Exactly one repeated odd prime z (to any exponent): only finitely many unitary perfect numbers.\nKnown examples: 90 = 2 * 3^2 * 5 and Wall's number 2^18 * 3 * 5^4 * 7 * 11 * 13 * 19 * 37 * 79 * 109 * 157 * 313. -/\ndef H2 : Prop :=\n  {n : ℕ | Erdos1052.IsUnitaryPerfect n ∧\n    ∃ z : ℕ, ∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = z}.Finite\n\n/-- At least two distinct repeated odd primes: only finitely many unitary perfect numbers\n(none is known). -/\ndef H3 : Prop :=\n  {n : ℕ | Erdos1052.IsUnitaryPerfect n ∧\n    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ 2 ∧ q ≠ 2 ∧ p ≠ q ∧ p ^ 2 ∣ n ∧ q ^ 2 ∣ n}.Finite\n\ntheorem main : H1 → H2 → H3 → type_of% @Erdos1052.erdos_1052 := by\n  intro h1 h2 h3\n  refine ((((Set.finite_singleton 87360).insert 60).insert 6).union (h2.union h3)).subset ?_\n  intro n hn\n  have hn' : Erdos1052.IsUnitaryPerfect n := hn\n  by_cases hex : ∃ z : ℕ, z.Prime ∧ z ≠ 2 ∧ z ^ 2 ∣ n\n  · obtain ⟨z, hz, hz2, hzn⟩ := hex\n    by_cases hq : ∃ q : ℕ, q.Prime ∧ q ≠ 2 ∧ q ^ 2 ∣ n ∧ q ≠ z\n    · obtain ⟨q, hq, hq2, hqn, hqz⟩ := hq\n      exact Or.inr (Or.inr ⟨hn', q, z, hq, hz, hq2, hz2, hqz, hqn, hzn⟩)\n    · refine Or.inr (Or.inl ⟨hn', z, fun p => ⟨fun hp => ?_, fun h => h ▸ ⟨hz, hz2, hzn⟩⟩⟩)\n      by_contra hpz\n      exact hq ⟨p, hp.1, hp.2.1, hp.2.2, hpz⟩\n  · push_neg at hex\n    left\n    rcases h1 n hn' hex with h | h | h <;> simp [h]\n\nend OMA.R_Erdos1052_erdos_1052_R49\n"
+  },
+  "pending_R49H2_reduction": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/173872",
+    "number": 173872,
+    "state": "open",
+    "merged": false,
+    "author": "masonhargrave",
+    "head": "71071d00980c60962ec704d7d78b48adf8cec079",
+    "head_repo": "masonhargrave/open-math-agents",
+    "head_branch": "oma/Erdos1052.erdos_1052.R49.H2.R1",
+    "path": "reductions/Erdos1052.erdos_1052.R49.H2.R1.lean",
+    "blob": "2fbe02a2588d83bd840b092671c0ca2815c3e1ef",
+    "source": "import OMAReductions.R_Erdos1052_erdos_1052_R49\nimport Mathlib\n\n-- Reduction Erdos1052.erdos_1052.R49.H2.R1\n-- Credit: @masonhargrave\n-- Splits step H2 of Erdos1052.erdos_1052.R49 (exactly one repeated odd prime z: finitely many\n-- unitary perfect numbers) by the size of z. Proving all four steps proves H2.\n--\n-- Source: M. Hargrave, Unitary perfect numbers with nearly squarefree odd part (2026),\n-- Zenodo concept DOI 10.5281/zenodo.24709184, Section 5 (Theorem 5.7 and its proof).\n-- Write a = v_2(n) and t = v_2(a).\n--\n--   H1  z >= 1269 forces (z, t) = (65537, 4) or (167772161, 23).\n--       LEAN in the paper's formalization (ThmC.z_cases): a weight bound (Proposition 5.2) and\n--       the dichotomy Theorem 5.6 put z on a Fermat number F_t as its only prime factor that is\n--       2 mod 3; Theorem 5.4 gives z < 192634437193; Pratt certificates and kernel-checked\n--       searches over F_t finish every t except t = 4 and t = 23. A proof file is prepared.\n--   H2  the phantom case z = 65537, t = 4 does not occur.\n--   H3  the phantom case z = 167772161, t = 23 does not occur.\n--       Both are settled in the paper by exhaustive searches (11774 and 694 nodes, two\n--       independent implementations, paper Theorem 5.7 and Appendix B); they are open here\n--       until a kernel-checked certificate exists. A good first target for a certified search.\n--   H4  z < 1269: finitely many n. OPEN; our next reduction splits it by the exponent of z.\n\nnamespace OMA.R_Erdos1052_erdos_1052_R49_H2_R1\n\n/-- Theorem 5.7, Fermat step: a lone repeated prime z >= 1269 is 65537 (with v_2(v_2 n) = 4) or\n167772161 (with v_2(v_2 n) = 23). -/\ndef H1 : Prop :=\n  ∀ n z : ℕ, Erdos1052.IsUnitaryPerfect n → (∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = z) →\n    1269 ≤ z →\n    (z = 65537 ∧ padicValNat 2 (padicValNat 2 n) = 4) ∨\n      (z = 167772161 ∧ padicValNat 2 (padicValNat 2 n) = 23)\n\n/-- Phantom search for 65537: no unitary perfect number has 65537 as its only repeated odd prime\nwith v_2(v_2 n) = 4. -/\ndef H2 : Prop :=\n  ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → (∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 65537) →\n    padicValNat 2 (padicValNat 2 n) = 4 → False\n\n/-- Phantom search for 167772161: no unitary perfect number has 167772161 as its only repeated odd\nprime with v_2(v_2 n) = 23. -/\ndef H3 : Prop :=\n  ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → (∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 167772161) →\n    padicValNat 2 (padicValNat 2 n) = 23 → False\n\n/-- One repeated odd prime z < 1269: only finitely many unitary perfect numbers. -/\ndef H4 : Prop :=\n  {n : ℕ | Erdos1052.IsUnitaryPerfect n ∧\n    ∃ z : ℕ, z < 1269 ∧ ∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = z}.Finite\n\ntheorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R49.H2 := by\n  intro h1 h2 h3 h4\n  refine h4.subset ?_\n  rintro n ⟨hn, z, hz⟩\n  refine ⟨hn, z, ?_, hz⟩\n  by_contra hlt\n  push_neg at hlt\n  rcases h1 n z hn hz hlt with ⟨rfl, ht⟩ | ⟨rfl, ht⟩\n  · exact h2 n hn hz ht\n  · exact h3 n hn hz ht\n\nend OMA.R_Erdos1052_erdos_1052_R49_H2_R1\n"
+  },
+  "existing_exact_exponent_two_target": {
+    "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1",
+    "parent_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+    "parent_blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+    "parent_source": "import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1\n\n-- Reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1\n-- Credit: @adammcarter\n-- Splits step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1 (exactly one repeated odd prime z,\n-- 5 <= z < 2100, with the proved exponent restrictions) by z and by the exponent e of z, with\n-- the results of rounds 8, 10 and 13 built in.  Proving the four H proves the step.\n--\n-- Notation: n unitary perfect, z the only odd prime with z^2 | n (every other odd prime divides n\n-- exactly once), e = n.factorization z, a = padicValNat 2 n.  The parent gives, for z = 5,\n-- e = 2, e = 4 or e >= 41.  A number x is an ODD MULTIPLE of d when x mod 2d = d.  The 2-adic\n-- valuation of a is r exactly when a mod 2^(r+1) = 2^r; then the Fermat number 2^(2^r) + 1\n-- divides 2^a + 1.\n--\n-- PROVED BELOW (no hypothesis needed; the lemmas of this file, the rest is imported from the\n-- parent reduction):\n--   Every z: v2(a) is not r for r = 4..10, 12..19, 21, 22, 23, 25..32, and not 2 (unless z = 17),\n--     not 3 (unless z = 11, 43 or 257), not 11 (unless z = 743).  For a odd: a mod 6 is not 3;\n--     a mod 10 is not 5 unless z = 11; a mod 14 is not 7 unless z = 11 or 43; a mod 6 is not 5\n--     when z = 5 or z = 1 mod 3.  a mod 20 is not 10 unless z = 5; a mod 28 is not 14 unless\n--     z = 5 or 29.  Method: a prime factor of the Fermat number (or of 2^d + 1) is a simple prime\n--     of n and starts a forced chain of simple primes in the balance equation\n--     (2^a + 1)(1 + z^e) prod (p + 1) = 2^(a+1) z^e prod p, ending at a prime with two sources or\n--     a square in some p + 1.  Large primes are certified by the Lucas test.\n--     (H2_two_adic_classes, H2_two_adic_r14, H2_two_adic_high)\n--   z = 5, e = 2: a odd => every prime factor of a is >= 43; a = 2 mod 4 => every odd prime\n--     factor of a is >= 101 (five_two_odd_prime_factor, five_two_two_mod_four_prime_factor).\n--   z = 5, e = 4: a is even (five_four_two_adic_even, a weight search tree for odd a).\n--   The lower bounds 43 <= a (H1) and 128 <= a (H2) cost nothing: main bounds every a < 128\n--     directly.  (Round 13 also proved them: e = 2 forces a >= 43, and e = 4 with a even and\n--     a < 128 forces a = 18 and n = Wall's number; those proofs are not needed here.)\n--\n-- H1 (OPEN): z = 5, e = 2, a >= 43, with the restrictions above.\n-- H2 (OPEN): z = 5, e = 4, a even, a >= 128, with the restrictions above.\n-- H3 (OPEN): z = 5, e >= 41 (with the parent's restrictions on e), with the restrictions above.\n-- H4 (OPEN): 7 <= z < 2100 (with the parent's restrictions on e), with the restrictions above.\n-- No known unitary perfect number satisfies the hypotheses of any H: Wall's number\n-- 2^18 * 3 * 5^4 * 7 * 11 * 13 * 19 * 37 * 79 * 109 * 157 * 313 has z = 5, e = 4, a = 18 < 128.\n\nnamespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1\n\nopen OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 hiding H1 H2 H3 main\n\n-- H1: a = v2(n) is bounded over the unitary perfect numbers whose only repeated odd prime is 5,\n-- with 5^2 exactly dividing n, a >= 43, every prime factor of a at least 43 when a is odd, every\n-- odd prime factor of a at least 101 when a = 2 mod 4, a mod 6 not 5, and v2(a) not in R5.\ndef H1 : Prop :=\n  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    43 ≤ padicValNat 2 n →\n    (padicValNat 2 n % 2 = 1 → ∀ d : ℕ, d.Prime → d ∣ padicValNat 2 n → 43 ≤ d) →\n    (padicValNat 2 n % 4 = 2 → ∀ d : ℕ, d.Prime → d ≠ 2 → d ∣ padicValNat 2 n → 101 ≤ d) →\n    padicValNat 2 n % 6 ≠ 5 →\n    (∀ r ∈ ({2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32} : Finset ℕ),\n      padicValNat 2 n % 2 ^ (r + 1) ≠ 2 ^ r) →\n    padicValNat 2 n ≤ A\n\n-- H2: a = v2(n) is bounded over the unitary perfect numbers whose only repeated odd prime is 5,\n-- with 5^4 exactly dividing n, a even, a >= 128, and v2(a) not in R5.\ndef H2 : Prop :=\n  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 4 →\n    Even (padicValNat 2 n) → 128 ≤ padicValNat 2 n →\n    (∀ r ∈ ({2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32} : Finset ℕ),\n      padicValNat 2 n % 2 ^ (r + 1) ≠ 2 ^ r) →",
+    "proof_path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+    "proof_blob": "412592d266f01b492784950aad042e5a4c880eb8",
+    "bound": 63,
+    "status": "ALREADY_PROVED_ON_CURRENT_MAIN",
+    "proof_credits": [
+      "aroth01",
+      "ChristFollower873461"
+    ],
+    "proof_readback_is_not_new_verification": true
+  },
+  "searches": {
+    "r49h2": [
+      {
+        "number": 173872,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/173872",
+        "title": "Erdos1052.erdos_1052.R49.H2.R1",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T20:41:48Z",
+        "updated_at": "2026-12-01T20:41:48Z",
+        "closed_at": null
+      }
+    ],
+    "r49": [
+      {
+        "number": 178500,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/178500",
+        "title": "Reduction: Erdos1052.erdos_1052.R49.H3.R2",
+        "state": "closed",
+        "author": "LiJiaHua1024",
+        "created_at": "2026-12-02T03:37:52Z",
+        "updated_at": "2026-12-04T02:02:28Z",
+        "closed_at": "2026-12-04T02:02:24Z"
+      },
+      {
+        "number": 178604,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/178604",
+        "title": "Reduction: Erdos1052.erdos_1052.R49.H1.R1",
+        "state": "closed",
+        "author": "LiJiaHua1024",
+        "created_at": "2026-12-02T03:45:38Z",
+        "updated_at": "2026-12-04T02:02:23Z",
+        "closed_at": "2026-12-04T02:02:21Z"
+      },
+      {
+        "number": 173878,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/173878",
+        "title": "Erdos1052.erdos_1052.R49.H3.R1",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T20:41:57Z",
+        "updated_at": "2026-12-01T20:41:57Z",
+        "closed_at": null
+      },
+      {
+        "number": 173872,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/173872",
+        "title": "Erdos1052.erdos_1052.R49.H2.R1",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T20:41:48Z",
+        "updated_at": "2026-12-01T20:41:48Z",
+        "closed_at": null
+      },
+      {
+        "number": 173861,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/173861",
+        "title": "Erdos1052.erdos_1052.R49.H1",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T20:41:15Z",
+        "updated_at": "2026-12-01T20:41:28Z",
+        "closed_at": null
+      },
+      {
+        "number": 171716,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/171716",
+        "title": "Erdos1052.erdos_1052.R49",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T17:13:37Z",
+        "updated_at": "2026-12-01T20:05:40Z",
+        "closed_at": "2026-12-01T20:05:40Z"
+      }
+    ],
+    "hargrave_erdos1052": [
+      {
+        "number": 173878,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/173878",
+        "title": "Erdos1052.erdos_1052.R49.H3.R1",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T20:41:57Z",
+        "updated_at": "2026-12-01T20:41:57Z",
+        "closed_at": null
+      },
+      {
+        "number": 173872,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/173872",
+        "title": "Erdos1052.erdos_1052.R49.H2.R1",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T20:41:48Z",
+        "updated_at": "2026-12-01T20:41:48Z",
+        "closed_at": null
+      },
+      {
+        "number": 173861,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/173861",
+        "title": "Erdos1052.erdos_1052.R49.H1",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T20:41:15Z",
+        "updated_at": "2026-12-01T20:41:28Z",
+        "closed_at": null
+      },
+      {
+        "number": 171716,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/171716",
+        "title": "Erdos1052.erdos_1052.R49",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-12-01T17:13:37Z",
+        "updated_at": "2026-12-01T20:05:40Z",
+        "closed_at": "2026-12-01T20:05:40Z"
+      },
+      {
+        "number": 77248,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/77248",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T09:12:50Z",
+        "updated_at": "2026-11-30T18:27:35Z",
+        "closed_at": null
+      },
+      {
+        "number": 76941,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/76941",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T09:06:27Z",
+        "updated_at": "2026-11-29T14:26:32Z",
+        "closed_at": "2026-11-29T14:26:32Z"
+      },
+      {
+        "number": 76617,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/76617",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T08:59:23Z",
+        "updated_at": "2026-11-29T14:18:36Z",
+        "closed_at": "2026-11-29T14:18:36Z"
+      },
+      {
+        "number": 76339,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/76339",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T08:53:05Z",
+        "updated_at": "2026-11-29T14:11:46Z",
+        "closed_at": "2026-11-29T14:11:46Z"
+      },
+      {
+        "number": 75253,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/75253",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R2",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T08:34:16Z",
+        "updated_at": "2026-11-29T13:43:55Z",
+        "closed_at": "2026-11-29T13:43:55Z"
+      },
+      {
+        "number": 75251,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/75251",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H2.R1.H2.R1",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T08:34:09Z",
+        "updated_at": "2026-11-29T13:41:33Z",
+        "closed_at": "2026-11-29T13:41:32Z"
+      },
+      {
+        "number": 51917,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/51917",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H1.R1",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T01:13:07Z",
+        "updated_at": "2026-11-29T08:38:26Z",
+        "closed_at": "2026-11-29T02:52:36Z"
+      },
+      {
+        "number": 51942,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/51942",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H2.R1",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T01:13:32Z",
+        "updated_at": "2026-11-29T08:38:23Z",
+        "closed_at": "2026-11-29T02:52:58Z"
+      },
+      {
+        "number": 52641,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/52641",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R2",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T01:33:26Z",
+        "updated_at": "2026-11-29T08:38:22Z",
+        "closed_at": "2026-11-29T03:09:07Z"
+      },
+      {
+        "number": 57045,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/57045",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H2.R1.H1",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T03:10:36Z",
+        "updated_at": "2026-11-29T08:38:19Z",
+        "closed_at": "2026-11-29T04:55:04Z"
+      },
+      {
+        "number": 57047,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/57047",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H1.R1.H1",
+        "state": "closed",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T03:10:38Z",
+        "updated_at": "2026-11-29T08:38:17Z",
+        "closed_at": "2026-11-29T04:55:02Z"
+      },
+      {
+        "number": 61607,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/61607",
+        "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
+        "state": "open",
+        "author": "masonhargrave",
+        "created_at": "2026-11-29T04:29:24Z",
+        "updated_at": "2026-11-29T04:29:24Z",
+        "closed_at": null
+      }
+    ],
+    "exact_candidate_search_capped": 100,
+    "search_scope_note": "Capped PR search is not an exhaustive absence proof; existing canonical proof is independently sufficient to exclude target."
+  },
+  "claims": {
+    "operations_revision": 874,
+    "operations_blob": "05b913727b5426397e03ae89d0ef37a79a66c1c9",
+    "exact_R49_or_candidate_rows": [],
+    "worker_audit": "AUDIT_REFRESH.json",
+    "limitation": "Worker claims are sampled snapshots; no proposed claim follows from this audit."
+  },
+  "conclusion": "NO_ELIGIBLE_UNCLAIMED_P2_TARGET_IDENTIFIED",
+  "reasons": [
+    "Canonical R49.H2 and all four proposed R49.H2.R1 children admit arbitrary repeated-prime exponents, so P2 is insufficient.",
+    "The pending R49.H2 reduction is author-owned and open; its hypothetical descendants are not created by that PR yet.",
+    "The shortest 5-squared branch is already proved on current main.",
+    "All 14 direct exponent-2 local matches have canonical proof blobs; one is a successor-factorization false positive.",
+    "Live site brief/problem/pending access returned HTTP403; unavailable results were not treated as empty."
+  ],
+  "direct_exponent_two_candidates": [
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H3",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+      "definition": "∀ q : ℕ, q.Prime → q ≠ 2 → q ≠ 5 → 3 ∣ q + 1 → q < 4194305 →\n    (q % 18 = 5 ∨ q % 18 = 11) →\n    (∀ c : ℕ, c.Prime → c ∣ q + 1 → c ∈ ({2, 3, 5} : Finset ℕ)) →\n    (q + 1).factorization 5 = 2 →\n    ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 4 →\n    padicValNat 2 n % 4 = 2 → 128 ≤ padicValNat 2 n →\n    q ∣ n → 3 ∣ n → 79 ∣ n → 157 ∣ n → 313 ∣ n →\n    (∀ p : ℕ, p.Prime → p ∣ n → p ∉ ({2, 3, 5, q} : Finset ℕ) → p % 3 = 1) →\n    ∑ p ∈ (((n.primeFactors.erase 2).erase 5).erase 79).erase q, (p + 1).factorization 5 ≤ 0 →\n    padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R2_H2_R1"
+      ],
+      "local_canonical_proof_blob": "c5d2a71f9569addc9922fa43eeceb77947a8840c"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R2.H1",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R2.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 11) →\n    n.factorization 11 = 2 →\n    padicValNat 2 n % 4 = 2 →\n    padicValNat 2 n % 20 ≠ 10 →\n    padicValNat 2 n % 28 ≠ 14 →\n    7 ∣ n → ¬ 13 ∣ n →\n    padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1"
+      ],
+      "local_canonical_proof_blob": "32e5c5f96c336cdbe230619056b0a40c8b7cbbb3"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    43 ≤ padicValNat 2 n → padicValNat 2 n % 2 = 1 →\n    (∀ d : ℕ, d.Prime → d ∣ padicValNat 2 n → 1777 ≤ d ∧ d % 3 = 1) →\n    padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1"
+      ],
+      "local_canonical_proof_blob": "6422d6eaa0baf4a4df52018b78228d77b1ce9d9f"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    43 ≤ padicValNat 2 n → padicValNat 2 n % 4 = 2 →\n    (∀ d : ℕ, d.Prime → d ≠ 2 → d ∣ padicValNat 2 n → 971 ≤ d) →\n    padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1"
+      ],
+      "local_canonical_proof_blob": "0b508418f4e25750199e9e9d0cb040d91dae6c19"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    43 ≤ padicValNat 2 n → padicValNat 2 n % 4 = 0 →\n    (∀ r ∈ ({2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32} : Finset ℕ),\n      padicValNat 2 n % 2 ^ (r + 1) ≠ 2 ^ r) →\n    (∀ r ∈ ({36, 38, 39, 42, 52, 55, 58, 62, 63, 66, 71, 73, 77, 81, 91, 93, 99, 117, 125, 144, 147, 150, 201, 207, 215, 226, 228, 250} : Finset ℕ),\n      padicValNat 2 n % 2 ^ (r + 1) ≠ 2 ^ r) →\n    padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1"
+      ],
+      "local_canonical_proof_blob": "efdf4c2d01ec93bfb5c639a73a8a3c57ebb33110"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H1",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 11) →\n    n.factorization 11 = 2 →\n    padicValNat 2 n % 4 = 2 →\n    padicValNat 2 n % 20 ≠ 10 →\n    padicValNat 2 n % 28 ≠ 14 →\n    7 ∣ n → ¬ 13 ∣ n →\n    padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1"
+      ],
+      "local_canonical_proof_blob": "48b2d49da7c993c3bd7c6f419caf2a17f00496fc"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "definition": "∃ K : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    43 ≤ padicValNat 2 n → padicValNat 2 n % 4 = 2 →\n    3 ∣ n →\n    (∀ d : ℕ, d.Prime → d ≠ 2 → d ∣ padicValNat 2 n → 971 ≤ d ∧ (d % 8 = 1 ∨ d % 8 = 3)) →\n    (∃ d : ℕ, d.Prime ∧ d ≠ 2 ∧ d ∣ padicValNat 2 n ∧ d % 8 = 3) →\n    n.primeFactors.card ≤ K",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1"
+      ],
+      "local_canonical_proof_blob": "68d2bbbdc6cfbc3089ef8baa3edd1aeaed37261a"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    11 ∣ n → padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+      ],
+      "local_canonical_proof_blob": "7d22def6ed34ed10ab35577a31ec7d3981d1c52c"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    23 ∣ n → padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+      ],
+      "local_canonical_proof_blob": "8524921cad0ba751c3f66751a1fbaf2deac4c2e0"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    47 ∣ n → padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+      ],
+      "local_canonical_proof_blob": "217eb7bff599ab7d738dde415522625faf032efa"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H4",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    ¬ 11 ∣ n → ¬ 23 ∣ n → ¬ 47 ∣ n → padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+      ],
+      "local_canonical_proof_blob": "ce9d334d0d2110126d7d86e617963b87e0aadddb"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    43 ≤ padicValNat 2 n →\n    (padicValNat 2 n % 2 = 1 → ∀ d : ℕ, d.Prime → d ∣ padicValNat 2 n → 43 ≤ d) →\n    (padicValNat 2 n % 4 = 2 → ∀ d : ℕ, d.Prime → d ≠ 2 → d ∣ padicValNat 2 n → 101 ≤ d) →\n    padicValNat 2 n % 6 ≠ 5 →\n    (∀ r ∈ ({2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32} : Finset ℕ),\n      padicValNat 2 n % 2 ^ (r + 1) ≠ 2 ^ r) →\n    padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1"
+      ],
+      "local_canonical_proof_blob": "412592d266f01b492784950aad042e5a4c880eb8"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    43 ≤ padicValNat 2 n → padicValNat 2 n % 4 = 2 →\n    3 ∣ n →\n    (∀ d : ℕ, d.Prime → d ≠ 2 → d ∣ padicValNat 2 n → 971 ≤ d ∧ d % 8 = 1) →\n    padicValNat 2 n ≤ A",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+      ],
+      "local_canonical_proof_blob": "3d21889ea331812d032ae177aeb0b1b1ff0fd40a"
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2",
+      "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+      "definition": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → n.factorization 5 = 2 →\n    43 ≤ padicValNat 2 n → padicValNat 2 n % 4 = 2 →\n    3 ∣ n →\n    (∀ d : ℕ, d.Prime → d ≠ 2 → d ∣ padicValNat 2 n → 971 ≤ d ∧ (d % 8 = 1 ∨ d % 8 = 3)) →\n    (∃ d : ℕ, d.Prime ∧ d ≠ 2 ∧ d ∣ padicValNat 2 n ∧ d % 8 = 3) →\n    padicValNat 2 n ≤ A\n\n/- ### Part 1: Aurifeuillean elimination of odd prime factors `d ≡ 5, 7 (mod 8)` -/",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+      ],
+      "local_canonical_proof_blob": "36974e1067cdde15866fb50491a543fb3edf34e2"
+    }
+  ],
+  "prerequisites": [
+    {
+      "id": "Erdos1052.erdos_1052.R49",
+      "path": "reductions/Erdos1052.erdos_1052.R49.lean",
+      "imports": [
+        "FormalConjectures.ErdosProblems.«1052»",
+        "Mathlib"
+      ],
+      "sha256": "850e4d256f21354b66aaf3d8baf5a89875d210bc80781436932768af42384d5d",
+      "local_git_blob": "d628ab48b4aeee19af2d6401d9ffa60f74a1756d"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1",
+      "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+      "imports": [
+        "FormalConjectures.ErdosProblems.«1052»"
+      ],
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+      "local_git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1",
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1"
+      ],
+      "sha256": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+      "local_git_blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1",
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1"
+      ],
+      "sha256": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+      "local_git_blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1",
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1"
+      ],
+      "sha256": "0ec741ce252ff123ef0a9001df9fbaa06b25b9b46366534eb39093a387d3b44b",
+      "local_git_blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379"
+    }
+  ],
+  "site_api_evidence": {
+    "h2_api": {
+      "url": "https://lefttosolve.com/api/problems/Erdos1052.erdos_1052.R49.H2",
+      "observed_at": "2026-12-04T19:56:38.008534+00:00",
+      "http_status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "r49_query": {
+      "url": "https://lefttosolve.com/api/problems?q=Erdos1052.erdos_1052.R49",
+      "observed_at": "2026-12-04T19:56:38.009320+00:00",
+      "http_status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "pending": {
+      "url": "https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2FErdos1052.erdos_1052.R49.H2.lean%2Creductions%2FErdos1052.erdos_1052.R49.H2.R1.lean%2Cproofs%2FErdos1052.erdos_1052.R49.H2.R1.H1.lean%2Cproofs%2FErdos1052.erdos_1052.R49.H2.R1.H2.lean%2Cproofs%2FErdos1052.erdos_1052.R49.H2.R1.H3.lean%2Cproofs%2FErdos1052.erdos_1052.R49.H2.R1.H4.lean&by=tharunekam",
+      "observed_at": "2026-12-04T19:56:38.009737+00:00",
+      "http_status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    }
+  },
+  "site_brief_evidence": [
+    {
+      "url": "https://lefttosolve.com/p/Erdos1052.erdos_1052.R49/agent.txt",
+      "observed_at": "2026-12-04T19:52:24.978873+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://lefttosolve.com/p/Erdos1052.erdos_1052.R49.H2/agent.txt",
+      "observed_at": "2026-12-04T19:52:24.980420+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
+}
