@@ -8,6 +8,10 @@ import subprocess
 import sys
 
 FILES = {'CanonicalDigitRun.lean': ('6de9f1f483bfa56e151ec4d28cd55f921641e787cfe6b08cd7440316abdf9724', ["A087597.DigitRun.append_digit","A087597.DigitRun.appendRun_shift","A087597.DigitRun.triangular_of_centered_square","A087597.DigitRun.infinite_of_centered_squares","A087597.DigitRun.mordell_rescale"])}
+FILES["SeparatedBlocks.lean"] = ("1973480bf30c14089a6bb8dba11adf103f179901113d30e459563154407174b2", [
+    "A087597.SeparatedBlocks.writeSuffix_value", "A087597.SeparatedBlocks.transport",
+    "A087597.SeparatedBlocks.separated"
+])
 
 
 def main():
@@ -16,7 +20,12 @@ def main():
     for name, (expected, thms) in FILES.items():
         source = Path(__file__).resolve().with_name(name)
         assert hashlib.sha256(source.read_bytes()).hexdigest() == expected
-        cmd = ['lake', 'env', 'lean', str(source)]
+        project_source = formal / name
+        project_source.write_bytes(source.read_bytes())
+        cmd = ['lake', 'env', 'lean']
+        if name == 'CanonicalDigitRun.lean':
+            cmd += ['-o', str(formal / '.lake/build/lib/lean/CanonicalDigitRun.olean')]
+        cmd.append(str(project_source))
         p = subprocess.run(cmd, cwd=formal, capture_output=True, timeout=480)
         log = p.stdout+p.stderr
         (results/(name+'.log')).write_bytes(log)
