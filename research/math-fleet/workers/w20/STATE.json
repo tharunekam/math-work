@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "current_run_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383",
-  "updated_at": "2026-12-04 09:50:17 UTC",
+  "updated_at": "2026-12-04 09:55:04 UTC",
   "claim_scope": "Exact registered force383 H2 reduction step, claimed on this worker branch; no parent-prize completion asserted.",
   "initial_findings": {
     "verified_merge_receipts": 8,
@@ -19,7 +19,7 @@
     "upstream_main_observed": "618a8ba165fb9d0097808c5bf546444d1790f289",
     "runtime": "Local scratch nearly full and no lean/lake/elan on PATH; remote math-work Actions verification template observed."
   },
-  "next_action": "Recover full with281 and official checker verdicts; if resource-limited use the preflight-tested masked branch and window bounds.",
+  "next_action": "Publish only after an accepted 512-KiB-or-smaller canonical single-file proof and exact clean-branch recheck.",
   "claim_path": "research/math-fleet/claims/w20.json",
   "proof_status": {
     "complete": false,
@@ -87,11 +87,9 @@
       "compiler_seconds": 14.648,
       "all_nine_reports_standard_axioms": true,
       "conditional_exact_signature": true,
-      "root_exclusions_pending": true,
+      "root_exclusions_pending": false,
       "official_checked": false,
-      "root_exclusions_remaining": [
-        "with281Initial"
-      ],
+      "root_exclusions_remaining": [],
       "dichotomy_probe": 47309848803
     },
     "numeric_large_leaf": {
@@ -172,7 +170,7 @@
       "active_source_sorry_count": 0,
       "full_root_math_progress": {
         "no281": "KERNEL_VERIFIED",
-        "with281": "RESEARCH_VERIFICATION_IN_PROGRESS"
+        "with281": "KERNEL_VERIFIED"
       },
       "official_run": 47307452527,
       "official_lint": {
@@ -211,7 +209,7 @@
       "fold_and_rounding_allowed_axioms": true,
       "final_symbolic_status": "KERNEL_VERIFIED"
     },
-    "sorry_count_scope": "Written placeholders in active exact candidate; full numeric roots and official verdict pending.",
+    "sorry_count_scope": "The two unconditional research root proofs and canonical reduction passed separately; written placeholders in the assembled submission: zero. Official verdict pending.",
     "symbolic_kernel": {
       "run": 47300043510,
       "exit": 0,
@@ -289,10 +287,17 @@
         "seconds": 36.142,
         "fully_verified": true
       },
-      "joined_semantics_run": 47309821710
+      "joined_semantics_run": 47309821710,
+      "dispatch_83": {
+        "run": 47310380810,
+        "exit": 0,
+        "seconds": 43.854,
+        "warnings": 0,
+        "scope": "Numerical held-out 83-state subtree, not the 1396 root or the final OMA theorem"
+      }
     },
     "with281_full_kernel": {
-      "status": "IN_PROGRESS",
+      "status": "KERNEL_VERIFIED",
       "nodes": 39903,
       "forests": 981,
       "splits": 461,
@@ -302,7 +307,23 @@
       "source_sha256": "53db960fe29c39ea971196163d03958eb73129a3a4b495c7e33a936c0d9d11f3",
       "prior_run": 47306733266,
       "prior_run_superseded": "Inherited reflexive glue goal seen in run 47306038305. Replaced with identical arithmetic and explicit reflexivity before rechecking.",
-      "run": 47307243733
+      "run": 47307243733,
+      "kernel_exit": 0,
+      "seconds": 1243.19,
+      "job": 144953436435,
+      "commit": "beba7f6c718c308dfc1de4a172cb36cc5a510b68",
+      "source_git_blob": "04f66148690a4e6e37bc18ecbf8c756cda841aed",
+      "receipt_git_blob": "f7814f15bedc7c0602f1a6302a4a04d754a0dee0",
+      "receipt_sha256": "aba60bd17fc6c22690cbc378a54837fd29755a1d1da340731626a4afede9a619",
+      "signature": "¬ FleetCertificate.Counterexample FleetCertificate.with281Initial",
+      "declaration": "FleetCertificate.ForestChunks.with281_initial_absent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compiler_stderr": "",
+      "errors": 0
     },
     "shared_price_kernel": {
       "run": 47302857887,
@@ -391,6 +412,16 @@
       "corrected_no281": "429e25e1a4c67b190fb2635e634044742d55511e3d78bee985956d5f78b6938b",
       "corrected_with281": "7167be12269acb89193006d7d1dc6efe7759935e737926bd1f9343f2f78ca67b",
       "both_driver_prepare_exit": 0
+    },
+    "research_proof_complete": true,
+    "cleaned_exact_prelude": {
+      "source_sha256": "544367fa520bcea713da7d4be6ce6c1dba28d90dc7aecd70f93e1fe1f06e9ce1",
+      "run": 47308903086,
+      "exit": 0,
+      "seconds": 65.671,
+      "observed_warnings": 0,
+      "observed_errors": 0,
+      "covered": "Canonical import, entire symbolic prelude and the first actual split; no whole-file receipt for this variant yet."
     }
   }
 }
