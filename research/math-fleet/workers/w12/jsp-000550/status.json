@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "edaa474381f769247d0541c57175a9c2cc89e47e",
+  "checkpoint_parent": "af7ad262553dbacd200864a3c759cf2ac1c5dfbd",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -37,7 +37,8 @@
     "lean/PeriodicDefect.lean",
     "lean/ExtremalDefect.lean",
     "lean/ProjectionInterval.lean",
-    "lean/FourThirdsIntegralLift.lean"
+    "lean/FourThirdsIntegralLift.lean",
+    "lean/TwoPrimePowerObstruction.lean"
   ],
   "kernel_checked_original_statement_subcase": {
     "length": 5,
@@ -115,9 +116,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "The length-five cases 4/3 and 3 are complete in mathematical/CAS scope. Cases 3/2,2,4,6,12 and the arbitrary-length original remain open. Both coefficient12 root classes survive all recorded simultaneous local tests; ratio2 retains 8 and 48 covering masks.",
+  "remaining_gap": "The original all-length conjecture is open. The length bound and density-zero exceptional-start result allow shorter sparse exceptions. Length-five coefficient cases 4/3 and 3 are complete in mathematical/CAS scope; cases 3/2,2,4,6,12 remain open. The coefficient12 class117 quartic is everywhere locally soluble; global Kummer membership is unknown. The new coefficient2 twist4 candidate is being independently reviewed and is not certified by this checkpoint.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T04:55:36.637832+00:00",
+  "saved_at_utc": "2026-12-04T05:19:58.481405+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -570,20 +571,47 @@
       "basepoint_known": false,
       "bounded_sparse_presentations_tested": 30492605,
       "bounded_search_is_insolubility_proof": false,
-      "root_reran_bounded_search": false
+      "root_reran_bounded_search": false,
+      "everywhere_locally_soluble": true,
+      "nonzero_Selmer_class": true,
+      "global_Kummer_membership": null,
+      "known_candidate_Kummer_span_dimension": 5,
+      "known_span_intersection_with_target_Selmer_dimension": 1,
+      "tested_quaternion_classes": 4,
+      "nonzero_reciprocity_obstruction_found": false,
+      "proof": "descent/sources/c/ratio12/ANCHORLESS_SELMER.md",
+      "partner_tests": "descent/sources/c/ratio12/partner29/POINTED_PARTNER.md"
     },
     "proof": "descent/sources/c/ratio12/MIXED_SIEVE.md",
     "strong_witnesses": "descent/sources/search2/ratio12/odd2/BAD_PRIME_LIFTS.md"
   },
   "active_research_subtasks": [
-    "ratio2 twist4 rational Jacobian",
-    "coefficient12 global arithmetic obstruction",
-    "original all-length structural audit"
+    "coefficient2 twist4 candidate independent review and complementary twist",
+    "original all-length product correlations",
+    "coefficient12 global Selmer partner"
   ],
   "sieve_reproduction_archive": {
     "file": "reproduction/sieve-sources.tar.gz",
     "sha256": "306ac4377b35dae5ff23e2f32c7931c2eaa56a2b8d77f96ade7213f7a9f7417c",
     "manifest": "reproduction/SIEVE_MANIFEST.json",
     "members": 313
+  },
+  "all_length_new_restrictions": {
+    "premise": "M(m,k) divides M(n,k), k>0, n+k<=m",
+    "length_bound": "For every eta>0 and sufficiently large m, k<m^(11/24+eta)",
+    "exceptional_later_starts": "E(T)=O(T/(log T)^(1/100))",
+    "uniform_in_earlier_start_and_length": true,
+    "effective_height_threshold": null,
+    "asymptotic_proofs_lean_checked": false,
+    "determinant_obstruction_kernel_checked": true,
+    "determinant_root_clean_replay": false,
+    "priority_claimed": false,
+    "proof": "all-length/CHECKPOINT_NINE.md"
+  },
+  "original_pairing_reproduction_archive": {
+    "file": "reproduction/original-and-pairing-sources.tar.gz",
+    "sha256": "c6aa0ffc1d5b0958f2a9f6013965652d4b96c49a5759d528a0cffbab9c0ddb71",
+    "manifest": "reproduction/ORIGINAL_PAIRING_MANIFEST.json",
+    "members": 87
   }
 }

@@ -1,5 +1,12 @@
 # Jacobian and elliptic descent certificates
 
+## Latest checkpoint
+
+Read [checkpoint nine](CHECKPOINT_NINE_REVIEW.md) for all-length asymptotic restrictions,
+the additional exact Lean obstruction, and the coefficient-twelve global gap.
+The original remains open. Earlier checkpoints below retain their historical scope.
+
+
 ## Current checkpoint
 
 Read [the checkpoint-eight review](CHECKPOINT_EIGHT_REVIEW.md) for the corrected

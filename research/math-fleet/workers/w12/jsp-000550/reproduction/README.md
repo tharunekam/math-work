@@ -63,3 +63,23 @@ Extract `descent-sources.tar.gz` over the earlier four archives. All entries are
 ## Corrected covering sieve and local feasibility
 
 Extract `sieve-sources.tar.gz` after the earlier five archives. `SIEVE_MANIFEST.json` binds its entries. The sources are also visible under `../descent/sources/`. The archive contains actual root replays, the finite-field correction audit, the two complete simultaneous coefficient12 witnesses, and the precise remaining global obligations. No new complete coefficient or original solution is claimed.
+
+## All-length restrictions and coefficient-twelve partner tests
+
+Extract `original-and-pairing-sources.tar.gz` after the earlier six archives.
+`ORIGINAL_PAIRING_MANIFEST.json` binds every member. The sources are also visible
+under `../descent/sources/`. The analytic proofs cite published inputs; they
+are not represented as Lean proofs. The exact new determinant lemma is under
+`../lean/TwoPrimePowerObstruction.lean`. For its clean-source replay, from the
+packet root run:
+
+```sh
+python3 descent/sources/search2/original-gap-audit/replay_lean.py \
+  --runner reproduction/run_lean.py --transport lean/Transport.lean
+```
+
+This rebuilds Transport before checking the new theorem. The runner respects
+the shared runtime lock. An exit 75 is a busy runtime and supplies no proof
+verdict. Each coefficient-twelve note gives a complete GP command and expected
+stdout. Root receipts record actual independent runs with empty stderr.
+The previous checkpoint publication receipt is included as well.

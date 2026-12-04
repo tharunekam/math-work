@@ -1,0 +1,12 @@
+ctSaved=eNorm;eNorm=ecNext;
+Sorig=genNext[1];Sgen=genNext[2];
+ctP=genNext;ctBuild();
+if(vector(3,k,#ctHalf(ctPts[k+1]))!=[0,0,2],error("unexpected halving pattern"));
+ctP[2]=ctHalf(ctPts[4]);ctBuild();
+if(vecmax(vector(3,k,#ctHalf(ctPts[k+1]))),error("class-29 subgroup not two-saturated"));print("NEW29 HALVING ",[0,0,0]);
+pHalf29=ctP[2];aHalf29=offNext(datNext,pHalf29);
+if(#nfroots(pairnf,x^2-subst(Vpair,x,aHalf29)/datNext[2])!=2,error("incorrect control abscissa"));
+chi29=de117/de29;
+if(!issquare(nfeltnorm(pairnf,chi29)),error("relative norm not square"));
+print("NEW29 ABSCISSA ",[poldegree(minpoly(aHalf29)),nfeltnorm(pairnf,aHalf29),nfeltsign(pairnf,chi29)]);
+for(i=1,#sNext,my(p=sNext[i],P=idealprimedec(pairnf,p),bits=vector(#P,j,my(pr=P[j],u=nfbasistoalg(pairnf,pr[2]),r=nfmodprinit(pairnf,pr),un);if(p==2,un=idealstar(pairnf,idealpow(pairnf,pr,2*pr[3]+1),1,2));ctSqBM(chi29,pr,u,un,r)));print("NEW29 SPLIT ",[p,bits]));

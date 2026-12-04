@@ -22,26 +22,23 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-The [checkpoint-eight review](descent/CHECKPOINT_EIGHT_REVIEW.md) records the
-corrected ratio-two covering sieve, the coefficient-four boundary obstruction,
-and the complete tested local constraints for coefficient twelve.
+The [checkpoint-nine review](descent/CHECKPOINT_NINE_REVIEW.md) records two
+new restrictions valid at all lengths: k<m^(11/24+eta) for every fixed eta>0
+and sufficiently large later start m, and E(T)=O(T/(log T)^(1/100)) for the
+number of exceptional later starts. These written proofs use published
+analytic estimates. Their exact two-prime-power determinant lemma is the
+28th kernel-checked Lean research source. Neither bound excludes all cases.
 
-Ratio two retains 8 and 48 covering masks. Independent finite-field
-implementations and the actual overlapping solution verify the corrected
-filter. The earlier exploratory counts 4 and 32 were wrong and are superseded.
-Neither twist has a complete rational-point classification.
+For coefficient twelve, the class-117 quartic is everywhere locally soluble.
+The five constructed candidate Kummer classes yield no independent partner
+in its Selmer group, and the four tested quaternion classes give no obstruction.
+Global solubility is unresolved. Exact outputs and independent root replays
+are saved in the descent packet.
 
-Coefficient twelve has certified rational Jacobian rank six and verified
-saturation at all primes through 31, but both original squareclasses survive
-the combined local tests modulo 1,606,651,200. Its known rank-two elliptic
-saturation is classified for one class; a global rank upper bound is missing.
-The other class has no known base point in this checkpoint.
-
-The active research subtasks address the ratio-two twist-four Jacobian,
-coefficient-twelve arithmetic, and the original all-length structure. These
-are three disjoint obligations within this one claim. The detailed sources,
-independent implementations, actual checker receipts and remaining gaps are
-preserved in [the descent packet](descent/README.md).
+The coefficient-two twist-four candidate is undergoing independent review.
+It is not certified in this checkpoint. The coefficient-two complementary
+twist and the other remaining ratios are open. The complete coefficient
+4/3 and 3 proofs remain unchanged. No second original is claimed.
 
 ## Checked results retained
 
