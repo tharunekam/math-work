@@ -100,4 +100,34 @@ theorem asInverse_boundary_iff {x b : K} (h : x=0 ∨ x=1) :
   · rw [asInverse_boundary_pair.1,eq_comm]
   · rw [asInverse_boundary_pair.2,eq_comm]
 
+/-- The Artin–Schreier subfield criterion, directly inside the canonical
+quadratic extension, avoids choosing an embedding between two GaloisField types. -/
+theorem as_exists_fixed_root_iff {m : ℕ} (hm : 0<m) {c : GaloisField 2 (m+m)}
+    (hc : c^(2^m)=c) :
+    (∃ y : GaloisField 2 (m+m), y^(2^m)=y ∧ y^2+y=c) ↔ asTraceSum m c=0 := by
+  constructor
+  · rintro ⟨y,hy,rfl⟩
+    rw [asTraceSum_artinSchreier,hy,CharTwo.add_self_eq_zero]
+  · intro htr
+    obtain ⟨y,hy⟩ := (galoisField_artinSchreier_iff (n:=m+m) (by omega) c).mpr
+      (asTraceSum_double_of_fixed hc)
+    have hyadd : y^(2^m)+y=0 := by rw [←asTraceSum_artinSchreier,hy,htr]
+    exact ⟨y,CharTwo.add_eq_zero.mp hyadd,hy⟩
+
+/-- The interior base pair is produced inside the exact same field as the
+circle lifts. Both inputs are Frobenius-fixed and the unique pair at this
+output, except for the extra boundary pair at b=1. -/
+theorem asInverse_fixed_pair_of_trace_zero {m : ℕ} (hm : 0<m) {b : GaloisField 2 (m+m)}
+    (hb : b≠0) (hfix : b^(2^m)=b) (htr : asTraceSum m b⁻¹=0) :
+    ∃ t : GaloisField 2 (m+m), t^(2^m)=t ∧ (t+1)^(2^m)=t+1 ∧ t≠0 ∧ t+1≠0 ∧
+      t⁻¹+(t+1)⁻¹=b ∧ ∀ x : GaloisField 2 (m+m),
+        x≠0 → x+1≠0 → x⁻¹+(x+1)⁻¹=b → x=t ∨ x=t+1 := by
+  have hc : (b⁻¹)^(2^m)=b⁻¹ := by rw [inv_pow,hfix]
+  obtain ⟨t,ht,he⟩ := (as_exists_fixed_root_iff hm hc).mpr htr
+  obtain ⟨ht0,ht1⟩ := as_nonzero_root_interior (inv_ne_zero hb) he
+  refine ⟨t,ht,?_,ht0,ht1,(asInverse_interior_iff ht0 ht1).mpr he,?_⟩
+  · rw [add_pow_char_pow,one_pow,ht]
+  · intro x hx hy e
+    exact as_quadratic_same_pair (((asInverse_interior_iff hx hy).mp e).trans he.symm)
+
 end MathFleet.W23.A401119
