@@ -1,0 +1,9 @@
+function certify(){
+const D=152551,seeds=[[54,17,1],[55,24,1],[226,225,1],[705,668,7]],mod=(x,p)=>(x%p+p)%p,N=432n*BigInt(D)**2n;for(let [a,b,c] of seeds)if(a**3-b**3!==D*c**3)throw Error("seed");let r=21582n;if(!(r**3n<N&&N<(r+1n)**3n))throw Error("2 torsion");
+let missing=new Set(Array.from({length:15},(_,i)=>i+1)),rows=[];
+for(let p of [73,79,139,211,241,277,337,379,397,439,457,487]){if(D%p===0||seeds.some(q=>q[2]%p===0))continue;let k=Number(N%BigInt(p)),roots=Array.from({length:p},(_,i)=>i).filter(x=>x*x*x%p===k);if(roots.length!==3)continue;let inv=x=>{x=mod(x,p);for(let j=1;j<p;j++)if(x*j%p===1)return j;throw Error("inverse")};let add=(P,Q)=>{if(!P)return Q;if(!Q)return P;let [x,y]=P,[u,v]=Q;if(x===u&&mod(y+v,p)===0)return null;let m=x===u?mod(3*x*x*inv(2*y),p):mod((v-y)*inv(u-x),p),X=mod(m*m-x-u,p),Y=mod(m*(x-X)-y,p);return [X,Y]};let sq=new Map();for(let y=0;y<p;y++){let q=y*y%p;if(!sq.has(q))sq.set(q,[]);sq.get(q).push(y)}let doubles=new Set(["O"]),order=1;for(let x=0;x<p;x++)for(let y of sq.get(mod(x*x*x-k,p))||[]){order++;let q=add([x,y],[x,y]);doubles.add(q?q.join(","):"O")}if(order!==4*doubles.size)throw Error("doubling quotient");
+let points=seeds.map(([a,b,c])=>{let S=a*a+a*b+b*b,x=mod(mod(12*S,p)*inv(c*c),p),y=mod(mod(36*S*(a+b),p)*inv(c*c*c),p);if(mod(y*y-x*x*x+k,p))throw Error("point");return [x,y]});let excluded=[];for(let i=1;i<16;i++){let q=null;for(let j=0;j<4;j++)if(i&(1<<j))q=add(q,points[j]);if(!doubles.has(q?q.join(","):"O")){excluded.push(i);missing.delete(i)}}rows.push({p,order,doubleImage:doubles.size,points,excluded});if(!missing.size)break}
+if(missing.size)throw Error("rank4 certificate incomplete");
+return {D,seeds,N:String(N),cubeBracket:[String(r),String(r+1n)],rows,missing:[...missing],certifiedRank4:true};
+}
+console.log(JSON.stringify(certify(),null,2));

@@ -1,0 +1,7 @@
+# Rank-four lower bound on the twist D=152551
+
+The third checkpoint-28 fiber is not a distinct twist: 4118877=27*152551. After dividing its coordinates by 3, its third seed is S=(178:-115:3)=Q−R, where Q=(55:-24:1), R=(226:-225:1) on A³+B³=152551 C³. Direct chord addition gives that identity. The two rank-three boxes therefore use different bases of the same subgroup (their mixed graph overlap is not independent-twist evidence).
+
+A new denominator search gives T=(705:-668:7), and the exact finite-field doubling certificate in rank4.json shows P=(54:-17:1), Q, R, T are independent modulo torsion. On E:y²=x³−432D² the rational 2-torsion is trivial because the constant 432D² lies strictly between 21582³ and 21583³. Thus rational torsion has odd order. Every nonzero binary subset sum of the four seeds has nonzero image in E(F_p)/2E(F_p) for at least one of the certificate primes. A primitive integral dependence modulo torsion would yield a nonzero binary subset sum divisible by 2 in E(Q), impossible after good reduction. This proves rank at least four, not a full basis or saturation.
+
+The denominator enumeration is exhaustive for positive a>b, primitive gcd(a,b,c)=1, 1≤c≤1500 on the two twists. Put h=a−b, s=a+b; then h divides D c³, h³<D c³ and 3s²=4Dc³/h−h², with s>h and s≡h mod2. Enumerate divisors within the bound, test exact square brackets and verify the cubic equation. The rank certificate independently uses full finite-field doubling images instead of Kummer signatures. No root solution is asserted.
