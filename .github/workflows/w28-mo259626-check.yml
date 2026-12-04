@@ -1,0 +1,113 @@
+name: w28 polynomial distribution verification
+on:
+  push:
+    branches: [research/math-fleet/w28]
+    paths: [research/math-fleet/workers/w28/mo259626/verifier/request.json]
+permissions:
+  contents: read
+concurrency:
+  group: w28-polynomial-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w28'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      DRIVER: evidence/research/math-fleet/workers/w28/mo259626/verifier/verify.py
+    steps:
+      - name: Read immutable w28 inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w28/mo259626
+            research/math-fleet/workers/w28/runs/20261204T1907Z-mo259626
+      - name: Read the official checker and catalog
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 8c63e18ba679f06c9395c9fe6d7a8a3d08d3799d
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            statements
+      - name: Read the registered mathematical environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the reviewed driver and candidate blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          printf '%s  %s\n' 81a8f923d41c696f0662f469b9e678fb75ba269f8d5b55cbe2b66329ff857f1f "$DRIVER" | sha256sum -c -
+          python3 -I "$DRIVER" stage
+          slots="$(python3 -I "$DRIVER" slots)"
+          printf 'W28_SLOTS=%s\n' "$slots" >> "$GITHUB_ENV"
+          for slot in $slots; do
+            W28_SLOT="$slot" python3 -I "$DRIVER" prepare
+          done
+      - name: Install the pinned compiler on the disposable runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -B1 "$RUNNER_TEMP" >results/disk-before.txt
+          # Only clean unrelated preinstalled toolchains on this disposable standard runner.
+          if (( $(df --output=avail -B1 "$RUNNER_TEMP" | tail -1) < 24000000000 )); then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          fi
+          if ! command -v bwrap >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+          fi
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --show-error --silent --location --retry 2 --max-time 600 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          lean --version | tee results/compiler.txt
+          grep -F 'version 4.33.1,' results/compiler.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/compiler.txt
+      - name: Test the isolated compiler and candidate mounts before cache restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          for slot in $W28_SLOTS; do
+            W28_SLOT="$slot" python3 -I "$DRIVER" preflight
+          done
+      - name: Restore Mathlib and build the registered module
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lake exe cache get) >results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          # Compile only the official module and its dependencies, before processing submitted Lean.
+          (cd formal && timeout 3000 lake build OMAStatements.S_mo_259626) >results/trusted-build.log 2>&1
+          df -B1 "$RUNNER_TEMP" >results/disk-after-restore.txt
+      - name: Check the candidate offline with no credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          status=0
+          for slot in $W28_SLOTS; do
+            if ! W28_SLOT="$slot" python3 -I "$DRIVER" check; then status=1; fi
+          done
+          exit "$status"
+      - name: Preserve receipts and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-mo259626-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
