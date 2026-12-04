@@ -11,11 +11,12 @@ if forbidden.search(source.read_text()):
 if "declaration uses `sorry`" in output or "sorryAx" in output:
     sys.exit(f"{source}: proof hole reported by Lean")
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-for line in output.splitlines():
-    if "depends on axioms:" in line:
-        match = re.search(r"depends on axioms: \[([^\]]*)\]$", line)
-        if match is None:
-            sys.exit(f"{source}: incomplete axiom audit: {line}")
-        actual = {item.strip() for item in match.group(1).split(",") if item.strip()}
-        if actual - allowed:
-            sys.exit(f"{source}: unapproved axiom set {sorted(actual - allowed)}")
+markers = list(re.finditer(r"depends on axioms:", output))
+for marker in markers:
+    match = re.match(r"\s*\[([^\[\]]*)\]", output[marker.end():])
+    if match is None:
+        sys.exit(f"{source}: incomplete axiom audit")
+    actual = {item.strip() for item in match.group(1).split(",") if item.strip()}
+    if actual - allowed:
+        sys.exit(f"{source}: unapproved axiom set {sorted(actual - allowed)}")
+print(f"Axiom audit passed for {source.name}")
