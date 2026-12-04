@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "review-a280430-20261204-0040",
-  "updated_at": "2026-12-04T19:33:22Z",
+  "updated_at": "2026-12-04T19:41:13Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -41,7 +41,7 @@
     "last_observed_utc": "2026-12-04T18:32:55Z",
     "last_observed_status": "Open, unchanged proposal; no reviews, comments, CI runs or admission. Earliest minimum age remains 2026-12-06T02:17:22Z."
   },
-  "next_action": "Complete the mo-259626 publisher intake and follow the exact proof to canonical landing; Erdős50 remains under its own research claim and unresolved.",
+  "next_action": "Follow the existing publisher's priority check and observed receipt or upstream PR, then verify canonical proof bytes before complete. Do not create a parallel submission. Continue the separately leased unresolved Erdős50 research.",
   "claim_policy": "Current explicit user allocation uses next unused wNN branch, with exact target ownership separately fenced. Other workers' branches and active claims remain untouched.",
   "completed_reconciliation": {
     "oeis-a101406.R1.H1": "99153112608ca65fb0fdb48744200525116405f3",
@@ -54,9 +54,9 @@
   "official_checked": false,
   "merged": false,
   "operations_heartbeat": {
-    "commit": "75ae131365030c3834913ad6e8d52ab31b90ab51",
+    "commit": "3efe991484ca0de3c781ca893cb6062d7e325af1",
     "generation": 2,
-    "expires_at": "2026-12-04T20:56:14Z"
+    "expires_at": "2026-12-04T21:05:50Z"
   },
   "public_desk_renewal": {
     "status": "blocked",
@@ -111,17 +111,37 @@
       "generation": 1,
       "claim_commit": "32e29f2636a68f7611b8f187c14de2385d5ead5a",
       "checkpoint_path": "research/math-fleet/workers/w28/runs/20261204T1907Z-mo259626/STATE.json",
-      "status": "official_checked",
+      "status": "READY_FOR_PUBLISH",
       "official_checked": true,
       "merged": false,
-      "credit": "Ordinary proof and statement by @RGerhardt-Pressmind; full Lean formalization underway.",
+      "credit": "Ordinary argument and statement by @RGerhardt-Pressmind; complete Lean formalization by @tharunekam, officially accepted.",
       "proof_sha256": "e70c52e2d1123de1c1ddf0ece52f2a586a0c8974c886582aa3f31aefec9ce11b",
       "first_run": "https://github.com/tharunekam/math-work/actions/runs/47407111432",
-      "component_result": "ValueGaps and full LocalBound implication passed exact independent type and axiom checks. Geometry's single tactic failure repaired; complete root awaits official check.",
+      "component_result": "Full assembled root officially accepted; no remaining proof obligations for the registered conjunction.",
       "verdict_ref": "research/math-fleet/workers/w28/runs/20261204T1907Z-mo259626/verdict.json",
       "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47408477812",
       "independent_review": "PASS",
-      "next": "Supported dynamic publisher intake and upstream landing"
+      "next": "Follow the existing publisher's priority check and observed receipt or upstream PR, then verify canonical proof bytes before complete. Do not create a parallel submission.",
+      "publisher_intake": {
+        "repository": "tharunekam/math-work",
+        "pull_request": 169,
+        "url": "https://github.com/tharunekam/math-work/pull/169",
+        "head": "6edb71a69bfc24158f5d430e5433a26332c3c28f",
+        "base": "742e1e94a88ad5c13f63f27e6e36bb946710ba39",
+        "merge_commit": "bb6ea2542805285800e01e401d46c62f47ebc125",
+        "merged_at": "2026-12-04T19:39:13Z",
+        "changed_files": [
+          "verification/oma-publication/proofs/mo-259626.lean",
+          "verification/oma-publication/receipts/mo-259626.json",
+          "verification/oma-publication/ready.json"
+        ],
+        "manifest_blob": "df79c203693d02e79af515a09e25abc3b9005c2c",
+        "old_rows_preserved": 49,
+        "new_rows": 1,
+        "upstream_merged": false
+      },
+      "research_lease_released": true,
+      "ready_commit": "481f06e8197a0cf3bc9c477f1ae3c168edd41598"
     }
   }
 }
