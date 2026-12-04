@@ -1,0 +1,22 @@
+name: JSP801 support-four exact inventory audit
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-support-four-audit-g9]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify exact inventory and hashes
+        run: |
+          set -euo pipefail
+          git init /tmp/research
+          cd /tmp/research
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin 80c2618939e8324e351cb474e40d65feba168cc3
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-pair-complement-four
+          python3 --version
+          python3 check_inventory.py
+          sha256sum check_inventory.py
