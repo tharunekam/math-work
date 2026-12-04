@@ -9,10 +9,12 @@ def fac(n):
         d=3 if d==2 else d+2
     if n>1: out[n]=out.get(n,0)+1
     return out
+
 def tau(n):
     z=1
     for v in fac(n).values():z*=v+1
     return z
+
 def oddpart(n):
     while n%2==0:n//=2
     return n
