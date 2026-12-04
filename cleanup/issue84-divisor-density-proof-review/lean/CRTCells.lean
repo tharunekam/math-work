@@ -48,15 +48,23 @@ theorem cellDensity_mul {m n : ℕ} [NeZero m] [NeZero n] (h : m.Coprime n)
     cellDensity (m * n) (fun x => P ((ZMod.chineseRemainder h x).1) ∧
       Q ((ZMod.chineseRemainder h x).2)) = cellDensity m P * cellDensity n Q := by
   classical
+  -- Nat.card is independent of the Fintype chosen for the subtype predicate.
+  have hcount :
+      Nat.card {x : ZMod (m * n) // P ((ZMod.chineseRemainder h x).1) ∧
+        Q ((ZMod.chineseRemainder h x).2)} =
+      Nat.card {x : ZMod m // P x} * Nat.card {y : ZMod n // Q y} := by
+    simpa only [Nat.card_prod] using Nat.card_congr (cellsEquiv h P Q)
   unfold cellDensity
-  rw [card_cells h P Q]
-  simp only [Nat.cast_mul]
-  rw [div_mul_div_comm]
+  simp only [← Nat.card_eq_fintype_card, hcount, Nat.cast_mul]
+  exact (div_mul_div_comm _ _ _ _).symm
 
 theorem cells_natCast {m n : ℕ} (h : m.Coprime n) (k : ℕ) :
     ZMod.chineseRemainder h (k : ZMod (m * n)) =
       ((k : ZMod m), (k : ZMod n)) := by
-  simpa using map_natCast (ZMod.chineseRemainder h) k
+  calc
+    ZMod.chineseRemainder h (k : ZMod (m * n)) = (k : ZMod m × ZMod n) :=
+      map_natCast (ZMod.chineseRemainder h) k
+    _ = ((k : ZMod m), (k : ZMod n)) := by first | rfl | ext <;> simp
 
 end
 

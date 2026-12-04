@@ -7,7 +7,7 @@ namespace A071324.PrimeShell
 open Finset
 
 theorem smoothPart_pos (Y n : ℕ) : 0 < smoothPart Y n :=
-  prod_pos fun p hp => pow_pos (mem_filter.mp hp).2.pos _
+  prod_pos fun _ hp => pow_pos (mem_filter.mp hp).2.pos _
 
 theorem factorization_smoothPart (Y n q : ℕ) :
     (smoothPart Y n).factorization q =
@@ -42,7 +42,6 @@ theorem smoothPart_eq_iff_on_primes {Y n S : ℕ} (hS : smoothPart Y S = S) :
       _ = S := hS
 
 theorem smoothPart_idem (Y n : ℕ) : smoothPart Y (smoothPart Y n) = smoothPart Y n := by
-  unfold smoothPart at 1
   change (∏ p ∈ primesBetween 0 Y, p ^ (smoothPart Y n).factorization p) =
     ∏ p ∈ primesBetween 0 Y, p ^ n.factorization p
   apply prod_congr rfl
@@ -77,7 +76,7 @@ theorem inValuationCell_periodic (Y S : ℕ) :
   apply propext
   have hd {d : ℕ} (h : d ∣ valuationCellModulus Y S) :
       (d ∣ n + valuationCellModulus Y S) ↔ d ∣ n := by
-    exact dvd_add_left h
+    exact (Nat.dvd_add_iff_left h).symm
   have powers (p : ℕ) (hp : p ∈ primesBetween 0 Y) :
       p ^ (S.factorization p + 1) ∣ valuationCellModulus Y S :=
     dvd_prod_of_mem _ hp
@@ -138,7 +137,7 @@ theorem dvd_iff_single_shell {Y Z d n q : ℕ} (hd : 0 < d) (hz : d ≤ Z) (hn :
   by_cases hsmall : p ≤ Y
   · have hgood : p ∈ primesBetween 0 Y := mem_filter.mpr ⟨mem_Ioc.mpr ⟨hprime.pos, hsmall⟩, hprime⟩
     have hne : p ≠ q := by omega
-    simp [hgood, hne, Ne.symm hne]
+    simp [hgood, hne]
   · have hno : p ∉ primesBetween 0 Y := by
       intro h
       exact hsmall (mem_Ioc.mp (mem_filter.mp h).1).2
@@ -148,7 +147,7 @@ theorem dvd_iff_single_shell {Y Z d n q : ℕ} (hd : 0 < d) (hz : d ≤ Z) (hn :
     by_cases he : p = q
     · subst p
       simp [hno]
-    · simp [hno, he, Ne.symm he]
+    · simp [hno, he]
 
 /-- The larger-prime factors are unrestricted in both shell predicates. -/
 def shellZero (Y Z n : ℕ) : Prop :=

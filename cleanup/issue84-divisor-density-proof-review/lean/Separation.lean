@@ -27,7 +27,9 @@ theorem normalized_close_of_dvd_agree {Z n s : ℕ} (hZ : 0 < Z)
   rw [abs_sub_comm (cutoff Z s) (normalizedValue s)] at tr
   change |normalizedValue n - cutoff Z s| ≤ _ at a
   change |normalizedValue s - cutoff Z s| ≤ _ at b
-  linarith
+  calc
+    _ ≤ 1 / (Z : ℝ) + 1 / (Z : ℝ) := tr.trans (add_le_add a b)
+    _ = 2 / (Z : ℝ) := by ring
 
 private theorem normalized_close_shell {V n s : ℕ} (hV : 0 < V)
     (hn : 0 < n) (hs : 0 < s) (h : AgreesThrough (32*V) n s) :
@@ -38,7 +40,8 @@ private theorem normalized_close_shell {V n s : ℕ} (hV : 0 < V)
     _ = shellUnit V := by
       have hv : (V : ℝ) ≠ 0 := by exact_mod_cast hV.ne'
       simp only [shellUnit, Nat.cast_mul, Nat.cast_ofNat]
-      field_simp [hv] <;> ring
+      field_simp [hv]
+      ring
 
 theorem shell_prime_gap {V s p : ℕ} (hV : 0 < V) (hs : 0 < s)
     (hp : p.Prime) (hsp : s < p) (hpV : p ≤ V) :
@@ -52,7 +55,8 @@ theorem shell_prime_gap {V s p : ℕ} (hV : 0 < V) (hs : 0 < s)
   calc
     8 * shellUnit V = (1/2 : ℝ) / (V : ℝ) := by
       unfold shellUnit
-      field_simp [hv] <;> ring
+      field_simp [hv]
+      ring
     _ ≤ (1/2 : ℝ) / (p : ℝ) := div_le_div_of_nonneg_left (by norm_num) hp' hpV'
     _ ≤ _ := div_le_div_of_nonneg_right (normalized_bounds hs).1 hp'.le
 

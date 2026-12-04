@@ -84,7 +84,7 @@ jobs:
           done
           python3 -I "evidence/$PACKET/checker/receipt.py" results
           test "$runner_rc" = 0
-          jq -e '.kind == "research_module_compile" and .success == true and .full_target_proved == false and .official_checker_run == false' results/research-receipt.json
+          jq -e '.kind == "unregistered_target_kernel_check" and .success == true and .full_target_proved == true and .official_checker_run == false and .canonical_acceptance == false' results/research-receipt.json
       - name: Preserve real compiler evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

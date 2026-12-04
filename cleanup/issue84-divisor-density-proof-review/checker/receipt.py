@@ -18,6 +18,12 @@ expected_lines = {}
 for name in manifest['declarations']:
     audit_source += ['#check ' + name, '#print axioms ' + name]
     expected_lines[name] = len(audit_source)
+audit_source += ['', 'example : A071324.MedianConjecture := A071324.median']
+expected_target = {'declaration':'A071324.median','proposition':'A071324.MedianConjecture','statement_sha256':'ff3bd03c574cdebd29d672194cf938ddbfe02a645af61c44eb1f7aa4eb69b0ff'}
+if manifest.get('full_target') != expected_target or hashlib.sha256((root/'A071324Statement.lean').read_bytes()).hexdigest() != expected_target['statement_sha256']:
+    problems.append('Frozen full target binding mismatch')
+if 'A071324.median' not in manifest['declarations']:
+    problems.append('Full theorem omitted from axiom audit')
 if (root / 'DivisorDensityAudit.lean').read_bytes() != ('\n'.join(audit_source)+'\n').encode() or lines != expected_lines:
     problems.append('Audit source or location binding mismatch')
 
@@ -69,7 +75,7 @@ try:
 except (OSError, ValueError):
     runner = None
     problems.append('Missing runner exit')
-receipt = {'kind':'research_module_compile', 'full_target_proved':False, 'official_checker_run':False,
+receipt = {'kind':'unregistered_target_kernel_check', 'full_target_proved':not problems, 'official_checker_run':False, 'canonical_acceptance':False, 'statement_registered':False, 'full_target':expected_target,
     'evidence_commit':(root/'evidence-commit.txt').read_text().strip(),
     'modules':manifest['modules'], 'results':results, 'axioms':axioms, 'runner_rc':runner,
     'success':not problems, 'problems':problems}

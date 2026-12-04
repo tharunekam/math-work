@@ -9,6 +9,11 @@ import sys
 
 source, manifest_path, formal, results = map(Path, sys.argv[1:])
 manifest = json.loads(manifest_path.read_text())
+expected_target = {'declaration':'A071324.median','proposition':'A071324.MedianConjecture','statement_sha256':'ff3bd03c574cdebd29d672194cf938ddbfe02a645af61c44eb1f7aa4eb69b0ff'}
+if manifest.get('full_target') != expected_target:
+    raise SystemExit('Full target binding mismatch')
+if hashlib.sha256((source/'A071324Statement.lean').read_bytes()).hexdigest() != expected_target['statement_sha256']:
+    raise SystemExit('Original statement changed')
 results.mkdir(parents=True, exist_ok=True)
 names = []
 for entry in manifest['modules']:
@@ -32,6 +37,7 @@ for declaration in declarations:
     lines.append('#check ' + declaration)
     lines.append('#print axioms ' + declaration)
     audit_lines[declaration] = len(lines)
+lines += ['', 'example : A071324.MedianConjecture := A071324.median']
 data = ('\n'.join(lines) + '\n').encode()
 (formal / 'DivisorDensityAudit.lean').write_bytes(data)
 (results / 'DivisorDensityAudit.lean').write_bytes(data)
