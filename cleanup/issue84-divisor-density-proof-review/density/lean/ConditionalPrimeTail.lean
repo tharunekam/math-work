@@ -24,7 +24,15 @@ theorem periodMean_dvd (p : ℕ) (hp : 0 < p) :
       exact (not_le_of_gt hn) (Nat.le_of_dvd (Nat.pos_of_ne_zero h) hdiv)
     · rintro rfl
       exact ⟨hp, dvd_zero _⟩
-  simp [periodMean, periodCount, he]
+  have hc : periodCount (fun n : ℕ => p ∣ n) p = 1 := by
+    calc
+      _ = ((range p).filter (fun n => p ∣ n)).card := by
+        unfold periodCount
+        apply congrArg Finset.card
+        ext n
+        simp only [mem_filter]
+      _ = 1 := by rw [he, card_singleton]
+  simp only [periodMean, hc, Nat.cast_one]
 
 theorem tendsto_weightedMean_window {F : ℕ → Prop} {m Z T : ℕ} (hm : 0 < m)
     (hper : Function.Periodic F m) (hsupport : ∀ p : ℕ, p.Prime → Z < p → m.Coprime p) :
@@ -41,7 +49,7 @@ theorem tendsto_weightedMean_window {F : ℕ → Prop} {m Z T : ℕ} (hm : 0 < m
   have ht : Tendsto (fun N => ∑ p ∈ primesBetween Z T,
       ((1 : ℝ)/p) * freq (fun n => F n ∧ p ∣ n) N) atTop
       (𝓝 (∑ p ∈ primesBetween Z T, ((1 : ℝ)/p) * (periodMean F m * (1/p)))) :=
-    tendsto_finset_sum _ hi
+    tendsto_finsetSum _ hi
   have he : (∑ p ∈ primesBetween Z T, ((1 : ℝ)/p) * (periodMean F m * (1/p))) =
       periodMean F m * ∑ p ∈ primesBetween Z T, ((1 : ℝ)/p) * (1/p) := by
     rw [mul_sum]

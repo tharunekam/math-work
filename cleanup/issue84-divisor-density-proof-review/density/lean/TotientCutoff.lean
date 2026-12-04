@@ -73,8 +73,15 @@ theorem totientCutoff_sub_ratio_bounds {n : ℕ} (hn : 0 < n) (Z : ℕ) :
   let large := n.primeFactors.filter (Z < ·)
   have he : n.primeFactors = small ∪ large := by
     ext p
-    simp only [small,large,mem_union,mem_filter]
-    omega
+    constructor
+    · intro hp
+      by_cases h : p ≤ Z
+      · exact mem_union_left _ (mem_filter.mpr ⟨hp,h⟩)
+      · exact mem_union_right _ (mem_filter.mpr ⟨hp,lt_of_not_ge h⟩)
+    · intro hp
+      rcases mem_union.mp hp with h | h
+      · exact (mem_filter.mp h).1
+      · exact (mem_filter.mp h).1
   have hd : Disjoint small large := by
     apply Finset.disjoint_left.mpr
     intro p hp hq
