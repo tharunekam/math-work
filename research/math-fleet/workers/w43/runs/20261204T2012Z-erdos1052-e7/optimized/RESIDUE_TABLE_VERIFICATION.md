@@ -1,0 +1,7 @@
+# Finite residue table verified by Lean
+
+The frozen integer certificate uses modulus 1155, a common denominator 348364800, and the 480 unit residues. The 1155 entries are stored in 21 groups of 55 for bounded lookup. For each unit residue, the Boolean checker verifies the coefficient upper bound, the small multiplier cutoff guard, and every permitted even multiplier below 16 whose successor is also a unit. On other residues it checks that the stored numerator is zero. These are precisely the finite integer inequalities required by the proposed potential. It also checks the block lengths.
+
+The final check passed in 19.700 seconds, peak 2002956 KiB, with ordinary `decide +kernel`. The source SHA256 is c352aba38c61dfdd20f7f98cf1c5b14e2c6c7b435be328eea9ebd2991f19e01c. Recursive audit of table_checked lists only propext and Quot.sound. The pointwise API `row_checked r hr` covers every r < 1155. This does not yet prove the interpretation for prime paths or supply a search certificate.
+
+Three previous failed attempts and complete logs are retained: monolithic dense-list proof exceeded the kernel memory cap; the dense lookup remained too costly after splitting the proof into blocks; indexed chunks reduced that cost, but the final Boolean conjunction wrapper used the wrong API. The final wrapper rewrites the equality with Bool.and_eq_true. None of the failed attempts is a passing receipt.

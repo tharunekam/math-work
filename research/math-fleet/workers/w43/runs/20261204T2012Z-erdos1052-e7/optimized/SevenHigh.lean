@@ -1,5 +1,6 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1
 import SevenArith
+import SevenHighData
 import FermatComposite
 
 /-! Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
@@ -10,30 +11,6 @@ exponent-five target and PR remain untouched. No certificate is assumed. -/
 
 namespace SevenHigh
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (facts path_bound tail_bound exists_child two_mul_le B_step B_anti B_nonneg one_add_le_B kernel_balance_one two_pow_of_no_odd_prime three_dvd_two_pow_add_one prime_dvd_prime_pow)
-
-def subProdsLe (N : ℕ) : List ℕ → List ℕ
-  | [] => [1]
-  | c :: t => subProdsLe N t ++ ((subProdsLe N t).map (fun d => c * d)).filter (fun d => decide (d ≤ N))
-
-def comp (p : ℕ) : Bool := SevenArith.comp p || Row6.FermatComposite.composite235 p
-
-def opens (X : List ℕ) : List ℕ :=
-  X.filter (fun c => c != 547 && X.all (fun x => (x + 1) % c != 0))
-
-def succProd (X : List ℕ) : ℕ := (X.map (fun x => x + 1)).prod
-
-def memB (v : ℕ) : List ℕ → Bool
-  | [] => false
-  | x :: t => Nat.beq v x || memB v t
-
-def upOkA (Pi S : ℕ) : Bool := Nat.ble (2 * 2187 * Pi) (2188 * S)
-
-def upOk (X : List ℕ) : Bool := upOkA X.prod (succProd X)
-
-def ledgerLeftA (S : ℕ) : ℕ :=
-  if (3 ^ 1 * S) % 3 ^ 8 == 0 then 0 else if (3 ^ 2 * S) % 3 ^ 8 == 0 then 1 else if (3 ^ 3 * S) % 3 ^ 8 == 0 then 2 else if (3 ^ 4 * S) % 3 ^ 8 == 0 then 3 else if (3 ^ 5 * S) % 3 ^ 8 == 0 then 4 else if (3 ^ 6 * S) % 3 ^ 8 == 0 then 5 else if (3 ^ 7 * S) % 3 ^ 8 == 0 then 6 else 7
-
-def ledgerLeft (X : List ℕ) : ℕ := ledgerLeftA (succProd X)
 
 structure Ctx (P : Finset ℕ) (m : ℕ) : Prop where
   hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2
@@ -135,9 +112,6 @@ theorem prod_mul_dvd {P : Finset ℕ} {X : List ℕ} (hXP : ∀ x ∈ X, x ∈ P
 theorem pow_mul_dvd {a b s : ℕ} (hab : a ≤ b) (h : 3 ^ 8 ∣ 3 ^ a * s) : 3 ^ 8 ∣ 3 ^ b * s :=
   h.trans (Nat.mul_dvd_mul_right (pow_dvd_pow 3 hab) s)
 
-def reserveOk (X : List ℕ) (S : ℕ) : Bool :=
-  S % 2187 == 0 && !(X.any fun p => p % 3 == 2 && p % 2097152 == 1)
-
 theorem reserve_kill {m : ℕ} {P : Finset ℕ} (C : Ctx P m) {X Y : List ℕ} {N : ℕ}
     (h : St P X Y N) (hc : reserveOk X (succProd X) = true) : False := by
   simp only [reserveOk, Bool.and_eq_true, beq_iff_eq, Bool.not_eq_true'] at hc
@@ -238,11 +212,6 @@ theorem mod_three_factor (n : ℕ) : n % 3 = 2 → ∃ r, r.Prime ∧ r ∣ n �
       obtain ⟨r,hr,hd,hm⟩ := ih ha
       exact ⟨r,hr,hd.mul_left _,hm⟩
 
-def powerRange (N U w : ℕ) : List ℕ :=
-  let lo := (N / w).log2 + 1
-  let top := (U / w).log2 + 1
-  (List.range' lo (top - lo)).map (fun i => 2 ^ i * w - 1)
-
 theorem mem_powerRange {N U w i p : ℕ} (hw : 0 < w) (hi : 0 < i)
     (hN : N ≤ p) (hU : p < U) (he : 2 ^ i * w = p + 1) : p ∈ powerRange N U w := by
   have hu : 2 ^ i ≤ U / w := (Nat.le_div_iff_mul_le hw).mpr (by omega)
@@ -258,18 +227,6 @@ theorem mem_powerRange {N U w i p : ℕ} (hw : 0 < w) (hi : 0 < i)
     · exact (Nat.log2_lt hzero).mpr hn
   apply List.mem_map.mpr
   exact ⟨i, List.mem_range'_1.mpr ⟨by omega, by omega⟩, by omega⟩
-
-def seedResidues (p : ℕ) : Bool := p % 3 == 2 && p % 2097152 == 1
-
-def allowedPowers (free : Bool) (N U w : ℕ) : List ℕ :=
-  if free then powerRange N U w else
-    let p := 2 * w - 1
-    if decide (N ≤ p ∧ p < U) && seedResidues p then [p] else []
-
-def rangeCandidates (hasSeed : Bool) (O : List ℕ) (S N U : ℕ) : List ℕ :=
-  ((List.range 8).filter (fun j => (3 ^ j * S) % 3 ^ 8 != 0)).flatMap fun j =>
-    let free := hasSeed || (3 ^ j * S) % 2187 != 0
-    (subProdsLe (U / 3 ^ j) O).flatMap fun d => allowedPowers free N U (3 ^ j * d)
 
 theorem seed_power_one {i p w : ℕ} (hi : 1 ≤ i) (hmod : p % 2097152 = 1)
     (hpow : p+1 = 2^i*w) : i = 1 := by
@@ -374,9 +331,6 @@ theorem leastCandidate {m : ℕ} {P : Finset ℕ} (C : Ctx P m) {X : List ℕ} {
   have hcP := C.s1 c hc hc2 hc3 p hp hd
   have h2c := two_mul_le hc hc2 (C.hP p hp).1 (C.hP p hp).2 hd
   exact state.2.2.2 c hcP (by have := hc.two_le; omega)
-
-def fastSkip (known : List ℕ) (S Pi p : ℕ) : Bool :=
-  upOkA (p*Pi) ((p+1)*S) || p == 3 || memB p known || comp p
 
 theorem skip_false {m : ℕ} {P : Finset ℕ} (C : Ctx P m) {X known : List ℕ} {N p : ℕ}
     (state : St P X [3] N) (hp : p ∈ P) (hpX : p ∉ X) (hk : ∀ q ∈ known, q ∈ X) :
@@ -588,10 +542,6 @@ theorem root_weight_envelope {P : Finset ℕ} {m N : ℕ} {X : List ℕ}
     (Finset.prod_nonneg fun q hq => hβ0 q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1) ha0) hprodC
     (Finset.prod_nonneg fun q hq => hβ0 q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1) (mul_nonneg ha0 hb0)
 
-def firstAt (bound : ℕ) (pred : ℕ → Bool) : List ℕ → ℕ
-  | [] => bound
-  | p :: ps => if pred p then min p (firstAt bound pred ps) else firstAt bound pred ps
-
 theorem first_le_bound (V : ℕ) (f : ℕ → Bool) : ∀ ps, firstAt V f ps ≤ V := by
   intro ps
   induction ps with
@@ -616,24 +566,12 @@ theorem first_ge {V n : ℕ} {f : ℕ → Bool} {ps : List ℕ} (hn : n ≤ V) (
     have hps := ih (fun q hq => h q (List.mem_cons_of_mem p hq))
     simp only [firstAt]; split <;> first | exact le_min hp hps | exact hps
 
-def noOpen (O : List ℕ) (p : ℕ) : Bool := O.all (fun c => (p+1) % c != 0)
-
-def possibleRoots (X : List ℕ) (L V : ℕ) : List ℕ :=
-  (rangeCandidates (X.any seedResidues) (opens X) (succProd X) L V).filter fun p =>
-    decide (L ≤ p) && !fastSkip (X.filter (fun q => decide (L ≤ q))) (succProd X) X.prod p
-
 theorem root_mem {P : Finset ℕ} {m L V p : ℕ} {X : List ℕ} (C : Ctx P m)
     (state : St P X [3] L) (hp : p ∈ P) (hx : p ∉ X) (hsrc : fromPrefix X p) (hlt : p < V) :
     p ∈ possibleRoots X L V := by
   have hL : L ≤ p := by by_contra! hh; exact hx (state.2.2.2 p hp hh)
   refine List.mem_filter.mpr ⟨rootCandidate C state hsrc hp hx hL hlt, ?_⟩
   simp [hL, skip_false C state hp hx (fun q hq => (List.mem_filter.mp hq).1)]
-
-def anchorCut (xs : List ℕ) (V c : ℕ) : ℕ := firstAt V (fun p => (p+1) % c == 0) xs
-
-def threeCut (xs O : List ℕ) (V : ℕ) : ℕ := firstAt V (fun p => noOpen O p && (p+1)%3 == 0) xs
-
-def twoCut (xs O : List ℕ) (V : ℕ) : ℕ := firstAt V (fun p => noOpen O p && (p+1)%3 != 0) xs
 
 theorem closed_filter {P : Finset ℕ} {m L p : ℕ} {X : List ℕ} (C : Ctx P m)
     (state : St P X [3] L) (only3 : ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ p+1 → c = 3) :
@@ -689,8 +627,6 @@ theorem cut_mass {P : Finset ℕ} {m L V : ℕ} {X : List ℕ} (C : Ctx P m)
     have h3 : (q+1)%3 ≠ 0 := fun hz => hno 3 (by decide) (by decide) (Nat.dvd_of_mod_eq_zero hz)
     simp [closed_filter C state (fun c hc hc2 hd => (hno c hc hc2 hd).elim), h3]
 
-def precProd (W : List ℕ) : ℕ := (W.map (fun w => w-1)).prod
-
 theorem path_product : ∀ W : List ℕ, (∀ w ∈ W, 2 ≤ w) →
     (W.map pathWeight).prod = (succProd W : ℚ) / (precProd W : ℚ)
   | [], _ => by simp [succProd,precProd]
@@ -701,17 +637,6 @@ theorem path_product : ∀ W : List ℕ, (∀ w ∈ W, 2 ≤ w) →
     simp only [List.map_cons, List.prod_cons, hh]
     simp only [succProd, precProd, List.map_cons, List.prod_cons, Nat.cast_mul, Nat.cast_add_one, hc, pathWeight]
     exact div_mul_div_comm ..
-
-def classWeights (xs O : List ℕ) (V E : ℕ) : List ℕ :=
-  O.map (anchorCut xs V) ++ List.replicate E (threeCut xs O V)
-
-def sharpOk (X : List ℕ) (L V : ℕ) : Bool :=
-  let xs := possibleRoots X L V
-  let O := opens X
-  let W := classWeights xs O V (ledgerLeft X)
-  let t := twoCut xs O V
-  decide (5 ≤ L ∧ L ≤ V) && Nat.blt ((2^256+1)*2188*succProd X*succProd W*(t+1))
-    (2*2^256*2187*X.prod*precProd W*(t-3))
 
 theorem sharp_kill {m L V : ℕ} {P : Finset ℕ} {X : List ℕ} (C : Ctx P m)
     (state : St P X [3] L) (h : sharpOk X L V = true) : False := by
@@ -796,22 +721,6 @@ theorem sharp_kill {m L V : ℕ} {P : Finset ℕ} {X : List ℕ} (C : Ctx P m)
         exact Finset.prod_nonneg fun p _ => by positivity
       _ = _ := by ring
   linarith
-
-inductive SharpCert where
-  | cut
-  | node (bound window : ℕ) (children : List (ℕ × SharpCert))
-
-def sharpCheck (holes : List (List ℕ × ℕ)) :
-    ℕ → List ℕ → ℕ → SharpCert → Bool
-  | 0, _, _, _ => false
-  | _ + 1, X, N, .cut => holes.any (fun h => h.1 == X && h.2 == N)
-  | f + 1, X, N, .node U V branches =>
-    let O := opens X
-    let S := succProd X
-    let Z := X.prod
-    sharpOk X U V && (N == U ||
-      ((rangeCandidates (X.any seedResidues) O S N U).all (fun p => fastSkip (X.filter (fun q => decide (N ≤ q))) S Z p || branches.any (fun b => b.1 == p)) &&
-        branches.all (fun b => sharpCheck holes f (b.1 :: X) (b.1 + 1) b.2)))
 
 theorem sharpSound {m : ℕ} {P : Finset ℕ} (C : Ctx P m)
     (holes : List (List ℕ × ℕ)) (hh : ∀ X N, (X,N) ∈ holes → St P X [3] N → False) :
