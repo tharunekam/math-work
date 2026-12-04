@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:31:03Z.
+Updated: 2026-12-04T23:33:10Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -188,6 +188,10 @@ The proof in [the two-mesh note](audit/dense-independent-varying-lattices.md) re
 ## Sparse multiscale colors and rectangular progressions
 
 [Digit-packet argument](audit/bounded-radix-digit-mask-expansion.md): a fixed-radix digit product with a linear deficit between its rank budget and its log population has power growth of its vector differences, even after correlated trimming of subexponentially small density. For a common mesh of polynomial index height this gives power growth of the actual distance palette as well. No assertion for growing radices or for arbitrary masks outside these hypotheses. [Independent rectangular grids](audit/dense-rank-two-progressions.md) covers arbitrary aspect ratios of both dense rank-two progressions; polynomially thin rectangles already give a linear number of distances from every pin.
+
+## Finite construction under formal check
+
+Two disjoint 64-point integer masks have exactly 28 cross distances by exact enumeration of all 4,096 pairs. The squared spectrum ends at 149. Coordinates are in `research/compact64-28.json`; `Fleet661.minimalCrossDistances_64_le_28` is submitted to the research checker. The existing 273-declaration receipt remains authoritative until there is a clean new one.
 
 ## Remaining research paths
 

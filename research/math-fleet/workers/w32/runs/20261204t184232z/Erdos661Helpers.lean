@@ -4820,3 +4820,55 @@ theorem integer_crossDistanceSet_card_le_represented_quotients
     _ ≤ _ := Finset.card_image_le
 
 end Fleet661
+
+namespace Fleet661
+
+/-- For opposite colors inside a common disk with half-integral center, the doubled-coordinate
+radius bound also bounds the squared distance between any two points. -/
+theorem integerSquaredDelta_le_of_doubled_disk (p q : ℤ × ℤ) (c d R : ℤ)
+    (hp : (2*p.1-c)^2 + (2*p.2-d)^2 ≤ R)
+    (hq : (2*q.1-c)^2 + (2*q.2-d)^2 ≤ R) :
+    integerSquaredDelta p q ≤ R := by
+  unfold integerSquaredDelta
+  nlinarith [sq_nonneg (p.1+q.1-c), sq_nonneg (p.2+q.2-d)]
+
+/-- Certify a plane bound using only membership in an explicit list of squared
+lengths; computing the full finite-set image is unnecessary. -/
+theorem minimalCrossDistances_le_list_palette (n : ℕ) (a b : List (ℤ × ℤ)) (s : List ℤ)
+    (ha : n ≤ a.toFinset.card) (hb : n ≤ b.toFinset.card)
+    (hab : Disjoint a.toFinset b.toFinset)
+    (hs : ∀ p ∈ a, ∀ q ∈ b, integerSquaredDelta p q ∈ s) :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n ≤ s.toFinset.card := by
+  apply (minimalCrossDistances_le_integerCrossPalette n a.toFinset b.toFinset ha hb hab).trans
+  apply Finset.card_le_card
+  intro z hz
+  obtain ⟨⟨p,q⟩, hpq, rfl⟩ := Finset.mem_image.mp hz
+  obtain ⟨hp,hq⟩ := Finset.mem_product.mp hpq
+  have hp' : p ∈ a := by simpa using hp
+  have hq' : q ∈ b := by simpa using hq
+  simpa using hs p hp' q hq'
+
+def compact64A : List (ℤ × ℤ) :=
+  [(0, 0), (1, 1), (-1, 1), (0, 2), (1, -1), (2, 0), (-1, -1), (2, 2), (-2, 0), (0, -2), (1, 3), (3, 1), (-2, 2), (-1, 3), (2, -2), (3, -1), (-3, 1), (-2, -2), (0, 4), (1, -3), (3, 3), (4, 0), (-3, -1), (-1, -3), (2, 4), (4, 2), (-3, 3), (-2, 4), (3, -3), (4, -2), (-4, 0), (0, -4), (1, 5), (5, 1), (-4, 2), (-1, 5), (2, -4), (5, -1), (-3, -3), (4, 4), (-4, -2), (-2, -4), (3, 5), (5, 3), (-5, 1), (0, 6), (1, -5), (6, 0), (-5, -1), (-4, 4), (-3, 5), (-1, -5), (2, 6), (4, -4), (5, -3), (6, 2), (-5, 3), (-2, 6), (-4, -4), (5, 5), (-6, 0), (-5, -3), (1, 7), (4, 6)]
+
+def compact64B : List (ℤ × ℤ) :=
+  [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 2), (2, 1), (-1, 2), (2, -1), (-2, 1), (0, 3), (1, -2), (3, 0), (-2, -1), (-1, -2), (2, 3), (3, 2), (-3, 0), (-2, 3), (0, -3), (1, 4), (3, -2), (4, 1), (-3, 2), (-1, 4), (2, -3), (4, -1), (-3, -2), (-2, -3), (3, 4), (4, 3), (-4, 1), (0, 5), (1, -4), (5, 0), (-4, -1), (-1, -4), (2, 5), (5, 2), (-3, 4), (4, -3), (-4, 3), (-2, 5), (3, -4), (5, -2), (-5, 0), (0, -5), (1, 6), (6, 1), (-5, 2), (-4, -3), (-3, -4), (-1, 6), (2, -5), (4, 5), (5, 4), (6, -1), (-5, -2), (3, 6), (-4, 5), (5, -4), (-6, 1), (-5, 4), (-3, 6), (0, 7)]
+
+def compact64S : List ℤ :=
+  [1, 5, 9, 13, 17, 25, 29, 37, 41, 45, 49, 53, 61, 65, 73, 81, 85, 89, 97, 101, 109, 113, 117, 121, 125, 137, 145, 149]
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 12000000 in
+theorem compact64_certificate :
+    64 ≤ compact64A.toFinset.card ∧ 64 ≤ compact64B.toFinset.card ∧
+    Disjoint compact64A.toFinset compact64B.toFinset ∧
+    (∀ p ∈ compact64A, ∀ q ∈ compact64B, integerSquaredDelta p q ∈ compact64S) ∧
+    compact64S.toFinset.card = 28 := by
+  decide
+
+theorem minimalCrossDistances_64_le_28 :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) 64 ≤ 28 := by
+  obtain ⟨ha,hb,hab,hs,hcard⟩ := compact64_certificate
+  exact hcard ▸ minimalCrossDistances_le_list_palette 64 compact64A compact64B compact64S ha hb hab hs
+
+end Fleet661
