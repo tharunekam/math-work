@@ -214,3 +214,7 @@ Run 47443531565 returned [0,0,1]; the first two sources established 84 distinct 
 ## 2026-12-04T23:23:30.284458+00:00 — abstract pair bound compiled
 
 Run 47445363268 returned exit codes [1,0]. Canonical counting had one failed filter-card rewrite. PositivePairCorrelation passed the four requested declarations; all 34 raw file hashes and all four location-specific axiom checks replayed. The next packet tests canonical counting again along with the global subcube replacement argument. The exact regular-odd construction shows that even an optimal graph within that restricted class can require 2(n−1)/3 bits to certify an open direction; its true density surplus vanishes.
+
+## 2026-12-04T23:37:18.111266+00:00 — replacement checker receipt
+
+For any globally maximal square-free H⊆Q_n, any coordinate subcube T, and any square-free cube competitor K, the formal inequality 2e_K(T)≤2e_H(T)+e_H(∂T) holds. The Lean proof constructs the two complementary parity-gated trial graphs, proves both square-free and compares their edge counts by global maximality. Run 47447475013 returned [0]. Every raw checksum and the location-bound axiom results were replayed. The original conjecture remains IN_PROGRESS with one root placeholder.

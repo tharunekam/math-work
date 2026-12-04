@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T23:31:41.313840+00:00",
+  "recorded_at_utc": "2026-12-04T23:37:18.111266+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -316,6 +316,11 @@
       "kind": "verified_unrooted_square_count_energy",
       "result": "The exact n·2^n+8(a0−a2opp) energy identity now uses the two genuine Nat counts, one canonical corner and ordered i<j per geometric square. The dimensional near-certificate inequality including the even-face error also passed. The separate replacement file failed at one rewrite.",
       "verification": "39 raw checksums; 166 location-specific reports, 97 distinct checked targets, only approved standard axioms. No official root check."
+    },
+    {
+      "kind": "pinned_coordinate_replacement_verified",
+      "result": "For any globally maximal square-free H⊆Q_n, any coordinate subcube T, and any square-free cube competitor K, the formal inequality 2e_K(T)≤2e_H(T)+e_H(∂T) holds. The Lean proof constructs the two complementary parity-gated trial graphs, proves both square-free and compares their edge counts by global maximality.",
+      "verification": "All 20 requested declarations compiled with bound reports on the pinned toolchain; exact root not checked."
     }
   ],
   "verifier": {
@@ -323,7 +328,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "run20 archived; single parity fix in run21",
+    "status": "Run21 archive: exploratory_compile_passed",
     "official_checked": false,
     "attempts": [
       {
@@ -605,10 +610,22 @@
         "artifact_sha256": "05fe58eabb481fce0790374e9e1bf5684914c4d70c809009c0616109d758497e",
         "status": "canonical_face_and_certificate_passed_cut_replacement_failed_one_parity_rewrite",
         "receipt": "receipts/run-47446378977/result.json"
+      },
+      {
+        "run_id": 47447475013,
+        "commit": "073c8fe6fe1285ac42e25dad5fda36c5d500d648",
+        "compile_exit_codes": [
+          0
+        ],
+        "allowed_axiom_audits": 20,
+        "distinct_accepted_declarations": 20,
+        "artifact_sha256": "2c96029a1dde51158a7f7bf0432538b9395f9a5e4c4f9c3352975c76a6a085ea",
+        "status": "exploratory_compile_passed",
+        "receipt": "receipts/run-47447475013/result.json"
       }
     ],
     "active_run": null,
-    "pending_request_sha256": "956958472875a8e4c3b8c33e11b96bbed8bfc95cfe204c2d8b4760aaeb14a34f"
+    "pending_request_sha256": null
   },
   "remaining": "Canonical defect D is verified. A bound D₊=o(n²2ⁿ) along some true global maximizers would suffice; no such bound, or other proof excluding fixed positive mean surplus, is known here. See research/geodesics/ROOT_GAP_AND_VERIFIED_INPUTS.md.",
   "coordination": {
