@@ -1,0 +1,7 @@
+# A three-cell-wide annulus survives the q3443 necessary conditions
+
+The witness places 106 legal, pairwise-disjoint Vs in the actual 33×33 board. They contain 530 cells and cover every cell of the 360-cell outer annulus of width three except precisely twelve of the fourteen proposed holes. The two other proposed holes are in the unfilled interior. The fourteen holes have q3443 counts (3,4;4,3), a clear central cross, signed triples (−2,−2,−2) and (2,2,2), and hit all 60 masks in each of the four physical corners. These facts are checked exactly by `verify.py` using the two immutable mask files identified in `../coloring/FINITE-BOARD.md`.
+
+This is a partial packing. A hypothetical full packing with those holes would have to add another 109 tiles, which this witness does not supply. Its implication is that a proof using only integral placement constraints on the three-cell outer frame, the signed coloring equalities, the 14-hole q3443 budget and the 240 masks cannot rule out the class. Inner geometry matters. The partial packing was found with half-turn symmetry to simplify candidate generation. All actual coordinates are listed and checked individually without a symmetry assumption.
+
+Run `python -I verify.py witness.json path/to/local-hole-cuts.json path/to/lift17/nw-masks.json`. The receipt records the exact check. Experiments on larger frames did not provide a global exclusion.
