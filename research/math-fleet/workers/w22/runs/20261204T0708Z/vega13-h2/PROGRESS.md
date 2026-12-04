@@ -101,3 +101,7 @@ Lean verified the integer row and policy checker. Each lower and upper bound use
 ### Cell 17 capacity and cell 11 external closure
 
 The kernel checked the exact five-policy row data for cell 17: all 130 lower/upper inequalities and 65 column equations. FlatTransport proves that a witness preserves its ordered cost under the graph indexing equivalence. Cell 11 now has an independently replayed two-leaf external proof; all seven affine packets have a separately decoded and replayed sparse binary form.
+
+### Factored concrete energy check
+
+The first monolithic cell 17 coefficient check was killed (signal 9, no Lean verdict). The replacement is justified by the checked FactorPullback theorem: verify the neighbor matrix and the remaining product separately for each policy, then compare the smaller residual. The two generators are saved so the concrete source can be reconstructed from its independently verified packet.
