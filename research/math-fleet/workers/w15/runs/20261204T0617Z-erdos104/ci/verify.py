@@ -204,6 +204,12 @@ DECLARATIONS["GridMetricSecondDifference.lean"] = [
 ]
 
 
+DECLARATIONS["GridMetricMoment.lean"] = [
+    "GridMetricMoment.second_moment_factor",
+    "GridMetricMoment.second_moment_ne",
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
