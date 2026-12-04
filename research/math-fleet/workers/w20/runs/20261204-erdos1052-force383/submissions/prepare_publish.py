@@ -29,6 +29,16 @@ def build(d,src):
     check(result['target_id']==target and lint['file']==rel and lint['theorem']=='OMA.solution','different theorem')
     inv=readj(d,'official-check.invocation.json'); check(inv['argv'][0:3]==['bash','tools/check.sh',rel] and not inv['timed_out'],'checker invocation')
     before=readj(d,'checker-before.json');after=readj(d,'checker-after.json');check(before==after,'checker changed')
+    tree=result.get('clean_submission_tree')
+    if tree is not None:
+        check(tree==readj(d,'clean-submission-tree.json'),'clean branch record differs after checker')
+        for field in ('parent','base_tree','tree'):
+            check(re.fullmatch('[0-9a-f]{40}',tree[field]),'invalid clean '+field)
+        check(tree['parent']==result['checker_commit'] and tree['base_tree']!=tree['tree'],'clean parent or tree mismatch')
+        git_blob=hashlib.sha1(b'blob '+str(len(src.read_bytes())).encode()+b'\0'+src.read_bytes()).hexdigest()
+        check(tree['only_change']=={'path':rel,'status':'A','blob':git_blob},'not the exact singleton proof patch')
+        check(digest==tree['proof_sha256'] and tree['branch']=='batch/erdos1052-force383-w20','clean branch source or name mismatch')
+
     urls='https://github.com/tharunekam/math-work/actions/runs/'+str(int(result['github_run_id']))
     title='[batch] Erdős 1052: force 383 in the residual prime support'
     body=f"""Solves the registered step `{target}` with the canonical hypotheses and conclusion unchanged.
@@ -43,6 +53,9 @@ This closes the stated reduction step of Erdős 1052; it does not claim the pare
 """
     pre=next(p for p in req['prerequisites'] if p['path']==lint['prerequisite'])
     manifest={'target_id':target,'relative_path':rel,'source_sha256':digest,'official_run':urls,'official_evidence_commit':result['evidence_commit'],'checker_base':result['checker_commit'],'formal_commit':result['formal_commit'],'immediate_prerequisite':pre,'target_type':lint['target'],'axioms':result['axioms'],'pr_target':'lefttosolve2/open-math-agents:main','pr_title':title,'publication_state':'VERIFIED_PACKET_NOT_SUBMITTED'}
+    if tree is not None:
+        manifest['checked_submission_tree']=tree
+        body+=f"\nThe clean submission branch was verified at parent `{tree['parent']}` with tree `{tree['tree']}`; its only change is the proof file above.\n"
     return title,body,manifest
 
 if __name__=='__main__':
