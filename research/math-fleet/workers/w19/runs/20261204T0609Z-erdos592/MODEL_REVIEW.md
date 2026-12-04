@@ -82,6 +82,8 @@ The small genuinely unconditional arithmetic core consists of:
 
 These prove ordinal shape facts, not Ramsey verdicts. The source's name `omega_pow_three_open` has been changed to `omega_pow_three_mem_ClassD` to make the actual assertion clearer.
 
+The port defines the term count from the coefficients of base-ω CNF. It does not yet prove a separate equivalence between `indecCount γ = 3` and an explicitly sorted sum of exactly three nonzero omega powers. That semantic interface will be needed if a later Schipperus-style theorem is stated using an explicit sum rather than the CNF count.
+
 The port imports the canonical registered 592 module. Its `Ramsey β` is only a wrapper around upstream `OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3`, not a second relation definition. New countability transport shows `(ω ^ γ).card ≤ ℵ₀ ↔ γ.card ≤ ℵ₀` and extracts a countable γ witness for a countable ClassD instance.
 
 The two assembly theorems expose every literature verdict as a proof argument, each restricted explicitly to countable β. They do not install axioms, define `OMA.answer`, prove any undecided verdict, or discharge the four known-region formalization obligations. Their axiom audit must be read together with their theorem signatures; a clean audit does not supply their hypotheses.

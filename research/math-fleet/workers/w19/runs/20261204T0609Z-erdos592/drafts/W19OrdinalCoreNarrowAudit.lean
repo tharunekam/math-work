@@ -1,0 +1,11 @@
+import W19OrdinalCoreNarrow
+
+#print axioms W19OrdinalCoreNarrow.cliqueFree_iff_no_cardinal_clique
+#print axioms W19OrdinalCoreNarrow.ordinalCardinalRamsey_nat_iff
+#print axioms W19OrdinalCoreNarrow.ordinalCardinalRamsey_triangle_iff
+#print axioms W19OrdinalCoreNarrow.independent_image_of_comap
+#print axioms W19OrdinalCoreNarrow.independent_property_of_orderEmbedding
+#print axioms W19OrdinalCoreNarrow.independent_property_iff_of_orderIso
+#print axioms W19OrdinalCoreNarrow.ordinalCardinalRamsey_nat_iff_on
+#print axioms W19OrdinalCoreNarrow.ordinalCardinalRamsey_nat_mono_source
+#print axioms W19OrdinalCoreNarrow.independent_in_subset

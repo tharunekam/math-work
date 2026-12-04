@@ -1,0 +1,12 @@
+import W19LookaheadLimits
+
+#print axioms W19LookaheadLimits.low_pivot
+#print axioms W19LookaheadLimits.middle_pivot
+#print axioms W19LookaheadLimits.high_pivot
+#print axioms W19LookaheadLimits.all_prefix_pivots_agree
+#print axioms W19LookaheadLimits.low_next_height
+#print axioms W19LookaheadLimits.middle_next_height
+#print axioms W19LookaheadLimits.high_next_height
+#print axioms W19LookaheadLimits.profiles_have_next_cut
+#print axioms W19LookaheadLimits.low_middle_prefix_code
+#print axioms W19LookaheadLimits.no_next_height_from_prefix
