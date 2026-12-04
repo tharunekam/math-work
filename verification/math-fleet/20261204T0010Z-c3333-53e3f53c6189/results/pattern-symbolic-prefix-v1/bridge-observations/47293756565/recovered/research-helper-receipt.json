@@ -1,0 +1,602 @@
+{
+  "kind": "independent_conditional_helpers",
+  "created_utc": "2026-12-04T08:03:09.022504+00:00",
+  "target": "oeis-a214294",
+  "research_helpers_only": true,
+  "official_checked": false,
+  "official_tools_check_sh_run": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "packet_kind": "hosted_pattern_symbolic_prefix",
+  "packet_revision": 1,
+  "module_count": 3,
+  "theorem_count": 68,
+  "new_theorem_count": 8,
+  "dependency_theorem_count": 60,
+  "kernel_compile_success": false,
+  "axioms_allowed": false,
+  "pinned_inputs_verified": true,
+  "helper_check_passed": false,
+  "exit_code": 1,
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "axioms": {
+    "Packing35.mem_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.mem_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.vCells_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.covered_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.cover_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.area": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.packing_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.exact_fifteen_subpacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.anchor_orient_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slot_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slot_legal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.shape_representable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.select_compatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.projection_covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.projection_holes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.upper_of_finite_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.disproof_of_finite_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.disproof_of_exact_hole_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.code_point": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.point_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.pointCode_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.encodedHoles_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.mem_encodedHoles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transposeCell_involutive": [],
+    "Packing35.PhysicalSymmetryReview.flipRow_involutive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.flipRow_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflectCell_involutive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.cell_injective": [],
+    "Packing35.PhysicalSymmetryReview.mem_mapTile_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapFamily_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_mem_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_mem_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflectCell_on_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.rotate90_cell_on_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_legal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_legal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapFamily_isPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_isPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_isPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.covered_mapFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.holes_mapFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.holes_card_mapFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.mapTile_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.rotate90_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.regionBudget_mapFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_cornerBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_cornerBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.transpose_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.reflect_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.PhysicalSymmetryReview.rotate90_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "missing_axiom_reports": [
+    "Packing35.PatternPrefixKReview.catalogIndex_bounded",
+    "Packing35.PatternPrefixKReview.catalogRows_size",
+    "Packing35.PatternPrefixKReview.transposeIndex_involutive",
+    "Packing35.PatternPrefixKReview.transposeIndex_no_fixed",
+    "Packing35.PatternPrefixKReview.transposeRaw_bounded",
+    "Packing35.PatternPrefixKReview.transposeRaw_parity",
+    "Packing35.PatternPrefixKReview.transposeRows_parity",
+    "Packing35.PatternPrefixKReview.transposeRows_size"
+  ],
+  "duplicate_axiom_reports": [],
+  "audit_json_parse_error_lines": [],
+  "diagnostic_audit_scope": "successful_modules_only",
+  "observed_axiom_report_count": 60,
+  "diagnostic_compiled_modules": [
+    "Geometry35",
+    "PhysicalSymmetry35Review"
+  ],
+  "diagnostic_failed_modules": [
+    "PatternPrefixKReview"
+  ],
+  "diagnostic_skipped_modules": [],
+  "compile_ledger": {
+    "started_utc": "2026-12-04T08:02:20.333864+00:00",
+    "research_helpers_only": true,
+    "official_checked": false,
+    "full_root_accepted": false,
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "dependency_heads": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    },
+    "runtime_pins_verified": true,
+    "source_hashes_verified": true,
+    "statement_olean_sha256": "b59385569e8c063ff9d79627cf6454d38008afe94624cb53205f7fba22e1af84",
+    "absolute_compile_budget_seconds": 1500,
+    "module_compile_budget_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "free_space_reserve_bytes": 536870912,
+    "diagnostic_continuation": true,
+    "modules": [
+      {
+        "module": "Geometry35",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47293756565-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Geometry35.olean",
+          "/packet/derived/Geometry35.lean"
+        ],
+        "timeout_seconds": 480,
+        "elapsed_seconds": 5.605196103999987,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "631a5dbd00a92dae711e06c0936c9bfbce12d50557937556217b67265a050240",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": []
+      },
+      {
+        "module": "PhysicalSymmetry35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47293756565-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/PhysicalSymmetry35Review.olean",
+          "/packet/derived/PhysicalSymmetry35Review.lean"
+        ],
+        "timeout_seconds": 300,
+        "elapsed_seconds": 5.205087480000003,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "564d6a6b7f90dc4d67bc344cb077d56d9de7c1a55d1a526d32a92dced1e1cf66",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "aad1eb0d45f304af900ad1715b0fb8e83e1efdcdb4414ba392885f5deb81ce42",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Geometry35"
+        ]
+      },
+      {
+        "module": "PatternPrefixKReview",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47293756565-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/PatternPrefixKReview.olean",
+          "/packet/derived/PatternPrefixKReview.lean"
+        ],
+        "timeout_seconds": 180,
+        "elapsed_seconds": 33.227800108,
+        "exit_code": 1,
+        "stopped_for": null,
+        "kernel_compile_success": false,
+        "source_sha256": "06cb748fe4433cb9c0871dec3aec48736208343441117858a78ed6acdc6f11d7",
+        "compiler_errors": [
+          {
+            "caption": "",
+            "data": "failed to synthesize instance of type class\n  GetElem? \u2115 \u2115 ?m.103 LT.lt\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+            "endPos": {
+              "column": 57,
+              "line": 842
+            },
+            "fileName": "/packet/derived/PatternPrefixKReview.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "lean.synthInstanceFailed._namedError",
+            "pos": {
+              "column": 38,
+              "line": 842
+            },
+            "severity": "error"
+          }
+        ],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "ab1c1978cca77f2987e8d31326b0639b37ef78e4b0ca282446e1993465f82cab",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "PhysicalSymmetry35Review"
+        ]
+      }
+    ],
+    "all_modules_compiled": false,
+    "audit_scope": "successful_modules_only",
+    "audit_module_names": [
+      "Geometry35",
+      "PhysicalSymmetry35Review"
+    ],
+    "audit_theorem_names": [
+      "Packing35.mem_board",
+      "Packing35.mem_shape",
+      "Packing35.vCells_card",
+      "Packing35.covered_subset",
+      "Packing35.cover_card",
+      "Packing35.area",
+      "Packing35.packing_subset",
+      "Packing35.exact_fifteen_subpacking",
+      "Packing35.anchor_orient_injective",
+      "Packing35.slot_inj",
+      "Packing35.slot_legal",
+      "Packing35.shape_representable",
+      "Packing35.select_compatible",
+      "Packing35.projection_covers",
+      "Packing35.projection_holes",
+      "Packing35.upper_of_finite_bound",
+      "Packing35.disproof_of_finite_bound",
+      "Packing35.disproof_of_exact_hole_refutation",
+      "Packing35.code_point",
+      "Packing35.point_inside",
+      "Packing35.pointCode_inj",
+      "Packing35.encodedHoles_card",
+      "Packing35.mem_encodedHoles",
+      "Packing35.PhysicalSymmetryReview.transposeCell_involutive",
+      "Packing35.PhysicalSymmetryReview.flipRow_involutive",
+      "Packing35.PhysicalSymmetryReview.flipRow_inside",
+      "Packing35.PhysicalSymmetryReview.reflectCell_involutive",
+      "Packing35.PhysicalSymmetryReview.cell_injective",
+      "Packing35.PhysicalSymmetryReview.mem_mapTile_iff",
+      "Packing35.PhysicalSymmetryReview.mapTile_twice",
+      "Packing35.PhysicalSymmetryReview.mapTile_injective",
+      "Packing35.PhysicalSymmetryReview.mapTile_card",
+      "Packing35.PhysicalSymmetryReview.mapFamily_card",
+      "Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff",
+      "Packing35.PhysicalSymmetryReview.transpose_mem_board",
+      "Packing35.PhysicalSymmetryReview.reflect_mem_board",
+      "Packing35.PhysicalSymmetryReview.reflectCell_on_board",
+      "Packing35.PhysicalSymmetryReview.rotate90_cell_on_board",
+      "Packing35.PhysicalSymmetryReview.transpose_shape",
+      "Packing35.PhysicalSymmetryReview.reflect_shape",
+      "Packing35.PhysicalSymmetryReview.transpose_legal",
+      "Packing35.PhysicalSymmetryReview.reflect_legal",
+      "Packing35.PhysicalSymmetryReview.mapFamily_isPacking",
+      "Packing35.PhysicalSymmetryReview.transpose_isPacking",
+      "Packing35.PhysicalSymmetryReview.reflect_isPacking",
+      "Packing35.PhysicalSymmetryReview.covered_mapFamily",
+      "Packing35.PhysicalSymmetryReview.holes_mapFamily",
+      "Packing35.PhysicalSymmetryReview.holes_card_mapFamily",
+      "Packing35.PhysicalSymmetryReview.mapTile_inter",
+      "Packing35.PhysicalSymmetryReview.transpose_preserves",
+      "Packing35.PhysicalSymmetryReview.reflect_preserves",
+      "Packing35.PhysicalSymmetryReview.rotate90_preserves",
+      "Packing35.PhysicalSymmetryReview.transpose_corner",
+      "Packing35.PhysicalSymmetryReview.reflect_corner",
+      "Packing35.PhysicalSymmetryReview.regionBudget_mapFamily",
+      "Packing35.PhysicalSymmetryReview.transpose_cornerBudget",
+      "Packing35.PhysicalSymmetryReview.reflect_cornerBudget",
+      "Packing35.PhysicalSymmetryReview.transpose_budgets",
+      "Packing35.PhysicalSymmetryReview.reflect_budgets",
+      "Packing35.PhysicalSymmetryReview.rotate90_budgets"
+    ],
+    "audit_source_sha256": "ea8c9a185dc431f9f9b0dc3fb2968095de435ed8c001337900e904cded9f65d7",
+    "audit": {
+      "module": "A214294IndependentHelperAudit",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47293756565-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/A214294IndependentHelperAudit.olean",
+        "/out/A214294IndependentHelperAudit.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 4.204643038,
+      "exit_code": 0,
+      "stopped_for": null,
+      "kernel_compile_success": true,
+      "source_sha256": "ea8c9a185dc431f9f9b0dc3fb2968095de435ed8c001337900e904cded9f65d7",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "a0755f6982761424cf09585605085fc6eda3ead2c3b4594024ef392dc8acf219",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "olean_sha256": "ccd91a75d3d66c601b7a6198855a099c1561d933a138b7142ef19770fbe81181",
+      "scheduler_action": "compile"
+    },
+    "finished_utc": "2026-12-04T08:03:08.581802+00:00"
+  },
+  "evidence_commit": "53c51c86e3cf6b346d09964cd205bb10044e0074",
+  "request_sha256": "7c4bf0d567112ad7d7970dd06a22545ae732f5b2b12d03044efe19c87ab7ff98",
+  "source_sha256": {
+    "Geometry35": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+    "PhysicalSymmetry35Review": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+    "PatternPrefixKReview": "06cb748fe4433cb9c0871dec3aec48736208343441117858a78ed6acdc6f11d7"
+  },
+  "limitations": [
+    "Diagnostic symbolic lookup prefix only: success checks the exact first eight Pattern V6 statements under a distinct namespace. It does not accept the complete 26-report Pattern module or the separate 191-report bridge request.",
+    "The prefix preserves the exact reviewed full V6 bytes through transposeIndex_no_fixed, with only a diagnostic comment, namespace rename, reports and namespace closure. The full candidate changes only the transposeRaw_parity proof body.",
+    "The eight renamed reports are diagnostic bookkeeping and provide zero additional full Pattern theorem credit. The first four renamed J statements passed an earlier paired run; they do not accept the repaired fifth theorem or its consumers.",
+    "The sixty dependency reports concern exact Geometry and PhysicalSymmetry sources compiled with allowed reports in the successful portion of actual full V7. All three modules and all 68 reports must pass this diagnostic request.",
+    "Actual full V7 records a maximum-heartbeat error in transposeRaw_parity, three unknown-constant errors, and eventual 900-second module timeout. Recorded memory counters remained zero. This packet does not claim a measured repair improvement.",
+    "Prior parity baseline I recorded an OOM kill; candidate J passed its four statements with unchanged cumulative memory counters. The paired request as a whole remained false.",
+    "A partial audit never constitutes complete diagnostic acceptance. The full 26 Pattern reports, all 191 bridge reports, and the official target remain separate unaccepted requirements.",
+    "This job supplies no official target verdict, full root acceptance or publication intent."
+  ]
+}
