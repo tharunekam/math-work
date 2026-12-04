@@ -142,3 +142,12 @@ The 21:34:50UTC normal heartbeat renewed generation2 through23:04:50UTC, with ch
 For every fixedpositivek the same idea, with residual gap at leastlog₂(1+1/k), proves log(3m+k)≪_k(1+log oddpartφ(m))² on all solutions4φ(m)−3m=k. The small-oddpart case uses the existing global bounded-nonFermat-core gap; repeated prime factors reduce byD=m/rad(m)|k. Thus for everyδ<1/2 the corresponding actual solution subseries with oddpartφ(m)≤exp((logm)^δ) has only finitely many terms. This is a stronger exclusion than the earlier logarithmic-cutoff sieve sector, but it does not count the surviving large-oddpart solutions or handle a growing sum overk. It is independently reviewed paper work, not a Lean-certified analytic or arithmetic theorem.
 
 The verified normal heartbeat at21:58:36UTC recorded CONTROL48572cd9f310f0c6c9f964e3a8a271c317c3d8f2, revision1095, generation2, expiry23:28:36UTC. Its raw readback is archived beside this receipt. Root and exact publication statuses remain unchanged; consult live CONTROL before further shared updates.
+
+
+## Sibling spacing, signed defects, and the actual counting gap
+
+Read the four paper results and their reviews indexed by `runs/20261204T1832Z-resume/arithmetic/four-results-receipt.json`. Spacing of sibling parents transfers an almost-all prime theorem to a controlled portion of the weighted samples. Each sign now requires positive annular mass inside the fifth-root window at a common positive two-sided derivative. The stationary model is a model of the constraints only; there is no contradiction with the actual Euler-product law yet.
+
+The quadratic odd-part restriction extends to each fixed negative defect. At defect one, prime divisors of a complete-power exponent must divide the base. The perfect-power small-base sector is summable. For prime-power odd parts the odd prime base is at most 2^34, and the two indicated exponent sectors are summable. The remaining balanced, small-gcd exponent pairs cannot be discarded simply by a lattice count. Use the actual totient equation. Current Lean work concerns the exponent lemma; the four paper results have no full formal receipt.
+
+MO 259626: the 22:11:57 UTC observation in `runs/20261204T1907Z-mo259626/publication/20261204T2211Z` documents the publisher's explicit hold for PR 193436. Our checked proof is in the merged intake; it has not been observed in upstream main. The existing publisher retains the handoff. Do not file a duplicate or claim the other contributor's proof.
