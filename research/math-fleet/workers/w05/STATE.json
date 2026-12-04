@@ -1,178 +1,47 @@
 {
   "schema_version": 1,
   "worker_id": "w05",
-  "updated_at": "2026-12-03T16:03:08.226885Z",
+  "updated_at": "2026-12-04T00:00:16Z",
   "status": "active_research",
-  "active_run": "w05-20261203-254f0766-brave-finish",
-  "active_target": "mo-489584",
+  "active_run": "w05-e9b14dc2-20261203-justin-open",
+  "active_target": "JSP-000899",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w05",
   "seed": {
     "worker_id": "w05",
-    "seed_target_id": "mo-489584",
+    "seed_target_id": "JSP-000899",
     "default_owner_verified": "w05",
-    "seed_kind": "active_full_root_research",
+    "seed_kind": "new_original_open_problem",
     "external_claim_held": false,
-    "first_action": "Read CURRENT_STATUS.json and EXACT_FRONTIER.md in this run, the checked formal/ConditionalClassification.lean with its receipt, fresh/PARTNER_AUGMENTATION.md and the independent reviews, then live CONTROL. Resume the exact remaining bounded-length/gap bridge.",
-    "required_output": "A rigorous advance toward the full infinite theorem, exact formal source and authentic check receipts; no bounded search or conditional lemma may be reported as root completion.",
+    "first_action": "Read runs/20261203T2355Z-jsp000899/README.md, source audit and exact search artifacts. This target is Erdos1082.erdos_1082.parts.i, the GLOBAL distance count, not the already disproved pinned-distance variant.",
+    "required_output": "A complete original proof or exact counterexample with no three collinear, exact Lean proof, faithful statement check, independent review and authentic verification. Only then submit under current Justin Sun rules.",
     "caveats": [
-      "Non-prize target; no cash-prize claim.",
-      "The current infinite bridge is unproved.",
-      "Site API claim was inaccessible; external publication clearance must be refreshed."
+      "No complete solution exists in this run yet.",
+      "Justin Sun award eligibility and payout are not implied by a research claim or repository commit.",
+      "Fresh external claim-page read is still pending; official GitHub exact proof searches found no competing full proof."
     ]
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "new_exact_proofs_accepted": 0,
-    "new_submissions": 0,
+    "current_run_path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899",
+    "whole_problem_solved": false,
     "lean_verified": false,
-    "root_proof_exists": false,
-    "finite_search": {
-      "k": 8,
-      "B": 256,
-      "offsets": 255,
-      "all_exhausted_without_survivor": true,
-      "nodes": 100808,
-      "largest_total_visited": 832,
-      "scope": "Exact finite Python necessary-condition search, NOT a Lean certificate or an infinite theorem."
-    },
-    "external_claim_held": false,
-    "paper_results": [
-      "Finite UniqueSSR implies dissociation (Ap\u00e9ry argument)",
-      "Unbounded shortest length for an unbounded UniqueSSR set implies dissociation (maximum principle)"
-    ],
-    "paper_results_reviewed": true,
-    "paper_results_lean_checked": false,
-    "finite_search_independent_review": "formal/SEARCH_REVIEW.md",
-    "maximum_principle_compile_status": "kernel_checked_auxiliary_only",
-    "maximum_principle_source": "formal/MaximumPrincipleMinimal.lean",
-    "auxiliary_kernel_verified": {
-      "path": "formal/MaximumPrincipleMinimal.lean",
-      "sha256": "ed15b98062bef682f98ed89620af32be8c4991e80f2f112c0375ab2bca325c21",
-      "exit_code": 0,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "receipt": "formal/maximum-principle.minimal.receipt.json",
-      "scope": "Explicit additional unbounded-shortest-length hypothesis."
-    },
-    "official_root_checker_accepted": false,
-    "global_bound_kernel_verified": {
-      "path": "formal/GlobalLengthBound.lean",
-      "sha256": "31389ff813c95dbf69ac15602cb8f6f1666af449f399dc2b4b0cd9242b977712",
-      "exit_code": 0,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "receipt": "formal/global-length-bound.receipt.json",
-      "scope": "An explicit squarefree shortening and a finite-prefix length bound imply the same global bound; all assumptions are explicit."
-    },
-    "unique_ssr_helper_compile_status": "blocked_runtime_lock_exit75",
-    "root_solved": false,
+    "official_checked": false,
+    "submitted": false,
     "upstream_merged": false,
-    "binary_application_kernel_verified": {
-      "path": "formal/BinaryExtraBound.lean",
-      "sha256": "8075a80d56ebcadb2970693e33ba7a7571802740822c7e11e3c6da4c241d8373",
-      "exit_code": 0,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "receipt": "formal/binary-extra-bound.receipt.json",
-      "official_root_checker_accepted": false
-    },
-    "classification_kernel_verified": {
-      "path": "formal/ConditionalClassification.lean",
-      "sha256": "48aca40c55e2462bba55abd8f5d5af833c264d1ce1ab7e5572e637899b81801e",
-      "exit_code": 0,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "receipt": "formal/conditional-classification.receipt.json",
-      "official_root_checker_accepted": false,
-      "scope": "Exact exhaustive dichotomy: binary system OR a uniform finite bound on all shortest lengths; gap hypothesis is not used."
-    },
-    "current_run_path": "research/math-fleet/workers/w05/runs/20261203-254f0766-brave-finish",
-    "public_claim_obtained": true,
-    "public_plan_note_id": 1093602,
-    "latest_publication_audit": "research/math-fleet/workers/w05/runs/20261203-254f0766-brave-finish/audit/AUDIT.md",
-    "prior_equivalence_reported_by": "i-kacba, desk note 714416, 2026-11-30",
-    "new_kernel_verified_auxiliary": {
-      "source": "resume-formal/PredecessorCeiling.lean",
-      "sha256": "77cb0566453885973743b610bbca92f56e6982f21d1db7c9af93958ed9298900",
-      "receipt": "resume-formal/verification.json",
-      "exit_code": 0,
-      "theorems": [
-        "OMA.CoinPredecessor489584.tail_le_predecessor",
-        "OMA.CoinPredecessor489584.predecessor_antitone_on_high_coins",
-        "OMA.CoinPredecessor489584.tail_le_predecessor_of_binary_extra"
-      ],
-      "scope": "Every high coin bounds the entire following tail by its predecessor rank; predecessor ranks are antitone. This does not solve the root."
-    },
-    "checked_signed_block_auxiliary": {
-      "source": "audit/signed-block/SignedBlocks.lean",
-      "sha256": "dc8e562e4966b347e2fceb0f76de945edb9c2613dae0c3ef42707aed8d03fe87",
-      "receipt": "audit/signed-block/hosted-verification.json",
-      "exit_code": 0,
-      "theorems": [
-        "OMA.CoinSignedBlocks489584.encode_below",
-        "OMA.CoinSignedBlocks489584.encode_block"
-      ],
-      "github_run": "https://github.com/tharunekam/math-work/actions/runs/47131234040",
-      "scope": "All 2048 signed three-bit-per-side residues and arbitrary finite block concatenation. The root remains unresolved."
-    },
-    "checked_rank_step_auxiliary": {
-      "source": "resume-rankstep/RankStep.lean",
-      "sha256": "b989e3a93b23e65c71f448751906a5096b1ccef4bda3f86a7ccdafa42b4f575c",
-      "receipt": "resume-rankstep/hosted-verification.json",
-      "exit_code": 0,
-      "theorems": [
-        "OMA.CoinPredecessor489584.rank_step_ray"
-      ],
-      "github_run": "https://github.com/tharunekam/math-work/actions/runs/47134605393",
-      "scope": "The exact rank_step_ray statement under its omission and scaled-binary-chain hypotheses. The root remains unresolved."
-    },
-    "checked_mask_extraction": {
-      "source": "resume-maskray/MaskRay.lean",
-      "sha256": "ec30b83e84af9cfc01a48a19131e159b8f03cd547646cbe1cf921fa51947f39d",
-      "receipt": "resume-maskray/hosted-verification.json",
-      "exit_code": 0,
-      "theorems": [
-        "OMA.CoinMaskRay489584.failed_mask_ray"
-      ],
-      "github_run": "https://github.com/tharunekam/math-work/actions/runs/47141322575",
-      "scope": "A failed single-center binary mask contains a minimal failure generating a whole ray; exact source hypotheses apply. The full root remains unresolved."
-    },
-    "checked_large_coin_marker": {
-      "source": "resume-marker/MarkerRay.lean",
-      "sha256": "5a9c64b3fdc815f281c9946fea2e6191f251797228ebec34a2fd1e906925d375",
-      "receipt": "resume-marker/hosted-verification.json",
-      "exit_code": 0,
-      "theorems": [
-        "OMA.CoinPredecessor489584.rank_step_ray_of_large_count_change"
-      ],
-      "github_run": "https://github.com/tharunekam/math-work/actions/runs/47141322575",
-      "scope": "A changed multiplicity of a coin above the scaled binary chain forces a whole rank-step ray. The full root remains unresolved."
-    },
-    "height_five_paper_frontier": {
-      "proof": "resume-departure/HEIGHT_FIVE_CORRIDOR.md",
-      "receipt": "audit/height5-tight-independent-replay.json",
-      "scope": "Universal height-five corridor with dimension at least 15 and room below B, independently replayed. Excludes normalized odd offset 19093 at every ambient scale.",
-      "lean_checked": false,
-      "full_root_solved": false
-    }
+    "award_claimed": false,
+    "prize_awarded": false,
+    "fleet_claim_commit": "6a4d2bb150bddaf67bc8061006e6ca128ec171d7",
+    "aliases": [
+      "JSP-000899",
+      "Erdos1082.erdos_1082.parts.i",
+      "Erdős #1082 global distinct distances"
+    ]
   },
-  "next_action": "Continue the full bounded-length/gap bridge using fresh public notes; audit new complementary-grid and protected-mask arguments. No partial-root publication.",
+  "next_action": "Search exact nonconvex irrational configurations. Whole-target counterexample requires n points, no three collinear, and strictly fewer than floor(n/2) distinct positive pairwise distances. Never replace global counts by pinned counts.",
   "repository": "tharunekam/math-work",
   "checkpoint": "research/math-fleet/workers/w05/runs/20261203-254f0766-mo489584/README.md",
-  "worker_generation": 14,
+  "worker_generation": 16,
   "target_generation": 1,
   "historical_seed": {
     "worker_id": "w05",
@@ -190,5 +59,11 @@
     ]
   },
   "last_run": "w05-20261203-254f0766-fresh-full",
-  "last_target": "mo-489584"
+  "last_target": "mo-489584",
+  "prior_active_work": {
+    "target": "mo-489584",
+    "run": "w05-20261203-254f0766-brave-finish",
+    "state_snapshot": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/previous-state.json",
+    "status": "preserved; not solved; user explicitly requested a new genuine-open Justin Sun problem"
+  }
 }

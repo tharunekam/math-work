@@ -1,0 +1,48 @@
+# JSP-000899: global distinct distances in the plane
+
+Research owner: W05, run `w05-e9b14dc2-20261203-justin-open`.
+The exact target is **Erdos1082.erdos_1082.parts.i**.
+
+## Objective and completion criterion
+
+Given a finite set A of n points in the Euclidean plane with no three collinear, must the number of distinct positive distances between all unordered pairs be at least floor(n/2)? A complete positive proof or a finite exact counterexample resolves this catalog entry. A counterexample must provide all coordinates, verify point distinctness and every triple determinant, and count GLOBAL distances. It must then be formalized with a root-qualified original-statement guard and audited dependencies.
+
+The already disproved pinned-distance question is a different theorem. Harborth's eight points have four global distances, so they do not refute this target. No candidate or whole-target Lean proof has been obtained by this run.
+
+## Ownership and source fidelity
+
+- Fleet acquisition: [ba508461c5121bff9f3d6d207775834f9de92bd4](https://github.com/tharunekam/math-work/commit/ba508461c5121bff9f3d6d207775834f9de92bd4), W05 generation 16.
+- Exact-target claim: [6a4d2bb150bddaf67bc8061006e6ca128ec171d7](https://github.com/tharunekam/math-work/commit/6a4d2bb150bddaf67bc8061006e6ca128ec171d7), target generation 1. Both updates used the unmodified coordinator, expected-head compare-and-swap and exact readback.
+- Canonical JSP catalog was read at `f6ef7124a8569d2549c2614c6cf64e8da9b32d5e`.
+- [JSP-000899 record](https://github.com/TheJustinSunPrize/awards/blob/f6ef7124a8569d2549c2614c6cf64e8da9b32d5e/problems/catalog-0801-0900.md#JSP-000899).
+- [Original problem and variants](https://www.erdosproblems.com/1082).
+- [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1082.lean).
+- No matching active problem was present in all ten fleet worker states or the current registry. Another session independently audited this candidate but expressly recorded no claim or proof development.
+- Awards PRs [3556](https://github.com/TheJustinSunPrize/awards/pull/3556), [4280](https://github.com/TheJustinSunPrize/awards/pull/4280) and [5161](https://github.com/TheJustinSunPrize/awards/pull/5161) are closed. The latter two mis-map JSP-000899 to Erdős #899. PR3556's actual Lean patch contains only elementary arithmetic, not the geometry problem. Exact open upstream whole-proof search returned none. External live claim pages were not yet freshly readable by the web retriever; publication requires another fresh audit.
+
+## Why the user-selected 96 entries were not research targets
+
+The exact live Brave filter was Eligibility=Yes and Solver claim=Unclaimed. It returned 96 rows, all recorded Solved; 95 list Lean=Yes and one says a reported standalone source was not located. The latter, JSP-000448/Erdős #557, has preexisting scoped formalization submissions. The user explicitly clarified: pursue a genuinely open problem from the wider catalog. The complete 96-row observed snapshot is preserved in this directory.
+
+## Prior-work boundaries
+
+- [Original global/pinned distinction](https://www.erdosproblems.com/forum/thread/1082).
+- [Completed prior experiments](https://lemmapark.com/programs/erdos-open/challenges/Lemma.erdos_1082.parts.i).
+- [Earlier grid/palette searches](https://www.erdosproblemaday.com/report/1082).
+- [Recent pinned construction](https://aixiv.online/pdf/2612.01659): it does not settle the global target.
+- [Recent rational-coordinate claim](https://hexagonmath.org/pdf/2612.00264v1): read as a preprint claim, subject to mathematical review; do not infer independently checked validity.
+- [Rich-circle preprint](https://aixiv.online/abs/2612.00945): conditional geometric family, subject to review.
+
+## Disjoint research tasks
+
+1. Exact distance coincidences in multiple concentric polygon orbits, including deletions and nonconvex configurations.
+2. Arbitrary distance palettes in Eisenstein-coordinate point sets; integer arithmetic for distances and collinearity. Prior first-palette/bounded searches must be avoided or used only as documented tests.
+3. Independent theoretical assessment of recent partial claims and a possible proof of the full bound.
+
+Numerical tolerance clusters are discovery evidence only. Every putative counterexample must survive exact arithmetic and independent review before any proof or prize submission.
+
+## Submission route
+
+This is a legacy Justin Sun catalog entry, not a MathDB pilot entry. Follow current [CONTRIBUTING.md](https://github.com/TheJustinSunPrize/awards/blob/main/CONTRIBUTING.md), [award process](https://github.com/TheJustinSunPrize/awards/blob/main/docs/award-process.md), [rules](https://www.hejustinsun.com/prize/rules) and [FAQ](https://www.hejustinsun.com/prize/faq). Research and proof sources remain in math-work. A complete pinned proof repository and faithful mathematical solution precede a catalog-only registration PR to TheJustinSunPrize/awards. A Left to Solve submission, if independently appropriate, is a separate process. Repository merge, award adjudication and payment are distinct. No award amount is fixed for this entry in the catalog, and no payment is guaranteed.
+
+Previous W05 work on mo-489584 is preserved in previous-state.json and its existing run directory. It was not represented as solved or overwritten.
