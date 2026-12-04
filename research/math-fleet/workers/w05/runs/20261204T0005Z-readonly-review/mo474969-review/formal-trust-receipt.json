@@ -1,0 +1,111 @@
+{
+  "target": "mo-474969",
+  "review": "independent static source and original kernel-record binding, no Lean invocation",
+  "proof_and_statement_commit": "f8c48f00f8a2bf987d57770f508fb36366f513ee",
+  "original_run_commit": "b446e9c5453a1cf3bdc9cd5bf3bf6fbc59b5cfb6",
+  "original_kernel_receipt": {
+    "bytes": 6366,
+    "sha256": "f5dcde1b62180bc26a9865b45fe9e6cd3858c605b641f29268f530124c8b5248",
+    "git_blob": "43d8546f93036303cc2e7e0d45c2713fe3b00fef"
+  },
+  "stage_tree": "26c9bc5fdb4e132048e77bfe97b507c5e4a030c7",
+  "matched_sources": {
+    "statement": {
+      "stage_path": "OMAStatements/S_mo_474969.lean",
+      "bytes": 979,
+      "sha256": "1baf643fad4c12a6c016aa0b14e56e11940be43a61c59263a03467b180b827ac",
+      "git_blob": "95a1dcfc546f5d6a3cd9e2be112ae5bad4473b27"
+    },
+    "proof": {
+      "stage_path": "SubmittedProof.lean",
+      "bytes": 8265,
+      "sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
+      "git_blob": "8c8e8d12c3773e0ef2486f0712e366ba03a565e1"
+    },
+    "guard": {
+      "stage_path": "GuardedProof.lean",
+      "bytes": 8399,
+      "sha256": "8f0d31800fc310f89ede69b1b8ead8c805e55a135e2f8a1f298e776747fd81cd",
+      "git_blob": "b8a4fd8ccda8f79409600f4f09a815843bebd47c"
+    }
+  },
+  "matched_original_logs": {
+    "version": {
+      "original_exit_code": 0,
+      "path": "integration/version.log",
+      "bytes": 106,
+      "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "git_blob": "ea79e261ed3063846d89875f31c1b81a5cb9de71"
+    },
+    "statement": {
+      "original_exit_code": 0,
+      "path": "integration/statement-check.log",
+      "bytes": 71,
+      "sha256": "c6b853c391210509438ac81d1eface018097fd8a6be13d35221f650c273cb6f2",
+      "git_blob": "f4b43e9f7501ff65c4aae9b6c33fbf62022de8f6"
+    },
+    "proof": {
+      "original_exit_code": 0,
+      "path": "integration/submission-proof-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "guard": {
+      "original_exit_code": 0,
+      "path": "integration/submission-guard-check.log",
+      "bytes": 471,
+      "sha256": "b2b86d5212d26a039d397d14204ea04bf5a245acfa1596c86f4233deb89bf468",
+      "git_blob": "5400b8760ed3adc9c0e95c949c5862ad69136e2d"
+    }
+  },
+  "guard_suffix": "\n\nexample : type_of% @_root_.OMA.S_mo_474969.main := _root_.OMA.solution\n#print axioms _root_.OMA.solution\n#check _root_.OMA.solution\n",
+  "recorded_axioms_of_solution": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "static_checks": {
+    "proof_trust_escape_pattern_matches": [],
+    "statement_trust_escape_pattern_matches": [
+      [
+        24,
+        "sorry"
+      ]
+    ],
+    "pattern_applied_to_comment_stripped_lines": "(?<![\\w.])(?:sorry|admit|sorryAx|axiom|axioms|constant|unsafe|implemented_by|extern|native_decide|ofReduceBool|reduceBool|run_tac|run_cmd|elab|elab_rules|macro|macro_rules|syntax|set_option|local|scoped\\s+notation|notation|attribute|opaque|mutual|initialize|builtin_initialize|meta|lean_lib|include_str|import_all)(?![\\w])|^\\s*#\\w+",
+    "format_control_characters_in_either_source": 0,
+    "statement_reference_in_proof": "line 183, type_of% @OMA.S_mo_474969.main",
+    "proof_main_body_constructs_term_from_helpers": true,
+    "scanned_imports": {
+      "proof": [
+        "OMAStatements.S_mo_474969",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Nat.Factorial.BigOperators",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "statement": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.Data.Nat.Factorial.BigOperators"
+      ]
+    }
+  },
+  "recorded_runtime": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "recorded_mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "historical_classification": {
+    "checked_at": "2026-12-03T11:47:12.414058+00:00",
+    "status": "standalone_kernel_verified_exact_proposed_statement_and_proof",
+    "official_oma_verdict": null,
+    "catalog_admitted": false,
+    "upstream_pr": null,
+    "merged": false
+  },
+  "fresh_compiler_run": false,
+  "statement_admitted_to_catalog_in_this_review": false,
+  "scope_limit": "Source and archived integration-output consistency. No independent replay of Lean, runtime rebuild, or current upstream status check."
+}
