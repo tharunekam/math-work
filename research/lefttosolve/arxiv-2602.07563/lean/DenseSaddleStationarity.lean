@@ -92,7 +92,7 @@ theorem age_quotient_derivative
       (b * (X t - (X t - v) * (Y t / D t))) t := by
   have hv : ((b * X t * D t) * D t - Y t * (b * (X t - v) * D t)) / D t ^ 2 =
       b * (X t - (X t - v) * (Y t / D t)) := by
-    field_simp [hD] <;> ring
+    field_simp [hD]
   rw [← hv]
   exact flow.dY.div flow.dD hD
 
