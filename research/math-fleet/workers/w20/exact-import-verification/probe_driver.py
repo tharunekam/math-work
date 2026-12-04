@@ -166,7 +166,8 @@ def run(args):
                 "-v", str(formal) + ":" + str(formal) + ":ro",
                 "-v", str(packet) + ":/probe:ro", "-v", str(sandbox_out) + ":/out:rw",
                 "-e", "LANG=C.UTF-8", "-e", "HOME=/tmp", "-e", "PATH=" + str(toolchain / "bin") + ":/usr/bin:/bin",
-                "-w", str(formal), image, "lake", "env", "lean", "--json", "/probe/probe.lean"]
+                "-w", str(formal), image, "lake", "env", "stdbuf", "-oL", "-eL",
+                "lean", "-j1", "--json", "/probe/probe.lean"]
         rc = invoke(argv, formal, results, "research-lean", env, request["timeout_seconds"])
         outcome.update(compiler_exit_code=rc, compiler_success=rc == 0, status="research_compile_success" if rc == 0 else "research_compile_failure")
         require(before == [COMMON["canonical_identity"](checker, p) for p in COMMON["TRUSTED_PATHS"]], "canonical checker inputs changed")
