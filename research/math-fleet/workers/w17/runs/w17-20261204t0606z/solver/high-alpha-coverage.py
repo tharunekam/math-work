@@ -95,6 +95,15 @@ def build_cells():
   T=ALL^(S|nbr(S))
   if T:
    cell("tight_mantel",S,[(scale(indicator(S),-1),-F(5429,25000)),(scale(indicator(S|T),-1),-F(1,2))])
+ for S in inds:
+  T=ALL^(S|nbr(S))
+  if not T:continue
+  for n in range(15,40):
+   a=F(n,100);t=F(4,n-10)
+   assert (a-F(1,10))*t==F(1,25)
+   cell("anticomplete_product",100*S+n,[(scale(indicator(S),-1),-a),(scale(indicator(T),-1),-t)])
+ for S in [879,891,951,957,1005,1754,1902,1914,1980,2028,2415,2427,2487,2493,2541,2550,3286,3794,3942,3954,4068,4719,4731,4791,4797,4827,4845,6255,6267,6327,6333,6381,7247,7319,7325,7373,7827,7833,7881,8662,9039,9111,9117,9165,9438,10062,10140,10188,12506,12754,13203,13209,13257,14446,14458,14524,14572,14694,14706,14820,15438,15516,15564,20294,20420,24216,24264,26438,26564,29479,29491,29497,31015,31027,31033,31896,31944,36647,36659,36665,40487,40499,40505,42904,42952,45976,46024,47430,47556,48198,48324,52999,55096,56583,56888,59328,60167,61120,62264,62912,63751,64056,64704]:
+  cell("c5_collar",S,[(indicator(ALL^S),F(1,40))])
  fs=[(25000,3125,7071),(775000,300000,233343),(145000,100000,49497),(325000,350000,134349),(275000,450000,148491),(425000,1100000,332337),(275000,1300000,374763),(5000,75000,21213)]
  for k,(I,j,A,B,C,D) in enumerate(MOTIFS):
   va,vb,vc,vd=map(indicator,[A,B,C,D]);vi=indicator(I)
@@ -141,13 +150,17 @@ def run(max_nodes=30000,max_seconds=45,resume=None):
   deser=lambda r:([F(x) for x in r["coefficients"]],F(r["bound"]))
   assert [deser(r) for r in resume["base"]]==base
   assert [deser(r) for r in resume["equalities"]]==eq
-  assert not resume["unresolved"] and not resume["events"]
+  assert not resume["unresolved"]
   lookup={(c["kind"],c["source_index"]):i for i,c in enumerate(cells)}
   for c in resume["cells"]:
    hi=lookup[c["kind"],c["source_index"]]
    assert [deser(r) for r in c["rows"]]==cells[hi]["rows"]
    used[hi]=len(chosen);chosen.append(cells[hi])
   tree=resume["tree"];queue=resume["pending"];closed=resume["closed"];prior_elapsed=resume["elapsed_seconds"]
+  if resume["events"]:
+   assert len(resume["events"])==1 and tree[-1]["kind"]=="uncovered" and resume["events"][0]["node"]==tree[-1]["id"]
+   last=tree.pop()
+   queue.append({"path":last["path"],"parent":last["parent"]})
  start=time.monotonic()
  print("HIGH_START="+json.dumps({"cells":len(cells),"rows":len(flat),"base_rows":len(base)}),flush=True)
  while queue and len(tree)<max_nodes and time.monotonic()-start<max_seconds:
