@@ -1,0 +1,39 @@
+# Equal-distance rotations generate the field of a small-palette configuration
+
+Ordinary geometric and field-theoretic deduction, not a Lean proof. The exact balanced reduction has been independently checked. The robustness statement below gives the quantitative argument separately. This is a necessary structural condition, not a construction with few distances.
+
+## Exact assertion
+
+Let A,B be disjoint n-point subsets of C, n≥1, with k distinct actual cross distances. Normalize any two distinct points of A∪B to 0 and 1 by a common complex similarity. From the normalized (or original) edges form
+    H = Q((a-b)/(a'-b') : a,a'∈A, b,b'∈B, |a-b|=|a'-b'|).
+Denominators are nonzero. Every generator u has physical complex conjugate 1/u. Thus H is conjugation-stable. There is an absolute c>0 such that if k<c n then
+    Q(A∪B after normalization) = H.
+In particular small-palette configurations cannot have an additional extension in their normalized coordinates that is invisible to all witnessed rotations. The field H uses actual equal-length edge pairs; no arbitrary unit-circle rotations are adjoined.
+
+For any field E⊂C, two nonzero complex differences have the same E-direction if their quotient is in E. With E=H, each distance gives only one E-direction, so there are at most k cross directions. The converse containment H⊆Q(normalized points) holds directly by the ratio formula. The remaining implication follows from a bichromatic direction lemma.
+
+## Direction lemma and an almost-all-edges version
+
+There are absolute a,c,C>0 with the following property, for any subfield E⊂C. Let A,B be disjoint, each of size n, and let at least (1-η)n² cross edges lie in a fixed set of at most k E-directions. For 0≤η≤a and k<c n, there is a common affine E-line L containing all but at most Cηn points of EACH color. In particular if η=0 every point is on one E-line.
+
+Work in the finite-dimensional affine E-span of the points. When dimension is ≤1 we are done. Otherwise choose an E-linear projection of its translation space to E² preserving distinctness and the linear independence of every originally independent pair of differences between the 2n points. For each individual difference/ineligible collapsing pair the excluded maps are the common zeros of the corresponding linear coordinate functions or one 2×2 determinant, with at least one choice of map giving a nonzero value. Avoid finitely many nonzero polynomial zero sets over the infinite field E. Proportional vectors remain proportional. In E², two vectors proportional over C are proportional over E, by division of a matching nonzero coordinate. Thus incidence, affine collinearity and the E-directions in this argument agree with those of the projected finite arrangement in C². A line with two projected points lifts back on its finite incident points to the affine E-line through the corresponding original pair.
+
+Write N=2n. The point-complex-line incidence bound of Cs. D. Tóth gives O(N^(2/3)L^(2/3)+N+L) incidences with any L complex lines. Hence the number of lines containing at least j points is O(N²/j³+N/j) for all j above an absolute constant. For a threshold J above this constant and maximum occupancy h, summing the ordered-pair capacity over the dyadic ranges j,2j,4j,… starting at J gives at most
+    C0 (N²/J + N h)
+cross pairs on lines of occupancy ≥J. To see it term by term, each dyadic range at scale j contributes at most O(j²)(N²/j³+N/j). The reciprocal scales and the increasing scales both sum geometrically. If h<J the sum is empty.
+
+Among lines of occupancy <J and the marked k directions, at most nk lines are actually mixed: for each direction these distinct parallel lines have distinct red points. Such lines contribute at most J²nk marked cross edges. Choose J a sufficiently large absolute constant, then ε>0 sufficiently small and c sufficiently small compared with ε and J^(-2). If h≤εn and k<c n these two estimates together account for fewer than n²/2 marked edges, contrary to η≤a≤1/4. A line therefore has >εn points; one color, say red, supplies >εn/2 of them.
+
+Each blue point outside this line has a different E-direction to each of the red points on the line: two equal directions would put that blue point on the same line. Consequently each outside blue point makes at least (ε/2)n-k unmarked edges. Their total is at most ηn², giving at most ηn/(ε/2-c) outside blue points. Choose a sufficiently small so that at least n/2 blue points then lie on the same line. By the same argument each outside red point now makes at least n/2-k unmarked edges. Interchanging colors handles a rich blue line. This proves the asserted robustness, with no need to discard any points in the case η=0. A common affine E-line containing 0 and 1 is E itself, proving the exact field assertion.
+
+The argument is equally valid for sampled rotation fields: discard distance classes together supporting at most ηn² edges, and generate E only by witnessed equal-length ratios in the remaining classes. The remaining edges occupy at most k E-directions. Thus all but O(ηn) points of each color share one affine E-line (one may then normalize two points of this line). For instance discarding all classes used less than ηn²/k times costs at most that edge budget. The conclusion gives near concentration, not exact inclusion after an arbitrary prior normalization.
+
+## Reduction to algebraic configurations, and what it does not permit
+
+Every finite distance pattern occurring in C has a realization with real algebraic Cartesian coordinates. Normalize the two chosen points to 0 and 1. Use variables for all other Cartesian coordinates, distinctness inequalities for all points, and equality or strict inequality for every comparison of squared cross distances in the given finite configuration. All these are polynomial conditions over Q. By real closed field transfer their real solution gives a solution in the real algebraic numbers with the same equality pattern and strict comparisons. One may impose the normalization as polynomial equations. This transfers the minimum for each fixed n as well, as the natural-number minimum is attained. The realization need not preserve the original numerical distances or field.
+
+For the algebraic realization with k<c n the normalized shape field K is exactly the number field H above. A real normalized configuration has at least n/2 distinct distances from one pin (at most two points per distance on its line). Lowering c if necessary, the shape field is therefore nonreal, is closed under the physical conjugation, and is quadratic over its fixed field F=K∩R. Each squared cross distance is the physical embedding of the relative norm N_(K/F)(a-b), because the nontrivial automorphism is physical conjugation. A single positive integer clears denominators of the finitely many normalized points, producing algebraic integers in the same physical configuration up to scaling.
+
+It follows that in searching for a little-o family it is sufficient to work with quadratic number-field extensions of this type, allowing the field, subsets and denominator-clearing scale to vary with n. The base F has at least the displayed real embedding; it need not be totally real. Other places of F may be complex, the extension need not be CM, and the masks need not be full archimedean windows or have bounded normalized house. The actual-rotation field description is stronger than artificially adjoining conjugates to a field containing the coordinates.
+
+Primary geometric input: C. D. Tóth, *The Szemerédi–Trotter theorem in the complex plane*, Theorem 1, https://arxiv.org/abs/math/0305283 . Field transfer: S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Theorems 2.77 and the ensuing Tarski–Seidenberg principle, chapter 2. No incidence exponent stronger than Tóth's theorem is used here.
