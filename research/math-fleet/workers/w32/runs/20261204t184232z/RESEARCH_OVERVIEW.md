@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:49:53Z.
+Updated: 2026-12-04T23:52:07Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -206,6 +206,10 @@ The verified Lean theorem bounds the exact plane minimum by the number of odd Ga
 ## Sharp arithmetic progression width and simultaneous norm restrictions
 
 For squared cross distances in a single arithmetic progression with L steps, the maximum balanced population per color is asymptotic to πL/2. Opposite checkerboard disks attain that leading coefficient. The [finite quantitative proof](audit/sharp-squared-distance-progression-width.md) gives an upper error O(L^(2/3)). The [quartic norm calculation](audit/simultaneous-quartic-norm-square-classes.md) shows that squaring Gaussian coordinates enforces two simultaneous norm restrictions and still gives nearly n² actual distances at polynomial coordinate height.
+
+## Differences of the actual squared spectrum
+
+For every pair of n-point planar sets, the squared cross-distance spectrum S satisfies |S−S|≥ceil(n/2). The [projection count](audit/squared-cross-spectrum-differences.md) uses the directions of the second color to bound average projection collisions of the first. Any successful construction must therefore have |S−S|/|S| growing faster than √log n.
 
 ## Remaining research paths
 
