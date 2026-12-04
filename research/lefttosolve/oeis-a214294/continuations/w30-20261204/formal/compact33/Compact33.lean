@@ -699,7 +699,7 @@ theorem unsatMapped (tags : Nat → Primitive) {db : Nat → Clause} {m : Nat}
     have hq : tags i ∈ (List.range m).map tags :=
       List.mem_map.mpr ⟨i,List.mem_range.mpr hi,rfl⟩
     have hcl : (tags i).clause ∈ f.clauses := by
-      exact Array.mem_toArray.mpr (List.mem_map.mpr ⟨_,hq,rfl⟩)
+      exact List.mem_toArray.mpr (List.mem_map.mpr ⟨_,hq,rfl⟩)
     have hm : ((tags i).clause).relabel varCode ∈ (f.relabel varCode).clauses :=
       Array.mem_map.mpr ⟨_,hcl,rfl⟩
     obtain ⟨id,hid,eq⟩ := Array.mem_iff_getElem.mp hm
@@ -892,7 +892,8 @@ theorem disproof_of_rules (rules : Nat → PhysicalRule) (m n : Nat) (learned hi
   let v : Nat → Bool := Function.extend varCode (valuation x) (fun _ => false)
   have lift : v ∘ varCode = valuation x := by
     funext w
-    exact varCode_inj.extend_apply (valuation x) _ w
+    change Function.extend varCode (valuation x) (fun _ : Nat => false) (varCode w) = valuation x w
+    exact varCode_inj.extend_apply (valuation x) (fun _ : Nat => false) w
   apply impossible steps last positive v
   intro i hi
   rw [ruleDatabase,if_pos hi,CNF.Clause.eval_relabel,lift]
@@ -987,7 +988,8 @@ theorem p00_step_213590_physical (x : Slot → Bool) (comp : compatible x)
   let v : Nat → Bool := Function.extend varCode (valuation x) (fun _ => false)
   have lift : v ∘ varCode = valuation x := by
     funext w
-    exact varCode_inj.extend_apply (valuation x) _ w
+    change Function.extend varCode (valuation x) (fun _ : Nat => false) (varCode w) = valuation x w
+    exact varCode_inj.extend_apply (valuation x) (fun _ : Nat => false) w
   apply validStep_sound checked_p00_step_213590 v
   intro j hj
   let i : Fin 3 := ⟨j,hj⟩
