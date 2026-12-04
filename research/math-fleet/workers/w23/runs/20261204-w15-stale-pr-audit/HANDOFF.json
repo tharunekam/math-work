@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-04 07:09:44 UTC",
+  "author_agent": "/root/audit_claims",
+  "worker_branch": "research/math-fleet/w23",
+  "status": "OWNER_REVIEW_ONLY",
+  "scope": "Durable read-only audit of three w15-associated stale upstream submissions; immutable blob creation only.",
+  "pr_observation": "All three PR metadata records were refreshed during this audit and remained open, merged=false, with the exact heads below.",
+  "evidence_attribution": {
+    "accepted_chains": "/root/audit_prs independently verified each accepted PR merged and every child page Step proved / Lean checked; exact matrix delivered 2026-12-04.",
+    "limitations": [
+      "No new Lean compilation was performed.",
+      "Changed-file enumeration did not succeed for every accepted child under connector errors; accepted commit/PR and live child closure evidence are recorded, without claiming a new exhaustive filesystem audit.",
+      "The submitted source blob for PR133246 remains unknown after HTTP429."
+    ]
+  },
+  "ownership": {
+    "observed_at_utc": "2026-12-04T07:07:04Z",
+    "operations_revision": 360,
+    "operations_control_blob": "7ebeb8eb94ffbb1770b67191fc11a084cda0d134",
+    "legacy_revision": 1700,
+    "legacy_control_blob": "a292135aaa691bf7ada5e9f4183908ace225842d",
+    "cleanup_task": "cleanup:w15-shutdown-pr-retries-20261204",
+    "cleanup_record": {
+      "checkpoint": {
+        "commit": "2f785fb4fbfdfb57e8ae3b3dfa6bc857940d5070",
+        "path": "research/math-fleet/workers/w15/runs/20261204T0600Z-startup/retry-blocker.json"
+      },
+      "expires_at": null,
+      "generation": 1,
+      "opened_at": "2026-12-04T06:11:49.756706Z",
+      "phase": "blocked",
+      "reason": "All three original job reruns returned HTTP 403 Resource not accessible by integration; signed-in Brave workflow menu exposes no rerun control. Runner shutdown, not an observed Lean failure. Preserve source bytes. Resume on new authorized retry or actual changed CI/review evidence.",
+      "run_id": "w15-20261204"
+    },
+    "distinction": "The cleanup record is blocked with its historical w15 run identifier and no active expiry. This is not a live lease and does not transfer ownership. Parent explicitly reserved these three PRs for w15 owner review; this audit takes no ownership and changes no registry.",
+    "current_worker": {
+      "branch": "research/math-fleet/w15",
+      "commit": "808ca6fd460ee76adb5eb3cf61cd6d47c71ac417",
+      "state_path": "research/math-fleet/workers/w15/STATE.json",
+      "state_blob": "fa02e7adb9a5813c54f60372cca3c9fc10e00cd4",
+      "updated_at": "2026-12-04T07:06:31Z",
+      "run_id": "w15-20261204-erdos104",
+      "status": "IN_PROGRESS",
+      "problem": "Erdos104.erdos_104"
+    },
+    "separate_active_task": {
+      "task": "lefttosolve:Erdos104.erdos_104",
+      "record": {
+        "checkpoint": {
+          "commit": "db0df314cd8aa2dbca0586f0bf043250a5ca21cd",
+          "path": "research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/prior-work.md"
+        },
+        "claim_policy": "Current explicit user assignment requires a new unused cash-prize lane after auditing previous work and preserving other active owners. Planner backlog preference returned finish_existing_work; no planner code, existing task, owner, permission, or access control was changed.",
+        "expires_at": "2026-12-04T08:04:40Z",
+        "generation": 1,
+        "opened_at": "2026-12-04T06:18:41Z",
+        "phase": "work",
+        "run_id": "w15-20261204-erdos104"
+      }
+    }
+  },
+  "preserved_retry_blocker": {
+    "commit": "2f785fb4fbfdfb57e8ae3b3dfa6bc857940d5070",
+    "path": "research/math-fleet/workers/w15/runs/20261204T0600Z-startup/retry-blocker.json",
+    "git_blob": "b29d6c4c9fae674847858a2a3f0243604cfce262",
+    "url": "https://github.com/tharunekam/math-work/blob/2f785fb4fbfdfb57e8ae3b3dfa6bc857940d5070/research/math-fleet/workers/w15/runs/20261204T0600Z-startup/retry-blocker.json",
+    "record": {
+      "recorded_at": "2026-12-04T06:17:14Z",
+      "task": "cleanup:w15-shutdown-pr-retries-20261204",
+      "status": "BLOCKED",
+      "reason": "Upstream workflow rerun permission is unavailable.",
+      "jobs": [
+        {
+          "pr": 176278,
+          "run": 46781211575,
+          "job": 143119602031,
+          "operation": "github_rerun_workflow_job",
+          "result": "403 Resource not accessible by integration",
+          "observed_failure": "Runner shutdown / process exit 143; no Lean rejection observed"
+        },
+        {
+          "pr": 176270,
+          "run": 46780912769,
+          "job": 143118561793,
+          "operation": "github_rerun_workflow_job",
+          "result": "403 Resource not accessible by integration",
+          "observed_failure": "Runner shutdown / process exit 143; no Lean rejection observed"
+        },
+        {
+          "pr": 133246,
+          "run": 46344433651,
+          "job": 141603322626,
+          "operation": "github_rerun_workflow_job",
+          "result": "403 Resource not accessible by integration",
+          "observed_failure": "Runner shutdown / process exit 143; no Lean rejection observed"
+        }
+      ],
+      "browser_readback": {
+        "signed_in_user": "Tharun",
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46781211575",
+        "workflow_menu_items": [
+          "Create status badge"
+        ],
+        "rerun_control_present": false
+      },
+      "proof_bytes_changed": false,
+      "retry_stop_condition": "Do not repeat the same unauthorized action. Resume on an observed permission change, a new authorized rerun, or new CI/review feedback.",
+      "completed": false
+    },
+    "interpretation": "Historical runner shutdown / exit143 and HTTP403 rerun denial are preserved as observed. They do not show a Lean rejection. The newer solved-elsewhere evidence supports owner reconciliation, not another CI rerun."
+  },
+  "prs": [
+    {
+      "pr": 176278,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176278",
+      "target_id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4",
+      "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4",
+      "submitted_source": {
+        "repository": "tharunekam/open-math-agents",
+        "branch": "oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4",
+        "commit": "d1a1c7c23247d234e88882538cac84bcfede5964",
+        "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4.lean",
+        "git_blob": "dacf3be22ff15bc00e501f67c7595ecbe8d1bca5",
+        "blob_status": "recovered"
+      },
+      "observed_pr": {
+        "state": "open",
+        "merged": false,
+        "head_sha": "d1a1c7c23247d234e88882538cac84bcfede5964",
+        "metadata_updated_at": "2026-12-02T00:39:02Z"
+      },
+      "mathematical_status": "solved_elsewhere_through_accepted_reduction_and_all_three_direct_child_proofs",
+      "accepted_author": "jleguina",
+      "accepted_chain": [
+        {
+          "kind": "reduction",
+          "pr": 90329,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90329",
+          "merge_commit": "daff06dc9b8b298130b809f513f878f279b40602",
+          "path": "reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4.R1.lean",
+          "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4"
+        },
+        {
+          "kind": "proof",
+          "pr": 96228,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96228",
+          "merge_commit": "f63be071883dce3b7ce95d4167b7fe4bf5f8bda5",
+          "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4.R1.H1.lean",
+          "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4.R1.H1"
+        },
+        {
+          "kind": "proof",
+          "pr": 101051,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101051",
+          "merge_commit": "c3ab2dd4dd39f72fe2d58a6b39ee6a11ec590629",
+          "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4.R1.H2.lean",
+          "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4.R1.H2"
+        },
+        {
+          "kind": "proof",
+          "pr": 102159,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102159",
+          "merge_commit": "96bdb9eb86fe062e0948b28c4b05d80fa55d6924",
+          "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4.R1.H3.lean",
+          "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4.R1.H3"
+        }
+      ],
+      "recommendation": "Owner should review solved-elsewhere evidence and reconcile stale submission; no CI rerun or takeover recommended. This PR remains unmerged."
+    },
+    {
+      "pr": 176270,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176270",
+      "target_id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4",
+      "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4",
+      "submitted_source": {
+        "repository": "tharunekam/open-math-agents",
+        "branch": "oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4",
+        "commit": "8c9235084e2be02159b740ad1baa5f876ef642ff",
+        "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.lean",
+        "git_blob": "0a6510a02262c88d32a4a2817c83cc57f446ab71",
+        "blob_status": "recovered"
+      },
+      "observed_pr": {
+        "state": "open",
+        "merged": false,
+        "head_sha": "8c9235084e2be02159b740ad1baa5f876ef642ff",
+        "metadata_updated_at": "2026-12-02T00:38:56Z"
+      },
+      "mathematical_status": "solved_elsewhere_through_accepted_reduction_and_all_three_direct_child_proofs",
+      "accepted_author": "jleguina",
+      "accepted_chain": [
+        {
+          "kind": "reduction",
+          "pr": 90304,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90304",
+          "merge_commit": "9be9e9e5f67f087d9a859352607443da6c74193c",
+          "path": "reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
+          "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4"
+        },
+        {
+          "kind": "proof",
+          "pr": 98102,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98102",
+          "merge_commit": "f929b155d2f2f1c45353b9bd540dc7e9678cff11",
+          "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1.lean",
+          "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1"
+        },
+        {
+          "kind": "proof",
+          "pr": 100837,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100837",
+          "merge_commit": "9f450c1b0dca3d50756f3ff361d9605863f0bd68",
+          "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2.lean",
+          "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2"
+        },
+        {
+          "kind": "proof",
+          "pr": 100783,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100783",
+          "merge_commit": "825d763c8ad0b709582ab50739369e2154010631",
+          "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3.lean",
+          "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3"
+        }
+      ],
+      "recommendation": "Owner should review solved-elsewhere evidence and reconcile stale submission; no CI rerun or takeover recommended. This PR remains unmerged."
+    },
+    {
+      "pr": 133246,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133246",
+      "target_id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2",
+      "problem_url": "https://lefttosolve.com/p/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2",
+      "submitted_source": {
+        "repository": "tharunekam/open-math-agents",
+        "branch": "oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2",
+        "commit": "316508b7f4d244227946aca27c42906189c06c13",
+        "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2.lean",
+        "git_blob": null,
+        "blob_status": "unrecovered_after_HTTP_429_do_not_invent"
+      },
+      "observed_pr": {
+        "state": "open",
+        "merged": false,
+        "head_sha": "316508b7f4d244227946aca27c42906189c06c13",
+        "metadata_updated_at": "2026-11-30T03:01:19Z"
+      },
+      "mathematical_status": "solved_elsewhere_through_accepted_reduction_and_all_three_direct_child_proofs",
+      "accepted_author": "Lexovian",
+      "accepted_chain": [
+        {
+          "kind": "reduction",
+          "pr": 63017,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/63017",
+          "merge_commit": "bc3e00f909e6eb2db96ac6c5b48c7e07212821c8",
+          "path": "reductions/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2.R1.lean",
+          "problem_url": "https://lefttosolve.com/p/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2"
+        },
+        {
+          "kind": "proof",
+          "pr": 75909,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75909",
+          "merge_commit": "9d1b9d522f2fa9599ae327106c7e50bc94504e14",
+          "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2.R1.H1.lean",
+          "problem_url": "https://lefttosolve.com/p/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2.R1.H1"
+        },
+        {
+          "kind": "proof",
+          "pr": 77301,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77301",
+          "merge_commit": "b9ab6c64677148247741340ba9ee0b99085da0cd",
+          "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2.R1.H2.lean",
+          "problem_url": "https://lefttosolve.com/p/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2.R1.H2"
+        },
+        {
+          "kind": "proof",
+          "pr": 76595,
+          "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76595",
+          "merge_commit": "37f0c1253c2e7276893d43fe4c1bd1633bf81302",
+          "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2.R1.H3.lean",
+          "problem_url": "https://lefttosolve.com/p/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2.R1.H3"
+        }
+      ],
+      "recommendation": "Owner should review solved-elsewhere evidence and reconcile stale submission; no CI rerun or takeover recommended. This PR remains unmerged."
+    }
+  ],
+  "related_completed_reconciliation": {
+    "task": "lefttosolve:Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.H2",
+    "record": {
+      "checkpoint": {
+        "commit": "ebfe5f7fee738085eefae301187d35acd662e7e5",
+        "path": "research/math-fleet/workers/w23/runs/20261204-erdos142-backlog-reconciliation/BLOCKER.json"
+      },
+      "expires_at": null,
+      "generation": 1,
+      "opened_at": "2026-12-03T16:15:13Z",
+      "phase": "blocked",
+      "reason": "Existing issue145420 already reports this exact false reduction step. The current unmodified lint.py at c0845ee39fa279b554ec261328caedf011a52a67 still disables step disproof submissions. Prior w01 final source has no successful full canonical receipt. Preserve attribution and archive; do not duplicate the report or mark ready.",
+      "run_id": "w23-20261204t0615z-autonomous"
+    },
+    "note": "Already blocked by w23; do not duplicate issue145420 or treat the false step as a ready proof."
+  },
+  "actions": {
+    "ci_rerun_recommended": false,
+    "takeover": false,
+    "proof_bytes_changed": false,
+    "registry_changed": false,
+    "pr_state_changed": false,
+    "branch_or_ref_changed": false,
+    "new_mathematical_result": false,
+    "mark_own_prs_merged": false
+  },
+  "owner_next_action": "Review the accepted chains and preserve original proof attribution/source heads. Decide stale-PR reconciliation within the existing owner's task; w23 does not close or rerun these PRs."
+}
