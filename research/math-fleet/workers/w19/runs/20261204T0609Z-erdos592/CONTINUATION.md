@@ -200,6 +200,10 @@ The pinned kernel now verifies `W19PrefixRepresentation.represents` for every co
 
 `W19ThreeOuterNegative.negative` now gives the exact canonical negative relation at β=ω^(δ+3) for δ>0, including the previously uncovered δ=ω. `W19ThreeOuterRegion.negative_band` closes the left boundary of each shifted negative interval when δ>0. The proof does not decide β=ω³. `W19FourSummands` reduces general ClassE to four ordered blocks, conditionally; `W19FilterShadows` gives unconditional filter-based pruning. The full target remains unverified with two explicit research placeholders.
 
+## Relative tree rank bound and independent graph coordinates
+
+The rank argument now covers countable limits and the equality case of the ordinal bound. `W19RelativeRepresentation`, `W19RelativeBounds`, `W19RelativeLayer`, `W19ThinTop` and `W19SeededHits` are verified against their actual source subsets. Their combination for three arbitrary sorted CNF increments still awaits a complete kernel check. The two new adaptive game declarations establish a second mandatory source cut, not an open-core solution.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

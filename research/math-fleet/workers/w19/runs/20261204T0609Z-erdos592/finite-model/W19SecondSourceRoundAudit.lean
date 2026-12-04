@@ -1,0 +1,2 @@
+import W19SecondSourceRound
+#print axioms W19SecondSourceRound.twoLeftTwoRight
