@@ -444,6 +444,10 @@ The independent scheduled researcher proposed a new consequence of the full-orde
 
 Generation seven acquired the existing lane with registration 51160e4c30f98d03504ac547eecf2051f19a994b. The previous hosted run 47338910536 passed four roots from 011a62ddf2c59758a206c1e970c19c881b5ed130 on 217 source inputs and 221 commands. A separate read-only comparison found all 266 transitive worker sources for the ten-root 8e1a7b58 replay present on GitHub byte-for-byte, without missing or ambiguous copies.
 
+## The finite six-cycle/Wagner dichotomy is checked
+
+`W19PentagonEdgeFrame.realize` constructs eight distinct vertices from two induced pentagons on the same fixed edge ab, assuming their opposite vertices c,d are adjacent. The cycle order is a,xc,c,zc,b,zd,d,xd. Its only optional edges are xc–zd and zc–xd. `W19WagnerTemplates.transfer_in` yields an induced six-cycle when either optional edge is absent, and the eight-vertex Wagner graph when both are present. Both conclusions preserve containment in the original subset. The stronger `induced_completion` proves injectivity and the entire induced eight-vertex classification directly from any homomorphism of the ten required edges into a triangle-free graph.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
