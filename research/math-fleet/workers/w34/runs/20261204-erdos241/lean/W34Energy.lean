@@ -107,9 +107,6 @@ theorem energy_polynomial (m : ℕ) :
   cases m with
   | zero => norm_num
   | succ n =>
-    change (n + 1) * (2 * (n + 1) ^ 2 - (n + 1)) +
-      ((n + 1) * (n + 1) - (n + 1)) * (4 * (n + 1) - 4) +
-        9 * (n + 1) ^ 2 = 6 * (n + 1) ^ 3 + 4 * (n + 1)
     have hE4 : 2 * (n + 1) ^ 2 - (n + 1) = 2 * n ^ 2 + 3 * n + 1 := by
       have h : 2 * (n + 1) ^ 2 = (2 * n ^ 2 + 3 * n + 1) + (n + 1) := by ring
       omega
