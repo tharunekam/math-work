@@ -10,8 +10,14 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    name: Audit ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [four, three, secondthree, fermat]
+    timeout-minutes: 65
     env:
+      GROUP: ${{ matrix.group }}
       PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
     steps:
       - name: Check out the candidate and frozen bootstrap
@@ -32,6 +38,7 @@ jobs:
           path: formal
           persist-credentials: false
       - name: Restore the pinned Lean and Mathlib runtime
+        timeout-minutes: 15
         run: |
           set -euo pipefail
           bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
@@ -42,15 +49,32 @@ jobs:
           elan toolchain install leanprover/lean4:v4.33.1
           cd formal
           lake exe cache get
-      - name: Compile and audit the certificate lemmas
-        run: python3 "evidence/$PACKET/check_kernel.py" --formal formal --results results
-      - name: Preserve inputs and axiom diagnostics
+      - name: Compile the shared lemmas
+        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --phase support
+      - name: Compile the upper bound or Fermat criterion
+        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --phase upper
+      - name: Preserve proof diagnostics before-exact
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w39-hou-zeng-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          name: w39-hou-zeng-${{ matrix.group }}-before-exact-${{ github.sha }}-${{ github.run_attempt }}
           path: |
-            results/result.json
+            results/result*.json
+            results/*.log
+            results/*.lean
+            results/OMAStatements/*.lean
+          if-no-files-found: warn
+      - name: Compile the exact count or Fermat witness
+        run: timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --phase exact
+      - name: Check statements and their axiom reports
+        run: timeout --kill-after=20s 5m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --phase audit
+      - name: Preserve proof diagnostics final
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-hou-zeng-${{ matrix.group }}-final-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/result*.json
             results/*.log
             results/*.lean
             results/OMAStatements/*.lean

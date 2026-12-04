@@ -1,0 +1,11 @@
+# A held-out three-representation value
+
+**The exact registered count at 436,077,899,932,483 is three.** Its index pairs are (22, 15), (30, 11) and (54, 23). The certificate supplies a proper divisor for every one of the 1,946 composite residuals and marks the other three residuals as prime. There are 1,949 eligible distinct shifts. The witness report enumerates all index multiplicities.
+
+Sixteen pairwise disjoint arithmetic progressions modulo 40,072,026 were exhaustively searched from 50,000,000,000,001 to 1,200,000,000,000,000. Every progression has residue 1921 modulo 1938. The selected classes were given the smallest eligible/log-weighted scores among the 20,677 choices of residues modulo 23, 29 and 31 after excluding three specified whole two-prime parent families. The weights, finite endpoint and enumeration are explicit in `rank_disjoint_cells.py`. Because every class has the same modulus, its sieve-density multiplier is identical for this comparison.
+
+The sixteen progressions have 459,173,192 distinct integers in total. Only the value above has fewer than four odd prime shifts. It is in the fifteenth retained progression, residue 7,647,331 modulo 40,072,026, which was thirtieth before the exclusions. Every other integer in the sixteen progressions has at least four distinct odd prime shifts. Each complete witness record has a clipped count followed by four little-endian uint16 shift indices.
+
+The original conjecture remains open. These new progressions are disjoint from the three two-prime families whose respective (modulo 29, modulo 31) pairs are (1, 8), (2, 8) and (1, 3). They can overlap other searches.
+
+Run `python3 audit_ranked_cells.py .` to check disjointness, every interval, every chunk count and the terminal histograms. Run `python3 verify_candidate.py audit certificate-436077899932483.json` to verify the exhaustive divisor and prime classification. Run `python3 witness_report.py certificate-436077899932483.json` to reconstruct the registered pairs. For full byte-level search replay, compile `g++ -std=c++20 -O3 -march=native bulk_witness.cpp -lcrypto -o bulk_witness`. Recreate the ranking using `python3 rank_disjoint_cells.py`, then run `python3 run_ranked_cells.py 0 1 16` in a scratch copy containing this packet. The commands regenerate the sixteen per-class raw receipts.
