@@ -5,14 +5,14 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "source_input": "probe.lean",
-  "source_sha256": "44ec10caabe0975c30d9ac0ae961d9ba7f5fb02edab8aa1b373b6012e163cfb0",
+  "source_sha256": "0ce0cd4f5a14d90c9bbacf1ee1ace41758ef80abbee986c40af802b7cbe63f05",
   "import_module": "Mathlib",
   "timeout_seconds": 900,
   "expected_prerequisite": {
     "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean",
     "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36"
   },
-  "purpose": "Isolate symbolic compiler failure using direct kernel finite tables, explicit bounded arithmetic reasoning, per-component axiom milestones, and optional divisor-only potential validator; research only.",
+  "purpose": "Verify the refined-charge stage with individual theorem markers after removing broad arithmetic contexts; recheck explicit Nat cutoff and audited reduction-safe divisor enumeration, plus subtree proof composition; research only.",
   "exact_target_import_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
   "inspect_target_inventory": false,
   "helper_sources": [
@@ -108,8 +108,8 @@
     },
     {
       "file": "certificate/CertificateBounds.lean",
-      "bytes": 6491,
-      "sha256": "fecb9112ce0abb255a92be2fd8a8594957b4e69ca7441a28d30933e934718f6e"
+      "bytes": 6665,
+      "sha256": "501c952ef8c78a152913951ef223b4ec1683c0368cc586c7f814d238c00c36f4"
     },
     {
       "file": "certificate/StateSemantics.lean",
@@ -123,13 +123,13 @@
     },
     {
       "file": "certificate/StepSemantics.lean",
-      "bytes": 7717,
-      "sha256": "b17024cb3d037c66e8506d36b6220be52fc4fb6b0b9ef3528210e6aad6c7f1a4"
+      "bytes": 7669,
+      "sha256": "a9eaf110adc8257e82dd1abf61cc21f462aa0392b7f5508915ee58d23a6b3a24"
     },
     {
       "file": "certificate/ChargeSemantics.lean",
-      "bytes": 8216,
-      "sha256": "7854d3be2dfa5000031ef9c4abd336407c9164c2f7b7a647b9e3e949c2b5e99c"
+      "bytes": 8268,
+      "sha256": "e6de844063d8de3dec617db8ed6fa1c99400a1ecf2c1c33aba6be8252995418a"
     },
     {
       "file": "certificate/PureCapSemantics.lean",
@@ -155,6 +155,11 @@
       "file": "certificate/CertificateBoundsFast.lean",
       "bytes": 5972,
       "sha256": "a0b796bf638d8e227cb1d7f645160809b8b04101d9e176f1a2f389274c5468e7"
+    },
+    {
+      "file": "certificate/SubtreeComposition.lean",
+      "bytes": 1029,
+      "sha256": "9e49193b76cccb4ac21da0b4024fdce573eaedd6f107044d7c514ef7260e6a3a"
     }
   ],
   "requested_helper_axiom_reports": [
@@ -185,6 +190,22 @@
     "FleetCertificate.leaf_sound",
     "FleetInitialSupport.with281_witness",
     "W20CompositeOracle.isComposite_sound",
-    "FleetCertificate.potentialChecksFast_implies"
+    "FleetCertificate.potentialChecksFast_implies",
+    "FleetCertificate.branch_closed_of_children",
+    "FleetCertificate.parentFloor_growth",
+    "FleetCertificate.parentFloor_one_lt",
+    "FleetCertificate.parentFloor_first",
+    "FleetCertificate.refinedCharge_le_coarse",
+    "FleetCertificate.euler_le_refinedCharge",
+    "FleetCertificate.refinedCharge_one_le",
+    "FleetCertificate.refinedCharge_nonneg",
+    "FleetCertificate.charge_le_generic",
+    "FleetCertificate.charge_one_le",
+    "FleetCertificate.charge_nonneg",
+    "FleetCertificate.chargeCheck_bound",
+    "FleetCertificate.dyadicFloor_succ",
+    "FleetCertificate.oddCost_succ",
+    "FleetCertificate.oddCost_exponent_pos",
+    "FleetCertificate.refinedCharge_le_dyadic_price"
   ]
 }

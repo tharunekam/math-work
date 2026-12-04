@@ -1,5 +1,7 @@
 import Mathlib
 
+/-! Research component verification for the exact force383 reduction. -/
+
 
 open scoped BigOperators
 
@@ -1790,8 +1792,11 @@ def lookup : ℕ → List (ℕ × ℕ) → ℕ
   | _, [] => 0
   | k, (a, b) :: rest => if k = a then b else lookup k rest
 
+/-- Retain subproduct enumeration order. The historical API name is kept;
+    potentialChecks validates every divisor transition independently. No
+    well-founded sort is used during kernel reduction. -/
 def sortedDivisors (s : State) : List ℕ :=
-  (divisorList s.tokens).eraseDups.mergeSort (fun a b => a ≤ b)
+  (divisorList s.tokens).eraseDups
 
 def chargeNum (composite : ℕ → Bool) (r : ℕ) : ℕ :=
   (r + 1) * (parentFloor composite r + 1)
@@ -2208,9 +2213,9 @@ theorem State.beyond_cutoff (s : State) (r : ℕ)
     (need : s.needDen < s.needNum) (large : cutoff s < r) :
     2 * s.tokens.length + 3 < r ∧
     ((r : ℚ) + 1) / ((r : ℚ) - (2 * (s.tokens.length : ℚ) + 3)) ≤ s.need := by
-  let T := 2 * s.tokens.length + 4
-  let d := s.needNum - s.needDen
-  let q := T * s.needDen / d
+  let T : ℕ := 2 * s.tokens.length + 4
+  let d : ℕ := s.needNum - s.needDen
+  let q : ℕ := T * s.needDen / d
   have dpos : 0 < d := by dsimp [d]; omega
   have div := Nat.mod_add_div (T * s.needDen) d
   have rem := Nat.mod_lt (T * s.needDen) dpos
@@ -2223,7 +2228,9 @@ theorem State.beyond_cutoff (s : State) (r : ℕ)
     dsimp [cutoff] at large
     dsimp [q, T, d]
     omega
-  have rt : 2 * s.tokens.length + 3 < r := by dsimp [T] at rbound; omega
+  have rt : 2 * s.tokens.length + 3 < r := by
+    have inner : 2 * s.tokens.length + 3 < T := by dsimp [T]; omega
+    exact inner.trans ((Nat.le_add_left T q).trans_lt rbound)
   refine ⟨rt, ?_⟩
   have rtq : 2 * (s.tokens.length : ℚ) + 3 < r := by exact_mod_cast rt
   have denq : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
@@ -2326,8 +2333,6 @@ theorem children_sound (composite : ℕ → Bool)
   have abundant := w.choice_abundance r a d member dpos form
   have active : choiceActive composite s c = true := by
     apply decide_eq_true
-    change s.lower ≤ c.value ∧ c.value ≤ cutoff s ∧ composite c.value = false ∧
-      2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value
     rw [value]
     exact ⟨(w.support_primes r member).2, upper, live, abundant⟩
   have valid := choice_valid_facts s c (choice_valid_of_children composite s cs accepted c raw active)
@@ -2369,10 +2374,14 @@ theorem parentFloor_growth (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
   have positive : 1 ≤ 2 * parentIndex composite r * r := by omega
   simpa only [parentFloor, Nat.sub_add_cancel positive] using bound
 
+#print axioms FleetCertificate.parentFloor_growth
+
 theorem parentFloor_one_lt (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     1 < parentFloor composite r := by
   have := parentFloor_growth composite r hr
   omega
+
+#print axioms FleetCertificate.parentFloor_one_lt
 
 theorem parentFloor_first (composite : ℕ → Bool)
     (sound : ∀ n, composite n = true → ¬ n.Prime)
@@ -2394,10 +2403,14 @@ theorem parentFloor_first (composite : ℕ → Bool)
   dsimp [parentFloor]
   omega
 
+#print axioms FleetCertificate.parentFloor_first
+
 theorem refinedCharge_le_coarse (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     refinedCharge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) := by
   exact FleetRefinedForest.refined_charge_le r (parentFloor composite r) hr
     (parentFloor_growth composite r hr)
+
+#print axioms FleetCertificate.refinedCharge_le_coarse
 
 theorem euler_le_refinedCharge (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     ((r : ℚ) + 1) / r ≤ refinedCharge composite r := by
@@ -2412,6 +2425,8 @@ theorem euler_le_refinedCharge (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r)
     ((r : ℚ) + 1) / r = (((r : ℚ) + 1) / r) * 1 := by ring
     _ ≤ refinedCharge composite r := mul_le_mul_of_nonneg_left one unonneg
 
+#print axioms FleetCertificate.euler_le_refinedCharge
+
 theorem refinedCharge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     1 ≤ refinedCharge composite r := by
   have rr : (1 : ℚ) < r := by exact_mod_cast hr
@@ -2419,18 +2434,28 @@ theorem refinedCharge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     (le_div_iff₀ (by linarith)).mpr (by linarith)
   exact first.trans (euler_le_refinedCharge composite r hr)
 
+#print axioms FleetCertificate.refinedCharge_one_le
+
 theorem refinedCharge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     0 ≤ refinedCharge composite r := zero_le_one.trans (refinedCharge_one_le composite r hr)
+
+#print axioms FleetCertificate.refinedCharge_nonneg
 
 theorem charge_le_generic (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     charge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) :=
   refinedCharge_le_coarse composite r hr
 
+#print axioms FleetCertificate.charge_le_generic
+
 theorem charge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     1 ≤ charge composite r := refinedCharge_one_le composite r hr
 
+#print axioms FleetCertificate.charge_one_le
+
 theorem charge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     0 ≤ charge composite r := refinedCharge_nonneg composite r hr
+
+#print axioms FleetCertificate.charge_nonneg
 
 /-- The finite arithmetic check is a direct cross-multiplication certificate. -/
 theorem chargeCheck_bound {composite : ℕ → Bool} {r C : ℕ}
@@ -2451,7 +2476,9 @@ theorem chargeCheck_bound {composite : ℕ → Bool} {r C : ℕ}
   apply (div_le_div_iff₀ denpos scale_pos).mpr
   have numeric : (scale : ℚ) * (chargeNum composite r : ℚ) ≤
       (C : ℚ) * (chargeDen composite r : ℚ) := by exact_mod_cast checked.2.2
-  nlinarith only [numeric]
+  simpa only [mul_comm] using numeric
+
+#print axioms FleetCertificate.chargeCheck_bound
 
 theorem dyadicFloor_succ (composite : ℕ → Bool) (d N : ℕ) (hd : 0 < d) :
     dyadicFloor composite d N + 1 = 2 ^ dyadicIndex composite d N * d := by
@@ -2460,9 +2487,13 @@ theorem dyadicFloor_succ (composite : ℕ → Bool) (d N : ℕ) (hd : 0 < d) :
   have one : 1 ≤ d * 2 ^ dyadicIndex composite d N := by omega
   rw [dyadicFloor, Nat.sub_add_cancel one, Nat.mul_comm]
 
+#print axioms FleetCertificate.dyadicFloor_succ
+
 theorem oddCost_succ (r : ℕ) :
     r + 1 = 2 ^ (r + 1).factorization 2 * FleetOddTerminalCost.oddCost r := by
   exact (Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2).symm
+
+#print axioms FleetCertificate.oddCost_succ
 
 theorem oddCost_exponent_pos (r : ℕ) (rp : r.Prime) (r3 : 3 < r) :
     1 ≤ (r + 1).factorization 2 := by
@@ -2470,6 +2501,8 @@ theorem oddCost_exponent_pos (r : ℕ) (rp : r.Prime) (r3 : 3 < r) :
   have divisor : 2 ∣ r + 1 := Nat.dvd_of_mod_eq_zero (by omega)
   have positive := Nat.prime_two.factorization_pos_of_dvd (Nat.succ_ne_zero r) divisor
   omega
+
+#print axioms FleetCertificate.oddCost_exponent_pos
 
 /-- A later dyadic successor has coarse charge at most the first candidate's
 Euler factor, so no monotonicity of the refined charge is assumed. -/
@@ -2507,11 +2540,14 @@ theorem refinedCharge_le_dyadic_price (composite : ℕ → Bool)
     have r0r : (1 : ℚ) < r0 := by exact_mod_cast checks.1
     have later_bound : ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤
         ((r0 : ℚ) + 1) / r0 := by
-      apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
-      nlinarith
+      apply (div_le_div_iff₀ (by linarith only [rr])
+        (by linarith only [r0r])).mpr
+      nlinarith only [gapQ]
     exact (refinedCharge_le_coarse composite r (by omega)).trans
       (later_bound.trans ((euler_le_refinedCharge composite r0 checks.1).trans priced))
   · simpa only [same] using priced
+
+#print axioms FleetCertificate.refinedCharge_le_dyadic_price
 
 end FleetCertificate
 
@@ -3308,3 +3344,27 @@ def searchFast (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
 end FleetCertificate
 
 #print axioms FleetCertificate.potentialChecksFast_implies
+
+
+/- Assemble after LeafSemantics and StepSemantics. These ordinary theorem
+   combinators allow independent kernel computations to be joined without
+   evaluating the cap at a chosen internal branch. -/
+namespace FleetCertificate
+
+theorem absent_of_search (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State) (fuel : ℕ)
+    (accepted : search composite fuel s = true) : ¬ Counterexample s := by
+  exact close_sound Counterexample (leafOK composite) (children composite)
+    (leaf_sound composite sound) (children_sound composite sound) fuel s accepted
+
+theorem branch_closed_of_children (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State) (cs : List State)
+    (accepted : children composite s = some cs)
+    (closed : ∀ t ∈ cs, ¬ Counterexample t) : ¬ Counterexample s := by
+  intro bad
+  obtain ⟨t, member, next⟩ := children_sound composite sound s cs accepted bad
+  exact closed t member next
+
+end FleetCertificate
+
+#print axioms FleetCertificate.branch_closed_of_children
