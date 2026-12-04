@@ -129,3 +129,16 @@ The updated portable delivery contains 21 distinct affine covers on the canonica
 ### Cell 29 and residual propagation
 
 A complete 9-leaf affine cover closes strengthened cell 29 in exact arithmetic (8 splits, 99 policies, 2,574 capacity identities). The compressed evidence here includes the source, wire representation, replay checker and both receipts. There are now 22 externally completed regions. Independently audited 32 new linear implications across the eleven residual contexts of the previous sweep: failure of a sparse half forces the other crown inequality to be strictly false when one threshold is known. These implications alone close no region. Fresh quote-exact upstream filing check returned no matching open PR.
+
+### Exact affine case completion: 1, 20
+
+Cell 1: 1 exhaustive splits, 2 quadratic leaves, 44 positive selectors, and 1144 checked row implications. Binary packet size 7175 bytes.
+Cell 20: 6 exhaustive splits, 7 quadratic leaves, 59 positive selectors, and 1534 checked row implications. Binary packet size 18436 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 24 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### Exact affine case completion: 9
+
+Cell 9: 4 exhaustive splits, 5 quadratic leaves, 52 positive selectors, and 1352 checked row implications. Binary packet size 8116 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 25 of 32 outer regions covered externally. No final upstream verdict is implied.
