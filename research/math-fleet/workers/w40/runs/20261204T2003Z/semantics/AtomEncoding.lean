@@ -22,33 +22,37 @@ def decode (n : Nat) : Atom :=
 theorem decode_encode (a : Atom) : decode (encode a) = a := by
   rcases a with ⟨a, b, c⟩ | ⟨k, a, b⟩
   · have hlt : a.val * 256 + b.val * 16 + c.val < 4096 := by omega
-    simp only [encode, decode, if_pos hlt]
-    congr 1
-    apply Prod.ext
-    · apply Fin.ext
-      dsimp [point]
-      omega
-    · apply Prod.ext
+    simp only [encode, decode]
+    split_ifs with hcase
+    · apply congrArg Sum.inl
+      apply Prod.ext
       · apply Fin.ext
         dsimp [point]
         omega
-      · apply Fin.ext
-        dsimp [point]
-        omega
+      · apply Prod.ext
+        · apply Fin.ext
+          dsimp [point]
+          omega
+        · apply Fin.ext
+          dsimp [point]
+          omega
+    · exact (hcase hlt).elim
   · have hge : ¬ 4096 + k.val * 256 + a.val * 16 + b.val < 4096 := by omega
-    simp only [encode, decode, if_neg hge]
-    apply congrArg Sum.inr
-    apply Prod.ext
-    · apply Fin.ext
-      dsimp [tag]
-      omega
-    · apply Prod.ext
+    simp only [encode, decode]
+    split_ifs with hcase
+    · exact (hge hcase).elim
+    · apply congrArg Sum.inr
+      apply Prod.ext
       · apply Fin.ext
-        dsimp [point]
+        dsimp [tag]
         omega
-      · apply Fin.ext
-        dsimp [point]
-        omega
+      · apply Prod.ext
+        · apply Fin.ext
+          dsimp [point]
+          omega
+        · apply Fin.ext
+          dsimp [point]
+          omega
 
 theorem encode_injective : Function.Injective encode := by
   intro a b hab

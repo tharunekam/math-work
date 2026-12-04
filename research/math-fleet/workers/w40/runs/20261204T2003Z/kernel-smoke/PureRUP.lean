@@ -100,7 +100,10 @@ theorem check_sound {v : Nat → Bool} (steps : List Step) (f : Array Clause)
       | nil => simp [he, ClauseSat] at hc
       | cons l ls =>
         have hnext : check (f.push s.clause) steps = true := by
-          simpa [check, hs, he] using h
+          have hparts : rup f (l :: ls) s.hints = true ∧
+              check (f.push (l :: ls)) steps = true := by
+            simpa [check, he] using h
+          simpa [he] using hparts.2
         apply ih (f.push s.clause) ?_ hnext
         intro c hm
         rcases Array.mem_push.mp hm with hm | rfl

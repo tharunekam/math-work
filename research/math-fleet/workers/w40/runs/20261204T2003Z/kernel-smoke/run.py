@@ -16,16 +16,26 @@ for path in sorted(source.glob('*.lean')):
     output.write_bytes(path.read_bytes())
     start = time.monotonic()
     command = ['lake', 'env', 'lean', str(path)]
-    run = subprocess.run(command, cwd=root / 'formal', capture_output=True, text=True, timeout=1800)
-    (results / (path.stem + '.stdout')).write_text(run.stdout)
-    (results / (path.stem + '.stderr')).write_text(run.stderr)
+    try:
+        run = subprocess.run(command, cwd=root / 'formal', capture_output=True, text=True, timeout=120)
+        stdout, stderr, exit_code = run.stdout, run.stderr, run.returncode
+    except subprocess.TimeoutExpired as error:
+        stdout = error.stdout or b''
+        stderr = error.stderr or b''
+        stdout = stdout.decode(errors='replace') if isinstance(stdout, bytes) else stdout
+        stderr = stderr.decode(errors='replace') if isinstance(stderr, bytes) else stderr
+        stderr += '\nDiagnostic computation exceeded the 120-second probe budget; no successful proof claim.\n'
+        exit_code = 124
+    (results / (path.stem + '.stdout')).write_text(stdout)
+    (results / (path.stem + '.stderr')).write_text(stderr)
     record = {'file': path.name, 'command': command, 'cwd': str(root / 'formal'),
               'source_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-              'exit_code': run.returncode, 'seconds': time.monotonic() - start,
+              'exit_code': exit_code, 'seconds': time.monotonic() - start,
               'commit': os.environ['GITHUB_SHA'], 'official_checked': False}
     records.append(record)
     print(json.dumps(record), flush=True)
-    print(run.stdout, end='', flush=True)
-    print(run.stderr, end='', file=sys.stderr, flush=True)
+    print(stdout, end='', flush=True)
+    print(stderr, end='', file=sys.stderr, flush=True)
+    (results / 'diagnostics.json').write_text(json.dumps(records, indent=2) + '\n')
 (results / 'diagnostics.json').write_text(json.dumps(records, indent=2) + '\n')
 sys.exit(0 if records and all(r['exit_code'] == 0 for r in records) else 1)

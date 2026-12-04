@@ -1,9 +1,9 @@
-# Fin16 coloring lemma: verified semantic lemmas
+# Fin16 coloring lemma: complete external certificate forest
 
-Status IN_PROGRESS. The target remains unproved and its research skeleton contains one sorry.
+Status: IN_PROGRESS. No Lean completion or upstream submission is claimed. The original target skeleton still contains one sorry.
 
-Eleven chain/packet semantic helper lemmas in semantics/ColoringSemantics.lean compiled with exit zero at b18e9a71b0492cbb2578668207fc8e9c7959ab5a using pinned Lean 4.33.1 and Mathlib. Full raw hosted logs and the exact source digest are archived; the same diagnostic run failed its independent standard-LRAT smoke test, so no overall success or official checker receipt is claimed.
+All four canonical configurations are covered by a complete finite forest: 146 exhaustive Boolean splits and 150 independently RUP-checked leaves, no frontier. Independent review reconstructed all 35,748 semantic input clauses, checked 289,369 retained input rows and 154,126 RUP inferences, and verified coverage weight one per canonical case. The full 609-file snapshot is preserved losslessly in sat-certified-tree.tar.xz (SHA256 918544936a3ccff5bcd608a64afc7400215789974a40584b8710b625a996ed0a); SAT_ARTIFACT_MANIFEST.json records each file's digest.
 
-Both exact SAT encodings are UNSAT. Independent Python RUP replay accepted the compact solver trace, but its backward core remains much larger than the submission limit. All ten permissible single-vertex deletion probes have independently checked countermodels. A smaller vertex set cannot certify this fixed pattern.
+Eleven chain/packet semantic helper lemmas have compiled on the exact Lean 4.33.1/Mathlib toolchain. Their source and partial-verification receipt remain archived. The complete proof still needs the semantic CNF bridge, efficient kernel certificate checking, and the unchanged official checker.
 
-Upstream PR159223 supplied a canonical four-case decomposition beneath this exact parent on 2026-12-04T19:57:58Z. All four case IDs have empty live earliest-pending results and zero site agents at the latest readback around 20:22Z; full all-author upstream search also found no case proofs. The four cases are internal components of the existing w40 parent task. Proof compression and a total kernel-only RUP checker remain active work.
+The standard LRAT checker could not evaluate in kernel mode. A separately proved total RUP checker is being tested. Its tiny kernel computation succeeded; a soundness proof needed a conjunction projection fix. The 479-step list-based performance probe was cancelled after roughly eight minutes; no acceptance is claimed. New diagnostics test the fixed framework, a Nat-bitset implementation, and the atom-index inverse, with a bounded probe budget. These diagnostic changes do not alter the official checker.
