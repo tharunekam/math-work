@@ -23,7 +23,7 @@ jobs:
       MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
       SOURCE_DIR: research/lefttosolve/arxiv-2602.07563/lean
       MODULES_JSON: |
-        [{"name":"RankFiveBoxData","sha256":"e972a2f3487d6f60db2a5969ff766b2e959ccd2511056a72ca3cb9375f6b5df7","declarations":["WastlundRankFiveBoxData.raw"]},{"name":"RankFiveBoxSeparator","sha256":"3006192043bc5bac6e04b86689cbea2d24ef039458979f8de4aaa5cc65785897","declarations":["WastlundRankFiveBoxSeparator.norm_eval_le","WastlundRankFiveBoxSeparator.eval_re_pos","WastlundRankFiveBoxSeparator.patch"]},{"name":"RankFiveBoxArithmetic","sha256":"8db9249de8cb1b4e1e7a1474dc05eb2c753f38c9b0f76a3e11d3d4b7be2c9d6d","declarations":["WastlundRankFiveBoxArithmetic.accepted"]},{"name":"RankFiveBoxRecurrence","sha256":"00b433ab98ef80576c5037bde43938e391934c114890a04877650b126198f5a5","declarations":["WastlundRankFiveBoxRecurrence.forwardNumerator"]},{"name":"RankFiveBoxInterpolation","sha256":"e9a4491ee3a769b193dc778e276b985ad363ca9dd9c3978d8a1124c14f468aba","declarations":["WastlundRankFiveBoxInterpolation.map_difference","WastlundRankFiveBoxInterpolation.zero_by_grid","WastlundRankFiveBoxInterpolation.degree_m","WastlundRankFiveBoxInterpolation.degree_n","WastlundRankFiveBoxInterpolation.degree_z"]},{"name":"RankFiveBoxInterpolationGrid","sha256":"5b71de9b33426e02316b1567b33e019ac190dab314ddddc5a1c6a7cc60a93cbb","declarations":["WastlundRankFiveBoxInterpolation.grid_numerator","WastlundRankFiveBoxInterpolation.grid_zero"]},{"name":"RankFiveBoxInterpolationProof","sha256":"ceb1b1a9d19844f4010e6288ce44c5b0949e60ee963f04bfcfc5b68b54177c5d","declarations":["WastlundRankFiveBoxInterpolation.real_identity"]},{"name":"RankFiveBoxTransfer","sha256":"26ed2d80029df8a101172f19e37ca9fa12f0fd02af9bc8e020acc4d4f092da8c","declarations":["WastlundRankFiveBoxTransfer.transform","WastlundRankFiveBoxTransfer.concrete_ne_zero"]},{"name":"RankFiveBoxChart","sha256":"43c014b6c15499e13f123ff4ed0f706227b1e089976fe2a92443c8fb8e9cb96d","declarations":["WastlundRankFiveBoxChart.bounded_ok","WastlundRankFiveBoxChart.unbounded_ok","WastlundRankFiveBoxChart.chart","WastlundRankFiveBoxChart.homogenized","WastlundRankFiveBoxChart.scaled_pair"]},{"name":"RankFiveBox0","sha256":"ee4afae09573c9bfdc8f91cc30f520865184311373f7bac8486049d2b1a1c3e0","declarations":["WastlundRankFiveBox0.x_check","WastlundRankFiveBox0.y_check","WastlundRankFiveBox0.w_check","WastlundRankFiveBox0.gap_check","WastlundRankFiveBox0.certified"]},{"name":"RankFiveBox0Basis","sha256":"aa6580f79213451d4c613c38e1b75330aae9da7268ba3d82001d337ff37aa35e","declarations":["WastlundRankFiveBox0Basis.x_basis","WastlundRankFiveBox0Basis.y_basis","WastlundRankFiveBox0Basis.w_basis"]},{"name":"RankFiveBox0Disk","sha256":"d3b81e4c8c711c6c453a36c4b5a1a3e19556fd5c33c65d38ace4c6e70b9ef603","declarations":["WastlundRankFiveBox0Disk.disk"]}]
+        [{"name":"SaturatedBinomialPrefix","sha256":"92616a87ed1f106d2203f2b9506a68568e72575e44043ae305449bfffcf0be60","declarations":["WastlundSaturatedBinomialPrefix.positive"]}]
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
@@ -106,6 +106,7 @@ jobs:
               return run.stdout.decode()
 
           failed_modules = []
+          compiled = []
           for spec in json.loads(env["MODULES_JSON"]):
               name = spec["name"]
               filename = name + ".lean"
@@ -124,16 +125,22 @@ jobs:
                   continue
               print(f"Compiled {filename} (exit 0, SHA-256 {digest})", flush=True)
               record = {"path": str(path), "sha256": digest, "bytes": len(src), "compile_exit": 0, "declarations": {}}
-              decls = spec["declarations"]
-              driver = f"import {name}\n" + "".join(f"#print axioms {d}\n" for d in decls)
-              audit = work / (name + "AxiomAudit.lean")
+              compiled.append((name, spec["declarations"], record))
+          if compiled:
+              audit = work / "CompleteAxiomAudit.lean"
+              decls = [d for _, ds, _ in compiled for d in ds]
+              owners = {d: r for _, ds, r in compiled for d in ds}
+              if len(owners) != len(decls):
+                  raise SystemExit("duplicate declaration in combined audit")
+              driver = "".join(f"import {n}\n" for n, _, _ in compiled)
+              driver += "".join(f"#print axioms {d}\n" for d in decls)
               audit.write_text(driver)
-              (out / (name + ".audit.lean")).write_text(driver)
-              raw = lean([str(audit)], out / (name + ".axioms.log"))
+              (out / audit.name).write_text(driver)
+              raw = lean([str(audit)], out / "combined.axioms.log")
               print(raw.rstrip(), flush=True)
               chunks = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", raw)
               if chunks[0].strip() or len(chunks) != 1 + len(decls):
-                  raise SystemExit(f"{name}: incomplete or unexpected combined axiom audit")
+                  raise SystemExit("incomplete combined axiom audit")
               for decl, raw in zip(decls, chunks[1:], strict=True):
                   (out / (decl + ".axioms.log")).write_text(raw)
                   message = " ".join(raw.split())
@@ -146,11 +153,11 @@ jobs:
                       raise SystemExit(f"unrecognized output for {decl}: {message}")
                   if set(axioms) - allow:
                       raise SystemExit(f"{decl} uses a disallowed axiom: {axioms}")
-                  record["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
-              receipt["modules"].append(record)
+                  owners[decl]["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
+              receipt["modules"].extend(r for _, _, r in compiled)
           if failed_modules:
               raise SystemExit("Modules failed to compile: " + ", ".join(failed_modules))
-          receipt["audit_mode"] = "one driver per module, one #print axioms command per declaration"
+          receipt["audit_mode"] = "one combined driver, one #print axioms command per declaration"
           receipt["result"] = "standalone_compile_and_axiom_checks_passed"
           raw = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
           (out / "receipt.json").write_bytes(raw)
