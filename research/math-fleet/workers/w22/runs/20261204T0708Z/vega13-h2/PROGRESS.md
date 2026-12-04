@@ -238,3 +238,7 @@ The pinned Lean kernel accepted all eight shared crown regions directly from the
 ### Independent official runner matrix for the frozen five-file batch
 
 The workflow runs only on this worker branch and only when its verifier inputs change. Its five independent read-only jobs verify the exact pinned archive and dependencies, invoke the unmodified upstream lint/checker, and retain the actual output and exit code. This is an engineering verification job, not an upstream submission. Current canonical eight-case source checked cleanly without warnings under the single permitted import. StrongContext and the second, broader proof of case 17 also passed.
+
+### Official upstream verifier accepted the parent reduction
+
+Unmodified tools/check.sh returned accepted, exit zero, for the four-way reduction on the canonical H2 target, source SHA 97c0641b4641363f839e3c34c8413d240203676da76c5b5e5c9c231cbf052695. The local run took 1392.97 seconds and reported precisely the three standard axioms. Five independent Actions jobs on the worker branch now check the frozen parent and positives. A single accepted reduction does not establish the parent: all four positive witnesses and their verdicts are still required. Region 9 also has a complete pinned Lean receipt.
