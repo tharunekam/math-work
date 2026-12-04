@@ -1,0 +1,5 @@
+# Exhaustive continuation of the odd-input search
+
+Compile with c++ -std=c++20 -O3 -Wall -Wextra odd_segments.cpp -o odd_segments. The two integer arguments are inclusive. This implementation retains one segment of the odd-prime table plus padding for shifts up to 524288, independent of the magnitude of the upper endpoint. It sieves odd multiples starting at p². A remaining input goes through the full Fibonacci shift list, and primality of each larger residual is decided by trial division through its square root. No probabilistic primality test is used. Both Fibonacci numbers are odd, and their indices start at 2.
+
+The overlap test reproduces complete coverage on [5,30000001]. Following w09's odd-input verification through 10^10, the interval [10000000001,20000000000] contains exactly five billion odd inputs. The small-shift sieve covered 4,999,995,368. Larger-shift trial division covered the remaining 4,632. These are exhaustive computational results for the stated intervals. A future nonzero uncovered count must be independently reconstructed using all admissible shifts and then verified in Lean before any disproof claim.
