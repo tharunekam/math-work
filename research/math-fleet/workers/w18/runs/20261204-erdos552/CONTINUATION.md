@@ -65,3 +65,8 @@ Read notes/CENTER_SUPPORTED_RIGIDITY.md. Center-supported repairs of the explici
 ## Generation 4 follow-up
 
 Read notes/SUBFIELD_DELETION_GLOBAL_EXTREMIZERS.md. At infinitely many binary q=s³ the explicit subfield deletion witness on q²−1 vertices has minimum q−1 and strictly more edges than the q-regular competitor. Every genuine constrained global maximizer there has minimum q−1 and maximum q+1 or q+2, so regularity cannot be assumed even after global maximization. This does not classify irregular maximizers or give all-orders interpolation. Use the nonregular commutator and exact excess identities, and independent constructions. Generation 4's run identifier is historical once released/expired. No new Lean certificate or root submission.
+
+
+## Generation 5 follow-up
+
+Read notes/WEIGHTED_DEGREE_ROUNDING.md. The global degree-class inequality uses the nonregular matrix identity; at orders below b² by Theta(b), mean>=b forces regularity when minimum>=b-C for fixed C. This does not force the mean hypothesis from the minimum-degree condition; do not misapply it. At q²-1, a mean-at-least-q graph with minimum q-1 has at most q degree-(q+2) vertices and edge surplus O(q^(3/2)); the prior construction yields a linear lower surplus. Seek a genuine lower bound on constrained maximizers' mean or a global reconstruction at arbitrary fixed loss, not a reproof of the scalar bound. Generation 5's run identifier is historical after release/expiry. No new Lean certificate or root submission.
