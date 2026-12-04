@@ -1,0 +1,100 @@
+{
+  "audited_at_utc": "2026-12-04T19:50:41.453804+00:00",
+  "source_tree": "tree-budget-k256.json",
+  "q": 7841,
+  "finite_tree_audit_passed": true,
+  "lean_checked": false,
+  "official_checked": false,
+  "target_complete": false,
+  "method": "Independent trial division, whole-set successor saturation, exhaustive finite interval and Fraction checks; does not import discover.py",
+  "sha256": {
+    "bounds-7841/tree-budget-k256.json": "fa4507340c1f92772dabe4e3954fef139da7c2afd18c8c882268330fb76cc251",
+    "bounds-7841/discover.py": "bfde64657a89da44d96e42addd97dd7abcf7ba10cd6a1adbec3e086995c68c6f",
+    "bounds-7841/audit_tree.py": "5a60ad91fe152f2d5a532dc70bd95e9a43767ed0f97e05ed88ef108326217701",
+    "ancestors/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+    "ancestors/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean": "0ec741ce252ff123ef0a9001df9fbaa06b25b9b46366534eb39093a387d3b44b",
+    "ancestors/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean": "62e0c53b99cdc9aef0f3d1b97cacec4dbc7165cd2edb0286e4c0159db6ba228a"
+  },
+  "counts": {
+    "branch": 27,
+    "unknown_parent_bounds": 160,
+    "reasons_collision": 476,
+    "branch_prime_obstructions": 1146,
+    "parent_integer_candidates": 9621,
+    "reasons_successor_square": 220,
+    "reasons_five_budget": 460,
+    "reasons_excluded_small": 296,
+    "parent_prime_obstructions": 307,
+    "lower_contradiction": 5,
+    "parent_candidates_excluded_by_threshold": 94,
+    "upper_contradiction": 23,
+    "reasons_blocked_root": 1
+  },
+  "nodes": 55,
+  "narrowest_upper_gap": {
+    "index": 40,
+    "exact": "830637390326883998598/19267080277478827210599875",
+    "float": 4.3111741808529806e-05
+  },
+  "narrowest_lower_gap": {
+    "index": 44,
+    "exact": "14761002486/8788712520965",
+    "float": 0.0016795409396755695
+  },
+  "base_successor_factorizations": {
+    "3": {
+      "2": 2
+    },
+    "23": {
+      "2": 3,
+      "3": 1
+    },
+    "79": {
+      "2": 4,
+      "5": 1
+    },
+    "157": {
+      "2": 1,
+      "79": 1
+    },
+    "313": {
+      "2": 1,
+      "157": 1
+    },
+    "919": {
+      "2": 3,
+      "5": 1,
+      "23": 1
+    },
+    "7351": {
+      "2": 3,
+      "919": 1
+    },
+    "235231": {
+      "2": 5,
+      "7351": 1
+    },
+    "470461": {
+      "2": 1,
+      "235231": 1
+    }
+  },
+  "required_hypotheses": [
+    "hP: every p in P is prime and p != 2",
+    "hP5: 5 not in P",
+    "exact balance E with 5^4",
+    "5 divides 2^m+1",
+    "m >= 32",
+    "470461 divides 2^m+1"
+  ],
+  "formal_obligations": [
+    "prove master5 variant with exponent 3-c5 using seed 5 and budget_kernel5",
+    "prove weighted abundance lower bound for arbitrary known subset",
+    "certify all prime facts, closure contradictions, beta functions, threshold branches and rational inequalities in Lean"
+  ],
+  "notes": [
+    "Original master5 alone has exponent 4-c5 and does not justify this tree",
+    "discover.py docstring says unchanged master5, which is inaccurate for --n-five-budget",
+    "The helper result requires hP5 and m>=32, unlike a balance-only collision helper"
+  ]
+}

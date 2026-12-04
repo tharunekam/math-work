@@ -1,0 +1,54 @@
+{
+  "audited_at_utc": "2026-12-04T19:52:09.688437+00:00",
+  "finite_predicate_audit_passed": true,
+  "lean_checked": false,
+  "official_checked": false,
+  "target_complete": false,
+  "method": "Independent breadth-first selected-child obligations, exact trial division, exhaustive finite cases; no import of generation/discovery code",
+  "source_tree": "tree-budget-k256.json",
+  "sha256": {
+    "finite-certificates.json": "97ca8591021c8ce15d59ff6f575d1d78768d090205ba5a699322760f703b5314",
+    "tree-budget-k256.json": "fa4507340c1f92772dabe4e3954fef139da7c2afd18c8c882268330fb76cc251",
+    "build_finite_certificates.py": "a4d0357337d13aa69777afd83e22a8ecf1a6fff96a6516483f6a8a7e6836884e",
+    "audit_tree.py": "5a60ad91fe152f2d5a532dc70bd95e9a43767ed0f97e05ed88ef108326217701",
+    "audit_finite_certificates.py": "2466598718c5583cbf5908d8429965a1d8c2f8d993e6fb920253135f5735809f"
+  },
+  "counts": {
+    "arithmetic_cases": 23362,
+    "relevant_cases": 15924,
+    "obstructions_at_depth_0": 15606,
+    "nodes": 55,
+    "cases_excluded_by_restricted_minimum": 7438,
+    "known_primes_using_five_budget_exception": 147,
+    "obstructions_at_depth_1": 290,
+    "obstructions_at_depth_2": 27,
+    "obstructions_at_depth_3": 1
+  },
+  "reason_counts": {
+    "not_prime": 13968,
+    "excluded_prime": 54,
+    "known_parent_collision": 599,
+    "threshold": 836,
+    "successor_square": 287,
+    "outside_five_budget": 179,
+    "kernel_root": 1
+  },
+  "node_depth_counts": {
+    "0": 27,
+    "1": 22,
+    "2": 5,
+    "3": 1
+  },
+  "maximum_witness_set_size": 176,
+  "case_sequence_sha256": "128132c1a1643b058c38a1172744ae13283bdd065be1bba5e7468aeef53158e0",
+  "logical_findings": [
+    "Selected C need not be factor-complete or successor-closed: S1 preserves membership for every selected prime divisor",
+    "G depth zero tests G0 only; depth d adds d generations of selected-child obligations",
+    "Every G depth is necessary for all P-members by induction using w35_lift_finite_conditions",
+    "The p-in-I five-budget exception is required and correctly preserved at every generation",
+    "Branch intervals cover every natural p below the branch prime outside I",
+    "Parent candidates p=c*k-1 with k<=floor(t/c) cover every divisor-parent p<t; k=0 is harmless because p=0 fails primality",
+    "Global minimal-child hypotheses imply the weaker restricted-C minimum test because all C-members are odd non-5 primes",
+    "Finite certificate generation is sound only after its exact statements pass the Lean kernel; this audit does not claim that check"
+  ]
+}
