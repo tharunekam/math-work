@@ -1,0 +1,109 @@
+name: 'W49 Erdős 647 research lemmas'
+on:
+  push:
+    branches: [research/math-fleet/w49]
+    paths:
+      - research/math-fleet/workers/w49/runs/20261204T2217Z-erdos647/*.lean
+      - .github/workflows/w49-lemmas.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      SOURCE: research/math-fleet/workers/w49/runs/20261204T2217Z-erdos647/DivisorTail.lean
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: research
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w49/runs/20261204T2217Z-erdos647/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore exact compiler, dependency cache and source module
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C research rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = "$MATHLIB"
+          printf 'research=%s\nformal-conjectures=%s\nmathlib=%s\n' "$GITHUB_SHA" "$FORMAL" "$MATHLIB" > results/revisions.txt
+          for name in DivisorTail CrossShift PrimeProgression ConditionedTail; do git -C research show "$GITHUB_SHA:research/math-fleet/workers/w49/runs/20261204T2217Z-erdos647/$name.lean" > "formal/$name.lean"; done
+          sha256sum formal/{DivisorTail,CrossShift,PrimeProgression,ConditionedTail}.lean formal/lake-manifest.json > results/inputs.sha256
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" && rm "$archive"
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          export PATH="$toolchain/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[]|[.name,.rev]|@tsv' lake-manifest.json)
+          lake build 'FormalConjectures.ErdosProblems.«647»' > ../results/upstream-build.log 2>&1
+      - name: Compile the exact lemma file and audit exported axioms offline
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/tail-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp}
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$base/$name"; done
+          tar -C "$base" -cf - . | docker import - w49-lean:local > results/rootfs-image.txt
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          failed=0
+          for name in DivisorTail CrossShift PrimeProgression ConditionedTail; do
+            printf '%s\n' "lake env lean --json $name.lean" > "results/$name.command"
+            rc=0
+            docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges \
+              --user "$(id -u):$(id -g)" --pids-limit 512 --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro -v "$toolchain:$toolchain:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -e LANG=C.UTF-8 -e HOME=/tmp -e PATH="$toolchain/bin:/usr/bin:/bin" \
+              -w "$PWD/formal" w49-lean:local lake env lean --json "$name.lean" > "results/$name.jsonl" 2> "results/$name.stderr" || rc=$?
+            printf '%s\n' "$rc" > "results/$name.exit"
+            cat "results/$name.jsonl" "results/$name.stderr"
+            if [ "$rc" != 0 ]; then failed=1; fi
+          done
+          test "$failed" = 0
+          python3 - <<'PY_AUDIT'
+          from pathlib import Path
+          import json,re
+          valid={'propext','Classical.choice','Quot.sound'}
+          pat=re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])")
+          audits={}
+          for name in ['DivisorTail','CrossShift','PrimeProgression','ConditionedTail']:
+              src=Path('formal/'+name+'.lean').read_text().splitlines()
+              goals={i:line.split()[-1] for i,line in enumerate(src,1) if line.startswith('#print axioms ')}
+              assert goals, name
+              seen={}
+              for line in Path('results/'+name+'.jsonl').read_text().splitlines():
+                  msg=json.loads(line)
+                  assert msg['severity']!='error',msg
+                  p=msg.get('pos',{}).get('line')
+                  if msg['severity']=='information' and p in goals:
+                      m=pat.fullmatch(msg['data'].strip())
+                      assert m and (m[1]==goals[p] or m[1].endswith('.'+goals[p])),msg
+                      axioms={x.strip() for x in (m[2] or '').split(',') if x.strip()}
+                      assert axioms<=valid,(name,axioms)
+                      seen[p]={'theorem':m[1],'axioms':sorted(axioms)}
+              assert seen.keys()==goals.keys(),(name,goals,seen)
+              audits[name]=list(seen.values())
+          Path('results/audited.json').write_text(json.dumps(audits,indent=2)+'\n')
+          PY_AUDIT
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w49-tail-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
