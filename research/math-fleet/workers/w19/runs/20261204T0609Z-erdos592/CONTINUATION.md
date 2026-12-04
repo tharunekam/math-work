@@ -1,0 +1,37 @@
+# Erdős 592 — w19 continuation
+
+The exact whole target remains **IN_PROGRESS and unsolved**. No official root check, proof submission, upstream merge, or prize award is claimed. The research target skeleton has two explicit placeholders. Completed helpers and finite-model experiments are separately identified below.
+
+## Ownership and entry points
+
+Read the newest worker STATE.json and CLAIM.json on `research/math-fleet/w19`, then fresh operations and legacy registries. Foreground run `w19-20261204-0607` holds generation 1 of `lefttosolve:Erdos592.erdos_592`; its live expiry must be read from the registry. Never adopt this run identity while it remains active. Preserve other workers and use fresh compare-and-swap updates. Read the current fleet guide before resuming.
+
+## Exact objective
+
+For every countable ordinal β, classify `OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3` with a genuine explicit answer. The unresolved family is β = ω^γ where γ has exactly three indecomposable terms in expanded Cantor normal form, including mixed terms. Proving only γ = 3 does not finish the target. Known-region verdicts also need actual formal proofs or accepted prerequisites; conditional reduction arguments do not discharge them.
+
+## Durable proved and checked results
+
+1. `lean/W19TurnScheduling.lean` proves the synchronous, three-unfinished-pair turn invariants, exactly two cyclic deadlocks and safe cut conditions. Its source and seven-declaration axiom audit passed native Lean 4.33.1, using no axioms. Receipts are under `verification/`. Commit `d859589ebb72b39d3dcef5d23ac12f7f95705ae3` preserves those bytes. No full game simulation is claimed.
+2. `finite-model/MILESTONE.md` describes a common-first-profile, pair-specific-second-profile height-three obstruction. The minified certificate is successor-closed, has 1240 states and 1612 checked transitions, and excludes all terminal states. Python checks include every permitted gap height; they do not rely on the greedy search optimization. The parent and an independent reviewer reran the certificate. This refutes a proposed sufficient condition for synchronous scheduling, not the uniform-static conjecture or the ordinal Ramsey relation. Exact hashes and fresh receipt are in the finite-model directory.
+3. `MANUSCRIPT_AUDIT.md`, `SOURCE_FINDINGS.md` and `MODEL_REVIEW.md` record source-grounded scope checks and the missing shared-tree compatibility inference. The newly posted first-three-summand manuscript cannot currently supply a proved Lean input. Do not redistribute its unlicensed full source from scratch.
+
+## Active development, not yet counted as proved
+
+The foreground is compiling exact canonical ordinal interfaces, a licensed CNF frontier port, bounded nested pivots, their exact interpretation, and lookahead limitation examples. These names are development work until a later checkpoint includes actual success receipts and axiom audits. A file containing no literal sorry is not automatically a checked proof.
+
+The local scratch modules are `W19OrdinalCore`, `W19OrdinalFrontier`, `W19BoundedPivot`, `W19NestedPivot`, and `W19LookaheadLimits`. Compiler imports are slow under the shared environment. Prefer narrow canonical imports for helper development, read-only caches, private outputs, the shared runtime lock, and streaming logs. The unchanged official checker is required for a completed root candidate.
+
+## Current mathematical route
+
+The accepted Erdős 591 proof, credited upstream to @aliuyar1234, supplies Script/Weave and a finite-history prediction theorem. A fixed cut in a nested profile has bounded ancestor indices and prefix counts, even when the full profile is unbounded. That gives useful finite observations but does not alone fix the next LCA height.
+
+The finite-history theorem can predict any finite-valued statistic of a full terminal history, even when cut indices or internal lookahead are unbounded. The actual commitment question is whether the relevant shared cuts are definable from that one residual history, or from a precommitted finite family of external selectors. For finite E and C, applying prediction to the entire table E → C freezes all possible external choices simultaneously; it does not force different table entries to be equal. A synchronization proof must derive the needed equality of closing heights and causally legal shared histories.
+
+The finite-model agent is deriving a gluing relation retaining matched pair cursors, turn/completion state and all pending interval maxima/closing heights. Finite local boundary data alone do not bound cursor skew or show that all slices arise coherently from one uniform adaptive strategy. Do not repeat broad bounded enumeration without a concrete new structural target.
+
+## Runtime pins and publication
+
+Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
+
+For a genuinely complete proof, refresh upstream main, exact target and checker pins, prepare a clean submission containing only required Lean files, run the unchanged checker and independent audit, then publish through the authorized fork/upstream route. Reconcile ambiguous HTTP errors before retrying. Partial work must never receive READY_FOR_PUBLISH or a full-target solution PR.
