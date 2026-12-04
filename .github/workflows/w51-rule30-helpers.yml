@@ -12,6 +12,8 @@ name: W51 Rule 30 research lemmas
       - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30WestInverse.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30Age17.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30SolidRun.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30DecoderEndpoints.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30RootCriterion.lean
 permissions:
   contents: read
 concurrency:
@@ -96,12 +98,14 @@ jobs:
                   ['east_zero', 'east_succ', 'canonical_restart', 'shrinking_cone', 'first_inward_iff', 'fastest_inward_iff']],
               'Rule30GateWindow': ['W51.Rule30Gates.' + n for n in
                   ['step_of_no_gate', 'constant_phase_difference', 'gate_of_two_block_discrepancy']],
-              'Rule30WestInverse': ['W51.WestInverse.' + n for n in ['decode_true', 'decode_local', 'window_test']],
+              'Rule30WestInverse': ['W51.WestInverse.' + n for n in ['decode_two', 'decode_true', 'decode_local', 'window_test']],
               'Rule30StripBranch': ['W51.Rule30Strip.' + n for n in ['cut_of_discrepancy', 'bounded_strip_branch']],
               'Rule30FiniteDeadline': ['W51.Rule30Strip.' + n for n in ['left_exterior','left_edge','finite_distinguishes','finite_deadline']],
               'Rule30Age17': ['W51.Rule30Age17.' + n for n in ['east_initial_exact', 'forced_east_trace', 'first_exterior_one', 'every_filling_fails_by_seventeen', 'sharp_filling', 'actual_first_failure']],
               'Rule30SolidRun': ['W51.SolidRun.' + n for n in ['decode_black', 'white_by_even_depth', 'white_by_first_exterior_even']],
               'Rule30WestSensitivity': ['W51.WestInverse.' + n for n in ['decode_last_iff', 'forced_east_one_agrees', 'forced_window_iff']],
+              'Rule30DecoderEndpoints': ['W51.WestInverse.decoder_endpoint_xor'],
+              'Rule30RootCriterion': ['W51.RootCriterion.' + n for n in ['all_depths_iff','clock_iff_samples','root_iff_inverse_mismatch']],
           }
           allowed = {'Classical.choice', 'propext', 'Quot.sound'}
           receipt = {'run_id': env['GITHUB_RUN_ID'], 'attempt': env['GITHUB_RUN_ATTEMPT'],

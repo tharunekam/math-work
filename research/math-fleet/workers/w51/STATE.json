@@ -27,11 +27,11 @@
     "pushed": "7d5f664932f87b04d7dafab6cc2a21335037265b"
   },
   "public_desk": {
-    "id": "Rule30.centerColumn_not_eventually_periodic",
-    "lease_issued": true,
-    "others_working": 0,
-    "role": "lead",
-    "sensitive_lease_not_stored": true
+    "initial_assigned": true,
+    "initial_role": "lead",
+    "initial_others": 0,
+    "latest_cli_heartbeat_http": 403,
+    "current_public_lease_unconfirmed": true
   },
   "priority": {
     "asOf": "2026-12-04T22:17:20.525Z",
@@ -46,7 +46,7 @@
     "Use the canonical single seed and independently periodic forcing; distinguish finite collision experiments from the all-period assertion.",
     "Checkpoint new lemmas and counterexamples and run pinned Lean before declaring any formal verification. Submit only a verified full target."
   ],
-  "phase": "Eight named Lean theorems checked on exact FC/Mathlib pins; two decoder elaboration failures corrected; larger run requested",
+  "phase": "24 named research theorems passed in seven modules; repairing age-17 parser and checking root equivalence",
   "research_scope": "Under a repeated center block, an eastern mismatch two blocks apart forces an effective gate within the two blocks. Also: driven east restart and first inward discrepancy. Neither asserts nonperiodicity.",
   "proof_holes_in_two_research_files": 0,
   "root_open": true,
@@ -84,7 +84,7 @@
     "official_root_checker_run": false,
     "root_solution": false
   },
-  "accepted_lean_helpers": 8,
+  "accepted_lean_helpers": 24,
   "research_root_checker": false,
   "first_verification": {
     "commit": "d7b97455b1f4626064ef76aa72c7341de3cbac86",
@@ -102,5 +102,72 @@
     ],
     "disposition": "Fixed the two beta-redex rewriting failures using an applied equation for the decoder. New results count only after the next kernel verdict."
   },
-  "solid_run_scope": "Black-run bound is an independent decoder validation. The sponsor's Rule30CenterRuns and Rule30BlackRunErosion give stronger bounds for the singleton; no discovery or prize credit."
+  "solid_run_scope": "Black-run bound is an independent decoder validation. The sponsor's Rule30CenterRuns and Rule30BlackRunErosion give stronger bounds for the singleton; no discovery or prize credit.",
+  "second_verification": {
+    "commit": "11e230f1cd499868ceef71098364328317b1cf83",
+    "run": 47438688778,
+    "job": 145410429732,
+    "artifact": 15896721160,
+    "digest": "sha256:d6e299e9fa4c3428db362cebbc1db81e661d5b682bcb1a63dbb93c22f0479f10",
+    "modules": {
+      "ForcedEastCone": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 6
+      },
+      "Rule30GateWindow": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 3
+      },
+      "Rule30WestInverse": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 3
+      },
+      "Rule30StripBranch": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 2
+      },
+      "Rule30FiniteDeadline": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 4
+      },
+      "Rule30Age17": {
+        "passed": false,
+        "exit": 1,
+        "errors": [
+          "unexpected token 'prefix'; expected identifier",
+          "unexpected token 'prefix'; expected term",
+          "unexpected identifier; expected ':'",
+          "unexpected token 'prefix'; expected term",
+          "unexpected token; expected ':'"
+        ],
+        "axioms": 6
+      },
+      "Rule30SolidRun": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 3
+      },
+      "Rule30WestSensitivity": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 3
+      }
+    },
+    "overall": "failure",
+    "disposition": "Rename Lean reserved keyword prefix; missing proof-root equivalence and endpoint XOR now on next audit."
+  },
+  "root_obligation": "research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/OBLIGATION.md",
+  "registry_lease": "2026-12-05T00:01:19Z"
 }

@@ -68,14 +68,14 @@ def orbit (w : Fin 128) : ℕ → ℤ → Bool
   | s + 1 => Rule30.step (orbit w s)
 
 /-- The temporal center prefix of length n, starting at absolute age 7. -/
-def prefix (w : Fin 128) (n : ℕ) : List Bool :=
+def centerPrefix (w : Fin 128) (n : ℕ) : List Bool :=
   (List.range n).map (fun s => orbit w s 0)
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 32000000 in
 /-- Every western filling has disagreed at least once by absolute age 17. -/
 theorem every_filling_fails_by_seventeen :
-    ∀ w : Fin 128, prefix w 11 ≠ (List.range 11).map wall := by
+    ∀ w : Fin 128, centerPrefix w 11 ≠ (List.range 11).map wall := by
   decide
 
 set_option maxRecDepth 12000 in
@@ -83,7 +83,7 @@ set_option maxHeartbeats 8000000 in
 /-- The filling with black west sites -7,-5,-3,-1 attains the bound.
 Its first mismatch against the wall is the bit at absolute age 17. -/
 theorem sharp_filling :
-    prefix 85 10 = (List.range 10).map wall ∧ orbit 85 10 0 ≠ wall 10 := by
+    centerPrefix 85 10 = (List.range 10).map wall ∧ orbit 85 10 0 ≠ wall 10 := by
   decide
 
 set_option maxHeartbeats 8000000 in

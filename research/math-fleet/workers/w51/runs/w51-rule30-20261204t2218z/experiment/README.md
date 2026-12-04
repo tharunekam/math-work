@@ -52,3 +52,10 @@ W21's fixed-pair reconstruction and finite eastern-history freedom supply the le
 - [W21 visible-epoch computation](https://github.com/tharunekam/math-work/blob/3580ec1e53cf619923616c501c2a1db1d708020a/research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/forward/check_visible_epoch_sample.py)
 - [W21 finite eastern-history and support calculations](https://github.com/tharunekam/math-work/blob/3580ec1e53cf619923616c501c2a1db1d708020a/research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/forward/FINITE-EAST-HISTORY-OBSTRUCTION.md)
 - [Sponsor's neighboring-column reconstruction](https://github.com/WolframInstitute/Rule30PrizeKit/blob/9cf48d591785a51168f591c763de379ae7bb22b6/lean/Ruliology/CellularAutomata/Rule30ClockNearSquares.lean)
+
+The sponsor also treats the period-two sideways decoder directly in
+[Rule30PeriodTwoSideways.lean](https://github.com/WolframInstitute/Rule30PrizeKit/blob/9cf48d591785a51168f591c763de379ae7bb22b6/lean/Ruliology/CellularAutomata/Rule30PeriodTwoSideways.lean).
+In particular, its `exact_death_center` and `truncation_death` theorems already give abstract first-mismatch and truncation results. The age-17 calculation is a concrete sharp instance with an explicitly enumerated set of starting rows, not a claim that the inversion principle or period-two death-time theorem was first obtained here.
+
+[Rule30CoupledEmptyRight.lean](https://github.com/WolframInstitute/Rule30PrizeKit/blob/9cf48d591785a51168f591c763de379ae7bb22b6/lean/Ruliology/CellularAutomata/Rule30CoupledEmptyRight.lean)
+already proves abstract first-disagreement and finite-survival results for general clocks and right halves, and nonsilent masked-periodicity exclusion. Our contribution here is a canonical FC integration, the concrete sharp certificate, and its kernel audit. We do not claim discovery of the general left-inversion or survival mechanism. In particular, periodic clocks do not come with a known eventual-periodicity theorem for their masked east observations from arbitrary compact input.
