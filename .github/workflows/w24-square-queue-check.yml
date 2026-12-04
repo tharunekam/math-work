@@ -23,7 +23,7 @@ jobs:
       MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
       SOURCE_DIR: research/lefttosolve/arxiv-2602.07563/lean
       MODULES_JSON: |
-        [{"name":"RankFiveBoxData","sha256":"e972a2f3487d6f60db2a5969ff766b2e959ccd2511056a72ca3cb9375f6b5df7","declarations":["WastlundRankFiveBoxData.raw"]},{"name":"RankFiveBoxSeparator","sha256":"3006192043bc5bac6e04b86689cbea2d24ef039458979f8de4aaa5cc65785897","declarations":["WastlundRankFiveBoxSeparator.norm_eval_le","WastlundRankFiveBoxSeparator.eval_re_pos","WastlundRankFiveBoxSeparator.patch"]},{"name":"RankFiveBoxArithmetic","sha256":"8db9249de8cb1b4e1e7a1474dc05eb2c753f38c9b0f76a3e11d3d4b7be2c9d6d","declarations":["WastlundRankFiveBoxArithmetic.accepted"]},{"name":"RankFiveBoxRecurrence","sha256":"00b433ab98ef80576c5037bde43938e391934c114890a04877650b126198f5a5","declarations":["WastlundRankFiveBoxRecurrence.forwardNumerator"]},{"name":"RankFiveDirect","sha256":"2bb210da3ba1bcb1f10c67709543a07e7642945f1f89d8ab883a91450eec673c","declarations":["WastlundRankFiveDirect.map_difference","WastlundRankFiveDirect.degree_m","WastlundRankFiveDirect.degree_n","WastlundRankFiveDirect.degree_z"]},{"name":"RankFiveDirectGrid","sha256":"7b1875209c56d546eee74a3cf0e48ebf73dff0223e342a5a8ad6a31656c129b5","declarations":["WastlundRankFiveDirect.y_step","WastlundRankFiveDirect.xy_step","WastlundRankFiveDirect.checked","WastlundRankFiveDirect.grid_zero"]},{"name":"RankFiveDirectProof","sha256":"a5f85ac5ad34458d53f165daba9cc4d923693f9c59f4f8869487faeb533b7578","declarations":["WastlundRankFiveDirect.real_identity"]},{"name":"RankFiveBoxTransfer","sha256":"26ed2d80029df8a101172f19e37ca9fa12f0fd02af9bc8e020acc4d4f092da8c","declarations":["WastlundRankFiveBoxTransfer.transform","WastlundRankFiveBoxTransfer.concrete_ne_zero"]},{"name":"RankFiveDirectBinding","sha256":"bab1365dd74fd416883e15781245fcebc70cbc3cbe4145200c8c08d20636637f","declarations":["WastlundRankFiveDirect.forward_table"]}]
+        [{"name":"GhostHOneStepCandidate","sha256":"35d8b376531a4647e7b3ef462df631d408a1e75c408e287acc0d040debb26463","declarations":["OMA.solution"]}]
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
@@ -106,6 +106,7 @@ jobs:
               return run.stdout.decode()
 
           failed_modules = []
+          compiled = []
           for spec in json.loads(env["MODULES_JSON"]):
               name = spec["name"]
               filename = name + ".lean"
@@ -124,16 +125,22 @@ jobs:
                   continue
               print(f"Compiled {filename} (exit 0, SHA-256 {digest})", flush=True)
               record = {"path": str(path), "sha256": digest, "bytes": len(src), "compile_exit": 0, "declarations": {}}
-              decls = spec["declarations"]
-              driver = f"import {name}\n" + "".join(f"#print axioms {d}\n" for d in decls)
-              audit = work / (name + "AxiomAudit.lean")
+              compiled.append((name, spec["declarations"], record))
+          if compiled:
+              audit = work / "CompleteAxiomAudit.lean"
+              decls = [d for _, ds, _ in compiled for d in ds]
+              owners = {d: r for _, ds, r in compiled for d in ds}
+              if len(owners) != len(decls):
+                  raise SystemExit("duplicate declaration in combined audit")
+              driver = "".join(f"import {n}\n" for n, _, _ in compiled)
+              driver += "".join(f"#print axioms {d}\n" for d in decls)
               audit.write_text(driver)
-              (out / (name + ".audit.lean")).write_text(driver)
-              raw = lean([str(audit)], out / (name + ".axioms.log"))
+              (out / audit.name).write_text(driver)
+              raw = lean([str(audit)], out / "combined.axioms.log")
               print(raw.rstrip(), flush=True)
               chunks = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", raw)
               if chunks[0].strip() or len(chunks) != 1 + len(decls):
-                  raise SystemExit(f"{name}: incomplete or unexpected combined axiom audit")
+                  raise SystemExit("incomplete combined axiom audit")
               for decl, raw in zip(decls, chunks[1:], strict=True):
                   (out / (decl + ".axioms.log")).write_text(raw)
                   message = " ".join(raw.split())
@@ -146,11 +153,11 @@ jobs:
                       raise SystemExit(f"unrecognized output for {decl}: {message}")
                   if set(axioms) - allow:
                       raise SystemExit(f"{decl} uses a disallowed axiom: {axioms}")
-                  record["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
-              receipt["modules"].append(record)
+                  owners[decl]["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
+              receipt["modules"].extend(r for _, _, r in compiled)
           if failed_modules:
               raise SystemExit("Modules failed to compile: " + ", ".join(failed_modules))
-          receipt["audit_mode"] = "one driver per module, one #print axioms command per declaration"
+          receipt["audit_mode"] = "one combined driver, one #print axioms command per declaration"
           receipt["result"] = "standalone_compile_and_axiom_checks_passed"
           raw = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
           (out / "receipt.json").write_bytes(raw)
