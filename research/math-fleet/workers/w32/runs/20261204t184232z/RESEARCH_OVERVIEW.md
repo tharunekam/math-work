@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T21:56:51Z.
+Updated: 2026-12-04T21:58:01Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -77,7 +77,7 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 [finite-rank-pinned-distance-obstruction.md](audit/finite-rank-pinned-distance-obstruction.md) uses the published Evertse–Schlickewei–Schmidt theorem to bound every nonzero-pin distance fiber of a rank-r multiplicative group by exp(18^9(r+1))+2. It permits arbitrary subsets, varying generators, infinite torsion, and translation/scaling cosets. [mobius-finite-rank-distance-obstruction.md](audit/mobius-finite-rank-distance-obstruction.md) extends a rank-dependent linear bound to Möbius images using two pins. These results are ordinary proofs with explicit external input, not Lean verifications.
 
-[polar-and-finite-rank-review.md](audit/polar-and-finite-rank-review.md) records the checks and limits. The [cyclotomic binary-cube receipt](audit/cyclotomic-binary-cube-diagnostic.json) is a finite exact experiment only. Actual relative-norm density in growing CM fields remains a construction path because the earlier CM result controls only the norm envelope.
+[polar-and-finite-rank-review.md](audit/polar-and-finite-rank-review.md) records the checks and limits. The [cyclotomic binary-cube receipt](audit/cyclotomic-binary-cube-diagnostic.json) is a finite exact experiment only. The actual fixed-field relative norm count is now established below. Growing-field preasymptotic behavior and sparse configurations remain separate construction paths.
 
 
 [fixed-prime-cm-sieve-obstruction.md](audit/fixed-prime-cm-sieve-obstruction.md) applies the unconditional Tsfasman–Vlăduţ inequality to degree-growing totally real fields and their quadratic CM extensions. For every fixed prime-norm cutoff, the logarithm of the CM envelope factor divided by the inert-prime sieve gain has a lower limit of at least 1.602537 per degree, using the stronger published inequality. No bounded-root-discriminant hypothesis is needed. This excludes that fixed-prime upper-bound mechanism only: arbitrary growing cutoffs, renormalized infinite Euler constants, and actual norm-value counts remain separate questions.
@@ -87,18 +87,24 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 [quadratic-disk-bernays-constants.md](audit/quadratic-disk-bernays-constants.md) derives the exact principal-form constant and includes the lattice covolume. For the exactly balanced, disjoint positive/negative half-disk sets A_R and -A_R, actual cross distances have fixed-field coefficient 8 E_Delta / pi, whose minimum is approximately 1.4089968671. An explicit row construction realizes every sufficiently interior norm except an O(R) loss. A separate deduction from Blomer–Granville's uniform estimates excludes moving fundamental discriminants for this family; it does not substitute varying fields into a fixed-field error term. Sparse masks, separated disks and arbitrary bipartite colorings are outside the result.
 
-[cm-integral-norm-obstruction.md](audit/cm-integral-norm-obstruction.md) gives the exact finite criterion for integral CM norms in the Shimura class group. Integral split-prime exponents remain bounded; their generated subgroup alone is insufficient. The positive norm-genus quotient has order 2^max(t-1,0), with t the number of finite ramified primes, and the narrow norm index is treated separately. A deterministic saturation condition realizes all allowed unit cosets. The Q(sqrt(-23)), norm-two example shows why vanishing genus obstruction alone does not imply an integral representation. These algebraic facts are proved and reviewed; the required asymptotic norm-element distribution is still under analytic review.
+[cm-integral-norm-obstruction.md](audit/cm-integral-norm-obstruction.md) gives the exact finite criterion for integral CM norms in the Shimura class group. Integral split-prime exponents remain bounded; their generated subgroup alone is insufficient. The positive norm-genus quotient has order 2^max(t-1,0), with t the number of finite ramified primes, and the narrow norm index is treated separately. A deterministic saturation condition realizes all allowed unit cosets. The Q(sqrt(-23)), norm-two example shows why vanishing genus obstruction alone does not imply an integral representation. These algebraic facts are proved and reviewed. The fixed-field norm-element distribution and the exact complete half-product-disk realization are now proved below.
 
 
 [balanced-lattice-mask-search.md](audit/balanced-lattice-mask-search.md) records 21 exactly checked finite configurations from deterministic searches. Compact checkerboard disks gave D=7 at n=16 and D=103 at n=256; the search found no large-n mechanism. The complete coordinates, all cross palettes and reproducible JavaScript are saved. This is heuristic finite evidence, with stalled searches explicitly identified, not an asymptotic or optimality claim.
 
 [quartic-trace-shell-obstruction.md](audit/quartic-trace-shell-obstruction.md) extends the trace-radius argument to algebraic radii in Q(zeta_8) and Q(zeta_12), uniformly over infinite-order norm-one rotations: complete adjacent blocks have at least n/132 cross distances, or n/264 after adjoining radius one. The root independently checked the polynomial-label argument and reran the exact classification of all 914 bounded coefficient triples and 12 rational fractions per field. Arbitrary algebraic shells remain outside this result.
 
+### Actual CM norm elements and complete half-product disks
+
+[cm-relative-norm-element-coefficient.md](audit/cm-relative-norm-element-coefficient.md) proves the actual integral norm-element box asymptotic for each fixed quadratic CM extension. Its coefficient is 2^(1-t) sqrt(kappa_K E_inert E_ram)/(sqrt(pi) kappa_F), with the logarithm log(T^d). The proof includes the ideal-class quotient, norm-compatible positive-unit torus, Hecke angular equidistribution, deterministic integral-allocation saturation and a weighted exceptional-element estimate. Two independent checks accepted the analytic interface, with exact primary Coleman references in [cm-norm-element-independent-review.md](audit/cm-norm-element-independent-review.md). This is an ordinary proof, not Lean-verified.
+
+The same note proves an all-cardinality sufficient criterion: if the normalized coefficient E_KF can approach zero, a fixed-field construction and trimming provide the required upper bound for every sufficiently large n. It also proves the ACTUAL cross-palette asymptotic for balanced complete half-product disks, using a covering-radius construction and an O_K(R^(2d-1)) slab error. Their exact coefficient is 2 E_KF. Every radius asymptotic is for a fixed field; arbitrary partitions and preasymptotic growing-field configurations are not covered.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
-3. The authoritative verified count is 238 declarations. Research priority is now the exact planar root: audit actual CM norm-element counts and their class/unit factors, and investigate configurations beyond the excluded families. The verified helpers are not a root solution.
+3. The authoritative verified count is 238 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
