@@ -1,0 +1,5 @@
+import W19FixedOrEscaping
+#print axioms W19FixedOrEscaping.dichotomy
+#print axioms W19FixedOrEscaping.finite_at_cut_bound
+#print axioms W19FixedOrEscaping.wins_with_large_cuts
+#print axioms W19FixedOrEscaping.fixed_has_no_word
