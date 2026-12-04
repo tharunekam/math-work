@@ -99,3 +99,7 @@ Read [BalancedPatternObstruction.md](BalancedPatternObstruction.md). The finite 
 ## Successor run: weighted-template census and partial hosted acceptance
 
 Read [WeightedTemplateCensus.md](WeightedTemplateCensus.md). Exact hosted run 47340040325 passed SpliceCovariance and VertexPatternReplacement, archived unchanged as verified helpers with receipt [HostedHelperCheck.run47340040325.json](HostedHelperCheck.run47340040325.json). PatternCapacity failed at the incorrect namespace; corrected and added weighted census (20). The packing dichotomy and common-neighborhood gate (21) remain written proofs. Parent remains open. No independent subagent available. Check the new scoped hosted run before promoting the remaining draft.
+
+## Successor run: bounded-capacity concentration and verified PatternCapacity
+
+Read [BoundedCapacityConcentration.md](BoundedCapacityConcentration.md). Run 47349937656 passed all four modules with 25 total audits; the unchanged PatternCapacity module is now verified (17 helper records). The new written estimate (23) forces almost all mass into bounded-capacity blocks if no macroscopic block exists, and gives the stronger one-color clone concentration on a deletion-limsup subsequence. The new finite mass draft has not yet passed a compiler check. Do not infer the parent theorem or conflate the k-limsup and m-limsup sequences. See the new proof and actual receipt for precise scope.
