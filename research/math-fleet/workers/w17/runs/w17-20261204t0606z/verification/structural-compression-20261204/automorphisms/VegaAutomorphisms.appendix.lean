@@ -87,9 +87,13 @@ theorem orderedEnergy_transform (k : Fin 4) (f : V → ℝ) :
       exact inner x
     _ = ∑ x : V, ∑ y : V, if MathFleetVegaStructure.adj x y then
         f x * f y else 0 := by
-      simpa only [equiv_apply] using (equiv k).sum_comp
-        (fun x : V => ∑ y : V, if MathFleetVegaStructure.adj x y then
-          f x * f y else 0)
+      refine Fintype.sum_equiv (equiv k) _ _ ?_
+      intro x
+      apply Finset.sum_congr rfl
+      intro y _
+      by_cases hxy : MathFleetVegaStructure.adj (transform k x) y
+      · simp only [equiv_apply, if_pos hxy]
+      · simp only [equiv_apply, if_neg hxy]
 
 theorem fractional_half_transport
     (w f : V → ℝ) (k : Fin 4)
