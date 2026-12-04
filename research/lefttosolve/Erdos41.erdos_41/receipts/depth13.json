@@ -1,0 +1,77 @@
+{
+  "kind": "exact finite enumeration, independently replayed; not an infinite theorem",
+  "source_commit": "ccba7ad6fb992522eddf3c15aa6b6ca1ccb3fae2",
+  "depth": 13,
+  "objective": "minimize max a_i/(i+1)^3 over strictly increasing natural-number B3 rows (index begins at zero)",
+  "optimum": "1188/2197",
+  "tools": {
+    "python": "3.12.16",
+    "c++": "Debian 14.2.0-19",
+    "source_sha256": {
+      "deadlines.py": "fb589e0807839bf53387ef9baeacee4d94b9151bfe8c5700700cd4d549187367",
+      "verify_deadlines.cpp": "5f783c67ed5af5cabcf3274faaa2e7ff3b347a8523c11aadbfc79311d748ee30"
+    }
+  },
+  "commands": {
+    "compile": "c++ -std=c++17 -O3 -Wall -Wextra verify_deadlines.cpp -o verify_deadlines",
+    "strict": "./verify_deadlines 13 1188 2197",
+    "witness": "./verify_deadlines 13 1188 2197 --witness",
+    "independent_strict": "from deadlines import witness; x, levels = witness([(1188*i**3-1)//2197 for i in range(1,14)])",
+    "independent_witness": "from deadlines import witness; w, _ = witness([(1188*i**3)//2197 for i in range(1,14)])"
+  },
+  "compiler_exit": 0,
+  "strict_exit": 0,
+  "witness_exit": 0,
+  "native_strict_stdout": "1 1 4 36 545 9778 150973 1497140 6552077 8864644 2380894 104558 462 0",
+  "native_witness_stdout": "0 3 8 27 52 92 110 232 338 490 705 887 1188",
+  "independent_depth_counts": [
+    1,
+    1,
+    4,
+    36,
+    545,
+    9778,
+    150973,
+    1497140,
+    6552077,
+    8864644,
+    2380894,
+    104558,
+    462,
+    0
+  ],
+  "visited_nodes": 19561113,
+  "strict_prefixes_at_depth_13": 0,
+  "witness": [
+    0,
+    3,
+    8,
+    27,
+    52,
+    92,
+    110,
+    232,
+    338,
+    490,
+    705,
+    887,
+    1188
+  ],
+  "distinct_unordered_three_term_sums": 455,
+  "strict_ceilings": [
+    0,
+    4,
+    14,
+    34,
+    67,
+    116,
+    185,
+    276,
+    394,
+    540,
+    719,
+    934,
+    1187
+  ],
+  "normalization": "Subtracting the first term preserves B3 and cannot increase a deadline ratio. The strict threshold was exhausted, and the displayed tuple attains equality."
+}
