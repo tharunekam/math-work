@@ -123,3 +123,7 @@ Read [SparseEditCertificate.md](SparseEditCertificate.md). The new witness-guide
 ## Successor run: predetermined far-row codebooks
 
 Read [UniformCodebookObstruction.md](UniformCodebookObstruction.md). The written proof establishes (39): a single deletion can exclude a predetermined codebook of up to N/(2B) arbitrary centers and ensure exact deleted-anchor injectivity. At separated scales this codebook size exceeds h exponentially. The new uniform support-union lemma and repair of the positivity diagnostic are in the pending SparseEditCertificate draft. Run 47375768180 failed; its actual compiler report is archived, and two dependent audits contain sorryAx. No verified-helper count increase yet. Parent remains open.
+
+## Successor run: verified bounded witness certificates and graph integration
+
+Run 47393423337 passed all nine modules, including all five SparseEditCertificate audits (44 total); the source is promoted unchanged with SHA-256 `a02f78894158b096a2381091a4f558d0773c5194a1412255785d86a22ed7a5e9`. The new CodebookGraph draft instantiates the family certificate with the actual Ramsey threshold and produces a surviving monochromatic smaller-clique witness for every bounded edit of a fixed center, including a single h-deletion whenever the finite support budget leaves h vertices. This covers the graph part of the new written obstruction, but not the independent-set strengthening (39) or the asymptotic argument. Await its fresh hosted receipt. Parent remains open.
