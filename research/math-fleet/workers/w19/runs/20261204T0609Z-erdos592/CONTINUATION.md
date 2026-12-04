@@ -522,6 +522,14 @@ For any countable ω^δ in the base universe, a triangle-free counterexample con
 
 The necessary half-graph condition is realized by actual graphs for the full known countable negative classes B and E. This includes the explicit carriers ω³ and ω^(ω⁴). For the first open carrier ω^(ω³), the new iff has one joint witness in every full S: after an arbitrary infinite numerical reservoir and floor, the selected 7/6 trace edge has a full opposite set T where every point closes an induced pentagon with that same edge; T also contains both an induced hexagon and an induced infinite half-graph. No such counterexample at the first open carrier has been constructed.
 
+## A concrete failure of the four-level projection to the first open carrier
+
+`W19TernaryGapProjection.full_independent` rules out every vertexwise ternary recoding of the actual four-level first-run detector. The alphabet may vary at every vertex and the dummy first leaf is unrestricted. An outgoing accepted arc requires three proper gap codes at its source, while an incoming accepted arc also requires the missing fourth code. No vertex can have both roles, so the induced graph is bipartite and has an independent subset of full principal order type. This obstruction concerns the particular detector, not all three-level graphs.
+
+`W19CutMinors.ordinal` forces a single actual ordinal cut c and two fixed strictly increasing sequences on opposite sides. For every n and every commutative coefficient ring, the adjacency matrix on the first n rows and first n columns has determinant 1. Both spatial orientations are covered. The point and the sequences are independent of the matrix size and ring.
+
+The latest immutable upstream audit at a1f8bb19faf044c6e2152b76c5a431646fd6ace0 found the same eleven checker, catalog and staging blobs, zero search hits for the exact problem ID in upstream PRs, and a 404 for the exact proof path. The target remains in progress.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
