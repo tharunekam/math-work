@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T20:07:12Z",
+  "updated_at": "2026-12-04T20:16:12Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -46,26 +46,29 @@
     "profile_obstruction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/profiles/profile-obstruction.md",
     "aggregate_gram": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/aggregate-gram/aggregate-quartic-gram-completion.md",
     "finite_singer_compression": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer73-certificate.md",
-    "kernel_receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47410443145/RESEARCH_KERNEL_RECEIPT.json",
+    "kernel_receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47415372219/RESEARCH_KERNEL_RECEIPT.json",
     "variable_modulus": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/moduli/varying-modulus-and-side-reuse.md",
     "consecutive_modulus": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/moduli/consecutive-modulus-reuse.md",
-    "exact_insertion_repair": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/insertion-repair-matching.md"
+    "exact_insertion_repair": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/insertion-repair-matching.md",
+    "singer_rigidity": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-block-rigidity.md",
+    "singer_rigidity_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-block-rigidity-review.json"
   },
   "latest_mathematical_progress": {
-    "result": "Exact one-point Sidon repair reduces to a maximum matching, with a sharp half-deletion boundary obstruction. Varying-modulus carry constraints now include correct cross-modulus reuse and a consecutive-window refinement.",
-    "verification": "Ordinary proofs reviewed by root. Captured exact finite checks cover 31,180 insertion cases and 2,158,372 tail inequalities; the new consecutive-window proof is separately scoped. The 17-lemma Singer certificate is running in Lean.",
-    "scope": "No uniform Singer puncture budget, common degree-four Sidon moment functional, full-root proof, or full-root disproof."
+    "result": "31 research lemmas have clean Lean and axiom receipts. The reviewed Singer block-rigidity argument restricts sparse puncture compression to cropping for r=o(q^(1/4)/log q), using an explicitly cited classical Dirichlet L-function theorem.",
+    "verification": "Full ordinary proof reviewed in-session, with primary analytic input checked. Only the listed 31 component lemmas are kernel checked; the added elementary orbit lemma is pending.",
+    "scope": "The full rigidity theorem is not Lean verified; the uniform repair criterion and Erdos30.erdos_30 remain unproved and unrefuted."
   },
   "kernel_research": {
-    "status": "PASS_14_RESEARCH_THEOREMS_AND_17_NEW_CHECKS_PENDING",
-    "theorem_count": 31,
-    "scope": "Quadratic perturbation, affine normalization, exact five-mark checks, and pending finite Singer73 compression/window certificate.",
+    "status": "PASS_31_RESEARCH_THEOREMS_AND_1_NEW_ORBIT_CHECK_PENDING",
+    "theorem_count": 32,
+    "scope": "Quadratic perturbation, affine normalization, exact five-mark checks, exact finite Singer73 compression/window certificate, and pending elementary involution/cubic-orbit lemma.",
     "full_countermodel_checked": false,
     "full_root_checked": false,
     "source_files": [
       "upper/CubicPsdTools.lean",
       "upper/FiniteSidonChecks.lean",
-      "lower/SingerCompression.lean"
+      "lower/SingerCompression.lean",
+      "lower/InvolutionCubicOrbit.lean"
     ],
     "workflow": ".github/workflows/w38-sidon-research.yml",
     "failed_run": 47408485839,
@@ -82,22 +85,22 @@
       "axiom_audit_completed": false
     },
     "successful_run": {
-      "run_id": 47410443145,
-      "job_id": 145312205961,
-      "artifact_id": 15882091699,
-      "source_commit": "3b559e3f2ff5d7186e6bc26ac921c98387da4031",
-      "url": "https://github.com/tharunekam/math-work/actions/runs/47410443145",
-      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47410443145/RESEARCH_KERNEL_RECEIPT.json",
-      "archive_sha256": "931ad4a2af9d4aee282816977c280f92566d6cb03e8708723f9446f38aee7896",
-      "all_three_compile_exit_codes": 0,
-      "axiom_reports": 14,
+      "run_id": 47415372219,
+      "job_id": 145329542809,
+      "artifact_id": 15884585745,
+      "source_commit": "8f86487a8b2325a39a8e91e971d80ba1ebdef26f",
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47415372219",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47415372219/RESEARCH_KERNEL_RECEIPT.json",
+      "archive_sha256": "39e9793d85ec4a42f0596e9dc4d03d7874c3be5d9a5e44f48416f6e93031eace",
+      "all_four_compile_exit_codes": 0,
+      "axiom_reports": 31,
       "unexpected_axioms": [],
       "missing_axiom_reports": [],
-      "clean_stdout_for_both_source_modules": true
+      "clean_stdout_for_all_three_source_modules": true
     },
-    "passed_theorem_count": 14,
-    "pending_theorem_count": 17,
-    "pending_scope": "17 finite Singer73 lemmas; all finite combinatorial statements elaborated, but rational arithmetic needs norm_num and a final axiom audit.",
+    "passed_theorem_count": 31,
+    "pending_theorem_count": 1,
+    "pending_scope": "Only the new elementary involution/cubic-orbit lemma; the finite-field, analytic and full block-rigidity proofs remain ordinary mathematics.",
     "latest_failed_run": {
       "run_id": 47414074131,
       "job_id": 145325029526,

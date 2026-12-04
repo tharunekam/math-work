@@ -33,7 +33,7 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean']
+source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean']
 source_text = '\n'.join((root / path).read_text() for path in source_paths)
 if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
     raise SystemExit('Forbidden source token')
@@ -42,7 +42,7 @@ env['LEAN_PATH'] = ':'.join([str(out)] + [str(p / '.lake/build/lib/lean')
     for p in sorted((fc / '.lake/packages').iterdir()) if p.is_dir()])
 env['LEAN_NUM_THREADS'] = '1'
 receipt = {
-    'scope': 'Finite quadratic perturbation, affine normalization, five-mark checks, and the finite Singer73 compression/window certificate only; not the complete cubic countermodel, not a uniform compression criterion, and not Erdos30.erdos_30.',
+    'scope': 'Finite quadratic perturbation, affine normalization, five-mark checks, and the finite Singer73 compression/window certificate, and an elementary involution/cubic-orbit lemma only; not the complete cubic countermodel, not a uniform compression criterion, and not Erdos30.erdos_30.',
     'official_oma_verdict': None,
     'full_target_proved': False,
     'formal_conjectures_pin': actual_pin,
@@ -96,6 +96,7 @@ modules = [
     (root / 'upper/CubicPsdTools.lean', root / 'upper', 'CubicPsdTools'),
     (root / 'upper/FiniteSidonChecks.lean', root / 'upper', 'FiniteSidonChecks'),
     (root / 'lower/SingerCompression.lean', root / 'lower', 'SingerCompression'),
+    (root / 'lower/InvolutionCubicOrbit.lean', root / 'lower', 'InvolutionCubicOrbit'),
     (root / 'ci/ResearchGuard.lean', root / 'ci', 'ResearchGuard'),
 ]
 

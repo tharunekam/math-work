@@ -1,6 +1,7 @@
 import CubicPsdTools
 import FiniteSidonChecks
 import SingerCompression
+import InvolutionCubicOrbit
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -35,3 +36,5 @@ import SingerCompression
 #print axioms W38.SingerCompression.exact_repair_budget
 #print axioms W38.SingerCompression.every_unit_dilation_window_cap
 #print axioms W38.SingerCompression.no_six_mark_window
+
+#print axioms Erdos30Lower.involution_commuting_with_order_three_not_conjugate
