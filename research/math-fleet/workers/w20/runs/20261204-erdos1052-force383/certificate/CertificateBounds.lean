@@ -114,8 +114,8 @@ def purePriceChecks (composite : ℕ → Bool) (N : ℕ) : Bool :=
 def roundedPureTail : ℕ := ceilDiv (scale * 2 ^ 59) (2 ^ 59 - 1)
 
 def roundedPureFinite (composite : ℕ → Bool) (N : ℕ) : ℕ :=
-  smallPureExponents.foldl (fun B a => if N ≤ 2 ^ a - 1 then
-    ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale else B) scale
+  (smallPureExponents.filter (fun a => decide (N ≤ 2 ^ a - 1))).foldl
+    (fun B a => ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale) scale
 
 def roundedPure (composite : ℕ → Bool) (N : ℕ) : ℕ :=
   ceilDiv (roundedPureFinite composite N * roundedPureTail) scale

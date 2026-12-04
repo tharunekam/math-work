@@ -19,7 +19,7 @@ C = "certificate/"
 M = "mathematics/"
 PLAN = C + "linear-plans/LinearCompactBudget2048.lean"
 KERNEL_PREFIX = [
-    F + name + ".lean" for name in ["RefinedForest", "ReservedTerminalBudget",
+    F + name + ".lean" for name in ["GapAfter383", "RefinedForest", "ReservedTerminalBudget",
     "TerminalTokenCount", "PureTerminalTail", "ResidualStep", "OddTerminalCost",
     "PrimeTokenCount", "DivisorEnumeration", "SuccessorCertificates", "CoarseCutoff",
     "MinimumTerminal", "RoundedProduct", "SeparableTokenBound"]]
@@ -30,7 +30,7 @@ KERNEL_COMPONENTS = KERNEL_PREFIX + [
     C+"LeafSemantics.lean", C+"CertificateLinear.lean", C+"LinearLeafSemantics.lean",
     C+"CompactPlan.lean"]
 DIRECT = [C+"CertificateLinearDirect.lean", C+"LinearDirectSemantics.lean"]
-ROOT_INITIAL = [F+"FiniteExclusions.lean", F+"GapAfter383.lean",
+ROOT_INITIAL = [F+"FiniteExclusions.lean",
                 F+"InitialSupport.lean", F+"CanonicalInitialSupport.lean"]
 
 CORE_MARKERS = {
