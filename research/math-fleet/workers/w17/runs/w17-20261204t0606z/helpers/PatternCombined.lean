@@ -640,7 +640,7 @@ namespace VegaSparseHalfCertificate
 namespace Disk8
 
 /-- Rational circle vertices, radius 7071/25000, at parameters k/8. -/
-def p : ℕ → ℝ
+noncomputable def p : ℕ → ℝ
   | 0 => (7071 : ℝ) / 25000
   | 1 => (445473 : ℝ) / 1625000
   | 2 => (21213 : ℝ) / 85000
@@ -652,7 +652,7 @@ def p : ℕ → ℝ
   | 8 => 0
   | _ => 0
 
-def q : ℕ → ℝ
+noncomputable def q : ℕ → ℝ
   | 0 => 0
   | 1 => (14142 : ℝ) / 203125
   | 2 => (7071 : ℝ) / 53125
@@ -699,7 +699,7 @@ def C : ℕ → ℝ
   | _ => 0
 
 /-- Positive exact multiplier from integer facets to determinant facets. -/
-def scale : ℕ → ℝ
+noncomputable def scale : ℕ → ℝ
   | 0 => (7071 : ℝ) / 2539062500
   | 1 => (7071 : ℝ) / 86328125000
   | 2 => (7071 : ℝ) / 19390625000
@@ -759,7 +759,7 @@ end Disk8
 namespace Disk32
 
 /-- Rational circle vertices, radius 7071/25000, at parameters k/32. -/
-def p : ℕ → ℝ
+noncomputable def p : ℕ → ℝ
   | 0 => (7071 : ℝ) / 25000
   | 1 => (7233633 : ℝ) / 25625000
   | 2 => (360621 : ℝ) / 1285000
@@ -795,7 +795,7 @@ def p : ℕ → ℝ
   | 32 => 0
   | _ => 0
 
-def q : ℕ → ℝ
+noncomputable def q : ℕ → ℝ
   | 0 => 0
   | 1 => (56568 : ℝ) / 3203125
   | 2 => (28284 : ℝ) / 803125
@@ -938,7 +938,7 @@ def C : ℕ → ℝ
   | _ => 0
 
 /-- Positive exact multiplier from integer facets to determinant facets. -/
-def scale : ℕ → ℝ
+noncomputable def scale : ℕ → ℝ
   | 0 => (7071 : ℝ) / 40039062500
   | 1 => (7071 : ℝ) / 5145019531250
   | 2 => (7071 : ℝ) / 1037035156250
