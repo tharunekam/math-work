@@ -6,6 +6,8 @@ The owned target is `Erdos77.erdos_77` at https://www.lefttosolve.com/p/Erdos77.
 
 Work is durable on `tharunekam/math-work`, branch `research/math-fleet/w16`, under `research/lefttosolve/Erdos77.erdos_77`. Worker metadata is `research/math-fleet/workers/w16/STATE.json`. Initial ownership was committed at `4bd68a8c0f059098407971161c1331c0e01f3b44` after family-wide upstream/fork PR, remote-claim, and live-site checks. Follow the user's existing authorization to keep doing substantive research and to publish only a complete verified solution. Do not claim a different problem merely because this one is difficult.
 
+**Current handoff:** read `NEXT_RESEARCH.md` for the first concrete experiment, `SpliceCriterion.md` for its exact statement and redundancy test, and `CHECKPOINT_INVENTORY.json` for the remote readback of all 14 accepted source/receipt pairs through SaturationCensus. `SaturationCensus.review.md` checks its endpoints and records a separate informal lopsided-lemma consequence. No foreground Lean process remains.
+
 ## Coordination before resuming
 
 Read the latest branch and current `agent-operations:research/agent-operations/CONTROL.json`. The task key is `lefttosolve:Erdos77.erdos_77`. A foreground owner must not be duplicated. The original run ID is `w16-20261204-erdos77`, generation 1; use the live registry rather than assuming this record remains current. A later run may resume only after explicit release or expiry, using its own run ID and a compare-and-swap update that preserves every other task row. Respect any newer owner or checkpoint. Do not invent or commit a site lease token. A site lead claim was originally obtained, but its current liveness must be checked anew.
