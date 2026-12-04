@@ -1,0 +1,74 @@
+{
+  "scope": "Exact QF_LRA necessary-condition check for equality of sparse-half energy at independent mass 2/5. This is not a Lean certificate or a converse.",
+  "solver": "Z3 4.13.3.0 via system libz3.so.4",
+  "sourceBlob": "86331304c0cd99d2cc8308e1a782992f008c3aac",
+  "scale": "The solver weights sum to 10. A maximum independent base has mass 4, and a proportional filler needs mass >=1 outside it. Every included filler vertex has price <=2; equality requires price exactly 2 for each positive-weight filler vertex.",
+  "conditionalPremise": "For each maximizing base I, equality requires existence of an independent J in R0 with mass >=1; the beta<r equality branch is ruled out by the Razborov slack argument.",
+  "graph": {
+    "vertexCount": 16,
+    "independentMasks": 443,
+    "nonemptyMaximalMasks": 30,
+    "edgeCount": 41
+  },
+  "runs": [
+    {
+      "argv": "python3 -B equality_face.py --base 0 --no-side --allow-c5 --support-at-least 13 --equality-only --timeout 20000",
+      "status": "unsat",
+      "scope": "All possible maximizing bases, without core or outer balance constraints"
+    },
+    {
+      "argv": "python3 -B equality_face.py --base 0 --allow-c5 --support-at-least 12 --equality-only --timeout 20000",
+      "status": "sat",
+      "scope": "With the original core and outer constraints",
+      "rationalModel": {
+        "a": [
+          142,
+          80,
+          6,
+          77,
+          40,
+          37,
+          145,
+          0,
+          77,
+          86,
+          0,
+          154,
+          0,
+          142,
+          0,
+          154
+        ],
+        "S": 1140,
+        "ma": 456,
+        "core": 527,
+        "A": 231,
+        "B": 382,
+        "support": 12,
+        "valid": [
+          {
+            "I": 25095,
+            "R0": 40136,
+            "eligible": 21
+          }
+        ],
+        "viol": [],
+        "otherHalf": {
+          "I": 2416,
+          "J": 32776,
+          "X": 453,
+          "Y": 231,
+          "C": 34881,
+          "num": "8162154",
+          "den": "300207600"
+        }
+      }
+    },
+    {
+      "argv": "python3 -B equality_face.py --base 2416 --known-example --equality-only --timeout 4000",
+      "status": "sat",
+      "expectedNormalizedWeights": "[0,2,0,0,2,0,2,0,2,3,3,2,2,2,0,0]/20"
+    }
+  ],
+  "interpretation": "Equality at alpha=2/5 requires support of size at most 12 under the imported beta<r exclusion. A 12-vertex model attains the maximum size permitted by these linear necessary conditions. Its non-maximal base supplies an explicit strictly sparse half, so equality itself is not attained there. The strict alpha<2/5 theorem is still open."
+}
