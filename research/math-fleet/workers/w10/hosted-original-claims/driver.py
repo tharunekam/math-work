@@ -35,7 +35,7 @@ source,source_blob=file(PREFIX+"/agent_claims.py",event)
 if source_blob!=SOURCE_BLOB: raise ValueError("Original planner source mismatch")
 request_raw,request_blob=file(PREFIX+"/request.json",event)
 request=json.loads(request_raw)
-if set(request)!={"schema_version","action"} or request["schema_version"]!=1:
+if set(request)!={"schema_version","action","request_id"} or request["schema_version"]!=1:
     raise ValueError("Invalid request")
 action=request["action"]
 if action.get("op")!="heartbeat" or "now" in action or action.get("track")!="lefttosolve":
