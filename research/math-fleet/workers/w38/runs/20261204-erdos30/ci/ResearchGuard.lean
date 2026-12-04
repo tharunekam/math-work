@@ -4,6 +4,7 @@ import SingerCompression
 import InvolutionCubicOrbit
 import DisplacementPlateau
 import SpatialGramIdentity
+import WindowCorrelation
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -52,3 +53,11 @@ import SpatialGramIdentity
 #print axioms W38.SpatialQuartic.incidence_pair_overlap
 #print axioms W38.SpatialQuartic.two_uniform_edge_disjoint_gram_identity
 #print axioms W38.SpatialQuartic.four_phase_pair_frame
+
+#print axioms W38.SingerWindows.sum_score
+#print axioms W38.SingerWindows.score_gram
+#print axioms W38.SingerWindows.centered_score_gram
+#print axioms W38.SingerWindows.mem_translatedColumn
+#print axioms W38.SingerWindows.translatedColumn_card
+#print axioms W38.SingerWindows.translatedColumn_pair
+#print axioms W38.SingerWindows.perfect_difference_window_correlation
