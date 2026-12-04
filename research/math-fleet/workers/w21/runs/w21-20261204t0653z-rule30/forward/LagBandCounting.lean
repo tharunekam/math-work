@@ -75,7 +75,14 @@ theorem lag_band_dyadic_count (hit : ℕ → ℕ → Prop) [DecidableRel hit]
     change J*H ≤ 2 * ∑ m ∈ Finset.Ico 1 H, bandTimeHits hit A H m at lower
     unfold bandTimeHits at lower
     rw [Finset.sum_comm] at lower
-    simpa only [Finset.sum_boole, count] using lower
+    have count_at (i : ℕ) :
+        (∑ m ∈ Finset.Ico 1 H, if hit (A+i) m then (1 : ℕ) else 0) = count i := by
+      unfold count
+      rw [Finset.card_eq_sum_ite (Finset.filter_subset (hit (A+i)) (Finset.Ico 1 H))]
+      apply Finset.sum_congr rfl
+      intro m hm
+      by_cases yes : hit (A+i) m <;> simp [Finset.mem_filter, hm, yes]
+    simpa only [count_at] using lower
   by_contra none
   have small (i : ℕ) (hi : i ∈ Finset.range H) : 2*count i ≤ J-1 := by
     have hiH := Finset.mem_range.mp hi

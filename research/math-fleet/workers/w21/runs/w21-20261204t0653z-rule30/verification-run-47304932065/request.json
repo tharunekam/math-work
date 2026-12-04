@@ -1,0 +1,174 @@
+{
+  "acceptance_conditions": [
+    "All candidate modules and independent exact-type guards compile with exit zero.",
+    "Each declared theorem has a unique position-bound nonce and print-axioms report containing only propext, Classical.choice, Quot.sound.",
+    "The actual canonical full-target type matches the explicit proposition; this is only a type-identity guard.",
+    "Pinned compiler, dependencies, canonical source and helper source identities remain unchanged."
+  ],
+  "canonical_source": {
+    "bytes": 4070,
+    "git_blob": "4290c8796c688fd84d87aa1e761ba39746f0e664",
+    "path": "FormalConjectures/Other/Rule30.lean",
+    "sha256": "65c660e933cf787aa3a972249209d1be32a182a57d3d399a0df801794fedd205"
+  },
+  "declarations": [
+    {
+      "expected_type": "\u2200 (t h w r q : \u2124), -(t + r) \u2264 q \u2192 -w + r \u2264 q + h \u2192 q + h + 2 * (t + r + (q + h)) \u2264 -r \u2192 t + h + 4 * r \u2264 2 * w",
+      "module": "W21Rule30.FrontCertificateBound",
+      "name": "MathFleetW21Rule30.front_certificate_age_bound_int"
+    },
+    {
+      "expected_type": "\u2200 (t : \u2115) (i : \u2124), i < -(t : \u2124) \u2192 _root_.Rule30.state t i = false",
+      "module": "W21Rule30.SeedSupport",
+      "name": "MathFleetW21Rule30.state_eq_false_of_lt_neg_time"
+    },
+    {
+      "expected_type": "\u2200 {lag : Option \u2115} {t : \u2115} {i : \u2124}, _root_.MathFleetW21Rule30.lagProbe lag t i = true \u2192 -((t + _root_.MathFleetW21Rule30.lagRadius lag : \u2115) : \u2124) \u2264 i",
+      "module": "W21Rule30.SeedSupport",
+      "name": "MathFleetW21Rule30.lagProbe_left_support"
+    },
+    {
+      "expected_type": "\u2200 {lag : Option \u2115} (t h w : \u2115) (q : \u2124), _root_.MathFleetW21Rule30.lagProbe lag t q = true \u2192 -(w : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2264 q + (h : \u2124) \u2192 q + (h : \u2124) + 2 * ((t : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) + (q + (h : \u2124))) \u2264 -(_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2192 t + h + 4 * _root_.MathFleetW21Rule30.lagRadius lag \u2264 2 * w",
+      "module": "W21Rule30.SeedSupport",
+      "name": "MathFleetW21Rule30.actual_front_certificate_age_bound"
+    },
+    {
+      "expected_type": "\u2200 (p : \u2115), 0 < p \u2192 \u2200 (t : \u2115), _root_.MathFleetW21Rule30.lagBandDifferent p t 0",
+      "module": "W21Rule30.LagBandSweep",
+      "name": "MathFleetW21Rule30.lag_band_edge"
+    },
+    {
+      "expected_type": "\u2200 (p : \u2115), 0 < p \u2192 \u2200 (m : \u2115), 0 < m \u2192 \u2200 (s : \u2115), \u2203 u : \u2115, s \u2264 u \u2227 u \u2264 s + m \u2227 (_root_.MathFleetW21Rule30.lagBandDifferent p u (2 * m - 1) \u2228 _root_.MathFleetW21Rule30.lagBandDifferent p u (2 * m))",
+      "module": "W21Rule30.LagBandSweep",
+      "name": "MathFleetW21Rule30.lag_band_pair_hit"
+    },
+    {
+      "expected_type": "\u2200 (hit : \u2115 \u2192 \u2115 \u2192 Prop) [DecidableRel hit], (\u2200 m : \u2115, 1 \u2264 m \u2192 \u2200 a : \u2115, \u2203 t : \u2115, a \u2264 t \u2227 t < a + m + 1 \u2227 hit t m) \u2192 \u2200 (J A : \u2115), 1 \u2264 J \u2192 \u2203 t : \u2115, A \u2264 t \u2227 t < A + 2 ^ J \u2227 J \u2264 2 * ((Finset.Ico 1 (2 ^ J)).filter (hit t)).card",
+      "module": "W21Rule30.LagBandCounting",
+      "name": "MathFleetW21Rule30.lag_band_dyadic_count"
+    },
+    {
+      "expected_type": "\u2200 (p J A : \u2115), 0 < p \u2192 1 \u2264 J \u2192 2 * 2 ^ J \u2264 A \u2192 \u2203 t : \u2115, A \u2264 t \u2227 t < A + 2 ^ J \u2227 \u2203 sites : Finset \u2124, J + 2 \u2264 2 * sites.card \u2227 \u2200 i \u2208 sites, -((t + p : \u2115) : \u2124) \u2264 i \u2227 i \u2264 -((t + p : \u2115) : \u2124) + ((2 * ((2 ^ J : \u2115) - 1) : \u2115) : \u2124) \u2227 i < 0 \u2227 _root_.Rule30.state t i \u2260 _root_.Rule30.state (t + p) i",
+      "module": "W21Rule30.LagBandPeak",
+      "name": "MathFleetW21Rule30.canonical_all_lags_western_hamming_peak"
+    }
+  ],
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "formal_repository": "google-deepmind/formal-conjectures",
+  "full_target_proved": false,
+  "mathematical_attribution": {
+    "counting": "W21 claims_audit: dyadic finite counting from a family of bounded gap conditions; no asymptotic or heuristic counting assumption.",
+    "peak": "W21 root: apply counting to disjoint depth pairs, include the left-edge discrepancy, and map distinct depths to actual strictly western integer sites.",
+    "sweep": "W21 pr_cleanup_audit: use actual left edge and one-step left permutivity to preclude quiet pairs of moving depths for too long."
+  },
+  "milestone": "Actual singleton all-lag western Hamming peak: for each positive p and sufficiently late dyadic window, find one pair of rows p ticks apart with quantitatively many distinct discrepancies near their left edge.",
+  "modules": [
+    {
+      "bytes": 894,
+      "git_blob": "6d3c2e2220f9d03e74e1dd69ebe18126404a2907",
+      "imports": [
+        "FormalConjectures.Other.Rule30"
+      ],
+      "module": "W21Rule30.FrontCertificateBound",
+      "sha256": "048a032530f51e0783e4465ce1be897240bb581e4c09410122404a555080bf49",
+      "source_path": "forward/FrontCertificateBound.lean"
+    },
+    {
+      "bytes": 2625,
+      "git_blob": "7ed553ded71532116cbdd563df163eb006396296",
+      "imports": [
+        "W21Rule30.FrontCertificateBound"
+      ],
+      "module": "W21Rule30.SeedSupport",
+      "sha256": "22c8a393ce62e282f7f6c8d32c29a0bd7cdbdab5c8c4973bd8fbfbf634b2df42",
+      "source_path": "SeedSupport.lean"
+    },
+    {
+      "bytes": 4776,
+      "git_blob": "a27c1b1d2f970ecdea88bc1afaaf35f72e5768ab",
+      "imports": [
+        "W21Rule30.SeedSupport"
+      ],
+      "module": "W21Rule30.LagBandSweep",
+      "sha256": "b985982f6fd02dc7e250ef6c8cae38ff57cc84342725bdeaf9319b6fc895ed51",
+      "source_path": "forward/LagBandSweep.lean"
+    },
+    {
+      "bytes": 4263,
+      "git_blob": "7bae96eb59ee99573cd627400afcc34e8cca562c",
+      "imports": [
+        "Mathlib"
+      ],
+      "module": "W21Rule30.LagBandCounting",
+      "sha256": "6cb1fbb657f69a8e2a270a1c1e28eeca0edc4d12365db78c555146066d669a32",
+      "source_path": "forward/LagBandCounting.lean"
+    },
+    {
+      "bytes": 3143,
+      "git_blob": "a046e8f85a6ea07aa54bdfaf098c163d1584660b",
+      "imports": [
+        "W21Rule30.LagBandSweep",
+        "W21Rule30.LagBandCounting"
+      ],
+      "module": "W21Rule30.LagBandPeak",
+      "sha256": "a58f6605db5db6b283fc77e3ade5ced8bb4db227851c237978c84896fa931d55",
+      "source_path": "forward/LagBandPeak.lean"
+    }
+  ],
+  "official_oma_verdict": null,
+  "packet_path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs",
+  "previous_attempt": {
+    "artifact_id": 15825941224,
+    "diagnostic": "LagBandSweep.lean:39 could not rewrite early because the goal retained the natural-to-integer cast of zero. The repaired source normalizes that cast before the rewrite. The two dependencies compiled; the remaining two modules and final audit were not reached.",
+    "evidence_commit": "e765d36535de91dc1e9e45587c6ab6106282b489",
+    "run_id": 47302053692,
+    "status": "research_compile_failed",
+    "zip_sha256": "9e71e312f8219587f18e6f460a9f98cc85bbbf03a0cd8a78d9e4f7ef16704ebf"
+  },
+  "resource_baseline": {
+    "artifact_id": 15819937623,
+    "evidence_commit": "8446b7f5c4f24a7a4fff427bd0d951e6f90b7544",
+    "observation": "Pure canonical import fails at -M6144; WitnessTransport compiles at measured -M12288. This diagnosis is not repeated.",
+    "run_id": 47290073092,
+    "zip_sha256": "e692e3fbc1d14c2aae1f39d470ee1ea953a613fa6331bf03c3b3b02842719483"
+  },
+  "resource_limits": {
+    "candidate_max_memory_mib": 12288,
+    "host_reserve_mib": 1536
+  },
+  "runtime": {
+    "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_binary_sha256_x86_64_linux": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    }
+  },
+  "runtime_recipe_provenance": {
+    "durable_receipt_commit": "0bed25fba637d9b55f7c886dda910616cb78a2ad",
+    "note": "Compiler binary SHA, runtime lock and installer were checked in the prior MO341854 run. This research workflow does not import or invoke its official OMA verdict.",
+    "prior_evidence_commit": "eee32fdb253ccc2089f2174a1bac2d498e9f2250",
+    "prior_verified_run": 47281526909
+  },
+  "schema_version": 1,
+  "scope": "standalone_research_helpers",
+  "scope_limits": [
+    "The witnessing age and western sites vary with p,J,A. The theorem does not produce any fixed-site disagreement or center-column nonperiodicity.",
+    "The lag sweep uses only the already checked canonical SeedSupport dependency and its FrontCertificateBound dependency, not the separate black-diagonal port."
+  ],
+  "target_id": "Rule30.centerColumn_not_eventually_periodic",
+  "unresolved_obligation": "Connect moving western disagreements to the center for every positive candidate period; this theorem alone gives no such implication.",
+  "workflow_path": ".github/workflows/w21-rule30-research-check.yml"
+}

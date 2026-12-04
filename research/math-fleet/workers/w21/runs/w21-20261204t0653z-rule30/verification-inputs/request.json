@@ -13,106 +13,55 @@
   },
   "declarations": [
     {
-      "expected_type": "\u2200 (t h w r q : \u2124), -(t + r) \u2264 q \u2192 -w + r \u2264 q + h \u2192 q + h + 2 * (t + r + (q + h)) \u2264 -r \u2192 t + h + 4 * r \u2264 2 * w",
+      "expected_type": "∀ (t h w r q : ℤ), -(t + r) ≤ q → -w + r ≤ q + h → q + h + 2 * (t + r + (q + h)) ≤ -r → t + h + 4 * r ≤ 2 * w",
       "module": "W21Rule30.FrontCertificateBound",
       "name": "MathFleetW21Rule30.front_certificate_age_bound_int"
     },
     {
-      "expected_type": "\u2200 (t : \u2115) (i : \u2124), i < -(t : \u2124) \u2192 _root_.Rule30.state t i = false",
+      "expected_type": "∀ (t : ℕ) (i : ℤ), i < -(t : ℤ) → _root_.Rule30.state t i = false",
       "module": "W21Rule30.SeedSupport",
       "name": "MathFleetW21Rule30.state_eq_false_of_lt_neg_time"
     },
     {
-      "expected_type": "\u2200 {lag : Option \u2115} {t : \u2115} {i : \u2124}, _root_.MathFleetW21Rule30.lagProbe lag t i = true \u2192 -((t + _root_.MathFleetW21Rule30.lagRadius lag : \u2115) : \u2124) \u2264 i",
+      "expected_type": "∀ {lag : Option ℕ} {t : ℕ} {i : ℤ}, _root_.MathFleetW21Rule30.lagProbe lag t i = true → -((t + _root_.MathFleetW21Rule30.lagRadius lag : ℕ) : ℤ) ≤ i",
       "module": "W21Rule30.SeedSupport",
       "name": "MathFleetW21Rule30.lagProbe_left_support"
     },
     {
-      "expected_type": "\u2200 {lag : Option \u2115} (t h w : \u2115) (q : \u2124), _root_.MathFleetW21Rule30.lagProbe lag t q = true \u2192 -(w : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2264 q + (h : \u2124) \u2192 q + (h : \u2124) + 2 * ((t : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) + (q + (h : \u2124))) \u2264 -(_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2192 t + h + 4 * _root_.MathFleetW21Rule30.lagRadius lag \u2264 2 * w",
+      "expected_type": "∀ {lag : Option ℕ} (t h w : ℕ) (q : ℤ), _root_.MathFleetW21Rule30.lagProbe lag t q = true → -(w : ℤ) + (_root_.MathFleetW21Rule30.lagRadius lag : ℤ) ≤ q + (h : ℤ) → q + (h : ℤ) + 2 * ((t : ℤ) + (_root_.MathFleetW21Rule30.lagRadius lag : ℤ) + (q + (h : ℤ))) ≤ -(_root_.MathFleetW21Rule30.lagRadius lag : ℤ) → t + h + 4 * _root_.MathFleetW21Rule30.lagRadius lag ≤ 2 * w",
       "module": "W21Rule30.SeedSupport",
       "name": "MathFleetW21Rule30.actual_front_certificate_age_bound"
     },
     {
-      "expected_type": "(\u2200 K : \u2115, \u2203 j : \u2115, K \u2264 j \u2227 \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 _root_.Rule30.state t ((j : \u2124) - (t : \u2124)) = true) \u2192 \u2200 M : \u2115, \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 \u2203 sites : Finset \u2124, sites.card = M \u2227 \u2200 p \u2208 sites, p < 0 \u2227 _root_.Rule30.state t p = false \u2227 _root_.Rule30.state (t + 2) p = true",
-      "module": "W21Rule30.LagTwoWesternHamming",
-      "name": "MathFleetW21Rule30.lag_two_western_hamming_of_unbounded_black_diagonals"
+      "expected_type": "∀ (p : ℕ), 0 < p → ∀ (t : ℕ), _root_.MathFleetW21Rule30.lagBandDifferent p t 0",
+      "module": "W21Rule30.LagBandSweep",
+      "name": "MathFleetW21Rule30.lag_band_edge"
     },
     {
-      "expected_type": "\u2200 {\u03b1 : Type*} [Finite \u03b1] (z : \u03b1) (w : \u2124 \u2192 \u03b1) (G : \u03b1 \u2192 \u03b1 \u2192 \u03b1), (\u2200 j : \u2124, j < 0 \u2192 w j = z) \u2192 w 0 \u2260 z \u2192 (\u2200 j : \u2124, w (j - 2) = G (w (j - 1)) (w j)) \u2192 False",
-      "module": "W21Rule30.DiagonalProfileObstruction",
-      "name": "MathFleetW21Rule30.no_finite_left_edge_profile"
+      "expected_type": "∀ (p : ℕ), 0 < p → ∀ (m : ℕ), 0 < m → ∀ (s : ℕ), ∃ u : ℕ, s ≤ u ∧ u ≤ s + m ∧ (_root_.MathFleetW21Rule30.lagBandDifferent p u (2 * m - 1) ∨ _root_.MathFleetW21Rule30.lagBandDifferent p u (2 * m))",
+      "module": "W21Rule30.LagBandSweep",
+      "name": "MathFleetW21Rule30.lag_band_pair_hit"
     },
     {
-      "expected_type": "\u2200 (d : \u2124 \u2192 \u2115 \u2192 Bool) (P : \u2115), 0 < P \u2192 (\u2200 j : \u2124, j < 0 \u2192 \u2200 t, d j t = false) \u2192 (\u2200 t, d 0 t = true) \u2192 (\u2200 j t, d j (t + 1) = xor (d (j - 2) t) (d (j - 1) t || d j t)) \u2192 (\u2200 j : \u2124, \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 d j (t + P) = d j t) \u2192 False",
-      "module": "W21Rule30.CanonicalPhaseWords",
-      "name": "MathFleetW21Rule30.no_common_period_for_left_edge"
+      "expected_type": "∀ (hit : ℕ → ℕ → Prop) [DecidableRel hit], (∀ m : ℕ, 1 ≤ m → ∀ a : ℕ, ∃ t : ℕ, a ≤ t ∧ t < a + m + 1 ∧ hit t m) → ∀ (J A : ℕ), 1 ≤ J → ∃ t : ℕ, A ≤ t ∧ t < A + 2 ^ J ∧ J ≤ 2 * ((Finset.Ico 1 (2 ^ J)).filter (hit t)).card",
+      "module": "W21Rule30.LagBandCounting",
+      "name": "MathFleetW21Rule30.lag_band_dyadic_count"
     },
     {
-      "expected_type": "\u2200 (a b z : \u2115 \u2192 Bool) (P : \u2115), (\u2200 t, z (t + 1) = xor (a t) (b t || z t)) \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod a P \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod b P \u2192 \u00ac _root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue b false \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod z P",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.tail_period_of_black_reset"
-    },
-    {
-      "expected_type": "\u2200 (a b z : \u2115 \u2192 Bool) (P : \u2115), (\u2200 t, z (t + 1) = xor (a t) (b t || z t)) \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod a P \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod b P \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod z (2 * P)",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.tail_period_double"
-    },
-    {
-      "expected_type": "\u2200 (j t : \u2115), _root_.MathFleetW21Rule30.LeftDiagonal.D (j + 2) (t + 1) = xor (_root_.MathFleetW21Rule30.LeftDiagonal.D j t) (_root_.MathFleetW21Rule30.LeftDiagonal.D (j + 1) t || _root_.MathFleetW21Rule30.LeftDiagonal.D (j + 2) t)",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.D_step"
-    },
-    {
-      "expected_type": "\u2200 t : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.D 0 t = true",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.D_zero_black"
-    },
-    {
-      "expected_type": "\u2200 t : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.D 1 (t + 1) = true",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.D_one_succ_black"
-    },
-    {
-      "expected_type": "\u2200 P : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod (_root_.MathFleetW21Rule30.LeftDiagonal.D 0) P",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.D_zero_period"
-    },
-    {
-      "expected_type": "\u2200 P : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod (_root_.MathFleetW21Rule30.LeftDiagonal.D 1) P",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.D_one_period"
-    },
-    {
-      "expected_type": "\u2200 j : \u2115, \u00ac (_root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue (_root_.MathFleetW21Rule30.LeftDiagonal.D j) false \u2227 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue (_root_.MathFleetW21Rule30.LeftDiagonal.D (j + 1)) false)",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.no_two_white"
-    },
-    {
-      "expected_type": "\u2200 j : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue (_root_.MathFleetW21Rule30.LeftDiagonal.D j) false \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue (_root_.MathFleetW21Rule30.LeftDiagonal.D (j + 2)) true",
-      "module": "W21Rule30.DiagonalResetClock",
-      "name": "MathFleetW21Rule30.LeftDiagonal.black_two_after_white"
-    },
-    {
-      "expected_type": "\u2200 K : \u2115, \u2203 j : \u2115, K \u2264 j \u2227 \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 _root_.Rule30.state t ((j : \u2124) - (t : \u2124)) = true",
-      "module": "W21Rule30.CanonicalBlackDiagonals",
-      "name": "MathFleetW21Rule30.LeftDiagonal.canonical_unbounded_black_diagonals"
-    },
-    {
-      "expected_type": "\u2200 M : \u2115, \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 \u2203 sites : Finset \u2124, sites.card = M \u2227 \u2200 p \u2208 sites, p < 0 \u2227 _root_.Rule30.state t p = false \u2227 _root_.Rule30.state (t + 2) p = true",
-      "module": "W21Rule30.CanonicalBlackDiagonals",
-      "name": "MathFleetW21Rule30.LeftDiagonal.canonical_lag_two_western_hamming"
+      "expected_type": "∀ (p J A : ℕ), 0 < p → 1 ≤ J → 2 * 2 ^ J ≤ A → ∃ t : ℕ, A ≤ t ∧ t < A + 2 ^ J ∧ ∃ sites : Finset ℤ, J + 2 ≤ 2 * sites.card ∧ ∀ i ∈ sites, -((t + p : ℕ) : ℤ) ≤ i ∧ i ≤ -((t + p : ℕ) : ℤ) + ((2 * ((2 ^ J : ℕ) - 1) : ℕ) : ℤ) ∧ i < 0 ∧ _root_.Rule30.state t i ≠ _root_.Rule30.state (t + p) i",
+      "module": "W21Rule30.LagBandPeak",
+      "name": "MathFleetW21Rule30.canonical_all_lags_western_hamming_peak"
     }
   ],
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "formal_repository": "google-deepmind/formal-conjectures",
   "full_target_proved": false,
   "mathematical_attribution": {
-    "lag_two_hamming": "W21 conditional finite-set argument is applied after the canonical moving-diagonal obligation is discharged; a western-row Hamming bound does not imply nonperiodicity of the center.",
-    "reset_clock": "Established reset/doubling and black-after-white arguments in Rule30LeftReset, Rule30LeftUnbounded and Rule30ClockNearSquares at sponsor kit9cf48d591785a51168f591c763de379ae7bb22b6, proved here against actual FC definitions rather than importing the4.35 kit.",
-    "unbounded_diagonal_periods": "Prior result credited in source to Tigran Nersissian; the finite backward adjacent-profile obstruction is adapted to the canonical FC runtime.",
-    "unbounded_eventually_black_diagonals": "Established in WolframInstitute/Rule30PrizeKit Rule30LeftUnbounded.D_infinitely_many_black; this packet is a canonical Lean4.33.1 port/assembly, not a claim of a new unbounded-diagonal theorem."
+    "counting": "W21 claims_audit: dyadic finite counting from a family of bounded gap conditions; no asymptotic or heuristic counting assumption.",
+    "peak": "W21 root: apply counting to disjoint depth pairs, include the left-edge discrepancy, and map distinct depths to actual strictly western integer sites.",
+    "sweep": "W21 pr_cleanup_audit: use actual left edge and one-step left permutivity to preclude quiet pairs of moving depths for too long."
   },
-  "milestone": "Canonical assembly of the prior unbounded-black-diagonal theorem for the actual Rule30 singleton, then discharge of the moving-diagonal premise for the lag-two western Hamming lower bound.",
+  "milestone": "Actual singleton all-lag western Hamming peak: for each positive p and sufficiently late dyadic window, find one pair of rows p ticks apart with quantitatively many distinct discrepancies near their left edge.",
   "modules": [
     {
       "bytes": 894,
@@ -135,68 +84,44 @@
       "source_path": "SeedSupport.lean"
     },
     {
-      "bytes": 3573,
-      "git_blob": "00c56ad50b743f4ef255bd36727fc331c94016db",
-      "imports": [
-        "FormalConjectures.Other.Rule30"
-      ],
-      "module": "W21Rule30.LagTwoWesternHamming",
-      "sha256": "5a695d788bc0a68637b011930147f12460971ce677255708568581f238fa28f7",
-      "source_path": "forward/LagTwoWesternHamming.lean"
-    },
-    {
-      "bytes": 2261,
-      "git_blob": "73359b876d4029728f1626fe0c9d78411b383166",
-      "imports": [
-        "FormalConjectures.Other.Rule30"
-      ],
-      "module": "W21Rule30.DiagonalProfileObstruction",
-      "sha256": "19fd11405ea2e9dbff8d27e0cc2bd7acb045d4fb664eecaae23b69293dd71b8f",
-      "source_path": "forward/DiagonalProfileObstruction.lean"
-    },
-    {
-      "bytes": 3111,
-      "git_blob": "3f49a9eaf096327678db944b341dc28929058490",
-      "imports": [
-        "W21Rule30.DiagonalProfileObstruction"
-      ],
-      "module": "W21Rule30.CanonicalPhaseWords",
-      "sha256": "2bec5757d405a745027b1646a2138795e56c8e29a0da96679cef64a838115b86",
-      "source_path": "forward/CanonicalPhaseWords.lean"
-    },
-    {
-      "bytes": 7088,
-      "git_blob": "3ed6e665397264979f870e5ac9860fd992beebea",
+      "bytes": 4776,
+      "git_blob": "a27c1b1d2f970ecdea88bc1afaaf35f72e5768ab",
       "imports": [
         "W21Rule30.SeedSupport"
       ],
-      "module": "W21Rule30.DiagonalResetClock",
-      "sha256": "88a5afc5561c1ed536eb74b65bf3acacea4bf8717f5297b69ccf6d27e473e093",
-      "source_path": "forward/DiagonalResetClock.lean"
+      "module": "W21Rule30.LagBandSweep",
+      "sha256": "b985982f6fd02dc7e250ef6c8cae38ff57cc84342725bdeaf9319b6fc895ed51",
+      "source_path": "forward/LagBandSweep.lean"
     },
     {
-      "bytes": 3559,
-      "git_blob": "7682febfa4fe662a109ccceb1d4a7a1896edb0e4",
+      "bytes": 4593,
+      "git_blob": "ff71f18f8db122aba15c23f19d8aea429b2eb7b3",
       "imports": [
-        "W21Rule30.CanonicalPhaseWords",
-        "W21Rule30.DiagonalResetClock",
-        "W21Rule30.LagTwoWesternHamming"
+        "Mathlib"
       ],
-      "module": "W21Rule30.CanonicalBlackDiagonals",
-      "sha256": "59ea7a4ec589ee69001b8fc473dc1cba72819362f6c5257ff7f395142aed0629",
-      "source_path": "forward/CanonicalBlackDiagonals.lean"
+      "module": "W21Rule30.LagBandCounting",
+      "sha256": "3cac2e311b35a889adcd9e63160048bc27b0b6e04becc48df6132acfcc42b313",
+      "source_path": "forward/LagBandCounting.lean"
+    },
+    {
+      "bytes": 3143,
+      "git_blob": "a046e8f85a6ea07aa54bdfaf098c163d1584660b",
+      "imports": [
+        "W21Rule30.LagBandSweep",
+        "W21Rule30.LagBandCounting"
+      ],
+      "module": "W21Rule30.LagBandPeak",
+      "sha256": "a58f6605db5db6b283fc77e3ade5ced8bb4db227851c237978c84896fa931d55",
+      "source_path": "forward/LagBandPeak.lean"
     }
   ],
   "official_oma_verdict": null,
   "packet_path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs",
   "previous_attempt": {
-    "artifact_id": 15821673238,
-    "checked_declarations": 39,
-    "diagnostic": "The two required dependency modules FrontCertificateBound and SeedSupport passed all four public theorem guards within this earlier canonical packet.",
-    "evidence_commit": "5d9aba62d843af5fe58a33ea8b530e21b7aa97dc",
-    "run_id": 47293537206,
-    "status": "research_kernel_checked",
-    "zip_sha256": "88c2a7bbda894f2c425c7fd8fed60aba8d5da451bfe450ff208e87038137ed91"
+    "job_id": 144948296883,
+    "outcome": "LagBandSweep passed; LagBandCounting stopped at natural-cardinality conversion after sum_boole. Supply a Nat-specific pointwise count identity. Peak and audit not reached.",
+    "run_id": 47304932065,
+    "source_commit": "8759e26685b44a115341fe66f9287de67bb4eb3e"
   },
   "resource_baseline": {
     "artifact_id": 15819937623,
@@ -238,11 +163,10 @@
   "schema_version": 1,
   "scope": "standalone_research_helpers",
   "scope_limits": [
-    "All conclusions concern moving diagonals or western spatial differences, not eventual periodicity of the center column.",
-    "The canonical unbounded-black statement ports a prior theorem and must retain its attribution.",
-    "A passing standalone receipt would verify this port and the unconditional lag-two Hamming consequence only, not an official OMA root submission."
+    "The witnessing age and western sites vary with p,J,A. The theorem does not produce any fixed-site disagreement or center-column nonperiodicity.",
+    "The lag sweep uses only the already checked canonical SeedSupport dependency and its FrontCertificateBound dependency, not the separate black-diagonal port."
   ],
   "target_id": "Rule30.centerColumn_not_eventually_periodic",
-  "unresolved_obligation": "Derive a contradiction from every positive candidate period of the actual center column; the moving-diagonal and lag-two spatial conclusions do not themselves provide that implication.",
+  "unresolved_obligation": "Connect moving western disagreements to the center for every positive candidate period; this theorem alone gives no such implication.",
   "workflow_path": ".github/workflows/w21-rule30-research-check.yml"
 }
