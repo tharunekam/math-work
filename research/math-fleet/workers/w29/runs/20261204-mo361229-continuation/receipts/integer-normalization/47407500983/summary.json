@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "kind": "failed_research_compiler_receipt",
+  "target_id": "mo-361229",
+  "lane": "integer-normalization",
+  "run_id": 47407500983,
+  "job_id": 145301857397,
+  "source_commit": "8062fa26c4779bbf1a7f6da09f2c870ed8a4a988",
+  "source_sha256": "36598332fcedb9de140b34e060522405b33c65dd28737203fc28f8330d58150b",
+  "archive_sha256": "c86634c8712bc3f195ff1a2925d1760d83b16362df5ac59fd00ed8b1094bf139",
+  "archive_bytes": 41509,
+  "archive_git_blob": "ebf734c7dc3671ddf9345b4547bc7ea7a711f065",
+  "manifest_entries_verified": 36,
+  "compiler_exit_code": 1,
+  "compiler_elapsed_seconds": 17.653,
+  "timed_out": false,
+  "compiler_success": false,
+  "official_checked": false,
+  "parent_problem_solved": false,
+  "upstream_merged": false,
+  "error_count": 2,
+  "warning_count": 26,
+  "diagnosis": "Only the final localization-unit proof fails. In ⟨c,...⟩ Lean infers the monoid subtype M as the ambient ring. Use the direct Away.algebraMap_isUnit lemma with c explicitly coerced into C. The complete normalization body and unconditional corollaries otherwise elaborate; still no new theorem is credited until the complete source succeeds.",
+  "next_repair": {
+    "source_sha256": "825711cac156914ecc260d4ef015cba010ec2b0a8f19ae123a233bd6e42f93ec",
+    "source_bytes": 53571,
+    "blobs": {
+      "IntegerOpenNormalization.lean": "8f82b109a6fbb9f322c9f11225994997fe3adb5f",
+      "FieldAlgebraDimension.lean": "114e1e182d4bc66062a3d935329a04df78519ead",
+      "IntegerOpenHeight.lean": "f9dbb972c668dee866073c45291b7d74f17358b0",
+      "probe.lean": "265a7ab000d8afae0e2e44ac869dae9f62d62e41",
+      "probe_request.json": "5c709d55c94a6ece43ee1e11a44edd44a340da07",
+      "failed-receipt.zip": "ebf734c7dc3671ddf9345b4547bc7ea7a711f065"
+    },
+    "module_bodies_matched_previous_receipt": {
+      "IntegerOpenNormalization.lean": 1,
+      "FieldAlgebraDimension.lean": 1,
+      "IntegerOpenHeight.lean": 1
+    },
+    "changes": [
+      "Replace ambiguous subtype tuple with IsLocalization.Away.algebraMap_isUnit (S := L) (c : C).",
+      "Apply letI-to-let style suggestions to all three affected modules; keep exact theorem signatures and hypotheses."
+    ]
+  },
+  "errors": [
+    {
+      "caption": "",
+      "data": "failed to synthesize instance of type class\n  CommSemiring ↥M\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+      "endPos": {
+        "column": 64,
+        "line": 1060
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "lean.synthInstanceFailed._namedError",
+      "pos": {
+        "column": 4,
+        "line": 1060
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Application type mismatch: The argument\n  Submonoid.mem_powers ↑c\nhas type\n  ↑c ∈ Submonoid.powers ↑c\nbut is expected to have type\n  c ∈ ?m.765\nin the application\n  ⟨c, ⋯⟩",
+      "endPos": {
+        "column": 63,
+        "line": 1060
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 35,
+        "line": 1060
+      },
+      "severity": "error"
+    }
+  ],
+  "warnings": [
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 45,
+        "line": 691
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 691
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 18,
+        "line": 783
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 781
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 57,
+        "line": 1003
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1003
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 45,
+        "line": 1020
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1020
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 69,
+        "line": 1021
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1021
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 46,
+        "line": 1022
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1022
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 67,
+        "line": 1023
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1023
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 70,
+        "line": 1024
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1024
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 89,
+        "line": 1025
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1025
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 41,
+        "line": 1026
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1026
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 18,
+        "line": 1030
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1028
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 86,
+        "line": 1040
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1040
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 56,
+        "line": 1046
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1046
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 18,
+        "line": 1054
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1050
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 83,
+        "line": 1055
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1055
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 72,
+        "line": 1056
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1056
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 66,
+        "line": 1058
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1057
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 53,
+        "line": 1078
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1077
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 35,
+        "line": 1080
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1080
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 79,
+        "line": 1081
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1081
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 40,
+        "line": 1082
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1082
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 73,
+        "line": 1103
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1103
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 53,
+        "line": 1116
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1115
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 35,
+        "line": 1118
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1118
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 79,
+        "line": 1119
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1119
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 40,
+        "line": 1120
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 1120
+      },
+      "severity": "warning"
+    }
+  ]
+}

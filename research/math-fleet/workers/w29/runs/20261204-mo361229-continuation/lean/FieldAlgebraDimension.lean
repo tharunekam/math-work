@@ -62,7 +62,7 @@ theorem exists_uniform_maxHeight_of_finiteType_field (K A : Type*) [Field K] [Co
     ∃ n : ℕ, ∀ P : Ideal A, P.IsMaximal → P.height = n := by
   obtain ⟨n, g, hg, hint⟩ := exists_integral_inj_algHom_of_fg K A
   let C := MvPolynomial (Fin n) K
-  letI : Algebra C A := g.toRingHom.toAlgebra
+  let : Algebra C A := g.toRingHom.toAlgebra
   let : FaithfulSMul C A := (faithfulSMul_iff_algebraMap_injective C A).mpr hg
   let : Algebra.IsIntegral C A := ⟨hint⟩
   refine ⟨n, fun P hP => ?_⟩

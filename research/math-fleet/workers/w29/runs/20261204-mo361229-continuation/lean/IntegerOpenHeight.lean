@@ -72,7 +72,7 @@ theorem localDimension_eq_global_of_integer_open_normalization (z : ℤ) (hz : z
     [FaithfulSMul (MvPolynomial (Fin n) (Localization.Away z)) A]
     (m : Ideal A) [m.IsMaximal] : ringKrullDim (Localization.AtPrime m) = ringKrullDim A := by
   let C := Localization.Away z
-  letI hFT : Algebra.FiniteType ℤ C := by
+  let hFT : Algebra.FiniteType ℤ C := by
     change Algebra.FiniteType ℤ (Localization.Away z)
     infer_instance
   let D := MvPolynomial (Fin n) C
