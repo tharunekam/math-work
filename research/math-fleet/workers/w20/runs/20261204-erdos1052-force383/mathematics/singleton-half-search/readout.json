@@ -1,0 +1,60 @@
+{
+  "status": "EXACT_INTEGER_DFS_COMPLETE",
+  "official_checked": false,
+  "audited_at": "2026-12-04T08:27:07.526528+00:00",
+  "source_sha256": "ed75c865fe274ccfde4721ce391b7cc0bd982f02d33570c019ad13df975deeef",
+  "sources": {
+    "w20-force383/mathematics/audit_linear_caps.py": "411edf1bf4f482a07aa060f7bc53aefeaabf8b23f306b289d95cbd78763b14f1",
+    "w20-force383/certificate/generate_subtrees.py": "83106e0ce9c18aa27aa965d9128d8243d7b870e5d5a455a8656ab235bcdf9444",
+    "w20-force383/certificate/generate_linear_plan.py": "2400799db567516a8fc0a4575e51b14bdc9b38be678863f24fce09a80178ebf7"
+  },
+  "runs": [
+    {
+      "root": "no281",
+      "original_nodes": 4384,
+      "original_depth": 22,
+      "original_cutoff": 49262865401929,
+      "new_nodes": 6889,
+      "new_depth": 22,
+      "new_cutoff": 49262865401929,
+      "extra_nodes": 2505,
+      "branches": 2349,
+      "empty_branches": 95,
+      "singleton_leaves": 4540,
+      "expensive_leaves": 0,
+      "pending_stack_peak": 80,
+      "opcode_sha256": "910500dce18dbde94af12fd216c8122af80749ed5ffbc0c82bcc712a36aa692a",
+      "open_frontier": []
+    },
+    {
+      "root": "with281",
+      "original_nodes": 21456,
+      "original_depth": 23,
+      "original_cutoff": 265597998119321,
+      "new_nodes": 39903,
+      "new_depth": 25,
+      "new_cutoff": 502836564152730,
+      "extra_nodes": 18447,
+      "branches": 12591,
+      "empty_branches": 750,
+      "singleton_leaves": 27312,
+      "expensive_leaves": 0,
+      "pending_stack_peak": 135,
+      "opcode_sha256": "2cbb4f2fefa4ae96d0d57100cff5bbbf83ab6e35fd49dcc0851b4fe57c6ae41b",
+      "open_frontier": []
+    }
+  ],
+  "resource_limit_per_root": 200000,
+  "depth_limit": 100,
+  "weighted_leaf_formula": "max(singleton rounded prime-successor charge, S + ceil(S/(max(N, 2*q*min(tokens)-1)-1)))",
+  "rounding_order": "actual State.tokens order",
+  "oracle": "existing 34 proper-factor trials plus bounded base-two Fermat",
+  "opcodes": {
+    "0": "singleton_half",
+    "k+2": "all k exact children"
+  },
+  "hybrid_reference_files": [
+    "w20-force383/mathematics/singleton-half-search/no281-hybrid.json",
+    "w20-force383/mathematics/singleton-half-search/with281-hybrid.json"
+  ]
+}
