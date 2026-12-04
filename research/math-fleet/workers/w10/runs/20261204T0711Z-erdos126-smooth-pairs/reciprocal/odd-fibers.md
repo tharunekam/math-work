@@ -1,0 +1,21 @@
+# Odd rational maps with complete cyclotomic fibers
+
+A possible way to descend a large algebraic smooth configuration starts with roots of unity. If F is odd, every pair of fibers over a and −b is separated by a resultant. Factoring that resultant over the roots expresses a rational multiple of a+b in terms of torsion differences. The following two bounds delimit this particular construction, including maps of growing degree. They apply only when the entire fibers are cyclotomic. They do not constrain a map known only at one point of each fiber.
+
+Let F=P/Q be a nonconstant odd rational function over the rationals with coprime numerator and denominator. Assume a₁,…,aₙ are distinct positive rationals and every complex solution of F(t)=aᵢ is a root of unity. Multiplicities are allowed. In reduced form P,Q have opposite parity: uniqueness of the reduced pair up to scalar and F(−t)=−F(t) give P(−t)=εP(t), Q(−t)=−εQ(t) for ε=±1. Let d=max(deg P,deg Q), m=min(deg P,deg Q), h=d−m≥1. Then either all aᵢ are proportional to distinct positive integers at most d/h, or all 1/aᵢ are. In particular each primitive sum has height at most 2d/h, and a family with d≤n^C cannot establish the desired little-o bound by the previously reviewed primitive-height theorem.
+
+To see this, write G_a for the monic polynomial with the fiber as roots, counted with multiplicity. When P has higher degree, G_a=(P−aQ)/lc(P). When Q has higher degree, G_a=(Q−P/a)/lc(Q). This also shows no solution at infinity occurs at the nonzero finite parameters in question. Each G_a has rational coefficients that are algebraic integers, so is an integer polynomial. By parity, the coefficient at degree m is a common nonzero scalar times a or 1/a. All coefficients at degrees greater than m are independent of the parameter. The corresponding coefficient for G_{−a} is its negative, and G_{−a} has the negatives of the original roots. Newton's identities at h give
+
+    h |[t^m]G_a−[t^m]G_−a| = |Σ_{G_a(ξ)=0} ξ^h − Σ_{G_−a(η)=0} η^h| ≤ 2d.
+
+The sums count multiplicity. Thus the nonzero integral coefficient [t^m]G_a has magnitude at most d/h. Its sign is the same for all positive a. For a pair a,b, in either proportionality case, writing a/b in lowest terms has numerator plus denominator at most 2d/h. This proves the claimed primitive bound for any common integral normalization.
+
+There is a separate bound of different scope and independent of degree. Let T contain the prime divisors of the orders of all roots in all positive fibers, and put T′=T∪{2}. For every rational prime p outside T′ we have 2n≤p. In particular any certificate charging all torsion order primes must already charge all primes below 2n apart from a possible 2. It does not follow that every one of these primes occurs in the final pair sums, since the resultant method can introduce and cancel primes.
+
+For a proof, include the n reflected fibers over −aᵢ. All 2n monic polynomials are distinct. No shared root exists because P,Q are coprime. The roots in any two distinct fibers remain disjoint modulo every prime above p: distinct roots of unity of order prime to p have distinct reductions, as the roots of T^M−1 with p∤M (take M the common multiple of their orders). Their pairwise resultants are therefore p-units. Fix any two different monic fibers G₀,G₁ and write each G_i=G₀+t_i(G₁−G₀). This affine representation follows from the explicit monic formulas above and has t₀=0, t₁=1. For two different indices,
+
+    |Res(G_i,G_j)|=|t_j−t_i|^d |Res(G₀,G₁)|.
+
+Indeed evaluate at the d roots of G_i, using G_j−G_i=(t_j−t_i)(G₁−G₀). The remaining resultant Res(G_i,G₁−G₀) is independent up to sign of i because reducing G_i modulo G₁−G₀ leaves G₀ and all G_i are monic of identical degree. Hence every t_i−t_j is a p-unit. Taking j=0 makes all t_i p-integral, and their pairwise differences give distinct elements of the field with p elements. This proves the bound.
+
+For example the classical torsion supply of all roots with orders using a fixed set of primes, combined with odd rational maps of unrestricted degree and no cancellation accounting, cannot give more than this many rational outputs. A route using large-order primes that cancel, non-torsion algebraic inputs, or incomplete fibers needs a separate argument.
