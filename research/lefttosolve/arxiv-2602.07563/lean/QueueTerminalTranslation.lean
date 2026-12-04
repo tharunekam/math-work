@@ -15,7 +15,7 @@ theorem pascal_sum (d : ℕ) (f : Seq) :
       ∑ j ∈ Finset.range (d+1), (d.choose j:ℂ)*f j := by
     have h := Finset.sum_range_succ' (fun j => (d.choose j:ℂ)*f j) (d+1)
     rw [Finset.sum_range_succ] at h
-    simpa only [Nat.choose_succ_self_right,Nat.cast_zero,zero_mul,add_zero,
+    simpa only [Nat.choose_eq_zero_of_lt (by omega : d < d+1),Nat.cast_zero,zero_mul,add_zero,
       Nat.choose_zero_right,Nat.cast_one,one_mul] using h.symm
   rw [Finset.sum_range_succ']
   simp only [Nat.choose_zero_right,Nat.cast_one,one_mul,Nat.choose_succ_succ',Nat.cast_add,add_mul,
