@@ -40,7 +40,7 @@ jobs:
           mkdir -p results
           python3 -I "evidence/$PACKET/checker/stage.py" "evidence/$PACKET/lean" "evidence/$PACKET/checker/manifest.json" formal results
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
-          sha256sum "evidence/$PACKET/checker/stage.py" "evidence/$PACKET/checker/run.sh" "evidence/$PACKET/checker/receipt.py" "evidence/$PACKET/checker/manifest.json" > results/checker-inputs.sha256
+          sha256sum "evidence/$PACKET/checker/stage.py" "evidence/$PACKET/checker/run.sh" "evidence/$PACKET/checker/receipt.py" "evidence/$PACKET/checker/manifest.json" "evidence/$PACKET/checker/build_standalone.py" > results/checker-inputs.sha256
       - name: Restore the verified pinned Lean environment
         run: |
           set -euo pipefail

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import sys
 
 root = Path(sys.argv[1])
@@ -81,6 +82,51 @@ for declaration in manifest['declarations']:
     axioms[declaration] = used
     if not set(used) <= allowed:
         problems.append('Disallowed transitive axiom: ' + declaration)
+# Validate the separately imported, single-file submission and its own axiom reports.
+standalone = manifest.get('standalone', {})
+if standalone.get('name') != 'SavageStandalone' or standalone.get('declaration') != 'main':
+    problems.append('Missing standalone submission binding')
+builder = root / 'build_standalone.py'
+if hashlib.sha256(builder.read_bytes()).hexdigest() != '7c03b23c4eb6cc9fd593817205923424d4fc08aaaaed91d7b54388c95d14bd20':
+    raise SystemExit('Standalone builder digest mismatch')
+build = runpy.run_path(str(builder))
+submission = (root / 'SavageStandalone.lean').read_bytes()
+if (names != build['NAMES'] or len(submission) >= 524288 or
+        submission != build['assemble'](root) or
+        hashlib.sha256(submission).hexdigest() != standalone.get('sha256')):
+    problems.append('Standalone source binding mismatch')
+diagnostics('SavageStandalone')
+standalone_messages = diagnostics('standalone-audit')
+standalone_declarations = ['main', 'OMA.S_mo_455291.Cert.seed_essential',
+    'OMA.S_mo_455291.Cert.entry_essential', 'OMA.S_mo_455291.Cert.strict_cycle_essential']
+standalone_lines = ['import SavageStandalone', '']
+standalone_locations = {}
+for declaration in standalone_declarations:
+    standalone_lines += ['#check ' + declaration, '#print axioms ' + declaration]
+    standalone_locations[declaration] = len(standalone_lines)
+standalone_lines += ['', 'example : OMA.S_mo_455291.SourceTarget := main']
+if ((root / 'SavageStandaloneAudit.lean').read_bytes() != ('\n'.join(standalone_lines)+'\n').encode() or
+        json.loads((root/'standalone-audit-lines.json').read_text()) != standalone_locations):
+    problems.append('Standalone audit source or locations mismatch')
+for declaration in standalone_declarations:
+    matches = [m for m in standalone_messages
+        if Path(m.get('fileName','')).name == 'SavageStandaloneAudit.lean'
+        and m.get('pos',{}).get('line') == standalone_locations[declaration]
+        and m.get('severity') == 'information']
+    if len(matches) != 1:
+        problems.append('Missing or duplicate standalone axiom report: ' + declaration)
+        continue
+    value = matches[0].get('data','').strip()
+    match = re.fullmatch(re.escape("'"+declaration+"' depends on axioms: [") + r'(.*)\]', value, flags=re.S)
+    no_axioms = value == "'" + declaration + "' does not depend on any axioms"
+    if not match and not no_axioms:
+        problems.append('Malformed standalone axiom report: ' + declaration)
+        continue
+    used = [] if no_axioms else [x.strip() for x in match.group(1).split(',')]
+    if (not all(re.fullmatch(r'[A-Za-z][A-Za-z0-9_.]*', x) for x in used) or
+            len(used) != len(set(used)) or not set(used) <= allowed):
+        problems.append('Disallowed standalone axiom report: ' + declaration)
+    axioms['standalone:' + declaration] = sorted(used)
 try:
     runner = int((root / 'runner.exit').read_text())
     if runner != 0: problems.append('Isolated runner failed')
@@ -91,6 +137,7 @@ receipt = {'kind':'pending_statement_kernel_check', 'full_target_proved':not pro
     'evidence_commit':(root/'evidence-commit.txt').read_text().strip(),
     'modules':manifest['modules'], 'results':results, 'axioms':axioms, 'runner_rc':runner,
     'success':not problems, 'problems':problems}
+receipt['standalone'] = standalone
 (root/'research-receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
 print(json.dumps({'success':not problems,'problems':problems}))
 sys.exit(0 if not problems else 1)

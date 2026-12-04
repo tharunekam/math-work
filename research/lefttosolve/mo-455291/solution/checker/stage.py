@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import shutil
 import sys
 
@@ -54,3 +55,33 @@ data = ('\n'.join(lines) + '\n').encode()
 (results / 'SavageAudit.lean').write_bytes(data)
 (results / 'audit-lines.json').write_text(json.dumps(audit_lines, indent=2) + '\n')
 shutil.copyfile(manifest_path, results / 'manifest.json')
+
+# A separate import graph checks the submission without importing its component modules.
+standalone = manifest.get('standalone', {})
+if standalone.get('name') != 'SavageStandalone' or standalone.get('declaration') != 'main':
+    raise SystemExit('Missing standalone submission binding')
+builder = Path(__file__).with_name('build_standalone.py')
+if hashlib.sha256(builder.read_bytes()).hexdigest() != '7c03b23c4eb6cc9fd593817205923424d4fc08aaaaed91d7b54388c95d14bd20':
+    raise SystemExit('Standalone builder digest mismatch')
+build = runpy.run_path(str(builder))
+if names != build['NAMES']:
+    raise SystemExit('Standalone module order mismatch')
+submission = (source / 'SavageStandalone.lean').read_bytes()
+if (len(submission) >= 524288 or submission != build['assemble'](source) or
+        hashlib.sha256(submission).hexdigest() != standalone.get('sha256')):
+    raise SystemExit('Standalone source does not match the exact audited modules')
+(formal / 'SavageStandalone.lean').write_bytes(submission)
+(results / 'SavageStandalone.lean').write_bytes(submission)
+(results / 'build_standalone.py').write_bytes(builder.read_bytes())
+standalone_declarations = ['main', 'OMA.S_mo_455291.Cert.seed_essential',
+    'OMA.S_mo_455291.Cert.entry_essential', 'OMA.S_mo_455291.Cert.strict_cycle_essential']
+standalone_lines = ['import SavageStandalone', '']
+standalone_locations = {}
+for declaration in standalone_declarations:
+    standalone_lines += ['#check ' + declaration, '#print axioms ' + declaration]
+    standalone_locations[declaration] = len(standalone_lines)
+standalone_lines += ['', 'example : OMA.S_mo_455291.SourceTarget := main']
+standalone_audit = ('\n'.join(standalone_lines) + '\n').encode()
+(formal / 'SavageStandaloneAudit.lean').write_bytes(standalone_audit)
+(results / 'SavageStandaloneAudit.lean').write_bytes(standalone_audit)
+(results / 'standalone-audit-lines.json').write_text(json.dumps(standalone_locations, indent=2) + '\n')

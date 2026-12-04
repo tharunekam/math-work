@@ -15,7 +15,7 @@ Every temporarily self-bounding placement is individually necessary for a captur
 
 ## Formal verification and publication status
 
-The complete mathematical construction and two independent computational checks are established. Lean formalization of the source proposition is in progress. A development compile is not a proof of the complete proposition.
+The exact source proposition is now proved in Lean: `OMA.S_mo_455291.main : SourceTarget`. [CI run 47418603877](https://github.com/tharunekam/math-work/actions/runs/47418603877) checked all seven modules and the final theorem at commit `c085d8ec7aa9e8ed64494e0c8df072f8ce89bd15`. The transitive axiom audit found only `propext`, `Classical.choice`, and `Quot.sound`. See the [actual receipt](evidence/ci3-receipt.json), [raw axiom reports](evidence/ci3-audit.messages.jsonl), [complete compiler archive](evidence/ci3.zip), and [archive index](evidence/ci3-index.json). The standalone submission and the additional per-stone causal lemmas are undergoing a separate final check.
 
 The frozen definitions in [SavageStatement.lean](lean/SavageStatement.lean) are copied without change from @grp06's [proposed statement](https://github.com/lefttosolve2/open-math-agents/blob/1729a7ed1dfa3a11a4e0b24c3a992c80416f7036/statements/mo-455291.lean), with the unfinished theorem replaced by a definition of its exact proposition. This fixture has SHA-256 `d4086427e8d4fa905072ff23cbaa82a23bb6d7d109af32dc1bb3bd7e4c1c8fab`. The unchanged upstream file is retained separately as [SourceStatement.lean](SourceStatement.lean); its unfinished theorem is never imported as an assumption.
 
