@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:29:01Z.
+Updated: 2026-12-04T23:31:03Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -184,6 +184,10 @@ The full ordinary proof and independent review in `audit/dense-varying-lattice-t
 ## Independently varying meshes
 
 The proof in [the two-mesh note](audit/dense-independent-varying-lattices.md) removes the common-basis hypothesis: arbitrary δ-dense subsets of two independently chosen planar T-by-T index grids still determine ≥c(δ)T²/√log(2T) distances. At classical order the mesh indices in their common lattice and the imaginary quadratic fundamental discriminant stay bounded. This is an independently checked ordinary argument; it does not assume or establish structural information about unrestricted point configurations.
+
+## Sparse multiscale colors and rectangular progressions
+
+[Digit-packet argument](audit/bounded-radix-digit-mask-expansion.md): a fixed-radix digit product with a linear deficit between its rank budget and its log population has power growth of its vector differences, even after correlated trimming of subexponentially small density. For a common mesh of polynomial index height this gives power growth of the actual distance palette as well. No assertion for growing radices or for arbitrary masks outside these hypotheses. [Independent rectangular grids](audit/dense-rank-two-progressions.md) covers arbitrary aspect ratios of both dense rank-two progressions; polynomially thin rectangles already give a linear number of distances from every pin.
 
 ## Remaining research paths
 
