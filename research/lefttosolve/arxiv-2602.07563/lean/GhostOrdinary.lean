@@ -41,8 +41,8 @@ theorem ordinaryValues (k : ℕ) (w : R → C → ℝ) (x : C → ℝ) :
       rw [(rowExists s hE j).choose_spec]
       rfl
     calc
-      _ = ∑ j : s, j.val.1.elim (x j.val.2) (fun row => w row j.val.2) := by
-        simp
+      _ = ∑ j : s, j.val.1.elim (x j.val.2) (fun row => w row j.val.2) :=
+        (Finset.sum_attach s (fun e => e.1.elim (x e.2) (fun row => w row e.2))).symm
       _ = ∑ j : s, w (ordinaryRows s hs hE j) (cols s hs j) :=
         Finset.sum_congr rfl (fun j _ => q j)
       _ = _ := (Equiv.sum_comp E (fun j : s => w (ordinaryRows s hs hE j) (cols s hs j))).symm

@@ -60,8 +60,8 @@ theorem zero_iff {ι : Type*} [Fintype ι] (W A B : ι → ℝ) (C : ι → Fin 
   · subst w
     have he : (∑ i, (W i : ℂ) * shape (A i) (B i) (C i) 1) =
         (((∑ i, W i*A i) : ℝ) : ℂ) := by push_cast; simp [shape]
-    rw [he]
-    simp
+    rw [he, Complex.ofReal_eq_zero]
+    exact ⟨fun hh => ⟨rfl,hh⟩, fun hh => hh.2⟩
   · refine ⟨fun hz => ?_, fun hr => (h hr.1).elim⟩
     let D := ((1-w)⁻¹).re - 1/2
     let F := fun i => (shape (A i) (B i) (C i) w / (1-w)).re

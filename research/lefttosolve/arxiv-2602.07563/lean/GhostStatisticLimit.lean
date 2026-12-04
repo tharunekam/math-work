@@ -26,7 +26,9 @@ theorem measurableRead (F : Set (Finset (Edge R C))) (w : R → C → ℝ)
   have hn : MeasurableSet {x : C → ℝ | ∀ c, 0 ≤ x c} := by
     simp_rw [Set.setOf_forall]
     exact MeasurableSet.iInter fun c => measurableSet_le measurable_const (measurable_pi_apply c)
-  exact Measurable.ite hn (measurable_const.smul (measurableRecorded F w z d)) measurable_const
+  have hr : Measurable (fun x => D⁻¹ • recorded F w x z d) :=
+    (continuous_const_smul (D⁻¹)).measurable.comp (measurableRecorded F w z d)
+  exact Measurable.ite hn hr measurable_const
 
 theorem measurableFill (S : Finset C) (B : ℝ) : Measurable (fill S B) := by
   classical
