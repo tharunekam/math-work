@@ -1,0 +1,43 @@
+{
+  "reviewed_at_utc": "2026-12-04T19:59:10.210686+00:00",
+  "source_mapping_passed": true,
+  "lean_checked": false,
+  "official_checked": false,
+  "target_complete": false,
+  "generator_reproduced_exact_frozen_source_in_memory": true,
+  "no_source_mutation": true,
+  "sha256": {
+    "Chain7841.lean": "87b636d09be2f941e749bd94768ebf783cfc4b2905e881755301503b91283c31",
+    "Chain7841Bounds.lean": "28d126ebeb53f907a28ff2592659ff728fea56f82c240b579f36325fbd72a5fc",
+    "Chain7841Conditions.lean": "81591eb51884439736a82b7a659b6c3ae1d9c0c57e476f39879a35ee15fa700f",
+    "bounds-7841/generate_tree.py": "c58bafde7d6482d1d9ac61ab314a76aa13b797061625e75f97f71746e997dc40",
+    "bounds-7841/tree-budget-k256.json": "fa4507340c1f92772dabe4e3954fef139da7c2afd18c8c882268330fb76cc251",
+    "bounds-7841/finite-certificates.json": "97ca8591021c8ce15d59ff6f575d1d78768d090205ba5a699322760f703b5314"
+  },
+  "theorem_count": 65,
+  "tree_node_count": 55,
+  "branch_count": 27,
+  "all_include_children_add_only_selected_prime": true,
+  "all_exclude_children_preserve_known_set": true,
+  "all_child_thresholds_are_branch_prime_plus_one": true,
+  "all_node_dependencies_declared_before_use": true,
+  "findings": [
+    "G0 omits only the redundant p>=2 predicate, which follows from primality",
+    "Gd definition and lifting retain G0 and exactly one selected-child generation",
+    "Parent enumeration Fin(floor(t/c)+1) is inclusive enough for p<t and c divides p+1",
+    "hpEq and coefficient bounds follow by Presburger arithmetic because each c,t is a numeral",
+    "Every beta case matches the audited rational prescription, with global minimum restricted only to proven prime witnesses",
+    "Master arguments preserve hP5, seed5, h32, known membership, threshold, c5, IL, Ms, and zm",
+    "Final setup wrapper retains hP5 and specializes the exact five exponent before applying tpd and the exclusion"
+  ],
+  "limited_core_smokecheck": {
+    "lean_version": "4.33.1",
+    "exit_code": 0,
+    "stdout": "",
+    "scope": [
+      "decide +kernel after classical on finite quantifier",
+      "rw of universally quantified equality rewrites both repeated occurrences"
+    ],
+    "not_a_check_of_generated_mathlib_source": true
+  }
+}
