@@ -4,10 +4,10 @@
   "run_id": "w21-20261204t0607z",
   "status": "IN_PROGRESS",
   "problem_id": "Rule30.centerColumn_not_eventually_periodic",
-  "updated_at": "2026-12-04T08:00:14Z",
+  "updated_at": "2026-12-04T08:18:43Z",
   "base_commit": "1491852f67150a3f84452dc89c6ef22d8de46cb0",
   "active_problem_claim": true,
-  "next_action": "Compile and audit the conditional witness-transport lemmas against canonical Lean 4.33.1 while proving the unbounded actual-orbit witness hypothesis or an alternative periodic-boundary obstruction.",
+  "next_action": "Check the ten new finite-boundary helpers and continue seeking an unbounded construction for the actual canonical singleton orbit.",
   "phase1_checkpoint": "research/math-fleet/workers/w21/runs/w21-20261204t0607z/PHASE1.md",
   "completion_record": "research/math-fleet/workers/w21/runs/w21-20261204t0607z/completed-upstream.json",
   "upstream_base_observed": "93e15ed7d4ecd8dba1e2b07622e4ed98346e7969",
@@ -55,10 +55,10 @@
   "operations": {
     "claim_commit": "078391feebd4b0dc8f705024c6412bb3e33996ca",
     "generation": 1,
-    "expires_at": "2026-12-04T09:27:58Z",
+    "expires_at": "2026-12-04T09:40:04Z",
     "legacy_head": "0f242c99be27fb5e1f7955389dccc784dec6a433",
     "readback_verified": true,
-    "heartbeat_commit": "2a24bcd472440c376a0a7566fb91507ff578f425"
+    "heartbeat_commit": "8688111309f34d1e4c4133fc7f4752bc3b23d3e4"
   },
   "public_desk": {
     "claimed_exact_target": true,
@@ -74,60 +74,65 @@
     "plan_note_error": "HTTP 403; board readback shows boardEnabled:false and no new notes."
   },
   "research_helper": {
-    "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs/WitnessTransport.lean",
-    "sha256": "1aba3cc983c87e08dbe40a78eb8a6372c547d5f15be7a9ed9035bf82f9f3aa48",
-    "status": "FOURTH_RESEARCH_CHECK_RUNNING",
-    "syntactic_sorry_count": 0,
-    "full_target_proved": false,
-    "missing_obligation": "Construct SpatialWitness at unbounded depths for the actual nonnegative-time single-cell orbit.",
-    "workflow": ".github/workflows/w21-rule30-research-check.yml",
-    "request": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs/request.json",
-    "failed_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47287661890/ROOT-REVIEW.json",
-    "requested_modules": 7,
-    "requested_theorems": 39,
-    "previous_failed_run": 47291796816,
-    "last_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47291796816/ROOT-REVIEW.json",
-    "compiled_modules": [
-      "W21Rule30.WitnessTransport",
-      "W21Rule30.TwoSidedWitness",
-      "W21Rule30.FrontCertificateBound",
-      "W21Rule30.LocalEnergyObstruction",
-      "W21Rule30.PrefixExtensionClassification",
-      "W21Rule30.ReturnsCertificateBound"
-    ],
-    "audited_theorems": [],
+    "status": "RESEARCH_KERNEL_CHECKED",
+    "scope": "39 helper declarations; no root proof",
     "run_id": 47293537206,
-    "evidence_commit": "5d9aba62d843af5fe58a33ea8b530e21b7aa97dc"
+    "job_id": 144907449390,
+    "evidence_commit": "5d9aba62d843af5fe58a33ea8b530e21b7aa97dc",
+    "canonical_root_type_guard": true,
+    "compiled_modules": 7,
+    "audited_theorems": [
+      "MathFleetW21Rule30.evolve_state",
+      "MathFleetW21Rule30.xor_left_ne",
+      "MathFleetW21Rule30.evolve_agrees",
+      "MathFleetW21Rule30.evolve_boundary_diff",
+      "MathFleetW21Rule30.witness_trace_agrees",
+      "MathFleetW21Rule30.witness_trace_diff",
+      "MathFleetW21Rule30.nonperiodic_of_unbounded_spatial_witnesses",
+      "MathFleetW21Rule30.evolve_step",
+      "MathFleetW21Rule30.xor_common_right",
+      "MathFleetW21Rule30.xor_rule_center",
+      "MathFleetW21Rule30.and_rotate",
+      "MathFleetW21Rule30.step_diff_of_center_eq",
+      "MathFleetW21Rule30.two_boundary_identity",
+      "MathFleetW21Rule30.rightGate_eq_false_of_first_black",
+      "MathFleetW21Rule30.xor_true_iff_ne",
+      "MathFleetW21Rule30.two_boundary_ne_of_gate_false",
+      "MathFleetW21Rule30.interior_trace_agrees",
+      "MathFleetW21Rule30.nonperiodic_of_unbounded_screened_witnesses",
+      "MathFleetW21Rule30.front_certificate_age_bound_int",
+      "MathFleetW21Rule30.BoundaryResearch.energy_prepend_two",
+      "MathFleetW21Rule30.BoundaryResearch.step_three",
+      "MathFleetW21Rule30.BoundaryResearch.step_six",
+      "MathFleetW21Rule30.BoundaryResearch.two_step_prefix_extension",
+      "MathFleetW21Rule30.BoundaryResearch.no_uniform_strict_descent",
+      "MathFleetW21Rule30.BoundaryResearch.shift_right_add",
+      "MathFleetW21Rule30.BoundaryResearch.shift_left_one_cancel",
+      "MathFleetW21Rule30.BoundaryResearch.zeroStep_shift_succ",
+      "MathFleetW21Rule30.BoundaryResearch.prefixMap_eq",
+      "MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right",
+      "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_half",
+      "MathFleetW21Rule30.BoundaryResearch.prefixFixedSet_extension",
+      "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_iff",
+      "MathFleetW21Rule30.BoundaryResearch.prefix_extension_iff",
+      "MathFleetW21Rule30.BoundaryResearch.odd_prefix_extensions",
+      "MathFleetW21Rule30.BoundaryResearch.prefix_extension_fails_by_six",
+      "MathFleetW21Rule30.three_snapshots_latest_age_bound_int",
+      "MathFleetW21Rule30.state_eq_false_of_lt_neg_time",
+      "MathFleetW21Rule30.lagProbe_left_support",
+      "MathFleetW21Rule30.actual_front_certificate_age_bound"
+    ],
+    "allowed_axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "full_target_proved": false,
+    "official_oma_verdict": null,
+    "last_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47293537206/ROOT-REVIEW.json",
+    "missing_obligation": "Construct SpatialWitness at unbounded depths for the actual nonnegative-time single-cell orbit."
   },
   "unverified_extensions": [
-    {
-      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/unverified/TwoSidedWitness.lean",
-      "sha256": "fc1ac10f7a72c6a52f9e324a3f458fc7dddfa8e37ea448a32738989de96c7573",
-      "status": "SOURCE_WRITTEN_UNVERIFIED",
-      "syntactic_sorry_count": 0,
-      "full_target_proved": false
-    },
-    {
-      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/unverified/SeedSupport.lean",
-      "sha256": "22c8a393ce62e282f7f6c8d32c29a0bd7cdbdab5c8c4973bd8fbfbf634b2df42",
-      "status": "SOURCE_WRITTEN_UNVERIFIED",
-      "syntactic_sorry_count": 0,
-      "full_target_proved": false
-    },
-    {
-      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/forward/ReturnsCertificateBound.lean",
-      "sha256": "bc69846f4f6afd7059138c7583394d897c5ab9557c8e71ad4f65acd456597f5d",
-      "status": "SOURCE_WRITTEN_UNVERIFIED",
-      "syntactic_sorry_count": 0,
-      "full_target_proved": false
-    },
-    {
-      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/boundary/PrefixExtensionClassification.lean",
-      "sha256": "5aee2257299340940438aced4082ab17d233e8e190faee51fa87a7492a7eed5d",
-      "status": "SOURCE_WRITTEN_UNVERIFIED",
-      "syntactic_sorry_count": 0,
-      "full_target_proved": false
-    },
     {
       "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/unverified/PrefixIteration.lean",
       "sha256": "ecc9686b7925eef3629f7931672a68d0b7a79bc10bf5202294971a58dfff83c0",
@@ -146,12 +151,12 @@
   "method_limits": [
     {
       "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/forward/FORWARD-STATUS.md",
-      "status": "MATHEMATICALLY_REVIEWED_LEAN_PENDING",
+      "status": "RESEARCH_KERNEL_CHECKED",
       "claim": "The existing first_visit hypotheses force t+h+4r≤2w."
     },
     {
       "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/boundary/BOUNDARY-STATUS.md",
-      "status": "MATHEMATICALLY_REVIEWED_LEAN_PENDING",
+      "status": "RESEARCH_KERNEL_CHECKED",
       "claim": "No nonnegative parity-weighted forward-window energy strictly decreases on every odd-to-odd two-step zero-driven transition."
     }
   ],
@@ -159,6 +164,15 @@
     "record": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/LONG-PREFIX-MILESTONE.md",
     "exact_integer_checks": true,
     "lean_checked": false,
+    "full_target_proved": false
+  },
+  "pending_boundary_request": {
+    "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs/request.json",
+    "modules": 4,
+    "type_guards": 26,
+    "previously_checked": 16,
+    "new_declarations": 10,
+    "status": "CHECK_REQUESTED",
     "full_target_proved": false
   }
 }

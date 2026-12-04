@@ -1,0 +1,347 @@
+{
+  "acceptance_conditions": [
+    "All candidate modules and independent exact-type guards compile with exit zero.",
+    "Each declared theorem has a unique position-bound nonce and print-axioms report containing only propext, Classical.choice, Quot.sound.",
+    "The actual canonical full-target type matches the explicit proposition; this is only a type-identity guard.",
+    "Pinned compiler, dependencies, canonical source and helper source identities remain unchanged."
+  ],
+  "canonical_source": {
+    "bytes": 4070,
+    "git_blob": "4290c8796c688fd84d87aa1e761ba39746f0e664",
+    "path": "FormalConjectures/Other/Rule30.lean",
+    "sha256": "65c660e933cf787aa3a972249209d1be32a182a57d3d399a0df801794fedd205"
+  },
+  "declarations": [
+    {
+      "expected_type": "\u2200 (n s : \u2115), _root_.MathFleetW21Rule30.evolve n (_root_.Rule30.state s) = _root_.Rule30.state (s + n)",
+      "module": "W21Rule30.WitnessTransport",
+      "name": "MathFleetW21Rule30.evolve_state"
+    },
+    {
+      "expected_type": "\u2200 {a b c : Bool}, a \u2260 b \u2192 xor a c \u2260 xor b c",
+      "module": "W21Rule30.WitnessTransport",
+      "name": "MathFleetW21Rule30.xor_left_ne"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} {lo hi : \u2124}, _root_.MathFleetW21Rule30.Agrees a b lo hi \u2192 \u2200 (n : \u2115), _root_.MathFleetW21Rule30.Agrees (_root_.MathFleetW21Rule30.evolve n a) (_root_.MathFleetW21Rule30.evolve n b) (lo + (n : \u2124)) (hi - (n : \u2124))",
+      "module": "W21Rule30.WitnessTransport",
+      "name": "MathFleetW21Rule30.evolve_agrees"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} {lo hi : \u2124}, _root_.MathFleetW21Rule30.Agrees a b (lo + 1) hi \u2192 a lo \u2260 b lo \u2192 \u2200 (d : \u2115), lo + 2 * (d : \u2124) \u2264 hi \u2192 _root_.MathFleetW21Rule30.evolve d a (lo + (d : \u2124)) \u2260 _root_.MathFleetW21Rule30.evolve d b (lo + (d : \u2124))",
+      "module": "W21Rule30.WitnessTransport",
+      "name": "MathFleetW21Rule30.evolve_boundary_diff"
+    },
+    {
+      "expected_type": "\u2200 {d s t j : \u2115}, _root_.MathFleetW21Rule30.SpatialWitness d s t \u2192 j < d \u2192 _root_.Rule30.centerColumn (s + j) = _root_.Rule30.centerColumn (t + j)",
+      "module": "W21Rule30.WitnessTransport",
+      "name": "MathFleetW21Rule30.witness_trace_agrees"
+    },
+    {
+      "expected_type": "\u2200 {d s t : \u2115}, _root_.MathFleetW21Rule30.SpatialWitness d s t \u2192 _root_.Rule30.centerColumn (s + d) \u2260 _root_.Rule30.centerColumn (t + d)",
+      "module": "W21Rule30.WitnessTransport",
+      "name": "MathFleetW21Rule30.witness_trace_diff"
+    },
+    {
+      "expected_type": "(\u2200 D : \u2115, \u2203 d : \u2115, D \u2264 d \u2227 \u2203 s t : \u2115, _root_.MathFleetW21Rule30.SpatialWitness d s t) \u2192 \u00ac \u2203 p : \u2115, 0 < p \u2227 \u2203 N : \u2115, \u2200 u : \u2115, N \u2264 u \u2192 _root_.Rule30.centerColumn (u + p) = _root_.Rule30.centerColumn u",
+      "module": "W21Rule30.WitnessTransport",
+      "name": "MathFleetW21Rule30.nonperiodic_of_unbounded_spatial_witnesses"
+    },
+    {
+      "expected_type": "\u2200 (n : \u2115) (a : \u2124 \u2192 Bool), _root_.MathFleetW21Rule30.evolve n (_root_.Rule30.step a) = _root_.MathFleetW21Rule30.evolve (n + 1) a",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.evolve_step"
+    },
+    {
+      "expected_type": "\u2200 (a b c : Bool), xor (xor a c) (xor b c) = xor a b",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.xor_common_right"
+    },
+    {
+      "expected_type": "\u2200 (a b c r s : Bool), xor (xor a (c || r)) (xor b (c || s)) = xor (xor a b) ((!c) && xor r s)",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.xor_rule_center"
+    },
+    {
+      "expected_type": "\u2200 (a b c : Bool), (a && (b && c)) = ((b && a) && c)",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.and_rotate"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} {i : \u2124}, a i = b i \u2192 xor (_root_.Rule30.step a i) (_root_.Rule30.step b i) = xor (xor (a (i - 1)) (b (i - 1))) ((!a i) && xor (a (i + 1)) (b (i + 1)))",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.step_diff_of_center_eq"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} (d : \u2115), 0 < d \u2192 _root_.MathFleetW21Rule30.InteriorAgrees a b d \u2192 xor (_root_.MathFleetW21Rule30.evolve d a 0) (_root_.MathFleetW21Rule30.evolve d b 0) = xor (xor (a (-(d : \u2124))) (b (-(d : \u2124)))) (_root_.MathFleetW21Rule30.rightGate d a && xor (a (d : \u2124)) (b (d : \u2124)))",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.two_boundary_identity"
+    },
+    {
+      "expected_type": "\u2200 {d : \u2115} {a : \u2124 \u2192 Bool}, a (d : \u2124) = true \u2192 _root_.MathFleetW21Rule30.rightGate (d + 1) a = false",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.rightGate_eq_false_of_first_black"
+    },
+    {
+      "expected_type": "\u2200 (a b : Bool), xor a b = true \u2194 a \u2260 b",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.xor_true_iff_ne"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} {d : \u2115}, 0 < d \u2192 _root_.MathFleetW21Rule30.InteriorAgrees a b d \u2192 _root_.MathFleetW21Rule30.rightGate d a = false \u2192 a (-(d : \u2124)) \u2260 b (-(d : \u2124)) \u2192 _root_.MathFleetW21Rule30.evolve d a 0 \u2260 _root_.MathFleetW21Rule30.evolve d b 0",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.two_boundary_ne_of_gate_false"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} {d j : \u2115}, _root_.MathFleetW21Rule30.InteriorAgrees a b d \u2192 j < d \u2192 _root_.MathFleetW21Rule30.evolve j a 0 = _root_.MathFleetW21Rule30.evolve j b 0",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.interior_trace_agrees"
+    },
+    {
+      "expected_type": "(\u2200 D : \u2115, \u2203 d : \u2115, D \u2264 d \u2227 \u2203 s t : \u2115, _root_.MathFleetW21Rule30.ScreenedSpatialWitness d s t) \u2192 \u00ac \u2203 p : \u2115, 0 < p \u2227 \u2203 N : \u2115, \u2200 u : \u2115, N \u2264 u \u2192 _root_.Rule30.centerColumn (u + p) = _root_.Rule30.centerColumn u",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.nonperiodic_of_unbounded_screened_witnesses"
+    },
+    {
+      "expected_type": "\u2200 (t h w r q : \u2124), -(t + r) \u2264 q \u2192 -w + r \u2264 q + h \u2192 q + h + 2 * (t + r + (q + h)) \u2264 -r \u2192 t + h + 4 * r \u2264 2 * w",
+      "module": "W21Rule30.FrontCertificateBound",
+      "name": "MathFleetW21Rule30.front_certificate_age_bound_int"
+    },
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u2200 (a b : Bool) (xs : List Bool), _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs \u2264 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (a :: b :: xs)",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.energy_prepend_two"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true] = [false, true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.step_three"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [false, true, true] = [true, false, true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.step_six"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true]) = [true, false] ++ [true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.two_step_prefix_extension"
+    },
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, xs.headD false = true \u2192 (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)).headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.no_uniform_strict_descent"
+    },
+    {
+      "expected_type": "\u2200 (x a b : \u2115), (x >>> a) >>> b = x >>> (a + b)",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.shift_right_add"
+    },
+    {
+      "expected_type": "\u2200 (x k : \u2115), (x <<< 1) >>> (k + 1) = x >>> k",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.shift_left_one_cancel"
+    },
+    {
+      "expected_type": "\u2200 (x k : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.zeroStep x >>> (k + 1) = (x >>> (k + 2)) ^^^ ((x >>> (k + 1)) ||| (x >>> k))",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.zeroStep_shift_succ"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_eq"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x >>> 1) = _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x >>> 1",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x / 2) = x / 2",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_half"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), x / 2 \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2192 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixFixedSet_extension"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2194 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_iff"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2194 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefix_extension_iff"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2192 x % 2 = 1 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x % 2 = 1 \u2192 x = 3 \u2228 x = 13 \u2228 x = 27",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.odd_prefix_extensions"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2192 x % 2 = 1 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x % 2 = 0 \u2228 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep x) % 2 = 0 \u2228 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep x)) % 2 = 0",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefix_extension_fails_by_six"
+    },
+    {
+      "expected_type": "\u2200 (w a b c : \u2124), a < b \u2192 2 * b \u2264 c \u2192 2 * (c - a) \u2264 w + 1 \u2192 w + c + 1 \u2264 2 * w",
+      "module": "W21Rule30.ReturnsCertificateBound",
+      "name": "MathFleetW21Rule30.three_snapshots_latest_age_bound_int"
+    },
+    {
+      "expected_type": "\u2200 (t : \u2115) (i : \u2124), i < -(t : \u2124) \u2192 _root_.Rule30.state t i = false",
+      "module": "W21Rule30.SeedSupport",
+      "name": "MathFleetW21Rule30.state_eq_false_of_lt_neg_time"
+    },
+    {
+      "expected_type": "\u2200 {lag : Option \u2115} {t : \u2115} {i : \u2124}, _root_.MathFleetW21Rule30.lagProbe lag t i = true \u2192 -((t + _root_.MathFleetW21Rule30.lagRadius lag : \u2115) : \u2124) \u2264 i",
+      "module": "W21Rule30.SeedSupport",
+      "name": "MathFleetW21Rule30.lagProbe_left_support"
+    },
+    {
+      "expected_type": "\u2200 {lag : Option \u2115} (t h w : \u2115) (q : \u2124), _root_.MathFleetW21Rule30.lagProbe lag t q = true \u2192 -(w : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2264 q + (h : \u2124) \u2192 q + (h : \u2124) + 2 * ((t : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) + (q + (h : \u2124))) \u2264 -(_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2192 t + h + 4 * _root_.MathFleetW21Rule30.lagRadius lag \u2264 2 * w",
+      "module": "W21Rule30.SeedSupport",
+      "name": "MathFleetW21Rule30.actual_front_certificate_age_bound"
+    }
+  ],
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "formal_repository": "google-deepmind/formal-conjectures",
+  "full_target_proved": false,
+  "mathematical_attribution": {
+    "Lean_formalization": "W21; original mathematical criterion is not claimed as new",
+    "actual_seed_support": "W21 root: standard light-cone induction over the actual canonical Rule30 seed; optional-lag support connects the certificate bound to actual states.",
+    "finite_front_age_limitation": "W21 pr_cleanup_audit arithmetic consequence of existing sponsor PR533 certificate hypotheses; no new witness construction.",
+    "local_energy_obstruction": "W21 claims_audit exact list-update counterexample and nonnegative parity-weighted-window obstruction; does not exclude restricted/history-dependent potentials.",
+    "prefix_extension_classification": "W21 claims_audit: exact right-shift closed form and strong induction from the 28 extensions of the 14 valid tails; result concerns only the stated two-bit-prefix mechanism.",
+    "spatial_transport_and_criterion": "W09 released SPATIAL-WITNESSES-v1.md at 08b0a4c08c609e90d7d2331140a507ea4e5a695f"
+  },
+  "milestone": "Canonical actual-seed witness and screening criteria, finite-seed support, two existing-certificate age bounds, local-energy obstruction, and universal finite prefix-extension classification.",
+  "modules": [
+    {
+      "bytes": 4903,
+      "git_blob": "cf4758577dc6123cebfc8e554e7b6e6b9a8600df",
+      "imports": [
+        "FormalConjectures.Other.Rule30"
+      ],
+      "module": "W21Rule30.WitnessTransport",
+      "sha256": "1aba3cc983c87e08dbe40a78eb8a6372c547d5f15be7a9ed9035bf82f9f3aa48",
+      "source_path": "WitnessTransport.lean"
+    },
+    {
+      "bytes": 6449,
+      "git_blob": "3e27975f5c988d8499b38ad43127b762a2ba71c1",
+      "imports": [
+        "W21Rule30.WitnessTransport"
+      ],
+      "module": "W21Rule30.TwoSidedWitness",
+      "sha256": "fc1ac10f7a72c6a52f9e324a3f458fc7dddfa8e37ea448a32738989de96c7573",
+      "source_path": "TwoSidedWitness.lean"
+    },
+    {
+      "bytes": 894,
+      "git_blob": "6d3c2e2220f9d03e74e1dd69ebe18126404a2907",
+      "imports": [
+        "FormalConjectures.Other.Rule30"
+      ],
+      "module": "W21Rule30.FrontCertificateBound",
+      "sha256": "048a032530f51e0783e4465ce1be897240bb581e4c09410122404a555080bf49",
+      "source_path": "forward/FrontCertificateBound.lean"
+    },
+    {
+      "bytes": 2896,
+      "git_blob": "e0fa92da2e69ab48f1d82684c4aeb6c1b432fb21",
+      "imports": [
+        "Mathlib"
+      ],
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "sha256": "eb26bc407ff5fe0c34375dd39fa316a8723638f645cc87afb4b4c8f7ff6a7b9a",
+      "source_path": "boundary/LocalEnergyObstruction.lean"
+    },
+    {
+      "bytes": 5195,
+      "git_blob": "d2d70aedf9dda5e6b351754c1ae1546be11dc684",
+      "imports": [
+        "Mathlib"
+      ],
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "sha256": "5aee2257299340940438aced4082ab17d233e8e190faee51fa87a7492a7eed5d",
+      "source_path": "boundary/PrefixExtensionClassification.lean"
+    },
+    {
+      "bytes": 716,
+      "git_blob": "e2530b24dd17f255d9b4869cf384bae7538f29eb",
+      "imports": [
+        "FormalConjectures.Other.Rule30"
+      ],
+      "module": "W21Rule30.ReturnsCertificateBound",
+      "sha256": "bc69846f4f6afd7059138c7583394d897c5ab9557c8e71ad4f65acd456597f5d",
+      "source_path": "forward/ReturnsCertificateBound.lean"
+    },
+    {
+      "bytes": 2625,
+      "git_blob": "7ed553ded71532116cbdd563df163eb006396296",
+      "imports": [
+        "W21Rule30.FrontCertificateBound"
+      ],
+      "module": "W21Rule30.SeedSupport",
+      "sha256": "22c8a393ce62e282f7f6c8d32c29a0bd7cdbdab5c8c4973bd8fbfbf634b2df42",
+      "source_path": "SeedSupport.lean"
+    }
+  ],
+  "official_oma_verdict": null,
+  "packet_path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs",
+  "previous_attempt": {
+    "artifact_id": 15819599448,
+    "diagnostic": "First6 modules compile. SeedSupport retains a literal false-xor-false reduction goal after rw; fixed by adding rfl. Final type/axiom audit not yet reached.",
+    "evidence_commit": "9ba9fc2f2d4117646e5a2aa17d52584994e036cb",
+    "run_id": 47291796816,
+    "status": "research_compile_failed",
+    "zip_sha256": "d1053bfa091ac577132710ba9d1cc73a532e22aa53b549c6fb86c6fd5b670da4"
+  },
+  "resource_baseline": {
+    "artifact_id": 15819937623,
+    "evidence_commit": "8446b7f5c4f24a7a4fff427bd0d951e6f90b7544",
+    "observation": "Pure canonical import fails at -M6144; WitnessTransport compiles at measured -M12288. This diagnosis is not repeated.",
+    "run_id": 47290073092,
+    "zip_sha256": "e692e3fbc1d14c2aae1f39d470ee1ea953a613fa6331bf03c3b3b02842719483"
+  },
+  "resource_limits": {
+    "candidate_max_memory_mib": 12288,
+    "host_reserve_mib": 1536
+  },
+  "runtime": {
+    "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_binary_sha256_x86_64_linux": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    }
+  },
+  "runtime_recipe_provenance": {
+    "durable_receipt_commit": "0bed25fba637d9b55f7c886dda910616cb78a2ad",
+    "note": "Compiler binary SHA, runtime lock and installer were checked in the prior MO341854 run. This research workflow does not import or invoke its official OMA verdict.",
+    "prior_evidence_commit": "eee32fdb253ccc2089f2174a1bac2d498e9f2250",
+    "prior_verified_run": 47281526909
+  },
+  "schema_version": 1,
+  "scope": "standalone_research_helpers",
+  "target_id": "Rule30.centerColumn_not_eventually_periodic",
+  "unresolved_obligation": "Construct unbounded actual-seed witnesses or prove the arbitrary-period boundary obstruction. Conditional criteria and finite-mechanism classifications do not establish either obligation.",
+  "workflow_path": ".github/workflows/w21-rule30-research-check.yml"
+}
