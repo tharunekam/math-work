@@ -26,7 +26,7 @@ Both checked sources use Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c
 (type_of% @Erdos647.erdos_647) <-> (exists n > 24, Good n)
 ```
 
-proved by `Iff.rfl`, followed by the exact shifted version. This uses the upstream theorem's type, never its placeholder proof. Its formal compilation is pending the private build of the canonical module; no guard or full-target acceptance is claimed here until its own successful receipt exists.
+proved by `Iff.rfl`, followed by the exact shifted version. This uses the upstream theorem's type, never its placeholder proof. Its exact canonical import and all nine named declarations were verified successfully in [hosted run 47282635380](https://github.com/tharunekam/math-work/actions/runs/47282635380) at research commit `4b0e4659ec0fd63460058f4edc40b15da64de3e4`. The helper check exited zero with empty stderr in 3.120811 seconds. All nine axiom reports contain only the standard three allowed axioms. Full receipts and raw streams are in `../hosted/`, and the independent evidence review is `../runtime/CANONICAL_HOSTED_REVIEW.md`. This verifies the internal helper/type bridge only; the full root problem and official upstream acceptance remain unproved/unobtained.
 
 The pinned Formal Conjectures source is commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
 
