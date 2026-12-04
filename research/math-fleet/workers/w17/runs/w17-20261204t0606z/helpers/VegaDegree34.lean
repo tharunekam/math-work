@@ -1290,10 +1290,10 @@ theorem linear_outside (p : V → ℝ) :
       intro i hi
       by_cases h0 : i = 0
       · subst i
-        norm_num [outside]
+        norm_num [outside, Fin.ext_iff]
       · by_cases h5 : i = 5
         · subst i
-          norm_num [outside]
+          norm_num [outside, Fin.ext_iff]
         · norm_num [outside, h0, h5]
     _ = (∑ i, p i) - p 0 - p 5 := by
       simp [sub_mul, Finset.sum_sub_distrib, ite_mul]
@@ -1544,3 +1544,977 @@ theorem gap_new_negative_region (p : V → ℝ)
   · nlinarith only [hsmax, sq_nonneg (p 0 - p 5 - 1 / 5)]
 
 end MathFleetVegaDegree34
+
+
+namespace MathFleetVegaDegree34
+
+def regularA (i : V) : ℤ :=
+  match i.val with
+  | 0 => 1
+  | 1 => 3
+  | 2 => 3
+  | 3 => 3
+  | 4 => 3
+  | 5 => 1
+  | 6 => 3
+  | 7 => 3
+  | 8 => 7
+  | 9 => 7
+  | 10 => 6
+  | 11 => 7
+  | 12 => 7
+  | 13 => 6
+  | 14 => 1
+  | _ => 1
+
+def equalityA (i : V) : ℤ :=
+  match i.val with
+  | 0 => 1
+  | 1 => 3
+  | 2 => 1
+  | 3 => 1
+  | 4 => 3
+  | 5 => 1
+  | 6 => 3
+  | 7 => 3
+  | 8 => 5
+  | 9 => 5
+  | 10 => 6
+  | 11 => 5
+  | 12 => 5
+  | 13 => 6
+  | 14 => 1
+  | _ => 1
+
+def coreSlope (i : V) : ℤ :=
+  match i.val with
+  | 0 => -2
+  | 1 => 0
+  | 2 => 1
+  | 3 => -1
+  | 4 => 0
+  | 5 => 2
+  | 6 => 0
+  | 7 => 0
+  | 8 => -1
+  | 9 => 1
+  | 10 => 0
+  | 11 => -1
+  | 12 => 1
+  | 13 => 0
+  | 14 => 0
+  | _ => 0
+
+def coreDev (i : V) : ℤ :=
+  match i.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 1
+  | 3 => 1
+  | 4 => 0
+  | 5 => 0
+  | 6 => 0
+  | 7 => 0
+  | 8 => 1
+  | 9 => 1
+  | 10 => 0
+  | 11 => 1
+  | 12 => 1
+  | 13 => 0
+  | 14 => 2
+  | _ => 2
+
+def coreOffset (i : V) : ℤ :=
+  match i.val with
+  | 0 => 4
+  | 1 => 3
+  | 2 => 20
+  | 3 => 20
+  | 4 => 3
+  | 5 => 4
+  | 6 => 3
+  | 7 => 3
+  | 8 => 20
+  | 9 => 20
+  | 10 => 5
+  | 11 => 20
+  | 12 => 20
+  | 13 => 5
+  | 14 => 42
+  | _ => 42
+
+def faceBase (i : V) : ℤ :=
+  match i.val with
+  | 0 => 1
+  | 1 => 3
+  | 2 => 3
+  | 3 => 3
+  | 4 => 3
+  | 5 => 1
+  | 6 => 3
+  | 7 => 3
+  | 8 => 5
+  | 9 => 5
+  | 10 => 4
+  | 11 => 5
+  | 12 => 5
+  | 13 => 4
+  | 14 => 1
+  | _ => 1
+
+def faceHub (i : V) : ℤ :=
+  match i.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 0
+  | 3 => 0
+  | 4 => 0
+  | 5 => 0
+  | 6 => 0
+  | 7 => 0
+  | 8 => -2
+  | 9 => 2
+  | 10 => -2
+  | 11 => 2
+  | 12 => -2
+  | 13 => 2
+  | 14 => -4
+  | _ => 4
+
+def faceSlope0 (i : V) : ℤ :=
+  match i.val with
+  | 0 => -4
+  | 1 => 0
+  | 2 => 0
+  | 3 => -4
+  | 4 => 0
+  | 5 => 4
+  | 6 => 0
+  | 7 => 0
+  | 8 => -2
+  | 9 => 2
+  | 10 => 2
+  | 11 => -2
+  | 12 => 2
+  | 13 => 2
+  | 14 => 0
+  | _ => 0
+
+def faceSlope5 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 4
+  | 1 => 0
+  | 2 => -4
+  | 3 => 0
+  | 4 => 0
+  | 5 => -4
+  | 6 => 0
+  | 7 => 0
+  | 8 => 2
+  | 9 => -2
+  | 10 => 2
+  | 11 => 2
+  | 12 => -2
+  | 13 => 2
+  | 14 => 0
+  | _ => 0
+
+def faceDev0 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 4
+  | 1 => 0
+  | 2 => 0
+  | 3 => 0
+  | 4 => 0
+  | 5 => 0
+  | 6 => 0
+  | 7 => 0
+  | 8 => 2
+  | 9 => 1
+  | 10 => 2
+  | 11 => 2
+  | 12 => 1
+  | 13 => 2
+  | 14 => 0
+  | _ => 0
+
+def faceOffset0 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 35
+  | 1 => 3
+  | 2 => 3
+  | 3 => 3
+  | 4 => 3
+  | 5 => 17
+  | 6 => 3
+  | 7 => 3
+  | 8 => 15
+  | 9 => 10
+  | 10 => 14
+  | 11 => 15
+  | 12 => 10
+  | 13 => 14
+  | 14 => 17
+  | _ => 17
+
+def globalSlope (i : V) : ℤ :=
+  match i.val with
+  | 0 => 65
+  | 1 => 9
+  | 2 => 9
+  | 3 => 9
+  | 4 => 9
+  | 5 => 65
+  | 6 => 9
+  | 7 => 9
+  | 8 => 21
+  | 9 => 21
+  | 10 => 18
+  | 11 => 21
+  | 12 => 21
+  | 13 => 18
+  | 14 => 65
+  | _ => 65
+
+def faceDev5 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 0
+  | 3 => 0
+  | 4 => 0
+  | 5 => 4
+  | 6 => 0
+  | 7 => 0
+  | 8 => 1
+  | 9 => 2
+  | 10 => 2
+  | 11 => 1
+  | 12 => 2
+  | 13 => 2
+  | 14 => 0
+  | _ => 0
+
+def faceOffset5 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 17
+  | 1 => 3
+  | 2 => 3
+  | 3 => 3
+  | 4 => 3
+  | 5 => 35
+  | 6 => 3
+  | 7 => 3
+  | 8 => 10
+  | 9 => 15
+  | 10 => 14
+  | 11 => 10
+  | 12 => 15
+  | 13 => 14
+  | 14 => 17
+  | _ => 17
+
+def fullW0 (i : V) : ℤ :=
+  match i.val with
+  | 0 => -63
+  | 1 => 21
+  | 2 => 21
+  | 3 => -7
+  | 4 => 21
+  | 5 => 105
+  | 6 => 21
+  | 7 => 21
+  | 8 => 9
+  | 9 => 21
+  | 10 => 21
+  | 11 => 9
+  | 12 => 21
+  | 13 => 21
+  | 14 => 21
+  | _ => 21
+
+def fullW1 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 63
+  | 1 => 35
+  | 2 => 63
+  | 3 => 63
+  | 4 => 35
+  | 5 => 63
+  | 6 => 35
+  | 7 => 63
+  | 8 => 51
+  | 9 => 51
+  | 10 => 49
+  | 11 => 51
+  | 12 => 51
+  | 13 => 49
+  | 14 => 63
+  | _ => 63
+
+def fullW2 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 63
+  | 1 => 63
+  | 2 => 35
+  | 3 => 63
+  | 4 => 63
+  | 5 => -21
+  | 6 => 63
+  | 7 => 35
+  | 8 => 51
+  | 9 => 51
+  | 10 => 49
+  | 11 => 51
+  | 12 => 51
+  | 13 => 49
+  | 14 => 63
+  | _ => 63
+
+def fullW3 (i : V) : ℤ :=
+  match i.val with
+  | 0 => -21
+  | 1 => 63
+  | 2 => 63
+  | 3 => 35
+  | 4 => 63
+  | 5 => 63
+  | 6 => 35
+  | 7 => 63
+  | 8 => 51
+  | 9 => 51
+  | 10 => 49
+  | 11 => 51
+  | 12 => 51
+  | 13 => 49
+  | 14 => 63
+  | _ => 63
+
+def fullW4 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 63
+  | 1 => 35
+  | 2 => 63
+  | 3 => 63
+  | 4 => 35
+  | 5 => 63
+  | 6 => 63
+  | 7 => 35
+  | 8 => 51
+  | 9 => 51
+  | 10 => 49
+  | 11 => 51
+  | 12 => 51
+  | 13 => 49
+  | 14 => 63
+  | _ => 63
+
+def fullW5 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 105
+  | 1 => 21
+  | 2 => -7
+  | 3 => 21
+  | 4 => 21
+  | 5 => -63
+  | 6 => 21
+  | 7 => 21
+  | 8 => 21
+  | 9 => 9
+  | 10 => 21
+  | 11 => 21
+  | 12 => 9
+  | 13 => 21
+  | 14 => 21
+  | _ => 21
+
+def fullW6 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 63
+  | 1 => 35
+  | 2 => 63
+  | 3 => 35
+  | 4 => 63
+  | 5 => 63
+  | 6 => 35
+  | 7 => 63
+  | 8 => 51
+  | 9 => 51
+  | 10 => 49
+  | 11 => 51
+  | 12 => 51
+  | 13 => 49
+  | 14 => 63
+  | _ => 63
+
+def fullW7 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 63
+  | 1 => 63
+  | 2 => 35
+  | 3 => 63
+  | 4 => 35
+  | 5 => 63
+  | 6 => 63
+  | 7 => 35
+  | 8 => 51
+  | 9 => 51
+  | 10 => 49
+  | 11 => 51
+  | 12 => 51
+  | 13 => 49
+  | 14 => 63
+  | _ => 63
+
+def fullW14 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 21
+  | 1 => 21
+  | 2 => 21
+  | 3 => 21
+  | 4 => 21
+  | 5 => 21
+  | 6 => 21
+  | 7 => 21
+  | 8 => 9
+  | 9 => 21
+  | 10 => 7
+  | 11 => 21
+  | 12 => 9
+  | 13 => 21
+  | 14 => -63
+  | _ => 105
+
+def fullW15 (i : V) : ℤ :=
+  match i.val with
+  | 0 => 21
+  | 1 => 21
+  | 2 => 21
+  | 3 => 21
+  | 4 => 21
+  | 5 => 21
+  | 6 => 21
+  | 7 => 21
+  | 8 => 21
+  | 9 => 9
+  | 10 => 21
+  | 11 => 9
+  | 12 => 21
+  | 13 => 7
+  | 14 => 105
+  | _ => -63
+
+def fullW (i j : V) : ℤ :=
+  match i.val with
+  | 0 => fullW0 j
+  | 1 => fullW1 j
+  | 2 => fullW2 j
+  | 3 => fullW3 j
+  | 4 => fullW4 j
+  | 5 => fullW5 j
+  | 6 => fullW6 j
+  | 7 => fullW7 j
+  | 8 => W8 j
+  | 9 => W9 j
+  | 10 => W10 j
+  | 11 => W11 j
+  | 12 => W12 j
+  | 13 => W13 j
+  | 14 => fullW14 j
+  | _ => fullW15 j
+
+def fullNewW (i j : V) : ℤ := 1631 * fullW i j - 525 * regularA i
+
+noncomputable def fullWeight (p : V → ℝ) (i : V) : ℝ :=
+  (∑ j, (fullNewW i j : ℝ) * p j) / 1680000
+
+def point (k i : V) : ℤ := if i = k then 1 else 0
+def hubDiff (i : V) : ℤ := point 14 i - point 15 i
+def outsideFace0 (i : V) : ℤ := if i = 0 ∨ i = 14 ∨ i = 15 then 0 else 1
+def outsideFace5 (i : V) : ℤ := if i = 5 ∨ i = 14 ∨ i = 15 then 0 else 1
+
+noncomputable def coreFinCap (r : ℝ) (i : V) : ℝ :=
+  (200 * (equalityA i : ℝ) + (coreOffset i : ℝ) + 400 * (coreSlope i : ℝ) * r) / 10000
+
+noncomputable def capacityFin0 (s h : ℝ) (i : V) : ℝ :=
+  (200 * (faceBase i : ℝ) + (faceOffset0 i : ℝ) +
+    200 * (faceSlope0 i : ℝ) * s + 200 * (faceHub i : ℝ) * h) / 10000
+
+noncomputable def capacityFin5 (s h : ℝ) (i : V) : ℝ :=
+  (200 * (faceBase i : ℝ) + (faceOffset5 i : ℝ) +
+    200 * (faceSlope5 i : ℝ) * s + 200 * (faceHub i : ℝ) * h) / 10000
+
+theorem full_weight_8 (p : V → ℝ) : fullWeight p 8 = newWeight p 8 := by rfl
+
+theorem full_weight_9 (p : V → ℝ) : fullWeight p 9 = newWeight p 9 := by rfl
+
+theorem full_weight_10 (p : V → ℝ) : fullWeight p 10 = newWeight p 10 := by rfl
+
+theorem full_weight_11 (p : V → ℝ) : fullWeight p 11 = newWeight p 11 := by rfl
+
+theorem full_weight_12 (p : V → ℝ) : fullWeight p 12 = newWeight p 12 := by rfl
+
+theorem full_weight_13 (p : V → ℝ) : fullWeight p 13 = newWeight p 13 := by rfl
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+theorem full_core_coefficient : ∀ i j : V, fullNewW i j ≤
+    (34251 * equalityA i - 525 * regularA i) +
+      (68502 * coreSlope i) * diff j + (68502 * coreDev i) * outside j := by decide
+
+theorem core_offset_bound : ∀ i : V,
+    5208 * |coreSlope i| + 68502 * coreDev i ≤
+      20 * (168 * coreOffset i - 651 * equalityA i + 525 * regularA i) := by decide
+
+theorem core_dev_nonneg : ∀ i : V, 0 ≤ coreDev i := by decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+theorem full_face0_coefficient : ∀ i j : V, fullNewW i j ≤
+    33600 * (faceBase i + faceSlope0 i * point 0 j +
+      faceHub i * hubDiff j + faceDev0 i * outsideFace0 j) +
+      42 * globalSlope i := by decide
+
+theorem face0_offset_bound : ∀ i : V,
+    1575 * faceDev0 i + 84 * globalSlope i ≤ 336 * faceOffset0 i := by decide
+
+theorem face0_dev_nonneg : ∀ i : V, 0 ≤ faceDev0 i := by decide
+
+theorem capacity0_coefficient : ∀ i : V,
+    89600 * outsideFace0 i - 2100 ≤ 2 * newR i - newA i := by decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+theorem full_face5_coefficient : ∀ i j : V, fullNewW i j ≤
+    33600 * (faceBase i + faceSlope5 i * point 5 j +
+      faceHub i * hubDiff j + faceDev5 i * outsideFace5 j) +
+      42 * globalSlope i := by decide
+
+theorem face5_offset_bound : ∀ i : V,
+    1575 * faceDev5 i + 84 * globalSlope i ≤ 336 * faceOffset5 i := by decide
+
+theorem face5_dev_nonneg : ∀ i : V, 0 ≤ faceDev5 i := by decide
+
+theorem capacity5_coefficient : ∀ i : V,
+    89600 * outsideFace5 i - 2100 ≤ 2 * newR i - newB i := by decide
+
+theorem linInt_add (p : V → ℝ) (c d : V → ℤ) :
+    linear p (fun i => c i + d i) = linear p c + linear p d := by
+  simp only [linear, Int.cast_add, add_mul, Finset.sum_add_distrib]
+
+theorem linInt_sub (p : V → ℝ) (c d : V → ℤ) :
+    linear p (fun i => c i - d i) = linear p c - linear p d := by
+  simp only [linear, Int.cast_sub, sub_mul, Finset.sum_sub_distrib]
+
+theorem linInt_scale (p : V → ℝ) (c : V → ℤ) (a : ℤ) :
+    linear p (fun i => a * c i) = (a : ℝ) * linear p c := by
+  simp only [linear, Int.cast_mul, mul_assoc, ← Finset.mul_sum]
+
+theorem linInt_const (p : V → ℝ) (a : ℤ) :
+    linear p (fun _ => a) = (a : ℝ) * (∑ i, p i) := by
+  simp only [linear, ← Finset.mul_sum]
+
+theorem linInt_mono (p : V → ℝ) (hp : ∀ i, 0 ≤ p i)
+    (c d : V → ℤ) (hcd : ∀ i, c i ≤ d i) : linear p c ≤ linear p d := by
+  unfold linear
+  apply Finset.sum_le_sum
+  intro i hi
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcd i) (hp i)
+
+theorem linear_point (p : V → ℝ) (k : V) : linear p (point k) = p k := by
+  simp [linear, point, ite_mul]
+
+theorem linear_hubDiff (p : V → ℝ) : linear p hubDiff = p 14 - p 15 := by
+  unfold hubDiff
+  rw [linInt_sub, linear_point, linear_point]
+
+theorem linear_outsideFace0 (p : V → ℝ) :
+    linear p outsideFace0 = (∑ i, p i) - p 0 - p 14 - p 15 := by
+  have heq : outsideFace0 = fun i => ((1 : ℤ) - point 0 i - point 14 i) - point 15 i := by
+    funext i
+    have h : ∀ i : V, outsideFace0 i = ((1 : ℤ) - point 0 i - point 14 i) - point 15 i := by decide
+    exact h i
+  rw [heq, linInt_sub, linInt_sub, linInt_sub, linInt_const,
+    linear_point, linear_point, linear_point]
+  norm_num
+
+theorem linear_outsideFace5 (p : V → ℝ) :
+    linear p outsideFace5 = (∑ i, p i) - p 5 - p 14 - p 15 := by
+  have heq : outsideFace5 = fun i => ((1 : ℤ) - point 5 i - point 14 i) - point 15 i := by
+    funext i
+    have h : ∀ i : V, outsideFace5 i = ((1 : ℤ) - point 5 i - point 14 i) - point 15 i := by decide
+    exact h i
+  rw [heq, linInt_sub, linInt_sub, linInt_sub, linInt_const,
+    linear_point, linear_point, linear_point]
+  norm_num
+
+theorem full_weight_numerator (p : V → ℝ) (i : V) :
+    1680000 * fullWeight p i = linear p (fullNewW i) := by
+  unfold fullWeight linear
+  ring
+
+theorem full_weight_core_upper (p : V → ℝ) (hp : ∀ i, 0 ≤ p i)
+    (hsum : (∑ i, p i) = 1) (i : V) :
+    1680000 * fullWeight p i ≤
+      34251 * (equalityA i : ℝ) - 525 * (regularA i : ℝ) +
+        68502 * (coreSlope i : ℝ) * (p 0 - p 5) +
+        68502 * (coreDev i : ℝ) * (1 - p 0 - p 5) := by
+  have h := linInt_mono p hp (fullNewW i)
+    (fun j => (34251 * equalityA i - 525 * regularA i) +
+      (68502 * coreSlope i) * diff j + (68502 * coreDev i) * outside j)
+    (full_core_coefficient i)
+  simp only [linInt_add, linInt_scale, linInt_const,
+    linear_diff, linear_outside, hsum] at h
+  rw [← full_weight_numerator] at h
+  push_cast at h
+  simpa only [mul_one] using h
+
+theorem full_weight_core_cap (p : V → ℝ) (hp : ∀ i, 0 ≤ p i)
+    (hsum : (∑ i, p i) = 1)
+    (ht : 1 - p 0 - p 5 ≤ 1 / 20)
+    (hrmin : -(1 : ℝ) / 5 ≤ p 0 - p 5)
+    (hrmax : p 0 - p 5 ≤ 1 / 5) (i : V) :
+    fullWeight p i ≤ coreFinCap (p 0 - p 5) i := by
+  have hnum := full_weight_core_upper p hp hsum i
+  have hdev : (0 : ℝ) ≤ coreDev i := by exact_mod_cast core_dev_nonneg i
+  have htm := mul_le_mul_of_nonneg_left ht hdev
+  have habsr : |p 0 - p 5| ≤ (1 : ℝ) / 5 := abs_le.mpr ⟨hrmin, hrmax⟩
+  have hsr : (coreSlope i : ℝ) * (p 0 - p 5) ≤ |(coreSlope i : ℝ)| / 5 := by
+    calc
+      _ ≤ |(coreSlope i : ℝ) * (p 0 - p 5)| := le_abs_self _
+      _ = |(coreSlope i : ℝ)| * |p 0 - p 5| := abs_mul _ _
+      _ ≤ |(coreSlope i : ℝ)| * (1 / 5) :=
+        mul_le_mul_of_nonneg_left habsr (abs_nonneg _)
+      _ = _ := by ring
+  have hoff : 5208 * |(coreSlope i : ℝ)| + 68502 * (coreDev i : ℝ) ≤
+      20 * (168 * (coreOffset i : ℝ) - 651 * (equalityA i : ℝ) + 525 * (regularA i : ℝ)) := by
+    exact_mod_cast core_offset_bound i
+  unfold coreFinCap
+  nlinarith only [hnum, htm, hsr, hoff]
+
+theorem full_weight_capacity0_upper (p : V → ℝ) (hp : ∀ i, 0 ≤ p i)
+    (hsum : (∑ i, p i) = 1) (i : V) :
+    1680000 * fullWeight p i ≤
+      33600 * ((faceBase i : ℝ) + (faceSlope0 i : ℝ) * p 0 +
+        (faceHub i : ℝ) * (p 14 - p 15) +
+        (faceDev0 i : ℝ) * (1 - p 0 - p 14 - p 15)) +
+          42 * (globalSlope i : ℝ) := by
+  have h := linInt_mono p hp (fullNewW i)
+    (fun j => 33600 * (faceBase i + faceSlope0 i * point 0 j +
+      faceHub i * hubDiff j + faceDev0 i * outsideFace0 j) + 42 * globalSlope i)
+    (full_face0_coefficient i)
+  simp only [linInt_add, linInt_scale, linInt_const,
+    linear_point, linear_hubDiff, linear_outsideFace0, hsum] at h
+  rw [← full_weight_numerator] at h
+  push_cast at h
+  simpa only [mul_one] using h
+
+theorem full_weight_capacity0_cap (p : V → ℝ) (hp : ∀ i, 0 ≤ p i)
+    (hsum : (∑ i, p i) = 1)
+    (ht : 1 - p 0 - p 14 - p 15 ≤ 3 / 128) (i : V) :
+    fullWeight p i ≤ capacityFin0 (p 0) (p 14 - p 15) i := by
+  have hnum := full_weight_capacity0_upper p hp hsum i
+  have hdev : (0 : ℝ) ≤ faceDev0 i := by exact_mod_cast face0_dev_nonneg i
+  have htm := mul_le_mul_of_nonneg_left ht hdev
+  have hoff : 1575 * (faceDev0 i : ℝ) + 84 * (globalSlope i : ℝ) ≤
+      336 * (faceOffset0 i : ℝ) := by exact_mod_cast face0_offset_bound i
+  unfold capacityFin0
+  nlinarith only [hnum, htm, hoff]
+
+theorem full_weight_capacity5_upper (p : V → ℝ) (hp : ∀ i, 0 ≤ p i)
+    (hsum : (∑ i, p i) = 1) (i : V) :
+    1680000 * fullWeight p i ≤
+      33600 * ((faceBase i : ℝ) + (faceSlope5 i : ℝ) * p 5 +
+        (faceHub i : ℝ) * (p 14 - p 15) +
+        (faceDev5 i : ℝ) * (1 - p 5 - p 14 - p 15)) +
+          42 * (globalSlope i : ℝ) := by
+  have h := linInt_mono p hp (fullNewW i)
+    (fun j => 33600 * (faceBase i + faceSlope5 i * point 5 j +
+      faceHub i * hubDiff j + faceDev5 i * outsideFace5 j) + 42 * globalSlope i)
+    (full_face5_coefficient i)
+  simp only [linInt_add, linInt_scale, linInt_const,
+    linear_point, linear_hubDiff, linear_outsideFace5, hsum] at h
+  rw [← full_weight_numerator] at h
+  push_cast at h
+  simpa only [mul_one] using h
+
+theorem full_weight_capacity5_cap (p : V → ℝ) (hp : ∀ i, 0 ≤ p i)
+    (hsum : (∑ i, p i) = 1)
+    (ht : 1 - p 5 - p 14 - p 15 ≤ 3 / 128) (i : V) :
+    fullWeight p i ≤ capacityFin5 (p 5) (p 14 - p 15) i := by
+  have hnum := full_weight_capacity5_upper p hp hsum i
+  have hdev : (0 : ℝ) ≤ faceDev5 i := by exact_mod_cast face5_dev_nonneg i
+  have htm := mul_le_mul_of_nonneg_left ht hdev
+  have hoff : 1575 * (faceDev5 i : ℝ) + 84 * (globalSlope i : ℝ) ≤
+      336 * (faceOffset5 i : ℝ) := by exact_mod_cast face5_offset_bound i
+  unfold capacityFin5
+  nlinarith only [hnum, htm, hoff]
+
+theorem linear_newR_weight (p : V → ℝ) :
+    linear p newR = 1680000 * (newWeight p 10 + newWeight p 13) := by
+  rw [linear_newR]
+  change (∑ j, (newW10 j : ℝ) * p j) + (∑ j, (newW13 j : ℝ) * p j) =
+    1680000 * ((∑ j, (newW10 j : ℝ) * p j) / 1680000 +
+      (∑ j, (newW13 j : ℝ) * p j) / 1680000)
+  ring
+
+theorem linear_newA_degree (p : V → ℝ) (hsum : (∑ i, p i) = 1) :
+    linear p newA = 1680000 * (1 - 2 * newDegree0 p) := by
+  rw [linear_newA, hsum]
+  unfold newDegree0
+  ring
+
+theorem capacity_failure0_region (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hsum : (∑ i, p i) = 1)
+    (hcap : newWeight p 10 + newWeight p 13 < 1 / 2 - newDegree0 p) :
+    1 - p 0 - p 14 - p 15 ≤ 3 / 128 := by
+  have h := linInt_mono p hp
+    (fun i => 89600 * outsideFace0 i - 2100)
+    (fun i => 2 * newR i - newA i) capacity0_coefficient
+  simp only [linInt_sub, linInt_scale, linInt_const,
+    linear_outsideFace0, hsum] at h
+  rw [linear_newR_weight, linear_newA_degree p hsum] at h
+  norm_num at h
+  nlinarith only [h, hcap]
+
+theorem linear_newB_degree (p : V → ℝ) (hsum : (∑ i, p i) = 1) :
+    linear p newB = 1680000 * (1 - 2 * newDegree5 p) := by
+  rw [linear_newB, hsum]
+  unfold newDegree5
+  ring
+
+theorem capacity_failure5_region (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hsum : (∑ i, p i) = 1)
+    (hcap : newWeight p 10 + newWeight p 13 < 1 / 2 - newDegree5 p) :
+    1 - p 5 - p 14 - p 15 ≤ 3 / 128 := by
+  have h := linInt_mono p hp
+    (fun i => 89600 * outsideFace5 i - 2100)
+    (fun i => 2 * newR i - newB i) capacity5_coefficient
+  simp only [linInt_sub, linInt_scale, linInt_const,
+    linear_outsideFace5, hsum] at h
+  rw [linear_newR_weight, linear_newB_degree p hsum] at h
+  norm_num at h
+  nlinarith only [h, hcap]
+
+end MathFleetVegaDegree34
+
+
+namespace MathFleetVegaStructure
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight0 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 0 = w (L 0) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW0, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight1 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 1 = w (L 1) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW1, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight2 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 2 = w (L 2) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW2, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight3 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 3 = w (L 3) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW3, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight4 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 4 = w (L 4) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW4, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight5 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 5 = w (L 5) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW5, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight6 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 6 = w (L 6) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW6, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight7 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 7 = w (L 7) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW7, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight8 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 8 = w (R 0) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.W8, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight9 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 9 = w (R 1) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.W9, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight10 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 10 = w (R 2) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.W10, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight11 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 11 = w (R 3) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.W11, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight12 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 12 = w (R 4) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.W12, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight13 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 13 = w (R 5) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.W13, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight14 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 14 = w (R 6) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW14, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_weight15 (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    MathFleetVegaDegree34.fullWeight (deficit340025 w) 15 = w (R 7) := by
+  unfold MathFleetVegaDegree34.fullWeight
+  rw [sum_fin16]
+  norm_num [MathFleetVegaDegree34.fullNewW, MathFleetVegaDegree34.fullW,
+    MathFleetVegaDegree34.fullW15, MathFleetVegaDegree34.regularA, deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+theorem deficit340025_degree0 (w : V → ℝ) :
+    MathFleetVegaDegree34.newDegree0 (deficit340025 w) = degree w (L 0) := by
+  norm_num [MathFleetVegaDegree34.newDegree0, deficit340025] <;> ring
+
+theorem deficit340025_degree5 (w : V → ℝ) :
+    MathFleetVegaDegree34.newDegree5 (deficit340025 w) = degree w (L 5) := by
+  norm_num [MathFleetVegaDegree34.newDegree5, deficit340025] <;> ring
+
+end MathFleetVegaStructure

@@ -85,3 +85,10 @@ Keep this exact claim, read the saved proof sources and receipts, and attack the
 Before a complete submission, re-fetch upstream main, match the exact target signature, inline or arrange only required Lean files, check zero sorry/admit/custom axioms, and run the unmodified official linter/checker on the clean upstream-based branch. Capture the complete official verdict before marking READY_FOR_PUBLISH, SUBMITTED, or MERGED.
 
 Local scratch execution remains blocked by ENOSPC; actual pinned hosted kernel checks work. No continuously running background proof process or scheduled continuation is installed.
+
+
+## 2026-12-04 08:16 UTC candidate checkpoint
+
+Run 47294939824 at 8d3621f332ab5a8ec391e7228fa06d92465e2013 accepted the three new deficit340025 helpers but failed two Fin-index simplifications in the stability module and four finite-mask sum normalizations in the cap module. The exact stdout, exit codes, and receipt are archived. This checkpoint repairs those concrete failures, factors the finite mask sums before expanding parameterized caps, and adds the full 16-coordinate stability bridge, 38 cap-lifting lemmas, paired fractional rounding (5 lemmas), and independent proportional filling (3 lemmas). These new sources are candidates pending a clean kernel run; the latest wholly clean milestone remains 79 declarations at f2450efa1387b7e7b82d7f78f3f53d5f56b8f793. The target still has one sorry and is not ready for submission.
+
+An independent exact integer replay of proportional-two-filler-obstruction.js matches its complete JSON receipt. It excludes the restricted family with maximal independent bases and at most two independent filler vertices: all 152 feasible candidates exceed 1/25 at the recorded rational weighting. A three-vertex independent filler gives 424646/17000000, below 1/25, so this is only a method obstruction, not a counterexample to the target.

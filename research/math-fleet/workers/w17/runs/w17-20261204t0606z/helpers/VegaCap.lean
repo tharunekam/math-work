@@ -697,8 +697,14 @@ theorem capacity_profile0_pair
   · decide
   · rw [sum_V]
     norm_num [capacityProfile0, Fin.ext_iff] <;> ring
-  · norm_num [capacityMask0, capacityProfile0, Sum.inl_ne_inr, Sum.inr_ne_inl,
-      Fin.ext_iff] <;> ring
+  · have hm : ∀ f : V → ℝ,
+        (∑ z ∈ capacityMask0, f z) =
+          f (Sum.inl 3) + f (Sum.inl 4) + f (Sum.inl 5) +
+          f (Sum.inr 0) + f (Sum.inr 2) + f (Sum.inr 3) + f (Sum.inr 5) := by
+      intro f
+      norm_num [capacityMask0, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+    rw [hm]
+    norm_num [capacityProfile0, Fin.ext_iff] <;> ring
   · norm_num [capacityProfile0]
   · norm_num [capacityProfile0]
   · intro r
@@ -724,8 +730,14 @@ theorem capacity_profile5_pair
   · decide
   · rw [sum_V]
     norm_num [capacityProfile5, Fin.ext_iff] <;> ring
-  · norm_num [capacityMask5, capacityProfile5, Sum.inl_ne_inr, Sum.inr_ne_inl,
-      Fin.ext_iff] <;> ring
+  · have hm : ∀ f : V → ℝ,
+        (∑ z ∈ capacityMask5, f z) =
+          f (Sum.inl 0) + f (Sum.inl 1) + f (Sum.inl 2) +
+          f (Sum.inr 1) + f (Sum.inr 2) + f (Sum.inr 4) + f (Sum.inr 5) := by
+      intro f
+      norm_num [capacityMask5, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+    rw [hm]
+    norm_num [capacityProfile5, Fin.ext_iff] <;> ring
   · norm_num [capacityProfile5]
   · norm_num [capacityProfile5]
   · intro r
@@ -808,6 +820,22 @@ theorem core_profile_upper_J (r u : ℝ) :
   norm_num [fill, coreProfile, coreProfileBase, coreProfileSlope, boundaryMaskJ,
     Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
+set_option maxRecDepth 10000 in
+theorem boundary_sum_I (f : V → ℝ) :
+    (∑ z ∈ boundaryMaskI, f z) =
+      f (Sum.inl 0) + f (Sum.inl 1) + f (Sum.inl 2) + f (Sum.inl 7) +
+      f (Sum.inr 1) + f (Sum.inr 3) + f (Sum.inr 5) + f (Sum.inr 6) := by
+  norm_num [boundaryMaskI, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+set_option maxRecDepth 10000 in
+theorem boundary_sum_J (f : V → ℝ) :
+    (∑ z ∈ boundaryMaskJ, f z) =
+      f (Sum.inl 3) + f (Sum.inl 4) + f (Sum.inl 5) + f (Sum.inl 6) +
+      f (Sum.inr 0) + f (Sum.inr 2) + f (Sum.inr 4) + f (Sum.inr 7) := by
+  norm_num [boundaryMaskJ, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
 theorem core_profile_pair (w : V → ℝ) (r : ℝ)
     (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
     (hrmin : -(1 : ℝ) / 5 ≤ r) (hrmax : r ≤ 1 / 5)
@@ -820,11 +848,11 @@ theorem core_profile_pair (w : V → ℝ) (r : ℝ)
     simp only [sum_V]
     norm_num [coreProfile, coreProfileBase, coreProfileSlope, Fin.ext_iff] <;> ring
   have hIconst : (∑ z ∈ boundaryMaskI, coreProfile r z) = 5117 / 10000 - r / 25 := by
-    norm_num [boundaryMaskI, coreProfile, coreProfileBase, coreProfileSlope,
-      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+    rw [boundary_sum_I]
+    norm_num [coreProfile, coreProfileBase, coreProfileSlope, Fin.ext_iff] <;> ring
   have hJconst : (∑ z ∈ boundaryMaskJ, coreProfile r z) = 5117 / 10000 + r / 25 := by
-    norm_num [boundaryMaskJ, coreProfile, coreProfileBase, coreProfileSlope,
-      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+    rw [boundary_sum_J]
+    norm_num [coreProfile, coreProfileBase, coreProfileSlope, Fin.ext_iff] <;> ring
   have hIcap : (∑ z ∈ boundaryMaskI, w z) ≤ 5117 / 10000 - r / 25 := by
     calc
       _ ≤ ∑ z ∈ boundaryMaskI, coreProfile r z := Finset.sum_le_sum (fun z _ => hcap z)
