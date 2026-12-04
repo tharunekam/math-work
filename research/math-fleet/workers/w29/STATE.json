@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T20:27:34Z",
+  "updated_at": "2026-12-04T20:28:27Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -1114,7 +1114,7 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/scaled-parameter-counting/47418118723/summary.json"
       },
       "degree-mass": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "410905b2d1baa5825b1c679171263f53325a5ef18ef07e66a0bb6e3be0cad917",
         "requested_helpers": [
           "ProfiniteDomain.DegreeMass.sum_by_degree",
@@ -1122,7 +1122,13 @@
           "ProfiniteDomain.DegreeMass.bounded_geometric_tail",
           "ProfiniteDomain.DegreeMass.normalized_coefficients_error"
         ],
-        "previous_failed_run": 47417504145
+        "previous_failed_run": 47417504145,
+        "run": 47418118720,
+        "source_commit": "f64b3cc556b44492f464781dd1addb071d534651",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 5,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/degree-mass/47418118720/summary.json"
       },
       "finite-extensions": {
         "status": "VERIFIED",
@@ -1138,13 +1144,14 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/finite-extensions/47417711710/summary.json"
       },
       "whole-polynomial-bridge": {
-        "status": "REQUESTED",
-        "sha256": "f92acd01aab1a076c8fae412ae188c3621951b5f71c1d2fc61eac745ecbde07e",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "2c16a5c6e92a391537eac30eb561a67850d667adb69746670ba8c4dcfa9989ec",
         "requested_helpers": [
           "ProfiniteDomain.GenericLine.genericLine_wholePolynomial_irreducible",
           "Polynomial.eq_minpoly_of_irreducible_monic_integrallyClosed",
           "Polynomial.absolutelyIrreducible_of_whole_monic_separable_root"
-        ]
+        ],
+        "previous_failed_run": 47418118912
       },
       "coefficient-fibers": {
         "status": "REQUESTED",
@@ -1210,6 +1217,14 @@
           "ProfiniteDomain.ClosedPointCounts.coefficient_bounds",
           "ProfiniteDomain.ClosedPointCounts.residue_weight_eq",
           "ProfiniteDomain.ClosedPointCounts.coefficient_weight"
+        ]
+      },
+      "hypersurface-points": {
+        "status": "REQUESTED",
+        "sha256": "81850417f6ae0ea463af00666111edac2f4848fae280ee0671c41cc064427fcf",
+        "requested_helpers": [
+          "ProfiniteDomain.PointBounds.hypersurface_hom_equiv_zeroSet",
+          "ProfiniteDomain.PointBounds.card_hypersurface_quotient_hom_eq_zeroSet"
         ]
       }
     }

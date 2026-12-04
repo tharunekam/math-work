@@ -4,7 +4,7 @@ namespace ProfiniteDomain.GenericLine
 open Polynomial
 
 /-- The literal polynomial substitution defined by scaled affine lines. -/
-def genericLinePolynomialCoordinates {E : Type*} [Field E] {n : ℕ}
+noncomputable def genericLinePolynomialCoordinates {E : Type*} [Field E] {n : ℕ}
     (p : Fin n → Fin 3 → E) : Fin (n + 1) → E[X] :=
   Fin.cons X fun i => C (p i 2 / p i 0) + C (p i 1 / p i 0) * X
 
