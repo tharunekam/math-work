@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated:2026-12-04T21:11:18Z.
+Updated: 2026-12-04T21:23:46Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -11,20 +11,22 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt covers106 declarations at source commit41dafa2e0ace1293a8d4ccbea763099b9066d859, source SHA256f6c5bcd50ce956a189ac8aac79d5368502dd760cb9f4a202c669429c8cd86be7.
+The authoritative clean receipt covers 212 declarations at source commit 48949886b216dbcc1ee291fecb0373436bd6fe1c, source SHA256 e6e031cd535520f697c76052e2d7364f87ad441999ddd8c54f6bfd3ae1caac65.
 
-- Receipt and complete logs:[checks/run-47418382010](checks/run-47418382010/README.md).
+- Receipt and complete logs:[checks/run-47426114045](checks/run-47426114045/README.md).
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
 - Zero errors, zero warnings, empty stderr. Only propext,Classical.choice,Quot.sound.
 - Prime-field product-palette inequalities and split-coordinate squared-norm transfer.
 - Literal Elekes blocks: exact cardinalities m*s^2 and a linear-in-m*n cross-distance obstruction against their translates.
 - Positive rational crossed grids at an irrational scale: exact sizes, disjointness, and at least max(|X|^2,|Y|^2)>=|X||Y| cross distances.
 
-The four-point theorem for nonzero levels of nonarithmetic rational binary forms and its canonical Euclidean Gram-cloud bridge are kernel-verified. In particular, disjoint nonempty rational-coordinate clouds in a common nonarithmetic Euclidean lattice satisfy max(|A|,|B|)<=4*|crossDistanceSet A B|. Runs10 and11 remain archived as rejected candidates; run12 is the clean authority.
+The four-point theorem for nonzero levels of nonarithmetic rational binary forms and its canonical Euclidean Gram-cloud bridge are kernel-verified. In particular, disjoint nonempty rational-coordinate clouds in a common nonarithmetic Euclidean lattice satisfy max(|A|,|B|)<=4*|crossDistanceSet A B|. Runs 10 and 11 remain archived as rejected candidates. Run 12 first verified the Gram-cloud result; run 16 verifies it again together with the full prime-power extension.
 
 ## Complete ordinary mathematical proofs, not Lean receipts
 
 ### Arithmetic palette results
+
+The prime-power case is now kernel-verified by `Fleet661.prime_power_ringProductPalette_card_mul_bound`: for every prime p, every exponent e, and arbitrary finite A,B in (ZMod (p^e))^2, |A||B| <= (p^e)^2 |D|^2. The complete source has zero proof holes, zero compiler warnings, and only the permitted axioms. The general composite-modulus extension remains an ordinary proof pending the weighted and CRT Lean checks.
 
 [universal-residue-palette-theorem.md](audit/universal-residue-palette-theorem.md) is the main current local result. For EVERY positive integer M, arbitrary A,B in(Z/M)^2 satisfy
   |A||B| <= M^2 |{(a.x-b.x)(a.y-b.y)}|^2.
@@ -70,8 +72,8 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
-2. Finish the prime-power candidate check, then formalize finite weighted peeling and correlated CRT. The full ordinary theorem is proved; kernel verification of the complete modular theorem remains in progress.
-3. The212-declaration candidate includes a complete proof body for the universal prime-power product-palette theorem, after repairing the203-stage diagnostics. Compiler acceptance is pending;106 remains the authoritative verified count. The weighted transfer and full CRT theorem still need Lean formalization. Maintain the distinction between verified helper statements and the unresolved root.
+2. The prime-power theorem is now kernel-verified. Integrate and check finite weighted peeling, correlated tensorization, and the CRT adapter. Kernel verification of the complete modular theorem remains in progress.
+3. The authoritative verified count is 212 declarations. Complete proof bodies for weighted transfer and correlated product maps are ready for their first checker pass. Maintain the distinction between verified helper statements and the unresolved root.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
