@@ -1,0 +1,9 @@
+# Next Green14 cases: six reductions followed by eighteen proofs
+
+This request launches only verification on the pinned official checker. It does not file an upstream submission or claim a new checked result. The two R1 prerequisites already passed fresh official checks and are in existing upstream PR193849. The next eighteen proof jobs require every one of the six new reduction jobs to succeed first. Retain and independently audit all six fresh reduction artifacts alongside the proof artifacts.
+
+The workflow pins verification commit `50f33fb458afcbaf238c6a88c3d10df9b6770a15`, canonical checker `7d709da61b9f54d236127fe217cfd46d6ebdb04f`, and Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. The candidate contains exactly two accepted prerequisites, six reductions and eighteen proofs. Every job reconstructs its exact phase and one-file check tree, uses an isolated Lean project, and retains the official command, verdict, compiler, runtime, source and trusted input hashes. The canonical checker and its time limits are unchanged. A new accepted result requires exact-target lint, a zero exit, an accepted official verdict and final nonce-bound allowed-axiom audit.
+
+GitHub refused the verification branch updates. The pinned commit was independently fetched without credentials and all 26 source identities matched; no named branch is asserted. Original source copies already remain on the worker branch. Never submit this 26-file verification overlay as a PR. After the prerequisites land, a clean submission must start from current upstream main and contain only the newly accepted files.
+
+The independent driver review and fresh bounded deconfliction check are in `review/`. Current canonical input identities match this pinned checker. The site queue lookup was unavailable to the command-line session, so a fresh live filing-priority check remains required before publication.
