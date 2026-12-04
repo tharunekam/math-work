@@ -142,3 +142,7 @@ Reran wire decoding and the independent arithmetic verifier for every listed cel
 Cell 9: 4 exhaustive splits, 5 quadratic leaves, 52 positive selectors, and 1352 checked row implications. Binary packet size 8116 bytes.
 
 Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 25 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### Exact positive branches and graph transport
+
+Lean verified all five crown patterns and their sufficient mass theorem. It separately proved the flat graph agrees with the upstream graph on every pair and transports sparse halves exactly. These are the canonical interfaces needed to apply the numerical cases; they do not presuppose an unproved graph equivalence.
