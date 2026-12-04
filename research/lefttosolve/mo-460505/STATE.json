@@ -1,6 +1,6 @@
 {
   "target": "mo-460505",
-  "scope": "Direction-design support counts and point-transitive groups in the 133-point case",
+  "scope": "Nonexistence for the entire point-transitive class at the (133,3,13) parameters and restrictions on arbitrary direction designs",
   "run": "lts-mo460505-20261204t0548z",
   "generation": 2,
   "claim": "cdf41371526c4d674718bbc6682f4ad110094384",
@@ -27,7 +27,7 @@
       "merged_at": "2026-11-29T12:26:32Z"
     }
   ],
-  "next": "Construct an unrestricted direction design meeting the improved local bounds or exclude existence. In the residual point-transitive case, analyze translated lines and grid constraints within a cyclic plane.",
+  "next": "Study intransitive 133-point groups, trivial automorphism group, direct constructions of direction designs, and other source-admissible parameters.",
   "symmetry": {
     "all_m_5_mod_8": "Every nonidentity involution has odd sign.",
     "minimal_case": "A (133,3,13) geometry can have only 3,7,11,19 as prime divisors of the automorphism-group order.",
@@ -36,7 +36,7 @@
     "projection_data": "projection-results.json",
     "review_primary": "INDEPENDENT_REVIEW.md",
     "independent_secondary_review": "PROJECTIONS_INDEPENDENT_REVIEW.md; independent Python enumeration also returns zero on all three anchored searches.",
-    "point_transitive": "The full group of any point-transitive example must be regular cyclic of order 133; see TRANSITIVE.md and the prior normalizer result of w08."
+    "point_transitive": "No point-transitive example exists at these parameters. TRANSITIVE.md reduces transitivity to a regular cyclic action; CYCLIC.md excludes that action."
   },
   "projection_kernel": {
     "source": "ProjectionCertificates.lean",
@@ -56,5 +56,30 @@
     "minimum_distinct_supports_some_root": 1188,
     "mitre_proof": "MITRES.md",
     "local_mitre_verification": "mitres.json"
+  },
+  "cyclic": {
+    "proof": "CYCLIC.md",
+    "representative_configurations": [
+      25374,
+      164938
+    ],
+    "injective_labellings_tested": [
+      421155263,
+      2603897383
+    ],
+    "remaining_plane_records": [
+      8,
+      24
+    ],
+    "all_excluded_by_forced_lines": true,
+    "independent_checks": "A version adding field-wise orbit-capacity filters gives identical output records. All 32 eleven-step certificates rechecked using Python and Lean.",
+    "kernel_stage": {
+      "file": "cyclic/HullCertificates.lean",
+      "log": "cyclic/hull-lean.log",
+      "axioms": [
+        "propext"
+      ],
+      "scope": "Terminal forced closure certificates for the enumerated 32 records; the combinatorial reductions and enumeration are external."
+    }
   }
 }
