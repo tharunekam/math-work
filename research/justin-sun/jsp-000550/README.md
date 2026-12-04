@@ -2,10 +2,10 @@
 
 The w12 lane continues on `research/math-fleet/w12-justin-20261204`.
 Its packet is `research/math-fleet/workers/w12/jsp-000550/README.md`.
-The complete length-five ratio4/3 proof is in `rank-four/README.md`.
-The ratio2 reduction, subgroup classifications, certified degree15 parity,
-and remaining global-rank obligation are in `ratio-two/README.md`.
-The original all-length target and six other length-five ratios remain open.
+The complete length-five coefficient 4/3 and3 proofs are in `rank-four/README.md`
+and `ratio-three/README.md`. The new global/local descent certificates are in
+`descent/README.md`; ratio 2 global ranks remain open.
+The original all-length target and five remaining length-five ratios are open.
 Claim https://github.com/tharunekam/math-work/issues/59 and operations key
 `justin-sun:jsp-000550` identify this lane. No complete Justin submission,
 acceptance, award or upstream merge is claimed.

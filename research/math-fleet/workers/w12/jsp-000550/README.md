@@ -2,16 +2,17 @@
 
 ## Current result and original target
 
-The **length-five product ratio 4/3 is excluded completely at every height**.
-Its proof reduces an original collision to one elliptic curve, certifies rank
-four, classifies every rational direction, and excludes every disjoint integer
-lift. Read [the complete coefficient-case proof](rank-four/README.md).
+The **length-five product ratios 4/3 and3 are excluded completely at every height**.
+The [4/3 proof](rank-four/README.md) uses certified elliptic rank and complete
+rational-direction classification. The [new coefficient 3 proof](ratio-three/README.md)
+uses the full rational Jacobian modulo 4 and exhaustive local conditions at 2 and 3;
+its49,888 comparisons leave no possible collision, including overlapping blocks.
 
-The original Justin problem remains open in this work. Six other length-five
-ratios remain, as does the assertion for arbitrary positive interval lengths.
-The coefficient-case proof has independently replayed mathematical and
-computer-algebra certificates; it is not an end-to-end Lean proof. No complete
-Justin submission, upstream merge, acceptance, or award is claimed.
+The original Justin problem remains open. Five length-five ratios remain:
+3/2,2,4,6,12, as well as arbitrary interval lengths. These coefficient proofs
+have independently replayed mathematical and computer-algebra certificates;
+neither is an end-to-end Lean proof. No complete Justin submission, upstream
+merge, organizer acceptance or award is claimed.
 
 For the original problem put `M(n,k)=lcm(n+1,...,n+k)`. The target is
 `k>0` and `m>=n+k` imply `M(m,k)!=M(n,k)`. Work belongs to
@@ -32,6 +33,15 @@ has certified class number two and trivial S-class group. The remaining
 degree-36 arithmetic and actual full Selmer calculation are not complete.
 Read [the ratio-two proof packet](ratio-two/README.md), including its
 independent reviews, actual root replays, and precise open obligation.
+
+## New descent certificates
+
+The [new source packet](descent/README.md) includes the complete coefficient 3
+proof, its global and local Jacobian certificates, independent Hermite arithmetic,
+and actual root replay receipts. It also records exact two-saturation of the
+known ratio 2 subgroups, the residual projected arithmetic, and precise limits
+of the further covering calculations. No auxiliary permutation rank is treated
+as a class-group or Mordell–Weil rank.
 
 ## Checked results retained
 
@@ -60,7 +70,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The four archives in [reproduction](reproduction/) preserve the successive
+The five archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact
@@ -68,7 +78,7 @@ principal-ideal identities and the ambiguous S-class formula replace the
 unfinished degree-18 BNF certification attempt. Randomized local-search
 failure and Sha-parity heuristics are not used as proof inputs.
 
-The next task is a complete treatment of another remaining coefficient ratio
+The next active coefficient is4; ratio 2 continues in a separate arithmetic subtask. The task is a complete treatment of the remaining coefficient ratios
 or a general argument that reaches the original all-length target. Every
 scheduled continuation checks the current checkpoint and operations ownership
 before beginning and defers to a live owner. Only a complete eligible original

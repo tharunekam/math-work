@@ -55,3 +55,7 @@ Extract `rank-four-sources.tar.gz` over the previous archives. All its entries a
 ## Ratio-two reduction and auxiliary arithmetic
 
 Extract `ratio-two-sources.tar.gz` over the earlier archives. All entries are visible in `../ratio-two/sources/`; `RATIO_TWO_MANIFEST.json` lists hashes. The global rank bounds and original problem remain open.
+
+## Coefficient-three completion and further descent
+
+Extract `descent-sources.tar.gz` over the earlier four archives. All entries are visible in `../descent/sources/`; `DESCENT_MANIFEST.json` lists hashes. The complete coefficient 3 result is assembled in `../ratio-three/README.md`. The original problem and five other coefficient ratios remain open.

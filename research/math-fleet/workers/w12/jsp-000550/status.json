@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "40928b2dc91e55ff37333515c85e799aa545d511",
+  "checkpoint_parent": "bf33688bff73f69509139c4313e00bc846ce1983",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -115,9 +115,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "The ratio4/3 case at length5 is complete. Ratio2 has two explicit residual elliptic curves, complete known-subgroup saturations, and certified degree15 class parity, but global rank bounds remain open. The six other length5 ratios and unrestricted original conjecture remain unresolved.",
+  "remaining_gap": "The length5 coefficient4/3 and3 cases are complete in mathematical/CAS scope. Ratios3/2,2,4,6,12 and the arbitrary-length original conjecture remain unresolved. Ratio2 still lacks global rank bounds or another complete exclusion.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T03:47:09.585216+00:00",
+  "saved_at_utc": "2026-12-04T04:22:43.015299+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -217,12 +217,30 @@
       "disjoint_integral_lifts": 0,
       "lean_checked_end_to_end": false,
       "proof": "rank-four/README.md"
+    },
+    {
+      "length": 5,
+      "product_ratio": "3",
+      "statement": "No integers y>x>=3 with F(y)=3F(x) and equal LCMs of the centered five-term blocks",
+      "height_restriction": null,
+      "includes_overlapping_blocks": true,
+      "method": "Certified rational Jacobian quotient modulo4 and complete local conditions at2 and3",
+      "rational_jacobian_rank": 4,
+      "fake_selmer_dimension": 3,
+      "true_selmer_dimension": 4,
+      "global_classes_mod4": 8,
+      "dyadic_cells": 6236,
+      "translated_class_comparisons": 49888,
+      "local_subgroup_keys": 8,
+      "surviving_intersections": 0,
+      "elliptic_rank_upper_bound_required": false,
+      "lean_checked_end_to_end": false,
+      "proof": "ratio-three/README.md"
     }
   ],
   "remaining_length_five_ratios": [
     "3/2",
     "2",
-    "3",
     "4",
     "6",
     "12"
@@ -286,12 +304,48 @@
       "global_Selmer_computation_complete": false
     },
     "end_to_end_lean_checked": false,
-    "remaining_obligation": "Complete the needed degree36/global descent arithmetic and actual local Selmer calculations, or otherwise prove the two global ranks are at most3 and5; otherwise the subgroup saturation results do not exhaust the curves."
+    "remaining_obligation": "Complete the needed degree36/global descent arithmetic and actual local Selmer calculations, or otherwise prove the two global ranks are at most3 and5; otherwise the subgroup saturation results do not exhaust the curves.",
+    "two_saturated_known_subgroups": {
+      "indices_from_original_controls": {
+        "4": 4,
+        "7": 16
+      },
+      "ranks": {
+        "4": 3,
+        "7": 5
+      },
+      "global_rank_upper_bounds_proved": false
+    },
+    "projected_descent": {
+      "projected_unit_squareclass_dimension": 19,
+      "projected_S_squareclass_dimension": "19+c",
+      "full_cubic_norm_kernel_dimension": "43+c",
+      "c": "Unknown dimension of fine unramified quadratic characters over degree36 field",
+      "matching_norm_kernel_dimension": 24,
+      "original_root_class_elliptic_cosets": 2,
+      "complete_global_Selmer_computation": false,
+      "proof": "descent/README.md"
+    }
   },
   "ratio_two_reproduction_archive": {
     "file": "reproduction/ratio-two-sources.tar.gz",
     "sha256": "8c129ea1be24699a0631a68f05a9affc5215bace94af349ebff6cb8f8deb82b6",
     "manifest": "reproduction/RATIO_TWO_MANIFEST.json",
     "members": 133
+  },
+  "ratio_three_reduction": {
+    "ratio_solved": true,
+    "proof": "ratio-three/README.md",
+    "end_to_end_lean_checked": false,
+    "global_jacobian_rank": 4,
+    "known_elliptic_rank_lower_bound": 3,
+    "full_elliptic_rank_upper_bound": null,
+    "elliptic_rank_not_used_for_exclusion": true
+  },
+  "descent_reproduction_archive": {
+    "file": "reproduction/descent-sources.tar.gz",
+    "sha256": "57ed547ff4a5a1451fd88628d4140885e3984de5e8483e4fdc2c91fa0697b541",
+    "manifest": "reproduction/DESCENT_MANIFEST.json",
+    "members": 176
   }
 }

@@ -148,3 +148,12 @@ The source tree preserves the original lane layout. It is also archived
 as `../reproduction/ratio-two-sources.tar.gz`. Extract it over the previous
 archives to reproduce the same paths. All frozen source manifests and
 actual replay receipts are included; binaries are omitted.
+
+
+## Subsequent descent checkpoint
+
+The [new descent packet](../descent/README.md) records exact two-saturation,
+the projected global norm kernel, the two candidate classes for true directions,
+and their independent reviews. The global rank bounds remain unproved.
+The complete coefficient 3 case is now proved by a separate rational-Jacobian
+local obstruction, in [its own proof packet](../ratio-three/README.md).
