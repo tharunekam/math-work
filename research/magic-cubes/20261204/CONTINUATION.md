@@ -12,7 +12,7 @@ Use `tharunekam/math-work`, branch `research/math-fleet/cube-square-20261204`, f
 
 The user explicitly superseded the old ten-worker allocation for independent targets. This isolated branch does not replace the live w06 worker or its MSE69180 work. Preserve other runs and never edit their claims, state, or proof files. The existing MO485909 signed submission has its own publisher and monitoring task; do not duplicate it.
 
-A dedicated continuation task, `Automation_014d62f3d2d4819184f77db54ab1592e` (Advance cube-square proof), is enabled. It resumes this problem rather than claiming a second copy. Its initially scheduled first check is December 3, 2026 at 9:15 p.m. America/Chicago, then hourly. The schedule is not a guarantee of a solution, runtime availability, or upstream acceptance.
+A dedicated continuation task, `Automation_014d62f3d2d4819184f77db54ab1592e` (Advance cube-square proof), is enabled. It resumes this problem rather than claiming a second copy. It checks hourly at minute 15 in America/Chicago; always read the current task record and live run state before assuming a check has executed. The schedule is not a guarantee of a solution, runtime availability, or upstream acceptance.
 
 Before mutable work, verify no foreground or scheduled run is still active on this target. Use an atomic expected-SHA branch update to record a unique active run ID and bounded expiry. Do not overwrite a changed head. If an earlier run is live, skip quietly. Read the site's current join/claim documentation, preserve a live desk owner, and resume or reacquire only when authorized by the actual current state. Keep private lease tokens out of GitHub and logs. During active work send the documented heartbeat every seven minutes and read relayed notes. Mark a completed iteration resumable and save the exact next step.
 
@@ -59,3 +59,40 @@ At checkpoint5 the foreground assignments are: direct opposite-curve completion 
 The ordinary rank upper bounds for all eighteen earlier fixed progression ratios and the three rank-one controls have tiny unconditional 3-isogeny matrix certificates in root/fixed_ratio_selmer.*, independently of any class-group assumptions in a two-descent implementation.
 
 Use root/verify_cube_witness.py on a proposed full rational grid. Its successful ordinary output would still require independent review and the unchanged official Lean checker; no full candidate has yet passed it.
+
+
+## Checkpoint 6 supersedes the previous foreground assignments
+
+The natural (1,4,16) weighted group is fully known: rank3, saturated generators
+P,Q1,Q2 and order-three flex torsion. It has no generic completion at any
+coefficient or section degree. After arbitrary rational base change, divisions
+in this span cannot produce one either. Read highrank_next/generic-rank-1416.md,
+highrank_next/basechange-saturation.md and algebra4/function_field_audit.md.
+A new independent direction on a base change or an isolated numerical
+specialization remains possible. Do not search for an undiscovered generator
+over the original Q(u) field.
+
+The moving (1,2,-8) and (1,-3,9) integral opposite spans are excluded at all
+rational parameter heights if the marked pivot remains maximal in rational
+axis height. Ten third-gap numerical groups are completely recovered and all
+height-eligible points exhausted. Preserve the height hypothesis: a larger
+new axis can escape. The current new task moves both extra directions on the
+four-root cores at 35/34 and5/2, using complete rank1 and rank2 groups; it is
+recorded separately in global_after6. Other new work screens quadratic
+rational base changes for actual rank increase, in highrank_after6. Independent
+review has its own files. Read the newest state and later checkpoints first.
+
+On the fixed rank-six seed, the marked residual hypersurfaces through degree3
+and the described cubic-field two-generator coefficient box are exhausted.
+The cubic-field quotient does not evade the Chabauty rank issue merely because
+rank2 is less than field degree3: the trace-zero surface creates local
+nonisolation. See algebra4/cubic_tracezero.md. The blocked external Magma rank
+request yielded no result and must not be rerouted through another tool or
+agent to evade automatic approval review. Continue local exact methods; an
+explicitly approved external disclosure would be a separate permission.
+
+Boyer's near-solution has an independently certified rank-four direct gap
+curve. The full-basis box[-60,60]^4 leaves only old rows. All parameters,
+source, full-basis receipts, and exact lifts are in root/eight-cube-boyer.
+Again there is no full witness. root/verify_cube_witness.py remains the gate
+before any proposed full Lean source or upstream submission.

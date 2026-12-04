@@ -1,0 +1,21 @@
+# Automorphisms of a fixed marked column curve on the rank-six twist
+
+Given a pivot weight $v$ and a nonzero difference class $e$, possible new columns on the weighted curve are rational points of the simultaneous Kummer cover
+$$ R^3=b/v,\qquad S^3=(1-b)/(1-v),\qquad T^3=(b-v)/e. $$
+The four branch values of b are $0,1,v,\infty$. Over the complex numbers the three radicands are independent modulo cubes, by their valuations at the three separate finite branch values. The characteristic-zero cover has group $(\mathbf Z/3)^3$, degree 27, and genus 10 by Riemann–Hurwitz. It is a generalized Fermat curve of type (3,3). Its deck group is unique by the theorem of Hidalgo, Kontogeorgis, Leyton-Álvarez and Paramantzoglou. Hence every automorphism descends to a fractional linear permutation of the four branch points. [Automorphisms of the generalized Fermat curves, Theorem 3](https://arxiv.org/abs/1409.3063)
+
+Write $u=[v]$, $w=[1-v]$, and $d=[e]$ additively in the rational cube-class group. Suppose a rational point exists away from the branch points. Then $d\ne u$: otherwise $b/v$ and $(b-v)/v$ are nonzero cubes differing by one, impossible by Fermat's theorem at exponent three. Similarly $d\ne w$, applying the same argument to $1-b$ and $1-v$. Minus signs do not affect rational cube classes.
+
+On our weighted rank-six twist each rational pivot has $[v(1-v)]=[4222483867]$. This rules out each harmonic parameter $v=-1,1/2,2$, whose product class is $[2]$. The equianharmonic parameters are nonrational. Thus the branch-set stabilizer is precisely the Klein four group. Its three nonidentity elements give the following necessary conditions on a rational image of the nonbranch point.
+
+| Map of b | Necessary condition | Computation |
+|---|---|---|
+| $v/b$ | $u=0$, then $d=w$ | The image's first cube class is zero. Its complement has class $d-u$. |
+| $(b-v)/(b-1)$ | $w=0$, then $d=u$ | The image's complement has class zero, and the image has class $d-w$. |
+| $v(b-1)/(b-v)$ | $d=w=u$ | The image and its complement both have class $u+w-d$. |
+
+Every condition contradicts one of the two Fermat exclusions. An automorphism over the rationals must consequently induce the identity on the line. Over a nonbranch rational b-value there is precisely one rational point, since a rational number has at most one rational cube root. A deck transformation fixing a point away from branch is the identity. Hence the entire rational automorphism group of this marked genus-ten curve is trivial whenever it has a nonbranch rational point. This applies to each of the five descent symmetry classes on the rank-six twist. The obstruction leaves open finding other rational points by correspondences or residual divisors rather than automorphisms.
+
+The result holds for every rational pivot with any nonbranch rational column. At each harmonic parameter the first two cube conditions reduce by rearrangement to $U^3+V^3=2W^3$. The cube-sum twist of 2 has rank zero (the Elkies–Rogers matrix has zero rows and one column) and torsion order two. The torsion bound also follows by reduction at 5, which gives order six, and the absence of rational 3-torsion. On $y^2=x^3-1728$ the only finite possible 3-torsion x-values have x=0 or $x^3=6912$; neither gives a rational point. Consequently the only finite normalized cube-sum point is $(1,1)$, a branch configuration in the weighted model. Thus the harmonic parameters provide no exception for a nonbranch rational column.
+
+For the same fixed nonharmonic v, even a rational isomorphism to a curve with a different e-class is unavailable. Uniqueness of the deck groups still yields the same base-line Klein four. Each contradiction in the table used only the first two classes of the image, regardless of its class $[b'-v]$. Hence the base map must be the identity. Evaluating at a nonbranch rational point then forces the new e-class to equal the original one. Conversely changing e by a rational cube merely rescales T. For different v, isomorphism requires their branch cross-ratios to be among the six ordinary permutations; the class of the differences transforms by a fixed rational factor under each such permutation because the first two coordinate ratios are cubes.

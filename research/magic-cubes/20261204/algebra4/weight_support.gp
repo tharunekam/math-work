@@ -1,0 +1,21 @@
+\\ Exact canonical degrees of the three moving sections over the rational function field.
+default(parisizemax,1073741824);
+dbl(p)={my(u=p[1],l=p[2],q=u^3,s=l^3);[l*(2*q-s)/(q+s),u*(2*s-q)/(q+s)];};
+wadd(P,Q)={if(P==[0],return(Q));if(Q==[0],return(P));my([x,y]=P,[X,Y]=Q);if(x==X&&y==-Y,return([0]));my(l=if(x==X,3*x^2/(2*y),(y-Y)/(x-X)),r=l*l-x-X);[r,l*(x-r)-y];};
+dmap(s)={if(#s==1,return(0));my(f=s[2]/D);max(poldegree(numerator(f)),poldegree(denominator(f)));};
+vpt(r,s)={my(b=v*r^3);if(1-b!=(1-v)*s^3,error("invalid weighted section"));[-4*D*r*s,4*D*(2*b-1)];};
+G=[t,1];g4=dbl(dbl(G));g16=dbl(dbl(g4));v=(g16[2]^3-1)/(g16[2]^3-g4[2]^3);D=v*(1-v);
+P=vpt(1,1);Q=vpt(g4[2],g16[2]);R=vpt(g4[1]/t,g16[1]/t);
+U=[P,Q,R];
+deg=vector(3,i,dmap(U[i]));
+M=matrix(3,3,i,j,if(i==j,deg[i],(dmap(wadd(U[i],U[j]))-deg[i]-deg[j])/2));
+print("degree diag ",deg," Gram ",M," determinant ",matdet(M));
+print("charpol ",charpoly(M));
+print("degree and roots of numerator, denominator, and cube-class reduction of D...");
+n=numerator(D);q=denominator(D);nf=factor(n);df=factor(q);nbad=0;
+for(j=1,matsize(nf)[1],if(nf[j,2]%3,nbad+=poldegree(nf[j,1])));
+for(j=1,matsize(df)[1],if(df[j,2]%3,nbad+=poldegree(df[j,1])));
+if((poldegree(n)-poldegree(q))%3,nbad++);
+print("degrees D rational ",poldegree(n)," ",poldegree(q)," branch count ",nbad," genus ",nbad-2);
+print("val support ",vector(matsize(nf)[1],i,[poldegree(nf[i,1]),nf[i,2]]),vector(matsize(df)[1],i,[poldegree(df[i,1]),df[i,2]]));
+quit;

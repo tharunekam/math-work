@@ -1,0 +1,25 @@
+# The two known opposite directions cannot supply a fourth column on either family
+
+For every rational parameter in either signed family (k,n,m)=(−8,1,2) or (9,1,−3), suppose that the three normalized rows (1,r), (s₁,u₁), (s₂,u₂) have six distinct positive roots, sᵢ>1 and H(sᵢ)≤H(r). On each opposite curve Eᵢ with gap D=sᵢ³−1 put P=(sᵢ,−1), Q=(uᵢ,−r). Then no point of ZP+ZQ gives a new positive lower axis root x>1, x≠r, with H(x)≤H(r). This applies to every generator parameter and every integral coefficient pair simultaneously. A putative positive full extension keeping r maximal in axis height must lie outside both integral lattices. This statement allows additional rationally divisible combinations and independent points on these two curves; separate saturation certificates at three concrete seeds appear in missing_corner.md and low_index_families.md.
+
+Here and below u is the parameter of the generator (u,−1) before pivot renormalization. Since that generator is present as a physical neighbor in both families, positivity of all six roots forces the normalizing scale to be positive and u>1. Write b=log₂ H(u). Let q(T) denote the canonical ordinate height divided by log 2, and h for log₂ projective height. For a Fermat point T with signed affine root pair (U,−L), the rational ordinate is w=(U³+L³)/(U³−L³). Coprimality of the two reduced integers for U/L implies that the gcd of their sum and difference after cubing divides 2. It follows that |h(w)−3h(U/L)|≤1. The universal canonical bound on w gives 3h(U/L)−4≤q(T)≤3h(U/L)+3.
+
+For a nonconstant rational map f(u) of degree d, the checker bounds h(f) between db+e₋ and db+e₊ with exact integer intercepts. Use primitive integral homogeneous numerator and denominator forms A,B and evaluate them on primitive integer input. A lower bound on max(|A|,|B|) for a normalized real direction uses both charts on [−1,1], recursively dividing at midpoints. On each chart/subinterval the substituted variable has absolute value ≤1; whenever the absolute constant term of one component exceeds the sum of its other absolute coefficients, their difference is a certified lower bound. Three subdivisions are always made and more until this lower bound exists. The global upper bound is the larger coefficient 1-norm. The integer common gcd is bounded using the resultant and common leading coefficients followed by exact p-adic disk recursion at each resulting prime: extract the two polynomials' common p-content, then recurse only on roots of their mod-p gcd, substituting x=j+px. The infinite p-adic chart uses the reversed forms at p times the parameter. Taking binary floors and rounded-up binary upper bounds yields the intercepts. Computational input and exact integer outputs are family_all_integral.gp and family_integral.log.
+
+The specialized Gram matrix of P,Q has diagonal A=q(P), B=q(Q) and off-diagonal (C−A−B)/2, where C=q(P+Q). Bounding all three via rational group-law maps gives a lower bound lambda*b+e for its least eigenvalue. For a fourth point S=(z,−x) with H(x)≤H(r), its ordinate satisfies H(w(S))≤2H(sᵢ)³H(r)³ as proved in missing_corner.md, so q(S)≤upper*b+f using the computed height bounds on sᵢ,r.
+
+| family, row | A,B,C slopes | least eigenvalue ≥ | candidate q(S) ≤ | 4×lower > upper as soon as |
+|---|---|---|---|---|
+| k=−8, row 1 | 189,189,378 | 189b−511/2 | 381b+159 | b>1181/375 |
+| k=−8, row 2 | 192,192,360 | 180b−260 | 384b+165 | b>1205/336 |
+| k=9, row 1 | 243,243,486 | 243b−311 | 486b+195 | b>1439/486 |
+| k=9, row 2 | 243,243,486 | 243b−631/2 | 486b+195 | b>1457/486 |
+
+All four log thresholds are strictly less than 4, hence H(u)≥16 suffices. For S=aP+cQ, quadraticity now gives a²+c²<4, equivalently a²+c²≤2. The four possibilities ±P and ±Q are the known axes or have negative lower coordinate. The four remaining possibilities are ±P±Q. For each of these, the rational map u↦x has degree larger than the pivot degree. Direct bounds for these sixteen maps in family_integral.log give h(x)≥dₓb+eₓ and h(r)≤dᵣb+eᵣ, with (eᵣ−eₓ)/(dₓ−dᵣ)<2 in every row. Thus H(x)≤H(r) would force H(u)<4 for any of these four candidates. This excludes them throughout H(u)≥16.
+
+It remains to check H(u)<16. The independent direct integer specialization script family_integral_small.py includes even the larger range H(u)≤30, verifies the exact base inequalities, calculates the specialized Gram intervals and enumerates every integral pair allowed by the resulting exact norm bounds. There are ten eligible six-root specializations for the index-eight family and fourteen for index nine in the larger range. The maximal coefficient bound in all forty-eight opposite-row lattices is a²+c²≤2. Respectively 160 and 224 signed pairs were evaluated, and none gives a new single-axis root meeting positivity and height; the opposite cube test is not needed. This closes all rational parameters of the two displayed families for exactly the two integral lattices.
+
+To run from cube-research/global2:
+
+    LD_LIBRARY_PATH=../elliptic/runtime/usr/lib/x86_64-linux-gnu ../elliptic/runtime/usr/bin/gp -fq -s 384M family_all_integral.gp
+    python family_integral_small.py

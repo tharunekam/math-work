@@ -120,3 +120,76 @@ A future witness must pass exact positivity, all nine distinctness conditions, d
 Disjoint agents are working on direct opposite-curve completions of the moving index-eight and index-nine six-root families; weighted completions of the moving (1,4,16) family; and a structural search for compatible triples on the fully certified fixed rank-six weighted curve. These are active root attacks, not completed proofs. Continue from the newest branch state and avoid repeating the finite boxes above.
 
 The exact witness checker `root/verify_cube_witness.py` accepts only rational input, verifies positivity and all-nine distinctness, checks the additive identities, reindexes, clears denominators and independently checks every integer row/column sum. It emits a proposed Lean source only after a complete witness passes. No full witness has passed it in this work, and no generated source is currently an official Lean receipt.
+
+
+## Checkpoint 6 — complete generic group and new numerical directions
+
+The full cube-square target remains **unsolved**. There is still no full positive
+nine-cube witness, global impossibility proof, official Lean root acceptance,
+root submission, prize, or canonical upstream landing.
+
+### Complete results with independent review
+
+- **The entire natural (1,4,16) family is closed.** Its weighted elliptic group
+  over Q(u) has exactly rank three and a full saturated basis consisting of its
+  pivot and two known columns, with torsion Z/3. On the associated genus-1348
+  cover, an exact characteristic-19 Cartier calculation has the relevant
+  nonzero eigenvalue with algebraic multiplicity exactly three. Independent
+  implementations agree. Riemann–Hurwitz bounds every eligible section; 51
+  individually checked noncube values exclude all noncontrol points among the
+  54 residual vectors. No rational-function section completes the natural
+  family. See [full group](highrank_next/generic-rank-1416.md),
+  [all-index argument](highrank_next/all-index-1416.md), and
+  [independent audit](algebra4/function_field_audit.md).
+- **Rational reparametrization cannot add division points in this span.** An
+  independent section gained on a cover, or an isolated numerical parameter,
+  remains possible. See [division proof](highrank_next/basechange-saturation.md).
+- **Moving index-eight/nine opposite lattices are closed at all parameter
+  heights under the marked maximum-height condition.** Both integral point
+  coefficients are unrestricted. Ten concrete third-gap curves additionally
+  have their whole rank-two groups recovered and every height-eligible point
+  checked. The root independently reproduced all ten rank upper bounds with
+  separate 3-isogeny matrices. See [moving proof](global2/family_lattice_obstruction.md),
+  [complete ten groups](global2/third_gap_full.md), and
+  [independent rank review](root/third-gap-review.md). A larger new axis can
+  escape the stated marked-height condition.
+- **Structural point replication is restricted.** The marked genus-ten column
+  curve has trivial rational automorphism group whenever it has a nonbranch
+  rational point. Every rational family of full nondegenerate grids has
+  projective image dimension at most two. See
+  [automorphisms](algebra3/branch_symmetry.md),
+  [review](root/marked-curve-symmetry-review.md), and
+  [dimension proof](highrank_next/threefold-obstruction.md).
+
+### Precisely scoped constructions and searches
+
+The fixed rank-six seed was subjected to all marked residual planes, quadrics,
+and cubics uniquely determined by contact at its three rational points and
+four quadratic marking orbits: 23, 742, and 10,057 sections. All residual
+rational projections were exactly lifted; none yields a new rational column.
+These are all-height residual calculations for the specified sections, not a
+rational-point classification. See [construction](algebra3/residual_construction.md).
+
+The selected cubic-field elliptic quotient has certified rational rank zero,
+but its trace-zero surface contains the original curve and the local closure
+of the known subgroup. The rank comparison alone therefore does not give a
+complete Chabauty calculation. Its exact coefficient search covers
+1,200,120,003 triples, leaving only seven known/boundary controls. An attempted
+external rank calculation was blocked by automatic approval review and
+produced no mathematical result. See [trace-zero analysis](algebra4/cubic_tracezero.md).
+
+Boyer's published eight-cube near-solution supplies another complete rank-four
+ambient group. All 214,358,881 vectors in its full-basis box [-60,60]^4 leave
+only the identity and two original rows. An independent unfiltered 625-vector
+control and exact rational lifting agree. The infinite group is not exhausted.
+See [Boyer core and receipts](root/eight-cube-boyer/README.md).
+
+### Current constructive work
+
+The next work uses complete rank-one-by-rank-two groups on two four-root cores,
+allowing both added directions to vary without the marked height restriction;
+and examines rational base changes of the (1,4,16) family for genuinely new
+independent sections. Work after this snapshot is in global_after6 and
+highrank_after6, with review kept separate. Read live STATE.json before
+assuming a task is available. No previously closed family or finite box should
+be silently rerun as new progress.

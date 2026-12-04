@@ -1,0 +1,20 @@
+\\ Two known rank-two sections on each opposite gap of a cyclic three-row family.
+neg(P)=[P[1],-P[2]];
+add(P,Q)={
+    if(P==[0],return(Q));if(Q==[0],return(P));
+    if(P[1]==Q[1]&&P[2]==-Q[2],return([0]));
+    my(l=if(P==Q,3*P[1]^2/(2*P[2]),(Q[2]-P[2])/(Q[1]-P[1])));
+    my(x3=l^2-P[1]-Q[1]);return([x3,l*(P[1]-x3)-P[2]]);
+};
+mul(P,n)={
+    if(n<0,return(mul(neg(P),-n)));
+    my(V=[0]);while(n,if(n%2,V=add(V,P));n=n\2;if(n,P=add(P,P)));V;
+};
+W(a,b,d)=[12*d/(a+b),36*d*(a-b)/(a+b)];
+roots(P,d)=[(P[2]-36*d)/(6*P[1]),(P[2]+36*d)/(6*P[1])];
+mksections(P,Q,d,inds)={
+    my(S=vector(#inds));for(i=1,#inds,
+        my(c=inds[i],R=add(mul(P,c[1]),mul(Q,c[2])));
+        if(R!=[0],S[i]=roots(R,d)););
+    S;
+};

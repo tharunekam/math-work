@@ -1,0 +1,63 @@
+\\ Construct residual divisors with unbounded coordinate height on the fixed positive 3367 curve.
+default(parisizemax,768000000);
+a=-721/729; b=35208/729;
+known=[[1,1,0],[2/9,33/9,1],[15/16,34/16,9/16]];
+root3(q)={my(s);if(!ispower(abs(q),3,&s),return([]));sign(q)*s;};
+restrict1(B,row)={
+  my(h=row*B,N=matsize(B)[2],p=0);
+  for(j=1,N,if(h[j],p=j;break));
+  if(!p,return(B));
+  my(C=matrix(matsize(B)[1],N-1),j0=0);
+  for(j=1,N,if(j!=p,j0++;my(v=B[,j]*h[p]-B[,p]*h[j]);C[,j0]=v/content(v)));
+  C;
+};
+go(d)={
+  my(mon=List(),N,D=9*d,jets=vector(3),exp,sections=Map(),cur=Set([]),extraroots=0,triv=0,matches=0,degmax=0,contact=0);
+  for(i=0,min(d,2),for(j=0,min(d-i,2),for(h=0,d-i-j,listput(mon,[i,j,h]))));
+  mon=Vec(mon);N=#mon;
+  for(p=1,3,
+    my([rr,ss,tt]=known[p],u=tt+z+O(z^(D+1)),r=rr*((1+a*u^3)/rr^3)^(1/3),s=ss*((1+b*u^3)/ss^3)^(1/3));
+    my(fs=vector(N,i,r^mon[i][1]*s^mon[i][2]*u^mon[i][3]));
+    jets[p]=matrix(D+1,N,i,j,polcoef(fs[j],i-1,z));
+  );
+  my(E1=matid(N),I=[x,y,t]);
+  for(i=0,D,
+    if(matsize(E1)[2]==0,break);
+    my(E2=E1);
+    for(j=0,D-i,
+      if(matsize(E2)[2]==0,break);
+      my(E3=E2);
+      for(k=0,D-i-j,
+        my(dims=matsize(E3)[2]);
+        if(dims==0,break);
+        if(dims==1,
+          my(c=E3[,1]);c=c/content(c);for(h=1,N,if(c[h],c*=sign(c[h]);break));
+          if(mapisdefined(sections,c),break);
+          mapput(sections,c,1);
+          my(f=sum(h=1,N,c[h]*x^mon[h][1]*y^mon[h][2]*t^mon[h][3]));
+          my(g=polresultant(y^3-1-b*t^3,f,y));g=polresultant(x^3-1-a*t^3,g,x);
+          if(!g,error("zero norm"));
+          degmax=max(degmax,poldegree(g,t));contact=max(contact,i+j+k);
+          my(ks=nfroots(,g));triv+=#ks;
+          foreach(ks,h,
+            if(setsearch(Set([0,1,9/16]),h),next);
+            extraroots++;my(r=root3(1+a*h^3),s=root3(1+b*h^3));
+            if(type(r)=="t_VEC"||type(s)=="t_VEC",next);
+            if(substvec(f,[x,y,t],[r,s,h])!=0,next);
+            matches++;cur=setunion(cur,Set([[r,s,h]]));
+            print("NEW RATIONAL COLUMN ",[r,s,h]," deg=",d," contact ",[i,j,k]);
+          );
+          break;
+        );
+        E3=restrict1(E3,jets[3][k+1,]);
+      );
+      E2=restrict1(E2,jets[2][j+1,]);
+    );
+    E1=restrict1(E1,jets[1][i+1,]);
+  );
+  print("degree ",d," section dimension ",N," distinct forced sections ",#Vec(sections)," maximal total imposed contact ",contact," largest norm degree ",degmax," all distinct rational parameter roots per section summed ",triv," outside known parameters ",extraroots," new rational columns ",cur);
+};
+go(1);
+go(2);
+go(3);
+quit;
