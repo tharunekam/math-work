@@ -1,0 +1,33 @@
+--- hosted-lean-bridges-v11/derived/PatternNormalization35Review.lean
++++ c3333-pattern-final-normalization-repair-v1/PatternNormalization35Review.lean
+@@ -47,7 +47,9 @@
+     IsPacking 35 (normalizeFamily i F) ∧ (normalizeFamily i F).card = F.card ∧
+       (holes 35 (normalizeFamily i F)).card = (holes 35 F).card := by
+   by_cases selected : i ∈ representatives
+-  · simp only [normalizeFamily, if_pos selected]
++  · have unchanged : normalizeFamily i F = F := by
++      simp only [normalizeFamily, if_pos selected]
++    rw [unchanged]
+     exact ⟨packing, rfl, rfl⟩
+   · simp only [normalizeFamily, if_neg selected]
+     exact PhysicalSymmetryReview.transpose_preserves packing
+@@ -83,8 +85,8 @@
+     normalizeIndex_mem j, normalizeFamily_pattern j F catalog_j⟩
+ 
+ /-- Physical meaning of a positive NW pattern flag, without auxiliary variables. -/
+-def patternFlagValue (F : Family) (variable : ℕ) : Prop :=
+-  ∃ i : PatternIndex, flag i = variable ∧ nwHoles F = pattern i
++def patternFlagValue (F : Family) (flagId : ℕ) : Prop :=
++  ∃ i : PatternIndex, flag i = flagId ∧ nwHoles F = pattern i
+ 
+ /-- The saved 329 positive literals have a true member for an oriented physical
+ witness. This does not assert a syntactic automorphism or full CNF extension. -/
+@@ -94,7 +96,7 @@
+       (G = F ∨ G = PhysicalSymmetryReview.mapFamily PhysicalSymmetryReview.transposeCell F) ∧
+       IsPacking 35 G ∧ G.card = F.card ∧
+       (holes 35 G).card = (holes 35 F).card ∧ C3333 G ∧
+-      ∃ variable ∈ representativeFlags, patternFlagValue G variable := by
++      ∃ flagId ∈ representativeFlags, patternFlagValue G flagId := by
+   obtain ⟨G, i, choice, legal, tiles, holes_count, budgets, selected, meaning⟩ :=
+     physical_pattern_normalization F packing counts catalog_member
+   exact ⟨G, choice, legal, tiles, holes_count, budgets,

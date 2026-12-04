@@ -1,0 +1,74 @@
+{
+  "kind": "independent_mathematical_and_executable_review",
+  "soundness_review_passed": true,
+  "scripts": [
+    {
+      "path": "c3333-corner-cap3-bridge-v1/verify.py",
+      "bytes": 4975,
+      "sha256": "ed6dbc71de8dbe6d4c26d09e7f9027de83b9bc42fe1b874bbf01288c89665e37"
+    },
+    {
+      "path": "c3333-corner-catalog-bridge-v1/check_positive_lrat.py",
+      "bytes": 3037,
+      "sha256": "072e9815e6257824dbcd053b663929db553b04e50ded606b9e876677d4b2b6e0"
+    }
+  ],
+  "replayed_receipts": [
+    {
+      "path": "c3333-corner-cap3-bridge-v1/VERIFIED.json",
+      "bytes": 1858,
+      "sha256": "3b33fbbd5ebe0f1ba3010e65736c31dfecad3cd82407e6cfee46e27314390e19"
+    },
+    {
+      "path": "c3333-corner-catalog-bridge-v1/REFUTATION.json",
+      "bytes": 565,
+      "sha256": "1203a2ecf0304ee97d91be52aef47d4d4c25367c250cc184dad3ae5be8b4ea2e"
+    }
+  ],
+  "both_independent_executions_matched_receipts_byte_for_byte": true,
+  "other_support_inspected": [
+    {
+      "path": "c3333-catalog-review/source/audit.py",
+      "bytes": 6145,
+      "sha256": "7029c1b20d54ccbe325778a9212ae41b3913eb013c90482c355d46781d2b3ce9"
+    },
+    {
+      "path": "c3333-corner-blocker-bridge-v1/replay.py",
+      "bytes": 8319,
+      "sha256": "be6220eb1a0bc5c8aee9428869de888f45e64d0d4e6a7199d34f0233514f3287"
+    }
+  ],
+  "cap_projection": "The seven-literal truth input to choices is the hole bit and the two triples of flags. Each stage reads only its predecessor flags. Merging prefixes by the saturated count and last mask therefore preserves all continuations. No reachable mask attains the absorbing count 4. For every <=3 hole prefix and every allowed next bit, the verified threshold masks provide an explicit satisfying transition, including the first row. This proves completeness for individual vectors, not just existence of one vector of each size.",
+  "positive_refutation": "Negating each proposed clause supplies the initial partial assignment. Each positive live hint must have exactly one unset literal with all others false, until the last all-false conflict. Induction on insertions proves each derived clause is entailed by the original database. Arbitrary deletion of live clauses preserves this invariant. The deletion record label does not affect logical soundness. A derived empty clause certifies inconsistency even if subsequently deleted. The restricted checker may reject other valid proof formats, but its accepted steps here are sound.",
+  "saved_refutation": {
+    "input_sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839",
+    "lrat_sha256": "cf02ae24978ef32d7808d20ee6757ee9ac489f734fa608b233b90973a06a2cce",
+    "derived_clauses": 19836,
+    "checked_positive_hints": 1183030,
+    "unit_propagations": 1163194,
+    "deleted_clause_ids": 75965,
+    "empty_clause_ids": [
+      95902
+    ]
+  },
+  "row_partition": [
+    [
+      1,
+      53840
+    ],
+    [
+      53841,
+      55857
+    ],
+    [
+      55858,
+      56519
+    ]
+  ],
+  "composition": "Choose physically present full footprints, including those crossing the corner boundary; set a hole bit exactly on an uncovered NW cell. Coverage and pairwise whole-board disjointness establish the incidence rows. Three holes admit the canonical prefix flags. If the hole set misses all enumerated triples, each triple has an absent member, while each of the four exactly-two blockers has either an absent listed hole or a third outside hole. The resulting assignment would satisfy all three contiguous row ranges of the original refuted CNF.",
+  "remaining_kernel_work": "Formalize the physical model against the exact enumerated rows and apply a kernel-checked replay of the certificate with original clause IDs. This yields the proposed NW catalog lemma; it does not discharge every clause or budget orbit of the full problem.",
+  "new_lean_proof": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "remote_operations": false
+}
