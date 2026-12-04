@@ -1,11 +1,17 @@
 # Exact inscribed polygon certificates
 
-Status: drafted, awaiting Lean kernel check. No theorem completion or solver infeasibility is claimed.
+Current appendix: 961532582c749557754a7c49eaa261df52d5e082. Current standalone: 8b83b0f993831bd2cee4d525445c0d5bb7943ca7. The standalone includes generic theorem source43059bd0aad53fd7887591d4672a5779b6c98dc6.
 
-The source exposes VegaSparseHalfCertificate.Disk8.Facets and Disk8.norm_of_facets, and the corresponding Disk32 names. The facet predicates use exactly the normalized integer inequalities A*k_u+B*k_v<=C supplied by the solver. The finite normalization theorem proves a positive exact multiplier identifying each normalized inequality with the determinant-based geometric facet. The generic polygon theorem then gives u^2+v^2<=2/25 for nonnegative u,v satisfying all facets.
+## Verification status
 
-Disk32 copies all 33 rational vertices and all 32 normalized facets from immutable catalog2de4733977c405c5e4c232ad644a02dba4165692. Disk8 uses vertices0,4,...,32 and independently recomputes normalized facets. Both use radius7071/25000; all vertex squared norms equal49999041/625000000<2/25. An independent BigInt fraction replay checked each coordinate, all normalization identities, positive scales, and exact agreement of all32 source facets.
+The generic polygon theorem passed hosted run47413349068/job145322454560. In the first combined finite-data check47414662447/job145327064961, Disk8.norm_of_facets printed only propext, Classical.choice and Quot.sound. The combined file exited1 because Disk32.normalization exhausted its default200000 heartbeats and the separate motif catalog had compilation errors. This is not reported as a clean combined-file acceptance.
 
-The standalone source includes the generic theorem source43059bd0aad53fd7887591d4672a5779b6c98dc6. The appendix contains only finite data and its proofs, intended for integration after that generic source. All finite Lean checks use interval_cases and norm_num; the only symbolic rescaling step is multiplication by a proved positive scalar.
+The current source addresses the concrete Disk32 failure with a local maxHeartbeats2000000 option on that one finite normalization theorem. Its new kernel result is pending. All p/q/scale definitions are explicitly noncomputable to allow real division. These repairs change neither numerical data nor theorem signatures.
 
-Source appendix blob09210fb8ca4cc5f83f77df79fe189c215bb517c6; standalone blob0cd70ccec42643c6244899e9381cad5bfad4ea8f; rational data provenance blob117c0da353491340cff4b9dbb1edea7a610efeb9. These have been sent to the parent and proof sibling for hosted verification.
+## Exact interfaces and data
+
+VegaSparseHalfCertificate.Disk8.Facets and Disk8.norm_of_facets (and their Disk32 equivalents) use exactly the normalized integer half-plane guards A_k*u+B_k*v<=C_k. The normalization theorem proves a positive exact scalar identifying each guard with its raw determinant facet. Given u,v>=0 and all facets, the generic polygon theorem yields u^2+v^2<=2/25.
+
+Disk32 copies all33 rational vertices and all32 normalized facets from catalog2de4733977c405c5e4c232ad644a02dba4165692. Disk8 uses vertices0,4,...,32 and recomputes its8 normalized facets. Both use radius7071/25000. All vertex squared norms equal49999041/625000000<2/25. Independent exact BigInt arithmetic checked every normalization identity, positive scale, squared norm and source-facet match. The finite Lean proofs use interval_cases/norm_num, with only a symbolic positive-multiplication step after normalization.
+
+The original rational provenance file is immutable evidence of the unchanged numbers. Diagnostic and status JSON files identify current source and kernel-check boundaries.

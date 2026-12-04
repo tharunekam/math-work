@@ -503,6 +503,7 @@ theorem vertex_norm (k : ℕ) (hk : k ≤ 32) :
     (p k)^2+(q k)^2 ≤ (2 : ℝ)/25 := by
   interval_cases k <;> norm_num [p, q]
 
+set_option maxHeartbeats 2000000 in
 theorem normalization (k : ℕ) (hk : k < 32) :
     0 < scale k ∧ 0 < C k ∧
       q (k+1)-q k = scale k*A k ∧
