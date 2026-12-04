@@ -1,0 +1,11 @@
+# Independent review of the offset extensions
+
+The root integrator reviewed `independent-attack/exact-offsets.md`, separately from its author.
+
+The prime-valued extension uses Iwaniec, *Primes represented by quadratic polynomials in two variables*, Acta Arithmetica24 (1974), Theorem1(ii), primary source https://matwbn.icm.edu.pl/ksiazki/aa/aa24/aa2451.pdf. The root retrieved the original theorem and checked its hypotheses: a primitive integral quadratic polynomial, irreducibility over the rationals, essential dependence on two variables, arbitrarily large odd values, nonzero large discriminant, and nonsquare small discriminant.
+
+For F(X,Y)=s+(MX+x0)^2+(MY+y0)^2, the prescribed constant is coprime to M, so the coefficient gcd is one. The positive definite rank-two leading form excludes rational affine factors and supplies independent partial derivatives. All values are7 modulo8, and values along Y=0 are unbounded. The discriminants are exactly −4M^4 and −4M^4s. Each excluded offset t has residual congruent to q_t modulo q_t²; the chosen offset s has an explicit norm residual. Thus the prime conclusion is correct for each FIXED s and finite excluded menu. Its implied constant depends on that data. It makes no claim about every prime.
+
+The41/100 extremal ratio also checks. Every eligible individual term below a number7 modulo8 is at least one below it and can be paired with1. If all such terms are below41n/100, the largest9-power A must satisfy4A>n and A>n/4. A suitable second term V is above4n/25 and below41n/100, so A+V is a valid offset in(41n/100,82n/100). For sharpness, irrationality of log9/log25 supplies scales4·9^k and25^h with ratio tending to1. The fixed congruence quadratic provides represented n just below their minimum, with relative gap tending to zero. Then all eligible offsets are at most9^k+4·25^(h−1), giving the upper limit41/100. The least successful offset s can be kept fixed throughout. Primality is not asserted for this sharpness sequence.
+
+These are reviewed ordinary mathematical arguments, not Lean-checked declarations. No historical novelty or solution of the full Sun conjecture is claimed. They reinforce the precise distinction between existence on constructed infinite sequences and existence at every prescribed input.

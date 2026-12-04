@@ -1,0 +1,52 @@
+# W25 continuation: exact full target remains open
+
+## Authoritative status
+
+Target: OeisA308734.conjecture, aliases mo-334474 / oeis-a308734.  
+Worker branch: research/math-fleet/w25 in tharunekam/math-work.  
+Prior run: completion-support-3dc47d81-20261204, operations generation1.  
+Status: IN_PROGRESS. No complete proof, official checker acceptance, root submission PR, upstream merge, or prize award exists from this work.
+
+Read the current agent-operations and math-fleet-control registries before doing work. The registry, not this note, determines ownership. The foreground owner continues research. Any scheduled continuation must yield while its lease is live; a future release will identify an immutable checkpoint in the authoritative registry. A successor must use a new public run ID and obtain the next generation through the unchanged planner and CAS protocol. Preserve every other owner's active branch and publication intent.
+
+An hourly continuation task for this exact target is enabled, with live-owner guards and no routine status notifications. This is a configured schedule, not a claim that a future proof or merge is guaranteed. At an execution boundary save substantive edits and release the research lease with the immutable checkpoint so the next run can resume. Do not mark the full target READY_FOR_PUBLISH until its exact statement is proved and checked.
+
+## Complete Lean packet
+
+The four source modules under formal/ compiled at math-work commit22da630edb0ad5e49fe3517693910bca8e52da91 in run47286518860 / job144884383619. All four compile logs are empty. All10 named axiom audits allow only propext, Classical.choice and Quot.sound. The raw receipt SHA256 is faf64d5017ac7b7cf1aaf1c2aba33ae113f72da88c6635e958b3d88e0775c426. Exact logs, downloaded artifact text, invocation, replay verifier and independent source review are in verification/.
+
+- FourAdic: four correct descent and boundary results, including A(8m) iff A(2m); it does not assert A(4n) iff A(n) without the odd branch.
+- WitnessCheck: three sound and complete finite witness-certificate results.
+- PrimeSquareLift: a unit norm can be realized modulo an odd prime while avoiding a prescribed lift modulo its square.
+- OffsetBarrier: for every B there is an actually represented n>B, n≡7(mod8), with no binary-square residual at any offset≤B. Every representation of that n needs a restricted-square offset>B.
+
+The complete original target still has one unresolved sorry in the starter. The four checked auxiliary sources have none and do not depend on the registered conjecture's unfinished proof.
+
+## Precise unresolved obligation
+
+The original predicate is
+n=(2^a*3^b)^2+(2^c*5^d)^2+x^2+y^2
+with all six variables natural. It must hold for every n>1, or an actual counterexample must be proved.
+
+The accepted R1/H1 two-square criterion is already known. R1/H2 still contains the central existence problem. At n≡7(mod8), exactly three offset shapes remain:9^b+25^d,4·9^b+25^d,9^b+4·25^d. None of the recorded density, finite-prime, finite-search, local or orbit results establishes a successful offset for every n.
+
+A concrete analytic route is the exact signed bilinear divisor expression in analytic/bilinear-pointwise.md. Its displayed uniform one-sided positive margin, with an effective threshold and finite bridge, would suffice on every primitive class. It has not been proved.
+
+A distinct constructive route is coefficient positivity for the exact series in generating-functions/POSITIVE_DISSECTIONS.md. Its mod8 decomposition and pinned3-adic recursion are correct. Closing the unit residuals or preserving all decimation phases is still unresolved. All34 simple radix9/25 monotonicity assertions failed exact tests.
+
+## Reuse and avoid repetition
+
+Read PROGRESS.md and the source manifest, then the relevant lane note. The complete finite search/certificate and exact rejected strategies are already archived.
+
+- The1M offset certificate and96 targeted60-bit finalists were independently verified; neither is a root counterexample.
+- Fixed affine transfer, universal Hadamard descent, pair rotations and several roughness-reducing orbit rules have precise counterexamples.
+- The proposed shell coupling constant1/10 is false at97100444839, which nevertheless has512 signed ordered target representations.
+- Actual local factors do not multiply independently across shared exponent periods: at n31 modulo63 the coupled density is17/63 and the marginal product58/189.
+- The conditional2^k exponent-box avoidance theorem assumes an existing all-unit solution for a specified finite prime set. Even-valuation solutions need not be units. Uncontrolled new and intermediate primes remain the global issue.
+- Ordinary mathematical arguments give positive-density and prescribed-minimum-offset sequences, including infinitely many primes via Iwaniec. They are not new Lean declarations or full-root solutions.
+
+The07:31UTC closure audit found no new review/CI/conflict repair on upstream PR179759 or189032, and no unowned ready handoff. Their existing publishers retain responsibility. Do not recreate them.
+
+## Publication after an actual full solution
+
+Refresh exact upstream main and toolchain. Verify the exact registered theorem with no sorry/admit/native_decide/custom axioms, preserve the full official receipt, and independently review the same bytes. Create a clean submission branch from lefttosolve2/open-math-agents:main, push only required submission files to tharunekam/open-math-agents, and open a [batch] PR targeting upstream main. Reconcile after any502/timeout before retrying. If fork writes remain unavailable, save a complete READY_FOR_PUBLISH packet for the existing CLI publisher. Record completion only after verifying the same proof on canonical upstream main.

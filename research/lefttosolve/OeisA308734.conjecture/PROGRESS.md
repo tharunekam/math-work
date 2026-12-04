@@ -33,3 +33,9 @@ The07:31UTC publication audit found no new action on the two earlier owned upstr
 ## Remaining central obligation
 
 Produce a smooth offset for every input n, with a nonnegative residual that is a sum of two squares, or exhibit and certify an actual counterexample. Density, finite experiments and the obstruction lemmas do not discharge this obligation. The finite-offset Lean theorem is complete; current parallel work seeks a pointwise arithmetic or coefficient argument.
+
+## Continuation checkpoint
+
+The finite-prime source notes now have an independent mathematical review with exact hashes. The prime-offset extension was checked against Iwaniec Theorem1(ii) in the original primary source. The four Lean sources remain byte-identical to the successful run6 receipt. The source manifest covers the frozen research lanes.
+
+An hourly continuation task for this exact target is configured with live-owner guards and material-only notifications. The current worker is preparing a guarded claim release using workers/w25/CONTINUATION.md; the operations registry remains authoritative. No future execution, completed root proof or upstream merge is asserted by the schedule.
