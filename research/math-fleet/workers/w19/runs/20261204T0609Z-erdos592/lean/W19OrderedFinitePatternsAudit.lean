@@ -1,0 +1,3 @@
+import W19OrderedFinitePatterns
+#print axioms W19OrderedFinitePatterns.assemble
+#print axioms W19OrderedFinitePatterns.pentagons

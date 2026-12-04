@@ -406,6 +406,10 @@ An exploratory search then checked the next seven/six-cut layer of 177,147 stati
 
 `W19SharedSeed.flatFamilyTriangle` proves all games with X=1ⁿ++12321 and Y=1ⁿ++1111. The n=0 case uses a 21-move witness, and the n=1 case has a 27-move witness beginning with a shared leaf on each of the three owners, which supports arbitrarily many additional matching unit gaps. `W19UnitPrefixGraft` proves the general extension. These are uniform physical game results for their specified families. Mixed profiles in general remain open. Hosted run 47337178814 on 3b9c91fe independently passed its four earlier roots, 217 source inputs and 221 commands. The five-root hosted request in this commit adds the new seven/six theorem, universal bicliques, countable pentagon books and the shared-start results.
 
+## Countably many mutually anticomplete induced pentagons
+
+`W19OrderedFinitePatterns.assemble` upgrades any prescribed sequence of finite graph patterns recurring in every full suborder to a single sequence of actual induced copies. Every vertex in a later block is strictly larger than every vertex in each earlier block, and every cross-block adjacency is absent. Each block can be required to lie above its own prescribed ordinal floor. The proof uses finite avoidance and additively indecomposable order type to retain a full suborder at every finite stage. `pentagons` applies the result in any countable host of type ω^(ω^γ) with γ nonzero, within any full suborder of a triangle-free graph lacking a full independent copy there. This gives a countably infinite induced family of pentagons even when the floors run cofinally through the host. The earlier common-edge book is a separate construction.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
