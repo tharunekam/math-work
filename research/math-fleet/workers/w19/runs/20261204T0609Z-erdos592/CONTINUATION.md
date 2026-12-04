@@ -378,6 +378,10 @@ Run w19-20261204-1237 obtained operations generation six using expected-parent u
 
 The independent hosted run 47334495027 on 59c6f0188dd0eb1a0675f9b7364ab804adbd5ade completed 226 commands across 222 source inputs. Its exact root set included W19SixCutCountergraph, W19PentagonCommonRanks and W19MixedInsideBCOpening. The narrower 47335219234 queued request was superseded by the six-root 47335778533 replay, which started before this new request.
 
+## The ordered biclique and anchored pentagon conclusions now hold in every Lean universe
+
+For every countable nonzero γ : Ordinal.{u}, let α = ω^(ω^γ). `W19UniverseGuardRanks.countable_exponent` forces a finite tuple of any size whose joint internal common-neighbor order type exceeds any specified proper θ, inside every suborder of type at least α without an independent α-copy. The ambient well-order may be uncountable. `W19UniversalBicliques.alternative` turns this into ordered induced complete bipartite graphs for triangle-free hosts. `W19UniversalBicliques.anchored` produces one physical edge u,v in any putative canonical countergraph on a full suborder and, for every k and proper δ, a K(k,δ) whose **every vertex, on both sides**, is opposite u,v in an induced pentagon wholly inside the suborder. These statements preserve the universe parameter of the original upstream problem. The remaining problem is to use obstruction-specific structure to force the incompatible branches to cohere, or to construct a genuine countergraph. All ten new declarations pass the native compiler and standard-axiom audit.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
