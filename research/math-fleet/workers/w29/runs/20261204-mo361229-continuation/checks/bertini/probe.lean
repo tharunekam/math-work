@@ -1551,9 +1551,9 @@ private theorem toLinearMap_map_id_eq_lTensor {R S A B D : Type*} [CommRing R] [
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 400000 in
+set_option maxHeartbeats 1500000 in
 
-set_option synthInstance.maxHeartbeats 50000 in
+set_option synthInstance.maxHeartbeats 200000 in
 
 theorem perfectBase_fg_assemble
     (Ls : Type uLs) [Field Ls] (Ebar : Type uEbar) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
@@ -1571,8 +1571,7 @@ theorem perfectBase_fg_assemble
   let g2 := gM.comp estar.symm.toAlgHom
   have : IsDomain (Ebar ⊗[P] L') := hdom
   have hBirr : IrreducibleSpace (PrimeSpectrum (Ebar ⊗[P] L')) := PrimeSpectrum.irreducibleSpace
-  have hgMeq : gM.toLinearMap = LinearMap.lTensor Ebar g.toLinearMap :=
-    toLinearMap_map_id_eq_lTensor g
+  have hgMeq : gM.toLinearMap = LinearMap.lTensor Ebar g.toLinearMap := rfl
   have hgMsurj : Function.Surjective gM := by
     change Function.Surjective gM.toLinearMap
     rw [hgMeq]
@@ -2458,6 +2457,7 @@ private noncomputable def tensorProductPolynomialRingEquiv (k K Ω : Type u) [Fi
           (Algebra.TensorProduct.cancelBaseChange k k[X] k[X] Ω K))).toRingEquiv).trans
     (Algebra.TensorProduct.comm k Ω K).toRingEquiv
 
+set_option maxHeartbeats 3000000 in
 private theorem isPrime_nilradical_tensorProduct_ratFunc_iff (k K Ω : Type u) [Field k] [Field K]
     [Algebra k K] [Field Ω] [Algebra k Ω] [Algebra k⟮X⟯ Ω] [IsScalarTower k k⟮X⟯ Ω] :
     (nilradical (K ⊗[k] Ω)).IsPrime ↔ (nilradical (K⟮X⟯ ⊗[k⟮X⟯] Ω)).IsPrime := by
@@ -2467,13 +2467,21 @@ private theorem isPrime_nilradical_tensorProduct_ratFunc_iff (k K Ω : Type u) [
     rw [RingHom.algebraMap_toAlgebra]
     simp [IsScalarTower.algebraMap_apply k k⟮X⟯ Ω]
   have _ : Module.Flat k[X] Ω := Module.Flat.trans k[X] k⟮X⟯ Ω
+  have hloc : IsLocalization
+      (Algebra.algebraMapSubmonoid (K[X] ⊗[k[X]] Ω) (nonZeroDivisors K[X]))
+      ((K[X] ⊗[k[X]] Ω) ⊗[K[X]] K⟮X⟯) :=
+    IsLocalization.tensor K⟮X⟯ (nonZeroDivisors K[X])
+  have hregular : Algebra.algebraMapSubmonoid (K[X] ⊗[k[X]] Ω)
+      (nonZeroDivisors K[X]) ≤ nonZeroDivisors (K[X] ⊗[k[X]] Ω) :=
+    algebraMapSubmonoid_nonZeroDivisors_le (R := K[X]) (S := K[X] ⊗[k[X]] Ω)
   calc (nilradical (K ⊗[k] Ω)).IsPrime
       ↔ (nilradical (K[X] ⊗[k[X]] Ω)).IsPrime :=
         (isPrime_nilradical_congr (tensorProductPolynomialRingEquiv k K Ω)).symm
     _ ↔ (nilradical ((K[X] ⊗[k[X]] Ω) ⊗[K[X]] K⟮X⟯)).IsPrime :=
         isPrime_nilradical_iff_of_isLocalization
+          (A := K[X] ⊗[k[X]] Ω) (B := (K[X] ⊗[k[X]] Ω) ⊗[K[X]] K⟮X⟯)
           (Algebra.algebraMapSubmonoid (K[X] ⊗[k[X]] Ω) (nonZeroDivisors K[X]))
-          algebraMapSubmonoid_nonZeroDivisors_le
+          hregular
     _ ↔ (nilradical (K⟮X⟯ ⊗[k[X]] Ω)).IsPrime :=
         isPrime_nilradical_congr
           ((Algebra.TensorProduct.comm K[X] (K[X] ⊗[k[X]] Ω) K⟮X⟯).toRingEquiv.trans
@@ -3639,6 +3647,7 @@ private theorem isSeparable_of_le
   have : IsScalarTower L M E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   exact hz.tower_top M
 
+set_option maxHeartbeats 3000000 in
 private theorem mem_adjoin_of_isSeparable_of_transcendental
     {F E : Type u} [Field F] [Field E] [Algebra F E]
     (L : IntermediateField F E) (hL : Algebra.IsGeometricallyIrreducible F L)
@@ -3650,11 +3659,13 @@ private theorem mem_adjoin_of_isSeparable_of_transcendental
   let M := IntermediateField.adjoin (IntermediateField.adjoin F {t})
     (Set.range (algebraMap L E))
   have hM : Algebra.IsGeometricallyIrreducible (IntermediateField.adjoin F {t}) M :=
-    AlgebraicGeometry.geometricallyIrreducible_specMap_adjoin_of_transcendental ht
+    AlgebraicGeometry.geometricallyIrreducible_specMap_adjoin_of_transcendental
+      (M := F) (L := L) (K := E) ht
   let z' : M := ⟨z, hzL⟩
   have hz' : IsSeparable (IntermediateField.adjoin F {t}) z' :=
     hz.of_algHom _ M.val
-  obtain ⟨a, ha⟩ := mem_range_of_isSeparable hM hz'
+  obtain ⟨a, ha⟩ := mem_range_of_isSeparable
+    (F := IntermediateField.adjoin F {t}) (E := M) hM hz'
   exact (show (a : E) = z from congrArg (fun q : M ↦ (q : E)) ha) ▸ a.property
 
 private theorem self_mem_adjoin_adjoin {F E : Type u} [Field F] [Field E] [Algebra F E]
