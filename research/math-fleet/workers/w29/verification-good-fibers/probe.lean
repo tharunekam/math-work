@@ -636,7 +636,6 @@ namespace ProfiniteDomainResearch
 
 open OMA.S_mo_361229
 
-/-- The canonical map to the registered compatible-family completion. -/
 def toCompletion (R : Type) [CommRing R] : R →+* profCompl R where
   toFun r := ⟨fun I => Ideal.Quotient.mk I.1 r, by
     intro I J h
@@ -654,53 +653,6 @@ def projection (R : Type) [CommRing R] (I : FinIdeal R) : profCompl R →+* R �
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem projection_toCompletion (R : Type) [CommRing R] (I : FinIdeal R) (r : R) :
-    projection R I (toCompletion R r) = Ideal.Quotient.mk I.1 r := rfl
-
-def zeroFiniteIdeal (R : Type) [CommRing R] [Finite R] : FinIdeal R :=
-  ⟨⊥, Finite.of_surjective (Ideal.Quotient.mk (⊥ : Ideal R)) Ideal.Quotient.mk_surjective⟩
-
-def fromFiniteCompletion (R : Type) [CommRing R] [Finite R] : profCompl R →+* R :=
-  (RingEquiv.quotientBot R).toRingHom.comp (projection R (zeroFiniteIdeal R))
-
-theorem fromFiniteCompletion_toCompletion (R : Type) [CommRing R] [Finite R] (r : R) :
-    fromFiniteCompletion R (toCompletion R r) = r := by
-  exact RingEquiv.quotientBot_mk r
-
-theorem toCompletion_fromFiniteCompletion (R : Type) [CommRing R] [Finite R]
-    (f : profCompl R) : toCompletion R (fromFiniteCompletion R f) = f := by
-  apply Subtype.ext
-  funext I
-  change Ideal.Quotient.mk I.1 ((RingEquiv.quotientBot R) (f.1 (zeroFiniteIdeal R))) = f.1 I
-  have hquot (x : R ⧸ (⊥ : Ideal R)) :
-      Ideal.Quotient.mk I.1 ((RingEquiv.quotientBot R) x) =
-        Ideal.Quotient.factor (bot_le : (⊥ : Ideal R) ≤ I.1) x := by
-    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
-    rfl
-  exact (hquot (f.1 (zeroFiniteIdeal R))).trans (f.2 (zeroFiniteIdeal R) I bot_le)
-
-/-- For a finite ring, the registered completion is canonically the original ring. -/
-noncomputable def finiteCompletionEquiv (R : Type) [CommRing R] [Finite R] : R ≃+* profCompl R :=
-  RingEquiv.ofBijective (toCompletion R)
-    ⟨Function.LeftInverse.injective (fromFiniteCompletion_toCompletion R),
-      Function.RightInverse.surjective (toCompletion_fromFiniteCompletion R)⟩
-
-/-- The full profinite-domain implication when both input rings are finite. -/
-theorem finite_domain_transfer (R S : Type) [CommRing R] [CommRing S] [Finite R] [Finite S]
-    (e : profCompl R ≃+* profCompl S) [IsDomain R] : IsDomain S := by
-  let rs : R ≃+* S := ((finiteCompletionEquiv R).trans e).trans (finiteCompletionEquiv S).symm
-  exact rs.symm.isDomain
-
-end ProfiniteDomainResearch
-
-
-
-namespace ProfiniteDomainResearch
-
-open OMA.S_mo_361229
-
-/-- If all maximal residue fields of a Noetherian ring are finite, its finite quotients
-separate elements. The map here is the diagonal into the registered inverse limit. -/
 theorem toCompletion_injective_of_finite_residues (R : Type) [CommRing R] [IsNoetherianRing R]
     (residue : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1)) :
     Function.Injective (toCompletion R) := by
@@ -714,7 +666,7 @@ theorem toCompletion_injective_of_finite_residues (R : Type) [CommRing R] [IsNoe
   apply AdicCompletion.ext_evalₐ
   intro n
   simp only [AdicCompletion.evalₐ_of]
-  letI : Finite (R ⧸ m.1) := residue m
+  let : Finite (R ⧸ m.1) := residue m
   let J : FinIdeal R := ⟨m.1 ^ n, Ideal.finite_quotient_pow (IsNoetherian.noetherian _) n⟩
   have hJ : Ideal.Quotient.mk (m.1 ^ n) x = Ideal.Quotient.mk (m.1 ^ n) y :=
     congrArg (projection R J) hxy
@@ -724,31 +676,9 @@ theorem toCompletion_injective_of_finite_residues (R : Type) [CommRing R] [IsNoe
 /-- Finite-type integer algebras embed into their registered profinite completions. -/
 theorem toCompletion_injective_of_finiteType (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] :
     Function.Injective (toCompletion R) := by
-  letI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
+  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   exact toCompletion_injective_of_finite_residues R (ProfiniteDomain.Arithmetic.finite_closed_residue R)
 
-/-- Finiteness of the registered completion detects finiteness of a finite-type integer algebra. -/
-theorem finite_of_finite_completion (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
-    [Finite (profCompl R)] : Finite R :=
-  Finite.of_injective (toCompletion R) (toCompletion_injective_of_finiteType R)
-
-/-- Any finite ring is determined, among finite-type integer algebras, by its completion. -/
-noncomputable def ringEquiv_of_finite_source (R S : Type) [CommRing R] [CommRing S]
-    [Finite R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S) : R ≃+* S := by
-  letI : Finite (profCompl R) :=
-    Finite.of_surjective (finiteCompletionEquiv R) (finiteCompletionEquiv R).surjective
-  letI : Finite (profCompl S) := Finite.of_surjective e e.surjective
-  letI : Finite S := finite_of_finite_completion S
-  exact ((finiteCompletionEquiv R).trans e).trans (finiteCompletionEquiv S).symm
-
-/-- The registered domain-transfer implication when only the source is assumed finite. -/
-theorem finite_source_domain_transfer (R S : Type) [CommRing R] [CommRing S] [Finite R]
-    (fg : Algebra.FiniteType ℤ S) (equiv : Nonempty (profCompl R ≃+* profCompl S))
-    (domain : IsDomain R) : IsDomain S := by
-  letI : Algebra.FiniteType ℤ S := fg
-  letI : IsDomain R := domain
-  obtain ⟨e⟩ := equiv
-  exact (ringEquiv_of_finite_source R S e).symm.isDomain
 
 end ProfiniteDomainResearch
 
@@ -1195,9 +1125,9 @@ theorem diagonal_dvd_int_iff (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
   · intro h
     apply Ideal.mem_span_singleton.mp
     apply Ideal.Quotient.eq_zero_iff_mem.mp
-    letI : Algebra.FiniteType ℤ (A ⧸ I) :=
-      Algebra.FiniteType.of_surjective q.toIntAlgHom Ideal.Quotient.mk_surjective
-    apply toCompletion_injective_of_finiteType (A ⧸ I)
+    apply @toCompletion_injective_of_finiteType (A ⧸ I) _
+      (Algebra.FiniteType.of_surjective q.toIntAlgHom Ideal.Quotient.mk_surjective)
+    change toCompletion (A ⧸ I) (q a) = toCompletion (A ⧸ I) 0
     rw [map_zero, ← mapCompletion_diagonal q]
     have hker : toCompletion A a ∈ RingHom.ker (mapCompletion q) := by
       rw [ker_mapCompletion_quotient_int]
@@ -1235,8 +1165,6 @@ theorem reduced_special_fiber_of_equiv {R S : Type} [CommRing R] [CommRing S]
   let CS := profCompl S
   let J := Ideal.span {(p : CR)}
   let K := Ideal.span {(p : CS)}
-  letI : Algebra.FiniteType ℤ (R ⧸ I) :=
-    Algebra.FiniteType.of_surjective (Ideal.Quotient.mk I).toIntAlgHom Ideal.Quotient.mk_surjective
   have hp0 : (p : R ⧸ I) = 0 := by
     have h := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self (p : R))
     simpa only [map_natCast] using h
@@ -1252,19 +1180,24 @@ theorem reduced_special_fiber_of_equiv {R S : Type} [CommRing R] [CommRing S]
     | inr h =>
       letI : Nontrivial (R ⧸ I) := h
       letI : CharP (R ⧸ I) p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr hp0
-      exact reduced_completion_of_charP (R ⧸ I) p
+      exact @reduced_completion_of_charP (R ⧸ I) _
+        (Algebra.FiniteType.of_surjective (Ideal.Quotient.mk I).toIntAlgHom Ideal.Quotient.mk_surjective)
+        inferInstance p inferInstance inferInstance
+  have span_cast (T : Type) [CommRing T] :
+      Ideal.span {((p : ℤ) : T)} = Ideal.span {(p : T)} :=
+    congrArg (fun a : T ↦ Ideal.span {a}) (Int.cast_natCast p)
   letI : IsReduced (CR ⧸ J) := by
-    have h : IsReduced (profCompl (R ⧸ Ideal.span {((p : ℤ) : R)})) := by
-      simpa only [Int.cast_natCast] using hcompl
+    have h : IsReduced (profCompl (R ⧸ Ideal.span {((p : ℤ) : R)})) :=
+      (span_cast R).symm ▸ hcompl
     letI := h
-    simpa only [Int.cast_natCast] using reduced_completion_mod_int_of_reduced_fiber_completion R (p : ℤ)
+    exact span_cast CR ▸ reduced_completion_mod_int_of_reduced_fiber_completion R (p : ℤ)
   let equiv : CR ⧸ J ≃+* CS ⧸ K :=
     Ideal.quotientEquiv J K e (by simp only [J, K, Ideal.map_span, Set.image_singleton, map_natCast])
   letI : IsReduced (CS ⧸ K) := isReduced_of_injective equiv.symm equiv.symm.injective
-  have h : IsReduced ((profCompl S) ⧸ Ideal.span {((p : ℤ) : profCompl S)}) := by
-    simpa only [Int.cast_natCast] using (inferInstance : IsReduced (CS ⧸ K))
+  have h : IsReduced ((profCompl S) ⧸ Ideal.span {((p : ℤ) : profCompl S)}) :=
+    (span_cast CS).symm ▸ (inferInstance : IsReduced (CS ⧸ K))
   letI := h
-  simpa only [Int.cast_natCast] using reduced_mod_int_of_reduced_completion_mod_int S (p : ℤ)
+  exact span_cast S ▸ reduced_mod_int_of_reduced_completion_mod_int S (p : ℤ)
 
 end ProfiniteDomain.Reducedness
 
@@ -1329,7 +1262,8 @@ theorem reduced_of_good_special_fibers (A : Type) [CommRing A] [Algebra.FiniteTy
     have hN : N ≤ I • N := nilradical_le_integer_smul A p (reg p hp.ne_zero)
     obtain ⟨r, hr, hmul⟩ :=
       Submodule.exists_mem_and_smul_eq_self_of_fg_of_le_smul I N (IsNoetherian.noetherian _) hN
-    have hrJ : r ∈ J := (Ideal.span_singleton_le_iff_mem.mpr hpJ) hr
+    have hij : I ≤ J := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hpJ)
+    have hrJ : r ∈ J := hij hr
     have ha : 1 - r ∈ N.annihilator := by
       apply Submodule.mem_annihilator.mpr
       intro x hx

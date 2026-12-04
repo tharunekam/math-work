@@ -21,9 +21,9 @@ theorem diagonal_dvd_int_iff (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
   · intro h
     apply Ideal.mem_span_singleton.mp
     apply Ideal.Quotient.eq_zero_iff_mem.mp
-    letI : Algebra.FiniteType ℤ (A ⧸ I) :=
-      Algebra.FiniteType.of_surjective q.toIntAlgHom Ideal.Quotient.mk_surjective
-    apply toCompletion_injective_of_finiteType (A ⧸ I)
+    apply @toCompletion_injective_of_finiteType (A ⧸ I) _
+      (Algebra.FiniteType.of_surjective q.toIntAlgHom Ideal.Quotient.mk_surjective)
+    change toCompletion (A ⧸ I) (q a) = toCompletion (A ⧸ I) 0
     rw [map_zero, ← mapCompletion_diagonal q]
     have hker : toCompletion A a ∈ RingHom.ker (mapCompletion q) := by
       rw [ker_mapCompletion_quotient_int]
@@ -61,8 +61,6 @@ theorem reduced_special_fiber_of_equiv {R S : Type} [CommRing R] [CommRing S]
   let CS := profCompl S
   let J := Ideal.span {(p : CR)}
   let K := Ideal.span {(p : CS)}
-  letI : Algebra.FiniteType ℤ (R ⧸ I) :=
-    Algebra.FiniteType.of_surjective (Ideal.Quotient.mk I).toIntAlgHom Ideal.Quotient.mk_surjective
   have hp0 : (p : R ⧸ I) = 0 := by
     have h := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self (p : R))
     simpa only [map_natCast] using h
@@ -78,18 +76,23 @@ theorem reduced_special_fiber_of_equiv {R S : Type} [CommRing R] [CommRing S]
     | inr h =>
       letI : Nontrivial (R ⧸ I) := h
       letI : CharP (R ⧸ I) p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr hp0
-      exact reduced_completion_of_charP (R ⧸ I) p
+      exact @reduced_completion_of_charP (R ⧸ I) _
+        (Algebra.FiniteType.of_surjective (Ideal.Quotient.mk I).toIntAlgHom Ideal.Quotient.mk_surjective)
+        inferInstance p inferInstance inferInstance
+  have span_cast (T : Type) [CommRing T] :
+      Ideal.span {((p : ℤ) : T)} = Ideal.span {(p : T)} :=
+    congrArg (fun a : T ↦ Ideal.span {a}) (Int.cast_natCast p)
   letI : IsReduced (CR ⧸ J) := by
-    have h : IsReduced (profCompl (R ⧸ Ideal.span {((p : ℤ) : R)})) := by
-      simpa only [Int.cast_natCast] using hcompl
+    have h : IsReduced (profCompl (R ⧸ Ideal.span {((p : ℤ) : R)})) :=
+      (span_cast R).symm ▸ hcompl
     letI := h
-    simpa only [Int.cast_natCast] using reduced_completion_mod_int_of_reduced_fiber_completion R (p : ℤ)
+    exact span_cast CR ▸ reduced_completion_mod_int_of_reduced_fiber_completion R (p : ℤ)
   let equiv : CR ⧸ J ≃+* CS ⧸ K :=
     Ideal.quotientEquiv J K e (by simp only [J, K, Ideal.map_span, Set.image_singleton, map_natCast])
   letI : IsReduced (CS ⧸ K) := isReduced_of_injective equiv.symm equiv.symm.injective
-  have h : IsReduced ((profCompl S) ⧸ Ideal.span {((p : ℤ) : profCompl S)}) := by
-    simpa only [Int.cast_natCast] using (inferInstance : IsReduced (CS ⧸ K))
+  have h : IsReduced ((profCompl S) ⧸ Ideal.span {((p : ℤ) : profCompl S)}) :=
+    (span_cast CS).symm ▸ (inferInstance : IsReduced (CS ⧸ K))
   letI := h
-  simpa only [Int.cast_natCast] using reduced_mod_int_of_reduced_completion_mod_int S (p : ℤ)
+  exact span_cast S ▸ reduced_mod_int_of_reduced_completion_mod_int S (p : ℤ)
 
 end ProfiniteDomain.Reducedness

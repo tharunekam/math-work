@@ -13,7 +13,7 @@ noncomputable def stalkMap : R →+* ∀ m : MaximalSpectrum R, Completed m :=
   RingHom.pi fun m ↦ (algebraMap (Stalk m) (Completed m)).comp (algebraMap R (Stalk m))
 
 theorem stalkMap_injective : Function.Injective (stalkMap R) := by
-  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
+  letI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   intro x y h
   apply MaximalSpectrum.toPiLocalization_injective R
   funext m
@@ -44,7 +44,7 @@ theorem intCast_eq_iff (e : profCompl R ≃+* profCompl S) (i j : ℤ) :
 by localization and flatness of Noetherian completion. -/
 theorem completed_int_mul_injective [IsDomain R] (m : MaximalSpectrum R) (z : ℤ) (hz : (z : R) ≠ 0) :
     Function.Injective (fun x : Completed m ↦ (z : Completed m) * x) := by
-  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
+  letI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   have loc : Function.Injective (algebraMap R (Stalk m)) :=
     IsLocalization.injective (Stalk m) m.1.primeCompl_le_nonZeroDivisors
   have hn : (z : Stalk m) ≠ 0 := by

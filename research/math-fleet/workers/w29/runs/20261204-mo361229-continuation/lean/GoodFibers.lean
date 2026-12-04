@@ -61,7 +61,8 @@ theorem reduced_of_good_special_fibers (A : Type) [CommRing A] [Algebra.FiniteTy
     have hN : N ≤ I • N := nilradical_le_integer_smul A p (reg p hp.ne_zero)
     obtain ⟨r, hr, hmul⟩ :=
       Submodule.exists_mem_and_smul_eq_self_of_fg_of_le_smul I N (IsNoetherian.noetherian _) hN
-    have hrJ : r ∈ J := (Ideal.span_singleton_le_iff_mem.mpr hpJ) hr
+    have hij : I ≤ J := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hpJ)
+    have hrJ : r ∈ J := hij hr
     have ha : 1 - r ∈ N.annihilator := by
       apply Submodule.mem_annihilator.mpr
       intro x hx
