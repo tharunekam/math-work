@@ -63,13 +63,17 @@ theorem cutoff_old (p : Finset (Edge R C)) (lp : Legal p)
 column. Ghost-clone indices stay attached to their own column. -/
 theorem outsideRespects (v : Board R C) (c d : C) (h : outsideRow U G r₀ v c=Sum.inr d) : d=c := by
   unfold outsideRow at h
-  split at h
-  · cases label ((v c).2 r₀.val,fun r : Outside U => (v c).2 r.val) with
-    | none => cases h
-    | some r => cases h
-  · cases label ((v c).1,fun r : Outside U => (v c).2 r.val) with
-    | none => exact (Sum.inr.inj h).symm
-    | some r => cases h
+  by_cases g : G c
+  · rw [if_pos g] at h
+    cases e : label ((v c).2 r₀.val,fun r : Outside U => (v c).2 r.val) with
+    | none => simp only [e,Option.elim_none] at h; cases h
+    | some r => simp only [e,Option.elim_some] at h; cases h
+  · rw [if_neg g] at h
+    cases e : label ((v c).1,fun r : Outside U => (v c).2 r.val) with
+    | none =>
+      simp only [e,Option.elim_none] at h
+      exact (Sum.inr.inj h).symm
+    | some r => simp only [e,Option.elim_some] at h; cases h
 
 theorem fullBound (k : ℕ) (b : C) (p s : Finset (Edge R C))
     (hp : p ∈ small k univ b) (hr : ∀ y, y ∈ range (rows p hp.1.1) ↔ used U G y)
@@ -92,7 +96,7 @@ theorem fullBound (k : ℕ) (b : C) (p s : Finset (Edge R C))
   have hprice : a.1.elim (v b).1 (fun r => (v b).2 r) = out U G r₀ (info U G v) b := by
     have h := priceObserved U G r₀ v (0:ℝ) b
     change cost _ _ _ _ y b = _ at h
-    simpa only [cost, dif_pos ha] using h
+    simpa [cost,ha,a] using h
   rw [hprice,← oldPrice_eq U G p hp.1.1 hr v] at hc
   exact hc.trans (capProperties _ _ b).2.2
 

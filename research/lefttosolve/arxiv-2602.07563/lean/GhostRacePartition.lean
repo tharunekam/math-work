@@ -1,4 +1,4 @@
-import GhostFixedRace
+import GhostLevelWeights
 import GhostOutsideEdge
 
 noncomputable section

@@ -1,6 +1,6 @@
 import GhostSelectedMark
 import GhostRaceRegularity
-import GhostMixed
+import GhostLevelWeights
 
 noncomputable section
 open Set MeasureTheory
@@ -15,15 +15,6 @@ open WastlundGhostSelectedMark WastlundGhostMatchingObservation WastlundGhostSma
 
 variable {R C : Type*} [Fintype R] [Fintype C] [DecidableEq R] [DecidableEq C]
 variable [MeasurableSpace C] [MeasurableSingletonClass C]
-
-def raw (p : Finset (Edge R C)) (F H : Set (Finset (Edge R C))) (z : ℂ) (v : Board R C) : ℂ :=
-  if best F (fun r j => (v j).2 r) (fun j => (v j).1) p then
-    WastlundGhostMixed.fullValue H (fun r j => (v j).2 r) (fun j => (v j).1) z else 0
-
-def increment (p : Finset (Edge R C)) (F H : Set (Finset (Edge R C))) (z : ℂ)
-    (v : Board R C) : ℂ :=
-  if best F (fun r j => (v j).2 r) (fun j => (v j).1) p then
-    recorded H (fun r j => (v j).2 r) (fun j => (v j).1) z ((ghostColumns p).card+1) else 0
 
 variable (U : R → Prop) [DecidablePred U] (G : C → Prop) [DecidablePred G] (r₀ : Outside U)
 variable (k : ℕ) (b : C) (p : Finset (Edge R C)) (hp : p ∈ small k univ b)
