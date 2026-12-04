@@ -5,10 +5,10 @@ The iteration lengths are themselves arbitrary countable indecomposables.
 The ordinary three nested word spaces are just the case of three lengths one.
 Continuity of ordinal order types supplies no Ramsey limit theorem. -/
 namespace W19TransfiniteLayers
-open Ordinal Cardinal W19OrdinalFrontier W19ThreeSummands
+open Order Ordinal Cardinal W19OrdinalFrontier W19ThreeSummands
 universe u
 
-def layer (x t : Ordinal.{u}) : Ordinal.{u} := x ^ (ω ^ t)
+noncomputable def layer (x t : Ordinal.{u}) : Ordinal.{u} := x ^ (ω ^ t)
 
 theorem layer_zero (x : Ordinal.{u}) : layer x 0 = x := by simp [layer]
 
@@ -22,13 +22,13 @@ theorem layer_succ (x r : Ordinal.{u}) : layer x (r+1) = (layer x r) ^ ω := by
 theorem layer_normal {x : Ordinal.{u}} (hx : 1 < x) : IsNormal (layer x) :=
   (Ordinal.isNormal_opow hx).comp (Ordinal.isNormal_opow Ordinal.one_lt_omega0)
 
-def threeBlocks (a b c : Ordinal.{u}) : Ordinal.{u} :=
+noncomputable def threeBlocks (a b c : Ordinal.{u}) : Ordinal.{u} :=
   layer (layer (layer ω (ω^a)) (ω^b)) (ω^c)
 
 theorem threeBlocks_eq (a b c : Ordinal.{u}) :
     threeBlocks a b c = ω ^ (ω ^ (ω ^ a + ω ^ b + ω ^ c)) := by
   rw [threeBlocks, ← layer_add, ← layer_add]
-  rfl
+  simp only [add_assoc,layer]
 
 theorem first_blocks :
     threeBlocks (0 : Ordinal.{u}) 0 0 = (((ω : Ordinal.{u}) ^ ω) ^ ω) ^ ω := by

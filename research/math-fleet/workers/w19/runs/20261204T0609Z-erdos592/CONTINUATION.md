@@ -112,6 +112,14 @@ W19TransfiniteLayers preserves the mixed lengths in a concrete target: layer(x,t
 
 A new strategy-level obstruction is under investigation: a later marked-child count can depend on the as-yet-unseen value of the first Y leaf, despite a fixed first root quota. Check the resulting actual pair-game witness, the strength of its payoff, and whether any obstruction applies to canonical triangle-free ordinal graph payoffs. An arbitrary history payoff alone does not decide Erdős 592.
 
+## Kernel-checked four-level obstruction and why flatness needs a graph hypothesis
+
+The specific four-level invariant has passed the pinned native checker: W19FourRunCertificate.checked and no_accepting_stream use only propext and Quot.sound; the initial state uses no axioms. The checked finite invariant excludes the shared accepting state for words of any finite length. W19RunSemantics separately proves the point transitions for a first, continuing and next run with a prescribed maximum. This establishes the finite obstruction, not its unavoidability in every full ordinal copy. The successful blockwise certificate supersedes the failed single-array reduction. W19NestFirstIndexed, W19NestFirstLayouts and W19NestFirstTrace verify the arbitrary-length incidence masks, physical layouts and owner projections of the nested S(0) family. Assembly with clocks is a separate final step.
+
+NONFLAT_WINNING_GAME.md and NESTED_INTERVAL_COMPLETION.md give an ordinary graph/strategy separation: the first Y leaf controls a later quota even at fixed opening size, with unbounded nonflat defects and fixed first-word signature. The physical transcript decoder, full-play extraction and causal realization are not yet all kernel checked. Adding all nonnested interval pairs preserves nested inside payoffs and destroys infinite independent sets but produces triangles; consequently this does not exhibit a triangle-free countergraph to the canonical ordinal statement. W19IntervalEnvelope is the separate generic graph theorem in progress.
+
+The freedom note now also gives a prefix-free family of strictly increasing natural words ordered like the dyadic midpoints. Every countable ordinal embeds, but every prefix has at most three immediate next symbols. Thus a total-order-type threshold alone cannot repair the archived unrestricted freedom lemma. Extra structure of actual tree images matters. W19FreedomCounterexample addresses the independent fixed-length bounded-fiber objection, not the partition verdict.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

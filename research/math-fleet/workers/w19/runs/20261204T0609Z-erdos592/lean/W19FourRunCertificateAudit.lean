@@ -1,0 +1,4 @@
+import W19FourRunCertificate
+#print axioms W19FourRunCertificate.checked
+#print axioms W19FourRunCertificate.initial
+#print axioms W19FourRunCertificate.no_accepting_stream
