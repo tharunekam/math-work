@@ -5,11 +5,11 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-04T23:06:59Z",
+  "timestamp": "2026-12-04T23:18:41Z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "b6a9078cfa59739d14954e739fe865f66a89a55d",
+  "operations_claim_commit": "db5648dfc31e384432dda3e898bf80821431ce68",
   "generation": 1,
-  "expires_at": "2026-12-05T00:34:41Z",
+  "expires_at": "2026-12-05T00:44:43Z",
   "upstream_path": "proofs/Erdos241.erdos_241.lean",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "scope": "Full B3 asymptotic f(N,3) ~ N^(1/3), with repetitions allowed.",
@@ -45,11 +45,15 @@
     "group signed-triple and doubled-image geometry",
     "finite Fourier amplitude, Parseval and doubled-moment identities",
     "cyclotomic invariance of Fourier zero modes under unit powers",
-    "packing covariance vectors and diagonal/mean deficit identities"
+    "packing covariance vectors and diagonal/mean deficit identities",
+    "signedPairCounts and concrete pruning capacities",
+    "noncoverage of signed triple sums in odd finite abelian groups for B3 sets of size at least two",
+    "regional signed-mass identities and exact signed-fiber energy correlation",
+    "translated support overlap bound"
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Inspect the exact 364-declaration request and address direct proof errors. The original coefficient-one asymptotic remains open.",
+  "next_action": "Inspect the exact 380-declaration request and address direct proof errors. The original coefficient-one asymptotic remains open.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "fac77e3b29c9f8c4c8a709d546b297b212020981",
@@ -94,32 +98,32 @@
   },
   "pending_development_check": {
     "status": "requested_unverified",
-    "requested_at": "2026-12-04T23:06:59Z",
-    "module_count": 51,
-    "requested_declarations": 364,
-    "request_sha256": "09830951f278441990441ad58f69fd2b369264b09ad47153c227f7e8e4989ea0",
+    "requested_at": "2026-12-04T23:18:41Z",
+    "module_count": 55,
+    "requested_declarations": 380,
+    "request_sha256": "e38f3eadb137aedf5d0413da7a730b2874783dfe0090f01b3a2ea8f60ff9b294",
     "new_modules": [
-      "W34RegionalMass",
-      "W34SignedCorrelation",
-      "W34SupportOverlap",
-      "W34SupportExpansion"
+      "W34TwoTorsion",
+      "W34ResidualInterval",
+      "W34DenseEnergy",
+      "W34FourTwoInterval"
     ],
     "driver_sha256": "a3adf16687f1ccf4784640ff33daea607dd86f0d4e1ccc661723f7b8b8ba6cf7",
     "source_sha256": {
-      "W34SignedTransform": "6f28d2bc2edafce15e88f62979a92121379a9982c137966fdcb9d6c30eeae8f0",
-      "W34SignedPairCounts": "2725041570764287eb1c98bc17528f6356e4bf0fe3f8a654dc16fa72f5000bdb",
-      "W34GroupSigned": "6a714393441ebadebe6c7a205c4a315a230a45d412ef2733c3b826983dd970fc",
-      "W34RegionalMass": "be47f41a34a06a0505390aa426c3fe7d0b3741d8aa794128d80bcaa492d24d99",
-      "W34SignedCorrelation": "484b76c9fe2e42c5aa09a8ef2906869793e8de366345bcf943f706ebbb5679ab",
-      "W34SupportOverlap": "cb29a1fab4a5925b42267050f7f311629a25fe9b8dc16e6bb1fa376e9065c26a",
-      "W34SupportExpansion": "f80279023cd62c45f19c8d93784cc9844fe7d9a308657406737cf13945507aa5"
+      "W34PairDeficits": "fa13ae17c8200c78721ab605c8c4ab523778e9d144dd4c85f81e7de30938b31a",
+      "W34OddGroupGap": "e1b781d65ce764a9beae32b3f6afb338e9d863472059879864be1931c0895d06",
+      "W34RegionalMass": "794f5b9433f84182f32017d58d74dd7c733ef9f8b5e4c907cdb160564111473c",
+      "W34TwoTorsion": "9271d32e79669184898950f092ac617d5fc9cae771c2f3fc254d68e2118f651a",
+      "W34ResidualInterval": "875b28e96e3b250e41e2f9ca1c2cbf46a067d306321f909d53635d7072f48686",
+      "W34DenseEnergy": "ce116e37a4ffe146eeda200e691abe8261bbdd869a54088dffede6bdc41d421f",
+      "W34FourTwoInterval": "94dc75569e04ca8b81607140e3cf4fb7ac7c347871c1441af8e13cd3523efc10"
     },
     "repairs": [
-      "Use filter_congr directly on the original filters in both SignedPairCounts tag branches, avoiding a transported decision instance.",
-      "Transpose the signed Fourier triple sum by three explicit finite-sum commutations, use one commutation for the doubled image, and remove an unused simp argument.",
-      "Omit the unused DecidableEq class from the already accepted GroupSigned.pair_sum_unique theorem."
+      "Carry the explicit j ≠ i from erase membership through both directions of the PairDeficits equivalence; remove unused simp arguments.",
+      "Narrow the unused Fintype/DecidableEq section assumptions on OddGroupGap.power_pos_iff.",
+      "Narrow the unused AddCommGroup section assumption on RegionalMass.sum_indicator_inter."
     ],
-    "prior_failed_run_id": 47442226356,
+    "prior_failed_run_id": 47444063524,
     "upstream_prerequisite": "FormalConjectures.ErdosProblems.«241»",
     "prerequisite_scope": "Pinned definition import only; upstream admitted conjectures are not used as proofs.",
     "finite_energy_gap_candidate": "For a repeated-multiset B3 set A with 6 <= |A| and nonzero integer t, E6(A,t) < (2-1/5000)|A|^3 + 67|A|^2, and its non-strict consequence.",
@@ -127,47 +131,42 @@
     "packing_scope": "The full finite packing and energy-gap candidate remains unverified until the complete dependency chain passes. This receipt does not prove the original interval asymptotic.",
     "official_checked": false,
     "perfect_recurrence_scope": "Three conditional arithmetic and finite-sum obstructions. No Fourier, B3, or arithmetic-realization bridge is formalized by this module.",
-    "additional_scope": "The new regional mass, signed-correlation, support-overlap and support-expansion statements are unverified candidates for this request. The previous run formally checked the finite Fourier identities, group signed geometry, unit-power vanishing behavior, and packing vectors, but not the complete odd-group or finite energy conclusions. The coefficient-one interval root and the written stationary/cyclic asymptotics remain outside the development receipt."
+    "additional_scope": "New candidate modules test a two-torsion character count, a shared weighted interval kernel, shifted sixth-energy localization, and the ordered four-positive/two-negative localization. The previous exact receipt establishes a finite missing signed sum in odd groups, the regional signed-mass identity, exact signed correlation and a support overlap inequality; it does not establish the global nonzero energy gap or an interval density theorem."
   },
   "latest_failed_development_check": {
     "status": "development_failed",
-    "commit": "2ae47c3633221534afdfa9ea2171c2bf1198f4a5",
-    "run_id": 47442226356,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47442226356",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47442226356/artifacts/15899340067",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47442226356/artifact/development-receipt.json",
-    "receipt_git_blob": "6f237a51077b59e8b894cec492346d398fa0cb85",
-    "receipt_sha256": "c34f2d3bd552f1a27d3b2688e6f99533a76806fcc29735014df86db64719b32f",
-    "requested_modules": 47,
-    "requested_declarations": 346,
-    "passing_modules": 39,
-    "passed_declarations": 290,
+    "commit": "52bf4a98b221be2191e636883c72e11f9c774f48",
+    "run_id": 47444063524,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47444063524",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47444063524/artifacts/15899059102",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47444063524/artifact/development-receipt.json",
+    "receipt_git_blob": "78a1156bd1121fca7bddf4a109633b0d9b006b8a",
+    "receipt_sha256": "650cdea9bda36dccacc2e41dff59b09b11aeeb19260445bb7561594050550c00",
+    "requested_modules": 51,
+    "requested_declarations": 364,
+    "passing_modules": 47,
+    "passed_declarations": 341,
     "standard_axioms_only": true,
     "empty_passing_compile_logs": false,
-    "empty_passing_compile_log_count": 38,
-    "style_warning_count": 1,
+    "empty_passing_compile_log_count": 45,
+    "style_warning_count": 2,
     "style_warnings": [
       {
-        "module": "W34GroupSigned",
+        "module": "W34OddGroupGap",
         "headers": [
-          "/home/runner/work/_temp/w34-lean-yi9fcw8i/W34GroupSigned.lean:191:0: warning: automatically included section variable(s) unused in theorem `W34GroupSigned.pair_sum_unique`:"
+          "/home/runner/work/_temp/w34-lean-2ifme9jf/W34OddGroupGap.lean:21:0: warning: automatically included section variable(s) unused in theorem `W34OddGroupGap.power_pos_iff`:"
         ],
-        "path": "module-43/compile.log"
+        "path": "module-46/compile.log"
+      },
+      {
+        "module": "W34RegionalMass",
+        "headers": [
+          "/home/runner/work/_temp/w34-lean-2ifme9jf/W34RegionalMass.lean:20:0: warning: automatically included section variable(s) unused in theorem `W34RegionalMass.sum_indicator_inter`:"
+        ],
+        "path": "module-47/compile.log"
       }
     ],
     "failed_modules": [
-      {
-        "module": "W34SignedPairCounts",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34SignedPairCapacity",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34ConcretePruning",
-        "error": "compile exited 1"
-      },
       {
         "module": "W34PairDeficits",
         "error": "compile exited 1"
@@ -181,60 +180,50 @@
         "error": "compile exited 1"
       },
       {
-        "module": "W34SignedTransform",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34OddGroupGap",
+        "module": "W34SupportExpansion",
         "error": "compile exited 1"
       }
     ],
     "directly_failed_modules": [
-      "W34SignedPairCounts",
-      "W34SignedTransform"
+      "W34PairDeficits"
     ],
-    "dependent_import_failures": 6,
+    "dependent_import_failures": 3,
     "official_checked": false
   },
   "latest_partial_development_check": {
     "status": "partial_pass_with_overall_development_failure",
-    "commit": "2ae47c3633221534afdfa9ea2171c2bf1198f4a5",
-    "run_id": 47442226356,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47442226356",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47442226356/artifacts/15899340067",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47442226356/artifact/development-receipt.json",
-    "receipt_git_blob": "6f237a51077b59e8b894cec492346d398fa0cb85",
-    "receipt_sha256": "c34f2d3bd552f1a27d3b2688e6f99533a76806fcc29735014df86db64719b32f",
-    "requested_modules": 47,
-    "requested_declarations": 346,
-    "passing_modules": 39,
-    "passed_declarations": 290,
+    "commit": "52bf4a98b221be2191e636883c72e11f9c774f48",
+    "run_id": 47444063524,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47444063524",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47444063524/artifacts/15899059102",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47444063524/artifact/development-receipt.json",
+    "receipt_git_blob": "78a1156bd1121fca7bddf4a109633b0d9b006b8a",
+    "receipt_sha256": "650cdea9bda36dccacc2e41dff59b09b11aeeb19260445bb7561594050550c00",
+    "requested_modules": 51,
+    "requested_declarations": 364,
+    "passing_modules": 47,
+    "passed_declarations": 341,
     "standard_axioms_only": true,
     "empty_passing_compile_logs": false,
-    "empty_passing_compile_log_count": 38,
-    "style_warning_count": 1,
+    "empty_passing_compile_log_count": 45,
+    "style_warning_count": 2,
     "style_warnings": [
       {
-        "module": "W34GroupSigned",
+        "module": "W34OddGroupGap",
         "headers": [
-          "/home/runner/work/_temp/w34-lean-yi9fcw8i/W34GroupSigned.lean:191:0: warning: automatically included section variable(s) unused in theorem `W34GroupSigned.pair_sum_unique`:"
+          "/home/runner/work/_temp/w34-lean-2ifme9jf/W34OddGroupGap.lean:21:0: warning: automatically included section variable(s) unused in theorem `W34OddGroupGap.power_pos_iff`:"
         ],
-        "path": "module-43/compile.log"
+        "path": "module-46/compile.log"
+      },
+      {
+        "module": "W34RegionalMass",
+        "headers": [
+          "/home/runner/work/_temp/w34-lean-2ifme9jf/W34RegionalMass.lean:20:0: warning: automatically included section variable(s) unused in theorem `W34RegionalMass.sum_indicator_inter`:"
+        ],
+        "path": "module-47/compile.log"
       }
     ],
     "failed_modules": [
-      {
-        "module": "W34SignedPairCounts",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34SignedPairCapacity",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34ConcretePruning",
-        "error": "compile exited 1"
-      },
       {
         "module": "W34PairDeficits",
         "error": "compile exited 1"
@@ -248,19 +237,14 @@
         "error": "compile exited 1"
       },
       {
-        "module": "W34SignedTransform",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34OddGroupGap",
+        "module": "W34SupportExpansion",
         "error": "compile exited 1"
       }
     ],
     "directly_failed_modules": [
-      "W34SignedPairCounts",
-      "W34SignedTransform"
+      "W34PairDeficits"
     ],
-    "dependent_import_failures": 6,
+    "dependent_import_failures": 3,
     "official_checked": false
   }
 }

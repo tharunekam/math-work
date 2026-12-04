@@ -202,9 +202,13 @@ theorem sum_underlying_pair_degrees (A : Finset ℕ) (F : Finset Block) (i : ℕ
         (uncoveredAtoms A F).filter
           (fun a => i ∈ atomLabels a ∧ j ∈ atomLabels a) := by
     ext a
-    simp only [X, Finset.mem_filter, Finset.mem_erase,
-      (Finset.mem_erase.mp hj).1, true_and]
-    tauto
+    have hji : j ≠ i := (Finset.mem_erase.mp hj).1
+    simp only [X, Finset.mem_filter, Finset.mem_erase]
+    constructor
+    · rintro ⟨⟨ha, hi⟩, _, hj'⟩
+      exact ⟨ha, hi, hj'⟩
+    · rintro ⟨ha, hi, hj'⟩
+      exact ⟨⟨ha, hi⟩, hji, hj'⟩
   calc
     _ = ∑ j ∈ A.erase i, (X.filter (fun a => j ∈ (atomLabels a).erase i)).card := by
       apply Finset.sum_congr rfl

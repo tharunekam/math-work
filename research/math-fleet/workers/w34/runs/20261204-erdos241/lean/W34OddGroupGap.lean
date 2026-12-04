@@ -18,6 +18,7 @@ open W34PerfectRecurrence
 
 variable {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]
 
+omit [Fintype G] [DecidableEq G] in
 theorem power_pos_iff (A : Finset G) (χ : AddChar G ℂ) :
     0 < power A χ ↔ amplitude A χ ≠ 0 := by
   rw [power, sq_pos_iff, norm_ne_zero_iff]

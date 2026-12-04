@@ -1,0 +1,27 @@
+/home/runner/work/_temp/w34-lean-2ifme9jf/W34PairDeficits.lean:207:4: error: Tactic `tauto` failed
+
+A : Finset ℕ
+F : Finset Block
+i : ℕ
+X : Finset Atom := {a ∈ uncoveredAtoms A F | i ∈ atomLabels a}
+hSub : ∀ a ∈ X, (atomLabels a).erase i ⊆ A.erase i
+hCard : ∀ a ∈ X, ((atomLabels a).erase i).card = 2
+j : ℕ
+hj : j ∈ A.erase i
+a : Atom
+⊢ (a ∈ uncoveredAtoms A F ∧ i ∈ atomLabels a) ∧ j ≠ i ∧ j ∈ atomLabels a ↔
+    a ∈ uncoveredAtoms A F ∧ i ∈ atomLabels a ∧ j ∈ atomLabels a
+/home/runner/work/_temp/w34-lean-2ifme9jf/W34PairDeficits.lean:206:6: warning: This simp argument is unused:
+  (Finset.mem_erase.mp hj).1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, Finset.mem_filter, Finset.mem_erase, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-2ifme9jf/W34PairDeficits.lean:206:34: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, Finset.mem_filter, Finset.mem_erase, (Finset.mem_erase.mp hj).1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

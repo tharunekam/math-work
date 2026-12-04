@@ -17,6 +17,7 @@ open W34GroupSigned
 
 variable {G : Type*} [AddCommGroup G] [DecidableEq G]
 
+omit [AddCommGroup G] in
 theorem sum_indicator_inter (I S : Finset G) :
     (∑ x ∈ I, indicator S x) = ((I ∩ S).card : ℤ) := by
   classical
