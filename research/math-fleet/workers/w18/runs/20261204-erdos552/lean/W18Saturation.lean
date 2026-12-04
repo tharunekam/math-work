@@ -151,7 +151,9 @@ theorem saturated_iff_missing_edges_blocked (G : SimpleGraph V) :
   · intro h
     refine ⟨h.1, fun u v hne hmiss => ?_⟩
     apply threePath_of_cycle_insert G h.1
-    exact not_not.mp (Maximal.not_prop_of_gt h (G.lt_sup_edge u v hne hmiss))
+    by_contra hnew
+    exact (not_le_of_gt (G.lt_sup_edge u v hne hmiss))
+      (h.2 hnew (le_sup_left : G ≤ G ⊔ edge u v))
   · rintro ⟨hfree, hblocked⟩
     refine ⟨hfree, ?_⟩
     intro H hH hGH u v huv
