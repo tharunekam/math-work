@@ -1,0 +1,46 @@
+{
+  "case": 3,
+  "source_sha256": "699f52961a94115552a5e585f163a0841f059cd44b161484875884cab7fa08a8",
+  "bytes": 360061,
+  "exe_sha256": "8b22b13051703d5a4adc1bc5b8b20176449bd906282478bc6bf5ed3bbf845c40",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "steps": [
+    {
+      "command": [
+        "/tmp/fleet-toolchain-root/build/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-c",
+        "/tmp/up-occ-canonical/OccurrenceReplay.c",
+        "/tmp/up-occ-canonical/OccurrenceReplay.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 103.355,
+      "stdout": "'W40Occurrences.canonical_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/fleet-toolchain-root/build/lean-4.33.1-linux/bin/leanc",
+        "-O2",
+        "-o",
+        "/tmp/up-occ-canonical/replay",
+        "/tmp/up-occ-canonical/OccurrenceReplay.c"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.212,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "run": {
+    "command": [
+      "/tmp/up-occ-canonical/replay",
+      "3"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 30.856,
+    "stdout": "case=3, accepted=true\n",
+    "stderr": ""
+  },
+  "scope": "Compiled Lean evaluation on exact canonical CNF with a soundness theorem. Kernel evaluation of the full equality is separate."
+}

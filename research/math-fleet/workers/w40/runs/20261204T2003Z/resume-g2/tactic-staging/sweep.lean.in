@@ -1,0 +1,10 @@
+def finalState (n : Nat) (state : Board) : Bool :=
+  let u := 2^tree.count-1
+  (conflicts (run formula u n state) NUMVARS &&& u) == u
+
+theorem beginState {s : Board} (h : seed tree NUMVARS = s) (tail : finalState NUMROUNDS s = true) :
+    verified = true := by simpa only [verified,check,← h,finalState] using tail
+
+theorem advanceState {s t : Board} {n : Nat} (h : sweep formula (2^tree.count-1) s = t)
+    (tail : finalState n t = true) : finalState (n+1) s = true := by
+  simpa only [finalState,run,h] using tail

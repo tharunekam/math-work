@@ -1,0 +1,28 @@
+def groupFold (groups : List (List (List Lit))) (s : Board) : Board :=
+  groups.foldl (fun a c => sweep c (2^tree.count-1) a) s
+
+theorem groupFold_eq (groups : List (List (List Lit))) (s : Board) :
+    groupFold groups s = sweep groups.flatten (2^tree.count-1) s := by
+  induction groups generalizing s with
+  | nil => rfl
+  | cons a as ih =>
+    change groupFold as (sweep a (2^tree.count-1) s) = _
+    rw [ih]
+    simp only [List.flatten_cons, sweep, List.foldl_append]
+
+def pending (n : Nat) (groups : List (List (List Lit))) (s : Board) :=
+  finalState n (groupFold groups s)
+
+theorem startGroups {s : Board} {n : Nat} (h : pending n pieces s = true) :
+    finalState (n+1) s = true := by
+  apply advanceState (t := groupFold pieces s) _ h
+  exact (groupFold_eq pieces s).symm
+
+theorem nextGroup {s t : Board} {n : Nat} {p : List (List Lit)} {ps : List (List (List Lit))}
+    (h : sweep p (2^tree.count-1) s = t) (tail : pending n ps t = true) :
+    pending n (p :: ps) s = true := by
+  change pending n ps (sweep p (2^tree.count-1) s) = true
+  simpa only [h] using tail
+
+theorem groupsDone {s : Board} {n : Nat} (tail : finalState n s = true) :
+    pending n [] s = true := tail
