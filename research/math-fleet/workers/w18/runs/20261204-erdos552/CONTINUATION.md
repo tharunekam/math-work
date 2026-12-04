@@ -56,3 +56,7 @@ A future run must acquire its own live lease before work; the public generation-
 ## Generation 2 follow-up
 
 Read `notes/SAME_ORDER_REPAIR_LOCALIZATION.md`. Bounded edit-degree local optimization is obstructed even at the same order; one-center rewiring cannot always recognize a non-maximizer, but an unbounded-degree two-center exchange can improve this explicit family. The global constrained-extremizer strategy remains open. Continue global research, not the disproved bounded-local-exchange shortcut. Independent constructions and substantially rebuilt covers remain possible. Generation 2's run identifier is historical after release or expiry; do not reuse it. No new Lean count or root submission.
+
+## Generation 3 follow-up
+
+Read notes/CENTER_SUPPORTED_RIGIDITY.md. Center-supported repairs of the explicit prior polarity family with q>4t+5 are all induced-host replacements after saturation, even with unbounded edit degree at the centers. Edge gain is bounded by k+ex(k,C4), and q-regular comparisons require a linear number of centers. This rules out a small-center path to the global competitor, not unrestricted global extremizers or arbitrary independent constructions. Avoid repeating the rank/pencil proof as though new. All 73 prior Lean checks remain intact; no new Lean certificate or root proof. Generation 3 uses a fresh run ID and guarded planner, and must be treated as historical after release/expiry.
