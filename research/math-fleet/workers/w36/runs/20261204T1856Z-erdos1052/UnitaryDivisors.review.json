@@ -1,11 +1,37 @@
 {
-  "source_sha256": "d0267f82970e866d9c1e0d97f2caee19ecc6dcf18769edf6fcdeadc7bbe1124e",
-  "reviewer": "root integrator",
-  "reviewed_at": "2026-12-04T19:13:06.685657+00:00",
-  "result": "ACCEPTED_HELPER_THEOREMS",
-  "checks": [
-    "Reviewed coprime product image and injectivity, prime-power unitary-divisor classification, and multiplicative factorization.",
-    "Final equivalence uses exactly the upstream IsUnitaryPerfect definition and full prime-power exponents."
+  "reviewed_at": "2026-12-04 19:24:29 UTC",
+  "reviewer": "fleet_audit subagent",
+  "decision": "PASS",
+  "review_scope": "Independent exact-source mathematical review and independent recompilation in the pinned Lean environment.",
+  "source_unchanged_after_build": true,
+  "source_sorry_count": 0,
+  "source_admit_count": 0,
+  "source_custom_axiom_count": 0,
+  "source_native_decide_count": 0,
+  "working_directory": "/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "root_completed": false,
+  "file": "research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/UnitaryDivisors.lean",
+  "sha256": "10957093b1a089b93479de598ca38884db750ccee4063f6ef7e827c3859a44c2",
+  "command": "source /workspace/scratch/0cb2449a39b6/lean-env/environment.sh\nlake env lean /workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/UnitaryDivisors.lean",
+  "exit_status": 0,
+  "stdout": "'Erdos1052.W36.sum_unitaryDivisors_eq_sum_proper_add_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_sum_unitaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_div_unitaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_eq_prod_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_prod_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.primePowerComponent_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_primePowerComponents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.primePowerComponents_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "mathematical_findings": [
+    "The complete unitary-divisor finset is built from actual divisors and the exact coprimality condition. For positive n the upstream proper finset is exactly erase n, establishing the full-sum equivalence without changing IsUnitaryPerfect.",
+    "Complementation n/d is an involution on the complete divisor set. The sum identity respects injectivity; zero n yields an empty set and is not treated as a perfect number.",
+    "Coprime multiplicativity uses the divisor-product bijection and both cross-coprimality conditions. No unjustified multiplicativity for noncoprime arguments is asserted.",
+    "A prime-power component has only unitary divisors 1 and p^k. The sum formula requires k>0, preventing double-counting the single divisor when k=0.",
+    "The complete product formula follows from multiplicative factorization, using positive n and positive factorization exponents on primeFactors.",
+    "The new component map is injective on primeFactors: equality of full prime powers forces one prime to divide the other, hence equality. This justifies finset reindexing and cardinality preservation.",
+    "The component product recovers every positive n. Consequently the exact prime-power component balance is equivalent to the original upstream predicate, and the component map is injective on positive naturals.",
+    "The positive-domain restriction in primePowerComponents_injOn correctly excludes the collision between n=0 and n=1, whose prime-factor sets are both empty."
   ],
-  "root_complete": false
+  "limitations": [
+    "The file imports the upstream module containing open declarations, but the independent axiom reports show no dependency on sorryAx in the audited bridge and its prerequisite identities.",
+    "The bridge provides an exact arithmetic representation, not a uniform cardinality or exponent bound.",
+    "No root completion, publication readiness, or novelty is certified."
+  ]
 }

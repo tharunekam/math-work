@@ -26,7 +26,7 @@ For a positive even unitary perfect number write
 n=2^a\prod_{p\in P}p^{e_p},\qquad a\geq1,\quad e_p\geq1,
 \]
 
-where P is the finite set of odd prime divisors. Once the unitary divisor product formula is proved from the exact upstream definition, the complete balance is
+where P is the finite set of odd prime divisors. The unitary divisor product formula has now been proved from the exact upstream definition in `UnitaryDivisors.lean`; for the displayed even decomposition the complete balance is
 
 \[
 (2^a+1)\prod_{p\in P}(p^{e_p}+1)
@@ -128,7 +128,7 @@ where S is a finite set of odd primes occurring exactly once and disjoint from c
  =\frac{2^{a+1}c}{(2^a+1)\sigma^*(c)}. \tag{6}
 \]
 
-There is at most one finite set of odd primes S with a prescribed product in (6). Here is a direct mathematical proof, not yet formalized in this run. Suppose two distinct sets S,T have equal products, cancel their intersection, and choose the largest prime r in their symmetric difference. Without loss r∈S. Cross multiplication gives
+There is at most one finite set of odd primes S with a prescribed product in (6). The argument is now formalized in `SimplePrimeUniqueness.lean`, including fixed-ratio subsingleton and finiteness corollaries. The mathematical proof is as follows. Suppose two distinct sets S,T have equal products, cancel their intersection, and choose the largest prime r in their symmetric difference. Without loss r∈S. Cross multiplication gives
 
 \[
 \prod_{q\in S}(q+1)\prod_{q\in T}q
@@ -157,7 +157,7 @@ For completeness, set F(j)=4(j+1)/(3j+4), with F(0)=1. For every j≥1,
  >1+\frac1{(2j+1)^2}.
 \]
 
-Multiplying proves (7), including r=0 separately. This proof is elementary and supplied in full; it has not yet been encoded in `GlobalLemmas.lean`.
+Multiplying proves (7), including r=0 separately. This proof is elementary and supplied in full; it is now encoded in `RepeatedPartAbundance.lean`, together with the simple-component consequence for a rational balance.
 
 In particular a unitary perfect number must have at least one simple odd prime: otherwise (1+2⁻ᵃ)σ*(c)/c is strictly below (3/2)(4/3)=2. More quantitatively its simple-prime abundance must exceed (3/2)/(1+2⁻ᵃ). This is a lower bound on what the simple part must contribute. It is not an upper bound on its size or number of prime factors. Repeated exponents can grow while their own abundance factors approach 1; (4) also shows that even exponents consume only one binary unit regardless of size. The useful uniform estimate therefore does not yield the required global parameter bound.
 
@@ -166,3 +166,8 @@ In particular a unitary perfect number must have at least one simple odd prime: 
 A prospective global argument must simultaneously control unrestricted simple-prime supply and unrestricted repeated-prime capacity. Valid finite-parameter tools are: complete valuation equations, odd-multiple successor divisibility, unique reconstruction of a simple-prime set from fixed background data, and abundance bounds with every parameter retained. A proof that concludes a global bound from a finite closure or from exponent floors alone needs an additional theorem. That additional theorem is substantive new mathematics; restating it as a residual hypothesis does not solve the root.
 
 The useful next verification work is to connect the independently checked divisor API and component arithmetic without importing any sorry-bearing upstream theorem. It should keep the uniform bound as an explicit open obligation. All partial source evidence and general lemmas in this note are research checkpoints, not evidence that `OMA.solution` for the root has been completed.
+
+
+## Checked algebraic boundary
+
+`AlgebraicBoundary.lean` supplies a formal family of arbitrary-cardinality positive factor sets with successor-product ratio exactly two: the intervals `[m,2m)`. Therefore a uniform factor-count bound cannot follow from positivity and the product equation alone. The missing root proof must retain the prime-power and coprimality information. `UnitaryFiniteness.lean` now proves the bounded-prime-factor finiteness result and the exact equivalence between root finiteness and a uniform prime-factor-count bound, with the bound explicitly unproved.

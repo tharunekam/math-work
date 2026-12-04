@@ -210,3 +210,73 @@ end Erdos1052.W36
 #print axioms Erdos1052.W36.sum_unitaryDivisors_prime_pow
 #print axioms Erdos1052.W36.sum_unitaryDivisors_eq_prod_primeFactors
 #print axioms Erdos1052.W36.isUnitaryPerfect_iff_prod_primeFactors
+
+namespace Erdos1052.W36
+
+/-- The complete prime-power components, viewed as a finset of natural numbers. -/
+def primePowerComponents (n : ℕ) : Finset ℕ :=
+  n.primeFactors.image fun p => p ^ n.factorization p
+
+theorem primePowerComponent_injOn (n : ℕ) :
+    Set.InjOn (fun p => p ^ n.factorization p) (n.primeFactors : Set ℕ) := by
+  intro p hp q hq hpq
+  change p ^ n.factorization p = q ^ n.factorization q at hpq
+  have hpprime := Nat.prime_of_mem_primeFactors hp
+  have hqprime := Nat.prime_of_mem_primeFactors hq
+  have hpexp := hpprime.factorization_pos_of_dvd (Nat.mem_primeFactors.mp hp).2.2
+    (Nat.dvd_of_mem_primeFactors hp)
+  have hpdiv : p ∣ q ^ n.factorization q := by
+    rw [← hpq]
+    exact dvd_pow_self p hpexp.ne'
+  exact ((Nat.dvd_prime hqprime).mp (hpprime.dvd_of_dvd_pow hpdiv)).resolve_left hpprime.ne_one
+
+theorem card_primePowerComponents (n : ℕ) :
+    (primePowerComponents n).card = n.primeFactors.card := by
+  exact Finset.card_image_of_injOn (primePowerComponent_injOn n)
+
+theorem one_lt_of_mem_primePowerComponents {n q : ℕ} (hq : q ∈ primePowerComponents n) :
+    1 < q := by
+  obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq
+  have hprime := Nat.prime_of_mem_primeFactors hp
+  exact Nat.one_lt_pow
+    (hprime.factorization_pos_of_dvd (Nat.mem_primeFactors.mp hp).2.2
+      (Nat.dvd_of_mem_primeFactors hp)).ne' hprime.one_lt
+
+theorem pos_of_mem_primePowerComponents {n q : ℕ} (hq : q ∈ primePowerComponents n) :
+    0 < q := lt_trans Nat.zero_lt_one (one_lt_of_mem_primePowerComponents hq)
+
+theorem prod_primePowerComponents {n : ℕ} (hn : 0 < n) :
+    ∏ q ∈ primePowerComponents n, q = n := by
+  rw [primePowerComponents, Finset.prod_image (primePowerComponent_injOn n)]
+  exact (Nat.prod_primeFactors_pow_factorization hn.ne').symm
+
+theorem prod_succ_primePowerComponents (n : ℕ) :
+    ∏ q ∈ primePowerComponents n, (q + 1) =
+      ∏ p ∈ n.primeFactors, (p ^ n.factorization p + 1) := by
+  rw [primePowerComponents, Finset.prod_image (primePowerComponent_injOn n)]
+
+theorem isUnitaryPerfect_iff_primePowerComponents {n : ℕ} :
+    IsUnitaryPerfect n ↔ 0 < n ∧
+      ∏ q ∈ primePowerComponents n, (q + 1) = 2 * ∏ q ∈ primePowerComponents n, q := by
+  rw [isUnitaryPerfect_iff_prod_primeFactors]
+  constructor
+  · rintro ⟨hn, heq⟩
+    refine ⟨hn, ?_⟩
+    simpa only [prod_succ_primePowerComponents, prod_primePowerComponents hn] using heq
+  · rintro ⟨hn, heq⟩
+    refine ⟨hn, ?_⟩
+    simpa only [prod_succ_primePowerComponents, prod_primePowerComponents hn] using heq
+
+theorem primePowerComponents_injOn :
+    Set.InjOn primePowerComponents {n : ℕ | 0 < n} := by
+  intro m hm n hn hmn
+  calc
+    m = ∏ q ∈ primePowerComponents m, q := (prod_primePowerComponents hm).symm
+    _ = ∏ q ∈ primePowerComponents n, q := by rw [hmn]
+    _ = n := prod_primePowerComponents hn
+
+end Erdos1052.W36
+
+#print axioms Erdos1052.W36.primePowerComponent_injOn
+#print axioms Erdos1052.W36.isUnitaryPerfect_iff_primePowerComponents
+#print axioms Erdos1052.W36.primePowerComponents_injOn

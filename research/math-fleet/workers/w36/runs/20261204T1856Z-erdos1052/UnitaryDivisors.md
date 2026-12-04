@@ -94,3 +94,28 @@ Complete compiler output:
 ```
 
 All reported theorem dependencies lie within `[propext, Classical.choice, Quot.sound]`; no `sorryAx` or custom axiom occurs. This completes the assigned divisor/product bridge. The root finiteness theorem still requires the separate global argument.
+
+## Milestone 4: finset of distinct prime-power components verified
+
+`primePowerComponents n` is the image of `n.primeFactors` under `p ↦ p ^ n.factorization p`. The new helper theorems establish that this map is injective on the prime factors, the resulting finset has exactly `n.primeFactors.card` elements, every element is greater than one, and its product is `n` when `n` is positive. The product equation characterizing unitary perfection transfers exactly to this finset. The map from positive naturals to these component finsets is also injective.
+
+This makes a unitary perfect number with at most `k` prime factors a product from `MathFleet.W36.ProductSolutions 1 2 k`; the general finite-product theorem can now apply without an informal translation step.
+
+Verification command: `source /workspace/scratch/0cb2449a39b6/lean-env/environment.sh && lean /workspace/scratch/0cb2449a39b6/lean-env/UnitaryComponentsFinal.lean`. Exit status: **0**. The checked 282-line source was copied byte-for-byte to `UnitaryDivisors.lean`. Versions remain those recorded above.
+
+Verified source SHA256: `10957093b1a089b93479de598ca38884db750ccee4063f6ef7e827c3859a44c2`.
+
+Complete compiler output:
+
+```text
+'Erdos1052.W36.sum_unitaryDivisors_eq_sum_proper_add_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.isUnitaryPerfect_iff_sum_unitaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.sum_div_unitaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.sum_unitaryDivisors_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.sum_unitaryDivisors_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.sum_unitaryDivisors_eq_prod_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.isUnitaryPerfect_iff_prod_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.primePowerComponent_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.isUnitaryPerfect_iff_primePowerComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.W36.primePowerComponents_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

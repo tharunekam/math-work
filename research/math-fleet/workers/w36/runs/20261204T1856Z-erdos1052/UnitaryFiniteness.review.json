@@ -1,0 +1,17 @@
+{
+  "purpose": "Independent exact-environment verification of research helper; not root acceptance",
+  "source_sha256": "c86894ab046b62ae7ec05f0501b810f630bd3ee8ec92ed087a80e2b33e57e3f6",
+  "command": "source /workspace/scratch/0cb2449a39b6/lean-env/environment.sh\nlean -DwarningAsError=true /workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/UnitaryFiniteness.lean",
+  "working_directory": "/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures",
+  "exit_status": 0,
+  "elapsed_seconds": 109.822,
+  "completed_utc": "2026-12-04T19:23:18.066943+00:00",
+  "stdout": "'Erdos1052.W36.sum_unitaryDivisors_eq_sum_proper_add_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_sum_unitaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_div_unitaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.sum_unitaryDivisors_eq_prod_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_prod_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.primePowerComponent_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.isUnitaryPerfect_iff_primePowerComponents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.primePowerComponents_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.one_sub_sum_le_prod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.prod_nat_lt_prod_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.exists_small_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.eq_empty_of_product_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.finite_product_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.finite_solution_products' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.finite_unitaryPerfect_primeFactor_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.W36.finite_unitaryPerfect_of_uniform_primeFactor_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos1052.W36.finite_unitaryPerfect_iff_uniform_primeFactor_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "stderr": "",
+  "upstream_commit": "63f27075cfded77d0dadcdac59b3e8782c48f667",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "4.33.1",
+  "root_completed": false,
+  "review": "The final three declarations use exactly Erdos1052.IsUnitaryPerfect and positive prime-power components. Finite-image inclusion has witness product equal to n. Uniform-bound implication preserves all hypotheses; converse is finite image bounded above. Neither direction establishes a uniform bound. Copied divisor and bounded-factor bodies independently reviewed separately."
+}

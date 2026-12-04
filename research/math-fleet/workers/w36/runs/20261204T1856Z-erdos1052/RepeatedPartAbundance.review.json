@@ -1,0 +1,93 @@
+{
+  "review_status": "PASS",
+  "reviewer_agent": "/root/upstream_audit",
+  "completed_utc": "2026-12-04T19:22:31.983989+00:00",
+  "source_file": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/RepeatedPartAbundance.lean",
+  "source_sha256": "a06656302c3f07f8cb82ab2d9554749a8a1a9bcc42fdb02184da80dabed69b45",
+  "source_bytes": 6655,
+  "source_unchanged_during_review": true,
+  "original_receipt_file": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/RepeatedPartAbundance.receipt.json",
+  "original_receipt_sha256": "4bad11557fba3542fec3ffab2db9976cd92ef9d7468bf577f1c0a6ce43db8478",
+  "source_matches_original_receipt": true,
+  "fresh_independent_compilation": true,
+  "command": [
+    "lean",
+    "-DwarningAsError=true",
+    "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/RepeatedPartAbundance.lean"
+  ],
+  "cwd": "/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_checkout_head_at_review": "adaf62a560ed3f236507b997dbe6cfcdbaf8e0eb",
+  "environment_script": "/workspace/scratch/0cb2449a39b6/lean-env/environment.sh",
+  "exit_status": 0,
+  "elapsed_seconds": 6.664,
+  "stdout": "'MathFleet.W36.Abundance.odd_square_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_square_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_square_prefix_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_square_subproduct_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.odd_base_square_product_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.Abundance.repeated_part_abundance_lt_four_thirds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleet.W36.Abundance.binary_times_repeated_abundance_lt_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleet.W36.Abundance.exists_simple_component_of_rational_balance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "stderr": "",
+  "forbidden_source_tokens_after_comment_removal": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0
+  },
+  "axiom_dependencies": {
+    "MathFleet.W36.Abundance.odd_square_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_square_prefix_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_square_prefix_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_square_subproduct_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.odd_base_square_product_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.repeated_part_abundance_lt_four_thirds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.binary_times_repeated_abundance_lt_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.Abundance.exists_simple_component_of_rational_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected_axioms": [],
+  "theorem_count": 8,
+  "mathematical_scope": "For a finite set of distinct odd natural bases p >= 3 and exponents e(p) >= 2, the rational product of (1 + p^(-e(p))) is strictly below 4/3. Multiplication by 1 + 2^(-a), for a > 0, remains strictly below 2. Therefore an exact rational balance equal to 2, with every e(p) >= 1, forces some e(p) = 1.",
+  "reasoning_review": [
+    "The positive-denominator odd_square_step inequality is an algebraic inequality; its cleared-denominator difference is a positive multiple of x^2+1.",
+    "The prefix induction gives the explicit majorant 4(r+1)/(3r+4), which is strictly below 4/3 for every natural r, including r=0.",
+    "Any finite index set embeds into a finite prefix; omitted factors are at least one. The map p -> (p-3)/2 is injective on the finite set because the bases are odd and at least three.",
+    "For e(p) >= 2, p^e(p) >= p^2 and reciprocal monotonicity bounds each repeated factor by its square factor.",
+    "The binary factor is at most 3/2 when a > 0, so the strict repeated-part bound yields a strict total bound below 2. The final theorem negates all exponents being at least two."
+  ],
+  "limitations": [
+    "Primality is unnecessary for the proved product inequality, but finset membership enforces distinct bases.",
+    "The source does not construct prime-power components from upstream unitary divisors or prove the divisor-sum product bridge.",
+    "This forces at least one simple odd component; it gives no uniform bound on the binary exponent, on the number of simple components, or on the repeated background."
+  ],
+  "root_completed": false,
+  "upstream_definition_bridge_included": false
+}

@@ -1,0 +1,68 @@
+{
+  "review_status": "PASS",
+  "reviewer_agent": "/root/upstream_audit",
+  "completed_utc": "2026-12-04T19:22:34.627729+00:00",
+  "source_file": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/TwoOddComponents.lean",
+  "source_sha256": "77b340547d4accfec38e81c892ca45a7e0833bca9f14edccefb2da85b6c71ef9",
+  "source_bytes": 3286,
+  "source_unchanged_during_review": true,
+  "original_receipt_file": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/TwoOddComponents.receipt.json",
+  "original_receipt_sha256": "57f7200f25c11bff8932c85b4269136b19ad2a825b242b62d0c67eb97ec50923",
+  "source_matches_original_receipt": true,
+  "fresh_independent_compilation": true,
+  "command": [
+    "lean",
+    "-DwarningAsError=true",
+    "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/TwoOddComponents.lean"
+  ],
+  "cwd": "/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_checkout_head_at_review": "adaf62a560ed3f236507b997dbe6cfcdbaf8e0eb",
+  "environment_script": "/workspace/scratch/0cb2449a39b6/lean-env/environment.sh",
+  "exit_status": 0,
+  "elapsed_seconds": 9.306,
+  "stdout": "'MathFleet.W36.TwoOddComponents.binary_power_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.TwoOddComponents.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W36.TwoOddComponents.product_eq_sixty_or_ninety' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "forbidden_source_tokens_after_comment_removal": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0
+  },
+  "axiom_dependencies": {
+    "MathFleet.W36.TwoOddComponents.binary_power_le_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.TwoOddComponents.classify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFleet.W36.TwoOddComponents.product_eq_sixty_or_ninety": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected_axioms": [],
+  "theorem_count": 3,
+  "mathematical_scope": "For a > 0 and distinct odd natural components 3 <= x < y satisfying (2^a+1)(x+1)(y+1)=2^(a+1)xy, the only ordered triples are (a,x,y)=(1,5,9) and (2,3,5). Consequently 2^a*x*y is 90 or 60.",
+  "reasoning_review": [
+    "Distinct odd components satisfy y >= x+2, hence x >= 3 and y >= 5. Their abundance is at most (4/3)(6/5)=8/5.",
+    "Combining the abundance bound with the exact balance yields 2^a <= 4. Since a > 0, a is one or two.",
+    "For a=1, the exact balance is xy=3x+3y+3. With odd x<y it forces x=5 and y=9; x=3 is impossible.",
+    "For a=2, the exact balance is 3xy=5x+5y+5, and odd ordered components force x=3 and y=5.",
+    "The represented-number corollary is exact evaluation of the two classified triples."
+  ],
+  "limitations": [
+    "No primality or prime-power hypotheses are used: the result classifies the displayed natural-number equation.",
+    "The source does not construct a two-component factorization from the upstream divisor definition.",
+    "The result concerns exactly two distinct odd components; it gives no bound for an arbitrary number of components."
+  ],
+  "root_completed": false,
+  "upstream_definition_bridge_included": false
+}
