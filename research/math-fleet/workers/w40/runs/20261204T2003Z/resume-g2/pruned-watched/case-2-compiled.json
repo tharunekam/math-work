@@ -1,0 +1,52 @@
+{
+  "case": 2,
+  "assembled_lean_sha256": "db0fa00d8abd4362ef9c7918c8d238130e400510501eb1e7eb8222551db93a18",
+  "bytes": 223924,
+  "components": {
+    "CanonicalCNF.lean": "8e769df2d4e2ddb8a30c151458915f452b32e02499db696c982ff86c32a099dd",
+    "MaskPropagation.lean": "884601fbb0e1828f53a0fc1db02777d8968ece1ee5bae3cb8b8db06a8c5a2a69",
+    "CNFMaskBridge.lean": "5dd23a87c56e0968683b7e690e16e07d482a494c6334d6237dcf20c75a47f044",
+    "SignedDPLL.lean": "3b7e874b6f916a2e3fff6299e55c5045eee419262b49392d54c675bed48e0a06",
+    "NumeralTrees.lean": "63b8978e71642783b8e11ef1282ea3d131916374b842539d0669213a4fe4d697",
+    "Watched.lean": "8ea373088546b1d16a0f556093d24f33322deedb026fc519f77d26f1276903a9"
+  },
+  "steps": [
+    {
+      "command": [
+        "/tmp/fleet-toolchain-root/build/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-c",
+        "/tmp/up-watch-native/CanonicalReplay.c",
+        "/tmp/up-watch-native/CanonicalReplay.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 121.301,
+      "stdout": "'W40Watched.canonical_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/fleet-toolchain-root/build/lean-4.33.1-linux/bin/leanc",
+        "-O2",
+        "-o",
+        "/tmp/up-watch-native/replay",
+        "/tmp/up-watch-native/CanonicalReplay.c"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 11.282,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/up-watch-native/replay",
+        "2"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 243.155,
+      "stdout": "case=2, accepted=true\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "Compiled execution on the exact Lean-generated case formula. The Boolean equality for every case still needs a kernel proof."
+}
