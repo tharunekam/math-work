@@ -114,4 +114,20 @@ theorem signedTriple_unique_of_outside
     omega
   exact signedTriple_unique hB3 ha hb hc hd he hf hsum hca hcb
 
+/-- A nondegenerate signed triple cannot return to the original set. -/
+theorem signedTriple_ne_mem
+    {A : Finset ℕ} (hB3 : IsB3 A)
+    {a b c y : ℕ}
+    (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A) (hy : y ∈ A)
+    (hca : c ≠ a) (hcb : c ≠ b) :
+    (a : ℤ) + (b : ℤ) - (c : ℤ) ≠ (y : ℤ) := by
+  intro heq
+  have hsum : a + b + c = y + c + c := by omega
+  obtain ⟨_, hpair⟩ :=
+    signedTriple_unique hB3 ha hb hc hy hc hc hsum hca hcb
+  have hcmem : c ∈ a ::ₘ b ::ₘ (0 : Multiset ℕ) := by
+    rw [hpair]
+    simp
+  simpa [hca, hcb] using hcmem
+
 end W34Signed
