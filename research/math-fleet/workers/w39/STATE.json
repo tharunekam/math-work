@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T22:59:00Z",
+  "updated_at": "2026-12-04T23:01:57Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Evaluate the exact progression row mass and admissible-tuples obstruction, then pursue directions that can actually reach an individual zero or universal positivity.",
+  "next_action": "Seek a target or mechanism that overcomes both the fixed-row prime multiplicities and the observed 355-wheel limitations; do not repeat finite groups already marked checked.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -300,5 +300,19 @@
     "minimum_at": "1693182318746437",
     "eliminated_eligible_shift_incidence": "146284/4574224",
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/record-prime-gaps"
+  },
+  "analytic_355": {
+    "source": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/lifted-355/PROGRESSION-MASS.md",
+    "t_1_fibonacci_classes": 154394157384,
+    "period": 2248776129600,
+    "first_128_classes": 5769911587370,
+    "t_1_limiting_mean": 1.4712097464,
+    "first_128_limiting_mean": 54.9810323584,
+    "large_row_classes": 122608320,
+    "consequences": [
+      "A positive proportion in every sufficiently large dyadic interval of this progression has at least 55 distinct prime summands from the first 128 Catalan rows.",
+      "Every m>=2 occurs as a string of consecutive-prime residual representations using t=1 alone for infinitely many inputs on this progression, and separately for t=107440632."
+    ],
+    "type": "written deduction using published theorems; counts computed, not a Lean-verified proof of the root"
   }
 }
