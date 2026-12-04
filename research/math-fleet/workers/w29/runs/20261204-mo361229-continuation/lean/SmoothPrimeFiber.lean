@@ -73,9 +73,12 @@ theorem reduced_of_smooth_prime_field (p : ℕ) [Fact p.Prime] (A : Type)
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
     (inferInstance : Algebra.FiniteType (ZMod p) A)
   let P := MvPolynomial (Fin n) (ZMod p)
-  letI : Algebra.FiniteType ℤ P :=
+  have ft : Algebra.FiniteType ℤ P :=
     Algebra.FiniteType.trans (inferInstance : Algebra.FiniteType ℤ (ZMod p))
       (inferInstance : Algebra.FiniteType (ZMod p) P)
+  letI : @Algebra.FiniteType ℤ P _ _ (Ring.toIntAlgebra P) :=
+    (congrArg (fun b : Algebra ℤ P ↦ @Algebra.FiniteType ℤ P _ _ b)
+      (Subsingleton.elim (inferInstance : Algebra ℤ P) (Ring.toIntAlgebra P))).mp ft
   exact reduced_of_formallySmooth_presentation p f hf
 
 end ProfiniteDomain.Reducedness
