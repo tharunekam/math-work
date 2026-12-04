@@ -1,0 +1,23 @@
+{
+  "source_commit": "8d55c81c52d5a460053003eae802e6905a2cb309",
+  "source_sha256": "032924a6a3dd24a7b2ccb14064e0be57082c53704461990bc4b04ad43a2f1025",
+  "run": 47331309393,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47331309393",
+  "compiler_exit_code": 1,
+  "compiler_seconds": 16.705,
+  "errors": [
+    {
+      "sev": "error",
+      "line": 1381,
+      "msg": "Tactic `rewrite` failed: motive is not type correct:\n  fun _a => ↑P ∈ _a\nError: Application type mismatch: The argument\n  P\nhas type\n  ↑(minimalPrimes R)\nbut is expected to have type\n  { x // x ∈ _a }\nin the application\n  ↑P\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nR S : Type\ninst✝⁶ : CommRing R\ninst✝⁵ : CommRing S\ninst✝⁴ : Algebra.FiniteType ℤ R\ninst✝³ : Algebra.FiniteType ℤ S\ninst✝² : IsDomain R\np : ℕ\ninst✝¹ : Fact (Nat.Prime p)\ninst✝ : CharP R p\ne : ↥(profCompl R) ≃+* ↥(profCompl S)\nd : ℕ\nhd : ringKrullDim R = ↑d\nr : Tendsto (normalizedMass R d) (𝓝[>] 0) (𝓝 ↑(componentCount R d))\ns : Tendsto (normalizedMass S d) (𝓝[>] 0) (𝓝 ↑(componentCount S d))\nP : ↑(minimalPrimes R)\nh : ↑P ∈ minimalPrimes R\n⊢ ↑P = ⊥"
+    }
+  ],
+  "warnings": 10,
+  "axiom_reports": [
+    "'ProfiniteDomain.PrimeEndgame.components_same_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.PrimeEndgame.domain_of_prime_characteristic_mass' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+  ],
+  "receipt_zip_sha256": "bbbcc687d80ab8c0beda3d44d257d9b1df73d5bc85cab714b87619f6c4337103",
+  "receipt_zip_bytes": 45691,
+  "scope": "Canonical-import research check; not a verdict for OMA.solution."
+}

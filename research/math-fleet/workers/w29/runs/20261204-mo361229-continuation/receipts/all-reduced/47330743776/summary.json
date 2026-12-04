@@ -1,0 +1,57 @@
+{
+  "source_commit": "d67ebd404348e29c0a447c1b49f08f67b3830414",
+  "source_sha256": "057a49256546c202ffbd30145b5486b5d01bef14e0bb602a0ef53122cd112eb4",
+  "run": 47330743776,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47330743776",
+  "compiler_exit_code": 1,
+  "compiler_seconds": 32.835,
+  "errors": [
+    {
+      "sev": "error",
+      "line": 700,
+      "msg": "Type mismatch\n  IsScalarTower.of_algebraMap_eq'\n    (Subsingleton.elim (algebraMap ?m.44 ?m.46) ((algebraMap ?m.45 ?m.46).comp (algebraMap ?m.44 ?m.45)))\nhas type\n  @IsScalarTower ?m.44 ?m.45 ?m.46 Algebra.toSMul Algebra.toSMul Algebra.toSMul\nbut is expected to have type\n  @IsScalarTower ℤ ℚ (FractionRing R) ZSMul.toSMul DivisionRing.toRatAlgebra.toSMul ZSMul.toSMul"
+    },
+    {
+      "sev": "error",
+      "line": 718,
+      "msg": "failed to synthesize instance of type class\n  Algebra.FinitePresentation ℤ R\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    },
+    {
+      "sev": "error",
+      "line": 718,
+      "msg": "Tactic `rcases` failed: `x✝ : ?m.105` is not an inductive datatype"
+    },
+    {
+      "sev": "error",
+      "line": 1154,
+      "msg": "invalid `▸` notation, expected result type of cast is \n  IsReduced (↥CR ⧸ J)\nhowever, the equality \n  span_cast ↥CR\nof type \n  Ideal.span {↑↑p} = Ideal.span {↑p}\ndoes not contain the expected result type on either the left or the right hand side"
+    },
+    {
+      "sev": "error",
+      "line": 1476,
+      "msg": "Function expected at\n  AlgEquiv.refl ℤ\nbut this term has type\n  Type\n\nNote: Expected a function because this term is being applied to the argument\n  A"
+    },
+    {
+      "sev": "error",
+      "line": 1468,
+      "msg": "unsolved goals\nA : Type\ninst✝² : CommRing A\ninst✝¹ : Algebra.Smooth ℤ A\np : ℕ\ninst✝ : Fact (Nat.Prime p)\nI : Ideal ℤ := Ideal.span {↑p}\ne : (ℤ ⧸ I) ≃ₐ[ℤ] ZMod p :=\n  let __spread.0 := Int.quotientSpanNatEquivZMod p;\n  { toEquiv := __spread.0.toEquiv, map_mul' := ⋯, map_add' := ⋯, commutes' := ⋯ }\nT : Type := ZMod p ⊗[ℤ] A\nthis : IsReduced T := reduced_of_smooth_prime_field p T\n⊢ IsReduced (A ⧸ Ideal.span {↑p})"
+    },
+    {
+      "sev": "error",
+      "line": 1538,
+      "msg": "failed to synthesize instance of type class\n  Algebra.Smooth ℤ (Localization.Away h)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    }
+  ],
+  "warnings": 38,
+  "axiom_reports": [
+    "'ProfiniteDomain.GenericSmoothOpen.exists_nonzero_smooth_open' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.Reducedness.reduced_of_completion_equiv_charP' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.Reducedness.reduced_of_source_good_fibers' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.Reducedness.reduced_of_smooth_prime_field' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.Reducedness.good_fibers_of_smooth_principal_open' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.Reducedness.reduced_of_exact_completion_equiv' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+  ],
+  "receipt_zip_sha256": "7e6c4ce0bbc1543eed41d0656c56d0577f8ee786f1189a8c9917762d4cc67161",
+  "receipt_zip_bytes": 46614,
+  "scope": "Canonical-import research check; not a verdict for OMA.solution."
+}
