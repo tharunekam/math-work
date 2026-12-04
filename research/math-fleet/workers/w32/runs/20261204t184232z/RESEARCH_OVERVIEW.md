@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T21:59:40Z.
+Updated: 2026-12-04T22:09:19Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -101,6 +101,15 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 The same note proves an all-cardinality sufficient criterion: if the normalized coefficient E_KF can approach zero, a fixed-field construction and trimming provide the required upper bound for every sufficiently large n. It also proves the ACTUAL cross-palette asymptotic for balanced complete half-product disks, using a covering-radius construction and an O_K(R^(2d-1)) slab error. Their exact coefficient is 2 E_KF. Every radius asymptotic is for a fixed field; arbitrary partitions and preasymptotic growing-field configurations are not covered.
 
 [cm-full-coefficient-tower-obstruction.md](audit/cm-full-coefficient-tower-obstruction.md) now controls the full CM leading coefficient, including the infinite Euler product and principal/unit/genus factors. Under explicit residue-limit hypotheses and bounded root discriminant, liminf log(E_KF)/d is at least 1.602537250645957. Tsfasman–Vladut Theorem7.3 supplies the hypotheses unconditionally for the stated compatible asymptotically good almost-normal towers. Root independently checked the cancellation and all tails in [cm-full-coefficient-review.md](audit/cm-full-coefficient-review.md). This rules out the sufficiently large-radius complete half-product-disk route in those towers; fixed-radius degree growth and sparse selections remain open.
+
+
+### Uniform multipliers, exact divisor grids, and the next nonuniform route
+
+[uniform-norm-one-denominator-budget.md](audit/uniform-norm-one-denominator-budget.md) proves the exact bound |Gamma_J| <= w_K [O_K:J] for a common integrality ideal, and the stronger fixed-rational-denominator estimate |Gamma_D|/D^(2d) <= 8d^2 c_D^d with c_D<1. Root independently checked the ideal fibers, all ramification factors and the elementary roots-of-unity bound. These inequalities constrain a uniform orbit-counting certificate; they do not lower-bound arbitrary actual cross palettes. Different multipliers for different differences remain outside their premise.
+
+[gaussian-divisor-grids.md](audit/gaussian-divisor-grids.md) records completed exact searches over 69,564 generator-unit/linear-cut combinations and 102,960 balanced r=2 cuts. The best unit/linear-cut counts at n=2,8,32,128 are 2,17,218,3334. Root independently recounted all 364 saved winning configurations from integer coordinates, with exact agreement. The reproducible source, full JSON and review are committed. No global optimality at r>=3 is claimed. The same note proves the exact all-r formula D(T_r,-T_r)=(3^r+1)/2 for the constant-norm Gaussian shell |T_r|=2^r.
+
+The active construction search now targets difference-dependent residue agreement codes and sparse additive shell sums. Neither is recorded as a root solution; the complete balanced little-o bound is still missing.
 
 ## Remaining research paths
 
