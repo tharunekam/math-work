@@ -1,0 +1,7 @@
+# Cubic supports in degrees divisible by 12
+
+The verified 12-dimensional projection confines every allowed unit to 36 residues modulo 4095. An exponent with three binary terms can only reduce to the twelve rotations of 73: among 1,728 ordered bit-position triples modulo 12 exactly 72 survive. The surviving positions have one common class modulo 3 and are pairwise distinct modulo 12. Thus a Frobenius-normalized cubic `1+2^i+2^j` requires both i and j divisible by 3, nonzero and distinct modulo 12. The finite enumeration and general theorem are now ordinary kernel-checkable source in staged 68, with exact preflight, awaiting a Lean result.
+
+The remaining cubic exponents are homogeneous cubics over GF(8). Let A and B denote their two nontrivial Frobenius operators, L(x)=x+A(x)+B(x) and Q(x)=xA(x)+xB(x)+A(x)B(x). In characteristic two D(x)=1+L(x)+Q(x) for normalized derivative D. On any fixed-field affine line x+tu it restricts to D(x)+t[L(u)+L(x)L(u)+L(xu)]+t²Q(u). A collision at t=0,1 implies the restriction is D(x)+(t²+t)Q(u). In particular a zero Q(u) makes the line constant. The polynomial identity holds for any common fixed subfield; this is a prospective route to six equal derivatives, not a universal exclusion yet.
+
+55 diagnostic authenticated 115 guards; the only remaining error was one excess explicit argument in the finite involution lemma. The root theorem remains unproved.
