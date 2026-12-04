@@ -123,6 +123,52 @@ four if k is even), Riemann–Hurwitz yields
 For k=2 this gives 197. This refinement is unnecessary for the
 uniform threshold above.
 
+## Full splitting with all paired inputs in the base field
+
+Write K for the geometric S_D splitting field of P_k(U)−b with
+distinct generic roots u_1,…,u_D. Its linear coefficient vanishes, so
+the sum of all D elements 1/u_i is zero. This is the **only** binary
+relation between their classes modulo {v²+v : v∈K}. Indeed, any
+nonempty proper subset S can be replaced by its complement without
+changing its sum, so |S|≤(D−1)/2=D−h. Select a place above b=0
+where precisely one chosen root is a moving sheet and all other
+chosen roots are among the D−h fixed sheets; this prescription is
+available by the S_D action. The sum has one simple pole there.
+
+It follows that adjoining the solutions x_i of x_i²+x_i=1/u_i to K
+gives geometric degree W=2^(D−1). Choose the component where the
+sum of the x_i is zero (the other choice is one). This component
+is geometrically connected and defined over GF(2): over the
+geometric splitting field the first D−1 independent AS equations
+define a field, and x_D is the sum of the first D−1. Every arithmetic
+automorphism permutes the roots with accompanying binary flips of
+even total parity. The order just computed forces equality with the
+even-flip wreath subgroup (C₂)^(D−1)⋊S_D. Hasse–Weil now yields,
+for all sufficiently large n with no parity restriction, a rational
+unbranched value where every u_i and both of its paired preimages
+are in GF(2^n). This attains the elementary 2D upper bound for even k.
+
+An explicit bound is available on this full curve. If A₀=D!, there
+are A₀/h places of K above the only possible AS pole b=0. At each,
+the h moving-root pole coefficients are a common multiple of every
+element of μ_h. Their binary linear span has dimension
+r=ord_h(2)=2(k−1): the powers of a primitive h-th root span its
+field, while 2^(k−1)≡−1 mod h and no smaller power is −1 mod h.
+All regular AS combinations split over the complete geometric local
+field. Hence the total different above each such point is
+2W(1−2^(−r)). Applied to the full splitting cover this gives
+
+    2g−2 = W A₀ (w−1/D+1/h−2^(1−r)/h),
+    B = W A₀ (1/D + 1/(h·2^r) + w/2).
+
+Here B counts the geometric places to discard above all original
+branch values. For k=2 the new full curve has degree 1920, genus
+929 and B=1504. Already q=2²² yields q+1−1858√q=389121>1504,
+so the negative fifth power has differential uniformity exactly 10
+for **every n≥22**, not only for even n.
+
 Standard references: [Stacks Project, Riemann–Hurwitz and the
 different](https://stacks.math.columbia.edu/tag/0C1B) and
 [G. Micheli, function-field splitting framework](https://arxiv.org/abs/1806.11492).
+For elementary abelian AS covers on a general base curve see
+[van der Geer–van der Vlugt, The Method](https://arxiv.org/pdf/alg-geom/9711010).
