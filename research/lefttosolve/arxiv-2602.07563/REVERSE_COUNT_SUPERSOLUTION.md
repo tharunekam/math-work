@@ -55,13 +55,18 @@ negative comparison-rate bound without causing a problem.
 
 ## Formalization checkpoint
 
-`lean/QueueReverseBarrier.lean` contains a candidate formalization of the
+`lean/QueueReverseBarrier.lean` contains a checked formalization of the
 complex one-row comparison, induction on the whole finite triangle, exact
 deletion identities, drift factorization, and numerical \(2/9\) margin.
-The candidate contains no proof placeholders. Compilation and the named
-declaration audits are pending; it is not yet a Lean-verified cap theorem.
+The source contains no proof placeholders. All ten named theorems compile
+with clean stdout under pinned Lean 4.33.1 and Mathlib, and all ten transitive
+axiom audits contain only `propext`, `Classical.choice`, and `Quot.sound`.
+The [raw receipt](reverse-barrier-lean-receipt.json) records the exact compiler
+and audit command arguments, source hash, pin commits, and exit status zero.
+The [root review](REVERSE_BARRIER_LEAN_REVIEW.json) and
+[runner log](reverse-barrier-lean-log.txt) preserve the artifact provenance.
 The bridge from these generic lemmas to the specific physical reverse row
-is also still to be formalized.
+is still to be formalized, so this is not yet a Lean-verified physical cap theorem.
 
 The existing pinned Lean/Mathlib workflow is configured to compile this
 single new independent module and audit all ten named theorems. Previous
