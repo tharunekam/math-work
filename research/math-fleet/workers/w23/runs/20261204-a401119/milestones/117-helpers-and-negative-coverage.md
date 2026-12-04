@@ -1,0 +1,3 @@
+The real pinned Lean compiler passed 97 declarations in diagnostic 11, including 13 newly checked helpers. Together with preceding receipts the verified union is 117. The Kasami result here is a lower bound; the general upper bound is open. The formal Gold-family count now yields 1 + φ(n/2)/2 ≤ a(n) for n≥6, n≡2 mod 4 (see exact declaration for premises).
+
+All eight n=26 residual negative shards have a disjoint union of 39,359 indices and 39,359 independent six-input replays. The remaining 650 unit exponents in 25 candidate Frobenius orbits were excluded from that search intentionally. The two-model positive pilot is separate. No official root proof or disproof has been checked.
