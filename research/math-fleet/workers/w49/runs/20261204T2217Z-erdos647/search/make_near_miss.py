@@ -83,7 +83,7 @@ for p in sorted(needed):
         prefix = "  · " if i == 0 else "    "
         out += [f"{prefix}refine LucasFactors.mul (q := {q}) (rest := {rest}) {e} primality_{q} ?_ ?_",
                 f"    · change ({a} : ZMod {p}) ^ {(p-1)//q} ≠ 1",
-                "      reduce_mod_char <;> decide"]
+                "      reduce_mod_char", "      decide"]
     assert rest == 1
     out += ["    exact LucasFactors.one", ""]
 
@@ -110,13 +110,17 @@ for step in row["tests"]:
 out += ["""theorem seven_pass : ∀ k : ℕ, 1 ≤ k → k < 8 → σ 0 (nearMiss - k) ≤ k + 2 := by
   intro k h₁ h₈
   interval_cases k
-  · rw [offset_1] <;> decide
-  · rw [offset_2] <;> decide
-  · rw [offset_3] <;> decide
-  · rw [offset_4] <;> decide
-  · rw [offset_5] <;> decide
-  · rw [offset_6] <;> decide
-  · rw [offset_7] <;> decide
+  · rw [offset_1]
+    decide
+  · rw [offset_2]
+  · rw [offset_3]
+    decide
+  · rw [offset_4]
+  · rw [offset_5]
+    decide
+  · rw [offset_6]
+  · rw [offset_7]
+    decide
 
 theorem first_failure_at_eight :
     (∀ k : ℕ, 1 ≤ k → k < 8 → σ 0 (nearMiss - k) ≤ k + 2) ∧

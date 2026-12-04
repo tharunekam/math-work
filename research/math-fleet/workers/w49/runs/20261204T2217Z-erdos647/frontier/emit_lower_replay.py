@@ -1,102 +1,166 @@
-"""Emit exact kernel decision goals for the eight lower wheel intervals."""
+"""Emit independently checked arithmetic mask goals for trimmed lower-wheel blocks."""
 from pathlib import Path
 import argparse
 import json
-
+from hashlib import sha256
 
 HERE = Path(__file__).resolve().parent
-BLOCK = 65536
-CHUNK = 8
-START = '''module
+OPTIONS = ['set_option maxHeartbeats 0 in', 'set_option maxRecDepth 100000 in']
+BASE = '''module
 
 public import SizeAwareWheelCover
+public import Mathlib.Tactic.NormNum.Prime
+
+/-! A proof-carrying prime rule keeps primality and coprimality outside the
+    large numeral calculation. Every retained row still computes its inverse
+    test, its size condition, and the complete periodic bit mask. -/
 
 @[expose] public section
 namespace W49.LowerWheelCover
 
-private def blockSize : ℕ := 65536
+structure Rule where
+  p : ℕ
+  inv : ℕ
+  prime : p.Prime
+  cop : Nat.Coprime 360360 p
 
-private def BlockOK (rules : List (ℕ × ℕ)) (start width : ℕ) : Prop :=
-  W49.SizeAwareWheelCover.unionMask start width rules % 2^width = 2^width-1
+def rawMask (start width : ℕ) (r : Rule) : ℕ :=
+  W49.WheelCover.tile r.p
+    (W49.WheelCover.rowBits r.p r.inv (W49.SizeAwareWheelCover.safeShifts start r.p))
+    ((width / r.p + 3).log2 + 1) >>> (start % r.p)
 
-private instance (rules : List (ℕ × ℕ)) (start width : ℕ) : Decidable (BlockOK rules start width) := by
-  unfold BlockOK
-  infer_instance
+def rawUnion (start width : ℕ) : List Rule → ℕ
+  | [] => 0
+  | r :: rs => rawMask start width r ||| rawUnion start width rs
 
-private theorem stage_excludes (rules : List (ℕ × ℕ)) (start blocks tail : ℕ)
-    (full : ∀ j < blocks, BlockOK rules (start+j*blockSize) blockSize)
-    (last : BlockOK rules (start+blocks*blockSize) tail) (short : tail ≤ blockSize)
-    {t : ℕ} (lo : start ≤ t) (hi : t < start+blocks*blockSize+tail) :
-    ¬ W49.FrontierWheelMath.Good (360360*t) := by
-  let j := (t-start)/65536
-  let i := (t-start)%65536
-  have fit : i < blockSize := by dsimp [i, blockSize]; omega
-  have split : start+j*blockSize+i = t := by dsimp [j, i, blockSize]; omega
-  by_cases early : j < blocks
-  · have out := W49.SizeAwareWheelCover.covered rules (full j early) i fit
-    rwa [split] at out
-  · have only : j = blocks := by dsimp [j, blockSize] at *; omega
-    have small : i < tail := by dsimp [j, i, blockSize] at *; omega
-    have out := W49.SizeAwareWheelCover.covered rules last i small
-    rw [← only, split] at out
-    exact out
+private theorem mask_agrees (r : Rule) (start width : ℕ) :
+    rawMask start width r = W49.SizeAwareWheelCover.primeMask start width (r.p, r.inv) := by
+  have valid : r.p.Prime ∧ Nat.Coprime 360360 r.p := ⟨r.prime, r.cop⟩
+  simp only [rawMask, W49.SizeAwareWheelCover.primeMask, if_pos valid]
+
+private theorem union_agrees (start width : ℕ) (rs : List Rule) :
+    rawUnion start width rs =
+      W49.SizeAwareWheelCover.unionMask start width (rs.map fun r => (r.p, r.inv)) := by
+  induction rs with
+  | nil => rfl
+  | cons r rs ih =>
+    simp only [rawUnion, List.map_cons, W49.SizeAwareWheelCover.unionMask, mask_agrees, ih]
+
+def Excludes (lo hi : ℕ) : Prop :=
+  ∀ t : ℕ, lo ≤ t → t < hi → ¬ W49.FrontierWheelMath.Good (360360*t)
+
+theorem excludes_block (start width : ℕ) (rs : List Rule)
+    (mask : rawUnion start width rs % 2^width = 2^width-1) : Excludes start (start+width) := by
+  intro t hlo hhi
+  have agree := union_agrees start width rs
+  rw [agree] at mask
+  have h := W49.SizeAwareWheelCover.covered (rs.map fun r => (r.p, r.inv)) mask (t-start) (by omega)
+  have eq : start + (t-start) = t := by omega
+  rwa [eq] at h
+
+theorem join {a b c : ℕ} (left : Excludes a b) (right : Excludes b c) : Excludes a c := by
+  intro t hlo hhi
+  by_cases cut : t < b
+  · exact left t hlo cut
+  · exact right t (by omega) hhi
 '''
-OPTIONS = ['set_option maxHeartbeats 0 in', 'set_option maxRecDepth 100000 in']
+
+def choose_for_block(stage, start, width, ps):
+    w=360360
+    ks=(1,2,3,4,5,6,8,9,10,12,18,20,24)
+    target=(1<<width)-1
+    values=[]
+    for p in ps:
+        residues={k*pow(w,-1,p)%p for k in ks if (k*p)**2+k < w*stage['start_t']}
+        mask=sum(1<<r for r in residues)
+        span=p
+        while span < p+width:
+            mask |= mask << span
+            span *= 2
+        values.append((mask>>(start%p))&target)
+    missing=target
+    selection=[]
+    for p,v in zip(ps,values):
+        if v&missing:
+            selection.append(p)
+            missing &= ~v
+    assert missing==0
+    return selection
 
 
-def stage_lines(index, first, last, primes):
-    rules = f'rules{index}'
-    blocks, tail = divmod(last-first+1, BLOCK)
-    pairs = [f'({p}, {pow(360360, -1, p)})' for p in primes]
-    result = ['', f'private def {rules} : List (ℕ × ℕ) := [']
-    for pos in range(0, len(pairs), 7):
-        result.append('  '+', '.join(pairs[pos:pos+7])+(',' if pos+7 < len(pairs) else ']'))
-    for offset in range(0, blocks, CHUNK):
-        size = min(CHUNK, blocks-offset)
-        prop = f'BlockOK {rules} ({first}+({offset}+i.val)*blockSize) blockSize'
-        result += ['', *OPTIONS, f'private theorem group{index}_{offset} (i : Fin {size}) : {prop} :=',
-                   f'  (by decide +kernel : ∀ i : Fin {size}, {prop}) i']
-    result += ['', *OPTIONS, f'private theorem full{index} (j : ℕ) (bound : j < {blocks}) :',
-               f'    BlockOK {rules} ({first}+j*blockSize) blockSize := by']
-    for offset in range(0, blocks, CHUNK):
-        size = min(CHUNK, blocks-offset)
-        result += [f'  by_cases below{offset} : j < {offset+size}',
-                   f'  · let i : Fin {size} := ⟨j-{offset}, by omega⟩',
-                   f'    have eq : {offset}+i.val = j := by dsimp [i]; omega',
-                   f'    simpa only [eq] using group{index}_{offset} i']
-    result += ['  omega', '', *OPTIONS, f'private theorem last{index} :',
-               f'    BlockOK {rules} ({first}+{blocks}*blockSize) {tail} := by decide +kernel', '',
-               f'private theorem stage{index} {{t : ℕ}} (lo : {first} ≤ t) (hi : t ≤ {last}) :',
-               '    ¬ W49.FrontierWheelMath.Good (360360*t) := by',
-               f'  exact stage_excludes {rules} {first} {blocks} {tail} full{index} last{index}',
-               '    (by decide) lo (by dsimp [blockSize]; omega)']
-    return result
+def prepare(stages, pruning):
+    width=pruning['width']
+    blocks=[]
+    for s,maps in zip(stages,pruning['selection_bitmaps'],strict=True):
+        for i,selected in enumerate(maps):
+            start=s['start_t']+i*width
+            size=min(width,s['end_t']+1-start)
+            ps=[p for j,p in enumerate(s['rule_primes']) if (selected>>j)&1]
+            blocks.append((s,start,size,ps))
+    assert sum(b[2] for b in blocks)==27750027
+    return blocks
 
 
-def emit(stages):
-    lines = [START]
-    previous = 0
-    for idx, (first, last, primes) in enumerate(stages):
-        assert first == previous+1 and last >= first and primes
-        previous = last
-        lines.extend(stage_lines(idx, first, last, primes))
-    assert previous == 27750027
-    lines += ['', '/-- Every positive wheel multiplier below the 10¹³ endpoint fails the canonical bound. -/',
-              'theorem wheel_prefix_exclusion {t : ℕ} (lo : 1 ≤ t) (hi : t ≤ 27750027) :',
-              '    ¬ W49.FrontierWheelMath.Good (360360*t) := by']
-    for idx, (_, last, _) in enumerate(stages[:-1]):
-        lines.extend([f'  by_cases in{idx} : t ≤ {last}', f'  · exact stage{idx} (by omega) in{idx}'])
-    lines += [f'  exact stage{len(stages)-1} (by omega) hi', '',
-              '#print axioms W49.LowerWheelCover.wheel_prefix_exclusion', '', 'end W49.LowerWheelCover']
-    return '\n'.join(lines)+'\n'
+def block_theorem(name,start,width,ps,priv=False):
+    rows=', '.join('r'+str(p) for p in ps)
+    scope='private ' if priv else ''
+    return [*OPTIONS,f'{scope}theorem {name} : Excludes {start} {start+width} :=',
+            f'  excludes_block {start} {width} [{rows}] (by decide +kernel)','']
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('packet', type=Path, help='Verified lower-wheel stages.json')
-    parser.add_argument('--output', type=Path, default=HERE/'lean/LowerWheelCover.lean')
-    args = parser.parse_args()
-    payload = json.loads(args.packet.read_text())
-    stages = [(s['start_t'], s['end_t'], s['rule_primes']) for s in payload['stages']]
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(emit(stages))
+def balanced(names):
+    if len(names)==1:
+        return names[0]
+    m=len(names)//2
+    return f'(join {balanced(names[:m])} {balanced(names[m:])})'
+
+
+def emit(stages, pruning, output):
+    blocks=prepare(stages,pruning)
+    optimized=sorted({p for *_,ps in blocks for p in ps})
+    base=[BASE,'']
+    for p in optimized:
+        base.append(f'def r{p} : Rule := ⟨{p}, {pow(360360,-1,p)}, by norm_num, by decide⟩')
+    base+=['', '#print axioms excludes_block','end W49.LowerWheelCover','']
+    (output/'LowerWheelRules.lean').write_text('\n'.join(base))
+    begin=['module','','public import LowerWheelRules','','@[expose] public section','namespace W49.LowerWheelCover','']
+    s,start,width,ps=max(blocks,key=lambda b:len(b[3]))
+    tests=[]
+    for test_width in (512,2048,8192):
+        rows=choose_for_block(s,start,test_width,ps)
+        tests += block_theorem('pilot_'+str(test_width),start,test_width,rows)
+    tests+=['#print axioms pilot_512','#print axioms pilot_2048','#print axioms pilot_8192','end W49.LowerWheelCover','']
+    (output/'LowerWheelPilot.lean').write_text('\n'.join(begin+tests))
+    full=begin[:]
+    names=[]
+    for idx,(_,first,size,rows) in enumerate(blocks):
+        name='block_'+str(idx)
+        full.extend(block_theorem(name,first,size,rows,True))
+        names.append(name)
+    chunks=[]
+    for i in range(0,len(names),32):
+        batch=blocks[i:i+32]
+        lo=batch[0][1]
+        end=batch[-1][1]+batch[-1][2]
+        name='joined_'+str(i//32)
+        full+=['private theorem '+name+f' : Excludes {lo} {end} :=',
+               '  '+balanced(names[i:i+32]),'']
+        chunks.append(name)
+    full += ['private theorem full_range : Excludes 1 27750028 :=', '  '+balanced(chunks),'',
+             'theorem wheel_prefix_exclusion {t : ℕ} (lo : 1 ≤ t) (hi : t ≤ 27750027) :',
+             '    ¬ W49.FrontierWheelMath.Good (360360*t) := full_range t lo (by omega)','',
+             '#print axioms wheel_prefix_exclusion','end W49.LowerWheelCover','']
+    (output/'LowerWheelCover.lean').write_text('\n'.join(full))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage_packet',type=Path)
+    parser.add_argument('block_packet',type=Path)
+    parser.add_argument('--output',type=Path,default=HERE/'lean')
+    args=parser.parse_args()
+    raw=args.stage_packet.read_bytes()
+    stage_packet=json.loads(raw); block_packet=json.loads(args.block_packet.read_bytes())
+    assert sha256(raw).hexdigest()==block_packet['stages_sha256']
+    args.output.mkdir(exist_ok=True,parents=True)
+    emit(stage_packet['stages'],block_packet,args.output)
