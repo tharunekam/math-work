@@ -17,7 +17,7 @@ theorem packed_value_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     change f ((if a.testBit 0 then 1 else 0)+z*packedValue z w (a/2)) =
       (if a.testBit 0 then 1 else 0) + f z * packedValue (f z) w (a/2)
     rw [map_add, map_mul, ih]
-    cases h : a.testBit 0 <;> simp [h]
+    cases a.testBit 0 <;> simp
 
 theorem packed_value_variable {R : Type*} [CommRing R] (z : R) {w : ℕ}
     (hw : 2≤w) : packedValue z w 2=z := by
@@ -212,7 +212,7 @@ theorem packed_collision_six {n w red k d b : ℕ} (z : GaloisField 2 n)
     have hx' := List.mem_toFinset.mp hx
     obtain ⟨u,hu,hpair⟩ := List.mem_flatMap.mp hx'
     obtain ⟨hr,ht,hout⟩ := hrow hu
-    simp only [List.mem_cons, List.mem_singleton] at hpair
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hpair
     rcases hpair with rfl|rfl
     · exact ⟨hr,hout⟩
     · refine ⟨ht,?_⟩

@@ -17,7 +17,7 @@ theorem packed_value_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     change f ((if a.testBit 0 then 1 else 0)+z*packedValue z w (a/2)) =
       (if a.testBit 0 then 1 else 0) + f z * packedValue (f z) w (a/2)
     rw [map_add, map_mul, ih]
-    cases h : a.testBit 0 <;> simp [h]
+    cases a.testBit 0 <;> simp
 
 theorem packed_value_variable {R : Type*} [CommRing R] (z : R) {w : ℕ}
     (hw : 2≤w) : packedValue z w 2=z := by
