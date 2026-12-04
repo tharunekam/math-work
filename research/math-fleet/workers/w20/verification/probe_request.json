@@ -5,30 +5,51 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "source_input": "probe.lean",
-  "source_sha256": "1e5e65ee11a833ec73bb03e3e983a63f0a01a180e6234c966654390ee8f40f97",
+  "source_sha256": "98ef89d7e6bf7122fcacb2d3a7853e25ee793061ede608619b72e8c3d42d53c3",
   "import_module": "Mathlib",
   "timeout_seconds": 900,
   "expected_prerequisite": {
     "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean",
     "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36"
   },
-  "purpose": "Compile the finite candidate exclusion and post-383 gap helpers against pinned Mathlib; this does not prove force383 or invoke the official target checker.",
+  "purpose": "Compile generic refined-forest, reserved-token, pure-tail and exact residual-balance helpers; this is not an exact-target acceptance.",
   "exact_target_import_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
   "inspect_target_inventory": false,
   "helper_sources": [
     {
-      "file": "FiniteExclusions.lean",
-      "bytes": 3581,
-      "sha256": "161d97b014de4ad11238f11fa659fc0298311253e66f4972c7426ee2f05ed49a"
+      "file": "RefinedForest.lean",
+      "bytes": 6841,
+      "sha256": "bc4118d6df77f05ba30d237f872a79fce3ddc37dfce2f505b6b94efedf0b684d"
     },
     {
-      "file": "GapAfter383.lean",
-      "bytes": 3385,
-      "sha256": "69c710e3ab3b2b9ac5ca8b3af871e11409a6f26c3c157325f4ef4e477d9f39e7"
+      "file": "ReservedTerminalBudget.lean",
+      "bytes": 5672,
+      "sha256": "e0d00600c24b5e1db2fa410d8a2130890bba4b1fed3459f4cf8106a17177cab9"
+    },
+    {
+      "file": "TerminalTokenCount.lean",
+      "bytes": 2589,
+      "sha256": "143a1ff9345ea3dadf0a3b7bc9bffa624dc7b5cf9776851b09b90a1c57018f7d"
+    },
+    {
+      "file": "PureTerminalTail.lean",
+      "bytes": 5279,
+      "sha256": "e3da9bb691c86e992491477ba7edc4245294ce994174f2847c17aa816d951fc3"
+    },
+    {
+      "file": "ResidualStep.lean",
+      "bytes": 3691,
+      "sha256": "281181d34bfd53dbf382548194b0af03a36f41a53558f042a0917800fa36484f"
     }
   ],
   "requested_helper_axiom_reports": [
-    "FleetFiniteExclusions.small_member_candidates",
-    "FleetGapAfter383.gap_after_383"
+    "FleetRefinedForest.refined_leaf_product",
+    "FleetRefinedForest.weighted_erase_cap",
+    "FleetReservedTerminalBudget.reserved_terminal_budget",
+    "FleetTerminalTokenCount.card_le_odd_token_budget",
+    "FleetPureTerminalTail.pure_charge_tail",
+    "FleetResidualStep.erase_balance",
+    "FleetResidualStep.erase_regular",
+    "FleetResidualStep.ratio_lower"
   ]
 }
