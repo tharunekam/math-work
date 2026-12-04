@@ -27,6 +27,31 @@ def parse_designs(raw):
         yield blocks
 
 
+def two_point_switches(blocks):
+    """Count pairs permitting a switch smaller than the full point transposition."""
+    sets = list(map(frozenset, blocks))
+    pencil = {p: {i for i, block in enumerate(sets) if p in block} for p in range(1, 67)}
+    component_counts = Counter()
+    for a, b in combinations(range(1, 67), 2):
+        left, right = pencil[a] - pencil[b], pencil[b] - pencil[a]
+        unseen = left | right
+        size_list = []
+        while unseen:
+            pending = [unseen.pop()]
+            size = 0
+            while pending:
+                i = pending.pop()
+                size += 1
+                other = right if i in left else left
+                adjacent = {j for j in other.intersection(unseen) if sets[i].intersection(sets[j])}
+                unseen.difference_update(adjacent)
+                pending.extend(adjacent)
+            size_list.append(size)
+        component_counts[tuple(sorted(size_list))] += 1
+    assert component_counts == {(24,): 2145}
+    return {'pairs_checked': 2145, 'connected_exchange_graphs': 2145, 'proper_component_switches': 0}
+
+
 def main():
     cached = BASE / 'local-designs.des'
     raw = cached.read_bytes() if cached.exists() else urllib.request.urlopen(URL, timeout=30).read()
@@ -45,7 +70,7 @@ def main():
                 intersections = Counter(len(orbit.intersection(block)) for block in blocks)
                 assert intersections == {0: 39, 1: 52, 2: 39, 3: 13}
                 orbits.append({'first_label': lo, 'intersection_histogram': dict(sorted(intersections.items()))})
-            result.append({'design': i, 'search': search, 'orbit_tests': orbits})
+            result.append({'design': i, 'search': search, 'orbit_tests': orbits, 'two_point_switch': two_point_switches(blocks)})
     print(json.dumps({'url': URL, 'input_sha256': DIGEST, 'results': result}, indent=2))
 
 
