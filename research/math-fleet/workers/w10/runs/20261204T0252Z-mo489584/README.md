@@ -56,3 +56,14 @@ The [separated order-three basis](research-coin/structural/SEPARATED_THREE_BASIS
 refutes a proposed additive shortcut, with a reproducible finite verifier. It fails
 global UniqueSSR and is not a counterexample to the original problem. These papers
 are research arguments, not Lean-checked root proofs.
+
+## Denomination mates formalization
+
+[DenominationMates.lean](research-coin/denomination-mates/DenominationMates.lean)
+uses the exact canonical representation definitions. It proves that two distinct
+coin pairs with a denomination as their common difference force an arithmetic
+progression of coins. Positivity and the original unbounded-gap assumption then
+force uniqueness of such a pair. This formalizes an existing idea from the public
+problem brief; no new mathematical discovery is claimed. The separate pinned
+hosted check is pending for this file. The already successful marker check above
+remains unchanged.
