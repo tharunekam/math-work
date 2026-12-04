@@ -218,3 +218,7 @@ The twenty-third archive, disjoint-five-intervals-complete.tar.gz, contains all 
 ## Checkpoint 26
 
 The twenty-fourth archive, all-six-term-lcm-repetitions.tar.gz, contains the complete six-term proof including the exact reduction in Lean, four elliptic models, eight lattices and two independent terminal enumerations with their receipts. See CHECKPOINT_TWENTY_SIX_MANIFEST.json.
+
+## Checkpoint 27
+
+The twenty-fifth archive, seven-term-and-all-shifts-to-sixty.tar.gz, contains all six seven-term/shift certificates including independent original-LCM enumeration, both merge receipts, and two new checked Lean files. See CHECKPOINT_TWENTY_SEVEN_MANIFEST.json.

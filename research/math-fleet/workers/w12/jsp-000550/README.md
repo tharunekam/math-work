@@ -2,7 +2,7 @@
 
 ## Current result and original target
 
-The complete [five-term](five-term/README.md) and [six-term](six-term/README.md) theorems prove that disjoint blocks of these lengths have distinct LCMs. At length six the only repetitions are the three overlapping pairs in the table. The arbitrary-length prize problem remains open. There are 42 kernel-checked Lean research sources; the full proofs use written mathematics and computational certificates.
+The complete [five-term](five-term/README.md) and [six-term](six-term/README.md) results are merged into math-work main. The [next theorem](seven-term/README.md) excludes disjoint collisions at every displacement through 60 without bounding the starts and forces 49 distinct primes in every possible length-seven disjoint collision. The exact seven-term defect and all-length seam lemmas bring the retained Lean source count to 44. The arbitrary-length prize problem remains open.
 
 For the original problem put `M(n,k)=lcm(n+1,...,n+k)`. The target is
 `k>0` and `m>=n+k` imply `M(m,k)!=M(n,k)`. Work belongs to
@@ -12,11 +12,11 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-The complete [five-term](five-term/README.md) and [six-term](six-term/README.md) theorems prove that disjoint blocks of these lengths have distinct LCMs. At length six the only repetitions are the three overlapping pairs in the table. The arbitrary-length prize problem remains open. There are 42 kernel-checked Lean research sources; the full proofs use written mathematics and computational certificates.
+The complete [five-term](five-term/README.md) and [six-term](six-term/README.md) results are merged into math-work main. The [next theorem](seven-term/README.md) excludes disjoint collisions at every displacement through 60 without bounding the starts and forces 49 distinct primes in every possible length-seven disjoint collision. The exact seven-term defect and all-length seam lemmas bring the retained Lean source count to 44. The arbitrary-length prize problem remains open.
 
 ## Checked results retained
 
-The packet retains 42 kernel-checked Lean sources. In particular,
+The packet retains 44 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -40,7 +40,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The twenty-four archives in [reproduction](reproduction/) preserve the successive
+The twenty-five archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact
