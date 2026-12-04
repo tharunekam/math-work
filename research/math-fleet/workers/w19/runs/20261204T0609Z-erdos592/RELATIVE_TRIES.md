@@ -35,3 +35,14 @@ record the source hash, version, command, output and exit status.
   γ having at most three expanded Cantor terms. The general positive
   one- and two-term theorem still needs its own Lean proof. The first
   unresolved three-term example is β=ω³.
+
+A separate clean build started from the 81 dependency sources and compared
+their Git blob identities with commit
+`acbb01d548cc4d9159581b6e4ad1d10e18c35329`. It used an empty worker
+object directory. Each compiler command returned zero with empty diagnostics.
+The final audit listed only propext, Classical.choice and Quot.sound.
+The [source inventory](verification/GLOBAL_NEGATIVE_SOURCE_BINDING.json)
+and [complete replay](verification/GLOBAL_NEGATIVE_REPLAY.json) can be
+matched on each module name and SHA-256. The proof entry point was
+W19GlobalNecessaryAudit.lean. This replay covers the full negative
+classification and the necessary condition.

@@ -1,6 +1,8 @@
 # Well-founded branching and core tails
 
-Status: the four-successor witness is tracked by W19SuffixNegative; the
+Historical derivation. The full four-block construction and independent replay now pass. See [the current proof](../RELATIVE_TRIES.md).
+
+Original status: the four-successor witness is tracked by W19SuffixNegative; the
 remaining constructions below are mathematical plans unless an explicit
 Lean receipt is cited. None decides the three-summand ClassD problem.
 

@@ -1,0 +1,3 @@
+import W19OrdinalUltrafilter
+#print axioms W19OrdinalUltrafilter.remainder_inter
+#print axioms W19OrdinalUltrafilter.exists_full

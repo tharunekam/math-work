@@ -1,0 +1,2 @@
+import W19DiagonalSuborders
+#print axioms W19DiagonalSuborders.diagonal

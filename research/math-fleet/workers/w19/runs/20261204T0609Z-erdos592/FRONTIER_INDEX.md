@@ -43,19 +43,16 @@ over winning adaptive strategies.
 1. The first open β is ω³. The open family comprises β=ω^γ with
    γ=ω^a+ω^b+ω^c, a ≥ b ≥ c. The ordered graph itself has type ω^β.
    A result only for a=b=c=0 does not classify the mixed cases.
-2. For the historically positive one-/two-summand range and negative
-   four-or-more range, identify/prove the general canonical Lean
-   prerequisites. Individual 590/591 accepted proofs are examples, not a
-   theorem over arbitrary a,b,c. See [INITIAL_RANGE_SOURCES.md](INITIAL_RANGE_SOURCES.md). The latest
-   native receipts, not an accepted source's previous build, control the
-   status of each port here.
-3. For the four-level obstruction, show unavoidability in the actual full
-   ordinal subcopy with the correct interpretation of tree levels. An
-   unrestricted statement about large lexicographic word families is false.
-   [FREEDOM_LEMMA_REVIEW.md](FREEDOM_LEMMA_REVIEW.md) separates the fixed-length bounded-fiber witness
-   from the unrestricted prefix-free coding, and [BOUNDED_FREEDOM_PLAN.md](BOUNDED_FREEDOM_PLAN.md)
-   proposes strictly smaller branching thresholds. Neither counterexample
-   refutes the partition relation in the publication.
+2. Prove the one- and two-summand positive theorem for general countable
+   parameters in Lean. The two accepted examples are available in the worker
+   sources. The first limit case γ=ω now reduces exactly to triangle-free
+   graphs on the dependent sum of finite-height word spaces in which
+   every individual height is independent. The [proof](lean/W19OmegaRows.lean)
+   gives an increasing embedding into the next height.
+3. The full four-or-more-summand negative theorem has a clean independent
+   build from all 81 published sources. The [construction, source binding
+   and receipts](RELATIVE_TRIES.md) supersede the four-level construction
+   tasks in earlier progress notes.
 4. For the three-level positive direction, connect a winning graph strategy
    to compatible physical moves before all future quotas are disclosed.
    The flat-signature theorem is static. The nonflat family in
@@ -63,7 +60,7 @@ over winning adaptive strategies.
    particular shape, allowing three independent late parameters. General
    shapes, earlier irreversible selector decisions and mixed transfinite
    layers are not covered.
-5. For a negative direction, exhibit a graph that is both triangle-free
+5. For a negative answer at a three-summand value, exhibit a graph that is both triangle-free
    and unavoidable in every full copy. A payoff with unbounded late choices,
    a graph with all neighborhoods bounded, or an example with small
    independent sets does not suffice separately.

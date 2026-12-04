@@ -1,0 +1,5 @@
+import W19ObservedFrontier
+#print axioms W19ObservedFrontier.markedFirst
+#print axioms W19ObservedFrontier.actualObservation
+#print axioms W19ObservedFrontier.stackLength
+#print axioms W19ObservedFrontier.boundedObservation

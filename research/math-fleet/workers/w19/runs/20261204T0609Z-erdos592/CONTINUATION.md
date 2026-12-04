@@ -208,6 +208,10 @@ The rank argument now covers countable limits and the equality case of the ordin
 
 `W19FourBlockNegative.countable_ClassE_negative` proves the complete canonical negative region for every countable β in every universe. `W19GlobalNecessary.at_most_three` proves that R(β) for countable β≥3 forces β=ω^γ with at most three expanded terms in countable γ. The historical ClassC positive theorem and the open ClassD still require full Lean proofs. The registered answer and its proof retain their two explicit research placeholders.
 
+## Verified transfinite limit reduction and forced asynchronous mismatch
+
+The 81-source clean replay of `W19GlobalNecessary` passed from the published ClassE commit. `W19OmegaRows.ramsey_iff_distinct_rows` now normalizes the first positive limit candidate at γ=ω. `W19BlockAvoidance.mixed` gives simultaneous full-type finite avoidance across countably many limit rows with cuts depending on each ordered pair. `W19ForcedMismatch.rootMismatch` proves that three real winning games reach a disagreement of pending depths. Branches at mismatched clocks and the full positive classification still require proofs.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
