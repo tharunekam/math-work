@@ -186,3 +186,7 @@ The fifteenth archive, units-transfer-and-conics.tar.gz, contains the signed S-u
 ## Checkpoint eighteen
 
 The sixteenth archive, selmer-directions-and-pairing.tar.gz, contains the full finite Selmer computations, signed-direction sieve, compact representative, and the coordinate-free pairing proof and independent reviews. See CHECKPOINT_EIGHTEEN_MANIFEST.json.
+
+## Checkpoint nineteen
+
+The seventeenth archive, overlap-mod72-and-pairings.tar.gz, contains the signed mod-72 computation, local theta fibers, nodal arithmetic, three-power pole calculation and distinct elliptic pairing computations. See CHECKPOINT_NINETEEN_MANIFEST.json.

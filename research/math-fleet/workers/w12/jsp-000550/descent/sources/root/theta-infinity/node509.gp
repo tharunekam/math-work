@@ -1,0 +1,1 @@
+l=509;f=Mod(1,l)*(9*x^6+32*x^5-100*x^3+32*x+36);s=gcd(f,deriv(f));g=f/s^2;rr=-polcoef(s,0)/polcoef(s,1);if(poldegree(s)!=1||poldegree(g)!=4||!poldegree(gcd(g,deriv(g)))==0,error("node"));tr=subst(g,x,rr);if(!tr,error("triple point"));ec=2+sum(i=0,l-1,1+kronecker(lift(subst(g,x,i)),l));tor=l-if(issquare(tr),1,-1);print([lift(s),lift(g),lift(tr),ec,tor,ec*tor,valuation(ec*tor,2)]);

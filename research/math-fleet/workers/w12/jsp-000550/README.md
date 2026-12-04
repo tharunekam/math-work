@@ -22,11 +22,11 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint eighteen](descent/CHECKPOINT_EIGHTEEN_REVIEW.md) gives both coefficient-two unrestricted two-Selmer dimensions exactly as 8+c, with c still unknown; it independently checks a signed first-cover constraint at three primes. In coefficient six it proves the E43 pairing of c304 and h40 is zero. There are 33 kernel-checked Lean research sources. Five length-five ratios and the original Justin conjecture remain open; there is no original-solution PR or acceptance.
+[Checkpoint nineteen](descent/CHECKPOINT_NINETEEN_REVIEW.md) proves that a coefficient-two candidate must lie in the same Jacobian class as the genuine overlap modulo 72, and gives its exact generator coordinate. It also certifies the E3 anchor pairing and the first mixed coefficient-two pairing. There are 34 checked Lean research sources. The original conjecture, five length-five ratios and a global point classification remain open; no original-solution submission or acceptance.
 
 ## Checked results retained
 
-The packet retains 33 kernel-checked Lean sources. In particular,
+The packet retains 34 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -51,7 +51,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The sixteen archives in [reproduction](reproduction/) preserve the successive
+The seventeen archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact
