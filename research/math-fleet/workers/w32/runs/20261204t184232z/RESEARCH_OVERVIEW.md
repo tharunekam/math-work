@@ -177,6 +177,10 @@ The pinned collision bound for any primitive integral Gram matrix G has absolute
 
 The small color in both unequal-size constructions retains a full square subgrid containing a fixed positive fraction of its m points. The single-pin Gaussian square bound proves that even an entirely new nonempty opposite color sees ≥c m/√log m distances. Thus strategic trimming of the original large color alone cannot rescue either construction; the smaller color's geometric structure must also change.
 
+## Dense masks on one arbitrarily varying mesh
+
+The full ordinary proof and independent review in `audit/dense-varying-lattice-two-color-sieve.md` and its review show that two δ-dense arbitrary masks in translated T-by-T index squares on ANY common real planar mesh determine ≥c(δ)T²/√log(2T) cross distances. With a five-point pin circle the stronger factor √log(2|disc K|) applies; absent such a circle that pin sees at least a/4. This does not apply to unconstrained balanced masks. No new Lean theorem or solution PR is asserted here.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
