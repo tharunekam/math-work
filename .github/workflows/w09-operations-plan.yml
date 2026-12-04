@@ -1,0 +1,56 @@
+name: W09 read-only exact operations planner
+on:
+  push:
+    branches: ['research/agent-claims-host-w09-20261204t1018z']
+    paths: ['.github/workflows/w09-operations-plan.yml', 'research/agent-claims-host-w09/request.json']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify immutable snapshots and execute unmodified planner
+        env:
+          GH_AUTH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, urllib.request
+          repo = "tharunekam/math-work"
+          token = os.environ["GH_AUTH_TOKEN"]
+          pin = "d44f502cf48d3433024ab9f782f656fce3f0b7bf"
+          run = "w09-host-probe-20261204t1018z"
+          def get(path):
+              req = urllib.request.Request("https://api.github.com/repos/"+repo+"/"+path, headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","User-Agent":"w09-readonly-planner"})
+              with urllib.request.urlopen(req, timeout=30) as resp: return json.load(resp)
+          def head(branch): return get("git/ref/heads/"+branch)["object"]["sha"]
+          def blob(raw): return hashlib.sha1(("blob %d\0" % len(raw)).encode()+raw).hexdigest()
+          def read(path, commit, dest, expected=None):
+              doc=get("contents/"+path+"?ref="+commit)
+              raw=base64.b64decode(doc["content"])
+              sha=blob(raw)
+              assert sha==doc["sha"] and (expected is None or sha==expected)
+              pathlib.Path(dest).write_bytes(raw)
+              return sha
+          read("tools/agent_claims.py",pin,"agent_claims.py","bc94b4cc547344a32edce26139b294e8ee709b96")
+          ops=head("agent-operations")
+          legacy=head("math-fleet-control")
+          a=read("research/agent-operations/CONTROL.json",ops,"ops.json")
+          b=read("research/math-fleet/CONTROL.json",legacy,"legacy.json")
+          env=dict(os.environ)
+          env.pop("GH_AUTH_TOKEN",None)
+          action={"op":"claim","track":"lefttosolve","task":"mo-316208","run_id":run,"now":dt.datetime.now(dt.UTC).isoformat()}
+          pathlib.Path("action.json").write_text(json.dumps(action))
+          raw=subprocess.check_output([sys.executable,"agent_claims.py","--state","ops.json","--action","action.json","--head",ops,"--blob",a,"--legacy-state","legacy.json","--legacy-head",legacy,"--legacy-blob",b],env=env)
+          p=json.loads(raw)
+          assert p["expected_head"]==ops and p["expected_blob"]==a and p["legacy_head"]==legacy
+          if p["changed"]: assert blob(p["content"].encode())==p["new_blob"]
+          p.pop("content",None)
+          p["proposal_sha256"]=hashlib.sha256(raw).hexdigest()
+          p["action"]=action
+          p["observed_ops_head_after"]=head("agent-operations")
+          p["observed_legacy_head_after"]=head("math-fleet-control")
+          p["dry_run_only"]=True
+          print(json.dumps(p,sort_keys=True))
+          PY
