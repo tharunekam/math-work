@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T22:31:04.329053+00:00",
+  "recorded_at_utc": "2026-12-04T22:35:32.207378+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -241,6 +241,11 @@
       "kind": "forced_direction_pressure_localization",
       "result": "In any direction-energy optimum, optional components contribute exactly minus their parity-weight gaps and twice an optimization gap. Only cardinality-forced sites can supply positive total pressure.",
       "verification": "Ordinary matching/cover proof reviewed and four exact graphs checked. No bound on the aggregate forced contribution is proved; Q8 reference has every site forced."
+    },
+    {
+      "kind": "directional_curvature_finite_and_conditional_bounds_verified",
+      "result": "The exact direction-constant edge bound, unconditional measured-variance cubic and cube-root edge bound, and eventual half-plus-epsilon upper bound under vanishing average curvature variance are now kernel checked.",
+      "verification": "Run47437649689 passed both entire source files with compile_exit_codes[0,0],69/81 requested allowed-axiom reports (150 reports total,81 distinct targets), and34 verified raw artifact checksums. The final conditional theorem retains the variance hypothesis; no unrestricted root proof or two-sided density convergence is asserted."
     }
   ],
   "verifier": {
@@ -248,7 +253,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run16 weighted interface fully passed50 audits. Corrected69-target finite curvature continuation and81-target extension with measured-variance edge/asymptotic bounds queued for full-file checking. Root remains1sorry.",
+    "status": "Run17 fully passed both finite-curvature and bounds/asymptotic sources with69/81 requested audit reports. No verification request is pending. Exact unrestricted root remains1sorry.",
     "official_checked": false,
     "attempts": [
       {
@@ -476,6 +481,19 @@
         "allowed_axiom_audits": 50,
         "artifact_sha256": "9067c7e3dd10a0955a55ec3e63e55e604f8152dc8633a19125534cf168298a36",
         "receipt": "receipts/run-47434081356/result.json"
+      },
+      {
+        "run_id": 47437649689,
+        "commit": "c6bfefdb86fb707e62fdefaf27f162fd44e0371f",
+        "status": "exploratory_compile_passed",
+        "compile_exit_codes": [
+          0,
+          0
+        ],
+        "allowed_axiom_audits": 150,
+        "distinct_requested_declarations": 81,
+        "artifact_sha256": "a57a4fc335a7801154d97b1b64fdb7d9c6be601e5dd8f18935c4367752ffc6a4",
+        "receipt": "receipts/run-47437649689/result.json"
       }
     ],
     "active_run": 47434081356,
