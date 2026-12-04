@@ -74,6 +74,16 @@ canonical theorem does not follow from the results here.
    and a girth-nine family show that outside witnesses can all miss a mixed
    vertex. Their low minimum degree excludes them from the hard regime.
 
+7. `research/nested-residual-private.md` gives an exact exchange identity:
+   each positive root in any residual maximum set requires an entire old
+   one-positive row to be covered. Distinct rows can be covered by the same
+   inserted vertex. A three-root substitution creates no new positive
+   root among its three inserted vertices.
+8. `research/global-mixed-hall.md` matches every member of an independent
+   mixed family into an adjacent old root after protecting a selectable
+   set of private representatives. Two separate terms for touched and
+   conflicting representatives are necessary.
+
 Prioritize the full global maximum condition on mixed vertices with growing
 support and the quantitative cost of hitting them across actual critical
 witnesses or residual maximum sets. A family beaten by a much larger
