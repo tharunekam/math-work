@@ -1,21 +1,19 @@
-# Erdős 107 finite coloring case
+# Erdős 107 finite coloring proof
 
-The target is `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1`. The official source skeleton still has one placeholder. Canonical reduction blob `bbf68921225f11cb14b6ef57171b2ef4841fdd2f` matched upstream main at `e96059cd712c0485b7881be7211deb3d0b3f41e4`. This is a finite hypothesis about colorings of triples on 16 points. Its proof would discharge one step of the larger conjecture.
+The exact target is `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1`. It concerns triples on 16 points, under a packet condition and four fixed colors. The proof obtains the disjunction of four specified configurations.
 
-## Modular proof
+## Completed modular theorem
 
-The kernel-checked theorem in `assembly/Cover.lean` combines 150 specific geometric implications via 149 exhaustive Boolean splits. The forest encoder checks each path’s full signed orientation list, each parent and each variable’s ordered triple. The final constructor calls the geometric leaf theorems on exactly their branch hypotheses.
+Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` accepted `W40Complete.solution : W40Exact.H1` with zero placeholders. The sole dependencies in the axiom audit are `propext`, `Classical.choice` and `Quot.sound`. The definition of H1 is copied literally from the canonical reduction at Git blob `bbf68921225f11cb14b6ef57171b2ef4841fdd2f`. The root accepts only the coloring hypotheses of that statement. Its terms and full checker receipt are in `hosted/exact-statement/`.
 
-The geometric checker in `rup/` translates each original clause into a consequence of the packet condition and the negation of the required geometric outcome. Its generated implications use ordinary Lean terms. See `rup/semantic-checked/` for concrete accepted cases and their receipts. A raw CNF refutation alone proves a different, intermediate theorem.
+All 150 geometric implications follow from their original path conditions. Their 149 exhaustive Boolean splits cover every coloring. An independent set of 150 kernel checks replays the original propositional refutations. All 24 SHA-256 authenticated shard artifacts, each source hash, module hash and checker result have been cross-checked. The per-leaf receipts are in `hosted/checker-receipts.tar.xz` and listed in `hosted/verified-index.json`. All sources can be regenerated from the branch archives and scripts as the two pinned workflows demonstrate.
 
-[Geometric case builds and assembly](https://github.com/tharunekam/math-work/actions/runs/47439512078) · [Raw certificate cross-check](https://github.com/tharunekam/math-work/actions/runs/47438239299)
+[Complete geometric theorem](https://github.com/tharunekam/math-work/actions/runs/47439512078) · [Independent raw certificate verification](https://github.com/tharunekam/math-work/actions/runs/47438239299)
 
-Collect actual job outcomes before repeating work. Each geometric shard stores source, compiled modules and receipts. After all shards pass, `assembly/compile_complete.py` checks completeness, source and module hashes, then compiles the root. The hosted assembly uses the literal H1 declaration pinned by its Git blob. Its default local mode imports the canonical reduction directly. The official single-file checker remains a separate deliverable.
+## Single-file upstream submission
 
-## Compact proof
+The upstream proof must import the canonical reduction and fit the 524,288-byte limit. The exact 236,750-byte candidate is in `packed/` with the generator, SHA-256, successful official lint result and independent kernel check of the entire geometric argument conditional on four concrete, closed Boolean computations. It contains zero placeholders. Keep status IN_PROGRESS until the actual candidate obtains a successful official checker verdict.
 
-Lean's CNF exporter reproduced all four external case inputs, including all 35,750 rows per case. The independent bit-parallel program in `parallel/` used each bit position to represent one full coloring-decision path and refuted all 344,217 paths in 20–23 sweeps per case. The Lean modules `Board`, `TreeRows` and `ParallelCheck` establish that every Boolean valuation selects a compatible row, propagation preserves its truth assignments, and a check that refutes every row implies unsatisfiability. The four concrete whole-case kernel computations are outstanding.
+Four signed DPLL trees in `pruned/` contain 56,729 decisions and 56,733 leaves in total. The embedded hexadecimal numeral source is 193,372 bytes. Each of the four externally checked trees independently refutes the matching original 35,750-clause CNF. Running parallel propagation on these pruned trees closed every row in 19–20 passes. The corresponding Lean procedure has a kernel-verified soundness proof. A nine-row, 161-clause original core passed the complete packed kernel computation, the scalar proof and the prepared watched-literal kernel check. See `packed/`, `staged/`, `pruned-watched/` and `parallel/` for the source and distinct scopes of the receipts.
 
-The `packing/` generator and compiled Lean decoder reproduce every split symbol and leaf. A signed token's absolute DIMACS variable is one-based. Transfer it to the zero-based dense CNF via subtraction of one. Preserve the sign when assigning the positive and negative subtrees. The decoder's transport test and the propagation soundness theorems each require a separate successful concrete kernel computation before they imply the target.
-
-Next actions are to fix any real CI failures, preserve the complete modular proof receipts, connect the compact data to the proved checker and run official lint and `tools/check.sh` on the unchanged canonical target. A clean upstream submission requires the official accepted verdict. The worker has not filed a new upstream PR for this target.
+Continue canonical-import verification, official single-file checking and compact replay optimization. Use the latest pushed evidence and inspect active runs before repeating a computation. A publication requires the exact accepted single-file proof, upstream base, command, output, exit code, and axiom audit. Recheck open PRs and queue receipts before filing.
