@@ -3,7 +3,7 @@
   "worker": "w42",
   "worker_branch": "research/math-fleet/w42",
   "run_id": "math04-review-20261204",
-  "updated_at": "2026-12-04T21:18:26Z",
+  "updated_at": "2026-12-04T21:31:11Z",
   "status": "IN_PROGRESS",
   "scope": "Complete and publish the three outstanding Green14 gap-112 cases; preserve the checked reduction route and immutable official verification evidence.",
   "exact_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
@@ -30,7 +30,7 @@
     "receipt": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h2/official-results/47415147622/h2/verdict.json",
     "failure_artifact_sha256": "910c56ad9ea43d32649b2aaecd837b6ce70453ecb298dc45deac4aa654fe554f"
   },
-  "upstream_status": "no new filing",
+  "upstream_status": "Nine-file PR form prepared; fresh filing guard in progress",
   "coordination": {
     "cleanup_task": "cleanup:publisher-green14-dependency-retry-20261204",
     "generation": 2,
@@ -196,12 +196,17 @@
     "h4_optimized": {
       "id": 47425273504,
       "name": "Green14 optimized H4 proof check",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "run_number": 1,
       "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47425273504/jobs",
       "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47425273504/logs",
       "workflow_id": 441397722
+    },
+    "h3_optimized": {
+      "id": 47427315584,
+      "status": "in_progress",
+      "name": "Green14 optimized H3 proof check"
     }
   },
   "clean_proof_heads": {
@@ -280,10 +285,11 @@
     "h4": {
       "sha256": "15acac84771bb75407ad883b31999075590e5cc3ea917e860bbb382d9c87e3c2",
       "bytes": 501890,
-      "stage": "fresh official checker requested",
+      "stage": "runner shutdown during official check; no verdict",
       "head": "637fc9eb3e8e39281be2752adba4006cafd54c94",
       "branch": "batch/w42-green14-h4-optimized-20261204",
-      "source": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h4-optimized-recheck/submission.lean"
+      "source": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h4-optimized-recheck/submission.lean",
+      "incident": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h4-optimized-recheck/attempt-1/incident.json"
     }
   },
   "publisher_supersession_patch": {
@@ -388,6 +394,7 @@
       11177,
       11178,
       11179,
+      11180,
       11181,
       11186
     ],
@@ -418,5 +425,166 @@
     "positive_complete_proof_chain": true,
     "upstream_landed": false,
     "monolithic_candidate_accepted": false
+  },
+  "nine_file_submission": {
+    "status": "READY_FOR_PUBLISH",
+    "created_at": "2026-12-04T21:31:11Z",
+    "owner": "w42",
+    "destination": "lefttosolve2/open-math-agents:main",
+    "submission": {
+      "branch": "batch/w42-green14-nine-checked-20261204",
+      "head": "ac86dce4f670f18b9f4a55f6dbfcc26faba89ad3",
+      "base": "e74442e67de5bc7e672773b61b263c0303e3edb6",
+      "tree": "8417c15c6bf42cee870572695598c7f62e2cb81c"
+    },
+    "pr": null,
+    "title": "[batch] Green14 gap-112: three reductions and six checked case proofs",
+    "body_file": "pr-body.md",
+    "proofs": [
+      {
+        "original_receipt": 11177,
+        "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.lean",
+        "sha256": "93edb8d783aba8ee4da89cddfa2c82bdbe6c11ccf2b8e41471698290f023d618",
+        "git_blob": "61a2a2bd0d09e660d3cc410d5318a424ba76abd2",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H2_R1.H1",
+        "stage": "official_checked",
+        "run": 47422259524,
+        "verdict_sha256": "d8c530b6ff59acb458f082eae21aba45755ce1cb2b9b6aef4a7190cb5bb415b7",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "original_receipt": 11178,
+        "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.lean",
+        "sha256": "2912d635273756de5ea2f19532e7687c629cfbb008b504f41955bda932031314",
+        "git_blob": "911e77b3fe0874116568f3636ffa4df2e5c55767",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H2_R1.H2",
+        "stage": "official_checked",
+        "run": 47422259524,
+        "verdict_sha256": "f813e29a09bc8f0848eef4311184ad822a541d6eb4effb70efaa619dec14578c",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "original_receipt": 11179,
+        "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H3.lean",
+        "sha256": "51e059db2be1c7585cc7209f40948c2c73201a64e541a5fb925fc31ca32a548b",
+        "git_blob": "ff92da7d23f8153ce926ae314015119d0479b79b",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H2_R1.H3",
+        "stage": "official_checked",
+        "run": 47422259524,
+        "verdict_sha256": "0e75414af444fe541ec8b0c4de90e2a0a3926e7992c07cf22b2617627bdc73d5",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "original_receipt": 11180,
+        "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H4.lean",
+        "sha256": "5c3146922076597c7a77b3dcb6639aca6a098fb3ab4c68287a70737098dde772",
+        "git_blob": "26f9fc24384a1b06d3dedf179185a96f72bf6381",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H2_R1.H4",
+        "stage": "official_checked",
+        "run": 47422259524,
+        "verdict_sha256": "53a67e42ccf4c845baf22d2ede45e4af5347486bd164d46a0907b56c565cbcb9",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "original_receipt": 11181,
+        "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H1.lean",
+        "sha256": "9062bb7968ea7d6e0bccbb7473386e55ac8e5482cae451908f9ef8d054cfc36c",
+        "git_blob": "d43bf4259d5c15ccbb817310f6a1bfdd064b74d8",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H3_R1.H1",
+        "stage": "official_checked",
+        "run": 47422259524,
+        "verdict_sha256": "666df1065219c424d041a3cf95a81e8e27dd538d35bff0bd89472e118e1e1d7e",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "original_receipt": 11186,
+        "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H3.lean",
+        "sha256": "8e9cd8c0111a05450ffae20aa96b04338e53af002d3ead0c75e3bedcb3c51f43",
+        "git_blob": "45003b1b428d1760d2d0d2221f2320a6e51df6a1",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H3_R1.H3",
+        "stage": "official_checked",
+        "run": 47422259524,
+        "verdict_sha256": "08a2c94e60da6106a5ce256173efee8f237fc508786050e56377a5b64285cd59",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "reductions": [
+      {
+        "accepted": true,
+        "axioms": [
+          "propext"
+        ],
+        "lint_exit": 0,
+        "official_check_exit": 0,
+        "original_receipt": 11232,
+        "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.lean",
+        "sha256": "45a17b4d8df19b7df3ebcf9353fdb9d5f35e09c712aaf9de6f6e0ce1217e8e87",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H2",
+        "verdict": "accepted",
+        "verdict_sha256": "27f98c7df570e6c5835965d5ddc151e660d7ab51e9ffbe5de7cb6fb8463bb8d4"
+      },
+      {
+        "accepted": true,
+        "axioms": [
+          "propext"
+        ],
+        "lint_exit": 0,
+        "official_check_exit": 0,
+        "original_receipt": 11236,
+        "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.lean",
+        "sha256": "03a0933dcc28eaf42f73f5f176aee8975221ca1698d53082229f2c889ea445f5",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H3",
+        "verdict": "accepted",
+        "verdict_sha256": "4ce13e3f92b10fedd8e475b27ed4dedfa2526fa21f3fbcbbe7bca314c1443afc"
+      },
+      {
+        "accepted": true,
+        "axioms": [
+          "propext"
+        ],
+        "lint_exit": 0,
+        "official_check_exit": 0,
+        "original_receipt": 11249,
+        "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean",
+        "sha256": "956281714816e8eec8e2c0504fe671b8634f3fb4a057eaf361a4fe3fe3451dda",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H4",
+        "verdict": "accepted",
+        "verdict_sha256": "30783eeee066054bcfbaf577c83cd17321cc5558e45cf306148850a371bcdcde"
+      }
+    ],
+    "original_submission": "7719e93de7a058b756cf5aac",
+    "official_checked": true,
+    "complete_registered_case": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
+    "complete_case_route": "H2.R1 reduction with H1,H2,H3,H4 all established",
+    "full_Green14_problem_claimed": false,
+    "publication_notes": [
+      "No upstream PR POST has yet occurred.",
+      "Reconcile this exact branch and exact file priority before retrying after timeout.",
+      "The specialized 73-file signed recovery manifest remains unchanged; nested markers preserve verification provenance."
+    ]
   }
 }
