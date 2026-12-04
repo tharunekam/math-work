@@ -89,7 +89,9 @@ theorem exists_scaledLineFiber_error_of_absolutelyIrreducible (d : ℕ) :
           (scaledLineCoordinates c a b z.1)) z.2 = 0} =
       {z : Fin 2 → F | MvPolynomial.eval z (scaledLinePlanePolynomial P c a b) = 0}.ncard := by
     rw [Nat.card_congr (scaledLineFiber_equiv_planeZeros P c a b),
-      Nat.card_eq_fintype_card, Set.fintypeCard_eq_ncard]
+      Nat.card_eq_fintype_card]
+    exact Set.fintypeCard_eq_ncard
+      {z : Fin 2 → F | MvPolynomial.eval z (scaledLinePlanePolynomial P c a b) = 0}
   rw [hcard, Nat.card_eq_fintype_card]
   exact hbound F (scaledLinePlanePolynomial P c a b) hdeg hirr
 

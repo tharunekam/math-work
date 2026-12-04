@@ -35,7 +35,7 @@ theorem primeFiberMass_eq_fiber (d : ℕ) (t : ℝ)
         pointWeight A d t (e M).1 := by
       apply tsum_congr
       intro M
-      simp only [pointWeight, coefficientQuotientResidue_card K A p M]
+      simp only [e, Function.comp_apply, pointWeight, coefficientQuotientResidue_card K A p M]
     _ = _ := e.tsum_eq (fun m => pointWeight A d t m.1)
 
 theorem coefficient_fiber_summable (d : ℕ) (t : ℝ)
@@ -46,7 +46,7 @@ theorem coefficient_fiber_summable (d : ℕ) (t : ℝ)
   let e := coefficientQuotientEquiv K A p
   apply e.summable_iff.mp
   exact hs.congr fun M => by
-    simp only [pointWeight, coefficientQuotientResidue_card K A p M]
+    simp only [e, Function.comp_apply, pointWeight, coefficientQuotientResidue_card K A p M]
 
 /-- The convergent global closed-point sum is the sum of the actual finite-field
 fiber sums. Neither reindexing nor convergence is hidden in a formal Euler product. -/
@@ -60,9 +60,12 @@ theorem sum_by_coefficient_primes (d : ℕ) (t : ℝ)
         ∑' p : HeightOneSpectrum (RingOfIntegers K), primeFiberMass K A d t p := by
   classical
   have hs : Summable (pointWeight A d t) := by
-    apply (summable_partition
-      (fun m => Real.rpow_nonneg (Nat.cast_nonneg (Nat.card (A ⧸ m.1))) _)
-      (s := fun p => {m : MaximalSpectrum A | coefficientPrime K A m = p}) ?_).2
+    apply (summable_partition (f := pointWeight A d t)
+      (s := fun p : HeightOneSpectrum (RingOfIntegers K) =>
+        {m : MaximalSpectrum A | coefficientPrime K A m = p})
+      (fun m : MaximalSpectrum A =>
+        show 0 ≤ pointWeight A d t m from
+          Real.rpow_nonneg (Nat.cast_nonneg (Nat.card (A ⧸ m.1))) _) ?_).2
     · refine ⟨?_, ?_⟩
       · intro p
         change Summable (fun m : CoefficientPrimeFiber K A p => pointWeight A d t m.1)
@@ -102,7 +105,8 @@ theorem prime_fiber_estimate (d M : ℕ) (C t : ℝ)
   have h := ClosedPointFiberMass.actual_fiber_mass_error
     (RingOfIntegers K ⧸ p.asIdeal) (coefficientQuotientRing K A p)
     d M C t hC ht pointBound firstDegreeError
-  simpa only [pointWeight, primeFiberMass, primeWeight, add_comm t 1] using h
+  simpa only [pointWeight, primeFiberMass, primeWeight, Ideal.absNorm_apply,
+    Submodule.cardQuot_apply, add_comm t 1] using h
 
 /-- Uniform geometric estimates outside a finite set of empty coefficient fibers
 give logarithmic mass one for the actual arithmetic closed points. -/

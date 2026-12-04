@@ -433,6 +433,7 @@ theorem exists_away_genericLine_absolutelyIrreducible
     S E (AlgebraicClosure E) (Fin 2) RS (by
       rwa [← MvPolynomial.map_map, hRS])
   obtain ⟨⟨f₀, sf⟩, hf₀⟩ := IsLocalization.mk'_surjective (Submonoid.powers Δ) f
+  change IsLocalization.mk' S f₀ sf = f at hf₀
   have hf₀0 : f₀ ≠ 0 := by
     intro h
     subst f₀
@@ -459,7 +460,10 @@ theorem exists_away_genericLine_absolutelyIrreducible
     · apply mul_left_cancel₀ (Polynomial.C_ne_zero.mpr (hden j))
       have hh := congrArg (Polynomial.map φS.toRingHom) (hΛscaled j)
       simp only [Polynomial.map_mul, Polynomial.map_add, Polynomial.map_C,
-        Polynomial.map_X, hφS] at hh
+        Polynomial.map_X] at hh
+      change C (φS (algebraMap D S (p j 0))) * (ΛS j.succ).map φS.toRingHom =
+        C (φS (algebraMap D S (p j 2))) + C (φS (algebraMap D S (p j 1))) * X at hh
+      simp only [hφS] at hh
       rw [hh, genericLinePolynomialCoordinates_scaled _ hden j]
   have hlamF :
       (mapRingHom φS.toRingHom).comp lamS.toRingHom =
@@ -470,7 +474,9 @@ theorem exists_away_genericLine_absolutelyIrreducible
           (genericLinePolynomialCoordinates (fun i j => φ (p i j))) := by
       apply MvPolynomial.algHom_ext
       intro i
-      simp [lamS, hΛF]
+      change (ΛS i).map φS.toRingHom =
+        genericLinePolynomialCoordinates (fun i j => φ (p i j)) i
+      exact hΛF i
     exact congrArg AlgHom.toRingHom h
   have hRF : RS.map φS.toRingHom =
       Bivariate.equivMvPolynomial F
