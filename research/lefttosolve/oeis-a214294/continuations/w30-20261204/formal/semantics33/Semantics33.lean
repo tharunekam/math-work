@@ -1368,6 +1368,9 @@ theorem complete_cap_split (q : Counts) (h : total q = 14)
 
 end Packing33Pilot.Budget
 
+set_option maxHeartbeats 2000000
+#check Packing33Pilot.Budget.complete_cap_split
+
 
 /-! A cut tree may choose any board cell in its target mask. This supports
 lifted masks outside the nine-by-nine region of the older corner decoder. -/
@@ -3237,6 +3240,8 @@ theorem registered_packing_in_transfer {F : Family} (valid : IsPacking 33 F) (k 
 
 end CapDP.PhysicalProjection
 
+#check CapDP.PhysicalProjection.registered_packing_in_transfer
+
 /-! Identify the transfer output with the actual occupation inherited from the upper cap. -/
 namespace CapDP.InterfaceProjection
 open OMA.S_oeis_a214294 Packing33Pilot CapDP.GeometryTransfer CapDP.PhysicalProjection
@@ -3358,6 +3363,8 @@ theorem registered_interface_in_transfer {F : Family} (valid : IsPacking 33 F) (
 
 end CapDP.InterfaceProjection
 
+#check CapDP.InterfaceProjection.registered_interface_in_transfer
+
 namespace CapDP.PhysicalProjection
 open OMA.S_oeis_a214294 Packing33Pilot
 
@@ -3382,6 +3389,8 @@ theorem required_eq_hole_complement (F : Family) (k c : Nat) (hk : k ≤ 33) (hc
 
 end CapDP.PhysicalProjection
 
+#check CapDP.PhysicalProjection.required_eq_hole_complement
+
 /-! The cap-six alternative admits a representative of one of these three
 hole types even when the initially chosen cap has the (2,2;2) pattern. -/
 namespace Packing33Pilot.Budget
@@ -3402,12 +3411,704 @@ theorem six_type_or_double_spine (a b spine : Nat) (ha : 2≤a) (hb : 2≤b)
   unfold sixType
   omega
 
+theorem sixType_symm (a b spine : Nat) : sixType a b spine ↔ sixType b a spine := by
+  unfold sixType
+  tauto
+
+/-- Once a six-hole cap has two holes in each corner and two on its spine,
+the opposite side budgets force another six-hole cap with an asymmetric corner pair. -/
+theorem double_spine_replacement (c d u v middle spine : Nat)
+    (hc : 2 ≤ c) (hd : 2 ≤ d)
+    (total : u+v+middle+c+spine+d=8)
+    (left : 4 ≤ u+c) (right : 4 ≤ v+d) (opposite : 6 ≤ c+spine+d) :
+    sixType 2 c u ∨ sixType 2 d v := by
+  have halves : u+c=4 ∧ v+d=4 ∧ middle=0 ∧ spine=0 := by omega
+  by_cases high : 3 ≤ c
+  · left
+    have cases : c=3 ∨ c=4 := by omega
+    rcases cases with rfl | rfl
+    · have hu : u=1 := by omega
+      subst u
+      decide
+    · have hu : u=0 := by omega
+      subst u
+      decide
+  · right
+    have cases : d=3 ∨ d=4 := by omega
+    rcases cases with rfl | rfl
+    · have hv : v=1 := by omega
+      subst v
+      decide
+    · have hv : v=0 := by omega
+      subst v
+      decide
+
 theorem representative_six_type (q : Counts) (holes : total q=14)
     (corners : cornersAtLeastTwo q) (caps : capsAtLeast q 6) (attained : hasCap q 6) :
     sixType q.nw q.ne q.north ∨ sixType q.sw q.se q.south ∨
       sixType q.nw q.sw q.west ∨ sixType q.ne q.se q.east := by
-  rcases q with ⟨a,b,c,d,e,f,g,h,i⟩
-  dsimp [total,cornersAtLeastTwo,capsAtLeast,hasCap,sixType] at *
-  omega
+  obtain ⟨hnw,hne,hsw,hse⟩ := corners
+  obtain ⟨top,bottom,left,right⟩ := caps
+  dsimp [total] at holes
+  rcases attained with atTop | atBottom | atLeft | atRight
+  · rcases six_type_or_double_spine q.nw q.ne q.north hnw hne atTop with good | ⟨a,b,s⟩
+    · exact Or.inl good
+    · have replacement := double_spine_replacement q.sw q.se q.west q.east q.center q.south
+        hsw hse (by omega) (by omega) (by omega) bottom
+      rcases replacement with good | good
+      · exact Or.inr (Or.inr (Or.inl (by simpa only [a] using good)))
+      · exact Or.inr (Or.inr (Or.inr (by simpa only [b] using good)))
+  · rcases six_type_or_double_spine q.sw q.se q.south hsw hse atBottom with good | ⟨a,b,s⟩
+    · exact Or.inr (Or.inl good)
+    · have replacement := double_spine_replacement q.nw q.ne q.west q.east q.center q.north
+        hnw hne (by omega) (by omega) (by omega) top
+      rcases replacement with good | good
+      · have good' := (sixType_symm 2 q.nw q.west).mp good
+        exact Or.inr (Or.inr (Or.inl (by simpa only [a] using good')))
+      · have good' := (sixType_symm 2 q.ne q.east).mp good
+        exact Or.inr (Or.inr (Or.inr (by simpa only [b] using good')))
+  · rcases six_type_or_double_spine q.nw q.sw q.west hnw hsw atLeft with good | ⟨a,b,s⟩
+    · exact Or.inr (Or.inr (Or.inl good))
+    · have replacement := double_spine_replacement q.ne q.se q.north q.south q.center q.east
+        hne hse (by omega) (by omega) (by omega) right
+      rcases replacement with good | good
+      · exact Or.inl (by simpa only [a] using good)
+      · exact Or.inr (Or.inl (by simpa only [b] using good))
+  · rcases six_type_or_double_spine q.ne q.se q.east hne hse atRight with good | ⟨a,b,s⟩
+    · exact Or.inr (Or.inr (Or.inr good))
+    · have replacement := double_spine_replacement q.nw q.sw q.north q.south q.center q.west
+        hnw hsw (by omega) (by omega) (by omega) left
+      rcases replacement with good | good
+      · have good' := (sixType_symm 2 q.nw q.north).mp good
+        exact Or.inl (by simpa only [a] using good')
+      · have good' := (sixType_symm 2 q.sw q.south).mp good
+        exact Or.inr (Or.inl (by simpa only [b] using good'))
 
 end Packing33Pilot.Budget
+
+#check Packing33Pilot.Budget.representative_six_type
+
+/-! Executable bit-mask refinement of exact open-column group selection and transitions. -/
+namespace CapDP.BitTransfer
+open CapDP.GeometryTransfer
+abbrev CG := CapDP.GeometryTransfer.Group
+
+def encode (s : Rows) : Nat := Finset.fold (· ||| ·) 0 (fun r => 2^r) s
+
+theorem bit_encode (s : Rows) (r : Nat) : (encode s).testBit r = true ↔ r ∈ s := by
+  induction s using Finset.induction_on with
+  | empty => simp [encode]
+  | @insert a s ha ih =>
+    have fold : encode (insert a s) = (2^a ||| encode s) := Finset.fold_insert ha
+    rw [fold]
+    simp only [Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow, decide_eq_true_eq,
+      Finset.mem_insert, ih]
+    rw [eq_comm a r]
+
+private theorem bool_eq_of_true {a b : Bool} (h : (a = true ↔ b = true)) : a = b := by
+  cases a <;> cases b <;> simp_all
+
+theorem encode_injective : Function.Injective encode := by
+  intro a b eq
+  ext r
+  rw [← bit_encode,← bit_encode,eq]
+
+theorem encode_or (a b : Rows) : encode (a ∪ b) = (encode a ||| encode b) := by
+  apply Nat.eq_of_testBit_eq
+  intro r
+  apply bool_eq_of_true
+  rw [bit_encode, Nat.testBit_or, Bool.or_eq_true, bit_encode, bit_encode, Finset.mem_union]
+
+theorem encode_and (a b : Rows) : encode (a ∩ b) = (encode a &&& encode b) := by
+  apply Nat.eq_of_testBit_eq
+  intro r
+  apply bool_eq_of_true
+  rw [bit_encode, Nat.testBit_and, Bool.and_eq_true, bit_encode, bit_encode, Finset.mem_inter]
+
+theorem encode_range (h : Nat) : encode (Finset.range h) = 2^h-1 := by
+  apply Nat.eq_of_testBit_eq
+  intro r
+  apply bool_eq_of_true
+  rw [bit_encode,Nat.testBit_two_pow_sub_one,decide_eq_true_eq,Finset.mem_range]
+
+theorem encode_empty : encode ∅ = 0 := by simp [encode]
+
+theorem disjoint_iff_zero (a b : Rows) : Disjoint a b ↔ (encode a &&& encode b) = 0 := by
+  rw [←encode_and,←encode_empty,encode_injective.eq_iff]
+  exact Finset.disjoint_iff_inter_eq_empty
+
+structure Bits where
+  x : Nat
+  y : Nat
+  z : Nat
+  deriving DecidableEq
+
+def pack (g : CG) : Bits := ⟨encode g.first,encode g.middle,encode g.last⟩
+def add (a b : Bits) : Bits := ⟨a.x ||| b.x,a.y ||| b.y,a.z ||| b.z⟩
+def Clear (a b : Bits) : Prop := (a.x &&& b.x)=0 ∧ (a.y &&& b.y)=0 ∧ (a.z &&& b.z)=0
+instance (a b : Bits) : Decidable (Clear a b) := by unfold Clear; infer_instance
+
+theorem pack_combine (a b : CG) : pack (combine a b) = add (pack a) (pack b) := by
+  simp only [pack, combine, add, encode_or]
+
+theorem pack_clear (a b : CG) : Clear (pack a) (pack b) ↔ Compatible a b := by
+  simp only [Clear,pack,Compatible,←disjoint_iff_zero]
+
+/-- Linear append/filter at each of the 4h placement stages. Coincident
+physical footprints may be present more than once in the returned list. -/
+def enumerate : List CG → List Bits
+  | [] => [pack emptyGroup]
+  | t :: ts =>
+    let prior := enumerate ts
+    prior ++ (prior.filter (fun g => decide (Clear (pack t) g))).map (add (pack t))
+
+theorem enumerate_spec (pool : List CG) (v : Bits) :
+    v ∈ enumerate pool ↔ ∃ g ∈ groups pool, pack g = v := by
+  induction pool generalizing v with
+  | nil => simp [enumerate,groups,eq_comm]
+  | cons t ts ih =>
+    constructor
+    · intro h
+      rcases List.mem_append.mp h with keep | ins
+      · obtain ⟨g,hg,eq⟩ := (ih _).mp keep
+        exact ⟨g,Finset.mem_union_left _ hg,eq⟩
+      · obtain ⟨p,hp,eq⟩ := List.mem_map.mp ins
+        obtain ⟨prior,clear⟩ := List.mem_filter.mp hp
+        obtain ⟨g,hg,rfl⟩ := (ih _).mp prior
+        refine ⟨combine t g,Finset.mem_union_right _ (Finset.mem_image.mpr
+          ⟨g,Finset.mem_filter.mpr ⟨hg,(pack_clear t g).mp (of_decide_eq_true clear)⟩,rfl⟩),?_⟩
+        exact (pack_combine t g).trans eq
+    · rintro ⟨g,hg,rfl⟩
+      rw [groups] at hg
+      rcases Finset.mem_union.mp hg with keep | ins
+      · exact List.mem_append.mpr (Or.inl ((ih _).mpr ⟨g,keep,rfl⟩))
+      · obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp ins
+        obtain ⟨hm,hc⟩ := Finset.mem_filter.mp ha
+        apply List.mem_append.mpr
+        apply Or.inr
+        exact List.mem_map.mpr ⟨pack a,List.mem_filter.mpr
+          ⟨(ih _).mpr ⟨a,hm,rfl⟩,decide_eq_true ((pack_clear t a).mpr hc)⟩,(pack_combine t a).symm⟩
+
+/-- Persistent binary radix index. Insert and lookup visit exactly the
+number of bits in a key, independent of the number of occupied groups. -/
+inductive Trie where
+  | nil
+  | node (items : List Bits) (zero one : Trie)
+
+def entries : Trie → List Bits | .nil => [] | .node a _ _ => a
+def zeroChild : Trie → Trie | .nil => .nil | .node _ a _ => a
+def oneChild : Trie → Trie | .nil => .nil | .node _ _ a => a
+
+def put : List Bool → Bits → Trie → Trie
+  | [], g, t => .node (g::entries t) (zeroChild t) (oneChild t)
+  | false::ks, g, t => .node (entries t) (put ks g (zeroChild t)) (oneChild t)
+  | true::ks, g, t => .node (entries t) (zeroChild t) (put ks g (oneChild t))
+
+def get : List Bool → Trie → List Bits
+  | [], t => entries t
+  | false::ks, t => get ks (zeroChild t)
+  | true::ks, t => get ks (oneChild t)
+
+theorem get_nil (k : List Bool) : get k .nil = [] := by
+  induction k with
+  | nil => rfl
+  | cons b bs ih => cases b <;> exact ih
+
+theorem get_put (key wanted : List Bool) (g : Bits) (t : Trie) :
+    get wanted (put key g t) = if key=wanted then g::get wanted t else get wanted t := by
+  induction key generalizing wanted t with
+  | nil =>
+    cases wanted with
+    | nil => rfl
+    | cons b bs => cases b <;> simp [put,get,zeroChild,oneChild]
+  | cons bit rest ih =>
+    cases wanted with
+    | nil => cases bit <;> simp [put,get,entries]
+    | cons b bs =>
+      cases bit <;> cases b <;> simp [put,get,zeroChild,oneChild,ih]
+
+def prefix (height mask : Nat) : List Bool := (List.range height).map mask.testBit
+
+def need (height target now : Nat) : List Bool :=
+  (List.range height).map fun i => target.testBit i && !now.testBit i
+
+def indexFrom (height : Nat) (pool : List Bits) (start : Trie) : Trie :=
+  pool.foldl (fun t g => put (prefix height g.x) g t) start
+
+theorem indexFrom_spec (height : Nat) (pool : List Bits) (t : Trie) (wanted : List Bool) (g : Bits) :
+    g ∈ get wanted (indexFrom height pool t) ↔
+      g ∈ get wanted t ∨ g ∈ pool ∧ prefix height g.x = wanted := by
+  induction pool generalizing t with
+  | nil => simp [indexFrom]
+  | cons p ps ih =>
+    change (g ∈ get wanted (indexFrom height ps (put (prefix height p.x) p t))) ↔ _
+    rw [ih,get_put]
+    by_cases eq : prefix height p.x = wanted
+    · rw [if_pos eq]
+      simp only [List.mem_cons]
+      aesop
+    · rw [if_neg eq]
+      simp only [List.mem_cons]
+      aesop
+
+structure Carry where
+  x : Nat
+  y : Nat
+  deriving DecidableEq
+
+def packState (s : Boundary) : Carry := ⟨encode s.now,encode s.next⟩
+def takeStep (s : Carry) (g : Bits) : Carry := ⟨s.y ||| g.y,g.z⟩
+
+def Okay (h target : Nat) (s : Carry) (g : Bits) : Prop :=
+  (s.x &&& g.x)=0 ∧ (s.y &&& g.y)=0 ∧ ((s.x ||| g.x) &&& (2^h-1))=target
+instance (h target : Nat) (s : Carry) (g : Bits) : Decidable (Okay h target s g) := by
+  unfold Okay
+  infer_instance
+
+theorem takeStep_refines (s : Boundary) (g : CG) :
+    takeStep (packState s) (pack g) = packState (advance s g) := by
+  simp only [takeStep,packState,pack,advance,encode_or]
+
+theorem okay_iff_fits (h : Nat) (target : Rows) (s : Boundary) (g : CG) :
+    Okay h (encode target) (packState s) (pack g) ↔ Fits (Finset.range h) target s g := by
+  simp only [Okay,packState,pack,Fits,←disjoint_iff_zero,←encode_range,←encode_or,
+    ←encode_and,encode_injective.eq_iff]
+
+theorem fit_key (h : Nat) (target : Rows) (s : Boundary) (g : CG)
+    (fit : Fits (Finset.range h) target s g) :
+    prefix h (pack g).x = need h (encode target) (packState s).x := by
+  apply List.map_congr_left
+  intro r hr
+  have inside : r ∈ Finset.range h := Finset.mem_range.mpr (List.mem_range.mp hr)
+  have covered : r ∈ target ↔ r ∈ s.now ∨ r ∈ g.first := by
+    rw [←fit.2.2,Finset.mem_inter,Finset.mem_union]
+    exact and_iff_left inside
+  have old := bit_encode s.now r
+  have first := bit_encode g.first r
+  have required := bit_encode target r
+  have disj : r ∈ s.now → r ∈ g.first → False := fun a b => Finset.disjoint_left.mp fit.1 a b
+  change (encode g.first).testBit r = ((encode target).testBit r && !(encode s.now).testBit r)
+  cases e₁ : (encode g.first).testBit r <;> cases e₂ : (encode target).testBit r <;>
+    cases e₃ : (encode s.now).testBit r <;> simp_all
+
+def matching (h target : Nat) (s : Carry) (index : Trie) : List Bits :=
+  (get (need h target s.x) index).filter fun g => decide (Okay h target s g)
+
+theorem matching_spec (h : Nat) (pool : List CG) (target : Rows) (s : Boundary) (v : Bits) :
+    v ∈ matching h (encode target) (packState s) (indexFrom h (enumerate pool) .nil) ↔
+      ∃ g ∈ groups pool, Fits (Finset.range h) target s g ∧ pack g = v := by
+  constructor
+  · intro hv
+    obtain ⟨hm,ok⟩ := List.mem_filter.mp hv
+    rw [indexFrom_spec,get_nil] at hm
+    rcases hm with emp | ⟨en,_⟩
+    · simp at emp
+    · obtain ⟨g,hg,rfl⟩ := (enumerate_spec ..).mp en
+      exact ⟨g,hg,(okay_iff_fits ..).mp (of_decide_eq_true ok),rfl⟩
+  · rintro ⟨g,hg,fit,rfl⟩
+    apply List.mem_filter.mpr
+    refine ⟨(indexFrom_spec ..).mpr (Or.inr ⟨(enumerate_spec ..).mpr ⟨g,hg,rfl⟩,
+      fit_key h target s g fit⟩),decide_eq_true ((okay_iff_fits ..).mpr fit)⟩
+
+theorem encode_sdiff (a b : Rows) : encode (a \ b) = (encode a ^^^ (encode a &&& encode b)) := by
+  apply Nat.eq_of_testBit_eq
+  intro r
+  have diff := bit_encode (a \ b) r
+  have x := bit_encode a r
+  have y := bit_encode b r
+  rw [Finset.mem_sdiff] at diff
+  rw [Nat.testBit_xor, Nat.testBit_and]
+  cases h₁ : (encode a).testBit r <;> cases h₂ : (encode b).testBit r <;>
+    cases h₃ : (encode (a \ b)).testBit r <;> simp_all
+
+def overhang (h : Nat) (s : Carry) (g : Bits) : Nat :=
+  let total := s.x ||| g.x
+  total ^^^ (total &&& (2^h-1))
+
+theorem overhang_refines (h : Nat) (s : Boundary) (g : CG) :
+    overhang h (packState s) (pack g) = encode (emitted (Finset.range h) s g) := by
+  simp only [overhang,packState,pack,emitted,encode_sdiff,encode_range,encode_or]
+
+def transitions (h target : Nat) (s : Carry) (index : Trie) : List (Carry × Nat) :=
+  (matching h target s index).map (fun g => (takeStep s g,overhang h s g))
+
+theorem transitions_spec (h : Nat) (pool : List CG) (target : Rows) (s : Boundary) (p : Carry × Nat) :
+    p ∈ transitions h (encode target) (packState s) (indexFrom h (enumerate pool) .nil) ↔
+      ∃ g ∈ groups pool, Fits (Finset.range h) target s g ∧
+        (packState (advance s g),encode (emitted (Finset.range h) s g)) = p := by
+  constructor
+  · intro hp
+    obtain ⟨v,hv,eq⟩ := List.mem_map.mp hp
+    obtain ⟨g,hg,fit,rfl⟩ := (matching_spec ..).mp hv
+    exact ⟨g,hg,fit,by simpa only [takeStep_refines,overhang_refines] using eq⟩
+  · rintro ⟨g,hg,fit,rfl⟩
+    exact List.mem_map.mpr ⟨pack g,(matching_spec ..).mpr ⟨g,hg,fit,rfl⟩,
+      by simp only [takeStep_refines,overhang_refines]⟩
+
+theorem three_row_group_control : (enumerate (tilesAt 3)).length = 19 := by decide
+
+theorem three_row_transition_control :
+    (transitions 3 7 ⟨0,0⟩ (indexFrom 3 (enumerate (tilesAt 3)) .nil)).length = 5 := by decide
+
+end CapDP.BitTransfer
+
+#check CapDP.BitTransfer.transitions_spec
+
+/-! Finite upper frontiers with exact optional observations of the overhang. -/
+namespace CapDP.BitFrontier
+open CapDP.GeometryTransfer CapDP.BitTransfer
+
+structure Stage (height : Nat) where
+  column : Column
+  target : Nat
+  index : Trie
+  expected : Option Nat
+  target_ok : target = encode column.required
+  index_ok : index = indexFrom height (enumerate column.pool) .nil
+
+def Allows (o : Option Nat) (v : Nat) : Prop := o = none ∨ o = some v
+instance (o : Option Nat) (v : Nat) : Decidable (Allows o v) := by unfold Allows; infer_instance
+
+def moves {h : Nat} (c : Stage h) (s : Carry) : List Carry :=
+  ((transitions h c.target s c.index).filter (fun z => decide (Allows c.expected z.2))).map Prod.fst
+
+theorem moves_spec {h : Nat} (c : Stage h) (s : Boundary) (u : Carry) :
+    u ∈ moves c (packState s) ↔ ∃ g ∈ groups c.column.pool,
+      Fits (Finset.range h) c.column.required s g ∧
+      Allows c.expected (encode (emitted (Finset.range h) s g)) ∧
+      packState (advance s g) = u := by
+  constructor
+  · intro hu
+    obtain ⟨⟨v,bits⟩,hf,eq⟩ := List.mem_map.mp hu
+    obtain ⟨hm,allow⟩ := List.mem_filter.mp hf
+    rw [c.target_ok,c.index_ok] at hm
+    obtain ⟨g,hg,fit,hpair⟩ := (transitions_spec ..).mp hm
+    have hv : packState (advance s g) = v := congrArg Prod.fst hpair
+    have he : encode (emitted (Finset.range h) s g) = bits := congrArg Prod.snd hpair
+    exact ⟨g,hg,fit,he.symm ▸ of_decide_eq_true allow,hv.trans eq⟩
+  · rintro ⟨g,hg,fit,allow,rfl⟩
+    apply List.mem_map.mpr
+    refine ⟨(_,encode (emitted (Finset.range h) s g)),List.mem_filter.mpr ⟨?_,decide_eq_true allow⟩,rfl⟩
+    rw [c.target_ok,c.index_ok]
+    exact (transitions_spec ..).mpr ⟨g,hg,fit,rfl⟩
+
+def pushDifferent (acc : List Carry) (p : Carry) : List Carry :=
+  if acc.head? = some p then acc else p::acc
+
+theorem mem_pushDifferent (acc : List Carry) (p z : Carry) :
+    z ∈ pushDifferent acc p ↔ z = p ∨ z ∈ acc := by
+  cases acc with
+  | nil => simp [pushDifferent]
+  | cons a as =>
+    by_cases eq : a = p
+    · subst a
+      simp [pushDifferent]
+    · simp [pushDifferent,eq]
+
+def smaller (a b : Carry) : Bool := decide (a.x < b.x ∨ (a.x=b.x ∧ a.y≤b.y))
+
+/-- Sorting puts equal carries next to each other; coalescing them is linear.
+Membership preservation does not depend on any ordering assumption. -/
+def canonical (s : List Carry) : List Carry := (s.mergeSort smaller).foldl pushDifferent []
+
+theorem fold_members (s acc : List Carry) (z : Carry) :
+    z ∈ s.foldl pushDifferent acc ↔ z ∈ s ∨ z ∈ acc := by
+  induction s generalizing acc with
+  | nil => simp
+  | cons a as ih =>
+    rw [List.foldl_cons,ih,mem_pushDifferent,List.mem_cons]
+    tauto
+
+theorem canonical_mem (s : List Carry) (z : Carry) : z ∈ canonical s ↔ z ∈ s := by
+  rw [canonical,fold_members]
+  simp only [List.not_mem_nil,or_false]
+  exact (List.mergeSort_perm ..).mem_iff
+
+def frontier {h : Nat} : List (Stage h) → List Carry → List Carry
+  | [], states => states
+  | c::cs, states => frontier cs (canonical (states.flatMap (moves c)))
+
+def Path {h : Nat} : List (Stage h) → Carry → Carry → Prop
+  | [], s, z => s = z
+  | c::cs, s, z => ∃ t ∈ moves c s, Path cs t z
+
+theorem frontier_iff {h : Nat} (cs : List (Stage h)) (ss : List Carry) (z : Carry) :
+    z ∈ frontier cs ss ↔ ∃ s ∈ ss, Path cs s z := by
+  induction cs generalizing ss with
+  | nil => simp [frontier,Path]
+  | cons c cs ih =>
+    rw [frontier,ih]
+    constructor
+    · rintro ⟨t,ht,more⟩
+      obtain ⟨s,hs,hm⟩ := List.mem_flatMap.mp ((canonical_mem ..).mp ht)
+      exact ⟨s,hs,t,hm,more⟩
+    · rintro ⟨s,hs,t,hm,more⟩
+      exact ⟨t,(canonical_mem ..).mpr (List.mem_flatMap.mpr ⟨s,hs,hm⟩),more⟩
+
+def Observed {h : Nat} : List (Stage h) → List Rows → Prop
+  | [], [] => True
+  | c::cs, r::rs => Allows c.expected (encode r) ∧ Observed cs rs
+  | _, _ => False
+
+theorem path_iff_physical {h : Nat} (cs : List (Stage h)) (s : Boundary) (z : Carry) :
+    Path cs (packState s) z ↔ ∃ finish out,
+      (finish,out) ∈ evaluate (Finset.range h) (cs.map Stage.column) s ∧
+      packState finish = z ∧ Observed cs out := by
+  induction cs generalizing s with
+  | nil =>
+    constructor
+    · intro eq
+      exact ⟨s,[],Finset.mem_singleton_self _,eq,True.intro⟩
+    · rintro ⟨finish,out,hp,eq,_⟩
+      have pair : (finish,out) = (s,[]) := Finset.mem_singleton.mp hp
+      exact (congrArg packState (congrArg Prod.fst pair)).symm.trans eq
+  | cons c cs ih =>
+    constructor
+    · rintro ⟨t,hm,more⟩
+      obtain ⟨g,hg,fit,allow,rfl⟩ := (moves_spec ..).mp hm
+      obtain ⟨finish,tail,ht,zeq,obs⟩ := (ih _).mp more
+      refine ⟨finish,emitted (Finset.range h) s g :: tail,?_,zeq,allow,obs⟩
+      apply Finset.mem_biUnion.mpr
+      exact ⟨g, Finset.mem_filter.mpr ⟨hg,fit⟩,Finset.mem_image.mpr ⟨(finish,tail),ht,rfl⟩⟩
+    · rintro ⟨finish,out,hp,zeq,obs⟩
+      obtain ⟨g,hg,hm⟩ := Finset.mem_biUnion.mp hp
+      obtain ⟨inPool,fit⟩ := Finset.mem_filter.mp hg
+      obtain ⟨⟨f,tail⟩,ht,eq⟩ := Finset.mem_image.mp hm
+      cases eq
+      rcases obs with ⟨allow,more⟩
+      exact ⟨packState (advance s g),(moves_spec ..).mpr ⟨g,inPool,fit,allow,rfl⟩,
+        (ih _).mpr ⟨f,tail,ht,zeq,more⟩⟩
+
+theorem frontier_singleton_spec {h : Nat} (cs : List (Stage h)) (s : Boundary) (z : Carry) :
+    z ∈ frontier cs [packState s] ↔ ∃ finish out,
+      (finish,out) ∈ evaluate (Finset.range h) (cs.map Stage.column) s ∧
+      packState finish = z ∧ Observed cs out := by
+  constructor
+  · intro result
+    obtain ⟨t,ht,path⟩ := (frontier_iff ..).mp result
+    have eq : t = packState s := by simpa using ht
+    subst t
+    exact (path_iff_physical ..).mp path
+  · intro physical
+    exact (frontier_iff ..).mpr ⟨packState s,by simp,(path_iff_physical ..).mpr physical⟩
+
+end CapDP.BitFrontier
+
+#check CapDP.BitFrontier.frontier_singleton_spec
+
+/-! Exact physical symmetries of the registered board. Maps act on every tile
+and every covered cell; no orbit quotient or symmetry restriction is introduced. -/
+namespace Packing33Pilot.Symmetry
+open OMA.S_oeis_a214294
+
+theorem legal_subset {s : Tile} (hs : s ∈ placements 33) : s ⊆ board 33 := by
+  obtain ⟨i,j,a,b,hi,hj,ha,hb,rfl⟩ := hs
+  rintro ⟨r,c⟩ hp
+  have h := (mem_shape ha hb).mp hp
+  apply mem_board.mpr
+  dsimp
+  omega
+
+structure Reflection where
+  point : Cell → Cell
+  inside : ∀ p ∈ board 33, point p ∈ board 33
+  twice : ∀ p ∈ board 33, point (point p) = p
+  legal : ∀ s ∈ placements 33, s.image point ∈ placements 33
+
+def transform (m : Reflection) (F : Family) : Family :=
+  F.image (fun s => s.image m.point)
+
+theorem point_injective (m : Reflection) {p q : Cell}
+    (hp : p ∈ board 33) (hq : q ∈ board 33) (eq : m.point p = m.point q) : p = q :=
+  (m.twice p hp).symm.trans ((congrArg m.point eq).trans (m.twice q hq))
+
+theorem image_twice (m : Reflection) {H : Tile} (sub : H ⊆ board 33) :
+    (H.image m.point).image m.point = H := by
+  ext p
+  constructor
+  · intro hp
+    obtain ⟨q,hq,eq⟩ := Finset.mem_image.mp hp
+    obtain ⟨r,hr,rfl⟩ := Finset.mem_image.mp hq
+    rw [m.twice r (sub hr)] at eq
+    exact eq ▸ hr
+  · intro hp
+    exact Finset.mem_image.mpr ⟨m.point p,Finset.mem_image.mpr ⟨p,hp,rfl⟩,
+      m.twice p (sub hp)⟩
+
+theorem transform_packing (m : Reflection) {F : Family} (hF : IsPacking 33 F) :
+    IsPacking 33 (transform m F) := by
+  constructor
+  · intro s hs
+    obtain ⟨t,ht,rfl⟩ := Finset.mem_image.mp hs
+    exact m.legal t (hF.1 t ht)
+  · intro s hs t ht ne
+    obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp hs
+    obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp ht
+    apply Finset.disjoint_left.mpr
+    intro p hp hq
+    obtain ⟨a,ha,ea⟩ := Finset.mem_image.mp hp
+    obtain ⟨b,hb,eb⟩ := Finset.mem_image.mp hq
+    have eq := point_injective m (legal_subset (hF.1 u hu) ha)
+      (legal_subset (hF.1 v hv) hb) (ea.trans eb.symm)
+    subst b
+    exact Finset.disjoint_left.mp (hF.2 hu hv
+      (fun same => ne (congrArg (fun z : Tile => z.image m.point) same))) ha hb
+
+theorem covered_transform (m : Reflection) (F : Family) :
+    covered (transform m F) = (covered F).image m.point := by
+  ext p
+  constructor
+  · intro hp
+    obtain ⟨s,hs,hp⟩ := Finset.mem_biUnion.mp hp
+    obtain ⟨t,ht,rfl⟩ := Finset.mem_image.mp hs
+    obtain ⟨q,hq,eq⟩ := Finset.mem_image.mp hp
+    exact Finset.mem_image.mpr ⟨q,Finset.mem_biUnion.mpr ⟨t,ht,hq⟩,eq⟩
+  · intro hp
+    obtain ⟨q,hq,eq⟩ := Finset.mem_image.mp hp
+    obtain ⟨t,ht,hq⟩ := Finset.mem_biUnion.mp hq
+    exact Finset.mem_biUnion.mpr ⟨t.image m.point,
+      Finset.mem_image.mpr ⟨t,ht,rfl⟩,Finset.mem_image.mpr ⟨q,hq,eq⟩⟩
+
+theorem covered_iff (m : Reflection) {F : Family} (hF : IsPacking 33 F)
+    {p : Cell} (hp : p ∈ board 33) :
+    m.point p ∈ covered (transform m F) ↔ p ∈ covered F := by
+  rw [covered_transform]
+  constructor
+  · intro hit
+    obtain ⟨q,hq,eq⟩ := Finset.mem_image.mp hit
+    exact point_injective m (covered_subset hF hq) hp eq ▸ hq
+  · intro hit
+    exact Finset.mem_image.mpr ⟨p,hit,rfl⟩
+
+theorem hole_iff (m : Reflection) {F : Family} (hF : IsPacking 33 F)
+    {p : Cell} (hp : p ∈ board 33) :
+    m.point p ∈ holes 33 (transform m F) ↔ p ∈ holes 33 F := by
+  simp only [holes,Finset.mem_sdiff,m.inside p hp,hp,true_and,covered_iff m hF hp]
+
+theorem holes_transform (m : Reflection) {F : Family} (hF : IsPacking 33 F) :
+    holes 33 (transform m F) = (holes 33 F).image m.point := by
+  ext p
+  constructor
+  · intro hp
+    have bp := (Finset.mem_sdiff.mp hp).1
+    have rev : m.point p ∈ holes 33 F := by
+      apply (hole_iff m hF (m.inside p bp)).mp
+      simpa only [m.twice p bp] using hp
+    exact Finset.mem_image.mpr ⟨m.point p,rev,m.twice p bp⟩
+  · intro hp
+    obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hp
+    exact (hole_iff m hF (Finset.mem_sdiff.mp hq).1).mpr hq
+
+theorem holes_card (m : Reflection) {F : Family} (hF : IsPacking 33 F) :
+    (holes 33 (transform m F)).card = (holes 33 F).card := by
+  rw [holes_transform m hF]
+  apply Finset.card_image_of_injOn
+  intro p hp q hq eq
+  exact point_injective m (Finset.mem_sdiff.mp hp).1 (Finset.mem_sdiff.mp hq).1 eq
+
+theorem family_card (m : Reflection) {F : Family} (hF : IsPacking 33 F) :
+    (transform m F).card = F.card := by
+  apply Finset.card_image_of_injOn
+  intro s hs t ht eq
+  calc
+    s = (s.image m.point).image m.point := (image_twice m (legal_subset (hF.1 s hs))).symm
+    _ = (t.image m.point).image m.point := congrArg (fun z : Tile => z.image m.point) eq
+    _ = t := image_twice m (legal_subset (hF.1 t ht))
+
+def transposePoint (p : Cell) : Cell := (p.2,p.1)
+def reflectRowPoint (p : Cell) : Cell := (32-p.1,p.2)
+
+theorem transpose_shape (i j a b : Nat) (ha : a ≤ 1) (hb : b ≤ 1) :
+    (vCells i j a b).image transposePoint = vCells j i b a := by
+  ext p
+  rcases p with ⟨r,c⟩
+  constructor
+  · intro hp
+    obtain ⟨⟨u,v⟩,hu,eq⟩ := Finset.mem_image.mp hp
+    have h := (mem_shape ha hb).mp hu
+    simp only [transposePoint,Prod.mk.injEq] at eq
+    apply (mem_shape hb ha).mpr
+    omega
+  · intro hp
+    have h := (mem_shape hb ha).mp hp
+    refine Finset.mem_image.mpr ⟨(c,r),(mem_shape ha hb).mpr ?_,rfl⟩
+    omega
+
+theorem reflectRow_shape (i j a b : Nat) (hi : i+3 ≤ 33)
+    (ha : a ≤ 1) (hb : b ≤ 1) :
+    (vCells i j a b).image reflectRowPoint = vCells (30-i) j (1-a) b := by
+  have ha' : 1-a ≤ 1 := by omega
+  ext p
+  rcases p with ⟨r,c⟩
+  constructor
+  · intro hp
+    obtain ⟨⟨u,v⟩,hu,eq⟩ := Finset.mem_image.mp hp
+    have h := (mem_shape ha hb).mp hu
+    simp only [reflectRowPoint,Prod.mk.injEq] at eq
+    apply (mem_shape ha' hb).mpr
+    omega
+  · intro hp
+    have h := (mem_shape ha' hb).mp hp
+    refine Finset.mem_image.mpr ⟨(32-r,c),(mem_shape ha hb).mpr ?_,?_⟩
+    · omega
+    · simp only [reflectRowPoint,Prod.mk.injEq]
+      omega
+
+def transpose : Reflection where
+  point := transposePoint
+  inside := by
+    rintro ⟨r,c⟩ hp
+    have h := mem_board.mp hp
+    exact mem_board.mpr ⟨h.2,h.1⟩
+  twice := by rintro ⟨r,c⟩ _; rfl
+  legal := by
+    intro s hs
+    obtain ⟨i,j,a,b,hi,hj,ha,hb,rfl⟩ := hs
+    rw [transpose_shape i j a b ha hb]
+    exact ⟨j,i,b,a,hj,hi,hb,ha,rfl⟩
+
+def reflectRow : Reflection where
+  point := reflectRowPoint
+  inside := by
+    rintro ⟨r,c⟩ hp
+    have h := mem_board.mp hp
+    apply mem_board.mpr
+    dsimp [reflectRowPoint]
+    omega
+  twice := by
+    rintro ⟨r,c⟩ hp
+    have h := mem_board.mp hp
+    simp only [reflectRowPoint,Prod.mk.injEq]
+    omega
+  legal := by
+    intro s hs
+    obtain ⟨i,j,a,b,hi,hj,ha,hb,rfl⟩ := hs
+    rw [reflectRow_shape i j a b hi ha hb]
+    exact ⟨30-i,j,1-a,b,by omega,hj,by omega,hb,rfl⟩
+
+theorem filtered_holes_card (m : Reflection) {F : Family} (hF : IsPacking 33 F)
+    (P : Cell → Prop) [DecidablePred P] :
+    ((holes 33 (transform m F)).filter P).card =
+      ((holes 33 F).filter (fun p => P (m.point p))).card := by
+  have eq : (holes 33 (transform m F)).filter P =
+      ((holes 33 F).filter (fun p => P (m.point p))).image m.point := by
+    rw [holes_transform m hF]
+    ext p
+    constructor
+    · intro hp
+      obtain ⟨hit,yes⟩ := Finset.mem_filter.mp hp
+      obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hit
+      exact Finset.mem_image.mpr ⟨q,Finset.mem_filter.mpr ⟨hq,yes⟩,rfl⟩
+    · intro hp
+      obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hp
+      obtain ⟨hit,yes⟩ := Finset.mem_filter.mp hq
+      exact Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨q,hit,rfl⟩,yes⟩
+  rw [eq]
+  apply Finset.card_image_of_injOn
+  intro p hp q hq same
+  exact point_injective m (Finset.mem_sdiff.mp (Finset.mem_filter.mp hp).1).1
+    (Finset.mem_sdiff.mp (Finset.mem_filter.mp hq).1).1 same
+
+end Packing33Pilot.Symmetry
+
+#check Packing33Pilot.Symmetry.filtered_holes_card

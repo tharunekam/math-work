@@ -78,7 +78,7 @@ jobs:
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           cp formal/lake-manifest.json official/statements/oeis-a214294.lean results/
           cp "job/$PACKET/compute/check_semantics33.py" results/
-      - name: Compile the pinned statement and pilot offline; audit 76 semantic declarations
+      - name: Compile the pinned statement and pilot offline; audit 96 semantic declarations
         shell: bash
         run: |
           set -euo pipefail
@@ -104,7 +104,7 @@ jobs:
           cp -a "$output/." results/
           printf '%s\n' "$rc" > results/kernel.exit
           test "$rc" = 0
-          jq -e '.pilot_check_passed and (.axioms | length == 76) and (.full_root_accepted == false)' results/semantics33-pilot-receipt.json
+          jq -e '.pilot_check_passed and (.axioms | length == 96) and (.full_root_accepted == false)' results/semantics33-pilot-receipt.json
       - name: Preserve exact source, compiler logs, and kernel pilot receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

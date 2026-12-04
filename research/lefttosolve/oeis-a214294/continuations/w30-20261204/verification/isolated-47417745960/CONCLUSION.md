@@ -1,0 +1,5 @@
+# Three isolated kernel profiles passed
+
+Pinned Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 compiled every module with autoImplicit=false and warningAsError=true. All result and soundness audits use only propext, Classical.choice and Quot.sound. Point17 took 4.12s and 7,283,176 KiB peak RSS; Point130 took 9.49s and 8,112,548 KiB; SparseThree, including the terminal-empty control, took 4.07s and 7,223,728 KiB. These measurements include Lean process startup. All control stdout/stderr are clean. No whole-root or full p00 certificate is claimed.
+
+The agent-proposed manifest's legacy base_blob field is not the actual base used by these jobs. The runner explicitly verified SHA256 4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580, 53,201 bytes, Git blob c827216221dcb75d1f2fbfd93a5ca640d4dcc2ad, from the previously checked twenty-declaration pilot. The exact source and command receipts in each profile identify this actual input; no correctness assertion relies on the stale metadata field.
