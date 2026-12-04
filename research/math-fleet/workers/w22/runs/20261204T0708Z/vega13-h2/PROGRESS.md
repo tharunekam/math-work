@@ -89,3 +89,7 @@ The checked tree has 31 exhaustive splits, 13 quadratic leaves, 14 structural pa
 ### Five direct affine cell certificates
 
 Independent exact checks close cells 10, 16, 17, 26, and 27 at their roots, using 16, 9, 5, 13, and 9 positive selectors respectively. Cell 17 also retains its distinct endpoint-tree proof. Nine unique outer cells now have a replayed rational proof. Concrete kernel instantiation is separate.
+
+### Integer energy and concrete structural bounds
+
+The kernel checked the affine energy pullback and the weighted integer margin theorem, along with the explicit short linear certificates and energy cap used in cells 18 and 19. The concrete upstream graph wrappers remain separate.
