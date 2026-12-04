@@ -36,7 +36,8 @@ theorem exists_shell_with_multiplier (Y C M : ℕ) (hY : 2 ≤ Y) (hM : 1 ≤ M)
   have hVZ : V ≤ M*V := by simpa using Nat.mul_le_mul_right V hM
   refine ⟨V,hUV,hh,hcap,?_⟩
   have hb : reciprocalMass Y (M*V) ≤ 2*((C+1:ℕ):ℝ)+1+(M:ℝ) := by
-    rw [reciprocalMass_split hYU (hUV.le.trans hVZ), reciprocalMass_split hUV.le hVZ]
+    rw [reciprocalMass_split hYU (hUV.le.trans hVZ), reciprocalMass_split hUV.le hVZ,
+      ← add_assoc]
     exact add_le_add (add_le_add (reciprocalMass_power_le Y C hY) hcap)
       (reciprocalMass_multiple_tail_le M V (by omega))
   exact (Real.exp_le_exp.mpr (by linarith)).trans (exp_neg_twice_mass_le_weight Y (M*V))

@@ -60,8 +60,15 @@ theorem weightedMean_window (F : ℕ → Prop) (Z T N : ℕ) :
   apply sum_congr rfl
   intro p _
   rw [← sum_filter]
-  simp only [filter_filter, sum_const, nsmul_eq_mul, freq, tally]
-  ring
+  simp only [sum_const, nsmul_eq_mul]
+  calc
+    _ = (tally (fun n => F n ∧ p ∣ n) N : ℝ) * ((1 : ℝ)/p) / N := by
+      apply congrArg (fun k : ℕ => (k : ℝ) * ((1 : ℝ)/p) / N)
+      unfold tally
+      apply congrArg Finset.card
+      ext n
+      simp only [mem_filter, and_assoc]
+    _ = _ := by unfold freq; ring
 
 theorem tailWindow_split {Z T N : ℕ} (hZT : Z ≤ T) (hTN : T ≤ N) (n : ℕ) :
     tailWindow Z N n = tailWindow Z T n + tailWindow T N n := by
@@ -94,9 +101,15 @@ theorem tally_dvd (p N : ℕ) (hp : 0 < p) : tally (fun n => p ∣ n) N = N / p 
       obtain ⟨hmpos,hmN⟩ := mem_Icc.mp hm
       have hbound : p*m ≤ N := by simpa [Nat.mul_comm] using (Nat.le_div_iff_mul_le hp).mp hmN
       exact mem_filter.mpr ⟨mem_Icc.mpr ⟨Nat.mul_pos hp hmpos,hbound⟩, dvd_mul_right p m⟩
-  unfold tally
-  rw [he, card_image_of_injective _ (fun _ _ h => Nat.eq_of_mul_eq_mul_left hp h)]
-  simp [Nat.card_Icc]
+  calc
+    tally (fun n => p ∣ n) N = ((Icc 1 N).filter (fun n => p ∣ n)).card := by
+      unfold tally
+      apply congrArg Finset.card
+      ext n
+      simp only [mem_filter]
+    _ = _ := by
+      rw [he, card_image_of_injective _ (fun _ _ h => Nat.eq_of_mul_eq_mul_left hp h)]
+      simp [Nat.card_Icc]
 
 theorem freq_dvd_le (p N : ℕ) (hp : 0 < p) (hN : 0 < N) :
     freq (fun n => p ∣ n) N ≤ (1 : ℝ) / p := by
@@ -115,7 +128,7 @@ private theorem reciprocal_square_step (a : ℕ) (ha : 0 < a) :
     one_div_le_one_div_of_le hr (by exact_mod_cast Nat.le_succ a)
   calc
     _ ≤ (1 / (a : ℝ)) * (1 / (a+1 : ℕ)) := mul_le_mul_of_nonneg_right hle (by positivity)
-    _ = _ := by push_cast; field_simp <;> ring
+    _ = _ := by push_cast; field_simp; ring
 
 private theorem sum_reciprocal_squares_Ioc (Z : ℕ) (hZ : 0 < Z) (k : ℕ) :
     ∑ p ∈ Ioc Z (Z+k), ((1 : ℝ) / p) * (1/p) ≤ 1/(Z : ℝ) - 1/(Z+k : ℕ) := by
