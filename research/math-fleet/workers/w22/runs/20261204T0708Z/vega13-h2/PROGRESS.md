@@ -85,3 +85,7 @@ Lean checked doubled_mass, half_of_margin, and half_of_mixture. Any positive fin
 ### Cell 17 closes in 63 nodes
 
 The checked tree has 31 exhaustive splits, 13 quadratic leaves, 14 structural pattern leaves and five linear contradictions. The portable archive includes all four smaller exact cells (2, 17, 18 and 19), referenced leaf data and verification receipts. Together with cell 0, five of the 32 complementary regions now have completely replayed external arithmetic proofs. This is not an upstream checker verdict.
+
+### Five direct affine cell certificates
+
+Independent exact checks close cells 10, 16, 17, 26, and 27 at their roots, using 16, 9, 5, 13, and 9 positive selectors respectively. Cell 17 also retains its distinct endpoint-tree proof. Nine unique outer cells now have a replayed rational proof. Concrete kernel instantiation is separate.
