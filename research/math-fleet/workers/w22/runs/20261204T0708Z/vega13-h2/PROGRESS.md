@@ -184,3 +184,13 @@ Reran wire decoding and the independent arithmetic verifier for every listed cel
 ### Exact coverage 29/32 and two Lean adapter receipts
 
 Exact replay closed cell 13 with four leaves and cell 28 with fourteen. Cells 20 and 29 have smaller verified replacement certificates. Remaining outer cells: 4, 8 and 12. The full upstream proof is not yet complete. The packed affine energy adapter and the endpoint graph adapter passed the pinned kernel on the standard axiom set.
+
+### Exact affine case completion: 4
+
+Cell 4: 10 exhaustive splits, 11 quadratic leaves, 177 positive selectors, and 4602 checked row implications. Binary packet size 44962 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 30 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### A thirtieth rational region and a full packed arithmetic leaf
+
+Cell 4 now has an exhaustive eleven-leaf rational certificate. The remaining external cases are 8 and 12. Cell17PackedFull passed the pinned Lean kernel on standard axioms; it uses the packed residual with the actual capacities and guard, with no expanded energy tables. The canonical production build for regions 18 and 19 separately exited zero.
