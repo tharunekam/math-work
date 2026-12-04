@@ -1,3 +1,11 @@
+# Latest starting point
+
+Read CURRENT_FRONTIER.md and ALL_RANK_BAD_LINKS.md before the historical notes
+below. The weighted rank-three proof is retained, but the equal-block argument
+now gives the counting reduction for every rank and every residue period.
+Do not restart finite countermodel construction. Continue the global contradiction
+and check the new finite-cube source only after it is frozen.
+
 # Continue from the actual frontier
 
 1. Refresh agent-operations and the legacy target before mutations. Respect the live

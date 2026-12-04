@@ -1,0 +1,11 @@
+# The partner and denomination bounds are uniform in translated intervals
+
+Assume the all-rank hypotheses in [ALL_RANK_BAD_LINKS.md](ALL_RANK_BAD_LINKS.md). For each fixed \(q\), the number of \(s\in T_q(u)\) in **any** interval \((Y,Y+X]\) of \(X\) consecutive integers is \(O_q(\log^{k}(2X))\), where \(k=\lceil\log_2(q+2)\rceil\). The constant is independent of \(Y\) and of the allowed signed offset \(u\).
+
+To prove this, equip each denomination \(s\) with the vector \((1,s-Y)\). In the equal-subset construction, insist that every realization within a packet has the same vector sum. For any selection of disjoint packets the two coordinates are in \([0,X]\) and \([0,X^2]\), respectively, since at most \(X\) distinct initial labels lie in the interval. Taking \(L=\lceil\log_2((X+1)(X^2+1)+1)\rceil\), any batch of \(L\) packets therefore has two different index subsets of equal vector sum. After cancelling shared indices both sides remain nonempty by positivity of the first coordinate. The disjoint-realization induction now produces \(2^k\) disjoint subsets of equal vector sum, hence of equal actual total, since actual sum equals the second coordinate plus \(Y\) times the first. Apply the persistent-subset argument from the preceding note. For an arbitrary real endpoint one may shift to integer endpoints without changing the included denominations.
+
+In the period-one branch with eventual maximum \(H\), let \(M=|S\cap(Y,Y+X]|\). Among the \(M^H\) ordered words of length \(H\) on these denominations, at most \(O_H(M^{H-1}\log^{k_H}(2X))\) words are nonoptimal. Indeed fix the first failed prefix position, fix the other \(H-1\) entries, and use the uniform interval bound on the failing coin relative to the optimal previous prefix. The normal words have total in an interval of at most \(HX\) integers, with at most \(H!\) orders at each integer. Absorbing the error gives the sharp-exponent bound
+\[
+                \sup_{Y\ge0}|S\cap(Y,Y+X]|=O_H(X^{1/H}).
+\]
+The same argument applies to the scaled \(p\)-divisible denominations with \(H=H_0\) in arbitrary period. This interval statement is an upper bound and does not assert that all intervals contain comparable numbers of denominations.

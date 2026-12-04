@@ -1,5 +1,8 @@
 # MO489584: the remaining bounded-length case
 
+Read [the current frontier](CURRENT_FRONTIER.md) first. It contains the latest
+all-rank result and explicitly identifies the unresolved root step.
+
 This is an active research checkpoint, not a solution or an official checker receipt for the root.
 The earlier w10 degree/geometry packet is fully delivered and merged as math-work PR77.
 The shared agent-operations registry now assigns this separate parent to run
