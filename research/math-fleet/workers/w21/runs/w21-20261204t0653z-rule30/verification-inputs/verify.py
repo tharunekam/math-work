@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import resource
 import secrets
 import shutil
 import signal
@@ -158,6 +159,8 @@ def validate_request(request):
         require(not re.search(r"\b(?:by|sorry|admit|axiom)\b|[\n\r#\"«»]|/-|--|:=", row["expected_type"]),
                 "expected type must be a single pure expression")
     require(bool(request.get("milestone")), "missing substantive research milestone")
+    require(request.get("resource_limits") == {"candidate_max_memory_mib": 12288, "host_reserve_mib": 1536,
+            "import_probe_memory_mib": 6144, "import_probe_timeout_seconds": 60}, "unreviewed diagnostic/resource request")
 
 
 def invoke(command, cwd, results, label, env, timeout):
@@ -165,6 +168,7 @@ def invoke(command, cwd, results, label, env, timeout):
     require(remaining > 0, "global research verifier deadline exceeded")
     timeout = min(timeout, remaining)
     started = time.monotonic()
+    resources_before = resource_snapshot()
     with (results / (label + ".stdout.log")).open("wb") as out, (results / (label + ".stderr.log")).open("wb") as err:
         process = subprocess.Popen(command, cwd=cwd, env=env, stdout=out, stderr=err, start_new_session=True)
         timed_out = False
@@ -176,9 +180,40 @@ def invoke(command, cwd, results, label, env, timeout):
             process.wait()
             rc = 124
     record = {"argv": command, "cwd": str(cwd), "exit_code": rc, "timed_out": timed_out,
-              "elapsed_seconds": round(time.monotonic() - started, 3), "timeout_seconds": round(timeout, 3)}
+              "elapsed_seconds": round(time.monotonic() - started, 3), "timeout_seconds": round(timeout, 3),
+              "resources_before": resources_before, "resources_after": resource_snapshot()}
     write_json(results / (label + ".invocation.json"), record)
+    print(json.dumps({"stage": label, "exit_code": rc, "elapsed_seconds": record["elapsed_seconds"],
+                      "timed_out": timed_out}, sort_keys=True), flush=True)
     return rc
+
+
+def resource_snapshot():
+    values = {}
+    for name in ("/proc/meminfo", "/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory.peak"):
+        path = Path(name)
+        if path.is_file():
+            values[name] = path.read_text().strip()
+    values["children_maxrss_kib_through_this_point"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    return values
+
+
+def candidate_memory_limit(snapshot, request):
+    total = re.search(r"(?m)^MemTotal:\s+(\d+) kB$", snapshot.get("/proc/meminfo", ""))
+    require(total is not None, "cannot establish runner physical memory")
+    memory_mib = int(total.group(1)) // 1024
+    cgroup = snapshot.get("/sys/fs/cgroup/memory.max", "max")
+    if cgroup.isdecimal():
+        memory_mib = min(memory_mib, int(cgroup) // (1024 * 1024))
+    resource_request = request["resource_limits"]
+    ceiling = resource_request["candidate_max_memory_mib"]
+    reserve = resource_request["host_reserve_mib"]
+    require(ceiling == 12288 and reserve == 1536, "unreviewed memory ceiling or reserve")
+    actual = min(ceiling, memory_mib - reserve)
+    require(actual >= 6144, "runner lacks memory headroom for the reviewed baseline compiler allowance")
+    return {"effective_host_memory_mib": memory_mib, "host_reserve_mib": reserve,
+            "requested_candidate_ceiling_mib": ceiling, "selected_candidate_memory_mib": actual,
+            "rationale": "Prior -M6144 run hit Lean's interpreter memory ceiling; retain host/cgroup headroom while diagnosing proof growth."}
 
 
 def runtime_snapshot(formal, request):
@@ -206,7 +241,7 @@ def runtime_snapshot(formal, request):
 
 
 def make_guard(request):
-    lines = ["import " + row["module"] for row in request["modules"]]
+    lines = ["import FormalConjectures.Other.Rule30"] + ["import " + row["module"] for row in request["modules"]]
     lines += ["", "set_option autoImplicit false", "set_option relaxedAutoImplicit false", "",
               "-- Type identity only: this example does not prove the open conjecture.",
               "example : (type_of% @_root_." + TARGET + ") = " + ROOT_TYPE + " := rfl", ""]
@@ -284,6 +319,8 @@ def main():
         outcome.update(evidence_commit=evidence_head, formal_commit=FORMAL_PIN, milestone=request["milestone"])
         for name in ("request.json", "verify.py"):
             shutil.copyfile(base / name, results / name)
+        if (base / "provenance").is_dir():
+            shutil.copytree(base / "provenance", results / "provenance")
         shutil.copyfile(evidence / WORKFLOW, results / "workflow.yml")
         require(sha((base / "inputs/runtime/elan-init.sh").read_bytes()) == request["runtime"]["elan_installer_sha256"],
                 "archived installer hash mismatch")
@@ -317,6 +354,7 @@ def main():
                and k not in {"GIT_ASKPASS", "SSH_ASKPASS", "ELAN_TOOLCHAIN"}}
         env["ELAN_TOOLCHAIN"] = request["runtime"]["lean_toolchain"]
         env["LEAN_NUM_THREADS"] = "1"
+        write_json(results / "resources-at-start.json", resource_snapshot())
         require(invoke(["lake", "exe", "cache", "get"], formal, results, "cache", env, 1200) == 0,
                 "pinned cache acquisition failed")
         before = runtime_snapshot(formal, request)
@@ -339,6 +377,19 @@ def main():
             [str(formal / ".lake/packages" / name / ".lake/build/lib/lean") for name in sorted(request["runtime"]["packages"])])
         write_json(results / "compile-environment.json", {"LEAN_PATH": env["LEAN_PATH"], "LEAN_NUM_THREADS": "1",
                    "ELAN_TOOLCHAIN": env["ELAN_TOOLCHAIN"], "python_version": sys.version, "platform": sys.platform})
+        # A bounded diagnostic only. It declares no theorem and confers no acceptance.
+        probe = sources / "W21Rule30ImportProbe.lean"
+        probe.write_text("import FormalConjectures.Other.Rule30\n", encoding="utf-8")
+        shutil.copyfile(probe, results / "ImportProbe.lean")
+        probe_command = [str(compiler), "--json", "-j1", "-M6144", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+                         "--root=" + str(sources), str(probe)]
+        probe_rc = invoke(probe_command, sources, results, "import-probe", env, 60)
+        write_json(results / "import-probe-result.json", {"scope": "resource_diagnostic_only", "acceptance_meaning": None,
+                   "exit_code": probe_rc, "memory_mib": 6144, "timeout_seconds": 60,
+                   "source_sha256": sha(probe.read_bytes()), "full_target_proved": False})
+        memory = candidate_memory_limit(resource_snapshot(), request)
+        write_json(results / "candidate-memory-limit.json", memory)
+        memory_flag = "-M" + str(memory["selected_candidate_memory_mib"])
         outputs = []
         outcome["status"] = "research_compile_failed"
         for index, row in enumerate(request["modules"]):
@@ -346,7 +397,8 @@ def main():
             destination = out.joinpath(*row["module"].split(".")).with_suffix(".olean")
             destination.parent.mkdir(parents=True, exist_ok=True)
             label = "module-" + str(index + 1)
-            command = [str(compiler), "--json", "-j1", "-M6144", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+            command = [str(compiler), "--json", "-j1", memory_flag, "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+                       "-Dprofiler=true", "-Dprofiler.threshold=20", "-Dtrace.profiler=true", "-Dtrace.profiler.threshold=20",
                        "--root=" + str(sources), "-o", str(destination), str(source)]
             require(invoke(command, sources, results, label, env, 300) == 0, "candidate module failed: " + row["module"])
             read_messages(results / (label + ".stdout.log"))
@@ -358,7 +410,7 @@ def main():
         guard.write_text(guard_text, encoding="utf-8")
         shutil.copyfile(guard, results / "AuditGuard.lean")
         write_json(results / "audit-requests.json", audit_requests)
-        command = [str(compiler), "--json", "-j1", "-M6144", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+        command = [str(compiler), "--json", "-j1", memory_flag, "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
                    "--root=" + str(sources), str(guard)]
         outcome["status"] = "research_audit_failed"
         require(invoke(command, sources, results, "axiom-audit", env, 300) == 0, "explicit type/axiom guard failed")
@@ -381,6 +433,7 @@ def main():
     finally:
         outcome["completed_at_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
         outcome["elapsed_seconds"] = round(time.monotonic() - STARTED, 3)
+        write_json(results / "resources-at-end.json", resource_snapshot())
         write_json(results / "result.json", outcome)
         rows = [sha(p.read_bytes()) + "  " + p.relative_to(results).as_posix()
                 for p in sorted(results.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"]

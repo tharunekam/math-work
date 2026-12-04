@@ -46,6 +46,91 @@
       "expected_type": "(\u2200 D : \u2115, \u2203 d : \u2115, D \u2264 d \u2227 \u2203 s t : \u2115, _root_.MathFleetW21Rule30.SpatialWitness d s t) \u2192 \u00ac \u2203 p : \u2115, 0 < p \u2227 \u2203 N : \u2115, \u2200 u : \u2115, N \u2264 u \u2192 _root_.Rule30.centerColumn (u + p) = _root_.Rule30.centerColumn u",
       "module": "W21Rule30.WitnessTransport",
       "name": "MathFleetW21Rule30.nonperiodic_of_unbounded_spatial_witnesses"
+    },
+    {
+      "expected_type": "\u2200 (n : \u2115) (a : \u2124 \u2192 Bool), _root_.MathFleetW21Rule30.evolve n (_root_.Rule30.step a) = _root_.MathFleetW21Rule30.evolve (n + 1) a",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.evolve_step"
+    },
+    {
+      "expected_type": "\u2200 (a b c : Bool), xor (xor a c) (xor b c) = xor a b",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.xor_common_right"
+    },
+    {
+      "expected_type": "\u2200 (a b c r s : Bool), xor (xor a (c || r)) (xor b (c || s)) = xor (xor a b) ((!c) && xor r s)",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.xor_rule_center"
+    },
+    {
+      "expected_type": "\u2200 (a b c : Bool), a && (b && c) = (b && a) && c",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.and_rotate"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} {i : \u2124}, a i = b i \u2192 xor (_root_.Rule30.step a i) (_root_.Rule30.step b i) = xor (xor (a (i - 1)) (b (i - 1))) ((!a i) && xor (a (i + 1)) (b (i + 1)))",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.step_diff_of_center_eq"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} (d : \u2115), 0 < d \u2192 _root_.MathFleetW21Rule30.InteriorAgrees a b d \u2192 xor (_root_.MathFleetW21Rule30.evolve d a 0) (_root_.MathFleetW21Rule30.evolve d b 0) = xor (xor (a (-(d : \u2124))) (b (-(d : \u2124)))) (_root_.MathFleetW21Rule30.rightGate d a && xor (a (d : \u2124)) (b (d : \u2124)))",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.two_boundary_identity"
+    },
+    {
+      "expected_type": "\u2200 {d : \u2115} {a : \u2124 \u2192 Bool}, a (d : \u2124) = true \u2192 _root_.MathFleetW21Rule30.rightGate (d + 1) a = false",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.rightGate_eq_false_of_first_black"
+    },
+    {
+      "expected_type": "\u2200 (a b : Bool), xor a b = true \u2194 a \u2260 b",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.xor_true_iff_ne"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} {d : \u2115}, 0 < d \u2192 _root_.MathFleetW21Rule30.InteriorAgrees a b d \u2192 _root_.MathFleetW21Rule30.rightGate d a = false \u2192 a (-(d : \u2124)) \u2260 b (-(d : \u2124)) \u2192 _root_.MathFleetW21Rule30.evolve d a 0 \u2260 _root_.MathFleetW21Rule30.evolve d b 0",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.two_boundary_ne_of_gate_false"
+    },
+    {
+      "expected_type": "\u2200 {a b : \u2124 \u2192 Bool} {d j : \u2115}, _root_.MathFleetW21Rule30.InteriorAgrees a b d \u2192 j < d \u2192 _root_.MathFleetW21Rule30.evolve j a 0 = _root_.MathFleetW21Rule30.evolve j b 0",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.interior_trace_agrees"
+    },
+    {
+      "expected_type": "(\u2200 D : \u2115, \u2203 d : \u2115, D \u2264 d \u2227 \u2203 s t : \u2115, _root_.MathFleetW21Rule30.ScreenedSpatialWitness d s t) \u2192 \u00ac \u2203 p : \u2115, 0 < p \u2227 \u2203 N : \u2115, \u2200 u : \u2115, N \u2264 u \u2192 _root_.Rule30.centerColumn (u + p) = _root_.Rule30.centerColumn u",
+      "module": "W21Rule30.TwoSidedWitness",
+      "name": "MathFleetW21Rule30.nonperiodic_of_unbounded_screened_witnesses"
+    },
+    {
+      "expected_type": "\u2200 (t h w r q : \u2124), -(t + r) \u2264 q \u2192 -w + r \u2264 q + h \u2192 q + h + 2 * (t + r + (q + h)) \u2264 -r \u2192 t + h + 4 * r \u2264 2 * w",
+      "module": "W21Rule30.FrontCertificateBound",
+      "name": "MathFleetW21Rule30.front_certificate_age_bound_int"
+    },
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u2200 (a b : Bool) (xs : List Bool), _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs \u2264 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (a :: b :: xs)",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.energy_prepend_two"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true] = [false, true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.step_three"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [false, true, true] = [true, false, true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.step_six"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true]) = [true, false] ++ [true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.two_step_prefix_extension"
+    },
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, xs.headD false = true \u2192 (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)).headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.no_uniform_strict_descent"
     }
   ],
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
@@ -53,9 +138,11 @@
   "full_target_proved": false,
   "mathematical_attribution": {
     "Lean_formalization": "W21; original mathematical criterion is not claimed as new",
+    "finite_front_age_limitation": "W21 pr_cleanup_audit arithmetic consequence of existing sponsor PR533 certificate hypotheses; no new witness construction.",
+    "local_energy_obstruction": "W21 claims_audit exact list-update counterexample and nonnegative parity-weighted-window obstruction; does not exclude restricted/history-dependent potentials.",
     "spatial_transport_and_criterion": "W09 released SPATIAL-WITNESSES-v1.md at 08b0a4c08c609e90d7d2331140a507ea4e5a695f"
   },
-  "milestone": "Canonical Lean formalization of released W09 spatial witness transport and the conditional criterion that unbounded actual-age witnesses imply full center-column nonperiodicity.",
+  "milestone": "Canonical Lean formalization of released W09 one- and two-boundary witness criteria, plus two explicit limitations of proposed witness/energy strategies.",
   "modules": [
     {
       "bytes": 4903,
@@ -66,10 +153,54 @@
       "module": "W21Rule30.WitnessTransport",
       "sha256": "1aba3cc983c87e08dbe40a78eb8a6372c547d5f15be7a9ed9035bf82f9f3aa48",
       "source_path": "WitnessTransport.lean"
+    },
+    {
+      "bytes": 6396,
+      "git_blob": "e157ecd23963d0a3cff6bf8398134ee57d733112",
+      "imports": [
+        "W21Rule30.WitnessTransport"
+      ],
+      "module": "W21Rule30.TwoSidedWitness",
+      "sha256": "96175e4892d389e49364acf1bde205e372609a5c30bfe58f6578975c035dfedb",
+      "source_path": "TwoSidedWitness.lean"
+    },
+    {
+      "bytes": 894,
+      "git_blob": "6d3c2e2220f9d03e74e1dd69ebe18126404a2907",
+      "imports": [
+        "FormalConjectures.Other.Rule30"
+      ],
+      "module": "W21Rule30.FrontCertificateBound",
+      "sha256": "048a032530f51e0783e4465ce1be897240bb581e4c09410122404a555080bf49",
+      "source_path": "forward/FrontCertificateBound.lean"
+    },
+    {
+      "bytes": 2896,
+      "git_blob": "e0fa92da2e69ab48f1d82684c4aeb6c1b432fb21",
+      "imports": [
+        "Mathlib"
+      ],
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "sha256": "eb26bc407ff5fe0c34375dd39fa316a8723638f645cc87afb4b4c8f7ff6a7b9a",
+      "source_path": "boundary/LocalEnergyObstruction.lean"
     }
   ],
   "official_oma_verdict": null,
   "packet_path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs",
+  "previous_attempt": {
+    "artifact_id": 15818511650,
+    "diagnostic": "Lean interpreter memory exception at -M6144; candidate exit -6, no theorem audit.",
+    "evidence_commit": "1a455e887c09e707997990339d829f7d2989b643",
+    "run_id": 47287661890,
+    "status": "research_compile_failed",
+    "zip_sha256": "fd7d5085d38f48c36cacac7ec22c5fa764cd7a776b03a64a6be8cbb5bf780bf4"
+  },
+  "resource_limits": {
+    "candidate_max_memory_mib": 12288,
+    "host_reserve_mib": 1536,
+    "import_probe_memory_mib": 6144,
+    "import_probe_timeout_seconds": 60
+  },
   "runtime": {
     "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
     "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
