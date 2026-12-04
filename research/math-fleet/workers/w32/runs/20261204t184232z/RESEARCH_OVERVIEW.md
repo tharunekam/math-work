@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:55:41Z.
+Updated: 2026-12-04T23:58:58Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -214,6 +214,10 @@ For every pair of n-point planar sets, the squared cross-distance spectrum S sat
 ## Formal sublinear target
 
 Four new Lean declarations under check convert a finite periodic covering of represented sums of squares into a bound for the canonical plane minimum. If such covers have arbitrarily small residue fractions, the minimum is o(n). The remaining unconditional inputs at this checkpoint are the finite prime-square sieve mask and divergence of reciprocal primes in the class 3 modulo 4. The requested root includes an additional square-root logarithm in the comparison function.
+
+## Integrated sieve and upstream classical estimate
+
+The complete direct sublinear sieve candidate now includes the prime-square divisibility predicate, the product of local residue capacities, divergence of reciprocal primes in the class 3 mod 4, and the transfer to F(n)=o(n). The official research compile remains pending. Upstream already has a stronger classical grid upper bound, credited to Javi Soto, at canonical commit `108b117b9cbc88fc4c76dbcf7fcb56b7370989c3`, file `proofs/Erdos661.erdos_661.variants.grid_upper_bound.lean`. The new positive target applies that counting estimate to highly unequal arithmetic masks and studies how close their sizes can be. The [varying quadratic base argument](audit/varying-quadratic-two-digit-obstruction.md) is recorded as an ordinary proof pending review of its remaining sieve details.
 
 ## Remaining research paths
 
