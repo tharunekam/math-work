@@ -1,0 +1,61 @@
+name: Erdős 647 w13 canonical helper replay
+on:
+  push:
+    branches: [research/math-fleet/w13]
+    paths:
+      - .github/workflows/w13-erdos647-research.yml
+      - research/math-fleet/workers/w13/runs/20261204T0600Z/ci/**
+      - research/math-fleet/workers/w13/runs/20261204T0600Z/lean/CanonicalShiftCertificate.lean
+permissions:
+  contents: read
+concurrency:
+  group: w13-erdos647-canonical-helpers
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the exact research checkpoint
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w13-erdos647-research.yml
+            /research/math-fleet/workers/w13/runs/20261204T0600Z/
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w13/runs/20261204T0600Z"
+          mkdir -p "$GITHUB_WORKSPACE/results/bootstrap"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/ci/elan-init.sh" | sha256sum --check | tee "$GITHUB_WORKSPACE/results/bootstrap/installer-check.log"
+          sh "$packet/ci/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$GITHUB_WORKSPACE/results/bootstrap/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$GITHUB_WORKSPACE/results/bootstrap/toolchain.log"
+      - name: Verify internal helpers and exact canonical type
+        shell: bash
+        run: |
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w13/runs/20261204T0600Z/ci/verify_canonical.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --results "$GITHUB_WORKSPACE/results"
+      - name: Preserve complete research verification receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w13-erdos647-research-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
