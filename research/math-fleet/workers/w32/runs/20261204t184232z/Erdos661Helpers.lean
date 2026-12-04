@@ -4872,3 +4872,87 @@ theorem minimalCrossDistances_64_le_28 :
   exact hcard ▸ minimalCrossDistances_le_list_palette 64 compact64A compact64B compact64S ha hb hab hs
 
 end Fleet661
+
+namespace Fleet661
+
+theorem int_sq_mod_four_parity (z : ℤ) : z^2 % 4 = z % 2 := by
+  let u := z / 2
+  by_cases he : z % 2 = 0
+  · have hz : z = 2*u := by dsimp [u]; omega
+    rw [hz]
+    have h : (2*u)^2 = 4*(u^2) := by ring
+    rw [h]
+    omega
+  · have hz : z = 2*u + 1 := by dsimp [u]; omega
+    rw [hz]
+    have h : (2*u+1)^2 = 4*(u^2+u)+1 := by ring
+    rw [h]
+    omega
+
+theorem integerSquaredDelta_mod_four_of_opposite (p q : ℤ × ℤ)
+    (hp : (p.1+p.2)%2 = 0) (hq : (q.1+q.2)%2 = 1) :
+    integerSquaredDelta p q % 4 = 1 := by
+  unfold integerSquaredDelta
+  rw [Int.add_emod, int_sq_mod_four_parity, int_sq_mod_four_parity]
+  omega
+
+/-- Select one checkerboard color in a closed disk, with its center given in
+doubled coordinates so the center may lie halfway between integer points. -/
+def integerDiskColor (box : Finset (ℤ × ℤ)) (c d R e : ℤ) : Finset (ℤ × ℤ) :=
+  box.filter fun p => (2*p.1-c)^2 + (2*p.2-d)^2 ≤ R ∧ (p.1+p.2)%2 = e
+
+theorem minimalCrossDistances_le_disk_odd_norms (n : ℕ) (box : Finset (ℤ × ℤ))
+    (c d R : ℤ)
+    (ha : n ≤ (integerDiskColor box c d R 0).card)
+    (hb : n ≤ (integerDiskColor box c d R 1).card) :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n ≤
+      (oddGaussianNormsUpTo R).card := by
+  classical
+  let A := integerDiskColor box c d R 0
+  let B := integerDiskColor box c d R 1
+  have hmem {p : ℤ × ℤ} {e : ℤ} (hp : p ∈ integerDiskColor box c d R e) :
+      (2*p.1-c)^2 + (2*p.2-d)^2 ≤ R ∧ (p.1+p.2)%2 = e :=
+    (Finset.mem_filter.mp hp).2
+  have hdis : Disjoint A B := by
+    apply Finset.disjoint_left.mpr
+    intro p hp hq
+    have he := (hmem (e := 0) hp).2
+    have ho := (hmem (e := 1) hq).2
+    omega
+  apply (minimalCrossDistances_le_integerCrossPalette n A B ha hb hdis).trans
+  apply Finset.card_le_card
+  intro z hz
+  obtain ⟨⟨p,q⟩,hpq,rfl⟩ := Finset.mem_image.mp hz
+  obtain ⟨hp,hq⟩ := Finset.mem_product.mp hpq
+  obtain ⟨hpR,hpe⟩ := hmem (e := 0) hp
+  obtain ⟨hqR,hqo⟩ := hmem (e := 1) hq
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_Icc.mpr ⟨?_,integerSquaredDelta_le_of_doubled_disk p q c d R hpR hqR⟩,
+    integerSquaredDelta_mod_four_of_opposite p q hpe hqo, p.1-q.1, p.2-q.2, rfl⟩
+  change 0 ≤ (p.1-q.1)^2+(p.2-q.2)^2
+  positivity
+
+def compact100A : List (ℤ × ℤ) :=
+  [(0, 0), (1, 1), (-1, 1), (0, 2), (1, -1), (2, 0), (-1, -1), (2, 2), (-2, 0), (0, -2), (1, 3), (3, 1), (-2, 2), (-1, 3), (2, -2), (3, -1), (-3, 1), (-2, -2), (0, 4), (1, -3), (3, 3), (4, 0), (-3, -1), (-1, -3), (2, 4), (4, 2), (-3, 3), (-2, 4), (3, -3), (4, -2), (-4, 0), (0, -4), (1, 5), (5, 1), (-4, 2), (-1, 5), (2, -4), (5, -1), (-3, -3), (4, 4), (-4, -2), (-2, -4), (3, 5), (5, 3), (-5, 1), (0, 6), (1, -5), (6, 0), (-5, -1), (-4, 4), (-3, 5), (-1, -5), (2, 6), (4, -4), (5, -3), (6, 2), (-5, 3), (-2, 6), (3, -5), (6, -2), (-4, -4), (5, 5), (-6, 0), (-5, -3), (-3, -5), (0, -6), (1, 7), (4, 6), (6, 4), (7, 1), (-6, 2), (-1, 7), (2, -6), (7, -1), (-6, -2), (-2, -6), (3, 7), (7, 3), (-5, 5), (-4, 6), (5, -5), (6, -4), (-6, 4), (-3, 7), (4, -6), (7, -3), (-7, 1), (0, 8), (1, -7), (8, 0), (-7, -1), (-1, -7), (2, 8), (8, 2), (-5, -5), (6, 6), (-6, -4), (-4, -6), (5, 7), (7, 5)]
+
+def compact100B : List (ℤ × ℤ) :=
+  [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 2), (2, 1), (-1, 2), (2, -1), (-2, 1), (0, 3), (1, -2), (3, 0), (-2, -1), (-1, -2), (2, 3), (3, 2), (-3, 0), (-2, 3), (0, -3), (1, 4), (3, -2), (4, 1), (-3, 2), (-1, 4), (2, -3), (4, -1), (-3, -2), (-2, -3), (3, 4), (4, 3), (-4, 1), (0, 5), (1, -4), (5, 0), (-4, -1), (-1, -4), (2, 5), (5, 2), (-3, 4), (4, -3), (-4, 3), (-2, 5), (3, -4), (5, -2), (-5, 0), (0, -5), (1, 6), (6, 1), (-5, 2), (-4, -3), (-3, -4), (-1, 6), (2, -5), (4, 5), (5, 4), (6, -1), (-5, -2), (-2, -5), (3, 6), (6, 3), (-4, 5), (5, -4), (-6, 1), (-5, 4), (-3, 6), (0, 7), (1, -6), (4, -5), (6, -3), (7, 0), (-6, -1), (-1, -6), (2, 7), (7, 2), (-6, 3), (-2, 7), (3, -6), (7, -2), (-5, -4), (-4, -5), (5, 6), (6, 5), (-6, -3), (-3, -6), (4, 7), (7, 4), (-7, 0), (0, -7), (1, 8), (8, 1), (-7, 2), (-1, 8), (2, -7), (8, -1), (-5, 6), (6, -5), (-6, 5), (-4, 7), (5, -6), (7, -4)]
+
+def compact100S : List ℤ :=
+  [1, 5, 9, 13, 17, 25, 29, 37, 41, 45, 49, 53, 61, 65, 73, 81, 85, 89, 97, 101, 109, 113, 117, 121, 125, 137, 145, 149, 153, 157, 169, 173, 181, 185, 193, 197, 205, 221, 225, 229, 233]
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 24000000 in
+theorem compact100_certificate :
+    100 ≤ compact100A.toFinset.card ∧ 100 ≤ compact100B.toFinset.card ∧
+    Disjoint compact100A.toFinset compact100B.toFinset ∧
+    (∀ p ∈ compact100A, ∀ q ∈ compact100B, integerSquaredDelta p q ∈ compact100S) ∧
+    compact100S.toFinset.card = 41 := by
+  decide
+
+theorem minimalCrossDistances_100_le_41 :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) 100 ≤ 41 := by
+  obtain ⟨ha,hb,hab,hs,hcard⟩ := compact100_certificate
+  exact hcard ▸ minimalCrossDistances_le_list_palette 100 compact100A compact100B compact100S ha hb hab hs
+
+end Fleet661

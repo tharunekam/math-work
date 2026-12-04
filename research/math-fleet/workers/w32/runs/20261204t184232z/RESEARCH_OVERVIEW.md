@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:39:19Z.
+Updated: 2026-12-04T23:42:02Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -198,6 +198,10 @@ A separate balanced [256-point witness](research/compact256-100.json) has exactl
 ## Sparse progressions without a common lattice
 
 If one color of size n is covered by at most n^(1/2−ε) finite arithmetic progressions of polynomial index length, an arbitrary second n-point color has some pin with Ω(n) distances to the first. Steps, orientations, holes and origins are independent; for parallel supporting lines this holds at every pin. See [the argument](audit/sparse-line-progression-pins.md) and [independent proof, including repeated supporting lines](audit/sparse-line-progression-pins-review.md). Separate [exact digit-role-swap computations](audit/gaussian-two-digit-balance-search.json) show that the large cross term creates many new distances in the sampled balanced Gaussian configurations with real quadratic radix. Neither result is a formal root proof.
+
+## Disk construction and squared-spectrum spacing
+
+The new Lean candidate bounds the exact plane minimum by the number of odd Gaussian norms up to R whenever a disk of squared radius R/4 with half-integral center holds n points of each parity. A separate finite candidate gives F(100)≤41. Verification is pending. An [independent ordinary argument](audit/squared-spectrum-progression-span.md) shows that if every cross squared distance lies in one arithmetic progression with L steps, then √((n−2)(m−2))≤πL, with no spatial diameter bound. [Two-scale digit balancing](audit/two-digit-norm-balancing.md) records the obstruction from mixed terms and the remaining growing quadratic-base case.
 
 ## Remaining research paths
 
