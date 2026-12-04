@@ -47,14 +47,3 @@ jobs:
           print("PROPOSAL_CHUNK_COUNT="+str((len(encoded)+2399)//2400))
           pathlib.Path("proposal.json").write_bytes(result)
           PY
-      - name: Preserve exact planner inputs and result
-        uses: actions/upload-artifact@v4
-        with:
-          name: w25-guarded-claim-proposal
-          path: |
-            ops.json
-            legacy.json
-            agent_claims.py
-            action.json
-            proposal.json
-          retention-days: 7
