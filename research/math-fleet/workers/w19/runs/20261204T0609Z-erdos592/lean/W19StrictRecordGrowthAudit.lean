@@ -1,0 +1,4 @@
+import W19StrictRecordGrowth
+#print axioms W19StrictRecordGrowth.mass_le_characterize
+#print axioms W19StrictRecordGrowth.strictly_increases
+#print axioms W19StrictRecordGrowth.linear

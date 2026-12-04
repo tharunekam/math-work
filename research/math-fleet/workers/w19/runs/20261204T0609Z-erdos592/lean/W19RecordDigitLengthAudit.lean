@@ -1,0 +1,7 @@
+import W19RecordDigitLength
+#print axioms W19RecordDigitLength.digits_length
+#print axioms W19RecordDigitLength.groups_le_blocks
+#print axioms W19RecordDigitLength.blocks_le_leaves
+#print axioms W19RecordDigitLength.digits_bound
+#print axioms W19RecordDigitLength.actual_bound
+#print axioms W19RecordDigitLength.trace_lengths

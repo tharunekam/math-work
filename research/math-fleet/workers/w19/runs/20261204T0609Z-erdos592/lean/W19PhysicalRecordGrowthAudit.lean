@@ -1,0 +1,3 @@
+import W19PhysicalRecordGrowth
+#print axioms W19PhysicalRecordGrowth.weight_bound
+#print axioms W19PhysicalRecordGrowth.cuts_grow

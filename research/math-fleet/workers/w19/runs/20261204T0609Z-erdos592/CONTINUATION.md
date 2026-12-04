@@ -280,6 +280,10 @@ W19OutsideTriangle.outsideTriangle now turns any genuine winning unmarked outsid
 
 Hosted run 47323050033 at source a9df08bf19b731612c86f6c87f5badd4443572b0 rebuilt 122 source and audit inputs, passed 126 commands, and returned all five requested root audits. The verified downloaded receipt and all nonempty streams are retained in verification/HOSTED_FIVE_ROOTS.json.
 
+## Original graph dichotomy and linearly growing full records
+
+W19ReducedRootDichotomy.heightThree gives a strict sequence within any infinite reservoir for which either Builder wins the original edge-avoidance game or a marked inside subpayoff wins and has a real 5/4-cut edge witness. W19OutsideOrdinal identifies the word carrier with the canonical ordinal. A Builder win still needs to be converted into a full independent copy. Independently, W19IncreasingRecordBarrier.increasing_records shows that when no fixed record wins, the stopping game and every splitting continuation can use the same sequence, with eventually pairwise-distinct exact records increasing under numerical subsequence embedding on both sides. The record weight grows by at least one per step on each such tail. For any matching genuine trace it is bounded by six times the number of left cuts plus two. This bound measures complexity; the underlying graph edges do not inherit the record order. W19OmegaDeepScene.shared_scene fixes a shared physical owner at any finite positive height before either marking and realizes all actual projected slots. The general game still needs simultaneous winning payoffs. The two open placeholders remain in Target.lean.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

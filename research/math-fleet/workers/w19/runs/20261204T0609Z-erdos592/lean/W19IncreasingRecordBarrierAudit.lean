@@ -1,0 +1,2 @@
+import W19IncreasingRecordBarrier
+#print axioms W19IncreasingRecordBarrier.increasing_records

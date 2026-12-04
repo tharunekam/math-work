@@ -1,0 +1,4 @@
+import W19ReducedRootDichotomy
+#print axioms W19ReducedRootDichotomy.reindex
+#print axioms W19ReducedRootDichotomy.general
+#print axioms W19ReducedRootDichotomy.heightThree
