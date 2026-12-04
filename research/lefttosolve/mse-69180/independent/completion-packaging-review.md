@@ -1,13 +1,13 @@
 # Independent assembly review for MSE 69180
 
-**The assembled pair preserves the four-conjunct Perkel statement and the source derivation of all three solid-contact conditions.** This review checked declaration bodies, certificate indices and finite coverage in the generated files. A full Lean kernel verdict for the assembled proof remains pending. W06 owns the original construction and geometric certificate.
+**The assembled pair preserves the four-conjunct Perkel statement and the source derivation of all three solid-contact conditions.** This review checked declaration bodies, certificate indices and finite coverage in the generated files. The preceding proof was rejected on attempt 3. The repaired proof below awaits its own kernel verdict. W06 owns the original construction and geometric certificate.
 
 | Reviewed item | Bytes | SHA-256 |
 | --- | ---: | --- |
 | [Statement](../submission/statements/mse-69180.lean) | 40,797 | `a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21` |
-| [Proof](../submission/proofs/mse-69180.lean) | 502,131 | `882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224` |
-| [Assembly manifest](../submission/assembly-manifest.json) | | `a4261bb13a1fe66d13af2f0bf94da9b45b9cecefef94365a1a0353415bfedf9d` |
-| [Assembler](../packaging/assemble_submission.py) | | `c92ce1b2441955cbeaec56fe06f083be99528d85352c84ca07cda69d88d0dcf7` |
+| [Proof](../submission/proofs/mse-69180.lean) | 502,167 | `36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50` |
+| [Assembly manifest](../submission/assembly-manifest.json) | | `8d3af46edf9197cac305d2b0bb48709c2090c67bd7ce112770332db376791e5b` |
+| [Assembler](../packaging/assemble_submission.py) | | `1205d06b5c77f38dccb3f6774dd16ea3a509add8c6e314d5402659170d648636` |
 
 ## Statement and proof partition
 
@@ -15,7 +15,9 @@ Reversing the catalogue’s 19 `String.ofList` character-list encodings reproduc
 
 The byte-level reversal below recovers the baseline on which an independent comparison accounted for 978 source declarations and variable commands across all 12 modules. It compared namespace-qualified declaration bodies after removing comments and resource-option lines, normalizing whitespace, and reversing the one string encoding. The output adds exactly two theorem declarations, the public `main` and `OMA.solution`. The latter imports the registered statement and proves its exact type with `exists_perkel_model`. Witness coordinates, labels, rods, world-space meshes, finite certificate tables and all source theorem proofs occur on the proof side. No source declaration was dropped. The proof introduces no `sorry`, `admit`, `axiom`, `unsafe` or `native_decide`. The assembler scopes `maxRecDepth` and `maxHeartbeats` to declarations in the affected proof components. The public statement has no resource-option setting.
 
-The final proof’s Git blob is `90b7bcaf38fe9eeec6c9d439ce88fcd8ea2561b9`. The independent reversal reproduced all 503,453 bytes of the previous proof (SHA-256 `4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a`) with three changes.
+The repaired proof’s Git blob is `a5913f6dd221050f621483fe421158dba166ea15`. Removing the single 36-byte line `set_option maxHeartbeats 2000000 in` immediately before the declaration of `Data.worldMeshes` reproduces the entire rejected 502,131-byte proof, SHA-256 `882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224`. The public statement and all 12 raw module digests match the preceding assembly. The repair increases only the elaboration budget for this one table literal.
+
+Starting from that preceding proof, the independent reversal reproduced all 503,453 bytes of the previous proof (SHA-256 `4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a`) with three changes.
 
 1. In the incident component, restore `private theorem` for 43 attachment leaves, 107 incident-row leaves and 43 coverage leaves. All 193 names, proposition types and proof bodies are identical.
 2. In the projection component, restore `private theorem` for 80 cache leaves and 76 coverage-row leaves. The 156 closed proofs keep the same types, proof bodies and indices. Both forms are private, proof-valued Lean declarations.
@@ -25,7 +27,9 @@ The same projection reversal independently reproduced the previous raw `Projecti
 
 ## Checker evidence
 
-The local official checker accepted compilation of the unchanged 40,797-byte statement. Its receipt explicitly calls for human review of the translation. The audit lists `sorryAx` for the prescribed statement placeholder. The separate incident-component run exited 0 on the original source `3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477`, taking 381.32 seconds and peaking at 3,274,912 KiB. It checks all 342 attachments and 855 shared-connector rod pairs. The assembled proof checker input digest equals the proof digest above. The first run stopped during prerequisite compilation with 23 MiB of workspace space available. The second returned the official verdict `fault` while building the required statement import. Neither run reached `OMA.solution`; its kernel conclusion and axiom audit remain pending. [First attempt diagnosis](../verification/official/attempt1/diagnosis.json) · [Second attempt verdict](../verification/official/attempt2/proofs.verdict.json) [Statement verdict](../verification/official/statements.verdict.json) · [Incident compiler receipt](../verification/incident-checks-compiler.json) · [Frozen proof input](../verification/official/proofs.sha256)
+The local official checker accepted compilation of the unchanged 40,797-byte statement. Its receipt explicitly calls for human review of the translation. The audit lists `sorryAx` for the prescribed statement placeholder. The separate incident-component run exited 0 on the original source `3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477`, taking 381.32 seconds and peaking at 3,274,912 KiB. It checks all 342 attachments and 855 shared-connector rod pairs. The first three runs used the 502,131-byte predecessor. The first run stopped during prerequisite compilation with 23 MiB of workspace space available. The second returned the official verdict `fault` while building the required statement import. Neither of those two runs reached `OMA.solution`. [First attempt diagnosis](../verification/official/attempt1/diagnosis.json) · [Second attempt verdict](../verification/official/attempt2/proofs.verdict.json) [Statement verdict](../verification/official/statements.verdict.json) · [Incident compiler receipt](../verification/incident-checks-compiler.json) · [Frozen proof input](../verification/official/attempt3/proofs.sha256)
+
+Attempt 3 reached the 502,131-byte predecessor with SHA-256 `882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224` and returned **rejected, does not compile** after 724.22 seconds. The checked declaration was `OMA.solution : type_of% @OMA.S_mse_69180.main`. The pinned checker was `271f40e28ba4df7fa86e8dcaac21c66f0147f7a4`, using Lean 4.33.1, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. A separate first-error run identifies the default 200,000-heartbeat limit during elaboration of the `Data.worldMeshes` literal at line 617. The official receipt’s truncated log shows later socket checks stuck on `witness.meshes`. The checker permits `propext`, `Classical.choice` and `Quot.sound` for proofs. It produced no axiom list for the rejected declaration. [Attempt 3 verdict](../verification/official/attempt3/proofs.verdict.json) · [First-error reproduction](../verification/official/attempt3/first-error.log)
 
 ## Evidence for each solid-contact condition
 

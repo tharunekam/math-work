@@ -79,6 +79,19 @@ def serialize_incident_leaves(text):
     return pattern.sub(lambda m: "private def " + m.group(1), text)
 
 
+def budget_world_mesh_literal(text):
+    """Elaborate the exact large literal within its measured local budget.
+
+    In the assembled import context, synthesizing pending metavariables for
+    the 2,502-vertex literal exceeds Lean's default 200,000 heartbeats. This
+    changes only the declaration's elaboration budget, not its value.
+    """
+    marker = "noncomputable def worldMeshes : Array (List GVec) :=\n"
+    if text.count(marker) != 1:
+        raise ValueError("the frozen world-mesh declaration boundary changed")
+    return text.replace(marker, "set_option maxHeartbeats 2000000 in\n" + marker, 1)
+
+
 gold = sources["GoldenCertificate"]
 gold_base = between(gold, "structure Golden where", "@[simp] theorem eval_zero")
 gold_sign = between(gold, "def Positive (x : Golden)", "def Nonnegative (x : Golden)")
@@ -167,7 +180,7 @@ statement = ("\n".join(external_imports) + "\n\n" + header +
              "    PerkelCertificate.SolidSafe m := by sorry\n\nend OMA.S_mse_69180\n")
 parts = dict(sources)
 parts.update(GoldenCertificate=proof_gold, PolytopeCertificate=proof_poly,
-             RawData=proof_data, ModelCertificate=proof_model, FinalCertificate=proof_final,
+             RawData=budget_world_mesh_literal(proof_data), ModelCertificate=proof_model, FinalCertificate=proof_final,
              IncidentChecks=serialize_incident_leaves(sources["IncidentChecks"]))
 proof = ("import OMAStatements.S_mse_69180\n" + "\n".join(external_imports) +
          "\n\n/-! Complete finite construction from the W06 checkpoint.\n" +
@@ -185,6 +198,7 @@ assert not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b", proof)
 manifest = {"publication_status": "held_for_earlier_signed_submission", "modules": {}, "artifacts": {},
             "packaging_transforms": ["fixed catalogue strings encoded as equal String.ofList character lists",
                 "module resource options scoped to each original declaration",
+                "the unchanged world-mesh literal has a declaration-local elaboration budget of 2000000 heartbeats",
                 "exactly 193 closed incident certificate leaves emitted as proof-valued private definitions, preserving names, types and proof bodies",
                 "definitions separated from witness data and all theorem proofs",
                 "all declarations nested in OMA.S_mse_69180"]}

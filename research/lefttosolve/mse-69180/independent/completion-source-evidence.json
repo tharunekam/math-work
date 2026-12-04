@@ -12,7 +12,7 @@
     "all_family_length_menu_values_in_2011": "unverified",
     "prior_submission_content": "unavailable to this reviewer",
     "publication": "hold for earlier submission",
-    "lean_or_upstream_acceptance": "Local official checker accepted compilation of the statement. The frozen incident component compiled. The full proof checker was started on the recorded hash. Canonical acceptance is unverified."
+    "lean_or_upstream_acceptance": "The statement and frozen contact component compiled. Earlier proof SHA 882f404c… was rejected. The replacement SHA 36a3eff6… has no recorded whole-proof verdict. Canonical acceptance remains unverified."
   },
   "queue_priority": {
     "source": "Coordinator reported a direct LeftToSolve submission lookup. No earlier source bytes were inspected in this review.",
@@ -274,10 +274,10 @@
   },
   "packaging_review": {
     "statement_sha": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
-    "proof_sha": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
-    "proof_bytes": 502131,
-    "assembler_sha": "c92ce1b2441955cbeaec56fe06f083be99528d85352c84ca07cda69d88d0dcf7",
-    "manifest_sha": "a4261bb13a1fe66d13af2f0bf94da9b45b9cecefef94365a1a0353415bfedf9d",
+    "proof_sha": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+    "proof_bytes": 502167,
+    "assembler_sha": "1205d06b5c77f38dccb3f6774dd16ea3a509add8c6e314d5402659170d648636",
+    "manifest_sha": "8d3af46edf9197cac305d2b0bb48709c2090c67bd7ce112770332db376791e5b",
     "reviewed_modules": {
       "GoldenCertificate": "981afba71bb1651f36590b387f13d692881833b7c3357ac17425cceb24032834",
       "ConvexCertificate": "9437ebd275661aaf068184c5d4ca72b12fea0c650a50c58ec818d213df95bd21",
@@ -368,7 +368,7 @@
       "trace": "Recovered exact earlier bytes by removing +kernel from 193 IncidentChecks decision proofs and restoring the two inferred array/index arguments to getElem!_pos.",
       "applies_after_recovering": "4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a"
     },
-    "proof_git_blob": "90b7bcaf38fe9eeec6c9d439ce88fcd8ea2561b9",
+    "proof_git_blob": "a5913f6dd221050f621483fe421158dba166ea15",
     "final_candidate_roundtrip": {
       "sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
       "bytes": 502131,
@@ -400,6 +400,16 @@
       "baseline_commit": "77587c9095f427342deab3c7b647438a75ab7ada",
       "result": "Reversing the 193 incident-leaf declaration kinds, 80 cache- and 76 row-leaf declaration kinds, and the coverByChunks disjunction bridge reproduced the full prior assembled file byte-for-byte. No other changes were needed. The declaration counts in this review are for the normalized baseline after this reversal.",
       "logic": "For each i < j in each of eight column intervals, verify PairCheck i j ∨ related witness i j. Given ¬related witness i j, the right disjunct is impossible, so resolve_right returns PairCheck i j."
+    },
+    "post_rejection_packaging_delta": {
+      "sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+      "bytes": 502167,
+      "git_blob": "a5913f6dd221050f621483fe421158dba166ea15",
+      "parent_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+      "parent_bytes": 502131,
+      "scope": "one 36-byte declaration-local heartbeat limit immediately before Data.worldMeshes",
+      "manifest_sha": "8d3af46edf9197cac305d2b0bb48709c2090c67bd7ce112770332db376791e5b",
+      "assembler_sha": "1205d06b5c77f38dccb3f6774dd16ea3a509add8c6e314d5402659170d648636"
     }
   },
   "compiler_evidence": {
@@ -427,11 +437,18 @@
       "coverage": "171 rods × 2 endpoint attachments and 855 shared-connector rod pairs"
     },
     "assembled_proof": {
+      "sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+      "bytes": 502167,
+      "git_blob": "a5913f6dd221050f621483fe421158dba166ea15",
+      "outcome": "pending targeted probe and full official proof verdict",
+      "change_from_rejected_attempt_3": "36-byte declaration-local maxHeartbeats 2000000 setting on worldMeshes; predecessor rejection applies only to predecessor SHA."
+    },
+    "superseded_assembled_proof": {
       "sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
       "bytes": 502131,
       "git_blob": "90b7bcaf38fe9eeec6c9d439ce88fcd8ea2561b9",
-      "outcome": "Official attempt 2 faulted during its prerequisite build. OMA.solution was not elaborated in this attempt. Whole-proof axiom and canonical acceptance remain pending.",
-      "official_checker_input_digest_record": "verification/official/proofs.sha256",
+      "outcome": "Official attempt 3 rejected these exact bytes: does not compile. No OMA.solution axiom audit was produced.",
+      "official_checker_input_digest_record": "verification/official/attempt3/proofs.sha256",
       "attempts": [
         {
           "attempt": 1,
@@ -451,6 +468,31 @@
           "receipt_sha256": "ad692abc5225c705d53d579d61d0fa8bdd6db9141bd323dc7d9f398e9cd2d9ac",
           "proof_elaboration_started": false,
           "proof_axiom_audit_produced": false
+        },
+        {
+          "attempt": 3,
+          "input_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+          "phase": "assembled proof elaboration",
+          "verdict": "rejected",
+          "reason": "does not compile",
+          "receipt": "verification/official/attempt3/proofs.verdict.json",
+          "receipt_sha256": "136317bf61f74b47efcb44f432f16f1e871abfb4f2bfbd73f6932c7af6a79af3",
+          "theorem": "OMA.solution",
+          "target": "type_of% @OMA.S_mse_69180.main",
+          "prerequisite": "statements/mse-69180.lean",
+          "proof_elaboration_started": true,
+          "proof_axiom_audit_produced": false,
+          "exit": 1,
+          "wall_seconds": 724.22,
+          "max_rss_kib": 3430024,
+          "checker_commit": "271f40e28ba4df7fa86e8dcaac21c66f0147f7a4",
+          "permitted_proof_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostic": "Separate first-error reproduction reached the 200,000-heartbeat default during worldMeshes literal elaboration at line 617, column 327. The truncated official log shows downstream undecidable Support expressions involving witness.meshes.",
+          "first_error_reproduction": "verification/official/attempt3/first-error.log"
         }
       ]
     }

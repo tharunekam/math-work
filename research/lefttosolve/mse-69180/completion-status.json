@@ -20,7 +20,7 @@
   },
   "scope": "Complete and preserve the already-started W06 geometric Lean certificate; reconcile or support the earlier filing before any publication. No duplicate submission or first-discovery claim.",
   "coordination_issue": "https://github.com/tharunekam/math-work/issues/73",
-  "formalization_status": "Ten exact component modules passed, including the complete incident-contact module. The unmodified official checker accepted compilation of the exact statement, pending human translation review. Full proof attempt 3 is checking the frozen submission after successful dependency preparation. Attempt 1 stopped for low disk before proof elaboration; attempt 2 returned an import-build fault caused by six absent pinned source files, which were restored before attempt 3.",
+  "formalization_status": "Ten exact component modules and the unchanged statement compilation passed. Official full-proof attempt 3 rejected the prior assembly after the worldMeshes literal exhausted its default elaboration budget. The new candidate adds only one declaration-local option before that unchanged literal. Exact byte review and pinned static lint passed. A targeted exact-import repair check passed, and official full-proof attempt 4 is running on SHA36a3eff6\u2026 . No final proof verdict, axiom audit or canonical acceptance is claimed.",
   "canonical_observation": {
     "commit": "4f4c6e8d48ea8bbde08411b30c4de59630b17daf",
     "observed_at": "2026-12-04T03:11:21.116982Z",
@@ -33,8 +33,8 @@
     "statement_reason": "the statement compiles; it now needs a human review of the translation",
     "statement_sha256": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
     "full_proof_verdict": null,
-    "full_proof_status": "running_attempt_3",
-    "frozen_proof_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+    "full_proof_status": "running_attempt_4",
+    "frozen_proof_sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
     "upstream_acceptance": false,
     "current_attempt_record": "verification/official/proofs.current-attempt.json",
     "previous_attempts": [
@@ -45,16 +45,25 @@
       {
         "path": "verification/official/attempt2",
         "disposition": "official_fault_during_import_build_missing_pinned_sources"
+      },
+      {
+        "path": "verification/official/attempt3",
+        "input_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+        "verdict": "rejected",
+        "reason": "does not compile",
+        "first_error": "Data.worldMeshes literal exhausted default 200000 maxHeartbeats during synthesize pending MVars; subsequent finite-decision errors cascade from the incomplete declaration"
       }
-    ]
+    ],
+    "repair_probe": "verification/official/attempt3/repair.json"
   },
   "performance_checkpoint": {
-    "proof_bytes": 502131,
-    "proof_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+    "proof_bytes": 502167,
+    "proof_sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
     "changes": "Preserved all 1909 range records and all 24681 signed separating assignments. Coverage uses the exact checked gap before computing incidence, with a proved disjunction-elimination bridge to the unchanged predicate. Closed finite leaves are proof-valued private definitions to serialize costly tactics under the default checker. The raw checked IncidentChecks source is preserved; its 193 leaf keyword changes occur only in packaging.",
     "verification_boundary": "Synchronous projection compilation stayed below 3 GiB but reached its 900-second diagnostic budget without a module result. The complete contact module passed in 381.32 seconds. Representative default-mode serialized and reordered checks passed. The exact assembled proof still requires its complete official verdict.",
     "data_fidelity": "verification/projection-encoding-fidelity.json",
-    "independent_packaging_review": "independent/completion-packaging-review.md"
+    "independent_packaging_review": "independent/completion-packaging-review.md",
+    "assembly_repair": "Exactly one 36-byte declaration-local set_option maxHeartbeats 2000000 in line before worldMeshes. All literal data, mathematical statements and proof bodies are unchanged from the prior candidate."
   },
   "statement_strengthening": "All six coefficients of every stored center are divisible by eight, so physical coordinates lie in Z[phi].",
   "static_lint": {
@@ -62,7 +71,7 @@
     "statement_ok": true,
     "proof_ok": true,
     "statement_sha256": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
-    "proof_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224"
+    "proof_sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50"
   },
   "independent_review": {
     "path": "independent/completion-source-review.md",
