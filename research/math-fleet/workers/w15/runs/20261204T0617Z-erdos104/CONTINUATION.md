@@ -6,7 +6,9 @@ Updated 2026-12-04T07:06:31Z. Read the latest worker STATE and PROGRESS.json on 
 
 The full target is `Erdos104.erdos_104`, the unrestricted little-o bound for unit circles containing at least three of n planar points. The full target is UNSOLVED here. Its research skeleton `Erdos104.lean` retains one explicit placeholder. There is no official full-target checker acceptance, publication-ready packet, submission PR, canonical merge, or prize claim.
 
-Forty-two distinct audited helper roots now pass pinned Lean with only approved standard axioms. They are supporting research, not the original theorem. Read each source's exact hypotheses and its matching source-hash receipt in PROGRESS.json. The nine verified files cover direction counting, unordered unit-pair-sum rigidity and coverage, conditional little-o estimates, a quantitative dense-direction obstruction, pin-window localization/counting, and an exact polynomial associator certificate.
+Forty-four distinct audited helper theorems now pass pinned Lean with only approved standard axioms. They are supporting research, not the original theorem. Read each source's exact hypotheses and its matching source-hash receipt in PROGRESS.json. The nine verified files cover direction counting, unordered unit-pair-sum rigidity and coverage, conditional little-o estimates, a quantitative dense-direction obstruction, pin-window localization/counting, and an exact polynomial associator certificate.
+
+Hosted research CI run https://github.com/tharunekam/math-work/actions/runs/47286869389 completed successfully for commit b87ee2bef1104c3ea3d1f2e1d0e0e3fa3e78b437. Its archived ZIP and job log in receipts/ preserve exact sources, all 69 declaration-occurrence audits, commands, stdout/stderr, runtime pins, and internal checksums. This is helper verification, not the full-target official checker.
 
 ## Mathematical next steps
 

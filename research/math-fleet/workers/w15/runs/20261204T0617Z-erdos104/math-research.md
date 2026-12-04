@@ -65,8 +65,10 @@ The positive-coordinate involution associated with a pin is
 \tag{2}
 \]
 
-It exchanges the squared coordinates of a counted blue pair. Its nonnegative
-domain is exactly `[0,r(h)]`, and its positive fixed point is `q(h)`.
+For the standing range `1 <= h < 2`, it exchanges the squared coordinates
+of a counted blue pair. Its nonnegative domain is exactly `[0,r(h)]`, and
+its positive fixed point is `q(h)`. The positivity statement is not asserted
+for arbitrary heights outside that range.
 
 ### Lemma 1: localization of a blue pair
 
@@ -249,7 +251,15 @@ projective group is the dihedral group of order six. Its normalized regular
 averaging operator `(lambda(A)+lambda(B))/2` has norm one: constants on this
 finite group are eigenvectors with eigenvalue one.
 
-Now compress the same two maps to squared coordinates `s>=0`. The second map
+For precision, let these Möbius maps act by permutations on the real
+projective line with counting measure. On its `ell^2` space let `U_1,U_2`
+be the two permutation operators, and let `P_+` project to `[0,infinity)`.
+The physical operator is `T_+ = P_+(U_1+U_2)P_+/2`; a fixed-point loop
+contributes one diagonal entry. This is a compression of the permutation
+representation, not literally of the six-dimensional regular representation.
+Both uncompressed norms equal one in this finite-group example.
+
+Now compress the two maps to squared coordinates `s>=0`. The second map
 has domain `J=[0,1/16]` and preserves `J`. The first map exchanges `J` with
 `K=[49/16,57/16]`, since
 
@@ -329,10 +339,14 @@ lower construction and global pair ceiling do not settle its little-o target.
 
 `PinAnnuli.lean` is the formal artifact for the center-elimination identity,
 physical-domain inequalities, fixed-point bound, and local window contact.
-The finite charging and bin-coloring arguments in Theorems 2 and 3 are proved
-in prose here; they have not yet been translated in full into Lean. The
-operator-norm example and limiting calculation are also prose/algebra
-results, not kernel-checked declarations. Exact Lean commands, versions,
+`PinWindowCounting.lean` now checks the complete abstract finite charging
+and colored counting arguments. `SeparatedPins.lean` now checks the concrete
+geometric specialization of Theorem 2, including fixed-pin/blue multiplicity
+via Mathlib two-circle intersection. The actual ratio-four bin construction
+and density extraction are still being formalized. The operator-norm example
+and limiting calculation remain prose/algebra results, not kernel-checked
+declarations. The independent mathematical review is saved separately in
+`independent-math-review.md`, with the exact prior text hashes it inspected. Exact Lean commands, versions,
 source digest, stdout, exit status and axiom audit belong in
 `receipts/pin-annuli.receipt.json` and its linked logs. This is a helper
 receipt, not an accepted upstream checker receipt for the original problem.

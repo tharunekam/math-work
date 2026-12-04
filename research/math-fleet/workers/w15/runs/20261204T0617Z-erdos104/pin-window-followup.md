@@ -46,8 +46,9 @@ For `k=2` and `|C|<=2M`, the exported theorem
 \]
 
 These are full finite counting theorems, with no asymptotic assumption. Their
-geometric specialization still needs to supply the windows and witnesses
-from `PinAnnuli.lean`, and the fixed-pin/blue multiplicity. The concrete
+geometric specialization is now supplied by `SeparatedPins.lean`, using
+`PinAnnuli.lean` for the window witness and Mathlib two-circle intersection
+for fixed-pin/blue multiplicity. The concrete
 ratio-four bin coloring is proved in prose in `math-research.md`; this file
 accepts the color map and its cardinality bound as hypotheses.
 
@@ -176,8 +177,10 @@ In (3), `a` and `b` first serve as pin-output parameters and later serve as
 blue-input parameters. They are equal numerical values in different roles.
 A pin with deficit `4*lambda*a` and a blue point with squared coordinate
 `4*lambda*a` are different geometric points on different supporting axes.
-Thus the certificate does not prohibit every Pasch configuration in the
-original circle-incidence hypergraph. It prohibits the specific four-contact
+For six distinct numerical labels, the pattern generally represents eight
+geometric points: five blue points and three pins. Thus the certificate
+does not prohibit every Pasch configuration in the original circle-incidence
+hypergraph. It prohibits the specific four-contact
 pattern with those two numerical identifications.
 
 To use it for a uniform budget, one still needs an argument showing that
