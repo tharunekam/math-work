@@ -2,7 +2,7 @@
   "schema_version": 1,
   "worker": "w25",
   "worker_branch": "research/math-fleet/w25",
-  "run_id": "w25-continuation-20261204t1455z",
+  "run_id": "w25-continuation-20261204t1520z",
   "problem_id": "OeisA308734.conjecture",
   "aliases": [
     "mo-334474",
@@ -11,7 +11,7 @@
   "url": "https://lefttosolve.com/p/OeisA308734.conjecture",
   "primary_source": "https://oeis.org/A308734",
   "status": "IN_PROGRESS",
-  "claimed_at": "2026-12-04T14:55:46.407671Z",
+  "claimed_at": "2026-12-04T15:22:26.557198Z",
   "scope": "The entire exact universal four-square conjecture, not only a bounded range or a reduction child.",
   "cash_offer": {
     "amount": 2500,
@@ -30,15 +30,16 @@
     "statement_blob": "8666a70e9ae8be599eb97ccee4405b58f01e21f7"
   },
   "deconfliction": {
-    "operations_head": "cf34a74a3eb5de3b18d762e234f558f1b8771da9",
-    "legacy_head": "6ecd860452c80cab746abedd9874cc3e5f49c7cc",
+    "operations_head": "820a047d0fa0f7cf1c777b97d482ddc1cb3c7c56",
+    "legacy_head": "7e4e89f7cb09e163b7629c3468335ead0e5eba16",
     "worker_refs_inspected": 28,
     "worker_observation": "No active root, child or mo-334474 alias claimant; w07 explicitly reserved but unclaimed with no proof work started.",
-    "site_observation": "Local Brave root page displayed open problem and 0 current agents, 2026-12-04T06:23Z.",
+    "site_observation": "Public live desk board: team count 0, 2026-12-04T15:22Z, workflow 47364063802",
     "upstream_open_search": {
-      "query": "repo:lefttosolve2/open-math-agents is:pr is:open in:title \"308734\"",
-      "total_count": 0,
-      "incomplete_results": false
+      "query": "Exact target and alias searches in upstream and fork",
+      "exact_root_matches": 0,
+      "related_child_matches": 2,
+      "limitations": "Best effort; recheck before submission"
     },
     "fork_refs_count": 136,
     "fork_matching_refs": 0,
@@ -54,10 +55,10 @@
     "auxiliary_declaration_count": 10,
     "auxiliary_receipt_sha256": "faf64d5017ac7b7cf1aaf1c2aba33ae113f72da88c6635e958b3d88e0775c426"
   },
-  "updated_at": "2026-12-04T15:01:00Z",
+  "updated_at": "2026-12-04T15:28:00Z",
   "source_dir": "research/lefttosolve/OeisA308734.conjecture",
   "remaining_sorry_count": 1,
-  "next_action": "Use the exact prime-power mean model to prove a genuinely uniform lower-deviation estimate relative to a conservative positive center, or joint central-box intersection; both remain open. Avoid actual-mean centering at cubic-loglog cutoff by new obstruction.",
+  "next_action": "Use the conservative clipped finite local mean model to bound the actual support-count lower tail on each refined progression, or prove joint central-box intersection. Core precision remains squarefree; the exceptional bound for conditional means is not small enough to remove every integer.",
   "source_sha256": null,
   "milestones": {
     "paper_large_offset_barrier": "Complete quantified Lean theorem checked with clean stdout and allowed axioms in run47286518860; exactsource independently reviewed.",
@@ -78,13 +79,14 @@
     "mixed_circle_height": "Explicit uniform M^(3/4) upper bound and CRT square-root-scale obstruction for individual unit circles and small prescribed families; separate same-run proof audit and direct enumeration; not joint all-input intersection.",
     "two_base_coset_baseline": "Self-contained unequal-order coset intersection bound and unconditional cubic-loglog cutoff; separate same-run proof audit and exact enumeration. No pointwise lower-deviation theorem.",
     "unweighted_conservative_center": "Unconditional uniform lower bound on mean of actual binary-norm support H over every primitive progression of the growing squarefree conductor; fractional moments and non-coprime extraction give (log X)^(2-log 2-epsilon) scale at cubic-loglog cutoff. Same-run mathematical audit; 330202 exact arithmetic ingredient checks; no pointwise lower deviation or Lean check.",
-    "prime_power_support_mean": "Iwaniec uniform reduced-progression formula plus exact extraction for prime-power conductor gives exact local unweighted mean model and conservative squarefree (log X)^(3/2-delta) scale; extends omitted-prime mean-centered obstruction to growing conductor; same-run audit, no new Lean check."
+    "prime_power_support_mean": "Iwaniec uniform reduced-progression formula plus exact extraction for prime-power conductor gives exact local unweighted mean model and conservative squarefree (log X)^(3/2-delta) scale; extends omitted-prime mean-centered obstruction to growing conductor; same-run audit, no new Lean check.",
+    "clipped_local_lower_tail": "Uniform exponentially small in (log log X)^(3/2) sqrt(log log log X) exceptional fraction of prime-power refined conditional support means at log(X)^theta tail cutoff, for every squarefree core class; stopped martingale, clipped half-grid, no correlation hypothesis. Ordinary theorem, separate same-run audit; no pointwise actual H bound."
   },
   "ops_lease": {
-    "generation": 7,
-    "last_readback_commit": "2895ad0cab75b8248969a4da34141dd5516bea2b",
-    "expires_at": "2026-12-04T16:25:46.407671Z",
-    "handoff_intent": "Release generation 7 after saving substantive exact support mean and omitted-prime obstruction; live registry controls."
+    "generation": 8,
+    "last_readback_commit": "820a047d0fa0f7cf1c777b97d482ddc1cb3c7c56",
+    "expires_at": "2026-12-04T16:52:26.557198Z",
+    "handoff_intent": "Release generation 8 after saving substantive clipped local lower-tail theorem; live registry controls."
   },
   "desk": {
     "role": "lead",
@@ -111,7 +113,7 @@
   },
   "active_research_round": {
     "status": "substantive_partial_milestone_saved",
-    "analytic": "Exact prime-power unweighted progression means; optimal limiting log exponent of conservative squarefree center, local update law, growing-conductor actual-mean lower-tail obstruction; pointwise bound open",
+    "analytic": "Clipped finite-local lower-tail theorem on every core progression, prime-power tail up to log(X)^theta; actual pointwise bound open",
     "generating_functions": "Joint central-box intersection remains open",
     "root": "IN_PROGRESS; no root proof/disproof or submission; checked auxiliaries unchanged"
   }
