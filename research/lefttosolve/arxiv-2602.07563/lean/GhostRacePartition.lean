@@ -75,9 +75,9 @@ theorem sums (k : ℕ) (b : C) (z : ℂ) (d : ℕ) (v : Board R C)
   constructor
   · unfold raw mixed
     rw [selectLevel F w x p hp d (fun _ => fullValue H w x z), recordEq F w x p hp d 0]
-    by_cases hd : (ghostColumns p).card=d <;> simp [hd]
+    by_cases hd : (ghostColumns p).card=d <;> simp [hd,H,w,x]
   · unfold increment
     rw [selectLevel F w x p hp d (fun q => recorded H w x z ((ghostColumns q).card+1))]
-    by_cases hd : (ghostColumns p).card=d <;> simp [hd]
+    by_cases hd : (ghostColumns p).card=d <;> simp [hd,H,w,x]
 
 end WastlundGhostRacePartition
