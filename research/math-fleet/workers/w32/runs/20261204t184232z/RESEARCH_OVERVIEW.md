@@ -165,6 +165,10 @@ The proposed five-declaration extension proves that an integral quotient of two 
 
 For two arbitrary positive-density masks in a square Gaussian lattice, a two-color sieve gives an actual classical-order distance lower bound, with constants depending only on the density. Unlike the fixed-period results, neither mask needs to be periodic or have bounded complexity. Independently translating the two parallel meshes is also covered. The construction for unequal sizes avoids this hypothesis by letting the smaller density vanish. A separate zero-palette inverse result identifies common Gaussian ideal cosets for near-extremal split-modulus masks. Run 22 kernel-checked the finite divisibility proof but reported one unused simplifier argument; its successor removes exactly that argument.
 
+## Matching the moderately unbalanced positive-density exponent
+
+For arbitrary square Gaussian masks with at least one fixed positive density, the two-cutoff sieve gives the matching loss exponent log(2)−1/2 on log log of the reciprocal smaller density, down to geometric-mean density C/log T. Its proof normalizes a finite product of middle-prime measures, uses bounded differences to control the distribution across all pins, and estimates the high-prime modes by the two-dimensional large sieve. This matches the dense-large-color construction in exponent rather than leading constant. The exact equal-cardinality unrestricted assertion remains open.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
