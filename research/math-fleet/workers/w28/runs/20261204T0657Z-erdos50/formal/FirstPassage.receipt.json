@@ -1,0 +1,49 @@
+{
+  "scope": "two integer first-crossing statements only",
+  "root_target": "Erdos50.erdos_50",
+  "official_root_verdict": null,
+  "status": "standalone_pinned_kernel_check",
+  "time_utc": "2026-12-04T08:37:48.261212+00:00",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_sha256": "ef02ca54c0d3748afb579be61b8dabd443c1f5c2deb01eed4fda46099b3aa632",
+  "source_git_blob": "17bb144107e7354615b17401b716e77c158bf853",
+  "parent_checkpoint": "db9f2478ac225518af54c8931288c38fe47dd798",
+  "source_path": "erdos50-research/formal/FirstPassage.lean",
+  "cwd": "/workspace/scratch/594793f51e18",
+  "original_command": [
+    "/workspace/scratch/594793f51e18/research-runtime/lean-4.33.1-linux/bin/lean",
+    "/workspace/scratch/594793f51e18/erdos50-research/formal/FirstPassage.lean"
+  ],
+  "original_exit": 0,
+  "original_stdout": "",
+  "original_stderr": "",
+  "guard_and_audit_suffix": "\nexample (A B N P Q U V : Int) :\n    ((A*N ≤ B*P) ∧ B*P*(Q-1)<A*N*Q ∧ (A*N*Q-B*P*(Q-1))*V<U*B*N*Q) ↔\n    (0≤B*P-A*N ∧ Q*(B*P-A*N)<B*P ∧ V*(B*P)<Q*(V*(B*P-A*N)+U*B*N)) :=\n  _root_.MathFleet.W28.FirstPassage.rational_crossing_strip A B N P Q U V\nexample (A B N P Q : Int) (one_le_Q : 1≤Q) (above : A*N≤B*P) :\n    A*N*Q-B*P*(Q-1)≤A*N :=\n  _root_.MathFleet.W28.FirstPassage.overshoot_le A B N P Q one_le_Q above\n#print \"W28_FIRST_PASSAGE_89b16f36563a3587d4b13bdf\"\n#print axioms _root_.MathFleet.W28.FirstPassage.rational_crossing_strip\n#print axioms _root_.MathFleet.W28.FirstPassage.overshoot_le\n",
+  "guarded_sha256": "ace396d2e3321d781092cda328782737b602936098a313a65e18dcbf0d87d709",
+  "command": [
+    "/workspace/scratch/594793f51e18/research-runtime/lean-4.33.1-linux/bin/lean",
+    "--json",
+    "--stdin"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"caption\":\"\",\"data\":\"W28_FIRST_PASSAGE_89b16f36563a3587d4b13bdf\",\"endPos\":{\"column\":6,\"line\":37},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":37},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'MathFleet.W28.FirstPassage.rational_crossing_strip' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":38},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":38},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'MathFleet.W28.FirstPassage.overshoot_le' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":39},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":39},\"severity\":\"information\"}\n",
+  "stderr": "",
+  "axioms": [
+    {
+      "name": "MathFleet.W28.FirstPassage.rational_crossing_strip",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathFleet.W28.FirstPassage.overshoot_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
