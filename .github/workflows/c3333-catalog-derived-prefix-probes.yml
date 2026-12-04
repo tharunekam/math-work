@@ -5,7 +5,7 @@ on:
       - verification/math-fleet/20261204-c3333-53e3f53c6189
     paths:
       - .github/workflows/c3333-catalog-derived-prefix-probes.yml
-      - verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-derived-prefix-probes-v2/**
+      - verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-derived-prefix-probes-v3/**
 permissions:
   contents: read
 concurrency:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     env:
-      PACKET: verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-derived-prefix-probes-v2
+      PACKET: verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-derived-prefix-probes-v3
       GIT_OPTIONAL_LOCKS: '0'
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-derived-prefix-probes-v2/
+            /verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-derived-prefix-probes-v3/
             /verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/certificates/c3333-catalog-review.tar.gz
       - name: Read the original three dependencies at the frozen source commit
         timeout-minutes: 3
