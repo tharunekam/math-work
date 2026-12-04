@@ -51,6 +51,8 @@ theorem cyclic_exact_table :
       cyclicCheck x y z u v w t = true →
         x = true ∧ y = true ∧ z = true ∧
         u = true ∧ v = true ∧ w = true ∧ t = false := by
-  decide +kernel
+  intro x y z u v w t
+  cases x <;> cases y <;> cases z <;> cases u <;> cases v <;>
+    cases w <;> cases t <;> decide +kernel
 
 end MathFleet.W33.MixedFourCube

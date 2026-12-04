@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T19:17:43.129901+00:00",
+  "recorded_at_utc": "2026-12-04T19:28:11.006664+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -19,8 +19,8 @@
     },
     {
       "kind": "disproved_route",
-      "result": "Single-vertex star optimality does not force nonpositive square defect, even at density above one half.",
-      "verification": "Explicit 124-edge Q6 witness; independent enumeration of all 240 squares and 4096 star replacements."
+      "result": "Positive square defect survives both all single-star moves (124edge witness) and all adjacent-two-star moves (126edge witness); neither witness is globally optimal.",
+      "verification": "Independent Python enumeration of4096 single-star and393216 adjacent-pair replacements. Both witnesses have D=1; Lean graph-level local optimality certificate pending."
     },
     {
       "kind": "lean_helpers",
@@ -31,6 +31,16 @@
       "kind": "mixed_four_set_loss",
       "result": "Exact finite charging inequality for three open and one closed root directions, with explicit earlier-defect multiplicities.",
       "verification": "Written proof;384local cases independently enumerated. Finite Boolean table Lean source prepared; general counting theorem not formalized."
+    },
+    {
+      "kind": "geodesic_rate_derivation",
+      "result": "limsup (M(n)/n!)^(1/n) \u2264 (6841/23328)^(1/3), approximately0.6643761413. M(n) counts maximal increasing antipodal path families in square-free cubes.",
+      "verification": "Ordinary finite counting and uniform-cutoff proof independently audited within this run; scalar SOS identity independently expanded. Full graph-counting and asymptotic Lean formalization incomplete. No literature-novelty or improved edge-density claim."
+    },
+    {
+      "kind": "verified_scalar_and_bridge",
+      "result": "The general coordinate-square iff C4-free criterion and exact71/11664 scalar lower bound are now kernel checked.",
+      "verification": "Run47407146074: CubeFaceBridge.lean and MixedScalar.lean both exit0 with only permitted axioms. This does not verify the full graph-counting/asymptotic argument."
     }
   ],
   "verifier": {
@@ -38,7 +48,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "two research files verified; corrected generic bridge and new certificates prepared",
+    "status": "four research sources checked; corrected graph/table and star interface prepared",
     "official_checked": false,
     "attempts": [
       {
@@ -64,8 +74,25 @@
         "allowed_axiom_audits": 11,
         "artifact_sha256": "a3b458f363e01ef6d4bdf0d8309ff8754ad6c55bc57737809ba4c43a42229f31",
         "receipt": "receipts/run-47405643834/result.json"
+      },
+      {
+        "run_id": 47407146074,
+        "commit": "c4b3f0205795369a05e8aa07188d971d85fe6e3d",
+        "status": "exploratory_compile_failed",
+        "compile_exit_codes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "allowed_axiom_audits": 16,
+        "artifact_sha256": "e7bf14559505d86d3872cdccf0bcbe016c2551487cfbf2d51b9d5ebf0bb91f79",
+        "receipt": "receipts/run-47407146074/result.json"
       }
-    ]
+    ],
+    "active_run": null
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {

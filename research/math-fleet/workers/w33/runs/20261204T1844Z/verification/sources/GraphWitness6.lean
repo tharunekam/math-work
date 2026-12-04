@@ -194,7 +194,7 @@ lemma pathValid_sound (v : Cube) (order : List (Fin 6))
   induction order generalizing v with
   | nil => exact ⟨.nil, rfl, rfl⟩
   | cons i order ih =>
-    change decide (witnessGraph.Adj v (flip v i)) && pathValid (flip v i) order = true at h
+    change (decide (witnessGraph.Adj v (flip v i)) && pathValid (flip v i) order) = true at h
     obtain ⟨he, hr⟩ := Bool.and_eq_true.mp h
     obtain ⟨p, hlen, hsupp⟩ := ih (flip v i) hr
     refine ⟨.cons (of_decide_eq_true he) p, ?_, ?_⟩
