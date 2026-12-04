@@ -61,10 +61,9 @@ private theorem power_residue (e : ℤ) :
     norm_num at hl ⊢
     exact hl
 
-/-- For every proposed period, one resonant slope puts all residues into a
-semicircle. A suitable translation then misses any strictly shorter closed arc. -/
-theorem semicircle_necessary {P ε : ℝ} (hP : 0 < P) (hh : blocks P ε) : 1/2 ≤ ε := by
-  by_contra! he
+/-- The dyadically resonant slope belongs to the prescribed octave. -/
+theorem resonant_slope_mem {P : ℝ} (hP : 0 < P) :
+    P / (2 : ℝ) ^ (Int.log 2 P) ∈ Icc (1 : ℝ) 2 := by
   let j := Int.log 2 P
   let d : ℝ := 2 ^ j
   have hd : 0 < d := zpow_pos (by norm_num) _
@@ -72,13 +71,21 @@ theorem semicircle_necessary {P ε : ℝ} (hP : 0 < P) (hh : blocks P ε) : 1/2 
   have hu : P < d * 2 := by
     simpa [d, j, zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)] using
       (Int.lt_zpow_succ_log_self (by decide : 1 < 2) P)
-  have hs : P / d ∈ Icc (1 : ℝ) 2 :=
-    ⟨(le_div_iff₀ hd).mpr (by linarith), (div_le_iff₀ hd).mpr (by linarith)⟩
+  exact ⟨(le_div_iff₀ hd).mpr (by linarith), (div_le_iff₀ hd).mpr (by linarith)⟩
+
+/-- Success at the single resonant slope already forces a half-period arc. -/
+theorem resonant_width {P ε : ℝ} (hP : 0 < P)
+    (hh : ∀ b : ℝ, ∃ (n : ℕ) (z : ℤ),
+      let y := (b + P / (2 : ℝ) ^ (Int.log 2 P) * pattern n) / P
+      (z : ℝ) ≤ y ∧ y ≤ (z : ℝ) + ε) : 1/2 ≤ ε := by
+  by_contra! he
+  let j := Int.log 2 P
+  let d : ℝ := 2 ^ j
+  have hd : 0 < d := zpow_pos (by norm_num) _
   let t := (max ε 0 + 1/2) / 2
-  have ht₀ : 0 < t := by dsimp [t]; linarith [le_max_right ε 0]
   have ht₁ : ε < t := by dsimp [t]; linarith [le_max_left ε 0]
   have ht₂ : t < 1/2 := by dsimp [t]; linarith [max_lt he (by norm_num : (0:ℝ) < 1/2)]
-  obtain ⟨n, z, hz, hzz⟩ := hh _ hs (P*t)
+  obtain ⟨n, z, hz, hzz⟩ := hh (P*t)
   let k : ℕ := 2 ^ n
   have hphase : (P*t + P/d * pattern n) / P = t + (2:ℝ) ^ (-j - (k:ℤ)) := by
     rw [zpow_sub₀ (by norm_num : (2 : ℝ) ≠ 0), zpow_neg, zpow_natCast]
@@ -91,6 +98,48 @@ theorem semicircle_necessary {P ε : ℝ} (hP : 0 < P) (hh : blocks P ε) : 1/2 
   have hb : (w:ℝ) < (z:ℝ) := by linarith
   have hb' : w < z := by exact_mod_cast hb
   omega
+
+/-- For every period, one resonant slope in the octave suffices. -/
+theorem semicircle_necessary {P ε : ℝ} (hP : 0 < P) (hh : blocks P ε) : 1/2 ≤ ε :=
+  resonant_width hP (hh _ (resonant_slope_mem hP))
+
+/-- Any real period and strictly shorter arc admit a missed translate at a rational
+slope. Boundedness allows the resonant-slope obstruction to survive perturbation. -/
+theorem rational_slope_escapes {P ε : ℝ} (hP : 0 < P) (he : ε < 1/2) :
+    ∃ s : ℚ, (s : ℝ) ∈ Icc (1 : ℝ) 2 ∧ ∃ b : ℝ, ∀ (n : ℕ) (z : ℤ),
+      ¬ ((z : ℝ) ≤ (b + (s : ℝ) * pattern n) / P ∧
+        (b + (s : ℝ) * pattern n) / P ≤ (z : ℝ) + ε) := by
+  let s₀ := P / (2 : ℝ) ^ (Int.log 2 P)
+  have hs₀ : 1 ≤ s₀ := (resonant_slope_mem hP).1
+  have hs₂ : s₀ < 2 := by
+    apply (div_lt_iff₀ (zpow_pos (by norm_num : (0 : ℝ) < 2) _)).mpr
+    simpa [zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0), mul_comm] using
+      (Int.lt_zpow_succ_log_self (by decide : 1 < 2) P)
+  let η := (1/2 - ε) / 2
+  have hη : 0 < η := by dsimp [η]; linarith
+  obtain ⟨q, hql, hqu⟩ := exists_rat_btwn
+    (lt_min hs₂ (lt_add_of_pos_right s₀ (mul_pos hP hη)))
+  have hD : 0 < (q : ℝ) - s₀ := sub_pos.mpr hql
+  have hsmall : (q : ℝ) - s₀ < P * η := by linarith [hqu.trans_le (min_le_right _ _)]
+  refine ⟨q, ⟨hs₀.trans hql.le, (hqu.trans_le (min_le_left _ _)).le⟩, ?_⟩
+  by_contra! hh
+  have hbad : 1/2 ≤ ε + η := by
+    apply resonant_width hP
+    intro b
+    obtain ⟨n, z, hl, hu⟩ := hh (b - ((q : ℝ) - s₀))
+    have ha : 0 ≤ pattern n := by dsimp [pattern]; positivity
+    have ha1 : pattern n ≤ 1 := by
+      change 1 / (2 : ℝ)^(2^n : ℕ) ≤ 1
+      exact div_le_one_of_le₀ (one_le_pow₀ (by norm_num)) (by positivity)
+    have hlR := (le_div_iff₀ hP).mp hl
+    have huR := (div_le_iff₀ hP).mp hu
+    refine ⟨n, z, (le_div_iff₀ hP).mpr ?_, (div_le_iff₀ hP).mpr ?_⟩
+    · change (z : ℝ) * P ≤ b + s₀ * pattern n
+      nlinarith [mul_nonneg hD.le (sub_nonneg.mpr ha1)]
+    · change b + s₀ * pattern n ≤ ((z : ℝ) + (ε + η)) * P
+      nlinarith [mul_nonneg hD.le ha]
+  dsimp [η] at hbad
+  linarith
 
 theorem sharp_single_arc (ε : ℝ) : (∃ P > 0, blocks P ε) ↔ 1/2 ≤ ε := by
   constructor
@@ -105,3 +154,5 @@ theorem sharp_single_arc (ε : ℝ) : (∃ P > 0, blocks P ε) ↔ 1/2 ≤ ε :=
 end Erdos120.SharpSemicircle
 
 #print axioms Erdos120.SharpSemicircle.sharp_single_arc
+
+#print axioms Erdos120.SharpSemicircle.rational_slope_escapes

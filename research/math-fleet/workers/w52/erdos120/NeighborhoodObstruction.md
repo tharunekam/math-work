@@ -61,3 +61,5 @@ $$
 $$
 
 Each exceptional point hits the holes on a translation set of measure at most $\varepsilon$. For the remaining arc, enlarging each hole arc on one side by $d$ gives translation measure at most $\varepsilon+md$. Hence $1\le(h+1)\varepsilon+md$, proving the bound. It applies to the stated period even when the mask also admits a smaller fundamental period. Its dependence on $\lambda$ supplements the period-independent obstruction in PeriodicObstruction.md.
+
+The Lean declaration `Erdos120.SharpSemicircle.rational_slope_escapes` now proves a stronger rational-slope obstruction for every positive real period. A sufficiently close rational approximation from above to the resonant slope preserves failure after using the slack between the proposed width and one half. Quantitative denominator and component bounds above are separate written arguments.
