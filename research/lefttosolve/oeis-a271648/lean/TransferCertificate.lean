@@ -8,6 +8,10 @@ namespace OeisA271648.Transfer
 set_option maxHeartbeats 0
 set_option maxRecDepth 16000
 
+private theorem combineIndex : ∀ i : State,
+    (4 * (24 * (i.val/96) + (i.val/4)%24) + i.val%4) % 370 = i.val := by
+  decide +kernel
+
 private theorem checked (i : State) : RowOK i := by
   have groups (g : Fin 4) (a : Fin 24) (o : Fin 4) :
       RowOK (blockState (24*g.val+a.val) o) := by
@@ -21,8 +25,7 @@ private theorem checked (i : State) : RowOK i := by
   let o : Fin 4 := ⟨i.val%4, by omega⟩
   have he : blockState (24*g.val+a.val) o = i := by
     apply Fin.ext
-    dsimp [blockState,endpoint,g,a,o]
-    omega
+    exact combineIndex i
   exact he ▸ groups g a o
 
 private theorem layer_zero (i : State) : accepting i = layer 0 i := (checked i).1
@@ -92,8 +95,6 @@ theorem propagated (t : Nat) (j : Fin 8) :
     change 3 * (walk (2*t) (basis j) 0 + walk (2*t) (basis (nextJet j)) 0) = _
     rw [mul_add, ih j, ih (nextJet j), ← poly_step]
     congr 1
-    push_cast
-    ring
 
 /-- Exact formula for accepted word counts of the explicit transfer matrix.
 The source conjecture additionally requires the permutation-word bijection. -/

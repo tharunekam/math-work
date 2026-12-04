@@ -1,5 +1,5 @@
 import MarkedStep
-import PermutationInverse
+import PermutationPrefix
 
 namespace OeisA271648.Marked
 

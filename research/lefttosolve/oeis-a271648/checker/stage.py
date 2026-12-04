@@ -21,6 +21,7 @@ if hashlib.sha256((source / 'Statement.lean').read_bytes()).hexdigest() != targe
 if manifest['mode'] == 'complete' and target['declaration'] not in manifest['declarations']:
     raise SystemExit('Final theorem omitted from complete audit')
 results.mkdir(parents=True, exist_ok=True)
+(results / 'Statement.lean').write_bytes((source / 'Statement.lean').read_bytes())
 names = []
 for entry in manifest['modules']:
     name = entry['name']
@@ -32,6 +33,16 @@ for entry in manifest['modules']:
         raise SystemExit('Source digest mismatch: ' + name)
     (formal / (name + '.lean')).write_bytes(data)
     (results / (name + '.lean')).write_bytes(data)
+if manifest.get('scope') == 'standalone_complete_target':
+    proof = (source / 'A271648Standalone.lean').read_bytes()
+    if names != ['A271648Standalone'] or manifest['mode'] != 'complete':
+        raise SystemExit('Invalid standalone module graph')
+    if not proof.startswith((source / 'Statement.lean').read_bytes()):
+        raise SystemExit('Standalone no longer begins with the exact frozen statement')
+    if [s for s in proof.decode().splitlines() if s.startswith('import ')] != ['import Mathlib']:
+        raise SystemExit('Standalone requires exactly one Mathlib import')
+    if len(proof) > 524288:
+        raise SystemExit('Standalone exceeds source size limit')
 declarations = manifest['declarations']
 if not declarations or len(declarations) != len(set(declarations)):
     raise SystemExit('Empty or repeated declaration list')

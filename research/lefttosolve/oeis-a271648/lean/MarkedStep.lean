@@ -249,15 +249,15 @@ private def emit (rf cf : ℕ → Bool) (t : ℕ) (s : Frame) (ok : Bool) : Opti
 private theorem emit_eq_some {rf cf : ℕ → Bool} {t : ℕ} {s : Frame} {ok : Bool} {d : Mark} :
     emit rf cf t s ok = some d ↔ ok = true ∧ GoodOpen rf cf t s ∧ d = markFrame rf cf t s := by
   let m := markFrame rf cf t s
-  let over : Bool := decide (3 < m.usedRows) || decide (3 < m.usedCols)
+  let overBudget : Bool := decide (3 < m.usedRows) || decide (3 < m.usedCols)
   let valid : Bool := decide (m.rows.length ≤ 4) && m.rows.all (fresh m.usedCols) &&
     m.cols.all (fresh m.usedRows)
-  have hg : GoodOpen rf cf t s ↔ over = false ∧ valid = true := by
-    simp [GoodOpen, over, valid, m, markFrame] <;> tauto
+  have hg : GoodOpen rf cf t s ↔ overBudget = false ∧ valid = true := by
+    simp [GoodOpen, overBudget, valid, m, markFrame] <;> tauto
   rw [hg]
-  change (if over then none else if ok then if valid then some m else none else none) =
-    some d ↔ ok = true ∧ (over = false ∧ valid = true) ∧ d = m
-  cases over <;> cases ok <;> cases valid <;> simp <;> exact eq_comm
+  change (if overBudget then none else if ok then if valid then some m else none else none) =
+    some d ↔ ok = true ∧ (overBudget = false ∧ valid = true) ∧ d = m
+  cases overBudget <;> cases ok <;> cases valid <;> simp <;> exact eq_comm
 
 private def shiftedPass (t : ℕ) (d e : Option ℕ) : Bool := shifted t d == shifted t e
 

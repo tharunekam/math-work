@@ -25,6 +25,13 @@ if (manifest.get('target') != expected_target or
         manifest.get('mode') not in {'development', 'complete'} or
         hashlib.sha256((root/'Statement.lean').read_bytes()).hexdigest() != expected_target['statement_sha256']):
     problems.append('Frozen source target binding mismatch')
+if manifest.get('scope') == 'standalone_complete_target':
+    proof = (root / 'A271648Standalone.lean').read_bytes()
+    if (names != ['A271648Standalone'] or manifest['mode'] != 'complete' or
+            not proof.startswith((root / 'Statement.lean').read_bytes()) or
+            len(proof) > 524288 or
+            [s for s in proof.decode().splitlines() if s.startswith('import ')] != ['import Mathlib']):
+        problems.append('Standalone frozen-statement or import binding mismatch')
 if manifest.get('mode') == 'complete' and expected_target['declaration'] not in manifest['declarations']:
     problems.append('Full theorem omitted from complete audit')
 if (root / 'A271648Audit.lean').read_bytes() != ('\n'.join(audit_source)+'\n').encode() or lines != expected_lines:
