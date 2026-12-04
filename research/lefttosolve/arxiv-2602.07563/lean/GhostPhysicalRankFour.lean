@@ -26,6 +26,7 @@ stated for the physical integral, without a recurrence assumption. -/
 theorem nonzero {m n : ℕ} (hm : 4 ≤ m) (hn : 4 ≤ n) (z : ℂ)
     (hz : ‖z‖ < ((m:ℝ)*n)/4) : registeredIntegralValue 4 m n z ≠ 0 := by
   obtain ⟨L,h0,ho,hd,hv⟩ := WastlundGhostH1Result.result 4 m n (by decide) hm hn z hz
+  change WastlundGhostH1Assembly.momentGF 4 m n z ≠ 0
   rw [← hv]
   exact WastlundRankFourDisk.r1_H2 m n hm hn z hz L h0 ho hd
 
