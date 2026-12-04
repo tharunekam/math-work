@@ -1,0 +1,31 @@
+import Init
+
+namespace W40Numerals
+
+abbrev Tape := Array (Array Nat)
+
+structure Cursor where
+  chunk : Nat := 0
+  buffer : Nat := 0
+  available : Nat := 0
+  deriving Inhabited
+
+private def takeBits (src : Tape) (s : Cursor) (n : Nat) : Option (Nat × Cursor) := do
+  if n ≤ s.available then
+    return (s.buffer % (2^n), { s with buffer := s.buffer / (2^n), available := s.available - n })
+  let row ← src[s.chunk / 16]?
+  let w ← row[s.chunk % 16]?
+  let want := n - s.available
+  return (s.buffer + (w % (2^want)) * (2^s.available),
+    ⟨s.chunk + 1, w / (2^want), 512 - want⟩)
+
+/-- Zero marks a conflict leaf. Nonzero symbols preserve the signed DIMACS split. -/
+def next (src : Tape) (_depth : Nat) (s : Cursor) : Option (Nat × Cursor) := do
+  let (tag, t) ← takeBits src s 1
+  if tag = 0 then return (0, t)
+  let (v, u) ← takeBits src t @@WIDTH@@
+  return (v + 2, u)
+
+@@TABLES@@
+
+end W40Numerals
