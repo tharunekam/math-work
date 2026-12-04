@@ -81,7 +81,8 @@ theorem incidents_sound
       simpa [isEnd,eq_comm] using hjv
     have hh := incident_covered_sound hrows
       (hcoverage j (List.mem_range.mpr j.isLt) i (List.mem_range.mpr i.isLt) hg v hjmem hiend)
-    simpa only [Set.inter_comm] using hh
+    intro x hx
+    exact hh ⟨hx.2, hx.1⟩
 
 end
 

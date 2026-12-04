@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
-"""Read-only use of the pinned shared Lean build, under its runtime lock."""
+"""Run the component compiler against the pinned Formal Conjectures project."""
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
-runtime = Path('/workspace/scratch/993f2fea07fd/lean-env')
-formal = runtime / 'formal-conjectures'
-paths = [str(p / '.lake/build/lib/lean') for p in (formal / '.lake/packages').iterdir()
-         if (p / '.lake/build/lib/lean').is_dir()]
-paths.extend([str(formal / '.lake/build/lib/lean'), str(Path(__file__).resolve().parent)])
-env = dict(os.environ, LEAN_PATH=':'.join(paths))
-lock = '/workspace/scratch/993f2fea07fd/resume-20261203T2156Z/tools/runtime_lock.sh'
-raise SystemExit(subprocess.run(['bash', lock, 'shared', str(runtime), '--',
-    str(runtime / 'lean-4.33.1-linux/bin/lean'), *sys.argv[1:]], env=env).returncode)
+
+source = Path(__file__).resolve().parent
+formal = Path(os.environ['OMA_FC']).resolve()
+build = Path(os.environ.get('PERKEL_BUILD', source)).resolve()
+compiler = os.environ.get('LEAN') or shutil.which('lean')
+if not compiler:
+    sys.exit('Set LEAN to the pinned Lean 4.33.1 executable.')
+packages = sorted((formal / '.lake/packages').iterdir())
+search = [build, source, formal / '.lake/build/lib/lean']
+search.extend(pkg / '.lake/build/lib/lean' for pkg in packages)
+env = dict(os.environ, LEAN_PATH=os.pathsep.join(str(path) for path in search if path.is_dir()))
+lock = os.environ.get('PERKEL_LEAN_LOCK', str(formal / '.lake/perkel-compiler.lock'))
+result = subprocess.run(['flock', '--exclusive', lock, compiler, *sys.argv[1:]], cwd=source, env=env)
+raise SystemExit(result.returncode)

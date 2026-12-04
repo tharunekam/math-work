@@ -93,7 +93,7 @@ private theorem graphRows_all : ∀ i ∈ List.range 57, GraphRow i := by
   intro i hi
   have hsplit : List.range 57 = (List.range' 0 4) ++ (List.range' 4 4) ++ (List.range' 8 4) ++ (List.range' 12 4) ++ (List.range' 16 4) ++ (List.range' 20 4) ++ (List.range' 24 4) ++ (List.range' 28 4) ++ (List.range' 32 4) ++ (List.range' 36 4) ++ (List.range' 40 4) ++ (List.range' 44 4) ++ (List.range' 48 4) ++ (List.range' 52 4) ++ (List.range' 56 1) := by decide
   rw [hsplit] at hi
-  simp only [List.mem_append] at hi
+  simp only [List.mem_append, or_assoc] at hi
   rcases hi with h0 | h4 | h8 | h12 | h16 | h20 | h24 | h28 | h32 | h36 | h40 | h44 | h48 | h52 | h56
   · exact graphRows_0 i h0
   · exact graphRows_4 i h4
@@ -164,7 +164,7 @@ private theorem rodChecks_all : ∀ i ∈ List.range 171, RodCertified witness i
   intro i hi
   have hsplit : List.range 171 = (List.range' 0 8) ++ (List.range' 8 8) ++ (List.range' 16 8) ++ (List.range' 24 8) ++ (List.range' 32 8) ++ (List.range' 40 8) ++ (List.range' 48 8) ++ (List.range' 56 8) ++ (List.range' 64 8) ++ (List.range' 72 8) ++ (List.range' 80 8) ++ (List.range' 88 8) ++ (List.range' 96 8) ++ (List.range' 104 8) ++ (List.range' 112 8) ++ (List.range' 120 8) ++ (List.range' 128 8) ++ (List.range' 136 8) ++ (List.range' 144 8) ++ (List.range' 152 8) ++ (List.range' 160 8) ++ (List.range' 168 3) := by decide
   rw [hsplit] at hi
-  simp only [List.mem_append] at hi
+  simp only [List.mem_append, or_assoc] at hi
   rcases hi with h0 | h8 | h16 | h24 | h32 | h40 | h48 | h56 | h64 | h72 | h80 | h88 | h96 | h104 | h112 | h120 | h128 | h136 | h144 | h152 | h160 | h168
   · exact rodChecks_0 i h0
   · exact rodChecks_8 i h8

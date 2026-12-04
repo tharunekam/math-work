@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Tactic.Linarith
 
 /-! Exact certificate arithmetic. A pair `(a,b)` denotes `a + b * φ`.
 No floating-point or native decision procedure is used in the proofs. -/
