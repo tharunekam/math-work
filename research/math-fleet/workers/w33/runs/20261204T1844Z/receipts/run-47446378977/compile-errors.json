@@ -1,0 +1,8 @@
+[
+  {
+    "source": "sources/CutReplacement.lean",
+    "line": 222,
+    "column": 10,
+    "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Function.update v i (!v i) i\nin the target expression\n  ((\u2211 k \u2208 I, if v k = true then 1 else 0) + if step v i i = true then 1 else 0) = bitWeight (step v i)\n\nn : \u2115\nv : Vtx n\ni : Fin n\nI : Finset (Fin n) := Finset.univ.erase i\nhe : (\u2211 k \u2208 I, if step v i k = true then 1 else 0) = \u2211 k \u2208 I, if v k = true then 1 else 0\nh1 : ((\u2211 k \u2208 I, if v k = true then 1 else 0) + if step v i i = true then 1 else 0) = bitWeight (step v i)\nh0 : ((\u2211 k \u2208 I, if v k = true then 1 else 0) + if v i = true then 1 else 0) = bitWeight v\n\u22a2 bitWeight (step v i) % 2 \u2260 bitWeight v % 2"
+  }
+]

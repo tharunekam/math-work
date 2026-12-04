@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T23:28:18.162678+00:00",
+  "recorded_at_utc": "2026-12-04T23:31:41.313840+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -311,6 +311,11 @@
       "kind": "diagonal_copy_and_unate_influence",
       "result": "Hypothetical positive surplus gives, for each fixed rectangle size s,t and u, positive probability over random disjoint labels and a root that the same s×t array of squares is empty at all 2^u diagonal roots. Interior-only edits of mutually separated fibers factor, so this does not yet give an exchange. Separately, if every directional indicator is unate, nρ−1≤2√(2(n−1)log(1/ρ)) and the density tends to zero.",
       "verification": "Ordinary proofs. Two-flip Jensen replication and the exact five-type influence slack coefficients cross-checked. No assertion that actual maxima are unate."
+    },
+    {
+      "kind": "verified_unrooted_square_count_energy",
+      "result": "The exact n·2^n+8(a0−a2opp) energy identity now uses the two genuine Nat counts, one canonical corner and ordered i<j per geometric square. The dimensional near-certificate inequality including the even-face error also passed. The separate replacement file failed at one rewrite.",
+      "verification": "39 raw checksums; 166 location-specific reports, 97 distinct checked targets, only approved standard axioms. No official root check."
     }
   ],
   "verifier": {
@@ -318,7 +323,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "run20 in progress",
+    "status": "run20 archived; single parity fix in run21",
     "official_checked": false,
     "attempts": [
       {
@@ -586,12 +591,26 @@
         "artifact_sha256": "98290c2327e27dbdbb57b45e75c400d26105e533100dca909c00c9dc5a0113fc",
         "status": "partial_pass_pair_correlation_canonical_count_failed",
         "receipt": "receipts/run-47445363268/result.json"
+      },
+      {
+        "run_id": 47446378977,
+        "commit": "6b10220f4f57c7ebb2a72c357ded3bb7c3775516",
+        "compile_exit_codes": [
+          0,
+          0,
+          1
+        ],
+        "allowed_axiom_audits": 166,
+        "distinct_accepted_declarations": 97,
+        "artifact_sha256": "05fe58eabb481fce0790374e9e1bf5684914c4d70c809009c0616109d758497e",
+        "status": "canonical_face_and_certificate_passed_cut_replacement_failed_one_parity_rewrite",
+        "receipt": "receipts/run-47446378977/result.json"
       }
     ],
-    "active_run": 47446378977,
-    "pending_request_sha256": "2efa843b7584207c467481c98bbde0272089f0bb138c9dbb1cc2b5344240e814"
+    "active_run": null,
+    "pending_request_sha256": "956958472875a8e4c3b8c33e11b96bbed8bfc95cfe204c2d8b4760aaeb14a34f"
   },
-  "remaining": "Unrestricted root open. Verified signed graph energy (run18) and separately the sign-pair bound (run19). Need to rule out a fixed positive global density surplus; testing canonical face counting repair and exact coordinate-cut replacement helpers.",
+  "remaining": "Canonical defect D is verified. A bound D₊=o(n²2ⁿ) along some true global maximizers would suffice; no such bound, or other proof excluding fixed positive mean surplus, is known here. See research/geodesics/ROOT_GAP_AND_VERIFIED_INPUTS.md.",
   "coordination": {
     "operations_lease_last_write": "c07126e5703e57c3ec7190252708651266db5e41",
     "site_exact_registration": true,

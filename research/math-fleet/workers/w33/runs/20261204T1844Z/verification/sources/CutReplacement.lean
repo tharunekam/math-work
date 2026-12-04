@@ -219,7 +219,8 @@ lemma bitWeight_parity_step (v : Vtx n) (i : Fin n) :
   change (∑ k ∈ I, if (step v i) k then (1 : ℕ) else 0) +
     (if (step v i) i then 1 else 0) = bitWeight (step v i) at h1
   change (∑ k ∈ I, if v k then (1 : ℕ) else 0) + (if v i then 1 else 0) = bitWeight v at h0
-  rw [he, OMA.R_Erdos86_erdos_86_R2.flip_self v i] at h1
+  have hbit : (step v i) i = !v i := OMA.R_Erdos86_erdos_86_R2.flip_self v i
+  rw [he, hbit] at h1
   cases hb : v i <;> simp [hb] at h0 h1 <;> omega
 
 lemma parity_classes_independent (x y : Vtx n) (h : (hypercube n).Adj x y) :
