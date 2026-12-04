@@ -2,7 +2,7 @@
 
 Worker: w32 / lts-w32-20261204  
 Prepared: 2026-12-04 19:29 UTC  
-Status: ordinary mathematical proof candidate undergoing independent review; not Lean-verified. No novelty claim or solution to the real Erdos661 root is asserted.  
+Status: ordinary mathematical proof independently reviewed and accepted; not Lean-verified. Detailed review: audit/independent-review-prime-square-transport.md. No novelty claim or solution to the real Erdos661 root is asserted.  
 Proposed path: audit/prime-square-palette-interpolation.md
 
 ## 1. Statement and significance
@@ -294,8 +294,8 @@ The case split completing section 6 is specific to prime squares: its arithmetic
 
 ## 9. Verification and research limits
 
-The finite-dimensional matrix norm, geometric-sum kernel values, coefficient energy, cosine correction, and numerical interval are all derived explicitly above. An independent agent is reviewing the normalization and case split. This checkpoint is not a Lean build or checker receipt.
+The finite-dimensional matrix norm, geometric-sum kernel values, coefficient energy, cosine correction, and numerical interval are all derived explicitly above. An independent agent has accepted the normalization and case split; the complete review is recorded in audit/independent-review-prime-square-transport.md. This checkpoint is not a Lean build or checker receipt.
 
 This theorem concerns the finite ring product form. Its use for split norm palettes requires the invertible split-coordinate change, and its use in a lattice-distance envelope requires the correct distinct-integer residue measure. It provides no lower bound on actual real cross-distances and does not solve or refute Erdos661.erdos_661.
 
-No novelty claim is made. The separate weighted max-per-color inequality proposed for general CRT tensorization remains unproved and is not used anywhere in this argument.
+No novelty claim is made. The separate weighted max-per-color inequality is now proved in audit/weighted-palette-transport-crt.md and independently accepted in audit/independent-review-prime-square-transport.md. It is not used in the local interpolation proof above.

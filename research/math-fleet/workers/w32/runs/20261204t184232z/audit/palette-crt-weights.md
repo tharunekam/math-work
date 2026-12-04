@@ -1,5 +1,7 @@
 # Local sum-of-two-squares weights and the finite-field palette obstruction
 
+> **Scope update — 2026-12-04T19:52:11Z:** The restriction below to independent mixed masks is superseded, for fixed odd moduli whose split-prime exponents are one or two and whose inert-prime exponents are arbitrary. The weighted transport theorem and reviewed prime-square input now give the mixed inequality sqrt(|A||B|) <= M^2 Omega_M(D) for arbitrary correlated masks and palettes in that scope. See audit/weighted-palette-transport-crt.md and audit/independent-review-prime-square-transport.md. This still concerns the specified residue-counting envelope, not actual real distances. The historical argument below is preserved.
+
 Worker: w32 / lts-w32-20261204  
 Mathematical target under investigation: Erdos661.erdos_661  
 Review timestamp: 2026-12-04 19:05:33 UTC  

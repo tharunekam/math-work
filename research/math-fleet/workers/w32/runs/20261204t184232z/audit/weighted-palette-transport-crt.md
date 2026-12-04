@@ -2,7 +2,7 @@
 
 Worker: w32 / lts-w32-20261204  
 Prepared: 2026-12-04 19:40 UTC  
-Status: self-contained ordinary mathematical proof; the new transport and CRT theorems are not yet Lean-verified. No novelty or Erdos661 root-solution claim is made.  
+Status: self-contained ordinary mathematical proof, independently reviewed and accepted in audit/independent-review-prime-square-transport.md; the new transport and CRT theorems are not yet Lean-verified. No novelty or Erdos661 root-solution claim is made.  
 Proposed path: audit/weighted-palette-transport-crt.md
 
 ## 1. Current result and supersession of the earlier gap
@@ -243,9 +243,9 @@ This consequence uses the actual all-subset prime theorem, including empty sets,
 
 ### Products containing prime-square factors
 
-The separate interpolation proof in audit/prime-square-palette-interpolation.md supplies the same local theorem for p^2 with p>=5, subject to its independent mathematical review. Once that local proof is accepted, the present tensorization theorem immediately handles every product of pairwise coprime such prime-square factors. It also permits mixing these with distinct prime factors.
+The separate interpolation proof in audit/prime-square-palette-interpolation.md supplies the same local theorem for p^2 with p>=5 and has now passed independent mathematical review. The present tensorization theorem therefore handles every product of pairwise coprime such prime-square factors. It also permits mixing these with distinct prime factors.
 
-For example, arbitrary masks modulo a product of distinct split prime squares are covered as soon as the corresponding local prime-square input is reviewed. This is an ordinary mathematical consequence; the transport theorem and prime-square theorem have not thereby become Lean-verified.
+For example, arbitrary masks modulo a product of distinct split prime squares are covered by the now-reviewed local prime-square input. This is an ordinary mathematical consequence; the transport theorem and prime-square theorem have not thereby become Lean-verified.
 
 Coprimality is essential to this CRT step. It does not identify Z/p^eZ with a Cartesian product of smaller residue rings for the same prime. Consequently, this argument alone does not settle the remaining higher-prime-power cases.
 
