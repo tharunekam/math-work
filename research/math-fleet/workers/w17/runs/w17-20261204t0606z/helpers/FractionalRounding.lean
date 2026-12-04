@@ -606,7 +606,7 @@ theorem zero_energy_direction_obstruction
     · exact add_nonneg (hu x) (mul_nonneg ht0 (hv x))
     · have htv := mul_le_mul_of_nonneg_right ht1 (hv x)
       linarith only [huv x, htv]
-  have hsum : (∑ x, u x + t * v x) = 1 / 2 := by
+  have hsum : (∑ x, (u x + t * v x)) = 1 / 2 := by
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, hsumv, htm]
     exact hsumu
   have hbad := hobs (fun x => u x + t * v x) hbound hsum

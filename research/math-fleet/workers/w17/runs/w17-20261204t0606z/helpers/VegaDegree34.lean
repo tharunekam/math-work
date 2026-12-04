@@ -3658,6 +3658,10 @@ theorem sparse_mask_of_cap_pair (w : V → ℝ) (hsum : (∑ z : V, w z) = 1)
       mass w I ≤ 1 / 2 ∧ 1 / 2 - mass w I ≤ w j ∧
       25 * Q (choose w I j) ≤ 1 := by
   obtain ⟨I, j, hj, hI, hc, hp⟩ := hpair
+  have hQ : ∀ f : V → ℝ, MathFleetVegaCap.Q f = Q f := by
+    intro f
+    rw [MathFleetVegaCap.Q_expansion, Q_expansion]
+  rw [hQ, hQ] at hp
   exact MathFleetVegaMasks.sparse_mask_of_pair w hsum Q I j hj hI hc (le_of_lt hp)
 
 theorem degree340025_sparse_mask (w : V → ℝ)
