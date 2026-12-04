@@ -14,6 +14,8 @@ on:
       - research/math-fleet/workers/w38/runs/20261204-erdos30/lower/DisplacementPlateau.lean
       - research/math-fleet/workers/w38/runs/20261204-erdos30/ci/ResearchGuard.lean
       - research/math-fleet/workers/w38/runs/20261204-erdos30/ci/check_research.py
+      - research/math-fleet/workers/w38/runs/20261204-erdos30/upper/MissingDifferenceLocalizer.lean
+      - research/math-fleet/workers/w38/runs/20261204-erdos30/lower/SingerBoundary.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,6 +50,9 @@ jobs:
       - name: Get pinned Mathlib dependencies
         working-directory: formal
         run: lake exe cache get
+      - name: Build pinned Sidon definitions
+        working-directory: formal
+        run: lake build FormalConjecturesForMathlib.Combinatorics.Basic
       - name: Check exact sources and axiom closure
         shell: bash
         run: |

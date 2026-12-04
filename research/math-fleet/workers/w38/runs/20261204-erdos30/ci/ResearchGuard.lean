@@ -5,6 +5,8 @@ import InvolutionCubicOrbit
 import DisplacementPlateau
 import SpatialGramIdentity
 import WindowCorrelation
+import MissingDifferenceLocalizer
+import SingerBoundary
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -61,3 +63,20 @@ import WindowCorrelation
 #print axioms W38.SingerWindows.translatedColumn_card
 #print axioms W38.SingerWindows.translatedColumn_pair
 #print axioms W38.SingerWindows.perfect_difference_window_correlation
+
+#print axioms W38.MissingDifferenceLocalizer.lag_start_unique
+#print axioms W38.MissingDifferenceLocalizer.pairStatistic_boolean
+#print axioms W38.MissingDifferenceLocalizer.missing_localizer_eq_square
+#print axioms W38.MissingDifferenceLocalizer.affine_localizer_nonneg
+#print axioms W38.MissingDifferenceLocalizer.eval_occurrence
+#print axioms W38.MissingDifferenceLocalizer.eval_affinePoly
+#print axioms W38.MissingDifferenceLocalizer.edge_square_conserved
+#print axioms W38.MissingDifferenceLocalizer.occurrence_square_conserved
+#print axioms W38.MissingDifferenceLocalizer.cubic_square_eq_quartic_moment
+#print axioms W38.MissingDifferenceLocalizer.negative_quartic_forbids_extension
+#print axioms W38.MissingDifferenceLocalizer.no_normalized_sos_certificate
+
+#print axioms W38.SingerBoundary.eq_or_endpoints
+#print axioms W38.SingerBoundary.closed_period_isSidon
+#print axioms W38.SingerBoundary.adjoin_period_isSidon
+#print axioms W38.SingerBoundary.card_add_one_le_maxSidonSubsetCard
