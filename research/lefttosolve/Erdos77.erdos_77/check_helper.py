@@ -16,8 +16,10 @@ parser.add_argument('source', type=Path)
 parser.add_argument('--timeout', type=int, default=1200)
 parser.add_argument('--search-path', type=Path, action='append', default=[],
                     help='Private directory of previously checked dependency oleans (repeatable)')
+parser.add_argument('--output', type=Path,
+                    help='Optional private .olean output for later module imports')
 args = parser.parse_args()
-source = args.source
+source = args.source.resolve()
 source_bytes = source.read_bytes()
 log = source.with_suffix('.log')
 config = json.loads(Path('toolchain/environment.json').read_text())
@@ -26,7 +28,12 @@ env = os.environ.copy()
 env['LEAN_PATH'] = os.pathsep.join(
     [str(path.resolve()) for path in args.search_path] + [config['direct_lean_path']])
 env.pop('LEAN_SRC_PATH', None)
-command = [lean, '-j1', '-DwarningAsError=true', '--json', str(source)]
+command = [lean, '-j1', '-DwarningAsError=true', '--json']
+olean_output = args.output.resolve() if args.output else None
+if olean_output is not None:
+    olean_output.parent.mkdir(parents=True, exist_ok=True)
+    command.extend(['-o', str(olean_output)])
+command.append(source.name)
 lean_version = subprocess.check_output([lean, '--version'], text=True).strip()
 roots = {
     'upstream_commit': Path(config['upstream_root']),
@@ -46,7 +53,7 @@ begin = time.monotonic()
 timed_out = False
 with log.open('w') as output:
     process = subprocess.Popen(command, stdout=output, stderr=subprocess.STDOUT,
-                               env=env, start_new_session=True)
+                               env=env, cwd=source.parent, start_new_session=True)
     try:
         code = process.wait(timeout=args.timeout)
     except subprocess.TimeoutExpired:
@@ -97,7 +104,7 @@ accepted = (code == 0 and not timed_out and source_unchanged and not warnings
 receipt = {
     'scope': 'Development helper check only; not a solution of Erdos77.erdos_77.',
     'command': command,
-    'cwd': str(Path.cwd()),
+    'cwd': str(source.parent),
     'LEAN_PATH': env['LEAN_PATH'],
     'started_utc': started,
     'elapsed_seconds': time.monotonic() - begin,
@@ -116,6 +123,8 @@ receipt = {
     'warnings': warnings,
     'errors': errors,
     'accepted_helpers': accepted,
+    'olean_sha256': (hashlib.sha256(olean_output.read_bytes()).hexdigest()
+                     if accepted and olean_output is not None else None),
 }
 source.with_suffix('.receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
 print(json.dumps(receipt, indent=2), flush=True)

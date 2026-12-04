@@ -26,7 +26,10 @@ All sources below have independent fresh Lean checks with source hashes and comp
 
   `N*(N-1)^q ≤ 2^(q-1)*(2*(R(s,k)-1)*N^q + choose(N,s)*(R(k-s,k)-1)^q)`.
 
-- `MixedPins.Checkpoint2.lean`: opposite-color pinning reduces both Ramsey targets, and exact q=1 arbitrary-family/clique-family incidence identities give a closed smaller-diagonal upper bound. Overlapping pins have empty mixed common neighborhood. Higher-q identities remain in development; consult later checkpoints.
+- `MixedPins.Checkpoint3.lean`: opposite-color pinning reduces both Ramsey targets, and exact q=1 and higher-q incidence identities connect mixed common neighborhoods to local clique counts. Both ordered-tuple identities hold at q=0 as well. The component is freshly verified.
+- `MixedMoments.Checkpoint1.lean`: the closed finite recurrence with B=R(k-s)-1, plus the sharper A*N*(N-1)^q degree term for q>0. All generic incidence and deletion hypotheses are discharged.
+- `ExtensionPatterns.lean`: exact arbitrary-neighbor-set extension characterization, local assignment-cover theorem, and universal no-larger-graph wrapper.
+- `PatternCover.lean`: a finite uniform-family cover of all assignments requires at least 2^n sets across both families, including n=0.
 - `RamseyCertificate.Checkpoint1.lean`: a reusable finite numerical certificate derived from the closed moment inequality, together with the explicit test instance `R(3) ≤ 6`. It has a fresh successful receipt.
 - `CriticalCover.Checkpoint1.lean`, SHA256 `ed00db805f69117cf2c2d425ec4a3443cf77912f125f152a3e5b8895324d96c1`: actual critical-graph coverage, `2N ≤ n*(red n-cliques + blue n-cliques)`, and the stronger `2*ceil(N/n)` count when n>0, where N=R(n+1)-1.
 
@@ -38,7 +41,7 @@ The checked helpers use only `propext`, `Classical.choice`, and `Quot.sound`, wi
 
 `independent_review.md` checks endpoint hypotheses and proposes mixed-color pins. A red s-clique S and blue s-clique T have a mixed common neighborhood of size at most `R(k-s,k-s)-1`. There is an exact incidence identity between these neighborhoods and the product of local red/blue clique counts. Critical coverage gives a lower bound, but the elementary upper bound on the mixed pair census is much too weak. Formalizing the exact identity and finding a useful weighted census estimate are substantive next tasks.
 
-The numerical certificate and its R(3)≤6 instance are complete. Parallel work continues on (1) mixed-pin bounds and exact higher-moment incidence identities, (2) the finite mixed-moment deletion recurrence, and (3) analysis of weighted pin censuses and the limits of local saturation. Read later commits and STATE before duplicating these assignments.
+The numerical certificate, complete mixed-pin identities, mixed-moment recurrence, extension interface, and abstract pattern-cover count are now freshly verified. The final SaturationCensus integration gate is running. Read later commits and STATE before duplicating that check. BiasedExtension.md contains a reviewed, as yet unformalized strengthening by nonuniform assignment labels; it remains a census lower bound and does not resolve the distant-scale gap.
 
 `MixedPinsAnalysis.md`, independently reviewed in `MixedPins.analysis-review.md`, gives stronger counterexamples to candidate entropy and clique-extension estimates. The large random examples have full both-color vertex coverage, balanced degrees, and a small near-maximum clique census, but are proved one-vertex extendable. The grid example is locally extension-saturated, but not at maximum possible Ramsey order. These distinctions are essential: neither example disproves an estimate specifically about exact maximum-order critical graphs. This note is a written mathematical argument, not a Lean theorem.
 

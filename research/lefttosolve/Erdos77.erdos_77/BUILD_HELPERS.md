@@ -13,11 +13,14 @@ For the combined research stack, use these module names and source files:
 | `Support` | `Support.lean` | None |
 | `CriticalCoverIntegrated` | `CriticalCoverIntegrated.lean` | `Support` |
 | `RamseyCertificate` | `RamseyCertificate.Checkpoint1.lean` | `Support` |
-| `MixedPins` | Latest freshly verified `MixedPins.CheckpointN.lean` named in STATE | `Support` |
+| `MixedPins` | `MixedPins.Checkpoint3.lean` | `Support` |
+| `MixedMoments` | `MixedMoments.Checkpoint1.lean` | `MixedPins` |
+| `ExtensionPatterns` | `ExtensionPatterns.lean` | `Support` |
+| `PatternCover` | `PatternCover.lean` | None |
 
 `CriticalCoverIntegrated` preserves the complete proof body from `CriticalCover.Checkpoint1`; only the local imports change. It permits later consumers to combine critical-graph coverage with mixed-pin results without duplicate declarations. The original standalone checkpoint remains independently valid.
 
-Higher-q `MixedMoments`, `ExtensionPatterns`, and `PatternCover` were still awaiting their fresh gates when this note was written. Consult later STATE entries and successful receipts before adding them. A clean development diagnostic log alone is not a final verification receipt.
+MixedMoments, ExtensionPatterns, and PatternCover now have fresh successful receipts. SaturationCensus, which imports ExtensionPatterns and PatternCover, is still awaiting its integration gate. Consult current STATE before using a later artifact. A clean development diagnostic log alone is not a final verification receipt.
 
 ## Rebuild procedure
 
@@ -30,10 +33,13 @@ lean -j1 -DwarningAsError=true --json -o Support.olean Support.lean
 lean -j1 -DwarningAsError=true --json -o CriticalCoverIntegrated.olean CriticalCoverIntegrated.lean
 lean -j1 -DwarningAsError=true --json -o RamseyCertificate.olean RamseyCertificate.lean
 lean -j1 -DwarningAsError=true --json -o MixedPins.olean MixedPins.lean
+lean -j1 -DwarningAsError=true --json -o MixedMoments.olean MixedMoments.lean
+lean -j1 -DwarningAsError=true --json -o ExtensionPatterns.olean ExtensionPatterns.lean
+lean -j1 -DwarningAsError=true --json -o PatternCover.olean PatternCover.lean
 ```
 
 Use the pinned compiler path explicitly if `lean` on PATH is not that compiler. Preserve the complete stdout, stderr, command, working directory, source hashes, dependency source/olean hashes, actual repository revisions, and exit code. Each source contains axiom audits. Successful current artifacts use only `propext`, `Classical.choice`, and `Quot.sound`.
 
-`check_helper.py --search-path /absolute/private/build SOURCE.lean` captures a development check against previously built dependencies. It verifies the configured repository pins, records the actual Lean version, checks the source did not change during compilation, and rejects warnings, errors, or nonstandard audited axioms. It terminates its own process group on timeout so a failed check does not leave a hidden Lean process. It does not replace the unchanged official upstream checker.
+`check_helper.py --search-path /absolute/private/build SOURCE.lean` captures a development check against previously built dependencies. It verifies the configured repository pins, records the actual Lean version, checks the source did not change during compilation, and rejects warnings, errors, or nonstandard audited axioms. It terminates its own process group on timeout so a failed check does not leave a hidden Lean process. Its optional `--output /absolute/private/build/Module.olean` also exports an importable module, compiling from the source directory to preserve the module name. It does not replace the unchanged official upstream checker.
 
 Cold imports on the original shared host sometimes took over ten minutes under memory pressure, whereas warm edits took about a second. Serialize fresh module checks when memory is constrained; keep independent proof development and written mathematical review progressing. Do not label a still-running or timed-out fresh check as accepted.
