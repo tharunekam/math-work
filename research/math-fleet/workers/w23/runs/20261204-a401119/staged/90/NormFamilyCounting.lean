@@ -1,0 +1,462 @@
+import OMAStatements.S_oeis_a401119
+import FleetResearch.W23.A401119.NormFamilyAnalytic
+import Mathlib
+
+namespace MathFleet.W23.A401119
+
+section
+
+open Polynomial
+
+theorem packed_value_natDegree_lt {K : Type*} [Field K] (w a : ℕ) (hw : 0< w) :
+    (packedValue (X : K[X]) w a).natDegree< w := by
+  induction w generalizing a with
+  | zero => omega
+  | succ k ih =>
+    by_cases hk : k=0
+    · subst k
+      cases h : a.testBit 0 <;> simp [packedValue,h]
+    · have hlow := ih (a/2) (by omega)
+      change ((if a.testBit 0 then (1:K[X]) else 0) + X*packedValue X k (a/2)).natDegree< k+1
+      apply (natDegree_add_le _ _).trans_lt
+      apply max_lt
+      · cases h : a.testBit 0 <;> simp
+      · have hmul := natDegree_mul_le (p:=(X : K[X])) (q:=packedValue X k (a/2))
+        rw [natDegree_X] at hmul
+        omega
+
+theorem packed_model_natDegree {K : Type*} [Field K] {w : ℕ} (hw : 0< w) (red : ℕ) :
+    (packedModelPolynomial K w red).natDegree=w := by
+  have he := packed_value_natDegree_lt (K:=K) w red hw
+  rw [packedModelPolynomial, natDegree_sub_eq_left_of_natDegree_lt (by
+    rwa [natDegree_X_pow]), natDegree_X_pow]
+
+theorem packed_model_exists_root_of_frob {n red : ℕ} (hn : 2≤ n)
+    (hc : packedPow n red 2 (n+1) (2^n)=2) :
+    ∃ z : GaloisField 2 n, z^n=packedValue z n red := by
+  exact packed_model_exists_root hn hc (by
+    rw [packed_model_natDegree (by omega : 0< n)]
+    omega)
+
+end
+
+section
+
+
+
+theorem packed_conic_base_witness {n red h k u v s iu iv iw isv : ℕ}
+    (hn : 2≤ n) (hf : packedPow n red 2 (n+1) (2^n)=2)
+    (hc : packedConicWords n red h k u v s iu iv iw isv) :
+    ∃ a b : GaloisField 2 n, Algebra.trace (ZMod 2) (GaloisField 2 n) a=0 ∧
+      Algebra.trace (ZMod 2) (GaloisField 2 n) b=0 ∧ a≠0 ∧ b≠0 ∧ a≠b ∧
+      a^2+a*b+b^2=1 ∧ 1+a+a^3≠0 := by
+  obtain ⟨z,hz⟩ := packed_model_exists_root_of_frob hn hf
+  let V := packedValue z n
+  have h2 := CharTwo.add_self_eq_zero (1 : GaloisField 2 n)
+  have vmul (x y : ℕ) : V (packedMul n red x y)=V x*V y :=
+    packed_mul_sound z h2 n red x y hz
+  have vadd (x y : ℕ) : V (x ^^^ y)=V x+V y := packed_value_xor z h2 n x y
+  have vone : V 1=1 := packed_value_one z (by omega)
+  have nonzero (x y : ℕ) (ht : packedMul n red x y=1) : V x≠0 := by
+    intro hx
+    have he := vmul x y
+    rw [ht,vone,hx,zero_mul] at he
+    exact one_ne_zero he
+  obtain ⟨hh,hk,hconic,hcubic,hu,hv,hd,hs⟩ := hc
+  have aeq : (V h)^2+V h=V u := by
+    simpa only [vadd,vmul,pow_two] using congrArg V hh
+  have beq : (V k)^2+V k=V v := by
+    simpa only [vadd,vmul,pow_two] using congrArg V hk
+  have heq : (V u)^2+(V u)*(V v)+(V v)^2=1 := by
+    simpa only [vadd,vmul,vone,pow_two] using congrArg V hconic
+  have hse : 1+V u+(V u)^3=V s := by
+    rw [show (V u)^3=((V u)*(V u))*(V u) by ring]
+    simpa only [vadd,vmul,vone] using congrArg V hcubic
+  refine ⟨V u,V v,(galoisField_artinSchreier_iff_algebraTrace (by omega) _).mp ⟨V h,aeq⟩,
+    (galoisField_artinSchreier_iff_algebraTrace (by omega) _).mp ⟨V k,beq⟩,
+    nonzero u iu hu,nonzero v iv hv,?_,heq,fun hzero => nonzero s isv hs (hse.symm.trans hzero)⟩
+  intro hsame
+  apply nonzero (u ^^^ v) iw hd
+  rw [vadd,hsame,CharTwo.add_self_eq_zero]
+
+theorem norm_eight_conic_base_eight :
+    ∃ u v : GaloisField 2 8, Algebra.trace (ZMod 2) (GaloisField 2 8) u=0 ∧
+      Algebra.trace (ZMod 2) (GaloisField 2 8) v=0 ∧ u≠0 ∧ v≠0 ∧ u≠v ∧
+      u^2+u*v+v^2=1 ∧ 1+u+u^3≠0 := by
+  apply packed_conic_base_witness (red:=27) (h:=78) (k:=18) (u:=177) (v:=13)
+    (s:=188) (iu:=224) (iv:=225) (iw:=189) (isv:=189)
+  · decide
+  · decide +kernel
+  · unfold packedConicWords
+    decide +kernel
+
+theorem norm_eight_conic_base_seven :
+    ∃ u v : GaloisField 2 7, Algebra.trace (ZMod 2) (GaloisField 2 7) u=0 ∧
+      Algebra.trace (ZMod 2) (GaloisField 2 7) v=0 ∧ u≠0 ∧ v≠0 ∧ u≠v ∧
+      u^2+u*v+v^2=1 ∧ 1+u+u^3≠0 := by
+  apply packed_conic_base_witness (red:=3) (h:=8) (k:=2) (u:=72) (v:=6)
+    (s:=127) (iu:=99) (iv:=63) (iw:=95) (isv:=64)
+  · decide
+  · decide +kernel
+  · unfold packedConicWords
+    decide +kernel
+
+end
+
+section
+
+open OMA.S_oeis_a401119
+
+theorem galoisField_subfield_embeds {t n : ℕ} (ht : t ≠ 0) (hn : n ≠ 0)
+    (hdiv : t ∣ n) :
+    Nonempty (GaloisField 2 t →ₐ[ZMod 2] GaloisField 2 n) := by
+  apply FiniteField.nonempty_algHom_of_finrank_dvd
+  rw [GaloisField.finrank 2 ht, GaloisField.finrank 2 hn]
+  exact hdiv
+
+end
+
+section
+
+variable {K : Type*} [Field K] [CharP K 2]
+
+def normEightCenter (z : K) : K := z^2+z
+
+def normEightCubic (u : K) : K := 1+u+u^3
+
+def normEightDelta (Q : K →+* K) (x : K) : K :=
+  (x+1)^8*(x+1)*Q (x+1)+x^8*x*Q x
+
+def normEightShifts (h k : K) : Fin 4 → K := ![0,h,k,h+k]
+
+theorem norm_eight_square_add (x y : K) : (x+y)^2=x^2+y^2 := by
+  change (x+y)^(2^1)=x^(2^1)+y^(2^1)
+  rw [add_pow_char_pow]
+
+theorem norm_eight_center_add (x y : K) :
+    normEightCenter (x+y)=normEightCenter x+normEightCenter y := by
+  simp only [normEightCenter,norm_eight_square_add]
+  ring
+
+theorem norm_eight_center_add_one (x : K) : normEightCenter (x+1)=normEightCenter x := by
+  rw [norm_eight_center_add]
+  simp [normEightCenter,CharTwo.add_self_eq_zero]
+
+theorem norm_eight_centers_injective {h k : K} (hh : normEightCenter h≠0)
+    (hk : normEightCenter k≠0) (hne : normEightCenter h≠normEightCenter k) :
+    Function.Injective (fun i => normEightCenter (normEightShifts h k i)) := by
+  let u:=normEightCenter h
+  let v:=normEightCenter k
+  change u≠0 at hh
+  change v≠0 at hk
+  change u≠v at hne
+  have hv : u+v≠0 := fun e => hne (CharTwo.add_eq_zero.mp e)
+  have hu1 : u+v≠u := fun e => hk (add_left_cancel (show u+v=u+0 by simpa using e))
+  have hv1 : u+v≠v := fun e => hh (add_right_cancel (show u+v=0+v by simpa using e))
+  have hf (i : Fin 4) : normEightCenter (normEightShifts h k i)=![0,u,v,u+v] i := by
+    fin_cases i
+    · change (0:K)^2+0=0
+      simp
+    · rfl
+    · rfl
+    · exact norm_eight_center_add h k
+  intro i j e
+  rw [hf,hf] at e
+  fin_cases i <;> fin_cases j <;> simp_all [Ne.symm hh,Ne.symm hk,Ne.symm hne,Ne.symm hv,
+    Ne.symm hu1,Ne.symm hv1]
+
+def normEightLinear (T h : K) : K := (T+1)*h^8+h^2+T*h
+
+theorem norm_eight_add_pow (x y : K) : (x+y)^8=x^8+y^8 := by
+  change (x+y)^(2^3)=x^(2^3)+y^(2^3)
+  rw [add_pow_char_pow]
+
+theorem norm_eight_linear_add (T h k : K) :
+    normEightLinear T (h+k)=normEightLinear T h+normEightLinear T k := by
+  simp only [normEightLinear,norm_eight_add_pow,norm_eight_square_add]
+  ring
+
+theorem norm_eight_four_shifts {T h k : K} (hh : normEightLinear T h=0)
+    (hk : normEightLinear T k=0) (i : Fin 4) : normEightLinear T (normEightShifts h k i)=0 := by
+  fin_cases i
+  · simp [normEightShifts,normEightLinear]
+  · exact hh
+  · exact hk
+  · change normEightLinear T (h+k)=0
+    rw [norm_eight_linear_add,hh,hk,add_zero]
+
+theorem norm_eight_frobenius_delta (m : ℕ) (x : K) :
+    normEightDelta (iterateFrobenius K 2 m) x=(x+1)^(2^m+9)+x^(2^m+9) := by
+  simp only [normEightDelta,iterateFrobenius_def,pow_add]
+  ring
+
+theorem norm_eight_pair_cubic (h : K) :
+    (h^2+h)*normEightCubic (h^2+h)=h^8+h := by
+  have sq := norm_eight_square_add (h^2) h
+  have qu := norm_eight_square_add (h^4) (h^2)
+  calc
+    _ = (h^2+h)+(h^2+h)^2+((h^2+h)^2)^2 := by unfold normEightCubic; ring
+    _ = (h^2+h)+(h^4+h^2)+(h^8+h^4) := by
+      rw [show (h^2+h)^2=h^4+h^2 by simpa only [← pow_mul] using sq]
+      rw [show (h^4+h^2)^2=h^8+h^4 by simpa only [← pow_mul] using qu]
+    _ = _ := by linear_combination CharTwo.add_self_eq_zero (h^2)+CharTwo.add_self_eq_zero (h^4)
+
+theorem norm_eight_root_of_cubic (T h : K)
+    (ht : (T+1)*normEightCubic (h^2+h)=1) : normEightLinear T h=0 := by
+  have e : (T+1)*(h^8+h)=h^2+h := by
+    rw [←norm_eight_pair_cubic]
+    linear_combination (h^2+h)*ht
+  unfold normEightLinear
+  linear_combination e+CharTwo.add_self_eq_zero (h^2)
+
+theorem norm_eight_delta_eq (Q : K →+* K) (x : K) :
+    normEightDelta Q x=(x+Q x+1)*x^8+x*Q x+(x+Q x+1) := by
+  simp only [normEightDelta,norm_eight_add_pow,map_add,map_one,one_pow]
+  linear_combination (x^8*x*Q x)*CharTwo.add_self_eq_zero (1:K)
+
+theorem norm_eight_slice (Q : K →+* K) (x h : K) (hf : Q h=h) :
+    normEightDelta Q (x+h) = normEightDelta Q x+normEightLinear (x+Q x) h := by
+  have ht : (x+h)+Q (x+h)=x+Q x := by
+    rw [map_add,hf]
+    linear_combination CharTwo.add_self_eq_zero h
+  rw [norm_eight_delta_eq,norm_eight_delta_eq,ht,map_add,hf,norm_eight_add_pow]
+  unfold normEightLinear
+  ring
+
+end
+
+section
+
+variable {K : Type*} [Field K]
+
+def differenceFiber (d : ℕ) (a b : K) : Set K :=
+  {x : K | (x + a) ^ d + x ^ d = b}
+
+end
+
+section
+
+variable {K : Type*} [Field K]
+variable [CharP K 2]
+
+theorem ncard_differenceFiber_le_diffUnif (n d : ℕ) (a b : GaloisField 2 n)
+    (ha : a ≠ 0) :
+    (differenceFiber d a b).ncard ≤ OMA.S_oeis_a401119.diffUnif n d := by
+  unfold OMA.S_oeis_a401119.diffUnif
+  apply le_csSup
+  · refine ⟨Nat.card (GaloisField 2 n), ?_⟩
+    rintro m ⟨u, hu, v, rfl⟩
+    exact Set.ncard_le_card _
+  · exact ⟨a, ha, b, rfl⟩
+
+end
+
+section
+
+
+
+theorem twice_index_card_le_diffUnif {ι : Type*} [Fintype ι] {n d : ℕ}
+    (x : ι → GaloisField 2 n) (b : GaloisField 2 n)
+    (hsep : ∀ i j, x i=x j ∨ x i=x j+1 → i=j)
+    (hout : ∀ i, (x i+1)^d+(x i)^d=b) :
+    2*Fintype.card ι ≤ OMA.S_oeis_a401119.diffUnif n d := by
+  classical
+  let f : ι × Bool → GaloisField 2 n := fun p => if p.2 then x p.1+1 else x p.1
+  have hn (y : GaloisField 2 n) : y≠y+1 := by
+    intro e
+    exact zero_ne_one (add_left_cancel (show y+0=y+1 by rw [add_zero];exact e))
+  have hinj : Function.Injective f := by
+    rintro ⟨i,u⟩ ⟨j,v⟩ e
+    cases u <;> cases v
+    · exact Prod.ext (hsep i j (Or.inl e)) rfl
+    · have he : x i=x j+1 := e
+      have hij := hsep i j (Or.inr he)
+      subst j
+      exact False.elim (hn (x i) he)
+    · have he : x i+1=x j := e
+      have hji := hsep j i (Or.inr he.symm)
+      subst j
+      exact False.elim (hn (x i) he.symm)
+    · have he : x i+1=x j+1 := e
+      exact Prod.ext (hsep i j (Or.inl (add_right_cancel he))) rfl
+  have hmem : ∀ p ∈ (Set.univ:Set (ι × Bool)), f p ∈ differenceFiber d (1:GaloisField 2 n) b := by
+    rintro ⟨i,v⟩ _
+    cases v
+    · exact hout i
+    · change (x i+1+1)^d+(x i+1)^d=b
+      rw [CharTwo.add_cancel_right,add_comm,hout]
+  have hc := Set.ncard_le_ncard_of_injOn f hmem hinj.injOn
+  have hi : 2*Fintype.card ι ≤ (differenceFiber d (1:GaloisField 2 n) b).ncard := by
+    simpa [Nat.card_eq_fintype_card,Nat.mul_comm] using hc
+  exact hi.trans (ncard_differenceFiber_le_diffUnif n d 1 b one_ne_zero)
+
+end
+
+section
+
+variable {K : Type*} [Field K] [CharP K 2]
+
+theorem norm_eight_conic_witness {m : ℕ} (x h k : GaloisField 2 (m+m))
+    (hhf : h^(2^m)=h) (hkf : k^(2^m)=k)
+    (hh : normEightCenter h≠0) (hk : normEightCenter k≠0)
+    (hn : normEightCenter h≠normEightCenter k)
+    (h1 : ((x+ x^(2^m))+1)*normEightCubic (normEightCenter h)=1)
+    (h2 : ((x+ x^(2^m))+1)*normEightCubic (normEightCenter k)=1) :
+    8 ≤ OMA.S_oeis_a401119.diffUnif (m+m) (2^m+9) := by
+  let Q:=iterateFrobenius (GaloisField 2 (m+m)) 2 m
+  have hf (i : Fin 4) : Q (normEightShifts h k i)=normEightShifts h k i := by
+    fin_cases i
+    · exact map_zero Q
+    · exact hhf
+    · exact hkf
+    · change Q (h+k)=h+k
+      rw [map_add,show Q h=h from hhf,show Q k=k from hkf]
+  have ha := norm_eight_root_of_cubic (x+Q x) h h1
+  have hb := norm_eight_root_of_cubic (x+Q x) k h2
+  have H := twice_index_card_le_diffUnif (n:=m+m) (d:=2^m+9)
+    (fun i : Fin 4 => x+normEightShifts h k i) (normEightDelta Q x)
+  rw [show 8=2*Fintype.card (Fin 4) by decide]
+  apply H
+  · intro i j e
+    apply norm_eight_centers_injective hh hk hn
+    rcases e with e|e
+    · exact congrArg normEightCenter (add_left_cancel e)
+    · rw [add_assoc] at e
+      rw [add_left_cancel e,norm_eight_center_add_one]
+  · intro i
+    rw [←norm_eight_frobenius_delta]
+    change normEightDelta Q (x+normEightShifts h k i)=normEightDelta Q x
+    rw [norm_eight_slice Q x _ (hf i),norm_eight_four_shifts ha hb i,add_zero]
+
+end
+
+section
+
+
+
+theorem direction_circle_unit_generator {m : ℕ} (hm : 0 < m) :
+    ∃ a : (GaloisField 2 (m+m))ˣ, orderOf a=2^m+1 := by
+  let K:=GaloisField 2 (m+m)
+  let q:=2^m
+  have qp : 0 < q := Nat.pow_pos (by decide) _
+  have hp : 0 < m+m := by omega
+  obtain ⟨g,hg⟩:=(isCyclic_iff_exists_orderOf_eq_natCard (α:=Kˣ)).mp inferInstance
+  have order : orderOf g=q*q-1 := by rw [hg,Nat.card_units,GaloisField.card 2 (m+m) hp.ne',pow_add]
+  have fact : q*q-1=(q+1)*(q-1) := by
+    have a : q-1+1=q := Nat.sub_add_cancel qp
+    have paired : (q+1)*(q-1)+1=q*q := calc
+      _ = q*(q-1)+(q-1+1) := by ring
+      _ = q*(q-1)+q := by rw [a]
+      _ = q*(q-1+1) := by rw [mul_add,mul_one]
+      _ = q*q := by rw [a]
+    omega
+  refine ⟨g^(orderOf g/(q+1)),orderOf_pow_orderOf_div ?_ ?_⟩
+  · rw [hg];exact Nat.card_pos.ne'
+  · exact ⟨q-1,order.trans fact⟩
+
+theorem direction_from_circle_generator {K : Type*} [Field K] [CharP K 2] {m : ℕ} {w : K}
+    (hw : w^(2^m+1)=1) (hne : w≠1) : ∃ u : K, u^(2^m)=u+1 ∧ (u+1)/u=w := by
+  have hw0 : w≠0 := by intro e;rw [e,zero_pow (Nat.succ_ne_zero _)] at hw;exact zero_ne_one hw
+  have hf : w^(2^m)=w⁻¹ := by
+    apply mul_right_cancel₀ hw0
+    rw [←pow_succ,hw,inv_mul_cancel₀ hw0]
+  have hd : w+1≠0 := fun e=>hne (CharTwo.add_eq_zero.mp e)
+  let u:=(w+1)⁻¹
+  have up : u+1=w/(w+1) := calc
+    _ = (1+(w+1))/(w+1) := by rw [add_div,div_self hd,one_div]
+    _ = _ := by rw [add_comm w 1,←add_assoc,CharTwo.add_self_eq_zero (1:K),zero_add]
+  have hi : w⁻¹+1=(w+1)/w := by rw [add_div,div_self hw0,one_div,add_comm]
+  refine ⟨u,?_,?_⟩
+  · calc
+      u^(2^m)=(w⁻¹+1)⁻¹ := by rw [show u=(w+1)⁻¹ from rfl,inv_pow,add_pow_char_pow,one_pow,hf]
+      _=u+1 := by rw [hi,inv_div,up]
+  · rw [up,show u=(w+1)⁻¹ from rfl]
+    simp only [div_eq_mul_inv,inv_inv]
+    rw [mul_assoc,inv_mul_cancel₀ hd,mul_one]
+
+theorem norm_eight_exists_trace_one {m : ℕ} (hm : 0 < m) :
+    ∃ z : GaloisField 2 (m+m), z^(2^m)=z+1 := by
+  obtain ⟨a,ha⟩:=direction_circle_unit_generator hm
+  have hc : (a.val : GaloisField 2 (m+m))^(2^m+1)=1 := by
+    have h:=pow_orderOf_eq_one a
+    rw [ha] at h
+    exact congrArg Units.val h
+  have hw : a.val≠1 := by
+    intro e
+    have he : a=1 := Units.ext e
+    rw [he,orderOf_one] at ha
+    have hp : 0 < (2:ℕ)^m := by positivity
+    omega
+  obtain ⟨z,hz,_⟩:=direction_from_circle_generator (m:=m) hc hw
+  exact ⟨z,hz⟩
+
+end
+
+section
+
+variable {K : Type*} [Field K] [CharP K 2]
+
+theorem norm_eight_conic_same {u v : K} (hc : u^2+u*v+v^2=1) :
+    normEightCubic u=normEightCubic v := by
+  unfold normEightCubic
+  linear_combination (u-v)*hc+CharTwo.add_self_eq_zero (u-v)
+
+theorem norm_eight_parameter {u v : K} (hc : u^2+u*v+v^2=1) (hz : normEightCubic u≠0) :
+    ∃ T : K, (T+1)*normEightCubic u=1 ∧ (T+1)*normEightCubic v=1 := by
+  refine ⟨(normEightCubic u)⁻¹+1,?_,?_⟩
+  · rw [CharTwo.add_cancel_right,inv_mul_cancel₀ hz]
+  · rw [←norm_eight_conic_same hc,CharTwo.add_cancel_right,inv_mul_cancel₀ hz]
+
+end
+
+section
+
+
+
+theorem norm_eight_conic_lift {m : ℕ} (hm : 0 < m) {u v : GaloisField 2 m}
+    (htu : Algebra.trace (ZMod 2) (GaloisField 2 m) u=0)
+    (htv : Algebra.trace (ZMod 2) (GaloisField 2 m) v=0)
+    (hu : u≠0) (hv : v≠0) (hne : u≠v) (hC : u^2+u*v+v^2=1)
+    (hS : normEightCubic u≠0) :
+    8 ≤ OMA.S_oeis_a401119.diffUnif (2*m) (2^m+9) := by
+  rw [two_mul]
+  obtain ⟨h,hh⟩ := (galoisField_artinSchreier_iff_algebraTrace hm.ne' u).mpr htu
+  obtain ⟨k,hk⟩ := (galoisField_artinSchreier_iff_algebraTrace hm.ne' v).mpr htv
+  obtain ⟨T,h1,h2⟩ := norm_eight_parameter hC hS
+  obtain ⟨z,hz⟩ := norm_eight_exists_trace_one hm
+  obtain ⟨ι⟩:= galoisField_subfield_embeds (t:=m) (n:=m+m) hm.ne' (by omega) (dvd_add (dvd_refl m) (dvd_refl m))
+  have fixed (c : GaloisField 2 m) : (ι c)^(2^m)=ι c := by
+    have hc : c^(2^m)=c := by
+      let _ : Fintype (GaloisField 2 m):=Fintype.ofFinite _
+      rw [←GaloisField.card 2 m hm.ne',Nat.card_eq_fintype_card,FiniteField.pow_card]
+    rw [←map_pow,hc]
+  let x:=ι T*z
+  have hx : x+x^(2^m)=ι T := by
+    dsimp [x]
+    rw [mul_pow,fixed,hz,←mul_add,CharTwo.add_cancel_left,mul_one]
+  have hhu : normEightCenter (ι h)=ι u := by
+    simpa only [normEightCenter,map_add,map_pow] using congrArg ι hh
+  have hkv : normEightCenter (ι k)=ι v := by
+    simpa only [normEightCenter,map_add,map_pow] using congrArg ι hk
+  apply norm_eight_conic_witness x (ι h) (ι k) (fixed h) (fixed k)
+  · rw [hhu]
+    exact (map_ne_zero ι).mpr hu
+  · rw [hkv]
+    exact (map_ne_zero ι).mpr hv
+  · rw [hhu,hkv]
+    exact fun e => hne (ι.injective e)
+  · rw [hx,hhu]
+    simpa only [normEightCubic,map_mul,map_add,map_one,map_pow] using congrArg ι h1
+  · rw [hx,hkv]
+    simpa only [normEightCubic,map_mul,map_add,map_one,map_pow] using congrArg ι h2
+
+noncomputable def normEightTracePairs (m : ℕ) : Finset (GaloisField 2 m × GaloisField 2 m) := by
+  classical
+  let _ : Fintype (GaloisField 2 m) := Fintype.ofFinite _
+  exact Finset.univ.filter (fun p : GaloisField 2 m × GaloisField 2 m =>
+    p.1^2+p.1*p.2+p.2^2=1 ∧ Algebra.trace (ZMod 2) (GaloisField 2 m) p.1=0 ∧
+      Algebra.trace (ZMod 2) (GaloisField 2 m) p.2=0)
+
+end
+
+end MathFleet.W23.A401119
