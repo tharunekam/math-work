@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "current_run_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383",
-  "updated_at": "2026-12-04 10:05:01 UTC",
+  "updated_at": "2026-12-04 10:06:17 UTC",
   "claim_scope": "Exact registered force383 H2 reduction step, claimed on this worker branch; no parent-prize completion asserted.",
   "initial_findings": {
     "verified_merge_receipts": 8,
@@ -19,11 +19,11 @@
     "upstream_main_observed": "618a8ba165fb9d0097808c5bf546444d1790f289",
     "runtime": "Local scratch nearly full and no lean/lake/elan on PATH; remote math-work Actions verification template observed."
   },
-  "next_action": "Publish only after an accepted 512-KiB-or-smaller canonical single-file proof and exact clean-branch recheck.",
+  "next_action": "Recheck warning-clean file on the prepared fresh submission branch; publish only its exactly checked tree, or the unchanged accepted alternative after clean-branch validation. No upstream PR yet.",
   "claim_path": "research/math-fleet/claims/w20.json",
   "proof_status": {
-    "complete": false,
-    "official_checked": false,
+    "complete": true,
+    "official_checked": true,
     "sorry_count": 0,
     "submitted": false,
     "merged": false,
@@ -159,9 +159,9 @@
       "linear_leaf_semantics_status": "KERNEL_VERIFIED"
     },
     "current_candidate": {
-      "status": "UNVERIFIED_EXACT_CANDIDATE",
-      "official_status": "IN_PROGRESS",
-      "official_verdict": null,
+      "status": "OFFICIAL_ACCEPTED",
+      "official_status": "ACCEPTED",
+      "official_verdict": "accepted",
       "source": "submissions/hybrid96-optimized.candidate.lean",
       "bytes": 523945,
       "git_blob": "7e915155eb4f9b0087a3e90bf4f70c39013f0887",
@@ -180,7 +180,30 @@
         "exact_type": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2.H2",
         "theorem": "OMA.solution",
         "errors": []
-      }
+      },
+      "kernel_exit": 0,
+      "checker_command": [
+        "bash",
+        "tools/check.sh",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2.lean",
+        "/home/runner/work/math-work/math-work/results/verdict.json"
+      ],
+      "checker_seconds": 1802.309,
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipt_blob": "9faab76aa7637a4cf176188e288cb40e9dc3f287",
+      "receipt_sha256": "bf0f45ae91dbe01bf0688f7a8bcabc5f36bdfae4871f7fffedc2b6e05a350ed6",
+      "verdict_sha256": "29a4c4accc2d47a386226c73b52dd0e69194ea5755c4aabac13473f9b8e4aed8",
+      "source_sorry": 0,
+      "source_admit": 0,
+      "official_stdout_bytes": 0,
+      "official_stderr_bytes": 0,
+      "style_warnings_in_verdict_log": 14,
+      "pr": null
     },
     "direct_plan104": {
       "original": {
@@ -209,7 +232,7 @@
       "fold_and_rounding_allowed_axioms": true,
       "final_symbolic_status": "KERNEL_VERIFIED"
     },
-    "sorry_count_scope": "The two unconditional research root proofs and canonical reduction passed separately; written placeholders in the assembled submission: zero. Official verdict pending.",
+    "sorry_count_scope": "Official verdict accepted the exact OMA.solution, with allowed axioms only.",
     "symbolic_kernel": {
       "run": 47300043510,
       "exit": 0,
@@ -430,7 +453,7 @@
       "covered": "Canonical import, entire symbolic prelude and the first actual split; no whole-file receipt for this variant yet."
     },
     "clean_submission_check": {
-      "status": "REQUESTED_AFTER_SPARSE_CHECKOUT_REPAIR",
+      "status": "IN_PROGRESS",
       "branch": "batch/erdos1052-force383-w20",
       "kernel_verified_both_research_roots": true,
       "proof_sha256": "544367fa520bcea713da7d4be6ce6c1dba28d90dc7aecd70f93e1fe1f06e9ce1",
@@ -440,14 +463,15 @@
       "single_file_tree_verification": true,
       "pushed_to_fork": false,
       "scope": "Fresh local submission branch, pre/post git tree and exact canonical checker, upstream-equivalent optional 6G/no-swap.",
-      "run": 47311595894,
-      "commit": "a8da90f6354087e28f87d0da7abd800269da8f67",
+      "run": 47312552786,
+      "commit": "ebd444e62725185afcba188092bd4306f86e2791",
       "prior_attempt": {
         "run": 47311595894,
         "error": "Sparse checkout re-removed hydrated canonical prerequisites when switching branches. Reproduced locally; proof-only Git tree was correct. Lean not run.",
         "lint_exit": 1,
         "proof_tree": "bc9830fe34e56ae131c722f11dda1c9cd9b194f9"
-      }
+      },
+      "independently_predicted_tree": "bc9830fe34e56ae131c722f11dda1c9cd9b194f9"
     },
     "final_serial_audit": {
       "run": 47311743955,
