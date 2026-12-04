@@ -1,0 +1,5 @@
+# W35 forest repair verification
+
+Three independent helper stages: compile corrected Scalar V2, corrected Tail V2, and the V2 ForestBridge with every authentic mathematical prerequisite in scope. The third stage uses the exact first six sections from the assembled V2 source (including the source license, full proof of TheoremA, real Forest7321 partition, corrected scalar and tail helpers, and exact bridge). Its single import is the common canonical ancestor of these helpers. It excludes all target wrappers, numerical-case proofs, and OMA.solution. The public bridge statement has no added assumptions.
+
+The established ControlS00 pass is pinned. Each stage uploads a separate receipt before the next, even after individual failure. Each declared identity is audited for standard kernel axioms only; full fixed public type guards are appended. Compile budgets: 900 seconds for small helpers, 1800 for all bridge prerequisites. Physical process, pressure, compiler and pins match the accepted workbench; cache hydration is object-only. No action publishes, alters a claim or asserts the catalogue target verified.
