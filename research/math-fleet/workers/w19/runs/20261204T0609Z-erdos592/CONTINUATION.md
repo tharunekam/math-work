@@ -46,7 +46,15 @@ The checked sources under `lean/` supersede earlier development copies of these 
 
 The small cases β = 0 and β = 1 are being checked from a direct triangle-free graph argument. The accepted upstream Erdős 590 `variants.two` proof is being inspected as an exact, attributed prerequisite for β = 2. Neither is a verified result of this checkpoint.
 
+The full attributed source ports `W19SmallRamsey`, `W19Specker`, and `W19SpeckerNegative` are now preserved under `drafts/`, with manifests and immutable source provenance. Their fresh checks are pending. The negative port covers natural exponents n ≥ 3 only. `KNOWN_REGION_AUDIT.md` records the exact distinctions between these accepted finite cases and the missing countable-region interfaces. A root-owned `W19PinningTransfer` draft proves the intended graph pullback interface, but its compilation is also pending in this snapshot.
+
+The pinning construction being investigated maps a countable indecomposable source to ω² by an increasing cofinal partition and injective maps of each interval into a separate ω-block. A proof must show every full-type source subset has infinitely many infinite slices. A successor lifting lemma would then supply negative results for countable successor exponents ≥3. These construction lemmas have not yet been formally proved; no full ClassB result is claimed.
+
 Two agents are attacking the uniform height-three chronology problem: one handles flat auxiliary profiles at arbitrary lengths; the other handles general profiles and normal-form or finite-feature obstructions. These mathematical obligations remain open. Prefer narrow canonical imports for helper development, read-only caches, private outputs, the shared runtime lock, and streaming logs. The unchanged official checker is required for a completed root candidate.
+
+Further frozen finite-model results are in `flat-y/` and `finite-model/GENERAL_Y_TAIL.md`. The finish-aware S extension proves ordinary all-length compatibility for every constant-Y profile whose X word uses at most two heights. The U(last maximum) construction also gives a stronger completion property whenever Y's constant height is at most every X height. Exact restricted closure certificates refute the unrestricted no-early-C normal form. The general-Y extension identifies five explicit interval inequalities sufficient for a retained finish handoff; it does not assert that all profiles satisfy them. The `frontier` symlink points to `finite-model` so relative imports in the preserved flat-Y scripts remain valid.
+
+`finite-model/FINITE_FEATURES.md` preserves the stronger equal-global-feature obstruction and the narrow 4,164-case positive signature probe, including the latter's scope and recorded execution provenance. These experiments guide a structural proof; they are not substitutes for one.
 
 ## Current mathematical route
 
