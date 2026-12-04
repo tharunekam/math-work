@@ -1,0 +1,112 @@
+{
+  "kind": "actual_bridge_v7_result_analysis",
+  "run_id": 47287306446,
+  "job_id": 144886987132,
+  "checked_commit": "0dea63e172ab4f85897b0bc35847ee1f88653099",
+  "raw_receipt_bytes": 58062,
+  "raw_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+  "artifact_id": 15819538694,
+  "artifact_bytes": 2539202,
+  "artifact_sha256": "9e9a2d373e3da530a041267be6715bfe4bcb06748274aa54d9835d3b5cd92463",
+  "artifact_integrity_passed": true,
+  "strict_request": {
+    "modules": 12,
+    "reports": 191,
+    "passed": false
+  },
+  "recovery_gates_passed": 14,
+  "recovery_gates_total": 23,
+  "audit_scope": "successful_modules_only",
+  "observed_axiom_reports": 165,
+  "successful_dependency_modules": 11,
+  "successful_dependency_reports": 165,
+  "module": {
+    "module": "PatternNormalization35Review",
+    "source_sha256": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8",
+    "kernel_compile_success": false,
+    "elapsed_seconds": 900.351152729,
+    "timeout_seconds": 900,
+    "exit_code": -15,
+    "stopped_for": "module_timeout",
+    "compiler_errors": [
+      {
+        "caption": "",
+        "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (20000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+        "endPos": {
+          "column": 27,
+          "line": 836
+        },
+        "fileName": "/packet/derived/PatternNormalization35Review.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "runtime.maxHeartbeats",
+        "pos": {
+          "column": 0,
+          "line": 823
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "(kernel) unknown constant 'Packing35.PatternNormalizationReview.transposeRaw_parity'",
+        "endPos": {
+          "column": 28,
+          "line": 840
+        },
+        "fileName": "/packet/derived/PatternNormalization35Review.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 8,
+          "line": 840
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "(kernel) unknown constant 'Packing35.PatternNormalizationReview.transposeRaw_parity'",
+        "endPos": {
+          "column": 33,
+          "line": 851
+        },
+        "fileName": "/packet/derived/PatternNormalization35Review.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 8,
+          "line": 851
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "(kernel) unknown constant 'Packing35.PatternNormalizationReview.transposeRaw_parity'",
+        "endPos": {
+          "column": 31,
+          "line": 864
+        },
+        "fileName": "/packet/derived/PatternNormalization35Review.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 8,
+          "line": 864
+        },
+        "severity": "error"
+      }
+    ],
+    "stdout_sha256": "ed47e1f97548da59a42c4d219d7d6d0465784a34bcc07cd3374fae6c1d1df94d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  },
+  "primary_failing_theorem": "transposeRaw_parity",
+  "interpretation": "The first recorded compiler diagnostic is a deterministic whnf heartbeat-limit failure in theorem five, transposeRaw_parity, at line823. Unknown-constant errors at840,851,864 are dependent cascades. The module later reached its 900-second wall limit. The full module duration does not measure the cost of the first failing subexpression. All memory-event counters remain zero; this is not an OOM observation. Repair only this lookup proof first and check its first-eight-statement neighborhood before another full-module attempt; retain all statements, data and resource caps.",
+  "full_pattern_module_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

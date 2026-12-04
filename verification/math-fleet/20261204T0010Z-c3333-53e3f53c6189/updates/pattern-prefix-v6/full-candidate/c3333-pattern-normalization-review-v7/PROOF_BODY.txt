@@ -1,0 +1,14 @@
+  have lookup_eq (n : ℕ) (values : Array ℕ) (f : Fin n → ℕ)
+      (same : values = Array.ofFn f) (j : Fin n) :
+      values[j.val]! = f j := by
+    have hi : j.val < (Array.ofFn f).size := by
+      simpa only [Array.size_ofFn] using j.isLt
+    calc
+      values[j.val]! = (Array.ofFn f)[j.val]! :=
+        congrArg (fun rows : Array ℕ => rows[j.val]!) same
+      _ = (Array.ofFn f)[j.val]'hi := getElem!_pos (Array.ofFn f) j.val hi
+      _ = f j := Array.getElem_ofFn hi
+  simpa only [transposeRaw] using
+    lookup_eq 658 transposeRows
+      (fun j => if j.val % 2 = 0 then j.val + 1 else j.val - 1)
+      transposeRows_parity i
