@@ -3,7 +3,13 @@ import Mathlib
 
 namespace MathFleet.W23.A401119
 
-def twelveClassReps : List ℕ := [73, 2047, 41, 59, 89, 97, 101, 157, 187, 209, 251, 283, 307, 341, 367, 397, 461, 479, 671]
+open OMA.S_oeis_a401119
+
+def twelvePositiveOrbits : Finset (Finset ℕ) := {orbit 12 73, orbit 12 731, orbit 12 2047}
+
+theorem twelve_positive_card : twelvePositiveOrbits.card = 3 := by decide +kernel
+
+def twelveClassReps : List ℕ := [41, 59, 89, 97, 101, 157, 187, 209, 251, 283, 307, 341, 367, 397, 461, 479, 671]
 
 def twelveCodeWords : List ℕ := [
   1809258296079412344106219713829877779620847892857050250063801125845680128256,
@@ -144,9 +150,10 @@ def twelveReducedIntegerTest (d : ℕ) : Prop :=
   else if c < 4 then d%7 = 2^(c-1)
   else if c < 8 then d%15 = 2^(c-4)
   else if c < 14 then d%63 = 2^(c-8)
+  else if c < 38 then orbit 12 d ∈ twelvePositiveOrbits
   else
-    let k := (c-14)/12
-    let j := (c-14)%12
+    let k := (c-38)/12
+    let j := (c-38)%12
     let r := twelveClassReps.getD k 0
     k < twelveClassReps.length ∧
       (d = (2^j*r)%4095 ∨ (d*r)%4095 = 2^j)
@@ -159,6 +166,7 @@ theorem twelve_reduction_table : ∀ d : Fin 4095, twelveReducedIntegerTest d.va
 
 theorem twelve_reduced_unit_cover (d : ℕ) (hd : d < 4095) (hu : d.gcd 4095 = 1) :
     (∃ j < 3, d%7 = 2^j) ∨ (∃ j < 4, d%15 = 2^j) ∨ (∃ j < 6, d%63 = 2^j) ∨
+    orbit 12 d ∈ twelvePositiveOrbits ∨
     ∃ r ∈ twelveClassReps, ∃ j < 12, d = (2^j*r)%4095 ∨ (d*r)%4095=2^j := by
   obtain h := twelve_reduction_table ⟨d,hd⟩
   let c := twelveReductionCode d
@@ -175,12 +183,15 @@ theorem twelve_reduced_unit_cover (d : ℕ) (hd : d < 4095) (hu : d.gcd 4095 = 1
         split at h
         next h14 => exact Or.inr (Or.inr (Or.inl ⟨c-8, by omega, h⟩))
         next hc14 =>
-          obtain ⟨hk,hr⟩ := h
-          let k := (c-14)/12
-          let j := (c-14)%12
-          have hkr : twelveClassReps.getD k 0 ∈ twelveClassReps := by
-            rw [List.getD_eq_getElem _ _ hk]
-            exact List.getElem_mem _
-          exact Or.inr (Or.inr (Or.inr ⟨_,hkr,j,Nat.mod_lt _ (by decide),hr⟩))
+          split at h
+          next h38 => exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+          next hc38 =>
+            obtain ⟨hk,hr⟩ := h
+            let k := (c-38)/12
+            let j := (c-38)%12
+            have hkr : twelveClassReps.getD k 0 ∈ twelveClassReps := by
+              rw [List.getD_eq_getElem _ _ hk]
+              exact List.getElem_mem _
+            exact Or.inr (Or.inr (Or.inr (Or.inr ⟨_,hkr,j,Nat.mod_lt _ (by decide),hr⟩)))
 
 end MathFleet.W23.A401119
