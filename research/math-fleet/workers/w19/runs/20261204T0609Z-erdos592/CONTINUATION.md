@@ -16,9 +16,13 @@ For every countable ordinal β, classify `OrdinalCardinalRamsey (ω ^ β) (ω ^ 
 2. `finite-model/MILESTONE.md` describes a common-first-profile, pair-specific-second-profile height-three obstruction. The minified certificate is successor-closed, has 1240 states and 1612 checked transitions, and excludes all terminal states. Python checks include every permitted gap height; they do not rely on the greedy search optimization. The parent and an independent reviewer reran the certificate. This refutes a proposed sufficient condition for synchronous scheduling, not the uniform-static conjecture or the ordinal Ramsey relation. Exact hashes and fresh receipt are in the finite-model directory.
 3. `MANUSCRIPT_AUDIT.md`, `SOURCE_FINDINGS.md` and `MODEL_REVIEW.md` record source-grounded scope checks and the missing shared-tree compatibility inference. The newly posted first-three-summand manuscript cannot currently supply a proved Lean input. Do not redistribute its unlicensed full source from scratch.
 
+## Additional verified helper interfaces
+
+`W19OrdinalCoreNarrow`, `W19BoundedPivot`, and `W19NestedPivot` passed native Lean compilation with empty output and zero exit status. Their 18 audited declarations depend only on the standard approved axioms propext, Classical.choice, and Quot.sound. Exact source hashes and independent review are in `verification/partial-milestone-summary.json` and `BOUNDED_HELPER_REVIEW.md`. These establish the canonical graph interface, bounded nested pivot data and its exact in-range interpretation; they do not establish the missing joint strategy realization. The older broad-import Core draft is superseded by the checked narrow module.
+
 ## Active development, not yet counted as proved
 
-The foreground is compiling exact canonical ordinal interfaces, a licensed CNF frontier port, bounded nested pivots, their exact interpretation, and lookahead limitation examples. These names are development work until a later checkpoint includes actual success receipts and axiom audits. A file containing no literal sorry is not automatically a checked proof.
+The foreground is compiling a licensed CNF frontier port, lookahead limitation examples, and finite-selector game prediction. These names are development work until a later checkpoint includes actual success receipts and axiom audits. A file containing no literal sorry is not automatically a checked proof.
 
 The local scratch modules are `W19OrdinalCore`, `W19OrdinalFrontier`, `W19BoundedPivot`, `W19NestedPivot`, and `W19LookaheadLimits`. Compiler imports are slow under the shared environment. Prefer narrow canonical imports for helper development, read-only caches, private outputs, the shared runtime lock, and streaming logs. The unchanged official checker is required for a completed root candidate.
 
