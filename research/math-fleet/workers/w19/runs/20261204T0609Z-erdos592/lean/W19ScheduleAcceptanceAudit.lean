@@ -1,0 +1,2 @@
+import W19ScheduleAcceptance
+#print axioms W19ScheduleAcceptance.arc

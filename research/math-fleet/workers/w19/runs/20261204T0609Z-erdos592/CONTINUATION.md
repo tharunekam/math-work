@@ -172,6 +172,10 @@ The β=ω² case is supplied by the accepted 591 proof at commit 618a8ba165fb9d0
 
 Every full subset of the concrete W4 carrier admits fixed-length seven-/six-request programs for the indicated tree shapes (`W19FixedLengthPrograms`). `W19PairEmission.realize` executes two such programs as thirteen sorted physical blocks with all leaves retained. `W19FirstRunGraph.triangleFree`, `W19FirstRunSemantics.nine_accept`, and `W19GraphSampling.arc_of_schedule` now check the actual graph, the nine-equation acceptance theorem, and numerical sampling respectively. The missing link remains the actual extracted pair's adjacency. Separately, `W19LateQuotaCertificate.sound` verifies one common word with all six exact profiles for three unbounded independent late quotas. No full-target result or upstream submission is claimed.
 
+## Unconditional ordinal counterexample and punctured range (09:09 UTC)
+
+`W19FourCoreNegative.negative` proves the actual ¬OrdinalCardinalRamsey (ω^(ω⁴)) (ω^(ω⁴)) 3 in every universe; the preceding extraction, scan, serialization, and triangle-free graph premises are discharged. `W19RangeFive.iff_below_five_except_three` now classifies all countable β<ω⁵ apart from β=ω³, where the positive values on the classified region are exactly 0,1,2,ω,ω². See FOUR_CORE.md and the final axiom receipts. The whole registered Erdos592 classification is still IN_PROGRESS; do not publish a batch PR for this partial result. Generalization to countable γ=δ+4 is in development; open three-summand game work is independent.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

@@ -1,0 +1,6 @@
+import W19ThirteenSerialization
+#print axioms W19ThirteenSerialization.ofFn_blocks
+#print axioms W19ThirteenSerialization.thirteen_chunks
+#print axioms W19ThirteenSerialization.length_of_colours
+#print axioms W19ThirteenSerialization.blockAt_colour
+#print axioms W19ThirteenSerialization.serialize

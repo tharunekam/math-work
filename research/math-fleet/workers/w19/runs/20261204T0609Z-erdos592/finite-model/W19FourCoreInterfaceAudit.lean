@@ -1,0 +1,3 @@
+import W19FourCoreInterface
+#print axioms W19FourCoreInterface.pullFree
+#print axioms W19FourCoreInterface.negative_of_hits

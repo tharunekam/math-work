@@ -35,3 +35,23 @@ For two owners with the first strictly containing the second in numeric extent, 
 3. Prove the padding/tail selection and actual labels satisfy the exact retained-first semantics, including first and last owner runs, disjointness and chosen orientation.
 4. Prove the synchronized reversal/projection bridge for the stated palindromic profiles, using first-noninitial versus last-nonfinal markers for **each** owner and the same physical trees across pairs. Then connect it to a checked finite impossibility for exactly those profiles.
 5. The resulting goal would concern γ=4, the first negative-region ordinal ω^(ω^4). It would not on its own cover arbitrary countable γ with at least four indecomposable summands, other known regions, or the three-summand question.
+
+## Verified four-level physical extraction
+
+The actual implementation uses the first leaf of every noninitial owner run.
+The initial A and B runs have an explicit marked dummy. After discarding
+those two dummies, the thirteen alternating runs retain six A marks and
+five B marks. No reversal or eager final handoff enters the raw automaton.
+At the one-word level, `W19FixedLengthPrograms.fixed_A/fixed_B` obtain a
+real member of the original full family on every complete causal run, with
+outer length fixed before any fresh-label demand. The selected trees have
+physical mark-gap maxima [4,4,2,3,4,3,2] and [4,4,1,1,1,1], including the
+incoming height for their dummy. These are the checked conclusions
+`W19PhysicalHeights.scanned_A/scanned_B`, derived using recursive
+`W19GeometryLaws.wordGeometry`; intermediate filler leaves and empty
+children are included. Dropping the initial dummy and the initial retained
+point's unconstrained incoming gap gives the desired internal gap words
+[2,3,4,3,2] and [1,1,1,1]. The direct raw first-run DFA exclusion is a
+separate verified theorem (see FIRST_NONINITIAL_LCA in the frontier notes);
+the generic combination with actual numerically merged streams is tracked
+separately. These component receipts do not assert the full 592 classification.

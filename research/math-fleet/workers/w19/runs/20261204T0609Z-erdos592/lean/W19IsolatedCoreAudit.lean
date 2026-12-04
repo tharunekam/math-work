@@ -1,0 +1,3 @@
+import W19IsolatedCore
+#print axioms W19IsolatedCore.negative_gap
+#print axioms W19IsolatedCore.between_three_and_five

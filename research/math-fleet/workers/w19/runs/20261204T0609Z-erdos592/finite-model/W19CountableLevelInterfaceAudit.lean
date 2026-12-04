@@ -1,0 +1,3 @@
+import W19CountableLevelInterface
+#print axioms W19CountableLevelInterface.lift_omega_opow
+#print axioms W19CountableLevelInterface.negative_of_hits
