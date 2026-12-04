@@ -167,10 +167,10 @@ print(families, pairs_checked)
 
 Suppose an infinite \(B_3\) set is a counterexample. For some \(c,C>0\) and every sufficiently large integer \(X\), its positive counting function satisfies \(cX^{1/3}\le A(X)\le CX^{1/3}\). The upper estimate follows by injecting all unordered triples with repetitions from the positive prefix into \([3,3X]\). Choose an integer \(B\ge2\) large enough that \(cB^{1/3}>2C\). Write \(T_k=B^k\), let \(S_k=A\cap[T_k,BT_k)\), and let \(G_k\) be the greatest number of consecutive integers in \([T_k,3BT_k]\) all missing from \(A\), taking zero when needed. Then \(|S_k|\ge c_0 T_k^{1/3}\) for all sufficiently large \(k\), for some constant \(c_0>0\).
 
-For any fixed \(0<\delta<1/4\) and all sufficiently large integers \(L\),
+For all sufficiently large integers \(L\),
 
 \[
- \sum_{(1+\delta)L\le k\le(3/2-\delta)L}
+ \sum_{L<k\le 3L/2}
     \frac{B^{2k/3}}{G_k+1} \le C_0
 \]
 
@@ -184,9 +184,9 @@ The pair's interval lies in \([T_k,3BT_k]\). If it contains \(s\) points of \(A\
  (2H+2)\sum_k \frac{P_k}{G_k+1}\le 2H+1+\sum_k P_k.
 \]
 
-The prefix estimates give \(c_1T_k^{2/3}\le P_k\le C_1T_k^{2/3}\). The geometric sum of the upper bounds is \(O(B^{(1-2\delta/3)L})=o(H)\), proving the estimate. Each index satisfying \(G_k+1\le\eta kT_k^{2/3}\) contributes at least \(1/(\eta k)\ge 2/(3\eta L)\), which gives the asserted count.
+The prefix estimates give \(c_1T_k^{2/3}\le P_k\le C_1T_k^{2/3}\). The geometric sum of the upper bounds is \(O(B^{L})=O(H)\), proving the estimate. Each index satisfying \(G_k+1\le\eta kT_k^{2/3}\) contributes at least \(1/(\eta k)\ge 2/(3\eta L)\), which gives the asserted count.
 
-There is a corresponding statement about the **locations** of the gaps. Choose a scale uniformly from this band and then an unordered pair with repetition uniformly from that scale. If \(s\) is the number of \(A\)-points within \(H\) of the pair sum, the same injection gives
+There is a corresponding statement about the **locations** of the gaps. For this location statement fix \(0<\delta<1/4\), choose a scale uniformly from the smaller band \((1+\delta)L\le k\le(3/2-\delta)L\), and then an unordered pair with repetition uniformly from that scale. If \(s\) is the number of \(A\)-points within \(H\) of the pair sum, the same injection gives
 
 \[
  \mathbb E\left[\frac{T_k^{2/3}}{H}s\right]
@@ -196,3 +196,27 @@ There is a corresponding statement about the **locations** of the gaps. Choose a
 For at least half of all scales, at least half of their pairs consequently have \(s\le K H/(LT_k^{2/3})\) for a fixed large enough \(K\). For these pairs, one of the empty runs **inside their own window** has length at least \((2H+1-s)/(s+1)\gg LT_k^{2/3}\). Here \(LT_k^{2/3}=o(H)\) uniformly in the band. Many pairs can lead to the same gap. The argument supplies no lower bound on the number of distinct gaps within one shell.
 
 The published problem-day note describes an obstruction based on the maximum consecutive gap along a subsequence. The band estimate above follows from the displayed finite packing inequality; a hypothetical set may still have sufficiently large gaps on these scales. [Prior gap argument](https://erdosproblemaday.com/day/41-b3-density)
+
+## Quantitative oscillation on multiplicative windows
+
+Put \(f(X)=A(X)/X^{1/3}\) on positive integers. Take positive integers \(H,J\) and put \(\alpha=\min_{H\le X\le 17\cdot8^JH} f(X)>0\) and \(\beta=\max_{H\le X\le 17\cdot8^JH} f(X)\). The following finite alternative holds:
+
+\[
+ \frac\beta\alpha-1>\frac1{51\cdot8^J}
+ \qquad\text{or}\qquad
+ J\,\alpha^3\le 24\cdot17^{2/3}(2+H^{-1}).
+\]
+
+To prove it, assume \(\rho=\beta/\alpha-1\le 1/(51\cdot8^J)\). At each of the \(J\) disjoint scales \(T=8^jH\), \(1\le j\le J\), the interval \((T,8T]\) has at least \((2\alpha-\beta)T^{1/3}\ge\alpha T^{1/3}/2\) elements of \(A\), hence at least \(\alpha^2T^{2/3}/8\) unordered pairs with repetition. Write \(s=a+b\) for a pair sum. The number of elements in \((s-H,s+H]\) is at least
+
+\[
+ \begin{aligned}
+ &\alpha\left[(s+H)^{1/3}-(s-H)^{1/3}-\rho(s-H)^{1/3}\right]\\
+ &\hspace{2em}\ge \alpha\left[\frac{2H}{3(17T)^{2/3}}-\rho(17T)^{1/3}\right]
+ \ge \frac{\alpha H}{3(17T)^{2/3}}.
+ \end{aligned}
+\]
+
+Here \(2T<s\le16T\), so all endpoints used in the prefix comparison lie in the specified window. The cube-root derivative decreases on the positive half-line, and \(\rho\le H/(51T)\) at every chosen scale. All the resulting signed triples again inject into \([-H,H]\). Multiplication of the pair and occupancy bounds, followed by summation, gives the second alternative.
+
+Consequently, if \(\ell=\liminf f(X)>0\) and \(J>48\cdot17^{2/3}/\ell^3\) is fixed, then **every sufficiently large** multiplicative window \([H,17\cdot 8^J H]\) has maximum-to-minimum ratio greater than \(1+1/(51\cdot 8^J)\). Indeed its minimum eventually exceeds any fixed number below \(\ell\); choose this number sufficiently close to \(\ell\) to contradict the second alternative. In particular, if \(u=\limsup f(X)\), then \(u/\ell-1\ge 1/(51\cdot8^J)\). A positive constant limit, or a critical counting function with a positive bounded slowly varying factor, cannot describe a counterexample. Oscillatory counting functions can still satisfy this necessary condition. The numerical constants are conservative and come directly from the displayed finite argument.
