@@ -1,0 +1,5 @@
+# Independent exact replay
+
+The original search arranges exponents in descending order over allowed prime slots within each gcd class. The replay enumerates every smooth part supported on 2,3,5,7,11,13 without ordering and independently builds a Pareto table of minimal remaining integers attaining each new divisor-count record using primes 17 and above. A largest divisor count at a given rough-part budget is reached on consecutive available primes with nonincreasing exponents, because moving a larger exponent to a smaller prime lowers the number without changing its divisor count. For each of 4,573,071 smooth parts at 10^24, and 4,897,809 at twice that bound, a binary search gives the best compatible rough part. All 192 maxima and their least attaining integers matched the first calculation at both bounds. The exact endpoint, offset and divisor-count tests passed for both sharpness witnesses.
+
+Command: python3 independent_maxima.py exact_window.json. Exit 0; complete stdout in independent-maxima.json. These are exact integer computations, not a Lean kernel receipt or a sweep of all candidate endpoints.
