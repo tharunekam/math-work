@@ -61,3 +61,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 14
 
 [EIGHTEEN-SITE-CHECKPOINT.md](EIGHTEEN-SITE-CHECKPOINT.md) preserves the reviewed seven-step endpoint cap (n18,d8 ⇒ at most14 diameter endpoints and a seven-edge perfect matching at equality), triangle/window exclusions, two new authentic partial Lean passes with a separately preserved root timeout, arithmetic palette and discriminant criteria, and stronger field generation. Original target and full n18 case remain open. Current operations generation2 and W05 worker-only generation17 are still active. New seven-arc and stronger arithmetic refinements are not yet included here.
+
+## Resumed checkpoint 15
+
+[THIRTEEN-ENDPOINT-CHECKPOINT.md](THIRTEEN-ENDPOINT-CHECKPOINT.md) supersedes the pending fourteen-endpoint and Lean-reproduction items in checkpoint14. Fourteen diameter endpoints are completely excluded at n18/d8, leaving at most13. Rational true-length ratios and low-degree progression families now satisfy the original bound by reviewed ordinary proofs. New affine and ramification restrictions are preserved. The unchanged real Lean helper reproduced successfully in316.95 seconds, with original timeout history retained. Full n18 and original target still open; operations generation2 and W05 worker-only generation17 remain live.

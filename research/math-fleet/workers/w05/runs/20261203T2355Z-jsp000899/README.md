@@ -76,3 +76,5 @@ Twelfth checkpoint: MATCHING-CIRCLE-CHECKPOINT.md preserves reviewed populated-c
 Thirteenth checkpoint: GLOBAL-PALETTE-CHECKPOINT.md preserves reviewed global palette restrictions, rational color recovery, and stronger diameter/circle obstructions. Original problem remains unsolved; no original-target submission or merge.
 
 Fourteenth checkpoint: EIGHTEEN-SITE-CHECKPOINT.md records reviewed finite geometry, precise partial Lean receipts and arithmetic constraints. Full target remains open and unsubmitted.
+
+Fifteenth checkpoint: THIRTEEN-ENDPOINT-CHECKPOINT.md saves the complete fourteen-endpoint exclusion, true-length and low-degree progression theorems, arithmetic restrictions, and resolved Lean-helper reproduction. Full target remains open and unsubmitted.
