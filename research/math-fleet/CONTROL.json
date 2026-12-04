@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T22:53:50Z",
-      "op": "heartbeat",
-      "revision": 1524,
-      "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
-      "target": "Green14.W_3_17.R1.H1.R1.H4",
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-03T22:58:00.273412Z",
       "op": "heartbeat",
       "revision": 1525,
@@ -815,9 +807,17 @@
       "run_id": "w09-20261203T2325Z-continuation",
       "target": "mo-316208",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-04T01:35:18Z",
+      "op": "record",
+      "revision": 1624,
+      "run_id": "w09-20261203T2325Z-continuation",
+      "target": "mo-316208",
+      "worker": "w09"
     }
   ],
-  "revision": 1623,
+  "revision": 1624,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -3533,36 +3533,48 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "4ceaac94990ae99ee304d310504aa0d7a65dd6bf",
+            "head_sha": "302e8759166e292496f59bc82d2e23027ff908be",
             "kind": "research",
-            "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0055/PROGRESS-0055.md",
-            "proof_sha256": "f80752c49884a9761b67459e04c38f28bef446cb7eca30b42bf741592f906a5d",
+            "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/PROGRESS-0128.md",
+            "proof_sha256": "594bfe3a7b521b298283e7f1d729d1ee0823a1302f2376d825297566429a09c8",
             "target_id": "mo-316208"
           },
           "canonical_accepted": false,
           "conditional_kernel": {
+            "allowed_axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
             "exit_code": 0,
-            "full_import_replay": "pass",
-            "receipt": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0055/lean/receipt.json",
+            "receipt": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-0123/receipt.json",
             "scope": "conditional helper only; not exact root",
-            "source_sha256": "d432a4d6eb511ec2751069e05e048e25dd22d6327788c538fc5788139ae4fb4a"
+            "supplement": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-0123-supplement/receipt.json"
+          },
+          "finite_prefix": {
+            "count": 121,
+            "kernel_checked": true,
+            "range": [
+              8,
+              128
+            ],
+            "receipt": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-prefix128/receipt.json",
+            "source_sha256": "595a71b6f2f2959dece288fd06b897e6ef169430195734240ddfd82e14f0b79b"
           },
           "full_original_solution": false,
-          "lower_caps": {
-            "count": 194,
-            "coverage": 5760,
-            "independent_review": "pass",
-            "lean_checked": false,
-            "phases": 8,
-            "sha256": "ae7b6e1b8d07c87e1acecc81a28fb8961a40846c41d0d8c9bcdcf12bcddcd5a3",
-            "upper_bijections": 720
-          },
           "official_checked": false,
-          "scope": "Full original theorem unresolved.194 exact lower caps independently cover all5760 phase/upper-bijection cases. Full-import conditional Lean framework passed; no upper cap or complete all-n bridge construction."
+          "partial_upper": {
+            "C": 77,
+            "complete": false,
+            "long_edges": 10,
+            "missing_high_slots": 9,
+            "root_exact_review": "pass"
+          },
+          "scope": "Complete conditional48-step graph, rational-pole and original-objective Lean assembly, plus kernel-checked finite prefix8..128. Actual high cap remains missing; full original theorem unresolved."
         },
         "owner": "w09",
         "stage": "research",
-        "updated_at": "2026-12-04T00:56:33Z"
+        "updated_at": "2026-12-04T01:35:18Z"
       }
     },
     "mo-341854": {
@@ -8178,7 +8190,7 @@
       }
     }
   },
-  "updated_at": "2026-12-04T01:28:14Z",
+  "updated_at": "2026-12-04T01:35:18Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
