@@ -169,3 +169,5 @@ The rank-one odd-direction convergence and fixed-support density estimates in `a
 ## Full arithmetic equivalence and chain estimates in Lean
 
 `runs/20261204T2233Z-primitive-descent/` holds the exact-guard request for the square-prime parent iff, with uniqueness, together with real summability and the improved global per-chain coefficient 25/16. The source for the latter uses a 9/25 one-step contraction for X≥4. The sum over all actual m versus all primitive m is a separate formal integration task. Do not report either as a root proof. Inspect the actual run from the request commit and repair compiler errors if present.
+
+The integrated `runs/20261204T2235Z-primitive-series/PrimitiveSeriesComparison.lean` and independent expected type contain a candidate for the *whole* primitive-series comparison at defect one: primitive ≤ total ≤ (25/16) primitive, including equivalence of finiteness. It uses finite cutoff sums before passing to ENNReal, so no subtraction of infinite quantities occurs. The component-check run is 47439252259. These source files are unchecked until the separate full global guard passes.
