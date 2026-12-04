@@ -476,6 +476,14 @@ The complete candidate in `drafts/W19InducedHexagons.lean` composes the checked 
 
 `W19FixedTraceDichotomy.trace` and `.witness` retain the given fixed record, winning sequence and floor. The same actual inside trace provides two positive read tables, exact leaf counts, at least seven left and six right cuts, and all numerical moves on the original sequence. On every accepted trace the right word either contains two different heights or consists only of twos and the left word is 1 ++ L ++ 2 ++ M ++ 3 ++ S, with L entirely ones and M containing no three. These alternatives are disjoint. Constant-one and constant-three right profiles have been excluded at all finite lengths. The theorem narrows the fixed-record case without asserting that every winning game has a fixed record.
 
+## One actual height-three winning edge, and a first-limit inversion step
+
+At the first open carrier, `W19TraceEdgeCenters.selected` starts from the given triangle-free graph and full suborder S. It chooses one full W and one order embedding before the reservoir H or floor is specified. It then supplies an actual winning trace on its own inside sequence, with at least seven left and six right cuts. Its ordered endpoints are the common edge of induced pentagons over every vertex of a full T inside S, and T contains an induced six-cycle. This connects the structural and game statements to the same physical edge.
+
+At the first limit, `W19MixedFirstInversion.cross` now plays the first out-of-order AB-only A mark while preserving the B/C promise and both real games. `W19MixedInversionReturn.resume` finishes the B return and restores A in both games when only finitely many distinct retained B/C neighborhood predicates occur. The general return is a real obstruction: the explicit triangle-free cyclic half-graph in `W19MixedPromiseOrder.three_pair_witness` has all three local pair wins on every increasing sparse clock, yet every proposed fixed next B coordinate destroys the strengthened A/C win. This local counterexample does not establish its reachability from the original mixed root.
+
+Independent GitHub run 47340361833 on 27af28442ca49b4c33158aa99e0c06ceb2548186 passed 248 commands on 244 exact source inputs, including the unconditional seven/six theorem and the universal biclique, common-edge book and shared-seed results. Its retrieved artifact and complete receipt are included.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

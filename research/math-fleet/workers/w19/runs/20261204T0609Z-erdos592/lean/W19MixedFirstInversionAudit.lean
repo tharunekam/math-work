@@ -1,0 +1,2 @@
+import W19MixedFirstInversion
+#print axioms W19MixedFirstInversion.cross

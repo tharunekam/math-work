@@ -1,0 +1,2 @@
+import W19TraceEdgeCenters
+#print axioms W19TraceEdgeCenters.selected
