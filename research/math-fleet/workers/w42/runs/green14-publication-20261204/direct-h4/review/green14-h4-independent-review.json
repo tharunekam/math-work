@@ -1,0 +1,712 @@
+{
+  "status": "pass for independent mathematical and structural review",
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4",
+  "target_type": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H4",
+  "candidate_sha256": "1b73f2f396569430c5f41a375b9e251b7af035531b1819d0c35b0a99d3131165",
+  "candidate_git_blob": "072a5e224e287f1ea98228514f01f7dcd2b6a887",
+  "candidate_bytes": 501522,
+  "registered_statement": "∀ r : Fin 217 → Bool, r (Fin.ofNat 217 74) = false → r (Fin.ofNat 217 77) = false → r 108 = true → r (Fin.ofNat 217 112) = true → (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) → (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 → ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) → (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 → ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) → ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2, r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+  "parent_blob": "e54a83220f9c5802e87c2fc0f06f801618cce7df",
+  "deterministic_rebuild": true,
+  "certificate_sha256": "afc17d4d97b9ff490d685f8b2615d3f4ec7d0cdc9efa91f10959ace9c6c18528",
+  "review_script_sha256": "8063e9849b5430fd3c308781edacf1faa4d464ced7fc0a496f808f44eaf747e0",
+  "scope": "Standalone proof of canonical H4. Earlier raw receipts establish the archived per-leaf and per-reduction checks.",
+  "archive_commit": "35b54fea7f75b00d7e1eb7e8c2e27620883af0ab",
+  "raw_accepted_verdict_sequences": [
+    11194,
+    11195,
+    11196,
+    11197,
+    11198,
+    11199,
+    11200,
+    11201,
+    11202,
+    11203,
+    11204,
+    11205,
+    11206,
+    11207,
+    11208,
+    11209,
+    11210,
+    11211,
+    11212,
+    11213,
+    11214,
+    11215,
+    11216,
+    11217,
+    11218,
+    11219,
+    11220,
+    11221,
+    11222,
+    11223,
+    11224,
+    11225,
+    11226,
+    11227,
+    11228,
+    11229,
+    11230,
+    11231,
+    11237,
+    11238,
+    11239,
+    11240,
+    11241,
+    11242,
+    11243,
+    11244,
+    11245,
+    11246,
+    11247,
+    11248,
+    11249
+  ],
+  "sha256_of_all_51_archived_verdicts_checked": true,
+  "kernel_run_of_combined_candidate_in_this_review": false,
+  "logic": [
+    "The two low-order bits dispatch to the terminal, binary, forced and conflict forms. Payloads carry an unsigned 32-bit terminal index, 8-bit points and row starts, and 4-bit steps. The left subtree returns the suffix given to the right. Fuel decreases down every branch. All concrete packets consumed their complete encoding with the exact declared height, and the decoded tag, operands, child order and state transitions match the accepted state trees.",
+    "A natural-number encoding can omit leading zero bits. Soundness does not depend on a unique or faithful encoder: partial decoding must yield some tree and residual zero before the already sound validates function checks that tree. A malformed encoding that decodes to a different valid proof still needs that proof of closure. Empty rows and singleton forces require their independently justified exact row predicates; unrestricted branch points are sound because both choices close. Fuel exhaustion rejects.",
+    "For each of the 38 endpoints, specializing the new generic endpointTransfer callback recovers the complete original endpoint proof up to whitespace. Each local type equals the correct archived registered branch proposition. Each fixed color is transported in the correct direction using r(i)=c(i) below 217, with the original Boolean polarity. The obstruction remains universal over compatible counterexample colorings. The explicit extension sets position 217 red and all finite-index bounds, red/blue run alternatives and the endpoint d in Fin 109 are preserved.",
+    "All 13 archived reductions occur modulo local namespace renaming. Every case partition is exhaustive and disjoint when enumerating the Boolean assignments to its new split positions. All child theorem slots are covered exactly once, including the two three-premise reductions; the final OMA.solution has exactly the canonical H4 type, without unlanded imports or temporary external assumptions."
+  ],
+  "partition_truth_assignments": 96,
+  "matched_application_arguments": 50,
+  "proof_graph_totals": {
+    "branch": 8037,
+    "terminal": 8075,
+    "forced": 335,
+    "packets": 241,
+    "original_states": 16447
+  },
+  "endpoints": [
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H1",
+      "heap": 27,
+      "color_transfers": 4,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 2278,
+      "max_packet_nodes": 103,
+      "branch": 226,
+      "terminal": 227,
+      "forced": 3,
+      "packets": 7,
+      "original_states": 456
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H2",
+      "heap": 57,
+      "color_transfers": 5,
+      "max_packet_fuel": 17,
+      "max_encoded_bits": 2256,
+      "max_packet_nodes": 102,
+      "branch": 177,
+      "terminal": 178,
+      "forced": 2,
+      "packets": 6,
+      "original_states": 357
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H3",
+      "heap": 117,
+      "color_transfers": 6,
+      "max_packet_fuel": 11,
+      "max_encoded_bits": 1926,
+      "max_packet_nodes": 87,
+      "branch": 149,
+      "terminal": 150,
+      "forced": 3,
+      "packets": 5,
+      "original_states": 302
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H4.R1.H1",
+      "heap": 237,
+      "color_transfers": 7,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2696,
+      "max_packet_nodes": 122,
+      "branch": 69,
+      "terminal": 70,
+      "forced": 1,
+      "packets": 2,
+      "original_states": 140
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H4.R1.H2",
+      "heap": 477,
+      "color_transfers": 8,
+      "max_packet_fuel": 15,
+      "max_encoded_bits": 2388,
+      "max_packet_nodes": 108,
+      "branch": 184,
+      "terminal": 185,
+      "forced": 5,
+      "packets": 6,
+      "original_states": 374
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H4.R1.H3",
+      "heap": 957,
+      "color_transfers": 9,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2124,
+      "max_packet_nodes": 96,
+      "branch": 282,
+      "terminal": 283,
+      "forced": 15,
+      "packets": 9,
+      "original_states": 580
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H4.R1.H4",
+      "heap": 958,
+      "color_transfers": 9,
+      "max_packet_fuel": 18,
+      "max_encoded_bits": 2454,
+      "max_packet_nodes": 111,
+      "branch": 315,
+      "terminal": 316,
+      "forced": 25,
+      "packets": 9,
+      "original_states": 656
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H1",
+      "heap": 59,
+      "color_transfers": 5,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 1838,
+      "max_packet_nodes": 83,
+      "branch": 189,
+      "terminal": 190,
+      "forced": 3,
+      "packets": 6,
+      "original_states": 382
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H2",
+      "heap": 121,
+      "color_transfers": 6,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2674,
+      "max_packet_nodes": 121,
+      "branch": 316,
+      "terminal": 317,
+      "forced": 13,
+      "packets": 10,
+      "original_states": 646
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H1",
+      "heap": 245,
+      "color_transfers": 7,
+      "max_packet_fuel": 15,
+      "max_encoded_bits": 2586,
+      "max_packet_nodes": 117,
+      "branch": 347,
+      "terminal": 348,
+      "forced": 7,
+      "packets": 11,
+      "original_states": 702
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H2",
+      "heap": 987,
+      "color_transfers": 9,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 2718,
+      "max_packet_nodes": 123,
+      "branch": 119,
+      "terminal": 120,
+      "forced": 3,
+      "packets": 4,
+      "original_states": 242
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H3",
+      "heap": 988,
+      "color_transfers": 9,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 2410,
+      "max_packet_nodes": 109,
+      "branch": 329,
+      "terminal": 330,
+      "forced": 11,
+      "packets": 10,
+      "original_states": 670
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H1",
+      "heap": 1979,
+      "color_transfers": 10,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 2564,
+      "max_packet_nodes": 116,
+      "branch": 57,
+      "terminal": 58,
+      "forced": 1,
+      "packets": 1,
+      "original_states": 116
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H2",
+      "heap": 1980,
+      "color_transfers": 10,
+      "max_packet_fuel": 16,
+      "max_encoded_bits": 2784,
+      "max_packet_nodes": 126,
+      "branch": 354,
+      "terminal": 355,
+      "forced": 20,
+      "packets": 9,
+      "original_states": 729
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H1",
+      "heap": 3963,
+      "color_transfers": 11,
+      "max_packet_fuel": 11,
+      "max_encoded_bits": 2124,
+      "max_packet_nodes": 96,
+      "branch": 101,
+      "terminal": 102,
+      "forced": 2,
+      "packets": 4,
+      "original_states": 205
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2.R1.H1",
+      "heap": 7929,
+      "color_transfers": 12,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2366,
+      "max_packet_nodes": 107,
+      "branch": 104,
+      "terminal": 105,
+      "forced": 4,
+      "packets": 4,
+      "original_states": 213
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2.R1.H2",
+      "heap": 15861,
+      "color_transfers": 13,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2146,
+      "max_packet_nodes": 97,
+      "branch": 253,
+      "terminal": 254,
+      "forced": 11,
+      "packets": 8,
+      "original_states": 518
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2.R1.H3",
+      "heap": 31725,
+      "color_transfers": 14,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 2762,
+      "max_packet_nodes": 125,
+      "branch": 161,
+      "terminal": 162,
+      "forced": 6,
+      "packets": 4,
+      "original_states": 329
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2.R1.H4",
+      "heap": 31726,
+      "color_transfers": 14,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 2454,
+      "max_packet_nodes": 111,
+      "branch": 331,
+      "terminal": 332,
+      "forced": 16,
+      "packets": 10,
+      "original_states": 679
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H3",
+      "heap": 3965,
+      "color_transfers": 11,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 2740,
+      "max_packet_nodes": 124,
+      "branch": 175,
+      "terminal": 176,
+      "forced": 5,
+      "packets": 5,
+      "original_states": 356
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H4",
+      "heap": 3966,
+      "color_transfers": 11,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 2278,
+      "max_packet_nodes": 103,
+      "branch": 282,
+      "terminal": 283,
+      "forced": 21,
+      "packets": 8,
+      "original_states": 586
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H1",
+      "heap": 123,
+      "color_transfers": 6,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 2410,
+      "max_packet_nodes": 109,
+      "branch": 149,
+      "terminal": 150,
+      "forced": 6,
+      "packets": 4,
+      "original_states": 305
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H2",
+      "heap": 249,
+      "color_transfers": 7,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 1904,
+      "max_packet_nodes": 86,
+      "branch": 184,
+      "terminal": 185,
+      "forced": 5,
+      "packets": 5,
+      "original_states": 374
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H3",
+      "heap": 501,
+      "color_transfers": 8,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 1860,
+      "max_packet_nodes": 84,
+      "branch": 228,
+      "terminal": 229,
+      "forced": 6,
+      "packets": 7,
+      "original_states": 463
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H4",
+      "heap": 502,
+      "color_transfers": 8,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 2806,
+      "max_packet_nodes": 127,
+      "branch": 363,
+      "terminal": 364,
+      "forced": 18,
+      "packets": 9,
+      "original_states": 745
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1.R1.H1",
+      "heap": 251,
+      "color_transfers": 7,
+      "max_packet_fuel": 16,
+      "max_encoded_bits": 2806,
+      "max_packet_nodes": 127,
+      "branch": 147,
+      "terminal": 148,
+      "forced": 7,
+      "packets": 4,
+      "original_states": 302
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1.R1.H2",
+      "heap": 505,
+      "color_transfers": 8,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 1816,
+      "max_packet_nodes": 82,
+      "branch": 129,
+      "terminal": 130,
+      "forced": 5,
+      "packets": 5,
+      "original_states": 264
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1.R1.H3",
+      "heap": 1013,
+      "color_transfers": 9,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 2168,
+      "max_packet_nodes": 98,
+      "branch": 67,
+      "terminal": 68,
+      "forced": 1,
+      "packets": 2,
+      "original_states": 136
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1.R1.H4.R1.H1",
+      "heap": 2029,
+      "color_transfers": 10,
+      "max_packet_fuel": 15,
+      "max_encoded_bits": 2630,
+      "max_packet_nodes": 119,
+      "branch": 198,
+      "terminal": 199,
+      "forced": 12,
+      "packets": 5,
+      "original_states": 409
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1.R1.H4.R1.H2",
+      "heap": 4061,
+      "color_transfers": 11,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2498,
+      "max_packet_nodes": 113,
+      "branch": 125,
+      "terminal": 126,
+      "forced": 5,
+      "packets": 4,
+      "original_states": 256
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1.R1.H4.R1.H3",
+      "heap": 8125,
+      "color_transfers": 12,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 1992,
+      "max_packet_nodes": 90,
+      "branch": 190,
+      "terminal": 191,
+      "forced": 6,
+      "packets": 6,
+      "original_states": 387
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1.R1.H4.R1.H4",
+      "heap": 8126,
+      "color_transfers": 12,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2498,
+      "max_packet_nodes": 113,
+      "branch": 245,
+      "terminal": 246,
+      "forced": 15,
+      "packets": 8,
+      "original_states": 506
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H2",
+      "heap": 507,
+      "color_transfers": 8,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 2564,
+      "max_packet_nodes": 116,
+      "branch": 99,
+      "terminal": 100,
+      "forced": 1,
+      "packets": 3,
+      "original_states": 200
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H3",
+      "heap": 508,
+      "color_transfers": 8,
+      "max_packet_fuel": 12,
+      "max_encoded_bits": 2696,
+      "max_packet_nodes": 122,
+      "branch": 313,
+      "terminal": 314,
+      "forced": 13,
+      "packets": 9,
+      "original_states": 640
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H1",
+      "heap": 509,
+      "color_transfers": 8,
+      "max_packet_fuel": 13,
+      "max_encoded_bits": 2454,
+      "max_packet_nodes": 111,
+      "branch": 283,
+      "terminal": 284,
+      "forced": 12,
+      "packets": 8,
+      "original_states": 579
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2",
+      "heap": 2043,
+      "color_transfers": 10,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2586,
+      "max_packet_nodes": 117,
+      "branch": 57,
+      "terminal": 58,
+      "forced": 2,
+      "packets": 1,
+      "original_states": 117
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H3",
+      "heap": 2044,
+      "color_transfers": 10,
+      "max_packet_fuel": 14,
+      "max_encoded_bits": 2498,
+      "max_packet_nodes": 113,
+      "branch": 382,
+      "terminal": 383,
+      "forced": 15,
+      "packets": 12,
+      "original_states": 780
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H4",
+      "heap": 1022,
+      "color_transfers": 9,
+      "max_packet_fuel": 18,
+      "max_encoded_bits": 2278,
+      "max_packet_nodes": 103,
+      "branch": 358,
+      "terminal": 359,
+      "forced": 29,
+      "packets": 11,
+      "original_states": 746
+    }
+  ],
+  "partitions": [
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H4",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        99,
+        114,
+        119
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        79,
+        84,
+        89
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        34,
+        36,
+        40
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        30,
+        62,
+        68
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4",
+      "arity": 3,
+      "assignments": 4,
+      "positions": [
+        26,
+        56
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        39,
+        44,
+        50
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2",
+      "arity": 3,
+      "assignments": 4,
+      "positions": [
+        32,
+        38
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        85,
+        87,
+        89
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1.R1.H4",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        50,
+        56,
+        62
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H1",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        32,
+        38,
+        44
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        53,
+        95,
+        98
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        73,
+        89,
+        92
+      ]
+    },
+    {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4",
+      "arity": 4,
+      "assignments": 8,
+      "positions": [
+        80,
+        83,
+        86
+      ]
+    }
+  ],
+  "assurance_limit": "Verified the packed source against the archived search trees and their original raw Lean verdicts. A new official Lean verdict for the assembled H4 is a separate observation."
+}
