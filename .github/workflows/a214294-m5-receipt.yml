@@ -1,0 +1,40 @@
+name: Extract checked A214294 minimum-five receipt
+on:
+  push:
+    branches: [research/math-fleet/w30]
+    paths:
+      - .github/workflows/a214294-m5-receipt.yml
+      - research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/extract_m5_receipt.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: a214294-m5-receipt-w30
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact receipt extractor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/extract_m5_receipt.py
+      - name: Verify the completed artifact and recover exact small records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C job rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I job/research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/extract_m5_receipt.py
+      - name: Preserve the small receipt without changing proof data
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a214294-m5-receipt-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 30
