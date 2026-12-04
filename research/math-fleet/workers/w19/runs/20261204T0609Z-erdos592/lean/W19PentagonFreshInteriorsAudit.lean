@@ -1,0 +1,3 @@
+import W19PentagonFreshInteriors
+#print axioms W19PentagonFreshInteriors.avoid
+#print axioms W19PentagonFreshInteriors.fresh

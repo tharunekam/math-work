@@ -1,0 +1,2 @@
+import W19MixedPentagonPayoff
+#print axioms W19MixedPentagonPayoff.every_full_set

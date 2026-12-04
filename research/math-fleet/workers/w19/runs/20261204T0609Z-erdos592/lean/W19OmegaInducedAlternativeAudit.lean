@@ -1,0 +1,4 @@
+import W19OmegaInducedAlternative
+#print axioms W19OmegaInducedAlternative.bipartite_of_codegree
+#print axioms W19OmegaInducedAlternative.on_carrier
+#print axioms W19OmegaInducedAlternative.alternative
