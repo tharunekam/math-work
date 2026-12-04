@@ -1,0 +1,179 @@
+name: Check W24 reverse barrier lemmas
+
+'on':
+  push:
+    branches: [research/math-fleet/w24]
+    paths:
+      - '.github/workflows/w24-square-queue-check.yml'
+      - 'research/lefttosolve/arxiv-2602.07563/lean/*.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.event.repository.fork == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_COMMIT: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+      SOURCE_DIR: research/lefttosolve/arxiv-2602.07563/lean
+      MODULES_JSON: |
+        [{"name":"QueueReverseBarrier","sha256":"96b8773c28b50535704b53977649c57db11b83f9605b0353341e9a2302d15e29","declarations":["WastlundReverseBarrier.complex_step","WastlundReverseBarrier.triangular","WastlundReverseBarrier.uniform_deletion","WastlundReverseBarrier.independent_deletion","WastlundReverseBarrier.extinction_bound","WastlundReverseBarrier.drift_identity","WastlundReverseBarrier.drift_bound","WastlundReverseBarrier.intercept_formula","WastlundReverseBarrier.intercept_nonnegative","WastlundReverseBarrier.numerical_margin"]}]
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: ${{ env.SOURCE_DIR }}
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_COMMIT }}
+          path: formal
+          persist-credentials: false
+
+      - name: Check sources and install the pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL_COMMIT"
+          printf '%s' "$MODULES_JSON" > results/modules.json
+          jq -er '.[] | "\(.sha256)  \(.name).lean"' results/modules.json > results/source-sha256.txt
+          (cd "evidence/$SOURCE_DIR" && sha256sum --strict --check "$GITHUB_WORKSPACE/results/source-sha256.txt")
+          cd formal
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          printf '%s  %s\n' "$MANIFEST_SHA256" lake-manifest.json | sha256sum --strict --check
+          test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = "$MATHLIB_COMMIT"
+          cp lake-manifest.json "$GITHUB_WORKSPACE/results/"
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$release" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst'
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm -- "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
+          grep -F "$LEAN_COMMIT" "$GITHUB_WORKSPACE/results/lean-version.txt"
+          lake exe cache get 2>&1 | tee "$GITHUB_WORKSPACE/results/cache.log"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > "$GITHUB_WORKSPACE/results/packages.tsv"
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < "$GITHUB_WORKSPACE/results/packages.tsv"
+
+      - name: Compile each module and audit each named declaration
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 - <<'PY'
+          import base64, hashlib, json, os, re, subprocess, tempfile
+          from pathlib import Path
+
+          env = os.environ
+          root = Path(env["GITHUB_WORKSPACE"])
+          out = root / "results"
+          work = Path(tempfile.mkdtemp(dir=env["RUNNER_TEMP"]))
+          env["LEAN_PATH"] = str(work) + os.pathsep + env.get("LEAN_PATH", "")
+          allow = {"propext", "Classical.choice", "Quot.sound"}
+          receipt = {
+              "scope": "standalone auxiliary Lean declarations",
+              "repository": env["GITHUB_REPOSITORY"], "commit": env["GITHUB_SHA"],
+              "run_id": env["GITHUB_RUN_ID"], "attempt": env["GITHUB_RUN_ATTEMPT"],
+              "formal_commit": env["FORMAL_COMMIT"], "mathlib_commit": env["MATHLIB_COMMIT"],
+              "lean_commit": env["LEAN_COMMIT"], "lean_archive_sha256": env["LEAN_ARCHIVE_SHA256"],
+              "manifest_sha256": env["MANIFEST_SHA256"], "modules": [], "commands": [],
+          }
+
+          def lean(args, log):
+              argv = ["lean", "--root=" + str(work), *args]
+              print("CHECK_COMMAND_JSON:" + json.dumps(argv), flush=True)
+              run = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              receipt["commands"].append({"argv": argv, "exit_status": run.returncode,
+                  "stdout_bytes": len(run.stdout), "stdout_sha256": hashlib.sha256(run.stdout).hexdigest(),
+                  "log": log.name})
+              log.write_bytes(run.stdout)
+              if run.returncode:
+                  print(run.stdout.decode(errors="replace"), flush=True)
+                  raise SystemExit(f"{log.name}: Lean exited {run.returncode}")
+              return run.stdout.decode()
+
+          failed_modules = []
+          compiled = []
+          for spec in json.loads(env["MODULES_JSON"]):
+              name = spec["name"]
+              filename = name + ".lean"
+              path = Path(env["SOURCE_DIR"]) / filename
+              src = (root / "evidence" / path).read_bytes()
+              digest = hashlib.sha256(src).hexdigest()
+              if digest != spec["sha256"]:
+                  raise SystemExit(f"{path}: SHA-256 mismatch")
+              (work / filename).write_bytes(src)
+              (out / filename).write_bytes(src)
+              try:
+                  lean(["-o", str(work / (name + ".olean")), str(work / filename)], out / (name + ".compile.log"))
+              except SystemExit as exc:
+                  print(str(exc), flush=True)
+                  failed_modules.append(name)
+                  continue
+              print(f"Compiled {filename} (exit 0, SHA-256 {digest})", flush=True)
+              record = {"path": str(path), "sha256": digest, "bytes": len(src), "compile_exit": 0, "declarations": {}}
+              compiled.append((name, spec["declarations"], record))
+          if compiled:
+              audit = work / "CompleteAxiomAudit.lean"
+              decls = [d for _, ds, _ in compiled for d in ds]
+              owners = {d: r for _, ds, r in compiled for d in ds}
+              if len(owners) != len(decls):
+                  raise SystemExit("duplicate declaration in combined audit")
+              driver = "".join(f"import {n}\n" for n, _, _ in compiled)
+              driver += "".join(f"#print axioms {d}\n" for d in decls)
+              audit.write_text(driver)
+              (out / audit.name).write_text(driver)
+              raw = lean([str(audit)], out / "combined.axioms.log")
+              print(raw.rstrip(), flush=True)
+              chunks = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", raw)
+              if chunks[0].strip() or len(chunks) != 1 + len(decls):
+                  raise SystemExit("incomplete combined axiom audit")
+              for decl, raw in zip(decls, chunks[1:], strict=True):
+                  (out / (decl + ".axioms.log")).write_text(raw)
+                  message = " ".join(raw.split())
+                  match = re.fullmatch(re.escape(f"'{decl}' depends on axioms: ") + r"\[([^\]]*)\]", message)
+                  if match:
+                      axioms = [s.strip() for s in match[1].split(",") if s.strip()]
+                  elif message == f"'{decl}' does not depend on any axioms":
+                      axioms = []
+                  else:
+                      raise SystemExit(f"unrecognized output for {decl}: {message}")
+                  if set(axioms) - allow:
+                      raise SystemExit(f"{decl} uses a disallowed axiom: {axioms}")
+                  owners[decl]["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
+              receipt["modules"].extend(r for _, _, r in compiled)
+          if failed_modules:
+              raise SystemExit("Modules failed to compile: " + ", ".join(failed_modules))
+          receipt["audit_mode"] = "one combined driver, one #print axioms command per declaration"
+          receipt["result"] = "standalone_compile_and_axiom_checks_passed"
+          raw = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
+          (out / "receipt.json").write_bytes(raw)
+          print("HELPER_RECEIPT_SHA256:" + hashlib.sha256(raw).hexdigest())
+          print("HELPER_RECEIPT_BASE64:" + base64.b64encode(raw).decode())
+          PY
+
+      - name: Preserve sources, diagnostics, declaration audits and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w24-square-queue-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
