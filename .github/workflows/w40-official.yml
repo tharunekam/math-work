@@ -1,0 +1,85 @@
+name: W40 single-file upstream checker
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-official.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/packed/official-request.json
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+      TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
+      UPSTREAM_COMMIT: f29c9f5d6c9a47b6d440eb78150d0b1fcf526ecd
+      OMA_CHECK_GIT_SOURCE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/packed
+            research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: f29c9f5d6c9a47b6d440eb78150d0b1fcf526ecd
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the exact candidate and canonical files
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          cp "evidence/$PACKET/resume-g2/packed/$TARGET.lean" canonical/proofs/
+          cd canonical
+          echo "5c9122d9db5b14052bc0be79b3822ae54eb7922ffea8944798c7fcc826fe37f2  proofs/$TARGET.lean" | sha256sum -c
+          test "$(git rev-parse HEAD)" = "$UPSTREAM_COMMIT"
+          test "$(git rev-parse HEAD:reductions/${TARGET%.H1}.lean)" = bbf68921225f11cb14b6ef57171b2ef4841fdd2f
+          mapfile -t inputs < <(python3 -I tools/proof_checkout.py --prerequisites "proofs/$TARGET.lean")
+          git ls-tree -z --name-only HEAD -- "${inputs[@]}" | xargs -0 -r git restore --ignore-skip-worktree-bits --source=HEAD --worktree --
+          python3 -I tools/lint.py "proofs/$TARGET.lean" data/catalog.json > ../results/lint.json
+          git rev-parse HEAD > ../results/upstream.txt
+      - name: Install the pinned checker runtime
+        run: |
+          set -euo pipefail
+          script="evidence/$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum -c
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          "$HOME/.elan/bin/lean" --version | tee ../results/lean-version.txt
+          grep -F '819816b2' ../results/lean-version.txt
+          "$HOME/.elan/bin/lake" exe cache get > ../results/cache.log 2>&1 || "$HOME/.elan/bin/lake" exe cache get >> ../results/cache.log 2>&1
+      - name: Run the unmodified canonical checker
+        run: |
+          set -uo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          cd canonical
+          echo "bash tools/check.sh proofs/$TARGET.lean ../results/verdict.json" > ../results/command.txt
+          bash tools/check.sh "proofs/$TARGET.lean" ../results/verdict.json > ../results/stdout.txt 2> ../results/stderr.txt
+          status=$?
+          echo "$status" > ../results/exit.txt
+          cat ../results/verdict.json
+          exit "$status"
+      - name: Preserve the verdict and complete output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-official-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,46 @@
+{
+  "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "modules": [
+    {
+      "module": "Columns",
+      "source_sha256": "1d27593a3a522146c0da003681de34270ee0377b1ee43fa6a19b8ab6e49a9723",
+      "command": "lean -j1 -DElab.async=false -s 131072 -o Columns.olean Columns.lean",
+      "exit_code": 0,
+      "olean_sha256": "530490325f61ea37226deb82db74ad97105fcfc8ceb76e2992c8527d9ad68ced",
+      "stdout": ""
+    },
+    {
+      "module": "RadixBoard",
+      "source_sha256": "1a488d7df0714d3b0c1030c390b58a7cb8a08c945887cbc7bb17b27bf2a97e5d",
+      "command": "lean -j1 -DElab.async=false -s 131072 -o RadixBoard.olean RadixBoard.lean",
+      "exit_code": 0,
+      "olean_sha256": "b402024c1b23a506938560278c2033c7609ad2c3ebe97e0780203c049c003ed0",
+      "stdout": "'W40RadixBoard.sweep_good' depends on axioms: [propext, Quot.sound]\n'W40RadixBoard.conflict_clear' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "RadixRows",
+      "source_sha256": "a1d49c4a984bfc81b4badc4d01bd5e7089cf34b1b359bd39b97cac4fed3167eb",
+      "command": "lean -j1 -DElab.async=false -s 131072 -o RadixRows.olean RadixRows.lean",
+      "exit_code": 0,
+      "olean_sha256": "b5ff19bceb9b1c34ac1caed6e36e1fb18c0c14ab022285a253e9ea242189e384",
+      "stdout": "'W40RadixBoard.seed_good' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "RadixCheck",
+      "source_sha256": "76832d7f818e5be9b6be17dbccd30a34e1c0f655e9582b893f0eb73d3de34ad8",
+      "command": "lean -j1 -DElab.async=false -s 131072 -o RadixCheck.olean RadixCheck.lean",
+      "exit_code": 0,
+      "olean_sha256": "609592179747d42dd3a16ccde3c8c075f5126f76c28ed929b6eb0278cc2f94f0",
+      "stdout": "'W40RadixBoard.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "RadixCase39",
+      "source_sha256": "fcb460ab0dd3422a326345d6a043594fbbddaae71d53fe8d392211fab95df8f8",
+      "command": "lean -j1 -DElab.async=false -s 131072 -o RadixCase39.olean RadixCase39.lean",
+      "exit_code": 137,
+      "olean_sha256": null,
+      "stdout": ""
+    }
+  ],
+  "result": "Generic radix-map soundness verified. Direct kernel computation on n00039 received SIGKILL. Packed and scalar implementations independently kernel-refute this core."
+}
