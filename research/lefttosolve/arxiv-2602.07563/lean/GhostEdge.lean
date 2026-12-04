@@ -49,7 +49,7 @@ theorem costFamilies (k : ℕ) (w : Option R × C → ℝ) (b : C) (x : ℝ) :
       (∑ a ∈ s, if a = (none,b) then x else w a) = ∑ a ∈ s, w a := by
     refine Finset.sum_congr rfl ?_
     intro a ha
-    have h : a ≠ (none,b) := fun h => hn (h ▸ ha)
+    have h : a ≠ (none,b) := fun h => hn (show (none,b) ∈ s from h ▸ ha)
     simp [h]
   ext v
   constructor
@@ -88,17 +88,17 @@ theorem leastEnabled {A B : Set ℝ} {p v : ℝ} (hp : IsLeast A p) (hv : IsLeas
       exact Or.inr ⟨p, hp.1, rfl⟩
   · rintro y (hy | ⟨q, hq, rfl⟩)
     · exact (min_le_left _ _).trans (hv.2 hy)
-    · exact (min_le_right _ _).trans (add_le_add_right (hp.2 hq) _)
+    · exact (min_le_right _ _).trans (add_le_add (hp.2 hq) (le_refl x))
 
 theorem integrateEdge (p v t : ℝ) :
     (∫ x in (0:ℝ)..(v-p), t * Real.exp (t*(p+x))) =
       Real.exp (t*v) - Real.exp (t*p) := by
   have hd (x : ℝ) : HasDerivAt (fun y : ℝ => Real.exp (t*(p+y)))
       (t * Real.exp (t*(p+x))) x := by
-    convert (((hasDerivAt_id x).const_add p).const_mul t).exp using 1 <;> ring
+    convert (((hasDerivAt_id x).const_add p).const_mul t).exp using 1 <;> simp [id] <;> ring
   have hc : Continuous (fun x : ℝ => t * Real.exp (t*(p+x))) := by fun_prop
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (a := (0:ℝ)) (b := v-p) (fun x _ => hd x) hc.intervalIntegrable
+    (a := (0:ℝ)) (b := v-p) (fun x _ => hd x) (hc.intervalIntegrable _ _)
   simpa using h
 
 end WastlundGhostEdge
