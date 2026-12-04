@@ -94,3 +94,12 @@ and q+2 disjoint equal-sum blocks shift the cube by their common sum. It uses
 the original uniqueness and positivity definitions and has no density hypothesis.
 Its separate pinned Lean check is now requested. The later progression exclusion,
 counting estimates, and Tauberian deduction remain paper arguments.
+
+## Third pinned Lean check completed
+
+[FiniteCube.lean](research-coin/finite-cube/FiniteCube.lean) passed the pinned
+[Lean4.33.1 run](https://github.com/tharunekam/math-work/actions/runs/47267460024) on its first attempt. The original
+[checker receipt](research-coin/finite-cube/FiniteCube.check.json), source bytes,
+compiler log, axiom report, and dependency pins are saved together. This verifies
+finite small-subset closure and equal-block cube transport under the original
+positivity and uniqueness definitions. It does not verify the entire target.

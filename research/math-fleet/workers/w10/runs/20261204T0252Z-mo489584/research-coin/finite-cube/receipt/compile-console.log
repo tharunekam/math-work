@@ -1,0 +1,12 @@
+OMA.CoinCube489584.low_cube_of_small_subsets {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (hp : ∀ s ∈ S, 0 < s)
+  (q v : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S)
+  (hsmall : ∀ J ⊆ E, J.card ≤ q + 1 → OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)) (J : Finset ℕ) :
+  J ⊆ E → OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)
+'OMA.CoinCube489584.low_cube_of_small_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+  (hp : ∀ s ∈ S, 0 < s) (q v d : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (blocks : Finset (Finset ℕ))
+  (hnum : q + 2 ≤ blocks.card) (hsub : ∀ K ∈ blocks, K ⊆ E) (hsep : ∀ K ∈ blocks, ∀ L ∈ blocks, K ≠ L → Disjoint K L)
+  (hsum : ∀ K ∈ blocks, ∑ s ∈ K, s = d) (hcube : ∀ J ⊆ E, OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)) (J : Finset ℕ) :
+  J ⊆ E → OMA.CoinCube489584.Low S q (v + d + ∑ s ∈ J, s)
+'OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+W10_CUBE_RECEIPT {"schema_version":1,"kind":"standalone_research_lemma_check","source":"FiniteCube.lean","source_bytes":5346,"source_sha256":"eb5677fee322a4376ac35e0adde31b0e1187dd7d00a47180fa486b81da11606b","started_utc":"2026-12-04T04:35:27.142918+00:00","completed_utc":"2026-12-04T04:35:31.192540+00:00","command":["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean","/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/finite-cube/FiniteCube.lean"],"kernel_exit_code":0,"kernel_log":"kernel.log","kernel_log_sha256":"915d056c97d2c6a3813f8effdbcb733a8dc75ffa3a3ab5041901f4aa18fa1eac","axioms_by_theorem":{"OMA.CoinCube489584.low_cube_of_small_subsets":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks":["propext","Classical.choice","Quot.sound"]},"axioms_allowed":true,"checked":true,"official_checked":false,"root_solved":false,"runtime":{"lean":"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474"},"github":{"evidence_commit":"8b7b087283996f37a2685915c643faa034bb9b55","run_id":"47267460024","run_attempt":"1"}}

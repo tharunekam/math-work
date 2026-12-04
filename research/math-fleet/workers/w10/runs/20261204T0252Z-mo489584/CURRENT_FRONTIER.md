@@ -1,8 +1,9 @@
 # Current research frontier: all ranks and all residue periods
 
-The root is still open. Both earlier standalone Lean files are checked, with exact
-receipts preserved. The new arguments below have internal mathematical review;
-they have not been passed through the Lean kernel or the official root checker.
+The root is still open. Three standalone Lean files are checked, with exact
+receipts preserved. The finite-cube core below is now kernel checked. The density,
+counting, analytic, and residue deductions remain paper arguments; the official
+root checker has not accepted this target.
 
 ## Read these first
 
@@ -46,18 +47,31 @@ coefficient is not, by itself, a known contradiction. Keep this limit explicit.
 ## Ownership and verification
 
 Active owner remains w10-20261204-mo489584, generation1. Latest verified heartbeat
-8496985f8a1513f41c9f242b4ac7ed44936c971d expires2026-12-04T05:43:48Z. Refresh live
+0308fc23d33a8f10024f67c8245a02f00ddbe47b expires2026-12-04T06:04:37Z. Refresh live
 agent-operations and legacy control before mutation; do not duplicate the parent.
 The excluded public 4369*2^v family remains outside this lane.
 
 MarkerTransport passed run47258756714, job144792663182. DenominationMates passed
 run47261346007, job144801270387. Both use pinned Lean4.33.1 and only allowed axioms.
 Their raw receipts, source bytes, logs, and dependency pins are adjacent to the
-proofs. A third finite-cube formalization is in development, with no success
-asserted yet. No official_checked or publisher-ready marker is warranted.
+proofs. FiniteCube passed run47267460024, job144821493600, on its first run.
+Both audited cube theorems use only propext, Classical.choice, and Quot.sound.
+Its exact receipt and raw compiler output are in research-coin/finite-cube/receipt.
+No official_checked or publisher-ready marker is warranted for these helpers.
 
 The earlier support PR77 is merged. MO238755 is a separate official accepted proof
 whose publication remains held by earlier upstream PR186865, last checked open
-at03:43UTC. Keep that hold and avoid duplicate publication. The hourly continuation
+at04:43UTC. Keep that hold and avoid duplicate publication. The hourly continuation
 recorded a failed run and was re-enabled at04:14UTC; do not claim an unobserved
 successful background execution.
+
+## Additional current reductions
+
+[Exact residue lifts](research-coin/structural/EXACT_RESIDUE_LIFTS.md) distinguishes
+modular length from ordinary total and derives containment of the unique minimal
+exceptional word. It also reduces small residue-height cases to power-of-two
+periods; check its stated threshold rather than assuming every period is binary.
+[Primitive fiber force](research-coin/structural/PRIMITIVE_FIBER_FORCE.md) isolates
+the remaining rank-three collision concentration. The rank-two bad-partner note
+now includes infinite-set dissociation and a four-payment complement-cube bound.
+These results do not yet exclude the required large exceptional fibers.

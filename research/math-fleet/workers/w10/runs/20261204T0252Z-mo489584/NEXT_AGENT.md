@@ -1,3 +1,17 @@
+# Three checked helpers: resume here
+
+FiniteCube passed pinned Lean4.33.1 run47267460024/job144821493600 at evidence
+8b7b087283996f37a2685915c643faa034bb9b55. Its exact receipt is now preserved.
+Do not rerun or change the three successful sources without a mathematical need.
+Read CURRENT_FRONTIER.md, ALL_RANK_BAD_LINKS.md, EXACT_RESIDUE_LIFTS.md, and
+PRIMITIVE_FIBER_FORCE.md. Continue the global contradiction; the full target is
+not solved, officially checked, or publisher ready. Parent ownership remains
+w10-20261204-mo489584/generation1. Refresh the live registry before any mutation.
+MO238755's earlier competing upstream PR186865 remains open at04:43UTC; preserve
+the existing publication hold. Do not duplicate it.
+
+Historical checkpoints below retain their original dates and superseded status.
+
 # Latest starting point
 
 Read CURRENT_FRONTIER.md and ALL_RANK_BAD_LINKS.md before the historical notes
