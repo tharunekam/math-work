@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-12-04T02:03:39.764562+00:00",
+  "inputs_sha256": {
+    "dense-geometry/four-components/SEPARATE-EXTERIOR-COMPLETION.md": "889793b7670bb9ede25edc9f474b4e66617b9bf8957034b46111161674d26ac2",
+    "dense-geometry/four-components/SEPARATE-EXTERIOR-SOURCES.md": "ff69999e566fc94ca2d7b694c77308721da580f9b347db8b6338c4d69ba98ddf",
+    "dense-geometry/four-components/separate_source_certificate.py": "ec7f56f5e478d225e53c66a88ae10645727a6aa46283b959528f2f4999292fe8",
+    "dense-geometry/four-components/separate_source_certificate.json": "a6dc2f3c866d386cc3073ca3c8162675f7d7af636518a2b0ef5f3b89bca676b2",
+    "dense-geometry/four-components/terminal_cochain_certificate.py": "6bc9c57e94ad2f831faf9d87e2933ad02642a3a1fb2d742de70ef47e6259009b",
+    "dense-geometry/four-components/terminal_cochain_certificate.json": "05bbfe3145ca7a6152f4ebce687a1c9177daea10ea154f60a9f482c8a244bfc2",
+    "four-component-review/terminal_verify.py": "e0c2c4e52326fa0559c01142e7d8af295cc12ffa8831e59a86de021775e5b3f8",
+    "four-component-review/terminal-receipt.json": "35a1938652e0bc944901aaa97f687c6f8f5135d4cabeaacd99e65a59db78d289",
+    "three-component-review/incidence.py": "dc06b47268bae63d0c0fc35dbd0a525af5c43f6ebef640091c2b5d709bac3d75",
+    "three-component-review/sink.py": "d3258a09ca4424918954a010bff0a30bf125b8d6ff5639fd9540c02b0eb0efb9",
+    "three-component-review/receipt.json": "7a8ea069f448bd296bfd234342ba7096dc71d41ff104ac106a78cfefeab639b2",
+    "dense-geometry/INCOMING-CYCLE-EXCHANGES.md": "495a02e05668a04a513ce1f75c23fbfdf9fcd489157f211b5aa404ddfc8ee31f",
+    "dense-geometry/COMMON-EXTERIOR-CYCLE.md": "f6789e80ac67753d92ce4e00b020d00d7ce88c802f5aaecdd89838f3534b0b9a",
+    "dense-geometry/SIMPLE-CYCLE-SINK.md": "78323fda78e9f0a8ee525660c56eca4b21f6e8bbb21d29481a12dd5dd102b4e7"
+  },
+  "independent_sources_sha256": {
+    "prerequisites.py": "5240298f1f87da00fded6b8add8261f0ead20ce5018888765663af49bc6ee10f",
+    "geometry.py": "62043b653547a02496e3e92db9d69f16b1a6af6112dce5a9744176a858c24ec8"
+  },
+  "commands": [
+    "python -B prerequisites.py > prerequisites.json",
+    "python -B geometry.py > geometry.json"
+  ],
+  "prerequisites": {
+    "local": {
+      "any": 2700,
+      "locked": 2364,
+      "odd": 288
+    },
+    "nonunit_cuts": [
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        -1
+      ],
+      [
+        3,
+        0,
+        1
+      ]
+    ]
+  },
+  "cut_and_cycle": {
+    "source_cut": {
+      "-2": {
+        "unit_minors": 4,
+        "example_indices_zero_based": [
+          0,
+          2,
+          4,
+          9
+        ]
+      },
+      "0": {
+        "unit_minors": 6,
+        "example_indices_zero_based": [
+          0,
+          2,
+          4,
+          6
+        ]
+      },
+      "2": {
+        "unit_minors": 4,
+        "example_indices_zero_based": [
+          0,
+          2,
+          4,
+          9
+        ]
+      }
+    },
+    "forbidden_cycle": {
+      "oriented_realizations": 24
+    }
+  },
+  "isolated_corner_chart": true,
+  "balanced_four_cycle_contradiction": true,
+  "separated_case_ordinary_review": "pass",
+  "crossed_case": "open",
+  "catalog_original": "open",
+  "lean_checked": false
+}
