@@ -1,0 +1,91 @@
+{
+  "source_sha256": {
+    "c/ratio6/POINTED_SHA256SUMS": "69b0e208c7b5efadb0200287e841b01504b15351412a8519729552c20b058bd0",
+    "c/ratio6/POINTED_SATURATIONS.md": "4e548bda6eebe57dacd47ef2eaafb8045ed4b039b48de82f81790bf1e7108365",
+    "c/ratio6/pair.gp": "291945483d3dcf1ef18de2806355c0a67c7f6ef359e5447a36af25177bd2e2ea",
+    "c/ratio6/prime173.gp": "eb86c9a0951831721bfa1fdb0f99b66cc1a45dbde2d0d512d00c87e190bc054f",
+    "c/ratio6/jets.gp": "ae659e265bcdaffddc3a48c093f426558c768ff40726fa54534ff7e31cb8931d",
+    "c/ratio6/jets173.txt": "34ca79152a670158e3c4addca55d8dc8380bd236cda2e4625e4bcfc65929c22c",
+    "c/next-ratio/fields.gp": "e6a725646257b18605b8d54e0ff2b83b50de0bbae6b11ef0af16e79642a1f6fd",
+    "c/ratio2-controls/finite_directions.py": "3b47f95b85ecac5c5e3a97dc9dcc5b1cad36e18f39c3ae92484c9a4c8d42942a",
+    "c/ratio6/intersection173.json": "4e730fe56a050c73fd8e787d766c623aaf828e81ff79f1640a206f382f053be2",
+    "c/ratio6/export.gp": "5401adbc3a6e3036e30277035b86620412756213dad652313f09c8a8e80ecfab",
+    "c/ratio6/algebra.json": "e994ccfc96adf3e80884ff45909a1858f7129c9773075414e96b3d616361eb42",
+    "c/ratio6/bind.py": "3c78c6b03addd8c04fbc91f3a7f5df061401ad76cec09917b43941f6b4de0f5f",
+    "c/ratio6/binding.txt": "d9a7844d897f3e77d8de96391a1c13165f53196103d29ab8186cc1c9a12f6160"
+  },
+  "gp_sha256": "96db9f9c75bcf665232278476bb752777086f6a86d1f645cb03a966987b96140",
+  "replays": [
+    {
+      "label": "jets",
+      "command": [
+        "/workspace/scratch/f1d5558bde9c/cube-research/elliptic/runtime/usr/bin/gp",
+        "-fq",
+        "-s",
+        "512M",
+        "../next-ratio/fields.gp",
+        "pair.gp",
+        "prime173.gp",
+        "jets.gp"
+      ],
+      "started_at": "2026-12-04T05:52:24.277880+00:00",
+      "seconds": 20.249872290001804,
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout_sha256": "34ca79152a670158e3c4addca55d8dc8380bd236cda2e4625e4bcfc65929c22c",
+      "verified_sha256": "34ca79152a670158e3c4addca55d8dc8380bd236cda2e4625e4bcfc65929c22c",
+      "byte_identical_to": "c/ratio6/jets173.txt"
+    },
+    {
+      "label": "intersection",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "../ratio2-controls/finite_directions.py",
+        "/workspace/scratch/d8f9dd11c217/lane-20261204/root/six-pointed-replay/jets.verified"
+      ],
+      "started_at": "2026-12-04T05:52:44.527993+00:00",
+      "seconds": 0.05071821700039436,
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout_sha256": "4e730fe56a050c73fd8e787d766c623aaf828e81ff79f1640a206f382f053be2",
+      "verified_sha256": "4e730fe56a050c73fd8e787d766c623aaf828e81ff79f1640a206f382f053be2",
+      "byte_identical_to": "c/ratio6/intersection173.json"
+    },
+    {
+      "label": "algebra",
+      "command": [
+        "/workspace/scratch/f1d5558bde9c/cube-research/elliptic/runtime/usr/bin/gp",
+        "-fq",
+        "-s",
+        "512M",
+        "../next-ratio/fields.gp",
+        "pair.gp",
+        "export.gp"
+      ],
+      "started_at": "2026-12-04T05:52:44.578890+00:00",
+      "seconds": 18.40173753899944,
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout_sha256": "d9c729c8d802181e0e88c642e9acf75c772e75f8c9d11c9ae00e0a4938b134b7",
+      "verified_sha256": "e994ccfc96adf3e80884ff45909a1858f7129c9773075414e96b3d616361eb42",
+      "byte_identical_to": "c/ratio6/algebra.json"
+    },
+    {
+      "label": "binding",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "bind.py",
+        "/workspace/scratch/d8f9dd11c217/lane-20261204/root/six-pointed-replay/jets.verified",
+        "/workspace/scratch/d8f9dd11c217/lane-20261204/root/six-pointed-replay/intersection.verified"
+      ],
+      "started_at": "2026-12-04T05:53:02.982369+00:00",
+      "seconds": 0.05627332500080229,
+      "returncode": 0,
+      "stderr_empty": true,
+      "stdout_sha256": "d9a7844d897f3e77d8de96391a1c13165f53196103d29ab8186cc1c9a12f6160",
+      "verified_sha256": "d9a7844d897f3e77d8de96391a1c13165f53196103d29ab8186cc1c9a12f6160",
+      "byte_identical_to": "c/ratio6/binding.txt"
+    }
+  ],
+  "scope": "Complete rational-direction classification only inside the three known rank-two saturations. No global elliptic rank upper bound or complete coefficient-six solution."
+}

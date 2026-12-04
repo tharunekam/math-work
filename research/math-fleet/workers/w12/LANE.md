@@ -1,22 +1,19 @@
-# w12 — JSP-000550 / Erdős 677
+# w12 - JSP-000550 / Erdos677
 
 Branch: `research/math-fleet/w12-justin-20261204`.
 Claim: https://github.com/tharunekam/math-work/issues/59 .
-Operations key: `justin-sun:jsp-000550`; foreground run `w12-justin-20261204`, generation 1.
+Operations key: `justin-sun:jsp-000550`; run `w12-justin-20261204`, generation1.
 
-The original remains open. Length-five coefficients 4/3 and 3 are complete
-in mathematical/CAS scope. Checkpoint ten additionally excludes coefficient2
-rootclass4 at every height; rootclass7 and full coefficient2 remain open.
-The exact proof and independent replays are in
-`jsp-000550/ratio-two/TWIST4_EXCLUSION.md` and the checkpoint-ten review.
-There are 28 kernel-checked Lean research sources. The complete coefficient
-and rootclass proofs are not end-to-end Lean formalized.
+The original remains open. Complete length-five coefficient cases4/3 and3
+are retained. Coefficient2 rootclass4 and coefficient6 rootclass40 are now
+excluded at all heights with independent implementations and actual replays.
+Coefficient2 has one remaining matching cover; coefficient6 has classes0,3,43.
+The new all-length separation bounds and all28 kernel-checked research Lean
+sources are saved. The coefficient proofs are not end-to-end Lean.
 
-Checkpoint nine's all-length bounds and coefficient12 global-gap certificates
-remain preserved. Five full coefficient ratios and arbitrary lengths are open.
-
-The general arithmetic worker owns coefficient2 rootclass7. The coefficient
-worker owns coefficient6, preserving overlap(3,4). The other worker develops
-all-length product correlations. The primary reviews, replays and publishes.
-No second original is claimed. No complete Justin submission, acceptance,
-award or upstream solution merge is claimed. Continuation defers to a live owner.
+See `jsp-000550/descent/CHECKPOINT_ELEVEN_REVIEW.md` and `status.json` for
+the exact scope, checker receipts and remaining obligations. General worker:
+coefficient2; coefficient worker: coefficient6; all-length worker: original
+product correlations. Root reviews, replays and publishes. No second original
+is claimed. No complete Justin submission, acceptance, prize or upstream
+solution merge is recorded. Continuation defers to a live owner.

@@ -101,3 +101,23 @@ zero with empty stderr. The second replay regenerates its arithmetic files
 and checks those as well. Root receipts record both actual complete runs.
 The rootclass4 result is mathematical/CAS, not end-to-end Lean. It does not
 exclude rootclass7 or settle the full coefficient-two case.
+
+## Checkpoint eleven
+
+Extract `local-reductions-and-gap-bounds.tar.gz` after the preceding eight
+archives. `CHECKPOINT_ELEVEN_MANIFEST.json` lists every source and receipt.
+Use PARI/GP2.17.2, Python3 and the previously recorded NumPy dependency.
+
+```sh
+python3 general/ratio2/twist7-certificate/replay.py --gp /path/to/gp
+python3 c/ratio6/twist7-review/review.py --gp /path/to/gp
+python3 c/ratio6/mask40/replay.py --gp /path/to/gp
+python3 general/review6/review.py /path/to/gp
+python3 search2/original-gap-powers/verify_gap_powers.py
+```
+
+Compare outputs to the corresponding frozen receipts. The pointed-saturation
+and product-owner notes give their separate replay commands. All commands
+must exit zero with empty stderr. Actual root receipts preserve timings,
+source hashes and exact-output comparisons. Optional infinity witnesses are
+research observations and are not premises of the complete exclusions.

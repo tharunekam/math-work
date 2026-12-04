@@ -22,23 +22,27 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-The [checkpoint-ten review](descent/CHECKPOINT_TEN_REVIEW.md) establishes the
-complete all-height exclusion of coefficient-two root class 4. Its normalized
-half coordinates, exhaustive dyadic calculations and eight finite-prime
-Jacobians have a separate mathematical review and independently implemented
-full replay. [Complete root-class proof](ratio-two/TWIST4_EXCLUSION.md).
+[Checkpoint eleven](descent/CHECKPOINT_ELEVEN_REVIEW.md) adds a complete
+all-height exclusion of coefficient-six rootclass40, using its rank-six
+Jacobian and independently checked bad-prime specialization at3 and7.
+[Coefficient-six proof and remaining classes](ratio-six/README.md).
 
-Root class 7 remains open for coefficient two, including the known overlapping
-centers (7,8). The coefficient-two result is therefore still incomplete.
-The complete length-five coefficient cases 4/3 and 3 and all 28 kernel-checked
-Lean research sources remain unchanged. These coefficient proofs are not
-end-to-end Lean formalizations.
+Coefficient-two rootclass4 remains completely excluded. Rootclass7 is now
+reduced to one matching cover and four coefficient classes modulo24;
+the actual overlapping centers(7,8) survive.
+[The one-cover reduction](ratio-two/TWIST7_REDUCTION.md) is not yet a
+complete rational-point classification.
 
-The [checkpoint-nine all-length restrictions](all-length/CHECKPOINT_NINE.md)
-give k<m^(11/24+eta) for fixed eta>0 and sufficiently large m, and
-E(T)=O(T/(log T)^(1/100)). They allow shorter sparse exceptions. Coefficient12
-class117 is everywhere locally soluble with unknown global Kummer membership.
-No complete original solution or prize submission is claimed.
+[New all-length height bounds](all-length/CHECKPOINT_ELEVEN.md) apply when
+the separation or reflected sum is a prime power, has a sufficiently large
+prime-power factor, or has a fixed bounded number of distinct prime divisors.
+The resulting finite ranges have not been exhausted.
+
+The complete coefficient cases4/3 and3 and all28 kernel-checked Lean research
+sources remain preserved. The coefficient and rootclass proofs are not
+end-to-end Lean formalizations. The original problem, five full coefficient
+ratios and the stated global rank/classification obligations remain open.
+No complete original submission, acceptance, award or upstream merge is claimed.
 
 ## Checked results retained
 

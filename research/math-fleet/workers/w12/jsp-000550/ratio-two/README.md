@@ -168,3 +168,8 @@ The [new review](../descent/CHECKPOINT_EIGHT_REVIEW.md) records the complete mat
 using the rational Jacobian and compatible half coordinates. This removes
 the need for a degree15 elliptic rank bound on that class. Class7 remains
 open. The previous arithmetic and subgroup results above are retained.
+
+## One remaining matching cover
+
+[Checkpoint eleven](TWIST7_REDUCTION.md) leaves mask13975888 and four classes
+modulo24 in rootclass7. Rational points on this cover remain unclassified.

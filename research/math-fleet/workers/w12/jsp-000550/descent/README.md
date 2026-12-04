@@ -39,3 +39,8 @@ The unsuccessful 600-second degree 36 class/unit computation is preserved as a t
 ## Reproduction
 
 The original relative layout under `sources` is also preserved in `../reproduction/descent-sources.tar.gz`. Extract it over the previous four archives. `VERIFIED_MANIFESTS.json` binds every frozen source packet; the archive has its own per-member SHA256 manifest. Source-only files and actual replay receipts are included; runtime binaries are omitted. Python, PARI/GP2.17.2, and SymPy for the optional geometric Smith calculation are used.
+
+## Checkpoint eleven
+
+[Reviewed new exclusions, reductions and height bounds](CHECKPOINT_ELEVEN_REVIEW.md).
+Earlier headings retain their historical scope. The original remains open.

@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "7c4cba770c574bb5dac1fc674fbd71bde879f5a3",
+  "checkpoint_parent": "342828f40192e009e8341b50b572ab5f08fcd9ca",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -116,9 +116,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "The original all-length conjecture is open. Length-five coefficients 4/3 and 3 are complete; coefficient2 rootclass4 is excluded at every height but rootclass7 remains open. Five full coefficient cases 3/2,2,4,6,12 remain. All-length asymptotic bounds allow sparse shorter exceptions. Coefficient12 class117 has unknown global Kummer membership.",
+  "remaining_gap": "Original all-length conjecture open. Complete length-five coefficients 4/3 and 3. Coefficient2 class4 and coefficient6 class40 excluded at every height; coefficient2 has one surviving matching cover, coefficient6 has classes0,3,43. Five full coefficient ratios remain. New all-length separation height bounds leave finite unexhausted ranges and arbitrary separations.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T05:29:26.600830+00:00",
+  "saved_at_utc": "2026-12-04T05:55:09.142772+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -303,7 +303,7 @@
       "global_Selmer_computation_complete": false
     },
     "end_to_end_lean_checked": false,
-    "remaining_obligation": "Rootclass4 is excluded independently of the degree15 elliptic rank. Class7 remains: classify all relevant rational directions on its surviving covers, or prove the remaining degree15 elliptic rank is at most5 and apply the existing complete known-subgroup classification.",
+    "remaining_obligation": "Class4 excluded. Class7 now has one matching cover13975888 and four coefficient classes mod24. Classify all relevant rational directions there or certify elliptic rank at most5; the existing complete known-saturation classification would then close this coefficient.",
     "two_saturated_known_subgroups": {
       "indices_from_original_controls": {
         "4": 4,
@@ -440,6 +440,44 @@
       ],
       "end_to_end_lean_checked": false,
       "proof": "ratio-two/TWIST4_EXCLUSION.md"
+    },
+    "rootclass7_one_cover_reduction": {
+      "matching_mask": 13975888,
+      "global_coefficient_modulus": 24,
+      "surviving_mod8": [
+        [
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          1,
+          6
+        ]
+      ],
+      "surviving_mod3": [
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      "signed_mod27_cells": 21,
+      "signed_mod243_log_cells": 76,
+      "all_height_necessary_conditions": true,
+      "full_rational_points_classified": false,
+      "independent_ternary_log_replay": true,
+      "proof": "ratio-two/TWIST7_REDUCTION.md"
     }
   },
   "ratio_two_reproduction_archive": {
@@ -692,5 +730,89 @@
     "sha256": "740873870459927d63cd227873bfc11906cdb0d8a9dd984f190b10dde1974614",
     "manifest": "reproduction/TWIST4_MANIFEST.json",
     "members": 46
+  },
+  "ratio_six_reduction": {
+    "ratio_solved": false,
+    "rational_jacobian_rank": 6,
+    "root_squareclasses_before": [
+      0,
+      3,
+      40,
+      43
+    ],
+    "remaining_root_squareclasses": [
+      0,
+      3,
+      43
+    ],
+    "rootclass40_exclusion": {
+      "solved": true,
+      "height_restriction": null,
+      "global_coefficient_modulus": 4,
+      "local_primes": [
+        3,
+        7
+      ],
+      "signed_septenary_cells": 14,
+      "septenary_special_two_group_order": 64,
+      "parity_vectors_per_mask": 128,
+      "joint_survivors": [
+        32,
+        32,
+        0,
+        32
+      ],
+      "independent_implementation": true,
+      "actual_primary_and_independent_root_replay": true
+    },
+    "known_saturation_directions": {
+      "0": [
+        "0",
+        "infinity"
+      ],
+      "40": [
+        "-3/10",
+        "6"
+      ],
+      "43": [
+        "-16/9",
+        "4/3"
+      ]
+    },
+    "known_saturation_signed_tuples": {
+      "0": 1168,
+      "40": 1280,
+      "43": 1408
+    },
+    "known_saturation_ranks": {
+      "0": 2,
+      "40": 2,
+      "43": 2
+    },
+    "global_elliptic_rank_upper_bounds_proved": false,
+    "rootclass3_has_known_origin": false,
+    "overlap_centers": [
+      3,
+      4
+    ],
+    "end_to_end_lean_checked": false,
+    "proof": "ratio-six/README.md"
+  },
+  "all_length_effective_height_bounds": {
+    "one_way_lcm_divisibility": true,
+    "prime_power_gap_or_reflected_sum": "m<(k+1)exp(2.07766k)",
+    "large_prime_power_factor": "D has prime-power divisor >=D^(1/2+eta) implies m<(1+1/k)exp(1.03883k(1+1/eta))",
+    "bounded_distinct_prime_bases": "For fixed t and all k>t, omega(m-n)<=t or omega(m+n+k+1)<=t implies m<=exp(C_t*k^2), with effectively computable C_t",
+    "remaining_finite_ranges_exhausted": false,
+    "exact_arithmetic_control_pairs": 57096,
+    "periodic_residue_pairs_exhausted_through_length": 7,
+    "end_to_end_lean_checked": false,
+    "proof": "all-length/CHECKPOINT_ELEVEN.md"
+  },
+  "checkpoint_eleven_reproduction_archive": {
+    "file": "reproduction/local-reductions-and-gap-bounds.tar.gz",
+    "sha256": "7eb9a085612ad8eaad684f34c9debb48c46042bbec65d4cf40a6175c842a0e50",
+    "manifest": "reproduction/CHECKPOINT_ELEVEN_MANIFEST.json",
+    "members": 126
   }
 }
