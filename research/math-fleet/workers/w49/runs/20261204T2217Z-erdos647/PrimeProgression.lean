@@ -8,7 +8,7 @@ namespace Erdos647CrossShift
 theorem reproduce_divisor_certificates {i a c Q : ℕ} (ha : 0 < a) (hQ : Q ≠ 0)
     (hc : c.Coprime Q) (bound : ℕ) :
     ∃ n > bound, n ≡ i + a * c [MOD Q] ∧ (n - i).divisors.card = 2 * a.divisors.card ∧
-      ∀ b < i + a * c, ∀ d ∣ Q, d ∣ i + a * c - b → d.divisors.card ≤ (n - b).divisors.card := by
+      ∀ b < i + a * c, ∀ d, d ∣ Q → d ∣ i + a * c - b → d.divisors.card ≤ (n - b).divisors.card := by
   obtain ⟨p, hpbound, hp, hpc⟩ :=
     Nat.forall_exists_prime_gt_and_modEq (max (max bound c) a) hQ hc
   have hbound : bound < p := lt_of_le_of_lt ((le_max_left bound c).trans (le_max_left _ a)) hpbound
@@ -23,7 +23,7 @@ theorem reproduce_divisor_certificates {i a c Q : ℕ} (ha : 0 < a) (hQ : Q ≠ 
   · have hcop : a.Coprime p := (Nat.coprime_of_lt_prime (by omega) hap hp).symm
     have hcard : p.divisors.card = 2 := by
       rw [hp.divisors]
-      simp [hp.ne_one, Ne.symm hp.ne_one]
+      simp [Ne.symm hp.ne_one]
     have heq : i + a * p - i = a * p := by omega
     rw [heq, hcop.card_divisors_mul, hcard, Nat.mul_comm]
   · intro b hb d hd hbase

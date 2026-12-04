@@ -59,7 +59,7 @@ theorem failing_shift_avoids_prime {n i k a p : ℕ} (hi : i < k) (hk : k < n)
   have hcop : b.Coprime p := (Nat.coprime_of_lt_prime (by omega) (by omega) hp).symm
   have hcard : p.divisors.card = 2 := by
     rw [hp.divisors]
-    simp [hp.ne_one, Ne.symm hp.ne_one]
+    simp [Ne.symm hp.ne_one]
   rw [← hbp, hcop.card_divisors_mul, hcard] at hfail
   have hbase := Nat.card_divisors_le_self b
   have hpi : p ∣ n - i := by rw [hfac]; exact dvd_mul_left p a

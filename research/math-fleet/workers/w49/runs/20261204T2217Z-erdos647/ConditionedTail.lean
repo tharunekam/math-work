@@ -16,7 +16,8 @@ private theorem reciprocal_step (x : ℝ) (hx : 0 ≤ x) :
       (mul_le_mul_of_nonneg_right (show x + 1 ≤ x + 2 by linarith) h₂.le)
   have h := one_div_le_one_div_of_le (mul_pos h₁ h₂) hden
   have htel : 1 / ((x + 1) * (x + 2)) + 1 / (x + 2) = 1 / (x + 1) := by
-    field_simp [ne_of_gt h₁, ne_of_gt h₂] <;> ring
+    field_simp [ne_of_gt h₁, ne_of_gt h₂]
+    ring
   linarith
 
 private theorem reciprocal_sum (t length : ℕ) :
