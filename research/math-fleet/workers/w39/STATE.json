@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T22:55:00Z",
+  "updated_at": "2026-12-04T22:59:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue an attack on the unresolved universal statement. Monitor the single running 355-wheel residual ECPP attempt, and validate its certificate if it completes.",
+  "next_action": "Evaluate the exact progression row mass and admissible-tuples obstruction, then pursue directions that can actually reach an individual zero or universal positivity.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -271,7 +271,16 @@
       4567,
       1
     ],
-    "exact_primality": "ECPP_requested_not_certified"
+    "exact_primality": "PARI_ECPP_certified_in_separate_processes",
+    "certificate": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/lifted-355/finite-prime/certificate.gp.gz",
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/lifted-355/finite-prime/receipt.json",
+    "verified_representation": {
+      "s": 4567,
+      "t": 1,
+      "p_bits": 5432,
+      "root_proved": false,
+      "lean_checked": false
+    }
   },
   "large_row_355": {
     "t": 107440632,
@@ -284,5 +293,12 @@
     "smallest_indexed_count": 24,
     "attained_at": "72723460248143",
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/structured-fibonacci"
+  },
+  "record_gap_search": {
+    "targets": 4152,
+    "minimum": 20,
+    "minimum_at": "1693182318746437",
+    "eliminated_eligible_shift_incidence": "146284/4574224",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/record-prime-gaps"
   }
 }
