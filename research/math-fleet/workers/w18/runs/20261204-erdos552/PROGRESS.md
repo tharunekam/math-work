@@ -2,7 +2,7 @@
 
 ## Outcome and exact scope
 
-The original cash-prize problem remains **unproved and undisproved**. This checkpoint contains seven supporting Lean modules with 66 declarations checked successfully. No root proof, official root-checker acceptance, submission PR, upstream merge, or prize claim is asserted. Worker status remains IN_PROGRESS.
+The original cash-prize problem remains **unproved and undisproved**. This checkpoint contains eight supporting Lean modules with 73 declarations checked successfully. No root proof, official root-checker acceptance, submission PR, upstream merge, or prize claim is asserted. Worker status remains IN_PROGRESS.
 
 The exact target asks whether, for every real c>0, infinitely many natural n satisfy
 
@@ -12,7 +12,7 @@ The target was pinned from FormalConjectures commit9097e2f90e66d2f6244209cb1c07f
 
 ## Kernel-verified supporting results
 
-The exact verified source commit is `f8f2642b8a5e651c6df6e51b63812c8982f8730f` on `tharunekam/math-work:research/math-fleet/w18`.
+The latest exact verified source commit is `4e082ebdf451618f61372b3502da95a1234d7dc0` on `tharunekam/math-work:research/math-fleet/w18`.
 
 | Module | Checked declarations | Role |
 |---|---:|---|
@@ -23,8 +23,9 @@ The exact verified source commit is `f8f2642b8a5e651c6df6e51b63812c8982f8730f` o
 | W18Defect | 9 | A²+E=D+J; exact local excess identity; regular defect degree; regular commutation and nonregular commutator. |
 | W18Sidon | 11 | Strong-Sidon sum graphs, exact degree formula, and a conditional disproof from a uniform all-orders Sidon family. |
 | W18AllOrders | 7 | Exact equivalence between the negation of the original infinitude statement and uniform dense C4-free graphs at all sufficiently large orders. |
+| W18Saturation | 7 | Same-order maximal extension, preservation of the degree bound, exact saturated witness equivalences, and a three-edge path blocking every missing edge. |
 
-The successful run is [CI47284446108](https://github.com/tharunekam/math-work/actions/runs/47284446108). All seven compiler commands returned0 with no warnings. Every printed axiom list is contained in `propext`, `Classical.choice`, `Quot.sound`. The lexical screen found zero `sorry`, `admit`, custom `axiom`, or `native_decide`. Source hashes match the current checked-in files and the archived sources. Lean is4.33.1 (commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6); Mathlib is0df444a360eaa60ab8c11dca51a86af692955474.
+The latest successful run is [CI47293627676](https://github.com/tharunekam/math-work/actions/runs/47293627676). All eight compiler commands returned 0 with no warnings. Every printed axiom list is contained in `propext`, `Classical.choice`, `Quot.sound`. The lexical screen found zero `sorry`, `admit`, custom `axiom`, or `native_decide`. Source hashes match the current checked-in files and the archived sources. Lean is4.33.1 (commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6); Mathlib is0df444a360eaa60ab8c11dca51a86af692955474.
 
 `verification/ci-run3-helper-receipt.json` gives every exact command, environment path, package commit, source hash, exit status, duration, and axiom check. `verification/ci-run3-artifact.zip` preserves full stdout and exact checked sources; its SHA256 is0e3f9dd4f72f5357ee121106f6249cf804f21bcb0e0d3f8d65cb343e98d37550. This is a research-helper kernel check, not the official OMA root checker.
 
@@ -108,3 +109,14 @@ The exact group-voltage search found no C4-free regular-deck q-fold cover of K_q
 The root is open. The separate saturation-module Lean CI is running on source b7335d4467b44db6e7b1f8f7d3b0c794f8c77020; this checkpoint changes no Lean sources.
 
 CI run 47293175037 checked the original seven modules and identified one elaboration error in W18Saturation at line 154 (predicate inference in the maximality argument). The compiler log and machine receipt are retained. The new source applies maximality directly with the typed supergraph inclusion; a fresh kernel run is required before claiming the eighth module.
+
+
+## Latest verified result and remaining obligation
+
+All eight modules passed in run 47293627676 at source commit 4e082ebdf451618f61372b3502da95a1234d7dc0. The 73 axiom prints, all zero exit statuses, package pins, exact commands and stdout are preserved in `verification/ci-run5-artifact.zip`; its SHA256 is f22ec3f5b45e3891dab2ff3d8e9afa9e13e53dc765c7d0f216be6e40d9231da3. The new Lean theorem says the negation of the exact root is equivalent to finding, at every sufficiently large order N, a *saturated* C4-free graph of minimum degree at least floor(√N)−c for one fixed c. Saturation means every nonedge closes an existing three-edge path. Existence of those witnesses, or an unrestricted obstruction to them, remains open.
+
+Two new saturated graph families disprove the proposed universal bounds on common neighbors in the defect graph: one has a defect edge of codegree zero between high-degree endpoints; in the other, an E-nonedge has at least 2(q−4)/3 common defect neighbors. See `notes/SATURATED_DEFECT_SWITCHES.md` and the six independent finite graph checks. The two conclusions refer to different graph families.
+
+For any two near-square witnesses of orders n=αN and N, under *any* vertex injection, net old-edge removal has leading term (1/2)α^(3/2)(1−√α)N^(3/2) for fixed 0<α<1. For a one-vertex-at-a-time all-orders construction, the cumulative net deletions through N equal (1/6)N^(3/2)+O_C(N). Thus any successful all-orders construction must rebuild substantially or construct witnesses independently. The proof in `notes/ALL_ORDERS_EDIT_OBSTRUCTION.md` does not assume maximality, symmetry, or regularity. A separate symmetry argument in `notes/HIGH_SYMMETRY_COVERS.md` excludes bounded-gap parameters for fiber-preserving 2-arc-transitive covers; having this symmetry is not necessary for the root.
+
+The last exact upstream main file check is in audit/UPSTREAM_REFRESH.json. No root proof, official acceptance, submission, merge, or prize claim is recorded.

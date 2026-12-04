@@ -2,7 +2,7 @@
 
 ## Read first
 
-Fetch the latest `tharunekam/math-work:research/math-fleet/w18`, then read this run's `PROGRESS.md`, `verification/STATUS.json`, `checker/manifest.json`, and `verification/ci-run3-helper-receipt.json`. The branch can be newer than any timestamp in this handoff. Source commitf8f2642b8a5e651c6df6e51b63812c8982f8730f passed all seven supporting modules,66 declarations, in CI47284446108. The root problem remains genuinely open in this work. No ready-for-publisher marker exists.
+Fetch the latest `tharunekam/math-work:research/math-fleet/w18` and read `PROGRESS.md`, `verification/STATUS.json`, `checker/manifest.json`, and `verification/ci-run5-helper-receipt.json`. Source commit 4e082ebdf451618f61372b3502da95a1234d7dc0 passed all eight supporting modules (73 declarations) in CI 47293627676, including the exact saturated all-orders equivalence. These are helper results; the root is still open in this work. No ready-for-publisher marker exists.
 
 ## Ownership and deconfliction
 
@@ -43,3 +43,12 @@ Read `notes/BINARY_PRODUCT_COMPLETION.md` before trying the exceptional binary t
 ### Saturated counterfamily and regular-deck scope
 
 `notes/SATURATED_SWITCH_COUNTERMODELS.md` supersedes the earlier suggestion that simple edge-maximality might force bounded clique membership outside o(N) exceptions: a direct near-square counterfamily disproves that statement. This does **not** establish a counterexample at all orders, and does not dispose of edge-count maximization or bounded edge repairs. `notes/REGULAR_VOLTAGE_COVERS.md` and the exact experiments rule out every regular-deck example at q=7,10 (and only the stated groups at q=8). They do not rule out general permutations or an eventually bounded-gap set. Do not conflate graph degree regularity with a regular group action.
+
+
+### Next unrestricted research
+
+The latest formal benchmark is 73 declarations in eight modules, CI 47293627676. Earlier 66-declaration references above describe the historical CI3 snapshot. Read the later sections of PROGRESS first. The paper-only follow-ups SATURATED_DEFECT_SWITCHES, ALL_ORDERS_EDIT_OBSTRUCTION and HIGH_SYMMETRY_COVERS rule out several shortcuts under their exact hypotheses. Arbitrarily reordering vertices cannot save a low-edit induction.
+
+The strongest unrestricted next direction on the obstruction side is to exploit a witness maximizing edge count **among C4-free graphs meeting the minimum-degree threshold at that order**. Such a choice is available by finiteness. It is stronger than being edge-maximal; our switched examples actually have fewer edges than their feasible unmodified base graph. A local exchange or stability result for this constrained extremizer would have to hold uniformly for arbitrary fixed loss, and eventually produce infinitely many infeasible orders. No such result follows merely from maximizing edges. On the construction side, use independent or substantially rebuilt graphs across orders and account explicitly for additive parameter gaps; arbitrary asymmetric covers or large nonaffine incidence trades are still possible.
+
+A future run must acquire its own live lease before work; the public generation-1 ID is historical, not a reusable owner token. Resume substantive root research, not more bookkeeping or certifications of old facts. Do not begin a different problem while the exact root task is merely unfinished.
