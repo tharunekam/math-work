@@ -1,4 +1,4 @@
-import W19PatternAutomaton
+import W19AddressCertificate
 
 namespace W19FourRunCertificate
 open W19PatternAutomaton
@@ -1849,20 +1849,121 @@ private def block29 : Array Row := #[
   (79332,#[1778,0,0,0,0,0,0,0,1779,1779,1779,1771]),
   (79375,#[0,0,0,0,0,0,0,0,1779,1779,1779,1771])]
 
-def rows : Array Row := block0 ++ block1 ++ block2 ++ block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29
+def row (i : Nat) : Row :=
+  match i / 60 with
+  | 0 => block0.getD (i%60) (0,#[])
+  | 1 => block1.getD (i%60) (0,#[])
+  | 2 => block2.getD (i%60) (0,#[])
+  | 3 => block3.getD (i%60) (0,#[])
+  | 4 => block4.getD (i%60) (0,#[])
+  | 5 => block5.getD (i%60) (0,#[])
+  | 6 => block6.getD (i%60) (0,#[])
+  | 7 => block7.getD (i%60) (0,#[])
+  | 8 => block8.getD (i%60) (0,#[])
+  | 9 => block9.getD (i%60) (0,#[])
+  | 10 => block10.getD (i%60) (0,#[])
+  | 11 => block11.getD (i%60) (0,#[])
+  | 12 => block12.getD (i%60) (0,#[])
+  | 13 => block13.getD (i%60) (0,#[])
+  | 14 => block14.getD (i%60) (0,#[])
+  | 15 => block15.getD (i%60) (0,#[])
+  | 16 => block16.getD (i%60) (0,#[])
+  | 17 => block17.getD (i%60) (0,#[])
+  | 18 => block18.getD (i%60) (0,#[])
+  | 19 => block19.getD (i%60) (0,#[])
+  | 20 => block20.getD (i%60) (0,#[])
+  | 21 => block21.getD (i%60) (0,#[])
+  | 22 => block22.getD (i%60) (0,#[])
+  | 23 => block23.getD (i%60) (0,#[])
+  | 24 => block24.getD (i%60) (0,#[])
+  | 25 => block25.getD (i%60) (0,#[])
+  | 26 => block26.getD (i%60) (0,#[])
+  | 27 => block27.getD (i%60) (0,#[])
+  | 28 => block28.getD (i%60) (0,#[])
+  | 29 => block29.getD (i%60) (0,#[])
+  | _ => (0,#[])
 
-/-- Every listed state avoids the accepting triple; each successful
-transition stays inside this same finite list. Kernel computation. -/
-theorem checked : Valid 12 goal steps rows = true := by decide
+abbrev N : Nat := 1780
+def blockOK (b : Nat) : Bool := (List.range 60).all (fun j =>
+  if 60*b+j < N then indexRowOK 12 N goal steps row (60*b+j) else true)
 
-theorem initial : Invariant rows 0 := by
-  have h : 0 < rows.size := by decide
-  exact ⟨_, Array.getElem_mem h, (by decide : rows[0].1 = 0)⟩
+private theorem ok0 : blockOK 0 = true := by decide
+private theorem ok1 : blockOK 1 = true := by decide
+private theorem ok2 : blockOK 2 = true := by decide
+private theorem ok3 : blockOK 3 = true := by decide
+private theorem ok4 : blockOK 4 = true := by decide
+private theorem ok5 : blockOK 5 = true := by decide
+private theorem ok6 : blockOK 6 = true := by decide
+private theorem ok7 : blockOK 7 = true := by decide
+private theorem ok8 : blockOK 8 = true := by decide
+private theorem ok9 : blockOK 9 = true := by decide
+private theorem ok10 : blockOK 10 = true := by decide
+private theorem ok11 : blockOK 11 = true := by decide
+private theorem ok12 : blockOK 12 = true := by decide
+private theorem ok13 : blockOK 13 = true := by decide
+private theorem ok14 : blockOK 14 = true := by decide
+private theorem ok15 : blockOK 15 = true := by decide
+private theorem ok16 : blockOK 16 = true := by decide
+private theorem ok17 : blockOK 17 = true := by decide
+private theorem ok18 : blockOK 18 = true := by decide
+private theorem ok19 : blockOK 19 = true := by decide
+private theorem ok20 : blockOK 20 = true := by decide
+private theorem ok21 : blockOK 21 = true := by decide
+private theorem ok22 : blockOK 22 = true := by decide
+private theorem ok23 : blockOK 23 = true := by decide
+private theorem ok24 : blockOK 24 = true := by decide
+private theorem ok25 : blockOK 25 = true := by decide
+private theorem ok26 : blockOK 26 = true := by decide
+private theorem ok27 : blockOK 27 = true := by decide
+private theorem ok28 : blockOK 28 = true := by decide
+private theorem ok29 : blockOK 29 = true := by decide
 
-/-- There is no (arbitrarily long) common stream accepted by all three
-21-run maximum-height projection automata. Symbols are 4*owner+(height-1).
-This is not an unavoidability or an ordinal Ramsey theorem. -/
+private theorem everyBlock : (b : Nat) → b < 30 → blockOK b = true
+  | 0, _ => ok0
+  | 1, _ => ok1
+  | 2, _ => ok2
+  | 3, _ => ok3
+  | 4, _ => ok4
+  | 5, _ => ok5
+  | 6, _ => ok6
+  | 7, _ => ok7
+  | 8, _ => ok8
+  | 9, _ => ok9
+  | 10, _ => ok10
+  | 11, _ => ok11
+  | 12, _ => ok12
+  | 13, _ => ok13
+  | 14, _ => ok14
+  | 15, _ => ok15
+  | 16, _ => ok16
+  | 17, _ => ok17
+  | 18, _ => ok18
+  | 19, _ => ok19
+  | 20, _ => ok20
+  | 21, _ => ok21
+  | 22, _ => ok22
+  | 23, _ => ok23
+  | 24, _ => ok24
+  | 25, _ => ok25
+  | 26, _ => ok26
+  | 27, _ => ok27
+  | 28, _ => ok28
+  | 29, _ => ok29
+  | n+30, h => by omega
+
+theorem checked (i : Nat) (hi : i < N) : indexRowOK 12 N goal steps row i = true := by
+  have hblock : i/60 < 30 := by unfold N at hi; omega
+  have hloc : i%60 < 60 := Nat.mod_lt _ (by decide)
+  have hh := List.all_eq_true.mp (everyBlock _ hblock) (i%60) (List.mem_range.mpr hloc)
+  have hrec : 60*(i/60)+i%60 = i := by omega
+  simpa only [hrec,hi,if_true] using hh
+
+theorem initial : (row 0).1 = 0 := by decide
+
+/-- No finite common stream is accepted by every pair projection for this
+concrete 21-run maximum pattern. No ordinal unavoidability is asserted. -/
 theorem no_accepting_stream (w : List Nat) (hw : ∀ a ∈ w, a < 12) :
-    drive steps 0 w ≠ some goal := drive_safe checked initial w hw
+    drive steps 0 w ≠ some goal := by
+  simpa only [initial] using drive_safe_indexed checked (i:=0) (by decide) w hw
 
 end W19FourRunCertificate

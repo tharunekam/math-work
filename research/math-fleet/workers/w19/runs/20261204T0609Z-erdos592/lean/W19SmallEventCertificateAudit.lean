@@ -1,0 +1,4 @@
+import W19SmallEventCertificate
+
+#print axioms W19SmallEventCertificate.certificate
+#print axioms W19SmallEventCertificate.sound

@@ -104,6 +104,14 @@ W19MarkedCuts certifies that each required marked-positive child in a genuine 59
 
 FREEDOM_LEMMA_REVIEW.md gives two ordinary counterexamples to an auxiliary unrestricted freedom assertion in the archived prepublication TeX. The fixed-length family has lexicographic type α² for α=ω^ω, even though each two-letter fiber has type strictly below α. This isolates an obstacle to using that archived extraction step as written. It is not a counterexample to the published partition theorem or an ordinal classification.
 
+## Shared mark maps, exact endpoint controls and the unbounded mixed target
+
+W19SmallEventCertificate supplies an explicit small joint certificate; W19NestFirstMarks verifies the reusable first-host, prefix and suffix mark embeddings for arbitrary word lengths. The longer S(0) construction has code for the indices, layouts, traces, physical word and six-profile assembly, staged here as drafts until each fresh source and audit pass. NEST_FIRST_HEADERS.md gives its scoped ordinary local header argument, conditional on knowing the first-gap/max height. W19ControlShape checks that the actual one-endpoint Architect transcript records the positive child skeleton, and that unmarked fillers contribute no such controls.
+
+W19TransfiniteLayers preserves the mixed lengths in a concrete target: layer(x,t)=x^(ω^t); layer(x,r+s)=layer(layer(x,r),s). Applied at the three ordinal iteration lengths ω^a,ω^b,ω^c, not just three successive single steps, this gives the exact α of each open instance. Its two directions are a reformulation, not a proof of any verdict. W19RunSemantics further relates points in the height-run calculation to the projection transition. The two modules and specific four-level invariant remain unverified at this snapshot.
+
+A new strategy-level obstruction is under investigation: a later marked-child count can depend on the as-yet-unseen value of the first Y leaf, despite a fixed first root quota. Check the resulting actual pair-game witness, the strength of its payoff, and whether any obstruction applies to canonical triangle-free ordinal graph payoffs. An arbitrary history payoff alone does not decide Erdős 592.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

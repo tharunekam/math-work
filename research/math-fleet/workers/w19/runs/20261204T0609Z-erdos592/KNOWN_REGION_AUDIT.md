@@ -1,6 +1,6 @@
 # Exact known-region interfaces for Erdős 592
 
-This is a bounded source and signature audit, not a proof of the known-region hypotheses. The canonical Formal Conjectures tree inspected here is commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Accepted source references below are pinned individually. No claim of an exhaustive search of every historical upstream branch is made.
+This bounded source and signature audit distinguishes the known regions with checked proofs in this worker branch from the regions still missing. The canonical Formal Conjectures tree inspected here is commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Accepted source references below are pinned individually. No claim of an exhaustive search of every historical upstream branch is made.
 
 The working predicate is the canonical one:
 
@@ -16,12 +16,12 @@ All four literature interfaces below must retain `β.card ≤ ℵ₀`. The finit
 
 | Interface in the checked frontier module | Required mathematical content | Exact coverage located in Lean |
 | --- | --- | --- |
-| `hA : ∀ β, β.card ≤ ℵ₀ → ClassA β → Ramsey β` | β = 0, 1, or 2 | New direct zero/one proof plus the accepted Specker ω² proof. The combined port is undergoing a fresh source build and axiom audit; it is not counted as verified until those receipts pass. |
-| `hB : ∀ β, β.card ≤ ℵ₀ → ClassB β → ¬ Ramsey β` | β ≥ 3 and β is not additively indecomposable | Accepted `Erdos590.erdos_590.variants.ge_three_false` supplies exactly natural β = n ≥ 3. No verified full countable ClassB theorem was recovered. |
+| `hA : ∀ β, β.card ≤ ℵ₀ → ClassA β → Ramsey β` | β = 0, 1, or 2 | The new direct zero/one proof and the accepted Specker ω² port now have clean source builds and axiom audits. `W19Specker.countable_ClassA_positive` supplies this exact interface. |
+| `hB : ∀ β, β.card ≤ ℵ₀ → ClassB β → ¬ Ramsey β` | β ≥ 3 and β is not additively indecomposable | The accepted cube countergraph, explicit countable successor/limit pinning maps and checked CNF decomposition together prove this entire interface in `W19ClassBNegative.countable_ClassB_negative`. |
 | `hC : ∀ β, β.card ≤ ℵ₀ → ClassC β → Ramsey β` | β = ω^γ, γ has one or two indecomposable summands | Canonical 590 targets cover γ = 1; accepted 591 covers γ = 2. These do not cover arbitrary countable summand exponents. |
 | `hE : ∀ β, β.card ≤ ℵ₀ → ClassE β → ¬ Ramsey β` | β = ω^γ, γ has at least four indecomposable summands | No exact accepted full-region source was recovered. The negative half of accepted Larson 118 is at γ = 2 and blue target 5, so it cannot fill this interface. |
 
-`W19OrdinalFrontier.countable_reduces_to_ClassD` currently takes all four interfaces as proof arguments. Its arithmetic partition of cases does not establish any of these Ramsey assertions. `W19ThreeSummands` supplies the exact semantic shape of ClassD; it supplies no positive or negative verdict.
+`W19OrdinalFrontier.countable_reduces_to_ClassD` takes all four interfaces as proof arguments; its ClassA and ClassB arguments now have checked implementations. Its arithmetic partition of cases does not establish any of these Ramsey assertions. `W19ThreeSummands` supplies the exact semantic shape of ClassD; it supplies no positive or negative verdict.
 
 ## 2. Exact canonical targets
 
@@ -69,9 +69,9 @@ Source: [accepted `ge_three_false` file](https://github.com/lefttosolve2/open-ma
 
 The construction realizes ω^n as a finite lexicographic product of lifted copies of ℕ. A fiber-order-type lemma locates sufficiently large successive fibers in every subset of full order type. A triangle-free blue relation uses the first three increasing coordinate partial sums. Every subset of full ω^n order type contains a blue edge. The final proof transfers the graph to the canonical ordinal carrier. Thus the result is an actual negative partition theorem, not a finite-model obstruction.
 
-The port preserves the original proof bodies and changes only imports, namespace, target wrapper, and the canonical `Ramsey` wrappers. This result gives no transfinite β ≥ ω in ClassB.
+The port preserves the original proof bodies and changes only imports, namespace, target wrapper, and the canonical `Ramsey` wrappers. This finite countergraph alone gives no transfinite β ≥ ω in ClassB. The separately verified pinning maps transfer the cube countergraph to the rest of ClassB.
 
-## 4. Exact additional obligation for ClassB
+## 4. Verified pinning construction for ClassB
 
 Galvin–Larson, *Pinning countable ordinals*, [primary scan](https://www.impan.pl/shop/en/publication/transaction/download/product/100687), defines pinning on printed p357. A map f from A to B is pinning when every subset of A of full order type has an image of full B order type. Such a map is not required to preserve order and is not required to be injective.
 
@@ -87,13 +87,13 @@ A precise sufficient Lean interface for the part currently needed is:
       typeLT (f '' S) = (ω : Ordinal.{u}) ^ 3
 ```
 
-This interface is a **missing theorem specification**, not an axiom or a declaration in the checked code. Once it is proved, pull back the verified Specker blue graph along f. A triangle in the pullback would give a triangle in the target, because adjacency excludes collapsed endpoints. A full-type independent set would map to an independent set of full ω³ order type, contradicting the Specker graph. This graph transfer is straightforward, but constructing the countable pinning maps is substantive additional work. An order embedding into or out of the source cannot replace this hypothesis.
+The worker module `W19ClassBNegative.countable_ClassB_pins_cube` proves the pinning interface, and `countable_ClassB_negative` pulls the verified Specker blue graph back along that map. A triangle in the pullback would produce a triangle in the target; a full-type independent set would give an independent image of type ω³. These are verified constructions, not additional hypotheses. See `PINNING_CONSTRUCTION_PLAN.md` and the final two-declaration audit under `lean-verifier/results/W19ClassBNegative/`. An order embedding into or out of the source would not establish the pinning property.
 
 ## 5. Exact additional obligations for Classes C and E
 
 Schipperus, *Countable partition ordinals*, [primary TeX](https://users.math.cas.cz/~jech/library/schipperus/countable.tex), DOI `10.1016/j.apal.2009.12.007`, states the countable one/two-summand positive theorem in the introduction and proves it after the representation, Ramsey dichotomy, and simultaneous-game construction. In the retrieved TeX the final positive statement occurs near lines 2113–2134. Its parameter β is our γ. Thus even one indecomposable summand ω^a for arbitrary countable a requires the transfinite tree/ladder construction; γ = 1 or 2 is not enough.
 
-The Negative Results section states the three different finite-clique bounds near lines 2144–2159: two summands fail at blue 6, three summands fail at blue 4, and four or more summands fail at blue 3. Only the last line fills ClassE. The explicit four-level obstruction pattern appears near lines 2365–2387. Formalizing that finite pattern alone still leaves the theorem that every subset of full ordinal type realizes the pattern, as well as the reduction from arbitrary countable γ with at least four summands. Those are essential parts of the ordinal negative result.
+The Negative Results section states the three different finite-clique bounds near lines 2144–2159: two summands fail at blue 6, three summands fail at blue 4, and four or more summands fail at blue 3. Only the last line fills ClassE. The explicit four-level obstruction pattern appears near lines 2365–2387. Formalizing that finite pattern alone still leaves the theorem that every subset of full ordinal type realizes the pattern, as well as the reduction from arbitrary countable γ with at least four summands. Those are essential parts of the ordinal negative result. `FREEDOM_LEMMA_REVIEW.md` identifies a counterexample to an unrestricted auxiliary extraction lemma in the archived TeX; it does not refute the journal partition theorem.
 
 The accepted Larson negative-at-5 theorem and the computational height-four schedule obstruction do not discharge ClassE. Likewise a failure at blue 4 in the three-summand class does not decide the required blue-3 question.
 

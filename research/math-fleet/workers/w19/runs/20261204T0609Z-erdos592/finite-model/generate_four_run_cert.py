@@ -7,7 +7,7 @@ rows=[]
 record=analyze(FOUR,maxima=True,emit_rows=rows)
 assert not record['triangle']
 def ns(xs): return '#['+','.join(map(str,xs))+']'
-lines=['import W19PatternAutomaton','', 'namespace W19FourRunCertificate',
+lines=['import W19AddressCertificate','', 'namespace W19FourRunCertificate',
        'open W19PatternAutomaton', 'set_option maxRecDepth 100000',
        'set_option maxHeartbeats 0', '', 'def pattern : Array Nat := '+ns(FOUR),
        'def steps := projectionStep pattern 4',
@@ -18,18 +18,31 @@ for offset in range(0,len(rows),60):
     parts.append(name)
     data=',\n'.join('  ('+str(k)+','+ns(v)+')' for k,v in rows[offset:offset+60])
     lines.append('private def '+name+' : Array Row := #[\n'+data+']\n')
-lines+=['def rows : Array Row := '+' ++ '.join(parts),'',
-        '/-- Every listed state avoids the accepting triple; each successful',
-        'transition stays inside this same finite list. Kernel computation. -/',
-        'theorem checked : Valid 12 goal steps rows = true := by decide','',
-        'theorem initial : Invariant rows 0 := by',
-        '  have h : 0 < rows.size := by decide',
-        '  exact ⟨_, Array.getElem_mem h, (by decide : rows[0].1 = 0)⟩','',
-        '/-- There is no (arbitrarily long) common stream accepted by all three',
-        '21-run maximum-height projection automata. Symbols are 4*owner+(height-1).',
-        'This is not an unavoidability or an ordinal Ramsey theorem. -/',
+lines+=['def row (i : Nat) : Row :=','  match i / 60 with']
+for i,b in enumerate(parts):
+    lines.append('  | '+str(i)+' => '+b+'.getD (i%60) (0,#[])')
+lines+=['  | _ => (0,#[])','',
+        'abbrev N : Nat := '+str(len(rows)),
+        'def blockOK (b : Nat) : Bool := (List.range 60).all (fun j =>',
+        '  if 60*b+j < N then indexRowOK 12 N goal steps row (60*b+j) else true)','']
+for i in range(len(parts)):
+    lines.append('private theorem ok'+str(i)+' : blockOK '+str(i)+' = true := by decide')
+lines+=['','private theorem everyBlock : (b : Nat) → b < '+str(len(parts))+' → blockOK b = true']
+for i in range(len(parts)):
+    lines.append('  | '+str(i)+', _ => ok'+str(i))
+lines+=['  | n+'+str(len(parts))+', h => by omega','',
+        'theorem checked (i : Nat) (hi : i < N) : indexRowOK 12 N goal steps row i = true := by',
+        '  have hblock : i/60 < '+str(len(parts))+' := by unfold N at hi; omega',
+        '  have hloc : i%60 < 60 := Nat.mod_lt _ (by decide)',
+        '  have hh := List.all_eq_true.mp (everyBlock _ hblock) (i%60) (List.mem_range.mpr hloc)',
+        '  have hrec : 60*(i/60)+i%60 = i := by omega',
+        '  simpa only [hrec,hi,if_true] using hh','',
+        'theorem initial : (row 0).1 = 0 := by decide','',
+        '/-- No finite common stream is accepted by every pair projection for this',
+        'concrete 21-run maximum pattern. No ordinal unavoidability is asserted. -/',
         'theorem no_accepting_stream (w : List Nat) (hw : ∀ a ∈ w, a < 12) :',
-        '    drive steps 0 w ≠ some goal := drive_safe checked initial w hw',
+        '    drive steps 0 w ≠ some goal := by',
+        '  simpa only [initial] using drive_safe_indexed checked (i:=0) (by decide) w hw',
         '', 'end W19FourRunCertificate','']
 (out/'W19FourRunCertificate.lean').write_text('\n'.join(lines))
 (out/'W19FourRunCertificateAudit.lean').write_text('import W19FourRunCertificate\n'+

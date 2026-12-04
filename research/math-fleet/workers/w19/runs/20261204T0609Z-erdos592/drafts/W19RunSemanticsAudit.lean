@@ -1,0 +1,4 @@
+import W19RunSemantics
+#print axioms W19PatternAutomaton.point_same_run
+#print axioms W19PatternAutomaton.point_first_run
+#print axioms W19PatternAutomaton.point_next_run
