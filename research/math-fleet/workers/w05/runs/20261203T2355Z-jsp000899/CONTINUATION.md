@@ -81,3 +81,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 19
 
 [DISCONNECTED-FORESTS-AND-REDRAWINGS.md](DISCONNECTED-FORESTS-AND-REDRAWINGS.md) All 76 connected thirteen-endpoint diameter trees are excluded. Of 251 disconnected patterns, 32 distinct patterns are excluded by the (2,11) and empty-rank results; 219 remain under these filters. A two-factor geometric redrawing proves the global bound for two distinct used squared-length classes over any real subfield. Rational-angle sets satisfy the bound for n>=924. Eight partial Lean sources have now passed, including three new redrawing lemmas. The unrestricted target and full n18 remain open.
+
+## Resumed checkpoint 20
+
+[NINE-SITE-ARCS-AND-RATIONAL-ANGLES.md](NINE-SITE-ARCS-AND-RATIONAL-ANGLES.md) Three-plus-ten is excluded at thirteen diameter endpoints (200 candidates). All rational-angle configurations with n≥42 satisfy the distance bound. Original and full n18 open; eight checked partial Lean sources.
