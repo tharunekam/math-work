@@ -120,8 +120,8 @@ theorem field_card_square_lower (F : Type*) [Field F] [Finite F] (p : ℕ)
     Nat.card F + 1 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 ((Nat.card F)^2)) := by
   classical
   let E := FiniteField.Extension F p 2
-  letI : Fintype F := Fintype.ofFinite F
-  letI : Fintype E := Fintype.ofFinite E
+  let : Fintype F := Fintype.ofFinite F
+  let : Fintype E := Fintype.ofFinite E
   have hE : Nat.card E = (Nat.card F)^2 := FiniteField.natCard_extension F p 2
   have hone : 1 < Nat.card F := Finite.one_lt_card
   have hpos : 0 < Nat.card F := by omega
@@ -147,7 +147,7 @@ theorem field_card_square_lower (F : Type*) [Field F] [Finite F] (p : ℕ)
 /-- For every positive power q=p^e of a prime, h(q²) ≥ q+1. -/
 theorem primePower_square_lower (p e : ℕ) (hp : p.Prime) (he : e ≠ 0) :
     p^e + 1 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 ((p^e)^2)) := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   simpa only [GaloisField.card p e he] using
     field_card_square_lower (GaloisField p e) p
 

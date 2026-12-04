@@ -16,12 +16,13 @@ theorem card_add_one_le_interval_of_cyclic_sidon {G : Type*}
   obtain ⟨u, hu⟩ := hne
   let v := Nat.card G
   have hpos : 0 < Nat.card G := Nat.card_pos
-  letI : NeZero v := ⟨hpos.ne'⟩
+  let : NeZero v := ⟨hpos.ne'⟩
   let e : G ≃+ ZMod v := (zmodAddCyclicAddEquiv (G := G) inferInstance).symm
   let f : G → ZMod v := fun x => e (x - u)
   have hf : Function.Injective f := by
     intro x y h
-    exact sub_right_cancel (e.injective h)
+    have he : x - u = y - u := e.injective h
+    simpa only [sub_add_cancel] using congrArg (fun z : G => z + u) he
   let A := S.image (fun x => (f x).val)
   have hbound : ∀ a ∈ A, a < v := by
     intro a ha

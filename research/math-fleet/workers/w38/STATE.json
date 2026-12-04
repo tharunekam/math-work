@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T22:49:38.819Z",
+  "updated_at": "2026-12-04T22:57:10.320Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -94,8 +94,8 @@
     "scope": "The full Erdős 30 statement about actual integer Sidon sets remains open."
   },
   "kernel_research": {
-    "status": "PASS_49",
-    "theorem_count": 49,
+    "status": "PASS_64_ONE_LINTER_WARNING_FIXED_IN_SOURCE",
+    "theorem_count": 64,
     "scope": "Seven research modules covering finite Sidon and Singer constructions, displacement, the two-uniform disjoint Gram identity, the four-phase frame, and all weighted cross-window correlations of a perfect difference set. The full Erdős 30 target remains open.",
     "full_countermodel_checked": false,
     "full_root_checked": false,
@@ -106,7 +106,9 @@
       "lower/InvolutionCubicOrbit.lean",
       "lower/DisplacementPlateau.lean",
       "upper/SpatialGramIdentity.lean",
-      "lower/WindowCorrelation.lean"
+      "lower/WindowCorrelation.lean",
+      "upper/MissingDifferenceLocalizer.lean",
+      "lower/SingerBoundary.lean"
     ],
     "workflow": ".github/workflows/w38-sidon-research.yml",
     "failed_run": 47408485839,
@@ -163,11 +165,15 @@
     "passed_theorem_count": 64,
     "pending_theorem_count": 8,
     "latest_failed_run": {
-      "run": 47436723912,
-      "job": 145403670781,
-      "artifact": 15894022983,
-      "source": "1fdd5e121eaf9126c5b8ab084510256ccb493fe1",
-      "issue": "Lean exceeded the memory threshold in the new module. The previous six modules compiled. The retry uses targeted imports and explicit sum rewrites."
+      "run": 47441613042,
+      "job": 145420511501,
+      "artifact": 15898554235,
+      "sha": "da7602921d6abc68df76ad6ed528704197d984cac70fd3031685452249c381c5",
+      "bytes": 841163,
+      "commit": "125e4a02aef16acf6fc00e00932a4f6077fd2dfa",
+      "count": 72,
+      "failure": "Unrecognized cancellation lemma in CyclicBoundary. The previous nine sources, including the cleaned SingerBoundary module, compiled with empty logs. The retry applies congruence under right addition directly.",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47441613042/ROOT_VERIFIED_RECEIPT.json"
     },
     "prior_successful_run": {
       "run_id": 47437302540,
@@ -230,6 +236,11 @@
       "claim": "For every prime power q=p^e, e>0, the actual upstream maximum Sidon cardinality on [1,q²] is at least q+1.",
       "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/BoseChowlaField.lean",
       "attribution": "Field-side argument adapted from Tomas Ortega's Apache-2.0 BoseChowla.lean, blob c30c353d4ef1ab460692af539de5bd5849193343."
+    },
+    "nearest_prime_power": {
+      "status": "ORDINARY_PROOF",
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-lower.md",
+      "claim": "The actual deficit sqrt(N)-h(N) is at most the distance from sqrt(N) to any prime power q. For q²>N this uses averaging translated arcs, and for q²≤N it uses the augmented finite-field ruler."
     }
   },
   "latest_upper_result": {
