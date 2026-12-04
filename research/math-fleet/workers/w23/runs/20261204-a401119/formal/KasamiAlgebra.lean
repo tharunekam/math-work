@@ -75,11 +75,11 @@ theorem kasami_derivative_one_iff (k : ℕ) (x : K) :
     have hid := kasami_derivative_mul_identity k x
     rw [h, CharTwo.add_self_eq_zero, zero_mul] at hid
     have hz : x ^ (2 ^ k) + x = 0 :=
-      (pow_eq_zero_iff (by omega : 2 ^ k + 1 ≠ 0)).mp hid.symm
+      (pow_eq_zero_iff (Nat.succ_ne_zero ((2 : ℕ) ^ k))).mp hid.symm
     exact CharTwo.add_eq_zero.mp hz
   · intro h
     have hid := kasami_derivative_mul_identity k x
-    rw [h, CharTwo.add_self_eq_zero, zero_pow (by omega : 2 ^ k + 1 ≠ 0)] at hid
+    rw [h, CharTwo.add_self_eq_zero, zero_pow (Nat.succ_ne_zero ((2 : ℕ) ^ k))] at hid
     have hz := (mul_eq_zero.mp hid).resolve_right hden
     exact CharTwo.add_eq_zero.mp hz
 

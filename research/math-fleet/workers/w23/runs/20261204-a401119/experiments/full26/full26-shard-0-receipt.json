@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a401119",
+  "scope": "Bounded research rejection witnesses; no DU4-positive or Lean result.",
+  "campaign": "full26-v1",
+  "shard": 0,
+  "source_blob": "eeeade52eaf2100c86380e6ca0c8c7b4e642bb77",
+  "inventory_blob": "503ff7fa89c02e3bf747cacbb9491ee00a603757",
+  "verifier_blob": "b01c759fc6da5857c3502500b3352aad12f5fafb",
+  "command": "timeout --signal=KILL 240s ./full26-probe full26-candidates.txt shard 8 0 131072 180 > full26-shard-0.tsv",
+  "exit_status": 0,
+  "independent_verification_command": "python3 full26-verify.py full26-candidates.txt full26-shard-0.tsv",
+  "independent_verification_exit": 0,
+  "results": {
+    "file": "full26-shard-0.tsv",
+    "bytes": 348153,
+    "git_blob": "79c97ce358369873b92e7682b6d964dfe24b0f13",
+    "sha256": "bd76bb52d9d06bcea33023dcb80535bac0ce107dc8c60d1c95464ac5df139b19"
+  },
+  "replay": {
+    "file": "full26-shard-0-replay.txt",
+    "git_blob": "504f4f4fbe146534dc3ae4f31132daf3944dc9ce",
+    "stdout": "FILE full26-shard-0.tsv git_blob=79c97ce358369873b92e7682b6d964dfe24b0f13 rejected=4920 unresolved_after_sample=0 scheduled_unprocessed=0\nPASS verified_rejections=4920 independent_full_powers=29520 unresolved_after_sample=0 scheduled_unprocessed=0 inventory_not_represented=34439\nScope: rejections only. No DU4-positive certificate, all-d theorem, or Lean checker receipt.\n"
+  },
+  "exact_remote_readback": true,
+  "metadata": {
+    "schema": "A401119-full26-probe-v1",
+    "field": "GF(2)[X]/primitive_poly",
+    "poly_decimal": "67108935",
+    "generator": "2",
+    "pos_weight": "5",
+    "candidates": "39359",
+    "mode": "shard",
+    "count": "8",
+    "id": "0",
+    "sample_limit": "131072",
+    "wall_budget_seconds": "180",
+    "setup_seconds": "2.30702",
+    "independent_verify": "carryless-polynomial-full-exponent-every-witness",
+    "scheduled": "4920",
+    "processed": "4920",
+    "unprocessed": "0",
+    "rejected": "4920",
+    "unresolved_after_sample": "0",
+    "pairs_evaluated": "150274732",
+    "elapsed_seconds": "121.666"
+  },
+  "unresolved_after_sample": [],
+  "scheduled_unprocessed": []
+}

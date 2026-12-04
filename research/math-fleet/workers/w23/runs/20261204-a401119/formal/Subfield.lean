@@ -35,7 +35,7 @@ theorem diffUnif_subfield_le {t n : ℕ} (ht : t ≠ 0) (hn : n ≠ 0)
       (differenceFiber d a b).ncard ≤ (differenceFiber d (f a) (f b)).ncard :=
         differenceFiber_map_le f.toRingHom d a b
       _ ≤ diffUnif n d :=
-        ncard_differenceFiber_le_diffUnif n d (f a) (f b) (map_ne_zero f ha)
+        ncard_differenceFiber_le_diffUnif n d (f a) (f b) ((map_ne_zero f).mpr ha)
 
 theorem diffUnif_subfield_mod_le {t n : ℕ} (ht : t ≠ 0) (hn : n ≠ 0)
     (hdiv : t ∣ n) (d : ℕ) (hd : d ≠ 0) (hr : d % (2 ^ t - 1) ≠ 0) :

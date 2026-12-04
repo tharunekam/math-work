@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a401119",
+  "worker": "w23",
+  "scope": "Research benchmark and individual negative certificates, not a Lean or official upstream proof receipt.",
+  "candidate_inventory": {
+    "sha256": "32683228fa266c3af0d1ccc88ba37f5ad97d1e5e4ece44aaeedf55b88f2fd06e",
+    "blob": "503ff7fa89c02e3bf747cacbb9491ee00a603757",
+    "counts": {
+      "KNOWN_STANDARD_FAMILY": 13,
+      "ARCHIVED_SIGNED_WEIGHT4_WITNESS": 27,
+      "REMAINING_AFTER_ARCHIVED_CERTIFICATES": 39359,
+      "ARCHIVED_NORM26_WITNESS": 187
+    },
+    "total_remaining": 39359
+  },
+  "artifacts": [
+    {
+      "name": "full26-inventory.cjs",
+      "sha": "41185920639b935c5d1053927d57a95fc6bdb754",
+      "bytes": 3963
+    },
+    {
+      "name": "full26-inventory.json",
+      "sha": "26dca24a5187cfd2e0a1f8e72e2a6d2448ef2665",
+      "bytes": 1603
+    },
+    {
+      "name": "full26-candidates.txt",
+      "sha": "503ff7fa89c02e3bf747cacbb9491ee00a603757",
+      "bytes": 300761
+    },
+    {
+      "name": "full26-probe.cpp",
+      "sha": "eeeade52eaf2100c86380e6ca0c8c7b4e642bb77",
+      "bytes": 8022
+    },
+    {
+      "name": "full26-verify.py",
+      "sha": "b01c759fc6da5857c3502500b3352aad12f5fafb",
+      "bytes": 5602
+    },
+    {
+      "name": "full26-benchmark.tsv",
+      "sha": "9b15585172303f5e9e1d313d272cf28cd85462dd",
+      "bytes": 7304
+    },
+    {
+      "name": "full26-benchmark-replay.txt",
+      "sha": "79eb26957325d4d92d00f9369779b6bf49984d73",
+      "bytes": 369
+    }
+  ],
+  "source_and_input_sha256": [
+    "32683228fa266c3af0d1ccc88ba37f5ad97d1e5e4ece44aaeedf55b88f2fd06e  full26-candidates.txt",
+    "498c464e2c655205b67e89007bca9b526f08d6e880ef64fab0c9d4b09e548f5b  full26-probe.cpp",
+    "03166fa89705011653e3856205d87f338ddca264d84e08a4ad49cc026e014184  full26-verify.py",
+    "c49f7ba02c95c46eab5802c2171af044b6187b4c1670ce5634d8d54f895f4cef  full26-benchmark.tsv",
+    "431b7fcc602ce2d65dec380eb62517d04c690f346b0fd92628bdec1dc285dadf  full26-inventory.cjs",
+    "ede335673d542d85d511b3c4bc2901aab0f36a1a32612cd7130a601f5811f2c4  full26-inventory.json"
+  ],
+  "toolchain": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": {
+    "compile": "g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -pedantic full26-probe.cpp -o full26-probe",
+    "run": "./full26-probe full26-candidates.txt benchmark 96 0 131072 90 > full26-benchmark.tsv",
+    "verify": "python3 full26-verify.py full26-candidates.txt full26-benchmark.tsv"
+  },
+  "compile_exit": 0,
+  "benchmark_exit": 0,
+  "independent_replay_exit": 0,
+  "benchmark": {
+    "selection": "96 sorted inventory midpoint quantiles",
+    "classes": 96,
+    "distinct_rejections": 96,
+    "partial_survivors": 0,
+    "unprocessed": 0,
+    "input_pairs": 2974990,
+    "field_polynomial": 67108935,
+    "generator": 2,
+    "setup_seconds": 1.2703,
+    "total_seconds": 3.35557,
+    "soft_seconds_cap": 90,
+    "max_pairs_per_class": 131072
+  },
+  "separate_python_replay": {
+    "method": "Independent full polynomial product / long reduction with left-to-right full exponentiation; no search-table, log, or norm shortcuts.",
+    "full_power_evaluations": 576,
+    "all_passed": true
+  },
+  "limitations": [
+    "A reported rejection is mathematically witnessed in this explicit field model; a sampled survivor remains unresolved.",
+    "The production corpus of39,359classes has not been searched by this benchmark; only 96 midpoint quantiles were evaluated.",
+    "No requirement of the canonical all-dimension Lean statement has been discharged by this computation.",
+    "C++ time bound is cooperative between candidates and includes setup; use an external hard timeout for hosted scheduling."
+  ],
+  "recommendation": {
+    "scope": "Bounded production campaign only after supervising worker review.",
+    "shards": 8,
+    "assignment": "index % 8",
+    "search_pairs_per_class": 131072,
+    "cooperative_seconds_per_shard": 180,
+    "recommended_external_hard_seconds_per_shard": 240,
+    "aggregate_search_soft_budget_cpu_minutes": 24,
+    "aggregate_hard_budget_cpu_minutes": 32,
+    "retry": "none automatically",
+    "unresolved_policy": "Preserve each partial survivor and unprocessed index distinctly; use independent verifier on every shard output."
+  }
+}
