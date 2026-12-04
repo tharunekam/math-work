@@ -2,6 +2,10 @@
 
 Version: 1.0 — prepared 2026-11-29. This is a project operating protocol, not a skill or a replacement for platform instructions.
 
+## Current intake
+
+Start new and resumed chats from the [exact-problem operations queue](https://github.com/tharunekam/math-work/blob/main/ORCHESTRATION.md). Finish an existing obligation or help its current owner before starting another. This branch retains the earlier worker leases, checkpoints, publication intents, and their reconciliation rules. Current owners can finish and deliver their exact claims here. After release or delivery, return to the operations queue for the next assignment.
+
 ## Objective and evidence standard
 
 Ten named workers advance independent mathematical obligations through research, proof development, verification, and authorized GitHub submission. Prefer tractable known results and useful remaining steps. Continue a substantial attempt across scheduled runs instead of restarting the literature search every hour. When a result is finished, select the next eligible obligation.
@@ -32,7 +36,7 @@ Workers are `w01` through `w10`. Each owns `research/math-fleet/wNN`, its resear
 
 The earlier hourly checkpoint is available at `research/hourly-lean/STATE.json` on `math-fleet-control`. Its single-run coordination field is historical after the fleet is activated. Fleet runs use the new per-worker and per-target leases, not a global lease that serializes all mathematical work. The verified configuration hash and registry activation state control which system is active; do not start two coordinators from old and new prompts.
 
-Use the [current worker prompts](https://github.com/tharunekam/math-work/tree/math-fleet-control/research/math-fleet/prompts-v3) for new runs. The [worker checkpoint archive](https://github.com/tharunekam/math-work/tree/archive/fleet-worker-checkpoints-20261203/research/math-fleet/workers) preserves all ten previous worker folders. Read your live branch and newest run receipts before resuming historical work.
+Use the [current chat starter](https://github.com/tharunekam/math-work/blob/main/ORCHESTRATION.md#copy-into-a-new-chat) for new work. The [worker checkpoint archive](https://github.com/tharunekam/math-work/tree/archive/fleet-worker-checkpoints-20261203/research/math-fleet/workers) preserves all ten previous worker folders. Read your live branch and newest run receipts before resuming historical work.
 
 Use the [fleet setup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md) for CLI and connector publication. Save exact, eligible Left to Solve results in the fleet workspace. Use a separate workspace for other challenges. Keep public notes and submissions focused on the mathematics, verification, and publication status.
 
