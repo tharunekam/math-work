@@ -45,7 +45,7 @@ theorem other_common (old new : I ↪ R) (b : Block old new) :
     exact ⟨d, by simpa [ hd'] using hd⟩
 
 theorem conserve [Fintype I] (old new : I ↪ R) (b : Block old new) (w : I → R → ℝ) :
-    ∑ c, w c (flip old new b c) + ∑ c, w c (other old new b c) =
+    ∑ c, w c (WastlundMatchingExchange.flip old new b c) + ∑ c, w c (other old new b c) =
       ∑ c, w c (old c) + ∑ c, w c (new c) := by
   classical
   rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -54,12 +54,12 @@ theorem conserve [Fintype I] (old new : I ↪ R) (b : Block old new) (w : I → 
   by_cases h : blockOf old new c = b <;> simp [h, add_comm]
 
 theorem one_lost [Fintype I] (old new : I ↪ R) (b : Block old new) {a c : I}
-    (ha : old a ∉ range (flip old new b)) (hc : old c ∉ range (flip old new b)) : a = c := by
+    (ha : old a ∉ range (WastlundMatchingExchange.flip old new b)) (hc : old c ∉ range (WastlundMatchingExchange.flip old new b)) : a = c := by
   classical
   let A := Finset.univ.map old
-  let B := Finset.univ.map (flip old new b)
+  let B := Finset.univ.map (WastlundMatchingExchange.flip old new b)
   have hA (y : R) : y ∈ A ↔ y ∈ range old := by simp [A, Set.mem_range]
-  have hB (y : R) : y ∈ B ↔ y ∈ range (flip old new b) := by simp [B, Set.mem_range]
+  have hB (y : R) : y ∈ B ↔ y ∈ range (WastlundMatchingExchange.flip old new b) := by simp [B, Set.mem_range]
   have hcard : A.card = B.card := by simp [A, B]
   have hgain : (B \ A).card ≤ 1 := by
     apply Finset.card_le_one.mpr
@@ -69,14 +69,14 @@ theorem one_lost [Fintype I] (old new : I ↪ R) (b : Block old new) {a c : I}
     have e := flip_one_new old new b
       (fun h => (Finset.mem_sdiff.mp hx).2 ((hA _).mpr h))
       (fun h => (Finset.mem_sdiff.mp hy).2 ((hA _).mpr h))
-    exact congrArg (flip old new b) e
+    exact congrArg (WastlundMatchingExchange.flip old new b) e
   have hloss : (A \ B).card ≤ 1 := (Finset.card_sdiff_comm hcard).le.trans hgain
-  have hmem (x : I) (h : old x ∉ range (flip old new b)) : old x ∈ A \ B :=
+  have hmem (x : I) (h : old x ∉ range (WastlundMatchingExchange.flip old new b)) : old x ∈ A \ B :=
     Finset.mem_sdiff.mpr ⟨(hA _).mpr ⟨x,rfl⟩, fun h' => h ((hB _).mp h')⟩
   exact old.injective (Finset.card_le_one.mp hloss _ (hmem a ha) _ (hmem c hc))
 
 theorem dropped (old new : I ↪ R) {a : I} (h : old a ∉ range new) :
-    old a ∉ range (flip old new (blockOf old new a)) := by
+    old a ∉ range (WastlundMatchingExchange.flip old new (blockOf old new a)) := by
   classical
   rintro ⟨c, hc⟩
   by_cases e : blockOf old new c = blockOf old new a
@@ -101,14 +101,14 @@ theorem nested [Fintype I] (old new : I ↪ R) (w : I → R → ℝ) (mandatory 
   · exact Or.inr hx
   by_cases hb : blockOf old new x = blockOf old new x0
   · have hd0 : old x0 ∉ range new := by rwa [h0]
-    have hd' : old x ∉ range (flip old new (blockOf old new x0)) := by
+    have hd' : old x ∉ range (WastlundMatchingExchange.flip old new (blockOf old new x0)) := by
       rw [← hb]
       exact dropped old new hx
     have he := one_lost old new _ hd' (dropped old new hd0)
     exact Or.inl ((congrArg old he).trans h0)
   · let b := blockOf old new x
     have hb0 : blockOf old new x0 ≠ b := Ne.symm hb
-    have ho : flip old new b x0 = privateRow := by simpa [hb0] using h0
+    have ho : WastlundMatchingExchange.flip old new b x0 = privateRow := by simpa [hb0] using h0
     have hno : privateRow ∉ range (other old new b) := by
       rintro ⟨z,hz⟩
       by_cases e : blockOf old new z = b
@@ -117,8 +117,8 @@ theorem nested [Fintype I] (old new : I ↪ R) (w : I → R → ℝ) (mandatory 
       · exact hn ⟨z, by simpa [e] using hz⟩
     have nc := newOpt (other old new b) (hm.trans (other_common old new b)) hno
     have cs := conserve old new b w
-    have oc : (∑ c, w c (flip old new b c)) ≤ ∑ c, w c (old c) := by linarith
-    have oi := oldOpt (flip old new b) (hm.trans (flip_common old new b)) ho oc
+    have oc : (∑ c, w c (WastlundMatchingExchange.flip old new b c)) ≤ ∑ c, w c (old c) := by linarith
+    have oi := oldOpt (WastlundMatchingExchange.flip old new b) (hm.trans (flip_common old new b)) ho oc
     exact (dropped old new hx (oi ⟨x,rfl⟩)).elim
 
 end WastlundMatchingNesting

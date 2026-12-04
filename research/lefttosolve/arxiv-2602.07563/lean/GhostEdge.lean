@@ -99,6 +99,7 @@ theorem integrateEdge (p v t : ℝ) :
   have hc : Continuous (fun x : ℝ => t * Real.exp (t*(p+x))) := by fun_prop
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
     (a := (0:ℝ)) (b := v-p) (fun x _ => hd x) (hc.intervalIntegrable _ _)
-  simpa using h
+  have hpv : p + (v-p) = v := by ring
+  simpa [hpv] using h
 
 end WastlundGhostEdge
