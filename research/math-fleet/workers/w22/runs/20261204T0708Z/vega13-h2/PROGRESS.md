@@ -113,3 +113,7 @@ The kernel checked an exhaustive split that retains pair mass at least 11/50 on 
 ### Concrete cell 17 quadratic inequality passes the Lean kernel
 
 The factored run finished in 180 seconds on the pinned toolchain, exit zero, with empty stderr and only the three standard axioms. It checks ten concrete integer matrix tables, all 91 symmetric residual coefficients, 75 nonnegative products and eleven squares. This and the separately checked row capacities supply both mathematical inputs for the cell 17 sparse half.
+
+### Complete concrete cell 17 witness and verified decoder fixture
+
+Cell17Flat now combines the independently checked energy and capacities into a sparse-half existence theorem without policy or energy premises: its inputs are only the indexed weights, their unit mass, nonnegativity, and the 43 listed region forms. The canonical graph/form interface is separate. The independent 25-byte fixture also passes the Lean reader and row checker.
