@@ -21,7 +21,7 @@ theorem terminalSet_child (R : Finset ℕ) :
   intro i hi
   obtain ⟨member, absent⟩ := Finset.mem_sdiff.mp hi
   by_contra no
-  push_neg at no
+  push Not at no
   exact absent (Finset.mem_filter.mpr ⟨member, no⟩)
 
 noncomputable def Witness.terminals {s : State} (w : Witness s) : Finset ℕ :=
@@ -93,7 +93,6 @@ theorem State.need_seedCap (s : State) :
   have hbpow : (huge : ℚ) = (2 : ℚ) ^ 200 := by norm_num [huge]
   rw [← hbpow]
   field_simp
-  <;> ring
 
 theorem Witness.coarse_forest {s : State} (w : Witness s) :
     (∏ r ∈ w.support, (((r : ℚ) + 1) / r)) ≤
@@ -158,6 +157,7 @@ theorem Witness.need_lt_coarse_terminals {s : State} (w : Witness s) :
     w.coarse_forest.trans (ez.trans (mul_le_mul_of_nonneg_right zcap prodnonneg))
   have lower := w.euler_lower.trans_le bounded
   rw [← s.need_seedCap, mul_comm s.need seedCap] at lower
-  exact (mul_lt_mul_left seedCap_positive).mp lower
+  by_contra! bad
+  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left bad seedCap_positive.le)) lower
 
 end FleetCertificate

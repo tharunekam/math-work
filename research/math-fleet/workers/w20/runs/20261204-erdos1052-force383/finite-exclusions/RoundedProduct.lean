@@ -30,7 +30,7 @@ theorem rounded_fold_ratio_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < 
     (cover : ∀ n : ℕ, n ≤ up n * S) :
     ∀ (xs : List ℕ) (b : ℕ),
       ((b : ℚ) / S) * (xs.map (fun x => (C x : ℚ) / S)).prod ≤
-        (xs.foldl (fun v x => up (v * C x)) b : ℚ) / S := by
+        ((xs.foldl (fun (v : ℕ) x => up (v * C x)) b : ℕ) : ℚ) / S := by
   intro xs
   induction xs with
   | nil => intro b; simp
@@ -46,13 +46,13 @@ theorem rounded_fold_ratio_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < 
           (xs.map (fun y => (C y : ℚ) / S)).prod :=
         mul_le_mul_of_nonneg_right (rounding_step S up positive cover b (C x))
           (scaled_list_prod_nonneg S C xs)
-      _ ≤ (xs.foldl (fun v y => up (v * C y)) (up (b * C x)) : ℚ) / S :=
+      _ ≤ ((xs.foldl (fun (v : ℕ) y => up (v * C y)) (up (b * C x)) : ℕ) : ℚ) / S :=
         ih (up (b * C x))
 
 theorem rounded_product_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
     (cover : ∀ n : ℕ, n ≤ up n * S) (xs : List ℕ) :
     (xs.map (fun x => (C x : ℚ) / S)).prod ≤
-      (xs.foldl (fun v x => up (v * C x)) S : ℚ) / S := by
+      ((xs.foldl (fun (v : ℕ) x => up (v * C x)) S : ℕ) : ℚ) / S := by
   have hs : (S : ℚ) ≠ 0 := by exact_mod_cast positive.ne'
   simpa [hs] using rounded_fold_ratio_bound S up C positive cover xs S
 

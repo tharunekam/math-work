@@ -84,7 +84,8 @@ def Witness.erase {s : State} (w : Witness s)
     exact w.unique_parent q (Finset.mem_of_mem_erase hq)
       i (Finset.mem_of_mem_erase hi) j (Finset.mem_of_mem_erase hj) first second
   · dsimp [State.budget]
-    convert reduced using 1 <;> ring
+    convert reduced using 1
+    ring
 
 theorem Witness.euler_lower {s : State} (w : Witness s) :
     ((2 : ℚ) ^ 200 / (2 ^ 200 + 1)) * ((9 * s.budget : ℕ) : ℚ) /

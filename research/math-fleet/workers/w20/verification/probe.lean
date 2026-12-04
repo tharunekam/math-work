@@ -1356,7 +1356,7 @@ theorem rounded_fold_ratio_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < 
     (cover : ∀ n : ℕ, n ≤ up n * S) :
     ∀ (xs : List ℕ) (b : ℕ),
       ((b : ℚ) / S) * (xs.map (fun x => (C x : ℚ) / S)).prod ≤
-        (xs.foldl (fun v x => up (v * C x)) b : ℚ) / S := by
+        ((xs.foldl (fun (v : ℕ) x => up (v * C x)) b : ℕ) : ℚ) / S := by
   intro xs
   induction xs with
   | nil => intro b; simp
@@ -1372,13 +1372,13 @@ theorem rounded_fold_ratio_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < 
           (xs.map (fun y => (C y : ℚ) / S)).prod :=
         mul_le_mul_of_nonneg_right (rounding_step S up positive cover b (C x))
           (scaled_list_prod_nonneg S C xs)
-      _ ≤ (xs.foldl (fun v y => up (v * C y)) (up (b * C x)) : ℚ) / S :=
+      _ ≤ ((xs.foldl (fun (v : ℕ) y => up (v * C y)) (up (b * C x)) : ℕ) : ℚ) / S :=
         ih (up (b * C x))
 
 theorem rounded_product_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
     (cover : ∀ n : ℕ, n ≤ up n * S) (xs : List ℕ) :
     (xs.map (fun x => (C x : ℚ) / S)).prod ≤
-      (xs.foldl (fun v x => up (v * C x)) S : ℚ) / S := by
+      ((xs.foldl (fun (v : ℕ) x => up (v * C x)) S : ℕ) : ℚ) / S := by
   have hs : (S : ℚ) ≠ 0 := by exact_mod_cast positive.ne'
   simpa [hs] using rounded_fold_ratio_bound S up C positive cover xs S
 
@@ -1971,7 +1971,8 @@ def Witness.erase {s : State} (w : Witness s)
     exact w.unique_parent q (Finset.mem_of_mem_erase hq)
       i (Finset.mem_of_mem_erase hi) j (Finset.mem_of_mem_erase hj) first second
   · dsimp [State.budget]
-    convert reduced using 1 <;> ring
+    convert reduced using 1
+    ring
 
 theorem Witness.euler_lower {s : State} (w : Witness s) :
     ((2 : ℚ) ^ 200 / (2 ^ 200 + 1)) * ((9 * s.budget : ℕ) : ℚ) /
@@ -1985,6 +1986,8 @@ theorem Witness.euler_lower {s : State} (w : Witness s) :
   ring
 
 end FleetCertificate
+
+#print axioms FleetCertificate.Witness.erase
 
 
 /- Assemble after StateSemantics and all generic terminal/forest lemmas. -/
@@ -2008,7 +2011,7 @@ theorem terminalSet_child (R : Finset ℕ) :
   intro i hi
   obtain ⟨member, absent⟩ := Finset.mem_sdiff.mp hi
   by_contra no
-  push_neg at no
+  push Not at no
   exact absent (Finset.mem_filter.mpr ⟨member, no⟩)
 
 noncomputable def Witness.terminals {s : State} (w : Witness s) : Finset ℕ :=
@@ -2080,7 +2083,6 @@ theorem State.need_seedCap (s : State) :
   have hbpow : (huge : ℚ) = (2 : ℚ) ^ 200 := by norm_num [huge]
   rw [← hbpow]
   field_simp
-  <;> ring
 
 theorem Witness.coarse_forest {s : State} (w : Witness s) :
     (∏ r ∈ w.support, (((r : ℚ) + 1) / r)) ≤
@@ -2145,9 +2147,12 @@ theorem Witness.need_lt_coarse_terminals {s : State} (w : Witness s) :
     w.coarse_forest.trans (ez.trans (mul_le_mul_of_nonneg_right zcap prodnonneg))
   have lower := w.euler_lower.trans_le bounded
   rw [← s.need_seedCap, mul_comm s.need seedCap] at lower
-  exact (mul_lt_mul_left seedCap_positive).mp lower
+  by_contra! bad
+  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left bad seedCap_positive.le)) lower
 
 end FleetCertificate
+
+#print axioms FleetCertificate.Witness.need_lt_coarse_terminals
 
 
 /- Assemble after TerminalSemantics and CertificateEngine. -/
@@ -2295,6 +2300,734 @@ theorem children_sound (composite : ℕ → Bool)
 
 end FleetCertificate
 
+#print axioms FleetCertificate.children_sound
+
+
+/- UNCOMPILED RESEARCH DRAFT. Assemble after RefinedForest, OddTerminalCost,
+DivisorEnumeration, SuccessorCertificates, CertificateCore, CertificateEngine,
+and CertificateBounds. -/
+
+namespace FleetCertificate
+
+def refinedCharge (composite : ℕ → Bool) (r : ℕ) : ℚ :=
+  (((r : ℚ) + 1) / r) *
+    (((parentFloor composite r : ℚ) + 1) / ((parentFloor composite r : ℚ) - 1))
+
+abbrev charge (composite : ℕ → Bool) (r : ℕ) : ℚ := refinedCharge composite r
+
+theorem parentFloor_growth (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    2 * r ≤ parentFloor composite r + 1 := by
+  have index := parentIndex_ge composite r
+  have bound : 2 * r ≤ 2 * parentIndex composite r * r := by
+    simpa only [Nat.mul_one] using
+      Nat.mul_le_mul_right r (Nat.mul_le_mul_left 2 index)
+  have positive : 1 ≤ 2 * parentIndex composite r * r := by omega
+  simpa only [parentFloor, Nat.sub_add_cancel positive] using bound
+
+theorem parentFloor_one_lt (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    1 < parentFloor composite r := by
+  have := parentFloor_growth composite r hr
+  omega
+
+theorem parentFloor_first (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (r i : ℕ) (rp : r.Prime) (ip : i.Prime) (r3 : 3 < r) (i3 : 3 < i)
+    (edge : r ∣ i + 1) : parentFloor composite r ≤ i := by
+  have index := parentIndex_ge composite r
+  have K2 : 2 ≤ 2 * parentIndex composite r := by omega
+  have excluded : ∀ k : ℕ, 2 ≤ k → k < 2 * parentIndex composite r →
+      Even k → ¬ (k * r - 1).Prime := by
+    intro k hk before even
+    obtain ⟨j, hj⟩ := even
+    have form : k = 2 * j := by omega
+    have positive : 1 ≤ j := by omega
+    have smaller : j < parentIndex composite r := by omega
+    simpa only [form] using
+      parentIndex_excludes composite sound r j positive smaller
+  have bound := FleetSuccessorCertificates.parent_lower r
+    (2 * parentIndex composite r) rp r3 K2 excluded i ip i3 edge
+  dsimp [parentFloor]
+  omega
+
+theorem refinedCharge_le_coarse (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    refinedCharge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) := by
+  exact FleetRefinedForest.refined_charge_le r (parentFloor composite r) hr
+    (parentFloor_growth composite r hr)
+
+theorem euler_le_refinedCharge (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    ((r : ℚ) + 1) / r ≤ refinedCharge composite r := by
+  have rr : (1 : ℚ) < r := by exact_mod_cast hr
+  have gg : (1 : ℚ) < parentFloor composite r := by
+    exact_mod_cast parentFloor_one_lt composite r hr
+  have one : (1 : ℚ) ≤ ((parentFloor composite r : ℚ) + 1) /
+      ((parentFloor composite r : ℚ) - 1) :=
+    (le_div_iff₀ (by linarith)).mpr (by linarith)
+  have unonneg : (0 : ℚ) ≤ ((r : ℚ) + 1) / r := by positivity
+  calc
+    ((r : ℚ) + 1) / r = (((r : ℚ) + 1) / r) * 1 := by ring
+    _ ≤ refinedCharge composite r := mul_le_mul_of_nonneg_left one unonneg
+
+theorem refinedCharge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    1 ≤ refinedCharge composite r := by
+  have rr : (1 : ℚ) < r := by exact_mod_cast hr
+  have first : (1 : ℚ) ≤ ((r : ℚ) + 1) / r :=
+    (le_div_iff₀ (by linarith)).mpr (by linarith)
+  exact first.trans (euler_le_refinedCharge composite r hr)
+
+theorem refinedCharge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    0 ≤ refinedCharge composite r := zero_le_one.trans (refinedCharge_one_le composite r hr)
+
+theorem charge_le_generic (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    charge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) :=
+  refinedCharge_le_coarse composite r hr
+
+theorem charge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    1 ≤ charge composite r := refinedCharge_one_le composite r hr
+
+theorem charge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    0 ≤ charge composite r := refinedCharge_nonneg composite r hr
+
+/-- The finite arithmetic check is a direct cross-multiplication certificate. -/
+theorem chargeCheck_bound {composite : ℕ → Bool} {r C : ℕ}
+    (h : chargeCheck composite r C = true) :
+    refinedCharge composite r ≤ (C : ℚ) / scale := by
+  have checked : 1 < r ∧ 0 < chargeDen composite r ∧
+      scale * chargeNum composite r ≤ C * chargeDen composite r := of_decide_eq_true h
+  have g1 : 1 ≤ parentFloor composite r :=
+    (parentFloor_one_lt composite r checked.1).le
+  have denpos : (0 : ℚ) < chargeDen composite r := by exact_mod_cast checked.2.1
+  have scale_pos : (0 : ℚ) < scale := by norm_num [scale]
+  have identity : refinedCharge composite r =
+      (chargeNum composite r : ℚ) / (chargeDen composite r : ℚ) := by
+    rw [refinedCharge, div_mul_div_comm]
+    simp only [chargeNum, chargeDen, Nat.cast_mul, Nat.cast_add, Nat.cast_one,
+      Nat.cast_sub g1]
+  rw [identity]
+  apply (div_le_div_iff₀ denpos scale_pos).mpr
+  have numeric : (scale : ℚ) * (chargeNum composite r : ℚ) ≤
+      (C : ℚ) * (chargeDen composite r : ℚ) := by exact_mod_cast checked.2.2
+  nlinarith only [numeric]
+
+theorem dyadicFloor_succ (composite : ℕ → Bool) (d N : ℕ) (hd : 0 < d) :
+    dyadicFloor composite d N + 1 = 2 ^ dyadicIndex composite d N * d := by
+  have positive : 0 < d * 2 ^ dyadicIndex composite d N :=
+    Nat.mul_pos hd (pow_pos (by decide) _)
+  have one : 1 ≤ d * 2 ^ dyadicIndex composite d N := by omega
+  rw [dyadicFloor, Nat.sub_add_cancel one, Nat.mul_comm]
+
+theorem oddCost_succ (r : ℕ) :
+    r + 1 = 2 ^ (r + 1).factorization 2 * FleetOddTerminalCost.oddCost r := by
+  exact (Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2).symm
+
+theorem oddCost_exponent_pos (r : ℕ) (rp : r.Prime) (r3 : 3 < r) :
+    1 ≤ (r + 1).factorization 2 := by
+  have odd := Nat.odd_iff.mp (rp.odd_of_ne_two (by omega))
+  have divisor : 2 ∣ r + 1 := Nat.dvd_of_mod_eq_zero (by omega)
+  have positive := Nat.prime_two.factorization_pos_of_dvd (Nat.succ_ne_zero r) divisor
+  omega
+
+/-- A later dyadic successor has coarse charge at most the first candidate's
+Euler factor, so no monotonicity of the refined charge is assumed. -/
+theorem refinedCharge_le_dyadic_price (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (r N d C : ℕ) (prime : r.Prime) (large : 3 < r) (lower : N ≤ r)
+    (cost : d = FleetOddTerminalCost.oddCost r)
+    (checked : chargeCheck composite (dyadicFloor composite d N) C = true) :
+    refinedCharge composite r ≤ (C : ℚ) / scale := by
+  subst d
+  let d := FleetOddTerminalCost.oddCost r
+  let a := (r + 1).factorization 2
+  let r0 := dyadicFloor composite d N
+  have dpos : 0 < d := FleetOddTerminalCost.oddCost_pos r
+  have apos : 1 ≤ a := oddCost_exponent_pos r prime large
+  have form : r + 1 = 2 ^ a * d := oddCost_succ r
+  have candidate : d * 2 ^ a - 1 = r := by
+    rw [Nat.mul_comm, ← form]
+    omega
+  have floor_le : r0 ≤ r := by
+    have bound := dyadicFloor_le composite sound d N a apos
+      (by simpa only [candidate] using lower) (by simpa only [candidate] using prime)
+    simpa only [candidate] using bound
+  have checks : 1 < r0 ∧ 0 < chargeDen composite r0 ∧
+      scale * chargeNum composite r0 ≤ C * chargeDen composite r0 :=
+    of_decide_eq_true checked
+  have priced : refinedCharge composite r0 ≤ (C : ℚ) / scale := chargeCheck_bound checked
+  rcases lt_or_eq_of_le floor_le with later | same
+  · have form0 : r0 + 1 = 2 ^ dyadicIndex composite d N * d :=
+      dyadicFloor_succ composite d N dpos
+    have gap := FleetOddTerminalCost.dyadic_spacing r0 r
+      (dyadicIndex composite d N) a d later form0 form
+    have gapQ : 2 * (r0 : ℚ) + 1 ≤ r := by exact_mod_cast gap
+    have rr : (1 : ℚ) < r := by exact_mod_cast (show 1 < r by omega)
+    have r0r : (1 : ℚ) < r0 := by exact_mod_cast checks.1
+    have later_bound : ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤
+        ((r0 : ℚ) + 1) / r0 := by
+      apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
+      nlinarith
+    exact (refinedCharge_le_coarse composite r (by omega)).trans
+      (later_bound.trans ((euler_le_refinedCharge composite r0 checks.1).trans priced))
+  · simpa only [same] using priced
+
+end FleetCertificate
+
+#print axioms FleetCertificate.refinedCharge_le_dyadic_price
+
+
+/- Requires the certificate Core/Engine/Bounds, ChargeSemantics,
+   FleetPureTerminalTail, and FleetRoundedProduct earlier in the combined file.
+   This is a mathematical bridge for pure terminal costs, not a target theorem. -/
+open scoped BigOperators
+
+namespace FleetCertificate
+
+def smallPureList (N : ℕ) : List ℕ :=
+  smallPureExponents.filter (fun a => decide (N ≤ 2 ^ a - 1))
+
+theorem smallPureExponent_two_le (a : ℕ) (ha : a ∈ smallPureExponents) : 2 ≤ a := by
+  simp only [smallPureExponents, List.mem_cons, List.mem_singleton] at ha
+  omega
+
+theorem mersenne_one_lt (a : ℕ) (ha : 2 ≤ a) : 1 < 2 ^ a - 1 := by
+  have bound := Nat.pow_le_pow_right (by decide : 0 < 2) ha
+  norm_num at bound
+  omega
+
+theorem pure_price_bound (composite : ℕ → Bool) (N a : ℕ)
+    (prices : purePriceChecks composite N = true)
+    (ha : a ∈ smallPureExponents) (large : N ≤ 2 ^ a - 1) :
+    refinedCharge composite (2 ^ a - 1) ≤
+      (roundedCharge composite (2 ^ a - 1) : ℚ) / scale := by
+  apply chargeCheck_bound
+  have entry := all_true_of_mem _ _ prices ha
+  simpa [large] using entry
+
+theorem roundedPureFinite_filter (composite : ℕ → Bool) (N : ℕ) :
+    roundedPureFinite composite N =
+      (smallPureList N).foldl (fun B a =>
+        ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale) scale := by
+  have general (xs : List ℕ) (b : ℕ) :
+      xs.foldl (fun B a => if N ≤ 2 ^ a - 1 then
+        ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale else B) b =
+      (xs.filter (fun a => decide (N ≤ 2 ^ a - 1))).foldl
+        (fun B a => ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale) b := by
+    induction xs generalizing b with
+    | nil => rfl
+    | cons a xs ih =>
+      by_cases include : N ≤ 2 ^ a - 1
+      · simp [List.foldl_cons, List.filter_cons, include, ih]
+      · simp [List.foldl_cons, List.filter_cons, include, ih]
+  exact general smallPureExponents scale
+
+theorem pure_finite_list_bound (composite : ℕ → Bool) (N : ℕ) :
+    ((smallPureList N).map (fun a =>
+      (roundedCharge composite (2 ^ a - 1) : ℚ) / scale)).prod ≤
+      (roundedPureFinite composite N : ℚ) / scale := by
+  have positive : 0 < scale := by norm_num [scale]
+  have rounded := FleetRoundedProduct.rounded_product_bound scale
+    (fun n => ceilDiv n scale) (fun a => roundedCharge composite (2 ^ a - 1))
+    positive (fun n => ceilDiv_cover n scale positive) (smallPureList N)
+  rw [← roundedPureFinite_filter] at rounded
+  exact rounded
+
+theorem pure_tail_rounding :
+    (2 : ℚ) ^ 61 / ((2 : ℚ) ^ 61 - 4) ≤ (roundedPureTail : ℚ) / scale := by
+  norm_num [roundedPureTail, scale, ceilDiv]
+
+/-- Every finite collection of pure terminal costs is bounded by the computed
+    rounded Mersenne factor. The finite scan only excludes composites with a
+    sound oracle; the infinite tail deliberately allows every exponent ≥61. -/
+theorem pure_refined_product_bound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (E : Finset ℕ) (N : ℕ)
+    (primes : ∀ r ∈ E, r.Prime) (large : ∀ r ∈ E, 3 < r)
+    (lower : ∀ r ∈ E, N ≤ r)
+    (powers : ∀ r ∈ E, ∃ a : ℕ, r + 1 = 2 ^ a)
+    (small : smallPureCheck composite = true)
+    (prices : purePriceChecks composite N = true) :
+    (∏ r ∈ E, refinedCharge composite r) ≤ (roundedPure composite N : ℚ) / scale := by
+  classical
+  choose! exponent representation using powers
+  let F := E.filter (fun r => exponent r < 61)
+  let T := E.filter (fun r => 61 ≤ exponent r)
+  let xs := smallPureList N
+  let C := fun a : ℕ => roundedCharge composite (2 ^ a - 1)
+  let A := F.image exponent
+
+  have repr {r : ℕ} (hr : r ∈ E) : r = 2 ^ exponent r - 1 := by
+    have eq := representation r hr
+    omega
+
+  have exponent_two {r : ℕ} (hr : r ∈ E) : 2 ≤ exponent r := by
+    have rr := large r hr
+    have form := representation r hr
+    by_contra bad
+    have cases : exponent r = 0 ∨ exponent r = 1 := by omega
+    rcases cases with h | h <;> rw [h] at form <;> norm_num at form <;> omega
+
+  have selected {r : ℕ} (hr : r ∈ F) : exponent r ∈ xs := by
+    obtain ⟨hrE, short⟩ := Finset.mem_filter.mp hr
+    have listed : exponent r ∈ smallPureExponents := by
+      by_contra omitted
+      have composite := smallPureCheck_sound composite sound small (exponent r)
+        (exponent_two hrE) short omitted
+      exact composite ((repr hrE) ▸ primes r hrE)
+    apply List.mem_filter.mpr
+    refine ⟨listed, ?_⟩
+    exact decide_eq_true (by simpa only [← repr hrE] using lower r hrE)
+
+  have injective : Set.InjOn exponent (F : Set ℕ) := by
+    intro a ha b hb same
+    have fa := representation a (Finset.mem_filter.mp ha).1
+    have fb := representation b (Finset.mem_filter.mp hb).1
+    rw [same] at fa
+    omega
+
+  have subset : A ⊆ xs.toFinset := by
+    intro a ha
+    obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp ha
+    exact List.mem_toFinset.mpr (selected hr)
+
+  have one : ∀ a ∈ xs.toFinset, (1 : ℚ) ≤ (C a : ℚ) / scale := by
+    intro a ha
+    have member : a ∈ xs := List.mem_toFinset.mp ha
+    obtain ⟨listed, in_range⟩ := List.mem_filter.mp member
+    have in_range' : N ≤ 2 ^ a - 1 := of_decide_eq_true in_range
+    exact (refinedCharge_one_le composite (2 ^ a - 1)
+      (mersenne_one_lt a (smallPureExponent_two_le a listed))).trans
+        (pure_price_bound composite N a prices listed in_range')
+
+  have nodup : xs.Nodup := by
+    exact (by decide : smallPureExponents.Nodup).filter _
+
+  have finite_bound : (∏ r ∈ F, refinedCharge composite r) ≤
+      (roundedPureFinite composite N : ℚ) / scale := by
+    calc
+      (∏ r ∈ F, refinedCharge composite r) ≤
+          ∏ r ∈ F, (C (exponent r) : ℚ) / scale := by
+        apply Finset.prod_le_prod
+        · intro r hr
+          exact refinedCharge_nonneg composite r (by have := large r (Finset.mem_filter.mp hr).1; omega)
+        · intro r hr
+          have hrE := (Finset.mem_filter.mp hr).1
+          obtain ⟨listed, in_range⟩ := List.mem_filter.mp (selected hr)
+          have bound := pure_price_bound composite N (exponent r) prices listed
+            (of_decide_eq_true in_range)
+          simpa only [← repr hrE] using bound
+      _ = ∏ a ∈ A, (C a : ℚ) / scale := by
+        dsimp [A]
+        rw [Finset.prod_image injective]
+      _ ≤ ∏ a ∈ xs.toFinset, (C a : ℚ) / scale :=
+        FleetRoundedProduct.subset_product_le A xs.toFinset scale C subset one
+      _ = (xs.map (fun a => (C a : ℚ) / scale)).prod := List.prod_toFinset _ nodup
+      _ ≤ (roundedPureFinite composite N : ℚ) / scale := pure_finite_list_bound composite N
+
+  have tail_powers : ∀ r ∈ T, ∃ a : ℕ, 61 ≤ a ∧ r + 1 = 2 ^ a := by
+    intro r hr
+    obtain ⟨hrE, long⟩ := Finset.mem_filter.mp hr
+    exact ⟨exponent r, long, representation r hrE⟩
+
+  have tail_bound : (∏ r ∈ T, refinedCharge composite r) ≤ (roundedPureTail : ℚ) / scale := by
+    calc
+      (∏ r ∈ T, refinedCharge composite r) ≤
+          ∏ r ∈ T, (((r : ℚ) + 1) / ((r : ℚ) - 1)) := by
+        apply Finset.prod_le_prod
+        · intro r hr
+          exact refinedCharge_nonneg composite r (by have := large r (Finset.mem_filter.mp hr).1; omega)
+        · intro r hr
+          exact refinedCharge_le_coarse composite r (by have := large r (Finset.mem_filter.mp hr).1; omega)
+      _ ≤ (2 : ℚ) ^ 61 / ((2 : ℚ) ^ 61 - 4) :=
+        FleetPureTerminalTail.pure_charge_tail T 61 (by decide) tail_powers
+      _ ≤ (roundedPureTail : ℚ) / scale := pure_tail_rounding
+
+  have disjoint : Disjoint F T := by
+    apply Finset.disjoint_left.mpr
+    intro r hf ht
+    have short := (Finset.mem_filter.mp hf).2
+    have long := (Finset.mem_filter.mp ht).2
+    omega
+  have cover : F ∪ T = E := by
+    ext r
+    simp only [F, T, Finset.mem_union, Finset.mem_filter]
+    omega
+  have tail_nonnegative : 0 ≤ ∏ r ∈ T, refinedCharge composite r := by
+    apply Finset.prod_nonneg
+    intro r hr
+    exact refinedCharge_nonneg composite r (by have := large r (Finset.mem_filter.mp hr).1; omega)
+  have positive : 0 < scale := by norm_num [scale]
+  calc
+    (∏ r ∈ E, refinedCharge composite r) =
+        (∏ r ∈ F, refinedCharge composite r) * (∏ r ∈ T, refinedCharge composite r) := by
+      rw [← cover, Finset.prod_union disjoint]
+    _ ≤ ((roundedPureFinite composite N : ℚ) / scale) * ((roundedPureTail : ℚ) / scale) :=
+      mul_le_mul finite_bound tail_bound tail_nonnegative (by positivity)
+    _ ≤ (roundedPure composite N : ℚ) / scale :=
+      FleetRoundedProduct.rounding_step scale (fun n => ceilDiv n scale) positive
+        (fun n => ceilDiv_cover n scale positive) (roundedPureFinite composite N) roundedPureTail
+
+end FleetCertificate
+
+#print axioms FleetCertificate.pure_refined_product_bound
+
+
+/- Assemble after ChargeSemantics, PureCapSemantics and StepSemantics. -/
+open scoped BigOperators Classical
+
+namespace FleetCertificate
+
+theorem sortedDivisors_complete (s : State) (primes : ∀ q ∈ s.tokens, q.Prime)
+    (d : ℕ) (divisor : d ∣ s.budget) : d ∈ sortedDivisors s := by
+  have h := divisorList_complete s.tokens primes divisor
+  simpa [sortedDivisors] using h
+
+theorem Witness.refined_forest {s : State} (w : Witness s) (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) :
+    (∏ r ∈ w.support, (((r : ℚ) + 1) / r)) ≤
+      ∏ r ∈ terminalSet w.support, refinedCharge composite r := by
+  apply FleetRefinedForest.refined_leaf_product w.support (terminalSet w.support)
+    (terminalSet_subset w.support)
+    (fun r hr => by have := (w.primes_three r hr).2; omega)
+    (terminalSet_child w.support) w.unique_parent (parentFloor composite)
+  · intro r hr
+    apply parentFloor_growth
+    have := (w.primes_three r hr).2
+    omega
+  · intro r hr i hi edge
+    exact parentFloor_first composite sound r i (w.primes_three r hr).1
+      (w.primes_three i hi).1 (w.primes_three r hr).2 (w.primes_three i hi).2 edge
+
+theorem Witness.need_lt_refined_terminals {s : State} (w : Witness s)
+    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime) :
+    s.need < ∏ r ∈ w.terminals, refinedCharge composite r := by
+  have zlarge : 1 < w.reserved := by
+    have := huge_large
+    have := w.reserved_large
+    omega
+  have zcap : refinedCharge composite w.reserved ≤ seedCap :=
+    (refinedCharge_le_coarse composite w.reserved zlarge).trans
+      (FleetReservedTerminalBudget.charge_antitone
+        (by have := huge_large; omega) w.reserved_large)
+  have erased := FleetRefinedForest.weighted_erase_cap (terminalSet w.support)
+    w.reserved (refinedCharge composite) seedCap
+    (fun r hr => refinedCharge_nonneg composite r (by
+      have := (w.primes_three r (terminalSet_subset w.support hr)).2
+      omega)) seedCap_one_le zcap
+  have bounded := (w.refined_forest composite sound).trans erased
+  have lower := w.euler_lower.trans_le bounded
+  rw [← s.need_seedCap, mul_comm s.need seedCap] at lower
+  by_contra! bad
+  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left bad seedCap_positive.le)) lower
+
+theorem Witness.nonpure_refined_bound {s : State} (w : Witness s)
+    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (prices : priceChecks composite s (makeBounds composite s).divisors
+      (fun d => lookup d (makeBounds composite s).prices) = true)
+    (potentials : potentialChecks (makeBounds composite s).divisors
+      (fun d => lookup d (makeBounds composite s).prices)
+      (fun e => lookup e (makeBounds composite s).potentials) = true) :
+    (∏ r ∈ w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a),
+      refinedCharge composite r) ≤
+        (lookup s.budget (makeBounds composite s).potentials : ℚ) / scale := by
+  let packet := makeBounds composite s
+  let Q := w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)
+  let C := fun d => lookup d packet.prices
+  let B := fun e => lookup e packet.potentials
+  have complete : ∀ e : ℕ, e ∣ s.budget → e ∈ packet.divisors := by
+    intro e he
+    exact sortedDivisors_complete s w.token_primes e he
+  have checks := potentialChecks_sound s.budget packet.divisors C B complete potentials
+  have scaled := FleetFixedPointKnapsack.certificate_scaling s.budget scale C B
+    scale_positive checks.1 checks.2
+  have sub : Q ⊆ w.terminals := Finset.filter_subset _ _
+  have budget : (∏ r ∈ Q, FleetOddTerminalCost.oddCost r) ∣ s.budget :=
+    (Finset.prod_dvd_prod_of_subset Q w.terminals FleetOddTerminalCost.oddCost sub).trans
+      w.terminal_odd_budget
+  have priced : ∀ r ∈ Q,
+      refinedCharge composite r ≤ (C (FleetOddTerminalCost.oddCost r) : ℚ) / scale := by
+    intro r hr
+    have nonpure := (Finset.mem_filter.mp hr).2
+    have costbig := FleetOddTerminalCost.oddCost_gt_one r nonpure
+    have costdiv : FleetOddTerminalCost.oddCost r ∣ s.budget :=
+      (Finset.dvd_prod_of_mem FleetOddTerminalCost.oddCost hr).trans budget
+    have price := priceChecks_sound composite s packet.divisors C prices
+      (FleetOddTerminalCost.oddCost r) (complete _ costdiv) costbig
+    have member := w.terminals_subset (sub hr)
+    exact refinedCharge_le_dyadic_price composite sound r s.lower
+      (FleetOddTerminalCost.oddCost r) (C (FleetOddTerminalCost.oddCost r))
+      (w.primes_three r member).1 (w.primes_three r member).2
+      (w.support_primes r member).2 rfl price
+  exact FleetDivisorKnapsack.prod_le_of_divisor_certificate s.budget
+    FleetOddTerminalCost.oddCost (refinedCharge composite)
+    (fun d => (C d : ℚ) / scale) (fun e => (B e : ℚ) / scale)
+    scaled.1 scaled.2 Q s.budget (dvd_refl _)
+    (fun r hr => FleetOddTerminalCost.oddCost_gt_one r (Finset.mem_filter.mp hr).2)
+    (fun r hr => refinedCharge_nonneg composite r (by
+      have := (w.primes_three r (w.terminals_subset (sub hr))).2
+      omega)) priced budget
+
+/-- A successful numeric leaf is incompatible with an exact state witness.
+    Every table value is used through its checked inequalities. -/
+theorem leaf_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State)
+    (accepted : leafOK composite s = true) : ¬ Counterexample s := by
+  rintro ⟨w⟩
+  let packet := makeBounds composite s
+  have checks : smallPureCheck composite = true ∧
+      priceChecks composite s packet.divisors (fun d => lookup d packet.prices) = true ∧
+      potentialChecks packet.divisors (fun d => lookup d packet.prices)
+        (fun e => lookup e packet.potentials) = true ∧
+      purePriceChecks composite s.lower = true ∧
+      decide (packet.combined * s.needDen < scale * s.needNum) = true := by
+    simpa only [leafOK, Bool.and_eq_true, and_assoc] using accepted
+  let P := w.terminals.filter (fun r => ∃ a : ℕ, r + 1 = 2 ^ a)
+  let Q := w.terminals \ P
+  have sub : P ⊆ w.terminals := Finset.filter_subset _ _
+  have Qeq : Q = w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a) := by
+    ext r
+    simp only [Q, P, Finset.mem_sdiff, Finset.mem_filter]
+    tauto
+  have nonpure : (∏ r ∈ Q, refinedCharge composite r) ≤
+      (lookup s.budget packet.potentials : ℚ) / scale := by
+    rw [Qeq]
+    exact w.nonpure_refined_bound composite sound checks.2.1 checks.2.2.1
+  have pure : (∏ r ∈ P, refinedCharge composite r) ≤ (packet.pure : ℚ) / scale := by
+    apply pure_refined_product_bound composite sound P s.lower
+    · intro r hr
+      exact (w.primes_three r (w.terminals_subset (sub hr))).1
+    · intro r hr
+      exact (w.primes_three r (w.terminals_subset (sub hr))).2
+    · intro r hr
+      exact (w.support_primes r (w.terminals_subset (sub hr))).2
+    · intro r hr
+      exact (Finset.mem_filter.mp hr).2
+    · exact checks.1
+    · exact checks.2.2.2.1
+  have rounded : ((lookup s.budget packet.potentials : ℚ) / scale) *
+      ((packet.pure : ℚ) / scale) ≤ (packet.combined : ℚ) / scale :=
+    FleetRoundedProduct.rounding_step scale (fun n => ceilDiv n scale) scale_positive
+      (fun n => ceilDiv_cover n scale scale_positive)
+      (lookup s.budget packet.potentials) packet.pure
+  have bounded : (∏ r ∈ w.terminals, refinedCharge composite r) ≤
+      (packet.combined : ℚ) / scale := by
+    calc
+      (∏ r ∈ w.terminals, refinedCharge composite r) =
+          (∏ r ∈ Q, refinedCharge composite r) * (∏ r ∈ P, refinedCharge composite r) :=
+        (Finset.prod_sdiff sub).symm
+      _ ≤ ((lookup s.budget packet.potentials : ℚ) / scale) *
+          ((packet.pure : ℚ) / scale) := by
+        apply mul_le_mul nonpure pure
+        · apply Finset.prod_nonneg
+          intro r hr
+          exact refinedCharge_nonneg composite r (by
+            have := (w.primes_three r (w.terminals_subset (sub hr))).2
+            omega)
+        · positivity
+      _ ≤ (packet.combined : ℚ) / scale := rounded
+  have numeric : packet.combined * s.needDen < scale * s.needNum :=
+    of_decide_eq_true checks.2.2.2.2
+  have final : (packet.combined : ℚ) / scale < s.need := by
+    have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
+    have hd : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
+    apply (div_lt_div_iff₀ hs hd).mpr
+    have crossed : (packet.combined : ℚ) * s.needDen < (scale : ℚ) * s.needNum := by
+      exact_mod_cast numeric
+    simpa only [mul_comm] using crossed
+  exact (not_lt_of_ge bounded) ((w.need_lt_refined_terminals composite sound).trans' final)
+
+end FleetCertificate
+
+#print axioms FleetCertificate.leaf_sound
+
+
+/- Assembly dependencies: FiniteExclusions, GapAfter383, ResidualStep,
+   CertificateCore and StateSemantics. The canonical seed-window invocation is
+   kept in CanonicalInitialSupport.lean so this component is Mathlib-only. -/
+
+open scoped BigOperators
+
+namespace FleetInitialSupport
+
+def no281State : FleetCertificate.State := ⟨[3, 3, 3, 3, 31, 47, 127], 27, 414⟩
+def with281State : FleetCertificate.State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
+
+/-- A positive exact balance excludes every element whose individual Euler
+    factor exceeds the available ratio. The coefficient check is purely finite
+    natural arithmetic and can be reused at other initial cutoffs. -/
+theorem member_lower_of_coefficient (p v c N : ℕ) (R : Finset ℕ)
+    (vp : v ≤ p) (positive : ∀ r ∈ R, 0 < r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - v) * c * (∏ r ∈ R, r))
+    (coefficient : ∀ r : ℕ, r < N → c * r < 2 ^ v * (r + 1)) :
+    ∀ r ∈ R, N ≤ r := by
+  classical
+  intro r hr
+  let A := ∏ s ∈ R.erase r, (s + 1)
+  let B := ∏ s ∈ R.erase r, s
+  let P := 2 ^ (p - v)
+  have bp : 0 < B := Finset.prod_pos
+    (fun s hs => positive s (Finset.mem_of_mem_erase hs))
+  have pp : 0 < P := by dsimp [P]; positivity
+  have ba : B ≤ A := FleetGapAfter383.prod_id_le_prod_succ (R.erase r)
+  have pb : 0 < P * B := Nat.mul_pos pp bp
+  have power : 2 ^ p = 2 ^ v * P := by
+    dsimp [P]
+    rw [← pow_add]
+    congr 1
+    omega
+  have left : (∏ s ∈ R, (s + 1)) = (r + 1) * A :=
+    (Finset.mul_prod_erase R (fun s : ℕ => s + 1) hr).symm
+  have right : (∏ s ∈ R, s) = r * B :=
+    (Finset.mul_prod_erase R (fun s : ℕ => s) hr).symm
+  have scalar : (2 ^ v * P + 1) * ((r + 1) * A) = P * c * (r * B) := by
+    simpa only [power, left, right] using balance
+  have bound : P * B * (2 ^ v * (r + 1)) ≤ P * B * (c * r) := by
+    calc
+      P * B * (2 ^ v * (r + 1)) = (2 ^ v * P) * ((r + 1) * B) := by ring
+      _ ≤ (2 ^ v * P) * ((r + 1) * A) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ ba)
+      _ ≤ (2 ^ v * P + 1) * ((r + 1) * A) :=
+        Nat.mul_le_mul_right _ (Nat.le_succ _)
+      _ = P * B * (c * r) := by rw [scalar]; ring
+  by_contra! small
+  have strict := Nat.mul_lt_mul_of_pos_left (coefficient r small) pb
+  omega
+
+theorem gap_no281_no383 (p : ℕ) (R : Finset ℕ)
+    (primes : ∀ r ∈ R, r.Prime)
+    (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (no281 : 281 ∉ R) (no383 : 383 ∉ R) :
+    ∀ r ∈ R.erase 127, 414 ≤ r := by
+  intro r hr
+  by_contra! small
+  have member := Finset.mem_of_mem_erase hr
+  have ne := Finset.ne_of_mem_erase hr
+  rcases FleetFiniteExclusions.small_member_candidates p R primes first_gap
+      balance member ne small with a | b
+  · exact no281 (a ▸ member)
+  · exact no383 (b ▸ member)
+
+theorem balance_after127 (p : ℕ) (R : Finset ℕ) (large : 27 ≤ p)
+    (member : 127 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    (2 ^ p + 1) * (∏ r ∈ R.erase 127, (r + 1)) =
+      2 ^ (p - 27) * 134893431 * (∏ r ∈ R.erase 127, r) := by
+  have reduced := FleetResidualStep.erase_balance p 20 7 1 1062153 127 R
+    (by decide) (by omega) member (by norm_num) (by simpa using balance)
+  norm_num at reduced
+  exact reduced
+
+theorem balance_after127_281 (p : ℕ) (R : Finset ℕ) (large : 28 ≤ p)
+    (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    (2 ^ p + 1) * (∏ r ∈ (R.erase 127).erase 281, (r + 1)) =
+      2 ^ (p - 28) * 268830171 * (∏ r ∈ (R.erase 127).erase 281, r) := by
+  have first := balance_after127 p R (by omega) member127 balance
+  have member : 281 ∈ R.erase 127 := by simp [member281]
+  have reduced := FleetResidualStep.erase_balance p 27 1 141 956691 281 (R.erase 127)
+    (by decide) (by omega) member (by norm_num) (by simpa using first)
+  norm_num at reduced
+  exact reduced
+
+theorem gap_after127_281 (p : ℕ) (R : Finset ℕ) (large : 28 ≤ p)
+    (positive : ∀ r ∈ R, 0 < r) (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    ∀ r ∈ (R.erase 127).erase 281, 681 ≤ r := by
+  apply member_lower_of_coefficient p 28 268830171 681 ((R.erase 127).erase 281)
+    large (fun r hr => positive r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr)))
+    (balance_after127_281 p R large member127 member281 balance)
+  intro r hr
+  norm_num
+  omega
+
+def no281_witness (p : ℕ) (R : Finset ℕ) (z : ℕ)
+    (pp : p.Prime) (big : FleetCertificate.huge ≤ p)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (member127 : 127 ∈ R) (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (no281 : 281 ∉ R) (no383 : 383 ∉ R)
+    (seed_member : z ∈ R) (seed_large : FleetCertificate.huge ≤ z)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (unique : ∀ r ∈ R, ∀ i ∈ R, ∀ j ∈ R,
+      r ∣ i + 1 → r ∣ j + 1 → i = j) :
+    FleetCertificate.Witness no281State := by
+  have cutoff : 1000 ≤ FleetCertificate.huge := by norm_num [FleetCertificate.huge]
+  have zne : z ≠ 127 := by omega
+  have reduced := balance_after127 p R (by omega) member127 balance
+  refine {
+    p := p
+    support := R.erase 127
+    reserved := z
+    p_prime := pp
+    p_large := big
+    exponent_small := by norm_num [no281State, FleetCertificate.huge]
+    lower_large := by norm_num [no281State]
+    token_primes := by norm_num [no281State]
+    support_primes := ?_
+    reserved_mem := Finset.mem_erase.mpr ⟨zne, seed_member⟩
+    reserved_large := seed_large
+    seed_three := seed
+    reserve_three := reserve
+    unique_parent := ?_
+    balance := ?_
+  }
+  · intro r hr
+    exact ⟨(primes r (Finset.mem_of_mem_erase hr)).1,
+      gap_no281_no383 p R (fun r hr => (primes r hr).1) first_gap balance no281 no383 r hr⟩
+  · intro r hr i hi j hj first second
+    exact unique r (Finset.mem_of_mem_erase hr) i (Finset.mem_of_mem_erase hi)
+      j (Finset.mem_of_mem_erase hj) first second
+  · exact reduced
+
+def with281_witness (p : ℕ) (R : Finset ℕ) (z : ℕ)
+    (pp : p.Prime) (big : FleetCertificate.huge ≤ p)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (seed_member : z ∈ R) (seed_large : FleetCertificate.huge ≤ z)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (unique : ∀ r ∈ R, ∀ i ∈ R, ∀ j ∈ R,
+      r ∣ i + 1 → r ∣ j + 1 → i = j) :
+    FleetCertificate.Witness with281State := by
+  have cutoff : 1000 ≤ FleetCertificate.huge := by norm_num [FleetCertificate.huge]
+  have zne127 : z ≠ 127 := by omega
+  have zne281 : z ≠ 281 := by omega
+  have reduced := balance_after127_281 p R (by omega) member127 member281 balance
+  refine {
+    p := p
+    support := (R.erase 127).erase 281
+    reserved := z
+    p_prime := pp
+    p_large := big
+    exponent_small := by norm_num [with281State, FleetCertificate.huge]
+    lower_large := by norm_num [with281State]
+    token_primes := by norm_num [with281State]
+    support_primes := ?_
+    reserved_mem := Finset.mem_erase.mpr ⟨zne281, Finset.mem_erase.mpr ⟨zne127, seed_member⟩⟩
+    reserved_large := seed_large
+    seed_three := seed
+    reserve_three := reserve
+    unique_parent := ?_
+    balance := ?_
+  }
+  · intro r hr
+    exact ⟨(primes r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr))).1,
+      gap_after127_281 p R (by omega) (fun r hr => (primes r hr).1.pos)
+        member127 member281 balance r hr⟩
+  · intro r hr i hi j hj first second
+    exact unique r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr))
+      i (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hi))
+      j (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hj)) first second
+  · exact reduced
+
+end FleetInitialSupport
+
+#print axioms FleetInitialSupport.with281_witness
+
 
 /-! UNCOMPILED DRAFT. Sound composite screening for the force383 certificate.
 The bounded binary exponentiation uses structural recursion on64, so kernel
@@ -2393,34 +3126,6 @@ theorem isComposite_sound {n : ℕ} (h : isComposite n = true) : ¬ n.Prime := b
 
 end W20CompositeOracle
 
-
-/- Append after the composite oracle and all three certificate files.
-   These kernel equalities benchmark numeric computation only; they do not
-   instantiate the semantic hypotheses of close_sound. -/
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-
-namespace FleetCertificate
-
-def benchmarkLeaf64 : State :=
-  ⟨[31, 127, 1723, 9007, 16381, 131071], 70, 131072⟩
-
-theorem benchmark_leaf64 : leafOK W20CompositeOracle.isComposite benchmarkLeaf64 = true := by
-  decide
-
-theorem benchmark_root_cap : leafOK W20CompositeOracle.isComposite no383Initial = false := by
-  decide
-
-theorem benchmark_root_children :
-    (children W20CompositeOracle.isComposite no383Initial).map List.length = some 14 := by
-  decide
-
-#print axioms benchmark_leaf64
-#print axioms benchmark_root_cap
-#print axioms benchmark_root_children
-
-end FleetCertificate
-
 #print axioms FleetRefinedForest.refined_leaf_product
 #print axioms FleetRefinedForest.weighted_erase_cap
 #print axioms FleetReservedTerminalBudget.reserved_terminal_budget
@@ -2458,3 +3163,8 @@ end FleetCertificate
 #print axioms FleetCertificate.Witness.minimum_le_cutoff
 #print axioms FleetCertificate.Witness.choice_abundance
 #print axioms FleetCertificate.children_sound
+#print axioms FleetCertificate.refinedCharge_le_dyadic_price
+#print axioms FleetCertificate.pure_refined_product_bound
+#print axioms FleetCertificate.leaf_sound
+#print axioms FleetInitialSupport.no281_witness
+#print axioms FleetInitialSupport.with281_witness

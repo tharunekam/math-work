@@ -5,14 +5,14 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "source_input": "probe.lean",
-  "source_sha256": "141016923926ae3f2d1fdfda87d613dcd83ae55885eacf58fd85069aef0a3577",
+  "source_sha256": "b9e9bbb14ff903358ea45b5b2ca07eead472a4fcad447444cc7e1922b9d99c71",
   "import_module": "Mathlib",
   "timeout_seconds": 900,
   "expected_prerequisite": {
     "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean",
     "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36"
   },
-  "purpose": "Repair Boolean API and state transition, compile terminal/coarse/branch semantics, and kernel-benchmark a complete leaf plus root branching; research only.",
+  "purpose": "Compile all symbolic terminal, branch, refined-charge, pure-tail, leaf and initial-support semantics without numerical benchmarks, isolating prior exit137; research only.",
   "exact_target_import_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
   "inspect_target_inventory": false,
   "helper_sources": [
@@ -93,8 +93,8 @@
     },
     {
       "file": "finite-exclusions/RoundedProduct.lean",
-      "bytes": 3013,
-      "sha256": "58c2774991ad4be51beae860051fa19268e02162b1aed9c97893e48f72a85bcf"
+      "bytes": 3061,
+      "sha256": "289baa8d8707f548003d8b681f7373f4af38bbd26dfec29a2441d0daf36089a1"
     },
     {
       "file": "certificate/CertificateCore.lean",
@@ -114,12 +114,12 @@
     {
       "file": "certificate/StateSemantics.lean",
       "bytes": 3975,
-      "sha256": "995dc8e7aa573a83bfdd10c1f7fed00172e502fb2ac8b496b82dc32538ca6e27"
+      "sha256": "f01f084879d1a519804fb97063957eaa757f41fa99edcb4670355c3df9c967e8"
     },
     {
       "file": "certificate/TerminalSemantics.lean",
-      "bytes": 6962,
-      "sha256": "2538ce7993c3f18c91126c10596608d7078d5a8cff2cfee51f98db38dd8bec0e"
+      "bytes": 6997,
+      "sha256": "0732266542e2cfe335069de1f5abde9c16d2ae9f0fffae20e82d7444da9cdaa3"
     },
     {
       "file": "certificate/StepSemantics.lean",
@@ -127,14 +127,29 @@
       "sha256": "522470762232c9224ebaa9b8df4628588f16cad5b17eee5e1aebd7cd3692af4e"
     },
     {
+      "file": "certificate/ChargeSemantics.lean",
+      "bytes": 8216,
+      "sha256": "7854d3be2dfa5000031ef9c4abd336407c9164c2f7b7a647b9e3e949c2b5e99c"
+    },
+    {
+      "file": "certificate/PureCapSemantics.lean",
+      "bytes": 8810,
+      "sha256": "c4acbc76177da1f23718fe25501d380b68e02a086fdd1b7c3f0615c3d4157308"
+    },
+    {
+      "file": "certificate/LeafSemantics.lean",
+      "bytes": 8688,
+      "sha256": "c54cc82e5d8f25de192f5ed663bb0b4f6935d412d83127ad7a65a736ae1366d8"
+    },
+    {
+      "file": "finite-exclusions/InitialSupport.lean",
+      "bytes": 8293,
+      "sha256": "d07663b1b688a66333b09a96a616f0deface8a14470a26e78baf2e44d92840d5"
+    },
+    {
       "file": "mathematics/LeanCompositeOracle.lean",
       "bytes": 3987,
       "sha256": "effdd7e2fa2759bc8fbd33f67e95d4f49cebd4447d268fac9ebf149b553b330b"
-    },
-    {
-      "file": "certificate/CertificateBenchSmall.lean",
-      "bytes": 861,
-      "sha256": "b9be1ba504b506e4e5021dcf15a6ccb2475119ba1594c9d937359765cdad0547"
     }
   ],
   "requested_helper_axiom_reports": [
@@ -174,6 +189,11 @@
     "FleetCertificate.Witness.need_lt_coarse_terminals",
     "FleetCertificate.Witness.minimum_le_cutoff",
     "FleetCertificate.Witness.choice_abundance",
-    "FleetCertificate.children_sound"
+    "FleetCertificate.children_sound",
+    "FleetCertificate.refinedCharge_le_dyadic_price",
+    "FleetCertificate.pure_refined_product_bound",
+    "FleetCertificate.leaf_sound",
+    "FleetInitialSupport.no281_witness",
+    "FleetInitialSupport.with281_witness"
   ]
 }
