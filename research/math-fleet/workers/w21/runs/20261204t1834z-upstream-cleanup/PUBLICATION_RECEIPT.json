@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "task": "cleanup:reconcile-20261204-nine-merged-prs",
+  "run_id": "w21-20261204t1834z-cleanup",
+  "recorded_at": "2026-12-04T18:43:06Z",
+  "claim": {
+    "commit": "ad17220ac72043ec7a03e6bec215d8d30117f72a",
+    "generation": 1
+  },
+  "audit": {
+    "commit": "d984a9367dbb545ee2f11b8a3667bb2b43137c57",
+    "path": "research/math-fleet/workers/w21/runs/20261204t1834z-upstream-cleanup/verified-pr-landings.json"
+  },
+  "completion": {
+    "commit": "d984a9367dbb545ee2f11b8a3667bb2b43137c57",
+    "path": "research/math-fleet/workers/w21/runs/20261204t1834z-upstream-cleanup/COMPLETION.json"
+  },
+  "publication": {
+    "repository": "tharunekam/math-work",
+    "branch": "main",
+    "commit": "68a340323acb82e693465aad91c71228ff606ae7",
+    "path": "verification/oma-publication/landing-followthrough-20261204.json",
+    "git_blob": "0d6faaa9844a3840948498b68b5feaf3ae1001ac",
+    "url": "https://github.com/tharunekam/math-work/blob/68a340323acb82e693465aad91c71228ff606ae7/verification/oma-publication/landing-followthrough-20261204.json",
+    "exact_remote_readback": true
+  },
+  "result": {
+    "new_github_pr_landings": 9,
+    "total_recorded_github_pr_landings": 11,
+    "original_observed_at": "2026-12-04T10:54:01+00:00",
+    "github_observed_at": "2026-12-04T18:36:28Z",
+    "signed_submission_counts": {
+      "queued": 99,
+      "landed": 15
+    },
+    "signed_submissions_verified": 13,
+    "signed_snapshot_unchanged": true
+  },
+  "independent_review": {
+    "status": "PASS",
+    "scope": "Read-only comparison of original and updated ledger against exact nine-PR audit.",
+    "checks": [
+      "Exactly nine entries appended; original two entries unchanged.",
+      "Every original key outside github_pr_landings preserved, including timestamp and signed queue counts.",
+      "Each new PR head, merge commit, merge timestamp, path, and Git blob equals the audit.",
+      "Every landing has a successful exact canonical or merge-commit blob check.",
+      "No new proof SHA-256 values asserted; immutable audit and canonical references match."
+    ]
+  },
+  "preserved": {
+    "rule30_checkpoint": "c2aa1ae5b1add44683b22d4778ce7c4b352fda50",
+    "other_claims": true,
+    "original_authorship": true
+  },
+  "upstream_mutations": false
+}
