@@ -1,4 +1,4 @@
-# Rank-three split-pair graph reduction (research checkpoint)
+# All-height rank-three split-pair exclusion
 
 Scope: exactly the rank-three relation spaces R containing the ratio-three pair on coordinates 0,1 and two independent short rows supported on coordinates 2,3,4,5. This is a subfamily of the one-pair case, not all rank three. Previously covered multiple-pair and common-triple cases are skipped.
 
@@ -8,4 +8,14 @@ For a nonzero Plucker pivot p_uv, the two residual coordinates p_uv*x_i - p_ui*x
 
 The first program uses support masks and reverse-color clique branching. The verifier builds signed spans directly and uses maximum-degree binary branching. Each proper greedy coloring bounds clique cardinality, and both searches are exhaustive. A no-clique result excludes that plane; a survivor is not a counterexample and needs additional constraints. Shared code implements the exact plane representation and the alternative inventory loops; it is not a completely independent mathematical review.
 
-This is a checkpoint pending hosted compilation, exact comparison, and review. No full rank-three, n=128, Lean, universal proof or external acceptance claim.
+## Residual triple constraints and theorem
+
+For three exterior labels, adjoining any four basis elements forces a nonzero ternary relation. Parity makes the number of nonzero coefficients even. Relations involving at most two exterior labels again project to zero because the substituted row is short. With three exterior labels, the basis part has odd support. For each signed triple sum v and allowed odd basis sum y, put d=v-y in the quotient. If d is nonzero and has a direction realized by a projected short row, then it cannot evaluate to zero: that short row would evaluate to zero and therefore be in R, contradicting its nonzero projection. Consequently a candidate dependence requires d=0 or a direction not realized by a nonzero projected short row. The entire projected short box is the image of [-12,12] × [-3,3]^4, since the first pair collapses as x0+3*x1. This establishes the same specialization-safe necessary triple constraint as PR148. If one four-basis choice has no possible relation, forbid that triple in the necessary graph.
+
+The two implementations use support masks versus direct signed span sets, and reverse-color versus binary include/exclude search, with different quotient pivots. The residual search excludes all 17 surviving graphs, with independent agreement on every case, so the 32-exterior obstruction is impossible. Therefore |O| ≤ 37 in the stated split-pair family.
+
+## Reproduction and scope
+
+The 505 plane orbits comprise 70 degenerate patterns, 75 already covered, 343 graph exclusions and 17 further hypergraph exclusions. Both hosted compilations succeeded; the graph outputs match byte-for-byte, the residual results agree case-by-case apart from search-node counts, and the residual plane keys exactly match the first-stage survivors. The two runs checked 2,521,031 pair-compatible triples in the residual cases and certified 1,449,016 forbidden triples. See RECEIPT.json and the exact compiler log excerpts. Run bash replay.sh to compile and replay both stages, checking survivor keys and output hashes.
+
+The exact support restriction is important: this does not exclude a rank-three relation space with one short pair and only zero or one independent short row supported on its complementary four coordinates. Zero-pair cases and ranks four and five also remain open. The inventory/projection header is shared; the independent search algorithms are not a separate mathematical review or end-to-end Lean certification. No universal proof or external acceptance claim.
