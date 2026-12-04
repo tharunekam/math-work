@@ -15,3 +15,9 @@ Find an exhaustive low-cost witness cover for all nonnegative normalized weights
 ## Coordination
 
 Post-claim fleet race audit found only w22 for this exact target. The separate w17 claim concerns a different 16-vertex graph. Historical mo-393297 tracking was marked blocked as a withdrawn duplicate through the unchanged central planner; no other active task was altered.
+
+## Pair-region milestone
+
+`support/PairRegion.lean` proves an exact polynomial bound for F={p2,p3,t0,t2,t3,t5,t6}, partial vertex t7, when the core-pair mass u is at least11S/50 and at mostS/2. Its five-term rational certificate verifies all91monomial coefficients and the Lean kernel checks the identity by `ring`. Endpoint feasibility and exhaustive domain coverage remain separate obligations.
+
+Numerical polytope discovery found2061vertices of the38linear constraints and tested all fractional endpoints on these plus2000convex-combination samples. The largest observed minimum ordered cost was1/25 on degenerate five-cycle boundaries. This is search evidence only, not exact vertex enumeration or proof of coverage.

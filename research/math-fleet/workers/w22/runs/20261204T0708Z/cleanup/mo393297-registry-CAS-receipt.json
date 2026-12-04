@@ -1,0 +1,104 @@
+{
+  "completed_at": "2026-12-04 07:32:34 UTC",
+  "scope": "Exactly lefttosolve:mo-393297 operations-row reconciliation; historical proof and other workers untouched.",
+  "planner": "Unmodified tools/agent_claims.py",
+  "run_id": "w22-20261204t0610z",
+  "claim": {
+    "head": "09afcacda7d313d0ce00e1cede8de85e690bd496",
+    "blob": "0dcba0dd9b9d7682c7e37cf7921214ff592fb1a4",
+    "revision": 396,
+    "row": {
+      "checkpoint": {
+        "commit": "c741be2a2bcebe13c064137b4a2f6ef760470430",
+        "path": "research/math-fleet/workers/w03/STATE.json"
+      },
+      "expires_at": "2026-12-04T09:01:34Z",
+      "generation": 1,
+      "opened_at": "2026-12-03T23:26:38Z",
+      "phase": "work",
+      "run_id": "w22-20261204t0610z"
+    },
+    "commit": "09afcacda7d313d0ce00e1cede8de85e690bd496"
+  },
+  "blocked": {
+    "head": "3bd3730ba128fa3a052ce3b911ca0cdca5abff04",
+    "blob": "447272a7327a2c3c96a6d57678c7bcfe542b2cd1",
+    "revision": 398,
+    "row": {
+      "checkpoint": {
+        "commit": "b01c00fea5df870e13f08ed5a9c6bf594c60faec",
+        "path": "research/math-fleet/workers/w22/runs/20261204T0708Z/cleanup/mo393297-withdrawal-reconciliation.json"
+      },
+      "expires_at": null,
+      "generation": 1,
+      "opened_at": "2026-12-03T23:26:38Z",
+      "phase": "blocked",
+      "reason": "Historical w03 publication was explicitly withdrawn as a duplicate prior full solution (correction fd56654fddaeb34fd48d4ef97711f07373f92ada; public note1157449). Preserve accepted proof SHA256863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544 and original authorship. Earlier full counterexample PR173392 merged other files but this target was excluded for statement PR159007 precedence. Fresh PR159007 remains open, and open PR188857 has both exact statement and proof paths. No exact canonical target files were present at82b358912c68906bd33f35f76a04e33fe0be2c9e. This is stale-queue reconciliation only: do not resubmit or claim a new mathematical result. Resume only after materially changed canonical eligibility and exact filing priority are independently reconciled.",
+      "run_id": "w22-20261204t0610z"
+    },
+    "commit": "3bd3730ba128fa3a052ce3b911ca0cdca5abff04"
+  },
+  "mutations": [
+    {
+      "operation": "claim",
+      "attempt": 1,
+      "expected_head": "e226f3d2629947d7168254043fed1213eeaf5eff",
+      "legacy_head": "f22ffe9200bd8de347165b8b54a8f14f4d9dfac9",
+      "new_blob": "0dcba0dd9b9d7682c7e37cf7921214ff592fb1a4",
+      "revision": 396,
+      "commit": "09afcacda7d313d0ce00e1cede8de85e690bd496",
+      "update_is_error": false,
+      "update": {
+        "success": true
+      }
+    },
+    {
+      "operation": "block",
+      "attempt": 1,
+      "expected_head": "09afcacda7d313d0ce00e1cede8de85e690bd496",
+      "legacy_head": "f22ffe9200bd8de347165b8b54a8f14f4d9dfac9",
+      "new_blob": "04ee8d38c0540b19181221a819a7d8be2aa79572",
+      "revision": 397,
+      "commit": "9d4db11a72b737b05fdd12c32b7e4c0de6ba8ca8",
+      "changed_task_ids": [
+        "lefttosolve:mo-393297"
+      ],
+      "update_is_error": true,
+      "update": {
+        "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-04T07:32:27Z. Please include `9BB4:3144F3:162E12A:4434CA4:6B126C8A` when reporting this issue.'}]",
+        "error_code": "UNKNOWN"
+      }
+    },
+    {
+      "operation": "block",
+      "attempt": 2,
+      "expected_head": "49fb44a50c09e82d3647da2e4433dfbc01c0b294",
+      "legacy_head": "f22ffe9200bd8de347165b8b54a8f14f4d9dfac9",
+      "new_blob": "447272a7327a2c3c96a6d57678c7bcfe542b2cd1",
+      "revision": 398,
+      "commit": "3bd3730ba128fa3a052ce3b911ca0cdca5abff04",
+      "changed_task_ids": [
+        "lefttosolve:mo-393297"
+      ],
+      "update_is_error": false,
+      "update": {
+        "success": true
+      }
+    }
+  ],
+  "earlier_rejected_preparations": [
+    {
+      "commit": "1975082cf7a61bc6a2f900026e2cc61ef79fbc52",
+      "expected_head": "680c715d6b70daf4d64d4fd5bc5989ad6064c9bf",
+      "result": "update_ref returned UNKNOWN; immediate readback showed newer head and unchanged unowned target, so no stale retry"
+    },
+    {
+      "commit": "e8f5be82af7e01725352a61571041a3814d3daff",
+      "expected_head": "dd0094f7322639fee1cfaa46a5ff56bf6cec97a7",
+      "result": "update_ref returned UNKNOWN; restarted from fresh immutable snapshots and reran unchanged planner"
+    }
+  ],
+  "force_push": false,
+  "other_task_records_changed": false,
+  "new_proof_or_submission": false
+}
