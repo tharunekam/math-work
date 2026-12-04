@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "worker": "w39",
+  "run_id": "mo-review-20261204",
+  "observed_utc": "2026-12-04T20:01:44Z",
+  "status": "candidate_preflight",
+  "candidate": "oeis-a154404",
+  "selected_for_research": false,
+  "operations_claim_written": false,
+  "external_filing_clearance": "pending",
+  "selection_criteria": "A complete, unclaimed cash-prize problem with a verifiable public statement and award terms.",
+  "frozen_inputs": {
+    "main": "35b54fea7f75b00d7e1eb7e8c2e27620883af0ab",
+    "agent_operations": {
+      "head": "6084419c1f765776d1cc733db9c5326205acd3e0",
+      "tree": "1d419218308bf44537e390d58567f2d8e7ed80ec",
+      "blob": "10f17e57d3ed4c79de9eae7c1995a81a97ef7ba0",
+      "revision": 886
+    },
+    "legacy_fleet": {
+      "head": "7e4e89f7cb09e163b7629c3468335ead0e5eba16",
+      "tree": "92fae8c4b6d0c1528a40f9ad769fe4848adf07f3",
+      "blob": "ec90cc6dbac48d9b32fa4b34cc542302de8af836",
+      "revision": 1715
+    },
+    "worker_branch_before_checkpoint": "f355e2a0c57c0087037e3c935ef4c665c86b76e3",
+    "original_planner": {
+      "path": "tools/agent_claims.py",
+      "blob": "64238cfd456f6017c3e78dbf0747b44ac0cb435d"
+    }
+  },
+  "original_planner_result": {
+    "status": "finish_existing_work",
+    "changed": false,
+    "task": "lefttosolve:oeis-a154404",
+    "revision": 886,
+    "earlier_task_count": 34,
+    "first_earlier_target": "lefttosolve:mo-259626",
+    "legacy_status": null,
+    "now": "2026-12-04T20:01:44Z"
+  },
+  "ownership_checks": {
+    "exact_target_in_operations": false,
+    "target_or_named_alias_in_legacy": false,
+    "live_task_held_by_this_run": false,
+    "additional_worker_refs": {
+      "w40": "1d40758f739ff1e9a6b856e517b2a1474d7a7203",
+      "w41": "af6a3111f84cb07d6d9438c64f9eed5f0e4dc56a",
+      "w42": "575f01de68405f286e5227dc39043a987604e69d"
+    },
+    "late_worker_notes": "W40 published an allocation audit. W41 was reconciling three earlier landings and recorded no proof claim. W42 was working on the existing Green14 exact H2 delivery."
+  },
+  "possible_assignment": {
+    "status": "proposed_only",
+    "authority": "The current assignment prioritizes an unclaimed cash-prize problem after the worker, claim and filing audits.",
+    "ordering_exception": "The original exact claim proposal retained the existing-work preference because the track has outstanding tasks. A subsequent explicitly authorized direct allocation would be recorded as a direct allocation, preserving the original planner result and all existing ownership.",
+    "required_before_assignment": [
+      "Establish exact target identity, public prize terms and current availability, including aliases and existing claims or submissions.",
+      "Re-read both registry heads and blobs, check current worker claims and confirm this run holds no conflicting live task.",
+      "Record a single exact, previously absent work entry with generation 1, current UTC timestamps, 90-minute lease, honest provenance and a real immutable checkpoint; increment revision once.",
+      "Use the exact observed operations head as commit parent, re-read the legacy head, fast-forward through expected-head CAS, then verify remote head, blob, generation, run ID and lease.",
+      "Use the original planner for heartbeats and subsequent transitions."
+    ]
+  },
+  "next_action": "Select the problem after clearance or return to another available exact handoff."
+}
