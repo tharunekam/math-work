@@ -1,0 +1,89 @@
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:14:2: error: Application type mismatch: The argument
+  A
+has type
+  Finset ℕ
+but is expected to have type
+  Finset ℤ
+in the application
+  Finset.image (fun v => ↑a - v) A
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:17:2: error: Application type mismatch: The argument
+  A
+has type
+  Finset ℕ
+but is expected to have type
+  Finset ℤ
+in the application
+  Finset.image (fun u => u - ↑b) A
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:104:44: error: Application type mismatch: The argument
+  v
+has type
+  ℤ
+but is expected to have type
+  ℕ
+in the application
+  Exists.intro v
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:107:46: error: Application type mismatch: The argument
+  v
+has type
+  ℤ
+but is expected to have type
+  ℕ
+in the application
+  Exists.intro v
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:112:37: error: Application type mismatch: The argument
+  u
+has type
+  ℤ
+but is expected to have type
+  ℕ
+in the application
+  Exists.intro u
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:115:39: error: Application type mismatch: The argument
+  u
+has type
+  ℤ
+but is expected to have type
+  ℕ
+in the application
+  Exists.intro u
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:130:50: error: Application type mismatch: The argument
+  hsum
+has type
+  ↑a + ↑b = u + v
+but is expected to have type
+  a + b = ?m.93 + ?m.94
+in the application
+  pair_sum_unique hB3 ha hb ?m.95 ?m.96 hsum
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:125:31: warning: declaration uses `sorry`
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:125:41: warning: declaration uses `sorry`
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:142:2: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.card_image_of_injective`
+  (Finset.image ?f ?s).card = Finset.card ?s
+with the goal
+  (leftStar A a).card = A.card
+
+Note: The full type of `@Finset.card_image_of_injective` is
+  ∀ {α : Type ?u.9} {β : Type ?u.8} {f : α → β} [inst : DecidableEq β] (s : Finset α),
+    Function.Injective f → (Finset.image f s).card = s.card
+
+A : Finset ℕ
+a : ℕ
+⊢ (leftStar A a).card = A.card
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:148:2: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.card_image_of_injective`
+  (Finset.image ?f ?s).card = Finset.card ?s
+with the goal
+  (rightStar A b).card = A.card
+
+Note: The full type of `@Finset.card_image_of_injective` is
+  ∀ {α : Type ?u.9} {β : Type ?u.8} {f : α → β} [inst : DecidableEq β] (s : Finset α),
+    Function.Injective f → (Finset.image f s).card = s.card
+
+A : Finset ℕ
+b : ℕ
+⊢ (rightStar A b).card = A.card
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34Difference.lean:160:10: warning: This simp argument is unused:
+  hdelta
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hdelta]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

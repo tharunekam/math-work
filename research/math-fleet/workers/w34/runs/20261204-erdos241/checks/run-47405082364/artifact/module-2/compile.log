@@ -1,0 +1,42 @@
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:19:14: error: Tactic `rcases` failed: `left✝ : Quot.lift (fun l => (a, b) ∈ l) ⋯ (B.product B).val` is not an inductive datatype
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:23:27: error: Tactic `rcases` failed: `left✝ : Quot.lift (fun l => (a, b) ∈ l) ⋯ (B.product B).val` is not an inductive datatype
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:35:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {x ∈ ?m.149 ×ˢ ?m.149 | x.1 < x.2}.card
+in the target expression
+  B.card + {p ∈ B.product B | p.1 < p.2}.card = (B.card + 1).choose 2
+
+B : Finset ℕ
+hsplit : sortedPairs B = B.diag ∪ {p ∈ B.product B | p.1 < p.2}
+hdisj : Disjoint B.diag ({p ∈ B.product B | p.1 < p.2})
+⊢ B.card + {p ∈ B.product B | p.1 < p.2}.card = (B.card + 1).choose 2
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:16:47: warning: This simp argument is unused:
+  Finset.mem_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sortedPairs, Finset.mem_filter, Finset.mem_union, Finset.mem_diag]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:50:17: error: Tactic `rcases` failed: `left✝ : Quot.lift (fun l => t.snd ∈ l) ⋯
+  ((A.erase t.fst).product (A.erase t.fst)).val` is not an inductive datatype
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:53:16: error: Invalid `⟨...⟩` notation: The expected type
+  Quot.lift (fun l => t.snd ∈ l) ⋯ ((A.erase t.fst).product (A.erase t.fst)).val
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:48:4: warning: This simp argument is unused:
+  Finset.mem_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedDomain, Finset.mem_sigma, sortedPairs, Finset.mem_filter, Finset.mem_erase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:48:24: warning: This simp argument is unused:
+  Finset.mem_erase
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedDomain, Finset.mem_sigma, sortedPairs, Finset.mem_filter, Finset.mem_product]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-tpp1wkyx/W34SignedCount.lean:128:2: warning: Try `simp at hcmem` instead of `simpa using hcmem`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
