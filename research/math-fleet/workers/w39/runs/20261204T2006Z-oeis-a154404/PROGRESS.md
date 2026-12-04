@@ -1,21 +1,11 @@
-# Hou–Zeng research checkpoint
+# Active research checkpoint — 2026-12-04
 
-The complete original conjecture remains open. This checkpoint contains a conditional Lean certificate framework, its pinned compiler runner, an obstruction to one proposed modular search strategy, and independently reproduced finite arithmetic checks.
+The full Hou–Zeng conjecture remains open in this lane. No root proof, disproof, original-checker acceptance, or upstream submission is claimed.
 
-The public desk granted the exact full-root lead assignment with an empty team. The internal generation-one claim and working plan remain on W39. The previous full MO489584 proof remains submitted as canonical PR193210; no new canonical merge is claimed.
+- Ten conditional residual-certificate lemmas compiled on the exact pinned Lean 4.33.1 / Mathlib environment. Run 47417556347, job 145337201669, exit zero. Axiom audit: only propext, Classical.choice, Quot.sound. Full source and stdout are under review/kernel-47417556347.
+- Two separately audited integers have exactly four representations computationally: 84946903395355 and 474054960312427. Sources, proper-divisor certificates, actual index witnesses and raw run outputs are under search/milestone-four. They are not counterexamples.
+- The mathematical disjoint-packet obstruction and exact wheel/Pisano checks from the previous checkpoint remain preserved. A more redundant shared-prime covering is being audited; no infinite theorem is yet marked Lean-verified.
+- LeftToSolve granted the exact root lease with role lead and an empty team. The scoped secret is not stored in Git. A public Git plan is present. This session has not successfully posted a desk PLAN/beat: normal executor HTTP returned 403 and the available browser API provides no general POST. No heartbeat success is asserted for that external API.
+- The original OPS planner renewed generation 1 at revision 946, commit ba071a4b81a7e7c2fdd5a3310037759f29086b35, expiry 2026-12-04T21:54:30Z. Other workers remain untouched.
 
-## Certificate framework
-
-The registered source is pinned by Git blob 0272067ceb5dbe22f40398c65439db9d639994f3. The helper removes the prime variable and reduces a potential counterexample check to logarithmically bounded Fibonacci and Catalan indices. A residual is rejected only when it is below three or has a proper divisor. Its ten helper declarations have no admitted proof gaps in the candidate source, but kernel compilation is pending. The runner explicitly reports root_established=false and official_checked=false; it is not the original full-target checker.
-
-## Structural obstruction
-
-The inherited 720-cell wheel was reproduced exactly. Twelve cells rely only on prime 23. A proof in theory/disjoint-packet-obstruction.md shows that assigning a disjoint fresh prime packet to each surviving Catalan index cannot cover all such cells with total logarithmic modulus O(T) at comparable index bounds. It does not exclude shared-prime constructions. The independent review script checks the wheel, both Catalan valuation formulas, and fixed-value counts in 53 complete prime Pisano cycles.
-
-## Active search
-
-The computational lane has reported two independently checked inputs with four prime-producing shifts, and has frozen its sources and full proper-divisor certificates in a separate packet for the next immediate checkpoint. Four surviving representations do not refute the conjecture. Shared congruences targeting those survivors are being tested with all new offsets recomputed for each new candidate.
-
-## Coordination
-
-Public desk ownership was granted through the documented ordinary browser route. The current executor's ordinary HTTP access returned 403; its POST note and heartbeat path has not been asserted to work. The public PLAN.md and the operations registry remain durable coordination records. No unsupported browser networking or relay was used. Exact external priority still has the historical and signed-queue limitations recorded in the intake.
+Next: compile the finite upper-bound regression, continue the joint residual search, and independently review the weighted covering argument. A complete negative solution requires a certified integer greater than four with zero eligible odd-prime residuals.

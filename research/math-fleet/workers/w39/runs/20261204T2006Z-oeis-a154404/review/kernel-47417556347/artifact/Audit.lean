@@ -1,0 +1,11 @@
+import ResidualCertificate
+#print axioms HouZengCertificate.rejected_iff
+#print axioms HouZengCertificate.a_pos_iff_residual
+#print axioms HouZengCertificate.pow_le_fib
+#print axioms HouZengCertificate.twice_catalan_le_next
+#print axioms HouZengCertificate.catalan_monotone
+#print axioms HouZengCertificate.pow_le_catalan
+#print axioms HouZengCertificate.fib_index_le
+#print axioms HouZengCertificate.catalan_index_le
+#print axioms HouZengCertificate.a_zero_iff_certificate
+#print axioms HouZengCertificate.counterexample_of_certificate
