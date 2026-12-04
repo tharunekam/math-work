@@ -89,3 +89,15 @@ assumption no endpoint convention is needed. This is a finite certificate:
 a candidate whose *actual periodically driven eastern half* realizes too
 few such factors cannot agree with the singleton center throughout that
 whole interval. It is not an upper bound for the eastern dynamics.
+
+For a reproducible example, take the singleton at age T=7 and test the
+candidate center 01 from that age. The program reads the actual orbit
+only through age 7. Afterward it evolves the positive half with the
+candidate boundary, independently by sets and packed bits. With n=64,
+w=127 the sponsor guarantees 140 distinct snapshots by age 223.
+The 109 possible epoch starts supply just 35 distinct visible factors.
+At most 7+2·35=77 snapshots could then be accounted for, so this
+boundary cannot persist through age 350. This conservative certificate
+illustrates the transfer using the eastern half; direct center evolution
+can detect this particular failed candidate much earlier. The example
+excludes neither other onsets nor unrelated proposed periods.
