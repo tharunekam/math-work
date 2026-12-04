@@ -1,0 +1,83 @@
+--- hosted-lean-counter-templates-v1/run_hosted.py
++++ hosted-lean-counter-semantics-v1/run_hosted.py
+@@ -42,7 +42,9 @@
+     "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+     "CounterLedgerConservation35Review": "bf734c2fe75a34f69e81c0afff1e8129c7bf4ef65242a83411f228dbb77178de",
+     "CounterTemplateInstances35Review": "16499133494777b37f836b060c755758418cc3cf2de8f231e2d841f20c16589a",
+-    "CounterTerminals35Review": "3ac1fd4516a1489047640c4daedaf5569bdafcc61a84054447516288e46589d2"
++    "CounterTerminals35Review": "3ac1fd4516a1489047640c4daedaf5569bdafcc61a84054447516288e46589d2",
++    "CounterBlockSemantics35Review": "e19b2ecd8cedd88705ebd496d44823dc47fa5ff31f45a15ddc265acc3bfd7aa5",
++    "CounterFamilyComposition35Review": "719a90f61fbaf3ee091802666765c263e922e691b9f0b198212e3ea4c83ab104"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -69,14 +71,21 @@
+     ],
+     "CounterTerminals35Review": [
+         "SignedGateAssembly35Review"
++    ],
++    "CounterBlockSemantics35Review": [
++        "CounterTemplateInstances35Review",
++        "CounterTerminals35Review"
++    ],
++    "CounterFamilyComposition35Review": [
++        "SignedGateAssembly35Review"
+     ]
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+-PACKET_KIND = "hosted_counter_templates"
++PACKET_KIND = "hosted_counter_block_semantics"
+ PACKET_REVISION = 1
+-THEOREM_COUNT = 66
+-NEW_THEOREM_COUNT = 10
+-DEPENDENCY_THEOREM_COUNT = 56
++THEOREM_COUNT = 71
++NEW_THEOREM_COUNT = 5
++DEPENDENCY_THEOREM_COUNT = 66
+ ORIGINAL_PREFIX = "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/"
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ FORBIDDEN_TOKENS = {
+@@ -95,7 +104,9 @@
+     "SignedGateAssembly35Review": 300,
+     "CounterLedgerConservation35Review": 300,
+     "CounterTemplateInstances35Review": 300,
+-    "CounterTerminals35Review": 300
++    "CounterTerminals35Review": 300,
++    "CounterBlockSemantics35Review": 300,
++    "CounterFamilyComposition35Review": 300
+ }
+ AUDIT_SECONDS = 180
+ COMPILE_SECONDS = 1500
+@@ -210,7 +221,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated counter templates v1 request")
++            "Expected the isolated counter block semantics v1 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -237,7 +248,7 @@
+         require(policy["declared_theorems"] == module["declarations"], "Theorem inventory mismatch: " + name)
+         seen.extend(module["declarations"])
+     require(len(seen) == THEOREM_COUNT and len(set(seen)) == THEOREM_COUNT,
+-            "Expected exactly 66 distinct helper theorems")
++            "Expected exactly 71 distinct helper theorems")
+     require(sha(packet / "reference/pinned-statement.lean") == PINS["statement_sha256"], "Reference statement changed")
+     require(sha(packet / "reference/lake-manifest.json") == PINS["manifest_sha256"], "Reference manifest changed")
+     return data
+@@ -574,10 +585,10 @@
+                "compile_ledger": ledger, "evidence_commit": validation.get("evidence_commit"),
+                "request_sha256": sha(packet / "helper-request.json"), "source_sha256": MODULE_HASHES,
+                "limitations": [
+-    "The six structural claims check 640 and 385 signed occurrences and transport the template conservation equation under arbitrary literal maps. Their satisfaction premises use assembled Lean gate formulas.",
+-    "The four terminal claims give the seven-bit residue and six-bit exact predicates, including under signed substitution. Exact equality of the 20 saved DIMACS blocks and the corresponding combined Lean formulas remains a distinct obligation.",
+-    "All eight modules and 66 allowed-axiom reports must pass. Six dependency modules and 56 reports previously passed. Partial audit reports do not establish whole-request acceptance.",
+-    "This is a conditional research-helper request. The physical target, other budget orbits, official verdict and publication remain separate."
++    "The generated area and axis blocks combine gate satisfaction with the stated arithmetic test on a fixed assignment.",
++    "The abstract family theorem takes prefix-preserving correct extensions and support for its component blocks.",
++    "All ten modules and 71 reports must pass. The prior eight-module 66-report request passed. This request proves zero per-slot saved-CNF equalities and supplies zero concrete family instances.",
++    "Research helpers only. The official target remains open."
+ ]}
+     save(results / "research-helper-receipt.json", receipt)
+     print(json.dumps(receipt, indent=2))

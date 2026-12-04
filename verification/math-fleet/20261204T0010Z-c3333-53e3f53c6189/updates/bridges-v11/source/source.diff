@@ -1,0 +1,19 @@
+--- c3333-pattern-adjacent-pair-fallback-v1/PatternTransposePairSliceReview.lean
++++ c3333-pattern-adjacent-pair-fallback-v2/PatternTransposePairSliceReview.lean
+@@ -59,7 +59,15 @@
+               have bound : 2*k+1 < rest.length := by
+                 simp only [List.length_cons] at small
+                 omega
+-              simpa only [Nat.mul_succ] using ih rest bound tail
++              have even : 2 * k.succ = (2*k).succ.succ := by omega
++              have odd : 2 * k.succ + 1 = (2*k+1).succ.succ := by omega
++              have takeEven :
++                  (a :: b :: rest)[2 * k.succ]'(by omega) = rest[2*k]'(by omega) := by
++                simp only [even, List.getElem_cons_succ]
++              have takeOdd :
++                  (a :: b :: rest)[2 * k.succ + 1]'small = rest[2*k+1]'bound := by
++                simp only [odd, List.getElem_cons_succ]
++              simpa only [takeEven, takeOdd] using ih rest bound tail
+ 
+ private theorem pairsOK_array (rows : Array AdjRow) (checked : pairsOK rows.toList = true)
+     (k : ℕ) (small : 2*k+1 < rows.size) :
