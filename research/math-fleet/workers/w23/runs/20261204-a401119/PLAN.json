@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "problem_id": "oeis-a401119",
+  "worker": "w23",
+  "run_id": "w23-20261204t0615z-autonomous",
+  "updated_at": "2026-12-04 07:35:18 UTC",
+  "status": "IN_PROGRESS",
+  "canonical_claim": {
+    "registry_commit": "1076309b8142fbd6a21a1f72cf51369b6ac4a579",
+    "generation": 1,
+    "expires_at": "2026-12-04T08:49:35.178957Z"
+  },
+  "source": {
+    "upstream_commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
+    "path": "statements/oeis-a401119.lean",
+    "git_blob": "31bd532a378d07d1900cf213d0fac125832db78f",
+    "credit": "max-otc",
+    "target": "type_of% @OMA.S_oeis_a401119.main"
+  },
+  "exact_goal": "For every even n>=12, count Frobenius orbits of coprime power exponents with differential uniformity exactly4, with the three stated congruence-dependent formulas.",
+  "source_semantics": {
+    "field": "GaloisField 2 n",
+    "differential_uniformity": "sSup of finite fiber cardinalities of (x+a)^d+x^d=b over all nonzero a and all b",
+    "orbit_equivalence": "multiplication of exponents by powers of2 modulo2^n-1 only; inversion is not silently identified",
+    "exponent_range": "1<=d<=2^n-2"
+  },
+  "tracks": [
+    {
+      "owner": "root",
+      "task": "Generic field scaling equivalence; exact normalization of the canonical differential-uniformity definition; boundedness; then Frobenius invariance.",
+      "file": "formal/FiberScaling.lean",
+      "blob": "0990a55df4331db306e7da08a450982fb63f2e6c",
+      "status": "Complete zero-hole draft; not yet compiled."
+    },
+    {
+      "owner": "audit_claims",
+      "task": "Pure arithmetic orbit cardinality and equality-or-disjoint partition; cardinality of an orbit-stable unit-exponent set.",
+      "files": [
+        {
+          "path": "formal/Orbit.lean",
+          "blob": "f1ac30af9855813a525186fa223788b43ceaf3ff"
+        },
+        {
+          "path": "formal/OrbitCount.lean",
+          "blob": "b1ad83f10234f0055cd13692642c3e73419c63dd"
+        }
+      ],
+      "status": "Complete zero-hole drafts; not yet compiled. Next: exact inverse-family differential-uniformity baseline."
+    },
+    {
+      "owner": "audit_prs",
+      "task": "Primary literature and exact statement audit; recover prior finite data; search mathematically motivated new exponents, without repeating n24."
+    },
+    {
+      "owner": "lean_runtime",
+      "task": "Separate bounded helper diagnostic, pinned Lean/Mathlib, exact canonical prerequisite, no validator modifications, explicit per-declaration axiom guards."
+    }
+  ],
+  "remaining_core_gap": "All-exponent classification. Known Gold, Kasami, Bracken-Leander and inverse families explain the conjectured counts only after admissibility and distinctness are proved; they do not exclude additional families.",
+  "prior_work": {
+    "released_worker": "w10",
+    "recovered_commit": "a0ede08b7af60bb28ce3b1c172efcc49d620a27c",
+    "path": "research/math-fleet/workers/w10/runs/20261202T0633Z-a401119",
+    "readme_blob": "100cbcb22a127ce3a377b6c1896dac5fbcf4f604",
+    "scope": "Computational a(24)=1 evidence with360 six-point rejection witnesses and analytic inverse histogram. Not a full-dimensional Lean proof.",
+    "stale_reference": "Legacy commit1d8ea750fb5658e20424a89dd8138019d476184e returned404; recovered current branch reference preserves artifacts."
+  },
+  "verification": {
+    "new_root_lean_checked": false,
+    "new_root_official_checked": false,
+    "helpers_compiled": false,
+    "sorry_or_admit_in_drafted_helpers": 0,
+    "custom_axioms_in_drafted_helpers": 0,
+    "native_decide_in_drafted_helpers": 0,
+    "canonical_statement_stub": "Archived unchanged upstream statement contains its target placeholder; it is input evidence, not a claimed proof."
+  },
+  "submission": {
+    "ready": false,
+    "opened": false,
+    "merged": false,
+    "required_final_path": "proofs/oeis-a401119.lean",
+    "note": "Final exact proof or disproof must be self-contained in permitted imports, compiled against fresh canonical main with the unchanged official checker."
+  }
+}
