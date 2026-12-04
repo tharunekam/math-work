@@ -59,10 +59,10 @@ are historical statements, not remaining numerical obligations.
 
 | Remaining formal step | Available paper/certificate evidence | Current owner |
 |---|---|---|
-| Quantitative fractional transfer | Anchor decomposition, least missing aligned powers, first failure, start monotonicity and dimension inequality in `../ROOT_PROOF.md`, Section 4. The accepted generic failed-mask extraction is a component, with stronger explicit guard hypotheses. | Root |
+| Quantitative fractional transfer | Now fully checked as `IndependentCoins489584.Corridor.fractional_ray_transfer` in module `FractionalCoinTransfer`. This row is closed; no ray-exclusion hypothesis is assumed. | Complete auxiliary |
 | Exact signed-dual threshold and finite counter semantics | `../algebra/EXACT_BALANCED_DUAL.md`, its independent audit, original/wide/targeted counters and replay receipts. Carry identities and neutral arithmetic are accepted; the full integer threshold is not yet a Lean theorem. | Algebra |
 | Hamming-ball, bin endpoint and weighted moment bounds | `../joins/PHYSICAL_WINDOWS_AUDIT.md`, `FINITE_PRESSURE_SLAB.md`, and `../weighted-tail/TRANSIENT_STARTUP.md`. General occupancy inequalities are accepted. | Combinatorics |
-| Guarded signed witness for every odd word | `../algebra/ONE_SIDED_BRIDGE.md` and independently replayed finite profiles. Path and profile semantics are accepted; recurrent constants and full universal-witness assembly remain. | Checker |
+| Guarded signed witness for every odd word | `../algebra/ONE_SIDED_BRIDGE.md` and independently replayed finite profiles. Path/profile semantics, generic induction and both recurrent books are accepted; natural-number and final mask assembly remain. | Checker |
 | Finite gate certificates and general corridor induction | Exact small and middle choices, pressure slab, sparse cone and high-height tail. `../joins/corridor-stitch-H80.json` is an exact paper certificate, not a Lean root certificate. | Integration after general lemmas |
 | Registered conclusion and official checker | First departure and anchors in `../ROOT_PROOF.md`, Sections 1 and 7; all-width bridge plus corridors close the original mathematical statement. No complete Lean root exists yet. | Root |
 
@@ -71,3 +71,20 @@ registered conclusion is acceptable. The remaining finite computations must
 be checked within Lean's trusted kernel or reduced to proved general bounds.
 There is no official root verdict, root submission or observed upstream
 landing from this run.
+
+
+## Later accepted transfer and certificate checkpoint
+
+The following seven modules now have matching successful receipts. These close
+the full quantitative transfer and the concrete all-width bit-word certificates,
+while leaving the original root integration and covering counts outstanding.
+
+| Module | Checked scope | Source SHA-256 | Receipt |
+|---|---|---|---|
+| `FirstFailedPrefix` | Generic first nonoptimal prefix without exponent or ray guards | `00dbb3b49f66c8b77e565097691a6cec4da481866568e4e385de83b0e57c75af` | `mask-transfer/FirstFailedPrefix-receipt.json` |
+| `FractionalCoinTransfer` | Full quantitative fractional-ray transfer, including exact travel and dimension/rank bounds | `a1c1a1b7d241aa0bc416be81a7fb6c7ad1b82f9af8912b720e09a6651fb65032` | `mask-transfer/FractionalCoinTransfer-receipt.json` |
+| `BinaryHammingVolume` | Finite Hamming-ball cardinality, Pascal recursion and volume attenuation | `e0b1c40460e9506b95d78178bb2d07d95cbf46d04c8082a2ed4374c83ed6a257` | `bin-certificates/BinaryHammingVolume-receipt.json` |
+| `EndpointBinMoments` | Nested windows, endpoint moments and exact no-cover gates | `9cefb86158cfeaedbc864917f94da91034bee2790ef4f9ba5a5ceb673b323533` | `bin-certificates/EndpointBinMoments-receipt.json` |
+| `OneSidedMachine` | Generic finite-book induction yields guarded paths for every odd bit word | `eaab820a36c3e892baaf51cf49dc0e94703a2f22bb409785e344b42688c477ee` | `one-sided-bridge/OneSidedMachine-receipt.json` |
+| `OneSidedUnmerged` | Kernel-checked 729-row double-anchor recurrent book | `497554e80e12b14ff1080e4fdba84c06da0957872f501ace2c30b047ddd682ab` | `one-sided-bridge/OneSidedUnmerged-receipt.json` |
+| `OneSidedMerged` | Kernel-checked 1,047-row single-2B recurrent book | `0bf330c72d6019a0ebf87fe1d16eaff931461d395c65ff1006a799e5a9690adf` | `one-sided-bridge/OneSidedMerged-receipt.json` |

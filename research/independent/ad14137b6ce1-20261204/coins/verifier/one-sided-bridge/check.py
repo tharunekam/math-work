@@ -31,9 +31,11 @@ if result.returncode:
     raise SystemExit(result.returncode)
 expected = re.findall(r'^#print axioms (\S+)',source.read_text(),re.M)
 reports = dict(re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]",log.read_text(),re.S))
-assert expected and set(expected)==set(reports)
+empty = re.findall(r"'([^']+)' does not depend on any axioms", log.read_text())
+assert expected and set(expected)==set(reports)|set(empty)
 axioms = {t:[s.strip() for s in b.split(',')] for t,b in reports.items()}
-assert all(row and set(row) <= {'propext','Classical.choice','Quot.sound'} for row in axioms.values())
+axioms.update({t:[] for t in empty})
+assert all(set(row) <= {'propext','Classical.choice','Quot.sound'} for row in axioms.values())
 def digest(p):
     return sha256(p.read_bytes()).hexdigest()
 assert digest(source)==digest(staged)

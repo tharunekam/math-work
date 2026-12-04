@@ -111,13 +111,16 @@ hash and local receipt. Printed transitive axioms are subsets of
   unconditional obstruction to a positive-step two-coin ray from the
   registered hypotheses.
 - `verifier/mask-transfer/`: a failed descending mask yields a full ray,
-  with explicit bounds and no assumed exclusion of rays.
+  and the complete fractional transfer now proves the least-missing-mask
+  construction, start monotonicity, exact travel bound and dimension/rank
+  gain, with no assumed exclusion of rays.
 - `verifier/exact-dual/`: accepted carry-cost identities and neutral-walk
   arithmetic; the full threshold theorem remains in translation.
 - `verifier/bin-certificates/`: accepted quadratic-price and squared-Cauchy
   occupancy inequalities; endpoint lemmas are developed separately.
 - `verifier/one-sided-bridge/`: accepted path-value and guarded-step semantics;
-  the recurrent all-word certificate remains in translation.
+  the generic all-word induction and both concrete recurrent tables are also
+  kernel checked. Natural-number and final mask interfaces remain in progress.
 
 The fresh upstream statement observation is
 `verifier/live-statement-binding.json`. Its bytes agree with the staged
@@ -129,7 +132,7 @@ successful receipt is a draft, regardless of its filename.
 
 ## Current disjoint formalization
 
-- Root: quantitative fractional transfer, original-root integration,
+- Root: original-root integration and the remaining corridor assembly,
   mathematical review, durable checkpoints and publication checks.
 - Algebra agent: exact signed-dual threshold and primitive carry arithmetic.
 - Combinatorics agent: finite occupancy, Hamming-ball and endpoint bounds.

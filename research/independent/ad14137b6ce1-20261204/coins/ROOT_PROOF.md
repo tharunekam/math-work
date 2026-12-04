@@ -109,11 +109,12 @@ is not shortest, its true optimum has at most q coins. Indeed an optimum of
 q+1 coins would have to equal the candidate by uniqueness. Thus a first
 failed augmentation satisfying the power-chain conditions gives a full ray.
 
-The new checked `failed_descending_mask_ray` in
+The checked `failed_descending_mask_ray` in
 `verifier/mask-transfer/FailedMaskTransfer.lean` performs this extraction for
 a descending distinct mask with explicit exponent/rank bounds. It assumes
-no exclusion of rays. The broader quantitative transfer used next also needs
-the least-missing-digit argument; that part remains to be translated to Lean.
+no exclusion of rays. The full quantitative transfer used next is now also
+checked in `verifier/mask-transfer/FractionalCoinTransfer.lean`, including
+the least-missing-digit construction and the original optimum's anchor.
 
 ## 4. Fractional digits force a controlled new ray
 
@@ -171,6 +172,14 @@ If the fractional witness is among W tested sites beginning at N, we obtain
 The case q≤2 is impossible by Section 2. At equal height q=h, the dimension
 strictly increases. These conclusions include anchors with several copies
 of B and rays of arbitrary phase modulo Q.
+
+The accepted Lean theorem `IndependentCoins489584.Corridor.fractional_ray_transfer`
+states this directly in dyadic exponents. With Q=2^r, it produces a start N′,
+step 2^p and rank q satisfying n≤N′, N′+2^r≤n+2^(r+h−1), 1≤q≤h and
+p+q+1≤r+h, together with the entire new ray. All twelve printed auxiliary
+and final axiom reports in its receipt are standard. It assumes only the
+displayed binary-prefix, optimum and original-ray conditions; no low-ray
+obstruction or conclusion of the root is assumed.
 
 ## 5. Aligned windows and their finite covering certificates
 
@@ -402,9 +411,12 @@ for a double positive anchor, and 68 and 71 for the single-2B anchor.
 Their maximum sizes are 141 and 176. Every odd terminal-word test in the
 preperiod and period passes. Equality of the collections at equal phases
 then gives all later lengths by induction. An independently implemented
-replay agrees. This is a finite-state proof with an unbounded-length
-conclusion; Lean verification of its semantics and recurrent constants is
-currently in progress.
+replay agrees. Lean has now checked the path/profile semantics, the generic
+induction, and both concrete recurrent books. The kernel certificate uses
+a smaller invariant obtained by pooling equal-phase layers after depth 16:
+729 double-anchor rows and 1,047 single-2B rows. Its finite transitions are
+kernel checked. The final natural-number and descending-mask interfaces are
+still being integrated.
 
 ### Anchors and available room
 
@@ -441,8 +453,8 @@ not exist. Section 1 gives S={2^k:k∈ℕ}, the registered conclusion.
 
 The assembled paper proof depends on mathematical arguments plus exact
 computational certificates. Supporting module receipts establish only their
-named Lean results. Remaining formal work includes the quantitative
-fractional transfer, signed-dual and pressure semantics, the finite covering
+named Lean results. Remaining formal work includes the signed-dual and
+pressure semantics, the finite covering
 certificates and their infinite tail estimates, the guarded all-word bridge,
 and integration into the exact registered declaration. The already checked
 pieces are listed with source hashes in `verifier/FORMAL_DEPENDENCIES.md`.
