@@ -28,6 +28,7 @@ theorem coeff {J : ℕ} (hj : 0 < J) (t : ℝ) (x : ℂ) (l : ℕ) :
   simp only [carry,gain,keep,previousFraction,A,Complex.ofReal_sub,Complex.ofReal_one]
   unfold fraction
   simp only [show l+2-1=l+1 by omega,Complex.ofReal_div,Complex.ofReal_natCast,Nat.cast_add,Nat.cast_one,Nat.cast_ofNat]
+  push_cast
   ring
 
 theorem all_bounds {J : ℕ} (hj : 0 < J) (t : ℝ) (x : ℂ) (ht : t ≤ 1/30)
