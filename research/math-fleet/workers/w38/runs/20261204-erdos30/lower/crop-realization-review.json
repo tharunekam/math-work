@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-04T20:30:47Z",
+  "worker": "w38",
+  "scope": "Ordinary mathematical review and exact finite diagnostics. No new Lean theorem and no full Erdos30 root proof.",
+  "reviewed_sources": [
+    {
+      "name": "crop-realization.md",
+      "sha256": "3db36d886b5c4d41706576d7c728e6c3a296201cecceb7970fa8db4f9843baf9"
+    },
+    {
+      "name": "verify_crop_realization.py",
+      "sha256": "1b33425d54823f1ae7b2004294bd42dfb6b57ef037ae7aea0379f943aa80cfd4"
+    },
+    {
+      "name": "crop-realization-output.json",
+      "sha256": "e3e78b0eeae8bb595bb8df9ac11b7a86da313b0d4bc40be927e53adbdd292cc9"
+    },
+    {
+      "name": "crop-realization-receipt.json",
+      "sha256": "e45e4cf02316bd6fa39a09235a32b9fd2d7c867e90b8b2fa635314d1d727de92"
+    }
+  ],
+  "mathematical_review": {
+    "forced_pattern": "Independently derived using retained-source minus consecutive-target index displacement. Unit source steps force displacement zero by uniqueness of positive differences; double steps increase displacement by one. This forces alternating prefix and suffix deletions.",
+    "gap_criterion": "Checked both index formulas. Non-strict allowed merged-gap bounds become strict because equality would identify a two-index-step source difference with a one-index-step target difference in a Sidon set.",
+    "boundary_cases": "The central interval has n-2r >= 1 marks; p=0, t=0 and the one-mark central interval are covered.",
+    "scope_limit": "Rigidity gives a subset of a translate, which need not be consecutive. This theorem addresses consecutive target crops only; the q16 fixed-parent obstruction is not an obstruction after optimizing all affine parents."
+  },
+  "finite_diagnostics": {
+    "crop_receipt_integrity_verified": true,
+    "program_reviewed": true,
+    "exact_polarity_independent_rerun": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/37814e3a7d5e/erdos30-lower/verify_singer_polarity_exact.py"
+      ],
+      "exit_status": 0,
+      "stdout_matches_archived": true,
+      "source_sha256": "34c26b727858992f2550cc1f8d97066cda1082e7414ea4f984f656b718942efc",
+      "stdout_sha256": "1c6c5defdfb8d39dedb1d53bdfefff8d35860aae033aca363db501b143d75cab"
+    },
+    "fft": "Separate floating-point diagnostic, never used as an exact proof."
+  },
+  "full_target_proved": false
+}

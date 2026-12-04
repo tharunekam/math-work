@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "problem_id": "Erdos30.erdos_30",
+  "url": "https://www.lefttosolve.com/p/Erdos30.erdos_30",
+  "timestamp": "2026-12-04T19:09:24Z",
+  "worker": "w38",
+  "worker_branch": "research/math-fleet/w38",
+  "run_id": "w38-20261204t1908z-erdos30",
+  "status": "IN_PROGRESS",
+  "operations_claim_commit": "385d401a4d1fb6587459a5350daf570a0b1a9e03",
+  "generation": 1,
+  "prior_worker": "w03",
+  "prior_checkpoint": "97fd1b808d68a5af97688e37bbe4b7c8a34f45d6",
+  "prior_released": true,
+  "prize": {
+    "currency": "USD",
+    "amount": 1000,
+    "source": "https://www.erdosproblems.com/30"
+  },
+  "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
+  "updated_at": "2026-12-04T20:30:47Z",
+  "full_target_proved": false,
+  "official_oma_verdict": null,
+  "upstream_pr": null,
+  "upstream_merge": null,
+  "source_pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "4.33.1"
+  },
+  "remaining": [
+    "Upper: a full common fourth-moment array respecting all three pairings, forbidden supports, two color-cardinality identities, nonnegative entries and full pair PSD; or a different argument proving the exact subpolynomial upper bound.",
+    "Lower: settle the polynomially growing half-density Singer windows required by the sparse-puncture criterion, exploit its additional realization constraints, or develop another uniform all-N construction.",
+    "Finish the exact root or a valid refutation before running the official OMA checker and creating any Erdos30 root submission."
+  ],
+  "excluded_overlap": [
+    "Foreign PR184806 covers the Lindstrom variant.",
+    "Foreign PR192800 covers a new perfect-square reduction R5 and its basic H1 bridge.",
+    "Existing w03 degree-three relaxation barrier and 16 checked helpers are prior work, not new results."
+  ],
+  "research_paths": {
+    "target": "research/math-fleet/workers/w38/runs/20261204-erdos30/Target.lean",
+    "plan": "research/math-fleet/workers/w38/runs/20261204-erdos30/PLAN.md",
+    "conditional_psd_barrier": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/conditional-psd-third-moment-barrier.md",
+    "carry_identities": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/carries/carry-structure-and-variance.md",
+    "profile_obstruction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/profiles/profile-obstruction.md",
+    "aggregate_gram": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/aggregate-gram/aggregate-quartic-gram-completion.md",
+    "finite_singer_compression": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer73-certificate.md",
+    "kernel_receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47417154206/RESEARCH_KERNEL_RECEIPT.json",
+    "variable_modulus": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/moduli/varying-modulus-and-side-reuse.md",
+    "consecutive_modulus": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/moduli/consecutive-modulus-reuse.md",
+    "exact_insertion_repair": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/insertion-repair-matching.md",
+    "singer_rigidity": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-block-rigidity.md",
+    "singer_rigidity_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-block-rigidity-review.json",
+    "fixed_difference_gram": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/fixed-difference/fixed-difference-gram-positivity.md",
+    "parity_cubic": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/parity-cubic/parity-balanced-cubic-countermodel.md",
+    "quartic_operator": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-operator/ap-vertex-reduction-and-rank.md",
+    "pds_shift_endpoint": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/pds-shifts/pds-shift-endpoint-and-localization.md",
+    "upper_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/research-review-20261204.json",
+    "crop_realization": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/crop-realization.md",
+    "crop_realization_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/crop-realization-review.json"
+  },
+  "latest_mathematical_progress": {
+    "result": "Exact forced deletion pattern and necessary-and-sufficient gap inequalities for consecutive crops, plus finite q16 fixed-parent obstruction. 32 previously kernel-checked research lemmas remain clean.",
+    "verification": "Root independently re-derived the crop theorem and reviewed its exact diagnostic; root independently reran the exact finite Singer/polarity diagnostic with byte-identical stdout. FFT results remain separate numerical diagnostics.",
+    "scope": "No full Erdos30 proof/disproof; no affine-uniform crop obstruction, full quartic PSD extension, or uniform all-N construction."
+  },
+  "kernel_research": {
+    "status": "PASS_32_RESEARCH_THEOREMS",
+    "theorem_count": 32,
+    "scope": "Quadratic perturbation, affine normalization, exact five-mark checks, finite Singer73 compression/window certificate, and elementary involution/cubic-orbit lemma.",
+    "full_countermodel_checked": false,
+    "full_root_checked": false,
+    "source_files": [
+      "upper/CubicPsdTools.lean",
+      "upper/FiniteSidonChecks.lean",
+      "lower/SingerCompression.lean",
+      "lower/InvolutionCubicOrbit.lean"
+    ],
+    "workflow": ".github/workflows/w38-sidon-research.yml",
+    "failed_run": 47408485839,
+    "memory_limit_megabytes": 6144,
+    "partial_compile": {
+      "run_id": 47409261782,
+      "psd_tools_exit_code": 0,
+      "psd_tools_seconds": 1.568583038000014,
+      "finite_checks_exit_code": 1,
+      "diagnostics": [
+        "Remove unused BigOperators scope.",
+        "Unfold the finite predicate for decidability synthesis."
+      ],
+      "axiom_audit_completed": false
+    },
+    "successful_run": {
+      "run_id": 47417154206,
+      "job_id": 145335794113,
+      "artifact_id": 15885502726,
+      "source_commit": "5f63281b3ac7e15aa1bf4dfb294b72138dd14a9b",
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47417154206",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47417154206/RESEARCH_KERNEL_RECEIPT.json",
+      "archive_sha256": "61eda36618b35f838ebaec5d907b78df52a1de3c5fca85da417a49bcdeb72704",
+      "all_five_compile_exit_codes": 0,
+      "checked_theorems": 32,
+      "axiom_reports": 31,
+      "axiom_free_theorems": 1,
+      "unexpected_axioms": [],
+      "missing_axiom_reports": [],
+      "clean_stdout_for_all_four_source_modules": true
+    },
+    "passed_theorem_count": 32,
+    "pending_theorem_count": 0,
+    "latest_failed_run": {
+      "run_id": 47414074131,
+      "job_id": 145325029526,
+      "source_commit": "a432009eb5b5b70114bc75fa443849aabedfd88b",
+      "failed_module": "SingerCompression",
+      "exit_code": 1,
+      "diagnostic": "Rat arithmetic is opaque to decide at this import boundary. Use the pinned Rat field instance and norm_num for the exact rational identity.",
+      "axiom_audit_completed": false
+    }
+  }
+}
