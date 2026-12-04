@@ -1,0 +1,33 @@
+name: w38 canonical proof inventory
+on:
+  push:
+    branches:
+      - research/math-fleet/w38
+    paths:
+      - .github/workflows/w38-canonical-inventory.yml
+      - research/math-fleet/workers/w38/inventory/audit_canonical.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w38-canonical-proof-inventory
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact audit source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w38/inventory
+      - name: Read canonical upstream metadata and submission heads
+        run: python3 research/math-fleet/workers/w38/inventory/audit_canonical.py
+      - name: Preserve exact inventory and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w38-canonical-proof-inventory-${{ github.run_id }}
+          path: inventory-results/
+          if-no-files-found: error
