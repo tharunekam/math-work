@@ -77,7 +77,7 @@ theorem exactMixed (small large : Set (Finset (Edge R C))) (w : R → C → ℝ)
     · intro h c
       by_cases hc : c ∈ S
       · rw [hy c hc]; exact h c
-      · have hlarge : B < x c := lt_of_not_ge (fun h => hc (eqS ▸ h))
+      · have hlarge : B < x c := lt_of_not_ge (fun h => hc (eqS ▸ (show c ∈ {j | x j ≤ B} from h)))
         exact hB.trans hlarge.le
     · intro h c
       by_cases hc : c ∈ S
@@ -87,7 +87,8 @@ theorem exactMixed (small large : Set (Finset (Edge R C))) (w : R → C → ℝ)
   by_cases hx : ∀ c, 0 ≤ x c
   · simp only [readMixed,if_pos hx,if_pos (hypos.mpr hx)]
     rw [mixedRead small large S w x y hw hx B eqS hy (hs x) (hl x) z d]
-  · simp [readMixed,hx,fun h => hx (hypos.mp h)]
+  · have hyneg : ¬∀ c, 0 ≤ y c := fun h => hx (hypos.mp h)
+    simp only [readMixed,if_neg hx,if_neg hyneg]
 
 /-- The coefficient expansion for the full price marked by the smaller
 optimum's ghost count, under the actual iid ghost-column law. -/

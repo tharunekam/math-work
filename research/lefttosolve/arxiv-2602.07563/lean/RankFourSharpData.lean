@@ -73,6 +73,7 @@ theorem family_eq (X Y t : ℝ) (w : ℂ) :
     expanded (X:ℂ) (Y:ℂ) ((430+431*(t:ℂ))*(1+2*w)) (1600*(1+(t:ℂ))*(2+w)) =
       family X Y t w := by
   unfold expanded family
-  simp only [Fintype.sum_prod_type, column_eq, Finset.mul_sum, power, Complex.ofReal_mul, Complex.ofReal_pow, mul_assoc]
+  simp_rw [column_eq]
+  simp only [Fintype.sum_prod_type, Finset.mul_sum, power, Complex.ofReal_mul, Complex.ofReal_pow, mul_assoc]
 
 end WastlundRankFourSharpData

@@ -57,7 +57,11 @@ theorem measurableCubeIntegral {B : Ω → ℝ} (hB : Measurable B)
   have he (a : Ω) : (fun v : ι → ℝ => E.indicator F (a,v)) =
       (cube ι (B a)).indicator (fun v => F (a,v)) := by
     funext v
-    by_cases h : v ∈ cube ι (B a) <;> simp [E, Set.indicator, h]
+    by_cases h : v ∈ cube ι (B a)
+    · have hg : (a,v) ∈ E := h
+      rw [Set.indicator_of_mem hg, Set.indicator_of_mem h]
+    · have hg : (a,v) ∉ E := h
+      rw [Set.indicator_of_notMem hg, Set.indicator_of_notMem h]
   simpa only [he, integral_indicator measurableSet_Icc] using hi
 
 theorem cubeNorm {B D : ℝ} (hB : 0 ≤ B) (F : (ι → ℝ) → ℂ)

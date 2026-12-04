@@ -14,7 +14,7 @@ abbrev coord (e : I ≃ J) : (I → ℝ) ≃ᵐ (J → ℝ) :=
   MeasurableEquiv.piCongrLeft (fun _ : J => ℝ) e
 
 theorem evalCoord (e : I ≃ J) (v : I → ℝ) (i : I) : coord e v (e i) = v i :=
-  MeasurableEquiv.piCongrLeft_apply_apply e v i
+  MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : J => ℝ) e v i
 
 theorem cubePreserving (e : I ≃ J) (B : ℝ) :
     MeasurePreserving (coord e) ((volume : Measure (I → ℝ)).restrict (cube I B))
