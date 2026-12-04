@@ -35,6 +35,7 @@ scope=(here/'CATALOG_DEFINITIONS.lean.txt').read_text().strip()
 body=(here/'H1_STATEMENT.lean.txt').read_text().strip().split('def H1 : Prop :=',1)[1].strip()
 assert body in (args.sources/'GhostH1Assembly.lean').read_text(), 'H1 statement changed'
 adapter='''namespace WastlundH1CatalogPreflight
+open scoped BigOperators
 %s
 
 /-- Definitional comparison with the independent literal catalog formulas. -/
