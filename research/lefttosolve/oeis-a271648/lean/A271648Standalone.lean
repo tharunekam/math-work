@@ -1245,6 +1245,7 @@ private noncomputable def uniqueEquiv {α β : Type*} (R : α → β → Prop)
   exact ⟨f,g,fun a => (hbackward (f a)).unique (hg _) (hf _),
     fun b => (hforward (g b)).unique (hf _) (hg _)⟩
 
+set_option maxHeartbeats 0 in
 /-- Transport the existential recognition test to cardinalities without
 counting either markings or embeddings. -/
 theorem count_by_recognition {N : ℕ} (good : Equiv.Perm (Fin N) → Prop)
@@ -1279,15 +1280,17 @@ theorem count_by_recognition {N : ℕ} (good : Equiv.Perm (Fin N) → Prop)
     have hm : π∈hosts := Finset.mem_filter.mpr ⟨Finset.mem_univ _,(hagrees π _ hπ).mpr hb⟩
     exact ⟨⟨π,hm⟩,hπ,fun a ha => Subtype.ext (hu a.val ha)⟩
   have result := Fintype.card_congr (uniqueEquiv R forward backward)
-  simpa [hosts,words,countWords] using result
+  change hosts.card = words.card
+  exact (Fintype.card_coe hosts).symm.trans (result.trans (Fintype.card_coe words))
 
+set_option maxHeartbeats 0 in
 theorem countHosts_eq_countWords (n : ℕ)
     (hwidth : ∀ π, ContainsPairs n π → WidthFour π)
     (hclosed : ∀ w : List Letter, Recognized w → ∃ edges, Complete w edges)
     (hagrees : ∀ (π : Equiv.Perm (Fin (2*n+3))) (w : List Letter),
       Encodes π w → (ContainsPairs n π ↔ Recognized w)) :
     countHosts n = countWords (2*n+3) := by
-  simpa [countHosts] using count_by_recognition (ContainsPairs n) hwidth hclosed hagrees
+  exact count_by_recognition (N := 2*n+3) (ContainsPairs n) hwidth hclosed hagrees
 
 end OeisA271648.Coding
 

@@ -85,7 +85,7 @@ def build():
             if line == "set_option Elab.async false":
                 removed_settings += 1
                 continue
-            if line.startswith("set_option ") and not re.fullmatch(r"set_option (maxRecDepth|maxHeartbeats) [0-9]+", line):
+            if line.startswith("set_option ") and not re.fullmatch(r"set_option (maxRecDepth|maxHeartbeats) [0-9]+(?: in)?", line):
                 raise ValueError(f"Unreviewed standalone option in {name}: {line}")
             lines.append(line)
         parts.append(f"\n/- Source module {name}. -/\n\n" + "\n".join(lines).strip("\n") + "\n")
@@ -112,7 +112,7 @@ def main():
             raise SystemExit("Standalone Lean source needs regeneration")
     else:
         OUTPUT.write_bytes(result)
-    print(f"{OUTPUT.name}: {len(result)} bytes; {modules} modules; {names} distinct declarations; "
+    print(f"{OUTPUT.name}: {len(result)} bytes; {modules} modules; {names} explicitly named declarations; "
           f"{settings} async settings removed; SHA256 {sha256(result).hexdigest()}")
 
 
