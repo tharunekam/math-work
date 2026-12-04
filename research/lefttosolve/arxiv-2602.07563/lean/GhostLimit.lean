@@ -36,8 +36,8 @@ theorem weightedError {ι : Type*} [Fintype ι] {h B : ℝ} (hh : 0 ≤ h) (hB :
       (mul_nonneg (Nat.cast_nonneg _) hB)))
   change ‖(∫ x : ι → ℝ, ((weight (ι := ι) h B outside) • F) x ∂μ) - (∫ x, F x ∂μ)‖ ≤ _
   rw [← integral_sub hwi hi]
-  simpa only [sub_smul, one_smul, Pi.smul_apply, μ] using
-    stratum_error hh hB outside F hb
+  change ‖∫ x in cube ι B, weight (ι := ι) h B outside x • F x - F x‖ ≤ _
+  simpa only [sub_smul, one_smul] using stratum_error hh hB outside F hb
 
 /- Quantitative small-rate expansion on the actual iid exponential ghost
 board. The conditions say that the observable vanishes below degree d and
