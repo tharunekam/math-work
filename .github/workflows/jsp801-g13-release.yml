@@ -1,0 +1,35 @@
+name: JSP801 generation thirteen fenced release
+on:
+  push:
+    branches: [research/jsp801-host-g13-20261204t2154z]
+    paths: [.github/workflows/jsp801-g13-release.yml]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801-plan
+          cd /tmp/jsp801-plan
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin 209219aa80ab0e6c0878a1cbae691a67217820ec
+          git show FETCH_HEAD:tools/agent_claims.py > /tmp/agent_claims.py
+          git fetch --depth=1 --no-tags origin agent-operations
+          head=$(git rev-parse FETCH_HEAD)
+          path=research/agent-operations/CONTROL.json
+          blob=$(git rev-parse "$head:$path")
+          git show "$head:$path" > /tmp/CONTROL.json
+          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="release",generation=13,checkpoint=dict(commit="58cfef776d1db60483df72686157951dedd54e27",path="research/justin-sun/jsp-000801/STATUS.json"),track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t2154z",now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
+          python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
+          python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); print({k:v for k,v in p.items() if k!="content"}); assert p["changed"] and p["status"]=="release" and p["generation"]==13 and p["checkpoint"]["commit"]=="58cfef776d1db60483df72686157951dedd54e27" and p["expires_at"] is None; open("/tmp/next.json","w").write(p["content"])'
+          git checkout --detach "$head"
+          cp /tmp/next.json "$path"
+          git add "$path"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Release JSP-000801 generation 13 via official planner"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/agent-operations
+          git rev-parse HEAD
