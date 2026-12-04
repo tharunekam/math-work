@@ -29,12 +29,12 @@ theorem weightedError {ι : Type*} [Fintype ι] {h B : ℝ} (hh : 0 ≤ h) (hB :
   have hw : Measurable (weight (ι := ι) h B outside) := by unfold weight; fun_prop
   have hwi : Integrable ((weight h B outside) • F) μ := hi.bdd_smul 1 hw.aestronglyMeasurable (by
     filter_upwards [hm] with x hx
-    rw [Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _)]
+    rw [Real.norm_eq_abs, weight, abs_of_nonneg (Real.exp_nonneg _)]
     apply Real.exp_le_one_iff.mpr
     apply neg_nonpos.mpr
     exact mul_nonneg hh (add_nonneg (Finset.sum_nonneg fun i _ => hx.1 i)
       (mul_nonneg (Nat.cast_nonneg _) hB)))
-  change ‖(∫ x, weight h B outside x • F x ∂μ) - (∫ x, F x ∂μ)‖ ≤ _
+  change ‖(∫ x, (weight h B outside • F) x ∂μ) - (∫ x, F x ∂μ)‖ ≤ _
   rw [← integral_sub hwi hi]
   simpa only [sub_smul, one_smul, Pi.smul_apply, μ] using
     stratum_error hh hB outside F hb
@@ -42,11 +42,12 @@ theorem weightedError {ι : Type*} [Fintype ι] {h B : ℝ} (hh : 0 ≤ h) (hB :
 /-- Quantitative small-rate expansion on the actual iid exponential ghost
 board. The conditions say that the observable vanishes below degree d and
 reads only the enabled coordinates on each exact-size stratum. -/
+set_option maxHeartbeats 3000000 in
 theorem expansion {ι : Type*} [Fintype ι] [DecidableEq ι] {h B : ℝ} (hh : 0 < h)
     (hB : 0 ≤ B) (d : ℕ) (Y : (ι → ℝ) → ℂ) (hY : Measurable Y)
     (hb : ∀ x, ‖Y x‖ ≤ 1)
     (F : (S : Finset ι) → (S → ℝ) → ℂ)
-    (hF : ∀ S, Measurable (F S)) (hbF : ∀ S x, x ∈ cube S B → ‖F S x‖ ≤ 1)
+    (hF : ∀ S, Measurable (F S)) (hbF : ∀ (S : Finset ι) x, x ∈ cube S B → ‖F S x‖ ≤ 1)
     (hsmall : ∀ x, (cheap B x).card < d → Y x = 0)
     (hread : ∀ (S : Finset ι), S.card = d → ∀ x, cheap B x = S →
       Y x = F S (fun i => x i)) :
@@ -79,8 +80,10 @@ theorem expansion {ι : Type*} [Fintype ι] [DecidableEq ι] {h B : ℝ} (hh : 0
       calc
         _ = ∫ x in {x | φ x = S}, F S (fun i => x i) ∂μ :=
           setIntegral_congr_fun hm (fun x hx => hread S hd x hx)
-        _ = _ := (setIntegral_congr_set (fiber_ae_eq_split hh B S)).trans
-          (splitStratum hh hB (fun i => i ∈ S) (F S))
+        _ = _ := by
+          have hv := (setIntegral_congr_set (f := fun x : ι → ℝ => F S (fun i => x i))
+            (fiber_ae_eq_split hh B S)).trans (splitStratum hh hB (fun i => i ∈ S) (F S))
+          convert! hv using 1 <;> congr! 12 <;> exact Subsingleton.elim _ _
     have hcard : Fintype.card S = d := (Fintype.card_coe S).trans hd
     have hadd : Fintype.card S + Fintype.card {i // i ∉ S} = Fintype.card ι := by
       rw [Fintype.card_subtype_compl]
