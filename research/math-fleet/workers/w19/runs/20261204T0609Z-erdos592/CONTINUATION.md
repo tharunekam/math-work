@@ -244,6 +244,10 @@ At dacc5d967838cabf1570ea26d68a392c2cde5948, Lean jointly imported 253 precompil
 
 `W19ExactEmissions.emitA`, `emitB`, and `emitC` verify a fresh or resumed local action with both endpoint mask bits checked, returning the real pair wins while preserving the third game. Four declaration audits passed. The scientific worker has resumed under operations generation 3. Work on the five-event fixture continues.
 
+## Complete fixed-record event-word soundness and hosted verification request
+
+`W19ExactWord.certificate` proves that any event word accepted by the executable three-clock interpreter forces a triangle for the original winning fixed-record payoff. It covers arbitrary finite words, clocks and masks, including early C closure. `FIVE_EVENT_REFERENCE.json` is the first checked fixture, including rejected alternatives. The new remote-check driver and branch-specific read-only GitHub Actions workflow request an independent hosted rebuild for `W19ExactFinish` and `W19ObstructionRanks`. Hosted check results must be observed on the exact pushed commit.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

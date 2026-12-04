@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["roots"],
+  "additionalProperties": false,
+  "properties": {
+    "roots": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/module" }
+    },
+    "draft_modules": {
+      "type": "array", "uniqueItems": true,
+      "description": "Select these named sources and their requested root audits from drafts/. Other dependencies come from lean/ or finite-model/.",
+      "items": { "$ref": "#/$defs/module" }
+    }
+  },
+  "$defs": {
+    "module": { "type": "string", "pattern": "^W19(?![A-Za-z0-9_]*Audit$)[A-Za-z0-9_]+$" }
+  }
+}
