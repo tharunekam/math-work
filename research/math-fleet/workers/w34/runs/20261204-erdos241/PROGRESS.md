@@ -6,11 +6,11 @@ The full asymptotic target is still unproved. `ProofSkeleton.lean` contains one 
 
 ## Verified development milestone
 
-Latest passing source commit: `2472a3fee92da4b7940c5c5b6bb548fa47eb4d22`.
+Latest passing source commit: `fac77e3b29c9f8c4c8a709d546b297b212020981`.
 
-[Run 47417105044](https://github.com/tharunekam/math-work/actions/runs/47417105044) completed successfully on 2026-12-04 at 20:20:43 UTC. Its exact original [development receipt](checks/run-47417105044/artifact/development-receipt.json), [invocation records and logs](checks/run-47417105044/artifact/), and [artifact provenance](checks/run-47417105044/provenance.json) are preserved alongside this packet. The original [GitHub artifact](https://github.com/tharunekam/math-work/actions/runs/47417105044/artifacts/15883344520) contains the same 96 text members.
+[Run 47418474784](https://github.com/tharunekam/math-work/actions/runs/47418474784) completed successfully on 2026-12-04 at 20:29:10 UTC. Its exact original [development receipt](checks/run-47418474784/artifact/development-receipt.json), [invocation records and logs](checks/run-47418474784/artifact/), and [artifact provenance](checks/run-47418474784/provenance.json) are preserved alongside this packet. The original [GitHub artifact](https://github.com/tharunekam/math-work/actions/runs/47418474784/artifacts/15884254421) contains the same 102 text members.
 
-All 15 modules compiled, all 113 requested declarations passed the standard-axiom audit, and all 30 recorded Lean invocations exited zero. Every compile log is empty; there are zero style warnings. Audited axioms are limited to `propext`, `Classical.choice`, and `Quot.sound`. The preceding complete source scan found no `sorry`, `admit`, custom `axiom`, `unsafe`, or `partial` tokens in these helpers outside comments and strings; this rerun changes only the removal of the redundant `change` block.
+All 16 modules compiled, all 114 requested declarations passed the standard-axiom audit, and all 32 recorded Lean invocations exited zero. Every compile log is empty; there are zero style warnings. Audited axioms are limited to `propext`, `Classical.choice`, and `Quot.sound`. All 16 checked sources contain no `sorry`, `admit`, custom `axiom`, `unsafe`, or `partial` tokens outside comments and strings.
 
 | Module | Audited declarations |
 | --- | ---: |
@@ -29,11 +29,14 @@ All 15 modules compiled, all 113 requested declarations passed the standard-axio
 | W34R4Difference | 9 |
 | W34Energy | 8 |
 | W34EnergyNormalize | 4 |
-| **Total** | **113** |
+| W34ModularAlgebra | 1 |
+| **Total** | **114** |
 
-The runtime is Lean 4.33.1, FormalConjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Receipt SHA256: `761ab4f5cfea890d21bbfa369600d10da78e9e0504143ae2c2c347f96578141c`. ZIP SHA256: `0814672b6d14e17ba775f0338b4b7ba73a0e0350335a5d588ad409c424389045`.
+The new ModularAlgebra declaration is a conditional real-algebra implication. It assumes its displayed smoothing inequality; the checker does not establish that analytic premise for B3 sets.
 
-The first complete 113-declaration receipt and its single style warning remain preserved in checks/run-47416372696. Earlier clean 101-declaration and failed Energy109 receipts remain in checks/run-47414683274 and checks/run-47415504880. No development rerun is pending at this checkpoint. The full official upstream checker has not been run.
+The runtime is Lean 4.33.1, FormalConjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Receipt SHA256: `14b64616652b9d96d840e911bf9358918d421a05b35f3729da439573cf1619c2`. ZIP SHA256: `320cad29b189cb50d98830909796783c9fa280437a6dab2746ff80b23dc8b620`.
+
+The separate clean 113-declaration milestone at source `2472a3fee92da4b7940c5c5b6bb548fa47eb4d22` remains preserved in [run 47417105044's receipt](checks/run-47417105044/artifact/development-receipt.json) and STATE's `previous_clean_development_check`. Earlier complete and failed receipts remain in their original run directories. No development rerun is pending at this checkpoint. The full official upstream checker has not been run.
 
 ## Mathematical scope and remaining gap
 
@@ -71,6 +74,8 @@ The R4 formulas, the subtraction-free sixth-energy identity E6+9m²=6m³+4m, and
 
 [RESEARCH_MODULAR_ENERGY.md](RESEARCH_MODULAR_ENERGY.md) gives a complete written tensorization and smoothing argument with the finite bound Q·E_Q(A)/(N·m)≤2/c_*+60(Qm/N)^(1/4), assuming m≥2 and Qm≤N. It derives a conditional occupancy criterion for coefficient one and identifies why choosing a modulus near m² does not meet the small-error condition. The analytic proof is not yet formalized, and the required occupancy condition for arbitrary B3 sets is not established.
 
-The manifest now additionally requests W34ModularAlgebra.quadratic_smoothing_envelope (16 modules / 114 declarations total). That lemma checks only the explicit real-algebra implication used for the constant60; its analytic premise remains a hypothesis. It awaits its own checker receipt, separate from the clean113 milestone above.
+W34ModularAlgebra.quadratic_smoothing_envelope is now compiler-verified in the 114-declaration milestone. It proves only the explicit real-algebra implication used for the constant 60; its analytic premise remains a hypothesis. The written tensorization/smoothing argument and the unresolved occupancy condition are outside this Lean receipt's scope. The separate clean 113-declaration pass remains preserved.
+
+The [analytic review log](audits/modular-energy-review.md) records two statement corrections in the written note: the fixed-profile corollary requires N_j→∞, and the variational competitor must be supported on [0,1]. These note corrections do not change the compiled Lean source or establish the root asymptotic.
 
 A bounded upstream PR refresh is preserved in [the audit record](audits/upstream-pr-audit-20261204T201813Z.json). It found no new actionable source changes in its stated search/direct-check scope and left existing owners and filings untouched.
