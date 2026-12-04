@@ -25,7 +25,7 @@ theorem axis_exp_integrable {t : ℝ} (ht : t < 1) :
     congr 1
     ring
   rw [heq]
-  exact integrableOn_Ici_iff_integrableOn_Ioi.mpr
+  exact Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi
     (integrableOn_exp_mul_Ioi (sub_neg.mpr ht) 0)
 
 /-- The two independent finite products preserve every exponent `t < 1`. -/
@@ -46,6 +46,6 @@ theorem board_pow_integrable (m n p : ℕ) :
   have hs : Iio (1 : ℝ) ⊆ integrableExpSet boardTotal (boardLaw m n) := by
     intro t ht
     exact board_exp_integrable m n ht
-  exact interior_maximal hs isOpen_Iio (show (0 : ℝ) ∈ Iio 1 from zero_lt_one)
+  exact interior_maximal hs isOpen_Iio (Set.mem_Iio.mpr (show (0 : ℝ) < 1 by norm_num))
 
 end WastlundGhostBoardMoments

@@ -106,8 +106,8 @@ theorem fiber_ae_eq_split [DecidableEq ι] {h : ℝ} (hh : 0 < h) (B : ℝ) (S :
     {x : ι → ℝ | cheap B x = S} =ᵐ[law ι h]
       (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : ι => ℝ) (fun i => i ∈ S)) ⁻¹'
         (cube (↥S) B ×ˢ {v : {i // i ∉ S} → ℝ | ∀ i, B < v i}) := by
-  apply Filter.eventuallyEqSet_iff.mpr
   filter_upwards [ae_nonneg (ι := ι) hh] with x hx
+  try apply propext
   change cheap B x = S ↔
     ((∀ i : ↥S, 0 ≤ x i) ∧ ∀ i : ↥S, x i ≤ B) ∧
       ∀ i : {i // i ∉ S}, B < x i

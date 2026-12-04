@@ -31,8 +31,8 @@ theorem averageError {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (h c : 
 theorem rightLimit (A : ℝ → ℂ) (L : ℂ) (c : ℝ)
     (err : ∀ h, 0 < h → ‖A h - L‖ ≤ h*c) :
     Tendsto A (𝓝[>] (0 : ℝ)) (𝓝 L) := by
-  have he : ∀ᶠ h in 𝓝[>] (0 : ℝ), ‖A h - L‖ ≤ h*c :=
-    (self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).mono fun h hh => err h hh
+  have hp : ∀ᶠ h : ℝ in 𝓝[>] (0 : ℝ), 0 < h := self_mem_nhdsWithin
+  have he : ∀ᶠ h in 𝓝[>] (0 : ℝ), ‖A h - L‖ ≤ h*c := hp.mono fun h hh => err h hh
   have ht : Tendsto (fun h : ℝ => h*c) (𝓝[>] (0:ℝ)) (𝓝 0) := by
     have hc : Continuous (fun h : ℝ => h*c) := by fun_prop
     have ht₀ : Tendsto (fun h : ℝ => h*c) (𝓝[>] (0:ℝ)) (𝓝 (0*c)) := hc.continuousWithinAt
