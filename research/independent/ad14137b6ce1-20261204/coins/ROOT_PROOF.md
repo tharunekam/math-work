@@ -262,9 +262,14 @@ reproduction commands, source hashes and independent comparisons are saved
 alongside the chosen tables. The finite gates use only their recorded
 budget/width domains. Machine-word limits are not silently extrapolated.
 
-The exact threshold is paper audited; its Lean carry-cost identities have
-passed, while the full primitive-block and counting arguments remain in
-translation. This distinction also applies to the larger pressure bounds.
+The full exact threshold, including the equality case, is now checked as
+`CoinSignedDual.exact_balanced_threshold` in `CoinSignedBalancedCore.lean`.
+Its Lean equality proof uses a finite price-recurrence invariant: attainable
+optimal slopes fill a complete residue-class interval, and every tied union
+preserves that interval. See `verifier/exact-dual/FINITE_DP_INTERPOLATION.md`.
+This is a separate route from the paper's neutral-block interpolation above.
+The subsequent finite crossing-count semantics, evaluated integer counts and
+larger pressure bounds remain distinct formal obligations.
 
 ## 6. The all-height corridor, with total room strictly below B
 
@@ -416,7 +421,9 @@ induction, and both concrete recurrent books. The kernel certificate uses
 a smaller invariant obtained by pooling equal-phase layers after depth 16:
 729 double-anchor rows and 1,047 single-2B rows. Its finite transitions are
 kernel checked. The final natural-number and descending-mask interfaces are
-still being integrated.
+also accepted: `IndependentCoins489584.OneSided.signed_masks_exist` returns
+the full `SignedMasks` witness for every odd natural input and either anchor
+mode, with the value, length, ordering, room and prefix-guard conditions.
 
 ### Anchors and available room
 
@@ -453,11 +460,14 @@ not exist. Section 1 gives S={2^k:k∈ℕ}, the registered conclusion.
 
 The assembled paper proof depends on mathematical arguments plus exact
 computational certificates. Supporting module receipts establish only their
-named Lean results. Remaining formal work includes the signed-dual and
-pressure semantics, the finite covering
-certificates and their infinite tail estimates, the guarded all-word bridge,
-and integration into the exact registered declaration. The already checked
-pieces are listed with source hashes in `verifier/FORMAL_DEPENDENCIES.md`.
+named Lean results. The original first-departure and odd-scale reductions,
+actual aligned-center decomposition, full signed-cost threshold, and
+all-word signed-mask interface are now checked. Remaining formal work
+includes finite crossing-count and pressure semantics, evaluated finite
+covering certificates, the infinite tail and corridor induction, and the
+binding of the signed masks to genuine shortest payments before final root
+assembly. The already checked pieces are listed with source hashes in
+`verifier/FORMAL_DEPENDENCIES.md`.
 
 No axiom asserting the desired theorem, corridor, finite count or universal
 mask witness is an acceptable substitute for those steps. No `sorry` or

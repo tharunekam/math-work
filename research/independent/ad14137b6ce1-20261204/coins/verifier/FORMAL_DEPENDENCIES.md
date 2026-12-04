@@ -60,11 +60,11 @@ are historical statements, not remaining numerical obligations.
 | Remaining formal step | Available paper/certificate evidence | Current owner |
 |---|---|---|
 | Quantitative fractional transfer | Now fully checked as `IndependentCoins489584.Corridor.fractional_ray_transfer` in module `FractionalCoinTransfer`. This row is closed; no ray-exclusion hypothesis is assumed. | Complete auxiliary |
-| Exact signed-dual threshold and finite counter semantics | `../algebra/EXACT_BALANCED_DUAL.md`, its independent audit, original/wide/targeted counters and replay receipts. Carry identities and neutral arithmetic are accepted; the full integer threshold is not yet a Lean theorem. | Algebra |
-| Hamming-ball, bin endpoint and weighted moment bounds | `../joins/PHYSICAL_WINDOWS_AUDIT.md`, `FINITE_PRESSURE_SLAB.md`, and `../weighted-tail/TRANSIENT_STARTUP.md`. General occupancy inequalities are accepted. | Combinatorics |
-| Guarded signed witness for every odd word | `../algebra/ONE_SIDED_BRIDGE.md` and independently replayed finite profiles. Path/profile semantics, generic induction and both recurrent books are accepted; natural-number and final mask assembly remain. | Checker |
+| Exact signed-dual threshold and finite counter semantics | The full threshold is checked in `CoinSignedBalancedCore`, including equality. Finite crossing-count semantics, evaluated counts and pressure certificates remain; original/wide/targeted replay evidence is preserved. | Algebra |
+| Hamming-ball, bin endpoint and weighted moment bounds | General occupancy, Hamming-window extremality, difference-pair budgets, endpoint/chord and volume recurrences are accepted. Actual reflected-window integration, all-shift aggregation and numerical gates remain. | Combinatorics |
+| Guarded signed witness for every odd word | Closed as an auxiliary: all eight modules through `OneSidedMasks` are accepted. `signed_masks_exist` gives the complete witness for every odd natural input and both anchor modes. Actual coin-payment binding is separate. | Complete auxiliary |
 | Finite gate certificates and general corridor induction | Exact small and middle choices, pressure slab, sparse cone and high-height tail. `../joins/corridor-stitch-H80.json` is an exact paper certificate, not a Lean root certificate. | Integration after general lemmas |
-| Registered conclusion and official checker | First departure and anchors in `../ROOT_PROOF.md`, Sections 1 and 7; all-width bridge plus corridors close the original mathematical statement. No complete Lean root exists yet. | Root |
+| Registered conclusion and official checker | First-departure, odd-scale and aligned-center reductions are checked in `CoinRootReduction`. Actual signed-anchor comparison and corridor integration remain. No complete Lean root exists yet. | Root |
 
 No axiom asserting a missing corridor, count, universal signed witness or
 registered conclusion is acceptable. The remaining finite computations must
@@ -88,3 +88,18 @@ while leaving the original root integration and covering counts outstanding.
 | `OneSidedMachine` | Generic finite-book induction yields guarded paths for every odd bit word | `eaab820a36c3e892baaf51cf49dc0e94703a2f22bb409785e344b42688c477ee` | `one-sided-bridge/OneSidedMachine-receipt.json` |
 | `OneSidedUnmerged` | Kernel-checked 729-row double-anchor recurrent book | `497554e80e12b14ff1080e4fdba84c06da0957872f501ace2c30b047ddd682ab` | `one-sided-bridge/OneSidedUnmerged-receipt.json` |
 | `OneSidedMerged` | Kernel-checked 1,047-row single-2B recurrent book | `0bf330c72d6019a0ebf87fe1d16eaff931461d395c65ff1006a799e5a9690adf` | `one-sided-bridge/OneSidedMerged-receipt.json` |
+
+## Later complete interfaces and root-reduction checkpoint
+
+Six further modules have source-bound successful receipts. They close the full
+threshold, full natural signed-mask interface and original-hypothesis reductions.
+The complete root and its covering certificates are still in progress.
+
+| Module | Checked scope | Source SHA-256 | Receipt |
+|---|---|---|---|
+| `OneSidedWitness` | All-word witness extraction and rank-depth guards | `c352b821ddc164d435f18cb1cc58b3a2b9fc6b0edbf238f714e954ef74bde85b` | `one-sided-bridge/OneSidedWitness-receipt.json` |
+| `OneSidedExponents` | Natural odd inputs and descending signed exponent masks | `53f9add521f69d8fc633e1650be05044109571f86e6df44491763a648a06157c` | `one-sided-bridge/OneSidedExponents-receipt.json` |
+| `OneSidedMasks` | Full SignedMasks interface for every odd input and both anchor modes | `f89cbb3e54cb317b658458ac7502bd092f7df871ce34839ba12192f994915e07` | `one-sided-bridge/OneSidedMasks-receipt.json` |
+| `CoinSignedBalancedCore` | Exact balanced signed-cost threshold, including equality | `d994e84902f10f05836050d5bc3c41df9e7a23e8faccc849e39f1997af779437` | `exact-dual/CoinSignedBalancedCore-receipt.json` |
+| `CoinRootReduction` | Original first-departure, odd-scale and actual aligned-center reductions | `f4e4aa7633facecb9180ba4d5f4e73daf8b01347fceeae8f5d0612d9c8d0fb94` | `root-assembly/CoinRootReduction-receipt.json` |
+| `CorridorBinArithmetic` | Difference-pair budget, Hamming-window, endpoint/chord and efficient volume bounds | `2f112af7891312cafd70f04043977769e5218e4609996ba071ad0bac9565c78e` | `bin-certificates/CorridorBinArithmetic-receipt.json` |

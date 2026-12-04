@@ -1,6 +1,6 @@
 # Checked pieces of the first-offset certificate
 
-The following modules have exit-zero receipts in this directory. The recurrent books now cover every odd leading-one binary word. The final interface for natural numbers and descending ordinary exponent lists is being checked separately.
+The following modules have exit-zero receipts in this directory. The recurrent books now cover every odd leading-one binary word. The natural-number interface now returns actual descending ordinary exponent lists for every odd offset in both terminal policies.
 
 | Module | Kernel-checked output | Source / receipt / log SHA-256 |
 |---|---|---|
@@ -9,5 +9,8 @@ The following modules have exit-zero receipts in this directory. The recurrent b
 | `OneSidedMachine` | The canonical depth phase and checked-edge induction cover every odd leading-one word for any validated finite transition table. | `eaab820a36c3e892baaf51cf49dc0e94703a2f22bb409785e344b42688c477ee` / `b041d769fcefb43b483e794fc51daaf8b9737ff22ff5f151bae5db59b5e9fa50` / `d2dc70925502d07984d178348075c8b04fd1cb16796c2a5e6a870c4b08463b4d` |
 | `OneSidedUnmerged` | 729 concrete rows validate the policy where the terminal positive bit costs a new term. | `497554e80e12b14ff1080e4fdba84c06da0957872f501ace2c30b047ddd682ab` / `17a409deb6ef52700aa33c22a679c6968b87e5f3b02e0b9c11506535dd38a04d` / `018a92d8133ccf74f813632072ebfc71a1bf3faca5df5408274b2bc474fd447f` |
 | `OneSidedMerged` | 1,047 concrete rows validate the policy where the terminal positive bit merges into the 2B anchor. | `0bf330c72d6019a0ebf87fe1d16eaff931461d395c65ff1006a799e5a9690adf` / `f16122306b20c758fe3b994f7a2b1072c12dba17fd9baee95a73d39180f5e240` / `b08790ab334837353aef306ef3e585ec6a26e406c78a853313952f855920a74f` |
+| `OneSidedWitness` | Every odd natural number has a signed-digit word with the true label sum, negative-room reserve, longer-side inequality and each original prefix guard. | `c352b821ddc164d435f18cb1cc58b3a2b9fc6b0edbf238f714e954ef74bde85b` / `6f1b8e6f9d575f2aab64b0b4927eb6a58dc83d4e54f54c93dad6ea23d773918d` / `15ea79d787bb1d5699e495094c305f138de95ef7991f2e76bd5a595a3d89525e` |
+| `OneSidedExponents` | Extracting the two ordinary exponent lists preserves signed sums and exact prefix counts. Both lists are strictly descending, disjoint and bounded by the word width. | `53f9add521f69d8fc633e1650be05044109571f86e6df44491763a648a06157c` / `22abfddfc6e568a86c1f9375b72d72596af26e29f278965b412a33ed48e6d42a` / `bf4efcb32d68ae00bd3611ed959a7e00a9b3bc31159aeab34c08752984674d2c` |
+| `OneSidedMasks` | For every odd natural number and either anchor policy, signed_masks_exist returns actual ordinary exponent lists and the terminal bit. All guarded prefix dimensions, both room inequalities and the designated-side length comparison are part of the conclusion. | `f89cbb3e54cb317b658458ac7502bd092f7df871ce34839ba12192f994915e07` / `de66446cf7c1c2863d8c430e987b56792d18c9b075f8977fcbcd6917a187e70f` / `568b27778ce6092d197ff008e60dd12aecc9cea60caded20a09e86fc5cca68e3` |
 
 The two packed table modules total 56,894 source bytes. Their kernel runs completed in about 25 and 24 seconds, including the pinned wrapper. Each finite layer is proved by kernel reduction with `decide +kernel`. The Python generator and its separate source-table audit are reproducibility aids; neither enters the axioms.

@@ -87,7 +87,10 @@ hypotheses are now discharged on paper; its frozen text and hashes are
 preserved unchanged.
 
 The exact balanced signed-digit threshold in
-`algebra/EXACT_BALANCED_DUAL.md` has independent mathematical review. The
+`algebra/EXACT_BALANCED_DUAL.md` has independent mathematical review and a
+complete checked Lean theorem, including the integer equality case. The
+Lean proof uses finite price-recurrence interpolation, documented in
+`verifier/exact-dual/FINITE_DP_INTERPOLATION.md`. The
 frozen 128-bit counter, multi-limb and targeted extensions, exact source
 hashes, replay programs and selected outputs are saved in `joins/`.
 `joins/WIDE_CROSSING_REVIEW.md` records the extended arithmetic review and
@@ -114,13 +117,26 @@ hash and local receipt. Printed transitive axioms are subsets of
   and the complete fractional transfer now proves the least-missing-mask
   construction, start monotonicity, exact travel bound and dimension/rank
   gain, with no assumed exclusion of rays.
-- `verifier/exact-dual/`: accepted carry-cost identities and neutral-walk
-  arithmetic; the full threshold theorem remains in translation.
+- `verifier/exact-dual/`: accepted carry-cost identities, neutral-walk
+  arithmetic and the full exact balanced threshold. The subsequent finite
+  counting and pressure certificates remain separate obligations.
 - `verifier/bin-certificates/`: accepted quadratic-price and squared-Cauchy
-  occupancy inequalities; endpoint lemmas are developed separately.
+  occupancy inequalities, Hamming-window extremality, difference-pair budgets,
+  endpoint and chord bounds, and efficient exact volume recurrences.
 - `verifier/one-sided-bridge/`: accepted path-value and guarded-step semantics;
   the generic all-word induction and both concrete recurrent tables are also
-  kernel checked. Natural-number and final mask interfaces remain in progress.
+  kernel checked. The natural-number, descending-exponent and final
+  `SignedMasks` interfaces now cover every positive odd input.
+- `verifier/root-assembly/`: checked first-departure and odd-scale reductions
+  from the original hypotheses, plus the conversion of aligned actual coin
+  payments into one large center and at most h−1 binary residuals.
+
+The smaller height-three numerical certificates in `verifier/small-gates/`
+replace the three largest archived positional searches by sliding-bin
+prices and bounded local center patterns. Independent clique and event-sweep
+replays match all exact integers and preserve all 41 archived suffix bounds.
+These are paper/computational certificates awaiting their complete Lean
+binding, not additional accepted Lean modules.
 
 The fresh upstream statement observation is
 `verifier/live-statement-binding.json`. Its bytes agree with the staged
@@ -134,9 +150,10 @@ successful receipt is a draft, regardless of its filename.
 
 - Root: original-root integration and the remaining corridor assembly,
   mathematical review, durable checkpoints and publication checks.
-- Algebra agent: exact signed-dual threshold and primitive carry arithmetic.
-- Combinatorics agent: finite occupancy, Hamming-ball and endpoint bounds.
-- Checker agent: signed-path semantics and the all-width guarded comparison.
+- Algebra agent: finite signed-word counter semantics and pressure counts.
+- Combinatorics agent: actual covering-window transfer, sliding-bin pair
+  aggregation, and the compressed finite numerical certificates.
+- Checker agent: event envelopes and the small-height gate certificates.
 
 No additional numerical search is needed for the current paper route. The
 remaining work is to prove its general statements and finite certificates
