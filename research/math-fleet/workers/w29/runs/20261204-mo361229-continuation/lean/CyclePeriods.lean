@@ -19,9 +19,7 @@ theorem boundedFixedCount_periodic (B : ℕ) (c : ℕ → ℕ) (n : ℕ) :
     simp
   · have hle : f ≤ B := by simpa only [Finset.mem_range, Nat.lt_succ_iff] using hf
     have hfac := Nat.dvd_factorial (Nat.pos_of_ne_zero hz) hle
-    have equiv : f ∣ n + B.factorial ↔ f ∣ n := by
-      first | exact Nat.dvd_add_iff_left hfac | exact Nat.dvd_add_iff_right hfac
-            | exact dvd_add_left hfac | exact dvd_add_right hfac
+    have equiv : f ∣ n + B.factorial ↔ f ∣ n := (Nat.dvd_add_iff_left hfac).symm
     simp only [equiv]
 
 theorem boundedFixedCount_eq (B : ℕ) (c : ℕ → ℕ) (support : ∀ f, B < f → c f = 0)
