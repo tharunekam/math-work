@@ -31,7 +31,7 @@ private theorem pred_times_succ {v : ℕ} (hv : 0 < v) : (v-1)*(v+1) = v*v-1 := 
   cases v with
   | zero => omega
   | succ v =>
-    simp only [Nat.succ_sub_one, Nat.succ_eq_add_one]
+    simp only [Nat.succ_sub_one]
     have h : (v+1)*(v+1) = v*(v+1+1)+1 := by ring
     omega
 
@@ -81,8 +81,12 @@ theorem geometricPrimeMask_eq (start width : ℕ) (r : ℕ × ℕ) (hp : 0 < r.1
   have lt : (1 : ℕ) < 2^r.1 := by
     simpa only [pow_zero] using (Nat.pow_lt_pow_right (a := 2) (by decide) hp)
   have den : 0 < 2^r.1-1 := by omega
-  unfold geometricPrimeMask W49.WheelCoverFast.rawPrimeMask
-  rw [← (tile_spec _ _ _ (rowBits_lt r.1 r.2 hp shifts)).2, Nat.mul_div_cancel _ den]
+  let h := (width/r.1+3).log2+1
+  let b := rowBits r.1 r.2 shifts
+  have spec := (tile_spec r.1 b h (rowBits_lt r.1 r.2 hp shifts)).2
+  have quotient : b*(2^(r.1*2^h)-1)/(2^r.1-1) = tile r.1 b h := by
+    rw [← spec, Nat.mul_div_cancel _ den]
+  exact congrArg (fun v : ℕ => v >>> (start % r.1)) quotient
 
 theorem covered {start width : ℕ} (rs : List (ℕ × ℕ))
     (valid : ∀ r ∈ rs, W49.WheelCoverFast.Valid r) (large : 10000000000000 < 360360*start)

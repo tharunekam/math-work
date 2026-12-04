@@ -115,7 +115,7 @@ def balanced(names):
     return f'(join {balanced(names[:m])} {balanced(names[m:])})'
 
 
-def emit(stages, pruning, output):
+def emit(stages, pruning, output, full_width=65536, linear_full=False):
     blocks=prepare(stages,pruning)
     optimized=sorted({p for *_,ps in blocks for p in ps})
     base=[BASE,'']
@@ -131,11 +131,24 @@ def emit(stages, pruning, output):
         tests += block_theorem('pilot_'+str(test_width),start,test_width,rows)
     tests+=['#print axioms pilot_512','#print axioms pilot_2048','#print axioms pilot_8192','end W49.LowerWheelCover','']
     (output/'LowerWheelPilot.lean').write_text('\n'.join(begin+tests))
+    if full_width < pruning['width']:
+        split=[]
+        for s,first,size,rows in blocks:
+            for start in range(first,first+size,full_width):
+                width=min(full_width, first+size-start)
+                split.append((s,start,width,choose_for_block(s,start,width,rows)))
+        blocks=split
     full=begin[:]
+    if linear_full:
+        full[2]='public import LinearWheelTile'
     names=[]
     for idx,(_,first,size,rows) in enumerate(blocks):
         name='block_'+str(idx)
-        full.extend(block_theorem(name,first,size,rows,True))
+        obligation=block_theorem(name,first,size,rows,True)
+        if linear_full:
+            obligation=[s.replace('  excludes_block ', '  W49.LinearWheelTile.excludes_block ')
+                        for s in obligation]
+        full.extend(obligation)
         names.append(name)
     chunks=[]
     for i in range(0,len(names),32):
@@ -158,9 +171,12 @@ if __name__=='__main__':
     parser.add_argument('stage_packet',type=Path)
     parser.add_argument('block_packet',type=Path)
     parser.add_argument('--output',type=Path,default=HERE/'lean')
+    parser.add_argument('--full-width',type=int,choices=(2048,4096,8192,16384,32768,65536),default=65536)
+    parser.add_argument('--linear-full',action='store_true',help='Use the single-reference tile recurrence.')
+
     args=parser.parse_args()
     raw=args.stage_packet.read_bytes()
     stage_packet=json.loads(raw); block_packet=json.loads(args.block_packet.read_bytes())
     assert sha256(raw).hexdigest()==block_packet['stages_sha256']
     args.output.mkdir(exist_ok=True,parents=True)
-    emit(stage_packet['stages'],block_packet,args.output)
+    emit(stage_packet['stages'],block_packet,args.output,args.full_width,args.linear_full)

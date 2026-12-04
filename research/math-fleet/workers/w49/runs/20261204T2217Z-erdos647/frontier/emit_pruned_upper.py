@@ -14,7 +14,7 @@ OPT = ['set_option maxHeartbeats 0 in', 'set_option maxRecDepth 100000 in']
 def assemble(name, lines):
     (OUT/name).write_text('\n'.join(lines)+'\n')
 
-pilot = ['module', '', 'public import WheelCoverFast', 'public import Mathlib.Tactic.NormNum.Prime', '',
+pilot = ['module', '', 'public import UpperLinearMask', 'public import Mathlib.Tactic.NormNum.Prime', '',
          '@[expose] public section', 'namespace W49.WheelCover', '''
 structure CheckedRow where
   rule : ℕ × ℕ
@@ -49,19 +49,19 @@ def start : ℕ := 27750028
 def width : ℕ := 65536
 
 def BlockOK (j length : ℕ) : Prop :=
-  W49.WheelCoverFast.rawUnionMask (start+j*width) length (blockRules j) % 2^length = 2^length-1
+  W49.UpperLinearMask.unionMask (start+j*width) length (blockRules j) % 2^length = 2^length-1
 
 instance (j length : ℕ) : Decidable (BlockOK j length) := by
   unfold BlockOK
   infer_instance
 
-/-- A small arithmetic decision on the same pruned data and the same ungated mask. -/''', *OPT,
+/- A small arithmetic decision on the same pruned data and the same ungated mask. -/''', *OPT,
           'theorem smokeMask : BlockOK 0 256 := by decide +kernel','#print axioms W49.WheelCover.smokeMask','', *OPT,
           '''theorem pilotMask : BlockOK 0 width := by decide +kernel
 
 theorem block_excludes (j length : ℕ) (ok : BlockOK j length) :
     ∀ i < length, ¬ W49.FrontierWheelMath.Good (360360*(start + j*width + i)) := by
-  exact W49.WheelCoverFast.covered (blockRules j) (rules_valid j) (by dsimp [start, width]; omega) ok
+  exact W49.UpperLinearMask.covered (blockRules j) (rules_valid j) (by dsimp [start, width]; omega) ok
 
 theorem pilot_wheel_exclusion {n : ℕ} (large : 10000000000000 < n)
     (bound : n ≤ 360360*(27750028+65536)-1) (wheel : 360360 ∣ n) :
