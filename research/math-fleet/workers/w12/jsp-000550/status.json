@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "45ecef3e55d9ee684b01a412692fca570172b835",
+  "checkpoint_parent": "e43fee34cbb03d047a1cc7ac3f4c3515b10a9ec9",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -35,7 +35,8 @@
     "lean/FiveDenominator60.lean",
     "lean/GeneralDefect.lean",
     "lean/PeriodicDefect.lean",
-    "lean/ExtremalDefect.lean"
+    "lean/ExtremalDefect.lean",
+    "lean/ProjectionInterval.lean"
   ],
   "kernel_checked_original_statement_subcase": {
     "length": 5,
@@ -53,7 +54,11 @@
     "JSP550General.collision_coefficients",
     "JSP550Periodic.defect_from_period",
     "JSP550Periodic.defect_periodic",
-    "JSP550Extreme.extreme_ratio_attained"
+    "JSP550Extreme.extreme_ratio_attained",
+    "JSP550Projection.collision_dvd_shifted_lcm",
+    "JSP550Projection.interval_dvd_choose",
+    "JSP550Projection.collision_dvd_shifted_choose",
+    "JSP550Projection.collision_power_bound"
   ],
   "reviewed_computational_results": {
     "all_lengths_small_denominator": {
@@ -75,7 +80,7 @@
     },
     "global_necessary_conditions": [
       "m > 24000*k",
-      "m-n > 9*k",
+      "m-n > 65*k+1",
       "|(m+(k+1)/2)-2*(n+(k+1)/2)| > 3.4*(k-1)"
     ],
     "complete_q60_search": {
@@ -109,7 +114,71 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "The full-support case at arbitrarily large reduced denominator, and the original all-length conjecture, remain unresolved.",
+  "remaining_gap": "The single degree-six elliptic curve in ratio 4/3 still needs a complete rational-coordinate or integral-lift analysis; the other large-denominator length-five ratios and the original all-length conjecture also remain unresolved.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T01:42:07.184201+00:00"
+  "saved_at_utc": "2026-12-04T02:35:22.827983+00:00",
+  "operations_key": "justin-sun:jsp-000550",
+  "operations_run": "w12-justin-20261204",
+  "operations_generation": 1,
+  "reviewed_structural_results": {
+    "genus_two_rank_lower_bounds": [
+      3,
+      3,
+      4,
+      5,
+      5,
+      4,
+      4
+    ],
+    "ratios": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "12",
+      "3/2",
+      "4/3"
+    ],
+    "geometric_endomorphism_rings": "Z for the seven genus-two Jacobians",
+    "plane_jacobians_rational_two_torsion": "zero for all seven plane quintics; rules out nontrivial rational affine-unramified quadratic covers",
+    "end_to_end_lean_checked": false,
+    "review": "review/ADDITIONAL_REVIEW.md"
+  },
+  "four_thirds_reduction": {
+    "length": 5,
+    "coefficient_ratio": "4/3",
+    "field_degree": 6,
+    "field_polynomial": "X^6-6X^4-6X^3+54X^2-12X+14",
+    "certified_base_field": true,
+    "squareclass_dimension": 18,
+    "classes_considered": 262144,
+    "surviving_original_lcm_mask": 197633,
+    "explicit_elliptic_curves_remaining": 1,
+    "independent_reviews": 2,
+    "known_overlap_centers": [
+      17,
+      18
+    ],
+    "ratio_solved": false,
+    "rank_upper_bound": null,
+    "rational_coordinate_completeness": false,
+    "proof": "number-field/NORM_4_3.md",
+    "review": "number-field-review/FOUR_THIRDS_REVIEW.md",
+    "local_review": "number-field-review/local/LOCAL_REVIEW.md",
+    "rank_method_review": "rank-method-review/SIMON_RANK_METHOD.md",
+    "end_to_end_lean_checked": false
+  },
+  "additional_reproduction_archive": {
+    "file": "reproduction/additional-sources.tar.gz",
+    "sha256": "1f034edccfa1372c6a516500e0dbb777753485e48f5bb9e4c594c3b551f5a87a",
+    "manifest": "reproduction/ADDITIONAL_MANIFEST.json",
+    "members": 142
+  },
+  "continuation": {
+    "schedule": "hourly",
+    "defers_to_live_other_owner": true,
+    "automation_confirmed_active": true,
+    "model_setting_not_reported_by_scheduler": true,
+    "foreground_research_not_complete": true
+  }
 }

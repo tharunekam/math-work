@@ -37,3 +37,13 @@ Transport, GeneralDefect, PeriodicDefect, ExtremalDefect. They have their own
 exit-zero receipts and exact local-import hashes. The sixteen-module clean
 replay is specifically the bounded length-five proof, not those additional
 modules or the whole original conjecture.
+
+## Additional frozen research
+
+Extract `additional-sources.tar.gz` over the earlier source archive. It preserves the exact additional `general/`, `search2/experimental/`, `search2/cover-review/`, `search2/rank-review/`, `c/`, and catalog-audit layout. Its own manifest binds every member. Source and exact outputs are included; runtime binaries are not. PARI/GP 2.17.2 and the standard Python library reproduce the number-field checks. The runtime fingerprint record identifies the read-only executable used here; substitute your own path in the shell commands.
+
+Run `general/norm43_field.gp` before each GP review as indicated in the notes. The standalone Python `search2/cover-review/verify_lifts.py --receipt search2/cover-review/control-roots.json` checks all fourteen field square identities without PARI. The compact independent five-disk command from this source layout is `gp -fq -s 512M general/norm43_field.gp c/four_thirds_five_disks.gp`.
+
+The upstream Simon scripts are not vendored. Fetch their exact immutable URLs from `root/pari-simon/upstream-manifest.json` into that directory and verify their SHA-256 values before reproducing the rank-method probe. Preserve upstream license notices. The supplied source review explains why default probabilistic output must not be treated as a certified rank upper bound.
+
+After building GeneralDefect, additionally compile ProjectionInterval. Its independent replay receipt is under `../review/`. No rank43 output or full rational-point completeness is included in this archive.

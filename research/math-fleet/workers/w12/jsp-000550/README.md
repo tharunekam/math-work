@@ -19,7 +19,7 @@ Claim and coordination: https://github.com/tharunekam/math-work/issues/59 .
 | Periodic and extremal defect formulas | Every positive length; necessary structural facts, not a contradiction | `lean/PeriodicDefect.lean`, `lean/ExtremalDefect.lean` |
 | All-length denominator exclusion | Reduced doubled-center denominator <=9, at every scale | `all-length/DENOMINATOR_NINE.md`; exact computational certificates plus published prime estimates |
 | Unrestricted finite exclusion | Every disjoint pair with later start m<2,898,242; every positive length and earlier start | `all-length/UNRESTRICTED_BOX.md`; two independent full computations, both independently rebuilt and rerun |
-| Global location bounds | Any counterexample must have m>24,000k and m-n>9k; an additional strip around center ratio 2 is excluded | Same mathematical proof and exact constant checks |
+| Global location bounds | Any counterexample must have m>24,000k and m-n>65k+1; an additional strip around center ratio 2 is excluded | Same mathematical proof and exact constant checks |
 | All coefficients through length 25 | Reduced center denominator <=10^60; every common scale | 63,039 coefficient cases and 111,958,208 exact directions; lengths above 5 are not an end-to-end Lean theorem |
 | Proper-power coefficient subcases | All 22 admissible cases through length 25, at every height | `theory/POWER_RATIO_DESCENT.md` and the finite-cutoff join receipt |
 | Five-term transport restriction | All 25 cross cells must be occupied; each packet exceeds 10^167 | `theory/K5_FULL_SUPPORT.md`, exact polynomial certificates and complete finite tails |
@@ -30,7 +30,7 @@ the remaining full-support case; they do not exclude it.
 
 ## Verification
 
-There are 25 checked Lean sources in `lean/`, each with an actual exit-zero
+There are 26 checked Lean sources in `lean/`, each with an actual exit-zero
 receipt, exact source hash, and axiom log under `receipts/`. All printed
 axiom sets are subsets of `propext`, `Classical.choice`, and `Quot.sound`.
 The final bounded theorem uses no unproved mathematical hypothesis beyond
@@ -67,3 +67,19 @@ been inferred or claimed.
 The complete original statement still needs a proof or a genuine disjoint
 equal-length counterexample. The full-support tail is a mathematical gap,
 not a pending merge or a completed prize submission.
+
+## Later checked results
+
+`lean/ProjectionInterval.lean` proves four all-length natural-number theorems. A collision's common LCM divides the LCM of the positive owner differences and also the initial LCM times the corresponding binomial coefficient. It follows that
+
+`(m+1)^k <= (k-1)! * lcm(1,...,2k-1) * choose(m-n+k-1,2k-1)`.
+
+The primary agent rebuilt this new source independently; the compiled hash matched the first build. The general analytic argument and previously verified prime/finite-search inputs now force **m-n>65k+1** for any collision. This final numerical separation is a reviewed mathematical result, not an end-to-end Lean theorem.
+
+For length five and coefficient ratio 4/3, **every collision must lift to one explicit elliptic curve over a degree-six field**. A certified field/S-unit calculation gives 262,144 squareclasses; complete necessary local filters leave exactly one. Two independent reviews reproduce the reduction, including a five-residue-disk verification. The curve has known overlapping controls. Its disjoint integer lifts remain unresolved. Read `number-field/NORM_4_3.md` and `number-field-review/FOUR_THIRDS_REVIEW.md` for the exact remaining obligation.
+
+The genus-two rank lower bounds, endomorphism certificates, and the plane-quintic rational two-torsion obstruction are recorded with independent arithmetic checks. They constrain methods and possible points; they do not prove the original conjecture. Later cyclic-subgroup and pencil experiments retain their stated limited scope.
+
+The separate selection audit checked current original sources and previous submissions. It found no second complete, tractable, priority-clean target. It did not claim another problem. The finite-cover feasibility result for JSP-000234 is a separate partial audit and is not submitted as a solution.
+
+The audited rank-code notes include an actual false negative in a randomized upstream local test and specify deterministic settings and certification requirements. No numerical rank upper bound is credited in this checkpoint. The current rank computation lives outside this frozen snapshot until it produces a checked result.
