@@ -23,6 +23,8 @@ Therefore the two traces cannot satisfy **both** of these equalities:
 
 The decoder at depth `d` would otherwise give identical bits. Since `d≤U+W`, the common horizon `D` suffices for **every** allowed `L`. The latest required center sample is at most `D` inclusive, and the latest required OR observation is at most `D−1` inclusive. If the proposed clock and masked output are `Q`-periodic throughout this finite range, at least one center or visible observation of every such nonzero filling fails by that horizon. With the prescribed true eastern restart fixed, the eastern evolution agrees as long as the center does, so the first discrepancy with the prescription can be attributed to the center by age `D`.
 
+For a direct finite check, the 255 nonempty subsets of sites `−4,...,3`, with every other bit white, satisfied the observation bound in all 11,772 admissible combinations of `H∈{0,1,2}`, `Q∈{1,2,3,4}`, and `b∈{−2,0,2,5}` with `L≤b`. Some cases require the final center sample. Starting from black sites `−2,0` and taking `T=0,U=1,d=3`, the two center words are `1111` and `1110`, while both OR words are `111`.
+
 ## Bounded gaps in the inferred initial west row
 
 Suppose the inferred initial row contains a known black cell at site `b`. For every `W≥max(0,−b)` the west depths
@@ -34,6 +36,8 @@ include a black cell. In particular the inferred west tail has infinitely many b
 To see this, assume that whole block is white and retain the inferred row on every site `j≥−D`, extending it by white farther west. The retained black anchor makes this truncated row nonempty. Its leftmost black site lies in `[−W,b]`, since all depths strictly above `W` through `D=W+2U` were white and every deeper site was erased. A center cell through age `D` has its backward cone entirely in `[−D,∞)`. A site-1 cell through age `D−1` does too. Thus the truncated evolution agrees with all center and masked observations needed for the uniform finite contradiction. The bound holds for each `W` with the same `U`.
 
 The only silent zero extension occurs when the prescribed clock is identically white and every site of the initial east is white. The driven east then remains white and the decoder gives only white western cells. In every other case there is a black anchor: the initial center or east supplies one when either contains black, or the finite backward cone of the first prescribed black center tick supplies one in the reconstructed initial row. This also handles a prescribed transient before an eventual cycle of white observations.
+
+For an identically white prescribed clock and a nonempty initial east, let `b≥1` be its first black site. The first black eastern site moves left by one each tick until age `b−1`, when site 1 first becomes black. With this clock its own update is `e(t+1)=e(t) OR x₂(t)`, so it remains black forever. From age `b−1` the inverse recursion consequently yields `x_(−d)(t)=1` exactly at odd depths for every `t≥b−1`. A driver with no black tick can therefore still force an infinite western black tail. The genuinely silent instance also needs the empty initial east.
 
 ## Relation to previous results and the open problem
 

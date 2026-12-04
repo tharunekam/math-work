@@ -42,7 +42,7 @@ Run from the experiment directory with Python 3.10 or later:
 python3 exterior_obstruction.py --output results.json
 ```
 
-The result file reports every pair in the order `[T,p,actual_discrepancy_offset,first_exterior_one_depth]` and includes the digest of the source. It uses exact integer Rule 30 updates and no external packages. The finite lemma above is a mathematical derivation. No Lean receipt accompanies this experiment.
+The result file reports every pair in the order `[T,p,actual_discrepancy_offset,first_exterior_one_depth]` and includes the digest of the source. It uses exact integer Rule 30 updates and no external packages. The finite lemma above is a mathematical derivation. The age-17 certificate now has a [passing Lean 4.33.1 kernel receipt](https://github.com/tharunekam/math-work/actions/runs/47439814238). The 2,080-case sweep is exact Python computation and is separate from that Lean certificate.
 
 ## Relationship to prior work
 

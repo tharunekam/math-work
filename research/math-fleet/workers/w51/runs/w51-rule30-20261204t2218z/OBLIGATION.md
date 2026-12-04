@@ -62,8 +62,12 @@ type. Audited names are counted only when their checker receipt passes.
   gate declarations and rejected two decoder rewrites. Its real receipt
   and all three modules' stdout and stderr are in `verification/47437606270/`.
   [The second run](https://github.com/tharunekam/math-work/actions/runs/47438688778)
-  is tied to `11e230f1cd499868ceef71098364328317b1cf83`; later modules
-  are outside that run. Inspect actual diagnostics and preserve raw receipts.
+  is tied to `11e230f1cd499868ceef71098364328317b1cf83`. Seven modules
+  passed and the age-17 source had a reserved-identifier error.
+  [The final run](https://github.com/tharunekam/math-work/actions/runs/47439814238)
+  checks `caa2ce10da4e49d40b98038b2ea810ed596aa4ef`; all 10 modules and
+  all 35 listed declarations passed. No root proof was submitted;
+  `root_iff_inverse_mismatch` proves both directions of the equivalence.
 
 Use the research branch until there is a full proof. Only after a change that
 closes the original quantifiers should the official checker be run on the
