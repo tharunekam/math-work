@@ -1,0 +1,131 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "CounterGates35Review",
+    "SignedGateAssembly35Review"
+  ],
+  "module_failures": [
+    {
+      "module": "WeightedNetwork35Review",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47286988679-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/WeightedNetwork35Review.olean",
+        "/packet/derived/WeightedNetwork35Review.lean"
+      ],
+      "timeout_seconds": 300,
+      "elapsed_seconds": 36.634423639999994,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Tactic `rfl` failed: The left-hand side\n  crossFormula.clauses.toList\nis not definitionally equal to the right-hand side\n  List.foldr\n      (fun gate rows =>\n        (match gate with\n              | Gate.half a b sum carry =>\n                { clauses := Array.map (substituteClause ![a, b, sum, carry]) CounterGatesReview.halfFormula.clauses }\n              | Gate.full a b c sum carry =>\n                {\n                  clauses :=\n                    Array.map (substituteClause ![a, b, c, sum, carry])\n                      CounterGatesReview.fullFormula.clauses }).clauses.toList ++\n          rows)\n      []\n      ([Gate.full (1150, true) (1149, true) (1148, true) (9151, true) (9152, true),\n                  Gate.full (9151, true) (1147, true) (1146, true) (9153, true) (9154, true),\n                  Gate.full (9153, true) (1145, true) (1144, true) (9155, true) (9156, true),\n                  Gate.full (9155, true) (1143, true) (1142, true) (9157, true) (9158, true),\n                  Gate.full (9157, true) (1141, true) (1140, true) (9159, true) (9160, true),\n                  Gate.full (9159, true) (1139, true) (1138, true) (9161, true) (9162, true),\n                  Gate.full (9161, true) (1137, true) (1136, true) (9163, true) (9164, true),\n                  Gate.full (9163, true) (1135, true) (1134, true) (9165, true) (9166, true),\n                  Gate.full (9165, true) (1133, true) (1132, true) (9167, true) (9168, true),\n                  Gate.full (9167, true) (1131, true) (1130, true) (9169, true) (9170, true),\n                  Gate.full (9169, true) (1129, true) (1128, true) (9171, true) (9172, true),\n                  Gate.full (9171, true) (1127, true) (1126, true) (9173, true) (9174, true),\n                  Gate.full (9173, true) (1125, true) (1124, true) (9175, true) (9176, true),\n                  Gate.full (9175, true) (1123, true) (1122, true) (9177, true) (9178, true),\n                  Gate.full (9177, true) (1121, true) (1120, true) (9179, true) (9180, true),\n                  Gate.full (9179, true) (1119, true) (1118, true) (9181, true) (9182, true),\n                  Gate.full (9181, true) (1117, true) (1116, true) (9183, true) (9184, true),\n                  Gate.full (9183, true) (1115, true) (1114, true) (9185, true) (9186, true),\n                  Gate.full (9185, true) (1113, true) (1112, true) (9187, true) (9188, true),\n                  Gate.full (9187, true) (1111, true) (1110, true) (9189, true) (9190, true),\n                  Gate.full (9189, true) (1109, true) (1108, true) (9191, true) (9192, true),\n                  Gate.full (9191, true) (1107, true) (1106, true) (9193, true) (9194, true),\n                  Gate.full (9193, true) (1105, true) (1104, true) (9195, true) (9196, true),\n                  Gate.full (9195, true) (1103, true) (1102, true) (9197, true) (9198, true),\n                  Gate.full (9197, true) (1101, true) (1100, true) (9199, true) (9200, true),\n                  Gate.full (9199, true) (1099, true) (1098, true) (9201, true) (9202, true),\n                  Gate.full (9201, true) (1097, true) (1096, true) (9203, true) (9204, true),\n                  Gate.full (9203, true) (1095, true) (1094, true) (9205, true) (9206, true),\n                  Gate.full (9205, true) (1093, true) (1092, true) (9207, true) (9208, true),\n                  Gate.full (9207, true) (1091, true) (1090, true) (9209, true) (9210, true),\n                  Gate.full (9209, true) (1089, true) (1088, true) (9211, true) (9212, true),\n                  Gate.full (9211, true) (1087, true) (1086, true) (9213, true) (9214, true),\n                  Gate.full (9213, true) (1085, true) (1084, true) (9215, true) (9216, true),\n                  Gate.full (9215, true) (1083, true) (1082, true) (9217, true) (9218, true)] ++\n                [Gate.full (9218, true) (9216, true) (9214, true) (9219, true) (9220, true),\n                  Gate.full (9219, true) (9212, true) (9210, true) (9221, true) (9222, true),\n                  Gate.full (9221, true) (9208, true) (9206, true) (9223, true) (9224, true),\n                  Gate.full (9223, true) (9204, true) (9202, true) (9225, true) (9226, true),\n                  Gate.full (9225, true) (9200, true) (9198, true) (9227, true) (9228, true),\n                  Gate.full (9227, true) (9196, true) (9194, true) (9229, true) (9230, true),\n                  Gate.full (9229, true) (9192, true) (9190, true) (9231, true) (9232, true),\n                  Gate.full (9231, true) (9188, true) (9186, true) (9233, true) (9234, true),\n                  Gate.full (9233, true) (9184, true) (9182, true) (9235, true) (9236, true),\n                  Gate.full (9235, true) (9180, true) (9178, true) (9237, true) (9238, true),\n                  Gate.full (9237, true) (9176, true) (9174, true) (9239, true) (9240, true),\n                  Gate.full (9239, true) (9172, true) (9170, true) (9241, true) (9242, true),\n                  Gate.full (9241, true) (9168, true) (9166, true) (9243, true) (9244, true),\n                  Gate.full (9243, true) (9164, true) (9162, true) (9245, true) (9246, true),\n                  Gate.full (9245, true) (9160, true) (9158, true) (9247, true) (9248, true),\n                  Gate.full (9247, true) (9156, true) (9154, true) (9249, true) (9250, true),\n                  Gate.half (9152, true) (9249, true) (9251, true) (9252, true)] ++\n              [Gate.full (9252, true) (9250, true) (9248, true) (9253, true) (9254, true),\n                Gate.full (9253, true) (9246, true) (9244, true) (9255, true) (9256, true),\n                Gate.full (9255, true) (9242, true) (9240, true) (9257, true) (9258, true),\n                Gate.full (9257, true) (9238, true) (9236, true) (9259, true) (9260, true),\n                Gate.full (9259, true) (9234, true) (9232, true) (9261, true) (9262, true),\n                Gate.full (9261, true) (9230, true) (9228, true) (9263, true) (9264, true),\n                Gate.full (9263, true) (9226, true) (9224, true) (9265, true) (9266, true),\n                Gate.full (9265, true) (9222, true) (9220, true) (9267, true) (9268, true)] ++\n            [Gate.full (9268, true) (9266, true) (9264, true) (9269, true) (9270, true),\n              Gate.full (9269, true) (9262, true) (9260, true) (9271, true) (9272, true),\n              Gate.full (9271, true) (9258, true) (9256, true) (9273, true) (9274, true),\n              Gate.half (9254, true) (9273, true) (9275, true) (9276, true)] ++\n          [Gate.full (9276, true) (9274, true) (9272, true) (9277, true) (9278, true),\n            Gate.half (9270, true) (9277, true) (9279, true) (9280, true)] ++\n        [Gate.half (9278, true) (9280, true) (9281, true) (9282, true)]) ++\n    crossUnits.clauses.toList\n\nappend_rows : \u2200 (left right : CNF \u2115), (left ++ right).clauses.toList = left.clauses.toList ++ right.clauses.toList\nassemble_rows :\n  \u2200 (gates : List (Gate \u2115)),\n    (assemble gates).clauses.toList = List.foldr (fun gate rows => gate.formula.clauses.toList ++ rows) [] gates\n\u22a2 crossFormula.clauses.toList =\n    List.foldr\n        (fun gate rows =>\n          (match gate with\n                | Gate.half a b sum carry =>\n                  { clauses := Array.map (substituteClause ![a, b, sum, carry]) CounterGatesReview.halfFormula.clauses }\n                | Gate.full a b c sum carry =>\n                  {\n                    clauses :=\n                      Array.map (substituteClause ![a, b, c, sum, carry])\n                        CounterGatesReview.fullFormula.clauses }).clauses.toList ++\n            rows)\n        []\n        ([Gate.full (1150, true) (1149, true) (1148, true) (9151, true) (9152, true),\n                    Gate.full (9151, true) (1147, true) (1146, true) (9153, true) (9154, true),\n                    Gate.full (9153, true) (1145, true) (1144, true) (9155, true) (9156, true),\n                    Gate.full (9155, true) (1143, true) (1142, true) (9157, true) (9158, true),\n                    Gate.full (9157, true) (1141, true) (1140, true) (9159, true) (9160, true),\n                    Gate.full (9159, true) (1139, true) (1138, true) (9161, true) (9162, true),\n                    Gate.full (9161, true) (1137, true) (1136, true) (9163, true) (9164, true),\n                    Gate.full (9163, true) (1135, true) (1134, true) (9165, true) (9166, true),\n                    Gate.full (9165, true) (1133, true) (1132, true) (9167, true) (9168, true),\n                    Gate.full (9167, true) (1131, true) (1130, true) (9169, true) (9170, true),\n                    Gate.full (9169, true) (1129, true) (1128, true) (9171, true) (9172, true),\n                    Gate.full (9171, true) (1127, true) (1126, true) (9173, true) (9174, true),\n                    Gate.full (9173, true) (1125, true) (1124, true) (9175, true) (9176, true),\n                    Gate.full (9175, true) (1123, true) (1122, true) (9177, true) (9178, true),\n                    Gate.full (9177, true) (1121, true) (1120, true) (9179, true) (9180, true),\n                    Gate.full (9179, true) (1119, true) (1118, true) (9181, true) (9182, true),\n                    Gate.full (9181, true) (1117, true) (1116, true) (9183, true) (9184, true),\n                    Gate.full (9183, true) (1115, true) (1114, true) (9185, true) (9186, true),\n                    Gate.full (9185, true) (1113, true) (1112, true) (9187, true) (9188, true),\n                    Gate.full (9187, true) (1111, true) (1110, true) (9189, true) (9190, true),\n                    Gate.full (9189, true) (1109, true) (1108, true) (9191, true) (9192, true),\n                    Gate.full (9191, true) (1107, true) (1106, true) (9193, true) (9194, true),\n                    Gate.full (9193, true) (1105, true) (1104, true) (9195, true) (9196, true),\n                    Gate.full (9195, true) (1103, true) (1102, true) (9197, true) (9198, true),\n                    Gate.full (9197, true) (1101, true) (1100, true) (9199, true) (9200, true),\n                    Gate.full (9199, true) (1099, true) (1098, true) (9201, true) (9202, true),\n                    Gate.full (9201, true) (1097, true) (1096, true) (9203, true) (9204, true),\n                    Gate.full (9203, true) (1095, true) (1094, true) (9205, true) (9206, true),\n                    Gate.full (9205, true) (1093, true) (1092, true) (9207, true) (9208, true),\n                    Gate.full (9207, true) (1091, true) (1090, true) (9209, true) (9210, true),\n                    Gate.full (9209, true) (1089, true) (1088, true) (9211, true) (9212, true),\n                    Gate.full (9211, true) (1087, true) (1086, true) (9213, true) (9214, true),\n                    Gate.full (9213, true) (1085, true) (1084, true) (9215, true) (9216, true),\n                    Gate.full (9215, true) (1083, true) (1082, true) (9217, true) (9218, true)] ++\n                  [Gate.full (9218, true) (9216, true) (9214, true) (9219, true) (9220, true),\n                    Gate.full (9219, true) (9212, true) (9210, true) (9221, true) (9222, true),\n                    Gate.full (9221, true) (9208, true) (9206, true) (9223, true) (9224, true),\n                    Gate.full (9223, true) (9204, true) (9202, true) (9225, true) (9226, true),\n                    Gate.full (9225, true) (9200, true) (9198, true) (9227, true) (9228, true),\n                    Gate.full (9227, true) (9196, true) (9194, true) (9229, true) (9230, true),\n                    Gate.full (9229, true) (9192, true) (9190, true) (9231, true) (9232, true),\n                    Gate.full (9231, true) (9188, true) (9186, true) (9233, true) (9234, true),\n                    Gate.full (9233, true) (9184, true) (9182, true) (9235, true) (9236, true),\n                    Gate.full (9235, true) (9180, true) (9178, true) (9237, true) (9238, true),\n                    Gate.full (9237, true) (9176, true) (9174, true) (9239, true) (9240, true),\n                    Gate.full (9239, true) (9172, true) (9170, true) (9241, true) (9242, true),\n                    Gate.full (9241, true) (9168, true) (9166, true) (9243, true) (9244, true),\n                    Gate.full (9243, true) (9164, true) (9162, true) (9245, true) (9246, true),\n                    Gate.full (9245, true) (9160, true) (9158, true) (9247, true) (9248, true),\n                    Gate.full (9247, true) (9156, true) (9154, true) (9249, true) (9250, true),\n                    Gate.half (9152, true) (9249, true) (9251, true) (9252, true)] ++\n                [Gate.full (9252, true) (9250, true) (9248, true) (9253, true) (9254, true),\n                  Gate.full (9253, true) (9246, true) (9244, true) (9255, true) (9256, true),\n                  Gate.full (9255, true) (9242, true) (9240, true) (9257, true) (9258, true),\n                  Gate.full (9257, true) (9238, true) (9236, true) (9259, true) (9260, true),\n                  Gate.full (9259, true) (9234, true) (9232, true) (9261, true) (9262, true),\n                  Gate.full (9261, true) (9230, true) (9228, true) (9263, true) (9264, true),\n                  Gate.full (9263, true) (9226, true) (9224, true) (9265, true) (9266, true),\n                  Gate.full (9265, true) (9222, true) (9220, true) (9267, true) (9268, true)] ++\n              [Gate.full (9268, true) (9266, true) (9264, true) (9269, true) (9270, true),\n                Gate.full (9269, true) (9262, true) (9260, true) (9271, true) (9272, true),\n                Gate.full (9271, true) (9258, true) (9256, true) (9273, true) (9274, true),\n                Gate.half (9254, true) (9273, true) (9275, true) (9276, true)] ++\n            [Gate.full (9276, true) (9274, true) (9272, true) (9277, true) (9278, true),\n              Gate.half (9270, true) (9277, true) (9279, true) (9280, true)] ++\n          [Gate.half (9278, true) (9280, true) (9281, true) (9282, true)]) ++\n      crossUnits.clauses.toList",
+          "endPos": {
+            "column": 46,
+            "line": 1416
+          },
+          "fileName": "/packet/derived/WeightedNetwork35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 43,
+            "line": 1416
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "4811f8b52bd6bf6bf344b2919bb696fff3c15e80d60349eaf0e387451b4c3cb1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "SignedGateAssembly35Review"
+      ]
+    }
+  ],
+  "axiom_reports": 54,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "14c3bb0c2165e2e320a59a52ae65af3c6d85ffa4",
+  "run_id": 47286988679,
+  "job_id": 144885948306,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47286988679",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47286988679/job/144885948306",
+  "receipt_bytes": 38265,
+  "receipt_sha256": "991cd79a99f119dad2b695eb5d03c6aa58ce6407621841e5daf94b500eb18400",
+  "input_sha256": {
+    "logs": "8a99c12530e3061e2b8d77b23ef6c49e03a653643a11995da433b987393fddbf",
+    "request": "dedab0be3d2eae843b39768b5eddd6f1264a62a93a2dc1aab3bdddce49b7e2a5",
+    "run": "e35b836620f64ef0bf089fc2542bf38cba2ba5d4b3f45c82c3d60309675ae528",
+    "job": "71438067bccb2ded286bcafa3e6755a5e25fd07a0394266ab50e34b26053c74f",
+    "identity": "a081e88a196c73ebc82e538a01e456ccb4fee6a23a9b3818190e14501a23f48d"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-weighted-network.yml",
+    "workflow_name": "C3333 weighted counter network",
+    "job_name": "helpers",
+    "run_id": 47286988679,
+    "job_id": 144885948306,
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}

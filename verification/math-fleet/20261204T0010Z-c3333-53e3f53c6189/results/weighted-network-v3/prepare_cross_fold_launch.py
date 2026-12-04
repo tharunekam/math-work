@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Freeze the concrete cross fold only after exact full Weighted V3 acceptance."""
+import argparse
+import json
+import re
+from datetime import datetime, timezone
+from prepare_bridge_update import ROOT, PREFIX, frozen, meta, encoded
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--parent', required=True)
+    parser.add_argument('--packet-manifest-sha256', required=True)
+    parser.add_argument('--weighted-receipt-sha256', required=True)
+    args = parser.parse_args()
+    assert re.fullmatch(r'[0-9a-f]{40}', args.parent)
+    assert all(re.fullmatch(r'[0-9a-f]{64}', value) for value in
+               [args.packet_manifest_sha256, args.weighted_receipt_sha256])
+    packet, source = 'hosted-lean-cross-fold-v1', 'c3333-cross-fold-preparation-v1'
+    source_hash = 'a3b5777432910b9f3d72ff7488e1ccbfd3e074b637091dbbc58ce18ce2721439'
+    files, source_files = frozen(packet, args.packet_manifest_sha256), frozen(source, source_hash)
+    request = json.loads(files['helper-request.json'])
+    weighted_request = json.loads((ROOT / 'hosted-lean-weighted-network-v3/helper-request.json').read_bytes())
+    extension_request = json.loads((ROOT / 'hosted-lean-cross-extension-v1/helper-request.json').read_bytes())
+    modules = request['modules']
+    fold_names = ['fresh_gate_support', 'extendGate_sound', 'gate_truth_preserved',
+                  'extendGates_invariant', 'freshSequence_take', 'cross_allocation_certificate',
+                  'cross_prefix_invariant', 'cross_extend_old', 'cross_extend_gates',
+                  'cross_extend_input', 'cross_units_of_value_three', 'cross_extend_exact_three',
+                  'cross_auxiliary_extension']
+    assert [module['name'] for module in modules] == [module['name'] for module in weighted_request['modules']] + [
+        'CrossExtension35Review', 'CrossFold35Review']
+    assert [len(module['declarations']) for module in modules] == [23, 7, 7, 6, 11, 11, 9, 13]
+    assert len({name for module in modules for name in module['declarations']}) == 87
+    assert modules[-1]['declarations'] == ['Packing35.CrossFoldReview.' + name for name in fold_names]
+    assert request['pins'] == weighted_request['pins'] == extension_request['pins']
+
+    def accepted_receipt(run, expected_sha, commit, module_count, report_count):
+        directory = ROOT / 'bridge-observations' / str(run)
+        raw = (directory / 'recovered/research-helper-receipt.json').read_bytes()
+        assert meta(raw)['sha256'] == expected_sha
+        receipt = json.loads(raw)
+        recovery = json.loads((directory / 'recovered/receipt-readback.json').read_bytes())
+        integrity = json.loads((directory / 'artifact-integrity.json').read_bytes())
+        assert receipt['helper_check_passed'] is True and recovery['passed'] is True
+        assert integrity['integrity_passed'] is True and integrity['hosted_helper_check_passed'] is True
+        assert receipt['evidence_commit'] == recovery['commit'] == integrity['commit'] == commit
+        assert recovery['run_id'] == integrity['run_id'] == run
+        assert recovery['receipt_sha256'] == integrity['raw_receipt_sha256'] == expected_sha
+        assert receipt['module_count'] == module_count and receipt['theorem_count'] == report_count
+        assert integrity['audit_scope'] == 'all_modules' and integrity['axiom_report_count'] == report_count
+        assert not integrity['failed_modules'] and not integrity['skipped_modules']
+        assert all(row['kernel_compile_success'] for row in receipt['compile_ledger']['modules'])
+        for key in ('official_checked', 'full_root_accepted', 'publication_ready'):
+            assert receipt[key] is False and recovery[key] is False and integrity[key] is False
+        return receipt
+
+    # Missing, failed or partial Weighted evidence must block the builder before any output exists.
+    weighted = accepted_receipt(47286988679, args.weighted_receipt_sha256,
+                               '14c3bb0c2165e2e320a59a52ae65af3c6d85ffa4', 6, 65)
+    extension_hash = '0857810388b084a3879ec94b2b61e658f60f88b6ade007af1abc717dd35c8b4d'
+    extension = accepted_receipt(47280414298, extension_hash,
+                                '52214d2cefa3302c0be5fc54730c542e04fd24a6', 6, 63)
+    weighted_ledger = {row['module']: row for row in weighted['compile_ledger']['modules']}
+    extension_ledger = {row['module']: row for row in extension['compile_ledger']['modules']}
+    assert weighted_ledger['WeightedNetwork35Review']['source_sha256'] == '2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9'
+    for module, old in zip(modules[:6], weighted_request['modules']):
+        data = files[module['source']]
+        assert data == (ROOT / 'hosted-lean-weighted-network-v3' / old['source']).read_bytes()
+        assert len(data) == module['bytes'] and module['declarations'] == old['declarations']
+        assert meta(data)['sha256'] == module['sha256'] == old['sha256'] == weighted_ledger[module['name']]['source_sha256']
+    extension_module, old_extension = modules[6], extension_request['modules'][-1]
+    data = files[extension_module['source']]
+    assert data == (ROOT / 'hosted-lean-cross-extension-v1' / old_extension['source']).read_bytes()
+    assert len(data) == extension_module['bytes'] and extension_module['declarations'] == old_extension['declarations']
+    assert meta(data)['sha256'] == extension_module['sha256'] == extension_ledger['CrossExtension35Review']['source_sha256']
+    assert meta(data)['sha256'] == '8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc'
+    fold = modules[-1]
+    assert files[fold['source']] == source_files['CrossFold35Review.lean']
+    assert len(files[fold['source']]) == fold['bytes'] == 10994
+    assert meta(files[fold['source']])['sha256'] == fold['sha256'] == 'b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735'
+    assert files[fold['source']].splitlines()[:2] == [b'import CrossExtension35Review', b'import WeightedNetwork35Review']
+    workflow = '.github/workflows/c3333-cross-fold.yml'
+    update = PREFIX + '/updates/cross-fold-v1'
+    out, transport = ROOT / 'cross-fold-launch-v1', ROOT / 'cross-fold-transport-v1'
+    assert not out.exists() and not transport.exists(), 'Refusing to overwrite a frozen launch'
+    payload = {}
+
+    def add(path, data):
+        assert path not in payload and (path == workflow or path.startswith(PREFIX + '/'))
+        assert not path.endswith(('.zip', '.gz'))
+        text = data.decode('utf-8')
+        assert not re.search(r'Automation_[0-9a-f]{32}|BEGIN_FOREGROUND_[A-Za-z0-9]|ghp_[A-Za-z0-9]{20,}', text)
+        payload[path] = data
+
+    for name, data in files.items():
+        add(PREFIX + '/' + packet + '/' + name, data)
+    add(workflow, files['replay.yml'])
+    for name, data in source_files.items():
+        add(update + '/source/' + name, data)
+    for name in ['prepare_cross_fold_launch.py', 'prepare_bridge_update.py', 'prepare_completed_results.py',
+                 'CROSS-FOLD-V1-CLOSING-REVIEW.json', 'CROSS-FOLD-PREPARATION-V1-SOURCE-REVIEW.json',
+                 'pr112-merge-readback.json', 'pr112-checkpoint-readback.json',
+                 'weighted-v3-readback.json', 'weighted-v3-result-readback.json',
+                 'WEIGHTED-NETWORK-V3-RESULT-ANALYSIS.json', 'CROSS-EXTENSION-V1-RESULT-ANALYSIS.json']:
+        add(update + '/' + name, (ROOT / name).read_bytes())
+    status = {'recorded_at': datetime.now(timezone.utc).isoformat(), 'parent_expected': args.parent,
+              'kind': 'concrete_cross_auxiliary_assignment_extension_request', 'packet': packet,
+              'packet_manifest_sha256': args.packet_manifest_sha256, 'source_manifest_sha256': source_hash,
+              'required_modules': 8, 'required_reports': 87, 'retained_checked_reports': 74,
+              'new_concrete_fold_reports': 13, 'actual_weighted_success_run': 47286988679,
+              'actual_weighted_success_receipt_sha256': args.weighted_receipt_sha256,
+              'actual_generic_extension_success_run': 47280414298,
+              'actual_generic_extension_success_receipt_sha256': extension_hash,
+              'all_seven_previously_successful_sources_unchanged': True,
+              'new_hosted_result_observed': False, 'helper_check_passed': False,
+              'concrete_66_step_fold_checked': False,
+              'official_checked': False, 'full_root_accepted': False, 'publication_ready': False,
+              'state_control_or_target_lease_changed': False,
+              'interpretation': 'The exact frozen 13-theorem source constructs the concrete 66-gate auxiliary assignment '
+                                'and exact903-clause extension from inputsum3. All87 reports are required. '
+                                'This request does not establish the remaining20 networks, all physical meanings, '
+                                'complete kernel certificate, other budget orbits or full A214294 target.'}
+    add(update + '/STATUS.json', encoded(status))
+    manifest_path = update + '/MANIFEST.json'
+    add(manifest_path, encoded({'parent_expected': args.parent,
+        'files': [{'path': name, **meta(data)} for name, data in sorted(payload.items())],
+        'self_excluded': manifest_path, 'intended_all_paths_new': True,
+        'remote_path_absence_preflight_required': True}))
+    out.mkdir()
+    transport.mkdir()
+    entries, expected = [], []
+    for name, data in sorted(payload.items()):
+        path = out / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        entries.append({'path': name, 'mode': '100644', 'type': 'blob', 'content': data.decode('utf-8')})
+        expected.append({'path': name, 'mode': '100644', 'type': 'blob', **meta(data)})
+    serialized, chunks = json.dumps(entries, ensure_ascii=False), []
+    for index, start in enumerate(range(0, len(serialized), 500000)):
+        name = f'tree-text-{index:03d}.jsonpart'
+        (transport / name).write_text(serialized[start:start + 500000])
+        chunks.append(name)
+    index = {'parent_expected': args.parent, 'entries': len(entries), 'text_entries': len(entries),
+             'text_chunks': chunks, 'blobs': [], 'bytes': sum(row['bytes'] for row in expected),
+             'manifest_sha256': meta(payload[manifest_path])['sha256'],
+             'packet_manifest_sha256': args.packet_manifest_sha256,
+             'workflow_added': workflow, 'intended_all_paths_new': True,
+             'required_modules': 8, 'required_reports': 87}
+    (transport / 'index.json').write_bytes(encoded(index))
+    (transport / 'readback-expected.json').write_bytes(encoded(expected))
+    print(json.dumps({key: value for key, value in index.items() if key != 'text_chunks'}, indent=2))
+
+
+if __name__ == '__main__':
+    main()
