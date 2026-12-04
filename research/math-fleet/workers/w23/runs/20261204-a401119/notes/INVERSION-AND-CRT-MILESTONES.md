@@ -1,0 +1,3 @@
+# Two pending compiler checks
+
+The four modules staged in 66 now formulate and prove the sign obstruction from only a normalized inverse exponent on the base, a full square congruence and differential uniformity at most four. The last step uses the finite direction selector to show its involution is trivial and a generator of the norm-one circle to obtain the two possible residue signs. This is a complete source candidate, still awaiting a passing Lean receipt. Staged 65 separately tests integer CRT arithmetic, the 720 normalized lifts, inverse pairing, and unit density. It uses injective/disjoint lifts rather than quadratic deduplication; diagnostic limits are unchanged. Neither packet asserts the root theorem.
