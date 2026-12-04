@@ -1,0 +1,3 @@
+The explicit binary basis change has full rank 26 and preserves both defining polynomial relations. Independent replay passes the earlier extension-field certificates (8,187 norm, 27 sparse, 7,813 GF13 restricted residue collisions) in the polynomial field of the complete negative campaign. This is computational evidence, not a Lean receipt.
+
+Bracken27 has two targeted diagnostic13 repairs: explicit nonzero successor and removal of the redundant tactic combinator. The order-four Frobenius proof now elaborates. The standalone, uncompiled BrackenOrbit draft separates both the inverse-permutation orbit and the ordinary inverse. KasamiOrbit and KasamiGCD additions remain unverified. The registered upper classification is still open.
