@@ -151,3 +151,7 @@ Forty-three additional verified proper factors and cross-cell redundancy removal
 
 ## Grouped lift formalization
 The new `lifted-row` checker compiles the generic period and lifted-divisor argument and the first archived two-lift fiber (s = 232 mod 10080, Catalan shift 5). Results are pending; this does not yet certify all 91 holes or solve the root.
+
+
+## New direct test of the original conjecture
+Between two successive activations, take four disjoint residue classes mod 17160990, with 3963715 integers each. Every integer is tested for five odd prime residuals; all subthreshold targets must be fully enumerated and independently tested with trial division (distinct offsets and indexed counts distinguished). Source and complete phase selection in `search/activation-gap-2307t/`. No test outcome assumed.

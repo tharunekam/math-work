@@ -1,0 +1,29 @@
+name: W39 search four phases in the 2307-trillion activation gap
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-hou-zeng-activation-gap.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/activation-gap-2307t/selection.mjs
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/activation-gap-2307t/selection.json
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/activation-gap-2307t/run.py
+permissions:
+  contents: read
+jobs:
+  exact-search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Search and audit the four disjoint progressions
+        run: python3 -u research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/activation-gap-2307t/run.py results
+      - name: Preserve raw witness streams, samples and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-activation-gap-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          compression-level: 4
