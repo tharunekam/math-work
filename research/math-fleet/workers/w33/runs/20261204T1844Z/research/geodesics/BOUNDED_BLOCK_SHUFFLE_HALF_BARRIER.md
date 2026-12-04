@@ -259,6 +259,15 @@ count, not merely the average count over roots.
 
 ## Limits and comparison
 
+The edge-density question for this class is elementary. Whenever the
+largest block has size less than N, each direction i has a coordinate
+outside its block; toggling that coordinate reverses sigma_i. Exactly half
+the edges in every direction are therefore retained, so total density is
+exactly one half. This observation does not bound a chosen antipodal path
+count. The result proved above is the stronger uniform max-pair geodesic
+bound; these models are not being presented as unresolved density
+constructions.
+
 The proof resolves this particular proposed construction mechanism even
 though its graphs can have a quadratic number of even faces incident to a
 vertex. It uses the decomposition of the intrinsic sign dependence into

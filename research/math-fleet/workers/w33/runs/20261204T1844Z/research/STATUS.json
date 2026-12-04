@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T20:31:28.315976+00:00",
+  "recorded_at_utc": "2026-12-04T20:39:41.239868+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -106,6 +106,21 @@
       "kind": "invariant_law_dissociation_obstruction",
       "result": "An explicitly constructed translation-mixing C4-free infinite-cube law has random root empirical degree and correlated root edges, disproving an inference from full-group ergodicity to coordinate dissociation.",
       "verification": "Complete iid-gauge/vertex-mark construction and elementary L2 root moments reviewed. Example density is p²/2 below one half; it does not rule out a theorem specific to extremizers."
+    },
+    {
+      "kind": "sparse_dependency_max_path_bound",
+      "result": "Alternating intrinsic-sign models with average dependency degree o(√n) have maximum antipodal geodesic rate at most one half; o(n) exceptional coordinates are allowed under the stated remaining dependency budget.",
+      "verification": "Ordinary iid-window/witness-rank proof independently reviewed;50069witness maps,27300color assignments and4656conditional-window counts checked. Density for these parity models follows by a simpler coordinate toggle; this result concerns stronger maximum-path counts."
+    },
+    {
+      "kind": "odd_quotient_complexity",
+      "result": "An odd-face signing factoring through a linear quotient F2^n→F2^m requires m≥floor(n/2), and every kernel vector has weight0or1mod4.",
+      "verification": "Elementary anticommuting signed-permutation and trace-orthogonality argument reviewed; necessary conditions only, no Lean certificate or new unrestricted density bound."
+    },
+    {
+      "kind": "minimum_energy_oddness_incompatibility",
+      "result": "At132edges in Q6, minimum squared-degree energy is1096, whereas every odd-face graph has energy1104; no energy minimizer at that edge count is odd-face.",
+      "verification": "Published witness copied at immutable commit and independently checked for all2016common-neighbor pairs and all240faces. Integer degree inequality proves the fixed-count energy minimum. Global ex(Q6,C4)=132 is a separately attributed published result, not certified here."
     }
   ],
   "verifier": {
@@ -113,7 +128,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run9 passed the full odd-face density theorem. Packet10 checks weighted and uniform even-face perturbation bounds. Root remains unproved with1sorry.",
+    "status": "Run10 found2elaboration errors; packet11 fixes both and appends average-even-face density bounds. Previously verified odd-face theorem remains accepted. Root remains1sorry.",
     "official_checked": false,
     "attempts": [
       {
@@ -241,6 +256,20 @@
         "artifact_zip_sha256": "013758b3b76d865142bd0650c2424e0d187a663e3848207bdf601b7541522435",
         "receipt_path": "receipts/run-47417878812",
         "official_checked": false
+      },
+      {
+        "run_id": 47419478560,
+        "commit": "f85d08c8f2bb3876780fe5720eb66147940f7514",
+        "status": "exploratory_compile_failed",
+        "compile_exit_codes": [
+          1
+        ],
+        "allowed_axiom_audits": 0,
+        "artifact_id": 15886252030,
+        "artifact_zip_sha256": "5e814d610e74f952f5245071edcda655aebc7e4271d2fde91299656e8f857a66",
+        "receipt_path": "receipts/run-47419478560",
+        "official_checked": false,
+        "failure_scope": "Two elaboration errors: dependent conditional rewrite and additive inequality orientation. No declarations in the failed file are accepted by the audit policy."
       }
     ],
     "active_run": null

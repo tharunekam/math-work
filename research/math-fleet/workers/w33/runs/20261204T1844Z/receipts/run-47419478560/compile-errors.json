@@ -1,0 +1,36 @@
+[
+  {
+    "caption": "",
+    "data": "Tactic `rewrite` failed: motive is not type correct:\n  fun _a =>\n    (a + b) * f v * f (opposite v i j) ≤\n      (if False then 2 * f v ^ 2 else 0) + if i ≠ j ∧ _a = 1 then f v ^ 2 + f (opposite v i j) ^ 2 else 0\nError: Application type mismatch: The argument\n  Classical.propDecidable (evenPair s v i j)\nhas type\n  Decidable (evenPair s v i j)\nbut is expected to have type\n  Decidable (i ≠ j ∧ _a = 1)\nin the application\n  @ite ℝ (i ≠ j ∧ _a = 1) (Classical.propDecidable (evenPair s v i j))\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\ncase neg\nn : ℕ\ns : Fin n → Cube n → ℝ\nhsym : ∀ (i : Fin n) (v : Cube n), s i (flipCube v i) = s i v\nhsq : ∀ (i : Fin n) (v : Cube n), s i v ^ 2 = 1\nf : Cube n → ℝ\nv : Cube n\ni j : Fin n\nhij : ¬i = j\na : ℝ := s i v * s j (flipCube v i)\nb : ℝ := s j v * s i (flipCube v j)\nha : a ^ 2 = 1\nhb : b ^ 2 = 1\nhcomm : flipCube (flipCube v i) j = flipCube (flipCube v j) i\nhexpand :\n  f v * (signedFlip s i (signedFlip s j f) v + signedFlip s j (signedFlip s i f) v) = (a + b) * f v * f (opposite v i j)\nhprod : faceProduct s v i j = a * b\n⊢ (a + b) * f v * f (opposite v i j) ≤\n    (if False then 2 * f v ^ 2 else 0) + if i ≠ j ∧ faceProduct s v i j = 1 then f v ^ 2 + f (opposite v i j) ^ 2 else 0\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    Classical.propDecidable (evenPair s v i j)\n  has type\n    Decidable (evenPair s v i j)\n  but is expected to have type\n    Decidable (i ≠ j ∧ faceProduct s v i j = 1)\n  in the application\n    @ite ℝ (i ≠ j ∧ faceProduct s v i j = 1) (Classical.propDecidable (evenPair s v i j))",
+    "endPos": {
+      "column": 22,
+      "line": 481
+    },
+    "fileName": "FleetExplore_0.lean",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+      "column": 17,
+      "line": 481
+    },
+    "severity": "error"
+  },
+  {
+    "caption": "",
+    "data": "Application type mismatch: The argument\n  add_le_add_left hpairR ?m.283\nhas type\n  ↑(evenPairCount s v) + ?m.283 ≤ 2 * ↑E + ?m.283\nbut is expected to have type\n  ↑n + ↑(evenPairCount s v) ≤ ↑n + 2 * ↑E\nin the application\n  mul_le_mul_of_nonneg_right (add_le_add_left hpairR ?m.283)",
+    "endPos": {
+      "column": 65,
+      "line": 618
+    },
+    "fileName": "FleetExplore_0.lean",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+      "column": 39,
+      "line": 618
+    },
+    "severity": "error"
+  }
+]
