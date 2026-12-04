@@ -51,7 +51,7 @@ theorem additive_agreement_pair_bound {K : Type*} [Field K] [CharP K 2]
     _ ≤ ∑ _a ∈ T, D := Finset.sum_le_sum fun a ha =>
       (hcount a).trans (hD a (Finset.mem_erase.mp ha).1)
     _ = (Fintype.card K - 1) * D := by
-      simp [T, nsmul_eq_mul]
+      simp [T]
 
 theorem power_additive_agreement_sieve {n d : ℕ} (hn : 0 < n)
     (L : GaloisField 2 n →+ GaloisField 2 n) (s : Finset (GaloisField 2 n))
@@ -134,5 +134,17 @@ theorem frobenius_agreement_exclusion {n d : ℕ} (hn : 0 < n) (hd : d ≠ 0) (i
   have hs := frobenius_agreement_gcd_sieve hn hd i
   rw [h] at hs
   exact (Nat.not_lt_of_ge hs) hbig
+
+theorem agreement_sieve_dimension_twenty_eight : 666 ≤ diffUnif 28 12259273 := by
+  have h := frobenius_agreement_divisor_sieve (n := 28) (d := 12259273) (g := 422733)
+    (by decide) (by decide) 4 (by decide) (by decide)
+  change 178703612022 ≤ 268435455 * diffUnif 28 12259273 at h
+  omega
+
+theorem agreement_sieve_dimension_thirty_two : 66052 ≤ diffUnif 32 2155839359 := by
+  have h := frobenius_agreement_divisor_sieve (n := 32) (d := 2155839359) (g := 16843009)
+    (by decide) (by decide) 24 (by decide) (by decide)
+  change 283686969017090 ≤ 4294967295 * diffUnif 32 2155839359 at h
+  omega
 
 end MathFleet.W23.A401119

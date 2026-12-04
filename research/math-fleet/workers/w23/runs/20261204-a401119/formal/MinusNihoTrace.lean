@@ -3,24 +3,24 @@ import Mathlib
 
 namespace MathFleet.W23.A401119
 
-variable {K : Type*} [Field K] [CharP K 2]
+variable {K : Type*} [Field K]
 
 def minusNihoExponent (m t : ℕ) : ℕ := (2^m-1)*t-1
 
-theorem power_pred_div (s : ℕ) (hs : 0<s) (x : K) (hx : x≠0) :
+theorem power_pred_div (s : ℕ) (hs : 0 < s) (x : K) (hx : x≠0) :
     x^(s-1) = x^s/x := by
   apply (eq_div_iff hx).mpr
   rw [← pow_succ, Nat.sub_add_cancel hs]
 
-theorem minus_niho_power (m t : ℕ) (hm : 0<m) (ht : 0<t) (x : K) (hx : x≠0) :
+theorem minus_niho_power (m t : ℕ) (hm : 0 < m) (ht : 0 < t) (x : K) (hx : x≠0) :
     x^minusNihoExponent m t = ((x^(2^m))/x)^t / x := by
   have hq : 2 ≤ 2^m := Nat.pow_le_pow_right (by decide : 0 < 2) hm
   have hs : 0 < 2^m-1 := by omega
   unfold minusNihoExponent
   rw [power_pred_div _ (Nat.mul_pos hs ht) x hx, pow_mul,
-    power_pred_div _ (by omega : 0<2^m) x hx]
+    power_pred_div _ (by omega : 0 < 2^m) x hx]
 
-theorem minus_niho_on_subfield {m t : ℕ} (hm : 2≤m) (ht : 0<t) (x : K)
+theorem minus_niho_on_subfield {m t : ℕ} (hm : 2 ≤ m) (ht : 0 < t) (x : K)
     (hfix : x^(2^m)=x) : x^minusNihoExponent m t=x⁻¹ := by
   by_cases hx : x=0
   · subst x
@@ -33,6 +33,8 @@ theorem minus_niho_on_subfield {m t : ℕ} (hm : 2≤m) (ht : 0<t) (x : K)
     rw [zero_pow hd,inv_zero]
   · rw [minus_niho_power m t (by omega) ht x hx, hfix, div_self hx, one_pow, one_div]
 
+variable [CharP K 2]
+
 theorem trace_one_coordinate_nonzero (m : ℕ) (x : K) (htr : x^(2^m)=x+1) :
     x≠0 ∧ x+1≠0 := by
   constructor
@@ -42,7 +44,7 @@ theorem trace_one_coordinate_nonzero (m : ℕ) (x : K) (htr : x^(2^m)=x+1) :
     exact zero_ne_one htr
   · intro h
     have hx : x = 1 := CharTwo.add_eq_zero.mp h
-    rw [hx,one_pow,hx ▸ h] at htr
+    rw [h, hx, one_pow] at htr
     exact one_ne_zero htr
 
 theorem trace_one_conjugate (m : ℕ) (x : K) (htr : x^(2^m)=x+1) :
@@ -53,12 +55,14 @@ theorem trace_one_dickson_product (w : K) (hw : w≠0) (t : ℕ) :
     (w^2+1)*((w^2)^t + ((w^2)⁻¹)^t/(w^2)) =
       (w+w⁻¹)*(w^(2*t+1)+(w^(2*t+1))⁻¹) := by
   have hcomm : (w^2)^t = (w^t)^2 := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
-  rw [pow_succ, pow_mul, inv_pow, hcomm]
+  have he : w^(2*t+1) = (w^t)^2*w := by
+    rw [pow_succ w (2*t), pow_mul, hcomm]
+  simp only [he, inv_pow, hcomm]
   have ht : w^t≠0 := pow_ne_zero _ hw
-  field_simp
+  field_simp [hw, ht]
   <;> ring
 
-theorem trace_one_minus_niho_derivative {m t : ℕ} (hm : 0<m) (ht : 0<t) (x w : K)
+theorem trace_one_minus_niho_derivative {m t : ℕ} (hm : 0 < m) (ht : 0 < t) (x w : K)
     (htr : x^(2^m)=x+1) (hw : w^2=(x+1)/x) :
     (x+1)^minusNihoExponent m t+x^minusNihoExponent m t =
       (w+w⁻¹)*(w^(2*t+1)+(w^(2*t+1))⁻¹) := by
