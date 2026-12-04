@@ -5,11 +5,11 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-04T22:53:58Z",
+  "timestamp": "2026-12-04T23:06:59Z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "853bbe7097dc7c54502f3c9aa3e98cfb454cfed3",
+  "operations_claim_commit": "b6a9078cfa59739d14954e739fe865f66a89a55d",
   "generation": 1,
-  "expires_at": "2026-12-05T00:14:37Z",
+  "expires_at": "2026-12-05T00:34:41Z",
   "upstream_path": "proofs/Erdos241.erdos_241.lean",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "scope": "Full B3 asymptotic f(N,3) ~ N^(1/3), with repetitions allowed.",
@@ -41,11 +41,15 @@
     "ordered covers of six-tuples with a coordinate shared by the two signs",
     "conditional two-step recurrence and weighted-moment obstruction",
     "coordinate incidence and packing deficit identities",
-    "finite proper-block cover for the signed six-tuple energy"
+    "finite proper-block cover for the signed six-tuple energy",
+    "group signed-triple and doubled-image geometry",
+    "finite Fourier amplitude, Parseval and doubled-moment identities",
+    "cyclotomic invariance of Fourier zero modes under unit powers",
+    "packing covariance vectors and diagonal/mean deficit identities"
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Inspect the corrected 346-declaration request; continue toward the still-open coefficient-one asymptotic.",
+  "next_action": "Inspect the exact 364-declaration request and address direct proof errors. The original coefficient-one asymptotic remains open.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "fac77e3b29c9f8c4c8a709d546b297b212020981",
@@ -90,25 +94,32 @@
   },
   "pending_development_check": {
     "status": "requested_unverified",
-    "requested_at": "2026-12-04T22:53:58Z",
-    "module_count": 47,
-    "requested_declarations": 346,
-    "request_sha256": "cd6872fb0825654d994ce9f473addf6516f53fdec8dc36993a901000f4907dbe",
-    "new_modules": [],
+    "requested_at": "2026-12-04T23:06:59Z",
+    "module_count": 51,
+    "requested_declarations": 364,
+    "request_sha256": "09830951f278441990441ad58f69fd2b369264b09ad47153c227f7e8e4989ea0",
+    "new_modules": [
+      "W34RegionalMass",
+      "W34SignedCorrelation",
+      "W34SupportOverlap",
+      "W34SupportExpansion"
+    ],
     "driver_sha256": "a3adf16687f1ccf4784640ff33daea607dd86f0d4e1ccc661723f7b8b8ba6cf7",
     "source_sha256": {
-      "W34PackingVectors": "8f0d72019e2fb9d604b75c878be01a545d47ad5887b8dd5c0c576d0e7578cd95",
-      "W34GroupFourier": "164fd7ee58e271e15ce49b17bb50631a51065e78e2352250d19f9ea0e735c3d8",
-      "W34SignedPairCounts": "701420a5e300e9a8d8e4afa387ebc9be7f0eea84a9cbb2af8c26ec6663e57a4e",
-      "W34GroupSigned": "9eb6efee64c45643902f2d451065029431af2553027183fcd4c6935c77e6a7cd"
+      "W34SignedTransform": "6f28d2bc2edafce15e88f62979a92121379a9982c137966fdcb9d6c30eeae8f0",
+      "W34SignedPairCounts": "2725041570764287eb1c98bc17528f6356e4bf0fe3f8a654dc16fa72f5000bdb",
+      "W34GroupSigned": "6a714393441ebadebe6c7a205c4a315a230a45d412ef2733c3b826983dd970fc",
+      "W34RegionalMass": "be47f41a34a06a0505390aa426c3fe7d0b3741d8aa794128d80bcaa492d24d99",
+      "W34SignedCorrelation": "484b76c9fe2e42c5aa09a8ef2906869793e8de366345bcf943f706ebbb5679ab",
+      "W34SupportOverlap": "cb29a1fab4a5925b42267050f7f311629a25fe9b8dc16e6bb1fa376e9065c26a",
+      "W34SupportExpansion": "f80279023cd62c45f19c8d93784cc9844fe7d9a308657406737cf13945507aa5"
     },
     "repairs": [
-      "Use explicit Finset.mem_filter directions in the two SignedPairCounts tag equivalences.",
-      "Preserve the union-membership filtered finset when normalizing casts in PackingVectors and split the unnecessary focused tactic.",
-      "Transpose the two finite double sums explicitly in GroupFourier and narrow the Fintype assumptions.",
-      "Use explicit filter/product membership and multiset cancellation in GroupSigned; remove unused typeclass assumptions."
+      "Use filter_congr directly on the original filters in both SignedPairCounts tag branches, avoiding a transported decision instance.",
+      "Transpose the signed Fourier triple sum by three explicit finite-sum commutations, use one commutation for the doubled image, and remove an unused simp argument.",
+      "Omit the unused DecidableEq class from the already accepted GroupSigned.pair_sum_unique theorem."
     ],
-    "prior_failed_run_id": 47439684362,
+    "prior_failed_run_id": 47442226356,
     "upstream_prerequisite": "FormalConjectures.ErdosProblems.«241»",
     "prerequisite_scope": "Pinned definition import only; upstream admitted conjectures are not used as proofs.",
     "finite_energy_gap_candidate": "For a repeated-multiset B3 set A with 6 <= |A| and nonzero integer t, E6(A,t) < (2-1/5000)|A|^3 + 67|A|^2, and its non-strict consequence.",
@@ -116,25 +127,34 @@
     "packing_scope": "The full finite packing and energy-gap candidate remains unverified until the complete dependency chain passes. This receipt does not prove the original interval asymptotic.",
     "official_checked": false,
     "perfect_recurrence_scope": "Three conditional arithmetic and finite-sum obstructions. No Fourier, B3, or arithmetic-realization bridge is formalized by this module.",
-    "additional_scope": "The manifest retains all 346 candidate declarations. The prior 245 audited declarations and finite six-tuple cover are recorded in the original failed receipt. The remaining finite packing and odd-group conclusions, and especially the coefficient-one interval root, are not yet certified."
+    "additional_scope": "The new regional mass, signed-correlation, support-overlap and support-expansion statements are unverified candidates for this request. The previous run formally checked the finite Fourier identities, group signed geometry, unit-power vanishing behavior, and packing vectors, but not the complete odd-group or finite energy conclusions. The coefficient-one interval root and the written stationary/cyclic asymptotics remain outside the development receipt."
   },
   "latest_failed_development_check": {
     "status": "development_failed",
-    "commit": "ec7ccec418b5b72d7e81fe5de107ecb025cc5739",
-    "run_id": 47439684362,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47439684362",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47439684362/artifacts/15898497962",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47439684362/artifact/development-receipt.json",
-    "receipt_git_blob": "9134d8bf28110009097662ffd643c2ccf93f8779",
-    "receipt_sha256": "d21a5f76ad15293b5930ec6aae74d1bec439c0354dfde625d373f3b6e2310291",
+    "commit": "2ae47c3633221534afdfa9ea2171c2bf1198f4a5",
+    "run_id": 47442226356,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47442226356",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47442226356/artifacts/15899340067",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47442226356/artifact/development-receipt.json",
+    "receipt_git_blob": "6f237a51077b59e8b894cec492346d398fa0cb85",
+    "receipt_sha256": "c34f2d3bd552f1a27d3b2688e6f99533a76806fcc29735014df86db64719b32f",
     "requested_modules": 47,
     "requested_declarations": 346,
-    "passing_modules": 35,
-    "passed_declarations": 245,
+    "passing_modules": 39,
+    "passed_declarations": 290,
     "standard_axioms_only": true,
-    "empty_passing_compile_logs": true,
-    "empty_passing_compile_log_count": 35,
-    "style_warning_count": 0,
+    "empty_passing_compile_logs": false,
+    "empty_passing_compile_log_count": 38,
+    "style_warning_count": 1,
+    "style_warnings": [
+      {
+        "module": "W34GroupSigned",
+        "headers": [
+          "/home/runner/work/_temp/w34-lean-yi9fcw8i/W34GroupSigned.lean:191:0: warning: automatically included section variable(s) unused in theorem `W34GroupSigned.pair_sum_unique`:"
+        ],
+        "path": "module-43/compile.log"
+      }
+    ],
     "failed_modules": [
       {
         "module": "W34SignedPairCounts",
@@ -153,27 +173,11 @@
         "error": "compile exited 1"
       },
       {
-        "module": "W34PackingVectors",
-        "error": "compile exited 1"
-      },
-      {
         "module": "W34PackingGap",
         "error": "compile exited 1"
       },
       {
         "module": "W34EnergyGap",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34GroupFourier",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34GroupSigned",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34CyclotomicModes",
         "error": "compile exited 1"
       },
       {
@@ -187,30 +191,37 @@
     ],
     "directly_failed_modules": [
       "W34SignedPairCounts",
-      "W34PackingVectors",
-      "W34GroupFourier",
-      "W34GroupSigned"
+      "W34SignedTransform"
     ],
-    "dependent_import_failures": 8,
+    "dependent_import_failures": 6,
     "official_checked": false
   },
   "latest_partial_development_check": {
     "status": "partial_pass_with_overall_development_failure",
-    "commit": "ec7ccec418b5b72d7e81fe5de107ecb025cc5739",
-    "run_id": 47439684362,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47439684362",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47439684362/artifacts/15898497962",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47439684362/artifact/development-receipt.json",
-    "receipt_git_blob": "9134d8bf28110009097662ffd643c2ccf93f8779",
-    "receipt_sha256": "d21a5f76ad15293b5930ec6aae74d1bec439c0354dfde625d373f3b6e2310291",
+    "commit": "2ae47c3633221534afdfa9ea2171c2bf1198f4a5",
+    "run_id": 47442226356,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47442226356",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47442226356/artifacts/15899340067",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47442226356/artifact/development-receipt.json",
+    "receipt_git_blob": "6f237a51077b59e8b894cec492346d398fa0cb85",
+    "receipt_sha256": "c34f2d3bd552f1a27d3b2688e6f99533a76806fcc29735014df86db64719b32f",
     "requested_modules": 47,
     "requested_declarations": 346,
-    "passing_modules": 35,
-    "passed_declarations": 245,
+    "passing_modules": 39,
+    "passed_declarations": 290,
     "standard_axioms_only": true,
-    "empty_passing_compile_logs": true,
-    "empty_passing_compile_log_count": 35,
-    "style_warning_count": 0,
+    "empty_passing_compile_logs": false,
+    "empty_passing_compile_log_count": 38,
+    "style_warning_count": 1,
+    "style_warnings": [
+      {
+        "module": "W34GroupSigned",
+        "headers": [
+          "/home/runner/work/_temp/w34-lean-yi9fcw8i/W34GroupSigned.lean:191:0: warning: automatically included section variable(s) unused in theorem `W34GroupSigned.pair_sum_unique`:"
+        ],
+        "path": "module-43/compile.log"
+      }
+    ],
     "failed_modules": [
       {
         "module": "W34SignedPairCounts",
@@ -229,27 +240,11 @@
         "error": "compile exited 1"
       },
       {
-        "module": "W34PackingVectors",
-        "error": "compile exited 1"
-      },
-      {
         "module": "W34PackingGap",
         "error": "compile exited 1"
       },
       {
         "module": "W34EnergyGap",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34GroupFourier",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34GroupSigned",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34CyclotomicModes",
         "error": "compile exited 1"
       },
       {
@@ -263,11 +258,9 @@
     ],
     "directly_failed_modules": [
       "W34SignedPairCounts",
-      "W34PackingVectors",
-      "W34GroupFourier",
-      "W34GroupSigned"
+      "W34SignedTransform"
     ],
-    "dependent_import_failures": 8,
+    "dependent_import_failures": 6,
     "official_checked": false
   }
 }

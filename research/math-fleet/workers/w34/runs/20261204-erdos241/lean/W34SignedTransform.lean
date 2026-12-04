@@ -38,7 +38,7 @@ theorem sum_indicator_character (B : Finset G) (χ : AddChar G ℂ) :
       apply Finset.sum_congr rfl
       intro x _
       by_cases hx : x ∈ B <;> simp [indicator, hx]
-    _ = _ := by simp [← Finset.sum_filter, amplitude]
+    _ = _ := by simp [amplitude]
 
 theorem signed_fiber_transform (A : Finset G) (χ : AddChar G ℂ) :
     (∑ x : G, ((tripleFiber A x).card : ℂ) * χ x) =
@@ -48,6 +48,13 @@ theorem signed_fiber_transform (A : Finset G) (χ : AddChar G ℂ) :
   simp only [signedValue, amplitude, Finset.sum_product, sub_eq_add_neg,
     AddChar.map_add_eq_mul, AddChar.map_neg_eq_conj, map_sum,
     Finset.sum_mul, Finset.mul_sum]
+  calc
+    _ = ∑ y ∈ A, ∑ x ∈ A, ∑ z ∈ A, χ x * χ y * conj (χ z) := Finset.sum_comm
+    _ = ∑ y ∈ A, ∑ z ∈ A, ∑ x ∈ A, χ x * χ y * conj (χ z) := by
+      apply Finset.sum_congr rfl
+      intro y _
+      exact Finset.sum_comm
+    _ = _ := Finset.sum_comm
 
 theorem doubled_image_transform {A : Finset G} (hB3 : IsB3 A)
     (χ : AddChar G ℂ) :
@@ -57,6 +64,7 @@ theorem doubled_image_transform {A : Finset G} (hB3 : IsB3 A)
   rw [Finset.sum_image (doubled_sub_injOn hB3)]
   simp only [Finset.sum_product, sub_eq_add_neg, AddChar.map_add_eq_mul,
     AddChar.map_neg_eq_conj, AddChar.add_apply, map_sum, Finset.sum_mul, Finset.mul_sum]
+  exact Finset.sum_comm
 
 theorem signed_spectral_identity {A : Finset G} (hB3 : IsB3 A)
     (χ : AddChar G ℂ) :

@@ -187,6 +187,7 @@ theorem tripleFiber_eq_swaps
       apply mem_tripleFiber.mpr
       exact ⟨hb, ha, hc, by simpa only [add_comm b a] using hval⟩
 
+omit [DecidableEq G] in
 /-- Pair-sum uniqueness follows by padding with any member of A. -/
 theorem pair_sum_unique
     {A : Finset G} (hB3 : IsB3 A) {a b c x : G}
