@@ -1803,13 +1803,13 @@ theorem exists_integer_open_finite_normalization (A : Type) [CommRing A] [IsDoma
   obtain ⟨z, hz, n, f, hf, hfi⟩ := exists_integer_open_normalization A
   let D := MvPolynomial (Fin n) (Localization.Away z)
   let T := Localization.Away (z : A)
-  let : Algebra D T := f.toAlgebra
-  let : IsScalarTower ℤ D T := inferInstance
-  let : Algebra.FiniteType ℤ T := inferInstance
-  let : Algebra.FiniteType D T := Algebra.FiniteType.of_restrictScalars_finiteType ℤ D T
-  have hft : RingHom.FiniteType (A := D) (B := T) f := by
-    change Algebra.FiniteType D T
-    infer_instance
+  have hcomp : RingHom.FiniteType (A := ℤ) (B := T)
+      (f.comp (algebraMap ℤ D)) := by
+    rw [show f.comp (algebraMap ℤ D) = algebraMap ℤ T from Subsingleton.elim _ _]
+    exact RingHom.finiteType_algebraMap.mpr inferInstance
+  have hft : RingHom.FiniteType (A := D) (B := T) f :=
+    RingHom.FiniteType.of_comp_finiteType
+      (f := algebraMap ℤ D) (g := f) hcomp
   exact ⟨z, hz, n, f, hf, hfi.to_finite hft⟩
 
 end ProfiniteDomain.Components

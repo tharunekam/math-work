@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "status": "FAILED_RESEARCH_CHECK_NO_NEW_HELPERS_CREDITED",
+  "run_id": 47412002722,
+  "job_id": 145317690341,
+  "github_sha": "bd2ed08cbf0dc7f3b40ba5524014320a47a63535",
+  "source_sha256": "4a56ac190292a18b4dc6cb6a69dc9ce81c5e7a9b0f4736f3a23f75a613b15817",
+  "zip_sha256": "52f0d9405229d997f4ba5f89118717c585f5b597b663700abd4e1d250223a062",
+  "zip_bytes": 52794,
+  "manifest_entries_verified": 36,
+  "compiler_exit_code": 1,
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "elapsed_seconds": 26.835,
+  "timed_out": false,
+  "errors": [
+    {
+      "caption": "",
+      "data": "failed to synthesize instance of type class\n  IsScalarTower ℤ D T\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+      "endPos": {
+        "column": 88,
+        "line": 1809
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "lean.synthInstanceFailed._namedError",
+      "pos": {
+        "column": 34,
+        "line": 1809
+      },
+      "severity": "error"
+    }
+  ],
+  "warnings": [],
+  "source_excerpts": [
+    {
+      "line": 1809,
+      "source": "1804:   let D := MvPolynomial (Fin n) (Localization.Away z)\n1805:   let T := Localization.Away (z : A)\n1806:   let : Algebra D T := f.toAlgebra\n1807:   let : IsScalarTower ℤ D T := inferInstance\n1808:   let : Algebra.FiniteType ℤ T := inferInstance\n1809:   let : Algebra.FiniteType D T := Algebra.FiniteType.of_restrictScalars_finiteType ℤ D T\n1810:   have hft : RingHom.FiniteType (A := D) (B := T) f := by\n1811:     change Algebra.FiniteType D T\n1812:     infer_instance\n1813:   exact ⟨z, hz, n, f, hf, hfi.to_finite hft⟩\n1814: "
+    }
+  ],
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--pids-limit",
+    "512",
+    "--memory",
+    "6g",
+    "--user",
+    "1001:1001",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+    "-v",
+    "/usr:/usr:ro",
+    "-v",
+    "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+    "-v",
+    "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+    "-v",
+    "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+    "-v",
+    "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-integer-components:/probe:ro",
+    "-v",
+    "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+    "-e",
+    "LANG=C.UTF-8",
+    "-e",
+    "HOME=/tmp",
+    "-e",
+    "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+    "-w",
+    "/home/runner/work/math-work/math-work/formal",
+    "w29-lean-probe-rootfs:local",
+    "lake",
+    "env",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "lean",
+    "-j1",
+    "--json",
+    "/probe/probe.lean"
+  ]
+}
