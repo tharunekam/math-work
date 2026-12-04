@@ -4,7 +4,7 @@ on:
     branches: [research/math-fleet/w11]
     paths:
       - .github/workflows/w11-official-check.yml
-      - research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann/**
+      - research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann-attempt02/**
 permissions:
   contents: read
 concurrency:
@@ -25,7 +25,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/w11-official-check.yml
-            /research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann/
+            /research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann-attempt02/
       - name: Check out the pinned unmodified official checker
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -50,7 +50,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann-attempt02"
           bootstrap="$RUNNER_TEMP/w11-official-bootstrap"
           mkdir -p "$bootstrap"
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check | tee "$bootstrap/installer-check.log"
@@ -61,12 +61,12 @@ jobs:
       - name: Run the original checker and preserve its exact verdict
         shell: bash
         run: |
-          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann/verify.py" \
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann-attempt02/verify.py" \
             --evidence "$GITHUB_WORKSPACE/evidence" \
             --checker "$GITHUB_WORKSPACE/checker" \
             --formal "$GITHUB_WORKSPACE/formal" \
             --results "$GITHUB_WORKSPACE/results" \
-            --packet research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann
+            --packet research/math-fleet/workers/w11/runs/20261204-complete-proofs/mo344265-lindemann-attempt02
       - name: Preserve bootstrap logs and checksum all receipt files
         if: always()
         shell: bash

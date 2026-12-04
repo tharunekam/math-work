@@ -5,19 +5,26 @@
   "research_branch": "research/math-fleet/w11",
   "run_id": "w11-cbfd38c57a6f-20261204-complete-proofs",
   "started_at": "2026-12-04T00:11:50Z",
-  "updated_at": "2026-12-04T00:48:08Z",
+  "updated_at": "2026-12-04T00:53:31Z",
   "status": "checking_two_new_contributions_and_tracking_submission",
   "current_run_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs",
   "targets": [
     {
       "target_id": "mo-344265.R1.H1",
-      "status": "official_check_requested",
+      "status": "official_check_retry_after_four_API_repairs",
       "role": "checker",
-      "proof_sha256": "07976c5ce46ea33107f6ad4c80acabac3516fdf188306f441a01eadb80e165f9",
+      "proof_sha256": "823dcbe4011c7188e82d92e293fb615f9602114c0e522654db958c50cc538ba9",
       "public_lease_held": true,
       "private_lease_token_published": false,
       "parent_root_remaining": "mo-344265.R1.H2",
-      "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47238158858"
+      "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47238158858",
+      "attempt": 2,
+      "earlier_submission": {
+        "receipt_sequence": 10877,
+        "handle": "irreg",
+        "received_at": "2026-12-03T14:58:59.933Z"
+      },
+      "publication_status": "hold_earlier_signed_receipt_no_duplicate"
     },
     {
       "target_id": "oeis-a261176.R1.H2",
@@ -29,7 +36,8 @@
       "proof_sha256": "ed98a800dfa00b33a9d3bd3bf03983aaa6f59941a09b98a98b8c4315663dbd15",
       "public_lease_held": true,
       "private_lease_token_published": false,
-      "parent_root_remaining": "Order 11 original bound 429467; no root completion claimed"
+      "parent_root_remaining": "Order 11 original bound 429467; no root completion claimed",
+      "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47238814337"
     }
   ],
   "coordination": {
@@ -60,10 +68,20 @@
     }
   ],
   "research_candidate": {
-    "target_id": "oeis-a261177.R1.H2",
-    "status": "optimizing_explicit_order20_layout",
-    "target_cost": 51095165,
-    "archived_cost": 51093689,
-    "not_checked": true
-  }
+    "target_id": "oeis-a261176.R1.H2",
+    "status": "searching_missing_order11_witness",
+    "target_cost": 429467,
+    "archived_cost": 429647
+  },
+  "held_candidates": [
+    {
+      "target_id": "oeis-a261177.R1.H2",
+      "status": "complete_witness_recovered_static_lint_passes_not_official_checked",
+      "proof_sha256": "373211d07a01b4d73898981d2234b332aa64936dfff07a58f01ef5810bcaa60c",
+      "earlier_pr": "https://github.com/lefttosolve2/open-math-agents/pull/187543",
+      "by": "UberMetroid",
+      "publication_status": "hold_earlier_PR_no_duplicate",
+      "public_lease_held": false
+    }
+  ]
 }
