@@ -1,0 +1,3 @@
+# Cubic fixed-subfield obstruction
+
+For field endomorphisms S,T fixing E, write L(u)=u+Su+Tu, Q(u)=uSu+uTu+SuTu and f(x)=x(Sx)(Tx). Direct polarization gives D(x+cu)=D(x)+c[L(u)+L(x)L(u)+L(xu)]+c²Q(u), where D(x)=f(x+1)+f(x). Also Q(u)=f(u)L(1/u) for nonzero u. If L(1/u)=0 and v=L(u) is fixed by both endomorphisms, put x=v/u: L(x)=0, L(xu)=v and Q(u)=0. Thus D takes one value on x+Eu and its differential uniformity is at least |E|. The 16 ordinary declarations in staged 73 include the precise specialization to upstream differential uniformity. No general existence claim for u. Staged 74 corrects the field-model pilot; its exact first archived witness has an independent timer.
