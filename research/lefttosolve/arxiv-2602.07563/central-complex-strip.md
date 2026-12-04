@@ -6,7 +6,7 @@ Let \(Y=(mn/k)C\) for the minimum size-\(k\) matching cost \(C\) of the independ
 \]
 In particular an origin-centered rectangle of half-widths \(c(\log k)^2/(k\log\log k)\) in the real direction and \(c\sqrt{\log k/(k\log\log k)}\) in the imaginary direction is zero-free for an absolute \(c>0\). The conjecture on the full unit disk remains open.
 
-Use the previously proved [uniform cumulant and variance bounds](independent-review/growing-traces-and-uniform-clt.md),
+Use the previously proved [uniform cumulant and variance bounds](growing-traces-and-uniform-clt.md),
 \[
  k/8\le\sigma^2\le Vk,\qquad |\kappa_j(Y)|\le k[1000(j+1)]^{20j^2},
 \]

@@ -4,7 +4,7 @@ Write \(Y=(mn/k)C\) for the normalized exponential matching cost. There are abso
 \[
  E e^{t(Y-EY)}\le e^{Kkt^2}\qquad(|t|\le\delta,\ t\in\mathbb R).
 \]
-Combining this with the [quantitative cumulant bound](independent-review/growing-traces-and-uniform-clt.md) proves complex nonvanishing for
+Combining this with the [quantitative cumulant bound](growing-traces-and-uniform-clt.md) proves complex nonvanishing for
 \[
  |u|\le c\sqrt{\frac{\log k}{k\log\log k}}
 \]
@@ -65,6 +65,18 @@ In particular \(M(V)-EM(V)\) has log-MGF at most \(C_4kt^2\).
 The independent Bernoulli variables give \(E[e^{t(Q-M(V))}\mid V]\le e^{kt^2/8}\). The centered Gamma holding gives \(E[e^{t(T-Q)}\mid Q]\le e^{kt^2}\) for \(|t|\le1/4\). Applying the two conditional inequalities proves the claimed bound for \(T-ET\).
 
 Finally \(Y=Z-w_kT\) on the extended coupling. Cauchy–Schwarz with arguments \(2t\) and \(-2w_kt\) combines the two centered MGF bounds since \(w_k<2\). The argument gives an absolute admissible \(\delta=1/16\). For \(g=0\) or \(m\ge2k\) the direct estimate on \(Z=Y\) already applies.
+
+## A tail estimate for the physical cost
+
+Chernoff’s bound applied at both signs, with \(t=\min(x/(2Kk),\delta/2)\), gives
+\[
+ \Pr(|Y-EY|\ge x)\le 2\exp[-c_1\min(x^2/k,x)],\qquad x\ge0.
+\]
+The log-MGF estimate also extends to every real \(t<1\) as
+\[
+ \log E e^{t(Y-EY)}\le C k t^2/(1-\max(t,0)).
+\]
+For \(t\ge\delta\), use the pathwise Gamma domination from the preceding central-rectangle note: \(-2k\log(1-t)\le 2kt/(1-t)\le(2/\delta)kt^2/(1-t)\). For \(t\le-\delta\), use \(Y\ge0,\ EY\le2k\). On \(|t|\le\delta\) the centered estimate proved here applies.
 
 ## A complex disk
 
