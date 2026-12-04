@@ -1,0 +1,95 @@
+--- hosted-lean-pattern-prefix-v3/run_hosted.py
++++ hosted-lean-pattern-parity-v1/run_hosted.py
+@@ -37,9 +37,8 @@
+ MODULE_HASHES = {
+     "Geometry35": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+     "PhysicalSymmetry35Review": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+-    "PatternPrefixFReview": "7d5344b22b976ef0ec9a6cd6039bd5c8762bcc52fc4224792075d6b2f36aea0a",
+-    "PatternPrefixGReview": "44f4d5e5115adfa404bf68bf35dee526431ee620d5c15bac9af04d48bb69c887",
+-    "PatternPrefixHReview": "10d565835d3caf14ac13ea99a776069359216f95624f6403ef3edce865e588a0"
++    "PatternPrefixIReview": "d9f32242a337c2bfdc36ffe5f409e7358fe3e8964aeb6567c6daf9a29e151518",
++    "PatternPrefixJReview": "35fa5fd9b91e2b271cd78a5d6e1242f894609189530a5a8b28a14afabea798c8"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -49,23 +48,20 @@
+     "PhysicalSymmetry35Review": [
+         "Geometry35"
+     ],
+-    "PatternPrefixFReview": [
++    "PatternPrefixIReview": [
+         "PhysicalSymmetry35Review"
+     ],
+-    "PatternPrefixGReview": [
+-        "PhysicalSymmetry35Review"
+-    ],
+-    "PatternPrefixHReview": [
++    "PatternPrefixJReview": [
+         "PhysicalSymmetry35Review"
+     ]
+ }
+ ORIGINAL_MODULES = [
+     "Geometry35"
+ ]
+-PACKET_KIND = "hosted_pattern_prefix_diagnostics"
+-PACKET_REVISION = 3
+-THEOREM_COUNT = 98
+-NEW_THEOREM_COUNT = 38
++PACKET_KIND = "hosted_pattern_parity_comparison"
++PACKET_REVISION = 1
++THEOREM_COUNT = 68
++NEW_THEOREM_COUNT = 8
+ DEPENDENCY_THEOREM_COUNT = 60
+ ORIGINAL_PREFIX = "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/"
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+@@ -80,9 +76,8 @@
+ MODULE_SECONDS = {
+     "Geometry35": 480,
+     "PhysicalSymmetry35Review": 300,
+-    "PatternPrefixFReview": 180,
+-    "PatternPrefixGReview": 180,
+-    "PatternPrefixHReview": 180
++    "PatternPrefixIReview": 180,
++    "PatternPrefixJReview": 180
+ }
+ AUDIT_SECONDS = 180
+ COMPILE_SECONDS = 1500
+@@ -197,7 +192,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated Pattern prefix diagnostic v3 request")
++            "Expected the isolated Pattern parity comparison v1 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -224,7 +219,7 @@
+         require(policy["declared_theorems"] == module["declarations"], "Theorem inventory mismatch: " + name)
+         seen.extend(module["declarations"])
+     require(len(seen) == THEOREM_COUNT and len(set(seen)) == THEOREM_COUNT,
+-            "Expected exactly 98 distinct helper theorems")
++            "Expected exactly 68 distinct helper theorems")
+     require(sha(packet / "reference/pinned-statement.lean") == PINS["statement_sha256"], "Reference statement changed")
+     require(sha(packet / "reference/lake-manifest.json") == PINS["manifest_sha256"], "Reference manifest changed")
+     return data
+@@ -561,13 +556,13 @@
+                "compile_ledger": ledger, "evidence_commit": validation.get("evidence_commit"),
+                "request_sha256": sha(packet / "helper-request.json"), "source_sha256": MODULE_HASHES,
+                "limitations": [
+-    "Diagnostic prefix job only: success checks these three exact truncated sources and does not accept the full 26-report Pattern module or the complete 191-report bridge request.",
+-    "Prefix F retains eight facts through transposeIndex_no_fixed; G retains thirteen through pattern_bounds; H retains seventeen through representativeFlags_eq.",
+-    "The thirty-eight prefix report names under distinct namespaces are diagnostic bookkeeping, not additional full Pattern theorem credit.",
+-    "All prefixes preserve exact full V4 source bytes through their boundaries, including data, definitions, options and proof bodies; only diagnostic comments, namespace openings and report/end suffixes differ.",
+-    "The sixty dependency reports concern exact Geometry and PhysicalSymmetry sources accepted in the successful portion of actual full V6; all five modules and all 98 reports must pass this job.",
+-    "Actual full V6 and prior C/D/E receipts remain false. Cgroup events describe observed OOM increments; elapsed time does not identify an unobserved internal theorem or reduction.",
+-    "A partial audit never constitutes complete diagnostic acceptance. Full Pattern normalization, all 191 bridge reports and the official target remain separate requirements.",
++    "Diagnostic parity comparison only: success checks two exact four-report prefixes and does not accept the complete 26-report Pattern module or the 191-report bridge request.",
++    "Prefix I retains the full V4 proof through transposeRows_parity; J retains the separately reviewed full V5 candidate through the same statement. Neither prefix depends on the other.",
++    "The eight report names under distinct namespaces are diagnostic bookkeeping and provide zero additional full Pattern theorem credit.",
++    "The prefixes preserve exact source-specific bytes through their boundaries. The full candidate changes only the parity proof and historical status comment; retained data, definitions, public statements, imports and options match.",
++    "The sixty dependency reports concern exact Geometry and PhysicalSymmetry sources accepted in the successful portion of the actual failed Prefix V3 run; all four modules and all 68 reports must pass this request.",
++    "Actual Prefix V3 records three 180-second module timeouts with zero recorded memory-event counters. Earlier full V6 separately records a Pattern OOM kill. No internal theorem boundary or performance improvement is inferred.",
++    "A partial audit never constitutes complete diagnostic acceptance. The full 26 Pattern reports, all 191 bridge reports and the official target remain separate unaccepted requirements.",
+     "This job supplies no official target verdict, full root acceptance or publication intent."
+ ]}
+     save(results / "research-helper-receipt.json", receipt)

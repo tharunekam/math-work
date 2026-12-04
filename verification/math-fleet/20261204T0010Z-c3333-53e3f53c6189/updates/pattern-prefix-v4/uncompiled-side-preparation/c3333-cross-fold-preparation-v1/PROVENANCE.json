@@ -1,0 +1,188 @@
+{
+  "kind": "uncompiled_concrete_cross_network_auxiliary_extension_preparation",
+  "revision": 1,
+  "source": "CrossFold35Review.lean",
+  "source_bytes": 10994,
+  "source_sha256": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735",
+  "module": "CrossFold35Review",
+  "namespace": "Packing35.CrossFoldReview",
+  "imports": [
+    "CrossExtension35Review",
+    "WeightedNetwork35Review"
+  ],
+  "theorem_count": 13,
+  "theorems": [
+    "Packing35.CrossFoldReview.fresh_gate_support",
+    "Packing35.CrossFoldReview.extendGate_sound",
+    "Packing35.CrossFoldReview.gate_truth_preserved",
+    "Packing35.CrossFoldReview.extendGates_invariant",
+    "Packing35.CrossFoldReview.freshSequence_take",
+    "Packing35.CrossFoldReview.cross_allocation_certificate",
+    "Packing35.CrossFoldReview.cross_prefix_invariant",
+    "Packing35.CrossFoldReview.cross_extend_old",
+    "Packing35.CrossFoldReview.cross_extend_gates",
+    "Packing35.CrossFoldReview.cross_extend_input",
+    "Packing35.CrossFoldReview.cross_units_of_value_three",
+    "Packing35.CrossFoldReview.cross_extend_exact_three",
+    "Packing35.CrossFoldReview.cross_auxiliary_extension"
+  ],
+  "definitions": [
+    "gateIdsBelow",
+    "freshGate",
+    "freshSequence",
+    "extendGate",
+    "extendGates",
+    "crossPrefix",
+    "crossExtend"
+  ],
+  "pinned_sources": [
+    {
+      "path": "c3333-cross-extension-preparation-v2/MANIFEST.json",
+      "bytes": 2616,
+      "sha256": "62701b5064947a12dfdd1e80630733fd7f8f377a455e69e40fdf27987a9513b9"
+    },
+    {
+      "path": "c3333-cross-extension-preparation-v2/CrossExtension35Review.lean",
+      "bytes": 6588,
+      "sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc"
+    },
+    {
+      "path": "CROSS-EXTENSION-PREPARATION-V2-SOURCE-REVIEW.json",
+      "bytes": 6111,
+      "sha256": "d508aa57e66bfbe2e31d566a9907f1336d523b3ce1008508c1021868746329cf"
+    },
+    {
+      "path": "c3333-weighted-network-review-v2/MANIFEST.json",
+      "bytes": 5572,
+      "sha256": "534ad23412b23dd96f76262e378d319f5ebdaafa72da524ad41b01319c8cda6b"
+    },
+    {
+      "path": "c3333-weighted-network-review-v2/WeightedNetwork35Review.lean",
+      "bytes": 84239,
+      "sha256": "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730"
+    },
+    {
+      "path": "c3333-weighted-network-review-v2/cross-gates.jsonl",
+      "bytes": 20367,
+      "sha256": "c5769e337b87690f1f51a5292246afab30b1471190c950618ccbd662fb4ea098"
+    },
+    {
+      "path": "c3333-weighted-network-review-v2/cross-network.json",
+      "bytes": 13904,
+      "sha256": "b55cd85e99bf53e23f165320f32606132129cf4bd31b334a3a76438db8dc9544"
+    },
+    {
+      "path": "c3333-weighted-network-review-v2/cross-clause-block.cnf",
+      "bytes": 19331,
+      "sha256": "dc87820bd968b9aa16b1a383e68e5ad6ce463642645404636503915e6be778fc"
+    },
+    {
+      "path": "c3333-counter-network-review/gates.jsonl",
+      "bytes": 321187,
+      "sha256": "5d3f7906d3111ef4c16cb5a087dbdf523626833ee9c5a5b75b0dd6233cdc187f"
+    },
+    {
+      "path": "c3333-signed-gate-assembly-review-v2/SignedGateAssembly35Review.lean",
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
+    },
+    {
+      "path": "c3333-weighted-network-review-v2/reference/actual-signed-v2-receipt.json",
+      "bytes": 21307,
+      "sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8"
+    },
+    {
+      "path": "c3333-weighted-network-review-v2/reference/actual-weighted-v1-failure-receipt.json",
+      "bytes": 75911,
+      "sha256": "113815e1f53cf1d13b117bfdf95d81ba2cf6f0eabb4e3a15c474e3900f142258"
+    },
+    {
+      "path": "bridge-observations/47278861761/recovered/research-helper-receipt.json",
+      "bytes": 23772,
+      "sha256": "d2fa6a3c7d1eac358769735961eafaa38e14350ce306a7ec28f9d460d09f32aa"
+    },
+    {
+      "path": "bridge-observations/47278861761/artifact-integrity.json",
+      "bytes": 11180,
+      "sha256": "512a735f664a3783ac4f84c0be8c7a29a5fb8c11f3ffb955fe578669b836c298"
+    },
+    {
+      "path": "CROSS-FOLD-PREPARATION-V1-SOURCE-REVIEW.json",
+      "bytes": 10237,
+      "sha256": "3baf9bc08dafd639fcb6b7c95a13b98057f9257dd1756d2f5c8b46a1d7a74e81"
+    }
+  ],
+  "actual_successful_signed_dependency_run": 47267141299,
+  "actual_successful_signed_modules": 5,
+  "actual_successful_signed_reports": 54,
+  "actual_failed_weighted_v1_run": 47276293475,
+  "actual_failed_weighted_v1_commit": "f1880e92b3cf549c1e68fd2dd20cb25f9625646b",
+  "actual_failed_weighted_v1_error_entries": 101,
+  "status": "INDEPENDENT_SOURCE_REVIEW_ONLY_UNCOMPILED",
+  "imported_extension_v2_status": "INDEPENDENT_SOURCE_REVIEW_ONLY_NOT_KERNEL_CHECKED",
+  "imported_weighted_v2_status": "ACTUAL_HOSTED_OOM_FAILURE",
+  "actual_gate_count": 66,
+  "saved_gate_clause_count": 896,
+  "unit_clause_count": 7,
+  "exact_total_clause_count": 903,
+  "input_occurrences": 69,
+  "boundary_ids": [
+    1082,
+    1150
+  ],
+  "preserved_old_id_bound": 9150,
+  "fresh_ids": [
+    9151,
+    9282
+  ],
+  "level_gate_counts": [
+    34,
+    17,
+    8,
+    4,
+    2,
+    1
+  ],
+  "actual_output_ids_low_to_high": [
+    9217,
+    9251,
+    9267,
+    9275,
+    9279,
+    9281,
+    9282
+  ],
+  "deterministic_66_step_fold_present_as_source": true,
+  "all_prefix_invariant_present_as_source": true,
+  "finite_freshness_certificate_present_as_source": true,
+  "gate_and_cnf_data_copied_or_modified": false,
+  "repeated_and_complemented_inputs_permitted": true,
+  "global_conservation_assumed_as_a_premise": false,
+  "auxiliary_assignment_supplied_as_a_premise": false,
+  "gate_satisfaction_supplied_as_a_premise": false,
+  "original_boundary_input_sum_equals_three_is_main_theorem_premise": true,
+  "source_independently_reviewed": true,
+  "allocation_certificate_kernel_checked": false,
+  "new_modules_kernel_checked": false,
+  "weighted_source_result_assumed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "lean_executed": false,
+  "network_accessed": false,
+  "solver_used": false,
+  "sampled_assignments": false,
+  "state_control_or_target_lease_changed": false,
+  "remaining_gates": [
+    "Actual successful nine-report compilation of exact CrossExtension35Review V2.",
+    "Actual successful eleven-report compilation of the full weighted source; its V2 OOM failure does not identify an internal boundary.",
+    "Actual thirteen-report compilation and acceptable axiom audit of this exact CrossFold35Review source.",
+    "Elaboration and resource behavior of the finite freshness proof and source tactics."
+  ],
+  "actual_failed_weighted_v2_run": 47278861761,
+  "actual_failed_weighted_v2_commit": "59aef16cf812f8cc2c9683643b30ae83f4a2c7fe",
+  "actual_failed_weighted_v2_exit_code": -9,
+  "actual_failed_weighted_v2_elapsed_seconds": 214.57228691699999,
+  "actual_failed_weighted_v2_oom_kill_delta": 1,
+  "internal_oom_boundary_inferred": false
+}

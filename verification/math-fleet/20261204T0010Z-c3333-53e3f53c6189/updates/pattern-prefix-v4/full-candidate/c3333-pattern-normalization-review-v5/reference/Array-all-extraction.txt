@@ -1,0 +1,16 @@
+@[simp] theorem all_eq_true {p : α → Bool} {as : Array α} :
+    as.all p = true ↔ ∀ (i : Nat) (_ : i < as.size), p as[i] := by
+  simp [all_iff_forall]
+
+@[simp] theorem all_eq_false {p : α → Bool} {as : Array α} :
+    as.all p = false ↔ ∃ (i : Nat) (_ : i < as.size), ¬p as[i] := by
+  rw [Bool.eq_false_iff, Ne, all_eq_true]
+  simp
+
+@[simp, grind =] theorem all_toList {p : α → Bool} {as : Array α} : as.toList.all p = as.all p := by
+  rw [Bool.eq_iff_iff, all_eq_true, List.all_eq_true]
+  simp only [List.mem_iff_getElem, getElem_toList]
+  constructor
+  · intro w i h
+    exact w as[i] ⟨i, h, getElem_toList h⟩
+  · rintro w x ⟨i, h, rfl⟩
