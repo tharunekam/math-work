@@ -22,7 +22,9 @@
     "OrientedBudgetAxiomGuard.lean",
     "MixedGainCountingAxiomGuard.lean",
     "LossOrientationCountingAxiomGuard.lean",
-    "TwoSupportBudgetAxiomGuard.lean"
+    "TwoSupportBudgetAxiomGuard.lean",
+    "CrossPairBudgetAxiomGuard.lean",
+    "ZeroSupportReductionAxiomGuard.lean"
   ],
   "compile_modules": [
     "C4IndependentCounting.lean",
@@ -47,7 +49,9 @@
     "C4OrientedBudget.lean",
     "C4MixedGainCounting.lean",
     "C4LossOrientationCounting.lean",
-    "C4TwoSupportBudget.lean"
+    "C4TwoSupportBudget.lean",
+    "C4CrossPairBudget.lean",
+    "C4ZeroSupportReduction.lean"
   ],
   "declarations": [
     "Erdos159Research.cycleFour_contained_of_edges",
@@ -156,7 +160,22 @@
     "Erdos159Research.privateLossOrientations_adj",
     "Erdos159Research.private_loss_oriented_budget",
     "Erdos159Research.far_two_support_representatives_adj",
-    "Erdos159Research.far_two_support_weighted_bound"
+    "Erdos159Research.far_two_support_weighted_bound",
+    "Erdos159Research.mem_crossNeighborPairs",
+    "Erdos159Research.crossNeighborPairs_card",
+    "Erdos159Research.crossNeighborPairs_pairwiseDisjoint",
+    "Erdos159Research.cross_neighbor_product_sum_le",
+    "Erdos159Research.cross_neighbor_product_lower_mul_card_le",
+    "Erdos159Research.cross_neighbor_two_thresholds",
+    "Erdos159Research.cross_neighbor_high_trace_twice_card_le",
+    "Erdos159Research.cross_neighbor_mixed_weighted_card_le",
+    "Erdos159Research.independent_anticomplete_card_le_sdiff",
+    "Erdos159Research.mem_zeroSupportResidual",
+    "Erdos159Research.sdiff_subset_zeroSupportResidual",
+    "Erdos159Research.zeroSupportResidual_independent_card_le",
+    "Erdos159Research.zeroSupportResidual_exists_maximum",
+    "Erdos159Research.zeroSupportResidual_indepNum",
+    "Erdos159Research.outside_mem_zeroSupportResidual_iff"
   ],
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
@@ -335,20 +354,36 @@
       "sha256": "6ec2b02efef09a5e5acba392712e75a7afc969e0d60c5b43faae6ce2d21b1c41"
     },
     {
-      "file": "C4PrivateLoss.lean",
-      "sha256": "41e0bf101e5eea400ce2015e7f1cd1519008b246ff423874e15c0b1e8fea867b"
-    },
-    {
-      "file": "PrivateLossAxiomGuard.lean",
-      "sha256": "50b847d05b103eabdaf5c86efae371fa22713a238ef2076cdbbc87837308afe6"
-    },
-    {
       "file": "C4TwoSupportBudget.lean",
       "sha256": "57a23145636dd4cfbb2a15f54cc0eb1c502a6765a887c6e9d948efd5059b6370"
     },
     {
       "file": "TwoSupportBudgetAxiomGuard.lean",
       "sha256": "7b436ae215014685901eabf4bfff68b7ed7fe4dee4a2cf2c00f1dd8a0c92102e"
+    },
+    {
+      "file": "C4PrivateLoss.lean",
+      "sha256": "7c10c527242a3a193866bac2b529ab3621b1127b9d9be25d9035544fc759ff44"
+    },
+    {
+      "file": "PrivateLossAxiomGuard.lean",
+      "sha256": "50b847d05b103eabdaf5c86efae371fa22713a238ef2076cdbbc87837308afe6"
+    },
+    {
+      "file": "C4CrossPairBudget.lean",
+      "sha256": "dad628495483c7766d44f488223b68d5beb3e87d505ba48cb1db8636a88ea2ed"
+    },
+    {
+      "file": "CrossPairBudgetAxiomGuard.lean",
+      "sha256": "ecba45c5146b96e54d0b7e8890aa32f579a88a9cc2dcf3e319e6642e2be2aaf7"
+    },
+    {
+      "file": "C4ZeroSupportReduction.lean",
+      "sha256": "6f988baf388ec3600df94d6653499b5e7853864c3fd28055122df8d7e23ab6d2"
+    },
+    {
+      "file": "ZeroSupportReductionAxiomGuard.lean",
+      "sha256": "9e0a263621d1a5c01ef65530ae29c6dd40e19022f45b7ec4b1a6ce83f13a7257"
     }
   ]
 }

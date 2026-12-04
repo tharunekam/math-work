@@ -43,8 +43,13 @@ theorem mem_privateSwapGains [DecidableEq V] {I : Finset V} {v x u : V}
   classical
   have hux : u ∈ I → u ≠ x := fun hu heq => hx (heq ▸ hu)
   simp only [privateSwapGains, Finset.mem_sdiff, Finset.mem_erase,
-    mem_positivePrivateRoots, Finset.mem_insert]
-  tauto
+    mem_positivePrivateRoots, PrivateNeighbor, Finset.mem_insert]
+  constructor
+  · rintro ⟨⟨hne, hsurvive, hnew⟩, hnotold⟩
+    obtain ⟨huv, hu⟩ := hsurvive.resolve_left hne
+    exact ⟨⟨huv, hu⟩, fun hold => hnotold ⟨huv, hu, hold⟩, hnew⟩
+  · rintro ⟨⟨huv, hu⟩, hzero, hnew⟩
+    exact ⟨⟨hux hu, Or.inr ⟨huv, hu⟩, hnew⟩, fun h => hzero h.2.2⟩
 
 theorem mem_privateSwapLosses [DecidableEq V] {I : Finset V} {v x u : V}
     (hx : x ∉ I) :
@@ -54,8 +59,12 @@ theorem mem_privateSwapLosses [DecidableEq V] {I : Finset V} {v x u : V}
   classical
   have hux : u ∈ I → u ≠ x := fun hu heq => hx (heq ▸ hu)
   simp only [privateSwapLosses, Finset.mem_sdiff, Finset.mem_erase,
-    mem_positivePrivateRoots, Finset.mem_insert]
-  tauto
+    mem_positivePrivateRoots, PrivateNeighbor, Finset.mem_insert]
+  constructor
+  · rintro ⟨⟨huv, hu, hold⟩, hnotnew⟩
+    exact ⟨⟨huv, hu⟩, hold, fun h => hnotnew ⟨hux hu, Or.inr ⟨huv, hu⟩, h⟩⟩
+  · rintro ⟨⟨huv, hu⟩, hold, hzero⟩
+    exact ⟨⟨huv, hu, hold⟩, fun h => hzero h.2.2⟩
 
 /-- All hypotheses for a private swap are discharged before using optimality. -/
 theorem privateSwapGains_card_le_losses [Finite V] {I : Finset V}

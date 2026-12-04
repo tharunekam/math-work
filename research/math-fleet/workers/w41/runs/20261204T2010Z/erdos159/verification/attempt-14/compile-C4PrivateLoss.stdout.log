@@ -1,0 +1,24 @@
+/tmp/erdos159-helper-pmad4h7r/C4PrivateLoss.lean:47:2: error: Tactic `tauto` failed
+
+V : Type u
+G : SimpleGraph V
+inst✝ : DecidableEq V
+I : Finset V
+v x u : V
+hx : x ∉ I
+hux : u ∈ I → u ≠ x
+⊢ (u ≠ x ∧ (u = x ∨ u ≠ v ∧ u ∈ I) ∧ ∃ x_1, PrivateNeighbor G (insert x (I.erase v)) u x_1) ∧
+      ¬(u ≠ v ∧ u ∈ I ∧ ∃ x, PrivateNeighbor G I u x) ↔
+    (u ≠ v ∧ u ∈ I) ∧ (¬∃ x, PrivateNeighbor G I u x) ∧ ∃ q, PrivateNeighbor G (insert x (I.erase v)) u q
+/tmp/erdos159-helper-pmad4h7r/C4PrivateLoss.lean:58:2: error: Tactic `tauto` failed
+
+V : Type u
+G : SimpleGraph V
+inst✝ : DecidableEq V
+I : Finset V
+v x u : V
+hx : x ∉ I
+hux : u ∈ I → u ≠ x
+⊢ (u ≠ v ∧ u ∈ I ∧ ∃ x, PrivateNeighbor G I u x) ∧
+      ¬(u ≠ x ∧ (u = x ∨ u ≠ v ∧ u ∈ I) ∧ ∃ x_1, PrivateNeighbor G (insert x (I.erase v)) u x_1) ↔
+    (u ≠ v ∧ u ∈ I) ∧ (∃ x, PrivateNeighbor G I u x) ∧ ¬∃ q, PrivateNeighbor G (insert x (I.erase v)) u q
