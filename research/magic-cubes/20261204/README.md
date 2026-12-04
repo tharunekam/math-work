@@ -1,4 +1,4 @@
-# Nine distinct positive cubes: research checkpoint 4
+# Nine distinct positive cubes: research checkpoint 5
 
 **The full target remains unsolved in this work.** We have no nine-positive-distinct witness, no unrestricted impossibility proof, no root Lean acceptance, no root submission, and no upstream landing for this target. The auxiliary theorems below are complete within their stated scope; none is a solution of the original problem.
 
@@ -9,14 +9,14 @@ Exact target: `MagicSquares.exists_semi_magic_square_cubes`. Find a 3×3 array o
 - Public claim: https://github.com/tharunekam/math-work/issues/57
 - Site target: https://lefttosolve.com/p/MagicSquares.exists_semi_magic_square_cubes
 - Owned research branch: `research/math-fleet/cube-square-20261204` in `tharunekam/math-work`.
-- Public notes: 1163361 (claim), 1165810 (singular case), 1170726 (rank-one family obstruction).
+- Public notes: 1163361 (claim), 1165810 (singular case), 1170726 (rank-one family obstruction), 1176372 (checkpoint-4 necessary conditions).
 - `CHECKPOINT.json` records the exact files, byte lengths and SHA-256 hashes.
 - `STATE.json` records actual completion and run ownership. `CHECKER_STATUS.json` distinguishes ordinary mathematics and external computations from an official Lean receipt.
 - `CONTINUATION.md` supplies the precise next research directions and acceptance path. A dedicated hourly continuation task is enabled, with its first scheduled check at December 3, 2026, 9:15 p.m. America/Chicago. It checks live ownership before beginning work and does not duplicate the other sessions.
 
 The historical €1,000 and champagne offer is Main Enigma 3 in https://plus.maths.org/os/latestnews/may-aug10/magic/index . Present payment terms have not been reconfirmed. Boyer's source statement is also at https://www.primepuzzles.net/puzzles/puzz_412.htm .
 
-This branch preserves the separate w06/MSE69180 run and all other claims. The previously complete MO485909 proof remains in its existing signed publisher lane. Both of its exact file receipts were still queued, with no rejection or landing recorded, at the 2026-12-04 02:07 UTC read. That is separate from this unsolved cube problem; no competing submission was made.
+This branch preserves the separate w06/MSE69180 run and all other claims. The previously complete MO485909 proof remains in its existing signed publisher lane. Both of its exact file receipts were still queued, with no rejection or landing recorded, at the 2026-12-04 02:42 UTC read. That is separate from this unsolved cube problem; no competing submission was made.
 
 ## Exact construction criterion
 
@@ -38,9 +38,25 @@ Then the nine roots `t^j C_(i+2-j)` have additive cubes `A t^(3j)+B t^(3i+6)`. A
 
 ### Necessary condition on every hypothetical full grid
 
-Choose a normalized axis root r of maximal rational height among the four axis roots. On `X^3+Y^3=r^3-1`, the pivot `(r,-1)` and both opposite-axis neighbors cannot lie in a cyclic subgroup whose pivot index is one, two or three. Consequently the rational elliptic curve must have rank at least two, or its rank-one full-group pivot must be at least four times a generator, up to sign.
+Choose a normalized axis root r of maximal rational height among the four axis roots. On `X^3+Y^3=r^3-1`, the pivot `(r,-1)` and both opposite-axis neighbors cannot lie in a cyclic subgroup whose pivot index is less than eight. Consequently its elliptic curve has rank at least two, or its full rank-one pivot is at least eight times a generator, up to sign.
 
-The canonical-height estimate gives `n^2<=2k^2+4` for smaller-height neighbors. The k=1 case uses exact doubling formulas; k=2 uses a strict rational-function inequality. For k=3, local gcd bounds and real polynomial bounds force the generator's height to at most eight, followed by an exact complete census. The independent review reconstructs the group maps directly, checks both projective p-adic charts, and substitutes separate real estimates for the original Bernstein bounds. This is an unbounded necessary condition on the full target, not a nonexistence theorem. See `global/full_grid_obstructions.md` and the independent `algebra/full_grid_index_audit.*` records.
+The height inequality `n^2<=2k^2+4`, exact real order arguments, local gcd bounds and independently derived polynomial estimates prove the exclusions for indices one through seven. The forced generator-height bounds at indices five, six and seven are respectively two, one and three; the resulting complete signed censuses have no eligible pivot with two neighbors. A half-index neighbor is impossible at any ambient rank, with the elementary rectangle certificate `z(s-r)=s`, which forces `H(s)>H(r)`. See `global2/first_possible_index.md`, `global2/half_index.md`, and `algebra2/first_indices_prime_audit.md`.
+
+**The local index-eight threshold is sharp.** Exact rank-one curves with parameters 1519 and 316 supply six distinct positive roots with full pivot indices eight and nine, respectively, and the pivot really has the greatest axis height. The larger earlier index-sixteen control has the same property. Independently reviewed prime-twist arguments give infinitely many examples at fixed full index eight and at fixed full index nine. These are six-root configurations, not complete grids. A future proof cannot exclude every higher-index rank-one direction using only this local two-neighbor information.
+
+For each of the three explicit controls, both opposite curves have saturated rank-two known subgroups. Exact height forms and independent finite-group certificates show that an extension retaining the chosen pivot as a maximal-height axis would require rank at least three on both opposite curves. Higher-height extensions are not excluded. See `global2/missing_corner.md`, `global2/low_index_families.md`, and the separate audits in `algebra2`.
+
+### A positive seed with a fully certified rank-six weighted group
+
+The three pairs `(2,15), (9,16), (33,34)` share cube difference 3367. Their weighted curve has cube-free parameter `d=4222483867=7*19*31*61*103*163`, with minimal model
+
+    y^2+y = x^3 + 4457342501768818422.
+
+It has **unconditional rank six**, rational torsion of order three, and a completely certified free basis. In addition to fresh PARI and eclib records, an independent 7-by-6 cubic-character matrix gives rank upper bound six by algebraic 3-isogeny descent; six independent points attain it. Independent modular certificates cover every prime up to the saturation bound 2077. No analytic-rank conjecture, BSD or GRH is needed for this rank assertion.
+
+All eligible descent classes are represented by a full kernel of index nine in the free lattice; the torsion coefficient is fixed. The exact search of its entire coefficient box `[-28,28]^6` tested **34,296,447,249** vectors at 46 primes and retained only the pivot and two original columns. A separate moving-pivot search across all five descent symmetry types, with reduced coefficients in `[-2,2]^6`, tested **1,220,593,752** ordered differences. Its 97 potential pair collisions gave 96 noncubes and the original positive six-root pair; there was no compatible triple. These remain finite exclusions.
+
+Read `highrank/seed-3367.md`, the exact source/input/output files, and `algebra2/rank_six_audit.md`. The new higher-rank search is a direct attack on the full ninth-cube condition. Neither its rank certificate nor its finite searches are a root solution.
 
 ### The singular auxiliary equation is completely solved
 
@@ -54,9 +70,15 @@ For a nonconstant rational weight v(s), put `D=v(1-v)` and `E'_D:Y^2=X^3+16D^2`.
 
 For degree-two weights, a Galois-module bound excludes the generic case where all three fibers above 0,1,infinity remain irreducible over Q(sqrt(-3)). A special quadratic weight has an exact saturated rank-two basis. It admits no third independent section whose ordinate is still degree two, and every nonpivot column in any compatible pair has degree at least eight. These statements have a fresh independent audit, including isogenies divisible by three, every ramified/infinite valuation, and the affine automorphism argument. See `elliptic/quadratic-weight.md`, `elliptic/three-quadratic-sections.md`, `elliptic/quadratic-weight-degree-five.md`, and `review/quadratic-audit.md`.
 
+A stronger classification now determines every quadratic weight with a second independent rational section of degree two. With six simple branch points, the two sections form a saturated free rank-two basis, whether the associated involutions commute or do not commute. No section of arbitrarily high degree adds a third independent direction. The proof covers the exceptional conic parameter -1, the regular-hexagon case and its rational twist. Numerical specializations may still have greater rank. See `highrank/commuting-conic.md`, `highrank/noncommuting-quadratics.md`, and their independent `algebra2` audits.
+
+A separate theorem on abelian parameter varieties shows that a cube ratio `(b(S)-b(P))/(b(T)-b(P))` for three distinct nonconstant elliptic quotient functions forces their map differentials to be proportional. This excludes independent-direction constructions on the entire universal two-parameter conic cover, including finite étale isogeny covers. It leaves one-parameter subvarieties and isolated rational specializations. See `highrank/abelian-base.md` and `algebra2/abelian_base_audit.md`.
+
 For a fixed positive taxicab rectangle whose two axis-gap cube classes differ, a nondegenerate varying completion cannot be parametrized by a curve of genus at most two. The proof excludes congruent full prime-torsion modules in the two elliptic isogeny classes and the required genus-two gluing. Equal gap classes and isolated rational completions remain open. See `algebra/unequal_gap_low_genus.md`.
 
 ### Complete height exclusions for the five-cube construction
+
+The independent integer certificates in `root/fixed_ratio_selmer.py` and its transcript also confirm every numerical rank-one hypothesis for the eighteen ratios by algebraic 3-isogeny descent.
 
 The reciprocal construction has no nondegenerate section over its natural rational parameter: both generic Mordell–Weil groups are fully determined and an exact Lattès-map argument closes every pair of multiples. This leaves rational specializations and new sections after base change.
 
@@ -74,6 +96,7 @@ A uniform argument across all rational ratios excludes a positive-coefficient fi
 | Complementary gap-999 projection | 76,235,043 vectors, all torsion shifts | Infinity and two input columns only |
 | Positive 1729 core, both full rank-two axes | 1,632,240,801 product vectors | 242,397 identities/repeated-axis cases; every other vector locally excluded |
 | Equal-gap-class positive cores | 18,255,583 pairs, fourth root unrestricted | No complete positive equal-class rectangle |
+| Variable first column and 55 selected sections | 138,370,165 primitive triples; 7,610,359,075 section cases | No positive distinct second column |
 | Specified reflected-chord specializations | 34,897,720 points up to sign on 21 saturated bases | Degenerate U=1 preimages only |
 
 The H200 graph was separately exhausted without the modular filter: all 74,792,565 pairs agree. Full saturation removes missing subgroup classes; it does not make a bounded coefficient box exhaustive. The first weighted subgroup missed two admissible cosets; the complete-kernel rerun supersedes it. A separate local sieve initially missed finite covariant images of projective source points at infinity; it was corrected, fully rerun and independently reviewed.
@@ -91,3 +114,9 @@ This tree contains original programs, selected exact inputs, raw successful outp
 Tools used include Python 3 with Fraction/SymPy/NumPy; C++17/20, GMP and OpenMP; PARI/GP 2.17.2; eclib 20250122; and the official public Magma 2.30-1 calculator. Reproduction should preserve all poles, bad-reduction sentinels, exceptional cosets, sign choices and projective endpoints documented in the sources.
 
 A future witness must pass exact positivity, all nine distinctness conditions, denominator clearing, reindexing and all six line sums. Then the unchanged pinned official Lean checker must accept the full source-faithful target. Only that exact checked solution should enter a clean upstream submission, with duplicate/priority checks and actual landing verification. No ordinary auxiliary theorem or finite search is substituted for that final standard.
+
+## Active construction directions after this checkpoint
+
+Disjoint agents are working on direct opposite-curve completions of the moving index-eight and index-nine six-root families; weighted completions of the moving (1,4,16) family; and a structural search for compatible triples on the fully certified fixed rank-six weighted curve. These are active root attacks, not completed proofs. Continue from the newest branch state and avoid repeating the finite boxes above.
+
+The exact witness checker `root/verify_cube_witness.py` accepts only rational input, verifies positivity and all-nine distinctness, checks the additive identities, reindexes, clears denominators and independently checks every integer row/column sum. It emits a proposed Lean source only after a complete witness passes. No full witness has passed it in this work, and no generated source is currently an official Lean receipt.
