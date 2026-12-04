@@ -1,0 +1,3 @@
+# Sporadic degree-ten exponents
+
+The packed table argument now has full ordinary candidate sources at 72. Every one of the 512 pairs differing by one is assigned to its derivative and one of two slots; the two possible input orientations give at most four inputs per derivative. A single primitive-polynomial log table supplies the values for 29, 103 and 223; the generic slot proof is independent of a software enumeration. Lean result pending. Diagnostic 57 archived 35 clean declarations and a failed call to the divisibility API in CircleAgreement. The finite parity pilot reuses the repaired involution identity.
