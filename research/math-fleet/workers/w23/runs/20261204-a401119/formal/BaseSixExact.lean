@@ -85,14 +85,9 @@ theorem degree_six_orbit_count : a 6 = 3 := by
   rw [hS, degree_six_seed_card]
 
 theorem diffUnif_gt_four_of_six_divisor {n d : ℕ} (hn : n ≠ 0) (h6 : 6 ∣ n)
-    (hr : d % 63 ≠ 0) (hb : d % 63 ∈ binary63ForbiddenResidues) :
-    4 < diffUnif n d := by
-  have hd0 : d ≠ 0 := by
-    intro h
-    subst d
-    exact hr rfl
-  have hw := diffUnif_gt_four_of_mod63_residue (n := 6) (r := 1) (d := d % 63)
-    (by decide) (by decide) (by decide) (by simpa only [Nat.mod_mod] using hb)
-  exact hw.trans_le (diffUnif_subfield_mod_le (t := 6) (by decide) hn h6 d hd0 hr)
+    (hb : d % 63 ∈ binary63ForbiddenResidues) : 4 < diffUnif n d := by
+  have hw := diffUnif_gt_four_of_mod63_residue (n := 6) (r := 1) (d := d)
+    (by decide) (by decide) (by decide) hb
+  exact hw.trans_le (diffUnif_subfield_le (t := 6) (by decide) hn h6 d)
 
 end MathFleet.W23.A401119

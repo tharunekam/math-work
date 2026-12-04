@@ -41,7 +41,6 @@ theorem kasami_six_fiber_certificate [Finite K] (b t : K)
     rw [kasami_thirteen_derivative_polynomial, hz, hz4]
     linear_combination (b + 1) * hb
   have hD1 : ((t + 1) + 1) ^ 13 + (t + 1) ^ 13 = b ^ 2 := by
-    change (((t) + 1) + 1) ^ 13 + ((t) + 1) ^ 13 = b ^ 2
     rw [CharTwo.add_cancel_right, add_comm]
     exact hD0
   have hD2 : ((t + b ^ 4) + 1) ^ 13 + (t + b ^ 4) ^ 13 = b ^ 2 := by
@@ -58,7 +57,6 @@ theorem kasami_six_fiber_certificate [Finite K] (b t : K)
     rw [kasami_thirteen_derivative_polynomial, hz, hz4, hz2]
     linear_combination (b ^ 2 + b - 1) * hb + (b ^ 3 + b ^ 2 + b + 2) * hchar
   have hD3 : ((t + b ^ 4 + 1) + 1) ^ 13 + (t + b ^ 4 + 1) ^ 13 = b ^ 2 := by
-    change (((t + b ^ 4) + 1) + 1) ^ 13 + ((t + b ^ 4) + 1) ^ 13 = b ^ 2
     rw [CharTwo.add_cancel_right, add_comm]
     exact hD2
   have hD4 : ((b ^ 2 * t + b ^ 3) + 1) ^ 13 + (b ^ 2 * t + b ^ 3) ^ 13 = b ^ 2 := by
@@ -75,7 +73,6 @@ theorem kasami_six_fiber_certificate [Finite K] (b t : K)
     rw [kasami_thirteen_derivative_polynomial, hz, hz4, hz2]
     linear_combination (b ^ 6 + b ^ 5 + 3 * b ^ 4 + 3 * b ^ 3 + 2 * b ^ 2 + 2 * b) * ht + (2 * b ^ 2 * t - 2 * b * t + 2 * t + b ^ 3 + 2 * b ^ 2 + 1) * hb + (-b ^ 2 * t + b * t + b ^ 3 - b ^ 2 + 1) * hchar
   have hD5 : ((b ^ 2 * t + b ^ 3 + 1) + 1) ^ 13 + (b ^ 2 * t + b ^ 3 + 1) ^ 13 = b ^ 2 := by
-    change (((b ^ 2 * t + b ^ 3) + 1) + 1) ^ 13 + ((b ^ 2 * t + b ^ 3) + 1) ^ 13 = b ^ 2
     rw [CharTwo.add_cancel_right, add_comm]
     exact hD4
   have h01 : (t) ≠ (t + 1) := by
