@@ -1,0 +1,18 @@
+# Green14, the gap from 108 to 112
+
+Let the integers from 0 through 216 be colored red or blue. Suppose 108 and 112 are red, the three integers between them are blue, and the coloring contains neither a red three-term arithmetic progression nor a blue fifteen-term arithmetic progression. Then some integer $d$ with $1 \le d \le 108$ makes both $217-2d$ and $217-d$ red. All progressions here have positive common difference. The registered Lean statement is `OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1`. [Statement](https://github.com/lefttosolve2/open-math-agents/blob/7d709da61b9f54d236127fe217cfd46d6ebdb04f/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean#L6)
+
+Extend the coloring to 217 by making 217 red. The finite computation used in the proof establishes that this extended interval contains a blue fifteen-term progression or a red three-term progression. A blue progression would lie entirely in the original interval because 217 is red. A red progression would also contradict the original hypotheses if it ended before 217. Its last term must therefore be 217. Writing its first term as $a$ and its positive difference as $d$ gives $a+2d=217$. The other two terms are the required red positions, and $a\ge0$ gives $d\le108$. [Endpoint argument in Lean](https://github.com/lefttosolve2/open-math-agents/blob/93b0799e1349ac590553ead7944d54a4080461fc/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H1.lean#L2516)
+
+The finite computation uses exhaustive color cases. The first split examines 74, then either 83 or 77. The table counts all descendant certificates in each branch. The reduction for the first split itself brings the total to 19 reductions and 56 terminal proofs. [First split](https://github.com/lefttosolve2/open-math-agents/blob/93b0799e1349ac590553ead7944d54a4080461fc/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean#L58)
+
+| Branch | Additional colors | Further reductions | Terminal proofs |
+|---|---|---:|---:|
+| H1 | 74 red and 83 red | 0 | 1 |
+| H2 | 74 red and 83 blue | 1 | 4 |
+| H3 | 74 blue and 77 red | 4 | 13 |
+| H4 | 74 blue and 77 blue | 13 | 38 |
+
+At a terminal case the certificate tracks positions still available to be red without creating a red triple. To avoid a blue fifteen-term progression, at least one term of every such progression must be red. The Lean code checks that its case analysis exhausts those choices. Its soundness lemmas carry the assertion about the actual coloring through each finite calculation. [Certificate and soundness argument](https://github.com/lefttosolve2/open-math-agents/blob/93b0799e1349ac590553ead7944d54a4080461fc/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H1.lean#L292)
+
+The linked Lean term applies each reduction to its child theorems in their declared order. The 56 archived proofs used the same public declaration name, `OMA.solution`, in separate submissions. The modular build gives each public declaration a unique name so Lean can import all 56 together. Its generator checks that reversing this one name change reproduces each archived source byte for byte. The file submitted for each original obligation retains its original bytes. [Linked theorem](https://github.com/tharunekam/math-work/blob/1d56998ef769fa2918f67113176d952ced9d1be9/research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/Green14Gap112.lean#L184) · [Source manifest](https://github.com/tharunekam/math-work/blob/1d56998ef769fa2918f67113176d952ced9d1be9/research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly/source-manifest.json) · [Modular build](https://github.com/tharunekam/math-work/actions/runs/47441142059)
