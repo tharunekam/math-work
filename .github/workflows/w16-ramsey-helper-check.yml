@@ -54,11 +54,12 @@ jobs:
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           (cd formal && lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey) > results/ramsey-build.log 2>&1
           cp "evidence/$RESEARCH/Support.lean" stage/
-          for mod in SpliceCovariance VertexPatternReplacement PatternCapacity TemplateMass; do
+          for mod in SpliceCovariance VertexPatternReplacement PatternCapacity TemplateMass AnchorCore; do
             cp "evidence/$RESEARCH/drafts/$mod.lean" stage/
           done
           printf '%s  %s\n' 69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6 stage/Support.lean | sha256sum --check
           sha256sum stage/*.lean > results/source.sha256
+          cat results/source.sha256
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
           cp formal/lake-manifest.json results/
       - name: Compile independent helper modules and audit axioms offline
@@ -80,12 +81,12 @@ jobs:
             -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-ramsey-out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
             -e LEAN_PATH="/out:$lean_path" -w "$PWD/formal" w16-ramsey-rootfs:local \
-            bash -c 'set +e; for mod in Support SpliceCovariance VertexPatternReplacement PatternCapacity TemplateMass; do
+            bash -c 'set +e; for mod in Support SpliceCovariance VertexPatternReplacement PatternCapacity TemplateMass AnchorCore; do
               lean -j1 -DwarningAsError=true --json --root=/src -o "/out/$mod.olean" "/src/$mod.lean" > "/out/$mod.log" 2>&1
               code=$?; printf "%s\n" "$code" > "/out/$mod.exit"
             done' > results/compile-console.log 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/runner.exit
-          for mod in Support SpliceCovariance VertexPatternReplacement PatternCapacity TemplateMass; do
+          for mod in Support SpliceCovariance VertexPatternReplacement PatternCapacity TemplateMass AnchorCore; do
             cp "$RUNNER_TEMP/w16-ramsey-out/$mod.log" "$RUNNER_TEMP/w16-ramsey-out/$mod.exit" results/ || true
           done
           python3 - <<'PY'
@@ -93,7 +94,7 @@ jobs:
           out=pathlib.Path('results')
           allowed={'propext','Classical.choice','Quot.sound'}
           result={'kind':'development_helper_check','parent_complete':False,'official_checker_run':False,'modules':{}}
-          for mod,count in [('Support',None),('SpliceCovariance',3),('VertexPatternReplacement',5),('PatternCapacity',13),('TemplateMass',3)]:
+          for mod,count in [('Support',None),('SpliceCovariance',3),('VertexPatternReplacement',5),('PatternCapacity',13),('TemplateMass',3),('AnchorCore',5)]:
               src=pathlib.Path('stage',mod+'.lean')
               log=out/(mod+'.log')
               code=out/(mod+'.exit')

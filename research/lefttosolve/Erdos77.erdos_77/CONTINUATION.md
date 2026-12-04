@@ -103,3 +103,7 @@ Read [WeightedTemplateCensus.md](WeightedTemplateCensus.md). Exact hosted run 47
 ## Successor run: bounded-capacity concentration and verified PatternCapacity
 
 Read [BoundedCapacityConcentration.md](BoundedCapacityConcentration.md). Run 47349937656 passed all four modules with 25 total audits; the unchanged PatternCapacity module is now verified (17 helper records). The new written estimate (23) forces almost all mass into bounded-capacity blocks if no macroscopic block exists, and gives the stronger one-color clone concentration on a deletion-limsup subsequence. The new finite mass draft has not yet passed a compiler check. Do not infer the parent theorem or conflate the k-limsup and m-limsup sequences. See the new proof and actual receipt for precise scope.
+
+## Successor run: witness-core anchoring and verified TemplateMass
+
+Read [AnchorCore.md](AnchorCore.md). The new argument bounds arbitrary correlated or edited rows that preserve a fixed surviving red/blue witness core. The exact mean inequality (26) and simultaneous tail bound rule out fixed relative amplification via typical old-pattern reuse at the k-limsup scale; (27) requires macroscopic new rows to differ in Omega(k) coordinates from every old row. The new finite AnchorCore draft is pending hosted verification. TemplateMass passed run 47360830777 with 28 total audits across five modules, and is promoted byte-for-byte (18 helper records). No parent solution, official acceptance or publication.
