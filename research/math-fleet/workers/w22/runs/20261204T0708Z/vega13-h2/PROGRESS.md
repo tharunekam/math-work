@@ -109,3 +109,7 @@ The first monolithic cell 17 coefficient check was killed (signal 9, no Lean ver
 ### Stronger outer split and sparse affine policy decoder
 
 The kernel checked an exhaustive split that retains pair mass at least 11/50 on every true bit as well as available support at most 1/2. Forgetting the extra inequality returns exactly the earlier branch. It also checked a total Lean decoder for the shared signed-vector and row-policy format; concrete byte strings remain independently checked before use.
+
+### Concrete cell 17 quadratic inequality passes the Lean kernel
+
+The factored run finished in 180 seconds on the pinned toolchain, exit zero, with empty stderr and only the three standard axioms. It checks ten concrete integer matrix tables, all 91 symmetric residual coefficients, 75 nonnegative products and eleven squares. This and the separately checked row capacities supply both mathematical inputs for the cell 17 sparse half.
