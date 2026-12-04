@@ -4,7 +4,7 @@ open scoped BigOperators
 
 namespace W34Deficit
 
-variable {ι : Type*} [DecidableEq ι]
+variable {ι : Type*}
 
 theorem deficit_sum_add_sum
     (s : Finset ι) (f : ι → ℕ) (hf : ∀ x ∈ s, f x ≤ 2) :
@@ -13,7 +13,7 @@ theorem deficit_sum_add_sum
     _ = ∑ x ∈ s, ((2 - f x) + f x) := by rw [Finset.sum_add_distrib]
     _ = ∑ _x ∈ s, 2 :=
       Finset.sum_congr rfl (fun x hx => Nat.sub_add_cancel (hf x hx))
-    _ = _ := by simp [nsmul_eq_mul, Nat.mul_comm]
+    _ = _ := by simp [Nat.mul_comm]
 
 theorem all_two_of_full_sum
     (s : Finset ι) (f : ι → ℕ)
@@ -84,7 +84,7 @@ theorem moment_of_unit_deficit
     intro x hx
     by_cases hxa : x = a
     · subst x
-      simp [hfa] <;> ring
+      simp [hfa]; ring
     · simp [hf x hx hxa, hxa, mul_comm]
   have hdelta :
       (∑ x ∈ s, if x = a then (a : ℝ) else 0) = (a : ℝ) := by

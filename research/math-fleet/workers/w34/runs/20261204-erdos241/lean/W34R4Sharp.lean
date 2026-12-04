@@ -15,7 +15,7 @@ theorem r4_le_twice_card
     r4 A t = ∑ x ∈ A, alpha A t x := (alpha_sum A t).symm
     _ ≤ ∑ _x ∈ A, 2 :=
       Finset.sum_le_sum (fun x hx => alpha_le_two hB3 ht hx)
-    _ = _ := by simp [nsmul_eq_mul, Nat.mul_comm]
+    _ = _ := by simp [Nat.mul_comm]
 
 theorem shift_ne_zero
     {A : Finset ℕ} (hA : A.Nonempty) {t : ℤ}
