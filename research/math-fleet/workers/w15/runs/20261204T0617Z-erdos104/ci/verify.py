@@ -180,6 +180,15 @@ DECLARATIONS["TangentRatio.lean"] = [
 ]
 
 
+DECLARATIONS["CubicJetStress.lean"] = [
+    "CubicJetStress.thirteen_row_stress",
+    "CubicJetStress.radical_residual_gt",
+    "CubicJetStress.weighted_scaled_radial_eq",
+    "CubicJetStress.weighted_scaled_radial_pos",
+    "CubicJetStress.no_scaled_radial_solution"
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
