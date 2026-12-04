@@ -1,6 +1,9 @@
 # Density-preserving finite extraction
 
-The new `DensityPreservingBins.lean` is a complete draft awaiting compilation.
+`DensityPreservingBins.lean` passed its first hosted check at source SHA-256
+7bfa51400f7f9de03cf6e9fbf1f63f4d7667c1b396925670acb7519a7eb74268.
+All three declarations passed with standard axioms only. Run47288310281
+failed only because a separate ColoredPins draft had an elaboration error.
 It does not assert the unrestricted circle conjecture.
 
 For a finite index set A, real weights w_i <= N, N > 0, and delta >= 0,

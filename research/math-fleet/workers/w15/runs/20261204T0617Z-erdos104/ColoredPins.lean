@@ -555,7 +555,9 @@ theorem exists_bounded_bin_ranks {α : Type*} (H : Finset α) (bin : α → ℕ)
   let rank : α → ℕ := fun a => rankIn (H.filter fun b => bin b = bin a) a
   refine ⟨rank, ?_, ?_⟩
   · intro a ha
-    exact (rankIn_lt _ (Finset.mem_filter.mpr ⟨ha, rfl⟩)).trans_le (hcapacity (bin a))
+    change rankIn (H.filter fun b => bin b = bin a) a < M
+    exact (rankIn_lt (H.filter fun b => bin b = bin a) (a := a)
+      (Finset.mem_filter.mpr ⟨ha, rfl⟩)).trans_le (hcapacity (bin a))
   · intro a ha b hb hbin hrank
     apply rankIn_injective (H.filter fun c => bin c = bin b)
       (Finset.mem_filter.mpr ⟨ha, hbin⟩) (Finset.mem_filter.mpr ⟨hb, rfl⟩)

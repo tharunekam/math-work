@@ -1,0 +1,16 @@
+{
+  "attempt": "colored-pins.attempt-01",
+  "status": "ABANDONED_TIMEOUT",
+  "exit_code": 124,
+  "lock_released_at": "2026-12-04T07:25:47.678406+00:00",
+  "child_cleanup": "Existing runner terminated its own isolated process group and reaped it before releasing parent-held flock.",
+  "stdout_empty": true,
+  "stderr_empty": true,
+  "cause": "Wrapper used communicate(input=source, timeout=20), then retried with input=None. Python does not register stdin for further writes on the retry, so any unsent source remainder and EOF can be stranded. Empty output is consistent with this; it is not evidence of a Lean proof timeout.",
+  "source_before": "873bae403b93703faacf3b9bc02caf194d12dda4a962d55a90e58cb9d73c8324",
+  "source_after": "1ce68aa5418f690916f03d7823c32b6efcc175ccf3712f88b765af0607b69676",
+  "source_change_explanation": "While this bounded attempt was stalled, the independent hosted check returned one elaboration diagnostic. Lead authorized correction and refreezing, so current source hash differs from the abandoned attempt bytes. The old source is durably present at hosted checkpoint 1b3d8f6.",
+  "next_runner_stdin": "seekable temporary file containing immutable source bytes; communicate polling performs no input writes",
+  "no_new_local_check_launched": true,
+  "recorded_at": "2026-12-04T07:26:18.562328+00:00"
+}

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T07:19:06Z",
+  "updated_at": "2026-12-04T07:26:44Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -81,6 +81,22 @@
       "receipt": "receipts/separated-pins.receipt.json",
       "scope": "Concrete 2|B| bound with perpendicular lines, heights in [1,2), and disjoint pin windows",
       "hosted_audit_receipt": "receipts/hosted-research-ci.json"
+    },
+    {
+      "file": "DensityPreservingBins.lean",
+      "theorems": 3,
+      "source_sha256": "7bfa51400f7f9de03cf6e9fbf1f63f4d7667c1b396925670acb7519a7eb74268",
+      "exit_status": 0,
+      "receipt": "receipts/density-preserving-bins-hosted.json",
+      "hosted_audit_receipt": "receipts/density-preserving-bins-hosted.json"
+    },
+    {
+      "file": "SinglePin.lean",
+      "theorems": 1,
+      "source_sha256": "df5133d512a55d3d70d60966f9f4dd1204e6bc2068224d68cacbf0096e497a6e",
+      "exit_status": 0,
+      "receipt": "receipts/single-pin-hosted.json",
+      "hosted_audit_receipt": "receipts/single-pin-hosted.json"
     }
   ],
   "approved_axioms": [
@@ -114,22 +130,25 @@
     "all_source_hashes_and_standard_axiom_audits_passed": true
   },
   "independent_review": "independent-math-review.md",
-  "distinct_audited_theorems": 44,
+  "distinct_audited_theorems": 48,
   "pending_verification": [
     {
-      "file": "DensityPreservingBins.lean",
-      "source_sha256": "7bfa51400f7f9de03cf6e9fbf1f63f4d7667c1b396925670acb7519a7eb74268",
-      "status": "PENDING_HOSTED_CHECK"
-    },
-    {
       "file": "ColoredPins.lean",
-      "source_sha256": "873bae403b93703faacf3b9bc02caf194d12dda4a962d55a90e58cb9d73c8324",
-      "status": "PENDING_HOSTED_CHECK"
+      "source_sha256": "1ce68aa5418f690916f03d7823c32b6efcc175ccf3712f88b765af0607b69676",
+      "status": "CORRECTED_PENDING_HOSTED_CHECK"
     },
     {
-      "file": "SinglePin.lean",
-      "source_sha256": "df5133d512a55d3d70d60966f9f4dd1204e6bc2068224d68cacbf0096e497a6e",
+      "file": "PinCircleInjective.lean",
+      "source_sha256": "3af7f11898b934f25fac70bf88066992df80324057f4059944ded81df3f4bc1c",
       "status": "PENDING_HOSTED_CHECK"
     }
-  ]
+  ],
+  "latest_hosted_attempt": {
+    "run_id": 47288310281,
+    "head_sha": "1b3d8f62901c7db438effc7200454017c9404ec9",
+    "conclusion": "failure",
+    "failing_source": "ColoredPins.lean",
+    "error": "One missing explicit bin-fiber argument in exists_bounded_bin_ranks; final theorem not verified.",
+    "archive": "receipts/hosted-research-1b3d8f6.zip"
+  }
 }

@@ -123,6 +123,13 @@ DECLARATIONS["SinglePin.lean"] = DECLARATIONS["SeparatedPins.lean"] + [
 ]
 
 
+DECLARATIONS["PinCircleInjective.lean"] = DECLARATIONS["SeparatedPins.lean"] + [
+    "W15PinCircleInjective.high_pin_eq_of_common_circle",
+    "W15PinCircleInjective.circle_projection_injOn",
+    "W15PinCircleInjective.card_image_circles",
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
