@@ -1,5 +1,6 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1
 import SevenArith
+import FermatComposite
 
 /-! Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
 437342f54bc5f1b4e2771b7175215298c7bbe742 (2026-12-04 source inspection).
@@ -14,7 +15,7 @@ def subProdsLe (N : ℕ) : List ℕ → List ℕ
   | [] => [1]
   | c :: t => subProdsLe N t ++ ((subProdsLe N t).map (fun d => c * d)).filter (fun d => decide (d ≤ N))
 
-abbrev comp := SevenArith.comp
+def comp (p : ℕ) : Bool := SevenArith.comp p || Row6.FermatComposite.composite235 p
 
 def opens (X : List ℕ) : List ℕ :=
   X.filter (fun c => c != 547 && X.all (fun x => (x + 1) % c != 0))
@@ -83,7 +84,9 @@ theorem no_factor {p : ℕ} (hp : p.Prime) (d : ℕ) :
   rw [Bool.not_eq_false, Bool.and_eq_true, Bool.and_eq_true, Nat.blt_eq, Nat.blt_eq, beq_iff_eq] at h
   rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero h.2) with e | e <;> omega
 
-theorem not_comp {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) : comp p = false := no_factor hp _
+theorem not_comp {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) : comp p = false := by
+  have hd : SevenArith.comp p = false := no_factor hp _
+  simp [comp, hd, Row6.FermatComposite.composite235_no_false_composite p hp]
 
 theorem memB_iff (v : ℕ) : ∀ l : List ℕ, memB v l = true ↔ v ∈ l
   | [] => by simp [memB]
