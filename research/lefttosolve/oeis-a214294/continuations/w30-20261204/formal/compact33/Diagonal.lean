@@ -137,14 +137,14 @@ theorem ne_holes {F : Family} (valid : IsPacking 33 F) {p : Cell} (high : NE p)
     p ∈ holes 33 F ↔ p ∉ covered (lowFamily F) ∧ p ∉ covered (neFamily F) := by
   have absent : p ∉ covered (swFamily F) := fun h => high_disjoint high (sw_covered h)
   simp only [holes,Finset.mem_sdiff,inside,true_and,covered_split valid,Finset.mem_union,
-    not_or,absent,and_true]
+    not_or,absent,not_false_eq_true,and_true]
 
 theorem sw_holes {F : Family} (valid : IsPacking 33 F) {p : Cell} (high : SW p)
     (inside : p ∈ board 33) :
     p ∈ holes 33 F ↔ p ∉ covered (lowFamily F) ∧ p ∉ covered (swFamily F) := by
   have absent : p ∉ covered (neFamily F) := fun h => high_disjoint (ne_covered h) high
   simp only [holes,Finset.mem_sdiff,inside,true_and,covered_split valid,Finset.mem_union,
-    not_or,absent,and_true]
+    not_or,absent,not_false_eq_true,and_true]
 
 theorem shared_anchors {i j a b : Nat} (ha : a ≤ 1) (hb : b ≤ 1)
     (nw : ∃ p ∈ vCells i j a b, p.1 ≤ 16 ∧ p.2 ≤ 16)
