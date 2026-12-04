@@ -1,0 +1,5 @@
+# Density of admissible exponents under restriction
+
+Write M_n=2^n−1. For t≥2 even dividing n>0, all admissible exponents in degree n reduce to admissible exponents in degree t. Unit reduction from Z/M_n to Z/M_t is surjective, with equal-sized fibers. As each Frobenius orbit of a unit exponent in degree n has n points, the fraction n a(n)/φ(M_n) cannot exceed t a(t)/φ(M_t). In particular the exact a(12)=3 gives an upper density of 1/48 for all 12|n; a(8)=1 gives 1/16 for all 8|n.
+
+A direct proof of the counting inequality avoids evaluating any group kernel. Let f:G→H be the surjective reduction and let l be any section. Given a candidate x and an arbitrary h∈H, pair its projection p(x) with x·l(h). From this pair, reducing the second coordinate and dividing by the image of p(x) recovers h, and then recovers x. This is the injection used in formal/AdmissibleDensity.lean. The general Lean proof is a draft pending its own compiler/axiom receipt. Residue restrictions alone do not force the three conjectured upper bounds.
