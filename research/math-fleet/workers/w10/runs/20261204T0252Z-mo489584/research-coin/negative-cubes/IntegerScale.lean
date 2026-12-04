@@ -75,7 +75,9 @@ theorem false_of_integer_cube_bounds
     have hh : z^richExp < z^richExp := calc
       z^richExp ≤ CR*(N*L) := hN
       _ ≤ CR*((z^binExp)^(q+2)*(CL*z^linkExp)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul hle hL)
-      _ = (CR*CL) * z^(binExp*(q+2)+linkExp) := by rw [pow_add, pow_mul]; ring
+      _ = (CR*CL) * z^(binExp*(q+2)+linkExp) := by
+        rw [pow_add z (binExp*(q+2)) linkExp, pow_mul z binExp (q+2)]
+        ring
       _ < z^richExp := absorb_strict_power _ _ _ _ hc₁ hgap₁
     exact (Nat.lt_irrefl _) hh
   have hB : z^binExp ≤ 2*(z^binExp+1-(q+1)) := by omega
@@ -92,7 +94,8 @@ theorem false_of_integer_cube_bounds
     _ ≤ 2^(q+1)*((q+1).factorial*((CI*z^startExp)*(CL*z^linkExp)^(q+1))) :=
       Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hI')
     _ = (2^(q+1)*(q+1).factorial*CI*CL^(q+1)) * z^(startExp+linkExp*(q+1)) := by
-      rw [mul_pow, pow_add, pow_mul]; ring
+      rw [mul_pow CL (z^linkExp) (q+1), pow_add z startExp (linkExp*(q+1)), pow_mul z linkExp (q+1)]
+      ring
     _ < z^(binExp*(q+1)) := absorb_strict_power _ _ _ _ hc₂ hgap₂
   exact (Nat.lt_irrefl _) hh
 

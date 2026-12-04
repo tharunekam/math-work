@@ -2,6 +2,7 @@
 namespace OMA.CoinAmountCount489584
 
 open OMA.S_mo_489584 OMA.CoinAnalytic489584
+open scoped Classical
 
 /-- Possible sums of at most q letters from A, including repetition. -/
 def shortTotals (A : Finset ℕ) : ℕ → Finset ℕ
@@ -52,8 +53,10 @@ theorem card_paymentAlphabet (S : Set ℕ) (p A X : ℕ) :
   calc
     _ ≤ (Finset.range A).card+((denomPrefix {s | p*s ∈ S} X).image (p*·)).card :=
       Finset.card_union_le _ _
-    _ ≤ _ := by simpa using Nat.add_le_add_left
-      (Finset.card_image_le (s := denomPrefix {s | p*s ∈ S} X) (f := (p*·))) A
+    _ ≤ _ := by
+      rw [Finset.card_range]
+      exact Nat.add_le_add_left (Finset.card_image_le
+        (s := denomPrefix {s | p*s ∈ S} X) (f := (p*·))) A
 
 theorem mem_paymentAlphabet {S : Set ℕ} {p A X n : ℕ} (hp : 0 < p)
     (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s) (hn : n ≤ X) (M : Multiset ℕ) (hM : IsRep S (p*n) M)
@@ -66,8 +69,9 @@ theorem mem_paymentAlphabet {S : Set ℕ} {p A X n : ℕ} (hp : 0 < p)
       rw [← hz, ← hM.2]
       exact Multiset.le_sum_of_mem hs
     have hzX : z ≤ X := (Nat.le_of_mul_le_mul_left hle hp).trans hn
+    have hzS : p*z ∈ S := by rw [← hz]; exact hsS
     exact Finset.mem_union_right _ (Finset.mem_image.mpr
-      ⟨z, mem_denomPrefix.mpr ⟨hz ▸ hsS, hzX⟩, hz.symm⟩)
+      ⟨z, mem_denomPrefix.mpr ⟨hzS, hzX⟩, hz.symm⟩)
 
 private theorem card_of_scaled_cover (p : ℕ) (hp : 0 < p) (Z T : Finset ℕ)
     (hcover : ∀ n ∈ Z, p*n ∈ T) : Z.card ≤ T.card := by

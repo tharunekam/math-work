@@ -1664,7 +1664,13 @@ theorem bounded_payments_profile {S : Set ℕ} (hu : UniqueSSR S)
       RareFailures (fun n => (R n).card) p := by
     change d (0,p) = 0 at hp
     apply rareFailures_of_zero_distance _ p φ hφ
-    simpa only [realRank, hp] using hlim 0 p
+    have h := hlim 0 p
+    rw [hp] at h
+    have hfun : (fun n : ℕ => ((R n).card : ℝ)) = realRank R := by
+      funext n
+      rfl
+    rw [hfun]
+    exact h
   have htail := denomination_distance_tends_to_zero hu R hR K hK d φ hφ hlim
   have hinf := denominations_unbounded_of_bounded_payments R hR K hK
   obtain ⟨p,H,hp,hdiv,⟨A,hA⟩,hprogress⟩ :=

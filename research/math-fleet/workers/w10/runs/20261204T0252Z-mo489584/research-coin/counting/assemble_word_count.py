@@ -13,7 +13,7 @@ prior = base / "research-coin/prior/ConditionalClassification.lean"
 words = base / "research-coin/analytic/WordSandwichSuffix.lean"
 sources = [prior, words] + [folder / name for name in (
     "LowAmountsSuffix.lean", "RepeatedAmountsSuffix.lean", "FirstFailure.lean",
-    "FirstFailurePaymentsSuffix.lean",
+    "FirstFailurePaymentsSuffix.lean", "IntegerWordGrowth.lean", "AffineWordErrorSuffix.lean",
 )]
 text = "import Mathlib\n"
 pieces = []

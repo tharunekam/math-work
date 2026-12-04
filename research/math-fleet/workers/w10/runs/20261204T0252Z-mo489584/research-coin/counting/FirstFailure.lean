@@ -22,8 +22,9 @@ theorem card_failingWords (A : Finset ℕ) (g : ℕ → ℕ) (H L : ℕ)
   | succ j ih =>
     let B := A.filter (fun a => g (b+a) ≤ g b)
     let G := A.filter (fun a => g b < g (b+a))
-    let F (a : ℕ) := (alphabetWords A j).image (fun v => Fin.cons a v)
-    let J (a : ℕ) := (failingWords A g (b+a) j).image (fun v => Fin.cons a v)
+    let cons (a : ℕ) (v : Fin j → ℕ) : Fin (j+1) → ℕ := Fin.cases a v
+    let F (a : ℕ) := (alphabetWords A j).image (cons a)
+    let J (a : ℕ) := (failingWords A g (b+a) j).image (cons a)
     have hB : B.card ≤ L := hlinks b (by omega)
     have hG : G.card ≤ A.card := Finset.card_le_card (Finset.filter_subset _ _)
     have hcardW : (alphabetWords A j).card = A.card^j := by
@@ -34,7 +35,7 @@ theorem card_failingWords (A : Finset ℕ) (g : ℕ → ℕ) (H L : ℕ)
       have hmem (i : Fin (j+1)) : w i ∈ A := Fintype.mem_piFinset.mp hletters i
       let v := fun i : Fin j => w i.succ
       have hv : v ∈ alphabetWords A j := Fintype.mem_piFinset.mpr (fun i => hmem i.succ)
-      have hcons : Fin.cons (w 0) v = w := by
+      have hcons : cons (w 0) v = w := by
         funext i
         exact Fin.cases rfl (fun _ => rfl) i
       by_cases hbad : g (b+w 0) ≤ g b

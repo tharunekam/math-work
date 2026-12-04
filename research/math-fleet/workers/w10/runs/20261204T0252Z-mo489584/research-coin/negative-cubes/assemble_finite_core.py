@@ -15,7 +15,10 @@ PARTS = (
     (HERE / 'PureBadLink.lean', '2e5027ada7223ce572df9033e06b380899596447ebf3d45476fdf52d59b56179'),
     (HERE / 'RichCubeChoice.lean', '33b5001bec27ac9bbebcf376720f7e43d07809103e88d913085414e6d64566e7'),
     (HERE / 'FiniteApplication.lean', 'c8ec473856169926e1dc4b8244d78f6c3f29d8da4d28b3142056c6aeb2fe35ae'),
-    (HERE / 'IntegerScale.lean', 'a9297facdb988f14ae7180019c5fc306b3ede5b9dc6e7acd86112b2da2004c06'),
+    (HERE / 'IntegerScale.lean', 'd56d5ada9a39c1876dd92566c5d1b0fbd4ea01359ab244cf1714e198a5d8d7e0'),
+    (HERE / 'UniformPartners.lean', 'd2cb67a7e7cea841b1cd5f4a9f61ef3bf1d566f05fc3c65af9bfee9b25e2c72c'),
+    (HERE / 'PureCubeCount.lean', 'fa47227bb49596b600d4b42c5b3eee61c8f8bc1d16527b81dc21619a5182bbcc'),
+    (HERE / 'GridScaleSuffix.lean', 'bd40b62b83b8620e2fa8f87c38c5187591dd862261cafb7ce989c64b55b51358'),
 )
 IMPORT = b'import Mathlib\n\n'
 NAMESPACE = b'namespace OMA.CoinCube489584\n\nopen OMA.S_mo_489584\n\n'
@@ -38,7 +41,7 @@ def main():
     if combined.count(IMPORT) != 1 or combined.count(b'def IsRep ') != 1 or combined.count(b'def UniqueSSR ') != 1 or combined.count(b'def Low ') != 1:
         raise ValueError('Unexpected import or foundational-definition count')
     audits = [line for line in combined.splitlines() if line.startswith(b'#print axioms ')]
-    if len(audits) != 25 or len(set(audits)) != len(audits):
+    if len(audits) != 32 or len(set(audits)) != len(audits):
         raise ValueError('Unexpected list of audit directives')
     target = HERE / 'FiniteCountCore.lean'
     target.write_bytes(combined)

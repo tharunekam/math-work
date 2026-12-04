@@ -3,7 +3,7 @@
   "target": "mo-489584",
   "run_id": "w10-20261204-mo489584",
   "generation": 1,
-  "updated_utc": "2026-12-04T05:22:26.190249+00:00",
+  "updated_utc": "2026-12-04T05:35:52.077694+00:00",
   "stage": "complete_paper_candidate_formalization_in_progress",
   "claim_commit": "0b56eb184db76566d07cc8c42e18e557ac79ee64",
   "heartbeat_commit": "35566d3afcbcf34754bac8854489dd966ac01113",
@@ -16,7 +16,7 @@
   "publisher_ready": false,
   "listed_cash_prize": null,
   "prior_complete_result": "Binary coin set or uniformly bounded shortest lengths, checked by w05.",
-  "missing_implication": "Formally connect the bounded-rank profile, quantitative bad-link and word counts, finite analytic interval bounds, and tagged-shadow contradiction to the registered main theorem.",
+  "missing_implication": "Finish exact integrated original-profile, factorial word asymptotic, signed-grid lower and protected-shadow contradiction; then assemble and run the official registered root checker.",
   "new_lean_source": "research-coin/marker-transport/MarkerTransport.lean",
   "new_lean_sha256": "02e25576a18e231af9dfeb5d443fc657b7114665fa920840c8f2e40e7540a01c",
   "new_lean_verification": "Passed pinned Lean4.33.1 kernel check; exact source, compiler log and axiom reports saved beside the proof.",
@@ -82,19 +82,19 @@
   },
   "next_pinned_check": {
     "status": "requested",
-    "batch": 3,
+    "batch": 4,
     "manifest": "research-coin/core-check/FROZEN_CHECK_INPUT.json",
-    "manifest_sha256": "ddc4f6ab0be82214446ead89de7152214c938cab29dde94dd8f7f3b65d166338",
+    "manifest_sha256": "9f8a51284d3cd22b33800f2ef0b6e3f4a884e326ecd22161a4a795bd9bc97a17",
     "sources": [
       "research-coin/negative-cubes/FiniteCountCore.lean",
-      "research-coin/analytic/AnalyticCore.lean",
       "research-coin/profile/ProfileCore.lean",
-      "research-coin/counting/WordCountCore.lean"
+      "research-coin/counting/NormalCountCore.lean",
+      "research-coin/analytic/AnalyticSigned.lean"
     ],
     "workflow": ".github/workflows/w10-mo489584-core-check.yml",
     "official_checked": false
   },
-  "standalone_checked_count": 5,
+  "standalone_checked_count": 6,
   "core_check_1": {
     "run_id": 47271034874,
     "job_id": 144833403595,
@@ -123,5 +123,31 @@
       "ProfileCore.lean"
     ],
     "failure_detail": "Actual type, elaboration and base-case diagnostics reviewed by each source owner. Original failed source/log/hash receipts preserved; corrected candidates now staged for batch3. Many declarations printed allowed axioms but no whole aggregate passed."
+  },
+  "core_check_3": {
+    "run_id": 47273471090,
+    "job_id": 144841466079,
+    "evidence_commit": "8cc0db608ac34a3add8ca8a776509596e06916bf",
+    "conclusion": "failure",
+    "receipt_directory": "research-coin/core-check/receipt-3",
+    "checked": [
+      "AnalyticCore.lean"
+    ],
+    "failed": [
+      "FiniteCountCore.lean",
+      "ProfileCore.lean",
+      "WordCountCore.lean"
+    ],
+    "artifact_sha256": "47b5e22df70e7b5914a21e9e3255fdd6e82a5a8d4d318526b9ccef2974091367",
+    "failure_detail": "Actual diagnostics preserved. FiniteCountCore has two exponent rewrites; ProfileCore has one final function-equality elaboration; WordCountCore has four copying/type issues. Corrected inputs frozen for batch4; AnalyticCore passed all28 audited declarations."
+  },
+  "analytic_core": {
+    "source": "research-coin/analytic/AnalyticCore.lean",
+    "source_sha256": "5f4e34027d096defe00840c044abb1e63078e64b047de099ef32c86217a9e1f1",
+    "receipt": "research-coin/analytic/AnalyticCore.check.json",
+    "kernel_log_sha256": "5a91914a366796d56fd0960878a211744e6e18270276e452e2101c074301f635",
+    "status": "standalone_checked",
+    "official_checked": false,
+    "declarations": 28
   }
 }

@@ -1124,7 +1124,9 @@ theorem false_of_integer_cube_bounds
     have hh : z^richExp < z^richExp := calc
       z^richExp ≤ CR*(N*L) := hN
       _ ≤ CR*((z^binExp)^(q+2)*(CL*z^linkExp)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul hle hL)
-      _ = (CR*CL) * z^(binExp*(q+2)+linkExp) := by rw [pow_add, pow_mul]; ring
+      _ = (CR*CL) * z^(binExp*(q+2)+linkExp) := by
+        rw [pow_add z (binExp*(q+2)) linkExp, pow_mul z binExp (q+2)]
+        ring
       _ < z^richExp := absorb_strict_power _ _ _ _ hc₁ hgap₁
     exact (Nat.lt_irrefl _) hh
   have hB : z^binExp ≤ 2*(z^binExp+1-(q+1)) := by omega
@@ -1141,7 +1143,8 @@ theorem false_of_integer_cube_bounds
     _ ≤ 2^(q+1)*((q+1).factorial*((CI*z^startExp)*(CL*z^linkExp)^(q+1))) :=
       Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hI')
     _ = (2^(q+1)*(q+1).factorial*CI*CL^(q+1)) * z^(startExp+linkExp*(q+1)) := by
-      rw [mul_pow, pow_add, pow_mul]; ring
+      rw [mul_pow CL (z^linkExp) (q+1), pow_add z startExp (linkExp*(q+1)), pow_mul z linkExp (q+1)]
+      ring
     _ < z^(binExp*(q+1)) := absorb_strict_power _ _ _ _ hc₂ hgap₂
   exact (Nat.lt_irrefl _) hh
 
@@ -1155,3 +1158,199 @@ end OMA.CoinCube489584
 #print axioms OMA.CoinCube489584.integer_scale_exponent_gaps
 #check OMA.CoinCube489584.false_of_integer_cube_bounds
 #print axioms OMA.CoinCube489584.false_of_integer_cube_bounds
+
+/- Append after PureBadLink and IntegerScale. All labels use original units. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+def linkBudget (l H Y : ℕ) : ℕ := l + (l.factorial*((l+1)*(l.factorial*H^l)))*Y
+
+def rankSuccessors (A : Finset ℕ) (R : ℕ → Multiset ℕ) (p H y : ℕ) : Finset ℕ :=
+  if p ∣ y ∧ (R y).card < H then A.filter (fun s => (R (y+s)).card ≤ (R y).card) else ∅
+
+def exactNegativePartners (A : Finset ℕ) (R : ℕ → Multiset ℕ) (q b : ℕ) : Finset ℕ :=
+  A.filter fun s => b < s ∧ (R (s-b)).card = q
+
+private theorem budget_of_link_power (m q H l X Y : ℕ) (hq : q < H) (hl : 0 < l)
+    (hY : 0 < Y) (hX : X ≤ Y^l)
+    (h : (m+1-l)^l ≤ l.factorial*((l*X+1)*(l.factorial*(q+2-1)^l))) :
+    m ≤ linkBudget l H Y := by
+  have hm := card_le_of_fiber_power m (q+2) l X Y hl hY hX h
+  have hr : (q+2-1)^l ≤ H^l := Nat.pow_le_pow_left (by omega) l
+  have hc := Nat.mul_le_mul_left l.factorial (Nat.mul_le_mul_left (l+1)
+    (Nat.mul_le_mul_left l.factorial hr))
+  exact hm.trans (Nat.add_le_add_left (Nat.mul_le_mul_right Y hc) l)
+
+/-- Uniform successor-degree bound simultaneously for every reachable original
+amount and every true submaximal rank. Off the pure residue or at higher rank
+the chosen successor set is empty. -/
+theorem card_rankSuccessors_le {S : Set ℕ} (hu : UniqueSSR S) (hp : ∀ s ∈ S, 0 < s)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧ ∀ M, IsRep S n M → (R n).card ≤ M.card)
+    (p H l X Y : ℕ) (hl : 0 < l) (hY : 0 < Y) (hX : X ≤ Y^l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (A : Finset ℕ) (hA : ∀ s ∈ A, s ∈ S ∧ p ∣ s ∧ s ≤ X) (y : ℕ) :
+    (rankSuccessors A R p H y).card ≤ linkBudget l H Y := by
+  by_cases hy : p ∣ y ∧ (R y).card < H
+  · rw [rankSuccessors, if_pos hy]
+    let E := A.filter fun s => (R (y+s)).card ≤ (R y).card
+    have hm (s : ℕ) (hs : s ∈ E) := hA s (Finset.mem_filter.mp hs).1
+    apply budget_of_link_power E.card (R y).card H l X Y hy.2 hl hY hX
+    exact pure_positive_bad_link_power hu hp R hR p H (R y).card y l X hy.2 hy.1 (by rfl)
+      hprof E (fun s hs => (hm s hs).1) (fun s hs => (hm s hs).2.1)
+      (fun s hs => (hm s hs).2.2) (fun _ hs => (Finset.mem_filter.mp hs).2)
+  · simp [rankSuccessors,hy]
+
+/-- Uniform upper bound on the negative partners counted by the signed strip. -/
+theorem card_exactNegativePartners_le {S : Set ℕ} (hu : UniqueSSR S) (hp : ∀ s ∈ S, 0 < s)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧ ∀ M, IsRep S n M → (R n).card ≤ M.card)
+    (p H q b l X Y : ℕ) (hq : q < H) (hb : 0 < b) (hdiv : p ∣ b)
+    (hl : 0 < l) (hY : 0 < Y) (hX : X ≤ Y^l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (A : Finset ℕ) (hA : ∀ s ∈ A, s ∈ S ∧ p ∣ s ∧ s ≤ X) :
+    (exactNegativePartners A R q b).card ≤ linkBudget l H Y := by
+  let E := exactNegativePartners A R q b
+  have hm (s : ℕ) (hs : s ∈ E) := hA s (Finset.mem_filter.mp hs).1
+  apply budget_of_link_power E.card q H l X Y hq hl hY hX
+  apply pure_negative_bad_link_power hu hp R hR p H q b l X hq hb hdiv hprof E
+    (fun s hs => (hm s hs).1) (fun s hs => (hm s hs).2.1) (fun s hs => (hm s hs).2.2)
+  intro s hs
+  have hps : b < s ∧ (R (s-b)).card = q := (Finset.mem_filter.mp hs).2
+  exact ⟨hps.1.le,hps.2.le⟩
+
+/-- A certified nonincreasing shift lies in the concrete successor alphabet. -/
+theorem mem_rankSuccessors {A : Finset ℕ} {R : ℕ → Multiset ℕ} {p H y s : ℕ}
+    (hdiv : p ∣ y) (hrank : (R y).card < H) (hs : s ∈ A)
+    (hle : (R (y+s)).card ≤ (R y).card) : s ∈ rankSuccessors A R p H y := by
+  simp [rankSuccessors,hdiv,hrank,hs,hle]
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.card_rankSuccessors_le
+#print axioms OMA.CoinCube489584.card_rankSuccessors_le
+#check OMA.CoinCube489584.card_exactNegativePartners_le
+#print axioms OMA.CoinCube489584.card_exactNegativePartners_le
+#check OMA.CoinCube489584.mem_rankSuccessors
+#print axioms OMA.CoinCube489584.mem_rankSuccessors
+
+/- Append after UniformPartners, RichCubeChoice and FiniteApplication. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+/-- Too many rich negative multiples of `p` contradict the projected path
+budget. The only size input left for low starting values is `initial.card`. -/
+theorem pure_rich_offsets_shadow_bound {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsRep S n (R n) ∧ ∀ M, IsRep S n M → (R n).card ≤ M.card)
+    (p H q k B l X Y : ℕ) (hq : q < H) (hk : 1 ≤ k) (hkB : k ≤ B)
+    (hBn : B ≤ (k*X+1)*(X+1)) (hl : 0 < l) (hY : 0 < Y) (hXroot : X ≤ Y^l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (A offsets initial : Finset ℕ) (hA : ∀ s ∈ A, s ∈ S ∧ p ∣ s ∧ s ≤ X)
+    (hoff : ∀ b ∈ offsets, 0 < b ∧ p ∣ b)
+    (hrich : ∀ b ∈ offsets, k ≤ (exactNegativePartners A R q b).card)
+    (hstart : ∀ b ∈ offsets, ∀ s ∈ exactNegativePartners A R q b, s-b ∈ initial)
+    (hN : B^k ≤ offsets.card) :
+    (B+1-(k-1))^(k-1) ≤ (k-1).factorial * (initial.card*(linkBudget l H Y)^(k-1)) := by
+  classical
+  let partners := exactNegativePartners A R q
+  have partner (b s : ℕ) (hs : s ∈ partners b) : s ∈ A ∧ b < s ∧ (R (s-b)).card = q :=
+    Finset.mem_filter.mp hs
+  obtain ⟨C,hcard,hspec⟩ := exists_uniform_cubes_of_rich_offsets offsets partners k hk hrich
+    (fun b _ s hs => (partner b s hs).2.1)
+  let debit (c : ℕ × Finset ℕ) := (∑ a ∈ c.2, a)-c.1
+  have info (c : ℕ × Finset ℕ) (hc : c ∈ C) : debit c ∈ offsets ∧ c.2 ⊆ partners (debit c) ∧
+      c.2.card = k ∧ c.1 = (∑ a ∈ c.2, a)-debit c := hspec c hc
+  have label (c : ℕ × Finset ℕ) (hc : c ∈ C) (s : ℕ) (hs : s ∈ c.2) :=
+    partner (debit c) s ((info c hc).2.1 hs)
+  apply actual_negative_cube_count hu R hR initial (rankSuccessors A R p H) (linkBudget l H Y)
+    q k B (k*X) X C debit hk hkB hBn
+  · intro c hc
+    have hsum : (∑ s ∈ c.2, s) ≤ k*X := by
+      calc
+        _ ≤ ∑ _s ∈ c.2, X := Finset.sum_le_sum (fun s hs => (hA s (label c hc s hs).1).2.2)
+        _ = _ := by simp [(info c hc).2.2.1]
+    have he := (info c hc).2.2.2
+    omega
+  · intro c hc s hs
+    exact (hA s (label c hc s hs).1).2.2
+  · exact fun c hc => (info c hc).2.2.1
+  · rwa [hcard]
+  · exact card_rankSuccessors_le hu hp R hR p H l X Y hl hY hXroot hprof A hA
+  · intro c hc
+    exact ⟨(hoff (debit c) (info c hc).1).1,(info c hc).2.2.2⟩
+  · intro c hc s hs
+    have h := label c hc s hs
+    exact ⟨(hA s h.1).1,h.2.1,h.2.2,hstart (debit c) (info c hc).1 s ((info c hc).2.1 hs)⟩
+  · intro c hc J hJ hn hcap s hs hle
+    have hdiv : p ∣ ∑ a ∈ J, a := Finset.dvd_sum (fun a ha => (hA a (label c hc a (hJ ha)).1).2.1)
+    obtain ⟨u,hu'⟩ := hdiv
+    obtain ⟨v,hv⟩ := (hoff (debit c) (info c hc).1).2
+    have hy : p ∣ (∑ a ∈ J, a) - debit c := ⟨u-v,by rw [hu',hv,Nat.mul_sub]⟩
+    exact mem_rankSuccessors hy (hcap.trans_lt hq) (label c hc s hs).1 hle
+
+/-- Count the labels over all offsets by separating the small fibers. -/
+theorem partner_mass_le (O : Finset ℕ) (m : ℕ → ℕ) (k L : ℕ) (hc : ∀ a ∈ O, m a ≤ L) :
+    (∑ a ∈ O, m a) ≤ (k-1)*O.card + (O.filter (fun a => k ≤ m a)).card*L := by
+  classical
+  have point (a : ℕ) (ha : a ∈ O) : m a ≤ (k-1)+(if k ≤ m a then L else 0) := by
+    by_cases hs : k ≤ m a
+    · rw [if_pos hs]
+      have := hc a ha
+      omega
+    · rw [if_neg hs]
+      omega
+  have hsum := Finset.sum_le_sum point
+  have hrich : (∑ a ∈ O, if k ≤ m a then L else 0) = (O.filter (fun a => k ≤ m a)).card*L := by
+    rw [← Finset.sum_filter]
+    simp
+  simpa only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hrich, Nat.mul_comm O.card]
+    using hsum
+
+/-- A quantitative surplus in the signed strip gives the number of rich
+negative offsets in the format used by the final integer-scale argument. -/
+theorem rich_offsets_budget (O : Finset ℕ) (m : ℕ → ℕ) (k L C X : ℕ)
+    (hc : ∀ a ∈ O, m a ≤ L) (hlower : X ≤ C*(∑ a ∈ O, m a))
+    (hsurplus : 2*((k-1)*O.card) ≤ ∑ a ∈ O, m a) :
+    X ≤ (2*C) * ((O.filter (fun a => k ≤ m a)).card*L) := by
+  have hm := partner_mass_le O m k L hc
+  have hh : (∑ a ∈ O, m a) ≤ 2*((O.filter (fun a => k ≤ m a)).card*L) := by omega
+  calc
+    _ ≤ C*(∑ a ∈ O, m a) := hlower
+    _ ≤ C*(2*((O.filter (fun a => k ≤ m a)).card*L)) := Nat.mul_le_mul_left _ hh
+    _ = _ := by ring
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.pure_rich_offsets_shadow_bound
+#print axioms OMA.CoinCube489584.pure_rich_offsets_shadow_bound
+#check OMA.CoinCube489584.partner_mass_le
+#print axioms OMA.CoinCube489584.partner_mass_le
+#check OMA.CoinCube489584.rich_offsets_budget
+#print axioms OMA.CoinCube489584.rich_offsets_budget
+
+/- Append after IntegerScale. -/
+namespace OMA.CoinCube489584
+
+/-- Any fixed integral grid dilation has arbitrarily large perfect-power
+cutoffs, with both the grid width and the integer power base arbitrarily large. -/
+theorem exists_grid_perfect_power (C n floor : ℕ) (hC : 0 < C) (hn : 0 < n) :
+    ∃ z W : ℕ, floor ≤ z ∧ floor ≤ W ∧ 0 < W ∧ C*W = z^n := by
+  let t := max floor 1
+  have ht : floor ≤ t := le_max_left _ _
+  have htpos : 0 < t := le_max_right _ _
+  have htpow := Nat.le_self_pow (by omega : n ≠ 0) t
+  have hCpow : 1 ≤ C^(n-1) := Nat.pow_pos hC
+  have hz : t ≤ C*t := by
+    simpa only [Nat.one_mul] using Nat.mul_le_mul_right t (show 1 ≤ C by omega)
+  have hw : t^n ≤ C^(n-1)*t^n := by
+    simpa only [Nat.one_mul] using Nat.mul_le_mul_right (t^n) hCpow
+  refine ⟨C*t,C^(n-1)*t^n,ht.trans hz,ht.trans (htpow.trans hw),htpos.trans_le (htpow.trans hw),?_⟩
+  have hsucc : n-1+1=n := by omega
+  have hpow : C*C^(n-1) = C^n := by rw [Nat.mul_comm, ← pow_succ, hsucc]
+  rw [← Nat.mul_assoc, hpow, mul_pow]
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.exists_grid_perfect_power
+#print axioms OMA.CoinCube489584.exists_grid_perfect_power

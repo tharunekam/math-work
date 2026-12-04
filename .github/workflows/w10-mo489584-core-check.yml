@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          printf '%s  %s\n' ddc4f6ab0be82214446ead89de7152214c938cab29dde94dd8f7f3b65d166338 "evidence/$PACKET/FROZEN_CHECK_INPUT.json" | sha256sum --check
+          printf '%s  %s\n' 9f8a51284d3cd22b33800f2ef0b6e3f4a884e326ecd22161a4a795bd9bc97a17 "evidence/$PACKET/FROZEN_CHECK_INPUT.json" | sha256sum --check
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
           printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
           test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1

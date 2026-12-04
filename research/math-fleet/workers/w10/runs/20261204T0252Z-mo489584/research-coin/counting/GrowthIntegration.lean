@@ -1,0 +1,3050 @@
+import Mathlib
+
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Finset.Union
+import Mathlib.Data.Finset.Dedup
+import Mathlib.Data.Multiset.Replicate
+import Mathlib.Algebra.Order.BigOperators.Group.Multiset
+import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
+import Mathlib.Algebra.Order.Ring.Int
+import Mathlib.Algebra.Order.Group.Nat
+import Mathlib.Tactic.ByContra
+import Lean.Elab.Tactic.Omega
+import Lean.Elab.Tactic.NormCast
+
+namespace OMA.S_mo_489584
+
+/-- `M` is a representation of `n` as a sum of elements of `S`. -/
+def IsRep (S : Set ℕ) (n : ℕ) (M : Multiset ℕ) : Prop :=
+  (∀ x ∈ M, x ∈ S) ∧ M.sum = n
+
+/-- Every positive integer has an SSR, unique up to permutation. -/
+def UniqueSSR (S : Set ℕ) : Prop :=
+  ∀ n : ℕ, 1 ≤ n → ∃ M : Multiset ℕ, IsRep S n M ∧
+    (∀ M' : Multiset ℕ, IsRep S n M' → Multiset.card M ≤ Multiset.card M') ∧
+    (∀ M' : Multiset ℕ, IsRep S n M' → Multiset.card M' = Multiset.card M → M' = M)
+
+end OMA.S_mo_489584
+
+
+/-!
+# A maximum principle for unique shortest coin representations
+
+Candidate formalization of the independently reviewed argument in
+`coin/theory/STRUCTURAL_BRIDGES.md` and `coin/formal/STRUCTURAL_REVIEW.md`.
+
+This file proves auxiliary statements with their hypotheses explicit. In
+particular, the final dissociation theorem ASSUMES unbounded shortest lengths;
+deriving that hypothesis in MO 489584 is still missing. No root solution or
+checker acceptance is claimed. This candidate must be typechecked when the
+shared runtime becomes available.
+-/
+
+namespace OMA.CoinMaximum489584
+
+open OMA.S_mo_489584
+
+/-- Integer-valued score, so negative values are not truncated. -/
+def score (f : ℕ → ℕ) (L n : ℕ) : ℤ := (L : ℤ) * (f n : ℤ) - (n : ℤ)
+
+theorem score_le_iff (f : ℕ → ℕ) (L u v : ℕ) :
+    score f L u ≤ score f L v ↔ L * f u + v ≤ L * f v + u := by
+  constructor
+  · intro h
+    have hc : (L : ℤ) * (f u : ℤ) + (v : ℤ) ≤
+        (L : ℤ) * (f v : ℤ) + (u : ℤ) := by
+      dsimp [score] at h
+      omega
+    exact_mod_cast hc
+  · intro h
+    have hc : (L : ℤ) * (f u : ℤ) + (v : ℤ) ≤
+        (L : ℤ) * (f v : ℤ) + (u : ℤ) := by exact_mod_cast h
+    dsimp [score]
+    omega
+
+/-- An explicit cutoff beyond which the score is negative. -/
+theorem score_negative_after_cutoff {f : ℕ → ℕ} {L b : ℕ}
+    (hbL : L < b) (hbound : ∀ n : ℕ, f n ≤ n / b + (b - 1))
+    {n : ℕ} (hn : b * (L * (b - 1) + 1) ≤ n) : score f L n < 0 := by
+  have hb : 0 < b := by omega
+  have hq : L * (b - 1) + 1 ≤ n / b := by
+    apply (Nat.le_div_iff_mul_le hb).2
+    calc
+      (L * (b - 1) + 1) * b = b * (L * (b - 1) + 1) := Nat.mul_comm _ _
+      _ ≤ n := hn
+  have hprod := Nat.mul_le_mul_left L (hbound n)
+  have hmore := Nat.mul_le_mul_right (n / b) (show L + 1 ≤ b by omega)
+  have hdiv := Nat.div_add_mod n b
+  simp only [Nat.mul_add, Nat.add_mul, Nat.one_mul] at hprod hmore
+  have hstrict : L * f n < n := by omega
+  have hcast : (L : ℤ) * (f n : ℤ) < (n : ℤ) := by exact_mod_cast hstrict
+  dsimp [score]
+  omega
+
+/-- Sublinear comparison with one denomination larger than L is enough for a
+global score maximum; the proof searches an explicit finite interval. -/
+theorem score_has_maximum_of_bound {f : ℕ → ℕ} (hf0 : f 0 = 0)
+    (L b : ℕ) (hbL : L < b) (hbound : ∀ n : ℕ, f n ≤ n / b + (b - 1)) :
+    ∃ N : ℕ, ∀ n : ℕ, score f L n ≤ score f L N := by
+  classical
+  let T := b * (L * (b - 1) + 1)
+  have hT : 0 < T := Nat.mul_pos (by omega) (by omega)
+  have hnonempty : (Finset.range T).Nonempty := ⟨0, Finset.mem_range.mpr hT⟩
+  obtain ⟨N, _hN, hmax⟩ := (Finset.range T).exists_max_image (score f L) hnonempty
+  have hzero : 0 ≤ score f L N := by
+    have hz := hmax 0 (Finset.mem_range.mpr hT)
+    simpa [score, hf0] using hz
+  refine ⟨N, ?_⟩
+  intro n
+  by_cases hn : n < T
+  · exact hmax n (Finset.mem_range.mpr hn)
+  · have hnegative := score_negative_after_cutoff hbL hbound (show T ≤ n by omega)
+    exact hnegative.le.trans hzero
+
+theorem score_has_maximum {f : ℕ → ℕ} (hf0 : f 0 = 0)
+    (hslow : ∀ L : ℕ, ∃ b : ℕ, L < b ∧ ∀ n : ℕ, f n ≤ n / b + (b - 1))
+    (L : ℕ) : ∃ N : ℕ, ∀ n : ℕ, score f L n ≤ score f L N := by
+  obtain ⟨b, hbL, hbound⟩ := hslow L
+  exact score_has_maximum_of_bound hf0 L b hbL hbound
+
+/-- At a score maximum, a permissible positive backward coin step decreases
+the shortest length by exactly one. -/
+theorem predecessor_length_at_maximum {f : ℕ → ℕ} {L N s : ℕ}
+    (hs : 0 < s) (hsN : s ≤ N)
+    (hmax : ∀ n : ℕ, score f L n ≤ score f L N)
+    (hstep : f N ≤ f (N - s) + 1) : f (N - s) + 1 = f N := by
+  have hm := (score_le_iff f L (N - s) N).mp (hmax (N - s))
+  have hlt : f (N - s) < f N := by
+    by_contra! hge
+    have hmul := Nat.mul_le_mul_left L hge
+    omega
+  omega
+
+/-- If f is unbounded, score maxima can be placed beyond every prescribed
+bound. The chosen positive coefficient is L=u+1. -/
+theorem arbitrarily_large_score_maxima {f : ℕ → ℕ} (hf0 : f 0 = 0)
+    (hslow : ∀ L : ℕ, ∃ b : ℕ, L < b ∧ ∀ n : ℕ, f n ≤ n / b + (b - 1))
+    (hunbounded : ∀ K : ℕ, ∃ u : ℕ, K < f u) (A : ℕ) :
+    ∃ L N : ℕ, 0 < L ∧ A < N ∧ ∀ n : ℕ, score f L n ≤ score f L N := by
+  classical
+  obtain ⟨t, _ht, hK⟩ := (Finset.range (A + 1)).exists_max_image f
+    ⟨0, by simp⟩
+  obtain ⟨u, hu⟩ := hunbounded (f t)
+  let L := u + 1
+  obtain ⟨N, hN⟩ := score_has_maximum hf0 hslow L
+  have hAN : A < N := by
+    by_contra! hsmall
+    have hNt := hK N (Finset.mem_range.mpr (by omega))
+    have hmul := Nat.mul_le_mul_left L (show f N + 1 ≤ f u by omega)
+    simp only [Nat.mul_add, Nat.mul_one] at hmul
+    have hscore := (score_le_iff f L u N).mp (hN u)
+    have hLu : u < L := by dsimp [L]; omega
+    omega
+  exact ⟨L, N, by dsimp [L]; omega, hAN, hN⟩
+
+/-- A shortest representation, with uniqueness supplied separately. -/
+def IsShortest (S : Set ℕ) (n : ℕ) (M : Multiset ℕ) : Prop :=
+  IsRep S n M ∧ ∀ T : Multiset ℕ, IsRep S n T → M.card ≤ T.card
+
+theorem shortest_zero_card {S : Set ℕ} {M : Multiset ℕ}
+    (h : IsShortest S 0 M) : M.card = 0 := by
+  have hempty : IsRep S 0 (0 : Multiset ℕ) := by simp [IsRep]
+  have hc := h.2 0 hempty
+  simpa using hc
+
+theorem shortest_unique {S : Set ℕ} (hu : UniqueSSR S) {n : ℕ}
+    {L R : Multiset ℕ} (hL : IsShortest S n L) (hR : IsShortest S n R) : L = R := by
+  by_cases hn : n = 0
+  · subst n
+    have hLc := shortest_zero_card hL
+    have hRc := shortest_zero_card hR
+    exact (Multiset.card_eq_zero.mp hLc).trans (Multiset.card_eq_zero.mp hRc).symm
+  · obtain ⟨M, hM, hmin, huniq⟩ := hu n (by omega)
+    have hLM : L.card = M.card := Nat.le_antisymm (hL.2 M hM) (hmin L hL.1)
+    have hRM : R.card = M.card := Nat.le_antisymm (hR.2 M hM) (hmin R hR.1)
+    exact (huniq L hL.1 hLM).trans (huniq R hR.1 hRM).symm
+
+theorem shortest_part {S : Set ℕ} {n : ℕ} {U V : Multiset ℕ}
+    (h : IsShortest S n (U + V)) : IsShortest S U.sum U := by
+  refine ⟨⟨fun x hx => h.1.1 x (Multiset.mem_add.mpr (Or.inl hx)), rfl⟩, ?_⟩
+  intro T hT
+  have hTV : IsRep S n (T + V) := by
+    constructor
+    · intro x hx
+      rcases Multiset.mem_add.mp hx with hx | hx
+      · exact hT.1 x hx
+      · exact h.1.1 x (Multiset.mem_add.mpr (Or.inr hx))
+    · calc
+        (T + V).sum = U.sum + V.sum := by rw [Multiset.sum_add, hT.2]
+        _ = n := by simpa only [Multiset.sum_add] using h.1.2
+  have hc := h.2 (T + V) hTV
+  simp only [Multiset.card_add] at hc
+  omega
+
+theorem shortest_submultiset {S : Set ℕ} {n : ℕ} {R U : Multiset ℕ}
+    (hR : IsShortest S n R) (hUR : U ≤ R) : IsShortest S U.sum U := by
+  obtain ⟨V, hV⟩ := Multiset.le_iff_exists_add.mp hUR
+  rw [hV] at hR
+  exact shortest_part hR
+
+/-- Appending a coin to an optimum gives the needed one-step length bound. -/
+theorem coins_mem_at_score_maximum {S : Set ℕ}
+    (hpos : ∀ a ∈ S, 0 < a) (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n))
+    {L N : ℕ}
+    (hmax : ∀ n : ℕ, score (fun j => (R j).card) L n ≤
+      score (fun j => (R j).card) L N) :
+    ∀ s ∈ S, s ≤ N → s ∈ R N := by
+  intro s hs hsN
+  let T := s ::ₘ R (N - s)
+  have hT : IsRep S N T := by
+    constructor
+    · intro a ha
+      rcases Multiset.mem_cons.mp ha with rfl | ha
+      · exact hs
+      · exact (hR (N - s)).1.1 a ha
+    · dsimp [T]
+      rw [Multiset.sum_cons, (hR (N - s)).1.2]
+      omega
+  have hstep : (R N).card ≤ (R (N - s)).card + 1 := by
+    simpa only [T, Multiset.card_cons] using (hR N).2 T hT
+  have he := predecessor_length_at_maximum (hpos s hs) hsN hmax hstep
+  have hcard : T.card = (R N).card := by simpa only [T, Multiset.card_cons] using he
+  have hshortT : IsShortest S N T := by
+    refine ⟨hT, ?_⟩
+    intro U hU
+    rw [hcard]
+    exact (hR N).2 U hU
+  have hsame := shortest_unique hu hshortT (hR N)
+  rw [← hsame]
+  exact Multiset.mem_cons_self s _
+
+/-- A coin b and the coin 1 give the comparison bound required by the
+arithmetic maximum principle. -/
+theorem shortest_length_coin_bound {S : Set ℕ} (h1 : 1 ∈ S)
+    {b : ℕ} (hb : b ∈ S) (hbpos : 0 < b)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n)) (n : ℕ) :
+    (R n).card ≤ n / b + (b - 1) := by
+  let T := Multiset.replicate (n / b) b + Multiset.replicate (n % b) 1
+  have hT : IsRep S n T := by
+    constructor
+    · intro a ha
+      rcases Multiset.mem_add.mp ha with ha | ha
+      · obtain rfl := Multiset.eq_of_mem_replicate ha
+        exact hb
+      · obtain rfl := Multiset.eq_of_mem_replicate ha
+        exact h1
+    · dsimp [T]
+      simp only [Multiset.sum_add, Multiset.sum_replicate, nsmul_eq_mul,
+        Nat.cast_id, Nat.mul_one]
+      simpa only [Nat.mul_comm] using Nat.div_add_mod n b
+  have hc := (hR n).2 T hT
+  have hm := Nat.mod_lt n hbpos
+  simp only [T, Multiset.card_add, Multiset.card_replicate] at hc
+  omega
+
+/-- Every finite collection of coins occurs in one shortest representation,
+provided shortest lengths are unbounded. -/
+theorem common_shortest_of_unbounded_length {S : Set ℕ}
+    (hpos : ∀ a ∈ S, 0 < a) (h1 : 1 ∈ S)
+    (hSunbounded : ∀ K : ℕ, ∃ b ∈ S, K < b) (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n))
+    (hlength : ∀ K : ℕ, ∃ n : ℕ, K < (R n).card)
+    (F : Finset ℕ) (hF : ∀ a ∈ F, a ∈ S) :
+    ∃ (N : ℕ) (M : Multiset ℕ), IsShortest S N M ∧ ∀ a ∈ F, a ∈ M := by
+  have hf0 : (R 0).card = 0 := shortest_zero_card (hR 0)
+  have hslow : ∀ L : ℕ, ∃ b : ℕ, L < b ∧
+      ∀ n : ℕ, (R n).card ≤ n / b + (b - 1) := by
+    intro L
+    obtain ⟨b, hb, hbL⟩ := hSunbounded L
+    exact ⟨b, hbL, shortest_length_coin_bound h1 hb (hpos b hb) R hR⟩
+  obtain ⟨L, N, _hL, hFN, hmax⟩ := arbitrarily_large_score_maxima hf0 hslow hlength F.val.sum
+  refine ⟨N, R N, hR N, ?_⟩
+  intro a ha
+  apply coins_mem_at_score_maximum hpos hu R hR hmax a (hF a ha)
+  have haF : a ∈ F.val := by simpa using ha
+  exact (Multiset.le_sum_of_mem haF).trans hFN.le
+
+/-- The unbounded-length structural bridge. This is not the root theorem:
+unbounded shortest lengths are an explicit additional hypothesis. -/
+theorem distinct_subset_sums_of_unbounded_length {S : Set ℕ}
+    (hpos : ∀ a ∈ S, 0 < a) (h1 : 1 ∈ S)
+    (hSunbounded : ∀ K : ℕ, ∃ b ∈ S, K < b) (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n))
+    (hlength : ∀ K : ℕ, ∃ n : ℕ, K < (R n).card)
+    (A B : Finset ℕ) (hA : ∀ a ∈ A, a ∈ S) (hB : ∀ b ∈ B, b ∈ S)
+    (hsum : A.val.sum = B.val.sum) : A = B := by
+  have hAB : ∀ a ∈ A ∪ B, a ∈ S := by
+    intro a ha
+    rcases Finset.mem_union.mp ha with ha | ha
+    · exact hA a ha
+    · exact hB a ha
+  obtain ⟨N, M, hM, hcontains⟩ :=
+    common_shortest_of_unbounded_length hpos h1 hSunbounded hu R hR hlength (A ∪ B) hAB
+  have hAM : A.val ≤ M := by
+    apply (Multiset.le_iff_subset A.nodup).2
+    intro a ha
+    exact hcontains a (Finset.mem_union_left B (by simpa using ha))
+  have hBM : B.val ≤ M := by
+    apply (Multiset.le_iff_subset B.nodup).2
+    intro b hb
+    exact hcontains b (Finset.mem_union_right A (by simpa using hb))
+  have hshortA := shortest_submultiset hM hAM
+  have hshortB := shortest_submultiset hM hBM
+  apply Finset.val_injective
+  exact shortest_unique hu (by simpa only [hsum] using hshortA) hshortB
+
+end OMA.CoinMaximum489584
+
+#print axioms OMA.CoinMaximum489584.score_has_maximum
+#print axioms OMA.CoinMaximum489584.coins_mem_at_score_maximum
+#print axioms OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length
+
+/-!
+# A quantitative bound from an explicit squarefree shortening
+
+The preceding checked maximum-principle body is preserved verbatim. The new
+statements below keep the shortening witness and the bound on the finite
+initial interval explicit. Neither statement assumes or proves the missing
+gap-versus-length implication in the registered root problem.
+-/
+
+namespace OMA.CoinMaximum489584
+
+open OMA.S_mo_489584
+
+/-- If a finite set of coins admits a strictly shorter representation of its
+sum, no score maximizer can reach an upper bound for all coins in that set. -/
+theorem score_maximum_below_of_shortening {S : Set ℕ}
+    (hpos : ∀ a ∈ S, 0 < a) (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n))
+    (T : Finset ℕ) (hT : ∀ a ∈ T, a ∈ S)
+    (A : ℕ) (hsmall : ∀ a ∈ T, a ≤ A)
+    (U : Multiset ℕ) (hU : IsRep S T.val.sum U) (hshorter : U.card < T.card)
+    {L N : ℕ}
+    (hmax : ∀ n : ℕ, score (fun j => (R j).card) L n ≤
+      score (fun j => (R j).card) L N) : N < A := by
+  by_contra! hAN
+  have hTR : T.val ≤ R N := by
+    apply (Multiset.le_iff_subset T.nodup).2
+    intro a ha
+    have haT : a ∈ T := by simpa using ha
+    exact coins_mem_at_score_maximum hpos hu R hR hmax a (hT a haT)
+      ((hsmall a haT).trans hAN)
+  have hminimal := shortest_submultiset (hR N) hTR
+  have hle := hminimal.2 U hU
+  change T.card ≤ U.card at hle
+  omega
+
+/-- An explicit squarefree shortening upgrades any bound on shortest lengths
+below A to the same bound at every nonnegative total. The set must be unbounded
+so that each score function has a maximum. The witness U and the finite-interval
+bound remain assumptions; this is an auxiliary implication, not a root solution. -/
+theorem global_length_bound_of_shortening {S : Set ℕ}
+    (hpos : ∀ a ∈ S, 0 < a) (h1 : 1 ∈ S)
+    (hSunbounded : ∀ B : ℕ, ∃ b ∈ S, B < b) (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n))
+    (T : Finset ℕ) (hT : ∀ a ∈ T, a ∈ S)
+    (A : ℕ) (hsmall : ∀ a ∈ T, a ≤ A)
+    (U : Multiset ℕ) (hU : IsRep S T.val.sum U) (hshorter : U.card < T.card)
+    (K : ℕ) (hprefix : ∀ n : ℕ, n < A → (R n).card ≤ K) :
+    ∀ n : ℕ, (R n).card ≤ K := by
+  have hf0 : (R 0).card = 0 := shortest_zero_card (hR 0)
+  have hslow : ∀ L : ℕ, ∃ b : ℕ, L < b ∧
+      ∀ n : ℕ, (R n).card ≤ n / b + (b - 1) := by
+    intro L
+    obtain ⟨b, hb, hbL⟩ := hSunbounded L
+    exact ⟨b, hbL, shortest_length_coin_bound h1 hb (hpos b hb) R hR⟩
+  intro n
+  obtain ⟨N, hmax⟩ := score_has_maximum hf0 hslow (n + 1)
+  have hNA := score_maximum_below_of_shortening hpos hu R hR T hT A hsmall
+    U hU hshorter hmax
+  have hNK := hprefix N hNA
+  by_contra! hKn
+  have hmul := Nat.mul_le_mul_left (n + 1)
+    (show (R N).card + 1 ≤ (R n).card by omega)
+  simp only [Nat.mul_add, Nat.mul_one] at hmul
+  have hscore := (score_le_iff (fun j => (R j).card) (n + 1) n N).mp (hmax n)
+  omega
+
+end OMA.CoinMaximum489584
+
+#print axioms OMA.CoinMaximum489584.score_maximum_below_of_shortening
+#print axioms OMA.CoinMaximum489584.global_length_bound_of_shortening
+
+
+/-!
+# A binary prefix and one extra denomination force bounded shortest length
+
+This extension constructs binary representations by induction, then applies the
+checked explicit-shortening theorem with threshold A = 2^k. Its final interface
+accepts exactly the relevant outputs of R1.least_departure. The proof does not
+assume the leastness or k >= 3 properties, since they are not needed here.
+No conclusion about bounded denomination gaps or the full root is asserted.
+-/
+
+namespace OMA.CoinMaximum489584
+
+open OMA.S_mo_489584
+
+/-- Every n below 2^k has a squarefree representation using at most k powers
+of two, all with exponent strictly below k. -/
+theorem exists_binary_finset (k n : ℕ) (hn : n < 2 ^ k) :
+    ∃ T : Finset ℕ, (∀ a ∈ T, ∃ i < k, a = 2 ^ i) ∧
+      T.val.sum = n ∧ T.card ≤ k := by
+  classical
+  induction k generalizing n with
+  | zero =>
+    have hn0 : n = 0 := by
+      simp only [pow_zero] at hn
+      omega
+    subst n
+    exact ⟨∅, by simp, by simp, by simp⟩
+  | succ k ih =>
+    by_cases hlow : n < 2 ^ k
+    · obtain ⟨T, hT, hsum, hcard⟩ := ih n hlow
+      refine ⟨T, ?_, hsum, ?_⟩
+      · intro a ha
+        obtain ⟨i, hi, hai⟩ := hT a ha
+        exact ⟨i, by omega, hai⟩
+      · omega
+    · have hrem : n - 2 ^ k < 2 ^ k := by
+        rw [pow_succ] at hn
+        omega
+      obtain ⟨T, hT, hsum, hcard⟩ := ih (n - 2 ^ k) hrem
+      have hnot : 2 ^ k ∉ T := by
+        intro hmem
+        obtain ⟨i, hi, heq⟩ := hT (2 ^ k) hmem
+        have hlt := Nat.pow_lt_pow_right (by decide : 1 < 2) hi
+        omega
+      refine ⟨insert (2 ^ k) T, ?_, ?_, ?_⟩
+      · intro a ha
+        rcases Finset.mem_insert.mp ha with heq | hmem
+        · exact ⟨k, by omega, heq⟩
+        · obtain ⟨i, hi, hai⟩ := hT a hmem
+          exact ⟨i, by omega, hai⟩
+      · rw [Finset.insert_val_of_notMem hnot, Multiset.sum_cons, hsum]
+        omega
+      · rw [Finset.card_insert_of_notMem hnot]
+        omega
+
+/-- The root growth condition already makes S unbounded, once 1 belongs to S.
+Only the strict-successor part of that condition is used. -/
+theorem coin_set_unbounded_of_successor {S : Set ℕ} (h1 : 1 ∈ S)
+    (hg : ∀ a ∈ S, ∃ b ∈ S, a < b) :
+    ∀ B : ℕ, ∃ b ∈ S, B < b := by
+  intro B
+  induction B with
+  | zero => exact ⟨1, h1, by decide⟩
+  | succ B ih =>
+    obtain ⟨b, hb, hBb⟩ := ih
+    obtain ⟨c, hc, hbc⟩ := hg b hb
+    exact ⟨c, hc, by omega⟩
+
+/-- A full binary prefix through 2^k and any extra coin strictly between 2^k
+and 2^(k+1) force all shortest representations to have at most k coins.
+Neither leastness of the extra coin nor an unbounded-gap condition is used. -/
+theorem global_length_bound_of_binary_extra {S : Set ℕ}
+    (hpos : ∀ a ∈ S, 0 < a)
+    (hSunbounded : ∀ B : ℕ, ∃ b ∈ S, B < b) (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n))
+    (k C : ℕ) (hC : C ∈ S) (hlo : 2 ^ k < C) (hhi : C < 2 ^ (k + 1))
+    (hpows : ∀ i ≤ k, 2 ^ i ∈ S) : ∀ n : ℕ, (R n).card ≤ k := by
+  classical
+  have h1 : 1 ∈ S := by simpa only [pow_zero] using hpows 0 (Nat.zero_le k)
+  have hrem : C - 2 ^ k < 2 ^ k := by
+    rw [pow_succ] at hhi
+    omega
+  obtain ⟨D, hD, hDsum, _hDcard⟩ := exists_binary_finset k (C - 2 ^ k) hrem
+  have hnot : 2 ^ k ∉ D := by
+    intro hmem
+    obtain ⟨i, hi, heq⟩ := hD (2 ^ k) hmem
+    have hlt := Nat.pow_lt_pow_right (by decide : 1 < 2) hi
+    omega
+  have hDpos : 0 < D.card := by
+    by_contra! hzero
+    have hDempty : D = ∅ := Finset.card_eq_zero.mp (by omega)
+    have hremzero : C - 2 ^ k = 0 := by simpa only [hDempty, Finset.empty_val,
+      Multiset.sum_zero] using hDsum.symm
+    omega
+  let T := insert (2 ^ k) D
+  have hT : ∀ a ∈ T, a ∈ S := by
+    intro a ha
+    rcases Finset.mem_insert.mp ha with heq | hmem
+    · simpa only [heq] using hpows k (Nat.le_refl k)
+    · obtain ⟨i, hi, heq⟩ := hD a hmem
+      simpa only [heq] using hpows i (by omega)
+  have hsmall : ∀ a ∈ T, a ≤ 2 ^ k := by
+    intro a ha
+    rcases Finset.mem_insert.mp ha with heq | hmem
+    · omega
+    · obtain ⟨i, hi, heq⟩ := hD a hmem
+      have hlt := Nat.pow_lt_pow_right (by decide : 1 < 2) hi
+      omega
+  have hTsum : T.val.sum = C := by
+    dsimp only [T]
+    rw [Finset.insert_val_of_notMem hnot, Multiset.sum_cons, hDsum]
+    omega
+  have hU : IsRep S T.val.sum ({C} : Multiset ℕ) := by
+    constructor
+    · intro a ha
+      have heq : a = C := by simpa only [Multiset.mem_singleton] using ha
+      simpa only [heq] using hC
+    · simpa only [Multiset.sum_singleton] using hTsum.symm
+  have hshorter : ({C} : Multiset ℕ).card < T.card := by
+    dsimp only [T]
+    rw [Multiset.card_singleton, Finset.card_insert_of_notMem hnot]
+    omega
+  have hprefix : ∀ n : ℕ, n < 2 ^ k → (R n).card ≤ k := by
+    intro n hn
+    obtain ⟨E, hE, hEsum, hEcard⟩ := exists_binary_finset k n hn
+    have hErep : IsRep S n E.val := by
+      refine ⟨?_, hEsum⟩
+      intro a ha
+      obtain ⟨i, hi, heq⟩ := hE a (by simpa using ha)
+      simpa only [heq] using hpows i (by omega)
+    exact ((hR n).2 E.val hErep).trans hEcard
+  exact global_length_bound_of_shortening hpos h1 hSunbounded hu R hR T hT
+    (2 ^ k) hsmall {C} hU hshorter k hprefix
+
+/-- Directly compatible with the root hypotheses and the binary-prefix/extra
+coin outputs of R1.least_departure. Additional R1 outputs (k >= 3, leastness,
+and the three-summand obstruction) are not required for this consequence. -/
+theorem global_length_bound_at_least_departure {S : Set ℕ}
+    (hs : ((∀ c ∈ S, 0 < c) ∧
+      (∀ a ∈ S, ∃ b ∈ S, a < b ∧ b ≤ 2 * a) ∧
+      (∀ D : ℕ, ∃ a ∈ S, ∀ c ∈ S, a < c → a + D < c) ∧ UniqueSSR S))
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n))
+    (k C : ℕ) (hC : C ∈ S) (hlo : 2 ^ k < C) (hhi : C < 2 ^ (k + 1))
+    (hpows : ∀ i ≤ k, 2 ^ i ∈ S) : ∀ n : ℕ, (R n).card ≤ k := by
+  have h1 : 1 ∈ S := by simpa only [pow_zero] using hpows 0 (Nat.zero_le k)
+  have hSunbounded : ∀ B : ℕ, ∃ b ∈ S, B < b := by
+    apply coin_set_unbounded_of_successor h1
+    intro a ha
+    obtain ⟨b, hb, hab, _hupper⟩ := hs.2.1 a ha
+    exact ⟨b, hb, hab⟩
+  exact global_length_bound_of_binary_extra hs.1 hSunbounded hs.2.2.2 R hR
+    k C hC hlo hhi hpows
+
+end OMA.CoinMaximum489584
+
+#print axioms OMA.CoinMaximum489584.exists_binary_finset
+#print axioms OMA.CoinMaximum489584.coin_set_unbounded_of_successor
+#print axioms OMA.CoinMaximum489584.global_length_bound_of_binary_extra
+#print axioms OMA.CoinMaximum489584.global_length_bound_at_least_departure
+
+
+/-!
+# Conditional classification and an exact bounded-length alternative
+
+The following extension removes any reliance on R1.least_departure. Under
+positive coins, the root growth condition, and UniqueSSR, unbounded shortest
+lengths imply that the coin set is exactly the powers of two. The unbounded-
+length hypothesis is explicit and is not derived from the root's gap condition.
+The final dichotomy isolates bounded shortest lengths as the remaining case.
+-/
+
+namespace OMA.CoinMaximum489584
+
+open OMA.S_mo_489584
+
+/-- A representation of 1 using positive natural-number coins must use coin 1. -/
+theorem one_mem_of_positive_rep {S : Set ℕ} (hpos : ∀ a ∈ S, 0 < a)
+    {M : Multiset ℕ} (hM : IsRep S 1 M) : 1 ∈ S := by
+  have hne : M ≠ 0 := by
+    intro hzero
+    have hsum := hM.2
+    rw [hzero, Multiset.sum_zero] at hsum
+    omega
+  obtain ⟨a, ha⟩ := Multiset.exists_mem_of_ne_zero hne
+  have haS := hM.1 a ha
+  have hap := hpos a haS
+  have hale := Multiset.le_sum_of_mem ha
+  have hsum := hM.2
+  have heq : a = 1 := by omega
+  simpa only [heq] using haS
+
+/-- With the exact root growth condition, unbounded shortest lengths force the
+binary coin system. The unbounded-length assumption is not a conclusion from
+unbounded denomination gaps; that separate bridge is the unresolved root case. -/
+theorem binary_of_unbounded_shortest_lengths {S : Set ℕ}
+    (hpos : ∀ a ∈ S, 0 < a)
+    (hg : ∀ a ∈ S, ∃ b ∈ S, a < b ∧ b ≤ 2 * a) (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n))
+    (hlength : ∀ K : ℕ, ∃ n : ℕ, K < (R n).card) :
+    S = Set.range (fun k : ℕ => 2 ^ k) := by
+  classical
+  have h1 : 1 ∈ S := one_mem_of_positive_rep hpos (hR 1).1
+  have hSunbounded : ∀ B : ℕ, ∃ b ∈ S, B < b := by
+    apply coin_set_unbounded_of_successor h1
+    intro a ha
+    obtain ⟨b, hb, hab, _hupper⟩ := hg a ha
+    exact ⟨b, hb, hab⟩
+  have hprefix : ∀ k : ℕ, ∀ i ≤ k, 2 ^ i ∈ S := by
+    intro k
+    induction k with
+    | zero =>
+      intro i hi
+      have hi0 : i = 0 := by omega
+      simpa only [hi0, pow_zero] using h1
+    | succ k ih =>
+      obtain ⟨b, hb, hlo, hupper⟩ := hg (2 ^ k) (ih k (Nat.le_refl k))
+      have hle : b ≤ 2 ^ (k + 1) := by
+        simpa only [pow_succ, Nat.mul_comm] using hupper
+      have heq : b = 2 ^ (k + 1) := by
+        by_contra hne
+        have hstrict : b < 2 ^ (k + 1) := by omega
+        have hbound := global_length_bound_of_binary_extra hpos hSunbounded hu
+          R hR k b hb hlo hstrict ih
+        obtain ⟨n, hn⟩ := hlength k
+        have hnk := hbound n
+        omega
+      have hnext : 2 ^ (k + 1) ∈ S := by simpa only [heq] using hb
+      intro i hi
+      by_cases hprev : i ≤ k
+      · exact ih i hprev
+      · have hieq : i = k + 1 := by omega
+        simpa only [hieq] using hnext
+  have hpows : ∀ k : ℕ, 2 ^ k ∈ S := fun k => hprefix k k (Nat.le_refl k)
+  apply Set.ext
+  intro a
+  constructor
+  · intro ha
+    obtain ⟨T, hT, hTsum, _hTcard⟩ :=
+      exists_binary_finset a a (Nat.lt_two_pow_self (n := a))
+    have hTS : ∀ t ∈ T, t ∈ S := by
+      intro t ht
+      obtain ⟨i, _hi, heq⟩ := hT t ht
+      simpa only [heq] using hpows i
+    have hsingle : ∀ t ∈ ({a} : Finset ℕ), t ∈ S := by
+      intro t ht
+      have heq : t = a := Finset.mem_singleton.mp ht
+      simpa only [heq] using ha
+    have hsame : T = ({a} : Finset ℕ) :=
+      distinct_subset_sums_of_unbounded_length hpos h1 hSunbounded hu R hR hlength
+        T {a} hTS hsingle (by simpa using hTsum)
+    have haT : a ∈ T := by rw [hsame]; simp
+    obtain ⟨i, _hi, hai⟩ := hT a haT
+    exact ⟨i, hai.symm⟩
+  · rintro ⟨k, rfl⟩
+    exact hpows k
+
+/-- Under positivity, growth, and UniqueSSR, either the system is binary or
+all shortest lengths admit one finite global bound. No gap condition has been
+used to exclude the latter alternative. -/
+theorem binary_or_bounded_shortest_lengths {S : Set ℕ}
+    (hpos : ∀ a ∈ S, 0 < a)
+    (hg : ∀ a ∈ S, ∃ b ∈ S, a < b ∧ b ≤ 2 * a) (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n : ℕ, IsShortest S n (R n)) :
+    S = Set.range (fun k : ℕ => 2 ^ k) ∨ ∃ K : ℕ, ∀ n : ℕ, (R n).card ≤ K := by
+  classical
+  by_cases hbounded : ∃ K : ℕ, ∀ n : ℕ, (R n).card ≤ K
+  · exact Or.inr hbounded
+  · have hlength : ∀ K : ℕ, ∃ n : ℕ, K < (R n).card := by
+      intro K
+      by_contra! hK
+      exact hbounded ⟨K, hK⟩
+    exact Or.inl (binary_of_unbounded_shortest_lengths hpos hg hu R hR hlength)
+
+end OMA.CoinMaximum489584
+
+#print axioms OMA.CoinMaximum489584.one_mem_of_positive_rep
+#print axioms OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths
+#print axioms OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths
+
+-- Append after FiniteLaplace.lean and HistogramSuffix.lean.
+namespace OMA.CoinAnalytic489584
+
+noncomputable def denomPrefix (D : Set ℕ) (T : ℕ) : Finset ℕ := by
+  classical
+  exact (Finset.range (T+1)).filter (· ∈ D)
+
+noncomputable def orderedPrefix (D : Set ℕ) (H T : ℕ) : Finset (Fin H → ℕ) :=
+  (Fintype.piFinset (fun _ : Fin H => denomPrefix D T)).filter (fun w => ∑ i, w i ≤ T)
+
+theorem mem_denomPrefix {D : Set ℕ} {T s : ℕ} :
+    s ∈ denomPrefix D T ↔ s ∈ D ∧ s ≤ T := by
+  classical
+  simp [denomPrefix, and_comm]
+
+theorem mem_orderedPrefix {D : Set ℕ} {H T : ℕ} {w : Fin H → ℕ} :
+    w ∈ orderedPrefix D H T ↔ (∀ i, w i ∈ D) ∧ ∑ i, w i ≤ T := by
+  classical
+  constructor
+  · intro hw
+    obtain ⟨hp, htotal⟩ := Finset.mem_filter.mp hw
+    refine ⟨fun i => (mem_denomPrefix.mp (Fintype.mem_piFinset.mp hp i)).1, htotal⟩
+  · rintro ⟨hp, ht⟩
+    apply Finset.mem_filter.mpr
+    refine ⟨Fintype.mem_piFinset.mpr (fun i => mem_denomPrefix.mpr ⟨hp i, ?_⟩), ht⟩
+    exact le_trans (Finset.single_le_sum (f := w) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)) ht
+
+end OMA.CoinAnalytic489584
+
+/- Append after ConditionalClassification and WordSandwichSuffix. -/
+namespace OMA.CoinAmountCount489584
+
+open OMA.S_mo_489584 OMA.CoinAnalytic489584
+open scoped Classical
+
+/-- Possible sums of at most q letters from A, including repetition. -/
+def shortTotals (A : Finset ℕ) : ℕ → Finset ℕ
+  | 0 => {0}
+  | q+1 => ((insert 0 A) ×ˢ (shortTotals A q)).image (fun z => z.1+z.2)
+
+theorem card_shortTotals (A : Finset ℕ) (q : ℕ) :
+    (shortTotals A q).card ≤ (A.card+1)^q := by
+  induction q with
+  | zero => simp [shortTotals]
+  | succ q ih =>
+    have hins : (insert 0 A).card ≤ A.card+1 := by
+      by_cases hm : 0 ∈ A <;> simp [hm]
+    calc
+      _ ≤ ((insert 0 A) ×ˢ shortTotals A q).card := Finset.card_image_le
+      _ = (insert 0 A).card*(shortTotals A q).card := Finset.card_product _ _
+      _ ≤ (A.card+1)*(A.card+1)^q := Nat.mul_le_mul hins ih
+      _ = _ := by rw [pow_succ, Nat.mul_comm]
+
+theorem mem_shortTotals (A : Finset ℕ) (M : Multiset ℕ)
+    (hm : ∀ s ∈ M, s ∈ A) (q : ℕ) (hq : M.card ≤ q) : M.sum ∈ shortTotals A q := by
+  have hzero (k : ℕ) : 0 ∈ shortTotals A k := by
+    induction k with
+    | zero => simp [shortTotals]
+    | succ k ih =>
+      exact Finset.mem_image.mpr ⟨(0,0),
+        Finset.mem_product.mpr ⟨Finset.mem_insert_self _ _, ih⟩, rfl⟩
+  induction M using Multiset.induction_on generalizing q with
+  | empty => simpa using hzero q
+  | cons a U ih =>
+    cases q with
+    | zero => simp at hq
+    | succ q =>
+      have ha := hm a (Multiset.mem_cons_self _ _)
+      have hu (z : ℕ) (hz : z ∈ U) := hm z (Multiset.mem_cons.mpr (Or.inr hz))
+      have hc : U.card ≤ q := by simpa using hq
+      exact Finset.mem_image.mpr ⟨(a,U.sum),
+        Finset.mem_product.mpr ⟨Finset.mem_insert_of_mem ha, ih hu q hc⟩,
+        (Multiset.sum_cons _ _).symm⟩
+
+/-- Original-value alphabet for payments of pn, n≤X. Every exceptional
+denomination occurs below A. A divided denomination is bounded by X itself. -/
+noncomputable def paymentAlphabet (S : Set ℕ) (p A X : ℕ) : Finset ℕ :=
+  Finset.range A ∪ (denomPrefix {s | p*s ∈ S} X).image (p*·)
+
+theorem card_paymentAlphabet (S : Set ℕ) (p A X : ℕ) :
+    (paymentAlphabet S p A X).card ≤ A + (denomPrefix {s | p*s ∈ S} X).card := by
+  calc
+    _ ≤ (Finset.range A).card+((denomPrefix {s | p*s ∈ S} X).image (p*·)).card :=
+      Finset.card_union_le _ _
+    _ ≤ _ := by
+      rw [Finset.card_range]
+      exact Nat.add_le_add_left (Finset.card_image_le
+        (s := denomPrefix {s | p*s ∈ S} X) (f := (p*·))) A
+
+theorem mem_paymentAlphabet {S : Set ℕ} {p A X n : ℕ} (hp : 0 < p)
+    (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s) (hn : n ≤ X) (M : Multiset ℕ) (hM : IsRep S (p*n) M)
+    (s : ℕ) (hs : s ∈ M) : s ∈ paymentAlphabet S p A X := by
+  by_cases ha : s < A
+  · exact Finset.mem_union_left _ (Finset.mem_range.mpr ha)
+  · have hsS := hM.1 s hs
+    obtain ⟨z, hz⟩ := hdiv s hsS (by omega)
+    have hle : p*z ≤ p*n := by
+      rw [← hz, ← hM.2]
+      exact Multiset.le_sum_of_mem hs
+    have hzX : z ≤ X := (Nat.le_of_mul_le_mul_left hle hp).trans hn
+    have hzS : p*z ∈ S := by rw [← hz]; exact hsS
+    exact Finset.mem_union_right _ (Finset.mem_image.mpr
+      ⟨z, mem_denomPrefix.mpr ⟨hzS, hzX⟩, hz.symm⟩)
+
+private theorem card_of_scaled_cover (p : ℕ) (hp : 0 < p) (Z T : Finset ℕ)
+    (hcover : ∀ n ∈ Z, p*n ∈ T) : Z.card ≤ T.card := by
+  have hi : Function.Injective (p*·) := fun _ _ he => Nat.eq_of_mul_eq_mul_left hp he
+  calc
+    _ = (Z.image (p*·)).card := (Finset.card_image_of_injective _ hi).symm
+    _ ≤ _ := Finset.card_le_card (by
+      intro x hx
+      obtain ⟨n, hn, rfl⟩ := Finset.mem_image.mp hx
+      exact hcover n hn)
+
+/-- Cardinality of all low original ranks in the scaled interval. -/
+theorem card_low_amounts {S : Set ℕ} (p A X q : ℕ) (hp : 0 < p)
+    (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ z, IsRep S z (R z)) :
+    ((Finset.range (X+1)).filter (fun n => (R (p*n)).card ≤ q)).card ≤
+      (A + (denomPrefix {s | p*s ∈ S} X).card + 1)^q := by
+  let W := paymentAlphabet S p A X
+  apply le_trans (b := (shortTotals W q).card)
+  · apply card_of_scaled_cover p hp
+    intro n hn
+    obtain ⟨hx, hc⟩ := Finset.mem_filter.mp hn
+    have hX := Nat.lt_succ_iff.mp (Finset.mem_range.mp hx)
+    rw [← (hR (p*n)).2]
+    exact mem_shortTotals W (R (p*n)) (mem_paymentAlphabet hp hdiv hX _ (hR _) ) q hc
+  · exact (card_shortTotals W q).trans (Nat.pow_le_pow_left
+      (Nat.add_le_add_right (card_paymentAlphabet S p A X) 1) q)
+
+/-- One exceptional coin costs one slot. Remaining original coins may still
+be mixed and may repeat. -/
+theorem card_mixed_amounts {S : Set ℕ} (p A X q : ℕ) (hp : 0 < p)
+    (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ z, IsRep S z (R z)) :
+    ((Finset.range (X+1)).filter (fun n =>
+      (R (p*n)).card ≤ q+1 ∧ ∃ s ∈ R (p*n), ¬p ∣ s)).card ≤
+      A*(A+(denomPrefix {s | p*s ∈ S} X).card+1)^q := by
+  classical
+  let W := paymentAlphabet S p A X
+  let Z := ((Finset.range A) ×ˢ shortTotals W q).image (fun z => z.1+z.2)
+  apply le_trans (b := Z.card)
+  · apply card_of_scaled_cover p hp
+    intro n hn
+    obtain ⟨hx, hc, s, hmem, hbad⟩ := Finset.mem_filter.mp hn
+    have hX := Nat.lt_succ_iff.mp (Finset.mem_range.mp hx)
+    have hsA : s < A := by
+      by_contra! hge
+      exact hbad (hdiv s ((hR _).1 s hmem) hge)
+    obtain ⟨U, he⟩ := Multiset.exists_cons_of_mem hmem
+    have halph := mem_paymentAlphabet hp hdiv hX _ (hR (p*n))
+    have hU (v : ℕ) (hv : v ∈ U) : v ∈ W := by
+      apply halph v
+      rw [he]
+      exact Multiset.mem_cons.mpr (Or.inr hv)
+    have hcard : U.card ≤ q := by simpa [he] using hc
+    have hsum := (hR (p*n)).2
+    rw [he, Multiset.sum_cons] at hsum
+    exact Finset.mem_image.mpr ⟨(s,U.sum), Finset.mem_product.mpr
+      ⟨Finset.mem_range.mpr hsA, mem_shortTotals W U hU q hcard⟩, hsum⟩
+  · calc
+      _ ≤ ((Finset.range A) ×ˢ shortTotals W q).card := Finset.card_image_le
+      _ = A*(shortTotals W q).card := by simp
+      _ ≤ _ := Nat.mul_le_mul_left A ((card_shortTotals W q).trans (Nat.pow_le_pow_left
+        (Nat.add_le_add_right (card_paymentAlphabet S p A X) 1) q))
+
+end OMA.CoinAmountCount489584
+
+#print axioms OMA.CoinAmountCount489584.card_shortTotals
+#print axioms OMA.CoinAmountCount489584.mem_shortTotals
+#print axioms OMA.CoinAmountCount489584.card_low_amounts
+#print axioms OMA.CoinAmountCount489584.card_mixed_amounts
+
+/- Append after LowAmountsSuffix. -/
+namespace OMA.CoinAmountCount489584
+
+open OMA.S_mo_489584 OMA.CoinAnalytic489584
+open scoped Classical
+
+theorem repeated_of_not_nodup (M : Multiset ℕ) (h : ¬M.Nodup) :
+    ∃ s U, M = s ::ₘ s ::ₘ U := by
+  induction M using Multiset.induction_on with
+  | empty => simp at h
+  | cons a U ih =>
+    by_cases hm : a ∈ U
+    · obtain ⟨V, he⟩ := Multiset.exists_cons_of_mem hm
+      exact ⟨a,V,congrArg (fun s => a ::ₘ s) he⟩
+    · have hbad : ¬U.Nodup := fun hU => h (Multiset.nodup_cons.mpr ⟨hm,hU⟩)
+      obtain ⟨s,V,rfl⟩ := ih hbad
+      refine ⟨s,a ::ₘ V, ?_⟩
+      calc
+        _ = s ::ₘ a ::ₘ s ::ₘ V := Multiset.cons_swap _ _ _
+        _ = _ := congrArg (fun W => s ::ₘ W) (Multiset.cons_swap _ _ _)
+
+/-- A repeated coin uses two slots but gives only one freely chosen label. -/
+theorem card_repeated_amounts {S : Set ℕ} (p A X q : ℕ) (hp : 0 < p)
+    (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ z, IsRep S z (R z)) :
+    ((Finset.range (X+1)).filter (fun n =>
+      (R (p*n)).card ≤ q+2 ∧ ∃ s U, R (p*n) = s ::ₘ s ::ₘ U)).card ≤
+      (A+(denomPrefix {s | p*s ∈ S} X).card+1)^(q+1) := by
+  classical
+  let W := paymentAlphabet S p A X
+  let M := A+(denomPrefix {s | p*s ∈ S} X).card+1
+  let Z := (W ×ˢ shortTotals W q).image (fun z => z.1+(z.1+z.2))
+  apply le_trans (b := Z.card)
+  · apply card_of_scaled_cover p hp
+    intro n hn
+    obtain ⟨hx,hc,s,U,he⟩ := Finset.mem_filter.mp hn
+    have hX := Nat.lt_succ_iff.mp (Finset.mem_range.mp hx)
+    have halph := mem_paymentAlphabet hp hdiv hX _ (hR (p*n))
+    have hs : s ∈ W := halph s (he ▸ Multiset.mem_cons_self _ _)
+    have hU (v : ℕ) (hv : v ∈ U) : v ∈ W := by
+      apply halph v
+      rw [he]
+      exact Multiset.mem_cons.mpr (Or.inr (Multiset.mem_cons.mpr (Or.inr hv)))
+    have hcard : U.card ≤ q := by
+      rw [he, Multiset.card_cons, Multiset.card_cons] at hc
+      omega
+    have hsum := (hR (p*n)).2
+    rw [he, Multiset.sum_cons, Multiset.sum_cons] at hsum
+    exact Finset.mem_image.mpr ⟨(s,U.sum),
+      Finset.mem_product.mpr ⟨hs, mem_shortTotals W U hU q hcard⟩, hsum⟩
+  · have hWM : W.card+1 ≤ M := Nat.add_le_add_right (card_paymentAlphabet S p A X) 1
+    calc
+      _ ≤ (W ×ˢ shortTotals W q).card := Finset.card_image_le
+      _ = W.card*(shortTotals W q).card := Finset.card_product _ _
+      _ ≤ M*M^q := Nat.mul_le_mul (by omega)
+        ((card_shortTotals W q).trans (Nat.pow_le_pow_left hWM q))
+      _ = _ := by rw [pow_succ, Nat.mul_comm]
+
+end OMA.CoinAmountCount489584
+
+#print axioms OMA.CoinAmountCount489584.repeated_of_not_nodup
+#print axioms OMA.CoinAmountCount489584.card_repeated_amounts
+
+
+namespace OMA.CoinWordCount489584
+
+noncomputable def alphabetWords (A : Finset ℕ) (j : ℕ) : Finset (Fin j → ℕ) :=
+  Fintype.piFinset (fun _ : Fin j => A)
+
+noncomputable def failingWords (A : Finset ℕ) (g : ℕ → ℕ) (b j : ℕ) :
+    Finset (Fin j → ℕ) :=
+  (alphabetWords A j).filter (fun w => g (b+∑ i, w i) < g b+j)
+
+/-- The first position where the optimal rank fails to increase costs at most
+L choices. The other coordinates remain arbitrary, including repetitions. -/
+theorem card_failingWords (A : Finset ℕ) (g : ℕ → ℕ) (H L : ℕ)
+    (hstep : ∀ b, ∀ a ∈ A, g (b+a) ≤ g b+1)
+    (hlinks : ∀ b, g b < H → (A.filter (fun a => g (b+a) ≤ g b)).card ≤ L)
+    (j b : ℕ) (hheight : g b+j ≤ H) :
+    (failingWords A g b j).card ≤ j*L*A.card^(j-1) := by
+  classical
+  induction j generalizing b with
+  | zero => simp [failingWords]
+  | succ j ih =>
+    let B := A.filter (fun a => g (b+a) ≤ g b)
+    let G := A.filter (fun a => g b < g (b+a))
+    let cons (a : ℕ) (v : Fin j → ℕ) : Fin (j+1) → ℕ := Fin.cases a v
+    let F (a : ℕ) := (alphabetWords A j).image (cons a)
+    let J (a : ℕ) := (failingWords A g (b+a) j).image (cons a)
+    have hB : B.card ≤ L := hlinks b (by omega)
+    have hG : G.card ≤ A.card := Finset.card_le_card (Finset.filter_subset _ _)
+    have hcardW : (alphabetWords A j).card = A.card^j := by
+      simp [alphabetWords]
+    have hsub : failingWords A g b (j+1) ⊆ B.biUnion F ∪ G.biUnion J := by
+      intro w hw
+      obtain ⟨hletters, hfail⟩ := Finset.mem_filter.mp hw
+      have hmem (i : Fin (j+1)) : w i ∈ A := Fintype.mem_piFinset.mp hletters i
+      let v := fun i : Fin j => w i.succ
+      have hv : v ∈ alphabetWords A j := Fintype.mem_piFinset.mpr (fun i => hmem i.succ)
+      have hcons : cons (w 0) v = w := by
+        funext i
+        exact Fin.cases rfl (fun _ => rfl) i
+      by_cases hbad : g (b+w 0) ≤ g b
+      · exact Finset.mem_union_left _ (Finset.mem_biUnion.mpr
+          ⟨w 0, Finset.mem_filter.mpr ⟨hmem 0,hbad⟩,
+            Finset.mem_image.mpr ⟨v,hv,hcons⟩⟩)
+      · have hgood : g (b+w 0) = g b+1 := by
+          have := hstep b (w 0) (hmem 0)
+          omega
+        have htotal : b+∑ i, w i = (b+w 0)+∑ i, v i := by
+          rw [Fin.sum_univ_succ]
+          simp only [v, Nat.add_assoc]
+        rw [htotal] at hfail
+        have hvbad : v ∈ failingWords A g (b+w 0) j :=
+          Finset.mem_filter.mpr ⟨hv, by omega⟩
+        exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
+          ⟨w 0, Finset.mem_filter.mpr ⟨hmem 0,by omega⟩,
+            Finset.mem_image.mpr ⟨v,hvbad,hcons⟩⟩)
+    have hbadCount : (B.biUnion F).card ≤ L*A.card^j :=
+      (Finset.card_biUnion_le_card_mul B F _ (fun _ _ =>
+        Finset.card_image_le.trans hcardW.le)).trans (Nat.mul_le_mul_right _ hB)
+    have hgoodCount : (G.biUnion J).card ≤ A.card*(j*L*A.card^(j-1)) := by
+      apply le_trans (Finset.card_biUnion_le_card_mul G J (j*L*A.card^(j-1)) ?_)
+        (Nat.mul_le_mul_right _ hG)
+      intro a ha
+      obtain ⟨hmem, _⟩ := Finset.mem_filter.mp ha
+      have hh := hstep b a hmem
+      exact Finset.card_image_le.trans (ih (b+a) (by omega))
+    calc
+      _ ≤ (B.biUnion F ∪ G.biUnion J).card := Finset.card_le_card hsub
+      _ ≤ (B.biUnion F).card + (G.biUnion J).card := Finset.card_union_le _ _
+      _ ≤ L*A.card^j + A.card*(j*L*A.card^(j-1)) := Nat.add_le_add hbadCount hgoodCount
+      _ = _ := by
+        cases j with
+        | zero => simp
+        | succ j => simp only [Nat.succ_sub_one, pow_succ]; ring
+
+theorem card_nonoptimal_words (A : Finset ℕ) (g : ℕ → ℕ) (H L j : ℕ)
+    (hz : g 0 = 0) (hj : j ≤ H)
+    (hstep : ∀ b, ∀ a ∈ A, g (b+a) ≤ g b+1)
+    (hlinks : ∀ b, g b < H → (A.filter (fun a => g (b+a) ≤ g b)).card ≤ L) :
+    ((Fintype.piFinset (fun _ : Fin j => A)).filter
+      (fun w => g (∑ i, w i) < j)).card ≤ j*L*A.card^(j-1) := by
+  simpa only [failingWords, alphabetWords, hz, Nat.zero_add] using
+    card_failingWords A g H L hstep hlinks j 0 (by simpa [hz] using hj)
+
+end OMA.CoinWordCount489584
+
+#print axioms OMA.CoinWordCount489584.card_failingWords
+#print axioms OMA.CoinWordCount489584.card_nonoptimal_words
+
+/- Append after FirstFailure, ConditionalClassification and WordSandwichSuffix. -/
+namespace OMA.CoinWordCount489584
+
+open OMA.S_mo_489584 OMA.CoinMaximum489584 OMA.CoinAnalytic489584
+
+/-- One scaled pure coin can be appended to an original, possibly mixed,
+optimal payment of pb. -/
+theorem scaled_rank_step {S : Set ℕ} (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsShortest S n (R n)) (p b a : ℕ) (ha : p*a ∈ S) :
+    (R (p*(b+a))).card ≤ (R (p*b)).card+1 := by
+  let T := p*a ::ₘ R (p*b)
+  have hrep : IsRep S (p*(b+a)) T := by
+    refine ⟨?_, ?_⟩
+    · intro s hs
+      rcases Multiset.mem_cons.mp hs with rfl | hm
+      · exact ha
+      · exact (hR _).1.1 s hm
+    · change (p*a ::ₘ R (p*b)).sum = p*(b+a)
+      rw [Multiset.sum_cons, (hR _).1.2, Nat.mul_add, Nat.add_comm]
+  simpa only [T, Multiset.card_cons] using (hR _).2 T hrep
+
+/-- The finite link bound bounds nonoptimal H-words in the very same
+cumulative count used by the Laplace transform. -/
+theorem card_nonoptimal_orderedPrefix {S : Set ℕ} (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsShortest S n (R n)) (p X H L j : ℕ) (hj : j ≤ H)
+    (hlinks : ∀ b, (R (p*b)).card < H →
+      ((denomPrefix {s | p*s ∈ S} X).filter (fun a =>
+        (R (p*(b+a))).card ≤ (R (p*b)).card)).card ≤ L) :
+    ((orderedPrefix {s | p*s ∈ S} j X).filter (fun w =>
+      (R (p*∑ i, w i)).card < j)).card ≤
+      j*L*(denomPrefix {s | p*s ∈ S} X).card^(j-1) := by
+  classical
+  let D : Set ℕ := {s | p*s ∈ S}
+  let A := denomPrefix D X
+  let g := fun b : ℕ => (R (p*b)).card
+  have hg : g 0 = 0 := by simpa [g] using shortest_zero_card (hR 0)
+  have hstep (b a : ℕ) (ha : a ∈ A) : g (b+a) ≤ g b+1 :=
+    scaled_rank_step R hR p b a (mem_denomPrefix.mp ha).1
+  apply le_trans (b := ((Fintype.piFinset (fun _ : Fin j => A)).filter
+    (fun w => g (∑ i, w i) < j)).card)
+  · apply Finset.card_le_card
+    intro w hw
+    obtain ⟨hordered, hbad⟩ := Finset.mem_filter.mp hw
+    exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hordered).1, hbad⟩
+  · exact card_nonoptimal_words A g H L j hg hj hstep hlinks
+
+end OMA.CoinWordCount489584
+
+#print axioms OMA.CoinWordCount489584.scaled_rank_step
+#print axioms OMA.CoinWordCount489584.card_nonoptimal_orderedPrefix
+
+
+namespace OMA.CoinWordGrowth489584
+
+/-- A power cutoff for every natural X, including points between consecutive
+perfect powers. The coefficient is independent of X. -/
+theorem exists_power_cutoff (l X : ℕ) (hl : 0 < l) :
+    ∃ y : ℕ, 0 < y ∧ X ≤ y^l ∧ y^l ≤ 2^l*(X+1) := by
+  have hex : ∃ y : ℕ, 0 < y ∧ X ≤ y^l :=
+    ⟨X+1,by omega,(Nat.le_succ _).trans (Nat.le_self_pow (by omega : l ≠ 0) _)⟩
+  let y := Nat.find hex
+  obtain ⟨hy,hX⟩ : 0 < y ∧ X ≤ y^l := Nat.find_spec hex
+  refine ⟨y,hy,hX,?_⟩
+  by_cases hy1 : y = 1
+  · rw [hy1,one_pow]
+    exact Nat.mul_pos (Nat.pow_pos (by omega)) (by omega)
+  · have hy2 : 0 < y-1 := by omega
+    have hsmall : (y-1)^l < X := by
+      by_contra! h
+      have := Nat.find_min' hex ⟨hy2,h⟩
+      change y ≤ y-1 at this
+      omega
+    calc
+      _ ≤ (2*(y-1))^l := Nat.pow_le_pow_left (by omega) _
+      _ = _ := mul_pow _ _ _
+      _ ≤ _ := Nat.mul_le_mul_left _ (by omega)
+
+/-- Absorb the first-failure term in the unrestricted word count. -/
+theorem critical_power_bound (h m s l U V : ℕ) (hl : h+1 ≤ l)
+    (hm : m^(h+1) ≤ U+(h+1)*s*m^h) (hs : s^l ≤ V) :
+    m^(h+1) ≤ 2*U+(2*(h+1))^(h+1)*(V+1) := by
+  by_cases hsmall : m ≤ 2*(h+1)*s
+  · have hs' : s^(h+1) ≤ V+1 := by
+      by_cases hz : s = 0
+      · simp [hz]
+      · exact (Nat.pow_le_pow_right (by omega : 0 < s) hl).trans (hs.trans (Nat.le_succ _))
+    calc
+      _ ≤ (2*(h+1)*s)^(h+1) := Nat.pow_le_pow_left hsmall _
+      _ = (2*(h+1))^(h+1)*s^(h+1) := mul_pow _ _ _
+      _ ≤ (2*(h+1))^(h+1)*(V+1) := Nat.mul_le_mul_left _ hs'
+      _ ≤ _ := Nat.le_add_left _ _
+  · have hh := Nat.mul_le_mul_right (m^h) (show 2*(h+1)*s ≤ m by omega)
+    have hhalf : 2*((h+1)*s*m^h) ≤ m^(h+1) := by
+      calc
+        _ = (2*(h+1)*s)*m^h := by ring
+        _ ≤ m*m^h := hh
+        _ = _ := by rw [pow_succ,Nat.mul_comm]
+    omega
+
+/-- Critical global growth with coefficients fixed across all amounts. -/
+theorem critical_power_linear (h l U V : ℕ) (hl : h+1 ≤ l) (M L : ℕ → ℕ)
+    (hm : ∀ n, (M n)^(h+1) ≤ U*(n+1)+(h+1)*L n*(M n)^h)
+    (hs : ∀ n, (L n)^l ≤ V*(n+1)) :
+    ∃ C : ℕ, ∀ n, (M n)^(h+1) ≤ C*(n+1) := by
+  refine ⟨2*U+(2*(h+1))^(h+1)*(V+1),?_⟩
+  intro n
+  have hh := critical_power_bound h (M n) (L n) l _ _ hl (hm n) (hs n)
+  have hv : V*(n+1)+1 ≤ (V+1)*(n+1) := by rw [Nat.succ_mul]; omega
+  calc
+    _ ≤ _ := hh
+    _ ≤ 2*(U*(n+1))+(2*(h+1))^(h+1)*((V+1)*(n+1)) :=
+      Nat.add_le_add_left (Nat.mul_le_mul_left _ hv) _
+    _ = _ := by ring
+
+/-- An elementary fixed-threshold substitute for comparing real fractional
+powers. For every integer coefficient, the lower-order term is at most the
+scale plus an absolute constant, independent of the scale. -/
+theorem subcritical_product (h l CM CL v m s X : ℕ) (hl : h+2 ≤ l)
+    (hm : m^(h+1) ≤ CM*X) (hs : s^l ≤ CL*X) :
+    let F := v*(CM+1)
+    let D := v*F^h
+    let T := (CL+1)*D
+    v*m^h*s ≤ D*T^(h+1) + X := by
+  dsimp only
+  let F := v*(CM+1)
+  let D := v*F^h
+  let T := (CL+1)*D
+  change v*m^h*s ≤ D*T^(h+1)+X
+  by_cases hlarge : F*s ≤ m
+  · have hbound : (CM+1)*(v*m^h*s) ≤ (CM+1)*X := calc
+      _ = (F*s)*m^h := by dsimp [F]; ring
+      _ ≤ m*m^h := Nat.mul_le_mul_right _ hlarge
+      _ = m^(h+1) := by rw [pow_succ,Nat.mul_comm]
+      _ ≤ CM*X := hm
+      _ ≤ _ := Nat.mul_le_mul_right _ (Nat.le_succ _)
+    exact (Nat.le_of_mul_le_mul_left hbound (by omega)).trans (Nat.le_add_left _ _)
+  · have hb : v*m^h*s ≤ D*s^(h+1) := calc
+      _ ≤ v*(F*s)^h*s := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _
+        (Nat.pow_le_pow_left (by omega : m ≤ F*s) h))
+      _ = _ := by dsimp [D]; rw [mul_pow,pow_succ]; ring
+    by_cases hsmall : s ≤ T
+    · exact hb.trans ((Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hsmall _)).trans
+        (Nat.le_add_right _ _))
+    · have hsp : 0 < s := by omega
+      have hbound : (CL+1)*(D*s^(h+1)) ≤ (CL+1)*X := calc
+        _ = T*s^(h+1) := by dsimp [T]; ring
+        _ ≤ s*s^(h+1) := Nat.mul_le_mul_right _ (by omega)
+        _ = s^(h+2) := by rw [show h+2=(h+1)+1 by omega, pow_succ s (h+1),Nat.mul_comm]
+        _ ≤ s^l := Nat.pow_le_pow_right hsp hl
+        _ ≤ CL*X := hs
+        _ ≤ _ := Nat.mul_le_mul_right _ (Nat.le_succ _)
+      exact hb.trans ((Nat.le_of_mul_le_mul_left hbound (by omega)).trans (Nat.le_add_left _ _))
+
+/-- The little-o bound in precisely the affine-error form required by the
+finite Laplace lemma. -/
+theorem subcritical_affine_error (h l CM CL : ℕ) (hl : h+2 ≤ l) (M L : ℕ → ℕ)
+    (hm : ∀ n, (M n)^(h+1) ≤ CM*(n+1)) (hs : ∀ n, (L n)^l ≤ CL*(n+1)) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ n : ℕ,
+      (((M n)^h*L n : ℕ):ℝ) ≤ C+ε*(n:ℝ) := by
+  intro ε he
+  obtain ⟨v,hv⟩ := exists_nat_gt (1/ε)
+  have hvpos : 0 < (v:ℝ) := (div_pos zero_lt_one he).trans hv
+  have hrec : 1/(v:ℝ) ≤ ε := (div_le_iff₀ hvpos).2 (by
+    have hh := (div_lt_iff₀ he).1 hv
+    linarith)
+  let F := v*(CM+1)
+  let D := v*F^h
+  let T := (CL+1)*D
+  let C₀ := D*T^(h+1)+1
+  refine ⟨(C₀:ℝ)/v,?_⟩
+  intro n
+  have hn := subcritical_product h l CM CL v (M n) (L n) (n+1) hl (hm n) (hs n)
+  have hn' : v*((M n)^h*L n) ≤ C₀+n := by
+    change v*(M n)^h*L n ≤ D*T^(h+1)+(n+1) at hn
+    dsimp [C₀]
+    simpa only [Nat.mul_assoc,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm] using hn
+  have hc : (v:ℝ)*(((M n)^h*L n : ℕ):ℝ) ≤ (C₀:ℝ)+n := by exact_mod_cast hn'
+  calc
+    _ ≤ ((C₀:ℝ)+n)/v := (le_div_iff₀ hvpos).2 (by simpa only [mul_comm] using hc)
+    _ = (C₀:ℝ)/v+(1/(v:ℝ))*(n:ℝ) := by ring
+    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_right hrec (Nat.cast_nonneg n)) _
+
+end OMA.CoinWordGrowth489584
+
+#print axioms OMA.CoinWordGrowth489584.exists_power_cutoff
+#print axioms OMA.CoinWordGrowth489584.critical_power_bound
+#print axioms OMA.CoinWordGrowth489584.critical_power_linear
+#print axioms OMA.CoinWordGrowth489584.subcritical_product
+#print axioms OMA.CoinWordGrowth489584.subcritical_affine_error
+
+/- Append after IntegerWordGrowth. -/
+namespace OMA.CoinWordGrowth489584
+
+theorem affine_power_linear (a c h C : ℕ) (M : ℕ → ℕ)
+    (hm : ∀ n, (M n)^h ≤ C*(n+1)) :
+    ∃ K : ℕ, ∀ n, (a+c*M n)^h ≤ K*(n+1) := by
+  refine ⟨(a+c)^h*(C+1),?_⟩
+  intro n
+  let z := max 1 (M n)
+  have hz : 1 ≤ z := le_max_left _ _
+  have hzm : M n ≤ z := le_max_right _ _
+  have hbase : a+c*M n ≤ (a+c)*z := by
+    have ha : a ≤ a*z := by simpa only [Nat.mul_one] using Nat.mul_le_mul_left a hz
+    rw [Nat.add_mul]
+    exact Nat.add_le_add ha (Nat.mul_le_mul_left c hzm)
+  have hzp : z^h ≤ (C+1)*(n+1) := by
+    by_cases hp : 1 ≤ M n
+    · rw [show z = M n from max_eq_right hp]
+      exact (hm n).trans (Nat.mul_le_mul_right (n+1) (Nat.le_succ _))
+    · have hz1 : z = 1 := max_eq_left (by omega)
+      rw [hz1,one_pow]
+      exact Nat.mul_pos (by omega) (by omega)
+  calc
+    _ ≤ ((a+c)*z)^h := Nat.pow_le_pow_left hbase h
+    _ = (a+c)^h*z^h := mul_pow _ _ _
+    _ ≤ (a+c)^h*((C+1)*(n+1)) := Nat.mul_le_mul_left _ hzp
+    _ = _ := by ring
+
+/-- The integer upper root required by the positive and negative partner
+bounds can be chosen at every actual p-scaled prefix. -/
+theorem exists_uniform_link_scale (l p a c : ℕ) (hl : 0 < l) :
+    ∃ (Y : ℕ → ℕ) (C : ℕ), (∀ n, 0 < Y n ∧ p*n ≤ (Y n)^l) ∧
+      ∀ n, (a+c*Y n)^l ≤ C*(n+1) := by
+  classical
+  choose Y hY using fun n : ℕ => exists_power_cutoff l (p*n) hl
+  have hpow (n : ℕ) : (Y n)^l ≤ (2^l*(p+1))*(n+1) := calc
+    _ ≤ 2^l*(p*n+1) := (hY n).2.2
+    _ ≤ 2^l*((p+1)*(n+1)) := Nat.mul_le_mul_left _ (by ring_nf; omega)
+    _ = _ := by ring
+  obtain ⟨C,hC⟩ := affine_power_linear a c l _ Y hpow
+  exact ⟨Y,C,fun n => ⟨(hY n).1,(hY n).2.1⟩,hC⟩
+
+/-- A finite sandwich with fixed additive exceptions and error coefficients
+supplies the real affine-error premise of the analytic moment theorem. -/
+theorem affine_error_of_word_sandwich (h l CM CL a b c₀ c₁ : ℕ)
+    (hl : h+2 ≤ l) (M L : ℕ → ℕ) (B : ℕ → ℝ) (slope : ℝ)
+    (hm : ∀ n, (M n)^(h+1) ≤ CM*(n+1))
+    (hs : ∀ n, (L n)^l ≤ CL*(n+1))
+    (herr : ∀ n : ℕ, |B n - slope*(n:ℝ)| ≤
+      ((c₀+c₁*(a+M n)^h*(b+L n) : ℕ):ℝ)) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ n : ℕ,
+      |B n-slope*(n:ℝ)| ≤ C+ε*(n:ℝ) := by
+  obtain ⟨CM',hM'⟩ := affine_power_linear a 1 (h+1) CM M hm
+  obtain ⟨CL',hL'⟩ := affine_power_linear (c₁*b) c₁ l CL L hs
+  intro ε he
+  obtain ⟨C,hC⟩ := subcritical_affine_error h l CM' CL' hl
+    (fun n => a+1*M n) (fun n => c₁*b+c₁*L n) hM' hL' ε he
+  refine ⟨(c₀:ℝ)+C,?_⟩
+  intro n
+  have heq : c₀+c₁*(a+M n)^h*(b+L n) =
+      c₀+(a+1*M n)^h*(c₁*b+c₁*L n) := by ring
+  calc
+    _ ≤ _ := herr n
+    _ = (c₀:ℝ)+(((a+1*M n)^h*(c₁*b+c₁*L n):ℕ):ℝ) := by rw [heq,Nat.cast_add]
+    _ ≤ (c₀:ℝ)+(C+ε*n) := add_le_add_left (hC n) _
+    _ = _ := by ring
+
+end OMA.CoinWordGrowth489584
+
+#print axioms OMA.CoinWordGrowth489584.affine_power_linear
+#print axioms OMA.CoinWordGrowth489584.exists_uniform_link_scale
+#print axioms OMA.CoinWordGrowth489584.affine_error_of_word_sandwich
+
+
+
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+/-- A payment at the given amount with at most the given number of coins. -/
+def Low (S : Set ℕ) (q n : ℕ) : Prop :=
+  ∃ T : Multiset ℕ, IsRep S n T ∧ T.card ≤ q
+
+/-- Low payments on the subsets of size at most q+1 force low payments on the
+entire cube generated by distinct denominations. -/
+theorem low_cube_of_small_subsets {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (q v : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S)
+    (hsmall : ∀ J ⊆ E, J.card ≤ q + 1 → Low S q (v + ∑ s ∈ J, s)) :
+    ∀ J ⊆ E, Low S q (v + ∑ s ∈ J, s) := by
+  classical
+  suffices h : ∀ m : ℕ, ∀ J : Finset ℕ, J.card = m → J ⊆ E →
+      Low S q (v + ∑ s ∈ J, s) by
+    intro J hJ
+    exact h J.card J rfl hJ
+  intro m
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    intro J hm hJ
+    by_cases hsize : J.card ≤ q + 1
+    · exact hsmall J hJ hsize
+    · have hpay (s : ℕ) (hs : s ∈ J) :
+          ∃ T : Multiset ℕ, IsRep S (v + ∑ a ∈ J, a) T ∧ T.card ≤ q+1 ∧ s ∈ T := by
+        have hlt : (J.erase s).card < m := by rw [Finset.card_erase_of_mem hs]; omega
+        obtain ⟨T, hT, hc⟩ := ih (J.erase s).card hlt (J.erase s) rfl
+          ((Finset.erase_subset _ _).trans hJ)
+        have he : (∑ a ∈ J.erase s, a) + s = ∑ a ∈ J, a :=
+          Finset.sum_erase_add J (fun a : ℕ => a) hs
+        refine ⟨s ::ₘ T, ⟨?_, ?_⟩, ?_, Multiset.mem_cons_self _ _⟩
+        · intro x hx
+          rcases Multiset.mem_cons.mp hx with rfl | hx
+          · exact hE _ (hJ hs)
+          · exact hT.1 _ hx
+        · rw [Multiset.sum_cons, hT.2]
+          omega
+        · simp only [Multiset.card_cons]
+          omega
+      obtain ⟨s, hs⟩ := Finset.card_pos.mp (by omega : 0 < J.card)
+      have hcoinpos := hp s (hE s (hJ hs))
+      have herase := Finset.sum_erase_add J (fun a : ℕ => a) hs
+      have hpos : 1 ≤ v + ∑ a ∈ J, a := by omega
+      obtain ⟨M, hM, hmin, huniq⟩ := hu _ hpos
+      by_cases hcard : M.card ≤ q
+      · exact ⟨M, hM, hcard⟩
+      · obtain ⟨T, hT, hc, _⟩ := hpay s hs
+        have hupper := (hmin T hT).trans hc
+        have hsub : J.val ≤ M := (Multiset.le_iff_subset J.nodup).2 (by
+          intro a ha
+          obtain ⟨V, hV, hVcard, hmem⟩ := hpay a (by simpa using ha)
+          have hle := hmin V hV
+          have heq : V = M := huniq V hV (by omega)
+          exact heq ▸ hmem)
+        have hcount : J.card ≤ M.card := Multiset.card_le_card hsub
+        omega
+
+private theorem disjoint_block_of_card {blocks : Finset (Finset ℕ)} {J : Finset ℕ}
+    (hsep : ∀ K ∈ blocks, ∀ L ∈ blocks, K ≠ L → Disjoint K L)
+    (hcard : J.card < blocks.card) : ∃ K ∈ blocks, Disjoint K J := by
+  classical
+  by_contra hno
+  have hhit (K : ↥blocks) : ∃ x : ↥J, (x : ℕ) ∈ (K : Finset ℕ) := by
+    by_contra hmiss
+    apply hno
+    refine ⟨K, K.property, Finset.disjoint_left.mpr ?_⟩
+    intro x hxK hxJ
+    exact hmiss ⟨⟨x,hxJ⟩, hxK⟩
+  choose pick hpick using hhit
+  have hinj : Function.Injective pick := by
+    intro K L heq
+    by_contra hne
+    have hKL : (K : Finset ℕ) ≠ (L : Finset ℕ) := fun h => hne (Subtype.ext h)
+    have hd := hsep K K.property L L.property hKL
+    have hmem : (pick K : ℕ) ∈ (L : Finset ℕ) := by rw [heq]; exact hpick L
+    exact Finset.disjoint_left.mp hd (hpick K) hmem
+  have hle : blocks.card ≤ J.card := by simpa using Fintype.card_le_of_injective pick hinj
+  omega
+
+/-- At least q+2 disjoint equal-sum blocks allow a shift of the base of the
+entire low cube by the common block sum. -/
+theorem shift_low_cube_of_disjoint_blocks {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (q v d : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S)
+    (blocks : Finset (Finset ℕ)) (hnum : q+2 ≤ blocks.card)
+    (hsub : ∀ K ∈ blocks, K ⊆ E)
+    (hsep : ∀ K ∈ blocks, ∀ L ∈ blocks, K ≠ L → Disjoint K L)
+    (hsum : ∀ K ∈ blocks, (∑ s ∈ K, s) = d)
+    (hcube : ∀ J ⊆ E, Low S q (v + ∑ s ∈ J, s)) :
+    ∀ J ⊆ E, Low S q (v+d + ∑ s ∈ J, s) := by
+  apply low_cube_of_small_subsets hu hp q (v+d) E hE
+  intro J hJ hsize
+  obtain ⟨K, hK, hdis⟩ := disjoint_block_of_card hsep (by omega : J.card < blocks.card)
+  have hn := hcube (K ∪ J) (Finset.union_subset (hsub K hK) hJ)
+  rw [Finset.sum_union hdis, hsum K hK, ← Nat.add_assoc] at hn
+  exact hn
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.low_cube_of_small_subsets
+#print axioms OMA.CoinCube489584.low_cube_of_small_subsets
+#check OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks
+#print axioms OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks
+
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+private theorem multiset_sum_eq_finset (J : Finset ℕ) : J.val.sum = ∑ s ∈ J, s := by
+  induction J using Finset.induction_on with
+  | empty => simp
+  | @insert a J ha ih =>
+    rw [Finset.insert_val_of_notMem ha, Multiset.sum_cons, Finset.sum_insert ha, ih]
+
+/-- Subtract a strictly positive common amount `b`. If every one-label deletion
+is still nonnegative and has a payment of length at most `q`, so does the face
+itself. A first rise would put every distinct label into one shortest payment. -/
+theorem low_negative_face_of_deletions {S : Set ℕ} (hu : UniqueSSR S) (b q : ℕ)
+    (hb : 0 < b) (J : Finset ℕ) (hn : J.Nonempty)
+    (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+    (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧
+      Low S q ((∑ a ∈ J.erase s, a) - b)) : Low S q ((∑ a ∈ J, a) - b) := by
+  classical
+  obtain ⟨s, hs⟩ := hn
+  have hbound := (hdel s hs).1
+  have hspos := hp s hs
+  have he := Finset.sum_erase_add J (fun a : ℕ => a) hs
+  obtain ⟨M, hM, hmin, huniq⟩ := hu ((∑ a ∈ J, a) - b) (by omega)
+  by_contra hno
+  have hlarge : q < M.card := Nat.lt_of_not_ge (fun h => hno ⟨M, hM, h⟩)
+  have hsub : J.val ≤ M := (Multiset.le_iff_subset J.nodup).2 (by
+    intro a ha
+    have haJ : a ∈ J := ha
+    obtain ⟨hge, T, hT, hc⟩ := hdel a haJ
+    have hers := Finset.sum_erase_add J (fun x : ℕ => x) haJ
+    have hrep : IsRep S ((∑ x ∈ J, x) - b) (a ::ₘ T) := by
+      constructor
+      · intro x hx
+        rcases Multiset.mem_cons.mp hx with rfl | hxt
+        · exact hcoin _ haJ
+        · exact hT.1 x hxt
+      · rw [Multiset.sum_cons, hT.2]
+        omega
+    have hle := hmin (a ::ₘ T) hrep
+    have hcard : (a ::ₘ T).card = M.card := by
+      simp only [Multiset.card_cons] at hle ⊢
+      omega
+    have heq := huniq (a ::ₘ T) hrep hcard
+    exact heq ▸ Multiset.mem_cons_self a T)
+  obtain ⟨V, hV⟩ := Multiset.le_iff_exists_add.mp hsub
+  have htotal := hM.2
+  rw [hV, Multiset.sum_add, multiset_sum_eq_finset] at htotal
+  omega
+
+/-- In a cube colored by the actual shortest length, if every deletion has
+rank at most `q`, the whole face also has rank at most `q`. This gives the
+nonincrease between successive homogeneous nonempty levels. -/
+theorem negative_face_rank_le {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧
+      ∀ T : Multiset ℕ, IsRep S n T → (R n).card ≤ T.card)
+    (b q : ℕ) (hb : 0 < b) (J : Finset ℕ) (hn : J.Nonempty)
+    (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+    (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧
+      (R ((∑ a ∈ J.erase s, a) - b)).card ≤ q) :
+    (R ((∑ a ∈ J, a) - b)).card ≤ q := by
+  obtain ⟨T, hT, hc⟩ := low_negative_face_of_deletions hu b q hb J hn hcoin hp
+    (fun s hs => ⟨(hdel s hs).1, R _, (hR _).1, (hdel s hs).2⟩)
+  exact ((hR _).2 T hT).trans hc
+
+/-- A common negative offset propagates the singleton rank bound to all
+nonempty subsets of distinct denominations. Singleton amount zero is allowed. -/
+theorem low_signed_cube_of_low_singletons {S : Set ℕ} (hu : UniqueSSR S)
+    (b q : ℕ) (hb : 0 < b) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S)
+    (hsingle : ∀ s ∈ E, b ≤ s ∧ Low S q (s - b)) :
+    ∀ J ⊆ E, J.Nonempty → Low S q ((∑ s ∈ J, s) - b) := by
+  classical
+  suffices h : ∀ m : ℕ, ∀ J : Finset ℕ, J.card = m → J ⊆ E → J.Nonempty →
+      Low S q ((∑ s ∈ J, s) - b) by
+    intro J hJ hn
+    exact h J.card J rfl hJ hn
+  intro m
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    intro J hm hJ hn
+    by_cases hone : J.card = 1
+    · obtain ⟨s, rfl⟩ := Finset.card_eq_one.mp hone
+      have hs : s ∈ E := hJ (by simp)
+      simpa using (hsingle s hs).2
+    · have hpos := Finset.card_pos.mpr hn
+      apply low_negative_face_of_deletions hu b q hb J hn (fun s hs => hE s (hJ hs))
+        (fun s hs => hb.trans_le (hsingle s (hJ hs)).1)
+      intro s hs
+      have hcard := Finset.card_erase_of_mem hs
+      have hen : (J.erase s).Nonempty := Finset.card_pos.mp (by omega)
+      have hsub : J.erase s ⊆ E := (Finset.erase_subset _ _).trans hJ
+      obtain ⟨a, ha⟩ := hen
+      have haBound := (hsingle a (hsub ha)).1
+      have hsum := Finset.sum_erase_add (J.erase s) (fun x : ℕ => x) ha
+      refine ⟨by omega, ?_⟩
+      exact ih (J.erase s).card (by omega) (J.erase s) rfl hsub ⟨a, ha⟩
+
+private theorem eq_chosen_of_equal_card {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧
+      ∀ T : Multiset ℕ, IsRep S n T → (R n).card ≤ T.card)
+    {n : ℕ} (hn : 1 ≤ n) {T : Multiset ℕ} (hT : IsRep S n T)
+    (hc : T.card = (R n).card) : T = R n := by
+  obtain ⟨M, hM, hmin, huniq⟩ := hu n hn
+  have heq := Nat.le_antisymm ((hR n).2 M hM) (hmin (R n) (hR n).1)
+  exact (huniq T hT (hc.trans heq)).trans (huniq (R n) (hR n).1 heq).symm
+
+/-- A protected singleton already has the full allowed rank. Some other label
+can therefore be deleted without lowering the rank of the remaining face. -/
+theorem exists_protected_deletion {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧
+      ∀ T : Multiset ℕ, IsRep S n T → (R n).card ≤ T.card)
+    (b q i : ℕ) (hbi : b ≤ i) (J : Finset ℕ) (hi : i ∈ J)
+    (hn : (J.erase i).Nonempty) (hcoin : ∀ s ∈ J, s ∈ S)
+    (hpos : ∀ s ∈ J, 0 < s) (hanchor : (R (i-b)).card = q)
+    (hcap : (R ((∑ a ∈ J, a)-b)).card ≤ q) :
+    ∃ s ∈ J.erase i, (R ((∑ a ∈ J, a)-b)).card ≤
+      (R ((∑ a ∈ J.erase s, a)-b)).card := by
+  classical
+  by_contra hno
+  have hsub : (J.erase i).val ≤ R ((∑ a ∈ J, a)-b) :=
+    (Multiset.le_iff_subset (J.erase i).nodup).2 (by
+      intro s hs
+      have hsJ : s ∈ J.erase i := hs
+      obtain ⟨hne, hsIn⟩ := Finset.mem_erase.mp hsJ
+      have hiIn : i ∈ J.erase s := Finset.mem_erase.mpr ⟨Ne.symm hne, hi⟩
+      have hlow := Finset.sum_erase_add (J.erase s) (fun a : ℕ => a) hiIn
+      have he := Finset.sum_erase_add J (fun a : ℕ => a) hsIn
+      have hspos := hpos s hsIn
+      let V := R ((∑ a ∈ J.erase s, a)-b)
+      have hV := (hR ((∑ a ∈ J.erase s, a)-b)).1
+      have hrep : IsRep S ((∑ a ∈ J, a)-b) (s ::ₘ V) := by
+        constructor
+        · intro x hx
+          rcases Multiset.mem_cons.mp hx with rfl | hxV
+          · exact hcoin _ hsIn
+          · exact hV.1 x hxV
+        · rw [Multiset.sum_cons]
+          change s + (R _).sum = _
+          rw [hV.2]
+          omega
+      have hshort : V.card < (R ((∑ a ∈ J, a)-b)).card :=
+        Nat.lt_of_not_ge (fun h => hno ⟨s, hsJ, h⟩)
+      have hmin := (hR _).2 (s ::ₘ V) hrep
+      have hcard : (s ::ₘ V).card = (R ((∑ a ∈ J, a)-b)).card := by
+        simp only [Multiset.card_cons] at hmin ⊢
+        omega
+      have heq := eq_chosen_of_equal_card hu R hR (by omega) hrep hcard
+      exact heq ▸ Multiset.mem_cons_self s V)
+  obtain ⟨V, hV⟩ := Multiset.le_iff_exists_add.mp hsub
+  have hsum := (hR ((∑ a ∈ J, a)-b)).1.2
+  rw [hV, Multiset.sum_add, multiset_sum_eq_finset] at hsum
+  have he := Finset.sum_erase_add J (fun a : ℕ => a) hi
+  have hrep : IsRep S (i-b) V := by
+    constructor
+    · intro a ha
+      apply (hR ((∑ x ∈ J, x)-b)).1.1 a
+      rw [hV]
+      exact Multiset.mem_add.mpr (Or.inr ha)
+    · omega
+  have hmin := (hR (i-b)).2 V hrep
+  rw [hV, Multiset.card_add] at hcap
+  have hlen : 0 < (J.erase i).val.card := Finset.card_pos.mpr hn
+  omega
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.low_negative_face_of_deletions
+#print axioms OMA.CoinCube489584.low_negative_face_of_deletions
+#check OMA.CoinCube489584.negative_face_rank_le
+#print axioms OMA.CoinCube489584.negative_face_rank_le
+#check OMA.CoinCube489584.low_signed_cube_of_low_singletons
+#print axioms OMA.CoinCube489584.low_signed_cube_of_low_singletons
+#check OMA.CoinCube489584.exists_protected_deletion
+#print axioms OMA.CoinCube489584.exists_protected_deletion
+
+/- Append after the canonical IsRep, UniqueSSR and CoinCube489584.Low. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+private theorem positive_val_sum (J : Finset ℕ) : J.val.sum = ∑ a ∈ J, a := by
+  induction J using Finset.induction_on with
+  | empty => simp
+  | @insert a J ha ih =>
+    rw [Finset.insert_val_of_notMem ha, Multiset.sum_cons, Finset.sum_insert ha, ih]
+
+/-- At a nonnegative base of rank at least `q`, low singleton shifts generate
+low shifts on every nonempty subset. The base need not itself have rank `q`. -/
+theorem low_positive_cube_of_low_singletons {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (v q : ℕ) (hbase : ∀ T : Multiset ℕ, IsRep S v T → q ≤ T.card)
+    (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hsingle : ∀ s ∈ E, Low S q (v+s)) :
+    ∀ J ⊆ E, J.Nonempty → Low S q (v+(∑ a ∈ J, a)) := by
+  classical
+  suffices h : ∀ n : ℕ, ∀ J : Finset ℕ, J.card = n → J ⊆ E → J.Nonempty →
+      Low S q (v+(∑ a ∈ J, a)) by
+    intro J hJ hn
+    exact h J.card J rfl hJ hn
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro J hm hJ hn
+    by_cases hone : J.card = 1
+    · obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp hone
+      simpa using hsingle a (hJ (by simp))
+    · have hJpos := Finset.card_pos.mpr hn
+      have hpays (a : ℕ) (ha : a ∈ J) : ∃ T : Multiset ℕ,
+          IsRep S (v+(∑ x ∈ J, x)) T ∧ T.card ≤ q+1 ∧ a ∈ T := by
+        have hecard := Finset.card_erase_of_mem ha
+        obtain ⟨U, hU, hc⟩ := ih (J.erase a).card (by omega) (J.erase a) rfl
+          ((Finset.erase_subset _ _).trans hJ) (Finset.card_pos.mp (by omega))
+        have he := Finset.sum_erase_add J (fun x : ℕ => x) ha
+        refine ⟨a ::ₘ U, ⟨?_, ?_⟩, ?_, Multiset.mem_cons_self _ _⟩
+        · intro x hx
+          rcases Multiset.mem_cons.mp hx with rfl | hmem
+          · exact hE _ (hJ ha)
+          · exact hU.1 x hmem
+        · rw [Multiset.sum_cons, hU.2]
+          omega
+        · simp only [Multiset.card_cons]
+          omega
+      obtain ⟨a, ha⟩ := hn
+      have haPos := hp a (hE a (hJ ha))
+      have herase := Finset.sum_erase_add J (fun x : ℕ => x) ha
+      obtain ⟨M, hM, hmin, huniq⟩ := hu (v+(∑ x ∈ J, x)) (by omega)
+      by_cases hmSmall : M.card ≤ q
+      · exact ⟨M,hM,hmSmall⟩
+      · obtain ⟨T, hT, hc, _⟩ := hpays a ha
+        have hupper := (hmin T hT).trans hc
+        have hsub : J.val ≤ M := (Multiset.le_iff_subset J.nodup).2 (by
+          intro s hs
+          obtain ⟨V,hV,hcard,hmem⟩ := hpays s hs
+          have hle := hmin V hV
+          have heq := huniq V hV (by omega)
+          exact heq ▸ hmem)
+        obtain ⟨V,hV⟩ := Multiset.le_iff_exists_add.mp hsub
+        have htotal := hM.2
+        rw [hV, Multiset.sum_add, positive_val_sum] at htotal
+        have hrep : IsRep S v V := by
+          constructor
+          · intro x hx
+            apply hM.1 x
+            rw [hV]
+            exact Multiset.mem_add.mpr (Or.inr hx)
+          · omega
+        have hlow := hbase V hrep
+        rw [hV, Multiset.card_add] at hupper
+        change J.card + V.card ≤ q+1 at hupper
+        omega
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.low_positive_cube_of_low_singletons
+#print axioms OMA.CoinCube489584.low_positive_cube_of_low_singletons
+
+namespace OMA.CoinCube489584
+
+/-- The obstruction supplied by finite-cube propagation and exclusion of low
+arithmetic progressions. Every chosen block is nonempty. -/
+def AvoidsEqualBlocks (E : Finset ℕ) (k : ℕ) : Prop :=
+  ∀ (d : ℕ) (G : Finset (Finset ℕ)),
+    (∀ J ∈ G, J ⊆ E ∧ J.Nonempty ∧ (∑ a ∈ J, a) = d) →
+    (∀ A ∈ G, ∀ B ∈ G, A ≠ B → Disjoint A B) → G.card < k
+
+/-- The `l`-element subsets of `E` with the indicated exact sum. -/
+def sumFiber (E : Finset ℕ) (l d : ℕ) : Finset (Finset ℕ) :=
+  (E.powersetCard l).filter fun J => (∑ a ∈ J, a) = d
+
+private theorem mem_sumFiber {E J : Finset ℕ} {l d : ℕ} :
+    J ∈ sumFiber E l d ↔ (J ⊆ E ∧ J.card = l) ∧ (∑ a ∈ J, a) = d := by
+  simp only [sumFiber, Finset.mem_filter, Finset.mem_powersetCard]
+
+private theorem card_union_local {α β : Type*} [DecidableEq β] (A : Finset α)
+    (f : α → Finset β) (C : ℕ) (h : ∀ x ∈ A, (f x).card ≤ C) :
+    (A.biUnion f).card ≤ A.card * C := by
+  classical
+  induction A using Finset.induction_on with
+  | empty => simp
+  | @insert a A ha ih =>
+    have hmain := ih (fun x hx => h x (Finset.mem_insert_of_mem hx))
+    have hnew := h a (Finset.mem_insert_self _ _)
+    calc
+      ((insert a A).biUnion f).card = (f a ∪ A.biUnion f).card := by rw [Finset.biUnion_insert]
+      _ ≤ (f a).card + (A.biUnion f).card := Finset.card_union_le _ _
+      _ ≤ (insert a A).card * C := by rw [Finset.card_insert_of_notMem ha, Nat.succ_mul]; omega
+
+/-- Choose a maximal disjoint collection. Its union meets every member of the
+original family. The result is also valid for an empty family. -/
+private theorem exists_covering_blocks (F : Finset (Finset ℕ))
+    (hn : ∀ J ∈ F, J.Nonempty) :
+    ∃ G ⊆ F, (∀ A ∈ G, ∀ B ∈ G, A ≠ B → Disjoint A B) ∧
+      ∀ J ∈ F, ∃ x ∈ G.biUnion id, x ∈ J := by
+  classical
+  induction F using Finset.induction_on with
+  | empty => exact ⟨∅, fun _ h => h, by simp, by simp⟩
+  | @insert J F hJ ih =>
+    obtain ⟨G, hG, hsep, hcover⟩ := ih (fun A hA => hn A (Finset.mem_insert_of_mem hA))
+    by_cases hit : ∃ x ∈ G.biUnion id, x ∈ J
+    · refine ⟨G, (fun A hA => Finset.mem_insert_of_mem (hG hA)), hsep, ?_⟩
+      intro A hA
+      rcases Finset.mem_insert.mp hA with rfl | hA
+      · exact hit
+      · exact hcover A hA
+    · have hdis (A : Finset ℕ) (hA : A ∈ G) : Disjoint J A := by
+        apply Finset.disjoint_left.mpr
+        intro x hxJ hxA
+        exact hit ⟨x, Finset.mem_biUnion.mpr ⟨A, hA, hxA⟩, hxJ⟩
+      refine ⟨insert J G, Finset.insert_subset_insert J hG, ?_, ?_⟩
+      · intro A hA B hB hne
+        rcases Finset.mem_insert.mp hA with hAJ | hAG
+        · subst A
+          rcases Finset.mem_insert.mp hB with hBJ | hBG
+          · exact False.elim (hne hBJ.symm)
+          · exact hdis B hBG
+        · rcases Finset.mem_insert.mp hB with hBJ | hBG
+          · subst B
+            exact (hdis A hAG).symm
+          · exact hsep A hAG B hBG hne
+      · intro A hA
+        rcases Finset.mem_insert.mp hA with hAJ | hAF
+        · subst A
+          obtain ⟨x, hx⟩ := hn J (Finset.mem_insert_self _ _)
+          exact ⟨x, Finset.mem_biUnion.mpr ⟨J, Finset.mem_insert_self _ _, hx⟩, hx⟩
+        · obtain ⟨x, hx, hxA⟩ := hcover A hAF
+          obtain ⟨B, hB, hxB⟩ := Finset.mem_biUnion.mp hx
+          exact ⟨x, Finset.mem_biUnion.mpr ⟨B, Finset.mem_insert_of_mem hB, hxB⟩, hxA⟩
+
+/-- No `k` disjoint nonempty equal-sum blocks gives a uniform bound for the
+multiplicity of any fixed `l`-subset sum. -/
+theorem sumFiber_card_le (E : Finset ℕ) (k : ℕ) (havoid : AvoidsEqualBlocks E k) :
+    ∀ l d, (sumFiber E l d).card ≤ l.factorial * (k-1)^l := by
+  classical
+  intro l
+  induction l with
+  | zero =>
+    intro d
+    have hsub : sumFiber E 0 d ⊆ {∅} := by
+      intro J hJ
+      have hempty := Finset.card_eq_zero.mp (mem_sumFiber.mp hJ).1.2
+      simp [hempty]
+    simpa using Finset.card_le_card hsub
+  | succ l ih =>
+    intro d
+    let F := sumFiber E (l+1) d
+    have hdata (J : Finset ℕ) (hJ : J ∈ F) := mem_sumFiber.mp hJ
+    have hn (J : Finset ℕ) (hJ : J ∈ F) : J.Nonempty := Finset.card_pos.mp (by
+      rw [(hdata J hJ).1.2]; omega)
+    obtain ⟨G, hG, hsep, hcover⟩ := exists_covering_blocks F hn
+    have hGcard := havoid d G (fun J hJ =>
+      ⟨(hdata J (hG hJ)).1.1, hn J (hG hJ), (hdata J (hG hJ)).2⟩) hsep
+    have hGle : G.card ≤ k-1 := by omega
+    let U := G.biUnion id
+    have hUcard : U.card ≤ (k-1)*(l+1) := (card_union_local G id (l+1)
+      (fun J hJ => (hdata J (hG hJ)).1.2.le)).trans (Nat.mul_le_mul_right _ hGle)
+    let lifted := fun a : ℕ => (sumFiber E l (d-a)).image (fun T => insert a T)
+    have hsub : F ⊆ U.biUnion lifted := by
+      intro J hJ
+      obtain ⟨a, haU, ha⟩ := hcover J hJ
+      apply Finset.mem_biUnion.mpr
+      refine ⟨a, haU, Finset.mem_image.mpr ⟨J.erase a, ?_, Finset.insert_erase ha⟩⟩
+      have hcard := Finset.card_erase_of_mem ha
+      obtain ⟨⟨hJE, hJcard⟩, hsum⟩ := hdata J hJ
+      have he := Finset.sum_erase_add J (fun x : ℕ => x) ha
+      exact mem_sumFiber.mpr ⟨⟨(Finset.erase_subset _ _).trans hJE, by omega⟩, by omega⟩
+    have hlift (a : ℕ) : (lifted a).card ≤ l.factorial * (k-1)^l :=
+      Finset.card_image_le.trans (ih (d-a))
+    calc
+      (sumFiber E (l+1) d).card ≤ (U.biUnion lifted).card := Finset.card_le_card hsub
+      _ ≤ U.card * (l.factorial * (k-1)^l) := card_union_local U lifted _ (fun a _ => hlift a)
+      _ ≤ ((k-1)*(l+1)) * (l.factorial * (k-1)^l) := Nat.mul_le_mul_right _ hUcard
+      _ = (l+1).factorial * (k-1)^(l+1) := by rw [Nat.factorial_succ, pow_succ]; ring
+
+/-- Integer-power form of the uniform bad-partner bound. The exponent `l` is
+arbitrary; the constant depends only on `l` and the forbidden multiplicity. -/
+theorem pow_card_sub_le_of_avoids_eq_blocks (E : Finset ℕ) (k l X : ℕ)
+    (havoid : AvoidsEqualBlocks E k) (hX : ∀ a ∈ E, a ≤ X) :
+    (E.card+1-l)^l ≤ l.factorial * ((l*X+1) * (l.factorial * (k-1)^l)) := by
+  classical
+  have hsub : E.powersetCard l ⊆ (Finset.range (l*X+1)).biUnion (sumFiber E l) := by
+    intro J hJ
+    obtain ⟨hJE, hc⟩ := Finset.mem_powersetCard.mp hJ
+    have hsum : (∑ a ∈ J, a) ≤ l*X := by
+      calc
+        (∑ a ∈ J, a) ≤ ∑ _a ∈ J, X := Finset.sum_le_sum (fun a ha => hX a (hJE ha))
+        _ = l*X := by simp [hc]
+    exact Finset.mem_biUnion.mpr ⟨∑ a ∈ J, a, Finset.mem_range.mpr (by omega),
+      mem_sumFiber.mpr ⟨⟨hJE, hc⟩, rfl⟩⟩
+  have hcard := (Finset.card_le_card hsub).trans (card_union_local _ _ _
+    (fun d _ => sumFiber_card_le E k havoid l d))
+  rw [Finset.card_powersetCard, Finset.card_range] at hcard
+  calc
+    (E.card+1-l)^l ≤ E.card.descFactorial l := Nat.pow_sub_le_descFactorial E.card l
+    _ = l.factorial * E.card.choose l := Nat.descFactorial_eq_factorial_mul_choose E.card l
+    _ ≤ _ := Nat.mul_le_mul_left _ hcard
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.sumFiber_card_le
+#print axioms OMA.CoinCube489584.sumFiber_card_le
+#check OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks
+#print axioms OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks
+
+/- Append after the audited FiniteCube and the definition AvoidsEqualBlocks. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+private theorem block_avoiding_small_face {G : Finset (Finset ℕ)} {J : Finset ℕ}
+    (hsep : ∀ A ∈ G, ∀ B ∈ G, A ≠ B → Disjoint A B) (hcard : J.card < G.card) :
+    ∃ K ∈ G, Disjoint K J := by
+  classical
+  by_contra hno
+  have hhit (K : ↥G) : ∃ x : ↥J, (x : ℕ) ∈ (K : Finset ℕ) := by
+    by_contra hmiss
+    apply hno
+    refine ⟨K, K.property, Finset.disjoint_left.mpr ?_⟩
+    intro x hxK hxJ
+    exact hmiss ⟨⟨x,hxJ⟩, hxK⟩
+  choose pick hpick using hhit
+  have hinj : Function.Injective pick := by
+    intro K L heq
+    by_contra hne
+    have hKL : (K : Finset ℕ) ≠ (L : Finset ℕ) := fun h => hne (Subtype.ext h)
+    have hd := hsep K K.property L L.property hKL
+    have hm : (pick K : ℕ) ∈ (L : Finset ℕ) := by rw [heq]; exact hpick L
+    exact Finset.disjoint_left.mp hd (hpick K) hm
+  have hh : G.card ≤ J.card := by simpa using Fintype.card_le_of_injective pick hinj
+  omega
+
+/-- If every nonempty subset is low at the signed offset `v-b`, equal blocks
+would give a low arithmetic progression. The exclusion may be restricted to
+progressions whose step is an actual nonempty subset total of this cube. -/
+theorem avoids_equal_blocks_of_no_low_progression {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (q v b : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S)
+    (hbound : ∀ s ∈ E, b ≤ v+s)
+    (hlow : ∀ J ⊆ E, J.Nonempty → Low S q ((v+(∑ a ∈ J, a))-b))
+    (hno : ∀ J ⊆ E, J.Nonempty →
+      ¬ ∀ t : ℕ, Low S q (((v+(∑ a ∈ J, a))-b)+t*(∑ a ∈ J, a))) :
+    AvoidsEqualBlocks E (q+2) := by
+  classical
+  intro d G hG hsep
+  by_contra hsmall
+  have hnum : q+2 ≤ G.card := by omega
+  obtain ⟨K₀, hK₀⟩ := Finset.card_pos.mp (by omega : 0 < G.card)
+  obtain ⟨hKsub, hKne, hKsum⟩ := hG K₀ hK₀
+  obtain ⟨s, hs⟩ := hKne
+  have hb := hbound s (hKsub hs)
+  have he := Finset.sum_erase_add K₀ (fun a : ℕ => a) hs
+  have hbase : b ≤ v+d := by omega
+  have hfirst : ∀ J ⊆ E, Low S q ((v+d-b)+(∑ a ∈ J, a)) := by
+    apply low_cube_of_small_subsets hu hp q (v+d-b) E hE
+    intro J hJ hcard
+    obtain ⟨K, hKG, hdis⟩ := block_avoiding_small_face hsep (by omega : J.card < G.card)
+    obtain ⟨hsub, hne, hsum⟩ := hG K hKG
+    obtain ⟨a, ha⟩ := hne
+    have hpos : (K ∪ J).Nonempty := ⟨a, Finset.mem_union.mpr (Or.inl ha)⟩
+    have h := hlow (K ∪ J) (Finset.union_subset hsub hJ) hpos
+    rw [Finset.sum_union hdis, hsum] at h
+    convert h using 1
+    omega
+  have hall (t : ℕ) : ∀ J ⊆ E, Low S q ((v+d-b+t*d)+(∑ a ∈ J, a)) := by
+    induction t with
+    | zero => simpa using hfirst
+    | succ t ih =>
+      have h := shift_low_cube_of_disjoint_blocks hu hp q (v+d-b+t*d) d E hE G hnum
+        (fun K hK => (hG K hK).1) hsep (fun K hK => (hG K hK).2.2) ih
+      simpa only [Nat.succ_mul, Nat.add_assoc] using h
+  apply hno K₀ hKsub ⟨s,hs⟩
+  intro t
+  simpa [hKsum] using hall t ∅ (Finset.empty_subset E)
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression
+#print axioms OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression
+
+namespace OMA.CoinCube489584
+
+/-- Each state records the current amount and the set of labels adjoined since
+its initial amount. Counting distinct states can only reduce the path count. -/
+def pathLayer (initial : Finset ℕ) (next : ℕ → Finset ℕ) : ℕ → Finset (ℕ × Finset ℕ)
+  | 0 => initial.image (fun x => (x, ∅))
+  | m+1 => (pathLayer initial next m).biUnion fun v =>
+      (next v.1).image fun s => (v.1+s, insert s v.2)
+
+private theorem card_union_step_le {α β : Type*} [DecidableEq β] (A : Finset α)
+    (f : α → Finset β) (L : ℕ) (h : ∀ a, (f a).card ≤ L) :
+    (A.biUnion f).card ≤ A.card * L := by
+  classical
+  induction A using Finset.induction_on with
+  | empty => simp
+  | @insert a A ha ih =>
+    calc
+      ((insert a A).biUnion f).card = (f a ∪ A.biUnion f).card := by rw [Finset.biUnion_insert]
+      _ ≤ (f a).card + (A.biUnion f).card := Finset.card_union_le _ _
+      _ ≤ (insert a A).card * L := by
+        rw [Finset.card_insert_of_notMem ha, Nat.succ_mul]
+        have := h a
+        omega
+
+/-- An upper bound for the number of allowed labels at every reached amount
+bounds the number of states of each length. -/
+theorem card_pathLayer_le (initial : Finset ℕ) (next : ℕ → Finset ℕ)
+    (L : ℕ) (h : ∀ n, (next n).card ≤ L) (m : ℕ) :
+    (pathLayer initial next m).card ≤ initial.card * L^m := by
+  induction m with
+  | zero => simpa [pathLayer] using
+      (Finset.card_image_le (s := initial) (f := fun n => (n, (∅ : Finset ℕ))))
+  | succ m ih =>
+    have hstep (v : ℕ × Finset ℕ) :
+        ((next v.1).image (fun s => (v.1+s, insert s v.2))).card ≤ L :=
+      Finset.card_image_le.trans (h v.1)
+    calc
+      (pathLayer initial next (m+1)).card ≤ (pathLayer initial next m).card * L :=
+        card_union_step_le _ _ _ hstep
+      _ ≤ (initial.card * L^m) * L := Nat.mul_le_mul_right L ih
+      _ = initial.card * L^(m+1) := by rw [pow_succ, Nat.mul_assoc]
+
+/-- A removable other label at every proper protected subface puts the full
+coordinate deletion into the counted layer at the cube's exact top. -/
+theorem protected_shadow_mem_pathLayer (initial : Finset ℕ) (next : ℕ → Finset ℕ)
+    (value : Finset ℕ → ℕ) (E : Finset ℕ) (i : ℕ) (hi : i ∈ E)
+    (hroot : value {i} ∈ initial)
+    (hstep : ∀ J ⊆ E, i ∈ J → (J.erase i).Nonempty →
+      ∃ s ∈ J.erase i, s ∈ next (value (J.erase s)) ∧ value J = value (J.erase s)+s) :
+    (value E, E.erase i) ∈ pathLayer initial next (E.card-1) := by
+  classical
+  suffices h : ∀ m : ℕ, ∀ J : Finset ℕ, J.card = m → J ⊆ E → i ∈ J →
+      (value J, J.erase i) ∈ pathLayer initial next (J.card-1) by
+    exact h E.card E rfl (fun _ hs => hs) hi
+  intro m
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    intro J hm hJ hj
+    by_cases hn : (J.erase i).Nonempty
+    · obtain ⟨s, hs, hnext, hvalue⟩ := hstep J hJ hj hn
+      obtain ⟨hsi, hsJ⟩ := Finset.mem_erase.mp hs
+      have hi' : i ∈ J.erase s := Finset.mem_erase.mpr ⟨Ne.symm hsi, hj⟩
+      have hc := Finset.card_erase_of_mem hsJ
+      have hpos := Finset.card_pos.mpr (show (J.erase s).Nonempty from ⟨i,hi'⟩)
+      have hrec := ih (J.erase s).card (by omega) (J.erase s) rfl
+        ((Finset.erase_subset _ _).trans hJ) hi'
+      have hindex : J.card-1 = ((J.erase s).card-1)+1 := by omega
+      rw [hindex, pathLayer]
+      apply Finset.mem_biUnion.mpr
+      refine ⟨(value (J.erase s), (J.erase s).erase i), hrec, Finset.mem_image.mpr ?_⟩
+      refine ⟨s, hnext, ?_⟩
+      change (value (J.erase s)+s, insert s ((J.erase s).erase i)) = (value J, J.erase i)
+      have heq : (J.erase s).erase i = (J.erase i).erase s := Finset.erase_right_comm
+      rw [← hvalue, heq, Finset.insert_erase hs]
+    · have heq : J = {i} := by
+        apply Finset.ext
+        intro s
+        constructor
+        · intro hs
+          by_contra hsi
+          have hneq : s ≠ i := fun he => hsi (by simp [he])
+          exact hn ⟨s, Finset.mem_erase.mpr ⟨hneq, hs⟩⟩
+        · intro hs
+          have he : s = i := Finset.mem_singleton.mp hs
+          simpa only [he] using hj
+      rw [heq]
+      simpa [pathLayer, Finset.mem_image] using hroot
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.card_pathLayer_le
+#print axioms OMA.CoinCube489584.card_pathLayer_le
+#check OMA.CoinCube489584.protected_shadow_mem_pathLayer
+#print axioms OMA.CoinCube489584.protected_shadow_mem_pathLayer
+
+namespace OMA.CoinCube489584
+
+/-- Encode a label together with one particular top into a common finite
+alphabet. Tags prevent deletions of cubes at different tops from colliding. -/
+def tagAt {τ α : Type*} {n : ℕ} (tag : τ × α ↪ Fin n) (t : τ) : α ↪ Fin n where
+  toFun a := tag (t,a)
+  inj' _ _ h := congrArg Prod.snd (tag.injective h)
+
+/-- For nonempty faces, the tagged set uniquely determines both its top and
+its constituent labels. -/
+private theorem tagged_set_injective {τ α : Type*} {n : ℕ} (tag : τ × α ↪ Fin n)
+    {u v : τ} {A B : Finset α} (hne : A.Nonempty)
+    (he : A.map (tagAt tag u) = B.map (tagAt tag v)) : u = v ∧ A = B := by
+  obtain ⟨a, ha⟩ := hne
+  have hm := Finset.mem_map_of_mem (tagAt tag u) ha
+  rw [he] at hm
+  obtain ⟨b, _, hb⟩ := Finset.mem_map.mp hm
+  have hpair : (v,b) = (u,a) := tag.injective hb
+  have htop : u = v := (congrArg Prod.fst hpair).symm
+  subst v
+  exact ⟨rfl, (Finset.map_injective (tagAt tag u)) he⟩
+
+/-- If each one-label deletion from each nonempty uniform cube is recorded by
+a path at the same top, the path count bounds the lower shadow. The conclusion
+uses only integer binomial coefficients. -/
+theorem choose_le_paths_of_tagged_cubes {τ α W : Type*} [DecidableEq α]
+    {n k B : ℕ} (tag : τ × α ↪ Fin n) (C : Finset (τ × Finset α)) (P : Finset W)
+    (top : W → τ) (labels : W → Finset α) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ n)
+    (hsize : ∀ c ∈ C, c.2.card = k) (hrich : B.choose k ≤ C.card)
+    (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+    B.choose (k-1) ≤ P.card := by
+  classical
+  let encode : τ × Finset α → Finset (Fin n) := fun c => c.2.map (tagAt tag c.1)
+  let F := C.image encode
+  have hi : Set.InjOn encode ↑C := by
+    intro c hc e _ h
+    have hpos : 0 < c.2.card := by rw [hsize c hc]; omega
+    obtain ⟨h1, h2⟩ := tagged_set_injective tag (Finset.card_pos.mp hpos) h
+    exact Prod.ext h1 h2
+  have hcard : F.card = C.card := Finset.card_image_of_injOn hi
+  have hF : (F : Set (Finset (Fin n))).Sized k := by
+    intro J hJ
+    obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hJ
+    simpa [encode] using hsize c hc
+  have hkk := Finset.kruskal_katona_lovasz_form (i := 1) (𝒜 := F) hk hkB hBn hF
+    (hrich.trans_eq hcard.symm)
+  have hbound : B.choose (k-1) ≤ F.shadow.card := by simpa using hkk
+  let decode : W → Finset (Fin n) := fun w => (labels w).map (tagAt tag (top w))
+  have hsub : F.shadow ⊆ P.image decode := by
+    intro J hJ
+    obtain ⟨G, hG, a, ha, rfl⟩ := Finset.mem_shadow_iff.mp hJ
+    obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hG
+    obtain ⟨s, hs, rfl⟩ := Finset.mem_map.mp ha
+    obtain ⟨w, hw, ht, hl⟩ := hpath c hc s hs
+    apply Finset.mem_image.mpr
+    refine ⟨w, hw, ?_⟩
+    change (labels w).map (tagAt tag (top w)) = (c.2.map (tagAt tag c.1)).erase _
+    rw [ht, hl, Finset.map_erase]
+  exact (hbound.trans (Finset.card_le_card hsub)).trans Finset.card_image_le
+
+/-- A purely natural-power form of the shadow estimate at a given scale. -/
+theorem pow_le_factorial_mul_paths {τ α W : Type*} [DecidableEq α]
+    {n k B : ℕ} (tag : τ × α ↪ Fin n) (C : Finset (τ × Finset α)) (P : Finset W)
+    (top : W → τ) (labels : W → Finset α) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ n)
+    (hsize : ∀ c ∈ C, c.2.card = k) (hrich : B^k ≤ C.card)
+    (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+    (B+1-(k-1))^(k-1) ≤ (k-1).factorial * P.card := by
+  have h := choose_le_paths_of_tagged_cubes tag C P top labels hk hkB hBn hsize
+    ((Nat.choose_le_pow B k).trans hrich) hpath
+  calc
+    (B+1-(k-1))^(k-1) ≤ B.descFactorial (k-1) := Nat.pow_sub_le_descFactorial B (k-1)
+    _ = (k-1).factorial * B.choose (k-1) := Nat.descFactorial_eq_factorial_mul_choose B (k-1)
+    _ ≤ (k-1).factorial * P.card := Nat.mul_le_mul_left _ h
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.choose_le_paths_of_tagged_cubes
+#print axioms OMA.CoinCube489584.choose_le_paths_of_tagged_cubes
+
+#check OMA.CoinCube489584.pow_le_factorial_mul_paths
+#print axioms OMA.CoinCube489584.pow_le_factorial_mul_paths
+
+/- Append after TaggedShadow.lean. -/
+namespace OMA.CoinCube489584
+
+private def clip (X a : ℕ) : Fin (X+1) := ⟨min a X, by omega⟩
+
+private def originalNat (X : ℕ) : Fin (X+1) ↪ ℕ := ⟨Fin.val, Fin.val_injective⟩
+
+private theorem original_clip (X a : ℕ) (h : a ≤ X) : originalNat X (clip X a) = a := by
+  change min a X = a
+  exact min_eq_left h
+
+private theorem original_image_clip (X : ℕ) (A : Finset ℕ) (hA : ∀ a ∈ A, a ≤ X) :
+    (A.image (clip X)).map (originalNat X) = A := by
+  apply Finset.ext
+  intro y
+  constructor
+  · intro hy
+    obtain ⟨v, hv, hval⟩ := Finset.mem_map.mp hy
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hv
+    rw [original_clip X a (hA a ha)] at hval
+    exact hval ▸ ha
+  · intro hy
+    exact Finset.mem_map.mpr ⟨clip X y, Finset.mem_image.mpr ⟨y,hy,rfl⟩, original_clip X y (hA y hy)⟩
+
+private theorem image_clip_erase (X : ℕ) (A : Finset ℕ) (hA : ∀ a ∈ A, a ≤ X)
+    (s : ℕ) (hs : s ∈ A) :
+    (A.erase s).image (clip X) = (A.image (clip X)).erase (clip X s) := by
+  apply Finset.map_injective (originalNat X)
+  rw [original_image_clip X (A.erase s) (fun a ha => hA a (Finset.mem_of_mem_erase ha)),
+    Finset.map_erase, original_image_clip X A hA, original_clip X s (hA s hs)]
+
+/-- Bounded natural tops and labels can use the finite-alphabet shadow theorem
+directly. Path records and their decoded label sets may use unrestricted naturals. -/
+theorem nat_pow_le_factorial_mul_paths {W : Type*} {T X k B : ℕ}
+    (C : Finset (ℕ × Finset ℕ)) (P : Finset W) (top : W → ℕ) (labels : W → Finset ℕ)
+    (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ (T+1)*(X+1))
+    (hT : ∀ c ∈ C, c.1 ≤ T) (hX : ∀ c ∈ C, ∀ a ∈ c.2, a ≤ X)
+    (hsize : ∀ c ∈ C, c.2.card = k) (hrich : B^k ≤ C.card)
+    (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+    (B+1-(k-1))^(k-1) ≤ (k-1).factorial * P.card := by
+  classical
+  let pack (c : ℕ × Finset ℕ) : Fin (T+1) × Finset (Fin (X+1)) :=
+    (clip T c.1, c.2.image (clip X))
+  have hinj : Set.InjOn pack ↑C := by
+    intro c hc e he h
+    have htop := congrArg (fun w : Fin (T+1) × Finset (Fin (X+1)) => originalNat T w.1) h
+    have hlab := congrArg (fun w : Fin (T+1) × Finset (Fin (X+1)) => w.2.map (originalNat X)) h
+    change originalNat T (clip T c.1) = originalNat T (clip T e.1) at htop
+    change (c.2.image (clip X)).map (originalNat X) = (e.2.image (clip X)).map (originalNat X) at hlab
+    rw [original_clip _ _ (hT c hc), original_clip _ _ (hT e he)] at htop
+    rw [original_image_clip _ _ (hX c hc), original_image_clip _ _ (hX e he)] at hlab
+    exact Prod.ext htop hlab
+  let tag := (Fintype.equivFin (Fin (T+1) × Fin (X+1))).toEmbedding
+  apply pow_le_factorial_mul_paths tag (C.image pack) P (fun w => clip T (top w))
+    (fun w => (labels w).image (clip X)) hk hkB (by simpa using hBn)
+  · intro v hv
+    obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hv
+    have h := congrArg Finset.card (original_image_clip X c.2 (hX c hc))
+    change (c.2.image (clip X)).card = k
+    simpa only [Finset.card_map, hsize c hc] using h
+  · rwa [Finset.card_image_of_injOn hinj]
+  · intro v hv s hs
+    obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hv
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hs
+    obtain ⟨w, hw, ht, hl⟩ := hpath c hc a ha
+    refine ⟨w, hw, ?_, ?_⟩
+    · change clip T (top w) = clip T c.1
+      rw [ht]
+    · change (labels w).image (clip X) = (c.2.image (clip X)).erase (clip X a)
+      rw [hl, image_clip_erase X c.2 (hX c hc) a ha]
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.nat_pow_le_factorial_mul_paths
+#print axioms OMA.CoinCube489584.nat_pow_le_factorial_mul_paths
+
+/- Append after FiniteCountCore.lean. All amounts below use original units. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+/-- An all-pure cube of low nonempty shifts cannot contain the forbidden
+number of equal blocks, using just the zero-residue no-progression profile. -/
+theorem avoids_of_pure_shifted_cube {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hmin : ∀ n T, IsRep S n T → (R n).card ≤ T.card)
+    (p H q v b : ℕ) (hq : q < H) (hv : p ∣ v) (hb : p ∣ b)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hpure : ∀ s ∈ E, p ∣ s)
+    (hbound : ∀ s ∈ E, b ≤ v+s)
+    (hlow : ∀ J ⊆ E, J.Nonempty → Low S q ((v+(∑ a ∈ J, a))-b)) :
+    AvoidsEqualBlocks E (q+2) := by
+  apply avoids_equal_blocks_of_no_low_progression hu hp q v b E hE hbound hlow
+  intro J hJ hn hall
+  obtain ⟨s, hs⟩ := hn
+  have hspos := hp s (hE s (hJ hs))
+  have he := Finset.sum_erase_add J (fun a : ℕ => a) hs
+  have hsumdiv : p ∣ ∑ a ∈ J, a := Finset.dvd_sum (fun a ha => hpure a (hJ ha))
+  obtain ⟨t, ht⟩ := hsumdiv
+  obtain ⟨u, hu'⟩ := hv
+  obtain ⟨w, hw⟩ := hb
+  have hstep : 0 < t := by
+    by_contra hnot
+    have hz : t = 0 := by omega
+    rw [hz, Nat.mul_zero] at ht
+    omega
+  apply hprof (u+t-w) t hstep
+  intro j
+  obtain ⟨M,hM,hc⟩ := hall j
+  have hr := (hmin _ M hM).trans hc
+  have heq : (v+(∑ a ∈ J, a))-b+j*(∑ a ∈ J, a) = p*((u+t-w)+j*t) := by
+    rw [hu', hw, ht, Nat.mul_add, Nat.mul_sub, Nat.mul_add]
+    ring
+  rw [heq] at hr
+  exact hr.trans_lt hq
+
+/-- Integer bound for original pure coins whose positive shift remains at or
+below a prescribed submaximal rank. -/
+theorem pure_positive_bad_link_power {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsRep S n (R n) ∧ ∀ T, IsRep S n T → (R n).card ≤ T.card)
+    (p H q v l X : ℕ) (hq : q < H) (hv : p ∣ v) (hrank : q ≤ (R v).card)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hpure : ∀ s ∈ E, p ∣ s)
+    (hX : ∀ s ∈ E, s ≤ X) (hlow : ∀ s ∈ E, (R (v+s)).card ≤ q) :
+    (E.card+1-l)^l ≤ l.factorial * ((l*X+1) * (l.factorial * (q+2-1)^l)) := by
+  apply pow_card_sub_le_of_avoids_eq_blocks E (q+2) l X _ hX
+  apply avoids_of_pure_shifted_cube hu hp R (fun n => (hR n).2) p H q v 0 hq hv (dvd_zero _)
+    hprof E hE hpure (fun _ _ => Nat.zero_le _)
+  have h := low_positive_cube_of_low_singletons hu hp v q (fun T hT => hrank.trans ((hR v).2 T hT))
+    E hE (fun s hs => ⟨R _, (hR _).1, hlow s hs⟩)
+  simpa only [Nat.sub_zero] using h
+
+/-- The same integer bound at a genuinely negative offset. The singleton
+amount may equal zero, exactly as in signed subset closure. -/
+theorem pure_negative_bad_link_power {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsRep S n (R n) ∧ ∀ T, IsRep S n T → (R n).card ≤ T.card)
+    (p H q b l X : ℕ) (hq : q < H) (hb : 0 < b) (hbdiv : p ∣ b)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hpure : ∀ s ∈ E, p ∣ s)
+    (hX : ∀ s ∈ E, s ≤ X) (hlow : ∀ s ∈ E, b ≤ s ∧ (R (s-b)).card ≤ q) :
+    (E.card+1-l)^l ≤ l.factorial * ((l*X+1) * (l.factorial * (q+2-1)^l)) := by
+  apply pow_card_sub_le_of_avoids_eq_blocks E (q+2) l X _ hX
+  apply avoids_of_pure_shifted_cube hu hp R (fun n => (hR n).2) p H q 0 b hq (dvd_zero _) hbdiv
+    hprof E hE hpure (fun s hs => by simpa using (hlow s hs).1)
+  have h := low_signed_cube_of_low_singletons hu b q hb E hE
+    (fun s hs => ⟨(hlow s hs).1, R _, (hR _).1, (hlow s hs).2⟩)
+  simpa only [Nat.zero_add] using h
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.avoids_of_pure_shifted_cube
+#print axioms OMA.CoinCube489584.avoids_of_pure_shifted_cube
+#check OMA.CoinCube489584.pure_positive_bad_link_power
+#print axioms OMA.CoinCube489584.pure_positive_bad_link_power
+#check OMA.CoinCube489584.pure_negative_bad_link_power
+#print axioms OMA.CoinCube489584.pure_negative_bad_link_power
+
+namespace OMA.CoinCube489584
+
+/-- Choose one uniform cube for each rich negative offset. Its top and its
+labels recover the magnitude of the offset as `sum(labels) - top`. -/
+theorem exists_uniform_cubes_of_rich_offsets (offsets : Finset ℕ) (partners : ℕ → Finset ℕ)
+    (k : ℕ) (hk : 1 ≤ k) (hrich : ∀ b ∈ offsets, k ≤ (partners b).card)
+    (hpositive : ∀ b ∈ offsets, ∀ s ∈ partners b, b < s) :
+    ∃ C : Finset (ℕ × Finset ℕ), C.card = offsets.card ∧
+      ∀ c ∈ C, let b := (∑ a ∈ c.2, a)-c.1
+        b ∈ offsets ∧ c.2 ⊆ partners b ∧ c.2.card = k ∧ c.1 = (∑ a ∈ c.2, a)-b := by
+  classical
+  have hchoose (b : ↥offsets) : ∃ A ⊆ partners b, A.card = k :=
+    Finset.exists_subset_card_eq (hrich b b.property)
+  choose chosen hsub hcard using hchoose
+  let encode (b : ↥offsets) : ℕ × Finset ℕ := ((∑ a ∈ chosen b, a)-(b : ℕ), chosen b)
+  let debit (c : ℕ × Finset ℕ) : ℕ := (∑ a ∈ c.2, a)-c.1
+  have hdecode (b : ↥offsets) : debit (encode b) = (b : ℕ) := by
+    obtain ⟨a, ha⟩ := Finset.card_pos.mp (show 0 < (chosen b).card by rw [hcard b]; omega)
+    have hlt := hpositive b b.property a (hsub b ha)
+    have he := Finset.sum_erase_add (chosen b) (fun x : ℕ => x) ha
+    change (∑ a ∈ chosen b, a) - ((∑ a ∈ chosen b, a)-(b : ℕ)) = (b : ℕ)
+    omega
+  have hinj : Set.InjOn encode ↑offsets.attach := by
+    intro b _ b' _ h
+    apply Subtype.ext
+    exact (hdecode b).symm.trans ((congrArg debit h).trans (hdecode b'))
+  refine ⟨offsets.attach.image encode, ?_, ?_⟩
+  · rw [Finset.card_image_of_injOn hinj, Finset.card_attach]
+  · intro c hc
+    obtain ⟨b, _, rfl⟩ := Finset.mem_image.mp hc
+    change debit (encode b) ∈ offsets ∧ chosen b ⊆ partners (debit (encode b)) ∧
+      (chosen b).card = k ∧ (encode b).1 = (∑ a ∈ chosen b, a)-debit (encode b)
+    rw [hdecode b]
+    exact ⟨b.property,hsub b,hcard b,rfl⟩
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.exists_uniform_cubes_of_rich_offsets
+#print axioms OMA.CoinCube489584.exists_uniform_cubes_of_rich_offsets
+
+/- Append after the assembled finite count core. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+/-- The lower shadow at a specified protected label belongs to the counted
+layer. The successor rule is needed only on the actual nonempty subfaces. -/
+theorem actual_protected_shadow_mem {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧
+      ∀ T : Multiset ℕ, IsRep S n T → (R n).card ≤ T.card)
+    (initial : Finset ℕ) (next : ℕ → Finset ℕ) (E : Finset ℕ) (b q i : ℕ)
+    (hb : 0 < b) (hi : i ∈ E)
+    (hdata : ∀ s ∈ E, s ∈ S ∧ b < s ∧ (R (s-b)).card = q ∧ s-b ∈ initial)
+    (hallow : ∀ J ⊆ E, J.Nonempty → (R ((∑ x ∈ J, x)-b)).card ≤ q →
+      ∀ s ∈ E, (R (((∑ x ∈ J, x)-b)+s)).card ≤ (R ((∑ x ∈ J, x)-b)).card →
+        s ∈ next ((∑ x ∈ J, x)-b)) :
+    ((∑ x ∈ E, x)-b, E.erase i) ∈ pathLayer initial next (E.card-1) := by
+  classical
+  have hlow := low_signed_cube_of_low_singletons hu b q hb E (fun s hs => (hdata s hs).1)
+    (fun s hs => ⟨(hdata s hs).2.1.le, R _, (hR _).1, (hdata s hs).2.2.1.le⟩)
+  have hcap (J : Finset ℕ) (hJ : J ⊆ E) (hn : J.Nonempty) :
+      (R ((∑ a ∈ J, a)-b)).card ≤ q := by
+    obtain ⟨T,hT,hc⟩ := hlow J hJ hn
+    exact ((hR _).2 T hT).trans hc
+  apply protected_shadow_mem_pathLayer initial next (fun J => (∑ a ∈ J, a)-b) E i hi
+  · simpa using (hdata i hi).2.2.2
+  · intro J hJ hiJ hn
+    obtain ⟨s, hs, hcmp⟩ := exists_protected_deletion hu R hR b q i (hdata i hi).2.1.le J hiJ hn
+      (fun a ha => (hdata a (hJ ha)).1) (fun a ha => hb.trans (hdata a (hJ ha)).2.1)
+      (hdata i hi).2.2.1 (hcap J hJ ⟨i,hiJ⟩)
+    obtain ⟨hsi, hsJ⟩ := Finset.mem_erase.mp hs
+    have hi' : i ∈ J.erase s := Finset.mem_erase.mpr ⟨Ne.symm hsi, hiJ⟩
+    have hsub : J.erase s ⊆ E := (Finset.erase_subset _ _).trans hJ
+    have hpos := (hdata i hi).2.1
+    have hsmall := Finset.sum_erase_add (J.erase s) (fun a : ℕ => a) hi'
+    have he := Finset.sum_erase_add J (fun a : ℕ => a) hsJ
+    have hval : (∑ a ∈ J, a)-b = ((∑ a ∈ J.erase s, a)-b)+s := by omega
+    refine ⟨s,hs,?_,hval⟩
+    apply hallow (J.erase s) hsub ⟨i,hi'⟩ (hcap (J.erase s) hsub ⟨i,hi'⟩) s (hJ hsJ)
+    rw [← hval]
+    exact hcmp
+
+/-- The finite endpoint of the negative-offset argument. The ground labels and
+all optimal ranks are genuine denominations and ranks in the original system.
+`debit c` is the magnitude of the negative offset of the cube `c`. -/
+theorem actual_negative_cube_count {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧
+      ∀ V : Multiset ℕ, IsRep S n V → (R n).card ≤ V.card)
+    (initial : Finset ℕ) (next : ℕ → Finset ℕ) (L q k B T X : ℕ)
+    (C : Finset (ℕ × Finset ℕ)) (debit : ℕ × Finset ℕ → ℕ)
+    (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ (T+1)*(X+1))
+    (hT : ∀ c ∈ C, c.1 ≤ T) (hX : ∀ c ∈ C, ∀ s ∈ c.2, s ≤ X)
+    (hsize : ∀ c ∈ C, c.2.card = k) (hrich : B^k ≤ C.card)
+    (hnext : ∀ y, (next y).card ≤ L)
+    (hbase : ∀ c ∈ C, 0 < debit c ∧ c.1 = (∑ a ∈ c.2, a)-debit c)
+    (hdata : ∀ c ∈ C, ∀ s ∈ c.2,
+      s ∈ S ∧ debit c < s ∧ (R (s-debit c)).card = q ∧ s-debit c ∈ initial)
+    (hallow : ∀ c ∈ C, ∀ J ⊆ c.2, J.Nonempty → (R ((∑ x ∈ J, x)-debit c)).card ≤ q →
+      ∀ s ∈ c.2, (R (((∑ x ∈ J, x)-debit c)+s)).card ≤ (R ((∑ x ∈ J, x)-debit c)).card →
+        s ∈ next ((∑ x ∈ J, x)-debit c)) :
+    (B+1-(k-1))^(k-1) ≤ (k-1).factorial * (initial.card * L^(k-1)) := by
+  let P := pathLayer initial next (k-1)
+  have hw (c : ℕ × Finset ℕ) (hc : c ∈ C) (s : ℕ) (hs : s ∈ c.2) :
+      ∃ w ∈ P, (Prod.fst w) = c.1 ∧ (Prod.snd w) = c.2.erase s := by
+    have hmem := actual_protected_shadow_mem hu R hR initial next c.2 (debit c) q s
+      (hbase c hc).1 hs (hdata c hc) (hallow c hc)
+    rw [← (hbase c hc).2, hsize c hc] at hmem
+    exact ⟨(c.1,c.2.erase s), hmem, rfl, rfl⟩
+  have hshadow := nat_pow_le_factorial_mul_paths C P Prod.fst Prod.snd hk hkB hBn hT hX
+    hsize hrich hw
+  exact hshadow.trans (Nat.mul_le_mul_left _ (card_pathLayer_le initial next L hnext (k-1)))
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.actual_protected_shadow_mem
+#print axioms OMA.CoinCube489584.actual_protected_shadow_mem
+#check OMA.CoinCube489584.actual_negative_cube_count
+#print axioms OMA.CoinCube489584.actual_negative_cube_count
+
+namespace OMA.CoinCube489584
+
+/-- Taking an integer upper root absorbs a fixed coefficient without real
+powers. This is enough when the argument is taken along perfect powers. -/
+theorem card_le_of_shifted_power_bound (m l C Y : ℕ) (hl : 0 < l)
+    (h : (m+1-l)^l ≤ C * Y^l) : m ≤ l+C*Y := by
+  have hcoeff := Nat.le_self_pow (by omega : l ≠ 0) C
+  have hpow : (m+1-l)^l ≤ (C*Y)^l := by
+    rw [mul_pow]
+    exact h.trans (Nat.mul_le_mul_right _ hcoeff)
+  have hroot := (Nat.pow_le_pow_iff_left (by omega : l ≠ 0)).mp hpow
+  omega
+
+/-- The abstract equal-block estimate becomes linear in a chosen upper l-th
+root of the denomination cutoff. -/
+theorem card_le_of_fiber_power (m k l X Y : ℕ) (hl : 0 < l) (hY : 0 < Y) (hX : X ≤ Y^l)
+    (h : (m+1-l)^l ≤ l.factorial * ((l*X+1) * (l.factorial * (k-1)^l))) :
+    m ≤ l + (l.factorial * ((l+1) * (l.factorial*(k-1)^l))) * Y := by
+  apply card_le_of_shifted_power_bound _ _ _ _ hl
+  have hp := Nat.pow_pos hY (n := l)
+  have hx := Nat.mul_le_mul_left l hX
+  have ha : l*X+1 ≤ (l+1)*Y^l := by rw [Nat.succ_mul]; omega
+  calc
+    _ ≤ l.factorial * ((l*X+1) * (l.factorial*(k-1)^l)) := h
+    _ ≤ l.factorial * (((l+1)*Y^l) * (l.factorial*(k-1)^l)) :=
+      Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ ha)
+    _ = _ := by ring
+
+private theorem absorb_strict_power (z C a b : ℕ) (hc : C < z) (hab : a < b) :
+    C*z^a < z^b := by
+  have hz : 0 < z := by omega
+  calc
+    C*z^a < z*z^a := Nat.mul_lt_mul_of_pos_right hc (Nat.pow_pos hz)
+    _ = z^(a+1) := by rw [pow_succ, Nat.mul_comm]
+    _ ≤ z^b := Nat.pow_le_pow_right hz (by omega)
+
+/-- A natural power scale that leaves a strictly positive exponent margin for
+both uses of the finite shadow bound. Here `H=q+1`, `k=q+2`. -/
+theorem integer_scale_exponent_gaps (q l : ℕ) :
+    let H := q+1
+    let e := H^2+H+1
+    let D := H*e
+    H*D < l →
+      (H^2*l)*(q+2)+D < D*l ∧ (e*l*q)+D*H < (H^2*l)*H := by
+  dsimp only
+  intro hl
+  let H := q+1
+  let e := H^2+H+1
+  let D := H*e
+  change H*D < l at hl
+  change (H^2*l)*(q+2)+D < D*l ∧ (e*l*q)+D*H < (H^2*l)*H
+  have he1 : D*l = (H^2*l)*(q+2)+H*l := by dsimp [D,e,H]; ring
+  have he2 : (H^2*l)*H = (e*l*q)+l := by dsimp [e,H]; ring
+  have hdl : H*D = q*D+D := by dsimp [H]; ring
+  have hhl : H*l = q*l+l := by dsimp [H]; ring
+  have hc := Nat.mul_comm D H
+  omega
+
+/-- All constants and powers in this final comparison are natural numbers.
+The premise `hshadow` is supplied by the actual protected-cube count. -/
+theorem false_of_integer_cube_bounds
+    (q z startExp linkExp binExp richExp I L N CI CL CR : ℕ)
+    (hgap₁ : binExp*(q+2)+linkExp < richExp)
+    (hgap₂ : startExp+linkExp*(q+1) < binExp*(q+1))
+    (hscale : 2*(q+1) ≤ z^binExp)
+    (hc₁ : CR*CL < z) (hc₂ : 2^(q+1)*(q+1).factorial*CI*CL^(q+1) < z)
+    (hI : I ≤ CI*z^startExp) (hL : L ≤ CL*z^linkExp) (hN : z^richExp ≤ CR*(N*L))
+    (hshadow : (z^binExp)^(q+2) ≤ N →
+      (z^binExp+1-(q+1))^(q+1) ≤ (q+1).factorial * (I*L^(q+1))) : False := by
+  have hm : (z^binExp)^(q+2) ≤ N := by
+    by_contra hnot
+    have hle : N ≤ (z^binExp)^(q+2) := by omega
+    have hh : z^richExp < z^richExp := calc
+      z^richExp ≤ CR*(N*L) := hN
+      _ ≤ CR*((z^binExp)^(q+2)*(CL*z^linkExp)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul hle hL)
+      _ = (CR*CL) * z^(binExp*(q+2)+linkExp) := by
+        rw [pow_add z (binExp*(q+2)) linkExp, pow_mul z binExp (q+2)]
+        ring
+      _ < z^richExp := absorb_strict_power _ _ _ _ hc₁ hgap₁
+    exact (Nat.lt_irrefl _) hh
+  have hB : z^binExp ≤ 2*(z^binExp+1-(q+1)) := by omega
+  have hs := hshadow hm
+  have hpow : (z^binExp)^(q+1) ≤ 2^(q+1)*(z^binExp+1-(q+1))^(q+1) := by
+    rw [← mul_pow]
+    exact Nat.pow_le_pow_left hB _
+  have hI' : I*L^(q+1) ≤ (CI*z^startExp)*(CL*z^linkExp)^(q+1) :=
+    Nat.mul_le_mul hI (Nat.pow_le_pow_left hL _)
+  have hh : z^(binExp*(q+1)) < z^(binExp*(q+1)) := calc
+    z^(binExp*(q+1)) = (z^binExp)^(q+1) := pow_mul _ _ _
+    _ ≤ 2^(q+1)*(z^binExp+1-(q+1))^(q+1) := hpow
+    _ ≤ 2^(q+1)*((q+1).factorial*(I*L^(q+1))) := Nat.mul_le_mul_left _ hs
+    _ ≤ 2^(q+1)*((q+1).factorial*((CI*z^startExp)*(CL*z^linkExp)^(q+1))) :=
+      Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hI')
+    _ = (2^(q+1)*(q+1).factorial*CI*CL^(q+1)) * z^(startExp+linkExp*(q+1)) := by
+      rw [mul_pow CL (z^linkExp) (q+1), pow_add z startExp (linkExp*(q+1)), pow_mul z linkExp (q+1)]
+      ring
+    _ < z^(binExp*(q+1)) := absorb_strict_power _ _ _ _ hc₂ hgap₂
+  exact (Nat.lt_irrefl _) hh
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.card_le_of_shifted_power_bound
+#print axioms OMA.CoinCube489584.card_le_of_shifted_power_bound
+#check OMA.CoinCube489584.card_le_of_fiber_power
+#print axioms OMA.CoinCube489584.card_le_of_fiber_power
+#check OMA.CoinCube489584.integer_scale_exponent_gaps
+#print axioms OMA.CoinCube489584.integer_scale_exponent_gaps
+#check OMA.CoinCube489584.false_of_integer_cube_bounds
+#print axioms OMA.CoinCube489584.false_of_integer_cube_bounds
+
+/- Append after PureBadLink and IntegerScale. All labels use original units. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+def linkBudget (l H Y : ℕ) : ℕ := l + (l.factorial*((l+1)*(l.factorial*H^l)))*Y
+
+def rankSuccessors (A : Finset ℕ) (R : ℕ → Multiset ℕ) (p H y : ℕ) : Finset ℕ :=
+  if p ∣ y ∧ (R y).card < H then A.filter (fun s => (R (y+s)).card ≤ (R y).card) else ∅
+
+def exactNegativePartners (A : Finset ℕ) (R : ℕ → Multiset ℕ) (q b : ℕ) : Finset ℕ :=
+  A.filter fun s => b < s ∧ (R (s-b)).card = q
+
+private theorem budget_of_link_power (m q H l X Y : ℕ) (hq : q < H) (hl : 0 < l)
+    (hY : 0 < Y) (hX : X ≤ Y^l)
+    (h : (m+1-l)^l ≤ l.factorial*((l*X+1)*(l.factorial*(q+2-1)^l))) :
+    m ≤ linkBudget l H Y := by
+  have hm := card_le_of_fiber_power m (q+2) l X Y hl hY hX h
+  have hr : (q+2-1)^l ≤ H^l := Nat.pow_le_pow_left (by omega) l
+  have hc := Nat.mul_le_mul_left l.factorial (Nat.mul_le_mul_left (l+1)
+    (Nat.mul_le_mul_left l.factorial hr))
+  exact hm.trans (Nat.add_le_add_left (Nat.mul_le_mul_right Y hc) l)
+
+/-- Uniform successor-degree bound simultaneously for every reachable original
+amount and every true submaximal rank. Off the pure residue or at higher rank
+the chosen successor set is empty. -/
+theorem card_rankSuccessors_le {S : Set ℕ} (hu : UniqueSSR S) (hp : ∀ s ∈ S, 0 < s)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧ ∀ M, IsRep S n M → (R n).card ≤ M.card)
+    (p H l X Y : ℕ) (hl : 0 < l) (hY : 0 < Y) (hX : X ≤ Y^l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (A : Finset ℕ) (hA : ∀ s ∈ A, s ∈ S ∧ p ∣ s ∧ s ≤ X) (y : ℕ) :
+    (rankSuccessors A R p H y).card ≤ linkBudget l H Y := by
+  by_cases hy : p ∣ y ∧ (R y).card < H
+  · rw [rankSuccessors, if_pos hy]
+    let E := A.filter fun s => (R (y+s)).card ≤ (R y).card
+    have hm (s : ℕ) (hs : s ∈ E) := hA s (Finset.mem_filter.mp hs).1
+    apply budget_of_link_power E.card (R y).card H l X Y hy.2 hl hY hX
+    exact pure_positive_bad_link_power hu hp R hR p H (R y).card y l X hy.2 hy.1 (by rfl)
+      hprof E (fun s hs => (hm s hs).1) (fun s hs => (hm s hs).2.1)
+      (fun s hs => (hm s hs).2.2) (fun _ hs => (Finset.mem_filter.mp hs).2)
+  · simp [rankSuccessors,hy]
+
+/-- Uniform upper bound on the negative partners counted by the signed strip. -/
+theorem card_exactNegativePartners_le {S : Set ℕ} (hu : UniqueSSR S) (hp : ∀ s ∈ S, 0 < s)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧ ∀ M, IsRep S n M → (R n).card ≤ M.card)
+    (p H q b l X Y : ℕ) (hq : q < H) (hb : 0 < b) (hdiv : p ∣ b)
+    (hl : 0 < l) (hY : 0 < Y) (hX : X ≤ Y^l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (A : Finset ℕ) (hA : ∀ s ∈ A, s ∈ S ∧ p ∣ s ∧ s ≤ X) :
+    (exactNegativePartners A R q b).card ≤ linkBudget l H Y := by
+  let E := exactNegativePartners A R q b
+  have hm (s : ℕ) (hs : s ∈ E) := hA s (Finset.mem_filter.mp hs).1
+  apply budget_of_link_power E.card q H l X Y hq hl hY hX
+  apply pure_negative_bad_link_power hu hp R hR p H q b l X hq hb hdiv hprof E
+    (fun s hs => (hm s hs).1) (fun s hs => (hm s hs).2.1) (fun s hs => (hm s hs).2.2)
+  intro s hs
+  have hps : b < s ∧ (R (s-b)).card = q := (Finset.mem_filter.mp hs).2
+  exact ⟨hps.1.le,hps.2.le⟩
+
+/-- A certified nonincreasing shift lies in the concrete successor alphabet. -/
+theorem mem_rankSuccessors {A : Finset ℕ} {R : ℕ → Multiset ℕ} {p H y s : ℕ}
+    (hdiv : p ∣ y) (hrank : (R y).card < H) (hs : s ∈ A)
+    (hle : (R (y+s)).card ≤ (R y).card) : s ∈ rankSuccessors A R p H y := by
+  simp [rankSuccessors,hdiv,hrank,hs,hle]
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.card_rankSuccessors_le
+#print axioms OMA.CoinCube489584.card_rankSuccessors_le
+#check OMA.CoinCube489584.card_exactNegativePartners_le
+#print axioms OMA.CoinCube489584.card_exactNegativePartners_le
+#check OMA.CoinCube489584.mem_rankSuccessors
+#print axioms OMA.CoinCube489584.mem_rankSuccessors
+
+/- Append after UniformPartners, RichCubeChoice and FiniteApplication. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+/-- Too many rich negative multiples of `p` contradict the projected path
+budget. The only size input left for low starting values is `initial.card`. -/
+theorem pure_rich_offsets_shadow_bound {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsRep S n (R n) ∧ ∀ M, IsRep S n M → (R n).card ≤ M.card)
+    (p H q k B l X Y : ℕ) (hq : q < H) (hk : 1 ≤ k) (hkB : k ≤ B)
+    (hBn : B ≤ (k*X+1)*(X+1)) (hl : 0 < l) (hY : 0 < Y) (hXroot : X ≤ Y^l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (A offsets initial : Finset ℕ) (hA : ∀ s ∈ A, s ∈ S ∧ p ∣ s ∧ s ≤ X)
+    (hoff : ∀ b ∈ offsets, 0 < b ∧ p ∣ b)
+    (hrich : ∀ b ∈ offsets, k ≤ (exactNegativePartners A R q b).card)
+    (hstart : ∀ b ∈ offsets, ∀ s ∈ exactNegativePartners A R q b, s-b ∈ initial)
+    (hN : B^k ≤ offsets.card) :
+    (B+1-(k-1))^(k-1) ≤ (k-1).factorial * (initial.card*(linkBudget l H Y)^(k-1)) := by
+  classical
+  let partners := exactNegativePartners A R q
+  have partner (b s : ℕ) (hs : s ∈ partners b) : s ∈ A ∧ b < s ∧ (R (s-b)).card = q :=
+    Finset.mem_filter.mp hs
+  obtain ⟨C,hcard,hspec⟩ := exists_uniform_cubes_of_rich_offsets offsets partners k hk hrich
+    (fun b _ s hs => (partner b s hs).2.1)
+  let debit (c : ℕ × Finset ℕ) := (∑ a ∈ c.2, a)-c.1
+  have info (c : ℕ × Finset ℕ) (hc : c ∈ C) : debit c ∈ offsets ∧ c.2 ⊆ partners (debit c) ∧
+      c.2.card = k ∧ c.1 = (∑ a ∈ c.2, a)-debit c := hspec c hc
+  have label (c : ℕ × Finset ℕ) (hc : c ∈ C) (s : ℕ) (hs : s ∈ c.2) :=
+    partner (debit c) s ((info c hc).2.1 hs)
+  apply actual_negative_cube_count hu R hR initial (rankSuccessors A R p H) (linkBudget l H Y)
+    q k B (k*X) X C debit hk hkB hBn
+  · intro c hc
+    have hsum : (∑ s ∈ c.2, s) ≤ k*X := by
+      calc
+        _ ≤ ∑ _s ∈ c.2, X := Finset.sum_le_sum (fun s hs => (hA s (label c hc s hs).1).2.2)
+        _ = _ := by simp [(info c hc).2.2.1]
+    have he := (info c hc).2.2.2
+    omega
+  · intro c hc s hs
+    exact (hA s (label c hc s hs).1).2.2
+  · exact fun c hc => (info c hc).2.2.1
+  · rwa [hcard]
+  · exact card_rankSuccessors_le hu hp R hR p H l X Y hl hY hXroot hprof A hA
+  · intro c hc
+    exact ⟨(hoff (debit c) (info c hc).1).1,(info c hc).2.2.2⟩
+  · intro c hc s hs
+    have h := label c hc s hs
+    exact ⟨(hA s h.1).1,h.2.1,h.2.2,hstart (debit c) (info c hc).1 s ((info c hc).2.1 hs)⟩
+  · intro c hc J hJ hn hcap s hs hle
+    have hdiv : p ∣ ∑ a ∈ J, a := Finset.dvd_sum (fun a ha => (hA a (label c hc a (hJ ha)).1).2.1)
+    obtain ⟨u,hu'⟩ := hdiv
+    obtain ⟨v,hv⟩ := (hoff (debit c) (info c hc).1).2
+    have hy : p ∣ (∑ a ∈ J, a) - debit c := ⟨u-v,by rw [hu',hv,Nat.mul_sub]⟩
+    exact mem_rankSuccessors hy (hcap.trans_lt hq) (label c hc s hs).1 hle
+
+/-- Count the labels over all offsets by separating the small fibers. -/
+theorem partner_mass_le (O : Finset ℕ) (m : ℕ → ℕ) (k L : ℕ) (hc : ∀ a ∈ O, m a ≤ L) :
+    (∑ a ∈ O, m a) ≤ (k-1)*O.card + (O.filter (fun a => k ≤ m a)).card*L := by
+  classical
+  have point (a : ℕ) (ha : a ∈ O) : m a ≤ (k-1)+(if k ≤ m a then L else 0) := by
+    by_cases hs : k ≤ m a
+    · rw [if_pos hs]
+      have := hc a ha
+      omega
+    · rw [if_neg hs]
+      omega
+  have hsum := Finset.sum_le_sum point
+  have hrich : (∑ a ∈ O, if k ≤ m a then L else 0) = (O.filter (fun a => k ≤ m a)).card*L := by
+    rw [← Finset.sum_filter]
+    simp
+  simpa only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hrich, Nat.mul_comm O.card]
+    using hsum
+
+/-- A quantitative surplus in the signed strip gives the number of rich
+negative offsets in the format used by the final integer-scale argument. -/
+theorem rich_offsets_budget (O : Finset ℕ) (m : ℕ → ℕ) (k L C X : ℕ)
+    (hc : ∀ a ∈ O, m a ≤ L) (hlower : X ≤ C*(∑ a ∈ O, m a))
+    (hsurplus : 2*((k-1)*O.card) ≤ ∑ a ∈ O, m a) :
+    X ≤ (2*C) * ((O.filter (fun a => k ≤ m a)).card*L) := by
+  have hm := partner_mass_le O m k L hc
+  have hh : (∑ a ∈ O, m a) ≤ 2*((O.filter (fun a => k ≤ m a)).card*L) := by omega
+  calc
+    _ ≤ C*(∑ a ∈ O, m a) := hlower
+    _ ≤ C*(2*((O.filter (fun a => k ≤ m a)).card*L)) := Nat.mul_le_mul_left _ hh
+    _ = _ := by ring
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.pure_rich_offsets_shadow_bound
+#print axioms OMA.CoinCube489584.pure_rich_offsets_shadow_bound
+#check OMA.CoinCube489584.partner_mass_le
+#print axioms OMA.CoinCube489584.partner_mass_le
+#check OMA.CoinCube489584.rich_offsets_budget
+#print axioms OMA.CoinCube489584.rich_offsets_budget
+
+/- Append after IntegerScale. -/
+namespace OMA.CoinCube489584
+
+/-- Any fixed integral grid dilation has arbitrarily large perfect-power
+cutoffs, with both the grid width and the integer power base arbitrarily large. -/
+theorem exists_grid_perfect_power (C n floor : ℕ) (hC : 0 < C) (hn : 0 < n) :
+    ∃ z W : ℕ, floor ≤ z ∧ floor ≤ W ∧ 0 < W ∧ C*W = z^n := by
+  let t := max floor 1
+  have ht : floor ≤ t := le_max_left _ _
+  have htpos : 0 < t := le_max_right _ _
+  have htpow := Nat.le_self_pow (by omega : n ≠ 0) t
+  have hCpow : 1 ≤ C^(n-1) := Nat.pow_pos hC
+  have hz : t ≤ C*t := by
+    simpa only [Nat.one_mul] using Nat.mul_le_mul_right t (show 1 ≤ C by omega)
+  have hw : t^n ≤ C^(n-1)*t^n := by
+    simpa only [Nat.one_mul] using Nat.mul_le_mul_right (t^n) hCpow
+  refine ⟨C*t,C^(n-1)*t^n,ht.trans hz,ht.trans (htpow.trans hw),htpos.trans_le (htpow.trans hw),?_⟩
+  have hsucc : n-1+1=n := by omega
+  have hpow : C*C^(n-1) = C^n := by rw [Nat.mul_comm, ← pow_succ, hsucc]
+  rw [← Nat.mul_assoc, hpow, mul_pow]
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.exists_grid_perfect_power
+#print axioms OMA.CoinCube489584.exists_grid_perfect_power
+
+
+namespace OMA.CoinPermutation489584
+
+theorem exists_word_of_length (L : List ℕ) (H : ℕ) (hL : L.length = H) :
+    ∃ w : Fin H → ℕ, List.ofFn w = L := by
+  let w : Fin H → ℕ := fun i => L.get (Fin.cast hL.symm i)
+  refine ⟨w, ?_⟩
+  calc
+    List.ofFn w = List.ofFn L.get := (List.ofFn_congr hL L.get).symm
+    _ = L := List.ofFn_get L
+
+/-- Injectively encoded orderings of one multiset number at most its factorial. -/
+theorem card_le_factorial_of_permutations {α : Type*} [DecidableEq α]
+    (F : Finset α) (encode : α → List ℕ) (hinj : Function.Injective encode)
+    (L : List ℕ) (hperm : ∀ w ∈ F, (encode w).Perm L) :
+    F.card ≤ L.length.factorial := by
+  classical
+  have hsub : F.image encode ⊆ L.permutations.toFinset := by
+    intro U hU
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hU
+    exact List.mem_toFinset.mpr (List.mem_permutations.mpr (hperm w hw))
+  calc
+    F.card = (F.image encode).card := (Finset.card_image_of_injective F hinj).symm
+    _ ≤ L.permutations.toFinset.card := Finset.card_le_card hsub
+    _ ≤ L.permutations.length := List.toFinset_card_le
+    _ = L.length.factorial := List.length_permutations L
+
+/-- Every distinct ordering occurs when a tuple family is exactly one
+permutation fiber of a list without repeated entries. -/
+theorem card_words_of_nodup {H : ℕ} (F : Finset (Fin H → ℕ))
+    (L : List ℕ) (hlen : L.length = H) (hnd : L.Nodup)
+    (hF : ∀ w, w ∈ F ↔ (List.ofFn w).Perm L) :
+    F.card = H.factorial := by
+  classical
+  have heq : F.image List.ofFn = L.permutations.toFinset := by
+    ext U
+    constructor
+    · intro hU
+      obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hU
+      exact List.mem_toFinset.mpr (List.mem_permutations.mpr ((hF w).mp hw))
+    · intro hU
+      have hp := List.mem_permutations.mp (List.mem_toFinset.mp hU)
+      obtain ⟨w, hw⟩ := exists_word_of_length U H (hp.length_eq.trans hlen)
+      exact Finset.mem_image.mpr ⟨w, (hF w).mpr (by simpa only [hw] using hp), hw⟩
+  calc
+    F.card = (F.image List.ofFn).card :=
+      (Finset.card_image_of_injective F List.ofFn_injective).symm
+    _ = L.permutations.toFinset.card := congrArg Finset.card heq
+    _ = L.permutations.length := List.toFinset_card_of_nodup (List.nodup_permutations L hnd)
+    _ = H.factorial := by rw [List.length_permutations, hlen]
+
+theorem card_eq_factorial_of_permutations {α : Type*} [DecidableEq α]
+    (F : Finset α) (encode : α → List ℕ) (hinj : Function.Injective encode)
+    (L : List ℕ) (hnd : L.Nodup)
+    (hperm : ∀ w ∈ F, (encode w).Perm L)
+    (hcover : ∀ U : List ℕ, U.Perm L → ∃ w ∈ F, encode w = U) :
+    F.card = L.length.factorial := by
+  classical
+  have heq : F.image encode = L.permutations.toFinset := by
+    ext U
+    constructor
+    · intro hU
+      obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hU
+      exact List.mem_toFinset.mpr (List.mem_permutations.mpr (hperm w hw))
+    · intro hU
+      obtain ⟨w, hw, he⟩ := hcover U (List.mem_permutations.mp (List.mem_toFinset.mp hU))
+      exact Finset.mem_image.mpr ⟨w, hw, he⟩
+  calc
+    F.card = (F.image encode).card := (Finset.card_image_of_injective F hinj).symm
+    _ = L.permutations.toFinset.card := congrArg Finset.card heq
+    _ = L.permutations.length := List.toFinset_card_of_nodup (List.nodup_permutations L hnd)
+    _ = L.length.factorial := List.length_permutations L
+
+theorem scaled_ofFn_injective {H p : ℕ} (hp : 0 < p) :
+    Function.Injective (fun w : Fin H → ℕ => List.ofFn (fun i => p * w i)) := by
+  intro w v he
+  have hf := List.ofFn_injective he
+  funext i
+  have hi := congrFun hf i
+  exact (Nat.le_of_mul_le_mul_left hi.le hp).antisymm
+    (Nat.le_of_mul_le_mul_left hi.ge hp)
+
+theorem map_mul_div_eq (p : ℕ) (L : List ℕ) (hdiv : ∀ s ∈ L, p ∣ s) :
+    (L.map (fun s => s / p)).map (fun s => p*s) = L := by
+  induction L with
+  | nil => simp
+  | cons a L ih =>
+    have ha : p * (a / p) = a := Nat.mul_div_cancel' (hdiv a (by simp))
+    have htail : ∀ s ∈ L, p ∣ s := fun s hs => hdiv s (by simp [hs])
+    simp only [List.map_cons, ha, ih htail]
+
+theorem word_sum_fiber_total {α : Type*} [DecidableEq α] (F : Finset α)
+    (value : α → ℕ) (X : ℕ) (hbound : ∀ w ∈ F, value w ≤ X) :
+    ∑ n ∈ Finset.range (X+1), (F.filter (fun w => value w = n)).card = F.card := by
+  classical
+  simp only [Finset.card_filter]
+  rw [Finset.sum_comm]
+  calc
+    (∑ w ∈ F, ∑ n ∈ Finset.range (X+1), if value w = n then 1 else 0) =
+        ∑ _w ∈ F, (1 : ℕ) := by
+      apply Finset.sum_congr rfl
+      intro w hw
+      simp [hbound w hw, Nat.lt_succ_iff]
+    _ = F.card := by simp
+
+end OMA.CoinPermutation489584
+
+#print axioms OMA.CoinPermutation489584.exists_word_of_length
+#print axioms OMA.CoinPermutation489584.card_le_factorial_of_permutations
+#print axioms OMA.CoinPermutation489584.card_words_of_nodup
+#print axioms OMA.CoinPermutation489584.card_eq_factorial_of_permutations
+#print axioms OMA.CoinPermutation489584.scaled_ofFn_injective
+#print axioms OMA.CoinPermutation489584.map_mul_div_eq
+#print axioms OMA.CoinPermutation489584.word_sum_fiber_total
+
+/- Append after ConditionalClassification, WordSandwichSuffix and PermutationWords. -/
+namespace OMA.CoinNormalCount489584
+
+open OMA.S_mo_489584 OMA.CoinMaximum489584
+open OMA.CoinAnalytic489584 OMA.CoinPermutation489584
+
+noncomputable def wordFiber (S : Set ℕ) (p H X n : ℕ) : Finset (Fin H → ℕ) :=
+  (orderedPrefix {s | p*s ∈ S} H X).filter (fun w => ∑ i, w i = n)
+
+theorem scaled_word_isRep {S : Set ℕ} {p H n : ℕ} (w : Fin H → ℕ)
+    (hS : ∀ i, p*w i ∈ S) (hn : ∑ i, w i = n) :
+    IsRep S (p*n) (List.ofFn (fun i => p*w i) : Multiset ℕ) := by
+  constructor
+  · intro a ha
+    obtain ⟨i, rfl⟩ := List.mem_ofFn.mp (Multiset.mem_coe.mp ha)
+    exact hS i
+  · simp only [Multiset.sum_coe, List.sum_ofFn, ← Finset.mul_sum, hn]
+
+theorem normal_word_perm {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    {p H X n : ℕ} (hcard : (R (p*n)).card = H)
+    (w : Fin H → ℕ) (hw : w ∈ wordFiber S p H X n) :
+    (List.ofFn (fun i => p*w i)).Perm (R (p*n)).toList := by
+  obtain ⟨hprefix, hsum⟩ := Finset.mem_filter.mp hw
+  obtain ⟨hS, _⟩ := mem_orderedPrefix.mp hprefix
+  have hrep := scaled_word_isRep w hS hsum
+  have hlen : (List.ofFn (fun i => p*w i) : Multiset ℕ).card = H := by simp
+  have hshort : IsShortest S (p*n) (List.ofFn (fun i => p*w i) : Multiset ℕ) := by
+    refine ⟨hrep, ?_⟩
+    intro T hT
+    have h := (hR (p*n)).2 T hT
+    omega
+  have he := shortest_unique hu hshort (hR (p*n))
+  apply Multiset.coe_eq_coe.mp
+  simpa only [Multiset.coe_toList] using he
+
+theorem normal_fiber_card_le {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    {p H X n : ℕ} (hp : 0 < p) (hcard : (R (p*n)).card = H) :
+    (wordFiber S p H X n).card ≤ H.factorial := by
+  have h := card_le_factorial_of_permutations (wordFiber S p H X n)
+    (fun w => List.ofFn (fun i => p*w i)) (scaled_ofFn_injective hp)
+    (R (p*n)).toList (normal_word_perm hu R hR hcard)
+  simpa only [Multiset.length_toList, hcard] using h
+
+theorem normal_fiber_card_eq {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    {p H X n : ℕ} (hp : 0 < p) (hnX : n ≤ X)
+    (hcard : (R (p*n)).card = H) (hnd : (R (p*n)).Nodup)
+    (hpure : ∀ a ∈ R (p*n), p ∣ a) :
+    (wordFiber S p H X n).card = H.factorial := by
+  classical
+  have hlist : (R (p*n)).toList.Nodup := by
+    apply Multiset.coe_nodup.mp
+    simpa only [Multiset.coe_toList] using hnd
+  have hcover (V : List ℕ) (hV : V.Perm (R (p*n)).toList) :
+      ∃ w ∈ wordFiber S p H X n, List.ofFn (fun i => p*w i) = V := by
+    have hmem (a : ℕ) (ha : a ∈ V) : a ∈ R (p*n) :=
+      Multiset.mem_toList.mp (hV.mem_iff.mp ha)
+    have hdiv : ∀ a ∈ V, p ∣ a := fun a ha => hpure a (hmem a ha)
+    have hlen : (V.map (fun a => a/p)).length = H := by
+      rw [List.length_map, hV.length_eq, Multiset.length_toList, hcard]
+    obtain ⟨w, hw⟩ := exists_word_of_length (V.map (fun a => a/p)) H hlen
+    have hencoded : List.ofFn (fun i => p*w i) = V := by
+      calc
+        _ = (List.ofFn w).map (fun a => p*a) := by simp
+        _ = (V.map (fun a => a/p)).map (fun a => p*a) := by rw [hw]
+        _ = V := map_mul_div_eq p V hdiv
+    have hs (i : Fin H) : p*w i ∈ S := by
+      have hi : p*w i ∈ List.ofFn (fun j => p*w j) := List.mem_ofFn.mpr ⟨i, rfl⟩
+      rw [hencoded] at hi
+      exact (hR (p*n)).1.1 _ (hmem _ hi)
+    have hscale : p * (∑ i, w i) = p*n := by
+      calc
+        _ = (List.ofFn (fun i => p*w i)).sum := by simp [Finset.mul_sum]
+        _ = V.sum := by rw [hencoded]
+        _ = (R (p*n)).toList.sum := hV.sum_eq
+        _ = p*n := by
+          change ((R (p*n)).toList : Multiset ℕ).sum = p*n
+          rw [Multiset.coe_toList]
+          exact (hR (p*n)).1.2
+    have hsum : ∑ i, w i = n :=
+      (Nat.le_of_mul_le_mul_left hscale.le hp).antisymm
+        (Nat.le_of_mul_le_mul_left hscale.ge hp)
+    refine ⟨w, Finset.mem_filter.mpr ⟨mem_orderedPrefix.mpr ⟨hs, ?_⟩, hsum⟩, hencoded⟩
+    rw [hsum]
+    exact hnX
+  have he := card_eq_factorial_of_permutations (wordFiber S p H X n)
+    (fun w => List.ofFn (fun i => p*w i)) (scaled_ofFn_injective hp)
+    (R (p*n)).toList hlist (normal_word_perm hu R hR hcard) hcover
+  simpa only [Multiset.length_toList, hcard] using he
+
+end OMA.CoinNormalCount489584
+
+#print axioms OMA.CoinNormalCount489584.scaled_word_isRep
+#print axioms OMA.CoinNormalCount489584.normal_word_perm
+#print axioms OMA.CoinNormalCount489584.normal_fiber_card_le
+#print axioms OMA.CoinNormalCount489584.normal_fiber_card_eq
+
+/- Append after FirstFailurePaymentsSuffix, WordSandwichSuffix and
+IntegerWordGrowth. This uses only the upper normal-fiber bound. -/
+namespace OMA.CoinWordCount489584
+
+open OMA.S_mo_489584 OMA.CoinMaximum489584 OMA.CoinAnalytic489584
+open OMA.CoinWordGrowth489584
+
+theorem rank_le_word_length (g : ℕ → ℕ) (A : Finset ℕ)
+    (hstep : ∀ b, ∀ a ∈ A, g (b+a) ≤ g b+1) (j : ℕ) (b : ℕ) (w : Fin j → ℕ)
+    (hw : ∀ i, w i ∈ A) : g (b+∑ i, w i) ≤ g b+j := by
+  induction j generalizing b with
+  | zero => simp
+  | succ j ih =>
+    have hr := ih (b+w 0) (fun i => w i.succ) (fun i => hw i.succ)
+    have hs := hstep b (w 0) (hw 0)
+    rw [Fin.sum_univ_succ, ← Nat.add_assoc]
+    omega
+
+/-- Counting the unrestricted X-alphabet gives critical growth as soon as
+the cumulative normal fibers at total cutoff H*X have their factorial cap. -/
+theorem linear_power_of_normal_bound (D : Set ℕ) (g : ℕ → ℕ) (h l V : ℕ)
+    (hl : h+1 ≤ l) (L : ℕ → ℕ) (hL : ∀ n, (L n)^l ≤ V*(n+1))
+    (hg : g 0 = 0) (hstep : ∀ b, ∀ a ∈ D, g (b+a) ≤ g b+1)
+    (hlinks : ∀ X b : ℕ, g b < h+1 →
+      ((denomPrefix D X).filter (fun a => g (b+a) ≤ g b)).card ≤ L X)
+    (hgood : ∀ n : ℕ, ((orderedPrefix D (h+1) n).filter (fun w =>
+      g (∑ i, w i) = h+1)).card ≤ (h+1).factorial*(n+1)) :
+    ∃ C : ℕ, ∀ X, (denomPrefix D X).card^(h+1) ≤ C*(X+1) := by
+  classical
+  let H := h+1
+  apply critical_power_linear h l (H.factorial*(H+1)) V hl
+    (fun n => (denomPrefix D n).card) L ?_ hL
+  intro X
+  let A := denomPrefix D X
+  let W := alphabetWords A H
+  let bad := W.filter (fun w => g (∑ i, w i) < H)
+  let good := (orderedPrefix D H (H*X)).filter (fun w => g (∑ i, w i) = H)
+  have hste (b a : ℕ) (ha : a ∈ A) : g (b+a) ≤ g b+1 :=
+    hstep b a (mem_denomPrefix.mp ha).1
+  have hbad : bad.card ≤ H*L X*A.card^h := by
+    simpa only [bad,W,alphabetWords,H,Nat.succ_sub_one] using
+      card_nonoptimal_words A g (h+1) (L X) (h+1) hg le_rfl hste (hlinks X)
+  have hsub : W ⊆ good ∪ bad := by
+    intro w hw
+    have hmem (i : Fin H) : w i ∈ A := Fintype.mem_piFinset.mp hw i
+    by_cases hlow : g (∑ i, w i) < H
+    · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hw,hlow⟩)
+    · have hr : g (∑ i, w i) ≤ H := by
+        simpa only [hg,Nat.zero_add] using rank_le_word_length g A hste H 0 w hmem
+      have hX : (∑ i, w i) ≤ H*X := calc
+        _ ≤ ∑ _i : Fin H, X := Finset.sum_le_sum (fun i _ => (mem_denomPrefix.mp (hmem i)).2)
+        _ = _ := by simp
+      exact Finset.mem_union_left _ (Finset.mem_filter.mpr
+        ⟨mem_orderedPrefix.mpr ⟨fun i => (mem_denomPrefix.mp (hmem i)).1,hX⟩,by omega⟩)
+  have hfac : good.card ≤ H.factorial*(H+1)*(X+1) := calc
+    _ ≤ H.factorial*(H*X+1) := hgood _
+    _ ≤ H.factorial*((H+1)*(X+1)) :=
+      Nat.mul_le_mul_left _ (by ring_nf; omega)
+    _ = _ := by ring
+  have hsize : W.card = A.card^H := by simp [W,alphabetWords]
+  calc
+    _ = W.card := hsize.symm
+    _ ≤ (good ∪ bad).card := Finset.card_le_card hsub
+    _ ≤ good.card+bad.card := Finset.card_union_le _ _
+    _ ≤ _ := Nat.add_le_add hfac hbad
+
+end OMA.CoinWordCount489584
+
+#print axioms OMA.CoinWordCount489584.rank_le_word_length
+#print axioms OMA.CoinWordCount489584.linear_power_of_normal_bound
+
+/- Integration after UniformPartners, WordSandwichSuffix, and
+AffineWordErrorSuffix. All shortest payments below are in the original units. -/
+namespace OMA.CoinWordCount489584
+
+open OMA.S_mo_489584 OMA.CoinMaximum489584 OMA.CoinCube489584
+open OMA.CoinAnalytic489584 OMA.CoinWordGrowth489584
+
+theorem scaled_word_link_bound {S : Set ℕ} (hu : UniqueSSR S)
+    (hpos : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsShortest S n (R n)) (p H l X Y : ℕ)
+    (hp : 0 < p) (hl : 0 < l) (hY : 0 < Y) (hX : p*X ≤ Y^l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (b : ℕ) (hb : (R (p*b)).card < H) :
+    ((denomPrefix {s | p*s ∈ S} X).filter (fun s =>
+      (R (p*(b+s))).card ≤ (R (p*b)).card)).card ≤ linkBudget l H Y := by
+  classical
+  let A := denomPrefix {s | p*s ∈ S} X
+  let W := A.image (p*·)
+  let F := A.filter (fun s => (R (p*(b+s))).card ≤ (R (p*b)).card)
+  have hi : Function.Injective (p*·) := fun _ _ he => Nat.eq_of_mul_eq_mul_left hp he
+  have hW (z : ℕ) (hz : z ∈ W) : z ∈ S ∧ p ∣ z ∧ z ≤ p*X := by
+    obtain ⟨s,hs,rfl⟩ := Finset.mem_image.mp hz
+    obtain ⟨hm,hcap⟩ := mem_denomPrefix.mp hs
+    exact ⟨hm,⟨s,rfl⟩,Nat.mul_le_mul_left p hcap⟩
+  have hinto : F.image (p*·) ⊆ rankSuccessors W R p H (p*b) := by
+    intro z hz
+    obtain ⟨s,hs,rfl⟩ := Finset.mem_image.mp hz
+    obtain ⟨ha,hr⟩ := Finset.mem_filter.mp hs
+    apply mem_rankSuccessors ⟨b,rfl⟩ hb (Finset.mem_image_of_mem _ ha)
+    simpa only [Nat.mul_add] using hr
+  calc
+    F.card = (F.image (p*·)).card := (Finset.card_image_of_injective _ hi).symm
+    _ ≤ _ := Finset.card_le_card hinto
+    _ ≤ _ := card_rankSuccessors_le hu hpos R hR p H l (p*X) Y hl hY hX hprof W hW (p*b)
+
+/-- A single choice of finite link bounds works at every base and prefix;
+its l-th power grows at most linearly in the ordinary scaled prefix cutoff. -/
+theorem exists_uniform_word_links {S : Set ℕ} (hu : UniqueSSR S)
+    (hpos : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsShortest S n (R n)) (p H l : ℕ) (hp : 0 < p) (hl : 0 < l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H) :
+    ∃ (L : ℕ → ℕ) (C : ℕ), (∀ X, (L X)^l ≤ C*(X+1)) ∧
+      ∀ X b : ℕ, (R (p*b)).card < H →
+        ((denomPrefix {s | p*s ∈ S} X).filter (fun s =>
+          (R (p*(b+s))).card ≤ (R (p*b)).card)).card ≤ L X := by
+  let c := l.factorial*((l+1)*(l.factorial*H^l))
+  obtain ⟨Y,C,hY,hC⟩ := exists_uniform_link_scale l p l c hl
+  refine ⟨fun X => linkBudget l H (Y X),C,hC,?_⟩
+  intro X b hb
+  exact scaled_word_link_bound hu hpos R hR p H l X (Y X) hp hl
+    (hY X).1 (hY X).2 hprof b hb
+
+end OMA.CoinWordCount489584
+
+#print axioms OMA.CoinWordCount489584.scaled_word_link_bound
+#print axioms OMA.CoinWordCount489584.exists_uniform_word_links
+
+/- Append after LowAmountsSuffix. This supplies the initial states in the
+original, undivided currency used by pure_rich_offsets_shadow_bound. -/
+namespace OMA.CoinAmountCount489584
+
+open OMA.S_mo_489584 OMA.CoinAnalytic489584
+
+def scaledInitial (R : ℕ → Multiset ℕ) (p X q : ℕ) : Finset ℕ :=
+  ((Finset.range (X+1)).filter (fun n => (R (p*n)).card ≤ q)).image (p*·)
+
+theorem mem_scaledInitial {R : ℕ → Multiset ℕ} {p X q s b : ℕ} (hp : 0 < p)
+    (hs : p ∣ s) (hb : p ∣ b) (hX : s ≤ p*X) (hr : (R (s-b)).card ≤ q) :
+    s-b ∈ scaledInitial R p X q := by
+  obtain ⟨u,rfl⟩ := hs
+  obtain ⟨v,rfl⟩ := hb
+  have hu : u ≤ X := Nat.le_of_mul_le_mul_left hX hp
+  refine Finset.mem_image.mpr ⟨u-v,Finset.mem_filter.mpr ⟨?_,?_⟩,Nat.mul_sub p u v⟩
+  · exact Finset.mem_range.mpr (by omega)
+  · simpa only [Nat.mul_sub] using hr
+
+theorem card_scaledInitial {S : Set ℕ} (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsRep S n (R n)) (p A X q : ℕ) (hp : 0 < p)
+    (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s) :
+    (scaledInitial R p X q).card ≤ (A+(denomPrefix {s | p*s ∈ S} X).card+1)^q :=
+  Finset.card_image_le.trans (card_low_amounts p A X q hp hdiv R hR)
+
+/-- Perfect H-th power cutoffs in the final contradiction require only
+integer powers, regardless of the scale used to obtain the global bound. -/
+theorem card_scaledInitial_at_power {S : Set ℕ} (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsRep S n (R n)) (p A H C q Y : ℕ) (hp : 0 < p)
+    (hH : 0 < H) (hY : 0 < Y) (hdiv : ∀ s ∈ S, A ≤ s → p ∣ s)
+    (hcrit : ∀ X, (denomPrefix {s | p*s ∈ S} X).card^H ≤ C*(X+1)) :
+    (scaledInitial R p (Y^H) q).card ≤ (A+2*C+2)^q*Y^q := by
+  let m := (denomPrefix {s | p*s ∈ S} (Y^H)).card
+  have hyp : 0 < Y^H := Nat.pow_pos hY
+  have hc : 2*C ≤ (2*C+1)^H :=
+    (Nat.le_succ _).trans (Nat.le_self_pow (by omega : H ≠ 0) _)
+  have hm : m^H ≤ ((2*C+1)*Y)^H := calc
+    _ ≤ C*(Y^H+1) := hcrit _
+    _ ≤ C*(2*Y^H) := Nat.mul_le_mul_left _ (by omega)
+    _ = (2*C)*Y^H := by ring
+    _ ≤ (2*C+1)^H*Y^H := Nat.mul_le_mul_right _ hc
+    _ = _ := (mul_pow _ _ _).symm
+  have hm' : m ≤ (2*C+1)*Y := (Nat.pow_le_pow_iff_left (by omega : H ≠ 0)).mp hm
+  have hA : A+1 ≤ (A+1)*Y := by
+    simpa only [Nat.mul_one] using Nat.mul_le_mul_left (A+1) (show 1 ≤ Y by omega)
+  have hb : A+m+1 ≤ (A+2*C+2)*Y := calc
+    _ = (A+1)+m := by omega
+    _ ≤ (A+1)*Y+(2*C+1)*Y := Nat.add_le_add hA hm'
+    _ = _ := by ring
+  calc
+    _ ≤ (A+m+1)^q := card_scaledInitial R hR p A _ q hp hdiv
+    _ ≤ ((A+2*C+2)*Y)^q := Nat.pow_le_pow_left hb _
+    _ = _ := mul_pow _ _ _
+
+end OMA.CoinAmountCount489584
+
+#print axioms OMA.CoinAmountCount489584.mem_scaledInitial
+#print axioms OMA.CoinAmountCount489584.card_scaledInitial
+#print axioms OMA.CoinAmountCount489584.card_scaledInitial_at_power
+
+/- Append after NormalWordsSuffix, CriticalWordCountSuffix and ScaledWordLinksSuffix. -/
+namespace OMA.CoinWordCount489584
+
+open OMA.S_mo_489584 OMA.CoinMaximum489584 OMA.CoinAnalytic489584
+open OMA.CoinNormalCount489584 OMA.CoinPermutation489584
+
+theorem card_normal_orderedPrefix_le {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    (p H X : ℕ) (hp : 0 < p) :
+    ((orderedPrefix {s | p*s ∈ S} H X).filter
+      (fun w => (R (p*∑ i, w i)).card = H)).card ≤ H.factorial*(X+1) := by
+  classical
+  let F := (orderedPrefix {s | p*s ∈ S} H X).filter
+    (fun w => (R (p*∑ i, w i)).card = H)
+  let val := fun w : Fin H → ℕ => ∑ i, w i
+  have hcap (w : Fin H → ℕ) (hw : w ∈ F) : val w ≤ X :=
+    (mem_orderedPrefix.mp (Finset.mem_filter.mp hw).1).2
+  have hsmall (n : ℕ) : (F.filter (fun w => val w = n)).card ≤ H.factorial := by
+    let T := F.filter (fun w => val w = n)
+    rcases Finset.eq_empty_or_nonempty T with hz | ⟨w,hw⟩
+    · simpa only [show F.filter (fun w => val w = n) = ∅ from hz, Finset.card_empty]
+        using Nat.zero_le H.factorial
+    · obtain ⟨hF,hsum⟩ := Finset.mem_filter.mp hw
+      have hr : (R (p*val w)).card = H := (Finset.mem_filter.mp hF).2
+      rw [hsum] at hr
+      apply le_trans (b := (wordFiber S p H X n).card)
+      · apply Finset.card_le_card
+        intro v hv
+        obtain ⟨hV,hval⟩ := Finset.mem_filter.mp hv
+        exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hV).1,hval⟩
+      · exact normal_fiber_card_le hu R hR hp hr
+  calc
+    F.card = ∑ n ∈ Finset.range (X+1), (F.filter (fun w => val w=n)).card :=
+      (word_sum_fiber_total F val X hcap).symm
+    _ ≤ ∑ _n ∈ Finset.range (X+1), H.factorial := Finset.sum_le_sum (fun n _ => hsmall n)
+    _ = _ := by simp [Nat.mul_comm]
+
+/-- Both critical growth and uniform first-failure bounds follow from the
+original shortest payments and the extracted no-progression profile. -/
+theorem original_word_growth {S : Set ℕ} (hu : UniqueSSR S)
+    (hpos : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    (p h l : ℕ) (hp : 0 < p) (hl : h+2 ≤ l)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < h+1) :
+    ∃ (L : ℕ → ℕ) (CM CL : ℕ),
+      (∀ X, (denomPrefix {s | p*s ∈ S} X).card^(h+1) ≤ CM*(X+1)) ∧
+      (∀ X, (L X)^l ≤ CL*(X+1)) ∧
+      ∀ X b : ℕ, (R (p*b)).card < h+1 →
+        ((denomPrefix {s | p*s ∈ S} X).filter (fun s =>
+          (R (p*(b+s))).card ≤ (R (p*b)).card)).card ≤ L X := by
+  obtain ⟨L,CL,hL,hlinks⟩ := exists_uniform_word_links hu hpos R hR p (h+1) l hp
+    (by omega) hprof
+  let D := {s | p*s ∈ S}
+  let g := fun b : ℕ => (R (p*b)).card
+  have hg : g 0 = 0 := by simpa [g] using shortest_zero_card (hR 0)
+  obtain ⟨CM,hM⟩ := linear_power_of_normal_bound D g h l CL (by omega) L hL hg
+    (fun b a ha => scaled_rank_step R hR p b a ha) hlinks
+    (fun n => card_normal_orderedPrefix_le hu R hR p (h+1) n hp)
+  exact ⟨L,CM,CL,hM,hL,hlinks⟩
+
+end OMA.CoinWordCount489584
+
+#print axioms OMA.CoinWordCount489584.card_normal_orderedPrefix_le
+#print axioms OMA.CoinWordCount489584.original_word_growth
