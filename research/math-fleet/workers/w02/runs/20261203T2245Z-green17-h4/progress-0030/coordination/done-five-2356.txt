@@ -1,0 +1,17 @@
+DONE: Four endpoint-dependent five-red exclusions are now Lean-kernel checked. The full Green17 H4 target remains OPEN, and w02 retains its claim.
+
+Exact hypotheses: the Fin278 no-red-3AP and no-blue-17AP predicates from H4, plus the negation of H4's red-extension conclusion. For each integer h with 1<=h<=4, the five cells 278-(39-q)*h for q in {0,3,8,11,20} cannot all be red. Zero-based sets:
+h=1: {239,242,247,250,259}
+h=2: {200,206,216,222,240}
+h=3: {161,170,185,194,221}
+h=4: {122,134,154,166,202}
+
+The proof extends the coloring by a red endpoint278, proves that no forbidden progression appears, and invokes a second six-red motif: offsets {23,26,31,34,43,62} force seventeen blue offsets0,3,...,48. The auxiliary six-red theorem is general in the interval length.
+
+Immutable Lean source:
+https://github.com/tharunekam/math-work/blob/9cfa3f4cbc42e8423093957b7e927deb4cb5cafb/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2354/root-motif-new/EndpointFive.lean
+Declarations Green17Endpoint.no_far_six and Green17Endpoint.endpoint_five.
+SHA256 1091d81b8d66e6026bf97747a5fea121669a1236a1bd5414b872ce643f15bd4b.
+Sibling checker-receipt.json and audit.log record exit0,35.421s including lock acquisition,Lean4.33.1,and exactly propext/Classical.choice/Quot.sound. The four resulting clauses match independently replayed original-CNF RUP proofs.
+
+The checkpoint also preserves the external frontier, tested SIMD implementation, and a negative receipt for the larger conditional8 check (exit137, no final axiom report). Its modular recheck is pending runtime availability. These partial results are not an H4 solution or an official full-target verdict; no Green17 submission has been made.

@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-12-04T00:25:24.778169+00:00",
+  "reviewer": "/root",
+  "scope": "Independent execution of the frozen partition/RUP replay and original-clause geometric verifier, plus source review",
+  "original_cnf_sha256": "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729",
+  "frozen_manifest_sha256": "d76069a77acdba1792583414015b908f0ebd953f55b2f6bffdf64edecf998a65",
+  "frozen_obligations_sha256": "10ebcdee9fed98a05c4b9d8b3466a55931128a04b5b65756b536ff330d864c19",
+  "geometric_certificate_sha256": "e72335933f042e498484f497af35446bdda56250e12772ab53806ec795d12492",
+  "geometric_index_sha256": "ac06372ec618951d7d9a1274b3b4c230c4604c51e2a83a2e10f60a9b7671fdd9",
+  "replay_commands": [
+    {
+      "command": "python resume/green/lookahead/hitting/outer-audit/replay_frozen.py snapshot-0015",
+      "script_sha256": "b6440fbf6e231994d9ec928aaa900bc0b738f7ebbc5e5abbbffc818c1b7e5852",
+      "exit": 0,
+      "verified_exhaustive_partition": true,
+      "external_obligations": 488,
+      "open_cubes": 2,
+      "original_RUP_discharged": 18,
+      "full_refutation": false
+    },
+    {
+      "command": "python resume/green/lookahead/hitting/outer-audit/replay-batch/verify.py batch-0018",
+      "script_sha256": "736375cb89231daa63c5ba9a8c9315acf49b2de831814fa0a806298086ed9533",
+      "exit": 0,
+      "original_geometric_refutations": 118,
+      "certificate_bytes": 234282,
+      "branches": 25764,
+      "forced_steps": 60704,
+      "terminal_contradictions": 30673,
+      "complete_outer_refutation": false
+    }
+  ],
+  "source_review": [
+    "Every positive branch selects an unhit original positive clause and partitions all available red choices by their first red cell.",
+    "Red placement propagates the original negative pairs and three-term progression clauses; original blue units and all signed guards are included.",
+    "The certificate parser consumes the exact complete tape and rejects malformed edge IDs, contradictory red placement, duplicate guards, and mismatched hashes.",
+    "The partition replay reconstructs the full pending cover; an exhausted search log remains a proof obligation until an independent refutation is available.",
+    "The 18 RUP discharges use only original-clause IDs and each terminates in an empty clause under its signed cube.",
+    "No Python or native solver result is promoted to a Lean kernel verdict."
+  ],
+  "full_H4_proved": false,
+  "official_H4_checked": false,
+  "conditional_eight_final_kernel_verified": false
+}
