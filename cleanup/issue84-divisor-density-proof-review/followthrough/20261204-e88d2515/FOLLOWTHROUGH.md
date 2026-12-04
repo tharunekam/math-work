@@ -1,0 +1,9 @@
+# Divisor-density publication follow-through
+
+The complete A071324 median and A382837 positive-density proofs remain intact in the merged packet at `7b7a0232fe68d68dc53166f8ac94ce889a483e2d`. The prepared proposal heads and mathematical claims were independently rechecked. See [the original handoff](https://github.com/tharunekam/math-work/blob/7b7a0232fe68d68dc53166f8ac94ce889a483e2d/cleanup/issue84-divisor-density-proof-review/PUBLICATION.md) for exact Lean sources, original receipts, proposal validation, attribution and bodies.
+
+The user requested publication through authenticated Brave. The visible GitHub account is `tharunekam`; the upstream repository exposes its standard New pull request and fork-selection controls. The comparison page then renders **This page is taking too long to load**. Direct navigation to the prepared comparison also timed out. No create request was sent and no new PR or signed submission was produced. Both exact author/head lookups remained empty. This is a service-observation record; it does not establish that the integration's earlier 403 has been repaired.
+
+The live [proposal policy](https://lefttosolve.com/propose) still requires a one-file proposal, a truthful openness/classification assessment, three qualifying independent approvals, at least 48 hours open, and no objection or hold. The already-public complete proofs remain disclosed. Internal agent audits are not community votes.
+
+The existing **Follow divisor-density acceptance** coordinator remains responsible for follow-up. It should reconcile the two exact heads before any write, then use the existing branches and prepared bodies when ordinary publication access and GitHub service availability permit. The two current exact-head GET queries are recorded in `status.json`; no competing watcher or replacement proof branch was created. A proposal merge would still need a separately reviewed Lean statement and subsequent exact proof acceptance.
