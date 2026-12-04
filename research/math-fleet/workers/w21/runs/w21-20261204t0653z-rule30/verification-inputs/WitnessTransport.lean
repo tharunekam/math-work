@@ -19,16 +19,8 @@ def evolve : ℕ → (ℤ → Bool) → ℤ → Bool
 theorem evolve_state (n s : ℕ) :
     evolve n (Rule30.state s) = Rule30.state (s + n) := by
   induction n with
-  | zero => simp [evolve]
-  | succ n ih =>
-      calc
-        evolve (n + 1) (Rule30.state s) =
-            Rule30.step (evolve n (Rule30.state s)) := rfl
-        _ = Rule30.step (Rule30.state (s + n)) := congrArg Rule30.step ih
-        _ = Rule30.state (s + (n + 1)) := by
-          rw [← Rule30.state_succ]
-          congr 1
-          omega
+  | zero => rfl
+  | succ n ih => exact congrArg Rule30.step ih
 
 /-- Two rows agree throughout a closed integer interval. -/
 def Agrees (a b : ℤ → Bool) (lo hi : ℤ) : Prop :=
