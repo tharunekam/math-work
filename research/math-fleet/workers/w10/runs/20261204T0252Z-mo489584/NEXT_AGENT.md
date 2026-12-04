@@ -1,3 +1,11 @@
+# Actual checks and second diagnostic batch
+
+NegativeCubes and FiniteLaplace passed run47271034874; their exact receipts
+are adjacent and raw evidence is in core-check/receipt-1. FiniteKernel failed on
+two base-case script errors, now corrected but not yet verified. The second batch
+checks integrated FiniteCountCore, AnalyticCore and ProfileCore. Read actual new
+results before editing; do not rerun the successful standalone sources unchanged.
+
 # Resume the complete paper candidate and its formalization
 
 Read CURRENT_FRONTIER.md and research-coin/FULL_SOLUTION.md before historical

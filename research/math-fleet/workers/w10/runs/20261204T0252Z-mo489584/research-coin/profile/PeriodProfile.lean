@@ -46,7 +46,7 @@ theorem exists_eventual_height (g : ℕ → ℕ) (K : ℕ) (hK : ∀ n, g n ≤ 
       (hno n ((le_max_right _ _).trans hn))
   have hp := hlt (max A B) le_rfl
   have hsm : ∃ a : ℕ, ∀ n ≥ a, g n ≤ H-1 :=
-    ⟨max A B, fun n hn => Nat.le_pred_of_lt (hlt n hn)⟩
+    ⟨max A B, fun n hn => by have := hlt n hn; omega⟩
   have hmin : H ≤ H-1 := Nat.find_min' hex hsm
   omega
 
@@ -66,7 +66,8 @@ theorem syndetic_of_descent (g : ℕ → ℕ) (H A B : ℕ)
     have hmin : n ≤ n-b := Nat.find_min' (hrec a) ⟨by omega, htop⟩
     omega
   refine ⟨n-a, by omega, ?_⟩
-  simpa only [Nat.add_sub_of_le hn.1] using hn.2
+  have he : a+(n-a)=n := by omega
+  simpa only [he] using hn.2
 
 /-- If a rank rise forces the appended denomination to occur in an optimizer,
 more test denominations than the support size give backwards descent. -/
@@ -81,7 +82,10 @@ theorem descent_of_omitted_coin (g : ℕ → ℕ) (tags : ℕ → Finset ℕ)
   have hnot : ¬steps ⊆ tags n := fun ht => by
     have := (Finset.card_le_card ht).trans (htags n)
     omega
-  obtain ⟨b, hb, hmiss⟩ := Finset.not_subset.mp hnot
+  have hex : ∃ b ∈ steps, b ∉ tags n := by
+    by_contra! hall
+    exact hnot hall
+  obtain ⟨b, hb, hmiss⟩ := hex
   obtain ⟨hbpos, hbB⟩ := hstep b hb
   have hbn : b ≤ n := by omega
   have hlower : ¬g (n-b) < g n := fun h => hmiss (hforce n b hb hbn h)
@@ -92,6 +96,38 @@ theorem descent_of_omitted_coin (g : ℕ → ℕ) (tags : ℕ → Finset ℕ)
 def RareFailures (f : ℕ → ℕ) (p : ℕ) : Prop :=
   ∀ B : ℕ, 0 < B → ∃ N : ℕ, 2*B ≤ N ∧
     2*B*((Finset.range N).filter (fun n => f (n+p) ≠ f n)).card < N
+
+/-- Counting unit-sized changes converts small Cesàro sums into sparse failures. -/
+theorem rareFailures_of_small_sums (f : ℕ → ℕ) (p : ℕ)
+    (hsmall : ∀ B : ℕ, 0 < B → ∃ N : ℕ, 2*B ≤ N ∧
+      (2*(B:ℝ))*(∑ n ∈ Finset.range N, |(f (n+p):ℝ)-(f n:ℝ)|) < (N:ℝ)) :
+    RareFailures f p := by
+  classical
+  intro B hB
+  obtain ⟨N, hN, hval⟩ := hsmall B hB
+  let bad := (Finset.range N).filter (fun n => f (n+p) ≠ f n)
+  have hcount : (bad.card:ℝ) ≤ ∑ n ∈ Finset.range N, |(f (n+p):ℝ)-(f n:ℝ)| := by
+    calc
+      (bad.card:ℝ) = ∑ _n ∈ bad, (1:ℝ) := by simp
+      _ ≤ ∑ n ∈ bad, |(f (n+p):ℝ)-(f n:ℝ)| := by
+        apply Finset.sum_le_sum
+        intro n hn
+        have hne : f (n+p) ≠ f n := (Finset.mem_filter.mp hn).2
+        rcases lt_or_gt_of_ne hne with hlt | hgt
+        · have hi : f (n+p)+1 ≤ f n := by omega
+          have hr : (f (n+p):ℝ)+1 ≤ (f n:ℝ) := by exact_mod_cast hi
+          rw [abs_of_nonpos (by linarith : (f (n+p):ℝ)-(f n:ℝ) ≤ 0)]
+          linarith
+        · have hi : f n+1 ≤ f (n+p) := by omega
+          have hr : (f n:ℝ)+1 ≤ (f (n+p):ℝ) := by exact_mod_cast hi
+          rw [abs_of_nonneg (by linarith : 0 ≤ (f (n+p):ℝ)-(f n:ℝ))]
+          linarith
+      _ ≤ ∑ n ∈ Finset.range N, |(f (n+p):ℝ)-(f n:ℝ)| :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) (fun _ _ _ => abs_nonneg _)
+  refine ⟨N, hN, ?_⟩
+  have hh := lt_of_le_of_lt (mul_le_mul_of_nonneg_left hcount (show (0:ℝ) ≤ 2*B by positivity)) hval
+  change 2*B*bad.card < N
+  exact_mod_cast hh
 
 private theorem block_lower_bound (P : ℕ → Prop) [DecidablePred P]
     (B N : ℕ) (hhit : ∀ t : ℕ, ∃ j < B, P (t+j)) :
@@ -170,7 +206,8 @@ theorem no_submaximal_progression (f : ℕ → ℕ) (p H A B : ℕ) (hp : 0 < p)
         rw [Nat.mul_add, Nat.mul_comm p b, Nat.mul_comm p i, Nat.add_mul, Nat.one_mul]
         omega
       have he := hflat (p*(b+i)-t) hwin
-      rw [Nat.add_sub_of_le hbase] at he
+      have hloc : t+(p*(b+i)-t)=p*(b+i) := by omega
+      rw [hloc] at he
       have hstep : p*(b+(i+1)) = p*(b+i)+p := by ring
       rw [hstep, he]
       exact ih (by omega)
@@ -188,5 +225,6 @@ end OMA.CoinPeriodProfile489584
 #print axioms OMA.CoinPeriodProfile489584.exists_eventual_height
 #print axioms OMA.CoinPeriodProfile489584.syndetic_of_descent
 #print axioms OMA.CoinPeriodProfile489584.descent_of_omitted_coin
+#print axioms OMA.CoinPeriodProfile489584.rareFailures_of_small_sums
 #print axioms OMA.CoinPeriodProfile489584.long_flat_windows
 #print axioms OMA.CoinPeriodProfile489584.no_submaximal_progression

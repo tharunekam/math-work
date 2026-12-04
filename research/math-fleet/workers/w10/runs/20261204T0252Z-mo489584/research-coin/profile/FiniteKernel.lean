@@ -20,9 +20,16 @@ private theorem positive_gap_on_segment (g : ℕ → ℝ) (hn : ∀ n, 0 ≤ g n
   induction m with
   | zero =>
     by_cases hz : g 0 = 0
-    · exact ⟨1, by norm_num, by intro n h; have : n = 0 := by omega; simpa [this, hz]⟩
-    · exact ⟨g 0, lt_of_le_of_ne (hn 0) (Ne.symm hz), by
-        intro n h; have : n = 0 := by omega; exact Or.inr (by simp [this])⟩
+    · refine ⟨1, by norm_num, ?_⟩
+      intro n h
+      have hzero : n = 0 := by omega
+      subst n
+      exact Or.inl hz
+    · refine ⟨g 0, lt_of_le_of_ne (hn 0) (Ne.symm hz), ?_⟩
+      intro n h
+      have hzero : n = 0 := by omega
+      subst n
+      exact Or.inr le_rfl
   | succ m ih =>
     obtain ⟨e, he, hg⟩ := ih
     by_cases hz : g (m+1) = 0

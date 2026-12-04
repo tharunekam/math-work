@@ -1,0 +1,22 @@
+OMA.CoinCube489584.low_negative_face_of_deletions {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (b q : ℕ) (hb : 0 < b)
+  (J : Finset ℕ) (hn : J.Nonempty) (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+  (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧ OMA.CoinCube489584.Low S q (∑ a ∈ J.erase s, a - b)) :
+  OMA.CoinCube489584.Low S q (∑ a ∈ J, a - b)
+'OMA.CoinCube489584.low_negative_face_of_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.negative_face_rank_le {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (R : ℕ → Multiset ℕ)
+  (hR :
+    ∀ (n : ℕ), OMA.S_mo_489584.IsRep S n (R n) ∧ ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S n T → (R n).card ≤ T.card)
+  (b q : ℕ) (hb : 0 < b) (J : Finset ℕ) (hn : J.Nonempty) (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+  (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧ (R (∑ a ∈ J.erase s, a - b)).card ≤ q) : (R (∑ a ∈ J, a - b)).card ≤ q
+'OMA.CoinCube489584.negative_face_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.low_signed_cube_of_low_singletons {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (b q : ℕ)
+  (hb : 0 < b) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hsingle : ∀ s ∈ E, b ≤ s ∧ OMA.CoinCube489584.Low S q (s - b))
+  (J : Finset ℕ) : J ⊆ E → J.Nonempty → OMA.CoinCube489584.Low S q (∑ s ∈ J, s - b)
+'OMA.CoinCube489584.low_signed_cube_of_low_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.exists_protected_deletion {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (R : ℕ → Multiset ℕ)
+  (hR :
+    ∀ (n : ℕ), OMA.S_mo_489584.IsRep S n (R n) ∧ ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S n T → (R n).card ≤ T.card)
+  (b q i : ℕ) (hbi : b ≤ i) (J : Finset ℕ) (hi : i ∈ J) (hn : (J.erase i).Nonempty) (hcoin : ∀ s ∈ J, s ∈ S)
+  (hpos : ∀ s ∈ J, 0 < s) (hanchor : (R (i - b)).card = q) (hcap : (R (∑ a ∈ J, a - b)).card ≤ q) :
+  ∃ s ∈ J.erase i, (R (∑ a ∈ J, a - b)).card ≤ (R (∑ a ∈ J.erase s, a - b)).card
+'OMA.CoinCube489584.exists_protected_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]

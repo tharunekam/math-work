@@ -1,0 +1,33 @@
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/FiniteKernel.lean:23:69: error: No goals to be solved
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/FiniteKernel.lean:23:29: error: unsolved goals
+g : ℕ → ℝ
+hn : ∀ (n : ℕ), 0 ≤ g n
+hz : g 0 = 0
+n : ℕ
+h : n ≤ 0
+this : n = 0
+⊢ g n = 0 ∨ 1 ≤ g n
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/FiniteKernel.lean:25:45: error: No goals to be solved
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/FiniteKernel.lean:24:54: error: unsolved goals
+g : ℕ → ℝ
+hn : ∀ (n : ℕ), 0 ≤ g n
+hz : ¬g 0 = 0
+n : ℕ
+h : n ≤ 0
+this : n = 0
+⊢ g n = 0 ∨ g 0 ≤ g n
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/FiniteKernel.lean:37:25: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/FiniteKernel.lean:119:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'OMA.CoinFiniteKernel489584.isolated_at_rank' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinFiniteKernel489584.eventually_coins_in_kernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

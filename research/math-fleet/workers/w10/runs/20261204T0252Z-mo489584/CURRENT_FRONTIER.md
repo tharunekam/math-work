@@ -32,21 +32,25 @@ bounded length, and the checked dichotomy gives the powers of two.
 
 ## Exact verification state
 
-Three standalone sources have PASSED pinned Lean4.33.1: MarkerTransport
+Five standalone sources have PASSED pinned Lean4.33.1: MarkerTransport
 (run47258756714), DenominationMates (run47261346007), FiniteCube (run47267460024).
-Their exact source, raw receipts, kernel logs and dependency pins are preserved.
+NegativeCubes and FiniteLaplace also passed in run47271034874/job144833403595,
+with all requested declarations using only allowed axioms. Their exact source,
+raw receipts, kernel logs and dependency pins are preserved.
 The first two helpers are not needed in the shortest complete paper argument.
 
-A new combined check is requested for frozen NegativeCubes, FiniteLaplace and
-FiniteKernel. No success is asserted for them yet. Additional suffix and analytic
-modules are saved as uncompiled work; the frozen input manifest determines the
-exact files being checked. Do not infer official acceptance from any helper.
+The first combined check passed NegativeCubes and FiniteLaplace but failed
+FiniteKernel on two proof-script base cases; preserve that original failed receipt.
+The corrected profile source is in the second combined check, with integrated
+FiniteCountCore, AnalyticCore and ProfileCore. These aggregate files are unverified
+until their own actual result arrives. The input manifest records every audited
+declaration. Do not infer official acceptance from any helper.
 
 ## Ownership and handoff
 
 Active parent: w10-20261204-mo489584, generation1. Last verified heartbeat before
-this checkpoint is bafa5bf7af52efcbfb22c14c8eb53c4f1e37f149, revision177,
-expiry2026-12-04T06:15:47Z. Refresh live control before mutation; preserve other
+this checkpoint is 35a4e43687ec876635d5db91b87465e4822cf631, revision214,
+expiry2026-12-04T06:33:39Z. Refresh live control before mutation; preserve other
 workers and the public excluded4369*2^v family. Root owns receipt publication
 and CesaroDistance; fleet_review_audit owns FiniteKernel/PeriodProfile;
 lean_runtime owns negative cubes and tagged shadows; prize_target_scout owns
@@ -56,3 +60,9 @@ The existing MO238755 official proof remains held by earlier upstream PR186865,
 last read open/unmerged at04:43UTC. Support PR77 is merged. Neither fact means
 this target has landed upstream. Keep official_checked=false and do not create
 publisher-ready.json before the exact main theorem is officially accepted.
+
+The finite proof implementation also has an elementary fixed-cardinality bound
+that can replace polylogarithms by any chosen small positive power. It keeps the
+strict counting gap and simplifies the formal estimates. The saved full paper
+argument remains valid; implementation simplifications do not constitute a new
+official verification.

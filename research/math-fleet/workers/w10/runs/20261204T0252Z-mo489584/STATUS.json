@@ -3,11 +3,11 @@
   "target": "mo-489584",
   "run_id": "w10-20261204-mo489584",
   "generation": 1,
-  "updated_utc": "2026-12-04T05:03:15.469166+00:00",
+  "updated_utc": "2026-12-04T05:14:15.979324+00:00",
   "stage": "complete_paper_candidate_formalization_in_progress",
   "claim_commit": "0b56eb184db76566d07cc8c42e18e557ac79ee64",
-  "heartbeat_commit": "bafa5bf7af52efcbfb22c14c8eb53c4f1e37f149",
-  "lease_expires_at": "2026-12-04T06:15:47Z",
+  "heartbeat_commit": "35a4e43687ec876635d5db91b87465e4822cf631",
+  "lease_expires_at": "2026-12-04T06:33:39Z",
   "scope": "Full bounded-shortest-length case; preserve earlier w05 work and exclude the public 4369*2^v family.",
   "root_solved": false,
   "official_checked": false,
@@ -82,13 +82,31 @@
   },
   "next_pinned_check": {
     "status": "requested",
+    "batch": 2,
     "manifest": "research-coin/core-check/FROZEN_CHECK_INPUT.json",
+    "manifest_sha256": "4120a9219803757261bf560de99bce1639d9e2897bd4a7db1ee62ef9d9a37600",
     "workflow": ".github/workflows/w10-mo489584-core-check.yml",
     "sources": [
-      "NegativeCubes.lean",
-      "FiniteLaplace.lean",
-      "FiniteKernel.lean"
+      "research-coin/negative-cubes/FiniteCountCore.lean",
+      "research-coin/analytic/AnalyticCore.lean",
+      "research-coin/profile/ProfileCore.lean"
     ],
     "official_checked": false
+  },
+  "standalone_checked_count": 5,
+  "core_check_1": {
+    "run_id": 47271034874,
+    "job_id": 144833403595,
+    "evidence_commit": "05dc295fb8810b0f6190a62ae1824d7651255d56",
+    "conclusion": "failure",
+    "checked": [
+      "NegativeCubes.lean",
+      "FiniteLaplace.lean"
+    ],
+    "failed": [
+      "FiniteKernel.lean"
+    ],
+    "receipt_directory": "research-coin/core-check/receipt-1",
+    "failure_detail": "Two zero-case proof blocks had semicolon scope errors; exact failed source and raw diagnostics preserved. Corrected source3bdb153bd9db914f9eb80f78365ce998afe0d44b6fab5de419ed092858fd0326 awaits verification in ProfileCore."
   }
 }

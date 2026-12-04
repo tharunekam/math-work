@@ -54,7 +54,7 @@ theorem tendsto_finite_polynomial_moment {ι : Type*}
     Tendsto (fun N => ∑ i ∈ A N, w N i * P.eval (z N i)) atTop
       (𝓝 (∑ k ∈ P.support, P.coeff k * m k)) := by
   simp_rw [finite_polynomial_moment]
-  exact tendsto_finset_sum _ (fun k _ => tendsto_const_nhds.mul (hm k))
+  exact tendsto_finsetSum _ (fun k _ => tendsto_const_nhds.mul (hm k))
 
 end OMA.CoinAnalytic489584
 
