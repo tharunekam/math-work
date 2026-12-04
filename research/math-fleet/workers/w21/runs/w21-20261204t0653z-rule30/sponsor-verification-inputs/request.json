@@ -29,10 +29,16 @@
       "module": "W21Rule30.SponsorUniformBands",
       "name": "MathFleetW21Rule30.SponsorBands.all_late_past_hamming",
       "origin": "worker_wrapper"
+    },
+    {
+      "expected_type": "\u2200 (p N : Nat), 0 < p \u2192 (\u2200 t : Nat, N \u2264 t \u2192 _root_.Ruliology.CellularAutomata.Rule30Jen.cell (t+p) 0 = _root_.Ruliology.CellularAutomata.Rule30Jen.cell t 0) \u2192 \u2200 K : Nat, \u2203 n0 : Nat, \u2200 n : Nat, n0 \u2264 n \u2192 \u2200 i j : Nat, i < j \u2192 j \u2264 n+K \u2192 \u2203 s : Nat, s < p*n \u2227 _root_.Ruliology.CellularAutomata.Rule30Jen.cell (N+p*i+s) 0 = false \u2227 _root_.Ruliology.CellularAutomata.Rule30Jen.cell (N+p*i+s) 1 \u2260 _root_.Ruliology.CellularAutomata.Rule30Jen.cell (N+p*j+s) 1",
+      "module": "W21Rule30.SponsorVisibleEpoch",
+      "name": "MathFleetW21Rule30.SponsorBands.visible_epoch_windows_distinct",
+      "origin": "worker_wrapper"
     }
   ],
   "full_target_proved": false,
-  "milestone": "All late singleton rows differ from every earlier row at an arbitrarily prescribed number of distinct sites in a uniform western band, in the exact sponsor dynamics.",
+  "milestone": "Assuming eventual period p of the actual single-seed center, all pairs of the first n+K+1 aligned n-period windows eventually differ at their eastern neighbor at a white center phase; prior unconditioned western statements are rechecked.",
   "modules": [
     {
       "bytes": 1839,
@@ -53,19 +59,31 @@
       "module": "W21Rule30.SponsorUniformBands",
       "sha256": "da0c76bbd366cca16d4b83a4bc1e4634d65d26e2fedef2cfedb27f4623bd5e13",
       "source_path": "SponsorUniformBands.lean"
+    },
+    {
+      "bytes": 2904,
+      "git_blob": "46a21e0d4fd4bd1e851cca1c6d9ce484fbf0e354",
+      "imports": [
+        "Ruliology.CellularAutomata.Rule30HorizontalVocabulary"
+      ],
+      "module": "W21Rule30.SponsorVisibleEpoch",
+      "sha256": "82a0c73279371fd6101aed39da407bd12a34775455b08d4660c32450d5188ae6",
+      "source_path": "SponsorVisibleEpoch.lean"
     }
   ],
   "official_oma_verdict": null,
   "official_sponsor_prize_verdict": null,
   "packet_path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/sponsor-verification-inputs",
   "previous_attempt": {
-    "artifact_id": 15828005837,
-    "diagnostic": "Lake child compilers exited 134 at thread creation under a virtual-address cap while measured peak child RSS was 354580 KiB. Wrapper sources and guard not reached. Retry computes the pinned source import closure and compiles sequentially using explicit -j1 -M4096; bound real aggregate RSS to 6144 MiB rather than address reservation.",
-    "evidence_commit": "7b78fc23b71fc04efbb9675737add84897d31b60",
-    "job_id": 144955600425,
-    "run_id": 47307935538,
-    "status": "sponsor_dependency_build_failed",
-    "zip_sha256": "51941760866a7e5c99640a297eebe209edde5f76b40f1d280a580b1abcbfdbfd"
+    "artifact_id": 15828272198,
+    "diagnostic": "Original two modules and exact five declarations passed with 25 pinned dependencies compiled sequentially; the extra module has the same sponsor import.",
+    "evidence_commit": "7a2513274e2a2e276167caa95d57d240765c7395",
+    "job_id": 144958602568,
+    "run_id": 47308821093,
+    "status": "sponsor_research_kernel_checked",
+    "verified_sponsor_prerequisites": 2,
+    "verified_worker_declarations": 3,
+    "zip_sha256": "93c19b98cfea9ed477dcc9a7b46c501a9e231d2631360a7fe4018de502a23529"
   },
   "resource_limits": {
     "aggregate_rss_abort_mib": 6144,
@@ -120,7 +138,8 @@
   "scope_limits": [
     "Separate sponsor-kit partial result; unavailable as a canonical FormalConjectures theorem absent a separate port.",
     "Same-site differences occur in a moving western interval. No fixed-center conclusion follows.",
-    "No prize submission, sponsor comparator verdict, or OMA root verdict is requested."
+    "No prize submission, sponsor comparator verdict, or OMA root verdict is requested.",
+    "The visible epoch theorem is conditional on single-seed center periodicity and shows a necessary eastern-observation property, not a contradiction."
   ],
   "sponsor_commit": "9cf48d591785a51168f591c763de379ae7bb22b6",
   "sponsor_repository": "WolframInstitute/Rule30PrizeKit",

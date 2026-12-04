@@ -1,0 +1,3 @@
+# Canonical Lean: arbitrarily many white-to-black western changes at lag two at every sufficiently late age
+
+[Run 47308338957](https://github.com/tharunekam/math-work/actions/runs/47308338957) passed all seven modules and 18 exact type/axiom guards. Thirteen declarations are new, bringing the union across six passing canonical receipts to 100. The source credits the prize kit and the backward clock-profile argument for the prior abundance of eventually black diagonals, which is now proved on the pinned FormalConjectures singleton without assuming it. The verified corollary gives M distinct strictly western white-to-black changes between t and t+2 for every sufficiently late t. The full center theorem remains unproved.

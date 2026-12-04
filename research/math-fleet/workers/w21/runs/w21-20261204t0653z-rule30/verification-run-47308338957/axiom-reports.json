@@ -1,0 +1,246 @@
+[
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (t h w r q : \u2124), -(t + r) \u2264 q \u2192 -w + r \u2264 q + h \u2192 q + h + 2 * (t + r + (q + h)) \u2264 -r \u2192 t + h + 4 * r \u2264 2 * w",
+    "marker_line": 18,
+    "name": "MathFleetW21Rule30.front_certificate_age_bound_int",
+    "nonce": "W21_RULE30_AUDIT_74b48e05a7e29bd06d1a34c499aea356",
+    "raw_report": "'MathFleetW21Rule30.front_certificate_age_bound_int' depends on axioms: [propext, Quot.sound]",
+    "report_line": 19,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (t : \u2115) (i : \u2124), i < -(t : \u2124) \u2192 _root_.Rule30.state t i = false",
+    "marker_line": 23,
+    "name": "MathFleetW21Rule30.state_eq_false_of_lt_neg_time",
+    "nonce": "W21_RULE30_AUDIT_0f0c3fa6d9fa1df1fe53b7e12bb33c86",
+    "raw_report": "'MathFleetW21Rule30.state_eq_false_of_lt_neg_time' depends on axioms: [propext, Quot.sound]",
+    "report_line": 24,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 {lag : Option \u2115} {t : \u2115} {i : \u2124}, _root_.MathFleetW21Rule30.lagProbe lag t i = true \u2192 -((t + _root_.MathFleetW21Rule30.lagRadius lag : \u2115) : \u2124) \u2264 i",
+    "marker_line": 28,
+    "name": "MathFleetW21Rule30.lagProbe_left_support",
+    "nonce": "W21_RULE30_AUDIT_fc5d7b6bd7e4c2586099e1ffb362151f",
+    "raw_report": "'MathFleetW21Rule30.lagProbe_left_support' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 29,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 {lag : Option \u2115} (t h w : \u2115) (q : \u2124), _root_.MathFleetW21Rule30.lagProbe lag t q = true \u2192 -(w : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2264 q + (h : \u2124) \u2192 q + (h : \u2124) + 2 * ((t : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) + (q + (h : \u2124))) \u2264 -(_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2192 t + h + 4 * _root_.MathFleetW21Rule30.lagRadius lag \u2264 2 * w",
+    "marker_line": 33,
+    "name": "MathFleetW21Rule30.actual_front_certificate_age_bound",
+    "nonce": "W21_RULE30_AUDIT_6c7ef97aade3eedf93f4447f71281ae3",
+    "raw_report": "'MathFleetW21Rule30.actual_front_certificate_age_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 34,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "(\u2200 K : \u2115, \u2203 j : \u2115, K \u2264 j \u2227 \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 _root_.Rule30.state t ((j : \u2124) - (t : \u2124)) = true) \u2192 \u2200 M : \u2115, \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 \u2203 sites : Finset \u2124, sites.card = M \u2227 \u2200 p \u2208 sites, p < 0 \u2227 _root_.Rule30.state t p = false \u2227 _root_.Rule30.state (t + 2) p = true",
+    "marker_line": 38,
+    "name": "MathFleetW21Rule30.lag_two_western_hamming_of_unbounded_black_diagonals",
+    "nonce": "W21_RULE30_AUDIT_c411cd036a4e80704cf10b9a1bf502d0",
+    "raw_report": "'MathFleetW21Rule30.lag_two_western_hamming_of_unbounded_black_diagonals' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "report_line": 39,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 {\u03b1 : Type*} [Finite \u03b1] (z : \u03b1) (w : \u2124 \u2192 \u03b1) (G : \u03b1 \u2192 \u03b1 \u2192 \u03b1), (\u2200 j : \u2124, j < 0 \u2192 w j = z) \u2192 w 0 \u2260 z \u2192 (\u2200 j : \u2124, w (j - 2) = G (w (j - 1)) (w j)) \u2192 False",
+    "marker_line": 43,
+    "name": "MathFleetW21Rule30.no_finite_left_edge_profile",
+    "nonce": "W21_RULE30_AUDIT_355f65827cbe1fbf50c369b4d72d3528",
+    "raw_report": "'MathFleetW21Rule30.no_finite_left_edge_profile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 44,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (d : \u2124 \u2192 \u2115 \u2192 Bool) (P : \u2115), 0 < P \u2192 (\u2200 j : \u2124, j < 0 \u2192 \u2200 t, d j t = false) \u2192 (\u2200 t, d 0 t = true) \u2192 (\u2200 j t, d j (t + 1) = xor (d (j - 2) t) (d (j - 1) t || d j t)) \u2192 (\u2200 j : \u2124, \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 d j (t + P) = d j t) \u2192 False",
+    "marker_line": 48,
+    "name": "MathFleetW21Rule30.no_common_period_for_left_edge",
+    "nonce": "W21_RULE30_AUDIT_b9fc5ff0d825e3a9075fdfaea0d20459",
+    "raw_report": "'MathFleetW21Rule30.no_common_period_for_left_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 49,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (a b z : \u2115 \u2192 Bool) (P : \u2115), (\u2200 t, z (t + 1) = xor (a t) (b t || z t)) \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod a P \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod b P \u2192 \u00ac _root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue b false \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod z P",
+    "marker_line": 53,
+    "name": "MathFleetW21Rule30.LeftDiagonal.tail_period_of_black_reset",
+    "nonce": "W21_RULE30_AUDIT_3a320a6e202a4a0ad10520396583865e",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.tail_period_of_black_reset' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 54,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (a b z : \u2115 \u2192 Bool) (P : \u2115), (\u2200 t, z (t + 1) = xor (a t) (b t || z t)) \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod a P \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod b P \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod z (2 * P)",
+    "marker_line": 58,
+    "name": "MathFleetW21Rule30.LeftDiagonal.tail_period_double",
+    "nonce": "W21_RULE30_AUDIT_a208a0168eca901522a2a31ce4d4b80d",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.tail_period_double' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 59,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (j t : \u2115), _root_.MathFleetW21Rule30.LeftDiagonal.D (j + 2) (t + 1) = xor (_root_.MathFleetW21Rule30.LeftDiagonal.D j t) (_root_.MathFleetW21Rule30.LeftDiagonal.D (j + 1) t || _root_.MathFleetW21Rule30.LeftDiagonal.D (j + 2) t)",
+    "marker_line": 63,
+    "name": "MathFleetW21Rule30.LeftDiagonal.D_step",
+    "nonce": "W21_RULE30_AUDIT_785a69c7eb779dd5b0cec190ce6b5052",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.D_step' depends on axioms: [propext, Quot.sound]",
+    "report_line": 64,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 t : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.D 0 t = true",
+    "marker_line": 68,
+    "name": "MathFleetW21Rule30.LeftDiagonal.D_zero_black",
+    "nonce": "W21_RULE30_AUDIT_f1acc65160ef2445fc8f00b90d3068bb",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.D_zero_black' depends on axioms: [propext, Quot.sound]",
+    "report_line": 69,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 t : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.D 1 (t + 1) = true",
+    "marker_line": 73,
+    "name": "MathFleetW21Rule30.LeftDiagonal.D_one_succ_black",
+    "nonce": "W21_RULE30_AUDIT_b6bbff26da4f0b96a0ea2ab1726e703d",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.D_one_succ_black' depends on axioms: [propext, Quot.sound]",
+    "report_line": 74,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 P : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod (_root_.MathFleetW21Rule30.LeftDiagonal.D 0) P",
+    "marker_line": 78,
+    "name": "MathFleetW21Rule30.LeftDiagonal.D_zero_period",
+    "nonce": "W21_RULE30_AUDIT_8172365af2b053b0f12f670803bb188b",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.D_zero_period' depends on axioms: [propext, Quot.sound]",
+    "report_line": 79,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 P : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.HasTailPeriod (_root_.MathFleetW21Rule30.LeftDiagonal.D 1) P",
+    "marker_line": 83,
+    "name": "MathFleetW21Rule30.LeftDiagonal.D_one_period",
+    "nonce": "W21_RULE30_AUDIT_474aeb33ac79ef575553942902a16ca4",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.D_one_period' depends on axioms: [propext, Quot.sound]",
+    "report_line": 84,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 j : \u2115, \u00ac (_root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue (_root_.MathFleetW21Rule30.LeftDiagonal.D j) false \u2227 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue (_root_.MathFleetW21Rule30.LeftDiagonal.D (j + 1)) false)",
+    "marker_line": 88,
+    "name": "MathFleetW21Rule30.LeftDiagonal.no_two_white",
+    "nonce": "W21_RULE30_AUDIT_f96cd8baad07665d1e3c65b5874e7689",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.no_two_white' depends on axioms: [propext, Quot.sound]",
+    "report_line": 89,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 j : \u2115, _root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue (_root_.MathFleetW21Rule30.LeftDiagonal.D j) false \u2192 _root_.MathFleetW21Rule30.LeftDiagonal.HasTailValue (_root_.MathFleetW21Rule30.LeftDiagonal.D (j + 2)) true",
+    "marker_line": 93,
+    "name": "MathFleetW21Rule30.LeftDiagonal.black_two_after_white",
+    "nonce": "W21_RULE30_AUDIT_311928c001d5441b58de226b8b97707c",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.black_two_after_white' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 94,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 K : \u2115, \u2203 j : \u2115, K \u2264 j \u2227 \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 _root_.Rule30.state t ((j : \u2124) - (t : \u2124)) = true",
+    "marker_line": 98,
+    "name": "MathFleetW21Rule30.LeftDiagonal.canonical_unbounded_black_diagonals",
+    "nonce": "W21_RULE30_AUDIT_8a272751f96d64ae6993beb18b1c0919",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.canonical_unbounded_black_diagonals' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "report_line": 99,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 M : \u2115, \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 \u2203 sites : Finset \u2124, sites.card = M \u2227 \u2200 p \u2208 sites, p < 0 \u2227 _root_.Rule30.state t p = false \u2227 _root_.Rule30.state (t + 2) p = true",
+    "marker_line": 103,
+    "name": "MathFleetW21Rule30.LeftDiagonal.canonical_lag_two_western_hamming",
+    "nonce": "W21_RULE30_AUDIT_801b15cddd37be7a6a58376f4a8e6222",
+    "raw_report": "'MathFleetW21Rule30.LeftDiagonal.canonical_lag_two_western_hamming' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "report_line": 104,
+    "type_guard_compiled": true
+  }
+]

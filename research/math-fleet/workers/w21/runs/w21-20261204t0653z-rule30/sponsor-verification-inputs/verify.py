@@ -228,10 +228,10 @@ def validate(r):
     require(r['packet_path']==PACKET and r['workflow_path']==WORKFLOW and r['full_target_proved'] is False and r['upstream_merged'] is False and r['official_oma_verdict'] is None and r['official_sponsor_prize_verdict'] is None,'incorrect receipt scope')
     rt=r['runtime'];require(rt['lean_toolchain']=='leanprover/lean4:v4.35.0' and rt['lean_compiler_commit']==LEAN_COMMIT and rt['lean_release_tar_sha256']==TAR_SHA and rt['lean_release_tar_bytes']==594481375 and rt['external_lake_dependencies']==[],'unapproved runtime')
     require(r['resource_limits']=={'job_timeout_minutes':45,'driver_seconds':1800,'kit_build_seconds':900,'module_or_audit_seconds':180,'max_cpu_affinity':2,'candidate_memory_mib':4096,'aggregate_rss_abort_mib':6144,'dependency_module_seconds':180,'sponsor_dependency_parallelism':1},'unapproved resource policy')
-    modules=['W21Rule30.SponsorAllLateBands','W21Rule30.SponsorUniformBands'];require([m['module'] for m in r['modules']]==modules,'unexpected candidate modules')
+    modules=['W21Rule30.SponsorAllLateBands','W21Rule30.SponsorUniformBands','W21Rule30.SponsorVisibleEpoch'];require([m['module'] for m in r['modules']]==modules,'unexpected candidate modules')
     for i,m in enumerate(r['modules']):
-        require(m['source_path']==modules[i].split('.')[-1]+'.lean' and 0<m['bytes']<65536 and m['imports']==[[CORE_MODULE],[modules[0]]][i],'candidate import/path mismatch')
-    names=[CORE_MODULE+'.BackwardBarrier.no_periodic_strip',CORE_MODULE+'.EdgePeriod.local_return_model']+['MathFleetW21Rule30.SponsorBands.'+nm for nm in ('fixed_lag_band','all_late_past_hit','all_late_past_hamming')]
+        require(m['source_path']==modules[i].split('.')[-1]+'.lean' and 0<m['bytes']<65536 and m['imports']==[[CORE_MODULE],[modules[0]],[CORE_MODULE]][i],'candidate import/path mismatch')
+    names=[CORE_MODULE+'.BackwardBarrier.no_periodic_strip',CORE_MODULE+'.EdgePeriod.local_return_model']+['MathFleetW21Rule30.SponsorBands.'+nm for nm in ('fixed_lag_band','all_late_past_hit','all_late_past_hamming','visible_epoch_windows_distinct')]
     require([d['name'] for d in r['declarations']]==names,'changed declaration names/order')
     for d in r['declarations']:
         s=d['expected_type'];require(isinstance(s,str) and 0<len(s)<6000 and not re.search(r'\b(?:by|sorry|admit|axiom)\b|[\n\r#"«»]|/-|--|:=',s),'invalid guard type')

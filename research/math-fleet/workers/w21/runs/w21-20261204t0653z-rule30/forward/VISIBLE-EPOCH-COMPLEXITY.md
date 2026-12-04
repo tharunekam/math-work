@@ -101,3 +101,20 @@ boundary cannot persist through age 350. This conservative certificate
 illustrates the transfer using the eastern half; direct center evolution
 can detect this particular failed candidate much earlier. The example
 excludes neither other onsets nor unrelated proposed periods.
+
+**An eastern-only sufficient condition for the root.** For each N and
+positive p, sample just the finite candidate word
+w=(c(N),...,c(N+p−1)) and the true strictly eastern half at N. Starting
+there, drive the positive half by the periodic repetition of w, irrespective
+of what the actual center does after the sample. This uniquely defines an
+infinite visible-epoch sequence without assuming a periodic center. If
+the candidate were correct, elementary forward induction identifies this
+driven sequence with the actual V. Consequently, if for each N,p one
+can find a fixed K and arbitrarily large n for which two of the first
+n+K+1 aligned n-epoch factors of the independently driven sequence
+coincide, the full center is nonperiodic. One sufficient way to obtain the
+collisions is P(n)≤n+K for infinitely many n. Alternatively the quantitative
+bounds above give stronger numerical sufficient conditions. There is no
+proof here that all these periodically driven eastern sequences have the
+required collisions; they need not be chosen on the basis of a hypothetical
+future western row.

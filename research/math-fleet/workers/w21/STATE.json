@@ -4,7 +4,7 @@
   "run_id": "w21-20261204t0607z",
   "status": "IN_PROGRESS",
   "problem_id": "Rule30.centerColumn_not_eventually_periodic",
-  "updated_at": "2026-12-04T09:46:21Z",
+  "updated_at": "2026-12-04T09:51:08Z",
   "base_commit": "1491852f67150a3f84452dc89c6ef22d8de46cb0",
   "active_problem_claim": true,
   "next_action": "Check the isolated sponsor all-past wrapper; finish canonical all-lag/lag-two checks; the unresolved center step requires a contradiction at a fixed physical site.",
@@ -75,9 +75,9 @@
   },
   "research_helper": {
     "status": "RESEARCH_KERNEL_CHECKED",
-    "scope": "87 distinct canonical research declarations across five independently verified Lean runs; full center target unproved.",
+    "scope": "100 distinct canonical research declarations across six independently reviewed Lean 4.33.1 runs; the center target is unproved.",
     "canonical_root_type_guard": true,
-    "compiled_modules": 18,
+    "compiled_modules": 22,
     "audited_theorems": [
       "MathFleetW21Rule30.evolve_state",
       "MathFleetW21Rule30.xor_left_ne",
@@ -165,7 +165,20 @@
       "MathFleetW21Rule30.lag_band_edge",
       "MathFleetW21Rule30.lag_band_pair_hit",
       "MathFleetW21Rule30.lag_band_dyadic_count",
-      "MathFleetW21Rule30.canonical_all_lags_western_hamming_peak"
+      "MathFleetW21Rule30.canonical_all_lags_western_hamming_peak",
+      "MathFleetW21Rule30.no_finite_left_edge_profile",
+      "MathFleetW21Rule30.no_common_period_for_left_edge",
+      "MathFleetW21Rule30.LeftDiagonal.tail_period_of_black_reset",
+      "MathFleetW21Rule30.LeftDiagonal.tail_period_double",
+      "MathFleetW21Rule30.LeftDiagonal.D_step",
+      "MathFleetW21Rule30.LeftDiagonal.D_zero_black",
+      "MathFleetW21Rule30.LeftDiagonal.D_one_succ_black",
+      "MathFleetW21Rule30.LeftDiagonal.D_zero_period",
+      "MathFleetW21Rule30.LeftDiagonal.D_one_period",
+      "MathFleetW21Rule30.LeftDiagonal.no_two_white",
+      "MathFleetW21Rule30.LeftDiagonal.black_two_after_white",
+      "MathFleetW21Rule30.LeftDiagonal.canonical_unbounded_black_diagonals",
+      "MathFleetW21Rule30.LeftDiagonal.canonical_lag_two_western_hamming"
     ],
     "allowed_axiom_union": [
       "Classical.choice",
@@ -174,23 +187,24 @@
     ],
     "full_target_proved": false,
     "official_oma_verdict": null,
-    "last_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47307934972/ROOT-REVIEW.json",
+    "last_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47308338957/ROOT-REVIEW.json",
     "missing_obligation": "Construct SpatialWitness at unbounded depths for the actual nonnegative-time single-cell orbit.",
     "passing_receipts": [
       "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47293537206/ROOT-REVIEW.json",
       "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47296514943/ROOT-REVIEW.json",
       "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47301419526/ROOT-REVIEW.json",
       "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47303592304/ROOT-REVIEW.json",
-      "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47307934972/ROOT-REVIEW.json"
+      "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47307934972/ROOT-REVIEW.json",
+      "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47308338957/ROOT-REVIEW.json"
     ],
-    "cumulative_distinct_count": 87,
+    "cumulative_distinct_count": 100,
     "latest_run": {
-      "id": 47307934972,
-      "job": 144955929124,
-      "commit": "7b78fc23b71fc04efbb9675737add84897d31b60",
-      "modules": 5,
-      "type_and_axiom_audits": 8,
-      "new_theorems": 4
+      "id": 47308338957,
+      "job": 144959455857,
+      "commit": "b5a6a3d154636503659341f9bfe1fe995946af68",
+      "modules": 7,
+      "type_and_axiom_audits": 18,
+      "new_theorems": 13
     },
     "first_run": {
       "id": 47293537206,
@@ -248,14 +262,15 @@
   },
   "continuation": "research/math-fleet/workers/w21/CONTINUATION.md",
   "pending_canonical_black_request": {
-    "status": "PHASE_INDUCTION_REPAIR_CHECK_REQUESTED",
+    "status": "RESEARCH_KERNEL_CHECKED",
     "type_guards": 18,
     "modules": 7,
     "scope": "Canonical reconstruction of prior unbounded settled black diagonal result, applied to actual lag-two western Hamming changes.",
     "latest_run": 47308338957,
     "last_failed_run": 47306156781,
     "request_sha256": "9e7dc79bec9eeca86177878bf18d0b888d0e25137c744d916e0983ddaea1427f",
-    "failed_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47306156781/ROOT-REVIEW.json"
+    "failed_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47306156781/ROOT-REVIEW.json",
+    "passing_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47308338957/ROOT-REVIEW.json"
   },
   "sponsor_all_past": {
     "status": "SPONSOR_KERNEL_CHECKED",
@@ -303,6 +318,13 @@
       "western_snapshots_required": 140,
       "maximum_explainable": 77,
       "root_proved": false
+    },
+    "freshness_check": {
+      "status": "SPONSOR_CHECK_REQUESTED",
+      "expected_additional_theorems": 1,
+      "request_sha256": "6ffbbae5b8d4d43309ffbdc3345dbbb7f2fd37fa093f22b17681a79c15a25caa",
+      "source_sha256": "82a0c73279371fd6101aed39da407bd12a34775455b08d4660c32450d5188ae6",
+      "latest_run": null
     }
   }
 }
