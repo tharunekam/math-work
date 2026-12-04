@@ -68,3 +68,5 @@ Eighth checkpoint: UNIFORM-RESULTS-CHECKPOINT.md adds Lean-verified exclusions f
 Ninth checkpoint: STRUCTURAL-RESULTS-CHECKPOINT.md records the fifth actual Lean helper pass, analytic odd-cycle rigidity from thirteen, independently reviewed minimal-counterexample restrictions, and the common-palette compatibility obstruction. The original target remains unsolved, unsubmitted and unmerged.
 
 Tenth checkpoint: RECONSTRUCTION-DIAMETER-CHECKPOINT.md preserves reviewed arbitrary/half-core field reconstruction, sharp and sparse diameter-star restrictions, regular-cycle attachment bounds, all-endpoint chains, and the rich-circle rank/surplus theorem. Original target remains open; five partial Lean helpers remain checked.
+
+Continuation checkpoint: CONTINUATION.md consolidates exact scope, five authentic partial Lean checks, latest reviewed mathematics, the remaining global gap, and safe ownership/publication instructions. The original target remains unsolved.
