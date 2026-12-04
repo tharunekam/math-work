@@ -1,4 +1,4 @@
-"""Compile the conditional side-33 kernel pilot and check twenty transitive axiom reports."""
+"""Compile the conditional side-33 kernel pilot and check thirty transitive axiom reports."""
 import hashlib
 import json
 import os
@@ -12,7 +12,7 @@ CANONICAL = Path("/pinned/oeis-a214294.lean")
 FC = Path("/formal")
 OUT = Path("/out")
 NAMESPACE = "Packing33Pilot"
-NAMES = ["area","exact_fourteen_subpacking","disproof_of_exact_hole_refutation","Primitive.physical","Rup.disproof_of_checked_trace","cutClause_physical","Rup.disproof_of_rules","P00.exclude_of_checked_trace","Rup.sample_input_valid","Rup.sample_input_identity","Rup.checked_p00_step_213590","Rup.p00_step_213590_physical","Rup.HintFree.verified_sound","Rup.HintFree.replays213590","Rup.HintFree.replays209395","Rup.HintFree.replays213735","Rup.HintFree.replays234602","Budget.minimum_at_most_seven","Budget.seven_shape","Budget.complete_cap_split"]
+NAMES = ["area","exact_fourteen_subpacking","disproof_of_exact_hole_refutation","Primitive.physical","Rup.disproof_of_checked_trace","cutClause_physical","Rup.disproof_of_rules","P00.exclude_of_checked_trace","Rup.sample_input_valid","Rup.sample_input_identity","Rup.checked_p00_step_213590","Rup.p00_step_213590_physical","Rup.HintFree.verified_sound","Rup.HintFree.replays213590","Rup.HintFree.replays209395","Rup.HintFree.replays213735","Rup.HintFree.replays234602","Budget.minimum_at_most_seven","Budget.seven_shape","Budget.complete_cap_split","pointCheck_sound","pointCut_physical","pointCutControl3","pointCutControl30","Rup.Watched.verifyFrom_sound","Rup.Watched.watched213590","Rup.Watched.watched209395","Rup.Watched.watched213735","Rup.Watched.watched234602","Rup.Watched.watchedTerminalControl"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
