@@ -1,9 +1,7 @@
-module
-public import FrequencyBudget
-public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Fin.VecNotation
+import FrequencyBudget
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Data.Fin.VecNotation
 
-public section
 namespace Erdos132.FiveBridge
 
 open Finset

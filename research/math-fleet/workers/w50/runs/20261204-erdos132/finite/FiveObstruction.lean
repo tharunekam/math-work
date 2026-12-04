@@ -21,15 +21,13 @@ private theorem all_six_false : ∀ a b c d e f : Bool,
     ((!a) && (!b) && (!c) && (!d) && (!e) && (!f)) = true →
     a=false ∧ b=false ∧ c=false ∧ d=false ∧ e=false ∧ f=false := by decide
 
-/-- Six of the ten edges of five distinct planar points cannot share one
-length when the other four edges all share that length or a second one. -/
-theorem no_five_pattern (p : Fin 5 → Plane) (hp : Function.Injective p)
-    (a b : ℝ) (ha : 0<a) (hb : 0<b) (f : Fin 10 → Bool)
-    (light : ((univ : Finset (Fin 10)).filter (fun k => f k = true)).card ≤ 4)
+/-- All four-site determinants vanish and no two circles share three labeled sites. -/
+theorem geometric_facts (p : Fin 5 → Plane) (hp : Function.Injective p)
+    (a b : ℝ) (ha : 0<a) (f : Fin 10 → Bool)
     (lengths : ∀ k, dist (p (edgeAt k).1) (p (edgeAt k).2)^2 =
-      if f k then b else a) : False := by
+      if f k then b else a) :
+    (∀ k, twins f k ≠ true) ∧ (∀ i, factor (b/a) (quadShape f i)=0) := by
   let x := b/a
-  have hx : 0<x := div_pos hb ha
   have raw (i j : Fin 5) (hne : i ≠ j) :
       sqDist (p i) (p j) = if f (edgeIndex i j) then b else a := by
     have h := lengths (edgeIndex i j)
@@ -40,21 +38,9 @@ theorem no_five_pattern (p : Fin 5 → Plane) (hp : Function.Injective p)
   have scaled (i j : Fin 5) (h : i ≠ j) : sqDist (p i) (p j) = a*w i j := by
     rw [raw i j h]
     cases e : f (edgeIndex i j) <;> simp [w,weight,e,x,ha.ne'] <;> field_simp
-  have legal (i : Fin 5) : constraint x (kind (quadShape f i)) := by
-    let q := quads i
-    have inj : Function.Injective q := quartets_inj i
-    have hg := gram_at_scale p w ha scaled (q 0) (q 1) (q 2) (q 3)
-      (inj.ne (by decide)) (inj.ne (by decide)) (inj.ne (by decide))
-      (inj.ne (by decide)) (inj.ne (by decide)) (inj.ne (by decide))
-    apply constr_of_zero _ _ hx
-    change factor x (shape _ _ _ _ _ _) = 0
-    rw [← shape_eq]
-    exact hg
-  have atKind (s : Kind) (h : occurs f s) : constraint x s := by
-    obtain ⟨i,hi⟩ := h
-    simpa [hi] using legal i
-  rcases exhaustive f light with ⟨k,hk⟩ | hOne | ⟨hQuad,hs⟩
-  · let q := partitions k
+  constructor
+  · intro k hk
+    let q := partitions k
     have inj : Function.Injective q := parts_inj k
     obtain ⟨e1,e2,e3,e4,e5,e6⟩ := all_six_false _ _ _ _ _ _ hk
     apply not_three_common p hp (a:=q 0) (b:=q 1) (c:=q 2) (d:=q 3) (e:=q 4)
@@ -66,6 +52,24 @@ theorem no_five_pattern (p : Fin 5 → Plane) (hp : Function.Injective p)
     · rw [raw (q 1) (q 2) (inj.ne (by decide)), e4] <;> rfl
     · rw [raw (q 1) (q 3) (inj.ne (by decide)), e5] <;> rfl
     · rw [raw (q 1) (q 4) (inj.ne (by decide)), e6] <;> rfl
+  · intro i
+    let q := quads i
+    have inj : Function.Injective q := quartets_inj i
+    have hg := gram_at_scale p w ha scaled (q 0) (q 1) (q 2) (q 3)
+      (inj.ne (by decide)) (inj.ne (by decide)) (inj.ne (by decide))
+      (inj.ne (by decide)) (inj.ne (by decide)) (inj.ne (by decide))
+    change factor x (shape _ _ _ _ _ _) = 0
+    rw [← shape_eq]
+    exact hg
+
+theorem disprove_witness (f : Fin 10 → Bool) (x : ℝ) (hx : 0<x)
+    (noTwins : ∀ k, twins f k ≠ true) (zero : ∀ i, factor x (quadShape f i)=0)
+    (hw : witness f) : False := by
+  have atKind (s : Kind) (h : occurs f s) : constraint x s := by
+    obtain ⟨i,hi⟩ := h
+    simpa [hi] using constr_of_zero (quadShape f i) x hx (zero i)
+  rcases hw with ⟨k,hk⟩ | hOne | ⟨hQuad,hs⟩
+  · exact noTwins k hk
   · exact atKind .one hOne
   · have hq : x^2-4*x+1=0 := atKind .quad hQuad
     rcases hs with h | h | h
@@ -79,6 +83,15 @@ theorem no_five_pattern (p : Fin 5 → Plane) (hp : Function.Injective p)
       have he' : x=1/2 := by linarith
       rw [he'] at hq
       norm_num at hq
+
+/-- Six equal lengths already preclude a two-distance configuration on five sites. -/
+theorem no_five_pattern (p : Fin 5 → Plane) (hp : Function.Injective p)
+    (a b : ℝ) (ha : 0<a) (hb : 0<b) (f : Fin 10 → Bool)
+    (light : ((univ : Finset (Fin 10)).filter (fun k => f k = true)).card ≤ 4)
+    (lengths : ∀ k, dist (p (edgeAt k).1) (p (edgeAt k).2)^2 =
+      if f k then b else a) : False := by
+  obtain ⟨noTwins,zero⟩ := geometric_facts p hp a b ha f lengths
+  exact disprove_witness f (b/a) (div_pos hb ha) noTwins zero (exhaustive f light)
 
 end Erdos132.FiveColors
 
