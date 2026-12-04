@@ -1,0 +1,128 @@
+VERIFIED RESEARCH DECLARATIONS — ROOT REMAINS OPEN
+Worker: research/math-fleet/w48
+Source commit: 30e0c397d7cb7e795ddb15fb217b3af7a1d25964
+Registry checkout: 11978ba2c65c65b87f0594127d407432ffb7174a
+Upstream comparison: 8d5bc413b1bf65162cad4d10ebc62acbe4c46d10 (same root catalog, original R2 and FC pin)
+Formal Conjectures: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+GitHub Actions job: https://github.com/tharunekam/math-work/actions/runs/47445453949/job/145433990127
+Job conclusion: success
+Compile and audit command exit status: 0
+Research modules compiled: 12
+Printed axiom reports: 27 (programmatically checked against propext, Classical.choice, Quot.sound)
+Research compilation and audit diagnostics: zero errors, zero warnings
+Dependency command: lake build 'FormalConjectures.ErdosProblems.«41»'
+
+Exact stage and checker commands from the immutable workflow:
+set -euo pipefail
+export PATH="$HOME/.elan/bin:$PATH"
+src="$GITHUB_WORKSPACE/work/research/lefttosolve/Erdos41.erdos_41"
+stage="$RUNNER_TEMP/w48"
+mkdir -p "$stage/OMAReductions"
+cp "$src"/*.lean "$stage/"
+cp "$GITHUB_WORKSPACE/registry/reductions/Erdos41.erdos_41.R2.lean" "$stage/OMAReductions/R_Erdos41_erdos_41_R2.lean"
+export LEAN_PATH="$stage:$(lake env printenv LEAN_PATH)"
+leanbin=$(elan which lean)
+cd "$stage"
+result=0
+for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale; do
+  echo "Compiling $module"
+  sha256sum "$module.lean"
+  "$leanbin" -o "$module.olean" "$module.lean" || result=1
+done
+test "$result" -eq 0
+echo 'import CubicObstruction' > Audit.lean
+echo 'import FrequencySeparation' >> Audit.lean
+echo 'import GreedyRecursionFailure' >> Audit.lean
+echo 'import ResidueCollisions' >> Audit.lean
+echo 'import ResidueMoments' >> Audit.lean
+echo 'import ResidueEnergy' >> Audit.lean
+echo 'import DepthFive' >> Audit.lean
+echo 'import IntervalPacking' >> Audit.lean
+echo 'import SignedPacking' >> Audit.lean
+echo 'import Multiscale' >> Audit.lean
+echo '/-! Kernel axiom report for the Erdős 41 research lemmas. -/' >> Audit.lean
+echo '#print axioms Erdos41.DigitOmissions.equal_coefficients_of_congruent' >> Audit.lean
+echo '#print axioms Erdos41.PrefixSearch.infinite_iff_all_prefixes' >> Audit.lean
+echo '#print axioms Erdos41.OptimalParent.unique_five' >> Audit.lean
+echo '#print axioms Erdos41.OptimalParent.first_extension' >> Audit.lean
+echo '#print axioms Erdos41.OptimalParent.rival_six' >> Audit.lean
+echo '#print axioms Erdos41.ResidueCollisions.scaled_sixth_collision_count' >> Audit.lean
+echo '#print axioms Erdos41.ResidueCollisions.scaled_fourth_collision_count' >> Audit.lean
+echo '#print axioms Erdos41.ResidueCollisions.positive_residue_triple_count' >> Audit.lean
+echo '#print axioms Erdos41.ResidueCollisions.fourth_collision_count' >> Audit.lean
+echo '#print axioms Erdos41.ResidueEnergy.inverse_mass_refinement_bound' >> Audit.lean
+echo '#print axioms Erdos41.ResidueEnergy.support_collision_bound' >> Audit.lean
+echo '#print axioms Erdos41.PrefixSearch.depthFive_ratio_attained' >> Audit.lean
+echo '#print axioms Erdos41.PrefixSearch.no_depthFive_prefix' >> Audit.lean
+echo '#print axioms Erdos41.PrefixSearch.depthFive_ratio_bound' >> Audit.lean
+echo '#print axioms Erdos41.PrefixSearch.prefixExists_spec' >> Audit.lean
+echo '#print axioms Erdos41.PrefixSearch.root_iff_computable_deadline_obstruction' >> Audit.lean
+echo '#print axioms Erdos41.IntervalPacking.signed_interval_packing' >> Audit.lean
+echo '#print axioms Erdos41.IntervalPacking.enumeration_span' >> Audit.lean
+echo '#print axioms Erdos41.cubic_enumeration_translated_window' >> Audit.lean
+echo '#print axioms Erdos41.positive_differences_uniformly_sparse' >> Audit.lean
+echo '#print axioms Erdos41.no_brauer_in_positiveDifferences' >> Audit.lean
+echo '#print axioms Erdos41.PrefixSearch.root_iff_finite_deadline_obstruction' >> Audit.lean
+"$leanbin" Audit.lean | tee audit.log
+if grep -q 'sorryAx' audit.log; then exit 1; fi
+
+Complete compile/audit output after staging, with job timestamps removed:
+Compiling OMAReductions/R_Erdos41_erdos_41_R2
+488d7c17778008551943c92e2f38c6f9e98b0fb16307d51e1324fdaa3958a85f  OMAReductions/R_Erdos41_erdos_41_R2.lean
+Compiling PrefixCompactness
+5b35e9adc8db8b03d5ab59f5a25896e84bc15a5eb95a5549270f19810e6c3a7f  PrefixCompactness.lean
+Compiling DecidablePrefixes
+f7b0e87f96fda668eed8974e62c898d15266ffdbfe078c332990156eec66eda2  DecidablePrefixes.lean
+Compiling CubicObstruction
+2c98adbb3ce43df2f6615eb2a470d03b682b05a6ea7d2f08c47337d6fb3a4ba5  CubicObstruction.lean
+Compiling DepthFive
+8500ee1bad79277f862974fca9bf52b06a9bdff5b5f046136236969fcefd3124  DepthFive.lean
+Compiling GreedyRecursionFailure
+37c4dec716b81b0dcf3956239cfbd04ce6a5e6129869debb3c8c863ba67b4070  GreedyRecursionFailure.lean
+'Erdos41.OptimalParent.four_prefixes' does not depend on any axioms
+'Erdos41.OptimalParent.unique_five' does not depend on any axioms
+'Erdos41.OptimalParent.first_extension' does not depend on any axioms
+'Erdos41.OptimalParent.rival_six' does not depend on any axioms
+Compiling FrequencySeparation
+92d6985098c7c2f07c290668eceb381930dfc35aa45b1c32ecc36a936a591cec  FrequencySeparation.lean
+'Erdos41.DigitOmissions.equal_coefficients_of_congruent' depends on axioms: [propext, Quot.sound]
+Compiling SignedPacking
+4973def95f047230fefa3258168140f542395adb9195584d8d940e607fbb0420  SignedPacking.lean
+Compiling ResidueCollisions
+c008d7926f75898c1ee1939390095c5f4daf49f85607c7084b0b1473ffde475e  ResidueCollisions.lean
+Compiling ResidueMoments
+df06806f5b18c39f04d635f5489a7f3a6ab30cceddf801aca6170f30326bc270  ResidueMoments.lean
+Compiling ResidueEnergy
+d751e6c89f918e471ab0cfc0845119627c9ae9c7e624b5307504537d9ce88308  ResidueEnergy.lean
+Compiling IntervalPacking
+4080369661328c4b1fc44640af0a8bf4de49f8ac290b2b4c041c1d78fa04dd76  IntervalPacking.lean
+Compiling Multiscale
+af8c838142b5e8e7f6caaad108ef63c2dd2991c843ccba2c6e7ac0475f793024  Multiscale.lean
+'Erdos41.DigitOmissions.equal_coefficients_of_congruent' depends on axioms: [propext, Quot.sound]
+'Erdos41.PrefixSearch.infinite_iff_all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.OptimalParent.unique_five' does not depend on any axioms
+'Erdos41.OptimalParent.first_extension' does not depend on any axioms
+'Erdos41.OptimalParent.rival_six' does not depend on any axioms
+'Erdos41.ResidueCollisions.scaled_sixth_collision_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.ResidueCollisions.scaled_fourth_collision_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.ResidueCollisions.positive_residue_triple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.ResidueCollisions.fourth_collision_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.ResidueEnergy.inverse_mass_refinement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.ResidueEnergy.support_collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.PrefixSearch.depthFive_ratio_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.PrefixSearch.no_depthFive_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.PrefixSearch.depthFive_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.PrefixSearch.prefixExists_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.PrefixSearch.root_iff_computable_deadline_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos41.IntervalPacking.signed_interval_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.IntervalPacking.enumeration_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.cubic_enumeration_translated_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.positive_differences_uniformly_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.no_brauer_in_positiveDifferences' depends on axioms: [propext, Quot.sound]
+'Erdos41.PrefixSearch.root_iff_finite_deadline_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The root-equivalence declarations use type_of% on Erdos41.erdos_41 and do not rely on its unproved implementation. The theorem that excludes all cubic budgets remains to be proved.

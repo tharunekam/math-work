@@ -477,3 +477,11 @@ has frequencies in \([2^j,6\cdot 2^j)\); we use the fact that all underlying fre
 \]
 Taking a maximizing \(l\) gives \(K\le\sqrt{27}(\sum_j\|F_j\|_6^2)^{1/2}\), including the trivial case \(K=0\). Finitely many seed terms can be placed in their ordinary dyadic shells and absorbed in the constant.
 Thus the uniform weighted moment bound and shellwise uniqueness still allow the critical lower counting rate. Comparing the actual integer triple sums from different shells retains information these two properties discard.
+
+## An exact cross-block obstruction to investigate
+
+For a B₃ prefix \(P\) of size \(m\), define \(R(d)\) as the number of ordered quadruples \((u,v,x,y)\in P^4\) with \(u+v-x-y=d\). Pair-sum uniqueness gives \(R(0)=2m^2-m\). For \(d=b-a\ne0\) represented by \(a,b\in P\), equality of the multisets \(\{u,v,a\}=\{x,y,b\}\) forces the positive pair to be \(\{b,t\}\) and the negative pair to be \(\{a,t\}\). Counting orders separately for \(t=a,b\) gives exactly \(R(d)=4m-4\).
+
+For a nonzero \(d\) unrepresented by a pair difference in \(P\), no positive coordinate of a solution equals a negative coordinate. Hold \(u\) fixed and compare two solutions. The equality \(v+x'+y'=v'+x+y\) forces \(v=v'\) because \(v\ne x,y\), and then the two negative pairs agree as multisets. Thus \(R(d)\le2m\). For \(m\ge3\), the nonzero values with \(R(d)>2m\) are precisely the nonzero members of \(P-P\).
+
+Finally, the difference of two distinct later terms \(c,c'\notin P\) must satisfy \(R(c-c')=0\): a representation by a quadruple would equate two triples from \(A\) having different unique terms outside \(P\). Any attempt to extend a bounded-deadline prefix therefore has to fit all future differences into the zero set of its four-term correlation. The unresolved implication is whether a cubic lower counting rate forces some future difference into its positive set.
