@@ -8,6 +8,29 @@ square $m=n=k$. The radius is sharp, and the square's denominator does
 not cancel this zero: it lies strictly between its first two poles.
 No extrapolation to ranks without certificates is justified.
 
+| Rank | Sharp normalized radius (approximate) | Strict angular coefficients | Positive endpoint coefficients | Exact recurrence checks |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 | 1.0195353267109581 | 38,829 | 483 | [10,648](RANK7_WITNESS.json) |
+| 8 | 1.0144704231886266 | 90,972 | 840 | [24,389](RANK8_WITNESS.json) |
+| 9 | 1.0111524424697760 | 191,844 | 1,368 | [50,653](RANK9_WITNESS.json) |
+| 10 | 1.0088597691256491 | 372,645 | 2,115 | [97,336](RANK10_WITNESS.json) |
+
+The coefficient receipts are [rank 7](RANK7_SHARP_COEFFICIENTS.json),
+[rank 8](RANK8_SHARP_COEFFICIENTS.json), [rank 9](RANK9_SHARP_COEFFICIENTS_GMP.json)
+and [rank 10](RANK10_SHARP_COEFFICIENTS_GMP.json). Each records a polynomial
+and two exact rational isolating endpoints; the rounded radii in the table
+are for orientation only. Rank seven was also reproduced with the [GMP backend](RANK7_SHARP_COEFFICIENTS_GMP.json).
+
+A [separate verifier](independent_anchor_schur.py) recomputes the square
+and nonsquare anchor polynomials directly over the rationals using
+normalized pivots, without evaluating the bivariate family. It computes
+all four counts at the lower and upper isolating endpoints for each rank
+by integer Schur reduction, independently of the Routh test. Its
+[16 exact counts](ANCHOR_SCHUR_7_10.json) agree: both anchor boards have
+no zeros at or inside the lower radius; at the upper radius the square
+has exactly one interior zero, the nonsquare has none, and neither has a
+boundary zero. Run it with `python independent_anchor_schur.py`.
+
 The mathematical proof is the same as the rank-six circle argument.
 Here is a self-contained description to fix the precise meaning of each receipt.
 

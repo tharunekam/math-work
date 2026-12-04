@@ -50,7 +50,7 @@ def main():
  h=F(cert['initial_isolating_bracket'][1]);x=concrete(evalcoef(1,1),h,0)
  assert all(t['sign']==1 for t in x)
  y=concrete(evalcoef(0,0),h,1)
- # All polynomials in each dimension have degree <= 15; the grid is determining.
+ # Each input variable has degree <= d; the grid is determining.
  out={'exact_determining_grid_identities':(d+1)**3,'off_square_board':[k+1,k+1],
  'test_radius':str(h),'Routh_first_column_strictly_positive':True,'Routh_rational_digests':x,'square_exactly_one_zero':True,'square_Routh_first_column':y}
  Path(__file__).with_name(f'RANK{k}_WITNESS.json').write_text(json.dumps(out,indent=2)+'\n')
