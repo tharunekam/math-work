@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T21:12:38.222301+00:00",
+  "recorded_at_utc": "2026-12-04T21:35:32.311623+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -161,6 +161,26 @@
       "kind": "checkerboard_mixture_barrier",
       "result": "Recursive checkerboard mixtures of zero-defect pieces and regular below-half pieces have D\u22642^n n^(3/2)/8 whenever final density is at least half.",
       "verification": "Ordinary exact convex-average and degree-moment proof reviewed. Applies only to the specified construction class, not all star optima or extremizers."
+    },
+    {
+      "kind": "conditional_average_even_face_asymptotics_verified",
+      "result": "For an arbitrary family of cube subgraphs, the explicit hypothesis averageEvenFaces=o(n\u00b2) implies density tends to one half and the exact eventual strict upper edge bound.",
+      "verification": "Run47426699468 AverageAsymptotic.lean fully passed43 allowed-axiom audits;29 artifact checksums verified. The premise is not proved for arbitrary C4-free graphs."
+    },
+    {
+      "kind": "directional_curvature_half_density",
+      "result": "Direction-constant face curvature implies e\u2264(n+sqrt(n))2^n/4. More generally curvature variance \u03c7 yields density\u22641/2+1/(2sqrt(n))+0.5[\u03c7(1\u22121/n)/2]^(1/3); a fixed gap\u03b4 forces liminf\u03c7\u226516\u03b4\u00b3.",
+      "verification": "Ordinary signed-weight, pair-bias, two-Cauchy and cubic proof independently reviewed. Finite checker passes32832subset,110736weighted,8721pair-bias,11668threshold and2917cubic inequalities. Packet15 begins general weighted Lean formalization; no unrestricted extremizer \u03c7\u21920 bound is established."
+    },
+    {
+      "kind": "simultaneous_parity_complement_exchange",
+      "result": "Whole-star complements on one cube parity class are legal exactly for forward-closed sets in the adjacent-face implication graph that are independent in the empty-face graph; exact edge/energy changes and necessary global-optimality inequalities follow.",
+      "verification": "Ordinary proof reviewed; all60local parity cases,240full-gauge face cases,2902C4-free Q3 graphs and92864parity-flip cases checked. The necessary inequality is vacuous when all degrees exceed n/2; it does not prove the defect target."
+    },
+    {
+      "kind": "facet_cloning_obstruction_and_imbalance",
+      "result": "Exact two-facet optimization is e0+e1+\u03b1(H0\u2229H1). Global edge extremality implies each direction p_i\u22651/2 and |degree Fourier coefficient{i}|\u2264p_i\u22121/2. Literal cloning loses two edges in a regular global Q4 optimum.",
+      "verification": "Ordinary intersection-independence and clone comparison reviewed;3072independent-set masks checked in the explicit24-edge Q4 graph. Only first-order degree variation is controlled; no full variance reduction is claimed."
     }
   ],
   "verifier": {
@@ -168,7 +188,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "SupportBlock fully passed56audits in run13. Packet14 corrects the sole Function.comp_def elaboration issue in AverageAsymptotic,43audits. Root remains1sorry.",
+    "status": "Run14 fully passed the conditional asymptotic interface43audits. Packet15 checks weighted direction means and coordinate subsets,50audits. Root remains1sorry.",
     "official_checked": false,
     "attempts": [
       {
@@ -355,10 +375,23 @@
           "SupportBlock.lean": "Fully passed all56 requested audits.",
           "AverageAsymptotic.lean": "One elaboration error: composition versus lambda after sqrt/abs simplification. Entire failed file rejected."
         }
+      },
+      {
+        "run_id": 47426699468,
+        "commit": "0416eba931e846285ffeb3ea5c66c4f92a79137c",
+        "status": "exploratory_compile_passed",
+        "compile_exit_codes": [
+          0
+        ],
+        "allowed_axiom_audits": 43,
+        "artifact_id": 15890374806,
+        "artifact_zip_sha256": "a9afd5ee4a18aebbce4819e6773c09f251450dacf73a9809db8a07e1cbabc637",
+        "receipt_path": "receipts/run-47426699468",
+        "official_checked": false
       }
     ],
     "active_run": null,
-    "pending_request_sha256": "0e5143a8e5740d803fc4939b4f08a51ea89a306ba6c608a94486b91a27a90ca7"
+    "pending_request_sha256": "d215ac868a60c6203dd4a27b8f6f16913b6672ad14e87c90625ffbe35252579d"
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {
