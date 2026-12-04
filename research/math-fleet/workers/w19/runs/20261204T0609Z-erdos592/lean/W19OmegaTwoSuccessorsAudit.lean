@@ -1,0 +1,12 @@
+import W19OmegaTwoSuccessors
+#print axioms W19OmegaTwoSuccessors.fold_tupleOf
+#print axioms W19OmegaTwoSuccessors.all_tupleOf
+#print axioms W19OmegaTwoSuccessors.row_word_leaves
+#print axioms W19OmegaTwoSuccessors.row_leaves_mem
+#print axioms W19OmegaTwoSuccessors.tree_support
+#print axioms W19OmegaTwoSuccessors.tree_proper
+#print axioms W19OmegaTwoSuccessors.row_positions
+#print axioms W19OmegaTwoSuccessors.root_positions
+#print axioms W19OmegaTwoSuccessors.row_delta
+#print axioms W19OmegaTwoSuccessors.root_delta
+#print axioms W19OmegaTwoSuccessors.last_children_unused

@@ -1,0 +1,4 @@
+import W19TreeScheduleCertificate
+#print axioms W19TreeScheduleCertificate.compile
+#print axioms W19TreeScheduleCertificate.acceptsSchedule
+#print axioms W19TreeScheduleCertificate.triangle

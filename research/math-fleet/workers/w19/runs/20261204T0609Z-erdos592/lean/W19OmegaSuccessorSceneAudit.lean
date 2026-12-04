@@ -1,0 +1,15 @@
+import W19OmegaSuccessorScene
+#print axioms W19OmegaSuccessorScene.times_lt
+#print axioms W19OmegaSuccessorScene.op_leaves
+#print axioms W19OmegaSuccessorScene.op_support
+#print axioms W19OmegaSuccessorScene.op_proper
+#print axioms W19OmegaSuccessorScene.cut_tail
+#print axioms W19OmegaSuccessorScene.support_cut
+#print axioms W19OmegaSuccessorScene.pairwise_disjoint
+#print axioms W19OmegaSuccessorScene.root_band
+#print axioms W19OmegaSuccessorScene.child_band
+#print axioms W19OmegaSuccessorScene.root_before_all
+#print axioms W19OmegaSuccessorScene.child_before_all_its_leaves
+#print axioms W19OmegaSuccessorScene.leaves_before_later_child
+#print axioms W19OmegaSuccessorScene.row_sorted
+#print axioms W19OmegaSuccessorScene.after_limit_band
