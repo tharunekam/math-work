@@ -44,7 +44,7 @@ theorem three_quarters_defect_neg_one_iff (m : ℕ) (hm : Squarefree m) :
     norm_num [Nat.totient_prime Nat.prime_three]
 
 private theorem near_not_two_or_three (m : ℕ) (hm : Squarefree m)
-    (hnear : 2 * m < 3 * m.totient) : 2 ∤ m ∧ 3 ∤ m := by
+    (hnear : 2 * m < 3 * m.totient) : (¬ 2 ∣ m) ∧ (¬ 3 ∣ m) := by
   constructor
   · rintro ⟨n, rfl⟩
     have ht := Nat.totient_mul (Nat.coprime_of_squarefree_mul hm)
@@ -60,15 +60,15 @@ private theorem near_not_two_or_three (m : ℕ) (hm : Squarefree m)
     omega
 
 theorem three_quarters_squarefree_defects (m : ℕ) (hm : Squarefree m) :
-    (3 ∤ m → (m.totient % 3 = 0 ∨ m.totient % 3 = 1) ∧
+    ((¬ 3 ∣ m) → (m.totient % 3 = 0 ∨ m.totient % 3 = 1) ∧
       ((4 : ℤ) * m.totient - 3 * (m : ℤ)) % 3 ≠ 2) ∧
     ((4 : ℤ) * m.totient - 3 * (m : ℤ) = -1 ↔ m = 3) ∧
-    (2 * m < 3 * m.totient → Odd m ∧ 3 ∤ m ∧
-      ((3 : ℤ) ∤ (4 * (m.totient : ℤ) - 3 * (m : ℤ)) →
+    (2 * m < 3 * m.totient → Odd m ∧ (¬ 3 ∣ m) ∧
+      ((¬ (3 : ℤ) ∣ (4 * (m.totient : ℤ) - 3 * (m : ℤ))) →
         (4 * (m.totient : ℤ) - 3 * (m : ℤ)) % 6 = 1 ∧
         (4 * (m.totient : ℤ) - 3 * (m : ℤ) < 0 →
           4 * (m.totient : ℤ) - 3 * (m : ℤ) ≤ -5))) := by
-  have hres (h3 : 3 ∤ m) : ((4 : ℤ) * m.totient - 3 * (m : ℤ)) % 3 ≠ 2 := by
+  have hres (h3 : ¬ 3 ∣ m) : ((4 : ℤ) * m.totient - 3 * (m : ℤ)) % 3 ≠ 2 := by
     rcases squarefree_totient_mod_three m hm h3 with h | h <;> omega
   refine ⟨fun h3 => ⟨squarefree_totient_mod_three m hm h3, hres h3⟩,
     three_quarters_defect_neg_one_iff m hm, ?_⟩
