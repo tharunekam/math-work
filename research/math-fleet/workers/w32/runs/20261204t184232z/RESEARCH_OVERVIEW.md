@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated:2026-12-04T20:27:58Z.
+Updated:2026-12-04T20:33:00Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -11,16 +11,16 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt currently covers80 declarations at source commit0c7d0b76e36c3ccd82763b275adf009e7ad96d5e, source SHA25643226923ac68031945b3b20dcf499210039d648c5dddb39c3ce0b8dbda4663c2.
+The authoritative clean receipt covers106 declarations at source commit41dafa2e0ace1293a8d4ccbea763099b9066d859, source SHA256f6c5bcd50ce956a189ac8aac79d5368502dd760cb9f4a202c669429c8cd86be7.
 
-- Receipt and complete logs:[checks/run-47414683406](checks/run-47414683406/README.md).
+- Receipt and complete logs:[checks/run-47418382010](checks/run-47418382010/README.md).
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
 - Zero errors, zero warnings, empty stderr. Only propext,Classical.choice,Quot.sound.
 - Prime-field product-palette inequalities and split-coordinate squared-norm transfer.
 - Literal Elekes blocks: exact cardinalities m*s^2 and a linear-in-m*n cross-distance obstruction against their translates.
 - Positive rational crossed grids at an irrational scale: exact sizes, disjointness, and at least max(|X|^2,|Y|^2)>=|X||Y| cross distances.
 
-The current106-declaration source at41dafa2e0ace1293a8d4ccbea763099b9066d859 is undergoing a fresh check after the last product-projection substitution was replaced with equality transport. Its26 additional declarations include a four-point theorem for nonzero levels of nonarithmetic rational binary forms and the canonical Euclidean Gram-cloud bridge. They must not be treated as verified until a clean receipt is archived. Run10's rejected candidate and diagnostics are preserved separately.
+The four-point theorem for nonzero levels of nonarithmetic rational binary forms and its canonical Euclidean Gram-cloud bridge are kernel-verified. In particular, disjoint nonempty rational-coordinate clouds in a common nonarithmetic Euclidean lattice satisfy max(|A|,|B|)<=4*|crossDistanceSet A B|. Runs10 and11 remain archived as rejected candidates; run12 is the clean authority.
 
 ## Complete ordinary mathematical proofs, not Lean receipts
 
@@ -61,7 +61,7 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. Formalize the now-complete universal modular theorem: generic two-pin injection, unit-slice counts, projection reduction, and exponent descent. The ordinary proof is complete; the Lean proof is still in progress.
-3. Complete the pending106-declaration Lean check and archive the exact receipt. Maintain the distinction between verified helper statements and the unresolved root.
+3. Compile the next43 generic-ring two-pin, exact unit-fiber, and residue-slicing declarations. Maintain the distinction between verified helper statements and the unresolved root.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
