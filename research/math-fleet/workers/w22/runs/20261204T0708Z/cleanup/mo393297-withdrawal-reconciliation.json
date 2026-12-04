@@ -1,0 +1,254 @@
+{
+  "observed_at": "2026-12-04 07:14:17 UTC",
+  "task": "Read-only recovery and eligibility audit of historical mo-393297 packet",
+  "canonical_head": "82b358912c68906bd33f35f76a04e33fe0be2c9e",
+  "canonical_exact_path_observation": {
+    "command": "git ls-tree -r 82b3589 -- proofs/mo-393297.lean reductions/mo-393297.R1.lean statements/mo-393297.lean",
+    "exit_code": 0,
+    "stdout": "",
+    "meaning": "No exact root proof, selected R1 reduction, or statement at this snapshot; does not imply publication eligibility."
+  },
+  "ops": {
+    "head": "925ab05e9e76e8394272850dbf5a7f41936ee4e7",
+    "revision": 366,
+    "row": {
+      "checkpoint": {
+        "commit": "c741be2a2bcebe13c064137b4a2f6ef760470430",
+        "path": "research/math-fleet/workers/w03/STATE.json"
+      },
+      "expires_at": null,
+      "generation": 0,
+      "opened_at": "2026-12-03T23:26:38Z",
+      "phase": "work",
+      "run_id": null
+    }
+  },
+  "legacy": {
+    "head": "f2e4c0bc529f8de6b8302aa43f8db46d5960400d",
+    "revision": 1700,
+    "row": {
+      "generation": 1,
+      "lease": null,
+      "publish_intent": null,
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "4716b1f8a9327e962b46ac0ed1d2ce46ebac7258",
+            "kind": "exact_target_proof",
+            "path": "research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/proofs/mo-393297.lean",
+            "proof_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+            "target_id": "mo-393297"
+          },
+          "complete_checked_statement": true,
+          "complete_mathematical_problem": false,
+          "independent_review": {
+            "proof_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/4716b1f8a9327e962b46ac0ed1d2ce46ebac7258/research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/reviews/official-review.json",
+            "reviewer_id": "/root/full_proof_review",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/4716b1f8a9327e962b46ac0ed1d2ce46ebac7258/research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/KERNEL_RECEIPT.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "local_project_checker": {
+            "checker_revision": "f1a34071ad0657e6e699f9d8ecd1e800b7a765d5",
+            "prerequisite": "statements/mo-393297.lean",
+            "prerequisite_admitted": false,
+            "raw_verdict_ref": "https://github.com/tharunekam/math-work/blob/4716b1f8a9327e962b46ac0ed1d2ce46ebac7258/research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/official-run/check-IF8lh10F/verdict.json",
+            "verdict": "accepted"
+          },
+          "new_problem_solution_claimed": false,
+          "publication": {
+            "automatic_publication_authorized": false,
+            "correction_commit": "fd56654fddaeb34fd48d4ef97711f07373f92ada",
+            "earlier_full_counterexample_pr": 173392,
+            "original_statement_pr": 159007,
+            "proof_pr": null,
+            "public_correction_note": 1157449,
+            "status": "withdrawn_duplicate_prior_full_solution",
+            "upstream_merge": null
+          },
+          "report": "https://github.com/tharunekam/math-work/blob/fd56654fddaeb34fd48d4ef97711f07373f92ada/research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/PRIOR_WORK_CORRECTION.json"
+        },
+        "owner": "w03",
+        "stage": "kernel_checked",
+        "updated_at": "2026-12-03T23:26:38Z"
+      }
+    }
+  },
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "c741be2a2bcebe13c064137b4a2f6ef760470430",
+    "path": "research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/proofs/mo-393297.lean",
+    "git_blob": "37bf48d43daef8c74cee7d9381156e21fb172068",
+    "expected_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+    "text": "import OMAStatements.S_mo_393297\nimport Mathlib.Analysis.SpecialFunctions.SmoothTransition\nimport Mathlib.Analysis.Calculus.Deriv.Comp\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.MeasureTheory.Function.LpSeminorm.Basic\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Basic\n\n/-!\nComplete proof of the counterexample statement proposed by @marcusbuffett in\nlefttosolve2/open-math-agents#159007. Statement and scalar counterexample\ndirection credit: @marcusbuffett. Explicit smooth witnesses and formal proof\nprepared by the tharunekam w03 research lane.\n\nSource: https://mathoverflow.net/questions/393297\nScope: the displayed fixed-horizon estimate (T=4), not a corrected local theorem\nwith a sufficiently small selectable time horizon.\n-/\n\n/-!\nSmooth transport construction for https://mathoverflow.net/questions/393297.\n@marcusbuffett proposed the problem statement and the scalar counterexample\ndirection in PR159007.\n-/\n\nnamespace Mo393297Proof\n\nnoncomputable def input (t _x : ℝ) : ℝ := Real.smoothTransition t\n\nnoncomputable def output (t x : ℝ) : ℝ := 2 * Real.smoothTransition (t - x)\n\ntheorem transition_nonneg (t : ℝ) : 0 ≤ Real.smoothTransition t :=\n  Real.smoothTransition.nonneg t\n\ntheorem transition_le_one (t : ℝ) : Real.smoothTransition t ≤ 1 :=\n  Real.smoothTransition.le_one t\n\ntheorem transition_eq_zero {t : ℝ} (ht : t ≤ 0) : Real.smoothTransition t = 0 :=\n  Real.smoothTransition.zero_of_nonpos ht\n\ntheorem transition_eq_one {t : ℝ} (ht : 1 ≤ t) : Real.smoothTransition t = 1 :=\n  Real.smoothTransition.one_of_one_le ht\n\ntheorem input_nonneg (t x : ℝ) : 0 ≤ input t x := transition_nonneg t\n\ntheorem input_le_one (t x : ℝ) : input t x ≤ 1 := transition_le_one t\n\ntheorem input_eq_zero {t : ℝ} (ht : t ≤ 0) (x : ℝ) : input t x = 0 :=\n  transition_eq_zero ht\n\ntheorem input_eq_one {t : ℝ} (ht : 1 ≤ t) (x : ℝ) : input t x = 1 :=\n  transition_eq_one ht\n\ntheorem output_nonneg (t x : ℝ) : 0 ≤ output t x :=\n  mul_nonneg zero_le_two (transition_nonneg (t - x))\n\ntheorem output_le_two (t x : ℝ) : output t x ≤ 2 := by\n  simpa only [output, mul_one] using\n    mul_le_mul_of_nonneg_left (transition_le_one (t - x)) (show (0 : ℝ) ≤ 2 from zero_le_two)\n\ntheorem output_eq_zero {t x : ℝ} (h : t ≤ x) : output t x = 0 := by\n  simp only [output, transition_eq_zero (sub_nonpos.mpr h), mul_zero]\n\ntheorem output_eq_two {t x : ℝ} (h : 1 ≤ t - x) : output t x = 2 := by\n  simp only [output, transition_eq_one h, mul_one]\n\ntheorem contDiff_input :\n    ContDiff ℝ (↑(⊤ : ℕ∞)) (fun p : ℝ × ℝ => input p.1 p.2) :=\n  Real.smoothTransition.contDiff.comp contDiff_fst\n\ntheorem contDiff_output :\n    ContDiff ℝ (↑(⊤ : ℕ∞)) (fun p : ℝ × ℝ => output p.1 p.2) :=\n  contDiff_const.mul\n    (Real.smoothTransition.contDiff.comp (contDiff_fst.sub contDiff_snd))\n\ntheorem hasDerivAt_transition (t : ℝ) :\n    HasDerivAt Real.smoothTransition (deriv Real.smoothTransition t) t :=\n  ((Real.smoothTransition.contDiff (n := 1)).differentiable_one t).hasDerivAt\n\ntheorem hasDerivAt_output_time (t x : ℝ) :\n    HasDerivAt (fun s => output s x) (2 * deriv Real.smoothTransition (t - x)) t := by\n  have h := (hasDerivAt_transition (t - x)).comp t ((hasDerivAt_id t).sub_const x)\n  simpa only [output, Function.comp_apply, id_eq, mul_one] using! h.const_mul 2\n\ntheorem hasDerivAt_output_space (t x : ℝ) :\n    HasDerivAt (output t) (-(2 * deriv Real.smoothTransition (t - x))) x := by\n  have h := (hasDerivAt_transition (t - x)).comp x ((hasDerivAt_id x).const_sub t)\n  simpa only [output, Function.comp_apply, id_eq, mul_neg_one, mul_neg, mul_one] using!\n    h.const_mul 2\n\ntheorem transport (t x : ℝ) :\n    deriv (fun s => output s x) t + deriv (output t) x = 0 := by\n  rw [(hasDerivAt_output_time t x).deriv, (hasDerivAt_output_space t x).deriv]\n  exact add_neg_cancel _\n\ntheorem boundary (t : ℝ) : output t 0 = 2 * input t 1 := by\n  simp only [output, input, sub_zero]\n\ntheorem initial {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) : output 0 x = 0 :=\n  output_eq_zero hx.1\n\nend Mo393297Proof\n\n/-!\nIntegral estimates for MO393297.  Assemble after the unchanged pending statement\nby @marcusbuffett and the `Mo393297Proof.input` / `output` construction fragment.\nThis fragment contains no new statement admission and no claim of source novelty.\n-/\n\nnamespace Mo393297Proof\n\nopen MeasureTheory Set OMA.S_mo_393297\n\ntheorem spaceL2_input_eq_transition (t : ℝ) :\n    spaceL2 input t = Real.smoothTransition t := by\n  unfold spaceL2 input\n  rw [intervalIntegral.integral_const]\n  simp only [sub_zero, one_smul]\n  exact Real.sqrt_sq (Real.smoothTransition.nonneg t)\n\ntheorem spaceL2_input_nonneg (t : ℝ) : 0 ≤ spaceL2 input t := by\n  exact Real.sqrt_nonneg _\n\ntheorem spaceL2_input_le_one (t : ℝ) : spaceL2 input t ≤ 1 := by\n  rw [spaceL2_input_eq_transition]\n  exact Real.smoothTransition.le_one t\n\ntheorem spaceL2_input_eq_one {t : ℝ} (ht : 1 ≤ t) :\n    spaceL2 input t = 1 := by\n  rw [spaceL2_input_eq_transition]\n  exact Real.smoothTransition.one_of_one_le ht\n\ntheorem spaceL2_output_nonneg (t : ℝ) : 0 ≤ spaceL2 output t := by\n  exact Real.sqrt_nonneg _\n\ntheorem spaceL2_output_le_two (t : ℝ) : spaceL2 output t ≤ 2 := by\n  have hc : Continuous (fun x : ℝ => (output t x) ^ 2) := by\n    unfold output\n    exact (continuous_const.mul (Real.smoothTransition.continuous.comp\n      (continuous_const.sub continuous_id))).pow 2\n  change Real.sqrt (∫ x in (0 : ℝ)..1, (output t x) ^ 2) ≤ 2\n  apply Real.sqrt_le_iff.mpr\n  refine ⟨by norm_num, ?_⟩\n  calc\n    (∫ x in (0 : ℝ)..1, (output t x) ^ 2)\n        ≤ ∫ _ in (0 : ℝ)..1, (4 : ℝ) := by\n      apply intervalIntegral.integral_mono_on (by norm_num)\n        (hc.intervalIntegrable 0 1) intervalIntegrable_const\n      intro x _hx\n      have h0 := output_nonneg t x\n      have h2 := output_le_two t x\n      nlinarith\n    _ = (2 : ℝ) ^ 2 := by norm_num\n\ntheorem spaceL2_output_eq_two {t : ℝ} (ht : 2 ≤ t) :\n    spaceL2 output t = 2 := by\n  have hi : (∫ x in (0 : ℝ)..1, (output t x) ^ 2) = 4 := by\n    calc\n      (∫ x in (0 : ℝ)..1, (output t x) ^ 2)\n          = ∫ _ in (0 : ℝ)..1, (4 : ℝ) := by\n        apply intervalIntegral.integral_congr_Ioo_of_le (by norm_num)\n        intro x hx\n        have htx : 1 ≤ t - x := by linarith [hx.2]\n        simp only [output, Real.smoothTransition.one_of_one_le htx, mul_one]\n        norm_num\n      _ = 4 := by norm_num\n  change Real.sqrt (∫ x in (0 : ℝ)..1, (output t x) ^ 2) = 2\n  rw [hi]\n  convert Real.sqrt_sq (show (0 : ℝ) ≤ 2 by norm_num) using 1\n  norm_num\n\ntheorem boundaryL2_input_nonneg : 0 ≤ boundaryL2 input := by\n  exact Real.sqrt_nonneg _\n\ntheorem boundaryL2_input_le_two : boundaryL2 input ≤ 2 := by\n  have hc : Continuous (fun t : ℝ => (input t 1) ^ 2) := by\n    exact Real.smoothTransition.continuous.pow 2\n  change Real.sqrt (∫ t in (0 : ℝ)..4, (input t 1) ^ 2) ≤ 2\n  apply Real.sqrt_le_iff.mpr\n  refine ⟨by norm_num, ?_⟩\n  calc\n    (∫ t in (0 : ℝ)..4, (input t 1) ^ 2)\n        ≤ ∫ _ in (0 : ℝ)..4, (1 : ℝ) := by\n      apply intervalIntegral.integral_mono_on (by norm_num)\n        (hc.intervalIntegrable 0 4) intervalIntegrable_const\n      intro t _ht\n      have h0 := input_nonneg t 1\n      have h1 := input_le_one t 1\n      nlinarith\n    _ = (2 : ℝ) ^ 2 := by norm_num\n\ntheorem boundaryL2_output_nonneg : 0 ≤ boundaryL2 output := by\n  exact Real.sqrt_nonneg _\n\ntheorem two_le_boundaryL2_output : 2 ≤ boundaryL2 output := by\n  have hc : Continuous (fun t : ℝ => (output t 1) ^ 2) := by\n    unfold output\n    exact (continuous_const.mul (Real.smoothTransition.continuous.comp\n      (continuous_id.sub continuous_const))).pow 2\n  have hi : (∫ t in (2 : ℝ)..3, (output t 1) ^ 2) = 4 := by\n    calc\n      (∫ t in (2 : ℝ)..3, (output t 1) ^ 2)\n          = ∫ _ in (2 : ℝ)..3, (4 : ℝ) := by\n        apply intervalIntegral.integral_congr_Ioo_of_le (by norm_num)\n        intro t ht\n        have ht1 : 1 ≤ t - 1 := by linarith [ht.1]\n        simp only [output, Real.smoothTransition.one_of_one_le ht1, mul_one]\n        norm_num\n      _ = 4 := by norm_num\n  have hmono :\n      (∫ t in (2 : ℝ)..3, (output t 1) ^ 2)\n        ≤ ∫ t in (0 : ℝ)..4, (output t 1) ^ 2 := by\n    apply intervalIntegral.integral_mono_interval\n      (by norm_num) (by norm_num) (by norm_num)\n      (Filter.Eventually.of_forall (fun t : ℝ => sq_nonneg (output t 1)))\n      (hc.intervalIntegrable 0 4)\n  change 2 ≤ Real.sqrt (∫ t in (0 : ℝ)..4, (output t 1) ^ 2)\n  apply Real.le_sqrt_of_sq_le\n  calc\n    (2 : ℝ) ^ 2 = 4 := by norm_num\n    _ = ∫ t in (2 : ℝ)..3, (output t 1) ^ 2 := hi.symm\n    _ ≤ ∫ t in (0 : ℝ)..4, (output t 1) ^ 2 := hmono\n\nend Mo393297Proof\n\nnamespace Mo393297Proof\n\nopen MeasureTheory Set\n\n/-- A bounded nonnegative function attaining its bound on `(2,3)` has that\nessential supremum on `(0,4)`. The finite value is established before `toReal`.\n-/\ntheorem eLpNormEssSup_eq_of_plateau (f : ℝ → ℝ) (C : ℝ) (hC : 0 ≤ C)\n    (hf0 : ∀ t, 0 ≤ f t) (hfC : ∀ t, f t ≤ C)\n    (hplateau : ∀ t ∈ Ioo (2 : ℝ) 3, f t = C) :\n    eLpNormEssSup f (volume.restrict (Ioo (0 : ℝ) 4)) = ENNReal.ofReal C := by\n  apply le_antisymm\n  · apply eLpNormEssSup_le_of_ae_bound\n    refine Filter.Eventually.of_forall ?_\n    intro t\n    simpa only [Real.norm_eq_abs, abs_of_nonneg (hf0 t)] using hfC t\n  · have hsmall : volume.restrict (Ioo (2 : ℝ) 3) ≠ (0 : Measure ℝ) := by\n      rw [Ne, Measure.restrict_eq_zero, Real.volume_Ioo]\n      norm_num\n    have hae : f =ᵐ[volume.restrict (Ioo (2 : ℝ) 3)] (fun _ => C) := by\n      exact (ae_restrict_mem measurableSet_Ioo).mono (fun t ht => hplateau t ht)\n    have hvalue : eLpNormEssSup f (volume.restrict (Ioo (2 : ℝ) 3)) =\n        ENNReal.ofReal C := by\n      rw [eLpNormEssSup_congr_ae hae, eLpNormEssSup_const C hsmall]\n      rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg hC]\n    rw [← hvalue]\n    apply eLpNormEssSup_mono_measure\n    apply Measure.absolutelyContinuous_of_le\n    apply Measure.restrict_mono _ le_rfl\n    intro t ht\n    constructor <;> linarith [ht.1, ht.2]\n\ntheorem time_norm_eq_of_plateau (f : ℝ → ℝ) (C : ℝ) (hC : 0 ≤ C)\n    (hf0 : ∀ t, 0 ≤ f t) (hfC : ∀ t, f t ≤ C)\n    (hplateau : ∀ t ∈ Ioo (2 : ℝ) 3, f t = C) :\n    (eLpNormEssSup f (volume.restrict (Ioo (0 : ℝ) 4))).toReal = C := by\n  rw [eLpNormEssSup_eq_of_plateau f C hC hf0 hfC hplateau,\n    ENNReal.toReal_ofReal hC]\n\nend Mo393297Proof\n\nnamespace Mo393297Proof\n\nopen MeasureTheory Set OMA.S_mo_393297\n\ntheorem timeLInfSpaceL2_input : timeLInfSpaceL2 input = 1 := by\n  apply time_norm_eq_of_plateau (spaceL2 input) 1 (by norm_num)\n    spaceL2_input_nonneg spaceL2_input_le_one\n  intro t ht\n  exact spaceL2_input_eq_one (by linarith [ht.1])\n\ntheorem timeLInfSpaceL2_output : timeLInfSpaceL2 output = 2 := by\n  apply time_norm_eq_of_plateau (spaceL2 output) 2 (by norm_num)\n    spaceL2_output_nonneg spaceL2_output_le_two\n  intro t ht\n  exact spaceL2_output_eq_two (le_of_lt ht.1)\n\nend Mo393297Proof\n\nopen MeasureTheory Set OMA.S_mo_393297 Mo393297Proof\n\ntheorem OMA.solution : type_of% @OMA.S_mo_393297.main := by\n  refine ⟨output, input, contDiff_output, contDiff_input, ?_, ?_, ?_, ?_⟩\n  · intro t _ht x _hx\n    exact transport t x\n  · intro t _ht\n    exact boundary t\n  · intro x hx\n    exact initial hx\n  · intro M hM\n    rw [timeLInfSpaceL2_input, timeLInfSpaceL2_output]\n    have hi := mul_le_mul_of_nonneg_left boundaryL2_input_le_two (le_of_lt hM)\n    have ho := mul_le_mul_of_nonneg_left two_le_boundaryL2_output (le_of_lt hM)\n    nlinarith\n",
+    "verified_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+    "verified_git_blob": "37bf48d43daef8c74cee7d9381156e21fb172068",
+    "bytes": 11769,
+    "byte_identity_verified": true
+  },
+  "historical_prior_work_correction": {
+    "at": "2026-12-03T23:24:50.888367+00:00",
+    "target": "mo-393297",
+    "new_finding": "Earlier public complete counterexample filed in AndrewG179 batchPR173392 on Dec1; targetfiles rejected for priorstatementPR159007 precedence, while batchmergedotherfiles.",
+    "earlier_pr": 173392,
+    "earlier_head": "4f33e382f2a5a85d4f15982dc7b7333703315ad5",
+    "earlier_proof_url": "https://github.com/AndrewG179/open-math-agents/blob/4f33e382f2a5a85d4f15982dc7b7333703315ad5/proofs/mo-393297.lean",
+    "earlier_proof_dom_sha256": "381b84bad488dba2f6ddd8f5b71942775d6a2ab34fa849f0bb235d3981dd2442",
+    "ordinary_overlap_review": "earlier-batch-audit/review/REVIEW.md",
+    "decision": "withdraw duplicate whole-problem publication and first-solution claims; retain valid independently checked implementation as alternate supporting evidence",
+    "own_proof_still_kernel_and_local_official_accepted": true,
+    "own_proof_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+    "own_upstream_pr": null,
+    "own_upstream_merge": null,
+    "own_submission_branch_created": false,
+    "own_fork_proof_blob": "37bf48d43daef8c74cee7d9381156e21fb172068",
+    "fork_blob_status": "create returned timeout; subsequent exact blob readback equals checked source; no commit or branch created",
+    "current_statement_admission_not_claimed": true,
+    "scope_notice": "Distinct formal type or Lean implementation does not make a new solution of the source problem; prior pulse scales and extends to original K2T4 witness requirements."
+  },
+  "historical_kernel_receipt": {
+    "target_id": "mo-393297",
+    "verdict": "kernel_checked",
+    "created_at": "2026-12-03T23:01:57.637559+00:00",
+    "proof_path": "proofs/mo-393297.lean",
+    "proof_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+    "proof_theorem": "OMA.solution",
+    "statement": {
+      "path": "statements/mo-393297.lean",
+      "pr": 159007,
+      "author": "marcusbuffett",
+      "head": "048a5ca3e89f31a1ec1f3bb522c325a6bb61b26a",
+      "sha256": "0472095844ef0c1c448d1cf313bd755dcacd9353795db3971abde153f557b2e3",
+      "admitted": false
+    },
+    "lean_version": "4.33.1",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "exit_code": 0,
+    "statement_guard": true,
+    "guard_kind": [
+      "independent root-qualified expanded existential",
+      "root-qualified type_of% original main"
+    ],
+    "guard_sha256": "6c76f3aae362fc59e32bebe851819c82cf253bfe49c1c131ac88749f23b10719",
+    "sorry_ax": false,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "logs": {
+      "proof": "logs/full-proof-final.log",
+      "guard": "logs/exact-guard.log"
+    },
+    "compiler_receipts": [
+      {
+        "check": "full-proof-final",
+        "ended_at": "2026-12-03T23:00:36.761137+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 39.32166558800009,
+        "peak_child_rss_kib": 5245392,
+        "source_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+        "statement_sha256": "0472095844ef0c1c448d1cf313bd755dcacd9353795db3971abde153f557b2e3",
+        "guard_sha256": "6c76f3aae362fc59e32bebe851819c82cf253bfe49c1c131ac88749f23b10719"
+      },
+      {
+        "check": "exact-guard",
+        "ended_at": "2026-12-03T23:01:08.419124+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 31.64860694400022,
+        "peak_child_rss_kib": 5371180,
+        "source_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
+        "statement_sha256": "0472095844ef0c1c448d1cf313bd755dcacd9353795db3971abde153f557b2e3",
+        "guard_sha256": "6c76f3aae362fc59e32bebe851819c82cf253bfe49c1c131ac88749f23b10719"
+      }
+    ],
+    "official_checker_verdict": "pending",
+    "upstream_proof_pr": null,
+    "upstream_merge": null,
+    "scope": "Entire exact pending existential counterexample statement; no prize award or canonical acceptance claimed."
+  },
+  "historical_official_verdict": {
+    "file": "proofs/mo-393297.lean",
+    "type": "proof",
+    "problem": "mo-393297",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_393297",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_393297.main",
+    "decl": "OMA.S_mo_393297.main",
+    "prerequisite": "statements/mo-393297.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA_AUDIT_d15293f911e3c2e8002a38d1be5bd453\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "fresh_pr_metadata": [
+    {
+      "number": 159007,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/159007",
+      "head": "048a5ca3e89f31a1ec1f3bb522c325a6bb61b26a",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "f79767137b9afbdaa6649c3c1b251d29c2247e7f",
+      "author": "marcusbuffett",
+      "changed_file_count": 1,
+      "verified_exact_changed_paths": null
+    },
+    {
+      "number": 173392,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/173392",
+      "head": "4f33e382f2a5a85d4f15982dc7b7333703315ad5",
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-02T21:46:51Z",
+      "merge_commit_sha": "73663a96656e346404662f51389ae8acb2327f7f",
+      "author": "AndrewG179",
+      "changed_file_count": 196,
+      "verified_exact_changed_paths": null
+    },
+    {
+      "number": 188857,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/188857",
+      "head": "4d471335be3a52caa403e57d3e3d9c68e845cfe6",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "author": "bufoproover",
+      "changed_file_count": 150,
+      "verified_exact_changed_paths": [
+        "proofs/mo-393297.lean",
+        "statements/mo-393297.lean"
+      ]
+    }
+  ],
+  "changed_file_lookup_errors": [
+    159007,
+    173392
+  ],
+  "conclusion": {
+    "publishable": false,
+    "proposed_status": "BLOCKED_DUPLICATE_PRIOR_FULL_SOLUTION",
+    "reason": "The historical owner explicitly withdrew publication after finding AndrewG179's earlier full counterexample in PR173392; that batch merged other files but excluded this target for statement PR159007 precedence. Current statement PR159007 remains open and current batch PR188857 independently lists both exact proof and statement paths. Preserve source and historical acceptance evidence, do not create a duplicate proof submission or assign new mathematical credit.",
+    "guarded_registry_correction": "Root may reconcile the stale operations work row with the existing withdrawn legacy record using the unchanged planner and current CAS guards. This audit made no registry mutation."
+  },
+  "new_claims": 0,
+  "new_proofs": 0,
+  "new_checker_runs": 0,
+  "new_submissions": 0
+}
