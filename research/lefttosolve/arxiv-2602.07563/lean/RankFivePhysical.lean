@@ -33,8 +33,8 @@ integral written out explicitly. -/
 theorem literal_integral {m n : ℕ} (hm : 5 ≤ m) (hn : 5 ≤ n) (z : ℂ)
     (hz : ‖z‖ < ((m : ℝ)*n)/5) :
     (∫ a : Fin m → Fin n → ℝ in {a | ∀ i j, 0 ≤ a i j},
-      Complex.exp (z * ((sInf {v : ℝ | ∃ (row : Fin 5 ↪ Fin m) (col : Fin 5 ↪ Fin n),
-        v = ∑ i, a (row i) (col i)}) : ℂ) - ((∑ i, ∑ j, a i j : ℝ) : ℂ))) ≠ 0 :=
+      Complex.exp (z * Complex.ofReal (sInf {v : ℝ | ∃ (row : Fin 5 ↪ Fin m) (col : Fin 5 ↪ Fin n),
+        v = ∑ i, a (row i) (col i)}) - ((∑ i, ∑ j, a i j : ℝ) : ℂ))) ≠ 0 :=
   nonzero hm hn z hz
 
 end WastlundRankFivePhysical
