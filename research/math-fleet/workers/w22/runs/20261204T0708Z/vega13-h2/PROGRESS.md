@@ -121,3 +121,7 @@ Cell17Flat now combines the independently checked energy and capacities into a s
 ### Canonical graph indexing and eight shared-crown regions
 
 All indexed endpoint, indicator, neighbor and edge sums are now proved exact for the canonical graph, including the endpoint-margin theorem. Eight strengthened regions (2, 3, 10, 16, 17, 18, 19, 26) have separate externally checked short proofs using a single common graph support; their nine unique sparse linear certificates fit in 182 binary bytes. The portable archive contains the full independent arithmetic and graph replay.
+
+### Twenty-one replayed outer cells and shared kernel proof
+
+The updated portable delivery contains 21 distinct affine covers on the canonical threshold partition. Its source packets, compact integers, and exact independent decoding receipts reproduce 25 quadratic leaves in 49,296 raw bytes. Eleven cells remain open in this delivery. The generic proof connecting every needed integer check to an actual sparse half now passes Lean (source AffineLeafProgram).
