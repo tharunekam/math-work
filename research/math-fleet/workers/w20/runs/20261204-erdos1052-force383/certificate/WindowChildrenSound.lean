@@ -23,7 +23,6 @@ theorem windowChildren_sound (composite : ℕ → Bool)
     (sound : ∀ n, composite n = true → ¬ n.Prime) (seed : smallPureCheck composite = true)
     (s : State) (T : ℕ) (bs : List State) (pass : windowChildren composite s T = some bs) :
     Counterexample s → ∃ b ∈ bs, Counterexample b := by
-  classical
   rintro ⟨w⟩
   cases gate : stepGate s with
   | false => simp [windowChildren,gate] at pass
@@ -51,6 +50,7 @@ theorem windowChildren_sound (composite : ℕ → Bool)
       let swept := windowSweep (windowPrune s.need) windowTake (windowFinish s T (cutoff s))
         rows (windowStart s cap)
       have accepted : (if !test then none else if !distinct then none else swept) = some bs := by
+        dsimp only [test,basic,distinct,swept,win,m,tm,f,rows,windowPrepared,windowStart,cap]
         simpa only [windowChildren,gate,Bool.not_true,Bool.false_eq_true,↓reduceIte,live] using pass
       cases ok : test with
       | false => simp [ok] at accepted
@@ -60,7 +60,9 @@ theorem windowChildren_sound (composite : ℕ → Bool)
         | true =>
           have sweep_ok : swept = some bs := by simpa only [ok,du,Bool.not_true,
             Bool.false_eq_true,↓reduceIte] using accepted
-          have valid := Bool.and_eq_true.mp ok
+          have valid : basic = true ∧
+              (decide (T < 2*m) || windowParentChecks composite s T m) = true := by
+            simpa only [test,Bool.and_eq_true] using ok
           have bounds : 3 < T ∧ m < T ∧ T ≤ cutoff s + 1 ∧
               s.exponent + (win.map Choice.dyadicExponent).sum ≤ huge :=
             of_decide_eq_true valid.1
@@ -75,7 +77,9 @@ theorem windowChildren_sound (composite : ℕ → Bool)
             omega
           let E := FleetTerminalWindow.window w.support T
           have terminal : ∀ r ∈ E, ∀ q ∈ w.support, ¬q ∣ r+1 := by
-            rcases Bool.or_eq_true.mp valid.2 with width | parent
+            have alternatives : decide (T < 2*m) = true ∨ windowParentChecks composite s T m = true := by
+              simpa only [Bool.or_eq_true] using valid.2
+            rcases alternatives with width | parent
             · exact FleetTerminalWindow.all_terminal w.support m T w.primes_three floor
                 (of_decide_eq_true width)
             · exact w.window_terminal_of_checks composite sound gate T m bounds.2.2.1 floor parent

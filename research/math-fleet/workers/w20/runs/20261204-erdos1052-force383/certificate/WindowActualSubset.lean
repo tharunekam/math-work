@@ -25,10 +25,12 @@ theorem Witness.window_finish_actual {s : State} (w : Witness s)
     cases h : acc.selected.isEmpty && decide (cutoff s < T) with
     | false => rfl
     | true =>
-      obtain ⟨empty,above⟩ := Bool.and_eq_true.mp h
+      have both : acc.selected.isEmpty = true ∧ decide (cutoff s < T) = true := by
+        simpa only [Bool.and_eq_true] using h
+      obtain ⟨empty,above⟩ := both
       obtain ⟨q,hq⟩ := w.window_nonempty_of_cutoff T need (of_decide_eq_true above)
       have qxs : q ∈ xs := by
-        have qt : q ∈ xs.toFinset := represented.symm ▸ hq
+        have qt : q ∈ xs.toFinset := by rw [represented]; exact hq
         simpa using qt
       rw [sel] at empty
       cases xs <;> simp_all
@@ -50,7 +52,8 @@ theorem Witness.window_finish_actual {s : State} (w : Witness s)
       intro q hq
       rw [sel] at hq
       have member : q ∈ xs.toFinset := by simpa using hq
-      exact represented ▸ member
+      change q ∈ FleetTerminalWindow.window w.support T
+      rwa [represented] at member
     have origin : ∀ q ∈ acc.selected ++ rest, q ∈ s.tokens ∨ q ∈ w.support := by
       intro q hq
       rcases List.mem_append.mp hq with h | h
