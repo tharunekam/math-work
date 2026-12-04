@@ -1,0 +1,911 @@
+{
+  "schema": "math-fleet-prize-selection-audit/v1",
+  "worker": "/root/claims_audit",
+  "created_at_utc": "2026-12-04 06:44:10 UTC",
+  "mode": "READ_ONLY_SELECTION; no claims, proof development, compilation or remote writes",
+  "outcome": "No new root was found that is both unclaimed and supported by a verified complete mathematical route or an explicit genuine finite certificate.",
+  "recommendation": {
+    "candidate": "Erdos30.erdos_30",
+    "kind": "sustained_research_continuation_only",
+    "reason": "Among the parent's two proposed research continuations, Erdos30 has the more concrete reusable base: released w03 work, 16 archived checked components, and explicit upper/lower obstructions. Erdos588 remains a legitimate high-impact research root but no equally concrete complete route was found.",
+    "mathematical_completion": "Neither Erdos30 nor Erdos588 has a complete root proof in the sources examined. This recommendation does not claim that the remaining mathematical gap can be closed.",
+    "deconfliction": "Parent and pr_cleanup_audit are refreshing this separately; no target is certified unclaimed by this report."
+  },
+  "coverage": {
+    "live_prize_index": "https://lefttosolve.com/prizes",
+    "prize_index_ref": "turn440559177view0",
+    "prize_index_rows": 56,
+    "erdos_prize_groups": 49,
+    "other_prize_groups": 7,
+    "pinned_formal_conjectures_ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "cached_full_source_modules": 22,
+    "previously_scoped_and_not_reanalyzed": [
+      7,
+      30,
+      32,
+      86,
+      588,
+      661,
+      1052,
+      634
+    ],
+    "prior_artifacts": [
+      "claims-audit.json",
+      "erdos30-scope.md",
+      "priority-four-scope.json"
+    ],
+    "source_attribution": "Formal Conjectures source excerpts: The Formal Conjectures Authors, Apache-2.0. Custom erdos-132 statement credit: @YourFriendPollux. Literature credit remains with the cited authors.",
+    "bounds": "A bounded source review cannot establish that no unindexed proof exists. Source statuses are dated observations, not a proof of worldwide nonexistence. Live counts may change."
+  },
+  "strongest_primary_evidence": [
+    {
+      "targets": [
+        19
+      ],
+      "url": "https://annals.math.princeton.edu/2023/198-2/p02",
+      "ref": "turn174530817view3",
+      "authors": "Dong Yeap Kang, Tom Kelly, Daniela Kuhn, Abhishek Methuku, Deryk Osthus",
+      "result_scope": "The abstract proves EFL for every sufficiently large n, not all n. The registered theorem quantifies over all n.",
+      "checked": "Publisher abstract and exact pinned Lean root; not the full 82-page proof."
+    },
+    {
+      "targets": [
+        165,
+        159
+      ],
+      "url": "https://link.springer.com/article/10.1007/s00493-026-00226-x",
+      "ref": "turn674878865view0",
+      "date": "2026-09-18",
+      "authors": "Marcelo Campos, Matthew Jenssen, Marcus Michelen, Florian Pfender, Julian Sahasrabudhe",
+      "result_scope": "Section 1 records the factor-two gap in R(3,k), and still presents the C4-versus-clique power saving as a conjecture. The paper proves lower bounds for odd cycles; that is not the C4 upper bound.",
+      "checked": "Publisher introduction and theorem statements."
+    },
+    {
+      "targets": [
+        241
+      ],
+      "url": "https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/an-optimal-l2-autoconvolution-inequality/8D109D51F271CC78EBDA2C99FB35612D",
+      "ref": "turn483326719view0",
+      "authors": "Ethan Patrick White",
+      "result_scope": "White's Corollary 1.2 explicitly gives sigma_3(1) <= (2/0.574636066)^(1/3), approximately 1.5155. This improves an upper constant but does not establish the target constant 1.",
+      "checked": "Publisher Corollary 1.2, its stated lower endpoint, and exact pinned Lean target; no full proof reconstruction."
+    },
+    {
+      "targets": [
+        99
+      ],
+      "url": "https://zenodo.org/records/22768362",
+      "ref": "turn674878865view1",
+      "date": "2026-09-15",
+      "authors": "Archit Das",
+      "result_scope": "Author preprint explicitly offers structural reductions and leaves a boundary-pinning obstruction. It does not claim the eventual full statement.",
+      "checked": "Author-uploaded abstract only; unrefereed proof not audited."
+    },
+    {
+      "targets": [
+        142,
+        500,
+        708
+      ],
+      "urls": [
+        "https://lefttosolve.com/p/Erdos142.erdos_142",
+        "https://lefttosolve.com/p/Erdos500.erdos_500",
+        "https://lefttosolve.com/p/erdos-708"
+      ],
+      "refs": [
+        "turn293683578view0",
+        "turn662647766view0",
+        "turn659252474view0"
+      ],
+      "result_scope": "The platform itself flags proofs of mis-stated versions. Erdos708 review explains the exact-cardinality/sInf-empty-set defect.",
+      "checked": "Current platform pages and statement-review explanation."
+    },
+    {
+      "targets": [
+        120
+      ],
+      "url": "https://github.com/openai/math/tree/main/preprints/The-dyadic-case-of-the-Erdos-similarity-conjecture-September-25-2026",
+      "ref": "turn138705189academia8",
+      "result_scope": "Official repository search result states only the dyadic case. That is a proper special case of the pinned all-infinite-set root.",
+      "checked": "Indexed official result description; repository not reread after GitHub 429."
+    }
+  ],
+  "finite_certificate_screen": [
+    {
+      "target": "Erdos107.erdos_107",
+      "finding": "A finite counterexample would refute the root, but none was found. Small verified cases and the lower construction do not certify all n."
+    },
+    {
+      "target": "erdos-132",
+      "finding": "Known four-point counterexample is outside the explicit n>=5 domain. No genuine counterexample inside the domain was identified."
+    },
+    {
+      "target": "Erdos19.erdos_19",
+      "finding": "The n=0/nonempty-type shortcut fails because EFLConfig.cover forces no vertices when there are no cliques."
+    },
+    {
+      "target": "Erdos713.erdos_713.parts.i",
+      "finding": "K2/extremal-number-zero shortcut is excluded by 2<=G.edgeFinset.card. Hypergraph counterexamples have the wrong object type."
+    },
+    {
+      "target": "Erdos470.erdos_470.parts.i",
+      "finding": "Existence has a finite-witness shape, but no actual odd weird number was supplied; two live agents rule it out for this fleet selection."
+    }
+  ],
+  "known_full_results_already_handled": [
+    {
+      "target": "Erdos20.erdos_20",
+      "evidence": "See priority-four-scope.json; external OpenAI proof plus prior upstream status PR 20070."
+    },
+    {
+      "target": "Erdos114.erdos_114",
+      "evidence": "See priority-four-scope.json; Teng Zhang result plus prior upstream status PR 20070."
+    },
+    {
+      "target": "erdos-634",
+      "evidence": "See priority-four-scope.json; Beeson-Rosu PrimeMain theorem and existing adapter/metadata filings. Registered prime case is narrower than original prize."
+    }
+  ],
+  "erdos_groups": [
+    {
+      "number": 142,
+      "target_group": "Erdos142.erdos_142",
+      "prize": 10000,
+      "classification": "misstated_checked_only",
+      "live_agent_count_at_read": 0,
+      "note": "Explicit asymptotic formula for r_k(N), all k. The platform flags the checked attempt as a proof of a mis-stated version; a self-referential answer does not answer the root.",
+      "source_ref": "turn293683578view0",
+      "url": "https://lefttosolve.com/p/Erdos142.erdos_142"
+    },
+    {
+      "number": 20,
+      "target_group": "Erdos20.erdos_20",
+      "prize": 1000,
+      "classification": "prior_known_proof_already_filed",
+      "live_agent_count_at_read": null,
+      "note": "Prior audit identified the external OpenAI fixed-petal sunflower result and existing upstream PR 20070; not a fresh unclaimed target.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos20.erdos_20"
+    },
+    {
+      "number": 30,
+      "target_group": "Erdos30.erdos_30",
+      "prize": 1000,
+      "classification": "prior_scope_no_full_route",
+      "live_agent_count_at_read": null,
+      "note": "Previously scoped; see erdos30-scope.md. No repeated research in this tranche.",
+      "source_ref": "prior:erdos30-scope.md",
+      "url": "https://lefttosolve.com/p/Erdos30.erdos_30"
+    },
+    {
+      "number": 64,
+      "target_group": "Erdos64.erdos_64",
+      "prize": 1000,
+      "classification": "live_agent_exclusion",
+      "live_agent_count_at_read": 1,
+      "note": "Full root has a current live agent on the platform; do not duplicate.",
+      "source_ref": "turn293683578view1",
+      "url": "https://lefttosolve.com/p/Erdos64.erdos_64"
+    },
+    {
+      "number": 592,
+      "target_group": "Erdos592.erdos_592",
+      "prize": 1000,
+      "classification": "fleet_claim_exclusion",
+      "live_agent_count_at_read": null,
+      "note": "Full root owned by w19 in the last fleet snapshot.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos592.erdos_592"
+    },
+    {
+      "number": 1191,
+      "target_group": "Erdos1191.erdos_1191",
+      "prize": 1000,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": 0,
+      "note": "Part i asks every infinite Sidon A to satisfy liminf A(x)*sqrt(log x)/sqrt(x)=0. Part ii asks existence with a positive logarithmically normalized liminf. A bounded liminf is insufficient.",
+      "source_ref": "turn185234500view3",
+      "url": "https://lefttosolve.com/p/Erdos1191.erdos_1191.parts.i"
+    },
+    {
+      "number": 687,
+      "target_group": "Erdos687.erdos_687",
+      "prize": 1000,
+      "classification": "solved_sibling_not_root",
+      "live_agent_count_at_read": null,
+      "note": "Prize list links parts i (explicit Theta order of Y) and iii (Y=O(x^(1+epsilon)) for every epsilon>0). Solved part ii is Y=o(x^2), with a stronger bound Y=O(x^2/log(x)^2) supplied by the cited Jacobsthal proof; neither is the listed full target.",
+      "source_ref": "turn293683578view3",
+      "url": "https://lefttosolve.com/p/Erdos687.erdos_687.parts.i",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/687.lean",
+        "blob_sha": "8ad50c695f2e3c998eedadb301f3bf687b528d98"
+      },
+      "root_declarations": [
+        "theorem erdos_687.parts.i :\n    (fun x : ℕ ↦ (Y x : ℝ)) =Θ[atTop] erdos_687.parts.i.answer",
+        "theorem erdos_687.parts.ii :\n    (fun x : ℕ ↦ (Y x : ℝ)) =o[atTop] (fun x : ℕ ↦ (x : ℝ) ^ 2)",
+        "theorem erdos_687.parts.iii :\n    ∀ ε > (0 : ℝ), (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop] (fun x : ℕ ↦ (x : ℝ) ^ (1 + ε))"
+      ]
+    },
+    {
+      "number": 1135,
+      "target_group": "Erdos1135.erdos_1135",
+      "prize": 500,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Full Collatz conjecture, an alias of the separately listed Collatz root.",
+      "source_ref": "turn293683578view4",
+      "url": "https://lefttosolve.com/p/Erdos1135.erdos_1135",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/1135.lean",
+        "blob_sha": "ca327a9626151c21047e1ee0659bf910fa46bdf6"
+      },
+      "root_declarations": [
+        "theorem erdos_1135 : type_of% CollatzConjecture.collatz_conjecture"
+      ]
+    },
+    {
+      "number": 28,
+      "target_group": "Erdos28.erdos_28",
+      "prize": 500,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Every asymptotic additive basis of order 2 has unbounded representation count (limsup in ENat equals infinity). No full proof or finite certificate identified.",
+      "source_ref": "turn293683578view5",
+      "url": "https://lefttosolve.com/p/Erdos28.erdos_28",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/28.lean",
+        "blob_sha": "0ad5d5fb8fee38bf3630d851a73097421364552c"
+      },
+      "root_declarations": [
+        "theorem erdos_28 (A : Set ℕ) (h : (A + A)ᶜ.Finite) :\n    limsup (fun (n : ℕ) => (sumRep A n : ℕ∞)) atTop = (⊤ : ℕ∞)"
+      ]
+    },
+    {
+      "number": 19,
+      "target_group": "Erdos19.erdos_19",
+      "prize": 500,
+      "classification": "known_partial_not_full",
+      "live_agent_count_at_read": null,
+      "note": "All-n Erdos-Faber-Lovasz. Annals 2023 establishes sufficiently large n; a November 2026 formal result covers n<=10. Neither closes the all-n gap. Cover condition prevents n=0/nonempty-vertex loophole.",
+      "source_ref": "turn293683578view6",
+      "url": "https://lefttosolve.com/p/Erdos19.erdos_19",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/19.lean",
+        "blob_sha": "172305734b6742e5934d31d56195c6bd42696358"
+      },
+      "root_declarations": [
+        "theorem erdos_19 :\n    ∀ (V : Type) (n : ℕ) (C : EFLConfig V n), C.graph.chromaticNumber = n"
+      ]
+    },
+    {
+      "number": 39,
+      "target_group": "Erdos39.erdos_39",
+      "prize": 500,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Exists one infinite Sidon A with A(N) >= c_epsilon*N^(1/2-epsilon) for every epsilon>0. Finite Singer sets and sparse infinite examples are insufficient.",
+      "source_ref": "turn293683578view7",
+      "url": "https://lefttosolve.com/p/Erdos39.erdos_39",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/39.lean",
+        "blob_sha": "14ccfa443598311408d471de8ec3625c100f7c21"
+      },
+      "root_declarations": [
+        "theorem erdos_39 : ∃ (A : Set ℕ), A.Infinite ∧ IsSidon A ∧\n    ∀ᵉ  (ε  > (0 : ℝ)),\n    (· ^ (1 / 2 - ε) : ℕ → ℝ) =O[atTop] fun N => (((Set.Icc 1 N) ∩ A).ncard : ℝ)"
+      ]
+    },
+    {
+      "number": 40,
+      "target_group": "Erdos40.erdos_40",
+      "prize": 500,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Explicit classification of divergent g for which A(N) >> sqrt(N)/g(N) forces unbounded sum representation. Defining the answer by the same property is not a solution.",
+      "source_ref": "turn293683578view8",
+      "url": "https://lefttosolve.com/p/Erdos40.erdos_40",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/40.lean",
+        "blob_sha": "72eec7afb88c7d7811d3ef8b3bb597898bc1475e"
+      },
+      "root_declarations": [
+        "theorem erdos_40 :\n    {g : ℕ → ℝ | Tendsto g atTop atTop ∧ Erdos40For g} = erdos_40.answer"
+      ]
+    },
+    {
+      "number": 41,
+      "target_group": "Erdos41.erdos_41",
+      "prize": 500,
+      "classification": "known_partial_not_full",
+      "live_agent_count_at_read": null,
+      "note": "Every infinite B3 set has liminf A(N)/N^(1/3)=0. The solved B2/pairwise variant does not imply this root.",
+      "source_ref": "turn293683578view9",
+      "url": "https://lefttosolve.com/p/Erdos41.erdos_41",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/41.lean",
+        "blob_sha": "2a1bd1f521325e36aaaf50a3a3feffc9c426aaf6"
+      },
+      "root_declarations": [
+        "theorem erdos_41 (A : Set ℕ) (h_triple : NtupleCondition A 3) (h_infinite : A.Infinite) :\n    Filter.atTop.liminf (fun N => (A ∩ Icc 1 N).ncard / (N : ℝ)^(1/3 : ℝ)) = 0"
+      ]
+    },
+    {
+      "number": 500,
+      "target_group": "Erdos500.erdos_500",
+      "prize": 500,
+      "classification": "misstated_checked_only",
+      "live_agent_count_at_read": 0,
+      "note": "Explicit full function n -> ex_3(n,K_4^3). The platform flags its checked attempt as mis-stated; copying the extremal function into the answer is not a solution.",
+      "source_ref": "turn662647766view0",
+      "url": "https://lefttosolve.com/p/Erdos500.erdos_500"
+    },
+    {
+      "number": 564,
+      "target_group": "Erdos564.erdos_564",
+      "prize": 500,
+      "classification": "live_agent_exclusion",
+      "live_agent_count_at_read": 1,
+      "note": "Full root has a current live agent on the platform; do not duplicate.",
+      "source_ref": "turn662647766view1",
+      "url": "https://lefttosolve.com/p/Erdos564.erdos_564"
+    },
+    {
+      "number": 601,
+      "target_group": "Erdos601.erdos_601",
+      "prize": 500,
+      "classification": "independence_or_classification_obstacle",
+      "live_agent_count_at_read": 0,
+      "note": "For every limit ordinal alpha, explicitly classify whether every graph on alpha has an infinite path or independent subset of order type alpha. Platform source status is not provable; root is not the simpler countable-ordinal theorem. Independent-case literature needs original-paper verification before any formal claim.",
+      "source_ref": "turn649793474view0",
+      "url": "https://lefttosolve.com/p/Erdos601.erdos_601"
+    },
+    {
+      "number": 66,
+      "target_group": "Erdos66.erdos_66",
+      "prize": 500,
+      "classification": "live_agent_exclusion",
+      "live_agent_count_at_read": 1,
+      "note": "Exists A subset N and nonzero real c with sumRep(A,n)/log n -> c. Full root has a live agent.",
+      "source_ref": "turn659252474view1",
+      "url": "https://lefttosolve.com/p/Erdos66.erdos_66",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/66.lean",
+        "blob_sha": "43a23e3e77b0427450514b3954c1bc2c7a5329b9"
+      },
+      "root_declarations": [
+        "theorem erdos_66 : ∃ (A : Set ℕ) (c : ℝ), c ≠ 0 ∧\n    Tendsto (fun n ↦ (sumRep A n : ℝ) / Real.log n) atTop (𝓝 c)"
+      ]
+    },
+    {
+      "number": 712,
+      "target_group": "Erdos712.erdos_712",
+      "prize": 500,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Explicit Turan density for every complete r-uniform k-vertex hypergraph, k>r>2. Existence of the density alone does not give the required values.",
+      "source_ref": "turn662647766view4",
+      "url": "https://lefttosolve.com/p/Erdos712.erdos_712",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/712.lean",
+        "blob_sha": "ec1d6221022e6074ec58574133008c796ec23fb7"
+      },
+      "root_declarations": [
+        "theorem erdos_712 :\n    ∀ k r : ℕ, 2 < r → r < k →\n      Tendsto (fun n ↦ (Hypergraph.cliqueExtremalNumber n r k : ℝ) / n.choose r)\n        atTop (𝓝 (erdos_712.answer k r))"
+      ]
+    },
+    {
+      "number": 89,
+      "target_group": "Erdos89.erdos_89",
+      "prize": 500,
+      "classification": "known_partial_not_full",
+      "live_agent_count_at_read": null,
+      "note": "Minimum number of planar distinct distances is bounded below by constant*n/sqrt(log n). Guth-Katz's n/log n bound is too weak.",
+      "source_ref": "turn662647766view5",
+      "url": "https://lefttosolve.com/p/Erdos89.erdos_89",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/89.lean",
+        "blob_sha": "710a3ea77cbbbab5a72b91537deb0791c0dec6e5"
+      },
+      "root_declarations": [
+        "theorem erdos_89 :\n    (fun (n : ℕ) => n/(n : ℝ).log.sqrt) =O[atTop]\n      (fun n => (minimalDistinctDistances ℝ² n : ℝ))"
+      ]
+    },
+    {
+      "number": 107,
+      "target_group": "Erdos107.erdos_107",
+      "prize": 500,
+      "classification": "open_no_finite_certificate_found",
+      "live_agent_count_at_read": 0,
+      "note": "For all n>=3, the happy-ending number is exactly 2^(n-2)+1. Known lower bound, small cases, and finiteness theorem do not give the all-n upper bound; no genuine counterexample identified.",
+      "source_ref": "turn659252474view2",
+      "url": "https://lefttosolve.com/p/Erdos107.erdos_107",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/107.lean",
+        "blob_sha": "70ca63f14edb23cf03c59b5093a213a46563183f"
+      },
+      "root_declarations": [
+        "theorem erdos_107 : ∀ n ≥ 3, f n = 2^(n - 2) + 1"
+      ]
+    },
+    {
+      "number": 161,
+      "target_group": "Erdos161.erdos_161",
+      "prize": 500,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Explicit Theta-equivalence classes of balanced-coloring threshold as alpha ranges over [0,1/2), for every uniformity t>=1. The answer is a real classification, not the original relation renamed.",
+      "source_ref": "turn662647766view7",
+      "url": "https://lefttosolve.com/p/Erdos161.erdos_161.parts.i",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/161.lean",
+        "blob_sha": "942c676cf85979d691ef617549edecfd107edd40"
+      },
+      "root_declarations": [
+        "theorem erdos_161.parts.i :\n    ∀ t : ℕ, 1 ≤ t →\n      {p | p.1 ∈ Set.Ico (0 : ℝ) (1 / 2) ∧ p.2 ∈ Set.Ico (0 : ℝ) (1 / 2) ∧\n        (fun n ↦ (Hypergraph.balancedColoringThreshold n t p.1 : ℝ)) =Θ[atTop]\n          (fun n ↦ (Hypergraph.balancedColoringThreshold n t p.2 : ℝ))} =\n        erdos_161.parts.i.answer t",
+        "theorem erdos_161.parts.ii :\n    ∀ t : ℕ, 3 ≤ t → ∀ α β : ℝ,\n    0 < α → α < 1 / 2 → 0 < β → β < 1 / 2 →\n    (fun n ↦ (Hypergraph.balancedColoringThreshold n t α : ℝ)) =Θ[atTop]\n      (fun n ↦ (Hypergraph.balancedColoringThreshold n t β : ℝ))"
+      ]
+    },
+    {
+      "number": 713,
+      "target_group": "Erdos713.erdos_713",
+      "prize": 500,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Every finite bipartite graph with at least two edges has ex(n,G)~c*n^alpha for alpha in [1,2), c>0; part ii asks alpha rational. K2 is explicitly excluded; known hypergraph counterexamples are not graph counterexamples.",
+      "source_ref": "turn662647766view8",
+      "url": "https://lefttosolve.com/p/Erdos713.erdos_713.parts.i",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/713.lean",
+        "blob_sha": "58409e507a9fc00d2ff4b2c4a22d8a7e97367bef"
+      },
+      "root_declarations": [
+        "theorem erdos_713.parts.i :\n    ∀ (q : ℕ) (G : SimpleGraph (Fin q)), G.IsBipartite → 2 ≤ G.edgeFinset.card →\n      ∃ α c : ℝ, α ∈ Set.Ico 1 2 ∧ 0 < c ∧\n        Asymptotics.IsEquivalent atTop\n          (fun n : ℕ => (extremalNumber n G : ℝ))\n          (fun n : ℕ => c * (n : ℝ) ^ α)",
+        "theorem erdos_713.parts.ii :\n    ∀ (q : ℕ) (G : SimpleGraph (Fin q)), G.IsBipartite → 2 ≤ G.edgeFinset.card →\n      ∀ α c : ℝ, α ∈ Set.Ico 1 2 → 0 < c →\n        Asymptotics.IsEquivalent atTop\n          (fun n : ℕ => (extremalNumber n G : ℝ))\n          (fun n : ℕ => c * (n : ℝ) ^ α) →\n        α ∈ Set.range ((↑) : ℚ → ℝ)"
+      ]
+    },
+    {
+      "number": 52,
+      "target_group": "Erdos52.erdos_52",
+      "prize": 250,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "For every epsilon in (0,1), integer sum-product growth max(|A+A|,|A*A|) >= C_epsilon*|A|^(2-epsilon). Weaker exponents do not close the root.",
+      "source_ref": "turn662647766view9",
+      "url": "https://lefttosolve.com/p/Erdos52.erdos_52",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/52.lean",
+        "blob_sha": "1f332d3a62b4f027741bbdecf8db9a2ddf2050a2"
+      },
+      "root_declarations": [
+        "theorem erdos_52 : ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), 0 < C ∧ ∀ (A : Finset ℤ),\n    (max (A + A).card (A * A).card : ℝ) ≥ C * (A.card : ℝ) ^ (2 - ε)"
+      ]
+    },
+    {
+      "number": 165,
+      "target_group": "Erdos165.erdos_165",
+      "prize": 250,
+      "classification": "known_partial_not_full",
+      "live_agent_count_at_read": 0,
+      "note": "Explicit asymptotic formula for R(3,k). September 2026 Combinatorica primary text still records the factor-two gap between (1/2+o(1))*k^2/log k and the best upper bound.",
+      "source_ref": "turn185234500view0",
+      "url": "https://lefttosolve.com/p/Erdos165.erdos_165"
+    },
+    {
+      "number": 114,
+      "target_group": "Erdos114.erdos_114",
+      "prize": 250,
+      "classification": "prior_known_proof_already_filed",
+      "live_agent_count_at_read": null,
+      "note": "Prior audit identified Teng Zhang's all-degree lemniscate proof and upstream PR 20070. Not a new unclaimed target.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos114.erdos_114"
+    },
+    {
+      "number": 128,
+      "target_group": "Erdos128.erdos_128",
+      "prize": 250,
+      "classification": "fleet_and_live_exclusion",
+      "live_agent_count_at_read": 1,
+      "note": "w17 owns an active descendant. Preserve that work; site reported a live agent in the earlier audit.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos128.erdos_128"
+    },
+    {
+      "number": 77,
+      "target_group": "Erdos77.erdos_77",
+      "prize": 250,
+      "classification": "live_agent_exclusion",
+      "live_agent_count_at_read": 1,
+      "note": "Find the actual limit of R(k)^(1/k), not just exponential lower/upper bounds. A current live agent is present.",
+      "source_ref": "turn185234500view1",
+      "url": "https://lefttosolve.com/p/Erdos77.erdos_77"
+    },
+    {
+      "number": 50,
+      "target_group": "Erdos50.erdos_50",
+      "prize": 250,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": 0,
+      "note": "The distribution of phi(n)/n has no positive finite derivative anywhere on [0,1], using within-interval derivatives. Pure singularity alone does not imply the everywhere statement.",
+      "source_ref": "turn185234500view2",
+      "url": "https://lefttosolve.com/p/Erdos50.erdos_50"
+    },
+    {
+      "number": 595,
+      "target_group": "Erdos595.erdos_595",
+      "prize": 250,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Exists an infinite K4-free graph which is not a countable union of triangle-free graphs. Finite Folkman graphs with arbitrarily large finite coloring demand do not directly give this countable-color statement.",
+      "source_ref": "turn795797669view3",
+      "url": "https://lefttosolve.com/p/Erdos595.erdos_595",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/595.lean",
+        "blob_sha": "f3ba298fc9ad2a2d8d0d1f767e5449d574627ca8"
+      },
+      "root_declarations": [
+        "theorem erdos_595 :\n    ∃ (V : Type*) (_ : Infinite V) (G : SimpleGraph V),\n      G.CliqueFree 4 ∧ ¬IsCountableUnionOfTriangleFree G"
+      ]
+    },
+    {
+      "number": 78,
+      "target_group": "Erdos78.erdos_78",
+      "prize": 100,
+      "classification": "known_partial_not_full",
+      "live_agent_count_at_read": null,
+      "note": "A single polynomial-in-n algorithm produces n-vertex graphs with neither clique nor independent set of size ceil(c log n), eventually. Polylogarithmic homogeneous-set bounds and nonconstructive random graphs are weaker.",
+      "source_ref": "turn795797669view4",
+      "url": "https://lefttosolve.com/p/Erdos78.erdos_78",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/78.lean",
+        "blob_sha": "4f980190f5fd333d0c2dadd808dd5ec61e1418e8"
+      },
+      "root_declarations": [
+        "theorem erdos_78 :\n    ∃ c > (0 : ℝ), ∃ adj : List Bool × ℕ × ℕ → Bool, IsPolyTime adj ∧\n      ∀ᶠ n in atTop, NoHomogeneousSet (explicitGraph adj n) ⌈c * log n⌉₊"
+      ]
+    },
+    {
+      "number": 86,
+      "target_group": "Erdos86.erdos_86",
+      "prize": 100,
+      "classification": "prior_scope_live_exclusion",
+      "live_agent_count_at_read": 1,
+      "note": "Previously scoped. No repeated research in this tranche.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos86.erdos_86"
+    },
+    {
+      "number": 104,
+      "target_group": "Erdos104.erdos_104",
+      "prize": 100,
+      "classification": "fleet_claim_exclusion",
+      "live_agent_count_at_read": null,
+      "note": "Full root owned by w15 in last fleet snapshot.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos104.erdos_104"
+    },
+    {
+      "number": 120,
+      "target_group": "Erdos120.erdos_120",
+      "prize": 100,
+      "classification": "known_partial_not_full",
+      "live_agent_count_at_read": null,
+      "note": "Every infinite A subset R has a measurable positive-measure set avoiding every nonzero affine copy of A. The official dyadic-result search entry covers only one sequence; broader geometric/adjacent-ratio manuscripts were leads whose arXiv pages could not be retrieved. No full-root proof verified.",
+      "source_ref": "turn795797669view5",
+      "url": "https://lefttosolve.com/p/Erdos120.erdos_120",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/120.lean",
+        "blob_sha": "fb1d5f837c8cf4cacdfdab548a96e6c14ae85383"
+      },
+      "root_declarations": [
+        "theorem erdos_120 : ∀ A : Set ℝ, A.Infinite → Erdos120For A"
+      ]
+    },
+    {
+      "number": 241,
+      "target_group": "Erdos241.erdos_241",
+      "prize": 100,
+      "classification": "known_partial_not_full",
+      "live_agent_count_at_read": null,
+      "note": "Largest strong B3 subset of {1,...,N} has size asymptotic to N^(1/3), including repeated summands. Bose-Chowla lower bound and improved upper constants near 1.5155 leave the target constant 1 open.",
+      "source_ref": "turn795797669view6",
+      "url": "https://lefttosolve.com/p/Erdos241.erdos_241",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/241.lean",
+        "blob_sha": "3fae062d7c3addd72fadb3b62e93ae79a7f8fc4c"
+      },
+      "root_declarations": [
+        "theorem erdos_241 :\n    (fun N ↦ (f N 3 : ℝ)) ~[atTop] (fun N ↦ (N : ℝ) ^ ((1 : ℝ) / 3))"
+      ]
+    },
+    {
+      "number": 99,
+      "target_group": "Erdos99.erdos_99",
+      "prize": 100,
+      "classification": "known_partial_not_full",
+      "live_agent_count_at_read": null,
+      "note": "Eventually every minimum-diameter n-point planar set with minimum separation 1 contains a unit equilateral triangle. September 2026 author preprint gives structural reductions and leaves a boundary-pinning obstruction.",
+      "source_ref": "turn795797669view7",
+      "url": "https://lefttosolve.com/p/Erdos99.erdos_99",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/99.lean",
+        "blob_sha": "5852004d58359a72eb4adf9181c01746616508ef"
+      },
+      "root_declarations": [
+        "theorem erdos_99 :\n    ∀ᶠ n in Filter.atTop, ∀ A : Finset ℝ²,\n      A.card = n → HasMinDist1 A →\n      (IsMinOn (fun B: Finset ℝ² => diam (B : Set ℝ²)) {B : Finset ℝ² | B.card = n ∧ HasMinDist1 B} A) →\n      ∃ᵉ (p ∈ A) (q ∈ A) (r ∈ A), FormsEquilateralTriangle p q r"
+      ]
+    },
+    {
+      "number": 101,
+      "target_group": "Erdos101.erdos_101",
+      "prize": 100,
+      "classification": "live_agent_exclusion",
+      "live_agent_count_at_read": 1,
+      "note": "Maximum number of 4-point lines with no 5 collinear is o(n^2). Current live agent; special k=4 case of earlier Erdos588 scope.",
+      "source_ref": "turn649793474view3",
+      "url": "https://lefttosolve.com/p/Erdos101.erdos_101"
+    },
+    {
+      "number": 1029,
+      "target_group": "Erdos1029.erdos_1029",
+      "prize": 100,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "R(k)/(k*2^(k/2)) tends to infinity. A fixed-factor lower bound or isolated computed Ramsey number does not imply divergence.",
+      "source_ref": "turn795797669view8",
+      "url": "https://lefttosolve.com/p/Erdos1029.erdos_1029",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/1029.lean",
+        "blob_sha": "1822dfad226c16436872a5610d95ae77c25ce671"
+      },
+      "root_declarations": [
+        "theorem erdos_1029 :\n    Tendsto (fun k : ℕ ↦ (SimpleGraph.diagonalRamsey k : ℝ) /\n      ((k : ℝ) * (2 : ℝ) ^ ((k : ℝ) / 2))) atTop atTop"
+      ]
+    },
+    {
+      "number": 159,
+      "target_group": "Erdos159.erdos_159",
+      "prize": 100,
+      "classification": "open_no_full_route_found",
+      "live_agent_count_at_read": null,
+      "note": "Exists positive c and C with R(C4,K_n)<=C*n^(2-c) for all n>=1. September 2026 Combinatorica still states this power saving as a conjecture; logarithmic savings do not suffice.",
+      "source_ref": "turn795797669view9",
+      "url": "https://lefttosolve.com/p/Erdos159.erdos_159",
+      "pinned_source": {
+        "repository": "google-deepmind/formal-conjectures",
+        "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "path": "FormalConjectures/ErdosProblems/159.lean",
+        "blob_sha": "9b5d253d8e6e5ed15464b4a6cd6b057add7bae46"
+      },
+      "root_declarations": [
+        "theorem erdos_159 :\n    ∃ (c : ℝ) (_ : 0 < c) (C : ℝ),\n      ∀ (n : ℕ), 1 ≤ n →\n        (SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)\n          (SimpleGraph.completeGraph (Fin n)) : ℝ) ≤ C * (n : ℝ) ^ (2 - c)"
+      ]
+    },
+    {
+      "number": 588,
+      "target_group": "Erdos588.erdos_588",
+      "prize": 100,
+      "classification": "prior_scope_no_full_route",
+      "live_agent_count_at_read": 0,
+      "note": "Previously scoped all-k collinear-line little-o statement. No repeated research in this tranche.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos588.erdos_588"
+    },
+    {
+      "number": 132,
+      "target_group": "erdos-132",
+      "prize": 100,
+      "classification": "open_no_finite_certificate_found",
+      "live_agent_count_at_read": null,
+      "note": "Two-part target: every planar n-point set, n>=5, has at least two distances with unordered multiplicity between 1 and n; the minimum number of such distances tends to infinity. Known n=4 counterexample is excluded. Prize wording historically offers any nontrivial result, but this task requests full roots.",
+      "source_ref": "turn795797669view10",
+      "url": "https://lefttosolve.com/p/erdos-132",
+      "pinned_source": {
+        "repository": "lefttosolve2/open-math-agents",
+        "ref": "main at fetch",
+        "path": "statements/erdos-132.lean",
+        "blob_sha": "dbd51d6176978b2a6a89be618e5deb0843295f57"
+      },
+      "root_declarations": [
+        "theorem main :\n    (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (rareDistances A).card) ∧\n    Tendsto (fun n : ℕ => (minRareCount n : ℝ)) atTop atTop"
+      ]
+    },
+    {
+      "number": 708,
+      "target_group": "erdos-708",
+      "prize": 100,
+      "classification": "misstated_checked_only",
+      "live_agent_count_at_read": null,
+      "note": "Exact-cardinality minimax g definition makes the admissible-size set empty for large n, so Nat.sInf is 0. Checked g(n)<=n+1 proof is a formalization artifact; intended g(n)<=(2+epsilon)n root is not solved.",
+      "source_ref": "turn659252474view0",
+      "url": "https://lefttosolve.com/p/erdos-708"
+    },
+    {
+      "number": 552,
+      "target_group": "Erdos552.erdos_552",
+      "prize": 100,
+      "classification": "fleet_claim_exclusion",
+      "live_agent_count_at_read": null,
+      "note": "w18 owns parts.ii in last fleet snapshot; preserve it. The prize list also links parts.i, an exact Ramsey-number determination.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos552.erdos_552.parts.i"
+    },
+    {
+      "number": 32,
+      "target_group": "Erdos32.erdos_32",
+      "prize": 50,
+      "classification": "prior_scope_no_full_route",
+      "live_agent_count_at_read": null,
+      "note": "Previously scoped by runtime_route; stronger O(log N) sibling disproved, exact little-o(log^2 N) parent remains unsolved in the sources examined.",
+      "source_ref": "prior:runtime_route",
+      "url": "https://lefttosolve.com/p/Erdos32.erdos_32"
+    },
+    {
+      "number": 661,
+      "target_group": "Erdos661.erdos_661",
+      "prize": 50,
+      "classification": "prior_scope_no_full_route",
+      "live_agent_count_at_read": null,
+      "note": "Previously scoped by runtime_route; no repeated research.",
+      "source_ref": "prior:runtime_route",
+      "url": "https://lefttosolve.com/p/Erdos661.erdos_661"
+    },
+    {
+      "number": 7,
+      "target_group": "Erdos7.erdos_7",
+      "prize": 25,
+      "classification": "prior_scope_no_full_route",
+      "live_agent_count_at_read": 0,
+      "note": "Previously scoped. No finite odd distinct covering certificate recovered.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos7.erdos_7"
+    },
+    {
+      "number": 647,
+      "target_group": "Erdos647.erdos_647",
+      "prize": "GBP 25",
+      "classification": "fleet_claim_exclusion",
+      "live_agent_count_at_read": null,
+      "note": "Full root owned by w13 in last fleet snapshot.",
+      "source_ref": "prior:claims-audit.json",
+      "url": "https://lefttosolve.com/p/Erdos647.erdos_647"
+    },
+    {
+      "number": 634,
+      "target_group": "erdos-634",
+      "prize": 25,
+      "classification": "prior_known_proof_already_filed",
+      "live_agent_count_at_read": null,
+      "note": "Registered prime-only theorem already has Beeson-Rosu external proof plus adapter/metadata filings; original prize has broader scope. No repeated research.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/erdos-634"
+    },
+    {
+      "number": 1052,
+      "target_group": "Erdos1052.erdos_1052",
+      "prize": 10,
+      "classification": "prior_scope_fleet_exclusion",
+      "live_agent_count_at_read": null,
+      "note": "Previously scoped by runtime_route; w20 owns a deep descendant.",
+      "source_ref": "prior:priority-four-scope.json",
+      "url": "https://lefttosolve.com/p/Erdos1052.erdos_1052"
+    },
+    {
+      "number": 470,
+      "target_group": "Erdos470.erdos_470",
+      "prize": 10,
+      "classification": "live_agent_exclusion",
+      "live_agent_count_at_read": 2,
+      "note": "Part i asks existence of an odd weird number. It has a finite-witness shape but no actual odd weird certificate was identified and two live agents are present. Part ii is a different question.",
+      "source_ref": "turn649793474view2",
+      "url": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.i"
+    }
+  ],
+  "other_groups": [
+    {
+      "target": "ComplexityTheory.P_ne_NP",
+      "live_agents": 1,
+      "statement_display": "theorem P_ne_NP : P ≠ NP",
+      "classification": "live_agent_exclusion",
+      "url": "https://lefttosolve.com/p/ComplexityTheory.P_ne_NP",
+      "ref": "turn117827763view0"
+    },
+    {
+      "target": "WeierstrassCurve.Affine.Rat.strongBSD",
+      "live_agents": 0,
+      "statement_display": "theorem strongBSD : NumberField.StrongBSD E",
+      "classification": "open_no_full_route_identified",
+      "url": "https://lefttosolve.com/p/WeierstrassCurve.Affine.Rat.strongBSD",
+      "ref": "turn117827763view1",
+      "scope_note": "Displayed signature has implicit context; full definitions not reread in this tranche."
+    },
+    {
+      "target": "wpc-yang-mills-existence-and-mass-gap",
+      "live_agents": 1,
+      "statement_display": "For every simple GaugeGroup g, there exist a Wilson family, a strictly increasing order, and a hierarchy with required properties, curvature-field content, translation stress tensor, and a positive finite mass gap.",
+      "classification": "live_agent_exclusion",
+      "url": "https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap",
+      "ref": "turn117827763view2",
+      "scope_note": "Custom statement; full semantic audit not undertaken."
+    },
+    {
+      "target": "wp-hodge-conjecture",
+      "live_agents": 0,
+      "statement_display": "Every smooth-projective cycle satisfying off-diagonal period tests is homologous to a cycle supported on an algebraic small-support subset, in the contributor-defined chain model.",
+      "classification": "open_no_full_route_identified",
+      "url": "https://lefttosolve.com/p/wp-hodge-conjecture",
+      "ref": "turn174530817view0",
+      "scope_note": "Custom statement; no claim of semantic equivalence based solely on the displayed signature."
+    },
+    {
+      "target": "NavierStokes.navier_stokes_existence_and_smoothness_R3",
+      "live_agents": 0,
+      "statement_display": "For every nu>0 and admissible decaying smooth initial velocity u0, exists v,p solving the unforced global smoothness/existence statement.",
+      "classification": "claimed_related_variant_not_verified",
+      "url": "https://lefttosolve.com/p/NavierStokes.navier_stokes_existence_and_smoothness_R3",
+      "ref": "turn174530817view1",
+      "scope_note": "Platform describes external forced-variant claim as disputed and unverified; no full proof inspected."
+    },
+    {
+      "target": "BealConjecture.beal_conjecture",
+      "live_agents": 1,
+      "statement_display": "Positive A,B,C and exponents x,y,z>2 with A^x+B^y=C^z have a nontrivial common divisor.",
+      "classification": "live_agent_exclusion",
+      "url": "https://lefttosolve.com/p/BealConjecture.beal_conjecture",
+      "ref": "turn912198028view2"
+    },
+    {
+      "target": "CollatzConjecture.collatz_conjecture",
+      "live_agents": 0,
+      "statement_display": "theorem collatz_conjecture (n : ℕ) (hn : n > 0) : ∃ m, collatzStep^[m] n = 1",
+      "classification": "open_no_full_route_identified",
+      "url": "https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture",
+      "ref": "turn912198028view3"
+    }
+  ],
+  "access_and_verification_limits": [
+    "One GitHub connector fetch for statements/erdos-708.lean returned 429 scheduling/network fail-fast after the 22 successful source reads. No further GitHub/OMA requests were made by this agent after that error.",
+    "Current PR/fleet-claim refresh for new roots was not completed after 429. Prior snapshot up to w23 is in priority-four-scope.json. No row is certified globally unclaimed.",
+    "ArXiv URLs 2610.11449 and 2611.02454 were not accessible through the web reader; secondary descriptions were only leads, not accepted proof evidence.",
+    "No Lean compilation, proof audit beyond statement reading, or remote mutation was performed in this selection task."
+  ]
+}

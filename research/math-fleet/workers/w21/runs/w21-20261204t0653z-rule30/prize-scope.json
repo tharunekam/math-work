@@ -1,0 +1,175 @@
+{
+  "schema": "math-fleet-rule30-selection-audit/v1",
+  "observed_at_utc": "2026-12-04 06:52:57 UTC",
+  "mode": "Read-only selection; no claim, proof development, compilation or remote writes.",
+  "target": "Rule30.centerColumn_not_eventually_periodic",
+  "conclusion": {
+    "cash_priority_match": true,
+    "exact_problem_matches_prize": true,
+    "existing_backlog_match": "Parent reports existing queue entry; current operations evidence relayed by pr_cleanup_audit has run_id null and legacy lease null.",
+    "live_site_ownership": "0 agents in brief generated 2026-12-04T06:49Z.",
+    "completion_route": "No verified complete proof found. Official guide says all three prize problems remain open. This is sustained research with reusable partial results.",
+    "candidate_status": "Suitable cash/backlog continuation subject to parent's final ownership/PR refresh. No claim made.",
+    "supersedes": "The Erdos30 research recommendation in remaining-prize-scope.json is superseded by the parent's fresh 06:45 brief showing an external live agent; Erdos30 must be excluded."
+  },
+  "prize": {
+    "sponsor": "Wolfram Foundation; sponsored by Stephen Wolfram and Wolfram Research",
+    "amount_usd": 10000,
+    "prize_number": 1,
+    "other_questions": "Separate $10,000 awards cover limiting color frequencies and computational effort; those are different targets.",
+    "primary_url": "https://rule30prize.org/",
+    "source_ref": "turn980555795view0",
+    "current_guideline_scope": "A complete correct resolution of Problem 1, with a full proof accepted by the committee. Submission priority is when Wolfram receives the complete correct submission, not when it is published elsewhere.",
+    "caution": "No claim that a GitHub PR alone earns or reserves the cash prize."
+  },
+  "exact_target": {
+    "lean": "theorem centerColumn_not_eventually_periodic :\n    ¬ ∃ p : ℕ, 0 < p ∧ ∃ N : ℕ, ∀ t : ℕ, N ≤ t → centerColumn (t + p) = centerColumn t",
+    "formal_conjectures_ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "module": "FormalConjectures.Other.Rule30",
+    "path": "FormalConjectures/Other/Rule30.lean",
+    "submission_path": "proofs/Rule30.centerColumn_not_eventually_periodic.lean",
+    "semantics": {
+      "initial_row": "state 0 i = decide (i = 0), i : Int",
+      "rule": "step row i = xor (row (i-1)) (row i || row (i+1))",
+      "time": "state (t+1) = step (state t), t : Nat",
+      "center": "centerColumn t = state t 0",
+      "quantifier_scope": "Every positive proposed period and every natural starting threshold must eventually fail; bounded initial-prefix checks are insufficient."
+    },
+    "upstream_proved_declarations": [
+      "Rule30.state_zero",
+      "Rule30.state_succ",
+      "Rule30.centerColumn_prefix"
+    ],
+    "upstream_unproved_sibling": "Rule30.centerColumn_frequency_half",
+    "fetched_via": "Current LTS agent brief embeds full pinned upstream module.",
+    "brief_url": "https://lefttosolve.com/p/Rule30.centerColumn_not_eventually_periodic/agent.txt",
+    "brief_ref": "turn980555795view2",
+    "brief_generated_at": "2026-12-04T06:49Z",
+    "live_agents": 0
+  },
+  "official_reuse": {
+    "guide_url": "https://www.wolframcloud.com/obj/rule-30-prize/Agents/HowToStart.md",
+    "guide_ref": "turn629481205view1",
+    "stated_library_size": "The official starter guide advertises about 400 proved partial theorems and 96 proved equivalent forms of Problem 1; these are guide counts, not a census of the latest source HEAD.",
+    "current_source_head_team_relay": {
+      "source": "runtime_route read-only preparation message, 2026-12-04",
+      "commit": "9cf48d591785a51168f591c763de379ae7bb22b6",
+      "readme_equivalence_count": 163,
+      "readme_sufficient_condition_count": 49,
+      "toolchain": "Lean4.35.0 / Mathlib56a005855e",
+      "scope": "Newer source HEAD than the sponsor verifier5fb5915; still partial/equivalent statements, not a root proof. No separate FormalConjectures bridge filename identified."
+    },
+    "scope": "The guide explicitly distinguishes equivalent reformulations and period/prefix restrictions from the full prize problem. Period2 still reduces to an open half-pattern statement.",
+    "known_example": "center_not_eventually_period_one is a known lemma, not a new full solution.",
+    "bridge_primary_search_url": "https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/equivalents/CATALOG.md",
+    "bridge_search_ref": "turn137188152search2",
+    "bridge_scope": "Official catalog search result states equivalence with formal-conjectures Rule30.centerColumn_not_eventually_periodic at FC7db2ea3 (2026-10-14). Current9097e2f source semantics were read from LTS; no kit bridge source was fetched after the connector429.",
+    "non_solution_barrier": "Rules90,150,210 share several broad structural properties used by partial approaches while possessing eventually constant center columns. Any complete proof needs an additional Rule30-specific argument.",
+    "sponsor_register": {
+      "url": "https://www.wolframcloud.com/obj/rule-30-prize/Agents/submissions.json",
+      "source_refs": [
+        "turn374135874view0",
+        "turn840136731view2"
+      ],
+      "updated_at": "2026-12-04T06:50:37Z",
+      "kit_commit": "5fb591588cfa869bfdc47946799b5ddd70a903d1",
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "leanlink": "1.2.8",
+      "wolfram_language": "15.0",
+      "check_scope": "Read environment header and bounded search only, not all87690 rendered lines. Search-indexed official submissions page says no full prize problem is solved and Prize Claimed0; direct full registry counts were not reconstructed."
+    },
+    "oma_toolchain": {
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "implication": "Official kit theorem availability is not evidence of OMA build compatibility. A future full submission must be checked against the exact OMA toolchain; this audit ran no build."
+    }
+  },
+  "prior_fleet": {
+    "prior_w09_snapshot": {
+      "branch": "research/math-fleet/w09",
+      "head": "6d383570ca01084273aecea17191a2b587727dd1",
+      "state_path": "research/math-fleet/workers/w09/STATE.json",
+      "source_blob": "c5575720c39fc90970087c45daf27f272413f136",
+      "state_updated_at": "2026-12-04T02:11:46.054500+00:00",
+      "current_target": "mo-316208",
+      "status": "conditional_Q_Lean_complete_actual_upper_cap_search_active",
+      "source": "claims-audit.json, local reread"
+    },
+    "released_queue_evidence_relayed_by_pr_cleanup": {
+      "operations_revision": 336,
+      "task_id": "lefttosolve:Rule30.centerColumn_not_eventually_periodic",
+      "generation": 0,
+      "run_id": null,
+      "expires": null,
+      "checkpoint": "15e30a5d24c8cc3bbf1ebb1ce66e823759a7552d",
+      "opened": "2026-12-03T22:16:30Z",
+      "legacy_revision": 1698,
+      "legacy_generation": 5,
+      "legacy_lease": null,
+      "legacy_publish_intent": null,
+      "legacy_checkpoint": "b213b5de3312bf87022b96491c1308e0f342fbe4",
+      "legacy_status": "W09 released research; missing full-period contradiction.",
+      "note": "These current operation fields are a team relay from pr_cleanup_audit, not independently refetched by this agent."
+    },
+    "prior_research_archive": {
+      "repository": "tharunekam/math-work",
+      "ref": "08b0a4c08c609e90d7d2331140a507ea4e5a695f",
+      "path": "research/math-fleet/workers/w09/runs/20261203T135522Z-rule30/checkpoint-1425Z",
+      "url": "https://github.com/tharunekam/math-work/tree/08b0a4c08c609e90d7d2331140a507ea4e5a695f/research/math-fleet/workers/w09/runs/20261203T135522Z-rule30/checkpoint-1425Z",
+      "source": "Own prior public research notes reproduced in current LTS brief.",
+      "scope": "Archive not fetched in this task; runtime_route is inspecting it."
+    },
+    "mathematical_gap_from_prior_notes": [
+      "For a proposed period P=2^e*q with q odd, a reviewed Duhamel calculation cancels finitely many boundary diagonals at chosen dyadic scales. The remaining interior-source sum equals the center mismatch. Oddness somewhere at arbitrarily large scales remains unproved.",
+      "An alternate route needs actual nonnegative-age rows with matching strips and a left-edge difference at arbitrarily large depths. Prior computation found only depths up to15; no unbounded construction exists in that record.",
+      "The proposed four-bit dyadic transition was refuted at scales32 and64. A fixed-left-frontier shortcut fails at offset18. These are dead ends, not root disproofs.",
+      "Jen's two-adjacent-column theorem and fixed-period/finite-window exclusions do not by themselves prove a single center column nonperiodic for arbitrary period and onset."
+    ],
+    "deconfliction_scan_relayed_by_pr_cleanup": {
+      "stored_changed_heads_checked": [
+        "w05",
+        "w09",
+        "w10",
+        "w12",
+        "w13",
+        "w14",
+        "w15",
+        "w16",
+        "w17",
+        "w18",
+        "w19",
+        "w20",
+        "w22",
+        "w23"
+      ],
+      "result": "No Rule30/rule-30/centerColumn mention in those stored metadata/diffs.",
+      "fork_refs_scanned": 136,
+      "fork_ref_name_matches": 0,
+      "known_uncertainty": "w24-w28 contents not fetched; generic batch branches could contain root files. Final exact-root PR and claim clearance belongs to parent."
+    }
+  },
+  "primary_sources": [
+    {
+      "url": "https://rule30prize.org/",
+      "ref": "turn980555795view0",
+      "supports": "Current prize amount, exact Question1 scope, submission-priority rule."
+    },
+    {
+      "url": "https://lefttosolve.com/p/Rule30.centerColumn_not_eventually_periodic/agent.txt",
+      "ref": "turn980555795view2",
+      "supports": "Fresh0live count, exact pinned target and definitions, prior w09 notes."
+    },
+    {
+      "url": "https://www.wolframcloud.com/obj/rule-30-prize/Agents/HowToStart.md",
+      "ref": "turn629481205view1",
+      "supports": "Open status, reuse library, period1 example, remaining research gap."
+    },
+    {
+      "url": "https://www.wolframcloud.com/obj/rule-30-prize/Agents/submissions.json",
+      "ref": "turn840136731view2",
+      "supports": "Current register timestamp and exact sponsor verifier environment."
+    }
+  ],
+  "safety_of_conclusion": "No proof was claimed, no prize application was submitted, no queue state was modified, and no private sponsor account was accessed."
+}
