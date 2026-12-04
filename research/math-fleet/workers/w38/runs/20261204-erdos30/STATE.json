@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T20:47:44Z",
+  "updated_at": "2026-12-04T20:56:40Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -46,7 +46,7 @@
     "profile_obstruction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/profiles/profile-obstruction.md",
     "aggregate_gram": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/aggregate-gram/aggregate-quartic-gram-completion.md",
     "finite_singer_compression": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer73-certificate.md",
-    "kernel_receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47417154206/RESEARCH_KERNEL_RECEIPT.json",
+    "kernel_receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47422502065/RESEARCH_KERNEL_RECEIPT.json",
     "variable_modulus": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/moduli/varying-modulus-and-side-reuse.md",
     "consecutive_modulus": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/moduli/consecutive-modulus-reuse.md",
     "exact_insertion_repair": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/insertion-repair-matching.md",
@@ -62,24 +62,27 @@
     "quartic_extension": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/nonnegative-quartic-extension.md",
     "quartic_residual_bound": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/quartic-margin-repair-residual-bound.md",
     "variable_count_pair_law": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/variable-count-pair-law-and-fourth-tails.md",
-    "singer1057_crop_gap": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer1057-crop-gap.md"
+    "singer1057_crop_gap": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer1057-crop-gap.md",
+    "quartic_baseline_reduction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/quartic-baseline-positivity-reduction.md",
+    "singer_window_moment_reduction": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/window-moment-reduction.md"
   },
   "latest_mathematical_progress": {
-    "result": "Reviewed ordinary common-support nonnegative quartic extension with exact color margins and bounded residual repair cost; variable-total pair law; exactq32 affine-family crop gap339vs342.",
-    "verification": "Three quartic exact diagnostics and theq32 exhaustive checker independently rerun by root with byte-identical stdout.32 earlier Lean lemmas checked;4 new general displacement lemmas submitted for checking.",
-    "scope": "No full Erdos30 proof/disproof, global quartic PSD proof, or uniform all-N lower construction."
+    "result": "All36 research lemmas kernel-checked. Reviewed ordinary reduction of the quartic countermodel to one genuine-baseline-minus-forbidden-collision PSD inequality, plus precise higher-moment requirements for sparse Singer windows and a projective-incidence barrier.",
+    "verification": "Raw six-command Lean receipt and axiom guard independently downloaded/hash-checked; both new exact diagnostic scripts independently rerun with byte-identical stdout and exit0.",
+    "scope": "Full Erdos30 root remains open; ordinary packets are not Lean certified."
   },
   "kernel_research": {
-    "status": "PASS_32_WITH_4_NEW_LEMMAS_PENDING",
-    "theorem_count": 32,
-    "scope": "Quadratic perturbation, affine normalization, exact five-mark checks, finite Singer73 compression/window certificate, and elementary involution/cubic-orbit lemma.",
+    "status": "PASS_36",
+    "theorem_count": 36,
+    "scope": "Finite quadratic perturbation, affine normalization, five-mark checks, and the finite Singer73 compression/window certificate, an elementary involution/cubic-orbit lemma, and a general displacement plateau theorem only; not the complete cubic countermodel, not a uniform compression criterion, and not Erdos30.erdos_30.",
     "full_countermodel_checked": false,
     "full_root_checked": false,
     "source_files": [
       "upper/CubicPsdTools.lean",
       "upper/FiniteSidonChecks.lean",
       "lower/SingerCompression.lean",
-      "lower/InvolutionCubicOrbit.lean"
+      "lower/InvolutionCubicOrbit.lean",
+      "lower/DisplacementPlateau.lean"
     ],
     "workflow": ".github/workflows/w38-sidon-research.yml",
     "failed_run": 47408485839,
@@ -96,23 +99,23 @@
       "axiom_audit_completed": false
     },
     "successful_run": {
-      "run_id": 47417154206,
-      "job_id": 145335794113,
-      "artifact_id": 15885502726,
-      "source_commit": "5f63281b3ac7e15aa1bf4dfb294b72138dd14a9b",
-      "url": "https://github.com/tharunekam/math-work/actions/runs/47417154206",
-      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47417154206/RESEARCH_KERNEL_RECEIPT.json",
-      "archive_sha256": "61eda36618b35f838ebaec5d907b78df52a1de3c5fca85da417a49bcdeb72704",
-      "all_five_compile_exit_codes": 0,
-      "checked_theorems": 32,
-      "axiom_reports": 31,
-      "axiom_free_theorems": 1,
+      "run_id": 47422502065,
+      "job_id": 145354408284,
+      "artifact_id": 15889685967,
+      "source_commit": "6f5139f2c9fae9283a4ee6d73b3ba3b84112f1e0",
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47422502065",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47422502065/RESEARCH_KERNEL_RECEIPT.json",
+      "archive_sha256": "3e0ae13d067b34e6061cb312687e9793a0b772fceb1cd2fe68cabc66447ea256",
+      "all_six_compile_exit_codes": 0,
+      "checked_theorems": 36,
+      "axiom_reports": 34,
+      "axiom_free_theorems": 2,
       "unexpected_axioms": [],
       "missing_axiom_reports": [],
-      "clean_stdout_for_all_four_source_modules": true
+      "clean_stdout_for_all_five_source_modules": true
     },
-    "passed_theorem_count": 32,
-    "pending_theorem_count": 4,
+    "passed_theorem_count": 36,
+    "pending_theorem_count": 0,
     "latest_failed_run": {
       "run_id": 47414074131,
       "job_id": 145325029526,
@@ -121,7 +124,6 @@
       "exit_code": 1,
       "diagnostic": "Rat arithmetic is opaque to decide at this import boundary. Use the pinned Rat field instance and norm_num for the exact rational identity.",
       "axiom_audit_completed": false
-    },
-    "pending_source": "lower/DisplacementPlateau.lean"
+    }
   }
 }

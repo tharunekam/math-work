@@ -1,0 +1,44 @@
+{
+  "reviewed_at": "2026-12-04T20:56:40Z",
+  "reviewer": "w38 root",
+  "kind": "Ordinary proof review and exact diagnostic reproduction; not a Lean certification of these packets",
+  "upper": {
+    "file": "upper/quartic-extension/quartic-baseline-positivity-reduction.md",
+    "sha256": "ee508f6d914033e62516bb8b136b5c820054bf0df75769242d0442a8fc6c1aae",
+    "findings": [
+      "Checked the falling-factorial third-cumulant expansions and the stated site/pair covariance decomposition.",
+      "Checked the cross-Schur perturbation constants 86400 sqrt(t)+331776, the separate intersecting-pair400 contribution, and the uniform884736 p^4 margin-repair contribution.",
+      "The final genuine-baseline-minus-forbidden-collision positivity inequality remains open. Even a proof would establish a relaxation countermodel, not the Erdos30 root."
+    ],
+    "diagnostic": {
+      "command": [
+        "python",
+        "/workspace/scratch/37814e3a7d5e/erdos30-conditional-psd/verify_quartic_baseline_reduction.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "3de41da4f2ee9da1e6c2f16c20531e2effaa9323661bc7f1bd8f2ffa5ef86dfa",
+      "byte_identical_to_archived_output": true
+    }
+  },
+  "lower": {
+    "file": "lower/window-moment-reduction.md",
+    "sha256": "a5fa87ec45f1696124e058fecff614b05c86c5bccfbcb7820a496eaa7fa977f3",
+    "findings": [
+      "Checked the H-L+1 distinct deficient subwindows argument and the uniform higher-moment implication r^(s+1)=O(q).",
+      "Checked the perfect-difference second-moment count, the golden-ratio optimization yielding phi^5, and its disjointness from the current rigidity range.",
+      "Checked every projective line class and the high-moment lower bound for the subfield-coset point sets. Those point sets are not asserted to be consecutive Singer intervals."
+    ],
+    "diagnostic": {
+      "command": [
+        "python",
+        "/workspace/scratch/37814e3a7d5e/erdos30-lower/verify_projective_moment_barrier.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "ceef846a04a0f4a3e712faa8f24b1cf39545e305fefacb0bf0b29851d90cd626",
+      "byte_identical_to_archived_output": true
+    }
+  },
+  "full_target_proved": false
+}
