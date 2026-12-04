@@ -82,4 +82,36 @@ theorem kasami_normalized_fiber_zero_or_four {n k : ℕ} (hn : 2 ≤ n)
   · left
     rw [Set.not_nonempty_iff_eq_empty.mp h, Set.ncard_empty]
 
+
+theorem kasami_fiber_zero_or_four {n k : ℕ} (hn : 2 ≤ n) (hg : Nat.gcd n k = 2)
+    (ho : Odd (n / 2)) (a b : GaloisField 2 n) (ha : a ≠ 0) :
+    (differenceFiber (kasamiExponent k) a b).ncard = 0 ∨
+      (differenceFiber (kasamiExponent k) a b).ncard = 4 := by
+  rw [ncard_differenceFiber_normalize _ _ _ ha]
+  exact kasami_normalized_fiber_zero_or_four hn hg ho _
+
+theorem inverse_kasami_fiber_zero_or_four {n k : ℕ} (hn : 2 ≤ n) (hg : Nat.gcd n k = 2)
+    (ho : Odd (n / 2)) (a b : GaloisField 2 n) (ha : a ≠ 0) :
+    (differenceFiber (mersenneInverse n (kasamiExponent k)) a b).ncard = 0 ∨
+      (differenceFiber (mersenneInverse n (kasamiExponent k)) a b).ncard = 4 := by
+  let d := kasamiExponent k
+  let e := mersenneInverse n d
+  have hunit : Nat.gcd d (2 ^ n - 1) = 1 := kasami_exponent_gcd hn hg ho
+  have hpos : e ≠ 0 := (mersenne_inverse_pos hn hunit).ne'
+  have hd : d ≠ 0 := (kasami_exponent_positive k).ne'
+  have hm := mersenne_inverse_spec hunit
+  change (d * e) % (2 ^ n - 1) = 1 % (2 ^ n - 1) at hm
+  rw [Nat.mod_eq_of_lt (mersenne_one_lt hn)] at hm
+  have hinv := power_comp_mod_inverse n d e (by omega) hd hpos hm
+  have hrev := power_comp_mod_inverse n e d (by omega) hpos hd (by rwa [Nat.mul_comm e d])
+  change (differenceFiber e a b).ncard = 0 ∨ (differenceFiber e a b).ncard = 4
+  by_cases hb : b = 0
+  · subst b
+    left
+    rw [differenceFiber_zero_eq_empty_of_injective e (power_injective_of_inverse e d hrev) a ha,
+      Set.ncard_empty]
+  · have hs := Set.ncard_congr' (inversePowerFiberEquiv d e hinv hrev b a)
+    rw [← hs]
+    exact kasami_fiber_zero_or_four hn hg ho b a hb
+
 end MathFleet.W23.A401119

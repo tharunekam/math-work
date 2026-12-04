@@ -48,11 +48,13 @@ theorem normOneLift_frobenius (w : K) (m : ℕ) :
   unfold normOneLift
   rw [inv_pow,add_pow_char_pow,one_pow,h]
 
+omit [CharP K 2] in
 theorem normOneCircle_ne_zero {w : K} {m : ℕ} (h : w^(2^m+1)=1) : w≠0 := by
   intro e
-  rw [e,zero_pow (by omega : 2^m+1≠0)] at h
+  rw [e,zero_pow (Nat.succ_ne_zero (2^m))] at h
   exact zero_ne_one h
 
+omit [CharP K 2] in
 theorem normOneCircle_frobenius {w : K} {m : ℕ} (h : w^(2^m+1)=1) :
     w^(2^m)=w⁻¹ := by
   have hn := normOneCircle_ne_zero h
@@ -91,12 +93,13 @@ theorem normOneLift_not_fixed {w : K} {m : ℕ} (h : w^(2^m+1)=1) (hw : w≠1) :
   intro fix
   have he := (normOneLift_trace_and_ratio h hw).1
   rw [fix] at he
-  have hz : (0:K)=1 := add_left_cancel (show normOneLift w+0=normOneLift w+1 by simpa using he)
+  have hz : (0:K)=1 := add_left_cancel (show normOneLift w+0=normOneLift w+1 by rw [add_zero]; exact he)
   exact zero_ne_one hz
 
 /-- The circle has odd order dividing 2^m+1: this explicit square root uses
 only group arithmetic, independently of a finite-field square-root API. -/
-theorem normOneCircle_has_square_root {z : K} {m : ℕ} (hm : 0<m)
+omit [CharP K 2] in
+theorem normOneCircle_has_square_root {z : K} {m : ℕ} (hm : 0 < m)
     (hz : z^(2^m+1)=1) : ∃ w : K, w^(2^m+1)=1 ∧ w^2=z := by
   cases m with
   | zero => omega
@@ -108,7 +111,7 @@ theorem normOneCircle_has_square_root {z : K} {m : ℕ} (hm : 0<m)
 
 /-- Conversely, every trace-one input has a circle parameter in the very
 same field. The square root is constructed by raising its ratio to 2^(m-1)+1. -/
-theorem exists_normOneLift_of_trace_one {x : K} {m : ℕ} (hm : 0<m)
+theorem exists_normOneLift_of_trace_one {x : K} {m : ℕ} (hm : 0 < m)
     (htr : x^(2^m)=x+1) : ∃ w : K, w^(2^m+1)=1 ∧ w≠1 ∧ normOneLift w=x := by
   have hx : x≠0 := by
     intro h
@@ -117,7 +120,7 @@ theorem exists_normOneLift_of_trace_one {x : K} {m : ℕ} (hm : 0<m)
   have hy : x+1≠0 := by
     intro h
     have hx1 : x=1 := CharTwo.add_eq_zero.mp h
-    rw [hx1,one_pow,hx1 ▸ h] at htr
+    rw [h,hx1,one_pow] at htr
     exact one_ne_zero htr
   have hc : (x+1)^(2^m)=x := by rw [add_pow_char_pow,one_pow,htr,CharTwo.add_cancel_right]
   let z := (x+1)/x
@@ -125,7 +128,7 @@ theorem exists_normOneLift_of_trace_one {x : K} {m : ℕ} (hm : 0<m)
   have hz1 : z≠1 := by
     intro h
     have bad : x+1=x := by simpa using (div_eq_iff hx).mp h
-    exact one_ne_zero (add_left_cancel (show x+1=x+0 by simpa using bad))
+    exact one_ne_zero (add_left_cancel (show x+1=x+0 by rw [add_zero]; exact bad))
   have hzq : z^(2^m)=z⁻¹ := by dsimp [z]; rw [div_pow,hc,htr,inv_div]
   have hz : z^(2^m+1)=1 := by rw [pow_succ,hzq,inv_mul_cancel₀ hz0]
   obtain ⟨w,hw,hwz⟩ := normOneCircle_has_square_root hm hz
