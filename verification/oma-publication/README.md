@@ -24,6 +24,12 @@ The receipts bind these submissions to `@tharunekam`. Left to Solve checks the q
 
 On December 4 UTC, the scheduled publisher rechecked and queued the released Erdős 1052 reduction from the existing W04 handoff. The receipt binds the exact Lean file to `@tharunekam`. [Live receipt](https://lefttosolve.com/api/submissions/ac1515d3d72153e50157a145)
 
+The publisher also sent a Delacorte reduction and its checked sixteen-case proof together, followed by the checked Kaprekar and 100-case polynomial proofs. [Delacorte receipt](https://lefttosolve.com/api/submissions/ddd55d9a8ff2a32943ddf1eb) · [Kaprekar and polynomial receipt](https://lefttosolve.com/api/submissions/d2cbe96be4ced0b535dda4f3)
+
+## Confirmed upstream landing
+
+Seven files from the December 3 signed batch landed in `65cf40cb267a7108ed56c555843ec41317e8415b`. The receipt author, original signed manifest, checked file hashes, and exact canonical Git blobs agree. The [landing record](signed-landing-20261204.json) lists every verified path. [Public receipt](https://lefttosolve.com/api/submissions/8d42ea1d95742e0194133d5a) · [Canonical commit](https://github.com/lefttosolve2/open-math-agents/commit/65cf40cb267a7108ed56c555843ec41317e8415b)
+
 The publisher checks earlier filings and worker ownership before taking additional handoffs. Seven of the 76 previously archived PRs had their exact files on upstream main at the audit snapshot. The other 69 were open at that snapshot. [Earlier recovery](../oma-recovery-20261203)
 
 The MathOverflow 341854 repair updated the existing upstream PR under `@tharunekam`. GitHub confirmed the new head `67a0d8a2ad041598284671e9e815b16821185c24`. [Existing upstream PR](https://github.com/lefttosolve2/open-math-agents/pull/177886)
