@@ -1,0 +1,61 @@
+{
+  "scope": "read-only runtime feasibility and existing remote checker audit",
+  "local": {
+    "disk_total": "20G",
+    "disk_available_observed": "44M",
+    "workspace_size_observed": "12K",
+    "opt_codex_size_observed": "3.8G",
+    "lean_on_path": false,
+    "lake_on_path": false,
+    "elan_on_path": false,
+    "lean_runtime_found_under_opt_codex": false,
+    "local_setup_feasible": false,
+    "reason": "No installed Lean/Lake runtime was found in the checked permitted locations; the official setup needs approximately 5-10 GB, far above the available space. No files were deleted and no packages installed."
+  },
+  "remote_template": {
+    "repository": "tharunekam/math-work",
+    "workflow_path": ".github/workflows/mo387302-checker-refresh.yml",
+    "driver_path": "cleanup/mo387302-checker-refresh-20261204/verify.py",
+    "request_path": "cleanup/mo387302-checker-refresh-20261204/request.json",
+    "trigger": "push to explicitly named branch and exact workflow/packet paths",
+    "permissions": {"contents": "read"},
+    "runner": "ubuntu-24.04",
+    "timeout_minutes": 90,
+    "verified_source_commit": "f94bfd82bcc75fd0e8ff2f18379ed3a2e9a7dc9c",
+    "successful_run_id": 47254016635,
+    "successful_job_id": 144776630014,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47254016635",
+    "artifact_id": 15803576227,
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47254016635/artifacts/15803576227",
+    "approximate_run_duration_seconds": 197,
+    "official_checker_exit_code": 0,
+    "official_verdict": "accepted",
+    "official_checked": true,
+    "axioms": ["Classical.choice", "Quot.sound", "propext"],
+    "upstream_merged": false,
+    "target_id": "mo-387302",
+    "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13",
+    "verdict_sha256": "4cc32d31ffc5bd903fef3b81410b18ae876a636fa5fc3b7f98c61ea0118f1ed1"
+  },
+  "template_pins": {
+    "checker_commit": "a2f0b95f9b7feb87eed6446e63c19ad63a050344",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "checkout_action": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+    "upload_artifact_action": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+  },
+  "reuse_requirements": [
+    "Use a new owned branch and disjoint packet/workflow paths; do not edit or rerun the earlier target's workflow.",
+    "Refresh current canonical checker commit, exact target statement/prerequisites, catalog runtime pin, and all relevant digests.",
+    "Preserve the original official lint/checker and independent nonce-bound axiom report.",
+    "Bind request to one exact candidate proof, unchanged canonical prerequisites, and exact expected lint identity.",
+    "After a substantive commit is pushed, discover push-triggered runs with fetch_commit_workflow_runs, then inspect jobs and logs.",
+    "Do not treat workflow success alone as proof acceptance; inspect official verdict, exit code, target identity, and allowed axioms.",
+    "Download the raw artifact using download_workflow_artifact and preserve immutable source, stdout, stderr, invocation and verdict receipts."
+  ],
+  "mutations_performed": []
+}
