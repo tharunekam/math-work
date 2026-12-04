@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T20:50:00Z",
+  "updated_at": "2026-12-04T21:55:00Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -294,6 +294,12 @@
       "result": "Normalized constant orientation family stresses have quadratic coefficient (1,-2,1)*(2-a+3b²/4)/840; finite step witness for every smooth real nonflex parameter off the residual parabola.",
       "status": "Exact Q jet certificate executed; ordinary mathematics independent review and formalization pending.",
       "scope": "Restricted group-law grids; original theorem unsolved."
+    },
+    {
+      "file": "nonflex-residual-parabola-eliminated.md",
+      "result": "Cubic coefficient -23*b*(b²+4)/1848 on residual parabola; quartic coefficient 3139/9240 at b=0. Removes residual real parameter locus for existence of small-step witness.",
+      "status": "Exact rational Taylor arithmetic executed; ordinary mathematics review pending.",
+      "scope": "restricted smooth group-law grids; root unsolved"
     }
   ],
   "hosted_verification": {
@@ -325,8 +331,8 @@
     "archive_independently_unpacked": false,
     "artifact_id": 15860395221
   },
-  "local_runtime_note": "Exact Q cusp and tangent-degeneration script passed (SymPy 1.14.0). Unchanged current operations planner executed in isolated read-only workflow and generation 8 acquired by CAS readback after a concurrent head change. Local Lean and Brave unavailable; prior 104 verified helpers preserved.",
-  "next_research_note": "exceptional-flex-all-parameters.md",
+  "local_runtime_note": "Exact rational Taylor arithmetic passed in local Python/SymPy 1.14.0, source and output Git blobs matched. Pinned unchanged ownership planner run 47432698378 and CAS acquired generation 10. Local Lean and Brave unavailable; existing 104 helpers preserved.",
+  "next_research_note": "nonflex-residual-parabola-eliminated.md",
   "site_coordination": "site-prior-work-update-1210502.json",
   "metric_exceptional_locus": {
     "note": "grid-metric-exceptional-locus.md",
@@ -394,5 +400,15 @@
     "step_exception_bound": 11368860,
     "scope": "Every normalized real exceptional flex parameter; all but finitely many steps in each fiber; no unrestricted extraction. Nonflex tangent degeneration leaves constant-sign words unresolved.",
     "status": "ordinary mathematics, exact rational certificate; independent review and formalization pending"
+  },
+  "nonflex_residual_parabola": {
+    "note": "nonflex-residual-parabola-eliminated.md",
+    "certificate": "check-nonflex-residual-jet.py",
+    "stdout": "receipts/nonflex-residual-jet.stdout.txt",
+    "source_sha256": "ff6b25bace43f908eeb0fbe72b6209124f1e21806aeaedea25fa6057dd34cd7b",
+    "stdout_sha256": "2e3435f8d6b3ab2df513a59802fd5a066e6374fe5292d9302a6ac89be4213b25",
+    "exit_status": 0,
+    "status": "ordinary mathematics, exact rational certificate, independent review and formalization pending",
+    "scope": "all real smooth nonflex parameters admit a small-step nonvanishing witness; finite step exceptions remain; no unrestricted extraction"
   }
 }
