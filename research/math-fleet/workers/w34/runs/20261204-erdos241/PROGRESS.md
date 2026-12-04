@@ -62,3 +62,7 @@ Run 47403271969 accepted the four initial signed-sum uniqueness declarations. It
 The exact validation scripts in validation/cyclic-scope-replay.py and validation/joint-certificate-replay.py have passed. The latter enumerates all 314 B3 subsets of {0,…,12}, checks 3,080 represented off-difference shifts and 36 exactly saturated shifts, and verifies the moment and support-cancellation identities. These finite calculations are diagnostics rather than proofs of the infinite claims. Their exact stdout, runtime version, and source hashes are preserved in the adjacent JSON receipts.
 
 The R4(0) and nonzero-difference formulas are now compiler-verified in the 101-declaration milestone. The next Lean candidate targets the subtraction-free identity E6+9m²=6m³+4m and is awaiting its own checker receipt. The next research target is joint discrete structure that the marginal profile relaxation discards. The root theorem, status and one-sorry count remain unchanged.
+
+## Discrete spectrum research checkpoint
+
+[RESEARCH_DISCRETE_SPECTRUM.md](RESEARCH_DISCRETE_SPECTRUM.md) records the all-frequency identities, the Boolean indicator constraints, and the exact two-point spectral stability calculation. It distinguishes these from the weaker positive semidefinite graph relaxation, for which an explicit primary-source family has the same limiting moments 1,2,4,8 at cubic coefficient2. Exact symbolic derivations are preserved in validation/spectral-algebra-replay.py and its receipt. These calculations do not close the root gap or replace the missing density argument.
