@@ -198,8 +198,8 @@ lemma pathValid_sound (v : Cube) (order : List (Fin 6))
     obtain ⟨he, hr⟩ := Bool.and_eq_true_iff.mp h
     obtain ⟨p, hlen, hsupp⟩ := ih (flip v i) hr
     refine ⟨.cons (of_decide_eq_true he) p, ?_, ?_⟩
-    · simpa only [SimpleGraph.Walk.length_cons, List.length_cons] using
-        congrArg Nat.succ hlen
+    · change p.length + 1 = order.length + 1
+      exact congrArg (fun k : Nat => k + 1) hlen
     · exact congrArg (List.cons v) hsupp
 
 lemma validOrder_spec {order : List (Fin 6)} (h : order ∈ validOrders) :

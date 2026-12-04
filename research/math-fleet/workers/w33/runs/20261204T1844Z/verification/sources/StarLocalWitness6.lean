@@ -272,7 +272,7 @@ namespace MathFleet.W33.CubeStar
 open MathFleet.W33.CubeBridge MathFleet.W33.StarReplacement
 
 def selectedVertices {n : ℕ} (v : Fin n → Bool) (T : Finset (Fin n)) :
-    Finset (Fin n → Bool) := T.image (flip v)
+    Finset (Fin n → Bool) := T.image (MathFleet.W33.CubeBridge.flip v)
 
 lemma selectedVertices_not_center {n : ℕ} (v : Fin n → Bool) (T : Finset (Fin n)) :
     v ∉ selectedVertices v T := by
@@ -305,22 +305,22 @@ theorem replaceDirections_c4_free_iff {n : ℕ} (H : SimpleGraph (Fin n → Bool
     (v : Fin n → Bool) (T : Finset (Fin n)) :
     (¬ cycleGraph 4 ⊑ replaceDirections H v T) ↔
       ∀ i ∈ T, ∀ j ∈ T, i ≠ j →
-        ¬ (H.Adj (flip v i) (flip (flip v i) j) ∧
-          H.Adj (flip v j) (flip (flip v i) j)) := by
+        ¬ (H.Adj (MathFleet.W33.CubeBridge.flip v i) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j) ∧
+          H.Adj (MathFleet.W33.CubeBridge.flip v j) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j)) := by
   unfold replaceDirections
   rw [replaceStar_c4_free_iff H v _ _ hfree]
   constructor
   · intro hcriterion i hi j hj hij
-    exact hcriterion (flip v i) (Finset.mem_image.mpr ⟨i, hi, rfl⟩)
-      (flip v j) (Finset.mem_image.mpr ⟨j, hj, rfl⟩)
+    exact hcriterion (MathFleet.W33.CubeBridge.flip v i) (Finset.mem_image.mpr ⟨i, hi, rfl⟩)
+      (MathFleet.W33.CubeBridge.flip v j) (Finset.mem_image.mpr ⟨j, hj, rfl⟩)
       (OMA.R_Erdos86_erdos_86_R2.flip_ne_flip v hij)
-      (flip (flip v i) j) (OMA.R_Erdos86_erdos_86_R2.flip_two_ne_self v hij)
+      (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j) (OMA.R_Erdos86_erdos_86_R2.flip_two_ne_self v hij)
   · intro hpairs x hx y hy hxy z hz
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
     obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hy
     have hij : i ≠ j := by
       intro h
-      exact hxy (congrArg (flip v) h)
+      exact hxy (congrArg (MathFleet.W33.CubeBridge.flip v) h)
     rintro ⟨hiz, hjz⟩
     have hzf := cube_common_neighbor v z hij hz (hH hiz) (hH hjz)
     exact hpairs i hi j hj hij
@@ -331,7 +331,7 @@ lemma selectedVertices_represent {n : ℕ} (v : Fin n → Bool)
     (hS : ∀ x ∈ S, (hypercube n).Adj v x) :
     ∃ T : Finset (Fin n), selectedVertices v T = S := by
   classical
-  let T := Finset.univ.filter fun i : Fin n => flip v i ∈ S
+  let T := Finset.univ.filter fun i : Fin n => MathFleet.W33.CubeBridge.flip v i ∈ S
   refine ⟨T, ?_⟩
   ext x
   constructor
@@ -341,7 +341,7 @@ lemma selectedVertices_represent {n : ℕ} (v : Fin n → Bool)
   · intro hx
     obtain ⟨i, hi⟩ := OMA.R_Erdos86_erdos_86_R2.hypercube_adj_iff_exists_flip.mp (hS x hx)
     refine Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, ?_⟩, hi.symm⟩
-    change flip v i ∈ S
+    change MathFleet.W33.CubeBridge.flip v i ∈ S
     rwa [← hi]
 
 section Counting
@@ -352,8 +352,8 @@ theorem local_optimality_of_direction_bound {n : ℕ} (H : SimpleGraph (Fin n �
     (hH : H ≤ hypercube n) (hfree : ¬ cycleGraph 4 ⊑ H)
     (hbound : ∀ (v : Fin n → Bool) (T : Finset (Fin n)),
       (∀ i ∈ T, ∀ j ∈ T, i ≠ j →
-        ¬ (H.Adj (flip v i) (flip (flip v i) j) ∧
-          H.Adj (flip v j) (flip (flip v i) j))) → T.card ≤ H.degree v) :
+        ¬ (H.Adj (MathFleet.W33.CubeBridge.flip v i) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j) ∧
+          H.Adj (MathFleet.W33.CubeBridge.flip v j) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j))) → T.card ≤ H.degree v) :
     ∀ (v : Fin n → Bool) (S : Finset (Fin n → Bool)) (hv : v ∉ S),
       replaceStar H v (S : Set (Fin n → Bool)) hv ≤ hypercube n →
       (¬ cycleGraph 4 ⊑ replaceStar H v (S : Set (Fin n → Bool)) hv) →
@@ -410,7 +410,7 @@ def retained (v : Cube) (i : Fin 6) : Bool :=
   (outgoingMasks.getD (vertexCode v) 0).testBit i.val
 
 def increasingEdge (v w : Cube) : Prop :=
-  ∃ i : Fin 6, v i = false ∧ w = flip v i ∧ retained v i = true
+  ∃ i : Fin 6, v i = false ∧ w = MathFleet.W33.CubeBridge.flip v i ∧ retained v i = true
 
 def witnessGraph : SimpleGraph Cube where
   Adj v w := increasingEdge v w ∨ increasingEdge w v
@@ -441,19 +441,19 @@ local instance : DecidableRel witnessGraph.Adj := by
 
 theorem witnessGraph_no_square :
     ∀ (v : Cube) (i j : Fin 6), i ≠ j →
-      ¬ (witnessGraph.Adj v (flip v i) ∧
-        witnessGraph.Adj (flip v i) (flip (flip v i) j) ∧
-        witnessGraph.Adj (flip (flip v i) j) (flip v j) ∧
-        witnessGraph.Adj (flip v j) v) := by decide +kernel
+      ¬ (witnessGraph.Adj v (MathFleet.W33.CubeBridge.flip v i) ∧
+        witnessGraph.Adj (MathFleet.W33.CubeBridge.flip v i) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j) ∧
+        witnessGraph.Adj (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j) (MathFleet.W33.CubeBridge.flip v j) ∧
+        witnessGraph.Adj (MathFleet.W33.CubeBridge.flip v j) v) := by decide +kernel
 
 def directionDegree (v : Cube) : Nat :=
-  (univ.filter fun i : Fin 6 => witnessGraph.Adj v (flip v i)).card
+  (univ.filter fun i : Fin 6 => witnessGraph.Adj v (MathFleet.W33.CubeBridge.flip v i)).card
 
 theorem finite_direction_bound :
     ∀ (v : Cube) (b : Fin 6 → Bool),
       (∀ i ∈ selectedDirections b, ∀ j ∈ selectedDirections b, i ≠ j →
-        ¬ (witnessGraph.Adj (flip v i) (flip (flip v i) j) ∧
-          witnessGraph.Adj (flip v j) (flip (flip v i) j))) →
+        ¬ (witnessGraph.Adj (MathFleet.W33.CubeBridge.flip v i) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j) ∧
+          witnessGraph.Adj (MathFleet.W33.CubeBridge.flip v j) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip v i) j))) →
       (selectedDirections b).card ≤ directionDegree v := by decide +kernel
 
 theorem finite_sum_directionDegrees : (∑ v : Cube, directionDegree v) = 248 := by
@@ -464,21 +464,21 @@ def directionPairs : Finset (Fin 6 × Fin 6) :=
 
 def emptyOrbits : Nat :=
   ((univ ×ˢ directionPairs).filter fun q : Cube × (Fin 6 × Fin 6) =>
-    ¬ witnessGraph.Adj q.1 (flip q.1 q.2.1) ∧
-    ¬ witnessGraph.Adj (flip q.1 q.2.2) (flip (flip q.1 q.2.1) q.2.2) ∧
-    ¬ witnessGraph.Adj q.1 (flip q.1 q.2.2) ∧
-    ¬ witnessGraph.Adj (flip q.1 q.2.1) (flip (flip q.1 q.2.1) q.2.2)).card
+    ¬ witnessGraph.Adj q.1 (MathFleet.W33.CubeBridge.flip q.1 q.2.1) ∧
+    ¬ witnessGraph.Adj (MathFleet.W33.CubeBridge.flip q.1 q.2.2) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip q.1 q.2.1) q.2.2) ∧
+    ¬ witnessGraph.Adj q.1 (MathFleet.W33.CubeBridge.flip q.1 q.2.2) ∧
+    ¬ witnessGraph.Adj (MathFleet.W33.CubeBridge.flip q.1 q.2.1) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip q.1 q.2.1) q.2.2)).card
 
 def oppositeOrbits : Nat :=
   ((univ ×ˢ directionPairs).filter fun q : Cube × (Fin 6 × Fin 6) =>
-    (witnessGraph.Adj q.1 (flip q.1 q.2.1) ∧
-     witnessGraph.Adj (flip q.1 q.2.2) (flip (flip q.1 q.2.1) q.2.2) ∧
-     ¬ witnessGraph.Adj q.1 (flip q.1 q.2.2) ∧
-     ¬ witnessGraph.Adj (flip q.1 q.2.1) (flip (flip q.1 q.2.1) q.2.2)) ∨
-    (¬ witnessGraph.Adj q.1 (flip q.1 q.2.1) ∧
-     ¬ witnessGraph.Adj (flip q.1 q.2.2) (flip (flip q.1 q.2.1) q.2.2) ∧
-     witnessGraph.Adj q.1 (flip q.1 q.2.2) ∧
-     witnessGraph.Adj (flip q.1 q.2.1) (flip (flip q.1 q.2.1) q.2.2))).card
+    (witnessGraph.Adj q.1 (MathFleet.W33.CubeBridge.flip q.1 q.2.1) ∧
+     witnessGraph.Adj (MathFleet.W33.CubeBridge.flip q.1 q.2.2) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip q.1 q.2.1) q.2.2) ∧
+     ¬ witnessGraph.Adj q.1 (MathFleet.W33.CubeBridge.flip q.1 q.2.2) ∧
+     ¬ witnessGraph.Adj (MathFleet.W33.CubeBridge.flip q.1 q.2.1) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip q.1 q.2.1) q.2.2)) ∨
+    (¬ witnessGraph.Adj q.1 (MathFleet.W33.CubeBridge.flip q.1 q.2.1) ∧
+     ¬ witnessGraph.Adj (MathFleet.W33.CubeBridge.flip q.1 q.2.2) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip q.1 q.2.1) q.2.2) ∧
+     witnessGraph.Adj q.1 (MathFleet.W33.CubeBridge.flip q.1 q.2.2) ∧
+     witnessGraph.Adj (MathFleet.W33.CubeBridge.flip q.1 q.2.1) (MathFleet.W33.CubeBridge.flip (MathFleet.W33.CubeBridge.flip q.1 q.2.1) q.2.2))).card
 
 theorem emptyOrbits_eq_48 : emptyOrbits = 48 := by decide +kernel
 

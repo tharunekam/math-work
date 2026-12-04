@@ -153,7 +153,8 @@ lemma replaceStar_degree_center (G : SimpleGraph V) (v : V) (S : Finset V)
     (hv : v ∉ S) : (replaceStar G v (S : Set V) hv).degree v = S.card := by
   have hN : (replaceStar G v (S : Set V) hv).neighborFinset v = S := by
     ext x
-    simp [replaceStar]
+    rw [SimpleGraph.mem_neighborFinset]
+    exact replaceStar_adj_center G v (S : Set V) hv x
   rw [← SimpleGraph.card_neighborFinset_eq_degree, hN]
 
 theorem replaceStar_edgeCard_le_iff_card (G : SimpleGraph V) (v : V) (S : Finset V)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T19:36:34.338082+00:00",
+  "recorded_at_utc": "2026-12-04T19:45:43.306263+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -34,8 +34,8 @@
     },
     {
       "kind": "geodesic_rate_derivation",
-      "result": "The combined mixed/dominant-source derivation gives limsup (M(n)/n!)^(1/n) <= (3721/12744)^(1/3), approximately0.6634140054. M(n) counts maximal increasing antipodal path families in square-free cubes.",
-      "verification": "Ordinary finite counting and uniform-cutoff proof independently reviewed in this run; 7168 dominant-source tag/top configurations and187 additional charging graphs checked. New scalar Lean source prepared. Full graph-counting and asymptotic Lean formalization incomplete. No literature-novelty or improved edge-density claim."
+      "result": "The unrestricted joint cycle/cut derivation gives limsup (M(n)/n!)^(1/n) <= (560239/1920672)^(1/3), approximately0.6631931691. M(n) counts maximal increasing antipodal path families in square-free cubes.",
+      "verification": "Ordinary graph-counting proof independently reviewed; exact earlier-defect coefficients retained, no regularity assumption. Tournament/Jensen/finite-error/scalar and187graph charging checks passed. General graph-counting and asymptotic Lean formalization incomplete. New scalar certificates prepared. No literature-novelty or improved edge-density claim."
     },
     {
       "kind": "verified_scalar_and_bridge",
@@ -46,6 +46,16 @@
       "kind": "restricted_product_obstruction",
       "result": "Exact square-defect identity for parity-layer products of two disjoint horizontal graphs and a vertical graph, with a rigorous obstruction to positive defect at large vertical bias.",
       "verification": "Ordinary derivation independently reviewed; no Lean certificate and no arbitrary-graph upper-bound claim."
+    },
+    {
+      "kind": "checked_source_scalar",
+      "result": "The55/6372 scalar lower bound and its finite-error polynomial are kernel checked.",
+      "verification": "Run47410118054 SourceScalar.lean exit0; three declarations use only propext,Classical.choice,Quot.sound. The two graph files in this run still had elaboration errors and are not accepted."
+    },
+    {
+      "kind": "restricted_product_quantitative_closure",
+      "result": "Iterated parity-layer products from a fixed seed have density surplus O(1/n), and D=O(2^n n) above density one half.",
+      "verification": "Exact degree-surplus and defect accounting independently reviewed; restricted construction only, no Lean formalization claimed."
     }
   ],
   "verifier": {
@@ -53,7 +63,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Five research sources checked in run4; corrected graph and extended star certificate plus source-loss scalar certificate prepared for run5.",
+    "status": "Run5 source-scalar certificate checked; graph elaboration fixes, isolated star helper, energy identity, dominant-source table, and joint scalar queued.",
     "official_checked": false,
     "attempts": [
       {
@@ -112,13 +122,26 @@
         "allowed_axiom_audits": 18,
         "artifact_sha256": "e64bbcba5b117a5538011eb0bbcc3698f3bb61bc473ad948aab6e0c8663644fe",
         "receipt": "receipts/run-47408711342/result.json"
+      },
+      {
+        "run_id": 47410118054,
+        "commit": "6e478c8b8395ba97cf41fe301ad9f0ab374e1665",
+        "status": "exploratory_compile_failed",
+        "compile_exit_codes": [
+          1,
+          1,
+          0
+        ],
+        "allowed_axiom_audits": 3,
+        "artifact_sha256": "1147af5aea157747164acc2d3fb1d7dc6e03f69f0b1578ec05089bdfc6d0ba79",
+        "receipt": "receipts/run-47410118054/result.json"
       }
     ],
     "active_run": null
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {
-    "operations_lease_last_write": "d7d860c48deb1d1c6c3759e0374bf5eca1ca8191",
+    "operations_lease_last_write": "eaa2e0683a3fb7213f58bc9f97fe3c915fc5aa53",
     "site_exact_registration": true,
     "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active."
   }

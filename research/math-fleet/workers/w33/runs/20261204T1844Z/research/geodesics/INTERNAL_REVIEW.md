@@ -50,3 +50,26 @@ iteration uses the same monotone suffix argument as before. The resulting
 ordinary rate is approximately0.6634140054. The new scalar identities
 were written as separate Lean obligations for the next checker run.
 The full combinatorial and limiting argument is still not formalized.
+
+## Joint cycle/cut extension
+
+The root independently derived the exact cycle-variance identity and cut
+imbalance Cauchy bound, optimized the constrained cut quadratic, and
+checked both branches of h and their matching derivatives. The treatment
+of convex max(0,L) for c>=2 and c=1, and the separate c=0 balanced-degree
+argument, correctly retains arbitrary local/root degree sequences.
+The d=0,1,2 cases and the m>=4 scope were also checked.
+
+The previous contamination coefficients still apply after marking the two
+four-set types jointly; no additional quartet type or repeated source is
+counted. Convexity gives the displayed finite error, and both R1 and R2
+are bounded by11/64 on their stated intervals. The root independently
+expanded the low SOS and high polynomial factorization and checked the
+constants8849/960336,560239/1920672, and2286951/35396.
+The independent finite checker was rerun with the reported tournament,
+Jensen, scalar, finite-dimensional, and187charging checks all passing.
+
+The resulting ordinary rate is approximately0.6631931691. Separate
+JointScalar.lean obligations certify only its polynomial identities and
+scalar estimates; arbitrary graph-counting and asymptotic bridges remain
+unformalized. This remains a research result, not a solution of Erdős86.
