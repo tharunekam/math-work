@@ -1,0 +1,2 @@
+import W19TreeBottomTransfer
+#print axioms W19TreeBottom.bottom_of_iso

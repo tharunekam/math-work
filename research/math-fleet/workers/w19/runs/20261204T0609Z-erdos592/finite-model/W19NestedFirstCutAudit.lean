@@ -1,0 +1,4 @@
+import W19NestedFirstCut
+#print axioms W19NestedFirstCut.firstJointCut
+#print axioms W19NestedFirstCut.firstPairHandoff
+#print axioms W19NestedFirstCut.classifiedFirstJointCut

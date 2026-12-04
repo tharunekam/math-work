@@ -1,0 +1,41 @@
+# A genuine common first round, and the second pending cut
+
+**Scope.** These are statements about the actual marked-child scripts of the accepted Erdős 591 game, iterated to a finite depth. They use a fixed strictly increasing subsequence, unbounded natural-valued Builder moves, and the original clocked pair payoffs. They do not supply a closed triangle for an arbitrary three-level winning graph or prove Erdős 592. The height-three case here uses the unrestricted root `W19ControlShape.root 2`. The accompanying FIRST_ROUND_VERIFIED.json binds this note, every module and audit source, its checker driver, and the clean checker receipts.
+
+**Source.** The script semantics, finite-history machinery, physical cursor and local quantifier conventions are from [the accepted Erdős 591 proof](https://github.com/lefttosolve2/open-math-agents/commit/618a8ba165fb9d0097808c5bf546444d1790f289), by @aliuyar1234, Apache 2.0. In particular its height-two `positiveCountAtCut` uses the neighborhood argument below. The depth induction, all-four-direction remainder transfer, actual first round for three arbitrary graph-implying payoffs, and the second-pending-cut consequence are the new steps here.
+
+## Why zero is not a winning root digit
+
+Write `Force U p` for the one-owner winning condition for unary predicate `U`. `Keep U p` requires every Architect branch to preserve `U`, with the same eventual Builder quantifier. A transfer from script `p` to `q` sends any forced unary predicate on `p` to a kept one on `q`. This permits retaining a restriction while another pair makes its own, potentially different, Architect choices.
+
+A totally unmarked tree and every positive decoration have the same underlying unary quantifier on returned physical values. Thus, on either endpoint, a restriction forced by an unmarked tree is kept by the unrestricted root. If the full root/root pair wins for a triangle-free edge relation, no single vertex's neighborhood can satisfy that unary quantifier: restricting both endpoints of that same genuine winning pair to its neighborhood would yield three mutually adjacent vertices.
+
+In the first left opening, choosing root quota zero leaves a plain tree. Finish it to one value and read the resulting finish obligation on the untouched right root. That right root would force the neighborhood of the value just constructed, which is impossible. At a later right-root handoff the argument is different. If the right root chooses zero, finishing that unmarked right root forces a unary condition on its returned value: the whole earlier left residual must still be able to finish against that value. Use the right-root branch twice, obtain two such endpoint restrictions, then impose them on a separate, unrestricted winning pair. Their two finish predicates on the left can be satisfied by a common value whenever the earlier left script transfers to itself. The contradiction rules out the zero branch. In both orientations a *positive genuinely winning continuation on the original subsequence* remains. Weakening an individual pair's payoff to the graph relation is used only to rule out zero; the continuation keeps its full original payoff.
+
+## How two current marked scripts share a first real cut
+
+At a shared marked internal node the two winning scripts disclose their own raw Architect digits, say `n,m`. They require `n+1,m+1` positive children. Allocate their real child-index headers using the plan: first one child read by both; then `n` children read only by the first; then `m` read only by the second. The total physical arity is common. Read every unmarked physical child before the first selected index once in both continuations. Each such Builder step intersects two eventually-winning tails and a freshness bound. Its returned tuple is the same physical tuple in both views.
+
+The first selected child is marked in both scripts. Recurse there at smaller height, without fixing any quota at a node not yet reached. At height zero choose one common fresh physical Builder value. Both views immediately perform their real cut. Reassemble the saved outer physical tuple constructors, leaving all later marks/actions to their original continuations. If the two remainders are `t₀,t₁`, each `tᵢ` transfers to each `tⱼ`: the inner inductive transfer composes with the accepted cursor transfer of the unchanged physical outer suffix. This is stronger than choosing matching heights after selecting terminal plays.
+
+The remainders also have a useful structural dichotomy. If a saved cursor has no remaining marked child for a side, it is plain whenever its return callback is plain. Otherwise, its header supplies a particular valid marked index, and every complete strictly increasing read of its physical child script must include a cut. Binding an intrinsically mandatory inner script to any callback preserves that obligation; binding a plain inner script to callbacks which are uniformly plain (or uniformly mandatory) gives the corresponding alternative. The two resulting alternatives on each side are thus **plain** or **mandatory**, not merely that some abstract physical schedule might add another cut.
+
+## The first A, B and C round
+
+All three real graph-implying root payoffs may differ, but must win on the same subsequence. The chronology below starts with the first named endpoint active in every pair.
+
+| Shared physical cut | Two active views of that vertex | Why both can start positive | Turns after the cut |
+|---|---|---|---|
+| A | AB-left, AC-left | No zero first opening | AB → B; AC → C; BC still at B |
+| B | AB-right, BC-left | The saved A remainder transfers to itself; BC is an unrestricted opening | AB → A; AC remains at C; BC → C |
+| C | AC-right, BC-right | The saved A and B remainders each self-transfer | AB, AC, BC are all back at their left endpoints |
+
+The B cut is strictly later than the A cut and the C cut strictly later than the B cut, above any given initial clock floor. There was no arbitrary reorder of two pair tapes and no terminal observation was guessed. The resulting six endpoint decorations retain the original three winning conditions, and each physical owner's two decorations transfer all unary restrictions in both directions. This opening cannot simply be iterated: after it, an owner may have its two next marked leaves in different already allocated children. Unary transfer does not identify their locations.
+
+## Why a genuinely plain A remainder cannot be the first handoff
+
+Suppose a winning graph handoff leaves A with a plain script, while B's unentered right root gets the turn. Reuse it for AC. Use the B/C part of the preceding round with one further unrestricted winning pair, so AB and AC return to this very same plain A, and BC is still genuinely winning. Read A's plain residual in common. Both neighbors can finish against this one fixed A; their forced unary conditions transfer to the B and C decorations of the third pair. A real BC edge then completes the forbidden triangle.
+
+The finish-side bookkeeping is material here: when a plain **left** source ends, surviving finish outcomes have side `false`. The formal reduction to the known plain-right closure swaps the two endpoints, *and flips the final side bit*, without changing any numeric move, any bad-clock rejection, or any score. `W19TurnReversal.scoreReversal` states equality of the scored game trees themselves.
+
+Consequently no winning graph source can be restricted to a syntactically at-most-one-cut script (one whose every possible first-cut continuation is plain). More concretely, start a real full-root game, duplicate its winning left opening, and take a shared genuine first cut. The classified remainder of the first copy is either plain or mandatory. The first alternative is excluded by the preceding triangle argument. This yields a genuine self-transferable winning remainder where **every complete increasing read of the left script makes at least one further cut**. The opponent root is still unrestricted. This does not assert where the later cut occurs in the other pair's cursor, when both views can reach it together, that arbitrary three-level payoffs are jointly realizable, or that the full ordinal coefficient is solved.

@@ -192,6 +192,10 @@ The 44 W19 sources required for the four-core proof and root axiom audit at 4156
 
 `W19SuffixRegion.iff_before_omega_omega_except_three` is verified in every universe: for countable β<ω^ω, β≠ω³, the true positive list is exactly 0,1,2,ω,ω². `W19SuffixRegion.negative_band` is also unconditional: if δ and β are countable and ω^(δ+3)<β<ω^(δ+ω), the answer is negative, with both interval endpoints excluded. The user’s complete root is still IN_PROGRESS. A separate integration review of the exact four-core graph is stored with verification. `W19RecordedChoice` now checks the accepted extension of an actual reached Architect digit; open-game classification does not follow from this lemma.
 
+## Prefix representation, three-level extraction, and actual adaptive moves
+
+The pinned kernel now verifies `W19PrefixRepresentation.represents` for every countable ordinal, with natural child numbers taken from finite actual paths. Arbitrary-depth extraction, three outer budgets and the true late-cursor replay have separate fresh receipts. The first-round packet proves that a reached winning A remainder must cut again on every complete increasing read; these results alone do not decide the open core or the original target.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
