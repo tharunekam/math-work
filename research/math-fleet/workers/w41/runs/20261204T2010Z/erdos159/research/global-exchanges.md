@@ -216,7 +216,8 @@ integer `0 <= t <= a`, average (D) over the `t`-element subsets of `I`:
 \]
 
 Here the binomial coefficient is zero if its lower index is negative or
-larger than its nonnegative upper index. If `a<2r`, there can be no edge
+larger than its nonnegative upper index. If `a<r`, the uniform stratum is
+empty; interpret the entire vertex term as zero. If `a<2r`, there can be no edge
 with two disjoint `r`-supports; take that entire edge term as zero. This
 form is suitable for a Lean proof via finite double counting.
 

@@ -35,3 +35,12 @@ The proof uses injectivity of private representatives, their disjointness from
 `I`, and the exact finite-set identity `|I \ T| + |T| = |I|`. Thus the proposed
 replacement has `|I|+1` vertices. No C4 assumption is needed for this exchange
 fact; C4-freeness enters separate estimates of private-neighbor fibers.
+
+## Verification milestone
+
+The exact draft above compiled on Lean 4.33.1 in Actions run 47417545649 at
+source commit b2e376f4f9ae98c9bbbb114953f7e067090deca8. Both modules and
+both type guards passed, with all thirteen audited declarations depending only
+on propext, Classical.choice, and Quot.sound. The literal receipt and source
+bytes are preserved in verification/attempt-3. This verifies the exchange
+helpers, not the root Ramsey statement.
