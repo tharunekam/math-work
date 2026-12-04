@@ -64,4 +64,23 @@ theorem three_difference_profile {A : Set ℕ} (hA : NtupleCondition A 3)
         (difference_add_mem_iff hA hd ha ha hb hda hab).2 (Or.inl rfl),
         (difference_add_mem_iff hA hd ha hc hd hda hcd).2 (Or.inr rfl)⟩
 
+/-- The positive difference set avoids a three-term arithmetic progression
+whose common difference also lies in that set (a Brauer configuration). -/
+theorem no_brauer_in_positiveDifferences {A : Set ℕ} (hA : NtupleCondition A 3)
+    {x h : ℕ} (hx : x ∈ positiveDifferences A) (hh : h ∈ positiveDifferences A)
+    (hstep : x + h ∈ positiveDifferences A) : x + h + h ∉ positiveDifferences A := by
+  obtain ⟨u, hu, v, hv, huv, rfl⟩ := hx
+  obtain ⟨a, ha, b, hb, hab, rfl⟩ := hh
+  rcases (difference_add_mem_iff hA hu hv ha hb huv hab).mp hstep with hjoin | hjoin
+  · have hlen : v-u + (b-a) = b-u := by omega
+    rw [hlen]
+    intro hsum
+    have hchoice := (difference_add_mem_iff hA hu hb ha hb (by omega) hab).mp hsum
+    omega
+  · have hlen : v-u + (b-a) = v-a := by omega
+    rw [hlen]
+    intro hsum
+    have hchoice := (difference_add_mem_iff hA ha hv ha hb (by omega) hab).mp hsum
+    omega
+
 end Erdos41

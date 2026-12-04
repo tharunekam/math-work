@@ -46,6 +46,15 @@ jobs:
           lean --version
           lake exe cache get
           lake build 'FormalConjectures.ErdosProblems.«41»'
+      - name: Bundle pinned Formal Conjectures objects
+        run: |
+          tar -C formal/.lake -czf "$RUNNER_TEMP/w48-fc-build.tar.gz" build
+          sha256sum "$RUNNER_TEMP/w48-fc-build.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-pinned-formal-objects
+          path: ${{ runner.temp }}/w48-fc-build.tar.gz
+          retention-days: 2
       - name: Compile research files and show axiom dependencies
         working-directory: formal
         run: |
@@ -59,12 +68,21 @@ jobs:
           export LEAN_PATH="$stage:$(lake env printenv LEAN_PATH)"
           leanbin=$(elan which lean)
           cd "$stage"
+          result=0
           for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness CubicObstruction SignedPacking IntervalPacking Multiscale; do
             echo "Compiling $module"
             sha256sum "$module.lean"
-            "$leanbin" -o "$module.olean" "$module.lean"
+            "$leanbin" -o "$module.olean" "$module.lean" || result=1
           done
+          test "$result" -eq 0
           echo 'import CubicObstruction' > Audit.lean
+          echo 'import IntervalPacking' >> Audit.lean
+          echo 'import SignedPacking' >> Audit.lean
+          echo 'import Multiscale' >> Audit.lean
+          echo '#print axioms Erdos41.IntervalPacking.signed_interval_packing' >> Audit.lean
+          echo '#print axioms Erdos41.IntervalPacking.enumeration_span' >> Audit.lean
+          echo '#print axioms Erdos41.positive_differences_uniformly_sparse' >> Audit.lean
+          echo '#print axioms Erdos41.no_brauer_in_positiveDifferences' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.root_iff_finite_deadline_obstruction' >> Audit.lean
           "$leanbin" Audit.lean | tee audit.log
           if grep -q 'sorryAx' audit.log; then exit 1; fi

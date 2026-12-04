@@ -1,5 +1,7 @@
-import FormalConjectures.ErdosProblems.«41»
-import Mathlib.Order.KonigLemma
+module
+
+public import FormalConjectures.ErdosProblems.«41»
+public import Mathlib.Order.KonigLemma
 
 /-!
 # Finite prefixes of an infinite B₃ sequence
@@ -7,6 +9,8 @@ import Mathlib.Order.KonigLemma
 A deadline is an inclusive upper bound on each individual term. The same deadlines
 are used at every depth. This makes prefix restriction a finite inverse system.
 -/
+
+public section
 
 namespace Erdos41.PrefixSearch
 
@@ -22,8 +26,9 @@ def Prefix (cap : ℕ → ℕ) (n : ℕ) :=
     StrictMono (fun i => (f i).val) ∧
     NtupleCondition (Set.range fun i => (f i).val) 3}
 
-instance (cap : ℕ → ℕ) (n : ℕ) : Finite (Prefix cap n) :=
-  inferInstanceAs (Finite {_ : (i : Fin n) → Fin (cap i + 1) // _})
+instance (cap : ℕ → ℕ) (n : ℕ) : Finite (Prefix cap n) := by
+  unfold Prefix
+  infer_instance
 
 def restrict {cap : ℕ → ℕ} {i j : ℕ} (h : i ≤ j) (p : Prefix cap j) : Prefix cap i := by
   refine ⟨fun a => p.val (Fin.castLE h a), fun a b hab => p.property.1 hab, ?_⟩
@@ -42,10 +47,10 @@ theorem infinite_iff_all_prefixes (cap : ℕ → ℕ) :
     rintro _ ⟨i, rfl⟩
     exact ⟨i.val, rfl⟩
   · intro hn
-    letI : ∀ n, Nonempty (Prefix cap n) := hn
+    let : ∀ n, Nonempty (Prefix cap n) := hn
     obtain ⟨p, hcompat⟩ := exists_seq_forall_proj_of_forall_finite
-      (α := Prefix cap) (fun h q => restrict h q) (fun _ => rfl)
-      (fun _ _ _ => rfl) (fun _ _ => Set.toFinite _)
+      (α := Prefix cap) (fun h q => restrict h q) (by intro i q; rfl)
+      (by intro i j k hij hjk q; rfl) (fun _ _ => Set.toFinite _)
     let f (a : ℕ) := ((p (a+1)).val (Fin.last a)).val
     have hval (n : ℕ) (a : Fin n) : ((p n).val a).val = f a.val := by
       have h : a.val + 1 ≤ n := a.isLt
@@ -54,7 +59,10 @@ theorem infinite_iff_all_prefixes (cap : ℕ → ℕ) :
       intro a b hab
       let i : Fin (b+1) := ⟨a, by omega⟩
       let j : Fin (b+1) := Fin.last b
-      exact (hval _ i) ▸ (hval _ j) ▸ (p (b+1)).property.1 (show i < j from hab)
+      have hlt := (p (b+1)).property.1 (show i < j from hab)
+      change ((p (b+1)).val i).val < ((p (b+1)).val j).val at hlt
+      rw [hval _ i, hval _ j] at hlt
+      exact hlt
     refine ⟨f, hf, fun i => Nat.le_of_lt_succ ((p (i+1)).val (Fin.last i)).isLt, ?_⟩
     let S (n : ℕ) : Set ℕ := Set.range fun i : Fin n => ((p n).val i).val
     have hmono : Monotone S := by

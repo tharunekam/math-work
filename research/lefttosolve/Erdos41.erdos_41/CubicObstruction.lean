@@ -1,5 +1,7 @@
-import PrefixCompactness
-import OMAReductions.R_Erdos41_erdos_41_R2
+module
+
+public import PrefixCompactness
+public import OMAReductions.R_Erdos41_erdos_41_R2
 
 /-!
 # An exact finite-deadline formulation of Erdős Problem 41
@@ -8,6 +10,8 @@ The liminf-to-enumeration estimates are from the canonical R2 reduction by
 @mucoucah. The finite inverse system and the conversion of eventual bounds to
 uniform per-index deadlines are explicit here.
 -/
+public section
+
 namespace Erdos41.PrefixSearch
 
 open Filter Set OMA.R_Erdos41_erdos_41_R2

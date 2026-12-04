@@ -1,4 +1,6 @@
-import FormalConjectures.ErdosProblems.«41»
+module
+
+public import FormalConjectures.ErdosProblems.«41»
 
 /-!
 For a finite subset of a B₃ sequence, a signed sum x+y-z with z outside
@@ -6,6 +8,8 @@ the positive pair identifies both the pair (with repetitions) and z.
 None of these values belongs to the original set. Counting inside the
 smallest interval containing these signed sums gives a local packing bound.
 -/
+
+@[expose] public section
 
 namespace Erdos41.IntervalPacking
 
@@ -40,8 +44,8 @@ private lemma value_injective {S : Finset ℕ} {A : Set ℕ}
       rcases Multiset.mem_cons.mp ha with rfl | h
       · exact hS _ z.property
       · exact hS _ (hq _ h).2
-    · simp [P.property]
-    · simp [Q.property]
+    · simp
+    · simp
     · change (P.val.sum : ℤ) - z.val = (Q.val.sum : ℤ) - w.val at heq
       simp only [Multiset.sum_cons]
       omega
@@ -68,7 +72,7 @@ private lemma value_ne_member {S : Finset ℕ} {A : Set ℕ}
     · intro x hx
       simp only [Multiset.mem_cons, Multiset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl <;> exact hS _ (by first | exact q.1.property | exact a.property)
-    · simp [P.property]
+    · simp
     · simp
     · change (P.val.sum : ℤ) - q.1.val = a.val at heq
       simp only [Multiset.sum_cons, Multiset.sum_singleton]
