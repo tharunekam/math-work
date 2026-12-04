@@ -1,0 +1,1 @@
+SetSeed(20261204); SetColumns(0); Q:=Rationals(); R<x>:=PolynomialRing(Q); for f in [x^6+94*x^3+49,25*x^6-17*x^3+1] do C:=HyperellipticCurve(f); J:=Jacobian(C); "Curve",f; "Ranks",RankBounds(J); pts,complete:=PointsGenus2(C:Fast:=true); "Rational points",pts; "Complete",complete; end for;
