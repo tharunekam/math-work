@@ -1,0 +1,81 @@
+// Fixed-slope-four base-field rectangle certificate discovery.
+#include <cassert>
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+#include <wmmintrin.h>
+using u64=uint64_t;
+using u128=__uint128_t;
+
+int m;u64 tail;u128 q,mask,eta;
+u128 cl(u64 a,u64 b){__m128i v=_mm_clmulepi64_si128(_mm_set_epi64x(0,a),_mm_set_epi64x(0,b),0);
+ alignas(16) u64 w[2];_mm_store_si128((__m128i*)w,v);return ((u128)w[1]<<64)|w[0];}
+u128 bm(u128 a,u128 b){u128 t=cl((u64)a,(u64)b),u=cl(a>>64,b>>64),v=cl((u64)a^(u64)(a>>64),(u64)b^(u64)(b>>64))^t^u;
+ u128 l=t^(v<<64),r=u^(v>>64),h=(l>>m)^(r<<(128-m));
+ while(h){
+ u128 hi=cl(h>>64,tail);l=(l&mask)^cl((u64)h,tail)^(hi<<64);r=hi>>64;
+ h=(l>>m)^(r<<(128-m));}return l&mask;}
+u128 bpower(u128 a,u128 e){u128 z=1;while(e){if(e&1)z=bm(z,a);a=bm(a,a);e>>=1;}return z;}
+u128 trace(u128 a){u128 z=0;for(int i=0;i<m;++i){z^=a;a=bm(a,a);}return z;}
+struct E{u128 a=0,b=0;
+ bool operator==(E v)const{return a==v.a&&b==v.b;}bool operator!=(E v)const{return !(*this==v);}
+ E operator+(E v)const{return {a^v.a,b^v.b};}
+ E operator*(E v)const{u128 h=bm(b,v.b),g=bm(a,v.a);return {g^(eta==1?h:bm(eta,h)),bm(a^b,v.a^v.b)^g};}
+ E sq()const{return (*this)*(*this);}E cq()const{return {a^b,b};}
+ E pw(u128 k)const{E z{1},x=*this;while(k){if(k&1)z=z*x;x=x.sq();k>>=1;}return z;}
+ E inv()const{E t=(*this)*cq();assert(t.a&&t.b==0);u128 v=bpower(t.a,q-2);return {bm(v,a^b),bm(v,b)};}
+};
+using P=std::vector<E>;
+const P X{{0},{1}},one{{1}};
+void trim(P&f){while(!f.empty()&&f.back()==E{})f.pop_back();}
+P add(P f,const P&g){f.resize(std::max(f.size(),g.size()));for(size_t i=0;i<g.size();++i)f[i]=f[i]+g[i];trim(f);return f;}
+P mul(const P&f,const P&g){if(f.empty()||g.empty())return {};P o(f.size()+g.size()-1);for(size_t i=0;i<f.size();++i)
+ for(size_t j=0;j<g.size();++j)o[i+j]=o[i+j]+f[i]*g[j];trim(o);return o;}
+P sq(const P&f){if(f.empty())return {};P z(2*f.size()-1);for(size_t i=0;i<f.size();++i)z[2*i]=f[i].sq();return z;}
+P cu(const P&f){return mul(f,sq(f));}
+P mon(P f){if(f.empty())return {};E a=f.back().inv();for(E&c:f)c=c*a;return f;}
+P rem(P f,const P&g){assert(g.size()&&g.back()==E{1});while(f.size()>=g.size()){
+ size_t n=f.size()-g.size();E a=f.back();for(size_t i=0;i<g.size();++i)f[n+i]=f[n+i]+a*g[i];trim(f);}return f;}
+P gcd(P a,P b){while(!b.empty()){b=mon(b);a=rem(a,b);std::swap(a,b);}return mon(a);}
+P der(const P&f){P z(f.size());for(size_t i=1;i<f.size();i+=2)z[i-1]=f[i];trim(z);return z;}
+E ev(const P&f,E v){E z{};for(size_t i=f.size();i--;)z=z*v+f[i];return z;}
+
+#include <cstdlib>
+#include <cstring>
+int ext,n;
+u64 seed=0x9e3779b97f4a7c15ULL;
+u64 rng(){seed^=seed<<13;seed^=seed>>7;seed^=seed<<17;return seed;}
+u128 rb(){u64 a=rng(),b=rng();return (a^((u128)b<<64))&mask;}
+E randomK(){return {rb(),ext==2?rb():(u128)0};}
+E tr(E v){E z{};for(int j=0;j<n;j++){z=z+v;v=v.sq();}assert(z==E{}||z==E{1});return z;}
+void num(u128 v){if(v>>64)printf("%llx%016llx",(unsigned long long)(v>>64),(unsigned long long)v);else printf("%llx",(unsigned long long)v);}
+void out(E v){num(v.a);putchar(':');num(v.b);}
+int termes[][3]={{41,0,0},{36,1,0},{34,0,1},{32,0,1},{31,0,1},{29,1,1},{29,0,1},{27,1,1},{27,0,2},{25,2,0},{25,0,2},{24,2,1},{22,2,1},{22,1,2},{21,4,0},{21,0,3},{20,3,0},{20,1,2},{20,0,3},{19,3,1},{19,0,3},{17,3,1},{16,5,0},{16,0,4},{15,1,3},{11,4,1},{9,4,1},{5,6,0},{0,7,0}};
+P resultant(E B,E R){P v(42);for(auto &s:termes)v[s[0]]=v[s[0]]+B.pw(s[1])*R.pw(s[2]);return v;}
+P linear_roots_factor(P f){f=mon(f);if(f.size()<2)return {};P h=rem(X,f);
+ for(int j=0;j<n;++j)h=rem(sq(h),f);return gcd(f,add(h,X));}
+void split(P f,std::vector<E>&a){if(f.size()<2)return;if(f.size()==2){a.push_back(f[0]);return;}
+ for(int j=0;j<n;++j){E val=j<m?E{(u128)1<<j,0}:E{0,(u128)1<<(j-m)};P h=rem(mul({val},X),f),T{};
+  for(int i=0;i<n;++i){T=add(T,h);h=rem(sq(h),f);}
+  P g=gcd(f,T);if(g.size()>1&&g.size()<f.size()){
+   P h1=gcd(f,add(T,one));assert(g.size()+h1.size()==f.size()+1);split(g,a);split(h1,a);return;}}
+ assert(false);}
+std::pair<E,E> invariants(E t,E z){E v=t+z,P=t.sq()+t+E{1};
+ return {(t.pw(4)+z)*v.pw(4),t*z.sq()*P.sq()*v.pw(3)};}
+int main(int argc,char**argv){assert(argc==4||argc==6);m=atoi(argv[1]);tail=strtoull(argv[2],nullptr,0);ext=atoi(argv[3]);n=ext*m;
+ assert(m>=3&&m<=127&&(ext==1||ext==2));q=(u128)1<<m;mask=q-1;
+ eta=1;while(trace(eta)!=1)eta<<=1;assert(eta<q);
+ int start=argc==6?atoi(argv[4]):0,stop=argc==6?atoi(argv[5]):192;assert(0<=start&&start<stop&&stop<=1024);
+ for(int trial=0;trial<stop;++trial){E t=randomK(),z=randomK();if(trial<start)continue;if(t==E{}||z==E{}||tr(t.inv())!=E{}||tr(z.inv())!=E{1})continue;
+  auto [B,R]=invariants(t,z);if(B==E{}||R==E{})continue;
+  P H=resultant(B,R);assert(H.size()==42&&ev(H,t+z)==E{});if(gcd(H,der(H))!=one)continue;
+  std::vector<E> vs;split(linear_roots_factor(H),vs);
+  std::vector<std::pair<E,E>> accept;
+  for(E v:vs){if(v==E{})continue;E C=B*v.pw(4).inv()+v,A=C+E{1}+v.sq(),b=E{1}+v.sq();
+   P quart{C,E{1},E{},E{},E{1}},cubic{C+R*v.pw(3).inv(),(C+E{1})*b,b,A};
+   P h=gcd(quart,cubic);assert(h.size()==2);E u=h[0],w=u+v;
+   assert(invariants(u,w)==std::make_pair(B,R));if(u!=E{}&&w!=E{}&&tr(u.inv())==E{}&&tr(w.inv())==E{1})accept.push_back({u,w});}
+  if(accept.size()<3)continue;printf("%d %d %llu ",m,ext,(unsigned long long)tail);num(eta);printf(" %d ",trial+1);
+  out(B);putchar(' ');out(R);printf(" %zu %zu",vs.size(),accept.size());for(auto x:accept){putchar(' ');out(x.first);putchar(',');out(x.second);}putchar(10);return 0;
+ }return 2;}
