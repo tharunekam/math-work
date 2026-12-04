@@ -1,0 +1,162 @@
+import Geometry35
+import PhysicalSymmetry35Review
+import PatternPrefixCReview
+import PatternPrefixDReview
+import PatternPrefixEReview
+
+#check Packing35.mem_board
+#print axioms Packing35.mem_board
+#check Packing35.mem_shape
+#print axioms Packing35.mem_shape
+#check Packing35.vCells_card
+#print axioms Packing35.vCells_card
+#check Packing35.covered_subset
+#print axioms Packing35.covered_subset
+#check Packing35.cover_card
+#print axioms Packing35.cover_card
+#check Packing35.area
+#print axioms Packing35.area
+#check Packing35.packing_subset
+#print axioms Packing35.packing_subset
+#check Packing35.exact_fifteen_subpacking
+#print axioms Packing35.exact_fifteen_subpacking
+#check Packing35.anchor_orient_injective
+#print axioms Packing35.anchor_orient_injective
+#check Packing35.slot_inj
+#print axioms Packing35.slot_inj
+#check Packing35.slot_legal
+#print axioms Packing35.slot_legal
+#check Packing35.shape_representable
+#print axioms Packing35.shape_representable
+#check Packing35.select_compatible
+#print axioms Packing35.select_compatible
+#check Packing35.projection_covers
+#print axioms Packing35.projection_covers
+#check Packing35.projection_holes
+#print axioms Packing35.projection_holes
+#check Packing35.upper_of_finite_bound
+#print axioms Packing35.upper_of_finite_bound
+#check Packing35.disproof_of_finite_bound
+#print axioms Packing35.disproof_of_finite_bound
+#check Packing35.disproof_of_exact_hole_refutation
+#print axioms Packing35.disproof_of_exact_hole_refutation
+#check Packing35.code_point
+#print axioms Packing35.code_point
+#check Packing35.point_inside
+#print axioms Packing35.point_inside
+#check Packing35.pointCode_inj
+#print axioms Packing35.pointCode_inj
+#check Packing35.encodedHoles_card
+#print axioms Packing35.encodedHoles_card
+#check Packing35.mem_encodedHoles
+#print axioms Packing35.mem_encodedHoles
+#check Packing35.PhysicalSymmetryReview.transposeCell_involutive
+#print axioms Packing35.PhysicalSymmetryReview.transposeCell_involutive
+#check Packing35.PhysicalSymmetryReview.flipRow_involutive
+#print axioms Packing35.PhysicalSymmetryReview.flipRow_involutive
+#check Packing35.PhysicalSymmetryReview.flipRow_inside
+#print axioms Packing35.PhysicalSymmetryReview.flipRow_inside
+#check Packing35.PhysicalSymmetryReview.reflectCell_involutive
+#print axioms Packing35.PhysicalSymmetryReview.reflectCell_involutive
+#check Packing35.PhysicalSymmetryReview.cell_injective
+#print axioms Packing35.PhysicalSymmetryReview.cell_injective
+#check Packing35.PhysicalSymmetryReview.mem_mapTile_iff
+#print axioms Packing35.PhysicalSymmetryReview.mem_mapTile_iff
+#check Packing35.PhysicalSymmetryReview.mapTile_twice
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_twice
+#check Packing35.PhysicalSymmetryReview.mapTile_injective
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_injective
+#check Packing35.PhysicalSymmetryReview.mapTile_card
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_card
+#check Packing35.PhysicalSymmetryReview.mapFamily_card
+#print axioms Packing35.PhysicalSymmetryReview.mapFamily_card
+#check Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff
+#check Packing35.PhysicalSymmetryReview.transpose_mem_board
+#print axioms Packing35.PhysicalSymmetryReview.transpose_mem_board
+#check Packing35.PhysicalSymmetryReview.reflect_mem_board
+#print axioms Packing35.PhysicalSymmetryReview.reflect_mem_board
+#check Packing35.PhysicalSymmetryReview.reflectCell_on_board
+#print axioms Packing35.PhysicalSymmetryReview.reflectCell_on_board
+#check Packing35.PhysicalSymmetryReview.rotate90_cell_on_board
+#print axioms Packing35.PhysicalSymmetryReview.rotate90_cell_on_board
+#check Packing35.PhysicalSymmetryReview.transpose_shape
+#print axioms Packing35.PhysicalSymmetryReview.transpose_shape
+#check Packing35.PhysicalSymmetryReview.reflect_shape
+#print axioms Packing35.PhysicalSymmetryReview.reflect_shape
+#check Packing35.PhysicalSymmetryReview.transpose_legal
+#print axioms Packing35.PhysicalSymmetryReview.transpose_legal
+#check Packing35.PhysicalSymmetryReview.reflect_legal
+#print axioms Packing35.PhysicalSymmetryReview.reflect_legal
+#check Packing35.PhysicalSymmetryReview.mapFamily_isPacking
+#print axioms Packing35.PhysicalSymmetryReview.mapFamily_isPacking
+#check Packing35.PhysicalSymmetryReview.transpose_isPacking
+#print axioms Packing35.PhysicalSymmetryReview.transpose_isPacking
+#check Packing35.PhysicalSymmetryReview.reflect_isPacking
+#print axioms Packing35.PhysicalSymmetryReview.reflect_isPacking
+#check Packing35.PhysicalSymmetryReview.covered_mapFamily
+#print axioms Packing35.PhysicalSymmetryReview.covered_mapFamily
+#check Packing35.PhysicalSymmetryReview.holes_mapFamily
+#print axioms Packing35.PhysicalSymmetryReview.holes_mapFamily
+#check Packing35.PhysicalSymmetryReview.holes_card_mapFamily
+#print axioms Packing35.PhysicalSymmetryReview.holes_card_mapFamily
+#check Packing35.PhysicalSymmetryReview.mapTile_inter
+#print axioms Packing35.PhysicalSymmetryReview.mapTile_inter
+#check Packing35.PhysicalSymmetryReview.transpose_preserves
+#print axioms Packing35.PhysicalSymmetryReview.transpose_preserves
+#check Packing35.PhysicalSymmetryReview.reflect_preserves
+#print axioms Packing35.PhysicalSymmetryReview.reflect_preserves
+#check Packing35.PhysicalSymmetryReview.rotate90_preserves
+#print axioms Packing35.PhysicalSymmetryReview.rotate90_preserves
+#check Packing35.PhysicalSymmetryReview.transpose_corner
+#print axioms Packing35.PhysicalSymmetryReview.transpose_corner
+#check Packing35.PhysicalSymmetryReview.reflect_corner
+#print axioms Packing35.PhysicalSymmetryReview.reflect_corner
+#check Packing35.PhysicalSymmetryReview.regionBudget_mapFamily
+#print axioms Packing35.PhysicalSymmetryReview.regionBudget_mapFamily
+#check Packing35.PhysicalSymmetryReview.transpose_cornerBudget
+#print axioms Packing35.PhysicalSymmetryReview.transpose_cornerBudget
+#check Packing35.PhysicalSymmetryReview.reflect_cornerBudget
+#print axioms Packing35.PhysicalSymmetryReview.reflect_cornerBudget
+#check Packing35.PhysicalSymmetryReview.transpose_budgets
+#print axioms Packing35.PhysicalSymmetryReview.transpose_budgets
+#check Packing35.PhysicalSymmetryReview.reflect_budgets
+#print axioms Packing35.PhysicalSymmetryReview.reflect_budgets
+#check Packing35.PhysicalSymmetryReview.rotate90_budgets
+#print axioms Packing35.PhysicalSymmetryReview.rotate90_budgets
+#check Packing35.PatternPrefixCReview.catalogRows_size
+#print axioms Packing35.PatternPrefixCReview.catalogRows_size
+#check Packing35.PatternPrefixCReview.transposeRows_size
+#print axioms Packing35.PatternPrefixCReview.transposeRows_size
+#check Packing35.PatternPrefixCReview.catalogIndex_bounded
+#print axioms Packing35.PatternPrefixCReview.catalogIndex_bounded
+#check Packing35.PatternPrefixCReview.transposeRaw_bounded
+#print axioms Packing35.PatternPrefixCReview.transposeRaw_bounded
+#check Packing35.PatternPrefixDReview.catalogRows_size
+#print axioms Packing35.PatternPrefixDReview.catalogRows_size
+#check Packing35.PatternPrefixDReview.transposeRows_size
+#print axioms Packing35.PatternPrefixDReview.transposeRows_size
+#check Packing35.PatternPrefixDReview.catalogIndex_bounded
+#print axioms Packing35.PatternPrefixDReview.catalogIndex_bounded
+#check Packing35.PatternPrefixDReview.transposeRaw_bounded
+#print axioms Packing35.PatternPrefixDReview.transposeRaw_bounded
+#check Packing35.PatternPrefixDReview.transposeIndex_involutive
+#print axioms Packing35.PatternPrefixDReview.transposeIndex_involutive
+#check Packing35.PatternPrefixEReview.catalogRows_size
+#print axioms Packing35.PatternPrefixEReview.catalogRows_size
+#check Packing35.PatternPrefixEReview.transposeRows_size
+#print axioms Packing35.PatternPrefixEReview.transposeRows_size
+#check Packing35.PatternPrefixEReview.catalogIndex_bounded
+#print axioms Packing35.PatternPrefixEReview.catalogIndex_bounded
+#check Packing35.PatternPrefixEReview.transposeRaw_bounded
+#print axioms Packing35.PatternPrefixEReview.transposeRaw_bounded
+#check Packing35.PatternPrefixEReview.transposeIndex_involutive
+#print axioms Packing35.PatternPrefixEReview.transposeIndex_involutive
+#check Packing35.PatternPrefixEReview.transposeIndex_no_fixed
+#print axioms Packing35.PatternPrefixEReview.transposeIndex_no_fixed
+#check Packing35.PatternPrefixEReview.representatives_card
+#print axioms Packing35.PatternPrefixEReview.representatives_card
+#check Packing35.PatternPrefixEReview.representatives_lower
+#print axioms Packing35.PatternPrefixEReview.representatives_lower
+#check Packing35.PatternPrefixEReview.normalizeIndex_mem
+#print axioms Packing35.PatternPrefixEReview.normalizeIndex_mem
