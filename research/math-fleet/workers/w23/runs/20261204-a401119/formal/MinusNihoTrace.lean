@@ -51,6 +51,7 @@ theorem trace_one_conjugate (m : ℕ) (x : K) (htr : x^(2^m)=x+1) :
     (x+1)^(2^m)=x := by
   rw [add_pow_char_pow,one_pow,htr,CharTwo.add_cancel_right]
 
+omit [CharP K 2] in
 theorem trace_one_dickson_product (w : K) (hw : w≠0) (t : ℕ) :
     (w^2+1)*((w^2)^t + ((w^2)⁻¹)^t/(w^2)) =
       (w+w⁻¹)*(w^(2*t+1)+(w^(2*t+1))⁻¹) := by
@@ -60,7 +61,6 @@ theorem trace_one_dickson_product (w : K) (hw : w≠0) (t : ℕ) :
   simp only [he, inv_pow, hcomm]
   have ht : w^t≠0 := pow_ne_zero _ hw
   field_simp [hw, ht]
-  <;> ring
 
 theorem trace_one_minus_niho_derivative {m t : ℕ} (hm : 0 < m) (ht : 0 < t) (x w : K)
     (htr : x^(2^m)=x+1) (hw : w^2=(x+1)/x) :
@@ -82,7 +82,7 @@ theorem trace_one_minus_niho_derivative {m t : ℕ} (hm : 0 < m) (ht : 0 < t) (x
     ((w^2)⁻¹)^t/(x+1)+(w^2)^t/x = x⁻¹*((w^2)^t+((w^2)⁻¹)^t/(w^2)) := by
       rw [← hmul]
       field_simp
-      <;> ring
+      ring
     _ = _ := by rw [hrec]
 
 end MathFleet.W23.A401119

@@ -102,4 +102,43 @@ theorem kasami_nonadmissible_of_twelve_dvd {n k : ℕ} (hn : n ≠ 0) (hd : 12 �
   rw [hu] at hh
   norm_num at hh
 
+
+theorem kasami_eight_residue {n k : ℕ} (hn : 8 ∣ n) (hg : Nat.gcd n k = 2) :
+    kasamiExponent k % 255 = 13 ∨ kasamiExponent k % 255 = 208 := by
+  have htwo : 2 ∣ k := hg ▸ Nat.gcd_dvd_right n k
+  have hfour : ¬ 4 ∣ k := by
+    intro h
+    have hh := Nat.dvd_gcd ((by decide : 4 ∣ 8).trans hn) h
+    rw [hg] at hh
+    norm_num at hh
+  have hk : k % 8 = 2 ∨ k % 8 = 6 := by omega
+  have hp := kasami_power_reduce_period (m := 255) (p := 8) (by decide) k
+  rcases hk with hk | hk
+  · rw [hk] at hp
+    exact Or.inl (kasami_modEq_of_power (r := 13) hp (by decide))
+  · rw [hk] at hp
+    exact Or.inr (kasami_modEq_of_power (r := 208) hp (by decide))
+
+theorem kasami_nonadmissible_of_eight_dvd_of_witness {n k : ℕ} (hn : n ≠ 0) (hd : 8 ∣ n)
+    (hu : Nat.gcd (kasamiExponent k) (2 ^ n - 1) = 1) (h8 : 6 ≤ diffUnif 8 13) :
+    diffUnif n (kasamiExponent k) ≠ 4 := by
+  intro hdu
+  have hne := even_iff_two_dvd.mpr ((by decide : 2 ∣ 8).trans hd)
+  have hg := kasami_gcd_two_of_admissible hn hne hu hdu
+  have hr := kasami_eight_residue hd hg
+  have hpos : kasamiExponent k % (2 ^ 8 - 1) ≠ 0 := by
+    change kasamiExponent k % 255 ≠ 0
+    omega
+  have hs := diffUnif_subfield_mod_le (t := 8) (by decide) hn hd
+    (kasamiExponent k) (Nat.ne_of_gt (kasami_exponent_positive k)) hpos
+  change diffUnif 8 (kasamiExponent k % 255) ≤ diffUnif n (kasamiExponent k) at hs
+  rw [hdu] at hs
+  rcases hr with hr | hr
+  · rw [hr] at hs
+    omega
+  · rw [hr] at hs
+    change diffUnif 8 (2 ^ 4 * 13) ≤ 4 at hs
+    rw [diffUnif_frobenius] at hs
+    omega
+
 end MathFleet.W23.A401119

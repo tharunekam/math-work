@@ -20,7 +20,7 @@ theorem dim_isotropic_restriction_bound (B : V →ₗ[F] Module.Dual F V) (W : S
     intro u v huv
     apply Subtype.ext
     apply Subtype.ext
-    exact congrArg Subtype.val huv
+    exact congrArg (fun z : B.ker => (z : V)) huv
   have h1 := Submodule.finrank_mono hr
   have h2 := LinearMap.finrank_le_finrank_of_injective hi
   have h3 := L.finrank_range_add_finrank_ker
