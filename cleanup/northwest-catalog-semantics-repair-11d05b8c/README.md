@@ -1,21 +1,21 @@
-# Finish the existing northwest-catalog semantics repairs
+# Verified northwest-catalog semantics repairs
 
-This cleanup continues the reviewed repairs from merged [PR #168](https://github.com/tharunekam/math-work/pull/168) and the original owner's exact incidence proof from `7044b387a5f85a22cf7d50e7b1167f85bde3b1ea`. Work remains in [PR #172](https://github.com/tharunekam/math-work/pull/172). The original source checkpoint PR #161 merged into `research/math-fleet/w10`; its accepted probes and failed semantics receipts remain preserved.
+**All 21 modules and all 206 public declaration reports passed** in [run 47415052683](https://github.com/tharunekam/math-work/actions/runs/47415052683), checking exact source `740219730bfa272feaefa31bb848e4b493428077`. The [original checker receipt](receipts/run-47415052683/final-receipt.json) and [independent archive review](receipts/run-47415052683/review.json) are preserved here. [PR #172](https://github.com/tharunekam/math-work/pull/172) is the delivery for this bounded cleanup.
 
-## Checked progress
+## Result
 
-The [first pinned repair run](https://github.com/tharunekam/math-work/actions/runs/47412235115), on `fba3a4dc9167609ab486cf50fb5b1f798f434fe5`, compiled 19 of 21 modules and produced 179 of 206 reports. Every observed report uses permitted axioms. The saved-counter repair, slot decoder and reused incidence proof passed in 7.008, 2.002 and 5.806 seconds respectively. Their exact source bytes remain unchanged.
+The saved-counter proof checks all 2,017 original clauses and transports their equality to the physical extension. The decoder proof verifies every bounded coordinate. The original owner's incidence proof is reused byte-for-byte. The saved-blocker proof checks all 662 original rows in 26 private computations and proves complete contiguous coverage; it compiled in 69.063 seconds. The numeric model proof, including `physical_holes` and `physical_missing_model`, compiled in 6.006 seconds.
 
-The [complete raw receipt and independent review](receipts/run-47412235115/) preserve the two failures. SavedBlocker was killed with one cgroup OOM kill; no declaration-level diagnostic was emitted. The newly reachable Numeric module had one dependent-rewrite error at `physical_holes`. The first attempt is not whole-request acceptance.
+All 206 requested reports appeared exactly once (91 new helpers and 115 baseline declarations), with only permitted axioms. No module failed or was skipped. All source digests, pinned dependency/runtime identities and pre/post canonical input bindings matched. The full run recorded no memory-limit or OOM events. Compilation plus the full fresh axiom audit took 258.904 seconds; actual peak memory was not recorded.
 
-## Current verification
+The raw receipt is 74,157 bytes, SHA-256 `e05e49e51a313a40acfed787cfe5989dcf81ecb5dee79c7b6e6d25dbbd28aa0f`. The independently downloaded 8,599,784-byte artifact ZIP has SHA-256 `296be4ce61f1e81371475451e63e000684d590f7d4d41808ab09e1886b5933f5`. Its exact source files and 206 raw compiler reports were independently checked against the request and final receipt. The complete proof sources and durable receipts are in this commit.
 
-[Revision 4 run](https://github.com/tharunekam/math-work/actions/runs/47415052683) checks source `740219730bfa272feaefa31bb848e4b493428077`. It divides the same 662-row ordered equality into 26 private kernel checks and proves their complete contiguous coverage. The numeric proof now applies the pinned `decide_eq_decide` equivalence. These two repairs preserve all public theorem statements, import lists and raw rows. The other 19 module blobs are unchanged.
+## Source and failed attempt preserved
 
-Two independent reviewers checked the exact source, all 21 module hashes, the unchanged 206-declaration audit, and the corrected [static validation report](hosted/STATIC-VALIDATION.json). Static review does not establish kernel acceptance. The second compiler result is pending. Compiler/dependency pins, 6 GiB memory limit, module timeouts, offline execution and permitted-axiom gates remain unchanged.
+This work continues merged [PR #168](https://github.com/tharunekam/math-work/pull/168), preserving the original catalog work and the owner's incidence proof from `7044b387a5f85a22cf7d50e7b1167f85bde3b1ea`. The initial [19/21-module receipt](receipts/run-47412235115/) remains unchanged. It records the first accepted counter/decoder/incidence repairs and the exact OOM/dependent-rewrite failures that the final revision resolved.
 
-Start with [STATE.json](STATE.json), the [source-pinned request](hosted/helper-request.json), and the [compiler packet](hosted/README.md). The required result is all 21 modules and all 206 permitted-axiom reports in the same valid request.
+The [hosted packet](hosted/) remains byte-for-byte identical to the successful source revision. Its preparation records are historical; the actual accepted result is the receipt above. The [request](hosted/helper-request.json) and [central declaration audit](hosted/review/A214294IndependentHelperAudit.lean) preserve the original public statements, all raw rows, 21-module and 206-declaration gates, compiler/dependency pins, axiom policy and resource limits.
 
-## Scope and coordination
+## Remaining parent work
 
-The original full A214294 owner, concrete input probes, and full-catalog certificate work retain their scopes. [Coordination with the original owner](https://github.com/tharunekam/math-work/pull/171#issuecomment-7422801264) records precise diagnostics and reusable source fixes. This helper repair does not establish the complete A214294 theorem, supply an official target verdict, or create an upstream publication intent.
+This completes the scoped semantics repair. Full physical interpretation of the original saved-CNF prefix, the concrete complete RUP refutation and the A214294 root statement remain with their existing owners. This packet is a conditional-helper result; it is not an official target verdict or upstream root publication. [Owner coordination](https://github.com/tharunekam/math-work/pull/171#issuecomment-7422801264) records the boundary and reusable diagnostics. Start with [STATE.json](STATE.json) for the exact source, receipt and delivery status.
