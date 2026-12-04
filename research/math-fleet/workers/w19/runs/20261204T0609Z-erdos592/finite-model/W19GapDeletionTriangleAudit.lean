@@ -1,0 +1,5 @@
+import W19GapDeletionTriangle
+#print axioms W19GapDeletionTriangle.realize
+#print axioms W19GapDeletionTriangle.triangle
+#print axioms W19GapDeletionTriangle.deleteFirst
+#print axioms W19GapDeletionTriangle.anyDeletion

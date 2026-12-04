@@ -1,0 +1,7 @@
+# Arbitrary single-leaf deletion in a fixed inside record
+
+`W19GapDeletionTriangle.anyDeletion` covers every fixed-record pair for which the right selected tree is obtained by removing one leaf of the left selected tree and suppressing empty ancestors. For a first or last leaf, drop the first or last adjacent gap. For an internal leaf, replace its two adjacent heights (a,b) by (max(a,b)). The common prefix, suffix, and location of the removed leaf are unrestricted. The theorem preserves the actual original payoff and every initial floor.
+
+A reads the left tree with all its leaves read by both views. C does the same for the right tree. B uses the left tree, marking the removed leaf only for BC and marking every other leaf for both games. Run A/B/C rounds up to the deletion. The next A-both and B-second moves give all three cut clocks the same odd value. The suffix can now consume all remaining common leaves in C/B/A rounds. All three clocks then stand at the same odd value with C exhausted. Removing the last leaf uses the previously proved aligned construction. [Physical order](W19DeletionTurns.lean) · [Gap merge and game theorem](W19GapDeletionTriangle.lean)
+
+For example, take left gaps ((1,3,1)) and right gaps ((3,1)), deleting the second left leaf. The left profile begins and ends strictly below its maximum, and its first two gaps differ from the right profile. The same identity permits further common gaps on either side of the deletion at any length. Arbitrary pairs of fixed records need not have this deletion relation.

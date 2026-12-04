@@ -1,0 +1,4 @@
+import W19PentagonObstruction
+#print axioms W19PentagonObstruction.low_small
+#print axioms W19PentagonObstruction.pentagon_centers
+#print axioms W19PentagonObstruction.independent_of_no_pentagon

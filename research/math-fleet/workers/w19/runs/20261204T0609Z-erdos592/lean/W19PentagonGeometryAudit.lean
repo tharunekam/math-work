@@ -1,0 +1,2 @@
+import W19PentagonGeometry
+#print axioms W19PentagonGeometry.closed_walk
