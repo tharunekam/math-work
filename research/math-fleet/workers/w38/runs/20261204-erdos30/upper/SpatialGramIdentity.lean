@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Ring
 import Lean.Elab.Tactic.Omega
 
@@ -12,7 +13,10 @@ variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
 
 theorem sum_square (x : E → ℝ) :
     (∑ e, x e) ^ 2 = ∑ e, ∑ f, x e * x f := by
-  simp only [pow_two, Finset.sum_mul, Finset.mul_sum]
+  rw [pow_two, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro e he
+  rw [Finset.mul_sum]
 
 theorem incidence_quadratic_identity (A : V → E → ℝ) (x : E → ℝ) :
     (∑ e, x e) ^ 2 - (∑ v, (∑ e, A v e * x e) ^ 2) + (∑ e, x e ^ 2) =
@@ -48,6 +52,7 @@ theorem incidence_quadratic_identity (A : V → E → ℝ) (x : E → ℝ) :
         Finset.sum_sub_distrib]
     _ = _ := by rw [hdiag]
 
+omit [Fintype V] in
 theorem pair_inter_card [DecidableEq V] (s t : Finset V)
     (hs : s.card = 2) (ht : t.card = 2) :
     (s ∩ t).card = if s = t then 2 else if Disjoint s t then 0 else 1 := by
@@ -76,7 +81,7 @@ theorem pair_inter_card [DecidableEq V] (s t : Finset V)
         intro v hv hv'
         have hm : v ∈ s ∩ t := Finset.mem_inter.mpr ⟨hv, hv'⟩
         rw [Finset.card_eq_zero.mp h] at hm
-        simpa using hm
+        simp at hm
       omega
 
 theorem incidence_pair_overlap [DecidableEq V] (edge : E → Finset V)
@@ -94,7 +99,9 @@ theorem incidence_pair_overlap [DecidableEq V] (edge : E → Finset V)
         apply Finset.sum_congr rfl
         intro v hv
         by_cases he : v ∈ edge e <;> by_cases hf : v ∈ edge f <;> simp [he, hf]
-      _ = _ := by simp
+      _ = _ := by
+        rw [Finset.sum_ite_mem_eq]
+        simp
   rw [hsum, pair_inter_card (edge e) (edge f) (hcard e) (hcard f)]
   by_cases hef : e = f
   · subst f
@@ -124,7 +131,8 @@ theorem two_uniform_edge_disjoint_gram_identity [DecidableEq V]
       have hc := hcard e
       simp only [Finset.inter_self, Finset.card_empty] at hzero
       omega
-    simp [hn]
+    simp only [if_pos rfl, if_neg hn]
+    ring
   · by_cases hd : Disjoint (edge e) (edge f) <;> simp [hef, hd]
 
 theorem four_phase_pair_frame (x y z : ℝ) :
