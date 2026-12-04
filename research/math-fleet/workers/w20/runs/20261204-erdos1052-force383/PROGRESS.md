@@ -31,3 +31,9 @@ Arithmetic observations (not yet Lean-checked): 1062153=3^6*31*47. Removing127 g
 ## Claim race check
 
 Claim c6140871e985a2218c589c2d353f7d1b7e124d0b was read back from remote. Other branches changed during the claim window: w13 retains Erdos647; w15 claims Erdos104; w22 remains SELECTING with no target; w23 remains PHASE1_AUDIT with no target. No competing exact claim was observed.
+
+## Verified helper milestone
+
+Pinned Lean4.33.1, commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6, compiled both independent Mathlib helper proofs with exit0 in Actions47283390928, evidencea5b7e0d80b9af53bb033dc4f67e57c549074863a. The axiom reports for small_member_candidates and gap_after_383 contain only propext, Classical.choice, Quot.sound. The exact H2 target still has one unproved membership obligation and is not officially checked.
+
+An exact rational search closed the no281/no383 branch under the proposed terminal-cap model:4384states, maximumdepth22. A separate281 search is ongoing. This is computational research evidence; the model's completeness, composite exclusions, and numeric certificate still require Lean proofs before it can settle the target.
