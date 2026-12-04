@@ -1,0 +1,43 @@
+--- hosted-lean-pattern-symbolic-prefix-v1/replay.yml
++++ hosted-lean-pattern-symbolic-prefix-v2/replay.yml
+@@ -5,14 +5,14 @@
+       - verification/math-fleet/20261204-c3333-53e3f53c6189
+     paths:
+       - .github/workflows/c3333-pattern-prefix.yml
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1/run_hosted.py
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1/run_hosted.sh
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1/helper-request.json
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1/derived/Geometry35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1/derived/PhysicalSymmetry35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1/derived/PatternPrefixKReview.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1/reference/pinned-statement.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1/reference/lake-manifest.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2/run_hosted.py
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2/run_hosted.sh
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2/helper-request.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2/derived/Geometry35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2/derived/PhysicalSymmetry35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2/derived/PatternPrefixLReview.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2/reference/pinned-statement.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2/reference/lake-manifest.json
+ permissions:
+   contents: read
+ concurrency:
+@@ -24,7 +24,7 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 80
+     env:
+-      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1
++      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2
+       GIT_OPTIONAL_LOCKS: '0'
+       GIT_TERMINAL_PROMPT: '0'
+       MATHLIB_NO_CACHE_ON_UPDATE: '1'
+@@ -44,7 +44,7 @@
+           path: evidence
+           fetch-depth: 1
+           persist-credentials: false
+-          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v1
++          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-symbolic-prefix-v2
+       - name: Read the original Geometry dependency at the frozen source commit
+         timeout-minutes: 3
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

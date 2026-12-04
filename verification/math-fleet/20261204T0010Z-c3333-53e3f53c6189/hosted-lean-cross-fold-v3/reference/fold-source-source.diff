@@ -1,0 +1,23 @@
+--- CrossFold35Review.v1.lean
++++ CrossFold35Review.v2.lean
+@@ -134,8 +134,9 @@
+         change extendGates (bound + 2) rest (extendGate bound gate assign) idx = assign idx
+         exact (tail.1 idx (by omega)).trans (one.2 idx small)
+       · intro other member
+-        rcases List.mem_cons.mp member with rfl | member
+-        · exact gate_truth_preserved (bound + 2) gate (extendGate bound gate assign)
++        rcases List.mem_cons.mp member with same | member
++        · subst other
++          exact gate_truth_preserved (bound + 2) gate (extendGate bound gate assign)
+             (extendGates (bound + 2) rest (extendGate bound gate assign))
+             (fresh_gate_support bound gate parts.1) tail.1 one.1
+         · exact tail.2 other member
+@@ -157,7 +158,7 @@
+             simpa only [freshSequence, Bool.and_eq_true] using ready
+           change (freshGate bound gate &&
+             freshSequence (bound + 2) (rest.take count)) = true
+-          exact Bool.and_eq_true.mpr ⟨parts.1, ih (bound + 2) rest parts.2⟩
++          rw [parts.1, ih (bound + 2) rest parts.2]
+ 
+ /-- Finite check of the actual imported 66 gates, starting at fresh ID 9151. -/
+ theorem cross_allocation_certificate :

@@ -1,0 +1,68 @@
+--- hosted-lean-pattern-symbolic-prefix-v1/run_hosted.py
++++ hosted-lean-pattern-symbolic-prefix-v2/run_hosted.py
+@@ -37,7 +37,7 @@
+ MODULE_HASHES = {
+     "Geometry35": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+     "PhysicalSymmetry35Review": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+-    "PatternPrefixKReview": "06cb748fe4433cb9c0871dec3aec48736208343441117858a78ed6acdc6f11d7"
++    "PatternPrefixLReview": "90ecb931f9cd6480a7ef9ac4ff39755adb7b91ba2ad5171659929d87aa7bbe70"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -47,7 +47,7 @@
+     "PhysicalSymmetry35Review": [
+         "Geometry35"
+     ],
+-    "PatternPrefixKReview": [
++    "PatternPrefixLReview": [
+         "PhysicalSymmetry35Review"
+     ]
+ }
+@@ -55,7 +55,7 @@
+     "Geometry35"
+ ]
+ PACKET_KIND = "hosted_pattern_symbolic_prefix"
+-PACKET_REVISION = 1
++PACKET_REVISION = 2
+ THEOREM_COUNT = 68
+ NEW_THEOREM_COUNT = 8
+ DEPENDENCY_THEOREM_COUNT = 60
+@@ -72,7 +72,7 @@
+ MODULE_SECONDS = {
+     "Geometry35": 480,
+     "PhysicalSymmetry35Review": 300,
+-    "PatternPrefixKReview": 180
++    "PatternPrefixLReview": 180
+ }
+ AUDIT_SECONDS = 180
+ COMPILE_SECONDS = 1500
+@@ -187,7 +187,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated Pattern symbolic lookup prefix v1 request")
++            "Expected the isolated Pattern symbolic lookup prefix v2 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -551,13 +551,13 @@
+                "compile_ledger": ledger, "evidence_commit": validation.get("evidence_commit"),
+                "request_sha256": sha(packet / "helper-request.json"), "source_sha256": MODULE_HASHES,
+                "limitations": [
+-    "Diagnostic symbolic lookup prefix only: success checks the exact first eight Pattern V6 statements under a distinct namespace. It does not accept the complete 26-report Pattern module or the separate 191-report bridge request.",
+-    "The prefix preserves the exact reviewed full V6 bytes through transposeIndex_no_fixed, with only a diagnostic comment, namespace rename, reports and namespace closure. The full candidate changes only the transposeRaw_parity proof body.",
+-    "The eight renamed reports are diagnostic bookkeeping and provide zero additional full Pattern theorem credit. The first four renamed J statements passed an earlier paired run; they do not accept the repaired fifth theorem or its consumers.",
+-    "The sixty dependency reports concern exact Geometry and PhysicalSymmetry sources compiled with allowed reports in the successful portion of actual full V7. All three modules and all 68 reports must pass this diagnostic request.",
+-    "Actual full V7 records a maximum-heartbeat error in transposeRaw_parity, three unknown-constant errors, and eventual 900-second module timeout. Recorded memory counters remained zero. This packet does not claim a measured repair improvement.",
+-    "Prior parity baseline I recorded an OOM kill; candidate J passed its four statements with unchanged cumulative memory counters. The paired request as a whole remained false.",
+-    "A partial audit never constitutes complete diagnostic acceptance. The full 26 Pattern reports, all 191 bridge reports, and the official target remain separate unaccepted requirements.",
++    "Diagnostic explicit lookup repair only: success checks the exact first eight full Pattern V7 statements under the L namespace, not the complete 26-report Pattern module or separate 191-report bridge request.",
++    "Full source V7 changes only the getElem!_pos application in transposeRaw_parity to supply the collection and index explicitly. All 26 public statements, reports, definitions, literal data, options and all other source bytes remain fixed.",
++    "The L prefix is the exact source cut through transposeIndex_no_fixed with the recorded ordinary comment, namespace rename, eight reports and closure. Its eight renamed reports provide zero additional full Pattern theorem credit.",
++    "Actual K failed with one GetElem? Nat Nat synthesis error after 33.227800108 seconds, with no timeout and zero recorded memory events. Its 60 dependency reports passed. This new repair has no observed kernel or resource result yet.",
++    "The earlier J prefix passed only four statements. Earlier full bridge V7 separately recorded a fifth-theorem heartbeat error and eventual module timeout. Neither result accepts L or the complete full Pattern module.",
++    "Both exact Geometry and PhysicalSymmetry dependencies and all eight L declarations are required: all three modules and all 68 distinct allowed reports must pass. A partial audit never constitutes complete diagnostic acceptance.",
++    "The original Geometry checkout authentication, allowed axioms, source policy and resource caps remain unchanged. The full 26 Pattern and 191 bridge requirements and official target stay separate.",
+     "This job supplies no official target verdict, full root acceptance or publication intent."
+ ]}
+     save(results / "research-helper-receipt.json", receipt)

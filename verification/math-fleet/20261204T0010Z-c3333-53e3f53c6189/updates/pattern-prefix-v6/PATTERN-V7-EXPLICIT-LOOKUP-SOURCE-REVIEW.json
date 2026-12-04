@@ -1,0 +1,111 @@
+{
+  "kind": "independent_pattern_v7_explicit_lookup_source_review",
+  "review_date_utc": "2026-12-04",
+  "reviewer": "/root/direct_rup_witnesses",
+  "source_review_passed": true,
+  "conclusion": "No concrete blocker found in the single explicit-argument repair. It fixes the container/index inference ambiguity reported by actual K8 diagnostics without changing the generic lookup proof, statements or data. The candidate remains uncompiled.",
+  "candidate": {
+    "path": "c3333-pattern-normalization-review-v7/PatternNormalization35Review.lean",
+    "bytes": 38944,
+    "sha256": "cd45b005755ffb61a1978202db826100503360cd41fc8adb7ab871d017c13265",
+    "source_diff": {
+      "path": "c3333-pattern-normalization-review-v7/source.diff",
+      "bytes": 467,
+      "sha256": "7111f5312e6241f8e077b18c316f5b35635330aeceea7e54ad30963cac22a22e"
+    },
+    "proof_body": {
+      "path": "c3333-pattern-normalization-review-v7/PROOF_BODY.txt",
+      "bytes": 640,
+      "sha256": "6f302b30b59ef0ebea1299e2df8effdadccfcc562f033f9069ad174257d5323a"
+    },
+    "manifest_not_yet_reviewed": true
+  },
+  "prior": {
+    "path": "c3333-pattern-normalization-review-v6/PatternNormalization35Review.lean",
+    "bytes": 38927,
+    "sha256": "f5e1470a6a6d976711a4e4c6bdbc4b8e2339e014962d3b3e428cf01c216f4055",
+    "manifest_sha256": "aa25c82353e290a6ebbddf327f35d39c6ebedcb9fef9b4d6d34c560b5279eee2"
+  },
+  "exact_delta": {
+    "theorem": "Packing35.PatternNormalizationReview.transposeRaw_parity",
+    "full_source_line": 834,
+    "before": "getElem!_pos _ _ hi",
+    "after": "getElem!_pos (Array.ofFn f) j.val hi",
+    "before_occurrence_count": 1,
+    "prior_bytes_with_this_one_replacement_equal_candidate": true,
+    "byte_delta": 17,
+    "every_other_source_byte_unchanged": true,
+    "all_26_theorem_statements_definitions_data_imports_options_and_reports_unchanged": true,
+    "axiom_report_count_before": 26,
+    "axiom_report_count_after": 26,
+    "axiom_report_names_identical": true
+  },
+  "actual_failure": {
+    "run_id": 47293756565,
+    "raw_receipt_path": "bridge-observations/47293756565/recovered/research-helper-receipt.json",
+    "raw_receipt_bytes": 22322,
+    "raw_receipt_sha256": "f61d356725eac4fe5c8e13bb2c07d259911f44b23e31702e719c582220705643",
+    "evidence_commit": "53c51c86e3cf6b346d09964cd205bb10044e0074",
+    "request_sha256": "7c4bf0d567112ad7d7970dd06a22545ae732f5b2b12d03044efe19c87ab7ff98",
+    "module": "PatternPrefixKReview",
+    "source_sha256": "06cb748fe4433cb9c0871dec3aec48736208343441117858a78ed6acdc6f11d7",
+    "helper_check_passed": false,
+    "observed_reports": 60,
+    "audit_scope": "successful_modules_only",
+    "required_modules": 3,
+    "required_reports": 68,
+    "exit_code": 1,
+    "elapsed_seconds": 33.227800108,
+    "timeout_seconds": 180,
+    "stopped_for": null,
+    "compiler_error_count": 1,
+    "error_position": {
+      "line": 842,
+      "column": 38,
+      "end_column": 57
+    },
+    "error": "failed to synthesize instance of type class GetElem? ℕ ℕ ?m.103 LT.lt",
+    "json_parse_error_lines": [],
+    "recorded_cgroup_memory_events_before_and_after_all_zero": true,
+    "interpretation": "The actual K module failed at the generic bang-index-to-proof-index step. Its diagnostics do not establish acceptance of K's eight reports or of the full Pattern module."
+  },
+  "artifact_binding": {
+    "path": "bridge-observations/47293756565/artifact-integrity.json",
+    "bytes": 9222,
+    "sha256": "cd4de52f03d4db099fdd726393c327b761b0866d5828f3b8e29e65d6bacff696",
+    "integrity_passed": true,
+    "hosted_helper_check_passed": false,
+    "same_run_head_and_raw_receipt": true,
+    "exact_console_receipt_matches_artifact": true,
+    "all_source_and_stdout_stderr_hashes_match": true,
+    "zip_rehashed_by_this_review": false
+  },
+  "api_evidence": {
+    "path": "c3333-pattern-normalization-review-v5/reference/Array-bang-optional.txt",
+    "bytes": 181,
+    "sha256": "1244f84bcd13f188d1f96d5d12758686a074e92d4dace47bceec2b214dd6933c",
+    "evidence_type": "Cached pinned Array source usage, not a newly fetched theorem declaration.",
+    "relevant_usage": "rw [getElem!_pos xs i h], with xs : Array α, i : Nat and h : i < xs.size.",
+    "assessment": "The repaired call supplies an Array Nat container and Nat index explicitly. The existing hi proves j.val < (Array.ofFn f).size, so the result has exactly the calc step's bang/proof-index equality. Explicit container/index types prevent the reported GetElem? Nat Nat inference."
+  },
+  "review_limits": [
+    "Only the exact substitution, adjacent generic-lookup context, cached API usage, actual diagnostic and source-byte preservation were reviewed.",
+    "No re-review of the full Pattern proof suite or new resource experiment was performed.",
+    "The generic lemma remains symbolic in n; explicit arguments do not establish any performance or memory guarantee.",
+    "Successful elaboration still requires an actual hosted K/L-prefix check; full 26-report Pattern and full 191-report bridge acceptance remain separate."
+  ],
+  "blockers": [],
+  "lean_executed": false,
+  "kernel_checked": false,
+  "helper_check_passed": false,
+  "resource_behavior_measured_for_candidate": false,
+  "author_checker_rerun": false,
+  "old_controls_rerun": false,
+  "network_requests": 0,
+  "hosted_jobs_started": 0,
+  "frozen_sources_modified": false,
+  "only_new_local_review_artifact": "PATTERN-V7-EXPLICIT-LOOKUP-SOURCE-REVIEW.json",
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
