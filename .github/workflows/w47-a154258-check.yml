@@ -1,0 +1,45 @@
+name: W47 Fibonacci lemma checks
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-a154258-check.yml
+      - research/math-fleet/workers/w47/runs/a154258/verify-request.json
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and fetch required mathlib modules
+        working-directory: formal
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib[^ ]*)$/\2/p' "$packet"/*/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+      - name: Check each lemma file and its axiom report
+        working-directory: formal
+        run: |
+          set -uo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          rc=0
+          for f in "$packet"/{periods,lifting,counting,positive}/*.lean; do
+            sha256sum "$f"
+            lake env lean -DautoImplicit=false "$f" || rc=1
+          done
+          exit "$rc"

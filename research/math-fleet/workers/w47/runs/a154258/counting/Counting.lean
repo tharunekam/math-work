@@ -1,8 +1,10 @@
-import Mathlib.Data.Nat.Fib.Basic
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Fib.Basic
+public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.Data.Finset.Prod
+
+public section
 
 namespace A154258.Counting
 
@@ -55,11 +57,14 @@ private theorem cutoff_bound {x : ℕ} (hx : 128 ≤ x) :
     calc 128*x^3 ≤ x*x^3 := Nat.mul_le_mul_right _ hx
          _ = _ := by ring
   have hx3 : x ≤ x^3 := Nat.le_self_pow (by decide) _
-  have hxpos : 0 < x^3 := Nat.pow_pos (by omega)
   have hpow := Nat.pow_le_pow_left (Nat.two_mul_sq_add_one_le_two_pow_two_mul x) 2
   calc
     _ ≤ x + x*(10*x)^2 := Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hsmall 2)) _
-    _ < (2*x^2+1)^2 := by nlinarith only [hquartic, hx3, hxpos, Nat.zero_le (x^2)]
+    _ = x + 100*x^3 := by ring
+    _ ≤ 128*x^3 := by omega
+    _ ≤ x^4 := hquartic
+    _ = (x^2)^2 := by ring
+    _ < (2*x^2+1)^2 := Nat.pow_lt_pow_left (by omega) (by decide)
     _ ≤ (2^(2*x))^2 := hpow
     _ = _ := by rw [← pow_mul]; congr 1; omega
 
