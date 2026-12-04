@@ -6,7 +6,7 @@ Status: IN_PROGRESS. The three lower inequalities now hold in Lean for every eve
 |---|---|---|---|
 | n ≡ 2 mod 4 | 2 φ(n/2) + 1 | two_totient_add_one_le_a_of_mod_four | [run 30](https://github.com/tharunekam/math-work/actions/runs/47306703064) |
 | n ≡ 4 mod 8 | 3 | three_le_a_of_mod_eight_four | [run 19](https://github.com/tharunekam/math-work/actions/runs/47301429100) |
-| n ≡ 0 mod 8 | 1 | one_le_a (ordinary inversion) | Earlier verified inverse module, included in run 30. |
+| n ≡ 0 mod 8 | 1 | one_le_a (ordinary inversion) | [run 3](https://github.com/tharunekam/math-work/actions/runs/47292948318); exact inverse uniformity rechecked in run 30. |
 
 In the first branch, the explicit set is the union of the Gold, inverse Gold, Kasami and inverse Kasami families, together with ordinary inversion. Every element belongs to the canonical admissible orbit set; the disjoint unions have exactly the asserted size. The theorem mod_four_count_iff_explicit_exhaustive proves equality iff every canonical admissible orbit lies in that explicit set. In the second branch, the witnesses are Bracken–Leander, its compositional inverse, and ordinary inversion. The third branch uses ordinary inversion alone.
 
