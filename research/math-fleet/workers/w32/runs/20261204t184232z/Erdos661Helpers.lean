@@ -3757,7 +3757,7 @@ lemma sum_peelWeight {X : Type*} [Fintype X]
     by_cases hx : 0 < w x
     · simp [peelWeight, hx]
     · have hz : w x = 0 := le_antisymm (not_lt.mp hx) (hw x)
-      simp [peelWeight, hx, hz]
+      simp [peelWeight, hz]
   have hcost :
       (∑ x, if 0 < w x then s else 0) =
         ((positiveWeightSupport w).card : ℝ) * s := by
@@ -3787,7 +3787,7 @@ lemma positiveWeightSupport_peelWeight_card_lt {X : Type*} [Fintype X]
   apply (Finset.ssubset_iff_of_subset
     (positiveWeightSupport_peelWeight_subset w s)).2
   refine ⟨x0, mem_positiveWeightSupport_iff.mpr hx, ?_⟩
-  simp [peelWeight, hx, heq]
+  simp [peelWeight, heq]
 
 /-- Two-term Cauchy--Schwarz in the form needed to remove equal support layers. -/
 lemma sqrt_peel_add_le {a b s r : ℝ}
@@ -4093,8 +4093,10 @@ theorem finite_weighted_cap_bound_of_card_bound
       _ = V * W := mul_comm _ _
       _ ≤ M * (T * ∑ c, h c) := hscaled
       _ = T * (M * ∑ c, h c) := by ring
-  have hbound : T ≤ M * ∑ c, h c :=
-    (mul_le_mul_left hTpos).mp hscaled'
+  have hbound : T ≤ M * ∑ c, h c := by
+    by_contra hnot
+    have hlt : M * (∑ c, h c) < T := lt_of_not_ge hnot
+    exact (not_lt_of_ge hscaled') (mul_lt_mul_of_pos_left hlt hTpos)
   calc
     W * V = T * T := hTsq.symm
     _ ≤ (M * ∑ c, h c) * (M * ∑ c, h c) :=
@@ -4263,8 +4265,8 @@ theorem ringProductPalette_card_bound_of_ringEquiv
   have hf : Function.Injective f := by
     intro a b hab
     apply Prod.ext
-    · exact e.injective (congrArg Prod.fst hab)
-    · exact e.injective (congrArg Prod.snd hab)
+    · exact e.injective (congrArg (Prod.fst : S × S → S) hab)
+    · exact e.injective (congrArg (Prod.snd : S × S → S) hab)
   have hA : (A.image f).card = A.card :=
     Finset.card_image_of_injective A hf
   have hB : (B.image f).card = B.card :=
@@ -4272,8 +4274,14 @@ theorem ringProductPalette_card_bound_of_ringEquiv
   have hpalette :
       (ringProductPalette (A.image f) (B.image f)).card =
         (ringProductPalette A B).card := by
-    simpa only [f, Finset.card_image_of_injective _ e.injective] using
-      congrArg Finset.card (ringProductPalette_map e.toRingHom A B)
+    have he : Function.Injective (e.toRingHom : R → S) := by
+      intro x y hxy
+      exact e.injective hxy
+    calc
+      _ = ((ringProductPalette A B).image (e.toRingHom : R → S)).card :=
+        congrArg Finset.card (ringProductPalette_map e.toRingHom A B)
+      _ = (ringProductPalette A B).card :=
+        Finset.card_image_of_injective _ he
   have h := hbound (A.image f) (B.image f)
   simpa only [hA, hB, hpalette] using h
 
@@ -4306,10 +4314,15 @@ theorem ringProductPalette_card_bound_prod
   have hcover : ∀ a ∈ A', ∀ b ∈ B',
       (ringProductDistance a.1 b.1, ringProductDistance a.2 b.2) ∈
         ringProductPalette A B := by
-    intro a ha b hb
-    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ha
-    obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hb
-    exact mem_ringProductPalette_iff.mpr ⟨a, ha, b, hb, rfl⟩
+    intro u hu v hv
+    obtain ⟨a, haA, hau⟩ := Finset.mem_image.mp
+      (show u ∈ A.image
+        (e : ((R × S) × (R × S)) → ((R × R) × (S × S))) from hu)
+    obtain ⟨b, hbB, hbv⟩ := Finset.mem_image.mp
+      (show v ∈ B.image
+        (e : ((R × S) × (R × S)) → ((R × R) × (S × S))) from hv)
+    rw [← hau, ← hbv]
+    exact mem_ringProductPalette_iff.mpr ⟨a, haA, b, hbB, rfl⟩
   have h := finite_product_map_card_bound
     (fun a b : R × R => ringProductDistance a b)
     (fun a b : S × S => ringProductDistance a b)

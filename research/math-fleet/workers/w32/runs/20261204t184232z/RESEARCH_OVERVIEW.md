@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T21:26:37Z.
+Updated: 2026-12-04T21:32:16Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -83,7 +83,7 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The prime-power theorem is now kernel-verified. Integrate and check finite weighted peeling, correlated tensorization, and the CRT adapter. Kernel verification of the complete modular theorem remains in progress.
-3. The authoritative verified count is 212 declarations. A 238-declaration candidate now adds complete proof bodies for finite weighted peeling, unequal-mass scaling, arbitrary correlated product maps, ring-equivalence/CRT transport, and the final positive-modulus theorem. Its first compiler pass is pending. Maintain the distinction between verified helper statements and the unresolved root.
+3. The authoritative verified count is 212 declarations. A 238-declaration candidate now adds complete proof bodies for finite weighted peeling, unequal-mass scaling, arbitrary correlated product maps, ring-equivalence/CRT transport, and the final positive-modulus theorem. Its first pass is archived with five errors and two warnings; the scaling cancellation and CRT elaboration repairs are now under recheck. Maintain the distinction between verified helper statements and the unresolved root.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
