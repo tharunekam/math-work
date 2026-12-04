@@ -34,22 +34,32 @@ theorem pure_price_bound (composite : ℕ → Bool) (N a : ℕ)
 
 #print axioms pure_price_bound
 
+theorem conditional_fold_filter {α β : Type*} (P : α → Prop) [DecidablePred P]
+    (step : β → α → β) (xs : List α) (b : β) :
+    xs.foldl (fun acc a => if P a then step acc a else acc) b =
+      (xs.filter (fun a => decide (P a))).foldl step b := by
+  induction xs generalizing b with
+  | nil => rfl
+  | cons a xs ih =>
+    by_cases hin : P a
+    · have hit : decide (P a) = true := decide_eq_true hin
+      simp only [List.filter_cons_of_pos (p := fun x => decide (P x)) (a := a) hit,
+        List.foldl_cons, if_pos hin]
+      exact ih (step b a)
+    · have miss : ¬ decide (P a) = true := fun h => hin (of_decide_eq_true h)
+      simp only [List.filter_cons_of_neg (p := fun x => decide (P x)) (a := a) miss,
+        List.foldl_cons, if_neg hin]
+      exact ih b
+
+#print axioms conditional_fold_filter
+
 theorem roundedPureFinite_filter (composite : ℕ → Bool) (N : ℕ) :
     roundedPureFinite composite N =
       (smallPureList N).foldl (fun B a =>
         ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale) scale := by
-  have general (xs : List ℕ) (b : ℕ) :
-      xs.foldl (fun B a => if N ≤ 2 ^ a - 1 then
-        ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale else B) b =
-      (xs.filter (fun a => decide (N ≤ 2 ^ a - 1))).foldl
-        (fun B a => ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale) b := by
-    induction xs generalizing b with
-    | nil => rfl
-    | cons a xs ih =>
-      by_cases hin : N ≤ 2 ^ a - 1
-      · simp [List.foldl_cons, List.filter_cons, hin, ih]
-      · simp [List.foldl_cons, List.filter_cons, hin, ih]
-  exact general smallPureExponents scale
+  exact conditional_fold_filter (fun a : ℕ => N ≤ 2 ^ a - 1)
+    (fun B a => ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale)
+    smallPureExponents scale
 
 #print axioms roundedPureFinite_filter
 
