@@ -226,3 +226,7 @@ The twenty-fifth archive, seven-term-and-all-shifts-to-sixty.tar.gz, contains al
 ## Checkpoint 28
 
 The twenty-sixth archive, complete-seven-fifth-binomial-ratios.tar.gz, contains the final two fifth-binomial equations, independent enumerations and the seven-term rank checks. See CHECKPOINT_TWENTY_EIGHT_MANIFEST.json.
+
+## Checkpoint 29
+
+The twenty-seventh archive, kernel-overlaps-and-specialization-receipts.tar.gz, contains the kernel overlap recheck, arithmetic audits, generic pencil and specialized finite-field receipts. See CHECKPOINT_TWENTY_NINE_MANIFEST.json.

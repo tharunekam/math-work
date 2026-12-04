@@ -113,3 +113,7 @@ The original remains open; earlier headings retain their historical scope.
 ## Checkpoint 28
 
 [Checkpoint 28](CHECKPOINT_TWENTY_EIGHT_REVIEW.md).
+
+## Checkpoint 29
+
+[Checkpoint 29](CHECKPOINT_TWENTY_NINE_REVIEW.md).

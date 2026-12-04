@@ -1,0 +1,127 @@
+{
+  "actual-index-three": {
+    "cwd": "general/last-two-review",
+    "target": "check.json",
+    "command": [
+      "@PYTHON",
+      "check.py"
+    ],
+    "manifests": [
+      [
+        "general/last-two-review/MANIFEST.sha256",
+        "general/last-two-review"
+      ]
+    ],
+    "extra": []
+  },
+  "third-terminal": {
+    "cwd": "general/last-two-review",
+    "target": "terminal.json",
+    "command": [
+      "@PYTHON",
+      "terminal_crosscheck.py"
+    ],
+    "manifests": [
+      [
+        "general/last-two-review/MANIFEST.sha256",
+        "general/last-two-review"
+      ]
+    ],
+    "extra": []
+  },
+  "fresh-overlap-kernel": {
+    "cwd": "root/certified-overlap",
+    "target": "clean.json",
+    "command": [
+      "@PYTHON",
+      "clean.py"
+    ],
+    "manifests": [],
+    "extra": [
+      "root/certified-overlap/clean.py",
+      "root/certified-overlap/clean.json",
+      "c/Transport.lean",
+      "c/SeamDivisors.lean",
+      "c/CertifiedOverlap.lean"
+    ]
+  },
+  "generic-pencil": {
+    "cwd": "search2/length7-pencil",
+    "target": "grid.json",
+    "command": [
+      "@PYTHON",
+      "grid.py"
+    ],
+    "manifests": [
+      [
+        "search2/length7-pencil/PENCIL_SHA256SUMS",
+        "search2/length7-pencil"
+      ]
+    ],
+    "extra": []
+  },
+  "specialized-finite": {
+    "cwd": "search2/length7-pencil",
+    "target": "finite.json",
+    "command": [
+      "@PYTHON",
+      "finite.py"
+    ],
+    "manifests": [
+      [
+        "search2/length7-pencil/PENCIL_SHA256SUMS",
+        "search2/length7-pencil"
+      ]
+    ],
+    "extra": [
+      "general/length7-factors/factors.json"
+    ]
+  },
+  "gaudron-recalculation": {
+    "cwd": "c/gaudron-audit",
+    "target": "numeric.json",
+    "command": [
+      "@PYTHON",
+      "verify.py"
+    ],
+    "manifests": [
+      [
+        "c/gaudron-audit/MANIFEST.sha256",
+        "c/gaudron-audit"
+      ]
+    ],
+    "extra": []
+  },
+  "bound-to-periods": {
+    "cwd": "c/gaudron-audit",
+    "target": "analytic.json",
+    "command": [
+      "@PYTHON",
+      "inputs.py"
+    ],
+    "manifests": [
+      [
+        "c/gaudron-audit/MANIFEST.sha256",
+        "c/gaudron-audit"
+      ]
+    ],
+    "extra": []
+  },
+  "nonperiodicity-witnesses": {
+    "cwd": "c/gaudron-audit",
+    "target": "witnesses.json",
+    "command": [
+      "@PYTHON",
+      "replay_witnesses.py",
+      "--gp",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "c/gaudron-audit/MANIFEST.sha256",
+        "c/gaudron-audit"
+      ]
+    ],
+    "extra": []
+  }
+}
