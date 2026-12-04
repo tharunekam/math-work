@@ -173,6 +173,10 @@ For arbitrary square Gaussian masks with at least one fixed positive density, th
 
 The pinned collision bound for any primitive integral Gram matrix G has absolute constants and is uniform over arbitrary real pins, even when the lattice varies: E≪T²(1+τ(det G) log(T)/√det G). The separate two-color method handles dense masks in any fixed pair of planar lattices and gives a divisor-rate loss bound for equal moderately sparse Gaussian masks. For all fixed quadratic norm field data, the ordinary coefficient calculation now gives a positive uniform infimum, with no generalized Brauer–Siegel equality assumed; this is a statement about leading coefficients and does not bound the onset under changing fields. The full exact root is not proved.
 
+## Balancing failure for the constructive families
+
+The small color in both unequal-size constructions retains a full square subgrid containing a fixed positive fraction of its m points. The single-pin Gaussian square bound proves that even an entirely new nonempty opposite color sees ≥c m/√log m distances. Thus strategic trimming of the original large color alone cannot rescue either construction; the smaller color's geometric structure must also change.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.

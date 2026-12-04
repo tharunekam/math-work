@@ -1,0 +1,9 @@
+# Why trimming the larger rich-norm color cannot solve the balanced problem
+
+This connects the positive unequal-size constructions to the uniform single-pin grid lower bound (audit/uniform-pinned-gaussian-grid-sieve.md). It strengthens the observation that their upper estimates are insufficient: it gives an actual obstruction for *any* trimming that leaves their smaller masks intact.
+
+In the rich-prime construction of research/near-balanced-gaussian-rich-norm-construction.md the smaller B consists of the entire M-Gaussian sublattice in a disk with m points. As m tends to infinity it contains a translate of M times an integer square grid of side T≥c sqrt(m), with absolute c>0. In the exact prescribed-size construction of audit/near-balanced-gaussian-norm-divisibility.md the entire inner disk through radius M(sqrt(m/pi)−2) is likewise required to be retained; it contains such a square for all large m independently of M or which annular points are chosen. The square can for instance be chosen centrally with half-side floor(sqrt(m)/8).
+
+For ANY actual plane point a, at an arbitrary height or displacement, the squared-distance palette from a to this square has at least c' T²/sqrt(log(2T)) members. Translate and divide by M to apply the pinned Gaussian square theorem. Thus for every nonempty first color A', whether it is a subset of the original A or an entirely new point set,
+    |Δ(A',B)| ≥ c'' m/sqrt(log(2m)).
+In particular no selection of exactly m points from the richer color turns these particular pairs into a balanced little-o construction. The matching near-balanced upper is still a real positive result on the larger-side scale. What must change in any refinement is the smaller color itself: for example, it cannot retain a full Euclidean-similar square grid containing a fixed positive fraction of its points. Arbitrarily thinning BOTH colors into two very sparse masks is not excluded by this argument.
