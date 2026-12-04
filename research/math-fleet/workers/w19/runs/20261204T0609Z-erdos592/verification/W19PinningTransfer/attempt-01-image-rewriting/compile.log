@@ -1,0 +1,16 @@
+W19PinningTransfer.lean:30:2: error: Type mismatch: After simplification, term
+  hS
+ has type
+  (type fun (x1 : ↑S) x2 => x1 < x2) = typeLT V
+but is expected to have type
+  (type fun (x1 : ↑(id '' S)) x2 => x1 < x2) = typeLT V
+W19PinningTransfer.lean:39:2: error: Type mismatch: After simplification, term
+  hg (f '' S) (hf S hS)
+ has type
+  (type fun (x1 : ↑(g '' f '' S)) x2 => x1 < x2) = typeLT W
+but is expected to have type
+  (type fun (x1 : ↑(g ∘ f '' S)) x2 => x1 < x2) = typeLT W
+W19PinningTransfer.lean:64:4: error: 'change' tactic failed, pattern
+  G.IsClique (f '' ↑S)
+is not definitionally equal to target
+  G.IsClique ↑(Finset.image f S)

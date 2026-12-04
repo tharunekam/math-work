@@ -738,8 +738,9 @@ theorem ordinalCardinalRamsey_omega_sq.{u} : OrdinalCardinalRamsey.{u} (ω ^ 2) 
 universe u
 
 /-- Specker's accepted theorem expressed with the exact Erdos592 wrapper. -/
-theorem Ramsey_two : W19OrdinalFrontier.Ramsey (2 : Ordinal.{u}) :=
-  ordinalCardinalRamsey_omega_sq
+theorem Ramsey_two : W19OrdinalFrontier.Ramsey (2 : Ordinal.{u}) := by
+  simpa only [W19OrdinalFrontier.Ramsey, Ordinal.opow_natCast] using
+    ordinalCardinalRamsey_omega_sq.{u}
 
 /-- All three exponents below three are now covered by actual proofs. -/
 theorem ClassA_positive {β : Ordinal.{u}} (hβ : W19OrdinalFrontier.ClassA β) :

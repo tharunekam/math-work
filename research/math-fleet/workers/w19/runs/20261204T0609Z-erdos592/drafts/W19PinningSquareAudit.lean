@@ -1,0 +1,9 @@
+import W19PinningSquare
+
+#print axioms W19PinningSquare.type_le_omega_of_monotone_finite_fibers
+#print axioms W19PinningSquare.type_split_key_le
+#print axioms W19PinningSquare.full_type_infinite_fibers
+#print axioms W19PinningSquare.type_natSquare
+#print axioms W19PinningSquare.exists_pinning_natSquare
+#print axioms W19PinningSquare.pins_omega_square_of_countable_principal
+#print axioms W19PinningSquare.omega_power_pins_square

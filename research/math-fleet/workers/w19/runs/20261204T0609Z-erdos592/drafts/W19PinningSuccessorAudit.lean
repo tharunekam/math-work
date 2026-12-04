@@ -1,0 +1,12 @@
+import W19PinningSuccessor
+
+#print axioms W19PinningSuccessor.type_le_of_monotone_small_fibers
+#print axioms W19PinningSuccessor.row_monotone
+#print axioms W19PinningSuccessor.type_natProduct
+#print axioms W19PinningSuccessor.row_fiber_type
+#print axioms W19PinningSuccessor.prefix_type_le
+#print axioms W19PinningSuccessor.infinite_full_fibers
+#print axioms W19PinningSuccessor.isPinning_natProduct
+#print axioms W19PinningSuccessor.pins_mul_omega
+#print axioms W19PinningSuccessor.omega_successor_pins_cube
+#print axioms W19PinningSuccessor.not_Ramsey_successor

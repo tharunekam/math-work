@@ -1,0 +1,26 @@
+{
+  "module": "W19PinningTransfer",
+  "started_at_utc": "2026-12-04T07:22:52.694934+00:00",
+  "finished_at_utc": "2026-12-04T07:36:02.283257+00:00",
+  "command": [
+    "lean",
+    "-j1",
+    "-R",
+    ".",
+    "-o",
+    "out/W19PinningTransfer.olean",
+    "W19PinningTransfer.lean"
+  ],
+  "cwd_relative_to_verifier": "scratch-modules",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "dfe998f534d030211b3c5c73dbb8906f14d9e5962412e7657171ff6b1155efd8",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "stdout": "W19PinningTransfer.lean:30:2: error: Type mismatch: After simplification, term\n  hS\n has type\n  (type fun (x1 : \u2191S) x2 => x1 < x2) = typeLT V\nbut is expected to have type\n  (type fun (x1 : \u2191(id '' S)) x2 => x1 < x2) = typeLT V\nW19PinningTransfer.lean:39:2: error: Type mismatch: After simplification, term\n  hg (f '' S) (hf S hS)\n has type\n  (type fun (x1 : \u2191(g '' f '' S)) x2 => x1 < x2) = typeLT W\nbut is expected to have type\n  (type fun (x1 : \u2191(g \u2218 f '' S)) x2 => x1 < x2) = typeLT W\nW19PinningTransfer.lean:64:4: error: 'change' tactic failed, pattern\n  G.IsClique (f '' \u2191S)\nis not definitionally equal to target\n  G.IsClique \u2191(Finset.image f S)\n",
+  "stderr": "",
+  "output_capture": "stderr merged into stdout in original arrival order",
+  "cache_access": "read-only; shared runtime lock held by caller",
+  "official_root_check": false
+}

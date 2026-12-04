@@ -21,6 +21,7 @@ import W19OrdinalFrontier
 import Mathlib.Data.Prod.Lex
 import Mathlib.Order.ULift
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.SplitIfs
 import Mathlib.Data.Finset.Interval
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic

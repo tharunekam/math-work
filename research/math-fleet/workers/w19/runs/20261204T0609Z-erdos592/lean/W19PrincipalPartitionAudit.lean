@@ -1,0 +1,4 @@
+import W19PrincipalPartition
+
+#print axioms W19PrincipalPartition.vertexPartition
+#print axioms W19PrincipalPartition.type_compl_eq_of_small

@@ -1,0 +1,26 @@
+{
+  "module": "W19PinningTransfer",
+  "started_at_utc": "2026-12-04T07:40:38.381183+00:00",
+  "finished_at_utc": "2026-12-04T07:42:05.430267+00:00",
+  "command": [
+    "lean",
+    "-j1",
+    "-R",
+    ".",
+    "-o",
+    "out/W19PinningTransfer.olean",
+    "W19PinningTransfer.lean"
+  ],
+  "cwd_relative_to_verifier": "scratch-modules",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "5b29d23a1326e668029a9e01a3fdfa36c6d3814d8598608c334646df5a7da657",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "stdout": "W19PinningTransfer.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun x => g (f x)) '' S\nin the target expression\n  typeLT \u2191(g \u2218 f '' S) = typeLT W\n\nU V W : Type u\ninst\u271d\u2075 : LinearOrder U\ninst\u271d\u2074 : WellFoundedLT U\ninst\u271d\u00b3 : LinearOrder V\ninst\u271d\u00b2 : WellFoundedLT V\ninst\u271d\u00b9 : LinearOrder W\ninst\u271d : WellFoundedLT W\nf : U \u2192 V\ng : V \u2192 W\nhg : IsPinning g\nhf : IsPinning f\nS : Set U\nhS : typeLT \u2191S = typeLT U\n\u22a2 typeLT \u2191(g \u2218 f '' S) = typeLT W\n",
+  "stderr": "",
+  "output_capture": "stderr merged into stdout in original arrival order",
+  "cache_access": "read-only; shared runtime lock held by caller",
+  "official_root_check": false
+}

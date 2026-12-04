@@ -27,7 +27,9 @@ def Pins (α β : Ordinal.{u}) : Prop :=
 theorem isPinning_id (V : Type u) [LinearOrder V] [WellFoundedLT V] :
     IsPinning (id : V → V) := by
   intro S hS
-  simpa using hS
+  change typeLT (id '' S) = typeLT V
+  rw [Set.image_id]
+  exact hS
 
 theorem IsPinning.comp {U V W : Type u}
     [LinearOrder U] [WellFoundedLT U]
@@ -36,7 +38,16 @@ theorem IsPinning.comp {U V W : Type u}
     {f : U → V} {g : V → W} (hg : IsPinning g) (hf : IsPinning f) :
     IsPinning (g ∘ f) := by
   intro S hS
-  simpa only [Set.image_image] using hg (f '' S) (hf S hS)
+  change typeLT ((g ∘ f) '' S) = typeLT W
+  have hset : (g ∘ f) '' S = g '' (f '' S) := by
+    ext w
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨f x, ⟨x, hx, rfl⟩, rfl⟩
+    · rintro ⟨y, ⟨x, hx, rfl⟩, rfl⟩
+      exact ⟨x, hx, rfl⟩
+  rw [hset]
+  exact hg (f '' S) (hf S hS)
 
 theorem pins_iff (α β : Ordinal.{u}) :
     Pins α β ↔ ∃ f : α.ToType → β.ToType,
@@ -61,7 +72,7 @@ theorem cliqueFree_comap {V W : Type u} (f : V → W) (G : SimpleGraph W)
   intro S hS
   apply hG (S.image f)
   refine ⟨?_, ?_⟩
-  · change G.IsClique (f '' (S : Set V))
+  · rw [Finset.coe_image]
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hne
     exact hS.isClique hx hy (fun hxy => hne (congrArg f hxy))
   · refine (Finset.card_image_iff.mpr ?_).trans hS.card_eq

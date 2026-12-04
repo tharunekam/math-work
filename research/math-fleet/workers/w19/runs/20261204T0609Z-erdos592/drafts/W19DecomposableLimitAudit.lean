@@ -1,0 +1,4 @@
+import W19DecomposableLimit
+
+#print axioms W19DecomposableLimit.exists_decomposition_of_nonprincipal_limit
+#print axioms W19DecomposableLimit.countable_decomposition_of_nonprincipal_limit

@@ -1,0 +1,19 @@
+W19PinningTransfer.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun x => g (f x)) '' S
+in the target expression
+  typeLT ↑(g ∘ f '' S) = typeLT W
+
+U V W : Type u
+inst✝⁵ : LinearOrder U
+inst✝⁴ : WellFoundedLT U
+inst✝³ : LinearOrder V
+inst✝² : WellFoundedLT V
+inst✝¹ : LinearOrder W
+inst✝ : WellFoundedLT W
+f : U → V
+g : V → W
+hg : IsPinning g
+hf : IsPinning f
+S : Set U
+hS : typeLT ↑S = typeLT U
+⊢ typeLT ↑(g ∘ f '' S) = typeLT W
