@@ -18,5 +18,107 @@
   ],
   "pr_target": "lefttosolve2/open-math-agents:main",
   "pr_title": "[batch] Erd\u0151s 1052: force 383 in the residual prime support",
-  "publication_state": "VERIFIED_PACKET_NOT_SUBMITTED"
+  "publication_state": "VERIFIED_PACKET_NOT_SUBMITTED",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler": {
+    "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "checker_invocation": {
+    "argv": [
+      "bash",
+      "tools/check.sh",
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2.lean",
+      "/home/runner/work/math-work/math-work/results/verdict.json"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/checker",
+    "elapsed_seconds": 1802.309,
+    "exit_code": 0,
+    "finished_at": "2026-12-04T10:04:25.215597+00:00",
+    "started_at": "2026-12-04T09:34:22.906178+00:00",
+    "timed_out": false
+  },
+  "lint_invocation": {
+    "argv": [
+      "python3",
+      "-I",
+      "tools/lint.py",
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2.lean",
+      "data/catalog.json"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/checker",
+    "elapsed_seconds": 1.166,
+    "exit_code": 0,
+    "finished_at": "2026-12-04T09:32:51.901338+00:00",
+    "started_at": "2026-12-04T09:32:50.735262+00:00",
+    "timed_out": false
+  },
+  "official_run_attempt": "1",
+  "final_axiom_report": {
+    "marker": "OMA_AUDIT_2b487136819ca53fe8639060a680cf16",
+    "theorem": "OMA.solution",
+    "report": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "official_outputs": {
+    "verdict": {
+      "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2.lean",
+      "type": "step",
+      "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
+      "errors": [],
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2.H2",
+      "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean",
+      "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMASubmission_3290.lean:1083:4: warning: Try `simp at positive` instead of `simpa using positive`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_3290.lean:1086:4: warning: Try `simp at positive` instead of `simpa using positive`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_3290.lean:2478:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3290.lean:2749:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3290.lean:2908:49: warning: This simp argument is unused:\n  List.filter_cons\n\nHint: Omit it from the simp argument list.\n  [apply] simp [collectValidChildren, List.all_cons, ha, hv, ih, ht]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_3290.lean:2908:79: warning: This simp argument is unused:\n  ht\n\nHint: Omit it from the simp argument list.\n  [apply] simp [collectValidChildren, List.all_cons, List.filter_cons, ha, hv, ih]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_3290.lean:3378:26: warning: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  [apply] simp [List.replicate_succ]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_3290.lean:3397:17: warning: This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [truncated_map_zero, truncated_divisor_count, if_true]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_3290.lean:3483:15: warning: This simp argument is unused:\n  mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [mul_comm, mul_left_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_3290.lean:3493:6: warning: This simp argument is unused:\n  and_left_comm\n\nHint: Omit it from the simp argument list.\n  [apply] simp [choiceActiveAt, choiceActive, hc, choice_abundance_lower_iff, and_assoc, and_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_3290.lean:3522:89: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3290.lean:3577:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3290.lean:3635:26: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nOMASubmission_3290.lean:3635:26: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nOMA_AUDIT_2b487136819ca53fe8639060a680cf16\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "lint": {
+      "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2.lean",
+      "type": "step",
+      "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
+      "errors": [],
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2.H2",
+      "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean",
+      "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2"
+    },
+    "checker_stdout": "",
+    "checker_stderr": "",
+    "lint_stderr": ""
+  },
+  "receipt_sha256": {
+    "SHA256SUMS": "98da77249ff60610fec05b70dd55e38298cca0c18b1b63fe3e508873e6c54c6d",
+    "checker-after.json": "4077a6c3c5aab8d58bfabaad70b5df682fec7d029044756c16f4c1384ab6dc4a",
+    "checker-before.json": "4077a6c3c5aab8d58bfabaad70b5df682fec7d029044756c16f4c1384ab6dc4a",
+    "compiler.json": "9c4e76cb41437b48a4e18d4a011eb66d7d950a7f2d2aa1ccfa2bef52d7e341cb",
+    "lean-version.stdout.log": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+    "lint.invocation.json": "94778a2959d453d4dcfcd465472dd655948c0a1aa3828f67a377d68d8da6ef4e",
+    "lint.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint.stdout.log": "95b02e6dcf1d25405750ea86a43e473adb2ae28bee19d73e2ce9621ecdf9f7d4",
+    "official-check.invocation.json": "1753495c54f105084f79eb9c75427a38fca5f048f74969f746640afaa703ff31",
+    "official-check.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "official-check.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof.lean": "9eb627e33acc125024c18639a52ff51dd33b12580da5184e41dcfdf58e4075c4",
+    "request.json": "5dd60f7da3e538b9cdddd68e949286b9f608a789fd2f2350aeebd3caaaf5c6f0",
+    "result.json": "e0755c6109eaedeb464b8a138cc71172e48b85926321e127f023638c27cfd59f",
+    "verdict.json": "29a4c4accc2d47a386226c73b52dd0e69194ea5755c4aabac13473f9b8e4aed8",
+    "checker-environment.json": "1434f21595d8b8659f54a28bf7d52136722738777dc203afa845bb7c6ce151fc",
+    "runtime-before.json": "fc754682c106cd38edecc66819c4113d7241d69a3d9ee862ca2c86700b3beb93",
+    "runtime-after.json": "fc754682c106cd38edecc66819c4113d7241d69a3d9ee862ca2c86700b3beb93"
+  }
 }
