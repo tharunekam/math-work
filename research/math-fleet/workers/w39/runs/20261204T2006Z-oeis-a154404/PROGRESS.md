@@ -37,3 +37,7 @@ W39 OPS was renewed at400c2210420b8600ad9bf7d6a7ee2af64f671bf3, revision1021, ex
 ## Formalizing the universal prime73 bound
 
 A separate rough/ packet translates the30 integer weight certificates into Lean. Its general weighted-union proof bounds intercepted mass, converts remaining mass to at least3 distinct shifts, and explicitly returns the registered lower and upper index bounds (2≤s≤n+1 and1≤t≤n). The final candidate states the property for every n≥49,807,516,614,308, with no prime≤73 divisor of any selected residual. It does not claim those residuals are prime. Both raw data hashes and all runtime/source pins are enforced. Generated31modules and all35 axiom reports must pass. The separate workflow limits parallel class checks to2, preserves exact commands/stdout/timeouts, and cannot change the ongoing exact-count run. This commit stages a candidate, not an accepted formal result.
+
+## Rough bound first checker feedback
+
+Run47425875947/job145366119383 compiled the general weighted-union module and all three pinned dependencies. It rejected one final length-inequality step in RoughFamily: the proof returned2<length where the target was3≤length. This commit makes that conversion explicit by rewriting List.length_map and applying omega. The full original job log and exact failure scope are preserved. No class certificate or final universal theorem was reached in the failed run. Public exact-root desk claim was renewed at21:12UTC as lead with an empty team; no POST heartbeat is claimed.

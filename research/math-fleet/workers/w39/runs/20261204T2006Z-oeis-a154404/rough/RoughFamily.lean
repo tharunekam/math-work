@@ -65,7 +65,9 @@ theorem family_sound (threshold r cap : ℕ) (rows : List Row) (bounds : List �
   let good := rows.filter keep
   have hsub : good.Sublist rows := List.filter_sublist
   refine ⟨good.map Row.shift, hnodup.sublist (hsub.map Row.shift), ?_, ?_⟩
-  · simpa [good, keep] using count
+  · rw [List.length_map]
+    have hcount : 2 < good.length := count
+    omega
   · intro x hx
     obtain ⟨v, hv, hshift⟩ := List.mem_map.mp hx
     obtain ⟨hvrow, hvkeep⟩ := List.mem_filter.mp hv
