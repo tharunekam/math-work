@@ -15,7 +15,15 @@ def firstTime (p : ℝ × (ι → ℝ)) : ℝ :=
 theorem lt_firstTime (p : ℝ × (ι → ℝ)) (x : ℝ) :
     x < firstTime p ↔ x < p.1 ∧ ∀ i, x < p.2 i := by
   classical
-  simp [firstTime, Finset.lt_inf'_iff, Option.forall]
+  unfold firstTime
+  rw [Finset.lt_inf'_iff]
+  constructor
+  · intro h
+    exact ⟨h none (Finset.mem_univ _), fun i => h (some i) (Finset.mem_univ _)⟩
+  · rintro ⟨h₀, h⟩ i _
+    cases i with
+    | none => exact h₀
+    | some i => exact h i
 
 theorem measurableTime : Measurable (firstTime (ι := ι)) := by
   classical
@@ -42,7 +50,7 @@ theorem law (a : ℝ) (ha : 0 < a) (r : ι → ℝ) (hr : ∀ i, 0 < r i) :
   letI : IsProbabilityMeasure (expMeasure (a + ∑ i, r i)) := isProbabilityMeasure_expMeasure ht
   let μ := (raceLaw a r).map firstTime
   let ν := expMeasure (a + ∑ i, r i)
-  letI : IsProbabilityMeasure μ := isProbabilityMeasure_map measurableTime.aemeasurable
+  letI : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map measurableTime.aemeasurable
   have tail (x : ℝ) (hx : 0 ≤ x) : μ (Ioi x) = ν (Ioi x) := by
     change ((raceLaw a r).map firstTime) (Ioi x) = (expMeasure _) (Ioi x)
     rw [Measure.map_apply measurableTime measurableSet_Ioi]
@@ -61,8 +69,8 @@ theorem law (a : ℝ) (ha : 0 < a) (r : ι → ℝ) (hr : ∀ i, 0 < r i) :
     have h0 : ν (Ioi 0) = 1 := by simpa [ν] using WastlundExponentialRace.tail ht (le_refl (0:ℝ))
     have sub : Ioi (0:ℝ) ⊆ Ioi x := Ioi_subset_Ioi (le_of_not_ge hx)
     have hm0 : μ (Ioi 0) = 1 := (tail 0 (le_refl _)).trans h0
-    have hm : μ (Ioi x) = 1 := le_antisymm measure_le_one (hm0.ge.trans (measure_mono sub))
-    have hn : ν (Ioi x) = 1 := le_antisymm measure_le_one (h0.ge.trans (measure_mono sub))
+    have hm : μ (Ioi x) = 1 := le_antisymm prob_le_one (hm0.ge.trans (measure_mono sub))
+    have hn : ν (Ioi x) = 1 := le_antisymm prob_le_one (h0.ge.trans (measure_mono sub))
     exact hm.trans hn.symm
   apply Measure.ext_of_Iic
   intro x
@@ -100,6 +108,7 @@ theorem sliceWinner (a : ℝ) (ha : 0 < a) (r : ι → ℝ) (hr : ∀ i, 0 < r i
     raceLaw a r {p | firstTime p ∈ s ∧ ∀ i, p.1 < p.2 i} =
       ENNReal.ofReal (a/(a+∑ i, r i)) * raceLaw a r (firstTime ⁻¹' s) := by
   have h := congrArg (fun m : Measure ℝ => m s) (winningTime a ha r hr)
+  change raceLaw a r ((firstTime ⁻¹' s) ∩ {p | ∀ i, p.1 < p.2 i}) = _
   simpa only [Measure.map_apply measurableTime hs, Measure.restrict_apply (measurableTime hs),
     Measure.smul_apply, smul_eq_mul] using h
 
@@ -120,6 +129,7 @@ theorem backgroundWinner {Z : Type*} [MeasurableSpace Z] (μ : Measure Z)
     simp_rw [Set.setOf_forall]
     exact MeasurableSet.iInter fun i => measurableSet_lt (measurable_fst.comp measurable_snd)
       ((measurable_pi_apply i).comp (measurable_snd.comp measurable_snd))
+  change (μ.prod (raceLaw a r)) ({p | (p.1, firstTime p.2) ∈ A} ∩ {p | ∀ i, p.2.1 < p.2.2 i}) = _
   rw [Measure.prod_apply (hsel.inter hw), Measure.prod_apply hsel, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   apply lintegral_congr
   intro y
