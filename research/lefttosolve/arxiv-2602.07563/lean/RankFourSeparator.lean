@@ -46,7 +46,7 @@ theorem separator_re {w : ℂ} (hw : ‖w‖ ≤ 1) (hne : w ≠ 1)
     change ((a : ℂ)+(1-w)*((b : ℂ)+T))/(1-w) = _
     field_simp [sub_ne_zero.mpr (Ne.symm hne)] <;> ring
   rw [he]
-  simp only [Complex.add_re, Complex.ofReal_mul_re, Complex.ofReal_re]
+  simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
   have hscale := mul_le_mul_of_nonneg_left (inverse_re hw hne) ha.le
   linarith
 
@@ -62,7 +62,7 @@ theorem weighted_ne_zero {ι : Type*} [Fintype ι] (weight a b : ι → ℝ)
   have positive (F : ι → ℂ) (hF : ∀ i, 0 < (F i).re) :
       0 < (∑ i, (weight i : ℂ) * F i).re := by
     rw [Complex.re_sum]
-    simp only [Complex.ofReal_mul_re]
+    simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
     apply Finset.sum_pos' (fun i _ => mul_nonneg (hweight i) (hF i).le)
     obtain ⟨i, hi⟩ := hpos
     exact ⟨i, Finset.mem_univ _, mul_pos hi (hF i)⟩

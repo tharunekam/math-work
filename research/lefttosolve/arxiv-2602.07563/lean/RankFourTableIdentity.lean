@@ -22,7 +22,7 @@ theorem homogenize (m n z t u : ℂ) (ht : z*u = t) :
   unfold hom rawNumerator jansonRaw
   ring
 
-/-- The 49 certified shapes are precisely the coefficients at powers of the
+/- The 49 certified shapes are precisely the coefficients at powers of the
 real dimension offsets, after the rank-four disk automorphism. -/
 set_option maxHeartbeats 24000000 in
 set_option maxRecDepth 32000 in
