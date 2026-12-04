@@ -3951,7 +3951,7 @@ theorem childrenCombinedFast_eq (bad : ℕ → Bool) (s : State) :
   have raw := rawChoicesTruncated_eq s
   simp only [rawChoicesTruncated, forceChildNat_eq] at raw
   rw [← childrenFused_eq]
-  simp only [childrenCombinedFast, forceChildNat_eq, pred, raw, childrenFused, stepGate]
+  simp only [childrenCombinedFast, forceChildNat_eq, pred, raw, childrenFused, stepGate] <;> rfl
 
 end FleetCertificate
 

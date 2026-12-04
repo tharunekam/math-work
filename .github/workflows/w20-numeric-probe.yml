@@ -13,7 +13,8 @@ permissions:
   contents: read
 concurrency:
   group: w20-numeric-probe
-  cancel-in-progress: false
+  # Explicit replacement is reserved for a source already known to fail.
+  cancel-in-progress: ${{ contains(github.event.head_commit.message, '[replace-obsolete-numeric]') }}
 jobs:
   probe:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w20'
