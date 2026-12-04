@@ -1,0 +1,21 @@
+# Independent review of the prime-predecessor family
+
+The 968-bit endpoint \(n=50118\cdot30030^{64}\) passes every paired-divisor budget based on the six primes through 13 and has prime predecessor \(p=n-1\). At shift 2 its actual divisor count exceeds the budget of four.
+
+## Deterministic primality replay
+
+The certificate SHA-256 is `152db4293df1fc00f39587ef7436d46e26623ae6466896ffec5b8e9b589b07ee`. The independent implementation `review_prime_predecessor_matrix.py` has SHA-256 `51a0eeffdc57d9b425debd1dd5ce3eb0c907a9b5f5b8b9224dbf4d91bb2cf415`. Running `python review_prime_predecessor_matrix.py` in this directory returned exit 0. Its complete output is `PRIME_PREDECESSOR_MATRIX_REVIEW.json`, SHA-256 `d0bcc7ff7d23fd14010a72d28253bc441acf604a180754e59b19cd7f13c4d351`.
+
+For each \(q=2,3,5,7,11,13\), the replay constructs the matrix of multiplication by \(z=(t+i)^2/(t^2+1)\) on the basis \(1,i\) over \(\mathbb Z/p\mathbb Z\). It checks the inverse of the denominator, determinant one and the identity \(Z^n=I\) by generic four-entry matrix multiplication. It also checks that the common gcd of \(p\) and the four entries of \(Z^{n/q}-I\) is one.
+
+Let \(\ell\) be any prime divisor of \(p\). It is odd. The order of each reduced matrix divides \(n\) and fails to divide \(n/q\). Its \(q\)-adic valuation therefore equals \(v_q(n)\), which is at least 64. In the algebra \(\mathbb F_\ell[i]\), the Frobenius sends \(i\) to \(i\) for \(\ell\equiv1\bmod4\) and to \(-i\) for \(\ell\equiv3\bmod4\). The norm-one element \(z\) accordingly satisfies \(z^{\ell-1}=1\) or \(z^{\ell+1}=1\). The matrix representation is faithful, including when the algebra splits. Thus all six matrix orders divide the same positive integer \(\ell-(-1)^{(\ell-1)/2}\), and so does \(30030^{64}\). The replay verifies \(30030^{64}>\lfloor\sqrt p\rfloor+1\). A composite \(p\) would have a prime divisor \(\ell\le\lfloor\sqrt p\rfloor\), giving a contradiction.
+
+## All-shift budgets and two smaller examples
+
+Write \(\tau_P(m)=\prod_{q\in P}(v_q(m)+1)\). For \(1\le k<2^{64}\), the valuations of \(n-k\) match those of \(k\) at all six primes. Indeed \(v_q(k)<64\le v_q(n)\) for each \(q\). Consequently \(2\tau_P(n-k)\le2\tau(k)\le k+2\). The elementary last inequality follows by bounding the number of proper divisors by \(\lfloor k/2\rfloor\). For \(2^{64}\le k<n\), the replay verifies \(2(1+\operatorname{bitlength}(n))^6=1,655,665,723,855,195,362\le2^{64}\), bounding twice the six-prime divisor count by \(k\). Eight distinct divisors \(1,2,17,19,34,38,323,646\) of \(n-2\) certify failure of the true shift-2 budget. The prime \(n-1\) has two divisors and passes the true shift-1 budget.
+
+The same script checks the full-alphabet example \(n=1,441,440\) with \(u=31,v=67\). It certifies primality of \(1,441,439\) by trial division through 1200. The maximum of \(\tau_P(m)\) for \(1\le m<n\) is 256 by exhaustive recursion over six nonnegative exponents. Direct calculation handles shifts 1 through 509. From 510 onward, \(2\cdot256\le k+2\). Divisibility by \(2uv\) certifies the shift-2 failure. For the single-prime alphabet \(P=\{2\}\), \(n=32,u=3,v=5\) already suffices. This is the smallest possible integer satisfying \(2uv\mid n-2>0\) for distinct odd primes \(u,v\). Both small prime predecessors are the least positive representatives of their specified CRT classes.
+
+## Arbitrarily large endpoints
+
+Fix a finite nonempty prime alphabet \(P\) and distinct odd primes \(u,v\notin P\). Write \(M=\prod_{q\in P}q\). For each \(a\ge1\), the class \(-1\bmod M^a\), \(1\bmod uv\) is a unit modulo \(Q=M^auv\). Linnik's theorem gives a prime \(p\) in this class with \(p\le C Q^L\) for absolute \(C,L\). The endpoints \(n=p+1\) satisfy \(n\ge M^a\) and \(\log n=O_{P,u,v}(a)\). For every sufficiently large \(a\), the same valuation argument handles all \(k<(\min P)^a\), while \(2(1+\log_2 n)^{|P|}\le(\min P)^a\) handles every remaining \(k<n\). Since \(p\equiv1\bmod uv\) and \(u,v\) are distinct odd primes, \(p\) is odd and \(2uv\mid n-2\). The endpoints are unbounded. Choosing \(P=\{2\}\) also supplies examples for the empty alphabet. This is an analytic consequence of a published theorem, separate from the exact finite matrix replay. [Xylouris, Acta Arithmetica 150 (2011), pp. 65–91](https://doi.org/10.4064/aa150-1-4)
