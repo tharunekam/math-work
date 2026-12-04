@@ -72,7 +72,7 @@ theorem difference_injective_offDiag [Fintype F]
 
 /-- Every unit outside the embedded base-field units occurs exactly once as a
 difference, and each embedded base-field unit is excluded. -/
-theorem offDiag_image_eq_compl [Fintype F] [Fintype E] [DecidableEq (Additive Eˣ)]
+theorem offDiag_image_eq_compl [Fintype F] [Fintype E] [DecidableEq F] [DecidableEq E]
     (hsize : Fintype.card E = (Fintype.card F)^2)
     (θ : E) (hθ : θ ∉ Set.range (algebraMap F E)) :
     (Finset.univ : Finset F).offDiag.image (difference θ hθ) =
@@ -94,6 +94,7 @@ theorem offDiag_image_eq_compl [Fintype F] [Fintype E] [DecidableEq (Additive E�
       simpa only [Nat.mul_one] using Nat.mul_le_mul_left (Fintype.card F) hp
     omega
 
+set_option maxHeartbeats 600000 in
 /-- A faithful complex character on the quadratic unit group has squared
 Fourier magnitude exactly the base-field cardinality on the shifted ruler. -/
 theorem faithful_character_norm_sq [Fintype F] [Fintype E]
@@ -160,7 +161,8 @@ theorem faithful_character_norm_sq [Fintype F] [Fintype E]
         intro y _
         simp only [difference, AddChar.map_sub_eq_div, div_eq_mul_inv, AddChar.inv_apply_eq_conj]
       _ = ∑ p ∈ (Finset.univ : Finset F) ×ˢ Finset.univ, χ (difference θ hθ p) :=
-        (Finset.sum_product _ _ _).symm
+        (Finset.sum_product (Finset.univ : Finset F) (Finset.univ : Finset F)
+          (fun p : F × F => χ (difference θ hθ p))).symm
       _ = _ := by
         rw [← Finset.diag_union_offDiag, Finset.sum_union (Finset.disjoint_diag_offDiag _),
           hsumD, hsumO, add_zero]

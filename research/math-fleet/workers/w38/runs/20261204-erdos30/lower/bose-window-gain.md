@@ -60,6 +60,30 @@ For any \(1\le j<M\), \(|\widehat{1_{I_K}}(j)|\le M/(2\min(j,M-j))\). Using (2),
 \]
 where \(H_n=\sum_{j=1}^n1/j\) and \(\log\) is natural. Averaging \((z-Y_s)(Y_s-y)\ge0\) gives \(\operatorname{Var}(Y)\le(z-\mu)(\mu-y)\). Hence \(\mu-y\ge \operatorname{Var}(Y)/U\). In the stated range this proves at least \(r/(6\sqrt b(1+\log M))\). The sharper one-sided inequality (3) bypasses the logarithm. It proves no corresponding logarithm-free pointwise upper bound on \(|Y_s-\mu|\).
 
+## A shorter-window bound on the maximum discrepancy
+
+Write \(k=\min(K,M-K)\). Complementation of the window changes the sign of its deviation from the mean and shifts its starting point, so it suffices to bound length \(k\le M/2\). For
+\[
+1\le d\le\lfloor(k+1)/2\rfloor,\qquad A_\pm=k\pm(d-1),
+\]
+both \(A_\pm\ge d\) and \(A_++d-1\le2k\le M\). A suitable translate of \(d^{-1}1_{I_{A_+}}*1_{I_d}\) majorizes \(1_{I_k}\), since its trapezoidal plateau has length \(A_+-d+1=k\). The analogous convolution with \(A_-\) minorizes \(1_{I_k}\), since its support has length \(A_-+d-1=k\) and its values are at most \(1\).
+
+For either convolution, (2) bounds the nonconstant Fourier contribution to its count against \(S\) by
+\[
+\frac{2\sqrt b}{M}\sum_{j=1}^{\infty}\min\{A_\pm,M/(2j)\}\min\{1,M/(2dj)\}
+\le\sqrt b\bigl(2+\log(A_\pm/d)\bigr).
+\]
+For the inequality, bound the decreasing summand by its integral over \([0,\infty)\). The three ranges cut at \(M/(2A_\pm)\) and \(M/(2d)\) contribute \(1,\log(A_\pm/d),1\), after multiplication by \(2/M\). The two means differ from \(bk/M\) by \(b(d-1)/M\). Hence the absolute discrepancy is at most
+\[
+\frac{b(d-1)}{M}+\sqrt b\bigl(2+\log((k+d-1)/d)\bigr).
+\]
+Taking \(d=\min(\lfloor(k+1)/2\rfloor,\lfloor M/\sqrt b\rfloor)\), one has \(b(d-1)/M\le\sqrt b\) and \(k/d\le\max(2,2k\sqrt b/M)\), since \(\lfloor M/\sqrt b\rfloor\ge M/(2\sqrt b)\). In particular
+\[
+\max_s|Y_s-\mu|\le\sqrt b\left(3+\log(3+2k\sqrt b/M)\right).
+\tag{7}
+\]
+The pointwise bound is \(O(\sqrt b)\) throughout \(k=O(b^{3/2})\), with a constant depending only on the constant in that length bound. A logarithm remains at lengths proportional to \(M\).
+
 ## Scope and exact checks
 
 The oscillation in (1) improves lower bounds from the actual modular construction on either side of its mean. Its guaranteed gain near \(K=rb=o(M)\) has order \(r/\sqrt b\). This is smaller than the order-\(r\) gain needed to interpolate the near-square lower bound with subpolynomial error when the prime-power gap has polynomial size.

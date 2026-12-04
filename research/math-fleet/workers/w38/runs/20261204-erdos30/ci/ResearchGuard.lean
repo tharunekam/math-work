@@ -1,3 +1,6 @@
+import PrimePowerFourierWindows
+import WindowApplication
+import BoseFourierRuler
 import IntervalCharacter
 import WindowOscillation
 import CubicPsdTools
@@ -129,3 +132,11 @@ import CyclicBoundary
 #print axioms W38.IntervalCharacter.negative_character_re
 #print axioms W38.IntervalCharacter.half_le_character_re
 #print axioms W38.IntervalCharacter.short_interval_norm_lower
+#print axioms W38.BoseFourierRuler.transport_ruler
+#print axioms W38.BoseFourierRuler.finite_field_ruler
+#print axioms W38.BoseFourierRuler.prime_power_ruler
+#print axioms W38.WindowOscillation.cyclic_window_fourier_lower
+#print axioms W38.WindowOscillation.complementary_interval_norm
+#print axioms W38.WindowOscillation.cyclic_window_complementary_lower
+#print axioms W38.WindowOscillation.complementary_gap_gain
+#print axioms W38.PrimePowerFourierWindows.prime_power_gap_gain
