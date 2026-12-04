@@ -45,8 +45,9 @@ theorem bound (j : ℕ) (a b E : ℝ) (s p c : ℂ) (f t A T y : ℕ → ℂ)
     (by simp [U,unit,coeff,size,h0]) (by simp [U,unit,h1]) hV
     (fun l hl => WastlundQueueMomentUnits.row hb l _ _ _ _ _ _ _ _ _ (hrow l hl)) hA hT
     (fun l _ => by
-      dsimp only [R]
-      simpa only [Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel] using
+      dsimp only [V,O,R]
+      simpa only [Nat.cast_add,Nat.cast_one,Nat.cast_ofNat,show l+2-1=l+1 by omega,
+        show (l:ℂ)+1+1=(l:ℂ)+2 by ring] using
         WastlundQueueMomentUnits.shift hb (l+1) (tr s (l+2) f) (f (l+2)) s (tr s (l+1) f))
     (fun l hl => (WastlundQueueMomentUnits.old ha hb (l+2) _ (hf _ hl)).trans
       (WastlundQueueEnergyRadius.local_bounds a b E ha hb hE hbs (l+2) (by omega)).2.2)
@@ -55,8 +56,8 @@ theorem bound (j : ℕ) (a b E : ℝ) (s p c : ℂ) (f t A T y : ℕ → ℂ)
       have h := WastlundQueueFactorialTranslation.remainder l s b η hb.le hη
         (hsmall.trans (by norm_num)) he' f (fun d h => hf' d (h.trans hl))
       dsimp only [size]
-      simp only [Nat.cast_add,Nat.cast_ofNat,Nat.add_sub_cancel] at *
-      convert h using 1 <;> first | ring | congr 3 <;> omega)
+      simp only [Nat.cast_add,Nat.cast_ofNat,show l+2-1=l+1 by omega]
+      convert h using 1 <;> ring)
     hcoef hy hgap
   intro l hl
   simpa only [mul_one] using (norm_bound hb l (t l) 1).mp (hS l hl)
