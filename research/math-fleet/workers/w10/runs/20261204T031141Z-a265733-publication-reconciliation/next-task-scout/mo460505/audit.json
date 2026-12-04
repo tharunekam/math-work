@@ -1,0 +1,73 @@
+{
+  "target": "mo-460505",
+  "disposition": "genuine_open_existence_question; archive contains partial symmetry obstruction only; no current complete witness",
+  "ownership": {
+    "ops_revision": 99,
+    "record": {
+      "checkpoint": {
+        "commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+        "path": "research/math-fleet/workers/w08/STATE.json"
+      },
+      "expires_at": null,
+      "generation": 0,
+      "opened_at": "2026-12-02T05:21:09.570810Z",
+      "phase": "work",
+      "run_id": null
+    },
+    "legacy_revision": 1665,
+    "legacy_target_generation": 1,
+    "legacy_owner": "w08",
+    "legacy_lease": null,
+    "publish_intent": null,
+    "qualification": "Snapshots establish registry status for these revisions only. No open-PR filing gate or site occupancy check was requested from this local research scout."
+  },
+  "original": {
+    "url": "https://mathoverflow.net/questions/460505/existence-of-finite-3-dimensional-hyperbolic-balanced-geometry",
+    "title": "Existence of finite 3-dimensional hyperbolic balanced geometry",
+    "posted_by": "Ihromant",
+    "joint_question_with": "Taras Banakh",
+    "posted_epoch": 1702734982,
+    "answers_in_current_source_snapshot": 0,
+    "registered_file_credit": "Sudharsan Rajendiran",
+    "source_json_sha256": "3e420d0e3ee258f3997907be64c1d6de229f728761ccf40aa9d8e8d1bd231cf5",
+    "primary_source_files": [
+      "source-question.json",
+      "mo-460505.lean"
+    ]
+  },
+  "canonical": {
+    "commit": "e61e86bef86176b0eb2b0ba4987c83a481f344eb",
+    "path": "statements/mo-460505.lean",
+    "git_blob": "d066e02f25eef608050c9f36a2a42321974b3cd8",
+    "sha256": "a580179a75ee3fca61dba6557a78ebb4b63a2fa7986c0e20ac59f3ade7556a67",
+    "exact_proof_path_present_in_tree": false,
+    "type": "\u2203 (T : Type) (_ : Fintype T) (L : Set (Set T)), IsLinearSpace L \u2227 IsThreeDim L \u2227 IsBalanced L \u2227 IsLobachevsky L",
+    "conditions": [
+      "Each line contains two distinct points, and every pair of distinct points determines a unique line.",
+      "Four distinct points generate the whole set under line closure and lie together on no line and in no triangle-generated plane.",
+      "All lines have one size, and every noncollinear-triple hull has one size.",
+      "For every plane, line inside it, and point of the plane off the line, two distinct lines through the point lie entirely in the plane and avoid the original line."
+    ]
+  },
+  "preserved_obstruction": {
+    "math_work_commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+    "path": "research/math-fleet/workers/w08/runs/20261202T0517Z-mo460505/obstruction.md",
+    "historical_fork_commit": "86dafcbd1c8d7416454cc9cd5824b5f3ae640c84",
+    "sha256": "43d1375784b64618c15b08089566530cf8e709ff8ae08bb44ae52939c6f1ff16",
+    "git_blob": "f22c8b72c9379950044bd3dc3085e2f9f8a111d1",
+    "scope": "Only for (v,k,m)=(133,3,13): a regular cyclic subgroup C133, if present, must equal its normalizer. It need not equal the full automorphism group. No regular cyclic group is required by the question.",
+    "reason": "Prime-order normalizing multipliers are excluded. The archived multiplier order-three cases u=11,30 yielded 36 and 72 self-compatible plane representatives, respectively, and zero compatible unordered pairs in each case.",
+    "new_enumeration_performed": false
+  },
+  "research_assessment": {
+    "primary_literature": "Deza and Singhi, Some Properties of Perfect Matroid Designs (1980), Lemma 6.3 and Table 2. For flat sizes (0,1,3,13,v), 133 is an admissible point count, and the table does not exhibit a geometry.",
+    "primary_literature_url": "https://micheldeza.altervista.org/tomyaccount/PMD_Deza-Singhi.pdf",
+    "cyclic_witness_blueprint": "If a cyclic candidate is available, a certificate can give 22 base triples on Z/133. Their signed differences must cover all 132 nonzero residues once. Then test the 2,860 translation orbits of noncollinear triples for line-closure size exactly 13, and exhibit four noncoplanar generators. A local STS(13) has six lines through an off-line point, three meeting the given triple and three disjoint. An actual successful witness would resolve the unbounded existential target.",
+    "cyclic_scale": "Naively considering 13-sets up to translation gives 2,684,505,013,656,400 possible representatives. Ruling out all cyclic 133-point cases would still leave the original existence problem open.",
+    "one_constructive_route": "Fix a center in an STS(133). Its 66 incident pairs form the points of a necessary Steiner 2-(66,6,1) residual design, one 6-direction block per 13-point plane through the center. Such a residual design is explicitly available as SageMath BIBD_66_6_1. Lift its 143 blocks to STS(13) planes on the center and the two signed points of each direction. Each pair of distinct directions occurs in a unique residual block, so consistent choices using the six central lines give an STS(133) with the central planes. The substantial unresolved condition is that all triples outside these prescribed planes also close to 13-point planes and four points generate the whole geometry. No such compatible completion or obstruction for all choices was found.",
+    "residual_design_reference": "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/database.html",
+    "recommendation": "Suitable for structured exploratory work after clearance only if a candidate construction or credible extension constraint is available. No evidence for an imminent full proof or refutation."
+  },
+  "new_claims_or_submissions": false,
+  "new_large_search_or_proof_development": false
+}

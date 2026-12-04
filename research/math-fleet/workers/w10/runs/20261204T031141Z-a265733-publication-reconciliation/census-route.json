@@ -1,0 +1,54 @@
+{
+  "target": "proofs/oeis-a265733.R1.H1.lean",
+  "canonical_audit_commit": "e61e86bef86176b0eb2b0ba4987c83a481f344eb",
+  "observed_utc": "2026-12-04T03:21:29.188119+00:00",
+  "outcome": "No fresh complete public per-path index located in the canonical sources and Actions outputs examined. No absence or all-author clearance certified.",
+  "scope": {
+    "open_batches_observed_by_coordinator": 4026,
+    "related_PRs_reviewed_by_coordinator": 4,
+    "exact_H1_among_those": false,
+    "coverage": "Those four and the first 100 batch titles do not exhaust changed files."
+  },
+  "available_sources": {
+    "checked_in_snapshot": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/e61e86bef86176b0eb2b0ba4987c83a481f344eb/content/pending.json",
+      "git_blob": "f09fad87908f4045a4ed14e5be026e90490978c3",
+      "generated": "2026-11-27T23:12Z",
+      "a265733_in_snapshot": false,
+      "reason": "The snapshot predates the target handoff by nearly a week."
+    },
+    "pending_index": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/e61e86bef86176b0eb2b0ba4987c83a481f344eb/tools/pending_index.py",
+      "git_blob": "382923649fdab96aa844819280c481f47cfcf954",
+      "reason": "Contributor page uses a complete PR inventory, but title repair via file paths is only for changedFiles == 1. A list of titles omits arbitrary exact targets in opaque multi-file batches."
+    },
+    "actions_census": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/e61e86bef86176b0eb2b0ba4987c83a481f344eb/tools/batch_census.sh",
+      "git_blob": "3bc4e649f79ee0cad6e29fe442c32db70e2e88d6",
+      "latest_100_artifacts": "99 bv-* shard results and one bcensus, observed creation range 2026-12-03T21:59:34Z to 2026-12-04T03:07:39Z",
+      "bcensus_example": {
+        "id": 15797411238,
+        "created": "2026-12-04T02:14:21Z",
+        "run": 47249637826,
+        "size": 7185979,
+        "download_http": 401
+      },
+      "reason": "bcensus stores processed heads, verdicts, rejection history and merger queues. batch-check.yml uploads bcensus and shard verdicts. batch-pr.yml caches built Lean dependencies and does not upload the all-open changed-file map. The archive contents of this exact bcensus ZIP were inaccessible anonymously; the published artifact schema and workflows were directly inspected."
+    },
+    "canonical_map": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/e61e86bef86176b0eb2b0ba4987c83a481f344eb/tools/batch_lib.sh",
+      "git_blob": "0264420b064a7ab2dffad3313f31ce2fcea9e065",
+      "paths": "The mapping is local to the merger/publisher checkout at .git/oma-open-map/<head-sha>. The batch job uses a temporary BC.open-paths TSV.",
+      "method": "list_open_batches inventories all-author open base-main batches using creation windows plus an updated-since reconciliation. build_open_paths resolves 400 exact pull refs per ls-remote, fetches uncached heads in groups of 50, diffs each head against its merge base, and caches its exact filenames. The map includes path, PR number, author and opening time."
+    }
+  },
+  "host_action": {
+    "code": "https://github.com/tharunekam/math-work/blob/991627b520ee88fcfae88d50e817431773c90969/tools/oma_publish.py",
+    "git_blob": "c02d9aaea5f145f8cabd36d603c48e9c05440fbd",
+    "normal_shadow_mode": "GitBatchPriority.open_paths uses this upstream helper and the host’s persistent batch-index/.git/oma-open-map cache. It checks membership, missing heads, and the time budget; reuses head hashes; refreshes updated batches before a push and again before opening a PR.",
+    "normal_live_mode": "The default live publisher checks archived known-open holds; the signed queue resolves earlier upstream batches before landing. This is distinct from a complete pre-filing all-author comparison.",
+    "pre_filing_strict_check": "Obtain a complete current queue from list_open_batches, feed it to build_open_paths in the designated authenticated publisher checkout, require exit success plus no .partial and an empty .missing, then look up the exact path in the resulting TSV. Record the canonical base, queue count and observation time, file-list SHA256, missing/nohead diagnostics and any matched PR. Reconcile any listed .nohead using the helper’s documented no-head/no-common-history exclusion. Repeat the updated-head pass before filing. Presence is a hold; an incomplete run cannot establish clearance.",
+    "avoid_duplicate_work": "Use the existing W07 marked handoff and publisher host. No new intake or alternative proof filing is needed."
+  },
+  "network": "No blocked LeftToSolve API or canonical check.sh/contents request. No new submissions, remote refs, PRs or messages."
+}

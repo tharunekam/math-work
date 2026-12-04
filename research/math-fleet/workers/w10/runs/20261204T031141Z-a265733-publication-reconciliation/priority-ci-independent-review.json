@@ -1,0 +1,51 @@
+{
+  "reviewed_utc": "2026-12-04T03:32:39.496696+00:00",
+  "scope": "Offline audit of the exact prepared priority census with its pinned canonical helper. No network access or job execution.",
+  "reviewed_files_sha256": {
+    "batch_lib.sh": "98652dad16a3fe862f4ee94fc0f9b3dcf2ebfe09b1f8ff63bfa7f3b062c6ab99",
+    "w10-a265733-priority-census.yml": "4605f43d2abc9aee841a9a80742fa6fa5fc080c5410255ba636700180df56e15",
+    "run_census.py": "2c31b325b315c8d40aa4f5a6453d67dc2ce8093a33a34701639e3dcb520e9a65"
+  },
+  "review_result": "PASS_FOR_READ_ONLY_HOSTED_CENSUS",
+  "read_only_result": {
+    "workflow": "Push to own w10 research branch and exact priority-ci path, contents and pull-requests read permissions, checkout credentials not persisted.",
+    "api": "Only GET search/issues through the trusted listing shell function and two Python search functions. Git gets a separate environment with GitHub token variables removed, credentials are not persisted by checkout, public anonymous clone/fetch/ls-remote.",
+    "pull_content": "No pull checkout/materialization or execution. Immutable commit/tree/diff metadata only. Artifact service uploads job evidence to the research repo run.",
+    "canonical_mutations": false
+  },
+  "map_result": {
+    "universe": "Open PRs targeting main with literal [batch] title prefix, case insensitive. All listed dates and contributors are considered, even if later than this candidate or owned by the same contributor.",
+    "mapping": "Sliding creation/update windows fail on timeouts, incomplete searches and stalled boundaries. Each mapped SHA is bound to the diff read against its merge base; printed path sets must agree with the immutable head cache. Shallow clones are refused. A missing/partial refreshed map blocks a negative result. An early exact witness holds the candidate.",
+    "exclusions": "Explicit nohead set includes no ref advertised and unrelated ancestry. Refresh and delta may contain distinct heads or main SHAs. Non-batch PRs and site receipt priority are outside the scope."
+  },
+  "publication_authority": "This evidence independently grants no submission or receipt priority. Preserve original W07 publisher handoff and reconcile its marker/receipt with live publishing ownership.",
+  "initial_reviewed_runner_sha256": "944fd2b0781bd6aefcb23908a1281b74b1a2cb8e31077897a11614564523db04",
+  "superseded_initial_finding": {
+    "fixed_window_double_update_witness": {
+      "refresh_sample_utc": "2026-12-04T03:10:00Z",
+      "first_push_adding_exact_path_utc": "2026-12-04T03:11:00Z",
+      "terminal_upper_utc": "2026-12-04T03:12:00Z",
+      "second_update_preserving_path_utc": "2026-12-04T03:12:01Z",
+      "terminal_query_utc": "2026-12-04T03:12:02Z"
+    },
+    "consequence": "The second update can move the PR outside the bounded terminal search before it is read. Absence may hold for the enumerated immutable per-PR head sample and fail at the printed terminal cutoff. Search indexing lag is likewise unmeasured. Cross-chunk refs and canonical main are not sampled atomically.",
+    "recommendation": "Either compare a second complete Git pull-ref inventory to all known sampled heads, remapping changed heads and preserving exact timestamps/remaining roster limits, or explicitly report only per-head non-atomic observation with this timing gap. A terminal query count does not cover this."
+  },
+  "terminal_gate": {
+    "roster": "Union of the refreshed full eligible roster and terminal open-ended updated-since eligible PRs. Every known ref is sampled in groups of 400. Observed changes, newly resolved heads, disappearances and search-delta rows are remapped.",
+    "binding": "A negative receipt requires complete refreshed and terminal maps, terminal remap bindings equal the independent ref re-sample, and the pinned canonical base is an ancestor of terminal main. Exact hits hold. Same-head rows reuse the prior immutable diff.",
+    "bounds": "The receipt explicitly limits coverage to observed Git heads at recorded non-atomic times, GitHub indexing and future eligibility/head changes. Signed site receipts require pre-filing reconciliation."
+  },
+  "independent_offline_end_to_end": {
+    "test": "census/priority-review-fixture.py",
+    "test_sha256": "474041bee9dc5aa09ae4062a88034066a5d58fd9a61abe09fa7727a45a7dd779",
+    "status": "4/4 passed on exact final runner",
+    "cases": {
+      "head_change_invisible_to_search_introduces_target": "hold",
+      "head_change_invisible_to_search_clear": "scoped absence",
+      "partial_terminal_map": "incomplete",
+      "head_changes_between_final_reference_listing_and_diff": "incomplete"
+    },
+    "check": "Every simulated git and canonical map invocation carried no workflow token; every simulated API call was GET with the placeholder read token. All network-capable subprocess calls were replaced with fixtures."
+  }
+}

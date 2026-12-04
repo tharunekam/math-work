@@ -1,0 +1,48 @@
+name: W10 A265733 batch priority census
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/priority-ci/**
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: w10-a265733-priority-census
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/priority-ci
+    steps:
+      - name: Initialize evidence
+        run: |
+          mkdir results
+          date -u +%FT%TZ >results/workflow-started.txt
+          df -h . >results/initial-disk.txt
+      - name: Read the exact census program
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/priority-ci/
+      - name: Map canonical batch paths and refresh changed heads
+        timeout-minutes: 115
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 "evidence/$PACKET/run_census.py" --results results --work "$RUNNER_TEMP/a265733-batch-index"
+      - name: Preserve complete or partial evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-a265733-batch-census-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
