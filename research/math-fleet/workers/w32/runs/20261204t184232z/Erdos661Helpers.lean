@@ -1318,7 +1318,7 @@ lemma crossedRational_fixed_horizontal_injective
       (fun yw : ℚ × ℚ =>
         dist (crossedRationalLeftPoint scale x yw.1)
           (crossedRationalRightPoint scale z yw.2))
-      (Y ×ˢ Y) := by
+      ((Finset.product Y Y : Finset (ℚ × ℚ)) : Set (ℚ × ℚ)) := by
   intro p hp q hq heq
   have hsq := congrArg (fun r : ℝ => r ^ 2) heq
   simp only [crossedRational_point_dist_sq] at hsq
@@ -1335,7 +1335,7 @@ lemma crossedRational_fixed_vertical_injective
       (fun xz : ℚ × ℚ =>
         dist (crossedRationalLeftPoint scale xz.1 y)
           (crossedRationalRightPoint scale xz.2 w))
-      (X ×ˢ X) := by
+      ((Finset.product X X : Finset (ℚ × ℚ)) : Set (ℚ × ℚ)) := by
   intro p hp q hq heq
   have hsq := congrArg (fun r : ℝ => r ^ 2) heq
   simp only [crossedRational_point_dist_sq] at hsq
