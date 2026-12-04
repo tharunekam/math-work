@@ -1,4 +1,5 @@
 import MatchingExchange
+import GhostLocality
 
 noncomputable section
 
@@ -116,14 +117,14 @@ theorem activeCost [Fintype C] (z : C ↪ R ⊕ D) [Fintype (Active z)] (w : R �
     | inl r =>
       let j : Active z := ⟨c, ⟨r,h⟩⟩
       have hrow : activeRows z j = r := Sum.inl.inj (j.property.choose_spec.symm.trans h)
-      have he (i : Active z) : i.val=c ↔ i=j := Subtype.ext_iff.symm
+      have he (i : Active z) : i.val=c ↔ i=j := ⟨fun hi => Subtype.ext hi, fun hi => congrArg Subtype.val hi⟩
       simp_rw [he]
       simp [source, h, hrow, j]
     | inr d =>
       have he (i : Active z) : i.val ≠ c := by
         intro hi
         have hv := i.property.choose_spec.symm.trans ((congrArg z hi).trans h)
-        exact Sum.noConfusion hv
+        cases hv
       simp [source, h, he]
   change (∑ c, source c) = _
   simp_rw [ht]
@@ -182,7 +183,7 @@ theorem partialExchange [Fintype C] [Fintype K] (r₀ r₁ : K ↪ R) (c₀ c₁
   let rows : K ↪ R := e.toEmbedding.trans (activeRows z)
   let cols : K ↪ C := e.toEmbedding.trans ⟨Subtype.val, Subtype.val_injective⟩
   have hev : (∑ j, w (rows j) (cols j)) = ∑ x : Active z, w (activeRows z x) x :=
-    Equiv.sum_comp e _
+    Equiv.sum_comp e (fun x : Active z => w (activeRows z x) x)
   have hzc : (∑ x, W x (z x)) = ∑ x : Active z, w (activeRows z x) x :=
     activeCost z w
   refine ⟨rows, cols, hev.trans_lt (hzc.symm.trans_lt (hz.trans_eq hp)), ?_⟩
@@ -192,5 +193,25 @@ theorem partialExchange [Fintype C] [Fintype K] (r₀ r₁ : K ↪ R) (c₀ c₁
     rw [hv]
     exact fun h' => hm ((pad_real r₀ c₀ L₀ _).mp h')
   exact cols.injective (single _ _ (miss a ha) (miss b hb))
+
+theorem knownRowsOptimality [Fintype C] [Fintype K] [Nonempty K]
+    (r₀ : K ↪ R) (c₀ : K ↪ C) (w : R → C → ℝ) (pick : C → R)
+    (hout : ∀ x, pick x ∉ range r₀) (hmin : ∀ x y, y ∉ range r₀ → w (pick x) x ≤ w y x) :
+    (∀ (r : K ↪ R) (c : K ↪ C), (∑ j, w (r₀ j) (c₀ j)) ≤ ∑ j, w (r j) (c j)) ↔
+      ∀ (r : K ↪ R) (c : K ↪ C) (j : K), (∀ a, a ≠ j → r a ∈ range r₀) →
+        (∑ i, w (r₀ i) (c₀ i)) ≤ ∑ i, WastlundGhostLocality.reduced w (range r₀) pick (r i) (c i) := by
+  classical
+  apply WastlundGhostLocality.optimalityCertificate hout hmin
+  rintro ⟨r₁,c₁,h⟩
+  obtain ⟨r,c,hl,hs⟩ := partialExchange r₀ r₁ c₀ c₁ w h
+  by_cases hu : ∃ a, r a ∉ range r₀
+  · obtain ⟨a,ha⟩ := hu
+    refine ⟨r,c,a,?_,hl⟩
+    intro j hj
+    by_contra hj'
+    exact hj (hs j a hj' ha)
+  · exact ⟨r,c,Classical.choice inferInstance,fun a _ => by
+      by_contra ha
+      exact hu ⟨a,ha⟩,hl⟩
 
 end WastlundMatchingPadding
