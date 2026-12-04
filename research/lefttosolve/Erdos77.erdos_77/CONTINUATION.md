@@ -131,3 +131,7 @@ Run 47393423337 passed all nine modules, including all five SparseEditCertificat
 ## Successor run: information cost of adaptive centers
 
 Read [AdaptiveCodebookInformation.md](AdaptiveCodebookInformation.md). Even a randomized deletion-adaptive center must carry log2(N/(hB)) bits of mutual information with the deletion whenever it succeeds. For tuples, the disjoint certificate packing number gives the stronger bound (42), with a partial-success extension (43). The singleton certificate model attains the abstract bound, and total deletion entropy is too large to conclude convergence. A new graph-specific invariant relating jointly feasible far-row centers to certificate packing is required. This is written mathematics, not a new Lean verdict. Parent remains unresolved.
+
+## Successor run: shared-support subcubes and graph check repair
+
+Section 5 of [AdaptiveCodebookInformation.md](AdaptiveCodebookInformation.md) proves a single valid certificate can cover an entire subcube of dimension N-B, containing exponentially many mutually Omega(N)-separated centers far from all old rows. This refutes distance alone as a justification for disjoint-certificate packing, not a theorem about jointly feasible far rows. CodebookGraph's first run had all three allowed-axiom audits but failed warning-as-error on an unused Fintype parameter; the actual report is archived and the source scope repaired without suppressing any linter. Await the changed-source check. Parent remains open.

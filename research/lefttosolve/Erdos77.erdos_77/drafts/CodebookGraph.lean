@@ -11,7 +11,7 @@ namespace Erdos77CodebookGraph
 
 open Erdos77Deletion Erdos77Extension Erdos77SparseEditCertificate
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [DecidableEq V]
 
 /-- Flip exactly the indicated coordinates of a red-neighbor row. -/
 def flipRow (p F : Finset V) : Finset V := (p \ F) ∪ (F \ p)
@@ -28,6 +28,8 @@ theorem flip_agrees_on_support (p S F U : Finset V) (hSF : S ⊆ F)
       by_contra hs
       exact (Finset.disjoint_left.mp hU) hx (Finset.mem_sdiff.mpr ⟨hf,hs⟩)
   simp [flipRow, hm]
+
+variable [Fintype V]
 
 /-- Actual Ramsey threshold gives a uniform finite support certificate for
 every center in a predetermined codebook. Every final bounded edit has an
