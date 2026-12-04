@@ -179,3 +179,7 @@ The written proof in `theory/parity-and-distinct-primes` gives the two-term pari
 
 ## Primality checker for the full-ranking follow-up
 The 512-lift search checks 173646 integers from the frozen plan, authenticates every reported distinct prime in a separate implementation and fully counts deterministic samples and all subthreshold cases. Results pending.
+
+
+## All 110 classes with a missing logarithmic main term
+A complete 720-index scan gives each class a Fibonacci cell with exactly one blocking prime. An explicit infinite family of Catalan indices clears this prime while preserving every other required congruence. The fixed-modulus prime number theorem and Lee's second moment yield a positive proportion with at least c log log X distinct prime summands in each sufficiently large dyadic interval, for every one of these classes. The indexed mean is O((log X)^(log(12)/log(23))). The finite certificates and written proof are in `theory/parity-and-distinct-primes/EXCEPTIONAL-CLASSES.md`.
