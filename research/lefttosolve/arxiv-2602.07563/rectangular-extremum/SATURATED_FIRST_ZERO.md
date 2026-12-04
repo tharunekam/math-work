@@ -28,7 +28,7 @@ Before \(u_1\) all residual denominators are positive, and \(R_{k,0}\) is finite
 \]
 To see this, the full-count path must retain every pending particle and create one new particle at each original departure, with no pending deaths. Its stage-\(s\) factor is \(A_s=\frac{s(s-1)}{mD_{s,k-s}}((s-1)/s)^{k-s}\). At \(u_1\), \(D_{s,k-s}=k(s-1)a/[(k-1)(m-s)]\). The power product over \(s=2,\ldots,k\) is \(1/(k-1)!\). The last-row factor is \(k^{k-2}\) by the row computation (3) in FIRST_TWO_POLES. Substitution gives (2).
 
-## Why the second pole has positive residue
+## Why the second normalized leading coefficient is positive
 
 All quantities in this section are evaluated at \(u_2\) unless otherwise indicated. The one-count deficit that singles out the second pole permits an exact two-path calculation. On first arriving at row \(s=1\), only pending counts \(q\) and \(q+1\) can feed the pole at \(q\). The simple leading coefficient of \(R_{1,q}\) is \((q+1)^{q-1}\). That of \(R_{1,q+1}\), in the same units, is \(-q(q+1)\) because \(D_{1,q+1}(u_2)=-1/q\). All smaller pending counts are regular there. It is essential to account for the negative contribution.
 
@@ -55,6 +55,9 @@ One direct verification substitutes
 D_{s,T}=\frac{[1+a(k-1)]s-k(a+1)}{(k-2)(m-s)},\qquad
 D_{s,T-1}=\frac{(k-1)(s-1)(a+1)}{(k-2)(m-s)} .
 \]
+The cancellation is stronger: it works for every spectral parameter for which these stage denominators are nonzero. In the formulas before evaluating at the pole, the numerator of the remainder in (4) after subtracting the right-hand side is proportional to
+\(T[s+(T-1)D_{s,T}-TD_{s,T-1}]\), which vanishes identically because \(D_{s,t}=s+c_st\). This observation and the limit from two simple poles to the surplus-one double pole are detailed in the [independent review](SATURATED_POLE_REVIEW.md). Here and throughout, a positive normalized leading coefficient \(C=\lim(1-u/u_j)R(u)\) at a simple pole is distinct from the coefficient of \((u-u_j)^{-1}\), which is \(-u_j C\).
+
 Multiplying (4) by the prefix product and telescoping, using \(f_1=q(q+1)\), \(f_k=0\), proves
 \[
  S-q(q+1)=\sum_{s=2}^k\frac{m-s+1}{s-1}\prod_{j=2}^{s-1}g_j>0. \tag{5}
