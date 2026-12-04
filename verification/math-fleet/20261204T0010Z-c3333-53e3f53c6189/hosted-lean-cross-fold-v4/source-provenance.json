@@ -1,0 +1,795 @@
+{
+  "kind": "one_line_fold_residual_repair_hosted_preparation",
+  "packet_kind": "hosted_cross_fold",
+  "packet_revision": 4,
+  "status": "REPAIRED_FOLD_UNCOMPILED_NEW_REQUEST_UNACCEPTED",
+  "module_count": 8,
+  "dependency_theorem_count": 74,
+  "new_theorem_count": 13,
+  "total_theorem_count": 87,
+  "baseline_packet": "hosted-lean-cross-fold-v3",
+  "baseline_manifest": {
+    "bytes": 15971,
+    "sha256": "bb3f773f10eb287a60cc4407e101d19c00ab6a9607ec5f308f12d3ee4f0d2aa7"
+  },
+  "new_source_packet": "c3333-cross-fold-preparation-v3",
+  "new_source_manifest": {
+    "bytes": 4219,
+    "sha256": "ff5be34ed0c468b71e2f4ff288312ddaa7fd85f8225354e029803d5065eb2219"
+  },
+  "source_repair": {
+    "previous_source_sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9",
+    "source_sha256": "2522ef6ac67d3b6db7b626a0a0dd471ecf942150528f63aa2bad95c8f8f4f4ac",
+    "source_manifest_sha256": "ff5be34ed0c468b71e2f4ff288312ddaa7fd85f8225354e029803d5065eb2219",
+    "independent_source_review_sha256": "391e02538a3e0945918abaed73793df620e431bc7506aba4ee77119bebcffd37",
+    "changed_theorem_bodies": [
+      "freshSequence_take"
+    ],
+    "added_line": "          rfl\n",
+    "added_bytes": 14,
+    "all_other_source_bytes_unchanged": true,
+    "all_13_headers_and_reports_unchanged": true,
+    "new_public_helpers": 0,
+    "source_diff_sha256": "6b0bf836798df736f701498a696c2871103b7746e38ee21c22bcd036a4820eca",
+    "prior_prediction_corrected": "The earlier source review predicted that rw would close the Boolean residual; actual V3 left (true && true) = true. This revision explicitly applies rfl and remains uncompiled.",
+    "historical_source_review_sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce",
+    "runtime_changes_required": false
+  },
+  "previous_actual_failure": {
+    "run_id": 47295296843,
+    "job_id": 144913248030,
+    "evidence_commit": "e9825e01f4ef448eedb895a9b91c0338109ba2bd",
+    "request_sha256": "13c7bbd3306366af9fe0b0002488ffc6392c14d3ec13347823eb946bae554aa7",
+    "packet_kind": "hosted_cross_fold",
+    "packet_revision": 3,
+    "raw_receipt": {
+      "path": "reference/failed-cross-fold-v3-helper-receipt.json",
+      "bytes": 31267,
+      "sha256": "11982f86712043144233f8c4f24aa3870c2adb467b17ed488651f67244e1d0ac"
+    },
+    "artifact_integrity": {
+      "path": "reference/failed-cross-fold-v3-artifact-integrity.json",
+      "bytes": 12563,
+      "sha256": "e25b80baa272709917ca8ec94901197add60538b2e38c6f586f3ef3fb68d0900"
+    },
+    "result_analysis": {
+      "path": "reference/failed-cross-fold-v3-result-analysis.json",
+      "bytes": 3459,
+      "sha256": "463660e56db596284d927801fffb827a3f49b201c87619adcfce3154d34a13e7"
+    },
+    "helper_check_passed": false,
+    "observed_allowed_reports": 74,
+    "successful_modules": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35",
+      "CounterGates35Review",
+      "SignedGateAssembly35Review",
+      "WeightedNetwork35Review",
+      "CrossExtension35Review"
+    ],
+    "audit_scope": "successful_modules_only",
+    "failed_module_row": {
+      "module": "CrossFold35Review",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47295296843-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CrossFold35Review.olean",
+        "/packet/derived/CrossFold35Review.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 4.003649664999983,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "unsolved goals\ncase succ.cons\ncount : \u2115\nih :\n  \u2200 (bound : \u2115) (gates : List (Gate \u2115)),\n    freshSequence bound gates = true \u2192 freshSequence bound (List.take count gates) = true\nbound : \u2115\ngate : Gate \u2115\nrest : List (Gate \u2115)\nready : freshSequence bound (gate :: rest) = true\nparts : freshGate bound gate = true \u2227 freshSequence (bound + 2) rest = true\n\u22a2 (true && true) = true",
+          "endPos": {
+            "column": 51,
+            "line": 161
+          },
+          "fileName": "/packet/derived/CrossFold35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "Tactic.unsolvedGoals",
+          "pos": {
+            "column": 23,
+            "line": 155
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "4b4c6cf450591ad45caf91d21ecfdd5796a236f35b6540e06bf6a2c6d37d6f29",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CrossExtension35Review",
+        "WeightedNetwork35Review"
+      ]
+    }
+  },
+  "weighted_v4_mandatory_sealing_gate": {
+    "kind": "mandatory_observed_full_weighted_v4_acceptance",
+    "satisfied": true,
+    "status": "OBSERVED_FULL_ACCEPTANCE_BOUND_TO_EXACT_SOURCE_AND_REQUEST",
+    "expected_run_id": 47289533678,
+    "expected_job_id": 144894318211,
+    "expected_evidence_commit": "b2c408e5ef4042f0e3135652f20d542a3be5cf8b",
+    "expected_request_sha256": "db924b85faf95d7ae7f042bfd989663300e8f0ea81707d324a8d93569d717196",
+    "expected_weighted_source_sha256": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628",
+    "required_module_count": 6,
+    "required_report_count": 65,
+    "required_audit_scope": "all_modules",
+    "observed_receipt": {
+      "path": "reference/accepted-weighted-v4-helper-receipt.json",
+      "bytes": 25112,
+      "sha256": "a0580f91db746a7ad565638ca8f3b6253ae4de337e60ce6e0d6acac22ff9d346"
+    },
+    "observed_recovery": {
+      "path": "reference/accepted-weighted-v4-recovery.json",
+      "bytes": 2839,
+      "sha256": "be0bbe34b2118b8a451203f850554fe8cbdbeb167eb4b6d6c938b600348f03dd"
+    },
+    "observed_artifact_integrity": {
+      "path": "reference/accepted-weighted-v4-artifact-integrity.json",
+      "bytes": 11342,
+      "sha256": "c0864d13875109b7998979a319d4a6a13c2409d915875936ef4b0dc71ca25b64"
+    },
+    "recovery_gate_count": 23,
+    "prefix_or_source_review_is_sufficient": false,
+    "complete_cross_fold_request_still_required": true
+  },
+  "accepted_dependency_scope": "Seven unchanged dependency sources account for74 accepted unique reports. Actual FoldV3 failed solely on its one residual Boolean goal; prior dependency acceptance does not accept the new Fold13 or the full8/87 request.",
+  "permitted_delta": "Driver source hash/revision/error label only; workflow packet prefix only. Same source policy, strict scheduler, all8/87 acceptance, source/CPU/memory/time limits, finalizer and upload.",
+  "resource_policy": {
+    "weighted_seconds": 300,
+    "fold_seconds": 180,
+    "compile_seconds": 1500,
+    "source_seconds": 1320,
+    "audit_seconds": 180,
+    "memory": "6g",
+    "cpus": 2,
+    "source_override_added": false,
+    "caps_changed": false
+  },
+  "packet_inputs": {
+    "README.md": {
+      "bytes": 3030,
+      "sha256": "b45ff8a59c5a4e7d5c148f7cd5419b90fc7a70631f82dfc7c8799dfc3f64d436"
+    },
+    "derived/CounterGates35Review.lean": {
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374"
+    },
+    "derived/CrossExtension35Review.lean": {
+      "bytes": 6588,
+      "sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc"
+    },
+    "derived/CrossFold35Review.lean": {
+      "bytes": 11003,
+      "sha256": "2522ef6ac67d3b6db7b626a0a0dd471ecf942150528f63aa2bad95c8f8f4f4ac"
+    },
+    "derived/Encoding35.lean": {
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8"
+    },
+    "derived/Geometry35.lean": {
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e"
+    },
+    "derived/SignedGateAssembly35Review.lean": {
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
+    },
+    "derived/Sinz35.lean": {
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4"
+    },
+    "derived/WeightedNetwork35Review.lean": {
+      "bytes": 85202,
+      "sha256": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628"
+    },
+    "helper-request.json": {
+      "bytes": 27718,
+      "sha256": "baaa1194b327c997f98b642dd767e5505485fd76b72f92ce1bccd0dd0751188c"
+    },
+    "reference/CrossFold35Review.v2.lean": {
+      "bytes": 10989,
+      "sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9"
+    },
+    "reference/accepted-cross-extension-artifact-integrity.json": {
+      "bytes": 11335,
+      "sha256": "974fd49f0feed63c8ffc0b172d3160e4cbce86d348ab33223beb8af8e9e2f952"
+    },
+    "reference/accepted-cross-extension-helper-receipt.json": {
+      "bytes": 24624,
+      "sha256": "0857810388b084a3879ec94b2b61e658f60f88b6ade007af1abc717dd35c8b4d"
+    },
+    "reference/accepted-cross-extension-helper-request.json": {
+      "bytes": 12197,
+      "sha256": "2e5e437da24b9ea785f360c3a5f3453f9735a9c8d67ea310fc61fc21496cd0de"
+    },
+    "reference/accepted-weighted-v4-MANIFEST.json": {
+      "bytes": 7382,
+      "sha256": "aea4ebe40fe1401b033219382f4d7adbb0e20669228c8e423aeb8ffa155c68b7"
+    },
+    "reference/accepted-weighted-v4-artifact-integrity.json": {
+      "bytes": 11342,
+      "sha256": "c0864d13875109b7998979a319d4a6a13c2409d915875936ef4b0dc71ca25b64"
+    },
+    "reference/accepted-weighted-v4-expected-identity.json": {
+      "bytes": 377,
+      "sha256": "1695510765cc311a391c7a3a0f327b4ca693f1fe9257730b80f4b27f9f8be4be"
+    },
+    "reference/accepted-weighted-v4-helper-receipt.json": {
+      "bytes": 25112,
+      "sha256": "a0580f91db746a7ad565638ca8f3b6253ae4de337e60ce6e0d6acac22ff9d346"
+    },
+    "reference/accepted-weighted-v4-helper-request.json": {
+      "bytes": 37546,
+      "sha256": "db924b85faf95d7ae7f042bfd989663300e8f0ea81707d324a8d93569d717196"
+    },
+    "reference/accepted-weighted-v4-recovery.json": {
+      "bytes": 2839,
+      "sha256": "be0bbe34b2118b8a451203f850554fe8cbdbeb167eb4b6d6c938b600348f03dd"
+    },
+    "reference/actual-signed-v2-artifact-integrity.json": {
+      "bytes": 10636,
+      "sha256": "f286a2c9dffbd248451e51afafbb0b31d8986b1f1d51de5c415e6977a8164212"
+    },
+    "reference/actual-signed-v2-helper-receipt.json": {
+      "bytes": 21307,
+      "sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8"
+    },
+    "reference/failed-cross-fold-v2-artifact-integrity.json": {
+      "bytes": 12565,
+      "sha256": "722a61a37bc81b3a8b69182a86776e6a778c4a6d9dac147fcc3ab97eb41a1caa"
+    },
+    "reference/failed-cross-fold-v2-helper-receipt.json": {
+      "bytes": 32928,
+      "sha256": "c10fd32f57ba285a99c855665376fa05bc5d4b838fd24b567752a67a79c58228"
+    },
+    "reference/failed-cross-fold-v3-artifact-integrity.json": {
+      "bytes": 12563,
+      "sha256": "e25b80baa272709917ca8ec94901197add60538b2e38c6f586f3ef3fb68d0900"
+    },
+    "reference/failed-cross-fold-v3-helper-receipt.json": {
+      "bytes": 31267,
+      "sha256": "11982f86712043144233f8c4f24aa3870c2adb467b17ed488651f67244e1d0ac"
+    },
+    "reference/failed-cross-fold-v3-result-analysis.json": {
+      "bytes": 3459,
+      "sha256": "463660e56db596284d927801fffb827a3f49b201c87619adcfce3154d34a13e7"
+    },
+    "reference/fold-source-MANIFEST.json": {
+      "bytes": 4219,
+      "sha256": "ff5be34ed0c468b71e2f4ff288312ddaa7fd85f8225354e029803d5065eb2219"
+    },
+    "reference/fold-source-SOURCE_REVIEW.json": {
+      "bytes": 5213,
+      "sha256": "391e02538a3e0945918abaed73793df620e431bc7506aba4ee77119bebcffd37"
+    },
+    "reference/fold-source-STATIC_REVIEW.json": {
+      "bytes": 956,
+      "sha256": "706f30dd194154400ff14e4a5a86185e07077a6ddbe03f4573dd2f25fbfdddc7"
+    },
+    "reference/fold-source-source-provenance.json": {
+      "bytes": 5201,
+      "sha256": "114df6e25b9c6ac83936a7709476faf730cc2a80539e842f9860785a440c0c66"
+    },
+    "reference/fold-source-source.diff": {
+      "bytes": 379,
+      "sha256": "6b0bf836798df736f701498a696c2871103b7746e38ee21c22bcd036a4820eca"
+    },
+    "reference/fold-source-theorem-inventory.json": {
+      "bytes": 1028,
+      "sha256": "ff95420133fe1e3d6f6f324e528dd876e9689cfd05f520f26e1eeac7bc44c45a"
+    },
+    "reference/historical-blocked-v1-SCAFFOLD-CHECKPOINT.json": {
+      "bytes": 6282,
+      "sha256": "6641603bc7cce9d8b20e573c71fefa4bf6791589c602e9db21873a06d0fd40e1"
+    },
+    "reference/historical-blocked-v1-UNSEALED.json": {
+      "bytes": 1645,
+      "sha256": "c51cf9be99ea9a24576becf02694fb9ee9ee63a931f7e41eb300e090a1196aa1"
+    },
+    "reference/historical-fold-v2-SOURCE_REVIEW.json": {
+      "bytes": 7084,
+      "sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce"
+    },
+    "reference/lake-manifest.json": {
+      "bytes": 3152,
+      "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+    },
+    "reference/pinned-statement.lean": {
+      "bytes": 2838,
+      "sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5"
+    },
+    "reference/prior-fold-source-MANIFEST.json": {
+      "bytes": 3808,
+      "sha256": "7b24619f7e1eeb3486c6f8e34d5c8e3914a205bff87256ae55bd8372229278ea"
+    },
+    "reference/runtime-cross-fold-v3-MANIFEST.json": {
+      "bytes": 15971,
+      "sha256": "bb3f773f10eb287a60cc4407e101d19c00ab6a9607ec5f308f12d3ee4f0d2aa7"
+    },
+    "reference/runtime-cross-fold-v3-STATIC_REVIEW.json": {
+      "bytes": 3090,
+      "sha256": "b53025102590fa54165b499016d548793267c01105918e290760f61c6ab39c90"
+    },
+    "reference/runtime-cross-fold-v3-helper-request.json": {
+      "bytes": 23819,
+      "sha256": "13c7bbd3306366af9fe0b0002488ffc6392c14d3ec13347823eb946bae554aa7"
+    },
+    "replay.yml": {
+      "bytes": 11023,
+      "sha256": "2b837642eb2883c391a6104b8ce5af4e9b60335517e764f3652e723b783ff291"
+    },
+    "review/A214294IndependentHelperAudit.lean": {
+      "bytes": 8990,
+      "sha256": "61b6c4590631ae8cef19b81e6529221cf226235b42cc3abce8dabedafff9360b"
+    },
+    "review/runtime-changes.diff": {
+      "bytes": 1443,
+      "sha256": "067acbf21b61491cdc7b2e249ffeb2b020f8cadfd12cc639ab0d84e72b3f2b30"
+    },
+    "review/static_check.py": {
+      "bytes": 16286,
+      "sha256": "949757bb43d41fb6fa7a7aa7fe8d05242497fa4548651e409f8d65b4facbcfaf"
+    },
+    "review/update-map.json": {
+      "bytes": 855,
+      "sha256": "be78a3b9630ed2c2f3598a2c251d970d7918c924c670357b4b5599c53a03805d"
+    },
+    "review/weighted_acceptance_gate.py": {
+      "bytes": 6886,
+      "sha256": "a6b37df1df356075baaf0fc09dd329743a980bf12f8d0ccf6c36c2e7bf5f9bb3"
+    },
+    "review/workflow-changes.diff": {
+      "bytes": 4288,
+      "sha256": "eac8df019f3b42a9a80f83298a8fa5c7792a570879ba5c793a63b5597cd61357"
+    },
+    "run_hosted.py": {
+      "bytes": 32710,
+      "sha256": "f41b1e0fe5213ce12ed940cfbd5e6cb541d81722e040dacb00d506036e7bc2f7"
+    },
+    "run_hosted.sh": {
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    }
+  },
+  "protected_workspace_files": [
+    {
+      "path": "hosted-lean-cross-fold-v3/MANIFEST.json",
+      "bytes": 15971,
+      "sha256": "bb3f773f10eb287a60cc4407e101d19c00ab6a9607ec5f308f12d3ee4f0d2aa7"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/README.md",
+      "bytes": 4196,
+      "sha256": "e7a5e45a09edea745405c908d70ba0ae2a9afcf3a01a2672c0a98cfdc0b82372"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/STATIC_REVIEW.json",
+      "bytes": 3090,
+      "sha256": "b53025102590fa54165b499016d548793267c01105918e290760f61c6ab39c90"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/derived/CounterGates35Review.lean",
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/derived/CrossExtension35Review.lean",
+      "bytes": 6588,
+      "sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/derived/CrossFold35Review.lean",
+      "bytes": 10989,
+      "sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/derived/Encoding35.lean",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/derived/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/derived/SignedGateAssembly35Review.lean",
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/derived/Sinz35.lean",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/derived/WeightedNetwork35Review.lean",
+      "bytes": 85202,
+      "sha256": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/helper-request.json",
+      "bytes": 23819,
+      "sha256": "13c7bbd3306366af9fe0b0002488ffc6392c14d3ec13347823eb946bae554aa7"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/CrossFold35Review.v1.lean",
+      "bytes": 10994,
+      "sha256": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-cross-extension-MANIFEST.json",
+      "bytes": 6945,
+      "sha256": "68f3d617e04c4ce1b550f61be7b78c319c95e2202d827d17d551df8599561af9"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-cross-extension-artifact-integrity.json",
+      "bytes": 11335,
+      "sha256": "974fd49f0feed63c8ffc0b172d3160e4cbce86d348ab33223beb8af8e9e2f952"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-cross-extension-helper-receipt.json",
+      "bytes": 24624,
+      "sha256": "0857810388b084a3879ec94b2b61e658f60f88b6ade007af1abc717dd35c8b4d"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-cross-extension-helper-request.json",
+      "bytes": 12197,
+      "sha256": "2e5e437da24b9ea785f360c3a5f3453f9735a9c8d67ea310fc61fc21496cd0de"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-weighted-v4-MANIFEST.json",
+      "bytes": 7382,
+      "sha256": "aea4ebe40fe1401b033219382f4d7adbb0e20669228c8e423aeb8ffa155c68b7"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-weighted-v4-STATIC_REVIEW.json",
+      "bytes": 1491,
+      "sha256": "8be9f08acf1528b1b3bd626ccd71006c25c74ba2607fa6928edbcd43a800ff0a"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-weighted-v4-artifact-integrity.json",
+      "bytes": 11342,
+      "sha256": "c0864d13875109b7998979a319d4a6a13c2409d915875936ef4b0dc71ca25b64"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-weighted-v4-expected-identity.json",
+      "bytes": 377,
+      "sha256": "1695510765cc311a391c7a3a0f327b4ca693f1fe9257730b80f4b27f9f8be4be"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-weighted-v4-helper-receipt.json",
+      "bytes": 25112,
+      "sha256": "a0580f91db746a7ad565638ca8f3b6253ae4de337e60ce6e0d6acac22ff9d346"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-weighted-v4-helper-request.json",
+      "bytes": 37546,
+      "sha256": "db924b85faf95d7ae7f042bfd989663300e8f0ea81707d324a8d93569d717196"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/accepted-weighted-v4-recovery.json",
+      "bytes": 2839,
+      "sha256": "be0bbe34b2118b8a451203f850554fe8cbdbeb167eb4b6d6c938b600348f03dd"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/actual-signed-v2-artifact-integrity.json",
+      "bytes": 10636,
+      "sha256": "f286a2c9dffbd248451e51afafbb0b31d8986b1f1d51de5c415e6977a8164212"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/actual-signed-v2-helper-receipt.json",
+      "bytes": 21307,
+      "sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/failed-cross-fold-v2-artifact-integrity.json",
+      "bytes": 12565,
+      "sha256": "722a61a37bc81b3a8b69182a86776e6a778c4a6d9dac147fcc3ab97eb41a1caa"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/failed-cross-fold-v2-helper-receipt.json",
+      "bytes": 32928,
+      "sha256": "c10fd32f57ba285a99c855665376fa05bc5d4b838fd24b567752a67a79c58228"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/fold-source-MANIFEST.json",
+      "bytes": 3808,
+      "sha256": "7b24619f7e1eeb3486c6f8e34d5c8e3914a205bff87256ae55bd8372229278ea"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/fold-source-SOURCE_REVIEW.json",
+      "bytes": 7084,
+      "sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/fold-source-STATIC_REVIEW.json",
+      "bytes": 1122,
+      "sha256": "0debb51c956dc39b5bc205efd849eee3efb9e0f821695b3efd6bd4f3708bd1de"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/fold-source-source-provenance.json",
+      "bytes": 6885,
+      "sha256": "9729473451d43e20a65bd8fd0c4c7bf3822e0197e4021976e61b69254a14c6af"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/fold-source-source.diff",
+      "bytes": 1213,
+      "sha256": "8b1484407ab916b77fbfb584ff4e4b5fc15b92dfd82726e2c8669dc6aaa488b9"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/fold-source-theorem-inventory.json",
+      "bytes": 1028,
+      "sha256": "ff95420133fe1e3d6f6f324e528dd876e9689cfd05f520f26e1eeac7bc44c45a"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/historical-blocked-v1-SCAFFOLD-CHECKPOINT.json",
+      "bytes": 6282,
+      "sha256": "6641603bc7cce9d8b20e573c71fefa4bf6791589c602e9db21873a06d0fd40e1"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/historical-blocked-v1-UNSEALED.json",
+      "bytes": 1645,
+      "sha256": "c51cf9be99ea9a24576becf02694fb9ee9ee63a931f7e41eb300e090a1196aa1"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/historical-blocked-v1-helper-request.json",
+      "bytes": 18004,
+      "sha256": "99180cf51fe92533d4e3e1cf21878a4d04a60be7f67747df1e61414aeb5c25c2"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/lake-manifest.json",
+      "bytes": 3152,
+      "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/pinned-statement.lean",
+      "bytes": 2838,
+      "sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/prior-fold-source-MANIFEST.json",
+      "bytes": 2390,
+      "sha256": "a3b5777432910b9f3d72ff7488e1ccbfd3e074b637091dbbc58ce18ce2721439"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/runtime-cross-fold-v2-MANIFEST.json",
+      "bytes": 8857,
+      "sha256": "e8efbfa7bd203f36aceeea2139ce24fcdaba2939f9f24bcfa22fcc54bd48c8f8"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/runtime-cross-fold-v2-STATIC_REVIEW.json",
+      "bytes": 3196,
+      "sha256": "88e326aeb8259a78005469e5f509ba6617d294d8b4af18f2c8fcf9582cb5ac26"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/reference/runtime-cross-fold-v2-helper-request.json",
+      "bytes": 18182,
+      "sha256": "3d623a2c0cd2342b408dd9425c00832b69640b166d24d918dc424517189c4d55"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/replay.yml",
+      "bytes": 11023,
+      "sha256": "e3f09c720624b05561d98640db465e3346538465877cf01968c77f090b212835"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/A214294IndependentHelperAudit.lean",
+      "bytes": 8990,
+      "sha256": "61b6c4590631ae8cef19b81e6529221cf226235b42cc3abce8dabedafff9360b"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/runtime-changes.diff",
+      "bytes": 1443,
+      "sha256": "10f02662fd0f5a60c9aaa94f182fe15bb43f9114072bad4cd2509cd9da3793a3"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/static_check.py",
+      "bytes": 15575,
+      "sha256": "34ca6fd3dd64349f9518f1fa442698e7836ebb9540426194baa4198d1994d936"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/update-map.json",
+      "bytes": 855,
+      "sha256": "808f437c7e8ffa50e6c5c2298dacab6b0378496a1c20a55154f2b7b7318cb2b6"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/weighted_acceptance_gate.py",
+      "bytes": 6886,
+      "sha256": "a6b37df1df356075baaf0fc09dd329743a980bf12f8d0ccf6c36c2e7bf5f9bb3"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/workflow-changes.diff",
+      "bytes": 4288,
+      "sha256": "f3f1a0720311b43020528c05e3a819540eb0f36d29d8f069b5f9fe87abeebb3a"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/run_hosted.py",
+      "bytes": 32710,
+      "sha256": "3d8c2d95a3b85e8e7242ae621f0a2628f9ec4e61b4e65001db9ae99691cf6e3b"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/run_hosted.sh",
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/source-provenance.json",
+      "bytes": 30676,
+      "sha256": "d08fcd547f6904c0d03efceb3eb3277148bffc1d795fdcd57b59b9fa8372edf6"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/CrossFold35Review.lean",
+      "bytes": 11003,
+      "sha256": "2522ef6ac67d3b6db7b626a0a0dd471ecf942150528f63aa2bad95c8f8f4f4ac"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/MANIFEST.json",
+      "bytes": 4219,
+      "sha256": "ff5be34ed0c468b71e2f4ff288312ddaa7fd85f8225354e029803d5065eb2219"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/README.md",
+      "bytes": 1945,
+      "sha256": "c10d0f613ca6980ade5e9d680b2cd0197f85aa9f091be6d87818ab1cbc7cec3c"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/SOURCE_REVIEW.json",
+      "bytes": 5213,
+      "sha256": "391e02538a3e0945918abaed73793df620e431bc7506aba4ee77119bebcffd37"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/STATIC_REVIEW.json",
+      "bytes": 956,
+      "sha256": "706f30dd194154400ff14e4a5a86185e07077a6ddbe03f4573dd2f25fbfdddc7"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/reference/CrossFold35Review.v2.lean",
+      "bytes": 10989,
+      "sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/reference/failed-cross-fold-v3-artifact-integrity.json",
+      "bytes": 12563,
+      "sha256": "e25b80baa272709917ca8ec94901197add60538b2e38c6f586f3ef3fb68d0900"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/reference/failed-cross-fold-v3-helper-receipt.json",
+      "bytes": 31267,
+      "sha256": "11982f86712043144233f8c4f24aa3870c2adb467b17ed488651f67244e1d0ac"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/reference/failed-cross-fold-v3-result-analysis.json",
+      "bytes": 3459,
+      "sha256": "463660e56db596284d927801fffb827a3f49b201c87619adcfce3154d34a13e7"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/reference/historical-v2-SOURCE_REVIEW.json",
+      "bytes": 7084,
+      "sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/reference/prior-source-MANIFEST.json",
+      "bytes": 3808,
+      "sha256": "7b24619f7e1eeb3486c6f8e34d5c8e3914a205bff87256ae55bd8372229278ea"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/source-provenance.json",
+      "bytes": 5201,
+      "sha256": "114df6e25b9c6ac83936a7709476faf730cc2a80539e842f9860785a440c0c66"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/source.diff",
+      "bytes": 379,
+      "sha256": "6b0bf836798df736f701498a696c2871103b7746e38ee21c22bcd036a4820eca"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/theorem-inventory.json",
+      "bytes": 1028,
+      "sha256": "ff95420133fe1e3d6f6f324e528dd876e9689cfd05f520f26e1eeac7bc44c45a"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v3/verify_static.py",
+      "bytes": 6969,
+      "sha256": "3d620ebd50c1cfa8d4d3ed11acba5478ee21aec68adfc5f5a3108841b997639b"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v1/SCAFFOLD-CHECKPOINT.json",
+      "bytes": 6282,
+      "sha256": "6641603bc7cce9d8b20e573c71fefa4bf6791589c602e9db21873a06d0fd40e1"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v1/UNSEALED.json",
+      "bytes": 1645,
+      "sha256": "c51cf9be99ea9a24576becf02694fb9ee9ee63a931f7e41eb300e090a1196aa1"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v2/MANIFEST.json",
+      "bytes": 8857,
+      "sha256": "e8efbfa7bd203f36aceeea2139ce24fcdaba2939f9f24bcfa22fcc54bd48c8f8"
+    },
+    {
+      "path": "hosted-lean-weighted-network-v4/MANIFEST.json",
+      "bytes": 7382,
+      "sha256": "aea4ebe40fe1401b033219382f4d7adbb0e20669228c8e423aeb8ffa155c68b7"
+    },
+    {
+      "path": "hosted-lean-pattern-symbolic-prefix-v2/MANIFEST.json",
+      "bytes": 12915,
+      "sha256": "500a38b46d69eabc4aa0db252962413efe9a285d7d41004af856fca7db6372c9"
+    },
+    {
+      "path": "c3333-cross-fold-preparation-v2/MANIFEST.json",
+      "bytes": 3808,
+      "sha256": "7b24619f7e1eeb3486c6f8e34d5c8e3914a205bff87256ae55bd8372229278ea"
+    },
+    {
+      "path": "CROSS-FOLD-V2-SOURCE-REVIEW.json",
+      "bytes": 7084,
+      "sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce"
+    },
+    {
+      "path": "CROSS-FOLD-V3-SOURCE-REVIEW.json",
+      "bytes": 5213,
+      "sha256": "391e02538a3e0945918abaed73793df620e431bc7506aba4ee77119bebcffd37"
+    },
+    {
+      "path": "CROSS-FOLD-V3-RESULT-ANALYSIS.json",
+      "bytes": 3459,
+      "sha256": "463660e56db596284d927801fffb827a3f49b201c87619adcfce3154d34a13e7"
+    },
+    {
+      "path": "bridge-observations/47295296843/recovered/research-helper-receipt.json",
+      "bytes": 31267,
+      "sha256": "11982f86712043144233f8c4f24aa3870c2adb467b17ed488651f67244e1d0ac"
+    },
+    {
+      "path": "bridge-observations/47295296843/artifact-integrity.json",
+      "bytes": 12563,
+      "sha256": "e25b80baa272709917ca8ec94901197add60538b2e38c6f586f3ef3fb68d0900"
+    },
+    {
+      "path": "bridge-observations/47289533678/recovered/research-helper-receipt.json",
+      "bytes": 25112,
+      "sha256": "a0580f91db746a7ad565638ca8f3b6253ae4de337e60ce6e0d6acac22ff9d346"
+    },
+    {
+      "path": "bridge-observations/47289533678/recovered/receipt-readback.json",
+      "bytes": 2839,
+      "sha256": "be0bbe34b2118b8a451203f850554fe8cbdbeb167eb4b6d6c938b600348f03dd"
+    },
+    {
+      "path": "bridge-observations/47289533678/artifact-integrity.json",
+      "bytes": 11342,
+      "sha256": "c0864d13875109b7998979a319d4a6a13c2409d915875936ef4b0dc71ca25b64"
+    }
+  ],
+  "lean_executed": false,
+  "kernel_checked": false,
+  "source_author_checker_rerun": false,
+  "historical_controls_rerun": false,
+  "network_requests": 0,
+  "git_writes": 0,
+  "hosted_jobs_started": 0,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

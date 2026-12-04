@@ -1,0 +1,63 @@
+{
+  "kind": "actual_cross_fold_v3_result_analysis",
+  "run_id": 47295296843,
+  "job_id": 144913248030,
+  "checked_commit": "e9825e01f4ef448eedb895a9b91c0338109ba2bd",
+  "raw_receipt_bytes": 31267,
+  "raw_receipt_sha256": "11982f86712043144233f8c4f24aa3870c2adb467b17ed488651f67244e1d0ac",
+  "artifact_id": 15821754647,
+  "artifact_bytes": 6030730,
+  "artifact_sha256": "d11dc1dc8b83a4c0581c0538eb42eb6038c1c4a7fce98e35f700b6ed627d7abc",
+  "artifact_integrity_passed": true,
+  "strict_request": {
+    "modules": 8,
+    "reports": 87,
+    "passed": false
+  },
+  "successful_dependency_modules": 7,
+  "successful_dependency_reports": 74,
+  "audit_scope": "successful_modules_only",
+  "module": {
+    "module": "CrossFold35Review",
+    "source_sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9",
+    "kernel_compile_success": false,
+    "elapsed_seconds": 4.003649664999983,
+    "timeout_seconds": 180,
+    "exit_code": 1,
+    "stopped_for": null,
+    "compiler_errors": [
+      {
+        "caption": "",
+        "data": "unsolved goals\ncase succ.cons\ncount : \u2115\nih :\n  \u2200 (bound : \u2115) (gates : List (Gate \u2115)),\n    freshSequence bound gates = true \u2192 freshSequence bound (List.take count gates) = true\nbound : \u2115\ngate : Gate \u2115\nrest : List (Gate \u2115)\nready : freshSequence bound (gate :: rest) = true\nparts : freshGate bound gate = true \u2227 freshSequence (bound + 2) rest = true\n\u22a2 (true && true) = true",
+        "endPos": {
+          "column": 51,
+          "line": 161
+        },
+        "fileName": "/packet/derived/CrossFold35Review.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 23,
+          "line": 155
+        },
+        "severity": "error"
+      }
+    ],
+    "stdout_sha256": "4b4c6cf450591ad45caf91d21ecfdd5796a236f35b6540e06bf6a2c6d37d6f29",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  },
+  "interpretation": "All seven dependency modules and their 74 reports pass. The four cleared-binder diagnostics and unavailable Bool.and_eq_true.mpr diagnostic from the prior run no longer appear. There is exactly one new reported diagnostic: the successor/cons branch of freshSequence_take ends after rewriting with the residual goal (true && true) = true. The previous static source review predicted that the rewrite would close this automatically; the actual checker disproves that prediction. The next proof revision adds an explicit ordinary rfl after the existing rewrite. No timeout or memory event occurred; the entire Fold module is unaccepted and none of its 13 declarations receives report credit.",
+  "historical_static_review_correction": {
+    "review_sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce",
+    "incorrect_prediction": "The rw step alone would close the resulting Boolean equality.",
+    "actual_observation": "The compiler reports the Boolean equality as an unsolved goal.",
+    "previous_review_preserved_unchanged": true
+  },
+  "concrete_66_step_fold_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

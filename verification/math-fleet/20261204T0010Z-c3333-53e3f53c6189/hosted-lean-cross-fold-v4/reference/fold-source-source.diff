@@ -1,0 +1,10 @@
+--- CrossFold35Review.v2.lean
++++ CrossFold35Review.v3.lean
+@@ -159,6 +159,7 @@
+           change (freshGate bound gate &&
+             freshSequence (bound + 2) (rest.take count)) = true
+           rw [parts.1, ih (bound + 2) rest parts.2]
++          rfl
+ 
+ /-- Finite check of the actual imported 66 gates, starting at fresh ID 9151. -/
+ theorem cross_allocation_certificate :
