@@ -40,7 +40,7 @@ theorem signedTriple_unique
     rw [htrip]
     simp
   have hcf : c = f := by
-    simp [hca, hcb] at hcmem
+    simpa [hca, hcb] using hcmem
   refine ⟨hcf, ?_⟩
   rw [← hcf] at htrip
   exact (Multiset.cons_inj_right c).mp htrip
@@ -128,6 +128,6 @@ theorem signedTriple_ne_mem
   have hcmem : c ∈ a ::ₘ b ::ₘ (0 : Multiset ℕ) := by
     rw [hpair]
     simp
-  simpa [hca, hcb] using hcmem
+  simp [hca, hcb] at hcmem
 
 end W34Signed

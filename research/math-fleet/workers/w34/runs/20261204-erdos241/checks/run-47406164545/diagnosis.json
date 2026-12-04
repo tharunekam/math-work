@@ -1,0 +1,13 @@
+{
+  "run_id": 47406164545,
+  "evidence_commit": "10f5e21b6d12b5181c1e061f01d9bf3ecfa387da",
+  "status": "development_failed",
+  "official_checked": false,
+  "passed_modules": [
+    "W34Affine",
+    "W34WeightedInterval"
+  ],
+  "cause": "A style-warning edit changed an earlier similarly worded simplification in W34Signed, leaving c=f as an unsolved goal. This prevented dependent module imports.",
+  "correction": "Restore the earlier simpa and apply simp-at only in signedTriple_ne_mem, whose goal is False.",
+  "next_check": "Recompile all six modules, including newly supplied ordered triple fibers."
+}
