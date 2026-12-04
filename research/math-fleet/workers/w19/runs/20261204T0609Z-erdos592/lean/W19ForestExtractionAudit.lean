@@ -1,0 +1,5 @@
+import W19ForestExtraction
+#print axioms W19ForestExtraction.forest_of_free
+#print axioms W19ForestExtraction.builds_of_slice
+#print axioms W19ForestExtraction.builds_natural_word
+#print axioms W19ForestExtraction.builds_upper_word

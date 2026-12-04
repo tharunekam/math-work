@@ -23,6 +23,8 @@ receipt is an official checker result for the full target.
 | Finite list of neighborhoods in a genuine triangle-free graph with no independent copy of its whole principal type | Removing the list from any full suborder leaves its order type unchanged | [W19NeighborhoodPruning.full_avoid](lean/W19NeighborhoodPruning.lean) |
 | A countable double omega power, with a triangle-free graph lacking an independent copy of full type | On a single full copy, each ambient neighborhood is individually bounded, yet the ranks of internal independent neighborhoods are cofinal | [W19CountergraphNormalForm.bounded_cofinal_independent_neighborhoods](lean/W19CountergraphNormalForm.lean) |
 
+The four-level program now has two further checked ingredients: [fixed outer-length programs on every full subset](lean/W19FixedLengthPrograms.lean) construct the exact marked trees, and [a symmetric triangle-free graph](finite-model/W19FirstRunGraph.lean) uses the first leaves of noninitial runs. [Sampling](lean/W19GraphSampling.lean) proves a strictly ordered physical schedule reads in precisely the intended order. The missing proof is that the concrete vertices extracted from each full subset are adjacent in this same graph.
+
 These results have different scopes: the initial rows decide values of R; the
 pinning map explains the negative case and the ordinal equivalences identify the mathematical family; the game and pattern results
 give ingredients. In particular no finite event certificate alone quantifies

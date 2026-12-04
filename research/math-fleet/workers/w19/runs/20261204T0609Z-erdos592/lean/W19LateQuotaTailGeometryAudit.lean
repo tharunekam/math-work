@@ -1,0 +1,8 @@
+import W19LateQuotaTailGeometry
+
+#print axioms W19LateQuotaTailGeometry.join_ones
+#print axioms W19LateQuotaTailGeometry.whole_ones
+#print axioms W19LateQuotaTailGeometry.unit_layout
+#print axioms W19LateQuotaTailGeometry.virtual_trace
+#print axioms W19LateQuotaTailGeometry.tailCert
+#print axioms W19LateQuotaTailGeometry.extend
