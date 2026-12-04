@@ -7,6 +7,8 @@ import SpatialGramIdentity
 import WindowCorrelation
 import MissingDifferenceLocalizer
 import SingerBoundary
+import PrimePowerIntervals
+import CyclicWindowLower
 import BoseChowlaField
 import CyclicBoundary
 
@@ -92,3 +94,12 @@ import CyclicBoundary
 #print axioms W38.BoseChowlaField.field_card_square_lower
 #print axioms W38.BoseChowlaField.primePower_square_lower
 #print axioms W38.BoseChowlaField.prime_square_lower
+
+#print axioms W38.BoseChowlaField.quadratic_ruler_data
+
+#print axioms W38.SingerWindows.cyclic_window_lower
+
+#print axioms W38.PrimePowerIntervals.max_interval_mono
+#print axioms W38.PrimePowerIntervals.finite_field_window
+#print axioms W38.PrimePowerIntervals.prime_power_window
+#print axioms W38.PrimePowerIntervals.lower_deficit_le_prime_power_distance

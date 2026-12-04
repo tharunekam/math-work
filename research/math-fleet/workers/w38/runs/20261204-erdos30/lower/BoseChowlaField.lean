@@ -113,11 +113,13 @@ theorem exists_unit_sidon [Fintype F] [Fintype E]
   · exact (Finset.card_image_of_injective Finset.univ (shifted_injective θ hθ)).trans
       Finset.card_univ
 
-/-- Over every finite field of size q, a quadratic extension and one repeated
-endpoint representative give q+1 distinct integer Sidon marks in `[1,q²]`. -/
-theorem field_card_square_lower (F : Type*) [Field F] [Finite F] (p : ℕ)
+/-- The quadratic unit group has the order and the Sidon marks needed for
+both the closed-period lift and the translated-window construction. -/
+theorem quadratic_ruler_data (F : Type*) [Field F] [Finite F] (p : ℕ)
     [Fact p.Prime] [CharP F p] :
-    Nat.card F + 1 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 ((Nat.card F)^2)) := by
+    Nat.card (Additive (FiniteField.Extension F p 2)ˣ) = (Nat.card F)^2 - 1 ∧
+    ∃ S : Finset (Additive (FiniteField.Extension F p 2)ˣ),
+      S.Nonempty ∧ IsSidon (S : Set _) ∧ S.card = Nat.card F := by
   classical
   let E := FiniteField.Extension F p 2
   let : Fintype F := Fintype.ofFinite F
@@ -137,12 +139,20 @@ theorem field_card_square_lower (F : Type*) [Field F] [Finite F] (p : ℕ)
   have hG : Nat.card (Additive Eˣ) = Nat.card E - 1 := by
     rw [Nat.card_eq_fintype_card, Fintype.card_additive, Fintype.card_units,
       Nat.card_eq_fintype_card]
-  have hEpos : 0 < (Nat.card F)^2 := pow_pos hpos _
-  have hN : Nat.card (Additive Eˣ) + 1 = (Nat.card F)^2 := by
-    rw [hG, hE]
-    omega
+  exact ⟨hG.trans (congrArg (fun n : ℕ => n - 1) hE), S, hne, hS, hcard'⟩
+
+/-- Over every finite field of size q, a quadratic extension and one repeated
+endpoint representative give q+1 distinct integer Sidon marks in [1,q²]. -/
+theorem field_card_square_lower (F : Type*) [Field F] [Finite F] (p : ℕ)
+    [Fact p.Prime] [CharP F p] :
+    Nat.card F + 1 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 ((Nat.card F)^2)) := by
+  classical
+  let : Fintype (FiniteField.Extension F p 2) := Fintype.ofFinite _
+  obtain ⟨hG, S, hne, hS, hcard⟩ := quadratic_ruler_data F p
+  have hpos : 0 < (Nat.card F)^2 := pow_pos Nat.card_pos _
   have h := W38.SingerBoundary.card_add_one_le_interval_of_cyclic_sidon S hne hS
-  simpa only [hcard', hN] using h
+  rw [hcard, hG, Nat.sub_add_cancel (by omega)] at h
+  exact h
 
 /-- For every positive power q=p^e of a prime, h(q²) ≥ q+1. -/
 theorem primePower_square_lower (p e : ℕ) (hp : p.Prime) (he : e ≠ 0) :
