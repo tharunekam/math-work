@@ -35,7 +35,8 @@ theorem reciprocal_split {a b : ℝ} (ha : 0 < a) (u : ℂ)
   have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha.ne'
   unfold holding
   push_cast
-  field_simp [h₁,h₂,ha'] <;> ring
+  have h₂' : 1-u*(b : ℂ) ≠ 0 := by simpa only [mul_comm] using h₂
+  field_simp [h₁,h₂,ha'] <;> ring_nf <;> field_simp [h₂'] <;> ring
 
 theorem eval_peel {a b : ℝ} (ha : 0 < a) (u : ℂ)
     (h₁ : 1-(a : ℂ)*u ≠ 0) (h₂ : 1-(b : ℂ)*u ≠ 0)
@@ -43,7 +44,8 @@ theorem eval_peel {a b : ℝ} (ha : 0 < a) (u : ℂ)
     eval u ps = holding b u * eval u (peel b a ps) := by
   have ht := tail_split a u ps hs
   by_cases he : a=b
-  · simpa only [peel,if_pos he,he] using ht
+  · subst b
+    simpa [peel] using ht
   · rw [peel,if_neg he,eval_append,eval_push,eval_push,ht]
     simp only [product,mul_one]
     linear_combination eval u (tails ps) * reciprocal_split ha u h₁ h₂
@@ -73,7 +75,7 @@ theorem row_head (n nu : ℕ) (c : ℝ) (e : ℕ → List Atom) (r : ℕ) :
   | succ r =>
     intro p hp
     obtain ⟨q,hq,rfl⟩ := List.mem_map.mp hp
-    simpa only [Nat.add_sub_cancel,List.nil_append] using down_head nu c e (n-r) r q hq
+    simpa only [starts,Nat.add_sub_cancel,List.nil_append] using down_head nu c e (n-r) r q hq
 
 theorem peel_control {a b : ℝ} (hb : 0 ≤ b) (hba : b ≤ a) (ha : 0 < a)
     (ps : List Atom) (N : ℕ) (hs : ∀ p ∈ ps, starts a p)
