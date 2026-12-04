@@ -1,0 +1,5 @@
+import W19OmegaUnaryObstruction
+#print axioms W19OmegaUnaryObstruction.lift_unary_of_gap
+#print axioms W19OmegaUnaryObstruction.band_unary
+#print axioms W19OmegaUnaryObstruction.unary_iff
+#print axioms W19OmegaUnaryObstruction.band_violates_last

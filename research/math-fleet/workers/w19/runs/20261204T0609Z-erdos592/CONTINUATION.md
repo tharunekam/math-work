@@ -270,6 +270,10 @@ W19TreeScheduleCertificate.acceptsSchedule compiles any three finite masked phys
 
 GitHub-hosted run 47321004732 checked the corrected draft W19FiveCutGraphWitness on source commit cc9c3d12ed92c1f4e6a3013c6823991b9625bf60. The preceding build identified a missing Clique import. The corrected run rebuilt 68 inputs over 72 clean commands. Its ZIP digest and every compiler output stream were independently matched against the downloaded artifact. The full native receipt is in verification/HOSTED_GRAPH_WITNESS.json. This checks a helper and does not check the full Erdős target.
 
+## Divergence occurs at a Builder stop and a pivot suffices for outside games
+
+If no full record wins on any further subsequence, W19SplittingBarrier.actual supplies a winning stopping game that follows the original moves until a splitting Builder node. At each such node W19DivergingSequence.realize yields an increasing sequence of distinct options whose child games win pairwise distinct exact complete records on the same sequence. The stopping and child sequences have been proved separately in this checkpoint. W19FixedInsideObstruction shows an inside fixed winning record in a triangle-free payoff must have left digit sum at least five, one more than the right sum, and cannot admit any accepted event word. W19GapSchedule compiles arbitrary compatible physical gap profiles and a legal static itinerary. W19OutsideTermination constructs a genuine triangle after the shared outside pivot in all heights, with the initial segment before the pivot still open. The first-limit local two-level repair and the obstruction from a unary outer node are recorded in CLASS_C_SUCCESSOR_LABELS.md.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

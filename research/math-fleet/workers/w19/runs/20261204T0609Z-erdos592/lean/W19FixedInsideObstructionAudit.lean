@@ -1,0 +1,3 @@
+import W19FixedInsideObstruction
+#print axioms W19FixedInsideObstruction.fixed_counts
+#print axioms W19FixedInsideObstruction.obstruction
