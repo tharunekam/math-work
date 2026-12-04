@@ -17,7 +17,7 @@ DEADLINE = time.monotonic() + 31 * 60
 TOKEN = os.environ["GH_TOKEN"]
 QUERY = """
 query($owner:String!, $name:String!, $after:String, $states:[PullRequestState!],
-      $field:PullRequestOrderField!, $direction:OrderDirection!) {
+      $field:IssueOrderField!, $direction:OrderDirection!) {
   repository(owner:$owner,name:$name) {
     nameWithOwner
     pullRequests(first:100,after:$after,states:$states,
