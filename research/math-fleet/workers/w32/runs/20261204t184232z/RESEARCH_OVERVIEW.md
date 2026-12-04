@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T22:25:32Z.
+Updated: 2026-12-04T22:28:18Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -11,9 +11,9 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt covers 238 declarations at source commit 4103a95e7c7a284d7b6f5dfdbeab1af1a16858dd, source SHA256 678502e3acb648556e9f5553b4e4ccd62c55d8cabd8102307059b23e1b646943.
+The authoritative clean receipt covers 243 declarations at source commit 776235f39a0e1f73c5b2db32692bd008530c8a6d, source SHA256 9d1af5c1c225ab1f7ce1eebc76d1074a058fd496764a86c1b6f777e2809a0385.
 
-- Receipt and complete logs:[checks/run-47429591052](checks/run-47429591052/README.md).
+- Receipt and complete logs: [checks/run-47437038845](checks/run-47437038845/README.md). Earlier 238-declaration receipt: [run 47429591052](checks/run-47429591052/README.md).
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
 - Zero errors, zero warnings, empty stderr. Only propext,Classical.choice,Quot.sound.
 - Prime-field product-palette inequalities and split-coordinate squared-norm transfer.
@@ -121,13 +121,13 @@ The active construction search now targets difference-dependent residue agreemen
 
 [Finite nonuniform CM windows](audit/cm-nonuniform-split-prime-windows.md) gives the exact guaranteed allocation bound, degree-uniform covering-radius limits and short-span restrictions. [All norm fibers with a small rotation](audit/cm-small-rotation-full-norm-fiber.md) gives an actual exp(o(d)) bound for every bounded-house integral norm fiber if a nontorsion norm-one element has sublinear logarithmic denominator. [Small-house actual palettes](audit/cm-small-house-actual-palette.md) gives a uniform linear lower bound for fixed R<2 and a partial theorem at the R=2 threshold. [High-mass spectral flips](audit/high-mass-zero-flip-palette.md) treats homometric layers, radial phase selections, and a polynomial fiber bound in the coefficient mass. [Review and numerical evidence](audit/finite-windows-and-inverse-spectra-review.md) documents the scope of these results.
 
-[Exact bounded-capacity criterion](audit/exact-bounded-capacity-construction-criterion.md) is a five-declaration Lean candidate covering attenuation of oversampling, exact trimming and all-cardinality equivalence. Pinned run [47437038845](https://github.com/tharunekam/math-work/actions/runs/47437038845) is under review; the 238-declaration run remains authoritative pending a complete clean successor.
+[Exact bounded-capacity criterion](audit/exact-bounded-capacity-construction-criterion.md) adds five verified declarations for oversampling, exact trimming, monotonicity and all-cardinality equivalence. Pinned [run 47437038845](https://github.com/tharunekam/math-work/actions/runs/47437038845) accepted all 243 declarations with zero Lean warnings or errors.
 
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
-3. The authoritative verified count is 238 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
+3. The authoritative verified count is 243 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes

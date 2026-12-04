@@ -1,6 +1,6 @@
 # Exact construction interface for the planar root
 
-Candidate source SHA-256: 9d1af5c1c225ab1f7ce1eebc76d1074a058fd496764a86c1b6f777e2809a0385. Added 2026-12-04T22:19:11Z; awaiting pinned kernel check. The prior 238-declaration receipt remains the last clean result.
+Kernel-verified source SHA-256: 9d1af5c1c225ab1f7ce1eebc76d1074a058fd496764a86c1b6f777e2809a0385. The pinned [run 47437038845](https://github.com/tharunekam/math-work/actions/runs/47437038845) accepted all 243 declarations, including the five below, with zero Lean errors or warnings. Full evidence: [run receipt](../checks/run-47437038845/README.md).
 
 For any fixed real C>=1, the exact target is equivalent to the following construction obligation. For every epsilon>0 and every sufficiently large integer n, find m in [n,Cn] and two disjoint finite planar sets each of size at least m such that their complete cross-distance palette has at most epsilon*m/sqrt(log m) values. The two input sizes need not match. This criterion accepts witnesses on, for instance, a dyadic sequence by rounding n upward, but it does not mistake an arbitrarily sparse subsequence for all n.
 
