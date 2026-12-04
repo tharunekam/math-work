@@ -60,10 +60,15 @@ def main():
     parser.add_argument('--base',type=int,default=27136)
     parser.add_argument('--full',action='store_true')
     parser.add_argument('--support-at-least',type=int,default=0)
+    parser.add_argument('--min-positive-weight',default='0')
+    parser.add_argument('--approx-equality-gap',default='0')
     parser.add_argument('--allow-c5',action='store_true')
     parser.add_argument('--no-side',action='store_true')
     parser.add_argument('--equality-only',action='store_true')
+    parser.add_argument('--list-supports',action='store_true')
     parser.add_argument('--known-example',action='store_true')
+    parser.add_argument('--focused-equality',action='store_true')
+    parser.add_argument('--batch-tangents',action='store_true')
     parser.add_argument('--iterations',type=int,default=60)
     parser.add_argument('--timeout',type=int,default=8000)
     args=parser.parse_args()
@@ -80,7 +85,9 @@ def main():
     if not args.no_side:
         z.run(f'(assert (<= {m(255)} 5))(assert (<= {m(38144)} {m(27136)}))')
     if args.support_at_least:
-        z.run('(assert (>= (+ '+' '.join(f'(ite (> w{i} 0) 1 0)' for i in range(16))+f') {args.support_at_least}))')
+        floor=10*F(args.min_positive_weight)
+        op='>=' if floor else '>'
+        z.run('(assert (>= (+ '+' '.join(f'(ite ({op} w{i} {rational(floor)}) 1 0)' for i in range(16))+f') {args.support_at_least}))')
     if args.known_example:
         fixed=[0,2,0,0,2,0,2,0,2,3,3,2,2,2,0,0]
         z.run(''.join(f'(assert (= w{i} {rational(F(x,2))}))' for i,x in enumerate(fixed)))
@@ -88,6 +95,7 @@ def main():
     if not args.full and not args.allow_c5:
         z.run(''.join(f'(assert (> {m(ALL ^ blow)} 0))' for blow in MAX_BLOW))
     for I in MAXI:
+        if args.focused_equality and I != args.base: continue
         eligible=[]
         clauses=[]
         for J in INDS:
@@ -97,7 +105,17 @@ def main():
             inside=' '.join(f'(<= {m(p)} 2)' for p in prices)
             available=f'(and (>= {m(J)} 1) {inside})'
             eligible.append(available)
-            ties=' '.join(f'(or (= w{v} 0) (= {m(I & N[v])} 2))' for v in S)
+            gap=F(args.approx_equality_gap)
+            if gap:
+                # b(w)>=1/25-gap forces w_v*(2-price_v)<=200*gap when
+                # the weights sum to 10 and the maximum base has mass 4.
+                assert gap<=F(1,1000000)
+                bins=[F(1,100000),F(1,10000),F(1,1000),F(1,100),
+                      F(1,50),F(1,20),F(1,10),F(1,5),F(1,2),F(1),F(2)]
+                ties=' '.join(f'(or (< w{v} {rational(g)}) (>= {m(I & N[v])} {rational(2-200*gap/g)}))'
+                              for v in S for g in bins if 2*g>200*gap)
+            else:
+                ties=' '.join(f'(or (= w{v} 0) (= {m(I & N[v])} 2))' for v in S)
             clauses.append(f'(=> {available} (and {ties}))')
         z.run(f'(assert (=> (= {m(I)} 4) (and (or {" ".join(eligible)}) {" ".join(clauses)})))')
     print('setup seconds',round(time.monotonic()-start,2),flush=True)
@@ -107,6 +125,16 @@ def main():
             print('result',result,'step',step,flush=True)
             return
         w=z.model()
+        if args.list_supports:
+            supp=sum(1<<i for i in range(16) if w[i]>0)
+            print('support',step,supp,'size',supp.bit_count(),flush=True)
+            symmetries=[list(range(16)),[5,4,3,2,1,0,7,6,9,8,13,12,11,10,15,14],[0,1,2,3,4,5,6,7,11,12,13,8,9,10,15,14],[5,4,3,2,1,0,7,6,12,11,10,9,8,13,14,15]]
+            for perm in symmetries:
+                sym=sum(1<<perm[i] for i in MEM(supp))
+                # If other weights may be positive, block only this exact support.
+                lits=[f'(= w{i} 0)' if sym>>i&1 else f'(> w{i} 0)' for i in range(16)]
+                z.run('(assert (or '+' '.join(lits)+'))')
+            continue
         if args.equality_only:
             print('result sat weights',[str(v) for v in w],flush=True)
             return
@@ -114,7 +142,9 @@ def main():
         for u in range(1,1<<16):
             b=u&-u
             values[u]=values[u^b]+w[b.bit_length()-1]
+        target=2-50*F(args.approx_equality_gap)
         best=None
+        cuts=[]
         for I in INDS:
             x=values[I]
             if x==0:continue
@@ -123,14 +153,32 @@ def main():
                 js=[v for v in MEM(J) if w[v]>0]
                 price=max(values[I & N[v]] for v in js)
                 q=(5-x)*price
-                if best is None or q < best[0]: best=(q,I,sum(1<<v for v in js),x,price)
-        if best[0]>=2:
+                Jp=sum(1<<v for v in js)
+                if best is None or q < best[0]: best=(q,I,Jp,x,price)
+                if args.batch_tangents and q < target:
+                    tangent=F(round(20*x),20)
+                    A=target/(5-tangent)**2
+                    B=target/(5-tangent)-A*tangent
+                    if price < A*x+B:
+                        cuts.append((q,I,Jp,A,B))
+        if best[0]>=target:
             print('exact witness',step,'weights',[str(v) for v in w],'common bottleneck',[str(i) for i in best],flush=True)
             return
+        if args.batch_tangents and cuts:
+            seen=set()
+            for q,I,J,A,B in sorted(cuts):
+                if (I,J) in seen: continue
+                seen.add((I,J))
+                ell=f'(+ (* {rational(A)} {m(I)}) {rational(B)})'
+                disj=' '.join(f'(>= {m(I & N[v])} {ell})' for v in MEM(J))
+                z.run(f'(assert (or (< (+ {m(I)} {m(J)}) 5) {disj}))')
+                if len(seen)>=64:break
+            print('batch',step+1,'cuts',len(seen),'score',str(best[0]),'elapsed',round(time.monotonic()-start,1),flush=True)
+            continue
         _,I,J,x,price=best
         # Tangent to 2/(5-massI) at x; below the threshold everywhere.
-        A=2/(5-x)**2
-        B=2/(5-x)-A*x
+        A=target/(5-x)**2
+        B=target/(5-x)-A*x
         ell=f'(+ (* {rational(A)} {m(I)}) {rational(B)})'
         disj=' '.join(f'(>= {m(I & N[v])} {ell})' for v in MEM(J))
         z.run(f'(assert (or (< (+ {m(I)} {m(J)}) 5) {disj}))')
