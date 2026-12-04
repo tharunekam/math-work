@@ -1,0 +1,79 @@
+--- hosted-lean-signed-gates-v2/run_hosted.py
++++ hosted-lean-weighted-network-v1/run_hosted.py
+@@ -39,7 +39,8 @@
+     "Sinz35": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+     "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+     "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+-    "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
++    "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
++    "WeightedNetwork35Review": "1a982713e93bfbea1cc9c3f2bbd619759c762cef4119a81439dffbd8512736bd"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -57,14 +58,17 @@
+     ],
+     "SignedGateAssembly35Review": [
+         "CounterGates35Review"
++    ],
++    "WeightedNetwork35Review": [
++        "SignedGateAssembly35Review"
+     ]
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+-PACKET_KIND = "hosted_signed_gate_assembly"
+-PACKET_REVISION = 2
+-THEOREM_COUNT = 54
++PACKET_KIND = "hosted_weighted_network"
++PACKET_REVISION = 1
++THEOREM_COUNT = 65
+ NEW_THEOREM_COUNT = 11
+-DEPENDENCY_THEOREM_COUNT = 43
++DEPENDENCY_THEOREM_COUNT = 54
+ ORIGINAL_PREFIX = "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/"
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ FORBIDDEN_TOKENS = {
+@@ -80,7 +84,8 @@
+     "Sinz35": 480,
+     "Encoding35": 480,
+     "CounterGates35Review": 120,
+-    "SignedGateAssembly35Review": 300
++    "SignedGateAssembly35Review": 300,
++    "WeightedNetwork35Review": 300
+ }
+ AUDIT_SECONDS = 180
+ COMPILE_SECONDS = 1500
+@@ -195,7 +200,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated signed gate assembly v2 request")
++            "Expected the isolated weighted network v1 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -222,7 +227,7 @@
+         require(policy["declared_theorems"] == module["declarations"], "Theorem inventory mismatch: " + name)
+         seen.extend(module["declarations"])
+     require(len(seen) == THEOREM_COUNT and len(set(seen)) == THEOREM_COUNT,
+-            "Expected exactly 54 distinct helper theorems")
++            "Expected exactly 65 distinct helper theorems")
+     require(sha(packet / "reference/pinned-statement.lean") == PINS["statement_sha256"], "Reference statement changed")
+     require(sha(packet / "reference/lake-manifest.json") == PINS["manifest_sha256"], "Reference manifest changed")
+     return data
+@@ -559,11 +564,12 @@
+                "compile_ledger": ledger, "evidence_commit": validation.get("evidence_commit"),
+                "request_sha256": sha(packet / "helper-request.json"), "source_sha256": MODULE_HASHES,
+                "limitations": [
+-    "SignedGateAssembly35Review establishes signed literal substitution, finite gate conjunction and one exact fourteen-clause saved example.",
+-    "Repeated and complemented inputs are permitted without an injectivity premise; no fresh-output construction is proved.",
+-    "Weighted network telescoping, binary output uniqueness, exact complete gate-ledger correspondence and physical boundary predicates remain separate.",
++    "WeightedNetwork35Review addresses the exact saved cross_exact_three counter: 66 gates, 69 positive boundary literals and 903 clauses from base rows 60494 through 61396.",
++    "The six level equations derive weighted conservation from compiled signed-gate arithmetic; the global conservation identity is not an extra premise.",
++    "Satisfaction of this exact block forces its 69 boundary-bit values to sum to three. No constructive auxiliary extension or physical interpretation of these bits is proved.",
++    "The other twenty networks, complete strengthened-CNF connection, kernel refutation, other budget orbits and official target remain separate obligations.",
+     "The retained Geometry35, Sinz35 and Encoding35 helpers keep their existing conditional hypotheses.",
+-    "Prior exact dependency receipts do not accept this new request; all five modules and all 54 reports must pass again.",
++    "Prior exact dependency acceptance does not accept this request; all six modules and all 65 reports must pass again.",
+     "Partial diagnostic audits are never whole-request acceptance. This job supplies no official target verdict, complete A214294 disproof or publication intent."
+ ]}
+     save(results / "research-helper-receipt.json", receipt)
