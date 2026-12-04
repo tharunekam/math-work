@@ -155,3 +155,7 @@ The new `lifted-row` checker compiles the generic period and lifted-divisor argu
 
 ## New direct test of the original conjecture
 Between two successive activations, take four disjoint residue classes mod 17160990, with 3963715 integers each. Every integer is tested for five odd prime residuals; all subthreshold targets must be fully enumerated and independently tested with trial division (distinct offsets and indexed counts distinguished). Source and complete phase selection in `search/activation-gap-2307t/`. No test outcome assumed.
+
+
+## What the generic CRT does not settle
+For the least positive representative of the original zero-plus-four construction, actual magnitude allows t through 52181 at s=1986. Of 52166 eligible even Catalan rows, 42251 prime residual candidates remain coprime to the full modulus. Fixed-index recurrence and product-gap bounds in `theory/joint-row-covers/five-shifts/target-height/README.md` explain the limited power of prescribing nonzero residues modulo fresh large primes. Gcd = 1 makes no primality claim.
