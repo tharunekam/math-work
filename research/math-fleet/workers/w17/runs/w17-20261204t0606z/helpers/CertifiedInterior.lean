@@ -9652,6 +9652,8 @@ theorem no_collar_mass_gt
         if u ∉ (MathFleetC5DeletionVega.collarColorings k).good then w u else 0) := by
   exact lt_of_not_ge (fun he => h ⟨k, he⟩)
 
+open scoped Classical
+
 def RemainingC5Interior : Prop :=
   let V := Fin 8 ⊕ Fin 8
   let adj : V → V → Prop := fun x y =>
@@ -9743,6 +9745,8 @@ theorem exact_mask_region_sparse (w : MathFleetVegaStructure.V → ℝ)
   rcases h with ⟨hI,hp,ha,hb,hc,hd,he,hE,hf⟩ | ⟨hI,hp,ha,hb,hc,hd,hac⟩
   · exact exactCell_sparse_mask w hI hp ha hb hc hd he hE hf
   · exact fourAggregate_sparse_mask w hI hp ha hb hc hd hac
+
+open scoped Classical
 
 def RemainingCertifiedInterior : Prop :=
   let V := Fin 8 ⊕ Fin 8

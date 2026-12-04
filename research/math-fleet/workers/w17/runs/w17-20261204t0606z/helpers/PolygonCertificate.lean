@@ -55,12 +55,24 @@ theorem triangle_norm_le_of_linear
     rw [← add_div]
     apply (div_le_iff₀ hdet).mpr
     nlinarith only [hfacet]
+  have hlamdet : lam*(x₁*y₂-x₂*y₁) = u*y₂-v*x₂ :=
+    div_mul_cancel₀ _ (ne_of_gt hdet)
+  have hmudet : mu*(x₁*y₂-x₂*y₁) = v*x₁-u*y₁ :=
+    div_mul_cancel₀ _ (ne_of_gt hdet)
   have hu : lam*x₁+mu*x₂ = u := by
-    dsimp only [lam, mu]
-    field_simp [ne_of_gt hdet] <;> ring
+    apply mul_right_cancel₀ (ne_of_gt hdet)
+    calc
+      (lam*x₁+mu*x₂)*(x₁*y₂-x₂*y₁) =
+          (lam*(x₁*y₂-x₂*y₁))*x₁+(mu*(x₁*y₂-x₂*y₁))*x₂ := by ring
+      _ = (u*y₂-v*x₂)*x₁+(v*x₁-u*y₁)*x₂ := by rw [hlamdet, hmudet]
+      _ = u*(x₁*y₂-x₂*y₁) := by ring
   have hv : lam*y₁+mu*y₂ = v := by
-    dsimp only [lam, mu]
-    field_simp [ne_of_gt hdet] <;> ring
+    apply mul_right_cancel₀ (ne_of_gt hdet)
+    calc
+      (lam*y₁+mu*y₂)*(x₁*y₂-x₂*y₁) =
+          (lam*(x₁*y₂-x₂*y₁))*y₁+(mu*(x₁*y₂-x₂*y₁))*y₂ := by ring
+      _ = (u*y₂-v*x₂)*y₁+(v*x₁-u*y₁)*y₂ := by rw [hlamdet, hmudet]
+      _ = v*(x₁*y₂-x₂*y₁) := by ring
   have h := triangle_norm_le x₁ y₁ x₂ y₂ lam mu h₁ h₂ hlam hmu hsum
   simpa only [hu, hv] using h
 
