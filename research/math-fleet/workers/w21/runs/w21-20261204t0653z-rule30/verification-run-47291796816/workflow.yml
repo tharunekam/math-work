@@ -1,0 +1,106 @@
+name: W21 Rule30 canonical research helper check
+
+on:
+  push:
+    branches:
+      - research/math-fleet/w21
+    paths:
+      - .github/workflows/w21-rule30-research-check.yml
+      - research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w21-rule30-research-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w21'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the exact W21 research request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w21-rule30-research-check.yml
+            /research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs/
+
+      - name: Check out the exact canonical Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Verify the archived installer and install the pinned Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs"
+          bootstrap="$RUNNER_TEMP/w21-rule30-research-bootstrap"
+          mkdir -p "$bootstrap"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check | tee "$bootstrap/installer-check.log"
+          timeout 300 sh "$packet/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$bootstrap/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          timeout 600 "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$bootstrap/toolchain-install.log"
+          "$HOME/.elan/bin/elan" --version | tee "$bootstrap/elan-version.log"
+
+      - name: Compile canonical helpers and audit exact declarations
+        shell: bash
+        run: |
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs/verify.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --results "$GITHUB_WORKSPACE/results" \
+            --work "$RUNNER_TEMP/w21-rule30-research-build" \
+            --packet research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs
+
+      - name: Preserve bootstrap and checksum every receipt file
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/results/bootstrap"
+          if [ -d "$RUNNER_TEMP/w21-rule30-research-bootstrap" ]; then
+            cp -a "$RUNNER_TEMP/w21-rule30-research-bootstrap/." "$GITHUB_WORKSPACE/results/bootstrap/"
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['GITHUB_WORKSPACE']) / 'results'
+          result = root / 'result.json'
+          if not result.exists():
+              result.write_text(json.dumps({
+                  'schema_version': 1,
+                  'target_id': 'Rule30.centerColumn_not_eventually_periodic',
+                  'scope': 'standalone_research_helpers',
+                  'status': 'infrastructure_fault',
+                  'research_kernel_checked': False,
+                  'full_target_proved': False,
+                  'official_oma_verdict': None,
+                  'upstream_merged': False,
+                  'github_sha': os.environ.get('GITHUB_SHA'),
+                  'github_run_id': os.environ.get('GITHUB_RUN_ID'),
+                  'github_run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
+                  'error': 'The research driver did not produce a result; inspect bootstrap and job logs.'
+              }, indent=2, sort_keys=True) + '\n')
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS']
+          (root / 'SHA256SUMS').write_text('\n'.join(rows) + '\n')
+          PY
+
+      - name: Upload the standalone research receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w21-rule30-research-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

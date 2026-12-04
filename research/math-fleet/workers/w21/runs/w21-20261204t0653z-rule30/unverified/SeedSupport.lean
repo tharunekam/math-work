@@ -23,7 +23,7 @@ theorem state_eq_false_of_lt_neg_time (t : ℕ) (i : ℤ)
       have hr := ih (i + 1) (by omega)
       change xor (Rule30.state t (i - 1))
         (Rule30.state t i || Rule30.state t (i + 1)) = false
-      rw [hl, hc, hr]
+      rw [hl, hc, hr] <;> rfl
 
 def lagRadius (lag : Option ℕ) : ℕ := lag.getD 0
 
