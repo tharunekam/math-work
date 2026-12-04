@@ -1,4 +1,4 @@
-import PrefixCompactness
+import DecidablePrefixes
 
 /-!
 # Five-term obstruction for cubic deadlines
@@ -6,6 +6,7 @@ import PrefixCompactness
 A strictly increasing B₃ prefix cannot meet the inclusive deadlines
 `[0, 1, 6, 14, 29]`. The finite calculation first tests all four-term prefixes,
 leaving four possible pairs of middle terms, then tests their fifth terms.
+The row `[0, 1, 4, 15, 24]` attains the resulting ratio bound of `15/64`.
 -/
 
 namespace Erdos41.PrefixSearch
@@ -112,5 +113,24 @@ theorem depthFive_ratio_bound {f : Fin 5 → ℕ} (hf : StrictMono f)
     have hi := hn i
     fin_cases i <;> norm_num [depthFiveCap] at hi ⊢ <;> omega
   exact no_depthFive_prefix ⟨⟨fun i => ⟨f i, hcap i⟩, hf, hB⟩⟩
+
+/-- The lower bound is attained by the five-term B₃ set `{0,1,4,15,24}`. -/
+theorem depthFive_ratio_attained :
+    ∃ f : Fin 5 → ℕ, StrictMono f ∧ NtupleCondition (Set.range f) 3 ∧
+      ∀ i, 64 * f i ≤ 15 * (i.val + 1) ^ 3 := by
+  let f (i : Fin 5) : ℕ :=
+    match i.val with
+    | 0 => 0
+    | 1 => 1
+    | 2 => 4
+    | 3 => 15
+    | _ => 24
+  refine ⟨f, ?_, (tripleTest_spec f).mp ?_, ?_⟩
+  · change ∀ i j : Fin 5, i < j → f i < f j
+    decide
+  · set_option maxRecDepth 2048 in
+    set_option maxHeartbeats 4000000 in
+    decide
+  · decide
 
 end Erdos41.PrefixSearch

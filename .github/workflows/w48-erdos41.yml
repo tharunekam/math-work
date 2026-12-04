@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: w48-erdos41-research
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -69,18 +69,28 @@ jobs:
           leanbin=$(elan which lean)
           cd "$stage"
           result=0
-          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive SignedPacking IntervalPacking Multiscale; do
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure SignedPacking ResidueCollisions ResidueEnergy IntervalPacking Multiscale; do
             echo "Compiling $module"
             sha256sum "$module.lean"
             "$leanbin" -o "$module.olean" "$module.lean" || result=1
           done
           test "$result" -eq 0
           echo 'import CubicObstruction' > Audit.lean
+          echo 'import GreedyRecursionFailure' >> Audit.lean
+          echo 'import ResidueCollisions' >> Audit.lean
+          echo 'import ResidueEnergy' >> Audit.lean
           echo 'import DepthFive' >> Audit.lean
           echo 'import IntervalPacking' >> Audit.lean
           echo 'import SignedPacking' >> Audit.lean
           echo 'import Multiscale' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.infinite_iff_all_prefixes' >> Audit.lean
+          echo '#print axioms Erdos41.OptimalParent.unique_five' >> Audit.lean
+          echo '#print axioms Erdos41.OptimalParent.first_extension' >> Audit.lean
+          echo '#print axioms Erdos41.OptimalParent.rival_six' >> Audit.lean
+          echo '#print axioms Erdos41.ResidueCollisions.fourth_collision_count' >> Audit.lean
+          echo '#print axioms Erdos41.ResidueEnergy.inverse_mass_refinement_bound' >> Audit.lean
+          echo '#print axioms Erdos41.ResidueEnergy.support_collision_bound' >> Audit.lean
+          echo '#print axioms Erdos41.PrefixSearch.depthFive_ratio_attained' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.no_depthFive_prefix' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.depthFive_ratio_bound' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.prefixExists_spec' >> Audit.lean
