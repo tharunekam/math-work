@@ -75,3 +75,20 @@ formalized. The four-generator conditional odd theorem has two independent
 exact implementations. The strategy packet records the two-short-relation
 constraint and the precise limits of its numerical exclusions. Neither result
 settles the general five-generator case or the full problem.
+
+## Second research checkpoint
+
+`verified-wrapper` now includes the compiled bridge to the exact upstream
+extremal function, its independent direct real-set version, and raw axiom
+reports. These are conditional witness theorems; no 32-positive witness exists
+in this checkpoint. The previously published 24-point example remains a test.
+
+`theory/five-span` gives a maximum-sum basis reduction. Its fifteen final
+families passed the separately implemented exact verifier in `theory-review`.
+`review` independently checks every supplied rank-one color certificate and
+all 179 two-row odd-feasibility decisions. `strategy/checkpoint2` records the
+five-case specialization result. Its 66 cliques now passed the independent
+checker in `planes-review/checkpoint`, without using the earlier interval search. `verified-regression` records the checked official f(48) example.
+`theory/rank1` preserves a further producer computation
+with the same pending-review status. These are fixed-dimension research
+results and do not settle the original all-cardinality conjecture.
