@@ -115,3 +115,12 @@ The latest actual MO 259626 observation at 21:13 UTC is in `runs/20261204T1907Z-
 ## Pure-Fermat classification queued for exact Lean checking
 
 The complete source and independent expected proposition are in `runs/20261204T2122Z-pure-fermat/` and the active candidate directory. The theorem claims the exact five pure-Fermat eligible squarefree naturals, including both directions. It uses a finite product argument with the known composite F5 and a kernel-decided table of 16 subsets, without any assumption about future Fermat primes. The unchanged pinned verifier request now points to this source. It has zero sorry/admit/custom axioms by source inspection, but no compiler acceptance is yet recorded. Preserve any actual failed diagnostics and fix them; do not count the helper as checked until original source, independent goal, exact guard and axiom audit all pass. It never constitutes a full Erdős 50 proof.
+
+
+## Actual fixed-defect equation: odd-part sieve
+
+Read `arithmetic/fixed-defect-oddpart-sieve.md` under `runs/20261204T1832Z-resume/`, its original source, independent review and receipt. The two-stage argument counts actual solutions of bφ(m)−am=k with odd part ofφ(m) at mostZ, obtaining O(Z/log(2Z)) in m∈[X,2X), uniformly for1≤|k|≤X^κ with fixedκ<1. It works without squarefreeness and is uniform in the potentially enormous2-adic exponent. The proof supplies its finite Selberg weights and justifies the adaptive CRT expectation; it never assumes a short-interval prime estimate for the large affine values themselves.
+
+Consequently, for every fixed positivek the full raw root-weight subseries is finite on the eventual sector oddpartφ(m)≤logm/(log₃m)^(1+ε). This covers true defect-one landings without a rank, occupancy, cancellation, core-size or offset constraint. The original and revised notes preserve the finite negative-defect qualification: a general all-m absolute series must omit its possible single zero logarithm; negative tails and signed large blocks are valid. At3/4 that finite pole cannot occur. Growing defects cost the explicitly stated harmonic factorlog(2K).
+
+The complementary fixed-defect solutions with larger odd part remain uncontrolled. No inference to full convergence or the impossibility of a positive derivative has been made. These are reviewed paper proofs only; the source and independent expected type for the pure-Fermat Lean helper are still being checked separately.
