@@ -10,16 +10,19 @@ receipt is an official checker result for the full target.
 | Hypothesis | Conclusion | Exact checked declaration |
 |---|---|---|
 | β < 3 | R(β) | [W19Specker.countable_ClassA_positive](lean/W19Specker.lean) |
+| β = ω | R(β), and in fact every finite blue target | [W19ChangPositive.ordinalCardinalRamsey_omega_opow_omega](lean/W19ChangPositive.lean) |
 | β ≥ 3, β countable and not additively principal | Not R(β) | [W19ClassBNegative.countable_ClassB_negative](lean/W19ClassBNegative.lean) |
 | Same hypotheses | ω^β pins ω³ (in the full-suborder/image sense) | [W19ClassBNegative.countable_ClassB_pins_cube](lean/W19ClassBNegative.lean) |
 | Three expanded CNF summands | Exact representation with a ≥ b ≥ c, including repeated or unequal terms | [W19ThreeSummands.countable_ClassD_iff_three_summands](lean/W19ThreeSummands.lean) |
 | All countable three-summand exponents | Their uniform positive conjecture is equivalent to the three-variable canonical statement at threeBlocks(a,b,c) | [W19TransfiniteLayers.all_three_iff](lean/W19TransfiniteLayers.lean) |
 | Arbitrary positive bounded profiles and independent pair sizes, with X_AB[0]=max(X_AC) | One actual finite event word simultaneously attains all six profiles and its clocks are legal | [W19NestFirst.certificate and W19NestFirst.sound](lean/W19NestFirst.lean) |
+| X_AB[0] ≥ max(X_AC), with arbitrary independent sizes and bounded positive profiles | The split terminal cut gives a single six-profile certificate even for strict dominance | [W19NestSlack.sound](lean/W19NestSlack.lean) |
 | Same three pair profiles with first heights Y followed by t | A certificate works for every positive bounded variable word Y | [W19AlignedRounds.aligned_sound](lean/W19AlignedGeometry.lean) |
 | Concrete four-level profile in [FOUR_RUN_OBSTRUCTION.md](finite-model/FOUR_RUN_OBSTRUCTION.md) | No shared word of any finite length drives all three maximum-run automata to acceptance | [W19FourRunCertificate.no_accepting_stream](lean/W19FourRunCertificate.lean) |
 | Finite list of neighborhoods in a genuine triangle-free graph with no independent copy of its whole principal type | Removing the list from any full suborder leaves its order type unchanged | [W19NeighborhoodPruning.full_avoid](lean/W19NeighborhoodPruning.lean) |
+| A countable double omega power, with a triangle-free graph lacking an independent copy of full type | On a single full copy, each ambient neighborhood is individually bounded, yet the ranks of internal independent neighborhoods are cofinal | [W19CountergraphNormalForm.bounded_cofinal_independent_neighborhoods](lean/W19CountergraphNormalForm.lean) |
 
-These results have different scopes: the first two decide values of R; the
+These results have different scopes: the first three decide values of R; the
 pinning map explains the negative case and the ordinal equivalences identify the mathematical family; the game and pattern results
 give ingredients. In particular no finite event certificate alone quantifies
 over winning adaptive strategies.

@@ -1,6 +1,6 @@
 # Finite-depth branching below the full alphabet type
 
-This is an independently derived proposed replacement extraction theorem, with Lean verification tracked separately. It does not establish Class E or the remaining three-summand classification.
+The bounded extraction, the natural alphabet case, and their actual shortlex word-family wrappers have clean Lean builds and permitted-axiom audits. It does not establish Class E or the remaining three-summand classification.
 
 Let A have well-order type α = ω^(ω^ξ) with ξ>0. Fix β = ω^δ with 1<β<α; the point is that the demanded branching type is **strictly below** the full alphabet type. Fix l≥1. For an arbitrary set S of words of a fixed length n, use the usual lexicographic order. S has zero levels of β-freedom if it is nonempty. At positive depth, there may be a skipped common prefix; at the chosen split the set of legal next symbols whose remaining suffix families have l−1 levels of β-freedom must have order type at least β. Thus the recursive test in length n+1 is: either one first-symbol suffix already has l levels, or the rich first-symbol set for l−1 has type at least β. This is the freedom notion for fixed-length words, with a smaller branching threshold.
 
@@ -33,3 +33,15 @@ This threshold cascade still does not automatically handle the intermediate, unc
 ### A specific boundary trap for naive leaf coding
 
 Writing the flattened raw natural leaves as strictly increasing cumulative gaps (new cumulative label equals preceding label plus one plus the next raw natural) fixes global monotonicity but not the pattern realization. Prepending 0 to every bottom natural word is a strict order embedding of the length-first word order: lengths all increase by one and the fixed-length comparison skips a common zero. Applying this embedding in every coordinate of each higher word gives a strict embedding at every finite height. Its image is a full copy. Yet on this image the first leaf of every bottom word has raw value 0. Thus every transition from one bottom word to the next has two consecutive cumulative labels differing by exactly one, even when their lowest common ancestor is higher. No natural label from another vertex can lie strictly between them. In the four-level archived pattern, an internal isolated fourth-level run of the first vertex requires an opposite-owner label across such a structural boundary. Therefore a direct graph defined only from these unaugmented cumulative raw leaves does not realize that pattern in every full copy. This is a limitation of that encoding, not the Schipperus theorem or the below-alphabet freedom estimate.
+
+## Checker records
+
+| Verified helper | Audited declarations | SHA-256 of Lean source |
+| --- | ---: | --- |
+| `W19FreedomCounterexample` | 11 | `ca6cdc1f643183b588c2b2276268c559c48a5afcc43678dd3167b36c09547165` |
+| `W19FreedomBounds` | 10 | `c2c7febdc33a978c9ae5342cf3e5dfa7eff8151211513aa2d4df66d734cdfe32` |
+| `W19BoundedFreedom` | 3 | `4942ee7a690e02eed5897abaf0a158446f6f573dd3db2f59ded17dcbc15c5b1e` |
+| `W19NaturalFreedom` | 5 | `22b0333c21d761f9b9debf05d87bdcc4efe2339ffb6bea5a9f577a94bb263189` |
+| `W19ShortlexFreedom` | 10 | `be759b1f743b56586b563bb0b77bf282d116feba9371fc838755129782e6f938` |
+
+Raw commands, toolchain pins, exact outputs and statuses are in the corresponding `lean-verifier/results/<module>/receipt.json` and `<module>Audit/receipt.json`. All source outputs were empty, all source/audit exit statuses were zero, and the printed axiom sets contained only `propext`, `Classical.choice`, and `Quot.sound`. These are helper checks, not the root Erdos592 checker.
