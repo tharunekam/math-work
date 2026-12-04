@@ -1,0 +1,58 @@
+name: W49 joint prime-chain witness search
+on:
+  push:
+    branches: [research/math-fleet/w49]
+    paths:
+      - research/math-fleet/workers/w49/runs/20261204T2340Z-erdos647/joint-chain/production.json
+permissions:
+  contents: read
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      WORK: research/math-fleet/workers/w49/runs/20261204T2340Z-erdos647/joint-chain
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w49/runs/20261204T2340Z-erdos647/joint-chain/
+      - name: Search the assigned index interval
+        run: |
+          set -euo pipefail
+          cd "$WORK"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          base=$(jq -er .first_index production.json)
+          count=$(jq -er .indices_per_shard production.json)
+          start=$((base + SHARD * count))
+          mkdir -p results
+          echo "research=$GITHUB_SHA start=$start count=$count shard=$SHARD" > results/revisions.txt
+          sha256sum search.py replay.py certificates.py production.json > results/inputs.sha256
+          python3 --version > results/python-version.txt
+          factor --version > results/factor-version.txt
+          python3 search.py --start-index "$start" --count "$count" --output-dir results | tee results/search.log
+      - name: Independently reproduce all sieve survivors and certificates
+        run: |
+          set -euo pipefail
+          cd "$WORK"
+          base=$(jq -er .first_index production.json)
+          count=$(jq -er .indices_per_shard production.json)
+          start=$((base + SHARD * count))
+          python3 replay.py --start-index "$start" --count "$count" --output-dir results | tee results/replay.log
+          cd results
+          sha256sum evidence.json.gz result.json replay.json > output.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w49-joint-${{ github.sha }}-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: research/math-fleet/workers/w49/runs/20261204T2340Z-erdos647/joint-chain/results/
+          if-no-files-found: error
+          retention-days: 30
