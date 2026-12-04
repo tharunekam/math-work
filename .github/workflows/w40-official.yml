@@ -4,7 +4,7 @@ on:
     branches: [research/math-fleet/w40]
     paths:
       - .github/workflows/w40-official.yml
-      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/packed/official-request.json
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/packed/sequential/official-request.json
 permissions:
   contents: read
 jobs:
@@ -44,9 +44,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results canonical/proofs
-          cp "evidence/$PACKET/resume-g2/packed/$TARGET.lean" canonical/proofs/
+          cp "evidence/$PACKET/resume-g2/packed/sequential/$TARGET.lean" canonical/proofs/
           cd canonical
-          echo "5c9122d9db5b14052bc0be79b3822ae54eb7922ffea8944798c7fcc826fe37f2  proofs/$TARGET.lean" | sha256sum -c
+          echo "855c75d948b51ea3b74ab32398f0c26f2661db7598871d4ac609145f54e39555  proofs/$TARGET.lean" | sha256sum -c
+          echo '28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf  tools/check.sh' | sha256sum -c
+          test "$(wc -c < "proofs/$TARGET.lean")" -eq 236582
           test "$(git rev-parse HEAD)" = "$UPSTREAM_COMMIT"
           test "$(git rev-parse HEAD:reductions/${TARGET%.H1}.lean)" = bbf68921225f11cb14b6ef57171b2ef4841fdd2f
           mapfile -t inputs < <(python3 -I tools/proof_checkout.py --prerequisites "proofs/$TARGET.lean")
@@ -69,6 +71,8 @@ jobs:
           set -euo pipefail
           cd canonical
           sha256sum "proofs/$TARGET.lean" tools/check.sh > ../results/inputs.sha256
+          cp "proofs/$TARGET.lean" ../results/
+          { nproc; free -m; } > ../results/initial-resources.txt
           echo "bash tools/check.sh proofs/$TARGET.lean ../results/verdict.json" > ../results/command.txt
           git rev-parse HEAD > ../results/upstream.txt
           git -C ../formal rev-parse HEAD > ../results/formal-conjectures.txt
@@ -85,6 +89,8 @@ jobs:
             results/formal-conjectures.txt
             results/mathlib.txt
             results/lean-version.txt
+            results/initial-resources.txt
+            results/*.lean
           if-no-files-found: error
           retention-days: 30
       - name: Run the unmodified canonical checker
@@ -96,9 +102,7 @@ jobs:
           checker_pid=$!
           (
             while kill -0 "$checker_pid" 2>/dev/null; do
-              date -u
-              free -m
-              ps -eo pid,comm,rss,etimes --sort=-rss | sed -n '1,6p'
+              { date -u; free -m; ps -eo pid,comm,nlwp,pcpu,rss,etimes --sort=-rss | sed -n '1,6p'; } | tee -a ../results/resources.txt
               sleep 45
             done
           ) &
