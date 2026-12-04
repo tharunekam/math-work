@@ -40,8 +40,22 @@ theorem cycleFour_contained_of_edges {a b c d : V}
       map_rel' := ?_ }
     injective' := ?_ }⟩
   · intro i j hij
-    fin_cases i <;> fin_cases j <;>
-      norm_num [cycleGraph_adj, f] at hij ⊢ <;> assumption
+    have htable : ∀ i j : Fin 4, (cycleGraph 4).Adj i j →
+        (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) ∨
+        (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 1) ∨
+        (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 2) ∨
+        (i = 3 ∧ j = 0) ∨ (i = 0 ∧ j = 3) := by decide
+    rcases htable i j hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hab
+    · exact hba
+    · exact hbc
+    · exact hcb
+    · exact hcd
+    · exact hdc
+    · exact hda
+    · exact had
   · intro i j hij
     fin_cases i <;> fin_cases j <;> simp_all [f]
 
@@ -55,13 +69,11 @@ theorem not_cycleFour_contained_iff :
   · intro h ⟨f⟩
     have h02 : f (0 : Fin 4) ≠ f (2 : Fin 4) := by
       intro heq
-      have := f.injective heq
-      norm_num at this
+      exact (by decide : (0 : Fin 4) ≠ 2) (f.injective heq)
     have h13 : f (1 : Fin 4) = f (3 : Fin 4) :=
       h h02 (f.toHom.map_adj (by decide)) (f.toHom.map_adj (by decide))
         (f.toHom.map_adj (by decide)) (f.toHom.map_adj (by decide))
-    have := f.injective h13
-    norm_num at this
+    exact (by decide : (1 : Fin 4) ≠ 3) (f.injective h13)
 
 /-- An outside vertex whose only neighbor in `I` is `v`. -/
 def PrivateNeighbor (I : Finset V) (v x : V) : Prop :=
@@ -69,7 +81,7 @@ def PrivateNeighbor (I : Finset V) (v x : V) : Prop :=
 
 private theorem independent_insert [DecidableEq V] {I : Finset V} {x : V}
     (hI : G.IsIndepSet I) (hx : ∀ y ∈ I, ¬ G.Adj x y) :
-    G.IsIndepSet (insert x I) := by
+    G.IsIndepSet ((insert x I : Finset V) : Set V) := by
   intro a ha b hb hab
   simp only [Finset.mem_coe, Finset.mem_insert] at ha hb
   rcases ha with rfl | ha
@@ -113,7 +125,7 @@ theorem private_neighbors_adj [Finite V] {I : Finset V}
     · exact hnot
     · intro hxa
       exact (Finset.mem_erase.mp ha).1 (hx.2.2 a (Finset.mem_of_mem_erase ha) hxa)
-  have hJ : G.IsIndepSet (insert x (insert y (I.erase v))) :=
+  have hJ : G.IsIndepSet ((insert x (insert y (I.erase v)) : Finset V) : Set V) :=
     independent_insert G (independent_insert G herase hny) hnx
   have hyerase : y ∉ I.erase v := fun hy' => hy.1 (Finset.mem_of_mem_erase hy')
   have hxinsert : x ∉ insert y (I.erase v) := by
@@ -206,8 +218,8 @@ theorem maximum_independent_count_bound [Fintype V]
           intro a ha
           rcases Finset.mem_insert.mp ha with rfl | ha
           · exact hxv
-          · simpa only [Finset.mem_singleton] at ha
-            simpa [ha] using hxw
+          · rcases Finset.mem_singleton.mp ha with rfl
+            exact hxw
       · have hp : PrivateNeighbor G I v x := by
           refine ⟨hx, hxv.symm, ?_⟩
           intro a ha hxa

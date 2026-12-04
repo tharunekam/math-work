@@ -1,0 +1,109 @@
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:44:6: error: No goals to be solved
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:44:6: error: No goals to be solved
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:44:6: error: No goals to be solved
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:44:6: error: No goals to be solved
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:56:48: error: unsolved goals
+V : Type u
+G : SimpleGraph V
+h : CommonNeighborUnique G
+f : (cycleGraph 4).Copy G
+heq : f 0 = f 2
+this : 0 = 2
+⊢ False
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:55:2: error: unsolved goals
+case mpr
+V : Type u
+G : SimpleGraph V
+h : CommonNeighborUnique G
+f : (cycleGraph 4).Copy G
+h02 : f 0 ≠ f 2
+h13 : f 1 = f 3
+this : 1 = 3
+⊢ False
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:74:2: error: `simp` made no progress
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:93:41: error: Application type mismatch: The argument
+  independent_insert G hI.isIndepSet hno
+has type
+  G.IsIndepSet (insert x ↑I)
+but is expected to have type
+  G.IsIndepSet ↑(insert x I)
+in the application
+  hI.maximum (insert x I) (independent_insert G hI.isIndepSet hno)
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:117:4: error: Type mismatch
+  independent_insert G ?m.166 hnx
+has type
+  G.IsIndepSet (insert x ↑(insert y (I.erase v)))
+but is expected to have type
+  G.IsIndepSet (insert x (insert y ↑(I.erase v)))
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:117:25: error: Application type mismatch: The argument
+  independent_insert G herase hny
+has type
+  G.IsIndepSet (insert y ↑(I.erase v))
+but is expected to have type
+  G.IsIndepSet ↑(insert y (I.erase v))
+in the application
+  independent_insert G (independent_insert G herase hny)
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:209:12: error: Tactic `assumption` failed
+
+case pos.refine_3.inr
+V : Type u
+G : SimpleGraph V
+inst✝ : Fintype V
+hC4 : ¬cycleGraph 4 ⊑ G
+I : Finset V
+hI : G.IsMaximumIndepSet I
+hc4 : CommonNeighborUnique G
+small : Finset V := I.biUnion (privateFinset G I)
+large : Finset V := (powersetCard 2 I).biUnion (commonFinset G)
+hsmall : #small ≤ #I * 2
+hlarge : #large ≤ (#I).choose 2
+x : V
+a✝ : x ∈ univ
+hx : x ∉ I
+v : V
+hv : v ∈ I
+hxv : G.Adj x v
+w : V
+hwI : w ∈ I
+hwv : w ≠ v
+hxw : G.Adj x w
+a : V
+ha✝ : a ∈ {v, w}
+ha : a ∈ {w}
+⊢ G.Adj x a
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:191:4: error: unsolved goals
+case neg
+V : Type u
+G : SimpleGraph V
+inst✝ : Fintype V
+hC4 : ¬cycleGraph 4 ⊑ G
+I : Finset V
+hI : G.IsMaximumIndepSet I
+hc4 : CommonNeighborUnique G
+small : Finset V := I.biUnion (privateFinset G I)
+large : Finset V := (powersetCard 2 I).biUnion (commonFinset G)
+hsmall : #small ≤ #I * 2
+hlarge : #large ≤ (#I).choose 2
+x : V
+a✝ : x ∈ univ
+hx : x ∉ I
+v : V
+hv : v ∈ I
+hxv : G.Adj x v
+hw : ¬∃ w ∈ I, w ≠ v ∧ G.Adj x w
+⊢ x ∈ I ∪ small ∪ large
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:175:53: error: unsolved goals
+V : Type u
+G : SimpleGraph V
+inst✝ : Fintype V
+hC4 : ¬cycleGraph 4 ⊑ G
+I : Finset V
+hI : G.IsMaximumIndepSet I
+hc4 : CommonNeighborUnique G
+small : Finset V := I.biUnion (privateFinset G I)
+large : Finset V := (powersetCard 2 I).biUnion (commonFinset G)
+hsmall : #small ≤ #I * 2
+hlarge : #large ≤ (#I).choose 2
+hcover : univ ⊆ I ∪ small ∪ large
+⊢ Fintype.card V ≤ 3 * #I + (#I).choose 2
+/tmp/erdos159-helper-lzc1qhsu/C4IndependentCounting.lean:209:46: error: unexpected token 'at'; expected command
