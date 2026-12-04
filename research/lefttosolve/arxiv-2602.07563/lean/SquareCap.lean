@@ -11,9 +11,11 @@ theorem affineNormLower (a b : ℝ) (w : ℂ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hw : 0 ≤ w.re) : b * ‖w‖ ≤ ‖(a : ℂ) + (b : ℂ) * w‖ := by
   have he : ‖(a : ℂ) + (b : ℂ) * w‖ ^ 2 =
       (a + b * w.re) ^ 2 + (b * w.im) ^ 2 := by
-    simp [Complex.sq_norm, Complex.normSq_apply, pow_two]
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp [Complex.add_re, Complex.mul_re, Complex.add_im, Complex.mul_im, pow_two]
   have hw2 : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
-    simp [Complex.sq_norm, Complex.normSq_apply, pow_two]
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp [Complex.add_re, Complex.mul_re, Complex.add_im, Complex.mul_im, pow_two]
   have hs : (b * ‖w‖) ^ 2 ≤ ‖(a : ℂ) + (b : ℂ) * w‖ ^ 2 := by
     rw [mul_pow, hw2, he]
     nlinarith [mul_nonneg ha (mul_nonneg hb hw), sq_nonneg a]
@@ -48,8 +50,9 @@ theorem squareBounds {k i d : ℝ} (w : ℂ)
   constructor
   · exact hwgt.trans (affineNormLower _ _ w ha hb hw)
   · have hv : 0 ≤ (i - d + 1) / k := div_nonneg (by linarith) hk.le
-    simpa [squareInjection, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hv]
-      using ((div_le_one hk).2 (by linarith) : (i - d + 1) / k ≤ 1)
+    change ‖(((i - d + 1) / k : ℝ) : ℂ)‖ ≤ 1
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hv]
+    exact (div_le_one hk).2 (by linarith)
 
 theorem capCoordinates {k : ℝ} {u : ℂ} (hk : 2 ≤ k) (hu : ‖u‖ < 1)
     (hcap : ‖1 - u‖ ≤ (3 * k * (k - 1))⁻¹) :
