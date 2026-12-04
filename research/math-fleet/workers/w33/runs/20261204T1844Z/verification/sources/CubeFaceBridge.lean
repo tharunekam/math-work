@@ -31,9 +31,10 @@ lemma cube_common_neighbor {n : ℕ} (v w : Fin n → Bool) {i j : Fin n}
     simpa only [flip, OMA.R_Erdos86_erdos_86_R2.flip_invol] using hl
   have hkj : k = j := by
     by_contra hkj
+    have hjk : j ≠ k := fun h => hkj h.symm
     have h := congrFun (hk.symm.trans hl) j
     simp [flip, Function.update_of_ne hij.symm,
-      Function.update_of_ne hkj.symm, Function.update_of_ne hlj.symm] at h
+      Function.update_of_ne hjk, Function.update_of_ne hlj.symm] at h
   simpa only [hkj] using hk
 
 lemma c4_free_of_no_square {n : ℕ} (H : SimpleGraph (Fin n → Bool))
