@@ -98,3 +98,11 @@ Saturation remains a meaningful restriction: every finite witness can be extende
 ## Saturation formalization under verification
 
 The eighth module, lean/W18Saturation.lean, supplies seven proposed supporting declarations: same-order maximal extension, per-vertex degree preservation, saturated witnesses for the Ramsey inequality and all-orders equivalence, and the characterization by a blocking three-edge path across each nonedge. The full source contains no placeholders. Its kernel verdict is pending; 66 checks on the original seven modules remain certified. This is not a root proof.
+
+## An edge-maximal counterfamily and regular-cover exclusions
+
+For every binary field size q≥8, simultaneous column switches produce an *edge-maximal* C4-free graph on q²−1 vertices of minimum degree q−1, with q(q−4) distinct vertices hosting q−2 independent neighbors in the defect graph. Even after removing o(N) defect vertices, the defect neighborhoods cannot all have bounded independence number. The proof counts edge-disjoint three-step paths through column matchings; `notes/SATURATED_SWITCH_COUNTERMODELS.md` includes the proof and scopes. Exhaustive adjacency checks at 63, 255 and 1,023 vertices independently verify C4-freeness and maximality, testing 506,819 missing edges in the largest case. This rules out an otherwise plausible saturation-to-clique-geometry inference. Maximum edge count, and structure up to repairs, remain separate possibilities.
+
+The exact group-voltage search found no C4-free regular-deck q-fold cover of K_q at q=7 or 10. At q=10 both C10 and D10 were exhausted (all 45 normalized row patterns per group); the group classification covers every order-ten group. Nonregular permutation covers and bounded-gap families are not excluded. The q=8 elementary abelian positive control and finite witnesses for C5, C6 and S3 have direct graph checks. There is also an abelian missing-flux identity and a determinant-label obstruction for points in F_Q². Full details in `notes/REGULAR_VOLTAGE_COVERS.md`; sources and machine-readable results in `experiments/`. These computations are not Lean certificates.
+
+The root is open. The separate saturation-module Lean CI is running on source b7335d4467b44db6e7b1f8f7d3b0c794f8c77020; this checkpoint changes no Lean sources.

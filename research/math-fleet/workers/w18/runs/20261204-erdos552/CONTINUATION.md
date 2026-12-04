@@ -39,3 +39,7 @@ Read the later notes PRODUCT_COVER_BARRIERS.md, QUOTIENT_COVER_BARRIER.md, GROWI
 ### Binary and local-geometry refinement
 
 Read `notes/BINARY_PRODUCT_COMPLETION.md` before trying the exceptional binary tensor: b≥7 excludes full retention, and the two-budget inequality excludes bounded rewiring with bounded degree loss. Read `notes/DEFECT_GEOMETRY_COUNTERMODELS.md` before imposing clique geometry on every near-square witness. Removing a matching disproves several such universal local assumptions, but the original graph can be restored: analyze **edge-maximal** C4-free witnesses, which suffice for the root. Cyclic translation and nonabelian covers are separate from cyclic reflection covers.
+
+### Saturated counterfamily and regular-deck scope
+
+`notes/SATURATED_SWITCH_COUNTERMODELS.md` supersedes the earlier suggestion that simple edge-maximality might force bounded clique membership outside o(N) exceptions: a direct near-square counterfamily disproves that statement. This does **not** establish a counterexample at all orders, and does not dispose of edge-count maximization or bounded edge repairs. `notes/REGULAR_VOLTAGE_COVERS.md` and the exact experiments rule out every regular-deck example at q=7,10 (and only the stated groups at q=8). They do not rule out general permutations or an eventually bounded-gap set. Do not conflate graph degree regularity with a regular group action.
