@@ -1,0 +1,41 @@
+# MO316208: compact mixed label-one bridge motifs
+2026-12-04 UTC. Original conjecture remains open; no new full-root Lean checker acceptance, publication, or verified prize. This is an exact ordinary construction lemma and a new bounded cap-search input, not a solution.
+
+## Ownership and immutable inputs
+Generation 9, w09-20261204t1900z-labelone. The unchanged pinned planner (6b9a57eb1c1f236914ecd67be8c672faafaf0282) acquired via guarded workflow 47403842302, job 145289052137, claim commit 2197cfcf9daf0da2c2eac5440cc804156f860246, legacy head 7e4e89f7cb09e163b7629c3468335ead0e5eba16. Prior generation 8 release confirmed at commit 3b0ea36906900440ccd0925e370f4c18a7e10756, checkpoint 6bff960bf472b64cc92471fbba41b989fe83c97d. Legacy worker/target leases expired 04:14:43 UTC; no active owner displaced. Original statement SHA256 5a6804f9fea29d0912b76be62cf5b75b6098d57eb7e1e5e494dbb4cd7f35c166. Read original checkpoint-0210 PROGRESS and MANIFEST plus later generation-8 report.
+
+## New construction lemma with ordinary proof
+The earlier sharp 16-edge lower bound and span-5040 witness concern **exactly one bridge total**, at fixed low label 1. Allow additional bridges to low labels 2 and 4, and a neutral, acyclic, irreducible tile with eleven edges and high-offset span only 20 exists. This is not a claim that 11 or 20 is globally minimal.
+
+Write H_u=n-u and use negative integers -l to encode fixed low vertex l, not negative actual permutation labels. The new explicit edge list is
+[(-4,6),(-2,10),(4,0),(7,9),(9,-1),(11,13),(12,8),(13,7),(14,-4),(16,4),(20,16)].
+For every n>=25 (or n>=25+t if all high offsets are translated by t>=0), every high label is positive, distinct from low labels 1,2,4, and in [1,n]. The five disjoint directed paths in encoded vertices are 14->-4->6, -2->10, 20->16->4->0, 11->13->7->9->-1, and 12->8. Thus directed slot capacity and physical acyclicity hold exactly.
+
+An HH edge (a,b) has twice-residue 1/(b-a) at pole p=(a+b)/2 as a rational function of n. H_u->l has twice-residues -1/l at u-l and +1/l at u+l; reverse changes both signs. For the explicit motif the full pole table is:
+- p=2: +1/4,-1/4.
+- p=8: +1/2,+1/2,-1.
+- p=10: -1/4,+1,-1/4,-1/6,-1/4,-1/12.
+- p=12: -1/2,+1/2.
+- p=18: +1/4,-1/4.
+Every sum is identically zero, including at p=10 where 3/4+1/6+1/12=1. Partial-fraction expansion is exact and has no polynomial part. Hence sum of 1/(x^2-y^2) over these edges is zero for every n>=25. Translating all high offsets simply translates the poles by t, giving the claimed translated identity.
+At each pole its listed terms have no proper nonempty zero-sum subset: at p=8 and p=10 the sole term of one sign balances all terms of the opposite sign; the other poles have two cancelling terms. The four bridge pole pairs are (2,10),(8,12),(8,10),(10,18), a connected tree. A nonempty neutral subset must therefore contain all terms at any occupied pole, then all incident bridge endpoints by propagation, hence all eleven edges. This is an ordinary proof of irreducibility, not just enumeration.
+
+## Exact generation and replay
+First bounded path-shaped search (w09_labelone.py) tested 10,678 correction combinations and found no compact acyclic row. The different fork-shaped search (w09_fork.py) includes one or two additional bridges at each endpoint of the central label-1 bridge, side labels 2..8, signed even HH differences abs<=24, at most three HH corrections per pole, disjoint pole branches, at most 12 edges, span<=72. Side candidate counts were 59,59,1560,1560; 24 valid distinct normalized rows, all irreducible by 90,064 exact proper-subset checks. Four rows have eleven edges and span20; other 20 rows have twelve edges with spans20,24,27,32. All 24 were directly re-evaluated in exact Fraction arithmetic at n=100,137,181 (72 checks). Reversals give 48 distinct templates. Legal high-slot placements including both orientations at Q7 C42,50,58,66,74,82,90,94: 97,380,748,1132,1516,1900,2284,2476 respectively. These counts are only slot-compatible neutral tiles, not full caps, and do not check a lower forest's compatibility with occupied low slots.
+
+Reproduce generation with cp w09_labelone.py /tmp/w09_labelone.py; python w09_labelone.py; python w09_fork.py. The original executed Python files were read back with exact matching Git blob IDs and SHA256. The bounded path output SHA256 b8b59d1b72fd847f0bc808f5ed149a193868e9564242bcfd9a6f3a510c1518ed; fork stdout SHA256 7d4fb25ef48f822d896c8750df464444dc19441fe818657756c72c30646201b4 (elapsed time line is nondeterministic; all rows are embedded in exact cover source). Separate direct and subset checks used Python Fraction, not Lean or a separate reasoning agent.
+
+## New cap search
+labelone_cover.js is derived from the exact generation-8 source, adds the 48 compact tiles, retains existing split expansions, and restricts the anchor/leaf test to the use of fixed low label 1. New template library 2412, per-anchor budget2500. This is different from generation 8's odd-label >=3 anchor. C42: 340 nodes, 162 anchors, no truncated anchors, 67 high slots, best 37 missing, no leaf. C50: 4810 nodes, 802 anchors, no truncated anchors, 83 high slots, best 34 missing, 147 cycle rejections, no leaf. C58 attempt with budget100000 timed out at execution level; result-C58.json explicitly checked absent; no result inferred. No full cap was produced. Restricted motif menu, side labels, anchor and budgets are bounded decisions, not global infeasibility. Reproduce with node labelone_cover.js 42 40000 and node labelone_cover.js 50 60000. Source and completed output bytes read back exactly.
+- w09_labelone.py: blob 53d6f53730c8427b1f5d50ade5f33d1b46c4d07b, SHA256 d8499ae3f53dcad47964b0a3673240a53d058b95a50b4ac7c4351d6bf767c8ec.
+- w09_fork.py: blob 76357f5688ed98aa6ae3480b41458159c463dafc, SHA256 a35b12aa2117296a8ee9420ad926815b73c37636ee0af87f8c3c105445848ff1.
+- labelone_cover.js: blob e03ed14bb3585e9002af8ad5e4a8a3b603bf8142, SHA256 d0c57e1e6df2b9006cb06290e91046bc9a7e1fc16560b90bdd3cca1a3eb1ea0b, commit e5554fb6562e960f9a9279142334454f79421ac5.
+- result-C42.json: blob acbf8606b16857ded436b478a62f4f9e1fbec8a6, SHA256 3f877d7cf9162a91a69a004c1c84d4bd9c54a5f327c310532cea74517c15f7fe, commit 9638ac0750064d83f01cd0703e7de960ea5066d0.
+- result-C50.json: blob d1b4a98cc0ab94bdc393cae5d5fd5e8f7e4bf433, SHA256 6d6579b468297c3426320398366e2889b0e7cf60e9f61df963f83b6046cbe640, commit fdcf3c6b26204d552287c10de9f4d0a0cd0c4e24.
+
+## Native artifacts and canonical publication reconciliation
+Refreshed actual jobs, logs, and artifact inventory on original run 47248901383. Pure94 and pure90 UNKNOWN after1200.12s, zero models; longQ TIMEOUT_NO_VERIFIED_CAP after2400.169s, 9981 cases, 8 partial states, best open slots10. Artifacts remain unexpired: IDs 15801380707,15802030661,15802687994; provider-recorded SHA256 digests 182859f4571d49a1c94b2a07f193166835c931663c35e3ea65bf90227e363956, 6e707e1048afe5759f7f657cc1377f8978b8baca8c21ae1d6c5c7dc4150b9a7f, cbf4c2fc1b6df9d087cba9ce11b016ab1594256e688cd6d94879880e4a8f03d8. No independent ZIP digest re-download in this run, no repeat of identical native inputs.
+MO121687 remains operations-complete at exact canonical landing 8126da9271f0e6aa5089621a7f04cd63d39fe755, digest f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be, canonical evidence 5c9a2b2e5bde2038bbdea8a186fcbcf7ea03640e. MO503885 PR179759 raw GitHub state open/unmerged at unchanged f403620bf1a20a99985b45b44eb518d46e63532a, mergeability null/unknown; the potential merge_commit_sha is not evidence of landing. Exact-head workflow list empty. No repeated compilation or submission.
+
+## Next action and limitations
+No available pinned local Lean runtime or independent high-effort reasoning agent in this executor. The exact original problem still needs a complete upper cap, independent residue/degree/cycle/low-label/port validation, the actual 48 orbit certificates, finite prefix gap closure and the unchanged official root checker. The compact low-label-1 construction potentially improves feasible rows but lower-forest compatibility must be verified afresh. Avoid simply repeating the bounded C42/C50 searches. Checkpoint and release generation9.
