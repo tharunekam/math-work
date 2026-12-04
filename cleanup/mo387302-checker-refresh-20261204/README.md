@@ -1,65 +1,46 @@
-# Verification request for the unchanged MO 387302 disproof
+# Completed checker refresh for the unchanged MO 387302 disproof
 
-This packet prepares one support-repository checker refresh of the existing MO 387302 submission. It does not change the proof, claim the mathematical problem, create another proof submission, or establish a new checker result. The intended support branch is `verification/mo387302-20261204` in `tharunekam/math-work`; the existing canonical submission remains [PR #179310](https://github.com/lefttosolve2/open-math-agents/pull/179310).
+**The support-repository verification run completed successfully on December 4, 2026, at 02:48:41 UTC.** The original canonical checker at `a2f0b95f9b7feb87eed6446e63c19ad63a050344` accepted the unchanged proof from existing upstream [PR #179310](https://github.com/lefttosolve2/open-math-agents/pull/179310). The raw verdict has `polarity: disproof`, theorem `OMA.disproof`, and exact target `type_of% @OMA.S_mo_387302.main`. Its axiom report contains only `propext`, `Classical.choice` and `Quot.sound`. [Completed verification job](https://github.com/tharunekam/math-work/actions/runs/47254016635/job/144776630014) · [Original verdict](artifact/verdict.json) · [Machine result](artifact/result.json)
 
-**Preparation record:** the parent reports that statement-review [PR #74](https://github.com/tharunekam/math-work/pull/74) merged at `4a23b372e04221f2e6b1c184d73e718343901900`, completing support task `OPS63`. The distinct checker-refresh task `OPS65` is claimed at control head `908d5146a9586be6985ade9dc9e5d777980d9e69`, run ID `mo-review-20261204`, generation 1, with recorded lease expiry `2026-12-04T04:05:18.710622Z`. The original `w02` problem ownership is retained. This preparation records no new Lean or checker result; the parent will recheck the live claim and existing PR before publication.
+The official checker exited 0 after 26.464 seconds; the result was logged at 02:48:34.5260099 UTC. Run `47254016635`, attempt 1, checked evidence commit `f94bfd82bcc75fd0e8ff2f18379ed3a2e9a7dc9c`. A separate completed-run auditor returned **PASS** after inspecting the original archive, all input and checker bindings, the installed runtime records, the raw verdict and the job log. This archive preparation did not run Lean again. [Independent result review](independent-result-review.json) · [Original job log](job.log)
+
+This is supporting verification for the existing submission. It preserves the proof and its ownership. Support-repository checker acceptance does not itself establish upstream batch acceptance, merging, community statement approval or novelty sign-off.
 
 ## Exact source and target
 
-The candidate and prerequisite are copied unchanged from the recovered [immutable worker archive](https://github.com/tharunekam/math-work/tree/9cfa3f4cbc42e8423093957b7e927deb4cb5cafb/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean). The archived December 2 official-check receipt is retained at `provenance/20261202-official-receipt.json`. It reports acceptance at checker revision `991d2fd66b0caef1b6b15f7a1b999abd31bd7412`; that historical result is not the proposed refresh's result.
-
 | Input | Bytes | SHA-256 | Git blob |
-| --- | ---: | --- | --- |
-| `inputs/proofs/mo-387302.lean` | 79,798 | `14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13` | `b484307e75f0333c0fa455b5521ba1c58a18b105` |
-| `inputs/statements/mo-387302.lean` | 1,584 | `70519a54c107ab71ef738644650995b3ef3ea69ec6b2ee895488001b4523f76f` | `249eb8342befa0abd40c8dda885e03a842af5fcb` |
+|---|---:|---|---|
+| [Submitted proof](artifact/inputs/proofs/mo-387302.lean) | 79,798 | `14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13` | `b484307e75f0333c0fa455b5521ba1c58a18b105` |
+| [Registered statement](artifact/inputs/statements/mo-387302.lean) | 1,584 | `70519a54c107ab71ef738644650995b3ef3ea69ec6b2ee895488001b4523f76f` | `249eb8342befa0abd40c8dda885e03a842af5fcb` |
 
-The exact target remains `type_of% @OMA.S_mo_387302.main`; the submitted declaration is `OMA.disproof` with **disproof polarity**. It negates the uniform logarithmic estimate for every admissible dimension and real skew-symmetric input. The expected lint identity is copied from the archived MO 387302 verdict, including its `polarity: disproof`, theorem, import, prerequisite, and target.
+These are the same proof and statement bytes as the [December 2 worker archive](https://github.com/tharunekam/math-work/tree/9cfa3f4cbc42e8423093957b7e927deb4cb5cafb/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean). That earlier receipt reported acceptance at checker revision `991d2fd66b0caef1b6b15f7a1b999abd31bd7412`. The result above is the completed December 4 refresh at the newer, explicitly pinned checker. The existing upstream proof head remains the recorded source `093ea227def3252497f8b434ccbda53c6dfd5006`; this archive creates no second proof submission.
 
-The parent observed PR #179310 open at head `093ea227def3252497f8b434ccbda53c6dfd5006` around 02:17 UTC on December 4. The earlier target observation at CONTROL revision 1642 had no target lease, `publish_intent: reconciled_existing`, and existing `w02` ownership; the separate `OPS65` support claim does not transfer that ownership. A bounded inventory of 85 math-work Actions runs found no MO387302/w02 run. These are recorded coordination observations, not a claim that no other session can subsequently start a check. Refresh them before launch. This packet does not edit a target record or worker branch.
+The declaration negates the registered universal logarithmic estimate. Its finite dyadic counterexamples occur in unbounded dimensions and supply the original real skew-symmetry, strict spectral-norm bound, triangularity and matrix-equation assumptions. The separate [source and statement audit](https://github.com/tharunekam/math-work/blob/4a23b372e04221f2e6b1c184d73e718343901900/cleanup/mo-full-target-statement-review-20261204/mo-387302.md), merged through [support PR #74](https://github.com/tharunekam/math-work/pull/74), explains the Euclidean operator norm and the exact theorem scope. That author-team audit is distinct from eligible community statement review.
 
-## Pinned checker and completed source preflight
+## Preserved artifact and integrity bindings
 
-The requested checker is immutable canonical commit `a2f0b95f9b7feb87eed6446e63c19ad63a050344`. At `2026-12-04T02:37:57.081105Z`, the parent completed an ordinary pinned shallow treeless Git fetch and Git-object inspection. The exact receipt is preserved at [provenance/canonical-preflight.json](provenance/canonical-preflight.json).
+The original Actions ZIP is preserved byte-for-byte at [artifact.zip](artifact.zip). Its 36 regular members are also preserved unchanged under [artifact/](artifact/). All 35 entries in the original [SHA256SUMS](artifact/SHA256SUMS) were verified; the checksum file excludes itself. The independent audit matched the ZIP's reported size and digest to the original job log. The [archive receipt](archive-receipt.json) additionally binds every extracted member, the original ZIP, the original job log and the independent review by SHA-256 and Git blob identifiers.
 
-The eleven `trusted_checker_files` expectations were copied unchanged from the recovered W11 request at checker revision `f821b6aec5d23c700cd82c18e23908f4a8f1167e`, preserved at `provenance/w11-template-request.json`. The completed preflight confirms all of the following against the actual requested newer pin:
+| Evidence | Bytes | SHA-256 |
+|---|---:|---|
+| Original ZIP | 48,839 | `482e1e1feb8471c47b4696a72607afd6d6b53fc290fd2fb60a9c056f1808f396` |
+| Raw verdict | 562 | `4cc32d31ffc5bd903fef3b81410b18ae876a636fa5fc3b7f98c61ea0118f1ed1` |
+| Original job log | 45,293 | `389b7546f373ad23d44389526a28118f9ba00ae5be447839a0133f3dfabad71d` |
+| Independent completed-run review | 4,475 | `da4328ce414e5aa7a90a060d69b9012565ecebbf37bdc19822a4d4a90f561a37` |
 
-1. All eleven trusted checker/policy paths have the expected Git blobs.
-2. The current registered statement has the archived statement's exact bytes.
-3. There is no canonical proof at `proofs/mo-387302.lean`.
-4. The canonical catalog still requires formal-conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+The ZIP's Git blob is `c52e5ab6dba1b8a6b216dfde22e07e0798909572`. No original artifact member was rewritten or normalized, including carriage returns in logs. The request's preparation-time wording is retained as original evidence; `result.json` and `verdict.json` record the completed outcome.
 
-The full canonical source inventory also contains exactly one source for the normalized target module: `statements/mo-387302.lean`. The `verification_expectations` flags in `request.json` are now true and bind the receipt's path, timestamp, and SHA-256. This preflight establishes source and catalog identities, not compilation or kernel acceptance at the newer checker. The unmodified driver repeats its source, policy, catalog, and module-collision checks during the run and rejects any mismatch before invoking the official checker. It separately verifies the installed runtime and dependency identities.
+## Verification method and runtime
 
-## Driver, workflow, and runtime provenance
+The original request pinned the candidate and prerequisite bytes, the canonical checker, eleven trusted checker and policy files, and the runtime. The completed canonical source preflight confirmed that the newer checker had the same registered statement, no canonical proof at the submitted path, one source for the normalized target module, and the required Formal Conjectures pin. The verification driver then repeated its checks during the run. The independent completed-run audit confirmed the eleven trusted Git blobs before and after execution, unchanged proof and statement bytes before and after staging, passing official lint, and the accepted exact-target verdict.
 
-`verify.py` is an exact copy of the supplied official verification template, without edits:
+The driver was copied without edits from the verification template: 18,723 bytes, SHA-256 `8408b903d1314c08a8409f139ac04570333fad48241a39368370bf3dfab471c4`, Git blob `19033486cf2d715770470fe9f608583333422ede`. The workflow preserved pinned Actions, read-only repository permissions, exact evidence checkout, credential non-persistence, runtime checks and the original checker invocation. [Archived driver](artifact/verify.py) · [Archived workflow](artifact/workflow.yml) · [Original preparation record at the checked evidence commit](https://github.com/tharunekam/math-work/blob/f94bfd82bcc75fd0e8ff2f18379ed3a2e9a7dc9c/cleanup/mo387302-checker-refresh-20261204/README.md)
 
-- Git blob: `19033486cf2d715770470fe9f608583333422ede`
-- SHA-256: `8408b903d1314c08a8409f139ac04570333fad48241a39368370bf3dfab471c4`
-- Bytes: 18,723
+The checked runtime used:
 
-The archived installer is also copied unchanged:
+- Lean `4.33.1`, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
+- Formal Conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+- Dependency manifest SHA-256 `c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9`.
+- Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, with all nine installed package revisions matching the request before and after the check.
 
-- Git blob: `ab8c346be2d665b2c77a6eba0dc2338c43413a9c`
-- SHA-256: `a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53`
-- Bytes: 9,823
-
-The workflow is adapted only for this branch, target, packet/workflow paths, run names, and pinned checker. It preserves the template's action commit pins, read-only repository permissions, exact evidence checkout, credential non-persistence, runtime installation checks, driver invocation, time limits, concurrency behavior, log preservation, and artifact upload conditions. The workflow runs only for changes to this packet or workflow on `verification/mo387302-20261204` in `tharunekam/math-work`. Publishing that branch with these paths can start the run; no dispatch is required.
-
-The runtime expectations are copied unchanged from the W11 request:
-
-- Formal Conjectures: `9097e2f90e66d2f6244209cb1c07f7120d17ec53`
-- Lean toolchain: `leanprover/lean4:v4.33.1`
-- Lean compiler commit: `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`
-- Dependency manifest SHA-256: `c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9`
-- Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`
-
-The request includes all nine package revisions. The copied installer downloads the official manager and logs its actual version; the compiler and package revisions remain independently pinned and checked. No installer, package acquisition, Lean compilation, or official checker was run during this packet's preparation.
-
-## What a successful refresh must establish
-
-The driver requires the expected proof and prerequisite bytes, unchanged trusted checker files before and after execution, exact installed runtime identities, passing official lint, exit code zero from the unmodified `tools/check.sh`, an accepted raw verdict for the exact declaration/target, and a final nonce-bound axiom report containing only `propext`, `Classical.choice`, and `Quot.sound`. It preserves the original verdict and command logs and produces a checksummed result directory.
-
-Inspect the preserved raw verdict after the run. Confirm `polarity: disproof`, `decl: OMA.S_mo_387302.main`, and `kind: open` as well as the exact fields enforced by the driver. The unmodified template stores these additional expected fields but does not compare each separately in `inspect_lint`; it directly compares the theorem, target, import, prerequisite, proof path/type, problem, and obligation fields. This packet has not changed that behavior.
-
-Archive the raw verdict, result, source/checker/runtime inventories, workflow identity, logs, and checksums before reporting a new result. A successful support-repository run establishes that checker pass at its recorded pin. It does not itself establish upstream batch acceptance, merge, statement-review sign-off, publication priority, or prize eligibility. Any follow-through should attach the new evidence to the existing submission and preserve its ownership.
+The raw lint and verdict also explicitly identify `polarity: disproof`, `decl: OMA.S_mo_387302.main` and `kind: open`. The final nonce-bound axiom marker differs from the December 2 record. The support workflow is limited to `verification/mo387302-20261204`; commits on the archival branch `cleanup/mo387302-checker-refresh-20261204` do not match that workflow's branch filter. Archiving this completed evidence therefore does not request another run of this checker workflow.
