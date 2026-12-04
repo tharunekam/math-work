@@ -175,3 +175,7 @@ A separable exact CRT transform ranks all 17160990 residues, correctly recovers 
 
 ## Full representation count on fixed progressions
 The written proof in `theory/parity-and-distinct-primes` gives the two-term parity means with bounded error, proves the same logarithmic leading constant holds for **distinct prime summands** by removing o(log² X) potentially colliding shifts, and derives a positive proportion with logarithmically many distinct primes via Lee's second moment. Exact enumerations through shift 10^144 find nine repeated sums, each of multiplicity two. Average behavior does not decide the universal claim.
+
+
+## Primality checker for the full-ranking follow-up
+The 512-lift search checks 173646 integers from the frozen plan, authenticates every reported distinct prime in a separate implementation and fully counts deterministic samples and all subthreshold cases. Results pending.
