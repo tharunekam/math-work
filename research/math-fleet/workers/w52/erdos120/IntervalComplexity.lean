@@ -46,7 +46,8 @@ theorem translation_length_le {k m : ℕ} {s L R : ℝ} (hs : 0 ≤ s)
         rw [ENNReal.ofReal_sum_of_nonneg (fun j _ => widths i j)]
         apply Finset.sum_congr rfl
         intro j _
-        rw [D, Real.volume_Icc]
+        change volume (Icc (l j - s * v i) (r j - s * u i)) = _
+        rw [Real.volume_Icc]
         congr 1
         ring
   have hreal := (ENNReal.ofReal_le_ofReal_iff

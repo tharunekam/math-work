@@ -1,4 +1,8 @@
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+public section
 
 open Filter Topology
 
@@ -21,7 +25,7 @@ theorem arbitrarily_small_ratio_after_reindex {a : ℕ → ℝ}
     | succ d ih =>
       by_contra! hcross
       have hhi : a (g (K + d + 1)) ≤ a (n + 1) :=
-        hanti (by simpa [Nat.succ_eq_add_one] using hcross)
+        hanti (by simpa only [Nat.add_assoc] using (Nat.succ_le_of_lt hcross))
       have hlo : a n ≤ a (g (K + d)) := hanti ih
       have hstep := (le_div_iff₀ (hpos (g (K + d)))).mp (h (K + d) (by omega))
       exact (not_lt_of_ge hstep)
