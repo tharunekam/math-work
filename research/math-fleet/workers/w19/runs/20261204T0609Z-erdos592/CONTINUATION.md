@@ -240,6 +240,10 @@ At dacc5d967838cabf1570ea26d68a392c2cde5948, Lean jointly imported 253 precompil
 
 `W19ExactFinish.finishExact` closes all three original pair-game payoffs for arbitrary fixed records at a valid C finish, including a live AB tail. `W19ExactFinishRegression` reaches that case on the concrete 33-move original root history with clocks (13,17,17) and unread A/B marks. `W19ObstructionRanks.late_high` proves that any well-founded counterexample obstruction has arbitrarily high finite ordinal ranks even at independent sets of exact order type ω in arbitrarily late physical rows. The actual new operations claim was acquired with the official planner at e839e333d96322aab1e412e1b0d2af6b1ccd3001. All eleven tracked inputs still matched at upstream 326744c66d19f2a8760e5a7160f4ff06480fca5e. The global clock induction, the unrestricted shape analysis and the original theorem remain open.
 
+## Each of the three event owners preserves the other pair
+
+`W19ExactEmissions.emitA`, `emitB`, and `emitC` verify a fresh or resumed local action with both endpoint mask bits checked, returning the real pair wins while preserving the third game. Four declaration audits passed. The scientific worker has resumed under operations generation 3. Work on the five-event fixture continues.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
