@@ -38,3 +38,22 @@ For every countable δ the same module proves that the open interval
 has a trailing-four exponent, and every other β is already negative by
 pinning. All these statements have separate native builds and axiom
 receipts; see the [range audit](verification/W19SuffixRegion/audit-summary.json).
+
+## Three successor steps following a positive prefix
+
+[W19ThreeOuterNegative.negative](lean/W19ThreeOuterNegative.lean)
+proves the negative relation at β=ω^(δ+3) for **positive** countable δ in
+every universe. For example δ=ω gives β=ω^(ω+3), not previously obtained
+from γ=δ′+4. A recursively defined well-founded tree represents the
+bottom countable ordinal in the order of its finite leaf paths. Even when
+those paths have unbounded lengths, any sufficiently large set of actual
+leaves supplies a sequence of positions whose labels can exceed any
+prescribed finite bounds. Three outer word layers then supply the fixed
+graph witness. See the [representation](lean/W19PrefixRepresentation.lean),
+[extraction](lean/W19PrefixPrograms.lean), and
+[final axiom receipt](verification/W19ThreeOuterNegative/audit-summary.json).
+
+As a consequence, the negative interval for positive countable δ includes
+its lower endpoint: ω^(δ+3) ≤ β < ω^(δ+ω) for countable β.
+[W19ThreeOuterRegion](lean/W19ThreeOuterRegion.lean) also checks the example
+δ=ω directly. No conclusion at β=ω³ or the upper endpoint follows.

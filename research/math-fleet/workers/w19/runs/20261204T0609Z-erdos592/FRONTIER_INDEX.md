@@ -11,6 +11,7 @@ receipt is an official checker result for the full target.
 |---|---|---|
 | All countable β below ω³ | R(β) exactly for β ∈ {0,1,2,ω,ω²} | [W19InitialRange.iff_before_first_open](lean/W19InitialRange.lean) |
 | Countable β < ω^ω, except β=ω³ | Positive exponents are exactly 0,1,2,ω,ω² on this entire punctured initial range | [W19SuffixRegion.iff_before_omega_omega_except_three](lean/W19SuffixRegion.lean) |
+| Positive countable δ, countable β with ω^(δ+3) ≤ β < ω^(δ+ω) | R(β) is false including the lower endpoint | [W19ThreeOuterRegion.negative_band](lean/W19ThreeOuterRegion.lean) |
 | Countable δ and β with ω^(δ+3) < β < ω^(δ+ω) | R(β) is false throughout the open interval | [W19SuffixRegion.negative_band](lean/W19SuffixRegion.lean) |
 | Countable β < ω⁵, except β=ω³ | R(β) exactly for β ∈ {0,1,2,ω,ω²} on this punctured range | [W19RangeFive.iff_below_five_except_three](lean/W19RangeFive.lean) |
 | β=ω^(δ+4), for countable δ; in particular all finite n≥4 in β=ω^n | R(β) is false. Four outer word layers over a countable coded alphabet carry the explicit countergraph | [W19SuffixNegative.negative_lift and finite_negative](lean/W19SuffixNegative.lean) |

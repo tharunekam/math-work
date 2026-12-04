@@ -1,0 +1,3 @@
+import W19ThreeOuterRegion
+#print axioms W19ThreeOuterRegion.negative_band
+#print axioms W19ThreeOuterRegion.first_new
