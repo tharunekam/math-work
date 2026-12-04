@@ -550,6 +550,12 @@ A standalone checker independently decodes three nested physical words, includin
 
 The cumulative-clock specialization to genuine raw three-level words is now frozen and audited, following the independent vertexwise and absolute-clock modules. Together their 17 native axiom reports pass, and the companion independent reconstruction confirms all 81 concrete triangles for direct target-height quotients. The physical quotient test and these Lean projection theorems check different constructions.
 
+## Seventh cut layer with one fresh individually verified residual
+
+The successor inventory enumerates exactly the 177,147 height pairs with six left and five right gaps, corresponding to seven left and six right cuts. The first analytic matches partition these pairs as 117,884 S, 25,295 U and 26,310 from the two adjacent tests combined, leaving 7,658. Applying the listed existing certificates covers seven more flat-one, 65 flat-two and two shared-opening cases, leaving 7,584. A newly verified 29-event physical schedule covers X=111131, Y=21112. Its exact records are [2,0,4,0,1] and [1,2,0,3,0]. Thus 7,583 pairs remain outside the listed coverage, and the uniform eight/seven theorem has not been established. The arithmetic inventory is executable; the new physical certificate, triangle consequence, records and failure of the older recognizers are separately audited by Lean.
+
+At immutable 88c3edd1 all 2,052 helper declaration reports passed jointly; newer work has its own receipts. The ten-root clean-from-source hosted request includes the original-universe ordered half-graph and cut-matrix criteria, first-open same-edge T, clock-dependent projection obstruction, seventh-layer case, and infinite mixed prefix family. The full original target still has two open placeholders and no upstream submission.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
