@@ -30,7 +30,7 @@ theorem read_same (p : Array Nat) {lo hi r cap : Nat} (hne : lo ≠ hi)
     have h1 := point_same_run p hne hc (hw h (.head _)) hit
     change (pairStep p lo hi (codeAt r hit) (ownerAt lo hi r) h).bind _ = _
     rw [h1]
-    simpa [List.any_cons,Bool.or_assoc] using ih (fun x hx => hw x (.tail _ hx)) (hit || h == cap)
+    simpa [runWord,List.any_cons,Bool.or_assoc] using ih (fun x hx => hw x (.tail _ hx)) (hit || h == cap)
 
 def afterRuns : Nat → Nat
   | 0 => 0
@@ -40,7 +40,7 @@ theorem open_new_run (p : Array Nat) {lo hi r h cap : Nat} (hne : lo ≠ hi)
     (hc : p[r]? = some cap) (hh : h ≤ cap) :
     pairStep p lo hi (afterRuns r) (ownerAt lo hi r) h = some (codeAt r (h == cap)) := by
   cases r with
-  | zero => simpa only [afterRuns,ownerAt,Nat.zero_mod,if_pos rfl] using point_first_run p (hi:=hi) hc hh
+  | zero => simpa [afterRuns,ownerAt] using point_first_run p (hi:=hi) hc hh
   | succ r => exact point_next_run p hne hc hh
 
 theorem read_full_run (p : Array Nat) {lo hi r cap : Nat} (hne : lo ≠ hi)
@@ -57,7 +57,7 @@ theorem read_full_run (p : Array Nat) {lo hi r cap : Nat} (hne : lo ≠ hi)
       · simp [e]
       · have he : w.any (· == cap) = true := List.any_eq_true.mpr ⟨cap,e,by simp⟩
         simp [he]
-    simpa only [lastHit,afterRuns,Option.bind_some] using
+    simpa only [runWord,lastHit,afterRuns,Option.bind_some] using
       read_same p hne hc w (fun x hx => hw x (.tail _ hx)) (h == cap)
 
 /-- Exact nonempty runs in order. Membership of the cap ensures every

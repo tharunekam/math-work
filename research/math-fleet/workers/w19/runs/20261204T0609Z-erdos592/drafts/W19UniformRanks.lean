@@ -6,6 +6,7 @@ proofs/Erdos591.erdos_591.lean. The cofinal-neighborhood specialization below
 targets all countable principal limit exponents, including the mixed family.
 -/
 import W19PrincipalPartition
+import Mathlib.SetTheory.Ordinal.Principal
 
 namespace W19UniformRanks
 open Ordinal Set W19PrincipalPartition

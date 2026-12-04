@@ -1,0 +1,70 @@
+# What is proved for the canonical Erdős 592 target
+
+For countable β write R(β) for the actual registered proposition
+OrdinalCardinalRamsey (ω^β) (ω^β) 3. The worker's status is IN_PROGRESS.
+Target.lean still has its two explicit research placeholders. No local helper
+receipt is an official checker result for the full target.
+
+## Results that can be used directly
+
+| Hypothesis | Conclusion | Exact checked declaration |
+|---|---|---|
+| β < 3 | R(β) | [W19Specker.countable_ClassA_positive](lean/W19Specker.lean) |
+| β ≥ 3, β countable and not additively principal | Not R(β) | [W19ClassBNegative.countable_ClassB_negative](lean/W19ClassBNegative.lean) |
+| Same hypotheses | ω^β pins ω³ (in the full-suborder/image sense) | [W19ClassBNegative.countable_ClassB_pins_cube](lean/W19ClassBNegative.lean) |
+| Three expanded CNF summands | Exact representation with a ≥ b ≥ c, including repeated or unequal terms | [W19ThreeSummands.countable_ClassD_iff_three_summands](lean/W19ThreeSummands.lean) |
+| All countable three-summand exponents | Their uniform positive conjecture is equivalent to the three-variable canonical statement at threeBlocks(a,b,c) | [W19TransfiniteLayers.all_three_iff](lean/W19TransfiniteLayers.lean) |
+| Arbitrary positive bounded profiles and independent pair sizes, with X_AB[0]=max(X_AC) | One actual finite event word simultaneously attains all six profiles and its clocks are legal | [W19NestFirst.certificate and W19NestFirst.sound](lean/W19NestFirst.lean) |
+| Same three pair profiles with first heights Y followed by t | A certificate works for every positive bounded variable word Y | [W19AlignedRounds.aligned_sound](lean/W19AlignedGeometry.lean) |
+| Concrete four-level profile in [FOUR_RUN_OBSTRUCTION.md](finite-model/FOUR_RUN_OBSTRUCTION.md) | No shared word of any finite length drives all three maximum-run automata to acceptance | [W19FourRunCertificate.no_accepting_stream](lean/W19FourRunCertificate.lean) |
+| Finite list of neighborhoods in a genuine triangle-free graph with no independent copy of its whole principal type | Removing the list from any full suborder leaves its order type unchanged | [W19NeighborhoodPruning.full_avoid](lean/W19NeighborhoodPruning.lean) |
+
+These results have different scopes: the first two decide values of R; the
+pinning map explains the negative case and the ordinal equivalences identify the mathematical family; the game and pattern results
+give ingredients. In particular no finite event certificate alone quantifies
+over winning adaptive strategies.
+
+## Remaining mathematical work
+
+1. The first open β is ω³. The open family comprises β=ω^γ with
+   γ=ω^a+ω^b+ω^c, a ≥ b ≥ c. The ordered graph itself has type ω^β.
+   A result only for a=b=c=0 does not classify the mixed cases.
+2. For the historically positive one-/two-summand range and negative
+   four-or-more range, identify/prove the general canonical Lean
+   prerequisites. Individual 590/591 accepted proofs are examples, not a
+   theorem over arbitrary a,b,c. See [INITIAL_RANGE_SOURCES.md](INITIAL_RANGE_SOURCES.md). The latest
+   native receipts, not an accepted source's previous build, control the
+   status of each port here.
+3. For the four-level obstruction, show unavoidability in the actual full
+   ordinal subcopy with the correct interpretation of tree levels. An
+   unrestricted statement about large lexicographic word families is false.
+   [FREEDOM_LEMMA_REVIEW.md](FREEDOM_LEMMA_REVIEW.md) separates the fixed-length bounded-fiber witness
+   from the unrestricted prefix-free coding, and [BOUNDED_FREEDOM_PLAN.md](BOUNDED_FREEDOM_PLAN.md)
+   proposes strictly smaller branching thresholds. Neither counterexample
+   refutes the partition relation in the publication.
+4. For the three-level positive direction, connect a winning graph strategy
+   to compatible physical moves before all future quotas are disclosed.
+   The flat-signature theorem is static. The nonflat family in
+   [INDEPENDENT_LATE_QUOTAS.md](finite-model/INDEPENDENT_LATE_QUOTAS.md) has a causal constructive triangle for that
+   particular shape, allowing three independent late parameters. General
+   shapes, earlier irreversible selector decisions and mixed transfinite
+   layers are not covered.
+5. For a negative direction, exhibit a graph that is both triangle-free
+   and unavoidable in every full copy. A payoff with unbounded late choices,
+   a graph with all neighborhoods bounded, or an example with small
+   independent sets does not suffice separately.
+
+## Verification and replay
+
+The run's lean/ directory contains verified helper sources and accompanying
+Audit modules; verification/<module>/ contains source hashes, the original
+compiler output, exact pins and exit codes. Independently checked actual-game
+modules under finite-model/ have per-module receipts and replay scripts.
+Drafts are deliberately separate. A newer checked copy in lean/ supersedes
+the old draft snapshot. For changing work, read the latest worker STATE.json
+and the newest section of CONTINUATION.md before replaying a proof search.
+
+Before any publication, fetch current upstream main and checker pins, verify
+the resolved genuine answer and exact original theorem with the unchanged
+official checker, and keep all worker research artifacts off the submission
+branch. Only that step can justify marking the full target ready.

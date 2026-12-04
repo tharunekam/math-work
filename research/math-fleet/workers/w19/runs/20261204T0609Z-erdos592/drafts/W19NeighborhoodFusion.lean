@@ -14,6 +14,7 @@ theorem bounded_prefix_small (z : V) : typeLT (Set.Iic z) < typeLT V := by
   rw [Ordinal.type_Iio_lt] at h
   exact h.trans_lt (typein_lt_type _ _)
 
+omit [NoMaxOrder V] in
 theorem block_cut {θ : Ordinal.{u}} (T : Set V) (hT : θ < typeLT T) :
     ∃ y ∈ T, θ ≤ typeLT (T ∩ Set.Iio y : Set V) := by
   obtain ⟨q,hq⟩ := typein_surj ((· < ·) : T → T → Prop) hT

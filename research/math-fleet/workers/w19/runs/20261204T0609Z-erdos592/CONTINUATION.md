@@ -138,6 +138,14 @@ W19PhysicalTrace proves that the actual one-endpoint script can separate adminis
 
 W19NestSlackGeometry has passed: it handles the extra physical gap that can realize a strict dominating host. The new static slack clock and final assembly are separate. W19WordProjection, W19BoundedFreedom and W19NaturalFreedom are working sources for the run-word semantic bridge and for a replacement extraction proof; do not treat them as verified before their receipts.
 
+## Proof map and lower-memory replay
+
+FRONTIER_INDEX.md links the exact checked theorem names and separates classified exponents from game, geometry and graph prerequisites. W19FreedomBounds verifies ten ordinal-arithmetic statements supporting bounded branching instead of the false unrestricted freedom threshold. W19NestSlackClocks has passed four audits for the separate terminal cut. FIRST_RUN_EXTRACTION.md develops a different potential proof for the four-level negative case: retained first leaves of noninitial owner runs are not the earlier run-maximum labels. Its reversal, extraction, boundary padding and canonical ordered-graph translation must be checked under that exact convention.
+
+The direct 3,442-line Chang port against the full FormalConjecturesUtil umbrella ended with OS exit -9 and empty output; that is not a successful Lean receipt and the downstream 591 port did not run in that chain. The original full source remains in the earlier draft snapshots. The split source package now follows the six original mathematical sections, preserves the proof bodies, makes previously file-private declarations visible within their namespace, and checks them one module at a time with narrow imports. It is a development package until all six modules, their audits, and the final corollary have passed. No initial-interval acceptance is claimed prematurely.
+
+The countable fusion source reached a native build with only an unused-domain linter warning, and is being rerun cleanly. The uniform-rank proof is being rebuilt with the explicit ordinal-principality import. Await both independent receipts before using the combined graph normal form.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
