@@ -140,6 +140,38 @@ class AgentClaimsTests(unittest.TestCase):
         self.assertEqual("complete", result["phase"])
 
 
+    def test_legacy_acceptance_allows_only_followthrough_of_a_submitted_proof(self):
+        target = "Erdos1052.erdos_1052.R1.H2"
+        task = {"track": "lefttosolve", "task": target}
+        digest = "c" * 64
+        raw = self.apply(**task)["content"].encode()
+        ready = self.apply(raw, **task, op="ready", generation=1, checkpoint=CHECKPOINT,
+                           proof_sha256=digest)["content"].encode()
+        claimed = self.apply(ready, **task)["content"].encode()
+        submitted = self.apply(
+            claimed, **task, op="submit", generation=2,
+            url="https://lefttosolve.com/api/submissions/" + "d" * 24,
+        )["content"].encode()
+        legacy = json.dumps({"targets": {target: {"record": {"stage": "accepted"}}}}).encode()
+
+        def reconcile(state, **fields):
+            action = {**self.action, **task, **fields}
+            return plan(state, action, HEAD, git_blob(state), legacy_raw=legacy,
+                        legacy_head=HEAD, legacy_blob=git_blob(legacy))
+
+        self.assertEqual("legacy_accepted", reconcile(self.state)["status"])
+        held = reconcile(submitted)
+        self.assertEqual("claim", held["status"])
+        claimed = held["content"].encode()
+        self.assertEqual("legacy_accepted", reconcile(claimed, op="rework", generation=3)["status"])
+        merge = "e" * 40
+        evidence = {"op": "complete", "generation": 3, "merge_commit": merge,
+                    "url": f"https://github.com/lefttosolve2/open-math-agents/commit/{merge}"}
+        with self.assertRaisesRegex(ValueError, "verified source"):
+            reconcile(claimed, **evidence, proof_sha256="f" * 64)
+        result = reconcile(claimed, **evidence, proof_sha256=digest)
+        self.assertEqual("complete", result["phase"])
+
     def test_claim_next_takes_the_ready_handoff_first(self):
         raw = self.apply()["content"].encode()
         raw = self.apply(raw, op="release", generation=1)["content"].encode()

@@ -44,7 +44,7 @@ python3 tools/agent_claims.py --state CONTROL.json --action action.json \
   --head "$observed_head" --blob "$observed_blob"
 ```
 
-For Left to Solve, add `--legacy-state`, `--legacy-head`, and `--legacy-blob` for the old control snapshot. A `legacy_owned` response means help the live owner or choose earlier work that can be claimed. `finish_existing_work` and `support_active` return work to pick up. A connector-only chat can use local code execution to plan from downloaded bytes. A chat with read access can check sources, prepare a proof or review, and give the exact artifacts to an authenticated owner.
+For Left to Solve, add `--legacy-state`, `--legacy-head`, and `--legacy-blob` for the old control snapshot. A previously submitted result can be reconciled after the earlier registry records acceptance. Use an exact claim and complete it with the canonical merge and recorded proof digest. A `legacy_owned` response means help the live owner or choose earlier work that can be claimed. `finish_existing_work` and `support_active` return work to pick up. A connector-only chat can use local code execution to plan from downloaded bytes. A chat with read access can check sources, prepare a proof or review, and give the exact artifacts to an authenticated owner.
 
 ## Deliver the result
 
