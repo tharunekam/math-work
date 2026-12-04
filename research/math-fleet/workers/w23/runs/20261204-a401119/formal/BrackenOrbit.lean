@@ -79,8 +79,10 @@ theorem bl_orbit_ne_mersenne_inverse {k : ℕ} (hk : 3 ≤ k) (ho : Odd k) :
     exact he
   have hh := hsh.symm.mul_left d
   rw [show d*(2^t*mersenneInverse n d)=2^t*(d*mersenneInverse n d) by ring] at hh
-  exact bl_square_not_power hk t (hh.trans (by simpa only [mul_one] using
-    (mersenne_inverse_spec hcop).mul_left (2^t)))
+  have hmul := (mersenne_inverse_spec hcop).mul_left (2^t)
+  have hmul' : Nat.ModEq (2^n-1) (2^t*(d*mersenneInverse n d)) (2^t) := by
+    simpa only [mul_one] using hmul
+  exact bl_square_not_power hk t (hh.trans hmul')
 
 theorem bl_orbit_ne_ordinary_inverse {k : ℕ} (hk : 3 ≤ k) :
     orbit (4*k) (blExponent k) ≠ orbit (4*k) (2^(4*k)-2) := by
