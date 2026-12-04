@@ -1,0 +1,22 @@
+{
+  "status": "INCONCLUSIVE_RUNTIME_TIMEOUT",
+  "observed_at": "2026-12-04T06:39:29.928584+00:00",
+  "tool_session_id": 58617,
+  "tool_session_exit_code": 1,
+  "command": [
+    "flock",
+    "/workspace/scratch/c7d3a459ceaa/lean-project/.runtime/research-compile.lock",
+    "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/lean",
+    "-j1",
+    "--stdin"
+  ],
+  "stdin_sha256": "a2be1b0b45c9e30dfb39695dd248423e39ad18952d7b60e38860d3b4bed7ac53",
+  "cwd": "/workspace/scratch/c7d3a459ceaa/lean-project",
+  "timeout_seconds": 600,
+  "compiler_exit_code": null,
+  "lean_stdout": null,
+  "lean_stderr": null,
+  "queue_and_compile_time_distinguished": false,
+  "exception": "subprocess.TimeoutExpired: flock ... lean -j1 --stdin timed out after 600 seconds",
+  "note": "The wrapper did not reach receipt capture. No Lean verdict was obtained; source correctness cannot be inferred. No unrelated worker was terminated. Subsequent wrapper acquires fcntl.flock in its Python parent, logs acquisition, and scopes timeout cleanup to its own Lean process group."
+}

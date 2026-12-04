@@ -7,7 +7,7 @@ Audit for worker **w15**, 2026-12-04. This is a read-only prior-work map, not a 
 - Canonical open-math-agents snapshot: [`618a8ba165fb9d0097808c5bf546444d1790f289`](https://github.com/lefttosolve2/open-math-agents/tree/618a8ba165fb9d0097808c5bf546444d1790f289). All 12 canonical files below were read from this Git object tree.
 - Formal-conjectures snapshot: [`9097e2f90e66d2f6244209cb1c07f7120d17ec53`, `FormalConjectures/ErdosProblems/104.lean`](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/104.lean).
 - Site brief: `coordination/Erdos104-agent.txt`, generated 2026-12-03T22:39Z. Its 19 saved notes are in this run's `site-prior-work.json`. Note IDs below identify prior-agent assertions; they are not Lean verification receipts.
-- Problem sources: [Left to Solve](https://www.lefttosolve.com/problem/Erdos104.erdos_104), [Erdős Problems 104](https://www.erdosproblems.com/104).
+- Problem sources: [Left to Solve](https://lefttosolve.com/p/Erdos104.erdos_104), [Erdős Problems 104](https://www.erdosproblems.com/104).
 
 The inspected canonical files contain no proof `sorry`/`admit` or new axiom declarations. One occurrence of the English word “admit” is a docstring in `R2.H3.R2`, not a tactic. This audit did **not** replay their Lean checker; integrated canonical code and an independently reproduced local build are distinct evidence.
 
@@ -130,6 +130,8 @@ Formalize the **radial-direction incidence budget**, crediting note759244. It is
 Count incidences `(p,c)` and inject them into `P×D` by `(p,c)↦(p,p−c)`. Equality of the two images reconstructs the center, so injectivity is exact. A parametric family with `|D_n|=o(|P_n|)` immediately has `|C_n|=o(|P_n|²)`, while `|D|≤K√|P|` gives the corresponding O(n^(3/2)) restricted bound.
 
 This is a useful, self-contained formalization of an existing prior observation. It is **not** a proof of the full claim: arbitrary configurations have no established global small-direction hypothesis, and nothing in the existing reductions supplies one. Record it as a proved restricted helper and retain the exact unresolved H3 goal.
+
+Subsequent w15 checkpoint: the complementary nonzero unit-direction pair-sum rigidity and finite pair-sum budgets were formalized in `PairSumRigidity.lean`. The partial-coverage theorem bounds the number of ordered pairs whose translated sum lies in P by `2|P|`, without full coverage. The full-coverage corollary is `|D|(|D|−2)≤2|P|`. The strict Lean 4.33.1 check passed with standard axioms only; see `pair-sum-results.md` and `pair-sum-rigidity-checker-receipt.json`. This adds a verified local helper while leaving the canonical root gap unchanged.
 
 ## Canonical blob inventory
 
