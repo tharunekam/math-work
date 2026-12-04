@@ -562,6 +562,104 @@ theorem base5_weighted_energies (w : V → ℝ) :
 
 end MathFleetVegaStructure
 
+namespace MathFleetVegaStructure
+
+noncomputable def deficit340025 (w : V → ℝ) (i : Fin 16) : ℝ :=
+  match i.val with
+  | 0 => (20000 / 1631) * (13601 / 40000 - degree w (L 0))
+  | 1 => (60000 / 1631) * (13601 / 40000 - degree w (L 1))
+  | 2 => (60000 / 1631) * (13601 / 40000 - degree w (L 2))
+  | 3 => (60000 / 1631) * (13601 / 40000 - degree w (L 3))
+  | 4 => (60000 / 1631) * (13601 / 40000 - degree w (L 4))
+  | 5 => (20000 / 1631) * (13601 / 40000 - degree w (L 5))
+  | 6 => (60000 / 1631) * (13601 / 40000 - degree w (L 6))
+  | 7 => (60000 / 1631) * (13601 / 40000 - degree w (L 7))
+  | 8 => (140000 / 1631) * (13601 / 40000 - degree w (R 0))
+  | 9 => (140000 / 1631) * (13601 / 40000 - degree w (R 1))
+  | 10 => (120000 / 1631) * (13601 / 40000 - degree w (R 2))
+  | 11 => (140000 / 1631) * (13601 / 40000 - degree w (R 3))
+  | 12 => (140000 / 1631) * (13601 / 40000 - degree w (R 4))
+  | 13 => (120000 / 1631) * (13601 / 40000 - degree w (R 5))
+  | 14 => (20000 / 1631) * (13601 / 40000 - degree w (R 6))
+  | 15 => (20000 / 1631) * (13601 / 40000 - degree w (R 7))
+  | _ => 0
+
+theorem deficit340025_nonneg (w : V → ℝ)
+    (hd : ∀ v : V, degree w v ≤ 13601 / 40000) :
+    ∀ i, 0 ≤ deficit340025 w i := by
+  intro i
+  fin_cases i
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 0)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 1)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 2)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 3)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 4)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 5)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 6)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 7)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 0)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 1)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 2)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 3)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 4)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 5)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 6)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 7)]
+
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_sum (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    (∑ i : Fin 16, deficit340025 w i) = 1 := by
+  rw [sum_fin16]
+  norm_num [deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxHeartbeats 4000000 in
+theorem degree340025_slot_bound (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1)
+    (hd : ∀ v : V, degree w v ≤ 13601 / 40000) :
+    3187 / 20000 ≤ w (R 2) + w (R 5) := by
+  have h0 := hd (L 0)
+  have h1 := hd (L 1)
+  have h2 := hd (L 2)
+  have h3 := hd (L 3)
+  have h4 := hd (L 4)
+  have h5 := hd (L 5)
+  have h6 := hd (L 6)
+  have h7 := hd (L 7)
+  have h8 := hd (R 0)
+  have h9 := hd (R 1)
+  have h10 := hd (R 2)
+  have h11 := hd (R 3)
+  have h12 := hd (R 4)
+  have h13 := hd (R 5)
+  have h14 := hd (R 6)
+  have h15 := hd (R 7)
+  simp only [degree, sum_V, L, R] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  rw [sum_V] at hw_sum
+  dsimp [R]
+  linarith only [hw_sum, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15]
+
+end MathFleetVegaStructure
+
 
 namespace MathFleetVegaDegree34
 
@@ -1096,3 +1194,353 @@ theorem degree34_sparse_mask (w : V → ℝ)
       (by linarith only [hc5]) h5 hE1 hE2 hE3 hE4
 
 end MathFleetVegaStructure
+
+namespace MathFleetVegaDegree34
+
+def outside (i : V) : ℤ := if i = 0 ∨ i = 5 then 0 else 1
+
+def symInt (c : V → V → V → ℤ) (i j k : V) : ℤ :=
+  c i j k + c i k j + c j i k + c j k i + c k i j + c k j i
+
+def stabilityCorrected (i j k : V) : ℤ :=
+  corrected i j k - 1206576 * outside i -
+    1206576 * diff i * diff j * outside k
+
+def newW8 (i : V) : ℤ := 1631 * W8 i - 3675
+def newW9 (i : V) : ℤ := 1631 * W9 i - 3675
+def newW10 (i : V) : ℤ := 1631 * W10 i - 3150
+def newW11 (i : V) : ℤ := 1631 * W11 i - 3675
+def newW12 (i : V) : ℤ := 1631 * W12 i - 3675
+def newW13 (i : V) : ℤ := 1631 * W13 i - 3150
+
+def newW (i j : V) : ℤ :=
+  match i.val with
+  | 8 => newW8 j
+  | 9 => newW9 j
+  | 10 => newW10 j
+  | 11 => newW11 j
+  | 12 => newW12 j
+  | 13 => newW13 j
+  | _ => 0
+
+def newA (i : V) : ℤ := 537516 + if i = 0 then 274008 else 0
+def newB (i : V) : ℤ := 537516 + if i = 5 then 274008 else 0
+def newR (i : V) : ℤ := newW10 i + newW13 i
+
+def newTensor (i j k : V) : ℤ :=
+  225792000000 * newR i -
+    newA i * (newW10 j * newW11 k + newW13 j * newW8 k) -
+    newB i * (newW10 j * newW9 k + newW13 j * newW12 k)
+
+def perturbTensor (i j k : V) : ℤ :=
+  newTensor i j k - 4096000000 * tensor i j k + 237081600000000
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 16000000 in
+theorem stability_sym_nonneg : ∀ i j k : V, 0 ≤ symInt stabilityCorrected i j k := by
+  decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 16000000 in
+theorem perturb_sym_nonneg : ∀ i j k : V, 0 ≤ symInt perturbTensor i j k := by
+  decide
+
+theorem outside_nonneg : ∀ i : V, 0 ≤ outside i := by decide
+
+theorem ell_points_lower : ∀ i : V,
+    (if i = 0 then (1778112 : ℤ) else 0) +
+      (if i = 5 then (1778112 : ℤ) else 0) ≤ ell i := by decide
+
+theorem cubic_int_nonneg_of_sym (c : V → V → V → ℤ) (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hc : ∀ i j k, 0 ≤ symInt c i j k) :
+    0 ≤ cubic (fun i j k => (c i j k : ℝ)) p := by
+  have hs : 0 ≤ cubic (fun i j k => (symInt c i j k : ℝ)) p := by
+    refine cubic_nonneg _ _ ?_ hp
+    intro i j k
+    exact_mod_cast hc i j k
+  have heq : (fun i j k => (symInt c i j k : ℝ)) =
+      symReal (fun i j k => (c i j k : ℝ)) := by
+    funext i j k
+    simp only [symInt, symReal, Int.cast_add]
+  rw [heq, cubic_sym] at hs
+  linarith
+
+theorem cubic_scale {ι : Type*} [Fintype ι]
+    (c : ι → ι → ι → ℝ) (p : ι → ℝ) (a : ℝ) :
+    cubic (fun i j k => a * c i j k) p = a * cubic c p := by
+  unfold cubic
+  simp only [mul_assoc, ← Finset.mul_sum]
+
+theorem cubic_constant {ι : Type*} [Fintype ι] (p : ι → ℝ) (a : ℝ) :
+    cubic (fun _ _ _ => a) p = a * (∑ i, p i) ^ 3 := by
+  have h := cubic_separable (fun _ : ι => a) (fun _ => 1) (fun _ => 1) p
+  simp only [mul_one, one_mul] at h
+  rw [← Finset.mul_sum] at h
+  rw [h]
+  ring
+
+theorem linear_outside (p : V → ℝ) :
+    linear p outside = (∑ i, p i) - p 0 - p 5 := by
+  calc
+    linear p outside =
+        ∑ i, ((1 : ℝ) - (if i = 0 then 1 else 0) -
+          (if i = 5 then 1 else 0)) * p i := by
+      unfold linear
+      apply Finset.sum_congr rfl
+      intro i hi
+      by_cases h0 : i = 0
+      · subst i
+        norm_num [outside]
+      · by_cases h5 : i = 5
+        · subst i
+          norm_num [outside]
+        · norm_num [outside, h0, h5]
+    _ = (∑ i, p i) - p 0 - p 5 := by
+      simp [sub_mul, Finset.sum_sub_distrib, ite_mul]
+
+theorem linear_diff (p : V → ℝ) :
+    linear p diff = p 0 - p 5 := by
+  calc
+    linear p diff =
+        ∑ i, ((if i = 0 then (1 : ℝ) else 0) -
+          (if i = 5 then (1 : ℝ) else 0)) * p i := by
+      unfold linear
+      apply Finset.sum_congr rfl
+      intro i hi
+      by_cases h0 : i = 0 <;> by_cases h5 : i = 5 <;> norm_num [diff, h0, h5]
+    _ = p 0 - p 5 := by
+      simp [sub_mul, Finset.sum_sub_distrib, ite_mul]
+
+theorem linear_ell_lower (p : V → ℝ) (hp : ∀ i, 0 ≤ p i) :
+    1778112 * (p 0 + p 5) ≤ linear p ell := by
+  have hle : (∑ i, ((if i = 0 then (1778112 : ℝ) else 0) +
+      (if i = 5 then (1778112 : ℝ) else 0)) * p i) ≤ linear p ell := by
+    unfold linear
+    apply Finset.sum_le_sum
+    intro i hi
+    apply mul_le_mul_of_nonneg_right _ (hp i)
+    exact_mod_cast ell_points_lower i
+  simpa [add_mul, Finset.sum_add_distrib, ite_mul, mul_add] using hle
+
+theorem tensor_cubic_stability (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hsum : (∑ i, p i) = 1) :
+    1206576 * (1 - p 0 - p 5) +
+      1778112 * (p 0 + p 5) * (p 0 - p 5) ^ 2 ≤
+        cubic (fun i j k => (tensor i j k : ℝ)) p := by
+  have hc := cubic_int_nonneg_of_sym stabilityCorrected p hp stability_sym_nonneg
+  have ht : 0 ≤ linear p outside := by
+    unfold linear
+    apply Finset.sum_nonneg
+    intro i hi
+    exact mul_nonneg (by exact_mod_cast outside_nonneg i) (hp i)
+  rw [linear_outside, hsum] at ht
+  have hell := linear_ell_lower p hp
+  have hellprod := mul_le_mul_of_nonneg_left hell (sq_nonneg (p 0 - p 5))
+  have hextra := mul_nonneg (sq_nonneg (p 0 - p 5)) ht
+  have hfun : (fun i j k => (stabilityCorrected i j k : ℝ)) =
+      fun i j k => (tensor i j k : ℝ) -
+        (diff i : ℝ) * (diff j : ℝ) * (ell k : ℝ) -
+        ((1206576 : ℝ) * (outside i : ℝ)) * 1 * 1 -
+        (diff i : ℝ) * (diff j : ℝ) * ((1206576 : ℝ) * (outside k : ℝ)) := by
+    funext i j k
+    simp only [stabilityCorrected, corrected]
+    push_cast
+    ring
+  have hscale : (∑ i, ((1206576 : ℝ) * (outside i : ℝ)) * p i) =
+      1206576 * linear p outside := by
+    unfold linear
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  have hdecomp : cubic (fun i j k => (stabilityCorrected i j k : ℝ)) p =
+      cubic (fun i j k => (tensor i j k : ℝ)) p -
+        (linear p diff) ^ 2 * linear p ell -
+        1206576 * linear p outside * (∑ i, p i) ^ 2 -
+        (linear p diff) ^ 2 * (1206576 * linear p outside) := by
+    rw [hfun]
+    simp only [cubic_sub, cubic_separable, one_mul]
+    rw [hscale]
+    unfold linear
+    ring
+  rw [linear_diff, linear_outside, hsum] at hdecomp
+  nlinarith only [hc, hdecomp, hellprod, hextra]
+
+theorem perturbed_tensor_lower (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hsum : (∑ i, p i) = 1) :
+    4096000000 * cubic (fun i j k => (tensor i j k : ℝ)) p -
+      237081600000000 ≤ cubic (fun i j k => (newTensor i j k : ℝ)) p := by
+  have h := cubic_int_nonneg_of_sym perturbTensor p hp perturb_sym_nonneg
+  have hfun : (fun i j k => (perturbTensor i j k : ℝ)) =
+      fun i j k => ((newTensor i j k : ℝ) -
+        (4096000000 : ℝ) * (tensor i j k : ℝ)) + 237081600000000 := by
+    funext i j k
+    simp only [perturbTensor]
+    push_cast
+    ring
+  rw [hfun, cubic_add, cubic_sub, cubic_scale, cubic_constant, hsum] at h
+  norm_num at h
+  linarith
+
+noncomputable def newWeight (p : V → ℝ) (i : V) : ℝ :=
+  (∑ j, (newW i j : ℝ) * p j) / 1680000
+
+noncomputable def newDegree0 (p : V → ℝ) : ℝ :=
+  13601 / 40000 - (1631 / 20000) * p 0
+noncomputable def newDegree5 (p : V → ℝ) : ℝ :=
+  13601 / 40000 - (1631 / 20000) * p 5
+
+end MathFleetVegaDegree34
+
+namespace MathFleetVegaDegree34
+
+theorem linear_newR (p : V → ℝ) :
+    linear p newR = linear p newW10 + linear p newW13 := by
+  simp only [linear, newR, Int.cast_add, add_mul, Finset.sum_add_distrib]
+
+theorem linear_newA (p : V → ℝ) :
+    linear p newA = 537516 * (∑ i, p i) + 274008 * p 0 := by
+  calc
+    linear p newA = ∑ i, ((537516 : ℝ) + if i = 0 then 274008 else 0) * p i := by
+      unfold linear
+      apply Finset.sum_congr rfl
+      intro i hi
+      by_cases h : i = 0 <;> norm_num [newA, h]
+    _ = 537516 * (∑ i, p i) + 274008 * p 0 := by
+      simp only [add_mul, Finset.sum_add_distrib]
+      rw [← Finset.mul_sum]
+      simp [ite_mul]
+
+theorem linear_newB (p : V → ℝ) :
+    linear p newB = 537516 * (∑ i, p i) + 274008 * p 5 := by
+  calc
+    linear p newB = ∑ i, ((537516 : ℝ) + if i = 5 then 274008 else 0) * p i := by
+      unfold linear
+      apply Finset.sum_congr rfl
+      intro i hi
+      by_cases h : i = 5 <;> norm_num [newB, h]
+    _ = 537516 * (∑ i, p i) + 274008 * p 5 := by
+      simp only [add_mul, Finset.sum_add_distrib]
+      rw [← Finset.mul_sum]
+      simp [ite_mul]
+
+theorem new_tensor_expansion (p : V → ℝ) :
+    cubic (fun i j k => (newTensor i j k : ℝ)) p =
+      225792000000 * linear p newR * (∑ i, p i) ^ 2 -
+      linear p newA * (linear p newW10 * linear p newW11 + linear p newW13 * linear p newW8) -
+      linear p newB * (linear p newW10 * linear p newW9 + linear p newW13 * linear p newW12) := by
+  have heq : (fun i j k => (newTensor i j k : ℝ)) =
+      fun i j k =>
+        ((225792000000 : ℝ) * (newR i : ℝ)) * 1 * 1 -
+        (newA i : ℝ) * (newW10 j : ℝ) * (newW11 k : ℝ) -
+        (newA i : ℝ) * (newW13 j : ℝ) * (newW8 k : ℝ) -
+        (newB i : ℝ) * (newW10 j : ℝ) * (newW9 k : ℝ) -
+        (newB i : ℝ) * (newW13 j : ℝ) * (newW12 k : ℝ) := by
+    funext i j k
+    simp only [newTensor]
+    push_cast
+    ring
+  unfold linear
+  rw [heq]
+  simp only [cubic_sub, cubic_separable, one_mul]
+  have hscale : (∑ i, ((225792000000 : ℝ) * (newR i : ℝ)) * p i) =
+      225792000000 * (∑ i, (newR i : ℝ) * p i) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  rw [hscale]
+  ring
+
+theorem new_tensor_weight_identity (p : V → ℝ) (hsum : (∑ i, p i) = 1) :
+    cubic (fun i j k => (newTensor i j k : ℝ)) p =
+      1680000 ^ 3 * (
+        (2 / 25) * (newWeight p 10 + newWeight p 13) -
+        (1 - 2 * newDegree0 p) * (newWeight p 10 * newWeight p 11 + newWeight p 13 * newWeight p 8) -
+        (1 - 2 * newDegree5 p) * (newWeight p 10 * newWeight p 9 + newWeight p 13 * newWeight p 12)) := by
+  have h8 : linear p newW8 = 1680000 * newWeight p 8 := by
+    change (∑ j, (newW8 j : ℝ) * p j) = 1680000 * ((∑ j, (newW8 j : ℝ) * p j) / 1680000)
+    ring
+  have h9 : linear p newW9 = 1680000 * newWeight p 9 := by
+    change (∑ j, (newW9 j : ℝ) * p j) = 1680000 * ((∑ j, (newW9 j : ℝ) * p j) / 1680000)
+    ring
+  have h10 : linear p newW10 = 1680000 * newWeight p 10 := by
+    change (∑ j, (newW10 j : ℝ) * p j) = 1680000 * ((∑ j, (newW10 j : ℝ) * p j) / 1680000)
+    ring
+  have h11 : linear p newW11 = 1680000 * newWeight p 11 := by
+    change (∑ j, (newW11 j : ℝ) * p j) = 1680000 * ((∑ j, (newW11 j : ℝ) * p j) / 1680000)
+    ring
+  have h12 : linear p newW12 = 1680000 * newWeight p 12 := by
+    change (∑ j, (newW12 j : ℝ) * p j) = 1680000 * ((∑ j, (newW12 j : ℝ) * p j) / 1680000)
+    ring
+  have h13 : linear p newW13 = 1680000 * newWeight p 13 := by
+    change (∑ j, (newW13 j : ℝ) * p j) = 1680000 * ((∑ j, (newW13 j : ℝ) * p j) / 1680000)
+    ring
+  rw [new_tensor_expansion, linear_newR, linear_newA, linear_newB]
+  simp only [hsum, h8, h9, h10, h11, h12, h13]
+  unfold newDegree0 newDegree5
+  ring
+
+end MathFleetVegaDegree34
+
+namespace MathFleetVegaDegree34
+
+noncomputable def gap34 (p : V → ℝ) : ℝ :=
+  (2 / 25) * (weight p 10 + weight p 13) -
+    (1 - 2 * degree0 p) * (weight p 10 * weight p 11 + weight p 13 * weight p 8) -
+    (1 - 2 * degree5 p) * (weight p 10 * weight p 9 + weight p 13 * weight p 12)
+
+noncomputable def gapNew (p : V → ℝ) : ℝ :=
+  (2 / 25) * (newWeight p 10 + newWeight p 13) -
+    (1 - 2 * newDegree0 p) * (newWeight p 10 * newWeight p 11 + newWeight p 13 * newWeight p 8) -
+    (1 - 2 * newDegree5 p) * (newWeight p 10 * newWeight p 9 + newWeight p 13 * newWeight p 12)
+
+theorem gap34_stability (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hsum : (∑ i, p i) = 1) :
+    (114 / 109375) * (1 - p 0 - p 5) +
+      (24 / 15625) * (p 0 + p 5) * (p 0 - p 5) ^ 2 ≤ gap34 p := by
+  have h := tensor_cubic_stability p hp hsum
+  rw [tensor_weight_identity p hsum] at h
+  change 1206576 * (1 - p 0 - p 5) +
+    1778112 * (p 0 + p 5) * (p 0 - p 5) ^ 2 ≤ 1050 ^ 3 * gap34 p at h
+  norm_num at h
+  nlinarith only [h]
+
+theorem gap_new_lower (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hsum : (∑ i, p i) = 1) :
+    gap34 p - 1 / 20000 ≤ gapNew p := by
+  have h := perturbed_tensor_lower p hp hsum
+  rw [tensor_weight_identity p hsum, new_tensor_weight_identity p hsum] at h
+  change 4096000000 * (1050 ^ 3 * gap34 p) - 237081600000000 ≤
+    1680000 ^ 3 * gapNew p at h
+  norm_num at h
+  nlinarith only [h]
+
+theorem gap_new_negative_region (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hsum : (∑ i, p i) = 1)
+    (hneg : gapNew p < 0) :
+    1 - p 0 - p 5 ≤ 1 / 20 ∧
+      -(1 : ℝ) / 5 ≤ p 0 - p 5 ∧ p 0 - p 5 ≤ 1 / 5 := by
+  have h0 := gap34_stability p hp hsum
+  have hn := gap_new_lower p hp hsum
+  have ht : 0 ≤ 1 - p 0 - p 5 := by
+    have h : 0 ≤ linear p outside := by
+      unfold linear
+      apply Finset.sum_nonneg
+      intro i hi
+      exact mul_nonneg (by exact_mod_cast outside_nonneg i) (hp i)
+    rwa [linear_outside, hsum] at h
+  have hq : 0 ≤ p 0 + p 5 := add_nonneg (hp 0) (hp 5)
+  have hsq := sq_nonneg (p 0 - p 5)
+  have hprod := mul_nonneg hq hsq
+  have htmax : 1 - p 0 - p 5 ≤ 1 / 20 := by
+    nlinarith only [h0, hn, hneg, hprod]
+  have hqmin : (19 : ℝ) / 20 ≤ p 0 + p 5 := by linarith
+  have hprodmin := mul_le_mul_of_nonneg_right hqmin hsq
+  have hsmax : (p 0 - p 5) ^ 2 ≤ (1 : ℝ) / 25 := by
+    nlinarith only [h0, hn, hneg, ht, hprodmin]
+  refine ⟨htmax, ?_, ?_⟩
+  · nlinarith only [hsmax, sq_nonneg (p 0 - p 5 + 1 / 5)]
+  · nlinarith only [hsmax, sq_nonneg (p 0 - p 5 - 1 / 5)]
+
+end MathFleetVegaDegree34

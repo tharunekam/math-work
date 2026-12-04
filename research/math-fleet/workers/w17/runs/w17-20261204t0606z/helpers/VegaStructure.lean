@@ -561,3 +561,101 @@ theorem base5_weighted_energies (w : V → ℝ) :
       Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
 
 end MathFleetVegaStructure
+
+namespace MathFleetVegaStructure
+
+noncomputable def deficit340025 (w : V → ℝ) (i : Fin 16) : ℝ :=
+  match i.val with
+  | 0 => (20000 / 1631) * (13601 / 40000 - degree w (L 0))
+  | 1 => (60000 / 1631) * (13601 / 40000 - degree w (L 1))
+  | 2 => (60000 / 1631) * (13601 / 40000 - degree w (L 2))
+  | 3 => (60000 / 1631) * (13601 / 40000 - degree w (L 3))
+  | 4 => (60000 / 1631) * (13601 / 40000 - degree w (L 4))
+  | 5 => (20000 / 1631) * (13601 / 40000 - degree w (L 5))
+  | 6 => (60000 / 1631) * (13601 / 40000 - degree w (L 6))
+  | 7 => (60000 / 1631) * (13601 / 40000 - degree w (L 7))
+  | 8 => (140000 / 1631) * (13601 / 40000 - degree w (R 0))
+  | 9 => (140000 / 1631) * (13601 / 40000 - degree w (R 1))
+  | 10 => (120000 / 1631) * (13601 / 40000 - degree w (R 2))
+  | 11 => (140000 / 1631) * (13601 / 40000 - degree w (R 3))
+  | 12 => (140000 / 1631) * (13601 / 40000 - degree w (R 4))
+  | 13 => (120000 / 1631) * (13601 / 40000 - degree w (R 5))
+  | 14 => (20000 / 1631) * (13601 / 40000 - degree w (R 6))
+  | 15 => (20000 / 1631) * (13601 / 40000 - degree w (R 7))
+  | _ => 0
+
+theorem deficit340025_nonneg (w : V → ℝ)
+    (hd : ∀ v : V, degree w v ≤ 13601 / 40000) :
+    ∀ i, 0 ≤ deficit340025 w i := by
+  intro i
+  fin_cases i
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 0)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 1)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 2)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 3)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 4)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 5)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 6)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (L 7)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 0)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 1)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 2)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 3)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 4)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 5)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 6)]
+  · norm_num [deficit340025]
+    nlinarith only [hd (R 7)]
+
+set_option maxHeartbeats 4000000 in
+theorem deficit340025_sum (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    (∑ i : Fin 16, deficit340025 w i) = 1 := by
+  rw [sum_fin16]
+  norm_num [deficit340025]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxHeartbeats 4000000 in
+theorem degree340025_slot_bound (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1)
+    (hd : ∀ v : V, degree w v ≤ 13601 / 40000) :
+    3187 / 20000 ≤ w (R 2) + w (R 5) := by
+  have h0 := hd (L 0)
+  have h1 := hd (L 1)
+  have h2 := hd (L 2)
+  have h3 := hd (L 3)
+  have h4 := hd (L 4)
+  have h5 := hd (L 5)
+  have h6 := hd (L 6)
+  have h7 := hd (L 7)
+  have h8 := hd (R 0)
+  have h9 := hd (R 1)
+  have h10 := hd (R 2)
+  have h11 := hd (R 3)
+  have h12 := hd (R 4)
+  have h13 := hd (R 5)
+  have h14 := hd (R 6)
+  have h15 := hd (R 7)
+  simp only [degree, sum_V, L, R] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  rw [sum_V] at hw_sum
+  dsimp [R]
+  linarith only [hw_sum, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15]
+
+end MathFleetVegaStructure

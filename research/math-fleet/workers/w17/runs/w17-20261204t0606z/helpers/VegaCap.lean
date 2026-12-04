@@ -738,3 +738,144 @@ theorem capacity_profile5_pair
       Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 end MathFleetVegaCap
+
+namespace MathFleetVegaCap
+
+def coreProfileBase (z : V) : ℤ :=
+  match z with
+  | Sum.inl p => match p.val with
+    | 0 => 204
+    | 1 => 603
+    | 2 => 220
+    | 3 => 220
+    | 4 => 603
+    | 5 => 204
+    | 6 => 603
+    | _ => 603
+  | Sum.inr p => match p.val with
+    | 0 => 1020
+    | 1 => 1020
+    | 2 => 1205
+    | 3 => 1020
+    | 4 => 1020
+    | 5 => 1205
+    | 6 => 242
+    | _ => 242
+
+def coreProfileSlope (z : V) : ℤ :=
+  match z with
+  | Sum.inl p => match p.val with
+    | 0 => -800
+    | 1 => 0
+    | 2 => 400
+    | 3 => -400
+    | 4 => 0
+    | 5 => 800
+    | 6 => 0
+    | _ => 0
+  | Sum.inr p => match p.val with
+    | 0 => -400
+    | 1 => 400
+    | 2 => 0
+    | 3 => -400
+    | 4 => 400
+    | 5 => 0
+    | 6 => 0
+    | _ => 0
+
+noncomputable def coreProfile (r : ℝ) (z : V) : ℝ :=
+  ((coreProfileBase z : ℝ) + (coreProfileSlope z : ℝ) * r) / 10000
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem core_profile_upper_I (r u : ℝ) :
+    Q (fill (coreProfile r) boundaryMaskI (Sum.inl 6) u) +
+      Q (fun z => coreProfile r z - fill (coreProfile r) boundaryMaskI (Sum.inl 6) u z) =
+        7627260 / 100000000 + (4 / 625) * r ^ 2 +
+          2 * u * (603 / 10000 + (2 / 25) * r) := by
+  simp only [Q_expansion]
+  norm_num [fill, coreProfile, coreProfileBase, coreProfileSlope, boundaryMaskI,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem core_profile_upper_J (r u : ℝ) :
+    Q (fill (coreProfile r) boundaryMaskJ (Sum.inl 7) u) +
+      Q (fun z => coreProfile r z - fill (coreProfile r) boundaryMaskJ (Sum.inl 7) u z) =
+        7627260 / 100000000 + (4 / 625) * r ^ 2 +
+          2 * u * (603 / 10000 - (2 / 25) * r) := by
+  simp only [Q_expansion]
+  norm_num [fill, coreProfile, coreProfileBase, coreProfileSlope, boundaryMaskJ,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+theorem core_profile_pair (w : V → ℝ) (r : ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
+    (hrmin : -(1 : ℝ) / 5 ≤ r) (hrmax : r ≤ 1 / 5)
+    (hcap : ∀ z, w z ≤ coreProfile r z) :
+    ∃ (S : Finset V) (j : V), j ∉ S ∧
+      (∑ z ∈ S, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ S, w z) ≤ w j ∧
+      25 * (Q (choose w S j) + Q (fun z => w z - choose w S j z)) < 2 := by
+  have htotalcap : (∑ z, coreProfile r z) = 5117 / 5000 := by
+    simp only [sum_V]
+    norm_num [coreProfile, coreProfileBase, coreProfileSlope, Fin.ext_iff] <;> ring
+  have hIconst : (∑ z ∈ boundaryMaskI, coreProfile r z) = 5117 / 10000 - r / 25 := by
+    norm_num [boundaryMaskI, coreProfile, coreProfileBase, coreProfileSlope,
+      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+  have hJconst : (∑ z ∈ boundaryMaskJ, coreProfile r z) = 5117 / 10000 + r / 25 := by
+    norm_num [boundaryMaskJ, coreProfile, coreProfileBase, coreProfileSlope,
+      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+  have hIcap : (∑ z ∈ boundaryMaskI, w z) ≤ 5117 / 10000 - r / 25 := by
+    calc
+      _ ≤ ∑ z ∈ boundaryMaskI, coreProfile r z := Finset.sum_le_sum (fun z _ => hcap z)
+      _ = _ := hIconst
+  have hJcap : (∑ z ∈ boundaryMaskJ, w z) ≤ 5117 / 10000 + r / 25 := by
+    calc
+      _ ≤ ∑ z ∈ boundaryMaskJ, coreProfile r z := Finset.sum_le_sum (fun z _ => hcap z)
+      _ = _ := hJconst
+  have hdiffsum : (∑ z, (coreProfile r z - w z)) = 117 / 5000 := by
+    rw [Finset.sum_sub_distrib, htotalcap, hsum]
+    norm_num
+  have hpivot (j : V) (hj : coreProfile r j = 603 / 10000) :
+      (369 : ℝ) / 10000 ≤ w j := by
+    have hle : coreProfile r j - w j ≤ ∑ z, (coreProfile r z - w z) :=
+      Finset.single_le_sum (fun z _ => sub_nonneg.mpr (hcap z)) (Finset.mem_univ j)
+    rw [hdiffsum, hj] at hle
+    linarith
+  have hp6 := hpivot (Sum.inl 6) (by norm_num [coreProfile, coreProfileBase, coreProfileSlope])
+  have hp7 := hpivot (Sum.inl 7) (by norm_num [coreProfile, coreProfileBase, coreProfileSlope])
+  have hrsq : r ^ 2 ≤ (1 : ℝ) / 25 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hrmax) (sub_nonneg.mpr hrmin)]
+  have hcompl : boundaryMaskIᶜ = boundaryMaskJ := by decide
+  have htotal := Finset.sum_compl_add_sum boundaryMaskI w
+  rw [hcompl, hsum] at htotal
+  by_cases hm : (∑ z ∈ boundaryMaskI, w z) ≤ 1 / 2
+  · let u : ℝ := 1 / 2 - ∑ z ∈ boundaryMaskI, w z
+    have hu : 0 ≤ u := by dsimp [u]; linarith
+    have humax : u ≤ 197 / 10000 := by dsimp [u]; linarith
+    have hp : u ≤ w (Sum.inl 6) := by linarith
+    refine ⟨boundaryMaskI, Sum.inl 6, by decide, hm, hp, ?_⟩
+    change 25 * (Q (fill w boundaryMaskI (Sum.inl 6) u) +
+      Q (fun z => w z - fill w boundaryMaskI (Sum.inl 6) u z)) < 2
+    have he := pair_le_weighted_upper w (coreProfile r) hw hcap boundaryMaskI (Sum.inl 6) u hu hp
+    rw [core_profile_upper_I] at he
+    have hd0 : 0 ≤ (603 : ℝ) / 10000 + (2 / 25) * r := by linarith
+    have hd1 : (603 : ℝ) / 10000 + (2 / 25) * r ≤ 763 / 10000 := by linarith
+    have hmprod := mul_le_mul humax hd1 hd0 (by norm_num : (0 : ℝ) ≤ 197 / 10000)
+    nlinarith only [he, hrsq, hmprod]
+  · have hmJ : (∑ z ∈ boundaryMaskJ, w z) ≤ 1 / 2 := by linarith
+    let u : ℝ := 1 / 2 - ∑ z ∈ boundaryMaskJ, w z
+    have hu : 0 ≤ u := by dsimp [u]; linarith
+    have humax : u ≤ 197 / 10000 := by dsimp [u]; linarith
+    have hp : u ≤ w (Sum.inl 7) := by linarith
+    refine ⟨boundaryMaskJ, Sum.inl 7, by decide, hmJ, hp, ?_⟩
+    change 25 * (Q (fill w boundaryMaskJ (Sum.inl 7) u) +
+      Q (fun z => w z - fill w boundaryMaskJ (Sum.inl 7) u z)) < 2
+    have he := pair_le_weighted_upper w (coreProfile r) hw hcap boundaryMaskJ (Sum.inl 7) u hu hp
+    rw [core_profile_upper_J] at he
+    have hd0 : 0 ≤ (603 : ℝ) / 10000 - (2 / 25) * r := by linarith
+    have hd1 : (603 : ℝ) / 10000 - (2 / 25) * r ≤ 763 / 10000 := by linarith
+    have hmprod := mul_le_mul humax hd1 hd0 (by norm_num : (0 : ℝ) ≤ 197 / 10000)
+    nlinarith only [he, hrsq, hmprod]
+
+end MathFleetVegaCap
