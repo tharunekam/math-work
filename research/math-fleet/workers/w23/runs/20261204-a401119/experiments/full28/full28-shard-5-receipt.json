@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a401119",
+  "scope": "n28 bounded search negative witness receipts, not DU4-positive or Lean certificates.",
+  "shard": 5,
+  "inventory_blob": "2e5bc94c42ae2343639d16934484a24847432c65",
+  "source_blob": "b9f192cc3de89af881e1108c9d8451d5b1879046",
+  "verifier_blob": "8629e273d0a84ca4cb0f039314fbdb4cadc4041a",
+  "measure_blob": "d74f1dd34feb4872bb3af8086588d0ed5d719b09",
+  "exit_status": 0,
+  "rusage": {
+    "command": [
+      "timeout",
+      "--signal=KILL",
+      "300s",
+      "./full28-probe",
+      "full28-residual-candidates.txt",
+      "shard",
+      "8",
+      "5",
+      "524288",
+      "240"
+    ],
+    "max_rss_kib_linux": 33664,
+    "returncode": 0,
+    "system_seconds": 0.6763469999999999,
+    "user_seconds": 69.196715,
+    "wall_seconds": 77.2434523310003
+  },
+  "metadata": {
+    "schema": "A401119-full28-probe-v1",
+    "subfield_poly": "16427",
+    "eta": "512",
+    "torus_generator": "183729277",
+    "product_generator": "99383505",
+    "mode": "shard",
+    "count": "8",
+    "id": "5",
+    "sample_limit": "524288",
+    "soft_wall": "240",
+    "input_multiplier": "10368889",
+    "setup_seconds": "0.181445",
+    "scheduled": "2548",
+    "processed": "2548",
+    "rejected": "2548",
+    "unresolved_after_sample": "0",
+    "unprocessed": "0",
+    "pairs_evaluated": "181182342",
+    "elapsed_seconds": "77.2258"
+  },
+  "replay_command": "python3 full28-verify.py full28-residual-candidates.txt full28-shard-5.tsv",
+  "independent_verifier_exit": 0,
+  "independent_replay": "FILE full28-shard-5.tsv git_blob=9480c9705dd91a9fef476b1f5be7da600f9d0b55 rejected=2548 unresolved_after_sample=0 scheduled_unprocessed=0\nPASS verified_rejections=2548 full_powers=15288 unresolved_after_sample=0 scheduled_unprocessed=0 inventory_not_represented=17836\nBounded six-point exclusions only; no positive certification or Lean theorem.\n",
+  "artifacts": [
+    {
+      "name": "full28-shard-5.tsv",
+      "bytes": 188282,
+      "sha": "9480c9705dd91a9fef476b1f5be7da600f9d0b55"
+    },
+    {
+      "name": "full28-shard-5-replay.txt",
+      "bytes": 346,
+      "sha": "ac6b51b22c67a36454f9f12342606d84d067de52"
+    },
+    {
+      "name": "full28-shard-5-time.json",
+      "bytes": 340,
+      "sha": "7ade6c0f0ee3d040a59e3fad57efa2dcc5f3d516"
+    }
+  ],
+  "tsv_sha256": "844e34f24a2e6d3b60529c02c603aca55c1e9b450b239913330157ed5748e544",
+  "exact_remote_readback": true,
+  "unresolved_after_sample": [],
+  "scheduled_unprocessed": []
+}

@@ -13,11 +13,18 @@ noncomputable def modelDiffUnif (K : Type*) [Field K] (d : ℕ) : ℕ :=
 theorem differenceFiber_equiv_ncard {K L : Type*} [Field K] [Field L] [Finite K] [Finite L]
     (e : K ≃+* L) (d : ℕ) (a b : K) :
     (differenceFiber d a b).ncard = (differenceFiber d (e a) (e b)).ncard := by
-  apply le_antisymm (differenceFiber_map_le e.toRingHom d a b)
-  have h := differenceFiber_map_le e.symm.toRingHom d (e a) (e b)
-  change (differenceFiber d (e a) (e b)).ncard ≤
-    (differenceFiber d (e.symm (e a)) (e.symm (e b))).ncard at h
-  simpa only [RingEquiv.symm_apply_apply] using h
+  apply Set.ncard_congr'
+  refine { toFun := fun x => ⟨e x.val, ?_⟩
+           invFun := fun y => ⟨e.symm y.val, ?_⟩
+           left_inv := fun x => Subtype.ext (e.symm_apply_apply x.val)
+           right_inv := fun y => Subtype.ext (e.apply_symm_apply y.val) }
+  · change (e x.val + e a)^d + (e x.val)^d = e b
+    have hx : (x.val+a)^d+x.val^d=b := x.property
+    simpa only [map_add,map_pow] using congrArg e hx
+  · change (e.symm y.val + a)^d + (e.symm y.val)^d = b
+    apply e.injective
+    simp only [map_add,map_pow,RingEquiv.apply_symm_apply]
+    exact y.property
 
 theorem modelDiffUnif_equiv {K L : Type*} [Field K] [Field L] [Finite K] [Finite L]
     (e : K ≃+* L) (d : ℕ) :
