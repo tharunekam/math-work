@@ -63,6 +63,17 @@ canonical theorem does not follow from the results here.
    construction is not maximum. Use the global maximum condition, or the
    full minimum-counterexample constraints, for any proposed next step.
 
+5. `research/private-degree-obstruction.md` proves a pointwise bound on
+   low-degree neighbors of a positive root. The independent review and two
+   exact certificate implementations cover all 285 critical edges in
+   three specified examples. No general sublinear degree estimate follows.
+6. `research/all-critical-witness-coverage.md` counts membership in maximum
+   sets over every critical edge, identifies the residual K2 or K3 of a
+   critical witness, and specifies the old-support occupancy term that
+   obstructs an unconditional coverage bound. A connected 10-vertex graph
+   and a girth-nine family show that outside witnesses can all miss a mixed
+   vertex. Their low minimum degree excludes them from the hard regime.
+
 Prioritize the full global maximum condition on mixed vertices with growing
 support and the quantitative cost of hitting them across actual critical
 witnesses or residual maximum sets. A family beaten by a much larger
