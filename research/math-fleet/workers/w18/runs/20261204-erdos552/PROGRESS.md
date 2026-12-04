@@ -62,3 +62,17 @@ These are limitations of approaches, not a proof of the conjecture. The primary-
 ## Operational state
 
 The independent w18 claim is recorded in the agent-operations registry. Renew or transfer it only through fresh snapshots and the guarded planner. All source/research/CI changes stay on this worker branch. The submission fork and upstream main have not been modified by this research run. Continue the global argument from these verified lemmas; do not count additional standard helper lemmas as resolution of the root target.
+
+## Subsequent global research: covers and sharp defect bounds
+
+The Lean source hashes remain unchanged from the clean CI3 run. The following new results are paper proofs with independent mathematical review; the finite searches are reproducible computations, not Lean kernel certificates.
+
+A C4-free q-fold cover of K_q has q² vertices and degree q−1. If such covers exist on an eventually bounded-gap set of integer parameters, the explicit fiber-deletion argument gives the all-orders graph condition: maximum forward gap B gives minimum degree at least floor(√N)−B−2. No bounded-gap existence theorem has been proved.
+
+The characteristic-two construction xy=i+j on nonzero coordinates over F_Q gives covers at q=Q−1. For every Q≥8 these covers admit no completion by arbitrary permutation diagonal blocks while the fibers and off-diagonal matchings stay fixed. This is an infinite counterfamily to that automatic-completion step, although each graph still embeds in the larger field-Q polarity construction. Separately, deleting g full fibers from the ordinary field-q cover and retaining its surviving edges permits at most one added edge per vertex when 2g<q−5. The remaining minimum-degree deficit is at least g/4 for g≤q/2. These are specific route obstructions, not obstructions to arbitrary graph constructions.
+
+Two independent bounded searches exhaust the cyclic-reflection subclass at q=8 and q=10. They agree on nonexistence in those two finite classes. Explicit graphs at q=4,5,6,7,9 were validated by checking every distinct pair's common neighbors. The q=10 result does not exclude arbitrary permutation covers or prove infinitely many failures. Sources, limits, hashes, and receipts are in experiments/ and notes/REFLECTION_COVER_SEARCH.md.
+
+On the obstruction side, the exact matrix identities yield a variance/covariance inequality and then the sharper necessary condition S≥d−O_k(√d) at N=d²+2kd+1, where S is the average degree of the zero-codegree graph. Explicit conic/cap deletion graphs over every sufficiently large odd prime-power q realize d=q−k at those orders and satisfy S/d→1. Thus the leading coefficient is sharp, and excluding all sufficiently large d on this entire order sequence is impossible. These examples still leave the root's infinitely-many-parameters question unresolved. See notes/ODD_SLACK_SHARPNESS.md.
+
+Next research must go beyond these sharp moment constraints, fixed-fiber completion, and simple deletion/repair. It must produce a global construction at all large orders or an obstruction covering arbitrary C4-free graphs, while preserving the exact original quantifiers.
