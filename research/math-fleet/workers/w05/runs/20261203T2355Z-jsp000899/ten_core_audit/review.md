@@ -1,0 +1,17 @@
+# Independent check of the last two ten-point distance patterns
+
+The two added color matrices are realizable by ten distinct points in the real Euclidean plane, use six distinct positive distances, and force a collinear triple in every real realization. I independently checked their 45 squared distance identities and their inequivalence to all 226 previously reconstructed patterns. This supplies 228 distinct realized patterns, attaining the published number of ten-point candidates. [Szöllősi and Östergård, Table 9](https://doi.org/10.37236/8565)
+
+The inputs list the colors of pairs $(0,1),(0,2),\dots,(0,9),(1,2),\dots,(8,9)$ in lexicographic order. Symbols $0,\ldots,5$ denote positive squared distances; none denotes a zero entry on the diagonal. For each matrix I counted the frequency of each edge color and, for every site and color, its incidence degree. Sort the color frequencies and then sort the ten site signatures, where a site signature is the sorted list of pairs (global color frequency, local color degree). These data are unchanged by any permutations of vertices and colors. The independent script regenerated 226 distinct signatures directly from the old coordinates or matrices. The two new sorted frequency tuples are $(2,2,5,9,9,18)$ and $(2,2,6,8,9,18)$. Neither frequency tuple occurs among the 226. In particular all 228 are inequivalent without relying on a hash comparison.
+
+Both new patterns have the normalized palette $3,4-\sqrt3,2+\sqrt3,2-\sqrt3,2,1$. With $p_0=(0,0)$, $p_2=(1,0)$ and $p_1=(1-\sqrt3/2,1/2)$ their remaining coordinates follow by subtracting the three squared circle equations. For each input the script reconstructs all ten points and verifies all 45 equalities directly with rational coefficient pairs in $\mathbb Q(\sqrt3)$. It checks distinctness of the points, distinctness of the six field elements and their being nonzero. Positivity also follows because each field element equals the squared distance of two different displayed real sites. No modular lifting or Gröbner basis is necessary to certify candidate membership.
+
+I also derived the second matrix separately by starting with the equilateral triangle $3,6,7$ and the rhombus $0,3,4,7$. Put the first triangle's sites at $(-1,0),(0,r),(1,0)$ with $r=\sqrt3$. The middle vertices of the rhombus force sites 0 and 4 onto the vertical bisector at opposite ordinates. The required distance $|4-6|=2$ permits $p_0=(0,2-r)$ and $p_4=(0,r-2)$. The remaining sites are obtained by their circle equations. In label order $0,\ldots,9$ one exact solution is
+
+$$
+(0,2-r),\ (r-2,r-1),\ (r-1,1),\ (-1,0),\ (0,r-2),\ (1-r,1),\ (0,r),\ (1,0),\ (2r-3,0),\ (r-2,3-r).
+$$
+
+Its six squared colors in order are $24-12r,44-24r,4,28-16r,16-8r,8-4r$. All 45 pair identities were again verified in this normalization.
+
+For an obstruction independent of the exhibited coordinates, use the fact that the perpendicular bisector of any two distinct sites contains every third site equidistant from them. In the second matrix the spokes from sites 0 and 4 to the endpoints of the base $(3,7)$ each have color 5, and the corresponding two spokes from site 6 have color 2. Thus sites $0,4,6$ all lie on one line in every realization. In the first matrix, base $(0,4)$ forces the same conclusion for sites $3,5,7$, with spoke colors $5,3,5$. These two patterns cannot occur in a general-position subset of a sixteen-site configuration. The earlier 226 extension and degeneracy exclusions and the removal of the diameter are independent ingredients in the sixteen-site theorem.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w05",
-  "updated_at": "2026-12-04T02:18:21.189318+00:00",
+  "updated_at": "2026-12-04T02:58:39.859017+00:00",
   "status": "active_research",
   "active_run": "w05-e9b14dc2-20261203-justin-open",
   "active_target": "JSP-000899",
@@ -61,12 +61,36 @@
         ],
         "receipt_path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/lean/pentagon-checker-receipt.json",
         "scope": "First-four pentagon polynomial moment swap only; original statement not proved."
+      },
+      {
+        "path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/theory/lean/IsoscelesDescent.lean",
+        "source_sha256": "d40e381f8640d0deee3a27d8a0f0c39fad8a68009b4af9c8a359549f07a1b0e7",
+        "lean_exit_code": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "receipt_path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/theory/lean/descent-checker-receipt.json",
+        "scope": "Rational substitution and primitive quartic obstructions only; no whole descent, geometric theorem or original target."
       }
-    ]
+    ],
+    "finite_real_result": {
+      "cardinalities": [
+        16,
+        17
+      ],
+      "minimum_distances": 8,
+      "ordinary_proof_reviewed": true,
+      "full_lean_verified": false,
+      "external_prerequisite": "Szollosi-Ostergard DOI10.37236/8565 Table9 candidate upper bound228",
+      "proof_path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/ten_core_audit/sixteen_seventeen.md"
+    },
+    "eisenstein_cardinalities_through": 29
   },
-  "next_action": "Audit provisional Eisenstein26/27 proof; reconstruct the two missing ten-point candidate matrices; complete necessary geometric reductions. Require full original-target proof and authentic checker receipt before submission.",
+  "next_action": "Finish actual Lean check of203 bisector obstructions; independently review uniform-circle and multiplicative-rank arguments. Seek an all-cardinality real-plane proof or exact counterexample. Require full original-target proof and authentic checker receipt before submission.",
   "repository": "tharunekam/math-work",
-  "checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/GEOMETRIC-CORE-CHECKPOINT.md",
+  "checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/FINITE-THEOREM-CHECKPOINT.md",
   "worker_generation": 16,
   "target_generation": 1,
   "historical_seed": {
@@ -93,19 +117,19 @@
     "status": "preserved; not solved; user explicitly requested a new genuine-open Justin Sun problem"
   },
   "latest_research_checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899",
-  "research_status": "Original target open. Independently reviewed eight-cocircular and square obstructions at16 sites, sharp H6 seven-distance maximum12, H5 maximum15, Eisenstein bounds through25, H8 bound through27, and226 conditional ten-pattern exclusions. Two ten-pattern candidates missing. Only two polynomial Lean helpers checked.",
+  "research_status": "Original target open. Reviewed sharp unrestricted real-plane results at16/17, complete228 real patterns with published candidate-count prerequisite, simplified203+10+12+3 exclusion, independently audited Eisenstein bounds through29. Three Lean helpers checked; bisector-pattern formalization in progress.",
   "active_subtasks": [
     {
       "owner": "candidate_feasibility",
-      "scope": "Independent Eisenstein26/27 audit"
+      "scope": "Compile and independently audit203 bisector obstructions in Lean"
     },
     {
       "owner": "cross_session_audit",
-      "scope": "Freeze provisional Eisenstein26/27 proof and study next field bounds"
+      "scope": "Independent audit of uniform-circle and torsion-point arguments"
     },
     {
       "owner": "prize_rules",
-      "scope": "Reconstruct missing two ten-point candidates by nine-card gluing"
+      "scope": "Uniform all-orders geometric and multiplicative-rank arguments"
     }
   ]
 }

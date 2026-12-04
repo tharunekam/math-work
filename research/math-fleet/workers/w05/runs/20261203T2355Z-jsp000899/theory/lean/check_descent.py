@@ -1,0 +1,33 @@
+"""Check the isolated pentagon moment helper using the shared immutable runtime."""
+import datetime, hashlib, json, os, pathlib, subprocess, time
+
+ROOT = pathlib.Path(__file__).resolve().parent
+RUNTIME = pathlib.Path('/workspace/scratch/993f2fea07fd/lean-env')
+FC = RUNTIME / 'formal-conjectures'
+LEAN = RUNTIME / 'lean-4.33.1-linux/bin/lean'
+LOCK = pathlib.Path('/workspace/scratch/993f2fea07fd/resume-20261203T2156Z/tools/runtime_lock.sh')
+source = ROOT / 'IsoscelesDescent.lean'
+paths = sorted((FC / '.lake/packages').glob('*/.lake/build/lib/lean'))
+env = dict(os.environ, LEAN_PATH=':'.join(map(str, paths)))
+command = ['bash', str(LOCK), 'shared', str(RUNTIME), '--', 'timeout', '90', str(LEAN), '-DwarningAsError=true', str(source)]
+start = time.monotonic()
+result = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True)
+
+def revision(path):
+    r = subprocess.run(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True, capture_output=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+receipt = {
+    'scope': 'Rational elliptic-curve identity and both primitive quartic obstructions; no global descent, geometric cardinality, or original-target claim.',
+    'timestamp_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    'source': source.name, 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+    'command': command, 'lean_path': list(map(str, paths)),
+    'lean_version': subprocess.run([str(LEAN), '--version'], text=True, capture_output=True).stdout.strip(),
+    'formal_conjectures_commit': revision(FC), 'mathlib_commit': revision(FC / '.lake/packages/mathlib'),
+    'exit_code': result.returncode, 'stdout': result.stdout, 'stderr': result.stderr,
+    'seconds': time.monotonic() - start,
+}
+(ROOT / 'descent-checker-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+(ROOT / 'descent-checker.log').write_text(result.stdout + result.stderr)
+print(json.dumps(receipt, indent=2))
+raise SystemExit(result.returncode)

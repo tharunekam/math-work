@@ -60,3 +60,5 @@ Fourth checkpoint: LATER-CHECKPOINT.md records all-scale Eisenstein bounds throu
 Fifth checkpoint: EXACT-CASE-CHECKPOINT.md records independently replayed Eisenstein-field bounds through25 and the sharp all-real regular-pentagon seven-distance theorem. The original JSP-000899 target remains unresolved.
 
 Sixth checkpoint: GEOMETRIC-CORE-CHECKPOINT.md preserves independently reviewed eight-cocircular, square and regular-hexagon results, plus exact conditional exclusions for226 of the228 published ten-point candidates. The remaining two are not resolved; the original target remains open.
+
+Seventh checkpoint: FINITE-THEOREM-CHECKPOINT.md records the sharp unrestricted real-plane results at16/17, the complete228-pattern reconstruction with its published enumeration prerequisite, independently audited Eisenstein results through29, and a third checked Lean helper. The all-cardinality target remains open; no submission or merge.
