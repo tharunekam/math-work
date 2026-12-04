@@ -209,3 +209,7 @@ Read [MixedCoreCapacity.md](MixedCoreCapacity.md). New written (74)-(75) give lo
 ## Successor run: alternating defect cycles
 
 Read [AlternatingDefectCycles.md](AlternatingDefectCycles.md). Exact short satisfiability is equivalent to noncontradictory binary closure of original singleton literals and simple odd alternating defect-cycle seeds. Nonstar cycles have fewer endpoint supports. Pure-binary minimal support is at least five, sharp on four residual covers in Example A; all have two triangle-defect forces joined by a binary clause. Parent remains open; MixedCoreCapacity check is pending.
+
+## Successor run: verified union capacity and forest gluing upper gate
+
+Pinned run 47445101852 passed MixedCoreCapacity (29 verified helper records), archived unchanged. Read [ForestShort.md](ForestShort.md) for exact forest-star messages, flexible local gluing, and the upper bound gamma_short(L)<=|Z|+|B|+|F| (77), bad-star/feedback cost. New ForestShort draft pending. No parent proof.

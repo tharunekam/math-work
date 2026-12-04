@@ -1,0 +1,31 @@
+# Forest gluing and an upper gate for binary obstruction cost
+
+2026-12-04. This is a new sufficient short-paint criterion, not a full Ramsey limit proof.
+
+Let Z cover L. Work on the remaining endpoints and the SHORT recurrent pair core P obtained by the two-color peeling of InterfaceCore.md restricted to singleton and binary rectangles. First-removal paint extends any assignment on P and ensures every surviving short clause is supported wholly in P. Alternatively use the larger dual condition pair set D_(k-3) from ShortDeficiency.md. All binary clauses on P involve two incident edges of the bipartite endpoint graph G_P. Assign each binary clause to its unique common endpoint; assign every singleton clause to either of its endpoints, arbitrarily but once. Thus the residual formula is a conjunction of local Boolean relations on endpoint stars.
+
+## 1. Exact forest recursion
+
+If G_P is a forest, root each connected component. For a nonroot endpoint v with parent edge e, its message M_v is the subset of {red,blue} of values on e for which there is a locally satisfying paint of the star at v that uses allowed message values on each child edge. Compute leaves first. Root feasibility is existence of a locally satisfying paint using all its child messages. The global short formula is satisfiable iff every root passes. Induction on the subtree proves both directions, because disjoint child subtrees share no variables except their respective attachment edge. Each message requires at most two ordinary local 2-SAT pin tests, and the root one. This allows arbitrary unit clauses, forced values, and locally infeasible stars; no flexibility assumption is necessary for the exact algorithm.
+
+Call a local relation flexible if it is satisfiable and every single star variable admits both colors in some satisfying paint (not necessarily in the same paint for different variables). If every star is flexible, every child message equals {red,blue}, and roots pass. Equivalently one can glue local paints top-down, each time preserving the single parent-edge value; a new star meets earlier stars in at most one variable. This gives a genuinely different sufficient condition from maximum degree two or empty recurrent core.
+
+## 2. Upper bound via bad stars and feedback vertices
+
+Let B be all endpoints whose local relation is not flexible. Remove B, then remove a feedback vertex set F of the endpoint graph G_P-B. At every surviving endpoint the residual local formula is a restriction of an originally flexible star: discard clauses mentioning any deleted variable. Every remaining variable can still take either color by restriction of its original witnessing paint, and the residual relation is satisfiable. The graph is now a forest, so the residual formula is satisfiable by the preceding argument. Any clause assigned to a removed endpoint has no surviving variable rectangle, since it contains that endpoint. The first-removal paint outside P still works after restricting endpoints. Consequently,
+
+    gamma_short(L) <= |Z| + |B| + |F|.                            (77)
+
+This is an upper bound in contrast to the local mixed-core capacity lower bound (75). Minimize over Z, over singleton-clause ownership, and over choices of feedback set. In particular one can take Z a minimum cover of L and choose F by taking one endpoint of each edge outside a spanning forest of G_P-B; the number is at most its cyclomatic number m-n+c. The bound may be worse than (72), so keep the minimum of all gates.
+
+A simple sufficient test for star flexibility is that it contains no singleton clauses and no odd alternating defect cycle. Indeed by AlternatingDefectCycles.md this excludes every opposite-literal implication path: a path to one's own negation would supply a defect seed. The short pin-extension criterion then ensures both choices of every individual variable are possible. At star degree <=3, the only possible pure-binary defect cycle is a triangle; the triangle-defect proof gives its precise forced color. Thus for max degree three, B can be computed purely from singleton ownership and local triangle defects. This does not assert that all stars of degree three are flexible.
+
+The gate is strictly stronger than matching the core in an abstract case: a single endpoint with four opposite endpoints and four binary clauses forming an alternating red/blue 4-cycle on its incident variables. All variables belong to the recurrent core, whose matching number is one. Both parity assignments are satisfying, so the star is flexible and (77) yields zero with L empty. No claim that this artificial clause family is itself a maximum-order Ramsey replacement.
+
+## 3. Concrete separated-scale goal
+
+Need an upper estimate for the number of locally nonflexible stars and the feedback vertex cost of the ACTUAL short recurrent core, or use exact forest messages to avoid charging compatible local forced values. The new (77) will yield a short deficiency if the combined cost is less than t. It still cannot exclude long witnesses. A preliminary deterministic-seed Python experiment of 5000 small residual subsets from the 11-by-11 noncopy Paley17 example found 1273 nonempty forest cores, none with every star flexible under old-side singleton ownership. Thus no empirical strict improvement on that family is claimed. The abstract strict example only establishes possible improvement of the criterion. This is a precise remaining obstruction, not a solved asymptotic estimate.
+
+## 4. Verification scope
+
+The new Lean ForestShort draft proves the triangle-defect forcing lemma and one-overlap flexible local gluing (including preservation of a previously satisfied local relation). Iteration on an actual forest and the Ramsey (77) application are written arguments. A pinned fresh check is necessary before promoting the draft. The preceding MixedCoreCapacity module has passed run 47445101852 (25 declaration audits across six modules, five new, zero Lean warnings/errors, allowed axioms only) and is promoted unchanged. All seven foundational source SHA-256 values were independently recomputed from remote bytes and matched STATE; their original receipts were read. No independent subagent was exposed. Both parent obligations remain open.
