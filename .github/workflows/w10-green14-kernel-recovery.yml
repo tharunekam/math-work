@@ -1,0 +1,67 @@
+name: W10 Green14 kernel recovery
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - .github/workflows/w10-green14-kernel-recovery.yml
+      - research/math-fleet/workers/w10/runs/20261204T021147Z-green14-recovery/lean/**
+      - research/math-fleet/workers/w10/runs/20261204T021147Z-green14-recovery/ci/**
+permissions:
+  contents: read
+concurrency:
+  group: w10-green14-kernel-recovery
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261204T021147Z-green14-recovery
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Read exact research inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261204T021147Z-green14-recovery/
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Prepare the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the pinned runtime
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
+          cp formal/lake-manifest.json results/
+      - name: Compile source-bound mathematical helpers
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 "evidence/$PACKET/ci/run_check.py" --packet "evidence/$PACKET" --formal formal --results results --commit "$GITHUB_SHA"
+      - name: Retain exact source, output and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-green14-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
