@@ -127,7 +127,7 @@ theorem reachBalancedLive (B W : Stones w h) (hd : Disjoint B W)
         dsimp [v]
         rw [Finset.card_erase_of_mem hy]
         omega
-      have prefix := ih v hbx hvW hvcard
+      have prefixPath := ih v hbx hvW hvcard
       have hx : x ∈ B := hxB (Finset.mem_insert_self _ _)
       have hxv : x ∉ v := fun hxv => Finset.disjoint_left.mp hd hx (hvW hxv)
       have hxLive := live hxB hvW
@@ -142,7 +142,7 @@ theorem reachBalancedLive (B W : Stones w h) (hd : Disjoint B W)
         apply whiteSingle hyB hyv
         · simpa only [hyu] using ht.1
         · simpa only [hyu] using ht.2
-      exact (prefix.tail first).tail second
+      exact (prefixPath.tail first).tail second
   exact all B W (fun _ h => h) (fun _ h => h) hn
 
 end SavageGoProof
