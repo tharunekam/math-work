@@ -35,7 +35,7 @@ jobs:
           git show "$legacy_head:research/math-fleet/CONTROL.json" > legacy.json
           python3 - <<'PY'
           import datetime,json
-          action={"op":"claim","track":"lefttosolve","task":"Erdos126.erdos_126.variants.isLittleO","run_id":"w10-automation-erdos126-20261204","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action={"op":"release","track":"lefttosolve","task":"Erdos126.erdos_126.variants.isLittleO","run_id":"w10-automation-erdos126-20261204","generation":2,"checkpoint":{"commit":"93ba7ebdf1511c953e1775ec9446b7e74ddd93cd","path":"research/math-fleet/workers/w10/runs/20261204T1632Z-erdos126-shifted-box/README.md"},"now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           with open("action.json","w") as f: json.dump(action,f)
           PY
           python3 agent_claims.py --state CONTROL.json --action action.json --head "$head" --blob "$blob" --legacy-state legacy.json --legacy-head "$legacy_head" --legacy-blob "$legacy_blob" > proposal.json
@@ -52,3 +52,5 @@ jobs:
           git ls-remote origin refs/heads/agent-operations refs/heads/math-fleet-control
 
 # Refresh exact snapshots after PR 186792 file census, 2026-12-04 16:30 UTC.
+
+# Plan normal release after verified checkpoint.
