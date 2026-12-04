@@ -1,0 +1,3 @@
+# Joint subfield density
+
+The original per-divisor density argument passes through a surjective homomorphism of groups of units. It also works for any explicit set S of admissible unit residues modulo any divisor M of 2^n−1, giving `(n*a(n))*φ(M) ≤ |S|*φ(2^n−1)`. With the proved eight- and twelve-dimensional restrictions there are 72 units in S and φ(69615)=27648. For 24|n this yields `384*n*a(n) ≤ φ(2^n−1)`. The 167-declaration candidate closure 94 uses no estimate or standalone hypothesis on a(24); all projection and sieve proofs are included. The general combined density statement has not been awarded a Lean receipt yet.
