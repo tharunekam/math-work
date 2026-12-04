@@ -343,6 +343,30 @@ def run(args):
         inspect_lint(json.loads((results / "lint.stdout.log").read_text()), request["expected_lint"])
         require(sha256((formal / "lake-manifest.json").read_bytes()) == MANIFEST_SHA256, "manifest differs before cache acquisition")
         require(invoke(["lake", "exe", "cache", "get"], formal, results, "cache", env, 1200) == 0, "dependency cache acquisition failed")
+        # Production's required lean-mnt-v1 cache is built in its own bootstrap
+        # job from precisely these two public Formal Conjectures targets.
+        # Reproduce that required cache only. No optional problem overlay,
+        # OMA reduction/statement, or submitted source is precompiled here.
+        bases = ["FormalConjecturesUtil", "FormalConjecturesForMathlib"]
+        require(git(formal, "rev-parse", "HEAD") == FORMAL_COMMIT, "wrong base-cache checkout")
+        for name in ("OMAReductions", "OMAStatements"):
+            require(not (formal/name).exists() and not (formal/".lake/build/lib/lean"/name).exists(),
+                    "canonical submission or reduction material exists before base warming: "+name)
+        warm_workflow = subprocess.check_output(["git", "-C", str(checker), "show", "HEAD:.github/workflows/warm-lean-cache.yml"])
+        warm_blob = tree_entry(checker, ".github/workflows/warm-lean-cache.yml")
+        require(blob_sha(warm_workflow) == warm_blob and b"FormalConjecturesUtil FormalConjecturesForMathlib" in warm_workflow,
+                "production cache policy does not match the two verified bootstrap targets")
+        (results/"production-warm-policy.yml").write_bytes(warm_workflow)
+        require(invoke(["lake", "build", *bases], formal, results, "production-base-build", env, 1800) == 0,
+                "trusted production base-cache build failed")
+        require(invoke(["lake", "build", "--no-build", *bases], formal, results, "production-base-no-build", env, 120) == 0,
+                "trusted production bases are not fully materialized")
+        for name in ("OMAReductions", "OMAStatements"):
+            require(not (formal/name).exists() and not (formal/".lake/build/lib/lean"/name).exists(),
+                    "the baseline build unexpectedly included an OMA module: "+name)
+        write_json(results/"production-base-policy.json", {"upstream_workflow_blob":warm_blob,
+                   "formal_commit":FORMAL_COMMIT, "required_public_modules":bases,
+                   "optional_problem_overlay":False, "oma_reductions_prebuilt":False, "proof_prebuilt":False})
         runtime_before = runtime_snapshot(formal)
         write_json(results / "runtime-before.json", runtime_before)
         require(invoke(["lean", "--version"], formal, results, "lean-version", env, 60) == 0, "Lean version failed")

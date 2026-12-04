@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "current_run_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383",
-  "updated_at": "2026-12-04T10:33:16Z",
+  "updated_at": "2026-12-04T10:37:43Z",
   "claim_scope": "Exact registered force383 H2 reduction step, claimed on this worker branch; no parent-prize completion asserted.",
   "initial_findings": {
     "verified_merge_receipts": 8,
@@ -535,7 +535,7 @@
       ]
     },
     "sync_abbrev_submission": {
-      "status": "IN_PROGRESS",
+      "status": "REQUESTED_MATCHING_PRODUCTION_BASE",
       "proof_sha256": "7f15fb789fe713897efe6cf9533fe7684e1c26dacd120201ae76cea177a9a0be",
       "proof_git_blob": "7e147c421e14faab2e506ecebe8b91364d016086",
       "bytes": 523273,
@@ -549,7 +549,20 @@
       "run": 47316410952,
       "job": 144984522735,
       "commit": "952d40417ace55d190791d31c55021de10794237",
-      "expected_tree": "407b8a93b614882386c8cce8dcb2131afe2d181e"
+      "expected_tree": "407b8a93b614882386c8cce8dcb2131afe2d181e",
+      "previous_cold_run": 47316410952,
+      "previous_cold_status": "SUPERSEDED: omitted production's required compiled FormalConjecturesUtil and FormalConjecturesForMathlib cache",
+      "bootstrap": {
+        "pinned_production_policy": ".github/workflows/warm-lean-cache.yml at 5094ee7df3ba013e6d9327ba4a75e1a0e41df8d6",
+        "reproduce_required_public_cache": [
+          "lake build FormalConjecturesUtil FormalConjecturesForMathlib",
+          "lake build --no-build FormalConjecturesUtil FormalConjecturesForMathlib"
+        ],
+        "optional_overlay": false,
+        "prebuilt_OMA_modules": 0,
+        "prebuilt_submission": false,
+        "all_12_OMA_ancestors_inside_scope": true
+      }
     },
     "bounded_conjunction_backup": {
       "status": "STATICALLY_VALIDATED_NOT_KERNEL_VERIFIED",

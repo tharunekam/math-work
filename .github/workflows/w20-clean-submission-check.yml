@@ -12,7 +12,7 @@ permissions:
   contents: read
 concurrency:
   group: ${{ contains(github.event.head_commit.message, '[clean-abbrev]') && 'w20-clean-abbreviation-check' || 'w20-clean-submission-check' }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ contains(github.event.head_commit.message, '[replace-cold-baseline]') }}
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w20'
