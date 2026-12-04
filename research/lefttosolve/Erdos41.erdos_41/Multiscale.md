@@ -460,3 +460,20 @@ a constant times \(m^6/(\sqrt N\log N)\) distinct integer triples for each
 \(h\in D_P\), whose two errors share a prime of order \(\sqrt N\).
 
 The prime count used here follows from [NIST DLMF, §27.12, Asymptotic Formulas for Primes](https://dlmf.nist.gov/27.12).
+
+## Why a uniform sixth-moment estimate still loses inter-shell equalities
+
+A different test sequence can have critical lower growth, exact B₃ on each sufficiently large dyadic shell, and a uniform weighted sixth-moment bound. In each shell \([2^j,2^{j+1})\), translate an integer lift of a finite Bose–Chowla B₃ set of size comparable to \(2^{j/3}\) into the shell. For example, take a power of two \(q\) with \(q^3\le2^j<8q^3\) and lift the cyclic set modulo \(q^3-1\). For the finitely many initial terms use \(1,2,4\), which explicitly violate global B₃. The preceding complete shell and the geometric sum of all shells give counting growth comparable to \(N^{1/3}\) at every large \(N\). [Bose–Chowla construction, Theorem 1 in Nathanson (2022)](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2022-198.pdf)
+
+For arbitrary finitely supported Fourier coefficients on this set, let \(F_j\) be the trigonometric polynomial of its terms in the \(j\)th shell. Within each large shell, triple uniqueness and Cauchy–Schwarz give \(\|F_j\|_6\le6^{1/6}\|\widehat F_j\|_2\). The bounded initial portion changes only the constant. There is an elementary global bound. Write \(S_j=\sum_{i\le j}F_i\), take finitely many shells, and set \(K=\max_j\|S_j\|_6\). The polynomial
+\[
+ G_j=S_j^3-S_{j-1}^3=F_j(S_j^2+S_jS_{j-1}+S_{j-1}^2)
+\]
+has frequencies in \([2^j,6\cdot 2^j)\); we use the fact that all underlying frequencies are positive. Every frequency belongs to at most three such intervals. Parseval, the three-term Cauchy inequality on each frequency, and Hölder therefore give
+\[
+ \|S_l\|_6^6=\Bigl\|\sum_{j\le l}G_j\Bigr\|_2^2
+ \le3\sum_{j\le l}\|G_j\|_2^2
+ \le27K^4\sum_j\|F_j\|_6^2.
+\]
+Taking a maximizing \(l\) gives \(K\le\sqrt{27}(\sum_j\|F_j\|_6^2)^{1/2}\), including the trivial case \(K=0\). Finitely many seed terms can be placed in their ordinary dyadic shells and absorbed in the constant.
+Thus the uniform weighted moment bound and shellwise uniqueness still allow the critical lower counting rate. Comparing the actual integer triple sums from different shells retains information these two properties discard.

@@ -69,7 +69,7 @@ jobs:
           leanbin=$(elan which lean)
           cd "$stage"
           result=0
-          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueEnergy IntervalPacking Multiscale; do
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale; do
             echo "Compiling $module"
             sha256sum "$module.lean"
             "$leanbin" -o "$module.olean" "$module.lean" || result=1
@@ -79,6 +79,7 @@ jobs:
           echo 'import FrequencySeparation' >> Audit.lean
           echo 'import GreedyRecursionFailure' >> Audit.lean
           echo 'import ResidueCollisions' >> Audit.lean
+          echo 'import ResidueMoments' >> Audit.lean
           echo 'import ResidueEnergy' >> Audit.lean
           echo 'import DepthFive' >> Audit.lean
           echo 'import IntervalPacking' >> Audit.lean
@@ -90,6 +91,8 @@ jobs:
           echo '#print axioms Erdos41.OptimalParent.unique_five' >> Audit.lean
           echo '#print axioms Erdos41.OptimalParent.first_extension' >> Audit.lean
           echo '#print axioms Erdos41.OptimalParent.rival_six' >> Audit.lean
+          echo '#print axioms Erdos41.ResidueCollisions.scaled_fourth_collision_count' >> Audit.lean
+          echo '#print axioms Erdos41.ResidueCollisions.positive_residue_triple_count' >> Audit.lean
           echo '#print axioms Erdos41.ResidueCollisions.fourth_collision_count' >> Audit.lean
           echo '#print axioms Erdos41.ResidueEnergy.inverse_mass_refinement_bound' >> Audit.lean
           echo '#print axioms Erdos41.ResidueEnergy.support_collision_bound' >> Audit.lean
