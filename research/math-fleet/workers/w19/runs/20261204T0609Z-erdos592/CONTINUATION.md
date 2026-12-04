@@ -488,6 +488,14 @@ Independent GitHub run 47340361833 on 27af28442ca49b4c33158aa99e0c06ceb2548186 p
 
 `W19MixedInversionBasis.after` and `.ofCover` extend the crossed-frame return. Finitely many B predicates can sit below infinitely many C-indexed neighborhood predicates. Only C endpoints that the live A/C game can force must be covered. In particular one A/C-preserving rectangle suffices. This strictly relaxes the finite-distinct-row requirement. The four-module verification packet includes the positive return, the intermediate crossing and the actual three-pair negative example on all sparse clocks.
 
+## Stability, genuine B returns and an ordinal-tree proof route
+
+For rowwise eventually true adjacency, `W19InfiniteRowPattern` proves that every prescribed pair of infinite numerical reservoirs has an infinite positive rectangle or a genuine infinite half-graph order pattern. The specialization retains the real B moves and the first B return on each selected script. `W19StableRowReturn.stableResume` also records the necessary hypothesis that the current AC strategy can retain the selected C range. The weak and strict half-graph conventions are interconverted by thinning.
+
+A broader structural argument is being assembled for every countable additively indecomposable order ω^δ. A triangle-free graph has no diagonal edge in the iterated-ultrafilter relation. If the two orders of ultrafilter quantification disagree, `W19StableUltrafilter.half_of_asymmetry` explicitly constructs an infinite half-graph. In its absence the relation is symmetric, and finitely many compatibility conditions can be preserved at arbitrarily late children of an ultrafilter sum. The remaining components are an infinite-branch representation of the ordinal and fair recursive selection of mutually compatible types.
+
+The complete helper snapshot at d0d0406805f4b7e972990e0f9187bd8805e4127b passed a joint native audit. All 1,071 remote Lean files matched their Git blobs. The 537 helper modules imported together, all 1,967 distinct declaration axiom reports matched the expected set, and no extra source tokens, axioms or output were present. The official unfinished target is outside that helper snapshot.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
