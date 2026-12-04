@@ -20,3 +20,21 @@ If a representation contributes to an unsupported class then its odd prime p is 
 For example, every class modulo a prime power is supported by the Lean theorem in positive/Positive.lean. Each such class therefore has positive lower density of represented integers. Pointwise positivity is stronger and remains open.
 
 K. S. Enoch Lee, [On the Sum of a Prime and a Fibonacci Number, Lemma 3](https://arxiv.org/pdf/1011.0173). [Zhi-Wei Sun's sequence and conjecture](https://oeis.org/A154258).
+
+## A positive proportion with many distinct prime summands
+
+In every supported class there are constants c₁,c₂>0 such that, for every sufficiently large X, at least c₁X integers in [X,2X] have at least c₂ log X **distinct prime summands** in admissible representations. The following refinement uses the same published second-moment estimate.
+
+Put L=log X/log φ. In the witnessing index classes modulo T, use only 3L/4≤s≤7L/8 and L/8≤t≤L/4. These windows contain ≫_T log X indices each. Between successive permitted s the Fibonacci gap is ≫ X^(3/4), whereas F_t²≤O(X^(1/2)). Hence the shifts F_s+F_t² attached to different s are distinct for all sufficiently large X. At a single s the squares strictly increase, giving distinct shifts throughout the rectangle. Every shift is o(X). Select primes p in [X,3X/2] in the same reduced residue a modulo q. All triples yield an admissible n in [X,2X] and in the chosen class. Their total multiplicity is at least cX log X for a fixed c>0. For a fixed n all these triples have different prime summands, as n minus a distinct shift is distinct.
+
+Let H(n) count these triples and let H_t(n) count the contribution at t. Pointwise H_t(n)≤u(n−F_t²). Summed over n∈[X,2X], the square of each translated count is O(X), uniformly in t by Lee's Lemma 3 at 2X. Finite Cauchy–Schwarz over the O(log X) indices t gives
+```math
+\sum_{X\le n\le 2X} H(n)^2
+\le (\#\{t\})\sum_t\sum_{X\le n\le2X} H_t(n)^2
+\ll X(\log X)^2 .
+```
+There are at most 2X integers in the interval for X≥2. Those with H(n)<(c/4)log X carry at most (c/2)X log X of the first moment. The remaining integers carry at least (c/2)X log X. Applying Cauchy–Schwarz on that set gives a cardinality lower bound ≫_{q,r} X. This holds on each sufficiently large dyadic interval. Sun's stronger conjecture would require a positive logarithmic lower bound eventually at every integer. See Remark 3.2 of [Sun, Mixed Sums of Primes and Other Terms](https://arxiv.org/pdf/0901.3075).
+
+## Sharp count for a nonempty unsupported class
+
+If an unsupported class contains even one represented integer, fix one of its triples (p₀,s₀,t₀). Keep p₀ fixed and vary s,t along the witnessing residue classes modulo the same Fibonacci period T. All such triples preserve parity and the class modulo q. Choose the two separated index windows used above. They produce ≫_{q,r}(log X)² distinct shifts, and p₀+F_s+F_t²≤X for sufficiently large X. Combining this lower bound with the exceptional-prime upper bound gives Θ_{q,r}((log X)²) distinct represented integers **through X** in that class. For cumulative counts, every fixed residue class therefore has one of three growth rates: identically zero, order (log X)², or order X. A lower bound in each dyadic interval is established for the supported case only.
