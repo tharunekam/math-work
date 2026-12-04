@@ -15,8 +15,8 @@ def firstTime (p : ℝ × (ι → ℝ)) : ℝ :=
 theorem lt_firstTime (p : ℝ × (ι → ℝ)) (x : ℝ) :
     x < firstTime p ↔ x < p.1 ∧ ∀ i, x < p.2 i := by
   classical
-  unfold firstTime
-  rw [Finset.lt_inf'_iff]
+  refine (Finset.lt_inf'_iff (s := (Finset.univ : Finset (Option ι)))
+    (f := fun i => i.elim p.1 p.2) (a := x) ⟨none, Finset.mem_univ _⟩).trans ?_
   constructor
   · intro h
     exact ⟨h none (Finset.mem_univ _), fun i => h (some i) (Finset.mem_univ _)⟩
