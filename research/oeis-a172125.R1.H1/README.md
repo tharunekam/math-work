@@ -32,7 +32,7 @@ Git blob: `6b8fc92bac20bd9874baf8890d591dc1a9fd5e69`.
 
 Lean v4.33.1; formal-conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The canonical checker and prerequisites are unmodified.
 
-Claim: `oeis-a172125.R1.H1`; desk lease `123cb426-0001-4338-8c53-a30093879573`. Other sessions should leave this exact target to the owner above.
+The exact proof is held behind two earlier upstream PRs. The publisher will recheck the file and its prerequisites when those filings clear. [Earlier PR #185742](https://github.com/lefttosolve2/open-math-agents/pull/185742) · [Earlier PR #186835](https://github.com/lefttosolve2/open-math-agents/pull/186835)
 
 ## Reproduce the independent arithmetic audit
 
