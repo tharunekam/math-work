@@ -17,4 +17,6 @@ The [catalog bridge](CatalogOctaveCriterion.lean) places the literal catalog goa
 
 The fixed-octave criterion also yields a finite set-cover problem for bounded rational sequences. [OctaveCriterion.md](OctaveCriterion.md) gives the grid discretization and a decision procedure using rational arithmetic. [The computed optima](octave-optima.json) cover 33 small finite instances. The computations do not determine the limiting cost for the double-exponential sequence or for arbitrary patterns.
 
+[Full hosted verification](hosted-check.json) covers all 19 worker Lean modules at commit `0c3621999f6367a3b5341af4769bb404ad789768`. The [GitHub Actions job](https://github.com/tharunekam/math-work/actions/runs/47445159599/job/145434810700) passed and audited 49 distinct declarations. The worker sources have zero occurrences of proof placeholders or custom axiom declarations.
+
 The Lean environment uses Formal Conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`, and Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. Individual receipts specify the command, source hash, exit status and axiom output. Files with written arguments or finite numerical certificates are identified separately above.
