@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "record_type": "whole_plane_wrapper_candidate",
+  "status": "WHOLE_PLANE_WRAPPER_UNVERIFIED_CORE_VERIFIED",
+  "target": "mo-361229",
+  "parent_problem_solved": false,
+  "exact_target_acceptance": false,
+  "upstream_merged": false,
+  "candidate": {
+    "bytes": 234660,
+    "sha256": "5cc312d442bf0606fd7b9f555cd3e938288d65026f034e34a223f78b4199f64c",
+    "git_blob": "ce35d685756fc908d55f8405a9489a10efdfd84d"
+  },
+  "request": {
+    "bytes": 1486,
+    "sha256": "665bea32c447fb8827ab2d0890c2fc61dd7ed0d38296a7aaba21e4f6330d4178",
+    "git_blob": "ab9090d07ba4ae6a4ce7f689fc9f11a340b2b610"
+  },
+  "accepted_core": {
+    "source_blob": "17e35e495ea1dd5d7fb5df7c5a06e6d9094b3a5f",
+    "source_sha256": "83a863b5bcfaf5fd49129b763f690156afe17c222f3ab6090753cc31db24c0fa",
+    "bytes": 224780,
+    "run_id": 47409560930,
+    "head_commit": "26f29960e8b442b6e590b23cab21d839960b11f6",
+    "receipt_blob": "954ceaccd28d270df64adbac148d9dd01813ab5e",
+    "receipt_sha256": "1daaa360545107a7db585f6d4ae816f084a45a958134c79be5b71a7669564fb4",
+    "independent_summary_blob": "ea65294ac046209941b080f9ef283e0f20e7354c",
+    "compiler_exit": 0,
+    "core_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "preserved_as_exact_prefix": true
+  },
+  "wrapper": {
+    "separate_source_blob": "d17f969c1a3c51979865cb927ccd227d5edf1430",
+    "source_sha256": "83cb700b98b27cfcefb57eb11fc6b2e725ee91f5a193ce0c7dfc025f69ad1bfc",
+    "bytes": 9879,
+    "proof_strategy": [
+      "Split Frobenius-fixed curve points into derivative-nonzero and derivative-zero subsets.",
+      "Apply the accepted twisted upper bound with R=Y, D=1 and weights1 to the derivative-nonzero subset.",
+      "Bound derivative-zero points by the accepted elementary intersection estimate 2*m^3, using irreducibility and derivative degree to exclude divisibility.",
+      "Absorb that constant into c*sqrt(q), transfer finite-field points injectively into the algebraic closure, normalize a general absolutely irreducible plane polynomial, and handle small fields by q^2.",
+      "Combine the new all-points upper estimate with the accepted uniform lower estimate to bound the absolute error."
+    ],
+    "new_theorems": [
+      "Polynomial.Bivariate.exists_card_all_frobenius_le_add_mul_sqrt",
+      "Polynomial.Bivariate.exists_card_le_of_monic",
+      "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
+      "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible"
+    ],
+    "final_target": "∀ d : ℕ, ∃ c : ℝ, 0 ≤ c ∧ ∀ finite fields F and f : MvPolynomial (Fin 2) F, totalDegree f ≤ d → Irreducible (f.map (algebraMap F (AlgebraicClosure F))) → |(#zeros(f) : ℝ) - #F| ≤ c * sqrt(#F)",
+    "additional_assumptions": "No smoothness, derivative, monicity or lower-field-size assumption in the final theorem."
+  },
+  "verification": {
+    "requested_reports": [
+      "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
+      "Polynomial.Bivariate.exists_card_ge_of_monic",
+      "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
+      "MvPolynomial.exists_monic_normalization",
+      "Polynomial.Bivariate.exists_card_all_frobenius_le_add_mul_sqrt",
+      "Polynomial.Bivariate.exists_card_le_of_monic",
+      "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
+      "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible"
+    ],
+    "source_placeholder_or_custom_axiom_tokens": 0,
+    "not_yet_compiled": true,
+    "awaiting": "Compiler exit0 and all eight root reports using only standard axioms."
+  },
+  "provenance": {
+    "original_source_repo": "AxiomMath/Stacks",
+    "original_source_commit": "012108f61d7f92a6ffc35ec3f263b6da5d438125",
+    "license_and_original_source_manifest_blob": "2749f8da2a1b74c818d2cced15d7a3fefbf485db",
+    "wrapper_author": "math-fleet w29 research agent"
+  }
+}

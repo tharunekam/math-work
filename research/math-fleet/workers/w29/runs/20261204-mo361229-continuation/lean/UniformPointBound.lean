@@ -36,7 +36,7 @@ theorem pointFiber_card_le {B A K : Type*} [CommRing B] [CommRing A] [Field K]
   classical
   have h := independent_restrictions (K := K) t ht
   let : Finite (A →ₐ[B] K) := h.finite
-  letI := Fintype.ofFinite (A →ₐ[B] K)
+  let := Fintype.ofFinite (A →ₐ[B] K)
   simpa [Nat.card_eq_fintype_card] using h.fintype_card_le_finrank
 
 end ProfiniteDomain.PointBounds

@@ -5,19 +5,23 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "mo-361229",
   "source_input": "probe.lean",
-  "source_sha256": "83a863b5bcfaf5fd49129b763f690156afe17c222f3ab6090753cc31db24c0fa",
+  "source_sha256": "5cc312d442bf0606fd7b9f555cd3e938288d65026f034e34a223f78b4199f64c",
   "import_module": "OMAStatements.S_mo_361229",
   "timeout_seconds": 1800,
   "expected_prerequisite": {
     "path": "statements/mo-361229.lean",
     "git_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef"
   },
-  "purpose": "Port the elementary Stepanov upper and lower plane-curve point estimates from immutable AxiomMath/Stacks sources to the required Lean and Mathlib versions, without adding axioms.",
+  "purpose": "Verify the whole-plane finite-field upper estimate, including singular points, and combine it with the accepted elementary lower estimate to prove the uniform absolute point-count error bound. The original 15-module core has independently passed run 47409560930 with standard axioms only; this request checks that exact core plus four new wrapper theorems.",
   "inspect_target_inventory": true,
   "requested_helper_axiom_reports": [
     "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
     "Polynomial.Bivariate.exists_card_ge_of_monic",
     "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
-    "MvPolynomial.exists_monic_normalization"
+    "MvPolynomial.exists_monic_normalization",
+    "Polynomial.Bivariate.exists_card_all_frobenius_le_add_mul_sqrt",
+    "Polynomial.Bivariate.exists_card_le_of_monic",
+    "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
+    "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible"
   ]
 }
