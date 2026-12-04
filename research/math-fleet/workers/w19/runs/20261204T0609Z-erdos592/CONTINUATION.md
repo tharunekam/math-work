@@ -460,6 +460,10 @@ The finite implication now has a native Lean proof. Input consists only of twent
 
 `W19FinishTailTriangle` constructs a physical witness with an independently located interior host and a bounded final suffix, including X=(1,3,1) and Y=(2,2), a pair the older recognizer misses. `W19FlatTwoBarrier.necessary` proves that a potential fixed, winning, triangle-avoiding game at constant right height two must start on the left with a unit gap, and must encounter a two before its first three, preceded only by ones. This is a genuine necessary condition at arbitrary lengths. `W19AnalyticCompleteness.flatThreeEntry` extracts an actual accepted certificate for every flat-three right profile, and its companion theorem covers the mixed cases where a right gap adjacent to a maximal left gap reaches that maximum. Twelve declarations and five modules compiled cleanly.
 
+## Frozen source for the unrestricted induced-hexagon consequence
+
+The complete candidate in `drafts/W19InducedHexagons.lean` composes the checked physical ring, finite induced six-cycle and twin-free transport. It also derives countably many ordered, mutually anticomplete induced six-cycles using the verified finite-pattern assembly theorem. This candidate has no holes or additional axioms in its source. Native compilation was running when the sources were frozen. Its classification status remains pending until compilation and axiom audit finish. The broadened hosted checker retains the earlier ten helper roots and adds this candidate and the constant-right geometry.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
