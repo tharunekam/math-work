@@ -153,6 +153,10 @@ For k<n/4, adjoining the normalized coordinates and their conjugates gives exact
 
 For every prescribed divergence h(n)→∞ there are disjoint subsets of the Gaussian lattice with sizes n and m where n/m→∞, n/m≤h(n), giving o(n/√log n) complete distances. The proof gives both the exact leading term in terms of an independent Bernoulli tail and a construction for each prescribed large n. One may trim B to floor(n/h(n)) to get that exact smaller-side count, when meaningful; the matching asymptotic is for the original masks. Their palette is nevertheless larger than m/√log m. This proves a distinct, unbalanced statement. For unrestricted coordinate fields the complex base-place norm xy also has a sharp 6/π continuous volume bound; the fixed regular window leading coefficient and its hypotheses are in the companion notes.
 
+## Prescribed unequal sizes: two distinct improvements
+
+The dense large-color construction reaches the sharp residue-saving exponent log(2)−1/2. A second construction gives an explicit upper for *each prescribed pair* 1≤m≤n with h=n/m→∞: the larger-size classical benchmark times exp(−(log 2+o(1)) log h/log log h). For this construction, every difference norm is M times another represented integer; a Gaussian factor allocation and lattice rounding give the matching count when both radii contain many modulus cells. Its gain cannot be transferred to the balanced scale by trimming.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
