@@ -3,7 +3,7 @@ import Mathlib
 namespace MathFleetExactCell
 
 /-- The ordered edge energy of ordinary mask 3384 with pivot 13. -/
-def maskCost (a b c d e f : ℝ) : ℝ :=
+noncomputable def maskCost (a b c d e f : ℝ) : ℝ :=
   2*e*f + 2*(1/2-(a+b+c+d+e+f))*d
 
 /-- Exact twelve-term certificate on a polyhedral region. -/
