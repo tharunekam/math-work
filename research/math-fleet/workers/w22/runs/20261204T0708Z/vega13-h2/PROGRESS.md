@@ -208,3 +208,13 @@ Reran wire decoding and the independent arithmetic verifier for every listed cel
 ### Thirty-one external regions and an actual compressed policy pilot
 
 Cell 8 cleared nine quadratic leaves and 4706 row implications, leaving only outer cell 12 outside the exact rational cover. Lean checked all five real compressed policy frames from the cell 17 pilot. The wire-level strict closure example also passed. These are intermediate receipts; the exact H2 proof remains open.
+
+### Exact affine case completion: 12
+
+Cell 12: 24 exhaustive splits, 25 quadratic leaves, 510 positive selectors, and 13260 checked row implications. Binary packet size 142624 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 32 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### Exhaustive exact arithmetic coverage of the entire strengthened family
+
+The last external case, cell 12, passed independent exact rational replay and binary reconstruction: 24 splits, 25 leaves, 510 positive policies, 13260 row implications. Every one of the 32 complementary regions now has a mathematical certificate. The kernel-checked canonical reduction makes the remaining task explicit: full formal certificate replay, clean upstream checker, and submission. Status remains IN_PROGRESS.
