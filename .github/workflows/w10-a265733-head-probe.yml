@@ -1,0 +1,36 @@
+name: W10 A265733 head path calibration
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/head-probe/**
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  probe:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/head-probe
+    steps:
+      - name: Read the triggering research packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/head-probe/
+      - name: Check the two immutable public control commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "$PACKET/probe.py" results
+      - name: Retain query, raw response and calibration receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-a265733-head-probe-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14

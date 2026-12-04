@@ -1,0 +1,28 @@
+query HeadPathCalibration($base: GitObjectID!, $head: GitObjectID!, $prerequisite: String!, $proof: String!) {
+  canonical: repository(owner: "lefttosolve2", name: "open-math-agents") {
+    nameWithOwner
+    isPrivate
+    head: object(oid: $base) {
+      __typename
+      oid
+      ... on Commit {
+        tree { oid }
+        control: file(path: $prerequisite) { oid object { __typename } }
+        target: file(path: $proof) { oid object { __typename } }
+      }
+    }
+  }
+  fork: repository(owner: "tharunekam", name: "open-math-agents") {
+    nameWithOwner
+    isPrivate
+    head: object(oid: $head) {
+      __typename
+      oid
+      ... on Commit {
+        tree { oid }
+        target: file(path: $proof) { oid object { __typename } }
+      }
+    }
+  }
+  rateLimit { cost remaining resetAt }
+}
