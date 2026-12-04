@@ -8,19 +8,19 @@ namespace W38.PrimePowerFourierWindows
 
 theorem prime_power_gap_gain (p k r : ℕ) (hp : p.Prime) (hk : k ≠ 0)
     (hq : 2 < p^k) (hshort : 6 * (r * p^k) ≤ (p^k)^2 - 1) :
-    let b := p^k
-    let M := b^2-1
+    let b : ℕ := p^k
+    let M : ℕ := b^2-1
     (M : ℝ) * ((b : ℝ)-r) + r*((b : ℝ)*Real.sqrt b/2-1) ≤
-      (M : ℝ) * (Finset.maxSidonSubsetCard (Finset.Icc 1 (M-r*b)) : ℝ) := by
-  let b := p^k
-  let M := b^2-1
+      (M : ℝ) * (Finset.maxSidonSubsetCard (Finset.Icc (1 : ℕ) (M-r*b)) : ℝ) := by
+  let b : ℕ := p^k
+  let M : ℕ := b^2-1
   change 2 < b at hq
   change 6 * (r*b) ≤ M at hshort
   have htwo : 2 ≤ b := by omega
   have hb2 : 4 ≤ b^2 := by simpa only [pow_two] using Nat.mul_le_mul htwo htwo
   have hM : 1 < M := by dsimp [M]; omega
-  letI : NeZero M := ⟨by omega⟩
-  letI : Fact (1 < M) := ⟨hM⟩
+  let : NeZero M := ⟨by omega⟩
+  let : Fact (1 < M) := ⟨hM⟩
   obtain ⟨S, hs, hc, hsq⟩ := W38.BoseFourierRuler.prime_power_ruler p k M hp hk hq rfl
   change S.card = b at hc
   have hχ : (ZMod.stdAddChar (N := M)) ≠ 0 := by
@@ -46,9 +46,9 @@ theorem two_extra_marks (p k r : ℕ) (hp : p.Prime) (hk : k ≠ 0) (hq : 2 < p^
     (hshort : 6 * (r * p^k) ≤ (p^k)^2 - 1)
     (hlarge : 3 * Real.sqrt (p^k : ℕ) ≤ (r : ℝ)) :
     p^k-r+2 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 ((p^k)^2-1-r*p^k)) := by
-  let b := p^k
-  let M := b^2-1
-  let H := Finset.maxSidonSubsetCard (Finset.Icc 1 (M-r*b))
+  let b : ℕ := p^k
+  let M : ℕ := b^2-1
+  let H := Finset.maxSidonSubsetCard (Finset.Icc (1 : ℕ) (M-r*b))
   change b-r+2 ≤ H
   change 2 < b at hq
   change 6 * (r*b) ≤ M at hshort
@@ -84,37 +84,37 @@ theorem prime_power_integer_gain (p k r s : ℕ) (hp : p.Prime) (hk : k ≠ 0)
     (hb : 4 ≤ p^k) (hshort : 6 * (r*p^k) ≤ (p^k)^2-1)
     (hr : 16*p^k*(s*s) ≤ r*r) :
     p^k+s ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 ((p^k)^2-1-r*p^k))+r := by
-  let b := p^k
-  let M := b^2-1
+  let b : ℕ := p^k
+  let M : ℕ := b^2-1
   have hq : 2 < b := by change 4 ≤ b at hb; omega
   have hpos : 0 < b^2 := pow_pos (by omega) 2
   have hp2 : M+1 = b*b := by rw [← pow_two]; exact Nat.sub_add_cancel hpos
   have hfour : 4 ≤ b^2 := by
     have htwo : 2 ≤ b := by omega
     simpa only [pow_two] using Nat.mul_le_mul htwo htwo
-  letI : NeZero M := ⟨by dsimp [M]; omega⟩
+  let : NeZero M := ⟨by dsimp [M]; omega⟩
   exact W38.WindowOscillation.integer_gain_of_mass_bound (M := M) hb hp2 hr
     (prime_power_gap_gain p k r hp hk hq hshort)
 
 /-- An unbounded family of integer gains over b-r, with an explicit power of two as parent. -/
 theorem powers_of_two_window (k : ℕ) (hk : 1 ≤ k) :
-    let t := 2^(k+2)
-    let b := t^4
-    let r := t^3
+    let t : ℕ := 2^(k+2)
+    let b : ℕ := t^4
+    let r : ℕ := t^3
     b+2^k ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (b^2-1-r*b))+r := by
-  let t := 2^(k+2)
+  let t : ℕ := 2^(k+2)
   have ht : t = 4*2^k := by dsimp [t]; rw [pow_add]; ring
   have htk : 2 ≤ 2^k := by
     obtain ⟨j,hj⟩ := Nat.exists_eq_add_of_le hk
     rw [hj, pow_add, pow_one]
-    have h := Nat.pow_pos (by decide : 0 < 2) j
+    have h : 0 < (2 : ℕ)^j := pow_pos (by decide) j
     omega
   have hwide : 6 < t := by omega
   have hb : 4 ≤ t^4 := by
     calc
       4 ≤ t := by omega
       _ = t*1 := (Nat.mul_one t).symm
-      _ ≤ t*t^3 := Nat.mul_le_mul_left t (by positivity)
+      _ ≤ t*t^3 := Nat.mul_le_mul_left t (show 0 < t^3 from pow_pos (by omega) 3)
       _ = t^4 := by ring
   have hs : 6*(t^3*t^4) ≤ (t^4)^2-1 := by
     have h1 : 6*(t^3*t^4) < (t^4)^2 := calc
