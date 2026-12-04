@@ -667,7 +667,8 @@
         "Diagonal"
       ],
       "control": "DiagonalLocal",
-      "audit": "AuditDiagonalLocal"
+      "audit": "AuditDiagonalLocal",
+      "audited_declarations": 36
     },
     "corner-transversals": {
       "core": "Compact33",
@@ -716,6 +717,270 @@
       "control": "Forced14Checked",
       "audit": "AuditForced14",
       "actual_requests": 290
+    },
+    "upper-chart": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack"
+      ],
+      "control": "UpperChart",
+      "audit": "AuditUpperChart",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-seam": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart"
+      ],
+      "control": "UpperSeam",
+      "audit": "AuditUpperSeam",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-envelope": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam"
+      ],
+      "control": "UpperEnvelope",
+      "audit": "AuditUpperEnvelope",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-spill": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam"
+      ],
+      "control": "UpperSpill",
+      "audit": "AuditUpperSpill",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-history": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperEnvelope",
+        "UpperSpill"
+      ],
+      "control": "UpperHistory",
+      "audit": "AuditUpperHistory",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-stage": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperSpill"
+      ],
+      "control": "UpperStage",
+      "audit": "AuditUpperStage",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-band-chart": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperSpill",
+        "UpperStage"
+      ],
+      "control": "BandChart",
+      "audit": "AuditBandChart",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-band-run": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperSpill",
+        "UpperStage",
+        "BandChart"
+      ],
+      "control": "BandRun",
+      "audit": "AuditBandRun",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-band-product": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperSpill",
+        "UpperStage",
+        "BandChart",
+        "BandRun"
+      ],
+      "control": "BandProduct",
+      "audit": "AuditBandProduct",
+      "diagnostic_heartbeats": 150000
+    },
+    "upper-band-decode": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperSpill",
+        "UpperStage",
+        "BandChart",
+        "BandRun",
+        "BandProduct"
+      ],
+      "control": "BandDecode",
+      "audit": "AuditBandDecode",
+      "diagnostic_heartbeats": 150000
     }
   },
   "files": {
@@ -1148,12 +1413,12 @@
       "sha256": "e6fa966fa7e0d51fd3707eac96570397c531b6b2de853a9db0a9c54b49eb054c"
     },
     "DiagonalLocal.lean": {
-      "bytes": 8127,
-      "sha256": "eec718e41708db7718d3bae2288bcf186280df8aa85dd0dcec4c0b328b6d181a"
+      "bytes": 8145,
+      "sha256": "9b6f4e681fec0f6525016176607b27550a5c666c621e6d0b6a15afab99840dc2"
     },
     "AuditDiagonalLocal.lean": {
-      "bytes": 803,
-      "sha256": "00a8863937136effde222374902e9348ec0029c9ea411d452dfebb598cfc433b"
+      "bytes": 1862,
+      "sha256": "3880c3a60597c2c36d6cf83c296d3c8de2bd2cc21344d5bff5802fd7efbb0228"
     },
     "CornerSignatures.lean": {
       "bytes": 45416,
@@ -1234,6 +1499,86 @@
     "AuditForced14.lean": {
       "bytes": 220,
       "sha256": "19657ae1536d4981702d8c134dc8876f8db210767844bd5478202832dbea7666"
+    },
+    "UpperChart.lean": {
+      "bytes": 6044,
+      "sha256": "15cac66fc5485266c131c5f23b79137378f33ac8bf46c5f92748acb3eb184ac0"
+    },
+    "UpperSeam.lean": {
+      "bytes": 7025,
+      "sha256": "700ab72ca8c737cab17bac552c4746c6dbfe88580821c8d71bf77b9bd718f365"
+    },
+    "UpperEnvelope.lean": {
+      "bytes": 7676,
+      "sha256": "097d084b4a8aec54df4308fc011c763a853a873c76432076156f0e80754d2579"
+    },
+    "UpperSpill.lean": {
+      "bytes": 5133,
+      "sha256": "f8e71a2cca8fa9f4634b9f69cca332372dd1a60d79a9d6c60ad47c4aea885293"
+    },
+    "UpperHistory.lean": {
+      "bytes": 5890,
+      "sha256": "2f5f240e52376d72917e931cc8ad71d9f53ff92582ff97620953cd4d25d362fc"
+    },
+    "UpperStage.lean": {
+      "bytes": 5024,
+      "sha256": "7d98b8d77d405c0f190600b832df216498ffea83915d8022603a88083dcd6a20"
+    },
+    "BandChart.lean": {
+      "bytes": 6763,
+      "sha256": "1ca9325342c17868c7b443fde4863fdad0f33a209d08aea92a9e825dc2ca4c55"
+    },
+    "BandRun.lean": {
+      "bytes": 6296,
+      "sha256": "4437a3d6645ddd4f5b040e224082329eb1854140dda559b54410b66a2545d005"
+    },
+    "BandProduct.lean": {
+      "bytes": 6865,
+      "sha256": "a14d85260e91cd1fe697c41256c47c72df43adba53769b2dd9ee605f8f8c44e2"
+    },
+    "BandDecode.lean": {
+      "bytes": 2069,
+      "sha256": "6520584774e4735cacdcfd97b3fbe682a4c08a3a9717f3dfe99c7d4bbc05c86c"
+    },
+    "AuditUpperChart.lean": {
+      "bytes": 579,
+      "sha256": "5fef498764b1a5e4d84e7ac0fe3cb5fe77ed65db94cbe6e9aac9b76d8d034461"
+    },
+    "AuditUpperSeam.lean": {
+      "bytes": 416,
+      "sha256": "fb47f918123693a8c521c3638ff8ebda4dfd3707b6343a97f9e254ed8b2783c5"
+    },
+    "AuditUpperEnvelope.lean": {
+      "bytes": 420,
+      "sha256": "cf2ae6a2c49a89617588c05feb925d0f11f94267a7a75070cab13c47ae0b2e3c"
+    },
+    "AuditUpperSpill.lean": {
+      "bytes": 287,
+      "sha256": "8ad2297bb1e79e9b3e07185344bb69ea3931d8e28c6654d6360dfbb1651950d6"
+    },
+    "AuditUpperHistory.lean": {
+      "bytes": 501,
+      "sha256": "ccfd4344233c29f3d38b87e7e1995c1e63b18634e86ab62c919e640a746ce3ab"
+    },
+    "AuditUpperStage.lean": {
+      "bytes": 373,
+      "sha256": "a716e9966cef8cbd7b61bbb8826c9a2617d9f95c8f5bf264a4cf66787959b874"
+    },
+    "AuditBandChart.lean": {
+      "bytes": 347,
+      "sha256": "08cde9b6ac64a21557d516b7cc32008d3e7b3e500568b5e2f30c22356f9ac00b"
+    },
+    "AuditBandRun.lean": {
+      "bytes": 433,
+      "sha256": "60f42a5f7f1952ad268353587521764ac38145bd36b4abcb7a309d363b5b50d2"
+    },
+    "AuditBandProduct.lean": {
+      "bytes": 328,
+      "sha256": "d4ee8b767fb4a11d71c30e293d2c9a1886447b5a5e35f63d102c5680b0b96b39"
+    },
+    "AuditBandDecode.lean": {
+      "bytes": 169,
+      "sha256": "5181fd52f0b3fdc733ab944a50f447b3f05734b62c844626fa2e23d8e181dae8"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"

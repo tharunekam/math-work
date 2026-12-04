@@ -5,7 +5,7 @@
   "worker": "w30",
   "branch": "research/math-fleet/w30",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T21:46:24Z",
+  "updated_at": "2026-12-04T21:54:00Z",
   "generation": 2,
   "operations_claim_commit": "84a8f387deea4aafcf374eb57ea3cd6295c608a7",
   "scope": "Disprove the full registered universal formula by proving no 215-tile packing exists on the unrestricted 33 by 33 board.",
@@ -391,8 +391,10 @@
     "band_bridge_proposal": "82c221c013442305012120479183f0325d5d6be0",
     "column_run": 47429698118,
     "column_seconds_sum": 681.269927311,
-    "seam_checked": false,
-    "receipt": "verification/full-round-47429698118/CONCLUSION.md"
+    "seam_checked": true,
+    "receipt": "verification/full-round-47429698118/CONCLUSION.md",
+    "physical_transition_checked": true,
+    "seam_receipt": "verification/round11-47431632524/wcf-seam/CHECKER-RECEIPT.json"
   },
   "unconditional_lower": {
     "status": "NATIVE_COMPLETE_NOT_KERNEL",
@@ -403,56 +405,120 @@
     "receipt": "audit/lower-row-mdd/unrestricted-log.txt"
   },
   "latest_diagnostics": {
-    "commit": "039f444b4f7e66369c86a8dd2d9e6d1b55cd2488",
-    "run": 47428206526,
+    "commit": "30222ff337dfc2ad906398eb3f92b64c792dc262",
+    "run": 47431632524,
     "profiles": [
       {
-        "profile": "physical-cases",
-        "passed": true
+        "profile": "upper-stack",
+        "passed": false,
+        "axiom_declarations": 0,
+        "artifact": 15894355162,
+        "commands": [
+          {
+            "module": "UpperStack",
+            "exit": 137,
+            "seconds": 106.52360847900002,
+            "peak_kib": 14863748
+          }
+        ]
       },
       {
-        "profile": "lower-stack",
-        "passed": false
+        "profile": "wcf-seam",
+        "passed": true,
+        "axiom_declarations": 2,
+        "artifact": 15893494131,
+        "commands": [
+          {
+            "module": "AuditWCFSeam",
+            "exit": 0,
+            "seconds": 3.472133265000025,
+            "peak_kib": 7188532
+          },
+          {
+            "module": "WCFSeamIsolated",
+            "exit": 0,
+            "seconds": 3.7727153799999655,
+            "peak_kib": 7211216
+          }
+        ]
       },
       {
-        "profile": "direct56",
-        "passed": true
+        "profile": "physical-stack",
+        "passed": true,
+        "axiom_declarations": 5,
+        "artifact": 15893324209,
+        "commands": [
+          {
+            "module": "AuditPhysicalStack",
+            "exit": 0,
+            "seconds": 3.7234087550000083,
+            "peak_kib": 7189752
+          },
+          {
+            "module": "PhysicalStack",
+            "exit": 0,
+            "seconds": 5.326526199,
+            "peak_kib": 7238296
+          }
+        ]
       },
       {
-        "profile": "symbolic-stack",
-        "passed": true
+        "profile": "shared-c09",
+        "passed": true,
+        "axiom_declarations": 6,
+        "artifact": 15891599020,
+        "commands": [
+          {
+            "module": "AuditSharedC09",
+            "exit": 0,
+            "seconds": 2.469951954999999,
+            "peak_kib": 7182544
+          },
+          {
+            "module": "WCF16B2SharedC09",
+            "exit": 0,
+            "seconds": 27.567219179000006,
+            "peak_kib": 11389376
+          }
+        ]
       },
       {
-        "profile": "wcf-direct",
-        "passed": true
+        "profile": "corner-signatures",
+        "passed": true,
+        "axiom_declarations": 9,
+        "artifact": 15893408798,
+        "commands": [
+          {
+            "module": "AuditCornerSignatures",
+            "exit": 0,
+            "seconds": 2.369449086000003,
+            "peak_kib": 7180984
+          },
+          {
+            "module": "CornerSignatures",
+            "exit": 0,
+            "seconds": 4.322474353000018,
+            "peak_kib": 7415348
+          }
+        ]
       },
       {
-        "profile": "symbolic-control",
-        "passed": true
-      },
-      {
-        "profile": "weighted-first",
-        "passed": true
-      },
-      {
-        "profile": "weighted-physical",
-        "passed": false
-      },
-      {
-        "profile": "wcf-column09",
-        "passed": true
-      },
-      {
-        "profile": "wcf-sparse",
-        "passed": true
-      },
-      {
-        "profile": "indexed56",
-        "passed": true
+        "profile": "diagonal-local",
+        "passed": false,
+        "axiom_declarations": 0,
+        "artifact": 15893483737,
+        "commands": [
+          {
+            "module": "DiagonalLocal",
+            "exit": 1,
+            "seconds": 5.22552096199999,
+            "peak_kib": 7211932
+          }
+        ]
       }
     ],
-    "remaining_lower_diagnostics": 5,
-    "remaining_physical_image_diagnostics": 4
+    "upper_failure": "OOM_EXIT137_NO_DIAGNOSTICS",
+    "next": "Isolate upper modules and finish their assembly; recheck all36 diagonal declarations."
   },
   "kernel_benchmarks": {
     "status": "ALL_REAL_BENCHMARKS_PASSED",
@@ -489,18 +555,21 @@
     "source": "audit/row-mdd/SIX.md"
   },
   "shared_certificate": {
-    "status": "RADIX_SORT_RECHECK_QUEUED",
+    "status": "REAL_COLUMN09_KERNEL_PASSED_ALL96_RUNNING",
     "proposal": "4e7fcd51220f7c48e2cb8b21a60dd2ec74dc06ff",
     "coalesced_subgoals": 31790,
     "prior_unshared_calls": 1050460,
     "all96_obligations": true,
-    "additional_mathematical_data_bytes": 0
+    "additional_mathematical_data_bytes": 0,
+    "real_column09_seconds": 27.567219179,
+    "run": 47431632524
   },
   "diagonal_bridge": {
-    "status": "FIRST_GEOMETRIC_CORE_CLOSED_TWO_SIMP_REPAIRS_PENDING_LOCAL_TRANSLATION_CHECK",
+    "status": "CORE_COMPILED_LOCAL_TWO_REWRITES_REPAIRED_AWAITING_RECHECK",
     "source": "formal/compact33/Diagonal.lean",
     "theorems": 21,
-    "full_root_solved": false
+    "full_root_solved": false,
+    "audited_declarations_next": 36
   },
   "unconditional_q2552_low": {
     "status": "NATIVE_INDEPENDENTLY_VERIFIED_NOT_KERNEL",
@@ -512,7 +581,9 @@
     "signature_compressed_bytes": 8619,
     "old60mask_prerequisite": false,
     "lean_source_proposal": "e71046b66cad48217e58a9ea202e30a7b3be5a2f",
-    "lean_check": "QUEUED"
+    "lean_check": "QUEUED",
+    "signature_reader_checked": true,
+    "catalogue_physical_completeness_checked": false
   },
   "lower_correlated": {
     "status": "NATIVE_COMPLETE_NOT_KERNEL",

@@ -9,14 +9,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: a214294-isolated-integration-w30
+  group: a214294-isolated-modules-w30
   cancel-in-progress: false
 jobs:
   profile:
     strategy:
       fail-fast: false
       matrix:
-        profile: [physical-stack, upper-stack, wcf-seam, shared-c09, shared-all, diagonal-local, corner-signatures, corner-transversals, forced14-all]
+        profile: [diagonal-local, upper-chart, upper-seam, upper-envelope, upper-spill, upper-history, upper-stage, upper-band-chart, upper-band-run, upper-band-product, upper-band-decode]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:

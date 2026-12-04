@@ -172,8 +172,8 @@ theorem exact_ne_vacancies {F : Family} (valid : IsPacking 33 F) {p : Cell}
     apply mem_board.mpr
     dsimp [shift,NE] at high ⊢
     constructor <;> omega
-  rw [Finset.mem_sdiff,shiftedOn,true_and,Finset.mem_union,not_or,mem_nePre high,
-    shifted_coverage 0 17 16 (ne_box valid) (Nat.zero_le _) high.2]
+  simp only [Finset.mem_sdiff,shiftedOn,true_and,Finset.mem_union,not_or]
+  rw [mem_nePre high,shifted_coverage 0 17 16 (ne_box valid) (Nat.zero_le _) high.2]
   exact (ne_holes valid high on).symm
 
 theorem exact_sw_vacancies {F : Family} (valid : IsPacking 33 F) {p : Cell}
@@ -185,8 +185,8 @@ theorem exact_sw_vacancies {F : Family} (valid : IsPacking 33 F) {p : Cell}
     apply mem_board.mpr
     dsimp [shift,SW] at high ⊢
     constructor <;> omega
-  rw [Finset.mem_sdiff,shiftedOn,true_and,Finset.mem_union,not_or,mem_swPre high,
-    shifted_coverage 17 0 16 (sw_box valid) high.1 (Nat.zero_le _)]
+  simp only [Finset.mem_sdiff,shiftedOn,true_and,Finset.mem_union,not_or]
+  rw [mem_swPre high,shifted_coverage 17 0 16 (sw_box valid) high.1 (Nat.zero_le _)]
   exact (sw_holes valid high on).symm
 
 end Packing33Pilot.Diagonal
