@@ -117,7 +117,7 @@ def main():
         (OUT / "OMAStatements").mkdir(exist_ok=True)
         shutil.copyfile(CANONICAL, OUT / "OMAStatements/S_oeis_a214294.lean")
         compile_module("OMAStatements/S_oeis_a214294", env, canonical=True)
-        for stem in ["Compact33", selected["core"], selected["control"]]:
+        for stem in ["Compact33"] + selected.get("dependencies", [selected["core"]]) + [selected["control"]]:
             compile_module(stem, env)
             receipt["modules"].append({"module": stem,
                 "source_sha256": digest(OUT / (stem + ".lean")),

@@ -1,0 +1,3 @@
+# Cancelled exploratory compilation
+
+This run was cancelled by W30 after eight minutes of the expanded semantic check to replace an unstructured arithmetic search with explicit cap cases and to add progress markers and per-declaration heartbeat bounds. The precise slow declaration was not established. The isolated arithmetic PointCore and sparse watcher controls all completed successfully in a separate run. Cancellation prevented the container output copy, so this artifact has no completed Lean compile receipt or diagnostic log. It must not be counted as a successful kernel proof. The repaired attempt is pinned at 30549d1a5371f68c2f390f96edaa46583fd45d98.
