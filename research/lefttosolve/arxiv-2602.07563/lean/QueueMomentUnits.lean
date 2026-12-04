@@ -27,7 +27,9 @@ theorem row {b : ℝ} (hb : 0<b) (l : ℕ) (z s t v A T c p e : ℂ)
     (h : z=A*s-((l:ℂ)+1)*T*c*e*t+((l:ℂ)+1)*T*p*(t-v)) :
     unit b (l+1) z=A*unit b (l+1) s-T*c*(e/(b:ℂ))*unit b l t+
       T*(p/(b:ℂ))*(unit b l t-unit b l v) := by
-  have hc : coeff b l ≠ 0 := by exact_mod_cast (positive hb l).ne'
+  have hc : coeff b l ≠ 0 := by
+    unfold coeff
+    exact_mod_cast (positive hb l).ne'
   have hb' : (b:ℂ) ≠ 0 := by exact_mod_cast hb.ne'
   have hn : (l:ℂ)+1 ≠ 0 := by exact_mod_cast (show l+1≠0 by omega)
   unfold unit
@@ -37,7 +39,9 @@ theorem row {b : ℝ} (hb : 0<b) (l : ℕ) (z s t v A T c p e : ℂ)
 theorem shift {b : ℝ} (hb : 0<b) (l : ℕ) (x old e low : ℂ) :
     unit b (l+1) x = unit b (l+1) old+(e/(b:ℂ))*unit b l low+
       unit b (l+1) (x-old-((l:ℂ)+1)*e*low) := by
-  have hc : coeff b l ≠ 0 := by exact_mod_cast (positive hb l).ne'
+  have hc : coeff b l ≠ 0 := by
+    unfold coeff
+    exact_mod_cast (positive hb l).ne'
   have hb' : (b:ℂ) ≠ 0 := by exact_mod_cast hb.ne'
   have hn : (l:ℂ)+1 ≠ 0 := by exact_mod_cast (show l+1≠0 by omega)
   unfold unit

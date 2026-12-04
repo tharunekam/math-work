@@ -10,9 +10,9 @@ def H (m k j : ℕ) : ℂ := (j:ℂ)*((m:ℂ)/k)/((m:ℂ)-j)
 
 theorem normalized_disk {m n k : ℕ} (hk : 0 < k) (hm : k ≤ m) (hn : k ≤ n)
     {z : ℂ} (hz : ‖z‖ < ((m:ℝ)*n)/k) : ‖normalized m n k z‖ < 1 := by
-  have hk' : (0:ℝ)<k := by exact_mod_cast hk
-  have hm' : (0:ℝ)<m := by exact_mod_cast hk.trans_le hm
-  have hn' : (0:ℝ)<n := by exact_mod_cast hk.trans_le hn
+  have hk' : (0:ℝ) < k := by exact_mod_cast hk
+  have hm' : (0:ℝ) < m := by exact_mod_cast hk.trans_le hm
+  have hn' : (0:ℝ) < n := by exact_mod_cast hk.trans_le hn
   simp only [normalized,norm_div,norm_mul,Complex.norm_natCast]
   apply (div_lt_one (mul_pos hm' hn')).mpr
   linarith only [(lt_div_iff₀ hk').mp hz]
@@ -43,7 +43,7 @@ theorem pivot_identification {m n k i : ℕ} (z : ℂ) (hk : 0 < k) (hm : k ≤ 
   have hn' : (n:ℂ) ≠ 0 := by exact_mod_cast (hk.trans_le hn).ne'
   have hk' : (k:ℂ) ≠ 0 := by exact_mod_cast hk.ne'
   have hden : (n:ℂ)-k+((i:ℂ)+1) ≠ 0 := by
-    have h0 : (0:ℝ)<(n:ℝ)-k+((i:ℝ)+1) := by
+    have h0 : (0:ℝ) < (n:ℝ)-k+((i:ℝ)+1) := by
       have hle : (k:ℝ) ≤ n := by exact_mod_cast hn
       linarith [Nat.cast_nonneg (α:=ℝ) i]
     exact_mod_cast h0.ne'
