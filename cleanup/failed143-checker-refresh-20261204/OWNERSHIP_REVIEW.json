@@ -1,0 +1,108 @@
+{
+  "checked_at_utc": "2026-12-04T07:15:45.042894+00:00",
+  "cleanup_claim_from_parent": {
+    "evidence": "Parent reports planner + compare-and-swap commit with readback verification.",
+    "expires_at": "2026-12-04T08:42:14Z",
+    "generation": 2,
+    "head": "e95b0fd592533be39b9aa8f0eb2cc28448cff260",
+    "run_id": "w13-cleanup-20261204t0712z",
+    "task": "cleanup:w15-shutdown-pr-retries-20261204"
+  },
+  "existing_cleanup_task": {
+    "checkpoint": {
+      "commit": "2f785fb4fbfdfb57e8ae3b3dfa6bc857940d5070",
+      "path": "research/math-fleet/workers/w15/runs/20261204T0600Z-startup/retry-blocker.json"
+    },
+    "expires_at": null,
+    "generation": 1,
+    "opened_at": "2026-12-04T06:11:49.756706Z",
+    "phase": "blocked",
+    "reason": "All three original job reruns returned HTTP 403 Resource not accessible by integration; signed-in Brave workflow menu exposes no rerun control. Runner shutdown, not an observed Lean failure. Preserve source bytes. Resume on new authorized retry or actual changed CI/review evidence.",
+    "run_id": "w15-20261204"
+  },
+  "family_match_rule": "/(?:LonelyRunnerConjecture|lonely_runner_conjecture|Erdos1\\.erdos_1(?:\\.|\\b)|erdos-1(?:[^0-9]|$)|\\b(?:176278|176270|133246)\\b)/",
+  "maintenance_convention": {
+    "existing_task_scope": "The prior w15 task covers the same three original runner-shutdown PRs and denied reruns. Current-base exact-source verification is continuation of that existing maintenance scope.",
+    "guide": "ORCHESTRATION.md",
+    "planner": "tools/agent_claims.py",
+    "rule": "Use a stable lowercase operation ID and reuse the same ID across aliases and chats. A cleanup task identifies an exact issue, ref, PR head, or handoff.",
+    "run_id_rule": "The resumed maintenance run is distinct from the active w13 mathematical research run; the unchanged planner and compare-and-swap procedure were used by root.",
+    "task": "w15-shutdown-pr-retries-20261204",
+    "track": "cleanup"
+  },
+  "observations": [
+    {
+      "blob": "aa389f6f510005983963a5bceeedd8c5b9a0d040",
+      "head": "740ab45915bbb36ceddee2bcece50f8d59737648",
+      "matching_keys": [],
+      "matching_values": [],
+      "registry": "agent-operations",
+      "revision": 369
+    },
+    {
+      "blob": "1907aefd06f6c173c314f80b0ed192612a06096d",
+      "head": "30790a96fe0fa0bcb73eea764fbaa01cf7d6f80b",
+      "matching_keys": [],
+      "matching_values": [],
+      "registry": "math-fleet-control",
+      "revision": 1701
+    }
+  ],
+  "raw_pr_observations": {
+    "133246": {
+      "head": "316508b7f4d244227946aca27c42906189c06c13",
+      "mergeable": null,
+      "mergeable_state": "unknown",
+      "merged": false,
+      "rebaseable": null,
+      "state": "open"
+    },
+    "176270": {
+      "head": "8c9235084e2be02159b740ad1baa5f876ef642ff",
+      "mergeable": null,
+      "mergeable_state": "unknown",
+      "merged": false,
+      "rebaseable": null,
+      "state": "open"
+    },
+    "176278": {
+      "head": "d1a1c7c23247d234e88882538cac84bcfede5964",
+      "mergeable": null,
+      "mergeable_state": "unknown",
+      "merged": false,
+      "rebaseable": null,
+      "state": "open"
+    }
+  },
+  "scope_conclusion": "No active mathematical family owner was found in these operations/legacy registry snapshots or conventional worker STATE/CLAIM files. The only matching worker evidence is a historical different Erdos1 R1 target on w03; its current target is mo-474969. This bounded observation must be refreshed before a shared source-head rewrite.",
+  "worker_snapshot_path": "research/math-fleet/workers/w13/runs/20261204T0600Z/audit/CI_WORKER_OWNERSHIP_REFRESH.json",
+  "worker_snapshot_sha256": "ce399a09168bc34770c3bf3f6feedc95a57c43029f35d40c2ce8f53e14720f6a",
+  "worker_snapshot_summary": {
+    "missing_files": [],
+    "relevant_mentions": [
+      {
+        "active_summary": {
+          "active_run": "w03-764add3cd876-20261203T2157-foreground",
+          "active_target": "mo-474969",
+          "status": "complete_proof_proposal_open_awaiting_community_admission",
+          "updated_at": "2026-12-04T05:45:24Z"
+        },
+        "head": "cca9aa9d375a525ff328352cd354278e44b1c695",
+        "mentions": [
+          {
+            "json_path": ".historical_account_merge.target",
+            "value": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2"
+          },
+          {
+            "json_path": ".historical_account_merge.path",
+            "value": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean"
+          }
+        ],
+        "path": "research/math-fleet/workers/w03/STATE.json",
+        "ref": "refs/remotes/origin/research/math-fleet/w03"
+      }
+    ],
+    "state_claim_files": 33,
+    "worker_refs": 30
+  }
+}
