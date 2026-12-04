@@ -1,0 +1,90 @@
+{
+  "status": "standalone_pinned_kernel_check",
+  "official_root_verdict": null,
+  "source": "erdos50-research/formal/AffineWindowMass.lean",
+  "source_sha256": "9c7dfe3fbf1ff98e72dd19c639019f9125fa576ac821b1df9606c641e92e58ce",
+  "guard_and_audit_suffix": "\nsection\nopen Lean.Grind Std\nvariable {K : Type} [CommRing K] [LE K] [LT K] [IsLinearOrder K] [LawfulOrderLT K] [OrderedRing K]\nexample (f : K \u2192 K) (x slope c : K) (left right weights errors : Nat \u2192 K)\n    (hw : \u2200 n, 0 \u2264 weights n)\n    (hm : \u2200 N, \u2203 n : Nat, N \u2264 n \u2227 c \u2264 weights n * (f (right n) - f (left n)))\n    (hs : \u2200 k : K, \u2203 N : Nat, \u2200 n, N \u2264 n \u2192 k * (weights n * (right n - left n)) < c)\n    (he : \u2200 k : K, \u2203 N : Nat, \u2200 n, N \u2264 n \u2192 k * (weights n * errors n) < c)\n    (budget : K) (start : Nat) :\n    \u2203 n, start \u2264 n \u2227 (budget * errors n < f (right n) - f x - slope * (right n - x) \u2228\n      f (left n) - f x - slope * (left n - x) < -(budget * errors n)) :=\n  _root_.MathFleet.W28.affine_window_residual_violation f x slope c left right weights errors hw hm hs he budget start\nend\n#print \"W28_MASS_a490067e5e70913406d340fc216329fb\"\n#print axioms _root_.MathFleet.W28.affine_window_mass_upper\n#print axioms _root_.MathFleet.W28.affine_window_residual_violation\n",
+  "guarded_sha256": "a2668d866ebfc96fcf697a86757334cf2aa156190a34736a28130d41640a4d19",
+  "command": [
+    "lean",
+    "--json",
+    "--stdin"
+  ],
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checked_utc": "2026-12-04T07:42:31.740099+00:00",
+  "exit_code": 0,
+  "stderr": "",
+  "messages": [
+    {
+      "caption": "",
+      "data": "W28_MASS_a490067e5e70913406d340fc216329fb",
+      "endPos": {
+        "column": 6,
+        "line": 63
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 63
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.affine_window_mass_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 64
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 64
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.affine_window_residual_violation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 65
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 65
+      },
+      "severity": "information"
+    }
+  ],
+  "axiom_audits": [
+    {
+      "declaration": "MathFleet.W28.affine_window_mass_upper",
+      "line": 64,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "MathFleet.W28.affine_window_residual_violation",
+      "line": 65,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

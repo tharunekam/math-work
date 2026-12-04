@@ -1,0 +1,168 @@
+{
+  "status": "standalone_pinned_kernel_check",
+  "official_root_verdict": null,
+  "source": "erdos50-research/formal/TwoPrimeExponents.lean",
+  "source_sha256": "582b186a232d3b9bfc43907ea257366d7ab9bff7feb0d1a33b0bf8333108d1aa",
+  "guard_and_audit_suffix": "\nsection\nopen Lean.Grind Std\nvariable {K : Type} [CommRing K] [LE K] [LT K] [IsLinearOrder K] [LawfulOrderLT K] [OrderedRing K]\nexample (a m c e loss : Nat \u2192 K) (n : Nat)\n    (growth : \u2200 i, i < n \u2192 78 * a i \u2264 35 * (a (i+1) + c i))\n    (cost : \u2200 i, i < n \u2192 7 * m (i+1) \u2264 7 * (m i + e i) + 17 * a i)\n    (reserve : \u2200 i, i < n \u2192 loss i + (43 * e i + 85 * c i) \u2264 loss (i+1)) :\n    43*m n - 85*a n - loss n \u2264 43*m 0 - 85*a 0 - loss 0 :=\n  _root_.MathFleet.W28.two_prime_log_iteration a m c e loss n growth cost reserve\nexample (order : K) (hp : 0 < order) (h : 85 < 43*order) :\n    0 < 43*order+85 \u2227 0 < 170*order \u2227 85*(43*order+85) < 43*(170*order) \u2227\n    170*order < order*(43*order+85) :=\n  _root_.MathFleet.W28.affine_remainder_exponent_window order hp h\nend\n#print \"W28_TWO_PRIME_d793bf05b3c40e9b402d417f8b2b380d\"\n#print axioms _root_.MathFleet.W28.two_prime_exponent_identities\n#print axioms _root_.MathFleet.W28.two_prime_log_step\n#print axioms _root_.MathFleet.W28.two_prime_log_iteration\n#print axioms _root_.MathFleet.W28.two_prime_absorb_slack\n#print axioms _root_.MathFleet.W28.affine_remainder_exponent_window\n",
+  "guarded_sha256": "ad32bc99f7c114627ae898fe447b7a86dbb0a87e2baf8e6482c19c07d0f1228d",
+  "command": [
+    "lean",
+    "--json",
+    "--stdin"
+  ],
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checked_utc": "2026-12-04T07:39:44.326107+00:00",
+  "exit_code": 0,
+  "stderr": "",
+  "messages": [
+    {
+      "caption": "",
+      "data": "W28_TWO_PRIME_d793bf05b3c40e9b402d417f8b2b380d",
+      "endPos": {
+        "column": 6,
+        "line": 89
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 89
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.two_prime_exponent_identities' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 90
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 90
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.two_prime_log_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 91
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 91
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.two_prime_log_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 92
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 92
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.two_prime_absorb_slack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 93
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 93
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.affine_remainder_exponent_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 94
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 94
+      },
+      "severity": "information"
+    }
+  ],
+  "axiom_audits": [
+    {
+      "declaration": "MathFleet.W28.two_prime_exponent_identities",
+      "line": 90,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "MathFleet.W28.two_prime_log_step",
+      "line": 91,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "MathFleet.W28.two_prime_log_iteration",
+      "line": 92,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "MathFleet.W28.two_prime_absorb_slack",
+      "line": 93,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "MathFleet.W28.affine_remainder_exponent_window",
+      "line": 94,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
