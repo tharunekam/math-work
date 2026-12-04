@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:33:10Z.
+Updated: 2026-12-04T23:35:35Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -192,6 +192,8 @@ The proof in [the two-mesh note](audit/dense-independent-varying-lattices.md) re
 ## Finite construction under formal check
 
 Two disjoint 64-point integer masks have exactly 28 cross distances by exact enumeration of all 4,096 pairs. The squared spectrum ends at 149. Coordinates are in `research/compact64-28.json`; `Fleet661.minimalCrossDistances_64_le_28` is submitted to the research checker. The existing 273-declaration receipt remains authoritative until there is a clean new one.
+
+A separate balanced [256-point witness](research/compact256-100.json) has exactly 100 distances, as independently recomputed from 65,536 pairs. Its maximum squared distance is 641; among represented odd integers below that maximum the omissions are 613, 617 and 637. This witness has not been checked by Lean.
 
 ## Remaining research paths
 
