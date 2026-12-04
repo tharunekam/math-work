@@ -102,3 +102,5 @@ Checkpoint 25: [ALL-TWO-COMPONENT-FORESTS.md](ALL-TWO-COMPONENT-FORESTS.md). All
 Checkpoint 26: [TWO-TWO-NINE-FORESTS.md](TWO-TWO-NINE-FORESTS.md). All twelve (2,2,9) patterns and 84 rank-consistent words are excluded; 119 thirteen-endpoint patterns remain.
 
 Checkpoint 27: [TWO-THREE-EIGHT-FORESTS.md](TWO-THREE-EIGHT-FORESTS.md). All 13 (2,3,8) graphs excluded. There are 106 unresolved thirteen-endpoint forest patterns.
+
+Checkpoint 28: [PRIME-POLYGONS-AND-HALF-DISTANCES.md](PRIME-POLYGONS-AND-HALF-DISTANCES.md). All-prime polygon subset half-distance theorem proved and independently reviewed; thirteen scoped Lean helpers; 106 n18 thirteen-endpoint patterns remain. Guarded continuation ready.

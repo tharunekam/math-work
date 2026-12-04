@@ -113,3 +113,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 27
 
 [TWO-THREE-EIGHT-FORESTS.md](TWO-THREE-EIGHT-FORESTS.md) All 13 (2,3,8) graphs excluded. There are 106 unresolved thirteen-endpoint forest patterns.
+
+## Resumed checkpoint 28
+
+[PRIME-POLYGONS-AND-HALF-DISTANCES.md](PRIME-POLYGONS-AND-HALF-DISTANCES.md) All-prime polygon subset half-distance theorem proved and independently reviewed; thirteen scoped Lean helpers; 106 n18 thirteen-endpoint patterns remain. Guarded continuation ready.

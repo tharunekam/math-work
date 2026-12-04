@@ -1,0 +1,7 @@
+# Independent review of the three smallest odd prime orders
+
+The [small-prime extension](../review/full_prime_small.py), SHA-256 `6061c17029b4f7109f4a4d03457bbf08f185a059b570a50bf25fdf59d7ef3c0d`, invokes the same [finite verifier](../global_forcing/verify_full_prime_polygons.py) covered by the [joint polygon audit](prime_polygon_independent_audit.md). Its proof works for every odd prime for which the finite tests pass. In particular at $p=3$ there are three additional points on the three occupied axes, so the argument excluding the central site still applies, and a union size equal to $p$ already contradicts the assumed upper bound $p-1$.
+
+The root's verifier reproduced the [three rows](../review/full_prime_small.txt), SHA-256 `d0c489ab51d7205fd875237249aae5ccd93d65e8709b367c24adf48b435f0046`, byte for byte. I also ran the [separate field implementation](audit_three_small_primes.py), with the irreducible $i^2=-1$ representation at different splitting primes. At $p=3$ all three candidate residues have enlarged union size 3. At $p=5$ two residues give size 5 and eight give size 6. At $p=7$ all 21 residues give size 9. The fresh sets are distinct within each order and have exactly $(p-1)/2$ elements. [Independent output](audit_three_small_primes.txt)
+
+Thus the finite argument itself covers $p=3,5,7$ in addition to $p=11,13,17,19,23$, without invoking a small-cardinality classification. This is a bound of at least $p$ distances in a general-position $2p$-site set containing the full regular $p$-gon.
