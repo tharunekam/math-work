@@ -6406,11 +6406,639 @@ theorem H1_of_remaining_five_cap (hr : RemainingFiveCap) : H1 := by
 
 end MathFleetCanonicalVega
 
+namespace MathFleetHeavyVertex
+
+/- A vertex and a maximum-degree neighborhood inside its nonneighbors. -/
+theorem degree_weight_fractional
+    {W : Type*} [Fintype W] [DecidableEq W]
+    (R : W → W → Prop) [DecidableRel R]
+    (hSymm : ∀ x y, R x y → R y x)
+    (hTF : ∀ x y z, R x y → R y z → ¬ R x z)
+    (w : W → ℝ) (hw : ∀ z, 0 ≤ w z)
+    (hsum : (∑ z : W, w z) = 1)
+    (hind : ∀ I : Finset W, (∀ x ∈ I, ∀ y ∈ I, ¬ R x y) →
+      (∑ z ∈ I, w z) ≤ 2 / 5)
+    (v : W) (hv : (1 / 25 : ℝ) ≤
+      (1 - w v - (∑ z : W, if R v z then w z else 0)) * (w v - 1 / 10) ∨
+      1 / 5 ≤ w v) :
+    ∃ s : W → ℝ, (∀ z, 0 ≤ s z ∧ s z ≤ w z) ∧
+      (∑ z : W, s z) = 1 / 2 ∧
+      25 * (∑ x : W, ∑ y : W, if R x y then s x * s y else 0) ≤ 1 := by
+  classical
+  have hloop : ∀ z, ¬ R z z := by
+    intro z hz
+    exact hTF z z z hz hz hz
+  have hvhi : w v ≤ 2 / 5 := by
+    have h := hind {v} (by
+      intro x hx y hy
+      have hxv : x = v := Finset.mem_singleton.mp hx
+      have hyv : y = v := Finset.mem_singleton.mp hy
+      subst x
+      subst y
+      exact hloop v)
+    simpa using h
+  let N : Finset W := Finset.univ.filter (R v)
+  let S : Finset W := Finset.univ.filter (fun z => z ≠ v ∧ ¬ R v z)
+  have hvS : v ∉ S := by simp [S]
+  have hNind : ∀ x ∈ N, ∀ y ∈ N, ¬ R x y := by
+    intro x hx y hy
+    exact hTF x v y (hSymm v x (Finset.mem_filter.mp hx).2)
+      (Finset.mem_filter.mp hy).2
+  have hNm : (∑ z ∈ N, w z) ≤ 2 / 5 := hind N hNind
+  let M : ℝ := ∑ z ∈ S, w z
+  let h : ℝ := 1 / 2 - w v
+  have hpart : w v + (∑ z ∈ N, w z) + M = 1 := by
+    have hs :
+        (∑ z : W, w z) =
+          ∑ z : W, ((if z = v then w v else 0) +
+            (if R v z then w z else 0) +
+            (if z ≠ v ∧ ¬ R v z then w z else 0)) := by
+      apply Finset.sum_congr rfl
+      intro z _
+      by_cases hz : z = v
+      · subst z
+        simp [hloop v]
+      · by_cases hr : R v z <;> simp [hz, hr]
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib] at hs
+    have hs' : (∑ z : W, w z) = w v + (∑ z ∈ N, w z) + M := by
+      simpa [N, S, M, Finset.sum_filter] using hs
+    linarith only [hs', hsum]
+  have hMlo : 3 / 5 - w v ≤ M := by linarith only [hpart, hNm]
+  have hMpos : 0 < M := by linarith only [hMlo, hvhi]
+  have hh0 : 0 ≤ h := by dsimp [h]; linarith only [hvhi]
+  have hhM : h ≤ M := by dsimp [h]; linarith only [hMlo]
+  have hcrit : (1 / 25 : ℝ) ≤ M * (w v - 1 / 10) := by
+    rcases hv with hc | hc
+    · have hNsum : (∑ z ∈ N, w z) = ∑ z : W, if R v z then w z else 0 := by
+        simp only [N, Finset.sum_filter]
+      rw [hNsum] at hpart
+      have hMeq : M = 1 - w v - (∑ z : W, if R v z then w z else 0) := by
+        linarith only [hpart]
+      rw [hMeq]
+      exact hc
+    · have hsq := mul_nonneg (sub_nonneg.mpr hc)
+          (show 0 ≤ 1 / 2 - w v by linarith only [hvhi])
+      have hmul := mul_le_mul_of_nonneg_right hMlo
+          (show 0 ≤ w v - 1 / 10 by linarith only [hc])
+      nlinarith only [hsq, hmul]
+  let dS : W → ℝ := fun u => ∑ y ∈ S, if R u y then w y else 0
+  have hdS : ∀ u ∈ S, dS u ≤ 2 / 5 - w v := by
+    intro u hu
+    let T : Finset W := S.filter (R u)
+    have hvT : v ∉ T := by simp only [T, Finset.mem_filter]; tauto
+    have hTind : ∀ x ∈ insert v T, ∀ y ∈ insert v T, ¬ R x y := by
+      intro x hx y hy
+      rcases Finset.mem_insert.mp hx with hxv | hxT
+      · subst x
+        rcases Finset.mem_insert.mp hy with hyv | hyT
+        · subst y
+          exact hloop v
+        · exact (Finset.mem_filter.mp (Finset.mem_filter.mp hyT).1).2.2
+      · rcases Finset.mem_insert.mp hy with hyv | hyT
+        · subst y
+          intro hxy
+          exact (Finset.mem_filter.mp (Finset.mem_filter.mp hxT).1).2.2
+            (hSymm x v hxy)
+        · exact hTF x u y (hSymm u x (Finset.mem_filter.mp hxT).2)
+            (Finset.mem_filter.mp hyT).2
+    have hbound := hind (insert v T) hTind
+    have hmass : (∑ z ∈ insert v T, w z) = w v + dS u := by
+      rw [Finset.sum_insert hvT]
+      simp only [T, dS, Finset.sum_filter]
+    rw [hmass] at hbound
+    linarith only [hbound]
+  have hSne : S.Nonempty := by
+    by_cases he : S = ∅
+    · have hzero : M = 0 := by simp [M, he]
+      exact False.elim ((ne_of_gt hMpos) hzero)
+    · exact Finset.nonempty_iff_ne_empty.mpr he
+  obtain ⟨u, huS, hmax⟩ := Finset.exists_max_image S dS hSne
+  let m : ℝ := dS u
+  let K : Finset W := S.filter (R u)
+  have hmK : (∑ z ∈ K, w z) = m := by simp only [K, m, dS, Finset.sum_filter]
+  have hm0 : 0 ≤ m := by
+    rw [← hmK]
+    exact Finset.sum_nonneg (fun z _ => hw z)
+  have hmhi : m ≤ 2 / 5 - w v := hdS u huS
+  have hden : 0 < M - m := by linarith only [hMlo, hmhi]
+  have hnum : 0 ≤ h - m := by dsimp only [h]; linarith only [hmhi]
+  let c : ℝ := (h - m) / (M - m)
+  have hc0 : 0 ≤ c := div_nonneg hnum (le_of_lt hden)
+  have hc1 : c ≤ 1 := (div_le_one hden).mpr (by linarith only [hhM])
+  have hcm : c * (M - m) = h - m := div_mul_cancel₀ _ (ne_of_gt hden)
+  let E : ℝ := ∑ x ∈ S, ∑ y ∈ S, if R x y then w x * w y else 0
+  have hE : E ≤ M * m := by
+    calc
+      E = ∑ x ∈ S, w x * dS x := by
+        apply Finset.sum_congr rfl
+        intro x _
+        dsimp [dS]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro y _
+        by_cases hr : R x y <;> simp [hr]
+      _ ≤ ∑ x ∈ S, w x * m := by
+        apply Finset.sum_le_sum
+        intro x hx
+        exact mul_le_mul_of_nonneg_left (hmax x hx) (hw x)
+      _ = M * m := by rw [← Finset.sum_mul]
+  let f : W → ℝ := fun z => if z ∈ K then w z else c * w z
+  have hfbound : ∀ z, 0 ≤ f z ∧ f z ≤ w z := by
+    intro z
+    by_cases hz : z ∈ K
+    · simp only [f, if_pos hz]
+      exact ⟨hw z, le_rfl⟩
+    · simp only [f, if_neg hz]
+      exact ⟨mul_nonneg hc0 (hw z), by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hc1 (hw z)⟩
+  have hKfilter : S.filter (fun z => z ∈ K) = K := by
+    ext z
+    constructor
+    · intro hz
+      exact (Finset.mem_filter.mp hz).2
+    · intro hz
+      exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hz).1, hz⟩
+  have hfsum : (∑ z ∈ S, f z) = h := by
+    have heq : ∀ z, f z = c * w z + (if z ∈ K then (1 - c) * w z else 0) := by
+      intro z
+      by_cases hz : z ∈ K <;> simp [f, hz] <;> ring
+    simp_rw [heq]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_filter,
+      hKfilter, ← Finset.mul_sum, hmK]
+    change c * M + (1 - c) * m = h
+    nlinarith only [hcm]
+  let s : W → ℝ := fun z => if z = v then w v else if z ∈ S then f z else 0
+  have hsbound : ∀ z, 0 ≤ s z ∧ s z ≤ w z := by
+    intro z
+    by_cases hz : z = v
+    · subst z
+      simp only [s, if_pos rfl]
+      exact ⟨hw v, le_rfl⟩
+    · by_cases hzS : z ∈ S
+      · simpa only [s, if_neg hz, if_pos hzS] using hfbound z
+      · simp only [s, if_neg hz, if_neg hzS]
+        exact ⟨le_rfl, hw z⟩
+  have hfilter : Finset.univ.filter (fun z : W => z ∈ S) = S := by ext z; simp
+  have hssum : (∑ z : W, s z) = 1 / 2 := by
+    have heq : ∀ z, s z = (if z = v then w v else 0) + (if z ∈ S then f z else 0) := by
+      intro z
+      by_cases hz : z = v
+      · subst z; simp [s, hvS]
+      · simp [s, hz]
+    simp_rw [heq]
+    rw [Finset.sum_add_distrib]
+    have hsingle : (∑ z : W, if z = v then w v else 0) = w v := by simp
+    rw [hsingle, ← Finset.sum_filter, hfilter, hfsum]
+    dsimp only [h]
+    ring
+  have hKInd : ∀ x ∈ K, ∀ y ∈ K, ¬ R x y := by
+    intro x hx y hy
+    exact hTF x u y (hSymm u x (Finset.mem_filter.mp hx).2) (Finset.mem_filter.mp hy).2
+  have htermS : ∀ x y : W, R x y → f x * f y ≤ c * (w x * w y) := by
+    intro x y hxy
+    by_cases hx : x ∈ K
+    · have hy : y ∉ K := fun hy => hKInd x hx y hy hxy
+      simp only [f, if_pos hx, if_neg hy]
+      exact le_of_eq (by ring)
+    · calc
+        f x * f y = c * w x * f y := by simp only [f, if_neg hx]
+        _ ≤ c * w x * w y := mul_le_mul_of_nonneg_left (hfbound y).2 (mul_nonneg hc0 (hw x))
+        _ = c * (w x * w y) := by ring
+  have hQ : (∑ x : W, ∑ y : W, if R x y then s x * s y else 0) ≤ c * E := by
+    have hterm : ∀ x y : W,
+        (if R x y then s x * s y else 0) ≤
+        if x ∈ S then if y ∈ S then c * (if R x y then w x * w y else 0)
+          else 0 else 0 := by
+      intro x y
+      by_cases hr : R x y
+      · by_cases hx : x = v
+        · subst x
+          have hy : y ≠ v := by intro hy; subst y; exact hloop v hr
+          have hyS : y ∉ S := fun hyS => (Finset.mem_filter.mp hyS).2.2 hr
+          simp [s, hr, hy, hyS, hvS]
+        · by_cases hy : y = v
+          · subst y
+            have hxS : x ∉ S := fun hxS =>
+              (Finset.mem_filter.mp hxS).2.2 (hSymm x v hr)
+            simp [s, hr, hx, hxS, hvS]
+          · by_cases hxS : x ∈ S <;> by_cases hyS : y ∈ S
+            · simpa only [s, if_pos hr, if_neg hx, if_neg hy, if_pos hxS, if_pos hyS]
+                using htermS x y hr
+            all_goals simp [s, hr, hx, hy, hxS, hyS]
+      · simp [hr]
+    have hinner : ∀ x : W,
+        (∑ y : W, if x ∈ S then if y ∈ S then
+          c * (if R x y then w x * w y else 0) else 0 else 0) =
+        if x ∈ S then c * (∑ y ∈ S, if R x y then w x * w y else 0) else 0 := by
+      intro x
+      by_cases hx : x ∈ S
+      · simp only [if_pos hx]
+        rw [← Finset.sum_filter, hfilter, ← Finset.mul_sum]
+      · simp [hx]
+    calc
+      _ ≤ ∑ x : W, ∑ y : W, if x ∈ S then if y ∈ S then
+          c * (if R x y then w x * w y else 0) else 0 else 0 :=
+        Finset.sum_le_sum (fun x _ => Finset.sum_le_sum (fun y _ => hterm x y))
+      _ = c * E := by
+        simp_rw [hinner]
+        rw [← Finset.sum_filter, hfilter, ← Finset.mul_sum]
+  have hsquare : 0 ≤ M * (m - 1 / 5) ^ 2 :=
+    mul_nonneg (le_of_lt hMpos) (sq_nonneg _)
+  have hmargin : 0 ≤ m * (M * (w v - 1 / 10) - 1 / 25) :=
+    mul_nonneg hm0 (sub_nonneg.mpr hcrit)
+  have hfrac : 25 * m * M * (h - m) ≤ M - m := by
+    dsimp only [h]
+    nlinarith only [hsquare, hmargin]
+  have hfinal : 25 * (c * (M * m)) ≤ 1 := by
+    by_contra hn
+    have hbad := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) hden
+    have heq : (25 * (c * (M * m))) * (M - m) = 25 * m * M * (h - m) := by
+      calc
+        _ = 25 * m * M * (c * (M - m)) := by ring
+        _ = _ := by rw [hcm]
+    nlinarith only [hfrac, hbad, heq]
+  refine ⟨s, hsbound, hssum, ?_⟩
+  have hupper := hQ.trans (mul_le_mul_of_nonneg_left hE hc0)
+  nlinarith only [hupper, hfinal]
+
+theorem degree_weight_mask {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
+    (hsum : (∑ z, w z) = 1)
+    (hind : ∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ G.Adj x y) →
+      (∑ z ∈ I, w z) ≤ 2 / 5)
+    (v : V) (hv : (1 / 25 : ℝ) ≤
+      (1 - w v - (∑ z : V, if G.Adj v z then w z else 0)) * (w v - 1 / 10)) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ z ∈ I, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ I, w z) ≤ w j ∧
+      25 * MathFleetFractionalRounding.Q G
+        (fun z => if z ∈ I then w z else if z = j then
+          1 / 2 - (∑ x ∈ I, w x) else 0) ≤ 1 := by
+  classical
+  obtain ⟨s, hs, hmass, hcost⟩ := degree_weight_fractional G.Adj
+    (fun _ _ h => h.symm) hTF w hw hsum hind v (Or.inl hv)
+  obtain ⟨I, j, hj, hI, hcap, hE⟩ :=
+    MathFleetFractionalRounding.half_to_mask G w s hs hmass
+  refine ⟨I, j, hj, hI, hcap, ?_⟩
+  have hc : 25 * MathFleetFractionalRounding.Q G s ≤ 1 := hcost
+  nlinarith only [hE, hc]
+
+theorem one_fifth_vertex_mask {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
+    (hsum : (∑ z, w z) = 1)
+    (hind : ∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ G.Adj x y) →
+      (∑ z ∈ I, w z) ≤ 2 / 5)
+    (v : V) (hv : 1 / 5 ≤ w v) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ z ∈ I, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ I, w z) ≤ w j ∧
+      25 * MathFleetFractionalRounding.Q G
+        (fun z => if z ∈ I then w z else if z = j then
+          1 / 2 - (∑ x ∈ I, w x) else 0) ≤ 1 := by
+  classical
+  obtain ⟨s, hs, hmass, hcost⟩ := degree_weight_fractional G.Adj
+    (fun _ _ h => h.symm) hTF w hw hsum hind v (Or.inr hv)
+  obtain ⟨I, j, hj, hI, hcap, hE⟩ :=
+    MathFleetFractionalRounding.half_to_mask G w s hs hmass
+  refine ⟨I, j, hj, hI, hcap, ?_⟩
+  have hc : 25 * MathFleetFractionalRounding.Q G s ≤ 1 := hcost
+  nlinarith only [hE, hc]
+
+end MathFleetHeavyVertex
+
+namespace MathFleetHeavyVertex
+
+/- I is filled in full. S lies outside I, with no edges between I and S. -/
+theorem independent_base_fractional
+    {W : Type*} [Fintype W] [DecidableEq W]
+    (R : W → W → Prop) [DecidableRel R]
+    (hSymm : ∀ x y, R x y → R y x)
+    (hTF : ∀ x y z, R x y → R y z → ¬ R x z)
+    (w : W → ℝ) (hw : ∀ z, 0 ≤ w z)
+    (hind : ∀ I : Finset W, (∀ x ∈ I, ∀ y ∈ I, ¬ R x y) →
+      (∑ z ∈ I, w z) ≤ 2 / 5)
+    (I S : Finset W)
+    (hI : ∀ x ∈ I, ∀ y ∈ I, ¬ R x y)
+    (hIS : Disjoint I S)
+    (hcross : ∀ x ∈ I, ∀ y ∈ S, ¬ R x y)
+    (hcrit : (1 / 25 : ℝ) ≤ (∑ z ∈ S, w z) * ((∑ z ∈ I, w z) - 1 / 10)) :
+    ∃ s : W → ℝ, (∀ z, 0 ≤ s z ∧ s z ≤ w z) ∧
+      (∑ z : W, s z) = 1 / 2 ∧
+      25 * (∑ x : W, ∑ y : W, if R x y then s x * s y else 0) ≤ 1 := by
+  classical
+  let a : ℝ := ∑ z ∈ I, w z
+  let M : ℝ := ∑ z ∈ S, w z
+  let h : ℝ := 1 / 2 - a
+  change (1 / 25 : ℝ) ≤ M * (a - 1 / 10) at hcrit
+  have hM0 : 0 ≤ M := Finset.sum_nonneg (fun z _ => hw z)
+  have hMpos : 0 < M := by
+    by_contra hn
+    have hz : M = 0 := le_antisymm (le_of_not_gt hn) hM0
+    rw [hz, zero_mul] at hcrit
+    norm_num at hcrit
+  have haPos : 0 < a - 1 / 10 := by
+    by_contra hn
+    have hx := mul_nonpos_of_nonneg_of_nonpos hM0 (le_of_not_gt hn)
+    linarith only [hcrit, hx]
+  have hhM : h ≤ M := by
+    by_contra hn
+    have hp := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) haPos
+    dsimp only [h] at hp
+    nlinarith only [hcrit, hp, sq_nonneg (a - 3 / 10)]
+  let dS : W → ℝ := fun u => ∑ y ∈ S, if R u y then w y else 0
+  have hSne : S.Nonempty := by
+    by_cases he : S = ∅
+    · have hzero : M = 0 := by simp [M, he]
+      exact False.elim ((ne_of_gt hMpos) hzero)
+    · exact Finset.nonempty_iff_ne_empty.mpr he
+  obtain ⟨u, huS, hmax⟩ := Finset.exists_max_image S dS hSne
+  let m : ℝ := dS u
+  let K : Finset W := S.filter (R u)
+  have hmK : (∑ z ∈ K, w z) = m := by simp only [K, m, dS, Finset.sum_filter]
+  have hm0 : 0 ≤ m := by
+    rw [← hmK]
+    exact Finset.sum_nonneg (fun z _ => hw z)
+
+  have hKS : K ⊆ S := fun _ hz => (Finset.mem_filter.mp hz).1
+  have hIK : Disjoint I K := Finset.disjoint_left.mpr (fun hx hy =>
+    Finset.disjoint_left.mp hIS hx (hKS hy))
+  have hKInd : ∀ x ∈ K, ∀ y ∈ K, ¬ R x y := by
+    intro x hx y hy
+    exact hTF x u y (hSymm u x (Finset.mem_filter.mp hx).2) (Finset.mem_filter.mp hy).2
+  have hUI : ∀ x ∈ I ∪ K, ∀ y ∈ I ∪ K, ¬ R x y := by
+    intro x hx y hy
+    rcases Finset.mem_union.mp hx with hx | hx <;> rcases Finset.mem_union.mp hy with hy | hy
+    · exact hI x hx y hy
+    · exact hcross x hx y (hKS hy)
+    · intro hxy
+      exact hcross y hy x (hKS hx) (hSymm x y hxy)
+    · exact hKInd x hx y hy
+  have hUIbound := hind (I ∪ K) hUI
+  rw [Finset.sum_union hIK, hmK] at hUIbound
+  change a + m ≤ 2 / 5 at hUIbound
+  have hmhi : m ≤ 2 / 5 - a := by linarith only [hUIbound]
+  have hden : 0 < M - m := by dsimp only [h] at hhM; linarith only [hhM, hmhi]
+  have hnum : 0 ≤ h - m := by dsimp only [h]; linarith only [hmhi]
+  let c : ℝ := (h - m) / (M - m)
+  have hc0 : 0 ≤ c := div_nonneg hnum (le_of_lt hden)
+  have hc1 : c ≤ 1 := (div_le_one hden).mpr (by linarith only [hhM])
+  have hcm : c * (M - m) = h - m := div_mul_cancel₀ _ (ne_of_gt hden)
+  let E : ℝ := ∑ x ∈ S, ∑ y ∈ S, if R x y then w x * w y else 0
+  have hE : E ≤ M * m := by
+    calc
+      E = ∑ x ∈ S, w x * dS x := by
+        apply Finset.sum_congr rfl
+        intro x _
+        dsimp [dS]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro y _
+        by_cases hr : R x y <;> simp [hr]
+      _ ≤ ∑ x ∈ S, w x * m := by
+        apply Finset.sum_le_sum
+        intro x hx
+        exact mul_le_mul_of_nonneg_left (hmax x hx) (hw x)
+      _ = M * m := by rw [← Finset.sum_mul]
+  let f : W → ℝ := fun z => if z ∈ K then w z else c * w z
+  have hfbound : ∀ z, 0 ≤ f z ∧ f z ≤ w z := by
+    intro z
+    by_cases hz : z ∈ K
+    · simp only [f, if_pos hz]
+      exact ⟨hw z, le_rfl⟩
+    · simp only [f, if_neg hz]
+      exact ⟨mul_nonneg hc0 (hw z), by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hc1 (hw z)⟩
+  have hKfilter : S.filter (fun z => z ∈ K) = K := by
+    ext z
+    constructor
+    · intro hz
+      exact (Finset.mem_filter.mp hz).2
+    · intro hz
+      exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hz).1, hz⟩
+  have hfsum : (∑ z ∈ S, f z) = h := by
+    have heq : ∀ z, f z = c * w z + (if z ∈ K then (1 - c) * w z else 0) := by
+      intro z
+      by_cases hz : z ∈ K <;> simp [f, hz] <;> ring
+    simp_rw [heq]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_filter,
+      hKfilter, ← Finset.mul_sum, hmK]
+    change c * M + (1 - c) * m = h
+    nlinarith only [hcm]
+
+  let s : W → ℝ := fun z => if z ∈ I then w z else if z ∈ S then f z else 0
+  have hsbound : ∀ z, 0 ≤ s z ∧ s z ≤ w z := by
+    intro z
+    by_cases hz : z ∈ I
+    · simp only [s, if_pos hz]
+      exact ⟨hw z, le_rfl⟩
+    · by_cases hzS : z ∈ S
+      · simpa only [s, if_neg hz, if_pos hzS] using hfbound z
+      · simp only [s, if_neg hz, if_neg hzS]
+        exact ⟨le_rfl, hw z⟩
+  have hfilter : Finset.univ.filter (fun z : W => z ∈ S) = S := by ext z; simp
+  have hfilterI : Finset.univ.filter (fun z : W => z ∈ I) = I := by ext z; simp
+  have hssum : (∑ z : W, s z) = 1 / 2 := by
+    have heq : ∀ z, s z = (if z ∈ I then w z else 0) + (if z ∈ S then f z else 0) := by
+      intro z
+      by_cases hz : z ∈ I
+      · have hzS : z ∉ S := fun hzS => Finset.disjoint_left.mp hIS hz hzS
+        simp [s, hz, hzS]
+      · simp [s, hz]
+    simp_rw [heq]
+    rw [Finset.sum_add_distrib, ← Finset.sum_filter, hfilterI,
+      ← Finset.sum_filter, hfilter, hfsum]
+    change a + (1 / 2 - a) = 1 / 2
+    ring
+  have htermS : ∀ x y : W, R x y → f x * f y ≤ c * (w x * w y) := by
+    intro x y hxy
+    by_cases hx : x ∈ K
+    · have hy : y ∉ K := fun hy => hKInd x hx y hy hxy
+      simp only [f, if_pos hx, if_neg hy]
+      exact le_of_eq (by ring)
+    · calc
+        f x * f y = c * w x * f y := by simp only [f, if_neg hx]
+        _ ≤ c * w x * w y := mul_le_mul_of_nonneg_left (hfbound y).2 (mul_nonneg hc0 (hw x))
+        _ = c * (w x * w y) := by ring
+  have hQ : (∑ x : W, ∑ y : W, if R x y then s x * s y else 0) ≤ c * E := by
+    have hterm : ∀ x y : W,
+        (if R x y then s x * s y else 0) ≤
+        if x ∈ S then if y ∈ S then c * (if R x y then w x * w y else 0)
+          else 0 else 0 := by
+      intro x y
+      by_cases hr : R x y
+
+      · by_cases hx : x ∈ I
+        · have hy : y ∉ I := fun hy => hI x hx y hy hr
+          have hyS : y ∉ S := fun hyS => hcross x hx y hyS hr
+          have hxS : x ∉ S := fun hxS => Finset.disjoint_left.mp hIS hx hxS
+          simp [s, hr, hx, hy, hyS, hxS]
+        · by_cases hy : y ∈ I
+          · have hxS : x ∉ S := fun hxS => hcross y hy x hxS (hSymm x y hr)
+            simp [s, hr, hx, hy, hxS]
+          · by_cases hxS : x ∈ S <;> by_cases hyS : y ∈ S
+            · simpa only [s, if_pos hr, if_neg hx, if_neg hy, if_pos hxS, if_pos hyS]
+                using htermS x y hr
+            all_goals simp [s, hr, hx, hy, hxS, hyS]
+      · simp [hr]
+    have hinner : ∀ x : W,
+        (∑ y : W, if x ∈ S then if y ∈ S then
+          c * (if R x y then w x * w y else 0) else 0 else 0) =
+        if x ∈ S then c * (∑ y ∈ S, if R x y then w x * w y else 0) else 0 := by
+      intro x
+      by_cases hx : x ∈ S
+      · simp only [if_pos hx]
+        rw [← Finset.sum_filter, hfilter, ← Finset.mul_sum]
+      · simp [hx]
+    calc
+      _ ≤ ∑ x : W, ∑ y : W, if x ∈ S then if y ∈ S then
+          c * (if R x y then w x * w y else 0) else 0 else 0 :=
+        Finset.sum_le_sum (fun x _ => Finset.sum_le_sum (fun y _ => hterm x y))
+      _ = c * E := by
+        simp_rw [hinner]
+        rw [← Finset.sum_filter, hfilter, ← Finset.mul_sum]
+  have hsquare : 0 ≤ M * (m - 1 / 5) ^ 2 :=
+    mul_nonneg (le_of_lt hMpos) (sq_nonneg _)
+  have hmargin : 0 ≤ m * (M * (a - 1 / 10) - 1 / 25) :=
+    mul_nonneg hm0 (sub_nonneg.mpr hcrit)
+  have hfrac : 25 * m * M * (h - m) ≤ M - m := by
+    dsimp only [h]
+    nlinarith only [hsquare, hmargin]
+  have hfinal : 25 * (c * (M * m)) ≤ 1 := by
+    by_contra hn
+    have hbad := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) hden
+    have heq : (25 * (c * (M * m))) * (M - m) = 25 * m * M * (h - m) := by
+      calc
+        _ = 25 * m * M * (c * (M - m)) := by ring
+        _ = _ := by rw [hcm]
+    nlinarith only [hfrac, hbad, heq]
+  refine ⟨s, hsbound, hssum, ?_⟩
+  have hupper := hQ.trans (mul_le_mul_of_nonneg_left hE hc0)
+  nlinarith only [hupper, hfinal]
+
+
+theorem independent_base_mask {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
+    (hind : ∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ G.Adj x y) →
+      (∑ z ∈ I, w z) ≤ 2 / 5)
+    (A S : Finset V)
+    (hI : ∀ x ∈ A, ∀ y ∈ A, ¬ G.Adj x y)
+    (hIS : Disjoint A S)
+    (hcross : ∀ x ∈ A, ∀ y ∈ S, ¬ G.Adj x y)
+    (hcrit : (1 / 25 : ℝ) ≤ (∑ z ∈ S, w z) * ((∑ z ∈ A, w z) - 1 / 10)) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ z ∈ I, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ I, w z) ≤ w j ∧
+      25 * MathFleetFractionalRounding.Q G
+        (fun z => if z ∈ I then w z else if z = j then
+          1 / 2 - (∑ x ∈ I, w x) else 0) ≤ 1 := by
+  classical
+  obtain ⟨s, hs, hmass, hcost⟩ := independent_base_fractional G.Adj
+    (fun _ _ h => h.symm) hTF w hw hind A S hI hIS hcross hcrit
+  obtain ⟨I, j, hj, hI', hcap, hE⟩ :=
+    MathFleetFractionalRounding.half_to_mask G w s hs hmass
+  refine ⟨I, j, hj, hI', hcap, ?_⟩
+  have hc : 25 * MathFleetFractionalRounding.Q G s ≤ 1 := hcost
+  nlinarith only [hE, hc]
+
+end MathFleetHeavyVertex
+
+namespace MathFleetCanonicalVega
+
+open scoped Classical
+
+def HasAnticompleteFill (w : MathFleetVegaStructure.V → ℝ) : Prop :=
+  ∃ A S : Finset MathFleetVegaStructure.V,
+    (∀ x ∈ A, ∀ y ∈ A, ¬ graph.Adj x y) ∧ Disjoint A S ∧
+    (∀ x ∈ A, ∀ y ∈ S, ¬ graph.Adj x y) ∧
+    (1 / 25 : ℝ) ≤ (∑ z ∈ S, w z) * ((∑ z ∈ A, w z) - 1 / 10)
+
+def RemainingMixed : Prop :=
+  let V := Fin 8 ⊕ Fin 8
+  let adj : V → V → Prop := fun x y =>
+    match x, y with
+    | Sum.inl p, Sum.inl q =>
+      3 ≤ (q.val + 8 - p.val) % 8 ∧ (q.val + 8 - p.val) % 8 ≤ 5
+    | Sum.inl p, Sum.inr t | Sum.inr t, Sum.inl p =>
+      ((t.val = 0 ∨ t.val = 3) ∧ p.val < 3) ∨
+      ((t.val = 4 ∨ t.val = 1) ∧ 3 ≤ p.val ∧ p.val < 6) ∨
+      ((t.val = 2 ∨ t.val = 5) ∧ 6 ≤ p.val)
+    | Sum.inr t₁, Sum.inr t₂ =>
+      (t₁.val < 6 ∧ t₂.val < 6 ∧ ((t₁.val + 1) % 6 = t₂.val ∨ (t₂.val + 1) % 6 = t₁.val)) ∨
+      (t₁.val = 6 ∧ (t₂.val = 0 ∨ t₂.val = 4 ∨ t₂.val = 2 ∨ t₂.val = 7)) ∨
+      (t₂.val = 6 ∧ (t₁.val = 0 ∨ t₁.val = 4 ∨ t₁.val = 2 ∨ t₁.val = 7)) ∨
+      (t₁.val = 7 ∧ (t₂.val = 3 ∨ t₂.val = 1 ∨ t₂.val = 5 ∨ t₂.val = 6)) ∨
+      (t₂.val = 7 ∧ (t₁.val = 3 ∨ t₁.val = 1 ∨ t₁.val = 5 ∨ t₁.val = 6))
+  let Q : (V → ℝ) → ℝ := fun f =>
+    ∑ x, ∑ y, if adj x y then f x * f y else 0
+  let choose : (V → ℝ) → Finset V → V → (V → ℝ) :=
+    fun w I j z => if z ∈ I then w z else if z = j then 1 / 2 - ∑ x ∈ I, w x else 0
+  ∀ w : V → ℝ,
+    (∀ z, 0 ≤ w z) → (∑ z, w z) = 1 →
+    0 < w (Sum.inr 0) + w (Sum.inr 1) →
+    0 < w (Sum.inr 3) + w (Sum.inr 4) →
+    0 < w (Sum.inr 1) + w (Sum.inr 6) →
+    0 < w (Sum.inr 4) + w (Sum.inr 7) →
+    w (Sum.inr 0) + w (Sum.inr 2) + w (Sum.inr 4) + w (Sum.inr 7) ≤
+      w (Sum.inr 1) + w (Sum.inr 3) + w (Sum.inr 5) + w (Sum.inr 6) →
+    4 < 25 * Q w →
+    (∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ adj x y) → (∑ z ∈ I, w z) < 2 / 5) →
+    (∀ (I : Finset V) (j : V), j ∉ I →
+      (∑ z ∈ I, w z) ≤ 1 / 2 → 1 / 2 - (∑ z ∈ I, w z) ≤ w j →
+      2 < 25 * (Q (choose w I j) + Q (fun z => w z - choose w I j z))) →
+    ((∑ p : Fin 8, w (Sum.inl p)) ≤ 1 / 2) →
+    (¬ ∀ v : V, MathFleetVegaStructure.degree w v ≤ 13601 / 40000) →
+    (∀ v : V, w v < 1 / 5) →
+    (∀ c : Fin 5 → V, (∀ i j, graph.Adj (c i) (c j) ↔ MathFleetC5Incidence.cycAdj i j) →
+      2 / 5 < 13 * (∑ v ∈ MathFleetC5Incidence.bad graph.Adj c, w v) +
+        6 * (∑ v ∈ MathFleetC5Incidence.extraTwins graph.Adj c, w v)) →
+    (¬ ∃ c : Fin 5 → V, (∀ i j, graph.Adj (c i) (c j) ↔ MathFleetC5Incidence.cycAdj i j) ∧
+      (∀ i, 9 / 50 ≤ w (c i)) ∧ (∑ v ∈ (MathFleetC5Incidence.literalSet c)ᶜ, w v) ≤ 1 / 20) →
+    (¬ FiveCapRegion w) →
+    (¬ HasAnticompleteFill w) →
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ z ∈ I, w z) ≤ 1 / 2 ∧ 1 / 2 - (∑ z ∈ I, w z) ≤ w j ∧
+      25 * Q (choose w I j) ≤ 1
+
+theorem H1_of_mixed (hr : RemainingMixed) : H1 := by
+  apply H1_of_remaining_five_cap
+  unfold RemainingFiveCap
+  dsimp only
+  intro w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight hfar hlit hbox
+  have from_mask :
+      (∃ (I : Finset MathFleetVegaStructure.V) (j : MathFleetVegaStructure.V), j ∉ I ∧
+        MathFleetVegaStructure.mass w I ≤ 1 / 2 ∧ 1 / 2 - MathFleetVegaStructure.mass w I ≤ w j ∧
+        25 * MathFleetVegaStructure.Q (MathFleetVegaStructure.choose w I j) ≤ 1) →
+      ∃ (I : Finset MathFleetVegaStructure.V) (j : MathFleetVegaStructure.V), j ∉ I ∧
+        (∑ v ∈ I, w v) ≤ 1 / 2 ∧ 1 / 2 - (∑ v ∈ I, w v) ≤ w j ∧
+        25 * MathFleetVegaCap.Q (MathFleetVegaCap.choose w I j) ≤ 1 := by
+    rintro ⟨I,j,hj,hm,hc,hq⟩
+    exact ⟨I,j,hj,hm,hc, by rwa [shift_mask_energy]⟩
+  have hi : ∀ I : Finset MathFleetVegaStructure.V, (∀ x ∈ I, ∀ y ∈ I, ¬ graph.Adj x y) →
+      (∑ v ∈ I, w v) ≤ 2 / 5 := fun I hI => le_of_lt (hind I hI)
+  by_cases heavy : ∃ v, 1 / 5 ≤ w v
+  · obtain ⟨v,hv⟩ := heavy
+    exact from_mask (MathFleetHeavyVertex.one_fifth_vertex_mask graph
+      MathFleetVegaStructure.adj_triangle_free w hw hs hi v hv)
+  have light : ∀ v, w v < 1 / 5 := fun v => lt_of_not_ge (fun h => heavy ⟨v,h⟩)
+  by_cases general : HasAnticompleteFill w
+  · obtain ⟨A,S,hA,hAS,hcross,hcrit⟩ := general
+    exact from_mask (MathFleetHeavyVertex.independent_base_mask graph
+      MathFleetVegaStructure.adj_triangle_free w hw hi A S hA hAS hcross hcrit)
+  · exact hr w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg light hfar hlit hbox general
+
+end MathFleetCanonicalVega
+
 /- Worker research proof: the remaining obligation is the mixed-weight region. -/
 theorem OMA.solution : OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1 := by
   change MathFleetCanonicalVega.H1
-  apply MathFleetCanonicalVega.H1_of_remaining_five_cap
-  unfold MathFleetCanonicalVega.RemainingFiveCap
+  apply MathFleetCanonicalVega.H1_of_mixed
+  unfold MathFleetCanonicalVega.RemainingMixed
   dsimp only
-  intro w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar hlit hbox
+  intro w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar hlit hbox hanti
   sorry

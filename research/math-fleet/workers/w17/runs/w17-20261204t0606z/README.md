@@ -10,7 +10,11 @@ This leaf concerns a 16-vertex weighted Vega graph. It is not the full Erdős 12
 
 No upstream PR was created for this target. The exact proof path was absent on upstream main, and exact-ID PR search returned no results in the latest read-only audit on 2026-12-04T08:31Z. These observations do not replace a fresh pre-publication audit.
 
-## Verified against the actual upstream import
+## Latest actual-import receipt
+
+[Run 47306131211](https://github.com/tharunekam/math-work/actions/runs/47306131211) / job 144949480476 accepted the stronger `RemainingFiveCap → upstream H1` using the actual five canonical source files. The checked worker commit is `5eb5f341eee36249818355cec734e8b4685127ab`, source SHA-256 `7086f65c6d00e949613b62ab2adba231e2cf27ffccc6c6fa2ac2c8b9a8b706de`. All canonical imports built successfully and the conditional theorem had only approved axioms. The updated independent-base assembly is being checked separately.
+
+## Earlier actual upstream import
 
 [Run 47303076438](https://github.com/tharunekam/math-work/actions/runs/47303076438) / job 144939195758 fetched all five canonical files from upstream commit `1a7b35a0e59dee0180f66894ad88426baf98619e`, checked the source blobs and dependency pins, and built the actual root reduction. It then checked `MathFleetCanonicalVega.Residual → _root_.OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1`, using the worker proof body at `f275ffbdca643b41a0f504886e0bb06e2e6aec21`. Both commands exited zero with empty stderr; the conditional theorem depends on exactly the three permitted axioms. The residual was an explicit parameter, not a proved fact. No official full-target acceptance or upstream PR exists.
 

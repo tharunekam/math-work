@@ -43,16 +43,16 @@ try:
     src=(packet/"proofs"/(target+".lean")).read_text()
     result["worker_source_sha256"]=hashlib.sha256(src.encode()).hexdigest()
     oldsig="theorem OMA.solution : OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1 := by"
-    bridge="theorem MathFleetCanonicalVega.upstream_of_remaining_five_cap (hres : _root_.MathFleetCanonicalVega.RemainingFiveCap) : "+expected+" := by"
+    bridge="theorem MathFleetCanonicalVega.upstream_of_remaining_mixed (hres : _root_.MathFleetCanonicalVega.RemainingMixed) : "+expected+" := by"
     if src.count(oldsig)!=1 or not src.endswith("  sorry\n") or len(re.findall(r"\bsorry\b",src))!=1: raise ValueError("wrong worker premise")
-    src=src.replace(oldsig,bridge)[:-len("  sorry\n")]+"  exact hres w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar hlit hbox\n"
+    src=src.replace(oldsig,bridge)[:-len("  sorry\n")]+"  exact hres w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar hlit hbox hanti\n"
     if re.search(r"\b(sorry|admit|axiom|sorryAx|unsafe|native_decide)\b",src): raise ValueError("placeholder in conditional harness")
     nonce="W17_IMPORT_BRIDGE_"+secrets.token_hex(16)
-    src+="\nexample : _root_.MathFleetCanonicalVega.RemainingFiveCap → "+expected+" := _root_.MathFleetCanonicalVega.upstream_of_remaining_five_cap\n#eval IO.println "+json.dumps(nonce)+"\n#print axioms MathFleetCanonicalVega.upstream_of_remaining_five_cap\n"
+    src+="\nexample : _root_.MathFleetCanonicalVega.RemainingMixed → "+expected+" := _root_.MathFleetCanonicalVega.upstream_of_remaining_mixed\n#eval IO.println "+json.dumps(nonce)+"\n#print axioms MathFleetCanonicalVega.upstream_of_remaining_mixed\n"
     file=formal/"WorkerCanonicalConditional.lean"; file.write_text(src);(receipt/file.name).write_text(src)
     log=call(["lake","env","lean",str(file)],formal,"conditional",1800,True)
     if len(re.findall("(?m)^"+nonce+"$",log))!=1:raise ValueError("audit nonce")
-    tail=log.split(nonce)[-1]; m=re.findall(r"'MathFleetCanonicalVega\.upstream_of_remaining_five_cap' depends on axioms: \[([^\]]*)\]",tail)
+    tail=log.split(nonce)[-1]; m=re.findall(r"'MathFleetCanonicalVega\.upstream_of_remaining_mixed' depends on axioms: \[([^\]]*)\]",tail)
     if len(m)!=1: raise ValueError("axiom report")
     result["axioms"]=[a.strip() for a in m[0].split(",") if a.strip()]
     if not set(result["axioms"])<={"Classical.choice","Quot.sound","propext"}: raise ValueError("axioms")
