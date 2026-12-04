@@ -2,6 +2,8 @@
 
 This is an exact finite algebraic result about the transform supplied by Wästlund's recurrence. It does **not** refute the stated unit-disk conjecture. It also does not affect the proved saturated half-plane region `m >= 18k`.
 
+The qualitative failure of a half-plane strengthening is already visible in [Wästlund's paper, Section 4.2 and Figure 5](https://arxiv.org/html/2602.07563v1#S4.SS2), which reports square-size-20 zeros with negative real part. The contribution here is a smaller square-size-10 certificate using only exact rational arithmetic, together with a strict disk certificate for the same polynomial; it is not a claim to have first identified the half-plane obstruction.
+
 Take `k = m = n = 10` and put `u = z/10`. In the notation of the uniform spectral reduction, write
 
 \[
