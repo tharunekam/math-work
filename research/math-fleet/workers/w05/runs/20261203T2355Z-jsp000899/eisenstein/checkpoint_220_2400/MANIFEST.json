@@ -1,0 +1,541 @@
+{
+  "problem": "JSP-000899 / Erd\u0151s 1082(i)",
+  "scope": "All cardinalities on the unit triangular lattice at diameter\u00b2\u2264220. 16 points / \u22647 distances at every diameter\u00b2\u22642400 as well as 2821 and 3367. Other budgets only in the stated ranges. No Euclidean-plane solution.",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "sources": {
+    "v1": {
+      "path": "sources/v1/diameter_search.cpp",
+      "sha256": "8b692e147edc9085632345558fd58bce1e218c59ade9dfc19a30d74d5bbd6b94",
+      "executable_sha256": "be90da79ddec17ac8484a927abf5f2eca5f8b93bf8596c5108245579cf92acd7",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-o",
+        "solver_v1",
+        "sources/v1/diameter_search.cpp"
+      ]
+    },
+    "v2": {
+      "path": "sources/v2/diameter_search.cpp",
+      "sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "executable_sha256": "429c9a6411f00e5eb85c86132fb77ec6a2feeb2c36f6a2fa3bcf9aa8c75a8dab",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-o",
+        "solver_v2",
+        "sources/v2/diameter_search.cpp"
+      ]
+    },
+    "v3": {
+      "path": "sources/v3/diameter_search.cpp",
+      "sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "executable_sha256": "c80a4f7e8ea3e719493c4fd52e054725a27d7a00e631c454438b271dfefb6b5c",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-o",
+        "solver_v3",
+        "sources/v3/diameter_search.cpp"
+      ]
+    },
+    "disjoint_v1": {
+      "path": "sources/disjoint_v1/diameter_search.cpp",
+      "sha256": "ff740607035f93257915c1736d7b1a24fa7365441c12217e5a552dcb35567fdb",
+      "executable_sha256": "b1953b5d8f7fe694ae489950843f69ee0e770c0cb0cfc7602ae348d5b38f2e74",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-o",
+        "disjoint_search",
+        "sources/disjoint_v1/diameter_search.cpp"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "log": "logs/k1_1_220.log",
+      "log_sha256": "b0deba198e6436f49987d1a06b2865daa5e0517998b132da49a9f7f228f582b3",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "1"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 4,
+      "max_distances": 1,
+      "canonical_vectors": 78,
+      "search_nodes": 156,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k2_1_220.log",
+      "log_sha256": "2db25d7c5acc38ce6e68c4d7c466b05f8ecaddd04815102bd58ada38e367aae2",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "2"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 6,
+      "max_distances": 2,
+      "canonical_vectors": 78,
+      "search_nodes": 552,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k3_1_220.log",
+      "log_sha256": "565b7b1b357b65511ce75060a747422b9414ea2df34a99055019c0d8827ac5fa",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "3"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 8,
+      "max_distances": 3,
+      "canonical_vectors": 78,
+      "search_nodes": 11422,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k4_1_220.log",
+      "log_sha256": "aef1c8783437a4291fce4abc6f6ce3c7495b21b48db992cb78e66dadba34689f",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "4"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 10,
+      "max_distances": 4,
+      "canonical_vectors": 78,
+      "search_nodes": 11271,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k5_1_220.log",
+      "log_sha256": "cf601fdce8872b47e5d9f523797916062136ee065a87c51c40df4dfa7e3d0931",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "5"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 12,
+      "max_distances": 5,
+      "canonical_vectors": 78,
+      "search_nodes": 11786,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k6_1_220.log",
+      "log_sha256": "92912b1bd789424a68506989cbfa984060e25f69e8f415227d5cdc99e8de8f8c",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "6"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 14,
+      "max_distances": 6,
+      "canonical_vectors": 78,
+      "search_nodes": 17337,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k7_1_49.log",
+      "log_sha256": "b88628456497471defa458f1160b42485ee9a0a063675078dc7606a1f2877500",
+      "source_version": "v2",
+      "source_sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "replay": [
+        "./solver_v2",
+        "1",
+        "49",
+        "7"
+      ],
+      "diameter_squared_range": [
+        1,
+        49
+      ],
+      "points": 16,
+      "max_distances": 7,
+      "canonical_vectors": 21,
+      "search_nodes": 2052,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k7_50_1100.log",
+      "log_sha256": "aad85a8f2335e06a6c0f6fd1b6c33b069298048b57868535b0e9003bcedd7377",
+      "source_version": "v1",
+      "source_sha256": "8b692e147edc9085632345558fd58bce1e218c59ade9dfc19a30d74d5bbd6b94",
+      "replay": [
+        "./solver_v1",
+        "50",
+        "1100",
+        "7"
+      ],
+      "diameter_squared_range": [
+        50,
+        1100
+      ],
+      "points": 16,
+      "max_distances": 7,
+      "canonical_vectors": 339,
+      "search_nodes": 7396884,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k8_1_49.log",
+      "log_sha256": "edec2940fd68f34ac4c296f63cabc5d3dcf0150bbb5623b9ff9f40153772215d",
+      "source_version": "v2",
+      "source_sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "replay": [
+        "./solver_v2",
+        "1",
+        "49",
+        "8"
+      ],
+      "diameter_squared_range": [
+        1,
+        49
+      ],
+      "points": 18,
+      "max_distances": 8,
+      "canonical_vectors": 21,
+      "search_nodes": 4608,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k8_50_500.log",
+      "log_sha256": "7046d7ef27dc58463fef7dfceb1f566f1f9b27aa5cc38f6efcf2e024738dcaa9",
+      "source_version": "v1",
+      "source_sha256": "8b692e147edc9085632345558fd58bce1e218c59ade9dfc19a30d74d5bbd6b94",
+      "replay": [
+        "./solver_v1",
+        "50",
+        "500",
+        "8"
+      ],
+      "diameter_squared_range": [
+        50,
+        500
+      ],
+      "points": 18,
+      "max_distances": 8,
+      "canonical_vectors": 147,
+      "search_nodes": 10054503,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k9_1_300.log",
+      "log_sha256": "12d799ba6f8cc67862fa8e8248374421bb72bd4a465e686a86b9e98e083cbee2",
+      "source_version": "v2",
+      "source_sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "replay": [
+        "./solver_v2",
+        "1",
+        "300",
+        "9"
+      ],
+      "diameter_squared_range": [
+        1,
+        300
+      ],
+      "points": 20,
+      "max_distances": 9,
+      "canonical_vectors": 103,
+      "search_nodes": 2260018,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k10_1_220.log",
+      "log_sha256": "886100864a89ad4d5a586100d35f9d960672181f763c5a1f532cbc881387bc9c",
+      "source_version": "v2",
+      "source_sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "replay": [
+        "./solver_v2",
+        "1",
+        "220",
+        "10"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 22,
+      "max_distances": 10,
+      "canonical_vectors": 78,
+      "search_nodes": 954431,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k11_1_220.log",
+      "log_sha256": "79f325150ed5b2f314ebf8e93a1f5fa001374b9dbb68c1c197bb2d6c749e10b9",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "11"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 24,
+      "max_distances": 11,
+      "canonical_vectors": 78,
+      "search_nodes": 1635449,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k12_1_220.log",
+      "log_sha256": "37960e8b019aeef082b8dca33397534ce2db9bb17e84e6e6ad031c6b04d1dfff",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "12"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 26,
+      "max_distances": 12,
+      "canonical_vectors": 78,
+      "search_nodes": 7602069,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k13_1_220.log",
+      "log_sha256": "0f4596684bc5b60762d11a6f09c2a82b314e038953b53bed2e1702e92837065f",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "13"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 28,
+      "max_distances": 13,
+      "canonical_vectors": 78,
+      "search_nodes": 12979971,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k14_1_220.log",
+      "log_sha256": "7b8b1ed748f5b84c60aabd376c6b65ae0deaee9830d668efa1128f7541fcd5d4",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "14"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 30,
+      "max_distances": 14,
+      "canonical_vectors": 78,
+      "search_nodes": 7678279,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k15_1_220.log",
+      "log_sha256": "d0315ae56fabdae77e62945d4be4bd409c82e01cefb266778f4f7361409a0d83",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "15"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 32,
+      "max_distances": 15,
+      "canonical_vectors": 78,
+      "search_nodes": 4367573,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k16_1_220.log",
+      "log_sha256": "02bf18b7a49249036fca43ed1f9db895a0ca9cf3da665e7aca97c38868d8136b",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "16"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 34,
+      "max_distances": 16,
+      "canonical_vectors": 78,
+      "search_nodes": 2073235,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k17_1_220.log",
+      "log_sha256": "03b1983b83e5c1746777060320274a1fe614a890117da4ba2258b0c2c7529e7b",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "220",
+        "17"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 36,
+      "max_distances": 17,
+      "canonical_vectors": 78,
+      "search_nodes": 286796,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k7_1101_2400.log",
+      "log_sha256": "a8fed0bc1848527330e7439430545688bf748b3dba3296acd7d4aed3cba394cd",
+      "source_version": "disjoint_v1",
+      "source_sha256": "ff740607035f93257915c1736d7b1a24fa7365441c12217e5a552dcb35567fdb",
+      "replay": [
+        "./disjoint_search",
+        "1101",
+        "2400",
+        "7",
+        "16",
+        "disjoint"
+      ],
+      "diameter_squared_range": [
+        1101,
+        2400
+      ],
+      "points": 16,
+      "max_distances": 7,
+      "canonical_vectors": 402,
+      "search_nodes": 904745,
+      "witnesses": 0,
+      "second_diameter_choices": 864607
+    },
+    {
+      "log": "logs/k7_2821_2821.log",
+      "log_sha256": "19d79dd6df215e3bf36995151cd84e926d3b33d30586b8a11bfc0de8349199c7",
+      "source_version": "disjoint_v1",
+      "source_sha256": "ff740607035f93257915c1736d7b1a24fa7365441c12217e5a552dcb35567fdb",
+      "replay": [
+        "./disjoint_search",
+        "2821",
+        "2821",
+        "7",
+        "16",
+        "disjoint"
+      ],
+      "diameter_squared_range": [
+        2821,
+        2821
+      ],
+      "points": 16,
+      "max_distances": 7,
+      "canonical_vectors": 4,
+      "search_nodes": 38684,
+      "witnesses": 0,
+      "second_diameter_choices": 38684
+    },
+    {
+      "log": "logs/k7_3367_3367.log",
+      "log_sha256": "32f4d0d284d2244bd9550036b9430bcf6f9b6b9478f2caed5304b3d0375cf49e",
+      "source_version": "disjoint_v1",
+      "source_sha256": "ff740607035f93257915c1736d7b1a24fa7365441c12217e5a552dcb35567fdb",
+      "replay": [
+        "./disjoint_search",
+        "3367",
+        "3367",
+        "7",
+        "16",
+        "disjoint"
+      ],
+      "diameter_squared_range": [
+        3367,
+        3367
+      ],
+      "points": 16,
+      "max_distances": 7,
+      "canonical_vectors": 4,
+      "search_nodes": 45212,
+      "witnesses": 0,
+      "second_diameter_choices": 45212
+    }
+  ],
+  "note": "CPU time parameter ms is not reproducible. Prefixes of original logs were selected only for complete ranges of canonical diameter vectors. For the disjoint mode, the planar g(6)=13 theorem and smaller maxima imply the search covers ALL 16-point candidates; see odd_polygon_extension.md."
+}

@@ -17,3 +17,22 @@ python research/dihedral/palette12.py > research/dihedral/palette12.jsonl
 Exit 0.
 OPENBLAS_NUM_THREADS=1 python research/dihedral/three_rings.py --max-order 32 > research/dihedral/three_rings_32.jsonl
 Exit 0. This last search is numerical.
+SymPy 1.14.0
+python research/dihedral/three_exact.py 6 7 8 9 10 11 12 > research/dihedral/three_exact_6_12.jsonl
+Exit 0. The per-order certificate counts total 2760; no unresolved branch.
+set -o pipefail
+python research/dihedral/odd_exact.py 9 11 13 15 17 19 21 23 25 27 29 31 | tee research/dihedral/odd_exact_31.jsonl
+Exit 0. Every distinct-root first moment was separated at the stipulated precision.
+d979d1e69a653821efbaa9e6b90863fd576de5d2da622fa9f034a28ca36ff0e3  research/dihedral/three_exact.py
+b610f1b6172d81c0fed7c46cad03f3ea441afa29e964b08433c6ec46a17b2c8f  research/dihedral/three_exact_6_12.jsonl
+1c7df97aaa107a98276cc79084e386e578281db6690e2d9d1bfc0b25d2665459  research/dihedral/odd_exact.py
+b9382dae716f30ea16d4e1e9e30b50649e390455dd7358ca14c4fd9a172f88e1  research/dihedral/odd_exact_31.jsonl
+5a3e93cd514d65f27584e1a1aec933089bc33ff9c9ff449e23da105f5c4749a1  research/dihedral/nonconcentric.md
+set -o pipefail
+python research/dihedral/even_exact.py 8 10 12 14 16 18 20 22 24 26 28 30 32 | tee research/dihedral/even_exact_32.jsonl
+Exit 0. All retained moment comparisons separated by the first sum.
+ae570ff8f01a3622d27088ed50e9aafd3feb4bc1af88c2e71ab95ab80362be64  research/dihedral/even_exact.py
+6e1189f692da210fe17560f78ba96ddd38e7d13eb90fb09303f95990d5b2ea95  research/dihedral/even_exact_32.jsonl
+8c12d31e2b74a936d47332225ffc4883dd3035bd1dd7475d8a46ce3c00001b64  research/dihedral/geometry.md
+c6dc505019574d8ec0e76bcb6aa58a18280f62312c8f28849e42c5d2ba315532  research/dihedral/regular_core_coprime30.md
+8f6f9d82e752004449f903fa0fd2ca5b3972513bd939df73d937be9a8ff8f95b  research/dihedral/prime_core.md

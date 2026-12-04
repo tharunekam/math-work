@@ -50,3 +50,5 @@ Previous W05 work on mo-489584 is preserved in previous-state.json and its exist
 ## Current checkpoint
 
 See RESULTS.md for the exact completed scopes, preserved source and receipt files, independent reviews, and the unresolved full target. No solver, formalizer, PR or award claim has been made.
+
+Second checkpoint: ADVANCES.md records the reviewed infinite families, expanded finite searches, prior-work corrections and one checked supporting Lean lemma. The entire catalog target is still open in this run.
