@@ -28,3 +28,7 @@ for class43 and exact intersections of the constructed subspace. Bare
 ## Extended Selmer space and cover
 
 [Checkpoint thirteen](EXTENDED_SELMER_AND_COVER.md). The original remains open.
+
+## Second conic and known-zero control
+
+[Checkpoint fourteen](SECOND_CONIC_AND_CONTROL.md). The original remains open.

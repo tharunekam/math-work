@@ -1,0 +1,20 @@
+read("second_data.gp");[nA2,nB2]=apply(decode6,c308Input);[nsa2,nsb2]=apply(decode6,c308Scales);
+E40=dat6[2][5];E43=dat6[3][5];R40=Hpts6[2];s40=E40.c6*Ebas.c4/(E40.c4*Ebas.c6);W=(R40[1]+E40.a2/3)/s40;
+alpha308=hs*ts*s40*(U-rt)*(V-rt)*(W-rt)/(rt-W)^2;
+C308=matrix(3,3,i,j,polcoef(lift(alpha308*rt^(i+j-2)),2));tA=C308[1,1];tB=C308[1,2]^2-tA*C308[2,2];
+ns308=P[2]*Q[2]*R40[2]/norm(rt-W);
+if(norm(alpha308)!=ns308^2||matdet(C308)!=-ns308^2,error("triple norm determinant"));
+if(nA2!=tA*nsa2^2||nB2!=tB*nsb2^2,error("norm equation scales"));
+if(nfeltnorm(pairnf,nA2)!=-2||nfeltnorm(pairnf,nB2)!=14177639161936963496220633,error("reduced norms"));
+if(nfhilbert(pairnf,nA2,nB2)!=1,error("insoluble conic"));
+D308=matid(3);D308[,2]-=C308[1,2]/tA*D308[,1];D308[,3]-=C308[1,3]/tA*D308[,1];D308[,3]-=(D308[,2]~*C308*D308[,3])/(D308[,2]~*C308*D308[,2])*D308[,2];
+a308=tB/tA^2;e308=ns308/tA^2;
+if(D308~*C308*D308!=tA*matdiagonal([1,-a308,tA*e308^2/a308]),error("class308 diagonalization"));
+print("CLASS 308 EXACT NORM INPUT ",[nfeltnorm(pairnf,nA2),nfeltnorm(pairnf,nB2),nfhilbert(pairnf,nA2,nB2)]);
+chH=dat6[3][2]/dat6[2][2];u40=R40[1];v40=R40[2];a40=E40.a2;d40=E40.a4;
+grawH=(bd^4-2*(a40+3*u40)*bd^2-8*v40*bd+(a40+u40)^2-4*(d40+a40*u40+u40^2))/chH;
+ijH=invq(grawH);mH=ijH[2]*std[1]/(ijH[1]*std[2]);gH=grawH/mH;
+if(invq(gH)!=std||!nfeltissquare(pairnf,mH)||!nfeltissquare(pairnf,polcoef(gH,4,bd)/chH),error("h40 invariants"));
+phi=-3*sc*rt;if(phi^3-3*std[1]*phi+std[2],error("Fisher cubic"));
+zhg(g)={my(a=polcoef(g,4,bd),b=polcoef(g,3,bd),c=polcoef(g,2,bd),d=polcoef(g,1,bd),e=polcoef(g,0,bd),h=(3*b^2-8*a*c)*bd^4+4*(b*c-6*a*d)*bd^3+2*(2*c^2-24*a*e-3*b*d)*bd^2+4*(c*d-6*b*e)*bd+3*d^2-8*c*e,z=(4*a*phi+3*b^2-8*a*c)/3,G=(4*phi*g+h)/3,H=deriv(deriv(G,bd),bd)/12+2*(std[1]-phi^2)/9);if(H^2!=z*G,error("Hessian identity"));return([z,H,G]);}
+h1=zhg(g304);h2=zhg(gH);print("NORMALIZED H40 QUARTIC AND TWO HESSIANS ",[poldegree(gH,bd),poldegree(h1[2],bd),poldegree(h2[2],bd)]);

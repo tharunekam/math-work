@@ -1,0 +1,12 @@
+bf=pairnf;F=vector(3);
+read("/workspace/scratch/d8f9dd11c217/lane-20261204/general/ratio2/matching-pairing/verified/point8404992.gp");
+RM=matrix(2,2,j,k,nfbasistoalg(bf,Col(chartBasis[1][2*(j-1)+k])));
+F[1]=changeFisher(fisherData(currentMask,pointMatrix),RM);
+read("/workspace/scratch/d8f9dd11c217/lane-20261204/general/ratio2/matching-pairing/verified/point10649644.gp");
+RM=matrix(2,2,j,k,nfbasistoalg(bf,Col(chartBasis[2][2*(j-1)+k])));
+F[2]=changeFisher(fisherData(currentMask,pointMatrix),RM);
+read("/workspace/scratch/d8f9dd11c217/lane-20261204/general/ratio2/matching-pairing/verified/point2277420.gp");
+RM=matrix(2,2,j,k,nfbasistoalg(bf,Col(chartBasis[3][2*(j-1)+k])));
+F[3]=changeFisher(fisherData(currentMask,pointMatrix),RM);
+evalFisher(F,[8404992, 10649644, 2277420]);
+read("/workspace/scratch/d8f9dd11c217/lane-20261204/root/fisher_real_sturm.gp");

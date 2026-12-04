@@ -22,17 +22,17 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint thirteen](descent/CHECKPOINT_THIRTEEN_REVIEW.md) proves a stronger
-[prime-support height exclusion](all-length/PRIME_SUPPORT_AND_GRID.md),
-large-height shared-prime restrictions and exact separation subfamilies.
-The unbounded original remains open; no numerical exceptional threshold
-or contradiction to the large-height grid has been established.
+[Checkpoint fourteen](descent/CHECKPOINT_FOURTEEN_REVIEW.md) completes the
+[coefficient-two matching pairing](ratio-two/COMPLETE_MATCHING_PAIRING.md):
+its value is zero. The seven-dimensional constructed subspace is isotropic,
+but the unrestricted Selmer computation, full rank bound and missing global
+points remain unresolved. The exact full-place calculation is preserved.
 
-[Two coefficient-two quartics](ratio-two/EXACT_QUARTIC_COVERS.md) and a new
-[coefficient-six cover and Selmer space](ratio-six/EXTENDED_SELMER_AND_COVER.md)
-have exact independently replayed certificates. Auxiliary conic points
-construct covers; they do not solve those covers or give a pairing value.
-Root-number signs are verified without inferring algebraic rank parity.
+The [coefficient-six next conic](ratio-six/SECOND_CONIC_AND_CONTROL.md)
+is proved soluble. Coordinates and the intended pairing are outstanding.
+Its content-ideal method passes an exact same-first-quartic known-zero
+control. [Projected LCM separation](all-length/PROJECTED_LCMS.md) gives
+new necessary conditions at large heights, without an original contradiction.
 
 The complete coefficient cases4/3 and3, root exclusions coefficient2/class4
 and coefficient6/class40, and all28 kernel-checked Lean research sources

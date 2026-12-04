@@ -154,3 +154,19 @@ are not premises for the explicitly supplied witnesses.
 The large-height and prime-support claims require the mathematical proofs,
 not just the finite controls. Magma timeouts and cancellations are recorded
 as such. No unfinished calculation supplies a rank or pairing result.
+
+## Checkpoint fourteen
+
+Extract `complete-pairing-and-second-conic.tar.gz` after the preceding
+eleven archives. `CHECKPOINT_FOURTEEN_MANIFEST.json` lists exact sources
+and receipts. Python3 and PARI/GP2.17.2 reproduce the supplied arithmetic.
+Seven root replay receipts cover the new results; the supplementary
+odd-group sign proof has its own root run and independent controls.
+The full pairing replay includes exact finite-place coverage, a separate
+cyclic integer Jacobi check, rational real-sign certificates and a dyadic
+norm-hyperplane check. The number-field work is not end-to-end Lean.
+
+The coefficient-six norm timeout and known-zero control have their exact
+scope recorded. Neither determines the still-unknown intended pairing.
+The new projected-LCM theorems depend on the mathematical proof, not
+on finite searches. The original problem remains open.

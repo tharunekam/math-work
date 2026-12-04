@@ -53,3 +53,7 @@ The original remains open; earlier headings retain their historical scope.
 ## Checkpoint thirteen
 
 [Checkpoint thirteen](CHECKPOINT_THIRTEEN_REVIEW.md). The original remains open.
+
+## Checkpoint fourteen
+
+[Checkpoint fourteen](CHECKPOINT_FOURTEEN_REVIEW.md). The original remains open.

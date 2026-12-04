@@ -182,3 +182,7 @@ full dimension at7 and11. It supplies no further center exclusion.
 ## Exact quartic covers
 
 [Checkpoint thirteen](EXACT_QUARTIC_COVERS.md). The original remains open.
+
+## Complete matching pairing
+
+[Checkpoint fourteen](COMPLETE_MATCHING_PAIRING.md). The original remains open.

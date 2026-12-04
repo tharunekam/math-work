@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "5eaf0fe8e68095203cd355235d28ab80566ac990",
+  "checkpoint_parent": "3114a74437b73f5b551118382e9f7ba80d89eaa4",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -116,9 +116,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "Original all-length conjecture open. Stronger prime-support height range excluded eventually, without numerical threshold. Large heights force shared-prime grids without contradiction. Complete length-five coefficients4/3 and3 and root exclusions coefficient2/class4, coefficient6/class40 retained. Five full coefficients, global pairing/rank/classification and arbitrary lengths remain unresolved.",
+  "remaining_gap": "Original all-length conjecture open. Complete length-five coefficients4/3 and3 and root exclusions coefficient2/class4, coefficient6/class40 retained. Coefficient2 constructed matching pairing now proved zero, without a full rank bound or missing global points. Coefficient6 remaining conic proved soluble but explicit coordinates and intended pairing unknown. Projected-LCM constraints do not contradict an original collision. Five full coefficients and arbitrary lengths remain unresolved.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T06:58:53.266850+00:00",
+  "saved_at_utc": "2026-12-04T07:34:47.274563+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -303,7 +303,7 @@
       "global_Selmer_computation_complete": false
     },
     "end_to_end_lean_checked": false,
-    "remaining_obligation": "Class4 excluded. Class7 now has one matching cover13975888 and four coefficient classes mod24. Classify all relevant rational directions there or certify elliptic rank at most5; the existing complete known-saturation classification would then close this coefficient.",
+    "remaining_obligation": "Class4 excluded. Class7 still needs a complete rational-direction classification or an adequate global rank certificate. The constructed matching Selmer space has dimension7 and zero restricted pairing. Search missing global points and independently close the degree36/global-Selmer gap; neither task is complete.",
     "two_saturated_known_subgroups": {
       "indices_from_original_controls": {
         "4": 4,
@@ -494,6 +494,7 @@
     },
     "exact_matching_quartics": {
       "masks": [
+        8404992,
         10649644,
         2277420
       ],
@@ -502,9 +503,37 @@
       "common_normalized_invariants": true,
       "root_replayed": true,
       "quartic_rational_points_determined": false,
-      "pairing_value_certified": false,
+      "pairing_value_certified": true,
       "full_rank_upper_bound_changed": false,
-      "proof": "ratio-two/EXACT_QUARTIC_COVERS.md"
+      "proof": "ratio-two/COMPLETE_MATCHING_PAIRING.md"
+    },
+    "complete_matching_pairing": {
+      "ordered_masks": [
+        8404992,
+        10649644,
+        2277420
+      ],
+      "good_finite_product": -1,
+      "exceptional_finite_places": 22,
+      "exceptional_finite_product": 1,
+      "real_product": -1,
+      "total_product": 1,
+      "value_in_Q_mod_Z": 0,
+      "matching_subspace_dimension": 7,
+      "matching_subspace_isotropic": true,
+      "known_global_radical_subspace_dimension": 5,
+      "full_selmer_kernel_asserted": false,
+      "unrestricted_selmer_dimension_proved": false,
+      "full_rank_upper_bound_changed": false,
+      "rank_seven_proved": false,
+      "missing_global_points_found": false,
+      "good_place_coverage_proved": true,
+      "independent_cyclic_integer_Jacobi": true,
+      "exact_real_Sturm_certificates": true,
+      "independent_dyadic_norm_hyperplane": true,
+      "root_replayed": true,
+      "end_to_end_lean_checked": false,
+      "proof": "ratio-two/COMPLETE_MATCHING_PAIRING.md"
     }
   },
   "ratio_two_reproduction_archive": {
@@ -724,9 +753,9 @@
     "strong_witnesses": "descent/sources/search2/ratio12/odd2/BAD_PRIME_LIFTS.md"
   },
   "active_research_subtasks": [
-    "coefficient2 rootclass7 global classification",
-    "coefficient6 signed local/global reduction",
-    "original all-length product correlations"
+    "coefficient2 missing global points on exact compact covers",
+    "coefficient2 degree36 S-class/global-Selmer certificate, independent of point search",
+    "coefficient6 class308 explicit norm solution or equivalent exact pairing cochain"
   ],
   "sieve_reproduction_archive": {
     "file": "reproduction/sieve-sources.tar.gz",
@@ -871,7 +900,7 @@
       "root_main_and_transfer_replays": true,
       "proof": "ratio-six/SELMER_STRUCTURE.md"
     },
-    "remaining_obligation": "Classify global directions in classes0,3,43. Constructed Selmer dimensions are at least3 for E0/E3 and4 for E40/E43. New explicit quartic c enables a proposed Cassels--Tate test; its pairing and global rank consequences remain to be proved.",
+    "remaining_obligation": "Find explicit coordinates on the proved-soluble class308 conic, or an equivalent exact cochain, then compute the intended c,h40 pairing. Complete the global direction/rank obligations for classes0,3,43. No intended pairing value or new original exclusion follows from the known-zero control.",
     "extended_constructed_selmer": {
       "presentation_classes": 9,
       "dimension": 8,
@@ -922,6 +951,51 @@
       "prime_support_certified": true,
       "root_replayed": true,
       "algebraic_rank_parity_inferred": false
+    },
+    "second_conic": {
+      "class_mask": 308,
+      "norm_A": -2,
+      "norm_B": 14177639161936963496220633,
+      "exact_norm_equivalence": true,
+      "global_solubility_proved": true,
+      "explicit_coordinates_found": false,
+      "intended_pairing_value": null,
+      "finite_support_content_ideal_formula_proved": true,
+      "exceptional_inert_places": [
+        {
+          "p": 47,
+          "index": 2,
+          "f": 1
+        },
+        {
+          "p": 47,
+          "index": 3,
+          "f": 1
+        },
+        {
+          "p": 47,
+          "index": 5,
+          "f": 3
+        },
+        {
+          "p": 47,
+          "index": 7,
+          "f": 3
+        }
+      ],
+      "root_replayed": true,
+      "proof": "ratio-six/SECOND_CONIC_AND_CONTROL.md"
+    },
+    "same_first_quartic_known_zero_control": {
+      "second_argument": "zero Kummer class of 2H40",
+      "sign": 1,
+      "relative_cubic_square_root_checked": true,
+      "content_ideal_exact_HNF": true,
+      "four_local_corrections_checked": true,
+      "inert_ideal_class_exact_HNF": true,
+      "intended_h40_pairing_computed": false,
+      "root_replayed": true,
+      "proof": "ratio-six/SECOND_CONIC_AND_CONTROL.md"
     }
   },
   "all_length_effective_height_bounds": {
@@ -1089,5 +1163,40 @@
     "sha256": "c96e46e2e00b77ab624fd5330f1601234888944edd55b04a4cf15db4743e35fe",
     "manifest": "reproduction/CHECKPOINT_THIRTEEN_MANIFEST.json",
     "members": 110
+  },
+  "projected_lcm_separation": {
+    "original_one_way_divisibility_required": true,
+    "k_minimum": 5,
+    "height_hypothesis": "log m>120*k^2*log(3*k)",
+    "projected_blocks": "Delta+s,H+t for |s|,|t|<k; Delta=m-n,H=m+n+k+1",
+    "each_excess_part_lower_bound": "m^(k/10)",
+    "each_excess_prime_count_lower_bound": "k/11",
+    "exceptional_linear_factor_count_upper_bound": "floor((k+1)/2)",
+    "independent_symbolic_review": true,
+    "actual_finite_controls_root_replayed": true,
+    "original_contradiction_proved": false,
+    "end_to_end_lean_checked": false,
+    "proof": "all-length/PROJECTED_LCMS.md"
+  },
+  "brave_magma_checkpoint14": {
+    "rows": [
+      {
+        "input": "c/ratio6/ct-conics/class308_norm.m",
+        "output": "root/magma-brave/six308-norm.txt",
+        "seed": 2498599439,
+        "status": "Integral inputs and norms checked; timed out at299.4s without norm-solution coordinates",
+        "norm_witness_returned": false,
+        "input_sha256": "8c4227565b9c9a76c9c75e430fb0c5252df2d842be8aba05afd67e8626e23f4b",
+        "output_sha256": "b6f792b1851b6eefe107d4e90c88c7323efc5a959531bd71378e669575985af2"
+      }
+    ],
+    "norm_witness_returned": false,
+    "intended_pairing_value": null
+  },
+  "checkpoint_fourteen_reproduction_archive": {
+    "file": "reproduction/complete-pairing-and-second-conic.tar.gz",
+    "sha256": "86c3c7b4b13d2d2565fafd8a93d9b9405647824ab950a0df24ef32251bdefd65",
+    "manifest": "reproduction/CHECKPOINT_FOURTEEN_MANIFEST.json",
+    "members": 130
   }
 }
