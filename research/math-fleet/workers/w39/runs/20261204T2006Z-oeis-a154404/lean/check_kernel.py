@@ -12,6 +12,7 @@ import sys
 
 from build_run import build
 from build_pratt import build as build_exact
+from build_fermat import build as build_fermat
 
 
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
@@ -68,7 +69,12 @@ def check(formal, results):
     require(hashlib.sha256(witnesses.read_bytes()).hexdigest() == "08e1253932c71893339ee0fd803aafb3dc5c819866d6ada3e5705f83b651a923", "witness hash")
     require(build_exact(json.loads(witnesses.read_text())) == (packet / "FourExact.lean").read_text(),
             "generated Lucas proof differs")
-    for filename in ("BoundedCount.lean", "FourUpper.lean", "PrattSteps.lean", "FourExact.lean"):
+    sample = 1427247692705959880439315947500961989719490561
+    require(build_fermat(sample, 2) == (packet / "FermatRegression.lean").read_text(),
+            "generated Fermat witness differs")
+    modules = ("BoundedCount.lean", "FourUpper.lean", "PrattSteps.lean", "FourExact.lean",
+               "FermatCertificate.lean", "FermatRegression.lean")
+    for filename in modules:
         shutil.copyfile(packet / filename, results / filename)
     names = ["HouZengCertificate." + n for n in (*NAMES, "a_le_exception_card",
              "centralValue_eq", "catalanValue_eq", "row_covers")]
@@ -76,8 +82,11 @@ def check(formal, results):
     names.extend(["HouZengPratt.pow_step", "HouZengPratt.chain_sound", "HouZengFour.count_ge",
                   "HouZengFour.count_eq"])
     names.extend("HouZengFour.prime" + str(w["p"]) for w in json.loads(witnesses.read_text())["representations"])
+    names.extend("HouZengCertificate." + n for n in ("rejected_of_fermat", "rejected_of_fermat_chain",
+                 "evidence_iff_rejected", "a_zero_iff_mixed_certificate", "counterexample_of_mixed_certificate"))
+    names.extend(("HouZengFermatRegression.example_evidence", "HouZengFermatRegression.example_rejected"))
     audit = results / "Audit.lean"
-    audit.write_text("import FourExact\n"
+    audit.write_text("import FourExact\nimport FermatRegression\n"
                      "example : OMA.S_oeis_a154404.a 84946903395355 = 4 := HouZengFour.count_eq\n"
                      "example : OMA.S_oeis_a154404.a 84946903395355 ≤ 4 := HouZengRegression.count_le\n" +
                      "".join(f"#print axioms {name}\n" for name in names))
@@ -89,6 +98,8 @@ def check(formal, results):
         ("four_upper", ["-o", "FourUpper.olean", "FourUpper.lean"]),
         ("pratt", ["-o", "PrattSteps.olean", "PrattSteps.lean"]),
         ("exact", ["-o", "FourExact.olean", "FourExact.lean"]),
+        ("fermat", ["-o", "FermatCertificate.olean", "FermatCertificate.lean"]),
+        ("fermat_test", ["-o", "FermatRegression.olean", "FermatRegression.lean"]),
         ("audit", [audit.name]),
     ):
         cmd = [compiler, *args]
@@ -107,11 +118,12 @@ def check(formal, results):
         axioms = sorted(x.strip() for x in values[1].split(",") if x.strip()) if values else []
         require(set(axioms) <= ALLOWED, f"unexpected axioms for {name}: {axioms}")
         reports[name] = axioms
-    return {"status": "kernel_checked", "scope": "exact finite count",
+    return {"status": "kernel_checked", "scope": "exact finite count and Fermat rejection",
             "checked_statement": "OMA.S_oeis_a154404.a 84946903395355 = 4",
+            "fermat_residual": str(sample), "fermat_base": 2,
             "certificate_sha256": hashlib.sha256(certificate.read_bytes()).hexdigest(),
             "module_sha256": {f: hashlib.sha256((results / f).read_bytes()).hexdigest()
-                              for f in ("BoundedCount.lean", "FourUpper.lean", "PrattSteps.lean", "FourExact.lean")},
+                              for f in modules},
             "root_established": False, "submitted": False, "official_checked": False,
             "toolchain": version, "formal_commit": FORMAL, "mathlib_commit": MATHLIB,
             "statement_git_blob": STATEMENT_BLOB,

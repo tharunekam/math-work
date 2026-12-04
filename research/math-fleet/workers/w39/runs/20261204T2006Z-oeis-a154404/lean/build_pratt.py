@@ -88,8 +88,8 @@ def build(witness):
                   f"  let hits : Finset (ℕ × ℕ × ℕ) := {triples}",
                   f"  have hc : hits.card = {len(reps)} := by decide",
                   "  unfold a", "  rw [← hc]", "  apply Finset.card_le_card",
-                  "  intro x hx","  simp only [hits, Finset.mem_insert, Finset.mem_singleton] at hx",
-                  "  rcases hx with " + " | ".join("rfl" for _ in reps)])
+                  "  simp only [hits, Finset.insert_subset_iff, Finset.singleton_subset_iff]",
+                  "  refine ⟨" + ", ".join("?_" for _ in reps) + "⟩"])
     for r in reps:
         p, s, t = (r[k] for k in ("p", "s", "t"))
         lines.extend([f"  · refine Finset.mem_filter.mpr ⟨?_, prime{p}, ?_, ?_⟩",

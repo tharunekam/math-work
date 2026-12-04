@@ -630,9 +630,8 @@ theorem count_ge : 4 ≤ a 84946903395355 := by
   unfold a
   rw [← hc]
   apply Finset.card_le_card
-  intro x hx
-  simp only [hits, Finset.mem_insert, Finset.mem_singleton] at hx
-  rcases hx with rfl | rfl | rfl | rfl
+  simp only [hits, Finset.insert_subset_iff, Finset.singleton_subset_iff]
+  refine ⟨?_, ?_, ?_, ?_⟩
   · refine Finset.mem_filter.mpr ⟨?_, prime84946903393939, ?_, ?_⟩
     · exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by decide),
         Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by decide, by decide⟩,
