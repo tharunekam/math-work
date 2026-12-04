@@ -1,0 +1,129 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "Geometry35",
+    "PhysicalSymmetry35Review",
+    "PatternPrefixLReview"
+  ],
+  "module_failures": [
+    {
+      "module": "PatternTransposePairSliceReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47304422226-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/PatternTransposePairSliceReview.olean",
+        "/packet/derived/PatternTransposePairSliceReview.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 5.604676583000014,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "5e89165a0889d0417e9ac8656a4a79caee0d0e7c728be68d66a5f402e953658b",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Type mismatch: After simplification, term\n  ih rest bound tail\n has type\n  adjacentSpec rest[2 * k] rest[2 * k + 1]\nbut is expected to have type\n  adjacentSpec (a :: b :: rest)[2 * k + 2] (a :: b :: rest)[2 * k + 2 + 1]",
+          "endPos": {
+            "column": 64,
+            "line": 62
+          },
+          "fileName": "/packet/derived/PatternTransposePairSliceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 14,
+            "line": 62
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "7dca9a40ab7380a485cfd189d5f659cbbbe759004cc4d9b8bfc39efb46588747",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "PatternPrefixLReview"
+      ]
+    }
+  ],
+  "axiom_reports": 68,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "92fe3b881d9dd82cc546dffa28920de1ab921823",
+  "run_id": 47304422226,
+  "job_id": 144943697456,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47304422226",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47304422226/job/144943697456",
+  "receipt_bytes": 23871,
+  "receipt_sha256": "150f0eca823be8cdcaaad63715fe1977eff8cd5dfd4098a536863d20e436aae6",
+  "input_sha256": {
+    "logs": "3878c61c65926b6147f2ed0603427f09cd54b5a2ddeec6bd1fe8c09bb4667ec0",
+    "request": "ce76769328c0037f93bf3fd50dd0a39d3f45243d4383697eb6d462ed7433d7c0",
+    "run": "e1b31a4ebb5d704af5e8a42995a5592d908e82c4d9acb41c2295fe8201f74b4e",
+    "job": "0422a6d05892fc1753b2dacea017180c6d9c0d1ee18e8953595d23975783b091",
+    "identity": "fadf9c0d0c8bf43bb954f3db5ff264036bc0771c4f4f04714d8b4bfa6d91af43"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-pattern-prefix.yml",
+    "workflow_name": "C3333 Pattern prefix diagnostics",
+    "job_name": "helpers",
+    "run_id": 47304422226,
+    "job_id": 144943697456,
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}

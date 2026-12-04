@@ -1,0 +1,41 @@
+{
+  "kind": "actual_transpose_pair_repair_v1_result",
+  "run_id": 47304422226,
+  "job_id": 144943697456,
+  "head": "92fe3b881d9dd82cc546dffa28920de1ab921823",
+  "strict_pass": false,
+  "observed_reports": 68,
+  "requested_reports": 69,
+  "raw_sha256": "150f0eca823be8cdcaaad63715fe1977eff8cd5dfd4098a536863d20e436aae6",
+  "artifact_id": 15826595959,
+  "artifact_sha256": "18b020bb84031145e6acfc01bb1a1bfcbd5053395f733982c19e91dafa33fe2d",
+  "artifact_bytes": 1759825,
+  "integrity_passed": true,
+  "failed_module": "PatternTransposePairSliceReview",
+  "elapsed_seconds": 5.604676583000014,
+  "exit": 1,
+  "oom_delta": 0,
+  "errors": [
+    {
+      "caption": "",
+      "data": "Type mismatch: After simplification, term\n  ih rest bound tail\n has type\n  adjacentSpec rest[2 * k] rest[2 * k + 1]\nbut is expected to have type\n  adjacentSpec (a :: b :: rest)[2 * k + 2] (a :: b :: rest)[2 * k + 2 + 1]",
+      "endPos": {
+        "column": 64,
+        "line": 62
+      },
+      "fileName": "/packet/derived/PatternTransposePairSliceReview.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 14,
+        "line": 62
+      },
+      "severity": "error"
+    }
+  ],
+  "interpretation": "The scalar adjacent-pair proof reported one mismatched list lookup in its successor induction at line 62. It finished in 5.60 seconds with zero memory events, versus the original isolated OOM at 21 seconds. This is not acceptance of the repaired theorem; the next source explicitly rewrites the two list heads. The full bridge stays gated.",
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
