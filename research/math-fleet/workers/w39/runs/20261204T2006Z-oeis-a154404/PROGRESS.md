@@ -41,3 +41,9 @@ A separate rough/ packet translates the30 integer weight certificates into Lean.
 ## Rough bound first checker feedback
 
 Run47425875947/job145366119383 compiled the general weighted-union module and all three pinned dependencies. It rejected one final length-inequality step in RoughFamily: the proof returned2<length where the target was3≤length. This commit makes that conversion explicit by rewriting List.length_map and applying omega. The full original job log and exact failure scope are preserved. No class certificate or final universal theorem was reached in the failed run. Public exact-root desk claim was renewed at21:12UTC as lead with an empty team; no POST heartbeat is claimed.
+
+## Full common progression checkpoint
+
+All660,061,460members of n≡577507 mod1742262 in[50,000,000,000,001,1,200,000,000,000,000]have at least3distinct prime shifts. This statement is computational and covers only that progression. The primary full sieve and complete witness-producing replay agree on every clipped segment histogram. The167chunk receipts cover4,620,430,220deterministic witness bytes, with complete segment hashes and reconstructable streams. Root reviewed the exact sieve/source argument and replayed every structural receipt and the973included boundary/anchor fixtures. It did not independently regenerate the entire multigigabyte stream. Detailed scope is in review/FINITE_AP_SEARCH_REVIEW.md.
+
+The normalized search archive retains all7,000starting and65,000terminal wheel scores in compressed tables, every source and raw run log, and a full normalization audit. It rediscovered the second three-count example. Counts from overlapping searches are not added. Work on other disjoint residue classes and structural covering obstructions continues. Both current Lean checks are still pending; there is no new formal acceptance or full-root solution in this commit.
