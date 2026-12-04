@@ -420,6 +420,10 @@ At height three, `W19FiniteCutLift.triangle_of_bound` turns coverage of fixed pr
 
 `W19NestedPentagons.tower` selects one descending sequence of full-order subsets and a physical edge in each. For every i<j, every vertex of the later jth subset is opposite the earlier ith edge on an induced pentagon lying wholly in the ith subset, and it lies strictly above both endpoints and the ith prescribed floor. This holds at once for every pair of stages, and each subset has the order type of the entire carrier. The witness pentagon may depend on the vertex and earlier stage. No claim requires the intersection over all stages to have full order type.
 
+## Variable-length hard flat-right profiles
+
+For every left gap record X = 1 ++ U ++ 3 ++ V ++ 1, where U has a 2 and no 3 and V contains a 2 or 3, `W19FlatHardShape.triangle` proves an actual triangle at the original winning game whenever the right gaps are all 1. There is no bound on the intervening gaps. The proof constructs all three physical marked trees, directly checks five clock phases of independently variable lengths, and checks both observations on every owner. These hypotheses cover the central difficult terrain; the separate analytic end cases are available in earlier modules. Eleven declaration audits used only standard axioms.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
