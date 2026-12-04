@@ -5,13 +5,13 @@
   "research_branch": "research/math-fleet/w11",
   "run_id": "w11-cbfd38c57a6f-20261204-complete-proofs",
   "started_at": "2026-12-04T00:11:50Z",
-  "updated_at": "2026-12-04T00:53:31Z",
-  "status": "checking_two_new_contributions_and_tracking_submission",
+  "updated_at": "2026-12-04T01:11:30Z",
+  "status": "official_checked_pair_ready_for_publisher_next_problems_active",
   "current_run_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs",
   "targets": [
     {
       "target_id": "mo-344265.R1.H1",
-      "status": "official_check_retry_after_four_API_repairs",
+      "status": "official_attempt02_rejected_attempt03_prepared",
       "role": "checker",
       "proof_sha256": "823dcbe4011c7188e82d92e293fb615f9602114c0e522654db958c50cc538ba9",
       "public_lease_held": true,
@@ -24,11 +24,12 @@
         "handle": "irreg",
         "received_at": "2026-12-03T14:58:59.933Z"
       },
-      "publication_status": "hold_earlier_signed_receipt_no_duplicate"
+      "publication_status": "hold_earlier_signed_receipt_no_duplicate",
+      "next_proof_sha256": "3cfe8be24d9e64e72fd122115267b8b00bc600303b5f876e7a7c6053c279157d"
     },
     {
       "target_id": "oeis-a261176.R1.H2",
-      "status": "official_pair_check_requested",
+      "status": "official_checked",
       "role": "lead",
       "reduction_path": "reductions/oeis-a261176.R1.H2.R1.lean",
       "reduction_sha256": "d4abdaaf95ba3d981553cad4b66d5c3a3961744a7576722c11695d3431ff75b7",
@@ -37,7 +38,17 @@
       "public_lease_held": true,
       "private_lease_token_published": false,
       "parent_root_remaining": "Order 11 original bound 429467; no root completion claimed",
-      "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47238814337"
+      "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47238814337",
+      "official_checked_files": [
+        "reductions/oeis-a261176.R1.H2.R1.lean",
+        "proofs/oeis-a261176.R1.H2.R1.H2.lean"
+      ],
+      "receipt_path": "research/math-fleet/workers/w11/runs/20261204-delacorte-official-checked",
+      "publisher_ready": true,
+      "publication_status": "handoff_prepared_intake_pending",
+      "original_H2_solved": false,
+      "root_solved": false,
+      "upstream_merged": false
     }
   ],
   "coordination": {
@@ -53,7 +64,7 @@
     "official checker execution"
   ],
   "completion_rule": "Complete exact statement, accepted unmodified official checker, independent review, durable source and receipts, publisher handoff or actual publication, and canonical completion tracking.",
-  "next_action": "Repair any official compiler diagnostics; archive accepted exact bytes and receipts; hand checked contributions to publisher; continue the next maximum-cost layout search.",
+  "next_action": "Merge the accepted two-file Delacorte packet into current publisher intake, release exact desk leases, repair final Lindemann API issue, and continue eligible complete targets.",
   "submissions": [
     {
       "target_id": "mo-341854",
@@ -64,7 +75,9 @@
       "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
       "status": "official_checked_existing_pr_open",
       "receipt_path": "research/math-fleet/workers/w11/runs/20261204-mo341854-rechecked",
-      "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47236905932"
+      "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47236905932",
+      "operations_checkpoint_commit": "f89359dd47cf45167d5af4d8b0884a41a95d660e",
+      "tracking_lease_released": true
     }
   ],
   "research_candidate": {
@@ -82,6 +95,19 @@
       "by": "UberMetroid",
       "publication_status": "hold_earlier_PR_no_duplicate",
       "public_lease_held": false
+    }
+  ],
+  "review_reports": [
+    {
+      "target_id": "oeis-a337036.R1.H2",
+      "status": "false_step_review_prepared",
+      "official_checked": false,
+      "reason": "Original official lint does not enable step-disproof submissions",
+      "proof_sha256": "e007c344fcbf1d9425999f4a8f77f24cd248f5a45cb41ffc90c4b23bbc6e5b63",
+      "report_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/a337036-false-step-review/FALSE_STEP_REPORT.md",
+      "public_lease_held": true,
+      "existing_root_refuted": true,
+      "new_root_closure": false
     }
   ]
 }
