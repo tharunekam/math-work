@@ -3,7 +3,7 @@ import Mathlib
 /-!
 Conditional integration bridge for the exact registered OEIS A214294 definitions.
 Copied definition source: upstream Git blob 8e6f47db25dce111b34a67c5e5c0c7e474202d37.
-This file does not establish the side-33 upper bound. It has not yet been compiled.
+The implication uses the hypothesis that no side-33 packing has exactly 215 tiles.
 -/
 
 namespace OMA.S_oeis_a214294
@@ -34,5 +34,29 @@ theorem disproof_of_side33_upper_bound (hbound : a 33 ≤ 214) :
   have h33 := h 33 (by norm_num)
   norm_num at h33
   omega
+
+/-- A packing with at least 215 tiles contains a subpacking of exactly 215 tiles. -/
+theorem side33_upper_bound_of_no215
+    (h215 : ∀ F : Finset (Finset (ℕ × ℕ)), IsPacking 33 F → F.card ≠ 215) :
+    a 33 ≤ 214 := by
+  unfold a
+  apply csSup_le'
+  rintro k ⟨F, hF, rfl⟩
+  by_contra! hlarge
+  obtain ⟨G, hGF, hG⟩ :=
+    Finset.exists_subset_card_eq (show 215 ≤ F.card by omega)
+  have hpack : IsPacking 33 G := by
+    constructor
+    · intro s hs
+      exact hF.1 s (hGF hs)
+    · intro s hs t ht hst
+      exact hF.2 (hGF hs) (hGF ht) hst
+  exact h215 G hpack hG
+
+/-- The finite exclusion at side 33 would disprove the quantified catalogue statement. -/
+theorem disproof_of_no215
+    (h215 : ∀ F : Finset (Finset (ℕ × ℕ)), IsPacking 33 F → F.card ≠ 215) :
+    ¬ (∀ n : ℕ, 17 ≤ n → a n = (n ^ 2 - 12) / 5) :=
+  disproof_of_side33_upper_bound (side33_upper_bound_of_no215 h215)
 
 end OMA.S_oeis_a214294
