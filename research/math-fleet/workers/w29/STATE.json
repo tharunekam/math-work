@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T17:17:54Z",
+  "updated_at": "2026-12-04T18:18:00.2952184Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -526,6 +526,40 @@
         "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/normalization-cover/47374588016/summary.json",
         "archive_sha256": "387b90a098ddb8b66c03312effc23e7a7cfca69e8f570779088be1a994283a2c",
         "official_checked": false
+      },
+      "integer-open-height-revision-3": {
+        "status": "COMPILER_DIAGNOSTICS",
+        "sha256": "326be62b0805fbf76ddfa90a8f8e181f4d50582c603bdae36f9cb6a95b60eabe",
+        "run": 47386548688,
+        "compiler_exit_code": 1,
+        "errors": 1,
+        "warnings": 3,
+        "theorems": [],
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/integer-open-height/47386548688/summary.json",
+        "archive_sha256": "7d285ef9b02ce563ec0d529996b08003f1998054241fca53af4eb24c48ef6f20",
+        "manifest_audit": "requested",
+        "official_checked": false
+      },
+      "normalization-cover-revision-3": {
+        "status": "KERNEL_VERIFIED_HELPERS",
+        "sha256": "682ae956e6d1c229eaa5bf463e8070c4954cad013dbfb4ebf0afc91fca3ec421",
+        "run": 47386548643,
+        "compiler_exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "theorems": [
+          "ProfiniteDomain.Components.exists_common_integral_multiple",
+          "ProfiniteDomain.Components.exists_integral_multiple_generators",
+          "ProfiniteDomain.Components.integral_image_of_unit_multiple",
+          "ProfiniteDomain.Components.integral_on_one_open_of_generator_multiples",
+          "ProfiniteDomain.Components.exists_one_integral_open",
+          "ProfiniteDomain.Components.dilateCoordinates",
+          "ProfiniteDomain.Components.exists_lifted_generic_normalization"
+        ],
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/normalization-cover/47386548643/summary.json",
+        "archive_sha256": "cea52f68994876b86f17692d91507a9422d968231c3b26d0210620a454b6c7ba",
+        "manifest_audit": "requested",
+        "official_checked": false
       }
     },
     "recovered_completed_jobs": {
@@ -551,8 +585,8 @@
     "revised_checks": {
       "integer-open-height": {
         "status": "REQUESTED_REPAIR",
-        "sha256": "326be62b0805fbf76ddfa90a8f8e181f4d50582c603bdae36f9cb6a95b60eabe",
-        "previous_failed_run": 47374588244,
+        "sha256": "69d246649cb9a60b260d04bdc2841b55f283c5986a0631881979ac01f68d7952",
+        "previous_failed_run": 47386548688,
         "requested_helpers": [
           "ProfiniteDomain.Components.height_maximal_mvPolynomial_of_base",
           "ProfiniteDomain.Components.height_maximal_integer_away",
@@ -561,22 +595,8 @@
           "ProfiniteDomain.Components.exists_integral_multiple_generators",
           "ProfiniteDomain.Components.integral_image_of_unit_multiple"
         ]
-      },
-      "normalization-cover": {
-        "status": "REQUESTED_REPAIR",
-        "sha256": "682ae956e6d1c229eaa5bf463e8070c4954cad013dbfb4ebf0afc91fca3ec421",
-        "previous_failed_run": 47374588016,
-        "requested_helpers": [
-          "ProfiniteDomain.Components.exists_common_integral_multiple",
-          "ProfiniteDomain.Components.exists_integral_multiple_generators",
-          "ProfiniteDomain.Components.integral_image_of_unit_multiple",
-          "ProfiniteDomain.Components.integral_on_one_open_of_generator_multiples",
-          "ProfiniteDomain.Components.exists_one_integral_open",
-          "ProfiniteDomain.Components.dilateCoordinates",
-          "ProfiniteDomain.Components.exists_lifted_generic_normalization"
-        ]
       }
     }
   },
-  "next_action": "Audit the two archived failed receipts; observe exact pinned compiler results for explicit finite-type evidence and inverse polynomial-coordinate dilation repairs. Then continue generic normalization and component-count arguments. No upstream submission without exact-target acceptance."
+  "next_action": "Audit archived normalization-cover success and integer-open-height diagnostics. Check coprimality-based nonfield repair, then connect lifted generic normalization to integral polynomial normalization over one integer open; general component counting remains open."
 }

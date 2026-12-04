@@ -741,13 +741,10 @@ theorem height_maximal_mvPolynomial_of_base (C : Type*) [CommRing C] [IsNoetheri
       _ = (b : ℕ∞) + (n+1 : ℕ) := by simp [Nat.cast_add, add_assoc]
 
 /-- The maximal ideals of the integer principal open D(z) all have height one.
-Its finite-type closed residues preclude the localization from being a field. -/
+The element z² + 1 remains a nonunit in the localization. -/
 theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localization.Away z))
     [P.IsMaximal] : P.height = 1 := by
   let C := Localization.Away z
-  letI hFT : Algebra.FiniteType ℤ C := by
-    change Algebra.FiniteType ℤ (Localization.Away z)
-    infer_instance
   have hpow : Submonoid.powers z ≤ nonZeroDivisors ℤ := powers_le_nonZeroDivisors_of_noZeroDivisors hz
   let : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors C hpow
   let : IsPrincipalIdealRing C := ⟨fun I => by
@@ -756,11 +753,22 @@ theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localiz
   have hinj : Function.Injective (algebraMap ℤ C) := IsLocalization.injective C hpow
   apply IsPrincipalIdealRing.height_eq_one_of_isMaximal P
   intro hf
-  let : Ring.KrullDimLE 0 C := Ring.krullDimLE_iff.mpr (by simpa using (ringKrullDim_eq_zero_of_isField hf).le)
-  have hbot : (⊥ : Ideal C).IsMaximal := Ideal.isPrime_bot.isMaximal'
-  let : Finite (C ⧸ (⊥ : Ideal C)) := @Arithmetic.finite_closed_residue C _ hFT ⟨⊥, hbot⟩
-  let : Finite C := Finite.of_equiv _ (RingEquiv.quotientBot C).toEquiv
-  exact (Finite.of_injective (algebraMap ℤ C) hinj).false
+  -- The nonunit z² + 1 is coprime to every power of z.
+  have hx : z * z + 1 ≠ 0 := by nlinarith [sq_nonneg z]
+  have hmap : algebraMap ℤ C (z * z + 1) ≠ 0 := by
+    intro h
+    apply hx
+    apply hinj
+    simpa using h
+  have hu : IsUnit (algebraMap ℤ C (z * z + 1)) :=
+    isUnit_iff_exists_inv.mpr (hf.mul_inv_cancel hmap)
+  obtain ⟨k, hk⟩ := (IsLocalization.Away.algebraMap_isUnit_iff (S := C) z).mp hu
+  have hc : IsCoprime (z * z + 1) z := ⟨1, -z, by ring⟩
+  have hunit : IsUnit (z * z + 1) := (hc.pow_right (n := k)).isUnit_of_dvd hk
+  rcases Int.isUnit_iff.mp hunit with h | h
+  · have hzz : z * z = 0 := by linarith
+    exact (mul_eq_zero.mp hzz).elim hz hz
+  · nlinarith [sq_nonneg z]
 
 /-- Noether-normalized integer algebras on D(z) have uniform closed local
 dimension. The finite integral injective normalization is a stated input. -/
