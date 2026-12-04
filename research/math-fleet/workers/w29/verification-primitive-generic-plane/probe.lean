@@ -992,11 +992,6 @@ theorem genericLine_absolutelyIrreducible_of_primitive_model
   classical
   let M := IntermediateField.adjoin k (Set.range t)
   let tM : Fin (n + 1) → M := coordinatesInAdjoin (k := k) t
-  letI : Algebra M L := ((algebraMap K L).comp (algebraMap M K)).toAlgebra
-  haveI : IsScalarTower M K L := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsScalarTower k M L := IsScalarTower.of_algebraMap_eq fun c => by
-    change algebraMap k L c = algebraMap K L (algebraMap M K (algebraMap k M c))
-    rw [← IsScalarTower.algebraMap_apply k M K, ← IsScalarTower.algebraMap_apply k K L]
   have hrindM : AlgebraicIndependent M
       (fun q : Fin n × Fin 2 => algebraMap E L (p q.1 q.2.castSucc)) :=
     AlgebraicIndependent.restrictScalars (R := M) (algebraMap M K).injective hrind

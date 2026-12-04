@@ -1607,7 +1607,7 @@ theorem perfectBase_fg_assemble
         refine ⟨n, ?_⟩
         have hpow := Algebra.TensorProduct.tmul_pow
           (R := P) (A := Ebar) (B := P ⊗[Ls] L) e (x : P ⊗[Ls] L) n
-        exact hpow.trans (by rw [hn]; exact TensorProduct.tmul_zero _)
+        exact hpow.trans (by rw [hn, TensorProduct.tmul_zero])
     | add a b ha hb =>
         simp only [map_add]
         exact Commute.isNilpotent_add (Commute.all _ _) ha hb
@@ -5515,7 +5515,8 @@ theorem exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence (k 
         (n := n) (a := x)
         (b := fun q : Fin n × Fin 2 =>
           algebraMap L Ω (algebraMap E L (p q.1 q.2.castSucc))) hsum
-    · rw [hparfun, range_lastCases]
+    · rw [hparfun, range_lastCases (α := Ω) (β := Fin 2) (n := n) x
+        (fun q : Fin n × Fin 2 => algebraMap L Ω (algebraMap E L (p q.1 q.2.castSucc)))]
       change IntermediateField.adjoin K
         (Set.range (algebraMap L Ω ∘
           (fun q : Fin n × Fin 2 => algebraMap E L (p q.1 q.2.castSucc))) ∪

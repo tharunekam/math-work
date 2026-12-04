@@ -476,9 +476,8 @@ theorem exists_away_genericLine_absolutelyIrreducible
           (genericLinePolynomialCoordinates (fun i j => φ (p i j))) := by
       apply MvPolynomial.algHom_ext
       intro i
-      change (ΛS i).map φS.toRingHom =
-        genericLinePolynomialCoordinates (fun i j => φ (p i j)) i
-      exact hΛF i
+      simpa only [AlgHom.comp_apply, lamS, MvPolynomial.aeval_X,
+        Polynomial.coe_mapAlgHom] using hΛF i
     exact congrArg AlgHom.toRingHom h
   have hRF : RS.map φS.toRingHom =
       Bivariate.equivMvPolynomial F
