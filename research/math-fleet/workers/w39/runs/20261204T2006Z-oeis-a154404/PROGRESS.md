@@ -163,3 +163,7 @@ For the least positive representative of the original zero-plus-four constructio
 
 ## Two completed checks
 Full exact-search job 145443226813: all 15854860 distinct inputs had ≥5 distinct odd-prime shifts; 178032 full fallback calls, 112 complete independent samples, no low case. The artifact 15899519735 preserves all 174403460 witness bytes; checked receipts, hash and logs are in `search/activation-gap-2307t/evidence`. Grouped Lean job 145443078097 accepted three actual compiler invocations, the true two-lift cell and four allowed-axiom reports. Its durable record is under `review/grouped-fiber-run-47448237636`. Neither result establishes the root.
+
+
+## Complete five-row Lean source, receipt pending
+The finite base scan and the grouped-lift bridge are combined into the full intended theorem that each registered witness on this odd progression has Catalan index at least 6. The package independently compiles each period, base chunk and lifted certificate and requests 527 axiom reports. The arithmetic certificate is already verified; this formal result is not marked successful until the pinned compiler has accepted it.

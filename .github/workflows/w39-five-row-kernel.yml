@@ -1,0 +1,115 @@
+name: W39 five Catalan rows on the odd progression
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-five-row-kernel.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/five-row/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/five-row
+    steps:
+      - name: Check out the row soundness proofs and archived certificate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/five-row/
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/two-row/check.py
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/two-row/FiniteRowCover.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lifted-row/LiftedRowCover.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/registered-statement.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/ResidualCertificate.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/BoundedCount.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/WitnessLower.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers/five-shifts/positive.json
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - name: Check out the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean and Mathlib runtime
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          lake exe cache get
+      - name: Compile partial coverage soundness and wheel inputs
+        run: timeout --kill-after=20s 17m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --phase support
+      - name: Preserve support diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-five-row-support-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.lean
+            results/OMAStatements/*.lean
+            results/*.log
+            results/*.json
+            results/*.jsonl
+          if-no-files-found: warn
+      - name: Check coarse states 0 through 5039
+        run: timeout --kill-after=20s 17m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --phase base1
+      - name: Check coarse states 5040 through 10079
+        run: timeout --kill-after=20s 17m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --phase base2
+      - name: Preserve base2 diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-five-row-base2-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.lean
+            results/OMAStatements/*.lean
+            results/*.log
+            results/*.json
+            results/*.jsonl
+          if-no-files-found: warn
+      - name: Certify the 60 lifted factor periods
+        run: timeout --kill-after=20s 17m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --phase factors
+      - name: Discharge the first 49 coarse holes
+        run: timeout --kill-after=20s 17m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --phase lifts1
+      - name: Discharge the remaining 42 coarse holes
+        run: timeout --kill-after=20s 17m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --phase lifts2
+      - name: Preserve lifts2 diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-five-row-lifts2-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.lean
+            results/OMAStatements/*.lean
+            results/*.log
+            results/*.json
+            results/*.jsonl
+          if-no-files-found: warn
+      - name: Prove the registered bound and audit every declaration
+        run: timeout --kill-after=20s 17m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --phase assemble
+      - name: Preserve assemble diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-five-row-final-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.lean
+            results/OMAStatements/*.lean
+            results/*.log
+            results/*.json
+            results/*.jsonl
+          if-no-files-found: warn
