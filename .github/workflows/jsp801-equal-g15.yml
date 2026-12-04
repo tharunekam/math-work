@@ -1,0 +1,43 @@
+name: JSP801 equal coefficient mixed family verification
+on:
+  push:
+    branches: [research/jsp801-g15-equal-pairs]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - p: 1
+            k: 2
+          - p: 1
+            k: 4
+          - p: 1
+            k: 6
+          - p: 1
+            k: 8
+          - p: 1
+            k: 10
+          - p: 1
+            k: 12
+          - p: 3
+            k: 2
+          - p: 3
+            k: 4
+          - p: 3
+            k: 8
+          - p: 3
+            k: 10
+    steps:
+      - run: |
+          set -euo pipefail
+          git init /tmp/jsp801
+          cd /tmp/jsp801
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-equal/
+          bash replay.sh "${{ matrix.p }}" "${{ matrix.k }}"
