@@ -2,7 +2,7 @@
 
 This note records the candidate routes before computation. The [completed transfer proof](PROOF.md) now determines the onset and proves the sextic. The run-contraction route below is unnecessary for that proof.
 
-The frozen Lean statement in `lean/Statement.lean` counts distinct host permutations in length $2n+3$ that have an embedding of $(21)^{\oplus n}$. The conjecture is the sextic in that file at every $n\ge2$. Shar's thesis, chapter 4, printed pages 62–63, leaves the polynomial onset unspecified. The canonical typo refutation concerns a separately transcribed recurrence. [OEIS](https://oeis.org/A271648) · [Thesis](https://sites.math.rutgers.edu/~zeilberg/Theses/NathanielSharThesis.pdf)
+The frozen Lean statement in `lean/Statement.lean` counts distinct host permutations in length $2n+3$ that have an embedding of $(21)^{\oplus n}$. The conjecture is the sextic in that file at every $n\ge2$. Shar's thesis, chapter 4, printed pages 62–63, proposes the general onset $k\ge r-1$ and bases the displayed formulas on that unproved assumption. The canonical typo refutation concerns a separately transcribed recurrence. [OEIS](https://oeis.org/A271648) · [Thesis](https://sites.math.rutgers.edu/~zeilberg/Theses/NathanielSharThesis.pdf)
 
 ## A finite transfer computation
 
