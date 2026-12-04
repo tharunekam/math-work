@@ -1,0 +1,58 @@
+{
+  "scope": "H2 search cost investigation with no new official kernel run. Original proof/checker left untouched.",
+  "source_sha256": "384fb48cb19932700fbc94b0a0820e20256df47235a2209847d87dc771441100",
+  "original_compilation_seconds_sum": 2461,
+  "canonical_single_file_time_limit_seconds": 1800,
+  "wall_time_reduction_needed_if_original_sum_applies": 0.26859000406338884,
+  "original_interval_scan_state_fraction": 0.013458389758116364,
+  "selector_report_sha256": "fe8cc2b4b07e352e5aeffafa9786bc990ee4d5f78921cb2023afe0c8dfad72ba",
+  "decode_report_sha256": "3a6c2c60282bc987615fa5a56d16932a95a3479d59a9adbf70a07779db9d353c",
+  "selector_and_decode": {
+    "path": "selector-and-decode/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.lean",
+    "bytes": 426435,
+    "sha256": "c52c314e84d8184e2d7982e3eed20b409975c3652c0ee536cd00cfc6064dc22b",
+    "git_blob": "52faab45e5c6a64ffd9ff79f2fbe994d0bb9977a"
+  },
+  "reproducers": {
+    "profile_h2.py": "3388f67a5ba54ba7fb92802c4de9165b62f56f4742bd45f9f646b41d51e4d6d5",
+    "optimize_h2.py": "6e1ba2e107adda31c422a0002e3b202bd8aec2f2f9d666c59f0379bcda1b32fe",
+    "specialize_decode.py": "ace4b2bb11b43e93f778043645a440fd3c643436681642eecbadf09c41806680"
+  },
+  "explicit_state_checkpoints": [
+    {
+      "heap": 9,
+      "explicit_states": 300,
+      "terminal_checks": 148,
+      "terminal_prefix_state_constructions_sum": 2352,
+      "max_depth": 23
+    },
+    {
+      "heap": 21,
+      "explicit_states": 401,
+      "terminal_checks": 199,
+      "terminal_prefix_state_constructions_sum": 3282,
+      "max_depth": 22
+    },
+    {
+      "heap": 45,
+      "explicit_states": 403,
+      "terminal_checks": 198,
+      "terminal_prefix_state_constructions_sum": 3563,
+      "max_depth": 25
+    },
+    {
+      "heap": 46,
+      "explicit_states": 734,
+      "terminal_checks": 362,
+      "terminal_prefix_state_constructions_sum": 6525,
+      "max_depth": 25
+    }
+  ],
+  "checkpoint_interpretation": "Total initial chain constructions count one reconstruction per terminal. This is not a kernel time bound because reduction and sharing are implementation-dependent. Explicit frozen states were not inserted into either candidate; the dynamic selection and point decoding occur much more often than the initial chains.",
+  "lint": {
+    "alternative": true,
+    "decode-only": true,
+    "selector-and-decode": true
+  },
+  "review": "Hint tables agree for all four complete 17-bit input domains and all larger inputs. Both row selectors choose the exact same live minimum class across every support of the 16 possible nibble counts. Each decoder agrees with the original on zero and every reachable one-hot value. The set of legal rows and points is exhaustive for the 218-position board. No proof term, target proposition, axiom policy, or resource setting was changed. A repeat kernel run is needed to measure actual runtime and confirm fresh acceptance."
+}

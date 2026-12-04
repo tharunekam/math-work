@@ -1,0 +1,37 @@
+{
+  "original_sha256": "384fb48cb19932700fbc94b0a0820e20256df47235a2209847d87dc771441100",
+  "outputs": [
+    {
+      "path": "decode-only/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.lean",
+      "bytes": 421902,
+      "sha256": "6e010f7a7f93586a94adfdc547f58ab0d35294c1904cae2c39470b390340e068",
+      "git_blob": "995bb61870f02a990f96025aae8e30d5aacfed4e"
+    },
+    {
+      "path": "selector-and-decode/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.lean",
+      "bytes": 426435,
+      "sha256": "c52c314e84d8184e2d7982e3eed20b409975c3652c0ee536cd00cfc6064dc22b",
+      "git_blob": "52faab45e5c6a64ffd9ff79f2fbe994d0bb9977a"
+    }
+  ],
+  "point_modulus": 443,
+  "original_shared_table_bits": 78552,
+  "point_table_bits": 3536,
+  "row_table_bits": 78539,
+  "verified_one_hot_points": 218,
+  "verified_one_hot_progression_rows": 1590,
+  "verified_suffix_masks": 1808,
+  "zero_values": {
+    "point": 0,
+    "row": [
+      0,
+      1
+    ]
+  },
+  "exact_domain_argument": [
+    "firstBit selects the least one-bit, and gives zero for zero. Every selected-row mask is a subset of rails; rails was recomputed from all 1,590 valid a,d pairs. Every readPoint row mask is an intersection with a valid 15-term progression, whose positions are in [0,217]. readRow(0) gives (0,1), also a valid progression. Equality for zero and every one-hot point/row establishes equality for every subset, including ties, in the reachable domains.",
+    "The original 6,547-slot modulo convention is retained for rows. A 12-bit row-table item directly represents a*16+d; all starts lie in 0..203 and steps in 1..15. The 8-bit point table uses modulus 443, whose 218 residues are injective and nonzero. Each emitted field was independently read back and compared with the original table and the row/point obtained directly from the mathematical board.",
+    "Action.Sound and raw_sound retain their original definitions; the checker still validates a proposed row, candidate point and singleton equality. No compiler primitive, solver, proof axiom, external oracle, omitted case, or resource-limit increase was introduced."
+  ],
+  "scope": "No Lean kernel run or wall-time result for either alternative. Right-shift operand sizes and eliminated divisions are concrete changes, not linear speedup estimates."
+}
