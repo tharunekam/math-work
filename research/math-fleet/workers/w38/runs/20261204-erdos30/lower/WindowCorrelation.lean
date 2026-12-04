@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Abel
 
 open scoped BigOperators
 
@@ -69,7 +74,15 @@ theorem score_gram (B : I → Finset T) (k : ℕ)
         (∑ i, ∑ j, f i * g j) := by
       simp_rw [hcommon, add_mul, one_mul, Finset.sum_add_distrib]
     _ = _ := by
-      simp [ite_mul, ← Finset.mul_sum, ← Finset.sum_mul]
+      congr 1
+      · rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i hi
+        simp [ite_mul]
+      · rw [Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [Finset.mul_sum]
 
 /-- Full cross-window covariance, multiplied by the number of translates.
     The Singer parameter relation removes the constant component exactly. -/
@@ -92,6 +105,7 @@ variable {G : Type*} [Fintype G] [DecidableEq G] [AddCommGroup G]
 
 def translatedColumn (D : Finset G) (i : G) : Finset G := D.image (fun d => d - i)
 
+omit [Fintype G] in
 theorem mem_translatedColumn (D : Finset G) (i t : G) :
     t ∈ translatedColumn D i ↔ t + i ∈ D := by
   unfold translatedColumn
@@ -102,6 +116,7 @@ theorem mem_translatedColumn (D : Finset G) (i t : G) :
   · intro ht
     exact Finset.mem_image.mpr ⟨t+i, ht, by simp⟩
 
+omit [Fintype G] in
 theorem translatedColumn_card (D : Finset G) (i : G) :
     (translatedColumn D i).card = D.card := by
   unfold translatedColumn
@@ -113,6 +128,7 @@ theorem translatedColumn_card (D : Finset G) (i : G) :
 def perfectDifferences (D : Finset G) : Prop :=
   ∀ δ : G, δ ≠ 0 → ∃! a : G, a ∈ D ∧ a + δ ∈ D
 
+omit [Fintype G] in
 theorem translatedColumn_pair (D : Finset G) (hD : perfectDifferences D)
     (i j : G) (hij : i ≠ j) :
     (translatedColumn D i ∩ translatedColumn D j).card = 1 := by
