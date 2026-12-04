@@ -1,0 +1,33 @@
+{
+  "scope": "Independent static source review of the generic counter ledger",
+  "source_sha256": "bf734c2fe75a34f69e81c0afff1e8129c7bf4ef65242a83411f228dbb77178de",
+  "source_bytes": 3481,
+  "source_review_passed": true,
+  "public_claims": [
+    "Packing35.CounterLedgerConservationReview.gates_conserve",
+    "Packing35.CounterLedgerConservationReview.incidence_conserves"
+  ],
+  "sole_import": "SignedGateAssembly35Review",
+  "signed_source_sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+  "accepted_signed_run": 47267141299,
+  "accepted_signed_raw_sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8",
+  "observations": [
+    "The four List.Perm induction branches preserve a sum of literal values. The swap branch exchanges adjacent summands. Transitivity composes the induction hypotheses.",
+    "Gate.arithmetic gives sum plus twice the carry for each half or full adder. The output list [sum, carry, carry] expresses the same quantity. Copies multiply each side by its natural ledger weight.",
+    "In the nonempty ledger case, membership in the tail implies membership in the original ledger. The per-gate equality and tail conservation combine by addition.",
+    "List.mem_map supplies the required gate membership. The signed-occurrence permutation equates boundary plus gate outputs to terminal plus gate inputs. Weighted conservation equates the internal totals so cancellation proves the endpoint."
+  ],
+  "certificate_is_assignment_independent": true,
+  "concrete_saved_network_instantiated": false,
+  "private_lemmas": [
+    "value_append",
+    "value_perm",
+    "value_copies",
+    "gate_value"
+  ],
+  "lean_executed": false,
+  "kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
