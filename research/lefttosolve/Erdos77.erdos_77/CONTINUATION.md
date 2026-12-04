@@ -205,3 +205,7 @@ Run 47435696347 passed all five modules (20 audits, 3 new). ShortDeficiency is p
 ## Successor run: mixed-core union overloads and exact short-cost separation
 
 Read [MixedCoreCapacity.md](MixedCoreCapacity.md). New written (74)-(75) give local residual mixed-core Ramsey capacities on the UNION of the old/new endpoint groups and multicover demands. Exact noncopy tests: B capacity cost=short cost=9; A capacity cost=9<short cost=10<full cost=11. All 32 minimum A capacity covers have bounded unit-propagation contradictions. New MixedCoreCapacity draft awaits its own pinned check. Parent remains unsolved.
+
+## Successor run: alternating defect cycles
+
+Read [AlternatingDefectCycles.md](AlternatingDefectCycles.md). Exact short satisfiability is equivalent to noncontradictory binary closure of original singleton literals and simple odd alternating defect-cycle seeds. Nonstar cycles have fewer endpoint supports. Pure-binary minimal support is at least five, sharp on four residual covers in Example A; all have two triangle-defect forces joined by a binary clause. Parent remains open; MixedCoreCapacity check is pending.
