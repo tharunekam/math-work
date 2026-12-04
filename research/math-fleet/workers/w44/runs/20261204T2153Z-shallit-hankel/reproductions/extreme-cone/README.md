@@ -1,0 +1,13 @@
+# Directed extreme-letter decoding and kernel signs
+
+For the four-integer word in Shallit’s BCTCS Open Problem 9, every nonzero rational vector in the kernel of a positive-order shifted Hankel matrix must have at least two positive and at least two negative coordinates. The scout working on sparse kernels supplied the extremal convex-combination argument. The verification lane identified and checked the directed extreme-letter decoder used below. Historical priority remains unassessed. The resulting restriction leaves full Hankel nonvanishing open.
+
+Say a word Y respects X if Y has the same letter at every position where X has the value 1 or 4. Compute the exact factor language of the fixed point at length 29 by iterating substitution on the finite language, as in the companion independent-overlap packet. Among the resulting 196 legal words, every ordered pair (X,Y) satisfying this directed condition has equal central letters. This verifies a radius-14 decoder. At radius 13 the same assertion has one exception.
+
+Suppose a kernel vector has one sign occurring at just one position. Its columns are positive-valued, so at least one coefficient of each sign occurs. After reversing all signs if needed, isolate the single column and write aX=Σ bᵢYᵢ, with strictly positive rational coefficients. Strip the zero margins of the support to a span D and keep the first D+1 rows. The vector is still a nonzero kernel vector of the resulting Hankel minor of order D+1.
+
+Every word factor of length 12 contains all four letters. For D+1≥12, evaluate the column relation on a row where X=1, then on a row where X=4. Those two inequalities give a=Σ bᵢ. Equality with the extreme value of a positive convex combination forces every Yᵢ to match X at every occurrence of 1 or 4. The radius-14 decoder therefore gives Yᵢ=X throughout the central D+1−28 rows, for each i.
+
+The companion independent-overlap packet excludes supports of size at most three. For a support of size at least four, two of its positions are within e≤⌊D/3⌋ of each other. If D≥42, then D+1−28≥e+1. Thus two raw equal word segments of length e+1 occur at distance e>0. This is the overlap ruled out by the independent least-significant-digit invariant. If D≤41, exact integer determinants through order 42 exclude the compressed kernel instead. 
+
+The source extreme.py reuses the complete word-language and exact Bareiss routines from the sibling independent-overlap directory. That directory retains the orders 1–24 receipt and the unbounded no-overlap certificate. The extension in verification.json covers orders 25–42. Reproduce with `python -B extreme.py`. This computational and mathematical sign restriction has not been submitted or Lean-verified.
