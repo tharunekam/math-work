@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "kind": "diagnostic_and_repair",
+  "target_id": "mo-361229",
+  "run_id": 47417329351,
+  "job_id": 145336417774,
+  "commit": "b2fbd8567a7222c4e868e422b10aa3104f8bdd0c",
+  "receipt": {
+    "git_blob": "1ff071b6ff912d3f918a61d6272b37deb6ccbd8d",
+    "bytes": 32531,
+    "sha256": "f2bcb54e73eb4dfd42ab1a2f90a27c22b556a0b89fafcb41ca90c57f5701095f"
+  },
+  "all36ArchiveHashesPassed": true,
+  "source": {
+    "bytes": 12944,
+    "sha256": "2d402d6495f9287cda3b96304969a9c2dd58aa4cd78085563ea159f20acab6b4",
+    "git_blob": "6aef06efa628e0d5230059a7c5dd20c15ece48a8"
+  },
+  "request": {
+    "bytes": 1239,
+    "sha256": "d151f78e334602ccb11be3370fac5e2cd7c980428c3fe4972319d8408d777b4e",
+    "git_blob": "7e5c1c0aaeb0cad864398fc493f4b9624b44b565"
+  },
+  "invocation": {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "512",
+      "--memory",
+      "6g",
+      "--user",
+      "1001:1001",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+      "-v",
+      "/usr:/usr:ro",
+      "-v",
+      "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+      "-v",
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-scaled-parameter-counting:/probe:ro",
+      "-v",
+      "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+      "-e",
+      "LANG=C.UTF-8",
+      "-e",
+      "HOME=/tmp",
+      "-e",
+      "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+      "-w",
+      "/home/runner/work/math-work/math-work/formal",
+      "w29-lean-probe-rootfs:local",
+      "lake",
+      "env",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lean",
+      "-j1",
+      "--json",
+      "/probe/probe.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "elapsed_seconds": 7.681,
+    "exit_code": 1,
+    "finished_at": "2026-12-04T20:21:08.434299+00:00",
+    "started_at": "2026-12-04T20:21:00.752977+00:00",
+    "timed_out": false
+  },
+  "errors": [
+    {
+      "caption": "",
+      "data": "Tactic `apply` failed: could not unify the conclusion of `@funext`\n  ?f = ?g\nwith the goal\n  MvPolynomial.eval (E x ∘ ⇑e) = MvPolynomial.eval x\n\nNote: The full type of `@funext` is\n  ∀ {α : Sort ?u.140} {β : α → Sort ?u.139} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g\n\nR : Type u_1\nι : Type u_2\ninst✝⁴ : CommRing R\ninst✝³ : IsDomain R\ninst✝² : DecidableEq R\ninst✝¹ : Fintype ι\ninst✝ : DecidableEq ι\np : MvPolynomial ι R\nhp : p ≠ 0\nS : ι → Finset R\nq : ℕ\nhq : 0 < q\nhS : ∀ (i : ι), q ≤ (S i).card\ne : ι ≃ Fin (Fintype.card ι) := Fintype.equivFin ι\np' : MvPolynomial (Fin (Fintype.card ι)) R := (MvPolynomial.rename ⇑e) p\nS' : Fin (Fintype.card ι) → Finset R := fun j => S (e.symm j)\nE : (ι → R) ≃ (Fin (Fintype.card ι) → R) :=\n  { toFun := fun x j => x (e.symm j), invFun := fun y i => y (e i), left_inv := ⋯, right_inv := ⋯ }\nhp' : p' ≠ 0\nx : ι → R\n⊢ MvPolynomial.eval (E x ∘ ⇑e) = MvPolynomial.eval x",
+      "endPos": {
+        "column": 12,
+        "line": 142
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 142
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "mod_cast has type\n  {x | MvPolynomial.eval₂ (algebraMap k F) (scaledParameterVector x) B = 0}.dens ≤\n    ↑(∑ x, MvPolynomial.degreeOf x B) / ↑(Fintype.card F - 1)\nbut is expected to have type\n  ↑{x | MvPolynomial.eval₂ (algebraMap k F) (scaledParameterVector x) B = 0}.dens ≤\n    ↑(∑ x, MvPolynomial.degreeOf x B) / ↑(Fintype.card F - 1)",
+      "endPos": {
+        "column": 21,
+        "line": 274
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 274
+      },
+      "severity": "error"
+    }
+  ],
+  "repairs": [
+    "Replace congr/funext on RingHom evaluation maps with an explicit coordinate-function equality E x ∘ e = x.",
+    "Clear both positive rational denominators before exact_mod_cast; reconstruct the real divided inequality afterward to prevent Finset density norm-cast mismatch."
+  ],
+  "new_parameter_module": {
+    "bytes": 8116,
+    "sha256": "36168262f6cd8e41c72a20faa4168a77f0521c98295955018d98cb0a2da09ed8",
+    "git_blob": "7fde75e56709c88dece7daf2ada0d7804e0eaca0"
+  },
+  "new_parameter_probe": {
+    "bytes": 13555,
+    "sha256": "5dd0a8f29a499d6abf96e4b1e0887e1a2917079c52f8102d73aac0c3c89b1708",
+    "git_blob": "8959d2c885d4fe18d3d3cf0f0f00642bfd7d6989"
+  },
+  "new_parameter_request": {
+    "bytes": 1239,
+    "sha256": "56f35a518f84aa2835c789e8578bbee54231a9228bd5ff501926cc6e94b932d5",
+    "git_blob": "602bceafe918425a37a3438efcbd1068f3437650"
+  },
+  "new_combined_probe": {
+    "bytes": 256043,
+    "sha256": "6855ea7dcccecac6c2ddee3dea6815c97485e35972aca3719ac81d73ae7d2595",
+    "git_blob": "148b4c5d51b04e1ea97a3c7202c2c34884f4c9de"
+  },
+  "new_combined_request": {
+    "bytes": 1971,
+    "sha256": "3e4b55b658cfcc2573b8022a645b6b3940edf5837017fc398c7cb8a41052fbc1",
+    "git_blob": "717ea979de205cec305a7381b321f384de853179"
+  },
+  "all_claims_unverified_until_retry": true,
+  "exact_target_acceptance": false,
+  "parent_problem_solved": false
+}

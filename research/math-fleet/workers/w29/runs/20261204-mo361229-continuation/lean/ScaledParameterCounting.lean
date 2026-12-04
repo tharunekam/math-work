@@ -27,9 +27,10 @@ theorem schwartzZippel_fintype_card_lower_bound
   have heval (x : ι → R) :
       MvPolynomial.eval (E x) p' = MvPolynomial.eval x p := by
     simp only [p', MvPolynomial.eval_rename]
-    congr 1
-    funext i
-    exact congrArg x (e.symm_apply_apply i)
+    have hx : E x ∘ e = x := by
+      funext i
+      exact congrArg x (e.symm_apply_apply i)
+    rw [hx]
   have hgrid (x : ι → R) :
       x ∈ Fintype.piFinset S ↔ E x ∈ Fintype.piFinset S' := by
     simp only [Fintype.mem_piFinset]
@@ -155,12 +156,20 @@ theorem scaledParameter_bad_fraction
     exact_mod_cast htotal.symm
   rw [← hbad, hprod] at hz
   simp_rw [hdegree] at hz
+  have hpQ : (0 : ℚ≥0) < Fintype.card (ScaledLineParameters F n) := by
+    exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (ScaledLineParameters F n))
+  have hqQ : (0 : ℚ≥0) < (Fintype.card F - 1 : ℕ) := by exact_mod_cast hq
+  have hcross := (div_le_div_iff₀ hpQ hqQ).mp hz
   have hr :
       ((Finset.univ.filter fun v : ScaledLineParameters F n =>
           MvPolynomial.eval₂ (algebraMap k F) (scaledParameterVector v) B = 0).card : ℝ) /
         Fintype.card (ScaledLineParameters F n) ≤
         (∑ i, (B.degreeOf i : ℝ)) / (Fintype.card F - 1 : ℕ) := by
-    exact_mod_cast hz
+    have hpR : (0 : ℝ) < Fintype.card (ScaledLineParameters F n) := by
+      exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (ScaledLineParameters F n))
+    have hqR : (0 : ℝ) < (Fintype.card F - 1 : ℕ) := by exact_mod_cast hq
+    apply (div_le_div_iff₀ hpR hqR).mpr
+    exact_mod_cast hcross
   simpa only [Nat.cast_sub (show 1 ≤ Fintype.card F from Fintype.card_pos),
     Nat.cast_one] using hr
 
