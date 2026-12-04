@@ -745,7 +745,7 @@ Its finite-type closed residues preclude the localization from being a field. -/
 theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localization.Away z))
     [P.IsMaximal] : P.height = 1 := by
   let C := Localization.Away z
-  let : Algebra.FiniteType ℤ C := by
+  letI hFT : Algebra.FiniteType ℤ C := by
     change Algebra.FiniteType ℤ (Localization.Away z)
     infer_instance
   have hpow : Submonoid.powers z ≤ nonZeroDivisors ℤ := powers_le_nonZeroDivisors_of_noZeroDivisors hz
@@ -758,7 +758,7 @@ theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localiz
   intro hf
   let : Ring.KrullDimLE 0 C := Ring.krullDimLE_iff.mpr (by simpa using (ringKrullDim_eq_zero_of_isField hf).le)
   have hbot : (⊥ : Ideal C).IsMaximal := Ideal.isPrime_bot.isMaximal'
-  let : Finite (C ⧸ (⊥ : Ideal C)) := Arithmetic.finite_closed_residue C ⟨⊥, hbot⟩
+  let : Finite (C ⧸ (⊥ : Ideal C)) := @Arithmetic.finite_closed_residue C _ hFT ⟨⊥, hbot⟩
   let : Finite C := Finite.of_equiv _ (RingEquiv.quotientBot C).toEquiv
   exact (Finite.of_injective (algebraMap ℤ C) hinj).false
 
@@ -771,7 +771,7 @@ theorem localDimension_eq_global_of_integer_open_normalization (z : ℤ) (hz : z
     [FaithfulSMul (MvPolynomial (Fin n) (Localization.Away z)) A]
     (m : Ideal A) [m.IsMaximal] : ringKrullDim (Localization.AtPrime m) = ringKrullDim A := by
   let C := Localization.Away z
-  let : Algebra.FiniteType ℤ C := by
+  letI hFT : Algebra.FiniteType ℤ C := by
     change Algebra.FiniteType ℤ (Localization.Away z)
     infer_instance
   let D := MvPolynomial (Fin n) C

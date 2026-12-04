@@ -14,8 +14,20 @@ noncomputable def dilateCoordinates (K : Type*) [CommRing K] (ι : Type*) (u : K
   AlgEquiv.ofAlgHom
     (MvPolynomial.aeval fun i : ι => MvPolynomial.C (u : K) * MvPolynomial.X i)
     (MvPolynomial.aeval fun i : ι => MvPolynomial.C (↑u⁻¹ : K) * MvPolynomial.X i)
-    (by ext i; simp [-MvPolynomial.algebraMap_eq, MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
-    (by ext i; simp [-MvPolynomial.algebraMap_eq, MvPolynomial.C_eq_algebraMap, ← mul_assoc, ← map_mul (algebraMap K (MvPolynomial ι K))])
+    (by
+      apply MvPolynomial.algHom_ext
+      intro i
+      simp only [AlgHom.comp_apply, AlgHom.id_apply, map_mul, MvPolynomial.aeval_X,
+        MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+      rw [← mul_assoc, ← MvPolynomial.C_mul]
+      simp)
+    (by
+      apply MvPolynomial.algHom_ext
+      intro i
+      simp only [AlgHom.comp_apply, AlgHom.id_apply, map_mul, MvPolynomial.aeval_X,
+        MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+      rw [← mul_assoc, ← MvPolynomial.C_mul]
+      simp)
 
 /-- Normalization of the rational generic fiber can be chosen so that all of
 its independent coordinates are images of elements of the original algebra. -/
