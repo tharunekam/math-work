@@ -1,0 +1,191 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "original_pcase39_sha256": "53a3ca02caa19803f7f310919a1648a7f5925f1f6bbf15faee1ddb57ab54fcea",
+  "full_goal": "The exact n00039 packed-check computation, with 161 original clauses, 1040 variables, nine tree leaves and 17 sweeps.",
+  "runs": [
+    {
+      "module": "TinyKernel",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "TinyKernel.olean",
+        "TinyKernel.lean"
+      ],
+      "timeout_seconds": 240,
+      "source_sha256": "ee660015cc963c8919eb63d545491691ac94e62ee50bf93473cfc101c052d604",
+      "exit_code": 0,
+      "wall_seconds": 0.302,
+      "user_seconds": 0.176,
+      "system_seconds": 0.123,
+      "max_rss_kib": 489316,
+      "stdout": "'benchmark' does not depend on any axioms\n",
+      "olean_sha256": "da0dd57b1be83a8cf84c153750db48813496fb9f5a51f923a48d69ea80b007a9",
+      "olean_bytes": 8272,
+      "source": "import Init\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 50000000 in\ntheorem benchmark : ((List.range 40).foldl (\u00b7 + \u00b7) 0) = 780 := by decide +kernel\n#print axioms benchmark\n"
+    },
+    {
+      "module": "TinyCbv",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "TinyCbv.olean",
+        "TinyCbv.lean"
+      ],
+      "timeout_seconds": 240,
+      "source_sha256": "8259e3a01f914999f595197596a3ed77b06433d9d019c3635218503d2a2a1f0e",
+      "exit_code": 0,
+      "wall_seconds": 0.378,
+      "user_seconds": 0.294,
+      "system_seconds": 0.079,
+      "max_rss_kib": 506280,
+      "stdout": "'benchmark' depends on axioms: [propext]\n",
+      "olean_sha256": "4f57c69f9ea31a61bbfdd3649dfd7e267d4ad22c7bc02ed033dbc99088ef9519",
+      "olean_bytes": 712192,
+      "source": "import Init\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 50000000 in\ntheorem benchmark : ((List.range 40).foldl (\u00b7 + \u00b7) 0) = 780 := by cbv\n#print axioms benchmark\n"
+    },
+    {
+      "module": "TinyDecideCbv",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "TinyDecideCbv.olean",
+        "TinyDecideCbv.lean"
+      ],
+      "timeout_seconds": 240,
+      "source_sha256": "484b57aa616958b07adbf8c23a8a719922c5e754bcba23d7dcb3cf715db26763",
+      "exit_code": 0,
+      "wall_seconds": 0.495,
+      "user_seconds": 0.354,
+      "system_seconds": 0.137,
+      "max_rss_kib": 506532,
+      "stdout": "'benchmark' depends on axioms: [propext]\n",
+      "olean_sha256": "afa09d5292436013b92dd8077e6bcefa90ec2fcc2e3742342e8c34d177e2a3e5",
+      "olean_bytes": 712712,
+      "source": "import Init\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 50000000 in\ntheorem benchmark : ((List.range 40).foldl (\u00b7 + \u00b7) 0) = 780 := by decide_cbv\n#print axioms benchmark\n"
+    },
+    {
+      "module": "PCase39Defs",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "PCase39Defs.olean",
+        "PCase39Defs.lean"
+      ],
+      "timeout_seconds": 240,
+      "source_sha256": "a8758eaf932fc0d4f32509427e230b1a2c2ba0291777ba6ce00377050f9c6d58",
+      "exit_code": 0,
+      "wall_seconds": 0.997,
+      "user_seconds": 0.878,
+      "system_seconds": 0.11,
+      "max_rss_kib": 514352,
+      "stdout": "",
+      "olean_sha256": "a985239c1567c5722fd51d5979c01d04c9d40fe40839f562db5f6f252b4b2a2d",
+      "olean_bytes": 1271024,
+      "source_generation": "Take PCase39.lean through def verified and append 'end W40PackedBoardCase'. Exclude the original accepted theorem."
+    },
+    {
+      "module": "FullKernel",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "FullKernel.olean",
+        "FullKernel.lean"
+      ],
+      "timeout_seconds": 240,
+      "source_sha256": "8382e1d6047785886fc4eb2f8025fad8d03ee746f46882e1c2724b6ee2764b08",
+      "exit_code": 0,
+      "wall_seconds": 10.24,
+      "user_seconds": 9.716,
+      "system_seconds": 0.45,
+      "max_rss_kib": 869648,
+      "stdout": "'benchmark' depends on axioms: [propext]\n",
+      "olean_sha256": "c944de9fe51e663c065e0d9278c5961fe22ea042fd32ddb4339acfc3a55d71f1",
+      "olean_bytes": 5592,
+      "source": "import PCase39Defs\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 50000000 in\ntheorem benchmark : W40PackedBoardCase.verified = true := by decide +kernel\n#print axioms benchmark\n"
+    },
+    {
+      "module": "FullCbv",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "FullCbv.olean",
+        "FullCbv.lean"
+      ],
+      "timeout_seconds": 240,
+      "source_sha256": "3b855495a227020f3972bf04d9cfd9b6ecaf025fe9d02bddef11ea86d7afe3a4",
+      "exit_code": 1,
+      "wall_seconds": 4.22,
+      "user_seconds": 3.691,
+      "system_seconds": 0.521,
+      "max_rss_kib": 621312,
+      "stdout": "FullCbv.lean:4:61: error: `simp` failed: maximum number of steps exceeded\n'benchmark' depends on axioms: [propext, sorryAx]\n",
+      "source": "import PCase39Defs\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 50000000 in\ntheorem benchmark : W40PackedBoardCase.verified = true := by cbv\n#print axioms benchmark\n"
+    },
+    {
+      "module": "FullDecideCbv",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "FullDecideCbv.olean",
+        "FullDecideCbv.lean"
+      ],
+      "timeout_seconds": 240,
+      "source_sha256": "0276c523681d38c3e039c26954f037eae07dcfb76f0aa97ef76ae651fad9bc57",
+      "exit_code": 1,
+      "wall_seconds": 5.168,
+      "user_seconds": 4.714,
+      "system_seconds": 0.428,
+      "max_rss_kib": 621344,
+      "stdout": "FullDecideCbv.lean:4:61: error: `simp` failed: maximum number of steps exceeded\n'benchmark' depends on axioms: [propext, sorryAx]\n",
+      "source": "import PCase39Defs\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 50000000 in\ntheorem benchmark : W40PackedBoardCase.verified = true := by decide_cbv\n#print axioms benchmark\n"
+    }
+  ],
+  "stage_dependencies": {
+    "PBoard.lean": {
+      "source_sha256": "7fc4c119d95d3e793489f0aa837765bee680aeedd33d781a0452ef96ffe555d2",
+      "olean_sha256": "309cf99f332ec9ffc462060d4b0f93a504b6827b4653d790cb39e93e565a1e46"
+    },
+    "PRows.lean": {
+      "source_sha256": "f4e94473d3f0c427117c1f79e53a636e48a7f8333b7fc5f2dbaf0593126ddc8d",
+      "olean_sha256": "12665386186680b64a86db4d741fc1640c5e1814cc21b2873caacbbdb2ecf33f"
+    },
+    "PCheck.lean": {
+      "source_sha256": "8924d34d7654fb9b76df95425a45408565de8c9c3af62b97befec25a4e5d395e",
+      "olean_sha256": "c0587ce1ad661db526241cb4effbc3b35e5045513f60dc2eb58303961f06fc07"
+    }
+  },
+  "cbv_limit": {
+    "source": "src/Lean/Meta/Tactic/Cbv/Main.lean:108",
+    "option": "cbv.maxSteps",
+    "value": 100000,
+    "admissibility": "The upstream linter permits only numeric maxHeartbeats, maxRecDepth, synthInstance.maxHeartbeats and synthInstance.maxSize options scoped with in."
+  }
+}
