@@ -1,0 +1,34 @@
+{
+  "statement": "For every positive lag p and J≥1, every window of 2^J sufficiently late ages contains an age t with at least ceil(1+J/2) simultaneous western discrepancies between the actual rows at t and t+p. They occur within 2^(J+1)-2 sites of the later row's left edge.",
+  "scopes": {
+    "single_seed": true,
+    "all_lags": true,
+    "requires_unproved_mathematical_hypothesis": false,
+    "ordinary_proof_reviewed": true,
+    "lean_checked": false,
+    "full_target_proved": false,
+    "official_oma_verdict": null
+  },
+  "proof_files": [
+    "LagBandSweep.lean",
+    "LagBandCounting.lean",
+    "LagBandPeak.lean"
+  ],
+  "sources": [
+    {
+      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/forward/LagBandSweep.lean",
+      "sha256": "20f885c56d268a19951682996290513c52e66cf68b190df3837720a5d286c075"
+    },
+    {
+      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/forward/LagBandCounting.lean",
+      "sha256": "6cb1fbb657f69a8e2a270a1c1e28eeca0edc4d12365db78c555146066d669a32"
+    },
+    {
+      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/forward/LAG-BAND-SWEEP.md",
+      "sha256": "b922821a172116268fac2e5e0eb65012445044cc4d960f6388fa31d733fb637e"
+    }
+  ],
+  "prior_transport": "Rule30TemporalDifference.no_adjacent_white_window, WolframInstitute/Rule30PrizeKit 9cf48d591785a51168f591c763de379ae7bb22b6, blob f9d2b48f5e16fa58577afc72040297a07ad1d621, applies a related single-row inverse argument. No external novelty claim.",
+  "sample": "At lag 5, J=4: a 16-age window starting at any A≥32 has a pair at t,t+5 differing at three or more strictly negative sites. No coordinate is fixed as t varies.",
+  "limit": "The proof uses only expansion of the leftmost black cell and left permutivity. The same two properties hold for Rule90, whose singleton center is zero after t=0."
+}
