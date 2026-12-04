@@ -115,3 +115,7 @@ Read [NearRowPacking.md](NearRowPacking.md). All six modules in hosted run 47372
 ## Successor run: exact single-flip packing and verified NearRows
 
 Read [SingleFlipPacking.md](SingleFlipPacking.md). All seven modules in run 47373695982 passed (37 audits); NearRows is promoted unchanged (20 verified helper records). The new restricted transversal gate is necessary and sufficient for single-flip pairs; exact one-sided group ILP (34) includes a fractional dual. The exhaustive Paley17 test checked 666451 anchors and all pair tests agreed. SingleFlip draft awaits verification. The parent remains open.
+
+## Successor run: unconditional sparse-edit certificates
+
+Read [SparseEditCertificate.md](SparseEditCertificate.md). The new witness-guided search at full C-v+2 extracts a bounded certificate (35) from maximum order. It eliminates the weak-anchor premise for typical separated-scale deletions, handles edit radius floor(k/(200 log2 k)), and permits deterministic h-sized deletions with exact near-row fiber rigidity. This is a written mathematical result; the abstract finite tree Lean draft awaits a fresh check. SingleFlip passed run 47374700752 with 39 audits (21 verified helper records). Parent limit and value remain unresolved.

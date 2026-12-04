@@ -168,17 +168,25 @@
       "scope": "Disjoint-witness avoidance, two-core pair exclusion, robust common-core finite gate; not probabilistic/asymptotic bounds or parent convergence",
       "exit_code": 0,
       "sorry_count": 0
+    },
+    {
+      "source": "research/lefttosolve/Erdos77.erdos_77/SingleFlip.lean",
+      "receipt": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47374700752.json",
+      "sha256": "249fe579707ffc042d4a12dc860e14b2e1e76d5607e587c4169e9663cae867df",
+      "scope": "Exact abstract one-sided reduction of individually feasible single-flip row pairs under a downward-closed common-neighbor test; not graph-specific ILP or convergence",
+      "exit_code": 0,
+      "sorry_count": 0
     }
   ],
   "official_verdict": null,
   "submission": null,
   "next_obligations": [
-    "Inspect pinned SingleFlip helper check and audit both declarations.",
-    "Use exact restricted transversal criterion and one-sided ILP (32)-(34) to study opposite-color edit witness counts; seek a nontrivial census of anchors with compatible single-flip pairs, or a genuinely far-row construction.",
+    "Inspect pinned SparseEditCertificate helper check and audit all four declarations.",
+    "Use unconditional maximum-order witness certificates (35)-(38) for near-row rigidity; examine coordinated multi-anchor replacements or truly far-row feasibility. Do not repeat conditional weak-anchor estimates as if necessary for bounded edits.",
     "Prove explicit value and unconditional whole-sequence convergence; neither established."
   ],
   "site_lease_status": "Public site rechecked December 4: open, 0 active agents; private desk lease refresh not available.",
-  "updated_at": "2026-12-04T16:19:00Z",
+  "updated_at": "2026-12-04T16:24:00Z",
   "operations_registry": {
     "commit": "49567ff17c7efe25b5cdb95fcda44ad4905fcfee",
     "generation": 8,
@@ -262,27 +270,32 @@
       "path": "research/lefttosolve/Erdos77.erdos_77/SingleFlipPacking.md",
       "formalized_in_lean": false,
       "scope": "Written necessary-and-sufficient restricted transversal criterion, exact one-sided ILP, fractional dual and exhaustive 666451-anchor Paley17 validation; no full solution."
+    },
+    {
+      "path": "research/lefttosolve/Erdos77.erdos_77/SparseEditCertificate.md",
+      "formalized_in_lean": false,
+      "scope": "Written unconditional maximum-order sparse-edit witness certificate, typical-deletion near-row mass barrier for d=Theta(k/log k), exact deterministic deletion rigidity; no parent solution."
     }
   ],
   "pending_verification": [
     {
-      "source": "research/lefttosolve/Erdos77.erdos_77/drafts/SingleFlip.lean",
-      "scope": "Abstract exact one-sided single-flip pair reduction; hosted verification requested."
+      "source": "research/lefttosolve/Erdos77.erdos_77/drafts/SparseEditCertificate.lean",
+      "scope": "Bounded witness-guided finite search tree and small support certificate; hosted verification requested."
     }
   ],
   "checkpoint_inventory": "research/lefttosolve/Erdos77.erdos_77/CHECKPOINT_INVENTORY.json",
-  "last_verified_code_commit": "447c0e258912393bba24bd7461539dd5946fc5e3",
+  "last_verified_code_commit": "94e8e3312911692895991cf81dcfa4fa12191513",
   "foreground_handoff": {
     "research_status": "IN_PROGRESS",
-    "next_research": "research/lefttosolve/Erdos77.erdos_77/SingleFlipPacking.md",
+    "next_research": "research/lefttosolve/Erdos77.erdos_77/SparseEditCertificate.md",
     "official_parent_verdict": null,
     "parent_submitted": false
   },
   "hosted_helper_verification": {
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47373695982",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47374700752",
     "status": "completed",
-    "actual_compiler_result": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47373695982.json",
+    "actual_compiler_result": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47374700752.json",
     "conclusion": "success",
-    "next": "New SingleFlip draft verification on changed helper-only workflow."
+    "next": "New SparseEditCertificate draft verification on changed helper-only workflow."
   }
 }
