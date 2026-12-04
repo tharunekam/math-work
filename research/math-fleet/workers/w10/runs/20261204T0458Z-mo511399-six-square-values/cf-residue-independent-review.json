@@ -1,0 +1,79 @@
+{
+  "problem": "MO511399",
+  "verdict": "The residue and continued-fraction method enumerates every positive bounded solution of the specified Pell norm. The two coefficient passes jointly cover all 637 specified anchor systems.",
+  "sha256": {
+    "elliptic-search/cf_pell.py": "fb34da4f1bb62cdfb182b50df3139df786e9439f259b3c2cfc622c86310b2a95",
+    "elliptic-search/fixed_pell.py": "34a25fe30d1371aaf6fafc4a623671b5e4584365707e9900a65c40a732b93b71",
+    "elliptic-search/anchored_coeffs.py": "f07da520bdbefe394f1ee68087c0a81409d6b5a4ba896385a19bebf276b3c3ad",
+    "elliptic-search/inverse105-input.tsv": "6244e28c35d4ccd8a5cc5099a687075b6a6c2cd5c7c7a46007c2e14a492e67a6",
+    "elliptic-search/anchored105-c1e50.json": "bc1b991ab7be4d7df2974ef8bf86bac9828768dd277d43a3a6fadc8ff82177a5",
+    "elliptic-search/anchored105-c1e50.tsv": "9819a59959fc3a91dface46de0483976a286038c507b7b94eb6ca0b35d661728",
+    "elliptic-search/anchored105-ec-r7.log": "4bd3a485352c59bf1ae87e9fdac7f6234ac13f446ff2920265d7810121513739",
+    "checkpoint-residue/elliptic-search/SHA256SUMS": "028c871784371098c6741f10717440f08706001372bf769d91edc7aef4989988",
+    "checkpoint-residue/elliptic-search/anchored105-extra-ec.log.gz": "6630e7975f283554f9e95be622c38c5f40b52ced3edb848ebe723caa17d4529c",
+    "checkpoint-residue/elliptic-search/anchored105-extra-small3.tsv.gz": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+    "checkpoint-residue/elliptic-search/anchored105-extra.json.gz": "a4a5eed178cc9b684d955aa522f3c8eaca5b6f57117bea6437454675c1fc1509",
+    "checkpoint-residue/elliptic-search/anchored105-extra.tsv.gz": "d8afef63c1a3df9b21b44bc0bfe2607682c34e5aeada2bb90986a36b9021c9ba",
+    "checkpoint-residue/elliptic-search/anchored_remaining.py": "56748e4d6d788dd79bc63565cdf7a0285ed095816057bf4c2b7a7b4c05a70057",
+    "checkpoint-residue/elliptic-search/cf_residue.py": "41a6524c3e11e74c779f7c8708ce10a4573c1cf562dcf065533119bf58f63128",
+    "checkpoint-residue/elliptic-search/summary.json": "2908497cc3242fb47744e7aea8d02450e5ce98f8039895929e83fd43cce4e870"
+  },
+  "argument": [
+    "For U\u00b2\u2212D V\u00b2=N>0, g=gcd(U,V) has g\u00b2|N. Set u=U/g, v=V/g and M=N/g\u00b2. Every possible g is covered by the divisor loop. A prime divisor of v and M would divide u, so v is invertible modulo M. The least residue z=u/v mod M solves z\u00b2=D mod M; M=1 uses z=0.",
+    "For r=(u\u2212zv)/M, r is integral and gcd(r,v)=1. Since u/v>\u221aD for nonsquare D\u22652, the error in approximating (\u221aD\u2212z)/M by r/v equals 1/(v\u00b2(u/v+\u221aD)), strictly less than 1/(2v\u00b2). Legendre\u2019s convergent criterion applies to the entire real line, including negative initial quotients.",
+    "The recurrence writes the complete quotient as (P+\u221aD)/Q. For floor h=\u230a\u221aD\u230b the exact floor is (P+h+1[Q<0])//Q: for negative Q the positive irrational fractional part shifts an exactly integral boundary downward. Its reciprocal update is P\u2032=aQ\u2212P, Q\u2032=(D\u2212P\u2032\u00b2)/Q. Denominators are nondecreasing including both possible denominator-one convergents, so the cutoff q>\u230aVmax/g\u230b is safe. Checks of the norm and bound exclude extraneous candidates. Positive square D uses the earlier reviewed integer factorization.",
+    "At anchors x<y let d_x be the squarefree kernel of (ax+1)(bx+1). If both values are squares, cx+1=d_x s\u00b2, cy+1=d_y t\u00b2. Hence U=2xyc+x+y, V=2st, D=xy d_x d_y give U\u00b2\u2212D V\u00b2=(y\u2212x)\u00b2. The reconstructed coefficient and both separate square conditions are verified exactly. The upper bound for U is equivalent to c\u226410^50."
+  ],
+  "independent_small_differential": {
+    "D": [
+      1,
+      3,
+      7,
+      16,
+      28,
+      61
+    ],
+    "N": [
+      1,
+      10,
+      12,
+      42,
+      100,
+      169
+    ],
+    "Umax": [
+      10,
+      41,
+      131
+    ],
+    "cases": 108,
+    "matching_positive_solution_occurrences": 48,
+    "oracle": "Enumerated positive v and used integer square root of Dv\u00b2+N independently of continued fractions."
+  },
+  "independent_receipt_reconstruction": {
+    "distinct_anchor_tuples": 637,
+    "originally_completed": 570,
+    "deferred_and_completed_exact_same_set": 67,
+    "control_occurrences": [
+      573,
+      69
+    ],
+    "c_interval": "10^15 < c \u2264 10^50, b<c",
+    "disjoint_output_triples": [
+      2260,
+      671
+    ],
+    "distinct_coefficient_triples": 2931,
+    "anchor_count_two": 2931,
+    "subsequent_lattice_witnesses_rechecked": [
+      1251,
+      235
+    ],
+    "combined_counts": {
+      "two": 1445,
+      "three": 1486
+    },
+    "checks": "Matched all 637 unique anchor tuples to the input seeds and both receipts. Each reported anchor and every later HIT satisfied the original integer-square relation. All 2931 output curves had exactly one follow-up CURVE receipt."
+  },
+  "limit": "The exhaustive claim covers possible third coefficients in this interval for these fixed coefficient and anchor pairs. The follow-up searches for additional x are bounded; the observed two or three inputs do not bound the true number of inputs. No sixth was obtained."
+}

@@ -1,0 +1,30 @@
+{
+  "problem": "MO511399",
+  "review": "Independent source and artifact review of the hosted finite generator search",
+  "verdict": "Approved for a bounded hosted run; no hosted execution or publication performed by reviewer",
+  "sha256": {
+    "CODE.SHA256": "482423d30455ff8ec97de024fe6dee9f7c16cc5b15e09720f9110739bd03419c",
+    "cremona_generators.py": "19e403032849c31e04f38757bd7e9666fb7eebdb53b72b0a64a22168c7c09b20",
+    "gcd_cliques.py": "78a116cb832e2e6cf0742a31f49a07bffb7cd640d50b690f146c1d5a5acd3d31",
+    "inputs.json": "bd21cf0a284285930efa80e6921d6adfa0732521d8719e5f2099dd1230f5160b",
+    "run_bins.py": "5c66169a6a8ce5350ed63ae22bbe6860b622d574fa6b443e2f50b3d792b3d9be",
+    "w10-mo511399-allgens.yml": "e1ebcc7fb4c958a5a9c2fab462bb59297c4c1217003905e65a22cd236fe8909c"
+  },
+  "immutable_inputs": {
+    "repository": "JohnCremona/ecdata",
+    "commit": "6fedd3ab463a70e52061ebc0b04832ad19fd2e01",
+    "evidence": "Offline Git tree listing independently matched the 48 distinct remaining paths and Git blob IDs. The manifest SHA256 anchors the advertised Git objects. Per-file SHA256 is measured when fetched and checked against the parser read."
+  },
+  "scope": [
+    "24 shards, max four simultaneously, two sequential bins per shard; 900 seconds per bin and 35 minutes per job. Per-bin temporary input goes away after subprocess completion or failure.",
+    "Exact 200 response and final URL required, input limited to 32 MiB with length and streaming checks. Retained bin JSON capped at 8 MiB. Temporary parser JSON is written before the retained size check.",
+    "Workflow can run on the intended branch and repository. Actions pinned, contents read permission, fresh exact-commit sparse checkout, checkout credential persistence disabled, public dataset GET carries no GitHub token.",
+    "Finite selected rank and split-torsion curves, radius nine generator lattice, torsion translations, finite-member bit filter, bounded normalization. Four and five positive inputs are candidates. A solution requires at least six distinct positive inputs for the same three distinct positive coefficients. The collector directly recomputes every retained square with arbitrary-precision isqrt.",
+    "Shards begin incomplete; bin errors or explicit timeouts stay incomplete, normalization caps imply partial. Readers must count missing or interrupted shards as incomplete. A completed finite search cannot exclude six positive inputs in other curves, points or models."
+  ],
+  "preflight": {
+    "file": "receipt.json",
+    "sha256": "fea9aa2590fdabf7d68d1a568ff26076dde723392030805cc6de007ad583c4a9",
+    "result": "Mocked known five-input curve recovered and the wrong Git object ID rejected. This is a preflight, not a dataset search."
+  }
+}
