@@ -1,0 +1,9 @@
+# A087597 — new generation following explicit handback
+
+Find infinitely many triangular integers m with triangular D(m), where D concatenates the absolute differences of adjacent decimal digits in their original order. Goal is the exact OMA.S_oeis_a087597.main registration, not a computation to any finite bound. Do not claim the stronger conjectures A087599 or A087600.
+
+Before the claim the canonical root proof path was absent at 30c9e0286640beb17fa53b5e7c46ccaf738272f8. Registry generation 1 was explicitly released in c8cc584435b00324b279a97f57ad23c3ad1eff9e. Math04's source frontier 3b8abd80546beb7ad54eab21bf4d2f08e04cfce5 records a four-block carry system, 110-digit exhaustive test for that system, two-ended repetition restrictions and a remaining square condition. Earlier W07 work and canonical reduction #172849 receive credit. No computation for those earlier results is counted as W53 work. The prize audit found no separate cash prize for this root; genuine prize roots inspected were already occupied or not admitted for a fresh queue claim.
+
+Independent searches: (1) sparse square-root expansions and unequal gaps; (2) inverse digit paths and extension/lifting; (3) exact canonical Lean semantics, constant-output obstructions and rigorous witness bridge; (4) coefficient factorization and symbolic square constraints on separated decimal blocks outside the old common-discriminant construction. Search must produce an identity valid for unbounded lengths, or another exact infinitude argument. Finite hits and auxiliary lemmas are research evidence only.
+
+Exact record and post-CAS validation: claim-receipt.json. No official checker verdict, PR, or canonical acceptance yet. Preceding W44 was blocked and released upon discovery of older Shallit research; its proposal must stay held.
