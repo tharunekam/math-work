@@ -203,7 +203,18 @@ if __name__=="__main__":
  settings=termios.tcgetattr(0)
  settings[3]&=~(termios.ECHO|termios.ICANON)
  termios.tcsetattr(0,termios.TCSANOW,settings)
- resume=json.loads(gzip.decompress(base64.b64decode(sys.argv[1]))) if len(sys.argv)>1 else None
+ resume=None
+ if len(sys.argv)>1:
+  if sys.argv[1]=="STREAM":
+   print("HIGH_READY_FOR_RESUME",flush=True)
+   parts=[]
+   while True:
+    piece=input()
+    if piece=="END":break
+    parts.append(piece)
+   resume=json.loads(gzip.decompress(base64.b64decode("".join(parts))))
+  else:
+   resume=json.loads(gzip.decompress(base64.b64decode(sys.argv[1])))
  run(resume=resume)
  raw=json.dumps(LAST_RESULT,separators=(",",":")).encode()
  data=gzip.compress(raw,mtime=0)
