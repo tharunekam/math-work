@@ -1,0 +1,4 @@
+import W19HereditaryCutMinors
+#print axioms W19HereditaryCutMinors.alternative
+#print axioms W19HereditaryCutMinors.bounded
+#print axioms W19HereditaryCutMinors.failure_iff

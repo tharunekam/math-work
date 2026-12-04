@@ -544,6 +544,12 @@ At immutable 88c3edd11ddaf18fe147262fb7b3b0a925707da4 all 1,121 worker Lean sour
 
 A standalone checker independently decodes three nested physical words, including actual raw leaf increments, order and least common ancestors. For all 81 maps from the four original gap heights to three target heights, it verifies an explicit triangle in the height-quotiented 23432/1111 detector, with 20–31 actual leaves. The small JSON file stores all 81 witness words. An independent Lean theorem extends the vertex-dependent ternary-codebook obstruction to the verified clock-colored model. Neither projection supplies a genuine countergraph at the open height.
 
+## Local rank bounds and cumulative clocks
+
+`W19HereditaryCutMinors.bounded` proves that whenever a triangle-free well-order of type at least a countable ω^δ has bounded rank at each individual cut over a fixed nontrivial commutative ring (expressed by vanishing of every sufficiently large crossing square determinant), it contains an independent subset of type exactly ω^δ. The bound may vary with the point c. Its `failure_iff` strengthens the registered countergraph criterion: each full S has a cut c∈S and fixed increasing pre-/post-cut sequences in S with determinant exactly one at every size over every commutative ring. The converse follows from the size-one minor inside any proposed independent S.
+
+The cumulative-clock specialization to genuine raw three-level words is now frozen and audited, following the independent vertexwise and absolute-clock modules. Together their 17 native axiom reports pass, and the companion independent reconstruction confirms all 81 concrete triangles for direct target-height quotients. The physical quotient test and these Lean projection theorems check different constructions.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
