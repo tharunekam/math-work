@@ -60,11 +60,11 @@ are historical statements, not remaining numerical obligations.
 | Remaining formal step | Available paper/certificate evidence | Current owner |
 |---|---|---|
 | Quantitative fractional transfer | Now fully checked as `IndependentCoins489584.Corridor.fractional_ray_transfer` in module `FractionalCoinTransfer`. This row is closed; no ray-exclusion hypothesis is assumed. | Complete auxiliary |
-| Exact signed-dual threshold and finite counter semantics | The full threshold is checked in `CoinSignedBalancedCore`, including equality. Finite crossing-count semantics, evaluated counts and pressure certificates remain; original/wide/targeted replay evidence is preserved. | Algebra |
-| Hamming-ball, bin endpoint and weighted moment bounds | General occupancy, Hamming-window extremality, difference-pair budgets, endpoint/chord and volume recurrences are accepted. Actual reflected-window integration, all-shift aggregation and numerical gates remain. | Combinatorics |
+| Exact signed-dual threshold and finite counter semantics | The full threshold is checked in `CoinSignedBalancedCore`, including equality. `CoinSignedCrossingCore` now proves the exact disjoint count and unpruned transfer semantics. The faster reset-block recurrence, evaluated counts and pressure certificates remain. | Algebra / Combinatorics |
+| Hamming-ball, bin endpoint and weighted moment bounds | General occupancy, Hamming-window extremality, difference-pair budgets, endpoint/chord, volume recurrences and all-shift gap-price aggregation are accepted. Sharp rational weighted endpoint moments are also accepted. Actual reflected-window integration, weighted binary coefficient bounds and numerical gates remain. | Combinatorics / Root |
 | Guarded signed witness for every odd word | Closed as an auxiliary: all eight modules through `OneSidedMasks` are accepted. `signed_masks_exist` gives the complete witness for every odd natural input and both anchor modes. Actual coin-payment binding is separate. | Complete auxiliary |
 | Finite gate certificates and general corridor induction | Exact small and middle choices, pressure slab, sparse cone and high-height tail. `../joins/corridor-stitch-H80.json` is an exact paper certificate, not a Lean root certificate. | Integration after general lemmas |
-| Registered conclusion and official checker | First-departure, odd-scale and aligned-center reductions are checked in `CoinRootReduction`. Actual signed-anchor comparison and corridor integration remain. No complete Lean root exists yet. | Root |
+| Registered conclusion and official checker | Original reductions, actual signed anchors, full signed comparison, conditional classification and generic corridor induction are checked. Concrete covering/tail certificates must establish the explicit budgeted-step premises. No complete Lean root exists yet. | Root |
 
 No axiom asserting a missing corridor, count, universal signed witness or
 registered conclusion is acceptable. The remaining finite computations must
@@ -103,3 +103,18 @@ The complete root and its covering certificates are still in progress.
 | `CoinSignedBalancedCore` | Exact balanced signed-cost threshold, including equality | `d994e84902f10f05836050d5bc3c41df9e7a23e8faccc849e39f1997af779437` | `exact-dual/CoinSignedBalancedCore-receipt.json` |
 | `CoinRootReduction` | Original first-departure, odd-scale and actual aligned-center reductions | `f4e4aa7633facecb9180ba4d5f4e73daf8b01347fceeae8f5d0612d9c8d0fb94` | `root-assembly/CoinRootReduction-receipt.json` |
 | `CorridorBinArithmetic` | Difference-pair budget, Hamming-window, endpoint/chord and efficient volume bounds | `2f112af7891312cafd70f04043977769e5218e4609996ba071ad0bac9565c78e` | `bin-certificates/CorridorBinArithmetic-receipt.json` |
+
+## Later counting and conditional-classification checkpoint
+
+The following six accepted modules bring the saved total to 32. The root
+classification now follows from explicit budgeted-corridor certificates;
+those concrete certificates are still being completed.
+
+| Module | Checked scope | Source SHA-256 | Receipt |
+|---|---|---|---|
+| `GuardedCoinBridge` | Actual positive anchors and guarded shortest-payment comparison | `40e6d152d593442b094916eef6fbf7135e1f21d1d65e9d80192bf37c0687e44a` | `root-assembly/GuardedCoinBridge-receipt.json` |
+| `CoinCorridorReduction` | Full signed-mask binding, conditional classification, lexicographic corridor induction and weighted endpoint moments | `e6dc191f10c9eb3008a62166445928944ff9ae2baef25788109f2c040e016371` | `root-assembly/CoinCorridorReduction-receipt.json` |
+| `CoinSignedCrossingCore` | Exact disjoint rational-price counts and unpruned lex transfer semantics | `c1b493baee40bb36c28bb5217913a434cfde72faba05cddeeb2fbb35fbd64e37` | `exact-dual/CoinSignedCrossingCore-receipt.json` |
+| `AllShiftBins` | All sliding-bin incidence, gap-price and normalized pair-multiplicity identities | `8dfa0c5ae002de89110b5fde076e092e70af369b8945cfc1a9df1763d6d53497` | `bin-certificates/AllShiftBins-receipt.json` |
+| `GateEventEnvelope` | Residual/right-endpoint event envelopes and finite valuation bounds | `937f657607488ca1c5058552a8b3fa72e78f3ffe770279bb04a40ccb87ba63cc` | `small-gates/GateEventEnvelope-receipt.json` |
+| `GateSmallSupport` | Finite run reader, physical two-coin masks and short-gap witnesses | `62a4481257ea497a7df4b466e79d36e0ae9658c54d46a624a8cb28a89664b840` | `small-gates/GateSmallSupport-receipt.json` |

@@ -463,10 +463,13 @@ computational certificates. Supporting module receipts establish only their
 named Lean results. The original first-departure and odd-scale reductions,
 actual aligned-center decomposition, full signed-cost threshold, and
 all-word signed-mask interface are now checked. Remaining formal work
-includes finite crossing-count and pressure semantics, evaluated finite
-covering certificates, the infinite tail and corridor induction, and the
-binding of the signed masks to genuine shortest payments before final root
-assembly. The already checked pieces are listed with source hashes in
+includes evaluated finite covering/counting certificates, pressure bounds,
+physical signed-center admissibility and the infinite-tail estimates.
+Finite crossing-count semantics are now checked. The signed masks are fully
+bound to genuine shortest payments in the accepted conditional classification;
+the general lexicographic corridor induction and weighted endpoint moments
+are also accepted. The concrete room function and budget-preserving gates
+must still instantiate that assembly. The checked pieces are listed in
 `verifier/FORMAL_DEPENDENCIES.md`.
 
 No axiom asserting the desired theorem, corridor, finite count or universal

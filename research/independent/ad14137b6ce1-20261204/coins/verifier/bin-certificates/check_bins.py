@@ -8,7 +8,7 @@ HERE=Path(__file__).resolve().parent
 runtime=HERE.parents[2]/'verifier'
 staging=runtime/'scratch-modules'
 module=sys.argv[1]
-assert module in {'FiniteBinOccupancy','BinaryHammingVolume','EndpointBinMoments','HammingWindowExtremum','HammingGeometricMoment','CoinBinPairBudget','BinPriceChord','CenteredBinOccupancy','DyadicResidualCost','HammingEndpointMass','CorridorBinArithmetic','BinaryAdjacentHistogram','PriceFastBenchmark','FastBinCore','BinGateHeight20','AllShiftBins','ReflectedCoinWindow'}
+assert module in {'FiniteBinOccupancy','BinaryHammingVolume','EndpointBinMoments','HammingWindowExtremum','HammingGeometricMoment','CoinBinPairBudget','BinPriceChord','CenteredBinOccupancy','DyadicResidualCost','HammingEndpointMass','CorridorBinArithmetic','BinaryAdjacentHistogram','PriceFastBenchmark','FastBinCore','BinGateHeight20','AllShiftBins','ReflectedCoinWindow','SlabArithmetic','PhysicalBinBounds','SlabChecker','RegularWindowBins','RegularGateSemantics','RationalPressureArithmetic'}
 src=HERE/f'{module}.lean';staged=staging/src.name
 obj=staging/'out'/f'{module}.olean';log=HERE/f'{module}.log'
 digest=lambda p:sha256(p.read_bytes()).hexdigest()
@@ -31,7 +31,7 @@ pins=json.loads((runtime/'pins.json').read_bytes())
 imports={}
 for name in re.findall(r'^import (\S+)',src.read_text(),re.M):
     if name.startswith('Mathlib'):continue
-    depdir=next(d for d in [HERE,HERE.parent/'rank-two',HERE.parent/'root-assembly'] if (d/f'{name}.lean').exists())
+    depdir=next(d for d in [HERE,HERE.parent/'rank-two',HERE.parent/'root-assembly',HERE.parent/'exact-dual'] if (d/f'{name}.lean').exists())
     p=depdir/f'{name}-receipt.json';dep=json.loads(p.read_bytes())
     assert dep['exit_code']==0 and dep['source_sha256']==digest(depdir/f'{name}.lean')
     assert dep['olean_sha256']==digest(staging/'out'/f'{name}.olean')

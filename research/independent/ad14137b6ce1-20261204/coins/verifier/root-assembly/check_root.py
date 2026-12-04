@@ -9,7 +9,7 @@ base = Path(__file__).resolve().parent
 runtime = base.parents[2] / 'verifier'
 staging = runtime / 'scratch-modules'
 module = sys.argv[1]
-assert module in {'CoinFirstDeparture', 'AlignedCoinCover', 'CoinRootReduction', 'GuardedCoinMasks', 'GuardedCoinBridge', 'SignedCoinContradiction'}
+assert module in {'CoinFirstDeparture', 'AlignedCoinCover', 'CoinRootReduction', 'GuardedCoinMasks', 'GuardedCoinBridge', 'SignedCoinContradiction', 'CorridorInduction', 'CoinCorridorReduction', 'WeightedEndpointBounds', 'WeightedBinaryMoments', 'SignedCenterTransfer', 'CoinCenterAndWeights'}
 source = base / f'{module}.lean'
 staged = staging / source.name
 obj = staging / 'out' / f'{module}.olean'
@@ -31,6 +31,12 @@ for name in re.findall(r'^import (\S+)', source.read_text(), re.M):
     elif name == 'NoTwoCoinRay':
         dep_source = base.parent / 'rank-two' / f'{name}.lean'
         receipt_path = base.parent / 'rank-two' / f'{name}-receipt.json'
+    elif name == 'SeparatedCoinMasks':
+        dep_source = base.parent / 'separated' / f'{name}.lean'
+        receipt_path = base.parent / 'separated' / 'full-receipt.json'
+    elif name == 'CorridorBinArithmetic':
+        dep_source = base.parent / 'bin-certificates' / f'{name}.lean'
+        receipt_path = base.parent / 'bin-certificates' / f'{name}-receipt.json'
     elif name in {'OneSidedWitness', 'OneSidedMasks'}:
         dep_source = base.parent / 'one-sided-bridge' / f'{name}.lean'
         receipt_path = base.parent / 'one-sided-bridge' / f'{name}-receipt.json'

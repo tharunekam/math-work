@@ -119,7 +119,9 @@ hash and local receipt. Printed transitive axioms are subsets of
   gain, with no assumed exclusion of rays.
 - `verifier/exact-dual/`: accepted carry-cost identities, neutral-walk
   arithmetic and the full exact balanced threshold. The subsequent finite
-  counting and pressure certificates remain separate obligations.
+  crossing semantics now identify the exact exceptional-word count with the
+  disjoint rational-price sum and unpruned transfer. Evaluated numerical
+  certificates and pressure bounds remain separate obligations.
 - `verifier/bin-certificates/`: accepted quadratic-price and squared-Cauchy
   occupancy inequalities, Hamming-window extremality, difference-pair budgets,
   endpoint and chord bounds, and efficient exact volume recurrences.
@@ -129,7 +131,18 @@ hash and local receipt. Printed transitive axioms are subsets of
   `SignedMasks` interfaces now cover every positive odd input.
 - `verifier/root-assembly/`: checked first-departure and odd-scale reductions
   from the original hypotheses, plus the conversion of aligned actual coin
-  payments into one large center and at most h−1 binary residuals.
+  payments into one large center and at most h−1 binary residuals. Actual
+  signed anchors and the all-word comparison now prove the original
+  classification conditional on the explicit corridor certificates. The
+  lexicographic corridor induction and sharp weighted endpoint moments are
+  also accepted.
+- `verifier/small-gates/`: accepted finite event envelopes, residual lists
+  and short-gap witness checking. The concrete row certificates follow
+  these general interfaces.
+
+`AllShiftBins` additionally proves the sliding-bin incidence identities and
+arbitrary nonnegative gap-price aggregation used by the smaller certificates.
+The saved auxiliary total is now 32 modules.
 
 The smaller height-three numerical certificates in `verifier/small-gates/`
 replace the three largest archived positional searches by sliding-bin
@@ -158,6 +171,10 @@ successful receipt is a draft, regardless of its filename.
 No additional numerical search is needed for the current paper route. The
 remaining work is to prove its general statements and finite certificates
 in Lean, assemble the exact registered theorem, and run the official checker.
+The new reset-block counting formula in `algebra/RESET_BLOCK_CROSSINGS.md`
+reproduces all 930 selected exact-count cells. Its independent root review
+and exhaustive signed-digit controls are preserved in `joins/`. Formalizing
+the faster recurrence and evaluating its finite certificates is ongoing.
 
 ## Verification and publication
 
