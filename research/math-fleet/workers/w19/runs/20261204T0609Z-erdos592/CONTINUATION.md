@@ -28,11 +28,25 @@ For every countable ordinal β, classify `OrdinalCardinalRamsey (ω ^ β) (ω ^ 
 
 `finite-model/GLUING.md` contains independently reviewed, length-independent ordinary proofs of endpoint nesting, a flat-auxiliary adapter and a top-separator composition rule. Root reran all 340 adapter and 16 separator constructor checks. These constructive gluing proofs have not yet been formalized as full Lean game simulations. `INTERVALS.md` connects max constraints to nested-span inversions and records calibration limitations.
 
+## Verified finite prediction, three-summand semantics and gap geometry
+
+Five further modules have clean native Lean builds and 56 audited declarations, with only the approved standard axioms. Their exact source hashes, compiler commands, stdout, exit statuses, and axiom reports are under `verification/`; `verification/semantic-geometry-milestone.json` indexes this checkpoint.
+
+- `W19LookaheadLimits` proves that every bounded prefix of nested pivot data can agree while the next boundary height is 1, 2, or 3. This is a limitation of that particular observation, not of finite-color prediction on full terminal histories.
+- `W19GamePrediction` ports the minimal accepted Erdős 591 game foundation with attribution and proves finite table prediction, later history-dependent selection of table entries, and pointwise preservation of indexed already-winning residuals. It does not force different table entries equal, give a uniform threshold for an infinite family, or produce simultaneous plays.
+- `W19ThreeSummands` proves the exact semantic bridge: the expanded CNF term count is three precisely when the ordinal is `ω^a + ω^b + ω^c` for `c ≤ b ≤ a`. It also transports countability to these exponents. No Ramsey verdict is assumed to follow merely from the shape calculation.
+- `W19GapTree` constructs nested convex partitions from an arbitrary positive bounded gap word and proves that interval maxima give the exact level at which ordered endpoints meet. Level zero separates leaves; the maximum level joins every leaf. `GAPTREE_REVIEW.md` records an independent review.
+- `W19GapTreeRealization` connects the previously verified lower-cover criterion to exact interval maxima and these nested partitions. It realizes fixed interval prescriptions; it does not choose a legal chronological interleaving or supply adaptive tree headers.
+
+The checked sources under `lean/` supersede earlier development copies of these modules under `drafts/`. Drafts are not accepted proof evidence. The separate broad-import `W19OrdinalCore` draft remains superseded by `W19OrdinalCoreNarrow`.
+
+`finite-model/NESTING.md` and its constructor script reconstruct the S, U, Middle-Nest and dual families as ordinary all-length proofs. Their necessary rejection disjunctions imply a four-strict-height obstruction under explicit endpoint inequalities. The unrestricted four-height obstruction theorem remains unproved. Every small constructed certificate was independently checked; enumeration is not used to infer the arbitrary-length conclusion.
+
 ## Active development, not yet counted as proved
 
-The foreground is compiling lookahead limitation examples and finite-selector game prediction, and proving the exact CNF-to-three-summands semantic bridge. These names are development work until a later checkpoint includes actual success receipts and axiom audits. A file containing no literal sorry is not automatically a checked proof.
+The small cases β = 0 and β = 1 are being checked from a direct triangle-free graph argument. The accepted upstream Erdős 590 `variants.two` proof is being inspected as an exact, attributed prerequisite for β = 2. Neither is a verified result of this checkpoint.
 
-The local scratch modules are `W19OrdinalCore`, `W19OrdinalFrontier`, `W19BoundedPivot`, `W19NestedPivot`, and `W19LookaheadLimits`. Compiler imports are slow under the shared environment. Prefer narrow canonical imports for helper development, read-only caches, private outputs, the shared runtime lock, and streaming logs. The unchanged official checker is required for a completed root candidate.
+Two agents are attacking the uniform height-three chronology problem: one handles flat auxiliary profiles at arbitrary lengths; the other handles general profiles and normal-form or finite-feature obstructions. These mathematical obligations remain open. Prefer narrow canonical imports for helper development, read-only caches, private outputs, the shared runtime lock, and streaming logs. The unchanged official checker is required for a completed root candidate.
 
 ## Current mathematical route
 
@@ -40,7 +54,7 @@ The accepted Erdős 591 proof, credited upstream to @aliuyar1234, supplies Scrip
 
 The finite-history theorem can predict any finite-valued statistic of a full terminal history, even when cut indices or internal lookahead are unbounded. The actual commitment question is whether the relevant shared cuts are definable from that one residual history, or from a precommitted finite family of external selectors. For finite E and C, applying prediction to the entire table E → C freezes all possible external choices simultaneously; it does not force different table entries to be equal. A synchronization proof must derive the needed equality of closing heights and causally legal shared histories.
 
-The finite-model agent is deriving a gluing relation retaining matched pair cursors, turn/completion state and all pending interval maxima/closing heights. Finite local boundary data alone do not bound cursor skew or show that all slices arise coherently from one uniform adaptive strategy. Do not repeat broad bounded enumeration without a concrete new structural target.
+The finite-model agent is deriving a gluing relation retaining matched pair cursors, turn/completion state and all pending interval maxima/closing heights. Finite local boundary data alone do not bound cursor skew or show that all slices arise coherently from one uniform adaptive strategy. Matching global profile maxima is insufficient: existing asymmetric rejected profiles include equal maxima and equal endpoints across all three pair games. Internal critical spans still matter. A proposed finite signature must survive explicit counterexample checks and receive a genuine arbitrary-length proof. Do not repeat broad bounded enumeration without a concrete new structural target.
 
 ## Runtime pins and publication
 

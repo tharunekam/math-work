@@ -1,0 +1,9 @@
+import W19GapTreeRealization
+
+#print axioms W19GapTreeRealization.mergeProfile_iff_intervalMax
+#print axioms W19GapTreeRealization.intervalMax_realization_iff_criterion
+#print axioms W19GapTreeRealization.mergeProfile_realization_iff_criterion
+#print axioms W19GapTreeRealization.positive_bounded_mergeProfile
+#print axioms W19GapTreeRealization.bounded_mergeProfile_iff_criterion
+#print axioms W19GapTreeRealization.MergeProfile.partition_iff
+#print axioms W19GapTreeRealization.positive_bounded_partition_realization
