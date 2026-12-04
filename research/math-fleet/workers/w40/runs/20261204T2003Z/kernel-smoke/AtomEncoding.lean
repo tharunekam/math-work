@@ -12,53 +12,42 @@ def encode : Atom → Nat
   | .inl (a, b, c) => a.val * 256 + b.val * 16 + c.val
   | .inr (k, a, b) => 4096 + k.val * 256 + a.val * 16 + b.val
 
-def decode (n : Nat) : Atom :=
-  if n < 4096 then
-    .inl (point (n / 256), point (n / 16), point n)
-  else
-    let m := n - 4096
-    .inr (tag (m / 256), point (m / 16), point m)
-
-theorem decode_encode (a : Atom) : decode (encode a) = a := by
-  rcases a with ⟨a, b, c⟩ | ⟨k, a, b⟩
-  · have hlt : a.val * 256 + b.val * 16 + c.val < 4096 := by omega
-    simp only [encode, decode]
-    split_ifs with hcase
-    · apply congrArg Sum.inl
-      apply Prod.ext
-      · apply Fin.ext
-        dsimp [point]
-        omega
-      · apply Prod.ext
-        · apply Fin.ext
-          dsimp [point]
-          omega
-        · apply Fin.ext
-          dsimp [point]
-          omega
-    · exact (hcase hlt).elim
-  · have hge : ¬ 4096 + k.val * 256 + a.val * 16 + b.val < 4096 := by omega
-    simp only [encode, decode]
-    split_ifs with hcase
-    · exact (hge hcase).elim
-    · apply congrArg Sum.inr
-      apply Prod.ext
-      · apply Fin.ext
-        dsimp [tag]
-        omega
-      · apply Prod.ext
-        · apply Fin.ext
-          dsimp [point]
-          omega
-        · apply Fin.ext
-          dsimp [point]
-          omega
-
 theorem encode_injective : Function.Injective encode := by
-  intro a b hab
-  simpa only [decode_encode] using congrArg decode hab
+  intro first second heq
+  rcases first with ⟨a, b, c⟩ | ⟨k, a, b⟩
+  · rcases second with ⟨x, y, z⟩ | ⟨j, x, y⟩
+    · dsimp [encode] at heq
+      apply congrArg Sum.inl
+      apply Prod.ext
+      · apply Fin.ext
+        omega
+      · apply Prod.ext
+        · apply Fin.ext
+          omega
+        · apply Fin.ext
+          omega
+    · dsimp [encode] at heq
+      omega
+  · rcases second with ⟨x, y, z⟩ | ⟨j, x, y⟩
+    · dsimp [encode] at heq
+      omega
+    · dsimp [encode] at heq
+      apply congrArg Sum.inr
+      apply Prod.ext
+      · apply Fin.ext
+        omega
+      · apply Prod.ext
+        · apply Fin.ext
+          omega
+        · apply Fin.ext
+          omega
 
-def model (values : Atom → Bool) (n : Nat) : Bool := values (decode n)
+noncomputable def decode : Nat → Atom := Function.invFun encode
+
+theorem decode_encode (a : Atom) : decode (encode a) = a :=
+  Function.leftInverse_invFun encode_injective a
+
+noncomputable def model (values : Atom → Bool) (n : Nat) : Bool := values (decode n)
 
 theorem model_encode (values : Atom → Bool) (a : Atom) :
     model values (encode a) = values a := by

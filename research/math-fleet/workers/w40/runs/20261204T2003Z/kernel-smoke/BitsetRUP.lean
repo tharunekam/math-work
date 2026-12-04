@@ -90,7 +90,7 @@ theorem add_true {v : Nat → Bool} {s : State} {p : Nat}
     StateSat v ⟨s.falseBits, s.trueBits ||| p⟩ := by
   refine ⟨hs.1, ?_⟩
   intro i hi
-  rcases Bool.or_eq_true.mp (by simpa using hi) with hi | hi
+  rcases Bool.or_eq_true_iff.mp (by simpa using hi) with hi | hi
   · exact hs.2 i hi
   · exact hp i hi
 
@@ -99,9 +99,25 @@ theorem add_false {v : Nat → Bool} {s : State} {p : Nat}
     StateSat v ⟨s.falseBits ||| p, s.trueBits⟩ := by
   refine ⟨?_, hs.2⟩
   intro i hi
-  rcases Bool.or_eq_true.mp (by simpa using hi) with hi | hi
+  rcases Bool.or_eq_true_iff.mp (by simpa using hi) with hi | hi
   · exact hs.1 i hi
   · exact hp i hi
+
+def assign (s : State) (i : Nat) (b : Bool) : State :=
+  if b then ⟨s.falseBits, s.trueBits ||| 2 ^ i⟩
+  else ⟨s.falseBits ||| 2 ^ i, s.trueBits⟩
+
+theorem assign_sound {v : Nat → Bool} {s : State} {i : Nat} {b : Bool}
+    (hs : StateSat v s) (hv : v i = b) : StateSat v (assign s i b) := by
+  cases b
+  · apply add_false hs
+    intro j hj
+    have hij : i = j := by simpa [Nat.testBit_two_pow] using hj
+    simpa [← hij] using hv
+  · apply add_true hs
+    intro j hj
+    have hij : i = j := by simpa [Nat.testBit_two_pow] using hj
+    simpa [← hij] using hv
 
 def reduce (c : Clause) (s : State) : Option State :=
   let r := residual s c
@@ -157,6 +173,25 @@ theorem sweep_sound {v : Nat → Bool} (f : List Clause) (s : State)
     obtain ⟨t, ht, htv⟩ := reduce_sound hs (hf c (by simp))
     obtain ⟨u, hu, huv⟩ := ih t (fun d hd => hf d (by simp [hd])) htv
     exact ⟨u, by simp [sweep, ht, hu], huv⟩
+
+def close (f : List Clause) : Nat → State → Option State
+  | 0, s => some s
+  | fuel + 1, s =>
+    match sweep f s with
+    | none => none
+    | some t => if t = s then some t else close f fuel t
+
+theorem close_sound {v : Nat → Bool} {f : List Clause}
+    (hf : FormulaSat v f) (fuel : Nat) (s : State) (hs : StateSat v s) :
+    ∃ t, close f fuel s = some t ∧ StateSat v t := by
+  induction fuel generalizing s with
+  | zero => exact ⟨s, rfl, hs⟩
+  | succ fuel ih =>
+    obtain ⟨t, ht, htv⟩ := sweep_sound f s hf hs
+    by_cases he : t = s
+    · exact ⟨t, by simp [close, ht, he], htv⟩
+    · obtain ⟨u, hu, huv⟩ := ih t htv
+      exact ⟨u, by simp [close, ht, he, hu], huv⟩
 
 def propagate (f : List Clause) : Nat → State → Bool
   | 0, _ => false
@@ -219,6 +254,51 @@ theorem check_sound {v : Nat → Bool} (fuel : Nat) (steps f : List Clause)
         · exact hc
         · exact hf d hd
     · simp [check, hr] at h
+
+def ofClause : Std.Sat.CNF.Clause Nat → Clause
+  | [] => ⟨0, 0⟩
+  | (i, b) :: cs =>
+    let c := ofClause cs
+    if b then ⟨2 ^ i ||| c.pos, c.neg⟩ else ⟨c.pos, 2 ^ i ||| c.neg⟩
+
+theorem ofClause_sat {v : Nat → Bool} (c : Std.Sat.CNF.Clause Nat)
+    (h : Std.Sat.CNF.Clause.eval v c = true) : ClauseSat v (ofClause c) := by
+  induction c with
+  | nil => simp at h
+  | cons l cs ih =>
+    rcases l with ⟨i, b⟩
+    simp only [Std.Sat.CNF.Clause.eval_cons, Bool.or_eq_true, beq_iff_eq] at h
+    rcases h with hv | hc
+    · cases b
+      · exact Or.inr ⟨i, by simp [ofClause, Nat.testBit_two_pow], hv⟩
+      · exact Or.inl ⟨i, by simp [ofClause, Nat.testBit_two_pow], hv⟩
+    · have ht := ih hc
+      rcases ht with ⟨j, hj, hv⟩ | ⟨j, hj, hv⟩
+      · cases b
+        · exact Or.inl ⟨j, by simpa [ofClause] using hj, hv⟩
+        · exact Or.inl ⟨j, by simp [ofClause, hj], hv⟩
+      · cases b
+        · exact Or.inr ⟨j, by simp [ofClause, hj], hv⟩
+        · exact Or.inr ⟨j, by simpa [ofClause] using hj, hv⟩
+
+def ofCNF (f : Std.Sat.CNF Nat) : List Clause := f.clauses.toList.map ofClause
+
+theorem ofCNF_sat {v : Nat → Bool} {f : Std.Sat.CNF Nat}
+    (h : Std.Sat.CNF.Sat v f) : FormulaSat v (ofCNF f) := by
+  have hAll : ∀ i (hi : i < f.clauses.size),
+      Std.Sat.CNF.Clause.eval v f.clauses[i] = true := by
+    simpa only [Std.Sat.CNF.Sat, Std.Sat.CNF.eval, Array.all_eq_true] using h
+  intro c hc
+  rcases List.mem_map.mp hc with ⟨d, hd, rfl⟩
+  have hd' : d ∈ f.clauses := by simpa using hd
+  rcases Array.mem_iff_getElem.mp hd' with ⟨i, hi, he⟩
+  apply ofClause_sat
+  simpa [he] using hAll i hi
+
+theorem cnf_excludes {v : Nat → Bool} {f : Std.Sat.CNF Nat} {steps : List Clause}
+    {fuel : Nat} (h : check fuel (ofCNF f) steps = true)
+    (hv : Std.Sat.CNF.Sat v f) : False :=
+  check_sound fuel steps (ofCNF f) (ofCNF_sat hv) h
 
 def smokeFormula : List Clause := [⟨1, 0⟩, ⟨0, 1⟩]
 def smokeProof : List Clause := [⟨0, 0⟩]
