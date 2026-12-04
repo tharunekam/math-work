@@ -189,13 +189,12 @@ theorem bl_frobenius_period {k : ℕ} (hk : 0 < k) (x : GaloisField 2 (4 * k)) :
     s (s (s (s x))) = x := by
   classical
   let : Fintype (GaloisField 2 (4 * k)) := Fintype.ofFinite _
-  let F := GaloisField 2 (4 * k)
-  have hcard : Fintype.card F = 2 ^ (4 * k) := by
+  have hcard : Fintype.card (GaloisField 2 (4 * k)) = 2 ^ (4 * k) := by
     simpa only [Nat.card_eq_fintype_card] using GaloisField.card 2 (4 * k) (by omega)
   calc
-    _ = iterateFrobenius F 2 (k + (k + (k + k))) x := by
+    _ = iterateFrobenius (GaloisField 2 (4 * k)) 2 (k + (k + (k + k))) x := by
       simp only [iterateFrobenius_add_apply]
-    _ = iterateFrobenius F 2 (4 * k) x := by rw [show k + (k + (k + k)) = 4 * k by omega]
+    _ = iterateFrobenius (GaloisField 2 (4 * k)) 2 (4 * k) x := by rw [show k + (k + (k + k)) = 4 * k by omega]
     _ = x := by
       rw [iterateFrobenius_def, ← hcard]
       exact FiniteField.pow_card x
