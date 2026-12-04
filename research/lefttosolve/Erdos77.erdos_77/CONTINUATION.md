@@ -165,3 +165,9 @@ Pinned run 47405312563 passed Support, JointWitnessHall and all six InterfaceCor
 ## Successor run: short-clause component elimination
 
 Read [ShortCoreComponents.md](ShortCoreComponents.md). New written exact 2-SAT component gate (59) charges only unsatisfiable components after the long-clause exceptional relation, and (60) conditions independent long-rectangle probabilities on satisfiable short components. Finite test: 105 C5 and 514 Paley17 cases, with 5 and 50 strict improvements respectively, including Paley17 positive deficit. New ShortCore draft and scoped hosted check pending; no change to 25 verified helpers. Parent remains open.
+
+The scoped pinned check [47414498016](https://github.com/tharunekam/math-work/actions/runs/47414498016) has actually started, exact head f60b0976d0eafae9e37121197e1072e33860ff8d. No clean verdict yet.
+
+## Successor refinement: implication compression
+
+Read [ImplicationClosure.md](ImplicationClosure.md). Simultaneous pin compatibility is exactly reachability condition (61); (62) drops impossible long rectangles, (63) compresses compatible rectangles to minimal SCC representatives, and (64) charges only a hitting set of these smaller supports while preserving the short satisfying assignment. The finite comparison is archived. These are written proofs, not part of the running Lean draft. No parent result.
