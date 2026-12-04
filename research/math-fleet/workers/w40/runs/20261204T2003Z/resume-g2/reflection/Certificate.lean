@@ -76,5 +76,31 @@ theorem covered (goal : Coloring → Prop) (t : Plan) (proofs : Needed goal t []
   · exact symm h yes
   exact False.elim (exclude wp wq (List.all_eq_true.mp (List.all_eq_true.mp ok p hp) q hq))
 
+def Target (h : Coloring) : Prop := Packet h → h 6 7 8 = false → h 7 8 9 = false →
+    h 5 6 7 = true → h 8 9 10 = true → Outcome h
+
+theorem target_mirror (h : Coloring) (k : Target (mirror h)) : Target h := by
+  intro hp h67 h78 hl hr
+  exact outcome_of_mirror (k (mirror_packet hp) h78 h67 hr hl)
+
+def Conditions (h : Coloring) (goal : Prop) : Cube → Prop
+  | [] => goal
+  | x::xs => value h x.1 = x.2 → Conditions h goal xs
+
+theorem supply (h : Coloring) (goal : Prop) (p : Cube)
+    (f : Conditions h goal p) (a : Holds h p) : goal := by
+  induction p with
+  | nil => exact f
+  | cons x xs ih =>
+    exact ih (f (a x (List.mem_cons_self ..))) (fun y hy => a y (List.mem_cons_of_mem _ hy))
+
+theorem need_leaf {p : Cube}
+    (proof : ∀ h, Packet h → h 6 7 8 = false → h 7 8 9 = false →
+      h 5 6 7 = true → h 8 9 10 = true → Conditions h (Outcome h) p.reverse) :
+    Needed Target (.leaf true) p := by
+  intro h a hp h67 h78 hl hr
+  exact supply h (Outcome h) p.reverse (proof h hp h67 h78 hl hr)
+    (fun x hx => a x (List.mem_reverse.mp hx))
+
 end W40Reflection
 #print axioms W40Reflection.covered

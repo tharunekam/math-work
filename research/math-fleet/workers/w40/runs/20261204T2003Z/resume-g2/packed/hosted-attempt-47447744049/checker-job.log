@@ -1,0 +1,111 @@
+2026-12-04T23:35:52.9950726Z ##[group]Run set -uo pipefail
+2026-12-04T23:35:52.9951178Z set -uo pipefail
+2026-12-04T23:35:52.9951568Z export OMA_FC="$GITHUB_WORKSPACE/formal"
+2026-12-04T23:35:52.9952000Z cd canonical
+2026-12-04T23:35:52.9952540Z bash tools/check.sh "proofs/$TARGET.lean" ../results/verdict.json > ../results/stdout.txt 2> ../results/stderr.txt &
+2026-12-04T23:35:52.9953084Z checker_pid=$!
+2026-12-04T23:35:52.9953416Z (
+2026-12-04T23:35:52.9953800Z   while kill -0 "$checker_pid" 2>/dev/null; do
+2026-12-04T23:35:52.9954190Z     date -u
+2026-12-04T23:35:52.9954487Z     free -m
+2026-12-04T23:35:52.9955147Z     ps -eo pid,comm,rss,etimes --sort=-rss | sed -n '1,6p'
+2026-12-04T23:35:52.9955665Z     sleep 45
+2026-12-04T23:35:52.9955965Z   done
+2026-12-04T23:35:52.9956274Z ) &
+2026-12-04T23:35:52.9956558Z monitor_pid=$!
+2026-12-04T23:35:52.9957060Z status=0
+2026-12-04T23:35:52.9957438Z wait "$checker_pid" || status=$?
+2026-12-04T23:35:52.9957820Z kill "$monitor_pid" 2>/dev/null || true
+2026-12-04T23:35:52.9958215Z echo "$status" > ../results/exit.txt
+2026-12-04T23:35:52.9958744Z if test -f ../results/verdict.json; then cat ../results/verdict.json; fi
+2026-12-04T23:35:52.9959248Z exit "$status"
+2026-12-04T23:35:52.9986974Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:35:52.9987333Z env:
+2026-12-04T23:35:52.9987750Z   PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+2026-12-04T23:35:52.9988270Z   TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
+2026-12-04T23:35:52.9988729Z   UPSTREAM_COMMIT: f29c9f5d6c9a47b6d440eb78150d0b1fcf526ecd
+2026-12-04T23:35:52.9989164Z   OMA_CHECK_GIT_SOURCE: 1
+2026-12-04T23:35:52.9989502Z ##[endgroup]
+2026-12-04T23:35:53.0077568Z Fri Dec  4 23:35:53 UTC 2026
+2026-12-04T23:35:53.0093251Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:35:53.0094138Z Mem:           15982        1118        2533          47       12724       14864
+2026-12-04T23:35:53.0094559Z Swap:           3071           0        3071
+2026-12-04T23:35:53.0412706Z     PID COMMAND           RSS ELAPSED
+2026-12-04T23:35:53.0418023Z    2180 Runner.Worker   179156    118
+2026-12-04T23:35:53.0419007Z    2153 Runner.Listener 98844     120
+2026-12-04T23:35:53.0419869Z    2108 provjobd3419863 82576     126
+2026-12-04T23:35:53.0420656Z    1412 dockerd         69640     129
+2026-12-04T23:35:53.0421755Z    1031 php-fpm8.3      49916     130
+2026-12-04T23:36:38.0486366Z Fri Dec  4 23:36:38 UTC 2026
+2026-12-04T23:36:38.0596029Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:36:38.0655624Z Mem:           15982        1961        1598          47       12817       14021
+2026-12-04T23:36:38.0656395Z Swap:           3071           0        3071
+2026-12-04T23:36:38.0747094Z     PID COMMAND           RSS ELAPSED
+2026-12-04T23:36:38.0775351Z    3394 lake            1006912    43
+2026-12-04T23:36:38.0805427Z    4114 lean            916108      1
+2026-12-04T23:36:38.0835274Z    4135 lean            891248      1
+2026-12-04T23:36:38.0865255Z    4142 lean            780644      0
+2026-12-04T23:36:38.0895490Z    2180 Runner.Worker   180344    163
+2026-12-04T23:37:23.0806114Z Fri Dec  4 23:37:23 UTC 2026
+2026-12-04T23:37:23.0860922Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:37:23.0899146Z Mem:           15982        1864        1601          47       12910       14118
+2026-12-04T23:37:23.0925653Z Swap:           3071           0        3071
+2026-12-04T23:37:23.1126279Z     PID COMMAND           RSS ELAPSED
+2026-12-04T23:37:23.1127541Z    5011 lean            1346332     8
+2026-12-04T23:37:23.1128066Z    3394 lake            1000208    88
+2026-12-04T23:37:23.1128494Z    5114 lean            785924      0
+2026-12-04T23:37:23.1128998Z    5123 lean            182860      0
+2026-12-04T23:37:23.1129682Z    2180 Runner.Worker   181488    208
+2026-12-04T23:38:08.1176227Z Fri Dec  4 23:38:08 UTC 2026
+2026-12-04T23:38:08.1236216Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:38:08.1266021Z Mem:           15982        1844        1528          48       13004       14138
+2026-12-04T23:38:08.1295895Z Swap:           3071           0        3071
+2026-12-04T23:38:08.1465964Z     PID COMMAND           RSS ELAPSED
+2026-12-04T23:38:08.1496019Z    3394 lake            1000660   133
+2026-12-04T23:38:08.1505839Z    5920 lean            772696      1
+2026-12-04T23:38:08.1545531Z    5957 lean            508664      0
+2026-12-04T23:38:08.1575659Z    5950 lean            465640      0
+2026-12-04T23:38:08.1605568Z    5963 lean            182372      0
+2026-12-04T23:38:53.1492311Z Fri Dec  4 23:38:53 UTC 2026
+2026-12-04T23:38:53.1509557Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:38:53.1512792Z Mem:           15982        1519        1790          48       13067       14463
+2026-12-04T23:38:53.1513650Z Swap:           3071           0        3071
+2026-12-04T23:38:53.1578290Z     PID COMMAND           RSS ELAPSED
+2026-12-04T23:38:53.1581996Z    3394 lake            1029760   178
+2026-12-04T23:38:53.1582740Z    2180 Runner.Worker   182664    298
+2026-12-04T23:38:53.1583621Z    2153 Runner.Listener 99692     300
+2026-12-04T23:38:53.1584441Z    2108 provjobd3419863 83476     306
+2026-12-04T23:38:53.1585875Z    1412 dockerd         68852     309
+2026-12-04T23:39:38.1913050Z Fri Dec  4 23:39:38 UTC 2026
+2026-12-04T23:39:38.1926752Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:39:38.1928320Z Mem:           15982        8596         289          36        7571        7385
+2026-12-04T23:39:38.1939093Z Swap:           3071         105        2966
+2026-12-04T23:39:38.1984958Z     PID COMMAND           RSS ELAPSED
+2026-12-04T23:39:38.1994596Z    6230 lean            14043600   40
+2026-12-04T23:39:38.1995398Z    6181 lake            469448     40
+2026-12-04T23:39:38.1995982Z    1412 dockerd         60864     354
+2026-12-04T23:39:38.1996598Z    2180 Runner.Worker   58732     344
+2026-12-04T23:39:38.1997112Z    2108 provjobd3419863 58104     351
+2026-12-04T23:40:23.2035725Z Fri Dec  4 23:40:23 UTC 2026
+2026-12-04T23:40:23.2079409Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:40:23.2125600Z Mem:           15982       10631         301          30        5426        5351
+2026-12-04T23:40:23.2126827Z Swap:           3071        1535        1536
+2026-12-04T23:40:23.2154380Z     PID COMMAND           RSS ELAPSED
+2026-12-04T23:40:23.2155793Z    6230 lean            14357216   85
+2026-12-04T23:40:23.2159242Z    6181 lake            427452     85
+2026-12-04T23:40:23.2159998Z    2108 provjobd3419863 59896     396
+2026-12-04T23:40:23.2160760Z    2153 Runner.Listener 56796     390
+2026-12-04T23:40:23.2161283Z    2180 Runner.Worker   51056     389
+2026-12-04T23:41:08.2209205Z Fri Dec  4 23:41:08 UTC 2026
+2026-12-04T23:41:08.2254738Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:41:08.2255726Z Mem:           15982       15554         225          25         574         428
+2026-12-04T23:41:08.2256501Z Swap:           3071        2009        1062
+2026-12-04T23:41:08.2405469Z     PID COMMAND           RSS ELAPSED
+2026-12-04T23:41:08.2406622Z    6230 lean            14917472  130
+2026-12-04T23:41:08.2407585Z    6181 lake            86436     130
+2026-12-04T23:41:08.2408729Z    2108 provjobd3419863 62260     441
+2026-12-04T23:41:08.2409513Z    2153 Runner.Listener 43820     435
+2026-12-04T23:41:08.2410261Z     224 multipathd      43588     453
+2026-12-04T23:41:48.0647552Z ##[error]Process completed with exit code 143.
+2026-12-04T23:41:48.1169936Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-04T23:41:48.3066556Z Cleaning up orphan processes
