@@ -1,44 +1,73 @@
 # Lean dependencies for MO 489584
 
-The staged registered module is `OMAStatements.S_mo_489584`; the target is `OMA.S_mo_489584.main`. The staged source SHA-256 is `445c58dcf872bdf39f7e880dce8f3639a6d9b78fa49d82325dbb33c6c071bdb9` and Git blob `a8ebae40168d79b9e4967653916a8150b6326c22`. The registered declaration matched the live brief. Exact bytes were verified at older upstream commit `997e250e2ff63427d0b364ed986f2ab40a5562c9`; the newer commit's path blob remains unverified in this checkout. The staged root uses the upstream placeholder. Supporting Lean proofs do not use that placeholder as a hypothesis.
+## Exact statement and build
 
-The pinned build is Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The archived sources below are from math-work commit `0c85459471dfc82f508c9618e60c389e7eba0c18`. These standalone files repeat definitions and earlier lemmas. Importing all four as independent modules would give duplicate declarations. The private `ProtectedCoinMasks` module imports the registered definitions and contains the common `RankStep` body.
+The registered module is `OMAStatements.S_mo_489584`; the target is
+`OMA.S_mo_489584.main`. Statement SHA-256:
+`445c58dcf872bdf39f7e880dce8f3639a6d9b78fa49d82325dbb33c6c071bdb9`;
+Git blob `a8ebae40168d79b9e4967653916a8150b6326c22`.
+A fresh upstream main fetch matched these bytes; see
+`live-statement-binding.json`. The observation does not identify a main
+commit SHA. The staged statement retains the upstream placeholder.
+Accepted auxiliary theorems do not depend on that root declaration.
 
-| Ingredient | Declaration and status | Source SHA-256 |
+The pinned build is Lean 4.33.1
+(`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), Formal Conjectures
+`9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`. All compiles use the exclusive
+shared-runtime lock. An exit-zero development-module receipt is not an
+official root-checker receipt.
+
+## Accepted auxiliary modules
+
+Every listed source has a matching successful receipt and standard-axiom
+report. Source hashes below were read directly from the files at this
+checkpoint. The named receipts bind the compiler log, local dependencies
+and object hashes. A draft file without a matching receipt is not accepted.
+
+| Module | Checked scope | Source SHA-256 | Receipt |
+|---|---|---|---|
+| `ProtectedCoinMasks` | Shared shortest-payment, rank-step, and conditional finite-mask protection | `957caa7148c736f4dfa389bd226fa13d1a1f052c1bcd7a5889eab2b509bce198` | `kernel-receipt.json` |
+| `SeparatedCoinDigits` | Two opposite top runs admit a budget-preserving improvement | `5820a7ca9b7608c353fd0de380c780d9aeb9cf96f186219a5ef60bc7d11c37a3` | `separated/core-receipt.json` |
+| `SeparatedCoinMasks` | A longer or tied signed-mask side can be chosen separated | `38a7dd9befb6d49e5be00d36ec377597bf0592a41682297eb4d1aef9de27e5da` | `separated/full-receipt.json` |
+| `CoinDifferenceBound` | Positive denomination difference multiplicity at most two | `3ae1927734b6ffda535dabe6825f85e47219919b2f424bbadc268252a32d46c0` | `rank-two/CoinDifferenceBound-receipt.json` |
+| `SidonAnnuli` | Finite square-interval counts and bin energy | `e7728564a10d427e3792ac4c4f5bb9ce7fb547501694a46ad30694080faec99a` | `rank-two/SidonAnnuli-receipt.json` |
+| `SidonThin` | Difference bound forbids a uniform square-root counting lower bound | `ef2690d20e953b12be693f8e84ba69314948c8465764adb4ce582fe774996f1b` | `rank-two/SidonThin-receipt.json` |
+| `NoTwoCoinRay` | Original hypotheses exclude every positive-step ray of two-coin payments | `dc7c7021241664102ff68da137ac4c0cf39d16f793eb06b178eb63a73a4ed045` | `rank-two/NoTwoCoinRay-receipt.json` |
+| `FailedMaskTransfer` | First failure in a guarded descending mask yields a full ray | `4ca25fe7a4cf7dfb8908b88d6790c04ec5e1beeb126162775f0d41ec42bcb543` | `mask-transfer/transfer-receipt.json` |
+| `CoinSignedCarryCosts` | Signed values, carry cost identities, meet and join closure | `c04a8c394bdc0ddb626c791a79ff30bece6962841d01542a367a169e38f74d98` | `exact-dual/CoinSignedCarryCosts-receipt.json` |
+| `CoinSignedNeutralWalk` | Neutral cumulative band and primitive rational-price block arithmetic | `910d2e1f117ace1bb7ba084b6e606cbf167ef0af9a0d031134567de11cfe0db0` | `exact-dual/CoinSignedNeutralWalk-receipt.json` |
+| `FiniteBinOccupancy` | Quadratic integer price and squared finite-Cauchy bounds | `e01719aed3e47394a5da445e5d0232a98382941fbb2dba7f32b4ce59432fb53a` | `bin-certificates/FiniteBinOccupancy-receipt.json` |
+| `OneSidedPath` | Signed path values and guarded steps | `992530ff48e89cbbc8002bea60484f3e1fae142643d1ebbe7d9008672abbf2c7` | `one-sided-bridge/OneSidedPath-receipt.json` |
+| `OneSidedProfile` | Conservative profiles preserve witness coverage and acceptance | `b6f259770dfa06f214aafabecb7b18387b9834dce5c6ad82e9d70789e81de5b5` | `one-sided-bridge/OneSidedProfile-receipt.json` |
+
+The shared `ProtectedCoinMasks` module contains the earlier common
+shortest-payment and rank-step bodies. Recovered standalone archive files
+repeat some declarations and cannot all be imported independently without
+consolidation. Source provenance is in `../archive/source-preservation.json`
+and the credited historical checkpoint in `../README.md`.
+
+## Paper route and remaining formal work
+
+The complete paper argument is `../ROOT_PROOF.md`. The exact finite startup
+is now complete: explicit heights through 79, a pressure slab through 327,
+and the analytic tail from 328 join with room approximately
+0.9864225891499762, strictly below one. The special height-four,
+dimension-eight room is separately below one. The final independent audit
+is `../joins/FINAL_CORRIDOR_AUDIT.md`. Older startup bounds in frozen papers
+are historical statements, not remaining numerical obligations.
+
+| Remaining formal step | Available paper/certificate evidence | Current owner |
 |---|---|---|
-| Shortest payment and binary alternative | `OMA.CoinMaximum489584.IsShortest`, `shortest_unique`, `shortest_submultiset`, `global_length_bound_at_least_departure`, `binary_or_bounded_shortest_lengths`. All present in the compiled private module. The binary alternative assumes positivity, successor growth, uniqueness, and a shortest choice at each total. | `ProtectedCoinMasks.lean` · `957caa7148c736f4dfa389bd226fa13d1a1f052c1bcd7a5889eab2b509bce198`. Earlier archived standalone classification recorded at `48aca40c55e2462bba55abd8f5d5af833c264d1ce1ab7e5572e637899b81801e`. |
-| Tail ceilings and rank-step | `OMA.CoinPredecessor489584.tail_le_predecessor` and `rank_step_ray`. For the ray, the previous rank is $q\ge1$, the new digit $Q$ is absent, all $2^iQ$ through $i=q$ are coins, $2^q Q\le x$, and rank at $x+Q$ is at most $q$. Both declarations are in the private compiled module. | Historical `resume-formal/PredecessorCeiling.lean` · `77cb0566453885973743b610bbca92f56e6982f21d1db7c9af93958ed9298900`; `resume-rankstep/RankStep.lean` · `b989e3a93b23e65c71f448751906a5096b1ccef4bda3f86a7ccdafa42b4f575c`. |
-| Failed masks and marker coins | `OMA.CoinMaskRay489584.failed_mask_ray` and `OMA.CoinPredecessor489584.rank_step_ray_of_large_count_change`. Locally preserved standalone sources, with archived exit-zero reports. The former applies to a failed single-center mask; the latter uses a change in the multiplicity of a sufficiently large coin. | `resume-maskray/MaskRay.lean` · `ec30b83e84af9cfc01a48a19131e159b8f03cd547646cbe1cf921fa51947f39d`; `resume-marker/MarkerRay.lean` · `5a9c64b3fdc815f281c9946fea2e6191f251797228ebec34a2fd1e906925d375`. |
-| Conditional digit augmentation | `IndependentCoins489584.augment_digit`, `IndependentCoins489584.protect_mask`. Both verified in this run with only `propext`, `Classical.choice`, `Quot.sound`. Both assume `NoLowDyadicRay` explicitly. | `ProtectedCoinMasks.lean` as above; log `937f2d30aa1ea9eb7b7ac40b30f2e6d9372eaa2392fbad4861c0422d81c1dfcc`. |
-| Signed block coding | The archive's status reports an exit-zero proof of `OMA.CoinSignedBlocks489584.encode_below` and `encode_block` for the 11-bit/three-terms-per-sign construction. Source was not staged in this checkout. The later 512-bit, pressure and separated-mask constructions are different results. | Archived reported source `audit/signed-block/SignedBlocks.lean` · `dc8e562e4966b347e2fceb0f76de945edb9c2613dae0c3ef42707aed8d03fe87`. |
+| Quantitative fractional transfer | Anchor decomposition, least missing aligned powers, first failure, start monotonicity and dimension inequality in `../ROOT_PROOF.md`, Section 4. The accepted generic failed-mask extraction is a component, with stronger explicit guard hypotheses. | Root |
+| Exact signed-dual threshold and finite counter semantics | `../algebra/EXACT_BALANCED_DUAL.md`, its independent audit, original/wide/targeted counters and replay receipts. Carry identities and neutral arithmetic are accepted; the full integer threshold is not yet a Lean theorem. | Algebra |
+| Hamming-ball, bin endpoint and weighted moment bounds | `../joins/PHYSICAL_WINDOWS_AUDIT.md`, `FINITE_PRESSURE_SLAB.md`, and `../weighted-tail/TRANSIENT_STARTUP.md`. General occupancy inequalities are accepted. | Combinatorics |
+| Guarded signed witness for every odd word | `../algebra/ONE_SIDED_BRIDGE.md` and independently replayed finite profiles. Path and profile semantics are accepted; recurrent constants and full universal-witness assembly remain. | Checker |
+| Finite gate certificates and general corridor induction | Exact small and middle choices, pressure slab, sparse cone and high-height tail. `../joins/corridor-stitch-H80.json` is an exact paper certificate, not a Lean root certificate. | Integration after general lemmas |
+| Registered conclusion and official checker | First departure and anchors in `../ROOT_PROOF.md`, Sections 1 and 7; all-width bridge plus corridors close the original mathematical statement. No complete Lean root exists yet. | Root |
 
-| Remaining general step | Available evidence and exact scope |
-|---|---|
-| Positive difference multiplicity at most two | The elementary two-coin tie and arithmetic-progression propagation argument is in `archive/resume-basis/HEIGHT_THREE_CORRIDOR.md` (SHA-256 `025396fe36b4bc5e68d059e74156ab46c25acf67cb66fcdacc403f12cbb15f24`). No general Lean declaration or checked source for this proposition was found in the recovered four files. |
-| Impossibility of a rank-at-most-two ray | Same paper. The asymptotic counting argument uses the difference bound, lower and upper square-root counts, and disjoint geometric blocks. The case of rank one also follows directly from unbounded coin gaps. The general Lean reduction from at-most-two to this contradiction remains to be supplied locally. |
-| Fractional-to-dyadic transfer | `HEIGHT_THREE_CORRIDOR.md` and `archive/resume-basis/SHARP_SPARSE_CONE.md` (SHA-256 `3a583e3ddbd8cc49201cd2d1f8b5af287185bf5b117c4c4457f0db24cf4ebcd3`) give the general anchor/least-missing-powers argument. The Lean rank-step is a component. The dimension change $s'-h'\ge s-h+1$, room increment, and case of a multi-coin anchor need a general Lean bridge. The live brief reports several special-family Lean window results, including `Isolated585Window`; its recorded archive is not a local general theorem. |
-| Aligned-cover bin moments and count | Edge-aligned histogram in `joins/BIN_AUDIT.md`, wide-window recurrence and exact Cauchy upper bound in `joins/WIDE_BIN_AUDIT.md` (SHA-256 `bcac29366482e0373d1481e5431b85fa4808047e0ad97128fb2ce4a60dae62cd`), audited Python and rational row receipts. No corresponding general Lean module is staged. |
-| Induction, first-offset bridge and assembly | `joins/FINITE_STARTUP.md` · `de9cc7a3b05a82aa2ca72935cb75d28c8ba8068c013650cc1d696939e993dd60`; `algebra/ONE_SIDED_BRIDGE.md` · `40a24778988bc81732449d12e5ee505c3b8a3858b5a5703b8ae0326092a539fc`. The audited large-height implication and first-offset finite-state certificate are paper/computational results. Finite startup through height 1,999 is incomplete. Full Lean assembly and an original-root checker verdict remain outstanding. |
-
-The source archive manifest is `../archive/source-preservation.json`; historical receipt classifications are in `../archive/CURRENT_STATUS.json` and `../archive/EXACT_FRONTIER.md`. The private accepted certificate is `kernel-receipt.json`. The separate `separated/` directory holds the new signed-run formalization and its own verification evidence.
-
-Update after the frozen 2,000-startup audit: `../algebra/JOINT_BUDGET.md`
-and `../joins/JOINT_BUDGET_AUDIT.md` reduce the sufficient finite base to
-heights through 1,209. The independently replayed height-eight and
-height-nine corridors are complete, as documented in
-`../joins/HEIGHT_EIGHT_NINE_AUDIT.md`. Heights ten through 1,209, the
-remaining general Lean bridges, and full root assembly are still open.
-
-The subsequent `../weighted-tail/TRANSIENT_STARTUP.md` and its independent
-audit reduce the sufficient finite base to height 327. The full frozen
-height-ten through height-fifteen ledger now also passed independent
-replay. Thus the current finite obligation starts at height sixteen.
-These remain paper/computational results. The exact threshold theorem
-in `../algebra/EXACT_BALANCED_DUAL.md` has independent paper review and
-exact counter crosschecks, but no corresponding Lean module yet.
-
-## Checked separated-mask replacement
-
-`separated/SeparatedCoinDigits.lean` is the compiled module `SeparatedCoinDigits` (SHA-256 `5820a7ca9b7608c353fd0de380c780d9aeb9cf96f186219a5ef60bc7d11c37a3`). Its `IndependentCoins489584.Separated.opposite_runs_improve` builds two width-preserving replacements for opposite top pairs, preserves the signed value, never increases either sign count, and strictly increases the sum of unsigned values.
-
-`separated/SeparatedCoinMasks.lean` imports that module and proves `IndependentCoins489584.Separated.exists_separated_longer` (source SHA-256 `38a7dd9befb6d49e5be00d36ec377597bf0592a41682297eb4d1aef9de27e5da`). Its inputs are finite sets of exponents bounded by $L$, each with cardinality at most $m$, and an exact difference $0<d<2^L$. Input sets may overlap. Its output sets are disjoint, meet the same bounds, and a longer or tied side has no adjacent exponents. The proof establishes existence of the extremal representation, disjointness, the upper-bit constraint and both recoding cases. Arbitrary lists with repeated exponents must first be converted to ordinary masks; signed-digit inputs already meet the finite-set convention. The two compiled results use only `propext`, `Classical.choice`, and `Quot.sound`. Their separate hash-bound receipts are `separated/core-receipt.json` and `separated/full-receipt.json`.
+No axiom asserting a missing corridor, count, universal signed witness or
+registered conclusion is acceptable. The remaining finite computations must
+be checked within Lean's trusted kernel or reduced to proved general bounds.
+There is no official root verdict, root submission or observed upstream
+landing from this run.

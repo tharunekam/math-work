@@ -3,214 +3,159 @@
 ## Exact target and current status
 
 Target: `mo-489584`, declaration `OMA.S_mo_489584.main`.
-Original question: https://mathoverflow.net/questions/489584
-Research claim: https://github.com/tharunekam/math-work/issues/62
+Original question: <https://mathoverflow.net/questions/489584>
+Research claim: <https://github.com/tharunekam/math-work/issues/62>
 
-The full theorem is **not solved**. There is no root proof file, root-checker
-acceptance, upstream submission or merge for this target from this run. The
-problem has no listed cash prize. Points are not a cash reward.
+**The complete paper argument now reaches the registered conclusion. Full
+Lean formalization is in progress.** The final all-height corridor has exact
+normalized room approximately `0.9864225891499762 < 1`. A separate small
+rank-four case needs approximately `0.99723 < 1`. Both fit the more than
+one-block room supplied by the guarded first-offset comparison.
 
-The target says that a set of positive denominations with successor ratio at
-most two, unbounded successor gaps, and a unique shortest multiset payment at
-every positive integer consists exactly of the powers of two.
+Read `ROOT_PROOF.md` for the complete reasoning and verification boundary.
+The independent final paper audit and exact replay are in
+`joins/FINAL_CORRIDOR_AUDIT.md`. There is **no checked Lean root, official
+root verdict, root submission, or observed upstream landing** from this run.
+Accepted supporting modules are not an accepted root. The problem has no
+listed cash prize; points are not a cash reward.
+
+The theorem says that positive denominations with successor ratio at most
+two, unbounded successor gaps, and unique shortest multiset payments at every
+positive integer must consist exactly of the powers of two.
 
 ## Authorization and coordination
 
-The user explicitly retired the former ten-lane/shard restrictions for this run.
-This work uses branch `research/independent/ad14137b6ce1-20261204`; it does not
-take over another worker's branch or edit another session's files.
+The user explicitly retired the former ten-lane/shard restrictions. This
+work uses `research/independent/ad14137b6ce1-20261204`, with research files
+under the corresponding directory. It does not edit another session's files.
+Actual exact-target ownership remains relevant.
 
-The detailed public brief exposed earlier work by this same owner's w05 session.
-Fresh `math-fleet-control` CONTROL revision 1591, updated 2026-12-04 00:23:25 UTC,
-showed w05 actively leased to `JSP-000899`, while `mo-489584` had `lease: null`
-and `publish_intent: null`. We therefore continue its dormant frontier, with
-credit and source hashes, rather than repeat its finite searches. The public
-issue was updated after this discovery. Actual exact-target ownership still
-matters even though the old lane limit does not.
+At preflight, `math-fleet-control` CONTROL revision 1591, updated
+2026-12-04 00:23:25 UTC, showed w05 actively leased to `JSP-000899`, while
+`mo-489584` had `lease: null` and `publish_intent: null`. The site's
+exact-claim request returned HTTP 403 / error 1010 at 00:45 UTC, so no site
+lease was obtained or claimed. Issue 62 is the public coordination record.
 
-The site's exact-claim request returned HTTP 403 / error 1010 at 00:45 UTC.
-No desk lease was obtained or claimed. The independent GitHub issue is the
-public coordination record. We did not repeatedly retry the blocked endpoint.
+## Reused frontier and credit
 
-## Reused frontier
-
-Immutable prior checkpoint:
-`0c85459471dfc82f508c9618e60c389e7eba0c18` in `tharunekam/math-work`.
-Its two directories are:
+The public brief exposed substantial dormant work by this same owner's w05
+session. We continued it rather than repeat its finite searches. This is
+not a new-from-zero attempt. The immutable prior checkpoint is math-work
+commit `0c85459471dfc82f508c9618e60c389e7eba0c18`, at:
 
 - `research/math-fleet/workers/w05/runs/20261203-254f0766-mo489584/`
 - `research/math-fleet/workers/w05/runs/20261203-254f0766-brave-finish/`
 
-The first contains the conditional classification, periodicity and residue
-arguments, localization, squarefree augmentation, and explicit countermodels
-to several insufficient local arguments. The second contains the checked
-predecessor-ceiling, rank-step, failed-mask and large-marker sources, and the
-paper/executable corridor bounds. `archive/source-preservation.json` identifies
-the recovered Lean bytes and their published hashes.
+Those sources include conditional classification, shortest-payment and
+predecessor lemmas, checked rank-step sources, a sparse-ray cone of slope
+7/64, the initial corridor gates, and counterexamples to insufficient local
+arguments. `archive/source-preservation.json` binds the recovered Lean bytes.
+Earlier work excluded all normalized odd first offsets below 21139. Our
+initial small-prefix search was stopped after recognizing that duplication.
 
-Earlier work already excludes every normalized odd first offset below 21139,
-and supplies a sparse-ray cone of slope 7/64. Our initial finite-prefix search
-was paused because it repeated weaker cases. No new exclusion is claimed from
-that search. Prior contributors include the original question author JetfiRex,
-statement author Sudharsan Rajendiran, the registered reduction authors, i-kacba,
-and umbrelllllllllllllla. The latter's specifically noted r=4369 family is not
-being duplicated here.
+Prior contributors include original question author JetfiRex, statement
+author Sudharsan Rajendiran, the registered reduction authors, i-kacba and
+umbrelllllllllllllla. The latter's noted r=4369 family was not duplicated.
 
-## Remaining implication
+## The paper solution
 
-The archived checked classification says that the original positivity, growth
-and uniqueness hypotheses force either the binary system or globally bounded
-shortest length. The unresolved implication is:
+The proof derives a fixed-difference multiplicity bound of two and excludes
+every infinite ray of two-coin payments. A first nonbinary denomination
+would then produce a guarded signed comparison. Its first failed
+augmentation gives a full bounded-rank dyadic ray. Exact aligned covering
+gates and a fractional-digit transfer exclude such rays before they leave
+the available interval.
 
-> Globally bounded shortest length, under the other original hypotheses,
-> forces bounded denomination gaps.
+The finite work now covers the entire required range:
 
-An eventual periodic rank profile and almost-everywhere statements do not
-establish this implication. Neither do finite prefix exclusions or a conditional
-Lean helper.
+| Range | Completed paper/exact-arithmetic evidence |
+|---|---|
+| Heights 3–6 | Archived exact gates and audited lower-tail refinements |
+| Heights 7–9 | Complete 42-, 49- and 55-stage corridors and integration audits |
+| Heights 10–15 | Independently replayed 457-row ledger |
+| Heights 16–79 | Independently replayed 18,638-row compact-choice ledger |
+| Heights 80–327 | Independently replayed 309,876-stage pressure slab |
+| Heights at least 328 | Audited weighted endpoints, pressure transient and infinite room sum |
 
-## Current disjoint work
+The dimension-sensitive slab exit is essential. Its reserve plus its entire
+stage sum is smaller than the direct height-nine reserve. Adding the general
+tail gives the exact fraction in `joins/corridor-stitch-H80.json`, about
+0.9864225891499762. `joins/ALL_HEIGHT_CORRIDOR.md` states the result with the
+necessary start condition N≥B. `algebra/ONE_SIDED_BRIDGE.md` supplies the
+all-width first-offset comparison. Its historically outstanding corridor
+hypotheses are now discharged on paper; its frozen text and hashes are
+preserved unchanged.
 
-- Root: global argument, independent mathematical review and integration.
-- Algebra agent: global consequences of bounded rank and exact uniqueness;
-  explicit counterexamples to proposed shortcuts.
-- Combinatorics agent: uniform signed masks, ray construction, and the missing
-  all-height corridor argument.
-- Checker agent: source recovery, exact assumptions, and kernel checking of
-  a reusable finite augmentation lemma.
+The exact balanced signed-digit threshold in
+`algebra/EXACT_BALANCED_DUAL.md` has independent mathematical review. The
+frozen 128-bit counter, multi-limb and targeted extensions, exact source
+hashes, replay programs and selected outputs are saved in `joins/`.
+`joins/WIDE_CROSSING_REVIEW.md` records the extended arithmetic review and
+reproduction commands. No floating-point comparison decides a proof gate.
 
-`joins/uniform-quarter.frozen.md` proves a uniform signed-binary comparison with at most
-floor(l/4)+2 terms on each side for an l-bit offset. It derives a corresponding
-bounded-rank dyadic ray with at least B/2 of room. The leading coefficient 1/4
-is sharp for this particular coding subproblem. The proof has been reviewed
-independently and its finite arithmetic replayed; this is a paper result, not
-a full root proof or Lean acceptance. Its actual ray step can reduce the
-normalized dimension, so a quarter-height bound alone does not close the root.
+Earlier documents saying that a finite startup was outstanding describe
+their historical checkpoint. The current assembly and status are
+`ROOT_PROOF.md`, `joins/ALL_HEIGHT_CORRIDOR.md`, and
+`verifier/FORMAL_DEPENDENCIES.md`.
 
-`joins/ROOM_IMPROVEMENT.md` strengthens this construction to a full B of
-room: the negative mask N is at most the original offset u. An independent
-paper review and exact finite replay agree. The height-six corridor is now
-complete as a paper theorem with all 25 finite gates replayed, initially for
-dimensions at least nineteen with room below 0.882B. Further exact gates
-extend height five to dimension fourteen and height six to dimension
-seventeen with room below B.
+## Checked Lean ingredients
 
-`algebra/ONE_SIDED_BRIDGE.md` proves the first-offset bridge for all bit
-lengths, conditional on the stated corridor bounds. Its finite automaton
-and an independently implemented replay agree in both terminal-carry cases.
-Only the longer competing payment needs protected prefixes.
+Every accepted module has a matching source hash, full compiler log, object
+hash and local receipt. Printed transitive axioms are subsets of
+`propext`, `Classical.choice`, and `Quot.sound`.
 
-`joins/DUAL_INDUCTION.md` is an independently audited all-height induction
-initially conditional on a finite base through height 21,999. The independently
-audited refinement in `joins/FINITE_STARTUP.md` reduces this to height 1,999
-with a common room at most 0.98B. Its signed-digit pressure, finite carry,
-and room estimates have exact integer checks. The finite base remains open.
+- `verifier/ProtectedCoinMasks.lean`: the shared shortest-payment and
+  rank-step sources, plus conditional digit and mask protection.
+- `verifier/separated/`: the separated longer-side signed-mask theorem.
+- `verifier/rank-two/`: four modules deriving the difference bound and the
+  unconditional obstruction to a positive-step two-coin ray from the
+  registered hypotheses.
+- `verifier/mask-transfer/`: a failed descending mask yields a full ray,
+  with explicit bounds and no assumed exclusion of rays.
+- `verifier/exact-dual/`: accepted carry-cost identities and neutral-walk
+  arithmetic; the full threshold theorem remains in translation.
+- `verifier/bin-certificates/`: accepted quadratic-price and squared-Cauchy
+  occupancy inequalities; endpoint lemmas are developed separately.
+- `verifier/one-sided-bridge/`: accepted path-value and guarded-step semantics;
+  the recurrent all-word certificate remains in translation.
 
-The complete height-seven corridor now covers all dimensions s≥22 with
-room at most 2582506491/2684354560 B, approximately 0.962059B. All 42 finite
-stages, their prefix counts, and the inherited inputs were independently
-replayed; see `joins/HEIGHT_SEVEN.md` and its exact receipt and integration
-audit. `lower-tail/` provides further checked arithmetic improvements to
-the lower-height inputs.
+The fresh upstream statement observation is
+`verifier/live-statement-binding.json`. Its bytes agree with the staged
+statement, SHA-256
+`445c58dcf872bdf39f7e880dce8f3639a6d9b78fa49d82325dbb33c6c071bdb9`.
+The staged root still contains the upstream placeholder; accepted auxiliary
+theorems do not depend on that declaration. A module without a matching
+successful receipt is a draft, regardless of its filename.
 
-The height-eight and height-nine corridors are now also complete as paper
-theorems with exact finite replays and independent integration audits.
-Their maximum rooms are, respectively,
-`265770766303/274877906944 B` (approximately 0.966869B) and
-`8520460270559/8796093022208 B` (approximately 0.968665B).
-See `joins/HEIGHT_EIGHT_NINE_AUDIT.md` and the two hash-bound receipts.
-The newer independently audited joint budget in `algebra/JOINT_BUDGET.md`
-reduced the conditional finite startup to heights through 1,209.
-The later independently audited weighted endpoint bound and finite pressure
-transient in `weighted-tail/TRANSIENT_STARTUP.md` reduce the sufficient
-base to height 327. Their total possible higher-height room charge is
-less than 0.018B. The 1024-step pressure coefficient is used only at
-widths at least 1024; the new height/dimension guards establish that limit.
+## Current disjoint formalization
 
-Heights ten through fifteen now have a complete, independently replayed
-457-row ledger, `joins/sequential-startup-through-15.json`. Their initial
-room bounds are all below 0.95B. The exact windows, prefix caps, lower
-inputs, and the optional slope bridge are preserved with source hashes.
-See `joins/SMALL_STARTUP_10_15.md`, the physical-window audit, and the
-independent array replay of the 15/4 center bridge.
+- Root: quantitative fractional transfer, original-root integration,
+  mathematical review, durable checkpoints and publication checks.
+- Algebra agent: exact signed-dual threshold and primitive carry arithmetic.
+- Combinatorics agent: finite occupancy, Hamming-ball and endpoint bounds.
+- Checker agent: signed-path semantics and the all-width guarded comparison.
 
-The remaining finite startup begins at height sixteen and ends at height
-327, followed by complete Lean formalization and the official root check.
-Exploratory tables beyond height fifteen are not counted as completed
-until their chosen rows and dependencies pass a separate replay.
-
-The scalar-tail programs in `joins/SCALAR_TAILS.md` count exact minimum
-signed costs at 95 rational prices and cover the continuum of possible
-maximizing prices by checked intervals. Their 93 rows are upper bounds,
-not corridor proofs. Both the author's replay and an independent root
-audit checked the arithmetic, including 512-bit histogram counts and
-3,021 detector intervals. The finite-pressure audit independently
-reproduced all 3,600 directed-rounding moments in the three certified
-tables. These are inputs for the remaining finite startup, not proof of
-that startup.
-
-An exact signed-digit threshold theorem in
-`algebra/EXACT_BALANCED_DUAL.md` has also passed independent paper review.
-For integer budget m>=2, the balanced radius exceeds m exactly when the
-maximum scalar price exceeds m. Neutral carry intervals split into
-primitive rational-price blocks, closing the old equality case. Each
-exceptional word has one upward crossing, giving a disjoint exact counter.
-The frozen C++ and Python driver reproduced all 767 available small
-reference rows, then computed 1,224 budget/width cells for budgets 15–32
-and widths 60–127. These integer counts are inputs to the remaining
-corridors; they do not alone establish the root.
-
-## New checked finite-mask helper
-
-Lean 4.33.1 accepted `IndependentCoins489584.augment_digit` and
-`IndependentCoins489584.protect_mask` on 2026-12-04 at 01:26:15 UTC.
-Both axiom reports are exactly `propext`, `Classical.choice`, and `Quot.sound`.
-The exclusive-lock run exited 0 in 225.542 seconds. Source SHA-256:
-`957caa7148c736f4dfa389bd226fa13d1a1f052c1bcd7a5889eab2b509bce198`.
-
-The source, complete compiler log, and hash-bound receipt are in
-`verifier/ProtectedCoinMasks.lean`, `verifier/kernel.log`, and
-`verifier/kernel-receipt.json`. The theorem has an explicit hypothesis
-excluding low-rank dyadic rays. Deriving that hypothesis from the original
-problem still uses paper arguments and is not a root solution.
-`verifier/GLOBAL_MASKS.md` separates these scopes. The registered declaration
-matches the live brief and a hash-verified older checkout; byte binding at
-the newer canonical commit remains outstanding.
-
-## New checked separated-mask theorem
-
-Lean 4.33.1 accepted
-`IndependentCoins489584.Separated.exists_separated_longer` on
-2026-12-04 at 02:05:57 UTC. Given a signed representation of a positive
-integer below `2^L` by finite sets of dyadic exponents, at most `m` on each
-side, it constructs disjoint masks within the same width and budget in
-which a longer or tied side has no adjacent exponents. The source proves
-the extremal choice, endpoint constraints, and both recoding cases.
-
-The final check exited zero and used only `propext`, `Classical.choice`,
-and `Quot.sound`. The source SHA-256 is
-`38a7dd9befb6d49e5be00d36ec377597bf0592a41682297eb4d1aef9de27e5da`.
-Both Lean modules, accepted compiler logs, and separate core/full receipts
-are in `verifier/separated/`. `verifier/FORMAL_DEPENDENCIES.md` records the
-remaining general Lean bridges. This checked signed-mask result is an
-ingredient of the root proof, not a solution to the original problem.
+No additional numerical search is needed for the current paper route. The
+remaining work is to prove its general statements and finite certificates
+in Lean, assemble the exact registered theorem, and run the official checker.
 
 ## Verification and publication
 
-The private verifier pins Lean 4.33.1, formal-conjectures
+The private verifier pins Lean 4.33.1, Formal Conjectures
 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib
-`0df444a360eaa60ab8c11dca51a86af692955474`. Compile through the shared exclusive
-runtime lock. Preserve exact source hashes, commands, full compiler logs, axiom
-reports and verdicts. A development-module compilation is not an official root
-checker receipt.
+`0df444a360eaa60ab8c11dca51a86af692955474`. All compilation uses the shared
+exclusive runtime lock. A private development-module compilation is not an
+official root-checker receipt.
 
-Before a root submission, refresh the exact statement and prerequisite on
-`lefttosolve2/open-math-agents:main`, check for earlier exact filings, run the
-unmodified official checker on the full target, and follow the current publisher
-contract from a clean upstream-based branch. Record completion only when the
-proof actually lands upstream.
+Before root submission, refresh the exact statement and prerequisite on
+`lefttosolve2/open-math-agents:main`, check earlier exact filings, run the
+unmodified official checker on the full target, and follow the current
+publisher contract from a clean upstream-based branch. After a publication
+timeout, check for an existing filing before retrying. Completion is recorded
+only when the exact proof actually lands upstream.
 
 The separate previously checked Nikoghosyan child proof remains under signed
-receipt 14559: https://lefttosolve.com/r/14559 . Local Brave still displayed
-`queued` during this run. Its local acceptance must not be reported as a merge,
-and it must not be resubmitted merely because the queue has not advanced.
+receipt <https://lefttosolve.com/r/14559>. The last successful Brave observation
+was `queued`; a later exact upstream proof-path read returned 404. Its local
+acceptance is not a merge, and it is not resubmitted merely because the queue
+has not advanced.
