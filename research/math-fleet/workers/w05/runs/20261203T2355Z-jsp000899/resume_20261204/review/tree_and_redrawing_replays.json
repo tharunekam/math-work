@@ -1,0 +1,83 @@
+{
+  "timestamp_utc": "2026-12-04 07:58:58 UTC",
+  "source": "Observed root process results, including streamed inputs and complete outputs; hashes from independent generated files where indicated.",
+  "operator": "root",
+  "runs": [
+    {
+      "name": "connected_rank",
+      "command": "C++17 rank enumerator on all76 true trees; exact file match",
+      "exit_code": 0,
+      "reference": "matching_rigidity/thirteen_tree_ranks.txt",
+      "stdout": null,
+      "observed_file_sha256": "488517ea12188878c3a54822b6ae9e71e7f3903adc6d252985d6e09bd584a02c",
+      "reference_sha256": "488517ea12188878c3a54822b6ae9e71e7f3903adc6d252985d6e09bd584a02c",
+      "reference_matched": true
+    },
+    {
+      "name": "connected_projection",
+      "command": "python -B thirteen_tree_projection.py",
+      "exit_code": 0,
+      "reference": "matching_rigidity/thirteen_tree_projection.txt",
+      "stdout": "{'two': 64, 'residual': 0, 'three reduced': 11, 'reduced projections': 10, 'incompatible after reduction': 1, 'one': 3}\n",
+      "reference_sha256": "43b3449e324b6172225b4e13f2fb5ad42b5d09a863ac33816c2a7f3ec0602d5b",
+      "reference_matched": true
+    },
+    {
+      "name": "connected_identities",
+      "command": "python -B verify_tree_chords.py",
+      "exit_code": 0,
+      "reference": "concurrent_review/verify_tree_chords.txt",
+      "stdout": "Connected tree shapes: 76\nAll chord expressions and exact local A, F, G identities: 5928 1122 684 1107\n",
+      "reference_sha256": "396f5584a14133e3545be175671a0241c8fd3ed0618618b1598a2b5cb962ee52",
+      "reference_matched": true
+    },
+    {
+      "name": "disconnected_rank_summary",
+      "command": "all251 input models -> C++17 rank verifier -> exact summary",
+      "exit_code": 0,
+      "reference": "matching_rigidity/thirteen_multi_rank_counts.txt",
+      "stdout": "hull patterns 251 survivor words 3724\nzero-word patterns (J, deletion bitmask) [('0,1,2,3,5,', 6), ('0,1,2,4,5,', 3), ('0,1,2,4,5,', 33), ('0,1,2,4,5,', 6), ('0,1,2,5,', 6), ('0,1,2,5,10,', 33), ('0,1,4,5,9,', 3)]\ntotals by (components, observed angle values) {(2, 1): 47, (2, 2): 736, (2, 3): 106, (3, 1): 90, (3, 2): 1639, (3, 3): 175, (4, 1): 68, (4, 2): 710, (4, 3): 79, (5, 1): 16, (5, 2): 52, (5, 3): 4, (6, 1): 2}\n",
+      "reference_sha256": "413a5719888cce11b2e3117155c127d44cce5ca33083491c4d37c0a77ae45754",
+      "reference_matched": true
+    },
+    {
+      "name": "pair_211_rank",
+      "command": "2,11 partition input -> C++17 rank verifier; exact file match",
+      "exit_code": 0,
+      "reference": "matching_rigidity/thirteen_large_pair_ranks.txt",
+      "stdout": null,
+      "observed_file_sha256": "36ddf62a7ae892389294d7fe79a5238deef566402766b1dd5b3cde9fc285f801",
+      "reference_sha256": "36ddf62a7ae892389294d7fe79a5238deef566402766b1dd5b3cde9fc285f801",
+      "reference_matched": true
+    },
+    {
+      "name": "pair_211_elimination",
+      "command": "python -B thirteen_two_eleven.py",
+      "exit_code": 0,
+      "reference": "matching_rigidity/thirteen_two_eleven.txt",
+      "stdout": "{'constant-turn path': 2, 'binary projection': 72, 'rational pivot': 7, 'rank pigeonhole': 1, 'angular sum': 8, 'unary projection': 3}\n",
+      "reference_sha256": "57896ab9487441b5a707957f5bdf43364bc63236d142a96063a215be4e5ee72e",
+      "reference_matched": true
+    },
+    {
+      "name": "split_field",
+      "command": "python -B conductor77_residue.py",
+      "exit_code": 0,
+      "reference": "global_forcing/conductor77_residue.txt",
+      "stdout": "field generator T+ 0\nnon-diagonal thirds 156\noff-diagonal degrees [(33, 36), (37, 36), (41, 36), (45, 12), (51, 18), (53, 18)]\ncliques by number of off-diagonal sites and common diagonal sites\n[((1, 13), 156), ((2, 2), 162), ((2, 3), 1584), ((2, 4), 180), ((2, 5), 1200), ((2, 13), 78), ((3, 2), 9978), ((3, 3), 6000), ((3, 4), 720), ((3, 5), 760), ((4, 2), 32784), ((4, 3), 6906), ((4, 4), 180), ((4, 5), 180), ((5, 2), 52386), ((5, 3), 5832), ((6, 2), 63524), ((6, 3), 5688), ((7, 2), 61992), ((7, 3), 4752), ((8, 2), 46332), ((8, 3), 2970), ((9, 2), 25740), ((9, 3), 1320), ((10, 2), 10296), ((10, 3), 396), ((11, 2), 2808), ((11, 3), 72), ((12, 2), 468), ((12, 3), 6), ((13, 2), 36)]\nlargest normalized non-diagonal clique 15\nwitness [(24, 109), (34, 152), (47, 85), (412, 972), (425, 905), (435, 1069), (458, 1045), (459, 1046), (601, 323), (895, 589), (956, 1167), (966, 1210), (1310, 734), (0, 0), (1, 1)]\n",
+      "reference_sha256": "b7cee935c7be8e36fa07857bd6c44beddba1dc172c15ff854369dce3151ce907",
+      "reference_matched": true
+    },
+    {
+      "name": "doubling_identities",
+      "command": "python -B verify_odd_doubling_identities.py",
+      "exit_code": 0,
+      "reference": null,
+      "stdout": "four-site factorization: exact polynomial identity\nquartic after w=z^2: exact polynomial identity\n"
+    }
+  ],
+  "source_lean_scope": "separate receipt, not an original-target proof",
+  "whole_problem_solved": false,
+  "full_eighteen_site_case_solved": false,
+  "all_eight_runs_exit_zero": true
+}

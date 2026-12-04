@@ -84,3 +84,5 @@ Sixteenth checkpoint: TWELVE-SITE-CORE-CHECKPOINT.md records the twelve-site-cor
 Seventeenth checkpoint: CYCLIC-EXCLUSION-CHECKPOINT.md records all thirteen-endpoint cycles excluded, dyadic CM descent, finite-field slope rigidity and exact failed-generalization examples. Original and full eighteen-site case remain open.
 
 Eighteenth checkpoint: FOREST-AND-CONDUCTOR-CHECKPOINT.md saves path exclusion, cubic descent, finite-field cardinality certificates and lifted complex incidence bounds. The unrestricted target remains open.
+
+Checkpoint 19: [DISCONNECTED-FORESTS-AND-REDRAWINGS.md](DISCONNECTED-FORESTS-AND-REDRAWINGS.md). All 76 connected thirteen-endpoint diameter trees are excluded. Of 251 disconnected patterns, 32 distinct patterns are excluded by the (2,11) and empty-rank results; 219 remain under these filters. A two-factor geometric redrawing proves the global bound for two distinct used squared-length classes over any real subfield. Rational-angle sets satisfy the bound for n>=924. Eight partial Lean sources have now passed, including three new redrawing lemmas. The unrestricted target and full n18 remain open.
