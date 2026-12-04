@@ -215,7 +215,7 @@ private theorem primitive_tsum_bound
       rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 25 / 16),
         ENNReal.ofReal_sum_of_nonneg (fun m _ => hv m)]
     _ ≤ ENNReal.ofReal (25 / 16 : ℝ) * ∑' m : ℕ, ENNReal.ofReal (v m) :=
-      mul_le_mul_of_nonneg_left (ENNReal.sum_le_tsum (Finset.range N)) (zero_le _)
+      mul_le_mul_of_nonneg_left (ENNReal.sum_le_tsum (Finset.range N)) zero_le
 
 private def hasSquareParent (m : ℕ) : Prop :=
   ∃ p : ℕ, p.Prime ∧ p ∣ m ∧ 3 * m + 1 = (p - 1) ^ 2
