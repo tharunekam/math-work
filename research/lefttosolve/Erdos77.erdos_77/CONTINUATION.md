@@ -175,3 +175,7 @@ Read [ImplicationClosure.md](ImplicationClosure.md). Simultaneous pin compatibil
 ## Successor run: verified short-core exception theorem
 
 Pinned run 47414498016 passed all four modules with 17 declaration audits, including all six ShortCore audits. Promoted unchanged source SHA-256 eb6f1027055943dff9ec68ae34a5e392b2f4716cdc0c70bc250922f405125cb5 and archived [the actual compiler receipt](HostedHelperCheck.run47414498016.json). There are now 26 verified helper records. The SCC completeness, conditional long census and exact implication compression are written proofs beyond the kernel receipt. Parent remains IN_PROGRESS with two holes and no official verdict or submission.
+
+## Successor run: localized SCC charge and compatible killer transversals
+
+Read [KillerTransversal.md](KillerTransversal.md). Charge only self-complementary SCC variables rather than entire unsatisfiable short components; exact contradiction-path hitting test and compatible killer independent-transversal equivalence give the new gate (65), with greedy and m>=8D local-lemma certificates. The new KillerClosure draft is pending pinned verification; all 26 prior helper records are unchanged. No asymptotic bound or parent solution.
