@@ -23,7 +23,9 @@ theorem complex_step
       ‖a * z₁ + b * z₂ + c * z₃ + h‖
           ≤ ‖a * z₁ + b * z₂ + c * z₃‖ + ‖h‖ := norm_add_le _ _
       _ ≤ (‖a * z₁ + b * z₂‖ + ‖c * z₃‖) + ‖h‖ :=
-        add_le_add_right (norm_add_le _ _) _
+        by
+          have htri := norm_add_le (a * z₁ + b * z₂) (c * z₃)
+          linarith
       _ ≤ ((‖a * z₁‖ + ‖b * z₂‖) + ‖c * z₃‖) + ‖h‖ :=
         by
           have htri := norm_add_le (a * z₁) (b * z₂)
@@ -168,5 +170,7 @@ theorem numerical_margin (a η ρ : ℝ)
     apply (div_le_iff₀ hρ).2
     nlinarith
   linarith
+
+end
 
 end WastlundReverseBarrier
