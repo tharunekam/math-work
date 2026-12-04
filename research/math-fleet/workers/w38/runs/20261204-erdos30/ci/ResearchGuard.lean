@@ -2,6 +2,7 @@ import CubicPsdTools
 import FiniteSidonChecks
 import SingerCompression
 import InvolutionCubicOrbit
+import DisplacementPlateau
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -38,3 +39,8 @@ import InvolutionCubicOrbit
 #print axioms W38.SingerCompression.no_six_mark_window
 
 #print axioms Erdos30Lower.involution_commuting_with_order_three_not_conjugate
+
+#print axioms Erdos30Lower.unitDropOrZero_of_stationary_only_zero
+#print axioms Erdos30Lower.unitDropOrZero_antitone_add
+#print axioms Erdos30Lower.unitDropOrZero_antitone
+#print axioms Erdos30Lower.unitDropOrZero_shape

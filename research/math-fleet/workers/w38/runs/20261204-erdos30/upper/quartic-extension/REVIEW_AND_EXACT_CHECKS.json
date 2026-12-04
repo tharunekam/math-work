@@ -1,0 +1,65 @@
+{
+  "reviewed_at": "2026-12-04T20:47:44Z",
+  "scope": "Ordinary mathematical argument and exact finite diagnostics. Not Lean verification of the full model or the root.",
+  "source_sha256": {
+    "nonnegative-quartic-extension.md": "f289f21d7690b1203a22f5952d0c01006a52e11030ada105b3bb4f8cc9974be5",
+    "verify_quartic_extension.py": "747f7fd3ae7f8ae8659b5f659435ddb80ba448c604bf9482d38326f5d6cb2f9a",
+    "quartic_extension_results.json": "10eae880aa58b167bc76e76afb0364aa5f2969627423ab4be90f415f9217804b",
+    "variable-count-pair-law-and-fourth-tails.md": "e293b9bfb72103b8230be7cfb28a94735dde7ee0e84a7ac0b34eea00c8589380",
+    "verify_variable_count_pair_law.py": "61ff4354e2696c5bacac298a2ba920719abe13de9ea68bd572cb706ece6252ea",
+    "variable_count_pair_law_results.json": "d680124f9339547dca2e92c9be127edf1b4af8e75083bdeb5a11d163bc2de97b",
+    "quartic-margin-repair-residual-bound.md": "296f0dd0387657efc032c086d3597eb40ec158077eb021bf0c60e5d2e9dfa25b",
+    "verify_quartic_repair_residual.py": "d945990f0a49b7a485e376a15d8e5169959cf524ac55d3b8054dfaac489e76ab",
+    "quartic_repair_residual_results.json": "bb37335b85c83438319e144fa7ee63ac6a42e9ff5866383d60d8a4175e6da1ed"
+  },
+  "findings": {
+    "common_quartic_extension": "Independently checked R4 contractions and exact sup norm15/(N-3), AAAB/AABB compatibility, invariant AP-zero margin subspace, Neumann inverse15/(N-183), discrepancy180p^4 and positivity forN>=100000,p<=1/64.",
+    "local_atoms": "All five inclusion-exclusion lower bounds for numbers of selected sites verified, including AP triples whose containing fourth moments vanish.",
+    "variable_pair_law": "Independently derived same-block alpha=7a/8 and cross-block beta terms, both exact color kernels, lower gapn beta0, capacity slack and preservation of moments through degree3 under tail changes.",
+    "residual_bound": "Independently checked colored coface identity, l1 bound4(n-2)||f||^2, pure-face contraction multiplicities3/2,1,1/4, mixed AAAB and AABB contractions, total1024M plus masking280M and Neumann inflation2;2608M<4096M."
+  },
+  "remaining": "Global positive semidefiniteness of the full pair moment matrix, including baseline collision deletion and Schur effects, is not established.",
+  "root_rerun_receipt": {
+    "recorded_at": "2026-12-04T20:44:50.120577+00:00",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "checks": [
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/scratch/37814e3a7d5e/erdos30-conditional-psd/verify_quartic_extension.py"
+        ],
+        "exit_status": 0,
+        "stderr": "",
+        "stdout_sha256": "10eae880aa58b167bc76e76afb0364aa5f2969627423ab4be90f415f9217804b",
+        "archived_stdout_sha256": "10eae880aa58b167bc76e76afb0364aa5f2969627423ab4be90f415f9217804b",
+        "source_sha256": "747f7fd3ae7f8ae8659b5f659435ddb80ba448c604bf9482d38326f5d6cb2f9a",
+        "structured_stdout_matches_archived": true
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/scratch/37814e3a7d5e/erdos30-conditional-psd/verify_variable_count_pair_law.py"
+        ],
+        "exit_status": 0,
+        "stderr": "",
+        "stdout_sha256": "d680124f9339547dca2e92c9be127edf1b4af8e75083bdeb5a11d163bc2de97b",
+        "archived_stdout_sha256": "d680124f9339547dca2e92c9be127edf1b4af8e75083bdeb5a11d163bc2de97b",
+        "source_sha256": "61ff4354e2696c5bacac298a2ba920719abe13de9ea68bd572cb706ece6252ea",
+        "structured_stdout_matches_archived": true
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/scratch/37814e3a7d5e/erdos30-conditional-psd/verify_quartic_repair_residual.py"
+        ],
+        "exit_status": 0,
+        "stderr": "",
+        "stdout_sha256": "bb37335b85c83438319e144fa7ee63ac6a42e9ff5866383d60d8a4175e6da1ed",
+        "archived_stdout_sha256": "bb37335b85c83438319e144fa7ee63ac6a42e9ff5866383d60d8a4175e6da1ed",
+        "source_sha256": "d945990f0a49b7a485e376a15d8e5169959cf524ac55d3b8054dfaac489e76ab",
+        "structured_stdout_matches_archived": true
+      }
+    ]
+  },
+  "full_target_proved": false
+}

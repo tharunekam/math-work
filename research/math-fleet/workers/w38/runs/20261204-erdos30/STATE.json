@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T20:30:47Z",
+  "updated_at": "2026-12-04T20:47:44Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -29,7 +29,7 @@
     "lean": "4.33.1"
   },
   "remaining": [
-    "Upper: a full common fourth-moment array respecting all three pairings, forbidden supports, two color-cardinality identities, nonnegative entries and full pair PSD; or a different argument proving the exact subpolynomial upper bound.",
+    "Upper: establish global pair-Gram PSD for the completed common-four-support, nonnegative, exact-color-margin model; or derive a subpolynomial upper bound by another method. The ordinary local quartic extension and its bounded margin-repair cost are reviewed.",
     "Lower: settle the polynomially growing half-density Singer windows required by the sparse-puncture criterion, exploit its additional realization constraints, or develop another uniform all-N construction.",
     "Finish the exact root or a valid refutation before running the official OMA checker and creating any Erdos30 root submission."
   ],
@@ -58,15 +58,19 @@
     "pds_shift_endpoint": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/pds-shifts/pds-shift-endpoint-and-localization.md",
     "upper_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/research-review-20261204.json",
     "crop_realization": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/crop-realization.md",
-    "crop_realization_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/crop-realization-review.json"
+    "crop_realization_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/crop-realization-review.json",
+    "quartic_extension": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/nonnegative-quartic-extension.md",
+    "quartic_residual_bound": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/quartic-margin-repair-residual-bound.md",
+    "variable_count_pair_law": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/variable-count-pair-law-and-fourth-tails.md",
+    "singer1057_crop_gap": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer1057-crop-gap.md"
   },
   "latest_mathematical_progress": {
-    "result": "Exact forced deletion pattern and necessary-and-sufficient gap inequalities for consecutive crops, plus finite q16 fixed-parent obstruction. 32 previously kernel-checked research lemmas remain clean.",
-    "verification": "Root independently re-derived the crop theorem and reviewed its exact diagnostic; root independently reran the exact finite Singer/polarity diagnostic with byte-identical stdout. FFT results remain separate numerical diagnostics.",
-    "scope": "No full Erdos30 proof/disproof; no affine-uniform crop obstruction, full quartic PSD extension, or uniform all-N construction."
+    "result": "Reviewed ordinary common-support nonnegative quartic extension with exact color margins and bounded residual repair cost; variable-total pair law; exactq32 affine-family crop gap339vs342.",
+    "verification": "Three quartic exact diagnostics and theq32 exhaustive checker independently rerun by root with byte-identical stdout.32 earlier Lean lemmas checked;4 new general displacement lemmas submitted for checking.",
+    "scope": "No full Erdos30 proof/disproof, global quartic PSD proof, or uniform all-N lower construction."
   },
   "kernel_research": {
-    "status": "PASS_32_RESEARCH_THEOREMS",
+    "status": "PASS_32_WITH_4_NEW_LEMMAS_PENDING",
     "theorem_count": 32,
     "scope": "Quadratic perturbation, affine normalization, exact five-mark checks, finite Singer73 compression/window certificate, and elementary involution/cubic-orbit lemma.",
     "full_countermodel_checked": false,
@@ -108,7 +112,7 @@
       "clean_stdout_for_all_four_source_modules": true
     },
     "passed_theorem_count": 32,
-    "pending_theorem_count": 0,
+    "pending_theorem_count": 4,
     "latest_failed_run": {
       "run_id": 47414074131,
       "job_id": 145325029526,
@@ -117,6 +121,7 @@
       "exit_code": 1,
       "diagnostic": "Rat arithmetic is opaque to decide at this import boundary. Use the pinned Rat field instance and norm_num for the exact rational identity.",
       "axiom_audit_completed": false
-    }
+    },
+    "pending_source": "lower/DisplacementPlateau.lean"
   }
 }
