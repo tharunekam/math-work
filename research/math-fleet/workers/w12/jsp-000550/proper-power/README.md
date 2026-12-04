@@ -1,0 +1,42 @@
+# Effective global reduction for proper-power product ratios
+
+Scope: a new all-height bound for a subfamily of the original interval-LCM collision problem. This is not a solution of JSP-000550.
+
+Let P_k(n)=product_{i=1}^k (n+i), and lambda=lcm(1,...,k). If two length-k LCMs are equal, their product ratio P_k(m)/P_k(n)=b/a, in lowest positive terms, satisfies ab | lambda/k. Indeed the p-valuation of P/LCM is the sum over j>=1 of max(0, N_j-1), where N_j counts multiples of p^j in the interval. Counts in two length-k intervals differ by at most one; their difference is zero when p^j divides k, and both excesses vanish when p^j>k. Thus the absolute difference of defect valuations is at most floor(log_p k)-v_p(k). Coprimality of a,b gives the claimed divisor bound.
+
+## A global bound without a Jacobian computation
+
+Suppose k>=2, e>=2 divides k, and b/a=(u/v)^e with coprime positive integers u>v. It suffices to test prime divisors e of k. Define x=2n+k+1, y=2m+k+1 and
+F(T)=product_{i=1}^k(T-(k+1-2i)).
+Then F(x)=2^k P_k(n), and v^e F(y)=u^e F(x).
+
+Set d=k/e. Construct the unique monic H in Q[T] of degree d by successively matching coefficients of degrees k-1 through k-d in H^e and F. Each coefficient equation is triangular with coefficient e on the new unknown. Define R=F-H^e. R is nonzero (F has simple roots), and deg R=l<=k-d-1. Let h=k-d-l>=1, D be the least common multiple of coefficient denominators of H, and A=F' H-e F H'. A is nonzero: otherwise the rational function F/H^e has zero derivative and is constant; comparison of leading coefficients forces F=H^e.
+
+Choose an integer z>=2k so that the sum of absolute nonleading coefficients of H, weighted by z^{-i} for the coefficient i places below the lead, is <1/2; also require the analogous weighted sum for A to be strictly less than |lc(A)|. Such z exists by doubling. Put
+c=min(1-sum_{i>=1}|H_{d-i}| z^{-i}, (1-(k-1)/z)^d)>0,
+U=|lc(R)|+sum_{i>=1}|R_{l-i}| z^{-i}.
+For T>=z, H(T)>=c T^d and F(T)^(1/e)>=c T^d, the latter by bounding each factor of F below by T-(k-1). Also |R(T)|<=U T^l. Factoring the difference of e-th powers yields
+|F(T)^(1/e)-H(T)| <= U/(e c^(e-1) T^h).
+
+Choose integer cap>=z with (cap+1)^h > E=D(u+v)U/(e c^(e-1)); all these quantities and comparisons can be evaluated exactly over Q. If y>x>cap were integer centers satisfying the product equality, then
+|v H(y)-u H(x)| <= (u+v)U/(e c^(e-1) x^h) < 1/D.
+The quantity on the left is an integral multiple of 1/D, so is zero. Consequently F(y)/H(y)^e=F(x)/H(x)^e. But the derivative of F/H^e is A/H^(e+1), whose sign is constant and nonzero on [z,infinity) by the weighted-tail bound. Strict monotonicity contradicts y>x. Therefore every positive product equality with y>x has x<=cap. This is an effective bound, not a heuristic or a fixed search height. It works at every length for this subfamily; primitive ratios are not covered.
+
+## Exact classifications at twelve coefficients
+
+The exhaustive coefficient generator used ab | lambda/k and all prime divisors e of k, with a=v^e,b=u^e. For 3<=k<=30 it produces 54 distinct cases, each with an exact global cap. Twelve had caps at most 100,000,000 and were actually exhausted; the execution threshold is not a premise of the bound. For each allowed integer x of parity k+1 and x>=k+1, complete.py first applies necessary modular constraints and then exact binary search for y>x with parity k+1, using monotonicity of F on the domain. An independent C++ enumeration does not use modular pruning: it merges the increasing interval product sequences using exact integers and the recurrence P_k(n+1)=P_k(n)(n+k+1)/(n+1). Its output agrees with every terminal classification. See independent.log.
+
+The only three product equalities across those twelve equations have doubled centers (k,x,y)=(10,25,27),(16,19,21),(20,51,53), corresponding to zero-based starts (7,8),(1,2),(15,16). All overlap, so none is a counterexample; these are product equalities, not claims of actual LCM equality. The twelve coefficients and their global caps are in terminal-input.txt. This excludes all admissible proper-power ratios at k=9,10,15,16,20, and the ratio 8 at k=18; it does not exclude other ratios at those lengths.
+
+Forty-two bounded coefficient cases remain to be exhausted. All 22 length-seven ratios are primitive and the specialized rank/index or alternative global bound remains open. The unrestricted conjecture is not proved.
+
+## Reproduction
+
+Python 3.13.5, SymPy 1.14.0, NumPy 2.3.5, C++17 with Boost multiprecision.
+
+    python complete.py > result.json 2> run.log
+    g++ -O3 -std=c++17 independent.cpp -o independent
+    ./independent < terminal-input.txt > independent.log
+    python verify.py > verify.log
+
+verify.py uses independently implemented rational polynomial arithmetic and candidate generation, not the producer's functions. Exact result.json SHA256: 9be78c59c4e4e1ec499922a0e231d5fae11ee942f4f3c7f83c2202d3f24fe924. The raw output is regenerated by the first command; the full local archive (nine members, including result.json) has SHA256 1debb302b269d3413e2e6cf588bea9666387907e507a39cc6c14ed5b7c4c7183. Raw terminal logs and all sources are committed. No new Lean theorem, separate agent review, or prize acceptance is claimed.
