@@ -538,6 +538,12 @@ The latest immutable upstream audit at a1f8bb19faf044c6e2152b76c5a431646fd6ace0 
 
 `W19SharedHeightGraft.certificate` grafts an arbitrary common ternary prefix before an existing physical certificate with a shared opening, preserving legal turn order for all three clocks. A height-three winning fixed-record trace cannot have profiles X=P++[1,2,3,2,1], Y=P++[3,1,1,1] together, for any ternary P. The witness uses the actual original sequence, seven left cuts, six right cuts, and the existing dichotomy. Every binary prefix over heights one and two produces a profile pair missed by all four earlier analytic recognizers. This eliminates 2^n such distinct mixed pairs at each common-prefix length n. The global eight/seven threshold is still open.
 
+## Complete joint audit and explicit failure of all pointwise target quotients
+
+At immutable 88c3edd11ddaf18fe147262fb7b3b0a925707da4 all 1,121 worker Lean source and audit files matched their Git blobs exactly. The entire 562-module worker helper inventory loaded together, 2,052 named axiom traversals passed with the standard axioms only, both the checker and strict output audit exited zero, and the official comment-stripped source scan found zero forbidden code. This snapshot excludes the unfinished canonical target. Later modules retain their own receipts.
+
+A standalone checker independently decodes three nested physical words, including actual raw leaf increments, order and least common ancestors. For all 81 maps from the four original gap heights to three target heights, it verifies an explicit triangle in the height-quotiented 23432/1111 detector, with 20–31 actual leaves. The small JSON file stores all 81 witness words. An independent Lean theorem extends the vertex-dependent ternary-codebook obstruction to the verified clock-colored model. Neither projection supplies a genuine countergraph at the open height.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

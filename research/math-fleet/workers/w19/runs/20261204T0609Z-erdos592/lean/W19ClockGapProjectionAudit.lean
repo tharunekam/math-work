@@ -1,0 +1,4 @@
+import W19ClockGapProjection
+#print axioms W19ClockGapProjection.ClockCoded
+#print axioms W19ClockGapProjection.full
+#print axioms W19ClockGapProjection.full_of_support

@@ -5,6 +5,16 @@ OrdinalCardinalRamsey (ω^β) (ω^β) 3. The worker's status is IN_PROGRESS.
 Target.lean still has its two explicit research placeholders. No local helper
 receipt is an official checker result for the full target.
 
+## Ordered half-graphs and the first open exponent
+
+For all countable exponents β, in every universe, R(β) fails exactly when there exists a triangle-free graph on α = ω^β in which every full suborder S contains one induced infinite half-graph with two increasing, fully separated sides. Its image has type ω+ω. The cross edges satisfy aᵢ ∼ bⱼ exactly when i ≤ j. The theorem also holds locally on any prescribed S of type at least α under local triangle-freeness. [W19HereditaryOrderedLadder.ordered_iff](lean/W19HereditaryOrderedLadder.lean)
+
+For every countable ordinal α, all triangle-free graphs on α without an infinite half-graph have a full independent set exactly when α is zero or an omega power. On a decomposable α, a cut into two smaller blocks gives an explicit stable bipartite obstruction. [W19StableClassification.classification](lean/W19StableClassification.lean)
+
+At the first open exponent β = ω³, the 7/6 trace edge anchors pentagons over one full opposite set T inside the prescribed S. The same T contains an induced hexagon and an induced infinite half-graph. Actual such hereditary half-graph counterexamples exist unconditionally in the known negative classes B and E. [First-open anchored criterion](finite-model/W19FirstOpenHalfGraph.lean) · [Known negative examples](finite-model/W19WitnessNonvacuity.lean)
+
+The four-level first-run graph cannot be transferred by restricting the proper gap alphabet at each vertex to three codes. Such a recoding is bipartite even when codebooks vary by vertex. A different obstruction rules out applying a single height quotient directly to both target profiles. All 81 proposed quotients have reproducible physical triangles. The mixed fixed-record family X=P++[1,2,3,2,1], Y=P++[3,1,1,1] is excluded for every ternary common prefix P by physical shared-opening grafting. [Vertexwise recoding theorem](lean/W19TernaryGapProjection.lean) · [Mixed trace exclusion](finite-model/W19MixedTailResidual.lean)
+
 ## Current frontier for the three-term case
 
 The target asks for every countable β. The first open exponent is β = ω³, whose graph has order type ω^(ω³). A strictly stronger hypothesis on the graph can give an actual independent full copy there.
