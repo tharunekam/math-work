@@ -1,0 +1,88 @@
+name: W20 research Lean probe
+on:
+  push:
+    branches: [research/math-fleet/w20]
+    paths:
+      - research/math-fleet/workers/w20/verification/probe_request.json
+      - research/math-fleet/workers/w20/verification/probe.lean
+      - research/math-fleet/workers/w20/verification/probe_driver.py
+      - research/math-fleet/workers/w20/verification/driver.py
+      - research/math-fleet/workers/w20/verification/elan-init.sh
+      - .github/workflows/w20-lean-probe.yml
+permissions:
+  contents: read
+concurrency:
+  group: w20-research-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w20'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PACKET: research/math-fleet/workers/w20/verification
+    steps:
+      - name: Read this exact research source and request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w20/verification/
+            /.github/workflows/w20-lean-probe.yml
+      - name: Validate the research-only request
+        id: request
+        run: python3 -I "evidence/$PACKET/probe_driver.py" prepare --packet "evidence/$PACKET"
+      - name: Read the pinned unmodified canonical sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.request.outputs.checker_commit }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+      - name: Read the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.request.outputs.formal_commit }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results/bootstrap
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$PACKET/elan-init.sh" | sha256sum --check | tee results/bootstrap/installer-check.log
+          sh "evidence/$PACKET/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee results/bootstrap/installer.log
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee results/bootstrap/toolchain-install.log
+          "$HOME/.elan/bin/elan" --version | tee results/bootstrap/elan-version.log
+      - name: Compile research source in an isolated process
+        run: |
+          python3 -I "evidence/$PACKET/probe_driver.py" run \
+            --packet "evidence/$PACKET" \
+            --checker checker --formal formal --results results
+      - name: Preserve the complete research-only receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp evidence/.github/workflows/w20-lean-probe.yml results/workflow.yml
+          python3 -I "evidence/$PACKET/probe_driver.py" archive --results results --output probe-receipt.zip
+      - name: Upload research compiler output and source inventory
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w20-research-probe-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/
+            probe-receipt.zip
+          if-no-files-found: error
+          retention-days: 30
