@@ -3,7 +3,7 @@
   "worker": "w23",
   "run_id": "w23-20261204t0615z-autonomous",
   "observed_at": "2026-12-04 06:48:59 UTC",
-  "status": "SOURCES_ARCHIVED",
+  "status": "READY_FOR_STALE_PR_CLOSURE",
   "purpose": "Archive and close stale owned pull requests for exact steps already solved by other contributors; preserve all heads and original authorship. This is not a new proof or an upstream merge of these PRs.",
   "ownership_audit": "Agent operations, legacy control, and worker CLAIM/STATE files through w28 inspected; no matching active mathematical or cleanup claim for these three exact targets. The three w15-associated shutdown-retry PRs are excluded.",
   "prs": [
@@ -28,7 +28,28 @@
       ],
       "canonical_pr": 9416,
       "canonical_merge": "98c807aff512ff1b6e5147407c5f613366c41cfc",
-      "archive_path": "research/math-fleet/workers/w23/runs/20261204-stale-owned-prs/archive/Erdos933.erdos_933.variants.mahler.R1.H1.lean"
+      "archive_path": "research/math-fleet/workers/w23/runs/20261204-stale-owned-prs/archive/Erdos933.erdos_933.variants.mahler.R1.H1.lean",
+      "accepted_chain": {
+        "parent": {
+          "pr": 9416,
+          "merge": "98c807aff512ff1b6e5147407c5f613366c41cfc"
+        },
+        "children": [
+          {
+            "label": "H1",
+            "pr": 30299,
+            "merge": "ad1a2074a0d82a26431703bd7d32c51af9b4faf3",
+            "credit": "aliuyar1234"
+          },
+          {
+            "label": "H2",
+            "pr": 11047,
+            "merge": "65cb423d07d980f8fbdd33e4f19ee0d56fdd5b36",
+            "credit": "JamesSlash"
+          }
+        ]
+      },
+      "archive_commit": "67db5054cc947f207c1a4860b89486dbd9c1980e"
     },
     {
       "pr": 125172,
@@ -60,7 +81,28 @@
         "diff_index": "79afbded7817c",
         "hunk": "-0,0 +1,4703",
         "final_newline": true
-      }
+      },
+      "accepted_chain": {
+        "parent": {
+          "pr": 19282,
+          "merge": "4afbfb6e378881aac407fa7296660102f3f5c9fb"
+        },
+        "children": [
+          {
+            "label": "H1",
+            "pr": 19694,
+            "merge": "2f6d9210219998bda126e12954443ce88b1a5480",
+            "credit": "amp2600"
+          },
+          {
+            "label": "H2",
+            "pr": 28156,
+            "merge": "14f0569b85ae09292779b1ff6f444064b7155834",
+            "credit": "mattdorman"
+          }
+        ]
+      },
+      "archive_commit": "67db5054cc947f207c1a4860b89486dbd9c1980e"
     },
     {
       "pr": 124928,
@@ -81,7 +123,41 @@
       ],
       "canonical_pr": 4511,
       "canonical_merge": "0569aa3b5e6219eeccab85ff693a8a9560e637ae",
-      "archive_path": "research/math-fleet/workers/w23/runs/20261204-stale-owned-prs/archive/Erdos710.erdos_710.variants.lower_bound.R1.H1.lean"
+      "archive_path": "research/math-fleet/workers/w23/runs/20261204-stale-owned-prs/archive/Erdos710.erdos_710.variants.lower_bound.R1.H1.lean",
+      "accepted_chain": {
+        "parent": {
+          "pr": 4511,
+          "merge": "0569aa3b5e6219eeccab85ff693a8a9560e637ae"
+        },
+        "children": [
+          {
+            "label": "H2 proof",
+            "pr": 4539,
+            "merge": "59a9194559228daa930067da8c6e88bbfee18830"
+          },
+          {
+            "label": "H1 reduction",
+            "pr": 4551,
+            "merge": "1e8196654ccdaf03b8ccb27dc66792d9befe59f6",
+            "children": [
+              {
+                "label": "H1 volume proof",
+                "pr": 4699,
+                "merge": "fcf43bfd3ca1263e2b5fbf4f1e82b8f6312baa66"
+              },
+              {
+                "label": "H2 PNT proof",
+                "pr": 4645,
+                "merge": "a0e0da672500385114c752a4b3a4165f59f0008f"
+              }
+            ]
+          }
+        ],
+        "credits": [
+          "marcusbuffett"
+        ]
+      },
+      "archive_commit": "67db5054cc947f207c1a4860b89486dbd9c1980e"
     }
   ],
   "closure_conditions": [
@@ -96,5 +172,6 @@
     "generation": 1,
     "registry_commit": "f9e88d74e3c676e628d5b4c5138eb7c824bda176",
     "expires_at": "2026-12-04T08:19:19.093841Z"
-  }
+  },
+  "solved_evidence": "Independent PR audit confirmed all listed canonical PRs merged, each exact live leaf proved, and both Erdos710 reductions consume the listed H1/H2 definitions. Root independently checked the three live exact-target solved verdicts."
 }
