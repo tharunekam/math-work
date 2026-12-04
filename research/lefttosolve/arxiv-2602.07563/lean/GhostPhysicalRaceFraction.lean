@@ -21,8 +21,8 @@ theorem actual (k : ℕ) (b : C) (p : Finset (Edge R C)) (hp : p ∈ small k uni
       (a/(a+((Fintype.card R-k+(ghostColumns p).card:ℕ):ℝ))) •
       ∫ v, raw p (small k univ b) (family (k+1) univ) z v ∂boardLaw C a (fun _ : R => 1) := by
   classical
-  have hc := clockCount p hp.1.1 (hp.1.2.1.le.trans hfit.le)
-  rw [hp.1.2.1] at hc
+  have hc0 := clockCount p hp.1.1 (hp.1.2.1.le.trans hfit.le)
+  have hc := hc0.trans (congrArg (fun q : ℕ => Fintype.card R - q + (ghostColumns p).card) hp.1.2.1)
   have pos : 0 < Fintype.card (Outside (occupied p hp.1.1)) := by omega
   let r₀ := Classical.choice (Fintype.card_pos_iff.mp pos)
   have he := race (occupied p hp.1.1) (ghostUsed p hp.1.1) r₀ k b p hp

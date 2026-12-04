@@ -90,7 +90,6 @@ theorem zero {m c j : ℕ} (hm : j+1 ≤ m) (hc : j ≤ c) (b : Fin (c+1)) (z : 
   have rz : 0 < r := by change 0 < ((m-j:ℕ):ℝ); exact_mod_cast (show 0 < m-j by omega)
   change (∫ v,price H z 0 v ∂μ)=_
   rw [integral_congr_ae (hb.mono (fun _ hp => hp.1)),integral_sub hmixed
-    (levelIntegrable μ F H z hi 0),g0,subtractChance h r hh rz]
-  rfl
+    (levelIntegrable μ F H z hi 0),g0,subtractChance h r hh rz] <;> rfl
 
 end WastlundGhostStageRace
