@@ -23,12 +23,25 @@
     "current_input_commit": "62fa7f8ed96dd8af52fbb9c9f30e213411198e29",
     "current_proof_only_tree": "45e8213ebfeedbe32ae97414ff86c43912130759",
     "fresh_exact_head": {
-      "status": "REQUESTED_UNVERIFIED",
+      "status": "RUNNING",
       "submission_commit": "54e73b0708295d1f72c8c4c743fa682722f11e20",
       "canonical_checker_commit": "044b8e40312c6b36f7d326272a4656adf64f95ab",
       "proof_sha256": "7f15fb789fe713897efe6cf9533fe7684e1c26dacd120201ae76cea177a9a0be",
       "driver_sha256": "0d81a75eaae039f22e8dc325c1deb850fad81790727478ec45150fc212b27895",
-      "scope": "Actual committed clean fork checkout; unmodified canonical checker; original production 6 GiB/no-swap scope"
+      "scope": "Actual committed clean fork checkout; unmodified canonical checker; original production 6 GiB/no-swap scope",
+      "run": 47403877449,
+      "job": 145289175787,
+      "source_commit": "b08857fb0a814f501769d7980fe5364f63007829",
+      "observed_at": "2026-12-04 19:03:04 UTC",
+      "completed_setup": [
+        "packet_validation",
+        "canonical_checkout",
+        "exact_fork_checkout",
+        "formal_checkout",
+        "pinned_lean_installation"
+      ],
+      "running_step": "Run unmodified canonical lint and kernel checker on exact fork HEAD",
+      "official_verdict": null
     }
   },
   "independent_review_commit": "31c3b042a04e3ff12d81232d17de86ade17ae52c",
@@ -47,7 +60,7 @@
     "side_effect_observed": false,
     "remaining_action": "Originating authenticated Brave session create [batch] PR using the exact prepared body; root performing authorized fallback."
   },
-  "updated_at": "2026-12-04T18:55:45Z",
+  "updated_at": "2026-12-04 19:03:04 UTC",
   "pr_browser_attempts": [
     {
       "creation_clicks": 1,
@@ -69,7 +82,12 @@
         "result": "Page.navigate timed out after 10 seconds in existing and fresh tabs; fresh tab stayed about:blank",
         "creation_click": false
       },
-      "retry_owner": "root originating authenticated Brave context"
+      "retry_owner": "root originating authenticated Brave context",
+      "further_navigation": {
+        "result": "Reached exact fork branch via GitHub links, then Contribute → Open pull request. Compare GET reported This page is taking too long to load.",
+        "creation_click": false,
+        "total_creation_clicks": 1
+      }
     }
   ],
   "current_main_drift": {
