@@ -38,9 +38,12 @@ theorem isOpen_excluded (A : Set ℝ) {E : Set ℝ} (hE : IsClosed E) :
 theorem exists_finite_of_compact {A E : Set ℝ} {K : Set (ℝ × ℝ)} (hK : IsCompact K)
     (hE : IsClosed E) (h : K ⊆ excluded A E) :
     ∃ F : Set ℝ, F ⊆ A ∧ F.Finite ∧ K ⊆ excluded F E := by
-  exact hK.elim_finite_subcover_image (c := fun x : ℝ => {p | p.1 * x + p.2 ∉ E})
-    (fun _ _ => hE.isOpen_compl.preimage
-      ((continuous_fst.mul continuous_const).add continuous_snd)) h
+  let V (x : ℝ) : Set (ℝ × ℝ) := {p | p.1 * x + p.2 ∉ E}
+  have hV (x : ℝ) : IsOpen (V x) := by
+    have hc : Continuous (fun p : ℝ × ℝ => p.1 * x + p.2) :=
+      (continuous_fst.mul continuous_const).add continuous_snd
+    exact hE.isOpen_compl.preimage hc
+  exact hK.elim_finite_subcover_image (b := A) (c := V) (fun x _ => hV x) h
 
 theorem excludes_iff_finite {A E : Set ℝ} {K : Set (ℝ × ℝ)} (hK : IsCompact K)
     (hE : IsClosed E) :
@@ -78,7 +81,7 @@ theorem exists_robust_finite {A E : Set ℝ} {K : Set (ℝ × ℝ)} (hK : IsComp
     ∃ (F : Set ℝ) (δ η : ℝ), F ⊆ A ∧ F.Finite ∧ 0 < δ ∧ 0 < η ∧
       Metric.cthickening η K ⊆ excluded F (Metric.cthickening δ E) := by
   let U (r : Set.Ioi (0 : ℝ)) := excluded A (Metric.cthickening r.1 E)
-  letI : Nonempty (Set.Ioi (0 : ℝ)) := ⟨⟨1, zero_lt_one⟩⟩
+  let _ : Nonempty (Set.Ioi (0 : ℝ)) := ⟨⟨1, show (0 : ℝ) < 1 from zero_lt_one⟩⟩
   have hcover : K ⊆ ⋃ r, U r := by
     intro p hp
     obtain ⟨x, hx, hmiss⟩ := mem_iUnion₂.mp (h hp)
