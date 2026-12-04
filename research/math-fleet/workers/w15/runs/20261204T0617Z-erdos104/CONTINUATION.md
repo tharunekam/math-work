@@ -23,6 +23,10 @@ The bound extends to a mix of straight lines and unit circles; see mixed-support
 
 Also read finite-field-obstruction.md (the same real-algebraic incidence equation on two F_p lines has a constant fraction of n² circles) and dual-mixed-support-sampling.md (the number of original target circles witnessed by any dual subsample is at most linear in its size in a bounded-richness core). Both are specific obstructions, not no-go claims for every specialization or dual method.
 
+### Convex near-circle direction
+
+Read cubic-jet-obstruction.md first. The number of actual initial circles is one; distinct center velocities can satisfy quadratically many first-order incidence constraints. A 13-row real stress forces a positive radical residual for any attempted second-order extension at 11 indices, even with arbitrary tangential first velocities. The rank-eight minor classifies first-order directions. Its rigidity conclusion controls first center velocities for this particular contact pattern only. Unknown: higher-order splitting around moving angular configurations or a stress family forced by general dense configurations. Do not identify approximate or formal-jet incidence with actual rich circles.
+
 ## Ownership and runtime
 
 - Worker branch: `tharunekam/math-work:research/math-fleet/w15`.
