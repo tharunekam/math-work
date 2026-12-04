@@ -70,6 +70,59 @@ function replay(p){
  // raw triples with j=0 have extra double poles on their x row, so add those corrections first.
  const TA=axes.map(q=>{const [i,j]=grid[q];let v=tri[q];for(let k=0;k<24;k++)if(k!==q){let [x,y]=grid[k],c=0;if(x===i&&y!==j)c+=iv[M(y-j)];if(x===-i&&y!==-j)c-=iv[M(y+j)];if(c)v=sa(v,ss(dbl[k],-M(c*slope(x,y))));}return vector(v)});
  test("e7_origin_triple",[[vector(sm(sm(f0,f0),f0)),...axes.map(q=>D[q]),...TA,D[24]]],7);
+
+ // Full local Laurent triangular elimination for pole orders up to four.
+ // Every term key is [i,j,a,b], representing 1/((x-i)^a (y-j)^b).
+ function pm(u,v){let z=Array(5).fill(0);for(let i=0;i<5;i++)for(let j=0;i+j<5;j++)z[i+j]=M(z[i+j]+u[i]*v[j]);return z}
+ function pp(u,k){let v=[1,0,0,0,0];for(let i=0;i<k;i++)v=pm(v,u);return v}
+ function pinv(u){assert(u[0]!==0,"local unit");let v=[iv[u[0]],0,0,0,0];for(let n=1;n<5;n++){let s=0;for(let i=1;i<=n;i++)s=M(s+u[i]*v[n-i]);v[n]=M(-s*v[0]);}return v}
+ function fpoly(u){let v=[1,0,0,0,0];for(let i=-3;i<=3;i++){let x=u.slice();x[0]=M(x[0]-i);v=pm(v,x)}return v}
+ const jets=grid.slice(0,24).map(([i,j])=>{let u=[M(i),1,0,0,0],v=[M(j),0,0,0,0],target=fpoly(u).map(x=>M(r*x));for(let n=1;n<5;n++)v[n]=M((target[n]-fpoly(v)[n])*iv[deriv(j)]);assert(JSON.stringify(fpoly(v))===JSON.stringify(target),"local curve");assert(v[1]===slope(i,j),"local tangent");return v;});
+ const terms=new Map(),localcache=new Map(),vcache=new Map();
+ function term(i,j,a,b){let key=[i,j,a,b].join(",");if(!terms.has(key))terms.set(key,[i,j,a,b]);return key}
+ function expr(key,c=1){return new Map([[key,M(c)]])}
+ function comb(u,v,c){let z=new Map(u);for(let [k,w] of v){let b=M((z.get(k)||0)+c*w);if(b)z.set(k,b);else z.delete(k)}return z}
+ function local(key,q,k){let cachekey=key+"/"+q;if(!localcache.has(cachekey)){let [i,j,a,b]=terms.get(key),[x,y]=grid[q],v=jets[q].slice();v[0]=M(v[0]-j);let u=[M(x-i),1,0,0,0],d=0;if(!u[0]){d+=a;u=[1,0,0,0,0]}if(!v[0]){d+=b;v=[...v.slice(1),0]}let c=d>=2?pm(pp(pinv(u),a),pp(pinv(v),b)):[0,0,0,0,0];localcache.set(cachekey,{d,c})}
+ let {d,c}=localcache.get(cachekey);return d>=k?c[d-k]:0;}
+ function coeff(u,q,k){let v=0;for(let [key,c] of u)v=M(v+c*local(key,q,k));return v}
+ const B=[null,null,[],[],[]];let localChecks=0;
+ for(let d=2;d<=4;d++){
+   for(let q=0;q<24;q++){
+     let [i,j]=grid[q],u=comb(expr(term(i,j,d-1,1)),expr(term(-i,-j,d-1,1)),d%2?-1:1);
+     for(let k=d-1;k>=2;k--)for(let v=0;v<24;v++)if(v!==q){let c=coeff(u,v,k);if(c)u=comb(u,B[k][v],-M(c*slope(...grid[v])))}
+     for(let v=0;v<24;v++)for(let k=2;k<=d;k++){if(v===q&&k<d)continue;assert(coeff(u,v,k)===(v===q?iv[slope(i,j)]:0),"normalized pole");localChecks++}
+     B[d][q]=u;
+   }
+   let u=expr(term(0,0,d,d));
+   for(let k=d;k>=2;k--)for(let v=0;v<24;v++){let c=coeff(u,v,k);if(c)u=comb(u,B[k][v],-M(c*slope(...grid[v])))}
+   for(let v=0;v<24;v++)for(let k=2;k<=d;k++){assert(coeff(u,v,k)===0,"origin isolation");localChecks++}
+   B[d][24]=u;
+ }
+ const XP=new Map(),YP=new Map();
+ function xp(i,a){let k=i+"/"+a;if(!XP.has(k))XP.set(k,a===0?one():a===1?X(i):sm(xp(i,a-1),xp(i,1)));return XP.get(k)}
+ function yp(j,b){let k=j+"/"+b;if(!YP.has(k))YP.set(k,b===0?one():b===1?Y(j):sm(yp(j,b-1),yp(j,1)));return YP.get(k)}
+ function vinf(u){let z=blank();for(let [key,c] of u){if(!vcache.has(key)){let [i,j,a,b]=terms.get(key);vcache.set(key,sm(xp(i,a),yp(j,b)))}z=sa(z,ss(vcache.get(key),c))}return vector(z)}
+ const BB=[null,null,...B.slice(2).map(x=>x.map(vinf))];
+ for(let q=0;q<25;q++)assert(JSON.stringify(BB[2][q])===JSON.stringify(D[q]),"two double constructions");
+ // Project to the cokernel of the normalized simple-pole contact matrix once.
+ // All the remaining exhaustive tests then have only two or three columns.
+ for(let e of [5,6]){
+   const n=7*(e-1),left=kernel(base.map(c=>c.slice(0,n)),n);
+   assert(left.length===n-19,"simple contact full rank");
+   const P=BB.slice(2).map(x=>x.map(c=>left.map(row=>dot(row,c.slice(0,n)))));
+   const tab={};
+   function check(name,list){let fails=[];for(let [i,extra] of list.entries())if(rank(extra[0].map((_,j)=>extra.map(c=>c[j])),extra.length)!==extra.length)fails.push(i);tab[name]={tested:list.length,failures:fails};}
+   if(e===5){
+      check("two_doubles",[...choose(25,2)].map(ix=>ix.map(i=>P[0][i])));
+      check("one_triple",P[1].map((v,i)=>[P[0][i],v]));
+   }else{
+      check("three_doubles",[...choose(25,3)].map(ix=>ix.map(i=>P[0][i])));
+      check("triple_and_double",P[1].flatMap((v,i)=>P[0].map((w,j)=>i===j?null:[P[0][i],v,w]).filter(Boolean)));
+      check("one_quadruple",P[2].map((v,i)=>[P[0][i],P[1][i],v]));
+   }
+   repeated["exact_e"+e]={localChecks,...tab};
+ }
+
  out.push({ratio,simple,repeated});
  }
  return {p,grid,mon,out};
