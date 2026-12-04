@@ -26,7 +26,7 @@ def fiberScalingEquiv (d : ℕ) (a b : K) (ha : a ≠ 0) :
     change (a⁻¹ * (y : K) + 1) ^ d + (a⁻¹ * (y : K)) ^ d = b
     have hs := difference_scale d a (a⁻¹ * (y : K))
     have hc : a * (a⁻¹ * (y : K)) = (y : K) := by
-      simp [← mul_assoc, ha]
+      simp [ha]
     rw [hc] at hs
     have hy : ((y : K) + a) ^ d + (y : K) ^ d = a ^ d * b := y.property
     exact mul_left_cancel₀ (pow_ne_zero d ha) (hs.symm.trans hy)
@@ -34,12 +34,12 @@ def fiberScalingEquiv (d : ℕ) (a b : K) (ha : a ≠ 0) :
     intro x
     apply Subtype.ext
     change a⁻¹ * (a * (x : K)) = (x : K)
-    simp [← mul_assoc, ha]
+    simp [ha]
   right_inv := by
     intro y
     apply Subtype.ext
     change a * (a⁻¹ * (y : K)) = (y : K)
-    simp [← mul_assoc, ha]
+    simp [ha]
 
 theorem ncard_differenceFiber_scale (d : ℕ) (a b : K) (ha : a ≠ 0) :
     (differenceFiber d a (a ^ d * b)).ncard =
@@ -51,7 +51,7 @@ theorem ncard_differenceFiber_normalize (d : ℕ) (a b : K) (ha : a ≠ 0) :
       (differenceFiber d (1 : K) ((a ^ d)⁻¹ * b)).ncard := by
   have h := ncard_differenceFiber_scale d a ((a ^ d)⁻¹ * b) ha
   have hc : a ^ d * ((a ^ d)⁻¹ * b) = b := by
-    simp [← mul_assoc, pow_ne_zero d ha]
+    simp [pow_ne_zero d ha]
   rw [hc] at h
   exact h
 

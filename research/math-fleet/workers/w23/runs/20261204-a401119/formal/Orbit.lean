@@ -83,7 +83,7 @@ theorem orbit_eq_of_mem {n d e : ℕ} (hn : 0 < n)
       _ = (2 ^ n * d) % (2 ^ n - 1) := by
         rw [Nat.sub_add_cancel (Nat.le_of_lt hjlt)]
       _ = d % (2 ^ n - 1) := by
-        simpa only [one_mul] using (power_period n).mul_right d
+        simpa only [Nat.ModEq, one_mul] using (power_period n).mul_right d
   simpa only [orbit_mod_base] using orbit_subset_of_mem hn hback
 
 theorem orbit_eq_or_disjoint {n d e : ℕ} (hn : 0 < n) :
