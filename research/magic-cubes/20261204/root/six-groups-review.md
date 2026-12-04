@@ -1,0 +1,11 @@
+# Review of the six generic pair groups for indices eight and nine
+
+The sources are `global_after6/six_generic_groups.md` and `six_generic_ranks.gp` with their raw transcript. The two moving configurations use signed row indices `(-8,1,2)` and `(9,1,-3)`. The claimed result is a full rank-two group for each of their three pair gaps over `Q(u)`, not an exclusion of all numerical completions.
+
+The cyclic-cover polynomial is formed in the correct cube class of the actual signed gap, including its rational leading coefficient. Each certificate checks squarefreeness, full degree after reduction, and good characteristic greater than three. The two regular-differential blocks use the same independently reviewed coefficient formula as the previous generic-rank proof. The elliptic unit-root characteristic-polynomial multiplicity is two at the displayed prime, so the rational rank is at most two. The two visible columns are independent by their previously certified numerical specializations.
+
+Saturation follows from those specializations without assuming that their entire numerical group has rank two. For the four marked-row pairs, the previously reviewed tables establish that the span of the specialized columns is saturated in the full numerical group. For the two low third gaps, the full numerical basis was already certified. If `nS = aP + bQ` held generically, good specialization would give the same identity in a saturated numerical span and force `n` to divide both `a` and `b`. Generic torsion then vanishes by injection into the torsion-free good characteristic-zero specialization. This rules out every generic division and proves the full basis statement.
+
+The finite four-root product searches in the same manifest have a different scope: the two exact full group products were searched only in their stated coefficient boxes. Their rank and saturation certificates do not extend those boxes. The paired-half calculation proves all 72 stated parent choices at all nondegenerate rational parameters by nonzero resultants with no rational residual root; it leaves other parent choices open.
+
+No root Lean verification or full nine-positive-distinct-cube solution follows from these results.

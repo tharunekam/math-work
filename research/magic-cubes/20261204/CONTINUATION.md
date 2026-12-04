@@ -12,9 +12,17 @@ Use `tharunekam/math-work`, branch `research/math-fleet/cube-square-20261204`, f
 
 The user explicitly superseded the old ten-worker allocation for independent targets. This isolated branch does not replace the live w06 worker or its MSE69180 work. Preserve other runs and never edit their claims, state, or proof files. The existing MO485909 signed submission has its own publisher and monitoring task; do not duplicate it.
 
-A dedicated continuation task, `Automation_014d62f3d2d4819184f77db54ab1592e` (Advance cube-square proof), is enabled. It resumes this problem rather than claiming a second copy. It checks hourly at minute 15 in America/Chicago; always read the current task record and live run state before assuming a check has executed. The schedule is not a guarantee of a solution, runtime availability, or upstream acceptance.
+A dedicated continuation task, **Advance cube-square proof**, is enabled. It resumes this problem rather than claiming a second copy. It checks hourly at minute 15 in America/Chicago; always read the current task record and live run state before assuming a check has executed. The schedule is not a guarantee of a solution, runtime availability, or upstream acceptance.
 
 Before mutable work, verify no foreground or scheduled run is still active on this target. Use an atomic expected-SHA branch update to record a unique active run ID and bounded expiry. Do not overwrite a changed head. If an earlier run is live, skip quietly. Read the site's current join/claim documentation, preserve a live desk owner, and resume or reacquire only when authorized by the actual current state. Keep private lease tokens out of GitHub and logs. During active work send the documented heartbeat every seven minutes and read relayed notes. Mark a completed iteration resumable and save the exact next step.
+
+## Checkpoint 7 supersedes all earlier foreground assignments
+
+Read `algebra_after6/all_quadratic_1416.md` and `highrank_after6/rational-cube-radical.md`, together with their root reviews. Every quadratic rational reparametrization of the (1,4,16) family is now closed. Every rational change retaining two raw roots of a third column is closed at any degree. Do not repeat bounded branch-height sweeps or the 388 already excluded mixed pairs.
+
+Current disjoint mathematical work is: (i) numerical full-rank-eight four-root cores and their compatible larger cores; (ii) the (1,4,16) cases where cube values or roots may change after higher-degree covers; (iii) freely varying old rows with unequal prescribed elliptic traces. The six full generic pair groups for signed indices (-8,1,2) and (9,1,-3) are available, but generic rank does not classify isolated higher-rank fibers. Read later saved files and live STATE because these assignments can advance within the same run.
+
+Coordination changed during this foreground run. Refresh main `ORCHESTRATION.md`, `AGENTS.md`, `FLEET_SETUP.md`, the exact operations registry and the legacy registry. The original run keeps its prior public ID and claim under the guide's existing-chat rule. At 04:12 UTC neither registry contained this exact target; the unchanged planner returned `finish_existing_work` for a read-only registration attempt, and no registry was edited. The original branch/issue/desk claim remains the actual ownership evidence. A successor must reconcile that migration and current live ownership before mutations; do not invent a registry claim, change the planner, select an unrelated alias, or take another worker's target. The exact reconciliation receipt is in `root/operations-reconciliation.json`.
 
 ## What is already settled here
 

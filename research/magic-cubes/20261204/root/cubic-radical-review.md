@@ -1,0 +1,19 @@
+# Independent review: two retained roots under an arbitrary rational base change
+
+Reviewed source: `highrank_after6/rational-cube-radical.md`, the three complete signed-index tables, the Python search, the independent PARI formal-series checker, and the full pair-group certificates in `algebra_after6`.
+
+The accepted statement concerns the moving (1,4,16) six-root configuration. If a proposed third column becomes rational after any rational change of parameter, and any two of its raw roots already lie in `Q(u)`, the column is old. This leaves configurations with at least two genuinely new roots, isolated numerical fibers, and other six-root configurations open.
+
+For each of the three possible retained pairs, the entire rational elliptic group has the two known columns as a saturated basis. Its degree norm is `h(m^2+n^2)` with `h = 15, 255, 240`. Thus the subsequent index enumeration includes every descending pair, not just a convenient subgroup.
+
+The remaining root is the cubic radical of `F = z_i^3 + d_ik`. If it lies in a rational function field above `Q(u)`, its smooth intermediate curve has genus zero. A nontrivial cyclic cubic radical consequently has exactly two geometric branch places; a split radical has none. The argument correctly uses only the weaker necessary condition of at most two. The case `F = 0` is impossible because it would give a nonconstant rational map to a constant Fermat elliptic curve.
+
+The pair's cubic cover and the weighted cubic cover are distinct: their branch counts differ. Their compositum has degree nine. Tame inertia in its exponent-three group is cyclic of order three, including at common branch points. The union bound therefore gives genera at most 4168, 6328 and 6058. The comparison map `p` on the constant elliptic curve has degree 2160 after pullback. The candidate map `q` has degree `9 h (m^2+n^2)`: one factor three comes from the Fermat-to-weighted elliptic isogeny and the other from the cover pullback.
+
+Outside the three fixed-flex fibers of `p` and the preimages of the at most two exceptional parameter places, every zero of `q - rho^a p` has multiplicity divisible by three. The exceptional set has at most `3 d(p) + 18` points. For a nonconstant difference map, the total ramification is `2g-2`; there are at most `g-1` nonexceptional zeros. Therefore its degree is at most `|B| + 3g - 3`, since degree is the number of zeros plus their ramification multiplicities. A nonzero constant map contributes degree zero. None is identically zero because that would force `F=0`. Summing the three degree norms and using `1 + rho + rho^2 = 0` yields the printed bounds 124, 10 and 10 on `m^2+n^2`.
+
+Pure directions have the missing cube in `Q(u^3)`. Their nontrivial branch places away from zero and infinity occur in triples, while the orders at zero and infinity are divisible by three. Such a radical cannot be dominated by a rational line unless it was already a cube up to a constant; a new constant cube root cannot lie in `Q(t)`. The old generic classification then applies.
+
+For the remaining 340 + 24 + 24 mixed signed indices, the saved tables give three distinct simple p-adic zeros each. The independent PARI implementation uses native elliptic multiplication and truncated formal series, rather than the Python mod-p-squared difference quotient. It verifies all 1164 derivatives, the prime and index coverage, final affine denominators and distinct residues. Good reduction and the final unit denominators make the relevant rational functions regular, so Hensel lifting certifies simple characteristic-zero branch points. Three such points contradict the genus-zero requirement regardless of the height or degree of a subsequent rational substitution.
+
+This review accepts the exact family theorem. It is an ordinary proof with independently checked finite certificates, not a Lean kernel result. It supplies neither a full nine-cube witness nor a global impossibility proof.

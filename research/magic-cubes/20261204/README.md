@@ -1,4 +1,4 @@
-# Nine distinct positive cubes: research checkpoint 5
+# Nine distinct positive cubes: research checkpoint 7
 
 **The full target remains unsolved in this work.** We have no nine-positive-distinct witness, no unrestricted impossibility proof, no root Lean acceptance, no root submission, and no upstream landing for this target. The auxiliary theorems below are complete within their stated scope; none is a solution of the original problem.
 
@@ -16,7 +16,22 @@ Exact target: `MagicSquares.exists_semi_magic_square_cubes`. Find a 3×3 array o
 
 The historical €1,000 and champagne offer is Main Enigma 3 in https://plus.maths.org/os/latestnews/may-aug10/magic/index . Present payment terms have not been reconfirmed. Boyer's source statement is also at https://www.primepuzzles.net/puzzles/puzz_412.htm .
 
-This branch preserves the separate w06/MSE69180 run and all other claims. The previously complete MO485909 proof remains in its existing signed publisher lane. Both of its exact file receipts were still queued, with no rejection or landing recorded, at the 2026-12-04 02:42 UTC read. That is separate from this unsolved cube problem; no competing submission was made.
+This branch preserves the separate w06/MSE69180 run and all other claims. The previously complete MO485909 proof remains in its existing signed publisher lane. Both of its exact file receipts were still queued, with no rejection or landing recorded, at the 2026-12-04 04:15 UTC read. That is separate from this unsolved cube problem; no competing submission was made.
+
+## Checkpoint 7: complete parameter-change results
+
+The moving (1,4,16) six-root family now has two further complete exclusions, with independent review and exact arithmetic:
+
+1. **Every quadratic rational reparametrization is excluded**, without a branch-height or scalar-twist bound. Full saturated pair groups, a Riemann–Hurwitz degree bound and simultaneous trace conditions reduce the problem to twelve explicit intersections. Exact old-section multiplicities and a good-reduction residual-divisor argument close all twelve. Read `algebra_after6/all_quadratic_1416.md` and `root/quadratic-family-review.md`. The root's separate scalar-arithmetic program reproduces every degree-two intersection and tangent calculation.
+2. **Any rational base change retaining two of the three new roots is excluded**, with no restriction on its degree or height. A genus-zero cubic radical would have at most two branch places. The full pair groups and a uniform ramification bound leave exactly 388 mixed signed indices; 1164 independently reproduced Hensel derivatives give three simple branch points for every one. Read `highrank_after6/rational-cube-radical.md` and `root/cubic-radical-review.md`.
+3. **All six pair groups for the moving signed-index families (-8,1,2) and (9,1,-3) are completely known over Q(u).** Each has free rank two with the two visible columns as a saturated basis. Read `global_after6/six_generic_groups.md` and `root/six-groups-review.md`. A numerical specialization can gain independent points.
+4. The exact full-product searches on the two stated rank-one-by-rank-two four-root rectangles exhaust 1,537,264,016 signed triples each in the stated boxes, with no marked-height condition. The separate 72 paired-half resultant equations exclude their specified parent choices at all nondegenerate rational parameters. Their finite coefficient/parent scopes remain explicit in `global_after6/full_product.md` and `half_sections.md`.
+
+The earlier bounded quadratic branch census through height 80 is independently reproduced in `algebra_after6/anti_branch_audit.*`; the uniform quadratic theorem is stronger and does not rely on treating that bound as exhaustive.
+
+**Current constructive work** uses numerical rank-eight four-root cores, unequal traces with freely chosen old rows, and higher-degree parameter changes in which the relevant roots genuinely move. These are active research, not completed root proofs. The exact candidate gate still has no full positive nine-distinct-root witness.
+
+The refreshed operations guide permits this existing foreground run to continue from its prior claim. A read-only attempt to register it in the new operations queue returned `finish_existing_work`, with no mutation; neither registry had a competing exact cube target. The unchanged planner and exact snapshots are bound in `root/operations-reconciliation.json`. Successors must reconcile the new registry and this prior claim before mutable work.
 
 ## Exact construction criterion
 
