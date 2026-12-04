@@ -18,7 +18,13 @@ with zipfile.ZipFile(f) as z:
  assert get('runtime-before')==get('runtime-after') and get('inputs-before')==get('inputs-after')
  gs=z.read('AuditGuard.lean').decode().splitlines();out=[json.loads(l) for l in z.read('axiom-audit.stdout.log').decode().splitlines() if l];assert all(l.get('severity')!='error' for l in out)
  assert any('cell t ((k : Int) - u) ≠ _root_.Ruliology.CellularAutomata.Rule30Jen.cell u ((k : Int) - u)' in l and 'Iff.rfl' in l for l in gs)
- reps=get('axiom-reports');assert len(reps)==len(req['declarations'])==len({d['nonce'] for d in reps})==5
+ expected_sets={
+  '511aaf91f6b79a31d93a08f5ce54b1d0ab00b84531a42431906b591bd288f78b':{'fixed_lag_band','all_late_past_hit','all_late_past_hamming'},
+  '6ffbbae5b8d4d43309ffbdc3345dbbb7f2fd37fa093f22b17681a79c15a25caa':{'fixed_lag_band','all_late_past_hit','all_late_past_hamming','visible_epoch_windows_distinct'},
+ }
+ expected=expected_sets[h(z.read('request.json'))]
+ assert {v.rsplit('.',1)[1] for v in r['checked_worker_declarations']}==expected
+ reps=get('axiom-reports');assert len(reps)==len(req['declarations'])==len({d['nonce'] for d in reps})==2+len(expected)
  for a,d in zip(reps,req['declarations']):
   assert a['type_guard_compiled'] and a['name']==d['name'] and a['expected_type']==d['expected_type']
   assert 'example : ('+d['expected_type']+') := @_root_.'+d['name'] in gs
@@ -36,6 +42,6 @@ with zipfile.ZipFile(f) as z:
   if n.endswith('.invocation.json'):
    inv=json.loads(z.read(n));assert inv['exit_code']==0 and not inv['timed_out'] and not inv['aggregate_rss_limit_hit'];exits+=1
    if n.startswith('dependency-') or n.startswith('sponsor-dep-'):compiled+=1
- deps=get('sponsor-import-closure');assert len(deps)==len({m['module'] for m in deps})
+ deps=get('sponsor-import-closure');assert len(deps)==len({m['module'] for m in deps})==25
  ret={'original_files':len(ns),'checked_manifest_entries':len(sums),'all_recorded_commands_passed':exits,'sponsor_source_modules':len(deps),'worker_modules':len(req['modules']),'worker_declarations':r['checked_worker_declarations'],'antecedents':r['checked_existing_sponsor_prerequisites'],'source_commit':commit,'sponsor_pin':r['sponsor_commit'],'lean_version':r['lean_version'],'zip_sha256':expected_hash,'same_site_guard_checked':True,'axioms':r['axiom_union'],'root_proved':False}
  print(json.dumps(ret))
