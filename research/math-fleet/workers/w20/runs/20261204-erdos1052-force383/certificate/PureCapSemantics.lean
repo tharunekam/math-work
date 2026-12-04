@@ -150,7 +150,10 @@ theorem pure_refined_product_bound (composite : ℕ → Bool)
           obtain ⟨listed, in_range⟩ := List.mem_filter.mp (selected hr)
           have bound := pure_price_bound composite N (exponent r) prices listed
             (of_decide_eq_true in_range)
-          simpa only [← repr hrE] using bound
+          calc
+            refinedCharge composite r = refinedCharge composite (2 ^ exponent r - 1) :=
+              congrArg (refinedCharge composite) (repr hrE)
+            _ ≤ (C (exponent r) : ℚ) / scale := bound
       _ = ∏ a ∈ A, (C a : ℚ) / scale := by
         dsimp [A]
         rw [Finset.prod_image injective]

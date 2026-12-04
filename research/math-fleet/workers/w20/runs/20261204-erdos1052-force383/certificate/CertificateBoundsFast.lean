@@ -52,7 +52,7 @@ private theorem list_all_true_of_forall {α : Type*} (f : α → Bool) (xs : Lis
       have head : f x = true := h x List.mem_cons_self
       have tail : xs.all f = true :=
         ih (fun y hy => h y (List.mem_cons_of_mem x hy))
-      simpa only [List.all_cons, head, tail]
+      simp only [List.all_cons, head, tail] <;> rfl
 
 /-- Validate only genuine sub-divisor transitions. A wrong extraction product
 causes rejection before any shorter transition list can be trusted. -/
@@ -87,7 +87,7 @@ theorem potentialChecksFast_implies (ps ds : List ℕ) (C B : ℕ → ℕ)
     have implication : 1 < d → C d * B (e / d) ≤ scale * B e :=
       of_decide_eq_true entry
     exact implication hd.1
-  simpa only [parts.2.1, transitions]
+  simp only [parts.2.1, transitions] <;> rfl
 
 theorem potentialChecksFast_sound (D : ℕ) (ps ds : List ℕ) (C B : ℕ → ℕ)
     (primes : ∀ p ∈ ps, p.Prime)

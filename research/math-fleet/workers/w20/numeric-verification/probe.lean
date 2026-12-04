@@ -1,7 +1,7 @@
 import Mathlib
 
-/- Numeric4: isolated separable and fast-DP per-leaf kernel checks.
-This is an arithmetic benchmark, not the target theorem. -/
+/- Numeric5: fixed Fast scalar soundness, representative per-leaf cases,
+then a concrete five-node recursive TieredFast computation. -/
 
 /- Component: certificate/CertificateCore.lean -/
 
@@ -565,7 +565,7 @@ private theorem list_all_true_of_forall {α : Type*} (f : α → Bool) (xs : Lis
       have head : f x = true := h x List.mem_cons_self
       have tail : xs.all f = true :=
         ih (fun y hy => h y (List.mem_cons_of_mem x hy))
-      simpa only [List.all_cons, head, tail]
+      simp only [List.all_cons, head, tail] <;> rfl
 
 /-- Validate only genuine sub-divisor transitions. A wrong extraction product
 causes rejection before any shorter transition list can be trusted. -/
@@ -600,7 +600,7 @@ theorem potentialChecksFast_implies (ps ds : List ℕ) (C B : ℕ → ℕ)
     have implication : 1 < d → C d * B (e / d) ≤ scale * B e :=
       of_decide_eq_true entry
     exact implication hd.1
-  simpa only [parts.2.1, transitions]
+  simp only [parts.2.1, transitions] <;> rfl
 
 theorem potentialChecksFast_sound (D : ℕ) (ps ds : List ℕ) (C B : ℕ → ℕ)
     (primes : ∀ p ∈ ps, p.Prime)
@@ -903,44 +903,76 @@ end W20CompositeOracle
 
 #print axioms W20CompositeOracle.isComposite_sound
 
+/- Executable prefix only; semantic proofs need the mathematical modules. -/
+
+/- UNCOMPILED COMPOSITION.
+Requires CertificateSeparable, CertificateBoundsFast, PacketLeafSemantics,
+SeparableLeafSemantics and StepSemantics. Existing executable definitions and
+Numeric4 are unchanged. -/
+
 namespace FleetCertificate
 
-def numeric4Leaf512 : State :=
+/-- Try the inexpensive separable token cover, then the shorter checked
+    sub-divisor dynamic program. -/
+def leafOKTieredFast (composite : ℕ → Bool) (s : State) : Bool :=
+  leafOKSeparable composite s || leafOKFast composite s
+
+/-- Optional recursive evaluator. A proof may instead compose children and leaf
+    certificates explicitly, avoiding unnecessary cap attempts at branch nodes. -/
+def searchTieredFast (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
+  close (leafOKTieredFast composite) (children composite) fuel s
+
+end FleetCertificate
+namespace FleetCertificate
+
+def numeric5Leaf512 : State :=
   ⟨[127, 8191, 786431, 2031103, 536866807, 588775423, 2147477503,
     2147483647, 77294501887], 220, 77294501888⟩
 
 /-- Actual no383 path [431,751,991,6143,8191,16381,131071].
     This leaf has a certified intrinsic separable obstruction in the research
     audit, so it exercises the checked DP fallback rather than only the easy tier. -/
-def numeric4Exception128 : State :=
+def numeric5Exception128 : State :=
   ⟨[131071, 16381, 6143, 991, 751, 431, 127], 82, 131072⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem numeric4_separable_leaf512 :
-    leafOKSeparable W20CompositeOracle.isComposite numeric4Leaf512 = true := by
+theorem numeric5_separable_leaf512 :
+    leafOKSeparable W20CompositeOracle.isComposite numeric5Leaf512 = true := by
   decide +kernel
-#print axioms numeric4_separable_leaf512
+#print axioms numeric5_separable_leaf512
 
 /-- Reuse the kernel-checked first tier; no second expensive evaluation is needed. -/
-theorem numeric4_tiered_leaf512 :
-    leafOKTiered W20CompositeOracle.isComposite numeric4Leaf512 = true := by
-  rw [leafOKTiered, numeric4_separable_leaf512]
+theorem numeric5_tiered_leaf512 :
+    leafOKTiered W20CompositeOracle.isComposite numeric5Leaf512 = true := by
+  rw [leafOKTiered, numeric5_separable_leaf512]
   rfl
-#print axioms numeric4_tiered_leaf512
+#print axioms numeric5_tiered_leaf512
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem numeric4_separable_exception :
-    leafOKSeparable W20CompositeOracle.isComposite numeric4Exception128 = false := by
+theorem numeric5_separable_exception :
+    leafOKSeparable W20CompositeOracle.isComposite numeric5Exception128 = false := by
   decide +kernel
-#print axioms numeric4_separable_exception
+#print axioms numeric5_separable_exception
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem numeric4_fast_exception :
-    leafOKFast W20CompositeOracle.isComposite numeric4Exception128 = true := by
+theorem numeric5_fast_exception :
+    leafOKFast W20CompositeOracle.isComposite numeric5Exception128 = true := by
   decide +kernel
-#print axioms numeric4_fast_exception
+#print axioms numeric5_fast_exception
+
+/-- The exact no383 path [563,1151,1523] has four children (2251,3967,
+    4603,6091), all terminal in the recorded search. This small entire subtree
+    exercises branch enumeration, the disjunctive leaf test, and fuel recursion. -/
+def numeric5Subtree : State := ⟨[1523, 1151, 563, 31], 38, 1524⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numeric5_five_node_subtree :
+    searchTieredFast W20CompositeOracle.isComposite 3 numeric5Subtree = true := by
+  decide +kernel
+#print axioms numeric5_five_node_subtree
 
 end FleetCertificate
