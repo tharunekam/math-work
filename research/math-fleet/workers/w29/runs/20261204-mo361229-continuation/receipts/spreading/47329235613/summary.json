@@ -1,0 +1,34 @@
+{
+  "source_commit": "de309979245177e688ebd3f0953765b69266ac55",
+  "source_sha256": "3b4aaa5e841fbc9ef6b085cd3760ab6ab9406bc1fd7135f55908653b83005f1b",
+  "run": 47329235613,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47329235613",
+  "compiler_exit_code": 1,
+  "compiler_seconds": 12.391,
+  "errors": [
+    {
+      "sev": "error",
+      "line": 699,
+      "msg": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun x => ↑p * x) a\nin the target expression\n  ↑p * a - ↑p * b = 0\n\nA : Type u_1\ninst✝¹ : CommRing A\ninst✝ : IsNoetherianRing A\nN : ℕ\nhN : N ≠ 0\nhann : ∀ x ∈ integerTorsion A, ↑N * x = 0\np : ℕ\nhp : Nat.Prime p\nhpd : ¬p ∣ N\na b : A\nhab : (fun x => ↑p * x) a = (fun x => ↑p * x) b\nx : A := a - b\n⊢ ↑p * a - ↑p * b = 0"
+    },
+    {
+      "sev": "error",
+      "line": 731,
+      "msg": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun x => (Ideal.Quotient.mk (Ideal.span {↑p})) h * x) ((Ideal.Quotient.mk (Ideal.span {↑p})) x)\nin the target expression\n  (Ideal.Quotient.mk I) h * (Ideal.Quotient.mk I) x - (Ideal.Quotient.mk I) h * (Ideal.Quotient.mk I) y = 0\n\nA : Type u_1\ninst✝¹ : CommRing A\ninst✝ : IsNoetherianRing A\nh : A\nreg : Function.Injective fun x => h * x\nJ : Ideal A := Ideal.span {h}\nq : A →+* A ⧸ J := Ideal.Quotient.mk J\nN : ℕ\nhN : N ≠ 0\nhgood : ∀ (p : ℕ), Nat.Prime p → ¬p ∣ N → Function.Injective fun x => ↑p * x\np : ℕ\nhp : Nat.Prime p\nhpd : ¬p ∣ N\nI : Ideal A := Ideal.span {↑p}\nx y : A\nhab :\n  (fun x => (Ideal.Quotient.mk (Ideal.span {↑p})) h * x) ((Ideal.Quotient.mk (Ideal.span {↑p})) x) =\n    (fun x => (Ideal.Quotient.mk (Ideal.span {↑p})) h * x) ((Ideal.Quotient.mk (Ideal.span {↑p})) y)\n⊢ (Ideal.Quotient.mk I) h * (Ideal.Quotient.mk I) x - (Ideal.Quotient.mk I) h * (Ideal.Quotient.mk I) y = 0"
+    },
+    {
+      "sev": "error",
+      "line": 741,
+      "msg": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  h * (x - y)\nin the target expression\n  (fun x => h * x) (x - y) = (fun x => h * x) (↑p * v)\n\nA : Type u_1\ninst✝¹ : CommRing A\ninst✝ : IsNoetherianRing A\nh : A\nreg : Function.Injective fun x => h * x\nJ : Ideal A := ⋯\nq : A →+* A ⧸ J := ⋯\nN : ℕ\nhN : N ≠ 0\nhgood : ∀ (p : ℕ), Nat.Prime p → ¬p ∣ N → Function.Injective fun x => ↑p * x\np : ℕ\nhp : Nat.Prime p\nhpd : ¬p ∣ N\nI : Ideal A := ⋯\nx y : A\nhab :\n  (fun x => (Ideal.Quotient.mk (Ideal.span {↑p})) h * x) ((Ideal.Quotient.mk (Ideal.span {↑p})) x) =\n    (fun x => (Ideal.Quotient.mk (Ideal.span {↑p})) h * x) ((Ideal.Quotient.mk (Ideal.span {↑p})) y)\nhm : h * (x - y) ∈ I\nt : A\nht : h * (x - y) = ↑p * t\nht0 : q t = 0\nv : A\nhv : t = h * v\n⊢ (fun x => h * x) (x - y) = (fun x => h * x) (↑p * v)"
+    }
+  ],
+  "warnings": 0,
+  "axiom_reports": [
+    "'ProfiniteDomain.Reducedness.integer_torsion_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.Reducedness.integer_regular_away' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.Reducedness.regular_element_spreads' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+  ],
+  "receipt_zip_sha256": "7bf691a664a0b6632f620cc0d418ed48ddbd50952de3e3996b249c07dbadf00a",
+  "receipt_zip_bytes": 37425,
+  "scope": "Canonical-import research check; not a verdict for OMA.solution."
+}
