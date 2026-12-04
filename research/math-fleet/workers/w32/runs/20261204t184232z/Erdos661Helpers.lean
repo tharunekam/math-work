@@ -1,6 +1,7 @@
 import FormalConjectures.ErdosProblems.«661»
 import Mathlib.Combinatorics.Additive.CauchyDavenport
 import Mathlib.Data.Nat.Squarefree
+import Mathlib.Data.Nat.Sqrt
 import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -4622,5 +4623,100 @@ theorem minimalCrossDistances_18_le_8 :
     eightSpectrumLeft eightSpectrumRight ha.ge hb.ge hab
   rw [hpal] at h
   exact h.trans (by decide)
+
+end Fleet661
+
+namespace Fleet661
+
+/-- An integer square grid rotated through 45 degrees; shifting by one flips its color. -/
+def rotatedGridPoint (s : ℤ) (p : ℕ × ℕ) : ℤ × ℤ :=
+  ((p.1 : ℤ) + (p.2 : ℤ) + s, (p.1 : ℤ) - (p.2 : ℤ))
+
+def rotatedGrid (m : ℕ) (s : ℤ) : Finset (ℤ × ℤ) :=
+  ((Finset.range (m + 1)) ×ˢ (Finset.range (m + 1))).image (rotatedGridPoint s)
+
+lemma rotatedGridPoint_injective (s : ℤ) : Function.Injective (rotatedGridPoint s) := by
+  rintro ⟨a,b⟩ ⟨c,d⟩ he
+  have hx := congrArg Prod.fst he
+  have hy := congrArg Prod.snd he
+  change (a : ℤ) + b + s = (c : ℤ) + d + s at hx
+  change (a : ℤ) - b = (c : ℤ) - d at hy
+  exact Prod.ext (by omega) (by omega)
+
+theorem rotatedGrid_card (m : ℕ) (s : ℤ) : (rotatedGrid m s).card = (m+1)^2 := by
+  rw [rotatedGrid, Finset.card_image_of_injective _ (rotatedGridPoint_injective s),
+    Finset.card_product, Finset.card_range]
+  ring
+
+theorem rotatedGrid_disjoint (m : ℕ) : Disjoint (rotatedGrid m 0) (rotatedGrid m 1) := by
+  apply Finset.disjoint_left.mpr
+  intro z hz0 hz1
+  obtain ⟨⟨a,b⟩, _, rfl⟩ := Finset.mem_image.mp hz0
+  obtain ⟨⟨c,d⟩, _, he⟩ := Finset.mem_image.mp hz1
+  have hx := congrArg Prod.fst he
+  have hy := congrArg Prod.snd he
+  change (c : ℤ) + d + 1 = (a : ℤ) + b + 0 at hx
+  change (c : ℤ) - d = (a : ℤ) - b at hy
+  omega
+
+/-- Count the represented integers, not their representations, in an explicit interval. -/
+noncomputable def oddGaussianNormsUpTo (X : ℤ) : Finset ℤ := by
+  classical
+  exact (Finset.Icc 0 X).filter fun t => t % 4 = 1 ∧ ∃ x y : ℤ, t = x^2 + y^2
+
+lemma twice_mul_pred_multiple_four (u : ℤ) : ∃ k : ℤ, 2*u*(u-1) = 4*k := by
+  by_cases he : u % 2 = 0
+  · obtain ⟨v,hv⟩ : ∃ v : ℤ, u = 2*v := ⟨u/2, by omega⟩
+    exact ⟨v*(u-1), by rw [hv]; ring⟩
+  · obtain ⟨v,hv⟩ : ∃ v : ℤ, u = 2*v+1 := ⟨u/2, by omega⟩
+    exact ⟨u*v, by rw [hv]; ring⟩
+
+theorem rotatedGrid_palette_subset (m : ℕ) :
+    integerCrossPalette (rotatedGrid m 0) (rotatedGrid m 1) ⊆
+      oddGaussianNormsUpTo ((2*(m : ℤ)+1)^2) := by
+  classical
+  intro t ht
+  obtain ⟨⟨p,q⟩, hpq, rfl⟩ := Finset.mem_image.mp ht
+  obtain ⟨hp,hq⟩ := Finset.mem_product.mp hpq
+  obtain ⟨⟨a,b⟩, hab, rfl⟩ := Finset.mem_image.mp hp
+  obtain ⟨⟨c,d⟩, hcd, rfl⟩ := Finset.mem_image.mp hq
+  obtain ⟨ha,hb⟩ := Finset.mem_product.mp hab
+  obtain ⟨hc,hd⟩ := Finset.mem_product.mp hcd
+  simp only [Finset.mem_range] at ha hb hc hd
+  let u : ℤ := (a : ℤ) - c
+  let v : ℤ := (b : ℤ) - d
+  have hu : -(m : ℤ) ≤ u ∧ u ≤ (m : ℤ) := by dsimp [u]; omega
+  have hv : -(m : ℤ) ≤ v ∧ v ≤ (m : ℤ) := by dsimp [v]; omega
+  have hval : integerSquaredDelta (rotatedGridPoint 0 (a,b)) (rotatedGridPoint 1 (c,d)) =
+      (u+v-1)^2+(u-v)^2 := by dsimp [integerSquaredDelta,rotatedGridPoint,u,v]; ring
+  have hpoly : (u+v-1)^2+(u-v)^2 = 2*u*(u-1)+2*v*(v-1)+1 := by ring
+  obtain ⟨j,hj⟩ := twice_mul_pred_multiple_four u
+  obtain ⟨k,hk⟩ := twice_mul_pred_multiple_four v
+  change integerSquaredDelta (rotatedGridPoint 0 (a,b)) (rotatedGridPoint 1 (c,d)) ∈ _
+  rw [hval]
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_Icc.mpr ⟨by positivity, ?_⟩, ?_, u+v-1, u-v, rfl⟩
+  · have hu' := mul_nonneg (show 0 ≤ (m : ℤ)+u by omega)
+        (show 0 ≤ (m : ℤ)+1-u by omega)
+    have hv' := mul_nonneg (show 0 ≤ (m : ℤ)+v by omega)
+        (show 0 ≤ (m : ℤ)+1-v by omega)
+    nlinarith
+  · rw [hpoly,hj,hk]
+    omega
+
+/-- Construct disjoint configurations at every cardinality from the count of distinct
+odd sums of two integer squares through the explicit threshold (2 floor(sqrt(n-1))+1)^2. -/
+theorem minimalCrossDistances_le_oddGaussianNorms (n : ℕ) :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n ≤
+      (oddGaussianNormsUpTo ((2*(((n-1).sqrt : ℕ) : ℤ)+1)^2)).card := by
+  let m := (n-1).sqrt
+  have hn : n ≤ (m+1)^2 := by
+    have h := Nat.succ_le_succ_sqrt' (n-1)
+    change n ≤ ((n-1).sqrt+1)^2
+    omega
+  have h0 : n ≤ (rotatedGrid m 0).card := (rotatedGrid_card m 0).symm ▸ hn
+  have h1 : n ≤ (rotatedGrid m 1).card := (rotatedGrid_card m 1).symm ▸ hn
+  exact (minimalCrossDistances_le_integerCrossPalette n _ _ h0 h1
+    (rotatedGrid_disjoint m)).trans (Finset.card_le_card (rotatedGrid_palette_subset m))
 
 end Fleet661

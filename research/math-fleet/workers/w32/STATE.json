@@ -4,15 +4,15 @@
   "branch": "research/math-fleet/w32",
   "target": "Erdos661.erdos_661",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T22:43:28Z",
+  "updated_at": "2026-12-04T22:47:25Z",
   "run_id": "lts-w32-20261204",
   "packet": "research/math-fleet/workers/w32/runs/20261204t184232z",
   "pr": null,
   "full_root_accepted": false,
   "pending_root_holes": 1,
   "helper_source_holes": 0,
-  "helper_kernel_status": "VERIFIED_CLEAN_259_DECLARATIONS_ZERO_ERRORS_ZERO_WARNINGS",
-  "candidate_helper": "Kernel-verified general integer-to-real palette transfer and actual 16-point / 18-point upper witnesses.",
+  "helper_kernel_status": "VERIFIED_259_NEW_268_SOURCE_UNDER_TEST",
+  "candidate_helper": "For every cardinality n, explicit disjoint rotated grids bounded by the distinct odd Gaussian norms up to (2 floor(sqrt(n-1))+1)^2.",
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "next_step": "Find an actual all-cardinality little-o construction beyond the verified finite seeds. The small Gaussian radix recurrence reaches the classical order only. Continue mixed radix and mixed-signature actual-representation research; exact root remains open.",
@@ -25,7 +25,17 @@
   "helper_verified_declarations": 259,
   "helper_linter_warnings": 0,
   "helper_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/checks/run-47438727944/research-receipt.json",
-  "helper_pending_declarations": [],
+  "helper_pending_declarations": [
+    "Fleet661.rotatedGridPoint",
+    "Fleet661.rotatedGrid",
+    "Fleet661.rotatedGridPoint_injective",
+    "Fleet661.rotatedGrid_card",
+    "Fleet661.rotatedGrid_disjoint",
+    "Fleet661.oddGaussianNormsUpTo",
+    "Fleet661.twice_mul_pred_multiple_four",
+    "Fleet661.rotatedGrid_palette_subset",
+    "Fleet661.minimalCrossDistances_le_oddGaussianNorms"
+  ],
   "ordinary_results": {
     "weighted_palette_transport": "PROVED_AND_INDEPENDENTLY_REVIEWED_NOT_LEAN_VERIFIED",
     "arbitrary_correlated_squarefree_CRT": "KERNEL_VERIFIED_AS_PART_OF_ALL_MODULUS_THEOREM",
@@ -88,9 +98,9 @@
     "mixed_growing_degree_coefficients": "EXPONENTIAL_FOR_COVERED_RESIDUE_LIMIT_FAMILIES_NO_UNIFORM_ONSET"
   },
   "last_rejected_run": "https://github.com/tharunekam/math-work/actions/runs/47428390630",
-  "helper_candidate_commit": "e9ffbe5ee03e54d5b65ba953a22e3b713bebd6a7",
-  "helper_candidate_run": "https://github.com/tharunekam/math-work/actions/runs/47438727944",
+  "helper_candidate_commit": null,
+  "helper_candidate_run": null,
   "helper_verified_source_sha256": "f3bd4a216c83462a1cfaa0dab267aa32b9c457c573a34916fa92ca26e56dfca8",
-  "helper_candidate_declarations": 259,
-  "helper_candidate_main_theorem": "Fleet661.minimalCrossDistances_18_le_8"
+  "helper_candidate_declarations": 268,
+  "helper_candidate_main_theorem": "Fleet661.minimalCrossDistances_le_oddGaussianNorms"
 }

@@ -133,6 +133,10 @@ The active construction search now targets difference-dependent residue agreemen
 
 The orientation argument promotes the norm-element count to actual distances for fixed full windows, even after arbitrary deletion of o(n) points. Fixed nonempty periodic residue masks also have a positive actual lower constant by coprime multiplier transfer. For bounded-degree quadratic extensions the complete-window lower coefficient grows at least as D_K^(1/4-o(1)); in covered bounded-root-discriminant growing-degree families it grows exponentially, with an extra mixed-real-signature term. These are checks of proposed constructions, not the planar root or field-uniform finite-radius bounds. See the four companion notes in audit/.
 
+## Constructive all-cardinality comparison (kernel check pending)
+
+Two disjoint rotated integer square grids each have (m+1)^2 points. Their cross squared distances are odd sums of two squares, all at most (2m+1)^2 and congruent to 1 modulo 4. The candidate applies this explicit arithmetic counting bound to every n via m=floor(sqrt(n-1)) and trimming. It does not assume a Landau asymptotic or improve the classical logarithmic exponent.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
