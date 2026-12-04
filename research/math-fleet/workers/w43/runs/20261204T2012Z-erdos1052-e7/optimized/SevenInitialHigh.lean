@@ -45,13 +45,13 @@ theorem initial_cases {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     · left
       obtain ⟨b,hb⟩ := hbig
       have hm3 : 2^m % 3 = 1 := by
-        rw [hb, show 1048576 * b = 2 * (524288 * b) by omega,
-          pow_mul, Nat.pow_mod]
+        rw [hb, show (1048576 : ℕ) = 2 * 524288 by decide, Nat.mul_assoc,
+          pow_mul, Nat.pow_mod (2^2) (524288*b) 3]
         norm_num
-      obtain ⟨r,hr,hd,hr3⟩ := mod_three_factor (2^m+1) (by omega)
+      obtain ⟨r,hr,hd,hr3⟩ := mod_three_factor (2^m+1) (by rw [Nat.add_mod, hm3])
       have hr2 : r ≠ 2 := by
         rintro rfl
-        have he : 2 ∣ 2^m := dvd_pow_self 2 (by omega)
+        have he : 2 ∣ 2^m := dvd_pow_self 2 (by clear * - hm; omega)
         exact Nat.prime_two.not_dvd_one ((Nat.dvd_add_right he).mp hd)
       have hrd : r ∣ (2^b)^(2^20)+1 := by
         rw [← pow_mul, Nat.mul_comm b]
@@ -59,7 +59,9 @@ theorem initial_cases {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
         rwa [← hb]
       obtain ⟨k,hk⟩ := Nat.pow_pow_add_primeFactors_one_lt hr hr2 hrd
       norm_num at hk
-      exact ⟨r,S2 r hr hr2 (hn3 (by omega)) hd,hr3,by omega⟩
+      refine ⟨r,S2 r hr hr2 (hn3 (by clear * - hr3; omega)) hd,hr3,?_⟩
+      rw [hk]
+      exact Nat.mul_add_mod_of_lt (by decide)
     · right
       intro hd
       apply SevenInitialBudget.budget_kernel3 hP h3P E (Finset.Subset.rfl)
