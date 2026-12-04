@@ -1,0 +1,135 @@
+name: A214294 minimum-cap-six packing cases
+on:
+  push:
+    branches: [research/math-fleet/w30]
+    paths:
+      - .github/workflows/a214294-mincap6.yml
+      - research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/run_mincap6.py
+permissions:
+  contents: read
+concurrency:
+  group: a214294-mincap6-w30
+  cancel-in-progress: false
+env:
+  COMPUTE: job/research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.prepare.outputs.matrix }}
+      manifest: ${{ steps.prepare.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: archive
+          ref: baff14066af3401d231f9ac785a589d1e6b4abf1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/packing33/prior_model.py
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/packing33/local-hole-cuts.json
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/checkpoint-audit/physical-nine-region-budgets.json
+            /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/trim.py
+            /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/check_lrat.mjs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          path: solver
+          persist-credentials: false
+      - name: Verify source pins and build CaDiCaL
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C job rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C archive rev-parse HEAD)" = baff14066af3401d231f9ac785a589d1e6b4abf1
+          test "$(git -C solver rev-parse HEAD)" = f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          (cd solver && ./configure && make -j2)
+          solver/build/cadical --version
+      - name: Check 43 budget orbits and every geometric cut
+        id: prepare
+        run: python3 -I "$COMPUTE/run_mincap6.py" prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a214294-m6-bundle-${{ github.run_id }}
+          path: bundle/
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+
+  search:
+    needs: prepare
+    name: Minimum-cap-six case ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BUNDLE_MANIFEST: ${{ needs.prepare.outputs.manifest }}
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: a214294-m6-bundle-${{ github.run_id }}
+          path: bundle/
+      - name: Search for 180 CPU seconds and verify any terminal result
+        run: python3 -I "$COMPUTE/run_mincap6.py" run "$CASE"
+      - name: Preserve the case, raw trace, physical witness or replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a214294-m6-case-${{ github.run_id }}-${{ matrix.case }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Publish the status for coverage reconciliation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a214294-m6-status-${{ github.run_id }}-${{ matrix.case }}
+          path: results/result.json
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+
+  coverage:
+    if: always() && needs.prepare.result == 'success'
+    needs: [prepare, search]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BUNDLE_MANIFEST: ${{ needs.prepare.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: a214294-m6-status-${{ github.run_id }}-*
+          path: statuses/
+      - name: Reconcile all 43 case identities
+        run: python3 -I "$COMPUTE/run_mincap6.py" summarize
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a214294-m6-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/coverage.json
+          if-no-files-found: error
+          retention-days: 30
