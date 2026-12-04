@@ -1,0 +1,3 @@
+import W19StableOrdinalTransfer
+#print axioms W19StableOrdinalTransfer.inSubsetOfFree
+#print axioms W19StableOrdinalTransfer.inSubset

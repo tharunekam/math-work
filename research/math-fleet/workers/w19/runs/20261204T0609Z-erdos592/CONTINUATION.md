@@ -496,6 +496,12 @@ A broader structural argument is being assembled for every countable additively 
 
 The complete helper snapshot at d0d0406805f4b7e972990e0f9187bd8805e4127b passed a joint native audit. All 1,071 remote Lean files matched their Git blobs. The 537 helper modules imported together, all 1,967 distinct declaration axiom reports matched the expected set, and no extra source tokens, axioms or output were present. The official unfinished target is outside that helper snapshot.
 
+## Persistent ordinal trees and the first-limit scheduler
+
+Every countable ω^δ has a tree presentation in which recursion through infinitely many children at every retained branch gives a set of full order type. The general construction includes zero, successor, and limit exponents. Compatible finite selections at internal nodes admit arbitrarily late extensions, and fair recursion retains infinitely many children at every selected branching node. Ultrafilter asymmetry in a triangle-free graph yields a genuine induced infinite half-graph. The ordered version can choose two strictly increasing sequences following arbitrary filter-large stage constraints under relative strict tails. A universe-polymorphic transfer composes the stable canonical-carrier theorem with order embeddings into arbitrary larger well-orders.
+
+The first-limit Schipperus scheduler comparison proves that each finite branch of the original separated-root allocation obeys exactly the phased AC/AB ordering. A complete three-leaf play with a shared split is legal in the unrestricted mixed script and is excluded by every separated-root allocation. It remains to reconstruct the original scheduler and its payoffs across branches.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

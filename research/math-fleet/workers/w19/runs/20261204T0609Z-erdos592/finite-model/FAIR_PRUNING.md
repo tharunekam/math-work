@@ -1,0 +1,9 @@
+# Fair pruning by finite compatibility
+
+Let T be a node type with a designated root, a branching predicate, and indexed children child(p,n). Let C be a reflexive symmetric compatibility relation on the nodes. Assume that whenever a branching parent p is compatible with every member of a finite set F, for each bound m there is an n>m such that child(p,n) is compatible with every member of F.
+
+W19FairPruning.select produces a sequence beginning at the designated root. Every selected node is reached by finitely many genuine child steps. All selected nodes are mutually compatible, including different internal nodes, and for every selected branching node p there is a strictly increasing sequence h of original indices such that every child(p,h(n)) belongs to the selected range. W19FairPruning.selectSet gives a set K containing the root with precisely the pairwise and child-closure clauses needed by rank induction.
+
+At stage t+1 the proof serves node number i and requested bound m given by Nat.unpair t. The bound i≤t ensures that the parent is already selected. The finite compatibility check includes all earlier nodes, including the parent itself. When the parent branches, the selected child has an original index greater than m. Otherwise the stage repeats an earlier node. The identity Nat.unpair (Nat.pair i m)=(i,m) ensures that every selected parent is revisited at arbitrarily high bounds. Passing from cofinality to a strictly increasing sequence is separate for each parent.
+
+The theorem applies to tree nodes carrying ordinal or ultrafilter labels. The caller supplies the local extension premise and the order-type calculation for a pruned tree. Its only direct imports are Mathlib.Data.Nat.Pairing, Mathlib.Data.Finset.Image and Mathlib.Tactic.Choose. The checker receipt identifies the pinned Lean and Mathlib versions.

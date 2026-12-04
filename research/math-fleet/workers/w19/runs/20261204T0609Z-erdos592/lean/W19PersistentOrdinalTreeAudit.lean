@@ -1,0 +1,10 @@
+import W19PersistentOrdinalTree
+#print axioms W19PersistentOrdinalTree.slice
+#print axioms W19PersistentOrdinalTree.NoEmpty
+#print axioms W19PersistentOrdinalTree.Large
+#print axioms W19PersistentOrdinalTree.cofinal_ranks
+#print axioms W19PersistentOrdinalTree.node_upper
+#print axioms W19PersistentOrdinalTree.slice_le
+#print axioms W19PersistentOrdinalTree.repeated_lower
+#print axioms W19PersistentOrdinalTree.representsNE
+#print axioms W19PersistentOrdinalTree.represents

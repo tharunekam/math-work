@@ -1,0 +1,6 @@
+import W19SchipperusOmegaScheduler
+#print axioms W19SchipperusOmegaScheduler.omega_band
+#print axioms W19SchipperusOmegaScheduler.no_shared_split
+#print axioms W19SchipperusOmegaScheduler.branch_phase
+#print axioms W19SchipperusOmegaScheduler.dense_read
+#print axioms W19SchipperusOmegaScheduler.dense_incompatible

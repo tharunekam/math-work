@@ -1,0 +1,7 @@
+# Stable ordinal dichotomy inside a prescribed suborder
+
+W19StableOrdinalTransfer.inSubsetOfFree accepts a theorem for the canonical base-universe carrier of each countable omega-power. For any universe u, any well-ordered V in that universe, any δ with δ.card ≤ ℵ₀, and any S ⊆ V of order type at least ω^δ, it yields either an independent subset of S of order type exactly ω^δ, or a graph embedding of the infinite half-graph directly into the graph induced on S. Only the induced graph on S must be triangle-free. The inSubset wrapper takes triangle-freeness of the ambient graph.
+
+The proof uses the countability of δ to find an exponent d in universe zero whose lift equals δ. Lifting preserves both its cardinal bound and the ordinal ω-power. The room assumption provides an order embedding of the base-universe carrier of ω^d into S. When the induced graph on S contains no half-graph, its pullback has no half-graph and satisfies the base theorem. The image of the resulting independent set in V lies in S, and the order isomorphism onto the image gives exactly the requested lifted order type. When the induced graph does contain a half-graph, the triangle-free hypothesis yields an induced graph embedding with both sides in S and cross edges exactly i≤j.
+
+The proof includes δ=0 without assuming a positive exponent and places no countability bound on V or S. The base-universe stable theorem is an explicit argument so this module can be audited independently and applied to the finished base proof.

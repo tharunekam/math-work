@@ -1,0 +1,5 @@
+import W19StableTreeFilters
+#print axioms W19StableTreeFilters.localChoice
+#print axioms W19StableTreeFilters.compatible_refl
+#print axioms W19StableTreeFilters.compatible_symm
+#print axioms W19StableTreeFilters.independent
