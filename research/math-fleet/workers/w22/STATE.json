@@ -2,7 +2,7 @@
   "worker": "w22",
   "run_id": "w22-20261204t0610z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T07:39:28.158428+00:00",
+  "updated_at": "2026-12-04T07:43:21.114255+00:00",
   "active_problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2",
   "previous_target": {
     "problem_id": "Erdos32.erdos_32.variants.log_bound.R1.H2",
@@ -135,6 +135,18 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "module": "CrownCore",
+      "scope": "Supporting scaled bipartite-crown construction and exact energy identity only; not the complete H2 target",
+      "path": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/CrownCore.lean",
+      "source_sha256": "e34b991ed24bf473e1a022e8d8068e0faf83697e6ff982497817f54f82434dad",
+      "kernel_exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ],
   "new_catalog_solutions": 0,
@@ -153,12 +165,14 @@
   "next_candidate_under_review": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2",
   "active_proof_claim": "research/math-fleet/workers/w22/CLAIM.json",
   "proof_progress": {
-    "stage": "pair_region_polynomial_verified",
+    "stage": "scaled_bipartite_crown_witness_verified",
     "remaining_sorry_count": 1,
     "full_target_checked": false,
     "verified_support_files": [
       "support/WitnessCore.lean",
-      "support/VegaGraph.lean"
+      "support/VegaGraph.lean",
+      "support/CrownCore.lean",
+      "support/PairRegion.lean"
     ],
     "remaining": "Prove the finite quadratic certificate cover for all exact H2 weights and integrate with the canonical theorem."
   }

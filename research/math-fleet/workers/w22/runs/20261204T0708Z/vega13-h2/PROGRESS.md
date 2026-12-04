@@ -21,3 +21,9 @@ Post-claim fleet race audit found only w22 for this exact target. The separate w
 `support/PairRegion.lean` proves an exact polynomial bound for F={p2,p3,t0,t2,t3,t5,t6}, partial vertex t7, when the core-pair mass u is at least11S/50 and at mostS/2. Its five-term rational certificate verifies all91monomial coefficients and the Lean kernel checks the identity by `ring`. Endpoint feasibility and exhaustive domain coverage remain separate obligations.
 
 Numerical polytope discovery found2061vertices of the38linear constraints and tested all fractional endpoints on these plus2000convex-combination samples. The largest observed minimum ordered cost was1/25 on degenerate five-cycle boundaries. This is search evidence only, not exact vertex enumeration or proof of coverage.
+
+## Scaled-crown construction
+
+`support/CrownCore.lean` proves a generic half-mass construction taking full isolated core mass and scaling two bipartite crown classes to fill the remainder. It proves both the exact ordered crown energy and the Mantel upper bound, including the zero-crown edge case. All five audited lemmas compile cleanly with the standard three axioms. The exact-energy interface retains missing-edge improvements for the remaining region search.
+
+The official canonical prerequisite and all 8,991 dependency jobs completed successfully under the pinned toolchain. Existing upstream style warnings did not prevent this dependency build; this is not a final candidate checker receipt.
