@@ -23,7 +23,7 @@ jobs:
       MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
       SOURCE_DIR: research/lefttosolve/arxiv-2602.07563/lean
       MODULES_JSON: |
-        [{"name":"RankFiveBoxData","sha256":"e972a2f3487d6f60db2a5969ff766b2e959ccd2511056a72ca3cb9375f6b5df7","declarations":["WastlundRankFiveBoxData.raw"]},{"name":"RankFiveBoxSeparator","sha256":"3006192043bc5bac6e04b86689cbea2d24ef039458979f8de4aaa5cc65785897","declarations":["WastlundRankFiveBoxSeparator.norm_eval_le","WastlundRankFiveBoxSeparator.eval_re_pos","WastlundRankFiveBoxSeparator.patch"]},{"name":"RankFiveBoxArithmetic","sha256":"8db9249de8cb1b4e1e7a1474dc05eb2c753f38c9b0f76a3e11d3d4b7be2c9d6d","declarations":["WastlundRankFiveBoxArithmetic.accepted"]},{"name":"RankFiveBoxRecurrence","sha256":"00b433ab98ef80576c5037bde43938e391934c114890a04877650b126198f5a5","declarations":["WastlundRankFiveBoxRecurrence.forwardNumerator"]},{"name":"RankFiveEquationElimination","sha256":"37b1e50caf980af62621fbab9d6c1be990ae7e8c35db30bab58a1600aa47fef8","declarations":["WastlundRankFiveBoxRecurrence.forwardNumerator_eq","WastlundRankFiveBoxRecurrence.r1_nonzero_of_forward"]},{"name":"RankFiveDirectModel","sha256":"8ee83acd8ee64c857a22c06f45547d60b304074ba88d23209599b25a02e8881d","declarations":["WastlundRankFiveDirect.difference"]},{"name":"RankFiveDirectDegreeLocal","sha256":"a3826166bd484a180e37e4062aa3f73c79e217db04f17c6bf6c78c0920f15881","declarations":["WastlundRankFiveDirect.map_difference","WastlundRankFiveDirect.zero_by_grid","WastlundRankFiveDirect.degree_m","WastlundRankFiveDirect.degree_n","WastlundRankFiveDirect.degree_z"]}]
+        [{"name":"SchurPair","sha256":"6da02313c66d306aec11d55525041501c6c3103273951983b19ad6592bde97ce","declarations":["WastlundSchurPair.initial","WastlundSchurPair.scale","WastlundSchurPair.difference","WastlundSchurPair.lift"]},{"name":"IntegerSchurCertificate","sha256":"5eb7fed020b3ec481f0d49f6f0a44e49b2b17ff9f03505303f64f3d03536836f","declarations":["WastlundIntegerSchur.value_plus","WastlundIntegerSchur.value_mulC","WastlundIntegerSchur.value_mix","WastlundIntegerSchur.sound","WastlundIntegerSchur.nonzero"]},{"name":"SquareSchurRank6","sha256":"f3c17391d283c4da157621dc0ecaecc1c5e72f7dc237a415e4c80cefaf2d672a","declarations":["WastlundSquareSchurRank6.certified","WastlundSquareSchurRank6.closed_disk"]},{"name":"TriangleEvaluator","sha256":"afb1c3a5d4de703c200e5309dcdb49a0696aa30c6ce608ba3a6e2d793a809c6f","declarations":["WastlundTriangleEvaluator.agrees"]},{"name":"QueueOccupationRow","sha256":"5308f6f548d50ab5dc8f04913897369b95b59e602e597dfd79aa8cc8e2422cd7","declarations":["WastlundQueueOccupationRow.outside","WastlundQueueOccupationRow.flow","WastlundQueueOccupationRow.pivotOnDisk","WastlundQueueOccupationRow.stageFlow"]},{"name":"QueueHoldingProducts","sha256":"c5b91ed1849ea1e4ec882059d6317c6bd4207de3e25196b0487add631890f289","declarations":["WastlundQueueHoldingProducts.scaled_holding","WastlundQueueHoldingProducts.eval_down","WastlundQueueHoldingProducts.eval_row","WastlundQueueHoldingProducts.eval_zero"]},{"name":"QueueHoldingBounds","sha256":"2f3a25a62799384be02434a16e9c3d61047a1090c4c28a943c8482a30f0874f6","declarations":["WastlundQueueHoldingProducts.down_control","WastlundQueueHoldingProducts.row_control","WastlundQueueHoldingProducts.actual_mark"]},{"name":"QueueHoldingStages","sha256":"64faefb7273173a0f961c4dfad23ab74e4c2dbce964e8fa3c8c1334ffd008467","declarations":["WastlundQueueHoldingProducts.eval_stages","WastlundQueueHoldingProducts.stages_control","WastlundQueueHoldingProducts.eval_terminal","WastlundQueueHoldingProducts.terminal_control","WastlundQueueHoldingProducts.terminal_mass"]},{"name":"QueueCompulsoryHold","sha256":"8c67bfd9037a0082b20936c064ffbb3f4715acce882db8b66fccc37291aab2e1","declarations":["WastlundQueueCompulsoryHold.stage_ends","WastlundQueueCompulsoryHold.terminal_ends","WastlundQueueCompulsoryHold.split","WastlundQueueCompulsoryHold.trim_mass","WastlundQueueCompulsoryHold.trim_control"]},{"name":"QueueSaturatedStripping","sha256":"ba1dbb54f75aa48f9b4d7d7949019d12a717bf3235c9a35df2346acc6f507859","declarations":["WastlundQueueSaturatedStripping.last_list","WastlundQueueSaturatedStripping.split_last","WastlundQueueSaturatedStripping.inner_ends","WastlundQueueSaturatedStripping.inner_control","WastlundQueueSaturatedStripping.lastMark_one"]},{"name":"SquareSchurRank11","sha256":"d7b429f408684252c4a90ae8a13f37fb545d7541e0acefb32badef354ac074fe","declarations":["WastlundSquareSchurRank11.certified","WastlundSquareSchurRank11.closed_disk"]}]
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
@@ -106,6 +106,7 @@ jobs:
               return run.stdout.decode()
 
           failed_modules = []
+          compiled = []
           for spec in json.loads(env["MODULES_JSON"]):
               name = spec["name"]
               filename = name + ".lean"
@@ -124,16 +125,22 @@ jobs:
                   continue
               print(f"Compiled {filename} (exit 0, SHA-256 {digest})", flush=True)
               record = {"path": str(path), "sha256": digest, "bytes": len(src), "compile_exit": 0, "declarations": {}}
-              decls = spec["declarations"]
-              driver = f"import {name}\n" + "".join(f"#print axioms {d}\n" for d in decls)
-              audit = work / (name + "AxiomAudit.lean")
+              compiled.append((name, spec["declarations"], record))
+          if compiled:
+              audit = work / "CompleteAxiomAudit.lean"
+              decls = [d for _, ds, _ in compiled for d in ds]
+              owners = {d: r for _, ds, r in compiled for d in ds}
+              if len(owners) != len(decls):
+                  raise SystemExit("duplicate declaration in combined audit")
+              driver = "".join(f"import {n}\n" for n, _, _ in compiled)
+              driver += "".join(f"#print axioms {d}\n" for d in decls)
               audit.write_text(driver)
-              (out / (name + ".audit.lean")).write_text(driver)
-              raw = lean([str(audit)], out / (name + ".axioms.log"))
+              (out / audit.name).write_text(driver)
+              raw = lean([str(audit)], out / "combined.axioms.log")
               print(raw.rstrip(), flush=True)
               chunks = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", raw)
               if chunks[0].strip() or len(chunks) != 1 + len(decls):
-                  raise SystemExit(f"{name}: incomplete or unexpected combined axiom audit")
+                  raise SystemExit("incomplete combined axiom audit")
               for decl, raw in zip(decls, chunks[1:], strict=True):
                   (out / (decl + ".axioms.log")).write_text(raw)
                   message = " ".join(raw.split())
@@ -146,11 +153,11 @@ jobs:
                       raise SystemExit(f"unrecognized output for {decl}: {message}")
                   if set(axioms) - allow:
                       raise SystemExit(f"{decl} uses a disallowed axiom: {axioms}")
-                  record["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
-              receipt["modules"].append(record)
+                  owners[decl]["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
+              receipt["modules"].extend(r for _, _, r in compiled)
           if failed_modules:
               raise SystemExit("Modules failed to compile: " + ", ".join(failed_modules))
-          receipt["audit_mode"] = "one driver per module, one #print axioms command per declaration"
+          receipt["audit_mode"] = "one combined driver, one #print axioms command per declaration"
           receipt["result"] = "standalone_compile_and_axiom_checks_passed"
           raw = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
           (out / "receipt.json").write_bytes(raw)

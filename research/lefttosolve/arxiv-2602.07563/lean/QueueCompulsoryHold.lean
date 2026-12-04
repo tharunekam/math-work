@@ -59,7 +59,7 @@ theorem stage_ends (m n k i r : ℕ) :
     ∀ p ∈ stagePaths m n k (i+1) r, ends (first m n k) p := by
   induction i generalizing r with
   | zero => exact first_row m n k r
-  | succ i => exact row_ends (fun j => ih j) _ _ _ r
+  | succ i ih => exact row_ends (fun j => ih j) _ _ _ r
 
 theorem terminal_ends {m n k : ℕ} (hk : 0 < k) :
     ∀ p ∈ terminal m n k, ends (first m n k) p := by
