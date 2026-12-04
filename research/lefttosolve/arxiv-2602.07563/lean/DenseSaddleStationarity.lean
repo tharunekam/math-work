@@ -46,8 +46,16 @@ theorem flow_of_potentials
   constructor
   · exact hX
   · exact hY
-  · convert hX.sub (HasDerivAt.const_mul v hf) using 1 <;> ring
-  · convert hY.sub (HasDerivAt.const_mul v hg) using 1 <;> ring
+  · have hv : -b * Y t * (X t - v * f t) - v * (-b * (X t - v * f t)) =
+        b * (v - Y t) * (X t - v * f t) := by ring
+    change HasDerivAt (fun s => X s - v * f s) (b * (v - Y t) * (X t - v * f t)) t
+    rw [← hv]
+    exact hX.sub (HasDerivAt.const_mul v hf)
+  · have hv : b * X t * (Y t - v * g t) - v * (b * (Y t - v * g t)) =
+        b * (X t - v) * (Y t - v * g t) := by ring
+    change HasDerivAt (fun s => Y s - v * g s) (b * (X t - v) * (Y t - v * g t)) t
+    rw [← hv]
+    exact hY.sub (HasDerivAt.const_mul v hg)
 
 /-- Differentiated left and right gap identities along the saddle. -/
 theorem gap_derivatives
@@ -55,8 +63,12 @@ theorem gap_derivatives
     HasDerivAt (fun s => X s - E s) (-b * v * E t) t ∧
     HasDerivAt (fun s => Y s - D s) (b * v * D t) t := by
   constructor
-  · convert flow.dX.sub flow.dE using 1 <;> ring
-  · convert flow.dY.sub flow.dD using 1 <;> ring
+  · have hv : -b * Y t * E t - b * (v - Y t) * E t = -b * v * E t := by ring
+    rw [← hv]
+    exact flow.dX.sub flow.dE
+  · have hv : b * X t * D t - b * (X t - v) * D t = b * v * D t := by ring
+    rw [← hv]
+    exact flow.dY.sub flow.dD
 
 /-- The derivative of the pressure first integral vanishes for every time
 density, including at complex spectral parameters. -/
@@ -67,7 +79,10 @@ theorem first_integral_derivative
       (fun s => (X s - E s) * (Y s - D s) - v * (X s + Y s - τ - h)) 0 t := by
   obtain ⟨hp, hq⟩ := gap_derivatives flow
   have hl := ((flow.dX.add flow.dY).sub_const τ).sub_const h
-  convert (hp.mul hq).sub (HasDerivAt.const_mul v hl) using 1 <;> ring
+  have hv : (-b * v * E t) * (Y t - D t) + (X t - E t) * (b * v * D t) -
+      v * (-b * Y t * E t + b * X t * D t) = 0 := by ring
+  rw [← hv]
+  exact (hp.mul hq).sub (HasDerivAt.const_mul v hl)
 
 /-- The quotient of the Y and D fields satisfies the physical age equation. -/
 theorem age_quotient_derivative
@@ -75,7 +90,11 @@ theorem age_quotient_derivative
     (hD : D t ≠ 0) :
     HasDerivAt (fun s => Y s / D s)
       (b * (X t - (X t - v) * (Y t / D t))) t := by
-  convert flow.dY.div flow.dD hD using 1 <;> field_simp [hD] <;> ring
+  have hv : ((b * X t * D t) * D t - Y t * (b * (X t - v) * D t)) / D t ^ 2 =
+      b * (X t - (X t - v) * (Y t / D t)) := by
+    field_simp [hD] <;> ring
+  rw [← hv]
+  exact flow.dY.div flow.dD hD
 
 /-- The spatial first-variation coefficient, after division by β, with
 J = Y/D and Z = D f/λ. -/
@@ -85,7 +104,7 @@ theorem spatial_stationarity
     (hI : v * f * g = X + Y - τ - h) :
     Y - X + (X - h + lam * A + lam * (1 - Y / D) * (D * f / lam)) = 0 := by
   have hc : lam * (1 - Y / D) * (D * f / lam) = (D - Y) * f := by
-    field_simp [hDn, hlam] <;> ring
+    field_simp [hDn, hlam]
   rw [hc, hA, hD]
   linear_combination -hI
 
@@ -101,14 +120,14 @@ theorem cutoff_stationarity
       -X * (v * f * g) + Y * (X - E) := by
     calc
       D * f * (X - (X - v) * (Y / D)) = f * (D * X - (X - v) * Y) := by
-        field_simp [hDn] <;> ring
+        field_simp [hDn]
       _ = _ := by rw [hD, hE]; ring
   have hm : lam * (-1 + Y * E / lam + ((X - τ) / lam) * (X - h) +
       (D * f / lam) * (X - (X - v) * (Y / D))) = 0 := by
     calc
       _ = -lam + Y * E + (X - τ) * (X - h) +
             D * f * (X - (X - v) * (Y / D)) := by
-        field_simp [hlam, hDn] <;> ring
+        field_simp [hlam, hDn]
       _ = 0 := by rw [hz, hI, hshape]; ring
   exact (mul_eq_zero.mp hm).resolve_left hlam
 
