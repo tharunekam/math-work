@@ -26,6 +26,7 @@ theorem height_maximal_mvPolynomial_of_base (C : Type*) [CommRing C] [IsNoetheri
     let : Q.IsMaximal := Ideal.map_isMaximal_of_equiv e
     let p := Q.under (MvPolynomial (Fin n) C)
     have hp : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing Q
+    let : Q.LiesOver p := ⟨rfl⟩
     have hQ : Q.height = p.height + 1 := Polynomial.height_eq_height_add_one p Q
     calc
       P.height = Q.height := (e.height_map P).symm
@@ -45,8 +46,10 @@ theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localiz
   have hinj : Function.Injective (algebraMap ℤ C) := IsLocalization.injective C hpow
   apply IsPrincipalIdealRing.height_eq_one_of_isMaximal P
   intro hf
-  letI : Field C := hf.toField
-  let : Finite C := Arithmetic.finite_field_of_finiteType_int C
+  let : Ring.KrullDimLE 0 C := Ring.krullDimLE_iff.mpr (by simpa using (ringKrullDim_eq_zero_of_isField hf).le)
+  have hbot : (⊥ : Ideal C).IsMaximal := Ideal.isPrime_bot.isMaximal'
+  let : Finite (C ⧸ (⊥ : Ideal C)) := Arithmetic.finite_closed_residue C ⟨⊥, hbot⟩
+  let : Finite C := Finite.of_equiv _ (RingEquiv.quotientBot C).toEquiv
   exact (Finite.of_injective (algebraMap ℤ C) hinj).false
 
 /-- Noether-normalized integer algebras on D(z) have uniform closed local

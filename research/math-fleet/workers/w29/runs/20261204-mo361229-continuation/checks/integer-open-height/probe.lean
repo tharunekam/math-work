@@ -732,6 +732,7 @@ theorem height_maximal_mvPolynomial_of_base (C : Type*) [CommRing C] [IsNoetheri
     let : Q.IsMaximal := Ideal.map_isMaximal_of_equiv e
     let p := Q.under (MvPolynomial (Fin n) C)
     have hp : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing Q
+    let : Q.LiesOver p := ⟨rfl⟩
     have hQ : Q.height = p.height + 1 := Polynomial.height_eq_height_add_one p Q
     calc
       P.height = Q.height := (e.height_map P).symm
@@ -751,8 +752,10 @@ theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localiz
   have hinj : Function.Injective (algebraMap ℤ C) := IsLocalization.injective C hpow
   apply IsPrincipalIdealRing.height_eq_one_of_isMaximal P
   intro hf
-  letI : Field C := hf.toField
-  let : Finite C := Arithmetic.finite_field_of_finiteType_int C
+  let : Ring.KrullDimLE 0 C := Ring.krullDimLE_iff.mpr (by simpa using (ringKrullDim_eq_zero_of_isField hf).le)
+  have hbot : (⊥ : Ideal C).IsMaximal := Ideal.isPrime_bot.isMaximal'
+  let : Finite (C ⧸ (⊥ : Ideal C)) := Arithmetic.finite_closed_residue C ⟨⊥, hbot⟩
+  let : Finite C := Finite.of_equiv _ (RingEquiv.quotientBot C).toEquiv
   exact (Finite.of_injective (algebraMap ℤ C) hinj).false
 
 /-- Noether-normalized integer algebras on D(z) have uniform closed local
@@ -786,8 +789,80 @@ theorem localDimension_eq_global_of_integer_open_normalization (z : ℤ) (hz : z
 
 end ProfiniteDomain.Components
 
+
+
+
+namespace ProfiniteDomain.Components
+
+/-- A finite collection of elements integral after base and target localization
+has a single denominator which makes every element integral in the original algebra. -/
+theorem exists_common_integral_multiple {C A C' A' : Type*} [CommRing C] [CommRing A]
+    [CommRing C'] [CommRing A'] [Algebra C A] [Algebra C C'] [Algebra A A']
+    [Algebra C A'] [Algebra C' A'] [IsScalarTower C A A'] [IsScalarTower C C' A']
+    (M : Submonoid C) [IsLocalization M C']
+    [IsLocalization (Algebra.algebraMapSubmonoid A M) A']
+    (t : Finset A) (h : ∀ x ∈ t, IsIntegral C' (algebraMap A A' x)) :
+    ∃ c : M, ∀ x ∈ t, IsIntegral C ((c : C) • x) := by
+  classical
+  have single (x : A) (hx : IsIntegral C' (algebraMap A A' x)) :
+      ∃ c : M, IsIntegral C ((c : C) • x) := by
+    obtain ⟨u, hu⟩ := IsIntegral.exists_multiple_integral_of_isLocalization M (algebraMap A A' x) hx
+    have hux : IsIntegral C (algebraMap A A' ((u : C) • x)) := by
+      simpa only [Submonoid.smul_def, Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply] using hu
+    obtain ⟨v, hv, hint⟩ := IsLocalization.exists_isIntegral_smul_of_isIntegral_map
+      (Sₘ := A') M hux
+    exact ⟨⟨v * u, M.mul_mem hv u.property⟩, by simpa only [mul_smul] using hint⟩
+  induction t using Finset.induction_on with
+  | empty => exact ⟨1, by simp⟩
+  | @insert a t hat ih =>
+    obtain ⟨u, hu⟩ := single a (h a (Finset.mem_insert_self _ _))
+    obtain ⟨v, hv⟩ := ih fun x hx => h x (Finset.mem_insert_of_mem hx)
+    refine ⟨u * v, fun x hx => ?_⟩
+    rcases Finset.mem_insert.mp hx with rfl | hx
+    · simpa only [Submonoid.coe_mul, mul_comm (u : C) (v : C), mul_smul] using
+        IsIntegral.smul (v : C) hu
+    · simpa only [Submonoid.coe_mul, mul_smul] using IsIntegral.smul (u : C) (hv x hx)
+
+/-- Applied to the finite-type generators, one denominator suffices for all
+the monic polynomial relations in a generic Noether normalization. -/
+theorem exists_integral_multiple_generators {C A C' A' : Type*} [CommRing C] [CommRing A]
+    [CommRing C'] [CommRing A'] [Algebra C A] [Algebra C C'] [Algebra A A']
+    [Algebra C A'] [Algebra C' A'] [IsScalarTower C A A'] [IsScalarTower C C' A']
+    [Algebra.FiniteType C A] [Algebra.IsIntegral C' A'] (M : Submonoid C) [IsLocalization M C']
+    [IsLocalization (Algebra.algebraMapSubmonoid A M) A'] :
+    ∃ (t : Finset A) (c : M), Algebra.adjoin C (t : Set A) = ⊤ ∧
+      ∀ x ∈ t, IsIntegral C ((c : C) • x) := by
+  obtain ⟨t, ht⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra C A).FG)
+  obtain ⟨c, hc⟩ := exists_common_integral_multiple (C' := C') (A' := A') M t
+    (fun x _ => Algebra.IsIntegral.isIntegral (algebraMap A A' x))
+  exact ⟨t, c, ht, hc⟩
+
+/-- After the common denominator is inverted, each original generator becomes
+integral over the corresponding localized base. -/
+theorem integral_image_of_unit_multiple {C A L B : Type*}
+    [CommRing C] [CommRing A] [CommRing L] [CommRing B]
+    [Algebra C A] [Algebra C L] [Algebra C B] [Algebra A B] [Algebra L B]
+    [IsScalarTower C A B] [IsScalarTower C L B]
+    {c : C} {x : A} (hc : IsUnit (algebraMap C L c)) (hx : IsIntegral C (c • x)) :
+    IsIntegral L (algebraMap A B x) := by
+  obtain ⟨t, ht⟩ := isUnit_iff_exists_inv'.mp hc
+  have hu : algebraMap L B t * algebraMap C B c = 1 := by
+    simpa only [map_mul, map_one, ← IsScalarTower.algebraMap_apply] using congrArg (algebraMap L B) ht
+  apply IsIntegral.of_mul_unit (x := algebraMap A B x) (y := algebraMap C B c) (r := t) hu
+  have h := (hx.map (IsScalarTower.toAlgHom C A B)).tower_top (A := L)
+  simpa only [IsScalarTower.toAlgHom_apply, Algebra.smul_def, map_mul,
+    ← IsScalarTower.algebraMap_apply, mul_comm (algebraMap C B c) _] using h
+
+end ProfiniteDomain.Components
+
 #print axioms ProfiniteDomain.Components.height_maximal_mvPolynomial_of_base
 
 #print axioms ProfiniteDomain.Components.height_maximal_integer_away
 
 #print axioms ProfiniteDomain.Components.localDimension_eq_global_of_integer_open_normalization
+
+#print axioms ProfiniteDomain.Components.exists_common_integral_multiple
+
+#print axioms ProfiniteDomain.Components.exists_integral_multiple_generators
+
+#print axioms ProfiniteDomain.Components.integral_image_of_unit_multiple
