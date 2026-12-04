@@ -1,0 +1,3 @@
+import W19InfinitePentagonRamsey
+#print axioms W19InfinitePentagonRamsey.embed
+#print axioms W19InfinitePentagonRamsey.alternative
