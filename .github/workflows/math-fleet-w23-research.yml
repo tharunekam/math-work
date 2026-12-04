@@ -1,0 +1,175 @@
+name: Math fleet w23 research helper diagnostics
+on:
+  push:
+    branches: [research/math-fleet/w23]
+    paths:
+      - .github/workflows/math-fleet-w23-research.yml
+      - research/math-fleet/workers/w23/research-request.json
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w23-research
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w23'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the exact worker request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/math-fleet-w23-research.yml
+            /research/math-fleet/workers/w23/
+      - name: Validate the bounded research packet
+        id: packet
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]) / "evidence"
+          pointer = json.loads((root / "research/math-fleet/workers/w23/research-request.json").read_text())
+          def require(ok, reason):
+              if not ok:
+                  raise ValueError(reason)
+          require(pointer.get("schema_version") == 1 and pointer.get("mode") == "helper_diagnostic",
+                  "wrong research pointer")
+          packet = pointer.get("packet_path", "")
+          require(re.fullmatch(r"research/math-fleet/workers/w23/runs/[A-Za-z0-9_.-]+", packet),
+                  "packet must stay inside this worker's runs")
+          base = root / packet
+          require(base.resolve().is_relative_to(root.resolve()), "packet escapes evidence")
+          raw = (base / "request.json").read_bytes()
+          require(hashlib.sha256(raw).hexdigest() == pointer["request_sha256"], "request hash mismatch")
+          request = json.loads(raw)
+          require(request["schema_version"] == 1 and request["mode"] == "helper_diagnostic",
+                  "wrong helper manifest")
+          require(request["packet_path"] == packet and request["target_id"] == "oeis-a401119",
+                  "packet or target mismatch")
+          require(request["workflow_path"] == ".github/workflows/math-fleet-w23-research.yml",
+                  "workflow mismatch")
+          require(request["checker_repository"] == "lefttosolve2/open-math-agents"
+                  and request["formal_repository"] == "google-deepmind/formal-conjectures", "wrong repositories")
+          for key in ("checker_commit", "formal_commit"):
+              require(re.fullmatch(r"[0-9a-f]{40}", request[key]), "nonimmutable " + key)
+          require(request["formal_commit"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+                  "unreviewed runtime commit")
+          require(request["runtime"]["lean_toolchain"] == "leanprover/lean4:v4.33.1",
+                  "unreviewed Lean toolchain")
+          require(hashlib.sha256((base / "research.py").read_bytes()).hexdigest()
+                  == "88da47b14c1f67069c3b9a492e84b565fc1faadc6a02dd5a48e4caffab21cb9a", "reviewed research driver changed")
+          driver = (base / "verify.py").read_bytes()
+          require(hashlib.sha1(b"blob " + str(len(driver)).encode() + b"\0" + driver).hexdigest()
+                  == "19033486cf2d715770470fe9f608583333422ede", "original verifier changed")
+          require(hashlib.sha256((base / "inputs/runtime/elan-init.sh").read_bytes()).hexdigest()
+                  == "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+                  "archived installer changed")
+          rows = [request["statement"]] + request["sources"]
+          require(1 <= len(request["sources"]) <= 4, "source count exceeds review")
+          for row in rows:
+              path = Path(row["input_path"])
+              require(not path.is_absolute() and ".." not in path.parts and path.parts[0] == "inputs",
+                      "unsafe input archive path")
+              source = base / path
+              require(source.is_file() and not source.is_symlink()
+                      and source.resolve().is_relative_to(base.resolve()), "invalid source archive")
+              data = source.read_bytes()
+              require(len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"]
+                      and hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                      == row["git_blob"], "source hash mismatch")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+              for key, value in {"packet": packet, "checker_commit": request["checker_commit"],
+                                 "formal_commit": request["formal_commit"]}.items():
+                  output.write(key + "=" + value + "\n")
+          print(json.dumps({"scope": "research_helper_diagnostics", "packet": packet,
+                            "request_sha256": pointer["request_sha256"], "target_id": request["target_id"],
+                            "source_modules": [r["module"] for r in request["sources"]],
+                            "official_checked": False, "root_theorem_proved": False}, sort_keys=True))
+          PY
+      - name: Check out the exact canonical prerequisite
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.packet.outputs.checker_commit }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /statements/oeis-a401119.lean
+      - name: Check out the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.packet.outputs.formal_commit }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        env:
+          OMA_PACKET: ${{ steps.packet.outputs.packet }}
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/$OMA_PACKET"
+          bootstrap="$RUNNER_TEMP/w23-research-bootstrap"
+          mkdir -p "$bootstrap"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check | tee "$bootstrap/installer-check.log"
+          sh "$packet/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$bootstrap/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$bootstrap/toolchain-install.log"
+          "$HOME/.elan/bin/elan" --version | tee "$bootstrap/elan-version.log"
+      - name: Compile helpers and audit their actual axiom dependencies
+        shell: bash
+        env:
+          OMA_PACKET: ${{ steps.packet.outputs.packet }}
+        run: |
+          python3 "$GITHUB_WORKSPACE/evidence/$OMA_PACKET/research.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --results "$GITHUB_WORKSPACE/results" \
+            --packet "$OMA_PACKET"
+      - name: Preserve complete diagnostic evidence and print raw receipts
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+          root.mkdir(parents=True, exist_ok=True)
+          bootstrap = Path(os.environ["RUNNER_TEMP"]) / "w23-research-bootstrap"
+          if bootstrap.is_dir():
+              shutil.copytree(bootstrap, root / "bootstrap", dirs_exist_ok=True)
+          if not (root / "result.json").exists():
+              (root / "result.json").write_text(json.dumps({
+                  "status": "run_not_completed", "scope": "research_helper_diagnostics",
+                  "helper_diagnostic_passed": False, "official_checked": False,
+                  "root_theorem_proved": False, "github_sha": os.environ.get("GITHUB_SHA"),
+                  "github_run_id": os.environ.get("GITHUB_RUN_ID")
+              }, indent=2, sort_keys=True) + "\n")
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"]
+          (root / "SHA256SUMS").write_text("\n".join(rows) + "\n")
+          for path in sorted(root.iterdir()):
+              if path.is_file() and (path.suffix == ".json" or path.name == "SHA256SUMS"
+                                     or path.name == "AxiomGuard.lean"
+                                     or path.name.startswith(("helper-", "prerequisite.", "axiom-guard.", "lean-version."))):
+                  print("OMA_RESEARCH_RAW_BEGIN " + path.name, flush=True)
+                  print(path.read_text(errors="replace"), flush=True)
+                  print("OMA_RESEARCH_RAW_END " + path.name, flush=True)
+          PY
+      - name: Upload complete research diagnostic receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w23-research-diagnostic-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
