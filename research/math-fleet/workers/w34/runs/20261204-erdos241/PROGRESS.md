@@ -6,11 +6,11 @@ The full asymptotic target is still unproved. `ProofSkeleton.lean` contains one 
 
 ## Verified development milestone
 
-Latest passing source commit: `39d758d71337fac6a9502bcb366adce96d759620`.
+Latest passing source commit: `2472a3fee92da4b7940c5c5b6bb548fa47eb4d22`.
 
-[Run 47416372696](https://github.com/tharunekam/math-work/actions/runs/47416372696) completed successfully on 2026-12-04 at 20:16:40 UTC. Its exact original [development receipt](checks/run-47416372696/artifact/development-receipt.json), [invocation records and logs](checks/run-47416372696/artifact/), and [artifact provenance](checks/run-47416372696/provenance.json) are preserved alongside this packet. The original [GitHub artifact](https://github.com/tharunekam/math-work/actions/runs/47416372696/artifacts/15885222958) contains the same 96 text members.
+[Run 47417105044](https://github.com/tharunekam/math-work/actions/runs/47417105044) completed successfully on 2026-12-04 at 20:20:43 UTC. Its exact original [development receipt](checks/run-47417105044/artifact/development-receipt.json), [invocation records and logs](checks/run-47417105044/artifact/), and [artifact provenance](checks/run-47417105044/provenance.json) are preserved alongside this packet. The original [GitHub artifact](https://github.com/tharunekam/math-work/actions/runs/47417105044/artifacts/15883344520) contains the same 96 text members.
 
-All 15 modules compiled, all 113 requested declarations passed the standard-axiom audit, and all 30 recorded Lean invocations exited zero. Fourteen compile logs are empty. The sole style warning is W34Energy line 110: an explicit `change` tactic repeats the current goal. Audited axioms are limited to `propext`, `Classical.choice`, and `Quot.sound`. The 15 checked sources contain no `sorry`, `admit`, custom `axiom`, `unsafe`, or `partial` tokens outside comments and strings.
+All 15 modules compiled, all 113 requested declarations passed the standard-axiom audit, and all 30 recorded Lean invocations exited zero. Every compile log is empty; there are zero style warnings. Audited axioms are limited to `propext`, `Classical.choice`, and `Quot.sound`. The preceding complete source scan found no `sorry`, `admit`, custom `axiom`, `unsafe`, or `partial` tokens in these helpers outside comments and strings; this rerun changes only the removal of the redundant `change` block.
 
 | Module | Audited declarations |
 | --- | ---: |
@@ -31,13 +31,9 @@ All 15 modules compiled, all 113 requested declarations passed the standard-axio
 | W34EnergyNormalize | 4 |
 | **Total** | **113** |
 
-The runtime is Lean 4.33.1, FormalConjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Receipt SHA256: `a22f4be50a383208029c957617b0c22ad602b411e2383a4622116155f511bc24`. ZIP SHA256: `16b20ef4dbac2c7bbc20c27a91393d561eabedc443ec43e9323d306545639f9c`.
+The runtime is Lean 4.33.1, FormalConjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Receipt SHA256: `761ab4f5cfea890d21bbfa369600d10da78e9e0504143ae2c2c347f96578141c`. ZIP SHA256: `0814672b6d14e17ba775f0338b4b7ba73a0e0350335a5d588ad409c424389045`.
 
-The earlier clean 101-declaration receipt remains in checks/run-47414683274, and the first Energy candidate's exact failure diagnostics remain in checks/run-47415504880. The full official upstream checker has not been run.
-
-## Warning-cleanup rerun awaiting verification
-
-Source commit `2472a3fee92da4b7940c5c5b6bb548fa47eb4d22` removes the single redundant `change` block and requests the same 15 modules / 113 declarations in [run 47417105044](https://github.com/tharunekam/math-work/actions/runs/47417105044). Its clean-rerun receipt is pending at this checkpoint. The preceding complete 113-declaration pass remains the verified milestone.
+The first complete 113-declaration receipt and its single style warning remain preserved in checks/run-47416372696. Earlier clean 101-declaration and failed Energy109 receipts remain in checks/run-47414683274 and checks/run-47415504880. No development rerun is pending at this checkpoint. The full official upstream checker has not been run.
 
 ## Mathematical scope and remaining gap
 
