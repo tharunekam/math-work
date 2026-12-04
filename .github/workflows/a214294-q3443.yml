@@ -1,0 +1,68 @@
+name: A214294 finite packing certificate search
+on:
+  push:
+    branches: [research/math-fleet/w30]
+    paths:
+      - .github/workflows/a214294-q3443.yml
+      - research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/run_q3443.py
+permissions:
+  contents: read
+concurrency:
+  group: a214294-q3443-w30
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the exact runner
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: job
+          sparse-checkout: research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute
+      - name: Check out frozen W10 models and independent proof checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: baff14066af3401d231f9ac785a589d1e6b4abf1
+          path: archive
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/packing33/
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packing33/
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packets.json
+            /research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packets/verified-full-board-consequences.tar.xz.part*
+            /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/trim.py
+            /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/check_lrat.mjs
+      - name: Check out CaDiCaL 2.1.3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          path: solver
+          persist-credentials: false
+      - name: Build pinned solver and record runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C job rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C archive rev-parse HEAD)" = baff14066af3401d231f9ac785a589d1e6b4abf1
+          test "$(git -C solver rev-parse HEAD)" = f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          (cd solver && ./configure && make -j2) > results/solver-build.log 2>&1
+          solver/build/cadical --version > results/solver-version.txt
+          python3 --version > results/python-version.txt
+          node --version > results/node-version.txt
+          sha256sum solver/build/cadical > results/solver-binary.sha256
+      - name: Reproduce baseline, check a known branch, and search q3443
+        run: python3 -I job/research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/run_q3443.py
+      - name: Preserve run receipts, witnesses, and proof evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a214294-q3443-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1
