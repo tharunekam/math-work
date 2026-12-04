@@ -17,7 +17,7 @@ theorem productDensity {E ι : Type*} [MeasurableSpace E] [Fintype ι]
   classical
   apply Measure.pi_eq
   intro s hs
-  rw [Measure.withDensity_apply _ (MeasurableSet.univ_pi hs), Measure.restrict_pi_pi]
+  rw [withDensity_apply _ (MeasurableSet.univ_pi hs), Measure.restrict_pi_pi]
   have hfi : Integrable (fun x : ι → E => ∏ i, f (x i))
       (Measure.pi (fun i => μ.restrict (s i))) :=
     Integrable.fintype_prod (fun i => hf.restrict)
@@ -26,7 +26,7 @@ theorem productDensity {E ι : Type*} [MeasurableSpace E] [Fintype ι]
   rw [← ofReal_integral_eq_lintegral_ofReal hfi (Filter.Eventually.of_forall hnn)]
   rw [integral_fintype_prod_eq_prod (fun _ : ι => f)]
   have hpart (i : ι) : ν (s i) = ENNReal.ofReal (∫ x in s i, f x ∂μ) := by
-    rw [hν, Measure.withDensity_apply _ (hs i)]
+    rw [hν, withDensity_apply _ (hs i)]
     exact (ofReal_integral_eq_lintegral_ofReal hf.restrict (Filter.Eventually.of_forall hn)).symm
   simp_rw [hpart]
   exact ENNReal.ofReal_prod_of_nonneg (fun i _ => integral_nonneg hn)
@@ -35,8 +35,8 @@ abbrev axis : Measure ℝ := volume.restrict (Ici 0)
 
 theorem unitExponentialDensity :
     expMeasure 1 = axis.withDensity (fun x => ENNReal.ofReal (Real.exp (-x))) := by
-  change volume.withDensity (exponentialPDF 1) = _
-  rw [← Measure.withDensity_indicator measurableSet_Ici]
+  change volume.withDensity (exponentialPDF 1) = (volume.restrict (Ici (0:ℝ))).withDensity _
+  rw [← withDensity_indicator measurableSet_Ici]
   congr 1
   funext x
   rw [exponentialPDF_eq]
@@ -45,8 +45,9 @@ theorem unitExponentialDensity :
   · simp [h, Set.mem_Ici]
 
 theorem axisIntegrable : Integrable (fun x : ℝ => Real.exp (-x)) axis := by
-  have h := integrableOn_exp_mul_Ioi (a := (-1 : ℝ)) (by norm_num) 0
-  simpa [axis] using (integrableOn_Ici_iff_integrableOn_Ioi.mpr h)
+  have h : IntegrableOn (fun x : ℝ => Real.exp ((-1 : ℝ) * x)) (Ici (0 : ℝ)) :=
+    Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi (integrableOn_exp_mul_Ioi (by norm_num) 0)
+  simpa [axis, IntegrableOn] using h
 
 abbrev rowLaw (n : ℕ) : Measure (Fin n → ℝ) :=
   Measure.pi (fun _ : Fin n => expMeasure 1)
@@ -54,6 +55,7 @@ abbrev rowLaw (n : ℕ) : Measure (Fin n → ℝ) :=
 abbrev boardLaw (m n : ℕ) : Measure (Fin m → Fin n → ℝ) :=
   Measure.pi (fun _ : Fin m => rowLaw n)
 
+set_option maxHeartbeats 1200000 in
 theorem boardDensity (m n : ℕ) :
     boardLaw m n =
      ((volume : Measure (Fin m → Fin n → ℝ)).restrict {a | ∀ i j, 0 ≤ a i j}).withDensity
@@ -63,7 +65,8 @@ theorem boardDensity (m n : ℕ) :
   let b : Measure (Fin n → ℝ) := Measure.pi (fun _ : Fin n => axis)
   let f : (Fin n → ℝ) → ℝ := fun r => ∏ j, Real.exp (-(r j))
   have hr : rowLaw n = b.withDensity (fun r => ENNReal.ofReal (f r)) :=
-    productDensity axis (expMeasure 1) _ axisIntegrable (fun x => Real.exp_nonneg _) unitExponentialDensity
+    productDensity (ι := Fin n) axis (expMeasure 1) (fun x : ℝ => Real.exp (-x))
+      axisIntegrable (fun x => Real.exp_nonneg _) unitExponentialDensity
   have hf : Integrable f b := Integrable.fintype_prod (fun _ : Fin n => axisIntegrable)
   have hn (r : Fin n → ℝ) : 0 ≤ f r := Finset.prod_nonneg (fun _ _ => Real.exp_nonneg _)
   have hb := productDensity (ι := Fin m) b (rowLaw n) f hf hn hr
