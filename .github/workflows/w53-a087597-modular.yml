@@ -1,0 +1,91 @@
+name: W53 A087597 modular certificates
+
+on:
+  push:
+    branches: [research/math-fleet/w53]
+    paths:
+      - .github/workflows/w53-a087597-modular.yml
+      - research/math-fleet/workers/w53/runs/20261204T2236Z-a087597/lean-modular/**
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w53'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      PACKET: research/math-fleet/workers/w53/runs/20261204T2236Z-a087597/lean-modular
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Create output directory
+        run: |
+          mkdir results
+          echo "$GITHUB_SHA" > results/research-commit.txt
+          date -u +%FT%TZ > results/start-utc.txt
+
+      - name: Check out the triggering research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w53/runs/20261204T2236Z-a087597/lean-modular/
+
+      - name: Read the previously verified elan bootstrap
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+
+      - name: Check out the canonical catalogue's FormalConjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Bind the compiler and every dependency revision
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          sha256sum --check <<EOF
+          a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  runtime/$INSTALLER
+          c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json
+          EOF
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "runtime/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+
+      - name: Check the A087597 modular identities
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 -I "evidence/$PACKET/verify.py" "$PWD/formal" "$PWD/results"
+
+      - name: Retain compiler output and run binding
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w53-a087597-modular-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
