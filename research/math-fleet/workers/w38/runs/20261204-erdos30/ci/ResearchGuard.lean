@@ -1,5 +1,6 @@
 import CubicPsdTools
 import FiniteSidonChecks
+import SingerCompression
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -16,3 +17,21 @@ import FiniteSidonChecks
 #print axioms W38.FiniteSidonChecks.missing_six
 #print axioms W38.FiniteSidonChecks.five_present
 #print axioms W38.FiniteSidonChecks.no_cyclic_extension
+
+#print axioms W38.SingerCompression.singer_cyclic_difference_unique
+#print axioms W38.SingerCompression.singer_cyclic_difference_complete
+#print axioms W38.SingerCompression.singer_strictMono
+#print axioms W38.SingerCompression.retained_deleted_partition
+#print axioms W38.SingerCompression.deletions_nonadjacent
+#print axioms W38.SingerCompression.exact_position_map
+#print axioms W38.SingerCompression.exact_merged_gaps
+#print axioms W38.SingerCompression.replacement_bounds
+#print axioms W38.SingerCompression.exact_new_gaps
+#print axioms W38.SingerCompression.output_gap_identity
+#print axioms W38.SingerCompression.output_strictMono
+#print axioms W38.SingerCompression.output_sum_unique
+#print axioms W38.SingerCompression.output_differences_exact
+#print axioms W38.SingerCompression.exact_compression_lengths
+#print axioms W38.SingerCompression.exact_repair_budget
+#print axioms W38.SingerCompression.every_unit_dilation_window_cap
+#print axioms W38.SingerCompression.no_six_mark_window
