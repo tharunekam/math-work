@@ -1,0 +1,60 @@
+{
+  "status": "INDEPENDENT_MATHEMATICAL_AND_EXACT_IDENTITY_REVIEW_PASSED",
+  "completed_at": "2026-12-04 19:19:17 UTC",
+  "proofs": [
+    {
+      "path": "FIXED_SATURATED_ORIGIN_DISKS.md",
+      "blob": "431aea9ebba5b50115c59a4fddc9904bd640978c",
+      "sha256": "ec98f376e79a26531d4784c24c0b4589775ba1e827e8463061411ef6042a72c3",
+      "bytes": 9362
+    },
+    {
+      "path": "UNIFORM_MARKED_PREFIX_CLUSTER.md",
+      "blob": "fdd6af1665858b90cd55719daeea544ece2591ce",
+      "sha256": "7a8c233543f43c9008fde58979217003c7915fc09c327f72935d9906ceb945af",
+      "bytes": 9371
+    },
+    {
+      "path": "check_uniform_marked_prefix_cluster.mjs",
+      "blob": "bdaff080efea7341c7cee826fc4690a774f96530",
+      "sha256": "806ca60d8eb9efced04848f09293f540f133375f68f3925eb99f4e8027fbc088",
+      "bytes": 4629
+    },
+    {
+      "path": "FINITE_HORIZON_LOG_TRANSPORT.md",
+      "blob": "44c2e1c8de69ddb279a3433c16975484241a77e1",
+      "sha256": "5c805b20712a0d5decfc67870999be852e206437b09f8cee3dc470918d17eb64",
+      "bytes": 5372
+    }
+  ],
+  "root_checker": {
+    "path": "check_survivor_log_transport.mjs",
+    "blob": "731127cc49eafd12b4b8c6e9edd7a18a81a52a33",
+    "sha256": "07eee5c1247cfbb15105b2bc7253b2b9e5350f6c19ecfb000d9a6b2c7e597546",
+    "bytes": 5936,
+    "reproduction_command": "node check_survivor_log_transport.mjs",
+    "result": {
+      "boards": 78,
+      "evaluations": 468,
+      "finiteRows": 1818,
+      "coefficientIdentities": 7164,
+      "stationaryIdentities": 1807,
+      "zeroStationaryPivots": 11,
+      "finiteEndpoints": 306,
+      "infiniteEndpoints": 162,
+      "exactArithmeticChecks": 15
+    }
+  },
+  "prefix_checker": {
+    "reproduction_command": "node check_uniform_marked_prefix_cluster.mjs",
+    "result": {
+      "cases": 36,
+      "comparisons": 432,
+      "configurations": 62856,
+      "zeroPricePivots": 36
+    }
+  },
+  "engine": "Complete unmodified standalone JavaScript sources in functions.exec V8 with capture-only console.log; exact BigInt Gaussian rationals.",
+  "primary_cluster_theorem": "Poghosyan and Ueltschi, arXiv:0811.4281v4, Theorem 2.1, Assumptions 1 and 2', including the final parenthetical following (2.9).",
+  "scope": "Analytic proofs establish all-rank saturated radius 1/512 and finite-horizon inverse-log-squared radius. Checks validate finite identities and constants, not universal extrapolation. No new Lean verdict, official_checked status, target completion, or upstream acceptance."
+}
