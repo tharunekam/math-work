@@ -1,0 +1,7 @@
+# Independent shores: 354 necessary alternatives
+
+For nonnegative normalized weights, write d_i for the weighted degree of i and Q for ordered edge mass. For an independent shore A, the cost of the unbalanced cut is P0(A)=Q(w)−2 sum_{i in A} w_i d_i. Indeed the cut deletes precisely the edges incident with A; each such edge contributes twice to ordered Q. Enlarging an independent A never increases its cost, and every independent shore is light by the original independent-mass hypothesis.
+
+The kernel-verified disjoint_light_shores theorem shows that a putative paired obstruction requires P0(A)>2/25 or P0(B)>2/25 for every disjoint independent pair. It suffices to check the inclusion-maximal pairs: while a vertex can be added to either shore preserving independence and disjointness, extend that shore. The two costs can only decrease. The finite graph has 50,682 unordered nonidentical disjoint pairs, including pairs with the empty set; among these there are 354 maximal pairs using 192 different shores. The omitted pair (empty,empty) adds no restriction.
+
+These cuts handle both the positive /2000 weighting outside the balanced-C5 hull and the /286000 weighting inside it, even though both escaped 62,014 stored capacity patterns. Uniform weights fail the independent-only test, with best worst endpoint 11/128>2/25; the already-checked uniform small-cap lemma covers that weighting. The 354 alternatives do not constitute a global proof. Run `python3 independent_shores.py` for the complete reconstruction.

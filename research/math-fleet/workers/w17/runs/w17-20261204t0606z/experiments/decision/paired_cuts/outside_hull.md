@@ -1,0 +1,11 @@
+# A positive outside-hull escape after all 62,014 archived profiles
+
+Use weights [32,12,52,1,293,14,1,205,35,367,50,106,143,228,72,389] over 2000 in literal Vega order. Every coordinate is positive, the maximum is 389/2000, the independence number is 785/2000, the maximum weighted degree is 782/2000, the core mass is 610/2000, and the ordered outer masses are 617/2000≤773/2000.
+
+Every balanced literal five-cycle measure satisfies twice the weight at vertex i ≤ total weight of its neighbors. Each cycle containing i includes two neighbors, and cycles not containing i contribute nonnegative neighbor mass. Convex combinations preserve all sixteen inequalities. At vertex 15 the displayed weighting gives 778/2000>773/2000. This proves noncontainment without a numerical separating hyperplane.
+
+A complete independent integer replay tests all 62,014 capacity profiles and finds zero hits. It checks every nonempty independent set I and its full common anticomplement T. The largest m(T)(m(I)−1/10) is 79191/2000000<1/25. Among m(I)≥11/50 the largest m(I)+m(T) is 979/2000<1/2. All 158 literal cycle tests fail both kernel-checked C5 alternatives. The closest C5-homomorphic induced support requires deleting 138/2000. The verifier establishes that exact optimum directly by testing the 293 supports of deletion mass at most 138/2000 for a homomorphism, independently of the 175 maximal-support catalog. The point also escapes the declared regular and near-equality cap profiles and the compiled five-cap lower/upper criterion.
+
+This is a coverage obstruction, not an H1 counterexample. Of 73,600 feasible directed mask/pivot choices, 3,451 give a sparse half and 2,738 violate the paired obstruction. The same mask 27139 with pivot 7 and residual 183/2000 attains the minimum one-sided and paired energies, 92776/4000000 and 203590/4000000 respectively. A cycle-hull theorem by itself therefore cannot finish the current exterior region, even when the archived bands and exact base-product tests are added.
+
+Run `node verify_c5_hull_escape.js union_profiles.json.gz`. The expected input has SHA256 9add96abf998bb849bb55fea2708642d7e345cd3342dc88a3188619f4486431c. The code uses integers throughout the audited finite enumerations, with products far below 2^53. Graph adjacency is generated from its literal definition.
