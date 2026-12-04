@@ -7,12 +7,22 @@ open Std.Sat Rup
 
 abbrev PointTree := Nat → CellId × Nat
 
+def pointChoices (p : CellId) (placed : List Slot) : List Slot :=
+  (slotsAt p).filter fun t => !(placed.any fun s => localConflict s t)
+
+theorem pointChoices_mem {x : Slot → Bool} (comp : compatible x) {placed : List Slot}
+    (hs : ∀ s∈placed, x s=true) {p : CellId} (covered : pointOf p ∉ selectedHoles x) :
+    ∃ t ∈ pointChoices p placed, x t=true := by
+  obtain ⟨t,ht,on⟩ := localChoices_mem comp hs covered 0
+  unfold localChoices at ht
+  exact ⟨t,(List.mergeSort_perm ..).mem_iff.mp ht,on⟩
+
 def pointCheck (target : List CellId) (tree : PointTree) : Nat → Nat → List Slot → Bool
   | 0, _, _ => false
   | fuel+1, i, placed =>
     let row := tree i
     decide (row.1 ∈ target) &&
-      ((localChoices 0 row.1 placed).zipIdx.all fun pair =>
+      ((pointChoices row.1 placed).zipIdx.all fun pair =>
         pointCheck target tree fuel (row.2+pair.2) (pair.1::placed))
 
 theorem pointCheck_sound (target : List CellId) (tree : PointTree)
@@ -26,9 +36,9 @@ theorem pointCheck_sound (target : List CellId) (tree : PointTree)
     obtain ⟨member,children⟩ := Bool.and_eq_true_iff.mp checked
     let row := tree i
     have inside : row.1 ∈ target := of_decide_eq_true member
-    obtain ⟨t,ht,on⟩ := localChoices_mem comp activePlaced (coveredTarget row.1 inside) 0
+    obtain ⟨t,ht,on⟩ := pointChoices_mem comp activePlaced (coveredTarget row.1 inside)
     obtain ⟨j,hj⟩ := List.mem_iff_getElem?.mp ht
-    have pair : (t,j) ∈ (localChoices 0 row.1 placed).zipIdx :=
+    have pair : (t,j) ∈ (pointChoices row.1 placed).zipIdx :=
       List.mk_mem_zipIdx_iff_getElem?.mpr hj
     have good := List.all_eq_true.mp children (t,j) pair
     apply ih (row.2+j) (t::placed) _ good

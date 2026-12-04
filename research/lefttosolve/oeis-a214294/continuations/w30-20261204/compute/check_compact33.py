@@ -1,4 +1,4 @@
-"""Compile the conditional side-33 kernel pilot and check thirty transitive axiom reports."""
+"""Compile the conditional side-33 kernel pilot and check forty-five transitive axiom reports."""
 import hashlib
 import json
 import os
@@ -12,13 +12,17 @@ CANONICAL = Path("/pinned/oeis-a214294.lean")
 FC = Path("/formal")
 OUT = Path("/out")
 NAMESPACE = "Packing33Pilot"
-NAMES = ["area","exact_fourteen_subpacking","disproof_of_exact_hole_refutation","Primitive.physical","Rup.disproof_of_checked_trace","cutClause_physical","Rup.disproof_of_rules","P00.exclude_of_checked_trace","Rup.sample_input_valid","Rup.sample_input_identity","Rup.checked_p00_step_213590","Rup.p00_step_213590_physical","Rup.HintFree.verified_sound","Rup.HintFree.replays213590","Rup.HintFree.replays209395","Rup.HintFree.replays213735","Rup.HintFree.replays234602","Budget.minimum_at_most_seven","Budget.seven_shape","Budget.complete_cap_split","pointCheck_sound","pointCut_physical","pointCutControl3","pointCutControl30","Rup.Watched.verifyFrom_sound","Rup.Watched.watched213590","Rup.Watched.watched209395","Rup.Watched.watched213735","Rup.Watched.watched234602","Rup.Watched.watchedTerminalControl"]
+NAMES = ["area","exact_fourteen_subpacking","disproof_of_exact_hole_refutation","Primitive.physical","Rup.disproof_of_checked_trace","cutClause_physical","Rup.disproof_of_rules","P00.exclude_of_checked_trace","Rup.sample_input_valid","Rup.sample_input_identity","Rup.checked_p00_step_213590","Rup.p00_step_213590_physical","Rup.HintFree.verified_sound","Rup.HintFree.replays213590","Rup.HintFree.replays209395","Rup.HintFree.replays213735","Rup.HintFree.replays234602","Budget.minimum_at_most_seven","Budget.seven_shape","Budget.complete_cap_split","pointCheck_sound","pointCut_physical","pointCutControl3","pointCutControl30","Rup.Watched.verifyFrom_sound","Rup.Watched.watched213590","Rup.Watched.watched209395","Rup.Watched.watched213735","Rup.Watched.watched234602","Rup.Watched.watchedTerminalControl","P00.Capsule.decodeLiftedCutControl","P00.dimacs_place","P00.dimacs_hole","P00.regional_seed","P00.regional_carry","P00.regional_step","P00.regional_overflow","P00.cross_unit","P00.fixed_unit","CapDP.GeometryTransfer.mem_tile_lane","CapDP.GeometryTransfer.hits_core_iff_anchor","CapDP.GeometryTransfer.mem_groups_iff","CapDP.GeometryTransfer.filter_selection","CapDP.GeometryTransfer.fits_pending","CapDP.GeometryTransfer.evaluate_iff_schedule"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 FORMAL_COMMIT = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 STATEMENT_COMMIT = "d61454e96eda304c0866bf78fa53f2c8ba011321"
 STATEMENT_BLOB = "8e6f47db25dce111b34a67c5e5c0c7e474202d37"
+
+
+def qualified(name):
+    return name if name.startswith("CapDP.") else NAMESPACE + "." + name
 
 
 def digest(path):
@@ -102,11 +106,11 @@ def main():
                          + "(selectedHoles x).card ≠ 14) : "
                          + "¬ (type_of% @OMA.S_oeis_a214294.main) := "
                          + "disproof_of_exact_hole_refutation cert\n"
-                         + "".join("#print axioms " + NAMESPACE + "." + name + "\n" for name in NAMES))
+                         + "".join("#print axioms " + qualified(name) + "\n" for name in NAMES))
         messages = compile_module("Compact33Audit", env)
         reports = {}
         for name in NAMES:
-            full = NAMESPACE + "." + name
+            full = qualified(name)
             pattern = re.compile(r"'" + re.escape(full) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
             matched = [m for msg in messages if (m := pattern.fullmatch(str(msg.get("data", "")).strip()))]
             assert len(matched) == 1, full

@@ -92,11 +92,11 @@ def install (fuel : Nat) (w : W) (c : Clause) : W :=
       let (s,fail) := propagate fuel s
       {s with contradiction := fail}
 
-def markVars (ls : List Code) (omit : Option Nat) (bits : Nat) : Nat :=
-  ls.foldl (fun b l => if some (l/2)=omit then b else b ||| 2^(l/2)) bits
+def markVars (ls : List Code) (excludedVar : Option Nat) (bits : Nat) : Nat :=
+  ls.foldl (fun b l => if some (l/2)=excludedVar then b else b ||| 2^(l/2)) bits
 
-def reasons (w : W) (fail : Nat) (omit : Option Nat) : List Nat := Id.run do
-  let mut used := markVars ((w.rows[fail]?).getD []) omit 0
+def reasons (w : W) (fail : Nat) (excludedVar : Option Nat) : List Nat := Id.run do
+  let mut used := markVars ((w.rows[fail]?).getD []) excludedVar 0
   let mut out := [fail]
   for yes in w.trail do
     let v := yes/2
@@ -135,16 +135,16 @@ def trial (fuel : Nat) (base : W) (c : Clause) : W × List Nat :=
       let (s,fail) := propagate fuel s
       (rollback base s, match fail with | none => [] | some i => reasons s i none)
 
-def prefixState (db : Nat → Clause) (m variables : Nat) : W :=
-  (List.range m).foldl (fun s i => install (variables+2) s (db i)) (initial variables)
+def prefixState (db : Nat → Clause) (m numVars : Nat) : W :=
+  (List.range m).foldl (fun s i => install (numVars+2) s (db i)) (initial numVars)
 
-def verifyFrom (db : Nat → Clause) (variables : Nat) : Nat → Nat → W → Bool
+def verifyFrom (db : Nat → Clause) (numVars : Nat) : Nat → Nat → W → Bool
   | 0, _, _ => false
   | left+1, i, w =>
     let c := db i
-    let (s,hints) := trial (variables+2) w c
+    let (s,hints) := trial (numVars+2) w c
     go db i hints (start c) &&
-      (if c=[] then true else verifyFrom db variables left (i+1) (install (variables+2) s c))
+      (if c=[] then true else verifyFrom db numVars left (i+1) (install (numVars+2) s c))
 
 theorem replayed {db : Nat → Clause} {i : Nat} {hints : List Nat}
     (ok : go db i hints (start (db i))=true) (v : Nat → Bool)
@@ -155,13 +155,13 @@ theorem replayed {db : Nat → Clause} {i : Nat} {hints : List Nat}
   intro l hl eq
   exact fail (List.any_eq_true.mpr ⟨l,hl,by simpa using eq⟩)
 
-theorem verifyFrom_sound (db : Nat → Clause) (variables left i : Nat) (w : W)
-    (ok : verifyFrom db variables left i w=true) (v : Nat → Bool)
+theorem verifyFrom_sound (db : Nat → Clause) (numVars left i : Nat) (w : W)
+    (ok : verifyFrom db numVars left i w=true) (v : Nat → Bool)
     (inputs : ∀ j < i, (db j).eval v=true) : False := by
   induction left generalizing i w with
   | zero => simp [verifyFrom] at ok
   | succ k ih =>
-    rcases he : trial (variables+2) w (db i) with ⟨s,hints⟩
+    rcases he : trial (numVars+2) w (db i) with ⟨s,hints⟩
     simp only [verifyFrom,he] at ok
     obtain ⟨step,rest⟩ := Bool.and_eq_true_iff.mp ok
     have sat := replayed step v inputs
@@ -174,8 +174,8 @@ theorem verifyFrom_sound (db : Nat → Clause) (variables left i : Nat) (w : W)
       · simpa [same] using sat
       · exact inputs j (by omega)
 
-def verifiedStep (db : Nat → Clause) (i variables : Nat) : Bool :=
-  let (_, hints) := trial (variables+2) (prefixState db i variables) (db i)
+def verifiedStep (db : Nat → Clause) (i numVars : Nat) : Bool :=
+  let (_, hints) := trial (numVars+2) (prefixState db i numVars) (db i)
   go db i hints (start (db i))
 
 end Packing33Pilot.Rup.Watched

@@ -1376,12 +1376,22 @@ open Std.Sat Rup
 
 abbrev PointTree := Nat → CellId × Nat
 
+def pointChoices (p : CellId) (placed : List Slot) : List Slot :=
+  (slotsAt p).filter fun t => !(placed.any fun s => localConflict s t)
+
+theorem pointChoices_mem {x : Slot → Bool} (comp : compatible x) {placed : List Slot}
+    (hs : ∀ s∈placed, x s=true) {p : CellId} (covered : pointOf p ∉ selectedHoles x) :
+    ∃ t ∈ pointChoices p placed, x t=true := by
+  obtain ⟨t,ht,on⟩ := localChoices_mem comp hs covered 0
+  unfold localChoices at ht
+  exact ⟨t,(List.mergeSort_perm ..).mem_iff.mp ht,on⟩
+
 def pointCheck (target : List CellId) (tree : PointTree) : Nat → Nat → List Slot → Bool
   | 0, _, _ => false
   | fuel+1, i, placed =>
     let row := tree i
     decide (row.1 ∈ target) &&
-      ((localChoices 0 row.1 placed).zipIdx.all fun pair =>
+      ((pointChoices row.1 placed).zipIdx.all fun pair =>
         pointCheck target tree fuel (row.2+pair.2) (pair.1::placed))
 
 theorem pointCheck_sound (target : List CellId) (tree : PointTree)
@@ -1395,9 +1405,9 @@ theorem pointCheck_sound (target : List CellId) (tree : PointTree)
     obtain ⟨member,children⟩ := Bool.and_eq_true_iff.mp checked
     let row := tree i
     have inside : row.1 ∈ target := of_decide_eq_true member
-    obtain ⟨t,ht,on⟩ := localChoices_mem comp activePlaced (coveredTarget row.1 inside) 0
+    obtain ⟨t,ht,on⟩ := pointChoices_mem comp activePlaced (coveredTarget row.1 inside)
     obtain ⟨j,hj⟩ := List.mem_iff_getElem?.mp ht
-    have pair : (t,j) ∈ (localChoices 0 row.1 placed).zipIdx :=
+    have pair : (t,j) ∈ (pointChoices row.1 placed).zipIdx :=
       List.mk_mem_zipIdx_iff_getElem?.mpr hj
     have good := List.all_eq_true.mp children (t,j) pair
     apply ih (row.2+j) (t::placed) _ good
@@ -1534,11 +1544,11 @@ def install (fuel : Nat) (w : W) (c : Clause) : W :=
       let (s,fail) := propagate fuel s
       {s with contradiction := fail}
 
-def markVars (ls : List Code) (omit : Option Nat) (bits : Nat) : Nat :=
-  ls.foldl (fun b l => if some (l/2)=omit then b else b ||| 2^(l/2)) bits
+def markVars (ls : List Code) (excludedVar : Option Nat) (bits : Nat) : Nat :=
+  ls.foldl (fun b l => if some (l/2)=excludedVar then b else b ||| 2^(l/2)) bits
 
-def reasons (w : W) (fail : Nat) (omit : Option Nat) : List Nat := Id.run do
-  let mut used := markVars ((w.rows[fail]?).getD []) omit 0
+def reasons (w : W) (fail : Nat) (excludedVar : Option Nat) : List Nat := Id.run do
+  let mut used := markVars ((w.rows[fail]?).getD []) excludedVar 0
   let mut out := [fail]
   for yes in w.trail do
     let v := yes/2
@@ -1577,16 +1587,16 @@ def trial (fuel : Nat) (base : W) (c : Clause) : W × List Nat :=
       let (s,fail) := propagate fuel s
       (rollback base s, match fail with | none => [] | some i => reasons s i none)
 
-def prefixState (db : Nat → Clause) (m variables : Nat) : W :=
-  (List.range m).foldl (fun s i => install (variables+2) s (db i)) (initial variables)
+def prefixState (db : Nat → Clause) (m numVars : Nat) : W :=
+  (List.range m).foldl (fun s i => install (numVars+2) s (db i)) (initial numVars)
 
-def verifyFrom (db : Nat → Clause) (variables : Nat) : Nat → Nat → W → Bool
+def verifyFrom (db : Nat → Clause) (numVars : Nat) : Nat → Nat → W → Bool
   | 0, _, _ => false
   | left+1, i, w =>
     let c := db i
-    let (s,hints) := trial (variables+2) w c
+    let (s,hints) := trial (numVars+2) w c
     go db i hints (start c) &&
-      (if c=[] then true else verifyFrom db variables left (i+1) (install (variables+2) s c))
+      (if c=[] then true else verifyFrom db numVars left (i+1) (install (numVars+2) s c))
 
 theorem replayed {db : Nat → Clause} {i : Nat} {hints : List Nat}
     (ok : go db i hints (start (db i))=true) (v : Nat → Bool)
@@ -1597,13 +1607,13 @@ theorem replayed {db : Nat → Clause} {i : Nat} {hints : List Nat}
   intro l hl eq
   exact fail (List.any_eq_true.mpr ⟨l,hl,by simpa using eq⟩)
 
-theorem verifyFrom_sound (db : Nat → Clause) (variables left i : Nat) (w : W)
-    (ok : verifyFrom db variables left i w=true) (v : Nat → Bool)
+theorem verifyFrom_sound (db : Nat → Clause) (numVars left i : Nat) (w : W)
+    (ok : verifyFrom db numVars left i w=true) (v : Nat → Bool)
     (inputs : ∀ j < i, (db j).eval v=true) : False := by
   induction left generalizing i w with
   | zero => simp [verifyFrom] at ok
   | succ k ih =>
-    rcases he : trial (variables+2) w (db i) with ⟨s,hints⟩
+    rcases he : trial (numVars+2) w (db i) with ⟨s,hints⟩
     simp only [verifyFrom,he] at ok
     obtain ⟨step,rest⟩ := Bool.and_eq_true_iff.mp ok
     have sat := replayed step v inputs
@@ -1616,8 +1626,8 @@ theorem verifyFrom_sound (db : Nat → Clause) (variables left i : Nat) (w : W)
       · simpa [same] using sat
       · exact inputs j (by omega)
 
-def verifiedStep (db : Nat → Clause) (i variables : Nat) : Bool :=
-  let (_, hints) := trial (variables+2) (prefixState db i variables) (db i)
+def verifiedStep (db : Nat → Clause) (i numVars : Nat) : Bool :=
+  let (_, hints) := trial (numVars+2) (prefixState db i numVars) (db i)
   go db i hints (start (db i))
 
 end Packing33Pilot.Rup.Watched
@@ -1872,3 +1882,628 @@ theorem watched234602 : verifiedStep db234602 128 7203 = true := by
   decide +kernel
 
 end Packing33Pilot.Rup.Watched
+
+
+/-! Bounded, pure decoding for the p00 capsule. The reader requires exact
+section lengths, consumes every byte, and returns none on an invalid field. -/
+namespace Packing33Pilot.P00.Capsule
+open Rup
+
+structure Reader where
+  data : Array Nat
+  pos : Nat
+  stop : Nat
+
+def getByte (r : Reader) : Option (Nat × Reader) := do
+  guard (r.pos < r.stop)
+  let b ← r.data[r.pos]?
+  guard (b < 256)
+  return (b,{r with pos := r.pos+1})
+
+def readVar : Nat → Reader → Option (Nat × Reader)
+  | 0, _ => none
+  | k+1, r => do
+    let (b,r) ← getByte r
+    if b<128 then return (b,r)
+    let (hi,r) ← readVar k r
+    return (b%128+128*hi,r)
+
+def uint := readVar 8
+
+def window (r : Reader) (n : Nat) : Option (Reader × Reader) := do
+  guard (r.pos+n ≤ r.stop)
+  return ({r with stop := r.pos+n},{r with pos := r.pos+n})
+
+def digit (c : Char) : Option Nat :=
+  let n := c.toNat
+  if 65≤n ∧ n≤90 then some (n-65)
+  else if 97≤n ∧ n≤122 then some (n-97+26)
+  else if 48≤n ∧ n≤57 then some (n-48+52)
+  else if n=43 then some 62
+  else if n=47 then some 63 else none
+
+def base64Part : List Char → Option (List Nat)
+  | [] => some []
+  | a::b::c::d::tail => do
+    let p ← digit a
+    let q ← digit b
+    let b0 := 4*p+q/16
+    if c='=' then
+      guard (d='=' ∧ tail=[] ∧ q%16=0)
+      return [b0]
+    let t ← digit c
+    let b1 := 16*(q%16)+t/4
+    if d='=' then
+      guard (tail=[] ∧ t%4=0)
+      return [b0,b1]
+    let u ← digit d
+    let rest ← base64Part tail
+    return b0::b1::(64*(t%4)+u)::rest
+  | _ => none
+
+def fromBase64 (parts : Array String) : Option (Array Nat) := do
+  let mut out := #[]
+  for part in parts do
+    let ls ← base64Part part.toList
+    out := ls.foldl (fun a n => a.push n) out
+  return out
+
+structure Tag where
+  kind : Nat
+  a : Nat
+  b : Nat
+  deriving DecidableEq, Inhabited
+
+def tagArg (r : Reader) (prev : Array Nat) (k : Nat) : Option (Nat × Reader × Array Nat) := do
+  let (z,r) ← uint r
+  let old ← prev[k]?
+  let delta := z/2
+  guard (z%2=0 ∨ delta+1≤old)
+  let value := if z%2=0 then old+delta else old-(delta+1)
+  return (value,r,prev.setIfInBounds k value)
+
+def tagLoop : Nat → Reader → Array Nat → Array Tag → Option (Array Tag × Reader)
+  | 0, r, _, out => some (out,r)
+  | n+1, r, prev, out => do
+    let (k,r) ← getByte r
+    guard (k≤8)
+    let (a,r,prev) ← tagArg r prev (2*k)
+    if k=1 ∨ k=2 then
+      let (b,r,prev) ← tagArg r prev (2*k+1)
+      tagLoop n r prev (out.push ⟨k,a,b⟩)
+    else tagLoop n r prev (out.push ⟨k,a,0⟩)
+
+def readGaps : Nat → Reader → Nat → Array Nat → Option (Array Nat × Reader)
+  | 0, r, _, out => some (out,r)
+  | n+1, r, previous, out => do
+    let (d,r) ← uint r
+    let next := previous+d
+    readGaps n r next (out.push next)
+
+structure Cut where
+  target : List CellId
+  nodes : Array (CellId × Nat)
+  fuel : Nat
+
+def cutLoopRows (points : Array CellId) :
+    Nat → Reader → Nat → Array (CellId × Nat) → Option (Array (CellId × Nat) × Nat × Reader)
+  | 0, r, first, rows => some (rows,first,r)
+  | n+1, r, first, rows => do
+    let (word,r) ← uint r
+    let point ← points[word%64]?
+    cutLoopRows points n r (first+word/64) (rows.push (point,first))
+
+def cutLoop : Nat → Reader → Array Cut → Option (Array Cut × Reader)
+  | 0, r, out => some (out,r)
+  | n+1, r, out => do
+    let (size,r) ← uint r
+    guard (0<size ∧ size≤64)
+    let (ids,r) ← readGaps size r 0 #[]
+    guard (ids.all (fun i => decide (i<1089)))
+    let points := ids.map cellOfCode
+    let (count,r) ← uint r
+    let (fuel,r) ← uint r
+    guard (0<count ∧ count≤r.stop-r.pos ∧ 0<fuel ∧ fuel≤count)
+    let (rows,first,r) ← cutLoopRows points count r 1 #[]
+    guard (first=count)
+    cutLoop n r (out.push ⟨points.toList,rows,fuel⟩)
+
+def learnLoop : Nat → Reader → Array Clause → Option (Array Clause × Reader)
+  | 0, r, out => some (out,r)
+  | n+1, r, out => do
+    let (size,r) ← uint r
+    guard (size≤r.stop-r.pos)
+    let (codes,r) ← readGaps size r 0 #[]
+    guard (codes.all (fun k => decide (2≤k ∧ k<17036)))
+    let lits := codes.toList.map (fun k => (k/2,k%2==1))
+    learnLoop n r (out.push lits)
+
+structure Packet where
+  tags : Array Tag
+  cuts : Array Cut
+  learned : Array Clause
+
+def decode (raw : Array Nat) : Option Packet := do
+  let (nt,r) ← uint ⟨raw,0,raw.size⟩
+  let (a,r) ← window r nt
+  let (count,a) ← uint a
+  guard (count≤a.stop-a.pos)
+  let (tags,a) ← tagLoop count a (Array.replicate 18 0) #[]
+  guard (a.pos=a.stop)
+  let (nk,r) ← uint r
+  let (b,r) ← window r nk
+  let (count,b) ← uint b
+  guard (count≤b.stop-b.pos)
+  let (cuts,b) ← cutLoop count b #[]
+  guard (b.pos=b.stop)
+  let (count,r) ← uint r
+  guard (count≤r.stop-r.pos)
+  let (learned,r) ← learnLoop count r #[]
+  guard (r.pos=r.stop)
+  return ⟨tags,cuts,learned⟩
+
+def metrics (parts : Array String) : Option (Nat × Nat × Nat × Nat) := do
+  let bytes ← fromBase64 parts
+  let p ← decode bytes
+  return (p.tags.size,p.cuts.size,p.learned.size,p.cuts.foldl (fun total k => total+k.nodes.size) 0)
+
+end Packing33Pilot.P00.Capsule
+
+namespace Packing33Pilot.P00.Capsule
+private def bytesControl := #["AwEIAMwBAST3BQEBHwIBBBwDARsBAQMDGQECBB4dAQMBHAIBAxwDAQIaAQIDggEU4AFc3AFcIVRUYliZAWJdzwFiIp0BmQFQ4gFKHRlZFFQLXd0BGgsaFVZeY2MXG58B","XxubAZYBF9cBVxcTkwHLAYMCEdEBQ0NRgQKLAUALC0vDAUFRhwGHAosBREsHhwEBB4EChwFATIEBA0NECwsLBEcLggFBhQFERAREQYUBAQdHBAEMBEQEAgFBBwcCAgFB","BM0BAgKJAVJIUhKOAQkOCUkGAgOeOPUBuBIA"]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 120000000 in
+theorem decodeLiftedCutControl : metrics bytesControl = some (1,1,2,130) := by
+  decide +kernel
+end Packing33Pilot.P00.Capsule
+
+
+/-! Physical meaning of the regional counters and fixed hole units in p00. -/
+namespace Packing33Pilot.P00
+open Std.Sat
+
+def baseOffset (q : Fin 4) : Nat :=
+  if q.val = 0 then 0 else if q.val = 1 then 512 else if q.val = 2 then 1792 else 3072
+
+def regionalHole (q : Fin 4) (i : Nat) : Nat := 3845 + pointCode (regionPoint q i)
+def regionalRow (q : Fin 4) (i : Nat) : Nat := 4934 + baseOffset q + i * cap q
+
+theorem cap_pos (q : Fin 4) : 0 < cap q := by
+  unfold cap
+  split <;> omega
+
+theorem slot_decode (s : Slot) : slotOfCode (slotCode s) = s := by
+  rcases s with ⟨r,c,a,b⟩
+  simp only [slotOfCode,slotCode,Prod.mk.injEq,Fin.ext_iff]
+  omega
+
+theorem dimacs_place (x : Slot → Bool) (s : Slot) :
+    dimacsValue x (varCode (.place s)) = x s := by
+  have bound := slotCode_lt s
+  have nz : slotCode s + 1 ≠ 0 := by omega
+  have ub : slotCode s + 1 ≤ 3844 := by omega
+  simp [varCode,dimacsValue,nz,ub,slot_decode]
+
+theorem dimacs_hole (x : Slot → Bool) (p : CellId) :
+    dimacsValue x (varCode (.hole p)) = decide (pointOf p ∈ selectedHoles x) := by
+  have nz : 3845 + p.val ≠ 0 := by omega
+  have low : ¬ 3845 + p.val ≤ 3844 := by omega
+  have high : 3845 + p.val ≤ 4933 := by omega
+  have decode : cellOfCode p.val = p := by
+    apply Fin.ext
+    exact Nat.mod_eq_of_lt p.isLt
+  simp [varCode,dimacsValue,nz,low,high,decode]
+
+theorem regional_point_inside (q : Fin 4) (i : Nat) (hi : i < 256) :
+    regionPoint q i ∈ board 33 := by
+  rw [mem_board]
+  unfold regionPoint
+  split_ifs <;> dsimp <;> omega
+
+theorem point_decode {p : Cell} (hp : p ∈ board 33) :
+    pointOf (cellOfCode (pointCode p)) = p := by
+  rcases p with ⟨r,c⟩
+  have inside := mem_board.mp hp
+  simp only [pointOf,cellOfCode,pointCode,Prod.mk.injEq]
+  dsimp at inside ⊢
+  omega
+
+theorem regional_hole_value (x : Slot → Bool) (q : Fin 4) (i : Nat) (hi : i < 256) :
+    dimacsValue x (regionalHole q i) = decide (regionPoint q i ∈ selectedHoles x) := by
+  have inside := regional_point_inside q i hi
+  have hcode : pointCode (regionPoint q i) < 1089 := by
+    have h := mem_board.mp inside
+    unfold pointCode
+    omega
+  let p : CellId := ⟨pointCode (regionPoint q i),hcode⟩
+  have decoder : cellOfCode (pointCode (regionPoint q i)) = p := by
+    apply Fin.ext
+    exact Nat.mod_eq_of_lt hcode
+  have hp : pointOf p = regionPoint q i := by
+    rw [←decoder]
+    exact point_decode inside
+  simpa only [varCode,regionalHole,hp] using dimacs_hole x p
+
+theorem regional_counter_value (x : Slot → Bool) (q : Fin 4) (i j : Nat)
+    (hi : i < 256) (hj : j < cap q) :
+    dimacsValue x (regionalRow q i + j) =
+      decide (j < prefixCount (regionHoles x q) (i+1)) := by
+  fin_cases q <;>
+    dsimp [regionalRow,baseOffset,cap] at hj ⊢ <;>
+    simp only [dimacsValue] <;>
+    split_ifs <;> try omega
+  all_goals
+    dsimp [localCounter,cap]
+    congr 3 <;> omega
+
+theorem previous_row (q : Fin 4) (i j : Nat) (hi : 0 < i) :
+    regionalRow q i - cap q + j = regionalRow q (i-1) + j := by
+  fin_cases q <;> dsimp [regionalRow,baseOffset,cap] <;> omega
+
+theorem previous_last (q : Fin 4) (i : Nat) (hi : 0 < i) :
+    regionalRow q i - 1 = regionalRow q (i-1) + (cap q-1) := by
+  fin_cases q <;> dsimp [regionalRow,baseOffset,cap] <;> omega
+
+theorem regional_seed (x : Slot → Bool) (q : Fin 4) (i : Nat) (hi : i < 256) :
+    ([(regionalHole q i,false),(regionalRow q i,true)] : Rup.Clause).eval
+      (dimacsValue x) = true := by
+  have row := regional_counter_value x q i 0 hi (cap_pos q)
+  have hole := regional_hole_value x q i hi
+  by_cases h : regionPoint q i ∈ selectedHoles x
+  · have member : i ∈ regionHoles x q := by simp [regionHoles,hi,h]
+    have next := counter_seed (regionHoles x q) i member
+    simpa [CNF.Clause.eval,hole,Nat.add_zero,h] using row.trans (by simp [next])
+  · simp [CNF.Clause.eval,hole,h]
+
+theorem regional_carry (x : Slot → Bool) (q : Fin 4) (i j : Nat)
+    (hi : 0 < i) (hi' : i < 256) (hj : j < cap q) :
+    ([(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)] : Rup.Clause).eval
+      (dimacsValue x) = true := by
+  have hp : i-1 < 256 := by omega
+  have ip : i-1+1 = i := by omega
+  have prev := regional_counter_value x q (i-1) j hp hj
+  have next := regional_counter_value x q i j hi' hj
+  rw [ip] at prev
+  rw [previous_row q i j hi]
+  by_cases h : j < prefixCount (regionHoles x q) i
+  · have step := counter_carry (regionHoles x q) i j h
+    simp [CNF.Clause.eval,prev,next,h,step]
+  · simp [CNF.Clause.eval,prev,h]
+
+theorem regional_step (x : Slot → Bool) (q : Fin 4) (i j : Nat)
+    (hi : 0 < i) (hi' : i < 256) (hj : j+1 < cap q) :
+    ([(regionalHole q i,false),(regionalRow q i-cap q+j,false),
+        (regionalRow q i+j+1,true)] : Rup.Clause).eval (dimacsValue x) = true := by
+  have hp : i-1 < 256 := by omega
+  have ip : i-1+1 = i := by omega
+  have prev := regional_counter_value x q (i-1) j hp (by omega)
+  have next := regional_counter_value x q i (j+1) hi' hj
+  have hole := regional_hole_value x q i hi'
+  rw [ip] at prev
+  rw [previous_row q i j hi]
+  by_cases h : regionPoint q i ∈ selectedHoles x
+  · have member : i ∈ regionHoles x q := by simp [regionHoles,hi',h]
+    by_cases old : j < prefixCount (regionHoles x q) i
+    · have step := counter_step (regionHoles x q) i j member old
+      simp [CNF.Clause.eval,Nat.add_assoc,prev,next,hole,h,old,step]
+    · simp [CNF.Clause.eval,prev,hole,h,old]
+  · simp [CNF.Clause.eval,hole,h]
+
+theorem regional_overflow (x : Slot → Bool) (sig : Signature x) (q : Fin 4) (i : Nat)
+    (hi : 0 < i) (hi' : i < 256) :
+    ([(regionalHole q i,false),(regionalRow q i-1,false)] : Rup.Clause).eval
+      (dimacsValue x) = true := by
+  have capPositive := cap_pos q
+  have hp : i-1 < 256 := by omega
+  have ip : i-1+1 = i := by omega
+  have prev := regional_counter_value x q (i-1) (cap q-1) hp (by omega)
+  have hole := regional_hole_value x q i hi'
+  rw [ip] at prev
+  rw [previous_last q i hi]
+  by_cases h : regionPoint q i ∈ selectedHoles x
+  · have member : i ∈ regionHoles x q := by simp [regionHoles,hi',h]
+    have bound := le_trans (prefix_le_total (regionHoles x q) (i+1)) (sig.1 q)
+    have growth := prefix_succ (regionHoles x q) i
+    rw [if_pos member] at growth
+    have no : ¬ cap q-1 < prefixCount (regionHoles x q) i := by omega
+    simp [CNF.Clause.eval,hole,prev,h,no]
+  · simp [CNF.Clause.eval,hole,h]
+
+theorem cross_unit (x : Slot → Bool) (sig : Signature x) (p : CellId)
+    (axis : (pointOf p).1=16 ∨ (pointOf p).2=16) :
+    ([(3845+p.val,false)] : Rup.Clause).eval (dimacsValue x) = true := by
+  have no : pointOf p ∉ selectedHoles x := by
+    intro h
+    have hh := sig.2.1 (pointOf p) h
+    rcases axis with r | c
+    · exact hh.1 r
+    · exact hh.2 c
+  have value : dimacsValue x (3845+p.val) = false := by
+    simpa [varCode,no] using dimacs_hole x p
+  simp [CNF.Clause.eval,value]
+
+theorem fixed_unit (x : Slot → Bool) (sig : Signature x) (p : CellId)
+    (corner : ((pointOf p).1 < 16 ∧ (pointOf p).2 < 16) ∨
+      (16 < (pointOf p).1 ∧ 16 < (pointOf p).2)) :
+    ([(3845+p.val, decide (pointOf p=(2,3) ∨ pointOf p=(3,0) ∨
+      pointOf p=(30,29) ∨ pointOf p=(29,32)))] : Rup.Clause).eval (dimacsValue x) = true := by
+  have iffHole := sig.2.2 (pointOf p) corner
+  have value := dimacs_hole x p
+  simp only [varCode,iffHole] at value
+  simp [CNF.Clause.eval,value]
+
+end Packing33Pilot.P00
+
+
+/-!
+A finite three-column transfer for open V-pentomino strips. Rows outside
+the required core remain in all collision tests and in the emitted interface.
+-/
+namespace CapDP.GeometryTransfer
+
+abbrev Rows := Finset Nat
+
+structure Group where
+  first : Rows
+  middle : Rows
+  last : Rows
+  deriving DecidableEq
+
+structure Boundary where
+  now : Rows
+  next : Rows
+  deriving DecidableEq
+
+def emptyGroup : Group := ⟨∅, ∅, ∅⟩
+
+def combine (a b : Group) : Group :=
+  ⟨a.first ∪ b.first, a.middle ∪ b.middle, a.last ∪ b.last⟩
+
+def Compatible (a b : Group) : Prop :=
+  Disjoint a.first b.first ∧ Disjoint a.middle b.middle ∧ Disjoint a.last b.last
+
+instance (a b : Group) : Decidable (Compatible a b) := by
+  unfold Compatible
+  infer_instance
+
+/-- Full column footprints of one V with upper-left bounding-box row `r`.
+The two Boolean flags choose the bottom horizontal arm and right vertical arm. -/
+def tile (r : Nat) (bottom right : Bool) : Group :=
+  let h : Rows := {r + if bottom then 2 else 0}
+  let v : Rows := {r, r+1, r+2}
+  if right then ⟨h,h,v⟩ else ⟨v,h,h⟩
+
+def lane (g : Group) (c : Nat) : Rows :=
+  if c = 0 then g.first else if c = 1 then g.middle else if c = 2 then g.last else ∅
+
+theorem mem_tile_lane (r : Nat) (bottom right : Bool) (c y : Nat) (hc : c < 3) :
+    y ∈ lane (tile r bottom right) c ↔
+    r ≤ y ∧ y < r+3 ∧
+      (y = r + (if bottom then 2 else 0) ∨ c = (if right then 2 else 0)) := by
+  interval_cases c <;> cases bottom <;> cases right <;> simp [lane, tile] <;> omega
+
+theorem hits_core_iff_anchor (height r : Nat) (bottom right : Bool) :
+    (∃ c < 3, ∃ y < height, y ∈ lane (tile r bottom right) c) ↔ r < height := by
+  constructor
+  · rintro ⟨c, hc, y, hy, h⟩
+    exact lt_of_le_of_lt ((mem_tile_lane r bottom right c y hc).mp h).1 hy
+  · intro hr
+    let c : Nat := if right then 2 else 0
+    have hc : c < 3 := by cases right <;> simp [c]
+    refine ⟨c, hc, r, hr, (mem_tile_lane r bottom right c r hc).mpr ?_⟩
+    exact ⟨le_rfl, by omega, Or.inr rfl⟩
+
+def tilesAt (height : Nat) : List Group :=
+  (List.range height).flatMap fun r =>
+    [tile r false false, tile r false true, tile r true false, tile r true true]
+
+theorem mem_tilesAt (height r : Nat) (bottom right : Bool) (hr : r < height) :
+    tile r bottom right ∈ tilesAt height := by
+  apply List.mem_flatMap.mpr
+  refine ⟨r, List.mem_range.mpr hr, ?_⟩
+  cases bottom <;> cases right <;> simp
+
+theorem mem_tilesAt_iff (height : Nat) (g : Group) :
+    g ∈ tilesAt height ↔ ∃ r < height, ∃ b q : Bool, g = tile r b q := by
+  constructor
+  · intro h
+    obtain ⟨r, hr, hg⟩ := List.mem_flatMap.mp h
+    have choices : g = tile r false false ∨ g = tile r false true ∨
+        g = tile r true false ∨ g = tile r true true := by simpa using hg
+    rcases choices with hf | hf | hf | hf
+    · exact ⟨r, List.mem_range.mp hr, false, false, hf⟩
+    · exact ⟨r, List.mem_range.mp hr, false, true, hf⟩
+    · exact ⟨r, List.mem_range.mp hr, true, false, hf⟩
+    · exact ⟨r, List.mem_range.mp hr, true, true, hf⟩
+  · rintro ⟨r, hr, b, q, rfl⟩
+    exact mem_tilesAt height r b q hr
+
+/-- A width-three bounding box must fit to the right. In the final two
+columns the empty list allows only the group with empty footprint. -/
+def columnTiles (width height col : Nat) : List Group :=
+  if col+3 ≤ width then tilesAt height else []
+
+theorem legal_tile_in_column (height width row col : Nat) (b r : Bool)
+    (hr : row < height) (hc : col+3 ≤ width) :
+    tile row b r ∈ columnTiles width height col := by
+  simpa [columnTiles, hc] using mem_tilesAt height row b r hr
+
+def footprint : List Group → Group
+  | [] => emptyGroup
+  | t :: ts => combine t (footprint ts)
+
+/-- An actual selected sublist of distinct positions in the column's tile
+enumeration, with all selected footprints mutually disjoint. -/
+inductive Selection : List Group → List Group → Prop
+  | nil : Selection [] []
+  | skip (t : Group) {ts ss : List Group} (rest : Selection ts ss) :
+      Selection (t::ts) ss
+  | take (t : Group) {ts ss : List Group} (rest : Selection ts ss)
+      (clear : Compatible t (footprint ss)) :
+      Selection (t::ts) (t::ss)
+
+def groups : List Group → Finset Group
+  | [] => {emptyGroup}
+  | t :: ts =>
+    let older := groups ts
+    older ∪ (older.filter (Compatible t)).image (combine t)
+
+theorem selected_mem {pool chosen : List Group} (h : Selection pool chosen) :
+    footprint chosen ∈ groups pool := by
+  induction h with
+  | nil => simp [footprint, groups]
+  | skip t rest ih =>
+    exact Finset.mem_union_left _ ih
+  | take t rest clear ih =>
+    exact Finset.mem_union_right _ (Finset.mem_image.mpr
+      ⟨_, Finset.mem_filter.mpr ⟨ih, clear⟩, rfl⟩)
+
+theorem mem_groups_iff {pool : List Group} {g : Group} :
+    g ∈ groups pool ↔ ∃ chosen, Selection pool chosen ∧ footprint chosen = g := by
+  constructor
+  · induction pool generalizing g with
+    | nil =>
+      intro h
+      have h' : g = emptyGroup := by simpa [groups] using h
+      exact ⟨[], Selection.nil, h'.symm⟩
+    | cons t ts ih =>
+      intro h
+      rw [groups] at h
+      rcases Finset.mem_union.mp h with keep | add
+      · obtain ⟨ss, hs, eq⟩ := ih (g := _) keep
+        exact ⟨ss, Selection.skip t hs, eq⟩
+      · obtain ⟨g', hg', eq⟩ := Finset.mem_image.mp add
+        obtain ⟨hg, clear⟩ := Finset.mem_filter.mp hg'
+        obtain ⟨ss, hs, rfl⟩ := ih (g := _) hg
+        exact ⟨t::ss, Selection.take t hs clear, eq⟩
+  · rintro ⟨ss, hs, rfl⟩
+    exact selected_mem hs
+
+/-- Nonoverlap of an explicitly filtered physical selection is sufficient
+to place its footprint among the computed column choices. -/
+def Nonoverlap : List Group → Prop
+  | [] => True
+  | t :: ts => Compatible t (footprint ts) ∧ Nonoverlap ts
+
+theorem filter_selection (pool : List Group) (keep : Group → Bool)
+    (ok : Nonoverlap (pool.filter keep)) : Selection pool (pool.filter keep) := by
+  induction pool with
+  | nil => exact Selection.nil
+  | cons t ts ih =>
+    by_cases h : keep t = true
+    · have h' : Compatible t (footprint (ts.filter keep)) ∧ Nonoverlap (ts.filter keep) := by
+        simpa [h, Nonoverlap] using ok
+      simpa [h] using Selection.take t (ih h'.2) h'.1
+    · have h' : Nonoverlap (ts.filter keep) := by simpa [h] using ok
+      simpa [h] using Selection.skip t (ih h')
+
+structure Column where
+  pool : List Group
+  required : Rows
+
+/-- The aggregate occupation at the next unprocessed column is contributed
+by groups centered at its two preceding anchors. -/
+def pending (twoBack oneBack : Group) : Boundary :=
+  ⟨twoBack.last ∪ oneBack.middle, oneBack.last⟩
+
+def advance (s : Boundary) (g : Group) : Boundary := ⟨s.next ∪ g.middle, g.last⟩
+
+theorem advance_pending (a b g : Group) :
+    advance (pending a b) g = pending b g := rfl
+
+def Fits (core target : Rows) (s : Boundary) (g : Group) : Prop :=
+  Disjoint s.now g.first ∧ Disjoint s.next g.middle ∧ (s.now ∪ g.first) ∩ core = target
+
+instance (core target : Rows) (s : Boundary) (g : Group) : Decidable (Fits core target s g) := by
+  unfold Fits
+  infer_instance
+
+def emitted (core : Rows) (s : Boundary) (g : Group) : Rows := (s.now ∪ g.first) \ core
+
+/-- All three possible cross-anchor collisions, plus the exact coverage of
+the current core column. Each disjointness test includes overhang rows. -/
+def PhysicalFit (core target : Rows) (a b g : Group) : Prop :=
+  Disjoint a.last g.first ∧ Disjoint b.middle g.first ∧ Disjoint b.last g.middle ∧
+    (a.last ∪ b.middle ∪ g.first) ∩ core = target
+
+private theorem disjoint_merge (x y z : Rows) :
+    Disjoint (x ∪ y) z ↔ Disjoint x z ∧ Disjoint y z := by
+  constructor
+  · intro h
+    constructor
+    · apply Finset.disjoint_left.mpr
+      intro a ha hz
+      exact Finset.disjoint_left.mp h (Finset.mem_union_left _ ha) hz
+    · apply Finset.disjoint_left.mpr
+      intro a ha hz
+      exact Finset.disjoint_left.mp h (Finset.mem_union_right _ ha) hz
+  · rintro ⟨hx,hy⟩
+    apply Finset.disjoint_left.mpr
+    intro a ha hz
+    rcases Finset.mem_union.mp ha with h | h
+    · exact Finset.disjoint_left.mp hx h hz
+    · exact Finset.disjoint_left.mp hy h hz
+
+theorem fits_pending (core target : Rows) (a b g : Group) :
+    Fits core target (pending a b) g ↔ PhysicalFit core target a b g := by
+  simp only [Fits, PhysicalFit, pending, disjoint_merge, and_assoc]
+
+/-- All terminal boundaries and ordered overhang columns, obtained by
+successive transfers. Finsets merge coincident complete outputs. -/
+def evaluate (core : Rows) : List Column → Boundary → Finset (Boundary × List Rows)
+  | [], s => {(s, [])}
+  | c :: cs, s =>
+    ((groups c.pool).filter (Fits core c.required s)).biUnion fun g =>
+      (evaluate core cs (advance s g)).image fun p => (p.1, emitted core s g :: p.2)
+
+/-- A physical strip schedule chooses actual disjoint tiles in each anchor
+column. Its independent compatibility test uses the full footprints of
+the last two tile groups, before eliminating the current column. -/
+inductive Schedule (core : Rows) : Group → Group → List Column → Boundary → List Rows → Prop
+  | done (a b : Group) : Schedule core a b [] (pending a b) []
+  | step {a b : Group} {c : Column} {cs : List Column} {chosen : List Group}
+      {endState : Boundary} {output : List Rows}
+      (pick : Selection c.pool chosen)
+      (fit : PhysicalFit core c.required a b (footprint chosen))
+      (rest : Schedule core b (footprint chosen) cs endState output) :
+      Schedule core a b (c::cs) endState
+        (emitted core (pending a b) (footprint chosen) :: output)
+
+theorem schedule_mem {core : Rows} {a b : Group} {cs : List Column}
+    {endState : Boundary} {output : List Rows}
+    (h : Schedule core a b cs endState output) :
+    (endState,output) ∈ evaluate core cs (pending a b) := by
+  induction h with
+  | done a b => simp [evaluate]
+  | step pick fit rest ih =>
+    rw [evaluate]
+    apply Finset.mem_biUnion.mpr
+    exact ⟨_, Finset.mem_filter.mpr ⟨selected_mem pick, (fits_pending ..).mpr fit⟩,
+      Finset.mem_image.mpr ⟨_, ih, rfl⟩⟩
+
+theorem evaluate_iff_schedule (core : Rows) (a b : Group) (cs : List Column)
+    (endState : Boundary) (output : List Rows) :
+    (endState,output) ∈ evaluate core cs (pending a b) ↔ Schedule core a b cs endState output := by
+  constructor
+  · induction cs generalizing a b endState output with
+    | nil =>
+      intro h
+      rw [evaluate] at h
+      have eq : (endState, output) = (pending a b, []) := Finset.mem_singleton.mp h
+      have he : endState = pending a b := congrArg Prod.fst eq
+      have ho : output = [] := congrArg Prod.snd eq
+      subst endState
+      subst output
+      exact Schedule.done a b
+    | cons c cs ih =>
+      intro h
+      rw [evaluate] at h
+      obtain ⟨g, hg, hp⟩ := Finset.mem_biUnion.mp h
+      obtain ⟨hm, hf⟩ := Finset.mem_filter.mp hg
+      obtain ⟨chosen, hchosen, rfl⟩ := mem_groups_iff.mp hm
+      obtain ⟨⟨last, trace⟩, htrace, heq⟩ := Finset.mem_image.mp hp
+      cases heq
+      exact Schedule.step hchosen ((fits_pending ..).mp hf) (ih _ _ _ _ htrace)
+  · exact schedule_mem
+
+end CapDP.GeometryTransfer
