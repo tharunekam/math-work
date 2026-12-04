@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import sys
 
+from build_run import build
+
 
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
@@ -55,13 +57,27 @@ def check(formal, results):
     module.write_bytes(source)
     helper = results / "ResidualCertificate.lean"
     shutil.copyfile(packet / helper.name, helper)
+    require(hashlib.sha256(helper.read_bytes()).hexdigest() ==
+            "3d834478c2c1df2637681bcdf3a3d1757b1982b81a2d1366509bfff5d4407fbb",
+            "first checked helper changed")
+    certificate = packet / "certificate-84946903395355.json"
+    require(hashlib.sha256(certificate.read_bytes()).hexdigest() == "6ee7f2db62f91478dc6e70d21c228fca4cf2df73e94bdfe9afd53f63e72a07b9", "certificate hash")
+    require(build(certificate) == (packet / "FourUpper.lean").read_text(), "generated proof differs")
+    for filename in ("BoundedCount.lean", "FourUpper.lean"):
+        shutil.copyfile(packet / filename, results / filename)
+    names = ["HouZengCertificate." + n for n in (*NAMES, "a_le_exception_card",
+             "centralValue_eq", "catalanValue_eq", "row_covers")]
+    names.append("HouZengRegression.count_le")
     audit = results / "Audit.lean"
-    audit.write_text("import ResidualCertificate\n" + "".join(
-        f"#print axioms HouZengCertificate.{name}\n" for name in NAMES))
+    audit.write_text("import FourUpper\n"
+                     "example : OMA.S_oeis_a154404.a 84946903395355 ≤ 4 := HouZengRegression.count_le\n" +
+                     "".join(f"#print axioms {name}\n" for name in names))
 
     for label, args in (
         ("statement", ["-o", "OMAStatements/S_oeis_a154404.olean", "OMAStatements/S_oeis_a154404.lean"]),
         ("helper", ["-o", "ResidualCertificate.olean", helper.name]),
+        ("bounded", ["-o", "BoundedCount.olean", "BoundedCount.lean"]),
+        ("four_upper", ["-o", "FourUpper.olean", "FourUpper.lean"]),
         ("audit", [audit.name]),
     ):
         cmd = [compiler, *args]
@@ -72,8 +88,7 @@ def check(formal, results):
         require(result.returncode == 0, f"{label} failed with exit code {result.returncode}")
     log = (results / "audit.log").read_text()
     reports = {}
-    for short in NAMES:
-        name = "HouZengCertificate." + short
+    for name in names:
         matches = re.findall(r"'" + re.escape(name) +
                              r"' (depends on axioms: \[[^\]]*\]|does not depend on any axioms)", log)
         require(len(matches) == 1, f"ambiguous or missing axiom report for {name}")
@@ -81,7 +96,11 @@ def check(formal, results):
         axioms = sorted(x.strip() for x in values[1].split(",") if x.strip()) if values else []
         require(set(axioms) <= ALLOWED, f"unexpected axioms for {name}: {axioms}")
         reports[name] = axioms
-    return {"status": "kernel_checked", "scope": "conditional certificate framework",
+    return {"status": "kernel_checked", "scope": "finite upper bound",
+            "checked_statement": "OMA.S_oeis_a154404.a 84946903395355 ≤ 4",
+            "certificate_sha256": hashlib.sha256(certificate.read_bytes()).hexdigest(),
+            "module_sha256": {f: hashlib.sha256((results / f).read_bytes()).hexdigest()
+                              for f in ("BoundedCount.lean", "FourUpper.lean")},
             "root_established": False, "submitted": False, "official_checked": False,
             "toolchain": version, "formal_commit": FORMAL, "mathlib_commit": MATHLIB,
             "statement_git_blob": STATEMENT_BLOB,
