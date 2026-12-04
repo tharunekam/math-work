@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "problem": "mo-361229",
+  "lane": "number-field-closed-point-mass",
+  "status": "CANDIDATE_UNVERIFIED_ACCEPTED_DEPENDENCY",
+  "parent_problem_solved": false,
+  "exact_target_acceptance": false,
+  "module": {
+    "filename": "NumberFieldClosedPointMass.lean",
+    "bytes": 5553,
+    "sha256": "14cd50aff101719bab22694b83bc04ef52a6ee3300284cd942558d20f3e78a88",
+    "git_blob": "9ae7a4f9d31d7ee3117aea2e93f66ab1a634f519"
+  },
+  "probe": {
+    "bytes": 42706,
+    "sha256": "fec4a94b7defa1bb73c9ce5e1830770addc8d17ec07a329d1ea2584266b01670",
+    "git_blob": "925f933f516937c23c75e4ab5336b7cb12a5ca1e"
+  },
+  "request": {
+    "bytes": 1886,
+    "sha256": "e180efc805dec8773720d192ae5c28185fa57ca1fd81890ce60414d0cab7b6ec",
+    "git_blob": "8a957539661634a360ba2fea7f86e36b6b44bb7c"
+  },
+  "accepted_prerequisite": {
+    "module": "PrimeIdealMass",
+    "commit": "450ee9d519178d953e240bcde443b0f97613e8be",
+    "module_blob": "1db5e8f3e62c029836ca26aeb0ef4cbaf06de6a6",
+    "probe_blob": "9d9386b63dac69e1bcfe5aa1b3ab598b7d6079b0",
+    "probe_sha256": "2cc5ef50dfec1a3d299b2073a3b87def818b635414d443c9707d0a05f1688253",
+    "run_id": 47412267538,
+    "job_id": 145318639856,
+    "receipt_checkpoint": "783fc101d79fc7deae10d5f7efc32838ea888d93",
+    "status": "Parent independently reports successful compiler run and all eight standard-axiom reports; child fetched immutable source and recomputed SHA256.",
+    "preserved_exact_prefix": true
+  },
+  "new_namespace": "ProfiniteDomain.NumberFieldClosedPointMass",
+  "new_root_reports": [
+    "ProfiniteDomain.NumberFieldClosedPointMass.residueWeight_small",
+    "ProfiniteDomain.NumberFieldClosedPointMass.residueWeight_summable",
+    "ProfiniteDomain.NumberFieldClosedPointMass.tsum_residueWeight_eq",
+    "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_order_one",
+    "ProfiniteDomain.NumberFieldClosedPointMass.finite_residue_mass_tendsto_zero",
+    "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finset",
+    "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finite"
+  ],
+  "proof_steps": [
+    "Use HeightOneSpectrum.equivMaximalSpectrum with RingOfIntegers.not_isField to index the accepted height-one prime mass by maximal ideals.",
+    "Define residueWeight by Nat.card (RingOfIntegers K ⧸ p.asIdeal); at a maximal ideal this quotient is the actual residue field. Ideal.absNorm and Submodule.cardQuot reduce definitionally to this cardinal, so the transferred weight agrees exactly.",
+    "Transfer summability and the total logarithmic limit through the equivalence, using the accepted primeIdeal_mass_order_one theorem.",
+    "Bound every fixed finite prime sum between 0 and card(S)/2 for positive t. The normalizing denominator log(1/t) tends to infinity, so the finite part tends to zero.",
+    "Apply the summable finite/complement decomposition and subtract the negligible finite part; give both Finset and Set.Finite versions."
+  ],
+  "scope_exclusion": "The root owns specialization from excluding an algebraic integer to excluding a rational integer via the nonzero principal-ideal norm. This module does not duplicate that work or the accepted primeIdeal_mass_order_one proof.",
+  "verification": {
+    "compiled": false,
+    "placeholder_or_custom_axiom_tokens": 0,
+    "reports_requested": 15,
+    "request_import": "OMAStatements.S_mo_361229",
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  }
+}

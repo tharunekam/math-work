@@ -1568,29 +1568,28 @@ theorem perfectBase_fg_assemble
   set P := ↥(perfectClosure Ls Ebar) with hP
   have estar := Algebra.TensorProduct.cancelBaseChange Ls P Ebar Ebar L
   let gM := Algebra.TensorProduct.map (AlgHom.id Ebar Ebar) g
+  let gL : (P ⊗[Ls] L) →ₗ[P] L' := g.toLinearMap
+  let kL : (LinearMap.ker gL) →ₗ[P] (P ⊗[Ls] L) := (LinearMap.ker gL).subtype
   let g2 := gM.comp estar.symm.toAlgHom
   have : IsDomain (Ebar ⊗[P] L') := hdom
   have hBirr : IrreducibleSpace (PrimeSpectrum (Ebar ⊗[P] L')) := PrimeSpectrum.irreducibleSpace
-  have hgMeq : gM.toLinearMap = LinearMap.lTensor Ebar g.toLinearMap := rfl
   have hgMsurj : Function.Surjective gM := by
-    change Function.Surjective gM.toLinearMap
-    rw [hgMeq]
+    change Function.Surjective (LinearMap.lTensor Ebar gL)
     exact LinearMap.lTensor_surjective Ebar hsurj
   have hg2surj : Function.Surjective g2 := hgMsurj.comp estar.symm.surjective
 
   have : Module.Flat P Ebar := inferInstance
-  have hExact : Function.Exact ((LinearMap.ker g.toLinearMap).subtype) g.toLinearMap :=
-    LinearMap.exact_subtype_ker_map g.toLinearMap
-  have hExactE := Module.Flat.lTensor_exact (R := P) Ebar
-    (f := (LinearMap.ker g.toLinearMap).subtype) (g := g.toLinearMap) hExact
+  have hExact : Function.Exact kL gL := LinearMap.exact_subtype_ker_map gL
+  have hExactE : Function.Exact (LinearMap.lTensor Ebar kL) (LinearMap.lTensor Ebar gL) :=
+    Module.Flat.lTensor_exact (R := P) Ebar (f := kL) (g := gL) hExact
 
   have hgen : ∀ v,
-      IsNilpotent (estar (LinearMap.lTensor Ebar (LinearMap.ker g.toLinearMap).subtype v)) := by
+      IsNilpotent (estar (LinearMap.lTensor Ebar kL v)) := by
     intro v
     induction v using TensorProduct.induction_on with
     | zero => simp
     | tmul e x =>
-        rw [LinearMap.lTensor_tmul, Submodule.subtype_apply]
+        simp only [LinearMap.lTensor_tmul, kL, Submodule.subtype_apply]
         have hxnil : IsNilpotent ((x : P ⊗[Ls] L)) := by
           apply hker
           have hx2 : g.toLinearMap (x : P ⊗[Ls] L) = 0 := x.property
@@ -1608,8 +1607,9 @@ theorem perfectBase_fg_assemble
     intro u hu
     rw [RingHom.mem_ker] at hu
     have hu0 : gM (estar.symm u) = 0 := hu
-    have hwk : LinearMap.lTensor Ebar g.toLinearMap (estar.symm u) = 0 := by
-      rw [← hgMeq]; exact hu0
+    have hwk : LinearMap.lTensor Ebar gL (estar.symm u) = 0 := by
+      change gM (estar.symm u) = 0
+      exact hu0
     obtain ⟨v, hv⟩ := (hExactE (estar.symm u)).mp hwk
     rw [mem_nilradical]
     have hue : u = estar (estar.symm u) := by rw [AlgEquiv.apply_symm_apply]
@@ -2457,7 +2457,9 @@ private noncomputable def tensorProductPolynomialRingEquiv (k K Ω : Type u) [Fi
           (Algebra.TensorProduct.cancelBaseChange k k[X] k[X] Ω K))).toRingEquiv).trans
     (Algebra.TensorProduct.comm k Ω K).toRingEquiv
 
-set_option maxHeartbeats 3000000 in
+set_option backward.isDefEq.respectTransparency false in
+set_option diagnostics true in
+set_option maxHeartbeats 5000000 in
 private theorem isPrime_nilradical_tensorProduct_ratFunc_iff (k K Ω : Type u) [Field k] [Field K]
     [Algebra k K] [Field Ω] [Algebra k Ω] [Algebra k⟮X⟯ Ω] [IsScalarTower k k⟮X⟯ Ω] :
     (nilradical (K ⊗[k] Ω)).IsPrime ↔ (nilradical (K⟮X⟯ ⊗[k⟮X⟯] Ω)).IsPrime := by
@@ -3647,7 +3649,9 @@ private theorem isSeparable_of_le
   have : IsScalarTower L M E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   exact hz.tower_top M
 
-set_option maxHeartbeats 3000000 in
+set_option backward.isDefEq.respectTransparency false in
+set_option diagnostics true in
+set_option maxHeartbeats 5000000 in
 private theorem mem_adjoin_of_isSeparable_of_transcendental
     {F E : Type u} [Field F] [Field E] [Algebra F E]
     (L : IntermediateField F E) (hL : Algebra.IsGeometricallyIrreducible F L)

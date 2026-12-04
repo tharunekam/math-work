@@ -4,6 +4,8 @@ public import Mathlib
 
 @[expose] public section
 
+universe v
+
 namespace ProfiniteDomain.ArithmeticSpecialization
 
 open NumberField
@@ -14,9 +16,13 @@ theorem exists_nonzero_integer_multiple (K : Type*) [Field K] [NumberField K]
     ∃ z : ℤ, z ≠ 0 ∧ x ∣ (z : RingOfIntegers K) := by
   let I : Ideal (RingOfIntegers K) := Ideal.span {x}
   have hI : I ≠ ⊥ := by
-    simpa only [I, Ideal.span_singleton_eq_bot] using hx
+    intro hzero
+    have hxI : x ∈ I := Ideal.subset_span (by simp)
+    rw [hzero] at hxI
+    exact hx ((Ideal.mem_bot).mp hxI)
   have hn : Ideal.absNorm I ≠ 0 := by
-    simpa only [Ideal.absNorm_eq_zero_iff] using hI
+    intro hzero
+    exact hI (Ideal.absNorm_eq_zero_iff.mp hzero)
   refine ⟨(Ideal.absNorm I : ℤ), by exact_mod_cast hn, ?_⟩
   have hz := Ideal.absNorm_mem I
   change (Ideal.absNorm I : RingOfIntegers K) ∈ Ideal.span {x} at hz
@@ -55,7 +61,7 @@ theorem exists_integer_preserving_polynomial_nonzero (K : Type*) [Field K] [Numb
   have hex : ∃ d, P.coeff d ≠ 0 := by
     by_contra h
     push_neg at h
-    exact hP (MvPolynomial.ext fun d => by simpa only [MvPolynomial.coeff_zero] using h d)
+    exact hP (MvPolynomial.ext P 0 (fun d => by simpa only [MvPolynomial.coeff_zero] using h d))
   obtain ⟨d, hd⟩ := hex
   obtain ⟨z, hz, hdiv⟩ := exists_nonzero_integer_multiple K (P.coeff d) hd
   refine ⟨z, hz, fun F _ φ hzF hzero => ?_⟩
@@ -69,10 +75,10 @@ theorem exists_integer_irreducible_specializations_of_away
     (K : Type*) [Field K] [NumberField K] {ι : Type*}
     (P : MvPolynomial ι (RingOfIntegers K))
     (f : RingOfIntegers K) (hf : f ≠ 0)
-    (hP : ∀ (F : Type*) [Field F] (ψ : Localization.Away f →+* F),
+    (hP : ∀ (F : Type v) [Field F] (ψ : Localization.Away f →+* F),
       Irreducible (P.map (ψ.comp (algebraMap (RingOfIntegers K) (Localization.Away f))))) :
     ∃ z : ℤ, z ≠ 0 ∧
-      ∀ (F : Type*) [Field F] (φ : RingOfIntegers K →+* F),
+      ∀ (F : Type v) [Field F] (φ : RingOfIntegers K →+* F),
         (z : F) ≠ 0 → Irreducible (P.map φ) := by
   obtain ⟨z, hz, hdiv⟩ := exists_nonzero_integer_multiple K f hf
   refine ⟨z, hz, fun F _ φ hzF => ?_⟩

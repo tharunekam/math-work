@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T19:58:26Z",
+  "updated_at": "2026-12-04T20:03:36Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -690,15 +690,15 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/dedekind-pole/47408048175/summary.json"
       },
       "bertini": {
-        "status": "REQUESTED_REPAIR",
-        "sha256": "6868153d10ab9c3f52cc64ce0038e068dee52608c466ee034f016e01229c4644",
+        "status": "REQUESTED",
+        "sha256": "6c3ee5578f21b0af7805d35005b232fd6b7b5ab1bf2a31215fe08bb220b07391",
         "requested_helpers": [
           "Algebra.exists_isGeometricallyIrreducible_genericLine",
           "Field.exists_primitive_hypersurface_model",
           "Field.exists_nonempty_algHom_of_hypersurface_model",
           "MvPolynomial.exists_away_irreducible_map"
         ],
-        "previous_failed_run": 47409560921,
+        "previous_failed_run": 47411646834,
         "diagnosis": "Supply tensor and localization instances explicitly and scope bounded heartbeat increases to the three expensive declarations."
       },
       "minpoly-geometric": {
@@ -742,7 +742,7 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/whole-plane-curves/47410887200/summary.json"
       },
       "integer-components": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "b82247b2f626d692fe40c1283908f5d1ea98aaaee277d89e95a1eaee2372ffac",
         "requested_helpers": [
           "ProfiniteDomain.Components.exists_common_integral_multiple",
@@ -780,7 +780,13 @@
         ],
         "verification_lane": "integer-components",
         "previous_failed_run": 47412904544,
-        "diagnosis": "Prove finite type for the normalization map with RingHom.FiniteType.of_comp_finiteType and uniqueness of maps from integers."
+        "diagnosis": "Prove finite type for the normalization map with RingHom.FiniteType.of_comp_finiteType and uniqueness of maps from integers.",
+        "run": 47413802452,
+        "source_commit": "a307f30698efde1b683a26b228f69c6cf7414fa9",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 0,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/integer-components/47413802452/summary.json"
       },
       "scaled-line-counting": {
         "status": "VERIFIED",
@@ -849,28 +855,30 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/prime-ideal-mass/47412267538/summary.json"
       },
       "primitive-open-chart": {
-        "status": "REQUESTED_REPAIR",
-        "sha256": "97e147d2a7c07e27fd703424f9eb159c2be2221a2e4081817c3233b16295af9b",
+        "status": "REQUESTED",
+        "sha256": "af5d65299f5fcbf9e282030e2f49080420e6fe1e263ac44f7cdaef987126efb8",
         "requested_helpers": [
           "Field.exists_hypersurface_localization_embedding",
           "Field.exists_nonempty_algHom_of_hypersurface_model",
           "Field.exists_common_principal_open_of_hypersurface_model"
         ],
-        "previous_failed_run": 47412654023
+        "previous_failed_run": 47413802352
       },
       "arithmetic-specialization": {
-        "status": "REQUESTED",
-        "sha256": "685e66b4ceaa0e4fe6902ef94e531da6881e2f47a59bead7a2799dc1df4936b1",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "72cdc1a87d9b106e67fff2e30888f2da34798da7cdf66f94e37ae0c17c1214ff",
         "requested_helpers": [
           "ProfiniteDomain.ArithmeticSpecialization.exists_nonzero_integer_multiple",
           "ProfiniteDomain.ArithmeticSpecialization.map_ne_zero_of_dvd_integer",
           "ProfiniteDomain.ArithmeticSpecialization.exists_integer_preserving_finite_nonzero",
           "ProfiniteDomain.ArithmeticSpecialization.exists_integer_preserving_polynomial_nonzero",
           "ProfiniteDomain.ArithmeticSpecialization.exists_integer_irreducible_specializations_of_away"
-        ]
+        ],
+        "previous_failed_run": 47413580055,
+        "diagnosis": "Prove nonvanishing explicitly, use the pinned polynomial extensionality signature, and align the universe of the two field quantifiers."
       },
       "monic-line-fiber": {
-        "status": "REQUESTED",
+        "status": "VERIFIED",
         "sha256": "04e4084711f13ea50d2f7c5f2d7fa67590d61a905b29da7e683f2fe55fa3aecc",
         "requested_helpers": [
           "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
@@ -882,6 +890,75 @@
           "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
           "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible",
           "ProfiniteDomain.PointBounds.card_monic_scaledLineFiber_le"
+        ],
+        "run": 47413688600,
+        "source_commit": "065a814ed09544e22003174e0c3f27bd7129d796",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 30,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/monic-line-fiber/47413688600/summary.json"
+      },
+      "number-field-closed-mass": {
+        "status": "REQUESTED",
+        "sha256": "fec4a94b7defa1bb73c9ce5e1830770addc8d17ec07a329d1ea2584266b01670",
+        "requested_helpers": [
+          "RiemannJensen.EulerProductBridge.P6B.ZetaNeZero.dedekindZeta_eq_exp_tsum_neg_log",
+          "ProfiniteDomain.ArithmeticPole.dedekind_real_residue",
+          "ProfiniteDomain.PrimeIdealMass.primeWeight_small",
+          "ProfiniteDomain.PrimeIdealMass.primeWeight_square_le",
+          "ProfiniteDomain.PrimeIdealMass.primeWeight_summable",
+          "ProfiniteDomain.PrimeIdealMass.primeSquareMajorant_summable",
+          "ProfiniteDomain.PrimeIdealMass.dedekind_real_euler",
+          "ProfiniteDomain.PrimeIdealMass.primeIdeal_mass_order_one",
+          "ProfiniteDomain.NumberFieldClosedPointMass.residueWeight_small",
+          "ProfiniteDomain.NumberFieldClosedPointMass.residueWeight_summable",
+          "ProfiniteDomain.NumberFieldClosedPointMass.tsum_residueWeight_eq",
+          "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_order_one",
+          "ProfiniteDomain.NumberFieldClosedPointMass.finite_residue_mass_tendsto_zero",
+          "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finset",
+          "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finite"
+        ]
+      },
+      "arithmetic-open-data": {
+        "status": "REQUESTED",
+        "sha256": "26f493df5ef0e2826b52d7b24949262ae3084c0878d6dc7b1fe57aff4dc802de",
+        "requested_helpers": [
+          "ProfiniteDomain.Components.exists_common_integral_multiple",
+          "ProfiniteDomain.Components.exists_integral_multiple_generators",
+          "ProfiniteDomain.Components.integral_image_of_unit_multiple",
+          "ProfiniteDomain.Components.integral_on_one_open_of_generator_multiples",
+          "ProfiniteDomain.Components.exists_one_integral_open",
+          "ProfiniteDomain.Components.dilateCoordinates",
+          "ProfiniteDomain.Components.exists_lifted_generic_normalization",
+          "ProfiniteDomain.Components.height_maximal_mvPolynomial_of_base",
+          "ProfiniteDomain.Components.height_maximal_integer_away",
+          "ProfiniteDomain.Components.localDimension_eq_global_of_integer_open_normalization",
+          "ProfiniteDomain.Components.exists_integer_open_normalization_of_generic",
+          "ProfiniteDomain.Components.exists_uniform_integer_open_dimension_of_generic",
+          "ProfiniteDomain.Components.exists_integer_open_normalization",
+          "ProfiniteDomain.Components.exists_uniform_integer_open_dimension",
+          "ProfiniteDomain.Decomposition.exists_localized_matching_dimensions",
+          "ProfiniteDomain.Decomposition.localized_componentDimension_eq",
+          "ProfiniteDomain.Decomposition.target_injective_to_integer_open",
+          "ProfiniteDomain.Decomposition.domain_of_target_integer_open",
+          "ProfiniteDomain.PointBounds.independent_restrictions",
+          "ProfiniteDomain.PointBounds.pointFiber_card_le",
+          "ProfiniteDomain.PointBounds.ringKrullDim_eq_of_injective_integral",
+          "ProfiniteDomain.Components.exists_integer_open_finite_normalization",
+          "ProfiniteDomain.Decomposition.exists_integer_open_component_dimensions",
+          "ProfiniteDomain.PointBounds.finite_polynomial_map_bound_base",
+          "ProfiniteDomain.PointBounds.integerOpen_ringHom_unique",
+          "ProfiniteDomain.PointBounds.integer_open_polynomial_map_bound",
+          "ProfiniteDomain.PointBounds.finite_type_integer_point_bound",
+          "ProfiniteDomain.PointBounds.integerOpen_ringKrullDim",
+          "ProfiniteDomain.PointBounds.integer_open_polynomial_dimension",
+          "ProfiniteDomain.PointBounds.intrinsic_integer_point_bound",
+          "ProfiniteDomain.PointBounds.integer_open_all_field_point_bound",
+          "ProfiniteDomain.PointBounds.intrinsic_integer_open_point_bound",
+          "ProfiniteDomain.Decomposition.minimalQuotient_charZero_of_regularIntegers",
+          "ProfiniteDomain.Decomposition.target_integer_open_int_mul_injective",
+          "ProfiniteDomain.Decomposition.target_integer_open_component_charZero",
+          "ProfiniteDomain.Decomposition.exists_arithmetic_open_data"
         ]
       }
     }

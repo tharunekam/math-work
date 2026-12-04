@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "REPAIR_CANDIDATE_UNVERIFIED",
+  "lane": "bertini",
+  "revision": 3,
+  "failed_run": 47411646834,
+  "failed_job": 145316418609,
+  "failed_source_sha256": "6868153d10ab9c3f52cc64ce0038e068dee52608c466ee034f016e01229c4644",
+  "failed_receipt_blob": "522c480485c59f255a6c86c39bb6af13dfc8c690",
+  "repair_source_blob": "be70c0134098958b99f3c34070f652cdca9ef3cd",
+  "repair_request_blob": "b18c9c787bbedfa6a134d6d91465d2a7804c73ea",
+  "repair_source_sha256": "6c3ee5578f21b0af7805d35005b232fd6b7b5ab1bf2a31215fe08bb220b07391",
+  "diagnosis": "The Ebar-linear tensor algebra map was implicitly restricted to P in a linear-map equality; rewriting that equality did not match function-level surjectivity. Exactness inference also mixed untyped kernel/scalar instances. Two other tower conversions exhausted 3M heartbeats.",
+  "changes": [
+    "Use explicitly P-linear gL and kernel subtype kL, a typed tensor-exactness goal, and direct function-level changes.",
+    "Permit transparent backward definitional equality on the two expensive tower declarations.",
+    "Use a finite 5M heartbeat budget only for those two declarations and enable their elaborator diagnostics to identify any remaining conversion bottleneck."
+  ],
+  "parent_problem_solved": false,
+  "statements_weakened": false,
+  "sorry_added": false,
+  "axioms_added": []
+}

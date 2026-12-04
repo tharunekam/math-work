@@ -445,7 +445,7 @@ theorem exists_common_principal_open_of_hypersurface_model {k K : Type u}
     IsScalarTower.of_algebraMap_eq fun b => (hcomm b).symm
   haveI : Algebra.FiniteType k Q := inferInstance
   haveI : Algebra.FinitePresentation Q T := IsLocalization.Away.finitePresentation γ
-  haveI : Algebra.FiniteType Q T := inferInstance
+  haveI : Algebra.FiniteType Q T := Algebra.FiniteType.of_finitePresentation
   haveI : Algebra.FiniteType k T :=
     Algebra.FiniteType.trans (R := k) (S := Q) (A := T) inferInstance inferInstance
   haveI : Algebra.FiniteType B T :=
