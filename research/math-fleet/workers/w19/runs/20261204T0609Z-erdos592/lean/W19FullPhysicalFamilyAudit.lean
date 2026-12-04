@@ -1,0 +1,3 @@
+import W19FullPhysicalFamily
+#print axioms W19FullPhysicalFamily.toFamily
+#print axioms W19FullPhysicalFamily.independent

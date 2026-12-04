@@ -294,6 +294,10 @@ W19SparseBuilderLoss.avoid turns any negative outcome of a labelled game into a 
 
 The independent joint audit at 862adea9524d49937e02a35bd7af381abf388fac matched 661 sources and audit files to their immutable Git blob IDs. All 332 precompiled helper modules imported together, 1,365 distinct declaration axiom traversals completed, and no forbidden tokens or unapproved axioms appeared within the audited scope. The separate fresh GitHub-hosted run 47324958452 on that same commit rebuilt 136 inputs for four roots, completed 140 commands and passed. The original two-placeholder Target.lean was deliberately outside both helper checks.
 
+## Exact remaining Builder-family obligation
+
+W19FullPhysicalFamily.independent combines graph normalization, sparse replay, and extraction into a theorem on the original order of type omega^(omega^3). For each triangle-free graph, it supplies one fixed normalized embedding. On that graph, a negative original outcome together with Woven for every further thinning gives a full independent set. Woven asks for one full-order set such that each pair with increasing outer arities has exact physical root reads, their weave, a strict clock, and spacing on the same reservoir. Only the existence of that family remains on this conditional Builder route. The independent inside contradiction and the general classification obligations remain open.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

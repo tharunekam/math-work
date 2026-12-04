@@ -1,0 +1,3 @@
+import W19BuilderSpacedCopy
+#print axioms W19BuilderSpacedCopy.independent_of_loss
+#print axioms W19BuilderSpacedCopy.normalized
