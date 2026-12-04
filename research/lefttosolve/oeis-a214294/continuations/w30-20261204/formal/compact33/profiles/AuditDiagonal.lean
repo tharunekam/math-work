@@ -1,0 +1,22 @@
+import Diagonal
+#print axioms Packing33Pilot.Diagonal.outside_low
+#print axioms Packing33Pilot.Diagonal.high_disjoint
+#print axioms Packing33Pilot.Diagonal.shape_separated
+#print axioms Packing33Pilot.Diagonal.tile_separated
+#print axioms Packing33Pilot.Diagonal.low_subset
+#print axioms Packing33Pilot.Diagonal.remainder_subset
+#print axioms Packing33Pilot.Diagonal.ne_subset
+#print axioms Packing33Pilot.Diagonal.sw_subset
+#print axioms Packing33Pilot.Diagonal.remaining_avoids
+#print axioms Packing33Pilot.Diagonal.family_split
+#print axioms Packing33Pilot.Diagonal.low_packing
+#print axioms Packing33Pilot.Diagonal.ne_packing
+#print axioms Packing33Pilot.Diagonal.sw_packing
+#print axioms Packing33Pilot.Diagonal.low_coverage
+#print axioms Packing33Pilot.Diagonal.low_holes
+#print axioms Packing33Pilot.Diagonal.covered_split
+#print axioms Packing33Pilot.Diagonal.ne_covered
+#print axioms Packing33Pilot.Diagonal.sw_covered
+#print axioms Packing33Pilot.Diagonal.ne_holes
+#print axioms Packing33Pilot.Diagonal.sw_holes
+#print axioms Packing33Pilot.Diagonal.shared_anchors

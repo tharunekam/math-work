@@ -611,6 +611,54 @@
       "control": "WCFSeamIsolated",
       "audit": "AuditWCFSeam",
       "real_seam_checks": 21
+    },
+    "shared-c09": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "RowMachine",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "WCF16B2Data",
+        "SparseMoves",
+        "SharedMoves",
+        "WCF16B2SharedData"
+      ],
+      "control": "WCF16B2SharedC09",
+      "audit": "AuditSharedC09",
+      "expected_nonempty_subgoals": 1854,
+      "closed_columns": 1
+    },
+    "shared-all": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "RowMachine",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "WCF16B2Data",
+        "SparseMoves",
+        "SharedMoves",
+        "WCF16B2SharedData"
+      ],
+      "control": "WCF16B2SharedAll",
+      "audit": "AuditSharedAll",
+      "expected_nonempty_subgoals": 31790,
+      "closed_columns": 16,
+      "closed_root_obligations": 96
+    },
+    "diagonal": {
+      "core": "Compact33",
+      "dependencies": [],
+      "control": "Diagonal",
+      "audit": "AuditDiagonal",
+      "physical_theorems": 21
     }
   },
   "files": {
@@ -1009,6 +1057,38 @@
     "UpperStack.lean": {
       "bytes": 135618,
       "sha256": "e04d0e1a6829e446b1742cc3d91f4f0b1b9fcb56c933f4439db6c3c6a80356d4"
+    },
+    "SharedMoves.lean": {
+      "bytes": 4628,
+      "sha256": "c984a37e5fd63d5a40243e2719e37ff248bea944586943902567008559a7cd1a"
+    },
+    "WCF16B2SharedData.lean": {
+      "bytes": 1100,
+      "sha256": "807042958206398d1dec412fddd56b5f0f66ad40985d3602bbb10b6d4b61dda6"
+    },
+    "WCF16B2SharedC09.lean": {
+      "bytes": 722,
+      "sha256": "e039807fdc0719d7c1403ccc9d5638318312d0f09a631283d74c7f10a9d58e25"
+    },
+    "WCF16B2SharedAll.lean": {
+      "bytes": 225,
+      "sha256": "6f0a67c309b0e72f125aea58624aacea95a19a4ab336d68379635f979ede65fe"
+    },
+    "AuditSharedC09.lean": {
+      "bytes": 304,
+      "sha256": "0d6a5777419aa24e80ec3469dfba5ed8bf59c2607eb4bef8e612e8590b76391b"
+    },
+    "AuditSharedAll.lean": {
+      "bytes": 109,
+      "sha256": "244df54f8fe7503bf9942d7478d4f13f2d2be1bf93e4423f35b38de370162382"
+    },
+    "Diagonal.lean": {
+      "bytes": 6983,
+      "sha256": "da7c1f26ab4ca0729ea28e5bbf22889bb6a76c2f3bb9c96cbdf6ae74fa2a7986"
+    },
+    "AuditDiagonal.lean": {
+      "bytes": 1075,
+      "sha256": "e6fa966fa7e0d51fd3707eac96570397c531b6b2de853a9db0a9c54b49eb054c"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"
