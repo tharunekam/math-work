@@ -9,6 +9,7 @@ receipt is an official checker result for the full target.
 
 | Hypothesis | Conclusion | Exact checked declaration |
 |---|---|---|
+| All countable β below ω³ | R(β) exactly for β ∈ {0,1,2,ω,ω²} | [W19InitialRange.iff_before_first_open](lean/W19InitialRange.lean) |
 | β < 3 | R(β) | [W19Specker.countable_ClassA_positive](lean/W19Specker.lean) |
 | β = ω | R(β), and in fact every finite blue target | [W19ChangPositive.ordinalCardinalRamsey_omega_opow_omega](lean/W19ChangPositive.lean) |
 | β ≥ 3, β countable and not additively principal | Not R(β) | [W19ClassBNegative.countable_ClassB_negative](lean/W19ClassBNegative.lean) |
@@ -22,7 +23,7 @@ receipt is an official checker result for the full target.
 | Finite list of neighborhoods in a genuine triangle-free graph with no independent copy of its whole principal type | Removing the list from any full suborder leaves its order type unchanged | [W19NeighborhoodPruning.full_avoid](lean/W19NeighborhoodPruning.lean) |
 | A countable double omega power, with a triangle-free graph lacking an independent copy of full type | On a single full copy, each ambient neighborhood is individually bounded, yet the ranks of internal independent neighborhoods are cofinal | [W19CountergraphNormalForm.bounded_cofinal_independent_neighborhoods](lean/W19CountergraphNormalForm.lean) |
 
-These results have different scopes: the first three decide values of R; the
+These results have different scopes: the initial rows decide values of R; the
 pinning map explains the negative case and the ordinal equivalences identify the mathematical family; the game and pattern results
 give ingredients. In particular no finite event certificate alone quantifies
 over winning adaptive strategies.

@@ -1,0 +1,2 @@
+import W19TwoPart9
+#print axioms Erdos591Proof.HeightTwoGame.synchronizeOpeningRoots

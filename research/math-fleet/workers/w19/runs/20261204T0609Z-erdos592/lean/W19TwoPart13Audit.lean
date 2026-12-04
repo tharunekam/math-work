@@ -1,0 +1,2 @@
+import W19TwoPart13
+#print axioms Erdos591Proof.HeightTwoGame.fromOutsideSharedCut

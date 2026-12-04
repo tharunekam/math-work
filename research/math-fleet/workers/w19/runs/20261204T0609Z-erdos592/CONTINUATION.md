@@ -158,6 +158,12 @@ The alternative bounded-freedom extraction has passed in W19BoundedFreedom, W19N
 
 All six W19ChangPart sections and the corollary W19ChangPositive.ordinalCardinalRamsey_omega_opow_omega have now passed fresh pinned native source builds, with empty output and seven standard-axiom audits. The theorem supplies every finite blue target m at ω^ω. This supersedes the earlier monolithic exit -9. The constructive proof is the previously accepted Milner–Larson implementation, split at the original author's section boundaries with unchanged proof bodies and narrower imports. It is an exact known-case prerequisite, not a solution to the three-summand frontier.
 
+## Exact initial segment, fully checked
+
+W19InitialRange.iff_before_first_open: for EVERY countable ordinal β < ω³, the original Ramsey predicate at ω^β is true if and only if β is 0, 1, 2, ω, or ω². The proof includes all transfinite ordinals below this boundary, not just a sample of five affirmative cases. It uses the genuinely checked Class B pinning negative theorem and the accepted positive implementations, freshly rebuilt at the pinned toolchain. The wrapper's source and all three audit declarations passed with no forbidden code and no custom axiom.
+
+The β=ω² case is supplied by the accepted 591 proof at commit 618a8ba165fb9d0097808c5bf546444d1790f289, now freshly checked in fourteen closed namespace groups with unchanged proof bodies plus a canonical corollary. See W19TwoPart1…14, W19SchipperusTwoPositive and their individual receipts. The upper bound is STRICT: this theorem deliberately says nothing yet at β = ω³, much less at all mixed three-summand exponents beyond it. No whole-target official checker receipt, upstream submission, merge or prize is claimed.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

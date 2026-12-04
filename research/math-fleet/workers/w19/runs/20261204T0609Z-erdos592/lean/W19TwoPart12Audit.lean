@@ -1,0 +1,2 @@
+import W19TwoPart12
+#print axioms Erdos591Proof.HeightTwoGame.finishMiddleBlock

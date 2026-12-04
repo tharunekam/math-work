@@ -1,0 +1,2 @@
+import W19TwoPart8
+#print axioms Erdos591Proof.LabelledGame.predictFiniteLabel
