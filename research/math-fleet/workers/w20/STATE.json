@@ -7,7 +7,7 @@
   "status": "READY_FOR_PUBLISH",
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "current_run_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383",
-  "updated_at": "2026-12-04T18:55:45Z",
+  "updated_at": "2026-12-04T19:34:01Z",
   "claim_scope": "Exact registered force383 H2 reduction step, claimed on this worker branch; no parent-prize completion asserted.",
   "initial_findings": {
     "verified_merge_receipts": 8,
@@ -19,7 +19,7 @@
     "upstream_main_observed": "618a8ba165fb9d0097808c5bf546444d1790f289",
     "runtime": "Local scratch nearly full and no lean/lake/elan on PATH; remote math-work Actions verification template observed."
   },
-  "next_action": "The exact accepted proof is pushed at 54e73b0708295d1f72c8c4c743fa682722f11e20 on batch/erdos1052-force383-w20. Publication recovery is owned by w17 cleanup:w20-force383-publication-20261204 generation 1. Reconcile the registry and exact-head PR readback before retrying the authorized upstream PR. No PR or merge is yet observed.",
+  "next_action": "Publish the verified current-base fork head 3144a06 through the existing w17 recovery owner; reconcile both original/current exact-head PRs after any timeout, then monitor canonical acceptance. No upstream PR has been observed yet.",
   "claim_path": "research/math-fleet/claims/w20.json",
   "proof_status": {
     "complete": true,
@@ -624,11 +624,12 @@
         }
       },
       "publication_branch": {
-        "name": "batch/erdos1052-force383-w20",
+        "name": "batch/erdos1052-force383-w20-current-20261204",
         "exists": true,
-        "observed_head": "54e73b0708295d1f72c8c4c743fa682722f11e20",
-        "observed_at": "2026-12-04T18:55:45Z",
-        "contains_proof": true
+        "observed_head": "3144a06adec3b70cbf178ffc7d1187ccdbe79b70",
+        "observed_at": "2026-12-04T19:34:01Z",
+        "contains_proof": true,
+        "original_branch_preserved": true
       },
       "portable_bundle": {
         "sha256": "da50b891b81eeaad1e3d4d74e549ba390f70552a74eddecf0f9c6a23840d524a",
@@ -661,7 +662,62 @@
       "observed_memory_peak_bytes": 3823632384,
       "observed_memory_max_bytes": 6442450944,
       "submitted": false,
-      "merged": false
+      "merged": false,
+      "fresh_full_check": {
+        "schema_version": 1,
+        "artifact_integrity_passed": true,
+        "archive_sha256": "d3e7c5b1a0c1fe3a4f077204239fe35dd2fb9010aa5c2760b1e87683b9d91a7e",
+        "archive_bytes": 378103,
+        "members_verified": 60,
+        "evidence_commit": "b08857fb0a814f501769d7980fe5364f63007829",
+        "workflow_run": 47403877449,
+        "submission_commit": "54e73b0708295d1f72c8c4c743fa682722f11e20",
+        "canonical_checker_commit": "044b8e40312c6b36f7d326272a4656adf64f95ab",
+        "proof_sha256": "7f15fb789fe713897efe6cf9533fe7684e1c26dacd120201ae76cea177a9a0be",
+        "proof_git_blob": "7e147c421e14faab2e506ecebe8b91364d016086",
+        "proof_bytes": 523273,
+        "official_verdict": "accepted",
+        "exit_code": 0,
+        "elapsed_seconds": 1486.664,
+        "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "warnings": 0,
+        "observed_memory_peak": 3800104960,
+        "upstream_pr_or_merge_claimed": false,
+        "archive_git_blob": "1479c4825abcedc9ee4420be33dc737f9c0556f8",
+        "job_log_git_blob": "84cf927173147243a53c4510bfdb4a3dbb9213a2",
+        "workflow_url": "https://github.com/tharunekam/math-work/actions/runs/47403877449",
+        "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47403877449/artifacts/15882195148",
+        "verdict_sha256": "58d5adf7e9fba7441a5a2f1007d85b1791199308ab33a25b63fd414f949099d6",
+        "validator": {
+          "commit": "0fbc6bea315fe9facd32583eff09728dd7ff5508",
+          "path": "publication/force383-w17-20261204/receipt-integrity/validate_receipt.py",
+          "expected_path": "publication/force383-w17-20261204/receipt-integrity/expected.json"
+        },
+        "fresh_base_binding": {
+          "submission_commit": "3144a06adec3b70cbf178ffc7d1187ccdbe79b70",
+          "base": "3d473546596fc99e21f0ed42787ca7890b803522",
+          "tree": "9dabe083ea40da35b882c74b8e28f419e87f3bdb",
+          "branch": "batch/erdos1052-force383-w20-current-20261204",
+          "identity_run": 47408359600,
+          "identity_evidence_commit": "41acfabf7ef299b12a2291df10650a6f9d943457",
+          "same_proof_blob": true,
+          "all_24_inputs_identical": true,
+          "required_14_absences_confirmed": true,
+          "note": "Canonical kernel execution was on exact original clean fork commit 54e73b0. Current-base commit 3144a06 is bound by full input identities; no separate run on 3144a06 is claimed."
+        },
+        "author_worker": "w20",
+        "publication_recovery_worker": "w17",
+        "submission_status": "READY_FOR_PUBLISH",
+        "upstream_pr": null,
+        "upstream_merged": false,
+        "record_commit": "f1bb51d5872824f5238d080c488afec7582bc285",
+        "record_path": "publication/force383-w17-20261204/fresh-official-47403877449"
+      }
     },
     "bounded_conjunction_backup": {
       "status": "STATICALLY_VALIDATED_NOT_KERNEL_VERIFIED",
@@ -721,20 +777,80 @@
         "merged": false,
         "pr_url": null,
         "official_site_receipt": null,
-        "fork_branch": "batch/erdos1052-force383-w20",
-        "observed_fork_head": "54e73b0708295d1f72c8c4c743fa682722f11e20",
+        "fork_branch": "batch/erdos1052-force383-w20-current-20261204",
+        "observed_fork_head": "3144a06adec3b70cbf178ffc7d1187ccdbe79b70",
         "contains_verified_proof": true,
-        "observed_fork_head_at": "2026-12-04T18:55:45Z",
-        "proof_only_tree": "45e8213ebfeedbe32ae97414ff86c43912130759",
-        "base": "044b8e40312c6b36f7d326272a4656adf64f95ab",
+        "observed_fork_head_at": "2026-12-04T19:34:01Z",
+        "proof_only_tree": "9dabe083ea40da35b882c74b8e28f419e87f3bdb",
+        "base": "3d473546596fc99e21f0ed42787ca7890b803522",
         "publisher_run": "w17-publish-w20-20261204t1838z",
         "operations_task": "cleanup:w20-force383-publication-20261204",
         "operations_generation": 1,
         "claim_commit": "af8bb2b46d429563201ab93ef7e3fc7dbd4f5ae1",
-        "current_input_check": "https://github.com/tharunekam/math-work/actions/runs/47400344806",
+        "current_input_check": "https://github.com/tharunekam/math-work/actions/runs/47408359600",
         "source_and_receipt_review": "31c3b042a04e3ff12d81232d17de86ade17ae52c",
-        "reason": "Exact accepted proof is now pushed to the fork. Connector PR create returned integration 403; one authenticated Brave Create click timed out. Post-timeout exact-head all-state PR readbacks were empty. Later browser navigation failures did not make a second creation attempt. Root's originating Brave context owns subsequent attempts.",
-        "receipt_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383/publication/w17-20261204/receipt.json"
+        "reason": "Fresh complete canonical checker accepted exact original clean fork head 54e73b0. Identical reviewed proof is also pushed on current-base head 3144a06; all 24 trusted inputs match. Original head remains unchanged. No PR observed in both exact-head queries; root owns the current-base browser attempt.",
+        "receipt_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383/publication/w17-20261204/receipt.json",
+        "fresh_full_check": "https://github.com/tharunekam/math-work/actions/runs/47403877449",
+        "fresh_full_receipt_commit": "f1bb51d5872824f5238d080c488afec7582bc285",
+        "fresh_full_receipt_path": "publication/force383-w17-20261204/fresh-official-47403877449",
+        "fresh_full_verdict_sha256": "58d5adf7e9fba7441a5a2f1007d85b1791199308ab33a25b63fd414f949099d6",
+        "checked_fork_head": "54e73b0708295d1f72c8c4c743fa682722f11e20"
+      },
+      "fresh_full_check": {
+        "schema_version": 1,
+        "artifact_integrity_passed": true,
+        "archive_sha256": "d3e7c5b1a0c1fe3a4f077204239fe35dd2fb9010aa5c2760b1e87683b9d91a7e",
+        "archive_bytes": 378103,
+        "members_verified": 60,
+        "evidence_commit": "b08857fb0a814f501769d7980fe5364f63007829",
+        "workflow_run": 47403877449,
+        "submission_commit": "54e73b0708295d1f72c8c4c743fa682722f11e20",
+        "canonical_checker_commit": "044b8e40312c6b36f7d326272a4656adf64f95ab",
+        "proof_sha256": "7f15fb789fe713897efe6cf9533fe7684e1c26dacd120201ae76cea177a9a0be",
+        "proof_git_blob": "7e147c421e14faab2e506ecebe8b91364d016086",
+        "proof_bytes": 523273,
+        "official_verdict": "accepted",
+        "exit_code": 0,
+        "elapsed_seconds": 1486.664,
+        "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "warnings": 0,
+        "observed_memory_peak": 3800104960,
+        "upstream_pr_or_merge_claimed": false,
+        "archive_git_blob": "1479c4825abcedc9ee4420be33dc737f9c0556f8",
+        "job_log_git_blob": "84cf927173147243a53c4510bfdb4a3dbb9213a2",
+        "workflow_url": "https://github.com/tharunekam/math-work/actions/runs/47403877449",
+        "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47403877449/artifacts/15882195148",
+        "verdict_sha256": "58d5adf7e9fba7441a5a2f1007d85b1791199308ab33a25b63fd414f949099d6",
+        "validator": {
+          "commit": "0fbc6bea315fe9facd32583eff09728dd7ff5508",
+          "path": "publication/force383-w17-20261204/receipt-integrity/validate_receipt.py",
+          "expected_path": "publication/force383-w17-20261204/receipt-integrity/expected.json"
+        },
+        "fresh_base_binding": {
+          "submission_commit": "3144a06adec3b70cbf178ffc7d1187ccdbe79b70",
+          "base": "3d473546596fc99e21f0ed42787ca7890b803522",
+          "tree": "9dabe083ea40da35b882c74b8e28f419e87f3bdb",
+          "branch": "batch/erdos1052-force383-w20-current-20261204",
+          "identity_run": 47408359600,
+          "identity_evidence_commit": "41acfabf7ef299b12a2291df10650a6f9d943457",
+          "same_proof_blob": true,
+          "all_24_inputs_identical": true,
+          "required_14_absences_confirmed": true,
+          "note": "Canonical kernel execution was on exact original clean fork commit 54e73b0. Current-base commit 3144a06 is bound by full input identities; no separate run on 3144a06 is claimed."
+        },
+        "author_worker": "w20",
+        "publication_recovery_worker": "w17",
+        "submission_status": "READY_FOR_PUBLISH",
+        "upstream_pr": null,
+        "upstream_merged": false,
+        "record_commit": "f1bb51d5872824f5238d080c488afec7582bc285",
+        "record_path": "publication/force383-w17-20261204/fresh-official-47403877449"
       }
     }
   }
