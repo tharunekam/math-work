@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "kind": "exact_hosted_semantics_source_inventory",
+  "packet_revision": 4,
+  "module_count": 31,
+  "theorem_count": 221,
+  "dependency_theorem_count": 115,
+  "new_theorem_count": 106,
+  "modules": [
+    {
+      "name": "CatalogRupCore",
+      "source": "derived/CatalogRupCore.lean",
+      "bytes": 5809,
+      "sha256": "db29a5f0c8e10a3c101cb788fa34e486505ef219640289b35d0fb615dbce7862",
+      "git_blob": "5c5f17e55289e7019f83867514ba3bba454c79db",
+      "imports": [
+        "Std.Sat.CNF",
+        "Mathlib.Data.Nat.Bitwise"
+      ],
+      "local_imports": [],
+      "declarations": [
+        "Packing35.CatalogRupCore.bit_inj",
+        "Packing35.CatalogRupCore.denied_mark",
+        "Packing35.CatalogRupCore.denied_start",
+        "Packing35.CatalogRupCore.go_sound",
+        "Packing35.CatalogRupCore.validStep_sound",
+        "Packing35.CatalogRupCore.scan_at",
+        "Packing35.CatalogRupCore.scan_append",
+        "Packing35.CatalogRupCore.impossible"
+      ]
+    },
+    {
+      "name": "CatalogRup35Review",
+      "source": "derived/CatalogRup35Review.lean",
+      "bytes": 1990,
+      "sha256": "2fcfe5d94731846c07e1166517f31db0d562f4ea0cd829674ac3deb7e1dcc771",
+      "git_blob": "05941f294d8d22428d914459d79ce56944ef3d58",
+      "imports": [
+        "CatalogRupCore"
+      ],
+      "local_imports": [
+        "CatalogRupCore"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.step_sound",
+        "Packing35.CatalogRupReview.impossible"
+      ]
+    },
+    {
+      "name": "CounterCap3Review",
+      "source": "derived/CounterCap3Review.lean",
+      "bytes": 9175,
+      "sha256": "a3cd0eed6f9204183a0a8ff19eada90d7ff4a1c59824bb8fcaab7a1a73e9b693",
+      "git_blob": "3584ce4266d6b0fae83b132dabff7a9bda13f054",
+      "imports": [
+        "Std.Sat.CNF",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.List.FinRange",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "local_imports": [],
+      "declarations": [
+        "Packing35.CornerCounterReview.varCode_inj",
+        "Packing35.CornerCounterReview.varCode_bounds",
+        "Packing35.CornerCounterReview.hole_value",
+        "Packing35.CornerCounterReview.prefix_overflow",
+        "Packing35.CornerCounterReview.Primitive.physical",
+        "Packing35.CornerCounterReview.formula_physical",
+        "Packing35.CornerCounterReview.ordered_length",
+        "Packing35.CornerCounterReview.ordered_formula_physical",
+        "Packing35.CornerCounterReview.hole_assignment_extends",
+        "Packing35.CornerCounterReview.extend_outside",
+        "Packing35.CornerCounterReview.extend_code",
+        "Packing35.CornerCounterReview.dimacs_formula_extends",
+        "Packing35.CornerCounterReview.dimacs_hole_assignment_extends"
+      ]
+    },
+    {
+      "name": "CornerFiniteBlockerReview",
+      "source": "derived/CornerFiniteBlockerReview.lean",
+      "bytes": 2516,
+      "sha256": "248ace9c94520155583ea6b54b1c1436990874836dfe43bb597209ace9601d56",
+      "git_blob": "c950f04af40cef9321127f9ea9d7fee957c4add6",
+      "imports": [
+        "Std.Sat.CNF",
+        "Mathlib.Data.Finset.Card"
+      ],
+      "local_imports": [],
+      "declarations": [
+        "Packing35.CornerBlockerReview.negativeClause_eval",
+        "Packing35.CornerBlockerReview.missing_equal_size",
+        "Packing35.CornerBlockerReview.exactClause_eval",
+        "Packing35.CornerBlockerReview.exactClause_three_vs_two"
+      ]
+    },
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "git_blob": "7051cd52fca1778f2b19182c39df9c31f0e1c47e",
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "declarations": [
+        "Packing35.mem_board",
+        "Packing35.mem_shape",
+        "Packing35.vCells_card",
+        "Packing35.covered_subset",
+        "Packing35.cover_card",
+        "Packing35.area",
+        "Packing35.packing_subset",
+        "Packing35.exact_fifteen_subpacking",
+        "Packing35.anchor_orient_injective",
+        "Packing35.slot_inj",
+        "Packing35.slot_legal",
+        "Packing35.shape_representable",
+        "Packing35.select_compatible",
+        "Packing35.projection_covers",
+        "Packing35.projection_holes",
+        "Packing35.upper_of_finite_bound",
+        "Packing35.disproof_of_finite_bound",
+        "Packing35.disproof_of_exact_hole_refutation",
+        "Packing35.code_point",
+        "Packing35.point_inside",
+        "Packing35.pointCode_inj",
+        "Packing35.encodedHoles_card",
+        "Packing35.mem_encodedHoles"
+      ]
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "git_blob": "9ffe805e2fd88dc5b54cea06b5d3e84267732bdc",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "declarations": [
+        "Packing35.prefix_succ",
+        "Packing35.prefix_le_total",
+        "Packing35.prefix_mono_succ",
+        "Packing35.counter_seed",
+        "Packing35.counter_carry",
+        "Packing35.counter_step",
+        "Packing35.counter_overflow"
+      ]
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "git_blob": "74f0fab5cc2cab044d96ac8cd901acb81f871601",
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ],
+      "declarations": [
+        "Packing35.slotCode_lt",
+        "Packing35.slotCode_inj",
+        "Packing35.varCode_inj",
+        "Packing35.slotsAt_iff",
+        "Packing35.Primitive.physical",
+        "Packing35.formula_physical",
+        "Packing35.disproof_of_unsat"
+      ]
+    },
+    {
+      "name": "Component35Review",
+      "source": "derived/Component35Review.lean",
+      "bytes": 2684,
+      "sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+      "git_blob": "94af9296a1b38af7279089e78e2be61fb53f5d6e",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_imports": [],
+      "declarations": [
+        "Packing35.ComponentReview.uncovered_of_closed_small",
+        "Packing35.ComponentReview.subset_holes_of_closed_small",
+        "Packing35.ComponentReview.impossible_of_catalog_separator"
+      ]
+    },
+    {
+      "name": "Projection35Review",
+      "source": "derived/Projection35Review.lean",
+      "bytes": 5589,
+      "sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+      "git_blob": "e15a3fbe12e3f7eceaf7a8bfa44a26da0797b160",
+      "imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "local_imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "declarations": [
+        "Packing35.ProjectionReview.project_subset",
+        "Packing35.ProjectionReview.project_isPacking",
+        "Packing35.ProjectionReview.project_covers",
+        "Packing35.ProjectionReview.regionHoles_eq",
+        "Packing35.ProjectionReview.packing_tile_size",
+        "Packing35.ProjectionReview.region_covered_or_hole",
+        "Packing35.ProjectionReview.region_hole_or_unique_tile",
+        "Packing35.ProjectionReview.impossible_of_physical_catalog_separator"
+      ]
+    },
+    {
+      "name": "RegionEncoding35Review",
+      "source": "derived/RegionEncoding35Review.lean",
+      "bytes": 7923,
+      "sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+      "git_blob": "2f4d2306466815181ed94d15fa4ed4bdcedf584d",
+      "imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "declarations": [
+        "Packing35.RegionEncodingReview.project_tile_representable",
+        "Packing35.RegionEncodingReview.hole_value_iff",
+        "Packing35.RegionEncodingReview.Primitive.physical",
+        "Packing35.RegionEncodingReview.formula_physical",
+        "Packing35.RegionEncodingReview.physical_not_unsat_relabel"
+      ]
+    },
+    {
+      "name": "ConcreteCatalog35Review",
+      "source": "derived/ConcreteCatalog35Review.lean",
+      "bytes": 8657,
+      "sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+      "git_blob": "206ade4e3df93404d57f00f86fe9b8873a769cba",
+      "imports": [
+        "RegionEncoding35Review"
+      ],
+      "local_imports": [
+        "RegionEncoding35Review"
+      ],
+      "declarations": [
+        "Packing35.ConcreteCatalogReview.mem_allSlots",
+        "Packing35.ConcreteCatalogReview.quadrant_inside",
+        "Packing35.ConcreteCatalogReview.slot_inside",
+        "Packing35.ConcreteCatalogReview.no_cross_spans",
+        "Packing35.ConcreteCatalogReview.quadrant_meeting_split",
+        "Packing35.ConcreteCatalogReview.quadrant_catalog_complete",
+        "Packing35.ConcreteCatalogReview.quadrant_catalog_injective",
+        "Packing35.ConcreteCatalogReview.quadrant_formula_physical",
+        "Packing35.ConcreteCatalogReview.internalCode_injective",
+        "Packing35.ConcreteCatalogReview.holeCode_injective",
+        "Packing35.ConcreteCatalogReview.internalCode_ne_holeCode"
+      ]
+    },
+    {
+      "name": "CornerIncidenceReview",
+      "source": "derived/CornerIncidenceReview.lean",
+      "bytes": 11019,
+      "sha256": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4",
+      "git_blob": "5cab1cea745e5d23e62405222b4c1116d9242da7",
+      "imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ],
+      "local_imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ],
+      "declarations": [
+        "Packing35.CornerIncidenceReview.point_mem",
+        "Packing35.CornerIncidenceReview.nw_inside",
+        "Packing35.CornerIncidenceReview.selected_iff",
+        "Packing35.CornerIncidenceReview.slots_nodup",
+        "Packing35.CornerIncidenceReview.catalog_nodup",
+        "Packing35.CornerIncidenceReview.mem_catalog",
+        "Packing35.CornerIncidenceReview.catalog_length",
+        "Packing35.CornerIncidenceReview.shapeAt_injective",
+        "Packing35.CornerIncidenceReview.catalog_complete",
+        "Packing35.CornerIncidenceReview.tileCode_injective",
+        "Packing35.CornerIncidenceReview.holeCode_injective",
+        "Packing35.CornerIncidenceReview.tileCode_ne_holeCode",
+        "Packing35.CornerIncidenceReview.physical_tile",
+        "Packing35.CornerIncidenceReview.physical_hole",
+        "Packing35.CornerIncidenceReview.physical_hole_nw",
+        "Packing35.CornerIncidenceReview.Primitive.physical",
+        "Packing35.CornerIncidenceReview.tileCode_lt",
+        "Packing35.CornerIncidenceReview.holeCode_lt",
+        "Packing35.CornerIncidenceReview.Primitive.ids_bounded",
+        "Packing35.CornerIncidenceReview.Primitive.physical_extension",
+        "Packing35.CornerIncidenceReview.formula_physical"
+      ]
+    },
+    {
+      "name": "PhysicalSymmetry35Review",
+      "source": "derived/PhysicalSymmetry35Review.lean",
+      "bytes": 15254,
+      "sha256": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+      "git_blob": "803787c68fea3823e2e3e014f0045fcfcb2ad0fa",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "declarations": [
+        "Packing35.PhysicalSymmetryReview.transposeCell_involutive",
+        "Packing35.PhysicalSymmetryReview.flipRow_involutive",
+        "Packing35.PhysicalSymmetryReview.flipRow_inside",
+        "Packing35.PhysicalSymmetryReview.reflectCell_involutive",
+        "Packing35.PhysicalSymmetryReview.cell_injective",
+        "Packing35.PhysicalSymmetryReview.mem_mapTile_iff",
+        "Packing35.PhysicalSymmetryReview.mapTile_twice",
+        "Packing35.PhysicalSymmetryReview.mapTile_injective",
+        "Packing35.PhysicalSymmetryReview.mapTile_card",
+        "Packing35.PhysicalSymmetryReview.mapFamily_card",
+        "Packing35.PhysicalSymmetryReview.mapTile_disjoint_iff",
+        "Packing35.PhysicalSymmetryReview.transpose_mem_board",
+        "Packing35.PhysicalSymmetryReview.reflect_mem_board",
+        "Packing35.PhysicalSymmetryReview.reflectCell_on_board",
+        "Packing35.PhysicalSymmetryReview.rotate90_cell_on_board",
+        "Packing35.PhysicalSymmetryReview.transpose_shape",
+        "Packing35.PhysicalSymmetryReview.reflect_shape",
+        "Packing35.PhysicalSymmetryReview.transpose_legal",
+        "Packing35.PhysicalSymmetryReview.reflect_legal",
+        "Packing35.PhysicalSymmetryReview.mapFamily_isPacking",
+        "Packing35.PhysicalSymmetryReview.transpose_isPacking",
+        "Packing35.PhysicalSymmetryReview.reflect_isPacking",
+        "Packing35.PhysicalSymmetryReview.covered_mapFamily",
+        "Packing35.PhysicalSymmetryReview.holes_mapFamily",
+        "Packing35.PhysicalSymmetryReview.holes_card_mapFamily",
+        "Packing35.PhysicalSymmetryReview.mapTile_inter",
+        "Packing35.PhysicalSymmetryReview.transpose_preserves",
+        "Packing35.PhysicalSymmetryReview.reflect_preserves",
+        "Packing35.PhysicalSymmetryReview.rotate90_preserves",
+        "Packing35.PhysicalSymmetryReview.transpose_corner",
+        "Packing35.PhysicalSymmetryReview.reflect_corner",
+        "Packing35.PhysicalSymmetryReview.regionBudget_mapFamily",
+        "Packing35.PhysicalSymmetryReview.transpose_cornerBudget",
+        "Packing35.PhysicalSymmetryReview.reflect_cornerBudget",
+        "Packing35.PhysicalSymmetryReview.transpose_budgets",
+        "Packing35.PhysicalSymmetryReview.reflect_budgets",
+        "Packing35.PhysicalSymmetryReview.rotate90_budgets"
+      ]
+    },
+    {
+      "name": "PatternCatalogIndex35Review",
+      "source": "derived/PatternCatalogIndex35Review.lean",
+      "bytes": 23217,
+      "sha256": "402a893766edc2c38d5913590eb4f4a043bed870df75a8b96367f10f80ff95c2",
+      "git_blob": "ddc22722d28042ede39f5ec8ce0adf3342da4831",
+      "imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "local_imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "declarations": [
+        "Packing35.PatternNormalizationReview.catalogRows_size",
+        "Packing35.PatternNormalizationReview.transposeRows_size",
+        "Packing35.PatternNormalizationReview.catalogIndex_bounded",
+        "Packing35.PatternNormalizationReview.transposeRows_parity",
+        "Packing35.PatternNormalizationReview.transposeRaw_parity",
+        "Packing35.PatternNormalizationReview.transposeRaw_bounded",
+        "Packing35.PatternNormalizationReview.transposeIndex_involutive",
+        "Packing35.PatternNormalizationReview.transposeIndex_no_fixed"
+      ]
+    },
+    {
+      "name": "PatternRepresentatives35Review",
+      "source": "derived/PatternRepresentatives35Review.lean",
+      "bytes": 5090,
+      "sha256": "547f26b0dd2aa56e1d2d8c324ddf22888707cc78eb1a4874c7f0a911a963633d",
+      "git_blob": "0d4c243e8c629b45b3edaf53f74e63c263f8f241",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "local_imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "declarations": [
+        "Packing35.PatternNormalizationReview.representatives_card",
+        "Packing35.PatternNormalizationReview.representatives_lower",
+        "Packing35.PatternNormalizationReview.normalizeIndex_mem",
+        "Packing35.PatternNormalizationReview.pattern_card"
+      ]
+    },
+    {
+      "name": "PatternBounds35Review",
+      "source": "derived/PatternBounds35Review.lean",
+      "bytes": 692,
+      "sha256": "0c8582d9dd98751f51b59c585c5fff91a14d058559a44df4558201289b295bda",
+      "git_blob": "be5dd09d5e8ff79e1a7a036f8f792a170f45e563",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "local_imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "declarations": [
+        "Packing35.PatternNormalizationReview.pattern_bounds",
+        "Packing35.PatternNormalizationReview.pattern_inside"
+      ]
+    },
+    {
+      "name": "CornerBlockerReview",
+      "source": "derived/CornerBlockerReview.lean",
+      "bytes": 2029,
+      "sha256": "49a23a0d105afcb4f964120d759a39e64ac05a44911a3ba42e0e182ba32aabac",
+      "git_blob": "ed51ba827163213494a25518f64133547505879f",
+      "imports": [
+        "CornerFiniteBlockerReview",
+        "PatternBounds35Review",
+        "PatternRepresentatives35Review"
+      ],
+      "local_imports": [
+        "CornerFiniteBlockerReview",
+        "PatternBounds35Review",
+        "PatternRepresentatives35Review"
+      ],
+      "declarations": [
+        "Packing35.CornerBlockerReview.nw_inside",
+        "Packing35.CornerBlockerReview.twoHole_card",
+        "Packing35.CornerBlockerReview.tripleBlockers_physical",
+        "Packing35.CornerBlockerReview.doubleBlockers_physical",
+        "Packing35.CornerBlockerReview.c3333_nw_card"
+      ]
+    },
+    {
+      "name": "CornerBlockerNumericReview",
+      "source": "derived/CornerBlockerNumericReview.lean",
+      "bytes": 10025,
+      "sha256": "232710a22c6ca66c36167c92893fb94433e1934868ba8dd9ad6b6d9bde585e9f",
+      "git_blob": "d1f69aeace7654c6e926d0994fdebdd308631b1d",
+      "imports": [
+        "CornerIncidenceReview",
+        "CornerBlockerReview",
+        "CounterCap3Review"
+      ],
+      "local_imports": [
+        "CornerIncidenceReview",
+        "CornerBlockerReview",
+        "CounterCap3Review"
+      ],
+      "declarations": [
+        "Packing35.CornerBlockerNumericReview.region_bounds",
+        "Packing35.CornerBlockerNumericReview.nw_region",
+        "Packing35.CornerBlockerNumericReview.rank_lt",
+        "Packing35.CornerBlockerNumericReview.rank_inj",
+        "Packing35.CornerBlockerNumericReview.rank_point",
+        "Packing35.CornerBlockerNumericReview.point_rank",
+        "Packing35.CornerBlockerNumericReview.encoded_card",
+        "Packing35.CornerBlockerNumericReview.mem_encoded",
+        "Packing35.CornerBlockerNumericReview.physical_holes",
+        "Packing35.CornerBlockerNumericReview.physical_on_region",
+        "Packing35.CornerBlockerNumericReview.extended_outside",
+        "Packing35.CornerBlockerNumericReview.extended_on_region",
+        "Packing35.CornerBlockerNumericReview.clause_transport",
+        "Packing35.CornerBlockerNumericReview.negative_inside",
+        "Packing35.CornerBlockerNumericReview.exact_inside",
+        "Packing35.CornerBlockerNumericReview.two_patterns_inside",
+        "Packing35.CornerBlockerNumericReview.counter_extended",
+        "Packing35.CornerBlockerNumericReview.incidence_extended",
+        "Packing35.CornerBlockerNumericReview.triple_extended",
+        "Packing35.CornerBlockerNumericReview.double_extended",
+        "Packing35.CornerBlockerNumericReview.physical_missing_model"
+      ]
+    },
+    {
+      "name": "CounterCap3SavedReview",
+      "source": "derived/CounterCap3SavedReview.lean",
+      "bytes": 77361,
+      "sha256": "66cdef4d502ffcd452549bd991ddfc9f34241d9535ddc5f806a65a883231df5b",
+      "git_blob": "4c2d7283cbdf9ce6d699e9be5c6665887243d73e",
+      "imports": [
+        "CounterCap3Review"
+      ],
+      "local_imports": [
+        "CounterCap3Review"
+      ],
+      "declarations": [
+        "Packing35.CornerCounterReview.saved_counter_length",
+        "Packing35.CornerCounterReview.saved_counter_clauses",
+        "Packing35.CornerCounterReview.saved_counter_formula",
+        "Packing35.CornerCounterReview.saved_counter_physical",
+        "Packing35.CornerCounterReview.saved_counter_extends"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerDataReview",
+      "source": "derived/CornerSavedBlockerDataReview.lean",
+      "bytes": 63090,
+      "sha256": "e0151a80b1554940533b567e0df27001e3c25b6e55c71c6b12f0df7661b84236",
+      "git_blob": "5ac901fc5cab692459f1a29758cf61294cc69ee8",
+      "imports": [
+        "CornerBlockerReview",
+        "Mathlib.Data.List.Forall2"
+      ],
+      "local_imports": [
+        "CornerBlockerReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.doublePattern_card",
+        "Packing35.CornerSavedBlockerReview.row_physical",
+        "Packing35.CornerSavedBlockerReview.savedRows_size",
+        "Packing35.CornerSavedBlockerReview.savedKinds_size",
+        "Packing35.CornerSavedBlockerReview.certifyRows_sound"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerGroup0Review",
+      "source": "derived/CornerSavedBlockerGroup0Review.lean",
+      "bytes": 434,
+      "sha256": "b24108a8aa85f487baa6434b7ed1833b8280565ea146ff7e379bcca95ce3196c",
+      "git_blob": "4b0bc5a61ac8542eeadce9c2394b2ce557ed3c83",
+      "imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.saved_group0_certified"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerGroup1Review",
+      "source": "derived/CornerSavedBlockerGroup1Review.lean",
+      "bytes": 462,
+      "sha256": "a383a02a00a02bdc6319e231b45468758b9ec58f676b2b7aadf2af641cd5b378",
+      "git_blob": "2240c62167211a696c0c9d5b5bcdf69e1f83ea22",
+      "imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.saved_group1_certified"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerGroup2Review",
+      "source": "derived/CornerSavedBlockerGroup2Review.lean",
+      "bytes": 462,
+      "sha256": "4acb3c6b41490669479701723aff956b963126f70806a886564eac785bee50dc",
+      "git_blob": "283d07733c669d4e8779b11502375e1318a5e301",
+      "imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.saved_group2_certified"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerGroup3Review",
+      "source": "derived/CornerSavedBlockerGroup3Review.lean",
+      "bytes": 436,
+      "sha256": "f89244180c71c2175c26045ffd1cc77d713eea849f4a47574ccf058547101378",
+      "git_blob": "7bb6d0c9a08e103f96fcfd0e8a963dc6db989e95",
+      "imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.saved_group3_certified"
+      ]
+    },
+    {
+      "name": "CornerDenseDoubleReview",
+      "source": "derived/CornerDenseDoubleReview.lean",
+      "bytes": 2141,
+      "sha256": "c0da511c41688c347ac7bc90dd6bd218b1d5f0f9c3fb16d3d0c1643030b53bb3",
+      "git_blob": "de45f619da555bd06a763da4b4f2a3d2a6b5a666",
+      "imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.regionPositions_mem",
+        "Packing35.CornerSavedBlockerReview.denseExactClause_set",
+        "Packing35.CornerSavedBlockerReview.doublePattern_inside"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerDouble0Review",
+      "source": "derived/CornerSavedBlockerDouble0Review.lean",
+      "bytes": 658,
+      "sha256": "61f981d9cbeeeb7c2e6c816913a00c910acc2d8a4195855063881afc2bc0c835",
+      "git_blob": "a9ae9887a90622234f467b3a675c988015a7d43b",
+      "imports": [
+        "CornerDenseDoubleReview"
+      ],
+      "local_imports": [
+        "CornerDenseDoubleReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.saved_double0_match"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerDouble1Review",
+      "source": "derived/CornerSavedBlockerDouble1Review.lean",
+      "bytes": 658,
+      "sha256": "d1c6389f408f8924cbc5004de09c0befa92830f8f4bc0d33c98e5abdc3e84a04",
+      "git_blob": "d28216c16ad8d1fa22cdc0d1d4e9f46f3cfe27d7",
+      "imports": [
+        "CornerDenseDoubleReview"
+      ],
+      "local_imports": [
+        "CornerDenseDoubleReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.saved_double1_match"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerDouble2Review",
+      "source": "derived/CornerSavedBlockerDouble2Review.lean",
+      "bytes": 658,
+      "sha256": "dd55e0ba88ce362b3bae57c41c7823bf6378ac4d7b62a69652e042914c4d31fd",
+      "git_blob": "a4bde37a5bc17349c4546a9a7940988a9aa7fe22",
+      "imports": [
+        "CornerDenseDoubleReview"
+      ],
+      "local_imports": [
+        "CornerDenseDoubleReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.saved_double2_match"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerDouble3Review",
+      "source": "derived/CornerSavedBlockerDouble3Review.lean",
+      "bytes": 658,
+      "sha256": "5133b017854729e454f8f475b416669c1cdb8e7c3d2fceccb2471f9c3382425f",
+      "git_blob": "d45eaaabd072a92c6860accf854f308345c46e82",
+      "imports": [
+        "CornerDenseDoubleReview"
+      ],
+      "local_imports": [
+        "CornerDenseDoubleReview"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.saved_double3_match"
+      ]
+    },
+    {
+      "name": "CornerSavedBlockerReview",
+      "source": "derived/CornerSavedBlockerReview.lean",
+      "bytes": 4218,
+      "sha256": "02ad6b45c8495186e5f8ae6713aea67d292b71e4e05222f2f8d7266561985685",
+      "git_blob": "9450de797f2ebb2c330999a443d23b3ed9fb8e52",
+      "imports": [
+        "CornerSavedBlockerGroup0Review",
+        "CornerSavedBlockerGroup1Review",
+        "CornerSavedBlockerGroup2Review",
+        "CornerSavedBlockerGroup3Review",
+        "CornerSavedBlockerDouble0Review",
+        "CornerSavedBlockerDouble1Review",
+        "CornerSavedBlockerDouble2Review",
+        "CornerSavedBlockerDouble3Review"
+      ],
+      "local_imports": [
+        "CornerSavedBlockerGroup0Review",
+        "CornerSavedBlockerGroup1Review",
+        "CornerSavedBlockerGroup2Review",
+        "CornerSavedBlockerGroup3Review",
+        "CornerSavedBlockerDouble0Review",
+        "CornerSavedBlockerDouble1Review",
+        "CornerSavedBlockerDouble2Review",
+        "CornerSavedBlockerDouble3Review"
+      ],
+      "declarations": [
+        "Packing35.CornerSavedBlockerReview.double_rows_match",
+        "Packing35.CornerSavedBlockerReview.rowCertificate_sound",
+        "Packing35.CornerSavedBlockerReview.all_rows_certified",
+        "Packing35.CornerSavedBlockerReview.saved_rows_match",
+        "Packing35.CornerSavedBlockerReview.saved_blockers_physical"
+      ]
+    },
+    {
+      "name": "CornerSlotDecodeReview",
+      "source": "derived/CornerSlotDecodeReview.lean",
+      "bytes": 2649,
+      "sha256": "4f972d832847f5ee3ecd3f519e4b147f3b96c91fb79e9fd26cf85bf70e6e1b78",
+      "git_blob": "51d7f53fec2f2f9836a7ed3f8c456e389555016d",
+      "imports": [
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "local_imports": [],
+      "declarations": [
+        "Packing35.CornerSlotDecodeReview.rank_lt",
+        "Packing35.CornerSlotDecodeReview.decode_rank",
+        "Packing35.CornerSlotDecodeReview.decode_admissible",
+        "Packing35.CornerSlotDecodeReview.rank_decode",
+        "Packing35.CornerSlotDecodeReview.rank_injective",
+        "Packing35.CornerSlotDecodeReview.decode_injective"
+      ]
+    }
+  ],
+  "official_checked": false,
+  "full_root_accepted": false,
+  "full_target": false,
+  "new_modules_kernel_checked": false,
+  "publication_ready": false
+}

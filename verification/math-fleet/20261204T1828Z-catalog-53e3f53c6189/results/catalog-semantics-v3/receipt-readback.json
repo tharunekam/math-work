@@ -1,0 +1,420 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "CatalogRupCore",
+    "CatalogRup35Review",
+    "CounterCap3Review",
+    "CornerFiniteBlockerReview",
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "Component35Review",
+    "Projection35Review",
+    "RegionEncoding35Review",
+    "ConcreteCatalog35Review",
+    "CornerIncidenceReview",
+    "PhysicalSymmetry35Review",
+    "PatternCatalogIndex35Review",
+    "PatternRepresentatives35Review",
+    "PatternBounds35Review",
+    "CornerBlockerReview",
+    "CounterCap3SavedReview",
+    "CornerSlotDecodeReview"
+  ],
+  "module_failures": [
+    {
+      "module": "CornerBlockerNumericReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47412713859-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CornerBlockerNumericReview.olean",
+        "/packet/derived/CornerBlockerNumericReview.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 3.4035986060000027,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "79a5c5a62ddf28a6456eaf94a03ecc96025a53300a008825b927aed8ea26fc32",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Tactic `rewrite` failed: motive is not type correct:\n  fun _a => decide (CornerIncidenceReview.point p \u2208 CornerBlockerReview.nwHoles F) = decide _a\nError: Application type mismatch: The argument\n  Finset.decidableMem (\u2191p) (encodedHoles F)\nhas type\n  Decidable (\u2191p \u2208 encodedHoles F)\nbut is expected to have type\n  Decidable _a\nin the application\n  @decide _a (Finset.decidableMem (\u2191p) (encodedHoles F))\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nF : Family\np : CornerIncidenceReview.Position\ninside : CornerIncidenceReview.point p \u2208 CornerBlockerReview.region\nmem : \u2191p \u2208 encodedHoles F \u2194 CornerIncidenceReview.point p \u2208 CornerBlockerReview.nwHoles F\n\u22a2 decide (CornerIncidenceReview.point p \u2208 CornerBlockerReview.nwHoles F) = decide (\u2191p \u2208 encodedHoles F)",
+          "endPos": {
+            "column": 9,
+            "line": 89
+          },
+          "fileName": "/packet/derived/CornerBlockerNumericReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 6,
+            "line": 89
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "6081228b585dcbc01aa6b8a70569726371d4cef936c8b43cef9f41431ca45a85",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CornerIncidenceReview",
+        "CornerBlockerReview",
+        "CounterCap3Review"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerDataReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47412713859-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CornerSavedBlockerDataReview.olean",
+        "/packet/derived/CornerSavedBlockerDataReview.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 6.205498179000017,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "1a57d4b24b93da34d64fe134103e6c4db9400a9e81541ed63245d2a1227e75e1",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Unknown constant `Bool.and_eq_true.mp`",
+          "endPos": {
+            "column": 27,
+            "line": 1446
+          },
+          "fileName": "/packet/derived/CornerSavedBlockerDataReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "lean.unknownIdentifier._namedError",
+          "pos": {
+            "column": 8,
+            "line": 1446
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "ee73e67b4a298d2ef44b2bd65cf5723fdae7826f640c59559254e68f04e40ad3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CornerBlockerReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerGroup0Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "b24108a8aa85f487baa6434b7ed1833b8280565ea146ff7e379bcca95ce3196c",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "57b111a65a59c75f37731346bbcfed6f12647be7b2fa4cc302e4065e6d0469d3",
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerGroup1Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "a383a02a00a02bdc6319e231b45468758b9ec58f676b2b7aadf2af641cd5b378",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "57b111a65a59c75f37731346bbcfed6f12647be7b2fa4cc302e4065e6d0469d3",
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerGroup2Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "4acb3c6b41490669479701723aff956b963126f70806a886564eac785bee50dc",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "57b111a65a59c75f37731346bbcfed6f12647be7b2fa4cc302e4065e6d0469d3",
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerGroup3Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "f89244180c71c2175c26045ffd1cc77d713eea849f4a47574ccf058547101378",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "57b111a65a59c75f37731346bbcfed6f12647be7b2fa4cc302e4065e6d0469d3",
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ]
+    },
+    {
+      "module": "CornerDenseDoubleReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerSavedBlockerDataReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "c0da511c41688c347ac7bc90dd6bd218b1d5f0f9c3fb16d3d0c1643030b53bb3",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "57b111a65a59c75f37731346bbcfed6f12647be7b2fa4cc302e4065e6d0469d3",
+      "local_imports": [
+        "CornerSavedBlockerDataReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerDouble0Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerDenseDoubleReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "61f981d9cbeeeb7c2e6c816913a00c910acc2d8a4195855063881afc2bc0c835",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "46bb74866dd37b53888b276ceb0ad7b21065e08a1781ca89e081c233f6c9a432",
+      "local_imports": [
+        "CornerDenseDoubleReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerDouble1Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerDenseDoubleReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "d1c6389f408f8924cbc5004de09c0befa92830f8f4bc0d33c98e5abdc3e84a04",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "46bb74866dd37b53888b276ceb0ad7b21065e08a1781ca89e081c233f6c9a432",
+      "local_imports": [
+        "CornerDenseDoubleReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerDouble2Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerDenseDoubleReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "dd55e0ba88ce362b3bae57c41c7823bf6378ac4d7b62a69652e042914c4d31fd",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "46bb74866dd37b53888b276ceb0ad7b21065e08a1781ca89e081c233f6c9a432",
+      "local_imports": [
+        "CornerDenseDoubleReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerDouble3Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerDenseDoubleReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "5133b017854729e454f8f475b416669c1cdb8e7c3d2fceccb2471f9c3382425f",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "46bb74866dd37b53888b276ceb0ad7b21065e08a1781ca89e081c233f6c9a432",
+      "local_imports": [
+        "CornerDenseDoubleReview"
+      ]
+    },
+    {
+      "module": "CornerSavedBlockerReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerSavedBlockerGroup0Review",
+        "CornerSavedBlockerGroup1Review",
+        "CornerSavedBlockerGroup2Review",
+        "CornerSavedBlockerGroup3Review",
+        "CornerSavedBlockerDouble0Review",
+        "CornerSavedBlockerDouble1Review",
+        "CornerSavedBlockerDouble2Review",
+        "CornerSavedBlockerDouble3Review"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "02ad6b45c8495186e5f8ae6713aea67d292b71e4e05222f2f8d7266561985685",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b3850471946070d893b603e01a71ff011f20c632ea32e05af7da6e65ded96718",
+      "local_imports": [
+        "CornerSavedBlockerGroup0Review",
+        "CornerSavedBlockerGroup1Review",
+        "CornerSavedBlockerGroup2Review",
+        "CornerSavedBlockerGroup3Review",
+        "CornerSavedBlockerDouble0Review",
+        "CornerSavedBlockerDouble1Review",
+        "CornerSavedBlockerDouble2Review",
+        "CornerSavedBlockerDouble3Review"
+      ]
+    }
+  ],
+  "axiom_reports": 179,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "232516957d963249fbf49c7a90532dbdb1892476",
+  "run_id": 47412713859,
+  "job_id": 145320223353,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47412713859",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47412713859/job/145320223353",
+  "receipt_bytes": 84250,
+  "receipt_sha256": "c079ce2c86e3478b1256064997dcf0d70b63eb1722d0c14c4cc03fbe59a40313",
+  "input_sha256": {
+    "logs": "cd55ac1d0a599dc374002a8f2c478d69921e1464679b330b13178e75a08619fc",
+    "request": "98238dbecdb3680852ed51465cb0ae52d683b3840e2768e7acb869d96ca53bfc",
+    "run": "c70bc5ad950b059c8cc706f1ac0c4a472d79eaafeb618efb810a12152129f88d",
+    "job": "d344bc7c2c8f6ce08cb59b673a7de174cb80d45f1efbbe9dad6c7271145b9099",
+    "identity": "0d3c120d090d8a9839144eab62ee8a8a5f79a9b3ff789b9d554a04974993e963"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "run_id": 47412713859,
+    "job_id": 145320223353,
+    "workflow_path": ".github/workflows/c3333-catalog-semantics.yml",
+    "workflow_name": "C3333 northwest catalog semantics",
+    "job_name": "helpers",
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}
