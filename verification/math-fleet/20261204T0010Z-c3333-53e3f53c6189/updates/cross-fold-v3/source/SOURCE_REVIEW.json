@@ -1,0 +1,148 @@
+{
+  "kind": "independent_static_source_repair_review",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_utc": "2026-12-04T08:00:42.978068+00:00",
+  "subject": "CrossFold source V2: two proof-body repairs after actual hosted CrossFold V2 failure",
+  "result": "PASS: no concrete substitution, induction-hypothesis, Boolean-rewrite or statement-preservation blocker found; repaired source remains uncompiled",
+  "source": {
+    "path": "c3333-cross-fold-preparation-v2/CrossFold35Review.lean",
+    "bytes": 10989,
+    "sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9"
+  },
+  "prior_source": {
+    "path": "/workspace/scratch/53e3f53c6189/c3333-cross-fold-preparation-v1/CrossFold35Review.lean",
+    "bytes": 10994,
+    "sha256": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735"
+  },
+  "diff": {
+    "path": "c3333-cross-fold-preparation-v2/source.diff",
+    "bytes": 1213,
+    "sha256": "8b1484407ab916b77fbfb584ff4e4b5fc15b92dfd82726e2c8669dc6aaa488b9"
+  },
+  "change_scope": {
+    "exact_two_substitutions_match": true,
+    "changed_theorem_bodies": [
+      "extendGates_invariant",
+      "freshSequence_take"
+    ],
+    "all_other_source_bytes_identical": true,
+    "all_13_theorem_headers_and_reports_identical": true,
+    "namespace": "Packing35.CrossFoldReview",
+    "theorem_count": 13,
+    "report_names": [
+      "fresh_gate_support",
+      "extendGate_sound",
+      "gate_truth_preserved",
+      "extendGates_invariant",
+      "freshSequence_take",
+      "cross_allocation_certificate",
+      "cross_prefix_invariant",
+      "cross_extend_old",
+      "cross_extend_gates",
+      "cross_extend_input",
+      "cross_units_of_value_three",
+      "cross_extend_exact_three",
+      "cross_auxiliary_extension"
+    ],
+    "definitions_data_imports_options_comments_and_other_proofs_unchanged": true,
+    "imports": [
+      "CrossExtension35Review",
+      "WeightedNetwork35Review"
+    ],
+    "new_public_helpers": 0,
+    "new_axioms_or_resource_options": 0
+  },
+  "actual_failure": {
+    "path": "bridge-observations/47292752305/recovered/research-helper-receipt.json",
+    "bytes": 32928,
+    "sha256": "c10fd32f57ba285a99c855665376fa05bc5d4b838fd24b567752a67a79c58228",
+    "run_id": 47292752305,
+    "evidence_commit": "b0bbf3bd23c0a8e0d0485228299dea688e3c013c",
+    "request_sha256": "3d623a2c0cd2342b408dd9425c00832b69640b166d24d918dc424517189c4d55",
+    "checked_fold_source_sha256": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735",
+    "helper_check_passed": false,
+    "observed_dependency_reports": 74,
+    "audit_scope": "successful_modules_only",
+    "fold_kernel_compile_success": false,
+    "fold_exit_code": 1,
+    "fold_elapsed_seconds": 3.6038679430000116,
+    "fold_cap_seconds": 180,
+    "stopped_for": null,
+    "compiler_error_count": 5,
+    "diagnostics": [
+      {
+        "message": "Unknown identifier gate",
+        "line": 138,
+        "column": 49
+      },
+      {
+        "message": "Unknown identifier gate",
+        "line": 138,
+        "column": 72
+      },
+      {
+        "message": "Unknown identifier gate",
+        "line": 139,
+        "column": 60
+      },
+      {
+        "message": "Unknown identifier gate",
+        "line": 140,
+        "column": 38
+      },
+      {
+        "message": "Unknown constant Bool.and_eq_true.mpr",
+        "line": 160,
+        "column": 16
+      }
+    ],
+    "json_parse_error_lines": [],
+    "recorded_memory_event_counters_all_zero_before_and_after": true,
+    "artifact_integrity": {
+      "path": "/workspace/scratch/53e3f53c6189/bridge-observations/47292752305/artifact-integrity.json",
+      "bytes": 12565,
+      "sha256": "722a61a37bc81b3a8b69182a86776e6a778c4a6d9dac147fcc3ab97eb41a1caa"
+    },
+    "artifact_integrity_passed": true,
+    "interpretation": "Five actual messages identify two failed theorem bodies. The whole Fold module failed; absence of additional error messages does not establish acceptance of its other declarations. The 74 observed reports are the successful dependencies."
+  },
+  "findings": [
+    {
+      "repair": "Named membership equality followed by subst other",
+      "previous": "rcases List.mem_cons.mp member with rfl | member",
+      "current": "rcases List.mem_cons.mp member with same | member; in the first branch, subst other",
+      "assessment": "The explicit substitution eliminates the newly introduced queried element other and retains the cons-head variable gate used by one, tail and the subsequent gate_truth_preserved application. This addresses the actual unknown-gate messages without changing the membership alternatives or theorem.",
+      "argument_alignment": "After substitution, fresh_gate_support supplies support through bound+2, tail.1 supplies agreement through that same bound, and one.1 supplies the head gate's truth under extendGate. The final goal unfolds to the same tail assignment used by the unchanged application."
+    },
+    {
+      "repair": "Rewrite the Boolean conjunction using its two true equalities",
+      "previous": "exact Bool.and_eq_true.mpr ...",
+      "current": "rw [parts.1, ih (bound + 2) rest parts.2]",
+      "assessment": "The changed goal is freshGate bound gate && freshSequence (bound+2) (rest.take count) = true. parts.1 rewrites its first operand to true. The induction hypothesis applied to the existing ready tail rewrites the second operand to true. The residual true && true = true is reflexive and rw's usual reflexivity closure suffices.",
+      "api_scope": "This removes the invalid field-notation constant rather than introducing a replacement Bool API. The existing extraction of parts and all induction binders remain unchanged."
+    }
+  ],
+  "concrete_blockers": [],
+  "required_source_changes": [],
+  "remaining_gates": [
+    "Actual Lean elaboration and kernel compilation of the repaired source.",
+    "All eight modules and all 87 exact declarations passing the complete allowed-axiom audit.",
+    "Genuine receipt and artifact validation; no full Fold acceptance follows from this static review."
+  ],
+  "limits": [
+    "This review reads only the actual diagnostics, exact two-body diff, relevant surrounding definitions/proof context and source metadata. It is not a new full mathematical review of the thirteen-theorem module.",
+    "No Lean, source-author checker, old controls, network, external solver, artifact ZIP verification or frozen source edit occurred.",
+    "The new source packet metadata was still being prepared. The exact source and diff are pinned; an unfinished manifest is not treated as a frozen input.",
+    "Historical source and closing reviews are left untouched. This separate report records the actual failure and the new uncompiled repair."
+  ],
+  "lean_executed": false,
+  "source_author_checker_rerun": false,
+  "historical_controls_rerun": false,
+  "repaired_source_kernel_checked": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "network_requests": 0,
+  "state_control_or_target_lease_changed": false
+}

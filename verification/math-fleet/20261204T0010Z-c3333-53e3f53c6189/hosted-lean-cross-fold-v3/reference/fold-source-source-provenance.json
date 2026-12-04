@@ -1,0 +1,203 @@
+{
+  "kind": "actual_compiler_error_two_body_repair",
+  "revision": 2,
+  "source": {
+    "path": "CrossFold35Review.lean",
+    "bytes": 10989,
+    "sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9"
+  },
+  "predecessor": {
+    "path": "reference/CrossFold35Review.v1.lean",
+    "bytes": 10994,
+    "sha256": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735"
+  },
+  "predecessor_manifest": {
+    "path": "reference/prior-source-MANIFEST.json",
+    "bytes": 2390,
+    "sha256": "a3b5777432910b9f3d72ff7488e1ccbfd3e074b637091dbbc58ce18ce2721439"
+  },
+  "changes": [
+    {
+      "theorem": "extendGates_invariant",
+      "repair": "Name the List.mem_cons equality and subst other explicitly so gate remains in scope."
+    },
+    {
+      "theorem": "freshSequence_take",
+      "repair": "Rewrite the two proved input equalities directly; Boolean true conjunction closes by definitional reduction, without looking up Bool.and_eq_true.mpr."
+    }
+  ],
+  "all_13_statements_definitions_data_options_imports_reports_unchanged": true,
+  "new_public_helpers": 0,
+  "actual_failure": {
+    "run_id": 47292752305,
+    "job_id": 144904850415,
+    "evidence_commit": "b0bbf3bd23c0a8e0d0485228299dea688e3c013c",
+    "request_sha256": "3d623a2c0cd2342b408dd9425c00832b69640b166d24d918dc424517189c4d55",
+    "raw_receipt": {
+      "path": "reference/failed-cross-fold-v2-helper-receipt.json",
+      "bytes": 32928,
+      "sha256": "c10fd32f57ba285a99c855665376fa05bc5d4b838fd24b567752a67a79c58228"
+    },
+    "artifact_integrity": {
+      "path": "reference/failed-cross-fold-v2-artifact-integrity.json",
+      "bytes": 12565,
+      "sha256": "722a61a37bc81b3a8b69182a86776e6a778c4a6d9dac147fcc3ab97eb41a1caa"
+    },
+    "observed_allowed_dependency_reports": 74,
+    "helper_check_passed": false,
+    "failed_module_row": {
+      "module": "CrossFold35Review",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47292752305-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CrossFold35Review.olean",
+        "/packet/derived/CrossFold35Review.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 3.6038679430000116,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Unknown identifier `gate`",
+          "endPos": {
+            "column": 53,
+            "line": 138
+          },
+          "fileName": "/packet/derived/CrossFold35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "lean.unknownIdentifier._namedError",
+          "pos": {
+            "column": 49,
+            "line": 138
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown identifier `gate`",
+          "endPos": {
+            "column": 76,
+            "line": 138
+          },
+          "fileName": "/packet/derived/CrossFold35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "lean.unknownIdentifier._namedError",
+          "pos": {
+            "column": 72,
+            "line": 138
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown identifier `gate`",
+          "endPos": {
+            "column": 64,
+            "line": 139
+          },
+          "fileName": "/packet/derived/CrossFold35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "lean.unknownIdentifier._namedError",
+          "pos": {
+            "column": 60,
+            "line": 139
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown identifier `gate`",
+          "endPos": {
+            "column": 42,
+            "line": 140
+          },
+          "fileName": "/packet/derived/CrossFold35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "lean.unknownIdentifier._namedError",
+          "pos": {
+            "column": 38,
+            "line": 140
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown constant `Bool.and_eq_true.mpr`",
+          "endPos": {
+            "column": 36,
+            "line": 160
+          },
+          "fileName": "/packet/derived/CrossFold35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "lean.unknownIdentifier._namedError",
+          "pos": {
+            "column": 16,
+            "line": 160
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "302447233362621819a5cec559edeb93cd7910c817847b79b0a9c09c444a1e36",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CrossExtension35Review",
+        "WeightedNetwork35Review"
+      ]
+    }
+  },
+  "current_exact_dependencies": [
+    {
+      "module": "CrossExtension35Review",
+      "path": "c3333-cross-extension-preparation-v2/CrossExtension35Review.lean",
+      "bytes": 6588,
+      "sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc",
+      "actual_run_id": 47280414298,
+      "actual_receipt_sha256": "0857810388b084a3879ec94b2b61e658f60f88b6ade007af1abc717dd35c8b4d"
+    },
+    {
+      "module": "WeightedNetwork35Review",
+      "path": "c3333-weighted-network-review-v4/WeightedNetwork35Review.lean",
+      "bytes": 85202,
+      "sha256": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628",
+      "actual_run_id": 47289533678,
+      "actual_receipt_sha256": "a0580f91db746a7ad565638ca8f3b6253ae4de337e60ce6e0d6acac22ff9d346"
+    }
+  ],
+  "scope": {
+    "new_source_uncompiled": true,
+    "lean_executed": false,
+    "kernel_checked": false,
+    "source_policy_changed": false,
+    "runtime_caps_changed": false,
+    "network_requests": 0,
+    "solver_or_controls_run": false,
+    "frozen_packets_modified": false,
+    "official_checked": false,
+    "full_root_accepted": false,
+    "publication_ready": false
+  },
+  "independent_source_review": {
+    "path": "SOURCE_REVIEW.json",
+    "bytes": 7084,
+    "sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce"
+  }
+}

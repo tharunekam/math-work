@@ -1,0 +1,345 @@
+{
+  "kind": "independent_cross_fold_v3_closing_review",
+  "review_date_utc": "2026-12-04",
+  "reviewer": "/root/direct_rup_witnesses",
+  "closing_review_passed": true,
+  "conclusion": "No concrete launch blocker found in the reviewed sealed packet, exact runtime/workflow delta, or current launch/result builders. This is a static closing review; the repaired Fold source still requires its own successful hosted execution.",
+  "packet": "hosted-lean-cross-fold-v3",
+  "packet_manifest_sha256": "bb3f773f10eb287a60cc4407e101d19c00ab6a9607ec5f308f12d3ee4f0d2aa7",
+  "packet_inventory": {
+    "total_files": 53,
+    "total_bytes": 617092,
+    "manifest_bytes": 15971,
+    "bound_files": 52,
+    "bound_bytes": 601121
+  },
+  "reviewed_files": [
+    {
+      "path": "hosted-lean-cross-fold-v3/helper-request.json",
+      "bytes": 23819,
+      "sha256": "13c7bbd3306366af9fe0b0002488ffc6392c14d3ec13347823eb946bae554aa7"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/run_hosted.py",
+      "bytes": 32710,
+      "sha256": "3d8c2d95a3b85e8e7242ae621f0a2628f9ec4e61b4e65001db9ae99691cf6e3b"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/replay.yml",
+      "bytes": 11023,
+      "sha256": "e3f09c720624b05561d98640db465e3346538465877cf01968c77f090b212835"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/run_hosted.sh",
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/static_check.py",
+      "bytes": 15575,
+      "sha256": "34ca6fd3dd64349f9518f1fa442698e7836ebb9540426194baa4198d1994d936"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/runtime-changes.diff",
+      "bytes": 1443,
+      "sha256": "10f02662fd0f5a60c9aaa94f182fe15bb43f9114072bad4cd2509cd9da3793a3"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/workflow-changes.diff",
+      "bytes": 4288,
+      "sha256": "f3f1a0720311b43020528c05e3a819540eb0f36d29d8f069b5f9fe87abeebb3a"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/A214294IndependentHelperAudit.lean",
+      "bytes": 8990,
+      "sha256": "61b6c4590631ae8cef19b81e6529221cf226235b42cc3abce8dabedafff9360b"
+    },
+    {
+      "path": "hosted-lean-cross-fold-v3/review/weighted_acceptance_gate.py",
+      "bytes": 6886,
+      "sha256": "a6b37df1df356075baaf0fc09dd329743a980bf12f8d0ccf6c36c2e7bf5f9bb3"
+    }
+  ],
+  "focused_static_check": {
+    "command": "python3 -B review/static_check.py --packet . --check-manifest",
+    "workdir": "/workspace/scratch/53e3f53c6189/hosted-lean-cross-fold-v3",
+    "invocations_by_this_closing_review": 1,
+    "exit_code": 0,
+    "elapsed_seconds": 0.112049302,
+    "static_group_count": 11,
+    "result": {
+      "status": "CROSS_FOLD_V3_STATIC_PASS_REPAIRED_FOLD_UNCOMPILED",
+      "packet_kind": "hosted_cross_fold",
+      "packet_revision": 3,
+      "module_count": 8,
+      "theorem_count": 87,
+      "dependency_theorem_count": 74,
+      "new_theorem_count": 13,
+      "weighted_acceptance_gate": {
+        "status": "OBSERVED_FULL_WEIGHTED_V4_GATE_VERIFIED",
+        "receipt_sha256": "a0580f91db746a7ad565638ca8f3b6253ae4de337e60ce6e0d6acac22ff9d346",
+        "receipt_bytes": 25112,
+        "recovery_sha256": "be0bbe34b2118b8a451203f850554fe8cbdbeb167eb4b6d6c938b600348f03dd",
+        "all_recovery_gates_passed": 23,
+        "integrity_sha256": "c0864d13875109b7998979a319d4a6a13c2409d915875936ef4b0dc71ca25b64",
+        "run_id": 47289533678,
+        "job_id": 144894318211,
+        "evidence_commit": "b2c408e5ef4042f0e3135652f20d542a3be5cf8b",
+        "request_sha256": "db924b85faf95d7ae7f042bfd989663300e8f0ea81707d324a8d93569d717196",
+        "module_count": 6,
+        "report_count": 65,
+        "source_sha256": {
+          "Geometry35": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+          "Sinz35": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+          "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+          "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+          "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+          "WeightedNetwork35Review": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628"
+        },
+        "packet_modified": false,
+        "seal_or_launch_performed": false,
+        "network_requests": 0
+      },
+      "request_sha256": "13c7bbd3306366af9fe0b0002488ffc6392c14d3ec13347823eb946bae554aa7",
+      "driver_sha256": "3d8c2d95a3b85e8e7242ae621f0a2628f9ec4e61b4e65001db9ae99691cf6e3b",
+      "workflow_sha256": "e3f09c720624b05561d98640db465e3346538465877cf01968c77f090b212835",
+      "checks": {
+        "python_json_shell_syntax": "PASS",
+        "same_eight_module_87_report_closure_original_three_and_seven_dependency_bytes": "PASS",
+        "exact_reviewed_two_body_repair_same_13_statements_data_options_and_reports": "PASS",
+        "actual_v2_five_errors_two_bodies_74_allowed_dependency_reports_zero_memory": "PASS",
+        "genuine_complete_failed_artifact_integrity_reference": "PASS",
+        "unchanged_mandatory_genuine_weighted_v4_gate_65_reports_23_recovery_gates": "PASS",
+        "genuine_cross_extension_union_remains_seven_modules_74_unique_reports": "PASS",
+        "whole_driver_only_source_hash_revision_label_same_strict_8_87_resources": "PASS",
+        "workflow_prefix_only_fourteen_paths_same_finalizer_upload_group_permissions": "PASS",
+        "frozen_failed_v2_source_repair_and_historical_blocked_v1_preserved": "PASS",
+        "provenance_exact_input_hashes_no_zip_or_private_token": "PASS"
+      },
+      "manifest_checked": {
+        "sha256": "bb3f773f10eb287a60cc4407e101d19c00ab6a9607ec5f308f12d3ee4f0d2aa7",
+        "bound_files": 52,
+        "bound_bytes": 601121
+      },
+      "lean_executed": false,
+      "kernel_checked": false,
+      "controls_rerun": false,
+      "source_author_checker_rerun": false,
+      "network_requests": 0,
+      "git_writes": 0,
+      "hosted_jobs_started": 0,
+      "official_checked": false,
+      "full_root_accepted": false,
+      "publication_ready": false
+    }
+  },
+  "source_repair": {
+    "source_path": "c3333-cross-fold-preparation-v2/CrossFold35Review.lean",
+    "source_bytes": 10989,
+    "source_sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9",
+    "source_manifest_bytes": 3808,
+    "source_manifest_sha256": "7b24619f7e1eeb3486c6f8e34d5c8e3914a205bff87256ae55bd8372229278ea",
+    "prior_source_sha256": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735",
+    "independent_source_review_path": "CROSS-FOLD-V2-SOURCE-REVIEW.json",
+    "independent_source_review_bytes": 7084,
+    "independent_source_review_sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce",
+    "changed_theorem_bodies": [
+      "extendGates_invariant",
+      "freshSequence_take"
+    ],
+    "reviewed_changes": [
+      "Name the cons-membership equality and subst other explicitly so the head gate remains available.",
+      "Rewrite both established Boolean equalities directly instead of calling unavailable Bool.and_eq_true.mpr."
+    ],
+    "all_13_statements_reports_definitions_data_imports_options_and_other_bytes_retained": true,
+    "new_source_kernel_checked": false,
+    "current_source_acceptance": false
+  },
+  "closure": {
+    "module_order": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35",
+      "CounterGates35Review",
+      "SignedGateAssembly35Review",
+      "WeightedNetwork35Review",
+      "CrossExtension35Review",
+      "CrossFold35Review"
+    ],
+    "theorem_counts": [
+      23,
+      7,
+      7,
+      6,
+      11,
+      11,
+      9,
+      13
+    ],
+    "required_modules": 8,
+    "required_distinct_reports": 87,
+    "prior_accepted_dependency_modules": 7,
+    "prior_accepted_unique_dependency_reports": 74,
+    "pending_fold_reports": 13,
+    "accepted_union_arithmetic": "65 Weighted V4 reports plus 63 CrossExtension reports minus 54 shared reports = 74.",
+    "seven_dependency_source_bytes_unchanged": true,
+    "original_authenticated_modules": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35"
+    ],
+    "exact_full_and_local_import_order_retained": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "failed_or_skipped_rows_remain_false": true,
+    "partial_audit_cannot_satisfy_full_request": true
+  },
+  "actual_failure_binding": {
+    "run_id": 47292752305,
+    "job_id": 144904850415,
+    "checked_commit": "b0bbf3bd23c0a8e0d0485228299dea688e3c013c",
+    "request_sha256": "3d623a2c0cd2342b408dd9425c00832b69640b166d24d918dc424517189c4d55",
+    "raw_receipt_bytes": 32928,
+    "raw_receipt_sha256": "c10fd32f57ba285a99c855665376fa05bc5d4b838fd24b567752a67a79c58228",
+    "artifact_integrity_sha256": "722a61a37bc81b3a8b69182a86776e6a778c4a6d9dac147fcc3ab97eb41a1caa",
+    "artifact_integrity_passed": true,
+    "actual_helper_check_passed": false,
+    "observed_dependency_reports": 74,
+    "audit_scope": "successful_modules_only",
+    "fold_exit_code": 1,
+    "fold_elapsed_seconds": 3.6038679430000116,
+    "fold_timeout_seconds": 180,
+    "stopped_for": null,
+    "json_parse_error_lines": [],
+    "compiler_error_count": 5,
+    "compiler_error_positions": [
+      [
+        138,
+        49
+      ],
+      [
+        138,
+        72
+      ],
+      [
+        139,
+        60
+      ],
+      [
+        140,
+        38
+      ],
+      [
+        160,
+        16
+      ]
+    ],
+    "compiler_error_kinds": [
+      "Unknown identifier gate (four messages)",
+      "Unknown constant Bool.and_eq_true.mpr (one message)"
+    ],
+    "recorded_memory_events_before_and_after_all_zero": true,
+    "no_fold_reports_credited": true,
+    "zip_rehashed_by_this_review": false
+  },
+  "runtime_and_workflow": {
+    "baseline_packet": "hosted-lean-cross-fold-v2",
+    "baseline_manifest_sha256": "e8efbfa7bd203f36aceeea2139ce24fcdaba2939f9f24bcfa22fcc54bd48c8f8",
+    "whole_driver_allowed_delta": [
+      "Fold source hash",
+      "packet revision 2 to 3",
+      "validation error label v2 to v3"
+    ],
+    "whole_driver_exact_reconstruction_verified": true,
+    "shell_byte_identical": true,
+    "workflow_only_packet_prefix_changed": true,
+    "strict_acceptance_scheduler_source_policy_commands_axiom_gate_unchanged": true,
+    "bounded_memory_event_observation_unchanged": true,
+    "finalizer_failure_preservation_and_always_upload_unchanged": true,
+    "module_caps_seconds": {
+      "Geometry35": 480,
+      "Sinz35": 480,
+      "Encoding35": 480,
+      "CounterGates35Review": 120,
+      "SignedGateAssembly35Review": 300,
+      "WeightedNetwork35Review": 300,
+      "CrossExtension35Review": 180,
+      "CrossFold35Review": 180
+    },
+    "absolute_compile_window_seconds": 1500,
+    "source_compile_window_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "memory_limit": "6g",
+    "cpus": 2,
+    "free_space_reserve_bytes": 536870912,
+    "workflow_path": ".github/workflows/c3333-cross-fold.yml",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "concurrency_group": "c3333-cross-fold-53e3f53c6189",
+    "cancel_in_progress": false,
+    "exact_trigger_paths": 14,
+    "permissions": {
+      "contents": "read"
+    }
+  },
+  "launch_builder": {
+    "path": "prepare_cross_fold_launch_v3.py",
+    "bytes": 14130,
+    "sha256": "3a6a7c19da3a7bb2b9ce6e52d92e2eab17a1db803b3e3ae4125cef2eecc9c750",
+    "source_review_passed": true,
+    "executed_by_reviewer": false,
+    "findings": [
+      "Pins frozen hosted and source manifests and exact eight-module/87-report closure before creating output directories.",
+      "Retains mandatory genuine Weighted V4 run/source/request/receipt acceptance, all 23 recovery gates, and accepted CrossExtension evidence; binds the seven retained source bytes and report inventories.",
+      "Binds actual failed Fold V2 raw receipt, head, integrity result, old source and five diagnostic lines.",
+      "Reconstructs the entire new Fold source from the old source using exactly the two independently reviewed replacements.",
+      "Stages new v3 runtime/source/update paths and text-only payloads; the existing owned cross-fold workflow is the sole intended replacement.",
+      "Records new hosted execution and Fold acceptance as false; official, full-root and publication flags remain false.",
+      "Current remote parent and nonworkflow destination absence are still root publication preconditions; this local review makes no remote preflight claim."
+    ],
+    "shared_helper_path": "prepare_bridge_update.py",
+    "shared_helper_sha256": "45e44d5a7d30c023a8e4cc5dec6b5f7c4683889ca06ca2ffdb22b6e1c67475be",
+    "remote_parent_and_destination_preflight_still_required": true
+  },
+  "result_builder": {
+    "path": "prepare_completed_results.py",
+    "bytes": 25646,
+    "sha256": "5a51ca393ca838d823d7385d8864cb1cebd4ec81aa661a5c1134d4210d609f6b",
+    "bounded_source_review_passed": true,
+    "executed_by_reviewer": false,
+    "findings": [
+      "CrossFold V3 explicitly uses the same eight-module/87-report profile with exact Weighted V4 inventory, Extension inventory and thirteen Fold names; historical Fold V1 keeps its earlier V3 profile.",
+      "Actual completed run/job/attempt/head, request, receipt, recovery and artifact identities are bound before output assembly; success remains conditional on complete all-module evidence.",
+      "Union with the earlier ten-module/69-report helper check remains conditional: 15 modules/119 distinct declarations with 37 overlapping reports.",
+      "K/L symbolic prefix profiles remain diagnostic-only three-module/68-report requests, remove mathematical union credit and do not accept full Pattern."
+    ]
+  },
+  "archival_scope": {
+    "all_inputs_read_only": true,
+    "frozen_packets_modified": false,
+    "historical_blocked_fold_v1_preserved": true,
+    "actual_failed_fold_v2_preserved": true,
+    "only_new_local_review_artifact": "CROSS-FOLD-V3-CLOSING-REVIEW.json",
+    "new_launch_outputs_created_by_reviewer": false
+  },
+  "blockers": [],
+  "limitations": [
+    "The reviewed Fold repair is uncompiled; source review and a successful static packet check cannot establish its theorem proofs.",
+    "A future actual hosted run must pass all eight exact modules and all 87 allowed-axiom reports.",
+    "This conditional cross-count auxiliary-extension request does not establish the other twenty networks, complete physical interpretation, full C3333 certificate, other budget cases or official target."
+  ],
+  "lean_executed": false,
+  "kernel_checked": false,
+  "helper_check_passed": false,
+  "old_controls_rerun": false,
+  "source_author_checker_rerun": false,
+  "network_requests": 0,
+  "hosted_jobs_started": 0,
+  "git_writes": 0,
+  "state_control_or_target_lease_changed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
