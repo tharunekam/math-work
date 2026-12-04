@@ -242,3 +242,7 @@ The workflow runs only on this worker branch and only when its verifier inputs c
 ### Official upstream verifier accepted the parent reduction
 
 Unmodified tools/check.sh returned accepted, exit zero, for the four-way reduction on the canonical H2 target, source SHA 97c0641b4641363f839e3c34c8413d240203676da76c5b5e5c9c231cbf052695. The local run took 1392.97 seconds and reported precisely the three standard axioms. Five independent Actions jobs on the worker branch now check the frozen parent and positives. A single accepted reduction does not establish the parent: all four positive witnesses and their verdicts are still required. Region 9 also has a complete pinned Lean receipt.
+
+### Independent original-checker parent receipt and reproducible argument
+
+GitHub run 47313614056 independently accepted the exact same parent SHA. All four positive jobs entered the official checker. The mathematical note explains the ordered energy, case partition, exact positive affine mixtures, and distinction between arithmetic replay and completed Lean verification. A fresh read of upstream main a3677baeb59f8eced9b539e599b1da9cd968e2f0 confirmed identical check.sh, lint.py, axiom guard, staging tool, and prerequsite blob. No upstream PR was created.
