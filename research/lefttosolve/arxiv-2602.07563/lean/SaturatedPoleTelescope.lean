@@ -39,7 +39,7 @@ theorem telescope (w g h f e : ℕ → ℝ) (hw : ∀ i, w (i+1)=w i*g i)
     rw [hw n]
     have eq := congrArg (fun x : ℝ => w n*x) (hc n)
     have he : w n*h n+(w n*g n)*f (n+1)=w n*f n+w n*e n := by
-      dsimp only at eq
+      change w n*(h n+g n*f (n+1)-f n)=w n*e n at eq
       linear_combination eq
     linarith only [ih,he]
 
