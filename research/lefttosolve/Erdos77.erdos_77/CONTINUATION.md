@@ -127,3 +127,7 @@ Read [UniformCodebookObstruction.md](UniformCodebookObstruction.md). The written
 ## Successor run: verified bounded witness certificates and graph integration
 
 Run 47393423337 passed all nine modules, including all five SparseEditCertificate audits (44 total); the source is promoted unchanged with SHA-256 `a02f78894158b096a2381091a4f558d0773c5194a1412255785d86a22ed7a5e9`. The new CodebookGraph draft instantiates the family certificate with the actual Ramsey threshold and produces a surviving monochromatic smaller-clique witness for every bounded edit of a fixed center, including a single h-deletion whenever the finite support budget leaves h vertices. This covers the graph part of the new written obstruction, but not the independent-set strengthening (39) or the asymptotic argument. Await its fresh hosted receipt. Parent remains open.
+
+## Successor run: information cost of adaptive centers
+
+Read [AdaptiveCodebookInformation.md](AdaptiveCodebookInformation.md). Even a randomized deletion-adaptive center must carry log2(N/(hB)) bits of mutual information with the deletion whenever it succeeds. For tuples, the disjoint certificate packing number gives the stronger bound (42), with a partial-success extension (43). The singleton certificate model attains the abstract bound, and total deletion entropy is too large to conclude convergence. A new graph-specific invariant relating jointly feasible far-row centers to certificate packing is required. This is written mathematics, not a new Lean verdict. Parent remains unresolved.
