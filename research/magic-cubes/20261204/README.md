@@ -1,4 +1,4 @@
-# Nine distinct positive cubes: research checkpoint 13
+# Nine distinct positive cubes: research checkpoint 15
 
 **The full target remains unsolved in this work.** We have no nine-positive-distinct witness, no unrestricted impossibility proof, no root Lean acceptance, no root submission, and no upstream landing for this target. The auxiliary theorems below are complete within their stated scope; none is a solution of the original problem.
 
@@ -17,6 +17,81 @@ Exact target: `MagicSquares.exists_semi_magic_square_cubes`. Find a 3×3 array o
 The historical €1,000 and champagne offer is Main Enigma 3 in https://plus.maths.org/os/latestnews/may-aug10/magic/index . Present payment terms have not been reconfirmed. Boyer's source statement is also at https://www.primepuzzles.net/puzzles/puzz_412.htm .
 
 This branch preserves the separate w06/MSE69180 run and all other claims. The previously complete MO485909 proof remains in its existing signed publisher lane. Both of its exact file receipts were still queued, with no rejection or landing recorded, at the 2026-12-04 04:15 UTC read. That is separate from this unsolved cube problem; no competing submission was made.
+
+## Checkpoint 15: coupled projective tests and rational reconstruction
+
+The exact root problem is UNSOLVED. The previous iteration had released
+w14; the authorized immediate continuation rechecked claims, resumed
+the same lane with a compare-and-swap, performed new mathematical work,
+and is now RESUMABLE again. No root checker, submission or merge exists.
+
+The full rank-7/9/10 rational groups yield a coupled projective-ratio
+test, including the elliptic origin and all homogeneous zero/infinity
+cases. Across 44 good primes, 10 of 176 quotient tests remove whole
+coefficient classes at every height. After incorporating all nine
+existing affine restrictions and the full cyclic groups at prime 11,
+the exact periodic surviving density is 319863371339/16137753327360000000
+(roughly one in 50.45 million). Dependencies between primes were counted;
+this is not a probability of solvability. All nine native cosets survive.
+
+Of 35,000 sampled coefficient triples, 34,878 exceeded at least two
+of the previous height bounds, 41 passed all recorded filters, and all
+41 failed an independent fresh-prime test. An exact three-positive-pair
+control illustrates why passing a finite sieve is not enough. A separate
+test on 96 directions per axis excluded 4,737,927,168 pairs of odd
+multiples through 1023 strictly outside both earlier bounds, with the
+third group still unrestricted. No full rational original row was found.
+
+Next work: use a larger-exponent coupled lattice or a different
+parametrization to construct a genuinely rational original row; exploit
+the new periodic congruence table to arrange compatible pairs before
+enumeration. The original nine-cube witness gate and unchanged official
+Lean checker remain required. Never submit a sieve or near-square as
+the original proof.
+
+The Lean 4.33.1 kernel checked the projective table at prime 11: exactly 166 of the 1,728 label triples pass. This finite count has no axiom dependencies. The group bases and global density are independently checked ordinary mathematics; the Lean file does not assert a rational row.
+
+The seven-shared-entry layout theorem and its integer certificate are
+included. Its eleven-cube construction was actually tried on all pivot
+normalizations of two archives: 53,964 vertices, 28,504 edges, no
+triangle in this graph. This is finite and leaves other inputs open.
+
+
+## Checkpoint 14: all-height filters and a resumable research handoff
+
+Root status: UNSOLVED. No exact nine-root witness, root Lean-checker
+acceptance, upstream submission or landing. The latest verified
+mathematical parent is a7fbf75eec5e13c6587a0045a778bb456d8d1d03.
+
+- For all 58 oriented axes on nine full bases, coefficient cosets modulo
+  5, 7 and 12 have been filtered at good primes. The periodic filters
+  apply at unbounded heights. The fraction of classes modulo 420 that
+  survive ranges from 68839/86436000 to 400649/6223392. Surviving
+  classes remain; there is no all-height exclusion of a strip.
+- The 119 reconstructed near-square layouts lose no different layout
+  under multiset deduplication. Indeed any eight distinct nonzero rational
+  cubes determine at most one semi-magic layout up to symmetries when a
+  ninth value is unspecified. The separate finite linear-algebra proof
+  uses the absence of three-term progressions of distinct nonzero cubes.
+- On every one of the 238 oriented genus-ten curves, all three standard
+  genus-two quotient Jacobians have rank at least two; the full Jacobian
+  has rank at least ten. Finite Jacobian orders and the two divisor
+  classes have independent arithmetic receipts. Thus classical Chabauty
+  via the strict rank inequality on these specific curves does not apply.
+- Foreground computation is RESUMABLE; no durable process is asserted
+  to be running between automation invocations. Keep this one claim,
+  and use latest worker state and expected-head CAS on resumption.
+  The scheduled continuation already exists; do not create another.
+- Next concrete direction: use all three audited full ordinary groups
+  on the locally soluble rank-26 row surface. At good primes, compute
+  the projective ratios of the full reductions (including ratio −1 at
+  the elliptic origin); keep homogeneous zero/infinity cases. Sieve
+  coupled coefficient cosets by the triple-ratio relation and attempt
+  rational reconstruction on compatible lifts. This goes beyond the
+  already-completed scalar cube residue and native norm boxes. On the
+  119 eight-cube configurations, use the new unbounded congruence masks
+  for higher descent, or genuinely new simultaneous moves. Do not
+  repeat the three bounded triad joins or the listed genus-two tests.
 
 ## Checkpoint 13: 119 exact eight-cube seeds, full elliptic bases, and an all-places test
 
@@ -59,42 +134,6 @@ landing is asserted. This is a research checkpoint, not a submission.
   leave other heights, classes or exceptional parameters open.
 
 A separate two-column search in the original coordinates covered 13,116,656 eligible choices on 476 marked rows in the new atlas and returned no full witness.
-
-## Checkpoint 14: all-height filters and a resumable research handoff
-
-Root status: UNSOLVED. No exact nine-root witness, root Lean-checker
-acceptance, upstream submission or landing. The latest verified
-mathematical parent is a7fbf75eec5e13c6587a0045a778bb456d8d1d03.
-
-- For all 58 oriented axes on nine full bases, coefficient cosets modulo
-  5, 7 and 12 have been filtered at good primes. The periodic filters
-  apply at unbounded heights. The fraction of classes modulo 420 that
-  survive ranges from 68839/86436000 to 400649/6223392. Surviving
-  classes remain; there is no all-height exclusion of a strip.
-- The 119 reconstructed near-square layouts lose no different layout
-  under multiset deduplication. Indeed any eight distinct nonzero rational
-  cubes determine at most one semi-magic layout up to symmetries when a
-  ninth value is unspecified. The separate finite linear-algebra proof
-  uses the absence of three-term progressions of distinct nonzero cubes.
-- On every one of the 238 oriented genus-ten curves, all three standard
-  genus-two quotient Jacobians have rank at least two; the full Jacobian
-  has rank at least ten. Finite Jacobian orders and the two divisor
-  classes have independent arithmetic receipts. Thus classical Chabauty
-  via the strict rank inequality on these specific curves does not apply.
-- Foreground computation is RESUMABLE; no durable process is asserted
-  to be running between automation invocations. Keep this one claim,
-  and use latest worker state and expected-head CAS on resumption.
-  The scheduled continuation already exists; do not create another.
-- Next concrete direction: use all three audited full ordinary groups
-  on the locally soluble rank-26 row surface. At good primes, compute
-  the projective ratios of the full reductions (including ratio −1 at
-  the elliptic origin); keep homogeneous zero/infinity cases. Sieve
-  coupled coefficient cosets by the triple-ratio relation and attempt
-  rational reconstruction on compatible lifts. This goes beyond the
-  already-completed scalar cube residue and native norm boxes. On the
-  119 eight-cube configurations, use the new unbounded congruence masks
-  for higher descent, or genuinely new simultaneous moves. Do not
-  repeat the three bounded triad joins or the listed genus-two tests.
 
 ## Checkpoint 12: rank-23 original-row construction and a third checked positive strip
 
