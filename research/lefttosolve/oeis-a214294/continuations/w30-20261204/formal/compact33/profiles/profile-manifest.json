@@ -40,6 +40,30 @@
       "edge_combinations": 1024,
       "injectivity_pairs": 4096,
       "table_entries": 144
+    },
+    "symbolic-control": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "RowMachine",
+        "SymbolicImage"
+      ],
+      "control": "SymbolicControl",
+      "audit": "AuditSymbolicControl",
+      "finite_obligations": [
+        8,
+        7
+      ]
+    },
+    "corner-two": {
+      "core": "Compact33",
+      "dependencies": [],
+      "control": "CornerTwo",
+      "audit": "AuditCornerTwo",
+      "upstream_pr": 149898,
+      "original_blob": "7d166c62ef301bee99e584961f19a177fde005ca",
+      "certificate_nodes": 218
     }
   },
   "files": {
@@ -84,12 +108,32 @@
       "sha256": "854f61cb767b10c446058d2b63791abbe750cb71e76466c93b55a2dad3387047"
     },
     "RowMachine.lean": {
-      "bytes": 7590,
-      "sha256": "92f83831c458d2748485e5c994ac58ecf560a5e7687971e3b30bd4530728888e"
+      "bytes": 7610,
+      "sha256": "6ba4a026bfb8884647fe951669566302b5e92c2e025093726d48b4b48c2e3da2"
     },
     "AuditRowMachine.lean": {
       "bytes": 406,
       "sha256": "85e77021b55e2f44ce9bbb0a3b1eb88408b43b02f41c0a30b1c1821c123a534d"
+    },
+    "SymbolicImage.lean": {
+      "bytes": 6127,
+      "sha256": "3ffc56809012716a0f02ce421c1ecbe5bf22fa6a73fc2a77d324b139e2731386"
+    },
+    "SymbolicControl.lean": {
+      "bytes": 2792,
+      "sha256": "baf1526b09ce7626f859cb668e3b411293d46eef5fe473db15eb0ac59ca5fb8d"
+    },
+    "CornerTwo.lean": {
+      "bytes": 52806,
+      "sha256": "597fdcbb1dfbc8c4e4b25d86505e528f97dca2068743d556b7ec3f4b69b7768b"
+    },
+    "AuditSymbolicControl.lean": {
+      "bytes": 502,
+      "sha256": "e743bc82b338a4f138c2e4c1ca016a2ad8a64da1c2ed17a16c3342269eb383de"
+    },
+    "AuditCornerTwo.lean": {
+      "bytes": 58,
+      "sha256": "4e5249f89846eba0e968c14efe5f479c5af9d04250daa3c70db9aae46db73aff"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"

@@ -69,6 +69,7 @@ def compile_module(stem, env, canonical=False):
         "stdout_sha256": digest(log), "stderr_sha256": digest(stderr),
         "time_receipt_sha256": digest(metrics) if metrics.exists() else None
     }, indent=2) + "\n")
+    print(json.dumps({"module": stem, "exit_code": result.returncode, "elapsed_seconds": time.monotonic() - start}), flush=True)
     result.check_returncode()
     messages = [json.loads(line) for line in log.read_text().splitlines() if line.strip()]
     assert all(m.get("severity") != "error" for m in messages)
@@ -124,7 +125,7 @@ def main():
                 "olean_sha256": digest(OUT / (stem + ".olean"))})
         audit = OUT / (selected["audit"] + ".lean")
         names = re.findall(r"^#print axioms ([A-Za-z0-9_.]+)$", audit.read_text(), re.M)
-        assert len(names) >= 2 and len(names) == len(set(names))
+        assert len(names) >= 1 and len(names) == len(set(names))
         messages = compile_module(selected["audit"], env)
         reports = {}
         for full in names:

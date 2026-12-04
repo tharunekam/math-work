@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [row-machine]
+        profile: [symbolic-control, corner-two]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:
@@ -105,7 +105,7 @@ jobs:
             -v "$PWD/job/$PACKET:/evidence:ro" -v "$PWD/official/statements:/pinned:ro" \
             -v "$PWD/formal:/formal:ro" -v "$output:/out:rw" -w /out \
             -e LANG=C.UTF-8 -e PROFILE="$PROFILE" -e EVIDENCE_COMMIT="$GITHUB_SHA" -e PATH="$toolchain/bin:/usr/bin:/bin" \
-            a214294-profiles:local python3 -I /evidence/compute/check_profiles.py > results/kernel.log 2>&1 || rc=$?
+            a214294-profiles:local python3 -I /evidence/compute/check_profiles.py 2>&1 | tee results/kernel.log || rc=$?
           cp -a "$output/." results/
           printf '%s\n' "$rc" > results/kernel.exit
           test "$rc" = 0

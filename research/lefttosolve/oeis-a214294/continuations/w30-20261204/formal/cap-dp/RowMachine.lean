@@ -10,7 +10,7 @@ abbrev Digit := Fin 8
 abbrev Tag := Fin 9
 abbrev RowInput := Bool × Digit
 
-def rows (n : Nat) : Rows := (Finset.range 3).filter n.testBit
+def rows (n : Nat) : Rows := (Finset.range 3).filter (fun r => n.testBit r = true)
 def boundary (s : S) : Boundary := ⟨rows (s.val%8),rows (s.val/8)⟩
 
 def shapes (flush : Bool) : List Bits :=

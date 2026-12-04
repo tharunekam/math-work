@@ -4137,7 +4137,8 @@ def reflectRowCounts (q : Counts) : Counts :=
 theorem counts_transpose {F : Family} (hF : IsPacking 33 F) :
     ofHoles (holes 33 (transform transpose F)) = transposeCounts (ofHoles (holes 33 F)) := by
   simp only [ofHoles,transposeCounts,Finset.filter_filter]
-  simp only [filtered_holes_card transpose hF,transpose,transposePoint,and_comm]
+  simp only [filtered_holes_card transpose hF]
+  simp only [transpose,transposePoint,and_comm]
 
 theorem counts_reflectRow {F : Family} (hF : IsPacking 33 F) :
     ofHoles (holes 33 (transform reflectRow F)) = reflectRowCounts (ofHoles (holes 33 F)) := by
@@ -4145,7 +4146,8 @@ theorem counts_reflectRow {F : Family} (hF : IsPacking 33 F) :
   have middle (r : Nat) : 32-r = 16 ↔ r = 16 := by omega
   have above (r : Nat) : 16 < 32-r ↔ r < 16 := by omega
   simp only [ofHoles,reflectRowCounts,Finset.filter_filter]
-  simp only [filtered_holes_card reflectRow hF,reflectRow,reflectRowPoint,below,middle,above]
+  simp only [filtered_holes_card reflectRow hF]
+  simp only [reflectRow,reflectRowPoint,below,middle,above]
 
 /-- Any of the four physical caps can be made the upper cap by a sequence
 of exact whole-board isometries, with both packing and hole cardinality preserved. -/

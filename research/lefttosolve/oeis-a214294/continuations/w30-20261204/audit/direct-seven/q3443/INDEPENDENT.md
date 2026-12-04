@@ -1,0 +1,5 @@
+# Independent transfer checks for q3443
+
+The checker takes the same frozen 554 triples and 29,451 quadruples as `complete.py`. Replace `port-labels.cpp` and `check-lower.cpp` in a scratch copy with `independent-port.cpp` and `independent-lower.cpp` and run `complete.py` with the same three arguments. The backwards projection enumerates edges forward through all previously reachable upper states. The lower checker builds all 145,927 disjoint column-group footprints, enumerates an explicit subset of uncovered cells per column, and scans both seam columns row by row. Both complete executions returned zero. `independent-transcript.txt` records their output.
+
+Both implementations agree on the ordered 985,178 coverage rows and all 365 terminal records. They find physical overlap in all 40 pairs with admissible hole budgets. The independent checker chooses its displayed witness cell row first. The geometric results remain external computations pending an ordinary Lean kernel derivation of the target.
