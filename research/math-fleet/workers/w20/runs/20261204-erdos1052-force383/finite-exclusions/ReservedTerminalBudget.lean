@@ -25,7 +25,7 @@ theorem reserved_terminal_budget (R E : Finset ℕ) (sub : E ⊆ R)
       (2 ^ p + 1) * (∏ x ∈ R, (x + 1)) := Nat.mul_dvd_mul seed spend
   have div : (9 * (∏ x ∈ E, (x + 1))) ∣
       (2 ^ p + 1) * (∏ x ∈ R, (x + 1)) := by
-    convert div0 using 1 <;> ring
+    convert div0 using 1; ring
   rw [bal] at div
   have co : (9 * (∏ x ∈ E, (x + 1))).Coprime (∏ r ∈ R, r) := by
     apply Nat.Coprime.prod_right
@@ -120,7 +120,13 @@ theorem terminal_charge_erase_le (E : Finset ℕ) (z : ℕ)
   classical
   by_cases hzE : z ∈ E
   · exact le_of_eq (Finset.mul_prod_erase E charge hzE).symm
-  · rw [Finset.erase_eq_of_not_mem hzE]
+  · have erase : E.erase z = E := by
+      ext r
+      constructor
+      · exact Finset.mem_of_mem_erase
+      · intro hr
+        exact Finset.mem_erase.mpr ⟨fun eq => hzE (eq ▸ hr), hr⟩
+    rw [erase]
     calc
       (∏ r ∈ E, charge r) = 1 * (∏ r ∈ E, charge r) := by ring
       _ ≤ charge z * (∏ r ∈ E, charge r) :=

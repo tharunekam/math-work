@@ -14,7 +14,13 @@ theorem weighted_erase_cap (E : Finset ℕ) (z : ℕ) (f : ℕ → ℚ) (C : ℚ
   · rw [← Finset.mul_prod_erase E f hz]
     exact mul_le_mul_of_nonneg_right cap
       (Finset.prod_nonneg (fun r hr => nonneg r (Finset.mem_of_mem_erase hr)))
-  · rw [Finset.erase_eq_of_not_mem hz]
+  · have erase : E.erase z = E := by
+      ext r
+      constructor
+      · exact Finset.mem_of_mem_erase
+      · intro hr
+        exact Finset.mem_erase.mpr ⟨fun eq => hz (eq ▸ hr), hr⟩
+    rw [erase]
     calc
       (∏ r ∈ E, f r) = 1 * (∏ r ∈ E, f r) := by ring
       _ ≤ C * (∏ r ∈ E, f r) :=
@@ -39,7 +45,7 @@ theorem refined_charge_le (r g : ℕ) (hr : 1 < r) (growth : 2 * r ≤ g + 1) :
     _ = ((r : ℚ) + 1) / ((r : ℚ) - 1) := by
       have nz : (r : ℚ) ≠ 0 := by linarith
       have nz1 : (r : ℚ) - 1 ≠ 0 := by linarith
-      field_simp <;> ring
+      field_simp
 
 /- The product transport below adapts the proof of the canonical ancestor's
    `leaf_product` to variable potentials. It requires only Mathlib and does not
@@ -143,7 +149,7 @@ theorem refined_leaf_product (T E : Finset ℕ) (sub : E ⊆ T)
         have nz : (i : ℚ) ≠ 0 := by linarith
         have nz1 : (i : ℚ) - 1 ≠ 0 := by linarith
         dsimp [u]
-        field_simp <;> ring
+        field_simp
       _ ≤ w r := by
         dsimp [w]
         apply (div_le_div_iff₀ (by linarith : 0 < (i : ℚ) - 1)

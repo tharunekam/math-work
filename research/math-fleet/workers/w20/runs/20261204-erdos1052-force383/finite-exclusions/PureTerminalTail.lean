@@ -24,7 +24,7 @@ theorem reciprocal_charge_loss (M : Finset ℕ) (large : ∀ r ∈ M, 1 < r) :
         apply div_nonneg <;> linarith)
       (fun r _ => (div_le_one (by positivity)).mpr (by linarith))
     have rel : ((a : ℚ) - 1) / (a + 1) = 1 - 2 / (a + 1) := by
-      field_simp <;> ring
+      field_simp; ring
     change 1 - ((a : ℚ) - 1) / (a + 1) * u ≤ _
     change 1 - u ≤ _ at ih'
     rw [rel]
@@ -103,7 +103,7 @@ theorem pure_charge_tail (M : Finset ℕ) (A : ℕ) (hA : 3 ≤ A)
       have rr : (1 : ℚ) < r := by exact_mod_cast large r hr
       have nz1 : (r : ℚ) - 1 ≠ 0 := by linarith
       have nz2 : (r : ℚ) + 1 ≠ 0 := by linarith
-      field_simp <;> ring
+      field_simp
     rw [Finset.prod_congr rfl each]
     simp
   have bound : (1 - 4 / (2 : ℚ) ^ A) * P ≤ 1 := by
@@ -116,7 +116,7 @@ theorem pure_charge_tail (M : Finset ℕ) (A : ℕ) (hA : 3 ≤ A)
       (8 : ℚ) = 2 ^ 3 := by norm_num
       _ ≤ 2 ^ A := pow_le_pow_right₀ (by norm_num) hA
   have cancel : (2 : ℚ) ^ A * (1 - 4 / (2 : ℚ) ^ A) = (2 : ℚ) ^ A - 4 := by
-    field_simp <;> ring
+    field_simp
   have scaled := mul_le_mul_of_nonneg_left bound (by positivity : (0 : ℚ) ≤ 2 ^ A)
   rw [← mul_assoc, cancel, mul_one] at scaled
   apply (le_div_iff₀ (by linarith : (0 : ℚ) < 2 ^ A - 4)).mpr

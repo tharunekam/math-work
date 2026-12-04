@@ -35,9 +35,10 @@ theorem card_le_odd_token_budget (E Q : Finset ℕ) (k D : ℕ)
     obtain ⟨q, hq, hd⟩ := uses r hr
     have lower := (primes q hq).1.factorization_pos_of_dvd
       (Nat.succ_ne_zero r) hd
+    change 0 < (r + 1).factorization q at lower
     have upper : (r + 1).factorization q ≤ ∑ t ∈ Q, (r + 1).factorization t :=
       Finset.single_le_sum (fun t _ => Nat.zero_le _) hq
-    omega
+    exact (Nat.succ_le_of_lt lower).trans upper
   calc
     E.card = ∑ _r ∈ E, 1 := by simp
     _ ≤ ∑ r ∈ E, ∑ q ∈ Q, (r + 1).factorization q := Finset.sum_le_sum one
@@ -50,6 +51,6 @@ theorem cancel_reserved_nine (E : Finset ℕ) (k D : ℕ)
     (budget : 9 * (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * (9 * D)) :
     (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D := by
   apply Nat.dvd_of_mul_dvd_mul_left (by norm_num : 0 < 9)
-  convert budget using 1 <;> ring
+  convert budget using 1; ring
 
 end FleetTerminalTokenCount

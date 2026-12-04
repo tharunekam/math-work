@@ -15,7 +15,13 @@ theorem weighted_erase_cap (E : Finset ℕ) (z : ℕ) (f : ℕ → ℚ) (C : ℚ
   · rw [← Finset.mul_prod_erase E f hz]
     exact mul_le_mul_of_nonneg_right cap
       (Finset.prod_nonneg (fun r hr => nonneg r (Finset.mem_of_mem_erase hr)))
-  · rw [Finset.erase_eq_of_not_mem hz]
+  · have erase : E.erase z = E := by
+      ext r
+      constructor
+      · exact Finset.mem_of_mem_erase
+      · intro hr
+        exact Finset.mem_erase.mpr ⟨fun eq => hz (eq ▸ hr), hr⟩
+    rw [erase]
     calc
       (∏ r ∈ E, f r) = 1 * (∏ r ∈ E, f r) := by ring
       _ ≤ C * (∏ r ∈ E, f r) :=
@@ -40,7 +46,7 @@ theorem refined_charge_le (r g : ℕ) (hr : 1 < r) (growth : 2 * r ≤ g + 1) :
     _ = ((r : ℚ) + 1) / ((r : ℚ) - 1) := by
       have nz : (r : ℚ) ≠ 0 := by linarith
       have nz1 : (r : ℚ) - 1 ≠ 0 := by linarith
-      field_simp <;> ring
+      field_simp
 
 /- The product transport below adapts the proof of the canonical ancestor's
    `leaf_product` to variable potentials. It requires only Mathlib and does not
@@ -144,7 +150,7 @@ theorem refined_leaf_product (T E : Finset ℕ) (sub : E ⊆ T)
         have nz : (i : ℚ) ≠ 0 := by linarith
         have nz1 : (i : ℚ) - 1 ≠ 0 := by linarith
         dsimp [u]
-        field_simp <;> ring
+        field_simp
       _ ≤ w r := by
         dsimp [w]
         apply (div_le_div_iff₀ (by linarith : 0 < (i : ℚ) - 1)
@@ -180,7 +186,7 @@ theorem reserved_terminal_budget (R E : Finset ℕ) (sub : E ⊆ R)
       (2 ^ p + 1) * (∏ x ∈ R, (x + 1)) := Nat.mul_dvd_mul seed spend
   have div : (9 * (∏ x ∈ E, (x + 1))) ∣
       (2 ^ p + 1) * (∏ x ∈ R, (x + 1)) := by
-    convert div0 using 1 <;> ring
+    convert div0 using 1; ring
   rw [bal] at div
   have co : (9 * (∏ x ∈ E, (x + 1))).Coprime (∏ r ∈ R, r) := by
     apply Nat.Coprime.prod_right
@@ -275,7 +281,13 @@ theorem terminal_charge_erase_le (E : Finset ℕ) (z : ℕ)
   classical
   by_cases hzE : z ∈ E
   · exact le_of_eq (Finset.mul_prod_erase E charge hzE).symm
-  · rw [Finset.erase_eq_of_not_mem hzE]
+  · have erase : E.erase z = E := by
+      ext r
+      constructor
+      · exact Finset.mem_of_mem_erase
+      · intro hr
+        exact Finset.mem_erase.mpr ⟨fun eq => hzE (eq ▸ hr), hr⟩
+    rw [erase]
     calc
       (∏ r ∈ E, charge r) = 1 * (∏ r ∈ E, charge r) := by ring
       _ ≤ charge z * (∏ r ∈ E, charge r) :=
@@ -320,9 +332,10 @@ theorem card_le_odd_token_budget (E Q : Finset ℕ) (k D : ℕ)
     obtain ⟨q, hq, hd⟩ := uses r hr
     have lower := (primes q hq).1.factorization_pos_of_dvd
       (Nat.succ_ne_zero r) hd
+    change 0 < (r + 1).factorization q at lower
     have upper : (r + 1).factorization q ≤ ∑ t ∈ Q, (r + 1).factorization t :=
       Finset.single_le_sum (fun t _ => Nat.zero_le _) hq
-    omega
+    exact (Nat.succ_le_of_lt lower).trans upper
   calc
     E.card = ∑ _r ∈ E, 1 := by simp
     _ ≤ ∑ r ∈ E, ∑ q ∈ Q, (r + 1).factorization q := Finset.sum_le_sum one
@@ -335,7 +348,7 @@ theorem cancel_reserved_nine (E : Finset ℕ) (k D : ℕ)
     (budget : 9 * (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * (9 * D)) :
     (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D := by
   apply Nat.dvd_of_mul_dvd_mul_left (by norm_num : 0 < 9)
-  convert budget using 1 <;> ring
+  convert budget using 1; ring
 
 end FleetTerminalTokenCount
 
@@ -364,7 +377,7 @@ theorem reciprocal_charge_loss (M : Finset ℕ) (large : ∀ r ∈ M, 1 < r) :
         apply div_nonneg <;> linarith)
       (fun r _ => (div_le_one (by positivity)).mpr (by linarith))
     have rel : ((a : ℚ) - 1) / (a + 1) = 1 - 2 / (a + 1) := by
-      field_simp <;> ring
+      field_simp; ring
     change 1 - ((a : ℚ) - 1) / (a + 1) * u ≤ _
     change 1 - u ≤ _ at ih'
     rw [rel]
@@ -443,7 +456,7 @@ theorem pure_charge_tail (M : Finset ℕ) (A : ℕ) (hA : 3 ≤ A)
       have rr : (1 : ℚ) < r := by exact_mod_cast large r hr
       have nz1 : (r : ℚ) - 1 ≠ 0 := by linarith
       have nz2 : (r : ℚ) + 1 ≠ 0 := by linarith
-      field_simp <;> ring
+      field_simp
     rw [Finset.prod_congr rfl each]
     simp
   have bound : (1 - 4 / (2 : ℚ) ^ A) * P ≤ 1 := by
@@ -456,7 +469,7 @@ theorem pure_charge_tail (M : Finset ℕ) (A : ℕ) (hA : 3 ≤ A)
       (8 : ℚ) = 2 ^ 3 := by norm_num
       _ ≤ 2 ^ A := pow_le_pow_right₀ (by norm_num) hA
   have cancel : (2 : ℚ) ^ A * (1 - 4 / (2 : ℚ) ^ A) = (2 : ℚ) ^ A - 4 := by
-    field_simp <;> ring
+    field_simp
   have scaled := mul_le_mul_of_nonneg_left bound (by positivity : (0 : ℚ) ≤ 2 ^ A)
   rw [← mul_assoc, cancel, mul_one] at scaled
   apply (le_div_iff₀ (by linarith : (0 : ℚ) < 2 ^ A - 4)).mpr
@@ -549,6 +562,491 @@ theorem ratio_lower (K p v c : ℕ) (R : Finset ℕ)
 
 end FleetResidualStep
 
+
+open scoped BigOperators
+
+namespace FleetDivisorKnapsack
+
+/-- A scalar divisor-budget certificate bounds every feasible selected product.
+
+    `cost r` is the odd part of a terminal successor, `weight r` its charge,
+    `price d` a certified upper bound for a terminal costing d, and `bound e`
+    the certificate value at remaining budget e. Pure powers of two are handled
+    separately: each selected terminal here has nontrivial cost. -/
+theorem prod_le_of_divisor_certificate (D0 : ℕ)
+    (cost : ℕ → ℕ) (weight price bound : ℕ → ℚ)
+    (base : ∀ e : ℕ, e ∣ D0 → 1 ≤ bound e)
+    (transition : ∀ e : ℕ, e ∣ D0 → ∀ d : ℕ,
+      1 < d → d ∣ e → price d * bound (e / d) ≤ bound e) :
+    ∀ (S : Finset ℕ) (D : ℕ), D ∣ D0 →
+      (∀ r ∈ S, 1 < cost r) →
+      (∀ r ∈ S, 0 ≤ weight r) →
+      (∀ r ∈ S, weight r ≤ price (cost r)) →
+      (∏ r ∈ S, cost r) ∣ D →
+      (∏ r ∈ S, weight r) ≤ bound D := by
+  classical
+  intro S
+  induction S using Finset.induction_on with
+  | empty =>
+    intro D hD _ _ _ _
+    simpa using base D hD
+  | @insert a S ha ih =>
+    intro D hD costs nonnegative prices budget
+    have ca : 1 < cost a := costs a (Finset.mem_insert_self a S)
+    have ca0 : 0 < cost a := by omega
+    have wa : 0 ≤ weight a := nonnegative a (Finset.mem_insert_self a S)
+    have pa : weight a ≤ price (cost a) := prices a (Finset.mem_insert_self a S)
+    have product : cost a * (∏ r ∈ S, cost r) ∣ D := by
+      simpa only [Finset.prod_insert ha] using budget
+    have divisor : cost a ∣ D :=
+      (dvd_mul_right (cost a) (∏ r ∈ S, cost r)).trans product
+    have remaining : (∏ r ∈ S, cost r) ∣ D / cost a := by
+      apply Nat.dvd_of_mul_dvd_mul_left ca0
+      rw [Nat.mul_div_cancel' divisor]
+      exact product
+    have quotient : D / cost a ∣ D := by
+      refine ⟨cost a, ?_⟩
+      simpa only [mul_comm] using (Nat.mul_div_cancel' divisor).symm
+    have quotient_base : D / cost a ∣ D0 := quotient.trans hD
+    have rest := ih (D / cost a) quotient_base
+      (fun r hr => costs r (Finset.mem_insert_of_mem hr))
+      (fun r hr => nonnegative r (Finset.mem_insert_of_mem hr))
+      (fun r hr => prices r (Finset.mem_insert_of_mem hr)) remaining
+    have bnonnegative : 0 ≤ bound (D / cost a) :=
+      zero_le_one.trans (base (D / cost a) quotient_base)
+    rw [Finset.prod_insert ha]
+    calc
+      weight a * (∏ r ∈ S, weight r) ≤ weight a * bound (D / cost a) :=
+        mul_le_mul_of_nonneg_left rest wa
+      _ ≤ price (cost a) * bound (D / cost a) :=
+        mul_le_mul_of_nonneg_right pa bnonnegative
+      _ ≤ bound D := transition D hD (cost a) ca divisor
+
+end FleetDivisorKnapsack
+
+
+open scoped BigOperators
+
+namespace FleetOddTerminalCost
+
+def oddCost (r : ℕ) : ℕ := (r + 1) / 2 ^ (r + 1).factorization 2
+
+theorem oddCost_pos (r : ℕ) : 0 < oddCost r :=
+  Nat.ordCompl_pos 2 (Nat.succ_ne_zero r)
+
+theorem oddCost_dvd (r : ℕ) : oddCost r ∣ r + 1 :=
+  Nat.ordCompl_dvd (r + 1) 2
+
+theorem oddCost_coprime_two (r : ℕ) : (oddCost r).Coprime 2 :=
+  (Nat.coprime_ordCompl Nat.prime_two (Nat.succ_ne_zero r)).symm
+
+theorem oddCost_eq_one_iff (r : ℕ) : oddCost r = 1 ↔ ∃ e : ℕ, r + 1 = 2 ^ e := by
+  constructor
+  · intro h
+    refine ⟨(r + 1).factorization 2, ?_⟩
+    have eq := Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2
+    change 2 ^ (r + 1).factorization 2 * oddCost r = r + 1 at eq
+    simpa only [h, mul_one] using eq.symm
+  · rintro ⟨e, he⟩
+    dsimp [oddCost]
+    rw [he]
+    exact Nat.ordCompl_self_pow Nat.prime_two
+
+theorem oddCost_gt_one (r : ℕ) (nonpure : ¬ ∃ e : ℕ, r + 1 = 2 ^ e) :
+    1 < oddCost r := by
+  have pos := oddCost_pos r
+  have ne : oddCost r ≠ 1 := fun h => nonpure ((oddCost_eq_one_iff r).mp h)
+  omega
+
+/-- Successors with the same odd part are separated by a factor of at least two. -/
+theorem dyadic_spacing (r0 r a b d : ℕ) (lt : r0 < r)
+    (form0 : r0 + 1 = 2 ^ a * d) (form : r + 1 = 2 ^ b * d) :
+    2 * r0 + 1 ≤ r := by
+  have ab : a < b := by
+    by_contra bad
+    have ba : b ≤ a := by omega
+    have powers := Nat.pow_le_pow_right (by decide : 0 < 2) ba
+    have products := Nat.mul_le_mul_right d powers
+    rw [← form, ← form0] at products
+    omega
+  have powers := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.succ_le_of_lt ab)
+  have twice : 2 * (r0 + 1) ≤ r + 1 := by
+    calc
+      2 * (r0 + 1) = 2 ^ (a + 1) * d := by rw [form0, pow_succ]; ring
+      _ ≤ 2 ^ b * d := Nat.mul_le_mul_right d powers
+      _ = r + 1 := form.symm
+  omega
+
+theorem same_cost_spacing (r0 r : ℕ) (lt : r0 < r)
+    (same : oddCost r = oddCost r0) : 2 * r0 + 1 ≤ r := by
+  apply dyadic_spacing r0 r ((r0 + 1).factorization 2)
+    ((r + 1).factorization 2) (oddCost r0) lt
+  · exact (Nat.ordProj_mul_ordCompl_eq_self (r0 + 1) 2).symm
+  · have eq := (Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2).symm
+    change r + 1 = 2 ^ (r + 1).factorization 2 * oddCost r at eq
+    simpa only [same] using eq
+
+/-- The generic charge of every later prime of a fixed odd cost is already
+    bounded by the first prime's Euler factor, and hence by its refined charge. -/
+theorem later_same_cost_charge_le (r0 r : ℕ) (hr0 : 1 < r0) (lt : r0 < r)
+    (same : oddCost r = oddCost r0) :
+    ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤ ((r0 : ℚ) + 1) / r0 := by
+  have gap : 2 * (r0 : ℚ) + 1 ≤ r := by exact_mod_cast same_cost_spacing r0 r lt same
+  have rr0 : (1 : ℚ) < r0 := by exact_mod_cast hr0
+  apply (div_le_div_iff₀ (by linarith : 0 < (r : ℚ) - 1)
+    (by linarith : 0 < (r0 : ℚ))).mpr
+  nlinarith
+
+/-- Prime-free conversion of the successor divisibility budget to an odd-cost
+    product budget, suitable for the scalar knapsack certificate. -/
+theorem odd_cost_product_dvd (E : Finset ℕ) (k D : ℕ)
+    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
+    (∏ r ∈ E, oddCost r) ∣ D := by
+  have co : (∏ r ∈ E, oddCost r).Coprime 2 := by
+    apply Nat.Coprime.prod_left
+    intro r _
+    exact oddCost_coprime_two r
+  have div : (∏ r ∈ E, oddCost r) ∣ 2 ^ k * D :=
+    (Finset.prod_dvd_prod (fun r _ => oddCost_dvd r)).trans budget
+  exact (co.pow_right k).dvd_of_dvd_mul_left div
+
+end FleetOddTerminalCost
+
+
+namespace FleetFixedPointKnapsack
+
+theorem fixed_point_base (S B : ℕ) (positive : 0 < S) (base : S ≤ B) :
+    (1 : ℚ) ≤ (B : ℚ) / S := by
+  have hs : (0 : ℚ) < S := by exact_mod_cast positive
+  apply (le_div_iff₀ hs).mpr
+  have hb : (S : ℚ) ≤ B := by exact_mod_cast base
+  simpa using hb
+
+/-- Integer certificate transitions remain valid after dividing both prices and
+    bounds by the common scale. No floating-point arithmetic is involved. -/
+theorem fixed_point_transition (S C X Y : ℕ) (positive : 0 < S)
+    (transition : C * X ≤ S * Y) :
+    ((C : ℚ) / S) * ((X : ℚ) / S) ≤ (Y : ℚ) / S := by
+  have hs : (0 : ℚ) < S := by exact_mod_cast positive
+  have hs0 : (S : ℚ) ≠ 0 := ne_of_gt hs
+  have bound : (C : ℚ) * X ≤ (S : ℚ) * Y := by exact_mod_cast transition
+  calc
+    ((C : ℚ) / S) * ((X : ℚ) / S) =
+        ((C : ℚ) * X) / ((S : ℚ) * S) := by ring
+    _ ≤ ((S : ℚ) * Y) / ((S : ℚ) * S) :=
+      div_le_div_of_nonneg_right bound (by positivity)
+    _ = (Y : ℚ) / S := by field_simp
+
+/-- A cross-multiplied integer test certifies an upper-rounded rational price. -/
+theorem fixed_point_price (S numerator denominator C : ℕ)
+    (positive : 0 < S) (denominator_positive : 0 < denominator)
+    (coverage : S * numerator ≤ C * denominator) :
+    (numerator : ℚ) / denominator ≤ (C : ℚ) / S := by
+  have hs : (0 : ℚ) < S := by exact_mod_cast positive
+  have hd : (0 : ℚ) < denominator := by exact_mod_cast denominator_positive
+  apply (div_le_div_iff₀ hd hs).mpr
+  have bound : (S : ℚ) * numerator ≤ (C : ℚ) * denominator := by exact_mod_cast coverage
+  simpa only [mul_comm] using bound
+
+theorem certificate_scaling (D0 S : ℕ) (C B : ℕ → ℕ) (positive : 0 < S)
+    (base : ∀ e : ℕ, e ∣ D0 → S ≤ B e)
+    (transition : ∀ e : ℕ, e ∣ D0 → ∀ d : ℕ,
+      1 < d → d ∣ e → C d * B (e / d) ≤ S * B e) :
+    (∀ e : ℕ, e ∣ D0 → (1 : ℚ) ≤ (B e : ℚ) / S) ∧
+      (∀ e : ℕ, e ∣ D0 → ∀ d : ℕ, 1 < d → d ∣ e →
+        ((C d : ℚ) / S) * ((B (e / d) : ℚ) / S) ≤ (B e : ℚ) / S) := by
+  constructor
+  · intro e he
+    exact fixed_point_base S (B e) positive (base e he)
+  · intro e he d hd de
+    exact fixed_point_transition S (C d) (B (e / d)) (B e) positive
+      (transition e he d hd de)
+
+end FleetFixedPointKnapsack
+
+
+open scoped BigOperators
+
+namespace FleetPrimeTokenCount
+
+theorem prime_product_pos (ps : List ℕ) :
+    (∀ p ∈ ps, p.Prime) → 0 < ps.prod := by
+  induction ps with
+  | nil => intro _; simp
+  | cons p ps ih =>
+    intro primes
+    have hp := (primes p (by simp)).pos
+    have rest := ih (fun q hq => primes q (by simp [hq]))
+    exact Nat.mul_pos hp rest
+
+/-- Every nontrivial cost contributes at least one prime factor, with multiplicity. -/
+theorem card_le_primeFactors_product (E : Finset ℕ) (cost : ℕ → ℕ) :
+    (∀ r ∈ E, 1 < cost r) →
+      E.card ≤ (∏ r ∈ E, cost r).primeFactorsList.length := by
+  classical
+  induction E using Finset.induction_on with
+  | empty => intro _; simp
+  | @insert a E ha ih =>
+    intro big
+    have a1 : 1 < cost a := big a (Finset.mem_insert_self a E)
+    have rest : ∀ r ∈ E, 1 < cost r := fun r hr => big r (Finset.mem_insert_of_mem hr)
+    have ep : 0 < ∏ r ∈ E, cost r :=
+      Finset.prod_pos (fun r hr => lt_trans Nat.zero_lt_one (rest r hr))
+    have ap : 0 < cost a := by omega
+    have alen : 0 < (cost a).primeFactorsList.length :=
+      List.length_pos.mpr ((Nat.primeFactorsList_ne_nil (cost a)).mpr a1)
+    have split := (Nat.perm_primeFactorsList_mul ap.ne' ep.ne').length_eq
+    rw [List.length_append] at split
+    have er := ih rest
+    have total : E.card + 1 ≤ (cost a * (∏ r ∈ E, cost r)).primeFactorsList.length := by
+      omega
+    simpa [ha] using total
+
+/-- A prime-token list gives the tail cardinality bound without evaluating the
+    factorization of its possibly enormous product. Repeated tokens are allowed. -/
+theorem card_le_prime_token_count (E : Finset ℕ) (cost : ℕ → ℕ) (ps : List ℕ)
+    (primes : ∀ p ∈ ps, p.Prime) (big : ∀ r ∈ E, 1 < cost r)
+    (budget : (∏ r ∈ E, cost r) ∣ ps.prod) : E.card ≤ ps.length := by
+  have nonzero : ps.prod ≠ 0 := (prime_product_pos ps primes).ne'
+  have sub := Nat.primeFactorsList_sublist_of_dvd budget nonzero
+  have length := (Nat.primeFactorsList_unique (n := ps.prod) rfl primes).length_eq
+  calc
+    E.card ≤ (∏ r ∈ E, cost r).primeFactorsList.length :=
+      card_le_primeFactors_product E cost big
+    _ ≤ ps.prod.primeFactorsList.length := sub.length_le
+    _ = ps.length := length.symm
+
+end FleetPrimeTokenCount
+
+
+namespace FleetDivisorEnumeration
+
+/-- All subproducts, with repeated prime tokens permitted in the input. -/
+def subproducts : List ℕ → Finset ℕ
+  | [] => {1}
+  | p :: ps => subproducts ps ∪ (subproducts ps).image (fun d => p * d)
+
+theorem mem_subproducts_dvd (ps : List ℕ) {d : ℕ}
+    (hd : d ∈ subproducts ps) : d ∣ ps.prod := by
+  induction ps generalizing d with
+  | nil => simpa [subproducts] using hd
+  | cons p ps ih =>
+    simp only [subproducts, Finset.mem_union] at hd
+    rcases hd with hd | hd
+    · exact dvd_mul_of_dvd_right (ih hd) p
+    · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hd
+      exact Nat.mul_dvd_mul_left p (ih ha)
+
+/-- Primality of the tokens makes the finite subproduct list complete. -/
+theorem dvd_mem_subproducts (ps : List ℕ)
+    (primes : ∀ p ∈ ps, p.Prime) {d : ℕ} (hd : d ∣ ps.prod) :
+    d ∈ subproducts ps := by
+  induction ps generalizing d with
+  | nil =>
+    have hd1 : d = 1 := Nat.dvd_one.mp hd
+    simp [subproducts, hd1]
+  | cons p ps ih =>
+    have pp := primes p (by simp)
+    have rest : ∀ q ∈ ps, q.Prime := fun q hq => primes q (by simp [hq])
+    change d ∣ p * ps.prod at hd
+    by_cases hpd : p ∣ d
+    · obtain ⟨a, rfl⟩ := hpd
+      have ha : a ∣ ps.prod := Nat.dvd_of_mul_dvd_mul_left pp.pos hd
+      apply Finset.mem_union_right
+      exact Finset.mem_image.mpr ⟨a, ih rest ha, rfl⟩
+    · have co : d.Coprime p := (pp.coprime_iff_not_dvd.mpr hpd).symm
+      have smaller : d ∣ ps.prod := co.dvd_of_dvd_mul_left hd
+      exact Finset.mem_union_left _ (ih rest smaller)
+
+/-- Binary extraction independent of a particular factorization API. -/
+theorem exists_two_pow_mul_odd (n : ℕ) :
+    0 < n → ∃ a d : ℕ, 0 < d ∧ Odd d ∧ n = 2 ^ a * d := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro hn
+    by_cases even : 2 ∣ n
+    · obtain ⟨m, rfl⟩ := even
+      have hm : 0 < m := by omega
+      have smaller : m < 2 * m := by omega
+      obtain ⟨a, d, hd, odd, eq⟩ := ih m smaller hm
+      refine ⟨a + 1, d, hd, odd, ?_⟩
+      rw [eq, pow_succ]
+      ring
+    · refine ⟨0, n, hn, ?_, by simp⟩
+      exact Nat.odd_iff.mpr (by omega)
+
+/-- The odd component of a divisor of a binary multiple divides the budget. -/
+theorem odd_component_dvd {a d k D n : ℕ}
+    (odd : Odd d) (form : n = 2 ^ a * d) (budget : n ∣ 2 ^ k * D) : d ∣ D := by
+  have dn : d ∣ n := by rw [form]; exact dvd_mul_left d (2 ^ a)
+  have total : d ∣ 2 ^ k * D := dn.trans budget
+  exact ((Nat.coprime_two_right.mpr odd).pow_right k).dvd_of_dvd_mul_left total
+
+/-- A power bound makes the exponent enumeration complete. -/
+theorem exponent_lt_of_bound {a d n A : ℕ} (hd : 0 < d)
+    (form : n = 2 ^ a * d) (bound : n < 2 ^ A) : a < A := by
+  have power : 2 ^ a ≤ n := by
+    rw [form]
+    exact Nat.le_mul_of_pos_right _ hd
+  exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp (power.trans_lt bound)
+
+end FleetDivisorEnumeration
+
+
+namespace FleetSuccessorCertificates
+
+/-- A proper divisor is a kernel-checkable certificate of compositeness. -/
+theorem not_prime_of_factor {n d : ℕ} (hd : 1 < d) (hdn : d < n)
+    (div : d ∣ n) : ¬ n.Prime := by
+  intro prime
+  rcases (Nat.dvd_prime prime).mp div with one | self <;> omega
+
+/-- Finite composite exclusions certify a lower bound for every prime parent. -/
+theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
+    (K2 : 2 ≤ K)
+    (excluded : ∀ k : ℕ, 2 ≤ k → k < K → Even k → ¬ (k * r - 1).Prime) :
+    ∀ i : ℕ, i.Prime → 3 < i → r ∣ i + 1 → K * r ≤ i + 1 := by
+  intro i ip i3 edge
+  obtain ⟨k, eq⟩ := edge
+  have rodd := Nat.odd_iff.mp (rp.odd_of_ne_two (by omega))
+  have iodd := Nat.odd_iff.mp (ip.odd_of_ne_two (by omega))
+  have k2 : 2 ≤ k := by
+    by_contra small
+    have cases : k = 0 ∨ k = 1 := by omega
+    rcases cases with rfl | rfl <;> simp at eq <;> omega
+  have even : Even k := by
+    apply Nat.even_iff.mpr
+    have mods := congrArg (fun t : ℕ => t % 2) eq
+    rw [Nat.mul_mod, rodd] at mods
+    omega
+  by_contra bad
+  have eq' : i + 1 = k * r := by simpa [Nat.mul_comm] using eq
+  have kK : k < K := by
+    exact Nat.lt_of_mul_lt_mul_right (show k * r < K * r by omega)
+  have repr : i = k * r - 1 := by omega
+  exact excluded k k2 kK even (repr ▸ ip)
+
+end FleetSuccessorCertificates
+
+
+/- This component is assembled after PureTerminalTail.lean in the research
+   probe and final proof source. It uses that proved geometric-series lemma. -/
+
+open scoped BigOperators
+open scoped Classical
+
+namespace FleetCoarseCutoff
+
+theorem pure_reciprocal_bound (E : Finset ℕ) (N : ℕ)
+    (lower : ∀ r ∈ E, N ≤ r)
+    (powers : ∀ r ∈ E, ∃ a : ℕ, r + 1 = 2 ^ a) :
+    (∑ r ∈ E, 2 / ((r : ℚ) + 1)) ≤ 4 / ((N : ℚ) + 1) := by
+  classical
+  by_cases nonempty : E.Nonempty
+  · let r0 := E.min' nonempty
+    have member : r0 ∈ E := E.min'_mem nonempty
+    obtain ⟨A, hA⟩ := powers r0 member
+    have bounded : ∀ r ∈ E, ∃ a : ℕ, A ≤ a ∧ r + 1 = 2 ^ a := by
+      intro r hr
+      obtain ⟨a, ha⟩ := powers r hr
+      have min : r0 ≤ r := E.min'_le r hr
+      have powle : 2 ^ A ≤ 2 ^ a := by omega
+      exact ⟨a, (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp powle, ha⟩
+    have tail := FleetPureTerminalTail.pure_reciprocal_tail E A bounded
+    have base : (N : ℚ) + 1 ≤ (2 : ℚ) ^ A := by
+      have h : N + 1 ≤ 2 ^ A := by have := lower r0 member; omega
+      exact_mod_cast h
+    calc
+      (∑ r ∈ E, 2 / ((r : ℚ) + 1)) ≤ 4 / (2 : ℚ) ^ A := tail
+      _ ≤ 4 / ((N : ℚ) + 1) :=
+        (div_le_div_iff₀ (by positivity) (by positivity)).mpr (by linarith)
+  · have empty : E = ∅ := Finset.not_nonempty_iff_eq_empty.mp nonempty
+    simp only [empty, Finset.sum_empty]
+    positivity
+
+/-- A coarse charge bound used only to make the next prime range finite.
+    The sharper knapsack bound is used to close leaves of the search. -/
+theorem terminal_product_bound (E : Finset ℕ) (N M : ℕ)
+    (cutoff : 2 * M + 3 < N)
+    (lower : ∀ r ∈ E, N ≤ r)
+    (card : (E.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)).card ≤ M) :
+    (∏ r ∈ E, (((r : ℚ) + 1) / ((r : ℚ) - 1))) ≤
+      ((N : ℚ) + 1) / ((N : ℚ) - (2 * (M : ℚ) + 3)) := by
+  classical
+  let P := E.filter (fun r => ∃ a : ℕ, r + 1 = 2 ^ a)
+  let Q := E \ P
+  have sub : P ⊆ E := Finset.filter_subset _ _
+  have Qeq : Q = E.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a) := by
+    ext r
+    simp only [Q, P, Finset.mem_sdiff, Finset.mem_filter]
+    tauto
+  have Qcard : Q.card ≤ M := by simpa only [Qeq] using card
+  have pure : (∑ r ∈ P, 2 / ((r : ℚ) + 1)) ≤ 4 / ((N : ℚ) + 1) :=
+    pure_reciprocal_bound P N (fun r hr => lower r (sub hr))
+      (fun r hr => (Finset.mem_filter.mp hr).2)
+  have other : (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) ≤
+      2 * (M : ℚ) / ((N : ℚ) + 1) := by
+    calc
+      (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) ≤ ∑ _r ∈ Q, 2 / ((N : ℚ) + 1) := by
+        apply Finset.sum_le_sum
+        intro r hr
+        have h : (N : ℚ) ≤ r := by
+          exact_mod_cast lower r (Finset.mem_sdiff.mp hr).1
+        apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+        linarith
+      _ = (Q.card : ℚ) * (2 / ((N : ℚ) + 1)) := by simp
+      _ ≤ (M : ℚ) * (2 / ((N : ℚ) + 1)) :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast Qcard) (by positivity)
+      _ = 2 * (M : ℚ) / ((N : ℚ) + 1) := by ring
+  have split : (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) +
+      (∑ r ∈ P, 2 / ((r : ℚ) + 1)) = ∑ r ∈ E, 2 / ((r : ℚ) + 1) :=
+    Finset.sum_sdiff sub
+  have total : (∑ r ∈ E, 2 / ((r : ℚ) + 1)) ≤
+      (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) := by
+    rw [← split]
+    have h := add_le_add other pure
+    convert h using 1 <;> ring
+  have large : ∀ r ∈ E, 1 < r := by
+    intro r hr
+    have := lower r hr
+    omega
+  let product := ∏ r ∈ E, (((r : ℚ) + 1) / ((r : ℚ) - 1))
+  have positive : 0 < product := by
+    apply Finset.prod_pos
+    intro r hr
+    have h : (1 : ℚ) < r := by exact_mod_cast large r hr
+    apply div_pos <;> linarith
+  have invert : (∏ r ∈ E, (((r : ℚ) - 1) / (r + 1))) * product = 1 := by
+    dsimp [product]
+    rw [← Finset.prod_mul_distrib]
+    have each : ∀ r ∈ E, (((r : ℚ) - 1) / (r + 1)) *
+        (((r : ℚ) + 1) / ((r : ℚ) - 1)) = 1 := by
+      intro r hr
+      have h : (1 : ℚ) < r := by exact_mod_cast large r hr
+      have nz : (r : ℚ) - 1 ≠ 0 := by linarith
+      have nz' : (r : ℚ) + 1 ≠ 0 := by linarith
+      field_simp
+    rw [Finset.prod_congr rfl each]
+    simp
+  have loss := (FleetPureTerminalTail.reciprocal_charge_loss E large).trans total
+  have bounded : (1 - (2 * (M : ℚ) + 4) / ((N : ℚ) + 1)) * product ≤ 1 := by
+    have low : 1 - (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) ≤
+        ∏ r ∈ E, (((r : ℚ) - 1) / (r + 1)) := by linarith
+    have h := mul_le_mul_of_nonneg_right low positive.le
+    rwa [invert] at h
+  have cancel : ((N : ℚ) + 1) *
+      (1 - (2 * (M : ℚ) + 4) / ((N : ℚ) + 1)) =
+      (N : ℚ) - (2 * (M : ℚ) + 3) := by
+    field_simp
+    ring
+  have scaled := mul_le_mul_of_nonneg_left bounded (by positivity : (0 : ℚ) ≤ (N : ℚ) + 1)
+  rw [← mul_assoc, cancel, mul_one] at scaled
+  have cut : 2 * (M : ℚ) + 3 < N := by exact_mod_cast cutoff
+  apply (le_div_iff₀ (by linarith : (0 : ℚ) < (N : ℚ) - (2 * (M : ℚ) + 3))).mpr
+  simpa only [mul_comm] using scaled
+
+end FleetCoarseCutoff
+
 #print axioms FleetRefinedForest.refined_leaf_product
 #print axioms FleetRefinedForest.weighted_erase_cap
 #print axioms FleetReservedTerminalBudget.reserved_terminal_budget
@@ -557,3 +1055,13 @@ end FleetResidualStep
 #print axioms FleetResidualStep.erase_balance
 #print axioms FleetResidualStep.erase_regular
 #print axioms FleetResidualStep.ratio_lower
+#print axioms FleetDivisorKnapsack.prod_le_of_divisor_certificate
+#print axioms FleetOddTerminalCost.odd_cost_product_dvd
+#print axioms FleetFixedPointKnapsack.certificate_scaling
+#print axioms FleetPrimeTokenCount.card_le_prime_token_count
+#print axioms FleetDivisorEnumeration.dvd_mem_subproducts
+#print axioms FleetDivisorEnumeration.exists_two_pow_mul_odd
+#print axioms FleetDivisorEnumeration.odd_component_dvd
+#print axioms FleetDivisorEnumeration.exponent_lt_of_bound
+#print axioms FleetSuccessorCertificates.parent_lower
+#print axioms FleetCoarseCutoff.terminal_product_bound
