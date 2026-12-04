@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T23:02:11.162Z",
+  "updated_at": "2026-12-04T23:06:06.195Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -30,7 +30,7 @@
   },
   "remaining": [
     "Upper: exploit a constraint beyond this degree-four moment system, such as the degree-six missing-difference square, to bound actual sets.",
-    "Lower: obtain a uniform all-N construction. The near-complete Singer-parent two-period extension can gain only one mark in the proved erasure range.",
+    "Lower: improve the error beyond distance to the nearest prime power across arbitrary gaps. The all-N construction yields an explicit interval bound, and its exact guarantees still lose order b−a at an interior length between consecutive prime powers a<b.",
     "Finish the exact two-sided root or a valid refutation before running the original OMA checker and creating an Erdos30 root submission."
   ],
   "excluded_overlap": [
@@ -198,7 +198,17 @@
       "lower/BoseChowlaField.lean",
       "lower/CyclicWindowLower.lean",
       "lower/PrimePowerIntervals.lean"
-    ]
+    ],
+    "intermediate_diagnostics": {
+      "run": 47442921438,
+      "job": 145425610823,
+      "artifact": 15896804720,
+      "bytes": 886711,
+      "sha": "7bfd4b116e6e7646f6e8d0df27e17c9271e83c5df6036f205ae569a80655aa38",
+      "commit": "2544d026e3d0485c5420ee045445c6ca8b9f2ae2",
+      "count": 78,
+      "scope": "This earlier build observed the two missing type annotations; both were corrected at 7ad89427efc4908dc2252a6d1cdff1ded9754da8."
+    }
   },
   "fleet_selection_audit": {
     "status": "PASS_READ_ONLY_NOT_ATOMIC",
@@ -245,7 +255,9 @@
       "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-lower.md",
       "claim": "The actual deficit sqrt(N)-h(N) is at most the distance from sqrt(N) to any prime power q. For q²>N this uses averaging translated arcs, and for q²≤N it uses the augmented finite-field ruler.",
       "formal_source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/PrimePowerIntervals.lean",
-      "formal_status": "PENDING_COMPILER"
+      "formal_status": "PENDING_COMPILER",
+      "envelope": "At N=(a+1)b−1 between consecutive prime powers a<b, the strongest of all these integer guarantees is exactly a+1. The q=7 example explicitly supplies seven Sidon marks in [1,42].",
+      "review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-independent-review.md"
     },
     "consecutive_gaps": {
       "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-consecutive-gap-lower.md",
