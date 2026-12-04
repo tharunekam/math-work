@@ -26,9 +26,9 @@ theorem norm_eval_le {w : ℂ} (hw : ‖w‖ ≤ 1) (xs : List ℤ) :
       _ = |(a : ℝ)| + ‖w‖ * ‖eval w r‖ := by
         rw [norm_mul]
         congr 1
-        exact_mod_cast (Complex.norm_real (a : ℝ)).trans (Real.norm_eq_abs _)
+        simpa using (Complex.norm_real (a : ℝ)).trans (Real.norm_eq_abs _)
       _ ≤ |(a : ℝ)| + ‖eval w r‖ := by
-        exact add_le_add_left (mul_le_of_le_one_left (norm_nonneg _) hw) _
+        linarith [mul_le_of_le_one_left (norm_nonneg (eval w r)) hw]
       _ ≤ (mass (a :: r) : ℝ) := by
         simpa [mass] using (add_le_add_left ih |(a : ℝ)|)
 
