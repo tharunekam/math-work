@@ -63,6 +63,12 @@ Read these together with their independent reviews and exact process receipts:
    retains its derived independent-set neighborhood expansion. Do not
    simultaneously assume edge-maximal C4 saturation and edge-minimal
    alpha-criticality.
+4. `research/frozen-critical.md`: a nonempty-edge alpha-critical C4-free
+   graph has no frozen maximum independent set of size at most four. This
+   has two independent hand reviews. The unrestricted no-frozen question
+   remains unresolved here, and would not itself give the required power
+   estimate. The note records exact bounded examples and the limitations
+   of uniform and selective subdivision constructions.
 
 The last exact-two run checked 172,510 graphs and 564,940 maximum independent
 sets. This includes exhaustive labeled C4-free graphs through seven vertices,
