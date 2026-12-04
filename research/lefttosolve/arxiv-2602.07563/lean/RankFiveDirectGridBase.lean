@@ -3,6 +3,9 @@ import RankFiveDirectModel
 namespace WastlundRankFiveDirect
 open WastlundRankFiveBoxData WastlundRankFiveBoxArithmetic
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
 def partialY : Tensor :=
 #[
 #[
