@@ -4956,3 +4956,93 @@ theorem minimalCrossDistances_100_le_41 :
   exact hcard ▸ minimalCrossDistances_le_list_palette 100 compact100A compact100B compact100S ha hb hab hs
 
 end Fleet661
+
+namespace Fleet661
+
+open Filter Asymptotics
+
+theorem oddGaussianNormsUpTo_card_le_represented {U : ℤ} {X : ℕ} (hUX : U ≤ (X : ℤ)) :
+    (oddGaussianNormsUpTo U).card ≤ (representedNatUpTo X).card := by
+  classical
+  apply Finset.card_le_card_of_injOn Int.toNat
+  · intro z hz
+    obtain ⟨hint, _, u, v, hval⟩ := Finset.mem_filter.mp hz
+    obtain ⟨h0, hu⟩ := Finset.mem_Icc.mp hint
+    apply mem_representedNatUpTo.mpr
+    refine ⟨by omega, u.natAbs, v.natAbs, ?_⟩
+    have he : (z.toNat : ℤ) = ((u.natAbs : ℤ))^2 + ((v.natAbs : ℤ))^2 := by
+      simpa only [Int.toNat_of_nonneg h0, Int.natCast_natAbs, sq_abs] using hval
+    exact_mod_cast he
+  · intro x hx y hy hxy
+    have hx0 := (Finset.mem_Icc.mp (Finset.mem_filter.mp hx).1).1
+    have hy0 := (Finset.mem_Icc.mp (Finset.mem_filter.mp hy).1).1
+    omega
+
+/-- A linear upper cutoff for the natural numbers that represent squared distances
+in the explicit balanced, all-cardinality construction. -/
+theorem minimalCrossDistances_le_represented_nine (n : ℕ) (hn : 1 ≤ n) :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n ≤
+      (representedNatUpTo (9*n)).card := by
+  apply (minimalCrossDistances_le_oddGaussianNorms n).trans
+  apply oddGaussianNormsUpTo_card_le_represented
+  let m := (n-1).sqrt
+  have hs : m^2 ≤ n := (Nat.sqrt_le' (n-1)).trans (Nat.sub_le n 1)
+  have hm : m ≤ n := (Nat.sqrt_le_self (n-1)).trans (Nat.sub_le n 1)
+  have hs' : (m : ℤ)^2 ≤ (n : ℤ) := by exact_mod_cast hs
+  have hm' : (m : ℤ) ≤ (n : ℤ) := by exact_mod_cast hm
+  have hn' : (1 : ℤ) ≤ (n : ℤ) := by exact_mod_cast hn
+  change (2*(m : ℤ)+1)^2 ≤ ((9*n : ℕ) : ℤ)
+  push_cast
+  nlinarith
+
+/-- Divide the represented numbers into full residue blocks and a final partial block. -/
+theorem representedNatUpTo_card_le_residue_blocks (X Q : ℕ) (R : Finset ℕ)
+    (hR : ∀ t : ℕ, (∃ x y : ℕ, t = x^2+y^2) → t % Q ∈ R) :
+    (representedNatUpTo X).card ≤ (X/Q+1)*R.card := by
+  classical
+  calc
+    _ ≤ ((Finset.range (X/Q+1)) ×ˢ R).card := by
+      apply Finset.card_le_card_of_injOn (fun t : ℕ => (t/Q,t%Q))
+      · intro t ht
+        obtain ⟨htX, hrep⟩ := mem_representedNatUpTo.mp ht
+        exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr
+          (Nat.lt_succ_of_le (Nat.div_le_div_right htX)),hR t hrep⟩
+      · intro x hx y hy he
+        have hdiv : x/Q = y/Q := congrArg Prod.fst he
+        have hmod : x%Q = y%Q := congrArg Prod.snd he
+        calc
+          x = x%Q+Q*(x/Q) := (Nat.mod_add_div x Q).symm
+          _ = y%Q+Q*(y/Q) := by rw [hdiv,hmod]
+          _ = y := Nat.mod_add_div y Q
+    _ = _ := by simp
+
+/-- Arbitrarily sparse periodic covers for all represented norms imply genuine
+sublinear growth of the canonical balanced plane minimum. -/
+theorem minimalCrossDistances_isLittleO_linear_of_residue_covers
+    (hcovers : ∀ δ : ℝ, 0 < δ → ∃ (Q : ℕ) (R : Finset ℕ), 0 < Q ∧
+      (R.card : ℝ) ≤ δ*(Q : ℝ) ∧
+      ∀ t : ℕ, (∃ x y : ℕ, t = x^2+y^2) → t % Q ∈ R) :
+    (fun n : ℕ => (Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n : ℝ))
+      =o[atTop] (fun n : ℕ => (n : ℝ)) := by
+  apply Asymptotics.isLittleO_iff.mpr
+  intro c hc
+  obtain ⟨Q,R,_,hr,hcov⟩ := hcovers (c/10) (by positivity)
+  filter_upwards [eventually_ge_atTop Q,eventually_ge_atTop (1 : ℕ)] with n hQn hn
+  have hb := (minimalCrossDistances_le_represented_nine n hn).trans
+    (representedNatUpTo_card_le_residue_blocks (9*n) Q R hcov)
+  have hspanN : ((9*n)/Q+1)*Q ≤ 10*n := by
+    rw [Nat.add_mul,one_mul]
+    have h := Nat.div_mul_le_self (9*n) Q
+    omega
+  have hspan : (((9*n)/Q+1 : ℕ) : ℝ)*(Q:ℝ) ≤ 10*(n:ℝ) := by exact_mod_cast hspanN
+  change ‖(Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n : ℝ)‖ ≤ c*‖(n:ℝ)‖
+  rw [Real.norm_of_nonneg (Nat.cast_nonneg _),Real.norm_of_nonneg (Nat.cast_nonneg _)]
+  calc
+    _ ≤ (((9*n)/Q+1 : ℕ) : ℝ)*(R.card:ℝ) := by exact_mod_cast hb
+    _ ≤ (((9*n)/Q+1 : ℕ) : ℝ)*((c/10)*(Q:ℝ)) :=
+      mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg _)
+    _ = (c/10)*((((9*n)/Q+1 : ℕ) : ℝ)*(Q:ℝ)) := by ring
+    _ ≤ (c/10)*(10*(n:ℝ)) := mul_le_mul_of_nonneg_left hspan (by positivity)
+    _ = c*(n:ℝ) := by ring
+
+end Fleet661
