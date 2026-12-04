@@ -15,7 +15,9 @@ theorem differenceFiber_equiv_ncard {K L : Type*} [Field K] [Field L] [Finite K]
     (differenceFiber d a b).ncard = (differenceFiber d (e a) (e b)).ncard := by
   apply le_antisymm (differenceFiber_map_le e.toRingHom d a b)
   have h := differenceFiber_map_le e.symm.toRingHom d (e a) (e b)
-  simpa only [RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] using h
+  change (differenceFiber d (e a) (e b)).ncard ≤
+    (differenceFiber d (e.symm (e a)) (e.symm (e b))).ncard at h
+  simpa only [RingEquiv.symm_apply_apply] using h
 
 theorem modelDiffUnif_equiv {K L : Type*} [Field K] [Field L] [Finite K] [Finite L]
     (e : K ≃+* L) (d : ℕ) :
@@ -75,7 +77,10 @@ theorem model_normalized_upper_bound {K : Type*} [Field K] [Finite K] [Algebra (
   · exact ⟨(differenceFiber d (1 : GaloisField 2 n) 0).ncard, 0, rfl⟩
   · rintro m ⟨b, rfl⟩
     obtain ⟨v, rfl⟩ := e.surjective b
-    simpa only [map_one] using
-      (differenceFiber_equiv_ncard e.toRingEquiv d 1 v).symm.le.trans (hupper v)
+    change (differenceFiber d 1 (e v)).ncard ≤ c
+    have hp := differenceFiber_equiv_ncard e.toRingEquiv d (1 : K) v
+    change (differenceFiber d (1 : K) v).ncard = (differenceFiber d (e 1) (e v)).ncard at hp
+    rw [map_one] at hp
+    exact hp.symm.le.trans (hupper v)
 
 end MathFleet.W23.A401119

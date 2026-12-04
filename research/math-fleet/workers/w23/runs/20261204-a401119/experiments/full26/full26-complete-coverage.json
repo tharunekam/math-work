@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a401119",
+  "finite_scope": {
+    "dimension": 26,
+    "computed_a_n": 25,
+    "expected_by_conjecture": "2 * totient(13) + 1 = 25",
+    "complete_in_explicit_finite_field_models": true,
+    "all_even_dimensions_proved": false,
+    "canonical_lean_statement_verified": false,
+    "upstream_root_submission_ready": false
+  },
+  "evidence": {
+    "canonical_target": {
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
+      "path": "statements/oeis-a401119.lean",
+      "blob": "31bd532a378d07d1900cf213d0fac125832db78f"
+    },
+    "research_repository": "tharunekam/math-work",
+    "worker": "w23",
+    "claim": "1076309b8142fbd6a21a1f72cf51369b6ac4a579",
+    "branch": "research/math-fleet/w23",
+    "experiments_path": "research/math-fleet/workers/w23/runs/20261204-a401119/experiments",
+    "norm_and_restriction": {
+      "commit": "9786edbae635c4aad093e0ec3befca1d6bf066cc",
+      "source": "156f627f7c6fca25b1701604cc047317e78b0718",
+      "results": "1c97170acc21b59b72f3662d30ba6d18bce7d54f",
+      "receipt": "83502383e22302eb8d18dc828c68b9ec2d9fd80e",
+      "stage_0_statement": "Each of7813 excluded GF13 exponent residues has an explicit six-input D1 collision. Every n26 unit exponent restricting to such an h inherits the corresponding six inputs. All remaining377 residues are included in the full inventory.",
+      "subfield_classes": 316,
+      "positive_or_bounded_subfield_classes": 15
+    },
+    "sparse": {
+      "commit": "ee015731ca83cb0e1468830a31f829bb34b67860",
+      "source": "5a2122ca1ec54d9b48b0379bc766fa8c84d7b769",
+      "results": "cebef296289efabb2b1f664e34384c0feb7dcd53",
+      "receipt": "515706c8881e8c9b4188a1c539a28a6c6f51ab17",
+      "verified_sparse_classes": 27
+    },
+    "field_bridge": {
+      "source": "5814f7b2e9222b1b4670cf233454500cadcde015",
+      "results": "023abad24f9808d8cc8f6a697b409f4134d92dc0",
+      "command": "node full26-field-bridge.cjs ../norm26-results.json ../sparse26-weight4-results.json",
+      "exit_status": 0,
+      "result": {
+        "schema_version": 1,
+        "target": "oeis-a401119",
+        "target_dimension": 26,
+        "source_model": "GF(2^13)[u]/(u^2+u+1), GF(2^13) modulus8219, packed A|(B<<13)",
+        "target_model_polynomial": 67108935,
+        "target_generator": 2,
+        "subfield_generator": 13415226,
+        "source_base_generator_image": 13001019,
+        "subfield_root_exponent_of_g": 713,
+        "source_quadratic_generator_image": 33640894,
+        "images_of_26_binary_basis_vectors": [
+          1,
+          13001019,
+          23879513,
+          15460096,
+          30113089,
+          14321252,
+          20587436,
+          32524592,
+          33109697,
+          31692279,
+          23979815,
+          32498996,
+          26718731,
+          33640894,
+          30479077,
+          14015443,
+          7943331,
+          32695471,
+          15803714,
+          23381550,
+          30744600,
+          18084324,
+          36316930,
+          4597475,
+          16942527,
+          18460207
+        ],
+        "embedding_binary_rank": 26,
+        "norm26_witnesses_replayed": 8187,
+        "stage_counts": {
+          "0": 7813,
+          "1": 26,
+          "2": 348
+        },
+        "restriction_witnesses_additionally_replayed_at_their_actual_GF13_exponent": 7813,
+        "other_restriction_residues": 377,
+        "sparse26_witnesses_replayed": 27,
+        "full_power_evaluations": 96162,
+        "transported_witness_stream_sha256": "5add85b2ad3495a3b42c737b6aa4e87202c6e14156073728a2d532dd7570e6af",
+        "note": "Finite arithmetic only; this bridges the explicit computational fields, not the canonical Lean GaloisField definition."
+      }
+    },
+    "residual_inventory": {
+      "source": "41185920639b935c5d1053927d57a95fc6bdb754",
+      "summary": "26dca24a5187cfd2e0a1f8e72e2a6d2448ef2665",
+      "remaining_list": "503ff7fa89c02e3bf747cacbb9491ee00a603757",
+      "remaining_list_sha256": "32683228fa266c3af0d1ccc88ba37f5ad97d1e5e4ece44aaeedf55b88f2fd06e",
+      "command": "node full26-inventory.cjs ../norm26-results.json ../sparse26-weight4-results.json OUTPUT_DIRECTORY",
+      "exact_source_and_output_node_replay_exit": 0,
+      "byte_identical_inventory_and_list": true
+    },
+    "residual_negative_campaign": {
+      "durable_pinned_directory_commit": "fd215b505b9daa774149ad04cd6b03854ac28ffc",
+      "source": "eeeade52eaf2100c86380e6ca0c8c7b4e642bb77",
+      "verifier": "b01c759fc6da5857c3502500b3352aad12f5fafb",
+      "aggregate": "df045f81a4582730789bbbbb7874ca9b1389e799",
+      "combined_replay": "1a91a0c7628c29385cb1a9253f308cf63db6c856",
+      "rejected": 39359,
+      "unresolved_after_sample": 0,
+      "unprocessed": 0,
+      "independent_full_powers": 236154,
+      "search_pairs_evaluated": 1212088486,
+      "shards": [
+        {
+          "id": 0,
+          "scheduled": 4920,
+          "processed": 4920,
+          "rejected": 4920,
+          "unresolved_after_sample": 0,
+          "scheduled_unprocessed": 0,
+          "elapsed_seconds": 121.666,
+          "tsv_blob": "79c97ce358369873b92e7682b6d964dfe24b0f13",
+          "replay_blob": "504f4f4fbe146534dc3ae4f31132daf3944dc9ce",
+          "receipt_blob": "b371bce0ece44ccc559d83580094f4e20d8c9a60"
+        },
+        {
+          "id": 1,
+          "scheduled": 4920,
+          "processed": 4920,
+          "rejected": 4920,
+          "unresolved_after_sample": 0,
+          "scheduled_unprocessed": 0,
+          "elapsed_seconds": 124.199,
+          "tsv_blob": "05521a2d88a46d0b5b4aa038af23631b42048ce7",
+          "replay_blob": "067ae7f6b4e6ce960f9c0c00e8bcea24b4a0c9b0",
+          "receipt_blob": "33270e0f6d5893276099af1ff6b57ef5d52462f3"
+        },
+        {
+          "id": 2,
+          "scheduled": 4920,
+          "processed": 4920,
+          "rejected": 4920,
+          "unresolved_after_sample": 0,
+          "scheduled_unprocessed": 0,
+          "elapsed_seconds": 129.555,
+          "tsv_blob": "7bae30b60c608e8d70c4e063190a6526398c9926",
+          "replay_blob": "87fe2c9cebc6633251aea231d188ebe7c8f3fe82",
+          "receipt_blob": "eb5d96a9cbcacc4f0e05a6b02bfc1c1abe79113d"
+        },
+        {
+          "id": 3,
+          "scheduled": 4920,
+          "processed": 4920,
+          "rejected": 4920,
+          "unresolved_after_sample": 0,
+          "scheduled_unprocessed": 0,
+          "elapsed_seconds": 139.194,
+          "tsv_blob": "788f4be4e0253e5c2a2dfddbf3ece63cbfb7f1a6",
+          "replay_blob": "1600eec70e444a0a4a302f7eadafbd76ee1569a7",
+          "receipt_blob": "ab692e2ccee16996bc798867c851ca12f356c498"
+        },
+        {
+          "id": 4,
+          "scheduled": 4920,
+          "processed": 4920,
+          "rejected": 4920,
+          "unresolved_after_sample": 0,
+          "scheduled_unprocessed": 0,
+          "elapsed_seconds": 123.278,
+          "tsv_blob": "7046f1f3e046034d5189db769684b338c2fbeb9e",
+          "replay_blob": "d6721391e759288cfaf1c0b5173ff98facd4ab55",
+          "receipt_blob": "833c1a4a6ee2e58385517bad7ffc0c04adcc3a25"
+        },
+        {
+          "id": 5,
+          "scheduled": 4920,
+          "processed": 4920,
+          "rejected": 4920,
+          "unresolved_after_sample": 0,
+          "scheduled_unprocessed": 0,
+          "elapsed_seconds": 120.529,
+          "tsv_blob": "f4be72b08b99c82eb4606d1b1630e066336255dc",
+          "replay_blob": "2632e0dcbcb5aa5f913393ca22fe78ef4542a156",
+          "receipt_blob": "76b1212fa613357c7b21c6789e93d0c3e3a32dcb"
+        },
+        {
+          "id": 6,
+          "scheduled": 4920,
+          "processed": 4920,
+          "rejected": 4920,
+          "unresolved_after_sample": 0,
+          "scheduled_unprocessed": 0,
+          "elapsed_seconds": 130.033,
+          "tsv_blob": "419e69aa4b007db0c67617eb2d20ccbe8c86bedd",
+          "replay_blob": "3abc4441e6c93192ec8811610f2494fb07e6e946",
+          "receipt_blob": "45151150558e9b99b64f07e4db7cdc708dc86c6b"
+        },
+        {
+          "id": 7,
+          "scheduled": 4919,
+          "processed": 4919,
+          "rejected": 4919,
+          "unresolved_after_sample": 0,
+          "scheduled_unprocessed": 0,
+          "elapsed_seconds": 128.083,
+          "tsv_blob": "7e55f8ef91fc106e36cdf853c323a71fa9f2cc2d",
+          "replay_blob": "def9c5b9bfdb694d0136455cfbdfd8a866e4ab77",
+          "receipt_blob": "e787faf2f09cc715f0aa06f0e439238f68ec93f7"
+        }
+      ]
+    },
+    "positive_engine": {
+      "source": "326f9726e9337b71744b85d2cf8a841f9e68be11",
+      "prerequisite": "eeeade52eaf2100c86380e6ca0c8c7b4e642bb77",
+      "representative_list": "6e5af55fcf248296402959b722edee2902674b20",
+      "comparison": "71195e08750f2efdc294625e244aaa3c8b62b7b4",
+      "comparison_prerequisite": "b01c759fc6da5857c3502500b3352aad12f5fafb",
+      "measurement": "1e3d20934e50ad36c76784a17393f02862d6d9a7",
+      "pilot_receipt": "17c5c804bf1a61adc42623e12fc76de8155d0d92"
+    },
+    "equivalence_reasoning": [
+      "For nonzero increments a, substituting x=a*y normalizes all derivative fibers to increment1 with output rescaled by a^d.",
+      "Doubling d squares the derivative output in characteristic two, preserving all fiber sizes.",
+      "For inverse permutations F and F^-1, a solution pair with input difference a and output difference b becomes a solution pair with input difference b and output difference a. This preserves global differential uniformity, but inversion is not itself quotiented in the requested count.",
+      "A unit exponent has exactly26 elements in its Frobenius orbit: equality of the k-th shift to itself for 0<k<26 would require 2^26-1 to divide 2^k-1."
+    ],
+    "finite_weighted_counts": {
+      "all_unit_exponents": 44717400,
+      "eliminated_by_GF13_restriction": 42658980,
+      "unit_exponents_after_GF13": 2058420,
+      "after_screen_by_category": {
+        "KNOWN_STANDARD_FAMILY": 650,
+        "ARCHIVED_SIGNED_WEIGHT4_WITNESS": 1404,
+        "REMAINING_AFTER_ARCHIVED_CERTIFICATES": 2046642,
+        "ARCHIVED_NORM26_WITNESS": 9724
+      }
+    },
+    "orbit_accounting": {
+      "candidate_Frobenius_orbits_after_subfield": 79170,
+      "classes_after_inversion": 39586,
+      "self_inverse_Frobenius_reps": [
+        13981013,
+        33554431
+      ],
+      "known_positive_classes_modulo_inversion": 13,
+      "known_positive_actual_Frobenius_orbits": 25,
+      "norm_rejected_classes_modulo_inversion": 187,
+      "sparse_rejected_classes_modulo_inversion": 27,
+      "residual_rejected_classes_modulo_inversion": 39359
+    },
+    "scope_warning": "This is a finite arithmetic research receipt. It does not instantiate the canonical Lean GaloisField proof and does not establish the formula for every even dimension.",
+    "positive_all": {
+      "compile_command": "g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Werror -pedantic full26-positives.cpp -o full26-positives",
+      "compile_exit_status": 0,
+      "primary": {
+        "exact_command": [
+          "timeout",
+          "--signal=KILL",
+          "300s",
+          "./full26-positives",
+          "full26-positive-reps.tsv",
+          "primary",
+          "all",
+          "240"
+        ],
+        "max_rss_kib_linux": 788824,
+        "returncode": 0,
+        "system_seconds": 6.694224,
+        "user_seconds": 127.952591,
+        "wall_seconds": 138.13499336300083
+      },
+      "independent": {
+        "exact_command": [
+          "timeout",
+          "--signal=KILL",
+          "300s",
+          "./full26-positives",
+          "full26-positive-reps.tsv",
+          "independent",
+          "all",
+          "240"
+        ],
+        "max_rss_kib_linux": 788212,
+        "returncode": 0,
+        "system_seconds": 5.595373,
+        "user_seconds": 91.709127,
+        "wall_seconds": 102.6678801779999
+      },
+      "comparison_command": "python3 full26-positive-compare.py full26-positive-reps.tsv all full26-positive-primary-all.tsv full26-positive-independent-all.tsv",
+      "comparison_exit_status": 0,
+      "files": [
+        {
+          "name": "full26-positive-primary-all.tsv",
+          "bytes": 2875,
+          "sha": "b8b6f2a85cfacbf227ce604ee017dcc782923dd7"
+        },
+        {
+          "name": "full26-positive-primary-all-time.json",
+          "bytes": 319,
+          "sha": "61e1fa75b53c3a9689cb72be7db5d76ae54907d8"
+        },
+        {
+          "name": "full26-positive-independent-all.tsv",
+          "bytes": 2892,
+          "sha": "81f26633c5d135af45aff5259de64562bbc5c17b"
+        },
+        {
+          "name": "full26-positive-independent-all-time.json",
+          "bytes": 321,
+          "sha": "c13a6b7272f30851859400ed44529e90986338de"
+        },
+        {
+          "name": "full26-positive-all-compare.json",
+          "bytes": 26185,
+          "sha": "2aa5d2b25a9bd9d5d30f6d0748056f6ca96fb3fb"
+        }
+      ],
+      "representatives": [
+        5,
+        13,
+        17,
+        65,
+        241,
+        257,
+        1025,
+        4033,
+        4097,
+        20479,
+        52429,
+        65281,
+        66559,
+        848653,
+        1396651,
+        3208147,
+        3951439,
+        5162299,
+        11187541,
+        11356885,
+        11719501,
+        11750611,
+        11842741,
+        13421773,
+        33554431
+      ],
+      "representatives_count": 25,
+      "complete_input_pairs_per_exponent_and_model": 33554432,
+      "total_input_pairs_across_two_models": 1677721600,
+      "matched_histograms": 25,
+      "checked_four_input_witnesses_across_two_models": 50,
+      "per_spectrum_counts": [
+        {
+          "representatives": 24,
+          "omega0": 50331648,
+          "omega2": 0,
+          "omega4": 16777216
+        },
+        {
+          "representatives": 1,
+          "representative": 33554431,
+          "omega0": 33554433,
+          "omega2": 33554430,
+          "omega4": 1
+        }
+      ],
+      "positive_checks_are_exhaustive": true
+    }
+  }
+}
