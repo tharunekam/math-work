@@ -1,0 +1,195 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": false,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": false,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "well_formed_compile_ledger",
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "exact_compile_order",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "Component35Review",
+    "Projection35Review",
+    "RegionEncoding35Review"
+  ],
+  "module_failures": [
+    {
+      "module": "ConcreteCatalog35Review",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47252792334-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/ConcreteCatalog35Review.olean",
+        "/packet/derived/ConcreteCatalog35Review.lean"
+      ],
+      "timeout_seconds": 300,
+      "elapsed_seconds": 3.603741439000032,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "476d23b8aa53df79aa544065155b8700c025259c41d0304919de4b6875e61eb1",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "`dsimp` made no progress",
+          "endPos": {
+            "column": 15,
+            "line": 75
+          },
+          "fileName": "/packet/derived/ConcreteCatalog35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 6,
+            "line": 75
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "`dsimp` made no progress",
+          "endPos": {
+            "column": 15,
+            "line": 86
+          },
+          "fileName": "/packet/derived/ConcreteCatalog35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 6,
+            "line": 86
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 l \u2264 1\n  0 \u2264 k \u2264 1\n  0 \u2264 j \u2264 14\n  0 \u2264 i \u2264 14\n  15*i + j \u2265 0\n  30*i + 2*j + k \u2265 0\n  0 \u2264 h \u2264 3\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 14\n  0 \u2264 e \u2264 14\n  e - i \u2264 -1\n  15*e + f \u2265 0\n  30*e + 2*f + g \u2265 0\n  0 \u2264 d \u2264 3\n  -1 \u2264 1846*d + 60*e + 4*f + 2*g - 1846*h - 60*i - 4*j - 2*k - l \u2264 0\nwhere\n d := \u2191\u2191q\n e := \u2191\u2191r\n f := \u2191\u2191c\n g := \u2191\u2191a\n h := \u2191\u2191q'\n i := \u2191\u2191r'\n j := \u2191\u2191c'\n k := \u2191\u2191a'\n l := \u2191\u2191b'",
+          "endPos": {
+            "column": 7,
+            "line": 159
+          },
+          "fileName": "/packet/derived/ConcreteCatalog35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 2,
+            "line": 159
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 g \u2264 16\n  0 \u2264 f \u2264 16\n  0 \u2264 e \u2264 3\n  0 \u2264 d \u2264 16\n  d - f \u2264 -1\n  0 \u2264 b \u2264 3\n  -16 \u2264 1846*b + 17*d - 1846*e - 17*f - g \u2264 0\nwhere\n b := \u2191\u2191q\n d := \u2191\u2191r\n e := \u2191\u2191q'\n f := \u2191\u2191r'\n g := \u2191\u2191c'",
+          "endPos": {
+            "column": 7,
+            "line": 166
+          },
+          "fileName": "/packet/derived/ConcreteCatalog35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 2,
+            "line": 166
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 j \u2264 16\n  0 \u2264 i \u2264 16\n  0 \u2264 h \u2264 3\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 14\n  0 \u2264 e \u2264 14\n  15*e + f \u2265 0\n  30*e + 2*f + g \u2265 0\n  0 \u2264 d \u2264 3\n  899 \u2264 1846*d + 60*e + 4*f + 2*g - 1846*h - 17*i - j \u2264 900\nwhere\n d := \u2191\u2191q\n e := \u2191\u2191r\n f := \u2191\u2191c\n g := \u2191\u2191a\n h := \u2191\u2191q'\n i := \u2191\u2191r'\n j := \u2191\u2191c'",
+          "endPos": {
+            "column": 7,
+            "line": 174
+          },
+          "fileName": "/packet/derived/ConcreteCatalog35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 2,
+            "line": 174
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "85ba4fe885e52ae7a6a4582c047d4d280b2736279ecca5ebebb33383af2d9c98",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_reports": 0,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "35220c9273e885bfc4b464d3c82ddd8a871c9ae4",
+  "run_id": 47252792334,
+  "job_id": 144772491829,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47252792334",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47252792334/job/144772491829",
+  "receipt_bytes": 27010,
+  "receipt_sha256": "546291bbfb8bf779e4a6c478c0b67fd99a6af5dbae9a1931ac50915b72e39996",
+  "input_sha256": {
+    "logs": "ed2cae3e3c41ba555202f0560005869bf4599d1ddcdbd4d9483fb5543dc707e6",
+    "request": "4e0ae7fdbe8c81716ce614c29634d81be898820d93478b994a732fd7b1fb9f8d",
+    "run": "f6b1173ba593c6020a2eca6b9e60aa0ff4dabcb4cd2aa038db0addfa40eba77f",
+    "job": "43591b557afd9588efb66063e5f6c0167e5a21889c1a31d40de2aaaa3897e018",
+    "identity": "a2998c30fa4a9a9bd73eb86136aaf1650b330623e05cb0902e884679a8fc6567"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-independent-bridges.yml",
+    "workflow_name": "C3333 independent Lean bridges",
+    "job_name": "helpers",
+    "run_id": 47252792334,
+    "job_id": 144772491829,
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}
