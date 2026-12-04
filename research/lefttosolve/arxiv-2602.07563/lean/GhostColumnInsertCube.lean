@@ -18,9 +18,12 @@ def idx (S : Finset C) (b : C) (hb : b∉S) : S ⊕ Unit ≃ ↥(insert b S) :=
   Equiv.ofBijective (idxFun S b) (by
     constructor
     · rintro (i|i) (j|j) he
-      · exact congrArg Sum.inl (Subtype.ext (congrArg Subtype.val he))
-      · exact (hb ((congrArg Subtype.val he : i.val=b) ▸ i.property)).elim
-      · exact (hb ((congrArg Subtype.val he : b=j.val).symm ▸ j.property)).elim
+      · have h : i.val=j.val := congrArg (fun q : ↥(insert b S) => q.val) he
+        exact congrArg Sum.inl (Subtype.ext h)
+      · have h : i.val=b := congrArg (fun q : ↥(insert b S) => q.val) he
+        exact (hb (h ▸ i.property)).elim
+      · have h : b=j.val := congrArg (fun q : ↥(insert b S) => q.val) he
+        exact (hb (h.symm ▸ j.property)).elim
       · cases i; cases j; rfl
     · rintro ⟨j,hj⟩
       rcases Finset.mem_insert.mp hj with rfl|hs
@@ -69,8 +72,15 @@ theorem preimageCube (S : Finset C) (b : C) (hb : b∉S) (B : ℝ) :
   change (_ ∧ _) ↔ (_ ∧ _)
   constructor
   · rintro ⟨hl,hu⟩
-    exact ⟨⟨fun i => (atOld S b hb v t i) ▸ hl _,fun i => (atOld S b hb v t i) ▸ hu _⟩,
-      ⟨(atNew S b hb v t) ▸ hl _, (atNew S b hb v t) ▸ hu _⟩⟩
+    have lo (i : S) : 0≤v i := by
+      rw [←atOld S b hb v t i]
+      exact hl _
+    have up (i : S) : v i≤B := by
+      rw [←atOld S b hb v t i]
+      exact hu _
+    have lot : 0≤t := by rw [←atNew S b hb v t]; exact hl _
+    have upt : t≤B := by rw [←atNew S b hb v t]; exact hu _
+    exact ⟨⟨lo,up⟩,lot,upt⟩
   · rintro ⟨⟨hl,hu⟩,⟨ht,hT⟩⟩
     constructor
     · rintro ⟨j,hj⟩
@@ -89,7 +99,10 @@ theorem insertion (S : Finset C) (b : C) (hb : b∉S) (B : ℝ) (hB : 0≤B)
   let e := join S b hb
   have h := (preserves S b hb).restrict_preimage (measurableSet_Icc :
       MeasurableSet (cube (↥(insert b S)) B))
-  rw [preimageCube, ←Measure.prod_restrict] at h
+  rw [preimageCube] at h
+  change MeasurePreserving e (((volume : Measure (S → ℝ)).prod (volume : Measure ℝ)).restrict
+    (cube (↥S) B ×ˢ Icc 0 B)) (volume.restrict (cube (↥(insert b S)) B)) at h
+  rw [←Measure.prod_restrict] at h
   have hcomp := (h.integrable_comp_emb e.measurableEmbedding).mpr hi
   rw [← h.integral_comp' Y, integral_prod _ hcomp]
   apply integral_congr_ae

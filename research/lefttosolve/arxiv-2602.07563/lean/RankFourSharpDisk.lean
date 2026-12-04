@@ -55,8 +55,9 @@ theorem boundary {r : ℝ} (hr : r ∈ Ioo (43/40 : ℝ) (431/400))
   have hrel' : (400:ℂ)*(r:ℂ)*(1+(t:ℂ))=430+431*(t:ℂ) := by exact_mod_cast hrel
   have zer : family 0 0 t 1 = 0 := by
     have hz4 : rawNumerator 4 4 (4*(r:ℂ)) = 0 := by rw [square_eval,hp]; simp
+    have hfour : ((4 : ℝ) : ℂ) = (4 : ℂ) := by norm_num
     have hs := (transfer (m:=4) (n:=4) (by norm_num) (by norm_num) ht
-      (4*(r:ℂ)) 1 (by norm_num) (by linear_combination 48*hrel')).mp hz4
+      (4*(r:ℂ)) 1 (by norm_num) (by rw [hfour]; linear_combination 48*hrel')).mp hz4
     simpa using hs
   have h0 : endpoint 0 0 t = 0 := by
     rw [family_one] at zer

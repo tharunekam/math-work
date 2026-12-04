@@ -84,8 +84,8 @@ theorem triangle (k : ℕ) (hk : 2 ≤ k) (w : ℂ)
           rw [← norm_mul, row i d hik hdi]
           apply (norm_add_le _ _).trans
           rw [norm_mul]
-          exact add_le_add hold (by simpa using
-            mul_le_mul hy ihd (norm_nonneg _) (by norm_num : (0:ℝ)≤1))
+          have hmul := mul_le_mul hy ihd (norm_nonneg (P (i+1) d)) (show (0:ℝ)≤1 by norm_num)
+          exact add_le_add hold (by simpa only [one_mul] using hmul)
         apply (mul_le_mul_iff_right₀ hpos).mp
         apply (mul_le_mul_of_nonneg_right hh (norm_nonneg _)).trans (calcNorm.trans _)
         simpa only [Nat.cast_add, Nat.cast_one] using step
