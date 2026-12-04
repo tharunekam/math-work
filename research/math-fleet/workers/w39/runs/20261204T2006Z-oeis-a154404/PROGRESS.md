@@ -199,3 +199,7 @@ Run 47449013231 accepted all 37 pinned Lean invocations and 527 distinct axiom c
 
 ## Preserve the actual proof and witness outputs
 A read-only archive job retrieves the two previously accepted W39 artifacts and checks their exact SHA-256, sizes and ZIP integrity. It exports the original result archive and the actual recorded witness indices for permanent Git storage. Neither the compiler nor the search is run again.
+
+
+## Direct decision attempt for the first-five 6286-bit member
+The single job independently reconstructs its least positive representative, checks the entire first-five prefix by proper divisors, and tests eligible remaining index pairs. Any proposed prime requires its full elliptic curve primality certificate verified in a separate process. A negative result requires complete compositeness evidence for all eligible pairs.
