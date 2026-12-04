@@ -23,7 +23,7 @@ private theorem primesAbove (b : ℕ) :
 
 private theorem excludeSum {n p : ℕ} (hp : p.Prime) (hmod : p % 4 = 3)
     (hr : Nat.ModEq (p ^ 2) n p) : ¬ ∃ x y : ℕ, n = x ^ 2 + y ^ 2 := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hd : p ∣ n :=
     (hr.dvd_iff (show p ∣ p ^ 2 by simp [pow_two])).mpr (dvd_refl p)
   have hnd : ¬ p ^ 2 ∣ n := by

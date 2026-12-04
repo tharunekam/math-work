@@ -1,0 +1,51 @@
+{
+  "reviewed_repository": "tharunekam/math-work",
+  "reviewed_commit": "923c76f505aea4d03df3ee68d55add6576ffb50b",
+  "reviewed_tree": "bcbb4904c9957c8360767e77a6018eca57b9183a",
+  "target": "mo-259626",
+  "review_scope": "Source review of event-bound candidate bytes, expected types, pinned official root verification, axiom check, and credential isolation. No runtime or acceptance claim.",
+  "reviewer": "w28 publication-recovery subagent; also authored the ValueGaps candidate. Geometry and integration candidates, checker driver, and workflow were authored by other contributors.",
+  "sha256": {
+    "driver": "81a8f923d41c696f0662f469b9e678fb75ba269f8d5b55cbe2b66329ff857f1f",
+    "workflow": "7664c6458a758a750cdc0365dc00b8d9e2481c9af3c05a03087ecae8cde4bce2",
+    "geometrysource": "a6b8492cf56395e8681b41e726dc25713cdb30972fbd780b962c4d20d6ac7c37",
+    "geometrygoal": "3bf17ea09e1facf4565a007ec3918986f94e1750c0f72791658d9350516d35c8",
+    "gapssource": "0102a34c311aa65e3708d127d1102b24c8a1655a72b8e6e65358d311d0786dec",
+    "gapsgoal": "527137608433c7f465d12d356650125a69d1c0a152c2bb2ffff1e62059e0273a",
+    "integrationsource": "30283d4b0dd5cb2df4122b501672d28626c029768b34b97fddab96841b4139e8",
+    "integrationgoal": "9247d4afea442fc06fca6e8a6edbcdaa2aae08333921bbd5e3801de4d42e8d78"
+  },
+  "request_blob": "bd186da6c425ed6e0e02f382931192ff4188bc83",
+  "driver_blob": "ec729603cafc025b3953ff5a666629fae3ba9785",
+  "workflow_blob": "9ab2700aa3ec131138a136beb07019745b2c444d",
+  "candidate_and_goal_blobs": {
+    "geometry": {
+      "candidate": "ae5cff88d7a20c68f4a8b371bd7200f7a4dbde5b",
+      "expected_type": "2d1c229028a90a6d9acae1e54b634809149f9212"
+    },
+    "gaps": {
+      "candidate": "ba4291b34abe81c79512ce20fc9957c9010c383a",
+      "expected_type": "775bb088f253f0c1d206fce02e94c1fd3b267b0d"
+    },
+    "integration": {
+      "candidate": "7b21a5f24546123ae5f97997db34eb1923d99e9d",
+      "expected_type": "ef7741961026d3e7aa13efc5682b7d17366c20a7"
+    }
+  },
+  "verified_bindings": [
+    "Checked all six SHA-256 digests against the immutable request manifest.",
+    "Geometry expected type is the uniform two-residue-class cardinality discrepancy on OMA.S_mo_259626.ball for all k,R,q,a,b. Integration expects the same bound as premise and OMA.S_mo_259626.LocalBound as conclusion. ValueGaps expected type is OMA.S_mo_259626.ValueGaps.",
+    "Each submitted source is checked unchanged, and then the named declaration must inhabit a separately compiled read-only _root_.W28Expected. The marked axiom audit permits only propext, Classical.choice and Quot.sound.",
+    "Current manifest contains lemma slots only, and its successful receipts cannot claim official root acceptance.",
+    "Root mode stages precisely proofs/mo-259626.lean off pinned upstream 8c63e18ba679f06c9395c9fe6d7a8a3d08d3799d, verifies its Git blob, invokes the official checker and checks lint/verdict agree on exact file, target type_of% @OMA.S_mo_259626.main, polarity, theorem and module. Final acceptance requires official allowed-axiom verdict and same source digest."
+  ],
+  "isolation": [
+    "All three pinned checkout actions disable credential persistence. The job's GitHub permission is contents:read.",
+    "Candidate checks enter a fresh bubblewrap network/PID/IPC/UTS namespace with a cleared environment, read-only compiler and inputs, dropped groups and capabilities, no-new-privs, and no runner home mount. Trusted dependency/runner setup happens before candidate execution.",
+    "During lemma audit the formal project is mounted read-only. Root official checker needs writable project staging/build area; the official sources/checker checkout and dependency trees remain read-only."
+  ],
+  "limitations": [
+    "Generic root identity also accepts a correct disproof; this positive formalization must specifically yield polarity=proof and theorem OMA.solution.",
+    "The source review gives no independent Lean result or official verdict. Runtime receipts and exact positive root output are still required."
+  ]
+}

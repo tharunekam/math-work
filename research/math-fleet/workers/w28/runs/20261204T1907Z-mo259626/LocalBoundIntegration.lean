@@ -9,11 +9,11 @@ theorem rect_upper {ι : Type*} (s t : Finset ι) (c : ι → ℤ) (D : ℤ)
   classical
   calc
     _ = ∑ i ∈ s, ∑ j ∈ t, (c i - c j) := by
-      simp [Finset.sum_sub_distrib, nsmul_eq_mul, ← Finset.mul_sum] <;> ring
+      simp [Finset.sum_sub_distrib, ← Finset.mul_sum]
     _ ≤ ∑ _i ∈ s, ∑ _j ∈ t, D := by
       refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
       exact (abs_le.mp (hc i j)).2
-    _ = _ := by simp [nsmul_eq_mul, mul_assoc]
+    _ = _ := by simp [mul_assoc]
 
 theorem discr_of_split {ι : Type*} (s t : Finset ι) (c : ι → ℤ)
     (D : ℤ) (hD : 0 ≤ D) (hc : ∀ i j, |c i - c j| ≤ D) :
@@ -116,16 +116,11 @@ theorem localBound_of_residue_discrepancy
     rw [Finset.sum_add_sum_compl G c, hweight Finset.univ]
     simp
   have hcount : G.card + Gᶜ.card = q^k := by
-    simpa using Finset.card_add_card_compl G
+    simpa only [Fintype.card_fun, Fintype.card_fin] using Finset.card_add_card_compl G
   have hqpow : (G.card : ℤ) + Gᶜ.card = (q : ℤ)^k := by exact_mod_cast hcount
   have hcomp : Gᶜ.card = q^k - G.card := by omega
-  have hle : G.card ≤ q^k := by omega
   have hb := discr_of_split G Gᶜ c D hD hc
   rw [hqpow, hall, hgood, hcomp] at hb
-  first
-  | simpa only [D, mul_assoc] using hb
-  | simpa only [D, Nat.cast_min, Nat.cast_sub hle, Nat.cast_pow, mul_assoc] using hb
-  | simpa only [D, Nat.cast_min, Nat.cast_sub hq, Nat.cast_sub hle, Nat.cast_one,
-      Nat.cast_pow, mul_assoc] using hb
+  simpa only [D, mul_assoc] using hb
 
 end MathFleet.W28.PolynomialDistribution

@@ -120,9 +120,10 @@ private lemma ballCellStepW {k q : ℕ} (R : ℕ) (hq : 0 < q) (a b : Fin k → 
     funext j
     by_cases h : j = i
     · subst j
-      have h₁ := noOrder u v hother
-      have h₂ := noOrder v u (fun t ht => (hother t ht).symm)
-      omega
+      rcases lt_trichotomy (u.val i) (v.val i) with hl | heq | hr
+      · exact (noOrder u v hother hl).elim
+      · exact heq
+      · exact (noOrder v u (fun t ht => (hother t ht).symm) hr).elim
     · exact hother j h
   have hI : I.card = 2*R+1 := by
     dsimp [I]
