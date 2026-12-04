@@ -829,7 +829,7 @@ theorem exists_largest_occupied_bin {α : Type*} (S : Finset α) (bin : α → �
   by_cases hj : j ∈ S.image bin
   · exact hmax j hj
   · have hempty : (S.filter fun a => bin a = j) = ∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro a ha
       obtain ⟨haS, haj⟩ := Finset.mem_filter.mp ha
       exact hj (Finset.mem_image.mpr ⟨a, haS, haj⟩)
@@ -934,6 +934,7 @@ theorem exists_dense_actual_deficit_bin
     intro h _hh
     have hc := W15SinglePin.fixed_pin_circle_count F B h
       (fun e he => (hheight e he).1) hunit hpin hblue
+    change ((F.filter fun e => e.1 = h).card : ℝ) ≤ (B.card : ℝ)
     exact_mod_cast hc
   have htotal : (∑ h ∈ H, weight h) = (F.card : ℝ) := by
     have hnat : F.card = ∑ h ∈ H, (F.filter fun e => e.1 = h).card :=

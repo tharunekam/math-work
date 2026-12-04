@@ -294,10 +294,34 @@ theorem sample_three_contacts : ∀ c ∈ sampleCenters,
   intro c hc
   simp only [sampleCenters, Finset.mem_insert, Finset.mem_singleton] at hc
   rcases hc with rfl | rfl
-  · norm_num [samplePoints, pointLeft, pointRight, pointUpper, pointLower,
-      centerLeft, sixDirections, vec_sub, vec_eq_iff]
-  · norm_num [samplePoints, pointLeft, pointRight, pointUpper, pointLower,
-      centerRight, sixDirections, vec_sub, vec_eq_iff]
+  · have hcard : ({pointLeft, pointUpper, pointLower} : Finset Plane).card = 3 := by
+      norm_num [pointLeft, pointUpper, pointLower, vec_eq_iff]
+    have hsub : ({pointLeft, pointUpper, pointLower} : Finset Plane) ⊆
+        samplePoints.filter (fun p => p - centerLeft ∈ sixDirections) := by
+      intro p hp
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+      rcases hp with rfl | rfl | rfl
+      all_goals
+        norm_num [Finset.mem_filter, samplePoints, pointLeft, pointRight,
+          pointUpper, pointLower, centerLeft, sixDirections, vec_sub, vec_eq_iff]
+    calc
+      3 = ({pointLeft, pointUpper, pointLower} : Finset Plane).card := hcard.symm
+      _ ≤ (samplePoints.filter fun p => p - centerLeft ∈ sixDirections).card :=
+        Finset.card_le_card hsub
+  · have hcard : ({pointRight, pointUpper, pointLower} : Finset Plane).card = 3 := by
+      norm_num [pointRight, pointUpper, pointLower, vec_eq_iff]
+    have hsub : ({pointRight, pointUpper, pointLower} : Finset Plane) ⊆
+        samplePoints.filter (fun p => p - centerRight ∈ sixDirections) := by
+      intro p hp
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+      rcases hp with rfl | rfl | rfl
+      all_goals
+        norm_num [Finset.mem_filter, samplePoints, pointLeft, pointRight,
+          pointUpper, pointLower, centerRight, sixDirections, vec_sub, vec_eq_iff]
+    calc
+      3 = ({pointRight, pointUpper, pointLower} : Finset Plane).card := hcard.symm
+      _ ≤ (samplePoints.filter fun p => p - centerRight ∈ sixDirections).card :=
+        Finset.card_le_card hsub
 
 theorem sample_points_no_translate :
     ¬ ∃ x : Plane, ∀ a ∈ sixDirections, ∀ b ∈ sixDirections,

@@ -67,12 +67,12 @@
     "import Mathlib.Tactic.Positivity",
     "import Mathlib.Data.Finset.Max"
   ],
-  "source_sha256": "b57304f91ce1ffedff305b7ba0c900d73d836ae436584588d4b3c8992bef2b38",
-  "source_status": "frozen_awaiting_first_hosted_elaboration",
+  "source_sha256": "f6b80717a707760544890f3ca0f11d8bb378778df44ee8146e547f3ad15280c5",
+  "source_status": "frozen_awaiting_hosted_recheck",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "lean_version": "4.33.1",
-  "source_bytes": 43910,
+  "source_bytes": 43980,
   "copied_blocks_rechecked": true,
   "public_theorem_inventory": [
     "W15PinAnnuli.perpendicular_pin_relation",
@@ -123,7 +123,7 @@
     "W15PinConcentration.exists_pin_subfamily_bin_budget",
     "W15PinConcentration.exists_dense_actual_deficit_bin"
   ],
-  "status_updated_at": "2026-12-04T07:36:11.948543+00:00",
+  "status_updated_at": "2026-12-04T07:44:26.005052+00:00",
   "local_attempt_receipt": "receipts/pin-concentration.attempt-01.receipt.json",
   "local_attempt_outcome": "60-second compile-lock wait expired; no Lean child launched",
   "new_theorem_claim": "geometric density-preserving concentration for finite perpendicular pins in [1,2); no full-target claim",
@@ -140,5 +140,31 @@
       "helper_sha256": "7bfa51400f7f9de03cf6e9fbf1f63f4d7667c1b396925670acb7519a7eb74268",
       "this_helper_passed": true
     }
-  ]
+  ],
+  "independent_read_only_review": {
+    "reviewer": "/root/prize_feasibility",
+    "recorded_at": "2026-12-04T07:40:52.290210+00:00",
+    "source_sha256": "b57304f91ce1ffedff305b7ba0c900d73d836ae436584588d4b3c8992bef2b38",
+    "result": "No concrete mathematical error or likely elaboration blocker found; exact signature, maximum-bin budget, filter/cast steps, and copied-block provenance reviewed.",
+    "scope_caveat": "F may be empty, yielding empty A; nonempty A follows when F is nonempty.",
+    "compiler_run": false
+  },
+  "hosted_attempts": [
+    {
+      "run_id": 47291042395,
+      "receipt": "receipts/hosted-dc1d29c-PinConcentration.json",
+      "source_sha256": "b57304f91ce1ffedff305b7ba0c900d73d836ae436584588d4b3c8992bef2b38",
+      "outcome": "failed_elaboration",
+      "issues": [
+        "Pinned Finset API is eq_empty_iff_forall_notMem, not eq_empty_iff_forall_not_mem; follow-on No goals diagnostic was cascading.",
+        "exact_mod_cast did not unfold the local weight function."
+      ],
+      "fixes": [
+        "Use the exact pinned Finset.eq_empty_iff_forall_notMem.mpr name, found in Mathlib/Data/Finset/Empty.lean.",
+        "Expose the natural-cardinality real-cast inequality with change before exact_mod_cast hc."
+      ]
+    }
+  ],
+  "statements_unchanged_in_api_fix": true,
+  "local_recompile_after_fix": false
 }
