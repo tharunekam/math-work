@@ -1,0 +1,32 @@
+{
+  "tested_at_utc": "2026-12-04T19:06Z",
+  "kind": "model-build and geometry checks only",
+  "scope": "All 402 prior upper signature records mapped to one disjunction of 299 distinct lower rectangular domains.",
+  "source_commit": "baff14066af3401d231f9ac785a589d1e6b4abf1",
+  "runtime": "Python 3.12.16",
+  "commands": [
+    "python -I -m py_compile build_lower.py run_lower.py",
+    "python -I build_lower.py --checkpoint checkpoint --output input"
+  ],
+  "method": "Reconstituted the eight immutable archive parts in a fresh process and ran the exact builder. The 66-bit table was independently regenerated using a different implementation. Exhausted all Boolean input assignments on prefix counters of size 1..5 with caps 1 and 2 where applicable; checked constructive extensions and unit conflicts.",
+  "control_assignment_count": 122,
+  "exit": 0,
+  "observed_stdout": [
+    "MODEL {\"archive_sha256\": \"2dce864768ffa3d01e0c28a06a50a582f4e9873b22b0e69b9e8bb6e5f8bc50e4\", \"blocked_cell_counts\": {\"22\": 140, \"32\": 154, \"42\": 5}, \"candidate_incidence_comparisons\": 747720, \"clauses\": 121520, \"cnf_sha256\": \"0939cf47cb329f8be4e8b7bcb727538097c1a54433d9c2ad701b813af374c4b5\", \"input_profiles\": 402, \"interfaces\": 299, \"mapping_sha256\": \"efd6f4c6fd4b2c56cf615f24765d6a8b11b67d7aded90e77a33cff5d4f3353ef\", \"max_lower_holes\": 9, \"merge_multiplicities\": {\"1\": 234, \"2\": 50, \"4\": 13, \"8\": 2}, \"physical_placements\": 1860, \"root_solved\": false, \"scope\": \"minimum-cap-five lower rectangle only\", \"variables\": 8134}",
+    "COUNTER_SMALL_ASSIGNMENTS 122",
+    "BUILD_ONLY_NO_SOLVER"
+  ],
+  "cnf_bytes": 1649251,
+  "map_bytes": 7468,
+  "checked_in_other_implementation": {
+    "unique_without_reflection": 299,
+    "unique_up_to_horizontal_reflection": 299,
+    "min_compatible_lower_placement_count": 1647,
+    "max_compatible_lower_placement_count": 1758
+  },
+  "not_run": [
+    "CaDiCaL on the combined formula",
+    "Lean compilation or registered-target checker",
+    "host workflow deployment"
+  ]
+}
