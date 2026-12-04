@@ -1,0 +1,919 @@
+{
+  "schema_version": 1,
+  "scope": "gap_soundness_only",
+  "official_checked": false,
+  "target_complete": false,
+  "upstream_merged": false,
+  "checker_commit": "63f27075cfded77d0dadcdac59b3e8782c48f667",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "shared_engine_sha256": {
+    "helper_verify.py": "6edcc71c6024893495dca7c4599d4cc9391a01bde3f438c049414a682f156765",
+    "verify.py": "88cf2d8c64145eb7e2a767fc723ef441c5913c9a13af4f5bd4e8bd590c73c403"
+  },
+  "resource_policy": {
+    "version": 2,
+    "compile_timeout_seconds": 900,
+    "lean_memory_mb": 10240,
+    "lean_threads": 1,
+    "RLIMIT_AS": null,
+    "RLIMIT_DATA": null,
+    "virtual_limit_omission_reason": "Pinned Lean rejects valid small kernel proofs under4GiB and8GiB AS caps; virtual reservations exceed resident use. Lean-M2048-j1 control passes.",
+    "aggregate_private_memory_ceiling_bytes": 3221225472,
+    "private_memory_capacity_fraction": 0.55,
+    "private_memory_available_fraction": 0.7,
+    "owned_budget_metric": "sum(RssAnon + RssShmem + max(VmSwap, smaps_rollup.Swap)) including driver",
+    "file_backed_rss": "recorded in full but excluded from the private-memory budget",
+    "missing_memory_data": "fail closed for a still-live owned process or driver",
+    "host_available_floor_bytes": 2147483648,
+    "host_available_reserve_fraction": 0.1,
+    "finite_cgroup_headroom_floor_bytes": 134217728,
+    "finite_cgroup_headroom_ceiling_bytes": 536870912,
+    "finite_cgroup_reserve_fraction": 0.1,
+    "sample_seconds": 0.2,
+    "termination_grace_seconds": 2,
+    "process_tracking": "registered_Popen_plus_global_PPid_pgrp_session_starttime",
+    "setup_commands_and_budgets": "unchanged",
+    "resource_envelope": "Lean_memory_and_thread_options_no_preexec_fn_no_AS_or_DATA_cap"
+  },
+  "canonical_cache": {
+    "archive_sha256": "b12e0f8732f9bb4219ef8185847539ccbe3aef528eb125d41e5d2be9bbf7a403",
+    "manifest_sha256": "64e5dfe179e220507e2d92440e41fa63b07bc2255235d8e746ba85b0879b225e",
+    "objects": 5,
+    "source_artifact": 15889083392,
+    "operation": "verify exact pinned tree and hydrate Git object cache only"
+  },
+  "stages": [
+    {
+      "name": "GapSoundnessV3",
+      "source": "research/math-fleet/workers/w35/gap-soundness-v3/sources/GapSoundnessV3.lean",
+      "sha256": "d2e877e7e9ae7523945f8c2fe026faaf4472004f5b2f9cc7f35b5299718121a6",
+      "bytes": 41550,
+      "required_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+      ],
+      "namespaces": [
+        "OMA.W35.HargraveGap",
+        "OMA.W35"
+      ],
+      "declarations": [
+        "OMA.W35.HargraveGap.Closed",
+        "OMA.W35.HargraveGap.rho",
+        "OMA.W35.HargraveGap.TheoremA",
+        "OMA.W35.HargraveGap.Cert",
+        "OMA.W35.HargraveGap.lprod",
+        "OMA.W35.HargraveGap.subl",
+        "OMA.W35.HargraveGap.NN",
+        "OMA.W35.HargraveGap.UN",
+        "OMA.W35.HargraveGap.UD",
+        "OMA.W35.HargraveGap.TnOf",
+        "OMA.W35.HargraveGap.TdOf",
+        "OMA.W35.HargraveGap.tailOk",
+        "OMA.W35.HargraveGap.candTest",
+        "OMA.W35.HargraveGap.candLoop",
+        "OMA.W35.HargraveGap.candOk",
+        "OMA.W35.HargraveGap.check",
+        "OMA.W35.HargraveGap.Good",
+        "OMA.W35.HargraveGap.not_sq_dvd_prod_primes",
+        "OMA.W35.HargraveGap.Closed.prime",
+        "OMA.W35.HargraveGap.Closed.ne_two",
+        "OMA.W35.HargraveGap.Closed.odd",
+        "OMA.W35.HargraveGap.Closed.not_sq_dvd",
+        "OMA.W35.HargraveGap.Closed.mem",
+        "OMA.W35.HargraveGap.Closed.parent_unique",
+        "OMA.W35.HargraveGap.Closed.not_sq_dvd_succ",
+        "OMA.W35.HargraveGap.below",
+        "OMA.W35.HargraveGap.roots",
+        "OMA.W35.HargraveGap.kids",
+        "OMA.W35.HargraveGap.mem_below",
+        "OMA.W35.HargraveGap.mem_roots",
+        "OMA.W35.HargraveGap.mem_kids",
+        "OMA.W35.HargraveGap.kids_lt",
+        "OMA.W35.HargraveGap.kids_sub_roots",
+        "OMA.W35.HargraveGap.below_succ",
+        "OMA.W35.HargraveGap.roots_succ",
+        "OMA.W35.HargraveGap.succ_eq",
+        "OMA.W35.HargraveGap.hh",
+        "OMA.W35.HargraveGap.aa",
+        "OMA.W35.HargraveGap.g",
+        "OMA.W35.HargraveGap.PP",
+        "OMA.W35.HargraveGap.mf",
+        "OMA.W35.HargraveGap.mm",
+        "OMA.W35.HargraveGap.hh_anti",
+        "OMA.W35.HargraveGap.one_le_hh",
+        "OMA.W35.HargraveGap.hh_step",
+        "OMA.W35.HargraveGap.mf_anti",
+        "OMA.W35.HargraveGap.one_le_mf",
+        "OMA.W35.HargraveGap.mers_ineq",
+        "OMA.W35.HargraveGap.aa_cast_gt",
+        "OMA.W35.HargraveGap.one_le_g",
+        "OMA.W35.HargraveGap.g_anti",
+        "OMA.W35.HargraveGap.g_step_eq",
+        "OMA.W35.HargraveGap.g_step",
+        "OMA.W35.HargraveGap.PP_gt",
+        "OMA.W35.HargraveGap.PP_cast_gt",
+        "OMA.W35.HargraveGap.PP_mono",
+        "OMA.W35.HargraveGap.one_le_mm",
+        "OMA.W35.HargraveGap.mm_anti",
+        "OMA.W35.HargraveGap.mm_step",
+        "OMA.W35.HargraveGap.one_le_prod",
+        "OMA.W35.HargraveGap.rho_nonneg",
+        "OMA.W35.HargraveGap.rho_mono",
+        "OMA.W35.HargraveGap.tail_base",
+        "OMA.W35.HargraveGap.tail_key",
+        "OMA.W35.HargraveGap.tail_bound",
+        "OMA.W35.HargraveGap.lprod_eq",
+        "OMA.W35.HargraveGap.mem_subl_filter",
+        "OMA.W35.HargraveGap.candLoop_sound",
+        "OMA.W35.HargraveGap.Inv",
+        "OMA.W35.HargraveGap.Inv.rho_eq",
+        "OMA.W35.HargraveGap.Inv.advance",
+        "OMA.W35.HargraveGap.Inv.take",
+        "OMA.W35.HargraveGap.list_g",
+        "OMA.W35.HargraveGap.TdOf_pos",
+        "OMA.W35.HargraveGap.final_ineq",
+        "OMA.W35.HargraveGap.check_sound",
+        "OMA.W35.HargraveGap.inv0",
+        "OMA.W35.HargraveGap.theoremA_of_checked"
+      ],
+      "declaration_kinds": [
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.Closed"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.rho"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.TheoremA"
+        },
+        {
+          "kind": "inductive",
+          "name": "OMA.W35.HargraveGap.Cert"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.lprod"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.subl"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.NN"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.UN"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.UD"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.TnOf"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.TdOf"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.tailOk"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.candTest"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.candLoop"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.candOk"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.check"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.Good"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.not_sq_dvd_prod_primes"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.prime"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.ne_two"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.odd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.not_sq_dvd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.mem"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.parent_unique"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.not_sq_dvd_succ"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.below"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.roots"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.kids"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mem_below"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mem_roots"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mem_kids"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.kids_lt"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.kids_sub_roots"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.below_succ"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.roots_succ"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.succ_eq"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.hh"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.aa"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.g"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.PP"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.mf"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.mm"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.hh_anti"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_hh"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.hh_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mf_anti"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_mf"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mers_ineq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.aa_cast_gt"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_g"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.g_anti"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.g_step_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.g_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.PP_gt"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.PP_cast_gt"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.PP_mono"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_mm"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mm_anti"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mm_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_prod"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.rho_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.rho_mono"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.tail_base"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.tail_key"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.tail_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.lprod_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mem_subl_filter"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.candLoop_sound"
+        },
+        {
+          "kind": "structure",
+          "name": "OMA.W35.HargraveGap.Inv"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Inv.rho_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Inv.advance"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Inv.take"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.list_g"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.TdOf_pos"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.final_ineq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.check_sound"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.inv0"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.theoremA_of_checked"
+        }
+      ],
+      "public_guard_names": [
+        "OMA.W35.HargraveGap.check_sound",
+        "OMA.W35.HargraveGap.inv0",
+        "OMA.W35.HargraveGap.theoremA_of_checked"
+      ]
+    },
+    {
+      "name": "GapCasesOfCheckedV3",
+      "source": "research/math-fleet/workers/w35/gap-soundness-v3/sources/GapCasesOfCheckedV3.lean",
+      "sha256": "abc54363f8bc6309ef31fbd925db524921533377943b1ec21bc2991fc2884172",
+      "bytes": 47597,
+      "required_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+      ],
+      "namespaces": [
+        "OMA.W35.HargraveGap",
+        "OMA.W35"
+      ],
+      "declarations": [
+        "OMA.W35.HargraveGap.Closed",
+        "OMA.W35.HargraveGap.rho",
+        "OMA.W35.HargraveGap.TheoremA",
+        "OMA.W35.HargraveGap.Cert",
+        "OMA.W35.HargraveGap.lprod",
+        "OMA.W35.HargraveGap.subl",
+        "OMA.W35.HargraveGap.NN",
+        "OMA.W35.HargraveGap.UN",
+        "OMA.W35.HargraveGap.UD",
+        "OMA.W35.HargraveGap.TnOf",
+        "OMA.W35.HargraveGap.TdOf",
+        "OMA.W35.HargraveGap.tailOk",
+        "OMA.W35.HargraveGap.candTest",
+        "OMA.W35.HargraveGap.candLoop",
+        "OMA.W35.HargraveGap.candOk",
+        "OMA.W35.HargraveGap.check",
+        "OMA.W35.HargraveGap.Good",
+        "OMA.W35.HargraveGap.not_sq_dvd_prod_primes",
+        "OMA.W35.HargraveGap.Closed.prime",
+        "OMA.W35.HargraveGap.Closed.ne_two",
+        "OMA.W35.HargraveGap.Closed.odd",
+        "OMA.W35.HargraveGap.Closed.not_sq_dvd",
+        "OMA.W35.HargraveGap.Closed.mem",
+        "OMA.W35.HargraveGap.Closed.parent_unique",
+        "OMA.W35.HargraveGap.Closed.not_sq_dvd_succ",
+        "OMA.W35.HargraveGap.below",
+        "OMA.W35.HargraveGap.roots",
+        "OMA.W35.HargraveGap.kids",
+        "OMA.W35.HargraveGap.mem_below",
+        "OMA.W35.HargraveGap.mem_roots",
+        "OMA.W35.HargraveGap.mem_kids",
+        "OMA.W35.HargraveGap.kids_lt",
+        "OMA.W35.HargraveGap.kids_sub_roots",
+        "OMA.W35.HargraveGap.below_succ",
+        "OMA.W35.HargraveGap.roots_succ",
+        "OMA.W35.HargraveGap.succ_eq",
+        "OMA.W35.HargraveGap.hh",
+        "OMA.W35.HargraveGap.aa",
+        "OMA.W35.HargraveGap.g",
+        "OMA.W35.HargraveGap.PP",
+        "OMA.W35.HargraveGap.mf",
+        "OMA.W35.HargraveGap.mm",
+        "OMA.W35.HargraveGap.hh_anti",
+        "OMA.W35.HargraveGap.one_le_hh",
+        "OMA.W35.HargraveGap.hh_step",
+        "OMA.W35.HargraveGap.mf_anti",
+        "OMA.W35.HargraveGap.one_le_mf",
+        "OMA.W35.HargraveGap.mers_ineq",
+        "OMA.W35.HargraveGap.aa_cast_gt",
+        "OMA.W35.HargraveGap.one_le_g",
+        "OMA.W35.HargraveGap.g_anti",
+        "OMA.W35.HargraveGap.g_step_eq",
+        "OMA.W35.HargraveGap.g_step",
+        "OMA.W35.HargraveGap.PP_gt",
+        "OMA.W35.HargraveGap.PP_cast_gt",
+        "OMA.W35.HargraveGap.PP_mono",
+        "OMA.W35.HargraveGap.one_le_mm",
+        "OMA.W35.HargraveGap.mm_anti",
+        "OMA.W35.HargraveGap.mm_step",
+        "OMA.W35.HargraveGap.one_le_prod",
+        "OMA.W35.HargraveGap.rho_nonneg",
+        "OMA.W35.HargraveGap.rho_mono",
+        "OMA.W35.HargraveGap.tail_base",
+        "OMA.W35.HargraveGap.tail_key",
+        "OMA.W35.HargraveGap.tail_bound",
+        "OMA.W35.HargraveGap.lprod_eq",
+        "OMA.W35.HargraveGap.mem_subl_filter",
+        "OMA.W35.HargraveGap.candLoop_sound",
+        "OMA.W35.HargraveGap.Inv",
+        "OMA.W35.HargraveGap.Inv.rho_eq",
+        "OMA.W35.HargraveGap.Inv.advance",
+        "OMA.W35.HargraveGap.Inv.take",
+        "OMA.W35.HargraveGap.list_g",
+        "OMA.W35.HargraveGap.TdOf_pos",
+        "OMA.W35.HargraveGap.final_ineq",
+        "OMA.W35.HargraveGap.check_sound",
+        "OMA.W35.HargraveGap.inv0",
+        "OMA.W35.HargraveGap.theoremA_of_checked",
+        "OMA.W35.w35_augmented_closed",
+        "OMA.W35.w35_augmented_rho",
+        "OMA.W35.w35_three_absent_of_rho",
+        "OMA.W35.w35_gamma1_gap",
+        "OMA.W35.w35_gamma2_gap",
+        "OMA.W35.w35_gamma1_of_checked_cert",
+        "OMA.W35.w35_gamma2_of_checked_cert"
+      ],
+      "declaration_kinds": [
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.Closed"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.rho"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.TheoremA"
+        },
+        {
+          "kind": "inductive",
+          "name": "OMA.W35.HargraveGap.Cert"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.lprod"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.subl"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.NN"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.UN"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.UD"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.TnOf"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.TdOf"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.tailOk"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.candTest"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.candLoop"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.candOk"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.check"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.Good"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.not_sq_dvd_prod_primes"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.prime"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.ne_two"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.odd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.not_sq_dvd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.mem"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.parent_unique"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Closed.not_sq_dvd_succ"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.below"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.roots"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.kids"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mem_below"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mem_roots"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mem_kids"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.kids_lt"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.kids_sub_roots"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.below_succ"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.roots_succ"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.succ_eq"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.hh"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.aa"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.g"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.PP"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.mf"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.mm"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.hh_anti"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_hh"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.hh_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mf_anti"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_mf"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mers_ineq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.aa_cast_gt"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_g"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.g_anti"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.g_step_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.g_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.PP_gt"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.PP_cast_gt"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.PP_mono"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_mm"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mm_anti"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mm_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.one_le_prod"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.rho_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.rho_mono"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.tail_base"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.tail_key"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.tail_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.lprod_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.mem_subl_filter"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.candLoop_sound"
+        },
+        {
+          "kind": "structure",
+          "name": "OMA.W35.HargraveGap.Inv"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Inv.rho_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Inv.advance"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.Inv.take"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.list_g"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.TdOf_pos"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.final_ineq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.check_sound"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.inv0"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.HargraveGap.theoremA_of_checked"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_augmented_closed"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_augmented_rho"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_three_absent_of_rho"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_gamma1_gap"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_gamma2_gap"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_gamma1_of_checked_cert"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_gamma2_of_checked_cert"
+        }
+      ],
+      "public_guard_names": [
+        "OMA.W35.HargraveGap.check_sound",
+        "OMA.W35.HargraveGap.inv0",
+        "OMA.W35.HargraveGap.theoremA_of_checked",
+        "OMA.W35.w35_gamma1_gap",
+        "OMA.W35.w35_gamma2_gap",
+        "OMA.W35.w35_gamma1_of_checked_cert",
+        "OMA.W35.w35_gamma2_of_checked_cert"
+      ]
+    }
+  ],
+  "control_gate": {
+    "run": 47437625840,
+    "artifact": 15896508854,
+    "sha256": "9ce4d6d3d28f73ad05265580dad608ba78859b7f3f6fbe37b2c07eadeec3c45f",
+    "status": "STAGE_CHECKED",
+    "name": "ControlS00"
+  }
+}
