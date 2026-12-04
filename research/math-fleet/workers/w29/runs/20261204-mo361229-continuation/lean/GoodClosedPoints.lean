@@ -37,7 +37,9 @@ theorem reduced_of_closed_stalks_away {A : Type} [CommRing A] [IsNoetherianRing 
     have hq : q x = 0 := (hx.map q).eq_zero
     have hloc : algebraMap A (Stalk m) x = 0 := by
       apply AdicCompletion.of_injective (maximal m) (Stalk m)
-      simpa only [map_zero] using hq
+      rw [map_zero]
+      change q x = 0
+      exact hq
     obtain ⟨s, hs⟩ := (IsLocalization.map_eq_zero_iff m.1.primeCompl (Stalk m) x).mp hloc
     exact s.2 (hann (show (s : A) ∈ ann from hs))
   rw [← Ideal.radical_eq_jacobson] at jac
