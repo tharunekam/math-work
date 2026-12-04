@@ -1,0 +1,128 @@
+name: W16 Ramsey research helper checks
+on:
+  push:
+    branches: [research/math-fleet/w16]
+    paths:
+      - '.github/workflows/w16-ramsey-helper-check.yml'
+      - 'research/lefttosolve/Erdos77.erdos_77/drafts/*.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w16-ramsey-helpers
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      RESEARCH: research/lefttosolve/Erdos77.erdos_77
+      INSTALLER: cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify toolchain and frozen dependency sources
+        run: |
+          set -euo pipefail
+          mkdir -p results stage
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          (cd formal && lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey) > results/ramsey-build.log 2>&1
+          cp "evidence/$RESEARCH/Support.lean" stage/
+          for mod in SpliceCovariance VertexPatternReplacement PatternCapacity; do
+            cp "evidence/$RESEARCH/drafts/$mod.lean" stage/
+          done
+          printf '%s  %s\n' 69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6 stage/Support.lean | sha256sum --check
+          sha256sum stage/*.lean > results/source.sha256
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+          cp formal/lake-manifest.json results/
+      - name: Compile independent helper modules and audit axioms offline
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean_bin=$(cd formal && elan which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          lean_path=$(cd formal && lake env printenv LEAN_PATH)
+          root="$RUNNER_TEMP/w16-ramsey-rootfs"
+          mkdir -p "$root"/{usr,etc,tmp,src,out} "$RUNNER_TEMP/w16-ramsey-out"
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$root/$name"; done
+          tar -C "$root" -cf - . | docker import - w16-ramsey-rootfs:local > /dev/null
+          rc=0
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:ro" \
+            -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-ramsey-out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
+            -e LEAN_PATH="/out:$lean_path" -w "$PWD/formal" w16-ramsey-rootfs:local \
+            bash -c 'set +e; for mod in Support SpliceCovariance VertexPatternReplacement PatternCapacity; do
+              lean -j1 -DwarningAsError=true --json --root=/src -o "/out/$mod.olean" "/src/$mod.lean" > "/out/$mod.log" 2>&1
+              code=$?; printf "%s\n" "$code" > "/out/$mod.exit"
+            done' > results/compile-console.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" > results/runner.exit
+          for mod in Support SpliceCovariance VertexPatternReplacement PatternCapacity; do
+            cp "$RUNNER_TEMP/w16-ramsey-out/$mod.log" "$RUNNER_TEMP/w16-ramsey-out/$mod.exit" results/ || true
+          done
+          python3 - <<'PY'
+          import json, pathlib, re
+          out=pathlib.Path('results')
+          allowed={'propext','Classical.choice','Quot.sound'}
+          result={'kind':'development_helper_check','parent_complete':False,'official_checker_run':False,'modules':{}}
+          for mod,count in [('Support',None),('SpliceCovariance',3),('VertexPatternReplacement',5),('PatternCapacity',11)]:
+              src=pathlib.Path('stage',mod+'.lean')
+              log=out/(mod+'.log')
+              code=out/(mod+'.exit')
+              expected=count if count is not None else sum(l.strip().startswith('#print axioms') for l in src.read_text().splitlines())
+              audits=[]
+              errors=[]
+              if log.exists():
+                  for line in log.read_text().splitlines():
+                      try: obj=json.loads(line)
+                      except ValueError: continue
+                      data=str(obj.get('data',''))
+                      if obj.get('severity') in ('error','warning'): errors.append(data)
+                      m=re.search(r'depends on axioms: \[([^\]]*)\]',data)
+                      if m: audits.append(set(x.strip() for x in m.group(1).split(',') if x.strip()))
+                      elif 'does not depend on any axioms' in data: audits.append(set())
+              ok=(code.exists() and code.read_text().strip()=='0' and not errors and len(audits)==expected
+                  and all(a<=allowed for a in audits))
+              result['modules'][mod]={'compiler_exit':int(code.read_text()) if code.exists() else None,
+                  'expected_audits':expected,'observed_audits':len(audits),
+                  'axioms':[sorted(a) for a in audits],'warnings_or_errors':errors,'success':ok}
+          (out/'helper-receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          if not all(x['success'] for x in result['modules'].values()): raise SystemExit(1)
+          PY
+      - name: Preserve checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w16-ramsey-helper-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
