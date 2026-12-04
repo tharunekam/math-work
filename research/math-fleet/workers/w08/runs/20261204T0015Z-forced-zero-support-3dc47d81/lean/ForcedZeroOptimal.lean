@@ -64,7 +64,7 @@ theorem minimum_extremalBoard {k m n : ℕ}
     simpa only [div_mul_cancel₀ _ hd] using hu
   · let embed (a : ℕ) (h : k ≤ a) : Fin k ↪ Fin a :=
       ⟨fun i => ⟨i.val, lt_of_lt_of_le i.isLt h⟩,
-       fun _ _ he => Fin.ext (congrArg Fin.val he)⟩
+       fun _ _ he => Fin.ext (congrArg (fun x : Fin a => x.val) he)⟩
     let P : Matching k m n := (embed m (hkn.trans hnm), embed n hkn)
     unfold minimum
     apply le_csInf

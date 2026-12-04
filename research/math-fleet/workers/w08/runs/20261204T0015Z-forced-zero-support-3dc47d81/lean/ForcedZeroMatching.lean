@@ -49,7 +49,15 @@ private def axis {L M : ℕ} [NeZero M] (h : L ≤ M) (a : Fin M) :
     intro x y
     cases x using Fin.cases with
     | zero =>
-      cases y using Fin.cases <;> simp [axisFn]
+      cases y using Fin.cases with
+      | zero => exact fun _ => rfl
+      | succ v =>
+        intro e
+        have he : (0 : Fin (M + 1)) = (a + includeIndex h v).succ := by
+          simpa only [axisFn, Fin.cases_zero, Fin.cases_succ] using e
+        have bad := congrArg (fun i : Fin (M + 1) => i.val) he
+        change 0 = (a + includeIndex h v).val + 1 at bad
+        omega
     | succ u =>
       cases y using Fin.cases with
       | zero => simp [axisFn]
@@ -57,15 +65,19 @@ private def axis {L M : ℕ} [NeZero M] (h : L ≤ M) (a : Fin M) :
         intro e
         have he : a + includeIndex h u = a + includeIndex h v := by
           simpa [axisFn] using e
-        have huv : u = v := Fin.ext (congrArg Fin.val (add_left_cancel he))
+        have hi : includeIndex h u = includeIndex h v := add_left_cancel he
+        have huv : u = v := Fin.ext (congrArg (fun i : Fin M => i.val) hi)
         exact congrArg Fin.succ huv
 
 @[simp] private theorem axis_zero {L M : ℕ} [NeZero M] (h : L ≤ M) (a : Fin M) :
-    axis h a 0 = 0 := by simp [axis, axisFn]
+    axis h a 0 = 0 := by
+  change axisFn h a 0 = 0
+  simp only [axisFn, Fin.cases_zero]
 
 @[simp] private theorem axis_succ {L M : ℕ} [NeZero M] (h : L ≤ M) (a : Fin M)
     (i : Fin L) : axis h a i.succ = (a + includeIndex h i).succ := by
-  simp [axis, axisFn]
+  change axisFn h a i.succ = (a + includeIndex h i).succ
+  simp only [axisFn, Fin.cases_succ]
 
 private def swapFn (T : ℕ) : Fin (T + 2) → Fin (T + 2) :=
   Fin.cases (Fin.succ 0) (Fin.cases 0 (fun i => i.succ.succ))
@@ -76,18 +88,22 @@ private def swapSlots (T : ℕ) : Fin (T + 2) ↪ Fin (T + 2) where
     have h : Function.Involutive (swapFn T) := by
       intro x
       cases x using Fin.cases with
-      | zero => simp [swapFn]
-      | succ y => cases y using Fin.cases <;> simp [swapFn]
+      | zero => simp only [swapFn, Fin.cases_zero, Fin.cases_succ]
+      | succ y => cases y using Fin.cases <;> simp only [swapFn, Fin.cases_zero, Fin.cases_succ]
     exact h.injective
 
 @[simp] private theorem swapSlots_zero (T : ℕ) : swapSlots T 0 = (0 : Fin (T+1)).succ := by
-  simp [swapSlots, swapFn]
+  change swapFn T 0 = _
+  simp only [swapFn, Fin.cases_zero]
 
 @[simp] private theorem swapSlots_one (T : ℕ) : swapSlots T (0 : Fin (T+1)).succ = 0 := by
-  simp [swapSlots, swapFn]
+  change swapFn T (0 : Fin (T+1)).succ = 0
+  simp only [swapFn, Fin.cases_zero, Fin.cases_succ]
 
 @[simp] private theorem swapSlots_tail (T : ℕ) (i : Fin T) :
-    swapSlots T i.succ.succ = i.succ.succ := by simp [swapSlots, swapFn]
+    swapSlots T i.succ.succ = i.succ.succ := by
+  change swapFn T i.succ.succ = i.succ.succ
+  simp only [swapFn, Fin.cases_succ]
 
 /-- Summing the translated cost for several template edges counts the
 entire positive rectangle once per edge. -/
@@ -137,9 +153,11 @@ private theorem minimum_le_succ {T M N : ℕ} [NeZero M] [NeZero N]
       (axis (hTN.trans hNM) a, (swapSlots T).trans (axis hTN b))
     have e : cost w P = w 0 (b + c 0).succ + w (a + r 0).succ 0 +
         ∑ i : Fin T, d (a + r i.succ) (b + c i.succ) := by
-      unfold cost
+      change (∑ i : Fin (T + 2),
+        w (axis (hTN.trans hNM) a i) (axis hTN b (swapSlots T i))) = _
       rw [Fin.sum_univ_succ, Fin.sum_univ_succ]
-      simp [P, r, c, d, add_assoc]
+      simp only [axis_zero, axis_succ, swapSlots_zero, swapSlots_one, swapSlots_tail,
+        r, c, d, add_assoc]
     exact (minimum_le_cost w P).trans_eq e
   have sumC : (∑ _a : Fin M, ∑ _b : Fin N, C) = (M : ℝ) * N * C := by
     simp [nsmul_eq_mul, mul_assoc]

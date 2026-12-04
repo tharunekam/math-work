@@ -25,8 +25,9 @@ jobs:
       MODULES_JSON: |
         [
           {"name":"ShiftAverage","sha256":"6fb1c3c63e841a0c4b63b1d7f9e7977b5e65603ca096798904f0da3b4220cd8a","declarations":["ForcedZeroMatching.shiftSum","ForcedZeroMatching.shiftAverage"]},
-          {"name":"ForcedZeroMatching","sha256":"e80281b685968e9fdc1b4b2a5225837accf65f1ba3ba0ada4e15fe3231fd5aa4","declarations":["ForcedZeroMatching.minimum_le_cost","ForcedZeroMatching.minimum_le_forcedZero"]},
-          {"name":"ForcedZeroOptimal","sha256":"101112829e1dc629342bc95f954346fb73dd9c17e07870aa73de71d595ff5d62","declarations":["ForcedZeroMatching.extremalBoard_cost_lower","ForcedZeroMatching.extremalBoard_sum","ForcedZeroMatching.minimum_extremalBoard"]}
+          {"name":"ForcedZeroMatching","sha256":"227170d8030e58c2949eb058c2ff46f346fbee7710df65efd449cd8f4fd45a56","declarations":["ForcedZeroMatching.minimum_le_cost","ForcedZeroMatching.minimum_le_forcedZero"]},
+          {"name":"RegisteredCostBridge","sha256":"c4bf057da443a05c3382874a2c62e764f10169ae3e2dab37b91c9ae4be12c2d6","declarations":["ForcedZeroMatching.minimum_eq_registeredCost","ForcedZeroMatching.registeredCost_le_forcedZero"]},
+          {"name":"ForcedZeroOptimal","sha256":"ab3cee5aa45e98f9613325aa5bf87d1463324dcad0055c0d6de58f6e666a0b66","declarations":["ForcedZeroMatching.extremalBoard_cost_lower","ForcedZeroMatching.extremalBoard_sum","ForcedZeroMatching.minimum_extremalBoard"]}
         ]
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
@@ -120,6 +121,7 @@ jobs:
               (work / filename).write_bytes(src)
               (out / filename).write_bytes(src)
               lean(["-o", str(work / (name + ".olean")), str(work / filename)], out / (name + ".compile.log"))
+              print(f"Compiled {filename} (exit 0, SHA-256 {digest})", flush=True)
               record = {"path": str(path), "sha256": digest, "bytes": len(src), "compile_exit": 0, "declarations": {}}
               for decl in spec["declarations"]:
                   driver = f"import {name}\n#print axioms {decl}\n"
@@ -127,6 +129,7 @@ jobs:
                   audit.write_text(driver)
                   (out / (decl + ".audit.lean")).write_text(driver)
                   raw = lean([str(audit)], out / (decl + ".axioms.log"))
+                  print(raw.rstrip(), flush=True)
                   message = " ".join(raw.split())
                   match = re.fullmatch(re.escape(f"'{decl}' depends on axioms: ") + r"\[([^\]]*)\]", message)
                   if match:
