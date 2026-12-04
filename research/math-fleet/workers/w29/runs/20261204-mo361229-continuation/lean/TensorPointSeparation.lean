@@ -6,6 +6,12 @@ namespace ProfiniteDomain.IntegerCompletion
 
 open scoped TensorProduct
 
+private theorem canonicalIntFiniteType {A : Type*} [CommRing A] {a : Algebra ℤ A}
+    (h : @Algebra.FiniteType ℤ A _ _ a) :
+    @Algebra.FiniteType ℤ A _ _ (Ring.toIntAlgebra A) :=
+  (congrArg (fun b : Algebra ℤ A => @Algebra.FiniteType ℤ A _ _ b)
+    (Subsingleton.elim a (Ring.toIntAlgebra A))).mp h
+
 /-- Two elements of a torsion-free abelian group that are both nonzero have
 nonzero pure tensor over the integers. -/
 theorem int_tmul_ne_zero {A B : Type*} [AddCommGroup A] [AddCommGroup B]
@@ -21,7 +27,7 @@ theorem tmul_nilpotent_of_unique_finite_points (A : Type) [CommRing A] [Algebra.
     (unique : ∀ (K : Type) [Field K] [Finite K], Subsingleton (A →+* K))
     {a b : A} (hab : a * b = 0) : IsNilpotent (a ⊗ₜ[ℤ] b) := by
   let T := A ⊗[ℤ] A
-  let : Algebra.FiniteType ℤ T := Algebra.FiniteType.trans
+  let tensorFG : Algebra.FiniteType ℤ T := Algebra.FiniteType.trans
     (inferInstance : Algebra.FiniteType ℤ A) (inferInstance : Algebra.FiniteType A T)
   let : IsJacobsonRing ℤ := ProfiniteDomain.Arithmetic.int_isJacobsonRing
   let : IsJacobsonRing T := isJacobsonRing_of_finiteType (A := ℤ) (B := T)
@@ -31,7 +37,8 @@ theorem tmul_nilpotent_of_unique_finite_points (A : Type) [CommRing A] [Algebra.
     let m : MaximalSpectrum T := ⟨I, hI⟩
     let : I.IsMaximal := hI
     letI := Ideal.Quotient.field I
-    let : Finite (T ⧸ I) := ProfiniteDomain.Arithmetic.finite_closed_residue T m
+    let : Finite (T ⧸ I) :=
+      @ProfiniteDomain.Arithmetic.finite_closed_residue T _ (canonicalIntFiniteType tensorFG) m
     let q := Ideal.Quotient.mk I
     let f : A →+* (T ⧸ I) := q.comp Algebra.TensorProduct.includeLeftRingHom
     let g : A →+* (T ⧸ I) := q.comp (Algebra.TensorProduct.includeRight :
