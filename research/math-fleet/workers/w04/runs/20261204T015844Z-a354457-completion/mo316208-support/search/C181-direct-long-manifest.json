@@ -1,0 +1,45 @@
+{
+  "model": {
+    "C": 181,
+    "mandatory_centers": 40,
+    "high_high": 5541,
+    "long_forward": 647,
+    "long_reverse": 812,
+    "doubled_pole_range": [
+      -36,
+      242
+    ],
+    "pole_equations": 241,
+    "maximum_common_denominator_bits": 25,
+    "max_terms": 91,
+    "unviable_pruned_per_pass": [
+      5837,
+      547,
+      4,
+      0
+    ],
+    "degree_only": false,
+    "full_only": false,
+    "source": 143,
+    "sink": "floating",
+    "max_optional_each_direction": 13,
+    "maximum_optional_low": 38,
+    "seed": 910,
+    "seconds": 420,
+    "threads": 3
+  },
+  "source_sha256": "ddcfc1f98ed7e3dba9ccc98f4d6a4650103a6cbf7b43dd9d248e3868302f7562",
+  "checkpoint_commit": "302e8759166e292496f59bc82d2e23027ff908be",
+  "input_trace_sha256": "2204edb3362d8b88535cd54b8774239ae3b64a29206061f620c4fb7254f3437a",
+  "frozen_prefix": "104-shift of C77 row9; retain whole P bulk, F(82,26), R(87,23) and one odd F(u,1)",
+  "interface": {
+    "source": 143,
+    "sink": "single free unselected outgoing high slot, distinct from source",
+    "eligible_optional_low_labels": "even 2 through 38, fixed directional slots excluded, forward2 reserved for mandatory F(u,1)",
+    "required_hh_count": "100 minus the number of optional longs in each direction",
+    "objective": "selected HH plus number of optional forwards"
+  },
+  "coefficients": "Multiply each rational residue by 2. For H(a,b), T=a+b has 1/(b-a). For F(u,l), T=2(u+l) has +1/l and T=2(u-l) has -1/l. Reverse has opposite signs. The fixed prefix and each eligible mandatory F have zero residues individually.",
+  "domain_filter": "Check all candidate endpoints then repeatedly eliminate flags lacking support modulo a prime power at one of their poles. Group only physically conflicting high-pair orientations or the one-in/one-out possibilities at the same low label.",
+  "independent_postcheck": "Recompute Fraction pole_table and run directed-cycle scan on cap plus 100 fixed packets at every acyclic incumbent; whole-root acceptance additionally requires independent infinite-tail check, lower forests, 48 orbits and kernel check."
+}

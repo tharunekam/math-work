@@ -1,0 +1,48 @@
+{
+  "owner_commit": "302e8759166e292496f59bc82d2e23027ff908be",
+  "sources": {
+    "owner_core": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-0123/ObjectiveCore.lean",
+      "sha256": "b8fe4b456c4750c762f24754086f604ff6f87db3585a0ba72e274cb3f622bd26",
+      "git_blob": "b53f2b6ecfc9b0195debb3ea817f875d85475a2b"
+    },
+    "owner_objective": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-0123-supplement/Objective48.lean",
+      "sha256": "cdf35214a1554e3b68c94271cc5d3bca2796f4ba216badf0b6a8d94874d8f65b",
+      "git_blob": "a39fa085d97b62b4a08f919c3988638252dbd3d0"
+    },
+    "owner_official": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-0123-supplement/S_mo_316208.lean",
+      "sha256": "5a6804f9fea29d0912b76be62cf5b75b6098d57eb7e1e5e494dbb4cd7f35c166",
+      "git_blob": "ccbeb62b02bc08dac572c0ae55fe2260a2d369db"
+    },
+    "owner_raw": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-0123-supplement/Raw48.lean",
+      "sha256": "27c9ba6e3c78014b8288eb2dfde0cf70cd6af31804f4f5ceeee7fd513ccb71c4",
+      "git_blob": "dbbb286da57b555bbfaa222353f4d622877d552e"
+    },
+    "registered": {
+      "path": "input/registered-statement.lean",
+      "sha256": "5a6804f9fea29d0912b76be62cf5b75b6098d57eb7e1e5e494dbb4cd7f35c166",
+      "git_blob": "ccbeb62b02bc08dac572c0ae55fe2260a2d369db"
+    },
+    "prefix": {
+      "path": "Prefix258.lean",
+      "sha256": "c481fead4c0456f2860e1f51eb4fbbcf2b6e43ee4047e93da7f42493b6d9c1b7",
+      "git_blob": "feac8a601eb99d744d669e553c7b99017056fae7"
+    }
+  },
+  "matching_adjSum_body": "defadjSum(l:ListNat):Rat:=(List.zipWith(funxy:Nat=>1/((x:Rat)^2-(y:Rat)^2))ll.tail).sum",
+  "matching_full_NaturalWitness": true,
+  "owner_existing_naturalSum_eq_official_proof": "rfl",
+  "bridge_bounds": "n<258 implies n\u2264257 by omega",
+  "importable_guard_sha256": "4b1fc6c5bd3943420190d3dc415fb02e5b6ea8d88fc381ee83ced67e349a10fc",
+  "guard_module": "PrefixObjectiveGuard.lean",
+  "guard_checks": [
+    "prefix adjSum to owner naturalSum by rfl",
+    "prefix adjSum to official adjSum by rfl",
+    "NaturalWitness iff whole new witness predicate by Iff.rfl",
+    "finite_8_257 discharges owner and registered prefix premises"
+  ],
+  "scope": "Source-level review only. The guard itself has not been elaborated here. Kernel receipts must be obtained for the final compiled module and combined imports."
+}
