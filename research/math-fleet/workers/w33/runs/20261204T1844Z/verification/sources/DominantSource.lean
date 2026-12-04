@@ -80,7 +80,8 @@ theorem transitive_dominant_iff (h x y z u v w t : Bool) :
       x = (!h) ∧ y = h ∧ u = false ∧ v = true ∧ w = true ∧ t = true := by
   constructor
   · exact transitive_exact_table h x y z u v w t
-  · rintro ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · rintro ⟨hx, hy, hu, hv, hw, ht⟩
+    rw [hx, hy, hu, hv, hw, ht]
     cases h <;> cases z <;> decide +kernel
 
 def cyclicLowerCheck (h x y u v w t : Bool) : Bool :=
@@ -102,6 +103,7 @@ def sourceCyclic (h x y : Bool) : Prop :=
 
 theorem sourceCyclic_iff (h x y : Bool) :
     sourceCyclic h x y ↔ x = (!h) ∧ y = h := by
+  unfold sourceCyclic
   cases h <;> cases x <;> cases y <;> decide +kernel
 
 def dominantCheck (lowerCyclic h x y z u v w t : Bool) : Bool :=

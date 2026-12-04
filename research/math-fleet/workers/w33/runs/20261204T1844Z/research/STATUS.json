@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T19:45:43.306263+00:00",
+  "recorded_at_utc": "2026-12-04T19:58:29.634003+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -15,7 +15,7 @@
     {
       "kind": "finite_witness",
       "result": "A square-free Q6 encoding with 73 antipodal increasing paths; optimum is not established.",
-      "verification": "Encoded mask, face exclusion, and73path count verified in Lean4.33.1 with permitted axioms; full SimpleGraph/Walk bridge awaiting compile."
+      "verification": "Run47411704870 GraphWitness6.lean fully compiled with exit0 and13allowed-axiom audits. It proves an actual C4-free subgraph of Q6 and73distinct supports of simple antipodal paths of length6. No extremal optimum or asymptotic root theorem is claimed."
     },
     {
       "kind": "disproved_route",
@@ -35,7 +35,7 @@
     {
       "kind": "geodesic_rate_derivation",
       "result": "The unrestricted joint cycle/cut derivation gives limsup (M(n)/n!)^(1/n) <= (560239/1920672)^(1/3), approximately0.6631931691. M(n) counts maximal increasing antipodal path families in square-free cubes.",
-      "verification": "Ordinary graph-counting proof independently reviewed; exact earlier-defect coefficients retained, no regularity assumption. Tournament/Jensen/finite-error/scalar and187graph charging checks passed. General graph-counting and asymptotic Lean formalization incomplete. New scalar certificates prepared. No literature-novelty or improved edge-density claim."
+      "verification": "Ordinary graph-counting proof independently reviewed; exact earlier-defect coefficients retained, no regularity assumption. Tournament/Jensen/finite-error/scalar and187graph charging checks passed. All7JointScalar polynomial obligations kernel checked inrun47411704870. General graph-counting/asymptotic Lean formalization incomplete. No novelty or improved edge-density claim."
     },
     {
       "kind": "verified_scalar_and_bridge",
@@ -56,6 +56,16 @@
       "kind": "restricted_product_quantitative_closure",
       "result": "Iterated parity-layer products from a fixed seed have density surplus O(1/n), and D=O(2^n n) above density one half.",
       "verification": "Exact degree-surplus and defect accounting independently reviewed; restricted construction only, no Lean formalization claimed."
+    },
+    {
+      "kind": "general_star_interface_verified",
+      "result": "The exact C4-free star-replacement criterion and edge-count/cardinality equivalences are verified for arbitrary finite simple graphs.",
+      "verification": "Run47411704870 StarReplacement.lean exit0; all8requested declarations have only allowed axioms. The specific124-edge witness and energy extension have remaining elaboration fixes queued."
+    },
+    {
+      "kind": "restricted_half_rate_theorems",
+      "result": "Maximum antipodal geodesic rate is at most one half for sublinear count-invariant coordinate-class models, and for odd-face graphs or graphs with the stated subquadratic even-face controls.",
+      "verification": "Ordinary finite matrix and counting proofs reviewed within this run. Signed-cube ingredient credited to Huang2019. No Lean formalization or reduction of arbitrary square-free graphs to these classes is claimed."
     }
   ],
   "verifier": {
@@ -63,7 +73,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run5 source-scalar certificate checked; graph elaboration fixes, isolated star helper, energy identity, dominant-source table, and joint scalar queued.",
+    "status": "Run6 verified full73-path graph theorem, general star interface, and7joint scalar certificates. Only three remaining failed-source fixes are queued.",
     "official_checked": false,
     "attempts": [
       {
@@ -135,13 +145,29 @@
         "allowed_axiom_audits": 3,
         "artifact_sha256": "1147af5aea157747164acc2d3fb1d7dc6e03f69f0b1578ec05089bdfc6d0ba79",
         "receipt": "receipts/run-47410118054/result.json"
+      },
+      {
+        "run_id": 47411704870,
+        "commit": "5fd5742831f71ea36b0a7292da09dab0725c53e7",
+        "status": "exploratory_compile_failed",
+        "compile_exit_codes": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "allowed_axiom_audits": 28,
+        "artifact_sha256": "c48aba0ccef648c717ec0f6d39543498c240ff06214ec7403027a3c23154356a",
+        "receipt": "receipts/run-47411704870/result.json"
       }
     ],
     "active_run": null
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {
-    "operations_lease_last_write": "eaa2e0683a3fb7213f58bc9f97fe3c915fc5aa53",
+    "operations_lease_last_write": "7ebc1f260ad29c9b1410c4fb2754a15e1be28a36",
     "site_exact_registration": true,
     "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active."
   }

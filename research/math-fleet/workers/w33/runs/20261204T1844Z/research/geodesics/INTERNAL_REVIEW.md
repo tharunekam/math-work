@@ -73,3 +73,20 @@ The resulting ordinary rate is approximately0.6631931691. Separate
 JointScalar.lean obligations certify only its polynomial identities and
 scalar estimates; arbitrary graph-counting and asymptotic bridges remain
 unformalized. This remains a research result, not a solution of Erdős86.
+
+## Two broader restricted half-rate theorems
+
+The root reviewed the exact count-invariance definition, matching
+macrosteps, symmetric-part exponential estimate, the sole terminal
+coefficient, factorial normalization, sublinear-class limit, and
+starting-pair class splitting in COUNT_INVARIANT_HALF_BARRIER.md.
+No approximation of arbitrary graphs by these models is supplied.
+
+The root derived ODD_FACE_SPECTRAL_HALF_BARRIER.md; the independent
+geodesics agent then checked the distance-two cancellation and row sums,
+unsigned rank norm/product, reciprocal-rank sum bound4, both PSD block
+bounds, cap2 for exceptional ranks, and the averaged bulk/endcap limit.
+The global even-face condition is uniform over antipodal pairs; the
+averaged-rank condition is explicitly relative to a chosen pair.
+The classical signed ingredient is credited to Huang2019, whose primary
+paper the root read. These are ordinary proofs pending Lean formalization.

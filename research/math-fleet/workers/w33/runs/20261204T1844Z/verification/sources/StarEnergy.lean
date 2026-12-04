@@ -211,8 +211,10 @@ lemma degree_change_off_center (G : SimpleGraph V) (v : V) (S : Finset V)
     (SimpleGraph.mem_neighborFinset G x v).trans (G.adj_comm x v)
   have hR := hsplit (R.neighborFinset x)
   have hG := hsplit (G.neighborFinset x)
-  rw [SimpleGraph.card_neighborFinset_eq_degree, herase, hmemR] at hR
-  rw [SimpleGraph.card_neighborFinset_eq_degree, hmemG] at hG
+  rw [SimpleGraph.card_neighborFinset_eq_degree, herase] at hR
+  simp only [hmemR] at hR
+  rw [SimpleGraph.card_neighborFinset_eq_degree] at hG
+  simp only [hmemG] at hG
   omega
 
 lemma degree_square_change (G : SimpleGraph V) (v : V) (S : Finset V)
@@ -249,16 +251,16 @@ theorem degreeEnergy_replaceStar (G : SimpleGraph V) (v : V) (S : Finset V)
   let D : ℤ := (S.card : ℤ) ^ 2 - (G.degree v : ℤ) ^ 2
   calc
     degreeEnergy (replaceStar G v (S : Set V) hv) - degreeEnergy G =
-        ∑ x : V, (if x = v then D else 0) +
+        ∑ x : V, ((if x = v then D else 0) +
           (if x ∈ A then 2 * (G.degree x : ℤ) + 1 else 0) +
-          (if x ∈ B then 1 - 2 * (G.degree x : ℤ) else 0) := by
+          (if x ∈ B then 1 - 2 * (G.degree x : ℤ) else 0)) := by
       unfold degreeEnergy
       rw [← Finset.sum_sub_distrib]
       apply Finset.sum_congr rfl
       intro x hx
       exact degree_square_change G v S hv x
-    _ = D + (∑ x ∈ A, 2 * (G.degree x : ℤ) + 1) +
-        (∑ x ∈ B, 1 - 2 * (G.degree x : ℤ)) := by
+    _ = D + (∑ x ∈ A, (2 * (G.degree x : ℤ) + 1)) +
+        (∑ x ∈ B, (1 - 2 * (G.degree x : ℤ))) := by
       rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
         sum_indicator A, sum_indicator B]
       simp

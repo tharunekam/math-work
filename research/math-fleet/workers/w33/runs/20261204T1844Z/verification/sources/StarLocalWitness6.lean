@@ -340,9 +340,10 @@ lemma selectedVertices_represent {n : ℕ} (v : Fin n → Bool)
     exact (Finset.mem_filter.mp hi).2
   · intro hx
     obtain ⟨i, hi⟩ := OMA.R_Erdos86_erdos_86_R2.hypercube_adj_iff_exists_flip.mp (hS x hx)
-    refine Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, ?_⟩, hi.symm⟩
+    have hi' : x = MathFleet.W33.CubeBridge.flip v i := hi
+    refine Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, ?_⟩, hi'.symm⟩
     change MathFleet.W33.CubeBridge.flip v i ∈ S
-    rwa [← hi]
+    exact hi' ▸ hx
 
 section Counting
 
