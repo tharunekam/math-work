@@ -50,16 +50,24 @@ def state_key(state):
     return tuple(ps),v,n
 
 
-def grouped(trees, limit, packed, research, cached):
-    raw, stats = emit(trees,limit)
+def grouped(trees, limit, packed, research, cached, shared=False, starts=None):
+    starts=starts or {}
+    raw, stats = emit(trees,limit,starts)
     assert raw.decode().startswith(HEADER)
     body = raw.decode()[len(HEADER):]
     header = PROOF_HEADER.replace("childrenFused isComposite","childrenFusedBounded isComposite")
     header = header.replace("childrenFused_eq isComposite", "childrenFusedBounded_eq isComposite")
     if cached:
-        header=header.replace("private def L := leafOKLinearDirect isComposite","private def L := leafOKLinearTable")
+        header=header.replace("private def L := leafOKLinearDirect isComposite","private def L := ShortPureTable.leafOKLinearTable")
         header=header.replace("(leafOKLinearDirect_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) sm)",
-                              "(leafOKLinearTable_sound sm)")
+                              "(ShortPureTable.leafOKLinearTable_sound sm)")
+    if shared:
+        if not cached:
+            raise ValueError("The combined cache needs the short-oracle pure table")
+        header=header.replace("private def L := ShortPureTable.leafOKLinearTable",
+                              "private def L := SharedPrice.hotPureLeaf")
+        header=header.replace("(ShortPureTable.leafOKLinearTable_sound sm)",
+                              "(SharedPrice.hotPureLeaf_sound sm)")
     if not research:
         header="\n".join(line for line in header.splitlines() if not line.startswith("#print"))+"\n"
     if packed:header+=PACKED
@@ -80,6 +88,11 @@ def grouped(trees, limit, packed, research, cached):
                 assert match is not None,literal
                 ps=tuple(map(int,filter(None,match[1].split(","))))
                 actual=(ps,int(match[2]),int(match[3])); i=indices[tag][actual]
+                if i==starts.get(tree.label,0):
+                    assert alias == tag+"1" and i!=0
+                    aliases[tag][i]=alias
+                    rendered.append(line)
+                    continue
                 j=parents[tag][i]; parent=state_key(tree.states[j]); delta=actual[1]-parent[1]
                 r=ps[0];cost=(r+1)//(2**delta);remaining=[]
                 for q in parent[0]:
@@ -102,32 +115,49 @@ def grouped(trees, limit, packed, research, cached):
         rendered.append(line)
         if research and group and (counts["groups"]-1)%8==0:rendered.append("#print axioms "+group[1])
         if research and split and (counts["splits"]-1)%8==0:rendered.append("#print axioms "+split[1])
-        if line.startswith("theorem ") and "_initial_absent" in line:
+        if line.startswith("theorem ") and "_absent" in line:
             name=line.split()[1];roots.append(name)
             if research:rendered.append("#print axioms "+name)
-    assert roots == [ROOTS[t.label][2] for t in trees]
-    assert counts["opcodes"]+counts["splits"] == sum(len(t.code) for t in trees)
+    assert roots == [ROOTS[t.label][2] if not starts.get(t.label,0) else
+        f'{t.label}_child{t.states[starts[t.label]][0][0]}_absent' for t in trees]
+    assert counts["opcodes"]+counts["splits"] == sum(t.tails[starts.get(t.label,0)]-starts.get(t.label,0) for t in trees)
     assert largest<=limit
     return header+"\n".join(rendered)+"\n", dict(grouping=stats["roots"],**counts,
         maximum_forest=largest,original_forest_sha256=stats["sha256"],
-        input_programs={t.label:{"sha256":t.digest,"nodes":len(t.code)} for t in trees},
+        input_programs={t.label:{"sha256":t.digest,"full_nodes":len(t.code),
+            "slice":[starts.get(t.label,0),t.tails[starts.get(t.label,0)]],
+            "slice_sha256":asm.common.sha(t.code[starts.get(t.label,0):t.tails[starts.get(t.label,0)]]),
+            "nodes":t.tails[starts.get(t.label,0)]-starts.get(t.label,0)} for t in trees},
         packed=packed,all_encoded_opcodes_roundtripped=packed,all_state_reconstructions_checked=True)
 
 
-def assemble(trees, limit, packed, research, cached):
+def assemble(trees, limit, packed, research, cached, shared=False, starts=None):
     pieces=["import Mathlib\n\nopen scoped BigOperators\n\n" if research else asm.exact_header()]
     records=[]
     names=asm.KERNEL_COMPONENTS+asm.DIRECT+asm.FUSED_DISPATCH+[asm.C+"CertificateBoundedChoices.lean"]
-    if cached:names+=[asm.C+"LinearPureTable.lean"]
+    if cached:names+=[asm.C+"ShortPureTable.lean"]
+    if shared:names+=[asm.C+"CertificateSharedPrice.lean",asm.C+"SharedPriceBands100.lean"]
     if not research:names+=asm.ROOT_INITIAL
     for name in names:
         text, record=asm.source_component(name,probe=False,fast=True)
-        if cached and name==asm.C+"LinearPureTable.lean":
-            text=text.replace("W20CompositeOracle","W20ShortFactorDispatch")
-            record["specialization"]="All concrete table identities are obligations for the short proper-factor oracle."
-            record["selected_sha256"]=asm.common.sha(text.encode())
+        if cached and name==asm.C+"ShortPureTable.lean":
+            record["specialization"]="All nine prices were independently recomputed using the short proper-factor dispatcher. Each entry is an ordinary closed kernel obligation."
+            if research:
+                text += "\n#print axioms FleetCertificate.ShortPureTable.roundedPure_eq_concretePureTable\n"
+                text += "#print axioms FleetCertificate.ShortPureTable.leafOKLinearTable_sound\n"
+        if shared and name==asm.C+"SharedPriceBands100.lean":
+            supplement, extra_record=asm.source_component(asm.C+"SharedPurePrice.lean",probe=False,fast=True)
+            close="end FleetCertificate.SharedPrice"
+            assert text.rstrip().endswith(close)
+            text=text.rstrip()[:-len(close)]+supplement[supplement.index("def hotPureLeaf"):]
+            record["combined_component"]=extra_record
+            record["assembled_together_sha256"]=asm.common.sha(text.encode())
+            if research:
+                text+="\n#print axioms FleetCertificate.SharedPrice.hotTable_valid\n"
+                text+="#print axioms FleetCertificate.SharedPrice.hotPureLeaf_eq\n"
+                text+="#print axioms FleetCertificate.SharedPrice.hotPureLeaf_sound\n"
         records.append(record);pieces.append(asm.section(text))
-    plan, data=grouped(trees,limit,packed,research,cached)
+    plan, data=grouped(trees,limit,packed,research,cached,shared,starts)
     pieces.append(asm.section(plan))
     if not research:
         n="FleetCertificate.ForestChunks."
@@ -137,7 +167,7 @@ def assemble(trees, limit, packed, research, cached):
         generated_at_utc=datetime.now(timezone.utc).isoformat(),root_labels=[t.label for t in trees],
         components=records,plan=data,source_bytes=len(source.encode()),source_sha256=asm.common.sha(source.encode()),
         choice_filter="childrenFusedBounded",bounded_equality_receipt="47301493922",
-        oracle="W20ShortFactorDispatch.isComposite",cached_pure=cached,
+        oracle="W20ShortFactorDispatch.isComposite",cached_pure=cached,shared_price_bands=100 if shared else 0,
         target=asm.common.TARGET_ID,checker_commit=asm.common.CHECKER_COMMIT,
         formal_commit=asm.common.FORMAL_COMMIT,kernel_accepted=False,exact_target_acceptance=False)
     if not research:
@@ -153,19 +183,29 @@ def main():
     ap.add_argument("--limit",type=int)
     ap.add_argument("--packed",action="store_true")
     ap.add_argument("--cached-pure",action="store_true")
+    ap.add_argument("--shared-prices",action="store_true")
+    ap.add_argument("--child751",action="store_true")
     ap.add_argument("--output",type=Path)
     args=ap.parse_args();research=args.root!="both"
     if args.limit is None:
         args.limit=256 if args.packed or args.root=="no281" else (384 if research else 512)
     if args.limit < 1:
         raise ValueError("The group limit must be a positive integer")
+    if args.child751 and args.root!="no281":raise ValueError("Choose the no281 root for child 751")
     labels=list(ROOTS) if not research else [args.root]
     trees=[LinearTree(label) for label in labels]
-    source,m=assemble(trees,args.limit,args.packed,research,args.cached_pure)
+    starts={"no281":1} if args.child751 else None
+    if starts:
+        tree=trees[0]
+        assert tree.kids[0][0]==1 and tree.tails[1]==594
+        assert state_key(tree.states[1])==((751,3,3,3,3,31,127),31,752)
+    source,m=assemble(trees,args.limit,args.packed,research,args.cached_pure,args.shared_prices,starts)
     if m["source_bytes"] > asm.common.LIMIT:
         raise ValueError(f"Source requires {m['source_bytes']} bytes. Increase the group limit or use --packed.")
     kind="packed" if args.packed else "literal"
     variant=f"{args.root}-grouped-bounded-{kind}-{args.limit}"+("-cached" if args.cached_pure else "")
+    if args.shared_prices: variant+="-shared100"
+    if args.child751: variant+="-child751"
     base=asm.ROOT.parent/"verifier-w20" if research else asm.ROOT/"assembled"
     dest=args.output or base/variant;dest.mkdir(parents=True,exist_ok=True)
     (dest/("probe.lean" if research else "proof.lean")).write_text(source)
@@ -175,7 +215,7 @@ def main():
         req=json.loads((template/"probe_request.json").read_text())
         req.update(source_sha256=m["source_sha256"],timeout_seconds=1800,helper_sources=[
             {"file":r["file"],"bytes":r["raw_bytes"],"sha256":r["raw_sha256"]} for r in m["components"]],
-            purpose=f"Research kernel check of full root {args.root}, {len(trees[0].code)} nodes, group limit {args.limit}.")
+            purpose=f"Research kernel check of {args.root}, slice {m['plan']['input_programs'][args.root]['slice']}, group limit {args.limit}.")
         (dest/"probe_request.json").write_text(json.dumps(req,indent=2)+"\n")
         for f in ("driver.py","probe_driver.py","elan-init.sh"):shutil.copyfile(template/f,dest/f)
     print(json.dumps(dict(directory=str(dest),bytes=m["source_bytes"],sha256=m["source_sha256"],
