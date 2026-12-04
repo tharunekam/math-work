@@ -1,0 +1,1675 @@
+﻿2026-12-03T20:55:15.5573878Z Current runner version: '2.338.2'
+2026-12-03T20:55:15.5596247Z ##[group]Runner Image Provisioner
+2026-12-03T20:55:15.5596945Z Hosted Compute Agent
+2026-12-03T20:55:15.5597737Z Version: 20261111.635
+2026-12-03T20:55:15.5598277Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T20:55:15.5598966Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T20:55:15.5599533Z Worker ID: {743fe988-6915-4450-bc14-3d69b609c57f}
+2026-12-03T20:55:15.5600096Z Region: westus2
+2026-12-03T20:55:15.5600602Z Cloud: Azure
+2026-12-03T20:55:15.5601047Z ##[endgroup]
+2026-12-03T20:55:15.5602198Z ##[group]Operating System
+2026-12-03T20:55:15.5602773Z Ubuntu
+2026-12-03T20:55:15.5603206Z 26.04.1
+2026-12-03T20:55:15.5603651Z LTS
+2026-12-03T20:55:15.5604094Z ##[endgroup]
+2026-12-03T20:55:15.5604603Z ##[group]Runner Image
+2026-12-03T20:55:15.5605161Z Image: ubuntu-26.04
+2026-12-03T20:55:15.5605635Z Version: 20261129.15.1
+2026-12-03T20:55:15.5606703Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T20:55:15.5608066Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T20:55:15.5608905Z ##[endgroup]
+2026-12-03T20:55:15.5610020Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T20:55:15.5611731Z Actions: write
+2026-12-03T20:55:15.5612275Z Contents: write
+2026-12-03T20:55:15.5612793Z Issues: write
+2026-12-03T20:55:15.5613267Z Metadata: read
+2026-12-03T20:55:15.5613738Z PullRequests: write
+2026-12-03T20:55:15.5614249Z ##[endgroup]
+2026-12-03T20:55:15.5615954Z Secret source: Actions
+2026-12-03T20:55:15.5616787Z Cache mode: write
+2026-12-03T20:55:15.5617918Z Prepare workflow directory
+2026-12-03T20:55:15.5929794Z Prepare all required actions
+2026-12-03T20:55:15.5986751Z Getting action download info
+2026-12-03T20:55:15.9138728Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T20:55:16.0822314Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-03T20:55:16.5864871Z Complete job name: batch (0)
+2026-12-03T20:55:16.6557780Z ##[group]Run actions/checkout@v4
+2026-12-03T20:55:16.6558485Z with:
+2026-12-03T20:55:16.6558826Z   ref: main
+2026-12-03T20:55:16.6559170Z   fetch-depth: 1
+2026-12-03T20:55:16.6559541Z   persist-credentials: false
+2026-12-03T20:55:16.6559969Z   sparse-checkout: tools
+data
+.github
+
+2026-12-03T20:55:16.6560441Z   repository: lefttosolve2/open-math-agents
+2026-12-03T20:55:16.6563591Z   token: ***
+2026-12-03T20:55:16.6563942Z   ssh-strict: true
+2026-12-03T20:55:16.6564302Z   ssh-user: git
+2026-12-03T20:55:16.6564641Z   clean: true
+2026-12-03T20:55:16.6565002Z   sparse-checkout-cone-mode: true
+2026-12-03T20:55:16.6565421Z   fetch-tags: false
+2026-12-03T20:55:16.6565786Z   show-progress: true
+2026-12-03T20:55:16.6566144Z   lfs: false
+2026-12-03T20:55:16.6566483Z   submodules: false
+2026-12-03T20:55:16.6566840Z   set-safe-directory: true
+2026-12-03T20:55:16.6567290Z   allow-unsafe-pr-checkout: false
+2026-12-03T20:55:16.6567983Z env:
+2026-12-03T20:55:16.6568315Z   ELAN_HOME: /mnt/oma/elan
+2026-12-03T20:55:16.6568732Z   OMA_FC: /mnt/oma/fc
+2026-12-03T20:55:16.6569092Z   BC: /mnt/oma/batch
+2026-12-03T20:55:16.6569440Z   WS: /mnt/oma/ws
+2026-12-03T20:55:16.6569778Z   CHECK_MEM: 6G
+2026-12-03T20:55:16.6570106Z   LANES: 3
+2026-12-03T20:55:16.6570428Z ##[endgroup]
+2026-12-03T20:55:17.4409893Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-03T20:55:17.4411910Z ##[group]Getting Git version info
+2026-12-03T20:55:17.4412924Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-12-03T20:55:17.4657345Z [command]/usr/bin/git version
+2026-12-03T20:55:17.4698349Z git version 2.56.1
+2026-12-03T20:55:17.4715730Z ##[endgroup]
+2026-12-03T20:55:17.4728799Z Temporarily overriding HOME='/home/runner/work/_temp/d72b856c-ceee-4fbd-b235-bf0028cdaf6b' before making global git config changes
+2026-12-03T20:55:17.4731854Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:55:17.4735152Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-12-03T20:55:17.4831462Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-12-03T20:55:17.4836276Z ##[group]Initializing the repository
+2026-12-03T20:55:17.4838774Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-12-03T20:55:17.4927568Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T20:55:17.4930296Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T20:55:17.4932839Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T20:55:17.4934966Z hint: call:
+2026-12-03T20:55:17.4936262Z hint:
+2026-12-03T20:55:17.4937932Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T20:55:17.4939817Z hint:
+2026-12-03T20:55:17.4941601Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T20:55:17.4944489Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T20:55:17.4946771Z hint:
+2026-12-03T20:55:17.4948249Z hint: 	git branch -m <name>
+2026-12-03T20:55:17.4949786Z hint:
+2026-12-03T20:55:17.4951685Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T20:55:17.5019418Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-12-03T20:55:17.5024013Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-03T20:55:17.5153522Z ##[endgroup]
+2026-12-03T20:55:17.5155737Z ##[group]Disabling automatic garbage collection
+2026-12-03T20:55:17.5158033Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T20:55:17.5190546Z ##[endgroup]
+2026-12-03T20:55:17.5192417Z ##[group]Setting up auth
+2026-12-03T20:55:17.5195475Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:55:17.5240512Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:55:17.7434837Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:55:17.7468017Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:55:17.7711734Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:55:17.7743944Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:55:17.7985199Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T20:55:17.8021356Z ##[endgroup]
+2026-12-03T20:55:17.8022935Z ##[group]Fetching the repository
+2026-12-03T20:55:17.8031708Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-03T20:55:20.9460326Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-03T20:55:20.9461515Z  * [new branch]      main       -> origin/main
+2026-12-03T20:55:20.9467171Z ##[endgroup]
+2026-12-03T20:55:20.9467900Z ##[group]Determining the checkout info
+2026-12-03T20:55:20.9472411Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-03T20:55:20.9497254Z   origin/main
+2026-12-03T20:55:20.9501427Z ##[endgroup]
+2026-12-03T20:55:20.9502099Z ##[group]Setting up sparse checkout
+2026-12-03T20:55:20.9506079Z [command]/usr/bin/git sparse-checkout set tools data .github
+2026-12-03T20:55:21.0221000Z ##[endgroup]
+2026-12-03T20:55:21.0221650Z ##[group]Checking out the ref
+2026-12-03T20:55:21.0225394Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-03T20:55:28.6669849Z Updating files:   0% (1/179)
+2026-12-03T20:55:28.6670753Z Updating files:   1% (2/179)
+2026-12-03T20:55:28.6671356Z Updating files:   2% (4/179)
+2026-12-03T20:55:28.6671970Z Updating files:   3% (6/179)
+2026-12-03T20:55:28.6672436Z Updating files:   4% (8/179)
+2026-12-03T20:55:28.6672734Z Updating files:   5% (9/179)
+2026-12-03T20:55:28.6672996Z Updating files:   6% (11/179)
+2026-12-03T20:55:28.6673278Z Updating files:   7% (13/179)
+2026-12-03T20:55:28.6673550Z Updating files:   8% (15/179)
+2026-12-03T20:55:28.6673823Z Updating files:   9% (17/179)
+2026-12-03T20:55:28.6674118Z Updating files:  10% (18/179)
+2026-12-03T20:55:28.6674422Z Updating files:  11% (20/179)
+2026-12-03T20:55:28.6674797Z Updating files:  12% (22/179)
+2026-12-03T20:55:28.6675147Z Updating files:  13% (24/179)
+2026-12-03T20:55:28.6675452Z Updating files:  14% (26/179)
+2026-12-03T20:55:28.6698144Z Updating files:  15% (27/179)
+2026-12-03T20:55:28.6698624Z Updating files:  16% (29/179)
+2026-12-03T20:55:28.6699071Z Updating files:  17% (31/179)
+2026-12-03T20:55:28.6699413Z Updating files:  18% (33/179)
+2026-12-03T20:55:28.6699704Z Updating files:  19% (35/179)
+2026-12-03T20:55:28.6700001Z Updating files:  20% (36/179)
+2026-12-03T20:55:28.6700301Z Updating files:  21% (38/179)
+2026-12-03T20:55:28.6700600Z Updating files:  22% (40/179)
+2026-12-03T20:55:28.6700947Z Updating files:  23% (42/179)
+2026-12-03T20:55:28.6701253Z Updating files:  24% (43/179)
+2026-12-03T20:55:28.6701554Z Updating files:  25% (45/179)
+2026-12-03T20:55:28.6701854Z Updating files:  26% (47/179)
+2026-12-03T20:55:28.6702148Z Updating files:  27% (49/179)
+2026-12-03T20:55:28.6702457Z Updating files:  28% (51/179)
+2026-12-03T20:55:28.6702751Z Updating files:  29% (52/179)
+2026-12-03T20:55:28.6703047Z Updating files:  30% (54/179)
+2026-12-03T20:55:28.6703346Z Updating files:  31% (56/179)
+2026-12-03T20:55:28.6703645Z Updating files:  32% (58/179)
+2026-12-03T20:55:28.6703953Z Updating files:  33% (60/179)
+2026-12-03T20:55:28.6704521Z Updating files:  34% (61/179)
+2026-12-03T20:55:28.6704825Z Updating files:  35% (63/179)
+2026-12-03T20:55:28.6705123Z Updating files:  36% (65/179)
+2026-12-03T20:55:28.6705415Z Updating files:  37% (67/179)
+2026-12-03T20:55:28.6738025Z Updating files:  38% (69/179)
+2026-12-03T20:55:28.6833565Z Updating files:  39% (70/179)
+2026-12-03T20:55:28.6846105Z Updating files:  40% (72/179)
+2026-12-03T20:55:28.7436068Z Updating files:  41% (74/179)
+2026-12-03T20:55:28.7454913Z Updating files:  42% (76/179)
+2026-12-03T20:55:28.7458581Z Updating files:  43% (77/179)
+2026-12-03T20:55:28.7473391Z Updating files:  44% (79/179)
+2026-12-03T20:55:28.7482927Z Updating files:  45% (81/179)
+2026-12-03T20:55:28.7485418Z Updating files:  46% (83/179)
+2026-12-03T20:55:28.7487186Z Updating files:  47% (85/179)
+2026-12-03T20:55:28.7521053Z Updating files:  48% (86/179)
+2026-12-03T20:55:28.7530344Z Updating files:  49% (88/179)
+2026-12-03T20:55:28.7628720Z Updating files:  50% (90/179)
+2026-12-03T20:55:28.7632400Z Updating files:  51% (92/179)
+2026-12-03T20:55:28.7636554Z Updating files:  52% (94/179)
+2026-12-03T20:55:28.7646082Z Updating files:  53% (95/179)
+2026-12-03T20:55:28.7647008Z Updating files:  54% (97/179)
+2026-12-03T20:55:28.7652009Z Updating files:  55% (99/179)
+2026-12-03T20:55:28.7653461Z Updating files:  56% (101/179)
+2026-12-03T20:55:28.7654439Z Updating files:  57% (103/179)
+2026-12-03T20:55:28.7658354Z Updating files:  58% (104/179)
+2026-12-03T20:55:28.7659571Z Updating files:  59% (106/179)
+2026-12-03T20:55:28.7663342Z Updating files:  60% (108/179)
+2026-12-03T20:55:28.7664154Z Updating files:  61% (110/179)
+2026-12-03T20:55:28.7666243Z Updating files:  62% (111/179)
+2026-12-03T20:55:28.7667760Z Updating files:  63% (113/179)
+2026-12-03T20:55:28.7669047Z Updating files:  64% (115/179)
+2026-12-03T20:55:28.7671563Z Updating files:  65% (117/179)
+2026-12-03T20:55:28.7672297Z Updating files:  66% (119/179)
+2026-12-03T20:55:28.7673253Z Updating files:  67% (120/179)
+2026-12-03T20:55:28.7674576Z Updating files:  68% (122/179)
+2026-12-03T20:55:28.7675596Z Updating files:  69% (124/179)
+2026-12-03T20:55:28.7677859Z Updating files:  70% (126/179)
+2026-12-03T20:55:28.7678301Z Updating files:  71% (128/179)
+2026-12-03T20:55:28.7678896Z Updating files:  72% (129/179)
+2026-12-03T20:55:28.7679867Z Updating files:  73% (131/179)
+2026-12-03T20:55:28.7684949Z Updating files:  74% (133/179)
+2026-12-03T20:55:28.7686844Z Updating files:  75% (135/179)
+2026-12-03T20:55:28.7687354Z Updating files:  76% (137/179)
+2026-12-03T20:55:28.7688591Z Updating files:  77% (138/179)
+2026-12-03T20:55:28.7689492Z Updating files:  78% (140/179)
+2026-12-03T20:55:28.7690635Z Updating files:  79% (142/179)
+2026-12-03T20:55:28.7691997Z Updating files:  80% (144/179)
+2026-12-03T20:55:28.7696568Z Updating files:  81% (145/179)
+2026-12-03T20:55:28.7697943Z Updating files:  82% (147/179)
+2026-12-03T20:55:28.7699299Z Updating files:  83% (149/179)
+2026-12-03T20:55:28.7700809Z Updating files:  84% (151/179)
+2026-12-03T20:55:28.7701404Z Updating files:  85% (153/179)
+2026-12-03T20:55:28.7702808Z Updating files:  86% (154/179)
+2026-12-03T20:55:28.7703694Z Updating files:  87% (156/179)
+2026-12-03T20:55:28.7705159Z Updating files:  88% (158/179)
+2026-12-03T20:55:28.7707170Z Updating files:  89% (160/179)
+2026-12-03T20:55:28.7818140Z Updating files:  90% (162/179)
+2026-12-03T20:55:28.7818521Z Updating files:  91% (163/179)
+2026-12-03T20:55:28.7818746Z Updating files:  92% (165/179)
+2026-12-03T20:55:28.7818960Z Updating files:  93% (167/179)
+2026-12-03T20:55:28.7819154Z Updating files:  94% (169/179)
+2026-12-03T20:55:28.7819351Z Updating files:  95% (171/179)
+2026-12-03T20:55:28.7819541Z Updating files:  96% (172/179)
+2026-12-03T20:55:28.7819731Z Updating files:  97% (174/179)
+2026-12-03T20:55:28.7819921Z Updating files:  98% (176/179)
+2026-12-03T20:55:28.7820121Z Updating files:  99% (178/179)
+2026-12-03T20:55:28.7820325Z Updating files: 100% (179/179)
+2026-12-03T20:55:28.7820535Z Updating files: 100% (179/179), done.
+2026-12-03T20:55:28.8273199Z Switched to a new branch 'main'
+2026-12-03T20:55:28.8276164Z branch 'main' set up to track 'origin/main'.
+2026-12-03T20:55:28.8297912Z ##[endgroup]
+2026-12-03T20:55:28.8342134Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T20:55:28.8365133Z 97d0bc6875388482f4c5dfba3b1ebd9d4c984b42
+2026-12-03T20:55:28.8373181Z ##[group]Removing auth
+2026-12-03T20:55:28.8376369Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:55:28.8404458Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:55:28.8736692Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:55:28.8761763Z http.https://github.com/.extraheader
+2026-12-03T20:55:28.8768808Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T20:55:28.8800156Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:55:28.9131927Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:55:28.9163677Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:55:28.9494650Z ##[endgroup]
+2026-12-03T20:55:28.9682811Z ##[group]Run date +%s > "$RUNNER_TEMP/job-start"   # for the restart's time budget (Start the next loop)
+2026-12-03T20:55:28.9683442Z [36;1mdate +%s > "$RUNNER_TEMP/job-start"   # for the restart's time budget (Start the next loop)[0m
+2026-12-03T20:55:28.9683912Z [36;1msudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma[0m
+2026-12-03T20:55:28.9684405Z [36;1mcommand -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }[0m
+2026-12-03T20:55:28.9685172Z [36;1m# Ubuntu 24.04 confines unprivileged user namespaces with AppArmor; bubblewrap needs them[0m
+2026-12-03T20:55:28.9685637Z [36;1msudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true[0m
+2026-12-03T20:55:28.9686128Z [36;1mbwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \[0m
+2026-12-03T20:55:28.9686680Z [36;1m  --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true[0m
+2026-12-03T20:55:28.9687027Z [36;1mmkdir -p "$BC"[0m
+2026-12-03T20:55:28.9720155Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:55:28.9720378Z env:
+2026-12-03T20:55:28.9720546Z   ELAN_HOME: /mnt/oma/elan
+2026-12-03T20:55:28.9720744Z   OMA_FC: /mnt/oma/fc
+2026-12-03T20:55:28.9720919Z   BC: /mnt/oma/batch
+2026-12-03T20:55:28.9721089Z   WS: /mnt/oma/ws
+2026-12-03T20:55:28.9721261Z   CHECK_MEM: 6G
+2026-12-03T20:55:28.9721425Z   LANES: 3
+2026-12-03T20:55:28.9721578Z ##[endgroup]
+2026-12-03T20:55:29.0207250Z ##[group]Run C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+2026-12-03T20:55:29.0208400Z [36;1mC=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')[0m
+2026-12-03T20:55:29.0208819Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-12-03T20:55:29.0209067Z [36;1mgit init -q "$OMA_FC" && cd "$OMA_FC"[0m
+2026-12-03T20:55:29.0209435Z [36;1mgit remote add origin https://github.com/google-deepmind/formal-conjectures[0m
+2026-12-03T20:55:29.0209854Z [36;1mgit fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD[0m
+2026-12-03T20:55:29.0241816Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:55:29.0242032Z env:
+2026-12-03T20:55:29.0242203Z   ELAN_HOME: /mnt/oma/elan
+2026-12-03T20:55:29.0242397Z   OMA_FC: /mnt/oma/fc
+2026-12-03T20:55:29.0242574Z   BC: /mnt/oma/batch
+2026-12-03T20:55:29.0242739Z   WS: /mnt/oma/ws
+2026-12-03T20:55:29.0242906Z   CHECK_MEM: 6G
+2026-12-03T20:55:29.0243123Z   LANES: 3
+2026-12-03T20:55:29.0243282Z ##[endgroup]
+2026-12-03T20:55:29.7740501Z ##[group]Run actions/cache/restore@v4
+2026-12-03T20:55:29.7740740Z with:
+2026-12-03T20:55:29.7740923Z   path: /mnt/oma/elan
+/mnt/oma/fc/.lake
+
+2026-12-03T20:55:29.7741198Z   key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-03T20:55:29.7741472Z   fail-on-cache-miss: true
+2026-12-03T20:55:29.7741679Z   enableCrossOsArchive: false
+2026-12-03T20:55:29.7741881Z   lookup-only: false
+2026-12-03T20:55:29.7742054Z env:
+2026-12-03T20:55:29.7742213Z   ELAN_HOME: /mnt/oma/elan
+2026-12-03T20:55:29.7742396Z   OMA_FC: /mnt/oma/fc
+2026-12-03T20:55:29.7742571Z   BC: /mnt/oma/batch
+2026-12-03T20:55:29.7742737Z   WS: /mnt/oma/ws
+2026-12-03T20:55:29.7742899Z   CHECK_MEM: 6G
+2026-12-03T20:55:29.7743057Z   LANES: 3
+2026-12-03T20:55:29.7743213Z ##[endgroup]
+2026-12-03T20:55:29.8704235Z (node:2314) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T20:55:29.8704999Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T20:55:30.1255073Z Cache hit for: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-03T20:55:30.1343719Z (node:2314) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T20:55:31.4358600Z Received 25165824 of 3317829842 (0.8%), 24.0 MBs/sec
+2026-12-03T20:55:32.4374205Z Received 142606336 of 3317829842 (4.3%), 67.9 MBs/sec
+2026-12-03T20:55:33.4380751Z Received 268435456 of 3317829842 (8.1%), 85.2 MBs/sec
+2026-12-03T20:55:34.4392304Z Received 402653184 of 3317829842 (12.1%), 95.9 MBs/sec
+2026-12-03T20:55:35.4402003Z Received 536870912 of 3317829842 (16.2%), 102.3 MBs/sec
+2026-12-03T20:55:36.4406541Z Received 666894336 of 3317829842 (20.1%), 105.9 MBs/sec
+2026-12-03T20:55:37.4408395Z Received 721420288 of 3317829842 (21.7%), 98.2 MBs/sec
+2026-12-03T20:55:38.4402509Z Received 859832320 of 3317829842 (25.9%), 102.4 MBs/sec
+2026-12-03T20:55:39.4405677Z Received 935329792 of 3317829842 (28.2%), 99.0 MBs/sec
+2026-12-03T20:55:40.4404400Z Received 1040187392 of 3317829842 (31.4%), 99.1 MBs/sec
+2026-12-03T20:55:41.4402969Z Received 1153433600 of 3317829842 (34.8%), 99.9 MBs/sec
+2026-12-03T20:55:42.4406356Z Received 1245708288 of 3317829842 (37.5%), 99.0 MBs/sec
+2026-12-03T20:55:43.4415693Z Received 1342177280 of 3317829842 (40.5%), 98.4 MBs/sec
+2026-12-03T20:55:44.4515012Z Received 1476395008 of 3317829842 (44.5%), 100.5 MBs/sec
+2026-12-03T20:55:45.4490245Z Received 1572864000 of 3317829842 (47.4%), 99.9 MBs/sec
+2026-12-03T20:55:46.4494082Z Received 1686110208 of 3317829842 (50.8%), 100.4 MBs/sec
+2026-12-03T20:55:47.4518705Z Received 1824522240 of 3317829842 (55.0%), 102.3 MBs/sec
+2026-12-03T20:55:48.4495253Z Received 1954545664 of 3317829842 (58.9%), 103.5 MBs/sec
+2026-12-03T20:55:49.4493025Z Received 2067791872 of 3317829842 (62.3%), 103.7 MBs/sec
+2026-12-03T20:55:50.4494908Z Received 2185232384 of 3317829842 (65.9%), 104.1 MBs/sec
+2026-12-03T20:55:51.4499485Z Received 2281701376 of 3317829842 (68.8%), 103.5 MBs/sec
+2026-12-03T20:55:52.4507795Z Received 2386558976 of 3317829842 (71.9%), 103.4 MBs/sec
+2026-12-03T20:55:53.4513183Z Received 2503999488 of 3317829842 (75.5%), 103.7 MBs/sec
+2026-12-03T20:55:54.4513286Z Received 2592079872 of 3317829842 (78.1%), 102.9 MBs/sec
+2026-12-03T20:55:55.4513045Z Received 2696937472 of 3317829842 (81.3%), 102.8 MBs/sec
+2026-12-03T20:55:56.4522924Z Received 2818572288 of 3317829842 (85.0%), 103.3 MBs/sec
+2026-12-03T20:55:57.4523421Z Received 2944401408 of 3317829842 (88.7%), 103.9 MBs/sec
+2026-12-03T20:55:58.4523716Z Received 3032481792 of 3317829842 (91.4%), 103.2 MBs/sec
+2026-12-03T20:55:59.4530833Z Received 3107979264 of 3317829842 (93.7%), 102.1 MBs/sec
+2026-12-03T20:56:00.4539119Z Received 3221225472 of 3317829842 (97.1%), 102.3 MBs/sec
+2026-12-03T20:56:01.2709216Z Received 3317829842 of 3317829842 (100.0%), 102.6 MBs/sec
+2026-12-03T20:56:01.2711841Z Cache Size: ~3164 MB (3317829842 B)
+2026-12-03T20:56:01.2821351Z [command]/usr/bin/tar -xf /home/runner/work/_temp/42621ef2-c3f0-4890-bd9b-8f0a6d58cfe1/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-12-03T20:57:11.2560263Z Cache restored successfully
+2026-12-03T20:57:11.5484008Z Cache restored from key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-03T20:57:11.9130607Z ##[group]Run actions/cache/restore@v4
+2026-12-03T20:57:11.9130871Z with:
+2026-12-03T20:57:11.9131065Z   path: /mnt/oma/fc-pinned-build
+2026-12-03T20:57:11.9131563Z   key: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-03T20:57:11.9132084Z   enableCrossOsArchive: false
+2026-12-03T20:57:11.9132304Z   fail-on-cache-miss: false
+2026-12-03T20:57:11.9132502Z   lookup-only: false
+2026-12-03T20:57:11.9132760Z env:
+2026-12-03T20:57:11.9132982Z   ELAN_HOME: /mnt/oma/elan
+2026-12-03T20:57:11.9133249Z   OMA_FC: /mnt/oma/fc
+2026-12-03T20:57:11.9133476Z   BC: /mnt/oma/batch
+2026-12-03T20:57:11.9133698Z   WS: /mnt/oma/ws
+2026-12-03T20:57:11.9133908Z   CHECK_MEM: 6G
+2026-12-03T20:57:11.9134131Z   LANES: 3
+2026-12-03T20:57:11.9134328Z ##[endgroup]
+2026-12-03T20:57:12.1100013Z (node:2369) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T20:57:12.1101148Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T20:57:12.3733266Z Cache hit for: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-03T20:57:12.3818325Z (node:2369) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T20:57:13.1662754Z Received 991290 of 991290 (100.0%), 1.8 MBs/sec
+2026-12-03T20:57:13.1663575Z Cache Size: ~1 MB (991290 B)
+2026-12-03T20:57:13.1683590Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e0b194e4-2b07-47bf-98e8-09e5bd6a61d3/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-12-03T20:57:13.1984376Z Cache restored successfully
+2026-12-03T20:57:13.2046566Z Cache restored from key: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-03T20:57:13.2626721Z ##[group]Run cp -a /mnt/oma/fc-pinned-build/. "$OMA_FC/.lake/build/"
+2026-12-03T20:57:13.2627156Z [36;1mcp -a /mnt/oma/fc-pinned-build/. "$OMA_FC/.lake/build/"[0m
+2026-12-03T20:57:13.3091042Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:57:13.3091321Z env:
+2026-12-03T20:57:13.3091517Z   ELAN_HOME: /mnt/oma/elan
+2026-12-03T20:57:13.3091735Z   OMA_FC: /mnt/oma/fc
+2026-12-03T20:57:13.3091926Z   BC: /mnt/oma/batch
+2026-12-03T20:57:13.3092110Z   WS: /mnt/oma/ws
+2026-12-03T20:57:13.3092344Z   CHECK_MEM: 6G
+2026-12-03T20:57:13.3092529Z   LANES: 3
+2026-12-03T20:57:13.3092693Z ##[endgroup]
+2026-12-03T20:57:13.3749687Z ##[group]Run git clone -q --filter=blob:none --no-checkout "https://github.com/lefttosolve2/open-math-agents" "$WS"
+2026-12-03T20:57:13.3750680Z [36;1mgit clone -q --filter=blob:none --no-checkout "https://github.com/lefttosolve2/open-math-agents" "$WS"[0m
+2026-12-03T20:57:13.3751420Z [36;1mgit -C "$WS" sparse-checkout set tools data reductions statements[0m
+2026-12-03T20:57:13.3751905Z [36;1mgit -C "$WS" checkout -q main[0m
+2026-12-03T20:57:13.3783326Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:57:13.3783548Z env:
+2026-12-03T20:57:13.3783745Z   ELAN_HOME: /mnt/oma/elan
+2026-12-03T20:57:13.3783949Z   OMA_FC: /mnt/oma/fc
+2026-12-03T20:57:13.3784133Z   BC: /mnt/oma/batch
+2026-12-03T20:57:13.3784308Z   WS: /mnt/oma/ws
+2026-12-03T20:57:13.3784473Z   CHECK_MEM: 6G
+2026-12-03T20:57:13.3784656Z   LANES: 3
+2026-12-03T20:57:13.3784825Z ##[endgroup]
+2026-12-03T21:03:37.0093913Z ##[group]Run set -o pipefail
+2026-12-03T21:03:37.0094215Z [36;1mset -o pipefail[0m
+2026-12-03T21:03:37.0094452Z [36;1mdate +%s > "$RUNNER_TEMP/work-start"[0m
+2026-12-03T21:03:37.0094714Z [36;1mif [[ -n $SITE_RELEASE ]]; then[0m
+2026-12-03T21:03:37.0095159Z [36;1m  bash tools/site_batch.sh --release "$SITE_RELEASE" 2>&1 | tee batch-report.txt   # a maintainer's release, alone[0m
+2026-12-03T21:03:37.0095579Z [36;1melif [[ -n $PR ]]; then[0m
+2026-12-03T21:03:37.0095864Z [36;1m  bash tools/batch_pr.sh "$PR" 2>&1 | tee batch-report.txt[0m
+2026-12-03T21:03:37.0096156Z [36;1melif [[ $DRY_RUN == 1 ]]; then[0m
+2026-12-03T21:03:37.0096543Z [36;1m  bash tools/batch_pr.sh --queue 2>&1 | tee batch-report.txt    # check and report every open batch, once[0m
+2026-12-03T21:03:37.0096967Z [36;1melif [[ $CREDIT_ONLY == 1 ]]; then[0m
+2026-12-03T21:03:37.0097362Z [36;1m  bash tools/batch_pr.sh --sweep 2>&1 | tee batch-report.txt    # held credit that became due, once[0m
+2026-12-03T21:03:37.0097975Z [36;1melse[0m
+2026-12-03T21:03:37.0098225Z [36;1m  BATCH_LOOP_MINUTES=200 BATCH_SHARDS=6 BATCH_SHARD=0 \[0m
+2026-12-03T21:03:37.0098645Z [36;1m    bash tools/batch_pr.sh --loop 2>&1 | tee batch-report.txt   # shard 0 also sweeps[0m
+2026-12-03T21:03:37.0098970Z [36;1mfi[0m
+2026-12-03T21:03:37.0128261Z shell: /usr/bin/bash -e {0}
+2026-12-03T21:03:37.0128490Z env:
+2026-12-03T21:03:37.0128678Z   ELAN_HOME: /mnt/oma/elan
+2026-12-03T21:03:37.0128885Z   OMA_FC: /mnt/oma/fc
+2026-12-03T21:03:37.0129068Z   BC: /mnt/oma/batch
+2026-12-03T21:03:37.0129246Z   WS: /mnt/oma/ws
+2026-12-03T21:03:37.0129430Z   CHECK_MEM: 6G
+2026-12-03T21:03:37.0129602Z   LANES: 3
+2026-12-03T21:03:37.0131902Z   GH_TOKEN: ***
+2026-12-03T21:03:37.0132123Z   REPO: lefttosolve2/open-math-agents
+2026-12-03T21:03:37.0132363Z   PR: 
+2026-12-03T21:03:37.0132531Z   DRY_RUN: 0
+2026-12-03T21:03:37.0132702Z   CREDIT_ONLY: 0
+2026-12-03T21:03:37.0132886Z   SITE_RELEASE: 
+2026-12-03T21:03:37.0133062Z ##[endgroup]
+2026-12-03T21:06:13.3821021Z 21:06:13 #122318 is not titled [batch] ...
+2026-12-03T21:06:13.9633596Z 21:06:13 #122563 is not titled [batch] ...
+2026-12-03T21:06:14.5103225Z 21:06:14 #122702 is not titled [batch] ...
+2026-12-03T21:11:26.2663754Z **Batch #131022, credit sent again** for the 67 files merged in 6044ad9819120a28e4ba64fa441917fbbcb3addd:
+2026-12-03T21:11:26.2664228Z 
+2026-12-03T21:11:26.2664343Z | File | Credit |
+2026-12-03T21:11:26.2664610Z |---|---|
+2026-12-03T21:11:26.2665065Z | `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H2.R41.H1.lean` | github_unavailable |
+2026-12-03T21:11:26.2665808Z | `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R2.H3.R1.H2.R1.H2.R41.H1.lean` | ok |
+2026-12-03T21:11:26.2666508Z | `proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R3.H2.R2.H3.R1.H1.R41.H3.lean` | step_check_unavailable |
+2026-12-03T21:11:26.2667269Z | `proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H1.lean` | step_check_unavailable |
+2026-12-03T21:11:26.2668185Z | `proofs/Erdos661.erdos_661.R1.H1.R1.H1.lean` | github_unavailable |
+2026-12-03T21:11:26.2668627Z | `proofs/oeis-a338885.R1.H2.lean` | github_unavailable |
+2026-12-03T21:11:26.2669145Z | `proofs/opg-fractional-hadwiger.R1.H1.lean` | github_unavailable |
+2026-12-03T21:11:26.2669898Z | `reductions/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R1.lean` | step_check_unavailable |
+2026-12-03T21:11:26.2670407Z | `reductions/Brocard.brocard_conjecture.R2.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2670763Z | `reductions/Erdos647.erdos_647.variants.lim.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2671111Z | `reductions/Kakeya.kakeya_set_conjecture.R3.H1.R1.lean` | ok |
+2026-12-03T21:11:26.2671458Z | `reductions/OeisA160324.conjecture4.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2671793Z | `reductions/OeisA234694.conjecture_1.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2672137Z | `reductions/OeisA2426.conjecture.R1.H2.R1.H1.R1.lean` | ok |
+2026-12-03T21:11:26.2672791Z | `reductions/OeisA2426.conjecture.R1.H2.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2673089Z | `reductions/mo-194216.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2673341Z | `reductions/mo-301581.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2673584Z | `reductions/mse-3219050.R1.H3.R1.lean` | ok |
+2026-12-03T21:11:26.2673844Z | `reductions/oeis-a007053.R1.lean` | ok |
+2026-12-03T21:11:26.2674096Z | `reductions/oeis-a051783.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2674347Z | `reductions/oeis-a054979.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2674602Z | `reductions/oeis-a062854.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2674908Z | `reductions/oeis-a105402.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2675284Z | `reductions/oeis-a136958.R1.H1.R1.lean` | ok |
+2026-12-03T21:11:26.2675623Z | `reductions/oeis-a210642.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2676081Z | `reductions/oeis-a249902.R1.H2.R1.lean` | ok |
+2026-12-03T21:11:26.2676425Z | `reductions/oeis-a386703.R1.H4.R1.lean` | ok |
+2026-12-03T21:11:26.2676880Z | `statements/arxiv-1901.03883.lean` | ok |
+2026-12-03T21:11:26.2677209Z | `statements/arxiv-2005.01272.lean` | ok |
+2026-12-03T21:11:26.2677883Z | `statements/arxiv-2504.10927.lean` | ok |
+2026-12-03T21:11:26.2678385Z | `statements/mo-144325.lean` | ok |
+2026-12-03T21:11:26.2678885Z | `statements/mo-157725.lean` | ok |
+2026-12-03T21:11:26.2679421Z | `statements/mo-190954.lean` | ok |
+2026-12-03T21:11:26.2679871Z | `statements/mo-196154.lean` | ok |
+2026-12-03T21:11:26.2680410Z | `statements/mo-244949.lean` | ok |
+2026-12-03T21:11:26.2680840Z | `statements/mo-262189.lean` | ok |
+2026-12-03T21:11:26.2681320Z | `statements/mo-278309.lean` | ok |
+2026-12-03T21:11:26.2681862Z | `statements/mo-292217.lean` | ok |
+2026-12-03T21:11:26.2693602Z | `statements/mo-319687.lean` | ok |
+2026-12-03T21:11:26.2693944Z | `statements/mo-324203.lean` | ok |
+2026-12-03T21:11:26.2694225Z | `statements/mo-324422.lean` | ok |
+2026-12-03T21:11:26.2694513Z | `statements/mo-419177.lean` | ok |
+2026-12-03T21:11:26.2694807Z | `statements/mo-427961.lean` | ok |
+2026-12-03T21:11:26.2695106Z | `statements/mo-452771.lean` | ok |
+2026-12-03T21:11:26.2695703Z | `statements/mo-470376.lean` | ok |
+2026-12-03T21:11:26.2695990Z | `statements/mo-470827.lean` | ok |
+2026-12-03T21:11:26.2696290Z | `statements/mo-472185.lean` | ok |
+2026-12-03T21:11:26.2696599Z | `statements/mo-508845.lean` | ok |
+2026-12-03T21:11:26.2696820Z | `statements/mo-86876.lean` | ok |
+2026-12-03T21:11:26.2697049Z | `statements/oeis-a051237.lean` | ok |
+2026-12-03T21:11:26.2697290Z | `statements/oeis-a064390.lean` | ok |
+2026-12-03T21:11:26.2697709Z | `statements/oeis-a067348.lean` | ok |
+2026-12-03T21:11:26.2697943Z | `statements/oeis-a095280.lean` | ok |
+2026-12-03T21:11:26.2698184Z | `statements/oeis-a179651.lean` | ok |
+2026-12-03T21:11:26.2698409Z | `statements/oeis-a182167.lean` | ok |
+2026-12-03T21:11:26.2698638Z | `statements/oeis-a185101.lean` | ok |
+2026-12-03T21:11:26.2698857Z | `statements/oeis-a250070.lean` | ok |
+2026-12-03T21:11:26.2699090Z | `statements/oeis-a271672.lean` | ok |
+2026-12-03T21:11:26.2699325Z | `statements/oeis-a271674.lean` | ok |
+2026-12-03T21:11:26.2699551Z | `statements/oeis-a276656.lean` | ok |
+2026-12-03T21:11:26.2699781Z | `statements/oeis-a350000.lean` | ok |
+2026-12-03T21:11:26.2700000Z | `statements/oeis-a353077.lean` | ok |
+2026-12-03T21:11:26.2700231Z | `statements/oeis-a358339.lean` | ok |
+2026-12-03T21:11:26.2700465Z | `statements/oeis-a359061.lean` | ok |
+2026-12-03T21:11:26.2700685Z | `statements/oeis-a371823.lean` | ok |
+2026-12-03T21:11:26.2700903Z | `statements/oeis-a399321.lean` | ok |
+2026-12-03T21:11:26.2701160Z | `statements/wp-rendezvous-problem.lean` | ok |
+2026-12-03T21:11:59.7743016Z **Batch #164601, credit sent again** for the 1 files merged in 71815382369fef15357bea3e4cf45874970f7a23:
+2026-12-03T21:11:59.7743393Z 
+2026-12-03T21:11:59.7743481Z | File | Credit |
+2026-12-03T21:11:59.7743680Z |---|---|
+2026-12-03T21:11:59.7744207Z | `proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R1.H2.R1.H2.lean` | trusted_caller_required |
+2026-12-03T21:13:04.2428719Z **Batch #169805, credit sent again** for the 6 files merged in 72a677aaf8d267f9293179f356000a255c0bab85:
+2026-12-03T21:13:04.2429106Z 
+2026-12-03T21:13:04.2429186Z | File | Credit |
+2026-12-03T21:13:04.2429388Z |---|---|
+2026-12-03T21:13:04.2429574Z | `proofs/oeis-a113917.R1.H1.lean` | ok |
+2026-12-03T21:13:04.2429976Z | `proofs/oeis-a292389.R1.H1.lean` | ok |
+2026-12-03T21:13:04.2430319Z | `proofs/oeis-a339602.R1.H1.lean` | ok |
+2026-12-03T21:13:04.2430750Z | `reductions/oeis-a113917.R1.lean` | credited at merge |
+2026-12-03T21:13:04.2431225Z | `reductions/oeis-a292389.R1.lean` | credited at merge |
+2026-12-03T21:13:04.2431672Z | `reductions/oeis-a339602.R1.lean` | credited at merge |
+2026-12-03T21:14:15.9193118Z **Batch #170013, credit sent again** for the 5 files merged in 348082c6028893b7212a8b88e7da46f2a95447cd:
+2026-12-03T21:14:15.9193511Z 
+2026-12-03T21:14:15.9193601Z | File | Credit |
+2026-12-03T21:14:15.9193786Z |---|---|
+2026-12-03T21:14:15.9194024Z | `proofs/Erdos1206.erdos_1206.parts.ii.R2.H2.lean` | ok |
+2026-12-03T21:14:15.9194715Z | `proofs/Erdos210.erdos_210.variants.green_tao_odd.R1.H2.R1.H2.lean` | step_check_unavailable |
+2026-12-03T21:14:15.9195393Z | `proofs/Erdos813.erdos_813.variants.upper.R2.H1.lean` | ok |
+2026-12-03T21:14:15.9195975Z | `reductions/Erdos1206.erdos_1206.parts.ii.R2.lean` | credited at merge |
+2026-12-03T21:14:15.9196635Z | `reductions/Erdos813.erdos_813.variants.upper.R2.lean` | credited at merge |
+2026-12-03T21:45:20.7130222Z **Batch #170262, credit sent again** for the 94 files merged in a99b78c41ad6e32826948e20716cc765689c7e3b:
+2026-12-03T21:45:20.7130750Z 
+2026-12-03T21:45:20.7130864Z | File | Credit |
+2026-12-03T21:45:20.7131133Z |---|---|
+2026-12-03T21:45:20.7131403Z | `proofs/arxiv-2302.00031.lean` | ok |
+2026-12-03T21:45:20.7131780Z | `proofs/arxiv-2601.00350.lean` | ok |
+2026-12-03T21:45:20.7132164Z | `proofs/arxiv-2608.21507.lean` | credited at merge |
+2026-12-03T21:45:20.7132597Z | `proofs/arxiv-2609.13926.lean` | ok |
+2026-12-03T21:45:20.7132971Z | `proofs/mo-108895.lean` | ok |
+2026-12-03T21:45:20.7133717Z | `proofs/mo-123122.lean` | withheld: statements/mo-123122.lean is flagged |
+2026-12-03T21:45:20.7134238Z | `proofs/mo-134137.lean` | credited at merge |
+2026-12-03T21:45:20.7134618Z | `proofs/mo-146998.lean` | ok |
+2026-12-03T21:45:20.7134913Z | `proofs/mo-158312.lean` | ok |
+2026-12-03T21:45:20.7135244Z | `proofs/mo-160605.lean` | github_unavailable |
+2026-12-03T21:45:20.7135635Z | `proofs/mo-162909.lean` | github_unavailable |
+2026-12-03T21:45:20.7136009Z | `proofs/mo-173347.lean` | github_unavailable |
+2026-12-03T21:45:20.7136370Z | `proofs/mo-178013.lean` | ok |
+2026-12-03T21:45:20.7136705Z | `proofs/mo-182470.lean` | github_unavailable |
+2026-12-03T21:45:20.7137105Z | `proofs/mo-207068.lean` | github_unavailable |
+2026-12-03T21:45:20.7137675Z | `proofs/mo-209502.lean` | github_unavailable |
+2026-12-03T21:45:20.7138036Z | `proofs/mo-232525.lean` | ok |
+2026-12-03T21:45:20.7138257Z | `proofs/mo-235386.lean` | github_unavailable |
+2026-12-03T21:45:20.7138513Z | `proofs/mo-244525.lean` | ok |
+2026-12-03T21:45:20.7138729Z | `proofs/mo-244746.lean` | ok |
+2026-12-03T21:45:20.7138928Z | `proofs/mo-262592.lean` | ok |
+2026-12-03T21:45:20.7139130Z | `proofs/mo-264313.lean` | ok |
+2026-12-03T21:45:20.7139359Z | `proofs/mo-266811.lean` | github_unavailable |
+2026-12-03T21:45:20.7139608Z | `proofs/mo-268478.lean` | ok |
+2026-12-03T21:45:20.7139819Z | `proofs/mo-277491.lean` | github_unavailable |
+2026-12-03T21:45:20.7140060Z | `proofs/mo-282489.lean` | ok |
+2026-12-03T21:45:20.7140266Z | `proofs/mo-284601.lean` | ok |
+2026-12-03T21:45:20.7140465Z | `proofs/mo-287713.lean` | ok |
+2026-12-03T21:45:20.7140666Z | `proofs/mo-291820.lean` | ok |
+2026-12-03T21:45:20.7140859Z | `proofs/mo-302955.lean` | ok |
+2026-12-03T21:45:20.7141054Z | `proofs/mo-313517.lean` | ok |
+2026-12-03T21:45:20.7141253Z | `proofs/mo-326935.lean` | ok |
+2026-12-03T21:45:20.7141469Z | `proofs/mo-330529.lean` | github_unavailable |
+2026-12-03T21:45:20.7141701Z | `proofs/mo-33507.lean` | ok |
+2026-12-03T21:45:20.7142091Z | `proofs/mo-336986.lean` | github_unavailable |
+2026-12-03T21:45:20.7142348Z | `proofs/mo-345080.lean` | github_unavailable |
+2026-12-03T21:45:20.7142612Z | `proofs/mo-347081.lean` | github_unavailable |
+2026-12-03T21:45:20.7142856Z | `proofs/mo-347595.lean` | github_unavailable |
+2026-12-03T21:45:20.7143095Z | `proofs/mo-353411.lean` | github_unavailable |
+2026-12-03T21:45:20.7143335Z | `proofs/mo-357402.lean` | ok |
+2026-12-03T21:45:20.7143563Z | `proofs/mo-36361.lean` | github_unavailable |
+2026-12-03T21:45:20.7143795Z | `proofs/mo-381784.lean` | ok |
+2026-12-03T21:45:20.7144018Z | `proofs/mo-383820.lean` | github_unavailable |
+2026-12-03T21:45:20.7144242Z | `proofs/mo-390637.lean` | ok |
+2026-12-03T21:45:20.7144462Z | `proofs/mo-391043.lean` | github_unavailable |
+2026-12-03T21:45:20.7144703Z | `proofs/mo-400921.lean` | github_unavailable |
+2026-12-03T21:45:20.7144927Z | `proofs/mo-400956.lean` | ok |
+2026-12-03T21:45:20.7145134Z | `proofs/mo-405065.lean` | ok |
+2026-12-03T21:45:20.7145334Z | `proofs/mo-406928.lean` | ok |
+2026-12-03T21:45:20.7145547Z | `proofs/mo-407034.lean` | github_unavailable |
+2026-12-03T21:45:20.7145784Z | `proofs/mo-408196.lean` | ok |
+2026-12-03T21:45:20.7145989Z | `proofs/mo-417174.lean` | ok |
+2026-12-03T21:45:20.7146219Z | `proofs/mo-427699.lean` | github_unavailable |
+2026-12-03T21:45:20.7146451Z | `proofs/mo-443415.lean` | ok |
+2026-12-03T21:45:20.7146653Z | `proofs/mo-448391.lean` | ok |
+2026-12-03T21:45:20.7146883Z | `proofs/mo-448538.lean` | ok |
+2026-12-03T21:45:20.7147100Z | `proofs/mo-449903.lean` | github_unavailable |
+2026-12-03T21:45:20.7147341Z | `proofs/mo-453519.lean` | ok |
+2026-12-03T21:45:20.7147714Z | `proofs/mo-462430.lean` | ok |
+2026-12-03T21:45:20.7147918Z | `proofs/mo-462540.lean` | ok |
+2026-12-03T21:45:20.7148131Z | `proofs/mo-466045.lean` | ok |
+2026-12-03T21:45:20.7148361Z | `proofs/mo-470412.lean` | github_unavailable |
+2026-12-03T21:45:20.7148600Z | `proofs/mo-472302.lean` | ok |
+2026-12-03T21:45:20.7148809Z | `proofs/mo-475033.lean` | ok |
+2026-12-03T21:45:20.7149046Z | `proofs/mo-478578.lean` | github_unavailable |
+2026-12-03T21:45:20.7149428Z | `proofs/mo-478579.lean` | github_unavailable |
+2026-12-03T21:45:20.7149670Z | `proofs/mo-479630.lean` | ok |
+2026-12-03T21:45:20.7149887Z | `proofs/mo-486401.lean` | ok |
+2026-12-03T21:45:20.7150103Z | `proofs/mo-489209.lean` | ok |
+2026-12-03T21:45:20.7150309Z | `proofs/mo-496033.lean` | ok |
+2026-12-03T21:45:20.7150511Z | `proofs/mo-503649.lean` | ok |
+2026-12-03T21:45:20.7150725Z | `proofs/mo-509799.lean` | ok |
+2026-12-03T21:45:20.7150934Z | `proofs/mo-72679.lean` | ok |
+2026-12-03T21:45:20.7151154Z | `proofs/mo-89176.lean` | ok |
+2026-12-03T21:45:20.7151385Z | `proofs/oeis-a097877.lean` | github_unavailable |
+2026-12-03T21:45:20.7151647Z | `proofs/oeis-a143528.lean` | ok |
+2026-12-03T21:45:20.7151899Z | `proofs/oeis-a189888.lean` | credited at merge |
+2026-12-03T21:45:20.7152151Z | `proofs/oeis-a192004.lean` | ok |
+2026-12-03T21:45:20.7152366Z | `proofs/oeis-a255264.lean` | ok |
+2026-12-03T21:45:20.7152590Z | `proofs/oeis-a276796.lean` | ok |
+2026-12-03T21:45:20.7152805Z | `proofs/oeis-a305374.lean` | ok |
+2026-12-03T21:45:20.7153024Z | `proofs/oeis-a305392.lean` | ok |
+2026-12-03T21:45:20.7153235Z | `proofs/oeis-a305394.lean` | ok |
+2026-12-03T21:45:20.7153448Z | `proofs/oeis-a320493.lean` | ok |
+2026-12-03T21:45:20.7153667Z | `proofs/oeis-a320494.lean` | ok |
+2026-12-03T21:45:20.7153900Z | `proofs/oeis-a340530.lean` | credited at merge |
+2026-12-03T21:45:20.7154159Z | `proofs/oeis-a341743.lean` | credited at merge |
+2026-12-03T21:45:20.7154408Z | `proofs/oeis-a348032.lean` | ok |
+2026-12-03T21:45:20.7154619Z | `proofs/oeis-a353195.lean` | ok |
+2026-12-03T21:45:20.7154835Z | `proofs/oeis-a354774.lean` | ok |
+2026-12-03T21:45:20.7155068Z | `proofs/oeis-a358452.lean` | credited at merge |
+2026-12-03T21:45:20.7155306Z | `proofs/oeis-a360657.lean` | ok |
+2026-12-03T21:45:20.7155695Z | `proofs/opg-direct-proof-of-a-theorem-about-compact-funcoids.lean` | github_unavailable |
+2026-12-03T21:45:20.7156444Z | `proofs/wp-sister-beiter-conjecture.lean` | credited at merge |
+2026-12-03T22:09:35.9410760Z **Batch #170286, credit sent again** for the 148 files merged in fcb99a44f59bd4499549decda8ce1967d3fceed3:
+2026-12-03T22:09:35.9411324Z 
+2026-12-03T22:09:35.9411438Z | File | Credit |
+2026-12-03T22:09:35.9411708Z |---|---|
+2026-12-03T22:09:35.9411968Z | `proofs/mo-118819.lean` | ok |
+2026-12-03T22:09:35.9412331Z | `proofs/mo-132743.lean` | github_unavailable |
+2026-12-03T22:09:35.9412693Z | `proofs/mo-134407.lean` | ok |
+2026-12-03T22:09:35.9412943Z | `proofs/mo-138816.lean` | github_unavailable |
+2026-12-03T22:09:35.9413203Z | `proofs/mo-140854.lean` | ok |
+2026-12-03T22:09:35.9413424Z | `proofs/mo-146175.lean` | ok |
+2026-12-03T22:09:35.9413668Z | `proofs/mo-161693.lean` | github_unavailable |
+2026-12-03T22:09:35.9413933Z | `proofs/mo-163438.lean` | github_unavailable |
+2026-12-03T22:09:35.9414212Z | `proofs/mo-178397.lean` | github_unavailable |
+2026-12-03T22:09:35.9414512Z | `proofs/mo-179206.lean` | github_unavailable |
+2026-12-03T22:09:35.9414790Z | `proofs/mo-18722.lean` | ok |
+2026-12-03T22:09:35.9415062Z | `proofs/mo-188359.lean` | ok |
+2026-12-03T22:09:35.9415275Z | `proofs/mo-201289.lean` | ok |
+2026-12-03T22:09:35.9415482Z | `proofs/mo-207547.lean` | ok |
+2026-12-03T22:09:35.9415722Z | `proofs/mo-215294.lean` | ok |
+2026-12-03T22:09:35.9416013Z | `proofs/mo-221874.lean` | ok |
+2026-12-03T22:09:35.9416304Z | `proofs/mo-230383.lean` | ok |
+2026-12-03T22:09:35.9416649Z | `proofs/mo-23126.lean` | github_unavailable |
+2026-12-03T22:09:35.9417010Z | `proofs/mo-237783.lean` | ok |
+2026-12-03T22:09:35.9417342Z | `proofs/mo-238831.lean` | github_unavailable |
+2026-12-03T22:09:35.9417866Z | `proofs/mo-252765.lean` | github_unavailable |
+2026-12-03T22:09:35.9418266Z | `proofs/mo-254834.lean` | github_unavailable |
+2026-12-03T22:09:35.9418748Z | `proofs/mo-259890.lean` | ok |
+2026-12-03T22:09:35.9419215Z | `proofs/mo-278333.lean` | github_unavailable |
+2026-12-03T22:09:35.9419517Z | `proofs/mo-283824.lean` | github_unavailable |
+2026-12-03T22:09:35.9421650Z | `proofs/mo-285694.lean` | github_unavailable |
+2026-12-03T22:09:35.9421955Z | `proofs/mo-288487.lean` | trusted_caller_required |
+2026-12-03T22:09:35.9422232Z | `proofs/mo-294546.lean` | ok |
+2026-12-03T22:09:35.9422453Z | `proofs/mo-300815.lean` | ok |
+2026-12-03T22:09:35.9422660Z | `proofs/mo-302651.lean` | ok |
+2026-12-03T22:09:35.9422864Z | `proofs/mo-306102.lean` | ok |
+2026-12-03T22:09:35.9423098Z | `proofs/mo-326914.lean` | ok |
+2026-12-03T22:09:35.9423307Z | `proofs/mo-330798.lean` | ok |
+2026-12-03T22:09:35.9423508Z | `proofs/mo-334427.lean` | ok |
+2026-12-03T22:09:35.9423737Z | `proofs/mo-34671.lean` | github_unavailable |
+2026-12-03T22:09:35.9423988Z | `proofs/mo-348805.lean` | ok |
+2026-12-03T22:09:35.9424215Z | `proofs/mo-361284.lean` | github_unavailable |
+2026-12-03T22:09:35.9424463Z | `proofs/mo-366734.lean` | ok |
+2026-12-03T22:09:35.9424664Z | `proofs/mo-366842.lean` | ok |
+2026-12-03T22:09:35.9424862Z | `proofs/mo-370461.lean` | ok |
+2026-12-03T22:09:35.9425080Z | `proofs/mo-372702.lean` | ok |
+2026-12-03T22:09:35.9425281Z | `proofs/mo-376176.lean` | ok |
+2026-12-03T22:09:35.9425483Z | `proofs/mo-377012.lean` | ok |
+2026-12-03T22:09:35.9425683Z | `proofs/mo-379540.lean` | ok |
+2026-12-03T22:09:35.9425881Z | `proofs/mo-387041.lean` | ok |
+2026-12-03T22:09:35.9426078Z | `proofs/mo-391284.lean` | ok |
+2026-12-03T22:09:35.9426299Z | `proofs/mo-393757.lean` | github_unavailable |
+2026-12-03T22:09:35.9426531Z | `proofs/mo-395569.lean` | ok |
+2026-12-03T22:09:35.9426863Z | `proofs/mo-402314.lean` | ok |
+2026-12-03T22:09:35.9438947Z | `proofs/mo-402826.lean` | ok |
+2026-12-03T22:09:35.9439275Z | `proofs/mo-404727.lean` | github_unavailable |
+2026-12-03T22:09:35.9439616Z | `proofs/mo-410114.lean` | ok |
+2026-12-03T22:09:35.9439944Z | `proofs/mo-412063.lean` | ok |
+2026-12-03T22:09:35.9440240Z | `proofs/mo-416015.lean` | ok |
+2026-12-03T22:09:35.9440543Z | `proofs/mo-419021.lean` | ok |
+2026-12-03T22:09:35.9440870Z | `proofs/mo-420098.lean` | github_unavailable |
+2026-12-03T22:09:35.9441478Z | `proofs/mo-427559.lean` | ok |
+2026-12-03T22:09:35.9441807Z | `proofs/mo-427687.lean` | ok |
+2026-12-03T22:09:35.9442097Z | `proofs/mo-443344.lean` | ok |
+2026-12-03T22:09:35.9442418Z | `proofs/mo-456246.lean` | github_unavailable |
+2026-12-03T22:09:35.9442785Z | `proofs/mo-461635.lean` | ok |
+2026-12-03T22:09:35.9443110Z | `proofs/mo-470238.lean` | github_unavailable |
+2026-12-03T22:09:35.9443464Z | `proofs/mo-47120.lean` | ok |
+2026-12-03T22:09:35.9443794Z | `proofs/mo-476575.lean` | github_unavailable |
+2026-12-03T22:09:35.9444136Z | `proofs/mo-479276.lean` | ok |
+2026-12-03T22:09:35.9444452Z | `proofs/mo-480717.lean` | ok |
+2026-12-03T22:09:35.9444748Z | `proofs/mo-481782.lean` | ok |
+2026-12-03T22:09:35.9445045Z | `proofs/mo-483878.lean` | ok |
+2026-12-03T22:09:35.9445344Z | `proofs/mo-484259.lean` | ok |
+2026-12-03T22:09:35.9445644Z | `proofs/mo-503898.lean` | ok |
+2026-12-03T22:09:35.9445953Z | `proofs/mo-512200.lean` | ok |
+2026-12-03T22:09:35.9446245Z | `proofs/mo-65529.lean` | ok |
+2026-12-03T22:09:35.9446551Z | `proofs/mo-77410.lean` | ok |
+2026-12-03T22:09:35.9446850Z | `proofs/mo-95849.lean` | ok |
+2026-12-03T22:09:35.9447185Z | `statements/mo-118819.lean` | credited at merge |
+2026-12-03T22:09:35.9447930Z | `statements/mo-132743.lean` | credited at merge |
+2026-12-03T22:09:35.9448307Z | `statements/mo-134407.lean` | credited at merge |
+2026-12-03T22:09:35.9448657Z | `statements/mo-138816.lean` | credited at merge |
+2026-12-03T22:09:35.9448983Z | `statements/mo-140854.lean` | credited at merge |
+2026-12-03T22:09:35.9449250Z | `statements/mo-146175.lean` | credited at merge |
+2026-12-03T22:09:35.9449516Z | `statements/mo-161693.lean` | credited at merge |
+2026-12-03T22:09:35.9449788Z | `statements/mo-163438.lean` | credited at merge |
+2026-12-03T22:09:35.9450057Z | `statements/mo-178397.lean` | credited at merge |
+2026-12-03T22:09:35.9450331Z | `statements/mo-179206.lean` | credited at merge |
+2026-12-03T22:09:35.9450589Z | `statements/mo-18722.lean` | credited at merge |
+2026-12-03T22:09:35.9450859Z | `statements/mo-188359.lean` | credited at merge |
+2026-12-03T22:09:35.9451287Z | `statements/mo-201289.lean` | credited at merge |
+2026-12-03T22:09:35.9451552Z | `statements/mo-207547.lean` | credited at merge |
+2026-12-03T22:09:35.9451806Z | `statements/mo-215294.lean` | credited at merge |
+2026-12-03T22:09:35.9452065Z | `statements/mo-221874.lean` | credited at merge |
+2026-12-03T22:09:35.9452323Z | `statements/mo-230383.lean` | credited at merge |
+2026-12-03T22:09:35.9452581Z | `statements/mo-23126.lean` | credited at merge |
+2026-12-03T22:09:35.9452876Z | `statements/mo-237783.lean` | credited at merge |
+2026-12-03T22:09:35.9453198Z | `statements/mo-238831.lean` | credited at merge |
+2026-12-03T22:09:35.9453540Z | `statements/mo-252765.lean` | credited at merge |
+2026-12-03T22:09:35.9453867Z | `statements/mo-254834.lean` | credited at merge |
+2026-12-03T22:09:35.9454187Z | `statements/mo-259890.lean` | credited at merge |
+2026-12-03T22:09:35.9454534Z | `statements/mo-278333.lean` | credited at merge |
+2026-12-03T22:09:35.9454806Z | `statements/mo-283824.lean` | credited at merge |
+2026-12-03T22:09:35.9455082Z | `statements/mo-285694.lean` | credited at merge |
+2026-12-03T22:09:35.9455341Z | `statements/mo-288487.lean` | credited at merge |
+2026-12-03T22:09:35.9455597Z | `statements/mo-294546.lean` | credited at merge |
+2026-12-03T22:09:35.9455857Z | `statements/mo-300815.lean` | credited at merge |
+2026-12-03T22:09:35.9456109Z | `statements/mo-302651.lean` | credited at merge |
+2026-12-03T22:09:35.9456374Z | `statements/mo-306102.lean` | credited at merge |
+2026-12-03T22:09:35.9456627Z | `statements/mo-326914.lean` | credited at merge |
+2026-12-03T22:09:35.9456878Z | `statements/mo-330798.lean` | credited at merge |
+2026-12-03T22:09:35.9457143Z | `statements/mo-334427.lean` | credited at merge |
+2026-12-03T22:09:35.9457598Z | `statements/mo-34671.lean` | credited at merge |
+2026-12-03T22:09:35.9457878Z | `statements/mo-348805.lean` | credited at merge |
+2026-12-03T22:09:35.9458268Z | `statements/mo-361284.lean` | credited at merge |
+2026-12-03T22:09:35.9458540Z | `statements/mo-366734.lean` | credited at merge |
+2026-12-03T22:09:35.9458795Z | `statements/mo-366842.lean` | credited at merge |
+2026-12-03T22:09:35.9459042Z | `statements/mo-370461.lean` | credited at merge |
+2026-12-03T22:09:35.9459287Z | `statements/mo-372702.lean` | credited at merge |
+2026-12-03T22:09:35.9459546Z | `statements/mo-376176.lean` | credited at merge |
+2026-12-03T22:09:35.9459798Z | `statements/mo-377012.lean` | credited at merge |
+2026-12-03T22:09:35.9460055Z | `statements/mo-379540.lean` | credited at merge |
+2026-12-03T22:09:35.9460305Z | `statements/mo-387041.lean` | credited at merge |
+2026-12-03T22:09:35.9460554Z | `statements/mo-391284.lean` | credited at merge |
+2026-12-03T22:09:35.9460808Z | `statements/mo-393757.lean` | credited at merge |
+2026-12-03T22:09:35.9461058Z | `statements/mo-395569.lean` | credited at merge |
+2026-12-03T22:09:35.9461310Z | `statements/mo-402314.lean` | credited at merge |
+2026-12-03T22:09:35.9461566Z | `statements/mo-402826.lean` | credited at merge |
+2026-12-03T22:09:35.9461817Z | `statements/mo-404727.lean` | credited at merge |
+2026-12-03T22:09:35.9462072Z | `statements/mo-410114.lean` | credited at merge |
+2026-12-03T22:09:35.9462508Z | `statements/mo-412063.lean` | credited at merge |
+2026-12-03T22:09:35.9462769Z | `statements/mo-416015.lean` | credited at merge |
+2026-12-03T22:09:35.9463024Z | `statements/mo-419021.lean` | credited at merge |
+2026-12-03T22:09:35.9463280Z | `statements/mo-420098.lean` | credited at merge |
+2026-12-03T22:09:35.9463531Z | `statements/mo-427559.lean` | credited at merge |
+2026-12-03T22:09:35.9463779Z | `statements/mo-427687.lean` | credited at merge |
+2026-12-03T22:09:35.9464034Z | `statements/mo-443344.lean` | credited at merge |
+2026-12-03T22:09:35.9464283Z | `statements/mo-456246.lean` | credited at merge |
+2026-12-03T22:09:35.9464558Z | `statements/mo-461635.lean` | credited at merge |
+2026-12-03T22:09:35.9464824Z | `statements/mo-470238.lean` | credited at merge |
+2026-12-03T22:09:35.9465275Z | `statements/mo-47120.lean` | credited at merge |
+2026-12-03T22:09:35.9465539Z | `statements/mo-476575.lean` | credited at merge |
+2026-12-03T22:09:35.9465789Z | `statements/mo-479276.lean` | credited at merge |
+2026-12-03T22:09:35.9466041Z | `statements/mo-480717.lean` | credited at merge |
+2026-12-03T22:09:35.9466291Z | `statements/mo-481782.lean` | credited at merge |
+2026-12-03T22:09:35.9466540Z | `statements/mo-483878.lean` | credited at merge |
+2026-12-03T22:09:35.9466793Z | `statements/mo-484259.lean` | credited at merge |
+2026-12-03T22:09:35.9467039Z | `statements/mo-503898.lean` | credited at merge |
+2026-12-03T22:09:35.9467285Z | `statements/mo-512200.lean` | credited at merge |
+2026-12-03T22:09:35.9467741Z | `statements/mo-65529.lean` | credited at merge |
+2026-12-03T22:09:35.9468105Z | `statements/mo-77410.lean` | credited at merge |
+2026-12-03T22:09:35.9468424Z | `statements/mo-95849.lean` | credited at merge |
+2026-12-03T22:39:08.3308032Z **Batch #170315, credit sent again** for the 148 files merged in 62653294ddfaf8fbdf628b8eb7a9e906a49d3bd8:
+2026-12-03T22:39:08.3308612Z 
+2026-12-03T22:39:08.3308720Z | File | Credit |
+2026-12-03T22:39:08.3308933Z |---|---|
+2026-12-03T22:39:08.3309195Z | `proofs/arxiv-2310.09377.lean` | ok |
+2026-12-03T22:39:08.3309524Z | `proofs/mo-104802.lean` | ok |
+2026-12-03T22:39:08.3309808Z | `proofs/mo-104900.lean` | ok |
+2026-12-03T22:39:08.3310109Z | `proofs/mo-131324.lean` | ok |
+2026-12-03T22:39:08.3310409Z | `proofs/mo-138022.lean` | ok |
+2026-12-03T22:39:08.3310696Z | `proofs/mo-144994.lean` | ok |
+2026-12-03T22:39:08.3310986Z | `proofs/mo-153545.lean` | ok |
+2026-12-03T22:39:08.3311292Z | `proofs/mo-161217.lean` | ok |
+2026-12-03T22:39:08.3311596Z | `proofs/mo-178450.lean` | ok |
+2026-12-03T22:39:08.3311956Z | `proofs/mo-180670.lean` | github_unavailable |
+2026-12-03T22:39:08.3312352Z | `proofs/mo-184412.lean` | github_unavailable |
+2026-12-03T22:39:08.3313129Z | `proofs/mo-188432.lean` | github_unavailable |
+2026-12-03T22:39:08.3313489Z | `proofs/mo-198338.lean` | ok |
+2026-12-03T22:39:08.3313808Z | `proofs/mo-200221.lean` | ok |
+2026-12-03T22:39:08.3314094Z | `proofs/mo-207983.lean` | ok |
+2026-12-03T22:39:08.3314373Z | `proofs/mo-210881.lean` | ok |
+2026-12-03T22:39:08.3314596Z | `proofs/mo-215853.lean` | github_unavailable |
+2026-12-03T22:39:08.3314872Z | `proofs/mo-229230.lean` | github_unavailable |
+2026-12-03T22:39:08.3315131Z | `proofs/mo-232000.lean` | github_unavailable |
+2026-12-03T22:39:08.3315393Z | `proofs/mo-235796.lean` | ok |
+2026-12-03T22:39:08.3315632Z | `proofs/mo-238486.lean` | ok |
+2026-12-03T22:39:08.3315838Z | `proofs/mo-239037.lean` | ok |
+2026-12-03T22:39:08.3316073Z | `proofs/mo-242355.lean` | ok |
+2026-12-03T22:39:08.3316323Z | `proofs/mo-247644.lean` | ok |
+2026-12-03T22:39:08.3316591Z | `proofs/mo-250475.lean` | ok |
+2026-12-03T22:39:08.3316848Z | `proofs/mo-253576.lean` | ok |
+2026-12-03T22:39:08.3317058Z | `proofs/mo-269402.lean` | ok |
+2026-12-03T22:39:08.3317268Z | `proofs/mo-269548.lean` | ok |
+2026-12-03T22:39:08.3317721Z | `proofs/mo-271710.lean` | github_unavailable |
+2026-12-03T22:39:08.3317991Z | `proofs/mo-2754.lean` | github_unavailable |
+2026-12-03T22:39:08.3318231Z | `proofs/mo-277020.lean` | ok |
+2026-12-03T22:39:08.3318508Z | `proofs/mo-280393.lean` | github_unavailable |
+2026-12-03T22:39:08.3318751Z | `proofs/mo-281871.lean` | ok |
+2026-12-03T22:39:08.3318961Z | `proofs/mo-281878.lean` | ok |
+2026-12-03T22:39:08.3319179Z | `proofs/mo-303378.lean` | github_unavailable |
+2026-12-03T22:39:08.3319424Z | `proofs/mo-306069.lean` | github_unavailable |
+2026-12-03T22:39:08.3319676Z | `proofs/mo-306404.lean` | github_unavailable |
+2026-12-03T22:39:08.3319906Z | `proofs/mo-324372.lean` | ok |
+2026-12-03T22:39:08.3320113Z | `proofs/mo-328019.lean` | ok |
+2026-12-03T22:39:08.3320312Z | `proofs/mo-346702.lean` | ok |
+2026-12-03T22:39:08.3320506Z | `proofs/mo-350697.lean` | ok |
+2026-12-03T22:39:08.3320710Z | `proofs/mo-355150.lean` | ok |
+2026-12-03T22:39:08.3320932Z | `proofs/mo-358035.lean` | github_unavailable |
+2026-12-03T22:39:08.3321394Z | `proofs/mo-364225.lean` | ok |
+2026-12-03T22:39:08.3321594Z | `proofs/mo-366970.lean` | ok |
+2026-12-03T22:39:08.3321792Z | `proofs/mo-371964.lean` | ok |
+2026-12-03T22:39:08.3322012Z | `proofs/mo-380248.lean` | github_unavailable |
+2026-12-03T22:39:08.3322253Z | `proofs/mo-381493.lean` | github_unavailable |
+2026-12-03T22:39:08.3322493Z | `proofs/mo-389201.lean` | github_unavailable |
+2026-12-03T22:39:08.3322732Z | `proofs/mo-398178.lean` | ok |
+2026-12-03T22:39:08.3322934Z | `proofs/mo-418999.lean` | ok |
+2026-12-03T22:39:08.3323133Z | `proofs/mo-425706.lean` | ok |
+2026-12-03T22:39:08.3323338Z | `proofs/mo-433827.lean` | ok |
+2026-12-03T22:39:08.3323529Z | `proofs/mo-452695.lean` | ok |
+2026-12-03T22:39:08.3323752Z | `proofs/mo-459627.lean` | github_unavailable |
+2026-12-03T22:39:08.3323998Z | `proofs/mo-462639.lean` | github_unavailable |
+2026-12-03T22:39:08.3324225Z | `proofs/mo-473112.lean` | ok |
+2026-12-03T22:39:08.3324438Z | `proofs/mo-473556.lean` | ok |
+2026-12-03T22:39:08.3324641Z | `proofs/mo-474971.lean` | ok |
+2026-12-03T22:39:08.3324848Z | `proofs/mo-478193.lean` | github_unavailable |
+2026-12-03T22:39:08.3325087Z | `proofs/mo-478333.lean` | ok |
+2026-12-03T22:39:08.3325300Z | `proofs/mo-489985.lean` | github_unavailable |
+2026-12-03T22:39:08.3325548Z | `proofs/mo-492126.lean` | github_unavailable |
+2026-12-03T22:39:08.3325780Z | `proofs/mo-492309.lean` | ok |
+2026-12-03T22:39:08.3325982Z | `proofs/mo-492531.lean` | ok |
+2026-12-03T22:39:08.3326183Z | `proofs/mo-503168.lean` | ok |
+2026-12-03T22:39:08.3326380Z | `proofs/mo-514920.lean` | ok |
+2026-12-03T22:39:08.3326593Z | `proofs/mo-57228.lean` | ok |
+2026-12-03T22:39:08.3326801Z | `proofs/mo-65679.lean` | ok |
+2026-12-03T22:39:08.3326996Z | `proofs/mo-71945.lean` | ok |
+2026-12-03T22:39:08.3327201Z | `proofs/mo-76701.lean` | ok |
+2026-12-03T22:39:08.3328103Z | `proofs/mo-93149.lean` | ok |
+2026-12-03T22:39:08.3328307Z | `proofs/mo-94078.lean` | ok |
+2026-12-03T22:39:08.3328652Z | `proofs/mo-96487.lean` | ok |
+2026-12-03T22:39:08.3328912Z | `statements/arxiv-2310.09377.lean` | credited at merge |
+2026-12-03T22:39:08.3329215Z | `statements/mo-104802.lean` | credited at merge |
+2026-12-03T22:39:08.3329483Z | `statements/mo-104900.lean` | credited at merge |
+2026-12-03T22:39:08.3329735Z | `statements/mo-131324.lean` | credited at merge |
+2026-12-03T22:39:08.3329999Z | `statements/mo-138022.lean` | credited at merge |
+2026-12-03T22:39:08.3330252Z | `statements/mo-144994.lean` | credited at merge |
+2026-12-03T22:39:08.3330506Z | `statements/mo-153545.lean` | credited at merge |
+2026-12-03T22:39:08.3330769Z | `statements/mo-161217.lean` | credited at merge |
+2026-12-03T22:39:08.3331020Z | `statements/mo-178450.lean` | credited at merge |
+2026-12-03T22:39:08.3331281Z | `statements/mo-180670.lean` | credited at merge |
+2026-12-03T22:39:08.3331534Z | `statements/mo-184412.lean` | credited at merge |
+2026-12-03T22:39:08.3331788Z | `statements/mo-188432.lean` | credited at merge |
+2026-12-03T22:39:08.3332058Z | `statements/mo-198338.lean` | credited at merge |
+2026-12-03T22:39:08.3332321Z | `statements/mo-200221.lean` | credited at merge |
+2026-12-03T22:39:08.3332586Z | `statements/mo-207983.lean` | credited at merge |
+2026-12-03T22:39:08.3332838Z | `statements/mo-210881.lean` | credited at merge |
+2026-12-03T22:39:08.3333089Z | `statements/mo-215853.lean` | credited at merge |
+2026-12-03T22:39:08.3333347Z | `statements/mo-229230.lean` | credited at merge |
+2026-12-03T22:39:08.3333607Z | `statements/mo-232000.lean` | credited at merge |
+2026-12-03T22:39:08.3333860Z | `statements/mo-235796.lean` | credited at merge |
+2026-12-03T22:39:08.3334121Z | `statements/mo-238486.lean` | credited at merge |
+2026-12-03T22:39:08.3334373Z | `statements/mo-239037.lean` | credited at merge |
+2026-12-03T22:39:08.3334638Z | `statements/mo-242355.lean` | credited at merge |
+2026-12-03T22:39:08.3334902Z | `statements/mo-247644.lean` | credited at merge |
+2026-12-03T22:39:08.3335162Z | `statements/mo-250475.lean` | credited at merge |
+2026-12-03T22:39:08.3335555Z | `statements/mo-253576.lean` | credited at merge |
+2026-12-03T22:39:08.3335808Z | `statements/mo-269402.lean` | credited at merge |
+2026-12-03T22:39:08.3336068Z | `statements/mo-269548.lean` | credited at merge |
+2026-12-03T22:39:08.3336321Z | `statements/mo-271710.lean` | credited at merge |
+2026-12-03T22:39:08.3336574Z | `statements/mo-2754.lean` | credited at merge |
+2026-12-03T22:39:08.3336847Z | `statements/mo-277020.lean` | credited at merge |
+2026-12-03T22:39:08.3337102Z | `statements/mo-280393.lean` | credited at merge |
+2026-12-03T22:39:08.3337361Z | `statements/mo-281871.lean` | credited at merge |
+2026-12-03T22:39:08.3337856Z | `statements/mo-281878.lean` | credited at merge |
+2026-12-03T22:39:08.3338104Z | `statements/mo-303378.lean` | credited at merge |
+2026-12-03T22:39:08.3338363Z | `statements/mo-306069.lean` | credited at merge |
+2026-12-03T22:39:08.3338617Z | `statements/mo-306404.lean` | credited at merge |
+2026-12-03T22:39:08.3338900Z | `statements/mo-324372.lean` | credited at merge |
+2026-12-03T22:39:08.3339175Z | `statements/mo-328019.lean` | credited at merge |
+2026-12-03T22:39:08.3339426Z | `statements/mo-346702.lean` | credited at merge |
+2026-12-03T22:39:08.3339681Z | `statements/mo-350697.lean` | credited at merge |
+2026-12-03T22:39:08.3339929Z | `statements/mo-355150.lean` | credited at merge |
+2026-12-03T22:39:08.3340184Z | `statements/mo-358035.lean` | credited at merge |
+2026-12-03T22:39:08.3340440Z | `statements/mo-364225.lean` | credited at merge |
+2026-12-03T22:39:08.3340692Z | `statements/mo-366970.lean` | credited at merge |
+2026-12-03T22:39:08.3340953Z | `statements/mo-371964.lean` | credited at merge |
+2026-12-03T22:39:08.3341203Z | `statements/mo-380248.lean` | credited at merge |
+2026-12-03T22:39:08.3341457Z | `statements/mo-381493.lean` | credited at merge |
+2026-12-03T22:39:08.3341713Z | `statements/mo-389201.lean` | credited at merge |
+2026-12-03T22:39:08.3341990Z | `statements/mo-398178.lean` | credited at merge |
+2026-12-03T22:39:08.3342393Z | `statements/mo-418999.lean` | credited at merge |
+2026-12-03T22:39:08.3342669Z | `statements/mo-425706.lean` | credited at merge |
+2026-12-03T22:39:08.3342920Z | `statements/mo-433827.lean` | credited at merge |
+2026-12-03T22:39:08.3343179Z | `statements/mo-452695.lean` | credited at merge |
+2026-12-03T22:39:08.3343436Z | `statements/mo-459627.lean` | credited at merge |
+2026-12-03T22:39:08.3343688Z | `statements/mo-462639.lean` | credited at merge |
+2026-12-03T22:39:08.3343948Z | `statements/mo-473112.lean` | credited at merge |
+2026-12-03T22:39:08.3344198Z | `statements/mo-473556.lean` | credited at merge |
+2026-12-03T22:39:08.3344459Z | `statements/mo-474971.lean` | credited at merge |
+2026-12-03T22:39:08.3344717Z | `statements/mo-478193.lean` | credited at merge |
+2026-12-03T22:39:08.3344966Z | `statements/mo-478333.lean` | credited at merge |
+2026-12-03T22:39:08.3345228Z | `statements/mo-489985.lean` | credited at merge |
+2026-12-03T22:39:08.3345483Z | `statements/mo-492126.lean` | credited at merge |
+2026-12-03T22:39:08.3345748Z | `statements/mo-492309.lean` | credited at merge |
+2026-12-03T22:39:08.3346002Z | `statements/mo-492531.lean` | credited at merge |
+2026-12-03T22:39:08.3346251Z | `statements/mo-503168.lean` | credited at merge |
+2026-12-03T22:39:08.3346509Z | `statements/mo-514920.lean` | credited at merge |
+2026-12-03T22:39:08.3346767Z | `statements/mo-57228.lean` | credited at merge |
+2026-12-03T22:39:08.3347029Z | `statements/mo-65679.lean` | credited at merge |
+2026-12-03T22:39:08.3347296Z | `statements/mo-71945.lean` | credited at merge |
+2026-12-03T22:39:08.3348001Z | `statements/mo-76701.lean` | credited at merge |
+2026-12-03T22:39:08.3348259Z | `statements/mo-93149.lean` | credited at merge |
+2026-12-03T22:39:08.3348510Z | `statements/mo-94078.lean` | credited at merge |
+2026-12-03T22:39:08.3348763Z | `statements/mo-96487.lean` | credited at merge |
+2026-12-03T22:55:48.7677057Z **Batch #170320, credit sent again** for the 136 files merged in c9727c1bf1211e8cb28bf56de308c409ae6eaf4c:
+2026-12-03T22:55:48.7677964Z 
+2026-12-03T22:55:48.7678048Z | File | Credit |
+2026-12-03T22:55:48.7678240Z |---|---|
+2026-12-03T22:55:48.7678428Z | `proofs/arxiv-1803.02515.lean` | ok |
+2026-12-03T22:55:48.7678743Z | `proofs/arxiv-2211.09209.lean` | ok |
+2026-12-03T22:55:48.7679081Z | `proofs/arxiv-2411.07689.lean` | ok |
+2026-12-03T22:55:48.7679400Z | `proofs/arxiv-2510.22385.lean` | ok |
+2026-12-03T22:55:48.7679733Z | `proofs/arxiv-2611.19589.lean` | ok |
+2026-12-03T22:55:48.7680067Z | `proofs/mo-109672.lean` | ok |
+2026-12-03T22:55:48.7680396Z | `proofs/mo-116860.lean` | ok |
+2026-12-03T22:55:48.7680744Z | `proofs/mo-116940.lean` | github_unavailable |
+2026-12-03T22:55:48.7681120Z | `proofs/mo-118438.lean` | ok |
+2026-12-03T22:55:48.7681504Z | `proofs/mo-124422.lean` | ok |
+2026-12-03T22:55:48.7681822Z | `proofs/mo-131903.lean` | ok |
+2026-12-03T22:55:48.7682109Z | `proofs/mo-143329.lean` | ok |
+2026-12-03T22:55:48.7682409Z | `proofs/mo-187605.lean` | ok |
+2026-12-03T22:55:48.7682630Z | `proofs/mo-20351.lean` | ok |
+2026-12-03T22:55:48.7682895Z | `proofs/mo-210742.lean` | trusted_caller_required |
+2026-12-03T22:55:48.7683187Z | `proofs/mo-221989.lean` | ok |
+2026-12-03T22:55:48.7683395Z | `proofs/mo-235100.lean` | ok |
+2026-12-03T22:55:48.7683596Z | `proofs/mo-247309.lean` | ok |
+2026-12-03T22:55:48.7683790Z | `proofs/mo-249101.lean` | ok |
+2026-12-03T22:55:48.7684029Z | `proofs/mo-256620.lean` | ok |
+2026-12-03T22:55:48.7684305Z | `proofs/mo-311809.lean` | ok |
+2026-12-03T22:55:48.7684578Z | `proofs/mo-330365.lean` | ok |
+2026-12-03T22:55:48.7684783Z | `proofs/mo-336997.lean` | ok |
+2026-12-03T22:55:48.7684976Z | `proofs/mo-343857.lean` | ok |
+2026-12-03T22:55:48.7685182Z | `proofs/mo-354257.lean` | ok |
+2026-12-03T22:55:48.7685383Z | `proofs/mo-355170.lean` | ok |
+2026-12-03T22:55:48.7685576Z | `proofs/mo-355666.lean` | ok |
+2026-12-03T22:55:48.7685778Z | `proofs/mo-365103.lean` | ok |
+2026-12-03T22:55:48.7685974Z | `proofs/mo-373616.lean` | ok |
+2026-12-03T22:55:48.7686417Z | `proofs/mo-389328.lean` | github_unavailable |
+2026-12-03T22:55:48.7686683Z | `proofs/mo-407736.lean` | ok |
+2026-12-03T22:55:48.7686888Z | `proofs/mo-40802.lean` | ok |
+2026-12-03T22:55:48.7687094Z | `proofs/mo-408513.lean` | ok |
+2026-12-03T22:55:48.7687308Z | `proofs/mo-413695.lean` | github_unavailable |
+2026-12-03T22:55:48.7687754Z | `proofs/mo-420421.lean` | ok |
+2026-12-03T22:55:48.7687961Z | `proofs/mo-425892.lean` | ok |
+2026-12-03T22:55:48.7688165Z | `proofs/mo-426184.lean` | ok |
+2026-12-03T22:55:48.7688373Z | `proofs/mo-429558.lean` | ok |
+2026-12-03T22:55:48.7688585Z | `proofs/mo-431231.lean` | ok |
+2026-12-03T22:55:48.7688783Z | `proofs/mo-437639.lean` | ok |
+2026-12-03T22:55:48.7689010Z | `proofs/mo-448066.lean` | github_unavailable |
+2026-12-03T22:55:48.7689249Z | `proofs/mo-448914.lean` | ok |
+2026-12-03T22:55:48.7689446Z | `proofs/mo-461100.lean` | ok |
+2026-12-03T22:55:48.7689645Z | `proofs/mo-463130.lean` | ok |
+2026-12-03T22:55:48.7689862Z | `proofs/mo-463359.lean` | github_unavailable |
+2026-12-03T22:55:48.7690097Z | `proofs/mo-468398.lean` | ok |
+2026-12-03T22:55:48.7690306Z | `proofs/mo-469700.lean` | ok |
+2026-12-03T22:55:48.7690502Z | `proofs/mo-471273.lean` | ok |
+2026-12-03T22:55:48.7690728Z | `proofs/mo-479629.lean` | github_unavailable |
+2026-12-03T22:55:48.7690957Z | `proofs/mo-480236.lean` | ok |
+2026-12-03T22:55:48.7691153Z | `proofs/mo-490377.lean` | ok |
+2026-12-03T22:55:48.7691371Z | `proofs/mo-492157.lean` | github_unavailable |
+2026-12-03T22:55:48.7691630Z | `proofs/mo-499727.lean` | github_unavailable |
+2026-12-03T22:55:48.7691885Z | `proofs/mo-67043.lean` | github_unavailable |
+2026-12-03T22:55:48.7692136Z | `proofs/mo-75642.lean` | ok |
+2026-12-03T22:55:48.7692340Z | `proofs/mo-82357.lean` | ok |
+2026-12-03T22:55:48.7692562Z | `proofs/mo-9551.lean` | github_unavailable |
+2026-12-03T22:55:48.7692828Z | `proofs/oeis-a032247.lean` | github_unavailable |
+2026-12-03T22:55:48.7693083Z | `proofs/oeis-a160720.lean` | ok |
+2026-12-03T22:55:48.7693307Z | `proofs/oeis-a276788.lean` | ok |
+2026-12-03T22:55:48.7693538Z | `proofs/oeis-a276798.lean` | github_unavailable |
+2026-12-03T22:55:48.7693957Z | `proofs/oeis-a296625.lean` | ok |
+2026-12-03T22:55:48.7694174Z | `proofs/oeis-a327297.lean` | ok |
+2026-12-03T22:55:48.7694380Z | `proofs/oeis-a331905.lean` | ok |
+2026-12-03T22:55:48.7694594Z | `proofs/oeis-a354767.lean` | ok |
+2026-12-03T22:55:48.7694799Z | `proofs/oeis-a354798.lean` | ok |
+2026-12-03T22:55:48.7695005Z | `proofs/oeis-a355150.lean` | ok |
+2026-12-03T22:55:48.7695215Z | `proofs/oeis-a378311.lean` | ok |
+2026-12-03T22:55:48.7695471Z | `statements/arxiv-1803.02515.lean` | credited at merge |
+2026-12-03T22:55:48.7695784Z | `statements/arxiv-2211.09209.lean` | credited at merge |
+2026-12-03T22:55:48.7696071Z | `statements/arxiv-2411.07689.lean` | credited at merge |
+2026-12-03T22:55:48.7696354Z | `statements/arxiv-2510.22385.lean` | credited at merge |
+2026-12-03T22:55:48.7696641Z | `statements/arxiv-2611.19589.lean` | credited at merge |
+2026-12-03T22:55:48.7696919Z | `statements/mo-109672.lean` | credited at merge |
+2026-12-03T22:55:48.7697190Z | `statements/mo-116860.lean` | credited at merge |
+2026-12-03T22:55:48.7697862Z | `statements/mo-116940.lean` | credited at merge |
+2026-12-03T22:55:48.7698125Z | `statements/mo-118438.lean` | credited at merge |
+2026-12-03T22:55:48.7698386Z | `statements/mo-124422.lean` | credited at merge |
+2026-12-03T22:55:48.7698638Z | `statements/mo-131903.lean` | credited at merge |
+2026-12-03T22:55:48.7698891Z | `statements/mo-143329.lean` | credited at merge |
+2026-12-03T22:55:48.7699150Z | `statements/mo-187605.lean` | credited at merge |
+2026-12-03T22:55:48.7699405Z | `statements/mo-20351.lean` | credited at merge |
+2026-12-03T22:55:48.7699677Z | `statements/mo-210742.lean` | credited at merge |
+2026-12-03T22:55:48.7699934Z | `statements/mo-221989.lean` | credited at merge |
+2026-12-03T22:55:48.7700189Z | `statements/mo-235100.lean` | credited at merge |
+2026-12-03T22:55:48.7700464Z | `statements/mo-247309.lean` | credited at merge |
+2026-12-03T22:55:48.7700919Z | `statements/mo-249101.lean` | credited at merge |
+2026-12-03T22:55:48.7701194Z | `statements/mo-256620.lean` | credited at merge |
+2026-12-03T22:55:48.7701452Z | `statements/mo-311809.lean` | credited at merge |
+2026-12-03T22:55:48.7701706Z | `statements/mo-330365.lean` | credited at merge |
+2026-12-03T22:55:48.7701967Z | `statements/mo-336997.lean` | credited at merge |
+2026-12-03T22:55:48.7702219Z | `statements/mo-343857.lean` | credited at merge |
+2026-12-03T22:55:48.7702468Z | `statements/mo-354257.lean` | credited at merge |
+2026-12-03T22:55:48.7702726Z | `statements/mo-355170.lean` | credited at merge |
+2026-12-03T22:55:48.7702981Z | `statements/mo-355666.lean` | credited at merge |
+2026-12-03T22:55:48.7703242Z | `statements/mo-365103.lean` | credited at merge |
+2026-12-03T22:55:48.7703497Z | `statements/mo-373616.lean` | credited at merge |
+2026-12-03T22:55:48.7703752Z | `statements/mo-389328.lean` | credited at merge |
+2026-12-03T22:55:48.7704008Z | `statements/mo-407736.lean` | credited at merge |
+2026-12-03T22:55:48.7704267Z | `statements/mo-40802.lean` | credited at merge |
+2026-12-03T22:55:48.7704537Z | `statements/mo-408513.lean` | credited at merge |
+2026-12-03T22:55:48.7704793Z | `statements/mo-413695.lean` | credited at merge |
+2026-12-03T22:55:48.7705041Z | `statements/mo-420421.lean` | credited at merge |
+2026-12-03T22:55:48.7705299Z | `statements/mo-425892.lean` | credited at merge |
+2026-12-03T22:55:48.7705552Z | `statements/mo-426184.lean` | credited at merge |
+2026-12-03T22:55:48.7705811Z | `statements/mo-429558.lean` | credited at merge |
+2026-12-03T22:55:48.7706067Z | `statements/mo-431231.lean` | credited at merge |
+2026-12-03T22:55:48.7706318Z | `statements/mo-437639.lean` | credited at merge |
+2026-12-03T22:55:48.7706580Z | `statements/mo-448066.lean` | credited at merge |
+2026-12-03T22:55:48.7706836Z | `statements/mo-448914.lean` | credited at merge |
+2026-12-03T22:55:48.7707086Z | `statements/mo-461100.lean` | credited at merge |
+2026-12-03T22:55:48.7707354Z | `statements/mo-463130.lean` | credited at merge |
+2026-12-03T22:55:48.7709355Z | `statements/mo-463359.lean` | credited at merge |
+2026-12-03T22:55:48.7709719Z | `statements/mo-468398.lean` | credited at merge |
+2026-12-03T22:55:48.7710075Z | `statements/mo-469700.lean` | credited at merge |
+2026-12-03T22:55:48.7710471Z | `statements/mo-471273.lean` | credited at merge |
+2026-12-03T22:55:48.7710834Z | `statements/mo-479629.lean` | credited at merge |
+2026-12-03T22:55:48.7711200Z | `statements/mo-480236.lean` | credited at merge |
+2026-12-03T22:55:48.7711563Z | `statements/mo-490377.lean` | credited at merge |
+2026-12-03T22:55:48.7711937Z | `statements/mo-492157.lean` | credited at merge |
+2026-12-03T22:55:48.7712290Z | `statements/mo-499727.lean` | credited at merge |
+2026-12-03T22:55:48.7712668Z | `statements/mo-67043.lean` | credited at merge |
+2026-12-03T22:55:48.7713046Z | `statements/mo-75642.lean` | credited at merge |
+2026-12-03T22:55:48.7713398Z | `statements/mo-82357.lean` | credited at merge |
+2026-12-03T22:55:48.7713779Z | `statements/mo-9551.lean` | credited at merge |
+2026-12-03T22:55:48.7714147Z | `statements/oeis-a032247.lean` | credited at merge |
+2026-12-03T22:55:48.7714537Z | `statements/oeis-a160720.lean` | credited at merge |
+2026-12-03T22:55:48.7714980Z | `statements/oeis-a276788.lean` | credited at merge |
+2026-12-03T22:55:48.7715363Z | `statements/oeis-a276798.lean` | credited at merge |
+2026-12-03T22:55:48.7715737Z | `statements/oeis-a296625.lean` | credited at merge |
+2026-12-03T22:55:48.7716070Z | `statements/oeis-a327297.lean` | credited at merge |
+2026-12-03T22:55:48.7716369Z | `statements/oeis-a331905.lean` | credited at merge |
+2026-12-03T22:55:48.7716644Z | `statements/oeis-a354767.lean` | credited at merge |
+2026-12-03T22:55:48.7716907Z | `statements/oeis-a354798.lean` | credited at merge |
+2026-12-03T22:55:48.7717170Z | `statements/oeis-a355150.lean` | credited at merge |
+2026-12-03T22:55:48.7717646Z | `statements/oeis-a378311.lean` | credited at merge |
+2026-12-03T23:29:15.4838598Z **Batch #170803, credit sent again** for the 190 files merged in 9ae8df9f2cce5f0464f2eb5409be509f220d42ad:
+2026-12-03T23:29:15.4839198Z 
+2026-12-03T23:29:15.4839314Z | File | Credit |
+2026-12-03T23:29:15.4839613Z |---|---|
+2026-12-03T23:29:15.4839824Z | `proofs/mo-111070.lean` | github_unavailable |
+2026-12-03T23:29:15.4840082Z | `proofs/mo-129814.lean` | ok |
+2026-12-03T23:29:15.4840301Z | `proofs/mo-134144.lean` | ok |
+2026-12-03T23:29:15.4840498Z | `proofs/mo-136178.lean` | ok |
+2026-12-03T23:29:15.4840705Z | `proofs/mo-137608.lean` | ok |
+2026-12-03T23:29:15.4840919Z | `proofs/mo-143924.lean` | ok |
+2026-12-03T23:29:15.4841127Z | `proofs/mo-157115.lean` | ok |
+2026-12-03T23:29:15.4852860Z | `proofs/mo-162629.lean` | ok |
+2026-12-03T23:29:15.4853236Z | `proofs/mo-171961.lean` | ok |
+2026-12-03T23:29:15.4853545Z | `proofs/mo-173003.lean` | ok |
+2026-12-03T23:29:15.4853847Z | `proofs/mo-178752.lean` | ok |
+2026-12-03T23:29:15.4854142Z | `proofs/mo-186358.lean` | ok |
+2026-12-03T23:29:15.4854507Z | `proofs/mo-186941.lean` | trusted_caller_required |
+2026-12-03T23:29:15.4854917Z | `proofs/mo-220076.lean` | ok |
+2026-12-03T23:29:15.4855217Z | `proofs/mo-231753.lean` | ok |
+2026-12-03T23:29:15.4855540Z | `proofs/mo-236825.lean` | ok |
+2026-12-03T23:29:15.4855853Z | `proofs/mo-236866.lean` | ok |
+2026-12-03T23:29:15.4856146Z | `proofs/mo-238296.lean` | ok |
+2026-12-03T23:29:15.4856450Z | `proofs/mo-254730.lean` | ok |
+2026-12-03T23:29:15.4856751Z | `proofs/mo-263443.lean` | ok |
+2026-12-03T23:29:15.4857060Z | `proofs/mo-271255.lean` | ok |
+2026-12-03T23:29:15.4857375Z | `proofs/mo-277581.lean` | ok |
+2026-12-03T23:29:15.4858051Z | `proofs/mo-282601.lean` | ok |
+2026-12-03T23:29:15.4858355Z | `proofs/mo-295120.lean` | ok |
+2026-12-03T23:29:15.4858654Z | `proofs/mo-301079.lean` | ok |
+2026-12-03T23:29:15.4858943Z | `proofs/mo-303320.lean` | ok |
+2026-12-03T23:29:15.4859243Z | `proofs/mo-314948.lean` | ok |
+2026-12-03T23:29:15.4859577Z | `proofs/mo-325219.lean` | github_unavailable |
+2026-12-03T23:29:15.4859953Z | `proofs/mo-330111.lean` | ok |
+2026-12-03T23:29:15.4860226Z | `proofs/mo-353795.lean` | ok |
+2026-12-03T23:29:15.4860812Z | `proofs/mo-355217.lean` | ok |
+2026-12-03T23:29:15.4861130Z | `proofs/mo-358123.lean` | ok |
+2026-12-03T23:29:15.4861426Z | `proofs/mo-361983.lean` | ok |
+2026-12-03T23:29:15.4861725Z | `proofs/mo-408084.lean` | ok |
+2026-12-03T23:29:15.4862027Z | `proofs/mo-420243.lean` | ok |
+2026-12-03T23:29:15.4862331Z | `proofs/mo-420622.lean` | ok |
+2026-12-03T23:29:15.4862627Z | `proofs/mo-423983.lean` | ok |
+2026-12-03T23:29:15.4862933Z | `proofs/mo-429182.lean` | ok |
+2026-12-03T23:29:15.4863213Z | `proofs/mo-431998.lean` | ok |
+2026-12-03T23:29:15.4863488Z | `proofs/mo-433837.lean` | ok |
+2026-12-03T23:29:15.4863751Z | `proofs/mo-436058.lean` | ok |
+2026-12-03T23:29:15.4864038Z | `proofs/mo-436143.lean` | ok |
+2026-12-03T23:29:15.4864257Z | `proofs/mo-436603.lean` | ok |
+2026-12-03T23:29:15.4864466Z | `proofs/mo-443065.lean` | ok |
+2026-12-03T23:29:15.4864667Z | `proofs/mo-446096.lean` | ok |
+2026-12-03T23:29:15.4864879Z | `proofs/mo-447898.lean` | ok |
+2026-12-03T23:29:15.4865096Z | `proofs/mo-44807.lean` | ok |
+2026-12-03T23:29:15.4865313Z | `proofs/mo-448379.lean` | ok |
+2026-12-03T23:29:15.4865516Z | `proofs/mo-449350.lean` | ok |
+2026-12-03T23:29:15.4865724Z | `proofs/mo-450356.lean` | ok |
+2026-12-03T23:29:15.4865932Z | `proofs/mo-450820.lean` | ok |
+2026-12-03T23:29:15.4866131Z | `proofs/mo-453390.lean` | ok |
+2026-12-03T23:29:15.4866340Z | `proofs/mo-461948.lean` | ok |
+2026-12-03T23:29:15.4866546Z | `proofs/mo-462277.lean` | ok |
+2026-12-03T23:29:15.4866747Z | `proofs/mo-464528.lean` | ok |
+2026-12-03T23:29:15.4866954Z | `proofs/mo-469967.lean` | ok |
+2026-12-03T23:29:15.4867150Z | `proofs/mo-470905.lean` | ok |
+2026-12-03T23:29:15.4867346Z | `proofs/mo-471242.lean` | ok |
+2026-12-03T23:29:15.4867811Z | `proofs/mo-472503.lean` | ok |
+2026-12-03T23:29:15.4868018Z | `proofs/mo-473269.lean` | ok |
+2026-12-03T23:29:15.4868226Z | `proofs/mo-476793.lean` | ok |
+2026-12-03T23:29:15.4868439Z | `proofs/mo-482014.lean` | ok |
+2026-12-03T23:29:15.4868778Z | `proofs/mo-483283.lean` | ok |
+2026-12-03T23:29:15.4868988Z | `proofs/mo-484029.lean` | ok |
+2026-12-03T23:29:15.4869194Z | `proofs/mo-486033.lean` | ok |
+2026-12-03T23:29:15.4869391Z | `proofs/mo-488413.lean` | ok |
+2026-12-03T23:29:15.4869602Z | `proofs/mo-495205.lean` | ok |
+2026-12-03T23:29:15.4869802Z | `proofs/mo-496981.lean` | ok |
+2026-12-03T23:29:15.4870026Z | `proofs/mo-499393.lean` | ok |
+2026-12-03T23:29:15.4870245Z | `proofs/mo-500133.lean` | ok |
+2026-12-03T23:29:15.4870440Z | `proofs/mo-501750.lean` | ok |
+2026-12-03T23:29:15.4870638Z | `proofs/mo-503572.lean` | ok |
+2026-12-03T23:29:15.4870840Z | `proofs/mo-507795.lean` | ok |
+2026-12-03T23:29:15.4871037Z | `proofs/mo-509018.lean` | ok |
+2026-12-03T23:29:15.4871230Z | `proofs/mo-510870.lean` | ok |
+2026-12-03T23:29:15.4871426Z | `proofs/mo-510916.lean` | ok |
+2026-12-03T23:29:15.4871624Z | `proofs/mo-511368.lean` | ok |
+2026-12-03T23:29:15.4871822Z | `proofs/mo-512095.lean` | ok |
+2026-12-03T23:29:15.4872081Z | `proofs/mo-514710.lean` | ok |
+2026-12-03T23:29:15.4872340Z | `proofs/mo-54600.lean` | ok |
+2026-12-03T23:29:15.4872552Z | `proofs/mo-55909.lean` | ok |
+2026-12-03T23:29:15.4872752Z | `proofs/mo-57906.lean` | ok |
+2026-12-03T23:29:15.4872942Z | `proofs/mo-73858.lean` | ok |
+2026-12-03T23:29:15.4873139Z | `proofs/mo-74195.lean` | ok |
+2026-12-03T23:29:15.4873328Z | `proofs/mo-77875.lean` | ok |
+2026-12-03T23:29:15.4873522Z | `proofs/mo-81729.lean` | ok |
+2026-12-03T23:29:15.4873713Z | `proofs/mo-86665.lean` | ok |
+2026-12-03T23:29:15.4873904Z | `proofs/mo-89101.lean` | ok |
+2026-12-03T23:29:15.4874100Z | `proofs/mo-90160.lean` | ok |
+2026-12-03T23:29:15.4874299Z | `proofs/mo-90624.lean` | ok |
+2026-12-03T23:29:15.4874490Z | `proofs/mo-90912.lean` | ok |
+2026-12-03T23:29:15.4874688Z | `proofs/mo-91417.lean` | ok |
+2026-12-03T23:29:15.4874920Z | `proofs/mo-95183.lean` | ok |
+2026-12-03T23:29:15.4875202Z | `proofs/mo-98508.lean` | ok |
+2026-12-03T23:29:15.4875490Z | `proofs/mo-98592.lean` | ok |
+2026-12-03T23:29:15.4875820Z | `statements/mo-111070.lean` | credited at merge |
+2026-12-03T23:29:15.4876398Z | `statements/mo-129814.lean` | credited at merge |
+2026-12-03T23:29:15.4876786Z | `statements/mo-134144.lean` | credited at merge |
+2026-12-03T23:29:15.4877180Z | `statements/mo-136178.lean` | credited at merge |
+2026-12-03T23:29:15.4877714Z | `statements/mo-137608.lean` | credited at merge |
+2026-12-03T23:29:15.4878201Z | `statements/mo-143924.lean` | credited at merge |
+2026-12-03T23:29:15.4878800Z | `statements/mo-157115.lean` | credited at merge |
+2026-12-03T23:29:15.4879322Z | `statements/mo-162629.lean` | credited at merge |
+2026-12-03T23:29:15.4879798Z | `statements/mo-171961.lean` | credited at merge |
+2026-12-03T23:29:15.4880176Z | `statements/mo-173003.lean` | credited at merge |
+2026-12-03T23:29:15.4880423Z | `statements/mo-178752.lean` | credited at merge |
+2026-12-03T23:29:15.4880673Z | `statements/mo-186358.lean` | credited at merge |
+2026-12-03T23:29:15.4880933Z | `statements/mo-186941.lean` | credited at merge |
+2026-12-03T23:29:15.4881191Z | `statements/mo-220076.lean` | credited at merge |
+2026-12-03T23:29:15.4881460Z | `statements/mo-231753.lean` | credited at merge |
+2026-12-03T23:29:15.4881717Z | `statements/mo-236825.lean` | credited at merge |
+2026-12-03T23:29:15.4881968Z | `statements/mo-236866.lean` | credited at merge |
+2026-12-03T23:29:15.4882220Z | `statements/mo-238296.lean` | credited at merge |
+2026-12-03T23:29:15.4882470Z | `statements/mo-254730.lean` | credited at merge |
+2026-12-03T23:29:15.4882723Z | `statements/mo-263443.lean` | credited at merge |
+2026-12-03T23:29:15.4882974Z | `statements/mo-271255.lean` | credited at merge |
+2026-12-03T23:29:15.4883227Z | `statements/mo-277581.lean` | credited at merge |
+2026-12-03T23:29:15.4883485Z | `statements/mo-282601.lean` | credited at merge |
+2026-12-03T23:29:15.4883733Z | `statements/mo-295120.lean` | credited at merge |
+2026-12-03T23:29:15.4883989Z | `statements/mo-301079.lean` | credited at merge |
+2026-12-03T23:29:15.4884395Z | `statements/mo-303320.lean` | credited at merge |
+2026-12-03T23:29:15.4884653Z | `statements/mo-314948.lean` | credited at merge |
+2026-12-03T23:29:15.4884910Z | `statements/mo-325219.lean` | credited at merge |
+2026-12-03T23:29:15.4885160Z | `statements/mo-330111.lean` | credited at merge |
+2026-12-03T23:29:15.4885405Z | `statements/mo-353795.lean` | credited at merge |
+2026-12-03T23:29:15.4885657Z | `statements/mo-355217.lean` | credited at merge |
+2026-12-03T23:29:15.4885905Z | `statements/mo-358123.lean` | credited at merge |
+2026-12-03T23:29:15.4886165Z | `statements/mo-361983.lean` | credited at merge |
+2026-12-03T23:29:15.4886419Z | `statements/mo-408084.lean` | credited at merge |
+2026-12-03T23:29:15.4886665Z | `statements/mo-420243.lean` | credited at merge |
+2026-12-03T23:29:15.4886921Z | `statements/mo-420622.lean` | credited at merge |
+2026-12-03T23:29:15.4887172Z | `statements/mo-423983.lean` | credited at merge |
+2026-12-03T23:29:15.4887609Z | `statements/mo-429182.lean` | credited at merge |
+2026-12-03T23:29:15.4887993Z | `statements/mo-431998.lean` | credited at merge |
+2026-12-03T23:29:15.4888317Z | `statements/mo-433837.lean` | credited at merge |
+2026-12-03T23:29:15.4888576Z | `statements/mo-436058.lean` | credited at merge |
+2026-12-03T23:29:15.4888825Z | `statements/mo-436143.lean` | credited at merge |
+2026-12-03T23:29:15.4889085Z | `statements/mo-436603.lean` | credited at merge |
+2026-12-03T23:29:15.4889336Z | `statements/mo-443065.lean` | credited at merge |
+2026-12-03T23:29:15.4889585Z | `statements/mo-446096.lean` | credited at merge |
+2026-12-03T23:29:15.4889866Z | `statements/mo-447898.lean` | credited at merge |
+2026-12-03T23:29:15.4890141Z | `statements/mo-44807.lean` | credited at merge |
+2026-12-03T23:29:15.4890418Z | `statements/mo-448379.lean` | credited at merge |
+2026-12-03T23:29:15.4890679Z | `statements/mo-449350.lean` | credited at merge |
+2026-12-03T23:29:15.4890933Z | `statements/mo-450356.lean` | credited at merge |
+2026-12-03T23:29:15.4891229Z | `statements/mo-450820.lean` | credited at merge |
+2026-12-03T23:29:15.4891619Z | `statements/mo-453390.lean` | credited at merge |
+2026-12-03T23:29:15.4891868Z | `statements/mo-461948.lean` | credited at merge |
+2026-12-03T23:29:15.4892130Z | `statements/mo-462277.lean` | credited at merge |
+2026-12-03T23:29:15.4892381Z | `statements/mo-464528.lean` | credited at merge |
+2026-12-03T23:29:15.4892650Z | `statements/mo-469967.lean` | credited at merge |
+2026-12-03T23:29:15.4892899Z | `statements/mo-470905.lean` | credited at merge |
+2026-12-03T23:29:15.4893149Z | `statements/mo-471242.lean` | credited at merge |
+2026-12-03T23:29:15.4893408Z | `statements/mo-472503.lean` | credited at merge |
+2026-12-03T23:29:15.4893657Z | `statements/mo-473269.lean` | credited at merge |
+2026-12-03T23:29:15.4893912Z | `statements/mo-476793.lean` | credited at merge |
+2026-12-03T23:29:15.4894170Z | `statements/mo-482014.lean` | credited at merge |
+2026-12-03T23:29:15.4894423Z | `statements/mo-483283.lean` | credited at merge |
+2026-12-03T23:29:15.4894682Z | `statements/mo-484029.lean` | credited at merge |
+2026-12-03T23:29:15.4894938Z | `statements/mo-486033.lean` | credited at merge |
+2026-12-03T23:29:15.4895186Z | `statements/mo-488413.lean` | credited at merge |
+2026-12-03T23:29:15.4895448Z | `statements/mo-495205.lean` | credited at merge |
+2026-12-03T23:29:15.4895700Z | `statements/mo-496981.lean` | credited at merge |
+2026-12-03T23:29:15.4895963Z | `statements/mo-499393.lean` | credited at merge |
+2026-12-03T23:29:15.4896215Z | `statements/mo-500133.lean` | credited at merge |
+2026-12-03T23:29:15.4896463Z | `statements/mo-501750.lean` | credited at merge |
+2026-12-03T23:29:15.4896726Z | `statements/mo-503572.lean` | credited at merge |
+2026-12-03T23:29:15.4896970Z | `statements/mo-507795.lean` | credited at merge |
+2026-12-03T23:29:15.4897220Z | `statements/mo-509018.lean` | credited at merge |
+2026-12-03T23:29:15.4897633Z | `statements/mo-510870.lean` | credited at merge |
+2026-12-03T23:29:15.4897889Z | `statements/mo-510916.lean` | credited at merge |
+2026-12-03T23:29:15.4898329Z | `statements/mo-511368.lean` | credited at merge |
+2026-12-03T23:29:15.4898585Z | `statements/mo-512095.lean` | credited at merge |
+2026-12-03T23:29:15.4898836Z | `statements/mo-514710.lean` | credited at merge |
+2026-12-03T23:29:15.4899096Z | `statements/mo-54600.lean` | credited at merge |
+2026-12-03T23:29:15.4899350Z | `statements/mo-55909.lean` | credited at merge |
+2026-12-03T23:29:15.4899608Z | `statements/mo-57906.lean` | credited at merge |
+2026-12-03T23:29:15.4899860Z | `statements/mo-73858.lean` | credited at merge |
+2026-12-03T23:29:15.4900112Z | `statements/mo-74195.lean` | credited at merge |
+2026-12-03T23:29:15.4900370Z | `statements/mo-77875.lean` | credited at merge |
+2026-12-03T23:29:15.4900622Z | `statements/mo-81729.lean` | credited at merge |
+2026-12-03T23:29:15.4900878Z | `statements/mo-86665.lean` | credited at merge |
+2026-12-03T23:29:15.4901134Z | `statements/mo-89101.lean` | credited at merge |
+2026-12-03T23:29:15.4901385Z | `statements/mo-90160.lean` | credited at merge |
+2026-12-03T23:29:15.4901638Z | `statements/mo-90624.lean` | credited at merge |
+2026-12-03T23:29:15.4901889Z | `statements/mo-90912.lean` | credited at merge |
+2026-12-03T23:29:15.4902140Z | `statements/mo-91417.lean` | credited at merge |
+2026-12-03T23:29:15.4902399Z | `statements/mo-95183.lean` | credited at merge |
+2026-12-03T23:29:15.4902654Z | `statements/mo-98508.lean` | credited at merge |
+2026-12-03T23:29:15.4902907Z | `statements/mo-98592.lean` | credited at merge |
+2026-12-04T00:04:15.3591121Z **Batch #170812, credit sent again** for the 190 files merged in 290e9adafbc8c509c3e55be81f5d08f356dc7895:
+2026-12-04T00:04:15.3591645Z 
+2026-12-04T00:04:15.3591735Z | File | Credit |
+2026-12-04T00:04:15.3591967Z |---|---|
+2026-12-04T00:04:15.3592191Z | `proofs/mo-110295.lean` | ok |
+2026-12-04T00:04:15.3592526Z | `proofs/mo-116306.lean` | ok |
+2026-12-04T00:04:15.3592840Z | `proofs/mo-118045.lean` | ok |
+2026-12-04T00:04:15.3593172Z | `proofs/mo-120586.lean` | github_unavailable |
+2026-12-04T00:04:15.3593591Z | `proofs/mo-121972.lean` | ok |
+2026-12-04T00:04:15.3594234Z | `proofs/mo-126741.lean` | ok |
+2026-12-04T00:04:15.3594529Z | `proofs/mo-145023.lean` | ok |
+2026-12-04T00:04:15.3594856Z | `proofs/mo-145812.lean` | ok |
+2026-12-04T00:04:15.3595173Z | `proofs/mo-147183.lean` | ok |
+2026-12-04T00:04:15.3595484Z | `proofs/mo-149393.lean` | ok |
+2026-12-04T00:04:15.3595766Z | `proofs/mo-153608.lean` | ok |
+2026-12-04T00:04:15.3596064Z | `proofs/mo-153803.lean` | ok |
+2026-12-04T00:04:15.3596305Z | `proofs/mo-158496.lean` | ok |
+2026-12-04T00:04:15.3596513Z | `proofs/mo-163735.lean` | ok |
+2026-12-04T00:04:15.3596711Z | `proofs/mo-164593.lean` | ok |
+2026-12-04T00:04:15.3596912Z | `proofs/mo-171470.lean` | ok |
+2026-12-04T00:04:15.3597110Z | `proofs/mo-197794.lean` | ok |
+2026-12-04T00:04:15.3597307Z | `proofs/mo-201078.lean` | ok |
+2026-12-04T00:04:15.3597747Z | `proofs/mo-203524.lean` | ok |
+2026-12-04T00:04:15.3597953Z | `proofs/mo-204450.lean` | ok |
+2026-12-04T00:04:15.3598182Z | `proofs/mo-207439.lean` | ok |
+2026-12-04T00:04:15.3598408Z | `proofs/mo-208467.lean` | ok |
+2026-12-04T00:04:15.3598665Z | `proofs/mo-212525.lean` | ok |
+2026-12-04T00:04:15.3598906Z | `proofs/mo-215290.lean` | ok |
+2026-12-04T00:04:15.3599106Z | `proofs/mo-215731.lean` | ok |
+2026-12-04T00:04:15.3599302Z | `proofs/mo-216370.lean` | ok |
+2026-12-04T00:04:15.3599504Z | `proofs/mo-226765.lean` | ok |
+2026-12-04T00:04:15.3599700Z | `proofs/mo-230623.lean` | ok |
+2026-12-04T00:04:15.3599891Z | `proofs/mo-231263.lean` | ok |
+2026-12-04T00:04:15.3600096Z | `proofs/mo-235551.lean` | ok |
+2026-12-04T00:04:15.3600287Z | `proofs/mo-247591.lean` | ok |
+2026-12-04T00:04:15.3600483Z | `proofs/mo-247706.lean` | ok |
+2026-12-04T00:04:15.3600683Z | `proofs/mo-247891.lean` | ok |
+2026-12-04T00:04:15.3600874Z | `proofs/mo-252265.lean` | ok |
+2026-12-04T00:04:15.3601101Z | `proofs/mo-258285.lean` | github_unavailable |
+2026-12-04T00:04:15.3601342Z | `proofs/mo-266368.lean` | ok |
+2026-12-04T00:04:15.3601547Z | `proofs/mo-266451.lean` | ok |
+2026-12-04T00:04:15.3601977Z | `proofs/mo-269512.lean` | ok |
+2026-12-04T00:04:15.3602183Z | `proofs/mo-271015.lean` | ok |
+2026-12-04T00:04:15.3602401Z | `proofs/mo-271427.lean` | github_unavailable |
+2026-12-04T00:04:15.3602633Z | `proofs/mo-272554.lean` | ok |
+2026-12-04T00:04:15.3602826Z | `proofs/mo-278852.lean` | ok |
+2026-12-04T00:04:15.3603032Z | `proofs/mo-280454.lean` | ok |
+2026-12-04T00:04:15.3603226Z | `proofs/mo-290901.lean` | ok |
+2026-12-04T00:04:15.3603419Z | `proofs/mo-295473.lean` | ok |
+2026-12-04T00:04:15.3603622Z | `proofs/mo-299912.lean` | ok |
+2026-12-04T00:04:15.3603816Z | `proofs/mo-300250.lean` | ok |
+2026-12-04T00:04:15.3604016Z | `proofs/mo-300692.lean` | ok |
+2026-12-04T00:04:15.3604212Z | `proofs/mo-30247.lean` | ok |
+2026-12-04T00:04:15.3604413Z | `proofs/mo-303702.lean` | ok |
+2026-12-04T00:04:15.3604617Z | `proofs/mo-304405.lean` | ok |
+2026-12-04T00:04:15.3604812Z | `proofs/mo-307830.lean` | ok |
+2026-12-04T00:04:15.3605009Z | `proofs/mo-312703.lean` | ok |
+2026-12-04T00:04:15.3605212Z | `proofs/mo-315070.lean` | ok |
+2026-12-04T00:04:15.3605413Z | `proofs/mo-323878.lean` | ok |
+2026-12-04T00:04:15.3605615Z | `proofs/mo-326200.lean` | ok |
+2026-12-04T00:04:15.3605827Z | `proofs/mo-336568.lean` | ok |
+2026-12-04T00:04:15.3606040Z | `proofs/mo-337462.lean` | ok |
+2026-12-04T00:04:15.3606248Z | `proofs/mo-343774.lean` | ok |
+2026-12-04T00:04:15.3606446Z | `proofs/mo-353155.lean` | ok |
+2026-12-04T00:04:15.3606645Z | `proofs/mo-355455.lean` | ok |
+2026-12-04T00:04:15.3606845Z | `proofs/mo-361517.lean` | ok |
+2026-12-04T00:04:15.3607039Z | `proofs/mo-368054.lean` | ok |
+2026-12-04T00:04:15.3607237Z | `proofs/mo-374154.lean` | ok |
+2026-12-04T00:04:15.3607659Z | `proofs/mo-374226.lean` | ok |
+2026-12-04T00:04:15.3607919Z | `proofs/mo-374339.lean` | ok |
+2026-12-04T00:04:15.3608122Z | `proofs/mo-376238.lean` | ok |
+2026-12-04T00:04:15.3608316Z | `proofs/mo-385690.lean` | ok |
+2026-12-04T00:04:15.3608506Z | `proofs/mo-391582.lean` | ok |
+2026-12-04T00:04:15.3608738Z | `proofs/mo-393670.lean` | ok |
+2026-12-04T00:04:15.3609063Z | `proofs/mo-400626.lean` | ok |
+2026-12-04T00:04:15.3609266Z | `proofs/mo-407027.lean` | ok |
+2026-12-04T00:04:15.3609464Z | `proofs/mo-417145.lean` | ok |
+2026-12-04T00:04:15.3609657Z | `proofs/mo-418738.lean` | ok |
+2026-12-04T00:04:15.3609856Z | `proofs/mo-421885.lean` | ok |
+2026-12-04T00:04:15.3610050Z | `proofs/mo-422347.lean` | ok |
+2026-12-04T00:04:15.3610247Z | `proofs/mo-422652.lean` | ok |
+2026-12-04T00:04:15.3610450Z | `proofs/mo-424029.lean` | ok |
+2026-12-04T00:04:15.3610641Z | `proofs/mo-438749.lean` | ok |
+2026-12-04T00:04:15.3610831Z | `proofs/mo-442452.lean` | ok |
+2026-12-04T00:04:15.3611037Z | `proofs/mo-443051.lean` | ok |
+2026-12-04T00:04:15.3611231Z | `proofs/mo-446067.lean` | ok |
+2026-12-04T00:04:15.3611430Z | `proofs/mo-450577.lean` | ok |
+2026-12-04T00:04:15.3611628Z | `proofs/mo-489326.lean` | ok |
+2026-12-04T00:04:15.3611822Z | `proofs/mo-508328.lean` | ok |
+2026-12-04T00:04:15.3612029Z | `proofs/mo-70545.lean` | ok |
+2026-12-04T00:04:15.3612251Z | `proofs/mo-78698.lean` | ok |
+2026-12-04T00:04:15.3612454Z | `proofs/mo-79478.lean` | ok |
+2026-12-04T00:04:15.3612680Z | `proofs/mo-80960.lean` | ok |
+2026-12-04T00:04:15.3612869Z | `proofs/mo-83311.lean` | ok |
+2026-12-04T00:04:15.3613072Z | `proofs/mo-87769.lean` | ok |
+2026-12-04T00:04:15.3613265Z | `proofs/mo-87810.lean` | ok |
+2026-12-04T00:04:15.3613457Z | `proofs/mo-91952.lean` | ok |
+2026-12-04T00:04:15.3613648Z | `proofs/mo-92067.lean` | ok |
+2026-12-04T00:04:15.3613837Z | `proofs/mo-93851.lean` | ok |
+2026-12-04T00:04:15.3614074Z | `statements/mo-110295.lean` | credited at merge |
+2026-12-04T00:04:15.3614349Z | `statements/mo-116306.lean` | credited at merge |
+2026-12-04T00:04:15.3614621Z | `statements/mo-118045.lean` | credited at merge |
+2026-12-04T00:04:15.3614883Z | `statements/mo-120586.lean` | credited at merge |
+2026-12-04T00:04:15.3615134Z | `statements/mo-121972.lean` | credited at merge |
+2026-12-04T00:04:15.3615389Z | `statements/mo-126741.lean` | credited at merge |
+2026-12-04T00:04:15.3615761Z | `statements/mo-145023.lean` | credited at merge |
+2026-12-04T00:04:15.3616016Z | `statements/mo-145812.lean` | credited at merge |
+2026-12-04T00:04:15.3616268Z | `statements/mo-147183.lean` | credited at merge |
+2026-12-04T00:04:15.3616521Z | `statements/mo-149393.lean` | credited at merge |
+2026-12-04T00:04:15.3616777Z | `statements/mo-153608.lean` | credited at merge |
+2026-12-04T00:04:15.3617027Z | `statements/mo-153803.lean` | credited at merge |
+2026-12-04T00:04:15.3617276Z | `statements/mo-158496.lean` | credited at merge |
+2026-12-04T00:04:15.3617768Z | `statements/mo-163735.lean` | credited at merge |
+2026-12-04T00:04:15.3618023Z | `statements/mo-164593.lean` | credited at merge |
+2026-12-04T00:04:15.3618273Z | `statements/mo-171470.lean` | credited at merge |
+2026-12-04T00:04:15.3618530Z | `statements/mo-197794.lean` | credited at merge |
+2026-12-04T00:04:15.3618777Z | `statements/mo-201078.lean` | credited at merge |
+2026-12-04T00:04:15.3619047Z | `statements/mo-203524.lean` | credited at merge |
+2026-12-04T00:04:15.3619315Z | `statements/mo-204450.lean` | credited at merge |
+2026-12-04T00:04:15.3619567Z | `statements/mo-207439.lean` | credited at merge |
+2026-12-04T00:04:15.3619822Z | `statements/mo-208467.lean` | credited at merge |
+2026-12-04T00:04:15.3620067Z | `statements/mo-212525.lean` | credited at merge |
+2026-12-04T00:04:15.3620319Z | `statements/mo-215290.lean` | credited at merge |
+2026-12-04T00:04:15.3620571Z | `statements/mo-215731.lean` | credited at merge |
+2026-12-04T00:04:15.3620820Z | `statements/mo-216370.lean` | credited at merge |
+2026-12-04T00:04:15.3621075Z | `statements/mo-226765.lean` | credited at merge |
+2026-12-04T00:04:15.3621326Z | `statements/mo-230623.lean` | credited at merge |
+2026-12-04T00:04:15.3621583Z | `statements/mo-231263.lean` | credited at merge |
+2026-12-04T00:04:15.3621830Z | `statements/mo-235551.lean` | credited at merge |
+2026-12-04T00:04:15.3622078Z | `statements/mo-247591.lean` | credited at merge |
+2026-12-04T00:04:15.3622337Z | `statements/mo-247706.lean` | credited at merge |
+2026-12-04T00:04:15.3622710Z | `statements/mo-247891.lean` | credited at merge |
+2026-12-04T00:04:15.3622959Z | `statements/mo-252265.lean` | credited at merge |
+2026-12-04T00:04:15.3623213Z | `statements/mo-258285.lean` | credited at merge |
+2026-12-04T00:04:15.3623461Z | `statements/mo-266368.lean` | credited at merge |
+2026-12-04T00:04:15.3623716Z | `statements/mo-266451.lean` | credited at merge |
+2026-12-04T00:04:15.3623970Z | `statements/mo-269512.lean` | credited at merge |
+2026-12-04T00:04:15.3624217Z | `statements/mo-271015.lean` | credited at merge |
+2026-12-04T00:04:15.3624470Z | `statements/mo-271427.lean` | credited at merge |
+2026-12-04T00:04:15.3624718Z | `statements/mo-272554.lean` | credited at merge |
+2026-12-04T00:04:15.3624969Z | `statements/mo-278852.lean` | credited at merge |
+2026-12-04T00:04:15.3625222Z | `statements/mo-280454.lean` | credited at merge |
+2026-12-04T00:04:15.3625483Z | `statements/mo-290901.lean` | credited at merge |
+2026-12-04T00:04:15.3625768Z | `statements/mo-295473.lean` | credited at merge |
+2026-12-04T00:04:15.3626020Z | `statements/mo-299912.lean` | credited at merge |
+2026-12-04T00:04:15.3626269Z | `statements/mo-300250.lean` | credited at merge |
+2026-12-04T00:04:15.3626526Z | `statements/mo-300692.lean` | credited at merge |
+2026-12-04T00:04:15.3626781Z | `statements/mo-30247.lean` | credited at merge |
+2026-12-04T00:04:15.3627047Z | `statements/mo-303702.lean` | credited at merge |
+2026-12-04T00:04:15.3627299Z | `statements/mo-304405.lean` | credited at merge |
+2026-12-04T00:04:15.3627753Z | `statements/mo-307830.lean` | credited at merge |
+2026-12-04T00:04:15.3628037Z | `statements/mo-312703.lean` | credited at merge |
+2026-12-04T00:04:15.3628289Z | `statements/mo-315070.lean` | credited at merge |
+2026-12-04T00:04:15.3628547Z | `statements/mo-323878.lean` | credited at merge |
+2026-12-04T00:04:15.3628797Z | `statements/mo-326200.lean` | credited at merge |
+2026-12-04T00:04:15.3629165Z | `statements/mo-336568.lean` | credited at merge |
+2026-12-04T00:04:15.3629437Z | `statements/mo-337462.lean` | credited at merge |
+2026-12-04T00:04:15.3629695Z | `statements/mo-343774.lean` | credited at merge |
+2026-12-04T00:04:15.3629958Z | `statements/mo-353155.lean` | credited at merge |
+2026-12-04T00:04:15.3630207Z | `statements/mo-355455.lean` | credited at merge |
+2026-12-04T00:04:15.3630459Z | `statements/mo-361517.lean` | credited at merge |
+2026-12-04T00:04:15.3630713Z | `statements/mo-368054.lean` | credited at merge |
+2026-12-04T00:04:15.3630960Z | `statements/mo-374154.lean` | credited at merge |
+2026-12-04T00:04:15.3631212Z | `statements/mo-374226.lean` | credited at merge |
+2026-12-04T00:04:15.3631505Z | `statements/mo-374339.lean` | credited at merge |
+2026-12-04T00:04:15.3631797Z | `statements/mo-376238.lean` | credited at merge |
+2026-12-04T00:04:15.3632129Z | `statements/mo-385690.lean` | credited at merge |
+2026-12-04T00:04:15.3632439Z | `statements/mo-391582.lean` | credited at merge |
+2026-12-04T00:04:15.3632757Z | `statements/mo-393670.lean` | credited at merge |
+2026-12-04T00:04:15.3633084Z | `statements/mo-400626.lean` | credited at merge |
+2026-12-04T00:04:15.3633386Z | `statements/mo-407027.lean` | credited at merge |
+2026-12-04T00:04:15.3633665Z | `statements/mo-417145.lean` | credited at merge |
+2026-12-04T00:04:15.3633919Z | `statements/mo-418738.lean` | credited at merge |
+2026-12-04T00:04:15.3634172Z | `statements/mo-421885.lean` | credited at merge |
+2026-12-04T00:04:15.3634426Z | `statements/mo-422347.lean` | credited at merge |
+2026-12-04T00:04:15.3634674Z | `statements/mo-422652.lean` | credited at merge |
+2026-12-04T00:04:15.3634922Z | `statements/mo-424029.lean` | credited at merge |
+2026-12-04T00:04:15.3635175Z | `statements/mo-438749.lean` | credited at merge |
+2026-12-04T00:04:15.3635423Z | `statements/mo-442452.lean` | credited at merge |
+2026-12-04T00:04:15.3635679Z | `statements/mo-443051.lean` | credited at merge |
+2026-12-04T00:04:15.3635927Z | `statements/mo-446067.lean` | credited at merge |
+2026-12-04T00:04:15.3636180Z | `statements/mo-450577.lean` | credited at merge |
+2026-12-04T00:04:15.3636554Z | `statements/mo-489326.lean` | credited at merge |
+2026-12-04T00:04:15.3636801Z | `statements/mo-508328.lean` | credited at merge |
+2026-12-04T00:04:15.3637062Z | `statements/mo-70545.lean` | credited at merge |
+2026-12-04T00:04:15.3637323Z | `statements/mo-78698.lean` | credited at merge |
+2026-12-04T00:04:15.3637749Z | `statements/mo-79478.lean` | credited at merge |
+2026-12-04T00:04:15.3638008Z | `statements/mo-80960.lean` | credited at merge |
+2026-12-04T00:04:15.3638258Z | `statements/mo-83311.lean` | credited at merge |
+2026-12-04T00:04:15.3638512Z | `statements/mo-87769.lean` | credited at merge |
+2026-12-04T00:04:15.3638761Z | `statements/mo-87810.lean` | credited at merge |
+2026-12-04T00:04:15.3639008Z | `statements/mo-91952.lean` | credited at merge |
+2026-12-04T00:04:15.3639263Z | `statements/mo-92067.lean` | credited at merge |
+2026-12-04T00:04:15.3639516Z | `statements/mo-93851.lean` | credited at merge |
+2026-12-04T00:27:42.2406879Z **Batch #170815, credit sent again** for the 190 files merged in e19e907c0b287d416fb76efb951cd2e82570ff19:
+2026-12-04T00:27:42.2407257Z 
+2026-12-04T00:27:42.2407346Z | File | Credit |
+2026-12-04T00:27:42.2407664Z |---|---|
+2026-12-04T00:27:42.2407850Z | `proofs/mo-102729.lean` | ok |
+2026-12-04T00:27:42.2408067Z | `proofs/mo-130276.lean` | ok |
+2026-12-04T00:27:42.2408278Z | `proofs/mo-133842.lean` | ok |
+2026-12-04T00:27:42.2408575Z | `proofs/mo-135826.lean` | ok |
+2026-12-04T00:27:42.2408889Z | `proofs/mo-137839.lean` | ok |
+2026-12-04T00:27:42.2409182Z | `proofs/mo-150621.lean` | ok |
+2026-12-04T00:27:42.2409486Z | `proofs/mo-152963.lean` | ok |
+2026-12-04T00:27:42.2409789Z | `proofs/mo-154543.lean` | ok |
+2026-12-04T00:27:42.2410101Z | `proofs/mo-156461.lean` | ok |
+2026-12-04T00:27:42.2410411Z | `proofs/mo-171409.lean` | ok |
+2026-12-04T00:27:42.2410706Z | `proofs/mo-194436.lean` | ok |
+2026-12-04T00:27:42.2411059Z | `proofs/mo-195117.lean` | ok |
+2026-12-04T00:27:42.2411737Z | `proofs/mo-201746.lean` | ok |
+2026-12-04T00:27:42.2412051Z | `proofs/mo-207666.lean` | ok |
+2026-12-04T00:27:42.2412258Z | `proofs/mo-212334.lean` | ok |
+2026-12-04T00:27:42.2412452Z | `proofs/mo-212694.lean` | ok |
+2026-12-04T00:27:42.2412651Z | `proofs/mo-215585.lean` | ok |
+2026-12-04T00:27:42.2412845Z | `proofs/mo-215830.lean` | ok |
+2026-12-04T00:27:42.2413054Z | `proofs/mo-218426.lean` | ok |
+2026-12-04T00:27:42.2413264Z | `proofs/mo-229258.lean` | ok |
+2026-12-04T00:27:42.2413467Z | `proofs/mo-232293.lean` | ok |
+2026-12-04T00:27:42.2413690Z | `proofs/mo-235432.lean` | github_unavailable |
+2026-12-04T00:27:42.2413972Z | `proofs/mo-248407.lean` | ok |
+2026-12-04T00:27:42.2414237Z | `proofs/mo-252155.lean` | ok |
+2026-12-04T00:27:42.2414497Z | `proofs/mo-252381.lean` | ok |
+2026-12-04T00:27:42.2414696Z | `proofs/mo-25599.lean` | ok |
+2026-12-04T00:27:42.2414897Z | `proofs/mo-265797.lean` | ok |
+2026-12-04T00:27:42.2415099Z | `proofs/mo-266593.lean` | ok |
+2026-12-04T00:27:42.2415306Z | `proofs/mo-267506.lean` | ok |
+2026-12-04T00:27:42.2415512Z | `proofs/mo-270518.lean` | ok |
+2026-12-04T00:27:42.2415712Z | `proofs/mo-270758.lean` | ok |
+2026-12-04T00:27:42.2415915Z | `proofs/mo-272053.lean` | ok |
+2026-12-04T00:27:42.2416115Z | `proofs/mo-272637.lean` | ok |
+2026-12-04T00:27:42.2416309Z | `proofs/mo-275264.lean` | ok |
+2026-12-04T00:27:42.2416503Z | `proofs/mo-280231.lean` | ok |
+2026-12-04T00:27:42.2416707Z | `proofs/mo-280391.lean` | ok |
+2026-12-04T00:27:42.2416903Z | `proofs/mo-288778.lean` | ok |
+2026-12-04T00:27:42.2417103Z | `proofs/mo-289493.lean` | ok |
+2026-12-04T00:27:42.2417301Z | `proofs/mo-292522.lean` | ok |
+2026-12-04T00:27:42.2417709Z | `proofs/mo-300026.lean` | ok |
+2026-12-04T00:27:42.2417911Z | `proofs/mo-301100.lean` | ok |
+2026-12-04T00:27:42.2418131Z | `proofs/mo-302996.lean` | github_unavailable |
+2026-12-04T00:27:42.2418391Z | `proofs/mo-307234.lean` | github_unavailable |
+2026-12-04T00:27:42.2418636Z | `proofs/mo-322254.lean` | github_unavailable |
+2026-12-04T00:27:42.2418866Z | `proofs/mo-322707.lean` | ok |
+2026-12-04T00:27:42.2419234Z | `proofs/mo-323311.lean` | ok |
+2026-12-04T00:27:42.2419437Z | `proofs/mo-323549.lean` | ok |
+2026-12-04T00:27:42.2419630Z | `proofs/mo-324609.lean` | ok |
+2026-12-04T00:27:42.2419832Z | `proofs/mo-334310.lean` | ok |
+2026-12-04T00:27:42.2420025Z | `proofs/mo-342046.lean` | ok |
+2026-12-04T00:27:42.2420218Z | `proofs/mo-344406.lean` | ok |
+2026-12-04T00:27:42.2420421Z | `proofs/mo-348075.lean` | ok |
+2026-12-04T00:27:42.2420618Z | `proofs/mo-350124.lean` | ok |
+2026-12-04T00:27:42.2420811Z | `proofs/mo-356586.lean` | ok |
+2026-12-04T00:27:42.2421014Z | `proofs/mo-357904.lean` | ok |
+2026-12-04T00:27:42.2421210Z | `proofs/mo-358318.lean` | ok |
+2026-12-04T00:27:42.2421409Z | `proofs/mo-360847.lean` | ok |
+2026-12-04T00:27:42.2421600Z | `proofs/mo-364179.lean` | ok |
+2026-12-04T00:27:42.2421792Z | `proofs/mo-366807.lean` | ok |
+2026-12-04T00:27:42.2421991Z | `proofs/mo-372838.lean` | ok |
+2026-12-04T00:27:42.2422194Z | `proofs/mo-377978.lean` | ok |
+2026-12-04T00:27:42.2422396Z | `proofs/mo-383780.lean` | ok |
+2026-12-04T00:27:42.2422594Z | `proofs/mo-385882.lean` | ok |
+2026-12-04T00:27:42.2422788Z | `proofs/mo-392135.lean` | ok |
+2026-12-04T00:27:42.2422987Z | `proofs/mo-392258.lean` | ok |
+2026-12-04T00:27:42.2423185Z | `proofs/mo-392856.lean` | ok |
+2026-12-04T00:27:42.2423379Z | `proofs/mo-407582.lean` | ok |
+2026-12-04T00:27:42.2423579Z | `proofs/mo-415060.lean` | ok |
+2026-12-04T00:27:42.2423779Z | `proofs/mo-415067.lean` | ok |
+2026-12-04T00:27:42.2424000Z | `proofs/mo-418998.lean` | ok |
+2026-12-04T00:27:42.2424213Z | `proofs/mo-419545.lean` | ok |
+2026-12-04T00:27:42.2424414Z | `proofs/mo-419663.lean` | ok |
+2026-12-04T00:27:42.2424604Z | `proofs/mo-420810.lean` | ok |
+2026-12-04T00:27:42.2424804Z | `proofs/mo-425294.lean` | ok |
+2026-12-04T00:27:42.2425000Z | `proofs/mo-430580.lean` | ok |
+2026-12-04T00:27:42.2425198Z | `proofs/mo-438082.lean` | ok |
+2026-12-04T00:27:42.2425390Z | `proofs/mo-440464.lean` | ok |
+2026-12-04T00:27:42.2425696Z | `proofs/mo-451322.lean` | ok |
+2026-12-04T00:27:42.2425904Z | `proofs/mo-453136.lean` | ok |
+2026-12-04T00:27:42.2426105Z | `proofs/mo-453910.lean` | ok |
+2026-12-04T00:27:42.2426340Z | `proofs/mo-460310.lean` | ok |
+2026-12-04T00:27:42.2426548Z | `proofs/mo-460635.lean` | ok |
+2026-12-04T00:27:42.2426739Z | `proofs/mo-462730.lean` | ok |
+2026-12-04T00:27:42.2426936Z | `proofs/mo-465881.lean` | ok |
+2026-12-04T00:27:42.2427137Z | `proofs/mo-472221.lean` | ok |
+2026-12-04T00:27:42.2427329Z | `proofs/mo-482190.lean` | ok |
+2026-12-04T00:27:42.2427832Z | `proofs/mo-485041.lean` | ok |
+2026-12-04T00:27:42.2428034Z | `proofs/mo-506614.lean` | ok |
+2026-12-04T00:27:42.2428229Z | `proofs/mo-508870.lean` | ok |
+2026-12-04T00:27:42.2428461Z | `proofs/mo-53890.lean` | ok |
+2026-12-04T00:27:42.2428663Z | `proofs/mo-71771.lean` | ok |
+2026-12-04T00:27:42.2428861Z | `proofs/mo-77553.lean` | ok |
+2026-12-04T00:27:42.2429052Z | `proofs/mo-81903.lean` | ok |
+2026-12-04T00:27:42.2429253Z | `proofs/mo-91023.lean` | ok |
+2026-12-04T00:27:42.2429445Z | `proofs/mo-91560.lean` | ok |
+2026-12-04T00:27:42.2429673Z | `statements/mo-102729.lean` | credited at merge |
+2026-12-04T00:27:42.2429946Z | `statements/mo-130276.lean` | credited at merge |
+2026-12-04T00:27:42.2430213Z | `statements/mo-133842.lean` | credited at merge |
+2026-12-04T00:27:42.2430466Z | `statements/mo-135826.lean` | credited at merge |
+2026-12-04T00:27:42.2430721Z | `statements/mo-137839.lean` | credited at merge |
+2026-12-04T00:27:42.2430966Z | `statements/mo-150621.lean` | credited at merge |
+2026-12-04T00:27:42.2431221Z | `statements/mo-152963.lean` | credited at merge |
+2026-12-04T00:27:42.2431469Z | `statements/mo-154543.lean` | credited at merge |
+2026-12-04T00:27:42.2431714Z | `statements/mo-156461.lean` | credited at merge |
+2026-12-04T00:27:42.2431972Z | `statements/mo-171409.lean` | credited at merge |
+2026-12-04T00:27:42.2432220Z | `statements/mo-194436.lean` | credited at merge |
+2026-12-04T00:27:42.2432477Z | `statements/mo-195117.lean` | credited at merge |
+2026-12-04T00:27:42.2432856Z | `statements/mo-201746.lean` | credited at merge |
+2026-12-04T00:27:42.2433108Z | `statements/mo-207666.lean` | credited at merge |
+2026-12-04T00:27:42.2433367Z | `statements/mo-212334.lean` | credited at merge |
+2026-12-04T00:27:42.2433617Z | `statements/mo-212694.lean` | credited at merge |
+2026-12-04T00:27:42.2433869Z | `statements/mo-215585.lean` | credited at merge |
+2026-12-04T00:27:42.2434116Z | `statements/mo-215830.lean` | credited at merge |
+2026-12-04T00:27:42.2434363Z | `statements/mo-218426.lean` | credited at merge |
+2026-12-04T00:27:42.2434616Z | `statements/mo-229258.lean` | credited at merge |
+2026-12-04T00:27:42.2434866Z | `statements/mo-232293.lean` | credited at merge |
+2026-12-04T00:27:42.2435111Z | `statements/mo-235432.lean` | credited at merge |
+2026-12-04T00:27:42.2435363Z | `statements/mo-248407.lean` | credited at merge |
+2026-12-04T00:27:42.2435614Z | `statements/mo-252155.lean` | credited at merge |
+2026-12-04T00:27:42.2435867Z | `statements/mo-252381.lean` | credited at merge |
+2026-12-04T00:27:42.2436130Z | `statements/mo-25599.lean` | credited at merge |
+2026-12-04T00:27:42.2436385Z | `statements/mo-265797.lean` | credited at merge |
+2026-12-04T00:27:42.2436642Z | `statements/mo-266593.lean` | credited at merge |
+2026-12-04T00:27:42.2436892Z | `statements/mo-267506.lean` | credited at merge |
+2026-12-04T00:27:42.2437145Z | `statements/mo-270518.lean` | credited at merge |
+2026-12-04T00:27:42.2437535Z | `statements/mo-270758.lean` | credited at merge |
+2026-12-04T00:27:42.2437880Z | `statements/mo-272053.lean` | credited at merge |
+2026-12-04T00:27:42.2438132Z | `statements/mo-272637.lean` | credited at merge |
+2026-12-04T00:27:42.2438376Z | `statements/mo-275264.lean` | credited at merge |
+2026-12-04T00:27:42.2438629Z | `statements/mo-280231.lean` | credited at merge |
+2026-12-04T00:27:42.2438879Z | `statements/mo-280391.lean` | credited at merge |
+2026-12-04T00:27:42.2439128Z | `statements/mo-288778.lean` | credited at merge |
+2026-12-04T00:27:42.2439496Z | `statements/mo-289493.lean` | credited at merge |
+2026-12-04T00:27:42.2439752Z | `statements/mo-292522.lean` | credited at merge |
+2026-12-04T00:27:42.2440002Z | `statements/mo-300026.lean` | credited at merge |
+2026-12-04T00:27:42.2440258Z | `statements/mo-301100.lean` | credited at merge |
+2026-12-04T00:27:42.2440505Z | `statements/mo-302996.lean` | credited at merge |
+2026-12-04T00:27:42.2440757Z | `statements/mo-307234.lean` | credited at merge |
+2026-12-04T00:27:42.2441006Z | `statements/mo-322254.lean` | credited at merge |
+2026-12-04T00:27:42.2441255Z | `statements/mo-322707.lean` | credited at merge |
+2026-12-04T00:27:42.2441507Z | `statements/mo-323311.lean` | credited at merge |
+2026-12-04T00:27:42.2441754Z | `statements/mo-323549.lean` | credited at merge |
+2026-12-04T00:27:42.2442008Z | `statements/mo-324609.lean` | credited at merge |
+2026-12-04T00:27:42.2442262Z | `statements/mo-334310.lean` | credited at merge |
+2026-12-04T00:27:42.2442512Z | `statements/mo-342046.lean` | credited at merge |
+2026-12-04T00:27:42.2442768Z | `statements/mo-344406.lean` | credited at merge |
+2026-12-04T00:27:42.2443014Z | `statements/mo-348075.lean` | credited at merge |
+2026-12-04T00:27:42.2443355Z | `statements/mo-350124.lean` | credited at merge |
+2026-12-04T00:27:42.2443760Z | `statements/mo-356586.lean` | credited at merge |
+2026-12-04T00:27:42.2444152Z | `statements/mo-357904.lean` | credited at merge |
+2026-12-04T00:27:42.2444561Z | `statements/mo-358318.lean` | credited at merge |
+2026-12-04T00:27:42.2444971Z | `statements/mo-360847.lean` | credited at merge |
+2026-12-04T00:27:42.2445399Z | `statements/mo-364179.lean` | credited at merge |
+2026-12-04T00:27:42.2445797Z | `statements/mo-366807.lean` | credited at merge |
+2026-12-04T00:27:42.2446291Z | `statements/mo-372838.lean` | credited at merge |
+2026-12-04T00:27:42.2446689Z | `statements/mo-377978.lean` | credited at merge |
+2026-12-04T00:27:42.2447055Z | `statements/mo-383780.lean` | credited at merge |
+2026-12-04T00:27:42.2447599Z | `statements/mo-385882.lean` | credited at merge |
+2026-12-04T00:27:42.2448105Z | `statements/mo-392135.lean` | credited at merge |
+2026-12-04T00:27:42.2448446Z | `statements/mo-392258.lean` | credited at merge |
+2026-12-04T00:27:42.2448790Z | `statements/mo-392856.lean` | credited at merge |
+2026-12-04T00:27:42.2449129Z | `statements/mo-407582.lean` | credited at merge |
+2026-12-04T00:27:42.2449491Z | `statements/mo-415060.lean` | credited at merge |
+2026-12-04T00:27:42.2449875Z | `statements/mo-415067.lean` | credited at merge |
+2026-12-04T00:27:42.2450307Z | `statements/mo-418998.lean` | credited at merge |
+2026-12-04T00:27:42.2450677Z | `statements/mo-419545.lean` | credited at merge |
+2026-12-04T00:27:42.2451047Z | `statements/mo-419663.lean` | credited at merge |
+2026-12-04T00:27:42.2451408Z | `statements/mo-420810.lean` | credited at merge |
+2026-12-04T00:27:42.2451771Z | `statements/mo-425294.lean` | credited at merge |
+2026-12-04T00:27:42.2452154Z | `statements/mo-430580.lean` | credited at merge |
+2026-12-04T00:27:42.2452514Z | `statements/mo-438082.lean` | credited at merge |
+2026-12-04T00:27:42.2452889Z | `statements/mo-440464.lean` | credited at merge |
+2026-12-04T00:27:42.2453165Z | `statements/mo-451322.lean` | credited at merge |
+2026-12-04T00:27:42.2453441Z | `statements/mo-453136.lean` | credited at merge |
+2026-12-04T00:27:42.2453806Z | `statements/mo-453910.lean` | credited at merge |
+2026-12-04T00:27:42.2454071Z | `statements/mo-460310.lean` | credited at merge |
+2026-12-04T00:27:42.2454390Z | `statements/mo-460635.lean` | credited at merge |
+2026-12-04T00:27:42.2454720Z | `statements/mo-462730.lean` | credited at merge |
+2026-12-04T00:27:42.2455021Z | `statements/mo-465881.lean` | credited at merge |
+2026-12-04T00:27:42.2455406Z | `statements/mo-472221.lean` | credited at merge |
+2026-12-04T00:27:42.2455670Z | `statements/mo-482190.lean` | credited at merge |
+2026-12-04T00:27:42.2455922Z | `statements/mo-485041.lean` | credited at merge |
+2026-12-04T00:27:42.2456474Z | `statements/mo-506614.lean` | credited at merge |
+2026-12-04T00:27:42.2456806Z | `statements/mo-508870.lean` | credited at merge |
+2026-12-04T00:27:42.2457065Z | `statements/mo-53890.lean` | credited at merge |
+2026-12-04T00:27:42.2457607Z | `statements/mo-71771.lean` | credited at merge |
+2026-12-04T00:27:42.2457871Z | `statements/mo-77553.lean` | credited at merge |
+2026-12-04T00:27:42.2458127Z | `statements/mo-81903.lean` | credited at merge |
+2026-12-04T00:27:42.2458377Z | `statements/mo-91023.lean` | credited at merge |
+2026-12-04T00:27:42.2458645Z | `statements/mo-91560.lean` | credited at merge |
+2026-12-04T00:27:50.8647256Z 00:27:50 no credit owed
+2026-12-04T00:42:09.7631863Z open batches with a head not in the map this pass (not fetched in time): 3296
+2026-12-04T00:42:09.7661580Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 162
+2026-12-04T00:44:09.7960777Z ##[group]Run start=$(cat "$RUNNER_TEMP/work-start" 2>/dev/null || echo 0)
+2026-12-04T00:44:09.7961394Z [36;1mstart=$(cat "$RUNNER_TEMP/work-start" 2>/dev/null || echo 0)[0m
+2026-12-04T00:44:09.7961899Z [36;1mif [[ -z $PR ]] && (( $(date +%s) - start < 1800 )); then[0m
+2026-12-04T00:44:09.7962525Z [36;1m  echo "the loop ended within 30 minutes: not restarted (the schedule starts the next)"; exit 0[0m
+2026-12-04T00:44:09.7962982Z [36;1mfi[0m
+2026-12-04T00:44:09.7963455Z [36;1m# until 293 minutes after the job started (its limit is 300); each call is cut off after 60 seconds[0m
+2026-12-04T00:44:09.7964074Z [36;1mjs=$(cat "$RUNNER_TEMP/job-start" 2>/dev/null) && [[ $js =~ ^[0-9]+$ ]] || js=$(( start - 600 ))[0m
+2026-12-04T00:44:09.7964603Z [36;1mdeadline=$(( js + 293 * 60 )); t=0[0m
+2026-12-04T00:44:09.7964982Z [36;1mwhile :; do[0m
+2026-12-04T00:44:09.7965268Z [36;1m  t=$(( t + 1 ))[0m
+2026-12-04T00:44:09.7965995Z [36;1m  if others=$(timeout 60 gh run list -R "lefttosolve2/open-math-agents" -w batch-pr.yml -L 20 --json databaseId,status --jq \[0m
+2026-12-04T00:44:09.7966753Z [36;1m    '[.[] | select(.databaseId != 47201033250 and .status != "completed")] | length') && [[ $others =~ ^[0-9]+$ ]]; then[0m
+2026-12-04T00:44:09.7967884Z [36;1m    if (( others > 0 )); then echo "another batch-pr run is queued or running: not starting one"; exit 0; fi[0m
+2026-12-04T00:44:09.7968645Z [36;1m    if timeout 60 gh workflow run batch-pr.yml -R "lefttosolve2/open-math-agents" --ref main; then echo "started the next loop (try $t)"; exit 0; fi[0m
+2026-12-04T00:44:09.7969251Z [36;1m  else[0m
+2026-12-04T00:44:09.7969674Z [36;1m    echo "could not list the runs of batch-pr (try $t)" >&2[0m
+2026-12-04T00:44:09.7970032Z [36;1m  fi[0m
+2026-12-04T00:44:09.7970533Z [36;1m  (( $(date +%s) + 240 < deadline )) || break   # the next try: up to 120 s of sleep and 2 x 60 s of calls[0m
+2026-12-04T00:44:09.7971006Z [36;1m  sleep $(( t < 6 ? 20 * t : 120 ))[0m
+2026-12-04T00:44:09.7971433Z [36;1mdone[0m
+2026-12-04T00:44:09.7972021Z [36;1mecho "could not start the next loop in $t tries; the schedule starts it" >&2[0m
+2026-12-04T00:44:09.8000737Z shell: /usr/bin/bash -e {0}
+2026-12-04T00:44:09.8001192Z env:
+2026-12-04T00:44:09.8001463Z   ELAN_HOME: /mnt/oma/elan
+2026-12-04T00:44:09.8001812Z   OMA_FC: /mnt/oma/fc
+2026-12-04T00:44:09.8002102Z   BC: /mnt/oma/batch
+2026-12-04T00:44:09.8002371Z   WS: /mnt/oma/ws
+2026-12-04T00:44:09.8002737Z   CHECK_MEM: 6G
+2026-12-04T00:44:09.8002999Z   LANES: 3
+2026-12-04T00:44:09.8005207Z   GH_TOKEN: ***
+2026-12-04T00:44:09.8005485Z   PR: 
+2026-12-04T00:44:09.8005835Z ##[endgroup]
+2026-12-04T00:44:10.6616332Z another batch-pr run is queued or running: not starting one
+2026-12-04T00:44:10.6716924Z Post job cleanup.
+2026-12-04T00:44:10.7436539Z [command]/usr/bin/git version
+2026-12-04T00:44:10.7474081Z git version 2.56.1
+2026-12-04T00:44:10.7506949Z Temporarily overriding HOME='/home/runner/work/_temp/ef41e1d6-c975-47fd-bb2d-f793acb49521' before making global git config changes
+2026-12-04T00:44:10.7508052Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T00:44:10.7511573Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-12-04T00:44:10.7546646Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T00:44:10.7578187Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T00:44:10.8049122Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T00:44:10.8086055Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T00:44:10.8452846Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T00:44:10.8485590Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T00:44:10.8984428Z Cleaning up orphan processes
+2026-12-04T00:44:10.9239546Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
