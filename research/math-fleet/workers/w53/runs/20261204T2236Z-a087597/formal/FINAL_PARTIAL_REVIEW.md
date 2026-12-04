@@ -1,0 +1,27 @@
+# Independent closing review of the W53 partial results
+
+## Joint residues
+
+Reviewed JOINT_RESIDUES.md SHA256 e22a9af0ee426acb12df14a6f62adb82049da1bd2ea290289cb2dd11eddc1ffa. For every q coprime to 10 and every pair (r,y) modulo q, the construction does yield arbitrarily large positive integer indices n with n≡r and D(T(n))≡y. It admits any prescribed common power-of-ten divisor of n, T(n), and D(T(n)).
+
+With A copies of 4 and B copies of 8, the count polynomial before the leading correction has pure terms 78A²+32A and 312B²+44B, with cross term 312AB. This is 78s²+32s−20B for s=A+2B. The q copies of 2 contribute zero modulo q, including their unordered pair count because q is odd; the last 2 contributes the missing −20 at the very top. The two linear divisions are by units 4 and 20. At q=1 there is one block and both residue classes are the unique zero class.
+
+For the shorter exponent construction, equality of two pair sums determines the integer sum of the indices by division by 2p. It determines their product modulo p from the sums of squares since p is odd. Because 0≤i,j≤t<p, the unordered pair is unique. The pairs involving zero encode the linear exponents; the distinct remaining pair sums encode the diagonal and off-diagonal exponents. Thus the maximum block width two is below the chosen separation. The top digit 2 followed by a zero gives exact output length L−1. The stated polynomial length bound applies to an unconstrained choice of N; imposing extra base-prime divisibility can increase it. The theorem prescribes the index and output residues; the input value is constrained to be T(n). It does not show integer triangularity of the output.
+
+## Three rational leading phases
+
+Reviewed RATIONAL_PHASES.md SHA256 b9b3da29fc1d1f8e184e347f25a1d116585128ad15ef9ccfdd0905826a04aa04. In the three stated cases the leading square root α is the even integer 4, 8 or 20. The signed digit bound under D(m)≤C√m makes y−α10^s a bounded odd integer b. The resulting coefficients A, αb/4 and (b²−9)/8 of 9m are all integers. Peeling off the bottom two base-10^s digits gives the claimed fixed top and two long constant-digit runs. At residues c=0 and c=9 the signs used in the proof keep each filled low suffix inside the padded word, including an all-zero block.
+
+After removing true leading zeros, the surviving unequal-digit transitions still lie at fixed offsets from 0, s or 2s. Thus D(m) is a fixed polynomial in X=10^s on the branch. The assumed upper bound kills its quadratic term. Its linear term is positive because 2αbX+b² is unbounded and the original signed-digit inequality controls it by D. Its discriminant constant is nonzero by 2-adic parity. Clearing denominators and fixing s modulo 3 gives an integral point on a nonsingular cubic with nonzero constant and cubic coefficients, so Siegel gives finiteness. The result is qualitative, restricted to three of the eighteen leading-digit/parity cases, and allows D/√m to grow without bound.
+
+## Strict plateau and valuation restrictions
+
+Reviewed leading-v2-two.md SHA256 95311b27c15c1439e5ed58af7022df764a8ec7d735e169f7bd633e9e5060fc22. These are conditional restrictions on the precise polynomial correspondence E_i=−[X^i]R²/8 and B_i=5[X^i](S²+S) being the signed and unsigned versions of one decimal word at every interior degree. They are not exclusions of arbitrary polynomial indices, arbitrary triangular inputs, or exceptional finite powers.
+
+Deleting terminal zeros preserves the location of the lowest nonzero digit. Aligning the sign of that digit gives signed/unsigned agreement up to sign modulo twenty. This transfers the necessary 2-adic parities. With v₂(r_d)=2 the identities in characteristic two force both G(1)=1 and G=H+H². This is impossible in every degree under the stated assumptions, independent of coefficient size. Valuation three forces 4|d, and valuation four forces 2|d. In odd degree, valuation five with 25|r_d forces s≥7d/8, so it is excluded in degree seven. The degree-seven valuation-six restriction uses 125|r₇ and u≤5; at the end the square of the remaining binary polynomial cannot have an unopposed top term of odd degree seven. The decimal 5-adic assumptions at the two higher phases are substantive. The enumerated normalized survivors “seven, eight and nine” additionally require the normalization bound on J in |r₇|∈{2,4,8}·10^J; the displayed group identities alone impose no such numerical ceiling. The exclusions do not assert that any surviving valuation yields a family. In the statement about deleting two decimal zeros, “at least two” is the needed and justified wording.
+
+## Leading coefficient on an exact power of ten
+
+For the nonnegative-coefficient case of inverse §5, put 10^s≤q_d<10^(s+1). Dividing Q(10^k) by 10^(dk) gives q_d plus a nonnegative quantity tending to zero. Thus the lower length threshold holds with a weak inequality, including q_d=10^s and the pure monomial Q=q_dX^d. The upper threshold is eventually strict. The exact eventual length is dk+s+1 and, when 2h=d, an extra input digit requires b≥s+2. With negative lower coefficients the length can instead drop by one at the boundary (Q=X−1 is an example); that case is separately excluded by the first-borrow theorem. No correction to the boundary in §5 is needed.
+
+The source-linked finite checks recorded 133,400 joint residue pairs, 1,407 stabilized phase outputs, and 82,304 signed-digit controls. These are consistency checks. The infinite assertions above rely on the corresponding proofs.

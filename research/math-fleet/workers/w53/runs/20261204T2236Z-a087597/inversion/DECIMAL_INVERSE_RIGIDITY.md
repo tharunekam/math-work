@@ -11,7 +11,7 @@ For arbitrary \(Q\) in this class, an infinite solution set forces an identity i
 P(X)^2=B(X)+8a\,10^bX^{2h},
 \qquad \lceil d/2\rceil\le h\le d,\quad a\in\{1,\ldots,9\},\quad b\in\mathbb Z.
 \]
-Here \(B\) is one of the finitely many explicit inverse branches in section 2. On an infinite subsequence the inputs have length \(2hk+b\). This applies in particular to \(Q=f(f+1)/2\) for each fixed decimal-rational polynomial index \(f\). The sign condition is on the coefficients of \(Q\) itself. The unrestricted simultaneous-triangular problem remains open in this work.
+Here \(B\) is one of the finitely many explicit inverse branches in section 2. On an infinite subsequence the inputs have length \(2hk+b\). This applies in particular to \(Q=f(f+1)/2\) for each fixed decimal-rational polynomial index \(f\). The sign condition is on the coefficients of \(Q\) itself. For a prescribed \(Q\), section 5 gives an effective decision of infinitude and constructs every infinite family on the resulting finite list. The unrestricted simultaneous-triangular problem remains open in this work.
 
 ## 1. Size of the difference
 
@@ -94,6 +94,24 @@ There is also a direct specialization of the argument above. Repeat the 2-adic e
 For a branch with a borrow, \(X=10^rU^v\) preserves the coefficient valuation \(-1\) at the first borrowed exponent. The added monomial has coefficient integral at eleven, including any coincidence of exponents. The minimum valuation of the coefficients of \(F\) is exactly \(-1\). For a rational polynomial square this minimum is twice the minimum for its root, since after scaling to valuation zero a nonzero polynomial over \(\mathbb F_{11}\) has nonzero square. The contradiction proves the finiteness assertion for every \(Q\) with a negative coefficient.
 
 For any branch, \(\deg F=u\) because \(9(8m+1)\) lies between positive constants times \(10^L=10^s U^u\) along realized inputs. Also \(u\ge vd\) by the length of \(D(m)=Q(10^k)\). All coefficients of \(F\) below exponent \(u\) occur at multiples of \(v\). Since \(P(0)\ne0\) and \(\deg P=u/2<u\), recursion for the coefficients of \(P^2=F\) gives \(P\in\mathbb Q[U^v]\). Thus \(u=2hv\) for a positive integer \(h\). We obtain \(L=2hk+b\) for an integer \(b\), and replacing \(U^v\) by \(10^{-r}X\) gives the identity stated in the theorem. We have \(2h\ge d\). If \(h>d\), write its root as \(p_hX^h+R(X)\) with \(R(0)\ne0\) and \(\deg R<h\). The highest cross term of \(2p_hX^hR+R^2\) has degree \(h+\deg R>d\), contradicting \(\deg B\le d\) after removing the leading monomial. This proves \(h\le d\).
+
+## 5. An effective decision for infinitude at each fixed polynomial
+
+There is a finite algorithm that decides whether a given \(Q\) as in the theorem has infinitely many triangular preimages as \(k\) varies. It also recovers the infinite families explicitly. Its proof gives no effective bound on the finite exceptional inputs.
+
+If \(Q(0)\notin\mathbb Z\), then \(Q(10^k)\) is nonintegral for all large \(k\), since every positive-degree term becomes integral. If \(Q\) has a negative coefficient, sections 2–4 give finiteness. We may therefore take \(Q(0)\) integral and all coefficients nonnegative. For large \(k\), the finitely many nonzero digit packets of \(10^wQ(10^k)\) are disjoint and the intervening differences are zero. From each possible input units digit, process the nonzero difference digits in order from low to high, taking both signed steps that keep the next digit between zero and nine. Each path is now independent of \(k\). Discard a zero final state; every leading zero difference repeats the terminal digit, and the input must have nonzero leading digit. The remaining branch fixes \(B\) and its final digit \(a\).
+
+For each integer \(h\) in the theorem's range, test whether \(B(0)\) is a nonzero rational square. For its positive square root \(p_0\) successively solve
+\[
+p_j=\frac{B_j-\sum_{i=1}^{j-1}p_ip_{j-i}}{2p_0},\qquad 1\le j\le h,
+\]
+where missing coefficients are zero. Discard a zero \(p_h\). Test all remaining square coefficients below \(2h\), then test whether \((p_h^2-B_{2h})/(8a)\) is a positive integral or reciprocal power of ten. If so it determines \(b\) uniquely. The final condition for the word is
+\[
+2hk+b\ \ge\ \operatorname{length}(Q(10^k))+1.
+\]
+For positive leading coefficient \(q_d\), write \(10^s\le q_d<10^{s+1}\) with \(s\) integral. Nonnegative lower coefficients give \(\operatorname{length}(Q(10^k))=dk+s+1\) eventually. Thus the length condition is effective: it holds eventually for \(2h>d\), and for \(2h=d\) it is exactly \(b\ge s+2\).
+
+Every branch passing all these tests constructs a genuine triangular input for every sufficiently large \(k\). Perform its signed walk and repeat its final digit \(a\) until the input has length \(2hk+b\). The integer \(m\) constructed in this way has \(D(m)=Q(10^k)\). The telescoping formula and polynomial identity give \(9(8m+1)=P(10^k)^2\). A rational number with integral square is an integer. This integer is divisible by three, and its quotient by three has odd square \(8m+1\), hence is odd. Thus \(m\) is triangular. These \(m\) are distinct for all sufficiently large \(k\), since their lengths increase. Conversely, the finite-branch proof in sections 2–4 forces at least one such compatible branch whenever there are infinitely many solutions. In fact, outside finitely many exceptional inputs all solutions lie on the resulting finite list of polynomial families: any affine line in section 3 carrying infinitely many solutions has the root identity of section 4 and passes the length test.
 
 ## References
 
