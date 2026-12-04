@@ -1,0 +1,223 @@
+{
+  "review": "Independent geometry and scope review",
+  "verdict": "Pass for the stated local retained-extension obstruction",
+  "source": {
+    "file": "RetainedExtensionObstruction.lean",
+    "sha256": "901d511d5583192d8faa890c37994f34040147b1c047292bd50834b06f827c5a"
+  },
+  "existing_checker_receipt": {
+    "file": "RetainedExtensionObstruction-check.json",
+    "sha256": "7b58edd70b3310d13fbd29aa7f1ae31aa113ba3851be7333279500c3115fd163",
+    "environment": {
+      "url": "https://live.lean-lang.org/",
+      "profile": "mathlib-stable",
+      "lean": "4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    "source_readback_matches": true,
+    "errors": 0,
+    "warnings": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "official_checker": false
+  },
+  "mathematical_coverage": {
+    "orientation_sign_pairs": 4,
+    "candidate_cell_roles_per_shape": 5,
+    "candidate_placements_through_origin": 20,
+    "survivors_after_excluding_three_neighbors": [
+      [
+        0,
+        -2,
+        -1,
+        1
+      ],
+      [
+        0,
+        -2,
+        1,
+        1
+      ]
+    ],
+    "adjacent_pairs_forced_to_collide_for_all_orientation_triples": 8,
+    "theorem": "A214294.EdgeHoles.retained_extension_cannot_cover_three"
+  },
+  "nonvacuity_witness": {
+    "tile_format": [
+      "elbow_x",
+      "elbow_y",
+      "horizontal_sign",
+      "vertical_sign"
+    ],
+    "old_tiles": [
+      [
+        1,
+        2,
+        -1,
+        -1
+      ],
+      [
+        3,
+        2,
+        1,
+        -1
+      ],
+      [
+        -3,
+        0,
+        1,
+        1
+      ],
+      [
+        7,
+        0,
+        -1,
+        1
+      ],
+      [
+        -2,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        1,
+        -1,
+        1
+      ],
+      [
+        2,
+        3,
+        1,
+        -1
+      ]
+    ],
+    "old_rect_inclusive": [
+      -3,
+      7,
+      0,
+      3
+    ],
+    "old_cells": 35,
+    "old_tiles_disjoint": true,
+    "occupied_x_at_each_y": {
+      "0": [
+        -3,
+        -2,
+        -1,
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "1": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "2": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "3": [
+        -2,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "isolated_edge_holes": [
+      0,
+      2,
+      4
+    ],
+    "retained_extensions_for_every_pair": [
+      {
+        "holes": [
+          0,
+          2
+        ],
+        "new_tiles": [
+          [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          [
+            2,
+            -2,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "holes": [
+          0,
+          4
+        ],
+        "new_tiles": [
+          [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          [
+            4,
+            -2,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "holes": [
+          2,
+          4
+        ],
+        "new_tiles": [
+          [
+            2,
+            -2,
+            -1,
+            1
+          ],
+          [
+            4,
+            -2,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "max_of_the_three_that_can_be_filled": 2,
+    "verification": "Direct enumeration of the five integer coordinates of each placement and set intersections; no additional Lean run."
+  },
+  "scope": "Conditional on preservation of occupied cells and on all three flagged holes being covered by new tiles. No extremality, exhaustive square packing, final hole count, OEIS recurrence or general exclusion of rearrangements follows."
+}
