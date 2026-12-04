@@ -14,7 +14,7 @@ open WastlundGhostRecurrenceLimit WastlundGhostSwitch
 /-- Compare positive-rate laws first, then take their common coefficient.
 The truncation cube on the larger board depends on the deleted ordinary
 column, so comparing the two truncation cubes pointwise would be wrong. -/
-theorem stage {m n k j : ℕ} (hi : j+1≤k) (hm : k≤m) (hn : k≤n)
+theorem stage {m n k j : ℕ} (hi : j+1 ≤ k) (hm : k ≤ m) (hn : k ≤ n)
     (b : Fin (n-k+j+1)) (z : ℂ) (hz : ‖z‖ < (m:ℝ)*n/k) (d : ℕ) :
     (∫ a, cubeSum d (recordedCubes (small (R:=Fin m) j univ b) z d) a
       ∂boardLaw m (n-k+j+1)) = coefficient m (n-k+j) j d z := by

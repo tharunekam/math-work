@@ -77,24 +77,20 @@ theorem priceObserved (U : R → Prop) [DecidablePred U] (G : C → Prop) [Decid
     cases e : label p with
     | none =>
       rw [e] at ht
-      change cost _ _ _ _ ((label p).elim _ _) c=firstTime p
-      rw [e,Option.elim_none,ordinaryCost]; exact ht
+      rw [Option.elim_none,ordinaryCost]; exact ht
     | some j =>
       rw [e] at ht
-      change cost _ _ _ _ ((label p).elim _ _) c=firstTime p
-      rw [e,Option.elim_some,ordinaryCost]; exact ht
+      rw [Option.elim_some,ordinaryCost]; exact ht
   · simp only [if_neg h]
     let p := ((v c).1,fun r : Outside U => (v c).2 r.val)
     have ht := attained p
     cases e : label p with
     | none =>
       rw [e] at ht
-      change cost _ _ _ _ ((label p).elim _ _) c=firstTime p
-      rw [e,Option.elim_none,cloneCost,if_pos rfl]; exact ht
+      rw [Option.elim_none,cloneCost,if_pos rfl]; exact ht
     | some j =>
       rw [e] at ht
-      change cost _ _ _ _ ((label p).elim _ _) c=firstTime p
-      rw [e,Option.elim_some,ordinaryCost]; exact ht
+      rw [Option.elim_some,ordinaryCost]; exact ht
 
 theorem cheapest (U : R → Prop) [DecidablePred U] (G : C → Prop) [DecidablePred G]
     (r₀ : Outside U) (v : Board R C) (B : ℝ) (bound : ∀ c,out U G r₀ (info U G v) c≤B)
@@ -112,6 +108,7 @@ theorem cheapest (U : R → Prop) [DecidablePred U] (G : C → Prop) [DecidableP
     rw [cloneCost]
     by_cases eq : j=c
     · subst j
+      change ¬G c at hy
       rw [if_pos rfl,observeOut,if_neg hy]
       exact clockLe _ none
     · rw [if_neg eq]

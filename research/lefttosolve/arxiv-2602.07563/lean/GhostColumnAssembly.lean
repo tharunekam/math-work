@@ -20,7 +20,7 @@ def A (k m n : ℕ) (z : ℂ) : ℕ → ℕ → ℂ
   | 0, _ => 0
   | j+1, d => mixedCoefficient m (n-k+j+1) j d ⟨0, Nat.zero_lt_succ _⟩ z
 
-theorem zero {k m n i : ℕ} (hm : k≤m) (hi : 1≤i) (hik : i≤k) (z : ℂ) :
+theorem zero {k m n i : ℕ} (hm : k ≤ m) (hi : 1 ≤ i) (hik : i ≤ k) (z : ℂ) :
     F k m n z i 0 = A k m n z i 0 := by
   obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : i ≠ 0)
   exact (WastlundGhostMixedEndpoints.actualZero (hik.trans hm) (by omega : j ≤ n-k+j)

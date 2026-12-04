@@ -48,7 +48,7 @@ theorem terminal {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) (z : ℂ) :
 
 /-- The remaining physical identities are on one fixed, concretely defined
 family of full volume coefficients. The base and registered endpoint are proved. -/
-theorem assemble {k m n : ℕ} (hm : k≤m) (hn : k≤n) (z : ℂ) (A : ℕ → ℕ → ℂ)
+theorem assemble {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) (z : ℂ) (A : ℕ → ℕ → ℂ)
     (zero : ∀ i, 1≤i → i≤k → F k m n z i 0 = A i 0)
     (top : ∀ i, 1≤i → i≤k → A i i=0)
     (race : ∀ i, 1≤i → i≤k → ∀ t, 0<t → t≤i →

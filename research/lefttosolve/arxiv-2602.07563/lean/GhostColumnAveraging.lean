@@ -22,7 +22,7 @@ structure Bounds (V : Vals m n) (t : ℝ) : Prop where
   bound : ∀ᵐ a ∂boardLaw m n, ∀ (S : Finset (Fin n)) (v : S → ℝ),
     v ∈ cube (↥S) (boardTotal a) → ‖V S (a,v)‖ ≤ Real.exp (t*boardTotal a)
 
-theorem recordedBounds (F : Family m n) (z : ℂ) (d : ℕ) {q : ℝ} (hq : 0≤q)
+theorem recordedBounds (F : Family m n) (z : ℂ) (d : ℕ) {q : ℝ} (hq : 0 ≤ q)
     (hc : ordinaryCompetitor F q) : Bounds (recordedCubes F z d) (max z.re 0*q) := by
   constructor
   · intro S
@@ -33,7 +33,7 @@ theorem recordedBounds (F : Family m n) (z : ℂ) (d : ℕ) {q : ℝ} (hq : 0≤
     exact dominated _ a _ ha (fill_nonnegative hB S hv) q _ hq hB
       (feasibleEvery F a s hs hn _ hp (S : Set (Fin n)) _) z d
 
-theorem mixedBounds (F G : Family m n) (z : ℂ) (d : ℕ) {q : ℝ} (hq : 0≤q)
+theorem mixedBounds (F G : Family m n) (z : ℂ) (d : ℕ) {q : ℝ} (hq : 0 ≤ q)
     (hc : ordinaryCompetitor F q) (hc' : ordinaryCompetitor G q) :
     Bounds (mixedCubes F G z d) (max z.re 0*q) := by
   constructor

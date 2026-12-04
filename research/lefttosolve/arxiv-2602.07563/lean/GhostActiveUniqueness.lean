@@ -49,14 +49,14 @@ theorem atBasis (S : Finset (Fin n)) (s : Support m n) (hs : enabled (S:Set (Fin
       rintro ⟨o,c⟩ hc
       cases o with
       | none =>
-        have h := hs c hc
+        have h : c ∈ S := hs c hc
         simp [extend,basis,h,eq_comm]
       | some r => simp [basis,eq_comm]
     _ = _ := by simp
 
 theorem nullTie (S : Finset (Fin n)) (s t : Support m n)
     (hs : enabled (S:Set (Fin n)) s) (ht : enabled (S:Set (Fin n)) t) (hne : s≠t) :
-    (volume : Measure (Board m n × (S → ℝ))) {y | linear S s y = linear S t y}=0 := by
+    ((volume : Measure (Board m n)).prod (volume : Measure (S → ℝ))) {y | linear S s y = linear S t y}=0 := by
   classical
   let L := linear S s-linear S t
   have hk : L.ker ≠ ⊤ := by
@@ -74,7 +74,7 @@ theorem nullTie (S : Finset (Fin n)) (s t : Support m n)
     change _ ↔ linear S s y-linear S t y=0
     exact sub_eq_zero.symm
   rw [he]
-  exact Measure.addHaar_submodule volume L.ker hk
+  exact Measure.addHaar_submodule ((volume : Measure (Board m n)).prod (volume : Measure (S → ℝ))) L.ker hk
 
 theorem sectionDistinct (S : Finset (Fin n)) :
     ∀ᵐ a ∂boardLaw m n, ∀ᵐ v : S → ℝ ∂volume,
@@ -83,7 +83,7 @@ theorem sectionDistinct (S : Finset (Fin n)) :
   classical
   have hac : (boardLaw m n).prod (volume : Measure (S → ℝ)) ≪ volume :=
     (boardAC m n).prod Measure.AbsolutelyContinuous.rfl
-  apply ae_ae_of_ae_prod
+  apply Measure.ae_ae_of_ae_prod
   rw [ae_all_iff]
   intro s
   rw [ae_all_iff]
@@ -115,7 +115,7 @@ theorem cubeWinners (S : Finset (Fin n)) (B : Board m n → ℝ) :
   obtain ⟨s,hs,hmin⟩ := T.exists_min_image (amount a x) hT
   have hb : best F a x s := ⟨by simpa [T] using hs,fun t ht => hmin t (by simp [T,ht])⟩
   have eq (t) (ht : t∈F) : amount a (extend S v) t=amount a x t :=
-    samePrice S a _ _ (fun c hc => by simp [x,extend,fill,hc]) t (hEnabled _ ht)
+    samePrice S a _ _ (fun c hc => by change c ∈ S at hc; simp [x,extend,fill,hc]) t (hEnabled _ ht)
   refine ⟨s,hb,?_⟩
   intro t ht
   apply hv t s (hEnabled _ ht.1) (hEnabled _ hb.1)

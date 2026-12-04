@@ -18,6 +18,18 @@ private def guard {ι : Type*} (D : ℝ) (x : ι → ℝ) (y : ℂ) : ℂ := by
   classical
   exact if ∀ c, 0 ≤ x c then D⁻¹ • y else 0
 
+private theorem guardRecorded {R C : Type*} [Fintype R] [Fintype C] [DecidableEq C]
+    (D : ℝ) (F : Set (Finset (Edge R C))) (w : R → C → ℝ) (x : C → ℝ) (z : ℂ) (d : ℕ) :
+    guard D x (recorded F w x z d) = readValue F w z d D x := by
+  classical
+  by_cases hx : ∀ c, 0 ≤ x c <;> simp only [guard,readValue,hx,if_true,if_false]
+
+private theorem guardMixed {R C : Type*} [Fintype R] [Fintype C] [DecidableEq C]
+    (D : ℝ) (F G : Set (Finset (Edge R C))) (w : R → C → ℝ) (x : C → ℝ) (z : ℂ) (d : ℕ) :
+    guard D x (mixed F G w x z d) = readMixed F G w z d D x := by
+  classical
+  by_cases hx : ∀ c, 0 ≤ x c <;> simp only [guard,readMixed,hx,if_true,if_false]
+
 private theorem removeGuards {ι : Type*} [Fintype ι] [DecidableEq ι] {B h : ℝ}
     (hB : 0 ≤ B) (hh : 0 < h) (D : ℝ) (d : ℕ) (Y : (ι → ℝ) → ℂ)
     (V : (S : Finset ι) → (S → ℝ) → ℂ) (K : ℝ)
@@ -79,7 +91,8 @@ theorem recordedBoardLimit (F : Family m n) (z : ℂ) (d : ℕ) {q : ℝ}
     filter_upwards [ae_nonnegative m n, ae_total_nonnegative m n, hcomp] with a ha hB hs
     obtain ⟨s,hs,hn,hp⟩ := hs
     apply removeGuards hB hh
-    exact matchingExpansion F a ha s hs hn q (boardTotal a) hq hq₁ hB hp h hh z d
+    simpa only [recordedData,recordedCubes,guardRecorded,errorConstant] using
+      (matchingExpansion F a ha s hs hn q (boardTotal a) hq hq₁ hB hp h hh z d)
 
 theorem mixedBoardLimit (small large : Family m n) (z : ℂ) (d : ℕ) {q : ℝ}
     (hq : 0 ≤ q) (hq₁ : q ≤ 1) (ht : max z.re 0 * q < 1)
@@ -105,7 +118,8 @@ theorem mixedBoardLimit (small large : Family m n) (z : ℂ) (d : ℕ) {q : ℝ}
     obtain ⟨s,hs,hsn,hps⟩ := hs
     obtain ⟨t,ht',htn,hpt⟩ := ht'
     apply removeGuards hB hh
-    exact mixedExpansion small large a ha s t hs ht' hsn htn q (boardTotal a) hq hq₁ hB
-      hps hpt h hh z d
+    simpa only [mixedData,mixedCubes,guardMixed,errorConstant] using
+      (mixedExpansion small large a ha s t hs ht' hsn htn q (boardTotal a) hq hq₁ hB
+        hps hpt h hh z d)
 
 end WastlundGhostBoardMatchingLimit

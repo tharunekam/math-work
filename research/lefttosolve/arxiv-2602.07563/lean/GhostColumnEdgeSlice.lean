@@ -54,7 +54,7 @@ theorem smallAbsent (k : ℕ) (S : Finset C) (b : C) (hb : b∈S)
   exact hs.1.1.2 (none,b) ((Finset.mem_filter.mp hg).2) rfl
 
 theorem slice (k : ℕ) (S : Finset C) (b : C) (hb : b∉S)
-    (w : R → C → ℝ) (x : C → ℝ) (hw : ∀ r c,0≤w r c) (hx : ∀ c,0≤x c)
+    (w : R → C → ℝ) (x : C → ℝ) (hw : ∀ r c,0 ≤ w r c) (hx : ∀ c,0 ≤ x c)
     (p v : Finset (Edge R C)) (hp : uniqueBest (small k (S : Set C) b) w x p)
     (hv : uniqueBest (family (k+1) (S : Set C)) w x v)
     (B : ℝ) (hB : amount w x v ≤ B) (z : ℂ) :

@@ -29,7 +29,7 @@ theorem supportImage {k m n : ℕ} (a : Board m n) (x : Fin n → ℝ) :
   · rintro ⟨s,h₁,h₂,h₃,h₄⟩
     exact ⟨s,⟨h₁,h₂,h₃⟩,h₄.symm⟩
 
-private theorem feasible {k m n : ℕ} (hm : k≤m) (hn : k≤n) :
+private theorem feasible {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) :
     (family (R:=Fin m) k (∅ : Set (Fin n))).Nonempty := by
   let a : Board m n := fun _ _ => 0
   let x : Fin n → ℝ := fun _ => 0
@@ -44,7 +44,7 @@ private theorem feasible {k m n : ℕ} (hm : k≤m) (hn : k≤n) :
 
 /-- Under the actual iid ordinary law, the degree-zero recorded cost is
 the registered minimum for every choice of irrelevant ghost prices. -/
-theorem recordedOrdinary {k m n : ℕ} (hm : k≤m) (hn : k≤n) (z : ℂ) :
+theorem recordedOrdinary {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) (z : ℂ) :
     ∀ᵐ a ∂boardLaw m n, ∀ x : Fin n → ℝ,
       recorded (family k (∅ : Set (Fin n))) a x z 0 =
         Complex.exp (z*(minCost k m n a : ℂ)) := by
@@ -91,7 +91,7 @@ private theorem restrictEmpty {m n k : ℕ} :
   · rintro ⟨hl,hc,hn⟩
     exact ⟨⟨hl,hc,fun _ _ => trivial⟩,hn⟩
 
-theorem zeroAE {k m n : ℕ} (hm : k≤m) (hn : k≤n) (z : ℂ)
+theorem zeroAE {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) (z : ℂ)
     (B D : Board m n → ℝ) (hB : ∀ᵐ a ∂boardLaw m n, 0 ≤ B a)
     (hD : ∀ a, D a ≠ 0) :
     ∀ᵐ a ∂boardLaw m n, zeroCoefficient k a (B a) (D a) z =
@@ -111,7 +111,7 @@ theorem zeroAE {k m n : ℕ} (hm : k≤m) (hn : k≤n) (z : ℂ)
 
 /-- The unnormalized zero-stratum expectation is precisely the original
 quadrant integral for minCost, with no recursion or ghost-rate hypotheses. -/
-theorem registered {k m n : ℕ} (hm : k≤m) (hn : k≤n) (z : ℂ)
+theorem registered {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) (z : ℂ)
     (B D : Board m n → ℝ) (hB : ∀ᵐ a ∂boardLaw m n, 0 ≤ B a)
     (hD : ∀ a, D a ≠ 0) :
     (∫ a, zeroCoefficient k a (B a) (D a) z ∂boardLaw m n) =
@@ -126,7 +126,7 @@ def rawCoefficient {m n : ℕ} (k : ℕ) (a : Board m n) (B : ℝ) (z : ℂ) : �
 
 /-- After the board averaging removes its guards, no sign condition on the
 cutoff and no normalizing constant are needed at degree zero. -/
-theorem registeredRaw {k m n : ℕ} (hm : k≤m) (hn : k≤n) (z : ℂ)
+theorem registeredRaw {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) (z : ℂ)
     (B : Board m n → ℝ) :
     (∫ a, rawCoefficient k a (B a) z ∂boardLaw m n) =
       ∫ a : Board m n in {a | ∀ i j, 0 ≤ a i j},

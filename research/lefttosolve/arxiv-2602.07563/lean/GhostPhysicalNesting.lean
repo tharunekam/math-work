@@ -11,18 +11,21 @@ open WastlundGhostEdge WastlundGhostCloneCost WastlundGhostDeletion WastlundGhos
 
 variable {R C K : Type*} [DecidableEq R] [DecidableEq C]
 
-def fromSome (r : K ↪ Option R) (hn : none ∉ range r) : K ↪ R := by
-  have h (i : K) : ∃ a, r i=some a := by
-    cases he : r i with
-    | none => exact (hn ⟨i,he⟩).elim
-    | some a => exact ⟨a,rfl⟩
-  refine ⟨fun i => (h i).choose,fun i j e => ?_⟩
-  exact r.injective ((h i).choose_spec.trans ((congrArg some e).trans (h j).choose_spec.symm))
+private theorem someAt (r : K ↪ Option R) (hn : none ∉ range r) (i : K) :
+    ∃ a, r i = some a := by
+  cases he : r i with
+  | none => exact (hn ⟨i,he⟩).elim
+  | some a => exact ⟨a,rfl⟩
+
+def fromSome (r : K ↪ Option R) (hn : none ∉ range r) : K ↪ R where
+  toFun := fun i => (someAt r hn i).choose
+  inj' := by
+    intro i j e
+    exact r.injective ((someAt r hn i).choose_spec.trans
+      ((congrArg some e).trans (someAt r hn j).choose_spec.symm))
 
 theorem fromSome_eq (r : K ↪ Option R) (hn : none ∉ range r) (i : K) :
-    r i=some (fromSome r hn i) := by
-  unfold fromSome
-  exact Classical.choose_spec _
+    r i = some (fromSome r hn i) := (someAt r hn i).choose_spec
 
 /-- The unique smaller physical matching avoids b. Every augmented row it
 uses, including each ghost clone, is retained by the full physical optimum. -/

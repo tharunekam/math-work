@@ -72,14 +72,14 @@ theorem preimageCube (S : Finset C) (b : C) (hb : b∉S) (B : ℝ) :
   change (_ ∧ _) ↔ (_ ∧ _)
   constructor
   · rintro ⟨hl,hu⟩
-    have lo (i : S) : 0≤v i := by
+    have lo (i : S) : 0 ≤ v i := by
       rw [←atOld S b hb v t i]
       exact hl _
-    have up (i : S) : v i≤B := by
+    have up (i : S) : v i ≤ B := by
       rw [←atOld S b hb v t i]
       exact hu _
-    have lot : 0≤t := by rw [←atNew S b hb v t]; exact hl _
-    have upt : t≤B := by rw [←atNew S b hb v t]; exact hu _
+    have lot : 0 ≤ t := by rw [←atNew S b hb v t]; exact hl _
+    have upt : t ≤ B := by rw [←atNew S b hb v t]; exact hu _
     exact ⟨⟨lo,up⟩,lot,upt⟩
   · rintro ⟨⟨hl,hu⟩,⟨ht,hT⟩⟩
     constructor
@@ -92,7 +92,7 @@ theorem preimageCube (S : Finset C) (b : C) (hb : b∉S) (B : ℝ) :
       · simpa only [atNew] using hT
       · exact (atOld S b hb v t ⟨j,hs⟩).symm ▸ hu _
 
-theorem insertion (S : Finset C) (b : C) (hb : b∉S) (B : ℝ) (hB : 0≤B)
+theorem insertion (S : Finset C) (b : C) (hb : b∉S) (B : ℝ) (hB : 0 ≤ B)
     (Y : (↥(insert b S) → ℝ) → ℂ) (hi : IntegrableOn Y (cube (↥(insert b S)) B)) :
     (∫ y in cube (↥(insert b S)) B, Y y) =
     ∫ v in cube (↥S) B, ∫ t in (0:ℝ)..B, Y (join S b hb (v,t)) := by

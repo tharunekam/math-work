@@ -14,7 +14,7 @@ variable {R C D : Type*} [Fintype R] [Fintype C] [Fintype D]
 
 def edge (e : C ↪ D) : Edge R C ↪ Edge R D :=
   ⟨fun p => (p.1,e p.2), fun p q h =>
-    Prod.ext (congrArg Prod.fst h) (e.injective (congrArg Prod.snd h))⟩
+    Prod.ext (congrArg (fun u : Edge R D => u.1) h) (e.injective (congrArg (fun u : Edge R D => u.2) h))⟩
 
 def push (e : C ↪ D) (s : Finset (Edge R C)) : Finset (Edge R D) := s.map (edge e)
 

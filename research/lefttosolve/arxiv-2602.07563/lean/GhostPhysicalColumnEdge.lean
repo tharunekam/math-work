@@ -37,12 +37,12 @@ theorem zeroTerm (b : Fin (c+1)) (S : Finset (Fin (c+1))) (hb : b∈S) (z : ℂ)
     simp only [smallRestrict,smallAbsent j S b hb,zero_mul]
     simp
 
-theorem avoiding (hm : j+1≤m) (hc : j≤c) (b : Fin (c+1)) (S : Finset (Fin (c+1)))
+theorem avoiding (hm : j+1 ≤ m) (hc : j ≤ c) (b : Fin (c+1)) (S : Finset (Fin (c+1)))
     (hb : b∉S) (z : ℂ) (ht : max z.re 0 * ratio (j+1) m (c+1) < 1) :
     avg (mixedV m c j S.card b z) S - avg (smallV m c j S.card b z) S =
       z * avg (fullV m c j (S.card+1) z) (insert b S) := by
   let q := ratio (j+1) m (c+1)
-  have hq : 0≤q := ratio_nonnegative _ _ _
+  have hq : 0 ≤ q := ratio_nonnegative _ _ _
   have hs := deletedCompetitor hm hc univ b
   have hl := fullCompetitor hm (Nat.succ_le_succ hc) (univ : Set (Fin (c+1)))
   have hM := mixedBounds _ _ z S.card hq hs hl
