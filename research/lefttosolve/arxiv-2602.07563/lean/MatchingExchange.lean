@@ -72,6 +72,18 @@ def flip (old new : I ↪ R) (b : Block old new) : I ↪ R := by
     exact (hx ((shared_block old new hm).symm.trans hy)).elim
   · exact old.injective (by simpa [hx,hy] using he)
 
+@[simp] theorem flip_on (old new : I ↪ R) (b : Block old new) (c : I)
+    (h : blockOf old new c = b) : flip old new b c = new c := by
+  classical
+  change (if blockOf old new c = b then new c else old c) = new c
+  exact if_pos h
+
+@[simp] theorem flip_off (old new : I ↪ R) (b : Block old new) (c : I)
+    (h : blockOf old new c ≠ b) : flip old new b c = old c := by
+  classical
+  change (if blockOf old new c = b then new c else old c) = old c
+  exact if_neg h
+
 theorem flip_common (old new : I ↪ R) (b : Block old new) :
     range old ∩ range new ⊆ range (flip old new b) := by
   classical
@@ -79,18 +91,18 @@ theorem flip_common (old new : I ↪ R) (b : Block old new) :
   have hcd := shared_block old new hd.symm
   by_cases hc : blockOf old new c = b
   · refine ⟨d, ?_⟩
-    simpa [flip, hcd.trans hc] using hd
-  · exact ⟨c, by simp [flip, hc]⟩
+    simpa [hcd.trans hc] using hd
+  · exact ⟨c, by simp [hc]⟩
 
 theorem flip_one_new (old new : I ↪ R) (b : Block old new) {c d : I}
     (hc : flip old new b c ∉ range old) (hd : flip old new b d ∉ range old) : c = d := by
   classical
   have hx (a : I) (ha : flip old new b a ∉ range old) : blockOf old new a = b := by
     by_contra hn
-    exact ha ⟨a,by simp [flip, hn]⟩
+    exact ha ⟨a,by simp [hn]⟩
   have c' := hx c hc
   have d' := hx d hd
-  apply missing_unique old new (by simpa [flip, c'] using hc) (by simpa [flip, d'] using hd)
+  apply missing_unique old new (by simpa [c'] using hc) (by simpa [d'] using hd)
   exact c'.trans d'.symm
 
 /-- An actual improvement of complete column assignments can be realized by
@@ -118,6 +130,6 @@ theorem improvingExchange [Fintype I] (old new : I ↪ R) (cost : I → R → �
   convert hb using 1
   apply Finset.sum_congr rfl
   intro c _
-  by_cases hc : blockOf old new c = b <;> simp [flip, d, hc]
+  by_cases hc : blockOf old new c = b <;> simp [d, hc]
 
 end WastlundMatchingExchange
