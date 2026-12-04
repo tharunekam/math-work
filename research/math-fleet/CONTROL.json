@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T22:22:17Z",
-      "op": "record",
-      "revision": 1491,
-      "run_id": "codex-w08-e63cbe13d461-20261203T2155Z-resume",
-      "target": "arxiv-2602.07563",
-      "worker": "w08"
-    },
-    {
       "at": "2026-12-03T22:23:57.013701Z",
       "op": "heartbeat",
       "revision": 1492,
@@ -815,9 +807,17 @@
       "run_id": "w04-824b47c30bbe-20261204-existing-support",
       "target": null,
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-04T00:23:25Z",
+      "op": "record",
+      "revision": 1591,
+      "run_id": "w09-20261203T2325Z-continuation",
+      "target": "mo-316208",
+      "worker": "w09"
     }
   ],
-  "revision": 1590,
+  "revision": 1591,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -3529,7 +3529,40 @@
         "worker_generation": 17
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "15e30a5d24c8cc3bbf1ebb1ce66e823759a7552d",
+            "kind": "research",
+            "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0020/PROGRESS-0020.md",
+            "proof_sha256": "15ed4134bbc2908b821ce7de4c43a3260d5e6aa2fec4f2d605d2d40a11577f82",
+            "target_id": "mo-316208"
+          },
+          "canonical_accepted": false,
+          "conditional_kernel": {
+            "exit_code": 0,
+            "receipt": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0020/lean/receipt.json",
+            "scope": "conditional helper only; not exact root",
+            "source_sha256": "d432a4d6eb511ec2751069e05e048e25dd22d6327788c538fc5788139ae4fb4a"
+          },
+          "finite_bases": {
+            "count": 118,
+            "independent_review": "pass",
+            "lean_checked": false,
+            "range": [
+              11,
+              128
+            ],
+            "sha256": "0bc85fba88e9fd40633798d689dd5931790bdcce414cede98d48711faf7b0a22"
+          },
+          "full_original_solution": false,
+          "official_checked": false,
+          "scope": "Full original unresolved. 118 exact anchored finite witnesses independently replayed; conditional Lean assembly kernel checked but no translated template supplied. Separate bounded-gap insertion obstruction unformalized."
+        },
+        "owner": "w09",
+        "stage": "research",
+        "updated_at": "2026-12-04T00:23:25Z"
+      }
     },
     "mo-341854": {
       "generation": 5,
@@ -8133,7 +8166,7 @@
       }
     }
   },
-  "updated_at": "2026-12-04T00:22:46.073000Z",
+  "updated_at": "2026-12-04T00:23:25Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
