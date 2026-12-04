@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "audited_at_utc": "2026-12-04T18:57Z",
+  "scope": "Independent replay and completeness audit of pre-existing side-33 components. No SAT search, complete side-33 exclusion, new Lean check or original problem verdict.",
+  "continuation_base": "d054430d4ccd80c17d9faca6e4f2a6daac7cbba4",
+  "frozen_worker_repository": "tharunekam/math-work",
+  "frozen_worker_commit": "baff14066af3401d231f9ac785a589d1e6b4abf1",
+  "dependency_root": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/",
+  "checkpoint": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/",
+  "upstream_statement": {
+    "repository": "lefttosolve2/open-math-agents",
+    "observed_main": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
+    "path": "statements/oeis-a214294.lean",
+    "git_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37"
+  },
+  "runtime": {
+    "python_version_cmd": "python --version",
+    "python": "Python 3.12.16",
+    "node_version_cmd": "node --version",
+    "node": "v24.22.3",
+    "version_note": "Version probes ran in the same execution environment after the certificate process. No Lean, CaDiCaL or SAT search was run."
+  },
+  "archives": [
+    {
+      "name": "verified-full-board-consequences.tar.xz",
+      "parts": 4,
+      "size": 6126832,
+      "sha256": "0fd822ed9765fe18e7ae6bc18c1857c5cf85f9d05bbe764ec7375d2d08dc4193",
+      "part_hash_manifest": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packets.json"
+    },
+    {
+      "name": "n33-cap-evidence.tar.xz",
+      "parts": 8,
+      "size": 14037648,
+      "sha256": "2dce864768ffa3d01e0c28a06a50a582f4e9873b22b0e69b9e8bb6e5f8bc50e4",
+      "part_hash_manifest": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packets.json"
+    }
+  ],
+  "cap_replay": {
+    "transport": "Fetched each immutable packet part as base64; concatenated separately decoded byte streams in the order in packets.json. Verified final SHA-256. Read the tar members from those bytes.",
+    "checker_source": "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/source-audit/release-0937/check_lrat.mjs",
+    "checker_archive_member": "n33-cap-evidence/source/check_lrat.mjs",
+    "checker_sha256": "85148216448a5364afb1f22bdd297cf3298874fe4aa8476568bd3012bd586071",
+    "checker_bytes": 2815,
+    "checked_archive_manifest_files": 57,
+    "recomputed_five_hole_witnesses": 12,
+    "independent_witness_method": "Reconstructed all five cells of each supplied tile, checked legal anchors and both offsets in {0,2}, checked all tiles mutually disjoint, computed uncovered cells in the 16x33 cap, compared with the recorded tuple and required twelve distinct tuples.",
+    "actual_command_template": "node /workspace/scratch/3dc47d81b225/resume-1833/backlog-intake/replay/check.mjs /workspace/scratch/3dc47d81b225/resume-1833/backlog-intake/replay/input.cnf /workspace/scratch/3dc47d81b225/resume-1833/backlog-intake/replay/trace.lrat",
+    "actual_command_note": "The Python driver resolved node on PATH, replaced input.cnf and decompressed the corresponding proof to trace.lrat for each manifest replay pair, ran the reviewed checker, required exit zero and the JSON empty flag. These temporary files are not a retained artifact.",
+    "reproduction": [
+      "In the exact W10 checkout cd to the checkpoint directory and run python3 restore_packets.py.",
+      "Extract n33-cap-evidence.tar.xz into an empty directory.",
+      "Run python3 n33-cap-evidence/verify_packet.py to hash the original 57 entries, rebuild witnesses and replay all eight existing certificates. This is the archive's relocatable reproduction route, distinct from the independent driver used here."
+    ],
+    "successful_driver_exit": 0,
+    "successful_stdout": [
+      "REVIEWED_CHECKER 2815 85148216448a5364afb1f22bdd297cf3298874fe4aa8476568bd3012bd586071 archived 85148216448a5364afb1f22bdd297cf3298874fe4aa8476568bd3012bd586071",
+      "HASHED 57",
+      "PHYSICAL_WITNESSES 12",
+      "VERIFIED cap-33-16-4.cnf 70626 30560 True",
+      "VERIFIED cap-five-exhaustion.cnf 71684 132885 True",
+      "VERIFIED seam-cap-cert-0.cnf 71178 2138 True",
+      "VERIFIED seam-cap-cert-1.cnf 71196 3256 True",
+      "VERIFIED seam-cap-cert-2.cnf 71188 1997 True",
+      "VERIFIED seam-cap-cert-3.cnf 71268 2684 True",
+      "VERIFIED seam-cap-cert-4.cnf 71404 2946 True",
+      "VERIFIED seam-cap-cert-5.cnf 71188 2370 True",
+      "TOTAL 8"
+    ],
+    "preliminary_guard": "One preliminary driver stopped before the first LRAT replay because it incorrectly compared the checker against a checksum from a different side-35 record. The successful run compared independently retrieved checker source with the actual archive copy. The two exact byte strings have the same SHA-256 given above.",
+    "upper_seam_signatures": [
+      8,
+      26,
+      18,
+      98,
+      234,
+      18
+    ],
+    "total_upper_seam_signatures": 402,
+    "lower_half_exclusion_traces_in_cap_archive": 0
+  },
+  "coverage_audit": {
+    "orientation": "Four quadrant counts, four half-cross counts and one centre. After allocating two holes per quadrant, independently enumerate all weak compositions of six into nine parts, reject centre>1 or any cap<5, apply all eight D4 permutations of vector coordinates, and normalize with a minimum cap on top. Compared canonical representatives individually with the committed JSON.",
+    "budget_source": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/checkpoint-audit/physical-nine-region-budgets.json",
+    "eligible_oriented_vectors": 1378,
+    "representatives_by_minimum": {
+      "five": 156,
+      "six": 43,
+      "seven": 2
+    },
+    "six_with_two_hole_quadrant": 34,
+    "six_without_two_hole_quadrant": 9,
+    "seven_corner_budgets": [
+      [
+        2,
+        5,
+        5,
+        2
+      ],
+      [
+        3,
+        4,
+        4,
+        3
+      ]
+    ],
+    "corner_hitting_check": {
+      "original_nw_masks": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/packing33/local-hole-cuts.json",
+      "extra_nw_masks": "verified-full-board-consequences.tar.xz :: lift17/nw-masks.json",
+      "extra_mask_member_bytes": 11208,
+      "extra_mask_member_sha256": "af1226c72798a25c1c290dc8e3d5280815309bfe9bedc0604721e649225d0754",
+      "physical_note": "The test checks which hole sets hit every previously derived mask. It does not rerun the proof of physical validity of the masks.",
+      "original_9x9_masks": 33,
+      "additional_masks": 27,
+      "nine_by_nine_singletons": 0,
+      "nine_by_nine_pairs": 46,
+      "sixteen_by_sixteen_singletons": 0,
+      "sixteen_by_sixteen_pairs": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      ]
+    }
+  },
+  "q2552": {
+    "complete_monolithic_trace": false,
+    "monolithic_record": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packing33/mincap7/q2552.certificate.json",
+    "monolithic_solver_exit": -25,
+    "incomplete_raw_bytes": 419430400,
+    "split_records": [
+      {
+        "case_id": "p00",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "f10d200dd6c20e797120c207c41191eac8d5f42795520cace4d7845825a68367"
+      },
+      {
+        "case_id": "p01",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "4c8af4357805b4f8f3dc2bae933af452e5e54bd24ccf56cf4bcff3d505939996"
+      },
+      {
+        "case_id": "p02",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "d3315542597c58fb617303b02a6faf2d449a14fcbe722c24957425a72bd66ace"
+      },
+      {
+        "case_id": "p03",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "50347bd960125eae813e11853e872a114a7f9590f15db19cb7646b544c1feded"
+      },
+      {
+        "case_id": "p10",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "46528d4e1e45e614e1f82d9a175baf1965f7855d0208579bfa24a007aa5d677f"
+      },
+      {
+        "case_id": "p11",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "9e41782fbc2046d3333e2a1d21d83d93a3e80cb319ee502e2d24808cda6c16c5"
+      },
+      {
+        "case_id": "p12",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "4bc50243341a7369df9c90dda295bc3ec47be02ab74d3cb814c7e92915a03c18"
+      },
+      {
+        "case_id": "p13",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "bbe266bf5dc86edb3d08bf9c8e614142c5cdbcc7b17a22435141609e3cff8acc"
+      },
+      {
+        "case_id": "p20",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "071dbf544c3dd3cf1192d49a371a15725b7af726335db1fd7625748775cc8333"
+      },
+      {
+        "case_id": "p21",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "907eb2ec5b9dcd586725907797abfb8a3e3a871f74982c37fba1e651298f7d3b"
+      },
+      {
+        "case_id": "p22",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "dc85d8709393d240ae1e8b6074607813a5bc2e84020a59d077aa03cb39d322af"
+      },
+      {
+        "case_id": "p23",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "9ed35bab00928373641c6d289401f9a651af61b92457654f8c275f5d19ef5718"
+      },
+      {
+        "case_id": "p30",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "7af3a4ca7d41fd0411829f171d2f69fb12a08544fa245c370a2e63fbcc506ce7"
+      },
+      {
+        "case_id": "p31",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "ddfe2fa0d1026e71d0fa9e2c9a22c91732d66b855128919afa34de9d67ded59a"
+      },
+      {
+        "case_id": "p32",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "3b7790dc36ad9fc4dac05e7241b9a4aef2f5599c4c56ec8c1f802d315afd7291"
+      },
+      {
+        "case_id": "p33",
+        "status": "UNSAT",
+        "exit": 20,
+        "terminal_certificate": false,
+        "cnf_sha256": "c4491bc221eedf751259775d1948a8c44f282728ed1159aaca894e806c287360"
+      }
+    ],
+    "split_records_root": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packing33/mincap7/split/",
+    "split_terminal_lrat_files_in_committed_checkpoint": 0,
+    "archived_narrative": "STATUS.json reports an independently replayed 14,501-step first branch. The committed tree has all sixteen diagnostic result JSONs but no split LRAT; no terminal q2552 trace was located in either restored packet. A later 00:52 checkpoint is referred to as older-worker local scratch. This audit does not assert no other copy exists."
+  },
+  "q3443": {
+    "source": "research/math-fleet/workers/w10/runs/20261203T2340Z-completion/checkpoint-20261204T0026Z/packing33/mincap7/q3443.result.json",
+    "status": "UNKNOWN",
+    "original_seconds": 180,
+    "sha256": "ce4cffc3a2d77e46002d0417c7e07f8d5877513202560a7bcb32ce7405187288"
+  },
+  "root_status": "IN_PROGRESS"
+}
