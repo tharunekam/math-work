@@ -184,6 +184,10 @@ The 44 W19 sources required for the four-core proof and root axiom audit at 4156
 
 `W19MarkedTape` now has a clean three-declaration audit: shared fresh choices and unilateral transfers work with arbitrary branching tapes. `W19SuffixNegative.lean` has a successful clean source compile, with its separate axiom audit pending at this checkpoint. The new prefix-tree representation, the proposed three-outer-layer and relative-trie extensions, and the later open-game modules are supplied as explicitly unverified drafts. The independent clean-room replay of the already checked four-core theorem reached 27/44 modules before being paused to avoid shared I/O contention. Published-blob binding covers all 44 source modules; the earlier final four-core compile and axiom audit are unchanged. See REPLAY_FOUR_CORE.md.
 
+## Unconditional negative family for countable δ+4 (09:38 UTC)
+
+`W19SuffixNegative.negative_lift`, `.negative` and `.finite_negative` have an empty-output native source check and four standard-axiom-only prints. Thus ¬R(ω^(δ+4)) for every countable δ, including every finite n≥4 as γ=n. For arbitrary target-universe δ use `W19CountableDownlift.add_four_transfer`. See SUFFIX_FAMILY.md for the construction and SUFFIX_FOUR_VERIFIED.md for all 30 audited declarations in its extension. `W19PlainWingFanning.noUnmarkedWing` is also checked for an adaptive open-core configuration. Neither result settles β=ω³ or the full target.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

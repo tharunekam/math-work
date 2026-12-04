@@ -11,6 +11,7 @@ receipt is an official checker result for the full target.
 |---|---|---|
 | All countable β below ω³ | R(β) exactly for β ∈ {0,1,2,ω,ω²} | [W19InitialRange.iff_before_first_open](lean/W19InitialRange.lean) |
 | Countable β < ω⁵, except β=ω³ | R(β) exactly for β ∈ {0,1,2,ω,ω²} on this punctured range | [W19RangeFive.iff_below_five_except_three](lean/W19RangeFive.lean) |
+| β=ω^(δ+4), for countable δ; in particular all finite n≥4 in β=ω^n | R(β) is false. Four outer word layers over a countable coded alphabet carry the explicit countergraph | [W19SuffixNegative.negative_lift and finite_negative](lean/W19SuffixNegative.lean) |
 | β = ω⁴ | No triangle-free graph partition relation R(β); explicit counterexample in every universe | [W19FourCoreNegative.negative](lean/W19FourCoreNegative.lean) |
 | β < 3 | R(β) | [W19Specker.countable_ClassA_positive](lean/W19Specker.lean) |
 | β = ω | R(β), and in fact every finite blue target | [W19ChangPositive.ordinalCardinalRamsey_omega_opow_omega](lean/W19ChangPositive.lean) |
