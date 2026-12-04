@@ -18,8 +18,12 @@ expected_lines = {}
 for name in manifest['declarations']:
     audit_source += ['#check ' + name, '#print axioms ' + name]
     expected_lines[name] = len(audit_source)
-if manifest.get('full_target') is not None:
-    problems.append('This development checker verifies components only')
+audit_source += ['', 'example : MO516934.FullChainSufficiencyFalse := MO516934.fullCounterexample']
+expected_target = {'declaration': 'MO516934.fullCounterexample', 'proposition': 'MO516934.FullChainSufficiencyFalse', 'statement_sha256': '870605f29a0ad2601725693619f7528171fa0e5ba68787bb2974f345445e5216'}
+if manifest.get('full_target') != expected_target or hashlib.sha256((root/'Statement.lean').read_bytes()).hexdigest() != expected_target['statement_sha256']:
+    problems.append('Frozen full target binding mismatch')
+if expected_target['declaration'] not in manifest['declarations']:
+    problems.append('Full theorem omitted from audit')
 if (root / 'MO516934Audit.lean').read_bytes() != ('\n'.join(audit_source)+'\n').encode() or lines != expected_lines:
     problems.append('Audit source or location binding mismatch')
 
@@ -76,7 +80,7 @@ try:
 except (OSError, ValueError):
     runner = None
     problems.append('Missing runner exit')
-receipt = {'kind':'unregistered_target_kernel_check', 'full_target_proved':False, 'official_checker_run':False, 'canonical_acceptance':False, 'statement_registered':False, 'full_target':None,
+receipt = {'kind':'unregistered_target_kernel_check', 'full_target_proved':not problems, 'official_checker_run':False, 'canonical_acceptance':False, 'statement_registered':False, 'full_target':expected_target,
     'evidence_commit':(root/'evidence-commit.txt').read_text().strip(),
     'modules':manifest['modules'], 'results':results, 'axioms':axioms, 'runner_rc':runner,
     'success':not problems, 'problems':problems}

@@ -1,6 +1,7 @@
 import Statement
 import ChainPSD
 import HadamardObstruction
+import RepeatedChains
 
 /-!
 An explicit unconditional counterexample to the divisibility-chain criterion.
@@ -101,5 +102,11 @@ theorem coefficient_noExtension : ¬HasCovarianceExtension counterexampleCoeffic
 theorem chainSufficiencyFalse : ChainSufficiencyFalse := by
   exact ⟨counterexampleCoefficient, coefficient_one,
     coefficient_chainPSD, coefficient_noExtension⟩
+
+/-- The source chain condition holds even with repetitions, but no full
+covariance matrix exists. There are no additional mathematical hypotheses. -/
+theorem fullCounterexample : FullChainSufficiencyFalse := by
+  refine ⟨counterexampleCoefficient, coefficient_one, ?_, coefficient_noExtension⟩
+  exact chainPSD_with_repetitions coefficient_chainPSD
 
 end MO516934

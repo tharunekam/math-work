@@ -29,4 +29,13 @@ def HasCovarianceExtension (c : ℕ → ℝ) : Prop :=
 def ChainSufficiencyFalse : Prop :=
   ∃ c : ℕ → ℝ, c 1 = 1 ∧ DivisibilityChainPSD c ∧ ¬HasCovarianceExtension c
 
+/-- The original chain condition, including arbitrary repetitions. -/
+def AllDivisibilityChainPSD (c : ℕ → ℝ) : Prop :=
+  ∀ (n : ℕ) (k : Fin n → ℕ), (∀ i, 0 < k i) →
+    (∀ i j, i ≤ j → k i ∣ k j) → ∀ x : Fin n → ℝ,
+      0 ≤ ∑ i, ∑ j, x i * c (max (k i) (k j) / min (k i) (k j)) * x j
+
+def FullChainSufficiencyFalse : Prop :=
+  ∃ c : ℕ → ℝ, c 1 = 1 ∧ AllDivisibilityChainPSD c ∧ ¬HasCovarianceExtension c
+
 end MO516934
