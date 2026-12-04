@@ -96,7 +96,7 @@ theorem shifted_range_sidon (θ : E) (hθ : θ ∉ Set.range (algebraMap F E)) :
 /-- Reusable field-side Bose–Chowla theorem with the upstream Sidon predicate. -/
 theorem exists_unit_sidon [Fintype F] [Fintype E]
     (hlt : Fintype.card F < Fintype.card E) :
-    ∃ S : Finset (Additive Eˣ), IsSidon (S : Set _) ∧ S.card = Fintype.card F := by
+    ∃ S : Finset (Additive Eˣ), IsSidon (S : Set (Additive Eˣ)) ∧ S.card = Fintype.card F := by
   classical
   have hout : ∃ θ : E, θ ∉ Set.range (algebraMap F E) := by
     by_contra! h
@@ -119,7 +119,8 @@ theorem quadratic_ruler_data (F : Type*) [Field F] [Finite F] (p : ℕ)
     [Fact p.Prime] [CharP F p] :
     Nat.card (Additive (FiniteField.Extension F p 2)ˣ) = (Nat.card F)^2 - 1 ∧
     ∃ S : Finset (Additive (FiniteField.Extension F p 2)ˣ),
-      S.Nonempty ∧ IsSidon (S : Set _) ∧ S.card = Nat.card F := by
+      S.Nonempty ∧ IsSidon (S : Set (Additive (FiniteField.Extension F p 2)ˣ)) ∧
+        S.card = Nat.card F := by
   classical
   let E := FiniteField.Extension F p 2
   let : Fintype F := Fintype.ofFinite F
