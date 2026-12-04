@@ -250,3 +250,7 @@ GitHub run 47313614056 independently accepted the exact same parent SHA. All fou
 ### Whole-region Lean receipts: 22 regions now covered at the witness level
 
 In addition to the eight canonical crown regions, the complete arithmetic root contexts of 6, 7, 8, 9, 11, 14, 15, 21, 22, 23, 25, 27, 30, and 31 now have checked Lean witnesses. Nine of these were verified in a single grouped source, with each theorem individually audited; the 100-policy cell 8 passed separately. The canonical transfer and official positive files remain separately tracked.
+
+### Twenty-six checked root witnesses and independent original H2 attempt
+
+Eight crown cases and eighteen other arithmetic roots have zero-exit receipts. All four exact child routers now pass Lean. The frozen direct proof of the original H2 fits the positive file size limit, passes official lint and independently reproduces 9464 coefficient checks. It is not yet officially accepted. Start direct and repaired four-stratum original checkers against fresh upstream a3677bae. The earlier H3 verdict revealed the whole-row transfer and fin_cases interval obligations; their exact fixes are in the frozen candidates. No upstream PR or completed H2 is claimed.

@@ -1,0 +1,166 @@
+import FlatCases
+import AffineWireTree
+import CachedLeaf
+
+/-! Full joined certificate for one finite threshold region. -/
+
+namespace W22Vega13.C09
+open QuadraticCertificate FlatCases
+def t0 := roots 9 true
+def l0 : Linear 13 := ![-1,-1,-1,1,1,1,-1,-1,1,1,-1,1,1]
+def t1 := AffineClosure.positive t0 l0
+def t2 := AffineClosure.negative t0 l0
+def l1 : Linear 13 := ![1,-1,-1,-1,1,-1,1,-1,1,1,-1,1,1]
+def t3 := AffineClosure.positive t1 l1
+def t4 := AffineClosure.negative t1 l1
+def l4 : Linear 13 := ![1,-1,-1,-1,1,1,1,-1,1,1,-1,1,-1]
+def t7 := AffineClosure.positive t4 l4
+def t8 := AffineClosure.negative t4 l4
+def l2 : Linear 13 := ![1,1,-1,-1,1,-1,1,-1,-1,1,-1,1,1]
+def t5 := AffineClosure.positive t2 l2
+def t6 := AffineClosure.negative t2 l2
+end W22Vega13.C09
+
+namespace W22Vega13.C09.N3
+open QuadraticCertificate FlatCases CachedLeaf
+abbrev f := form t3
+local instance : NeZero t3.length := ⟨by decide +kernel⟩
+def p : Fin 6 → CachedRows.Data := ![⟨2,0x1d70c3e,0x10210101110,[.raw 2 0x3df7757 6 0x12702012e02]⟩,⟨6,0xa5ca078,0x1103100111200,[.raw 2 0x17df57f 19 0x5250a240a22022002180211040e050f012a02,.raw 3 0x25b2d925b6 8 0x32d012a04022a02]⟩,⟨6,0xd913a3,0x1106504311200,[.raw 2 0x177dd7f 19 0x525022002180211040e050b012a0224022206,.raw 4 0x8888a88c88888 23 0x22302142428220220061e041c04180217061506131913,.diag 2,.raw 3 0x377db5b76d 19 0x12d042404052a011d011b011801140112050d,.raw 2 0x17df57f 8 0x32d022a04012a02]⟩,⟨150,0xae5ff8,0x8761015430211,[.raw 8 0x73875541d7417dafc3c3c34141 24 0x192a0a2528220418140e0a0f2532240a220a2006180a110c,.raw 6 0x2082080c820d20820820 27 0xf2602f7251424782101d21d01ce197c1801ce0f400d1013142302,.raw 5 0x4c609826318c6084 18 0x14232822041e04170415041332050e042002,.diag 70,.diag 110,.diag 60,.diag 100]⟩,⟨2,0x527bb3,0x10110201110,[.raw 2 0x3dd7f57 8 0x12702012e022304]⟩,⟨90,0x1f263fc,0x111401030211,[.raw 6 0x208203b2820820820820 21 0x5a255a222420121b241812151211360e0511122402,.raw 7 0x681c61056e463468d1c8c18 41 0xe2c1e2507842310210c200c1f03a61d5a0e280d02b60c01fa0b1917012c052a5224322312180a0e0c,.raw 4 0xdd3dd33ddd333 18 0x52a3224041d041b0418041404120e052d02]⟩]
+def pts : List (ProductTerm t3.length) := [(0x12686564,3,34),(0x1587df,3,38),(0x34bd6556,11,36),(0x3032031,11,44),(0x1a0dadb8,12,35),(0x5e81ce,15,44),(0xd2449,16,40),(0x8f3eba,16,44),(0x206823,17,44),(0x4d0662d,18,34),(0x2295b0,18,38),(0x43413,18,43),(0x9e7068,18,44),(0x255f64,19,44),(0x292c9c8,20,34),(0x17791e22,20,35),(0x353049e,21,35),(0x2209a5,23,24),(0x1412764,23,34),(0x8b2717b,23,35),(0x4f59e4a,23,45),(0x45f5f1e,24,35),(0x5319242,24,45),(0x96e61d,25,32),(0x2d39c07,25,34),(0x3866f8a,25,39),(0x30de7,25,40),(0x15745c,25,44),(0x1d278e74,27,36),(0x9c22248,27,45),(0xdd9f158,28,36),(0x4b5b37d,30,34),(0x1909e74d,30,36),(0x5e34c25,31,36),(0x3198b28,32,45),(0x242e2e,33,44),(0x59c3b9d2,34,36),(0x784902,34,37),(0xac5b753,35,36),(0x4430e258,35,42),(0x3057b14a,35,46),(0x24c192f9,36,37),(0x17db2eb,36,38),(0xc02d68,36,44),(0x30103665,36,45),(0x2c6cda,37,38),(0x33ce6d,37,40),(0x436424,37,41),(0x181f23,37,43),(0x242207dd,37,45),(0x1493c04,40,45),(0x6edb608,42,45),(0x1e08db,3,43),(0xeb7a2d0,6,35),(0x126c8e,13,44),(0x2012e0,14,44),(37714,20,43),(0x58cff6,24,39),(0x142d94,26,44),(0x189d81,29,29),(0xa6a0679,30,45),(0xe11f38,32,37),(0x5da95fd,35,37),(0x43a84b,35,38),(0xaee1dc,36,40),(0x1a95e6fd,36,42),(0x57847,37,44),(87101,38,40),(0x5797a,39,43)]
+def sqs : List (SquareTerm 13) := [(0x21891aa0,![0,0,0,0,0,0,0,0,0,0,0,1,-1]),(0x1846d57e,![0,0,0,0,0,0,0,1,0,0,0,-1,0]),(0xc3bc037,![0,0,0,0,0,1,0,0,0,0,0,-1,0]),(0x2066656,![0,1,-1,-1,1,0,2,0,0,0,1,-4,1]),(160,![59,54,-66,108,-87,-86,-153,183,-102,-36,178,-209,256]),(2881,![220,164,-129,-256,-13,-53,26,-53,101,101,10,-70,-79]),(0x34807,![45,-3,-12,-14,14,20,20,-20,-5,-5,-23,-64,49]),(0x8ecba,![12,10,-14,3,-3,-8,-5,-10,-11,-11,16,13,10]),(35243,![2,56,-60,10,-9,-22,-32,-1,4,4,39,64,-52]),(0x1a476f,![3,0,0,-1,1,1,-1,0,1,1,-4,-1,-3]),(6617,![52,-91,-133,-63,67,-55,112,-91,85,85,45,256,-252]),(82144,![37,-10,-7,1,-4,-7,49,26,-64,-64,27,6,-5]),(5189,![122,-256,73,28,-15,124,42,142,13,13,-115,-228,115]),(3847,![61,-16,165,-35,-12,-38,-119,24,9,9,-256,133,-139]),(199,![240,-121,-70,-70,56,2,256,-130,-191,-191,-19,182,-7]),(0x2ab9a,![12,49,46,-1,-17,-9,-10,37,-64,-64,25,-52,-31])]
+def scale : ℕ := 67500
+def width : ℕ := 66
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem pos : ∀ k, 0 < mix scale (p k) := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem caps : capOK f p = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem bound : boundOK width scale f p pts sqs = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem energy : maskOK graph width scale f p pts sqs = true := by decide +kernel
+theorem conclusion : AffineWireTree.Solves t3 goal := by
+  intro x hx hs hc
+  exact sound graph width scale f p pts sqs pos caps bound energy x hs hx (form_nonneg x hc)
+end W22Vega13.C09.N3
+
+namespace W22Vega13.C09.N7
+open QuadraticCertificate FlatCases CachedLeaf
+abbrev f := form t7
+local instance : NeZero t7.length := ⟨by decide +kernel⟩
+def p : Fin 5 → CachedRows.Data := ![⟨16,0x1def2,0x5114031020011,[.raw 5 0x13421389a318c6108 39 0x126372501b4230820041e4c1d041c04160411120e4a0d46032819012619256424322316180a0b,.diag 5,.diag 15,.diag 5]⟩,⟨2,0x25806,0x1010010201110,[.raw 2 0x1df7f57 8 0x12e020c04012f02]⟩,⟨6,41023,0x14311000211,[.raw 4 0x9977977999d77 19 0x12a0205250a240a22022002180211040e050f,.raw 3 0x7e7f27fe49 8 0x32a062404032d02,.raw 2 0x17df57f 8 0x12d040904012a02]⟩,⟨46,40527,0x1040310121100,[.raw 6 0x9df3d4b277277249df7 54 0x1a02e0e2c0d2602c52513ec24088623021f4219049e18401701820f01cc0e02ca0c501b022c052564232c1d0219140e140b0a060511,.raw 7 0x40810216c81020408102040 18 0x2240201d224171d171b1718171417120a0d,.diag 4]⟩,⟨6,0xa8a7b,0x1104300111200,[.raw 2 0x177f57f 19 0x5250a22022002180211040e050d012a022404,.raw 4 0x888ac88888888 17 0x224020a24031d031b0318031403120a0d,.raw 3 0x25b2d925b6 8 0x32d012a04022a02]⟩]
+def pts : List (ProductTerm t7.length) := [(71192,6,43),(0x250b0,11,44),(0x3fb2d2,12,12),(0x5408d,12,21),(0x6bb7c,12,25),(0x358d6,12,35),(0x712d2,12,37),(0x432375,12,46),(6510,13,44),(0x59dda,14,35),(0x9b49e,14,36),(10340,15,44),(29257,16,44),(4066,17,44),(0x62d91,17,45),(0x3e143,18,35),(9398,18,38),(7455,18,43),(3095,18,44),(0x1bd16b,20,35),(0x33262,20,46),(16777,22,44),(0x4ba0d,23,35),(24430,23,45),(97856,24,24),(0x2a8a9,24,35),(0x2102a,25,37),(4666,25,38),(1011,25,40),(7009,25,43),(0x4f0e8,28,36),(4339,29,40),(0x886bf,29,46),(0x3aeeb,30,45),(0x1dbeff,31,36),(0x3d6486,35,42),(0x2b9ce,35,44),(0x13cdeb,36,37),(42425,36,40),(0x82ade9,36,45),(0x4ddb30,36,46),(20868,37,38),(2934,37,41),(0x1a6d1,37,46),(14180,38,46),(1661,44,44),(0x338ce,44,45),(0x3f7c6,45,47),(10591,6,40),(4702,10,25),(0x8508f,12,22),(0x1b92c,14,29),(5448,14,41),(35137,14,44),(0x67f6e,14,46),(47410,17,46),(0x51257,18,34),(0xcc76d,18,36),(0xc7956,18,45),(25569,20,45),(10897,22,25),(1471,23,43),(54219,27,36),(0x158ce9,27,45),(17525,28,44),(2412,30,40),(46322,32,46),(5343,33,44),(84125,34,37),(62669,35,37),(18545,35,40),(27548,36,38),(0x1ff85b,36,42),(16092,37,43),(766,38,47),(0x6285b,42,45),(0x19be7,45,46)]
+def sqs : List (SquareTerm 13) := [(0x13aad7,![0,0,0,0,0,0,0,0,0,0,0,1,-1]),(0xe004b,![0,0,0,0,0,0,1,0,0,0,0,-1,0]),(0x4bc0c9,![0,0,0,0,0,1,0,0,0,0,0,-1,0]),(3825,![4,-15,10,-1,0,7,6,1,3,3,-16,-2,-6]),(0x2af2f,![1,1,0,-1,1,-1,4,-2,-1,-1,-1,-1,3]),(21847,![3,0,0,1,-1,2,-4,1,-1,-1,-1,-3,4]),(0x246ab,![0,2,-2,-1,1,0,0,0,0,2,0,-4,2]),(68393,![1,-4,1,2,-1,2,2,2,0,-1,-1,-3,3]),(1485,![3,-4,-16,0,2,1,15,-2,-1,0,9,6,-2])]
+def scale : ℕ := 0x94c80
+def width : ℕ := 61
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem pos : ∀ k, 0 < mix scale (p k) := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem caps : capOK f p = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem bound : boundOK width scale f p pts sqs = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem energy : maskOK graph width scale f p pts sqs = true := by decide +kernel
+theorem conclusion : AffineWireTree.Solves t7 goal := by
+  intro x hx hs hc
+  exact sound graph width scale f p pts sqs pos caps bound energy x hs hx (form_nonneg x hc)
+end W22Vega13.C09.N7
+
+namespace W22Vega13.C09.N8
+open QuadraticCertificate FlatCases CachedLeaf
+abbrev f := form t8
+local instance : NeZero t8.length := ⟨by decide +kernel⟩
+def p : Fin 3 → CachedRows.Data := ![⟨16,10901,0x5114031020011,[.raw 5 0x13421389a318c6108 39 0x126372501b4230820041e4c1d041c04160411120e4a0d46032819012619256424322316180a0b,.diag 5,.diag 15,.diag 5]⟩,⟨2,34590,0x1102100111000,[.raw 2 0x17df57f 6 0x12d02012a02]⟩,⟨24,20045,0x1010010003120,[.raw 6 0x1b95b9656e59656dbce5 29 0x52f02232f1e2e1e2d062901b425481e0c1d0c1b0c19541302ac092317,.raw 6 0x199d99e76679e7c59667 25 0x72f02142e052d012c05250a23021e021c0c1b021714120515]⟩]
+def pts : List (ProductTerm t8.length) := [(3102,6,43),(54998,6,47),(83447,11,11),(30715,11,29),(14749,11,44),(0x1b844,11,45),(98253,12,37),(5827,14,25),(7175,14,37),(1993,14,44),(3937,17,25),(5717,17,37),(93978,18,35),(75642,18,36),(1123,18,38),(59788,18,45),(22427,18,47),(20725,21,25),(404,23,38),(1854,23,43),(11195,23,47),(7810,24,24),(2514,24,25),(63254,24,35),(11215,24,36),(9711,25,29),(171,25,43),(32732,25,47),(6626,27,29),(0x1d78e,27,36),(847,27,38),(116,27,41),(44376,28,35),(9526,28,47),(6342,29,29),(830,29,38),(1342,29,43),(53582,29,46),(0x26ae4,30,36),(1105,30,38),(862,30,43),(61367,30,45),(29759,30,47),(12108,31,35),(1197,32,32),(19680,32,35),(1537,32,36),(29057,32,42),(526,32,43),(1819,32,47),(5203,34,46),(0x7e2d1,35,36),(53751,35,37),(629,35,40),(0x5f5bb,35,42),(3252,35,44),(88070,35,46),(0x224bc,35,47),(0x55998,36,37),(13539,36,40),(3201,36,43),(7424,36,44),(0x57403,36,45),(1942,37,38),(2623,37,43),(0x1b5d6,37,45),(79823,37,47),(1034,38,46),(84,40,44),(3188,40,45),(922,40,46),(703,41,46),(3849,42,43),(21,43,44),(994,43,46),(7472,44,45),(186,44,47),(53504,46,47),(1413,6,32),(13358,23,45),(126,28,38),(293,31,32)]
+def sqs : List (SquareTerm 13) := [(0x1fe72,![0,0,0,0,0,0,0,0,0,1,0,-1,0]),(0x2ac09,![0,0,0,0,0,0,1,0,0,0,0,-1,0]),(0x1e668,![0,0,0,0,0,1,0,0,0,0,0,-1,0]),(63420,![0,0,1,0,0,0,0,0,0,0,0,-1,0]),(0x200b4,![0,1,0,-1,0,0,0,0,0,0,0,0,0]),(23,![8,64,1,-32,-31,-25,19,8,-22,-22,56,-8,-18])]
+def scale : ℕ := 2304
+def width : ℕ := 50
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem pos : ∀ k, 0 < mix scale (p k) := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem caps : capOK f p = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem bound : boundOK width scale f p pts sqs = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem energy : maskOK graph width scale f p pts sqs = true := by decide +kernel
+theorem conclusion : AffineWireTree.Solves t8 goal := by
+  intro x hx hs hc
+  exact sound graph width scale f p pts sqs pos caps bound energy x hs hx (form_nonneg x hc)
+end W22Vega13.C09.N8
+
+namespace W22Vega13.C09.N5
+open QuadraticCertificate FlatCases CachedLeaf
+abbrev f := form t5
+local instance : NeZero t5.length := ⟨by decide +kernel⟩
+def p : Fin 12 → CachedRows.Data := ![⟨2,0x32c347,0x10110101120,[.raw 2 0x3dd775f 6 0x12702012e02]⟩,⟨2,0x530fa61,0x1101001010021,[.raw 2 0x177ddfd 6 0x12e02012702]⟩,⟨2,0xcfe33c,0x10110121100,[.raw 2 0x3dd775f 11 0x12b192701261907012e02]⟩,⟨2690,0x978c89,0x8716015040312,[.raw 13 0xfbe7df3ef9f7cfbe7df3ef9f7cfbe7df43aa1d5a40 29 0x6280201962d062b01962502ac2402ac223c1b3c1678123c0e0bd20014,.raw 12 0x8838833b56d5d0b3b56d5d0bd0bd0bd0b289289 42 0x3902d022c082b0f2a019625039022501b501402b80e1201d72503ae2403ae2201922001921801f6110c,.raw 9 0x178bc132f178265e2f178bc1309978 33 0x23942a06a7260196df2502e0213f861d02e01a3f86194d8e0f46a8011e133c1202,.diag 1590,.diag 1590,.diag 1160,.diag 1160]⟩,⟨228,0xaea8d5,0x8706504111302,[.raw 8 0x5959ab7259ab92595959ababc4 37 0x202b39280b912516a22416a22202c01b02c01608f41204ba0e3213392d012b0a1b0a160209,.raw 8 0x6c6cb8b83fb8b83f3f3fb8b8b8 24 0x1be2502fc2402fc224c204c184c116b0e050f262a090e04,.diag 50,.raw 9 0xf67b43dedda87bd9ecf67b43e1ef6 18 0x5120204ba24391d391b391839142012050d,.diag 82,.diag 183,.diag 183]⟩,⟨670,0x2f44b6a,0x8716514000312,[.raw 11 0x3df7bef7defbdf7bef7defbdf7bf1d63ae7d 33 0x328020d8b2d432b07280d8b251a96241a9622059e1b059e160abc12059e0e1415,.raw 10 0x2807a92c7ab344b1c2cd334cd33425896 35 0x5f2d4b250196221e1b420e0a28253c243c222e20041d32180415041404122a116e0c16,.diag 370,.raw 8 0xbcbc26bcbc26bcbcbcbc2626bc 18 0x59e24431d431b431843140712020d1e1202,.diag 330,.diag 330,.diag 180]⟩,⟨18,0xb10576,0x1000110131200,[.raw 6 0x208208208227a0832820 21 0x22202052a05250a24022002180211040e3c020511,.raw 5 0x7ce7273dd3939f39 45 0x12c5a24282312180a0e0a06050d2d2e3f2c18ce2305e4222420121e0aa21d121c241a121605880e240d02f219]⟩,⟨228,0x350b9f5,0x8706504111302,[.raw 8 0x6b6bbd843ebda43e3e3ebdbdd6 38 0x202b39280b912516a22416a22202c01b02c01608f412780e3213392d012b0a1b0a16120e020b,.raw 7 0x1a3598d1acd98d1a359b366 36 0x132b132607b62507b6240eec2201be2001be1b01be1801be1404ba1104ba0e1917262d02,.diag 50,.raw 9 0xf67b43dedda87bd9ecf67b43e1ef6 18 0x5120204ba24391d391b391839142012050d,.diag 158,.diag 183,.diag 183]⟩,⟨9900,0x8c7937,0xba90810765432,[.raw 13 0x10008004000cab9ab80024fad850008004002001000 34 0x13ab2d632b632813ab250bd22207de1b07de160fbc1207de0e021313ab240dc22204,.raw 14 0x191197d591197d591164472d96446c17493d24fe3eec17 26 0x6e125059414059410060cf22e06912505941e05941d0594190a,.raw 15 0x3f877f0efe1dfc3bf877f0efe1dfc3bf877f0fa1660d6bf87 38 0xb28020cf22d0b2b0cf2250cf22419e42204a6206e1d01dc1b05941801dc1406f01109ba0e18,.diag 8780,.raw 12 0xb04b0437ab04b0437ab04b04b04b0437a37ab04 49 0x196e42e0196e42d04bc290196e4271099260394f1250196e4230193b61d578e193ca8180193b60f1e940d141903821202,.raw 13 0xac0bf03d7158bc9f5604d13f113445603d71eb9344 37 0x52423e42301ec1703b4140810ff2407c02311842203b42003b41b01c81901ec1301c81210,.raw 14 0x217085c1dd8e6f2170776217085c217085c1dd87762170 23 0x3efc2401b81d01b81b01b81801b8140a01b81230cc0904,.diag 8720,.diag 390,.diag 7050]⟩,⟨150,0x87f3e,0x7615041030211,[.raw 8 0xa27a5c70ca705ccaacacac3e3e 30 0xa2d0f2a192514220420041b0411100e101e241e2206200a180611140c0c,.raw 7 0x4132660c182660dfbf7dbb7 30 0x9267325682101f02002ca1d681a02ca1902ca0f01f00d1e130f25081804,.diag 90,.diag 90,.diag 120,.diag 40]⟩,⟨20700,0xb41ab0,0x1870610151432,[.raw 13 0x100080040002f1e8880040020010008004002001000 38 0x48d42d02f42b02f42848d4250191a8221d881b1d88163a90121d880e01e3ac0005151d882402,.raw 14 0x151bb2f605bc03e05b4fbfb454fbf00f159c567ed1700f 32 0xec92e1afa2506a61e04fc190ae4140ae4100c0cb12e04be1e0ae41d05e81908,.raw 16 0x7f037f037f037f037f037f037f037f037f037f03d45d83817f03 39 0x1728021afa2d172b1afa251afa2435f42208fe2001e61d03cc1b0ae41803cc140eb01113e20e18,.raw 14 0xcf08912244891224433c211838731f872916fab13ac4e 47 0x32fd2a49d1251cee215a9e20099e1d14b61a5a9e195eba1814b2136ab40f5eba0d09171d2c0a852502ac2208c41d08,.raw 15 0x36849a1cf56b2d058446f613439b4247646d08dec1ead4d0e 28 0x5e9c2402a21806e0143c120806e01d06e01b04be1806a4121adc090a,.diag 10610,.diag 3420]⟩,⟨740,0x470bc4,0x9817615040312,[.raw 11 0x389758de9c4c656f4e762145b8850ce19e54 36 0x4b2d022b2528461602f20e0a0b01aa2d072b01b92502f22402f2224a1b3c160194120211,.raw 10 0x27466198662b566251b62bfb63c337cc6 38 0x12b01b92502f222581b720e020b01eb2d372532240a236422602060180a14681103860c0215,.raw 6 0x2eb8bbae2eebaeb8b2ee 30 0x2fe2b05bc2a03e72614c125089a1d089a190ab20f01a094012811071202,.diag 300,.raw 8 0xcaca11caca11cacacaca1111ca 15 0x2f224251d251b251825140a251202,.diag 505,.diag 470,.diag 285]⟩]
+def pts : List (ProductTerm t5.length) := [(0xf19d81a,9,35),(0x1f43d660,9,36),(0x29be52f5,9,45),(0x93a55e6,11,36),(0xc1bf1,11,40),(0xcfe64c,11,43),(0x1f3e449,11,44),(0x41b3747f,11,45),(0x620c72d,12,24),(0x6674148b,12,34),(0x628b8c5,12,37),(0xd0f96,12,43),(0x1859237,12,44),(0x991a1f,14,25),(0x1be31fb,14,34),(0x84f7f1c,14,36),(0x12a518,14,43),(0x2a02cc,14,44),(0x3c8554a,16,37),(0x137748,16,43),(0xdb416,17,44),(0xe88bbc,18,24),(0x28dd7c2,18,29),(0x4d2a49f,18,34),(0x113c438,18,36),(0x1d39db,18,41),(0xa96f8b,18,44),(0xb94b3f,18,45),(0x53fb7b6,23,34),(0xb3aa9e,24,32),(0x407fcd8,24,34),(0x4e1bf3e,24,35),(0x2250f6,24,40),(0x1d256b,24,44),(0x28955a1,27,35),(0xcc870,29,32),(0x23bfc6e,29,35),(0xb5d40,29,40),(0xb9f0f,29,44),(0x78f0c,30,40),(0x26f8f08,31,34),(0x181f97,32,40),(0x1109afd,32,46),(0x182e8f2,34,40),(0xbce636,34,44),(0x1a6f0c13,34,46),(0x8d6333,36,37),(0x8bbd7f,36,40),(0x76453d,37,41),(0xe79552f,37,45),(0x1d512,38,40),(0x10bb9d1,40,45),(0x5c5020,43,46),(0xde6b05,10,37),(0xcad8f8,12,29),(0xbc1963,17,34),(0x57feae,20,34),(0x325f5,25,40),(0x9d2cb,29,38),(0x115c9be,34,36),(0x5cd38,37,38),(0x1e96bd,37,44),(0x3dea2,38,44),(0x49fd0,40,46)]
+def sqs : List (SquareTerm 13) := [(24589,![16,4,13,-9,9,-3,-10,7,-57,31,-36,-30,64]),(297,![18,45,-14,-6,-11,-29,-13,4,-19,25,25,-64,52]),(2780,![147,141,-14,-53,-51,-256,191,-68,-18,-142,110,81,-169]),(10145,![55,-16,3,-176,138,-132,-61,111,-175,256,-29,-253,254]),(9122,![57,73,-45,-7,-90,66,18,38,-87,146,-19,-256,143]),(0x2de7a34,![3,0,-4,-3,4,-4,4,-3,-2,3,-1,1,0]),(2775,![80,119,11,141,-162,-93,-120,199,-2,-34,184,-256,73]),(0x2c1da,![4,1,9,-17,-8,24,5,-2,-10,64,-33,-41,21]),(0x1d2a85,![11,4,-2,-8,2,-11,5,1,-16,1,2,3,3]),(0x1da89,![11,22,3,-44,-64,27,22,10,23,9,27,33,-9]),(4407,![174,42,15,87,-172,-36,-62,219,-181,39,105,-228,256]),(18810,![51,16,-7,-21,-64,6,31,8,35,-53,34,31,-25]),(2838,![110,212,-48,54,-256,42,24,67,-87,114,140,-184,-31]),(0x344b0,![2,0,0,-10,7,-1,1,0,-13,16,-10,-5,12]),(0x5249e,![9,-2,6,2,3,-12,-6,11,-15,-16,3,-3,4])]
+def scale : ℕ := 0x6e28224be071bc20b1390
+def width : ℕ := 132
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem pos : ∀ k, 0 < mix scale (p k) := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem caps : capOK f p = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem bound : boundOK width scale f p pts sqs = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem energy : maskOK graph width scale f p pts sqs = true := by decide +kernel
+theorem conclusion : AffineWireTree.Solves t5 goal := by
+  intro x hx hs hc
+  exact sound graph width scale f p pts sqs pos caps bound energy x hs hx (form_nonneg x hc)
+end W22Vega13.C09.N5
+
+namespace W22Vega13.C09.N6
+open QuadraticCertificate FlatCases CachedLeaf
+abbrev f := form t6
+local instance : NeZero t6.length := ⟨by decide +kernel⟩
+def p : Fin 7 → CachedRows.Data := ![⟨2,0x6eecb,0x10110201100,[.raw 2 0x3dd7f5f 17 0x12e02012c282302151213080e0a0b2d0d]⟩,⟨2,0x24fd28,0x20110101100,[.raw 2 0x3fd775f 23 0x12e02012c2d230120131d011601130a0e010d5f0c3213]⟩,⟨3420,0xa9aae,0x1987605411302,[.raw 12 0x5f04bfab97624bfab98165f05f05f0ab9ab9d5c 41 0x242b01ab2821b32542e62442e62207ca1b02e8161adc120dae0e0a1306d72d1b2b01941b028e160209,.raw 11 0x154b91722e45c8b91720aa1542a9722e45c8 29 0x4ba2d04ba2508f42201e42001e41801e41101e40e08f40c1001e41b02,.raw 13 0xef27794655de4ef28cabbcb89cef2779465632aef2 41 0x18712025dc22e092959d32702eeaa2356912211f72011f71b5a1a119d1911f71537ab1311f70f2219,.diag 1350,.raw 13 0x1000800400297f89d80040020010008004002001000 23 0x9bf240203ef2401ab1d01ab1b01ab1801ab1401ab120c,.diag 315,.raw 9 0x1ccc6633198cc660381c0e6633198 21 0xdae2e262c0eec2305ac1d02b00e1dd80c0c4c1b02,.diag 2205]⟩,⟨1170,0x191b71,0x1876504111302,[.raw 9 0x793ce1cf279c3afe82793ce1f0f87 37 0x1b2b1b2805a3250ac62402de22028e1b028e16049c12028e0e03c200051501872d01c82204,.raw 11 0x26a7a57b9e930abdd7b8d11a23457baf75ee 32 0x2d2e0926028e255a24049c22121d12187e110e0e02e80c14028e2d481b280e06,.diag 200,.raw 11 0x400801002507f28010020040080100200400 19 0x1a0240206d224751d751b751875147512020d,.diag 650,.raw 9 0xd46a351a8d46a351a99cce351a8d4 34 0xe882e04280cc02301c822282005f81d5015281003900e1c900c45a60a0b17042c02,.diag 810]⟩,⟨2,0xa14d8,0x1020110101100,[.raw 2 0x1fd775f 29 0x12e020c04042c052a01d2230221541d02160211260e040d0a0b01d715]⟩,⟨20800,0x1b90e8,0x8761501413002,[.raw 16 0x78b078b08af878b078b08af878b078b078b078b08af88af8c9f0 37 0x7a812022dda2d01ea2b01ea282dda255bb4245bb42212a41b12a41612a40e03bef0000515,.diag 4680,.raw 15 0x39c173833b8dce0b9df9dc6b98fabda98194033b8e771ae63 45 0x35c22e38eb2d03a02b03a0266c9a2335f41320c012050f05c62e04f12d2bae2320c02206c01e06c014029c130e,.raw 15 0x3bf077e1410147a778ca080efc1df827a077e141028203bf0 23 0x2d42408901d089018089012084ecc2408901b08901406,.raw 14 0x1e855b9de856fede857a1545d7a16d8fdedde857a1545d 39 0x478c2e02c52d422c1a2b1a284c96230284201ebc1d10a00e0193a20c1401812c03861401821006,.diag 17240,.diag 15290]⟩,⟨80,0xab82e,0x716541030211,[.raw 7 0x607a9214c5c93060c181224 36 0x52e232d0a2514220220021d0a1b0611080e0213012619250a24322204180a11320c020f,.raw 5 0x1821318c1318c6084 20 0x12290c2602de2528213c20281a3c0d0f0f041802,.diag 50,.raw 6 0x20820334820820820820 16 0x1424041d041b0418041404120c142402,.diag 50,.diag 55]⟩]
+def pts : List (ProductTerm t6.length) := [(0x17c0f58,11,36),(0x763a77,11,37),(0x21f6d1,11,45),(0x43fa41,12,24),(0x728e97,12,37),(0x14d319,13,14),(0xe4b1a,13,37),(0x4e3ec,14,14),(0x225324,14,37),(95364,14,43),(97814,15,44),(84065,16,17),(0x109aa7,16,36),(0xfc9c5,16,37),(55115,16,38),(84904,16,44),(0x1af0b3,16,46),(0x8d402,17,18),(0x808a5,17,20),(0x2117da,17,27),(0xc6470f,17,36),(43830,17,40),(62348,17,44),(0x770ef,18,24),(75297,18,25),(0xde4c7,18,29),(0x1f31fa,18,35),(0x197bd,18,43),(0x2c9f3,18,44),(0x1e28f6,18,45),(0x11c89f,20,35),(0x4f47c,24,29),(0x122f69,24,34),(0x19fb15b,24,35),(0x3018f,24,44),(0x8f757,25,37),(0xb2f13,27,29),(96507,27,44),(0x574d6,29,31),(0x5b85ea,29,36),(0x2b25d,29,44),(0x2609a,29,46),(0x2b970,31,34),(0x443504,31,35),(78556,33,44),(0xfbc973,34,36),(0x86b092,35,36),(0xc35d11,36,37),(0x10eb81f,36,46),(20588,37,40),(0x40bc7,37,44),(87969,40,45),(0x80753,11,24),(0x40ed9,11,25),(0x94421,11,30),(0x9ebc0,11,31),(0x204a10,12,14),(0x164d69,12,20),(0x55131,12,44),(91517,13,44),(0x6c267,14,36),(32698,14,44),(0x379f7,16,45),(92261,17,29),(11728,18,38),(35177,19,44),(0x6cdbe,19,46),(0x39f59,20,32),(947,20,38),(26689,20,43),(3529,25,40),(0xaaef5,27,35),(0x70e39,30,37),(2781,35,37),(59098,35,40),(18715,37,38)]
+def sqs : List (SquareTerm 13) := [(87,![82,153,-174,97,-51,82,45,83,-256,-225,0,256,120]),(36556,![6,-4,0,-5,4,-15,10,1,-9,8,3,12,-16]),(203,![39,-47,-23,15,3,-147,-72,117,-88,-86,167,-51,256]),(88750,![6,0,-4,2,-1,-3,7,1,-8,-10,1,16,-5]),(6048,![11,-9,-4,-7,7,-1,7,7,-16,16,-12,-2,2]),(2229,![20,-20,11,-14,22,-64,25,-23,14,13,4,35,15]),(0xd1713,![0,1,-1,0,-1,-2,1,2,-1,-4,4,1,-4]),(1895,![28,-34,-6,5,-3,-9,-6,42,-64,9,11,-10,47])]
+def scale : ℕ := 0x17030002200
+def width : ℕ := 85
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem pos : ∀ k, 0 < mix scale (p k) := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem caps : capOK f p = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem bound : boundOK width scale f p pts sqs = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem energy : maskOK graph width scale f p pts sqs = true := by decide +kernel
+theorem conclusion : AffineWireTree.Solves t6 goal := by
+  intro x hx hs hc
+  exact sound graph width scale f p pts sqs pos caps bound energy x hs hx (form_nonneg x hc)
+end W22Vega13.C09.N6
+
+namespace W22Vega13.C09
+open FlatCases
+theorem solve3 : AffineWireTree.Solves t3 goal := N3.conclusion
+theorem solve7 : AffineWireTree.Solves t7 goal := N7.conclusion
+theorem solve8 : AffineWireTree.Solves t8 goal := N8.conclusion
+theorem solve4 : AffineWireTree.Solves t4 goal := AffineWireTree.combine t4 l4 goal solve7 solve8
+theorem solve1 : AffineWireTree.Solves t1 goal := AffineWireTree.combine t1 l1 goal solve3 solve4
+theorem solve5 : AffineWireTree.Solves t5 goal := N5.conclusion
+theorem solve6 : AffineWireTree.Solves t6 goal := N6.conclusion
+theorem solve2 : AffineWireTree.Solves t2 goal := AffineWireTree.combine t2 l2 goal solve5 solve6
+theorem solve0 : AffineWireTree.Solves t0 goal := AffineWireTree.combine t0 l0 goal solve1 solve2
+end W22Vega13.C09
+#print axioms W22Vega13.C09.solve0
