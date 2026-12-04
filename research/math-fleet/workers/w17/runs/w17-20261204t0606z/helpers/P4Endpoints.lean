@@ -971,7 +971,6 @@ theorem exists_allocation_between
     have hmass : (∑ k : K, a k) = B+lam*S := by
       dsimp only [a]
       rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-      rfl
     refine ⟨a, habounds, ?_⟩
     rw [hmass, hproduct]
     ring
@@ -995,9 +994,11 @@ end MathFleetCapacityFill
 namespace MathFleetP4
 open scoped BigOperators
 
+theorem univ_four : (Finset.univ : Finset (Fin 4)) = {0,1,2,3} := by decide
+
 theorem sum_four (f : Fin 4 → ℝ) :
     (∑ i : Fin 4, f i) = f 0+f 1+f 2+f 3 := by
-  norm_num [Fin.sum_univ_succ] <;> ring
+  norm_num [univ_four, Fin.ext_iff] <;> ring
 
 noncomputable def energy (a : Fin 4 → ℝ) : ℝ :=
   2*(a 0*a 1+a 1*a 2+a 2*a 3)
@@ -1087,19 +1088,33 @@ noncomputable def lowCaps (w : V → ℝ) : Fin 4 → ℝ := ![
 noncomputable def lowAllocation (a : Fin 4 → ℝ) : Fin 7 → ℝ :=
   ![a 0,a 1,a 2,a 3,3/25,1/10,0]
 
+theorem lowAllocation0 (a : Fin 4 → ℝ) : lowAllocation a 0 = a 0 := rfl
+theorem lowAllocation1 (a : Fin 4 → ℝ) : lowAllocation a 1 = a 1 := rfl
+theorem lowAllocation2 (a : Fin 4 → ℝ) : lowAllocation a 2 = a 2 := rfl
+theorem lowAllocation3 (a : Fin 4 → ℝ) : lowAllocation a 3 = a 3 := rfl
+theorem lowAllocation4 (a : Fin 4 → ℝ) : lowAllocation a 4 = 3/25 := rfl
+theorem lowAllocation5 (a : Fin 4 → ℝ) : lowAllocation a 5 = 1/10 := rfl
+theorem lowAllocation6 (a : Fin 4 → ℝ) : lowAllocation a 6 = 0 := rfl
+
+theorem univ_seven : (Finset.univ : Finset (Fin 7)) = {0,1,2,3,4,5,6} := by decide
+
 theorem sum_seven (f : Fin 7 → ℝ) :
     (∑ i : Fin 7, f i) = f 0+f 1+f 2+f 3+f 4+f 5+f 6 := by
-  norm_num [Fin.sum_univ_succ] <;> ring
+  norm_num [univ_seven, Fin.ext_iff] <;> ring
 
 theorem low_mass (a : Fin 4 → ℝ) :
     (∑ i : Fin 7, lowAllocation a i) = (∑ i : Fin 4, a i)+11/50 := by
-  norm_num [sum_seven, MathFleetP4.sum_four, lowAllocation] <;> ring
+  rw [sum_seven, MathFleetP4.sum_four]
+  change a 0+a 1+a 2+a 3+3/25+1/10+0 = (a 0+a 1+a 2+a 3)+11/50
+  ring
 
 theorem low_energy (a : Fin 4 → ℝ) :
     MathFleetMantelGroups.mantelEnergy lowAdj (lowAllocation a) =
       MathFleetP4.energy a + 9/1250 := by
-  norm_num [MathFleetMantelGroups.mantelEnergy, sum_seven,
-    lowAdj, lowAllocation, Fin.ext_iff, MathFleetP4.energy] <;> ring
+  simp only [MathFleetMantelGroups.mantelEnergy, sum_seven,
+    lowAllocation0, lowAllocation1, lowAllocation2, lowAllocation3,
+    lowAllocation4, lowAllocation5, lowAllocation6]
+  norm_num [lowAdj, Fin.ext_iff, MathFleetP4.energy] <;> ring
 
 theorem low_sparse (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
     (h0 : (3:ℝ)/50 ≤ lowCaps w 0)
@@ -1187,19 +1202,32 @@ noncomputable def highCaps (w : V → ℝ) : Fin 4 → ℝ := ![
 noncomputable def highAllocation (a : Fin 4 → ℝ) : Fin 6 → ℝ :=
   ![a 0,a 1,a 2,a 3,9/50,0]
 
+theorem highAllocation0 (a : Fin 4 → ℝ) : highAllocation a 0 = a 0 := rfl
+theorem highAllocation1 (a : Fin 4 → ℝ) : highAllocation a 1 = a 1 := rfl
+theorem highAllocation2 (a : Fin 4 → ℝ) : highAllocation a 2 = a 2 := rfl
+theorem highAllocation3 (a : Fin 4 → ℝ) : highAllocation a 3 = a 3 := rfl
+theorem highAllocation4 (a : Fin 4 → ℝ) : highAllocation a 4 = 9/50 := rfl
+theorem highAllocation5 (a : Fin 4 → ℝ) : highAllocation a 5 = 0 := rfl
+
+theorem univ_six : (Finset.univ : Finset (Fin 6)) = {0,1,2,3,4,5} := by decide
+
 theorem sum_six (f : Fin 6 → ℝ) :
     (∑ i : Fin 6, f i) = f 0+f 1+f 2+f 3+f 4+f 5 := by
-  norm_num [Fin.sum_univ_succ] <;> ring
+  norm_num [univ_six, Fin.ext_iff] <;> ring
 
 theorem high_mass (a : Fin 4 → ℝ) :
     (∑ i : Fin 6, highAllocation a i) = (∑ i : Fin 4, a i)+9/50 := by
-  norm_num [sum_six, MathFleetP4.sum_four, highAllocation] <;> ring
+  rw [sum_six, MathFleetP4.sum_four]
+  change a 0+a 1+a 2+a 3+9/50+0 = (a 0+a 1+a 2+a 3)+9/50
+  ring
 
 theorem high_energy (a : Fin 4 → ℝ) :
     MathFleetMantelGroups.mantelEnergy highAdj (highAllocation a) =
       MathFleetP4.energy a := by
-  norm_num [MathFleetMantelGroups.mantelEnergy, sum_six,
-    highAdj, highAllocation, Fin.ext_iff, MathFleetP4.energy] <;> ring
+  simp only [MathFleetMantelGroups.mantelEnergy, sum_six,
+    highAllocation0, highAllocation1, highAllocation2, highAllocation3,
+    highAllocation4, highAllocation5]
+  norm_num [highAdj, Fin.ext_iff, MathFleetP4.energy] <;> ring
 
 theorem high_sparse (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
     (h0 : (3:ℝ)/40 ≤ highCaps w 0)

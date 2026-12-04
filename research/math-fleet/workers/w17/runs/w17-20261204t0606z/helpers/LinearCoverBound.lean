@@ -517,21 +517,396 @@ theorem base_of_original_region
   intro l hl
   simp only [base, List.mem_cons, List.not_mem_nil, or_false] at hl
   rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  all_goals
-    norm_num [Holds, HoldsConstraint, resolve, signedForm, Form.eval,
-      Form.neg, rows, sum_F16, Fin.ext_iff]
-  all_goals linarith only [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,hw0,hw1,hw2,hw3,hw4,hw5,hw6,hw7,hw8,hw9,hw10,hw11,hw12,hw13,hw14,hw15,hu0,hu1,hu2,hu3,hu4,hu5,hu6,hu7,hu8,hu9,hu10,hu11,hu12,hu13,hu14,hu15,hs]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨0, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((-1 : ℤ) : ℝ) * w 8 + ((1 : ℤ) : ℝ) * w 9 + ((-1 : ℤ) : ℝ) * w 10 + ((1 : ℤ) : ℝ) * w 11 + ((-1 : ℤ) : ℝ) * w 12 + ((1 : ℤ) : ℝ) * w 13 + ((1 : ℤ) : ℝ) * w 14 + ((-1 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h0]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨1, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((1 : ℤ) : ℝ) * w 0 + ((1 : ℤ) : ℝ) * w 1 + ((1 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((-1 : ℤ) : ℝ) * w 4 + ((-1 : ℤ) : ℝ) * w 5 + ((-1 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((-1 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((1 : ℤ) : ℝ) * w 10 + ((-1 : ℤ) : ℝ) * w 11 + ((1 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((1 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h1]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨2, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((1 : ℤ) : ℝ) * w 0 + ((1 : ℤ) : ℝ) * w 1 + ((1 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((-1 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h2]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨3, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((5429 : ℤ) : ℝ) + (((-25000 : ℤ) : ℝ) * w 0 + ((-25000 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((-25000 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((-25000 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h3]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨4, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((5429 : ℤ) : ℝ) + (((-25000 : ℤ) : ℝ) * w 0 + ((-25000 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((-25000 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h4]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨5, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((5429 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((-25000 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((-25000 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((-25000 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h5]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨6, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((5429 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((-25000 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((-25000 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((-25000 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h6]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨7, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((5429 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((-25000 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((-25000 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((-25000 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((-25000 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h7]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨8, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((5429 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((-25000 : ℤ) : ℝ) * w 5 + ((-25000 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((-25000 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((-25000 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h8]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨9, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((5429 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((-25000 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((-25000 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h9]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨10, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((3 : ℤ) : ℝ) + (((-10 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((-20 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((-20 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h10]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨11, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((-2 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((-2 : ℤ) : ℝ) * w 6 + ((-2 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((-2 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((-2 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((-2 : ℤ) : ℝ) * w 13 + ((-2 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h11]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨12, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((40651 : ℤ) : ℝ) + (((-350000 : ℤ) : ℝ) * w 0 + ((-350000 : ℤ) : ℝ) * w 1 + ((-350000 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((-25000 : ℤ) : ℝ) * w 12 + ((-25000 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h12]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨13, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((-83343 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((-300000 : ℤ) : ℝ) * w 6 + ((-300000 : ℤ) : ℝ) * w 7 + ((475000 : ℤ) : ℝ) * w 8 + ((475000 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h13]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨14, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((-1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((2 : ℤ) : ℝ) * w 6 + ((2 : ℤ) : ℝ) * w 7 + ((2 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((2 : ℤ) : ℝ) * w 11 + ((2 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h14]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨15, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((-118727 : ℤ) : ℝ) + (((1275000 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((-1700000 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((1275000 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((-1700000 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [h15]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨16, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((-5 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu0]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨17, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((1 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw0]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨18, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((-5 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu1]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨19, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((1 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw1]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨20, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((-5 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu2]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨21, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((1 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw2]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨22, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((-5 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu3]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨23, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((1 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw3]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨24, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((-5 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu4]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨25, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((1 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw4]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨26, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((-5 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu5]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨27, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((1 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw5]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨28, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((-5 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu6]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨29, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((1 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw6]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨30, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((-5 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu7]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨31, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((1 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw7]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨32, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((-5 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu8]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨33, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((1 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw8]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨34, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((-5 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu9]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨35, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((1 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw9]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨36, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((-5 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu10]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨37, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((1 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw10]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨38, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((-5 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu11]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨39, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((1 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw11]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨40, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((-5 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu12]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨41, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((1 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw12]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨42, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((-5 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu13]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨43, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((1 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw13]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨44, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((-5 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu14]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨45, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((1 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw14]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨46, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((-5 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hu15]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨47, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((0 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((1 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hw15]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨48, false⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((1 : ℤ) : ℝ) + (((-1 : ℤ) : ℝ) * w 0 + ((-1 : ℤ) : ℝ) * w 1 + ((-1 : ℤ) : ℝ) * w 2 + ((-1 : ℤ) : ℝ) * w 3 + ((-1 : ℤ) : ℝ) * w 4 + ((-1 : ℤ) : ℝ) * w 5 + ((-1 : ℤ) : ℝ) * w 6 + ((-1 : ℤ) : ℝ) * w 7 + ((-1 : ℤ) : ℝ) * w 8 + ((-1 : ℤ) : ℝ) * w 9 + ((-1 : ℤ) : ℝ) * w 10 + ((-1 : ℤ) : ℝ) * w 11 + ((-1 : ℤ) : ℝ) * w 12 + ((-1 : ℤ) : ℝ) * w 13 + ((-1 : ℤ) : ℝ) * w 14 + ((-1 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hs]
+  · apply holds_weak
+    change 0 ≤ Form.eval (signedForm rows ⟨48, true⟩) w
+    unfold Form.eval
+    rw [sum_F16]
+    change 0 ≤ ((-1 : ℤ) : ℝ) + (((1 : ℤ) : ℝ) * w 0 + ((1 : ℤ) : ℝ) * w 1 + ((1 : ℤ) : ℝ) * w 2 + ((1 : ℤ) : ℝ) * w 3 + ((1 : ℤ) : ℝ) * w 4 + ((1 : ℤ) : ℝ) * w 5 + ((1 : ℤ) : ℝ) * w 6 + ((1 : ℤ) : ℝ) * w 7 + ((1 : ℤ) : ℝ) * w 8 + ((1 : ℤ) : ℝ) * w 9 + ((1 : ℤ) : ℝ) * w 10 + ((1 : ℤ) : ℝ) * w 11 + ((1 : ℤ) : ℝ) * w 12 + ((1 : ℤ) : ℝ) * w 13 + ((1 : ℤ) : ℝ) * w 14 + ((1 : ℤ) : ℝ) * w 15)
+    norm_num
+    linarith only [hs]
 
 theorem cap0_of_cell (w : Fin 16 → ℝ)
     (h : ∀ g ∈ cells (0 : Fin 2), 0 ≤ evalAtom rows g w) :
     MathFleetLocalProfileCover.Cap0 w := by
   have h0 := h ⟨49,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨49,false⟩) w at h0
+  unfold Form.eval at h0
+  rw [sum_F16] at h0
+  change 0 ≤ ((-61 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((1000 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h0
+  norm_num at h0
   have h1 := h ⟨50,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨50,false⟩) w at h1
+  unfold Form.eval at h1
+  rw [sum_F16] at h1
+  change 0 ≤ ((-4 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((125 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h1
+  norm_num at h1
   have h2 := h ⟨51,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨51,false⟩) w at h2
+  unfold Form.eval at h2
+  rw [sum_F16] at h2
+  change 0 ≤ ((-67 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((1000 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h2
+  norm_num at h2
   have h3 := h ⟨52,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨52,false⟩) w at h3
+  unfold Form.eval at h3
+  rw [sum_F16] at h3
+  change 0 ≤ ((-1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((10 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h3
+  norm_num at h3
   have h4 := h ⟨53,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨53,false⟩) w at h4
+  unfold Form.eval at h4
+  rw [sum_F16] at h4
+  change 0 ≤ ((-187 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((1000 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h4
+  norm_num at h4
   have h5 := h ⟨54,false⟩ (by simp [cells])
-  norm_num [evalAtom, signedForm, Form.eval, Form.neg, rows, sum_F16, Fin.ext_iff] at h0 h1 h2 h3 h4 h5
+  change 0 ≤ Form.eval (signedForm rows ⟨54,false⟩) w at h5
+  unfold Form.eval at h5
+  rw [sum_F16] at h5
+  change 0 ≤ ((-53 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((1000 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h5
+  norm_num at h5
   refine ⟨?_,?_,?_,?_,?_,?_⟩
   · linarith only [h0]
   · linarith only [h1]
@@ -544,14 +919,53 @@ theorem cap1_of_cell (w : Fin 16 → ℝ)
     (h : ∀ g ∈ cells (1 : Fin 2), 0 ≤ evalAtom rows g w) :
     MathFleetLocalProfileCover.Cap1 w := by
   have h0 := h ⟨55,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨55,false⟩) w at h0
+  unfold Form.eval at h0
+  rw [sum_F16] at h0
+  change 0 ≤ ((-1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((100 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h0
+  norm_num at h0
   have h1 := h ⟨56,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨56,false⟩) w at h1
+  unfold Form.eval at h1
+  rw [sum_F16] at h1
+  change 0 ≤ ((-49 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((1000 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h1
+  norm_num at h1
   have h2 := h ⟨57,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨57,false⟩) w at h2
+  unfold Form.eval at h2
+  rw [sum_F16] at h2
+  change 0 ≤ ((-1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((100 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h2
+  norm_num at h2
   have h3 := h ⟨58,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨58,false⟩) w at h3
+  unfold Form.eval at h3
+  rw [sum_F16] at h3
+  change 0 ≤ ((-1 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((40 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h3
+  norm_num at h3
   have h4 := h ⟨59,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨59,false⟩) w at h4
+  unfold Form.eval at h4
+  rw [sum_F16] at h4
+  change 0 ≤ ((-61 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((1000 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h4
+  norm_num at h4
   have h5 := h ⟨60,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨60,false⟩) w at h5
+  unfold Form.eval at h5
+  rw [sum_F16] at h5
+  change 0 ≤ ((-101 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((1000 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h5
+  norm_num at h5
   have h6 := h ⟨61,false⟩ (by simp [cells])
+  change 0 ≤ Form.eval (signedForm rows ⟨61,false⟩) w at h6
+  unfold Form.eval at h6
+  rw [sum_F16] at h6
+  change 0 ≤ ((-183 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((1000 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((0 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h6
+  norm_num at h6
   have h7 := h ⟨62,false⟩ (by simp [cells])
-  norm_num [evalAtom, signedForm, Form.eval, Form.neg, rows, sum_F16, Fin.ext_iff] at h0 h1 h2 h3 h4 h5 h6 h7
+  change 0 ≤ Form.eval (signedForm rows ⟨62,false⟩) w at h7
+  unfold Form.eval at h7
+  rw [sum_F16] at h7
+  change 0 ≤ ((-61 : ℤ) : ℝ) + (((0 : ℤ) : ℝ) * w 0 + ((0 : ℤ) : ℝ) * w 1 + ((0 : ℤ) : ℝ) * w 2 + ((0 : ℤ) : ℝ) * w 3 + ((0 : ℤ) : ℝ) * w 4 + ((0 : ℤ) : ℝ) * w 5 + ((0 : ℤ) : ℝ) * w 6 + ((0 : ℤ) : ℝ) * w 7 + ((0 : ℤ) : ℝ) * w 8 + ((0 : ℤ) : ℝ) * w 9 + ((0 : ℤ) : ℝ) * w 10 + ((0 : ℤ) : ℝ) * w 11 + ((0 : ℤ) : ℝ) * w 12 + ((1000 : ℤ) : ℝ) * w 13 + ((0 : ℤ) : ℝ) * w 14 + ((0 : ℤ) : ℝ) * w 15) at h7
+  norm_num at h7
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩
   · linarith only [h0]
   · linarith only [h1]
