@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T23:26:13Z",
-      "op": "acquire",
-      "revision": 1542,
-      "run_id": "w09-20261203T2325Z-continuation",
-      "target": null,
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T23:26:38Z",
       "op": "record",
       "revision": 1543,
@@ -815,9 +807,17 @@
       "run_id": "w05-e9b14dc2-20261203-justin-open",
       "target": "JSP-000899",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-04T02:14:33Z",
+      "op": "record",
+      "revision": 1642,
+      "run_id": "w09-20261203T2325Z-continuation",
+      "target": "mo-316208",
+      "worker": "w09"
     }
   ],
-  "revision": 1641,
+  "revision": 1642,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -3541,49 +3541,53 @@
       "publish_intent": null,
       "record": {
         "evidence": {
+          "Q_lower": {
+            "compressed": 48,
+            "direct_replays": 3330,
+            "forests": 185,
+            "phase_wiring_cases": 192
+          },
           "artifact": {
-            "head_sha": "302e8759166e292496f59bc82d2e23027ff908be",
+            "head_sha": "c1ee66d6fcbc57441cb9c8cfd7f97b27e05177e1",
             "kind": "research",
-            "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/PROGRESS-0128.md",
-            "proof_sha256": "594bfe3a7b521b298283e7f1d729d1ee0823a1302f2376d825297566429a09c8",
+            "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0210/PROGRESS-0210.md",
+            "proof_sha256": "622fb2558b32c1e02eba05ed853ab737746bb5f8f940b6d7408c305ef5b31cc1",
             "target_id": "mo-316208"
           },
           "canonical_accepted": false,
-          "conditional_kernel": {
+          "conditional_Q": {
+            "actual_orbits": 0,
             "allowed_axioms": [
               "propext",
               "Classical.choice",
               "Quot.sound"
             ],
             "exit_code": 0,
-            "receipt": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-0123/receipt.json",
-            "scope": "conditional helper only; not exact root",
-            "supplement": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-0123-supplement/receipt.json"
+            "receipt": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0210/lowcap-bridges/lean-q/frozen-0203/receipt.json",
+            "sha256": "7959519142806e48ebc2807f1b21d74afda403314cc2bd408e90386d78d5a9f2"
           },
           "finite_prefix": {
-            "count": 121,
             "kernel_checked": true,
             "range": [
               8,
               128
-            ],
-            "receipt": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/lowcap-bridges/lean/frozen-prefix128/receipt.json",
-            "source_sha256": "595a71b6f2f2959dece288fd06b897e6ef169430195734240ddfd82e14f0b79b"
+            ]
           },
           "full_original_solution": false,
-          "official_checked": false,
-          "partial_upper": {
-            "C": 77,
-            "complete": false,
-            "long_edges": 10,
-            "missing_high_slots": 9,
-            "root_exact_review": "pass"
+          "native": {
+            "commit": "4e074375818965de36d27c2d088b1eea8334ff78",
+            "lease_guard_seconds": 30,
+            "observed_status": "in_progress",
+            "read_only": true,
+            "run": 47248901383
           },
-          "scope": "Complete conditional48-step graph, rational-pole and original-objective Lean assembly, plus kernel-checked finite prefix8..128. Actual high cap remains missing; full original theorem unresolved."
+          "official_checked": false,
+          "remaining": "Complete upper cap and48 exact finite paths, concrete Lean certificates, full original official checker.",
+          "scope": "Full original still unresolved. P and Q conditional original-import Lean assemblies and finite prefix8..128 accepted. Q185 lower forests cover all192 phase/wiring cases; actual high cap absent. Three bounded ownership-guarded native cap jobs now running."
         },
         "owner": "w09",
         "stage": "research",
-        "updated_at": "2026-12-04T01:35:18Z"
+        "updated_at": "2026-12-04T02:14:33Z"
       }
     },
     "mo-341854": {
@@ -8193,7 +8197,7 @@
       }
     }
   },
-  "updated_at": "2026-12-04T02:11:05Z",
+  "updated_at": "2026-12-04T02:14:33Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
