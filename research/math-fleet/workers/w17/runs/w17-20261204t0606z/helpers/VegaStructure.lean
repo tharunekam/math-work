@@ -444,3 +444,115 @@ theorem mass_base5_degree (w : V → ℝ) : mass w base5 = degree w (L 5) := by
   norm_num [mass, base5, L, R, adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
 
 end MathFleetVegaStructure
+
+namespace MathFleetVegaStructure
+
+theorem two_slot_weighted_sparse
+    (w : V → ℝ) (I : Finset V) (u v : V) (p q : ℝ)
+    (hu : u ∉ I) (hv : v ∉ I) (hvu : v ≠ u)
+    (hm : mass w I ≤ 1 / 2)
+    (hwu : 0 ≤ w u) (hwv : 0 ≤ w v)
+    (hr : 0 < w u + w v)
+    (hcap : 1 / 2 - mass w I ≤ w u + w v)
+    (havg : 50 * (1 / 2 - mass w I) * (w u * p + w v * q) ≤ w u + w v)
+    (hE1 : Q (choose w I u) = 2 * (1 / 2 - mass w I) * p)
+    (hE2 : Q (choose w (insert u I) v) =
+      2 * (w u * p + (1 / 2 - mass w I - w u) * q))
+    (hE3 : Q (choose w I v) = 2 * (1 / 2 - mass w I) * q)
+    (hE4 : Q (choose w (insert v I) u) =
+      2 * (w v * q + (1 / 2 - mass w I - w v) * p)) :
+    ∃ (J : Finset V) (j : V), j ∉ J ∧
+      mass w J ≤ 1 / 2 ∧ 1 / 2 - mass w J ≤ w j ∧
+      25 * Q (choose w J j) ≤ 1 := by
+  have hd : 0 ≤ 1 / 2 - mass w I := sub_nonneg.mpr hm
+  have aux :
+      ∀ (u v : V) (p q : ℝ),
+        u ∉ I → v ∉ I → v ≠ u →
+        0 ≤ w u → 0 ≤ w v → 0 < w u + w v →
+        1 / 2 - mass w I ≤ w u + w v →
+        50 * (1 / 2 - mass w I) * (w u * p + w v * q) ≤ w u + w v →
+        p ≤ q →
+        Q (choose w I u) = 2 * (1 / 2 - mass w I) * p →
+        Q (choose w (insert u I) v) =
+          2 * (w u * p + (1 / 2 - mass w I - w u) * q) →
+        ∃ (J : Finset V) (j : V), j ∉ J ∧
+          mass w J ≤ 1 / 2 ∧ 1 / 2 - mass w J ≤ w j ∧
+          25 * Q (choose w J j) ≤ 1 := by
+    intro u v p q hu hv hvu hwu hwv hr hcap havg hpq hE1 hE2
+    by_cases h : 1 / 2 - mass w I ≤ w u
+    · refine ⟨I, u, hu, hm, h, ?_⟩
+      rw [hE1]
+      have hdiff : 0 ≤ (1 / 2 - mass w I) * w v * (q - p) :=
+        mul_nonneg (mul_nonneg hd hwv) (sub_nonneg.mpr hpq)
+      have hc : (25 * (2 * (1 / 2 - mass w I) * p)) * (w u + w v) ≤
+          1 * (w u + w v) := by
+        nlinarith only [havg, hdiff]
+      exact (mul_le_mul_right hr).mp hc
+    · have hlt : w u < 1 / 2 - mass w I := lt_of_not_ge h
+      have hmass : mass w (insert u I) = w u + mass w I := by
+        simp [mass, hu]
+      have hv' : v ∉ insert u I := by simp [hvu, hv]
+      refine ⟨insert u I, v, hv', ?_, ?_, ?_⟩
+      · rw [hmass]
+        linarith only [hlt]
+      · rw [hmass]
+        linarith only [hcap]
+      · rw [hE2]
+        have hdiff : 0 ≤ w u * (w u + w v - (1 / 2 - mass w I)) * (q - p) :=
+          mul_nonneg (mul_nonneg hwu (sub_nonneg.mpr hcap)) (sub_nonneg.mpr hpq)
+        have hc : (25 * (2 * (w u * p + (1 / 2 - mass w I - w u) * q))) *
+            (w u + w v) ≤ 1 * (w u + w v) := by
+          nlinarith only [havg, hdiff]
+        exact (mul_le_mul_right hr).mp hc
+  by_cases hpq : p ≤ q
+  · exact aux u v p q hu hv hvu hwu hwv hr hcap havg hpq hE1 hE2
+  · have hqp : q ≤ p := le_of_lt (lt_of_not_ge hpq)
+    apply aux v u q p hv hu (Ne.symm hvu) hwv hwu
+    · simpa only [add_comm] using hr
+    · simpa only [add_comm] using hcap
+    · simpa only [add_comm] using havg
+    · exact hqp
+    · exact hE3
+    · exact hE4
+
+end MathFleetVegaStructure
+
+namespace MathFleetVegaStructure
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 4000000 in
+theorem base0_weighted_energies (w : V → ℝ) :
+    Q (choose w base0 (R 2)) =
+      2 * (1 / 2 - mass w base0) * w (R 3) ∧
+    Q (choose w (insert (R 2) base0) (R 5)) =
+      2 * (w (R 2) * w (R 3) +
+        (1 / 2 - mass w base0 - w (R 2)) * w (R 0)) ∧
+    Q (choose w base0 (R 5)) =
+      2 * (1 / 2 - mass w base0) * w (R 0) ∧
+    Q (choose w (insert (R 5) base0) (R 2)) =
+      2 * (w (R 5) * w (R 0) +
+        (1 / 2 - mass w base0 - w (R 5)) * w (R 3)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    simp only [Q_expansion] <;>
+    norm_num [choose, mass, base0, L, R,
+      Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 4000000 in
+theorem base5_weighted_energies (w : V → ℝ) :
+    Q (choose w base5 (R 2)) =
+      2 * (1 / 2 - mass w base5) * w (R 1) ∧
+    Q (choose w (insert (R 2) base5) (R 5)) =
+      2 * (w (R 2) * w (R 1) +
+        (1 / 2 - mass w base5 - w (R 2)) * w (R 4)) ∧
+    Q (choose w base5 (R 5)) =
+      2 * (1 / 2 - mass w base5) * w (R 4) ∧
+    Q (choose w (insert (R 5) base5) (R 2)) =
+      2 * (w (R 5) * w (R 4) +
+        (1 / 2 - mass w base5 - w (R 5)) * w (R 1)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    simp only [Q_expansion] <;>
+    norm_num [choose, mass, base5, L, R,
+      Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+end MathFleetVegaStructure
