@@ -5,8 +5,8 @@
   "phase": "research",
   "ops_generation": 2,
   "ops_claim": "3fb51211cb619fb8816367be24e12fa085c11aaa",
-  "ops_heartbeat": "d47488b6812d4b520a46ae130e6763c4d835be18",
-  "ops_expires_at": "2026-12-04T07:01:45Z",
+  "ops_heartbeat": "1543f2af4fec162e66fc7697d28605e53502af6c",
+  "ops_expires_at": "2026-12-04T07:23:17Z",
   "source_author": "Andrej Dujella (duje); known five-family credited to Christopher Sadowski; individual earlier examples retain source credits",
   "source_url": "https://mathoverflow.net/questions/511399/how-often-can-an1bn1cn1-be-a-square",
   "canonical_statement_commit": "87158cd86a710b034b0adaf0ccb21c1a15686a21",
@@ -26,7 +26,7 @@
   "checkpoint_scope": "Extended frozen sources, finite positive and negative results, all actual hosted artifacts, and independent mathematical reviews. There is no full solution, official checker run, or upstream submission for MO511399.",
   "prior_search_limit": "Historical fork README request returned HTTP429; that resource was not retried or routed around. Existing recorded bounded-search scope retained; current new work uses canonical statement and public primary question.",
   "previous_target_disposition": "A265733 H1 official-checked but publication blocked by earlier foreign PR189594; W07 opt-in withdrawn c816cb4, modern blockd2a90f9a. No own upstream filing.",
-  "updated_at": "2026-12-04T05:39:14Z",
+  "updated_at": "2026-12-04T06:13:51Z",
   "hosted_search": {
     "status": "completed_success_and_artifacts_verified",
     "workflow": ".github/workflows/w10-mo511399-allgens.yml",
@@ -89,7 +89,45 @@
     "qualification": "Finite negative searches do not prove global nonexistence. No six-witness candidate or Lean proof has been found."
   },
   "next_research": [
-    "Simultaneous split-section construction, independently narrowed to coefficient pairs (1,2),(1,4),(1,8); remaining parameters unbounded.",
-    "New all-coefficient squarefree-anchor seeds outside the old small-first-coefficient domains; bounded elliptic/Pell augmentation."
+    "Next exact group shell of total coefficient size4 using conic height bounds; separate preserved partial results.",
+    "Affine sections over the general companion quadratic conic; independent algebraic ansatz.",
+    "Read-only scouting of existing unowned queue; MO460505 found live owner, so no work started; MO506281 new intake blocked by original planner policy."
+  ],
+  "rectangle_search": {
+    "status": "completed_success_artifacts_independently_verified",
+    "workflow_commit": "133e8c783458d0bd2ab064ba702c2afaaae09a7e",
+    "run_id": 47277702289,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47277702289",
+    "created_at": "2026-12-04T05:57:59Z",
+    "completed_observed_at": "2026-12-04T06:04:50Z",
+    "coefficient_max": 8192,
+    "positive_input_window": [
+      4097,
+      16384
+    ],
+    "excluded_prior_inputs": 390,
+    "inputs_each_shard": 11898,
+    "shards": 4,
+    "pair_probes": 399084441210,
+    "summary": "rectangle-results/verified-summary.json",
+    "summary_sha256": "64a762b43dbd22490a9ab8da9dad861a3cdcdedcf1addf5b7cd521da2b5f43c8",
+    "new_six_witness": false
+  },
+  "completed_scoped_theorems": [
+    {
+      "name": "Simultaneous split cubics",
+      "result": "Any admissible construction has coefficient pair (1,2),(1,4), or (1,8); two signed cases independently excluded by finite congruences. Remaining bounded native u<=5000000 search yielded no simultaneous split.",
+      "evidence": "paired-sections-audit/derivation.md"
+    },
+    {
+      "name": "Polynomial sections of the conditional four-input family",
+      "result": "Independent geometric degree bound d<=24; exhaustive exact determinant cases for odd degrees3..23 recover only Sadowski known fifth. Exceptional affine formulas fail compatibility with four inputs. Restricted-family result, not the full MO511399 existential.",
+      "evidence": "checkpoint-polynomial/elliptic-search/polynomial-section-theorem.md"
+    },
+    {
+      "name": "Sadowski quadratic-field low group combinations",
+      "result": "All76 recorded charts involving the companion generator and total group coefficient size<=3 have no new positive integral input for any positive integral Pell parameter. The23 formerly unresolved charts were closed via conic homogeneous resultants, explicit height bounds, and complete reduced Pell orbits; all independently rechecked.",
+      "evidence": "sadowski-symbolic-independent/conic-audit.md"
+    }
   ]
 }
