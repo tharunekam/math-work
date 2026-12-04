@@ -85,8 +85,11 @@ theorem fullSignedImage_subset_interval
   rcases Finset.mem_product.mp habc with ⟨hab, hc⟩
   rcases Finset.mem_product.mp hab with ⟨ha, hb⟩
   have haI := Finset.mem_Icc.mp (hA ha)
+  change 1 ≤ a ∧ a ≤ N at haI
   have hbI := Finset.mem_Icc.mp (hA hb)
+  change 1 ≤ b ∧ b ≤ N at hbI
   have hcI := Finset.mem_Icc.mp (hA hc)
+  change 1 ≤ c ∧ c ≤ N at hcI
   apply Finset.mem_Icc.mpr
   constructor <;> omega
 
