@@ -137,6 +137,13 @@ class DependencyRecovery(TestCase):
             with mock.patch.object(publisher, "site_request", return_value=(503, {})):
                 publisher.site_submissions(state_dir, state, False)
             self.assertEqual(origins(), expected)
+            # A remote response binding an unexpected path cannot establish a new origin.
+            mismatch = deepcopy(original)
+            mismatch["receipts"][0]["path"] = SIBLING
+            state.clear()
+            with mock.patch.object(publisher, "site_request", return_value=(200, mismatch)):
+                publisher.site_submissions(state_dir, state, False)
+            self.assertEqual(origins(), expected)
 
     def test_original_batch_and_sibling_never_enter_the_unsigned_queue(self):
         plan, row, _ = fixture()
@@ -169,7 +176,8 @@ class DependencyRecovery(TestCase):
             submit.assert_not_called()
             fresh.assert_not_called()
 
-    def exercise_recovery(self, *, checker_accepts=True, guard=None, active=False, consumed=False):
+    def exercise_recovery(self, *, checker_accepts=True, guard=None, active=False, consumed=False,
+                          reserved=False, replay=None):
         plan, row, original = fixture()
         with TemporaryDirectory() as tmp, ExitStack() as stack:
             root = Path(tmp)
@@ -184,12 +192,38 @@ class DependencyRecovery(TestCase):
                     "submission": OTHER_SUBMISSION, "path": CHILD, "gitBlob": row["git_blob"],
                 })
             events = []
+            journals = {SUBMISSION: original}
+            def journal(submission, record, binding):
+                directory = root / "site-submissions" / submission
+                directory.mkdir(parents=True)
+                (directory / "index.json").write_text(json.dumps({
+                    "submission": submission, "files": binding,
+                }))
+                (directory / "manifest").write_text(record["manifest"])
+                (directory / "receipt.json").write_text(json.dumps(record))
+            if replay:
+                sibling_blob = git_blob(b"sibling")
+                sibling_sha = hashlib.sha256(b"sibling").hexdigest()
+                original["manifest"] += f"file {SIBLING} {sibling_blob} {sibling_sha}\n"
+                original["receipts"].append({
+                    "seq": 11233, "handle": publisher.OWNER, "submission": SUBMISSION,
+                    "path": SIBLING, "gitBlob": sibling_blob, "sha256": sibling_sha, "state": "queued",
+                })
+                journal(SUBMISSION, original, {
+                    CHILD: {"gitBlob": row["git_blob"], "sha256": row["sha256"]},
+                    SIBLING: {"gitBlob": sibling_blob, "sha256": sibling_sha},
+                })
+                state["batches"][BRANCH] = dict(plan["source_batch"], status="site_tracked",
+                                                next_attempt=0, published=True)
             def patch(name, **kwargs):
                 return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
             def site_lookup(path, data=None):
-                self.assertEqual(path, "/api/submissions/" + SUBMISSION)
                 self.assertIsNone(data)
-                return 200, original
+                if path == "/api/submit":
+                    return 200, {"mode": "live", "enabled": True, "receipts": {"open": True},
+                                 "limits": limits}
+                self.assertTrue(path.startswith("/api/submissions/"), path)
+                return 200, journals[path.rsplit("/", 1)[1]]
             def check(oma, upstream, state_dir, formal, requested, receipts):
                 requested = list(requested)
                 if not requested:
@@ -214,9 +248,19 @@ class DependencyRecovery(TestCase):
             def signed(oma, batch, directory, key, limits):
                 self.assertEqual(batch["files"], {CHILD: row["git_blob"]})
                 events.append("signed")
-                return dict(original, id=OTHER_SUBMISSION, receipts=[
-                    dict(original["receipts"][0], seq=12000, submission=OTHER_SUBMISSION, state="queued")])
+                receipt = dict(original["receipts"][0], seq=12000, submission=OTHER_SUBMISSION, state="queued")
+                record = dict(original, id=OTHER_SUBMISSION, receipts=[receipt], rejected=[])
+                record["manifest"] = record["manifest"].split("file " + SIBLING)[0].replace("1" * 32, "2" * 32)
+                if replay == "duplicate":
+                    record.update(receipts=[], rejected=[{"path": CHILD, "reason": "already_received"}])
+                if replay:
+                    journals[OTHER_SUBMISSION] = record
+                    journal(OTHER_SUBMISSION, record, {
+                        CHILD: {"gitBlob": row["git_blob"], "sha256": row["sha256"]},
+                    })
+                return record
             patch("site_request", side_effect=site_lookup)
+            patch("dependency_reserved_paths", return_value={CHILD} if reserved else set())
             patch("fetch_upstream", side_effect=latest)
             patch("fresh_checks", side_effect=check)
             patch("prepare_batch", side_effect=prepare)
@@ -234,12 +278,31 @@ class DependencyRecovery(TestCase):
             patch("worker_batch_authorized", return_value=True)
             patch("submit_site_batch", side_effect=signed)
             post_pr = patch("create_pr")
-            publisher.recover_dependencies(
-                args, CURRENT, {"targets": {}}, canonical(), root / "state.json", state,
-                plan, site, {CHILD} if active else set(),
-            )
+            if replay:
+                patch("load_dependency_recovery", return_value=plan)
+                patch("fetch_context", return_value=(CURRENT, {"targets": {}}, canonical()))
+                patch("load_starter_batches")
+                patch("sync_fork_main", return_value={})
+                patch("checked_worker_candidates", return_value=[])
+                patch("archived_ready", return_value=[row])
+                patch("retired_ready", return_value=[])
+                parent_state_file = root / "state.json"
+                publisher.publish(args, parent_state_file, state, priority_paths=lambda _: set())
+                self.assertEqual(events.count("signed"), 1)
+                # The next process reads its persisted journal and the old batch record.
+                publisher.write_json(parent_state_file, state)
+                restarted = json.loads(parent_state_file.read_bytes())
+                publisher.publish(args, parent_state_file, restarted, priority_paths=lambda _: set())
+                self.assertEqual(set(restarted["batches"]), {BRANCH})
+                self.assertEqual(restarted["batches"][BRANCH]["status"], "retired")
+            else:
+                patch("site_submissions", return_value=({CHILD} if active else set(), set()))
+                publisher.recover_dependencies(
+                    args, CURRENT, {"targets": {}}, canonical(), root / "state.json", state,
+                    plan, site, {CHILD} if active else set(),
+                )
+                self.assertFalse(state["batches"], "retries must go through the durable signed journal")
             post_pr.assert_not_called()
-            self.assertFalse(state["batches"], "retries must go through the durable signed journal")
             return events
 
     def test_signed_wave_checks_the_child_then_refreshes_canonical_inputs(self):
@@ -263,8 +326,15 @@ class DependencyRecovery(TestCase):
                 self.assertNotIn("signed", events)
 
     def test_a_newer_attempt_or_an_active_path_prevents_another_check_and_send(self):
-        for case in [{"consumed": True}, {"active": True}]:
+        for case in [{"consumed": True}, {"active": True}, {"reserved": True}]:
             with self.subTest(case=case):
                 events = self.exercise_recovery(**case)
                 self.assertNotIn("check", events)
                 self.assertNotIn("signed", events)
+
+    def test_publish_restart_consumes_either_new_receipt_or_confirmed_duplicate(self):
+        for replay in ("queued", "duplicate"):
+            with self.subTest(replay=replay):
+                events = self.exercise_recovery(replay=replay)
+                self.assertEqual(events.count("check"), 1)
+                self.assertEqual(events.count("signed"), 1)
