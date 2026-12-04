@@ -1,0 +1,34 @@
+{
+  "scope": "Development client behavior, not mathematical acceptance",
+  "lean_version": "4.33.1",
+  "transport": "Lean LSP over local stdio",
+  "completion_barrier": "$/lean/waitForILeans with explicit URI and version plus matching empty fileProgress",
+  "test_source": "Mathlib.Data.Nat.Basic imports held fixed",
+  "observed_results": [
+    {
+      "version": 1,
+      "complete": true,
+      "ok": true,
+      "errors": 0,
+      "seconds": 28.378,
+      "source_sha256": "1d506f6a97e2e990dfba2ac15a49d47354513db6d1c4d29ff85577e667d7b83e"
+    },
+    {
+      "version": 2,
+      "complete": true,
+      "ok": false,
+      "errors": 1,
+      "seconds": 0.338,
+      "source_sha256": "4e11fb6d49fb851f7996909408479abe0d26dfa70784ffed203bdedff81be41b",
+      "expected_error": "Tactic rfl failed on 1 = 2"
+    },
+    {
+      "version": 3,
+      "complete": true,
+      "ok": true,
+      "errors": 0,
+      "seconds": 0.207,
+      "source_sha256": "04e7470e5bbff5d9a5032d50253b37f2c846e7c0f5310ccf66d8f49c1d1b6359"
+    }
+  ]
+}

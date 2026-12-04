@@ -1,0 +1,69 @@
+# Erdős 77 / w16 continuation
+
+## Exact mission and current status
+
+The owned target is `Erdos77.erdos_77` at https://www.lefttosolve.com/p/Erdos77.erdos_77. Its complete task is an explicit real value for the limit of `(SimpleGraph.diagonalRamsey k : ℝ) ^ (1 / (k : ℝ))`, together with the unconditional convergence proof. The original target is **not solved**. `Target.lean` still has two placeholders, one for the value and one for convergence. There is no upstream solution PR, official accepted verdict, or publication-ready full proof.
+
+Work is durable on `tharunekam/math-work`, branch `research/math-fleet/w16`, under `research/lefttosolve/Erdos77.erdos_77`. Worker metadata is `research/math-fleet/workers/w16/STATE.json`. Initial ownership was committed at `4bd68a8c0f059098407971161c1331c0e01f3b44` after family-wide upstream/fork PR, remote-claim, and live-site checks. Follow the user's existing authorization to keep doing substantive research and to publish only a complete verified solution. Do not claim a different problem merely because this one is difficult.
+
+## Coordination before resuming
+
+Read the latest branch and current `agent-operations:research/agent-operations/CONTROL.json`. The task key is `lefttosolve:Erdos77.erdos_77`. A foreground owner must not be duplicated. The original run ID is `w16-20261204-erdos77`, generation 1; use the live registry rather than assuming this record remains current. A later run may resume only after explicit release or expiry, using its own run ID and a compare-and-swap update that preserves every other task row. Respect any newer owner or checkpoint. Do not invent or commit a site lease token. A site lead claim was originally obtained, but its current liveness must be checked anew.
+
+An hourly continuation is enabled for actual proof work, not periodic status commits. Scheduled runs must defer to active foreground ownership. Never create empty commits or mark partial helper work as `READY_FOR_PUBLISH`, `SUBMITTED`, or `MERGED` for the full target.
+
+## Verified finite results
+
+All sources below have independent fresh Lean checks with source hashes and complete logs. Their successful receipts are the authoritative record; older development failures are not final verdicts.
+
+- `ThresholdCloning.Checkpoint2.lean`: exact joined-clone clique correspondence; complement preservation; every vertex of a graph with no avoiding extension lies in a smaller clique of each color.
+- `CliqueDeletion.lean`: one-point-per-forbidden-set deletion, yielding a subset-size bound by a Ramsey threshold plus the number of forbidden cliques.
+- `CommonNeighborhood.lean`: disjoint cross-adjacent cliques combine; common neighborhoods have smaller clique thresholds.
+- `RamseyBounds.Checkpoint2.lean`: elementary finite Ramsey upper bounds, exact attainment of the defined infimum, minimality, arbitrary finite-set threshold statements, and existence of critical graphs.
+- `RamseyBounds.Checkpoint3.lean`: additionally, normalized diagonal roots lie in `[1,4]` and admit convergent subsequences. This does not prove uniqueness of cluster points or convergence of the entire sequence.
+- `checkpoints/coupled_moments_m2/CoupledMoments.lean`: exact ordered-tuple double counting and a coupled two-color integer moment inequality.
+- `Support.lean`, SHA256 `69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6`: self-contained integration of the finite components, with all deletion and common-neighborhood assumptions discharged using actual Ramsey numbers. For a graph on N vertices avoiding monochromatic k-cliques, s≥2, s≤k, and q∈ℕ, it proves
+
+  `N*(N-1)^q ≤ 2^(q-1)*(2*(R(s,k)-1)*N^q + choose(N,s)*(R(k-s,k)-1)^q)`.
+
+- `CriticalCover.Checkpoint1.lean`, SHA256 `ed00db805f69117cf2c2d425ec4a3443cf77912f125f152a3e5b8895324d96c1`: actual critical-graph coverage, `2N ≤ n*(red n-cliques + blue n-cliques)`, and the stronger `2*ceil(N/n)` count when n>0, where N=R(n+1)-1.
+
+The checked helpers use only `propext`, `Classical.choice`, and `Quot.sound`, with zero proof placeholders. This statement does not apply to the unfinished `Target.lean` skeleton.
+
+## Current mathematical frontier
+
+`CrossScaleReview.md` contains the fully written analysis of the separate-color moment method. With the trivial clique census and the classical Erdős–Szekeres off-diagonal profile, its leading-exponent criterion cannot improve the exponential base four. Exponential thinning does not remove that obstruction. Fixed/sublinear one-coordinate decrements give near-diagonal ratio consequences, but do not justify choosing a balanced branch in a later recurrence. No novelty claim is made; the s=2 consequence is weaker than a classical finite counting bound.
+
+`independent_review.md` checks endpoint hypotheses and proposes mixed-color pins. A red s-clique S and blue s-clique T have a mixed common neighborhood of size at most `R(k-s,k-s)-1`. There is an exact incidence identity between these neighborhoods and the product of local red/blue clique counts. Critical coverage gives a lower bound, but the elementary upper bound on the mixed pair census is much too weak. Formalizing the exact identity and finding a useful weighted census estimate are substantive next tasks.
+
+At the time this note was written, parallel work was assigned to (1) a mixed-pin finite module, (2) a reusable numerical certificate and the test case R(3)≤6 from Support, and (3) analysis of a sharper mixed-pin census. Read later commits and STATE before duplicating these assignments.
+
+The decisive unresolved work remains an unconditional relation across separated diagonal scales that forces cluster-point uniqueness, and an explicit independent value for the limit. Adjacent-ratio control, compactness, an improved limsup bound, or conditional recurrence lemmas do not supply the missing result. The review also records the exact boundary-uniformity gap in a published convergence claim; do not rely on it.
+
+## Toolchain and verification
+
+Verified repository pins:
+
+- open-math-agents base: `618a8ba165fb9d0097808c5bf546444d1790f289`
+- Formal Conjectures: `9097e2f90e66d2f6244209cb1c07f7120d17ec53`
+- Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`
+- Lean: 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`
+
+The worker's `toolchain/environment.json` records the original host paths. These paths may not survive another session; locate or reconstruct the pinned environment and adapt only the local development configuration. Do not modify the official checker or another lane's caches. The original workspace was `/workspace/scratch/82b69a118bf2`; the dependency cache was shared read-only, while source/build output directories were private.
+
+`toolchain/lean_session.py` and its documentation provide a development-only persistent Lean server. It waits for version-matched diagnostics, completed file processing, and imported oleans. Its validation includes a clean theorem, rejection of a false theorem, and a clean correction. Warm edits avoid repeated import I/O. A fresh direct compilation remains necessary for each frozen milestone. `check_helper.py` captures direct logs and receipts; do not confuse this helper check with upstream acceptance.
+
+For a complete candidate, fetch current upstream main, inspect its required pins again, place only the required Lean file on a clean submission branch, and run unchanged upstream commands:
+
+```sh
+python3 -I tools/lint.py proofs/Erdos77.erdos_77.lean data/catalog.json
+OMA_FC=/absolute/pinned/fc OMA_CHECK_GIT_SOURCE=1 bash tools/check.sh proofs/Erdos77.erdos_77.lean /absolute/receipts/verdict.json
+```
+
+The upstream value-question protocol expects an explicit `OMA.answer : ℝ` and a theorem with the exact supported answer-substitution signature. Inspect the current upstream protocol before finalizing. Never exploit an imported answer placeholder, theorem assumption, `sorryAx`, a custom axiom, or a weakened signature as a proof of the original statement.
+
+## Durable progress and publication
+
+Commit and push substantive verified lemmas, research derivations, counterexamples, and reproducibility fixes immediately. Use guarded ref updates against the current own-branch SHA and inspect a failed compare-and-swap before retrying. Update STATE with exact helper scope and the still-open full goal. Preserve complete source hashes, commands, toolchain commits, logs, and exit status.
+
+Only a complete exact solution can enter the upstream PR workflow. After a PR-creation timeout or HTTP 502, inspect upstream PRs before retrying to prevent duplicates. If full proof verification succeeds but the session cannot publish, commit the complete clean submission, exact base and target path, checker receipt, and ready-to-post title/body as `READY_FOR_PUBLISH`. That status is not appropriate for the present helper-only progress.
