@@ -1,0 +1,3 @@
+# Binary-weight consequences of a unique even subfield orbit
+
+For even t≥2 dividing n with a(t)=1, the projected exponent is a rotation of the inverse and therefore has exactly t−1 ones. Ordinary reduction modulo the Mersenne number cannot increase the count of ones. Thus every admissible full-field exponent has weight at least t−1. When expressed as exactly t−1 binary terms, the indices must all be distinct modulo t: two repeated residues combine into one binary term, strictly lowering the projected weight. Specializing the verified degree-16 classification yields minimum weight 15 and unit density at most 1/2048. The complete 191-declaration candidate is staged at 101. The accompanying lease transition was applied to w23 generation 1; expiry 13:26:12.829637Z.
