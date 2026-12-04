@@ -1,7 +1,7 @@
 import SquareSchurRank11
 
-namespace WastlundSquareClear11
 noncomputable section
+namespace WastlundSquareClear11
 open WastlundIntegerSchur
 set_option maxRecDepth 100000
 

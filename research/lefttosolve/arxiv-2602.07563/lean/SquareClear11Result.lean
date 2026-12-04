@@ -1,6 +1,6 @@
 import SquareClear11Adjoint
-namespace WastlundSquareClear11
 noncomputable section
+namespace WastlundSquareClear11
 open WastlundIntegerSchur
 set_option maxRecDepth 100000
 set_option maxHeartbeats 20000000

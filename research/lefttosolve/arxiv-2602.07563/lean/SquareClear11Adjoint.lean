@@ -1,7 +1,7 @@
 import SquareClear11Data
 import SquareAdjointTools
-namespace WastlundSquareClear11
 noncomputable section
+namespace WastlundSquareClear11
 open WastlundIntegerSchur WastlundSquareAdjointTools
 set_option maxRecDepth 100000
 set_option maxHeartbeats 4000000
@@ -632,6 +632,6 @@ theorem adj_11_11 (u : ℂ) : ((11:ℂ)+(0:ℂ)*u) * w_11_11 u = D u := by
 
 theorem first (u : ℂ) : w_0_0 u = (4572288000:ℂ)*value u WastlundSquareSchurRank11.coefficients := by
   have h : p_0_0 = mulC 4572288000 WastlundSquareSchurRank11.coefficients := by decide +kernel
-  rw [w_0_0, h, value_mulC]; norm_num
+  rw [w_0_0, h, value_mulC] <;> norm_num
 
 end WastlundSquareClear11
