@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:42:02Z.
+Updated: 2026-12-04T23:47:16Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -202,6 +202,10 @@ If one color of size n is covered by at most n^(1/2−ε) finite arithmetic prog
 ## Disk construction and squared-spectrum spacing
 
 The new Lean candidate bounds the exact plane minimum by the number of odd Gaussian norms up to R whenever a disk of squared radius R/4 with half-integral center holds n points of each parity. A separate finite candidate gives F(100)≤41. Verification is pending. An [independent ordinary argument](audit/squared-spectrum-progression-span.md) shows that if every cross squared distance lies in one arithmetic progression with L steps, then √((n−2)(m−2))≤πL, with no spatial diameter bound. [Two-scale digit balancing](audit/two-digit-norm-balancing.md) records the obstruction from mixed terms and the remaining growing quadratic-base case.
+
+## Sharp arithmetic progression width and simultaneous norm restrictions
+
+For squared cross distances in a single arithmetic progression with L steps, the maximum balanced population per color is asymptotic to πL/2. Opposite checkerboard disks attain that leading coefficient. The [finite quantitative proof](audit/sharp-squared-distance-progression-width.md) gives an upper error O(L^(2/3)). The [quartic norm calculation](audit/simultaneous-quartic-norm-square-classes.md) shows that squaring Gaussian coordinates enforces two simultaneous norm restrictions and still gives nearly n² actual distances at polynomial coordinate height.
 
 ## Remaining research paths
 
