@@ -1,0 +1,7 @@
+# Exact V3 syntax repair
+
+V3 moves the documentation for Closed.mem, Closed.parent_unique, succ_eq and w35_k_q9473 immediately below their declaration-local resource settings. A documentation comment requires a declaration. In V2 a scoped set_option command intervened. The genuine compact-gap compile reported the first two parse errors and then its measured private-memory guard stopped the job. The same syntactic construction occurred twice more in the integrated source.
+
+Pinned Lean 4.33.1 reproduced exactly four errors in the isolated original controls and accepted all four corrected controls. The original upstream lint accepted the integrated V3 file under the exact H1 proof path. The file contains 175,013 bytes, SHA-256 46524e8ff418fe5fee56be61d1375f02bd6021d3bc8ddb769aa869cc37149d43 and Git blob 8e7616ddefc709b88607a1eeb10483a407ef5a45. All visible documentation text and all resource limits are retained. Removing declaration documentation produces byte-identical V2 and V3 sources. The order of the certificate, the computation it requests, its statement and all proof bodies are unchanged.
+
+The full V3 Lean result remains outstanding. A source-only review of V2 does not provide a verified final verdict for either version. The complete V3 proof path, each source pin, normalized-body pin and target prerequisite appear in assembly.json and lint-receipt.json. The reproducible option ordering is in prepare_syntax.py. The exact textual changes are in source-delta.diff.
