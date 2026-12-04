@@ -1,6 +1,15 @@
 import FormalConjectures.ErdosProblems.«661»
 import Mathlib.Combinatorics.Additive.CauchyDavenport
 
+/-!
+# Finite-field constraints for Erdős 661 research
+
+This module bounds product-distance palettes over prime fields and transfers
+the bound to the split squared-distance form. It also records algebraic lemmas
+used to test proposed constructions. The real planar asymptotic theorem remains
+an independent research target.
+-/
+
 open scoped BigOperators Pointwise
 
 namespace Fleet661
@@ -13,6 +22,7 @@ variable {α β : Type*} [Fintype α] [Fintype β]
 def verticalFiber (A : Finset (α × β)) (x : α) : Finset β :=
   Finset.univ.filter (fun y => (x, y) ∈ A)
 
+omit [Fintype α] in
 @[simp] lemma mem_verticalFiber (A : Finset (α × β)) (x : α) (y : β) :
     y ∈ verticalFiber A x ↔ (x, y) ∈ A := by
   simp [verticalFiber]
@@ -46,6 +56,7 @@ lemma sum_verticalFiber_card (A : Finset (α × β)) :
       (f := Prod.fst) (s := A) (t := Finset.univ)
       (fun _ _ => Finset.mem_univ _)).symm
 
+omit [Fintype α] [DecidableEq β] in
 lemma exists_mem_fst_ne (A : Finset (α × β))
     (hA : Fintype.card β < A.card) (x : α) :
     ∃ a ∈ A, a.1 ≠ x := by
@@ -185,8 +196,10 @@ theorem prime_palette_card_bound
   classical
   have hne (x : ZMod p) : x ≠ x + 1 := by
     intro hx
-    exact zero_ne_one
-      (add_left_cancel (show x + 0 = x + 1 by simpa using hx))
+    have hcancel : x + 0 = x + 1 := by
+      rw [add_zero]
+      exact hx
+    exact zero_ne_one (add_left_cancel hcancel)
   have hsum :
       (∑ x : ZMod p,
         ((verticalFiber A x).card + (verticalFiber B (x + 1)).card)) ≤
@@ -209,11 +222,7 @@ end PrimePalette
 
 end Fleet661
 
-/-
-Append this snippet after the Fleet661 prime-palette development.
-It depends on Fleet661.crossProducts and Fleet661.prime_palette_card_bound.
-This file is a candidate pending Lean compilation.
--/
+/-! ## The split squared-distance form -/
 
 namespace Fleet661
 
@@ -321,5 +330,287 @@ theorem prime_squaredDistancePalette_card_bound
   simpa only [hcardA, hcardB, hpalette] using hbound
 
 end SplitCoordinates
+
+end Fleet661
+
+/-! ## The nonempty-set strengthening -/
+
+namespace Fleet661
+
+section PrimePaletteNonempty
+
+variable {p : ℕ} [Fact p.Prime]
+
+/-- A single point off the vertical fiber suffices for the fiber injection. -/
+lemma verticalFiber_card_le_crossProducts_of_mem
+    (A B : Finset (ZMod p × ZMod p)) (x : ZMod p)
+    {b : ZMod p × ZMod p} (hb : b ∈ B) (hbx : b.1 ≠ x) :
+    (verticalFiber A x).card ≤ (crossProducts A B).card := by
+  classical
+  have hc : x - b.1 ≠ 0 := sub_ne_zero.mpr hbx.symm
+  have hinj : Function.Injective
+      (fun y : ZMod p => (x - b.1) * (y - b.2)) := by
+    intro y z hyz
+    have hsub : y - b.2 = z - b.2 := mul_left_cancel₀ hc hyz
+    simpa using hsub
+  have hsubset :
+      ((verticalFiber A x).image
+        (fun y => (x - b.1) * (y - b.2))) ⊆ crossProducts A B := by
+    intro d hd
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hd
+    exact mem_crossProducts ((mem_verticalFiber A x y).mp hy) hb
+  calc
+    (verticalFiber A x).card =
+        ((verticalFiber A x).image
+          (fun y => (x - b.1) * (y - b.2))).card :=
+      (Finset.card_image_of_injective (verticalFiber A x) hinj).symm
+    _ ≤ (crossProducts A B).card := Finset.card_le_card hsubset
+
+/--
+An oversized fiber forces the other set onto its vertical line.
+A weighted fiber sum avoids all subtraction by p - 1.
+-/
+lemma prime_palette_card_bound_of_large_fiber
+    (A B : Finset (ZMod p × ZMod p))
+    (hA : A.Nonempty) (hB : B.Nonempty)
+    (c : ZMod p)
+    (hc : (crossProducts A B).card < (verticalFiber A c).card) :
+    A.card + B.card ≤ p * ((crossProducts A B).card + 1) := by
+  classical
+  have hfiber_le (X : Finset (ZMod p × ZMod p)) (x : ZMod p) :
+      (verticalFiber X x).card ≤ p := by
+    have h := Finset.card_le_card
+      (show verticalFiber X x ⊆ (Finset.univ : Finset (ZMod p)) from
+        Finset.subset_univ _)
+    simpa only [Finset.card_univ, ZMod.card] using h
+  have hBcol : ∀ b ∈ B, b.1 = c := by
+    intro b hb
+    by_contra hbc
+    have hcap := verticalFiber_card_le_crossProducts_of_mem A B c hb hbc
+    exact (not_le_of_gt hc) hcap
+  have hBfiber : (verticalFiber B c).card = B.card := by
+    rw [verticalFiber_card]
+    congr 1
+    exact Finset.filter_eq_self.mpr hBcol
+  have hk : 1 ≤ (crossProducts A B).card := by
+    obtain ⟨a, ha⟩ := hA
+    obtain ⟨b, hb⟩ := hB
+    have hnonempty : (crossProducts A B).Nonempty :=
+      ⟨(a.1 - b.1) * (a.2 - b.2), mem_crossProducts ha hb⟩
+    have hpos := Finset.card_pos.mpr hnonempty
+    omega
+  by_cases hAcol : ∀ a ∈ A, a.1 = c
+  · have hAfiber : (verticalFiber A c).card = A.card := by
+      rw [verticalFiber_card]
+      congr 1
+      exact Finset.filter_eq_self.mpr hAcol
+    have hAprime : A.card ≤ p := by
+      rw [← hAfiber]
+      exact hfiber_le A c
+    have hBprime : B.card ≤ p := by
+      rw [← hBfiber]
+      exact hfiber_le B c
+    calc
+      A.card + B.card ≤ p + p := Nat.add_le_add hAprime hBprime
+      _ = p * 2 := by omega
+      _ ≤ p * ((crossProducts A B).card + 1) :=
+        Nat.mul_le_mul_left p (by omega)
+  · push_neg at hAcol
+    obtain ⟨a, ha, hac⟩ := hAcol
+    have hBcap : B.card ≤ (crossProducts A B).card := by
+      have h := verticalFiber_card_le_crossProducts_of_mem B A c ha hac
+      rw [crossProducts_comm B A, hBfiber] at h
+      exact h
+    obtain ⟨b, hb⟩ := hB
+    have hlocal (x : ZMod p) :
+        (verticalFiber A x).card + (if x = c then B.card else 0) ≤
+          (crossProducts A B).card + (if x = c then p else 0) := by
+      by_cases hxc : x = c
+      · subst x
+        simpa [Nat.add_comm] using
+          (Nat.add_le_add (hfiber_le A c) hBcap)
+      · have hbx : b.1 ≠ x := by
+          intro h
+          exact hxc (h.symm.trans (hBcol b hb))
+        have hcap := verticalFiber_card_le_crossProducts_of_mem A B x hb hbx
+        simpa only [if_neg hxc, add_zero] using hcap
+    have hsum :
+        (∑ x : ZMod p,
+          ((verticalFiber A x).card + (if x = c then B.card else 0))) ≤
+        ∑ x : ZMod p,
+          ((crossProducts A B).card + (if x = c then p else 0)) := by
+      exact Finset.sum_le_sum (fun x _ => hlocal x)
+    simpa [Finset.sum_add_distrib, sum_verticalFiber_card,
+      Nat.mul_add] using hsum
+
+/--
+If the right set has at most p points, the desired inequality follows from
+fiber injections alone. In this case no proper-palette hypothesis is needed.
+-/
+lemma prime_palette_card_bound_of_small_right
+    (A B : Finset (ZMod p × ZMod p))
+    (hA : A.Nonempty) (hB : B.Nonempty) (hsmall : B.card ≤ p) :
+    A.card + B.card ≤ p * ((crossProducts A B).card + 1) := by
+  classical
+  by_cases hcap :
+      ∀ x : ZMod p, (verticalFiber A x).card ≤ (crossProducts A B).card
+  · have hsum : A.card ≤ p * (crossProducts A B).card := by
+      calc
+        A.card = ∑ x : ZMod p, (verticalFiber A x).card :=
+          (sum_verticalFiber_card A).symm
+        _ ≤ ∑ _x : ZMod p, (crossProducts A B).card := by
+          apply Finset.sum_le_sum
+          intro x hx
+          exact hcap x
+        _ = p * (crossProducts A B).card := by simp
+    calc
+      A.card + B.card ≤ p * (crossProducts A B).card + p :=
+        Nat.add_le_add hsum hsmall
+      _ = p * ((crossProducts A B).card + 1) := by simp [Nat.mul_add]
+  · obtain ⟨c, hc⟩ := not_forall.mp hcap
+    exact prime_palette_card_bound_of_large_fiber A B hA hB c (by omega)
+
+/-- The product-distance palette bound for all nonempty prime-field sets. -/
+theorem prime_palette_card_bound_nonempty
+    (A B : Finset (ZMod p × ZMod p))
+    (hA : A.Nonempty) (hB : B.Nonempty)
+    (hD : (crossProducts A B).card < p) :
+    A.card + B.card ≤ p * ((crossProducts A B).card + 1) := by
+  classical
+  by_cases hAlarge : p < A.card
+  · by_cases hBlarge : p < B.card
+    · exact prime_palette_card_bound A B hAlarge hBlarge hD
+    · exact prime_palette_card_bound_of_small_right A B hA hB (by omega)
+  · calc
+      A.card + B.card = B.card + A.card := Nat.add_comm _ _
+      _ ≤ p * ((crossProducts B A).card + 1) :=
+        prime_palette_card_bound_of_small_right B A hB hA (by omega)
+      _ = p * ((crossProducts A B).card + 1) := by
+        rw [crossProducts_comm B A]
+
+end PrimePaletteNonempty
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem prime_squaredDistancePalette_card_bound_nonempty
+    {p : ℕ} [Fact p.Prime]
+    (hp2 : p ≠ 2) (r : ZMod p) (hr : r ^ 2 = -1)
+    (A B : Finset (ZMod p × ZMod p))
+    (hA : A.Nonempty) (hB : B.Nonempty)
+    (hD : (squaredDistancePalette A B).card < p) :
+    A.card + B.card ≤ p * ((squaredDistancePalette A B).card + 1) := by
+  classical
+  have hinj := splitCoordinates_injective hp2 r hr
+  have hcardA : (A.image (splitCoordinates r)).card = A.card :=
+    Finset.card_image_of_injective A hinj
+  have hcardB : (B.image (splitCoordinates r)).card = B.card :=
+    Finset.card_image_of_injective B hinj
+  have hAi : (A.image (splitCoordinates r)).Nonempty := by
+    obtain ⟨a, ha⟩ := hA
+    exact ⟨splitCoordinates r a, Finset.mem_image_of_mem (splitCoordinates r) ha⟩
+  have hBi : (B.image (splitCoordinates r)).Nonempty := by
+    obtain ⟨b, hb⟩ := hB
+    exact ⟨splitCoordinates r b, Finset.mem_image_of_mem (splitCoordinates r) hb⟩
+  have hpalette := crossProducts_image_splitCoordinates r hr A B
+  have hbound := prime_palette_card_bound_nonempty
+    (A.image (splitCoordinates r)) (B.image (splitCoordinates r)) hAi hBi
+    (by simpa only [hpalette] using hD)
+  simpa only [hcardA, hcardB, hpalette] using hbound
+
+end Fleet661
+
+/-! ## Uniqueness of irrational square-root differences -/
+
+namespace Fleet661
+
+/-- A rational difference between two real numbers with rational squares
+vanishes when the first number is irrational. -/
+lemma irrational_rat_square_sub_eq_ratCast
+    {x y : ℝ} {u v q : ℚ}
+    (hx : Irrational x)
+    (hxsq : x ^ 2 = (u : ℝ))
+    (hysq : y ^ 2 = (v : ℝ))
+    (hsub : x - y = (q : ℝ)) :
+    q = 0 := by
+  by_contra hq
+  have htwoq : (2 : ℚ) * q ≠ 0 :=
+    mul_ne_zero (by norm_num) hq
+  have hirr := hx.mul_ratCast htwoq
+  apply hirr.ne_rat (q ^ 2 + u - v)
+  push_cast
+  rw [← hsub]
+  linear_combination hxsq - hysq
+
+/-- A signed difference of square roots determines its ordered pair
+of natural-number radicands whenever their product is not a square. -/
+theorem nat_sqrt_sub_injective_of_not_isSquare_mul
+    {a b c d : ℕ}
+    (hns : ¬ IsSquare (a * b))
+    (heq : Real.sqrt (a : ℝ) - Real.sqrt (b : ℝ) =
+      Real.sqrt (c : ℝ) - Real.sqrt (d : ℝ)) :
+    a = c ∧ b = d := by
+  have ha2 : Real.sqrt (a : ℝ) ^ 2 = (a : ℝ) :=
+    Real.sq_sqrt (Nat.cast_nonneg a)
+  have hb2 : Real.sqrt (b : ℝ) ^ 2 = (b : ℝ) :=
+    Real.sq_sqrt (Nat.cast_nonneg b)
+  have hc2 : Real.sqrt (c : ℝ) ^ 2 = (c : ℝ) :=
+    Real.sq_sqrt (Nat.cast_nonneg c)
+  have hd2 : Real.sqrt (d : ℝ) ^ 2 = (d : ℝ) :=
+    Real.sq_sqrt (Nat.cast_nonneg d)
+  have hirr : Irrational (Real.sqrt (a : ℝ) * Real.sqrt (b : ℝ)) := by
+    have h := (irrational_sqrt_natCast_iff (n := a * b)).mpr hns
+    simpa only [Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg a)] using h
+  let q : ℚ := ((a : ℚ) + b - c - d) / 2
+  have hqcast : (q : ℝ) = ((a : ℝ) + b - c - d) / 2 := by
+    simp [q]
+  have hsqeq := congrArg (fun t : ℝ => t ^ 2) heq
+  have hsub :
+      Real.sqrt (a : ℝ) * Real.sqrt (b : ℝ) -
+        Real.sqrt (c : ℝ) * Real.sqrt (d : ℝ) = (q : ℝ) := by
+    nlinarith only [ha2, hb2, hc2, hd2, hsqeq, hqcast]
+  have hab2 :
+      (Real.sqrt (a : ℝ) * Real.sqrt (b : ℝ)) ^ 2 =
+        (((a : ℚ) * b : ℚ) : ℝ) := by
+    push_cast
+    rw [mul_pow, ha2, hb2]
+  have hcd2 :
+      (Real.sqrt (c : ℝ) * Real.sqrt (d : ℝ)) ^ 2 =
+        (((c : ℚ) * d : ℚ) : ℝ) := by
+    push_cast
+    rw [mul_pow, hc2, hd2]
+  have hqzero : q = 0 :=
+    irrational_rat_square_sub_eq_ratCast hirr hab2 hcd2 hsub
+  have hproducts :
+      Real.sqrt (a : ℝ) * Real.sqrt (b : ℝ) =
+        Real.sqrt (c : ℝ) * Real.sqrt (d : ℝ) := by
+    apply sub_eq_zero.mp
+    simpa only [hqzero, Rat.cast_zero] using hsub
+  have hsum_sq :
+      (Real.sqrt (a : ℝ) + Real.sqrt (b : ℝ)) ^ 2 =
+        (Real.sqrt (c : ℝ) + Real.sqrt (d : ℝ)) ^ 2 := by
+    linear_combination hsqeq + 4 * hproducts
+  have hsum :
+      Real.sqrt (a : ℝ) + Real.sqrt (b : ℝ) =
+        Real.sqrt (c : ℝ) + Real.sqrt (d : ℝ) := by
+    have h := congrArg Real.sqrt hsum_sq
+    simpa only [
+      Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg (a : ℝ))
+        (Real.sqrt_nonneg (b : ℝ))),
+      Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg (c : ℝ))
+        (Real.sqrt_nonneg (d : ℝ)))] using h
+  have hac : Real.sqrt (a : ℝ) = Real.sqrt (c : ℝ) := by
+    linarith only [heq, hsum]
+  have hbd : Real.sqrt (b : ℝ) = Real.sqrt (d : ℝ) := by
+    linarith only [heq, hsum]
+  constructor
+  · have h := congrArg (fun t : ℝ => t ^ 2) hac
+    rw [ha2, hc2] at h
+    exact_mod_cast h
+  · have h := congrArg (fun t : ℝ => t ^ 2) hbd
+    rw [hb2, hd2] at h
+    exact_mod_cast h
 
 end Fleet661
