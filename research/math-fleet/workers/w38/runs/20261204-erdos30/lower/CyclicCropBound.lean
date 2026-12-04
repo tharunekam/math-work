@@ -58,7 +58,8 @@ theorem all_parent_crop_bound (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod
     · intro i hi
       obtain ⟨hir,hiS⟩ := Finset.mem_filter.mp (show i ∈ _ from hi)
       have hia := Finset.mem_range.mp hir
-      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),
+      have hindex : j+i < a+(d-1) := by omega
+      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hindex,
         by simpa only [Nat.cast_add, add_assoc] using hiS⟩
     · exact (fun _ _ _ _ he => Nat.add_left_cancel he)
   change (d : ℝ)*(max (μ-Y) 0)^2 ≤ _
