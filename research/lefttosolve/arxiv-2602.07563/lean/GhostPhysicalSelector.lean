@@ -72,7 +72,7 @@ theorem physical (v : Board R C) (hw : ∀ r c,0 ≤ (v c).2 r) (hx : ∀ c,0 �
   obtain ⟨t,htR,htC⟩ := nestedTemplate (by simp [J]) old nrow ncol ne
   have sc : (∑ i,σ (Rows t i) (Cols t i))=amount w x s := by
     rw [htR,htC]
-    exact enumeratedScore s _ univ hfull.1.1.2.2 E w x (B o)
+    exact enumeratedScore s hfull.1.1.1 univ hfull.1.1.2.2 E w x (B o)
   have ho (r : J ↪ R ⊕ C) (c : J ↪ C) :
       (∑ i,σ (Rows t i) (Cols t i)) ≤ ∑ i,σ (r i) (c i) :=
     sc.le.trans (fullCertificate (k+1) univ r c cardJ w x (B o) (hcap b).1 hw hx s hfull.1 hsB)

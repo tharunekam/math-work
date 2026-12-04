@@ -42,7 +42,9 @@ theorem actualPrice {m n : ℕ} (F : WastlundGhostBoardMatchingLimit.Family m n)
     (hc : WastlundGhostBoardMatchingLimit.ordinaryCompetitor F q) :
     Integrable (price F z d) (columnLaw m n h) := by
   have e := MeasurePreserving.symm (regroup m n) (regroupLaw m n hh)
-  exact (e.integrable_comp_emb (regroup m n).symm.measurableEmbedding).mpr
-    (recordedIntegrable F z d hq ht hh hc)
+  have hi := recordedIntegrable F z d hq ht hh hc
+  have transported := (e.integrable_comp_emb (regroup m n).symm.measurableEmbedding).mpr hi
+  change Integrable (recordedData F z d ∘ (regroup m n).symm) (columnLaw m n h)
+  exact transported
 
 end WastlundGhostRaceIntegrability
