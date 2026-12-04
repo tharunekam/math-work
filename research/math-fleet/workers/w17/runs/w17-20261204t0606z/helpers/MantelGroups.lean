@@ -782,8 +782,7 @@ theorem energy_le_mantelEnergy
   · simp only [if_pos hr]
     by_cases hij : i = j
     · subst j
-      simp only [if_pos rfl]
-      simpa only [pow_two] using classEnergy_diag_le G hTF label f hf i
+      simpa [pow_two] using classEnergy_diag_le G hTF label f hf i
     · simp only [if_neg hij]
       exact classEnergy_le_product G label f hf i j
   · simp only [if_neg hr]
@@ -818,9 +817,10 @@ theorem mantelEnergy_nat_profile
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  by_cases hr : R i j <;> by_cases hij : i = j <;>
-    simp only [hr, hij, if_true, if_false,
-      Nat.cast_mul, Nat.cast_ofNat, Nat.cast_zero] <;> ring
+  by_cases hij : i = j
+  · subst j
+    by_cases hr : R i i <;> simp [hr] <;> ring
+  · by_cases hr : R i j <;> simp [hr, hij] <;> ring
 
 end
 end MathFleetMantelGroups
