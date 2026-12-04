@@ -10,6 +10,7 @@ open OMA.S_mo_361229
 
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
 
+omit [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] in
 /-- An integer vanishes at a closed point precisely when its image is zero in
 the residue field. Abstract residue-ring isomorphisms therefore preserve this condition. -/
 theorem int_mem_iff_of_residueEquiv (r : MaximalSpectrum R) (s : MaximalSpectrum S)

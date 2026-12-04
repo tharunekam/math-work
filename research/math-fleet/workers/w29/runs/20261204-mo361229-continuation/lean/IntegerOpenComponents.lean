@@ -24,7 +24,7 @@ theorem exists_integer_open_finite_normalization (A : Type) [CommRing A] [IsDoma
   let D := MvPolynomial (Fin n) (Localization.Away z)
   let T := Localization.Away (z : A)
   let : Algebra D T := f.toAlgebra
-  let : IsScalarTower ℤ D T := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
+  let : IsScalarTower ℤ D T := inferInstance
   let : Algebra.FiniteType ℤ T := inferInstance
   let : Algebra.FiniteType D T := Algebra.FiniteType.of_restrictScalars_finiteType ℤ D T
   have hft : RingHom.FiniteType (A := D) (B := T) f := by

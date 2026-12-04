@@ -1407,6 +1407,7 @@ open OMA.S_mo_361229
 
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
 
+omit [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] in
 /-- An integer vanishes at a closed point precisely when its image is zero in
 the residue field. Abstract residue-ring isomorphisms therefore preserve this condition. -/
 theorem int_mem_iff_of_residueEquiv (r : MaximalSpectrum R) (s : MaximalSpectrum S)
@@ -1803,7 +1804,7 @@ theorem exists_integer_open_finite_normalization (A : Type) [CommRing A] [IsDoma
   let D := MvPolynomial (Fin n) (Localization.Away z)
   let T := Localization.Away (z : A)
   let : Algebra D T := f.toAlgebra
-  let : IsScalarTower ℤ D T := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
+  let : IsScalarTower ℤ D T := inferInstance
   let : Algebra.FiniteType ℤ T := inferInstance
   let : Algebra.FiniteType D T := Algebra.FiniteType.of_restrictScalars_finiteType ℤ D T
   have hft : RingHom.FiniteType (A := D) (B := T) f := by
@@ -1910,7 +1911,8 @@ theorem integer_open_polynomial_map_bound {A : Type} [CommRing A] (z : ℤ) (d :
   let q : C →+* K := IsLocalization.Away.lift (S := C) (g := Int.castRingHom K) z hu
   let : Algebra C K := q.toAlgebra
   have hu' (h : A →+* K) : IsUnit (h (z : A)) := by
-    simpa only [map_intCast] using hu
+    rw [map_intCast]
+    exact isUnit_iff_ne_zero.mpr hz
   let j (h : A →+* K) : T →+* K :=
     IsLocalization.Away.lift (S := T) (g := h) (z : A) (hu' h)
   let lift : (A →+* K) → (T →ₐ[C] K) := fun h =>
@@ -1968,10 +1970,11 @@ theorem integer_open_polynomial_dimension (z : ℤ) (hz : z ≠ 0) (d : ℕ)
     ringKrullDim T = (d + 1 : ℕ) := by
   let C := Localization.Away z
   let : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing ℤ C
+  have hC : ringKrullDim C = 1 := integerOpen_ringKrullDim z hz
   refine (ringKrullDim_eq_of_injective_integral
     (MvPolynomial (Fin d) C) T hinj).trans ?_
   simp only [MvPolynomial.ringKrullDim_of_isNoetherianRing,
-    integerOpen_ringKrullDim z hz, Nat.card_fin, Nat.cast_add, Nat.cast_one, add_comm]
+    hC, Nat.card_fin, Nat.cast_add, Nat.cast_one, add_comm]
 
 /-- The arithmetic point bound uses the actual dimension of the integer open:
 the exponent is its absolute dimension minus one. -/

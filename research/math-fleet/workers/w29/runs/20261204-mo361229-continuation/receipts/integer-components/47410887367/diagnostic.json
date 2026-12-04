@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "status": "FAILED_RESEARCH_CHECK_NO_NEW_HELPERS_CREDITED",
+  "run_id": 47410887367,
+  "job_id": 145313759780,
+  "github_sha": "815eeb2022f12de848d41e814bf44de3ca4988bc",
+  "source_sha256": "20a5ea3371a53569ca2fa3699e599d41e0fd6ef63013fb1b78a3ce6133d333d1",
+  "zip_sha256": "05fd3f755107c2f5d105062d7f3dc698c60ff60b9f548e533373eb02a3f6418d",
+  "zip_bytes": 52898,
+  "manifest_entries_verified": 36,
+  "compiler_exit_code": 1,
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "elapsed_seconds": 23.858,
+  "timed_out": false,
+  "errors": [
+    {
+      "caption": "",
+      "data": "Type mismatch\n  IsScalarTower.of_algebraMap_eq'\n    (Subsingleton.elim (algebraMap ?m.99 ?m.101) ((algebraMap ?m.100 ?m.101).comp (algebraMap ?m.99 ?m.100)))\nhas type\n  @IsScalarTower ?m.99 ?m.100 ?m.101 Algebra.toSMul Algebra.toSMul Algebra.toSMul\nbut is expected to have type\n  @IsScalarTower ℤ D T ZSMul.toSMul this.toSMul ZSMul.toSMul",
+      "endPos": {
+        "column": 86,
+        "line": 1806
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 31,
+        "line": 1806
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Type mismatch: After simplification, term\n  hu\n has type\n  @IsUnit K Field.toSemifield.toDivisionSemiring.toMonoid ((Int.castRingHom K) z)\nbut is expected to have type\n  @IsUnit K Field.toSemifield.toDivisionSemiring.toMonoid ↑z",
+      "endPos": {
+        "column": 37,
+        "line": 1913
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 1913
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\nz : ℤ\nhz : z ≠ 0\nd : ℕ\nT : Type\ninst✝² : CommRing T\ninst✝¹ : Algebra (MvPolynomial (Fin d) (Localization.Away z)) T\ninst✝ : Algebra.IsIntegral (MvPolynomial (Fin d) (Localization.Away z)) T\nhinj : Function.Injective ⇑(algebraMap (MvPolynomial (Fin d) (Localization.Away z)) T)\nC : Type := Localization.Away z\nthis : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing ℤ C\n⊢ ↑d + ringKrullDim C = ↑d + 1",
+      "endPos": {
+        "column": 86,
+        "line": 1974
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 36,
+        "line": 1968
+      },
+      "severity": "error"
+    }
+  ],
+  "warnings": [
+    {
+      "caption": "",
+      "data": "automatically included section variable(s) unused in theorem `ProfiniteDomain.Decomposition.int_mem_iff_of_residueEquiv`:\n  [Algebra.FiniteType ℤ R]\n  [Algebra.FiniteType ℤ S]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+      "endPos": {
+        "column": 62,
+        "line": 1422
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.unusedSectionVars",
+      "pos": {
+        "column": 0,
+        "line": 1412
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "This simp argument is unused:\n  integerOpen_ringKrullDim z hz\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [MvPolynomial.ringKrullDim_of_isNoetherianRing, Nat.card_fin, Nat.cast_add, Nat.cast_one, add_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+      "endPos": {
+        "column": 33,
+        "line": 1974
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.unusedSimpArgs",
+      "pos": {
+        "column": 4,
+        "line": 1974
+      },
+      "severity": "warning"
+    }
+  ],
+  "source_excerpts": [
+    {
+      "line": 1412,
+      "source": "1407: \n1408: variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]\n1409: \n1410: /-- An integer vanishes at a closed point precisely when its image is zero in\n1411: the residue field. Abstract residue-ring isomorphisms therefore preserve this condition. -/\n1412: theorem int_mem_iff_of_residueEquiv (r : MaximalSpectrum R) (s : MaximalSpectrum S)\n1413:     (g : (R ⧸ r.1) ≃+* (S ⧸ s.1)) (z : ℤ) : (z : R) ∈ r.1 ↔ (z : S) ∈ s.1 := by\n1414:   have criterion (A : Type) [CommRing A] (I : Ideal A) :\n1415:       (z : A) ∈ I ↔ (z : A ⧸ I) = 0 := by\n1416:     simpa only [map_intCast] using (Ideal.Quotient.eq_zero_iff_mem (I := I) (a := (z : A))).symm\n1417:   rw [criterion, criterion]"
+    },
+    {
+      "line": 1806,
+      "source": "1801:           (B := Localization.Away (z : A)) f := by\n1802:   obtain ⟨z, hz, n, f, hf, hfi⟩ := exists_integer_open_normalization A\n1803:   let D := MvPolynomial (Fin n) (Localization.Away z)\n1804:   let T := Localization.Away (z : A)\n1805:   let : Algebra D T := f.toAlgebra\n1806:   let : IsScalarTower ℤ D T := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)\n1807:   let : Algebra.FiniteType ℤ T := inferInstance\n1808:   let : Algebra.FiniteType D T := Algebra.FiniteType.of_restrictScalars_finiteType ℤ D T\n1809:   have hft : RingHom.FiniteType (A := D) (B := T) f := by\n1810:     change Algebra.FiniteType D T\n1811:     infer_instance"
+    },
+    {
+      "line": 1913,
+      "source": "1908:   intro K _ _ hz\n1909:   have hu : IsUnit ((Int.castRingHom K) z) := isUnit_iff_ne_zero.mpr hz\n1910:   let q : C →+* K := IsLocalization.Away.lift (S := C) (g := Int.castRingHom K) z hu\n1911:   let : Algebra C K := q.toAlgebra\n1912:   have hu' (h : A →+* K) : IsUnit (h (z : A)) := by\n1913:     simpa only [map_intCast] using hu\n1914:   let j (h : A →+* K) : T →+* K :=\n1915:     IsLocalization.Away.lift (S := T) (g := h) (z : A) (hu' h)\n1916:   let lift : (A →+* K) → (T →ₐ[C] K) := fun h =>\n1917:     { j h with\n1918:       commutes' := fun c => DFunLike.congr_fun"
+    },
+    {
+      "line": 1968,
+      "source": "1963:     (T : Type) [CommRing T]\n1964:     [Algebra (MvPolynomial (Fin d) (Localization.Away z)) T]\n1965:     [Algebra.IsIntegral (MvPolynomial (Fin d) (Localization.Away z)) T]\n1966:     (hinj : Function.Injective\n1967:       (algebraMap (MvPolynomial (Fin d) (Localization.Away z)) T)) :\n1968:     ringKrullDim T = (d + 1 : ℕ) := by\n1969:   let C := Localization.Away z\n1970:   let : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing ℤ C\n1971:   refine (ringKrullDim_eq_of_injective_integral\n1972:     (MvPolynomial (Fin d) C) T hinj).trans ?_\n1973:   simp only [MvPolynomial.ringKrullDim_of_isNoetherianRing,"
+    },
+    {
+      "line": 1974,
+      "source": "1969:   let C := Localization.Away z\n1970:   let : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing ℤ C\n1971:   refine (ringKrullDim_eq_of_injective_integral\n1972:     (MvPolynomial (Fin d) C) T hinj).trans ?_\n1973:   simp only [MvPolynomial.ringKrullDim_of_isNoetherianRing,\n1974:     integerOpen_ringKrullDim z hz, Nat.card_fin, Nat.cast_add, Nat.cast_one, add_comm]\n1975: \n1976: /-- The arithmetic point bound uses the actual dimension of the integer open:\n1977: the exponent is its absolute dimension minus one. -/\n1978: theorem intrinsic_integer_point_bound (A : Type) [CommRing A] [IsDomain A]\n1979:     [CharZero A] [Algebra.FiniteType ℤ A] :"
+    }
+  ],
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--pids-limit",
+    "512",
+    "--memory",
+    "6g",
+    "--user",
+    "1001:1001",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+    "-v",
+    "/usr:/usr:ro",
+    "-v",
+    "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+    "-v",
+    "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+    "-v",
+    "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+    "-v",
+    "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-integer-components:/probe:ro",
+    "-v",
+    "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+    "-e",
+    "LANG=C.UTF-8",
+    "-e",
+    "HOME=/tmp",
+    "-e",
+    "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+    "-w",
+    "/home/runner/work/math-work/math-work/formal",
+    "w29-lean-probe-rootfs:local",
+    "lake",
+    "env",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "lean",
+    "-j1",
+    "--json",
+    "/probe/probe.lean"
+  ]
+}

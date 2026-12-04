@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T19:45:38Z",
+  "updated_at": "2026-12-04T19:47:44Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -721,7 +721,7 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/minpoly-geometric/47409560943/summary.json"
       },
       "whole-plane-curves": {
-        "status": "REQUESTED",
+        "status": "VERIFIED",
         "sha256": "5cc312d442bf0606fd7b9f555cd3e938288d65026f034e34a223f78b4199f64c",
         "requested_helpers": [
           "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
@@ -733,11 +733,17 @@
           "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
           "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible"
         ],
-        "verification_lane": "elementary-curves"
+        "verification_lane": "elementary-curves",
+        "run": 47410887200,
+        "source_commit": "815eeb2022f12de848d41e814bf44de3ca4988bc",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 30,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/whole-plane-curves/47410887200/summary.json"
       },
       "integer-components": {
-        "status": "REQUESTED",
-        "sha256": "20a5ea3371a53569ca2fa3699e599d41e0fd6ef63013fb1b78a3ce6133d333d1",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "4a56ac190292a18b4dc6cb6a69dc9ce81c5e7a9b0f4736f3a23f75a613b15817",
         "requested_helpers": [
           "ProfiniteDomain.Components.exists_common_integral_multiple",
           "ProfiniteDomain.Components.exists_integral_multiple_generators",
@@ -772,7 +778,9 @@
           "ProfiniteDomain.PointBounds.integer_open_all_field_point_bound",
           "ProfiniteDomain.PointBounds.intrinsic_integer_open_point_bound"
         ],
-        "verification_lane": "integer-components"
+        "verification_lane": "integer-components",
+        "previous_failed_run": 47410887367,
+        "diagnosis": "Use the canonical scalar tower, direct unit witness, and typed coefficient-ring dimension equality."
       },
       "scaled-line-counting": {
         "status": "REQUESTED",
