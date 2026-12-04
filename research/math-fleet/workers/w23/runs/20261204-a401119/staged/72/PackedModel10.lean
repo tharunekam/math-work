@@ -40,7 +40,7 @@ theorem packed_model_polynomial_divides {K : Type*} [Field K] [CharP K 2] {w red
       congrArg (AdjoinRoot.of f) (CharTwo.add_self_eq_zero (1 : K))
   have hz : z^w=packedValue z w red := by
     apply sub_eq_zero.mp
-    have hm := AdjoinRoot.mk_self f
+    have hm := AdjoinRoot.mk_self (f:=f)
     change AdjoinRoot.mk f (X^w-packedValue X w red)=0 at hm
     simpa only [map_sub, map_pow, packed_value_map, AdjoinRoot.mk_X] using hm
   have hd : 2^w < 2^(w+1) := by rw [pow_succ]; have := Nat.two_pow_pos w; omega

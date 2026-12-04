@@ -62,7 +62,8 @@ theorem packed_value_high (z : R) (w a : ℕ) :
       ((if a.testBit 0 then 1 else 0) + z * packedValue z w (a/2)) +
         (if a.testBit (w+1) then z^(w+1) else 0)
     rw [ih, Nat.testBit_add_one, pow_succ]
-    cases h : (a/2).testBit w <;> simp [h] <;> ring
+    cases (a/2).testBit w <;> simp
+    ring
 
 def packedX (w red a : ℕ) : ℕ :=
   ((a*2) ^^^ (if (a*2).testBit w then red else 0)) % 2^w
@@ -73,7 +74,7 @@ theorem packed_value_X (z : R) (h2 : (1:R)+1=0) (w red a : ℕ)
   have hs : packedValue z (w+1) (a*2) = z * packedValue z w a := by
     simp [packedValue, Nat.testBit_zero]
   rw [packedX, packed_value_mod, packed_value_xor z h2, ← hs, packed_value_high]
-  cases h : (a*2).testBit w <;> simp [h, hz, packed_value_zero]
+  cases (a*2).testBit w <;> simp [hz, packed_value_zero]
 
 def packedMulAux (w red a : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => 0
@@ -89,7 +90,7 @@ theorem packed_mul_aux_sound (z : R) (h2 : (1:R)+1=0) (w red a k b : ℕ)
     change packedValue z w (if b.testBit 0 then a else 0) +
       z * (packedValue z w a * packedValue z k (b/2)) =
       packedValue z w a * ((if b.testBit 0 then 1 else 0) + z * packedValue z k (b/2))
-    cases h : b.testBit 0 <;> simp [h, packed_value_zero] <;> ring
+    cases b.testBit 0 <;> simp [packed_value_zero] <;> ring
 
 def packedMul (w red a b : ℕ) : ℕ := packedMulAux w red a w b % 2^w
 
