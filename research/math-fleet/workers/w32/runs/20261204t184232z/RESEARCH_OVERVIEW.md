@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:37:07Z.
+Updated: 2026-12-04T23:39:19Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -11,9 +11,9 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt covers 273 declarations at source commit `66e2a9a1a16f194c3711619bd00f1e5e581ead02`, source SHA256 `95335c99fad51ec3dde859d9d77a85a5a1a9bdae58bcf29d1debf99ec5db3250`. This includes the all-cardinality odd Gaussian construction and the represented-quotient Euclidean palette theorem.
+The authoritative clean receipt covers 280 declarations at source commit `7ffdaeae4d6d2d6367343d9d8f078f31d0d0b7fa`, source SHA256 `caaeae94a6096f7ae937465a39ec33b473506531b302a13273ef015d6126d55b`. This includes the all-cardinality odd Gaussian construction, the represented-quotient bound, and the canonical plane bound at n=64.
 
-- Receipt and complete logs: [run 47444678048](checks/run-47444678048/README.md). Earlier 259-declaration [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
+- Receipt and complete logs: [run 47447663792](checks/run-47447663792/README.md). Earlier 273-declaration [run 47444678048](checks/run-47444678048/README.md). Earlier 259-declaration [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
 - Zero errors, zero warnings, empty stderr. Only propext,Classical.choice,Quot.sound.
 - Prime-field product-palette inequalities and split-coordinate squared-norm transfer.
@@ -189,9 +189,9 @@ The proof in [the two-mesh note](audit/dense-independent-varying-lattices.md) re
 
 [Digit-packet argument](audit/bounded-radix-digit-mask-expansion.md): a fixed-radix digit product with a linear deficit between its rank budget and its log population has power growth of its vector differences, even after correlated trimming of subexponentially small density. For a common mesh of polynomial index height this gives power growth of the actual distance palette as well. No assertion for growing radices or for arbitrary masks outside these hypotheses. [Independent rectangular grids](audit/dense-rank-two-progressions.md) covers arbitrary aspect ratios of both dense rank-two progressions; polynomially thin rectangles already give a linear number of distances from every pin.
 
-## Finite construction under formal check
+## Kernel-verified 64-point construction
 
-Two disjoint 64-point integer masks have exactly 28 cross distances by exact enumeration of all 4,096 pairs. The squared spectrum ends at 149. Coordinates are in `research/compact64-28.json`; `Fleet661.minimalCrossDistances_64_le_28` is submitted to the research checker. The existing 273-declaration receipt remains authoritative until there is a clean new one.
+Two disjoint 64-point integer masks have exactly 28 cross distances by exact enumeration of all 4,096 pairs. The squared spectrum ends at 149. Coordinates are in `research/compact64-28.json`; `Fleet661.minimalCrossDistances_64_le_28` was verified by Lean in clean run 47447663792.
 
 A separate balanced [256-point witness](research/compact256-100.json) has exactly 100 distances, as independently recomputed from 65,536 pairs. Its maximum squared distance is 641; among represented odd integers below that maximum the omissions are 613, 617 and 637. This witness has not been checked by Lean.
 
@@ -203,7 +203,7 @@ If one color of size n is covered by at most n^(1/2−ε) finite arithmetic prog
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
-3. The authoritative verified count is 273 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
+3. The authoritative verified count is 280 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
