@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "current_run_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383",
-  "updated_at": "2026-12-04 09:16:18 UTC",
+  "updated_at": "2026-12-04 09:27:42 UTC",
   "claim_scope": "Exact registered force383 H2 reduction step, claimed on this worker branch; no parent-prize completion asserted.",
   "initial_findings": {
     "verified_merge_receipts": 8,
@@ -19,7 +19,7 @@
     "upstream_main_observed": "618a8ba165fb9d0097808c5bf546444d1790f289",
     "runtime": "Local scratch nearly full and no lean/lake/elan on PATH; remote math-work Actions verification template observed."
   },
-  "next_action": "Collect official2 and with281 results; benchmark full 593-node first child using bounded/cache evaluators. Continue whole-root resource work or verified 9475-state window fallback; publish only with accepted official record.",
+  "next_action": "Verify the full with281 root and obtain an accepted official exact-target verdict on the clean optimized combined source. Never substitute a first-root or research receipt for that final verdict.",
   "claim_path": "research/math-fleet/claims/w20.json",
   "proof_status": {
     "complete": false,
@@ -88,7 +88,10 @@
       "all_nine_reports_standard_axioms": true,
       "conditional_exact_signature": true,
       "root_exclusions_pending": true,
-      "official_checked": false
+      "official_checked": false,
+      "root_exclusions_remaining": [
+        "with281Initial"
+      ]
     },
     "numeric_large_leaf": {
       "run": 47293501763,
@@ -229,21 +232,21 @@
       "actual_kernel_full_root_count": 0
     },
     "no281_full_kernel": {
-      "status": "EXIT_137_INCOMPLETE",
+      "status": "KERNEL_VERIFIED",
       "nodes": 6889,
-      "branch_splits": 56,
-      "forests": 96,
-      "maximum_forest": 256,
-      "second_root_verified": false,
-      "official_verdict": false,
-      "sha256": "c8c1134d1c06cfff8cb9e326d1a72dfc3c48880e2a4dba0e17cd02985eab7b52",
-      "run": 47301441491,
-      "exit": 137,
-      "seconds": 594.641,
-      "timeout": false,
-      "at_least_one_fully_certified_subtree_nodes": 266,
-      "certified_subtree_declaration": "ha11",
-      "full_root_checked": false
+      "kernel_exit": 0,
+      "seconds": 309.509,
+      "run": 47305214122,
+      "job": 144946361376,
+      "commit": "5810a543d15797a7152937995f4ce2c879ed55a2",
+      "source_sha256": "feba45ccf334d006bea4972dd4dd07d12427b34192fe589a5057d623f5a01061",
+      "declaration": "FleetCertificate.ForestChunks.no383_initial_absent",
+      "signature": "¬ FleetCertificate.Counterexample FleetCertificate.no383Initial",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "bounded_children": {
       "run": 47301493922,
@@ -269,18 +272,14 @@
       }
     },
     "with281_full_kernel": {
-      "status": "EXIT_137_INCOMPLETE",
+      "status": "QUEUED",
       "nodes": 39903,
-      "forests": 259,
-      "full_split_checks": 127,
-      "maximum_forest": 384,
-      "short_oracle_specific_pure_entries": 9,
-      "official_checked": false,
-      "run": 47302989942,
-      "exit": 137,
-      "seconds": 79.109,
-      "oracle_specific_pure_table_and_leaf_sound": true,
-      "full_root_checked": false
+      "forests": 981,
+      "splits": 461,
+      "group_limit": 96,
+      "hybrid_leaves": 26691,
+      "fallback_leaves": 621,
+      "source_sha256": "0c2ecb365f0a4bfa3a35d8a1a2724a6753523cd34025d793927c746a141390e4"
     },
     "shared_price_kernel": {
       "run": 47302857887,
@@ -308,6 +307,37 @@
       "run": 47303840600,
       "declaration": "leafOKCoarseSum_sound",
       "allowed_axioms_only": true
+    },
+    "no281_first_unsuccessful_kernel": {
+      "status": "EXIT_137_INCOMPLETE",
+      "nodes": 6889,
+      "branch_splits": 56,
+      "forests": 96,
+      "maximum_forest": 256,
+      "second_root_verified": false,
+      "official_verdict": false,
+      "sha256": "c8c1134d1c06cfff8cb9e326d1a72dfc3c48880e2a4dba0e17cd02985eab7b52",
+      "run": 47301441491,
+      "exit": 137,
+      "seconds": 594.641,
+      "timeout": false,
+      "at_least_one_fully_certified_subtree_nodes": 266,
+      "certified_subtree_declaration": "ha11",
+      "full_root_checked": false
+    },
+    "with281_first_unsuccessful_kernel": {
+      "status": "EXIT_137_INCOMPLETE",
+      "nodes": 39903,
+      "forests": 259,
+      "full_split_checks": 127,
+      "maximum_forest": 384,
+      "short_oracle_specific_pure_entries": 9,
+      "official_checked": false,
+      "run": 47302989942,
+      "exit": 137,
+      "seconds": 79.109,
+      "oracle_specific_pure_table_and_leaf_sound": true,
+      "full_root_checked": false
     }
   }
 }

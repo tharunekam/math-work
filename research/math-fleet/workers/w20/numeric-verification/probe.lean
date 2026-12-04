@@ -3706,6 +3706,630 @@ end FleetCertificate.SharedPrice
 
 end
 
+
+section
+
+/- UNCOMPILED RESEARCH ALTERNATIVE. Requires Core/Engine, ChildrenFused,
+EagerChildren and BoundedChoices (only executable/equality parts). Bound the
+suffix once per input token, then form only products within the global cutoff.
+Zero factors are handled explicitly: every subset of the suffix contributes
+one zero in the include branch, including suffix products beyond the cutoff. -/
+namespace FleetCertificate
+
+/-- Reuse the same cutoff recursively. A positive token contributes only suffix
+    values d≤L/p; in particular, no new product p*d greater than L is formed.
+    Keep the exclude branch before the include branch exactly as divisorList. -/
+def truncatedDivisors (L : ℕ) : List ℕ → List ℕ
+  | [] => if 1 ≤ L then [1] else []
+  | p :: ps => forceChildTokens (truncatedDivisors L ps) (fun kept =>
+      if p = 0 then kept ++ List.replicate (2 ^ ps.length) 0
+      else if L < p ∧ 0 ∉ ps then kept
+      else kept ++ ((kept.filter (fun d => decide (d ≤ L / p))).map (fun d => p * d)))
+
+private theorem truncated_divisor_count (ps : List ℕ) : (divisorList ps).length = 2 ^ ps.length := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih =>
+    simp only [divisorList, List.length_append, List.length_map, List.length_cons,
+      ih, pow_succ, Nat.mul_two]
+
+private theorem truncated_positive {ps : List ℕ} (nz : 0 ∉ ps) {d : ℕ}
+    (member : d ∈ divisorList ps) : 0 < d := by
+  induction ps generalizing d with
+  | nil =>
+    have e : d = 1 := by simpa [divisorList] using member
+    omega
+  | cons p ps ih =>
+    have pp : 0 < p := Nat.pos_of_ne_zero (fun h => nz (by simp [h]))
+    have tail : 0 ∉ ps := fun h => nz (List.mem_cons_of_mem p h)
+    rcases List.mem_append.mp member with left | right
+    · exact ih tail left
+    · obtain ⟨q, hq, rfl⟩ := List.mem_map.mp right
+      exact Nat.mul_pos pp (ih tail hq)
+
+private theorem truncated_tighter (xs : List ℕ) (L k : ℕ) (h : k ≤ L) :
+    (xs.filter (fun d => decide (d ≤ L))).filter (fun d => decide (d ≤ k)) =
+      xs.filter (fun d => decide (d ≤ k)) := by
+  induction xs with
+  | nil => rfl
+  | cons d ds ih =>
+    by_cases small : d ≤ k
+    · have big := small.trans h
+      simp [small, big, ih]
+    · by_cases big : d ≤ L <;> simp [small, big, ih]
+
+private theorem truncated_map_positive (xs : List ℕ) (L p : ℕ) (pp : 0 < p) :
+    (xs.map (fun d => p * d)).filter (fun d => decide (d ≤ L)) =
+      (xs.filter (fun d => decide (d ≤ L / p))).map (fun d => p * d) := by
+  induction xs with
+  | nil => rfl
+  | cons d ds ih =>
+    have eq : d ≤ L / p ↔ p * d ≤ L := by
+      simpa only [Nat.mul_comm] using (show d ≤ L / p ↔ d * p ≤ L from Nat.le_div_iff_mul_le pp)
+    by_cases good : d ≤ L / p
+    · have fit := eq.mp good
+      simp [good, fit, ih]
+    · have miss : ¬ p * d ≤ L := fun fit => good (eq.mpr fit)
+      simp [good, miss, ih]
+
+private theorem truncated_map_zero (xs : List ℕ) (L : ℕ) :
+    (xs.map (fun d => 0 * d)).filter (fun d => decide (d ≤ L)) =
+      List.replicate xs.length 0 := by
+  induction xs with
+  | nil => rfl
+  | cons d ds ih => simp [ih, List.replicate_succ]
+
+private theorem truncated_filter_empty (xs : List ℕ) (k : ℕ)
+    (outside : ∀ d ∈ xs, k < d) : xs.filter (fun d => decide (d ≤ k)) = [] := by
+  induction xs with
+  | nil => rfl
+  | cons d ds ih =>
+    have hd := outside d List.mem_cons_self
+    have rest := ih (fun q hq => outside q (List.mem_cons_of_mem d hq))
+    simp [Nat.not_le_of_gt hd, rest]
+
+/-- Exact ordered-list equality, not merely set equality. Zero, one and repeated
+    input tokens are all allowed. -/
+theorem truncatedDivisors_eq (L : ℕ) (ps : List ℕ) :
+    truncatedDivisors L ps = (divisorList ps).filter (fun d => decide (d ≤ L)) := by
+  induction ps with
+  | nil => by_cases fit : 1 ≤ L <;> simp [truncatedDivisors, divisorList, fit]
+  | cons p ps ih =>
+    rw [truncatedDivisors, forceChildTokens_eq, ih, divisorList, List.filter_append]
+    by_cases zero : p = 0
+    · subst p
+      simp only [if_pos rfl, truncated_map_zero, truncated_divisor_count, if_true]
+    · have pp := Nat.pos_of_ne_zero zero
+      rw [if_neg zero, truncated_map_positive _ _ _ pp]
+      by_cases skip : L < p ∧ 0 ∉ ps
+      · rw [if_pos skip]
+        have div0 : L / p = 0 := Nat.div_eq_of_lt skip.1
+        have empty := truncated_filter_empty (divisorList ps) (L / p) (by
+          intro d hd
+          rw [div0]
+          exact truncated_positive skip.2 hd)
+        simp only [empty, List.map_nil, List.append_nil]
+      · rw [if_neg skip, truncated_tighter _ _ _ (Nat.div_le_self L p)]
+
+theorem boundedDivisorFit_iff (U d : ℕ) :
+    boundedDivisorFit U d = decide (d ≤ (U + 1) / 2) := by
+  have eq : d * 2 - 1 ≤ U ↔ d ≤ (U + 1) / 2 := by omega
+  simp only [boundedDivisorFit, eq]
+
+def rawChoicesTruncated (s : State) : List Choice :=
+  let U := cutoff s
+  forceChildNat U (fun upper =>
+    (truncatedDivisors ((upper + 1) / 2) s.tokens).eraseDups.flatMap
+      (fun d => choiceRange d s.lower upper exponentLimit 1))
+
+theorem rawChoicesTruncated_eq (s : State) : rawChoicesTruncated s = rawChoices s := by
+  rw [← rawChoicesBounded_eq]
+  have fit : boundedDivisorFit (cutoff s) = fun d => decide (d ≤ (cutoff s + 1) / 2) :=
+    funext (boundedDivisorFit_iff (cutoff s))
+  simp only [rawChoicesTruncated, forceChildNat_eq, truncatedDivisors_eq,
+    rawChoicesBounded, fit]
+
+def childrenFusedTruncated (composite : ℕ → Bool) (s : State) : Option (List State) :=
+  if stepGate s then collectValidChildren (choiceActive composite s) (choiceValid s)
+    (fun c => c.child s) (rawChoicesTruncated s)
+  else none
+
+theorem childrenFusedTruncated_eq (composite : ℕ → Bool) (s : State) :
+    childrenFusedTruncated composite s = children composite s := by
+  rw [← childrenFused_eq]
+  simp only [childrenFusedTruncated, rawChoicesTruncated_eq, childrenFused]
+
+end FleetCertificate
+
+end
+
+section
+
+/- UNCOMPILED RESEARCH ALTERNATIVE. Requires Core, Engine, ChildrenFused and
+EagerChildren (only their executable/equality prefixes). Raw divisor/dyadic
+candidate generation, order and range are left unchanged. A precomputed
+threshold replaces the per-candidate abundance power/product test. -/
+namespace FleetCertificate
+
+/-- Zero denotes an impossible strict abundance comparison. Otherwise the
+    returned positive threshold is the smallest admissible successor. -/
+def abundanceFloor (T K : ℕ) : ℕ :=
+  if T < K then T / (K - T) + 1 else 0
+
+theorem abundanceFloor_iff (T K r : ℕ) :
+    T * (r + 1) < K * r ↔ 0 < abundanceFloor T K ∧ abundanceFloor T K ≤ r := by
+  by_cases hk : T < K
+  · have gap : 0 < K - T := Nat.sub_pos_of_lt hk
+    have sum : (K - T) * r + T * r = K * r := by
+      rw [← Nat.add_mul, Nat.sub_add_cancel hk.le]
+    have left : T * (r + 1) = T * r + T := by rw [Nat.mul_add, Nat.mul_one]
+    have div : T / (K - T) < r ↔ T < (K - T) * r := by
+      simpa only [Nat.mul_comm] using (show T / (K - T) < r ↔ T < r * (K - T) from Nat.div_lt_iff_lt_mul gap)
+    rw [abundanceFloor, if_pos hk]
+    constructor
+    · intro valid
+      have paid : T < (K - T) * r := by omega
+      exact ⟨Nat.zero_lt_succ _, Nat.succ_le_of_lt (div.mpr paid)⟩
+    · rintro ⟨_, lower⟩
+      have paid := div.mp (Nat.lt_of_succ_le lower)
+      omega
+  · have smallK : K ≤ T := Nat.le_of_not_gt hk
+    have kr := Nat.mul_le_mul_right r smallK
+    have tr : T * r ≤ T * (r + 1) := Nat.mul_le_mul_left T (Nat.le_succ r)
+    have miss : ¬ T * (r + 1) < K * r := not_lt_of_ge (kr.trans tr)
+    rw [abundanceFloor, if_neg hk]
+    constructor
+    · intro h
+      exact False.elim (miss h)
+    · rintro ⟨h, _⟩
+      exact False.elim ((Nat.lt_irrefl 0) h)
+
+theorem choice_abundance_lower_iff (s : State) (c : Choice) :
+    2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value ↔
+      0 < abundanceFloor (2 ^ s.exponent) (9 * s.budget) ∧
+        abundanceFloor (2 ^ s.exponent) (9 * s.budget) ≤ c.value := by
+  rw [← abundanceFloor_iff]
+  by_cases zero : c.oddPart = 0
+  · simp [Choice.value, zero]
+  · have product : 0 < c.oddPart * 2 ^ c.dyadicExponent :=
+      Nat.mul_pos (Nat.pos_of_ne_zero zero) (pow_pos (by decide) _)
+    have form : c.value + 1 = c.oddPart * 2 ^ c.dyadicExponent :=
+      Nat.sub_add_cancel product
+    rw [form, pow_add]
+    simp only [mul_assoc, mul_comm, mul_left_comm]
+
+/-- Test the inexpensive floor before querying the composite oracle. -/
+def choiceActiveAt (composite : ℕ → Bool) (N U F : ℕ) (c : Choice) : Bool :=
+  decide (0 < F ∧ F ≤ c.value ∧ N ≤ c.value ∧ c.value ≤ U) && !(composite c.value)
+
+theorem choiceActiveAt_eq (composite : ℕ → Bool) (s : State) (c : Choice) :
+    choiceActiveAt composite s.lower (cutoff s)
+      (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) c = choiceActive composite s c := by
+  cases hc : composite c.value <;>
+    simp [choiceActiveAt, choiceActive, hc, choice_abundance_lower_iff, and_assoc,
+      and_left_comm, and_comm]
+
+def childrenAbundanceFloor (composite : ℕ → Bool) (s : State) : Option (List State) :=
+  if stepGate s then forceChildNat (cutoff s) (fun U =>
+    forceChildNat (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) (fun F =>
+      collectValidChildren (choiceActiveAt composite s.lower U F) (choiceValid s)
+        (fun c => c.child s) (rawChoices s)))
+  else none
+
+theorem childrenAbundanceFloor_eq (composite : ℕ → Bool) (s : State) :
+    childrenAbundanceFloor composite s = children composite s := by
+  have predicate : choiceActiveAt composite s.lower (cutoff s)
+      (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) = choiceActive composite s :=
+    funext (choiceActiveAt_eq composite s)
+  rw [← childrenFused_eq]
+  simp only [childrenAbundanceFloor, forceChildNat_eq, predicate, childrenFused]
+
+end FleetCertificate
+
+end
+
+section
+
+/- Compose the separately checked truncated enumeration and abundance floor.
+    The cutoff is exposed once, before both candidate generation and testing. -/
+namespace FleetCertificate
+
+def childrenCombinedFast (bad : ℕ → Bool) (s : State) : Option (List State) :=
+  forceChildNat (cutoff s) (fun U =>
+    if decide (s.needDen < s.needNum ∧ U + 1 < 2 ^ exponentLimit ∧ U < huge ∧ 3 < s.lower) then
+      forceChildNat (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) (fun F =>
+        collectValidChildren (choiceActiveAt bad s.lower U F) (choiceValid s)
+          (fun c => c.child s) ((truncatedDivisors ((U + 1) / 2) s.tokens).eraseDups.flatMap
+            (fun d => choiceRange d s.lower U exponentLimit 1)))
+    else none)
+
+theorem childrenCombinedFast_eq (bad : ℕ → Bool) (s : State) :
+    childrenCombinedFast bad s = children bad s := by
+  have pred : choiceActiveAt bad s.lower (cutoff s)
+      (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) = choiceActive bad s :=
+    funext (choiceActiveAt_eq bad s)
+  have raw := rawChoicesTruncated_eq s
+  simp only [rawChoicesTruncated, forceChildNat_eq] at raw
+  rw [← childrenFused_eq]
+  simp only [childrenCombinedFast, forceChildNat_eq, pred, raw, childrenFused, stepGate]
+
+end FleetCertificate
+
+end
+
+section
+
+/- UNCOMPILED NUMERICAL ALTERNATIVE. Requires Core, Engine, Bounds, and Linear.
+The singleton charge uses the dyadic floor and the generic reciprocal bound;
+no parent candidate is scanned. Token increments are added, not rounded in a
+product. A separate semantic proof justifies the cheaper comparison. -/
+namespace FleetCertificate
+
+def coarseSumIncrement (composite : ℕ → Bool) (N m q : ℕ) : ℕ :=
+  max (ceilDiv (2 * scale) (dyadicFloor composite q N - 1))
+    (ceilDiv scale (linearLower N m q - 1))
+
+def coarseSumTotal (composite : ℕ → Bool) (s : State) : ℕ :=
+  (s.tokens.map (coarseSumIncrement composite s.lower (linearMinimum s.tokens))).sum
+
+/-- If U is the sum of the S-scaled token increments, nonpure product ≤S/(S-U).
+The extra numerator unit in (P+1) covers the fixed correction in State.need. -/
+def leafOKCoarseSum (composite : ℕ → Bool) (s : State) : Bool :=
+  let U := coarseSumTotal composite s
+  let P := roundedPure composite s.lower
+  let T := 2 ^ s.exponent
+  let K := 9 * s.budget
+  decide (U < scale ∧ K ≤ 2 * T ∧ (P + 1) * T < K * (scale - U))
+
+end FleetCertificate
+
+end
+
+section
+
+/- UNCOMPILED V3 REPLACEMENT for CoarseSumSemantics.lean (same public API). Uses CertificateCoarseSum, LinearLeafSemantics,
+LinearDirectSemantics and their mathematical dependencies. The cheap leaf is a
+sufficient cap using only the original dyadic scan and the universal charge
+bound; a code-1 leaf may still use the existing full direct producer. -/
+open scoped BigOperators Classical
+
+namespace FleetCertificate
+
+/-- The direct crossing criterion is also sufficient for its Boolean check. -/
+theorem chargeCheck_of_upper_bound (composite : ℕ → Bool) (r C : ℕ)
+    (large : 1 < r) (bound : refinedCharge composite r ≤ (C : ℚ) / scale) :
+    chargeCheck composite r C = true := by
+  have g := parentFloor_one_lt composite r large
+  have g1 : 1 ≤ parentFloor composite r := g.le
+  have den : 0 < chargeDen composite r :=
+    Nat.mul_pos (Nat.zero_lt_one.trans large) (Nat.sub_pos_of_lt g)
+  have denQ : (0 : ℚ) < chargeDen composite r := by exact_mod_cast den
+  have scaleQ : (0 : ℚ) < scale := by exact_mod_cast scale_positive
+  have identity : refinedCharge composite r =
+      (chargeNum composite r : ℚ) / (chargeDen composite r : ℚ) := by
+    rw [refinedCharge, div_mul_div_comm]
+    simp only [chargeNum, chargeDen, Nat.cast_mul, Nat.cast_add, Nat.cast_one,
+      Nat.cast_sub g1]
+  rw [identity] at bound
+  have crossed := (div_le_div_iff₀ denQ scaleQ).mp bound
+  have num : (scale : ℚ) * (chargeNum composite r : ℚ) ≤
+      (C : ℚ) * (chargeDen composite r : ℚ) := by simpa only [mul_comm] using crossed
+  apply decide_eq_true
+  exact ⟨large, den, by exact_mod_cast num⟩
+
+theorem coarseSum_price (composite : ℕ → Bool) (r W : ℕ) (large : 1 < r)
+    (cover : 2 * scale ≤ W * (r - 1)) :
+    chargeCheck composite r (scale + W) = true := by
+  have rr : (1 : ℚ) < r := by exact_mod_cast large
+  have den : (0 : ℚ) < (r : ℚ) - 1 := sub_pos.mpr rr
+  have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
+  have crossed : (2 : ℚ) * scale ≤ (W : ℚ) * ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast cover
+  rw [Nat.cast_sub large.le, Nat.cast_one] at crossed
+  have excess : (2 : ℚ) / ((r : ℚ) - 1) ≤ (W : ℚ) / scale :=
+    (div_le_div_iff₀ den hs).mpr crossed
+  have generic : ((r : ℚ) + 1) / ((r : ℚ) - 1) = 1 + 2 / ((r : ℚ) - 1) := by
+    field_simp [den.ne'] <;> ring
+  apply chargeCheck_of_upper_bound composite r (scale + W) large
+  apply (refinedCharge_le_coarse composite r large).trans
+  rw [generic, Nat.cast_add, add_div, div_self hs.ne']
+  simpa only [add_comm] using add_le_add_left excess 1
+
+theorem coarseSumChecks_by_construction (composite : ℕ → Bool) (s : State)
+    (primes : ∀ q ∈ s.tokens, q.Prime) (large : 3 < s.lower) :
+    linearChecks composite s (linearMinimum s.tokens)
+      (coarseSumIncrement composite s.lower (linearMinimum s.tokens)) = true := by
+  let m := linearMinimum s.tokens
+  let W := coarseSumIncrement composite s.lower m
+  apply linear_all_intro
+  intro q hq
+  let r := dyadicFloor composite q s.lower
+  let L := linearLower s.lower m q
+  have rlarge : 1 < r := dyadicFloor_one_lt_of_token composite q s.lower (primes q hq)
+  have rden : 0 < r - 1 := by omega
+  have Lge : s.lower ≤ L := le_max_left _ _
+  have Lden : 0 < L - 1 := by omega
+  have first : ceilDiv (2 * scale) (r - 1) ≤ W q := le_max_left _ _
+  have second : ceilDiv scale (L - 1) ≤ W q := le_max_right _ _
+  have firstPaid := (ceilDiv_cover (2 * scale) (r - 1) rden).trans
+    (Nat.mul_le_mul_right (r - 1) first)
+  have secondPaid := (ceilDiv_cover scale (L - 1) Lden).trans
+    (Nat.mul_le_mul_right (L - 1) second)
+  have row : (decide (m ≤ q) && chargeCheck composite r (scale + W q) &&
+      decide (scale ≤ W q * (L - 1))) = true := by
+    simp only [Bool.and_eq_true]
+    exact ⟨⟨decide_eq_true (linearMinimum_le s.tokens q hq),
+      coarseSum_price composite r (W q) rlarge firstPaid⟩, decide_eq_true secondPaid⟩
+  exact row
+
+/-- Multiplying out shows that the omitted terms in
+    product(1+x_i) * (1-sum x_i) ≤ 1 all have the favorable sign. -/
+theorem prod_one_add_mul_one_sub_sum (x : ℕ → ℚ)
+    (nonnegative : ∀ q, 0 ≤ x q) (xs : List ℕ) :
+    (xs.map (fun q => 1 + x q)).prod * (1 - (xs.map x).sum) ≤ 1 := by
+  induction xs with
+  | nil => simp
+  | cons q xs ih =>
+    let u := (xs.map x).sum
+    let p := (xs.map (fun a => 1 + x a)).prod
+    have hu : 0 ≤ u := FleetSeparableTokenBound.list_sum_nonneg x nonnegative xs
+    have hp : 0 ≤ p := by
+      have h := FleetSeparableTokenBound.list_prod_one_le
+        (fun a => 1 + x a) (fun a => le_add_of_nonneg_right (nonnegative a)) xs
+      exact zero_le_one.trans h
+    have step : (1 + x q) * (1 - (x q + u)) ≤ 1 - u := by
+      nlinarith only [sq_nonneg (x q), mul_nonneg (nonnegative q) hu]
+    change ((1 + x q) * p) * (1 - (x q + u)) ≤ 1
+    calc
+      ((1 + x q) * p) * (1 - (x q + u)) =
+          p * ((1 + x q) * (1 - (x q + u))) := by ring
+      _ ≤ p * (1 - u) := mul_le_mul_of_nonneg_left step hp
+      _ ≤ 1 := ih
+
+theorem coarseSum_scaled_sum (W : ℕ → ℕ) (ps : List ℕ) :
+    (ps.map (fun q => (W q : ℚ) / scale)).sum =
+      (((ps.map W).sum : ℕ) : ℚ) / scale := by
+  induction ps with
+  | nil => simp
+  | cons q ps ih => simp only [List.map_cons, List.sum_cons, Nat.cast_add, add_div, ih]
+
+theorem coarseSum_weight_product (ps : List ℕ) (W : ℕ → ℕ)
+    (small : (ps.map W).sum < scale) :
+    (ps.map (linearWeight W)).prod ≤ (scale : ℚ) / ((scale - (ps.map W).sum : ℕ) : ℚ) := by
+  let U := (ps.map W).sum
+  let x := fun q : ℕ => (W q : ℚ) / scale
+  have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
+  have hu : (U : ℚ) < scale := by exact_mod_cast small
+  have paid := prod_one_add_mul_one_sub_sum x (fun q => by dsimp [x]; positivity) ps
+  have weights : (fun q => 1 + x q) = linearWeight W :=
+    funext (fun q => (linearWeight_eq W q).symm)
+  rw [weights, coarseSum_scaled_sum] at paid
+  have short : (0 : ℚ) < 1 - (U : ℚ) / scale := sub_pos.mpr ((div_lt_one hs).mpr hu)
+  have cap : (ps.map (linearWeight W)).prod ≤ 1 / (1 - (U : ℚ) / scale) :=
+    (le_div_iff₀ short).mpr paid
+  apply cap.trans_eq
+  change (1 : ℚ) / (1 - (U : ℚ) / scale) = (scale : ℚ) / ((scale - U : ℕ) : ℚ)
+  rw [Nat.cast_sub small.le]
+  change (1 : ℚ) / (1 - (U : ℚ) / scale) = (scale : ℚ) / ((scale : ℚ) - U)
+  have den : (scale : ℚ) - U ≠ 0 := (sub_pos.mpr hu).ne'
+  apply (div_eq_div_iff short.ne' den).mpr
+  field_simp [hs.ne'] <;> ring
+
+/-- The tiny fixed correction changes K/T by less than one scaled unit under
+    K≤2T. The comparison below uses only an additive unit on the pure numerator. -/
+theorem coarseSum_need_cross (s : State) (P U : ℕ)
+    (two : 9 * s.budget ≤ 2 * 2 ^ s.exponent)
+    (test : (P + 1) * 2 ^ s.exponent < 9 * s.budget * (scale - U)) :
+    P * s.needDen < s.needNum * (scale - U) := by
+  let K := 9 * s.budget
+  let T := 2 ^ s.exponent
+  let D := scale - U
+  let F := (huge + 1) ^ 2
+  let A := huge * (huge - 1)
+  let E := 3 * huge + 1
+  have correction : 2 * scale * E ≤ F := by
+    change 2 * scale * (3 * huge + 1) ≤ (huge + 1) ^ 2
+    decide +kernel
+  have expansion : F = A + E := by
+    change (huge + 1) ^ 2 = huge * (huge - 1) + (3 * huge + 1)
+    decide +kernel
+  have fpos : 0 < F := by
+    change 0 < (huge + 1) ^ 2
+    decide +kernel
+  have kd : K * D ≤ (2 * T) * scale := Nat.mul_le_mul two (Nat.sub_le scale U)
+  have slack : K * D * E ≤ T * F := by
+    calc
+      K * D * E ≤ (2 * T) * scale * E := Nat.mul_le_mul_right E kd
+      _ = T * (2 * scale * E) := by ring
+      _ ≤ T * F := Nat.mul_le_mul_left T correction
+  have main : P * T * F + T * F < K * D * A + K * D * E := by
+    calc
+      P * T * F + T * F = (P + 1) * T * F := by ring
+      _ < K * D * F := Nat.mul_lt_mul_of_pos_right test fpos
+      _ = K * D * A + K * D * E := by rw [expansion]; ring
+  have canceled : P * T * F < K * D * A := by omega
+  change P * (T * F) < (K * huge * (huge - 1)) * D
+  simpa only [A, mul_assoc, mul_comm, mul_left_comm] using canceled
+
+theorem Witness.nonpure_exact_linear_product {s : State} (w : Witness s)
+    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (m : ℕ) (W : ℕ → ℕ) (checks : linearChecks composite s m W = true) :
+    (∏ r ∈ w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a),
+      refinedCharge composite r) ≤ (s.tokens.map (linearWeight W)).prod := by
+  let Q := w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)
+  have sub : Q ⊆ w.terminals := Finset.filter_subset _ _
+  have budget : (∏ r ∈ Q, FleetOddTerminalCost.oddCost r) ∣ s.budget :=
+    (Finset.prod_dvd_prod_of_subset Q w.terminals FleetOddTerminalCost.oddCost sub).trans
+      w.terminal_odd_budget
+  have large : ∀ r ∈ Q, 1 < FleetOddTerminalCost.oddCost r :=
+    fun r hr => FleetOddTerminalCost.oddCost_gt_one r (Finset.mem_filter.mp hr).2
+  have covered : ∀ r ∈ Q, refinedCharge composite r ≤
+      FleetSeparableTokenBound.primeWeight (linearWeight W) (FleetOddTerminalCost.oddCost r) := by
+    intro r hr
+    have h := w.terminals_subset (sub hr)
+    exact linear_cost_covered composite sound s w.token_primes m W checks r
+      (w.primes_three r h).1 (w.primes_three r h).2 (w.support_primes r h).2 (large r hr)
+      ((Finset.dvd_prod_of_mem FleetOddTerminalCost.oddCost hr).trans budget)
+  have paid := FleetSeparableTokenBound.prod_le_token_product s.tokens w.token_primes
+    (linearWeight W) (linearWeight_one_le W) Q FleetOddTerminalCost.oddCost
+    (refinedCharge composite) large (fun r hr => refinedCharge_nonneg composite r (by
+      have := (w.primes_three r (w.terminals_subset (sub hr))).2
+      omega)) covered budget
+  exact paid
+
+/-- Common closing theorem for any pointwise token weights validated by
+    linearChecks. The conservative coarse weights, cached exact prices, or a
+    mixture can all be used with the same additive product and need correction. -/
+theorem Witness.false_of_checked_sum {s : State} (w : Witness s)
+    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (small : smallPureCheck composite = true) (m : ℕ) (W : ℕ → ℕ)
+    (checks : linearChecks composite s m W = true)
+    (facts : (s.tokens.map W).sum < scale ∧ 9 * s.budget ≤ 2 * 2 ^ s.exponent ∧
+      (roundedPure composite s.lower + 1) * 2 ^ s.exponent <
+        9 * s.budget * (scale - (s.tokens.map W).sum)) : False := by
+  let U := (s.tokens.map W).sum
+  let D := scale - U
+  let P := roundedPure composite s.lower
+  have dNat : 0 < D := Nat.sub_pos_of_lt facts.1
+  have dpos : (0 : ℚ) < D := by exact_mod_cast dNat
+  have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
+  let pure := w.terminals.filter (fun r => ∃ a : ℕ, r + 1 = 2 ^ a)
+  let nonpure := w.terminals \ pure
+  have sub : pure ⊆ w.terminals := Finset.filter_subset _ _
+  have neq : nonpure = w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a) := by
+    ext r
+    simp only [nonpure, pure, Finset.mem_sdiff, Finset.mem_filter]
+    tauto
+  have nonpure_cap : (∏ r ∈ nonpure, refinedCharge composite r) ≤ (scale : ℚ) / D := by
+    rw [neq]
+    exact (w.nonpure_exact_linear_product composite sound m W
+      checks).trans
+        (coarseSum_weight_product s.tokens W facts.1)
+  have pure_cap : (∏ r ∈ pure, refinedCharge composite r) ≤ (P : ℚ) / scale :=
+    pure_refined_product_bound composite sound pure s.lower
+      (fun r hr => (w.primes_three r (w.terminals_subset (sub hr))).1)
+      (fun r hr => (w.primes_three r (w.terminals_subset (sub hr))).2)
+      (fun r hr => (w.support_primes r (w.terminals_subset (sub hr))).2)
+      (fun _ hr => (Finset.mem_filter.mp hr).2) small
+      (purePriceChecks_by_construction composite s.lower)
+  have bound : (∏ r ∈ w.terminals, refinedCharge composite r) ≤ (P : ℚ) / D := by
+    calc
+      (∏ r ∈ w.terminals, refinedCharge composite r) =
+          (∏ r ∈ nonpure, refinedCharge composite r) *
+            (∏ r ∈ pure, refinedCharge composite r) := (Finset.prod_sdiff sub).symm
+      _ ≤ ((scale : ℚ) / D) * ((P : ℚ) / scale) := by
+        apply mul_le_mul nonpure_cap pure_cap
+        · exact Finset.prod_nonneg (fun r hr => refinedCharge_nonneg composite r (by
+            have := (w.primes_three r (w.terminals_subset (sub hr))).2
+            omega))
+        · positivity
+      _ = (P : ℚ) / D := by field_simp [hs.ne', dpos.ne']
+  have crossed : P * s.needDen < s.needNum * D := coarseSum_need_cross s P U facts.2.1 facts.2.2
+  have crossedQ : (P : ℚ) * s.needDen < (s.needNum : ℚ) * D := by exact_mod_cast crossed
+  have hd : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
+  have last : (P : ℚ) / D < s.need := (div_lt_div_iff₀ dpos hd).mpr crossedQ
+  exact (not_lt_of_ge bound) ((w.need_lt_refined_terminals composite sound).trans' last)
+
+theorem leafOKCoarseSum_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (small : smallPureCheck composite = true) (s : State)
+    (accepted : leafOKCoarseSum composite s = true) : ¬ Counterexample s := by
+  rintro ⟨w⟩
+  exact w.false_of_checked_sum composite sound small (linearMinimum s.tokens)
+    (coarseSumIncrement composite s.lower (linearMinimum s.tokens))
+    (coarseSumChecks_by_construction composite s w.token_primes w.lower_large)
+    (of_decide_eq_true accepted)
+
+end FleetCertificate
+
+end
+
+section
+
+/- UNCOMPILED HYBRID PRODUCER. The existing validated price table is reused
+rather than duplicated. On a cache hit the exact refined price is available
+without scanning; a miss uses the coarse charge and performs no parent scan. -/
+namespace FleetCertificate.SharedPrice
+
+def cacheCoarseIncrement (bad : ℕ → Bool) (t : PriceTree) (N m q : ℕ) : ℕ :=
+  let singleton := match query q N t with
+    | some v => v - scale
+    | none => ceilDiv (2 * scale) (dyadicFloor bad q N - 1)
+  max singleton (ceilDiv scale (linearLower N m q - 1))
+
+def cacheCoarseSumLeaf (bad : ℕ → Bool) (t : PriceTree) (s : State) : Bool :=
+  let m := linearMinimum s.tokens
+  let U := (s.tokens.map (cacheCoarseIncrement bad t s.lower m)).sum
+  let P := roundedPure bad s.lower
+  let T := 2 ^ s.exponent
+  let K := 9 * s.budget
+  decide (U < scale ∧ K ≤ 2 * T ∧ (P + 1) * T < K * (scale - U))
+
+end FleetCertificate.SharedPrice
+
+end
+
+section
+
+/- UNCOMPILED. Requires CertificateCachedCoarseSum, the verified shared-price
+query API, and CoarseSumSemanticsV3 in place of the older CoarseSumSemantics.
+Cache soundness is used only on hits; misses use the universal coarse price. -/
+namespace FleetCertificate.SharedPrice
+
+theorem cacheCoarseChecks (bad : ℕ → Bool) (t : PriceTree) (valid : treeValid bad t = true)
+    (s : State) (primes : ∀ q ∈ s.tokens, q.Prime) (large : 3 < s.lower) :
+    linearChecks bad s (linearMinimum s.tokens)
+      (cacheCoarseIncrement bad t s.lower (linearMinimum s.tokens)) = true := by
+  let m := linearMinimum s.tokens
+  let W := cacheCoarseIncrement bad t s.lower m
+  apply linear_all_intro
+  intro q hq
+  let r := dyadicFloor bad q s.lower
+  let L := linearLower s.lower m q
+  have rlarge : 1 < r := dyadicFloor_one_lt_of_token bad q s.lower (primes q hq)
+  have Lge : s.lower ≤ L := le_max_left _ _
+  have Lden : 0 < L - 1 := by omega
+  have halfWeight : ceilDiv scale (L - 1) ≤ W q := le_max_right _ _
+  have half := (ceilDiv_cover scale (L - 1) Lden).trans
+    (Nat.mul_le_mul_right (L - 1) halfWeight)
+  have price : chargeCheck bad r (scale + W q) = true := by
+    cases hit : query q s.lower t with
+    | none =>
+      have first : ceilDiv (2 * scale) (r - 1) ≤ W q := by
+        change _ ≤ cacheCoarseIncrement bad t s.lower m q
+        unfold cacheCoarseIncrement
+        rw [hit]
+        exact le_max_left _ _
+      have den : 0 < r - 1 := by omega
+      exact coarseSum_price bad r (W q) rlarge
+        ((ceilDiv_cover (2 * scale) (r - 1) den).trans (Nat.mul_le_mul_right (r - 1) first))
+    | some v =>
+      have exactPrice : roundedCharge bad r = v := query_ok bad q s.lower v t valid hit
+      have first : v - scale ≤ W q := by
+        change _ ≤ cacheCoarseIncrement bad t s.lower m q
+        unfold cacheCoarseIncrement
+        rw [hit]
+        exact le_max_left _ _
+      exact roundedCharge_checked_of_le bad r (scale + W q) rlarge (by omega)
+  have row : (decide (m ≤ q) && chargeCheck bad r (scale + W q) &&
+      decide (scale ≤ W q * (L - 1))) = true := by
+    simp only [Bool.and_eq_true]
+    exact ⟨⟨decide_eq_true (linearMinimum_le s.tokens q hq), price⟩, decide_eq_true half⟩
+  exact row
+
+theorem cacheCoarseSumLeaf_sound (bad : ℕ → Bool)
+    (sound : ∀ n, bad n = true → ¬ n.Prime) (small : smallPureCheck bad = true)
+    (t : PriceTree) (valid : treeValid bad t = true) (s : State)
+    (accepted : cacheCoarseSumLeaf bad t s = true) : ¬ Counterexample s := by
+  rintro ⟨w⟩
+  exact w.false_of_checked_sum bad sound small (linearMinimum s.tokens)
+    (cacheCoarseIncrement bad t s.lower (linearMinimum s.tokens))
+    (cacheCoarseChecks bad t valid s w.token_primes w.lower_large)
+    (of_decide_eq_true accepted)
+
+end FleetCertificate.SharedPrice
+
+end
 section
 
 namespace FleetCertificate.SharedPrice
@@ -3736,6 +4360,24 @@ theorem hotPureLeaf_sound (small : smallPureCheck isComposite = true) (s : State
   leafOKLinearDirect_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) small s
     ((hotPureLeaf_eq s).symm.trans accepted)
 
+
+def hotHybridPureLeaf (s : State) : Bool :=
+  let m := linearMinimum s.tokens
+  let U := (s.tokens.map (cacheCoarseIncrement isComposite hotTable s.lower m)).sum
+  let P := ShortPureTable.concretePureTable s.lower
+  let T := 2 ^ s.exponent
+  let K := 9 * s.budget
+  decide (U < scale ∧ K ≤ 2 * T ∧ (P + 1) * T < K * (scale - U))
+
+theorem hotHybridPureLeaf_eq (s : State) :
+    hotHybridPureLeaf s = cacheCoarseSumLeaf isComposite hotTable s := by
+  simp only [hotHybridPureLeaf, cacheCoarseSumLeaf, ShortPureTable.roundedPure_eq_concretePureTable]
+
+theorem hotHybridPureLeaf_sound (small : smallPureCheck isComposite = true) (s : State)
+    (accepted : hotHybridPureLeaf s = true) : ¬ Counterexample s :=
+  cacheCoarseSumLeaf_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) small
+    hotTable hotTable_valid s ((hotHybridPureLeaf_eq s).symm.trans accepted)
+
 end FleetCertificate.SharedPrice
 
 #print axioms FleetCertificate.SharedPrice.hotTable_valid
@@ -3744,8 +4386,11 @@ end FleetCertificate.SharedPrice
 
 end
 
-section
 
+#print axioms FleetCertificate.childrenCombinedFast_eq
+#print axioms FleetCertificate.SharedPrice.hotHybridPureLeaf_sound
+
+section
 namespace FleetCertificate.ForestChunks
 open W20ShortFactorDispatch
 private def Safe (s : State) : Prop := ¬ Counterexample s
@@ -3760,19 +4405,20 @@ private theorem join {xs ys : List State} (a : Every xs) (b : Every ys) :
   rcases List.mem_append.mp hs with h | h
   · exact a s h
   · exact b s h
-private def B := eagerChildrenWith (childrenFusedBounded isComposite)
-private def L := SharedPrice.hotPureLeaf
+private def B := eagerChildrenWith (childrenCombinedFast isComposite)
+private def L0 := SharedPrice.hotHybridPureLeaf
+private def L1 := SharedPrice.hotPureLeaf
 private theorem B_sound (s : State) (cs : List State)
     (accepted : B s = some cs) (bad : Counterexample s) : ∃ t ∈ cs, Counterexample t := by
   have eq : B s = children isComposite s :=
-    (eagerChildrenWith_eq (childrenFusedBounded isComposite) s).trans (childrenFusedBounded_eq isComposite s)
+    (eagerChildrenWith_eq (childrenCombinedFast isComposite) s).trans (childrenCombinedFast_eq isComposite s)
   exact children_sound isComposite (@W20ShortFactorDispatch.isComposite_sound)
     s cs (eq.symm.trans accepted) bad
 private theorem sm : smallPureCheck isComposite = true := by decide +kernel
 private theorem block (ops : List ℕ) (xs : List State)
-    (h : checkPlan L L B ops xs = true) : Every xs :=
-  checkPlan_sound Counterexample L L B
-    (SharedPrice.hotPureLeaf_sound sm)
+    (h : checkPlan L0 L1 B ops xs = true) : Every xs :=
+  checkPlan_sound Counterexample L0 L1 B
+    (SharedPrice.hotHybridPureLeaf_sound sm)
     (SharedPrice.hotPureLeaf_sound sm)
     B_sound ops xs h
 private theorem split (s : State) {xs : List State} (h : Every xs)
@@ -3788,1770 +4434,2409 @@ private theorem split (s : State) {xs : List State} (h : Every xs)
 #print axioms split
 
 
-private def a0 : State := no383Initial
-private def a1 : State := ⟨[751,3,3,3,3,31,127],31,752⟩
-private def a2 : State := ⟨[991,751,3,3,3,3,127],36,992⟩
-private def a3 : State := ⟨[3967,751,3,3,3,3,127],38,3968⟩
-private def a4 : State := ⟨[761,751,3,3,3,31],32,762⟩
-private def a5 : State := ⟨[991,761,751,3,3,3],37,992⟩
-private def a6 : State := ⟨[8191,991,761,751,3,3,3],50,8192⟩
-private def a7 : State := ⟨[6143,991,761,751,3,3],48,6144⟩
-private def a8 : State := ⟨[1151,991,761,751,3],44,1152⟩
-private def a9 : State := ⟨[8191,1151,991,761,751,3],57,8192⟩
-private def a10 : State := ⟨[6143,1151,991,761,751],55,6144⟩
-private def a11 : State := ⟨[6007,1151,991,761,3],47,6008⟩
-private def a12 : State := ⟨[8191,6007,1151,991,761,3],60,8192⟩
-private def a13 : State := ⟨[6143,6007,1151,991,761],58,6144⟩
-private def a14 : State := ⟨[8191,6143,6007,1151,991,761],71,8192⟩
-private def a15 : State := ⟨[131071,8191,6143,6007,1151,991,761],88,131072⟩
-private def a16 : State := ⟨[24571,8191,6007,1151,991,761],73,24572⟩
-private def a17 : State := ⟨[131071,24571,8191,6007,1151,991,761],90,131072⟩
-private def a18 : State := ⟨[2029567,131071,24571,8191,6007,1151,761],101,2029568⟩
-private def a19 : State := ⟨[1178623,131071,24571,8191,6007,991,761],100,1178624⟩
-private def a20 : State := ⟨[1751821,131071,24571,8191,6007,991],91,1751822⟩
-private def a21 : State := ⟨[4562563,131071,24571,8191,6007,761],92,4562564⟩
-private def a22 : State := ⟨[1048447,131071,24571,6007,1151,991,761],97,1048448⟩
-private def a23 : State := ⟨[28029151,1048447,131071,24571,6007,991],102,28029152⟩
-private def a24 : State := ⟨[4562563,1048447,131071,24571,6007,761],99,4562564⟩
-private def a25 : State := ⟨[49209343,1048447,131071,24571,1151,991,761],110,49209344⟩
-private def a26 : State := ⟨[18285307,1048447,131071,24571,1151,991],99,18285308⟩
-private def a27 : State := ⟨[4194271,1048447,24571,6007,1151,991,761],102,4194272⟩
-private def a28 : State := ⟨[4194271,24571,8191,6007,1151,991,761],95,4194272⟩
-private def a29 : State := ⟨[524287,24571,8191,6007,1151,991,761],92,524288⟩
-private def a30 : State := ⟨[1178623,24571,8191,6007,991,761],83,1178624⟩
-private def a31 : State := ⟨[1751821,24571,8191,6007,991],74,1751822⟩
-private def a32 : State := ⟨[262111,24571,6007,1151,991,761],78,262112⟩
-private def a33 : State := ⟨[1048447,24571,6007,1151,991,761],80,1048448⟩
-private def a34 : State := ⟨[786271,8191,6007,1151,991,761],78,786272⟩
-private def a35 : State := ⟨[262111,6143,6007,1151,991,761],76,262112⟩
-private def a36 : State := ⟨[7927,6143,6007,1151,761],61,7928⟩
-private def a37 : State := ⟨[24571,6007,1151,991,761],60,24572⟩
-private def a38 : State := ⟨[36527,6007,1151,991],51,36528⟩
-private def a39 : State := ⟨[7927,6007,1151,761,3],50,7928⟩
-private def a40 : State := ⟨[9011,1151,991,761],46,9012⟩
-private def a41 : State := ⟨[7927,1151,761,751,3],47,7928⟩
-private def a42 : State := ⟨[4603,991,761,751,3],46,4604⟩
-private def a43 : State := ⟨[6911,991,761,751],45,6912⟩
-private def a44 : State := ⟨[6007,991,761,3,3,3],40,6008⟩
-private def a45 : State := ⟨[9011,991,761,3,3],39,9012⟩
-private def a46 : State := ⟨[7927,761,751,3,3,3],40,7928⟩
-private def a47 : State := ⟨[3967,761,751,3,3,3],39,3968⟩
-private def a48 : State := ⟨[6143,761,751,3,3,31],43,6144⟩
-private def a49 : State := ⟨[1487,761,751,3,3],36,1488⟩
-private def a50 : State := ⟨[1151,761,751,3,31],39,1152⟩
-private def a51 : State := ⟨[4463,761,751,3],36,4464⟩
-private def a52 : State := ⟨[863,761,751,31],37,864⟩
-private def a53 : State := ⟨[3347,761,751],34,3348⟩
-private def a54 : State := ⟨[6007,761,3,3,3,31],35,6008⟩
-private def a55 : State := ⟨[1523,751,3,3,3,31],33,1524⟩
-private def a56 : State := ⟨[1487,751,3,3,3,127],35,1488⟩
-private def a57 : State := ⟨[1151,751,3,3,31,127],38,1152⟩
-private def a58 : State := ⟨[4463,751,3,3,127],35,4464⟩
-private def a59 : State := ⟨[863,751,3,31,127],36,864⟩
-private def a60 : State := ⟨[3347,751,3,127],33,3348⟩
-private def a61 : State := ⟨[2591,751,31,127],36,2592⟩
-private def a62 : State := ⟨[991,3,3,3,3,47,127],32,992⟩
-private def a63 : State := ⟨[761,3,3,3,31,47],28,762⟩
-private def a64 : State := ⟨[1523,3,3,3,31,47],29,1524⟩
-private def a65 : State := ⟨[563,3,3,3,31,127],29,564⟩
-private def a66 : State := ⟨[991,563,3,3,3,127],34,992⟩
-private def a67 : State := ⟨[6143,991,563,3,3,127],45,6144⟩
-private def a68 : State := ⟨[1523,991,563,3,3],36,1524⟩
-private def a69 : State := ⟨[1151,991,563,3,127],41,1152⟩
-private def a70 : State := ⟨[6911,991,563,127],42,6912⟩
-private def a71 : State := ⟨[6857,991,563],35,6858⟩
-private def a72 : State := ⟨[2251,991,3,3,3,127],36,2252⟩
-private def a73 : State := ⟨[3967,563,3,3,3,127],36,3968⟩
-private def a74 : State := ⟨[761,563,3,3,31],30,762⟩
-private def a75 : State := ⟨[991,761,563,3,3],35,992⟩
-private def a76 : State := ⟨[8191,991,761,563,3,3],48,8192⟩
-private def a77 : State := ⟨[6143,991,761,563,3],46,6144⟩
-private def a78 : State := ⟨[1151,991,761,563],42,1152⟩
-private def a79 : State := ⟨[2251,991,761,3,3],37,2252⟩
-private def a80 : State := ⟨[8191,2251,991,761,3,3],50,8192⟩
-private def a81 : State := ⟨[6143,2251,991,761,3],48,6144⟩
-private def a82 : State := ⟨[8191,6143,2251,991,761,3],61,8192⟩
-private def a83 : State := ⟨[36527,6143,2251,991],52,36528⟩
-private def a84 : State := ⟨[7927,6143,2251,761,3],51,7928⟩
-private def a85 : State := ⟨[8191,7927,6143,2251,761,3],64,8192⟩
-private def a86 : State := ⟨[131071,8191,7927,6143,2251,761,3],81,131072⟩
-private def a87 : State := ⟨[36527,8191,7927,6143,2251],68,36528⟩
-private def a88 : State := ⟨[72031,8191,7927,6143,761,3],69,72032⟩
-private def a89 : State := ⟨[27011,8191,7927,6143,761],66,27012⟩
-private def a90 : State := ⟨[24571,8191,7927,2251,761,3],66,24572⟩
-private def a91 : State := ⟨[131071,24571,8191,7927,2251,761,3],83,131072⟩
-private def a92 : State := ⟨[524287,24571,8191,7927,2251,761,3],85,524288⟩
-private def a93 : State := ⟨[36527,24571,8191,7927,2251],70,36528⟩
-private def a94 : State := ⟨[292223,24571,8191,7927,2251],73,292224⟩
-private def a95 : State := ⟨[72031,24571,8191,7927,761,3],71,72032⟩
-private def a96 : State := ⟨[131071,72031,24571,8191,7927,761,3],88,131072⟩
-private def a97 : State := ⟨[524287,131071,72031,24571,8191,7927,761,3],107,524288⟩
-private def a98 : State := ⟨[786431,131071,72031,24571,8191,7927,761],106,786432⟩
-private def a99 : State := ⟨[292223,131071,72031,24571,8191,7927],95,292224⟩
-private def a100 : State := ⟨[584447,131071,72031,24571,8191,7927],96,584448⟩
-private def a101 : State := ⟨[1521983,131071,72031,24571,8191,761],94,1521984⟩
-private def a102 : State := ⟨[262111,131071,72031,24571,7927,761,3],93,262112⟩
-private def a103 : State := ⟨[524287,262111,131071,72031,24571,7927,761,3],112,524288⟩
-private def a104 : State := ⟨[786431,524287,262111,131071,72031,24571,7927,761],130,786432⟩
-private def a105 : State := ⟨[584447,524287,262111,131071,72031,24571,7927],120,584448⟩
-private def a106 : State := ⟨[1521983,524287,262111,131071,72031,24571,761],118,1521984⟩
-private def a107 : State := ⟨[786271,524287,262111,131071,72031,7927,761,3],117,786272⟩
-private def a108 : State := ⟨[1521983,786271,524287,262111,131071,72031,761],123,1521984⟩
-private def a109 : State := ⟨[4194271,786271,524287,262111,72031,7927,761,3],122,4194272⟩
-private def a110 : State := ⟨[1048573,786271,262111,131071,72031,7927,761,3],118,1048574⟩
-private def a111 : State := ⟨[16777183,786271,262111,131071,72031,7927,761,3],122,16777184⟩
-private def a112 : State := ⟨[3145721,786271,262111,131071,72031,7927,761],118,3145722⟩
-private def a113 : State := ⟨[4717631,524287,262111,131071,72031,7927,761],118,4717632⟩
-private def a114 : State := ⟨[4194271,524287,262111,72031,24571,7927,761,3],117,4194272⟩
-private def a115 : State := ⟨[1048573,262111,131071,72031,24571,7927,761,3],113,1048574⟩
-private def a116 : State := ⟨[3145721,262111,131071,72031,24571,7927,761],113,3145722⟩
-private def a117 : State := ⟨[786431,262111,131071,72031,24571,7927,761],111,786432⟩
-private def a118 : State := ⟨[292223,262111,131071,72031,24571,7927],100,292224⟩
-private def a119 : State := ⟨[584447,262111,131071,72031,24571,7927],101,584448⟩
-private def a120 : State := ⟨[1521983,262111,131071,72031,24571,761],99,1521984⟩
-private def a121 : State := ⟨[786271,262111,131071,72031,7927,761,3],98,786272⟩
-private def a122 : State := ⟨[4194271,262111,72031,24571,7927,761,3],98,4194272⟩
-private def a123 : State := ⟨[524221,131071,72031,24571,7927,761,3],94,524222⟩
-private def a124 : State := ⟨[1048447,131071,72031,24571,7927,761,3],95,1048448⟩
-private def a125 : State := ⟨[196583,131071,72031,24571,7927,761],91,196584⟩
-private def a126 : State := ⟨[786271,131071,72031,8191,7927,761,3],93,786272⟩
-private def a127 : State := ⟨[144061,131071,24571,8191,7927,761,3],89,144062⟩
-private def a128 : State := ⟨[524287,72031,24571,8191,7927,761,3],90,524288⟩
-private def a129 : State := ⟨[786431,72031,24571,8191,7927,761],89,786432⟩
-private def a130 : State := ⟨[292223,72031,24571,8191,7927],78,292224⟩
-private def a131 : State := ⟨[584447,72031,24571,8191,7927],79,584448⟩
-private def a132 : State := ⟨[262111,72031,24571,7927,761,3],76,262112⟩
-private def a133 : State := ⟨[196583,72031,24571,7927,761],74,196584⟩
-private def a134 : State := ⟨[786271,72031,8191,7927,761,3],76,786272⟩
-private def a135 : State := ⟨[144061,24571,8191,7927,761,3],72,144062⟩
-private def a136 : State := ⟨[524287,144061,24571,8191,7927,761,3],91,524288⟩
-private def a137 : State := ⟨[786431,144061,24571,8191,7927,761],90,786432⟩
-private def a138 : State := ⟨[292223,144061,24571,8191,7927],79,292224⟩
-private def a139 : State := ⟨[584447,144061,24571,8191,7927],80,584448⟩
-private def a140 : State := ⟨[1521983,144061,24571,8191,761],78,1521984⟩
-private def a141 : State := ⟨[262111,144061,24571,7927,761,3],77,262112⟩
-private def a142 : State := ⟨[524287,262111,144061,24571,7927,761,3],96,524288⟩
-private def a143 : State := ⟨[786431,262111,144061,24571,7927,761],95,786432⟩
-private def a144 : State := ⟨[292223,262111,144061,24571,7927],84,292224⟩
-private def a145 : State := ⟨[584447,262111,144061,24571,7927],85,584448⟩
-private def a146 : State := ⟨[1521983,262111,144061,24571,761],83,1521984⟩
-private def a147 : State := ⟨[786271,262111,144061,7927,761,3],82,786272⟩
-private def a148 : State := ⟨[524221,144061,24571,7927,761,3],78,524222⟩
-private def a149 : State := ⟨[1048447,144061,24571,7927,761,3],79,1048448⟩
-private def a150 : State := ⟨[196583,144061,24571,7927,761],75,196584⟩
-private def a151 : State := ⟨[786271,144061,8191,7927,761,3],77,786272⟩
-private def a152 : State := ⟨[262111,24571,7927,2251,761,3],71,262112⟩
-private def a153 : State := ⟨[196583,24571,7927,2251,761],69,196584⟩
-private def a154 : State := ⟨[36857,8191,7927,2251,761],65,36858⟩
-private def a155 : State := ⟨[16381,7927,6143,2251,761,3],65,16382⟩
-private def a156 : State := ⟨[196583,7927,6143,2251,761],67,196584⟩
-private def a157 : State := ⟨[36527,7927,6143,2251],55,36528⟩
-private def a158 : State := ⟨[72031,7927,6143,761,3],56,72032⟩
-private def a159 : State := ⟨[27011,7927,6143,761],53,27012⟩
-private def a160 : State := ⟨[24571,7927,2251,761,3],53,24572⟩
-private def a161 : State := ⟨[36857,7927,2251,761],52,36858⟩
-private def a162 : State := ⟨[27011,6143,991,761],50,27012⟩
-private def a163 : State := ⟨[24571,2251,991,761,3],50,24572⟩
-private def a164 : State := ⟨[36857,2251,991,761],49,36858⟩
-private def a165 : State := ⟨[13697,2251,991],38,13698⟩
-private def a166 : State := ⟨[7927,2251,761,3,3],40,7928⟩
-private def a167 : State := ⟨[17837,2251,761],38,17838⟩
-private def a168 : State := ⟨[27011,991,761,3],39,27012⟩
-private def a169 : State := ⟨[9007,991,761,3,3],39,9008⟩
-private def a170 : State := ⟨[10133,991,761],36,10134⟩
-private def a171 : State := ⟨[13697,991,563],36,13698⟩
-private def a172 : State := ⟨[7927,761,563,3,3],38,7928⟩
-private def a173 : State := ⟨[3967,761,563,3,3],37,3968⟩
-private def a174 : State := ⟨[6143,761,563,3,31],41,6144⟩
-private def a175 : State := ⟨[1487,761,563,3],34,1488⟩
-private def a176 : State := ⟨[1151,761,563,31],37,1152⟩
-private def a177 : State := ⟨[8191,1151,761,563,31],50,8192⟩
-private def a178 : State := ⟨[3967,1151,761,563],44,3968⟩
-private def a179 : State := ⟨[2251,1151,761,31],39,2252⟩
-private def a180 : State := ⟨[8191,2251,1151,761,31],52,8192⟩
-private def a181 : State := ⟨[3967,2251,1151,761],46,3968⟩
-private def a182 : State := ⟨[8191,3967,2251,1151,761],59,8192⟩
-private def a183 : State := ⟨[4603,3967,2251,761],48,4604⟩
-private def a184 : State := ⟨[8191,4603,3967,2251,761],61,8192⟩
-private def a185 : State := ⟨[72031,4603,3967,761],53,72032⟩
-private def a186 : State := ⟨[7933,4603,2251,761],49,7934⟩
-private def a187 : State := ⟨[7933,2251,1151,761],47,7934⟩
-private def a188 : State := ⟨[4603,2251,761,31],41,4604⟩
-private def a189 : State := ⟨[9007,1151,761,31],41,9008⟩
-private def a190 : State := ⟨[4603,761,563,31],39,4604⟩
-private def a191 : State := ⟨[4463,761,563],34,4464⟩
-private def a192 : State := ⟨[2251,761,3,3,31],32,2252⟩
-private def a193 : State := ⟨[1523,563,3,3,31],31,1524⟩
-private def a194 : State := ⟨[743,563,3,3,127],32,744⟩
-private def a195 : State := ⟨[6143,743,563,3,127],43,6144⟩
-private def a196 : State := ⟨[761,743,563,3],33,762⟩
-private def a197 : State := ⟨[8191,761,743,563,3],46,8192⟩
-private def a198 : State := ⟨[6143,761,743,563],44,6144⟩
-private def a199 : State := ⟨[8191,6143,761,743,563],57,8192⟩
-private def a200 : State := ⟨[9007,8191,6143,761,743],61,9008⟩
-private def a201 : State := ⟨[11887,9007,8191,6143,761],65,11888⟩
-private def a202 : State := ⟨[24571,11887,9007,8191,761],67,24572⟩
-private def a203 : State := ⟨[16381,11887,9007,6143,761],66,16382⟩
-private def a204 : State := ⟨[18013,11887,8191,6143,761],66,18014⟩
-private def a205 : State := ⟨[131071,18013,11887,8191,6143,761],83,131072⟩
-private def a206 : State := ⟨[24571,18013,11887,8191,761],68,24572⟩
-private def a207 : State := ⟨[131071,24571,18013,11887,8191,761],85,131072⟩
-private def a208 : State := ⟨[524287,131071,24571,18013,11887,8191,761],104,524288⟩
-private def a209 : State := ⟨[262111,131071,24571,18013,11887,761],90,262112⟩
-private def a210 : State := ⟨[1048447,131071,24571,18013,11887,761],92,1048448⟩
-private def a211 : State := ⟨[380383,131071,24571,18013,8191,761],90,380384⟩
-private def a212 : State := ⟨[786271,131071,18013,11887,8191,761],90,786272⟩
-private def a213 : State := ⟨[524287,24571,18013,11887,8191,761],87,524288⟩
-private def a214 : State := ⟨[262111,24571,18013,11887,761],73,262112⟩
-private def a215 : State := ⟨[1048447,24571,18013,11887,761],75,1048448⟩
-private def a216 : State := ⟨[380383,24571,18013,8191,761],73,380384⟩
-private def a217 : State := ⟨[144103,24571,11887,8191,761],71,144104⟩
-private def a218 : State := ⟨[786271,18013,11887,8191,761],73,786272⟩
-private def a219 : State := ⟨[23773,18013,8191,6143,761],67,23774⟩
-private def a220 : State := ⟨[131071,23773,18013,8191,6143,761],84,131072⟩
-private def a221 : State := ⟨[524287,131071,23773,18013,8191,6143,761],103,524288⟩
-private def a222 : State := ⟨[1572607,131071,23773,18013,8191,761],92,1572608⟩
-private def a223 : State := ⟨[1048447,131071,23773,18013,6143,761],91,1048448⟩
-private def a224 : State := ⟨[3042943,131071,18013,8191,6143,761],91,3042944⟩
-private def a225 : State := ⟨[4194271,23773,18013,8191,6143,761],89,4194272⟩
-private def a226 : State := ⟨[524287,23773,18013,8191,6143,761],86,524288⟩
-private def a227 : State := ⟨[262111,23773,18013,6143,761],72,262112⟩
-private def a228 : State := ⟨[1048447,23773,18013,6143,761],74,1048448⟩
-private def a229 : State := ⟨[144103,23773,8191,6143,761],70,144104⟩
-private def a230 : State := ⟨[144103,11887,8191,6143,761],69,144104⟩
-private def a231 : State := ⟨[23773,9007,8191,6143,761],66,23774⟩
-private def a232 : State := ⟨[24571,9007,8191,761,743],63,24572⟩
-private def a233 : State := ⟨[16381,9007,6143,761,743],62,16382⟩
-private def a234 : State := ⟨[18013,8191,6143,761,743],62,18014⟩
-private def a235 : State := ⟨[11887,8191,6143,761,563],61,11888⟩
-private def a236 : State := ⟨[24571,8191,761,743,563],59,24572⟩
-private def a237 : State := ⟨[16381,6143,761,743,563],58,16382⟩
-private def a238 : State := ⟨[9007,6143,761,743],48,9008⟩
-private def a239 : State := ⟨[11887,6143,761,563],48,11888⟩
-private def a240 : State := ⟨[24571,761,743,563],46,24572⟩
-private def a241 : State := ⟨[2251,761,743,3],35,2252⟩
-private def a242 : State := ⟨[8191,2251,761,743,3],48,8192⟩
-private def a243 : State := ⟨[131071,8191,2251,761,743,3],65,131072⟩
-private def a244 : State := ⟨[524287,131071,8191,2251,761,743,3],84,524288⟩
-private def a245 : State := ⟨[786431,131071,8191,2251,761,743],83,786432⟩
-private def a246 : State := ⟨[190207,131071,8191,2251,761,3],73,190208⟩
-private def a247 : State := ⟨[524287,190207,131071,8191,2251,761,3],92,524288⟩
-private def a248 : State := ⟨[786431,190207,131071,8191,2251,761],91,786432⟩
-private def a249 : State := ⟨[292223,190207,131071,8191,2251],80,292224⟩
-private def a250 : State := ⟨[584447,190207,131071,8191,2251],81,584448⟩
-private def a251 : State := ⟨[262111,190207,131071,2251,761,3],78,262112⟩
-private def a252 : State := ⟨[1048447,190207,131071,2251,761,3],80,1048448⟩
-private def a253 : State := ⟨[196583,190207,131071,2251,761],76,196584⟩
-private def a254 : State := ⟨[1141241,131071,8191,2251,761],74,1141242⟩
-private def a255 : State := ⟨[292223,131071,8191,2251,743],72,292224⟩
-private def a256 : State := ⟨[584447,131071,8191,2251,743],73,584448⟩
-private def a257 : State := ⟨[262111,131071,2251,761,743,3],70,262112⟩
-private def a258 : State := ⟨[1048447,131071,2251,761,743,3],72,1048448⟩
-private def a259 : State := ⟨[196583,131071,2251,761,743],68,196584⟩
-private def a260 : State := ⟨[524287,8191,2251,761,743,3],67,524288⟩
-private def a261 : State := ⟨[190207,8191,2251,761,3],56,190208⟩
-private def a262 : State := ⟨[71327,8191,2251,761],53,71328⟩
-private def a263 : State := ⟨[292223,8191,2251,743],55,292224⟩
-private def a264 : State := ⟨[584447,8191,2251,743],56,584448⟩
-private def a265 : State := ⟨[72031,8191,761,743,3],53,72032⟩
-private def a266 : State := ⟨[131071,72031,8191,761,743,3],70,131072⟩
-private def a267 : State := ⟨[524287,72031,8191,761,743,3],72,524288⟩
-private def a268 : State := ⟨[786431,72031,8191,761,743],71,786432⟩
-private def a269 : State := ⟨[190207,72031,8191,761,3],61,190208⟩
-private def a270 : State := ⟨[292223,72031,8191,743],60,292224⟩
-private def a271 : State := ⟨[584447,72031,8191,743],61,584448⟩
-private def a272 : State := ⟨[262111,72031,761,743,3],58,262112⟩
-private def a273 : State := ⟨[1048447,72031,761,743,3],60,1048448⟩
-private def a274 : State := ⟨[196583,72031,761,743],56,196584⟩
-private def a275 : State := ⟨[144061,8191,761,743,3],54,144062⟩
-private def a276 : State := ⟨[262111,2251,761,743,3],53,262112⟩
-private def a277 : State := ⟨[196583,2251,761,743],51,196584⟩
-private def a278 : State := ⟨[11887,2251,761,3],39,11888⟩
-private def a279 : State := ⟨[71327,2251,761],40,71328⟩
-private def a280 : State := ⟨[36527,2251,743],39,36528⟩
-private def a281 : State := ⟨[72031,761,743,3],40,72032⟩
-private def a282 : State := ⟨[27011,761,743],37,27012⟩
-private def a283 : State := ⟨[9007,761,743,3],37,9008⟩
-private def a284 : State := ⟨[2971,761,563,3],35,2972⟩
-private def a285 : State := ⟨[8191,2971,761,563,3],48,8192⟩
-private def a286 : State := ⟨[9007,8191,2971,761,3],52,9008⟩
-private def a287 : State := ⟨[131071,9007,8191,2971,761,3],69,131072⟩
-private def a288 : State := ⟨[524287,131071,9007,8191,2971,761,3],88,524288⟩
-private def a289 : State := ⟨[786431,131071,9007,8191,2971,761],87,786432⟩
-private def a290 : State := ⟨[292223,131071,9007,8191,2971],76,292224⟩
-private def a291 : State := ⟨[584447,131071,9007,8191,2971],77,584448⟩
-private def a292 : State := ⟨[380287,131071,9007,8191,761,3],76,380288⟩
-private def a293 : State := ⟨[142607,131071,9007,8191,761],73,142608⟩
-private def a294 : State := ⟨[1140863,131071,9007,8191,761],76,1140864⟩
-private def a295 : State := ⟨[262111,131071,9007,2971,761,3],74,262112⟩
-private def a296 : State := ⟨[1048447,131071,9007,2971,761,3],76,1048448⟩
-private def a297 : State := ⟨[196583,131071,9007,2971,761],72,196584⟩
-private def a298 : State := ⟨[524287,9007,8191,2971,761,3],71,524288⟩
-private def a299 : State := ⟨[292223,9007,8191,2971],59,292224⟩
-private def a300 : State := ⟨[584447,9007,8191,2971],60,584448⟩
-private def a301 : State := ⟨[95071,9007,8191,761,3],57,95072⟩
-private def a302 : State := ⟨[131071,95071,9007,8191,761,3],74,131072⟩
-private def a303 : State := ⟨[524287,95071,9007,8191,761,3],76,524288⟩
-private def a304 : State := ⟨[786431,95071,9007,8191,761],75,786432⟩
-private def a305 : State := ⟨[292223,95071,9007,8191],64,292224⟩
-private def a306 : State := ⟨[584447,95071,9007,8191],65,584448⟩
-private def a307 : State := ⟨[262111,95071,9007,761,3],62,262112⟩
-private def a308 : State := ⟨[1048447,95071,9007,761,3],64,1048448⟩
-private def a309 : State := ⟨[196583,95071,9007,761],60,196584⟩
-private def a310 : State := ⟨[760567,9007,8191,761,3],60,760568⟩
-private def a311 : State := ⟨[1140851,9007,8191,761],59,1140852⟩
-private def a312 : State := ⟨[380287,9007,8191,761,3],59,380288⟩
-private def a313 : State := ⟨[142607,9007,8191,761],56,142608⟩
-private def a314 : State := ⟨[262111,9007,2971,761,3],57,262112⟩
-private def a315 : State := ⟨[196583,9007,2971,761],55,196584⟩
-private def a316 : State := ⟨[36527,8191,2971,563],52,36528⟩
-private def a317 : State := ⟨[23767,8191,761,563,3],51,23768⟩
-private def a318 : State := ⟨[95071,8191,761,563,3],53,95072⟩
-private def a319 : State := ⟨[16381,2971,761,563,3],49,16382⟩
-private def a320 : State := ⟨[6143,2971,761,563],46,6144⟩
-private def a321 : State := ⟨[9007,2971,761,3],39,9008⟩
-private def a322 : State := ⟨[36527,2971,563],39,36528⟩
-private def a323 : State := ⟨[23767,761,563,3],38,23768⟩
-private def a324 : State := ⟨[11887,761,563,3],37,11888⟩
-private def a325 : State := ⟨[4457,761,563],34,4458⟩
-private def a326 : State := ⟨[8191,4457,761,563],47,8192⟩
-private def a327 : State := ⟨[9007,8191,4457,761],51,9008⟩
-private def a328 : State := ⟨[17827,9007,8191,761],53,17828⟩
-private def a329 : State := ⟨[16381,9007,4457,761],52,16382⟩
-private def a330 : State := ⟨[18013,8191,4457,761],52,18014⟩
-private def a331 : State := ⟨[17827,8191,761,563],49,17828⟩
-private def a332 : State := ⟨[16381,4457,761,563],48,16382⟩
-private def a333 : State := ⟨[9007,4457,761],38,9008⟩
-private def a334 : State := ⟨[17827,761,563],36,17828⟩
-private def a335 : State := ⟨[1523,743,563,3],34,1524⟩
-private def a336 : State := ⟨[8191,1523,743,563,3],47,8192⟩
-private def a337 : State := ⟨[6143,1523,743,563],45,6144⟩
-private def a338 : State := ⟨[2251,1523,743,3],36,2252⟩
-private def a339 : State := ⟨[8191,2251,1523,743,3],49,8192⟩
-private def a340 : State := ⟨[6143,2251,1523,743],47,6144⟩
-private def a341 : State := ⟨[2971,2251,1523,3],38,2972⟩
-private def a342 : State := ⟨[8191,2971,2251,1523,3],51,8192⟩
-private def a343 : State := ⟨[6143,2971,2251,1523],49,6144⟩
-private def a344 : State := ⟨[6091,2971,2251,3],40,6092⟩
-private def a345 : State := ⟨[8191,6091,2971,2251,3],53,8192⟩
-private def a346 : State := ⟨[6143,6091,2971,2251],51,6144⟩
-private def a347 : State := ⟨[8191,6143,6091,2971,2251],64,8192⟩
-private def a348 : State := ⟨[131071,8191,6143,6091,2971,2251],81,131072⟩
-private def a349 : State := ⟨[524287,131071,8191,6143,6091,2971,2251],100,524288⟩
-private def a350 : State := ⟨[380287,131071,8191,6143,6091,2251],88,380288⟩
-private def a351 : State := ⟨[194911,131071,8191,6143,2971,2251],86,194912⟩
-private def a352 : State := ⟨[524287,194911,131071,8191,6143,2971,2251],105,524288⟩
-private def a353 : State := ⟨[380287,194911,131071,8191,6143,2251],93,380288⟩
-private def a354 : State := ⟨[1572607,194911,131071,8191,2971,2251],94,1572608⟩
-private def a355 : State := ⟨[1048447,194911,131071,6143,2971,2251],93,1048448⟩
-private def a356 : State := ⟨[4194271,194911,8191,6143,2971,2251],91,4194272⟩
-private def a357 : State := ⟨[1572607,131071,8191,6091,2971,2251],89,1572608⟩
-private def a358 : State := ⟨[262111,131071,6143,6091,2971,2251],86,262112⟩
-private def a359 : State := ⟨[524287,262111,131071,6143,6091,2971,2251],105,524288⟩
-private def a360 : State := ⟨[380287,262111,131071,6143,6091,2251],93,380288⟩
-private def a361 : State := ⟨[1572607,262111,131071,6091,2971,2251],94,1572608⟩
-private def a362 : State := ⟨[524221,131071,6143,6091,2971,2251],87,524222⟩
-private def a363 : State := ⟨[1048447,131071,6143,6091,2971,2251],88,1048448⟩
-private def a364 : State := ⟨[524287,8191,6143,6091,2971,2251],83,524288⟩
-private def a365 : State := ⟨[72031,8191,6143,6091,2971],69,72032⟩
-private def a366 : State := ⟨[95071,8191,6143,6091,2251],69,95072⟩
-private def a367 : State := ⟨[380287,8191,6143,6091,2251],71,380288⟩
-private def a368 : State := ⟨[194911,8191,6143,2971,2251],69,194912⟩
-private def a369 : State := ⟨[262111,6143,6091,2971,2251],69,262112⟩
-private def a370 : State := ⟨[72031,6143,6091,2971],56,72032⟩
-private def a371 : State := ⟨[23767,6143,6091,2251],54,23768⟩
-private def a372 : State := ⟨[24571,6091,2971,2251],53,24572⟩
-private def a373 : State := ⟨[27011,6091,2971],42,27012⟩
-private def a374 : State := ⟨[23767,6091,2251,3],43,23768⟩
-private def a375 : State := ⟨[9137,2971,2251],39,9138⟩
-private def a376 : State := ⟨[23767,2251,1523,3],41,23768⟩
-private def a377 : State := ⟨[11887,2251,1523,3],40,11888⟩
-private def a378 : State := ⟨[4457,2251,1523],37,4458⟩
-private def a379 : State := ⟨[6091,2251,743,3],38,6092⟩
-private def a380 : State := ⟨[9137,2251,743],37,9138⟩
-private def a381 : State := ⟨[9007,1523,743,3],38,9008⟩
-private def a382 : State := ⟨[2971,1523,563,3],36,2972⟩
-private def a383 : State := ⟨[4457,1523,563],35,4458⟩
-private def a384 : State := ⟨[6091,743,563,3],36,6092⟩
-private def a385 : State := ⟨[9137,743,563],35,9138⟩
-private def a386 : State := ⟨[1151,743,563,127],39,1152⟩
-private def a387 : State := ⟨[8191,1151,743,563,127],52,8192⟩
-private def a388 : State := ⟨[2251,1151,743,127],41,2252⟩
-private def a389 : State := ⟨[8191,2251,1151,743,127],54,8192⟩
-private def a390 : State := ⟨[2971,2251,1151,127],43,2972⟩
-private def a391 : State := ⟨[11887,2251,1151,127],45,11888⟩
-private def a392 : State := ⟨[4603,2251,743,127],43,4604⟩
-private def a393 : State := ⟨[9007,1151,743,127],43,9008⟩
-private def a394 : State := ⟨[2971,1151,563,127],41,2972⟩
-private def a395 : State := ⟨[4603,743,563,127],41,4604⟩
-private def a396 : State := ⟨[2251,743,3,3,127],34,2252⟩
-private def a397 : State := ⟨[2971,563,3,3,127],34,2972⟩
-private def a398 : State := ⟨[4457,563,3,127],33,4458⟩
-private def a399 : State := ⟨[1487,563,3,3,127],33,1488⟩
-private def a400 : State := ⟨[1151,563,3,31,127],36,1152⟩
-private def a401 : State := ⟨[4463,563,3,127],33,4464⟩
-private def a402 : State := ⟨[863,563,31,127],34,864⟩
-private def a403 : State := ⟨[3347,563,127],31,3348⟩
-private def a404 : State := ⟨[2251,3,3,3,31,127],31,2252⟩
-private def a405 : State := ⟨[743,3,3,3,47,127],30,744⟩
-private def a406 : State := ⟨[751,743,3,3,3,127],34,752⟩
-private def a407 : State := ⟨[6143,751,743,3,3,127],45,6144⟩
-private def a408 : State := ⟨[761,751,743,3,3],35,762⟩
-private def a409 : State := ⟨[1523,751,743,3,3],36,1524⟩
-private def a410 : State := ⟨[1151,751,743,3,127],41,1152⟩
-private def a411 : State := ⟨[8191,1151,751,743,3,127],54,8192⟩
-private def a412 : State := ⟨[6143,1151,751,743,127],52,6144⟩
-private def a413 : State := ⟨[1523,1151,751,743],43,1524⟩
-private def a414 : State := ⟨[8191,1523,1151,751,743],56,8192⟩
-private def a415 : State := ⟨[2971,1523,1151,751],45,2972⟩
-private def a416 : State := ⟨[8191,2971,1523,1151,751],58,8192⟩
-private def a417 : State := ⟨[6007,2971,1523,1151],48,6008⟩
-private def a418 : State := ⟨[4603,2971,1523,751],47,4604⟩
-private def a419 : State := ⟨[6091,2971,1151,751],47,6092⟩
-private def a420 : State := ⟨[23767,1523,1151,751],48,23768⟩
-private def a421 : State := ⟨[11887,1523,1151,751],47,11888⟩
-private def a422 : State := ⟨[6007,1523,1151,743],46,6008⟩
-private def a423 : State := ⟨[4603,1523,751,743],45,4604⟩
-private def a424 : State := ⟨[6091,1151,751,743],45,6092⟩
-private def a425 : State := ⟨[2971,1151,751,3,127],43,2972⟩
-private def a426 : State := ⟨[4457,1151,751,127],42,4458⟩
-private def a427 : State := ⟨[6007,1151,743,3,127],44,6008⟩
-private def a428 : State := ⟨[9011,1151,743,127],43,9012⟩
-private def a429 : State := ⟨[4603,751,743,3,127],43,4604⟩
-private def a430 : State := ⟨[863,751,743,127],39,864⟩
-private def a431 : State := ⟨[2971,751,3,3,3,127],36,2972⟩
-private def a432 : State := ⟨[4457,751,3,3,127],35,4458⟩
-private def a433 : State := ⟨[6007,743,3,3,3,127],37,6008⟩
-private def a434 : State := ⟨[761,743,3,3,47],31,762⟩
-private def a435 : State := ⟨[1523,743,3,3,47],32,1524⟩
-private def a436 : State := ⟨[1151,743,3,47,127],37,1152⟩
-private def a437 : State := ⟨[863,743,47,127],35,864⟩
-private def a438 : State := ⟨[2971,3,3,3,47,127],32,2972⟩
-private def a439 : State := ⟨[1487,3,3,3,47,127],31,1488⟩
-private def a440 : State := ⟨[1151,3,3,31,47,127],34,1152⟩
-private def a441 : State := ⟨[557,3,3,47,127],28,558⟩
-private def a442 : State := ⟨[751,557,3,3,127],32,752⟩
-private def a443 : State := ⟨[761,557,3,47],29,762⟩
-private def a444 : State := ⟨[1523,557,3,47],30,1524⟩
-private def a445 : State := ⟨[563,557,3,127],30,564⟩
-private def a446 : State := ⟨[1151,557,47,127],35,1152⟩
-private def a447 : State := ⟨[431,3,31,47,127],31,432⟩
-private def a448 : State := ⟨[751,431,3,31,127],35,752⟩
-private def a449 : State := ⟨[8191,751,431,3,31,127],48,8192⟩
-private def a450 : State := ⟨[991,751,431,3,127],40,992⟩
-private def a451 : State := ⟨[8191,991,751,431,3,127],53,8192⟩
-private def a452 : State := ⟨[6143,991,751,431,127],51,6144⟩
-private def a453 : State := ⟨[8191,6143,991,751,431,127],64,8192⟩
-private def a454 : State := ⟨[131071,8191,6143,991,751,431,127],81,131072⟩
-private def a455 : State := ⟨[27583,8191,6143,991,751,127],70,27584⟩
-private def a456 : State := ⟨[190753,8191,6143,991,431],65,190754⟩
-private def a457 : State := ⟨[24571,8191,991,751,431,127],66,24572⟩
-private def a458 : State := ⟨[131071,24571,8191,991,751,431,127],83,131072⟩
-private def a459 : State := ⟨[27583,24571,8191,991,751,127],72,27584⟩
-private def a460 : State := ⟨[524287,27583,24571,8191,991,751,127],91,524288⟩
-private def a461 : State := ⟨[2029567,27583,24571,8191,751,127],83,2029568⟩
-private def a462 : State := ⟨[1488481,27583,24571,8191,127],73,1488482⟩
-private def a463 : State := ⟨[1048447,27583,24571,991,751,127],79,1048448⟩
-private def a464 : State := ⟨[786271,27583,8191,991,751,127],77,786272⟩
-private def a465 : State := ⟨[3530623,24571,8191,991,751,127],79,3530624⟩
-private def a466 : State := ⟨[218947,24571,8191,991,751],68,218948⟩
-private def a467 : State := ⟨[190753,24571,8191,991,431],67,190754⟩
-private def a468 : State := ⟨[262111,24571,991,751,431,127],71,262112⟩
-private def a469 : State := ⟨[16381,6143,991,751,431,127],65,16382⟩
-private def a470 : State := ⟨[27583,6143,991,751,127],57,27584⟩
-private def a471 : State := ⟨[7927,6143,751,431,127],54,7928⟩
-private def a472 : State := ⟨[24571,991,751,431,127],53,24572⟩
-private def a473 : State := ⟨[27583,991,751,3,127],46,27584⟩
-private def a474 : State := ⟨[5171,991,751,127],42,5172⟩
-private def a475 : State := ⟨[10343,991,751,127],43,10344⟩
-private def a476 : State := ⟨[6007,991,431,3,127],43,6008⟩
-private def a477 : State := ⟨[8191,6007,991,431,3,127],56,8192⟩
-private def a478 : State := ⟨[131071,8191,6007,991,431,3,127],73,131072⟩
-private def a479 : State := ⟨[48767,8191,6007,991,431],63,48768⟩
-private def a480 : State := ⟨[195071,8191,6007,991,431],65,195072⟩
-private def a481 : State := ⟨[27583,8191,6007,991,3,127],62,27584⟩
-private def a482 : State := ⟨[190271,8191,6007,431,127],62,190272⟩
-private def a483 : State := ⟨[144167,8191,991,431,127],59,144168⟩
-private def a484 : State := ⟨[16381,6007,991,431,3,127],57,16382⟩
-private def a485 : State := ⟨[131071,16381,6007,991,431,3,127],74,131072⟩
-private def a486 : State := ⟨[524287,131071,16381,6007,991,431,3,127],93,524288⟩
-private def a487 : State := ⟨[786431,131071,16381,6007,991,431,127],92,786432⟩
-private def a488 : State := ⟨[195071,131071,16381,6007,991,431],83,195072⟩
-private def a489 : State := ⟨[780287,131071,16381,6007,991,431],85,780288⟩
-private def a490 : State := ⟨[218947,131071,16381,6007,991,3],76,218948⟩
-private def a491 : State := ⟨[524287,218947,131071,16381,6007,991,3],95,524288⟩
-private def a492 : State := ⟨[786431,524287,218947,131071,16381,6007,991],113,786432⟩
-private def a493 : State := ⟨[2029567,524287,218947,131071,16381,6007,3],106,2029568⟩
-private def a494 : State := ⟨[761087,524287,218947,131071,16381,6007],103,761088⟩
-private def a495 : State := ⟨[1153343,524287,218947,131071,16381,991],101,1153344⟩
-private def a496 : State := ⟨[4194271,524287,218947,16381,6007,991,3],100,4194272⟩
-private def a497 : State := ⟨[7006303,524287,131071,16381,6007,991,3],100,7006304⟩
-private def a498 : State := ⟨[1048573,218947,131071,16381,6007,991,3],96,1048574⟩
-private def a499 : State := ⟨[3145721,218947,131071,16381,6007,991],96,3145722⟩
-private def a500 : State := ⟨[786431,218947,131071,16381,6007,991],94,786432⟩
-private def a501 : State := ⟨[2029567,218947,131071,16381,6007,3],87,2029568⟩
-private def a502 : State := ⟨[761087,218947,131071,16381,6007],84,761088⟩
-private def a503 : State := ⟨[576671,218947,131071,16381,991],81,576672⟩
-private def a504 : State := ⟨[1153343,218947,131071,16381,991],82,1153344⟩
-private def a505 : State := ⟨[393143,218947,131071,6007,991],79,393144⟩
-private def a506 : State := ⟨[4194271,218947,16381,6007,991,3],81,4194272⟩
-private def a507 : State := ⟨[328421,131071,16381,6007,991],75,328422⟩
-private def a508 : State := ⟨[2029567,131071,16381,6007,431,3,127],85,2029568⟩
-private def a509 : State := ⟨[190271,131071,16381,6007,431,127],80,190272⟩
-private def a510 : State := ⟨[761087,131071,16381,6007,431,127],82,761088⟩
-private def a511 : State := ⟨[144167,131071,16381,991,431,127],77,144168⟩
-private def a512 : State := ⟨[576671,131071,16381,991,431,127],79,576672⟩
-private def a513 : State := ⟨[1153343,131071,16381,991,431,127],80,1153344⟩
-private def a514 : State := ⟨[393143,131071,6007,991,431,127],77,393144⟩
-private def a515 : State := ⟨[524287,16381,6007,991,431,3,127],76,524288⟩
-private def a516 : State := ⟨[786431,16381,6007,991,431,127],75,786432⟩
-private def a517 : State := ⟨[195071,16381,6007,991,431],66,195072⟩
-private def a518 : State := ⟨[780287,16381,6007,991,431],68,780288⟩
-private def a519 : State := ⟨[218947,16381,6007,991,3],59,218948⟩
-private def a520 : State := ⟨[328421,16381,6007,991],58,328422⟩
-private def a521 : State := ⟨[190271,16381,6007,431,127],63,190272⟩
-private def a522 : State := ⟨[761087,16381,6007,431,127],65,761088⟩
-private def a523 : State := ⟨[144167,16381,991,431,127],60,144168⟩
-private def a524 : State := ⟨[576671,16381,991,431,127],62,576672⟩
-private def a525 : State := ⟨[393143,6007,991,431,127],60,393144⟩
-private def a526 : State := ⟨[196583,6007,991,431,127],59,196584⟩
-private def a527 : State := ⟨[6143,6007,991,431,127],54,6144⟩
-private def a528 : State := ⟨[48767,6007,991,431],50,48768⟩
-private def a529 : State := ⟨[27583,6007,991,3,127],49,27584⟩
-private def a530 : State := ⟨[10343,6007,991,127],46,10344⟩
-private def a531 : State := ⟨[7927,6007,431,3,127],46,7928⟩
-private def a532 : State := ⟨[9011,991,431,127],42,9012⟩
-private def a533 : State := ⟨[7927,751,431,3,127],43,7928⟩
-private def a534 : State := ⟨[8191,7927,751,431,3,127],56,8192⟩
-private def a535 : State := ⟨[131071,8191,7927,751,431,3,127],73,131072⟩
-private def a536 : State := ⟨[48767,8191,7927,751,431],63,48768⟩
-private def a537 : State := ⟨[27583,8191,7927,751,3,127],62,27584⟩
-private def a538 : State := ⟨[10343,8191,7927,751,127],59,10344⟩
-private def a539 : State := ⟨[9011,8191,7927,431,127],58,9012⟩
-private def a540 : State := ⟨[16381,7927,751,431,3,127],57,16382⟩
-private def a541 : State := ⟨[131071,16381,7927,751,431,3,127],74,131072⟩
-private def a542 : State := ⟨[48767,16381,7927,751,431],64,48768⟩
-private def a543 : State := ⟨[195071,16381,7927,751,431],66,195072⟩
-private def a544 : State := ⟨[27583,16381,7927,751,3,127],63,27584⟩
-private def a545 : State := ⟨[131071,27583,16381,7927,751,3,127],80,131072⟩
-private def a546 : State := ⟨[524287,131071,27583,16381,7927,751,3,127],99,524288⟩
-private def a547 : State := ⟨[786431,131071,27583,16381,7927,751,127],98,786432⟩
-private def a548 : State := ⟨[195071,131071,27583,16381,7927,751],89,195072⟩
-private def a549 : State := ⟨[780287,131071,27583,16381,7927,751],91,780288⟩
-private def a550 : State := ⟨[190753,131071,27583,16381,7927,3],81,190754⟩
-private def a551 : State := ⟨[288383,131071,27583,16381,7927,127],87,288384⟩
-private def a552 : State := ⟨[1144523,131071,27583,16381,7927],82,1144524⟩
-private def a553 : State := ⟨[393143,131071,27583,7927,751,127],83,393144⟩
-private def a554 : State := ⟨[220663,131071,16381,7927,751,3,127],83,220664⟩
-private def a555 : State := ⟨[524287,27583,16381,7927,751,3,127],82,524288⟩
-private def a556 : State := ⟨[786431,27583,16381,7927,751,127],81,786432⟩
-private def a557 : State := ⟨[195071,27583,16381,7927,751],72,195072⟩
-private def a558 : State := ⟨[780287,27583,16381,7927,751],74,780288⟩
-private def a559 : State := ⟨[190753,27583,16381,7927,3],64,190754⟩
-private def a560 : State := ⟨[288383,27583,16381,7927,127],70,288384⟩
-private def a561 : State := ⟨[393143,27583,7927,751,127],66,393144⟩
-private def a562 : State := ⟨[220663,16381,7927,751,3,127],66,220664⟩
-private def a563 : State := ⟨[218947,16381,7927,751,3],59,218948⟩
-private def a564 : State := ⟨[190753,16381,7927,431,3],58,190754⟩
-private def a565 : State := ⟨[48767,7927,751,431],50,48768⟩
-private def a566 : State := ⟨[27583,7927,751,3,127],49,27584⟩
-private def a567 : State := ⟨[10343,7927,751,127],46,10344⟩
-private def a568 : State := ⟨[9011,7927,431,127],45,9012⟩
-private def a569 : State := ⟨[3967,751,431,3,127],42,3968⟩
-private def a570 : State := ⟨[7873,751,431,3],36,7874⟩
-private def a571 : State := ⟨[6143,751,431,31,127],46,6144⟩
-private def a572 : State := ⟨[761,751,431,31],36,762⟩
-private def a573 : State := ⟨[1523,751,431,31],37,1524⟩
-private def a574 : State := ⟨[8191,1523,751,431,31],50,8192⟩
-private def a575 : State := ⟨[3967,1523,751,431],44,3968⟩
-private def a576 : State := ⟨[8191,3967,1523,751,431],57,8192⟩
-private def a577 : State := ⟨[6007,3967,1523,431],47,6008⟩
-private def a578 : State := ⟨[8191,6007,3967,1523,431],60,8192⟩
-private def a579 : State := ⟨[27583,6007,3967,1523],53,27584⟩
-private def a580 : State := ⟨[6091,6007,3967,431],49,6092⟩
-private def a581 : State := ⟨[8191,6091,6007,3967,431],62,8192⟩
-private def a582 : State := ⟨[131071,8191,6091,6007,3967,431],79,131072⟩
-private def a583 : State := ⟨[524287,8191,6091,6007,3967,431],81,524288⟩
-private def a584 : State := ⟨[126943,8191,6091,6007,431],67,126944⟩
-private def a585 : State := ⟨[194911,8191,6007,3967,431],67,194912⟩
-private def a586 : State := ⟨[262111,6091,6007,3967,431],67,262112⟩
-private def a587 : State := ⟨[1048447,6091,6007,3967,431],69,1048448⟩
-private def a588 : State := ⟨[27583,6091,6007,3967],55,27584⟩
-private def a589 : State := ⟨[7933,6091,6007,431],50,7934⟩
-private def a590 : State := ⟨[7933,6007,1523,431],48,7934⟩
-private def a591 : State := ⟨[8191,7933,6007,1523,431],61,8192⟩
-private def a592 : State := ⟨[131071,8191,7933,6007,1523,431],78,131072⟩
-private def a593 : State := ⟨[27583,8191,7933,6007,1523],67,27584⟩
-private def a594 : State := ⟨[63463,8191,6007,1523,431],64,63464⟩
-private def a595 : State := ⟨[262111,7933,6007,1523,431],66,262112⟩
-private def a596 : State := ⟨[27583,7933,6007,1523],54,27584⟩
-private def a597 : State := ⟨[63463,6007,1523,431],51,63464⟩
-private def a598 : State := ⟨[6091,3967,751,431],46,6092⟩
-private def a599 : State := ⟨[8191,6091,3967,751,431],59,8192⟩
-private def a600 : State := ⟨[27583,6091,3967,751],52,27584⟩
-private def a601 : State := ⟨[7933,6091,751,431],47,7934⟩
-private def a602 : State := ⟨[8191,7933,6091,751,431],60,8192⟩
-private def a603 : State := ⟨[131071,8191,7933,6091,751,431],77,131072⟩
-private def a604 : State := ⟨[27583,8191,7933,6091,751],66,27584⟩
-private def a605 : State := ⟨[131071,27583,8191,7933,6091,751],83,131072⟩
-private def a606 : State := ⟨[524287,131071,27583,8191,7933,6091,751],102,524288⟩
-private def a607 : State := ⟨[194911,131071,27583,8191,7933,751],88,194912⟩
-private def a608 : State := ⟨[524287,194911,131071,27583,8191,7933,751],107,524288⟩
-private def a609 : State := ⟨[6152191,524287,194911,131071,27583,8191,7933],120,6152192⟩
-private def a610 : State := ⟨[1015423,524287,194911,131071,27583,8191,751],114,1015424⟩
-private def a611 : State := ⟨[1048447,524287,194911,131071,27583,7933,751],114,1048448⟩
-private def a612 : State := ⟨[6152191,1048447,524287,194911,131071,27583,7933],127,6152192⟩
-private def a613 : State := ⟨[3530623,1048447,524287,194911,131071,7933,751],121,3530624⟩
-private def a614 : State := ⟨[4194271,1048447,524287,194911,27583,7933,751],119,4194272⟩
-private def a615 : State := ⟨[1048573,1048447,194911,131071,27583,7933,751],115,1048574⟩
-private def a616 : State := ⟨[16777183,1048447,194911,131071,27583,7933,751],119,16777184⟩
-private def a617 : State := ⟨[2096893,524287,194911,131071,27583,7933,751],115,2096894⟩
-private def a618 : State := ⟨[3530623,524287,194911,131071,8191,7933,751],114,3530624⟩
-private def a619 : State := ⟨[4194271,524287,194911,27583,8191,7933,751],112,4194272⟩
-private def a620 : State := ⟨[1048573,194911,131071,27583,8191,7933,751],108,1048574⟩
-private def a621 : State := ⟨[1015423,194911,131071,27583,8191,751],95,1015424⟩
-private def a622 : State := ⟨[262111,194911,131071,27583,7933,751],93,262112⟩
-private def a623 : State := ⟨[1048447,194911,131071,27583,7933,751],95,1048448⟩
-private def a624 : State := ⟨[3530623,194911,131071,8191,7933,751],95,3530624⟩
-private def a625 : State := ⟨[1015423,131071,27583,8191,6091,751],90,1015424⟩
-private def a626 : State := ⟨[262111,131071,27583,7933,6091,751],88,262112⟩
-private def a627 : State := ⟨[524287,262111,131071,27583,7933,6091,751],107,524288⟩
-private def a628 : State := ⟨[1015423,262111,131071,27583,6091,751],95,1015424⟩
-private def a629 : State := ⟨[524221,131071,27583,7933,6091,751],89,524222⟩
-private def a630 : State := ⟨[1048447,131071,27583,7933,6091,751],90,1048448⟩
-private def a631 : State := ⟨[220663,131071,8191,7933,6091,751],86,220664⟩
-private def a632 : State := ⟨[524287,220663,131071,8191,7933,6091,751],105,524288⟩
-private def a633 : State := ⟨[1015423,220663,131071,8191,6091,751],93,1015424⟩
-private def a634 : State := ⟨[262111,220663,131071,7933,6091,751],91,262112⟩
-private def a635 : State := ⟨[1048447,220663,131071,7933,6091,751],93,1048448⟩
-private def a636 : State := ⟨[524287,27583,8191,7933,6091,751],85,524288⟩
-private def a637 : State := ⟨[194911,27583,8191,7933,751],71,194912⟩
-private def a638 : State := ⟨[63463,27583,8191,6091,751],69,63464⟩
-private def a639 : State := ⟨[262111,27583,7933,6091,751],71,262112⟩
-private def a640 : State := ⟨[220663,8191,7933,6091,751],69,220664⟩
-private def a641 : State := ⟨[194911,8191,7933,751,431],65,194912⟩
-private def a642 : State := ⟨[63463,8191,6091,751,431],63,63464⟩
-private def a643 : State := ⟨[262111,7933,6091,751,431],65,262112⟩
-private def a644 : State := ⟨[27583,7933,6091,751],53,27584⟩
-private def a645 : State := ⟨[63463,6091,751,431],50,63464⟩
-private def a646 : State := ⟨[7933,1523,751,431],45,7934⟩
-private def a647 : State := ⟨[1723,1523,751,31],39,1724⟩
-private def a648 : State := ⟨[8191,1723,1523,751,31],52,8192⟩
-private def a649 : State := ⟨[131071,8191,1723,1523,751,31],69,131072⟩
-private def a650 : State := ⟨[524287,131071,8191,1723,1523,751,31],88,524288⟩
-private def a651 : State := ⟨[253951,131071,8191,1723,1523,751],82,253952⟩
-private def a652 : State := ⟨[524287,253951,131071,8191,1723,1523,751],101,524288⟩
-private def a653 : State := ⟨[6152191,524287,253951,131071,8191,1723,1523],114,6152192⟩
-private def a654 : State := ⟨[1048447,524287,253951,131071,1723,1523,751],108,1048448⟩
-private def a655 : State := ⟨[6152191,1048447,524287,253951,131071,1723,1523],121,6152192⟩
-private def a656 : State := ⟨[24952831,1048447,524287,253951,131071,1723,751],122,24952832⟩
-private def a657 : State := ⟨[4194271,1048447,524287,253951,1723,1523,751],113,4194272⟩
-private def a658 : State := ⟨[8126431,1048447,524287,131071,1723,1523,751],113,8126432⟩
-private def a659 : State := ⟨[32505727,1048447,524287,131071,1723,1523,751],115,32505728⟩
-private def a660 : State := ⟨[16777183,1048447,253951,131071,1723,1523,751],113,16777184⟩
-private def a661 : State := ⟨[4194271,524287,253951,8191,1723,1523,751],106,4194272⟩
-private def a662 : State := ⟨[8126431,524287,131071,8191,1723,1523,751],106,8126432⟩
-private def a663 : State := ⟨[1048573,253951,131071,8191,1723,1523,751],102,1048574⟩
-private def a664 : State := ⟨[6152191,1048573,253951,131071,8191,1723,1523],115,6152192⟩
-private def a665 : State := ⟨[24952831,1048573,253951,131071,8191,1723,751],116,24952832⟩
-private def a666 : State := ⟨[4194271,1048573,253951,8191,1723,1523,751],107,4194272⟩
-private def a667 : State := ⟨[8126431,1048573,131071,8191,1723,1523,751],107,8126432⟩
-private def a668 : State := ⟨[32505727,1048573,131071,8191,1723,1523,751],109,32505728⟩
-private def a669 : State := ⟨[1048447,253951,131071,1723,1523,751],89,1048448⟩
-private def a670 : State := ⟨[4194271,253951,8191,1723,1523,751],87,4194272⟩
-private def a671 : State := ⟨[507901,131071,8191,1723,1523,751],83,507902⟩
-private def a672 : State := ⟨[186247,131071,8191,1723,1523],72,186248⟩
-private def a673 : State := ⟨[220543,131071,8191,1523,751,31],76,220544⟩
-private def a674 : State := ⟨[262111,131071,1723,1523,751,31],74,262112⟩
-private def a675 : State := ⟨[1048447,131071,1723,1523,751,31],76,1048448⟩
-private def a676 : State := ⟨[524287,8191,1723,1523,751,31],71,524288⟩
-private def a677 : State := ⟨[253951,8191,1723,1523,751],65,253952⟩
-private def a678 : State := ⟨[186247,8191,1723,1523],55,186248⟩
-private def a679 : State := ⟨[220543,8191,1523,751,31],59,220544⟩
-private def a680 : State := ⟨[262111,1723,1523,751,31],57,262112⟩
-private def a681 : State := ⟨[63487,1723,1523,751],50,63488⟩
-private def a682 : State := ⟨[6007,1523,431,31],40,6008⟩
-private def a683 : State := ⟨[6091,751,431,31],39,6092⟩
-private def a684 : State := ⟨[1487,751,431,127],39,1488⟩
-private def a685 : State := ⟨[1723,751,3,31,127],37,1724⟩
-private def a686 : State := ⟨[8191,1723,751,3,31,127],50,8192⟩
-private def a687 : State := ⟨[3967,1723,751,3,127],44,3968⟩
-private def a688 : State := ⟨[8191,3967,1723,751,3,127],57,8192⟩
-private def a689 : State := ⟨[6143,3967,1723,751,127],55,6144⟩
-private def a690 : State := ⟨[6007,3967,1723,3,127],47,6008⟩
-private def a691 : State := ⟨[8191,6007,3967,1723,3,127],60,8192⟩
-private def a692 : State := ⟨[6143,6007,3967,1723,127],58,6144⟩
-private def a693 : State := ⟨[10337,6007,3967,127],48,10338⟩
-private def a694 : State := ⟨[7933,6007,1723,3,127],48,7934⟩
-private def a695 : State := ⟨[23801,6007,1723,127],48,23802⟩
-private def a696 : State := ⟨[9011,3967,1723,127],46,9012⟩
-private def a697 : State := ⟨[10337,3967,751,127],45,10338⟩
-private def a698 : State := ⟨[7933,1723,751,3,127],45,7934⟩
-private def a699 : State := ⟨[23801,1723,751,127],45,23802⟩
-private def a700 : State := ⟨[7873,1723,751,3],38,7874⟩
-private def a701 : State := ⟨[6143,1723,751,31,127],48,6144⟩
-private def a702 : State := ⟨[11903,1723,751,127],44,11904⟩
-private def a703 : State := ⟨[6007,1723,3,31,127],40,6008⟩
-private def a704 : State := ⟨[9011,1723,31,127],39,9012⟩
-private def a705 : State := ⟨[10337,751,31,127],38,10338⟩
-private def a706 : State := ⟨[5171,751,31,127],37,5172⟩
-private def a707 : State := ⟨[6007,431,3,31,127],38,6008⟩
-private def a708 : State := ⟨[9011,431,31,127],37,9012⟩
-private def a709 : State := ⟨[991,431,3,47,127],36,992⟩
-private def a710 : State := ⟨[3967,431,3,47,127],38,3968⟩
-private def a711 : State := ⟨[761,431,31,47],32,762⟩
-private def a712 : State := ⟨[1523,431,31,47],33,1524⟩
-private def a713 : State := ⟨[563,431,31,127],33,564⟩
-private def a714 : State := ⟨[8191,563,431,31,127],46,8192⟩
-private def a715 : State := ⟨[3967,563,431,127],40,3968⟩
-private def a716 : State := ⟨[7873,563,431],34,7874⟩
-private def a717 : State := ⟨[1723,563,31,127],35,1724⟩
-private def a718 : State := ⟨[2251,431,31,127],35,2252⟩
-private def a719 : State := ⟨[9007,431,31,127],37,9008⟩
-private def a720 : State := ⟨[743,431,47,127],34,744⟩
-private def a721 : State := ⟨[1487,431,47,127],35,1488⟩
-private def a722 : State := ⟨[1723,3,31,47,127],33,1724⟩
-private def a723 : State := ⟨[5171,31,47,127],33,5172⟩
-private def a724 : State := ⟨[863,3,31,47,127],32,864⟩
-private def a725 : State := ⟨[3347,3,47,127],29,3348⟩
-private def a726 : State := ⟨[647,31,47,127],30,648⟩
-private def a727 : State := ⟨[2591,31,47,127],32,2592⟩
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga0 : Every [a2,a3] := block [7,0,6,0,0,0,0,8,0,0,10,0,0,7,0,0,0,5,0,0,0,0,0,0,9,0,0,7,0,0,0,5,0,5,0,0,0,4,0,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga0
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga1 : Every [a6,a7] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga2 : Every [a9,a10] := block [5,0,0,3,0,5,0,4,5,0,0,4,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga3 : Every [a12] := block [4,0,3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga4 : Every [a15] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga5 : Every [a18,a19,a20,a21] := block [4,0,5,0,0,0,4,0,6,0,3,2,0,4,0,0,4,5,0,0,0,3,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga6 : Every [a23,a24,a25,a26] := block [0,6,3,3,0,4,0,0,0,3,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga7 : Every [a27] := block [10,3,0,0,3,0,5,2,2,2,3,0,0,0,8,5,0,4,4,0,0,0,0,9,7,4,0,0,0,0,0,4,0,0,0,0,0,0,0,7,4,0,0,3,3,0,4,3,0,0,2,4,0,0,5,3,0,0,3,2,3,0,5,0,7,6,4,0,0,0,4,0,2,0,0,0,0,5,0,5,3,0,0,3,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha22 : Safe a22 := split a22 (join ga6 ga7) (by decide +kernel)
-#print axioms ha22
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga8 : Every [a28] := block [0] _ (by decide +kernel)
-#print axioms ga8
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha17 : Safe a17 := split a17 (join ga5 (join (singleton ha22) ga8)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga9 : Every [a29,a30,a31,a32,a33,a34] := block [8,0,0,0,0,7,0,0,0,0,0,0,0,0,8,8,0,0,0,0,7,0,4,4,0,0,0,0,0,7,4,0,0,6,0,3,0,0,0,2,0,0,6,0,3,0,0,0,0,0,0,0,8,7,4,0,0,4,0,0,4,0,0,0,6,0,5,2,0,0,0,0,0,0,0,0,6,0,3,3,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha16 : Safe a16 := split a16 (join (singleton ha17) ga9) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga10 : Every [a35] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha14 : Safe a14 := split a14 (join ga4 (join (singleton ha16) ga10)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga11 : Every [a36,a37] := block [4,0,6,6,0,0,5,4,0,0,0,4,0,0,4,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha13 : Safe a13 := split a13 (join (singleton ha14) ga11) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga12 : Every [a38,a39] := block [0,4,6,0,0,0,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha11 : Safe a11 := split a11 (join ga3 (join (singleton ha13) ga12)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga13 : Every [a40,a41,a42] := block [0,5,5,0,0,3,0,0,0,9,6,4,0,0,0,0,5,0,0,0,3,0,4,0,0,0,0,6,9,9,0,0,0,0,0,8,0,0,0,0,0,0,0,0,6,5,0,0,7,6,4,0,4,3,0,0,0,3,2,3,0,0,0,0,0,0,4,4,0,0,3,5,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha8 : Safe a8 := split a8 (join ga2 (join (singleton ha11) ga13)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga14 : Every [a43,a44,a45,a46] := block [0,6,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha5 : Safe a5 := split a5 (join ga1 (join (singleton ha8) ga14)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga15 : Every [a47,a48,a49,a50,a51] := block [0,0,5,0,0,0,9,0,8,0,0,0,0,7,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga16 : Every [a52,a53,a54] := block [6,0,6,5,0,5,6,0,0,6,6,0,0,0,6,0,0,0,0,0,0,6,7,0,5,0,0,0,4,0,0,0,5,3,0,5,0,7,0,0,0,0,7,0,0,0,4,0,0,0,7,0,0,0,0,0,4,4,4,3,0,0,0,0,0,0,0,0,0,0,0,3,0,0,4,0,4,3,4,0,4,0,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga16
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha4 : Safe a4 := split a4 (join (singleton ha5) (join ga15 ga16)) (by decide +kernel)
-#print axioms ha4
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga17 : Every [a55,a56,a57,a58,a59,a60,a61] := block [5,0,0,0,3,0,7,0,7,0,0,0,0,0,6,0,0,0,0,0,0,0,6,8,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha1 : Safe a1 := split a1 (join ga0 (join (singleton ha4) ga17)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga18 : Every [a62,a63,a64] := block [5,0,4,0,0,0,8,3,4,0,0,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga19 : Every [a67,a68] := block [0,7,0,0,7,0,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga20 : Every [a69,a70,a71,a72] := block [9,0,0,8,0,6,0,4,6,0,0,7,0,0,5,4,0,3,0,0,3,0,0,4,0,0,0,0,4,0,0,3,0,0,0,6,0,0,4,4,4,4,0,0,0,0,0,5,4,5,0,4,0,0,0,0,0,4,4,0,0,0,5,0,0,4,4,0,0,0,6,0,0,0,5,0,0,3,0,0,0,0,0,0,7,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha66 : Safe a66 := split a66 (join ga19 ga20) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga21 : Every [a73] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga22 : Every [a76,a77,a78] := block [0,5,5,0,0,0,0,4,5,7,0,0,0,0,0,0,0,0,3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga23 : Every [a80] := block [7,0,0,0,0,5,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga24 : Every [a82,a83] := block [8,0,0,0,5,0,0,0,0,7,0,0,0,6,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga24
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga25 : Every [a86,a87,a88,a89] := block [0,5,0,5,0,0,0,0,6,6,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga26 : Every [a91,a92,a93,a94] := block [9,0,0,0,0,8,0,0,0,0,0,0,0,0,0,5,3,0,0,2,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga27 : Every [a97,a98,a99,a100,a101] := block [9,0,5,0,5,5,0,0,0,0,0,0,0,6,0,6,0,0,0,0,0,0,7,5,5,0,4,0,0,0,0,0,0,7,0,0,7,0,0,4,0,0,0,0,0,0,4,0,0,0,3,0,0,0,5,6,5,0,4,0,3,4,0,0,0,5,4,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga28 : Every [a104,a105,a106] := block [5,0,4,0,3,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga29 : Every [a108,a109,a110,a111] := block [6,5,5,0,4,0,0,3,0,4,0,3,0,0,0,4,0,0,0,3,0,10,0,3,7,0,0,5,0,0,0,0,6,3,0,0,5,4,3,0,0,0,5,3,3,0,3,0,0,4,4,3,0,0,0,0,0,6,0,0,4,0,0,0,0,5,0,6,0,0,7,0,6,0,0,4,0,0,4,0,3,3,0,0,0,6,0,0,0,0,0,3,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga30 : Every [a112] := block [3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha107 : Safe a107 := split a107 (join ga29 ga30) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga31 : Every [a113,a114,a115,a116] := block [0,0,7,5,5,0,0,0,0,0,0,0,5,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha103 : Safe a103 := split a103 (join ga28 (join (singleton ha107) ga31)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga32 : Every [a117,a118,a119,a120,a121,a122,a123] := block [0,3,0,0,0,5,0,0,0,0,9,9,0,4,0,3,0,4,0,0,0,7,0,4,0,0,3,2,9,0,0,3,3,0,0,0,9,0,0,0,0,0,3,0,0,0,4,0,0,4,0,0,5,0,4,0,0,0,3,0,3,0,0,4,5,4,4,0,3,0,0,3,0,0,2,0,0] _ (by decide +kernel)
-#print axioms ga32
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha102 : Safe a102 := split a102 (join (singleton ha103) ga32) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga33 : Every [a124,a125,a126] := block [0,6,6,0,4,4,0,0,0,4,0,3,0,0,0,0,0,5,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga34 : Every [a127] := block [8,5,5,5,5,2,0,0,0,0,3,0,0,2,0,6,0,7,7,4,0,0,0,0,4,0,3,0,6,7,0,0,0,0,6,4,0,0,0,0,0,0,5,0,0,0,7,0,0,0,0,7,0,0,4,0,3,0,4,0,4,0,0,4,0,3,0,3,0,0,3,0,5,4,0,0,0,4,0,0,0,0,0,0,4,0,0,3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha96 : Safe a96 := split a96 (join ga27 (join (singleton ha102) (join ga33 ga34))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga35 : Every [a128,a129,a130,a131,a132,a133,a134] := block [0,0,0,0,8,7,0,0,0,0,0,0,0,0,0,7,7,0,0,0,5,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga36 : Every [a136,a137,a138,a139,a140] := block [8,0,0,0,5,0,5,0,0,0,0,7,0,0,7,0,0,5,0,0,0,0,0,4,0,0,0,3,0,0,5,5,0,4,4,2,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga37 : Every [a142,a143,a144,a145,a146,a147] := block [10,3,2,3,0,0,7,3,0,0,0,5,3,2,0,0,0,0,0,6,0,0,0,0,0,0,3,0,0,0,5,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga38 : Every [a148] := block [9,9,5,0,3,0,0,0,0,0,5,0,7,6,8,0,4,0,0,0,0,0,6,0,0,0,3,0,0,0,0,3,0,0,6,7,0,4,0,0,0,0,5,0,0,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,0,2,0,5,2,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha141 : Safe a141 := split a141 (join ga37 ga38) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga39 : Every [a149,a150,a151] := block [0,5,5,4,3,2,0,0,3,2,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha135 : Safe a135 := split a135 (join ga36 (join (singleton ha141) ga39)) (by decide +kernel)
-#print axioms ha135
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha95 : Safe a95 := split a95 (join (singleton ha96) (join ga35 (singleton ha135))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga40 : Every [a152,a153] := block [0,0] _ (by decide +kernel)
-#print axioms ga40
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha90 : Safe a90 := split a90 (join ga26 (join (singleton ha95) ga40)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga41 : Every [a154,a155,a156] := block [5,0,5,6,0,0,0,6,0,0,0,0,0,0,0,11,8,6,0,0,4,2,0,0,4,0,0,5,5,0,4,3,2,2,4,0,0,3,0,0,3,0,5,6,0,4,0,0,4,3,0,0,0,4,3,0,0,0,2,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha85 : Safe a85 := split a85 (join ga25 (join (singleton ha90) ga41)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga42 : Every [a157,a158,a159,a160,a161] := block [0,0,0,5,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha84 : Safe a84 := split a84 (join (singleton ha85) ga42) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga43 : Every [a162,a163,a164] := block [0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha81 : Safe a81 := split a81 (join ga24 (join (singleton ha84) ga43)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga44 : Every [a165,a166,a167,a168] := block [0,6,6,0,0,0,6,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha79 : Safe a79 := split a79 (join ga23 (join (singleton ha81) ga44)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga45 : Every [a169,a170,a171,a172] := block [0,0,0,6,6,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha75 : Safe a75 := split a75 (join ga22 (join (singleton ha79) ga45)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga46 : Every [a173,a174,a175] := block [0,0,6,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga47 : Every [a177,a178] := block [0,6,0,0,5,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga48 : Every [a180] := block [0] _ (by decide +kernel)
-#print axioms ga48
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga49 : Every [a182] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga50 : Every [a184,a185] := block [6,0,7,6,0,5,5,0,0,4,0,0,0,5,5,5,5,4,0,3,0,5,0,4,4,2,0,0,3,0,0,0,0,3,0,0,0,0,0,5,3,0,5,4,0,3,3,0,3,0,3,0,0,0,7,4,0,4,0,0,0,4,0,3,4,0,0,0,3,3,0,0,5,0,5,0,0,4,4,0,3,3,2,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga51 : Every [a186] := block [5,0,5,4,5,5,0,4,4,0,0,0,0,0,0,0,0,4,4,3,0,0,0,4,4,4,3,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha183 : Safe a183 := split a183 (join ga50 ga51) (by decide +kernel)
-#print axioms ha183
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga52 : Every [a187] := block [3,5,0,0,5,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha181 : Safe a181 := split a181 (join ga49 (join (singleton ha183) ga52)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga53 : Every [a188] := block [3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha179 : Safe a179 := split a179 (join ga48 (join (singleton ha181) ga53)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga54 : Every [a189,a190] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha176 : Safe a176 := split a176 (join ga47 (join (singleton ha179) ga54)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga55 : Every [a191,a192] := block [0,6,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha74 : Safe a74 := split a74 (join (singleton ha75) (join ga46 (join (singleton ha176) ga55))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga56 : Every [a193] := block [5,0,0,0] _ (by decide +kernel)
-#print axioms ga56
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga57 : Every [a195] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga58 : Every [a197] := block [5,6,6,0,5,0,4,0,3,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga59 : Every [a202,a203] := block [0,5,0,5,0,5,5,4,0,4,0,4,0,0,0,0,0,0,0,4,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga60 : Every [a205] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga61 : Every [a208] := block [6,5,0,4,0,3,0,0,5,6,0,5,0,0,9,0,0,5,0,5,0,0,4,4,0,0,0,0,6,0,0,0,0,0,0,9,5,0,0,0,0,4,5,0,0,4,0,0,0,7,5,3,0,0,3,0,0,0,0,6,6,3,0,2,3,0,0,3,0,0,3,0,0,0,6,5,3,0,0,3,0,0,0,0,0,4,4,0,0,0,0,3,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga62 : Every [a209,a210,a211,a212] := block [4,5,0,0,7,0,0,4,0,3,0,4,0,0,5,3,2,0,4,3,2,2,0,0,7,5,5,0,0,0,5,7,6,0,0,0,0,0,0,0,4,3,0,0,0,3,0,0,5,0,0,4,0,0,5,4,5,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha207 : Safe a207 := split a207 (join ga61 ga62) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga63 : Every [a213,a214,a215,a216,a217,a218] := block [0,6,0,5,0,0,5,5,4,0,3,0,0,0,0,0,0,0,0,0,7,5,0,4,4,4,0,3,0,0,0,0,5,4,3,0,4,0,3,0,3,0,3,3,0,0,6,5,5,0,0,0,0,4,0,0,0,4,4,0,4,0,3,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha206 : Safe a206 := split a206 (join (singleton ha207) ga63) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga64 : Every [a221,a222,a223,a224,a225] := block [7,4,0,0,7,6,0,8,0,0,0,0,0,0,0,0,5,0,5,0,0,0,0,0,0,6,0,7,4,0,4,0,0,0,0,0,5,4,0,0,0,0,7,4,0,0,0,0,6,5,0,4,0,0,4,0,5,0,0,0,0,0,5,0,0,4,0,0,0,0,0,0,5,5,0,7,0,0,0,0,0,0,4,0,4,0,0,0,0,6,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga64
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha220 : Safe a220 := split a220 ga64 (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga65 : Every [a226,a227,a228,a229] := block [0,5,0,0,4,0,0,0,7,6,0,6,5,0,0,5,4,0,3,2,0,0,0,6,0,4,0,0,0,6,0,0,0,5,3,3,0,0,0,0,0,4,3,0,0,0,4,4,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha219 : Safe a219 := split a219 (join (singleton ha220) ga65) (by decide +kernel)
-#print axioms ha219
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga66 : Every [a230] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha204 : Safe a204 := split a204 (join ga60 (join (singleton ha206) (join (singleton ha219) ga66))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga67 : Every [a231] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha201 : Safe a201 := split a201 (join ga59 (join (singleton ha204) ga67)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga68 : Every [a232,a233,a234] := block [0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha200 : Safe a200 := split a200 (join (singleton ha201) ga68) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga69 : Every [a235,a236,a237] := block [0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha199 : Safe a199 := split a199 (join (singleton ha200) ga69) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga70 : Every [a238,a239,a240] := block [0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha198 : Safe a198 := split a198 (join (singleton ha199) ga70) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga71 : Every [a244,a245] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga72 : Every [a247,a248,a249,a250,a251,a252,a253] := block [8,0,0,0,0,0,0,0,0,0,9,9,5,0,0,0,0,0,0,0,5,0,0,0,0,0,5,5,0,0,0,0,4,0,0,0,0,0,7,10,5,4,0,0,0,0,5,5,4,3,0,0,0,0,0,0,0,0,0,3,0,7,5,5,4,3,0,0,0,0,0,0,4,3,0,0,0,3,4,0,0,0,0,0,0,0,0,0,3,5,0,0,5,0,0,0] _ (by decide +kernel)
-#print axioms ga72
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga73 : Every [a254] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha246 : Safe a246 := split a246 (join ga72 ga73) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga74 : Every [a255,a256,a257,a258,a259] := block [0,0,7,6,0,0,0,0,0,0,0,5,6,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha243 : Safe a243 := split a243 (join ga71 (join (singleton ha246) ga74)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga75 : Every [a260,a261,a262,a263,a264] := block [0,8,0,0,0,0,7,0,0,0,0,0,0,6,5,3,0,0,3,3,0,0,4,0,3,4,0,2,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga76 : Every [a266,a267,a268] := block [6,0,0,7,5,0,5,4,0,0,3,0,0,0,8,0,8,0,0,5,0,0,0,0,0,0,0,0,0,0,0,8,0,6,0,0,0,0,0,8,0,0,5,2,3,0,3,0,0,0,6,5,0,0,0,0,0,0,3,0,0,3,0,4,0,0,6,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga77 : Every [a269,a270,a271] := block [8,8,4,3,0,0,7,5,0,0,0,0,3,0,6,0,6,2,0,0,5,3,0,4,0,0,4,0,0,3,0,3,0,0,0,3,0,4,4,0,0,0,0,3,4,0,0,2,4,0,0,4,0,0,0,4,4,4,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga78 : Every [a272,a273,a274,a275] := block [7,8,4,0,3,0,0,3,2,0,5,0,0,0,0,0,2,0,5,6,0,0,6,4,0,0,5,0,0,0,0,2,0,0,0,0,4,5,0,0,4,0,3,0,0,8,3,0,0,2,0,7,0,0,0,6,3,0,3,0,2,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha265 : Safe a265 := split a265 (join ga76 (join ga77 ga78)) (by decide +kernel)
-#print axioms ha265
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga79 : Every [a276,a277] := block [6,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha242 : Safe a242 := split a242 (join (singleton ha243) (join ga75 (join (singleton ha265) ga79))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga80 : Every [a278,a279,a280,a281,a282] := block [7,0,4,0,5,5,0,0,4,0,5,4,5,0,4,0,0,0,0,0,0,0,0,4,0,0,0,7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,8,9,4,0,3,2,4,0,3,0,0,0,0,6,0,3,0,0,0,0,0,3,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga80
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha241 : Safe a241 := split a241 (join (singleton ha242) ga80) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga81 : Every [a283] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga82 : Every [a288,a289,a290,a291,a292,a293,a294] := block [7,0,0,0,0,0,0,5,0,4,0,0,0,0,6,6,0,0,0,0,0,0,0,6,6,6,0,0,6,0,5,6,0,4,0,0,0,0,4,0,0,0,0,4,5,0,4,3,0,5,5,0,0,0,4,0,0,0,0,0,5,0,5,5,0,0,0,0,0,0,0,0,4,0,0,5,0,5,6,0,4,0,0,0,0,3,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga83 : Every [a295,a296,a297] := block [9,6,0,0,0,4,0,0,0,5,0,3,0,4,4,0,0,0,0,6,8,4,0,3,0,0,0,0,5,0,0,0,0,0,0,7,7,5,0,0,4,0,0,0,2,5,3,0,5,0,4,0,3,0,0,0,0,0,0,0,0,0,6,9,0,0,0,0,0,5,0,0,0,0,0,0,0,0,4,0,4,5,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha287 : Safe a287 := split a287 (join ga82 ga83) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga84 : Every [a298,a299,a300] := block [0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga85 : Every [a302,a303,a304] := block [6,6,0,0,0,5,0,5,4,0,0,5,7,0,0,0,5,2,0,0,4,2,0,0,0,0,3,4,0,0,0,3,4,0,3,6,0,0,0,6,0,0,0,5,0,0,5,0,0,0,2,8,0,5,0,5,0,0,0,0,0,6,5,5,4,0,0,0,0,0,0,7,0,5,0,0,0,0,0,0,4,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga86 : Every [a305,a306] := block [5,5,0,5,5,3,0,4,0,4,0,3,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga87 : Every [a307,a308] := block [9,9,3,2,4,4,0,4,0,4,0,0,0,0,7,4,0,0,0,5,0,5,0,0,3,0,0,0,5,0,0,0,0,5,0,0,0,0,0,3,3,0,0,5,0,0,0,0,8,6,0,3,0,5,0,0,4,0,5,5,0,0,0,0,0,0,0,3,4,0,4,0,3,0,0,5,3,0,0,4,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga88 : Every [a309,a310,a311] := block [5,5,5,5,0,4,0,3,0,0,0,0,0,3,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga88
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha301 : Safe a301 := split a301 (join ga85 (join ga86 (join ga87 ga88))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga89 : Every [a312,a313,a314,a315] := block [0,4,0,0,8,0,0,0,0,6,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha286 : Safe a286 := split a286 (join (singleton ha287) (join ga84 (join (singleton ha301) ga89))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga90 : Every [a316,a317,a318,a319] := block [0,6,0,0,4,0,0,0,0,7,0,0,7,9,0,0,0,0,0,0,0,0,0,7,7,3,0,3,0,0,3,0,0,0,3,3,0,0,3,3,3,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha285 : Safe a285 := split a285 (join (singleton ha286) ga90) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga91 : Every [a320,a321,a322,a323] := block [6,0,5,0,4,4,3,0,0,0,0,0,0,5,0,4,0,0,6,0,0,7,0,5,4,0,3,0,0,0,0,6,8,0,0,0,0,6,5,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha284 : Safe a284 := split a284 (join (singleton ha285) ga91) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga92 : Every [a324] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga93 : Every [a328] := block [4,0,7,7,0,5,0,0,4,4,0,0,0,0,0,6,6,5,0,4,0,0,0,6,7,6,0,0,5,0,0,0,0,0,0,0,6,0,0,0,3,0,0,5,5,0,4,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,5,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga94 : Every [a329,a330] := block [5,0,5,4,0,0,0,0,5,5,0,0,5,0,6,0,0,6,0,0,5,0,0,4,3,0,0,4,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha327 : Safe a327 := split a327 (join ga93 ga94) (by decide +kernel)
-#print axioms ha327
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga95 : Every [a331,a332] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha326 : Safe a326 := split a326 (join (singleton ha327) ga95) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga96 : Every [a333,a334] := block [0,0] _ (by decide +kernel)
-#print axioms ga96
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha325 : Safe a325 := split a325 (join (singleton ha326) ga96) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha196 : Safe a196 := split a196 (join ga58 (join (singleton ha198) (join (singleton ha241) (join ga81 (join (singleton ha284) (join ga92 (singleton ha325))))))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga97 : Every [a336,a337] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga98 : Every [a339,a340] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga99 : Every [a342,a343] := block [7,0,0,0,0,5,0,0,0,5,6,0,0,0,6,0,6,0,0,5,0,0,6,0,0,3,4,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga100 : Every [a345] := block [7,0,0,6,0,0,0,0,0,7,0,0,8,0,7,0,0,0,0,0,5,0,0,5,4,0,0,0,0,0,6,0,7,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga101 : Every [a349,a350] := block [0,5,6,0,6,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga102 : Every [a352,a353,a354,a355,a356] := block [6,0,7,0,0,7,8,0,0,6,4,0,0,0,0,0,7,3,0,0,4,0,0,0,0,0,0,0,6,0,4,0,0,0,0,7,0,4,0,0,0,6,0,4,0,3,0,0,4,0,0,0,0,0,0,0,6,0,0,6,7,0,0,6,4,4,6,0,0,0,0,0,0,0,0,0,0,0,0,6,0,4,0,0,0,0,0,0,4,3,3,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha351 : Safe a351 := split a351 ga102 (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga103 : Every [a357] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga104 : Every [a359,a360,a361] := block [0,6,6,4,0,4,0,0,0,0,5,0,5,0,0,0,8,0,0,4,3,0,0,0,0,8,6,5,4,0,0,0,3,0,0,0,0,5,0,0,0,0,0,5,4,2,0,3,0,0,0,0,0,5,3,4,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga104
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga105 : Every [a362] := block [5,7,0,0,8,0,5,0,4,4,4,0,0,0,0,0,6,0,2,0,4,0,4,0,0,0,0,6,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha358 : Safe a358 := split a358 (join ga104 ga105) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga106 : Every [a363] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha348 : Safe a348 := split a348 (join ga101 (join (singleton ha351) (join ga103 (join (singleton ha358) ga106)))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga107 : Every [a364,a365,a366,a367,a368,a369] := block [0,5,6,4,0,0,0,0,0,0,4,4,0,5,0,3,0,0,0,8,6,0,5,0,0,0,6,0,6,5,0,0,5,4,0,0,0,0,5,0,0,0,6,0,3,3,0,0,5,5,0,0,4,0,0,0,0,0,4,0,4,0,2,0,0,4,0,0,0,4,0,5,0,0,0,0,0,0,6,0,0,6,0,5,0,0,4,4,2,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha347 : Safe a347 := split a347 (join (singleton ha348) ga107) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga108 : Every [a370,a371,a372] := block [0,5,0,6,0,0,0,5,0,6,6,0,0,0,5,0,3,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha346 : Safe a346 := split a346 (join (singleton ha347) ga108) (by decide +kernel)
-#print axioms ha346
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga109 : Every [a373,a374] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha344 : Safe a344 := split a344 (join ga100 (join (singleton ha346) ga109)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga110 : Every [a375,a376] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha341 : Safe a341 := split a341 (join ga99 (join (singleton ha344) ga110)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga111 : Every [a377,a378,a379,a380] := block [0,0,5,0,5,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha338 : Safe a338 := split a338 (join ga98 (join (singleton ha341) ga111)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga112 : Every [a381,a382,a383,a384,a385] := block [0,7,0,0,0,5,0,4,0,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga112
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha335 : Safe a335 := split a335 (join ga97 (join (singleton ha338) ga112)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga113 : Every [a387] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga114 : Every [a389,a390,a391] := block [0,5,6,0,5,0,0,4,0,0,0,6,0,0,5,0,6,5,5,0,0,0,0,0,0,0,5,5,0,0,0,0,0,5,5,0,0,0,0,0,0,5,0,7,5,0,0,4,3,0,3,4,0,3,0,0,6,4,5,5,5,4,0,0,0,0,0,0,0,3,0,4,0,0,0,4,4,4,4,0,0,3,0,2,0,0,0,0,3,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga115 : Every [a392] := block [4,4,5,0,5,0,0,4,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha388 : Safe a388 := split a388 (join ga114 ga115) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga116 : Every [a393,a394,a395] := block [0,5,0,0,5,5,5,0,4,0,4,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha386 : Safe a386 := split a386 (join ga113 (join (singleton ha388) ga116)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga117 : Every [a396,a397,a398] := block [6,0,0,4,0,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha194 : Safe a194 := split a194 (join ga57 (join (singleton ha196) (join (singleton ha335) (join (singleton ha386) ga117)))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga118 : Every [a399,a400,a401,a402,a403,a404] := block [4,0,0,7,0,6,0,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha65 : Safe a65 := split a65 (join (singleton ha66) (join ga21 (join (singleton ha74) (join ga56 (join (singleton ha194) ga118))))) (by decide +kernel)
-#print axioms ha65
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga119 : Every [a407,a408] := block [0,10,0,5,0,0,0,4,5,0,0,0,0,7,6,0,0,0,0,6,8,0,0,0,0,0,0,0,0,0,6,6,0,0,0,0,7,7,0,6,0,4,0,0,0,0,0,0,6,0,6,0,7,0,0,0,4,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,5,0,0,0,0,6,0,4,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga120 : Every [a409] := block [8,0,0,8,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga120
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga121 : Every [a411,a412] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga122 : Every [a414] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga123 : Every [a416,a417] := block [0,5,0,4,7,0,6,7,0,7,6,0,0,0,0,0,6,6,0,6,5,0,0,6,0,0,0,0,0,4,0,5,0,0,4,0,0,0,0,0,0,0,6,5,7,0,0,6,0,4,4,0,0,0,4,0,0,3,0,0,0,0,6,0,0,0,0,0,5,4,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga124 : Every [a418,a419,a420] := block [6,5,0,0,5,0,0,0,4,0,0,4,0,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha415 : Safe a415 := split a415 (join ga123 ga124) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga125 : Every [a421,a422,a423,a424] := block [0,0,6,0,0,5,0,0,4,4,6,0,0,5,0,2,4,4,0,0,0,6,5,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha413 : Safe a413 := split a413 (join ga122 (join (singleton ha415) ga125)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga126 : Every [a425,a426,a427,a428,a429] := block [7,0,0,0,0,6,0,0,4,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha410 : Safe a410 := split a410 (join ga121 (join (singleton ha413) ga126)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga127 : Every [a430,a431,a432,a433] := block [0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha406 : Safe a406 := split a406 (join ga119 (join ga120 (join (singleton ha410) ga127))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga128 : Every [a434,a435,a436,a437,a438] := block [5,0,0,0,0,6,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga128
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha405 : Safe a405 := split a405 (join (singleton ha406) ga128) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga129 : Every [a439,a440] := block [0,4,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga130 : Every [a442,a443,a444] := block [7,0,7,5,0,0,0,0,0,5,5,0,0,0,4,0,0,0,0,8,0,0,0,0,0,0,0,0,3,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga131 : Every [a445,a446] := block [7,0,0,4,6,6,0,4,6,0,6,0,6,0,0,0,0,0,6,4,0,0,0,0,5,0,0,0,0,4,0,5,0,0,0,4,0,0,4,3,0,3,4,0,3,0,0,0,5,0,4,0,3,3,0,0,0,4,0,0,6,0,4,0,3,6,0,0,0,4,0,4,0,0,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha441 : Safe a441 := split a441 (join ga130 ga131) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga132 : Every [a449] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga133 : Every [a451] := block [7,0,0,0,4,0,4,0,4,0,0,4,0,3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga134 : Every [a454,a455,a456] := block [0,6,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga135 : Every [a458] := block [6,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga136 : Every [a460,a461,a462,a463] := block [10,0,6,4,0,0,0,5,5,0,0,0,0,0,0,5,0,4,0,0,0,6,5,4,0,0,4,0,0,0,3,2,2,2,5,5,0,0,0,2,2,0,5,0,0,0,6,4,4,0,3,0,0,0,3,0,3,2,0,0,8,0,6,0,0,0,5,0,0,0,5,0,0,0,0,0,5,0,0,0] _ (by decide +kernel)
-#print axioms ga136
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga137 : Every [a464,a465] := block [7,0,4,0,0,3,0,7,0,5,3,0,4,5,3,0,4,5,0,0,0,3,0,0,0,5,0,0,0,3,2,3,0,4,2,3,4,3,3,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha459 : Safe a459 := split a459 (join ga136 ga137) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga138 : Every [a466,a467,a468] := block [0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha457 : Safe a457 := split a457 (join ga135 (join (singleton ha459) ga138)) (by decide +kernel)
-#print axioms ha457
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga139 : Every [a469] := block [6,7,7,0,0,0,0,0,0,5,5,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha453 : Safe a453 := split a453 (join ga134 (join (singleton ha457) ga139)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga140 : Every [a470,a471,a472] := block [0,5,0,5,0,0,0,5,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha452 : Safe a452 := split a452 (join (singleton ha453) ga140) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga141 : Every [a473,a474,a475] := block [0,5,5,0,0,0,5,4,0,3,0,0,4,5,0,0,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga142 : Every [a478,a479,a480,a481,a482,a483] := block [0,0,0,10,9,0,0,0,5,0,0,0,0,0,5,0,0,0,6,6,0,0,0,6,0,0,7,6,0,0,0,5,4,5,0,0,0,0,3,4,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga143 : Every [a486,a487,a488,a489] := block [10,5,0,0,4,0,0,0,0,4,0,0,5,0,0,4,0,0,0,4,0,0,0,0,5,6,8,0,0,8,3,4,0,3,0,0,5,5,0,0,0,0,0,0,4,0,3,0,6,5,0,0,0,0,0,5,0,0,3,2,7,0,0,0,6,0,0,0,0,0,6,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga144 : Every [a492,a493,a494,a495,a496,a497] := block [6,3,3,0,0,4,0,5,0,0,4,0,4,0,0,3,0,7,5,6,0,0,0,0,0,0,4,0,0,0,4,6,0,0,0,0,0,0,5,0,0,0,6,0,7,0,6,4,0,4,3,0,0,3,4,3,0,3,3,0,0,3,2,0,0,0,0,0,3,0,0] _ (by decide +kernel)
-#print axioms ga144
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga145 : Every [a498,a499] := block [7,0,0,7,3,0,0,6,3,0,0,0,7,5,0,0,0,0,0,0,0,0,5,5,0,0,0,0,0,6,0,0,0,0,6,0,0,0,6,3,3,0,0,6,4,4,4,0,0,0,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha491 : Safe a491 := split a491 (join ga144 ga145) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga146 : Every [a500,a501,a502,a503,a504,a505,a506] := block [0,0,0,0,0,5,6,0,0,5,4,0,2,0,0,0,3,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha490 : Safe a490 := split a490 (join (singleton ha491) ga146) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga147 : Every [a507,a508,a509,a510,a511,a512,a513,a514] := block [4,0,0,0,4,6,0,7,0,0,7,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,6,6,0,7,4,0,3,0,0,5,4,0,3,0,5,0,0,6,6,2,0,0,0,0,3,0,0,0,0,4,0,0,0,4,0,0,3,0,6,0,0,6,0,0,0,0,0,0,0,0,4,5,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha485 : Safe a485 := split a485 (join ga143 (join (singleton ha490) ga147)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga148 : Every [a515,a516,a517,a518,a519,a520,a521,a522,a523,a524,a525] := block [0,0,0,0,8,7,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,4,5,0,0,0,5,5,0,0,6,5,4,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha484 : Safe a484 := split a484 (join (singleton ha485) ga148) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga149 : Every [a526] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha477 : Safe a477 := split a477 (join ga142 (join (singleton ha484) ga149)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga150 : Every [a527,a528,a529,a530,a531] := block [4,0,0,0,0,0,6,0,0,7,6,0,0,0,0,5,4,0,4,5,0,0,4,4,0,4,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha476 : Safe a476 := split a476 (join (singleton ha477) ga150) (by decide +kernel)
-#print axioms ha476
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga151 : Every [a532] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga152 : Every [a535,a536,a537,a538] := block [0,0,7,0,0,0,0,0,7,7,0,6,0,6,6,5,4,0,0,0,5,6,0,4,0,0,0,6,0,5,4,0,0,0,0,0,0,0,0,0,0,4,3,0,0,0,0,5,4,3,0,4,0,0,0,0,0,0,5,6,0,0,0,0,0,5,6,0,5,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga152
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga153 : Every [a539] := block [8,6,0,5,0,4,0,2,0,5,0,5,4,0,3,0,3,0,3,0,3,0,3,0,4,3,0,0,0,6,6,0,0,5,0,0,0,5,0,2,0,0,2,5,0,0,5,0,0,0,0,4,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga154 : Every [a541,a542,a543] := block [7,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga155 : Every [a546,a547,a548,a549] := block [7,0,0,0,0,0,0,4,0,5,8,7,0,0,6,4,5,0,0,0,0,0,4,4,5,0,0,4,0,0,0,0,0,6,5,0,4,4,0,0,0,0,0,0,0,0,6,0,0,5,0,0,0,0,0,4,2,2,5,0,0,4,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga156 : Every [a550,a551,a552,a553] := block [7,7,0,0,0,5,0,0,0,0,0,0,3,0,6,7,4,0,0,0,5,0,0,3,0,0,6,5,4,0,0,0,0,0,0,0,0,0,0,4,0,0,0,3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga157 : Every [a554] := block [10,9,5,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,5,6,0,0,4,0,3,0,5,0,2,7,0,4,0,0,0,0,0,0,0,0,0,0,4,6,0,0,0,5,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha545 : Safe a545 := split a545 (join ga155 (join ga156 ga157)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga158 : Every [a555,a556,a557,a558,a559,a560,a561,a562] := block [0,0,0,0,6,0,0,0,5,5,0,0,0,0,0,0,0,7,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha544 : Safe a544 := split a544 (join (singleton ha545) ga158) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga159 : Every [a563,a564] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha540 : Safe a540 := split a540 (join ga154 (join (singleton ha544) ga159)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha534 : Safe a534 := split a534 (join ga152 (join ga153 (singleton ha540))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga160 : Every [a565,a566,a567,a568] := block [0,0,0,0] _ (by decide +kernel)
-#print axioms ga160
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha533 : Safe a533 := split a533 (join (singleton ha534) ga160) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha450 : Safe a450 := split a450 (join ga133 (join (singleton ha452) (join ga141 (join (singleton ha476) (join ga151 (singleton ha533)))))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga161 : Every [a569,a570,a571,a572] := block [9,0,0,0,0,6,0,0,0,0,0,0,0,0,6,0,0,7,6,0,0,0,4,0,0,5,5,0,4,0,4,5,4,4,0,6,0,0,0,5,0,0,0,0,0,0,0,3,0,0,3,4,0,3,0,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga162 : Every [a574] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga163 : Every [a576] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga164 : Every [a578,a579] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga165 : Every [a582,a583,a584] := block [6,6,0,6,4,0,6,0,5,0,0,0,0,0,0,6,6,0,6,0,5,0,4,0,0,0,4,0,0,0,5,2,0,4,0,0,0,0,3,0,4,0,5,0,4,0,0,0,3,0,0,4,0,0,0,5,5,0,6,0,5,0,4,0,0,0,4,0,0,0,0,0,3,0,0,0,5,4,4,5,0,0,5,0,4,0,0,0,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga166 : Every [a585,a586,a587] := block [5,5,0,0,0,5,4,0,3,5,0,0,5,0,0,4,2,0,0,3,0,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha581 : Safe a581 := split a581 (join ga165 ga166) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga167 : Every [a588,a589] := block [0,6,4,0,3,0,0,4,4,5,0,0,4,0,0,3,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha580 : Safe a580 := split a580 (join (singleton ha581) ga167) (by decide +kernel)
-#print axioms ha580
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga168 : Every [a592,a593,a594,a595] := block [0,6,7,6,6,6,0,0,0,0,0,0,0,0,0,0,0,7,6,5,0,0,0,0,6,0,0,0,0,0,0,0,0,4,0,0,0,6,8,0,0,0,4,5,0,0,0,0,0,6,0,0,0,0,5,7,0,0,0,0,6,0,0,0,0,0,0,4,0,0,0,0,0,6,0,0,5,0,0,4,4,4,6,0,0,0,5,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga168
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha591 : Safe a591 := split a591 ga168 (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga169 : Every [a596,a597] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha590 : Safe a590 := split a590 (join (singleton ha591) ga169) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha577 : Safe a577 := split a577 (join ga164 (join (singleton ha580) (singleton ha590))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga170 : Every [a599,a600] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga171 : Every [a603] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga172 : Every [a606] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga173 : Every [a609,a610] := block [0,7,0,7,0,7,7,0,0,6,0,6,5,4,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga174 : Every [a612,a613,a614,a615,a616] := block [0,6,0,6,0,0,0,0,0,0,0,3,3,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga175 : Every [a617] := block [7,0,6,7,0,6,6,0,5,0,4,4,0,0,0,3,0,0,0,4,2,4,0,4,0,0,0,0,3,0,0,0,0,0,4,0,0,6,6,5,4,5,0,0,6,0,0,0,0,0,0,0,6,6,0,0,6,0,0,0,6,4,0,4,0,0,3,0,0,0,0,3,0,0,0,0,0,0,4,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha611 : Safe a611 := split a611 (join ga174 ga175) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga176 : Every [a618,a619,a620] := block [0,0,5,0,5,0,5,0,0,0,0,0] _ (by decide +kernel)
-#print axioms ga176
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha608 : Safe a608 := split a608 (join ga173 (join (singleton ha611) ga176)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga177 : Every [a621,a622,a623,a624] := block [5,7,0,0,0,0,0,0,0,3,3,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha607 : Safe a607 := split a607 (join (singleton ha608) ga177) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga178 : Every [a625] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga179 : Every [a627,a628] := block [6,6,0,0,0,7,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga180 : Every [a629] := block [6,8,0,0,8,7,5,0,5,0,0,0,0,0,0,6,0,4,5,5,4,0,3,0,0,0,0,0,0,0,0,0,0,4,0,3,6,0,0,0,6,4,4,0,0,0,4,3,0,0,0,0,5,3,3,0,3,2,0,0,5,4,0,3,0,0,0,0,0,6,0,0,4,3,3,0,0,4,3,2,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha626 : Safe a626 := split a626 (join ga179 ga180) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga181 : Every [a630] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga182 : Every [a632,a633] := block [7,0,7,0,8,0,0,7,7,5,5,4,4,0,0,0,0,0,0,0,0,6,3,0,4,3,0,0,0,0,0,0,0,0,5,4,3,0,0,0,0,0,0,0,5,3,0,0,3,0,0,6,0,0,7,6,0,5,4,3,3,0,0,0,0,0,0,0,0,5,4,0,0,0,0,0,0,0,6,0,0,6,0,0,5,0,0,0,4,3,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga183 : Every [a634,a635] := block [5,0,0,5,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha631 : Safe a631 := split a631 (join ga182 ga183) (by decide +kernel)
-#print axioms ha631
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha605 : Safe a605 := split a605 (join ga172 (join (singleton ha607) (join ga178 (join (singleton ha626) (join ga181 (singleton ha631)))))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga184 : Every [a636,a637,a638,a639,a640] := block [0,7,0,0,5,0,0,4,0,0,0,6,5,4,0,0,0,0,0,5,5,0,6,6,4,0,0,3,0,0,0,0,0,4,0,3,3,0,4,0,0,0,4,0,5,4,4,4,0,0,0,0,0,3,0,0,5,0,0,0,0,6,0,0,0,0] _ (by decide +kernel)
-#print axioms ga184
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha604 : Safe a604 := split a604 (join (singleton ha605) ga184) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga185 : Every [a641,a642,a643] := block [0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha602 : Safe a602 := split a602 (join ga171 (join (singleton ha604) ga185)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga186 : Every [a644,a645] := block [0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha601 : Safe a601 := split a601 (join (singleton ha602) ga186) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha598 : Safe a598 := split a598 (join ga170 (singleton ha601)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga187 : Every [a646] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha575 : Safe a575 := split a575 (join ga163 (join (singleton ha577) (join (singleton ha598) ga187))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga188 : Every [a650] := block [5,0,5,0,5,0,0,0,0,3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga189 : Every [a653] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga190 : Every [a655,a656] := block [7,0,8,0,0,6,6,0,0,0,0,0,0,0,0,6,5,0,0,0,0,6,5,4,0,0,3,0,0,0,4,4,3,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga191 : Every [a657,a658,a659,a660] := block [8,8,6,3,0,5,0,0,0,3,4,0,0,0,5,4,3,0,0,3,2,0,3,2,4,3,3,0,0,3,0,0,0,7,4,4,2,0,0,6,3,0,4,5,0,0,0,0,2,0,3,0,4,2,2,0,0,5,4,0,0,0,0,0,5,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha654 : Safe a654 := split a654 (join ga190 ga191) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga192 : Every [a661,a662] := block [0,0] _ (by decide +kernel)
-#print axioms ga192
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga193 : Every [a664,a665,a666,a667,a668] := block [6,0,7,5,0,0,0,0,0,5,5,0,4,0,0,0,0,0,0,0,0,0,8,7,6,4,0,0,6,0,0,0,5,0,0,0,3,5,0,0,0,0,5,4,3,0,0,3,2,0,4,3,3,0,0,3,0,0,0,0,7,5,0,5,4,3,0,0,2,0,0,0,4,0,0,5,2,2,3,5,0,0,4,3,0,3,3,0,0,0,0,5,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha663 : Safe a663 := split a663 ga193 (by decide +kernel)
-#print axioms ha663
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha652 : Safe a652 := split a652 (join ga189 (join (singleton ha654) (join ga192 (singleton ha663)))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga194 : Every [a669,a670,a671] := block [5,0,0,0,0,5,0,5,4,0,0,0,5,3,2,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha651 : Safe a651 := split a651 (join (singleton ha652) ga194) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga195 : Every [a672,a673,a674,a675] := block [4,4,0,4,0,4,0,0,0,6,7,5,0,0,0,5,0,5,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,7,0,0,0,0,6,0,0,0,0,0,6,7,0,0,0,0,7,4,0,5,0,0,0,4,0,2,0,5,5,5,0,4,0,0,0,3,0,0,0,0,0,0,0,6,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha649 : Safe a649 := split a649 (join ga188 (join (singleton ha651) ga195)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga196 : Every [a676,a677,a678,a679,a680] := block [0,6,0,5,0,4,0,3,4,0,4,4,0,0,0,3,0,0,0,6,0,5,4,0,0,2,0,4,0,3,0,0,6,4,0,0,6,4,0,0,5,5,0,0,0,3,0,4,0,0,0,4,5,0,5,0,4,0,4,3,4,0,0,0,0,0,0,4,4,0,0,4,4,0,4,0,0,0,0,4,0,3,3,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha648 : Safe a648 := split a648 (join (singleton ha649) ga196) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga197 : Every [a681] := block [0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha647 : Safe a647 := split a647 (join (singleton ha648) ga197) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga198 : Every [a682,a683] := block [4,0,4,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha573 : Safe a573 := split a573 (join ga162 (join (singleton ha575) (join (singleton ha647) ga198))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga199 : Every [a684] := block [5,0,2,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga200 : Every [a686] := block [0] _ (by decide +kernel)
-#print axioms ga200
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga201 : Every [a688,a689] := block [6,0,0,0,0,5,0,4,5,0,0,7,0,0,0,8,7,0,0,0,0,0,0,0,0,0,8,7,5,5,0,0,4,0,3,0,0,5,0,0,0,4,3,4,3,0,0,2,5,3,0,0,6,6,0,0,0,0,0,0,0,5,5,0,0,4,0,0,0,0,3,0,0,5,0,4,3,0,0,0,4,4,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga202 : Every [a691,a692,a693] := block [7,0,0,0,0,5,0,0,0,5,6,0,0,6,0,0,0,0,7,0,0,0,0,6,5,0,4,0,0,0,0,0,0,5,0,5,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga203 : Every [a694,a695] := block [6,7,0,6,5,0,0,4,0,0,6,6,4,5,0,4,0,0,0,0,5,4,5,0,0,0,0,0,3,4,0,0,0,4,0,4,0,0,0,4,0,0,5,0,4,3,2,3,4,0,0,0,0,0,0,0,10,0,0,0,0,4,0,4,0,0,0,6,7,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha690 : Safe a690 := split a690 (join ga202 ga203) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga204 : Every [a696,a697,a698,a699] := block [0,0,5,7,0,0,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha687 : Safe a687 := split a687 (join ga201 (join (singleton ha690) ga204)) (by decide +kernel)
-#print axioms ha687
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga205 : Every [a700,a701,a702,a703,a704,a705] := block [0,0,0,7,5,0,0,0,4,0,0,5,4,0,0,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha685 : Safe a685 := split a685 (join ga200 (join (singleton ha687) ga205)) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga206 : Every [a706,a707,a708] := block [0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha448 : Safe a448 := split a448 (join ga132 (join (singleton ha450) (join ga161 (join (singleton ha573) (join ga199 (join (singleton ha685) ga206)))))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga207 : Every [a709,a710,a711,a712] := block [8,0,0,6,0,5,0,3,3,0,4,3,0,3,6,0,0,0,0,0,0,6,0,0,0,0,0,0,0,7,0,5,4,0,0,0,4,4,0,4,0,4,0,0,0,0,0,5,0,4,0,0,0,5,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga208 : Every [a714,a715,a716,a717] := block [0,5,0,0,4,0,0,0,6,4,5,0,5,0,0,0,6,0,6,0,0,0,0,0,0,3,0,2,4,4,0,0,0,3,0] _ (by decide +kernel)
-#print axioms ga208
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga209 : Every [a718,a719] := block [5,4,0,0,5,5,5,0,0,0,0,7,0,7,5,5,0,0,5,0,0,0,0,4,3,0,0,0,5,0,0,0,4,4,0,0,2,3,0,0,6,0,0,5,5,0,0,4,0,0,0,0,0,0,0,5,5,0,0,4,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha713 : Safe a713 := split a713 (join ga208 ga209) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga210 : Every [a720,a721,a722,a723] := block [6,0,6,6,0,0,5,0,0,0,0,0,0,0,5,0,4,4,0,0,0,0,0,0,5,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha447 : Safe a447 := split a447 (join (singleton ha448) (join ga207 (join (singleton ha713) ga210))) (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ga211 : Every [a724,a725,a726,a727] := block [5,3,0,0,0,0,0,0] _ (by decide +kernel)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha0 : Safe a0 := split a0 (join (singleton ha1) (join ga18 (join (singleton ha65) (join (singleton ha405) (join ga129 (join (singleton ha441) (join (singleton ha447) ga211))))))) (by decide +kernel)
-theorem no383_initial_absent : ¬ Counterexample a0 := ha0
-#print axioms no383_initial_absent
 
+
+
+
+/-- Zero occupies one bit. All other opcodes occupy a tag bit and five data bits.
+    The explicit count preserves trailing zero opcodes. -/
+private def decodeOpcodes : ℕ → ℕ → List ℕ
+  | 0, _ => []
+  | n + 1, data =>
+    if data % 2 = 0 then 0 :: decodeOpcodes n (data / 2)
+    else (data / 2 % 32) :: decodeOpcodes n (data / 64)
+
+/-- Compact notation for a proposed child state. Each split checks the whole
+    ordered list of children against the actual state transition. -/
+private def child (s : State) (r a : ℕ) : State :=
+  ⟨r :: removeCost ((r+1) / 2^a) s.tokens, s.exponent+a, r+1⟩
+
+
+/-- The low six bits record the dyadic exponent. The remaining bits record the
+    candidate prime. A split accepts this proposed vector only when the actual
+    child function returns precisely these states in this order. -/
+private def childVector (s : State) (entries : List ℕ) : List State :=
+  entries.map (fun x => child s (x/64) (x%64))
+
+private def siblings (xs : List State) (offset count : ℕ) : List State :=
+  (xs.drop offset).take count
+
+/-- Each slice supplies its own kernel decision at the concrete application.
+    Taking the slice from a named child vector avoids recomputing successors. -/
+private theorem verifyGroup (xs : List State) (offset count size data : ℕ)
+    (checked : checkPlan L0 L1 B (decodeOpcodes size data) (siblings xs offset count) = true :=
+      by decide +kernel) : Every (siblings xs offset count) :=
+  block _ _ checked
+
+private theorem verifySplit (s : State) {xs : List State} (covered : Every xs)
+    (checked : B s = some xs := by decide +kernel) : Safe s :=
+  split s covered checked
+
+private def b0 : State := with281Initial
+private def cb0 := childVector b0 [524237,71874,63429,253895,503873,393163,215746,48705,97474,47555,95172,73671,285636,55237,442312,438849,214210]
+private def b2 := child b0 1123 2
+private def cb2 := childVector b2 [524237,253895,503873,393163,761799,1170372,285636,442312,438849,1755587,214210,1714117,431169,1724867]
+private def b15 := child b2 3967 7
+private def cb15 := childVector b15 [524237,393163,3121095,1170372,442312,1769418,438849,1755587,431169,1724867,2587330,507713,1523265]
+private def b68 := child b15 6143 11
+private def cb68 := childVector b68 [524237,3121095,4718541,1170372,431169,1724867,2587330,507713,1523265,1572546,2358849]
+private def b69 := child b68 8191 13
+private def cb69 := childVector b69 [8388561,3121095,12484553,4718541,18874319,9199559,1724867,2587330,8124357,1523265,9139906,1572546,2358849,7076673,16775109,12581315]
+private def b106 := child b69 48767 7
+private def cb106 := childVector b106 [8388561,33554387,9199559,8124357,16775109,12581315,18726465]
+private def b107 := child b106 131071 17
+private def cb107 := childVector b107 [33554387,50331602,9199559,16775109,67100615,12581315,18726465]
+private def b114 := child b107 143743 7
+private def cb114 := childVector b114 [33554387,50331602,129990601,100646856,150970311,16775109,67100615,12581315,18726465,73596355]
+private def b115 := child b114 524287 19
+private def cb115 := childVector b115 [50331602,129990601,100646856,150970311,67100615,199749574,73596355,67108673,201326145]
+private def b116 := child b115 786431 18
+private def cb116 := childVector b116 [129990601,100646856,67100615,199749574,268433349,73596355,67108673]
+private def b119 := child b116 1048447 7
+private def cb119 := childVector b119 [129990601,100646856,199749574,268433349,73596355,67108673,134201153]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb119 : Safe b119 := verifySplit b119 (join (verifyGroup cb119 0 5 36 31775118252472560) (verifyGroup cb119 5 2 85 144862295650115120732068180272280032156453078001746089822493189777))
+#print axioms hb119
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb116 : Safe b116 := verifySplit b116 (join (verifyGroup cb116 0 2 2 0) (join (singleton hb119) (verifyGroup cb116 3 4 9 120)))
+private def b253 := child b115 1048447 7
+private def cb253 := childVector b253 [129990601,100646856,150970311,199749574,268433349,73596355,67108673,201326145,134201153]
+private def b307 := child b253 1048573 1
+private def cb307 := childVector b307 [129990601,100646856,150970311,199749574,299624389,268433349,73596355,134201153]
+private def b353 := child b307 1149943 3
+private def cb353 := childVector b353 [129990601,100646856,150970311,199749574,299624389,268433349,134201153,402603585,402651969,441578049]
+private def b376 := child b353 1572607 8
+private def cb376 := childVector b376 [129990601,199749574,299624389,268433349,134201153,402603585,402651969,588770755,441578049,603881025]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb376 : Safe b376 := verifySplit b376 (verifyGroup cb376 0 10 96 170274574148526851503318681792149535043163351)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb353 : Safe b353 := verifySplit b353 (join (verifyGroup cb353 0 1 22 1985559) (join (singleton hb376) (verifyGroup cb353 2 8 15 304)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb307 : Safe b307 := verifySplit b307 (join (verifyGroup cb307 0 6 45 4323474354726781971) (join (singleton hb353) (verifyGroup cb307 7 1 6 15)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb253 : Safe b253 := verifySplit b253 (join (verifyGroup cb253 0 6 53 17708917137391987523618) (join (singleton hb307) (verifyGroup cb253 7 2 2 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb115 : Safe b115 := verifySplit b115 (join (singleton hb116) (join (verifyGroup cb115 1 3 3 0) (join (singleton hb253) (verifyGroup cb115 5 4 36 1072169879740450))))
+private def b536 := child b114 262111 5
+private def cb536 := childVector b536 [33554387,50331602,129990601,100646856,150970311,199749574,18726465,299624389,268433349,73596355,33550145]
+private def b537 := child b536 524287 19
+private def cb537 := childVector b537 [50331602,129990601,100646856,150970311,199749574,299624389,268433349,73596355,441578436,67108673,201326145]
+private def b587 := child b537 1572607 8
+private def cb587 := childVector b587 [129990601,199749574,299624389,268433349,441578436,1073739717,201326145,603881025]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb587 : Safe b587 := verifySplit b587 (join (verifyGroup cb587 0 3 91 625953900186748736156119798831133115102736281457225526999877787453810054229) (verifyGroup cb587 3 5 10 15))
+private def b700 := child b537 1149943 3
+private def cb700 := childVector b700 [129990601,1559887819,100646856,1610350540,150970311,199749574,299624389,268433349,1073739717,201326145,588770755,441578049]
+private def b701 := child b700 2031103 9
+private def cb701 := childVector b701 [1610350540,6441402318,4294934473,6441639879,1073739717,588770755,441578049,1039924675]
+private def b719 := child b701 9199543 3
+private def cb719 := childVector b719 [1610350540,6441402318,4294934473,6441639879,1073739717,1039924675,3532624449,14130497987]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb719 : Safe b719 := verifySplit b719 (join (verifyGroup cb719 0 5 83 91395990046797379804539774604672289403590540218743229289334673) (verifyGroup cb719 5 3 48 36381617218705725822642659755820117))
+#print axioms hb719
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb701 : Safe b701 := verifySplit b701 (join (verifyGroup cb701 0 5 17 76969993) (join (singleton hb719) (verifyGroup cb701 6 2 42 110953700724851228331383747021)))
+private def b910 := child b700 3121087 6
+private def cb910 := childVector b910 [1559887819,1610350540,268433349,1073739717,201326145,588770755,441578049]
+private def b913 := child b910 4194271 5
+private def cb913 := childVector b913 [1559887819,1610350540,6441402318,6441639879,1073739717,588770755,4793989571,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb913 : Safe b913 := verifySplit b913 (join (verifyGroup cb913 0 5 70 210607347194339548830443338212914929742098489946701) (verifyGroup cb913 5 3 40 871786069874513489094653323415))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb910 : Safe b910 := verifySplit b910 (join (verifyGroup cb910 0 2 2 0) (join (singleton hb913) (verifyGroup cb910 3 4 37 557728911500402412809)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb700 : Safe b700 := verifySplit b700 (join (singleton hb701) (join (verifyGroup cb700 1 4 17 30937547674) (join (singleton hb910) (verifyGroup cb700 6 6 80 17268992157667018302291757318404540536889512308904311987750))))
+private def b1142 := child b537 1048573 1
+private def cb1142 := childVector b1142 [129990601,1559887819,1610350540,150970311,199749574,299624389,268433349,441578436,402651969]
+private def b1192 := child b1142 3121087 6
+private def cb1192 := childVector b1192 [1559887819,1610350540,268433349,4294934473,441578436,402651969]
+private def b1197 := child b1192 4194271 5
+private def cb1197 := childVector b1197 [1559887819,1610350540,6441402318,6441639879,4793989571,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1197 : Safe b1197 := verifySplit b1197 (join (verifyGroup cb1197 0 5 20 1658931678985) (verifyGroup cb1197 5 1 78 7605886148566456026230180033829774826242421568118379812207383038359))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1192 : Safe b1192 := verifySplit b1192 (join (verifyGroup cb1192 0 2 4 18) (join (singleton hb1197) (verifyGroup cb1192 3 3 3 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1142 : Safe b1142 := verifySplit b1142 (join (verifyGroup cb1142 0 4 49 1191046455047721343479458421991033311823) (join (singleton hb1192) (verifyGroup cb1142 5 4 22 9818085922)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb537 : Safe b537 := verifySplit b537 (join (verifyGroup cb537 0 2 49 527352016458192218005052692964749) (join (singleton hb587) (join (verifyGroup cb537 3 4 11 2360470) (join (singleton hb700) (join (verifyGroup cb537 8 1 1 0) (join (singleton hb1142) (verifyGroup cb537 10 1 1 0)))))))
+#print axioms hb537
+private def b1410 := child b536 524221 1
+private def cb1410 := childVector b1410 [50331602,129990601,100646856,150970311,199749574,299624389,268433349,73596355,441578436]
+private def b1497 := child b1410 1149943 3
+private def cb1497 := childVector b1497 [129990601,1559887819,100646856,1610350540,150970311,199749574,299624389,268433349,588770755,441578049]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1497 : Safe b1497 := verifySplit b1497 (join (verifyGroup cb1497 0 5 74 734414801795053032339609600918593534744353680420236443836989903) (verifyGroup cb1497 5 5 82 3704595677034683482315931581463577781534389728723874075311821071))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1410 : Safe b1410 := verifySplit b1410 (join (verifyGroup cb1410 0 7 86 127410120478687990589437947046131865800923157996020737100901474735096915337) (join (singleton hb1497) (verifyGroup cb1410 8 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb536 : Safe b536 := verifySplit b536 (join (singleton hb537) (join (verifyGroup cb536 1 9 88 9929260800867439477136705080234418411437026093906959) (singleton hb1410)))
+private def b1747 := child b114 292601 1
+private def cb1747 := childVector b1747 [33554387,129990601,100646856,67100615,73596355]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1747 : Safe b1747 := verifySplit b1747 (join (verifyGroup cb1747 0 3 91 693747988727312987260618084845431527246089781913943782900620630807532305) (verifyGroup cb1747 3 2 27 723862569163279))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb114 : Safe b114 := verifySplit b114 (join (singleton hb115) (join (verifyGroup cb114 1 4 4 0) (join (singleton hb536) (join (verifyGroup cb114 6 2 92 648543174681001535888074487569469796449985504436728141689318576396303) (join (singleton hb1747) (verifyGroup cb114 9 1 1 0))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb107 : Safe b107 := verifySplit b107 (join (verifyGroup cb107 0 2 6 13) (join (singleton hb114) (verifyGroup cb107 3 4 42 276856395007895012305)))
+private def b1948 := child b106 126943 5
+private def cb1948 := childVector b1948 [8388561,33554387,50331602,9199559,16775109,67100615,12581315,18726465]
+private def b1949 := child b1948 131071 17
+private def cb1949 := childVector b1949 [33554387,50331602,110395337,100646856,150970311,16775109,67100615,12581315,18726465]
+private def b1950 := child b1949 524287 19
+private def cb1950 := childVector b1950 [50331602,110395337,100646856,150970311,67100615,199749574,268433349,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1950 : Safe b1950 := verifySplit b1950 (join (verifyGroup cb1950 0 4 50 4867832990336278104209962603472783) (verifyGroup cb1950 4 5 92 1382290697118486404977052281154656399279885912471))
+private def b2097 := child b1949 262111 5
+private def cb2097 := childVector b2097 [33554387,50331602,110395337,100646856,150970311,199749574,299624389,268433349,33550145]
+private def b2098 := child b2097 524287 19
+private def cb2098 := childVector b2098 [110395337,1766326221,100646856,1610350540,150970311,199749574,299624389,1039916999,268433349,1073739717,201326145]
+private def b2110 := child b2098 1572607 8
+private def cb2110 := childVector b2110 [137438953439,37681627091,42059781826,84119563715,266218766287,113030650689,51539509193,206158036939,154593558473,226052820545]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2110 : Safe b2110 := verifySplit b2110 (join (verifyGroup cb2110 0 2 93 148398568840898452343792708334548158724346028794499658961142984950351) (verifyGroup cb2110 2 8 67 292607476168161364168795804159926619938865559867318859))
+#print axioms hb2110
+private def b2278 := child b2098 3121087 6
+private def cb2278 := childVector b2278 [1766326221,1610350540,1039916999,3119751111,268433349,1073739717]
+private def b2308 := child b2278 4194271 5
+private def cb2308 := childVector b2308 [1766326221,7065305039,1610350540,6441402318,5298116290,1039916999,3119751111,6441639879,1073739717,4793989571,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2308 : Safe b2308 := verifySplit b2308 (join (verifyGroup cb2308 0 5 80 17289648039936792444993031144835554094298393816794820431117) (join (verifyGroup cb2308 5 3 33 1309428738519483285) (verifyGroup cb2308 8 3 86 81119055557396922044432652437250751698249968815186861616646489097111)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2278 : Safe b2278 := verifySplit b2278 (join (verifyGroup cb2278 0 4 29 294877805590) (join (singleton hb2308) (verifyGroup cb2278 5 1 10 1679)))
+private def b2524 := child b2098 4194271 5
+private def cb2524 := childVector b2524 [1766326221,1610350540,299624389,1039916999,3119751111,1073739717,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2524 : Safe b2524 := verifySplit b2524 (verifyGroup cb2524 0 7 96 24673025447634485222079363288429474118358892347388842426794399146527768030121434684)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2098 : Safe b2098 := verifySplit b2098 (join (verifyGroup cb2098 0 2 11 90701) (join (singleton hb2110) (join (verifyGroup cb2098 3 2 7 1174) (join (singleton hb2278) (join (verifyGroup cb2098 6 2 6 13) (join (singleton hb2524) (verifyGroup cb2098 9 2 45 916122894047689004741796973238394390)))))))
+private def b2690 := child b2097 524221 1
+private def cb2690 := childVector b2690 [110395337,1766326221,100646856,1610350540,150970311,199749574,299624389,1039916999,268433349]
+private def b2753 := child b2690 3121087 6
+private def cb2753 := childVector b2753 [1766326221,1610350540,1039916999,3119751111,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2753 : Safe b2753 := verifySplit b2753 (join (verifyGroup cb2753 0 4 10 5676) (verifyGroup cb2753 4 1 96 2801739170543964987062692717472937140565594383081975574514573247628853124481879))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2690 : Safe b2690 := verifySplit b2690 (join (verifyGroup cb2690 0 5 62 211014306461034148115569464992339922972339049947725) (join (singleton hb2753) (verifyGroup cb2690 6 3 39 223357818365135134204253351197707)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2097 : Safe b2097 := verifySplit b2097 (join (singleton hb2098) (join (verifyGroup cb2097 1 7 24 320233001226955) (singleton hb2690)))
+private def b2934 := child b1949 292601 1
+private def cb2934 := childVector b2934 [33554387,100646856,67100615,268433349]
+private def b2935 := child b2934 524287 19
+private def cb2935 := childVector b2935 [100646856,67100615,1039916999,268433349,67108673,1073739717]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2935 : Safe b2935 := verifySplit b2935 (verifyGroup cb2935 0 6 96 19856525162457880105707829963478908523476618577444172644170054301846726368095117059467)
+#print axioms hb2935
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2934 : Safe b2934 := verifySplit b2934 (join (singleton hb2935) (verifyGroup cb2934 1 3 8 1174))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1949 : Safe b1949 := verifySplit b1949 (join (singleton hb1950) (join (verifyGroup cb1949 1 4 4 0) (join (singleton hb2097) (join (verifyGroup cb1949 6 2 35 213605335613964149631641615) (singleton hb2934)))))
+private def b3045 := child b1948 143743 7
+private def cb3045 := childVector b3045 [33554387,50331602,100646856,16775109,67100615,12581315,18726465,73596355]
+private def b3046 := child b3045 524287 19
+private def cb3046 := childVector b3046 [50331602,100646856,150970311,67100615,199749574,73596355,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3046 : Safe b3046 := verifySplit b3046 (join (verifyGroup cb3046 0 3 35 453407150197742166706063) (verifyGroup cb3046 3 5 93 16373965916329204412910875351995050303976552792915))
+private def b3177 := child b3045 262111 5
+private def cb3177 := childVector b3177 [33554387,50331602,100646856,150970311,199749574,299624389,73596355,33550145]
+private def b3178 := child b3177 524287 19
+private def cb3178 := childVector b3178 [50331602,100646856,150970311,199749574,299624389,73596355,441578436,67108673,201326145]
+private def b3208 := child b3178 1149943 3
+private def cb3208 := childVector b3208 [1610350540,150970311,199749574,299624389,1039916999,1073739717,201326145,588770755,441578049]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3208 : Safe b3208 := verifySplit b3208 (join (verifyGroup cb3208 0 3 81 445575750429108462808374630899732066933834884803891221774) (verifyGroup cb3208 3 6 74 8637977576090633763186653417523713429347451489361349232015))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3178 : Safe b3178 := verifySplit b3178 (join (verifyGroup cb3178 0 5 29 3747034713386406665) (join (singleton hb3208) (verifyGroup cb3178 6 3 36 271482666036314555455524646)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3177 : Safe b3177 := verifySplit b3177 (join (singleton hb3178) (join (verifyGroup cb3177 1 6 28 475695185491315467) (verifyGroup cb3177 7 1 77 1821935708003216983178166459458558653669972444958061571064403)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3045 : Safe b3045 := verifySplit b3045 (join (singleton hb3046) (join (verifyGroup cb3045 1 2 2 0) (join (singleton hb3177) (verifyGroup cb3045 4 4 54 3931206738521924182799402419148672057449944003))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb1948 : Safe b1948 := verifySplit b1948 (join (singleton hb1949) (join (verifyGroup cb1948 1 2 5 11) (join (singleton hb3045) (verifyGroup cb1948 4 4 26 8358309790541))))
+#print axioms hb1948
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb106 : Safe b106 := verifySplit b106 (join (singleton hb107) (join (verifyGroup cb106 1 2 39 1269369983306710818338) (join (singleton hb1948) (verifyGroup cb106 4 3 7 13))))
+private def b3593 := child b69 73727 13
+private def cb3593 := childVector b3593 [8388561,33554387,9199559,8124357,16775109]
+private def b3612 := child b3593 126943 5
+private def cb3612 := childVector b3612 [8388561,33554387,9199559,16775109]
+private def b3613 := child b3612 131071 17
+private def cb3613 := childVector b3613 [33554387,9199559,73021891,16775109,67100615]
+private def b3615 := child b3613 143743 7
+private def cb3615 := childVector b3615 [33554387,100646856,16775109,67100615,73596355]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3615 : Safe b3615 := verifySplit b3615 (join (verifyGroup cb3615 0 2 59 7327629456598965950253855281193292049) (verifyGroup cb3615 2 3 67 18560517059830401173219139525982734071323796561))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3613 : Safe b3613 := verifySplit b3613 (join (verifyGroup cb3613 0 1 1 0) (join (singleton hb3615) (verifyGroup cb3613 2 3 14 863258)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3612 : Safe b3612 := verifySplit b3612 (join (singleton hb3613) (verifyGroup cb3612 1 3 10 396566))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3593 : Safe b3593 := verifySplit b3593 (join (verifyGroup cb3593 0 3 18 13195859412619) (join (singleton hb3612) (verifyGroup cb3593 4 1 1 0)))
+private def b3773 := child b69 26951 3
+private def cb3773 := childVector b3773 [33554387,50331602,12484553,49938379,129990601,193462593,100646856,150970311,16775109,67100615,12581315,41396675,82793412]
+private def b3774 := child b3773 524287 19
+private def cb3774 := childVector b3774 [50331602,49938379,129990601,193462593,100646856,199721154,150970311,67100615,41396675,82793412,331173830,67108673,201326145]
+private def b3895 := child b3774 1048447 7
+private def cb3895 := childVector b3895 [129990601,193462593,100646856,199721154,150970311,82793412,331173830,67108673,201326145,134201153,402603585]
+private def b3965 := child b3895 1048573 1
+private def cb3965 := childVector b3965 [129990601,193462593,100646856,199721154,150970311,599163586,82793412,331173830,134201153,402603585,402651969]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3965 : Safe b3965 := verifySplit b3965 (join (verifyGroup cb3965 0 6 89 4745902137765918640068607164586539717978456598089629282421425161438039) (verifyGroup cb3965 6 5 34 5200632872138097359))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3895 : Safe b3895 := verifySplit b3895 (join (verifyGroup cb3895 0 7 69 19562249339521592535314439992191105294039059) (join (singleton hb3965) (verifyGroup cb3895 8 3 8 30)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3774 : Safe b3774 := verifySplit b3774 (join (verifyGroup cb3774 0 1 78 45019853627583646453804321387605922933414257849418940735951) (join (verifyGroup cb3774 1 6 42 5833369621632917645515435494669) (join (singleton hb3895) (verifyGroup cb3774 8 5 81 11699949557687523895522938676519960815193155275939234097593377231))))
+#print axioms hb3774
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb3773 : Safe b3773 := verifySplit b3773 (join (singleton hb3774) (join (verifyGroup cb3773 1 11 96 1404658020697672591381464957183710990586440669878138907961439558310413) (verifyGroup cb3773 12 1 1 0)))
+private def b4275 := child b69 40427 2
+private def cb4275 := childVector b4275 [8388561,33554387,8124357,16775109,41397188]
+private def b4276 := child b4275 131071 17
+private def cb4276 := childVector b4276 [33554387,100646856,16775109,67100615,41397188]
+private def b4288 := child b4276 262111 5
+private def cb4288 := childVector b4288 [33554387,129990601,100646856,41397188,33550145]
+private def b4318 := child b4288 524221 1
+private def cb4318 := childVector b4318 [33554387,129990601,100646856,199721154,41397188]
+private def b4319 := child b4318 524287 19
+private def cb4319 := childVector b4319 [129990601,100646856,199721154,41397188,268433349,67108673]
+private def b4325 := child b4319 646831 4
+private def cb4325 := childVector b4325 [129990601,1031800773,100646856,199721154,268433349,1073739717,1324709829]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4325 : Safe b4325 := verifySplit b4325 (join (verifyGroup cb4325 0 2 89 12637819627467516481530101856571438441462026027110022262407942027024565967986312527022617863317) (verifyGroup cb4325 2 5 33 29981054259084501969))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4319 : Safe b4319 := verifySplit b4319 (join (verifyGroup cb4319 0 3 5 18) (join (singleton hb4325) (verifyGroup cb4319 4 2 17 61660476409242)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4318 : Safe b4318 := verifySplit b4318 (join (singleton hb4319) (verifyGroup cb4318 1 4 8 104))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4288 : Safe b4288 := verifySplit b4288 (join (verifyGroup cb4288 0 4 29 393153025154577) (singleton hb4318))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4276 : Safe b4276 := verifySplit b4276 (join (verifyGroup cb4276 0 2 11 6671) (join (singleton hb4288) (verifyGroup cb4276 3 2 2 0)))
+private def b4476 := child b4275 126943 5
+private def cb4476 := childVector b4476 [8388561,33554387,16775109,67100615,41397188]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4476 : Safe b4476 := verifySplit b4476 (join (verifyGroup cb4476 0 1 96 350731411044816553231810311917715603757798494987558018081951700928610473041) (verifyGroup cb4476 1 4 35 10888762674145882748801859))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4275 : Safe b4275 := verifySplit b4275 (join (singleton hb4276) (join (verifyGroup cb4275 1 1 1 0) (join (singleton hb4476) (verifyGroup cb4275 3 2 2 3))))
+#print axioms hb4275
+private def b4726 := child b69 24571 2
+private def cb4726 := childVector b4726 [50331602,49938379,299630540,73021891,110395337,438131652,164299329,129990601,193462593,570232385,67100615,50321349,399426113,301928390,603856839,113223107]
+private def b4822 := child b4726 1048447 7
+private def cb4822 := childVector b4822 [1207959509,299630540,110395337,438131652,164299329,129990601,1031800773,1559887819,193462593,570232385,399426113,301928390,603856839,113223107,134201153,402603585]
+private def b4847 := child b4822 2031103 9
+private def cb4847 := childVector b4847 [3196059601,1207959509,299630540,1766326221,438131652,1752526790,3505053639,399426113,301928390,603856839,1811570631,402603585,1039924675]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4847 : Safe b4847 := verifySplit b4847 (join (verifyGroup cb4847 0 11 90 5764050666223925797699735839403401894216529702374443420418986060467303686179086) (verifyGroup cb4847 11 2 40 5739748360791719897908577043347))
+private def b5014 := child b4822 2096893 1
+private def cb5014 := childVector b5014 [3196059601,1207959509,299630540,1766326221,438131652,1752526790,3505053639,1031800773,1559887819,570232385,399426113,301928390,603856839,1811570631,805206849,2415620673]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5014 : Safe b5014 := verifySplit b5014 (join (verifyGroup cb5014 0 12 86 3174320386268167477825084834475113524591851414253368815886934806582482274574) (verifyGroup cb5014 12 4 33 8709221444375857141241763861))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4822 : Safe b4822 := verifySplit b4822 (join (verifyGroup cb4822 0 5 24 17116835793243458530383420) (join (singleton hb4847) (join (verifyGroup cb4822 6 8 36 195586335674193067023142460) (join (singleton hb5014) (verifyGroup cb4822 15 1 8 19)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb4726 : Safe b4726 := verifySplit b4726 (join (verifyGroup cb4726 0 10 95 1018173231027706412311750652479902621740810848527248504824907566358781761055) (join (singleton hb4822) (verifyGroup cb4726 11 5 41 69059904770965455564538783)))
+private def b5183 := child b69 36857 1
+private def cb5183 := childVector b5183 [8388561,33554387,50331602,12484553,49938379,9199559,8124357,16775109,67100615,12581315,37741508,28306114]
+private def b5184 := child b5183 131071 17
+private def cb5184 := childVector b5184 [33554387,50331602,12484553,49938379,9199559,73021891,110395337,129990601,16775109,67100615,12581315,37741508,28306114]
+private def b5185 := child b5184 524287 19
+private def cb5185 := childVector b5185 [50331602,49938379,73021891,110395337,129990601,193462593,67100615,37741508,67108673,201326145]
+private def b5245 := child b5185 589711 4
+private def cb5245 := childVector b5245 [50331602,49938379,73021891,110395337,129990601,193462593,67100615,268433349,67108673,201326145,75482945]
+private def b5246 := child b5245 786431 18
+private def cb5246 := childVector b5246 [73021891,129990601,67100615,268433349,67108673,75482945]
+private def b5266 := child b5246 1048447 7
+private def cb5266 := childVector b5266 [73021891,129990601,570232385,268433349,67108673,75482945,134201153]
+private def b5383 := child b5266 1179421 1
+private def cb5383 := childVector b5383 [129990601,1031800773,570232385,268433349,1073739717,134201153,150965825]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5383 : Safe b5383 := verifySplit b5383 (join (verifyGroup cb5383 0 5 54 239562167553168490225826410387212611916625) (verifyGroup cb5383 5 2 80 47002552103125689872679493188636687192033344022551550060200677139))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5266 : Safe b5266 := verifySplit b5266 (join (verifyGroup cb5266 0 4 32 6595360303740153803471) (join (verifyGroup cb5266 4 1 84 1064687349580847591215524231754468254626299571384243578567357928143) (join (singleton hb5383) (verifyGroup cb5266 6 1 3 9))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5246 : Safe b5246 := verifySplit b5246 (join (verifyGroup cb5246 0 2 19 484849175819) (join (singleton hb5266) (join (verifyGroup cb5246 3 2 92 1666610144091314068147243622299016878188094301027149331113356885062188020481164702) (verifyGroup cb5246 5 1 16 77315285581))))
+private def b5629 := child b5245 780287 11
+private def cb5629 := childVector b5629 [129990601,67100615,268433349,67108673,75482945]
+private def b5631 := child b5629 1048447 7
+private def cb5631 := childVector b5631 [129990601,570232385,268433349,67108673,75482945,134201153]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5631 : Safe b5631 := verifySplit b5631 (join (verifyGroup cb5631 0 4 24 1018940939486627209) (verifyGroup cb5631 4 2 94 807456996748109736025552827380716915868615290872784676054985826915871675345))
+#print axioms hb5631
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5629 : Safe b5629 := verifySplit b5629 (join (verifyGroup cb5629 0 1 1 0) (join (singleton hb5631) (verifyGroup cb5629 2 3 41 15576384380493244877028102845466)))
+private def b5810 := child b5245 1048447 7
+private def cb5810 := childVector b5810 [73021891,110395337,129990601,193462593,268433349,67108673,201326145,75482945,134201153,402603585]
+private def b5811 := child b5810 1140967 3
+private def cb5811 := childVector b5811 [129990601,268433349,201326145,75482945,134201153,402603585]
+private def b5825 := child b5811 1179421 1
+private def cb5825 := childVector b5825 [129990601,268433349,201326145,134201153,402603585,150965825]
+private def b5826 := child b5825 2031103 9
+private def cb5826 := childVector b5826 [268433349,1073739717,201326145,134201153,402603585,150965825,1039924675]
+private def b5834 := child b5826 2096893 1
+private def cb5834 := childVector b5834 [268433349,1073739717,201326145,1752525251,2415454149,1039924675,805206849]
+private def b5835 := child b5834 4194271 5
+private def cb5835 := childVector b5835 [1073739717,1752525251,2415454149,1039924675,805206849,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5835 : Safe b5835 := verifySplit b5835 (join (verifyGroup cb5835 0 3 39 50708234416704410823795098817101) (verifyGroup cb5835 3 3 67 324724134866264856547009878057169548033774384461))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5834 : Safe b5834 := verifySplit b5834 (join (singleton hb5835) (verifyGroup cb5834 1 6 28 824340626339109636873))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5826 : Safe b5826 := verifySplit b5826 (join (verifyGroup cb5826 0 3 7 13) (join (singleton hb5834) (verifyGroup cb5826 4 3 83 30571427492994715618902130860992129671283806855722399128271562320038)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5825 : Safe b5825 := verifySplit b5825 (join (singleton hb5826) (verifyGroup cb5825 1 5 70 40563294242633199475773754745897160163511681791197138695))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5811 : Safe b5811 := verifySplit b5811 (join (verifyGroup cb5811 0 3 13 183053) (join (singleton hb5825) (verifyGroup cb5811 4 2 4 9)))
+private def b6139 := child b5810 1048573 1
+private def cb6139 := childVector b6139 [73021891,110395337,438131652,129990601,193462593,570232385,268433349,75482945,134201153,402603585,402651969]
+private def b6229 := child b6139 1179421 1
+private def cb6229 := childVector b6229 [110395337,438131652,129990601,193462593,570232385,268433349,134201153,402603585,402651969,150965825]
+private def b6257 := child b6229 2031103 9
+private def cb6257 := childVector b6257 [438131652,268433349,134201153,402603585,402651969,150965825,1039924675]
+private def b6274 := child b6257 2096893 1
+private def cb6274 := childVector b6274 [3196059601,1766326221,438131652,1752526790,3505053639,268433349,4294934473,2130690113,402651969,2415454149,1039924675,805206849]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6274 : Safe b6274 := verifySplit b6274 (join (verifyGroup cb6274 0 11 91 7817466424990614429651181244943882635576576666267383212433222708) (verifyGroup cb6274 11 1 8 5645))
+private def b6376 := child b6257 2358841 1
+private def cb6376 := childVector b6376 [3196059601,1766326221,438131652,1752526790,3505053639,268433349,2130690113,402603585,402651969,1039924675,1207726531]
+private def b6382 := child b6376 4194271 5
+private def cb6382 := childVector b6382 [3196059601,1766326221,7065305039,1752526790,3505053639,1039924675,1207726531,2147466691]
+private def b6391 := child b6382 16248823 3
+private def cb6391 := childVector b6391 [3196059601,1766326221,7065305039,1752526790,3505053639,25766633415,2147466691]
+private def b6420 := child b6391 33554167 3
+private def cb6420 := childVector b6420 [137438953439,51136954325,37681627091,112161718220,25766633415,137438560203,68718933957,12884800065,51539200451]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6420 : Safe b6420 := verifySplit b6420 (join (verifyGroup cb6420 0 7 36 1624900297269014745156) (verifyGroup cb6420 7 2 66 3368947185634383130530199765564273580438225477894865))
+#print axioms hb6420
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6391 : Safe b6391 := verifySplit b6391 (join (verifyGroup cb6391 0 6 28 133039360850542571120519) (singleton hb6420))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6382 : Safe b6382 := verifySplit b6382 (join (verifyGroup cb6382 0 5 8 914) (join (singleton hb6391) (verifyGroup cb6382 6 2 37 2013550967950664157706707859)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6376 : Safe b6376 := verifySplit b6376 (join (verifyGroup cb6376 0 5 5 12) (join (singleton hb6382) (verifyGroup cb6376 6 5 47 673603840228715888715280553498)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6257 : Safe b6257 := verifySplit b6257 (join (verifyGroup cb6257 0 2 16 5778474) (join (singleton hb6274) (join (verifyGroup cb6257 3 2 2 0) (join (singleton hb6376) (verifyGroup cb6257 6 1 1 0)))))
+private def b6616 := child b6229 2096893 1
+private def cb6616 := childVector b6616 [438131652,1031800773,1559887819,193462593,570232385,268433349,402651969,150965825,805206849]
+private def b6647 := child b6616 2358841 1
+private def cb6647 := childVector b6647 [3196059601,1766326221,438131652,1752526790,3505053639,1031800773,1559887819,193462593,570232385,268433349,2130690113,402651969,805206849,1207726531]
+private def b6681 := child b6647 4194271 5
+private def cb6681 := childVector b6681 [3196059601,1766326221,7065305039,1752526790,3505053639,1031800773,1559887819,570232385,805206849,1207726531,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6681 : Safe b6681 := verifySplit b6681 (join (verifyGroup cb6681 0 7 23 257287967288329106) (join (verifyGroup cb6681 7 1 74 341988962635132488883644276932161625720151649506342499) (join (verifyGroup cb6681 8 1 64 16860096770700546026306529663900923698155397857870455751) (verifyGroup cb6681 9 2 39 8047975616094869107648803155))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6647 : Safe b6647 := verifySplit b6647 (join (verifyGroup cb6647 0 9 33 6505969933564572478476) (join (singleton hb6681) (verifyGroup cb6647 10 4 35 5141680071025758144972190)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6616 : Safe b6616 := verifySplit b6616 (join (verifyGroup cb6616 0 7 30 1832614093198920) (join (singleton hb6647) (verifyGroup cb6616 8 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6229 : Safe b6229 := verifySplit b6229 (join (verifyGroup cb6229 0 2 27 736602645573501775) (join (singleton hb6257) (join (verifyGroup cb6229 3 3 8 60) (join (singleton hb6616) (verifyGroup cb6229 7 3 39 240042494316614724692)))))
+#print axioms hb6229
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6139 : Safe b6139 := verifySplit b6139 (join (verifyGroup cb6139 0 7 89 1317423763965110964143339173198131300110966715888822040720337) (join (singleton hb6229) (verifyGroup cb6139 8 3 12 6671)))
+private def b6970 := child b5810 1179421 1
+private def cb6970 := childVector b6970 [110395337,438131652,129990601,193462593,570232385,268433349,201326145,134201153,402603585,150965825]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb6970 : Safe b6970 := verifySplit b6970 (join (verifyGroup cb6970 0 2 50 1163605981110862991369328720379224781) (verifyGroup cb6970 2 8 90 6515171886605306914396563959027535693688908321586486801))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5810 : Safe b5810 := verifySplit b5810 (join (singleton hb5811) (join (verifyGroup cb5810 1 4 12 11294) (join (singleton hb6139) (join (verifyGroup cb5810 6 1 1 0) (join (singleton hb6970) (verifyGroup cb5810 8 2 6 13))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5245 : Safe b5245 := verifySplit b5245 (join (singleton hb5246) (join (singleton hb5629) (join (verifyGroup cb5245 2 4 19 77385275917) (join (singleton hb5810) (join (verifyGroup cb5245 7 1 1 0) (join (verifyGroup cb5245 8 1 96 424054585195971676781780475824350162034005291146713544927109472770957808467) (verifyGroup cb5245 9 2 22 57186443093410)))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5185 : Safe b5185 := verifySplit b5185 (join (verifyGroup cb5185 0 7 59 23367740600650132715146477861211919) (join (singleton hb5245) (verifyGroup cb5185 8 2 9 591)))
+private def b7246 := child b5184 195071 9
+private def cb7246 := childVector b7246 [33554387,129990601,67100615,37741508,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb7246 : Safe b7246 := verifySplit b7246 (join (verifyGroup cb7246 0 3 86 1454618551557639964378010194361778174427259922902452006621812995550901327) (verifyGroup cb7246 3 2 13 303854285))
+private def b7432 := child b5184 262111 5
+private def cb7432 := childVector b7432 [33554387,50331602,49938379,73021891,110395337,129990601,193462593,37741508,28306114,268433349,33550145]
+private def b7433 := child b7432 524287 19
+private def cb7433 := childVector b7433 [50331602,49938379,73021891,110395337,438131652,129990601,193462593,570232385,37741508,452898758,268433349,67108673,201326145]
+private def b7600 := child b7433 589711 4
+private def cb7600 := childVector b7600 [3196059601,1766326221,438131652,1752526790,3505053639,1031800773,1559887819,570232385,4294934473,2130690113,6441639879,1073739717]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb7600 : Safe b7600 := verifySplit b7600 (join (verifyGroup cb7600 0 7 60 937604253358212203370356179033913308204) (verifyGroup cb7600 7 5 77 34557782824013486561058975964408803446775626792174021346449))
+private def b7743 := child b7433 1048573 1
+private def cb7743 := childVector b7743 [73021891,110395337,438131652,129990601,1031800773,193462593,570232385,452898758,268433349,402651969]
+private def b7827 := child b7743 2031103 9
+private def cb7827 := childVector b7827 [1766326221,438131652,1752526790,2415460298,452898758,268433349,2130690113,402651969,1039924675]
+private def b7836 := child b7827 4194271 5
+private def cb7836 := childVector b7836 [3196059601,1766326221,438131652,1752526790,3505053639,2415460298,452898758,3623190473,402651969,1039924675,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb7836 : Safe b7836 := verifySplit b7836 (join (verifyGroup cb7836 0 10 87 193309704738103581784092635777605392865162047296538948686062644) (verifyGroup cb7836 10 1 11 6673))
+#print axioms hb7836
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb7827 : Safe b7827 := verifySplit b7827 (join (verifyGroup cb7827 0 5 8 6320) (join (singleton hb7836) (verifyGroup cb7827 6 3 14 3937814)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb7743 : Safe b7743 := verifySplit b7743 (join (verifyGroup cb7743 0 3 83 138596780427566492514940139286710998145581009058487404784732015272787) (join (singleton hb7827) (verifyGroup cb7743 4 6 21 1242330301842)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb7433 : Safe b7433 := verifySplit b7433 (join (verifyGroup cb7433 0 2 90 11215629702908282763766763240991893532270858144686255402807195183641679) (join (verifyGroup cb7433 2 6 76 26344282927466477751138526483749020803651865830479) (join (singleton hb7600) (join (verifyGroup cb7433 9 2 5 22) (join (singleton hb7743) (verifyGroup cb7433 12 1 1 0))))))
+private def b7982 := child b7432 589711 4
+private def cb7982 := childVector b7982 [50331602,49938379,73021891,110395337,438131652,129990601,193462593,268433349,75482945]
+private def b8056 := child b7982 1179421 1
+private def cb8056 := childVector b8056 [110395337,438131652,129990601,193462593,570232385,268433349,150965825]
+private def b8077 := child b8056 2031103 9
+private def cb8077 := childVector b8077 [438131652,268433349,150965825,1039924675]
+private def b8085 := child b8077 2358841 1
+private def cb8085 := childVector b8085 [3196059601,1766326221,438131652,1752526790,268433349,2130690113,1039924675,1207726531]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8085 : Safe b8085 := verifySplit b8085 (join (verifyGroup cb8085 0 4 4 12) (join (verifyGroup cb8085 4 2 95 6633441103505239698608656383202615817101651960213499510625635703432733847) (verifyGroup cb8085 6 2 19 125863953)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8077 : Safe b8077 := verifySplit b8077 (join (verifyGroup cb8077 0 2 7 30) (join (singleton hb8085) (verifyGroup cb8077 3 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8056 : Safe b8056 := verifySplit b8056 (join (verifyGroup cb8056 0 2 20 218914785428301) (join (singleton hb8077) (verifyGroup cb8056 3 4 28 108420681621342252)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb7982 : Safe b7982 := verifySplit b7982 (join (verifyGroup cb7982 0 8 73 115743922952935458999449598805457424598189992213483748262712013) (singleton hb8056))
+private def b8245 := child b7432 524221 1
+private def cb8245 := childVector b8245 [50331602,49938379,73021891,110395337,438131652,129990601,193462593,570232385,37741508,452898758,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8245 : Safe b8245 := verifySplit b8245 (join (verifyGroup cb8245 0 8 85 476169717498740559778245096924842208355981704714172255210473685837) (verifyGroup cb8245 8 3 31 130150671350011169049))
+#print axioms hb8245
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb7432 : Safe b7432 := verifySplit b7432 (join (singleton hb7433) (join (verifyGroup cb7432 1 6 11 9227) (join (singleton hb7982) (join (verifyGroup cb7432 8 2 12 29405773) (singleton hb8245)))))
+private def b8363 := child b5184 196583 3
+private def cb8363 := childVector b8363 [33554387,73021891,129990601,37741508,268433349,201300932]
+private def b8364 := child b8363 524287 19
+private def cb8364 := childVector b8364 [129990601,1031800773,570232385,268433349,201300932,1073739717]
+private def b8428 := child b8364 3145327 4
+private def cb8428 := childVector b8428 [1031800773,570232385,2415460298,268433349,2130690113,1073739717]
+private def b8439 := child b8428 4194271 5
+private def cb8439 := childVector b8439 [2415460298,9661841356,1073739717,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8439 : Safe b8439 := verifySplit b8439 (join (verifyGroup cb8439 0 3 30 16735002447570385594501) (verifyGroup cb8439 3 1 71 113257577905840072387361567522577220908256250814330969474955))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8428 : Safe b8428 := verifySplit b8428 (join (verifyGroup cb8428 0 3 10 361283) (join (singleton hb8439) (verifyGroup cb8428 4 2 5 22)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8364 : Safe b8364 := verifySplit b8364 (join (verifyGroup cb8364 0 4 63 32495776210178870470930981882470699395874736734671) (join (singleton hb8428) (verifyGroup cb8364 5 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8363 : Safe b8363 := verifySplit b8363 (join (singleton hb8364) (verifyGroup cb8363 1 5 90 13443637284388371213069217365546713005600736112275472540692012705202677462636013446))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5184 : Safe b5184 := verifySplit b5184 (join (singleton hb5185) (join (verifyGroup cb5184 1 1 1 0) (join (singleton hb7246) (join (verifyGroup cb5184 3 5 86 23626225258777604919775888732918392086799196424923670691386847693738) (join (singleton hb7432) (join (verifyGroup cb5184 9 1 1 0) (join (singleton hb8363) (join (verifyGroup cb5184 11 1 67 2375319291145573012111257243896956299879224951637) (verifyGroup cb5184 12 1 52 14633246401650132748324207661749093325)))))))))
+private def b8816 := child b5183 143743 7
+private def cb8816 := childVector b8816 [33554387,50331602,12484553,49938379,16775109,67100615,12581315,37741508,28306114,73596355]
+private def b8817 := child b8816 524287 19
+private def cb8817 := childVector b8817 [50331602,49938379,129990601,67100615,37741508,73596355,67108673]
+private def b8852 := child b8817 589711 4
+private def cb8852 := childVector b8852 [50331602,49938379,129990601,193462593,67100615,73596355,67108673,201326145,75482945]
+private def b8853 := child b8852 786431 18
+private def cb8853 := childVector b8853 [129990601,67100615,73596355,67108673,75482945]
+private def b8855 := child b8853 1048447 7
+private def cb8855 := childVector b8855 [129990601,73596355,67108673,75482945,134201153]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8855 : Safe b8855 := verifySplit b8855 (join (verifyGroup cb8855 0 3 90 24409059620089740717892307846038374453046201967934414037610201886987049114432721479066) (verifyGroup cb8855 3 2 21 409890706409469293131))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8853 : Safe b8853 := verifySplit b8853 (join (verifyGroup cb8853 0 1 1 0) (join (singleton hb8855) (verifyGroup cb8853 2 3 45 1619690836331780665447555113995000235187840393)))
+#print axioms hb8853
+private def b9101 := child b8852 1048447 7
+private def cb9101 := childVector b9101 [129990601,193462593,73596355,67108673,201326145,75482945,134201153]
+private def b9176 := child b9101 1048573 1
+private def cb9176 := childVector b9176 [129990601,193462593,73596355,75482945,134201153,402603585,402651969]
+private def b9185 := child b9176 1149943 3
+private def cb9185 := childVector b9185 [129990601,193462593,75482945,134201153,402603585,402651969,588770755,441578049]
+private def b9198 := child b9185 1179421 1
+private def cb9198 := childVector b9198 [129990601,1031800773,193462593,134201153,402603585,402651969,588770755,441578049,150965825]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb9198 : Safe b9198 := verifySplit b9198 (join (verifyGroup cb9198 0 6 96 26828350926126065313468967379193238663241457048789176625231528475273243383605289811) (verifyGroup cb9198 6 3 20 189348383828))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb9185 : Safe b9185 := verifySplit b9185 (join (verifyGroup cb9185 0 2 12 975) (join (singleton hb9198) (verifyGroup cb9185 3 5 10 15)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb9176 : Safe b9176 := verifySplit b9176 (join (verifyGroup cb9176 0 2 8 1165) (join (singleton hb9185) (verifyGroup cb9176 3 4 46 13313533872218136488567763)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb9101 : Safe b9101 := verifySplit b9101 (join (verifyGroup cb9101 0 3 74 1306743128388677898683422325039818230205764) (join (singleton hb9176) (verifyGroup cb9101 4 3 25 193960798947230)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8852 : Safe b8852 := verifySplit b8852 (join (singleton hb8853) (join (verifyGroup cb8852 1 3 89 4935346410731636405726680042342018651223443408378415399100294918360483727) (join (singleton hb9101) (verifyGroup cb8852 5 4 52 2110087109800945337552577566710285))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8817 : Safe b8817 := verifySplit b8817 (join (verifyGroup cb8817 0 4 34 52186074369648671164045) (join (singleton hb8852) (verifyGroup cb8817 5 2 7 4630)))
+private def b9511 := child b8816 262111 5
+private def cb9511 := childVector b9511 [33554387,50331602,49938379,129990601,193462593,37741508,28306114,73596355,33550145]
+private def b9512 := child b9511 524287 19
+private def cb9512 := childVector b9512 [50331602,49938379,129990601,193462593,37741508,73596355,441578436,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb9512 : Safe b9512 := verifySplit b9512 (join (verifyGroup cb9512 0 7 73 77550992917136116406943362687722080250045657712267) (verifyGroup cb9512 7 2 77 443083288275230830622724019913482075809312698109266363089))
+private def b9774 := child b9511 524221 1
+private def cb9774 := childVector b9774 [33554387,50331602,49938379,129990601,193462593,37741508,73596355]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb9774 : Safe b9774 := verifySplit b9774 (join (verifyGroup cb9774 0 6 89 6321646812113883474871111289180788563263649938600984927620928955605) (verifyGroup cb9774 6 1 9 719))
+#print axioms hb9774
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb9511 : Safe b9511 := verifySplit b9511 (join (singleton hb9512) (join (verifyGroup cb9511 1 5 96 140086822109631852916518904756471134201850172937648096967101603794031658447636532725769) (join (verifyGroup cb9511 6 2 15 38806291149) (singleton hb9774))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb8816 : Safe b8816 := verifySplit b8816 (join (singleton hb8817) (join (verifyGroup cb8816 1 3 56 560325754129274254406742163439251112102905758) (join (singleton hb9511) (join (verifyGroup cb8816 5 2 68 9953790166784683881559814854409195039369080231990353329283229342) (verifyGroup cb8816 7 3 66 10581297560309299388951116203516535889235712299606865)))))
+private def b10007 := child b5183 126943 5
+private def cb10007 := childVector b10007 [33554387,50331602,12484553,49938379,9199559,73021891,110395337,16775109,67100615,12581315,37741508,28306114]
+private def b10008 := child b10007 524287 19
+private def cb10008 := childVector b10008 [50331602,49938379,73021891,110395337,67100615,37741508,67108673,201326145]
+private def b10033 := child b10008 589711 4
+private def cb10033 := childVector b10033 [50331602,49938379,73021891,110395337,67100615,67108673,201326145,75482945]
+private def b10120 := child b10033 1048447 7
+private def cb10120 := childVector b10120 [73021891,110395337,67108673,201326145,75482945,134201153,402603585]
+private def b10174 := child b10120 1048573 1
+private def cb10174 := childVector b10174 [73021891,110395337,438131652,75482945,134201153,402603585,402651969]
+private def b10201 := child b10174 1179421 1
+private def cb10201 := childVector b10201 [110395337,438131652,1039916999,134201153,402603585,402651969,150965825]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10201 : Safe b10201 := verifySplit b10201 (join (verifyGroup cb10201 0 6 96 22498020198554446766985826664406648082367243339410115430328969) (verifyGroup cb10201 6 1 12 2368531))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10174 : Safe b10174 := verifySplit b10174 (join (verifyGroup cb10174 0 3 26 64593001144902035087) (join (singleton hb10201) (verifyGroup cb10174 4 3 6 11)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10120 : Safe b10120 := verifySplit b10120 (join (verifyGroup cb10120 0 2 53 4768940671520310258662636853826001553037) (join (singleton hb10174) (verifyGroup cb10120 3 4 33 5325354595958049039522)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10033 : Safe b10033 := verifySplit b10033 (join (verifyGroup cb10033 0 4 86 3687321965964293820440482299562570851752435366880055535839006558029627753538939695230371508685) (join (singleton hb10120) (verifyGroup cb10033 5 3 27 5338046863809351029325)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10008 : Safe b10008 := verifySplit b10008 (join (verifyGroup cb10008 0 5 24 2018782671422859) (join (singleton hb10033) (verifyGroup cb10008 6 2 4 329)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10007 : Safe b10007 := verifySplit b10007 (join (singleton hb10008) (join (verifyGroup cb10007 1 6 30 10639812389934574438038) (join (verifyGroup cb10007 7 2 91 7981994561980628721515198613228916824904588495675589668409545859845371221) (verifyGroup cb10007 9 3 59 10270678269643631049074197347729879043158370861901))))
+#print axioms hb10007
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb5183 : Safe b5183 := verifySplit b5183 (join (singleton hb5184) (join (verifyGroup cb5183 1 4 60 8558788190675488902636061026675596518769681) (join (singleton hb8816) (join (singleton hb10007) (verifyGroup cb5183 7 5 87 76508327672292792115543936173090437538403912451155)))))
+private def b10647 := child b69 110573 1
+private def cb10647 := childVector b10647 [8388561,9199559,8124357,16775109]
+private def b10657 := child b10647 126943 5
+private def cb10657 := childVector b10657 [8388561,33554387,9199559,16775109,28306626]
+private def b10658 := child b10657 131071 17
+private def cb10658 := childVector b10658 [33554387,9199559,16775109,28306626]
+private def b10660 := child b10658 143743 7
+private def cb10660 := childVector b10660 [33554387,16775109,67100615,28306626,73596355]
+private def b10662 := child b10660 262111 5
+private def cb10662 := childVector b10662 [33554387,28306626,113226692,73596355,33550145]
+private def b10667 := child b10662 442291 2
+private def cb10667 := childVector b10667 [33554387,73596355,33550145]
+private def b10679 := child b10667 524221 1
+private def cb10679 := childVector b10679 [33554387,268433349,73596355]
+private def b10680 := child b10679 524287 19
+private def cb10680 := childVector b10680 [1039916999,268433349,73596355,905811909,67108673,1073739717]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10680 : Safe b10680 := verifySplit b10680 (join (verifyGroup cb10680 0 4 31 6553369232335637203772) (verifyGroup cb10680 4 2 86 48127935864358598785635505729073339517105884421796611340938452820429))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10679 : Safe b10679 := verifySplit b10679 (join (singleton hb10680) (verifyGroup cb10679 1 2 2 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10667 : Safe b10667 := verifySplit b10667 (join (verifyGroup cb10667 0 2 11 428299) (singleton hb10679))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10662 : Safe b10662 := verifySplit b10662 (join (verifyGroup cb10662 0 1 4 779) (join (singleton hb10667) (verifyGroup cb10662 2 3 19 767771741484)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10660 : Safe b10660 := verifySplit b10660 (join (verifyGroup cb10660 0 1 1 0) (join (singleton hb10662) (verifyGroup cb10660 2 3 6 406)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10658 : Safe b10658 := verifySplit b10658 (join (verifyGroup cb10658 0 1 1 0) (join (singleton hb10660) (verifyGroup cb10658 2 2 6 781)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10657 : Safe b10657 := verifySplit b10657 (join (singleton hb10658) (verifyGroup cb10657 1 4 7 790))
+#print axioms hb10657
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10647 : Safe b10647 := verifySplit b10647 (join (verifyGroup cb10647 0 2 9 50573) (join (singleton hb10657) (verifyGroup cb10647 3 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb69 : Safe b69 := verifySplit b69 (join (verifyGroup cb69 0 1 36 136313672823748927185618323) (join (singleton hb106) (join (verifyGroup cb69 2 1 1 0) (join (singleton hb3593) (join (verifyGroup cb69 4 2 6 26) (join (singleton hb3773) (join (singleton hb4275) (join (verifyGroup cb69 8 1 96 19585768493017204985460557015561053396802464207444475870553297) (join (verifyGroup cb69 9 2 20 154854175769) (join (singleton hb4726) (join (singleton hb5183) (join (singleton hb10647) (verifyGroup cb69 14 2 2 0)))))))))))))
+private def b10844 := child b68 6737 1
+private def cb10844 := childVector b10844 [8388561,33554387,50331602,12484553,49938379,8124357,6898628]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb10844 : Safe b10844 := verifySplit b10844 (join (verifyGroup cb10844 0 5 63 191704275630907040030593769440546968783) (join (verifyGroup cb10844 5 1 94 4435254162418227733633711283155353794033073081800878647479653770028369) (verifyGroup cb10844 6 1 33 20268534808499795)))
+private def b11039 := child b68 7933 1
+private def cb11039 := childVector b11039 [8388561,3121095,12484553,4718541,18874319,9199559,1724867,2587330,2358849,7076673,4061635,12185027]
+private def b11060 := child b11039 48767 7
+private def cb11060 := childVector b11060 [8388561,33554387,9199559,4061635,12185027,48740293,18726465]
+private def b11061 := child b11060 131071 17
+private def cb11061 := childVector b11061 [33554387,50331602,9199559,64987079,12185027,48740293,18726465]
+private def b11070 := child b11061 143743 7
+private def cb11070 := childVector b11070 [33554387,50331602,100646856,150970311,64987079,48740293,199749574,299624389,268433349,73596355]
+private def b11071 := child b11070 524287 19
+private def cb11071 := childVector b11071 [50331602,100646856,150970311,64987079,48740293,199749574,299624389,268433349,73596355,441578436,67108673,201326145]
+private def b11117 := child b11071 1015423 7
+private def cb11117 := childVector b11117 [1610350540,199749574,299624389,268433349,441578436,1073739717,201326145,519896515]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11117 : Safe b11117 := verifySplit b11117 (join (verifyGroup cb11117 0 4 94 1621518163563213178328584514324510608680225621862686746528184535511185187988638) (verifyGroup cb11117 4 4 15 38957420043))
+private def b11263 := child b11071 1149943 3
+private def cb11263 := childVector b11263 [1610350540,150970311,199749574,299624389,268433349,1073739717,201326145,588770755,441578049]
+private def b11270 := child b11263 3121087 6
+private def cb11270 := childVector b11270 [1610350540,4294934473,1073739717,588770755,441578049,4793989571]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11270 : Safe b11270 := verifySplit b11270 (join (verifyGroup cb11270 0 4 80 44829434405876703371141762496656802933508420547957578112521) (verifyGroup cb11270 4 2 19 5128152769401423))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11263 : Safe b11263 := verifySplit b11263 (join (verifyGroup cb11263 0 2 6 167446) (join (singleton hb11270) (verifyGroup cb11263 3 6 77 3624241832648887348237360683068763602215272232370360809622797)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11071 : Safe b11071 := verifySplit b11071 (join (verifyGroup cb11071 0 3 45 9516062040670150397711895762445) (join (singleton hb11117) (join (verifyGroup cb11071 4 4 36 2853633146360506442458473718351) (join (singleton hb11263) (verifyGroup cb11071 9 3 37 1628386605136679506920399094007590)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11070 : Safe b11070 := verifySplit b11070 (join (singleton hb11071) (join (verifyGroup cb11070 1 3 36 831221125876893282297743) (join (verifyGroup cb11070 4 1 90 668500363946539236918314542278859329778086690301393012334265425) (verifyGroup cb11070 5 5 28 232821610617357))))
+#print axioms hb11070
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11061 : Safe b11061 := verifySplit b11061 (join (verifyGroup cb11061 0 2 8 17) (join (singleton hb11070) (verifyGroup cb11061 3 4 10 1682)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11060 : Safe b11060 := verifySplit b11060 (join (singleton hb11061) (verifyGroup cb11060 1 6 48 3576220821051057154108828663416998))
+private def b11809 := child b11039 36857 1
+private def cb11809 := childVector b11809 [8388561,33554387,50331602,12484553,49938379,9199559,73021891,64987079,12185027,48740293,37741508,28306114]
+private def b11810 := child b11809 131071 17
+private def cb11810 := childVector b11810 [33554387,50331602,49938379,73021891,110395337,64987079,48740293,37741508,28306114,268433349]
+private def b11811 := child b11810 524287 19
+private def cb11811 := childVector b11811 [50331602,49938379,73021891,110395337,438131652,64987079,48740293,37741508,452898758,268433349,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11811 : Safe b11811 := verifySplit b11811 (join (verifyGroup cb11811 0 5 28 258582337877627258253) (join (verifyGroup cb11811 5 2 94 62307458179605174814580795639341630647045467293271153540046526427268051) (join (verifyGroup cb11811 7 3 84 299300430289298961840685903196196556138330784244966057983904335373019) (verifyGroup cb11811 10 2 19 155224769231))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11810 : Safe b11810 := verifySplit b11810 (join (singleton hb11811) (join (verifyGroup cb11810 1 6 20 39621813339531) (join (verifyGroup cb11810 7 1 83 1665956297645397889854249684150128156809338108089691219722539168567947735) (verifyGroup cb11810 8 2 28 2656529765998199924363))))
+private def b12227 := child b11809 143743 7
+private def cb12227 := childVector b12227 [33554387,50331602,49938379,64987079,48740293,37741508,28306114,73596355]
+private def b12228 := child b12227 524287 19
+private def cb12228 := childVector b12228 [50331602,49938379,64987079,48740293,37741508,73596355,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12228 : Safe b12228 := verifySplit b12228 (join (verifyGroup cb12228 0 3 95 27472225398856346919766640172381613806610609317909958589902623605132439859899597398731) (verifyGroup cb12228 3 5 41 419998361503884440348185276325397321))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12227 : Safe b12227 := verifySplit b12227 (join (singleton hb12228) (join (verifyGroup cb12227 1 5 76 214616958008420256416145705869965483912314525002135398697318376008104986562661487049) (verifyGroup cb12227 6 2 23 782208582463938900854862411)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11809 : Safe b11809 := verifySplit b11809 (join (singleton hb11810) (join (verifyGroup cb11809 1 4 59 573956721796689214102436244170070773177679259667) (join (singleton hb12227) (verifyGroup cb11809 6 6 26 1663603201167771071515436))))
+private def b12498 := child b11039 63463 3
+private def cb12498 := childVector b12498 [8388561,33554387,12484553,4718541,18874319,9199559,7076673,24369729]
+private def b12499 := child b12498 131071 17
+private def cb12499 := childVector b12499 [33554387,50331602,12484553,49938379,18874319,9199559,73021891,56613828,24369729,73109313]
+private def b12521 := child b12499 143743 7
+private def cb12521 := childVector b12521 [33554387,50331602,12484553,49938379,18874319,100646856,56613828,24369729,73109313,73596355]
+private def b12595 := child b12521 195071 9
+private def cb12595 := childVector b12595 [33554387,50331602,100646856,150970311,24369729,268433349,73596355]
+private def b12596 := child b12595 524287 19
+private def cb12596 := childVector b12596 [100646856,150970311,268433349,73596355,441578436,799010758,67108673,1073739717,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12596 : Safe b12596 := verifySplit b12596 (join (verifyGroup cb12596 0 3 40 893143426003894474768962650928211) (join (verifyGroup cb12596 3 2 96 51683051391341755326813499671719035167323015610445073709216808923169158922837) (verifyGroup cb12596 5 4 19 5618119427738)))
+#print axioms hb12596
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12595 : Safe b12595 := verifySplit b12595 (join (singleton hb12596) (verifyGroup cb12595 1 6 36 3990415912685707932650763))
+private def b12823 := child b12521 380777 1
+private def cb12823 := childVector b12823 [33554387,50331602,49938379,100646856,150970311,73596355,97478850]
+private def b12824 := child b12823 524287 19
+private def cb12824 := childVector b12824 [50331602,49938379,100646856,199721154,150970311,268433349,73596355,97478850,67108673,201326145]
+private def b12825 := child b12824 786431 18
+private def cb12825 := childVector b12825 [100646856,199721154,268433349,73596355,97478850,67108673]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12825 : Safe b12825 := verifySplit b12825 (join (verifyGroup cb12825 0 5 46 744112914526167914469043217012344) (verifyGroup cb12825 5 1 66 3369346579602273905905275353570297003928448364773967))
+private def b13024 := child b12824 1048573 1
+private def cb13024 := childVector b13024 [100646856,199721154,150970311,268433349,73596355,441578436,97478850,402651969]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13024 : Safe b13024 := verifySplit b13024 (join (verifyGroup cb13024 0 6 93 790312217338553781321346003161019818934020197013847985177640136715) (verifyGroup cb13024 6 2 16 45907))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12824 : Safe b12824 := verifySplit b12824 (join (singleton hb12825) (join (verifyGroup cb12824 1 7 86 137733059046120501866991255176842376858522095865203330319) (join (singleton hb13024) (verifyGroup cb12824 9 1 1 0))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12823 : Safe b12823 := verifySplit b12823 (join (singleton hb12824) (verifyGroup cb12823 1 6 10 25264909))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12521 : Safe b12521 := verifySplit b12521 (join (verifyGroup cb12521 0 2 73 7854397257306754004099034159796877500329985113) (join (singleton hb12595) (join (verifyGroup cb12521 3 4 35 681353015652576550515523) (join (singleton hb12823) (verifyGroup cb12521 8 2 2 0)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12499 : Safe b12499 := verifySplit b12499 (join (verifyGroup cb12499 0 5 21 77316333585) (join (singleton hb12521) (verifyGroup cb12499 6 4 14 4404)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb12498 : Safe b12498 := verifySplit b12498 (join (singleton hb12499) (verifyGroup cb12498 1 7 96 131865346761428402239983600279384371387614450883650385592832773138078617121814))
+#print axioms hb12498
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb11039 : Safe b11039 := verifySplit b11039 (join (verifyGroup cb11039 0 1 20 39638299739023) (join (singleton hb11060) (join (verifyGroup cb11039 2 5 56 80155161909713879650452568287744239185034396822) (join (verifyGroup cb11039 7 1 57 1220232358936826823560211422158645162827) (join (singleton hb11809) (join (verifyGroup cb11039 9 1 8 74441) (join (singleton hb12498) (verifyGroup cb11039 11 1 1 0))))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb68 : Safe b68 := verifySplit b68 (join (singleton hb69) (join (verifyGroup cb68 1 3 3 12) (join (singleton hb10844) (join (verifyGroup cb68 5 2 4 9) (join (singleton hb11039) (verifyGroup cb68 8 3 23 759941959439))))))
+private def b13293 := child b15 6857 1
+private def cb13293 := childVector b13293 [524237,507713,1755330]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13293 : Safe b13293 := verifySplit b13293 (join (verifyGroup cb13293 0 1 76 114757973417066981777831916588169384523219454946652664995341) (verifyGroup cb13293 1 2 44 424612267346249286823848314323258637))
+private def b13415 := child b15 6737 1
+private def cb13415 := childVector b13415 [524237,3121095,4718541,1170372,507713,1523265,1724610]
+private def b13416 := child b13415 8191 13
+private def cb13416 := childVector b13416 [8388561,3121095,12484553,4718541,1170372,8124357,1523265,9139906,1724610,6898628,16775109,12581315]
+private def b13423 := child b13416 48767 7
+private def cb13423 := childVector b13423 [8388561,8124357,6898628,16775109,12581315,18726465]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13423 : Safe b13423 := verifySplit b13423 (join (verifyGroup cb13423 0 2 18 109917197) (verifyGroup cb13423 2 4 84 1245155368979294305259365758781794201570439938118468559))
+private def b13566 := child b13416 23801 1
+private def cb13566 := childVector b13566 [8388561,33554387,50331602,12484553,49938379,6898628,16775109,12581315,6092994,18279106,36558275]
+private def b13567 := child b13566 131071 17
+private def cb13567 := childVector b13567 [33554387,50331602,12484553,49938379,16775109,67100615,12581315,18279106,36558275]
+private def b13617 := child b13567 262111 5
+private def cb13617 := childVector b13617 [33554387,50331602,49938379,165568455,36558275,268433349,33550145]
+private def b13618 := child b13617 524287 19
+private def cb13618 := childVector b13618 [50331602,49938379,165568455,328549953,584933319,268433349,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13618 : Safe b13618 := verifySplit b13618 (join (verifyGroup cb13618 0 6 27 5572591834978057254185648781) (verifyGroup cb13618 6 2 80 99440713324113077396347891175979867324561790139212490888720920639811756629))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13617 : Safe b13617 := verifySplit b13617 (join (singleton hb13618) (verifyGroup cb13617 1 6 21 79225155752455))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13567 : Safe b13567 := verifySplit b13567 (join (verifyGroup cb13567 0 4 49 114812393722516576234948980764095187) (join (singleton hb13617) (verifyGroup cb13567 5 4 49 155515051802118965199256633592822765389462)))
+private def b13917 := child b13566 95203 2
+private def cb13917 := childVector b13917 [33554387,50331602,49938379,165568455,16775109,67100615,48743875,146231747]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13917 : Safe b13917 := verifySplit b13917 (join (verifyGroup cb13917 0 4 91 1810284005853758748694532328879679385644502551989054020331656672927113659650380126083396185) (verifyGroup cb13917 4 4 27 1367731788581077078311501))
+#print axioms hb13917
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13566 : Safe b13566 := verifySplit b13566 (join (singleton hb13567) (join (verifyGroup cb13566 1 5 96 3668926369895240869699612149894520503623996631346522924209804024503511052081440988491399238188) (join (verifyGroup cb13566 6 2 25 2018077191994344273) (join (singleton hb13917) (verifyGroup cb13566 9 2 2 0)))))
+private def b14039 := child b13416 26947 2
+private def cb14039 := childVector b14039 [8388561,33554387,50331602,12484553,49938379,4718541,18874319,8124357,9139906,16775109,12581315,37744067]
+private def b14040 := child b14039 131071 17
+private def cb14040 := childVector b14040 [33554387,50331602,12484553,49938379,18874319,9139906,16775109,67100615,12581315,37744067,62085826]
+private def b14052 := child b14040 195071 9
+private def cb14052 := childVector b14052 [33554387,50331602,129990601,16775109,67100615,12581315]
+private def b14094 := child b14052 262111 5
+private def cb14094 := childVector b14094 [33554387,50331602,129990601,165562309,268433349,33550145]
+private def b14095 := child b14094 524287 19
+private def cb14095 := childVector b14095 [129990601,882999241,165562309,268433349,799010758,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14095 : Safe b14095 := verifySplit b14095 (join (verifyGroup cb14095 0 5 84 9268205213299815719038661089639389564340408484807691809555512076179) (verifyGroup cb14095 5 2 67 845875717482477999915387336105908419430345880372883))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14094 : Safe b14094 := verifySplit b14094 (join (singleton hb14095) (verifyGroup cb14094 1 5 41 1426115560995792144420453367024))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14052 : Safe b14052 := verifySplit b14052 (join (verifyGroup cb14052 0 3 41 207834860018349744694097) (join (singleton hb14094) (verifyGroup cb14052 4 2 5 22)))
+private def b14315 := child b14040 262111 5
+private def cb14315 := childVector b14315 [33554387,50331602,49938379,18874319,129990601,62085826,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14315 : Safe b14315 := verifySplit b14315 (join (verifyGroup cb14315 0 3 33 5194339599182627797) (join (verifyGroup cb14315 3 3 69 2672132032780327043933552977598861747416158175380171) (verifyGroup cb14315 6 1 83 32989019638231984333815371723714764870161918688302545)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14040 : Safe b14040 := verifySplit b14040 (join (verifyGroup cb14040 0 2 11 721) (join (singleton hb14052) (join (verifyGroup cb14040 3 3 22 126149479754995218) (join (singleton hb14315) (verifyGroup cb14040 7 4 25 128861711002)))))
+private def b14571 := child b14039 126943 5
+private def cb14571 := childVector b14571 [8388561,33554387,50331602,12484553,49938379,18874319,16775109,67100615,12581315,37744067,62085826]
+private def b14572 := child b14571 131071 17
+private def cb14572 := childVector b14572 [33554387,50331602,49938379,18874319,16775109,67100615,37744067,165562309,62085826,268433349]
+private def b14573 := child b14572 524287 19
+private def cb14573 := childVector b14573 [50331602,49938379,299630540,67100615,37744067,165562309,62085826,268433349,67108673,201326145]
+private def b14641 := child b14573 1048447 7
+private def cb14641 := childVector b14641 [299630540,882999241,165562309,268433349,67108673,201326145,134201153,402603585]
+private def b14682 := child b14641 1048573 1
+private def cb14682 := childVector b14682 [3196059601,1207959509,299630540,882999241,1752201667,1314151233,1986748359,3942453825,1039916999,3119751111,1169906628,2339813317,268433349,4294934473,2130690113,402603585,402651969,1207956033]
+private def b14754 := child b14682 4194271 5
+private def cb14754 := childVector b14754 [3196059601,1207959509,1752201667,5297995722,10595991499,1314151233,10513210308,21026420677,1986748359,3942453825,16638672843,3119751111,2339813317,9662487492,1207956033,2147466691]
+private def b14760 := child b14754 18874367 21
+private def cb14760 := childVector b14760 [137438953439,272730423257,448563642315,266218766287,528277864393,549688180685,272696870853,137438560203]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14760 : Safe b14760 := verifySplit b14760 (join (verifyGroup cb14760 0 7 36 122837878228943473508947) (verifyGroup cb14760 7 1 88 535656260069552597385134208497020018196896840512516722020287839028760353920832981))
+private def b15004 := child b14754 33554167 3
+private def cb15004 := childVector b15004 [3196059601,51136954325,38352715731,5297995722,10595991499,10513210308,21026420677,3942453825,16638672843,3119751111,25766633415,9662487492,12884800065,51539200451]
+private def b15005 := child b15004 49938431 17
+private def cb15005 := childVector b15005 [137438953439,16638672843,25766633415,137438560203,68718933957,51539200451]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb15005 : Safe b15005 := verifySplit b15005 (join (verifyGroup cb15005 0 2 92 23505994436270203594448647927016142070613790853551712807946013247594477131475618) (verifyGroup cb15005 2 4 24 269775760284087412245261))
+#print axioms hb15005
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb15004 : Safe b15004 := verifySplit b15004 (join (singleton hb15005) (join (verifyGroup cb15004 1 8 68 2614917185690263232459985118836409244523076) (verifyGroup cb15004 9 5 84 1250785272818359777848173456700102437700078620950334233)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14754 : Safe b14754 := verifySplit b14754 (join (verifyGroup cb14754 0 1 5 13) (join (singleton hb14760) (join (verifyGroup cb14754 2 12 60 56144020315743154323625586038209523210023501) (join (verifyGroup cb14754 14 1 59 41243374571851185083621847084160361002770723017941) (singleton hb15004)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14682 : Safe b14682 := verifySplit b14682 (join (verifyGroup cb14682 0 12 71 641939513765713647032705471177882503021690227508) (join (singleton hb14754) (verifyGroup cb14682 13 5 96 1943016306463859456291640054049353625897167612156332864267136957292124)))
+private def b15379 := child b14641 2096893 1
+private def cb15379 := childVector b15379 [1207959509,299630540,882999241,165562309,1314151233,1039916999,1169906628,268433349,1073739717,201326145,805206849]
+private def b15383 := child b15379 2586911 5
+private def cb15383 := childVector b15383 [1039916999,268433349,2130690113,1073739717,201326145,805206849,662249154]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb15383 : Safe b15383 := verifySplit b15383 (join (verifyGroup cb15383 0 3 96 1999788731452455057302907773380732144034592398452022458812232131554970379) (verifyGroup cb15383 3 4 47 349863621728002152375753227))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb15379 : Safe b15379 := verifySplit b15379 (join (verifyGroup cb15379 0 3 3 0) (join (singleton hb15383) (join (verifyGroup cb15379 4 5 31 73014487272) (verifyGroup cb15379 9 2 87 167297439413573995357813192867086873873666147110009520248632021))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14641 : Safe b14641 := verifySplit b14641 (join (verifyGroup cb14641 0 4 40 491301378748369019214404) (join (singleton hb14682) (join (verifyGroup cb14641 5 1 9 3341) (join (singleton hb15379) (verifyGroup cb14641 7 1 1 0)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14573 : Safe b14573 := verifySplit b14573 (join (verifyGroup cb14573 0 3 67 4530308933769222197281142264327435015374487) (join (singleton hb14641) (verifyGroup cb14573 4 6 77 343542621036216426468171494391085253180637841500926221839)))
+private def b15770 := child b14572 262111 5
+private def cb15770 := childVector b15770 [3196059601,1207959509,299630540,882999241,1752201667,1314151233,1986748359,1039916999,3119751111,1169906628,2339813317,268433349,2130690113,301951809,2415614916]
+private def b15823 := child b15770 4194271 5
+private def cb15823 := childVector b15823 [3196059601,1207959509,1752201667,5297995722,10595991499,1314151233,10513210308,21026420677,1986748359,3942453825,16638672843,3119751111,2339813317,6441639879,2415614916,4831229893,2147466691]
+private def b15919 := child b15823 33554167 3
+private def cb15919 := childVector b15919 [3196059601,38352715731,5297995722,10595991499,10513210308,21026420677,3942453825,16638672843,3119751111,6441639879,4831229893,12884800065]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb15919 : Safe b15919 := verifySplit b15919 (join (verifyGroup cb15919 0 7 93 499302009393142853145317136010322535334904118925594440164737654354151053) (verifyGroup cb15919 7 5 62 568786722191137118347098819689215889020943))
+#print axioms hb15919
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb15823 : Safe b15823 := verifySplit b15823 (join (verifyGroup cb15823 0 16 95 99717841606760167595042298377340872822371123484862054918968141516477905933) (singleton hb15919))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb15770 : Safe b15770 := verifySplit b15770 (join (verifyGroup cb15770 0 11 52 123612665256441978307545396) (join (singleton hb15823) (verifyGroup cb15770 12 3 27 2643637687409501086)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14572 : Safe b14572 := verifySplit b14572 (join (singleton hb14573) (join (verifyGroup cb14572 1 3 47 111989114590613927553409602716619) (join (singleton hb15770) (verifyGroup cb14572 5 5 14 9442829))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14571 : Safe b14571 := verifySplit b14571 (join (singleton hb14572) (join (verifyGroup cb14571 1 5 44 22350724455014936917124440081) (verifyGroup cb14571 6 5 70 1686786986414856246972710507807099190260512513897425)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb14039 : Safe b14039 := verifySplit b14039 (join (singleton hb14040) (join (verifyGroup cb14039 1 6 45 128841501662112959102942884110019636) (join (singleton hb14571) (verifyGroup cb14039 8 4 17 1476953225))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13416 : Safe b13416 := verifySplit b13416 (join (verifyGroup cb13416 0 1 6 15) (join (singleton hb13423) (join (verifyGroup cb13416 2 4 40 1023962851306322675110712858) (join (singleton hb13566) (join (verifyGroup cb13416 7 1 1 0) (join (singleton hb14039) (verifyGroup cb13416 9 3 25 511181779)))))))
+private def b16275 := child b13415 7933 1
+private def cb16275 := childVector b16275 [8388561,3121095,12484553,4718541,1724610,6898628,4061635,12185027]
+private def b16318 := child b16275 26947 2
+private def cb16318 := childVector b16318 [8388561,33554387,50331602,12484553,49938379,4718541,18874319,12185027,48740293]
+private def b16319 := child b16318 131071 17
+private def cb16319 := childVector b16319 [33554387,50331602,12484553,49938379,18874319,64987079,12185027,48740293,62085826]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16319 : Safe b16319 := verifySplit b16319 (join (verifyGroup cb16319 0 4 87 487183020954963666466602988380098284498038114338281709096261370565461) (verifyGroup cb16319 4 5 64 656775146647808725491547729108373140799152998363849))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16318 : Safe b16318 := verifySplit b16318 (join (singleton hb16319) (verifyGroup cb16318 1 8 33 1968657443251994006986804))
+#print axioms hb16318
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16275 : Safe b16275 := verifySplit b16275 (join (verifyGroup cb16275 0 4 42 7606875842595346188183133685150) (join (singleton hb16318) (verifyGroup cb16275 5 3 38 52263376976142374011597)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb13415 : Safe b13415 := verifySplit b13415 (join (singleton hb13416) (join (verifyGroup cb13415 1 3 3 0) (join (singleton hb16275) (verifyGroup cb13415 5 2 8 296073))))
+private def b16552 := child b15 7933 1
+private def cb16552 := childVector b16552 [524237,3121095,4718541,1170372,1769418,1755587,1724867,2587330,4061635]
+private def b16553 := child b16552 8191 13
+private def cb16553 := childVector b16553 [8388561,3121095,12484553,4718541,1170372,1769418,1755587,9199559,1724867,2587330,7762114,4061635,12185027,1048385,12581315]
+private def b16593 := child b16553 18287 4
+private def cb16593 := childVector b16593 [8388561,33554387,9199559,4061635,12185027,16775109,12581315,7022145,28088771]
+private def b16594 := child b16593 131071 17
+private def cb16594 := childVector b16594 [33554387,50331602,9199559,12185027,48740293,16775109,12581315,28088771]
+private def b16597 := child b16594 143743 7
+private def cb16597 := childVector b16597 [33554387,50331602,64987079,12185027,48740293,16775109,67100615,12581315,28088771,73596355]
+private def b16656 := child b16597 262111 5
+private def cb16656 := childVector b16656 [33554387,50331602,64987079,48740293,28088771,73596355,33550145]
+private def b16763 := child b16656 524221 1
+private def cb16763 := childVector b16763 [33554387,50331602,64987079,48740293,224710598,73596355]
+private def b16764 := child b16763 524287 19
+private def cb16764 := childVector b16764 [50331602,64987079,48740293,299614152,224710598,268433349,73596355,441578436,67108673,201326145]
+private def b16772 := child b16764 1015423 7
+private def cb16772 := childVector b16772 [299614152,224710598,268433349,73596355,441578436,67108673,201326145,519896515]
+private def b16786 := child b16772 1149943 3
+private def cb16786 := childVector b16786 [299614152,224710598,268433349,1073739717,201326145,519896515,588770755,441578049]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16786 : Safe b16786 := verifySplit b16786 (join (verifyGroup cb16786 0 5 71 55699259065151862729850170263741304564541347481222440077) (verifyGroup cb16786 5 3 61 67690008343241398133478843129013407116171791))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16772 : Safe b16772 := verifySplit b16772 (join (verifyGroup cb16772 0 3 13 734219) (join (singleton hb16786) (verifyGroup cb16772 4 4 24 162517852855788454)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16764 : Safe b16764 := verifySplit b16764 (join (verifyGroup cb16764 0 1 7 2317) (join (singleton hb16772) (join (verifyGroup cb16764 2 6 36 26379511684364635572493) (verifyGroup cb16764 8 2 96 273722547233937885616715857864363801823318013194931318335136693818913293997835649617))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16763 : Safe b16763 := verifySplit b16763 (join (singleton hb16764) (verifyGroup cb16763 1 5 20 756132774093))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16656 : Safe b16656 := verifySplit b16656 (join (verifyGroup cb16656 0 4 84 18401189841057740058025279469988285244074303946436441045) (join (verifyGroup cb16656 4 2 22 645423064724301) (singleton hb16763)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16597 : Safe b16597 := verifySplit b16597 (join (verifyGroup cb16597 0 5 58 1652761388474178031009859775089878738681128071377) (join (singleton hb16656) (verifyGroup cb16597 6 4 78 38926593632415473869033934701320430747356678371366021270)))
+#print axioms hb16597
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16594 : Safe b16594 := verifySplit b16594 (join (verifyGroup cb16594 0 2 2 0) (join (singleton hb16597) (verifyGroup cb16594 3 5 23 65297482123)))
+private def b17213 := child b16593 63463 3
+private def cb17213 := childVector b17213 [8388561,33554387,50331602,9199559,16775109,67100615,12581315,28088771,24369729]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb17213 : Safe b17213 := verifySplit b17213 (join (verifyGroup cb17213 0 4 58 26900879851931102277181045814436975464153103786575) (verifyGroup cb17213 4 5 71 162565387084259186219848388966961853839562986531312498281897563217))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16593 : Safe b16593 := verifySplit b16593 (join (singleton hb16594) (join (verifyGroup cb16593 1 2 17 142807590) (join (singleton hb17213) (verifyGroup cb16593 4 5 92 343286042661163486581318576652521635210210350273792381343045591453354846230))))
+private def b17435 := child b16553 27647 10
+private def cb17435 := childVector b17435 [8388561,9199559,4061635,16775109,7077570]
+private def b17438 := child b17435 63463 3
+private def cb17438 := childVector b17438 [8388561,9199559,16775109,7077570]
+private def b17454 := child b17438 110587 2
+private def cb17454 := childVector b17454 [8388561,33554387,9199559,16775109,14155073]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb17454 : Safe b17454 := verifySplit b17454 (join (verifyGroup cb17454 0 2 85 7701077143380183760347587337578541383781550363106784070154132760209) (verifyGroup cb17454 2 3 36 57482256618137682217941324875990415))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb17438 : Safe b17438 := verifySplit b17438 (join (verifyGroup cb17438 0 3 15 825476957835) (singleton hb17454))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb17435 : Safe b17435 := verifySplit b17435 (join (verifyGroup cb17435 0 2 2 0) (join (singleton hb17438) (verifyGroup cb17435 3 2 21 26402292418202)))
+private def b17612 := child b16553 26951 3
+private def cb17612 := childVector b17612 [8388561,3121095,12484553,4718541,18874319,4061635,12185027,16775109,12581315]
+private def b17623 := child b17612 48767 7
+private def cb17623 := childVector b17623 [8388561,33554387,4061635,12185027,16775109,12581315,41396675,18726465]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb17623 : Safe b17623 := verifySplit b17623 (join (verifyGroup cb17623 0 2 68 12031252220571129169906333067201479897) (join (verifyGroup cb17623 2 2 95 329424422848188639464718391952268101518800060491173372987762119849175) (verifyGroup cb17623 4 4 10 17)))
+private def b17804 := child b17612 63463 3
+private def cb17804 := childVector b17804 [8388561,33554387,12484553,4718541,18874319,16775109,12581315,37744067,24369729]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb17804 : Safe b17804 := verifySplit b17804 (join (verifyGroup cb17804 0 3 94 152868862482639386589434257289467971000106789687807513369) (verifyGroup cb17804 3 6 39 106456349191579256799146701))
+#print axioms hb17804
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb17612 : Safe b17612 := verifySplit b17612 (join (verifyGroup cb17612 0 1 10 3343) (join (singleton hb17623) (join (verifyGroup cb17612 2 3 7 1170) (join (singleton hb17804) (verifyGroup cb17612 6 3 3 0)))))
+private def b18003 := child b16553 16381 1
+private def cb18003 := childVector b18003 [8388561,33554387,50331602,12484553,49938379,4718541,18874319,28311502,56180680,9199559,7762114,4061635,12185027,48740293,25161155,56612673]
+private def b18004 := child b18003 131071 17
+private def cb18004 := childVector b18004 [33554387,50331602,12484553,49938379,18874319,28311502,56180680,9199559,73021891,110395337,64987079,12185027,48740293,25161155,56612673]
+private def b18081 := child b18004 195071 9
+private def cb18081 := childVector b18081 [33554387,50331602,18874319,110395337,64987079,48740293,146220997,25161155]
+private def b18082 := child b18081 524287 19
+private def cb18082 := childVector b18082 [50331602,110395337,64987079,48740293,146220997,268433349,67108673,201326145]
+private def b18083 := child b18082 786431 18
+private def cb18083 := childVector b18083 [110395337,64987079,268433349,67108673,201326145]
+private def b18085 := child b18083 1015423 7
+private def cb18085 := childVector b18085 [110395337,268433349,799010758,67108673,1073739717,201326145,603978946,519896515]
+private def b18116 := child b18085 1048573 1
+private def cb18116 := childVector b18116 [1766326221,2147090379,4294934473,799010758,2397032390,603978946,1207957955,519896515,402651969]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18116 : Safe b18116 := verifySplit b18116 (join (verifyGroup cb18116 0 8 79 9520601614711091147353037689833292219364238876508669932159630320236566) (verifyGroup cb18116 8 1 20 12125062629259))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18085 : Safe b18085 := verifySplit b18085 (join (verifyGroup cb18085 0 3 30 7502434205922919373) (join (singleton hb18116) (verifyGroup cb18085 4 4 7 22)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18083 : Safe b18083 := verifySplit b18083 (join (verifyGroup cb18083 0 1 1 0) (join (singleton hb18085) (verifyGroup cb18083 2 3 12 3358)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18082 : Safe b18082 := verifySplit b18082 (join (singleton hb18083) (verifyGroup cb18082 1 7 63 24466103996364440662931293351727779593))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18081 : Safe b18081 := verifySplit b18081 (join (singleton hb18082) (verifyGroup cb18081 1 7 66 16464222093491371876596981368936699613156200275444875))
+private def b18441 := child b18004 143743 7
+private def cb18441 := childVector b18441 [33554387,50331602,49938379,18874319,299630540,28311502,56180680,64987079,48740293,146220997,25161155,56612673,268433349,73596355]
+private def b18442 := child b18441 524287 19
+private def cb18442 := childVector b18442 [50331602,49938379,299630540,56180680,449445835,64987079,48740293,146220997,798868545,56612673,268433349,73596355,441578436,67108673,201326145]
+private def b18443 := child b18442 786431 18
+private def cb18443 := childVector b18443 [3196059601,1207959509,299630540,2339536841,2147090379,4260632517,798868545,3195474371,4830953417,268433349,4294934473,2130690113,441578436,1073739717,2415914435,4831828932,603978946,1207957955,3623873987]
+private def b18491 := child b18443 4194271 5
+private def cb18491 := childVector b18491 [3196059601,8253366215,12477530061,2339536841,2147090379,4260632517,3195474371,4830953417,14020117186,2415914435,4831828932,19327328199,3623873987,14495496133,2147466691]
+private def b18622 := child b18491 33554167 3
+private def cb18622 := childVector b18622 [3196059601,51136954325,38352715731,8253366215,12477530061,4260632517,3195474371,4830953417,66534642115,37386979269,56522047435,14020117186,51539509193,51136856770,4831828932,19327328199,3623873987,14495496133,12884800065,51539200451]
+private def b18692 := child b18622 66572383 5
+private def cb18692 := childVector b18692 [137438953439,12477530061,56522047435,84783071178,145960091969,51539509193,206158036939,19327328199,154618625994,14495496133,68718933957,12884800065,51539200451,25563795009,76691385153]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18692 : Safe b18692 := verifySplit b18692 (join (verifyGroup cb18692 0 11 91 15820901690657291743644871715213483780119885328424018560108474494872590047479710) (join (verifyGroup cb18692 11 2 34 84571023225639427141678490701) (verifyGroup cb18692 13 2 82 2353741437648408455461233479898866255679860337818733160664374751959)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18622 : Safe b18622 := verifySplit b18622 (join (verifyGroup cb18622 0 5 69 210867584242245953756733346761580444301068579955789) (join (singleton hb18692) (join (verifyGroup cb18622 6 9 90 1217745465549193600031120825019247661801347198400308802013020580515210449) (verifyGroup cb18622 15 5 56 468390450466914824830644095757708443669))))
+#print axioms hb18622
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18491 : Safe b18491 := verifySplit b18491 (join (verifyGroup cb18491 0 4 11 1444105) (join (verifyGroup cb18491 4 1 95 99332738839415347569613455391888092799100860605751651409035892809590723809) (join (verifyGroup cb18491 5 9 24 317279304173583) (singleton hb18622))))
+private def b19048 := child b18443 6899663 4
+private def cb19048 := childVector b19048 [3196059601,8253366215,2147090379,4260632517,798868545,3195474371,4294934473,2130690113,1073739717,603978946,1207957955,2649470529]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb19048 : Safe b19048 := verifySplit b19048 (join (verifyGroup cb19048 0 8 21 765592748092) (join (verifyGroup cb19048 8 2 96 6215214257429544808338543355031880859105604064296344286817763090547616285) (verifyGroup cb19048 10 2 9 1167)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18443 : Safe b18443 := verifySplit b18443 (join (verifyGroup cb18443 0 9 47 460491872326556892717411263723655198) (join (singleton hb18491) (join (verifyGroup cb18443 10 2 2 0) (join (singleton hb19048) (verifyGroup cb18443 13 6 89 49695041928733834999213847847649428357054258505627)))))
+private def b19264 := child b18442 780287 11
+private def cb19264 := childVector b19264 [1207959509,2339536841,2147090379,268433349,4294934473,441578436,1073739717,2415914435,599260354]
+private def b19268 := child b19264 4194271 5
+private def cb19268 := childVector b19268 [12477530061,2339536841,2147090379,4830953417,2415914435,4831828932,12784222152,2147466691]
+private def b19325 := child b19268 33554167 3
+private def cb19325 := childVector b19325 [12477530061,66534642115,56522047435,84783071178,51539509193,12784222152,76705333193,68718933957,12884800065,51539200451]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb19325 : Safe b19325 := verifySplit b19325 (join (verifyGroup cb19325 0 5 36 16860595005519238175257) (join (verifyGroup cb19325 5 3 75 302196669058132588364911795843293509507246495313473963755161) (verifyGroup cb19325 8 2 24 1512576648339)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb19268 : Safe b19268 := verifySplit b19268 (join (verifyGroup cb19268 0 7 56 208839098279701833867587895842706764) (singleton hb19325))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb19264 : Safe b19264 := verifySplit b19264 (join (verifyGroup cb19264 0 3 3 0) (join (singleton hb19268) (verifyGroup cb19264 4 5 66 415033749894078929141257808856844942183928038814)))
+private def b19549 := child b18442 1015423 7
+private def cb19549 := childVector b19549 [1207959509,299630540,449445835,2147090379,798868545,1811607494,268433349,2130690113,905962690,441578436,1987103171,1073739717,201326145,2415914435,519896515,2339534530]
+private def b19583 := child b19549 4194271 5
+private def cb19583 := childVector b19583 [3196059601,1207959509,299630540,449445835,2147090379,798868545,3195474371,1811607494,441578436,1987103171,1073739717,2415914435,519896515,2339534530,2147466691]
+private def b19669 := child b19583 6899663 4
+private def cb19669 := childVector b19669 [3196059601,1207959509,2147090379,4260632517,798868545,3195474371,4830953417,1073739717,2415914435,4831828932,519896515,2339534530,2147466691,2649470529]
+private def b19782 := child b19669 8123383 3
+private def cb19782 := childVector b19782 [3196059601,1207959509,2147090379,4260632517,3195474371,4830953417,1073739717,2415914435,4831828932,2147466691,2649470529,10597882307]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb19782 : Safe b19782 := verifySplit b19782 (join (verifyGroup cb19782 0 2 10 481354887) (join (verifyGroup cb19782 2 1 95 126081539385190513047131565182036755253556038863812613538513) (verifyGroup cb19782 3 9 85 21718992553739007784748908109038121991271753907826657033)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb19669 : Safe b19669 := verifySplit b19669 (join (verifyGroup cb19669 0 7 39 1623382100121705547802) (join (verifyGroup cb19669 7 3 73 579901050458693377220614049869160178869969369) (join (singleton hb19782) (verifyGroup cb19669 11 3 11 42))))
+#print axioms hb19669
+private def b20003 := child b19583 8123383 3
+private def cb20003 := childVector b20003 [3196059601,1207959509,2147090379,4260632517,798868545,3195474371,4830953417,1811607494,1987103171,1073739717,2415914435,4831828932,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20003 : Safe b20003 := verifySplit b20003 (join (verifyGroup cb20003 0 9 51 3486214222469386690421391133474) (verifyGroup cb20003 9 4 87 465882111156496482343127564731442252875203608037715855771))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb19583 : Safe b19583 := verifySplit b19583 (join (verifyGroup cb19583 0 8 85 1287288600536652769228955748860842253639694884295826747350685338327439091494942) (join (singleton hb19669) (join (verifyGroup cb19583 9 3 19 102706) (join (singleton hb20003) (verifyGroup cb19583 13 2 2 0)))))
+private def b20190 := child b19549 3145721 1
+private def cb20190 := childVector b20190 [3196059601,1207959509,299630540,2147090379,4260632517,798868545,3195474371,4830953417,268433349,4294934473,2130690113,441578436,519896515,2339534530,2415913666]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20190 : Safe b20190 := verifySplit b20190 (join (verifyGroup cb20190 0 11 85 138588650800226412111943489242288309299971028310441595275572) (join (verifyGroup cb20190 11 1 33 3170998681516296343) (verifyGroup cb20190 12 3 68 720986630951268954405508223836637864477658647375782361)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb19549 : Safe b19549 := verifySplit b19549 (join (verifyGroup cb19549 0 6 33 1648795338599348964634) (join (singleton hb19583) (join (verifyGroup cb19549 7 5 46 26522309731628360796) (join (singleton hb20190) (verifyGroup cb19549 13 3 22 79697454)))))
+private def b20399 := child b18442 761567 5
+private def cb20399 := childVector b20399 [3196059601,1207959509,299630540,2147090379,4260632517,798868545,3195474371,4830953417,268433349,4294934473,2130690113,441578436,1073739717,2415914435,4831828932,3119378374,292441665,584883394,1169766851]
+private def b20491 := child b20399 6899663 4
+private def cb20491 := childVector b20491 [3196059601,2147090379,4260632517,798868545,3195474371,4294934473,2130690113,1073739717,3119378374,1169766851,2649470529,10597882307]
+private def b20550 := child b20491 16777183 5
+private def cb20550 := childVector b20550 [3196059601,2147090379,4260632517,3195474371,4294934473,2130690113,25769607114,3119378374,18716270535,2649470529,10597882307,6442438209]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20550 : Safe b20550 := verifySplit b20550 (join (verifyGroup cb20550 0 9 95 2244150412279011605900268585613524255215394952566955796084774) (verifyGroup cb20550 9 3 11 172277965257))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20491 : Safe b20491 := verifySplit b20491 (join (verifyGroup cb20491 0 7 58 5290864533227330748594549042185309736997108715424030) (join (singleton hb20550) (verifyGroup cb20491 8 4 36 1122865192070718891280170034577)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20399 : Safe b20399 := verifySplit b20399 (join (verifyGroup cb20399 0 11 91 43245461040315427598935795192268037324451124684760129570) (join (singleton hb20491) (join (verifyGroup cb20399 12 4 54 2976451757506771997054131019802779) (join (verifyGroup cb20399 16 2 90 35064551994648583148557216297708202648978918969568338780629) (verifyGroup cb20399 18 1 10 1425)))))
+private def b20872 := child b18442 1149943 3
+private def cb20872 := childVector b20872 [1207959509,299630540,449445835,146220997,798868545,1811607494,268433349,905962690,1073739717,201326145,588770755,441578049]
+private def b20882 := child b20872 2284703 5
+private def cb20882 := childVector b20882 [3196059601,2147090379,4260632517,798868545,3195474371,268433349,4294934473,2130690113,1073739717,588770755,441578049,2339535812,877325889]
+private def b20909 := child b20882 9199543 3
+private def cb20909 := childVector b20909 [3196059601,2147090379,4260632517,798868545,3195474371,4294934473,2130690113,1073739717,2339535812,877325889,3532624449]
+private def b20937 := child b20909 16777183 5
+private def cb20937 := childVector b20937 [3196059601,2147090379,4260632517,3195474371,4294934473,2130690113,2339535812,3532624449,6442438209]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20937 : Safe b20937 := verifySplit b20937 (join (verifyGroup cb20937 0 6 73 97095398391575787948013165026256245276800716070) (verifyGroup cb20937 6 3 28 497540822886037))
+#print axioms hb20937
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20909 : Safe b20909 := verifySplit b20909 (join (verifyGroup cb20909 0 7 27 4041498393228351002) (join (singleton hb20937) (verifyGroup cb20909 8 3 21 1000796176156687)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20882 : Safe b20882 := verifySplit b20882 (join (verifyGroup cb20882 0 9 26 28236382752) (join (singleton hb20909) (verifyGroup cb20882 10 3 67 83654968664766086479670089279579294263499576694428552545247955)))
+private def b21129 := child b20872 4194271 5
+private def cb21129 := childVector b21129 [1207959509,299630540,449445835,2339536841,2147090379,798868545,1811607494,1073739717,2415914435,588770755,441578049,2649468610,2147466691]
+private def b21131 := child b21129 4681727 12
+private def cb21131 := childVector b21131 [2147090379,1073739717,588770755,441578049,2147466691,4794088388]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21131 : Safe b21131 := verifySplit b21131 (join (verifyGroup cb21131 0 3 81 882980935718120027735670557478784659641096761272262796694) (verifyGroup cb21131 3 3 28 8348163611734839169743))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21129 : Safe b21129 := verifySplit b21129 (join (verifyGroup cb21129 0 1 1 0) (join (singleton hb21131) (verifyGroup cb21129 2 11 93 146785416769115579856150843328120724739391624)))
+private def b21336 := child b20872 3145721 1
+private def cb21336 := childVector b21336 [3196059601,1207959509,299630540,2339536841,2147090379,798868545,3195474371,268433349,2130690113,588770755,441578049,2649468610,2415913666]
+private def b21363 := child b21336 4194271 5
+private def cb21363 := childVector b21363 [3196059601,1207959509,8253366215,2339536841,2147090379,4260632517,798868545,3195474371,4830953417,588770755,2649468610,2415913666,2147466691]
+private def b21446 := child b21363 9199543 3
+private def cb21446 := childVector b21446 [3196059601,38352715731,8253366215,12477530061,4260632517,3195474371,4830953417,12884873158,3532624449,14130497987,28260996036]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21446 : Safe b21446 := verifySplit b21446 (join (verifyGroup cb21446 0 4 51 19754927334578308551129857468631466813482133) (join (verifyGroup cb21446 4 1 79 9095407729434389501115772476923492812640109202914163598201349587) (verifyGroup cb21446 5 6 87 6191733068289062952479517165963098093463579984528609249359441309447775635)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21363 : Safe b21363 := verifySplit b21363 (join (verifyGroup cb21363 0 9 82 15636945171868244792242627593569364410099547960617575493) (join (singleton hb21446) (verifyGroup cb21363 10 3 27 854875662282782)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21336 : Safe b21336 := verifySplit b21336 (join (verifyGroup cb21336 0 7 26 64577275314490258484) (join (singleton hb21363) (verifyGroup cb21336 8 5 33 2886264164154)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb20872 : Safe b20872 := verifySplit b20872 (join (verifyGroup cb20872 0 3 9 4634) (join (singleton hb20882) (join (verifyGroup cb20872 4 2 2 0) (join (singleton hb21129) (join (verifyGroup cb20872 7 2 2 0) (join (singleton hb21336) (verifyGroup cb20872 10 2 17 557079)))))))
+#print axioms hb20872
+private def b21742 := child b18442 1048573 1
+private def cb21742 := childVector b21742 [1207959509,299630540,449445835,146220997,2147090379,798868545,1811607494,268433349,2130690113,905962690,441578436,1987103171,402651969,1207956033]
+private def b21792 := child b21742 4194271 5
+private def cb21792 := childVector b21792 [3196059601,1207959509,299630540,449445835,2339536841,2147090379,798868545,3195474371,1811607494,441578436,1987103171,402651969,1207956033,2147466691]
+private def b21856 := child b21792 6291437 1
+private def cb21856 := childVector b21856 [3196059601,1207959509,2339536841,2147090379,4260632517,798868545,3195474371,4830953417,441578436,2147466691]
+private def b21885 := child b21856 6899663 4
+private def cb21885 := childVector b21885 [3196059601,8253366215,12477530061,2147090379,4260632517,3195474371,2147466691,2649470529,10597882307]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21885 : Safe b21885 := verifySplit b21885 (join (verifyGroup cb21885 0 6 83 7584365397382059134708445820782866174675528712842169349287908484248) (verifyGroup cb21885 6 3 38 174170432330967483999765079))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21856 : Safe b21856 := verifySplit b21856 (join (verifyGroup cb21856 0 8 28 4098372796072215962) (join (singleton hb21885) (verifyGroup cb21856 9 1 6 15)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21792 : Safe b21792 := verifySplit b21792 (join (verifyGroup cb21792 0 11 63 361820159120932034012760969040324880410) (join (singleton hb21856) (verifyGroup cb21792 12 2 6 13)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb21742 : Safe b21742 := verifySplit b21742 (join (verifyGroup cb21742 0 7 49 12233315786507795585225926031595853846) (join (singleton hb21792) (verifyGroup cb21742 8 6 25 2282815564)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18442 : Safe b18442 := verifySplit b18442 (join (singleton hb18443) (join (singleton hb19264) (join (verifyGroup cb18442 2 3 22 8040320068291866) (join (singleton hb19549) (join (singleton hb20399) (join (verifyGroup cb18442 7 4 25 8304763379405031055) (join (singleton hb20872) (join (verifyGroup cb18442 12 1 1 0) (join (singleton hb21742) (verifyGroup cb18442 14 1 9 3341))))))))))
+private def b22053 := child b18441 786431 18
+private def cb22053 := childVector b22053 [299630540,64987079,146220997,268433349,73596355,441578436]
+private def b22055 := child b22053 1015423 7
+private def cb22055 := childVector b22055 [299630540,798868545,268433349,73596355,441578436,603978946,519896515]
+private def b22066 := child b22055 1149943 3
+private def cb22066 := childVector b22066 [3196059601,1207959509,299630540,2147090379,798868545,3195474371,268433349,2130690113,603978946,1207957955,3623873987,519896515,2339534530,588770755,441578049,2649468610]
+private def b22084 := child b22066 4194271 5
+private def cb22084 := childVector b22084 [3196059601,1207959509,2147090379,4260632517,798868545,3195474371,4830953417,1207957955,3623873987,2339534530,2649468610,10597874628,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22084 : Safe b22084 := verifySplit b22084 (join (verifyGroup cb22084 0 10 96 261553887985139690591388638376909956082443882655945227985757966533040336835525) (verifyGroup cb22084 10 3 24 159292217690476))
+private def b22220 := child b22066 8123383 3
+private def cb22220 := childVector b22220 [3196059601,1207959509,2147090379,4260632517,798868545,3195474371,4830953417,4294934473,2130690113,603978946,1207957955,3623873987,588770755,2649468610]
+private def b22263 := child b22220 9199543 3
+private def cb22263 := childVector b22263 [3196059601,1207959509,2147090379,4260632517,798868545,3195474371,4830953417,4294934473,2130690113,603978946,1207957955,3623873987,3532624449]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22263 : Safe b22263 := verifySplit b22263 (join (verifyGroup cb22263 0 10 95 21718629360998334569874463853175856968898350779201694793575641416004397154761) (verifyGroup cb22263 10 3 57 452291800430726361615505432116128747704854935))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22220 : Safe b22220 := verifySplit b22220 (join (verifyGroup cb22220 0 12 42 3364719049489777229563526) (join (singleton hb22263) (verifyGroup cb22220 13 1 1 0)))
+#print axioms hb22220
+private def b22466 := child b22066 6899657 1
+private def cb22466 := childVector b22466 [3196059601,2147090379,4260632517,798868545,3195474371,4294934473,2130690113,603978946,1207957955,519896515]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22466 : Safe b22466 := verifySplit b22466 (join (verifyGroup cb22466 0 9 24 128860798994) (verifyGroup cb22466 9 1 73 357037878489569237842695483785388372950583632370308083165077))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22066 : Safe b22066 := verifySplit b22066 (join (verifyGroup cb22066 0 6 17 120335768636) (join (singleton hb22084) (join (verifyGroup cb22066 7 4 15 213030) (join (singleton hb22220) (join (verifyGroup cb22066 12 2 49 31045895432907522070594) (join (singleton hb22466) (verifyGroup cb22066 15 1 1 0)))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22055 : Safe b22055 := verifySplit b22055 (join (verifyGroup cb22055 0 3 10 76) (join (singleton hb22066) (verifyGroup cb22055 4 3 3 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22053 : Safe b22053 := verifySplit b22053 (join (verifyGroup cb22053 0 1 1 0) (join (singleton hb22055) (verifyGroup cb22053 2 4 19 251892300)))
+private def b22587 := child b18441 780287 11
+private def cb22587 := childVector b22587 [50331602,64987079,146220997,268433349,73596355,441578436]
+private def b22628 := child b22587 1015423 7
+private def cb22628 := childVector b22628 [268433349,73596355,441578436,599260354,519896515]
+private def b22633 := child b22628 1149943 3
+private def cb22633 := childVector b22633 [1207959509,2147090379,268433349,599260354,519896515,2339534530,588770755,441578049,2649468610]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22633 : Safe b22633 := verifySplit b22633 (join (verifyGroup cb22633 0 7 92 494562165273943099247805376568347345679599112578028439755918365805900) (verifyGroup cb22633 7 2 55 6321385344731854915557672653178533736520205))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22628 : Safe b22628 := verifySplit b22628 (join (verifyGroup cb22628 0 1 4 11) (join (singleton hb22633) (verifyGroup cb22628 2 3 3 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb22587 : Safe b22587 := verifySplit b22587 (join (verifyGroup cb22587 0 1 40 5501582348500532959576913) (join (singleton hb22628) (verifyGroup cb22587 2 4 12 5692)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18441 : Safe b18441 := verifySplit b18441 (join (singleton hb18442) (join (singleton hb22053) (join (singleton hb22587) (join (verifyGroup cb18441 3 3 74 311710361015184483192636395199344927376374625877598747) (join (verifyGroup cb18441 6 2 51 708915534253840099352411762035630795) (join (verifyGroup cb18441 8 2 74 245343768114235417451628853735028384361244115) (verifyGroup cb18441 10 4 77 1581535921190875654361942510057784884758537647614683007506997987089)))))))
+#print axioms hb18441
+private def b23075 := child b18004 190391 3
+private def cb23075 := childVector b23075 [33554387,50331602,12484553,49938379,18874319,73021891,110395337,164299329,25161155,146220226]
+private def b23076 := child b23075 524287 19
+private def cb23076 := childVector b23076 [50331602,49938379,299630540,73021891,110395337,164299329,268433349,146220226,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb23076 : Safe b23076 := verifySplit b23076 (join (verifyGroup cb23076 0 8 87 540492350111109453452671656106402644853771685998643688277) (verifyGroup cb23076 8 2 23 1548490808288661))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb23075 : Safe b23075 := verifySplit b23075 (join (singleton hb23076) (join (verifyGroup cb23075 1 7 64 336921073676803328056535446256611995033247352611013197) (verifyGroup cb23075 8 2 37 348852764395086733833712723)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18004 : Safe b18004 := verifySplit b18004 (join (verifyGroup cb18004 0 2 76 19000012690220851764095795447098271999935969199195) (join (singleton hb18081) (join (verifyGroup cb18004 3 4 77 17121059158403633201672669707852285342206779020450835114) (join (singleton hb18441) (join (verifyGroup cb18004 8 3 3 0) (join (singleton hb23075) (verifyGroup cb18004 12 3 93 4316388932080761490099384804868888254674843502322198391974)))))))
+private def b23399 := child b18003 73727 13
+private def cb23399 := childVector b23399 [33554387,50331602,49938379,73021891,110395337,64987079,48740293,25161155]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb23399 : Safe b23399 := verifySplit b23399 (join (verifyGroup cb23399 0 2 96 209585959344896536887684694447325753865731827745392056920407980361709283671384791) (verifyGroup cb23399 2 6 15 31406726138122))
+private def b23520 := child b18003 143743 7
+private def cb23520 := childVector b23520 [33554387,50331602,12484553,49938379,18874319,28311502,56180680,64987079,12185027,48740293,25161155,56612673,73596355]
+private def b23548 := child b23520 195071 9
+private def cb23548 := childVector b23548 [33554387,50331602,18874319,64987079,48740293,146220997,25161155,73596355]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb23548 : Safe b23548 := verifySplit b23548 (join (verifyGroup cb23548 0 2 94 33644479205450948168467744342099933690076134260173457215389504339) (verifyGroup cb23548 2 6 65 61517951536635913795084059189365940065348345603303719499))
+private def b23750 := child b23520 190391 3
+private def cb23750 := childVector b23750 [33554387,50331602,12484553,49938379,18874319,25161155,73596355,146220226]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb23750 : Safe b23750 := verifySplit b23750 (join (verifyGroup cb23750 0 5 80 43773965709608285867037823136855854044733160923242492753) (verifyGroup cb23750 5 3 35 8908225641619924895832403637455))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb23520 : Safe b23520 := verifySplit b23520 (join (verifyGroup cb23520 0 2 27 1295226201191253) (join (singleton hb23548) (join (verifyGroup cb23520 3 5 42 2046419284375205172963440771091877423270) (join (singleton hb23750) (verifyGroup cb23520 9 4 40 15637991616390767552851268490340770)))))
+private def b23949 := child b18003 63463 3
+private def cb23949 := childVector b23949 [33554387,50331602,49938379,299630540,28311502,56180680,449445835,73021891,110395337,438131652,164299329,56612673,73109313]
+private def b23950 := child b23949 524287 19
+private def cb23950 := childVector b23950 [3196059601,1207959509,299630540,449445835,1766326221,438131652,1752526790,164299329,985796290,2147090379,798868545,3195474371,1811607494,877312451,1073739717,201326145,2415914435]
+private def b24019 := child b23950 3145721 1
+private def cb24019 := childVector b24019 [3196059601,1207959509,1766326221,7065305039,1752526790,3505053639,2147090379,4260632517,3195474371,4830953417,6189927106,9284890689,12884873158,2415913666]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24019 : Safe b24019 := verifySplit b24019 (join (verifyGroup cb24019 0 4 85 1022578363927687520983806301739032582451828601669440295504563065532807679241) (verifyGroup cb24019 4 10 92 3099790718363132682749557523182654260224697062909195488221287999597593551))
+#print axioms hb24019
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb23950 : Safe b23950 := verifySplit b23950 (join (verifyGroup cb23950 0 15 68 374146446892710590340266471978776343463558) (join (singleton hb24019) (verifyGroup cb23950 16 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb23949 : Safe b23949 := verifySplit b23949 (join (singleton hb23950) (verifyGroup cb23949 1 12 82 4569712441949128328622617582930723102970824066164467502627042483725552277))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb18003 : Safe b18003 := verifySplit b18003 (join (singleton hb18004) (join (verifyGroup cb18003 1 4 18 54529348) (join (singleton hb23399) (join (verifyGroup cb18003 6 3 9 17) (join (singleton hb23520) (join (verifyGroup cb18003 10 1 43 4117340543139194450679317224018765) (join (singleton hb23949) (verifyGroup cb18003 12 4 34 2162643851873485651))))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16553 : Safe b16553 := verifySplit b16553 (join (verifyGroup cb16553 0 4 39 4427225720122962968998) (join (singleton hb16593) (join (singleton hb17435) (join (verifyGroup cb16553 6 2 15 828558093) (join (singleton hb17612) (join (verifyGroup cb16553 9 4 62 577103581630869761363267325488350268954461585) (join (singleton hb18003) (verifyGroup cb16553 14 1 1 0))))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb16552 : Safe b16552 := verifySplit b16552 (join (singleton hb16553) (verifyGroup cb16552 1 8 10 36))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb15 : Safe b15 := verifySplit b15 (join (verifyGroup cb15 0 1 52 16495048181200053768388536961303) (join (singleton hb68) (join (verifyGroup cb15 2 4 12 102107940) (join (singleton hb13293) (join (verifyGroup cb15 7 1 1 0) (join (singleton hb13415) (join (verifyGroup cb15 9 2 2 0) (join (singleton hb16552) (verifyGroup cb15 12 1 1 0)))))))))
+private def b24339 := child b2 6143 11
+private def cb24339 := childVector b24339 [524237,503873,761799,1170372,431169,1724867,1572546,2358849]
+private def b24377 := child b24339 7873 1
+private def cb24377 := childVector b24377 [524237,1724867,2587330,1572546,2358849,3023169]
+private def b24378 := child b24377 8191 13
+private def cb24378 := childVector b24378 [4718541,1724867,2587330,1572546,2358849,4030915,3023169,1048385]
+private def b24394 := child b24378 16381 1
+private def cb24394 := childVector b24394 [8388561,4718541,9199559,1724867,2587330,1572546,2358849,7076673,4030915,3023169]
+private def b24405 := child b24394 24571 2
+private def cb24405 := childVector b24405 [8388561,4718541,9199559,1724867,2587330,4030915,3023169]
+private def b24409 := child b24405 26951 3
+private def cb24409 := childVector b24409 [8388561,4030915,3023169,25161155]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24409 : Safe b24409 := verifySplit b24409 (join (verifyGroup cb24409 0 1 4 11) (join (verifyGroup cb24409 1 1 94 12638812893845993830186581813610238142890149663272116528037121070289) (verifyGroup cb24409 2 2 5 11)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24405 : Safe b24405 := verifySplit b24405 (join (verifyGroup cb24405 0 3 3 0) (join (singleton hb24409) (verifyGroup cb24405 4 3 18 80421119898435)))
+#print axioms hb24405
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24394 : Safe b24394 := verifySplit b24394 (join (verifyGroup cb24394 0 5 10 461928) (join (singleton hb24405) (verifyGroup cb24394 6 4 10 36877)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24378 : Safe b24378 := verifySplit b24378 (join (verifyGroup cb24378 0 7 15 364294) (singleton hb24394))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24377 : Safe b24377 := verifySplit b24377 (join (singleton hb24378) (verifyGroup cb24377 1 5 5 0))
+private def b24548 := child b24339 6737 1
+private def cb24548 := childVector b24548 [524237,503873,3121095,761799,1572546,2358849,1724610]
+private def b24549 := child b24548 8191 13
+private def cb24549 := childVector b24549 [4063179,3121095,761799,6094794,1572546,2358849,1724610,6898628,1048385]
+private def b24552 := child b24549 11903 7
+private def cb24552 := childVector b24552 [8388561,1572546,1724610,6898628,1048385]
+private def b24554 := child b24552 24571 2
+private def cb24554 := childVector b24554 [8388561,33554387,6898628,16775109]
+private def b24566 := child b24554 107791 4
+private def cb24566 := childVector b24566 [8388561,33554387,16775109,67100615,50321349]
+private def b24567 := child b24566 131071 17
+private def cb24567 := childVector b24567 [33554387,16775109,67100615,195018696,50321349]
+private def b24568 := child b24567 524287 19
+private def cb24568 := childVector b24568 [67100615,195018696,50321349,399426113,268433349,67108673]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24568 : Safe b24568 := verifySplit b24568 (join (verifyGroup cb24568 0 2 88 2317205988998815654991586882449841170654293516216512536124401884687) (verifyGroup cb24568 2 4 61 535029106198460168151118967695873416907440613530588111))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24567 : Safe b24567 := verifySplit b24567 (join (singleton hb24568) (verifyGroup cb24567 1 4 30 6753049091231064622674765))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24566 : Safe b24566 := verifySplit b24566 (join (singleton hb24567) (verifyGroup cb24566 1 4 12 12947990))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24554 : Safe b24554 := verifySplit b24554 (join (verifyGroup cb24554 0 2 11 6587789) (join (singleton hb24566) (verifyGroup cb24554 3 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24552 : Safe b24552 := verifySplit b24552 (join (verifyGroup cb24552 0 1 1 0) (join (singleton hb24554) (verifyGroup cb24552 2 3 13 15092548171)))
+#print axioms hb24552
+private def b24800 := child b24549 16381 1
+private def cb24800 := childVector b24800 [8388561,4063179,3121095,6094794,1572546,2358849,1724610,6898628]
+private def b24808 := child b24800 24571 2
+private def cb24808 := childVector b24808 [8388561,4063179,16252877,3121095,12484553,6094794,1724610,6898628]
+private def b24921 := child b24808 26947 2
+private def cb24921 := childVector b24921 [33554387,16252877,50331602,12484553,49938379,48377798,25161155,50321349]
+private def b24946 := child b24921 253951 13
+private def cb24946 := childVector b24946 [33554387,50331602,49938379,25161155,50321349,301928390,165562309,32505665,195034306]
+private def b24947 := child b24946 524287 19
+private def cb24947 := childVector b24947 [50331602,49938379,798868545,50321349,399426113,301928390,603856839,882999241,165562309,520091589,195034306,780137412,67108673,201326145]
+private def b24996 := child b24947 1048573 1
+private def cb24996 := childVector b24996 [3196059601,2147090379,798868545,3195474371,399426113,301928390,603856839,882999241,1752201667,1314151233,520091589,2080366535,195034306,780137412,402651969]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24996 : Safe b24996 := verifySplit b24996 (join (verifyGroup cb24996 0 10 81 10700239628654426195939770584228992295258480602094006580410210608) (join (verifyGroup cb24996 10 4 90 33668133825808787293207620115234110140520840226707780179632672051017952039900699) (verifyGroup cb24996 14 1 33 271010435148069195922082577)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24947 : Safe b24947 := verifySplit b24947 (join (verifyGroup cb24947 0 12 48 16881347997471786509581544269603657) (join (singleton hb24996) (verifyGroup cb24947 13 1 4 11)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24946 : Safe b24946 := verifySplit b24946 (join (singleton hb24947) (verifyGroup cb24946 1 8 27 1268974011815433))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24921 : Safe b24921 := verifySplit b24921 (join (verifyGroup cb24921 0 1 24 340213669384926674571733) (join (singleton hb24946) (verifyGroup cb24921 2 6 43 393199967441793239694105834189214292945042)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24808 : Safe b24808 := verifySplit b24808 (join (verifyGroup cb24808 0 3 39 6226097872608779) (join (verifyGroup cb24808 3 3 73 441391650721721090644258846759227851877668304352428360399) (join (singleton hb24921) (verifyGroup cb24808 7 1 12 90957))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24800 : Safe b24800 := verifySplit b24800 (join (verifyGroup cb24800 0 4 7 3094) (join (singleton hb24808) (join (verifyGroup cb24800 5 1 6 1163) (verifyGroup cb24800 6 2 96 25345725793761515538451397970476534101220880960552484650135926958983777452755))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24549 : Safe b24549 := verifySplit b24549 (join (verifyGroup cb24549 0 2 2 0) (join (singleton hb24552) (join (verifyGroup cb24549 3 5 26 1697097006221346) (singleton hb24800))))
+private def b25389 := child b24548 7873 1
+private def cb25389 := childVector b25389 [524237,1572546,2358849,1724610,4030915,3023169]
+private def b25390 := child b25389 8191 13
+private def cb25390 := childVector b25390 [8388561,33554387,6898628,4030915,16775109,12581315]
+private def b25441 := child b25390 107791 4
+private def cb25441 := childVector b25441 [8388561,33554387,50331602,16775109,67100615,12581315,82783426]
+private def b25442 := child b25441 131071 17
+private def cb25442 := childVector b25442 [33554387,50331602,100646856,150970311,67100615,82783426,268433349]
+private def b25443 := child b25442 524287 19
+private def cb25443 := childVector b25443 [1610350540,6441402318,1031929803,3095789515,883023815,4294934473,1073739717]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25443 : Safe b25443 := verifySplit b25443 (join (verifyGroup cb25443 0 4 47 500519285303609231386940474661379593) (join (verifyGroup cb25443 4 2 94 106292020910846413104382882851206459657138063948037939362014319462949853608678638289) (verifyGroup cb25443 6 1 14 361423)))
+#print axioms hb25443
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25442 : Safe b25442 := verifySplit b25442 (join (singleton hb25443) (join (verifyGroup cb25442 1 3 14 302064333) (join (verifyGroup cb25442 4 1 95 366872884883328835538219227293489053844977499958316861503830339348776306523847025747) (verifyGroup cb25442 5 2 5 203))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25441 : Safe b25441 := verifySplit b25441 (join (singleton hb25442) (verifyGroup cb25441 1 6 63 143438658197944080768748519572882911264126603279))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25390 : Safe b25390 := verifySplit b25390 (join (verifyGroup cb25390 0 2 50 217305229361047962883064655) (join (singleton hb25441) (verifyGroup cb25390 3 3 62 61356996312853721780751021922046109099816147)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25389 : Safe b25389 := verifySplit b25389 (join (singleton hb25390) (verifyGroup cb25389 1 5 15 5767885))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24548 : Safe b24548 := verifySplit b24548 (join (singleton hb24549) (join (singleton hb25389) (verifyGroup cb24548 2 5 5 6)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb24339 : Safe b24339 := verifySplit b24339 (join (verifyGroup cb24339 0 1 37 17299733599666603925) (join (singleton hb24377) (join (verifyGroup cb24339 2 2 2 3) (join (singleton hb24548) (verifyGroup cb24339 5 3 3 0)))))
+private def b25863 := child b2 4463 4
+private def cb25863 := childVector b25863 [524237,393163,431169,1724867,1142466,1713729]
+private def b25878 := child b25863 6143 11
+private def cb25878 := childVector b25878 [524237,1142466,1572546]
+private def b25879 := child b25878 8191 13
+private def cb25879 := childVector b25879 [8388561,9199559,1142466,1572546,1048385]
+private def b25882 := child b25879 17851 2
+private def cb25882 := childVector b25882 [8388561,33554387,9199559,16775109,36558789]
+private def b25883 := child b25882 131071 17
+private def cb25883 := childVector b25883 [33554387,73021891,100646856,16775109,67100615,36558789]
+private def b25962 := child b25883 262111 5
+private def cb25962 := childVector b25962 [33554387,73021891,100646856,199721154,36558789,268433349,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25962 : Safe b25962 := verifySplit b25962 (join (verifyGroup cb25962 0 6 91 30374223777571830440769544636890813350942425362114822292052653339208825456093028461516276976255825) (verifyGroup cb25962 6 1 11 5383684813))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25883 : Safe b25883 := verifySplit b25883 (join (verifyGroup cb25883 0 3 78 730367520104990979785256046625275238516730805522492946315223569) (join (singleton hb25962) (verifyGroup cb25883 4 2 6 26)))
+#print axioms hb25883
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25882 : Safe b25882 := verifySplit b25882 (join (singleton hb25883) (join (verifyGroup cb25882 1 2 94 9959914916550841812601121017433308051938664092641315051354147521508139059106) (verifyGroup cb25882 3 2 18 3503505613)))
+private def b26183 := child b25879 24571 2
+private def cb26183 := childVector b26183 [8388561,9199559,18280390,16775109]
+private def b26184 := child b26183 131071 17
+private def cb26184 := childVector b26184 [33554387,9199559,18280390,16775109]
+private def b26186 := child b26184 143743 7
+private def cb26186 := childVector b26186 [33554387,18280390,16775109,67100615,50321349]
+private def b26203 := child b26186 262111 5
+private def cb26203 := childVector b26203 [33554387,18280390,50321349,73596355,33550145]
+private def b26205 := child b26203 285631 6
+private def cb26205 := childVector b26205 [33554387,50321349,73596355,33550145,36560705]
+private def b26228 := child b26205 524221 1
+private def cb26228 := childVector b26228 [33554387,50321349,73596355,36560705,146243011]
+private def b26229 := child b26228 524287 19
+private def cb26229 := childVector b26229 [50321349,268433349,73596355,36560705,146243011,67108673]
+private def b26252 := child b26229 571261 1
+private def cb26252 := childVector b26252 [50321349,399426113,268433349,73596355,67108673,292485571]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26252 : Safe b26252 := verifySplit b26252 (join (verifyGroup cb26252 0 4 38 4026088796042673906201049306550477) (verifyGroup cb26252 4 2 63 5374467990040642162361496143473082575980375162457788173))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26229 : Safe b26229 := verifySplit b26229 (join (verifyGroup cb26229 0 3 22 62833410049421) (join (singleton hb26252) (verifyGroup cb26229 4 2 5 790)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26228 : Safe b26228 := verifySplit b26228 (join (singleton hb26229) (verifyGroup cb26228 1 4 9 2852))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26205 : Safe b26205 := verifySplit b26205 (join (verifyGroup cb26205 0 3 22 13514287878873295) (join (singleton hb26228) (verifyGroup cb26205 4 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26203 : Safe b26203 := verifySplit b26203 (join (verifyGroup cb26203 0 1 1 0) (join (singleton hb26205) (verifyGroup cb26203 2 3 6 812)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26186 : Safe b26186 := verifySplit b26186 (join (verifyGroup cb26186 0 2 16 26019742) (join (singleton hb26203) (verifyGroup cb26186 3 2 2 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26184 : Safe b26184 := verifySplit b26184 (join (verifyGroup cb26184 0 1 1 0) (join (singleton hb26186) (verifyGroup cb26184 2 2 10 199962)))
+#print axioms hb26184
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26183 : Safe b26183 := verifySplit b26183 (join (singleton hb26184) (verifyGroup cb26183 1 3 9 101131))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25879 : Safe b25879 := verifySplit b25879 (join (verifyGroup cb25879 0 2 2 0) (join (singleton hb25882) (join (singleton hb26183) (verifyGroup cb25879 4 1 82 2317508376690380967098341114376903166630401858896469545871506969551))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25878 : Safe b25878 := verifySplit b25878 (join (singleton hb25879) (verifyGroup cb25878 1 2 2 3))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb25863 : Safe b25863 := verifySplit b25863 (join (verifyGroup cb25863 0 1 14 303696143) (join (singleton hb25878) (verifyGroup cb25863 2 4 83 648934432355454026651873380465072782011889592597124500290009162146763)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb2 : Safe b2 := verifySplit b2 (join (verifyGroup cb2 0 1 12 851) (join (singleton hb15) (join (verifyGroup cb2 2 1 13 852939) (join (singleton hb24339) (join (verifyGroup cb2 4 2 2 0) (join (singleton hb25863) (verifyGroup cb2 7 7 47 8513603195183629006733372434792905)))))))
+private def b26610 := child b0 991 5
+private def cb26610 := childVector b26610 [524237,393163,215746,863172,1294787,1170372,442312,1769418,971073,1942210,438849,1755587,507331,1141569]
+private def b26638 := child b26610 6143 11
+private def cb26638 := childVector b26638 [524237,863172,3121095,1294787,1170372,507331,1141569,1572546,2358849]
+private def b26639 := child b26638 8191 13
+private def cb26639 := childVector b26639 [863172,3452870,3121095,4718541,1294787,1170372,1141569,1572546,2358849,1048385]
+private def b26640 := child b26639 13487 4
+private def cb26640 := childVector b26640 [8388561,3121095,1572546,2358849,1048385]
+private def b26650 := child b26640 16381 1
+private def cb26650 := childVector b26650 [8388561,3121095,12484553,12177350,1572546,2358849]
+private def b26695 := child b26650 36857 1
+private def cb26695 := childVector b26695 [8388561,33554387,37741508]
+private def b26696 := child b26695 131071 17
+private def cb26696 := childVector b26696 [33554387,129892299,37741508]
+private def b26697 := child b26696 524287 19
+private def cb26697 := childVector b26697 [129892299,220970952,37741508,268433349,67108673]
+private def b26700 := child b26697 589711 4
+private def cb26700 := childVector b26700 [129892299,220970952,268433349,67108673,75482945]
+private def b26704 := child b26700 1048573 1
+private def cb26704 := childVector b26704 [129892299,220970952,268433349,75482945]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26704 : Safe b26704 := verifySplit b26704 (verifyGroup cb26704 0 4 96 349255209165454988448364571969166855824973203748151853172336527515151013700096450749249136117191113)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26700 : Safe b26700 := verifySplit b26700 (join (verifyGroup cb26700 0 3 3 0) (join (singleton hb26704) (verifyGroup cb26700 4 1 63 13806189579826180664015435862486161759032904416853005133)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26697 : Safe b26697 := verifySplit b26697 (join (verifyGroup cb26697 0 2 2 0) (join (singleton hb26700) (verifyGroup cb26697 3 2 2 6)))
+#print axioms hb26697
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26696 : Safe b26696 := verifySplit b26696 (join (singleton hb26697) (verifyGroup cb26696 1 2 5 1558))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26695 : Safe b26695 := verifySplit b26695 (join (singleton hb26696) (verifyGroup cb26695 1 2 2 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26650 : Safe b26650 := verifySplit b26650 (join (verifyGroup cb26650 0 5 44 198922171019732480053146738701) (singleton hb26695))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26640 : Safe b26640 := verifySplit b26640 (join (verifyGroup cb26640 0 4 9 60) (singleton hb26650))
+private def b26890 := child b26639 16381 1
+private def cb26890 := childVector b26890 [8388561,3452870,6905799,3121095,4718541,1294787,1170372,1141569,1572546,2358849,7076673]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26890 : Safe b26890 := verifySplit b26890 (join (verifyGroup cb26890 0 9 95 51800668795068764204842500182526884259681651434230715580985515286468110) (verifyGroup cb26890 9 2 6 13))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26639 : Safe b26639 := verifySplit b26639 (join (singleton hb26640) (join (verifyGroup cb26639 1 8 17 503915544) (singleton hb26890)))
+private def b26999 := child b26638 7927 3
+private def cb26999 := childVector b26999 [524237,863172,3452870,3121095,4718541,1294787,1170372,1572546,2358849]
+private def b27000 := child b26999 8191 13
+private def cb27000 := childVector b27000 [8388561,3452870,6905799,3121095,12484553,4718541,18874319,1294787,20717511,1572546,2358849,7076673,16775109,12581315]
+private def b27030 := child b27000 48767 7
+private def cb27030 := childVector b27030 [8388561,33554387,3452870,6905799,16775109,12581315,18726465]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27030 : Safe b27030 := verifySplit b27030 (join (verifyGroup cb27030 0 2 12 3855) (join (verifyGroup cb27030 2 1 95 1097969133407580248301873058411257334133012457782371531703212764389047554945749677005) (verifyGroup cb27030 3 4 30 13835252021934023501)))
+private def b27179 := child b27000 24571 2
+private def cb27179 := childVector b27179 [8388561,33554387,36543428,50331602,55246794,12484553,49938379,54815171,18874319,20717511,97406918,36527555,16775109,67100615,12581315,37744067,50321349,113223107]
+private def b27180 := child b27179 131071 17
+private def cb27180 := childVector b27180 [50331602,55246794,49938379,54815171,219260869,662962124,299630540,128861249,97406918,855354945,386583873,67100615,50321349,399426113,301928390,603856839,113223107,268433349]
+private def b27181 := child b27180 786431 18
+private def cb27181 := childVector b27181 [3196059601,3508174793,7016349642,855354945,3421419971,386583873,3092671428,1767683266,1597834691,399426113,603856839,4294934473,2130690113,603978946,1207957955]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27181 : Safe b27181 := verifySplit b27181 (join (verifyGroup cb27181 0 10 90 144813305363654525396321334966948688988795834298093171986454339672) (verifyGroup cb27181 10 5 25 64798781576862697741))
+#print axioms hb27181
+private def b27297 := child b27180 863231 10
+private def cb27297 := childVector b27297 [3196059601,386583873,3092671428,1597834691,399426113,301928390,603856839,268433349,2130690113,220987074,3535794118]
+private def b27318 := child b27297 4194271 5
+private def cb27318 := childVector b27318 [3196059601,8247123911,3092671428,1597834691,8311047233,9661710283,19323420620,3535794118,2147466691]
+private def b27339 := child b27318 33554167 3
+private def cb27339 := childVector b27339 [3196059601,8247123911,32988495817,3092671428,8311047233,9661710283,19323420620,3535794118,12884800065]
+private def b27368 := child b27339 55246783 6
+private def cb27368 := childVector b27368 [51136954325,8247123911,32988495817,103066632144,8311047233,132976756677,9661710283,19323420620,76689825735,68718933957,12884800065,51539200451]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27368 : Safe b27368 := verifySplit b27368 (join (verifyGroup cb27368 0 10 84 2058394471543194127412877713977820091285869463235774629488483411477700600726) (verifyGroup cb27368 10 2 14 5920491791))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27339 : Safe b27339 := verifySplit b27339 (join (verifyGroup cb27339 0 7 28 252836150910137357) (join (singleton hb27368) (verifyGroup cb27339 8 1 2 7)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27318 : Safe b27318 := verifySplit b27318 (join (verifyGroup cb27318 0 8 20 317924231447433) (singleton hb27339))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27297 : Safe b27297 := verifySplit b27297 (join (verifyGroup cb27297 0 7 20 757392609798) (join (singleton hb27318) (verifyGroup cb27297 8 3 51 207293062350378969786782146759482)))
+private def b27629 := child b27180 1048447 7
+private def cb27629 := childVector b27629 [219260869,1207959509,662962124,299630540,128861249,855354945,386583873,399426113,301928390,603856839,1811570631,268433349,2130690113,134201153,402603585]
+private def b27644 := child b27629 2013457 1
+private def cb27644 := childVector b27644 [137438953439,56572772308,84859158483,339436634069,154587365327,84841893830,169683787719,57970261964,25769607114,42429255489,25766633415,65976958921,49482719175,296896315336]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27644 : Safe b27644 := verifySplit b27644 (join (verifyGroup cb27644 0 8 53 10192684703662629075380617939786251121812505485) (join (verifyGroup cb27644 8 2 56 4136488835921752388669925752404973271197330039876064399852852691) (join (verifyGroup cb27644 10 2 95 15254110811671019264000612652935035297491086264908845398818446098389850051174678574558338910820051) (verifyGroup cb27644 12 2 23 320511175353169))))
+private def b27904 := child b27629 4194271 5
+private def cb27904 := childVector b27904 [3196059601,3508174793,1207959509,662962124,299630540,855354945,3421419971,386583873,3092671428,399426113,301928390,603856839,1811570631,402603585,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27904 : Safe b27904 := verifySplit b27904 (join (verifyGroup cb27904 0 10 79 1893098829141412209891109904286610430116289863148633414353495076) (join (verifyGroup cb27904 10 3 77 407236118167258930323168959169993730266357887200887125) (verifyGroup cb27904 13 2 22 23018675225)))
+private def b28084 := child b27629 2096893 1
+private def cb28084 := childVector b28084 [3196059601,51136954325,3508174793,7016349642,56130797517,38352715731,36495146952,8247123911,32988495817,3421419971,3092671428,18556028869,37112057798,9661710283,19323420620,10605236675,4294934473,25769607114,42429255489,34087092545]
+private def b28274 := child b28084 67108351 9
+private def cb28274 := childVector b28274 [137438953439,56572772308,51136954325,56130797517,84859158483,38352715731,36495146952,8247123911,32988495817,82114080710,18556028869,37112057798,74224115655,9661710283,19323420620,154587365327,10605236675,84841893830,76689825735,57970261964,34087092545,34359475651,51539213506]
+private def b28442 := child b28274 301928447 12
+private def cb28442 := childVector b28442 [137438953439,56572772308,51136954325,56130797517,36495146952,32988495817,34087092545,206132969417,204522555586,34359475651,51539213506]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb28442 : Safe b28442 := verifySplit b28442 (join (verifyGroup cb28442 0 6 63 81545768241535570765759598907150877416087888918) (join (verifyGroup cb28442 6 3 76 4583007724429919130726915863825535696805341402747136438732767825) (verifyGroup cb28442 9 2 81 74148904884092573315650021957579646975397288233967429849683483427801)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb28274 : Safe b28274 := verifySplit b28274 (join (verifyGroup cb28274 0 10 95 1819840820352126577906135222935354437562506072729601046) (join (verifyGroup cb28274 10 4 72 4058052940452653421508368170919758322745939186471852114825) (join (singleton hb28442) (join (verifyGroup cb28274 15 6 76 22448828284963551608700372514002655454424027153639334) (verifyGroup cb28274 21 2 56 3991254119405227347705535662247)))))
+#print axioms hb28274
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb28084 : Safe b28084 := verifySplit b28084 (join (verifyGroup cb28084 0 9 80 5788260815383137456124327386966632067230396827605526190707999445) (join (verifyGroup cb28084 9 5 96 4642381511316479805586624412310860495465950106508331541570523896016700573) (join (verifyGroup cb28084 14 2 13 106515) (join (singleton hb28274) (verifyGroup cb28084 17 3 3 0)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27629 : Safe b27629 := verifySplit b27629 (join (verifyGroup cb27629 0 4 14 44058245915213) (join (singleton hb27644) (join (verifyGroup cb27629 5 6 32 2666717596368334620950) (join (singleton hb27904) (join (verifyGroup cb27629 12 1 1 0) (join (singleton hb28084) (verifyGroup cb27629 14 1 8 4623)))))))
+private def b28806 := child b27180 786271 5
+private def cb28806 := childVector b28806 [3196059601,3508174793,7016349642,1207959509,662962124,855354945,3421419971,386583873,3092671428,1767683266,1597834691,4294934473,2130690113,2415424452,905784129]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb28806 : Safe b28806 := verifySplit b28806 (join (verifyGroup cb28806 0 10 96 28532332797575693200082666036032709594892931551663449186489772269299068327405064312) (verifyGroup cb28806 10 5 21 3862253806603))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27180 : Safe b27180 := verifySplit b27180 (join (singleton hb27181) (join (singleton hb27297) (join (verifyGroup cb27180 2 6 59 628964592258788235234205803755426978667763217) (join (verifyGroup cb27180 8 3 50 299909349662013739915920848078009324369) (join (singleton hb27629) (join (singleton hb28806) (verifyGroup cb27180 13 5 20 633974246810642)))))))
+private def b28944 := child b27179 524287 19
+private def cb28944 := childVector b28944 [36543428,50331602,55246794,49938379,54815171,128861249,97406918,36527555,67100615,37744067,50321349,113223107,67108673]
+private def b29171 := child b28944 786271 5
+private def cb29171 := childVector b29171 [50331602,55246794,54815171,128861249,97406918,67100615,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb29171 : Safe b29171 := verifySplit b29171 (join (verifyGroup cb29171 0 6 93 24157427772300693167473942430426969851204090538999037979370325) (verifyGroup cb29171 6 2 5 11))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb28944 : Safe b28944 := verifySplit b28944 (join (verifyGroup cb28944 0 1 86 56579777289321622551221847791164159375284476310693949334357) (join (verifyGroup cb28944 1 6 93 71058165388026057235680080561744130238710010745892777985418067) (join (verifyGroup cb28944 7 3 47 98937254296088895121536334436914107790159) (join (singleton hb29171) (verifyGroup cb28944 11 2 5 22)))))
+private def b29296 := child b27179 195071 9
+private def cb29296 := childVector b29296 [33554387,50331602,55246794,97406918,16775109,67100615,50321349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb29296 : Safe b29296 := verifySplit b29296 (join (verifyGroup cb29296 0 5 93 23066661517653016065444443892315506116107948904850217735343677565380510293) (verifyGroup cb29296 5 2 29 10901789112433623114684939))
+private def b29490 := child b27179 262111 5
+private def cb29490 := childVector b29490 [33554387,36543428,50331602,55246794,49938379,54815171,18874319,20717511,128861249,97406918,36527555,50321349,113223107,33550145]
+private def b29491 := child b29490 524287 19
+private def cb29491 := childVector b29491 [36543428,50331602,55246794,49938379,54815171,219260869,299630540,128861249,97406918,36527555,50321349,301928390,113223107,301951809,67108673,201326145]
+private def b29706 := child b29491 786271 5
+private def cb29706 := childVector b29706 [50331602,55246794,54815171,219260869,299630540,128861249,97406918,386583873,301951809,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb29706 : Safe b29706 := verifySplit b29706 (join (verifyGroup cb29706 0 9 82 38231521896922710708876233595007441064191950790100449999584811938817943) (verifyGroup cb29706 9 2 35 1401147991463619042865119833))
+#print axioms hb29706
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb29491 : Safe b29491 := verifySplit b29491 (join (verifyGroup cb29491 0 1 58 12582318806907256820193328064486822104908887) (join (verifyGroup cb29491 1 2 90 47080211863676442663644238785160544637852258799320345645917) (join (verifyGroup cb29491 3 7 66 173565761625294690667464838105098946363636672883509502419) (join (singleton hb29706) (verifyGroup cb29491 11 5 24 17848520)))))
+private def b29927 := child b29490 524221 1
+private def cb29927 := childVector b29927 [33554387,36543428,50331602,55246794,49938379,54815171,219260869,299630540,128861249,97406918,36527555,50321349,301928390,113223107]
+private def b29928 := child b29927 524287 19
+private def cb29928 := childVector b29928 [50331602,55246794,49938379,54815171,219260869,662962124,299630540,128861249,97406918,855354945,386583873,50321349,399426113,301928390,603856839,113223107,603902529,67108673,201326145]
+private def b30165 := child b29928 786271 5
+private def cb30165 := childVector b30165 [3196059601,3508174793,7016349642,1207959509,662962124,855354945,3421419971,386583873,3092671428,603902529,4831220676,1073739717,2415914435,4831828932,2415424452,905784129]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb30165 : Safe b30165 := verifySplit b30165 (join (verifyGroup cb30165 0 14 96 9276432670676529620624935101934358757638487805947856716222539249826949192) (verifyGroup cb30165 14 2 10 1853455))
+private def b30282 := child b29928 1048573 1
+private def cb30282 := childVector b30282 [219260869,1207959509,662962124,299630540,128861249,855354945,386583873,399426113,301928390,603856839,1811570631,603902529,402651969,1207956033]
+private def b30292 := child b30282 2013457 1
+private def cb30292 := childVector b30292 [137438953439,56572772308,84859158483,339436634069,154587365327,84841893830,169683787719,57970261964,137438560203,75430147266,412315680715,65976958921,49482719175,296896315336]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb30292 : Safe b30292 := verifySplit b30292 (join (verifyGroup cb30292 0 7 84 7675104935712410549978770748623177988363706012609915841009292641427) (join (verifyGroup cb30292 7 4 51 581651210473892467911034641207099983) (join (verifyGroup cb30292 11 1 96 31822528167395722128707121567357450394338721551000247247993495438793917787) (verifyGroup cb30292 12 2 40 277840583893103028175233934553))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb30282 : Safe b30282 := verifySplit b30282 (join (verifyGroup cb30282 0 4 9 1345888715) (join (singleton hb30292) (verifyGroup cb30282 5 9 36 99540240260855240129046972182)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb29928 : Safe b29928 := verifySplit b29928 (join (verifyGroup cb29928 0 1 48 18714834173736274305895906048873828893) (join (verifyGroup cb29928 1 1 84 463075722393088875351267460021810359775565493170290585487041943) (join (verifyGroup cb29928 2 6 81 127311446972626522741423157946552604794978869755857916387091405494713070159) (join (verifyGroup cb29928 8 3 23 1033666023190991059) (join (singleton hb30165) (join (verifyGroup cb29928 12 5 10 467986) (join (singleton hb30282) (verifyGroup cb29928 18 1 7 17))))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb29927 : Safe b29927 := verifySplit b29927 (join (singleton hb29928) (join (verifyGroup cb29927 1 10 69 483808447981329199347599127664939332020141363495763) (verifyGroup cb29927 11 3 38 1434787544207084952851375547605)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb29490 : Safe b29490 := verifySplit b29490 (join (singleton hb29491) (join (verifyGroup cb29490 1 12 79 2957795372782713210727542168173863827269775340366410532156225192525) (singleton hb29927)))
+private def b30715 := child b27179 196583 3
+private def cb30715 := childVector b30715 [33554387,36543428,50331602,55246794,49938379,54815171,219260869,128861249,97406918,50321349,201300932]
+private def b30716 := child b30715 524287 19
+private def cb30716 := childVector b30716 [36543428,50331602,55246794,49938379,54815171,219260869,128861249,97406918,386583873,50321349,399426113,301928390,201300932,67108673,201326145]
+private def b30792 := child b30716 786271 5
+private def cb30792 := childVector b30792 [219260869,128861249,97406918,855354945,386583873,201300932,1207805893,1073739717,201326145]
+private def b30794 := child b30792 2013457 1
+private def cb30794 := childVector b30794 [201300932,1207805893,1073739717,201326145,2415424452]
+private def b30795 := child b30794 3145327 4
+private def cb30795 := childVector b30795 [137438953439,56572772308,37715109570,51539509193,206158036939,226290657731,103058112459,339367143875,65976958921,49482719175,103066075081]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb30795 : Safe b30795 := verifySplit b30795 (join (verifyGroup cb30795 0 8 65 1724535601660130762840679369576887001279563535282045133) (verifyGroup cb30795 8 3 54 6216556699459029524748059394255668437971))
+#print axioms hb30795
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb30794 : Safe b30794 := verifySplit b30794 (join (singleton hb30795) (verifyGroup cb30794 1 4 28 98872451663406948092713490))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb30792 : Safe b30792 := verifySplit b30792 (join (verifyGroup cb30792 0 1 1 0) (join (singleton hb30794) (verifyGroup cb30792 2 7 15 88304961737161)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb30716 : Safe b30716 := verifySplit b30716 (join (verifyGroup cb30716 0 9 75 21298939764244784246410554005214710055757195062211749325242612562136337) (join (singleton hb30792) (verifyGroup cb30716 10 5 44 102128041781553904248895348031556)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb30715 : Safe b30715 := verifySplit b30715 (join (singleton hb30716) (verifyGroup cb30715 1 10 36 951228833466294606430837295375))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27179 : Safe b27179 := verifySplit b27179 (join (singleton hb27180) (join (singleton hb28944) (join (verifyGroup cb27179 2 3 21 257774977617) (join (singleton hb29296) (join (verifyGroup cb27179 6 6 71 72413512868107756034113333324769049695459486181443554373719478076) (join (singleton hb29490) (join (verifyGroup cb27179 13 1 1 0) (join (singleton hb30715) (verifyGroup cb27179 15 3 14 1954)))))))))
+private def b31052 := child b27000 36857 1
+private def cb31052 := childVector b31052 [8388561,33554387,36543428,3452870,6905799,3121095,12484553,16775109,12581315,37741508,28306114]
+private def b31053 := child b31052 131071 17
+private def cb31053 := childVector b31053 [33554387,36543428,50331602,55246794,12484553,49938379,54815171,16775109,67100615,12581315,37741508,28306114]
+private def b31148 := child b31053 262111 5
+private def cb31148 := childVector b31148 [33554387,36543428,50331602,55246794,49938379,54815171,97406918,37741508,28306114,33550145]
+private def b31206 := child b31148 524221 1
+private def cb31206 := childVector b31206 [33554387,36543428,50331602,55246794,49938379,54815171,97406918,37741508]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31206 : Safe b31206 := verifySplit b31206 (join (verifyGroup cb31206 0 7 96 2218173699873613403693215943485880805468972474810935459202007) (verifyGroup cb31206 7 1 8 19))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31148 : Safe b31148 := verifySplit b31148 (join (verifyGroup cb31148 0 9 57 906424669076876045191706078036823) (singleton hb31206))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31053 : Safe b31053 := verifySplit b31053 (join (verifyGroup cb31053 0 7 94 61135636736584100024594388174755641459181570907318350206071583769559) (join (singleton hb31148) (verifyGroup cb31053 8 4 14 362134)))
+#print axioms hb31053
+private def b31367 := child b31052 107903 7
+private def cb31367 := childVector b31367 [8388561,33554387,16775109,37741508,27623106]
+private def b31368 := child b31367 131071 17
+private def cb31368 := childVector b31368 [33554387,128861249,16775109,67100615,37741508,27623106,110492612]
+private def b31369 := child b31368 524287 19
+private def cb31369 := childVector b31369 [128861249,67100615,37741508,110492612,268433349,67108673]
+private def b31403 := child b31369 589711 4
+private def cb31403 := childVector b31403 [128861249,67100615,110492612,268433349,67108673,75482945]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31403 : Safe b31403 := verifySplit b31403 (join (verifyGroup cb31403 0 2 94 504696158697326536737404659278130727861250082110825364249864647525828002) (join (verifyGroup cb31403 2 3 37 44779296266975579193816265739) (verifyGroup cb31403 5 1 81 29477297466302509719335887968994864522877624666627146836525773)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31369 : Safe b31369 := verifySplit b31369 (join (verifyGroup cb31369 0 2 33 688367974961232394521886) (join (singleton hb31403) (verifyGroup cb31369 3 3 6 1580)))
+private def b31751 := child b31368 431611 2
+private def cb31751 := childVector b31751 [33554387,128861249,67100615,37741508,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31751 : Safe b31751 := verifySplit b31751 (join (verifyGroup cb31751 0 3 88 304163291550843330904275692601202351961942709467964367259586438719710861) (verifyGroup cb31751 3 2 26 269867371077243504747917))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31368 : Safe b31368 := verifySplit b31368 (join (singleton hb31369) (join (verifyGroup cb31368 1 3 75 477615092875751188386184839689532279715623691359955428537383880610) (join (verifyGroup cb31368 4 1 54 4459301807652453504690981043438407527516797454221) (join (singleton hb31751) (verifyGroup cb31368 6 1 1 0)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31367 : Safe b31367 := verifySplit b31367 (join (singleton hb31368) (verifyGroup cb31367 1 4 70 34528675286992384464181570150293969541341707104309295138458))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31052 : Safe b31052 := verifySplit b31052 (join (singleton hb31053) (join (verifyGroup cb31052 1 3 42 441740268784700202019577909873555882216764) (join (singleton hb31367) (verifyGroup cb31052 5 6 30 6650495739531729247986253))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb27000 : Safe b27000 := verifySplit b27000 (join (verifyGroup cb27000 0 3 29 534912844851215) (join (singleton hb27030) (join (verifyGroup cb27000 4 5 11 928786) (join (singleton hb27179) (join (singleton hb31052) (verifyGroup cb27000 11 3 5 9))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26999 : Safe b26999 := verifySplit b26999 (join (singleton hb27000) (verifyGroup cb26999 1 8 19 3495955213))
+#print axioms hb26999
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26638 : Safe b26638 := verifySplit b26638 (join (singleton hb26639) (join (verifyGroup cb26638 1 4 7 11) (join (singleton hb26999) (verifyGroup cb26638 6 3 3 0))))
+private def b31994 := child b26610 3371 2
+private def cb31994 := childVector b31994 [524237,393163,3121095,4718541,1170372,507331,1141569]
+private def b31995 := child b31994 8191 13
+private def cb31995 := childVector b31995 [8388561,3121095,12484553,4718541,18874319,12177350,10355652,16775109,12581315]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31995 : Safe b31995 := verifySplit b31995 (join (verifyGroup cb31995 0 1 17 3935507) (join (verifyGroup cb31995 1 4 96 31543186965868337523947579024344120570534076518178531607385457966503379) (verifyGroup cb31995 5 4 4 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb31994 : Safe b31994 := verifySplit b31994 (join (singleton hb31995) (join (verifyGroup cb31994 1 4 84 141626039130890317451500450580117428951034132688016531637146304137205531611) (verifyGroup cb31994 5 2 32 1033067841812424852433)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb26610 : Safe b26610 := verifySplit b26610 (join (verifyGroup cb26610 0 1 27 180389053273) (join (singleton hb26638) (join (singleton hb31994) (verifyGroup cb26610 3 11 85 452031146683856156540942332367831978143946373273655911717960))))
+private def b32337 := child b0 761 1
+private def cb32337 := childVector b32337 [524237,4063179,2229954,863172,3452870,761799,4718541,1294787,2337732,876609]
+private def b32338 := child b32337 8191 13
+private def cb32338 := childVector b32338 [8388561,4063179,16252877,2229954,3452870,6905799,6094794,13380035,4718541,18874319,20717511,10035009,27371585,2337732,18702279,7013316,16775109,12581315]
+private def b32407 := child b32338 63487 11
+private def cb32407 := childVector b32407 [8388561,33554387,50331602,6905799,55246794,4718541,18874319,20717511,27371585,18702279,37404616,7013316,16775109,12581315,37744067]
+private def b32408 := child b32407 131071 17
+private def cb32408 := childVector b32408 [33554387,50331602,55246794,18874319,20717511,27371585,18702279,37404616,16775109,67100615,12581315,37744067]
+private def b32506 := child b32408 262111 5
+private def cb32506 := childVector b32506 [33554387,50331602,55246794,18874319,20717511,27371585,18702279,37404616,112213960,33550145]
+private def b32569 := child b32506 427681 1
+private def cb32569 := childVector b32569 [33554387,50331602,33550145,218972611]
+private def b32646 := child b32569 524221 1
+private def cb32646 := childVector b32646 [33554387,50331602,268433349,218972611]
+private def b32647 := child b32646 524287 19
+private def cb32647 := childVector b32647 [1207959509,780128198,268433349,218972611,656917955,1313835972,603902529,1073739717,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32647 : Safe b32647 := verifySplit b32647 (join (verifyGroup cb32647 0 3 14 13388) (join (verifyGroup cb32647 3 5 89 539703907776640366249636098099122438751552345896118502291) (verifyGroup cb32647 8 1 26 198792013974636689)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32646 : Safe b32646 := verifySplit b32646 (join (singleton hb32647) (verifyGroup cb32646 1 3 18 54952653))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32569 : Safe b32569 := verifySplit b32569 (join (verifyGroup cb32569 0 2 76 3367374660926152252500639199297002453291187962995921) (join (singleton hb32646) (verifyGroup cb32569 3 1 1 0)))
+private def b32857 := child b32506 524221 1
+private def cb32857 := childVector b32857 [33554387,50331602,55246794,37404616,112213960,224427977]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32857 : Safe b32857 := verifySplit b32857 (join (verifyGroup cb32857 0 1 96 7689876727135288607421078356020144203810392854947404254604581601523002029143) (verifyGroup cb32857 1 5 12 723209))
+#print axioms hb32857
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32506 : Safe b32506 := verifySplit b32506 (join (verifyGroup cb32506 0 5 62 10812132194537980205537854984484969263991319322837955413) (join (singleton hb32569) (join (verifyGroup cb32506 6 3 61 53959465067940844162920463445717325074108890233476175) (singleton hb32857))))
+private def b32967 := child b32408 196583 3
+private def cb32967 := childVector b32967 [33554387,50331602,55246794,27371585,18702279,37404616]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32967 : Safe b32967 := verifySplit b32967 (join (verifyGroup cb32967 0 3 30 3173079518952964819) (join (verifyGroup cb32967 3 1 91 304058092863705217353924638096387344681127076122917928986228925991531727) (verifyGroup cb32967 4 2 31 68082998792012969649148491)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32408 : Safe b32408 := verifySplit b32408 (join (verifyGroup cb32408 0 7 96 17700121772286909408280785806442689931351134527839303904081772909797384915) (join (verifyGroup cb32408 7 1 1 0) (join (singleton hb32506) (join (verifyGroup cb32408 9 1 1 0) (join (singleton hb32967) (verifyGroup cb32408 11 1 1 0))))))
+private def b33123 := child b32407 107903 7
+private def cb33123 := childVector b33123 [8388561,33554387,50331602,18702279,37404616,16775109,67100615,12581315,27623106,41434689]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33123 : Safe b33123 := verifySplit b33123 (join (verifyGroup cb33123 0 5 47 607644173424845803194717701379468648909) (verifyGroup cb33123 5 5 93 1276714499025120245785640899013642580850357708335827496710399364992191304195235242520908885))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32407 : Safe b32407 := verifySplit b32407 (join (singleton hb32408) (join (verifyGroup cb32407 1 2 2 0) (join (singleton hb33123) (verifyGroup cb32407 4 11 95 3845023712613281830224890930149796402962288152558802447637969269359069701274))))
+private def b33360 := child b32338 34843 2
+private def cb33360 := childVector b33360 [33554387,50331602,18874319,18702279,37404616,112213960,16775109,67100615,12581315,37744067,17839555]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33360 : Safe b33360 := verifySplit b33360 (join (verifyGroup cb33360 0 4 96 1314544368133751783376706858682452125650971168344567034524414116667708046884270805) (verifyGroup cb33360 4 7 55 2577832624201440064053814517460638799997857858441))
+private def b33512 := child b32338 53951 6
+private def cb33512 := childVector b33512 [8388561,33554387,16252877,50331602,6094794,18702279,37404616,36235715,16775109,12581315]
+private def b33513 := child b33512 131071 17
+private def cb33513 := childVector b33513 [33554387,16252877,50331602,18702279,37404616,36235715,16775109,67100615,12581315,82868675]
+private def b33544 := child b33513 253951 13
+private def cb33544 := childVector b33544 [33554387,50331602,18702279,37404616,16775109,67100615,82868675,32505665,195034306]
+private def b33545 := child b33544 524287 19
+private def cb33545 := childVector b33545 [50331602,37404616,67100615,82868675,268433349,520091589,195034306,67108673,201326145]
+private def b33574 := child b33545 1048447 7
+private def cb33574 := childVector b33574 [82868675,268433349,520091589,195034306,780137412,67108673,201326145,134201153,402603585]
+private def b33612 := child b33574 1048573 1
+private def cb33612 := childVector b33612 [3535732682,1325899719,4294934473,520091589,2080366535,780137412,6241099719]
+private def b33616 := child b33612 8126431 5
+private def cb33616 := childVector b33616 [3535732682,4294934473,25769607114,25766633415,4160732611,16642930629]
+private def b33640 := child b33616 65011447 3
+private def cb33640 := childVector b33640 [42428792780,4294934473,25769607114,25766633415,49928791234]
+private def b33642 := child b33640 67108351 9
+private def cb33642 := childVector b33642 [137438953439,204279381974,612838146006,42428792780,549688180685,204254250690,306381376065,137438560203,412315680715,133143443397,49928791234,51539213506]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33642 : Safe b33642 := verifySplit b33642 (join (verifyGroup cb33642 0 9 66 803219302149850969331609602932246837923152595) (join (verifyGroup cb33642 9 1 82 90893126593172232456791921891413977616338392968567148843160791) (verifyGroup cb33642 10 2 77 272607734035711348519989034891285284717231802388506238258807508009809)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33640 : Safe b33640 := verifySplit b33640 (join (verifyGroup cb33640 0 1 1 0) (join (singleton hb33642) (verifyGroup cb33640 2 3 3 0)))
+#print axioms hb33640
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33616 : Safe b33616 := verifySplit b33616 (join (verifyGroup cb33616 0 4 23 224345656077) (join (singleton hb33640) (verifyGroup cb33616 5 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33612 : Safe b33612 := verifySplit b33612 (join (verifyGroup cb33612 0 3 3 6) (join (singleton hb33616) (verifyGroup cb33612 4 3 8 2825)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33574 : Safe b33574 := verifySplit b33574 (join (verifyGroup cb33574 0 5 37 129935280705382358235892805038927) (join (singleton hb33612) (verifyGroup cb33574 6 3 89 43903918494663827713430870203704635489728692089220003328589971145161)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33545 : Safe b33545 := verifySplit b33545 (join (verifyGroup cb33545 0 2 28 3633353887793322234229451) (join (singleton hb33574) (verifyGroup cb33545 3 6 34 7853449248104557643663312905)))
+private def b34018 := child b33544 262111 5
+private def cb34018 := childVector b34018 [3535732682,1325899719,4294934473,520091589,2080366535,780137412,6241099719,6441639879]
+private def b34022 := child b34018 8126431 5
+private def cb34022 := childVector b34022 [3535732682,4294934473,25769607114,6441639879,4160732611,16642930629]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34022 : Safe b34022 := verifySplit b34022 (join (verifyGroup cb34022 0 4 62 10731593150183053001765965226147442791803962203933574541) (verifyGroup cb34022 4 2 38 54605835791022842710975932815))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34018 : Safe b34018 := verifySplit b34018 (join (verifyGroup cb34018 0 3 3 6) (join (singleton hb34022) (verifyGroup cb34018 4 4 9 4619)))
+private def b34138 := child b33544 507901 1
+private def cb34138 := childVector b34138 [33554387,50331602,37404616,67100615,82868675,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34138 : Safe b34138 := verifySplit b34138 (join (verifyGroup cb34138 0 2 87 483804743001054055589724949708604210306222615179689930111120410395217931954252796347171326932316753) (verifyGroup cb34138 2 4 39 486852687855756040728181013553735))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33544 : Safe b33544 := verifySplit b33544 (join (singleton hb33545) (join (verifyGroup cb33544 1 3 15 1237802615497) (join (singleton hb34018) (join (verifyGroup cb33544 5 2 6 13) (join (singleton hb34138) (verifyGroup cb33544 8 1 1 0))))))
+#print axioms hb33544
+private def b34293 := child b33513 262111 5
+private def cb34293 := childVector b34293 [33554387,50331602,195035087,18702279,37404616,36235715,82868675,33550145]
+private def b34351 := child b34293 524221 1
+private def cb34351 := childVector b34351 [33554387,50331602,195035087,37404616,36235715,289886150,82868675,268433349]
+private def b34352 := child b34351 524287 19
+private def cb34352 := childVector b34352 [1560281042,3120562131,1546059722,289886150,3535732682,1325899719,268433349,520089665,1073739717,2080370753]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34352 : Safe b34352 := verifySplit b34352 (join (verifyGroup cb34352 0 6 8 72) (join (verifyGroup cb34352 6 1 90 593494920886024749131575507082320902272351920740514953822797623305103) (verifyGroup cb34352 7 3 29 174427839227251174938888973)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34351 : Safe b34351 := verifySplit b34351 (join (singleton hb34352) (verifyGroup cb34351 1 7 15 19336937801))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34293 : Safe b34293 := verifySplit b34293 (join (verifyGroup cb34293 0 7 57 2453139282235486282681689773472407032468185) (singleton hb34351))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33513 : Safe b33513 := verifySplit b33513 (join (verifyGroup cb33513 0 1 30 1328400816401667371601) (join (singleton hb33544) (join (verifyGroup cb33513 2 4 27 665387784189331482002) (join (singleton hb34293) (verifyGroup cb33513 7 3 19 3516982934)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb33512 : Safe b33512 := verifySplit b33512 (join (singleton hb33513) (join (verifyGroup cb33512 1 7 90 270351698072453570667203965679600932765717440264874411934518986606118) (verifyGroup cb33512 8 2 25 1793070918448974097)))
+private def b34629 := child b32338 107903 7
+private def cb34629 := childVector b34629 [8388561,33554387,16252877,18702279,16775109,12581315,27623106]
+private def b34630 := child b34629 131071 17
+private def cb34630 := childVector b34630 [33554387,16252877,50331602,18702279,37404616,36235715,16775109,12581315,27623106,41434689]
+private def b34632 := child b34630 253951 13
+private def cb34632 := childVector b34632 [33554387,50331602,18702279,37404616,16775109,67100615,27623106,41434689,32505665]
+private def b34646 := child b34632 262111 5
+private def cb34646 := childVector b34646 [33554387,50331602,18702279,37404616,27623106,41434689,32505665,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34646 : Safe b34646 := verifySplit b34646 (join (verifyGroup cb34646 0 4 57 25574971834789616321116695828772245628055567) (join (verifyGroup cb34646 4 2 71 2108213570305329470968805961644514074628194289035019215) (verifyGroup cb34646 6 2 66 3291810211637172830627485351241973780267145823313)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34632 : Safe b34632 := verifySplit b34632 (join (verifyGroup cb34632 0 4 13 2370612) (join (singleton hb34646) (verifyGroup cb34632 5 4 32 1212762211485342)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34630 : Safe b34630 := verifySplit b34630 (join (verifyGroup cb34630 0 1 1 0) (join (singleton hb34632) (verifyGroup cb34630 2 8 67 804402430965248008464420893168615160389446150)))
+#print axioms hb34630
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34629 : Safe b34629 := verifySplit b34629 (join (singleton hb34630) (verifyGroup cb34629 1 6 21 53601293325350))
+private def b34961 := child b32338 95231 10
+private def cb34961 := childVector b34961 [8388561,33554387,6905799,27371585,18702279,37404616,16775109,12581315]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb34961 : Safe b34961 := verifySplit b34961 (join (verifyGroup cb34961 0 2 40 21764561708974504970366997) (verifyGroup cb34961 2 6 67 150797603550373613222670364470073422696514026294639190127565))
+private def b35070 := child b32338 73727 13
+private def cb35070 := childVector b35070 [8388561,33554387,16252877,27371585,16775109]
+private def b35071 := child b35070 131071 17
+private def cb35071 := childVector b35071 [33554387,16252877,27371585,16775109,67100615]
+private def b35073 := child b35071 253951 13
+private def cb35073 := childVector b35073 [33554387,27371585,16775109,67100615,32505665]
+private def b35115 := child b35073 262111 5
+private def cb35115 := childVector b35115 [33554387,27371585,32505665,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35115 : Safe b35115 := verifySplit b35115 (join (verifyGroup cb35115 0 3 95 106845561912990062339729869105165630871169235594162368597734864170046393204973224841) (verifyGroup cb35115 3 1 42 18540191043926094540156722659672777))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35073 : Safe b35073 := verifySplit b35073 (join (verifyGroup cb35073 0 2 41 4546473657323865435409873027795721) (join (singleton hb35115) (verifyGroup cb35073 3 2 9 91282)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35071 : Safe b35071 := verifySplit b35071 (join (verifyGroup cb35071 0 1 1 0) (join (singleton hb35073) (verifyGroup cb35071 2 3 18 8004824098554774)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35070 : Safe b35070 := verifySplit b35070 (join (singleton hb35071) (verifyGroup cb35070 1 4 15 23635106330))
+private def b35299 := child b32338 36527 4
+private def cb35299 := childVector b35299 [33554387,16252877,50331602,55246794,13380035,16775109,67100615,12581315,56105411]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35299 : Safe b35299 := verifySplit b35299 (join (verifyGroup cb35299 0 4 93 111498093440158292809416838058735804290154876099985361117668733828423594024742932256961235) (verifyGroup cb35299 4 5 44 383571855383485650516961889935055700425))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32338 : Safe b32338 := verifySplit b32338 (join (verifyGroup cb32338 0 1 68 12726350085780392796389973494543944865) (join (singleton hb32407) (join (verifyGroup cb32338 2 1 1 3) (join (singleton hb33360) (join (singleton hb33512) (join (singleton hb34629) (join (singleton hb34961) (join (verifyGroup cb32338 7 1 1 0) (join (singleton hb35070) (join (verifyGroup cb32338 9 4 4 0) (join (singleton hb35299) (verifyGroup cb32338 14 4 21 158572631737750))))))))))))
+#print axioms hb32338
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb32337 : Safe b32337 := verifySplit b32337 (join (singleton hb32338) (verifyGroup cb32337 1 9 20 848306479156))
+private def b35478 := child b0 1523 2
+private def cb35478 := childVector b35478 [524237,253895,393163,215746,863172,761799,285636,389826,584769]
+private def b35480 := child b35478 3967 7
+private def cb35480 := childVector b35480 [524237,393163,863172,1294787,389826,584769,507713,1523265]
+private def b35490 := child b35480 6143 11
+private def cb35490 := childVector b35490 [524237,863172,584769,507713,1523265,1572546]
+private def b35509 := child b35490 7933 1
+private def cb35509 := childVector b35509 [524237,863172,584769,2339267,1572546,2358849]
+private def b35510 := child b35509 8191 13
+private def cb35510 := childVector b35510 [863172,3452870,584769,2339267,1572546,2358849,4061635,1048385]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35510 : Safe b35510 := verifySplit b35510 (join (verifyGroup cb35510 0 7 96 6785374424489639862249739150392626385980443367439534157585213191344115336589) (verifyGroup cb35510 7 1 61 3288628522635477866513025838701435004221521430035))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35509 : Safe b35509 := verifySplit b35509 (join (singleton hb35510) (verifyGroup cb35509 1 5 5 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35490 : Safe b35490 := verifySplit b35490 (join (verifyGroup cb35490 0 3 18 38780559573) (join (singleton hb35509) (verifyGroup cb35490 4 2 2 0)))
+private def b35677 := child b35480 6091 2
+private def cb35677 := childVector b35677 [524237,393163,863172,1294787,507713,1523265]
+private def b35693 := child b35677 6143 11
+private def cb35693 := childVector b35693 [524237,863172,3452870,507713,1523265,1572546,2358849]
+private def b35694 := child b35693 8191 13
+private def cb35694 := childVector b35694 [8388561,863172,3452870,6905799,8124357,1523265,4677826,1572546,2358849,1048385]
+private def b35704 := child b35694 23801 1
+private def cb35704 := childVector b35704 [8388561,12474309,1572546,6092994]
+private def b35707 := child b35704 24571 2
+private def cb35707 := childVector b35707 [8388561,12474309,16775109,6092994]
+private def b35717 := child b35707 95203 2
+private def cb35717 := childVector b35717 [8388561,33554387,12474309,16775109]
+private def b35718 := child b35717 131071 17
+private def cb35718 := childVector b35718 [33554387,12474309,16775109,67100615,50321349,48743875]
+private def b35720 := child b35718 194911 5
+private def cb35720 := childVector b35720 [33554387,16775109,67100615,50321349,48743875]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35720 : Safe b35720 := verifySplit b35720 (join (verifyGroup cb35720 0 1 93 595873684597681883151860964569855778937817753530609892033204066714346819434044707484526281423) (verifyGroup cb35720 1 4 23 10457437742003536591))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35718 : Safe b35718 := verifySplit b35718 (join (verifyGroup cb35718 0 1 1 3) (join (singleton hb35720) (verifyGroup cb35718 2 4 43 1703002557466846117518467789)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35717 : Safe b35717 := verifySplit b35717 (join (singleton hb35718) (verifyGroup cb35717 1 3 17 206252150042))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35707 : Safe b35707 := verifySplit b35707 (join (verifyGroup cb35707 0 3 9 50571) (singleton hb35717))
+#print axioms hb35707
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35704 : Safe b35704 := verifySplit b35704 (join (verifyGroup cb35704 0 2 2 0) (join (singleton hb35707) (verifyGroup cb35704 3 1 1 0)))
+private def b35908 := child b35694 16381 1
+private def cb35908 := childVector b35908 [8388561,3452870,6905799,8124357,1523265,12474309,4677826,18711492,1572546,2358849]
+private def b35950 := child b35908 24571 2
+private def cb35950 := childVector b35950 [8388561,33554387,50331602,6905799,55246794,8124357,12474309,18711492,25161155,50321349]
+private def b35951 := child b35950 131071 17
+private def cb35951 := childVector b35951 [33554387,50331602,55246794,129990601,438162114,50321349,301928390,268433349]
+private def b35952 := child b35951 524287 19
+private def cb35952 := childVector b35952 [129990601,1559887819,798359499,438162114,1197539274,301928390,603856839,268433349,1073739717,201326145]
+private def b35953 := child b35952 2031103 9
+private def cb35953 := childVector b35953 [798359499,1197539274,2147090379,603856839,9661710283,4294934473,1073739717,1039924675]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35953 : Safe b35953 := verifySplit b35953 (join (verifyGroup cb35953 0 4 96 31224270365673312777084160034174491928584842260451123392418580053157327) (join (verifyGroup cb35953 4 3 52 35442680856941199248629031981459007817540) (verifyGroup cb35953 7 1 54 38170402423838346809653165216224297923153)))
+private def b36178 := child b35952 4194271 5
+private def cb36178 := childVector b36178 [1559887819,798359499,438162114,1197539274,2147090379,301928390,603856839,1073739717,2147466691]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36178 : Safe b36178 := verifySplit b36178 (join (verifyGroup cb36178 0 6 88 631584151043155715166334801330626581318728518291951620788402463447236227969205607601690) (verifyGroup cb36178 6 3 18 55910146765))
+private def b36286 := child b35952 3145721 1
+private def cb36286 := childVector b36286 [798359499,438162114,2147090379,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36286 : Safe b36286 := verifySplit b36286 (join (verifyGroup cb36286 0 3 5 9) (verifyGroup cb36286 3 1 96 150301963919376705175166757191500040942149845516726936871588049220174185632893179205821254582989))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35952 : Safe b35952 := verifySplit b35952 (join (singleton hb35953) (join (verifyGroup cb35952 1 6 22 3024892212246) (join (singleton hb36178) (join (verifyGroup cb35952 8 1 1 0) (singleton hb36286)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35951 : Safe b35951 := verifySplit b35951 (join (singleton hb35952) (join (verifyGroup cb35951 1 4 23 96866008286029) (verifyGroup cb35951 5 3 81 30330274576747293696378178063929853562723131300709563455718670512975)))
+private def b36514 := child b35950 126943 5
+private def cb36514 := childVector b36514 [33554387,50331602,55246794,438162114,50321349,301928390]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36514 : Safe b36514 := verifySplit b36514 (join (verifyGroup cb36514 0 2 96 146812560025464684830753157675848134610219500231399700784018385974919109561394431558377612119) (verifyGroup cb36514 2 4 6 36))
+private def b36617 := child b35950 194911 5
+private def cb36617 := childVector b36617 [33554387,50331602,55246794,129990601,25161155,50321349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36617 : Safe b36617 := verifySplit b36617 (join (verifyGroup cb36617 0 5 95 106344631400757179153679940168282236310957061202860345330159328033942558647437025875) (verifyGroup cb36617 5 1 4 11))
+#print axioms hb36617
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35950 : Safe b35950 := verifySplit b35950 (join (singleton hb35951) (join (verifyGroup cb35950 1 4 22 1517757143567) (join (singleton hb36514) (join (singleton hb36617) (verifyGroup cb35950 7 3 11 1180363)))))
+private def b36728 := child b35908 36857 1
+private def cb36728 := childVector b36728 [8388561,33554387,8124357,12474309,37741508]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36728 : Safe b36728 := verifySplit b36728 (join (verifyGroup cb36728 0 2 7 1163) (verifyGroup cb36728 2 3 94 4269090656923609681485459234943379228556406472862270452070929918487297008150549197))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35908 : Safe b35908 := verifySplit b35908 (join (verifyGroup cb35908 0 8 41 1949998551733655225317117147579915) (join (singleton hb35950) (singleton hb36728)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35694 : Safe b35694 := verifySplit b35694 (join (verifyGroup cb35694 0 5 9 794) (join (singleton hb35704) (join (verifyGroup cb35694 6 3 10 38) (singleton hb35908))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35693 : Safe b35693 := verifySplit b35693 (join (singleton hb35694) (verifyGroup cb35693 1 6 34 3748767307586538316))
+private def b36866 := child b35677 7933 1
+private def cb36866 := childVector b36866 [524237,863172,1294787]
+private def b36867 := child b36866 8191 13
+private def cb36867 := childVector b36867 [863172,3452870,4718541,1294787,4677826,4061635,1048385]
+private def b36868 := child b36867 13487 4
+private def cb36868 := childVector b36868 [8388561,4677826,4061635,1048385]
+private def b36876 := child b36868 16381 1
+private def cb36876 := childVector b36876 [8388561,33554387,50331602,12474309,18711492,64987079,12185027,48740293,25161155]
+private def b36877 := child b36876 131071 17
+private def cb36877 := childVector b36877 [33554387,50331602,12474309,18711492,64987079,12185027,48740293,25161155]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36877 : Safe b36877 := verifySplit b36877 (join (verifyGroup cb36877 0 5 74 65839769440803721115413945503442138399600773938731269044946654035) (verifyGroup cb36877 5 3 62 1162969604795972122545904769823689190183905398830171531))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36876 : Safe b36876 := verifySplit b36876 (join (singleton hb36877) (verifyGroup cb36876 1 8 25 159586103332156))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36868 : Safe b36868 := verifySplit b36868 (join (verifyGroup cb36868 0 3 7 52) (singleton hb36876))
+#print axioms hb36868
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36867 : Safe b36867 := verifySplit b36867 (join (singleton hb36868) (verifyGroup cb36867 1 6 42 7463909832577629747765375584))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb36866 : Safe b36866 := verifySplit b36866 (join (singleton hb36867) (verifyGroup cb36866 1 2 2 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35677 : Safe b35677 := verifySplit b35677 (join (verifyGroup cb35677 0 1 15 251732559) (join (singleton hb35693) (join (verifyGroup cb35677 2 2 2 0) (join (singleton hb36866) (verifyGroup cb35677 5 1 1 0)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35480 : Safe b35480 := verifySplit b35480 (join (verifyGroup cb35480 0 1 9 2831) (join (singleton hb35490) (join (verifyGroup cb35480 2 2 2 0) (join (singleton hb35677) (verifyGroup cb35480 5 3 26 58626070061066138)))))
+private def b37120 := child b35478 3371 2
+private def cb37120 := childVector b37120 [524237,253895,393163,761799,389826,584769]
+private def b37125 := child b37120 3967 7
+private def cb37125 := childVector b37125 [524237,393163,389826,584769,2339267,507713,1523265]
+private def b37175 := child b37125 7933 1
+private def cb37175 := childVector b37175 [524237,584769,2339267,4061635]
+private def b37176 := child b37175 8191 13
+private def cb37176 := childVector b37176 [8388561,33554387,50331602,10355652,4061635,12185027,48740293,16775109,12581315]
+private def b37177 := child b37176 131071 17
+private def cb37177 := childVector b37177 [33554387,50331602,10355652,64987079,12185027,48740293,16775109,67100615,12581315]
+private def b37254 := child b37177 262111 5
+private def cb37254 := childVector b37254 [33554387,50331602,149716937,64987079,48740293,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37254 : Safe b37254 := verifySplit b37254 (join (verifyGroup cb37254 0 5 73 205559936598358375169708093502597730386088350419) (verifyGroup cb37254 5 1 37 831238429587726462780497))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37177 : Safe b37177 := verifySplit b37177 (join (verifyGroup cb37177 0 6 76 271443789515335931010743601332350745416961048289751764241) (join (singleton hb37254) (verifyGroup cb37177 7 2 56 24524798309470306597673997946572353169046)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37176 : Safe b37176 := verifySplit b37176 (join (singleton hb37177) (verifyGroup cb37176 1 8 43 8172480325442381210299149364))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37175 : Safe b37175 := verifySplit b37175 (join (singleton hb37176) (verifyGroup cb37175 1 3 17 22476105524875))
+#print axioms hb37175
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37125 : Safe b37125 := verifySplit b37125 (join (verifyGroup cb37125 0 5 49 197194878025457847953963388958726517994317) (join (singleton hb37175) (verifyGroup cb37125 6 1 1 0)))
+private def b37488 := child b37120 6091 2
+private def cb37488 := childVector b37488 [524237,393163,761799]
+private def b37494 := child b37488 6143 11
+private def cb37494 := childVector b37494 [524237,1572546]
+private def b37495 := child b37494 8191 13
+private def cb37495 := childVector b37495 [8388561,4063179,12474309,1572546,1048385]
+private def b37499 := child b37495 24571 2
+private def cb37499 := childVector b37499 [8388561,33554387,4063179,16252877,12474309,16775109]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37499 : Safe b37499 := verifySplit b37499 (join (verifyGroup cb37499 0 2 78 72431579516025024762553698974771308938516780689342003394075740047) (verifyGroup cb37499 2 4 75 593356912038318071898965735802940360238642902076621182243105016443729))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37495 : Safe b37495 := verifySplit b37495 (join (verifyGroup cb37495 0 3 3 0) (join (singleton hb37499) (verifyGroup cb37495 4 1 38 53723264447431576043766479)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37494 : Safe b37494 := verifySplit b37494 (join (singleton hb37495) (verifyGroup cb37494 1 1 1 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37488 : Safe b37488 := verifySplit b37488 (join (verifyGroup cb37488 0 1 5 1161) (join (singleton hb37494) (verifyGroup cb37488 2 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37120 : Safe b37120 := verifySplit b37120 (join (verifyGroup cb37120 0 1 4 11) (join (singleton hb37125) (join (verifyGroup cb37120 2 2 6 25161) (join (singleton hb37488) (verifyGroup cb37120 5 1 1 0)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb35478 : Safe b35478 := verifySplit b35478 (join (verifyGroup cb35478 0 1 1 3) (join (singleton hb35480) (join (verifyGroup cb35478 2 1 10 973) (join (singleton hb37120) (verifyGroup cb35478 4 5 24 211537021325068)))))
+private def b37718 := child b0 743 3
+private def cb37718 := childVector b37718 [524237,863172,3452870,6905799,3121095,4718541,1294787,1170372,760772,4564933]
+private def b37719 := child b37718 8191 13
+private def cb37719 := childVector b37719 [33554387,36543428,50331602,55246794,49938379,54815171,219260869,299630540,292159435,320690627,438239178,240517953,108703809,67100615,37744067]
+private def b37720 := child b37719 524287 19
+private def cb37720 := childVector b37720 [219260869,1207959509,662962124,299630540,292159435,320690627,2319015879,438239178,240517953,1767683266,1597834691,2336990529,1073739717,201326145,2415914435]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37720 : Safe b37720 := verifySplit b37720 (verifyGroup cb37720 0 15 96 4963328581386505357681976306908997803465269458326394866729754648790168890184350991755)
+#print axioms hb37720
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37719 : Safe b37719 := verifySplit b37719 (join (singleton hb37720) (verifyGroup cb37719 1 14 86 8426835663961533511162798874878521541227667391147674124295894172555))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb37718 : Safe b37718 := verifySplit b37718 (join (singleton hb37719) (join (verifyGroup cb37718 1 7 12 98319) (verifyGroup cb37718 8 2 91 2346494327621902212629802349316058685450440731936431573797395366871)))
+private def b38006 := child b0 1487 4
+private def cb38006 := childVector b38006 [524237,393163,215746,863172,97474]
+private def b38023 := child b38006 1523 2
+private def cb38023 := childVector b38023 [524237,863172,3452870,584769,2339267]
+private def b38024 := child b38023 8191 13
+private def cb38024 := childVector b38024 [8388561,33554387,3452870,6905799,16775109,12581315]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38024 : Safe b38024 := verifySplit b38024 (join (verifyGroup cb38024 0 3 63 206512578766588330486981603441432394263453500241) (verifyGroup cb38024 3 3 56 622816782152398343773034136234739364244165336836973391))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38023 : Safe b38023 := verifySplit b38023 (join (singleton hb38024) (verifyGroup cb38023 1 4 7 50980))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38006 : Safe b38006 := verifySplit b38006 (join (verifyGroup cb38006 0 4 16 1679936922637) (singleton hb38023))
+private def b38151 := child b0 1151 7
+private def cb38151 := childVector b38151 [524237,253895,503873,393163,215746,863172,761799,294594]
+private def b38156 := child b38151 3967 7
+private def cb38156 := childVector b38156 [524237,393163,863172,294594,507713,1523265]
+private def b38166 := child b38156 6143 11
+private def cb38166 := childVector b38166 [524237,507713,1572546]
+private def b38167 := child b38166 8191 13
+private def cb38167 := childVector b38167 [8388561,8124357,1572546,1048385]
+private def b38170 := child b38167 24571 2
+private def cb38170 := childVector b38170 [8388561,33554387,36543428,37421250,8124357,16775109]
+private def b38198 := child b38170 126943 5
+private def cb38198 := childVector b38198 [8388561,33554387,36543428,37421250,16775109,50321349]
+private def b38199 := child b38198 131071 17
+private def cb38199 := childVector b38199 [33554387,36543428,75431882,37421250,16775109,67100615,50321349]
+private def b38277 := child b38199 262111 5
+private def cb38277 := childVector b38277 [33554387,36543428,75431882,37421250,50321349,268433349,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38277 : Safe b38277 := verifySplit b38277 (join (verifyGroup cb38277 0 4 93 13546814490711350235785470520532554182581591447619596320714753105702871727929926355) (verifyGroup cb38277 4 3 93 219774115821619176408493747563979565829150332544399116995200512628607635704597759754697))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38199 : Safe b38199 := verifySplit b38199 (join (verifyGroup cb38199 0 4 77 14126993175374010074097325252910148207717606567191436092369) (join (singleton hb38277) (verifyGroup cb38199 5 2 2 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38198 : Safe b38198 := verifySplit b38198 (join (singleton hb38199) (verifyGroup cb38198 1 5 21 15974536))
+#print axioms hb38198
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38170 : Safe b38170 := verifySplit b38170 (join (verifyGroup cb38170 0 4 27 207315018257) (join (singleton hb38198) (verifyGroup cb38170 5 1 1 3)))
+private def b38488 := child b38167 16381 1
+private def cb38488 := childVector b38488 [33554387,36543428,75431882,37421250,129990601,100646856,199721154]
+private def b38489 := child b38488 524287 19
+private def cb38489 := childVector b38489 [75431882,129990601,1031800773,100646856,199721154,67108673,1073739717]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38489 : Safe b38489 := verifySplit b38489 (join (verifyGroup cb38489 0 5 49 38180781663846422048167956472160648729553) (verifyGroup cb38489 5 2 54 5243331268793332101617277248130313764344338693997017))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38488 : Safe b38488 := verifySplit b38488 (join (singleton hb38489) (verifyGroup cb38488 1 6 34 18682623208031745523158219963104461387))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38167 : Safe b38167 := verifySplit b38167 (join (verifyGroup cb38167 0 2 2 0) (join (singleton hb38170) (singleton hb38488)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38166 : Safe b38166 := verifySplit b38166 (join (singleton hb38167) (verifyGroup cb38166 1 2 41 73521401939753870010954804168894347))
+private def b38669 := child b38156 4603 2
+private def cb38669 := childVector b38669 [524237,863172,3452870,3121095,507713,1523265,1767489]
+private def b38670 := child b38669 8191 13
+private def cb38670 := childVector b38670 [8388561,33554387,36543428,50331602,6905799,55246794,12484553,49938379,54815171,8124357,28280773,16775109,67100615,12581315]
+private def b38671 := child b38670 131071 17
+private def cb38671 := childVector b38671 [33554387,36543428,50331602,55246794,49938379,54815171,219260869,129990601,193462593,452493257,67100615,268433349]
+private def b38672 := child b38671 524287 19
+private def cb38672 := childVector b38672 [3196059601,3508174793,7016349642,33277607889,6848882629,5297942470,42052418754,3619946444,7239892941,3973456836,28733325256,4294934473,25769607114,37715109570]
+private def b38724 := child b38672 67108351 9
+private def cb38724 := childVector b38724 [56572772308,51136954325,7016349642,56130797517,33277607889,6848882629,54363006273,42052418754,7239892941,28733325256,103066632144,37715109570,51539509193,51136856770,34359475651,51539213506]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38724 : Safe b38724 := verifySplit b38724 (join (verifyGroup cb38724 0 8 85 740124432644016828427430326065877403145722250683151363314347776572) (verifyGroup cb38724 8 8 68 55179943380547794056392037423586294841838890926763855123))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38672 : Safe b38672 := verifySplit b38672 (join (verifyGroup cb38672 0 11 51 1466043505817983247743876892133011) (join (singleton hb38724) (verifyGroup cb38672 12 2 2 0)))
+private def b38948 := child b38671 1048447 7
+private def cb38948 := childVector b38948 [219260869,129990601,1031800773,193462593,452493257,268433349,134201153,402603585]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38948 : Safe b38948 := verifySplit b38948 (join (verifyGroup cb38948 0 6 93 24304512249771936738224636432118160640065647699006818373298719380014510) (verifyGroup cb38948 6 2 54 12604994858269451621655467094482673887117785))
+#print axioms hb38948
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38671 : Safe b38671 := verifySplit b38671 (join (singleton hb38672) (join (verifyGroup cb38671 1 9 68 176837991521719841756802589420541312249689005718564669285263) (join (singleton hb38948) (verifyGroup cb38671 11 1 1 0))))
+private def b39228 := child b38670 262111 5
+private def cb39228 := childVector b39228 [33554387,36543428,50331602,55246794,49938379,54815171,129990601,28280773,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb39228 : Safe b39228 := verifySplit b39228 (join (verifyGroup cb39228 0 8 72 179293177015235556880192181946795737439553886757229664703449) (verifyGroup cb39228 8 1 89 999938156163921491271446778446657850403418175549963598213191369155475159))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38670 : Safe b38670 := verifySplit b38670 (join (singleton hb38671) (join (verifyGroup cb38670 1 8 74 1776295719544803045813358077863428347578372618829338723157) (join (verifyGroup cb38670 9 2 57 405248240602652839174373304879229576252826067) (join (singleton hb39228) (verifyGroup cb38670 12 2 20 256221600043067030)))))
+private def b39413 := child b38669 7933 1
+private def cb39413 := childVector b39413 [33554387,36543428,50331602,55246794,12484553,49938379,54815171,28280773,64987079,12185027,48740293]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb39413 : Safe b39413 := verifySplit b39413 (join (verifyGroup cb39413 0 7 66 1445458076239999673384732132211566122648137354795341982347588697) (verifyGroup cb39413 7 4 35 53586811260939685674094391051384828619))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38669 : Safe b38669 := verifySplit b38669 (join (singleton hb38670) (join (verifyGroup cb38669 1 3 3 3) (join (singleton hb39413) (verifyGroup cb38669 5 2 2 0))))
+private def b39517 := child b38156 7933 1
+private def cb39517 := childVector b39517 [524237,863172,3452870,3121095]
+private def b39518 := child b39517 8191 13
+private def cb39518 := childVector b39518 [8388561,863172,3452870,6905799,3121095,4061635,1048385]
+private def b39520 := child b39518 13487 4
+private def cb39520 := childVector b39520 [8388561,33554387,4061635,16775109]
+private def b39526 := child b39520 63463 3
+private def cb39526 := childVector b39526 [8388561,33554387,75431882,37421250,16775109,67100615]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb39526 : Safe b39526 := verifySplit b39526 (join (verifyGroup cb39526 0 3 96 365097170127460377159278780921672332786718377422068642225208947857805364964314895313) (verifyGroup cb39526 3 3 21 7072902971917722))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb39520 : Safe b39520 := verifySplit b39520 (join (verifyGroup cb39520 0 2 5 779) (join (singleton hb39526) (verifyGroup cb39520 3 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb39518 : Safe b39518 := verifySplit b39518 (join (verifyGroup cb39518 0 1 1 0) (join (singleton hb39520) (verifyGroup cb39518 2 5 96 24064791556482368202291358903570034637865568029987501929993445484616)))
+#print axioms hb39518
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb39517 : Safe b39517 := verifySplit b39517 (join (singleton hb39518) (verifyGroup cb39517 1 3 3 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38156 : Safe b38156 := verifySplit b38156 (join (verifyGroup cb38156 0 1 9 360655) (join (singleton hb38166) (join (verifyGroup cb38156 2 1 1 0) (join (singleton hb38669) (join (singleton hb39517) (verifyGroup cb38156 5 1 1 0))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb38151 : Safe b38151 := verifySplit b38151 (join (verifyGroup cb38151 0 1 4 11) (join (singleton hb38156) (join (verifyGroup cb38151 2 5 31 22371026521516940837140136521) (verifyGroup cb38151 7 1 95 127234882915090941021202422842929852918288813520777290538218656279274005715))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem hb0 : Safe b0 := verifySplit b0 (join (verifyGroup cb0 0 1 1 0) (join (singleton hb2) (join (singleton hb26610) (join (verifyGroup cb0 3 4 23 13506365621647) (join (singleton hb32337) (join (singleton hb35478) (join (singleton hb37718) (join (singleton hb38006) (join (singleton hb38151) (verifyGroup cb0 12 5 32 12194481028576848394946206))))))))))
+theorem with281_initial_absent : ¬ Counterexample b0 := hb0
+#print axioms with281_initial_absent
 end FleetCertificate.ForestChunks
 
 end
-
