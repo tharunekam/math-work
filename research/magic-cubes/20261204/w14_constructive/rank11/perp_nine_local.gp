@@ -1,0 +1,11 @@
+read("perp_nine_local_data.gp");
+val(c,P)={my(x=P[1],y=P[2],z=P[3]);c[1]*x^3+(c[2]*y+c[3]*z)*x^2+(c[4]*y^2+c[5]*y*z+c[6]*z^2)*x+c[7]*y^3+c[8]*y^2*z+c[9]*y*z^2+c[10]*z^3};
+trans(c,V)={my(a=V[,1],b=V[,2],d=V[,3],aa=val(c,a),bb=val(c,b),dd=val(c,d),ab=val(c,a+b),ad=val(c,a+d),bd=val(c,b+d),mb=val(c,a-b),md=val(c,a-d),nd=val(c,b-d));[aa,(ab-mb)/2-bb,(ad-md)/2-dd,(ab+mb)/2-aa,val(c,a+b+d)-ab-ad-bd+aa+bb+dd,(ad+md)/2-aa,bb,(bd-nd)/2-dd,(bd+nd)/2-bb,dd]};
+grad(c,P)={my(x=P[1],y=P[2],z=P[3]);[3*c[1]*x^2+2*(c[2]*y+c[3]*z)*x+c[4]*y^2+c[5]*y*z+c[6]*z^2,c[2]*x^2+(2*c[4]*y+c[5]*z)*x+3*c[7]*y^2+2*c[8]*y*z+c[9]*z^2,c[3]*x^2+(c[5]*y+2*c[6]*z)*x+c[8]*y^2+2*c[9]*y*z+3*c[10]*z^2]~};
+tests=[[1,0,0]~,[0,1,0]~,[0,0,1]~,[1,1,0]~,[1,0,1]~,[0,1,1]~];
+constraints(c,p)={if(p==3,my(pt=List());for(x=0,2,for(y=0,2,for(z=0,2,if([x,y,z]!=[0,0,0] && val(c,[x,y,z])%3==0,listput(pt,[x,y,z]~)))));if(#pt==0,return([-1,0]));my(K=matker(Mod(Mat(Vec(pt))~,3)));if(matsize(K)[2],return([1,lift(K~)]),return([0,0])));my(G=matimage(Mod(Mat(vector(6,i,grad(c,tests[i]))),p)),k=matsize(G)[2]);if(k==3,return([0,0]));if(k==1,return([1,lift(G~)]));if(k!=2,error("rank zero"));my(Q=(matsupplement(G)~)^-1,z1=Q[,1],z2=Q[,2],h=val(c,z1*'r+z2),rr=polrootsmod(h,p),ll=List());for(i=1,#rr,listput(ll,lift(G[,1]~-rr[i]*G[,2]~)));if(val(c,z1)==0,listput(ll,lift(G[,2]~)));if(#ll==0,return([1,lift(G~)]));if(#ll==1,return([1,Mat(ll[1])]));[2,Vec(ll)]};
+applyrows(U,E,p)={my(Q=U);for(i=1,matsize(E)[1],my(w=E[i,]*Q,h=1);while(h<=3 && w[h]%p==0,h++);if(h==4,next);my(T=matid(3),iv=lift(1/Mod(w[h],p)));T[h,h]=p;for(j=1,3,if(j!=h,T[h,j]=(-w[j]*iv)%p));Q=Q*T);Q*qflll(Q)};
+ps=[3,19237,10625893,223,397,449,15619,31039,184321,17802639926797729];
+oneform(k)={my(c=Jf[k][3],V=matid(3),empty=0);for(i=1,#ps,my(p=ps[i]);for(it=1,12,my(cc=trans(c,V));cc/=content(Pol(cc));my(rr=constraints(cc,p));if(rr[1]==0 || rr[1]==2,break);if(rr[1]==-1,empty=p;break);my(W=applyrows(matid(3),rr[2],p));V=V*W;V=V*qflll(V);if(content(V)%p==0,empty=p;break);if(it==12,error("iteration bound")));if(empty,break));if(empty,print("EMPTY ",[k,empty]);return());my(cc=trans(c,V));cc/=content(Pol(cc));my(opts=List());for(i=1,#ps,my(rr=constraints(cc,ps[i]));if(rr[1]==2,listput(opts,[ps[i],rr[2]])));print("LOCAL ",[k,Jf[k][1],Jf[k][2],cc,V,Vec(opts)]);};
+{for(k=1,#Jf,oneform(k));}
+quit;
