@@ -53,3 +53,41 @@ theorem arbitrarily_long_rejected_intervals (B L : ℕ) :
 #print axioms W49.ConsecutiveGap.arbitrarily_long_rejected_intervals
 
 end W49.ConsecutiveGap
+
+namespace W49.ConsecutiveGap
+
+open ArithmeticFunction.sigma
+open W49.FrontierWheelMath (Good)
+
+private theorem count_step {p e q c : ℕ} (prime : p.Prime) (cop : (p^e).Coprime q)
+    (count : σ 0 q = c) : σ 0 (p^e*q) = (e+1)*c := by
+  rw [ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime cop,
+    ArithmeticFunction.sigma_zero_apply_prime_pow prime, count]
+
+private theorem count_720720 : σ 0 720720 = 240 := by
+  apply count_step (p := 2) (e := 4) (q := 45045) (c := 48) (by decide) (by decide)
+  apply count_step (p := 3) (e := 2) (q := 5005) (c := 16) (by decide) (by decide)
+  apply count_step (p := 5) (e := 1) (q := 1001) (c := 8) (by decide) (by decide)
+  apply count_step (p := 7) (e := 1) (q := 143) (c := 4) (by decide) (by decide)
+  apply count_step (p := 11) (e := 1) (q := 13) (c := 2) (by decide) (by decide)
+  exact ArithmeticFunction.sigma_zero_apply_prime_pow (i := 1) (p := 13) (by decide)
+
+/-- After each base `B`, a multiple of 720720 in the next 720720 integers
+witnesses failure at all 237 immediately following endpoints. -/
+theorem gap_237 (B : ℕ) :
+    ∃ m : ℕ, B < m ∧ m ≤ B+720720 ∧ 720720 ∣ m ∧
+      ∀ n : ℕ, m < n → n ≤ m+237 → ¬ Good n := by
+  have card : (720720 : ℕ).divisors.card = 240 := by
+    rw [← ArithmeticFunction.sigma_zero_apply]
+    exact count_720720
+  obtain ⟨m, after, near, multiple, rejects⟩ := rejected_run_after_base B 720720 (by decide)
+  refine ⟨m, after, near, multiple, ?_⟩
+  intro n lower upper
+  have offset : n-m ≤ (720720 : ℕ).divisors.card-3 := by rw [card]; omega
+  have bad := rejects (n-m) (by omega) offset
+  have eq : m+(n-m) = n := by omega
+  rwa [eq] at bad
+
+#print axioms W49.ConsecutiveGap.gap_237
+
+end W49.ConsecutiveGap
