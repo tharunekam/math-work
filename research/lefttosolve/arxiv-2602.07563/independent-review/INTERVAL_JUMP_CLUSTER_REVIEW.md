@@ -1,10 +1,10 @@
 # Independent review of the interval-jump cluster proof
 
-Reviewed on 2026-12-04 against the immutable source blob b72de1774a7283a02d337137754112b9121e8161 and the primary cluster theorem. The conclusion is the explicit fixed-radius theorem in [INTERVAL_JUMP_CLUSTER_EXPANSION.md](INTERVAL_JUMP_CLUSTER_EXPANSION.md), including the stated all-order factorial cumulant bound. It is an ordinary mathematical result; no Lean or official checker verdict is attached.
+Reviewed on 2026-12-04 against the immutable source blob b72de1774a7283a02d337137754112b9121e8161 and the primary cluster theorem. The conclusion is the explicit fixed-radius theorem in [INTERVAL_JUMP_CLUSTER_EXPANSION.md](../INTERVAL_JUMP_CLUSTER_EXPANSION.md), including the stated all-order factorial cumulant bound. It is an ordinary mathematical result; no Lean or official checker verdict is attached.
 
 ## Finite identity
 
-Conditioning on all horizon lengths makes the particles' remaining lifetimes independent. The transform for one particle satisfies the displayed first-lifetime recursion. Its successive substitution gives precisely one interval choice per birthplace, with activity (K_j-K_{j-1})/K_i. Averaging a configuration over the independent exponential horizons gives the finite rational factor for its covering count. The root replay in [INTERVAL_JUMP_CLUSTER_REPLAY.json](INTERVAL_JUMP_CLUSTER_REPLAY.json) checks this identity against the backward physical holding process, independently of any cluster estimate: 54 boards, 324 exact Gaussian-rational comparisons and 62,712 configurations.
+Conditioning on all horizon lengths makes the particles' remaining lifetimes independent. The transform for one particle satisfies the displayed first-lifetime recursion. Its successive substitution gives precisely one interval choice per birthplace, with activity (K_j-K_{j-1})/K_i. Averaging a configuration over the independent exponential horizons gives the finite rational factor for its covering count. The root replay in [INTERVAL_JUMP_CLUSTER_REPLAY.json](../INTERVAL_JUMP_CLUSTER_REPLAY.json) checks this identity against the backward physical holding process, independently of any cluster estimate: 54 boards, 324 exact Gaussian-rational comparisons and 62,712 configurations.
 
 ## Applicable theorem and constants
 
