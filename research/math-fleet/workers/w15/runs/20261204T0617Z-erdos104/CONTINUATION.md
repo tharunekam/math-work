@@ -1,12 +1,12 @@
 # W15 continuation: Erdős 104
 
-Updated 2026-12-04T07:53:55Z. Read the latest worker STATE and PROGRESS.json on `research/math-fleet/w15`; branch-head readback is authoritative.
+Updated 2026-12-04T08:23:04Z. Read the latest worker STATE and PROGRESS.json on `research/math-fleet/w15`; branch-head readback is authoritative.
 
 ## Exact mission and current status
 
 The full target is `Erdos104.erdos_104`, the unrestricted little-o bound for unit circles containing at least three of n planar points. The full target is UNSOLVED here. Its research skeleton `Erdos104.lean` retains one explicit placeholder. There is no official full-target checker acceptance, publication-ready packet, submission PR, canonical merge, or prize claim.
 
-Pinned hosted run [47292054750](https://github.com/tharunekam/math-work/actions/runs/47292054750) succeeded at bb0acc9ec02928b76bc5207eda747b1fd926871f. All fifteen source files passed their source-hash, elaboration, and approved-axiom checks: 76 distinct public helper theorems. The newly verified files are CoverageCounterexample.lean and PinConcentration.lean. The former exhibits a finite failure of full pair-sum coverage; the latter proves density-preserving concentration for perpendicular pins with heights in [1,2). The ZIP, individual full receipts, and independent archive validation are in receipts/. This is research verification, not the official check of the original theorem.
+Pinned hosted run [47295403512](https://github.com/tharunekam/math-work/actions/runs/47295403512) succeeded at 7a976143d07c9d2a892a91b4317dbf83a510d454. All 17 files passed the checks on exact source hashes, Lean elaboration with warnings as errors, and approved axioms. The 90 distinct named public helper theorems include adapted upstream lemmas. PointDeletionStability.lean proves the outlier inequality for the original unitCircleCount definition and the associated little-o transfer. TangentRatio.lean proves the local real moving-zero obstruction; it does not certify the external incidence theorem or the whole few-support deduction. The ZIP and individual full receipts are in receipts/. The official full-target checker has not been run.
 
 ## Mathematical next steps
 
