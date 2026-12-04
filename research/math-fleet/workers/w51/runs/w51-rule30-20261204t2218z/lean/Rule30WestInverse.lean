@@ -10,8 +10,16 @@ def decode (c e : ℕ → Bool) : ℕ → ℕ → Bool
   | d + 2 => fun s => xor (decode c e (d + 1) (s + 1))
       (decode c e (d + 1) s || decode c e d s)
 
+theorem decode_two (c e : ℕ → Bool) (k s : ℕ) :
+    decode c e (k + 2) s = xor (decode c e (k + 1) (s + 1))
+      (decode c e (k + 1) s || decode c e k s) := rfl
+
 private theorem undo (l q : Bool) : xor (xor l q) q = l := by
   cases l <;> cases q <;> rfl
+
+private theorem recover (t : ℕ) (i : ℤ) :
+    xor (Rule30.state (t + 1) i) (Rule30.state t i || Rule30.state t (i + 1)) =
+    Rule30.state t (i - 1) := undo _ _
 
 theorem decode_true (N d s : ℕ) :
     decode (fun u => Rule30.centerColumn (N + u))
@@ -29,13 +37,12 @@ theorem decode_true (N d s : ℕ) :
           (Rule30.state (N + s) 0 || Rule30.state (N + s) 1) = _
         exact undo _ _
       | succ k =>
-        rw [decode, ih (k + 1) (by omega) (s + 1), ih (k + 1) (by omega) s,
+        rw [decode_two _ _ k s, ih (k + 1) (by omega) (s + 1), ih (k + 1) (by omega) s,
           ih k (by omega) s]
-        rw [show N + (s + 1) = (N + s) + 1 by omega,
-          Rule30.state_succ, Rule30.step]
+        have h := recover (N + s) (-((k + 1 : ℕ) : ℤ))
         rw [show -((k + 1 : ℕ) : ℤ) - 1 = -((k + 2 : ℕ) : ℤ) by omega,
-          show -((k + 1 : ℕ) : ℤ) + 1 = -(k : ℤ) by omega]
-        exact undo _ _
+          show -((k + 1 : ℕ) : ℤ) + 1 = -(k : ℤ) by omega] at h
+        exact h
 
 /-- Only center samples through s+d and eastern samples strictly before
 s+d enter the decoded bit. This includes the empty eastern window at d=0. -/
@@ -52,7 +59,7 @@ theorem decode_local (c e c' e' : ℕ → Bool) (K d s : ℕ)
         change xor (c (s + 1)) (c s || e s) = xor (c' (s + 1)) (c' s || e' s)
         rw [hc _ (by omega), hc s (by omega), he s (by omega)]
       | succ k =>
-        rw [decode, decode]
+        rw [decode_two c e k s, decode_two c' e' k s]
         rw [ih (k + 1) (by omega) (s + 1) (by omega),
           ih (k + 1) (by omega) s (by omega), ih k (by omega) s (by omega)]
 

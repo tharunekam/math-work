@@ -1,6 +1,7 @@
 """Exact finite tests of the eastern strip and parity arguments in research.md."""
 
 from collections import Counter
+from functools import lru_cache
 from itertools import product
 import json
 
@@ -83,5 +84,43 @@ def verify_strip():
     return {"counts": counts, "examples": first_witness}
 
 
+def decoded(center, east):
+    @lru_cache(None)
+    def at(depth, start):
+        if depth == 0:
+            return center[start]
+        right = east[start] if depth == 1 else at(depth - 2, start)
+        return at(depth - 1, start + 1) ^ (at(depth - 1, start) | right)
+    return at(len(east), 0)
+
+
+def verify_decoder():
+    endpoint_checks = 0
+    for depth in range(1, 5):
+        for center in product((0, 1), repeat=depth + 1):
+            for east in product((0, 1), repeat=depth):
+                expected = decoded(center, east)
+                assert decoded(center[:-1] + (1 ^ center[-1],), east) != expected
+                flopped = decoded(center, east[:-1] + (1 ^ east[-1],))
+                assert (flopped != expected) == (center[-2] == 0)
+                endpoint_checks += 1
+    row = {0}
+    center, east = [], []
+    for t in range(97):
+        center.append(int(0 in row))
+        east.append(int(1 in row))
+        row = {j for j in range(-t - 1, t + 2)
+               if (j - 1 in row) ^ ((j in row) or (j + 1 in row))}
+    pair_checks = 0
+    for u in range(1, 49):
+        assert decoded(center[u:2 * u + 1], east[u:2 * u]) == 1
+        for t in range(u):
+            assert decoded(center[t:t+u+1], east[t:t+u]) == 0
+            assert center[t:t+u+1] != center[u:2*u+1] or east[t:t+u] != east[u:2*u]
+            pair_checks += 1
+    return {"two_extremal_inputs": endpoint_checks, "ordered_singleton_ages": pair_checks}
+
+
 if __name__ == "__main__":
-    print(json.dumps({"parity": verify_parity(), "strip": verify_strip()}, indent=2))
+    print(json.dumps({"parity": verify_parity(), "strip": verify_strip(),
+                      "decoder": verify_decoder()}, indent=2))

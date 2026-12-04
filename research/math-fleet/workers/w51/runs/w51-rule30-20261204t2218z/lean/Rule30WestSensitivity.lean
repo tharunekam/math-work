@@ -29,7 +29,7 @@ theorem decode_last_iff (c e c' e' : ℕ → Bool) (d s : ℕ)
         have htop := ih (k + 1) (by omega) (s + 1)
           (fun i hi => hc i (by omega)) (fun i hi => he i (by omega))
         have hs : s + 1 + (k + 1) = s + (k + 2) := by omega
-        rw [decode, decode, hmid, hlow, xor_with_fixed]
+        rw [decode_two c e k s, decode_two c' e' k s, hmid, hlow, xor_with_fixed]
         simpa only [hs] using htop
 
 /-- Under any candidate center stream, start its eastern half from the true

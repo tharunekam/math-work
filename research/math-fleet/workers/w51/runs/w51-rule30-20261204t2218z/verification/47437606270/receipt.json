@@ -1,0 +1,100 @@
+{
+  "run_id": "47437606270",
+  "attempt": "1",
+  "evidence_commit": "d7b97455b1f4626064ef76aa72c7341de3cbac86",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "research helper declarations",
+  "root_proved": false,
+  "files": {
+    "Rule30WestInverse": {
+      "source_sha256": "f37a5f15330aa44c075aec5cd94464a722b7cfe4c2a353f38dba6c77f6f5484d",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--json",
+        "Rule30WestInverseAudit.lean"
+      ],
+      "exit": 1,
+      "axioms": {
+        "W51.WestInverse.decode_true": [
+          "sorryAx"
+        ],
+        "W51.WestInverse.decode_local": [
+          "propext",
+          "sorryAx",
+          "Quot.sound"
+        ],
+        "W51.WestInverse.window_test": [
+          "propext",
+          "sorryAx",
+          "Quot.sound"
+        ]
+      },
+      "errors": [
+        "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  decode (fun u => Rule30.centerColumn (N + u)) (fun u => Rule30.state (N + u) 1) (k + 1) (s + 1)\nin the target expression\n  (fun s =>\n        decode (fun u => Rule30.centerColumn (N + u)) (fun u => Rule30.state (N + u) 1) (k + 1) (s + 1) ^^\n          (decode (fun u => Rule30.centerColumn (N + u)) (fun u => Rule30.state (N + u) 1) (k + 1) s ||\n            decode (fun u => Rule30.centerColumn (N + u)) (fun u => Rule30.state (N + u) 1) k s))\n      s =\n    Rule30.state (N + s) (-\u2191(k + 1 + 1))\n\ncase h.succ.succ\nN s k : \u2115\nih :\n  \u2200 m < k + 1 + 1,\n    \u2200 (s : \u2115),\n      decode (fun u => Rule30.centerColumn (N + u)) (fun u => Rule30.state (N + u) 1) m s = Rule30.state (N + s) (-\u2191m)\n\u22a2 (fun s =>\n        decode (fun u => Rule30.centerColumn (N + u)) (fun u => Rule30.state (N + u) 1) (k + 1) (s + 1) ^^\n          (decode (fun u => Rule30.centerColumn (N + u)) (fun u => Rule30.state (N + u) 1) (k + 1) s ||\n            decode (fun u => Rule30.centerColumn (N + u)) (fun u => Rule30.state (N + u) 1) k s))\n      s =\n    Rule30.state (N + s) (-\u2191(k + 1 + 1))",
+        "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  decode c e (k + 1) (s + 1)\nin the target expression\n  (fun s => decode c e (k + 1) (s + 1) ^^ (decode c e (k + 1) s || decode c e k s)) s =\n    (fun s => decode c' e' (k + 1) (s + 1) ^^ (decode c' e' (k + 1) s || decode c' e' k s)) s\n\ncase h.succ.succ\nc e c' e' : \u2115 \u2192 Bool\nK : \u2115\nhc : \u2200 i \u2264 K, c i = c' i\nhe : \u2200 i < K, e i = e' i\ns k : \u2115\nih : \u2200 m < k + 1 + 1, \u2200 (s : \u2115), s + m \u2264 K \u2192 decode c e m s = decode c' e' m s\nhs : s + (k + 1 + 1) \u2264 K\n\u22a2 (fun s => decode c e (k + 1) (s + 1) ^^ (decode c e (k + 1) s || decode c e k s)) s =\n    (fun s => decode c' e' (k + 1) (s + 1) ^^ (decode c' e' (k + 1) s || decode c' e' k s)) s"
+      ],
+      "passed": false
+    },
+    "ForcedEastCone": {
+      "source_sha256": "c409a12c57ded637f0e026c4be9350b9f3dc26e402265f79289719b1ee2a0204",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--json",
+        "ForcedEastConeAudit.lean"
+      ],
+      "exit": 0,
+      "axioms": {
+        "W51.ForcedEast.east_zero": [],
+        "W51.ForcedEast.east_succ": [],
+        "W51.ForcedEast.canonical_restart": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W51.ForcedEast.shrinking_cone": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W51.ForcedEast.first_inward_iff": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "errors": [],
+      "passed": true
+    },
+    "Rule30GateWindow": {
+      "source_sha256": "b12be4ae3715950a8c76723a1825f74453adf366983364aebc1dff3ece09405a",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--json",
+        "Rule30GateWindowAudit.lean"
+      ],
+      "exit": 0,
+      "axioms": {
+        "W51.Rule30Gates.step_of_no_gate": [
+          "propext"
+        ],
+        "W51.Rule30Gates.constant_phase_difference": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W51.Rule30Gates.gate_of_two_block_discrepancy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "errors": [],
+      "passed": true
+    }
+  },
+  "passed": false
+}

@@ -17,7 +17,7 @@ theorem decode_black (e : ℕ → Bool) (d s : ℕ) :
       cases d with
       | zero => simp [W51.WestInverse.decode]
       | succ k =>
-        rw [W51.WestInverse.decode, ih (k + 1) (by omega) (s + 1),
+        rw [W51.WestInverse.decode_two _ _ k s, ih (k + 1) (by omega) (s + 1),
             ih (k + 1) (by omega) s, ih k (by omega) s]
         by_cases even : k % 2 = 0
         · have odd' : (k + 1) % 2 ≠ 0 := by omega

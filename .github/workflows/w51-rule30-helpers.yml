@@ -6,7 +6,12 @@ name: W51 Rule 30 research lemmas
       - .github/workflows/w51-rule30-helpers.yml
       - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/ForcedEastCone.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30GateWindow.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30StripBranch.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30FiniteDeadline.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30WestSensitivity.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30WestInverse.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30Age17.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/lean/Rule30SolidRun.lean
 permissions:
   contents: read
 concurrency:
@@ -53,7 +58,7 @@ jobs:
           cp formal/FormalConjectures/Other/Rule30.lean results/CanonicalRule30.lean
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
           printf '%s\n' "$FORMAL_COMMIT" > results/formal-commit.txt
-          sha256sum "evidence/$SOURCES/ForcedEastCone.lean" "evidence/$SOURCES/Rule30GateWindow.lean" "evidence/$SOURCES/Rule30WestInverse.lean" \
+          sha256sum "evidence/$SOURCES/"*.lean \
             formal/FormalConjectures/Other/Rule30.lean > results/source-hashes.txt
           archive="$RUNNER_TEMP/w51-lean.tar.zst"
           curl -fsSL --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
@@ -87,11 +92,16 @@ jobs:
           root = Path(env['GITHUB_WORKSPACE'])
           out = root / 'results'
           files = {
-              'Rule30WestInverse': ['W51.WestInverse.' + n for n in ['decode_true','decode_local','window_test']],
               'ForcedEastCone': ['W51.ForcedEast.' + n for n in
-                  ['east_zero', 'east_succ', 'canonical_restart', 'shrinking_cone', 'first_inward_iff']],
+                  ['east_zero', 'east_succ', 'canonical_restart', 'shrinking_cone', 'first_inward_iff', 'fastest_inward_iff']],
               'Rule30GateWindow': ['W51.Rule30Gates.' + n for n in
                   ['step_of_no_gate', 'constant_phase_difference', 'gate_of_two_block_discrepancy']],
+              'Rule30WestInverse': ['W51.WestInverse.' + n for n in ['decode_true', 'decode_local', 'window_test']],
+              'Rule30StripBranch': ['W51.Rule30Strip.' + n for n in ['cut_of_discrepancy', 'bounded_strip_branch']],
+              'Rule30FiniteDeadline': ['W51.Rule30Strip.' + n for n in ['left_exterior','left_edge','finite_distinguishes','finite_deadline']],
+              'Rule30Age17': ['W51.Rule30Age17.' + n for n in ['east_initial_exact', 'forced_east_trace', 'first_exterior_one', 'every_filling_fails_by_seventeen', 'sharp_filling', 'actual_first_failure']],
+              'Rule30SolidRun': ['W51.SolidRun.' + n for n in ['decode_black', 'white_by_even_depth', 'white_by_first_exterior_even']],
+              'Rule30WestSensitivity': ['W51.WestInverse.' + n for n in ['decode_last_iff', 'forced_east_one_agrees', 'forced_window_iff']],
           }
           allowed = {'Classical.choice', 'propext', 'Quot.sound'}
           receipt = {'run_id': env['GITHUB_RUN_ID'], 'attempt': env['GITHUB_RUN_ATTEMPT'],
@@ -101,13 +111,15 @@ jobs:
           for name, declarations in files.items():
               source = (root / 'evidence' / env['SOURCES'] / (name + '.lean')).read_bytes()
               (out / (name + '.lean')).write_bytes(source)
-              driver = Path(name + 'Audit.lean')
+              driver = Path(name + '.lean')
               prefix = source + b'\n'
               first_line = prefix.count(b'\n') + 1
               body = prefix + ''.join('#print axioms _root_.' + d + '\n' for d in declarations).encode()
               driver.write_bytes(body)
-              (out / driver.name).write_bytes(body)
-              command = ['lake','env','lean','--json',driver.name]
+              (out / (name + '.audit.lean')).write_bytes(body)
+              olean = Path('.lake/build/lib/lean') / (name + '.olean')
+              olean.parent.mkdir(parents=True, exist_ok=True)
+              command = ['lake','env','lean','--json','-o',str(olean),driver.name]
               run = subprocess.run(command, capture_output=True)
               (out / (name + '.stdout')).write_bytes(run.stdout)
               (out / (name + '.stderr')).write_bytes(run.stderr)

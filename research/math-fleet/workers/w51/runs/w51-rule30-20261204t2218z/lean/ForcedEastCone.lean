@@ -90,4 +90,57 @@ theorem first_inward_iff (w v a b : ℕ → Bool) (t j : ℕ)
   · rintro ⟨hold, hwhite⟩
     exact ⟨fun i hi => hprev i (by omega), hdiff.mpr ⟨hwhite, hold.2⟩⟩
 
+/-- If the initial rows agree strictly inside the outermost point of the
+backward cone, the first difference reaches the inner site in `k` steps iff
+the initial rows first differed at that outer endpoint and every gate on
+the unique fastest inward route was white. Here `m+d+1=k` indexes that route.
+The receiving site has physical coordinate `j+1`, strictly east of the wall. -/
+theorem fastest_inward_iff (w v a b : ℕ → Bool) (s k : ℕ) : ∀ j : ℕ,
+    (∀ u, s < u → u ≤ s + k → w u = v u) →
+    (∀ i, i < j + 1 + k → east w a s i = east v b s i) →
+    (FirstAt (east w a (s + k)) (east v b (s + k)) (j + 1) ↔
+      FirstAt (east w a s) (east v b s) (j + 1 + k) ∧
+      ∀ m d : ℕ, m + d + 1 = k → east w a (s + m) (j + 1 + d) = false) := by
+  induction k with
+  | zero =>
+    intro j _ _
+    constructor
+    · intro h
+      exact ⟨h, fun m d he => by omega⟩
+    · exact fun h => h.1
+  | succ k ih =>
+    intro j hwall hprefix
+    have hw : ∀ u, s < u → u ≤ s + k → w u = v u :=
+      fun u hu hu' => hwall u hu (by omega)
+    have hp := shrinking_cone w v a b s k (j + 1) hw
+      (fun i hi => hprefix i (by omega))
+    have hlast := first_inward_iff w v a b (s + k) j
+      (hwall _ (by omega) (by omega)) hp
+    have hrest := ih (j + 1) hw (fun i hi => hprefix i (by omega))
+    have hend : j + 1 + 1 + k = j + 1 + (k + 1) := by omega
+    constructor
+    · intro hf
+      obtain ⟨hmid, hgate⟩ := hlast.mp hf
+      obtain ⟨hstart, hwhite⟩ := hrest.mp hmid
+      refine ⟨hend ▸ hstart, ?_⟩
+      intro m d he
+      cases d with
+      | zero =>
+        have hm : m = k := by omega
+        simpa only [hm, Nat.add_zero] using hgate
+      | succ d =>
+        have hd : j + 1 + (d + 1) = j + 1 + 1 + d := by omega
+        rw [hd]
+        exact hwhite m d (by omega)
+    · rintro ⟨hstart, hwhite⟩
+      apply hlast.mpr
+      constructor
+      · apply hrest.mpr
+        refine ⟨hend.symm ▸ hstart, ?_⟩
+        intro m d he
+        have hd : j + 1 + 1 + d = j + 1 + (d + 1) := by omega
+        rw [hd]
+        exact hwhite m (d + 1) (by omega)
+      · exact hwhite k 0 (by omega)
+
 end W51.ForcedEast
