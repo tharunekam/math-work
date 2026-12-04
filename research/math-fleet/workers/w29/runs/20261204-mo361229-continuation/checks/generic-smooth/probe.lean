@@ -645,6 +645,8 @@ theorem fraction_formallySmooth_int (R : Type) [CommRing R] [IsDomain R]
     Algebra.EssFiniteType.of_isLocalization _ (nonZeroDivisors R)
   let : Algebra.EssFiniteType ℤ (FractionRing R) :=
     Algebra.EssFiniteType.comp ℤ R _
+  let : IsScalarTower ℤ ℚ (FractionRing R) :=
+    IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
   let : Algebra.EssFiniteType ℚ (FractionRing R) :=
     Algebra.EssFiniteType.of_comp ℤ ℚ _
   let : Algebra.FormallySmooth ℤ ℚ :=
@@ -661,7 +663,7 @@ theorem exists_nonzero_smooth_open (R : Type) [CommRing R] [IsDomain R] [CharZer
     rw [← Ideal.primeCompl_bot]
     infer_instance
   let : Algebra.IsSmoothAt ℤ (⊥ : Ideal R) := Algebra.FormallySmooth.of_equiv
-    ((FractionRing.algEquiv (Localization.AtPrime (⊥ : Ideal R))).restrictScalars ℤ)
+    ((FractionRing.algEquiv R (Localization.AtPrime (⊥ : Ideal R))).restrictScalars ℤ)
   obtain ⟨f,hf,s⟩ := Algebra.IsSmoothAt.exists_notMem_smooth ℤ (⊥ : Ideal R)
   exact ⟨f,fun h => hf (h ▸ (⊥ : Ideal R).zero_mem),s⟩
 
