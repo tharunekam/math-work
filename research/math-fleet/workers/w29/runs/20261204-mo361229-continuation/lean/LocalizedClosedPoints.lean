@@ -16,7 +16,7 @@ variable (A : Type) [CommRing A] [Algebra.FiniteType ℤ A] (x : A)
 private theorem localized_maximal_under (M : MaximalSpectrum (Localization.Away x)) :
     (M.1.under A).IsMaximal := by
   let C := Localization.Away x
-  let : Algebra.FiniteType ℤ C := Algebra.FiniteType.trans ℤ A C
+  let : Algebra.FiniteType ℤ C := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
   let : Finite (C ⧸ M.1) := Arithmetic.finite_closed_residue C M
   let : Finite (A ⧸ M.1.under A) :=
     Finite.of_injective (Ideal.quotientMap M.1 (algebraMap A C) le_rfl) Ideal.quotientMap_injective
@@ -50,7 +50,7 @@ noncomputable def localizedResidueEquiv (M : MaximalSpectrum (Localization.Away 
     (A ⧸ ((closedPointsLocalizedEquiv A x M).1.asIdeal)) ≃+* ((Localization.Away x) ⧸ M.asIdeal) :=
   RingEquiv.ofBijective (Ideal.quotientMap M.1 (algebraMap A (Localization.Away x)) le_rfl)
     ⟨Ideal.quotientMap_injective, IsLocalization.surjective_quotientMap_of_maximal_of_localization
-      (Submonoid.powers x) (localized_maximal_under A x M)⟩
+      (Submonoid.powers x) (Localization.Away x) (localized_maximal_under A x M)⟩
 
 /-- Localizing at x also leaves the dimension of each retained closed stalk unchanged. -/
 theorem localizedClosedDimension (M : MaximalSpectrum (Localization.Away x)) :
