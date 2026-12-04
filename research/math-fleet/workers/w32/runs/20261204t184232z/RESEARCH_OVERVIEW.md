@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T21:32:16Z.
+Updated: 2026-12-04T21:33:44Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -78,6 +78,9 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 [finite-rank-pinned-distance-obstruction.md](audit/finite-rank-pinned-distance-obstruction.md) uses the published Evertse–Schlickewei–Schmidt theorem to bound every nonzero-pin distance fiber of a rank-r multiplicative group by exp(18^9(r+1))+2. It permits arbitrary subsets, varying generators, infinite torsion, and translation/scaling cosets. [mobius-finite-rank-distance-obstruction.md](audit/mobius-finite-rank-distance-obstruction.md) extends a rank-dependent linear bound to Möbius images using two pins. These results are ordinary proofs with explicit external input, not Lean verifications.
 
 [polar-and-finite-rank-review.md](audit/polar-and-finite-rank-review.md) records the checks and limits. The [cyclotomic binary-cube receipt](audit/cyclotomic-binary-cube-diagnostic.json) is a finite exact experiment only. Actual relative-norm density in growing CM fields remains a construction path because the earlier CM result controls only the norm envelope.
+
+
+[fixed-prime-cm-sieve-obstruction.md](audit/fixed-prime-cm-sieve-obstruction.md) applies the unconditional Tsfasman–Vlăduţ inequality to degree-growing totally real fields and their quadratic CM extensions. For every fixed prime-norm cutoff, the logarithm of the CM envelope factor divided by the inert-prime sieve gain has a lower limit of at least 1.602537 per degree, using the stronger published inequality. No bounded-root-discriminant hypothesis is needed. This excludes that fixed-prime upper-bound mechanism only: arbitrary growing cutoffs, renormalized infinite Euler constants, and actual norm-value counts remain separate questions.
 
 ## Remaining research paths
 
