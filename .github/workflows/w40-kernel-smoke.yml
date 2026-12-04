@@ -1,0 +1,62 @@
+name: W40 kernel certificate diagnostics
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-kernel-smoke.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/kernel-smoke/**
+permissions:
+  contents: read
+concurrency:
+  group: w40-kernel-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the exact diagnostic sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w40-kernel-smoke.yml
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/kernel-smoke/
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/
+      - name: Check out the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/checker"
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check
+          sh "$packet/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$GITHUB_WORKSPACE/results/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$GITHUB_WORKSPACE/results/toolchain-install.log"
+      - name: Compile diagnostic lemmas and report actual axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/formal"
+          lake env lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.log"
+          lake exe cache get 2>&1 | tee "$GITHUB_WORKSPACE/results/cache.log"
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/kernel-smoke/run.py"
+      - name: Preserve diagnostic output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-kernel-smoke-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
