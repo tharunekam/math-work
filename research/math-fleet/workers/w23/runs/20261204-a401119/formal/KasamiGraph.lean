@@ -38,7 +38,10 @@ theorem kasami_normalized_fiber_of_pair_sums {n k : ℕ} (hn : 2 ≤ n)
   obtain ⟨root, hroot⟩ := gold_power_preimage hn hg ho
   have hinj : Function.Injective root := by
     intro x y hxy
-    simpa only [hroot] using congrArg (fun u : GaloisField 2 n => u^(2^k+1)) hxy
+    calc
+      x = (root x)^(2^k+1) := (hroot x).symm
+      _ = (root y)^(2^k+1) := congrArg (fun u : GaloisField 2 n => u^(2^k+1)) hxy
+      _ = y := hroot y
   have hdom (x : GaloisField 2 n) :
       (root x)^(2^k+1)+(root (x+1))^(2^k+1)=1 := by
     rw [hroot, hroot, ← add_assoc, CharTwo.add_self_eq_zero, zero_add]
