@@ -1,0 +1,147 @@
+{
+  "reviewed_at_utc": "2026-12-04T06:31:32.468845+00:00",
+  "reviewer": "/root/claim_audit",
+  "target": "Erdos32.erdos_32.variants.log_bound.R1.H2",
+  "polarity": "disproof",
+  "status": "SOURCE_AND_BRIDGE_REVIEWED_FULL_CANDIDATE_NOT_VERIFIED",
+  "worker_claim_commit": "43fdb5a814b0b8e2f8f582b6c50eb6141dfe8a2c",
+  "upstream_base": "b454b84e83c4c4183c6059668dc21700a18ffe0e",
+  "post_claim_workers": [
+    {
+      "worker": "w26",
+      "head": "0a2599a844f79d53b7194f0b0cc35844bae648c6",
+      "own_worker_claim_or_state_paths": [],
+      "exact_collision_found": false
+    },
+    {
+      "worker": "w27",
+      "head": "51afdbc137e913fded42a887db9ffd59755e53f3",
+      "own_worker_claim_or_state_paths": [],
+      "exact_collision_found": false
+    },
+    {
+      "worker": "w28",
+      "head": "c9334874d956662757ae2501ca9ce6a6ec620234",
+      "own_worker_claim_or_state_paths": [],
+      "exact_collision_found": false
+    }
+  ],
+  "exact_signature": "theorem OMA.disproof : \u00ac (OMA.R_Erdos32_erdos_32_variants_log_bound_R1.H2) := ...",
+  "required_first_import": "OMAReductions.R_Erdos32_erdos_32_variants_log_bound_R1",
+  "prerequisite": {
+    "path": "reductions/Erdos32.erdos_32.variants.log_bound.R1.lean",
+    "git_blob": "1056ac0997c7d2669df170e245a51d6c054172f4"
+  },
+  "reused_parent": {
+    "path": "proofs/Erdos32.erdos_32.variants.log_bound.lean",
+    "git_blob": "ce422f204f808b185463c07957b3afa82c79c9d1",
+    "attribution_preserved": true,
+    "attribution": "Artyom Radomskii, arXiv:2610.14127; original adapted Mertens estimate comment retained",
+    "only_code_changes_in_root_reuse": [
+      "Required first import changed to canonical reduction module",
+      "Final parent theorem renamed OMA.disproof -> OMA32RootDisproof"
+    ]
+  },
+  "file_fingerprints": {
+    "w22-proof/accepted-root.lean": {
+      "sha256": "da90dc3a168e52e98aa7f93b58bca4b82f395fe36dc15442f13a372bcb2dfc7c",
+      "bytes": 316396
+    },
+    "w22-proof/prerequisite.lean": {
+      "sha256": "8d403cf7d1cc310dbcbe8f394db6d3d8e8180638f30be4c8e29521c75768648e",
+      "bytes": 1509
+    },
+    "w22-proof/root-reuse.lean": {
+      "sha256": "6c4a26257f639b63117b60a9484a7bfafe5908bcc1b1e947fdf3ee82d2d0e6f9",
+      "bytes": 316417
+    },
+    "w22-proof/candidate.lean": {
+      "sha256": "b62acbc0d205fb35b31ea24d347e51ff11d866846dce649eb416995b23803c34",
+      "bytes": 316627
+    },
+    "w22-bridge/Bridge.lean": {
+      "sha256": "93b0ea11db66feef65f0140a792b5674957fb98a451d79d0b6d7981b5fd7c46f",
+      "bytes": 1460
+    },
+    "w22-bridge/Core.lean": {
+      "sha256": "005937dba2edea9291dcaffc3d9a4f316d01b5c4de9a6626d4832bb5a8cd9da3",
+      "bytes": 1544
+    }
+  },
+  "bridge_findings": {
+    "exact_H2_hypothesis": true,
+    "weakened_hypotheses": false,
+    "extra_assumptions": false,
+    "constant": "(C : Real) / Real.log 2",
+    "key_lemma": "Real.natLog_le_logb N 2",
+    "cover_conversion": "Filter.eventually_atTop.mpr",
+    "zero_one_edge_cases": "Handled by the unconditional Mathlib natural-logarithm bound and Real.log_natCast_nonneg",
+    "canonical_H1_assumed": false,
+    "upstream_conjecture_used_as_proof": false,
+    "independently_read_source": true
+  },
+  "bridge_compile_receipt": {
+    "checked_at_utc": "2026-12-04T06:29:30.854068+00:00",
+    "working_directory": "/home/agent/.codex/skills/remote-skills/math-fleet-runtime-d4a32cf318c1/formal-conjectures",
+    "command": "source ../env.sh\nlake env lean ../w22-bridge/Core.lean",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "source_sha256": "005937dba2edea9291dcaffc3d9a4f316d01b5c4de9a6626d4832bb5a8cd9da3",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": "",
+    "scope": "Standalone Mathlib check of exact H2 hypothesis implying explicit unfolded root statement; final FC type_of wrapper and submission checker pending."
+  },
+  "official_gate": {
+    "enabled": false,
+    "marker": "tools/step-disproofs-enabled",
+    "marker_present_in_canonical_tree": false,
+    "lint_error": "step disproof submissions are not enabled yet; file a false-step review report",
+    "review_route": ".github/ISSUE_TEMPLATE/review-report.yml",
+    "finding": "A reduction step (H1, H2, ...) is false",
+    "maintainer_review_required": true
+  },
+  "integrator_blocker_receipt": {
+    "timestamp_utc": "2026-12-04T06:30:06.636349+00:00",
+    "problem": "Erdos32.erdos_32.variants.log_bound.R1.H2",
+    "status": "INELIGIBLE_STOPPED_BEFORE_TARGET_COMPILATION",
+    "upstream_commit": "b454b84e83c4c4183c6059668dc21700a18ffe0e",
+    "step_disproof_marker_present": false,
+    "official_gate": "lint.py rejects step disproofs when tools/step-disproofs-enabled is absent",
+    "desk_status_reported_by_coordinator": {
+      "http_status": 404,
+      "error": "not_found_or_solved",
+      "hint": "No open step right now"
+    },
+    "retained_sources": [
+      "accepted-root.lean",
+      "prerequisite.lean",
+      "root-reuse.lean",
+      "candidate.lean",
+      "source-manifest.json"
+    ],
+    "full_root_proof_compiled": false,
+    "target_theorem_integrated": false,
+    "target_proof_verified": false,
+    "checker_modified": false
+  },
+  "axiom_review": {
+    "full_candidate_axiom_audit_run": false,
+    "full_candidate_kernel_checked": false,
+    "expected_allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "claimed_final_axioms": null,
+    "reason": "The child theorem was not integrated and the target was stopped as ineligible before full root/child compilation."
+  },
+  "publication_conclusion": "Do not describe this checkpoint as an accepted submission, completed child proof, root result, or prize solution. No checker modifications or bypasses were made.",
+  "adjacent_H1_not_alternative": {
+    "target": "Erdos32.erdos_32.variants.log_bound.R1.H1",
+    "open_pr": 115633,
+    "path": "proofs/Erdos32.erdos_32.variants.log_bound.R1.H1.lean",
+    "changed_path_confirmed": true
+  }
+}
