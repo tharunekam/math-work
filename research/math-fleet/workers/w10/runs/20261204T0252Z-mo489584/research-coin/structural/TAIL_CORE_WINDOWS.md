@@ -12,6 +12,14 @@ Take \(x>B\) far enough that all subsequent ranks are at most \(H\). If \(q=H\),
 
 Let \(j=1+\lfloor\log_2t\rfloor\). Remove the forced submultiset \(1,2,\ldots,2^{j-1}\) from \(R(N)\), and call the remainder \(W\). Let \(y=N-(2^j-1)\). For every \(0\le u<2^j\), \(W\uplus\operatorname{binary}(u)\) is a submultiset of an optimum, hence is the unique optimum at \(y+u\). Because \(t\le2^j-1\), we have \(y\le x\le N\). If \(y<x\), this explicit formula puts a low binary coin into \(R(x)\), contradicting purity. Thus \(y=x\), \(W=R(x)\), \(j=H-q\), and the entire asserted window follows.
 
+## Exact description of successive maxima
+
+For arbitrary sufficiently large \(n\) of rank \(q\), its first subsequent rank-\(H\) point is obtained by adjoining the first \(H-q\) low powers missing from \(R(n)\), in increasing order. If \(q=H\) the list is empty. Otherwise perform the same record deletion. The remainder \(W\) contains none of the first \(j\) powers, since a repeated copy of any such power shortens to its double. The assigned multiset at \(n\) therefore contains exactly the bits of \(n-y\) among those \(j\) positions. The missing bits in that initial segment sum to \(t=N-n\), their number is \(H-q\), and the largest bit of \(t\) is the top bit of that initial segment. They are precisely the first \(H-q\) missing low powers. Any subset of them can be appended optimally by submultiset deletion.
+
+Let \(P<P'\) be consecutive sufficiently late maxima. Applying record deletion from \(P+1\), the resulting Boolean window ends at \(P'\). Its starting point \(y\) satisfies \(y\le P+1\) and must exceed \(P\), since no point in the window strictly before its last has rank \(H\). Thus \(y=P+1\), \(P'-P=2^j\), and the ranks on its whole block are \(H-j+\operatorname{wt}(0),\ldots,H-j+\operatorname{wt}(2^j-1)\). In the consecutive-maxima case use \(j=0\). The endpoint-free case at small initial arguments is excluded by taking both maxima beyond the eventual threshold.
+
+Every sufficiently large pure optimum is consequently the **start** of its block, since every noninitial point of a positive-length window contains at least one forced low bit. In particular \(f(x-1)=H\) whenever \(R(x)\) is a sufficiently large pure optimum. For every sum \(x=a+b\) of two sufficiently large coins, either \(x\) is a coin or \(R(x)=\{a,b\}\). Both possibilities are pure. Thus if \(H\ge3\), two sums of two sufficiently large coins cannot be consecutive, including when one or both sums are coins. The latter statement is stronger than deleting exceptional pairs whose sum is itself a coin.
+
 ## What a failed induction must look like
 
 Suppose \(c,2c\in S\), in the period-one branch, and use the already established uniform rank-two extension. For any sufficiently large pure-tail optimum \(R(n)\) of size \(q\ge2\) whose smallest constituent exceeds the rank-two threshold, if \(f(n+c)\le q\) then

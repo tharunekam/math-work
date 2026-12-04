@@ -31,8 +31,11 @@ These are paper arguments being reviewed, not kernel-checked root proofs.
 [The marker extension](research-coin/marker-transport/MarkerTransport.lean) appends
 three new theorems to w05's exact archived MarkerRay source. It removes the nonincrease
 hypothesis from the count-change ray theorem, then derives multiplicity invariance when
-a later point has greater rank. Its pinned hosted check is requested by this checkpoint;
-no successful result is asserted before the job finishes. The workflow uses the archived
+a later point has greater rank. Its pinned hosted check [passed](https://github.com/tharunekam/math-work/actions/runs/47258756714) at 03:24UTC on December4.
+The exact source, original compiler output, dependency pins and three allowed-axiom
+reports are saved in [the receipt directory](research-coin/marker-transport/receipt/).
+The source hash is `02e25576a18e231af9dfeb5d443fc657b7114665fa920840c8f2e40e7540a01c`.
+This is a standalone lemma check; the root remains unsolved. The workflow uses the archived
 installer, Lean4.33.1 and Mathlib0df444a360eaa60ab8c11dca51a86af692955474, and compiles
 the exact input in a read-only container without network access.
 
@@ -43,3 +46,13 @@ They must not be submitted as counterexamples to MO489584.
 
 The root remains open. No publisher-ready marker, upstream proof PR, prize claim,
 or official acceptance is created by this checkpoint. See [next instructions](NEXT_AGENT.md).
+
+## Additional reviewed research snapshots
+
+The [squarefree tail note](research-coin/counterexamples/THREE_SQUAREFREE_TAILS.md)
+and [signed tail differences](research-coin/counterexamples/TAIL_SIGNED_DIFFERENCES.md)
+record consequences of genuine global uniqueness and delimit their quantifiers.
+The [separated order-three basis](research-coin/structural/SEPARATED_THREE_BASIS.md)
+refutes a proposed additive shortcut, with a reproducible finite verifier. It fails
+global UniqueSSR and is not a counterexample to the original problem. These papers
+are research arguments, not Lean-checked root proofs.
