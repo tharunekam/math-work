@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T19:38:39Z",
+  "updated_at": "2026-12-04T19:48:00Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -29,8 +29,9 @@
     "lean": "4.33.1"
   },
   "remaining": [
-    "Universal upper bound h(N)-sqrt(N)=O(N^epsilon): the specified cubic relaxation, even with both conditional PSD families, admits a positive fourth-root surplus. Pursue degree-four collision/PSD constraints or a different argument.",
-    "All-N lower construction sqrt(N)-h(N)=O(N^epsilon), or a valid disproof of the exact full claim."
+    "Upper: common four-site values consistent across pairings, required nonnegative entries, already fixed cubic count-product identities, AP/collision zeros, and full pair-indexed PSD; or another valid argument proving the all-N subpolynomial bound.",
+    "Lower: prove a uniform nonuniform puncture/compression repair budget across powers of two and every deletion size, or find a different all-N construction.",
+    "Full exact root theorem or a valid refutation; run the original OMA checker only once that exact root is complete."
   ],
   "excluded_overlap": [
     "Foreign PR184806 covers the Lindstrom variant.",
@@ -41,17 +42,24 @@
     "target": "research/math-fleet/workers/w38/runs/20261204-erdos30/Target.lean",
     "plan": "research/math-fleet/workers/w38/runs/20261204-erdos30/PLAN.md",
     "conditional_psd_barrier": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/conditional-psd-third-moment-barrier.md",
-    "carry_identities": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/carries/carry-structure-and-variance.md"
+    "carry_identities": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/carries/carry-structure-and-variance.md",
+    "profile_obstruction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/profiles/profile-obstruction.md",
+    "aggregate_gram": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/aggregate-gram/aggregate-quartic-gram-completion.md",
+    "finite_singer_compression": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer73-certificate.md",
+    "kernel_receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47410443145/RESEARCH_KERNEL_RECEIPT.json"
   },
   "latest_mathematical_progress": {
-    "result": "Rational cubic Sidon relaxation remains feasible after both conditional PSD families.",
-    "verification": "Ordinary proof independently reviewed; not yet Lean checked.",
-    "surplus_limit": "1/1024 at n^(1/4) scale",
-    "scope": "Barrier for specified relaxation, not a root proof or disproof.",
-    "path": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/conditional-psd-third-moment-barrier.md"
+    "result": "14 Lean components pass; ordinary research establishes a Fourier-positive unrealizable profile family, individual count Schur feasibility with a restricted abstract Gram completion, and an exact Singer73 compression escaping all affine crops.",
+    "verification": "Only the 14 specified component lemmas have Lean kernel receipts. The new research packets have ordinary proofs and exact finite Python diagnostics, not complete root verification.",
+    "scope": "Erdos30.erdos_30 remains open. No complete degree-four moment functional and no uniform all-N construction are claimed.",
+    "restrictions": [
+      "The aggregate completion preserves the constant/linear block, X_i–P_d block, count diagonals and total-count kernels only. It may violate count nonnegativity and even off-diagonal count identities already determined by cubic moments.",
+      "The Singer73 certificate is one finite instance, not the uniform puncture repair budget.",
+      "The profile obstruction excludes abstract autocorrelation profiles, not the root theorem."
+    ]
   },
   "kernel_research": {
-    "status": "RERUN_PENDING_AFTER_FINITE_PREDICATE_UNFOLD",
+    "status": "PASS_14_RESEARCH_THEOREMS",
     "theorem_count": 14,
     "scope": "Finite quadratic perturbation, affine normalization, and exact finite five-mark checks only.",
     "full_countermodel_checked": false,
@@ -73,6 +81,20 @@
         "Unfold the finite predicate for decidability synthesis."
       ],
       "axiom_audit_completed": false
+    },
+    "successful_run": {
+      "run_id": 47410443145,
+      "job_id": 145312205961,
+      "artifact_id": 15882091699,
+      "source_commit": "3b559e3f2ff5d7186e6bc26ac921c98387da4031",
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47410443145",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47410443145/RESEARCH_KERNEL_RECEIPT.json",
+      "archive_sha256": "931ad4a2af9d4aee282816977c280f92566d6cb03e8708723f9446f38aee7896",
+      "all_three_compile_exit_codes": 0,
+      "axiom_reports": 14,
+      "unexpected_axioms": [],
+      "missing_axiom_reports": [],
+      "clean_stdout_for_both_source_modules": true
     }
   }
 }
