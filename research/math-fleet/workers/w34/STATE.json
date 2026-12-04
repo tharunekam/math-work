@@ -5,11 +5,11 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-04T21:02:58Z",
+  "timestamp": "2026-12-04T21:12:33Z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "7b6ea79b68a0ea2f829fc6bc59894c068ee3cab3",
+  "operations_claim_commit": "20c349588b9ebe7445d7f5307969af315cf2112d",
   "generation": 1,
-  "expires_at": "2026-12-04T22:27:52Z",
+  "expires_at": "2026-12-04T22:38:18Z",
   "upstream_path": "proofs/Erdos241.erdos_241.lean",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "scope": "Full B3 asymptotic f(N,3) ~ N^(1/3), with repetitions allowed.",
@@ -31,7 +31,7 @@
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Inspect the corrected 119-declaration run and preserve its exact receipt; then check the pending signed-packing modules while studying the unresolved coefficient-one asymptotic.",
+  "next_action": "Inspect the 147-declaration development run, fix exact compiler diagnostics, and complete the remaining covariance/pruning assembly without changing the unresolved root theorem.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "fac77e3b29c9f8c4c8a709d546b297b212020981",
@@ -75,52 +75,79 @@
     "official_checked": false
   },
   "pending_development_check": {
-    "status": "corrected_request_unverified",
-    "requested_at": "2026-12-04T21:02:58Z",
-    "module_count": 18,
-    "requested_declarations": 119,
+    "status": "requested_unverified",
+    "requested_at": "2026-12-04T21:12:33Z",
+    "module_count": 22,
+    "requested_declarations": 147,
     "new_modules": [
-      "W34EnergyDifference",
-      "W34UpstreamBridge"
+      "W34SignedPacking",
+      "W34Covariance",
+      "W34MixedTriples",
+      "W34PackingFamily"
     ],
     "driver_sha256": "a3adf16687f1ccf4784640ff33daea607dd86f0d4e1ccc661723f7b8b8ba6cf7",
     "source_sha256": {
-      "W34EnergyDifference": "3afa9a2ff2775dd45c09c4115fb297949d85bbc9d99452896caf130d84b8d508",
-      "W34UpstreamBridge": "ca73a369e048aa04eaba83ffc6145258029750d93a9455c0c52c738abeb6b43f"
+      "W34EnergyDifference": "fc0d83fe6c0cb30fbe18e4ff87e0fef3411fb3b5314519a239ad726b39e674fc",
+      "W34SignedPacking": "b4ed43d0643f212d2050f3180cf3a2e69c77020a973a677e2824a1ed49b3e082",
+      "W34Covariance": "77607d0bd03f060c73a35afc92de820311a7b746ce1d16b4310837d770073225",
+      "W34MixedTriples": "a5fccf8cf52c36e5a09972db3dcb336493b7ae3c8dd9e44d93099e95fe4ac956",
+      "W34PackingFamily": "1de0b1f73a863cabdcfd8678cff51c5b76a85b918404964cb60463b827eb0b5c"
     },
+    "repairs": [
+      "Replace the orientation-dependent addition lemma with add_le_add and le_rfl."
+    ],
+    "prior_failed_run_id": 47424799688,
     "upstream_prerequisite": "FormalConjectures.ErdosProblems.«241»",
     "prerequisite_scope": "Pinned definition import only; upstream admitted conjectures are not used as proofs.",
-    "repairs": [
-      "Explicit calc proof assembles the filtered energy sum bounds.",
-      "Informative module docstrings are added to the bridge and generated axiom-audit files; parser, axiom allowlist, pins and workflow are unchanged."
-    ],
-    "prior_failed_run_id": 47423126105,
+    "packing_scope": "Four proof candidates; the pruning and B3-to-covariance assembly are still pending. The covariance contradiction retains its explicit row, incidence, mean, test-vector and common-dot hypotheses.",
     "official_checked": false
   },
   "latest_failed_development_check": {
     "status": "development_failed",
-    "commit": "3638fd2c3d81a5c507f68767d52508fe57648c52",
-    "run_id": 47423126105,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47423126105",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47423126105/artifacts/15888278389",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47423126105/artifact/development-receipt.json",
-    "receipt_git_blob": "cb66a645ffbd197e3ca4ec4b83e1c7c9b41de4ce",
-    "receipt_sha256": "8df1c903517b110a89c6aef0263110be67834328464d7a3695477f37d7182d65",
+    "commit": "af2ec40120cfaa131fab4a0d4cc4700188d13eaa",
+    "run_id": 47424799688,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47424799688",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47424799688/artifacts/15889093966",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47424799688/artifact/development-receipt.json",
+    "receipt_git_blob": "71cd8379b9a3657fd973a0d890db6db76f35882b",
+    "receipt_sha256": "3cc6779669b7f02e0b703740a200c4c0f233e73e4f72c5c07b6d435420f00ef5",
     "requested_modules": 18,
     "requested_declarations": 119,
-    "passing_modules": 16,
-    "passed_declarations": 114,
+    "passing_modules": 17,
+    "passed_declarations": 116,
+    "standard_axioms_only": true,
+    "empty_passing_compile_logs": true,
+    "upstream_definition_bridge_passed": true,
     "failed_modules": [
       {
         "module": "W34EnergyDifference",
         "error": "compile exited 1"
-      },
-      {
-        "module": "W34UpstreamBridge",
-        "error": "unrecognized axiom report for W34UpstreamBridge.f_eq_maxCard"
       }
     ],
-    "upstream_prerequisite_built": true,
+    "official_checked": false
+  },
+  "latest_partial_development_check": {
+    "status": "partial_pass_with_overall_development_failure",
+    "commit": "af2ec40120cfaa131fab4a0d4cc4700188d13eaa",
+    "run_id": 47424799688,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47424799688",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47424799688/artifacts/15889093966",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47424799688/artifact/development-receipt.json",
+    "receipt_git_blob": "71cd8379b9a3657fd973a0d890db6db76f35882b",
+    "receipt_sha256": "3cc6779669b7f02e0b703740a200c4c0f233e73e4f72c5c07b6d435420f00ef5",
+    "requested_modules": 18,
+    "requested_declarations": 119,
+    "passing_modules": 17,
+    "passed_declarations": 116,
+    "standard_axioms_only": true,
+    "empty_passing_compile_logs": true,
+    "upstream_definition_bridge_passed": true,
+    "failed_modules": [
+      {
+        "module": "W34EnergyDifference",
+        "error": "compile exited 1"
+      }
+    ],
     "official_checked": false
   }
 }

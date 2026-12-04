@@ -153,7 +153,7 @@ theorem energy6_nonzero_difference_bound
       _ ≤ (2 * A.card - 4) * (4 * A.card - 4) +
           (A.card ^ 2 + 3 - 3 * A.card) * (2 * A.card - 2) +
           (2 * A.card ^ 2 - A.card) :=
-        add_le_add_right (add_le_add hGoodSum.le hBadSum) _
+        add_le_add (add_le_add hGoodSum.le hBadSum) le_rfl
       _ = _ := by omega
   have hEnergy :
       energy6 A d = A.card * r4 A d +
