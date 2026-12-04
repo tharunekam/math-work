@@ -1,0 +1,9 @@
+# Checkpoint 22 — whole-check preflight verified; alternate certificate equivalence proved
+
+Whole official H1 run 47440559061 has an authentic checked preflight. Artifact 15898145989 contains 48 files, 243647 ZIP bytes, SHA256 0c4306e1cf32c81088cf0d0cdfede2e26c6f3e20f48f0cbf72cc289e5877535f. It binds the 175013-byte V2 proof, upstream 28137309a673f0c99b37932e5d846b5be4ae59dc, all nine actual restored canonical inputs, and the single candidate-file delta. The raw ZIP and independent audit are stored here. The official command has started; a preflight is not an accepted verdict.
+
+The optional memory contingency has a new proved lemma: on every certificate tree and state, a streaming product evaluator returns exactly the same Boolean as the original checker. The proof and transfer lemma compile in Lean 4.33.1 with only propext and Quot.sound. It does not replace the candidate or demonstrate a speedup. The concrete tree has 2821 nodes and depth 119; the unchanged compact certificate already passed a separate core check. New code is held separately in gap-memory-fallback/.
+
+The clean-fork-recheck preparation script is for a later second run directly on the tracked proof in the actual submission fork. It requires genuine whole-file acceptance before generating any workflow and checks the submitted commit has exactly one parent equal to the audited upstream commit and exactly one added file, at the expected mode/path/blob. It then repeats unchanged official checking on that actual branch content. A negative test with the authentic preflight refused to generate a packet. No submission branch, PR, or publication marker has been created.
+
+Secondary ECM artifact 15898520140 (M lane11) completed 16 additional distinct curves; all118 hashes matched; no factor. 208 completed curves so far in independently downloaded artifacts. This is separate from the finite-bound proof.
