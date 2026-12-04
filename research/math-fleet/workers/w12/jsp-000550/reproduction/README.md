@@ -51,3 +51,7 @@ After building GeneralDefect, additionally compile ProjectionInterval. Its indep
 ## Rank-four completion of the 4/3 coefficient case
 
 Extract `rank-four-sources.tar.gz` over the previous archives. All its entries are also visible under `../rank-four/sources/`. Its manifest is `RANK_FOUR_MANIFEST.json`. This contains the exact global Selmer certificate, four points, complete local classification, independent reviews and root replay receipts. The original problem remains open.
+
+## Ratio-two reduction and auxiliary arithmetic
+
+Extract `ratio-two-sources.tar.gz` over the earlier archives. All entries are visible in `../ratio-two/sources/`; `RATIO_TWO_MANIFEST.json` lists hashes. The global rank bounds and original problem remain open.

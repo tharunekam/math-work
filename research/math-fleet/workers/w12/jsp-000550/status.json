@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "78e9c38fd7dd5e9a6fd5979f51a3302ba78abaf0",
+  "checkpoint_parent": "40928b2dc91e55ff37333515c85e799aa545d511",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -115,9 +115,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "Six other length-five coefficient ratios and the original all-length conjecture remain unresolved. The complete 4/3 coefficient proof uses independently checked computer algebra and has not been formalized end to end in Lean.",
+  "remaining_gap": "The ratio4/3 case at length5 is complete. Ratio2 has two explicit residual elliptic curves, complete known-subgroup saturations, and certified degree15 class parity, but global rank bounds remain open. The six other length5 ratios and unrestricted original conjecture remain unresolved.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T03:08:13.476010+00:00",
+  "saved_at_utc": "2026-12-04T03:47:09.585216+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -232,5 +232,66 @@
     "sha256": "a9f1fa8e1f53e56953332a1e71b4c85778842bb1ef1f53d7313b102b423fb078",
     "manifest": "reproduction/RANK_FOUR_MANIFEST.json",
     "members": 121
+  },
+  "ratio_two_reduction": {
+    "length": 5,
+    "coefficient_ratio": "2",
+    "ratio_solved": false,
+    "branch_field_degree": 6,
+    "initial_pair_twist_classes": 16,
+    "remaining_twists": [
+      4,
+      7
+    ],
+    "pair_field_degree": 15,
+    "two_division_field_degree": 45,
+    "proved_rank_lower_bounds": {
+      "4": 3,
+      "7": 5
+    },
+    "required_global_rank_upper_bounds": {
+      "4": 3,
+      "7": 5
+    },
+    "proved_global_rank_upper_bounds": null,
+    "known_subgroup_saturations_complete": true,
+    "directions_in_known_saturations": {
+      "4": [
+        "-2",
+        "-1/2",
+        "-16/5"
+      ],
+      "7": [
+        "2",
+        "1/2",
+        "-4",
+        "8/7",
+        "-10/13"
+      ]
+    },
+    "full_curve_rational_directions_classified": false,
+    "disjoint_integral_lifts_in_known_saturations": 0,
+    "main_proof": "ratio-two/README.md",
+    "arithmetic": {
+      "natural_sextic_class_number": 1,
+      "outer_sextic_class_number": 2,
+      "outer_sextic_S_class_odd": true,
+      "degree_ten_class_number": 2,
+      "degree_ten_S_class_number": 1,
+      "pair15_class_number_odd": true,
+      "matching15_class_number_odd": true,
+      "pair15_class_number_exact": null,
+      "matching15_class_number_exact": null,
+      "degree36_S_squareclasses_complete": false,
+      "global_Selmer_computation_complete": false
+    },
+    "end_to_end_lean_checked": false,
+    "remaining_obligation": "Complete the needed degree36/global descent arithmetic and actual local Selmer calculations, or otherwise prove the two global ranks are at most3 and5; otherwise the subgroup saturation results do not exhaust the curves."
+  },
+  "ratio_two_reproduction_archive": {
+    "file": "reproduction/ratio-two-sources.tar.gz",
+    "sha256": "8c129ea1be24699a0631a68f05a9affc5215bace94af349ebff6cb8f8deb82b6",
+    "manifest": "reproduction/RATIO_TWO_MANIFEST.json",
+    "members": 133
   }
 }

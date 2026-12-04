@@ -1,0 +1,13 @@
+R=Pol([1,60,1500,20360,150360,463632,-186140,-477600,10448160,8960960,2005056]);
+if(!polisirreducible(R),error("nonprimitive 3+3 invariant"));
+v=polredbest(R,1); f=v[1]; rootRep=v[2];
+if(minpoly(rootRep)!=R,error("wrong absolute reduction"));
+print("RESOLVENT ",R);
+print("REDUCED ",f);
+print("ETA ",lift(rootRep));
+n=nfinit(f);print("DISCRIMINANT ",n.disc);print("SIGNATURE ",n.sign);
+if(polsturm(f)!=n.sign[1],error("sturm mismatch"));
+S=[2,3,5,509]; ss=concat(vector(4,i,idealprimedec(n,S[i])));
+print("S PLACES ",vector(#ss,i,[ss[i].p,ss[i].e,ss[i].f]));
+b=bnfinit(f,1);print("PROVISIONAL CLASS ",b.cyc);
+hS=bnfsunit(b,ss)[5];print("PROVISIONAL S CLASS ",hS[1]);

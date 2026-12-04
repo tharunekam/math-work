@@ -19,6 +19,20 @@ For the original problem put `M(n,k)=lcm(n+1,...,n+k)`. The target is
 https://github.com/tharunekam/math-work/issues/59 , operations key
 `justin-sun:jsp-000550`. This lane does not claim another fleet problem.
 
+## Ratio-two progress
+
+The next coefficient case now reduces to two explicit degree-15 elliptic
+curves. The saturations of three and five known independent points have
+complete rational-direction classifications and contain no disjoint
+integral collision. Global rank upper bounds are still missing.
+
+The two auxiliary degree-15 class groups are proved odd by exact Brauer
+relations and rigorous regulator reconstruction. The degree-ten field
+has certified class number two and trivial S-class group. The remaining
+degree-36 arithmetic and actual full Selmer calculation are not complete.
+Read [the ratio-two proof packet](ratio-two/README.md), including its
+independent reviews, actual root replays, and precise open obligation.
+
 ## Checked results retained
 
 The packet retains 27 kernel-checked Lean sources. In particular,
@@ -46,7 +60,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The three archives in [reproduction](reproduction/) preserve the successive
+The four archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact

@@ -2,16 +2,16 @@
 
 Branch: `research/math-fleet/w12-justin-20261204`.
 Claim: https://github.com/tharunekam/math-work/issues/59 .
-Operations key: `justin-sun:jsp-000550`; foreground run `w12-justin-20261204`, generation 1.
+Operations key: `justin-sun:jsp-000550`; foreground run `w12-justin-20261204`, generation1.
 
-The length-five product ratio 4/3 is completely excluded at all heights by a
-certified rank-four elliptic descent and complete rational-coordinate argument.
-The current proof is in `jsp-000550/rank-four/README.md`; the exact original
-target and remaining obligations are in `jsp-000550/status.json`.
+The complete length-five ratio4/3 proof is in `jsp-000550/rank-four/README.md`.
+Ratio2 is reduced to two explicit elliptic curves, with complete known
+subgroup saturations and independently certified degree15 class parity.
+Its missing global rank bounds are documented in `jsp-000550/ratio-two/README.md`.
+The degree36 descent arithmetic remains active; other coefficient work
+continues separately within this same claimed problem.
 
-Twenty-seven Lean research sources are kernel checked, including all-ratio
-length-five reduced denominator at most 10^60. The rank-four case is
-mathematical/computer-algebra verified, not fully Lean formalized.
-Six other length-five ratios and general lengths remain unresolved.
-No full-solution submission, acceptance, upstream merge or prize is claimed.
-Hourly continuation is enabled and defers to an existing live owner.
+All27 prior Lean research sources remain checked and unchanged.
+Six length-five ratios and the original all-length conjecture remain open.
+No complete Justin submission, acceptance, prize or upstream merge is claimed.
+Hourly continuation defers to a live owner.

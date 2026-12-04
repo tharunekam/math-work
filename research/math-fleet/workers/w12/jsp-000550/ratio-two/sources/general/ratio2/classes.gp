@@ -1,0 +1,21 @@
+\\ Construct the sixteen roots' global Kummer classes modulo rational S-units for ratio 2.
+default(realprecision,80);
+D2=9*x^6+32*x^5-100*x^3+32*x+36; poly2=9^5*subst(D2,x,x/9);
+red2=polredbest(poly2,1);theta2=red2[2];nf2=bnfinit(red2[1],1);
+if(!bnfcertify(nf2),error("uncertified base"));
+s0=[2,3,5,509]; ps2=concat(vector(#s0,i,idealprimedec(nf2,s0[i])));
+su2=bnfunits(nf2,ps2); sclass=bnfsunit(nf2,ps2)[5];
+if(nf2.no!=1 || sclass[1]!=1,error("wrong class group"));
+u2=vector(#su2[1],i,nfbasistoalg(nf2,nffactorback(nf2,su2[1][i]))); nn2=vector(#u2,i,nfeltnorm(nf2,u2[i]));
+rat2=concat([-1],s0); nmat=matrix(5,#u2,i,j,if(i==1,nn2[j]<0,valuation(nn2[j],s0[i-1])%2));
+nker=lift(matker(Mod(nmat,2)));rm=Mat(vector(5,j,bnfisunit(nf2,rat2[j],su2)))%2;
+if(matsize(nker)!=[13,9] || matrank(Mod(rm,2))!=5 || matconcat([nmat])*rm%2!=matrix(5,5),error("wrong global dimensions"));
+allm=rm;cm=matrix(13,0);
+for(i=1,9,my(aug=matconcat([allm,nker[,i]]));if(matrank(Mod(aug,2))>matsize(allm)[2],cm=matconcat([cm,nker[,i]]);allm=aug));
+if(matsize(cm)!=[13,4],error("wrong quotient dimension"));
+vecmask2(j)=lift(Mod(cm,2)*Col(vector(4,i,bittest(j,i-1))));
+maskq2(v)=sum(i=1,#v,2^(i-1)*v[i]);
+reps2=vector(16,j,my(v=vecmask2(j-1));prod(i=1,13,if(v[i],u2[i],1)));
+print("ROOTFIELD ",red2," discriminant ",nf2.disc," signatures ",nf2.sign," S ideals ",#ps2," unit dimension ",#u2);
+print("norm rows ",vector(5,j,maskq2(Vec(nmat[j,])))," rational columns ",vector(5,j,maskq2(rm[,j]))," quotient columns ",vector(4,j,maskq2(cm[,j])));
+print("representative masks ",vector(16,j,maskq2(vecmask2(j-1))));
