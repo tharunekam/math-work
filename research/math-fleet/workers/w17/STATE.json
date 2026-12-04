@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T09:43:48Z",
+  "updated_at": "2026-12-04T09:51:00Z",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -178,7 +178,7 @@
     "details": "Hosted Lean 4.33.1 compiled all listed research declarations at their evidence commits; toolchain and mathlib revisions were audited. Helper counts do not constitute strategy coverage. Scratch has too little free disk for a second pinned Lean install, but small local Python, C++, and exact solver replays work.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Prove RemainingMixed on the residual weights. User-facing submission is not ready until that unconditional proof passes the official checker. Potential global routes: independently checkable degree-cover certificates, clone covers or stronger nonlinear moment cuts.",
+  "next_action": "Read back the bounded maximum-degree branch searches, archive genuine exclusions or unresolved models and continue work on RemainingMixed. Do not publish or advance to another target until H1 is independently and unconditionally verified.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
@@ -1162,8 +1162,8 @@
     "target_verified": false
   },
   "pending_helpers": [
-    "Actual-import conditional test at identical repaired commit b171d7b8cf7389d36401c1cf31dd98319adc7c94; research helper and dispatcher already pass.",
-    "Unrestricted RemainingMixed remains open with exactly one placeholder."
+    "None for the assembled conditional proof. The current exact upstream import and all audited helpers have passed.",
+    "Unconditional RemainingMixed is open. The worker proof contains exactly one placeholder."
   ],
   "target_verified": false,
   "upstream_pr": null,
@@ -2089,5 +2089,29 @@
     "target_verified": false,
     "run_id": 47308540716,
     "job_id": 144957657933
+  },
+  "latest_upstream_import": {
+    "run_id": 47308540714,
+    "job_id": 144957817406,
+    "evidence": "b171d7b8cf7389d36401c1cf31dd98319adc7c94",
+    "upstream": "1a7b35a0e59dee0180f66894ad88426baf98619e",
+    "worker_source_sha256": "ac58347af618006d316a2998cc74decec733fa12d5b5914f05f6c926398497b1",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "signature": "MathFleetCanonicalVega.RemainingMixed → _root_.OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditional_checked": true,
+    "target_verified": false
+  },
+  "bounded_capacity_search": {
+    "workflow_run": 47310093631,
+    "source_commit": "6cea51b764f150c9ff444f54595da6235d4bc7e8",
+    "scope": "Sixteen finite maximum-degree cases, read-only Actions workflow, at most four in parallel; no case coverage presumed.",
+    "per_case_search_budget_seconds": 225,
+    "per_case_witness_attempts": 2500,
+    "unconditional_target_verified": false
   }
 }
