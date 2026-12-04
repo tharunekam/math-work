@@ -1,4 +1,6 @@
-# Shar's original permutation-count conjecture
+# Initial triage of Shar's original permutation-count conjecture
+
+This note records the candidate routes before computation. The [completed transfer proof](PROOF.md) now determines the onset and proves the sextic. The run-contraction route below is unnecessary for that proof.
 
 The frozen Lean statement in `lean/Statement.lean` counts distinct host permutations in length $2n+3$ that have an embedding of $(21)^{\oplus n}$. The conjecture is the sextic in that file at every $n\ge2$. Shar's thesis, chapter 4, printed pages 62–63, leaves the polynomial onset unspecified. The canonical typo refutation concerns a separately transcribed recurrence. [OEIS](https://oeis.org/A271648) · [Thesis](https://sites.math.rutgers.edu/~zeilberg/Theses/NathanielSharThesis.pdf)
 
@@ -14,7 +16,7 @@ To complete this route, implement and prove the word bijection and acceptance eq
 
 ## A second possible onset bound
 
-A run of $s$ adjacent decreasing pairs is a consecutive position interval whose values form a consecutive value interval and have pattern ((21)^{\oplus s}). Maximal runs with at least two pairs are natural inflation sites. The proposed reduction contracts every such run to two pairs. Contraction must be proved to preserve the maximal run decomposition and the containment question after the host size and required pair count are each adjusted.
+A run of $s$ adjacent decreasing pairs is a consecutive position interval whose values form a consecutive value interval and have pattern $(21)^{\oplus s}$. Maximal runs with at least two pairs are natural inflation sites. The proposed reduction contracts every such run to two pairs. Contraction must be proved to preserve the maximal run decomposition and the containment question after the host size and required pair count are each adjusted.
 
 The candidate containment argument uses the fact that three omitted points cannot cover a run with at least two pairs. Intersecting selected blocks wholly internal to the interval can be replaced by the full run. A selected block crossing the interval boundary precludes any other selected block meeting the interval, since both the position interval and the value interval are consecutive. The exterior blocks can then be retained while substituting all internal pairs. Overlap and boundary cases for distinct maximal runs still require a formal proof.
 
