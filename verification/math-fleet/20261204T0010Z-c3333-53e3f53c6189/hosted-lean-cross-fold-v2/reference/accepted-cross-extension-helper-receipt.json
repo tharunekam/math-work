@@ -1,0 +1,677 @@
+{
+  "kind": "independent_conditional_helpers",
+  "created_utc": "2026-12-04T06:21:35.986315+00:00",
+  "target": "oeis-a214294",
+  "research_helpers_only": true,
+  "official_checked": false,
+  "official_tools_check_sh_run": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "packet_kind": "hosted_cross_extension",
+  "packet_revision": 1,
+  "module_count": 6,
+  "theorem_count": 63,
+  "new_theorem_count": 9,
+  "dependency_theorem_count": 54,
+  "kernel_compile_success": true,
+  "axioms_allowed": true,
+  "pinned_inputs_verified": true,
+  "helper_check_passed": true,
+  "exit_code": 0,
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "axioms": {
+    "Packing35.mem_board": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.mem_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.vCells_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.covered_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.cover_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.area": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.packing_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.exact_fifteen_subpacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.anchor_orient_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slot_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slot_legal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.shape_representable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.select_compatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.projection_covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.projection_holes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.upper_of_finite_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.disproof_of_finite_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.disproof_of_exact_hole_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.code_point": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.point_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.pointCode_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.encodedHoles_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.mem_encodedHoles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.prefix_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.prefix_le_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.prefix_mono_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.counter_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.counter_carry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.counter_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.counter_overflow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slotCode_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.slotCode_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.varCode_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.slotsAt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.Primitive.physical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.formula_physical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.disproof_of_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.half_formula_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.full_formula_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.half_addition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.full_addition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.half_extension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CounterGatesReview.full_extension": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.substituteLiteral_eval": [],
+    "Packing35.SignedGateAssemblyReview.substituteClause_eval": [],
+    "Packing35.SignedGateAssemblyReview.substituteCNF_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.halfInstance_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.fullInstance_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.gate_arithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.assemble_eval_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.assemble_arithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.concrete_formula_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.concrete_outputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.SignedGateAssemblyReview.concrete_arithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.CrossExtensionReview.positive_literal": [],
+    "Packing35.CrossExtensionReview.writeFresh_sum": [
+      "propext"
+    ],
+    "Packing35.CrossExtensionReview.writeFresh_carry": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CrossExtensionReview.writeFresh_old": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CrossExtensionReview.writeFresh_literal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CrossExtensionReview.writeFresh_formula": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Packing35.CrossExtensionReview.half_fresh_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.CrossExtensionReview.full_fresh_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Packing35.CrossExtensionReview.seven_bits_three_iff": []
+  },
+  "missing_axiom_reports": [],
+  "duplicate_axiom_reports": [],
+  "audit_json_parse_error_lines": [],
+  "diagnostic_audit_scope": "all_modules",
+  "observed_axiom_report_count": 63,
+  "diagnostic_compiled_modules": [
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "CounterGates35Review",
+    "SignedGateAssembly35Review",
+    "CrossExtension35Review"
+  ],
+  "diagnostic_failed_modules": [],
+  "diagnostic_skipped_modules": [],
+  "compile_ledger": {
+    "started_utc": "2026-12-04T06:21:12.883546+00:00",
+    "research_helpers_only": true,
+    "official_checked": false,
+    "full_root_accepted": false,
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "dependency_heads": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    },
+    "runtime_pins_verified": true,
+    "source_hashes_verified": true,
+    "statement_olean_sha256": "b59385569e8c063ff9d79627cf6454d38008afe94624cb53205f7fba22e1af84",
+    "absolute_compile_budget_seconds": 1500,
+    "module_compile_budget_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "free_space_reserve_bytes": 536870912,
+    "diagnostic_continuation": true,
+    "modules": [
+      {
+        "module": "Geometry35",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47280414298-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Geometry35.olean",
+          "/packet/derived/Geometry35.lean"
+        ],
+        "timeout_seconds": 480,
+        "elapsed_seconds": 4.003685470999983,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "631a5dbd00a92dae711e06c0936c9bfbce12d50557937556217b67265a050240",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": []
+      },
+      {
+        "module": "Sinz35",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47280414298-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Sinz35.olean",
+          "/packet/derived/Sinz35.lean"
+        ],
+        "timeout_seconds": 480,
+        "elapsed_seconds": 2.802624715000036,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "fe999a6050a93c8e71ef82cd005e9e1f2ad0cd78c19ee5d2148512ade94f3ef5",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Geometry35"
+        ]
+      },
+      {
+        "module": "Encoding35",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47280414298-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/Encoding35.olean",
+          "/packet/derived/Encoding35.lean"
+        ],
+        "timeout_seconds": 480,
+        "elapsed_seconds": 4.00391229600001,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "d9d1bd9e8f848cfebf4ff38c09e26b0cafedc6c645225857d0647163790bc286",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Sinz35"
+        ]
+      },
+      {
+        "module": "CounterGates35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47280414298-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/CounterGates35Review.olean",
+          "/packet/derived/CounterGates35Review.lean"
+        ],
+        "timeout_seconds": 120,
+        "elapsed_seconds": 3.203037935999987,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "01da10efa4bc0a5df266d29eba67c6dec6be07f504ae19ffb9a98ef26f6b54f8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "d8e227c7d34ff95f03330f1021fea534424dc0677e467b3a5610debf64e004db",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "Encoding35"
+        ]
+      },
+      {
+        "module": "SignedGateAssembly35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47280414298-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/SignedGateAssembly35Review.olean",
+          "/packet/derived/SignedGateAssembly35Review.lean"
+        ],
+        "timeout_seconds": 300,
+        "elapsed_seconds": 3.203397690000031,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "10ac436a0c4393e89fc61968781a79e3edad4116037268a8ae21c75df9926b0c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "be50573b69d756a35d35edf2b51ca136ff6076e3cc5efdefde26eab01d286716",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "CounterGates35Review"
+        ]
+      },
+      {
+        "module": "CrossExtension35Review",
+        "command": [
+          "/home/runner/work/_temp/c3333-independent-lean-47280414298-1/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "--json",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=1000000",
+          "-DmaxRecDepth=4096",
+          "-o",
+          "/out/build/CrossExtension35Review.olean",
+          "/packet/derived/CrossExtension35Review.lean"
+        ],
+        "timeout_seconds": 180,
+        "elapsed_seconds": 3.003432953000015,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "source_sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc",
+        "compiler_errors": [],
+        "json_parse_error_lines": [],
+        "stdout_sha256": "b5bdb1ea0ec76c3b9b21f6d04de4a95a4cd24ab2952ff8d234a2dabf9430cb0b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "olean_sha256": "1aac905480674bf11861b5e9ee8b087dd71a2e0cfc448f06f4f3c4126724ffe0",
+        "scheduler_action": "compile",
+        "blocked_by": [],
+        "local_imports": [
+          "SignedGateAssembly35Review"
+        ]
+      }
+    ],
+    "all_modules_compiled": true,
+    "audit_scope": "all_modules",
+    "audit_module_names": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35",
+      "CounterGates35Review",
+      "SignedGateAssembly35Review",
+      "CrossExtension35Review"
+    ],
+    "audit_theorem_names": [
+      "Packing35.mem_board",
+      "Packing35.mem_shape",
+      "Packing35.vCells_card",
+      "Packing35.covered_subset",
+      "Packing35.cover_card",
+      "Packing35.area",
+      "Packing35.packing_subset",
+      "Packing35.exact_fifteen_subpacking",
+      "Packing35.anchor_orient_injective",
+      "Packing35.slot_inj",
+      "Packing35.slot_legal",
+      "Packing35.shape_representable",
+      "Packing35.select_compatible",
+      "Packing35.projection_covers",
+      "Packing35.projection_holes",
+      "Packing35.upper_of_finite_bound",
+      "Packing35.disproof_of_finite_bound",
+      "Packing35.disproof_of_exact_hole_refutation",
+      "Packing35.code_point",
+      "Packing35.point_inside",
+      "Packing35.pointCode_inj",
+      "Packing35.encodedHoles_card",
+      "Packing35.mem_encodedHoles",
+      "Packing35.prefix_succ",
+      "Packing35.prefix_le_total",
+      "Packing35.prefix_mono_succ",
+      "Packing35.counter_seed",
+      "Packing35.counter_carry",
+      "Packing35.counter_step",
+      "Packing35.counter_overflow",
+      "Packing35.slotCode_lt",
+      "Packing35.slotCode_inj",
+      "Packing35.varCode_inj",
+      "Packing35.slotsAt_iff",
+      "Packing35.Primitive.physical",
+      "Packing35.formula_physical",
+      "Packing35.disproof_of_unsat",
+      "Packing35.CounterGatesReview.half_formula_iff",
+      "Packing35.CounterGatesReview.full_formula_iff",
+      "Packing35.CounterGatesReview.half_addition",
+      "Packing35.CounterGatesReview.full_addition",
+      "Packing35.CounterGatesReview.half_extension",
+      "Packing35.CounterGatesReview.full_extension",
+      "Packing35.SignedGateAssemblyReview.substituteLiteral_eval",
+      "Packing35.SignedGateAssemblyReview.substituteClause_eval",
+      "Packing35.SignedGateAssemblyReview.substituteCNF_eval",
+      "Packing35.SignedGateAssemblyReview.halfInstance_iff",
+      "Packing35.SignedGateAssemblyReview.fullInstance_iff",
+      "Packing35.SignedGateAssemblyReview.gate_arithmetic",
+      "Packing35.SignedGateAssemblyReview.assemble_eval_iff",
+      "Packing35.SignedGateAssemblyReview.assemble_arithmetic",
+      "Packing35.SignedGateAssemblyReview.concrete_formula_eq",
+      "Packing35.SignedGateAssemblyReview.concrete_outputs",
+      "Packing35.SignedGateAssemblyReview.concrete_arithmetic",
+      "Packing35.CrossExtensionReview.positive_literal",
+      "Packing35.CrossExtensionReview.writeFresh_sum",
+      "Packing35.CrossExtensionReview.writeFresh_carry",
+      "Packing35.CrossExtensionReview.writeFresh_old",
+      "Packing35.CrossExtensionReview.writeFresh_literal",
+      "Packing35.CrossExtensionReview.writeFresh_formula",
+      "Packing35.CrossExtensionReview.half_fresh_extension",
+      "Packing35.CrossExtensionReview.full_fresh_extension",
+      "Packing35.CrossExtensionReview.seven_bits_three_iff"
+    ],
+    "audit_source_sha256": "1ba4aee71072b9b7c8f3de6aed60f01b341c37c403234290fc9a2bf27cfe151d",
+    "audit": {
+      "module": "A214294IndependentHelperAudit",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47280414298-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/A214294IndependentHelperAudit.olean",
+        "/out/A214294IndependentHelperAudit.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 2.603288613000018,
+      "exit_code": 0,
+      "stopped_for": null,
+      "kernel_compile_success": true,
+      "source_sha256": "1ba4aee71072b9b7c8f3de6aed60f01b341c37c403234290fc9a2bf27cfe151d",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "af38baaa2eeb75e3baf1c77bee41d5bee8b7a2a758df6286ad757cd0e3f6369f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "olean_sha256": "c9d1ad31a9c44a8b360a26fe81b42cef0da6499f4ead832f81de3be960c506ba",
+      "scheduler_action": "compile"
+    },
+    "finished_utc": "2026-12-04T06:21:35.715605+00:00"
+  },
+  "evidence_commit": "52214d2cefa3302c0be5fc54730c542e04fd24a6",
+  "request_sha256": "2e5e437da24b9ea785f360c3a5f3453f9735a9c8d67ea310fc61fc21496cd0de",
+  "source_sha256": {
+    "Geometry35": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+    "Sinz35": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+    "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+    "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+    "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+    "CrossExtension35Review": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc"
+  },
+  "limitations": [
+    "CrossExtension35Review proves generic fresh-output assignment, preservation of earlier bounded variables, signed literals and formulas, and half/full gate extension under explicit input-ID bounds.",
+    "Repeated and complemented input literals are allowed; outputs use the distinct fresh IDs bound+1 and bound+2.",
+    "The seven-bit lemma characterizes weighted value three. No concrete 66-step cross-network fold, allocation/support invariant or full 903-clause extension is implemented.",
+    "This request imports no WeightedNetwork35Review and assumes no pending weighted hosted success.",
+    "Physical boundary meanings, other counter networks, complete strengthened CNF, kernel refutation and official target remain separate obligations.",
+    "Prior dependency success does not accept this request; all six exact sources and all 63 reports must pass again.",
+    "The retained Geometry35, Sinz35 and Encoding35 helpers retain their existing conditional hypotheses. Partial diagnostic audits are never whole-request acceptance.",
+    "This job supplies no official target verdict, complete A214294 disproof or publication intent."
+  ]
+}
