@@ -4,7 +4,7 @@ This workflow verifies the manifest-listed research source files on `research/ma
 
 ## Inputs and runtime
 
-`manifest.json` binds the exact UTF-8 source bytes and the complete theorem inventory of DirectionBudget, CountsFromDirections, PairSumRigidity, PinAnnuli, PinWindowCounting, DenseDirectionObstruction, PinAssociator, StructuredFamilies, SeparatedPins, DensityPreservingBins, ColoredPins, SinglePin, and PinCircleInjective. Integration bundles repeat frozen helper declarations; the manifest inventories every public theorem occurrence. Newly drafted sources remain pending until their exact hashes pass. The first nine files already passed in hosted run 47286869389; its complete evidence is archived in receipts/. After a deliberate helper edit, review the change and run:
+`manifest.json` binds the exact UTF-8 source bytes and the complete theorem inventory of DirectionBudget, CountsFromDirections, PairSumRigidity, PinAnnuli, PinWindowCounting, DenseDirectionObstruction, PinAssociator, StructuredFamilies, SeparatedPins, DensityPreservingBins, ColoredPins, SinglePin, PinCircleInjective, CoverageCounterexample, and PinConcentration. Integration bundles repeat frozen helper declarations; the manifest inventories every public theorem occurrence. Newly drafted sources remain pending until their exact hashes pass. The first nine files already passed in hosted run 47286869389; its complete evidence is archived in receipts/. After a deliberate helper edit, review the change and run:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/ci/refresh_manifest.py
@@ -33,3 +33,7 @@ Focused local checks of the audit parser and timeout diagnostics:
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/ci/test_verify.py
 ```
+
+## Archiving an observed run
+
+After downloading the Actions ZIP through the connector, run `archive_run.py` with the immutable run ID, commit, actual conclusion and API-supplied ZIP SHA-256. It rechecks every internal checksum, event identity, exact source/audit input, and captured axiom report before emitting per-source receipts. It does not invoke Lean or replace the official full-target checker. The source ZIP remains archived for reproducibility.

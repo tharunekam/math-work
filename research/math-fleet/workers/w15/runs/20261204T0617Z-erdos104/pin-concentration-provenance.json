@@ -1,0 +1,144 @@
+{
+  "kind": "standalone_research_helper_assembly",
+  "created_at": "2026-12-04T07:30:36.476212+00:00",
+  "full_target_complete": false,
+  "official_checker_run": false,
+  "dependency_pins": {
+    "ColoredPins.lean": "1ce68aa5418f690916f03d7823c32b6efcc175ccf3712f88b765af0607b69676",
+    "SinglePin.lean": "df5133d512a55d3d70d60966f9f4dd1204e6bc2068224d68cacbf0096e497a6e",
+    "DensityPreservingBins.lean": "7bfa51400f7f9de03cf6e9fbf1f63f4d7667c1b396925670acb7519a7eb74268"
+  },
+  "copied_blocks": [
+    {
+      "source": "ColoredPins.lean",
+      "source_sha256": "1ce68aa5418f690916f03d7823c32b6efcc175ccf3712f88b765af0607b69676",
+      "copy_rule": "all non-import lines",
+      "body_sha256": "78006aab62500827e1ee7fd9a82ceb86e47d6a5758010c89807043d321ca1311",
+      "bytes": 29076,
+      "assembly_byte_start": 871,
+      "assembly_byte_end_exclusive": 29947
+    },
+    {
+      "source": "SinglePin.lean",
+      "source_sha256": "df5133d512a55d3d70d60966f9f4dd1204e6bc2068224d68cacbf0096e497a6e",
+      "copy_rule": "from namespace W15SinglePin to EOF",
+      "body_sha256": "c5f4e44c07ff9eb8f080f39a420be575a6d937b99fa3cbf287aee2b5a07d2a8d",
+      "bytes": 1269,
+      "assembly_byte_start": 29948,
+      "assembly_byte_end_exclusive": 31217
+    },
+    {
+      "source": "DensityPreservingBins.lean",
+      "source_sha256": "7bfa51400f7f9de03cf6e9fbf1f63f4d7667c1b396925670acb7519a7eb74268",
+      "copy_rule": "all non-import lines",
+      "body_sha256": "1e2e93d00b33216828e66d3c3c6563a3fbf5f3225afe246fb13004209c2f1d85",
+      "bytes": 4301,
+      "assembly_byte_start": 31218,
+      "assembly_byte_end_exclusive": 35519
+    }
+  ],
+  "shared_namespace_deduplication": {
+    "W15PinAnnuli": {
+      "equal_between_ColoredPins_and_SinglePin": true,
+      "body_sha256": "097fef708133a928e7dc4a667f878aad69ede9d4187ee946a49aa6fcf28cc6e0"
+    },
+    "W15PinWindowCounting": {
+      "equal_between_ColoredPins_and_SinglePin": true,
+      "body_sha256": "9b96710ed7769a1523a6dcb4d534ec86fd528dad85f703b2a53c3f552e76a426"
+    },
+    "W15SeparatedPins": {
+      "equal_between_ColoredPins_and_SinglePin": true,
+      "body_sha256": "87158ad193313a3ba2e5a314dbd040c523f61e806d734c6046b9189a71ba45d8"
+    }
+  },
+  "imports": [
+    "import Mathlib.Data.Real.Basic",
+    "import Mathlib.Tactic.Linarith",
+    "import Mathlib.Tactic.Ring",
+    "import Mathlib.Data.Finset.Card",
+    "import Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "import Mathlib.Analysis.InnerProductSpace.PiL2",
+    "import Mathlib.Geometry.Euclidean.Sphere.Basic",
+    "import Mathlib.Data.Finset.Prod",
+    "import Mathlib.Data.Fintype.EquivFin",
+    "import Mathlib.Algebra.Order.Archimedean.Basic",
+    "import Mathlib.Tactic.NormNum",
+    "import Mathlib.Combinatorics.Enumerative.DoubleCounting",
+    "import Mathlib.Tactic.Positivity",
+    "import Mathlib.Data.Finset.Max"
+  ],
+  "source_sha256": "b57304f91ce1ffedff305b7ba0c900d73d836ae436584588d4b3c8992bef2b38",
+  "source_status": "frozen_awaiting_first_hosted_elaboration",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "4.33.1",
+  "source_bytes": 43910,
+  "copied_blocks_rechecked": true,
+  "public_theorem_inventory": [
+    "W15PinAnnuli.perpendicular_pin_relation",
+    "W15PinAnnuli.relation_upper_bounds",
+    "W15PinAnnuli.fixed_point_le_max",
+    "W15PinAnnuli.one_third_deficit_le_fixed_point",
+    "W15PinAnnuli.deficit_pos",
+    "W15PinAnnuli.separated_window_contact",
+    "W15PinAnnuli.quarter_deficit_window_contact",
+    "W15PinWindowCounting.card_le_of_window_charge",
+    "W15PinWindowCounting.card_le_of_disjoint_windows",
+    "W15PinWindowCounting.card_le_two_mul_card_of_disjoint_windows",
+    "W15PinWindowCounting.card_le_of_colored_windows",
+    "W15PinWindowCounting.card_le_four_mul_of_two_mul_colors",
+    "W15SeparatedPins.dist_sq_coordinates",
+    "W15SeparatedPins.blue_contact_equation",
+    "W15SeparatedPins.pin_contact_equation",
+    "W15SeparatedPins.pin_ne_blue",
+    "W15SeparatedPins.center_mem_dual",
+    "W15SeparatedPins.third_unit_circle_eq_or_eq",
+    "W15SeparatedPins.fixed_pin_blue_multiplicity",
+    "W15SeparatedPins.exists_blue_in_window",
+    "W15SeparatedPins.separated_pin_circle_count",
+    "W15ColoredPins.colored_pin_circle_count",
+    "W15ColoredPins.factor_four_colored_pin_circle_count",
+    "W15ColoredPins.exists_deficit_bin",
+    "W15ColoredPins.deficitBin_spec",
+    "W15ColoredPins.same_parity_bin_gap",
+    "W15ColoredPins.exists_bounded_bin_ranks",
+    "W15ColoredPins.bin_rank_pin_circle_count",
+    "W15ColoredPins.binned_pin_circle_count",
+    "W15SinglePin.fixed_pin_circle_count",
+    "W15DensityPreservingBins.good_filter_card_lower",
+    "W15DensityPreservingBins.good_subfamily_sum_lower",
+    "W15DensityPreservingBins.exists_dense_bin_subfamily",
+    "W15PinConcentration.inDeficitBin_unique",
+    "W15PinConcentration.inDeficitBin_iff_deficitBin_eq",
+    "W15PinConcentration.exists_largest_occupied_bin",
+    "W15PinConcentration.sum_pin_weights_eq_filter_card",
+    "W15PinConcentration.exists_pin_subfamily_bin_budget",
+    "W15PinConcentration.exists_dense_actual_deficit_bin"
+  ],
+  "new_theorems": [
+    "W15PinConcentration.inDeficitBin_unique",
+    "W15PinConcentration.inDeficitBin_iff_deficitBin_eq",
+    "W15PinConcentration.exists_largest_occupied_bin",
+    "W15PinConcentration.sum_pin_weights_eq_filter_card",
+    "W15PinConcentration.exists_pin_subfamily_bin_budget",
+    "W15PinConcentration.exists_dense_actual_deficit_bin"
+  ],
+  "status_updated_at": "2026-12-04T07:36:11.948543+00:00",
+  "local_attempt_receipt": "receipts/pin-concentration.attempt-01.receipt.json",
+  "local_attempt_outcome": "60-second compile-lock wait expired; no Lean child launched",
+  "new_theorem_claim": "geometric density-preserving concentration for finite perpendicular pins in [1,2); no full-target claim",
+  "dependency_hosted_receipts": [
+    {
+      "receipt": "receipts/single-pin-hosted.json",
+      "workflow_run_id": 47288310281,
+      "helper_sha256": "df5133d512a55d3d70d60966f9f4dd1204e6bc2068224d68cacbf0096e497a6e",
+      "this_helper_passed": true
+    },
+    {
+      "receipt": "receipts/density-preserving-bins-hosted.json",
+      "workflow_run_id": 47288310281,
+      "helper_sha256": "7bfa51400f7f9de03cf6e9fbf1f63f4d7667c1b396925670acb7519a7eb74268",
+      "this_helper_passed": true
+    }
+  ]
+}

@@ -5,19 +5,25 @@
 This note records the concrete geometric theorem implemented in
 `ColoredPins.lean` and the independent one-pin count in `SinglePin.lean`.
 They extend the already checked `SeparatedPins.lean` by copying its frozen
-body and adding new declarations. Hosted run `47288310281` verified
-`SinglePin.lean` with exit zero, no warnings, and only the standard axioms
-`propext`, `Classical.choice`, and `Quot.sound`. The bin file had one
-elaboration failure in the generic rank construction: an underspecified
-filter was inferred as an equality singleton filter. The corrected version
-supplies the exact bin fiber and element explicitly and is awaiting a
-hosted recheck. All arithmetic and geometric parts passed in that first
-hosted attempt. The current frozen source hashes are:
+body and adding new declarations. Hosted run `47289524117` at commit
+`7d256e6b3bb2fbf8e6567eeef89dd31d4621ae99` completed successfully for all
+thirteen source files and all 59 distinct public theorem audits, including
+`ColoredPins.lean`, `SinglePin.lean`, and `PinCircleInjective.lean`.
+The source snapshots below match that exact committed version. The check
+rejects compiler errors, warnings, proof placeholders and axioms outside
+`propext`, `Classical.choice`, and `Quot.sound`.
+
+The first bin-file attempt had one elaboration failure in the generic rank
+construction: an underspecified filter was inferred as an equality singleton
+filter. The corrected version explicitly supplies the bin fiber and element.
+The failed attempt is preserved; only the corrected source hash below has a
+successful complete receipt. The current frozen source hashes are:
 
 | Source | SHA-256 |
 | --- | --- |
 | `ColoredPins.lean` | `1ce68aa5418f690916f03d7823c32b6efcc175ccf3712f88b765af0607b69676` |
 | `SinglePin.lean` | `df5133d512a55d3d70d60966f9f4dd1204e6bc2068224d68cacbf0096e497a6e` |
+| `PinCircleInjective.lean` | `3af7f11898b934f25fac70bf88066992df80324057f4059944ded81df3f4bc1c` |
 
 These are restricted geometric results. The full original Erdős 104
 conjecture remains open, and no reduction from an arbitrary planar point
@@ -37,7 +43,7 @@ Euclidean circle and `h` is a pin height. Each member is assumed to satisfy:
 The formal family counts pin-circle pairs. The elementary argument below
 also identifies this count with the count of distinct circles under these
 geometric assumptions. `PinCircleInjective.lean` formalizes that bridge
-and is awaiting its first hosted check. The capacity hypothesis counts distinct
+and passed the same hosted check. The capacity hypothesis counts distinct
 pin heights, not the number of pairs at that height.
 
 Write `r(h)=4−h²`. For each natural number `k`, define the actual real bin
@@ -53,7 +59,7 @@ Suppose every bin contains deficits of at most `M` distinct active heights:
  \quad\hbox{for every }k\in\mathbb N.
 \]
 
-Then the proposed final theorem is
+The verified final theorem is
 
 \[
  \boxed{|F|\le4M|B|.}
@@ -151,7 +157,7 @@ colors gives `|F|≤4M|B|`.
 
 ## The sharper bound at one pin
 
-`W15SinglePin.fixed_pin_circle_count` proposes the additional conclusion
+`W15SinglePin.fixed_pin_circle_count` proves the additional conclusion
 
 \[
  \#\{(g,C)\in F:g=h\}\le|B|
@@ -273,8 +279,8 @@ Thus distinctness implies `h+g=2v≤2`. When `h,g≥1`, this forces
 Consequently projection `(h,C)↦C` is injective on every family satisfying
 the displayed geometric assumptions. The standalone `PinCircleInjective.lean`
 contains `high_pin_eq_of_common_circle`, `circle_projection_injOn` and
-`card_image_circles` in namespace `W15PinCircleInjective`; its first hosted
-check is pending. Its current frozen SHA-256 is
+`card_image_circles` in namespace `W15PinCircleInjective`; all three passed the hosted
+check. Its frozen SHA-256 is
 `3af7f11898b934f25fac70bf88066992df80324057f4059944ded81df3f4bc1c`.
 
 ## Source and runner provenance
@@ -283,7 +289,10 @@ Both new artifacts copy the frozen `SeparatedPins.lean` body with only
 import lines and `#print axioms` commands removed, then append their own
 bridge. `colored-pins-provenance.json` and `single-pin-provenance.json`
 record the original source hash, copied-body hash, bridge hash and inherited
-provenance. The source snapshots are fixed while verification is pending.
+provenance. The source snapshots are frozen after successful verification. The lead
+archives the complete hosted command receipts, outputs and axiom audits.
+These are research-helper checks, not an upstream acceptance receipt for
+the full Erdős 104 theorem.
 
 The initial local bin check used an inherited timed `communicate(input=...)`
 wrapper. Retrying that operation with `input=None` can leave unconsumed

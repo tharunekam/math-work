@@ -130,6 +130,34 @@ DECLARATIONS["PinCircleInjective.lean"] = DECLARATIONS["SeparatedPins.lean"] + [
 ]
 
 
+DECLARATIONS["CoverageCounterexample.lean"] = DECLARATIONS["PairSumRigidity.lean"] + [
+    "CoverageCounterexample.vec_eq_iff",
+    "CoverageCounterexample.vec_sub",
+    "CoverageCounterexample.vec_norm_sq",
+    "CoverageCounterexample.six_directions_card",
+    "CoverageCounterexample.six_directions_unit",
+    "CoverageCounterexample.six_directions_no_translate",
+    "CoverageCounterexample.sample_points_card",
+    "CoverageCounterexample.sample_centers_card",
+    "CoverageCounterexample.sample_displacement_equalities",
+    "CoverageCounterexample.sample_three_contacts",
+    "CoverageCounterexample.sample_points_no_translate"
+]
+DECLARATIONS["PinConcentration.lean"] = (
+    DECLARATIONS["ColoredPins.lean"]
+    + ["W15SinglePin.fixed_pin_circle_count"]
+    + DECLARATIONS["DensityPreservingBins.lean"]
+    + [
+    "W15PinConcentration.inDeficitBin_unique",
+    "W15PinConcentration.inDeficitBin_iff_deficitBin_eq",
+    "W15PinConcentration.exists_largest_occupied_bin",
+    "W15PinConcentration.sum_pin_weights_eq_filter_card",
+    "W15PinConcentration.exists_pin_subfamily_bin_budget",
+    "W15PinConcentration.exists_dense_actual_deficit_bin"
+]
+)
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 

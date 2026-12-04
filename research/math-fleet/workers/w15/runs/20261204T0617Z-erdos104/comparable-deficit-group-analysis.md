@@ -220,10 +220,15 @@ The parameters may be chosen so different blue pairs have different pin
 labels: inductively avoid the finitely many new coordinates that would
 put an old pin on a new pair; two new pairs sharing the new coordinate
 already have different pin labels. In that case `t=binom(N,2)` and the
-number of unordered pin edges is `t`. Its unordered-edge count divided by
-`tN` is `1/N`; its directed-transition density is `2/N`. It is **not** a
-counterexample to the target. It does refute the naive inference from short
-group-word rigidity to physical graph girth.
+number of unordered pin edges is `t`. Taking actual blue coordinates
+`sqrt(s)` and pin heights `sqrt(Y)` realizes each edge by its unique unit
+circle: for blue coordinates `x,y` and height `h`, its center is
+`((x+y)/2, (h^2+xy)/(2h))`, and the contact relation gives radius one.
+Distinct pair labels ensure there is exactly one counted blue pair per pin.
+Thus the pin-circle count is `H=t`, so **`H/(tN)=1/N`** for these
+undirected pin edges; the directed-transition density is **`2/N`**. This
+is **not** a counterexample to the target. It does refute the naive inference
+from short group-word rigidity to physical graph girth.
 
 ## 4. Concurrency alone: an exact amenable counterexample
 
