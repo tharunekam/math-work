@@ -98,3 +98,5 @@ Checkpoint 23: [FIVE-PLUS-EIGHT-CHECKPOINT.md](FIVE-PLUS-EIGHT-CHECKPOINT.md). A
 Checkpoint 24: [TWO-GRAPHS-AND-THIRTEEN-GON-PINS.md](TWO-GRAPHS-AND-THIRTEEN-GON-PINS.md). Remaining thirteen-endpoint patterns: 133 = two two-component graphs plus 131 graphs with at least three components. One rank-one assignment per remaining two-component graph after three pin lemmas. A signed rank-two matrix restriction starts the six-component case. Twelve partial Lean sources, full target open.
 
 Checkpoint 25: [ALL-TWO-COMPONENT-FORESTS.md](ALL-TWO-COMPONENT-FORESTS.md). All 120 two-component diameter forests are excluded for the 18-site, 13-diameter-endpoint, eight-distance case. The 131 patterns in this checkpoint have at least three components.
+
+Checkpoint 26: [TWO-TWO-NINE-FORESTS.md](TWO-TWO-NINE-FORESTS.md). All twelve (2,2,9) patterns and 84 rank-consistent words are excluded; 119 thirteen-endpoint patterns remain.

@@ -105,3 +105,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 25
 
 [ALL-TWO-COMPONENT-FORESTS.md](ALL-TWO-COMPONENT-FORESTS.md) All 120 two-component diameter forests are excluded for the 18-site, 13-diameter-endpoint, eight-distance case. The 131 patterns in this checkpoint have at least three components.
+
+## Resumed checkpoint 26
+
+[TWO-TWO-NINE-FORESTS.md](TWO-TWO-NINE-FORESTS.md) All twelve (2,2,9) patterns and 84 rank-consistent words are excluded; 119 thirteen-endpoint patterns remain.
