@@ -99,7 +99,7 @@ theorem more_than_half_density (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMo
     omega
   have hap : 0 < a := by dsimp [a]; positivity
   have hdp : 0 < d := by dsimp [d]; omega
-  have hlen : a+(d-1) = 4*s*b := by dsimp [a,d]; rw [Nat.add_sub_cancel]; ring
+  have hlen : a+(d-1) = 4*s*b := by dsimp [a,d]; ring
   have hh := all_parent_crop_bound S hs a d hap hdp (by rw [hlen]; exact hfit) t
   dsimp only at hh
   rw [hlen] at hh
