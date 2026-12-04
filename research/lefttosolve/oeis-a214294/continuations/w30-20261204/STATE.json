@@ -5,7 +5,7 @@
   "worker": "w30",
   "branch": "research/math-fleet/w30",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T20:58:00Z",
+  "updated_at": "2026-12-04T21:01:04Z",
   "generation": 2,
   "operations_claim_commit": "197200901ed3ffae7c49c7183cb471172661faca",
   "scope": "Disprove the full registered universal formula by proving no 215-tile packing exists on the unrestricted 33 by 33 board.",
@@ -278,14 +278,19 @@
     "scope": "Full-tile transformations, hole-cardinality preservation, transpose and row reflection; no quotienting of placements"
   },
   "row_machine": {
-    "source": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/cap-dp/RowMachine.lean",
-    "proposal": "75840fee45891ae49cc585f79f99c99c087cd41b",
-    "status": "PREDICATE_REPAIRED_WITH_SYMBOLIC_CONTROLS_PENDING",
-    "edge_combinations": 1024,
-    "table_entries": 144,
-    "states": 9,
-    "whole_root": false,
-    "prior_run": 47420080272
+    "status": "FINISHING_SYMBOLIC_REFINEMENT",
+    "last_run": 47423723239,
+    "source_commit": "557d1b7a3bd22b97d482313b634ccfbbb96d1d85",
+    "last_diagnostic": "One rawCarry definitional equality remained in fit_refines; rfl added.",
+    "module_wall_seconds": 8.733892531,
+    "next_controls": [
+      "symbolic-control",
+      "indexed56",
+      "direct56",
+      "weighted-first",
+      "weighted-physical",
+      "physical-cases"
+    ]
   },
   "symbolic_image": {
     "source": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/cap-dp/SymbolicImage.lean",
@@ -343,5 +348,26 @@
     "weighted_three_compressed_bytes": 346542,
     "source": "audit/row-mdd/budget_patterns.py",
     "removes_previous_mask_catalogue_prerequisite": true
+  },
+  "unconditional_six": {
+    "status": "NATIVE_COMPLETE_NOT_KERNEL",
+    "source_proposal": "770904a2589efbabd09e01e24b8b20b7d23fcf03",
+    "physical_patterns": 1278,
+    "profile_mask_outcomes": 96556,
+    "previous_three_families_exactly_matched": true,
+    "additional_two_spine_patterns": 2,
+    "additional_outcomes": 316,
+    "source": "audit/row-mdd/budget_six.py"
+  },
+  "whole_board_case_bridge": {
+    "status": "DRAFT_PENDING_KERNEL",
+    "source": "formal/compact33/PhysicalCases.lean",
+    "claims_no_finite_certificate_exists": false,
+    "conditional_obligations": [
+      "upper_cap_at_least_five",
+      "five_cap_14hole_exclusion",
+      "six_cap_14hole_exclusion",
+      "canonical_seven_2552_or_3443_exclusion"
+    ]
   }
 }

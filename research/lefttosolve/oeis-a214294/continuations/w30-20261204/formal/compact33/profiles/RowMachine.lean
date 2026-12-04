@@ -83,6 +83,7 @@ private theorem fit_refines (e : RowInput) (s : S) (g : CG)
     change (_ ∧ _ ∧ ((s.val%8) ||| (pack g).x) = e.2.val) ↔
       (_ ∧ _ ∧ (((s.val%8) ||| (pack g).x) &&& 7) = e.2.val)
     rw [row_mask_check e.1 s _ hb]
+    rfl
   apply cond.trans
   have geo := okay_iff_fits 3 (rows e.2.val) (boundary s) g
   rw [encode_digit,packed_boundary] at geo

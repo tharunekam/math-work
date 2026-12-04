@@ -145,6 +145,51 @@
       "control": "DirectKeys501",
       "audit": "AuditDirect501",
       "actual_packet_key_count": 501
+    },
+    "physical-cases": {
+      "core": "Compact33",
+      "dependencies": [
+        "Symmetry",
+        "PhysicalBudget",
+        "SymmetryCounts",
+        "CornerTwo"
+      ],
+      "control": "PhysicalCases",
+      "audit": "AuditPhysicalCases",
+      "uses_checked_upstream_corner": true
+    },
+    "weighted-first": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "RowMachine",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage"
+      ],
+      "control": "WeightedC3B0Plus1",
+      "audit": "AuditWeightedFirst",
+      "actual_calls": 86,
+      "actual_unique_keys": 79
+    },
+    "weighted-physical": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "RowMachine",
+        "PhysicalProjection",
+        "Symmetry",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "PhysicalImage",
+        "WeightedImage",
+        "WeightedPhysical"
+      ],
+      "control": "WeightedSeam",
+      "audit": "AuditWeightedPhysical"
     }
   },
   "files": {
@@ -189,8 +234,8 @@
       "sha256": "854f61cb767b10c446058d2b63791abbe750cb71e76466c93b55a2dad3387047"
     },
     "RowMachine.lean": {
-      "bytes": 11177,
-      "sha256": "ab87b6d0dc0ab86ac80b4af33aeae349956669ac8106b47e655a106e6606029c"
+      "bytes": 11185,
+      "sha256": "bcb57693dbac1c96cc8a45fd4b781d823cceec80a9661beff45b5ddca3575a14"
     },
     "AuditRowMachine.lean": {
       "bytes": 406,
@@ -271,6 +316,62 @@
     "AuditDirect501.lean": {
       "bytes": 196,
       "sha256": "c1a8b16123552ea4b272886a82fdf216e28e093c27f1453e6fdf5b7c7d7a0046"
+    },
+    "Symmetry.lean": {
+      "bytes": 8015,
+      "sha256": "bbe51950eaf4898a1a52ccd8385b822aaf7c2e6fbf49a932846ff2948943cb52"
+    },
+    "PhysicalBudget.lean": {
+      "bytes": 4885,
+      "sha256": "8b0075ea43ad71060cb46f7788fc865b128f6d32019ddfd6119d041f7a27a3a6"
+    },
+    "SymmetryCounts.lean": {
+      "bytes": 2499,
+      "sha256": "cad2aeeb49e7e2f60e28f9dae8e199b5aca8f0f48530bbcc0e1216dd5d349205"
+    },
+    "PhysicalCases.lean": {
+      "bytes": 6770,
+      "sha256": "807115eaf352e41e8a4440dfa46d4ad25f13c568d3c904888bc039a54b3f3b8e"
+    },
+    "PhysicalProjection.lean": {
+      "bytes": 15064,
+      "sha256": "165600b68fca385198ecf2c25a59107ad62edd3942934277ab2a814d39d1c153"
+    },
+    "RowGeometry.lean": {
+      "bytes": 11052,
+      "sha256": "8c192c1d10c8ec0fa5ed88380c24c0837f71af3a6d17c0c88ecd52703493f83b"
+    },
+    "PhysicalImage.lean": {
+      "bytes": 9680,
+      "sha256": "3ca295c224f27e28038c53a379b035a8773e2124f2436ad2e1cbd8f310f5dc09"
+    },
+    "WeightedImage.lean": {
+      "bytes": 6804,
+      "sha256": "7019fa54185fe1d4bea943693af8f182fd64f2a974b53d41041892ed7c3c6f11"
+    },
+    "WeightedPhysical.lean": {
+      "bytes": 5492,
+      "sha256": "dbb583bbede66006c4ff5a6e6e3669c5937b8d4c9ae826b305a6a977bb85194c"
+    },
+    "WeightedSeam.lean": {
+      "bytes": 5458,
+      "sha256": "d859b7af03aa651696289210f8ff9478dcdfbc64e88118a542443030a09c7487"
+    },
+    "WeightedC3B0Plus1.lean": {
+      "bytes": 3498,
+      "sha256": "7782dfc467b879b67788c0edbdbbff4f1c3112f0ac884c2359a6a397fbc7ba3c"
+    },
+    "AuditPhysicalCases.lean": {
+      "bytes": 664,
+      "sha256": "074a394028cf2c648ac1d4a8f26f285dd822348bc59e3159c24ed6e0f2eafa90"
+    },
+    "AuditWeightedFirst.lean": {
+      "bytes": 222,
+      "sha256": "9df057ed3c30286734465bcd0cc49d5111355635adc24a51e1677c00161ea68c"
+    },
+    "AuditWeightedPhysical.lean": {
+      "bytes": 1062,
+      "sha256": "fefb3ac3331b1e8f2892a3bd0f1054971e3bd6bea3b75b5a60eadb5be243e13b"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"

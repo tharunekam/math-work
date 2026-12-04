@@ -1,0 +1,22 @@
+import WeightedSeam
+#print axioms CapDP.RowGeometry.group_word_accepted
+#print axioms CapDP.PhysicalImage.indexed_physical_step
+#print axioms CapDP.PhysicalImage.chain_sound
+#print axioms CapDP.PhysicalImage.dead_root_excludes
+#print axioms CapDP.WeightedPhysical.window_succ
+#print axioms CapDP.WeightedPhysical.window_card
+#print axioms CapDP.WeightedPhysical.window_full
+#print axioms CapDP.WeightedPhysical.actual_charge
+#print axioms CapDP.WeightedPhysical.sample_cost
+#print axioms CapDP.WeightedPhysical.exact_column_cost
+#print axioms CapDP.WeightedPhysical.free_labels
+#print axioms CapDP.WeightedPhysical.free_word
+#print axioms CapDP.WeightedPhysical.actual_path
+#print axioms CapDP.WeightedPhysical.actual_direct
+#print axioms CapDP.WeightedPhysical.actual_indexed
+#print axioms CapDP.WeightedSeam.excludes_path
+#print axioms CapDP.WeightedSeam.physical_pair
+#print axioms CapDP.WeightedSeam.one_vacancy
+#print axioms CapDP.WeightedSeam.actual_seam_charge
+#print axioms CapDP.WeightedSeam.sample_path
+#print axioms CapDP.WeightedSeam.actual_excludes
