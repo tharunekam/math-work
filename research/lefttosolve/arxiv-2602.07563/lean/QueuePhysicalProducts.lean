@@ -6,7 +6,7 @@ open scoped BigOperators
 namespace WastlundQueuePhysicalProducts
 open WastlundQueueOccupationMoments WastlundQueueOccupationRow
 open WastlundQueueOccupationNormalization WastlundQueueOccupationTriangle
-open WastlundQueueHoldingProducts WastlundGhostPhysicalTriangle
+open WastlundQueueHoldingProducts
 
 theorem zeroMass {m n k : ℕ} (hk : 0 < k) (hm : k ≤ m) (hn : k ≤ n) :
     (∑ r ∈ Finset.range (k+1), stages m n k 0 k r)=1 := by
@@ -31,7 +31,7 @@ theorem weights {m n k : ℕ} (hk : 0 < k) (hm : k ≤ m) (hn : k ≤ n) :
 sum to one, and every scale is in [0,1] by terminal_control. -/
 theorem integral_eq_products {m n k : ℕ} (hk : 2 ≤ k) (hm : k ≤ m) (hn : k ≤ n)
     (u : ℂ) (hz : ‖argument m n k u‖ < ((m:ℝ)*n)/k) :
-    registeredIntegralValue k m n (argument m n k u) = eval u (terminal m n k) := by
+    WastlundGhostPhysicalTriangle.registeredIntegralValue k m n (argument m n k u) = eval u (terminal m n k) := by
   rw [eval_terminal, WastlundQueuePhysicalIntegral.integral_eq_queue hk hm hn _ hz]
   simp [incoming,c]
 
