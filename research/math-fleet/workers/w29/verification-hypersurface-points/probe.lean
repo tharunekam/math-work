@@ -33,8 +33,8 @@ theorem hypersurface_hom_relation (P : Polynomial (MvPolynomial ι k))
   rw [hcoeff]
   change Polynomial.eval₂ (φ.toRingHom.comp (AdjoinRoot.of P))
     (φ (AdjoinRoot.root P)) P = 0
-  rw [← Polynomial.hom_eval₂]
-  simp
+  exact (Polynomial.hom_eval₂ (AdjoinRoot.of P) φ.toRingHom P
+    (AdjoinRoot.root P)).symm.trans (by rw [AdjoinRoot.eval₂_root, map_zero])
 
 /-- Actual algebra maps from the hypersurface quotient correspond bijectively
 to its full coordinate/root zero set. No field-size or smoothness assumption is needed. -/
@@ -50,14 +50,24 @@ noncomputable def hypersurface_hom_equiv_zeroSet
     apply AdjoinRoot.algHom_ext'
     · apply MvPolynomial.algHom_ext
       intro i
+      change Polynomial.eval₂
+        (MvPolynomial.aeval (fun j => φ (AdjoinRoot.of P (MvPolynomial.X j)))).toRingHom
+        (φ (AdjoinRoot.root P)) (C (MvPolynomial.X i)) =
+          φ (AdjoinRoot.of P (MvPolynomial.X i))
       simp
-    · simp
+    · change Polynomial.eval₂
+        (MvPolynomial.aeval (fun j => φ (AdjoinRoot.of P (MvPolynomial.X j)))).toRingHom
+        (φ (AdjoinRoot.root P)) X = φ (AdjoinRoot.root P)
+      rw [Polynomial.eval₂_X]
   right_inv xy := by
     apply Subtype.ext
     apply Prod.ext
     · funext i
+      change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom
+        xy.1.2 (C (MvPolynomial.X i)) = xy.1.1 i
       simp
-    · simp
+    · change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom xy.1.2 X = xy.1.2
+      rw [Polynomial.eval₂_X]
 
 /-- The coordinate count used by the line-incidence estimate is exactly the
 field-valued algebra-hom count of the affine hypersurface. -/

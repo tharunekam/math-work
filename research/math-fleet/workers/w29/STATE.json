@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T20:31:18Z",
+  "updated_at": "2026-12-04T20:33:57Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -1144,17 +1144,23 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/finite-extensions/47417711710/summary.json"
       },
       "whole-polynomial-bridge": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "2c16a5c6e92a391537eac30eb561a67850d667adb69746670ba8c4dcfa9989ec",
         "requested_helpers": [
           "ProfiniteDomain.GenericLine.genericLine_wholePolynomial_irreducible",
           "Polynomial.eq_minpoly_of_irreducible_monic_integrallyClosed",
           "Polynomial.absolutelyIrreducible_of_whole_monic_separable_root"
         ],
-        "previous_failed_run": 47418118912
+        "previous_failed_run": 47418118912,
+        "run": 47418952795,
+        "source_commit": "022737115eabc75581deab3559bc3083b557a10e",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 5,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/whole-polynomial-bridge/47418952795/summary.json"
       },
       "coefficient-fibers": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "e20322ed0e0001fca388118ef5bea2cdd0b49e3e697a70b9712944291c92c725",
         "requested_helpers": [
           "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientIdeal_isMaximal",
@@ -1174,7 +1180,13 @@
           "ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiber_finite",
           "ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiberEquiv"
         ],
-        "previous_failed_run": 47418477299
+        "previous_failed_run": 47418477299,
+        "run": 47419164222,
+        "source_commit": "59977e7597cf747c44ac00f15a085d79829fb3aa",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 0,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/coefficient-fibers/47419164222/summary.json"
       },
       "sqrt-error-threshold": {
         "status": "VERIFIED",
@@ -1190,7 +1202,7 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/sqrt-error-threshold/47418477236/summary.json"
       },
       "hypersurface-relative-count": {
-        "status": "REQUESTED",
+        "status": "VERIFIED",
         "sha256": "6855ea7dcccecac6c2ddee3dea6815c97485e35972aca3719ac81d73ae7d2595",
         "requested_helpers": [
           "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
@@ -1210,7 +1222,13 @@
           "ProfiniteDomain.PointBounds.scaledParameterEquiv",
           "ProfiniteDomain.PointBounds.scaledParameter_bad_fraction",
           "ProfiniteDomain.PointBounds.monic_hypersurface_relative_error_of_scaled_lines"
-        ]
+        ],
+        "run": 47418694937,
+        "source_commit": "70f8cf558e9018eecdae0503e7325851ddd61b2d",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 33,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/hypersurface-relative-count/47418694937/summary.json"
       },
       "closed-point-counts": {
         "status": "REQUESTED_REPAIR",
@@ -1228,12 +1246,13 @@
         "previous_failed_run": 47418806928
       },
       "hypersurface-points": {
-        "status": "REQUESTED",
-        "sha256": "81850417f6ae0ea463af00666111edac2f4848fae280ee0671c41cc064427fcf",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "f95421b9dc7e40fbea0f43f6a514e6f7fca0c731f9c5b3f0ee2e4e943b29b983",
         "requested_helpers": [
           "ProfiniteDomain.PointBounds.hypersurface_hom_equiv_zeroSet",
           "ProfiniteDomain.PointBounds.card_hypersurface_quotient_hom_eq_zeroSet"
-        ]
+        ],
+        "previous_failed_run": 47418952880
       },
       "finite-constants": {
         "status": "REQUESTED",
@@ -1266,6 +1285,55 @@
           "ProfiniteDomain.DegreeMass.sum_by_degree",
           "ProfiniteDomain.DegreeMass.normalized_coefficients_error",
           "ProfiniteDomain.ClosedPointFiberMass.actual_fiber_mass_error"
+        ]
+      },
+      "fiber-quotients": {
+        "status": "REQUESTED",
+        "sha256": "767855ff9122576be59bf39b4d4b9e2043496ee9633f46af43eb7bf65ada561c",
+        "requested_helpers": [
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientIdeal_isMaximal",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrime",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrime_asIdeal",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidueMap",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidueMap_injective",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidueMap_mk",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidueAlgebra_map",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidue_finite",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientResidue_moduleFinite",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.residueDegree",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.residueDegree_pos",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.residue_card_eq_norm_pow",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiber_card",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiber_zero_isEmpty",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiber_finite",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.closedPointFiberEquiv",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.quotientClosedPointsEquiv",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.quotientResidueAlgEquiv",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientRing_finiteType",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrime_eq_iff_map_le",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientEquiv",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientEquiv_asIdeal",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueEquiv",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueDegree",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientPrimeFiber_finrank",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueDegree_symm",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueDegree_eq",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidueDegree_pos",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientResidue_card",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientDegreeFiberEquiv",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientDegreeFiber_card",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientDegreeFiber_finite",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientFiberSigmaEquiv",
+          "ProfiniteDomain.ArithmeticCoefficientFibers.coefficientQuotientDegreeSigmaEquiv"
+        ]
+      },
+      "generic-line-specialization": {
+        "status": "REQUESTED",
+        "sha256": "ab01d3d5db85b9015dfd667bbbe2fe2d2de94983f34408aa3febabae334f2b78",
+        "requested_helpers": [
+          "MvPolynomial.exists_away_irreducible_map",
+          "ProfiniteDomain.GenericLine.genericLinePolynomialCoordinates_scaled",
+          "ProfiniteDomain.GenericLine.exists_away_genericLine_absolutelyIrreducible"
         ]
       }
     }
