@@ -4,7 +4,7 @@ import QueuePhysicalIntegral
 noncomputable section
 namespace WastlundQueuePhysicalDeathPolynomial
 
-/-- The full physical MGF equals the price-zero-in-the-mark death sum times
+/-- The full physical MGF equals the death polynomial at unit mark times
 its nonzero actual no-death reference. -/
 theorem integral_eq {m n k : ℕ} (hk : 2 ≤ k) (hm : k < m) (hn : k ≤ n)
     (z : ℂ) (hz : ‖z‖ < ((m:ℝ)*n)/k) :
