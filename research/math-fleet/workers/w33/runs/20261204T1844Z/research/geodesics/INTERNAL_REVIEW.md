@@ -206,3 +206,7 @@ The four-corner source defines empty/opposite via actual H.Adj on coordinate nei
 ## Pointwise global replacements at 2026-12-04T23:10:53.661176+00:00
 
 Root and independent reviewer checked the full-parent cylinder cut inequality, direct parent splice, killed-walk/Dirichlet consequence, arbitrary subcube boundary parity retention, positive-certificate bound, and pointwise codimension-o(n) facet conclusion. These are finite inequalities for actual global edge maximizers; neither a short certificate nor a density contradiction is claimed. Run18 is compiling the separate signed-face Lean packet.
+
+## 2026-12-04T23:15:55.261867+00:00 — actual signed face energy and third-file failure
+
+Run 47443531565 returned [0,0,1]; the first two sources established 84 distinct targets. The independent source failed at two natural/real finite-cardinality casts. The next packet uses the accepted 84-target prefix, introduces nine canonical-face targets and checks the revised four-target independent source separately. Neither packet checks the open conjecture.

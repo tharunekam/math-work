@@ -20,6 +20,7 @@ theorem subset_mean_sq_le_gram
   let N : ℝ := Fintype.card Ω
   have hN : 0 < N := by
     have hnat : 0 < Fintype.card Ω := Fintype.card_pos
+    change 0 < (Fintype.card Ω : ℝ)
     exact_mod_cast hnat
   have hμ : (b * I.card) * N ≤ ∑ x, ∑ i ∈ I, σ i x := by
     calc
@@ -100,6 +101,7 @@ theorem pair_threshold_card_mul_lt [DecidableEq ι]
   let N : ℝ := Fintype.card Ω
   have hN : 0 < N := by
     have hnat : 0 < Fintype.card Ω := Fintype.card_pos
+    change 0 < (Fintype.card Ω : ℝ)
     exact_mod_cast hnat
   let A (i j : ι) : ℝ := if i = j then 0 else pairMoment σ i j
   let B (i j : ι) : ℝ := if i = j then 0 else t * N

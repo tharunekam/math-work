@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T23:10:53.661176+00:00",
+  "recorded_at_utc": "2026-12-04T23:15:55.261867+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -65,7 +65,7 @@
     {
       "kind": "restricted_half_rate_theorems",
       "result": "Maximum antipodal geodesic rate is at most one half for sublinear count-invariant coordinate-class models, and for odd-face graphs or graphs with the stated subquadratic even-face controls.",
-      "verification": "Ordinary finite matrix and counting proofs reviewed within this run. Signed-cube ingredient credited to Huang2019; its general S\u00b2=nI identity was verified inrun47416426340. The complete geodesic-rate proofs and the reduction from arbitrary square-free graphs remain unformalized."
+      "verification": "Ordinary finite matrix and counting proofs reviewed within this run. Signed-cube ingredient credited to Huang2019; its general S²=nI identity was verified inrun47416426340. The complete geodesic-rate proofs and the reduction from arbitrary square-free graphs remain unformalized."
     },
     {
       "kind": "below_half_energy_normal_form",
@@ -84,18 +84,18 @@
     },
     {
       "kind": "star_energy_and_odd_signing_verified",
-      "result": "Exact degree-energy change and minimum-energy exchange inequality for star replacement, plus the signed cube identity S\u00b2=nI for arbitrary symmetric square-one odd-face signings.",
+      "result": "Exact degree-energy change and minimum-energy exchange inequality for star replacement, plus the signed cube identity S²=nI for arbitrary symmetric square-one odd-face signings.",
       "verification": "Run47416426340 completed successfully: compile_exit_codes[0,0],21allowed-axiom audits,34artifact checksums verified. The odd-face hypothesis is explicit and has not been derived for arbitrary C4-free graphs."
     },
     {
       "kind": "odd_face_density_verified",
-      "result": "For every cube subgraph with odd sign product on every face, e(H)\u2264(n+\u221an)2^n/4. Finite self-adjoint pairing, exact L2 identity and Cauchy\u2013Schwarz are verified.",
+      "result": "For every cube subgraph with odd sign product on every face, e(H)≤(n+√n)2^n/4. Finite self-adjoint pairing, exact L2 identity and Cauchy–Schwarz are verified.",
       "verification": "Run47417878812 fully passed OddSigningL2.lean with19allowed audits and29verified receipt checksums. The additional odd-face hypothesis is explicit; unrestricted C4-freeness does not supply it."
     },
     {
       "kind": "affine_quotient_sparse_obstruction",
       "result": "C4-free linear quotient lifts with distinct nonzero direction columns and O(n) quotient vertices have edge density tending to zero.",
-      "verification": "Ordinary reduction to density Hales\u2013Jewett(4), Theorem1.4 of Polymath2012, independently reviewed. All line-to-affine-cycle templates through dimension7 checked. No Lean formalization or quantitative convergence rate is claimed."
+      "verification": "Ordinary reduction to density Hales–Jewett(4), Theorem1.4 of Polymath2012, independently reviewed. All line-to-affine-cycle templates through dimension7 checked. No Lean formalization or quantitative convergence rate is claimed."
     },
     {
       "kind": "sublinear_block_half_rate",
@@ -105,16 +105,16 @@
     {
       "kind": "invariant_law_dissociation_obstruction",
       "result": "An explicitly constructed translation-mixing C4-free infinite-cube law has random root empirical degree and correlated root edges, disproving an inference from full-group ergodicity to coordinate dissociation.",
-      "verification": "Complete iid-gauge/vertex-mark construction and elementary L2 root moments reviewed. Example density is p\u00b2/2 below one half; it does not rule out a theorem specific to extremizers."
+      "verification": "Complete iid-gauge/vertex-mark construction and elementary L2 root moments reviewed. Example density is p²/2 below one half; it does not rule out a theorem specific to extremizers."
     },
     {
       "kind": "sparse_dependency_max_path_bound",
-      "result": "Alternating intrinsic-sign models with average dependency degree o(\u221an) have maximum antipodal geodesic rate at most one half; o(n) exceptional coordinates are allowed under the stated remaining dependency budget.",
+      "result": "Alternating intrinsic-sign models with average dependency degree o(√n) have maximum antipodal geodesic rate at most one half; o(n) exceptional coordinates are allowed under the stated remaining dependency budget.",
       "verification": "Ordinary iid-window/witness-rank proof independently reviewed;50069witness maps,27300color assignments and4656conditional-window counts checked. Density for these parity models follows by a simpler coordinate toggle; this result concerns stronger maximum-path counts."
     },
     {
       "kind": "odd_quotient_complexity",
-      "result": "An odd-face signing factoring through a linear quotient F2^n\u2192F2^m requires m\u2265floor(n/2), and every kernel vector has weight0or1mod4.",
+      "result": "An odd-face signing factoring through a linear quotient F2^n→F2^m requires m≥floor(n/2), and every kernel vector has weight0or1mod4.",
       "verification": "Elementary anticommuting signed-permutation and trace-orthogonality argument reviewed; necessary conditions only, no Lean certificate or new unrestricted density bound."
     },
     {
@@ -124,22 +124,22 @@
     },
     {
       "kind": "average_even_face_density_verified",
-      "result": "The exact inequality (4e\u2212nN)\u00b2\u2264N[nN+2\u03a3_v E_v] and the upper bound e\u2264(n+\u221a(n+2E))2^n/4 from an average face budget are Lean verified.",
+      "result": "The exact inequality (4e−nN)²≤N[nN+2Σ_v E_v] and the upper bound e≤(n+√(n+2E))2^n/4 from an average face budget are Lean verified.",
       "verification": "Run47420971372 passed the entire EvenFaceAverage.lean file,40requested allowed-axiom audits and29artifact checksums. No arbitrary-C4-free bound on the average face budget is proved."
     },
     {
       "kind": "odd_edit_and_operator_normalization_obstruction",
-      "result": "Explicit density-half and slightly-above-half C4-free families with D=0 remain a positive edge fraction from every odd-face graph. The filled-direction family satisfies both star conditions but has signed operator norm\u221a((n\u22121)\u00b2+1).",
+      "result": "Explicit density-half and slightly-above-half C4-free families with D=0 remain a positive edge fraction from every odd-face graph. The filled-direction family satisfies both star conditions but has signed operator norm√((n−1)²+1).",
       "verification": "Ordinary family/link/gauge proofs independently reviewed; standard-library checker passed dimensions2through8 and87376star choices. It does not refute a fixed-positive-density-gap/global-extremizer normalization or a subquadratic signed-defect bound."
     },
     {
       "kind": "global_law_moment_compatibility",
-      "result": "All path survival probabilities of an invariant law are moments of one measure on[\u22121,1]. The even maximum-moment roots are nondecreasing, so inf_even A_k^(1/k)=\u221aA_2. Ergodic C4-free laws are dense in the full invariant-law simplex by a phase-gating argument.",
+      "result": "All path survival probabilities of an invariant law are moments of one measure on[−1,1]. The even maximum-moment roots are nondecreasing, so inf_even A_k^(1/k)=√A_2. Ergodic C4-free laws are dense in the full invariant-law simplex by a phase-gating argument.",
       "verification": "Ordinary finite spectral compactness and explicit weak-mixing phase arguments reviewed, with standard ergodic-decomposition inputs identified. No transfer to exact maximizing laws or half-density proof is claimed."
     },
     {
       "kind": "regular_odd_edit_operator_obstruction",
-      "result": "Explicit even-dimensional (n/2+1)-regular C4-free graphs satisfy both star conditions and global degree-energy minimality at their edge count, but remain distance at least(n\u2212sqrt(n)\u22122)2^n/4 from odd-face graphs and have signed norm at least n\u22122.",
+      "result": "Explicit even-dimensional (n/2+1)-regular C4-free graphs satisfy both star conditions and global degree-energy minimality at their edge count, but remain distance at least(n−sqrt(n)−2)2^n/4 from odd-face graphs and have signed norm at least n−2.",
       "verification": "Ordinary construction independently reviewed. All69888star choices checked in dimensions4,6,8. Density excess1/n vanishes; no global edge optimum, fixed positive density gap, or root theorem is claimed."
     },
     {
@@ -149,28 +149,28 @@
     },
     {
       "kind": "regular_sharp_operator_obstruction",
-      "result": "For the regular star-optimal family, every vertex has exactly(n\u22121)(n\u22124)/2 even faces, the signed operator norm is exactly n\u22122, and S1=2\u00b71.",
+      "result": "For the regular star-optimal family, every vertex has exactly(n−1)(n−4)/2 even faces, the signed operator norm is exactly n−2, and S1=2·1.",
       "verification": "Ordinary incidence and gauge proof independently reviewed, using the already Lean-verified general uniform even-face inequality. This identifies signed cancellation as the lost information, not a root proof."
     },
     {
       "kind": "sparse_star_quadratic_defect_limit",
-      "result": "Full-generator lifts of lexicographically extremal affine-plane-free quotient graphs have density tending to0, satisfy both star conditions, and have D/(2^n n\u00b2)\u21921/8.",
-      "verification": "Ordinary fiber-noninterference, objective scaling, density-Hales\u2013Jewett, and degree-moment proof reviewed. Prior w07 quadratic below-half examples are explicitly attributed; no density-qualified counterexample is claimed."
+      "result": "Full-generator lifts of lexicographically extremal affine-plane-free quotient graphs have density tending to0, satisfy both star conditions, and have D/(2^n n²)→1/8.",
+      "verification": "Ordinary fiber-noninterference, objective scaling, density-Hales–Jewett, and degree-moment proof reviewed. Prior w07 quadratic below-half examples are explicitly attributed; no density-qualified counterexample is claimed."
     },
     {
       "kind": "checkerboard_mixture_barrier",
-      "result": "Recursive checkerboard mixtures of zero-defect pieces and regular below-half pieces have D\u22642^n n^(3/2)/8 whenever final density is at least half.",
+      "result": "Recursive checkerboard mixtures of zero-defect pieces and regular below-half pieces have D≤2^n n^(3/2)/8 whenever final density is at least half.",
       "verification": "Ordinary exact convex-average and degree-moment proof reviewed. Applies only to the specified construction class, not all star optima or extremizers."
     },
     {
       "kind": "conditional_average_even_face_asymptotics_verified",
-      "result": "For an arbitrary family of cube subgraphs, the explicit hypothesis averageEvenFaces=o(n\u00b2) implies the eventual strict upper edge bound at every coefficient one half plus epsilon. No lower bound or two-sided density convergence is asserted.",
+      "result": "For an arbitrary family of cube subgraphs, the explicit hypothesis averageEvenFaces=o(n²) implies the eventual strict upper edge bound at every coefficient one half plus epsilon. No lower bound or two-sided density convergence is asserted.",
       "verification": "Run47426699468 AverageAsymptotic.lean fully passed43 allowed-axiom audits;29 artifact checksums verified. The premise is not proved for arbitrary C4-free graphs."
     },
     {
       "kind": "directional_curvature_half_density",
-      "result": "Direction-constant face curvature implies e\u2264(n+sqrt(n))2^n/4. More generally curvature variance \u03c7 yields density\u22641/2+1/(2sqrt(n))+0.5[\u03c7(1\u22121/n)/2]^(1/3); a fixed gap\u03b4 forces liminf\u03c7\u226516\u03b4\u00b3.",
-      "verification": "Ordinary signed-weight, pair-bias, two-Cauchy and cubic proof independently reviewed. Finite checker passes32832subset,110736weighted,8721pair-bias,11668threshold and2917cubic inequalities. Packet15 begins general weighted Lean formalization; no unrestricted extremizer \u03c7\u21920 bound is established."
+      "result": "Direction-constant face curvature implies e≤(n+sqrt(n))2^n/4. More generally curvature variance χ yields density≤1/2+1/(2sqrt(n))+0.5[χ(1−1/n)/2]^(1/3); a fixed gapδ forces liminfχ≥16δ³.",
+      "verification": "Ordinary signed-weight, pair-bias, two-Cauchy and cubic proof independently reviewed. Finite checker passes32832subset,110736weighted,8721pair-bias,11668threshold and2917cubic inequalities. Packet15 begins general weighted Lean formalization; no unrestricted extremizer χ→0 bound is established."
     },
     {
       "kind": "simultaneous_parity_complement_exchange",
@@ -179,7 +179,7 @@
     },
     {
       "kind": "facet_cloning_obstruction_and_imbalance",
-      "result": "Exact two-facet optimization is e0+e1+\u03b1(H0\u2229H1). Global edge extremality implies each direction p_i\u22651/2 and |degree Fourier coefficient{i}|\u2264p_i\u22121/2. Literal cloning loses two edges in a regular global Q4 optimum.",
+      "result": "Exact two-facet optimization is e0+e1+α(H0∩H1). Global edge extremality implies each direction p_i≥1/2 and |degree Fourier coefficient{i}|≤p_i−1/2. Literal cloning loses two edges in a regular global Q4 optimum.",
       "verification": "Ordinary intersection-independence and clone comparison reviewed;3072independent-set masks checked in the explicit24-edge Q4 graph. Only first-order degree variation is controlled; no full variance reduction is claimed."
     },
     {
@@ -215,11 +215,11 @@
     {
       "kind": "joint_normal_individual_direction_counterexamples",
       "result": "Exact Q4 and Q5 graphs satisfy both single-star and whole-direction cardinality/energy optima but have Q0=2, disproving individual-direction nonpositivity.",
-      "verification": "Root replayed the independent direct witness verifier:256/1024 star choices and1024/327680 full-direction subsets. Total D is respectively\u22123/\u22122; no global extremality or Lean claim."
+      "verification": "Root replayed the independent direct witness verifier:256/1024 star choices and1024/327680 full-direction subsets. Total D is respectively−3/−2; no global extremality or Lean claim."
     },
     {
       "kind": "q4_directional_total_defect_exhaustion",
-      "result": "Every Q4 graph optimal under each full-direction replacement has total D\u22640.",
+      "result": "Every Q4 graph optimal under each full-direction replacement has total D≤0.",
       "verification": "Two independent exhaustive C++20 integer algorithms, facet/MIS and direct28-edge recursion, agree on zero positive-total-D graphs and four oriented positive-Q0 graphs; root recompiled warning-free and replayed both. Finite n4 only, no higher-dimensional inference."
     },
     {
@@ -229,12 +229,12 @@
     },
     {
       "kind": "regular_odd_direction_uniqueness",
-      "result": "Every regular positive odd-face graph has a unique maximum-cardinality set of edges in each whole direction, via the strict factor(\u03bb+1)/(\u03bb\u22121) Hall expansion.",
+      "result": "Every regular positive odd-face graph has a unique maximum-cardinality set of edges in each whole direction, via the strict factor(λ+1)/(λ−1) Hall expansion.",
       "verification": "Ordinary signed-adjacency compression proof reviewed. The distinct raw star matrix violates the analogous norm bound in a genuinely regular Q16 graph; a Q64 radius-two counterexample is explicitly not globally regular. No Lean or unrestricted-graph theorem."
     },
     {
       "kind": "odd_core_product_obstruction_and_linear_bound",
-      "result": "The Q5-positive-direction product attains positive total D with a Q16 odd core, but explicit star and whole-direction exchanges defeat its normality. Compatible fixed odd-block substitutions from any nonpositive-D base have normalized defect at most the final dimension (at most one eighth of it when every core mean is\u22651).",
+      "result": "The Q5-positive-direction product attains positive total D with a Q16 odd core, but explicit star and whole-direction exchanges defeat its normality. Compatible fixed odd-block substitutions from any nonpositive-D base have normalized defect at most the final dimension (at most one eighth of it when every core mean is≥1).",
       "verification": "Exact all-dimension counting/exchange/orthogonality/Cauchy proofs reviewed; Q8 instance648edges is directly audited,495 block-product instances checked. No general normalization or repeated-substitution conclusion is asserted in the frozen bound."
     },
     {
@@ -254,8 +254,8 @@
     },
     {
       "kind": "finite_odd_substitution_closure",
-      "result": "Any finite iteration of the specified independent odd-core substitutions flattens into one compatible substitution over the original coordinate blocks. Thus nonpositive original defect implies D_final\u2264N_final\u00b7n_final for the entire iterated class.",
-      "verification": "Exact parity/gauge-factor proof independently reviewed; Q7 checker illustrates why nonnegative per-stage means\u22651 do not ensure the stronger composite one-eighth constant. Intervening edge edits or cross-block gauges are outside the theorem."
+      "result": "Any finite iteration of the specified independent odd-core substitutions flattens into one compatible substitution over the original coordinate blocks. Thus nonpositive original defect implies D_final≤N_final·n_final for the entire iterated class.",
+      "verification": "Exact parity/gauge-factor proof independently reviewed; Q7 checker illustrates why nonnegative per-stage means≥1 do not ensure the stronger composite one-eighth constant. Intervening edge edits or cross-block gauges are outside the theorem."
     },
     {
       "kind": "finite_product_and_seed_boundaries",
@@ -265,7 +265,7 @@
     {
       "kind": "global_directional_and_spectral_stability",
       "result": "Every asymptotically maximizing sequence has direction marginals concentrating at the limiting density. Globally maximizing flat-subsequence graphs have every directional marginal at least that limit minus o(1). A cut-comparison theorem controls total degree Fourier mass through all sublinear orders.",
-      "verification": "Ordinary facet averaging, diagonal subsequence, arbitrary-cut gluing, coarea and cube-Laplacian proofs reviewed. Individual Fourier coefficients are uniformly o(n); diffuse linear-middle-order variance and the positive mean remain possible. The sharper inverse-order coefficient is n[\u03c1+(1\u2212\u03c1)\u03c1\u00b2]."
+      "verification": "Ordinary facet averaging, diagonal subsequence, arbitrary-cut gluing, coarea and cube-Laplacian proofs reviewed. Individual Fourier coefficients are uniformly o(n); diffuse linear-middle-order variance and the positive mean remain possible. The sharper inverse-order coefficient is n[ρ+(1−ρ)ρ²]."
     },
     {
       "kind": "hereditary_empty_rectangles",
@@ -274,18 +274,23 @@
     },
     {
       "kind": "unrestricted_empty_rectangles_finite_supersaturation",
-      "result": "For any square-free H with density \u03c1 and \u03b2=2\u03c1\u22121, a uniform root and independent s+t direction labels form a distinct rooted empty K_{s,t} with probability at least (max(\u03b2\u00b2\u22121/n,0))^(st)\u2212binom(s+t,2)/n. If \u03b6 is the proportion of roots admitting such a grid then \u03b2\u00b2\u2264s/n+((t\u22121)/n)^(1/s)+\u03b6.",
+      "result": "For any square-free H with density ρ and β=2ρ−1, a uniform root and independent s+t direction labels form a distinct rooted empty K_{s,t} with probability at least (max(β²−1/n,0))^(st)−binom(s+t,2)/n. If ζ is the proportion of roots admitting such a grid then β²≤s/n+((t−1)/n)^(1/s)+ζ.",
       "verification": "Ordinary finite proof independently checked via the signed four-corner identity, two common-neighbor moment inequalities and binomial counting. A separate private-blocker construction shows a positive fraction of logarithmic grids with simultaneous local Hall certificates can occur in asymptotically optimal graphs when confined to o(n) axes. It does not realize a positive density of uniform direction tuples. The unrestricted root remains open."
     },
     {
       "kind": "pointwise_subcube_optimality",
-      "result": "Every coordinate subcube of codimension k in every exact edge-maximizing graph is within half its retained boundary, at most k\u00b72^(m\u22121) edges, of its own m-dimensional optimum. A k-bit certificate of a single open direction gives (2\u03c1_n\u22121)(n\u2212k)\u22642k+1.",
+      "result": "Every coordinate subcube of codimension k in every exact edge-maximizing graph is within half its retained boundary, at most k·2^(m−1) edges, of its own m-dimensional optimum. A k-bit certificate of a single open direction gives (2ρ_n−1)(n−k)≤2k+1.",
       "verification": "Ordinary replacement proof independently checked over every intersection type of a coordinate square with a subcube. All codimension-o(n) faces are uniformly near the limiting density. Existence of a short open certificate in some maximizer is not proved."
     },
     {
       "kind": "global_open_direction_dirichlet_gap",
-      "result": "For every subset U of the open sites of any direction of any global Q_n maximizer, 3|\u2202U|\u2265[(2\u03c1_n\u22121)n\u22121]|U| in the transverse cube. This yields an explicit Dirichlet spectral gap and exponential loss of continued openness along cube walks at fixed positive extremal surplus.",
+      "result": "For every subset U of the open sites of any direction of any global Q_n maximizer, 3|∂U|≥[(2ρ_n−1)n−1]|U| in the transverse cube. This yields an explicit Dirichlet spectral gap and exponential loss of continued openness along cube walks at fixed positive extremal surplus.",
       "verification": "Ordinary checkerboard cut comparison on the parent cylinder, plus independent direct two-facet exchange, boundary integration and operator-norm arguments reviewed. Not an upper bound on the extremal mean degree."
+    },
+    {
+      "kind": "signed_defect_energy_compiled",
+      "result": "Two sources compiled on the pinned project. Signed direction correlation equals the empty-minus-opposite mixed face expectation. On actual square-free cube graphs, signed degree energy equals n·2^n plus eight times the normalized ordered defect. The separate abstract file failed two finite-card casts and is revised for run19.",
+      "verification": "Raw 39 checksums, compiler exit codes [0,0,1]. Location-sensitive axiom replay: 161 accepted reports, 84 distinct targets. No root proof."
     }
   ],
   "verifier": {
@@ -293,7 +298,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run17 fully verified. Run18 requests separate complete checks of the four-corner face identity, actual signed-degree energy extension and the abstract positive-correlation direction bound. No acceptance for new run18 sources yet. Root remains one sorry.",
+    "status": "run18 archived; run19 canonical and corrected correlation queued",
     "official_checked": false,
     "attempts": [
       {
@@ -534,12 +539,26 @@
         "distinct_requested_declarations": 81,
         "artifact_sha256": "a57a4fc335a7801154d97b1b64fdb7d9c6be601e5dd8f18935c4367752ffc6a4",
         "receipt": "receipts/run-47437649689/result.json"
+      },
+      {
+        "run_id": 47443531565,
+        "commit": "c552a7a3b454bf1424e748998b9c2af3b70819b6",
+        "compile_exit_codes": [
+          0,
+          0,
+          1
+        ],
+        "allowed_axiom_audits": 161,
+        "distinct_accepted_declarations": 84,
+        "artifact_sha256": "0cf37bdc2c9c35734a53b43aacc6fbb4432989bc25c19a22ce5ee2d6d75b274b",
+        "status": "partial_pass_signed_geometry_standalone_failed",
+        "receipt": "receipts/run-47443531565/result.json"
       }
     ],
-    "active_run": 47434081356,
-    "pending_request_sha256": "2c0cd18b791a5d39286ac0c075a3359bdb58c047e8e02aed4d77e95119cbb593"
+    "active_run": null,
+    "pending_request_sha256": "48edcc20287d32dc950f772a6afd99c7cf2a924499c40187955c1b227d214732"
   },
-  "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
+  "remaining": "Unrestricted root remains open. Need an upper bound on positive defect or a global obstruction to positive density of rooted empty rectangles. Canonical face counts and the independent pair obstruction are being checked.",
   "coordination": {
     "operations_lease_last_write": "386ed43edf449a17068aede7ccf6461b440bce14",
     "site_exact_registration": true,
@@ -552,7 +571,7 @@
     "seed": "Published682-edge witness at immutable minamominamoto/c4free-hypercube commit b94577fd5e06e62e1c6895b7e4d2b0abeaea411b",
     "scope": "Bounded construction search under existing Erdos86 claim; timeouts imply no nonexistence statement.",
     "plan": "overlap/q8-683/SEARCH_PLAN.md",
-    "certified_local_obstruction": "Exact critical-face and coloring certificates show every683-edge C4-free graph removes\u22656 and adds\u22657 edges relative to the immutable682 seed; symmetric difference\u226513. Ordinary exhaustive certificate, not Lean or global nonexistence.",
+    "certified_local_obstruction": "Exact critical-face and coloring certificates show every683-edge C4-free graph removes≥6 and adds≥7 edges relative to the immutable682 seed; symmetric difference≥13. Ordinary exhaustive certificate, not Lean or global nonexistence.",
     "completed_receipt": "overlap/q8-683/completed-search-receipt.json",
     "search_summary": "900seconds,340453481cover moves,68restarts; best683candidate has2C4s. Generic/facet MILP yielded no feasible candidate. All timeouts remain inconclusive."
   },
