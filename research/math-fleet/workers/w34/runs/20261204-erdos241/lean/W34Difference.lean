@@ -5,16 +5,16 @@ namespace W34Difference
 open W34Signed
 
 def differenceSet (A : Finset ℕ) : Finset ℤ :=
-  (A.product A).image (fun p => (p.1 : ℤ) - (p.2 : ℤ))
+  (A ×ˢ A).image (fun p : ℕ × ℕ => (p.1 : ℤ) - (p.2 : ℤ))
 
 def translateSet (S : Finset ℤ) (d : ℤ) : Finset ℤ :=
   S.image (fun x => x + d)
 
 def leftStar (A : Finset ℕ) (a : ℕ) : Finset ℤ :=
-  A.image (fun v => (a : ℤ) - (v : ℤ))
+  A.image (fun v : ℕ => (a : ℤ) - (v : ℤ))
 
 def rightStar (A : Finset ℕ) (b : ℕ) : Finset ℤ :=
-  A.image (fun u => (u : ℤ) - (b : ℤ))
+  A.image (fun u : ℕ => (u : ℤ) - (b : ℤ))
 
 theorem mem_differenceSet {A : Finset ℕ} {x : ℤ} :
     x ∈ differenceSet A ↔
@@ -139,12 +139,14 @@ theorem star_inter
 
 theorem card_leftStar (A : Finset ℕ) (a : ℕ) :
     (leftStar A a).card = A.card := by
+  unfold leftStar
   apply Finset.card_image_of_injective
   intro u v h
   omega
 
 theorem card_rightStar (A : Finset ℕ) (b : ℕ) :
     (rightStar A b).card = A.card := by
+  unfold rightStar
   apply Finset.card_image_of_injective
   intro u v h
   omega
@@ -157,7 +159,7 @@ theorem card_star_union
   have hinter :
       (leftStar A a ∩ rightStar A b).card = 2 := by
     rw [star_inter hB3 ha hb]
-    simp [hdelta, Ne.symm hdelta]
+    simp [Ne.symm hdelta]
   have hcard := Finset.card_union_add_card_inter (leftStar A a) (rightStar A b)
   rw [hinter, card_leftStar, card_rightStar] at hcard
   omega

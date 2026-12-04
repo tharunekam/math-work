@@ -40,7 +40,7 @@ theorem signedTriple_unique
     rw [htrip]
     simp
   have hcf : c = f := by
-    simpa [hca, hcb] using hcmem
+    simp [hca, hcb] at hcmem
   refine ⟨hcf, ?_⟩
   rw [← hcf] at htrip
   exact (Multiset.cons_inj_right c).mp htrip

@@ -33,8 +33,8 @@ theorem isBh_succ_down {A : Finset ℕ} {r : ℕ}
     have haA : a ∈ A := hm₁ a ha
     apply (Multiset.cons_inj_right a).mp
     apply hA (a ::ₘ m₁) (a ::ₘ m₂)
-    · simpa only [Multiset.card_cons, hc₁]
-    · simpa only [Multiset.card_cons, hc₂]
+    · simp only [Multiset.card_cons, hc₁]
+    · simp only [Multiset.card_cons, hc₂]
     · exact Multiset.forall_mem_cons.mpr ⟨haA, hm₁⟩
     · exact Multiset.forall_mem_cons.mpr ⟨haA, hm₂⟩
     · simpa only [Multiset.sum_cons] using

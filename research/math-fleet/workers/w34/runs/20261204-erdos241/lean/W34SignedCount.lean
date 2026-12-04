@@ -4,13 +4,13 @@ namespace W34Signed
 
 /-- Canonically ordered pairs, including equal entries. -/
 def sortedPairs (B : Finset ℕ) : Finset (ℕ × ℕ) :=
-  (B.product B).filter (fun p => p.1 ≤ p.2)
+  (B ×ˢ B).filter (fun p => p.1 ≤ p.2)
 
 theorem card_sortedPairs (B : Finset ℕ) :
     (sortedPairs B).card = (B.card + 1).choose 2 := by
   have hsplit :
       sortedPairs B =
-        B.diag ∪ ((B.product B).filter (fun p => p.1 < p.2)) := by
+        B.diag ∪ ((B ×ˢ B).filter (fun p => p.1 < p.2)) := by
     ext p
     rcases p with ⟨a, b⟩
     simp only [sortedPairs, Finset.mem_filter, Finset.mem_product,
@@ -25,7 +25,7 @@ theorem card_sortedPairs (B : Finset ℕ) :
         exact ⟨⟨ha, ha⟩, le_rfl⟩
       · exact ⟨⟨ha, hb⟩, le_of_lt hlt⟩
   have hdisj :
-      Disjoint B.diag ((B.product B).filter (fun p => p.1 < p.2)) := by
+      Disjoint B.diag ((B ×ˢ B).filter (fun p => p.1 < p.2)) := by
     apply Finset.disjoint_left.mpr
     intro p hp hq
     have heq := (Finset.mem_diag.mp hp).2
@@ -125,7 +125,7 @@ theorem signedValue_ne_cast_of_mem
   have hcmem : c ∈ a ::ₘ b ::ₘ (0 : Multiset ℕ) := by
     rw [hpair]
     simp
-  simpa [hca, hcb] using hcmem
+  simp [hca, hcb] at hcmem
 
 theorem signedImage_disjoint_cast {A : Finset ℕ} (hB3 : IsB3 A) :
     Disjoint (signedImage A) (A.image (fun n : ℕ => (n : ℤ))) := by
