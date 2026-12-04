@@ -190,3 +190,7 @@ The sixteenth archive, selmer-directions-and-pairing.tar.gz, contains the full f
 ## Checkpoint nineteen
 
 The seventeenth archive, overlap-mod72-and-pairings.tar.gz, contains the signed mod-72 computation, local theta fibers, nodal arithmetic, three-power pole calculation and distinct elliptic pairing computations. See CHECKPOINT_NINETEEN_MANIFEST.json.
+
+## Checkpoint twenty
+
+The eighteenth archive, strict-characters-and-matching-covers.tar.gz, contains the strict-character explicit formula, unconditional bounds, Artin conductor and full finite matching calculations with their receipts. See CHECKPOINT_TWENTY_MANIFEST.json.

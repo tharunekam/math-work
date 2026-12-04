@@ -1,0 +1,2 @@
+oldMasks6=[41741715008, 33152804952, 23891443712, 58519914048, 1745856880, 18657292016, 60263761768, 43889197288, 55700359040];
+for(k=1,#oldMasks6,my(mask=oldMasks6[k],u=prod(i=1,36,if(bittest(mask,i-1),unit6[i],1)),m=subst(lift(u),x,relM),a=rnfeltreltoabs(rrnf,m*norm(m))*older[k],t);if(!nfeltissquare(nr45,a,&t),error("relation is nonsquare ",k));if(nfbasistoalg(nr45,t)^2!=a,error("square root mismatch"));print("EXACT MATCH OF OLD CLASS ",[k,mask]));

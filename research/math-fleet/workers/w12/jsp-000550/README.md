@@ -22,11 +22,11 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint nineteen](descent/CHECKPOINT_NINETEEN_REVIEW.md) proves that a coefficient-two candidate must lie in the same Jacobian class as the genuine overlap modulo 72, and gives its exact generator coordinate. It also certifies the E3 anchor pairing and the first mixed coefficient-two pairing. There are 34 checked Lean research sources. The original conjecture, five length-five ratios and a global point classification remain open; no original-solution submission or acceptance.
+[Checkpoint twenty](descent/CHECKPOINT_TWENTY_REVIEW.md) bounds the common strict dimension c by 130 unconditionally and shows that any nonzero strict character forces a nonreal off-critical zero in a finite rectangle. Under the Riemann hypothesis for those characters both coefficient-two Selmer dimensions are eight. The coefficient-six measured matching dimensions have risen to seven and six. There are 35 checked Lean research sources. The original conjecture and five full coefficient cases remain open; no original-solution submission or acceptance.
 
 ## Checked results retained
 
-The packet retains 34 kernel-checked Lean sources. In particular,
+The packet retains 35 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -51,7 +51,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The seventeen archives in [reproduction](reproduction/) preserve the successive
+The eighteen archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact

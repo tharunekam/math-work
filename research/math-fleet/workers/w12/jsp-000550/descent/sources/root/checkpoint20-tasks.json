@@ -1,0 +1,192 @@
+{
+  "strict-explicit": {
+    "cwd": "search2/ratio2-strict-global",
+    "target": "explicit.json",
+    "command": [
+      "@PYTHON",
+      "explicit_bound.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-strict-global/STRICT_SHA256SUMS",
+        "search2/ratio2-strict-global"
+      ]
+    ]
+  },
+  "strict-class-upper": {
+    "cwd": "search2/ratio2-strict-global",
+    "target": "class_bound.json",
+    "command": [
+      "@PYTHON",
+      "class_bound.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-strict-global/STRICT_SHA256SUMS",
+        "search2/ratio2-strict-global"
+      ]
+    ]
+  },
+  "strict-tower": {
+    "cwd": "search2/ratio2-strict-global",
+    "target": "tower.json",
+    "command": [
+      "@PYTHON",
+      "steinberg_tower.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-strict-global/STRICT_SHA256SUMS",
+        "search2/ratio2-strict-global"
+      ]
+    ]
+  },
+  "strict-window": {
+    "cwd": "search2/ratio2-strict-global",
+    "target": "zero_window.json",
+    "command": [
+      "@PYTHON",
+      "zero_window.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-strict-global/STRICT_SHA256SUMS",
+        "search2/ratio2-strict-global"
+      ]
+    ]
+  },
+  "strict-prime-ideals": {
+    "cwd": "search2/ratio2-strict-global",
+    "target": "valuations.jsonl",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "165M",
+      "valuations.gp"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-strict-global/STRICT_SHA256SUMS",
+        "search2/ratio2-strict-global"
+      ]
+    ]
+  },
+  "strict-frobenius-labels": {
+    "cwd": "search2/ratio2-strict-global",
+    "target": "labels.jsonl",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "165M",
+      "labels.gp"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-strict-global/STRICT_SHA256SUMS",
+        "search2/ratio2-strict-global"
+      ]
+    ]
+  },
+  "conductor-groups": {
+    "cwd": "search2/ratio2-conductor-floor",
+    "target": "floor.json",
+    "command": [
+      "@PYTHON",
+      "orbit_floor.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-conductor-floor/FLOOR_SHA256SUMS",
+        "search2/ratio2-conductor-floor"
+      ]
+    ]
+  },
+  "conductor-inertia": {
+    "cwd": "search2/ratio2-conductor-floor",
+    "target": "ramification.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "16M",
+      "ramification.gp"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-conductor-floor/FLOOR_SHA256SUMS",
+        "search2/ratio2-conductor-floor"
+      ]
+    ]
+  },
+  "six-matching-local": {
+    "cwd": "c/ratio6/matching",
+    "target": "receipt.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "650M",
+      "../../next-ratio/fields.gp",
+      "../pair.gp",
+      "../mask3/anchor_basis.gp",
+      "../mask3/mask3sel.gp",
+      "../extra-symbols/sources.gp",
+      "field.gp",
+      "data.gp",
+      "units.gp",
+      "local.gp",
+      "real.gp",
+      "compare.gp"
+    ],
+    "manifests": [
+      [
+        "c/ratio6/matching/MANIFEST.sha256",
+        "c/ratio6/matching"
+      ]
+    ]
+  },
+  "six-matching-origin": {
+    "cwd": "c/ratio6/matching",
+    "target": "relation_receipt.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "700M",
+      "../../next-ratio/fields.gp",
+      "../pair.gp",
+      "../mask3/anchor_basis.gp",
+      "../mask3/mask3sel.gp",
+      "../extra-symbols/sources.gp",
+      "field.gp",
+      "data.gp",
+      "units.gp",
+      "none.gp",
+      "local.gp",
+      "old_relations.gp"
+    ],
+    "manifests": [
+      [
+        "c/ratio6/matching/MANIFEST.sha256",
+        "c/ratio6/matching"
+      ]
+    ]
+  },
+  "six-matching-binary": {
+    "cwd": "c/ratio6/matching",
+    "target": "result.json",
+    "command": [
+      "@PYTHON",
+      "combine.py",
+      "receipt.txt"
+    ],
+    "manifests": [
+      [
+        "c/ratio6/matching/MANIFEST.sha256",
+        "c/ratio6/matching"
+      ]
+    ]
+  }
+}
