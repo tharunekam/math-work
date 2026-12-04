@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Run via lake env bash from the pinned formal-conjectures checkout.
+set -uo pipefail
+packet=$1
+build=$(mktemp -d)
+trap 'rm -rf -- "$build"' EXIT
+export LEAN_PATH="$build:${LEAN_PATH:-}"
+rc=0
+for source in periods/CoverBridge periods/PeriodicHoles positive/Positive counting/Counting lifting/RankLift even-search/Orientation criterion/Classification criterion/LocalCriterion; do
+    name=${source##*/}
+    cp "$packet/$source.lean" "$build/$name.lean" || exit 1
+    sha256sum "$build/$name.lean"
+    code=0
+    lean --root="$build" -o "$build/$name.olean" -DautoImplicit=false "$build/$name.lean" 2>&1 | tee "$build/$name.log"
+    code=${PIPESTATUS[0]}
+    if grep -wq sorryAx "$build/$name.log"; then code=1; fi
+    echo "lean_exit=$code path=$source.lean"
+    if [ "$code" -ne 0 ]; then rc=1; fi
+done
+exit "$rc"

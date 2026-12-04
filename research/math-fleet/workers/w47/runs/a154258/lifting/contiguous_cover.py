@@ -82,9 +82,10 @@ def core_certificate(core, parity, width=48):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--bound', default=199, type=int)
+    parser.add_argument('--width', default=48, type=int)
     args = parser.parse_args()
     primes = prime_table(args.bound)[1:]
     core, steps = peel(primes)
-    results = [core_certificate(core, parity) for parity in (0, 1)]
+    results = [core_certificate(core, parity, args.width) for parity in (0, 1)]
     print(json.dumps(dict(bound=args.bound, odd_prime_count=len(primes), core=core,
                           peeling=steps, certificates=results), indent=2))

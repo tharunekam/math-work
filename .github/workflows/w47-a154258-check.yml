@@ -35,14 +35,6 @@ jobs:
       - name: Check each lemma file and its axiom report
         working-directory: formal
         run: |
-          set -uo pipefail
+          set -eu
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
-          rc=0
-          for f in "$packet"/{periods,lifting,counting,positive,even-search}/*.lean; do
-            sha256sum "$f"
-            file_rc=0
-            lake env lean -DautoImplicit=false "$f" || file_rc=$?
-            echo "lean_exit=$file_rc path=$f"
-            if [ "$file_rc" -ne 0 ]; then rc=1; fi
-          done
-          exit "$rc"
+          lake env bash "$packet/check-modules.sh" "$packet"
