@@ -10,7 +10,13 @@ This leaf concerns a 16-vertex weighted Vega graph. It is not the full Erdős 12
 
 No upstream PR was created for this target. The exact proof path was absent on upstream main, and exact-ID PR search returned no results in the latest read-only audit on 2026-12-04T08:31Z. These observations do not replace a fresh pre-publication audit.
 
-## Latest verified milestone: 270 distinct declarations across three runs
+## Latest verified milestone: 276 distinct declarations across four runs
+
+[Run 47303153755](https://github.com/tharunekam/math-work/actions/runs/47303153755) / job 144939462225 verified six new declarations at `5cedf1bab9c58ad194a04e0a89e22f1725751ea5`, including `MathFleetC5Incidence.literal_cycle_sparse_mask`. If all five vertices of an induced pentagon have weight at least 9/50 and their complement has total mass at most 1/20, ten explicit masks supply a valid half of ordered energy at most 1/25. Only the standard approved axioms were reported; the command exited zero with empty stderr. This separate result does not prove the mixed-weight case. Exact stdout and source digest are in `verification/receipts/47303153755/`.
+
+An exact integer certificate in `experiments/mask_cells/THREE_MASK_LIFT.md` proves that on a particular normalized box outside the previous cycle and P4 criteria, one of three masks always gives strict energy below 1/25. The independent replay checks all 136 coefficients; this is not a global cover or Lean acceptance.
+
+## Conditional reduction to the mixed-weight case
 
 [Run 47301668607](https://github.com/tharunekam/math-work/actions/runs/47301668607) / job 144934463353 verified the two declarations `shift_mask_energy` and `H1_of_residual` at commit `2825e63ef45d805ee2e691d0d99355be1fa0aa2f`. One `lake env lean` command exited zero with empty stderr, no timeout, and only the three permitted axioms. This proves `Residual → H1` for a definition copied byte-for-byte from upstream, not `Residual`. The worker proof at `proofs/` now imports the actual canonical reduction and confines its single remaining placeholder to the residual case: some weighted degree exceeds 13601/40000, all weights are below 17/80, and every induced cycle violates the verified concentration bound. There is no official full-target receipt or submission. Source and exact logs are in `verification/receipts/47301668607/` (checked source: `helpers/CanonicalResidual.lean`).
 
