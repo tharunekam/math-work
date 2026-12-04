@@ -1,0 +1,5 @@
+# Fixed-weight semidefinite exclusion
+
+Keeping the shared linear moment inequalities alone admits the explicit rational pseudo-matrix already archived. At the same true weight vector, adding necessary centered square inequalities does rule out a model satisfying the single-mask lower bounds. The attached 137-row rational dual combines 55 selected-energy inequalities, 33 centered squares, 23 independent-set consequences, 7 entry nonnegativity bounds, 2 core bounds, 1 balance bound and 16 marginal equations. An independent integer replay recomputed every coefficient and confirmed the strictly negative remaining bound. There is no dependence on a floating solver verdict.
+
+The implied affine inequality is conditioned on the ordinary feasibility of all 55 masks in its support. Some of those feasibility inequalities are equalities at the anchor; the replay reports zero uniform radius for this first certificate. No open neighborhood or full residual coverage follows merely from this certificate. The fixed-weight PSD exclusion is distinct from the actual H1 target and has no Lean receipt.
