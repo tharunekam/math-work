@@ -9,14 +9,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: a214294-isolated-lower-band-w30
+  group: a214294-isolated-corner-bridge-w30
   cancel-in-progress: false
 jobs:
   profile:
     strategy:
       fail-fast: false
       matrix:
-        profile: [lower-band-control]
+        profile: [corner-transversals, forced14-all, forced-corner-physical, forced-corner-result]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:

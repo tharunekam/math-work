@@ -1,0 +1,2 @@
+import ForcedCornerResult
+#print axioms CapDP.ForcedCornerPhysical.northwest_four_pairs

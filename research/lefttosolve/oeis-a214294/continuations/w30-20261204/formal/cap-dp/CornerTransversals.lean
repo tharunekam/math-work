@@ -21,9 +21,10 @@ def listed (H : Finset Nat) : Prop :=
 
 /-- The eight transversals are the Boolean dual of the four possible pairs. -/
 theorem bool_dual : ∀ a b c d e f g : Bool,
-    (((a||d||f) && (a||d||g) && (a||f||e) && (a||g||e) &&
-      (b||d||c||f) && (b||d||c||g) && (b||c||f||e) && (b||c||g||e)) =
-     ((a&&b)||(a&&c)||(d&&e)||(f&&g))) := by decide +kernel
+    ((a || (d || f)) && ((a || (d || g)) && ((a || (f || e)) && ((a || (g || e)) &&
+      ((b || (d || (c || f))) && ((b || (d || (c || g))) &&
+      ((b || (c || (f || e))) && (b || (c || (g || e)))))))))) =
+      ((a && b) || ((a && c) || ((d && e) || (f && g)))) := by decide +kernel
 
 theorem meets_iff (H : Finset Nat) (k : Nat) :
     meets H k = true ↔ ∃ v∈clause k, v∈H := by simp [meets]
@@ -42,16 +43,20 @@ private theorem eq_pair (H : Finset Nat) (bound : H.card≤2) (a b : Nat)
 /-- H is the whole hole set, including any cells outside the seven named positions. -/
 theorem whole_set (H : Finset Nat) (bound : H.card≤2)
     (hit : ∀ k : Fin 8, meets H k=true) : listed H := by
-  have h0 := (meets_iff H 0).mp (hit 0)
-  have h1 := (meets_iff H 1).mp (hit 1)
-  have h2 := (meets_iff H 2).mp (hit 2)
-  have h3 := (meets_iff H 3).mp (hit 3)
-  have h4 := (meets_iff H 4).mp (hit 4)
-  have h5 := (meets_iff H 5).mp (hit 5)
-  have h6 := (meets_iff H 6).mp (hit 6)
-  have h7 := (meets_iff H 7).mp (hit 7)
-  simp [clause,or_and_right,exists_or] at h0 h1 h2 h3 h4 h5 h6 h7
-  have pair : (0∈H ∧ 2∈H) ∨ (0∈H ∧ 32∈H) ∨ (3∈H ∧ 50∈H) ∨ (35∈H ∧ 48∈H) := by tauto
+  have h0 := hit (0 : Fin 8)
+  have h1 := hit (1 : Fin 8)
+  have h2 := hit (2 : Fin 8)
+  have h3 := hit (3 : Fin 8)
+  have h4 := hit (4 : Fin 8)
+  have h5 := hit (5 : Fin 8)
+  have h6 := hit (6 : Fin 8)
+  have h7 := hit (7 : Fin 8)
+  simp only [meets,clause,List.any_cons,List.any_nil,Bool.or_false] at h0 h1 h2 h3 h4 h5 h6 h7
+  have dual := bool_dual (decide (0∈H)) (decide (2∈H)) (decide (32∈H)) (decide (3∈H)) (decide (50∈H)) (decide (35∈H)) (decide (48∈H))
+  rw [h0,h1,h2,h3,h4,h5,h6,h7] at dual
+  have pair := dual.symm
+  change (((decide (0∈H))&&(decide (2∈H)))||(((decide (0∈H))&&(decide (32∈H)))||(((decide (3∈H))&&(decide (50∈H)))||((decide (35∈H))&&(decide (48∈H))))))=true at pair
+  simp only [Bool.or_eq_true,Bool.and_eq_true,decide_eq_true_eq] at pair
   rcases pair with p | p | p | p
   · exact Or.inl (eq_pair H bound 0 2 (by decide) p.1 p.2)
   · exact Or.inr (Or.inl (eq_pair H bound 0 32 (by decide) p.1 p.2))
