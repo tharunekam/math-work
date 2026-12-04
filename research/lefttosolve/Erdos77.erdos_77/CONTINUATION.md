@@ -183,3 +183,7 @@ Read [KillerTransversal.md](KillerTransversal.md). Charge only self-complementar
 ## Successor refinement: exact endpoint-cover optimization
 
 Read [EndpointCoverObstruction.md](EndpointCoverObstruction.md). Equations (66)-(68) replace variable-level exception optimization with exact endpoint-cover/hypergraph transversal, and classify every short-optimal cover below t as a compatible long-transversal obstruction. The conditional disjoint contradiction packing uses actual binary rectangle geometry (r pairs have at most r+1 endpoints). Finite endpoint and stronger random synthetic checks archived. Neither parent obligation solved.
+
+## Successor run: verified constructive compatible pin extension
+
+Hosted check [47424398069](https://github.com/tharunekam/math-work/actions/runs/47424398069) attempt 1 failed before compiler due to HTTP403 fetching elan; attempt 2 completed successfully at the identical immutable head. All five modules and 25 audits passed, including 8 KillerClosure audits with no warnings/errors or disallowed axioms. Promoted unchanged source SHA-256 1fb9cb6284188f0aaad40ac553d8c2e1a170dc5122597caabebb6306fb981d79; [receipt](HostedHelperCheck.run47424398069.json). Now 27 verified helper modules. All 1,300 endpoint-cover samples had gamma_short=t (no surviving long groups at optimal covers), so this experiment does not validate graph-specific long conflict load. Prioritize structural short contradiction support estimates. The explicit independent answer and unconditional convergence are still missing; no official parent check or PR.
