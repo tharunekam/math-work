@@ -1,0 +1,3 @@
+import W19FlatTwoBeyondAnalytic
+#print axioms W19FlatTwoBeyondAnalytic.rejected
+#print axioms W19FlatTwoBeyondAnalytic.family

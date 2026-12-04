@@ -1,0 +1,3 @@
+import W19WagnerExclusivity
+#print axioms W19WagnerExclusivity.no_induced_hexagon
+#print axioms W19WagnerExclusivity.exact
