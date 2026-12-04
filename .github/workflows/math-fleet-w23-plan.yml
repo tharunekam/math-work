@@ -1,0 +1,95 @@
+name: Math fleet w23 read-only ownership planner
+on:
+  push:
+    branches: [research/math-fleet/w23]
+    paths:
+      - .github/workflows/math-fleet-w23-plan.yml
+      - research/math-fleet/workers/w23/planner/request.json
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w23-plan
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w23'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Run the pinned read-only planner on fresh immutable snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, datetime, hashlib, json, os, pathlib, re, subprocess, sys, urllib.request
+          repo = 'tharunekam/math-work'
+          pin = 'c9334874d956662757ae2501ca9ce6a6ec620234'
+          planner_blob = 'bc94b4cc547344a32edce26139b294e8ee709b96'
+          prefix = 'research/math-fleet/workers/w23/planner/'
+          out = pathlib.Path('results')
+          out.mkdir()
+          def api(path):
+              req = urllib.request.Request('https://api.github.com/repos/' + repo + '/' + path,
+                  headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                           'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.load(r)
+          def blob(raw):
+              return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+          def file(path, ref):
+              item = api('contents/' + path + '?ref=' + ref)
+              raw = base64.b64decode(item['content'], validate=False)
+              assert item['encoding'] == 'base64' and blob(raw) == item['sha']
+              return raw, item['sha']
+          request, request_blob = file(prefix + 'request.json', os.environ['GITHUB_SHA'])
+          d = json.loads(request)
+          assert d['schema_version'] == 1
+          action = d['action']
+          assert action['track'] in ('cleanup', 'lefttosolve')
+          assert action['run_id'] == 'w23-20261204t0615z-autonomous'
+          source, actual_planner_blob = file('tools/agent_claims.py', pin)
+          assert actual_planner_blob == planner_blob
+          (out/'agent_claims.py').write_bytes(source)
+          head = api('git/ref/heads/agent-operations')['object']['sha']
+          raw, state_blob = file('research/agent-operations/CONTROL.json', head)
+          (out/'state.json').write_bytes(raw)
+          command = ['python3','-I',str(out/'agent_claims.py'),'--state',str(out/'state.json'),
+                     '--action',str(out/'action.json'),'--head',head,'--blob',state_blob]
+          legacy_head = None
+          legacy_blob = None
+          if action['track'] == 'lefttosolve':
+              legacy_head = api('git/ref/heads/math-fleet-control')['object']['sha']
+              legacy_raw, legacy_blob = file('research/math-fleet/CONTROL.json',legacy_head)
+              (out/'legacy.json').write_bytes(legacy_raw)
+              command += ['--legacy-state',str(out/'legacy.json'),'--legacy-head',legacy_head,
+                          '--legacy-blob',legacy_blob]
+          action['now'] = datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')
+          (out/'action.json').write_text(json.dumps(action,indent=2)+'\n')
+          (out/'request.json').write_bytes(request)
+          process = subprocess.run(command,capture_output=True,timeout=60)
+          (out/'proposal.json').write_bytes(process.stdout)
+          (out/'planner.stderr.log').write_bytes(process.stderr)
+          receipt = {'schema_version':1,'remote_write_performed':False,
+                     'evidence_commit':os.environ['GITHUB_SHA'],'request_blob':request_blob,
+                     'planner_commit':pin,'planner_blob':planner_blob,'command':command,
+                     'exit_code':process.returncode,'snapshot_head':head,'snapshot_blob':state_blob,
+                     'legacy_head':legacy_head,'legacy_blob':legacy_blob,'action':action,
+                     'proposal_sha256':hashlib.sha256(process.stdout).hexdigest()}
+          (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print('OMA_PLAN_RECEIPT ' + json.dumps(receipt,sort_keys=True),flush=True)
+          payload = process.stdout.decode('utf-8')
+          for i in range(0,len(payload),2000):
+              print('OMA_PLAN_CHUNK %05d '%(i//2000) + json.dumps(payload[i:i+2000]),flush=True)
+          print('OMA_PLAN_END',flush=True)
+          sys.stderr.buffer.write(process.stderr)
+          sys.exit(process.returncode)
+          PY
+      - name: Preserve exact proposal and inputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-fleet-w23-plan-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
