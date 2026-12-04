@@ -44,7 +44,7 @@ theorem stage (j : ℕ) (U V O R A T y : ℕ → ℂ) (e p c : ℂ) (η : ℝ)
     have hg : 0 ≤ g := sub_nonneg.mpr (hA (l+1) hd)
     have hg1 : g ≤ 1 := sub_le_self _ (norm_nonneg _)
     have hsharp : ‖U (l+1)-V (l+1)‖ ≤ (17/6)*Real.sqrt g+12*η :=
-      hprev.trans (add_le_add_right (hgap l hd) _)
+      hprev.trans (add_le_add (hgap l hd) le_rfl)
     have hflow : U (l+2)=A (l+2)*(O (l+2)+R (l+2))-T (l+2)*y (l+2)*e*V (l+1)+
         T (l+2)*(p-c*e)*(U (l+1)-V (l+1)) := by
       rw [hrow (l+1) hd,hExpand l hd]
