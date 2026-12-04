@@ -1,0 +1,15 @@
+tools/check.sh:98:   STAGING_LOG="$(timeout 60 lean --run "$ROOT/tools/oma_stage.lean" "$ROOT" "$MODULE" ${STAGING_ARGS[@]+"${STAGING_ARGS[@]}"} 2>&1)" || {
+tools/check.sh:113:   LOG="$(timeout 1200 lake build "$MODULE" 2>&1)" || { emit fault "could not build imported module $MODULE" "$LOG"; exit 2; }
+tools/check.sh:118: # Statement guard. `theorem OMA.solution : type_of% @X` elaborates with namespace OMA open, so a file that also
+tools/check.sh:123: GUARD="$(python3 -I -c '
+tools/check.sh:132:     print("example : %s%s := _root_.%s" % (chain, root, th))
+tools/check.sh:134:     print("example : _root_.%s = _root_.OMA.answer → %s := _root_.%s" % (d["skipAxiomsOf"][0], root, th))
+tools/check.sh:136:     print("example : ¬ (%s) := _root_.%s" % (root, th))
+tools/check.sh:138:     print("example : %s := _root_.%s" % (root, th))
+tools/check.sh:187:     printf '\n%s\n#print "%s"\n#oma_axioms _root_.%s skipping%s\n' "$GUARD" "$NONCE" "$THM" "$ROOT_SKIP"; } > "$SUB"
+tools/check.sh:189:   { cat "$ROOT/$FILE" 2>/dev/null || cat "$FILE"; printf '\n%s\n#print "%s"\n#print axioms _root_.%s\n' "$GUARD" "$NONCE" "$THM"; } > "$SUB"
+tools/check.sh:201: MSGS="$(timeout 1800 lake env lean --json ${OPTS[@]+"${OPTS[@]}"} "$SUB" 2>"$ERR")"; RC=$?
+tools/check.sh:232: [ $RC -eq 124 ] && { emit rejected "timeout: over 30 minutes" "$LOG"; exit 1; }
+tools/oma_audit.lean:3: -- Same report as `#print axioms`, except that the value of the listed placeholders (defined as `sorry` upstream)
+tools/oma_audit.lean:8: /-- Axioms a constant depends on, like `#print axioms`, except that the value of each constant after `skipping`
+tools/oma_audit.lean:27: /-- The report line, in the format of `#print axioms`, as a plain string. -/
