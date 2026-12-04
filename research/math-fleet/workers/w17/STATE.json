@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04 10:24:21 UTC",
+  "updated_at": "2026-12-04 10:29:50 UTC",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -189,6 +189,30 @@
         }
       ],
       "change": "all still open; unchanged heads from detailed check/review audit; no new correction or merge recorded"
+    },
+    "pr_open_search_refresh": {
+      "at": "2026-12-04 10:29:50 UTC",
+      "scope": "open-state search; see earlier detailed metadata/check audit",
+      "results": [
+        {
+          "number": 177886,
+          "open": true,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+          "retrieval": "fulfilled"
+        },
+        {
+          "number": 179310,
+          "open": true,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
+          "retrieval": "fulfilled"
+        },
+        {
+          "number": 179759,
+          "open": true,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/179759",
+          "retrieval": "fulfilled"
+        }
+      ]
     }
   },
   "verification_environment": {
@@ -199,7 +223,7 @@
     "details": "Hosted Lean 4.33.1 compiled all listed research declarations at their evidence commits; toolchain and mathlib revisions were audited. Helper counts do not constitute strategy coverage. Scratch has too little free disk for a second pinned Lean install, but small local Python, C++, and exact solver replays work.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Pursue a proof of the actual mixed interior using feasible ordinary or paired halves and their interactions; do not infer acceptance from a regional helper or submit this one-placeholder source.",
+  "next_action": "Read the real-product search and its archived queries. A timeout or partial SAT is not a proof. Prove RemainingCutInterior, then run the unmodified official checker on a fresh upstream-based submission branch; do not submit the present source.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
@@ -1183,8 +1207,7 @@
     "target_verified": false
   },
   "pending_helpers": [
-    "Actual upstream import for RemainingCutInterior is running at 8933ed1b78b9bc6c6e21d0e9941d850b9fcb45b4. Standalone conditional theorem passed.",
-    "Unconditional proof is open."
+    "No pending Lean checks for the current assembly. RemainingCutInterior is open; the worker theorem contains exactly one placeholder."
   ],
   "target_verified": false,
   "upstream_pr": null,
@@ -2115,20 +2138,19 @@
     "job_id": 144957657933
   },
   "latest_upstream_import": {
-    "run_id": 47308540714,
-    "job_id": 144957817406,
-    "evidence": "b171d7b8cf7389d36401c1cf31dd98319adc7c94",
-    "upstream": "1a7b35a0e59dee0180f66894ad88426baf98619e",
-    "worker_source_sha256": "ac58347af618006d316a2998cc74decec733fa12d5b5914f05f6c926398497b1",
-    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-    "signature": "MathFleetCanonicalVega.RemainingMixed → _root_.OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1",
+    "run_id": 47314731072,
+    "job_id": 144978905008,
+    "worker": "8933ed1b78b9bc6c6e21d0e9941d850b9fcb45b4",
+    "upstream": "529fbfdbd966eab353351dff4b5483a85d9623ca",
+    "worker_sha256": "be13e7aab1e6800bdf92884d4acb1c4d5328291c288708399767cea392888cec",
+    "conditional_checked": true,
+    "conditional": "RemainingCutInterior → _root_.OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1",
     "axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "conditional_checked": true,
-    "target_verified": false
+    "official_target_accepted": false
   },
   "bounded_capacity_search": {
     "workflow_run": 47310093631,
@@ -2328,7 +2350,35 @@
     "external_degree342_or_deletion_used_in_hosted_attempt": false,
     "run_id": 47314832607,
     "evidence_commit": "abacca00b2f4c8c1d2f4db4eb7acd189269f54f6",
-    "archive_workflow": ".github/workflows/math-fleet-w17-archive-real-masks.yml"
+    "archive_workflow": ".github/workflows/math-fleet-w17-archive-real-masks.yml",
+    "archive_run_id": 47315616906,
+    "results_observed": [
+      {
+        "job_id": 144979087331,
+        "lead": "search (3)",
+        "results": [
+          "strong False solver nlsat terminal unknown rounds 4 rows 14 last (:reason-unknown \"canceled\")",
+          "strong False solver nlsat terminal unknown rounds 1 rows 14 last (:reason-unknown \"canceled\")"
+        ]
+      },
+      {
+        "job_id": 144979087736,
+        "lead": "search (0)",
+        "results": [
+          "strong False solver nlsat terminal unknown rounds 3 rows 12 last (:reason-unknown \"canceled\")",
+          "strong False solver nlsat terminal unknown rounds 1 rows 12 last (:reason-unknown \"canceled\")"
+        ]
+      },
+      {
+        "job_id": 144979087849,
+        "lead": "search (1)",
+        "results": [
+          "strong False solver nlsat terminal unknown rounds 1 rows 8 last (:reason-unknown \"canceled\")",
+          "strong False solver nlsat terminal unknown rounds 1 rows 8 last (:reason-unknown \"canceled\")"
+        ]
+      }
+    ],
+    "receipts_path": "research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/receipts/47314832607/"
   },
   "cut_interior_verification": {
     "evidence_commit": "8933ed1b78b9bc6c6e21d0e9941d850b9fcb45b4",
