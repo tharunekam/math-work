@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T21:52:53Z.
+Updated: 2026-12-04T21:56:51Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -91,6 +91,8 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 
 [balanced-lattice-mask-search.md](audit/balanced-lattice-mask-search.md) records 21 exactly checked finite configurations from deterministic searches. Compact checkerboard disks gave D=7 at n=16 and D=103 at n=256; the search found no large-n mechanism. The complete coordinates, all cross palettes and reproducible JavaScript are saved. This is heuristic finite evidence, with stalled searches explicitly identified, not an asymptotic or optimality claim.
+
+[quartic-trace-shell-obstruction.md](audit/quartic-trace-shell-obstruction.md) extends the trace-radius argument to algebraic radii in Q(zeta_8) and Q(zeta_12), uniformly over infinite-order norm-one rotations: complete adjacent blocks have at least n/132 cross distances, or n/264 after adjoining radius one. The root independently checked the polynomial-label argument and reran the exact classification of all 914 bounded coefficient triples and 12 rational fractions per field. Arbitrary algebraic shells remain outside this result.
 
 ## Remaining research paths
 
