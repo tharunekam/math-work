@@ -78,17 +78,40 @@ def separate(model,bank,k):
         out.append(row);seen.add(j)
         if len(out)>=k:break
     return out
+def independent_check(send,base,bank,timeout_ms,engine):
+    try:
+        z=Z()
+        z("(set-logic QF_NRA)"+"".join(base)+"".join(mask_clause(I,j) for I,j in sorted(bank)))
+        strategy="smt" if engine=="smt" else "qfnra-nlsat"
+        status=z(f"(set-option :timeout {timeout_ms})(check-sat-using (try-for {strategy} {timeout_ms}))")
+        if status=="sat":
+            w,raw=z.model()
+            send.send({"answer":status,"model":raw,"weights":[str(x) for x in w]})
+        elif status=="unknown":send.send({"answer":status,"reason":z("(get-info :reason-unknown)")})
+        else:send.send({"answer":status})
+    except Exception as ex:send.send({"answer":"error","reason":repr(ex)})
+    finally:send.close()
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--rounds",type=int,default=4);ap.add_argument("--timeout",type=int,default=15000);ap.add_argument("--batch",type=int,default=4);ap.add_argument("--density",action="store_true");args=ap.parse_args()
-    z=Z();base=init(args.density);z(f"(set-logic QF_NRA)(set-option :timeout {args.timeout})"+"".join(base));bank=set();report={"purpose":"iterative necessary clauses, never a SAT counterexample to full H1","density_included":args.density,"global_residual_base_rows":len(base)-16,"timeout_per_check_ms":args.timeout,"checks":[]}
+    import multiprocessing as mp
+    ap=argparse.ArgumentParser();ap.add_argument("--rounds",type=int,default=4);ap.add_argument("--timeout",type=int,default=15000);ap.add_argument("--batch",type=int,default=4);ap.add_argument("--density",action="store_true");ap.add_argument("--engine",choices=["smt","nlsat"],default="smt");args=ap.parse_args()
+    ctx=mp.get_context("fork");base=init(args.density);bank=set()
+    report={"purpose":"global necessary-clause search; a SAT partial bank is not a counterexample","density_included":args.density,"global_residual_base_rows":len(base)-16,"timeout_per_check_ms":args.timeout,"engine":args.engine,"checks":[]}
     for step in range(args.rounds):
-        t=time.monotonic();result=z("(check-sat)");row={"step":step,"prior_mask_pairs":len(bank),"answer":result,"elapsed_s":round(time.monotonic()-t,3)};report["checks"].append(row)
-        if result!="sat":
-            if result=="unknown":row["reason"]=z("(get-info :reason-unknown)")
+        rx,tx=ctx.Pipe(duplex=False);t=time.monotonic();proc=ctx.Process(target=independent_check,args=(tx,base,bank,args.timeout,args.engine));proc.start();tx.close()
+        if rx.poll(args.timeout/1000+4):
+            try:out=rx.recv()
+            except EOFError:out={"answer":"error","reason":"solver process terminated without a model"}
+        else:out={"answer":"unknown","reason":"external per-query wall-clock limit"}
+        proc.join(.15)
+        if proc.is_alive():proc.kill();proc.join(2)
+        rx.close()
+        row={"step":step,"prior_mask_pairs":len(bank),"elapsed_s":round(time.monotonic()-t,3),"answer":out["answer"]};report["checks"].append(row)
+        if out["answer"]!="sat":
+            if "reason" in out:row["reason"]=out["reason"]
             break
-        w,raw=z.model();row["model_for_separation"]=raw;adds=separate(w,bank,args.batch);row["added"]=[] 
+        w=[F(s) for s in out["weights"]];row["model_for_separation"]=out["model"];adds=separate(w,bank,args.batch);row["added"]=[]
         for score,I,j,a,b in adds:
-            bank.add((I,j));z(mask_clause(I,j));row["added"].append({"mask":I,"pivot":j,"approx_Q":a,"approx_Q_complement":b})
+            bank.add((I,j));row["added"].append({"mask":I,"pivot":j,"approx_Q":a,"approx_Q_complement":b})
         if not adds:break
     report["inserted_pairs"]=sorted(bank);report["target_verified"]=False
     print(json.dumps(report,indent=2))

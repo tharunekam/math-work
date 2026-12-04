@@ -5530,11 +5530,669 @@ theorem H1_of_residual (hr : Residual) : H1 := by
 
 end MathFleetCanonicalVega
 
+namespace MathFleetC5Clip
+
+theorem mean10_four_terms (a b c d : V → Bool → ℝ) (x y z : ℝ) :
+    mean10 (fun i k => a i k - x * b i k + y * c i k + z * d i k) =
+      mean10 a - x * mean10 b + y * mean10 c + z * mean10 d := by
+  unfold mean10
+  simp only [sum_fin5]
+  ring
+
+theorem literal_ten_sparse (y : V → ℝ) (e tau : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) (he : 0 ≤ e) (ht : 0 ≤ tau)
+    (hregion : e + tau ≤ 1 / 20) (hymin : ∀ i, 9 / 50 ≤ y i)
+    (z zp t cost : V → Bool → ℝ)
+    (hz0 : ∀ i b, 0 ≤ z i b) (hzle : ∀ i b, z i b ≤ e)
+    (ht0 : ∀ i b, 0 ≤ t i b)
+    (hmeanZ : 3 * e / 5 ≤ mean10 z) (hmeanP : mean10 zp ≤ e / 5)
+    (hmeanT : mean10 t = 2 * tau / 5)
+    (hcost : ∀ i b, cost i b ≤
+      2 * (1 / 2 - pairMass y i) * endpointMass y i b -
+      2 * z i b * endpointMass y i b + 2 * t i b * z i b +
+      (7 / 25) * zp i b + (z i b) ^ 2) :
+    ∃ i b, cost i b ≤ 1 / 25 := by
+  let base : V → Bool → ℝ := fun i b =>
+    2 * (1 / 2 - pairMass y i) * endpointMass y i b
+  have hpnt (i : V) (b : Bool) : cost i b ≤
+      base i b - (9 / 25 - e) * z i b +
+        (7 / 25) * zp i b + (2 * e) * t i b := by
+    have hmin : 9 / 50 ≤ endpointMass y i b := by
+      cases b
+      · exact hymin (i + 2)
+      · exact hymin i
+    have h1 := mul_le_mul_of_nonneg_left hmin (hz0 i b)
+    have h2 := mul_le_mul_of_nonneg_left (hzle i b) (ht0 i b)
+    have h3 := mul_le_mul_of_nonneg_left (hzle i b) (hz0 i b)
+    dsimp only [base]
+    nlinarith only [hcost i b, h1, h2, h3]
+  have hm := mean10_mono cost _ hpnt
+  rw [mean10_four_terms, hmeanT] at hm
+  have hb : mean10 base =
+      1 / 25 + 3 * e / 25 - (∑ i, (pairSlack y i) ^ 2) / 5 :=
+    ten_base_mean y e hsum
+  rw [hb] at hm
+  have hss : 0 ≤ ∑ i, (pairSlack y i) ^ 2 :=
+    Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  have hc : 0 ≤ (9 : ℝ) / 25 - e := by linarith only [ht, hregion]
+  have hz := mul_le_mul_of_nonneg_left hmeanZ hc
+  have hreg := mul_le_mul_of_nonneg_left hregion he
+  apply exists_ten_cost_le cost
+  nlinarith only [hm, hz, hmeanP, hreg, hss, sq_nonneg e]
+
+end MathFleetC5Clip
+
+namespace MathFleetC5Incidence
+
+noncomputable section
+open scoped BigOperators
+variable {W : Type*} [Fintype W] [DecidableEq W]
+variable (R : W → W → Prop) [DecidableRel R] (c : C → W)
+
+def fullExtra (k : K) : Finset W :=
+  (extraTwins R c).filter (fun v => v ∈ fullClass R c k)
+
+theorem full_extra_count {v : W} (hv : v ∈ extraTwins R c) :
+    (Finset.univ.filter (fun k : K => v ∈ fullClass R c k)).card = 4 := by
+  obtain ⟨j,hj⟩ := (Finset.mem_filter.mp hv).2.1
+  have heq : Finset.univ.filter (fun k : K => v ∈ fullClass R c k) =
+      Finset.univ.filter (fun k : K => j ∈ full k) := by
+    ext k
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · intro h
+      obtain ⟨i, hi, hvi⟩ := fullClass_index R c h
+      have hij : i = j := pat_injective i j
+        (((twin_mem R c).mp hvi).symm.trans ((twin_mem R c).mp hj))
+      exact hij ▸ hi
+    · intro h
+      rcases Finset.mem_insert.mp h with h | h
+      · exact Finset.mem_union_left _ (h ▸ hj)
+      · have hj' : j = k.1 + 2 := Finset.mem_singleton.mp h
+        exact Finset.mem_union_right _ (hj' ▸ hj)
+  rw [heq, literal_full_count]
+
+theorem full_extra_mean (w : W → ℝ) :
+    MathFleetC5Clip.mean10 (fun i b => ∑ v ∈ fullExtra R c (i,b), w v) =
+      2 * (∑ v ∈ extraTwins R c, w v) / 5 := by
+  classical
+  have h := weighted_assignment_count (extraTwins R c) w
+    (fun v k => v ∈ fullClass R c k)
+  have heq : (∑ v ∈ extraTwins R c,
+      ((Finset.univ.filter (fun k : K => v ∈ fullClass R c k)).card : ℝ) * w v) =
+      4 * ∑ v ∈ extraTwins R c, w v := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro v hv
+    rw [full_extra_count R c hv]
+    norm_num
+  rw [heq, assignment_sum_as_ten] at h
+  unfold MathFleetC5Clip.mean10 fullExtra
+  simp only [Finset.sum_filter]
+  linarith only [h]
+
+theorem bad_to_full_extra_mass
+    (hcycle : ∀ i j : C, R (c i) (c j) ↔ cycAdj i j)
+    (w : W → ℝ) (hw : ∀ v, 0 ≤ w v)
+    {k : K} {b : W} (hb : b ∈ badChosen R c k) :
+    (∑ x ∈ fullClass R c k, if R b x then w x else 0) ≤
+      ∑ x ∈ fullExtra R c k, w x := by
+  rw [← Finset.sum_filter]
+  apply Finset.sum_le_sum_of_subset_of_nonneg _ (fun v _ _ => hw v)
+  intro v hv
+  exact Finset.mem_filter.mpr
+    ⟨bad_to_full_subset_extra R c hcycle hb hv, (Finset.mem_filter.mp hv).1⟩
+
+end
+end MathFleetC5Incidence
+
+namespace MathFleetC5Incidence
+noncomputable section
+open scoped BigOperators
+
+theorem literal_cycle_sparse_mask {W : Type} [Fintype W] [DecidableEq W]
+    (G : SimpleGraph W) [DecidableRel G.Adj] (c : C → W)
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (hcycle : ∀ i j : C, G.Adj (c i) (c j) ↔ cycAdj i j)
+    (w : W → ℝ) (hw : ∀ v, 0 ≤ w v) (hsum : (∑ v, w v) = 1)
+    (hind : ∀ T : Finset W, (∀ x ∈ T, ∀ y ∈ T, ¬ G.Adj x y) →
+      (∑ v ∈ T, w v) ≤ 2 / 5)
+    (hliteral : ∀ i, 9 / 50 ≤ w (c i))
+    (houtside : (∑ v ∈ (literalSet c)ᶜ, w v) ≤ 1 / 20) :
+    ∃ (I : Finset W) (j : W), j ∉ I ∧
+      (∑ v ∈ I, w v) ≤ 1 / 2 ∧ 1 / 2 - (∑ v ∈ I, w v) ≤ w j ∧
+      let f := fun v => if v ∈ I then w v else if v = j then
+        1 / 2 - (∑ u ∈ I, w u) else 0
+      25 * (∑ x : W, ∑ u : W, if G.Adj x u then f x * f u else 0) ≤ 1 := by
+  let y : C → ℝ := fun i => ∑ v ∈ twin G.Adj c i, w v
+  let e : ℝ := ∑ v ∈ bad G.Adj c, w v
+  let tau : ℝ := ∑ v ∈ extraTwins G.Adj c, w v
+  let t : C → Bool → ℝ := fun i b => ∑ v ∈ fullExtra G.Adj c (i,b), w v
+  let F : K → Finset W := fullClass G.Adj c
+  let B : K → Finset W := badChosen G.Adj c
+  let Mask : K → Finset W := fun k => F k ∪ B k
+  let p : K → W := fun k => c (pivot k)
+  let z : C → Bool → ℝ := fun i b => ∑ v ∈ B (i,b), w v
+  let zp : C → Bool → ℝ := fun i b => ∑ v ∈ badChosenPivot G.Adj c (i,b), w v
+  let r : C → Bool → ℝ := fun i b => 1 / 2 - MathFleetC5Clip.pairMass y i - z i b
+  let f : C → Bool → W → ℝ := fun i b v =>
+    if v ∈ Mask (i,b) then w v else if v = p (i,b) then r i b else 0
+  let cost : C → Bool → ℝ := fun i b =>
+    ∑ x : W, ∑ v : W, if G.Adj x v then f i b x * f i b v else 0
+  have hsym : ∀ x y, G.Adj x y → G.Adj y x := fun _ _ h => h.symm
+  have he : 0 ≤ e := Finset.sum_nonneg (fun v _ => hw v)
+  have ht : 0 ≤ tau := Finset.sum_nonneg (fun v _ => hw v)
+  have hregion : e + tau ≤ 1 / 20 := by
+    have hd : Disjoint (bad G.Adj c) (extraTwins G.Adj c) := by
+      apply Finset.disjoint_left.mpr
+      intro v hb ht'
+      obtain ⟨i,hi⟩ := (Finset.mem_filter.mp ht').2.1
+      exact (bad_mem G.Adj c).mp hb i ((twin_mem G.Adj c).mp hi)
+    have hsub : bad G.Adj c ∪ extraTwins G.Adj c ⊆ (literalSet c)ᶜ := by
+      intro v hv
+      apply Finset.mem_compl.mpr
+      rcases Finset.mem_union.mp hv with hb | htw
+      · intro h
+        obtain ⟨i,_,hi⟩ := Finset.mem_image.mp h
+        subst v
+        exact (bad_mem G.Adj c).mp hb i
+          ((twin_mem G.Adj c).mp (literal_mem_twin G.Adj c hcycle i))
+      · exact (Finset.mem_filter.mp htw).2.2
+    have hh := Finset.sum_le_sum_of_subset_of_nonneg (f := w) hsub (fun v _ _ => hw v)
+    rw [Finset.sum_union hd] at hh
+    exact le_trans hh houtside
+  have hymin (i : C) : 9 / 50 ≤ y i := by
+    have h := Finset.single_le_sum (fun x _ => hw x) (literal_mem_twin G.Adj c hcycle i)
+    exact le_trans (hliteral i) h
+  have ht0 (i : C) (b : Bool) : 0 ≤ t i b := Finset.sum_nonneg (fun v _ => hw v)
+  have hmeanT : MathFleetC5Clip.mean10 t = 2 * tau / 5 := full_extra_mean G.Adj c w
+  have hy : (∑ i, y i) = 1 - e := class_partition_mass G.Adj c w hsum
+  have hpair : ∀ i : C, y i + y (i + 2) ≤ 2 / 5 := by
+    intro i
+    have h := hind (F (i,false)) (fullClass_independent G.Adj c hsym hTF (i,false))
+    change (∑ v ∈ fullClass G.Adj c (i,false), w v) ≤ 2 / 5 at h
+    rw [full_mass] at h
+    exact h
+  have hdis (k : K) : Disjoint (F k) (B k) := full_chosen_disjoint G.Adj c k
+  have hm (i : C) (b : Bool) :
+      (∑ v ∈ Mask (i,b), w v) = MathFleetC5Clip.pairMass y i + z i b := by
+    change (∑ v ∈ F (i,b) ∪ B (i,b), w v) = _
+    rw [Finset.sum_union (hdis (i,b))]
+    change (∑ v ∈ fullClass G.Adj c (i,b), w v) + z i b = _
+    rw [full_mass] <;> rfl
+  have hz0 (i : C) (b : Bool) : 0 ≤ z i b := Finset.sum_nonneg (fun v _ => hw v)
+  have hzle (i : C) (b : Bool) : z i b ≤ e := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun v _ _ => hw v)
+  have hzp0 (i : C) (b : Bool) : 0 ≤ zp i b := Finset.sum_nonneg (fun v _ => hw v)
+  have hrmax (i : C) (b : Bool) : r i b ≤ 7 / 50 := by
+    dsimp only [r, MathFleetC5Clip.pairMass]
+    linarith only [hymin i, hymin (i + 2), hz0 i b]
+  have hfeas (i : C) (b : Bool) : 0 ≤ r i b ∧ r i b ≤ w (p (i,b)) := by
+    constructor
+    · dsimp only [r, MathFleetC5Clip.pairMass]
+      linarith only [hpair i, hzle i b, hregion, ht]
+    · change r i b ≤ w (c (pivot (i,b)))
+      linarith only [hrmax i b, hliteral (pivot (i,b))]
+  have hmeanZ : 3 * e / 5 ≤ MathFleetC5Clip.mean10 z :=
+    bad_chosen_mass_mean G.Adj c hsym hTF hcycle w hw
+  have hmeanP : MathFleetC5Clip.mean10 zp ≤ e / 5 :=
+    bad_chosen_pivot_mass_mean G.Adj c hsym hTF hcycle w hw
+  have hcost (i : C) (b : Bool) : cost i b ≤
+      2 * (1 / 2 - MathFleetC5Clip.pairMass y i) * MathFleetC5Clip.endpointMass y i b -
+        2 * z i b * MathFleetC5Clip.endpointMass y i b + 2 * t i b * z i b +
+        (7 / 25) * zp i b + (z i b) ^ 2 := by
+    have hyend : y (endpoint (i,b)) = MathFleetC5Clip.endpointMass y i b := by
+      cases b <;> rfl
+    have hE := MathFleetC5Energy.restricted_energy_bound G w (F (i,b)) (B (i,b))
+      (p (i,b)) (r i b) (y (endpoint (i,b))) (t i b) (z i b) (zp i b)
+      hw (hfeas i b).1 (fun _ hx => Finset.disjoint_left.mp (hdis (i,b)) hx)
+      (pivot_not_fullClass G.Adj c hcycle (i,b)) (pivot_not_badChosen G.Adj c hcycle (i,b))
+      (fullClass_independent G.Adj c hsym hTF (i,b)) rfl
+      (fun _ hb => bad_to_full_extra_mass G.Adj c hcycle w hw hb)
+      (pivot_to_full_mass_le G.Adj c hsym w hw (i,b))
+      (le_of_eq (pivot_to_bad_mass_eq G.Adj c hsym w (i,b)))
+    change cost i b ≤ 2 * r i b * y (endpoint (i,b)) +
+      2 * t i b * z i b + 2 * r i b * zp i b + (z i b)^2 at hE
+    rw [hyend] at hE
+    have hbnd := mul_le_mul_of_nonneg_right (hrmax i b) (hzp0 i b)
+    dsimp only [r] at hE hbnd
+    nlinarith only [hE, hbnd]
+  obtain ⟨i,b,hcost'⟩ := MathFleetC5Clip.literal_ten_sparse y e tau hy he ht
+    hregion hymin z zp t cost hz0 hzle ht0 hmeanZ hmeanP hmeanT hcost
+  have hnot : p (i,b) ∉ Mask (i,b) := by
+    exact fun hx => (Finset.mem_union.mp hx).elim
+      (pivot_not_fullClass G.Adj c hcycle (i,b)) (pivot_not_badChosen G.Adj c hcycle (i,b))
+  have hrid : 1 / 2 - (∑ v ∈ Mask (i,b), w v) = r i b := by
+    rw [hm]
+    dsimp only [r]
+    ring
+  refine ⟨Mask (i,b), p (i,b), hnot, ?_, ?_, ?_⟩
+  · have hn := (hfeas i b).1
+    linarith only [hrid, hn]
+  · rw [hrid]
+    exact (hfeas i b).2
+  · dsimp only
+    rw [hrid]
+    change 25 * cost i b ≤ 1
+    linarith only [hcost']
+
+end
+end MathFleetC5Incidence
+
+namespace MathFleetVegaLift
+
+open MathFleetVegaStructure
+open scoped BigOperators
+
+noncomputable def lower (v : V) : ℝ :=
+  match v with
+  | Sum.inl j => match j.val with
+    | 0 => 0
+    | 1 => 5
+    | 2 => 5
+    | 3 => 5
+    | 4 => 5
+    | 5 => 129
+    | 6 => 5
+    | _ => 5
+  | Sum.inr j => match j.val with
+    | 0 => 161
+    | 1 => 161
+    | 2 => 21
+    | 3 => 27
+    | 4 => 161
+    | 5 => 155
+    | 6 => 0
+    | _ => 0
+
+noncomputable def upper (v : V) : ℝ :=
+  match v with
+  | Sum.inl j => match j.val with
+    | 0 => 16
+    | 1 => 26
+    | 2 => 26
+    | 3 => 26
+    | 4 => 26
+    | 5 => 150
+    | 6 => 26
+    | _ => 26
+  | Sum.inr j => match j.val with
+    | 0 => 182
+    | 1 => 182
+    | 2 => 42
+    | 3 => 48
+    | 4 => 182
+    | 5 => 176
+    | 6 => 16
+    | _ => 16
+
+def mask0 : Finset V := {L 3, L 4, L 5, R 2, R 3, R 5, R 6}
+
+noncomputable def energy0 (u : V → ℝ) (t : ℝ) : ℝ :=
+  let residual := 500 * t - u (L 3) - u (L 4) - u (L 5) - u (R 2) - u (R 3) - u (R 5) - u (R 6)
+  2 * (residual * u (R 5) + residual * u (R 6) + u (R 2) * u (R 3) + u (R 2) * u (R 6))
+
+theorem mass0 (w : V → ℝ) : mass w mask0 = w (L 3) + w (L 4) + w (L 5) + w (R 2) + w (R 3) + w (R 5) + w (R 6) := by
+  norm_num [mass, mask0, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem graph_energy0 (w : V → ℝ) :
+    energy0 (fun v => 1000 * w v) 1 = 1000000 * Q (choose w mask0 (R 0)) := by
+  rw [Q_expansion]
+  simp only [choose, mass0]
+  norm_num [energy0, mask0, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+theorem feasible0 (w : V → ℝ)
+    (hb : ∀ v, lower v ≤ 1000 * w v ∧ 1000 * w v ≤ upper v) :
+    (R 0) ∉ mask0 ∧ mass w mask0 ≤ 1 / 2 ∧
+      1 / 2 - mass w mask0 ≤ w (R 0) := by
+  have h3 := hb (L 3)
+  have h4 := hb (L 4)
+  have h5 := hb (L 5)
+  have h10 := hb (R 2)
+  have h11 := hb (R 3)
+  have h13 := hb (R 5)
+  have h14 := hb (R 6)
+  have h8 := hb (R 0)
+  norm_num [lower, upper, L, R] at h3 h4 h5 h10 h11 h13 h14 h8
+  rw [mass0]
+  refine ⟨by decide, ?_, ?_⟩ <;> linarith only [h3.1, h3.2, h4.1, h4.2, h5.1, h5.2, h10.1, h10.2, h11.1, h11.2, h13.1, h13.2, h14.1, h14.2, h8.1, h8.2]
+
+def mask1 : Finset V := {L 5, L 6, L 7, R 0, R 2, R 3, R 7}
+
+noncomputable def energy1 (u : V → ℝ) (t : ℝ) : ℝ :=
+  let residual := 500 * t - u (L 5) - u (L 6) - u (L 7) - u (R 0) - u (R 2) - u (R 3) - u (R 7)
+  2 * (u (L 5) * residual + u (L 6) * u (R 2) + u (L 7) * u (R 2) + u (R 2) * u (R 3) + u (R 3) * residual + u (R 3) * u (R 7))
+
+theorem mass1 (w : V → ℝ) : mass w mask1 = w (L 5) + w (L 6) + w (L 7) + w (R 0) + w (R 2) + w (R 3) + w (R 7) := by
+  norm_num [mass, mask1, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem graph_energy1 (w : V → ℝ) :
+    energy1 (fun v => 1000 * w v) 1 = 1000000 * Q (choose w mask1 (R 4)) := by
+  rw [Q_expansion]
+  simp only [choose, mass1]
+  norm_num [energy1, mask1, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+theorem feasible1 (w : V → ℝ)
+    (hb : ∀ v, lower v ≤ 1000 * w v ∧ 1000 * w v ≤ upper v) :
+    (R 4) ∉ mask1 ∧ mass w mask1 ≤ 1 / 2 ∧
+      1 / 2 - mass w mask1 ≤ w (R 4) := by
+  have h5 := hb (L 5)
+  have h6 := hb (L 6)
+  have h7 := hb (L 7)
+  have h8 := hb (R 0)
+  have h10 := hb (R 2)
+  have h11 := hb (R 3)
+  have h15 := hb (R 7)
+  have h12 := hb (R 4)
+  norm_num [lower, upper, L, R] at h5 h6 h7 h8 h10 h11 h15 h12
+  rw [mass1]
+  refine ⟨by decide, ?_, ?_⟩ <;> linarith only [h5.1, h5.2, h6.1, h6.2, h7.1, h7.2, h8.1, h8.2, h10.1, h10.2, h11.1, h11.2, h15.1, h15.2, h12.1, h12.2]
+
+def mask2 : Finset V := {L 0, L 1, L 2, R 1, R 3, R 5, R 6}
+
+noncomputable def energy2 (u : V → ℝ) (t : ℝ) : ℝ :=
+  let residual := 500 * t - u (L 0) - u (L 1) - u (L 2) - u (R 1) - u (R 3) - u (R 5) - u (R 6)
+  2 * (u (L 0) * u (R 3) + u (L 1) * u (R 3) + u (L 2) * u (R 3) + u (R 3) * residual + residual * u (R 5) + residual * u (R 6))
+
+theorem mass2 (w : V → ℝ) : mass w mask2 = w (L 0) + w (L 1) + w (L 2) + w (R 1) + w (R 3) + w (R 5) + w (R 6) := by
+  norm_num [mass, mask2, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem graph_energy2 (w : V → ℝ) :
+    energy2 (fun v => 1000 * w v) 1 = 1000000 * Q (choose w mask2 (R 4)) := by
+  rw [Q_expansion]
+  simp only [choose, mass2]
+  norm_num [energy2, mask2, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+theorem feasible2 (w : V → ℝ)
+    (hb : ∀ v, lower v ≤ 1000 * w v ∧ 1000 * w v ≤ upper v) :
+    (R 4) ∉ mask2 ∧ mass w mask2 ≤ 1 / 2 ∧
+      1 / 2 - mass w mask2 ≤ w (R 4) := by
+  have h0 := hb (L 0)
+  have h1 := hb (L 1)
+  have h2 := hb (L 2)
+  have h9 := hb (R 1)
+  have h11 := hb (R 3)
+  have h13 := hb (R 5)
+  have h14 := hb (R 6)
+  have h12 := hb (R 4)
+  norm_num [lower, upper, L, R] at h0 h1 h2 h9 h11 h13 h14 h12
+  rw [mass2]
+  refine ⟨by decide, ?_, ?_⟩ <;> linarith only [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2, h9.1, h9.2, h11.1, h11.2, h13.1, h13.2, h14.1, h14.2, h12.1, h12.2]
+
+noncomputable def row (p : V → ℝ) (t : ℝ) (v : V) : ℝ :=
+  lower v * t + 155 * p v
+
+noncomputable def combined (p : V → ℝ) (t : ℝ) : ℝ :=
+  28 * (40000 * t ^ 2 - energy0 (row p t) t) +
+  43 * (40000 * t ^ 2 - energy1 (row p t) t) +
+  28 * (40000 * t ^ 2 - energy2 (row p t) t) +
+  8718 * t * (155 * p (R 4) - 21 * t) +
+  2496 * (155 * p (R 2) - 21 * t) * p (L 6) +
+  2496 * (155 * p (R 2) - 21 * t) * p (L 7) +
+  7260 * (155 * p (R 4) - 21 * t) * p (R 5) +
+  8830 * (155 * p (R 4) - 21 * t) * p (R 6) +
+  6360 * (155 * p (R 5) - 21 * t) * p (L 6) +
+  6360 * (155 * p (R 5) - 21 * t) * p (L 7) +
+  3540 * (155 * p (R 5) - 21 * t) * p (R 0) +
+  7932 * (155 * p (R 6) - 16 * t) * p (L 6) +
+  7932 * (155 * p (R 6) - 16 * t) * p (L 7) +
+  5110 * (155 * p (R 6) - 16 * t) * p (R 0) +
+  4860 * (155 * p (R 7) - 16 * t) * p (R 5) +
+  6430 * (155 * p (R 7) - 16 * t) * p (R 6)
+
+noncomputable def remainder (p : V → ℝ) : ℝ :=
+  p (L 0) * (96415 * p (L 0) + 192830 * p (L 1) + 192830 * p (L 2) + 192830 * p (L 3) + 192830 * p (L 4) + 246150 * p (L 5) + 334092 * p (L 6) + 334092 * p (L 7) + 770810 * p (R 0) + 427190 * p (R 1) + 1544740 * p (R 2) + 940 * p (R 3) + 198720 * p (R 4) + 240370 * p (R 5) + 567000 * p (R 7)) +
+  p (L 1) * (96415 * p (L 1) + 192830 * p (L 2) + 192830 * p (L 3) + 192830 * p (L 4) + 246150 * p (L 5) + 334092 * p (L 6) + 334092 * p (L 7) + 770810 * p (R 0) + 427190 * p (R 1) + 1544740 * p (R 2) + 940 * p (R 3) + 198720 * p (R 4) + 240370 * p (R 5) + 567000 * p (R 7)) +
+  p (L 2) * (96415 * p (L 2) + 192830 * p (L 3) + 192830 * p (L 4) + 246150 * p (L 5) + 334092 * p (L 6) + 334092 * p (L 7) + 770810 * p (R 0) + 427190 * p (R 1) + 1544740 * p (R 2) + 940 * p (R 3) + 198720 * p (R 4) + 240370 * p (R 5) + 567000 * p (R 7)) +
+  p (L 3) * (96415 * p (L 3) + 192830 * p (L 4) + 246150 * p (L 5) + 334092 * p (L 6) + 334092 * p (L 7) + 770810 * p (R 0) + 427190 * p (R 1) + 1544740 * p (R 2) + 940 * p (R 3) + 198720 * p (R 4) + 240370 * p (R 5) + 567000 * p (R 7)) +
+  p (L 4) * (96415 * p (L 4) + 246150 * p (L 5) + 334092 * p (L 6) + 334092 * p (L 7) + 770810 * p (R 0) + 427190 * p (R 1) + 1544740 * p (R 2) + 940 * p (R 3) + 198720 * p (R 4) + 240370 * p (R 5) + 567000 * p (R 7)) +
+  p (L 5) * (2215885 * p (L 5) + 2453562 * p (L 6) + 2453562 * p (L 7) + 2890280 * p (R 0) + 480510 * p (R 1) + 3664210 * p (R 2) + 4186560 * p (R 3) + 252040 * p (R 4) + 293690 * p (R 5) + 53320 * p (R 6) + 2686470 * p (R 7)) +
+  p (L 6) * (237677 * p (L 6) + 475354 * p (L 7) + 912072 * p (R 0) + 568452 * p (R 1) + 6732 * p (R 2) + 2208352 * p (R 3) + 339982 * p (R 4) + 22032 * p (R 5) + 25322 * p (R 6) + 708262 * p (R 7)) +
+  p (L 7) * (237677 * p (L 7) + 912072 * p (R 0) + 568452 * p (R 1) + 6732 * p (R 2) + 2208352 * p (R 3) + 339982 * p (R 4) + 22032 * p (R 5) + 25322 * p (R 6) + 708262 * p (R 7)) +
+  p (R 0) * (674395 * p (R 0) + 1005170 * p (R 1) + 2122720 * p (R 2) + 2645070 * p (R 3) + 776700 * p (R 4) + 21650 * p (R 5) + 24630 * p (R 6) + 1144980 * p (R 7)) +
+  p (R 1) * (330775 * p (R 1) + 1779100 * p (R 2) + 1580700 * p (R 3) + 433080 * p (R 4) + 474730 * p (R 5) + 234360 * p (R 6) + 801360 * p (R 7)) +
+  p (R 2) * (1448325 * p (R 2) + 7450 * p (R 3) + 1550630 * p (R 4) + 1592280 * p (R 5) + 6510 * p (R 6) + 1918910 * p (R 7)) +
+  p (R 3) * (3316075 * p (R 3) + 6830 * p (R 4) + 2739280 * p (R 5) + 2498910 * p (R 6) + 375110 * p (R 7)) +
+  p (R 4) * (102305 * p (R 4) + 26160 * p (R 5) + 29140 * p (R 6) + 572890 * p (R 7)) +
+  p (R 5) * (1489355 * p (R 5) + 2738340 * p (R 6) + 22440 * p (R 7)) +
+  p (R 6) * (1248985 * p (R 6) + 25420 * p (R 7)) +
+  p (R 7) * (470585 * p (R 7))
+
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 8000000 in
+theorem remainder_nonnegative (p : V → ℝ) (hp : ∀ v, 0 ≤ p v) :
+    0 ≤ remainder p := by
+  have h0 := hp (L 0)
+  have h1 := hp (L 1)
+  have h2 := hp (L 2)
+  have h3 := hp (L 3)
+  have h4 := hp (L 4)
+  have h5 := hp (L 5)
+  have h6 := hp (L 6)
+  have h7 := hp (L 7)
+  have h8 := hp (R 0)
+  have h9 := hp (R 1)
+  have h10 := hp (R 2)
+  have h11 := hp (R 3)
+  have h12 := hp (R 4)
+  have h13 := hp (R 5)
+  have h14 := hp (R 6)
+  have h15 := hp (R 7)
+  unfold remainder
+  positivity
+
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 16000000 in
+theorem moment_identity (p : V → ℝ) :
+    combined p (∑ v, p v) = 3317 * (∑ v, p v) ^ 2 + remainder p := by
+  simp only [sum_V, combined, row, energy0, energy1, energy2, remainder]
+  norm_num [lower, L, R] <;> ring
+
+theorem one_small_energy (p : V → ℝ) (hp : ∀ v, 0 ≤ p v)
+    (hs : (∑ v, p v) = 1)
+    (hu : ∀ v, 155 * p v ≤ upper v - lower v) :
+    energy0 (row p 1) 1 < 40000 ∨
+      energy1 (row p 1) 1 < 40000 ∨ energy2 (row p 1) 1 < 40000 := by
+  by_contra! hh
+  obtain ⟨h0, h1, h2⟩ := hh
+  have hc := moment_identity p
+  rw [hs] at hc
+  have hr := remainder_nonnegative p hp
+  have hb : (3317 : ℝ) ≤ combined p 1 := by nlinarith only [hc, hr]
+  have hmarg : 155 * p (R 4) - 21 ≤ 0 := by
+    have h := hu (R 4)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt0 : (155 * p (R 2) - 21) * p (L 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 6))
+    have h := hu (R 2)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt1 : (155 * p (R 2) - 21) * p (L 7) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 7))
+    have h := hu (R 2)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt2 : (155 * p (R 4) - 21) * p (R 5) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 5))
+    have h := hu (R 4)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt3 : (155 * p (R 4) - 21) * p (R 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 6))
+    have h := hu (R 4)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt4 : (155 * p (R 5) - 21) * p (L 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 6))
+    have h := hu (R 5)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt5 : (155 * p (R 5) - 21) * p (L 7) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 7))
+    have h := hu (R 5)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt6 : (155 * p (R 5) - 21) * p (R 0) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 0))
+    have h := hu (R 5)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt7 : (155 * p (R 6) - 16) * p (L 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 6))
+    have h := hu (R 6)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt8 : (155 * p (R 6) - 16) * p (L 7) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 7))
+    have h := hu (R 6)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt9 : (155 * p (R 6) - 16) * p (R 0) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 0))
+    have h := hu (R 6)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt10 : (155 * p (R 7) - 16) * p (R 5) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 5))
+    have h := hu (R 7)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  have rlt11 : (155 * p (R 7) - 16) * p (R 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 6))
+    have h := hu (R 7)
+    norm_num [upper, lower, L, R] at h
+    linarith only [h]
+  unfold combined at hb
+  nlinarith only [hb, h0, h1, h2, hmarg, rlt0, rlt1, rlt2, rlt3, rlt4, rlt5, rlt6, rlt7, rlt8, rlt9, rlt10, rlt11]
+
+theorem three_mask_sparse (w : V → ℝ) (hsum : (∑ v, w v) = 1)
+    (hb : ∀ v, lower v ≤ 1000 * w v ∧ 1000 * w v ≤ upper v) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧ mass w I ≤ 1 / 2 ∧
+      1 / 2 - mass w I ≤ w j ∧ 25 * Q (choose w I j) < 1 := by
+  let p : V → ℝ := fun v => (1000 * w v - lower v) / 155
+  have hp (v : V) : 0 ≤ p v := div_nonneg (sub_nonneg.mpr (hb v).1) (by norm_num)
+  have hu (v : V) : 155 * p v ≤ upper v - lower v := by
+    dsimp only [p]
+    linarith only [(hb v).2]
+  have hs : (∑ v, p v) = 1 := by
+    rw [sum_V] at hsum ⊢
+    dsimp only [p]
+    norm_num [lower, L, R]
+    linarith only [hsum]
+  have heq : row p 1 = fun v => 1000 * w v := by
+    funext v
+    dsimp only [row, p]
+    ring
+  have hh := one_small_energy p hp hs hu
+  rw [heq] at hh
+  rcases hh with h | h | h
+  · obtain ⟨hj, hm, hr⟩ := feasible0 w hb
+    refine ⟨mask0, (R 0), hj, hm, hr, ?_⟩
+    rw [graph_energy0] at h
+    linarith only [h]
+  · obtain ⟨hj, hm, hr⟩ := feasible1 w hb
+    refine ⟨mask1, (R 4), hj, hm, hr, ?_⟩
+    rw [graph_energy1] at h
+    linarith only [h]
+  · obtain ⟨hj, hm, hr⟩ := feasible2 w hb
+    refine ⟨mask2, (R 4), hj, hm, hr, ?_⟩
+    rw [graph_energy2] at h
+    linarith only [h]
+
+end MathFleetVegaLift
+
+namespace MathFleetCanonicalVega
+
+open scoped Classical
+
+def Remaining : Prop :=
+  let V := Fin 8 ⊕ Fin 8
+  let adj : V → V → Prop := fun x y =>
+    match x, y with
+    | Sum.inl p, Sum.inl q =>
+      3 ≤ (q.val + 8 - p.val) % 8 ∧ (q.val + 8 - p.val) % 8 ≤ 5
+    | Sum.inl p, Sum.inr t | Sum.inr t, Sum.inl p =>
+      ((t.val = 0 ∨ t.val = 3) ∧ p.val < 3) ∨
+      ((t.val = 4 ∨ t.val = 1) ∧ 3 ≤ p.val ∧ p.val < 6) ∨
+      ((t.val = 2 ∨ t.val = 5) ∧ 6 ≤ p.val)
+    | Sum.inr t₁, Sum.inr t₂ =>
+      (t₁.val < 6 ∧ t₂.val < 6 ∧ ((t₁.val + 1) % 6 = t₂.val ∨ (t₂.val + 1) % 6 = t₁.val)) ∨
+      (t₁.val = 6 ∧ (t₂.val = 0 ∨ t₂.val = 4 ∨ t₂.val = 2 ∨ t₂.val = 7)) ∨
+      (t₂.val = 6 ∧ (t₁.val = 0 ∨ t₁.val = 4 ∨ t₁.val = 2 ∨ t₁.val = 7)) ∨
+      (t₁.val = 7 ∧ (t₂.val = 3 ∨ t₂.val = 1 ∨ t₂.val = 5 ∨ t₂.val = 6)) ∨
+      (t₂.val = 7 ∧ (t₁.val = 3 ∨ t₁.val = 1 ∨ t₁.val = 5 ∨ t₁.val = 6))
+  let Q : (V → ℝ) → ℝ := fun f =>
+    ∑ x, ∑ y, if adj x y then f x * f y else 0
+  let choose : (V → ℝ) → Finset V → V → (V → ℝ) :=
+    fun w I j z => if z ∈ I then w z else if z = j then 1 / 2 - ∑ x ∈ I, w x else 0
+  ∀ w : V → ℝ,
+    (∀ z, 0 ≤ w z) → (∑ z, w z) = 1 →
+    0 < w (Sum.inr 0) + w (Sum.inr 1) →
+    0 < w (Sum.inr 3) + w (Sum.inr 4) →
+    0 < w (Sum.inr 1) + w (Sum.inr 6) →
+    0 < w (Sum.inr 4) + w (Sum.inr 7) →
+    w (Sum.inr 0) + w (Sum.inr 2) + w (Sum.inr 4) + w (Sum.inr 7) ≤
+      w (Sum.inr 1) + w (Sum.inr 3) + w (Sum.inr 5) + w (Sum.inr 6) →
+    4 < 25 * Q w →
+    (∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ adj x y) → (∑ z ∈ I, w z) < 2 / 5) →
+    (∀ (I : Finset V) (j : V), j ∉ I →
+      (∑ z ∈ I, w z) ≤ 1 / 2 → 1 / 2 - (∑ z ∈ I, w z) ≤ w j →
+      2 < 25 * (Q (choose w I j) + Q (fun z => w z - choose w I j z))) →
+    ((∑ p : Fin 8, w (Sum.inl p)) ≤ 1 / 2) →
+    (¬ ∀ v : V, MathFleetVegaStructure.degree w v ≤ 13601 / 40000) →
+    (∀ v : V, w v < 17 / 80) →
+    (∀ c : Fin 5 → V, (∀ i j, graph.Adj (c i) (c j) ↔ MathFleetC5Incidence.cycAdj i j) →
+      2 / 5 < 13 * (∑ v ∈ MathFleetC5Incidence.bad graph.Adj c, w v) +
+        6 * (∑ v ∈ MathFleetC5Incidence.extraTwins graph.Adj c, w v)) →
+    (¬ ∃ c : Fin 5 → V, (∀ i j, graph.Adj (c i) (c j) ↔ MathFleetC5Incidence.cycAdj i j) ∧
+      (∀ i, 9 / 50 ≤ w (c i)) ∧ (∑ v ∈ (MathFleetC5Incidence.literalSet c)ᶜ, w v) ≤ 1 / 20) →
+    (¬ ∀ v, MathFleetVegaLift.lower v ≤ 1000 * w v ∧ 1000 * w v ≤ MathFleetVegaLift.upper v) →
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ z ∈ I, w z) ≤ 1 / 2 ∧ 1 / 2 - (∑ z ∈ I, w z) ≤ w j ∧
+      25 * Q (choose w I j) ≤ 1
+
+theorem H1_of_remaining (hr : Remaining) : H1 := by
+  apply H1_of_residual
+  unfold Residual
+  dsimp only
+  intro w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight hfar
+  have from_mask :
+      (∃ (I : Finset MathFleetVegaStructure.V) (j : MathFleetVegaStructure.V), j ∉ I ∧
+        MathFleetVegaStructure.mass w I ≤ 1 / 2 ∧ 1 / 2 - MathFleetVegaStructure.mass w I ≤ w j ∧
+        25 * MathFleetVegaStructure.Q (MathFleetVegaStructure.choose w I j) ≤ 1) →
+      ∃ (I : Finset MathFleetVegaStructure.V) (j : MathFleetVegaStructure.V), j ∉ I ∧
+        (∑ v ∈ I, w v) ≤ 1 / 2 ∧ 1 / 2 - (∑ v ∈ I, w v) ≤ w j ∧
+        25 * MathFleetVegaCap.Q (MathFleetVegaCap.choose w I j) ≤ 1 := by
+    rintro ⟨I,j,hj,hm,hc,hq⟩
+    exact ⟨I,j,hj,hm,hc, by rwa [shift_mask_energy]⟩
+  by_cases lit : ∃ c : Fin 5 → MathFleetVegaStructure.V,
+      (∀ i j, graph.Adj (c i) (c j) ↔ MathFleetC5Incidence.cycAdj i j) ∧
+      (∀ i, 9 / 50 ≤ w (c i)) ∧ (∑ v ∈ (MathFleetC5Incidence.literalSet c)ᶜ, w v) ≤ 1 / 20
+  · obtain ⟨c, hc, hwc, hout⟩ := lit
+    have hi : ∀ I : Finset MathFleetVegaStructure.V, (∀ x ∈ I, ∀ y ∈ I, ¬ graph.Adj x y) →
+        (∑ v ∈ I, w v) ≤ 2 / 5 := fun I hI => le_of_lt (hind I hI)
+    exact from_mask (MathFleetC5Incidence.literal_cycle_sparse_mask graph c
+      MathFleetVegaStructure.adj_triangle_free hc w hw hs hi hwc hout)
+  by_cases hbox : ∀ v, MathFleetVegaLift.lower v ≤ 1000 * w v ∧ 1000 * w v ≤ MathFleetVegaLift.upper v
+  · obtain ⟨I,j,hj,hm,he,hq⟩ := MathFleetVegaLift.three_mask_sparse w hs hbox
+    exact from_mask ⟨I,j,hj,hm,he,le_of_lt hq⟩
+  · exact hr w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight hfar lit hbox
+
+end MathFleetCanonicalVega
+
 /- Worker research proof: the remaining obligation is the mixed-weight region. -/
 theorem OMA.solution : OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1 := by
   change MathFleetCanonicalVega.H1
-  apply MathFleetCanonicalVega.H1_of_residual
-  unfold MathFleetCanonicalVega.Residual
+  apply MathFleetCanonicalVega.H1_of_remaining
+  unfold MathFleetCanonicalVega.Remaining
   dsimp only
-  intro w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar
+  intro w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar hlit hbox
   sorry
