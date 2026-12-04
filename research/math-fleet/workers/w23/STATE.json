@@ -2,8 +2,8 @@
   "worker": "w23",
   "worker_branch": "research/math-fleet/w23",
   "run_id": "w23-20261204t0615z-autonomous",
-  "updated_at": "2026-12-04 06:58:44 UTC",
-  "status": "CLEANUP_COMPLETION_PENDING",
+  "updated_at": "2026-12-04 07:06:03 UTC",
+  "status": "HOSTED_RUNTIME_VALIDATION",
   "target": null,
   "role": "cleanup",
   "upstream": "lefttosolve2/open-math-agents:main",
@@ -12,7 +12,7 @@
     "confirmed_merge_conflicts": 0,
     "ordinary_failed_runs": "Infrastructure shutdowns; exact repair owned by w15.",
     "stale_candidate_pr": 127922,
-    "local_checker": "Unavailable: filesystem exhausted; connector-based hosted verification being prepared.",
+    "local_checker": "Local filesystem exhaustion prevents commands. A read-only hosted exact-check workflow is being launched; no new Lean receipt exists yet.",
     "open_upstream_prs_by_owner_at_initial_audit": 70,
     "stale_pr_127922": "Closed without merge after archival; solved by others.",
     "erdos142": "Canonical operations revision333 is now blocked with no live lease; preserved duplicate-report and exact-source verification limits.",
@@ -24,18 +24,24 @@
     ],
     "new_proofs_completed": 0
   },
-  "next_action": "Complete the cleanup lease, verify live eligibility of the new Green14 p118 cases, and prepare the pinned hosted Lean checker.",
-  "task": "stale-owned-prs125277-125172-124928-reconciliation-20261204",
-  "claim_generation": 1,
-  "targets": [
-    "Erdos933.erdos_933.variants.mahler.R1.H1",
-    "Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown.R1.H2",
-    "Erdos710.erdos_710.variants.lower_bound.R1.H1"
-  ],
+  "next_action": "Run the reviewed infrastructure smoke on an existing accepted proof; finish exact Green14 deconfliction before claiming mathematical work.",
+  "task": null,
+  "claim_generation": null,
+  "targets": [],
   "continuation": {
     "scheduled": true,
     "cadence": "hourly",
     "purpose": "Resume substantive research, proof engineering, and reconciliation when no live overlapping lease exists.",
     "permanent_background_process": false
-  }
+  },
+  "completed_cleanup_tasks": [
+    {
+      "task": "upstream-pr127922-stale-reconciliation-20261204",
+      "registry_commit": "cb68949a74d2adc4d820025c843a1acc1d6b01d8"
+    },
+    {
+      "task": "stale-owned-prs125277-125172-124928-reconciliation-20261204",
+      "registry_commit": "d476a29bde5546e69b9a34224700b6c7466a0491"
+    }
+  ]
 }

@@ -1,0 +1,178 @@
+name: Math fleet w23 exact official checker
+on:
+  push:
+    branches: [research/math-fleet/w23]
+    paths:
+      - .github/workflows/math-fleet-w23-check.yml
+      - research/math-fleet/workers/w23/check-request.json
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w23-exact-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w23'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the exact worker request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/math-fleet-w23-check.yml
+            /research/math-fleet/workers/w23/
+      - name: Validate immutable packet before runtime acquisition
+        id: packet
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]) / "evidence"
+          pointer = json.loads((root / "research/math-fleet/workers/w23/check-request.json").read_text())
+          def require(ok, reason):
+              if not ok:
+                  raise ValueError(reason)
+          require(pointer.get("schema_version") == 1, "wrong pointer schema")
+          mode = pointer.get("mode")
+          require(mode in {"candidate", "canonical_smoke"}, "unsupported verification mode")
+          packet = pointer.get("packet_path", "")
+          require(re.fullmatch(r"research/math-fleet/workers/w23/runs/[A-Za-z0-9_.-]+", packet),
+                  "packet must stay inside this worker's runs")
+          base = root / packet
+          require(base.resolve().is_relative_to(root.resolve()), "packet escapes evidence")
+          request_bytes = (base / "request.json").read_bytes()
+          require(hashlib.sha256(request_bytes).hexdigest() == pointer.get("request_sha256"),
+                  "request bytes differ from explicit trigger")
+          request = json.loads(request_bytes)
+          require(request["schema_version"] == 2 and request["packet_path"] == packet, "request mismatch")
+          require(request["mode"] == mode, "pointer and request modes differ")
+          require(request["workflow_path"] == ".github/workflows/math-fleet-w23-check.yml", "workflow mismatch")
+          require(request["checker_repository"] == "lefttosolve2/open-math-agents", "wrong checker")
+          require(request["formal_repository"] == "google-deepmind/formal-conjectures", "wrong formal repository")
+          for key in ("checker_commit", "formal_commit"):
+              require(re.fullmatch(r"[0-9a-f]{40}", request[key]), "nonimmutable " + key)
+          require(request["runtime"]["lean_toolchain"] == "leanprover/lean4:v4.33.1",
+                  "this reviewed workflow pins Lean v4.33.1")
+          driver = (base / "verify.py").read_bytes()
+          driver_blob = hashlib.sha1(b"blob " + str(len(driver)).encode() + b"\0" + driver).hexdigest()
+          require(driver_blob == "19033486cf2d715770470fe9f608583333422ede", "verification driver changed")
+          installer = (base / "inputs/runtime/elan-init.sh").read_bytes()
+          require(hashlib.sha256(installer).hexdigest()
+                  == "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+                  "archived installer changed")
+          if mode == "canonical_smoke":
+              require(hashlib.sha256((base / "smoke.py").read_bytes()).hexdigest() == "de79165d87b0403689c4dd89f79e714262ed3f72ad413830c917cb2a2eeef060",
+                      "reviewed canonical smoke entry point changed")
+              require(request["purpose"] == "infrastructure_smoke", "wrong smoke purpose")
+              require(request["target_id"] == "oeis-a141849", "unreviewed smoke target")
+          source_re = re.compile(r"(?:proofs|reductions|statements)/[A-Za-z0-9_.'-]+\.lean\Z")
+          paths = ["/tools/", "/data/"]
+          for row in request["inputs"]:
+              require(source_re.fullmatch(row["path"]), "unsafe source path")
+              archive = Path(row["input_path"])
+              require(not archive.is_absolute() and ".." not in archive.parts
+                      and archive.parts[0] == "inputs", "unsafe archive path")
+              raw = (base / archive).read_bytes()
+              require(len(raw) == row["bytes"]
+                      and hashlib.sha256(raw).hexdigest() == row["sha256"], "archived source hash mismatch")
+              paths.append("/" + row["path"])
+          entrypoint = "smoke.py" if mode == "canonical_smoke" else "verify.py"
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+              for key, value in {
+                  "packet": packet, "mode": mode, "entrypoint": entrypoint,
+                  "checker_commit": request["checker_commit"], "formal_commit": request["formal_commit"],
+                  "request_sha256": pointer["request_sha256"]}.items():
+                  output.write(key + "=" + value + "\n")
+              output.write("checker_sparse<<OMA_SPARSE_END\n" + "\n".join(paths) + "\nOMA_SPARSE_END\n")
+          print(json.dumps({"mode": mode, "packet": packet, "request_sha256": pointer["request_sha256"],
+                            "checker_commit": request["checker_commit"], "formal_commit": request["formal_commit"],
+                            "target_id": request["target_id"], "proof_sha256": request["proof_sha256"]},
+                           sort_keys=True))
+          PY
+      - name: Check out the pinned official checker and selected sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.packet.outputs.checker_commit }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ steps.packet.outputs.checker_sparse }}
+      - name: Check out the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.packet.outputs.formal_commit }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        env:
+          OMA_PACKET: ${{ steps.packet.outputs.packet }}
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/$OMA_PACKET"
+          bootstrap="$RUNNER_TEMP/w23-official-bootstrap"
+          mkdir -p "$bootstrap"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check | tee "$bootstrap/installer-check.log"
+          sh "$packet/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$bootstrap/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$bootstrap/toolchain-install.log"
+          "$HOME/.elan/bin/elan" --version | tee "$bootstrap/elan-version.log"
+      - name: Execute the reviewed official-check entry point
+        shell: bash
+        env:
+          OMA_PACKET: ${{ steps.packet.outputs.packet }}
+          OMA_ENTRYPOINT: ${{ steps.packet.outputs.entrypoint }}
+        run: |
+          python3 "$GITHUB_WORKSPACE/evidence/$OMA_PACKET/$OMA_ENTRYPOINT" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --results "$GITHUB_WORKSPACE/results" \
+            --packet "$OMA_PACKET"
+      - name: Preserve and print raw receipt
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+          root.mkdir(parents=True, exist_ok=True)
+          bootstrap = Path(os.environ["RUNNER_TEMP"]) / "w23-official-bootstrap"
+          if bootstrap.is_dir():
+              shutil.copytree(bootstrap, root / "bootstrap", dirs_exist_ok=True)
+          result = root / "result.json"
+          if not result.exists():
+              result.write_text(json.dumps({
+                  "status": "run_not_completed", "infrastructure_smoke_passed": False,
+                  "new_mathematical_result": False, "github_sha": os.environ.get("GITHUB_SHA"),
+                  "github_run_id": os.environ.get("GITHUB_RUN_ID")
+              }, indent=2, sort_keys=True) + "\n")
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"]
+          (root / "SHA256SUMS").write_text("\n".join(rows) + "\n")
+          for name in ("result.json", "lint.invocation.json", "lint.stdout.log", "lint.stderr.log",
+                       "lean-version.stdout.log", "official-check.invocation.json", "verdict.json",
+                       "official-check.stdout.log", "official-check.stderr.log", "SHA256SUMS"):
+              path = root / name
+              if path.is_file():
+                  print("OMA_RAW_RECEIPT_BEGIN " + name, flush=True)
+                  print(path.read_text(errors="replace"), flush=True)
+                  print("OMA_RAW_RECEIPT_END " + name, flush=True)
+          PY
+      - name: Upload complete checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w23-official-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

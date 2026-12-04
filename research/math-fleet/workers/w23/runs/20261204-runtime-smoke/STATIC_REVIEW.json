@@ -1,0 +1,29 @@
+{
+  "reviewed_at": "2026-12-04 07:06:03 UTC",
+  "reviewer": "independent fleet audit subagent",
+  "scope": "Static review of the exact canonical-smoke packet; not execution or mathematical acceptance.",
+  "approved": true,
+  "workflow_blob": "a6b87eee65979bb24a241be34f0c2a0805d44f5e",
+  "helper_blob": "10d7b02e17ecbe6d30465b807ac8d649de1d06d4",
+  "request_blob": "0786b5bced8821a2f9c554bbddfbca6b286ef57c",
+  "pointer_blob": "cb7955ec81cccebf26c0ce06cb5497ed099cceca",
+  "checks": [
+    "Official action commit existence and signatures.",
+    "Pinned unchanged verifier and installer hash.",
+    "Canonical proof/statement, dependency manifest, and helper/request SHA256 independently recomputed.",
+    "Read-only contents permission; no persisted checkout credentials; no publishing actions.",
+    "Unmodified official checker and complete eleven-file policy inventory checked before and after.",
+    "Exact lint signature, prerequisite, nonce-bound axiom report, allowed axiom set, and raw receipt preservation.",
+    "Smoke result explicitly denies a new mathematical result or submission."
+  ],
+  "limits": {
+    "cache_timeout_seconds": 1200,
+    "checker_timeout_seconds": 600,
+    "job_timeout_minutes": 90
+  },
+  "limitations": [
+    "Static review has not executed Python or Lean.",
+    "Two extra upstream contents cross-checks returned429; runtime validates pinned identities and fails closed.",
+    "Smoke success does not establish capacity for the large Green14 certificate."
+  ]
+}
