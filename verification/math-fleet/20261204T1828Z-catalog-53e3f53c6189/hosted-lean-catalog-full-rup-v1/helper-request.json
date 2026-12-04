@@ -1,0 +1,1422 @@
+{
+  "schema_version": 3,
+  "target": "oeis-a214294",
+  "packet_kind": "hosted_northwest_catalog_full_refutation",
+  "packet_revision": 1,
+  "research_helpers_only": true,
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "full_catalog_refutation_kernel_checked": false,
+  "new_theorem_count": 80,
+  "dependency_theorem_count": 12,
+  "total_theorem_count": 92,
+  "modules": [
+    {
+      "name": "CatalogRupCore",
+      "source": "derived/CatalogRupCore.lean",
+      "bytes": 5809,
+      "sha256": "db29a5f0c8e10a3c101cb788fa34e486505ef219640289b35d0fb615dbce7862",
+      "declarations": [
+        "Packing35.CatalogRupCore.bit_inj",
+        "Packing35.CatalogRupCore.denied_mark",
+        "Packing35.CatalogRupCore.denied_start",
+        "Packing35.CatalogRupCore.go_sound",
+        "Packing35.CatalogRupCore.validStep_sound",
+        "Packing35.CatalogRupCore.scan_at",
+        "Packing35.CatalogRupCore.scan_append",
+        "Packing35.CatalogRupCore.impossible"
+      ],
+      "imports": [
+        "Std.Sat.CNF",
+        "Mathlib.Data.Nat.Bitwise"
+      ],
+      "local_imports": [],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogRup35Review",
+      "source": "derived/CatalogRup35Review.lean",
+      "bytes": 1990,
+      "sha256": "2fcfe5d94731846c07e1166517f31db0d562f4ea0cd829674ac3deb7e1dcc771",
+      "declarations": [
+        "Packing35.CatalogRupReview.step_sound",
+        "Packing35.CatalogRupReview.impossible"
+      ],
+      "imports": [
+        "CatalogRupCore"
+      ],
+      "local_imports": [
+        "CatalogRupCore"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogInput35",
+      "source": "derived/CatalogInput35.lean",
+      "bytes": 1675191,
+      "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogDerived35",
+      "source": "derived/CatalogDerived35.lean",
+      "bytes": 1730674,
+      "sha256": "5debb87362576706056338c44603cc6a6874adfacbbc9a68b2c36b091430784c",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogHints35",
+      "source": "derived/CatalogHints35.lean",
+      "bytes": 5483685,
+      "sha256": "20ffc64b670f059ffedce8c541df9b10aeccb121f486b2482e7a78ddca9a1242",
+      "declarations": [],
+      "imports": [
+        "CatalogRup35Review"
+      ],
+      "local_imports": [
+        "CatalogRup35Review"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogDatabase35",
+      "source": "derived/CatalogDatabase35.lean",
+      "bytes": 390,
+      "sha256": "11060a53b96148db52edb8f6f178dbd9d1e2ae1634efa2d7817681dd8422be1c",
+      "declarations": [],
+      "imports": [
+        "CatalogInput35",
+        "CatalogDerived35",
+        "CatalogHints35"
+      ],
+      "local_imports": [
+        "CatalogInput35",
+        "CatalogDerived35",
+        "CatalogHints35"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogProbeFirst35",
+      "source": "derived/CatalogProbeFirst35.lean",
+      "bytes": 306,
+      "sha256": "0a6bded881ab9983bdc1197d29ee6bc89f21064ce5c4655b1bd2ab5a6dd5663e",
+      "declarations": [
+        "Packing35.CatalogRupReview.probe_first"
+      ],
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogProbeWorst35",
+      "source": "derived/CatalogProbeWorst35.lean",
+      "bytes": 306,
+      "sha256": "7f85f85c5790d2b2e331678bfd441c129b2c554eb3225b5677dd8c77b2ebe1b8",
+      "declarations": [
+        "Packing35.CatalogRupReview.probe_worst"
+      ],
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "execution_kind": "reused_verified"
+    },
+    {
+      "name": "CatalogPilot35",
+      "source": "derived/CatalogPilot35.lean",
+      "bytes": 314,
+      "sha256": "8e05486244d4984e97bba4ee0faa50e7345df664f3149734054eb627ea6207cb",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.pilot_heaviest"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup000",
+      "source": "derived/CatalogProofGroup000.lean",
+      "bytes": 1376,
+      "sha256": "f557e0bd844104206c6d697c983b2729bcf33b27d7d73080e3881f8112447309",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_00000",
+        "Packing35.CatalogRupReview.checked_00256",
+        "Packing35.CatalogRupReview.checked_00512",
+        "Packing35.CatalogRupReview.checked_00768",
+        "Packing35.CatalogRupReview.checked_01024",
+        "Packing35.CatalogRupReview.checked_01280",
+        "Packing35.CatalogRupReview.checked_01536",
+        "Packing35.CatalogRupReview.checked_01792"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup001",
+      "source": "derived/CatalogProofGroup001.lean",
+      "bytes": 1376,
+      "sha256": "1f5195a6584016d1681fe5639167f92bfadf6cbbcd6c130171335638aa61d6a4",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_02048",
+        "Packing35.CatalogRupReview.checked_02304",
+        "Packing35.CatalogRupReview.checked_02560",
+        "Packing35.CatalogRupReview.checked_02816",
+        "Packing35.CatalogRupReview.checked_03072",
+        "Packing35.CatalogRupReview.checked_03328",
+        "Packing35.CatalogRupReview.checked_03584",
+        "Packing35.CatalogRupReview.checked_03840"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup002",
+      "source": "derived/CatalogProofGroup002.lean",
+      "bytes": 1376,
+      "sha256": "abc16d14d576bfa8be429852d8edc03518e633c9021d6fd84d46c8f0900c75a8",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_04096",
+        "Packing35.CatalogRupReview.checked_04352",
+        "Packing35.CatalogRupReview.checked_04608",
+        "Packing35.CatalogRupReview.checked_04864",
+        "Packing35.CatalogRupReview.checked_05120",
+        "Packing35.CatalogRupReview.checked_05376",
+        "Packing35.CatalogRupReview.checked_05632",
+        "Packing35.CatalogRupReview.checked_05888"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup003",
+      "source": "derived/CatalogProofGroup003.lean",
+      "bytes": 1376,
+      "sha256": "db3ffba5f7e36466a359ce09c8d70581a8959223b01c50cb82b03ba8346514f7",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_06144",
+        "Packing35.CatalogRupReview.checked_06400",
+        "Packing35.CatalogRupReview.checked_06656",
+        "Packing35.CatalogRupReview.checked_06912",
+        "Packing35.CatalogRupReview.checked_07168",
+        "Packing35.CatalogRupReview.checked_07424",
+        "Packing35.CatalogRupReview.checked_07680",
+        "Packing35.CatalogRupReview.checked_07936"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup004",
+      "source": "derived/CatalogProofGroup004.lean",
+      "bytes": 1376,
+      "sha256": "407e4b22d1b56db42625cfdf0e3dca99829688720f1f8fda5c634d64177758d4",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_08192",
+        "Packing35.CatalogRupReview.checked_08448",
+        "Packing35.CatalogRupReview.checked_08704",
+        "Packing35.CatalogRupReview.checked_08960",
+        "Packing35.CatalogRupReview.checked_09216",
+        "Packing35.CatalogRupReview.checked_09472",
+        "Packing35.CatalogRupReview.checked_09728",
+        "Packing35.CatalogRupReview.checked_09984"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup005",
+      "source": "derived/CatalogProofGroup005.lean",
+      "bytes": 1376,
+      "sha256": "09d0051ed52e75121784fc21150e0499937a2f09b53561deafd8948aa915d054",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_10240",
+        "Packing35.CatalogRupReview.checked_10496",
+        "Packing35.CatalogRupReview.checked_10752",
+        "Packing35.CatalogRupReview.checked_11008",
+        "Packing35.CatalogRupReview.checked_11264",
+        "Packing35.CatalogRupReview.checked_11520",
+        "Packing35.CatalogRupReview.checked_11776",
+        "Packing35.CatalogRupReview.checked_12032"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup006",
+      "source": "derived/CatalogProofGroup006.lean",
+      "bytes": 1376,
+      "sha256": "1d05dc5071d9dd431587c68a891f7f8ed3fc5c21557c4b07dc4b394f72e6ef93",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_12288",
+        "Packing35.CatalogRupReview.checked_12544",
+        "Packing35.CatalogRupReview.checked_12800",
+        "Packing35.CatalogRupReview.checked_13056",
+        "Packing35.CatalogRupReview.checked_13312",
+        "Packing35.CatalogRupReview.checked_13568",
+        "Packing35.CatalogRupReview.checked_13824",
+        "Packing35.CatalogRupReview.checked_14080"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup007",
+      "source": "derived/CatalogProofGroup007.lean",
+      "bytes": 1376,
+      "sha256": "7663686f68717bd11ffb45eeb5636682e4ce430c58dbecfa29a9e471467a355a",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_14336",
+        "Packing35.CatalogRupReview.checked_14592",
+        "Packing35.CatalogRupReview.checked_14848",
+        "Packing35.CatalogRupReview.checked_15104",
+        "Packing35.CatalogRupReview.checked_15360",
+        "Packing35.CatalogRupReview.checked_15616",
+        "Packing35.CatalogRupReview.checked_15872",
+        "Packing35.CatalogRupReview.checked_16128"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup008",
+      "source": "derived/CatalogProofGroup008.lean",
+      "bytes": 1376,
+      "sha256": "ea4c8b4a0f60ef4a19a64135e2b71ec096725bf9d148aed6f22d25db7837634f",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_16384",
+        "Packing35.CatalogRupReview.checked_16640",
+        "Packing35.CatalogRupReview.checked_16896",
+        "Packing35.CatalogRupReview.checked_17152",
+        "Packing35.CatalogRupReview.checked_17408",
+        "Packing35.CatalogRupReview.checked_17664",
+        "Packing35.CatalogRupReview.checked_17920",
+        "Packing35.CatalogRupReview.checked_18176"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogProofGroup009",
+      "source": "derived/CatalogProofGroup009.lean",
+      "bytes": 1072,
+      "sha256": "9413560a0bf1153de360e7a61ff48b0c9794177cb1d43dd09c6f9ad73876e989",
+      "imports": [
+        "CatalogDatabase35"
+      ],
+      "local_imports": [
+        "CatalogDatabase35"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.checked_18432",
+        "Packing35.CatalogRupReview.checked_18688",
+        "Packing35.CatalogRupReview.checked_18944",
+        "Packing35.CatalogRupReview.checked_19200",
+        "Packing35.CatalogRupReview.checked_19456",
+        "Packing35.CatalogRupReview.checked_19712"
+      ],
+      "execution_kind": "fresh_compile"
+    },
+    {
+      "name": "CatalogRefutation35",
+      "source": "derived/CatalogRefutation35.lean",
+      "bytes": 7473,
+      "sha256": "dcfe57e5873b255d6b4a62c68ccfb3e8eed9502b3c26627654c6352832a076f9",
+      "imports": [
+        "CatalogProofGroup000",
+        "CatalogProofGroup001",
+        "CatalogProofGroup002",
+        "CatalogProofGroup003",
+        "CatalogProofGroup004",
+        "CatalogProofGroup005",
+        "CatalogProofGroup006",
+        "CatalogProofGroup007",
+        "CatalogProofGroup008",
+        "CatalogProofGroup009"
+      ],
+      "local_imports": [
+        "CatalogProofGroup000",
+        "CatalogProofGroup001",
+        "CatalogProofGroup002",
+        "CatalogProofGroup003",
+        "CatalogProofGroup004",
+        "CatalogProofGroup005",
+        "CatalogProofGroup006",
+        "CatalogProofGroup007",
+        "CatalogProofGroup008",
+        "CatalogProofGroup009"
+      ],
+      "declarations": [
+        "Packing35.CatalogRupReview.catalog_refutation"
+      ],
+      "execution_kind": "fresh_compile"
+    }
+  ],
+  "resource_policy": {
+    "global_seconds": 2700,
+    "audit_reserve_seconds": 120,
+    "assembly_reserve_seconds": 120,
+    "pilot_seconds": 180,
+    "parallel_proof_groups": 2,
+    "memory": "6g",
+    "cpus": 2,
+    "calibration_factor": 1.25,
+    "group_startup_margin_seconds": 15,
+    "minimum_group_seconds": 60,
+    "maximum_group_seconds": 720,
+    "pilot_peak_rss_limit_kib": 2200000,
+    "gate_scheduler_slack_seconds": 30,
+    "module_seconds": {
+      "CatalogRupCore": 0,
+      "CatalogRup35Review": 0,
+      "CatalogInput35": 0,
+      "CatalogDerived35": 0,
+      "CatalogHints35": 0,
+      "CatalogDatabase35": 0,
+      "CatalogProbeFirst35": 0,
+      "CatalogProbeWorst35": 0,
+      "CatalogPilot35": 180,
+      "CatalogProofGroup000": 720,
+      "CatalogProofGroup001": 720,
+      "CatalogProofGroup002": 720,
+      "CatalogProofGroup003": 720,
+      "CatalogProofGroup004": 720,
+      "CatalogProofGroup005": 720,
+      "CatalogProofGroup006": 720,
+      "CatalogProofGroup007": 720,
+      "CatalogProofGroup008": 720,
+      "CatalogProofGroup009": 720,
+      "CatalogRefutation35": 120
+    }
+  },
+  "reuse": {
+    "run_id": 47405204675,
+    "job_id": 145293814551,
+    "artifact_id": 15878942896,
+    "evidence_commit": "11d05b8c7337e60e56504abecbd3c007f1759811",
+    "zip_bytes": 69577286,
+    "zip_sha256": "0877018afcee963ef87d64b567173ba3eb3dac56163d9d74b5539a8746249c16",
+    "receipt_bytes": 19746,
+    "receipt_sha256": "e72955d82779adf99dfe57bce0b62b109c352c34fa158fc63b637a4b4b0b0364",
+    "reference_integrity_sha256": "08b5eba38955711125964ebd2413f95f37fea79b34a76c5c076ccd5d1b2bb7b1",
+    "request_sha256": "353a00803db8f9d7681adfb245df4ec3153f2019ede7c37d80edcdd33bbea334",
+    "driver_sha256": "daa9b5b06d4d2c15a3ca5ebcd49f7830bce86c141c355a10fbbe700ab97119f6",
+    "shell_sha256": "fe691785a5e3de072be55432d0cb001bb3012556968c14ae30a5b5866c99a7d0",
+    "module_names": [
+      "CatalogRupCore",
+      "CatalogRup35Review",
+      "CatalogInput35",
+      "CatalogDerived35",
+      "CatalogHints35",
+      "CatalogDatabase35",
+      "CatalogProbeFirst35",
+      "CatalogProbeWorst35"
+    ],
+    "olean_sha256": {
+      "CatalogRupCore": "768e418df3d32ddf4f60ad30fe3aae511ea96b8936ab6f37b7a90b41f40141be",
+      "CatalogRup35Review": "5dc0a68a42b28b818625974de45bbda7b8c92289c45d01082ce15c7d0fa1fab7",
+      "CatalogInput35": "a483ea4e4a944703ecf5ac81ed5e0ff0b03779db7542fe335d8cb53d938f82f4",
+      "CatalogDerived35": "abdf7d36f8ffc05f554e22b06d022f140d7df51178913018c2884aaf442f77af",
+      "CatalogHints35": "ae7b462ac16dc5a9bd5627831ada26ac003641f7f8d19bf2f73051c6dbdb566e",
+      "CatalogDatabase35": "36efa3a74d5e6bdb6bd7209fb3c38387d0e3fd73fbfbc30943858d03fb32f1cc",
+      "CatalogProbeFirst35": "21af7a77a7a84874900d47c54d67fac2721db9bf479159fd5e488744af2427dc",
+      "CatalogProbeWorst35": "420f6e51f9438fd3467344d96ce2b38f1a5ab3b73eac60c0e077760f3877520d"
+    }
+  },
+  "proof_groups": [
+    {
+      "module": "CatalogProofGroup000",
+      "start": 0,
+      "count": 2048,
+      "hints": 37586
+    },
+    {
+      "module": "CatalogProofGroup001",
+      "start": 2048,
+      "count": 2048,
+      "hints": 110092
+    },
+    {
+      "module": "CatalogProofGroup002",
+      "start": 4096,
+      "count": 2048,
+      "hints": 76278
+    },
+    {
+      "module": "CatalogProofGroup003",
+      "start": 6144,
+      "count": 2048,
+      "hints": 113286
+    },
+    {
+      "module": "CatalogProofGroup004",
+      "start": 8192,
+      "count": 2048,
+      "hints": 125368
+    },
+    {
+      "module": "CatalogProofGroup005",
+      "start": 10240,
+      "count": 2048,
+      "hints": 146485
+    },
+    {
+      "module": "CatalogProofGroup006",
+      "start": 12288,
+      "count": 2048,
+      "hints": 146179
+    },
+    {
+      "module": "CatalogProofGroup007",
+      "start": 14336,
+      "count": 2048,
+      "hints": 154505
+    },
+    {
+      "module": "CatalogProofGroup008",
+      "start": 16384,
+      "count": 2048,
+      "hints": 176226
+    },
+    {
+      "module": "CatalogProofGroup009",
+      "start": 18432,
+      "count": 1404,
+      "hints": 97025
+    }
+  ],
+  "generation": {
+    "base_generator_sha256": "08a75da3d5a2ef58f2d72931063634e9514764c9db260814d472e9e5d3d98a49",
+    "full_generator_sha256": "95bcd593c4ae424f158e320ec1084c4601db34475c67c5e212aeaf08d9db4378",
+    "archive_path": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/certificates/c3333-catalog-review.tar.gz",
+    "archive_bytes": 3914109,
+    "archive_sha256": "aae7185f798d5be46e24f148c8d2940bc980be5f2a87d76aca851d80163e9612",
+    "manifest": {
+      "mode": "all_with_pilot",
+      "archive_sha256": "aae7185f798d5be46e24f148c8d2940bc980be5f2a87d76aca851d80163e9612",
+      "cnf_sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839",
+      "lrat_sha256": "cf02ae24978ef32d7808d20ee6757ee9ac489f734fa608b233b90973a06a2cce",
+      "input_clauses": 56519,
+      "derived_clauses": 19836,
+      "hints": 1183030,
+      "final_dense_index": 76354,
+      "original_empty_id": 95902,
+      "literal_width": 13,
+      "hint_width": 17,
+      "length_width": 16,
+      "positive_monotone_replay_passed": true,
+      "all_entry_roundtrips_passed": true,
+      "kernel_checked": false,
+      "official_checked": false,
+      "full_root_accepted": false,
+      "ordered_modules": [
+        "CatalogRupCore",
+        "CatalogRup35Review",
+        "CatalogInput35",
+        "CatalogDerived35",
+        "CatalogHints35",
+        "CatalogDatabase35",
+        "CatalogProbeFirst35",
+        "CatalogProbeWorst35",
+        "CatalogPilot35",
+        "CatalogProofGroup000",
+        "CatalogProofGroup001",
+        "CatalogProofGroup002",
+        "CatalogProofGroup003",
+        "CatalogProofGroup004",
+        "CatalogProofGroup005",
+        "CatalogProofGroup006",
+        "CatalogProofGroup007",
+        "CatalogProofGroup008",
+        "CatalogProofGroup009",
+        "CatalogRefutation35"
+      ],
+      "required_reports": [
+        "Packing35.CatalogRupReview.step_sound",
+        "Packing35.CatalogRupReview.impossible",
+        "Packing35.CatalogRupReview.probe_first",
+        "Packing35.CatalogRupReview.probe_worst",
+        "Packing35.CatalogRupReview.pilot_heaviest",
+        "Packing35.CatalogRupReview.checked_00000",
+        "Packing35.CatalogRupReview.checked_00256",
+        "Packing35.CatalogRupReview.checked_00512",
+        "Packing35.CatalogRupReview.checked_00768",
+        "Packing35.CatalogRupReview.checked_01024",
+        "Packing35.CatalogRupReview.checked_01280",
+        "Packing35.CatalogRupReview.checked_01536",
+        "Packing35.CatalogRupReview.checked_01792",
+        "Packing35.CatalogRupReview.checked_02048",
+        "Packing35.CatalogRupReview.checked_02304",
+        "Packing35.CatalogRupReview.checked_02560",
+        "Packing35.CatalogRupReview.checked_02816",
+        "Packing35.CatalogRupReview.checked_03072",
+        "Packing35.CatalogRupReview.checked_03328",
+        "Packing35.CatalogRupReview.checked_03584",
+        "Packing35.CatalogRupReview.checked_03840",
+        "Packing35.CatalogRupReview.checked_04096",
+        "Packing35.CatalogRupReview.checked_04352",
+        "Packing35.CatalogRupReview.checked_04608",
+        "Packing35.CatalogRupReview.checked_04864",
+        "Packing35.CatalogRupReview.checked_05120",
+        "Packing35.CatalogRupReview.checked_05376",
+        "Packing35.CatalogRupReview.checked_05632",
+        "Packing35.CatalogRupReview.checked_05888",
+        "Packing35.CatalogRupReview.checked_06144",
+        "Packing35.CatalogRupReview.checked_06400",
+        "Packing35.CatalogRupReview.checked_06656",
+        "Packing35.CatalogRupReview.checked_06912",
+        "Packing35.CatalogRupReview.checked_07168",
+        "Packing35.CatalogRupReview.checked_07424",
+        "Packing35.CatalogRupReview.checked_07680",
+        "Packing35.CatalogRupReview.checked_07936",
+        "Packing35.CatalogRupReview.checked_08192",
+        "Packing35.CatalogRupReview.checked_08448",
+        "Packing35.CatalogRupReview.checked_08704",
+        "Packing35.CatalogRupReview.checked_08960",
+        "Packing35.CatalogRupReview.checked_09216",
+        "Packing35.CatalogRupReview.checked_09472",
+        "Packing35.CatalogRupReview.checked_09728",
+        "Packing35.CatalogRupReview.checked_09984",
+        "Packing35.CatalogRupReview.checked_10240",
+        "Packing35.CatalogRupReview.checked_10496",
+        "Packing35.CatalogRupReview.checked_10752",
+        "Packing35.CatalogRupReview.checked_11008",
+        "Packing35.CatalogRupReview.checked_11264",
+        "Packing35.CatalogRupReview.checked_11520",
+        "Packing35.CatalogRupReview.checked_11776",
+        "Packing35.CatalogRupReview.checked_12032",
+        "Packing35.CatalogRupReview.checked_12288",
+        "Packing35.CatalogRupReview.checked_12544",
+        "Packing35.CatalogRupReview.checked_12800",
+        "Packing35.CatalogRupReview.checked_13056",
+        "Packing35.CatalogRupReview.checked_13312",
+        "Packing35.CatalogRupReview.checked_13568",
+        "Packing35.CatalogRupReview.checked_13824",
+        "Packing35.CatalogRupReview.checked_14080",
+        "Packing35.CatalogRupReview.checked_14336",
+        "Packing35.CatalogRupReview.checked_14592",
+        "Packing35.CatalogRupReview.checked_14848",
+        "Packing35.CatalogRupReview.checked_15104",
+        "Packing35.CatalogRupReview.checked_15360",
+        "Packing35.CatalogRupReview.checked_15616",
+        "Packing35.CatalogRupReview.checked_15872",
+        "Packing35.CatalogRupReview.checked_16128",
+        "Packing35.CatalogRupReview.checked_16384",
+        "Packing35.CatalogRupReview.checked_16640",
+        "Packing35.CatalogRupReview.checked_16896",
+        "Packing35.CatalogRupReview.checked_17152",
+        "Packing35.CatalogRupReview.checked_17408",
+        "Packing35.CatalogRupReview.checked_17664",
+        "Packing35.CatalogRupReview.checked_17920",
+        "Packing35.CatalogRupReview.checked_18176",
+        "Packing35.CatalogRupReview.checked_18432",
+        "Packing35.CatalogRupReview.checked_18688",
+        "Packing35.CatalogRupReview.checked_18944",
+        "Packing35.CatalogRupReview.checked_19200",
+        "Packing35.CatalogRupReview.checked_19456",
+        "Packing35.CatalogRupReview.checked_19712",
+        "Packing35.CatalogRupReview.catalog_refutation"
+      ],
+      "chunks": [
+        {
+          "start": 0,
+          "count": 256,
+          "dense_start": 56519,
+          "original_first": 56520,
+          "original_last": 56807,
+          "hints": 512
+        },
+        {
+          "start": 256,
+          "count": 256,
+          "dense_start": 56775,
+          "original_first": 56809,
+          "original_last": 57169,
+          "hints": 512
+        },
+        {
+          "start": 512,
+          "count": 256,
+          "dense_start": 57031,
+          "original_first": 57170,
+          "original_last": 57625,
+          "hints": 512
+        },
+        {
+          "start": 768,
+          "count": 256,
+          "dense_start": 57287,
+          "original_first": 57633,
+          "original_last": 58672,
+          "hints": 1023
+        },
+        {
+          "start": 1024,
+          "count": 256,
+          "dense_start": 57543,
+          "original_first": 58673,
+          "original_last": 59285,
+          "hints": 7780
+        },
+        {
+          "start": 1280,
+          "count": 256,
+          "dense_start": 57799,
+          "original_first": 59286,
+          "original_last": 59807,
+          "hints": 9154
+        },
+        {
+          "start": 1536,
+          "count": 256,
+          "dense_start": 58055,
+          "original_first": 59809,
+          "original_last": 60395,
+          "hints": 8686
+        },
+        {
+          "start": 1792,
+          "count": 256,
+          "dense_start": 58311,
+          "original_first": 60396,
+          "original_last": 61114,
+          "hints": 9407
+        },
+        {
+          "start": 2048,
+          "count": 256,
+          "dense_start": 58567,
+          "original_first": 61131,
+          "original_last": 61476,
+          "hints": 15496
+        },
+        {
+          "start": 2304,
+          "count": 256,
+          "dense_start": 58823,
+          "original_first": 61477,
+          "original_last": 61867,
+          "hints": 15178
+        },
+        {
+          "start": 2560,
+          "count": 256,
+          "dense_start": 59079,
+          "original_first": 61868,
+          "original_last": 62442,
+          "hints": 9941
+        },
+        {
+          "start": 2816,
+          "count": 256,
+          "dense_start": 59335,
+          "original_first": 62443,
+          "original_last": 62784,
+          "hints": 13782
+        },
+        {
+          "start": 3072,
+          "count": 256,
+          "dense_start": 59591,
+          "original_first": 62786,
+          "original_last": 63184,
+          "hints": 14891
+        },
+        {
+          "start": 3328,
+          "count": 256,
+          "dense_start": 59847,
+          "original_first": 63187,
+          "original_last": 63720,
+          "hints": 10346
+        },
+        {
+          "start": 3584,
+          "count": 256,
+          "dense_start": 60103,
+          "original_first": 63721,
+          "original_last": 64140,
+          "hints": 12677
+        },
+        {
+          "start": 3840,
+          "count": 256,
+          "dense_start": 60359,
+          "original_first": 64141,
+          "original_last": 64507,
+          "hints": 17781
+        },
+        {
+          "start": 4096,
+          "count": 256,
+          "dense_start": 60615,
+          "original_first": 64508,
+          "original_last": 65653,
+          "hints": 7516
+        },
+        {
+          "start": 4352,
+          "count": 256,
+          "dense_start": 60871,
+          "original_first": 65654,
+          "original_last": 65995,
+          "hints": 10990
+        },
+        {
+          "start": 4608,
+          "count": 256,
+          "dense_start": 61127,
+          "original_first": 65997,
+          "original_last": 66329,
+          "hints": 11020
+        },
+        {
+          "start": 4864,
+          "count": 256,
+          "dense_start": 61383,
+          "original_first": 66330,
+          "original_last": 66818,
+          "hints": 12718
+        },
+        {
+          "start": 5120,
+          "count": 256,
+          "dense_start": 61639,
+          "original_first": 66819,
+          "original_last": 67260,
+          "hints": 11482
+        },
+        {
+          "start": 5376,
+          "count": 256,
+          "dense_start": 61895,
+          "original_first": 67261,
+          "original_last": 67934,
+          "hints": 12616
+        },
+        {
+          "start": 5632,
+          "count": 256,
+          "dense_start": 62151,
+          "original_first": 67935,
+          "original_last": 68441,
+          "hints": 9352
+        },
+        {
+          "start": 5888,
+          "count": 256,
+          "dense_start": 62407,
+          "original_first": 68442,
+          "original_last": 69247,
+          "hints": 584
+        },
+        {
+          "start": 6144,
+          "count": 256,
+          "dense_start": 62663,
+          "original_first": 69251,
+          "original_last": 69777,
+          "hints": 10037
+        },
+        {
+          "start": 6400,
+          "count": 256,
+          "dense_start": 62919,
+          "original_first": 69778,
+          "original_last": 70117,
+          "hints": 12348
+        },
+        {
+          "start": 6656,
+          "count": 256,
+          "dense_start": 63175,
+          "original_first": 70118,
+          "original_last": 70977,
+          "hints": 9823
+        },
+        {
+          "start": 6912,
+          "count": 256,
+          "dense_start": 63431,
+          "original_first": 70978,
+          "original_last": 71270,
+          "hints": 13050
+        },
+        {
+          "start": 7168,
+          "count": 256,
+          "dense_start": 63687,
+          "original_first": 71271,
+          "original_last": 71763,
+          "hints": 11357
+        },
+        {
+          "start": 7424,
+          "count": 256,
+          "dense_start": 63943,
+          "original_first": 71764,
+          "original_last": 72103,
+          "hints": 17026
+        },
+        {
+          "start": 7680,
+          "count": 256,
+          "dense_start": 64199,
+          "original_first": 72104,
+          "original_last": 72415,
+          "hints": 23969
+        },
+        {
+          "start": 7936,
+          "count": 256,
+          "dense_start": 64455,
+          "original_first": 72416,
+          "original_last": 72798,
+          "hints": 15676
+        },
+        {
+          "start": 8192,
+          "count": 256,
+          "dense_start": 64711,
+          "original_first": 72799,
+          "original_last": 73142,
+          "hints": 15076
+        },
+        {
+          "start": 8448,
+          "count": 256,
+          "dense_start": 64967,
+          "original_first": 73149,
+          "original_last": 73545,
+          "hints": 21902
+        },
+        {
+          "start": 8704,
+          "count": 256,
+          "dense_start": 65223,
+          "original_first": 73546,
+          "original_last": 74012,
+          "hints": 17998
+        },
+        {
+          "start": 8960,
+          "count": 256,
+          "dense_start": 65479,
+          "original_first": 74014,
+          "original_last": 74683,
+          "hints": 12513
+        },
+        {
+          "start": 9216,
+          "count": 256,
+          "dense_start": 65735,
+          "original_first": 74684,
+          "original_last": 75083,
+          "hints": 15972
+        },
+        {
+          "start": 9472,
+          "count": 256,
+          "dense_start": 65991,
+          "original_first": 75084,
+          "original_last": 75370,
+          "hints": 13234
+        },
+        {
+          "start": 9728,
+          "count": 256,
+          "dense_start": 66247,
+          "original_first": 75371,
+          "original_last": 75789,
+          "hints": 13637
+        },
+        {
+          "start": 9984,
+          "count": 256,
+          "dense_start": 66503,
+          "original_first": 75790,
+          "original_last": 76176,
+          "hints": 15036
+        },
+        {
+          "start": 10240,
+          "count": 256,
+          "dense_start": 66759,
+          "original_first": 76182,
+          "original_last": 76581,
+          "hints": 18808
+        },
+        {
+          "start": 10496,
+          "count": 256,
+          "dense_start": 67015,
+          "original_first": 76582,
+          "original_last": 77261,
+          "hints": 12984
+        },
+        {
+          "start": 10752,
+          "count": 256,
+          "dense_start": 67271,
+          "original_first": 77264,
+          "original_last": 77755,
+          "hints": 12668
+        },
+        {
+          "start": 11008,
+          "count": 256,
+          "dense_start": 67527,
+          "original_first": 77756,
+          "original_last": 78129,
+          "hints": 19862
+        },
+        {
+          "start": 11264,
+          "count": 256,
+          "dense_start": 67783,
+          "original_first": 78130,
+          "original_last": 78442,
+          "hints": 13774
+        },
+        {
+          "start": 11520,
+          "count": 256,
+          "dense_start": 68039,
+          "original_first": 78443,
+          "original_last": 79070,
+          "hints": 18716
+        },
+        {
+          "start": 11776,
+          "count": 256,
+          "dense_start": 68295,
+          "original_first": 79101,
+          "original_last": 79527,
+          "hints": 15826
+        },
+        {
+          "start": 12032,
+          "count": 256,
+          "dense_start": 68551,
+          "original_first": 79528,
+          "original_last": 79900,
+          "hints": 33847
+        },
+        {
+          "start": 12288,
+          "count": 256,
+          "dense_start": 68807,
+          "original_first": 79901,
+          "original_last": 80332,
+          "hints": 34269
+        },
+        {
+          "start": 12544,
+          "count": 256,
+          "dense_start": 69063,
+          "original_first": 80333,
+          "original_last": 80788,
+          "hints": 15895
+        },
+        {
+          "start": 12800,
+          "count": 256,
+          "dense_start": 69319,
+          "original_first": 80789,
+          "original_last": 81701,
+          "hints": 10190
+        },
+        {
+          "start": 13056,
+          "count": 256,
+          "dense_start": 69575,
+          "original_first": 81702,
+          "original_last": 82001,
+          "hints": 16093
+        },
+        {
+          "start": 13312,
+          "count": 256,
+          "dense_start": 69831,
+          "original_first": 82002,
+          "original_last": 82376,
+          "hints": 17144
+        },
+        {
+          "start": 13568,
+          "count": 256,
+          "dense_start": 70087,
+          "original_first": 82377,
+          "original_last": 82780,
+          "hints": 18014
+        },
+        {
+          "start": 13824,
+          "count": 256,
+          "dense_start": 70343,
+          "original_first": 82781,
+          "original_last": 83097,
+          "hints": 17067
+        },
+        {
+          "start": 14080,
+          "count": 256,
+          "dense_start": 70599,
+          "original_first": 83098,
+          "original_last": 83565,
+          "hints": 17507
+        },
+        {
+          "start": 14336,
+          "count": 256,
+          "dense_start": 70855,
+          "original_first": 83569,
+          "original_last": 83933,
+          "hints": 17452
+        },
+        {
+          "start": 14592,
+          "count": 256,
+          "dense_start": 71111,
+          "original_first": 83934,
+          "original_last": 84622,
+          "hints": 21127
+        },
+        {
+          "start": 14848,
+          "count": 256,
+          "dense_start": 71367,
+          "original_first": 84623,
+          "original_last": 85328,
+          "hints": 9692
+        },
+        {
+          "start": 15104,
+          "count": 256,
+          "dense_start": 71623,
+          "original_first": 85329,
+          "original_last": 85732,
+          "hints": 16669
+        },
+        {
+          "start": 15360,
+          "count": 256,
+          "dense_start": 71879,
+          "original_first": 85733,
+          "original_last": 86038,
+          "hints": 20228
+        },
+        {
+          "start": 15616,
+          "count": 256,
+          "dense_start": 72135,
+          "original_first": 86039,
+          "original_last": 86372,
+          "hints": 24752
+        },
+        {
+          "start": 15872,
+          "count": 256,
+          "dense_start": 72391,
+          "original_first": 86383,
+          "original_last": 86998,
+          "hints": 16654
+        },
+        {
+          "start": 16128,
+          "count": 256,
+          "dense_start": 72647,
+          "original_first": 87002,
+          "original_last": 87327,
+          "hints": 27931
+        },
+        {
+          "start": 16384,
+          "count": 256,
+          "dense_start": 72903,
+          "original_first": 87328,
+          "original_last": 87648,
+          "hints": 35674
+        },
+        {
+          "start": 16640,
+          "count": 256,
+          "dense_start": 73159,
+          "original_first": 87649,
+          "original_last": 88383,
+          "hints": 22490
+        },
+        {
+          "start": 16896,
+          "count": 256,
+          "dense_start": 73415,
+          "original_first": 88391,
+          "original_last": 88849,
+          "hints": 24708
+        },
+        {
+          "start": 17152,
+          "count": 256,
+          "dense_start": 73671,
+          "original_first": 88850,
+          "original_last": 90061,
+          "hints": 8954
+        },
+        {
+          "start": 17408,
+          "count": 256,
+          "dense_start": 73927,
+          "original_first": 90062,
+          "original_last": 90405,
+          "hints": 15218
+        },
+        {
+          "start": 17664,
+          "count": 256,
+          "dense_start": 74183,
+          "original_first": 90406,
+          "original_last": 90796,
+          "hints": 18137
+        },
+        {
+          "start": 17920,
+          "count": 256,
+          "dense_start": 74439,
+          "original_first": 90797,
+          "original_last": 91083,
+          "hints": 26052
+        },
+        {
+          "start": 18176,
+          "count": 256,
+          "dense_start": 74695,
+          "original_first": 91084,
+          "original_last": 91377,
+          "hints": 24993
+        },
+        {
+          "start": 18432,
+          "count": 256,
+          "dense_start": 74951,
+          "original_first": 91378,
+          "original_last": 91789,
+          "hints": 16164
+        },
+        {
+          "start": 18688,
+          "count": 256,
+          "dense_start": 75207,
+          "original_first": 91791,
+          "original_last": 92146,
+          "hints": 22439
+        },
+        {
+          "start": 18944,
+          "count": 256,
+          "dense_start": 75463,
+          "original_first": 92147,
+          "original_last": 92931,
+          "hints": 25967
+        },
+        {
+          "start": 19200,
+          "count": 256,
+          "dense_start": 75719,
+          "original_first": 92944,
+          "original_last": 94658,
+          "hints": 4044
+        },
+        {
+          "start": 19456,
+          "count": 256,
+          "dense_start": 75975,
+          "original_first": 94659,
+          "original_last": 95226,
+          "hints": 16560
+        },
+        {
+          "start": 19712,
+          "count": 124,
+          "dense_start": 76231,
+          "original_first": 95227,
+          "original_last": 95902,
+          "hints": 11851
+        }
+      ],
+      "files": {
+        "CatalogInput35.lean": {
+          "bytes": 1675191,
+          "sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f"
+        },
+        "CatalogDerived35.lean": {
+          "bytes": 1730674,
+          "sha256": "5debb87362576706056338c44603cc6a6874adfacbbc9a68b2c36b091430784c"
+        },
+        "CatalogHints35.lean": {
+          "bytes": 5483685,
+          "sha256": "20ffc64b670f059ffedce8c541df9b10aeccb121f486b2482e7a78ddca9a1242"
+        },
+        "CatalogDatabase35.lean": {
+          "bytes": 390,
+          "sha256": "11060a53b96148db52edb8f6f178dbd9d1e2ae1634efa2d7817681dd8422be1c"
+        },
+        "CatalogProbeFirst35.lean": {
+          "bytes": 306,
+          "sha256": "0a6bded881ab9983bdc1197d29ee6bc89f21064ce5c4655b1bd2ab5a6dd5663e"
+        },
+        "CatalogProbeWorst35.lean": {
+          "bytes": 306,
+          "sha256": "7f85f85c5790d2b2e331678bfd441c129b2c554eb3225b5677dd8c77b2ebe1b8"
+        },
+        "CatalogProofGroup000.lean": {
+          "bytes": 1376,
+          "sha256": "f557e0bd844104206c6d697c983b2729bcf33b27d7d73080e3881f8112447309"
+        },
+        "CatalogProofGroup001.lean": {
+          "bytes": 1376,
+          "sha256": "1f5195a6584016d1681fe5639167f92bfadf6cbbcd6c130171335638aa61d6a4"
+        },
+        "CatalogProofGroup002.lean": {
+          "bytes": 1376,
+          "sha256": "abc16d14d576bfa8be429852d8edc03518e633c9021d6fd84d46c8f0900c75a8"
+        },
+        "CatalogProofGroup003.lean": {
+          "bytes": 1376,
+          "sha256": "db3ffba5f7e36466a359ce09c8d70581a8959223b01c50cb82b03ba8346514f7"
+        },
+        "CatalogProofGroup004.lean": {
+          "bytes": 1376,
+          "sha256": "407e4b22d1b56db42625cfdf0e3dca99829688720f1f8fda5c634d64177758d4"
+        },
+        "CatalogProofGroup005.lean": {
+          "bytes": 1376,
+          "sha256": "09d0051ed52e75121784fc21150e0499937a2f09b53561deafd8948aa915d054"
+        },
+        "CatalogProofGroup006.lean": {
+          "bytes": 1376,
+          "sha256": "1d05dc5071d9dd431587c68a891f7f8ed3fc5c21557c4b07dc4b394f72e6ef93"
+        },
+        "CatalogProofGroup007.lean": {
+          "bytes": 1376,
+          "sha256": "7663686f68717bd11ffb45eeb5636682e4ce430c58dbecfa29a9e471467a355a"
+        },
+        "CatalogProofGroup008.lean": {
+          "bytes": 1376,
+          "sha256": "ea4c8b4a0f60ef4a19a64135e2b71ec096725bf9d148aed6f22d25db7837634f"
+        },
+        "CatalogProofGroup009.lean": {
+          "bytes": 1072,
+          "sha256": "9413560a0bf1153de360e7a61ff48b0c9794177cb1d43dd09c6f9ad73876e989"
+        },
+        "CatalogRefutation35.lean": {
+          "bytes": 7473,
+          "sha256": "dcfe57e5873b255d6b4a62c68ccfb3e8eed9502b3c26627654c6352832a076f9"
+        },
+        "CatalogPilot35.lean": {
+          "bytes": 314,
+          "sha256": "8e05486244d4984e97bba4ee0faa50e7345df664f3149734054eb627ea6207cb"
+        }
+      },
+      "pilot": {
+        "start": 16384,
+        "count": 256,
+        "dense_start": 72903,
+        "original_first": 87328,
+        "original_last": 87648,
+        "hints": 35674
+      },
+      "base_generator_sha256": "08a75da3d5a2ef58f2d72931063634e9514764c9db260814d472e9e5d3d98a49",
+      "full_generator_sha256": "95bcd593c4ae424f158e320ec1084c4601db34475c67c5e212aeaf08d9db4378"
+    }
+  },
+  "publication": {
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "remote_packet": "verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-full-rup-v1",
+    "workflow_path": ".github/workflows/c3333-catalog-full-rup.yml"
+  },
+  "scope": "Full concrete catalog CNF refutation only. Physical interpretation and the official A214294 theorem remain separate obligations."
+}
