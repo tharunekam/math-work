@@ -72,7 +72,7 @@ theorem westAt_testBit (t j : ℕ) :
   induction t generalizing j with
   | zero =>
     have hj : -((j : ℤ)+1) ≠ 0 := by omega
-    simp [westAt, Rule30.state_zero, hj]
+    simp [westAt, Rule30.state_zero, hj] <;> omega
   | succ t ih =>
     cases j with
     | zero =>
@@ -144,7 +144,9 @@ theorem four_dvd_of_actual_prefix_recurrence (n q : ℕ)
 
 theorem actual_high_at_120 : westAt 120 >>> 111 = 401 := by
   have h := actual_edge_nine_phase 111
-  exact h.trans (by decide)
+  rw [show (9+111 : ℕ) = 120 by decide,
+    show phaseNine (111 % 4) = 401 by decide] at h
+  exact h
 
 theorem actual_west_ne_energy_witness :
     westAt 120 ≠ 1040339709325262448634734442822280035 := by

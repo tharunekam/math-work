@@ -147,6 +147,13 @@ def validate_request(request):
         for imported in row["imports"]:
             require(imported == "FormalConjectures.Other.Rule30" or imported == "Mathlib" or
                     imported.startswith("Mathlib.") or imported in seen, "unapproved or unordered import")
+        options = row.get("compiler_options", {})
+        require(isinstance(options, dict), "compiler options must be a structured map")
+        if options:
+            require(row["module"] in {"W21Rule30.SixReturnEnergyObstruction", "W21Rule30.OriginReachabilityWitness"} and
+                    options == {"maxRecDepth": 100000, "maxHeartbeats": 2000000} and
+                    all(type(value) is int for value in options.values()),
+                    "unreviewed per-module resource option")
         seen.add(row["module"])
     declarations = request["declarations"]
     require(1 <= len(declarations) <= 64, "empty or excessive declaration list")
@@ -387,9 +394,11 @@ def main():
             destination = out.joinpath(*row["module"].split(".")).with_suffix(".olean")
             destination.parent.mkdir(parents=True, exist_ok=True)
             label = "module-" + str(index + 1)
+            resource_options = ["-D" + key + "=" + str(value)
+                                for key, value in sorted(row.get("compiler_options", {}).items())]
             command = [str(compiler), "--json", "-j1", memory_flag, "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
                        "-Dprofiler=true", "-Dprofiler.threshold=20", "-Dtrace.profiler=true", "-Dtrace.profiler.threshold=1000000",
-                       "-Dtrace.Elab.definition.header=true", "-Dtrace.Elab.definition.value=true",
+                       "-Dtrace.Elab.definition.header=true", "-Dtrace.Elab.definition.value=true"] + resource_options + [
                        "--root=" + str(sources), "-o", str(destination), str(source)]
             require(invoke(command, sources, results, label, env, 300) == 0, "candidate module failed: " + row["module"])
             read_messages(results / (label + ".stdout.log"))

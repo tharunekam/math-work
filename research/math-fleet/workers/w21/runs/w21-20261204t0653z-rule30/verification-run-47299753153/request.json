@@ -1,0 +1,384 @@
+{
+  "acceptance_conditions": [
+    "All candidate modules and independent exact-type guards compile with exit zero.",
+    "Each declared theorem has a unique position-bound nonce and print-axioms report containing only propext, Classical.choice, Quot.sound.",
+    "The actual canonical full-target type matches the explicit proposition; this is only a type-identity guard.",
+    "Pinned compiler, dependencies, canonical source and helper source identities remain unchanged."
+  ],
+  "canonical_source": {
+    "bytes": 4070,
+    "git_blob": "4290c8796c688fd84d87aa1e761ba39746f0e664",
+    "path": "FormalConjectures/Other/Rule30.lean",
+    "sha256": "65c660e933cf787aa3a972249209d1be32a182a57d3d399a0df801794fedd205"
+  },
+  "declarations": [
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u2200 (a b : Bool) (xs : List Bool), _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs \u2264 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (a :: b :: xs)",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.energy_prepend_two"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true] = [false, true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.step_three"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [false, true, true] = [true, false, true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.step_six"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true]) = [true, false] ++ [true, true]",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.two_step_prefix_extension"
+    },
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, xs.headD false = true \u2192 (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)).headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.no_uniform_strict_descent"
+    },
+    {
+      "expected_type": "\u2200 (x a b : \u2115), (x >>> a) >>> b = x >>> (a + b)",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.shift_right_add"
+    },
+    {
+      "expected_type": "\u2200 (x k : \u2115), (x <<< 1) >>> (k + 1) = x >>> k",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.shift_left_one_cancel"
+    },
+    {
+      "expected_type": "\u2200 (x k : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.zeroStep x >>> (k + 1) = (x >>> (k + 2)) ^^^ ((x >>> (k + 1)) ||| (x >>> k))",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.zeroStep_shift_succ"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_eq"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x >>> 1) = _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x >>> 1",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x / 2) = x / 2",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_half"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), x / 2 \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2192 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixFixedSet_extension"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2194 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_iff"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2194 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefix_extension_iff"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2192 x % 2 = 1 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x % 2 = 1 \u2192 x = 3 \u2228 x = 13 \u2228 x = 27",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.odd_prefix_extensions"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2192 x % 2 = 1 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x % 2 = 0 \u2228 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep x) % 2 = 0 \u2228 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep x)) % 2 = 0",
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "name": "MathFleetW21Rule30.BoundaryResearch.prefix_extension_fails_by_six"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.readLowFirst _root_.MathFleetW21Rule30.BoundaryResearch.longWitness = _root_.MathFleetW21Rule30.BoundaryResearch.longWitnessNat",
+      "module": "W21Rule30.SixReturnEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_encoding"
+    },
+    {
+      "expected_type": "\u2200 (a b : \u2115) (xs : List Bool), _root_.MathFleetW21Rule30.BoundaryResearch.returnRows a (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows b xs) = _root_.MathFleetW21Rule30.BoundaryResearch.returnRows (a + b) xs",
+      "module": "W21Rule30.SixReturnEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.returnRows_add"
+    },
+    {
+      "expected_type": "\u2200 j : Fin 10, (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows j.val _root_.MathFleetW21Rule30.BoundaryResearch.longWitness).headD false = true",
+      "module": "W21Rule30.SixReturnEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_first_ten_black"
+    },
+    {
+      "expected_type": "\u2200 j : Fin 4, _root_.MathFleetW21Rule30.BoundaryResearch.sixAdmissible (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows j.val _root_.MathFleetW21Rule30.BoundaryResearch.longWitness)",
+      "module": "W21Rule30.SixReturnEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_six_windows"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.returnRows 4 _root_.MathFleetW21Rule30.BoundaryResearch.longWitness = [true, true, false, false, false, false, true, true] ++ _root_.MathFleetW21Rule30.BoundaryResearch.longWitness",
+      "module": "W21Rule30.SixReturnEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_prefix_extension"
+    },
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo _root_.MathFleetW21Rule30.BoundaryResearch.longWitness \u2264 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows 4 _root_.MathFleetW21Rule30.BoundaryResearch.longWitness)",
+      "module": "W21Rule30.SixReturnEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_energy_nondecrease"
+    },
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, _root_.MathFleetW21Rule30.BoundaryResearch.sixAdmissible xs \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+      "module": "W21Rule30.SixReturnEnergyObstruction",
+      "name": "MathFleetW21Rule30.BoundaryResearch.no_six_admissible_strict_descent"
+    },
+    {
+      "expected_type": "\u2200 (cs xs : List Bool) (c : Bool) (ys : List Bool) (d : Bool), _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable xs c \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.followControls cs xs c = some (ys, d) \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable ys d",
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "name": "MathFleetW21Rule30.BoundaryResearch.followControls_sound"
+    },
+    {
+      "expected_type": "List.length _root_.MathFleetW21Rule30.BoundaryResearch.originControls = 120",
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "name": "MathFleetW21Rule30.BoundaryResearch.originControls_length"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.followControls _root_.MathFleetW21Rule30.BoundaryResearch.originControls [] true = some (_root_.MathFleetW21Rule30.BoundaryResearch.longWitness, true)",
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "name": "MathFleetW21Rule30.BoundaryResearch.originControls_certificate"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable _root_.MathFleetW21Rule30.BoundaryResearch.longWitness true",
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_origin_reachable"
+    },
+    {
+      "expected_type": "\u2200 (xs : List Bool), xs.headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.stepAux true xs = _root_.MathFleetW21Rule30.BoundaryResearch.step xs",
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "name": "MathFleetW21Rule30.BoundaryResearch.stepAux_true_eq_step_of_head_true"
+    },
+    {
+      "expected_type": "\u2200 {xs : List Bool}, _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable xs true \u2192 xs.headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) true",
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "name": "MathFleetW21Rule30.BoundaryResearch.origin_reachable_return"
+    },
+    {
+      "expected_type": "\u2200 n : \u2115, n \u2264 4 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows n _root_.MathFleetW21Rule30.BoundaryResearch.longWitness) true",
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_returns_reachable"
+    },
+    {
+      "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable xs true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.sixAdmissible xs \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "name": "MathFleetW21Rule30.BoundaryResearch.no_origin_six_admissible_strict_descent"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115) (b : Bool), _root_.MathFleetW21Rule30.BoundaryResearch.westWithWall x b >>> 1 = _root_.MathFleetW21Rule30.BoundaryResearch.highOne x",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.westWithWall_high"
+    },
+    {
+      "expected_type": "\u2200 (x n : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highOne (x >>> n) = _root_.MathFleetW21Rule30.BoundaryResearch.highOne x >>> n",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.highOne_shift"
+    },
+    {
+      "expected_type": "\u2200 (X : \u2115 \u2192 \u2115) (b : \u2115 \u2192 Bool), (\u2200 u, X (u + 1) = _root_.MathFleetW21Rule30.BoundaryResearch.westWithWall (X u) (b u)) \u2192 \u2200 (s n : \u2115), X (s + n) >>> n = _root_.MathFleetW21Rule30.BoundaryResearch.highIter n (X s)",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.high_transport_of_evolution"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115) (b : Bool), (_root_.MathFleetW21Rule30.BoundaryResearch.westWithWall x b).testBit 0 = xor (x.testBit 1) (x.testBit 0 || b)",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.westWithWall_bit_zero"
+    },
+    {
+      "expected_type": "\u2200 (x : \u2115) (b : Bool) (j : \u2115), (_root_.MathFleetW21Rule30.BoundaryResearch.westWithWall x b).testBit (j + 1) = xor (x.testBit (j + 2)) (x.testBit (j + 1) || x.testBit j)",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.westWithWall_bit_succ"
+    },
+    {
+      "expected_type": "\u2200 (t j : \u2115), (_root_.MathFleetW21Rule30.BoundaryResearch.westAt t).testBit j = _root_.Rule30.state t (-((j : \u2124) + 1))",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.westAt_testBit"
+    },
+    {
+      "expected_type": "\u2200 (s n : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.westAt (s + n) >>> n = _root_.MathFleetW21Rule30.BoundaryResearch.highIter n (_root_.MathFleetW21Rule30.BoundaryResearch.westAt s)",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.actual_high_transport"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.westAt 9 = 445",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.actual_west_nine"
+    },
+    {
+      "expected_type": "\u2200 (n q x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highIter (n + q) x = _root_.MathFleetW21Rule30.BoundaryResearch.highIter q (_root_.MathFleetW21Rule30.BoundaryResearch.highIter n x)",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.highIter_add"
+    },
+    {
+      "expected_type": "\u2200 (n x k : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highIter n (x >>> k) = _root_.MathFleetW21Rule30.BoundaryResearch.highIter n x >>> k",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.highIter_shift"
+    },
+    {
+      "expected_type": "\u2200 (n : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highIter n 445 = _root_.MathFleetW21Rule30.BoundaryResearch.phaseNine (n % 4)",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.highIter_445"
+    },
+    {
+      "expected_type": "\u2200 (n : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.westAt (9 + n) >>> n = _root_.MathFleetW21Rule30.BoundaryResearch.phaseNine (n % 4)",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.actual_edge_nine_phase"
+    },
+    {
+      "expected_type": "\u2200 (n q : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highIter q (_root_.MathFleetW21Rule30.BoundaryResearch.westAt (9 + n)) = _root_.MathFleetW21Rule30.BoundaryResearch.westAt (9 + n) \u2192 4 \u2223 q",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.four_dvd_of_actual_prefix_recurrence"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.westAt 120 >>> 111 = 401",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.actual_high_at_120"
+    },
+    {
+      "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.westAt 120 \u2260 1040339709325262448634734442822280035",
+      "module": "W21Rule30.ControlledHighPrefix",
+      "name": "MathFleetW21Rule30.BoundaryResearch.actual_west_ne_energy_witness"
+    }
+  ],
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "formal_repository": "google-deepmind/formal-conjectures",
+  "full_target_proved": false,
+  "mathematical_attribution": {
+    "controlled_origin_and_actual_high_prefix": "W21 claims_audit: finite controlled replay in a left-only relaxation, actual canonical west encoding, causal transport, and exact phase restriction. Controlled witness reachability does not imply canonical singleton reachability.",
+    "local_energy_obstruction": "W21 claims_audit exact list-update counterexample and nonnegative parity-weighted-window obstruction; does not exclude restricted/history-dependent potentials.",
+    "prefix_extension_classification": "W21 claims_audit: exact right-shift closed form and strong induction from the 28 extensions of the 14 valid tails; result concerns only the stated two-bit-prefix mechanism.",
+    "six_return_energy_obstruction": "W21 claims_audit: a concrete120-bit finite seed has four admissible return transitions and an even-length prefix extension. Nonnegative parity-window energy cannot decrease strictly at every transition. This is a proof-strategy obstruction, not a Q01 counterexample."
+  },
+  "milestone": "Eight new declarations establish the finite witness is reachable in a left-only controlled relaxation; fifteen new high-prefix declarations bind the western encoding to actual canonical states and exclude that specific witness at age120. Twenty-three existing dependency declarations are rechecked.",
+  "modules": [
+    {
+      "bytes": 2896,
+      "git_blob": "e0fa92da2e69ab48f1d82684c4aeb6c1b432fb21",
+      "imports": [
+        "Mathlib"
+      ],
+      "module": "W21Rule30.LocalEnergyObstruction",
+      "sha256": "eb26bc407ff5fe0c34375dd39fa316a8723638f645cc87afb4b4c8f7ff6a7b9a",
+      "source_path": "boundary/LocalEnergyObstruction.lean"
+    },
+    {
+      "bytes": 5195,
+      "git_blob": "d2d70aedf9dda5e6b351754c1ae1546be11dc684",
+      "imports": [
+        "Mathlib"
+      ],
+      "module": "W21Rule30.PrefixExtensionClassification",
+      "sha256": "5aee2257299340940438aced4082ab17d233e8e190faee51fa87a7492a7eed5d",
+      "source_path": "boundary/PrefixExtensionClassification.lean"
+    },
+    {
+      "bytes": 4025,
+      "compiler_options": {
+        "maxHeartbeats": 2000000,
+        "maxRecDepth": 100000
+      },
+      "git_blob": "e410ced4918c73d20bdaef56800448cde7f741df",
+      "imports": [
+        "W21Rule30.LocalEnergyObstruction"
+      ],
+      "module": "W21Rule30.SixReturnEnergyObstruction",
+      "sha256": "5f90f3b96791470c1b35f0f3855dd487efabfcb71d5e1a1d6774d836093ece8f",
+      "source_path": "boundary/SixReturnEnergyObstruction.lean"
+    },
+    {
+      "bytes": 5124,
+      "compiler_options": {
+        "maxHeartbeats": 2000000,
+        "maxRecDepth": 100000
+      },
+      "git_blob": "756f4db07fef7d2c54240d170cc6a005f588c4d7",
+      "imports": [
+        "W21Rule30.SixReturnEnergyObstruction"
+      ],
+      "module": "W21Rule30.OriginReachabilityWitness",
+      "sha256": "595dd27bb2ea7f1d209452aa5d83746053afa892bb4a1fafafd6ab6265c1fa37",
+      "source_path": "boundary/OriginReachabilityWitness.lean"
+    },
+    {
+      "bytes": 5871,
+      "git_blob": "331329d88af6f6350c00808f77825532e7f9199d",
+      "imports": [
+        "W21Rule30.PrefixExtensionClassification",
+        "FormalConjectures.Other.Rule30"
+      ],
+      "module": "W21Rule30.ControlledHighPrefix",
+      "sha256": "0e86bf141def4e535540d6f9f3b39b89a70ee6d3f2bbcb722ce5748e69657caf",
+      "source_path": "boundary/ControlledHighPrefix.lean"
+    }
+  ],
+  "official_oma_verdict": null,
+  "packet_path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs",
+  "passing_dependency_receipt": {
+    "artifact_id": 15822416162,
+    "checked_declarations": 26,
+    "diagnostic": "Targeted boundary continuation passed all26 type and nonce-bound allowed-axiom guards. The new packet reuses three of its checked dependency modules; PrefixIteration is not required.",
+    "evidence_commit": "05827964edc5b0ea53979d3f1e8dead1774fcbb0",
+    "new_declarations": 10,
+    "run_id": 47296514943,
+    "status": "research_kernel_checked",
+    "zip_sha256": "efbf5f243c0474f7a3b96a537878e00f4b9b39df9f839875709503222e96441d"
+  },
+  "previous_attempt": {
+    "artifact_id": 15823991249,
+    "diagnostic": "Three dependency modules compiled. OriginReachabilityWitness retained two goals: impossible none=some branch and rewrite of headD before simplification. Both are now repaired. ControlledHighPrefix and the final audit were not reached.",
+    "evidence_commit": "f08fae59fdcc40be63fc7c9a057b226cdbbe9f8d",
+    "run_id": 47298215055,
+    "status": "research_compile_failed",
+    "zip_sha256": "6fa55eddfce6a92fb5b958351010aeb47d1643c013d302983bfd620aae41ee14"
+  },
+  "resource_baseline": {
+    "artifact_id": 15819937623,
+    "evidence_commit": "8446b7f5c4f24a7a4fff427bd0d951e6f90b7544",
+    "observation": "Pure canonical import fails at -M6144; WitnessTransport compiles at measured -M12288. This diagnosis is not repeated.",
+    "run_id": 47290073092,
+    "zip_sha256": "e692e3fbc1d14c2aae1f39d470ee1ea953a613fa6331bf03c3b3b02842719483"
+  },
+  "resource_limits": {
+    "candidate_max_memory_mib": 12288,
+    "host_reserve_mib": 1536
+  },
+  "runtime": {
+    "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_binary_sha256_x86_64_linux": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    }
+  },
+  "runtime_recipe_provenance": {
+    "durable_receipt_commit": "0bed25fba637d9b55f7c886dda910616cb78a2ad",
+    "note": "Compiler binary SHA, runtime lock and installer were checked in the prior MO341854 run. This research workflow does not import or invoke its official OMA verdict.",
+    "prior_evidence_commit": "eee32fdb253ccc2089f2174a1bac2d498e9f2250",
+    "prior_verified_run": 47281526909
+  },
+  "schema_version": 1,
+  "scope": "standalone_research_helpers",
+  "scope_limits": [
+    "Finite controlled replay proves only OriginReachable, not actual full singleton-state reachability.",
+    "The four-divisibility statement applies to exact high-prefix recurrence; eventual center periodicity has not been shown to force that recurrence.",
+    "Actual age120 inequality excludes one specific finite obstruction witness, not all six-return-admissible witnesses."
+  ],
+  "target_id": "Rule30.centerColumn_not_eventually_periodic",
+  "unresolved_obligation": "Construct unbounded actual-seed witnesses or prove the arbitrary-period boundary obstruction. Conditional criteria and finite-mechanism classifications do not establish either obligation.",
+  "workflow_path": ".github/workflows/w21-rule30-research-check.yml"
+}

@@ -1,51 +1,73 @@
-# W21 canonical marker-front and left-clock research check
+# W21 controlled origin and actual high-prefix research check
 
-This separate actual-orbit packet checks six modules and 15 public theorem
-signatures. The previously verified FrontCertificateBound and SeedSupport supply
-four dependency theorems. The eleven new public theorems come from InverseMarker
-(four), MarkerFrontBound (two), LeftClockSpacing (four) and LagTwoWesternHamming (one). LeftClockSpacing
-also contains two private Boolean lemmas compiled in the module and included in
-the dependency axiom closures of its public theorems.
+This targeted research packet checks five modules and 46 exact theorem
+signatures. Three previously checked dependencies supply 23 declarations:
+LocalEnergyObstruction (5), PrefixExtensionClassification (11), and
+SixReturnEnergyObstruction (7). Two new modules supply the other 23:
+OriginReachabilityWitness (8) and ControlledHighPrefix (15).
 
-InverseMarker adapts three one-step sponsor preimage arguments to the actual
-canonical Rule30 update, then packages interval contraction when 010 markers
-have a uniform maximum gap. MarkerFrontBound iterates that contraction and uses
-actual singleton-seed support to bound comparisons with a marker-rich background.
-LeftClockSpacing supplies local implications between black and white left
-diagonals of actual canonical states. The marker density, background structure,
-and long-time diagonal hypotheses remain explicit. None of these results
-constructs arbitrary-depth witnesses or excludes every candidate center period.
+The new modules formalize two distinct statements. The first replays a finite
+120-control word from an empty left half and a black center in a **left-only
+controlled relaxation**. It establishes reachability of the finite energy
+witness under that relation, not in the actual full singleton-seed evolution.
+The second binds the integer western profile directly to actual canonical Rule30
+states and proves causal high-prefix transport, a four-phase restriction, and
+an exact inequality excluding the specific finite witness at age 120. Exact
+profile-prefix recurrence has not been derived from center periodicity.
+Neither result solves the full nonperiodicity problem.
 
-The runtime is unchanged: Formal Conjectures
-`9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Lean 4.33.1 compiler
-`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, Mathlib
-`0df444a360eaa60ab8c11dca51a86af692955474`, all nine dependency revisions, and the
-actual `FormalConjectures.Other.Rule30` source are checked. No unported sponsor
-module or finite-certificate resource option is included. This packet uses the
-same standalone research driver bytes as the passing 39-declaration run
-`47293537206`.
+## Exact runtime and acceptance
 
-The canonical root type identity and each independently explicit public theorem
-type must check. Every axiom report must occur at its own nonce-bound guard
-position and contain only `propext`, `Classical.choice`, or `Quot.sound`.
-Complete raw stdout/stderr, commands, exit codes, source bytes, compiler and
-dependency identities, before/after hashes, generated guard and receipt checksums
-are retained. All-or-nothing research acceptance is separate from an official
-OMA root verdict. Every receipt retains `full_target_proved: false`,
-`official_oma_verdict: null`, and `upstream_merged: false`.
+The canonical runtime is Formal Conjectures commit
+`9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Lean 4.33.1 (compiler
+`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`. The actual FC module is built, its source
+blob is verified, and the compiler binary and all nine dependency revisions are
+checked. No sponsor Lean 4.35 module is imported.
 
-This packet is staged separately from origin/high-prefix checks. The runner is
-read-only, with a 90-minute job limit, 4,200-second driver limit, 300 seconds per
-candidate/guard and the previously measured memory ceiling. The completed
-receipt must be archived outside the workflow trigger path.
+All five modules and all 46 independent type guards must compile. Every axiom
+report is matched to a fresh nonce and the exact generated guard filename,
+line, column and information severity. Only `propext`, `Classical.choice`, and
+`Quot.sound` are permitted. The canonical target type is checked by reflexive
+type identity only. Complete source bytes, command lines, raw stdout/stderr,
+exit statuses, before/after source and dependency identities, compiler identity,
+resource observations, and checksums are preserved.
 
-## Conditional western Hamming bound
+The standalone result always keeps `full_target_proved: false`,
+`official_oma_verdict: null`, and `upstream_merged: false`. The preceding run
+`47296514943` passed its own 26-declaration request; that does not pre-accept
+these 23 new declarations.
 
-The sixth module assumes that arbitrarily large left-moving diagonals are
-eventually black. For each count `M`, it deduces that every sufficiently late
-pair of canonical rows two ticks apart has `M` distinct strictly western sites
-that change from white to black. The assumption is explicit in its independent
-expected type, remains undischarged by this module, and has a separately pending
-external attribution audit. Its two private helpers are compiled and lie in the
-public theorem's axiom closure. This conditional implication does not prove the
-center-column conjecture or assert that all candidate periods are excluded.
+## Bounded resource settings
+
+The same measured memory policy selects at most 12,288 MiB with a 1,536 MiB
+reserve below physical/cgroup capacity. The negative `-M6144` canonical import
+diagnostic was captured by run `47290073092` and is not repeated. Each candidate
+and final guard has a 300-second timeout; the driver total is 4,200 seconds and
+the hosted job limit is 90 minutes. Declaration header/value profiling is retained.
+
+The only permitted module-specific options are `maxRecDepth=100000` and
+`maxHeartbeats=2000000`, as exact positive integer values, on the two named
+finite replay modules (SixReturnEnergyObstruction and OriginReachabilityWitness).
+ControlledHighPrefix and all other modules receive no extra flags. Source-level
+options, native decision tactics, custom axioms, and kernel-trust options remain
+prohibited. The flags affect bounded elaboration effort, not the kernel or axiom
+acceptance criteria.
+
+Actions remain pinned and read-only. The workflow runs only on its owned worker
+branch and input paths. Completed receipts belong outside those trigger paths.
+
+## Exact repair receipt
+
+Run `47298215055` compiled the three dependencies, then reported two unfinished
+proof goals in the origin relaxation. This request contains their exact source
+repairs: eliminating an impossible `none = some` equality and rewriting the
+retained `headD` hypothesis before simplification. No other candidate source,
+signature, resource setting, or audit rule changed. The original failed receipt
+is preserved separately.
+
+Run `47299753153` confirmed the origin replay compiles. Its two high-prefix
+diagnostics are addressed by closing the remaining linear arithmetic goal and
+rewriting closed index and phase computations in the symbolic age-120 bridge.
+All theorem statements, module-specific performance limits, and audit rules
+remain unchanged.
