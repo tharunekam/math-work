@@ -39,7 +39,7 @@ theorem early_steps {m b : ℝ} {k : ℕ} {u : ℂ} {r : ℕ→ℂ}
   | succ j ih =>
     let x : ℝ := (j:ℝ)+2
     have hx : 2 ≤ x := by dsimp [x]; linarith only [Nat.cast_nonneg (α:=ℝ) j]
-    have hsmall : 2*x ≤ k := by exact_mod_cast hj
+    have hsmall : 2*x ≤ k := by dsimp [x]; exact_mod_cast (show 2*(j+2) ≤ k by omega)
     have hkx : x ≤ k := by linarith
     have hp : 0 < x := by linarith
     have hi := step_norm hk (kr.le.trans hb) hm hs hu (by omega : j+1 < k) rows
@@ -68,8 +68,8 @@ theorem high_steps {m b : ℝ} {k : ℕ} {u : ℂ} {r : ℕ→ℂ}
     · exact (early_steps hk hb hm hs hu h0 rows (j+1) he).trans (base _)
     let x : ℝ := (j:ℝ)+2
     have hx : 2 ≤ x := by dsimp [x]; linarith only [Nat.cast_nonneg (α:=ℝ) j]
-    have hkx : x ≤ k := by exact_mod_cast (show j+2 ≤ k by omega)
-    have hlarge : (k:ℝ) ≤ 2*x := by exact_mod_cast (show k ≤ 2*(j+2) by omega)
+    have hkx : x ≤ k := by dsimp [x]; exact_mod_cast (show j+2 ≤ k by omega)
+    have hlarge : (k:ℝ) ≤ 2*x := by dsimp [x]; exact_mod_cast (show k ≤ 2*(j+2) by omega)
     have ht := step_norm hk (kr.le.trans hb) hm hs hu hj rows
     change ‖delta r (j+1)‖ ≤ (1-1/(3*x))*‖delta r j‖+
       (2/(k:ℝ))/‖1+rowG m k b x u‖ at ht
@@ -81,7 +81,7 @@ theorem high_steps {m b : ℝ} {k : ℕ} {u : ℂ} {r : ℕ→ℂ}
       ring
     have hprev := ih (by omega)
     have hcoef : (1-1/(3*x))*‖delta r j‖ ≤ ‖delta r j‖ :=
-      mul_le_of_le_one_left (norm_nonneg _) (by have : 0 ≤ 1/(3*x) := by positivity; linarith)
+      mul_le_of_le_one_left (norm_nonneg _) (sub_le_self _ (div_nonneg (by norm_num) (by linarith)))
     rw [layer_step hj,heq]
     linarith only [ht,hcoef,hf,hprev]
 

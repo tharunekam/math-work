@@ -61,6 +61,7 @@ theorem row {m n k i l : ℕ} {z T : ℂ} (hk : 0 < k) (hm : k < m) (hn : k ≤ 
     rw [div_self hj,sub_self,zero_mul,zero_mul] 
     have hunit : ((i:ℂ)+1)*(1/((i:ℂ)+1))=1 := by field_simp
     rw [hunit,sub_self,zero_mul,zero_mul] at h
+    rw [show ((i:ℂ)+1)*T*(r m n k z (i+1)/((i:ℂ)+1))=T*r m n k z (i+1) by field_simp [hj]]
     unfold centered
     linear_combination h
 

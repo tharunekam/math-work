@@ -37,7 +37,8 @@ theorem scaled_increment {m b : ℝ} {k j : ℕ} {u : ℂ} {r : ℕ→ℂ}
     (k:ℂ)*delta r (j+1)-equilibrium m k b x u =
       rowG m k b (x-1) u/(1+rowG m k b x u)*((k:ℂ)*delta r j-equilibrium m k b x u) := by
   let x:ℝ := (j:ℝ)+2
-  change (k:ℂ)*delta r (j+1)-equilibrium m k b x u = _
+  change (k:ℂ)*delta r (j+1)-equilibrium m k b x u =
+    rowG m k b (x-1) u/(1+rowG m k b x u)*((k:ℂ)*delta r j-equilibrium m k b x u)
   have kr : (0:ℝ) < k := by exact_mod_cast hk
   have hx : 2 ≤ x := by dsimp [x]; linarith only [Nat.cast_nonneg (α:=ℝ) j]
   have hxk : x ≤ k := by dsimp [x]; exact_mod_cast (show j+2 ≤ k by omega)
@@ -52,7 +53,8 @@ theorem scaled_increment {m b : ℝ} {k j : ℕ} {u : ℂ} {r : ℕ→ℂ}
   have he := (differences (m:=m) kr hb hx (by linarith)).2.2
   have hcast := congrArg Complex.ofReal he
   push_cast at hcast
-  apply recenter_step (D:=(forcing m x:ℂ)) hZ
+  apply recenter_step (G:=rowG m k b (x-1) u) (Z:=1+rowG m k b x u)
+    (D:=(forcing m x:ℂ)) hZ
   · rw [eq,←hcast]
     push_cast
     ring
@@ -68,7 +70,9 @@ theorem low_tracker {m b : ℝ} {k : ℕ} {u : ℂ} {r : ℕ→ℂ}
   induction j with
   | zero =>
     have h := scaled_increment hk hb hb1 hm hu hj rows
-    simp [rowG,hold,weight] at h
+    have hzero : rowG m k b (2-1) u=0 := by norm_num [rowG,hold,weight]
+    simp only [Nat.cast_zero,zero_add] at h
+    rw [hzero,zero_div,zero_mul] at h
     have hz := (equilibrium_bounds (m:=m) u kr hb hb1 (x:=2) le_rfl (by exact_mod_cast (show 2 ≤ k by omega)) hm hu).2.1
     simpa only [Nat.cast_zero,zero_add,h,norm_zero] using hz
   | succ j ih =>
@@ -83,7 +87,7 @@ theorem low_tracker {m b : ℝ} {k : ℕ} {u : ℂ} {r : ℕ→ℂ}
     rw [he,norm_mul]
     have ht := sorted_transfer u kr hb (by linarith : 2 ≤ x) hxk hm hs hu
     have ht1 : ‖rowG m k b (x-1) u/(1+rowG m k b x u)‖ ≤ 1 :=
-      ht.trans (by have : 0 ≤ 1/(3*x) := by positivity; linarith)
+      ht.trans (sub_le_self _ (div_nonneg (by norm_num) (by linarith)))
     apply (mul_le_of_le_one_left (norm_nonneg _) ht1).trans
     have hprev := ih (by omega)
     rw [h₂] at hprev
