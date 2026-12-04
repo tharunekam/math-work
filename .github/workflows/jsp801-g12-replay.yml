@@ -1,0 +1,18 @@
+name: JSP801 mixed odd coefficients replay
+on:
+  push:
+    branches: [research/jsp801-host-g12-20261204t2054z]
+    paths: [.github/workflows/jsp801-g12-replay.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [5,7,9,11]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-odd12/replay.sh ${{ matrix.k }}
