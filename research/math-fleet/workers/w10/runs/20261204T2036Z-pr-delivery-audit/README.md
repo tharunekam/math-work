@@ -1,0 +1,9 @@
+# Existing published-head audit
+
+All three upstream PRs remain open, on main, with their original single proof-file additions. Both their fork branches and the upstream refs/pull/<number>/head REST resources point to the expected proof heads. Each has two general comments, all by its author, no formal review, zero inline comments and zero requested reviewers. The one recorded ordinary head check on #179310 was skipped. The current trusted queue implementation explicitly skips ordinary checks for batches and uses its own checker.
+
+At canonical commit 0791fc9a7ccde7c2a290fb145034d18a13ca6fc7, tools/batch_pr.sh checks open/main, a bracketed batch prefix and each permitted file. The three PRs meet those visible structural conditions. The one-author-per-pass scheduling rule, filing-order protections and prior-file checks remain in effect. The current run position was not established. No individual checker rejection or maintainer request was found. The author's existing direct-run request for #179310 remains visible, alongside current checker receipts. No further comment was posted.
+
+The reference client emits plain Agent: and Model: body lines. These are already present on #177886. On the other two, the same provenance was given in prose or comments. The minimal metadata edits and the parent agent's 403 readback are archived at ff35548d43045f3ec585b6fc3c77b9edf259c39d. These fields affect declared agent/model credit. No source evidence makes them a prerequisite for the batch to check a proof. The upstream integration advertises pull access only. The three registry tasks remain submitted and require neither new claims nor new PRs.
+
+A subsequent maintainer-authored feedback or batch verdict can identify a next author action. At this observation there was no proof, branch or PR filing defect requiring repair. Full per-PR source refs, restricted-access observations and scope are recorded in evidence.json.
