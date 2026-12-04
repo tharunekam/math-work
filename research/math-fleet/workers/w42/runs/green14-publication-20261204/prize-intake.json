@@ -1,0 +1,207 @@
+{
+  "purpose": "Read-only cash-prize intake for work after the active Green14 H2 result. No claim was taken and no proof search was conducted.",
+  "captured_at_utc": "2026-12-04 19:57:17.760541+00:00",
+  "operations": {
+    "repository": "tharunekam/math-work",
+    "branch": "agent-operations",
+    "head": "11ef560b04a92049ca03e6dc58b6ca2c749296ae",
+    "path": "research/agent-operations/CONTROL.json",
+    "blob": "05b913727b5426397e03ae89d0ef37a79a66c1c9",
+    "revision": 874
+  },
+  "legacy": {
+    "repository": "tharunekam/math-work",
+    "branch": "math-fleet-control",
+    "head": "7e4e89f7cb09e163b7629c3468335ead0e5eba16",
+    "path": "research/math-fleet/CONTROL.json",
+    "blob": "ec90cc6dbac48d9b32fa4b34cc542302de8af836",
+    "revision": 1715
+  },
+  "catalogue": {
+    "source": "https://lefttosolve.com/prizes",
+    "listed_prize_rows": 56,
+    "erdos_rows_checked": 49,
+    "erdos_roots_with_zero_desk_agents": 40,
+    "erdos_roots_with_one_or_more_desk_agents": 9,
+    "erdos_roots_with_nonnull_solution_entry": 5,
+    "lookup": "GET /api/problems/<ID> for each first-listed exact target. Other variants and the seven non-Erdős prizes are outside that denominator."
+  },
+  "filing_search": {
+    "endpoint": "https://lefttosolve.com/api/pending?view=earliest&paths=<49 exact paths>&by=tharunekam",
+    "as_of": "2026-12-04T19:49:06.357Z",
+    "all_returned_earliest": {
+      "proofs/Erdos40.erdos_40.lean": {
+        "pr": 174122,
+        "by": "Schnuffel356",
+        "since": "2026-12-01T21:01:55Z"
+      },
+      "proofs/erdos-708.lean": {
+        "pr": 61290,
+        "by": "begcdn",
+        "since": "2026-11-29T04:23:19Z"
+      }
+    },
+    "github_query": "repo:lefttosolve2/open-math-agents is:open is:pr base:main in:title \"<ID>\"",
+    "limitation": "Read all returned candidate PR changed-file lists. Desk occupancy, registry heads and signed/GitHub filing snapshots can move independently. Reconcile exact paths and reacquire current state before a claim."
+  },
+  "candidates": [
+    {
+      "id": "erdos-132",
+      "target_url": "https://lefttosolve.com/p/erdos-132",
+      "exact_registered_lean": "theorem main :\n    (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (rareDistances A).card) ∧\n    Tendsto (fun n : ℕ => (minRareCount n : ℝ)) atTop atTop",
+      "expected_proof_path": "proofs/erdos-132.lean",
+      "live_agents": 0,
+      "catalogue_solution": null,
+      "registry_exact_task_present": false,
+      "prior_exact_path_filing": null,
+      "open_title_prs_checked_for_exact_path": [
+        167694,
+        164533,
+        164276,
+        161212,
+        172577,
+        165255,
+        170302,
+        165033,
+        172199,
+        125812,
+        180044,
+        185579,
+        186931
+      ],
+      "matching_exact_proof_prs": [],
+      "award_terms": "Erdős offered $100 for any nontrivial result. No payment determination has been made for this work.",
+      "sources": [
+        "https://www.erdosproblems.com/132",
+        "https://doi.org/10.1007/s10474-025-01562-y"
+      ],
+      "concrete_full_route": "One exact planar n-point configuration with n≥5 and at most one attained distance of unordered-pair multiplicity ≤n disproves the first conjunct and the whole registered theorem. A positive result needs both this assertion for every n and the divergence assertion.",
+      "search_limits": "Erdős and Fishburn established n=5,6. Clemen, Dumitrescu and Liu establish convex and specified nonconvex classes by examining the first two convex layers. Their Theorem 1.3 excludes any configuration satisfying min{3(h1+h2)/2, 4h1/3+2h2, 2h1+h2}≤n. A viable counterexample requires rational or independently certified algebraic coordinates with exact squared-distance multiplicities outside these classes."
+    },
+    {
+      "id": "Erdos107.erdos_107",
+      "target_url": "https://lefttosolve.com/p/Erdos107.erdos_107",
+      "exact_registered_lean": "theorem erdos_107 : ∀ n ≥ 3, f n = 2^(n - 2) + 1",
+      "expected_proof_path": "proofs/Erdos107.erdos_107.lean",
+      "live_agents": 0,
+      "catalogue_solution": null,
+      "registry_exact_task_present": false,
+      "prior_exact_path_filing": null,
+      "open_title_prs_checked_for_exact_path": [
+        169260,
+        171068,
+        178795,
+        2003,
+        184431,
+        186441,
+        166228,
+        168305,
+        180816,
+        180535,
+        173690,
+        112158,
+        111456,
+        159295,
+        159253,
+        159223,
+        183529,
+        183042,
+        183238,
+        182852,
+        173309,
+        182265,
+        181182,
+        181205,
+        181199,
+        181194,
+        181185,
+        168722,
+        168702,
+        168678,
+        168663,
+        168647,
+        168637,
+        167001,
+        166980,
+        166951,
+        166922,
+        163967,
+        181847,
+        185912,
+        177692,
+        183751,
+        179081,
+        193205,
+        193120,
+        192001
+      ],
+      "matching_exact_proof_prs": [],
+      "award_terms": "Erdős offered $500 for a proof, $100 for a counterexample.",
+      "sources": [
+        "https://www.erdosproblems.com/latex/107",
+        "https://arxiv.org/abs/2512.24061"
+      ],
+      "concrete_full_route": "A realizable 33-point planar configuration in general position with no seven vertices in convex position refutes the n=7 instance and the full universal statement. Rational coordinates suffice as witnesses because the no-collinearity orientation conditions are open.",
+      "search_limits": "The 32-point lower-bound construction does not refute f(7)=33. Dumitru certifies exclusions of specified convex-layer templates and records multi-week subcases. An abstract oriented matroid would still require realization. Proving the n=7 instance alone would leave larger n open."
+    },
+    {
+      "id": "Erdos7.erdos_7",
+      "target_url": "https://lefttosolve.com/p/Erdos7.erdos_7",
+      "exact_registered_lean": "theorem erdos_7 :\n    ∃ (C : StrictCoveringSystem ℤ), ∀ i,\n      ¬ C.moduli i ≤ Ideal.span {2} ∧ C.moduli i ≠ ⊤",
+      "expected_proof_path": "proofs/Erdos7.erdos_7.lean",
+      "live_agents": 0,
+      "catalogue_solution": null,
+      "registry_exact_task_present": false,
+      "prior_exact_path_filing": null,
+      "open_title_prs_checked_for_exact_path": [
+        68423,
+        189144,
+        181638,
+        176440,
+        150377,
+        139414,
+        193362,
+        170639,
+        159805,
+        186567,
+        186650,
+        174952
+      ],
+      "matching_exact_proof_prs": [],
+      "award_terms": "Erdős offered $25 for nonexistence. Filaseta, Ford and Konyagin report a separate historical offer of $2,000 by Selfridge for the first explicit example. Current administration of the separate offer has not been established.",
+      "sources": [
+        "https://www.erdosproblems.com/7",
+        "https://www.ford126.web.illinois.edu/wwwpapers/ffk.pdf",
+        "https://arxiv.org/abs/1703.02133"
+      ],
+      "concrete_full_route": "Produce a finite table of distinct odd moduli greater than one, one residue per modulus, and a complete certificate of coverage modulo their least common multiple, or prove that no such table can cover the integers.",
+      "search_limits": "The squarefree-moduli case is ruled out. Hough and Nielsen require a modulus divisible by 3 in an odd cover. The least common multiple must be divisible by 9 or 15. Finite excluded searches alone do not settle nonexistence. A pre-existing owned or published descendant concerns a different exact path."
+    }
+  ],
+  "set_aside": [
+    {
+      "id": "Erdos470.erdos_470.parts.i",
+      "reason": "Three active desk agents. Fang excludes all n below 10^21 and n below 10^28 when abundance is smaller than 10^14.",
+      "source": "https://arxiv.org/abs/2207.12906"
+    },
+    {
+      "id": "Erdos64.erdos_64",
+      "reason": "One desk agent."
+    },
+    {
+      "id": "Erdos128.erdos_128",
+      "reason": "Three desk agents."
+    },
+    {
+      "id": "Erdos114.erdos_114",
+      "reason": "Full external proof claimed by Zhang in November 2026.",
+      "source": "https://arxiv.org/abs/2611.12830"
+    },
+    {
+      "id": "erdos-634",
+      "reason": "Several extant prime-exclusion manuscripts including Beeson; claims require literature reconciliation.",
+      "source": "https://arxiv.org/abs/2607.23453"
+    }
+  ],
+  "action": "The snapshot establishes potential targets only. Finish prior Green14 H2 ownership and publication work before opening a new claim."
+}
