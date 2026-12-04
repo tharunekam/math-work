@@ -70,3 +70,5 @@ Ninth checkpoint: STRUCTURAL-RESULTS-CHECKPOINT.md records the fifth actual Lean
 Tenth checkpoint: RECONSTRUCTION-DIAMETER-CHECKPOINT.md preserves reviewed arbitrary/half-core field reconstruction, sharp and sparse diameter-star restrictions, regular-cycle attachment bounds, all-endpoint chains, and the rich-circle rank/surplus theorem. Original target remains open; five partial Lean helpers remain checked.
 
 Continuation checkpoint: CONTINUATION.md consolidates exact scope, five authentic partial Lean checks, latest reviewed mathematics, the remaining global gap, and safe ownership/publication instructions. The original target remains unsolved.
+
+Twelfth checkpoint: MATCHING-CIRCLE-CHECKPOINT.md preserves reviewed populated-circle and near-maximal diameter-matching obstructions, exact independent integer verification and the refreshed source/ownership audit. The full original problem remains open.

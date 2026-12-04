@@ -49,3 +49,7 @@ The new registry imported `lefttosolve:JSP-000899` from this same W05 history. I
 For a complete solution, refresh the Justin awards CONTRIBUTING, award process and participation clarification. This legacy target requires a complete pinned external proof package before a catalog-only registration PR. No Lean files belong in that awards diff. A separate Left to Solve catalog submission requires the actual eligible unchanged target, current official accepted verdict and independent review, followed by the existing single publisher. A timeout is reconciled against the exact remote head and existing PR before any retry. Completion is recorded only from canonical acceptance, with award and payment requiring separate evidence.
 
 The authorized recurring continuation remains enabled and has been updated to these sources. It must defer while another live owner holds this exact task. A scheduled invocation is not evidence of continuous execution, a proved theorem, or acceptance.
+
+## Resumed checkpoint 12
+
+The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds reviewed circle bounds3k≤4d+2 (antipodal3k≤4d), an independent exact finite-field replay, and one-spare-distance matching rigidity for k≥12. Original problem still open. Current foreground owns operations generation2 and worker-only W05 generation17; always read fresh control before resuming. Lower thresholds and global forcing remain in active disjoint research.

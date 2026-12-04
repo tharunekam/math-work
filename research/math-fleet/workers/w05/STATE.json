@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w05",
-  "updated_at": "2026-12-04T03:59:20.634807+00:00",
+  "updated_at": "2026-12-04T06:00:07.794262+00:00",
   "status": "active_research",
   "active_run": "w05-e9b14dc2-20261203-justin-open",
   "active_target": "JSP-000899",
@@ -142,12 +142,21 @@
       "regular_odd_cycle_leaves": "one leaf forces m-1 distances; two force m",
       "rich_circle_rank": "<=16H beyond explicit K(H)",
       "full_original_target_proof": false
+    },
+    "reviewed_circle_matching_results": {
+      "circle_bound": "3k<=4d+2 for d>=6 and an off-circle noncentral site",
+      "antipodal_circle_bound": "3k<=4d",
+      "matching_rigidity": "k>=12 and <=k+1 endpoint distances force common midpoint",
+      "finite_certificate_orders": 69,
+      "threshold_cases": 5730,
+      "independent_integer_verifier_exit": 0,
+      "full_original_target_proof": false
     }
   },
-  "next_action": "Acquire fresh ownership without racing a live run; resume CONTINUATION.md and seek a global Euclidean forcing argument for the remaining low-degree/no-rich-circle cases. Reconcile imported operations alias before any publication.",
+  "next_action": "Continue active proof lanes; combine only independently reviewed exact statements. Resolve arbitrary low-degree diameter configurations and no-rich-circle cases before original-target submission.",
   "repository": "tharunekam/math-work",
-  "checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/CONTINUATION.md",
-  "worker_generation": 16,
+  "checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/MATCHING-CIRCLE-CHECKPOINT.md",
+  "worker_generation": 17,
   "target_generation": 1,
   "historical_seed": {
     "worker_id": "w05",
@@ -173,8 +182,22 @@
     "status": "preserved; not solved; user explicitly requested a new genuine-open Justin Sun problem"
   },
   "latest_research_checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899",
-  "research_status": "Original JSP-000899 remains open. Five exact partial Lean files checked; all stated checkpoint10 mathematical results now independently reviewed, including reflection bridge. No original solution, registration, submission, acceptance or award.",
-  "active_subtasks": [],
-  "continuation_ready": true,
-  "original_problem_completed": false
+  "research_status": "Original target open. New independently reviewed populated-circle bound and one-spare-distance matching rigidity; exact finite-field certificate independently replayed. Five prior Lean helpers, no full target verification or submission.",
+  "active_subtasks": [
+    {
+      "owner": "matching_rigidity",
+      "scope": "Smaller and arbitrary-slack diameter matchings"
+    },
+    {
+      "owner": "concurrent_review",
+      "scope": "Circle refinements and independent matching review"
+    },
+    {
+      "owner": "global_forcing",
+      "scope": "Global algebraic-distance forcing independent of diameter/core-field failure"
+    }
+  ],
+  "continuation_ready": false,
+  "original_problem_completed": false,
+  "operations_generation": 2
 }
