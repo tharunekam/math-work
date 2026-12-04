@@ -10,7 +10,13 @@ This leaf concerns a 16-vertex weighted Vega graph. It is not the full Erdős 12
 
 No upstream PR was created for this target. The exact proof path was absent on upstream main, and exact-ID PR search returned no results in the latest read-only audit on 2026-12-04T07:09:44Z. These observations do not replace a fresh pre-publication audit.
 
-## Latest verified milestone: 190 declarations
+## Latest verified milestone: 268 distinct declarations across two runs
+
+[Run 47300029257](https://github.com/tharunekam/math-work/actions/runs/47300029257), job 144930426280, verified all 78 declarations of the self-contained five-cycle file at commit `11eac847182df63690db231054ef3df7daa78fd2`. Source SHA-256: `d05fc54116abb91bbe950c7bc888898cc26dd0e9c98196cfb3c44f5731337086`. The command exited zero, stderr empty, no timeout; all reported axioms are approved. The theorem `MathFleetC5Incidence.near_cycle_sparse_mask` covers a finite triangle-free graph with an induced C5, independent-set mass at most 2/5, and 13e+6tau<=2/5 (e is bad mass, tau is twin mass outside the literal cycle). It returns a feasible mask and one pivot with ordered energy at most 1/25. The complete proof, including mass clipping, ten-witness averaging, energy estimates and graph integration, passed. These 78 names are distinct from the prior 190. This is not official acceptance of the unrestricted target.
+
+The research checker now tests the conditional statement that the exact upstream H1 follows from the residual domain. That check does not prove the residual premise. The target remains IN_PROGRESS, one sorry, no PR.
+
+## Verified 190-declaration scope
 
 [Run 47297294457](https://github.com/tharunekam/math-work/actions/runs/47297294457) / job 144921325608 checked commit `27a2c5463b2541d34dd77bb205e6725352c6b7b7`. All seven `lake env lean` commands exited zero, with empty stderr and no timeouts. The kernel reported only propext, Classical.choice, and Quot.sound. The 190 declarations are distinct; compiler warnings, command output, source digests, and individual axiom reports are in `verification/receipts/47297294457/`.
 
