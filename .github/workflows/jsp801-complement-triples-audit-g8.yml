@@ -1,0 +1,22 @@
+name: JSP801 exact complementary triple inventory and hash audit
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-complement-triples-check-g8]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify inverse-lift inventory and exact captured bytes
+        run: |
+          set -euo pipefail
+          git init /tmp/audit
+          cd /tmp/audit
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-pair-complement-triples
+          python3 --version
+          python3 check_inventory.py
+          sha256sum check_inventory.py RECEIPT.json
