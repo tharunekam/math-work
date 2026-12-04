@@ -66,7 +66,6 @@ def sources(w):
     assert x.count("for(int a=-27;a<=27;a++)")==2
     x=x.replace("for(int a=-27;a<=27;a++)","for(int a:avalues)")
     x=replace(x,"assert(!hit);excluded++;","if(!hit)excluded++;")
-    x=replace(x,r'<<" hit=0\n";',r'<<" hit="<<hit<<"\n";')
     x=replace(x,"assert(rows.size()==209&&degenerate==15&&excluded==194);","")
     s["verify_triple_rank3.cpp"]=x
     return s
