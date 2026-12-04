@@ -35,9 +35,7 @@ def word : List Event := [
     ⟨.c,.first,.again []⟩,
     ⟨.a,.second,.again [(.both,[]),(.second,[.both,.first])]⟩,
     ⟨.c,.first,.again [(.first,[])]⟩,
-    ⟨.a,.both,.again []⟩,
-    ⟨.b,.first,.again [(.first,[])]⟩,
-    ⟨.a,.first,.again []⟩]
+    ⟨.a,.both,.again []⟩]
 theorem records : architectRecord (true,X)=[2,0,4,0,1] ∧ architectRecord (true,Y)=[1,4,0,0,0,1,0] := ⟨rfl,rfl⟩
 theorem checked : accepts (architectRecord (true,X)) (architectRecord (true,Y)) word=true := rfl
 theorem triangle (g : Family) (hl : g.leftRecord=architectRecord (true,X))
@@ -75,9 +73,7 @@ def word : List Event := [
     ⟨.a,.second,.again [(.both,[]),(.second,[.both,.first])]⟩,
     ⟨.c,.both,.again [(.both,[])]⟩,
     ⟨.a,.both,.again []⟩,
-    ⟨.b,.second,.again []⟩,
-    ⟨.b,.first,.again [(.first,[])]⟩,
-    ⟨.a,.first,.again []⟩]
+    ⟨.b,.second,.again []⟩]
 theorem records : architectRecord (true,X)=[2,0,4,0,1] ∧ architectRecord (true,Y)=[2,2,0,0,0,1,1,0] := ⟨rfl,rfl⟩
 theorem checked : accepts (architectRecord (true,X)) (architectRecord (true,Y)) word=true := rfl
 theorem triangle (g : Family) (hl : g.leftRecord=architectRecord (true,X))
@@ -115,9 +111,7 @@ def word : List Event := [
     ⟨.a,.second,.again [(.both,[]),(.second,[.both,.first])]⟩,
     ⟨.c,.both,.again [(.both,[])]⟩,
     ⟨.a,.both,.again []⟩,
-    ⟨.b,.second,.again []⟩,
-    ⟨.b,.first,.again [(.first,[])]⟩,
-    ⟨.a,.first,.again []⟩]
+    ⟨.b,.second,.again []⟩]
 theorem records : architectRecord (true,X)=[2,0,4,0,1] ∧ architectRecord (true,Y)=[2,2,0,0,0,2,0,0,0] := ⟨rfl,rfl⟩
 theorem checked : accepts (architectRecord (true,X)) (architectRecord (true,Y)) word=true := rfl
 theorem triangle (g : Family) (hl : g.leftRecord=architectRecord (true,X))
@@ -155,9 +149,7 @@ def word : List Event := [
     ⟨.a,.second,.again [(.both,[]),(.second,[.both,.first])]⟩,
     ⟨.c,.both,.again [(.both,[])]⟩,
     ⟨.a,.both,.again []⟩,
-    ⟨.b,.second,.again []⟩,
-    ⟨.b,.first,.again [(.first,[])]⟩,
-    ⟨.a,.first,.again []⟩]
+    ⟨.b,.second,.again []⟩]
 theorem records : architectRecord (true,X)=[2,0,4,0,1] ∧ architectRecord (true,Y)=[2,1,0,0,1,2,0] := ⟨rfl,rfl⟩
 theorem checked : accepts (architectRecord (true,X)) (architectRecord (true,Y)) word=true := rfl
 theorem triangle (g : Family) (hl : g.leftRecord=architectRecord (true,X))
@@ -195,9 +187,7 @@ def word : List Event := [
     ⟨.a,.second,.again [(.both,[]),(.second,[.both,.first])]⟩,
     ⟨.c,.both,.again [(.both,[])]⟩,
     ⟨.a,.both,.again []⟩,
-    ⟨.b,.second,.again []⟩,
-    ⟨.b,.first,.again [(.first,[])]⟩,
-    ⟨.a,.first,.again []⟩]
+    ⟨.b,.second,.again []⟩]
 theorem records : architectRecord (true,X)=[2,0,4,0,1] ∧ architectRecord (true,Y)=[2,1,0,0,2,1,0,0] := ⟨rfl,rfl⟩
 theorem checked : accepts (architectRecord (true,X)) (architectRecord (true,Y)) word=true := rfl
 theorem triangle (g : Family) (hl : g.leftRecord=architectRecord (true,X))
@@ -233,9 +223,7 @@ def word : List Event := [
     ⟨.c,.first,.again []⟩,
     ⟨.a,.second,.again [(.both,[]),(.second,[.both,.first])]⟩,
     ⟨.c,.first,.again [(.first,[])]⟩,
-    ⟨.a,.both,.again []⟩,
-    ⟨.b,.first,.again [(.first,[])]⟩,
-    ⟨.a,.first,.again []⟩]
+    ⟨.a,.both,.again []⟩]
 theorem records : architectRecord (true,X)=[2,0,4,0,1] ∧ architectRecord (true,Y)=[2,1,0,0,2,0,1,0] := ⟨rfl,rfl⟩
 theorem checked : accepts (architectRecord (true,X)) (architectRecord (true,Y)) word=true := rfl
 theorem triangle (g : Family) (hl : g.leftRecord=architectRecord (true,X))
@@ -273,9 +261,7 @@ def word : List Event := [
     ⟨.a,.second,.again [(.both,[]),(.second,[.both,.first])]⟩,
     ⟨.c,.both,.again [(.both,[])]⟩,
     ⟨.a,.both,.again []⟩,
-    ⟨.b,.second,.again []⟩,
-    ⟨.b,.first,.again [(.first,[])]⟩,
-    ⟨.a,.first,.again []⟩]
+    ⟨.b,.second,.again []⟩]
 theorem records : architectRecord (true,X)=[2,0,4,0,1] ∧ architectRecord (true,Y)=[2,1,0,0,3,0,0,0,0] := ⟨rfl,rfl⟩
 theorem checked : accepts (architectRecord (true,X)) (architectRecord (true,Y)) word=true := rfl
 theorem triangle (g : Family) (hl : g.leftRecord=architectRecord (true,X))
@@ -313,9 +299,7 @@ def word : List Event := [
     ⟨.c,.first,.again []⟩,
     ⟨.a,.second,.again [(.both,[]),(.second,[.both,.first])]⟩,
     ⟨.c,.first,.again [(.first,[])]⟩,
-    ⟨.a,.both,.again []⟩,
-    ⟨.b,.first,.again [(.first,[])]⟩,
-    ⟨.a,.first,.again []⟩]
+    ⟨.a,.both,.again []⟩]
 theorem records : architectRecord (true,X)=[2,0,4,0,1] ∧ architectRecord (true,Y)=[3,1,0,0,0,0,1,1,0] := ⟨rfl,rfl⟩
 theorem checked : accepts (architectRecord (true,X)) (architectRecord (true,Y)) word=true := rfl
 theorem triangle (g : Family) (hl : g.leftRecord=architectRecord (true,X))
