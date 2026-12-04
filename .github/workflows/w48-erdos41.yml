@@ -69,13 +69,14 @@ jobs:
           leanbin=$(elan which lean)
           cd "$stage"
           result=0
-          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure SignedPacking ResidueCollisions ResidueEnergy IntervalPacking Multiscale; do
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueEnergy IntervalPacking Multiscale; do
             echo "Compiling $module"
             sha256sum "$module.lean"
             "$leanbin" -o "$module.olean" "$module.lean" || result=1
           done
           test "$result" -eq 0
           echo 'import CubicObstruction' > Audit.lean
+          echo 'import FrequencySeparation' >> Audit.lean
           echo 'import GreedyRecursionFailure' >> Audit.lean
           echo 'import ResidueCollisions' >> Audit.lean
           echo 'import ResidueEnergy' >> Audit.lean
@@ -83,6 +84,8 @@ jobs:
           echo 'import IntervalPacking' >> Audit.lean
           echo 'import SignedPacking' >> Audit.lean
           echo 'import Multiscale' >> Audit.lean
+          echo '/-! Kernel axiom report for the Erdős 41 research lemmas. -/' >> Audit.lean
+          echo '#print axioms Erdos41.DigitOmissions.equal_coefficients_of_congruent' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.infinite_iff_all_prefixes' >> Audit.lean
           echo '#print axioms Erdos41.OptimalParent.unique_five' >> Audit.lean
           echo '#print axioms Erdos41.OptimalParent.first_extension' >> Audit.lean

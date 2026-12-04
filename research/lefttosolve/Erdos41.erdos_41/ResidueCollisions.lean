@@ -23,7 +23,7 @@ theorem residue_card_le (U q r : ℕ) :
   apply Finset.card_le_card_of_injOn (fun n : ℕ => n / q)
   · intro n hn
     have hU := Finset.mem_range.mp (Finset.mem_filter.mp hn).1
-    exact Finset.mem_range.mpr (by have := Nat.div_le_div_right (show n ≤ U by omega) (c := q); omega)
+    exact Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.div_le_div_right (c := q) (Nat.le_of_lt_succ hU)))
   · intro m hm n hn hdiv
     have hm' := (Finset.mem_filter.mp hm).2
     have hn' := (Finset.mem_filter.mp hn).2
@@ -121,6 +121,6 @@ theorem fourth_collision_count {A : Set ℕ} (hA : NtupleCondition A 3)
       obtain ⟨hm,hr⟩ := Finset.mem_filter.mp hp
       obtain ⟨hx,hyz⟩ := Finset.mem_product.mp hm
       exact ⟨hx,(Finset.mem_product.mp hyz).1,(Finset.mem_product.mp hyz).2,hr⟩
-    _ = _ := by simp [Nat.nsmul_eq_mul]
+    _ = _ := by simp
 
 end Erdos41.ResidueCollisions
