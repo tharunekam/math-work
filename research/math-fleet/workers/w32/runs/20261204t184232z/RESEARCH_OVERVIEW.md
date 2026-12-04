@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T21:58:01Z.
+Updated: 2026-12-04T21:59:40Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -99,6 +99,8 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 [cm-relative-norm-element-coefficient.md](audit/cm-relative-norm-element-coefficient.md) proves the actual integral norm-element box asymptotic for each fixed quadratic CM extension. Its coefficient is 2^(1-t) sqrt(kappa_K E_inert E_ram)/(sqrt(pi) kappa_F), with the logarithm log(T^d). The proof includes the ideal-class quotient, norm-compatible positive-unit torus, Hecke angular equidistribution, deterministic integral-allocation saturation and a weighted exceptional-element estimate. Two independent checks accepted the analytic interface, with exact primary Coleman references in [cm-norm-element-independent-review.md](audit/cm-norm-element-independent-review.md). This is an ordinary proof, not Lean-verified.
 
 The same note proves an all-cardinality sufficient criterion: if the normalized coefficient E_KF can approach zero, a fixed-field construction and trimming provide the required upper bound for every sufficiently large n. It also proves the ACTUAL cross-palette asymptotic for balanced complete half-product disks, using a covering-radius construction and an O_K(R^(2d-1)) slab error. Their exact coefficient is 2 E_KF. Every radius asymptotic is for a fixed field; arbitrary partitions and preasymptotic growing-field configurations are not covered.
+
+[cm-full-coefficient-tower-obstruction.md](audit/cm-full-coefficient-tower-obstruction.md) now controls the full CM leading coefficient, including the infinite Euler product and principal/unit/genus factors. Under explicit residue-limit hypotheses and bounded root discriminant, liminf log(E_KF)/d is at least 1.602537250645957. Tsfasman–Vladut Theorem7.3 supplies the hypotheses unconditionally for the stated compatible asymptotically good almost-normal towers. Root independently checked the cancellation and all tails in [cm-full-coefficient-review.md](audit/cm-full-coefficient-review.md). This rules out the sufficiently large-radius complete half-product-disk route in those towers; fixed-radius degree growth and sparse selections remain open.
 
 ## Remaining research paths
 
