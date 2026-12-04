@@ -1,0 +1,21 @@
+name: JSP801 two-pair rank-three replay
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-two-pairs-replay-g6]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Replay exact source commit
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801-replay
+          cd /tmp/jsp801-replay
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin d2c02a40a074899ce5614fb51e0b35d1fcd3c55f
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-two-pairs
+          bash replay.sh 4
