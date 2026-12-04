@@ -1,0 +1,29 @@
+{
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "memory_policy": "Same measured host/cgroup cap, at most12288MiB with1536MiB reserve.",
+  "modules": [
+    "W21Rule30.SixReturnEnergyObstruction",
+    "W21Rule30.OriginReachabilityWitness"
+  ],
+  "options": {
+    "maxHeartbeats": 2000000,
+    "maxRecDepth": 100000
+  },
+  "policy": "Only maxRecDepth=100000 and maxHeartbeats=2000000, as exact positive integers, are allowed on these two finite replay modules. Source-level set_option and trust changes remain rejected.",
+  "scope": "Exact per-module resource options; no kernel trust or proof acceptance changes.",
+  "sources": [
+    {
+      "declaration": "maxHeartbeats : Nat; default200000; unit is1000 small allocations; zero disables limit.",
+      "git_blob": "61d372630f94a66febd188f998aa81b1361a4ce0",
+      "path": "src/Lean/CoreM.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/CoreM.lean"
+    },
+    {
+      "declaration": "maxRecDepth : Nat; maximum recursion depth for Lean procedures; zero disables limit.",
+      "git_blob": "514645bcdf284c4ed2f9d6716ca6d6f89a570cf2",
+      "path": "src/Lean/Util/RecDepth.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/RecDepth.lean"
+    }
+  ],
+  "wall_timeout_seconds": 300
+}

@@ -1,0 +1,3 @@
+# Pinned Lean verification: inverse markers, seed front and conditional western lag-two Hamming
+
+[Canonical run 47303592304](https://github.com/tharunekam/math-work/actions/runs/47303592304) passed all six modules and all 15 exact type and separate axiom checks. Eleven declarations are new over the three previous complete receipts (83 distinct in total). The two cosmetic warnings affect no checks. ROOT-REVIEW.json records the ZIP and full logs. The final western Hamming theorem here explicitly assumes the established abundance of settled black moving diagonals. The separate seven-module request reconstructs that premise; its result has not been folded into this receipt. No proof or official verdict for the full center statement.

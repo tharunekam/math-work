@@ -1,0 +1,107 @@
+[
+  {
+    "expected_type": "\u2200 (t h w r q : \u2124), -(t + r) \u2264 q \u2192 -w + r \u2264 q + h \u2192 q + h + 2 * (t + r + (q + h)) \u2264 -r \u2192 t + h + 4 * r \u2264 2 * w",
+    "marker_line": 17,
+    "name": "MathFleetW21Rule30.front_certificate_age_bound_int",
+    "nonce": "W21_RULE30_AUDIT_894334ad83109486e6e9949d48cd42ca",
+    "report_line": 18
+  },
+  {
+    "expected_type": "\u2200 (t : \u2115) (i : \u2124), i < -(t : \u2124) \u2192 _root_.Rule30.state t i = false",
+    "marker_line": 22,
+    "name": "MathFleetW21Rule30.state_eq_false_of_lt_neg_time",
+    "nonce": "W21_RULE30_AUDIT_27ac68bc49a34d4c2e81c2839ff4faaa",
+    "report_line": 23
+  },
+  {
+    "expected_type": "\u2200 {lag : Option \u2115} {t : \u2115} {i : \u2124}, _root_.MathFleetW21Rule30.lagProbe lag t i = true \u2192 -((t + _root_.MathFleetW21Rule30.lagRadius lag : \u2115) : \u2124) \u2264 i",
+    "marker_line": 27,
+    "name": "MathFleetW21Rule30.lagProbe_left_support",
+    "nonce": "W21_RULE30_AUDIT_2dfe494d0ace0003c3ac62190a1ab259",
+    "report_line": 28
+  },
+  {
+    "expected_type": "\u2200 {lag : Option \u2115} (t h w : \u2115) (q : \u2124), _root_.MathFleetW21Rule30.lagProbe lag t q = true \u2192 -(w : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2264 q + (h : \u2124) \u2192 q + (h : \u2124) + 2 * ((t : \u2124) + (_root_.MathFleetW21Rule30.lagRadius lag : \u2124) + (q + (h : \u2124))) \u2264 -(_root_.MathFleetW21Rule30.lagRadius lag : \u2124) \u2192 t + h + 4 * _root_.MathFleetW21Rule30.lagRadius lag \u2264 2 * w",
+    "marker_line": 32,
+    "name": "MathFleetW21Rule30.actual_front_certificate_age_bound",
+    "nonce": "W21_RULE30_AUDIT_a840926a8bb5ff49ff666ef559a224c5",
+    "report_line": 33
+  },
+  {
+    "expected_type": "\u2200 {x y : \u2124 \u2192 Bool} {p k : \u2124}, (\u2200 j, p < j \u2192 j \u2264 k + 1 \u2192 _root_.Rule30.step x j = _root_.Rule30.step y j) \u2192 x k = y k \u2192 x (k + 1) = y (k + 1) \u2192 \u2200 q, p \u2264 q \u2192 q \u2264 k + 1 \u2192 x q = y q",
+    "marker_line": 37,
+    "name": "MathFleetW21Rule30.inverse_eq_of_step_eq_on",
+    "nonce": "W21_RULE30_AUDIT_0b1e72ca6fd1b5c225002cfa1b896080",
+    "report_line": 38
+  },
+  {
+    "expected_type": "\u2200 {x : \u2124 \u2192 Bool} {q : \u2124}, _root_.Rule30.step x q = false \u2192 _root_.Rule30.step x (q + 1) = true \u2192 _root_.Rule30.step x (q + 2) = false \u2192 x (q - 1) = true",
+    "marker_line": 42,
+    "name": "MathFleetW21Rule30.inverse_black_of_marker",
+    "nonce": "W21_RULE30_AUDIT_d83cb5e5984343a0809f7c9335be94d9",
+    "report_line": 43
+  },
+  {
+    "expected_type": "\u2200 {x y : \u2124 \u2192 Bool} {p q : \u2124}, p < q \u2192 (\u2200 j, p < j \u2192 j \u2264 q + 2 \u2192 _root_.Rule30.step x j = _root_.Rule30.step y j) \u2192 _root_.Rule30.step x q = false \u2192 _root_.Rule30.step x (q + 1) = true \u2192 _root_.Rule30.step x (q + 2) = false \u2192 x p = y p",
+    "marker_line": 47,
+    "name": "MathFleetW21Rule30.inverse_eq_of_step_eq_on_of_marker",
+    "nonce": "W21_RULE30_AUDIT_78524aa9d982c8b736b426d6f00e5f2e",
+    "report_line": 48
+  },
+  {
+    "expected_type": "\u2200 (x y : \u2124 \u2192 Bool) (a b S : \u2124), (\u2200 p : \u2124, \u2203 q : \u2124, p < q \u2227 q \u2264 p + S \u2227 _root_.Rule30.step y q = false \u2227 _root_.Rule30.step y (q + 1) = true \u2227 _root_.Rule30.step y (q + 2) = false) \u2192 (\u2200 z : \u2124, a \u2264 z \u2192 z \u2264 b \u2192 _root_.Rule30.step x z = _root_.Rule30.step y z) \u2192 \u2200 p : \u2124, a - 1 \u2264 p \u2192 p \u2264 b - S - 2 \u2192 x p = y p",
+    "marker_line": 52,
+    "name": "MathFleetW21Rule30.inverse_marker_interval",
+    "nonce": "W21_RULE30_AUDIT_b68149723c3decddb67fae182efe19a5",
+    "report_line": 53
+  },
+  {
+    "expected_type": "\u2200 (B : \u2115 \u2192 \u2124 \u2192 Bool), (\u2200 k, B (k + 1) = _root_.Rule30.step (B k)) \u2192 \u2200 (t n : \u2115) (A E S : \u2124), (\u2200 k : \u2115, k < n \u2192 _root_.MathFleetW21Rule30.DenseInverseMarkers (B (t + k + 1)) S) \u2192 (\u2200 i : \u2124, A + (n : \u2124) \u2264 i \u2192 i \u2264 E + (n : \u2124) * (S + 2) \u2192 _root_.Rule30.state (t + n) i = B (t + n) i) \u2192 \u2200 i : \u2124, A \u2264 i \u2192 i \u2264 E \u2192 _root_.Rule30.state t i = B t i",
+    "marker_line": 57,
+    "name": "MathFleetW21Rule30.seed_inverse_markers_n",
+    "nonce": "W21_RULE30_AUDIT_5448d925c68afd3e9a032285b489178d",
+    "report_line": 58
+  },
+  {
+    "expected_type": "\u2200 (B : \u2115 \u2192 \u2124 \u2192 Bool), (\u2200 k, B (k + 1) = _root_.Rule30.step (B k)) \u2192 \u2200 (t n : \u2115) (C L S : \u2124), (\u2200 k : \u2115, k < n \u2192 _root_.MathFleetW21Rule30.DenseInverseMarkers (B (t + k + 1)) S) \u2192 (\u2200 a : \u2124, \u2203 j : \u2124, a \u2264 j \u2227 j < a + S \u2227 B t j = true) \u2192 C + S \u2264 2 * (n : \u2124) \u2192 S + (n : \u2124) * (S + 1) \u2264 L \u2192 \u00ac \u2200 j : \u2124, -((t + n : \u2115) : \u2124) + C \u2264 j \u2192 j < -((t + n : \u2115) : \u2124) + C + L \u2192 _root_.Rule30.state (t + n) j = B (t + n) j",
+    "marker_line": 62,
+    "name": "MathFleetW21Rule30.no_long_marker_background_at_seed_front",
+    "nonce": "W21_RULE30_AUDIT_43f079fd4c714b9f71df6f579f749372",
+    "report_line": 63
+  },
+  {
+    "expected_type": "\u2200 (j : \u2124) (d t : \u2115), _root_.MathFleetW21Rule30.LeftClock.band j (d + 2) (t + 1) = xor (_root_.MathFleetW21Rule30.LeftClock.band j d t) (_root_.MathFleetW21Rule30.LeftClock.band j (d + 1) t || _root_.MathFleetW21Rule30.LeftClock.band j (d + 2) t)",
+    "marker_line": 67,
+    "name": "MathFleetW21Rule30.LeftClock.band_step",
+    "nonce": "W21_RULE30_AUDIT_8adaaaa2f209462e9a9b3f2219d7f3b0",
+    "report_line": 68
+  },
+  {
+    "expected_type": "\u2200 (j : \u2124) (d N : \u2115), (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j (d + 2) t = false) \u2192 \u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j d t = _root_.MathFleetW21Rule30.LeftClock.band j (d + 1) t",
+    "marker_line": 72,
+    "name": "MathFleetW21Rule30.LeftClock.white_band_forces_equal",
+    "nonce": "W21_RULE30_AUDIT_3d9a1c761e9111e70000a1899a58a5c9",
+    "report_line": 73
+  },
+  {
+    "expected_type": "\u2200 (j : \u2124) (N : \u2115), (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 0 t = true) \u2192 (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 3 t = false) \u2192 \u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 1 (t + 2) = _root_.MathFleetW21Rule30.LeftClock.band j 1 t",
+    "marker_line": 77,
+    "name": "MathFleetW21Rule30.LeftClock.black_white_distance_three_forces_period_two",
+    "nonce": "W21_RULE30_AUDIT_42371723ee424ee5be39666f9a68baf7",
+    "report_line": 78
+  },
+  {
+    "expected_type": "\u2200 (j : \u2124) (N : \u2115), (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 0 t = true) \u2192 \u00ac (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 4 t = false)",
+    "marker_line": 82,
+    "name": "MathFleetW21Rule30.LeftClock.black_excludes_white_distance_four",
+    "nonce": "W21_RULE30_AUDIT_5fc0c0891d5e53142a13196eb1eb173b",
+    "report_line": 83
+  },
+  {
+    "expected_type": "(\u2200 K : \u2115, \u2203 j : \u2115, K \u2264 j \u2227 \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 _root_.Rule30.state t ((j : \u2124) - (t : \u2124)) = true) \u2192 \u2200 M : \u2115, \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 \u2203 sites : Finset \u2124, sites.card = M \u2227 \u2200 p \u2208 sites, p < 0 \u2227 _root_.Rule30.state t p = false \u2227 _root_.Rule30.state (t + 2) p = true",
+    "marker_line": 87,
+    "name": "MathFleetW21Rule30.lag_two_western_hamming_of_unbounded_black_diagonals",
+    "nonce": "W21_RULE30_AUDIT_1a5328bb3320f3485569dc46ccaebe7f",
+    "report_line": 88
+  }
+]
