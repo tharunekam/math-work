@@ -18,5 +18,7 @@ Lean 4.33.1, toolchain commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, formal-c
 
 ## Additional local kernel receipts
 
-* finite-prefix/FinitePrefix.lean proves the exact pointwise representation predicate throughout the interval stated in finite-prefix/receipt.json. Its reflection proof checks the table of Fibonacci shifts and the primality decision procedure inside the kernel. The checked range is 5 through 3,012 inclusive, covering 3,008 integers.
+* finite-prefix/FinitePrefix.lean proves the exact pointwise representation predicate throughout the interval stated in finite-prefix/receipt.json. Its reflection proof checks the table of Fibonacci shifts and the primality decision procedure inside the kernel. The formally verified range is 5 through 3,012 inclusive.
 * density/SupportDensity.lean verifies the finite Cauchy–Schwarz step that turns first- and second-moment inequalities into a lower bound on the cardinality of the positive support. The analytic first and second moment hypotheses must still be supplied to apply it.
+
+The 24-prime obstruction searches and independent small cases are in cover-strengthening/. The 48 explicitly represented inputs at or above 10⁵⁰ and independently replayable primality certificates are in large-candidates/.
