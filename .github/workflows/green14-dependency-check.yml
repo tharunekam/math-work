@@ -1,0 +1,79 @@
+name: Green14 immediate child reduction checks
+on:
+  push:
+    branches: [verification/green14-dependencies-20261204]
+    paths:
+      - .github/workflows/green14-dependency-check.yml
+      - cleanup/publisher-green14-dependency-retry-20261204/official-check/**
+permissions:
+  contents: read
+concurrency:
+  group: green14-immediate-child-reduction-checks
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/green14-dependencies-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the exact evidence request and archived proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/green14-dependency-check.yml
+            /cleanup/publisher-green14-dependency-retry-20261204/official-check/
+            /cleanup/mo387302-checker-refresh-20261204/verify.py
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+            /verification/oma-recovery-20261203/followup/green14/receipts/
+            /verification/oma-recovery-20261203/followup/green14/reductions/
+      - name: Check out the official checker and canonical source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 73dd523b64377657f4bfec945569d635342cb89c
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/Green14*.lean
+            /reductions/Green14.W_3_15*.lean
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results/bootstrap
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none 2>&1 | tee results/bootstrap/installer.log
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee results/bootstrap/toolchain-install.log
+      - name: Run the official linter and kernel checker on each reduction
+        shell: bash
+        run: python3 -I evidence/cleanup/publisher-green14-dependency-retry-20261204/official-check/check.py
+      - name: Hash the raw logs and verdicts
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          (cd results && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - name: Retain exact verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: green14-official-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
