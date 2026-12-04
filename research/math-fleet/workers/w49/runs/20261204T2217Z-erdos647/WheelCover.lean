@@ -200,8 +200,12 @@ private theorem rowBits_sound {p inv i : ℕ} (ks : List ℕ)
     · by_cases eq : 360360 * (k * inv % p) % p = k % p
       · rw [if_pos eq, Nat.testBit_two_pow] at head
         have ind : k * inv % p = i := of_decide_eq_true head
-        exact ⟨k, List.mem_cons_self, by simpa only [← ind] using eq⟩
-      · simp [eq] at head
+        refine ⟨k, List.mem_cons_self, ?_⟩
+        change (360360 * i) % p = k % p
+        rw [← ind]
+        exact eq
+      · rw [if_neg eq] at head
+        simp at head
     · obtain ⟨d, hd, hm⟩ := ih tail
       exact ⟨d, List.mem_cons_of_mem _ hd, hm⟩
 

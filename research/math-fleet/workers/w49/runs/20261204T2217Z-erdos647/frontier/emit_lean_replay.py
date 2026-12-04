@@ -4,6 +4,7 @@ import json
 from verify_bits import make_rules
 
 here=Path(__file__).resolve().parent
+(here/'lean').mkdir(exist_ok=True)
 p=json.loads((here/'doubling-certificate.json').read_text())
 ps=make_rules(p); W=p['wheel']; first=p['lower_exclusive']//W+1; last=p['upper_inclusive']//W
 width=65536; count,rem=divmod(last-first+1,width)
@@ -52,7 +53,7 @@ for a in range(0,count,chunk):
     full+=['set_option maxHeartbeats 0 in','set_option maxRecDepth 100000 in',
            f'private theorem blocks_{a} (i : Fin {b}) : BlockOK ({a}+i.val) width :=',
            f'  (by decide +kernel : ∀ i : Fin {b}, BlockOK ({a}+i.val) width) i','']
-full+=['set_option maxHeartbeats 0 in','set_option maxRecDepth 100000 in',f'private theorem last_block : BlockOK {count} {rem} := by decide +kernel','',
+full+=['set_option maxHeartbeats 0 in','set_option maxRecDepth 100000 in',f'private theorem last_block : BlockOK {count} {rem} := by decide +kernel','','set_option maxHeartbeats 0 in','set_option maxRecDepth 100000 in',
        f'private theorem full_blocks (j : ℕ) (hj : j < {count}) : BlockOK j width := by']
 for a in range(0,count,chunk):
     b=min(chunk,count-a)

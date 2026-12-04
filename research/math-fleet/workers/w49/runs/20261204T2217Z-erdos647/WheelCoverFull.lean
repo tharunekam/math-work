@@ -274,6 +274,8 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 private theorem last_block : BlockOK 423 28300 := by decide +kernel
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
 private theorem full_blocks (j : ℕ) (hj : j < 423) : BlockOK j width := by
   by_cases h0 : j < 8
   · let i : Fin 8 := ⟨j-0, by omega⟩
