@@ -1,0 +1,5 @@
+# Canonical origin and western edge checks passed
+
+[Run 47301419526](https://github.com/tharunekam/math-work/actions/runs/47301419526/job/144935230921) compiled all five modules, and 46 exact type and individual axiom guards passed. Twenty-three declarations are new, for 72 distinct helpers across runs 47293537206, 47296514943 and 47301419526. The source commit is 7f200b1fca4693cdf2f9a2fc66e842575ef89b89. Original archive members, complete command outputs, full job log, original manifest and two independent reviews are preserved here. The public compiler and source hashes, result and all original bytes were independently rechecked.
+
+One result proves that the actual age-120 western profile differs from the energy witness. Another checks the 120-step control certificate for a distinct, externally controlled model. Neither is a proof of singleton center aperiodicity. The generic finite-energy and witness criteria retain their earlier scopes; no OMA verdict or upstream Rule30 PR is claimed.

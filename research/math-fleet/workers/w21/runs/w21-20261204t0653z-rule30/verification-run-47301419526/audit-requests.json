@@ -1,0 +1,324 @@
+[
+  {
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u2200 (a b : Bool) (xs : List Bool), _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs \u2264 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (a :: b :: xs)",
+    "marker_line": 16,
+    "name": "MathFleetW21Rule30.BoundaryResearch.energy_prepend_two",
+    "nonce": "W21_RULE30_AUDIT_b034e5e8c364aec72289f39deb98af79",
+    "report_line": 17
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true] = [false, true, true]",
+    "marker_line": 21,
+    "name": "MathFleetW21Rule30.BoundaryResearch.step_three",
+    "nonce": "W21_RULE30_AUDIT_16108a09012e75b277f3f6eaea5b2ce7",
+    "report_line": 22
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [false, true, true] = [true, false, true, true]",
+    "marker_line": 26,
+    "name": "MathFleetW21Rule30.BoundaryResearch.step_six",
+    "nonce": "W21_RULE30_AUDIT_6ed54ee6554095959359b71d8a6ba757",
+    "report_line": 27
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true]) = [true, false] ++ [true, true]",
+    "marker_line": 31,
+    "name": "MathFleetW21Rule30.BoundaryResearch.two_step_prefix_extension",
+    "nonce": "W21_RULE30_AUDIT_2e874bae921a39db47a21351a22daa49",
+    "report_line": 32
+  },
+  {
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, xs.headD false = true \u2192 (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)).headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+    "marker_line": 36,
+    "name": "MathFleetW21Rule30.BoundaryResearch.no_uniform_strict_descent",
+    "nonce": "W21_RULE30_AUDIT_5dcb1d45e838c98d44e4195d3b88f69d",
+    "report_line": 37
+  },
+  {
+    "expected_type": "\u2200 (x a b : \u2115), (x >>> a) >>> b = x >>> (a + b)",
+    "marker_line": 41,
+    "name": "MathFleetW21Rule30.BoundaryResearch.shift_right_add",
+    "nonce": "W21_RULE30_AUDIT_12fcbae687a0e833f36ca7f3e31c7140",
+    "report_line": 42
+  },
+  {
+    "expected_type": "\u2200 (x k : \u2115), (x <<< 1) >>> (k + 1) = x >>> k",
+    "marker_line": 46,
+    "name": "MathFleetW21Rule30.BoundaryResearch.shift_left_one_cancel",
+    "nonce": "W21_RULE30_AUDIT_fab987b68d05a76ff52a16af990440ed",
+    "report_line": 47
+  },
+  {
+    "expected_type": "\u2200 (x k : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.zeroStep x >>> (k + 1) = (x >>> (k + 2)) ^^^ ((x >>> (k + 1)) ||| (x >>> k))",
+    "marker_line": 51,
+    "name": "MathFleetW21Rule30.BoundaryResearch.zeroStep_shift_succ",
+    "nonce": "W21_RULE30_AUDIT_981636aad25009f706006d32b9556d08",
+    "report_line": 52
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2",
+    "marker_line": 56,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_eq",
+    "nonce": "W21_RULE30_AUDIT_4b771ae2b4efb936f3842bb83b421a08",
+    "report_line": 57
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x >>> 1) = _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x >>> 1",
+    "marker_line": 61,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right",
+    "nonce": "W21_RULE30_AUDIT_6ccecf563ec132108885f4a3e2b9e460",
+    "report_line": 62
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x / 2) = x / 2",
+    "marker_line": 66,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_half",
+    "nonce": "W21_RULE30_AUDIT_6febbc01f0fd5792ad1d5afca3cd7512",
+    "report_line": 67
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115), x / 2 \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2192 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+    "marker_line": 71,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixFixedSet_extension",
+    "nonce": "W21_RULE30_AUDIT_939d0ff1178ec93e0e7e89c5841ba62c",
+    "report_line": 72
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2194 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+    "marker_line": 76,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_iff",
+    "nonce": "W21_RULE30_AUDIT_c7ba6fcba8848c5579c6052c589b81b0",
+    "report_line": 77
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2194 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+    "marker_line": 81,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefix_extension_iff",
+    "nonce": "W21_RULE30_AUDIT_c2d62247cff94c7483a6da58a86f6e70",
+    "report_line": 82
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2192 x % 2 = 1 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x % 2 = 1 \u2192 x = 3 \u2228 x = 13 \u2228 x = 27",
+    "marker_line": 86,
+    "name": "MathFleetW21Rule30.BoundaryResearch.odd_prefix_extensions",
+    "nonce": "W21_RULE30_AUDIT_04f3020b646ecdab9974ef01698f0180",
+    "report_line": 87
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2192 x % 2 = 1 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x % 2 = 0 \u2228 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep x) % 2 = 0 \u2228 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep x)) % 2 = 0",
+    "marker_line": 91,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefix_extension_fails_by_six",
+    "nonce": "W21_RULE30_AUDIT_6d5bd43504585bbb291fd2535cdf7271",
+    "report_line": 92
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.readLowFirst _root_.MathFleetW21Rule30.BoundaryResearch.longWitness = _root_.MathFleetW21Rule30.BoundaryResearch.longWitnessNat",
+    "marker_line": 96,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_encoding",
+    "nonce": "W21_RULE30_AUDIT_f1303aecccf5e3b88bf0c5e177a21298",
+    "report_line": 97
+  },
+  {
+    "expected_type": "\u2200 (a b : \u2115) (xs : List Bool), _root_.MathFleetW21Rule30.BoundaryResearch.returnRows a (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows b xs) = _root_.MathFleetW21Rule30.BoundaryResearch.returnRows (a + b) xs",
+    "marker_line": 101,
+    "name": "MathFleetW21Rule30.BoundaryResearch.returnRows_add",
+    "nonce": "W21_RULE30_AUDIT_1439a9767d5c9c1e432f61c6242c5ba6",
+    "report_line": 102
+  },
+  {
+    "expected_type": "\u2200 j : Fin 10, (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows j.val _root_.MathFleetW21Rule30.BoundaryResearch.longWitness).headD false = true",
+    "marker_line": 106,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_first_ten_black",
+    "nonce": "W21_RULE30_AUDIT_3bbd0eba7a0e15e5857a57165c46ced9",
+    "report_line": 107
+  },
+  {
+    "expected_type": "\u2200 j : Fin 4, _root_.MathFleetW21Rule30.BoundaryResearch.sixAdmissible (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows j.val _root_.MathFleetW21Rule30.BoundaryResearch.longWitness)",
+    "marker_line": 111,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_six_windows",
+    "nonce": "W21_RULE30_AUDIT_84405396fd521025d219c832e7941887",
+    "report_line": 112
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.returnRows 4 _root_.MathFleetW21Rule30.BoundaryResearch.longWitness = [true, true, false, false, false, false, true, true] ++ _root_.MathFleetW21Rule30.BoundaryResearch.longWitness",
+    "marker_line": 116,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_prefix_extension",
+    "nonce": "W21_RULE30_AUDIT_e32baac6271ea0f940b81b658d572e7a",
+    "report_line": 117
+  },
+  {
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo _root_.MathFleetW21Rule30.BoundaryResearch.longWitness \u2264 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows 4 _root_.MathFleetW21Rule30.BoundaryResearch.longWitness)",
+    "marker_line": 121,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_energy_nondecrease",
+    "nonce": "W21_RULE30_AUDIT_5e4a4dab0fdc07313b98c8e9b9be1d72",
+    "report_line": 122
+  },
+  {
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, _root_.MathFleetW21Rule30.BoundaryResearch.sixAdmissible xs \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+    "marker_line": 126,
+    "name": "MathFleetW21Rule30.BoundaryResearch.no_six_admissible_strict_descent",
+    "nonce": "W21_RULE30_AUDIT_4e26cba238bbede09cbf0f1d2461ca4c",
+    "report_line": 127
+  },
+  {
+    "expected_type": "\u2200 (cs xs : List Bool) (c : Bool) (ys : List Bool) (d : Bool), _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable xs c \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.followControls cs xs c = some (ys, d) \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable ys d",
+    "marker_line": 131,
+    "name": "MathFleetW21Rule30.BoundaryResearch.followControls_sound",
+    "nonce": "W21_RULE30_AUDIT_6473b378d908b50b34c622c076982b99",
+    "report_line": 132
+  },
+  {
+    "expected_type": "List.length _root_.MathFleetW21Rule30.BoundaryResearch.originControls = 120",
+    "marker_line": 136,
+    "name": "MathFleetW21Rule30.BoundaryResearch.originControls_length",
+    "nonce": "W21_RULE30_AUDIT_829737b9986b97aca9dc7f3e91b14234",
+    "report_line": 137
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.followControls _root_.MathFleetW21Rule30.BoundaryResearch.originControls [] true = some (_root_.MathFleetW21Rule30.BoundaryResearch.longWitness, true)",
+    "marker_line": 141,
+    "name": "MathFleetW21Rule30.BoundaryResearch.originControls_certificate",
+    "nonce": "W21_RULE30_AUDIT_24e8a007cf83de58821d306dc7cde46a",
+    "report_line": 142
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable _root_.MathFleetW21Rule30.BoundaryResearch.longWitness true",
+    "marker_line": 146,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_origin_reachable",
+    "nonce": "W21_RULE30_AUDIT_59aa6368aee033dbc5da56c0fc701df8",
+    "report_line": 147
+  },
+  {
+    "expected_type": "\u2200 (xs : List Bool), xs.headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.stepAux true xs = _root_.MathFleetW21Rule30.BoundaryResearch.step xs",
+    "marker_line": 151,
+    "name": "MathFleetW21Rule30.BoundaryResearch.stepAux_true_eq_step_of_head_true",
+    "nonce": "W21_RULE30_AUDIT_20bc35af92518a307a32d57b560c3326",
+    "report_line": 152
+  },
+  {
+    "expected_type": "\u2200 {xs : List Bool}, _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable xs true \u2192 xs.headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) true",
+    "marker_line": 156,
+    "name": "MathFleetW21Rule30.BoundaryResearch.origin_reachable_return",
+    "nonce": "W21_RULE30_AUDIT_835ae2825f40de963ccc5fa55720c6ba",
+    "report_line": 157
+  },
+  {
+    "expected_type": "\u2200 n : \u2115, n \u2264 4 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows n _root_.MathFleetW21Rule30.BoundaryResearch.longWitness) true",
+    "marker_line": 161,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_returns_reachable",
+    "nonce": "W21_RULE30_AUDIT_c0dc67405de110694dc529873167f837",
+    "report_line": 162
+  },
+  {
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, _root_.MathFleetW21Rule30.BoundaryResearch.OriginReachable xs true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.sixAdmissible xs \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+    "marker_line": 166,
+    "name": "MathFleetW21Rule30.BoundaryResearch.no_origin_six_admissible_strict_descent",
+    "nonce": "W21_RULE30_AUDIT_6c497f55cc19f70d1a563fdb60ffb1cb",
+    "report_line": 167
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115) (b : Bool), _root_.MathFleetW21Rule30.BoundaryResearch.westWithWall x b >>> 1 = _root_.MathFleetW21Rule30.BoundaryResearch.highOne x",
+    "marker_line": 171,
+    "name": "MathFleetW21Rule30.BoundaryResearch.westWithWall_high",
+    "nonce": "W21_RULE30_AUDIT_1d800ad31c28c7dddc7e2d23b1de81f2",
+    "report_line": 172
+  },
+  {
+    "expected_type": "\u2200 (x n : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highOne (x >>> n) = _root_.MathFleetW21Rule30.BoundaryResearch.highOne x >>> n",
+    "marker_line": 176,
+    "name": "MathFleetW21Rule30.BoundaryResearch.highOne_shift",
+    "nonce": "W21_RULE30_AUDIT_6171b7bb612e0e3e6e018aebd1901e03",
+    "report_line": 177
+  },
+  {
+    "expected_type": "\u2200 (X : \u2115 \u2192 \u2115) (b : \u2115 \u2192 Bool), (\u2200 u, X (u + 1) = _root_.MathFleetW21Rule30.BoundaryResearch.westWithWall (X u) (b u)) \u2192 \u2200 (s n : \u2115), X (s + n) >>> n = _root_.MathFleetW21Rule30.BoundaryResearch.highIter n (X s)",
+    "marker_line": 181,
+    "name": "MathFleetW21Rule30.BoundaryResearch.high_transport_of_evolution",
+    "nonce": "W21_RULE30_AUDIT_32c8e8e0ed23ce15d222f70b6cc2d0bf",
+    "report_line": 182
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115) (b : Bool), (_root_.MathFleetW21Rule30.BoundaryResearch.westWithWall x b).testBit 0 = xor (x.testBit 1) (x.testBit 0 || b)",
+    "marker_line": 186,
+    "name": "MathFleetW21Rule30.BoundaryResearch.westWithWall_bit_zero",
+    "nonce": "W21_RULE30_AUDIT_79a0e449935dafb5a94f232830141d7d",
+    "report_line": 187
+  },
+  {
+    "expected_type": "\u2200 (x : \u2115) (b : Bool) (j : \u2115), (_root_.MathFleetW21Rule30.BoundaryResearch.westWithWall x b).testBit (j + 1) = xor (x.testBit (j + 2)) (x.testBit (j + 1) || x.testBit j)",
+    "marker_line": 191,
+    "name": "MathFleetW21Rule30.BoundaryResearch.westWithWall_bit_succ",
+    "nonce": "W21_RULE30_AUDIT_d4eabbd491f030c5fee39eec17e414aa",
+    "report_line": 192
+  },
+  {
+    "expected_type": "\u2200 (t j : \u2115), (_root_.MathFleetW21Rule30.BoundaryResearch.westAt t).testBit j = _root_.Rule30.state t (-((j : \u2124) + 1))",
+    "marker_line": 196,
+    "name": "MathFleetW21Rule30.BoundaryResearch.westAt_testBit",
+    "nonce": "W21_RULE30_AUDIT_9fcb422e62e8e09f1f37f0dafe0284e2",
+    "report_line": 197
+  },
+  {
+    "expected_type": "\u2200 (s n : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.westAt (s + n) >>> n = _root_.MathFleetW21Rule30.BoundaryResearch.highIter n (_root_.MathFleetW21Rule30.BoundaryResearch.westAt s)",
+    "marker_line": 201,
+    "name": "MathFleetW21Rule30.BoundaryResearch.actual_high_transport",
+    "nonce": "W21_RULE30_AUDIT_536efc0ac99ae545b5f4f9d9b3ce9593",
+    "report_line": 202
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.westAt 9 = 445",
+    "marker_line": 206,
+    "name": "MathFleetW21Rule30.BoundaryResearch.actual_west_nine",
+    "nonce": "W21_RULE30_AUDIT_24188031bfee37ef4d284a13f088f20b",
+    "report_line": 207
+  },
+  {
+    "expected_type": "\u2200 (n q x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highIter (n + q) x = _root_.MathFleetW21Rule30.BoundaryResearch.highIter q (_root_.MathFleetW21Rule30.BoundaryResearch.highIter n x)",
+    "marker_line": 211,
+    "name": "MathFleetW21Rule30.BoundaryResearch.highIter_add",
+    "nonce": "W21_RULE30_AUDIT_57a5af4bbba7658f8f28e278accef5e5",
+    "report_line": 212
+  },
+  {
+    "expected_type": "\u2200 (n x k : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highIter n (x >>> k) = _root_.MathFleetW21Rule30.BoundaryResearch.highIter n x >>> k",
+    "marker_line": 216,
+    "name": "MathFleetW21Rule30.BoundaryResearch.highIter_shift",
+    "nonce": "W21_RULE30_AUDIT_eabf1fc701bdd221a6661ce0b930626b",
+    "report_line": 217
+  },
+  {
+    "expected_type": "\u2200 (n : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highIter n 445 = _root_.MathFleetW21Rule30.BoundaryResearch.phaseNine (n % 4)",
+    "marker_line": 221,
+    "name": "MathFleetW21Rule30.BoundaryResearch.highIter_445",
+    "nonce": "W21_RULE30_AUDIT_0844f78d7fb4cca01a33303aa02cb03b",
+    "report_line": 222
+  },
+  {
+    "expected_type": "\u2200 (n : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.westAt (9 + n) >>> n = _root_.MathFleetW21Rule30.BoundaryResearch.phaseNine (n % 4)",
+    "marker_line": 226,
+    "name": "MathFleetW21Rule30.BoundaryResearch.actual_edge_nine_phase",
+    "nonce": "W21_RULE30_AUDIT_c8f420b5d02424d24be2d9e7c8d64c67",
+    "report_line": 227
+  },
+  {
+    "expected_type": "\u2200 (n q : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.highIter q (_root_.MathFleetW21Rule30.BoundaryResearch.westAt (9 + n)) = _root_.MathFleetW21Rule30.BoundaryResearch.westAt (9 + n) \u2192 4 \u2223 q",
+    "marker_line": 231,
+    "name": "MathFleetW21Rule30.BoundaryResearch.four_dvd_of_actual_prefix_recurrence",
+    "nonce": "W21_RULE30_AUDIT_fc0475f2585b01e63fed202e9ae7e21f",
+    "report_line": 232
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.westAt 120 >>> 111 = 401",
+    "marker_line": 236,
+    "name": "MathFleetW21Rule30.BoundaryResearch.actual_high_at_120",
+    "nonce": "W21_RULE30_AUDIT_8e2177e4049757011edcc10aa1c11280",
+    "report_line": 237
+  },
+  {
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.westAt 120 \u2260 1040339709325262448634734442822280035",
+    "marker_line": 241,
+    "name": "MathFleetW21Rule30.BoundaryResearch.actual_west_ne_energy_witness",
+    "nonce": "W21_RULE30_AUDIT_29a579278c0375e9a12cb9a58d19053e",
+    "report_line": 242
+  }
+]
