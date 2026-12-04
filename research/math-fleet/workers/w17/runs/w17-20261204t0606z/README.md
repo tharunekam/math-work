@@ -12,20 +12,22 @@ No upstream PR was created for this target. The exact proof path was absent on u
 
 ## Verified milestone
 
-[Run 47289875600](https://github.com/tharunekam/math-work/actions/runs/47289875600) accepted all **69 research helper declarations** at evidence commit `3a9476d8ddc28b556f4e3fc9f3e59db892524c1e`.
+[Run 47293050088](https://github.com/tharunekam/math-work/actions/runs/47293050088) accepted all **79 research helper declarations** at evidence commit `f2450efa1387b7e7b82d7f78f3f53d5f56b8f793`.
 
 | File | Audited declarations | SHA-256 |
 |---|---:|---|
 | MaskComplement.lean | 4 | 4cd83937f4368e69a9aa20afe31abb4b4d2d2ffdfaf2afed5bf84fc198e88382 |
 | VegaStructure.lean | 23 | c1b514d349ed3fe8070bd9b31e588dc5dc8ad485115ce086c409578b2fb8573b |
-| VegaCap.lean | 15 | 0990ccddeebb63ac9a608b40939e72dcd343c57fabef87a9ad094614a3dece41 |
+| VegaCap.lean | 19 | 9b1acf4f748781b8ef5315132a3cf4263442475854463294138960d67b37c2f2 |
 | VegaDegree34.lean | 27 | a3f4e52a76554b716ea35025b2b2004f2212728e567235e60888436d5ce69097 |
+| HeavyVertex.lean | 2 | fcf0f3712ead39cccbf6ee5340bc4b7e4dc98885dd3f5d1704ed3127a782e050 |
+| FractionalRounding.lean | 4 | 278e1931bee86ee3e51bbb86e1524090e985ac455ef0601920cb4bf6312ed66b |
 
-The exact commands, working directories, exit codes, complete stdout/stderr, source hashes, and independent review are in `verification/receipts/47289875600/`. All four commands exited zero with empty stderr and no timeout. Complete stdout retains compiler/linter warnings. Every audited declaration uses only propext, Classical.choice, Quot.sound; the finite integer certificate itself uses only propext.
+Complete commands, working directories, exit codes, stdout/stderr, hashes, and dependency pins are in `verification/receipts/47293050088/`. All six commands exited zero with empty stderr and no timeout. Compiler/linter warnings are preserved. Every audited declaration uses only propext, Classical.choice, Quot.sound.
 
 Runtime: Lean4.33.1, compiler819816b2e0a3bf405af45ae5c7af2491d8f5bee6; Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53; Mathlib0df444a360eaa60ab8c11dca51a86af692955474. All nine dependency commits are recorded in the raw result.
 
-These are helper kernel checks, **not** an official `tools/check.sh` acceptance of the claimed theorem. The full source has not met the zero-sorry completion requirement.
+These are research helper checks, not an official `tools/check.sh` acceptance of the original H1. The exact target remains unproved with one sorry.
 
 ## Mathematical results now proved in Lean
 
@@ -39,6 +41,10 @@ The graph uses vertices core0..7 and outer0..7. Q counts each undirected edge tw
 
 6. The previous degree region extends to **every weighted neighborhood <=17/50**. The proof uses normalized degree deficits p>=0 with sum p=1, exact linear coordinates for six outer weights, and a cubic certificate. After subtracting a square times a nonnegative linear form, all 4096 symmetrized coefficient cases are nonnegative. A generic cubic-sum argument proves the sum of two proportional-fill costs <=2/25. A verified weighted two-slot greedy lemma turns the better fractional construction into the exact feasible mask/pivot witness. This theorem needs only nonnegative weights, total weight one, and the degree bound.
 
+7. Generic rounding preserves the total mass, bounds 0<=s<=w, and does not increase ordered edge energy, while reducing to a mask and one pivot. The transfer identity and the finite coordinate-count induction are kernel checked, including zero capacities.
+8. In every finite triangle-free graph with nonnegative normalized weights and every independent set of mass <=2/5, a vertex of weight >=17/80 yields a sparse fractional half and then a feasible mask. If x is the heavy weight and M the mass of its nonneighbors excluding itself, then M>=3/5-x and Q(s)M<=(1/2-x)^2(2/5-x). The proved bound is Q(s)<=7935/198400<1/25.
+9. Another explicit cap vector, 3*[1,3,1,1,3,1,3,3,5,5,6,5,5,6,1,1]/146, admits a paired-mask certificate <=423/5329<2/25. It covers a region around the equality point of the two-base cubic certificate.
+
 The standalone integer coefficient program and its exact output are saved as `experiments/degree34_certificate.js` and `experiments/degree34_certificate.json`. Lean independently checks the finite inequalities; the JavaScript calculation is not used as a trusted oracle.
 
 ## Precise remaining region
@@ -47,7 +53,9 @@ Any failure of the target must satisfy its original nonnegativity, normalization
 
 - some vertex weight >1/15;
 - some coordinate weight >a_i/61;
-- some weighted neighborhood mass >17/50.
+- some weighted neighborhood mass >17/50;
+- every vertex weight <17/80;
+- some coordinate exceeds the additional boundary cap vector.
 
 The independence maximum is at least21/62 and, by the original hypothesis, below2/5. The proved regions do not exhaust this residual domain. No valid universal certificate or counterexample has been found.
 
@@ -66,12 +74,13 @@ The independence maximum is at least21/62 and, by the original hypothesis, below
 
 All these route obstructions concern restricted constructions. They do not refute the target. In particular, they are not claimed to satisfy its universal pair-obstruction hypothesis.
 
+- The complete-outer-shore plus arbitrary core family also fails for SINGLE halves: weights [3,1,3,3,1,3,3,3,3,3,4,3,3,4,0,0]/40 have restricted minimum39/800>1/25. The unrestricted minimum is1/40 and paired minimum1/16. Exact exhaustive results are in experiments/outer_core_single_obstruction.json.
 - The exact degree341/1000 example in `experiments/degree34_capacity_obstruction.json` shows that the two fixed bases used in the degree17/50 proof need extra filler capacity immediately above that region. Its full exhaustive checker still finds sparse halves and pairs.
 - Extending the heavy-vertex proportional construction to all independent prefixes, using only the common independence ceiling, fails even at uniform weights. The minimum coarse bound over all feasible prefixes is425/7680>1/25; this only rules out that coarse universal bound.
 
 ## Continuation
 
-Keep this exact claim, read the saved proof sources and receipts, and attack the residual weighted-cost problem. Current parallel work is a generic capacity-aware fractional-rounding lemma and a heavy-vertex fractional construction for weights at least17/80; both remain candidates until checked. The 304 greedy-fill family has survived the performed tests but has no universal proof. `candidates/CapEndpoints.lean.inc` is an uncompiled fragment for a rational-cap endpoint certificate; do not treat it as verified.
+Keep this exact claim, read the saved proof sources and receipts, and attack the residual weighted-cost problem. Current parallel work is a complete degree13601/40000 stability cover. Its exact BigInt tensor/capacity generator and output are saved in experiments/degree340025_certificate.*, and root independently reproduced all checks. The new cover is not yet a Lean theorem. Its capacity-profile cap fragments are being checked. The 304 greedy-fill family has survived the performed tests but has no universal proof. `candidates/CapEndpoints.lean.inc` is an uncompiled fragment for a rational-cap endpoint certificate; do not treat it as verified.
 
 Before a complete submission, re-fetch upstream main, match the exact target signature, inline or arrange only required Lean files, check zero sorry/admit/custom axioms, and run the unmodified official linter/checker on the clean upstream-based branch. Capture the complete official verdict before marking READY_FOR_PUBLISH, SUBMITTED, or MERGED.
 

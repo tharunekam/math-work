@@ -564,3 +564,177 @@ theorem outside_boundary_cap_of_obstruction (w : V → ℝ)
   linarith
 
 end MathFleetVegaCap
+
+namespace MathFleetVegaCap
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 2000000
+
+noncomputable def capacityProfile0 (s h : ℝ) : V → ℝ
+  | Sum.inl p =>
+    match p.val with
+    | 0 => (235 - 800 * s) / 10000
+    | 3 => (603 - 800 * s) / 10000
+    | 5 => (217 + 800 * s) / 10000
+    | _ => 603 / 10000
+  | Sum.inr p =>
+    match p.val with
+    | 0 => (1015 - 400 * s - 400 * h) / 10000
+    | 1 => (1010 + 400 * s + 400 * h) / 10000
+    | 2 => (814 + 400 * s - 400 * h) / 10000
+    | 3 => (1015 - 400 * s + 400 * h) / 10000
+    | 4 => (1010 + 400 * s - 400 * h) / 10000
+    | 5 => (814 + 400 * s + 400 * h) / 10000
+    | 6 => (217 - 800 * h) / 10000
+    | _ => (217 + 800 * h) / 10000
+
+noncomputable def capacityProfile5 (s h : ℝ) : V → ℝ
+  | Sum.inl p =>
+    match p.val with
+    | 0 => (217 + 800 * s) / 10000
+    | 2 => (603 - 800 * s) / 10000
+    | 5 => (235 - 800 * s) / 10000
+    | _ => 603 / 10000
+  | Sum.inr p =>
+    match p.val with
+    | 0 => (1010 + 400 * s - 400 * h) / 10000
+    | 1 => (1015 - 400 * s + 400 * h) / 10000
+    | 2 => (814 + 400 * s - 400 * h) / 10000
+    | 3 => (1010 + 400 * s + 400 * h) / 10000
+    | 4 => (1015 - 400 * s - 400 * h) / 10000
+    | 5 => (814 + 400 * s + 400 * h) / 10000
+    | 6 => (217 - 800 * h) / 10000
+    | _ => (217 + 800 * h) / 10000
+
+def capacityMask0 : Finset V :=
+  {Sum.inl 3, Sum.inl 4, Sum.inl 5, Sum.inr 0, Sum.inr 2, Sum.inr 3, Sum.inr 5}
+
+def capacityMask5 : Finset V :=
+  {Sum.inl 0, Sum.inl 1, Sum.inl 2, Sum.inr 1, Sum.inr 2, Sum.inr 4, Sum.inr 5}
+
+theorem capacity_profile_pair_aux
+    (w c : V → ℝ) (hw : ∀ z, 0 ≤ w z)
+    (hsum : (∑ z, w z) = 1) (hcap : ∀ z, w z ≤ c z)
+    (S : Finset V) (j k : V) (s h : ℝ) (hs : s ≤ 1)
+    (hj : j ∉ S) (hk : k ∉ Sᶜ)
+    (htotal : (∑ z, c z) = 10182 / 10000)
+    (hbase : (∑ z ∈ S, c z) = 5081 / 10000)
+    (hcj : c j = 603 / 10000) (hck : c k = 603 / 10000)
+    (hupperI : ∀ r : ℝ,
+      Q (fill c S j r) + Q (fun z => c z - fill c S j r z) =
+        (6457352 + 668800 * s - 640000 * s ^ 2 - 640000 * h ^ 2) / 100000000 +
+          (4494 / 10000) * r)
+    (hupperJ : ∀ r : ℝ,
+      Q (fill c Sᶜ k r) + Q (fun z => c z - fill c Sᶜ k r z) =
+        (6457352 + 668800 * s - 640000 * s ^ 2 - 640000 * h ^ 2) / 100000000 +
+          (6922 / 10000) * r) :
+    ∃ (T : Finset V) (v : V), v ∉ T ∧
+      (∑ z ∈ T, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ T, w z) ≤ w v ∧
+      25 * (Q (choose w T v) + Q (fun z => w z - choose w T v z)) < 2 := by
+  classical
+  have hcomp : (∑ z ∈ Sᶜ, c z) = 5101 / 10000 := by
+    have htot := Finset.sum_compl_add_sum S c
+    rw [htotal, hbase] at htot
+    linarith only [htot]
+  have hI : (∑ z ∈ S, w z) ≤ 5081 / 10000 := by
+    calc
+      _ ≤ ∑ z ∈ S, c z := Finset.sum_le_sum (fun z _ => hcap z)
+      _ = _ := hbase
+  have hJ : (∑ z ∈ Sᶜ, w z) ≤ 5101 / 10000 := by
+    calc
+      _ ≤ ∑ z ∈ Sᶜ, c z := Finset.sum_le_sum (fun z _ => hcap z)
+      _ = _ := hcomp
+  have hpivot : ∀ v : V, c v = 603 / 10000 → 421 / 10000 ≤ w v := by
+    intro v hv
+    have hrest : (∑ z ∈ ({v} : Finset V)ᶜ, w z) ≤
+        ∑ z ∈ ({v} : Finset V)ᶜ, c z :=
+      Finset.sum_le_sum (fun z _ => hcap z)
+    have htw := Finset.sum_compl_add_sum ({v} : Finset V) w
+    have htc := Finset.sum_compl_add_sum ({v} : Finset V) c
+    simp only [Finset.sum_singleton] at htw htc
+    rw [hsum] at htw
+    rw [htotal, hv] at htc
+    linarith only [hrest, htw, htc]
+  have hpj := hpivot j hcj
+  have hpk := hpivot k hck
+  have hsplit := Finset.sum_compl_add_sum S w
+  rw [hsum] at hsplit
+  by_cases hm : (∑ z ∈ S, w z) ≤ 1 / 2
+  · let r : ℝ := 1 / 2 - ∑ z ∈ S, w z
+    have hr : 0 ≤ r := by dsimp [r]; linarith only [hm]
+    have hrmax : r ≤ 101 / 10000 := by dsimp [r]; linarith only [hsplit, hJ]
+    have hp : r ≤ w j := by linarith only [hrmax, hpj]
+    refine ⟨S, j, hj, hm, hp, ?_⟩
+    change 25 * (Q (fill w S j r) + Q (fun z => w z - fill w S j r z)) < 2
+    have he := pair_le_weighted_upper w c hw hcap S j r hr hp
+    rw [hupperI r] at he
+    nlinarith only [he, hrmax, hs, sq_nonneg s, sq_nonneg h]
+  · have hmJ : (∑ z ∈ Sᶜ, w z) ≤ 1 / 2 := by
+      have hm' : 1 / 2 < ∑ z ∈ S, w z := lt_of_not_ge hm
+      linarith only [hsplit, hm']
+    let r : ℝ := 1 / 2 - ∑ z ∈ Sᶜ, w z
+    have hr : 0 ≤ r := by dsimp [r]; linarith only [hmJ]
+    have hrmax : r ≤ 81 / 10000 := by dsimp [r]; linarith only [hsplit, hI]
+    have hp : r ≤ w k := by linarith only [hrmax, hpk]
+    refine ⟨Sᶜ, k, hk, hmJ, hp, ?_⟩
+    change 25 * (Q (fill w Sᶜ k r) + Q (fun z => w z - fill w Sᶜ k r z)) < 2
+    have he := pair_le_weighted_upper w c hw hcap Sᶜ k r hr hp
+    rw [hupperJ r] at he
+    nlinarith only [he, hrmax, hs, sq_nonneg s, sq_nonneg h]
+
+theorem capacity_profile0_pair
+    (w : V → ℝ) (s h : ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
+    (hs : s ≤ 1) (hcap : ∀ z, w z ≤ capacityProfile0 s h z) :
+    ∃ (T : Finset V) (v : V), v ∉ T ∧
+      (∑ z ∈ T, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ T, w z) ≤ w v ∧
+      25 * (Q (choose w T v) + Q (fun z => w z - choose w T v z)) < 2 := by
+  refine capacity_profile_pair_aux w (capacityProfile0 s h) hw hsum hcap
+    capacityMask0 (Sum.inl 1) (Sum.inl 4) s h hs ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · decide
+  · decide
+  · rw [sum_V]
+    norm_num [capacityProfile0, Fin.ext_iff] <;> ring
+  · norm_num [capacityMask0, capacityProfile0, Sum.inl_ne_inr, Sum.inr_ne_inl,
+      Fin.ext_iff] <;> ring
+  · norm_num [capacityProfile0]
+  · norm_num [capacityProfile0]
+  · intro r
+    simp only [Q_expansion]
+    norm_num [fill, capacityProfile0, capacityMask0, Sum.inl_ne_inr,
+      Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+  · intro r
+    simp only [Q_expansion]
+    norm_num [fill, capacityProfile0, capacityMask0, Finset.mem_compl,
+      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+theorem capacity_profile5_pair
+    (w : V → ℝ) (s h : ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
+    (hs : s ≤ 1) (hcap : ∀ z, w z ≤ capacityProfile5 s h z) :
+    ∃ (T : Finset V) (v : V), v ∉ T ∧
+      (∑ z ∈ T, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ T, w z) ≤ w v ∧
+      25 * (Q (choose w T v) + Q (fun z => w z - choose w T v z)) < 2 := by
+  refine capacity_profile_pair_aux w (capacityProfile5 s h) hw hsum hcap
+    capacityMask5 (Sum.inl 4) (Sum.inl 1) s h hs ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · decide
+  · decide
+  · rw [sum_V]
+    norm_num [capacityProfile5, Fin.ext_iff] <;> ring
+  · norm_num [capacityMask5, capacityProfile5, Sum.inl_ne_inr, Sum.inr_ne_inl,
+      Fin.ext_iff] <;> ring
+  · norm_num [capacityProfile5]
+  · norm_num [capacityProfile5]
+  · intro r
+    simp only [Q_expansion]
+    norm_num [fill, capacityProfile5, capacityMask5, Sum.inl_ne_inr,
+      Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+  · intro r
+    simp only [Q_expansion]
+    norm_num [fill, capacityProfile5, capacityMask5, Finset.mem_compl,
+      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+end MathFleetVegaCap

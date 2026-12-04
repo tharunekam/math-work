@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T07:35:59Z",
+  "updated_at": "2026-12-04T08:02:36Z",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -50,26 +50,31 @@
       "oeis-a164735.R1.H2.R1.H1"
     ],
     "live_site_checked_in_brave": true,
-    "prize_status": "56 prize problems open on live prizes page; selection pending exact target audit"
+    "prize_status": "56 prize problems open on live prizes page; selection pending exact target audit",
+    "latest_exact_target_pr_search": {
+      "at": "2026-12-04T08:02:36Z",
+      "issues": [],
+      "repo": "lefttosolve2/open-math-agents"
+    }
   },
   "verification_environment": {
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean": "leanprover/lean4:v4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "local_status": "BLOCKED_ENOSPC",
-    "details": "Local Lean remains blocked by ENOSPC. Pinned immutable hosted checks accepted69 research declarations including the degree17/50 sparse-mask theorem; full H1 still has one sorry.",
+    "details": "Pinned hosted checks accepted79 declarations, including degree17/50, generic rounding, heavy-vertex17/80, and boundary cap. Local execution remains ENOSPC. Full H1 unproved.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Verify generic capacity-aware rounding and the heavy-vertex >=17/80 construction; solve the remaining larger-degree arbitrary-weight case; then exact upstream integration and official checker.",
+  "next_action": "Formalize the independently exact-checked degree13601/40000 stability cover; solve the full mixed-support remaining domain; integrate exact upstream H1 and run official checker.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
   "helper_verification": {
-    "run_id": 47289875600,
-    "job_id": 144895423232,
-    "evidence_commit": "3a9476d8ddc28b556f4e3fc9f3e59db892524c1e",
+    "run_id": 47293050088,
+    "job_id": 144905830363,
+    "evidence_commit": "f2450efa1387b7e7b82d7f78f3f53d5f56b8f793",
     "helper_kernel_checked": true,
-    "helper_count": 69,
+    "helper_count": 79,
     "files": [
       {
         "axioms": {
@@ -236,7 +241,27 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaCap.boundary_cap_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.boundary_upper_I": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.boundary_upper_J": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaCap.large_vertex_of_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.outside_boundary_cap_of_obstruction": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -305,8 +330,8 @@
         "file": "VegaCap.lean",
         "helper_kernel_checked": true,
         "kernel_exit_code": 0,
-        "source_bytes": 16987,
-        "source_sha256": "0990ccddeebb63ac9a608b40939e72dcd343c57fabef87a9ad094614a3dece41"
+        "source_bytes": 22760,
+        "source_sha256": "9b1acf4f748781b8ef5315132a3cf4263442475854463294138960d67b37c2f2"
       },
       {
         "axioms": {
@@ -447,14 +472,62 @@
         "kernel_exit_code": 0,
         "source_bytes": 38858,
         "source_sha256": "a3f4e52a76554b716ea35025b2b2004f2212728e567235e60888436d5ce69097"
+      },
+      {
+        "axioms": {
+          "MathFleetHeavyVertex.heavy_vertex_fractional": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetHeavyVertex.heavy_vertex_mask": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "file": "HeavyVertex.lean",
+        "helper_kernel_checked": true,
+        "kernel_exit_code": 0,
+        "source_bytes": 22072,
+        "source_sha256": "fcf0f3712ead39cccbf6ee5340bc4b7e4dc98885dd3f5d1704ed3127a782e050"
+      },
+      {
+        "axioms": {
+          "MathFleetFractionalRounding.bounded_round": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetFractionalRounding.half_to_mask": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetFractionalRounding.one_partial_to_mask": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetFractionalRounding.quad_shift_le": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "file": "FractionalRounding.lean",
+        "helper_kernel_checked": true,
+        "kernel_exit_code": 0,
+        "source_bytes": 12925,
+        "source_sha256": "278e1931bee86ee3e51bbb86e1524090e985ac455ef0601920cb4bf6312ed66b"
       }
     ],
     "target_verified": false
   },
   "pending_helpers": [
-    "candidates/CapEndpoints.lean.inc (uncompiled research fragment)",
-    "capacity-aware fractional rounding (in development)",
-    "heavy-vertex >=17/80 fractional construction (in development)"
+    "candidates/CapEndpoints.lean.inc (uncompiled fragment)",
+    "VegaCap capacity-profile pair fragments (kernel check pending)",
+    "degree13601/40000 BigInt certificate (exact checks pass, Lean bridge pending)"
   ],
   "target_verified": false,
   "upstream_pr": null,
