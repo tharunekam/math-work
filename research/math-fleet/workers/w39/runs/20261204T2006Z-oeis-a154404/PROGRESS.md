@@ -203,3 +203,7 @@ A read-only archive job retrieves the two previously accepted W39 artifacts and 
 
 ## Direct decision attempt for the first-five 6286-bit member
 The single job independently reconstructs its least positive representative, checks the entire first-five prefix by proper divisors, and tests eligible remaining index pairs. Any proposed prime requires its full elliptic curve primality certificate verified in a separate process. A negative result requires complete compositeness evidence for all eligible pairs.
+
+
+## Matching upper and lower mean order on the 110 exceptional phases
+Each of these phases has an index where 23 is its sole zero-shift obstruction. A Fourier count of base-23 words with digits 0…11 in a fixed coprime residue class gives enough admissible Catalan indices to match the carry-based upper bound. The dyadic means of both indexed and distinct prime counts have order (log X)^(log_23(12)) on every one. The compressed 17933-bit wheel has sole blocking prime 12315241 at index 1986, giving a lower exponent 0.957544 for a positive proportion of its targets. Written proof and finite certificates are in `theory/parity-and-distinct-primes/EXACT-EXCEPTIONAL-ORDER.md`.
