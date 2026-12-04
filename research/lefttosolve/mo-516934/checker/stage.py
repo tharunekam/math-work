@@ -38,7 +38,7 @@ for declaration in declarations:
         raise SystemExit('Invalid declaration')
     lines += ['#check ' + declaration, '#print axioms ' + declaration]
     audit_lines[declaration] = len(lines)
-lines += ['', 'example : MO516934.FullChainSufficiencyFalse := MO516934.fullCounterexample']
+lines += ['', 'example : MO516934.FullChainSufficiencyFalse := MO516934.fullCounterexample', 'example : MO516934.FullChainSufficiencyFalse := main']
 data = ('\n'.join(lines) + '\n').encode()
 (formal / 'MO516934Audit.lean').write_bytes(data)
 (results / 'MO516934Audit.lean').write_bytes(data)

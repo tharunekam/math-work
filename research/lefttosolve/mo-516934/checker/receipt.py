@@ -18,7 +18,7 @@ expected_lines = {}
 for name in manifest['declarations']:
     audit_source += ['#check ' + name, '#print axioms ' + name]
     expected_lines[name] = len(audit_source)
-audit_source += ['', 'example : MO516934.FullChainSufficiencyFalse := MO516934.fullCounterexample']
+audit_source += ['', 'example : MO516934.FullChainSufficiencyFalse := MO516934.fullCounterexample', 'example : MO516934.FullChainSufficiencyFalse := main']
 expected_target = {'declaration': 'MO516934.fullCounterexample', 'proposition': 'MO516934.FullChainSufficiencyFalse', 'statement_sha256': '870605f29a0ad2601725693619f7528171fa0e5ba68787bb2974f345445e5216'}
 if manifest.get('full_target') != expected_target or hashlib.sha256((root/'Statement.lean').read_bytes()).hexdigest() != expected_target['statement_sha256']:
     problems.append('Frozen full target binding mismatch')

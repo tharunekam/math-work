@@ -99,7 +99,7 @@ private theorem boxMoment_step (a : ℝ) (n : ℕ) :
       (∑ i ∈ Finset.range n, valuationMoment a (i : ℤ) (n : ℤ)) +
       (∑ j ∈ Finset.range n, valuationMoment a (n : ℤ) (j : ℤ)) + 1 := by
   simp [boxMoment, Finset.sum_range_succ, Finset.sum_add_distrib,
-    valuationMoment, add_assoc]
+    valuationMoment, add_assoc, add_left_comm, add_comm]
 
 private theorem boxMoment_formula (a : ℝ) (n : ℕ) :
     boxMoment a (n + 1) = (n : ℝ) + 1 - 2 * a * n := by
