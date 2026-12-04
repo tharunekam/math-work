@@ -1,0 +1,47 @@
+name: W10 MO511399 finite coefficient rectangle
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - .github/workflows/w10-mo511399-rectangle.yml
+      - research/math-fleet/workers/w10/runs/20261204T0458Z-mo511399-six-square-values/rectangle-ci/**
+permissions:
+  contents: read
+concurrency:
+  group: w10-mo511399-finite-rectangle
+  cancel-in-progress: false
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261204T0458Z-mo511399-six-square-values/rectangle-ci
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w10/runs/20261204T0458Z-mo511399-six-square-values/rectangle-ci/
+      - name: Check input bindings and run finite search
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rectangle-results"
+          cd "$PACKET"
+          sha256sum --check CODE.SHA256
+          python3 run.py "$SHARD" "$RUNNER_TEMP/rectangle-results"
+      - name: Retain finite evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo511399-rectangle-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rectangle-results/
+          retention-days: 14
+          if-no-files-found: warn
