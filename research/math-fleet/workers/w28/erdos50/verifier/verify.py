@@ -1,0 +1,291 @@
+"""Read-only w28 workflow driver for the pinned Erdős 50 checker or a named lemma."""
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+
+TARGET = 'Erdos50.erdos_50'
+MODULE = 'FormalConjectures.ErdosProblems.«50»'
+WORKER_ROOT = 'research/math-fleet/workers/w28'
+WORKER = WORKER_ROOT + '/erdos50'
+RUN_PATH = 'runs/20261204T0657Z-erdos50/'
+REQUEST = WORKER + '/verifier/request.json'
+UPSTREAM = '9992fa76063be6acf2ee77cab39b362f7ec1d787'
+FORMAL = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+MATHLIB = '0df444a360eaa60ab8c11dca51a86af692955474'
+COMPILER = '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+ARCHIVE = '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'
+BASE = Path.cwd()
+EVIDENCE, CHECKER, FC, RESULTS, INPUTS = [BASE / name for name in ('evidence', 'checker', 'formal', 'results', 'inputs')]
+RECEIPT = RESULTS / 'receipt.json'
+PROOF = f'proofs/{TARGET}.lean'
+CHECK_SH = '86418813a1ec40ac6f59c89920c7201c5788af1a'
+LINT_PY = '1de1860775096b64aa201a05483e73a5b8309d61'
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def git(repo, *args):
+    return subprocess.check_output(['git', '-C', repo, *args]).decode().strip()
+
+
+def record(**fields):
+    RESULTS.mkdir(exist_ok=True)
+    data = json.loads(RECEIPT.read_bytes()) if RECEIPT.exists() else {}
+    RECEIPT.write_text(json.dumps({**data, **fields}, ensure_ascii=False, indent=2) + '\n')
+
+
+def valid_request(req):
+    require(isinstance(req, dict), 'invalid request')
+    common = {'mode', 'target', 'source', 'sha256'}
+    if req.get('mode') == 'lemma':
+        expected = common | {'goal', 'goal_sha256', 'declaration'}
+        if 'universe_count' in req:
+            require(type(req['universe_count']) is int and 0 <= req['universe_count'] <= 8, 'invalid universe count')
+            expected.add('universe_count')
+        require(isinstance(req.get('declaration'), str) and re.fullmatch(r'(?:MathFleet\.)?W28\.(?:[A-Za-z][A-Za-z0-9_]*\.)*[A-Za-z][A-Za-z0-9_]*', req['declaration']), 'invalid lemma declaration')
+    else:
+        require(req.get('mode') == 'root', 'invalid verification mode')
+        expected = common
+    require(set(req) == expected and req['target'] == TARGET, 'wrong fields or problem')
+    for key in expected & {'source', 'goal'}:
+        require(isinstance(req[key], str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,96}\.lean', req[key].removeprefix(RUN_PATH)), 'invalid candidate basename')
+    for key in expected & {'sha256', 'goal_sha256'}:
+        require(isinstance(req[key], str) and re.fullmatch(r'[a-f0-9]{64}', req[key]), 'invalid source digest')
+    if req['mode'] == 'lemma':
+        require(req['source'] != req['goal'], 'the expected proposition must be a separate file')
+
+
+def git_blob(repo, base, path, limit):
+    entry = git(repo, 'ls-tree', base, '--', path).split('\t')
+    require(len(entry) == 2 and entry[1] == path, 'missing Git source: ' + path)
+    mode, kind, oid = entry[0].split()
+    require((mode, kind) == ('100644', 'blob'), 'expected regular nonexecutable source')
+    require(0 < int(git(repo, 'cat-file', '-s', oid)) <= limit, 'source size outside permitted range')
+    return subprocess.check_output(['git', '-C', repo, 'cat-file', 'blob', oid]), oid
+
+
+def candidate(name, expected, sha):
+    path = WORKER_ROOT + '/' + name if name.startswith(RUN_PATH) else WORKER + '/candidates/' + name
+    raw, oid = git_blob(EVIDENCE, sha, path, 524288)
+    require(digest(raw) == expected, 'submitted SHA-256 differs from event blob')
+    return raw, {'path': path, 'blob': oid, 'sha256': expected, 'bytes': len(raw)}
+
+
+def stage_root(raw, oid):
+    # The checker is a pinned sparse checkout. Build a local Git commit whose only delta
+    # is the exact proof. Never alter an existing upstream proof or update a remote ref.
+    require(not git(CHECKER, 'ls-tree', 'HEAD', '--', PROOF), 'upstream root already has a proof')
+    path = CHECKER / PROOF
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(raw)
+    require(git(CHECKER, 'hash-object', '-w', PROOF) == oid, 'candidate blob differs')
+    git(CHECKER, 'update-index', '--add', '--cacheinfo', '100644,' + oid + ',' + PROOF)
+    tree = git(CHECKER, 'write-tree')
+    stamp = git(EVIDENCE, 'show', '-s', '--format=%cI', 'HEAD')
+    env = dict(os.environ, GIT_AUTHOR_NAME='w28 verification', GIT_AUTHOR_EMAIL='verifier@localhost',
+               GIT_COMMITTER_NAME='w28 verification', GIT_COMMITTER_EMAIL='verifier@localhost',
+               GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp)
+    commit = subprocess.check_output(['git', '-C', CHECKER, 'commit-tree', tree, '-p', UPSTREAM,
+                                      '-m', 'Verify ' + TARGET], env=env).decode().strip()
+    require(git(CHECKER, 'diff', '--name-only', UPSTREAM, commit).splitlines() == [PROOF], 'unexpected Git delta')
+    git(CHECKER, 'update-ref', '--no-deref', 'HEAD', commit, UPSTREAM)
+    require(git(CHECKER, 'rev-parse', f'HEAD:{PROOF}') == oid, 'candidate readback mismatch')
+    return commit
+
+
+def prepare():
+    sha = os.environ['GITHUB_SHA']
+    require(os.environ['GITHUB_REF'] == 'refs/heads/research/math-fleet/w28', 'wrong branch')
+    require(git(EVIDENCE, 'rev-parse', 'HEAD') == sha, 'wrong evidence checkout')
+    require(git(CHECKER, 'rev-parse', 'HEAD') == UPSTREAM and git(FC, 'rev-parse', 'HEAD') == FORMAL, 'wrong checkout')
+    for path, expected in [('tools/check.sh', CHECK_SH), ('tools/lint.py', LINT_PY)]:
+        require(git(CHECKER, 'hash-object', path) == expected, 'checker file mismatch')
+    cat = json.loads((CHECKER / 'data/catalog.json').read_bytes())
+    require(cat['meta']['upstreamCommit'] == FORMAL, 'wrong catalog pin')
+    entries = [entry for entry in cat['problems'] if entry['id'] == TARGET]
+    require(len(entries) == 1 and entries[0]['module'] == MODULE and entries[0]['decl'] == TARGET, 'wrong registered root')
+    require((FC / 'lean-toolchain').read_text().strip() == 'leanprover/lean4:v4.33.1', 'wrong Lean version pin')
+    request_bytes, request_oid = git_blob(EVIDENCE, sha, REQUEST, 4096)
+    req = json.loads(request_bytes)
+    valid_request(req)
+    raw, src = candidate(req['source'], req['sha256'], sha)
+    statement = FC / entries[0]['file']
+    require(git(FC, 'hash-object', entries[0]['file']) == git(FC, 'rev-parse', 'HEAD:' + entries[0]['file']), 'registered source changed')
+    manifest_raw = (FC / 'lake-manifest.json').read_bytes()
+    manifest = json.loads(manifest_raw)
+    require([p['rev'] for p in manifest['packages'] if p['name'] == 'mathlib'] == [MATHLIB], 'wrong Mathlib pin')
+    record(started=now(), status='prepared', mode=req['mode'], request=req, request_blob=request_oid,
+           request_sha256=digest(request_bytes), source=src, evidence_head=sha, driver_sha256=digest(Path(__file__).read_bytes()),
+           run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+           upstream=UPSTREAM, formal=FORMAL, mathlib=MATHLIB, compiler=COMPILER, compiler_archive_sha256=ARCHIVE,
+           checker_blob=CHECK_SH, lint_blob=LINT_PY, manifest_sha256=digest(manifest_raw), target_file=entries[0]['file'], target_sha256=digest(statement.read_bytes()))
+    INPUTS.mkdir()
+    if req['mode'] == 'root':
+        record(candidate_head=stage_root(raw, src['blob']), candidate_parent=UPSTREAM, changed_paths=[PROOF])
+        with (RESULTS / 'lint.json').open('wb') as out:
+            lint = subprocess.run(['python3', '-I', 'tools/lint.py', PROOF, 'data/catalog.json'], cwd=CHECKER, stdout=out)
+        record(lint_exit=lint.returncode, lint_sha256=digest((RESULTS / 'lint.json').read_bytes()))
+        if lint.returncode:
+            ret = subprocess.run(['bash', 'tools/check.sh', PROOF, str(RESULTS / 'verdict.json')], cwd=CHECKER)
+            record(status='official_lint_rejection', check_exit=ret.returncode)
+            raise SystemExit(1)
+    else:
+        goal, info = candidate(req['goal'], req['goal_sha256'], sha)
+        record(goal=info)
+        (INPUTS / 'W28Candidate.lean').write_bytes(raw)
+        (INPUTS / 'W28Goal.lean').write_bytes(goal)
+
+
+def root_identity(verdict, lint):
+    fields = ('file', 'problem', 'type', 'polarity', 'theorem', 'target', 'imports')
+    require(all(isinstance(lint.get(key), str) and lint[key] == verdict.get(key) for key in fields), 'wrong official identity')
+    require(lint['file'] == PROOF and lint['problem'] == TARGET and lint['type'] == 'proof' and lint['imports'] == MODULE
+            and lint['target'] == 'type_of% @' + TARGET, 'not the complete registered root')
+    require((lint['polarity'], lint['theorem']) in {('proof','OMA.solution'), ('disproof','OMA.disproof')}, 'wrong polarity')
+    require(lint.get('ok') is True and verdict.get('ok') is True and verdict.get('verdict') == 'accepted'
+            and not verdict.get('errors') and verdict.get('reason') == 'kernel accepted; axioms within propext, Classical.choice, Quot.sound', 'official checker rejected root')
+
+
+def sandbox(compiler, mounts, cwd, command, env=None):
+    result = ['sudo', '-n', 'bwrap', '--unshare-net', '--unshare-pid', '--unshare-ipc', '--unshare-uts',
+              '--die-with-parent', '--new-session', '--clearenv', '--cap-add', 'CAP_SETUID', '--cap-add', 'CAP_SETGID', '--cap-add', 'CAP_SETPCAP']
+    for path in ['/usr', '/bin', '/lib', '/lib64', '/etc/alternatives']:
+        result += ['--ro-bind', path, path]
+    result += ['--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp', '--chmod', '1777', '/tmp', '--ro-bind', str(compiler), str(compiler)]
+    for writable, path in mounts:
+        result += ['--bind' if writable else '--ro-bind', str(path), str(path)]
+    for key, value in {'PATH': f'{compiler}/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', **(env or {})}.items():
+        result += ['--setenv', key, value]
+    return result + ['--chdir', str(cwd), '--', 'setpriv', '--reuid', str(os.getuid()), '--regid', str(os.getgid()),
+                     '--clear-groups', '--no-new-privs', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--', *command]
+
+
+def run_logged(command, name, seconds):
+    with (RESULTS / (name + '.log')).open('wb') as log:
+        ret = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=seconds)
+    record(**{name + '_exit': ret.returncode, name + '_log_sha256': digest((RESULTS / (name + '.log')).read_bytes())})
+    return ret.returncode
+
+
+def official(compiler, receipt):
+    require(git(CHECKER, 'rev-parse', 'HEAD') == receipt['candidate_head'] and digest((CHECKER / PROOF).read_bytes()) == receipt['source']['sha256'], 'root changed')
+    out = RESULTS / 'verdict.json'
+    out.touch(exist_ok=False)
+    mounts = [(False, CHECKER), (True, FC)]
+    protected = [FC / '.git', FC / '.lake/packages', FC / 'lean-toolchain', FC / 'lake-manifest.json', *sorted(FC.glob('FormalConjectures*'))]
+    mounts.extend((False, p) for p in protected)
+    mounts.append((True, out))
+    cmd = sandbox(compiler, mounts, CHECKER, ['bash', 'tools/check.sh', PROOF, str(out)], {'OMA_FC': str(FC)})
+    rc = run_logged(cmd, 'check', 3300)
+    record(verdict_sha256=digest(out.read_bytes()))
+    require(rc == 0, 'official check failed; see verdict and log')
+    lint = (RESULTS / 'lint.json').read_bytes()
+    require(digest(lint) == receipt['lint_sha256'], 'lint changed')
+    root_identity(json.loads(out.read_bytes()), json.loads(lint))
+    require(digest((CHECKER / PROOF).read_bytes()) == receipt['source']['sha256'], 'root changed while checking')
+    record(status='official_root_accepted', completed=now())
+
+
+def axiom_audit(log, name, marker, filename, marker_line):
+    rows = []
+    for line in log.decode().splitlines():
+        try:
+            m = json.loads(line)
+        except ValueError:
+            continue
+        require(not isinstance(m, dict) or m.get('severity') != 'error', 'Lean reported an error')
+        if isinstance(m, dict) and m.get('fileName') == filename and m.get('severity') == 'information' and not m.get('caption') and m.get('pos', {}).get('column') == 0:
+            rows.append((m['pos']['line'], m.get('data', '').rstrip()))
+    require(sum(r == (marker_line, marker) for r in rows) == 1, 'invalid audit marker')
+    i = rows.index((marker_line, marker))
+    lines = [value for line, value in rows[i+1:] if line == marker_line + 1]
+    require(len(lines) == 1, 'missing or ambiguous lemma axiom report')
+    if lines[0] == f"'{name}' does not depend on any axioms":
+        return []
+    m = re.fullmatch(re.escape("'" + name + "' depends on axioms: [") + r'([^\]]*)\]', lines[0], re.S)
+    require(m, 'wrong lemma axiom report')
+    axioms = [s.strip() for s in m[1].split(',')]
+    require(set(axioms) <= {'propext', 'Classical.choice', 'Quot.sound'}, 'lemma uses disallowed axioms')
+    return axioms
+
+
+def lemma(compiler, receipt):
+    require(digest((INPUTS / 'W28Candidate.lean').read_bytes()) == receipt['source']['sha256'] and digest((INPUTS / 'W28Goal.lean').read_bytes()) == receipt['goal']['sha256'], 'lemma inputs changed')
+    declaration = receipt['request']['declaration']
+    marker = 'W28_AUDIT_' + secrets.token_hex(16)
+    candidate_bytes = (INPUTS / 'W28Candidate.lean').read_bytes()
+    raw = candidate_bytes.decode('utf-8')
+    # These are ordinary Lean submission files with import headers. A `module` preamble
+    # is not needed and would no longer be first after inserting the trusted goal import.
+    prefix = 'import W28Goal\n'
+    levels = [f'w28AuditLevel{i}' for i in range(receipt['request'].get('universe_count', 0))]
+    level_cmd = 'universe ' + ' '.join(levels) + '\n' if levels else ''
+    level_args = '.{' + ', '.join(levels) + '}' if levels else ''
+    guarded = prefix + raw + '\n' + level_cmd + f'example : _root_.W28Expected{level_args} := @_root_.{declaration}\n'
+    marker_line = guarded.count('\n') + 1
+    guarded += f'#print "{marker}"\n#print axioms _root_.{declaration}\n'
+    (INPUTS / 'W28Audit.lean').write_bytes(guarded.encode())
+    record(guarded_source_sha256=digest(guarded.encode()), audited_declaration=declaration, marker_line=marker_line)
+    # The trusted Lake context may return paths relative to the formal project.
+    path = subprocess.check_output([str(compiler / 'bin/lake'), 'env', 'printenv', 'LEAN_PATH'], cwd=FC, text=True).strip()
+    dependencies = ':'.join(str((FC / item).resolve()) for item in path.split(':') if item)
+    mounts = [(False, FC), (False, INPUTS)]
+    original = sandbox(compiler, mounts, INPUTS, ['lean', 'W28Candidate.lean'], {'LEAN_PATH': dependencies})
+    require(run_logged(original, 'standalone_source', 1800) == 0, 'unmodified lemma source did not compile')
+    output = BASE / 'goal-build'
+    output.mkdir()
+    goal = sandbox(compiler, mounts + [(True, output)], INPUTS,
+                   ['lean', '--root=.', '-o', str(output / 'W28Goal.olean'), 'W28Goal.lean'], {'LEAN_PATH': dependencies})
+    require(run_logged(goal, 'expected_type', 1800) == 0, 'expected proposition did not compile')
+    artifacts = []
+    for suffix in ('.olean', '.olean.private', '.olean.server', '.ir'):
+        artifact = output / ('W28Goal' + suffix)
+        if artifact.exists():
+            require(artifact.is_file() and not artifact.is_symlink() and artifact.stat().st_nlink == 1, 'invalid goal artifact')
+            artifacts.append((False, artifact))
+    require(artifacts and artifacts[0][1].suffix == '.olean', 'missing expected proposition module')
+    # Mount only the generated goal module files. The candidate is elaborated from bytes
+    # with the appended guard and audit, and cannot change the goal or dependencies.
+    cmd = sandbox(compiler, mounts + artifacts, INPUTS, ['lean', '--json', 'W28Audit.lean'],
+                  {'LEAN_PATH': str(output) + ':' + dependencies})
+    require(run_logged(cmd, 'lemma_audit', 1800) == 0, 'lemma failed to compile with its independent type guard')
+    axioms = axiom_audit((RESULTS / 'lemma_audit.log').read_bytes(), declaration, marker, 'W28Audit.lean', marker_line)
+    require(digest((INPUTS / 'W28Candidate.lean').read_bytes()) == receipt['source']['sha256'] and digest((INPUTS / 'W28Goal.lean').read_bytes()) == receipt['goal']['sha256'], 'source changed while checking')
+    record(status='standalone_lemma_checked', completed=now(), axioms=axioms, official_root_verdict=None)
+
+
+def check():
+    receipt = json.loads(RECEIPT.read_bytes())
+    compiler = Path(os.environ['RUNNER_TEMP']) / 'lean-4.33.1-linux'
+    require(COMPILER in subprocess.check_output([compiler / 'bin/lean','--version'], text=True), 'wrong compiler')
+    manifest = (FC / 'lake-manifest.json').read_bytes()
+    require(digest(manifest) == receipt['manifest_sha256'] and digest((FC / receipt['target_file']).read_bytes()) == receipt['target_sha256'], 'pinned sources changed during setup')
+    for p in json.loads(manifest)['packages']:
+        require(git(FC / '.lake/packages' / p['name'], 'rev-parse', 'HEAD') == p['rev'], 'package revision mismatch: ' + p['name'])
+    (official if receipt['mode'] == 'root' else lemma)(compiler, receipt)
+
+
+if __name__ == '__main__':
+    operation = sys.argv[1]
+    try:
+        {'prepare': prepare, 'check': check}[operation]()
+    except Exception as exc:
+        record(status='verification_failed', failed_operation=operation, error=str(exc), finished=now())
+        raise
