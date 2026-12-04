@@ -2719,8 +2719,15 @@ theorem pure_refined_product_bound (composite : ℕ → Bool)
     omega
   have cover : F ∪ T = E := by
     ext r
-    simp only [F, T, Finset.mem_union, Finset.mem_filter]
-    omega
+    constructor
+    · intro h
+      rcases Finset.mem_union.mp h with hf | ht
+      · exact (Finset.mem_filter.mp hf).1
+      · exact (Finset.mem_filter.mp ht).1
+    · intro hr
+      by_cases short : exponent r < 61
+      · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hr, short⟩)
+      · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hr, Nat.le_of_not_gt short⟩)
   have tail_nonnegative : 0 ≤ ∏ r ∈ T, refinedCharge composite r := by
     apply Finset.prod_nonneg
     intro r hr
@@ -2886,6 +2893,10 @@ theorem linear_reciprocal_bound (W r L : ℕ) (rlarge : 1 < r) (Le : L ≤ r)
 
 #print axioms linear_reciprocal_bound
 
+private theorem add_two_increments (h a b z : ℚ) (ha : h ≤ a) (hb : h ≤ b)
+    (hz : 0 ≤ z) : 1 + (h + h) ≤ 1 + (a + (b + z)) := by
+  linarith only [ha, hb, hz]
+
 /-- The two charged occurrences need not have different prime values. -/
 theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (r : ℕ)
     (rlarge : 1 < r)
@@ -2904,11 +2915,8 @@ theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (
   have add : 1 + (1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1)) ≤
       1 + (((q :: t :: rest).map x).sum) := by
     simp only [List.map_cons, List.sum_cons]
-    exact add_le_add_left (by
-      calc
-        1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1) ≤ x q + x t := add_le_add hq ht
-        _ ≤ x q + (x t + (rest.map x).sum) :=
-          add_le_add_left (le_add_of_nonneg_right extra) _) _
+    exact add_two_increments (1 / ((r : ℚ) - 1)) (x q) (x t)
+      (rest.map x).sum hq ht extra
   have weigh : (fun p => 1 + x p) = linearWeight W :=
     funext (fun p => (linearWeight_eq W p).symm)
   rw [form]

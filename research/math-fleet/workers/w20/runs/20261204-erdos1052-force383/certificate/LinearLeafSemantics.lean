@@ -36,6 +36,10 @@ theorem linear_reciprocal_bound (W r L : ℕ) (rlarge : 1 < r) (Le : L ≤ r)
   rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one] at casted
   exact (div_le_div_iff₀ den hs).mpr (by simpa only [one_mul] using casted)
 
+private theorem add_two_increments (h a b z : ℚ) (ha : h ≤ a) (hb : h ≤ b)
+    (hz : 0 ≤ z) : 1 + (h + h) ≤ 1 + (a + (b + z)) := by
+  linarith only [ha, hb, hz]
+
 /-- The two charged occurrences need not have different prime values. -/
 theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (r : ℕ)
     (rlarge : 1 < r)
@@ -54,11 +58,8 @@ theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (
   have add : 1 + (1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1)) ≤
       1 + (((q :: t :: rest).map x).sum) := by
     simp only [List.map_cons, List.sum_cons]
-    exact add_le_add_left (by
-      calc
-        1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1) ≤ x q + x t := add_le_add hq ht
-        _ ≤ x q + (x t + (rest.map x).sum) :=
-          add_le_add_left (le_add_of_nonneg_right extra) _) _
+    exact add_two_increments (1 / ((r : ℚ) - 1)) (x q) (x t)
+      (rest.map x).sum hq ht extra
   have weigh : (fun p => 1 + x p) = linearWeight W :=
     funext (fun p => (linearWeight_eq W p).symm)
   rw [form]
