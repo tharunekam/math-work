@@ -62,8 +62,76 @@ theorem vectorWinner (a : ℝ) (ha : 0 < a) (r : ι → ℝ) (hr : ∀ i, 0 < r 
     by_cases hj : j = c
     · simp only [W, if_pos hj, winningTime a ha r hr, Measure.smul_apply, smul_eq_mul]
     · simp [W, hj]
-  simp_rw [per]
-  rw [Finset.prod_mul_distrib]
-  simp
+  calc
+    _ = (∏ j : J, if j = c then ENNReal.ofReal (a/(a+∑ i, r i)) else 1) *
+        ∏ j : J, ((raceLaw a r).map firstTime) (s j) := by simp
+    _ = _ := (Finset.prod_mul_distrib).symm
+    _ = _ := Finset.prod_congr rfl fun j _ => (per j).symm
+
+
+theorem vectorEvent (a : ℝ) (ha : 0 < a) (r : ι → ℝ) (hr : ∀ i, 0 < r i) (c : J)
+    (A : Set (J → ℝ)) (hA : MeasurableSet A) :
+    boardLaw J a r (observations ⁻¹' A ∩ {v | wins c v}) =
+      ENNReal.ofReal (a/(a+∑ i, r i)) * boardLaw J a r (observations ⁻¹' A) := by
+  have h := congrArg (fun m : Measure (J → ℝ) => m A) (vectorWinner a ha r hr c)
+  simpa only [Measure.map_apply measurableObs hA, Measure.restrict_apply (measurableObs hA),
+    Measure.smul_apply, smul_eq_mul] using h
+
+theorem markedBackground {Z : Type*} [MeasurableSpace Z] (μ : Measure Z)
+    (a : ℝ) (ha : 0 < a) (r : ι → ℝ) (hr : ∀ i, 0 < r i) (c : J)
+    (A : Set (Z × (J → ℝ))) (hA : MeasurableSet A) :
+    (μ.prod (boardLaw J a r))
+      ({p | (p.1, observations p.2) ∈ A} ∩ {p | wins c p.2}) =
+      ENNReal.ofReal (a/(a+∑ i, r i)) *
+        (μ.prod (boardLaw J a r)) {p | (p.1, observations p.2) ∈ A} := by
+  classical
+  letI : IsProbabilityMeasure (expMeasure a) := isProbabilityMeasure_expMeasure ha
+  letI (i : ι) : IsProbabilityMeasure (expMeasure (r i)) := isProbabilityMeasure_expMeasure (hr i)
+  have hsel : MeasurableSet {p : Z × Board ι J | (p.1, observations p.2) ∈ A} :=
+    hA.preimage (measurable_fst.prodMk (measurableObs.comp measurable_snd))
+  have hw : MeasurableSet {p : Z × Board ι J | wins c p.2} :=
+    (measurableWin c).preimage measurable_snd
+  rw [Measure.prod_apply (hsel.inter hw), Measure.prod_apply hsel,
+    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  apply lintegral_congr
+  intro y
+  exact vectorEvent a ha r hr c (Prod.mk y ⁻¹' A)
+    (hA.preimage (measurable_const.prodMk measurable_id))
+
+/-- The added column may depend on all observed minima and the known rows. -/
+theorem selectedWinner {Z : Type*} [MeasurableSpace Z] [MeasurableSpace J]
+    [MeasurableSingletonClass J] (μ : Measure Z)
+    (a : ℝ) (ha : 0 < a) (r : ι → ℝ) (hr : ∀ i, 0 < r i)
+    (select : Z × (J → ℝ) → J) (hselect : Measurable select)
+    (A : Set (Z × (J → ℝ))) (hA : MeasurableSet A) :
+    (μ.prod (boardLaw J a r))
+      {p | (p.1, observations p.2) ∈ A ∧ wins (select (p.1, observations p.2)) p.2} =
+      ENNReal.ofReal (a/(a+∑ i, r i)) *
+        (μ.prod (boardLaw J a r)) {p | (p.1, observations p.2) ∈ A} := by
+  classical
+  let obs (p : Z × Board ι J) := (p.1, observations p.2)
+  have hm : Measurable obs := measurable_fst.prodMk (measurableObs.comp measurable_snd)
+  let S (c : J) := A ∩ select ⁻¹' {c}
+  have hs (c : J) : MeasurableSet (S c) := hA.inter (hselect (measurableSet_singleton c))
+  let B (c : J) := obs ⁻¹' S c
+  let D (c : J) := B c ∩ {p | wins c p.2}
+  have hb (c : J) : MeasurableSet (B c) := hm (hs c)
+  have hd (c : J) : MeasurableSet (D c) := (hb c).inter ((measurableWin c).preimage measurable_snd)
+  have db : Pairwise (fun i j => Disjoint (B i) (B j)) := by
+    intro i j hij
+    apply Set.disjoint_left.mpr
+    intro p hi hj
+    exact hij (hi.2.symm.trans hj.2)
+  have dd : Pairwise (fun i j => Disjoint (D i) (D j)) := fun i j hij =>
+    (db hij).mono inter_subset_left inter_subset_left
+  have eqB : {p | (p.1, observations p.2) ∈ A} = ⋃ c, B c := by
+    ext p
+    simp [B, S, obs]
+  have eqD : {p | (p.1, observations p.2) ∈ A ∧ wins (select (p.1, observations p.2)) p.2} =
+      ⋃ c, D c := by
+    ext p
+    simp [D, B, S, obs]
+  rw [eqD, eqB, measure_iUnion dd hd, measure_iUnion db hb, tsum_fintype, tsum_fintype, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun c _ => markedBackground μ a ha r hr c (S c) (hs c)
 
 end WastlundAdaptiveRace
