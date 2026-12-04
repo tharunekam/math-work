@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "af7ad262553dbacd200864a3c759cf2ac1c5dfbd",
+  "checkpoint_parent": "7c4cba770c574bb5dac1fc674fbd71bde879f5a3",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -116,9 +116,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "The original all-length conjecture is open. The length bound and density-zero exceptional-start result allow shorter sparse exceptions. Length-five coefficient cases 4/3 and 3 are complete in mathematical/CAS scope; cases 3/2,2,4,6,12 remain open. The coefficient12 class117 quartic is everywhere locally soluble; global Kummer membership is unknown. The new coefficient2 twist4 candidate is being independently reviewed and is not certified by this checkpoint.",
+  "remaining_gap": "The original all-length conjecture is open. Length-five coefficients 4/3 and 3 are complete; coefficient2 rootclass4 is excluded at every height but rootclass7 remains open. Five full coefficient cases 3/2,2,4,6,12 remain. All-length asymptotic bounds allow sparse shorter exceptions. Coefficient12 class117 has unknown global Kummer membership.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T05:19:58.481405+00:00",
+  "saved_at_utc": "2026-12-04T05:29:26.600830+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -259,7 +259,6 @@
     "branch_field_degree": 6,
     "initial_pair_twist_classes": 16,
     "remaining_twists": [
-      4,
       7
     ],
     "pair_field_degree": 15,
@@ -269,7 +268,6 @@
       "7": 5
     },
     "required_global_rank_upper_bounds": {
-      "4": 3,
       "7": 5
     },
     "proved_global_rank_upper_bounds": null,
@@ -305,7 +303,7 @@
       "global_Selmer_computation_complete": false
     },
     "end_to_end_lean_checked": false,
-    "remaining_obligation": "Complete the needed degree36/global descent arithmetic and actual local Selmer calculations, or otherwise prove the two global ranks are at most3 and5; otherwise the subgroup saturation results do not exhaust the curves.",
+    "remaining_obligation": "Rootclass4 is excluded independently of the degree15 elliptic rank. Class7 remains: classify all relevant rational directions on its surviving covers, or prove the remaining degree15 elliptic rank is at most5 and apply the existing complete known-subgroup classification.",
     "two_saturated_known_subgroups": {
       "indices_from_original_controls": {
         "4": 4,
@@ -367,6 +365,81 @@
       "full_rational_points_classified": false,
       "global_elliptic_rank_upper_bounds_proved": false,
       "proof": "descent/sources/general/ratio2/matching-descent/MATCHING_DESCENT.md"
+    },
+    "rootclass4_exclusion": {
+      "solved": true,
+      "height_restriction": null,
+      "rational_jacobian_rank": 4,
+      "global_coefficient_modulus": 24,
+      "signed_dyadic_disks": 128,
+      "matching_masks_after_dyadic": [
+        10018860,
+        11043092
+      ],
+      "initial_tuples_per_mask": 5184,
+      "good_primes": [
+        17,
+        53,
+        59,
+        61,
+        127,
+        367,
+        823,
+        853
+      ],
+      "stage_survivors": [
+        [
+          1728,
+          1728
+        ],
+        [
+          576,
+          576
+        ],
+        [
+          192,
+          192
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          8,
+          32
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "final_intersections": 0,
+      "degree15_elliptic_rank_required": false,
+      "independent_implementation": true,
+      "actual_root_replays": [
+        {
+          "seconds": 71.50621646999934,
+          "returncode": 0,
+          "stderr_empty": true,
+          "byte_identical_to": "general/ratio2/twist4-certificate/receipt.json"
+        },
+        {
+          "seconds": 65.22539997000058,
+          "returncode": 0,
+          "stderr_empty": true,
+          "byte_identical_to": "c/ratio2-twist4-review/verification.txt"
+        }
+      ],
+      "end_to_end_lean_checked": false,
+      "proof": "ratio-two/TWIST4_EXCLUSION.md"
     }
   },
   "ratio_two_reproduction_archive": {
@@ -586,9 +659,9 @@
     "strong_witnesses": "descent/sources/search2/ratio12/odd2/BAD_PRIME_LIFTS.md"
   },
   "active_research_subtasks": [
-    "coefficient2 twist4 candidate independent review and complementary twist",
-    "original all-length product correlations",
-    "coefficient12 global Selmer partner"
+    "coefficient2 rootclass7 global classification",
+    "coefficient6 signed local/global reduction",
+    "original all-length product correlations"
   ],
   "sieve_reproduction_archive": {
     "file": "reproduction/sieve-sources.tar.gz",
@@ -613,5 +686,11 @@
     "sha256": "c6aa0ffc1d5b0958f2a9f6013965652d4b96c49a5759d528a0cffbab9c0ddb71",
     "manifest": "reproduction/ORIGINAL_PAIRING_MANIFEST.json",
     "members": 87
+  },
+  "twist4_reproduction_archive": {
+    "file": "reproduction/twist4-sources.tar.gz",
+    "sha256": "740873870459927d63cd227873bfc11906cdb0d8a9dd984f190b10dde1974614",
+    "manifest": "reproduction/TWIST4_MANIFEST.json",
+    "members": 46
   }
 }

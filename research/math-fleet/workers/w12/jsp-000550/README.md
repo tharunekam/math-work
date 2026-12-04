@@ -22,23 +22,23 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-The [checkpoint-nine review](descent/CHECKPOINT_NINE_REVIEW.md) records two
-new restrictions valid at all lengths: k<m^(11/24+eta) for every fixed eta>0
-and sufficiently large later start m, and E(T)=O(T/(log T)^(1/100)) for the
-number of exceptional later starts. These written proofs use published
-analytic estimates. Their exact two-prime-power determinant lemma is the
-28th kernel-checked Lean research source. Neither bound excludes all cases.
+The [checkpoint-ten review](descent/CHECKPOINT_TEN_REVIEW.md) establishes the
+complete all-height exclusion of coefficient-two root class 4. Its normalized
+half coordinates, exhaustive dyadic calculations and eight finite-prime
+Jacobians have a separate mathematical review and independently implemented
+full replay. [Complete root-class proof](ratio-two/TWIST4_EXCLUSION.md).
 
-For coefficient twelve, the class-117 quartic is everywhere locally soluble.
-The five constructed candidate Kummer classes yield no independent partner
-in its Selmer group, and the four tested quaternion classes give no obstruction.
-Global solubility is unresolved. Exact outputs and independent root replays
-are saved in the descent packet.
+Root class 7 remains open for coefficient two, including the known overlapping
+centers (7,8). The coefficient-two result is therefore still incomplete.
+The complete length-five coefficient cases 4/3 and 3 and all 28 kernel-checked
+Lean research sources remain unchanged. These coefficient proofs are not
+end-to-end Lean formalizations.
 
-The coefficient-two twist-four candidate is undergoing independent review.
-It is not certified in this checkpoint. The coefficient-two complementary
-twist and the other remaining ratios are open. The complete coefficient
-4/3 and 3 proofs remain unchanged. No second original is claimed.
+The [checkpoint-nine all-length restrictions](all-length/CHECKPOINT_NINE.md)
+give k<m^(11/24+eta) for fixed eta>0 and sufficiently large m, and
+E(T)=O(T/(log T)^(1/100)). They allow shorter sparse exceptions. Coefficient12
+class117 is everywhere locally soluble with unknown global Kummer membership.
+No complete original solution or prize submission is claimed.
 
 ## Checked results retained
 

@@ -83,3 +83,21 @@ the shared runtime lock. An exit 75 is a busy runtime and supplies no proof
 verdict. Each coefficient-twelve note gives a complete GP command and expected
 stdout. Root receipts record actual independent runs with empty stderr.
 The previous checkpoint publication receipt is included as well.
+
+## Coefficient-two root class four
+
+Extract `twist4-sources.tar.gz` after the earlier seven archives.
+`TWIST4_MANIFEST.json` lists every entry. From the extracted source root,
+run each replay with PARI/GP 2.17.2 and Python with NumPy:
+
+```sh
+python3 general/ratio2/twist4-certificate/replay.py --gp /path/to/gp
+python3 c/ratio2-twist4-review/replay.py --gp /path/to/gp
+```
+
+Compare the first output to `general/ratio2/twist4-certificate/receipt.json`
+and the second to `c/ratio2-twist4-review/verification.txt`. Both must exit
+zero with empty stderr. The second replay regenerates its arithmetic files
+and checks those as well. Root receipts record both actual complete runs.
+The rootclass4 result is mathematical/CAS, not end-to-end Lean. It does not
+exclude rootclass7 or settle the full coefficient-two case.

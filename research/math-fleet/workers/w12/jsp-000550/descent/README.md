@@ -1,5 +1,12 @@
 # Jacobian and elliptic descent certificates
 
+## Latest completed subcase
+
+[Checkpoint ten](CHECKPOINT_TEN_REVIEW.md) excludes coefficient-two root class4
+at all heights. Root class7 and the full original remain open. Earlier
+checkpoint headings below retain their historical scope.
+
+
 ## Latest checkpoint
 
 Read [checkpoint nine](CHECKPOINT_NINE_REVIEW.md) for all-length asymptotic restrictions,

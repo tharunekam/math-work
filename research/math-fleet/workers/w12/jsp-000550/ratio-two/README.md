@@ -161,3 +161,10 @@ local obstruction, in [its own proof packet](../ratio-three/README.md).
 ## Corrected finite second covers
 
 The [new review](../descent/CHECKPOINT_EIGHT_REVIEW.md) records the complete matching summand and exact local restrictions. The correct good-prime counts are 8 and 48; the earlier exploratory counts 4 and 32 are superseded. The rational points on these remaining covers are not classified.
+
+## Complete exclusion of root class four
+
+[Checkpoint ten](TWIST4_EXCLUSION.md) excludes class4 at every height,
+using the rational Jacobian and compatible half coordinates. This removes
+the need for a degree15 elliptic rank bound on that class. Class7 remains
+open. The previous arithmetic and subgroup results above are retained.
