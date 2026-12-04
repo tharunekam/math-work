@@ -1,0 +1,288 @@
+{
+  "theorem": "JSP550Verified.disjoint_five_denominator_60",
+  "statement": "For naturals n,m with n+5<=m and (n+3)/gcd(n+3,m+3)<=10^60, Finset.lcmInterval m 5 != Finset.lcmInterval n 5.",
+  "unrestricted_erdos_677_solved": false,
+  "lean_version": "4.33.1",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "number_of_modules": 16,
+  "certificate": {
+    "root_ratios": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "12",
+      "3/2",
+      "4/3"
+    ],
+    "dyadic_blocks_per_root": 200,
+    "range_covered_in_tables": "1<=q<2^200",
+    "common_scale": "unrestricted",
+    "denominator_bound_in_theorem": "10^60",
+    "trusted_external_theorems_beyond_imported_Lean_libraries": []
+  },
+  "modules": [
+    {
+      "module": "CenteredFive",
+      "source": "CenteredFive.lean",
+      "source_sha256": "8d8225e0fcb9582d1899390569c0ec57eed40b3421b8d5f94c5a70029c6a1c27",
+      "compiled_olean_sha256": "b861b08711f52b5d373f530d1bb74a27815ce889dfbc4c7feedab9f89816335e",
+      "local_imports": [],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:00:11.252449+00:00",
+      "finished_at": "2026-12-04T01:00:27.941273+00:00",
+      "printed_axioms": [
+        "'JSP550Search.productFive_centered' depends on axioms: [propext]",
+        "'JSP550Search.scaled_product_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Search.discriminant_square_of_scale' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "module": "CenteredFiveBound",
+      "source": "CenteredFiveBound.lean",
+      "source_sha256": "f5ef2d39e760dfb1c8b9d584d6c68d35bf62d4d6bb144053ba20fa885cd2d58a",
+      "compiled_olean_sha256": "a55c460928bd4074fe5cf49622aa3b75e7eab381399d47286d38945a236bbd7d",
+      "local_imports": [],
+      "exit_code": 0,
+      "started_at": "2026-12-04T00:52:27.609110+00:00",
+      "finished_at": "2026-12-04T00:52:31.310126+00:00",
+      "printed_axioms": [
+        "'JSP550CenteredFive.normalized_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550CenteredFive.centered_five_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "IntervalDefect",
+      "source": "IntervalDefect.lean",
+      "source_sha256": "50de14a95a651cbeaa515a3fa57b3ae54306b93c43964f6fb53a1fe2a64b55ff",
+      "compiled_olean_sha256": "e4340ce3855b686411262f570f3a92f85b1ec7ee26eb55a229d0bedb888e1f46",
+      "local_imports": [],
+      "exit_code": 0,
+      "started_at": "2026-12-04T00:52:27.604789+00:00",
+      "finished_at": "2026-12-04T00:52:31.591421+00:00",
+      "printed_axioms": [
+        "'JSP550Defect.endpoint_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Defect.blockProduct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Defect.five_defect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Defect.five_defect_values' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Defect.five_collision_equations' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "CollisionApproximation",
+      "source": "CollisionApproximation.lean",
+      "source_sha256": "30e8bb65c6770a846b51c1540cefe7d0252ee367bb1dc1bdf794353940efb2e8",
+      "compiled_olean_sha256": "1a694b4aa0616788bd12884074c89f10d1a26de88cfb53f41e3ccfe320fc7ea2",
+      "local_imports": [
+        "IntervalDefect",
+        "CenteredFiveBound"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T00:54:20.251403+00:00",
+      "finished_at": "2026-12-04T00:54:24.215374+00:00",
+      "printed_axioms": [
+        "'JSP550Collision.admissible_root_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Collision.collision_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Collision.direction_den' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Collision.collision_convergent_of_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DeterminantStrip",
+      "source": "DeterminantStrip.lean",
+      "source_sha256": "1c1489e58c25889a22651a805328c36acee4f2259c32bad9cb020a76d41b7e57",
+      "compiled_olean_sha256": "5949b3f91c0ea3bfe4d1dc88c55a0df8bc61c70f43a93e5fa1e4bd1bd9c41d88",
+      "local_imports": [],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:07:40.392262+00:00",
+      "finished_at": "2026-12-04T01:07:42.749583+00:00",
+      "printed_axioms": [
+        "'JSP550Strip.strip_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Strip.determinant_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Strip.slice_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Strip.denominator_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Strip.on_progression' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "ExactScaleList",
+      "source": "ExactScaleList.lean",
+      "source_sha256": "35ef13932e0868a6a1e40db9d41b1a0690a1f70b5a89062c335b2201b6466496",
+      "compiled_olean_sha256": "3edbf60b1fd08f9c7a8fbdbc5385e14c6b70adaf8b128f499d68cd691bf14f88",
+      "local_imports": [
+        "CenteredFive",
+        "IntervalDefect"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:11:14.479502+00:00",
+      "finished_at": "2026-12-04T01:11:16.282246+00:00",
+      "printed_axioms": [
+        "'JSP550Exact.exact_scale_mem' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Exact.good_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DyadicCoverage",
+      "source": "DyadicCoverage.lean",
+      "source_sha256": "e0f08e0766b434c089558006fa9dd99290fdc5ae4ce3d9cadb3b68e72887f771",
+      "compiled_olean_sha256": "8a20a96b24fbebe2ba050b4967bbb97ec84a17bc940544c577b0716bd6fe1dcc",
+      "local_imports": [
+        "ExactScaleList",
+        "CollisionApproximation",
+        "DeterminantStrip"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:14:30.423165+00:00",
+      "finished_at": "2026-12-04T01:14:59.809006+00:00",
+      "printed_axioms": [
+        "'JSP550Dyadic.block_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Dyadic.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Dyadic.disjoint_of_covers' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DyadicSegments",
+      "source": "DyadicSegments.lean",
+      "source_sha256": "7372266abb870d2958c86a52af02564c29413cb073cfc350725335bf60f17c48",
+      "compiled_olean_sha256": "d4ee9944d611b0deeeb8ed3c60be3dc012b21f95721126dac8f62a385f1377f4",
+      "local_imports": [
+        "DyadicCoverage"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:20:24.054217+00:00",
+      "finished_at": "2026-12-04T01:21:11.665415+00:00",
+      "printed_axioms": [
+        "'JSP550Dyadic.cover_append' depends on axioms: [propext]",
+        "'JSP550Dyadic.join_segments' depends on axioms: [propext]"
+      ]
+    },
+    {
+      "module": "DyadicRatio1To2",
+      "source": "DyadicRatio1To2.lean",
+      "source_sha256": "66a6827d53c9945196f7dda735fa002a0e0f8297816ecaa7d42682647cc5aaaa",
+      "compiled_olean_sha256": "9105c976bda84707f13e22dafce4c27144482ee3af64b1d0e7e4fc2417f06682",
+      "local_imports": [
+        "DyadicCoverage"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:15:16.775704+00:00",
+      "finished_at": "2026-12-04T01:16:08.357410+00:00",
+      "printed_axioms": [
+        "'DyadicRatio1To2.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DyadicRatio1To3",
+      "source": "DyadicRatio1To3.lean",
+      "source_sha256": "442530d92637150efc920d95139fde4220487d109071fa96542ecfb2ea29d84c",
+      "compiled_olean_sha256": "76d92c3005bb83166c12f471d7eb96dcd1d95c98972ae99ff49631561609f1d4",
+      "local_imports": [
+        "DyadicCoverage"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:16:32.557087+00:00",
+      "finished_at": "2026-12-04T01:17:29.924724+00:00",
+      "printed_axioms": [
+        "'DyadicRatio1To3.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DyadicRatio1To4",
+      "source": "DyadicRatio1To4.lean",
+      "source_sha256": "c585f9a3945457127b7739005def74583eacba4990c4ae398049421e6699dc12",
+      "compiled_olean_sha256": "8e7951663a42b95441b88e95bb6edbdb0b7771fdc13f60408d4a68da25518b0b",
+      "local_imports": [
+        "DyadicCoverage"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:16:32.560455+00:00",
+      "finished_at": "2026-12-04T01:17:29.926122+00:00",
+      "printed_axioms": [
+        "'DyadicRatio1To4.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DyadicRatio1To6",
+      "source": "DyadicRatio1To6.lean",
+      "source_sha256": "3709a94090abdd26654578df0172d13bcbaa1243a9f2d02111bb458e54817f0d",
+      "compiled_olean_sha256": "1586e073da8ab176b5fba6bbb7df78a33bfc16d6dad5911f68d41819d72ad9c1",
+      "local_imports": [
+        "DyadicCoverage"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:19:57.079528+00:00",
+      "finished_at": "2026-12-04T01:21:07.836795+00:00",
+      "printed_axioms": [
+        "'DyadicRatio1To6.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DyadicRatio1To12",
+      "source": "DyadicRatio1To12.lean",
+      "source_sha256": "45abf2098c85538450c20aeca2c38c11c01e7976f5bb445637ae0d2fbc6f3798",
+      "compiled_olean_sha256": "14af3fed9d02b218998319926af25131ce4793a96d0dcf9796c0dd9ccab5d49d",
+      "local_imports": [
+        "DyadicCoverage"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:17:53.034863+00:00",
+      "finished_at": "2026-12-04T01:19:42.947921+00:00",
+      "printed_axioms": [
+        "'DyadicRatio1To12.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DyadicRatio2To3",
+      "source": "DyadicRatio2To3.lean",
+      "source_sha256": "3d0dbf7f73033688328c2b3d8126761b2a938e516285e02e925dae7e87ed7563",
+      "compiled_olean_sha256": "61daf2637365622abf673212ef689ba363a5f065033da25979239ef8fcdce7ad",
+      "local_imports": [
+        "DyadicSegments"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:21:19.550213+00:00",
+      "finished_at": "2026-12-04T01:22:39.117342+00:00",
+      "printed_axioms": [
+        "'DyadicRatio2To3.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "DyadicRatio3To4",
+      "source": "DyadicRatio3To4.lean",
+      "source_sha256": "91c354cf3719755af6ec0642fb7c52b91a574b806d35492b683b16a19be29ccb",
+      "compiled_olean_sha256": "43670ad5b1b776a7a7c1dfa8dd140de919a9cdf76d5c06562c17e3c2c1e30ec3",
+      "local_imports": [
+        "DyadicSegments"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:25:58.023715+00:00",
+      "finished_at": "2026-12-04T01:26:57.913136+00:00",
+      "printed_axioms": [
+        "'DyadicRatio3To4.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "FiveDenominator60",
+      "source": "FiveDenominator60.lean",
+      "source_sha256": "d75d599360250727f8339fe9dd028b9d9c5eef644f5f4282c8acfffde05e771a",
+      "compiled_olean_sha256": "b16732ba370eb4dc3afd33142680f6ec3116225c04b79d83f4b7fa40e8283ce7",
+      "local_imports": [
+        "DyadicRatio1To2",
+        "DyadicRatio1To3",
+        "DyadicRatio1To4",
+        "DyadicRatio1To6",
+        "DyadicRatio1To12",
+        "DyadicRatio2To3",
+        "DyadicRatio3To4"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-04T01:27:26.779829+00:00",
+      "finished_at": "2026-12-04T01:27:34.584836+00:00",
+      "printed_axioms": [
+        "'JSP550Verified.disjoint_five_denominator_60' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JSP550Verified.disjoint_five_of_early_center' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ]
+}

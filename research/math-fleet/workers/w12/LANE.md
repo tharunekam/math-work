@@ -1,24 +1,19 @@
-# Independent Justin Prize lane w12
+# Independent w12 Justin research lane
 
-Started 2026-12-04 UTC. Branch: `research/math-fleet/w12-justin-20261204`.
+Branch: `research/math-fleet/w12-justin-20261204`.
+Claim: https://github.com/tharunekam/math-work/issues/59 .
+Target: JSP-000550 / Erdős 677, the original disjoint equal-length interval LCM conjecture.
 
-The repository owner explicitly superseded the historical ten-worker cap and instructed this session to create its own lane and continue solving. This lane therefore operates independently of the ten-slot coordinator; it does not take over any existing worker or target lease. Existing active claims remain respected.
+The owner explicitly superseded the historical ten-worker cap. This lane does
+not alter another worker lease or CONTROL assignment. JSP-000899 remains with
+w05 and is excluded. Internal agents own separate theory, search, and Lean
+subtasks; the root independently reviews and publishes.
 
-## Current work
+Current packet: `jsp-000550/README.md` and `jsp-000550/status.json`.
+It contains 25 checked Lean sources, a complete source-only replay of the
+five-term theorem through reduced denominator 10^60, all-length denominator
+and location exclusions, and exact reproducible research certificates.
 
-Actively working on JSP-000550 / Erdős 677: for natural n,m and positive k with m ≥ n+k, prove or refute equality of lcm(n+1,...,n+k) and lcm(m+1,...,m+k). Exact scope and coordination are recorded in [issue #59](https://github.com/tharunekam/math-work/issues/59).
-
-The team now divides the same original target into exact counterexample search, analytic constraints, independent verification, and Lean proof construction. Progress and checked research files are in `research/math-fleet/workers/w12/jsp-000550/`.
-
-JSP-000899 is excluded: the latest observed CONTROL revision 1579 assigns it to the active w05 run. Previously identified complete third-party developments and active formalizations are excluded rather than repackaged.
-
-## Completion criteria
-
-1. A faithful complete proof of the original target, with all quantifiers and assumptions retained.
-2. Actual Lean kernel verification and axiom output, with pinned toolchain, dependencies, exact source hash, and independent statement review.
-3. The target-specific Justin submission process: own proof repository, fixed source commit, and organizer review. OMA acceptance or a reduction merge is not a Justin Prize solution or award.
-4. Record publication, review, merge, and award decisions separately and only after observed evidence.
-
-## Current status
-
-Research active. Three research files have passed actual Lean kernel checks, and exact structured searches are recorded. The full original conjecture remains unsolved by this lane; no complete-solution submission, merge, or prize is claimed.
+Status: active research. The full conjecture is unresolved. No full-solution
+PR, organizer acceptance, upstream merge, or award is claimed. New full-target
+selection audits are read-only until a separate conflict-free claim is made.
