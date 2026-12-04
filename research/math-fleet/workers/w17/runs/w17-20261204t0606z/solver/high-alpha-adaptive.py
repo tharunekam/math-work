@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resumable exact cover search for the low-alpha max-A37895 slice, with adaptive rational Mantel group cells."""
+"""Resumable exact cover search for the high-alpha max-A37895 slice, with adaptive rational Mantel group cells."""
 import json, time, math, sys
 from fractions import Fraction as F
 N=[2360,2416,2528,4801,4739,4615,9230,9244,25095,34104,19136,37895,26680,37312,38144,27136]
@@ -91,30 +91,33 @@ DIAGONAL_CODES=[{"labels":[15,0,1,4,2,3,15,15,15,15,4,15,15,5,15,5],"caps":[83,5
 # Adaptive finite group certificates. Requires N, V=range(16), ALL, F, math, vs.
 AUTOMORPHISMS=[list(range(16)),[0,1,2,3,4,5,6,7,11,12,13,8,9,10,15,14],[5,4,3,2,1,0,7,6,9,8,13,12,11,10,15,14],[5,4,3,2,1,0,7,6,12,11,10,9,8,13,14,15]]
 def adaptive_coordinate_profile(w,G=1000):
- assert G%50==0
- target=G//2;limit=G*G//25;floors=[int((x*G).numerator//(x*G).denominator) for x in w];trials=[]
+ import numpy as np
+ assert G%50==0 and 0<G<=1000000
+ target=G//2;limit=G*G//25;floors=[int((x*G).numerator//(x*G).denominator) for x in w];trials=[];candidates=[]
+ ids=np.arange(65536,dtype=np.int64);without=[ids[(ids&(1<<i))==0] for i in V]
  def search(k):
   caps=[max(0,x-k) for x in floors]
   if sum(caps)<target:trials.append({"offset":k,"capacity_sum":sum(caps),"status":"insufficient_capacity"});return None
-  mass=[0]*65536;en=[0]*65536
-  for I in range(1,65536):
-   bit=I&-I;i=bit.bit_length()-1;J=I^bit;mass[I]=mass[J]+caps[i];en[I]=en[J]+2*caps[i]*mass[J&N[i]]
+  mass=np.zeros(1,dtype=np.int64);en=np.zeros(1,dtype=np.int64)
+  for i in V:
+   oldids=np.arange(1<<i,dtype=np.int64)
+   en=np.concatenate((en,en+2*caps[i]*mass[oldids&N[i]]))
+   mass=np.concatenate((mass,mass+caps[i]))
   best=None
-  for I in range(65536):
-   if mass[I]>target:continue
-   rem=target-mass[I];bits=ALL^I
-   while bits:
-    bit=bits&-bits;bits^=bit;j=bit.bit_length()-1
-    if caps[j]==0 or rem>caps[j]:continue
-    q=en[I]+2*rem*mass[I&N[j]]
-    if best is None or q<best[0]:best=(q,I,j,rem)
+  for j in V:
+   if not caps[j]:continue
+   ii=without[j];rr=target-mass[ii];keep=(rr>=0)&(rr<=caps[j]);ii=ii[keep];rr=rr[keep]
+   if not len(ii):continue
+   qq=en[ii]+2*rr*mass[ii&N[j]];p=int(np.argmin(qq));candidate=(int(qq[p]),int(ii[p]),j,int(rr[p]))
+   if best is None or candidate[:3]<best[:3]:best=candidate
   assert best is not None
   trials.append({"offset":k,"capacity_sum":sum(caps),"minimum_vertex_energy":best[0]})
   if best[0]>limit:return None
   q,I,j,rem=best;c=[caps[i] if I>>i&1 else rem if i==j else 0 for i in V]
   assert sum(c)==target and all(F(c[i],G)<=w[i] for i in V)
   actual=sum(c[i]*c[j] for i in V for j in vs(N[i]));assert actual==q and 25*q<=G*G
-  return {"denominator":G,"numerators":c,"sum":target,"ordered_integer_energy":q,"ordered_energy":str(F(q,G*G)),"uniform_coordinate_offset":k,"minimum_positive_slack":str(min(w[i]-F(c[i],G) for i in V if c[i]>0))}
+  r={"denominator":G,"numerators":c,"sum":target,"ordered_integer_energy":q,"ordered_energy":str(F(q,G*G)),"uniform_coordinate_offset":k,"minimum_positive_slack":str(min(w[i]-F(c[i],G) for i in V if c[i]>0))}
+  candidates.append(r);return r
  best=search(0)
  if best is None:return {"status":"grid_profile_failure","denominator":G,"trials":trials}
  lo=0;hi=max(floors)+1
@@ -122,7 +125,7 @@ def adaptive_coordinate_profile(w,G=1000):
   mid=(lo+hi)//2;p=search(mid)
   if p is None:hi=mid
   else:lo=mid;best=p
- best["status"]="verified_integer_profile";best["trials"]=trials;return best
+ best=dict(best);best["status"]="verified_integer_profile";best["trials"]=trials;best["candidates"]=candidates;return best
 def adaptive_quotient_score(groups,caps):
  E=[(g,h) for g,S in enumerate(groups) for h,T in enumerate(groups) if any(N[i]&T for i in vs(S))]
  return sum((1 if g==h else 2)*caps[g]*caps[h] for g,h in E),E
@@ -164,7 +167,7 @@ def adaptive_transports(code):
   assert sorted(p)==list(V) and all(bool(N[i]>>j&1)==bool(N[p[i]]>>p[j]&1) for i in V for j in V)
   labels=[0]*16
   for i in V:labels[p[i]]=code["labels"][i]
-  c={**code,"labels":labels,"automorphism_index":k,"permutation":p}
+  c={**code,"labels":labels,"positive_groups":[sum(1<<i for i in V if labels[i]==g) for g,z in enumerate(code["caps"]) if z],"automorphism_index":k,"permutation":p}
   assert all(c["rows"][labels[i]]>>labels[j]&1 for i in V for j in vs(N[i]))
   out.append(c)
  return out
@@ -493,7 +496,25 @@ def run(max_nodes=30000,max_seconds=45,resume=None):
  global ADAPTIVE_CODES
  ADAPTIVE_CODES=[] if resume is None else resume.get('adaptive_codes',[])
  fallback_events=[] if resume is None else resume.get('fallback_events',[])
+ def signature(p):return (p['denominator'],tuple(p['labels']),tuple(p['caps']),tuple(p['rows']))
+ code_lookup={signature(p):i for i,p in enumerate(ADAPTIVE_CODES)}
+ def register_candidates(w,cp):
+  registrations=[]
+  for profile in cp.get('candidates',[cp]):
+   code=adaptive_group_code(profile,w);ids=[]
+   for p in adaptive_transports(code):
+    sig=signature(p)
+    if sig not in code_lookup:code_lookup[sig]=len(ADAPTIVE_CODES);ADAPTIVE_CODES.append(p)
+    ids.append(code_lookup[sig])
+   registrations.append({'profile':profile,'code_indices':ids})
+  return registrations
+ for ev in fallback_events:
+  if 'candidate_expansion' not in ev:
+   cp=adaptive_coordinate_profile(list(map(F,ev['weights'])),ev['profile']['denominator'])
+   assert cp['status']=='verified_integer_profile'
+   ev['candidate_expansion']=register_candidates(list(map(F,ev['weights'])),cp)
  cells,inds=build_cells()
+ adaptive_registry={c['source_index']:j for j,c in enumerate(cells) if c['kind']=='adaptive_mantel_diagonal'}
  MAX=[S for S in inds if all(S>>i&1 or S&N[i] for i in V)]
  base=[];origins=[]
  def add(v,b,o,strict=False):base.append((v+[F(int(strict))],b));origins.append(o)
@@ -585,15 +606,19 @@ def run(max_nodes=30000,max_seconds=45,resume=None):
     node.update(kind='profile_failure',weights=list(map(str,w)),margin=str(x[16]))
     ev={'node':ni,'weights':list(map(str,w)),'margin':str(x[16]),'attempts':attempts,'audit':adaptive_exact_weight_audit(w,inds)}
     events.append(ev);print('HIGH_PROFILE_FAILURE='+json.dumps(ev),flush=True);break
-   code=adaptive_group_code(cp,w);transports=adaptive_transports(code);begin=len(ADAPTIVE_CODES);hit=len(cells)
-   for p in transports:
-    k=len(ADAPTIVE_CODES);ADAPTIVE_CODES.append(p)
-    cells.append({'kind':'adaptive_mantel_diagonal','source_index':k,'rows':adaptive_cell_rows(p)})
+   begin=len(ADAPTIVE_CODES);registrations=register_candidates(w,cp)
+   for k in range(begin,len(ADAPTIVE_CODES)):
+    adaptive_registry[k]=len(cells);cells.append({'kind':'adaptive_mantel_diagonal','source_index':k,'rows':adaptive_cell_rows(ADAPTIVE_CODES[k])})
+   identities=[adaptive_registry[z['code_indices'][0]] for z in registrations]
+   def preference(j):
+    rr=cells[j]['rows'];sl=min((b-dot(a,w))/max(F(1),sum(abs(z) for z in a)) for a,b in rr)
+    return len(rr),-sl,j
+   hit=min(identities,key=preference);code=ADAPTIVE_CODES[cells[hit]['source_index']]
    assert all(dot(a,w)<=b for a,b in cells[hit]['rows'])
-   ev={'node':ni,'weights':list(map(str,w)),'margin':str(x[16]),'profile':cp,'attempts':attempts,'code_indices':list(range(begin,len(ADAPTIVE_CODES))),'audit':adaptive_exact_weight_audit(w,inds)}
+   ev={'node':ni,'weights':list(map(str,w)),'margin':str(x[16]),'profile':cp,'attempts':attempts,'code_indices':list(range(begin,len(ADAPTIVE_CODES))),'candidate_expansion':registrations,'selected_code':cells[hit]['source_index'],'selection':'fewest_guards_then_normalized_slack','audit':adaptive_exact_weight_audit(w,inds)}
    fallback_events.append(ev)
    AA,BB,NN,starts,lens,flat_count=flatten()
-   print('HIGH_FALLBACK='+json.dumps({'node':ni,'code_indices':ev['code_indices'],'denominator':cp['denominator'],'coordinate_energy':cp['ordered_energy'],'group_energy_upper':code['ordered_energy_upper'],'guards':len(cells[hit]['rows']),'minimum_group_slack':code['minimum_positive_group_slack'],'ordinary_best':ev['audit']['ordinary_best'],'paired_best':ev['audit']['paired_best']}),flush=True)
+   print('HIGH_FALLBACK='+json.dumps({'node':ni,'new_codes':len(ADAPTIVE_CODES)-begin,'selected_code':ev['selected_code'],'denominator':cp['denominator'],'coordinate_energy':cp['ordered_energy'],'group_energy_upper':code['ordered_energy_upper'],'guards':len(cells[hit]['rows']),'minimum_group_slack':code['minimum_positive_group_slack'],'ordinary_best':ev['audit']['ordinary_best'],'paired_best':ev['audit']['paired_best']}),flush=True)
   if hit not in used:
    used[hit]=len(chosen);chosen.append(cells[hit])
    print("HIGH_CELL="+json.dumps({"node":ni,"cell":used[hit],"kind":cells[hit]["kind"],"index":cells[hit]["source_index"],"guards":lens[hit],"margin":str(x[16])}),flush=True)
