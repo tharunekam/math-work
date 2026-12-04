@@ -84,4 +84,12 @@ In particular this is at most \(24/c^3\) whenever \(L\le N\) and \(m\ge cN^{1/3}
 
 To see this, a block is a half-open interval of length \(b^{-s}\) for the normalized residue at denominator \(b^{j+s}\). A probability measure with discrepancy at least \(\delta\) on one of these finitely many intervals has a Fourier coefficient of magnitude at least \(\eta>0\) at some nonzero integer frequency of magnitude at most \(H\), where \(\eta,H\) depend only on \(b,s,\delta\). Otherwise a sequence with all fixed nonzero coefficients tending to zero would converge weakly to Lebesgue measure; the interval boundaries have Lebesgue measure zero. Take \(L\) to be the largest power of \(b\) at most \(N\). All denominators under consideration divide \(L\). For \(b^{j+s}>2H\), each resulting rational frequency corresponds to at most \(2H\) positions: fixing its nonzero numerator with magnitude at most \(H\) fixes its denominator among these powers. Hence there are at most \(48H/(c^3\eta^6)\) such positions, apart from the finitely many smaller denominators.
 
+Keeping the height and cardinality in this estimate gives a quantitative rate. Write \(k(N)\) for the number of positions \(j\ge0\) with \(b^{j+1}\le N\) at which at least one digit is absent from \(P\). Put \(s=1\), \(\delta=1/b\) in the argument: \(k(N)\le O_b(1)+O_b(N/m^3)\). The elementary bound \(m^3\le 6(3N+1)\) absorbs the first term when \(N\ge1\). Consequently
+\[
+   |P|\ll_b \bigl(N/(1+k(N))\bigr)^{1/3}.
+\]
+For actual omissions one may take explicit Fourier witness constants. Set \(H=2b^2\), center the normalized Fejér kernel of order \(H\) at the midpoint of the missing digit interval, and put \(\eta=1/(2(H-1))\). Its value outside the interval is at most \(1/(H\sin^2(\pi/(2b)))\le 1/2\), since \(\sin(\pi/(2b))\ge1/b\). Its constant coefficient is one, and the other coefficients have total absolute value \(H-1\). Averaging against the scaled residue measure therefore exhibits a coefficient of magnitude at least \(\eta\) at some frequency \(1\le h<H\).
+
+In particular, a B₃ subset of integers missing one or more digits at every position in base \(b\) has \(A(N)\ll_b (N/\log N)^{1/3}\) as \(N\to\infty\). This rate uses actual omissions on the finite prefix; arbitrary position-dependent finite exceptions in the infinite-set criterion above need not yield this rate.
+
 Fixed-length block equidistribution permits correlations involving unboundedly many digits. These conclusions do not exclude a general positive-liminf counterexample.
