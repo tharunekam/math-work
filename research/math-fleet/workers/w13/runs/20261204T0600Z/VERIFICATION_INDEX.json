@@ -1,6 +1,6 @@
 {
-  "recorded_at": "2026-12-04T07:11:19.112667+00:00",
-  "checkpoint_commit": "97658543b40a002ce2ed0d3133c85ab3d2e3154c",
+  "recorded_at": "2026-12-04T07:25:33.011505+00:00",
+  "checkpoint_commit": "499faa04b7b47f5a642f95dda543efcea60c1124",
   "root_problem": "Erdos647.erdos_647",
   "full_root_proved": false,
   "official_root_checker_acceptance": false,
@@ -180,17 +180,31 @@
       "receipt_sha256": "4b0ab846b374d4fd2647aee6146837492de2d06561201eae6b6ea8e90ff266ee",
       "exit_status": 0,
       "audited_declarations": [
-        "prime_not_dvd_cofactor",
-        "cofactors_coprime",
-        "sigma_shift_eq_mul",
-        "shift_mul_primorial_dvd_wheel",
-        "wheel_cofactor_rough",
-        "wheel_cofactors_pairwise_coprime",
-        "wheel_budget_iff"
+        "Erdos647PrimeCofactors.prime_not_dvd_cofactor",
+        "Erdos647PrimeCofactors.cofactors_coprime",
+        "Erdos647PrimeCofactors.sigma_shift_eq_mul",
+        "Erdos647PrimeCofactors.shift_mul_primorial_dvd_wheel",
+        "Erdos647PrimeCofactors.wheel_cofactor_rough",
+        "Erdos647PrimeCofactors.wheel_cofactors_pairwise_coprime",
+        "Erdos647PrimeCofactors.wheel_budget_iff"
       ],
       "checked_source_commit": null,
       "notes": "Exact source digest binds verified bytes; local repository parent was recorded in the receipt. This checkpoint adds these bytes."
+    },
+    {
+      "source": "analysis/WheelCutoffExactness.lean",
+      "source_sha256": "1527234b84488de11779e8a2bb11a42e04d271a640f156d515a7dfc1258c5213",
+      "receipt": "analysis/WheelCutoffExactness.receipt.json",
+      "receipt_sha256": "8236c0c0cf97de2f0a85bed837510467a66d5a7e9104df24907193e61879c8f3",
+      "exit_status": 0,
+      "audited_declarations": [
+        "Erdos647WheelCutoff.cofactor_not_square",
+        "Erdos647WheelCutoff.predecessor_not_square",
+        "Erdos647WheelCutoff.wheel_prefix_cutoff_exact"
+      ],
+      "checked_source_commit": null,
+      "notes": "Exact source digest binds checked bytes; copied dependency bodies independently matched excluding blank lines and print directives."
     }
   ],
-  "checkpoint_note": "Previous durable checkpoint; the two analysis modules are added in the commit containing this index."
+  "checkpoint_note": "Previous durable checkpoint; this commit adds the independently reviewed wheel-cutoff interface."
 }
