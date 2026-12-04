@@ -56,7 +56,9 @@ theorem progression_attains (n : ℕ) :
 
 theorem minRareCount_le_pred (n : ℕ) : minRareCount n ≤ n-1 := by
   obtain ⟨A,hA,_,h⟩ := progression_attains n
-  exact Nat.sInf_le ⟨A,hA,h⟩
+  unfold minRareCount
+  apply Nat.sInf_le
+  exact ⟨A,hA,h⟩
 
 end Erdos132.CollinearRare
 

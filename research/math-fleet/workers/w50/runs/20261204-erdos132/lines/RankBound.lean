@@ -115,18 +115,16 @@ theorem rare_count_with_outliers (A B : Finset Point) (sub : B ⊆ A)
         mem_filter.mpr ⟨mem_offDiag.mpr ⟨sub ha,sub hm,neq.symm⟩,dist_comm a m⟩,
         fun eq => neq (congrArg Prod.fst eq)⟩
     have up := line_outlier_edges A B hc d
-    have core := rank_edges B f hf m a hm ha hmin
-    have cutoff : (B.filter (fun x => f a ≤ f x)).card + rank a = B.card := by
+    let cut := (B.filter (fun x => f a ≤ f x)).card
+    have core : (edges B d).card ≤ 2*cut := rank_edges B f hf m a hm ha hmin
+    have cutoff : cut + rank a = B.card := by
       simpa [rank] using (B.card_filter_add_card_filter_not (fun x => f a ≤ f x))
     have out : (edges (A \ B) d).card ≤ (A \ B).offDiag.card := card_filter_le _ _
     have size := card_sdiff_add_card_eq_card sub
-    change (edges B d).card ≤ _ at core
     have hi : (edges A d).card ≤ 2*A.card := by omega
-    apply mem_filter.mpr ⟨realized, ?_, ?_⟩
-    · change 1 ≤ (edges A d).card / 2
-      omega
-    · change (edges A d).card / 2 ≤ A.card
-      omega
+    have hp : 1 ≤ (edges A d).card / 2 := by omega
+    have hh : (edges A d).card / 2 ≤ A.card := by omega
+    exact mem_filter.mpr ⟨realized,hp,hh⟩
   · intro a ha b hb eq
     have ha' := (mem_filter.mp ha).1
     have hb' := (mem_filter.mp hb).1
@@ -136,3 +134,5 @@ theorem rare_count_with_outliers (A B : Finset Point) (sub : B ⊆ A)
     exact inj ha' hb' (by linarith)
 
 end Erdos132.LineOutliers
+
+#print axioms Erdos132.LineOutliers.rare_count_with_outliers

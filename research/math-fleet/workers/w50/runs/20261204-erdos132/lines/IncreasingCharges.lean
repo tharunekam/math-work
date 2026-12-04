@@ -58,3 +58,5 @@ theorem increasing_charges {α β : Type*} [LinearOrder β] (s : Finset α) (f :
     rw [step]
     omega
 end Erdos132.LineOutliers
+
+#print axioms Erdos132.LineOutliers.increasing_charges

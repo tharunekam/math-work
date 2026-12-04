@@ -30,11 +30,11 @@ theorem all_rare_one_outlier (A B : Finset Point) (sub : B ⊆ A)
     rcases cases with z|o <;> simp [*]
   have bpos := card_pos.mpr hne
   have size := card_sdiff_add_card_eq_card sub
-  apply mem_filter.mpr ⟨original,?_,?_⟩
-  · change 1 ≤ (edges A d).card/2
-    omega
-  · change (edges A d).card/2 ≤ A.card
-    omega
+  have pos : 1 ≤ (edges A d).card/2 := by omega
+  have hi : (edges A d).card/2 ≤ A.card := by omega
+  exact mem_filter.mpr ⟨original,pos,hi⟩
 
 #print axioms all_rare_one_outlier
 end Erdos132.LineOutliers
+
+#print axioms Erdos132.LineOutliers.all_rare_one_outlier

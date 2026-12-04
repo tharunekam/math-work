@@ -1,0 +1,50 @@
+{
+  "scope": "Local Lean verification of geometry theorem bodies against canonical definitions in lightweight import context; no verification or proof of unrestricted root",
+  "lean": "4.33.1",
+  "upstream": "e96059cd712c0485b7881be7211deb3d0b3f41e4",
+  "reference_statement": "statements/erdos-132.lean",
+  "context_changes": [
+    "replace import Mathlib with the necessary Mathlib imports",
+    "use public sections with @[expose] on the two used definitions",
+    "omit the upstream root placeholder entirely",
+    "include the proved coordinate lemma; no additional hypotheses or axioms"
+  ],
+  "results": [
+    {
+      "target": "rare_count_with_outliers",
+      "source": "RankBound.lean",
+      "source_sha256": "4c938ee17438ba9a186c9e0585d70fb5add85ed72bd09275d9737f13cd144d70",
+      "preview": "RankLight.lean",
+      "preview_sha256": "74fc6544991a62ecb5ac41aa252ff5a180b5f887dd3d461183282fbaad74e3a1",
+      "body_byte_identical": true,
+      "command": "lean -j1 -o RankLight.olean RankLight.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.LineOutliers.rare_count_with_outliers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "89f448ea1272b2343c5288a5f77d4666c28c82ad8d8854dd91bd29301eb23e6f"
+    },
+    {
+      "target": "rare_count_linear",
+      "source": "LinearBound.lean",
+      "source_sha256": "d932dbc4b80f3e59e584382f89d9989ef6056f538342a9eca8fc14e0ab9eaed0",
+      "preview": "LinearLight.lean",
+      "preview_sha256": "a6c8958ca63e069313cca4ce9e7db69bb0d4b8a63916e326eb09218386aec306",
+      "body_byte_identical": true,
+      "command": "lean -j1 -o LinearLight.olean LinearLight.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.LineOutliers.rare_count_linear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a7f54481bca9d682bfd8c565be383c777c3fe7fc1fbf2ae65fbd803302071cff"
+    },
+    {
+      "target": "all_rare_one_outlier",
+      "source": "SingleOutlier.lean",
+      "source_sha256": "63bc4679a395759548888c61e137c39c8b5126c5acd34adb77398d75c74702eb",
+      "preview": "SingleLight.lean",
+      "preview_sha256": "7a02ef27b77bbc6fee114b1c431debc75d610322977d7b90bde5d07bac306177",
+      "body_byte_identical": true,
+      "command": "lean -j1 -o SingleLight.olean SingleLight.lean",
+      "exit_status": 0,
+      "stdout": "'Erdos132.LineOutliers.all_rare_one_outlier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3b2cfdb649a7cc37be4f226f9f1e64187ecac05400225eb6098ee279ad74a428"
+    }
+  ]
+}

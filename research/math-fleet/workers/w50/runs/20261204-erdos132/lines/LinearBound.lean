@@ -46,9 +46,8 @@ theorem rare_count_linear (A B : Finset Point) (sub : B ⊆ A)
         fun eq => hne (congrArg Prod.snd eq)⟩
     have freq : A.card < (edges A (dist m a)).card / 2 := by
       by_contra! h
-      apply notrare (mem_filter.mpr ⟨re,?_,h⟩)
-      change 1 ≤ (edges A (dist m a)).card / 2
-      omega
+      have pos : 1 ≤ (edges A (dist m a)).card / 2 := by omega
+      exact notrare (mem_filter.mpr ⟨re,pos,h⟩)
     have fma : f m < f a := (hmin a haB).lt_of_ne (fun eq => hne (inj hm haB eq).symm)
     have ssub : insert m (D.filter (fun x => f x < f a)) ⊆ B.filter (fun x => f x < f a) := by
       intro x hx
@@ -57,9 +56,12 @@ theorem rare_count_linear (A B : Finset Point) (sub : B ⊆ A)
       · exact mem_filter.mpr ⟨subD (mem_filter.mp h).1,(mem_filter.mp h).2⟩
     have rank := card_le_card ssub
     rw [card_insert_of_notMem (fun h => noM (mem_filter.mp h).1)] at rank
-    have cutoff : (B.filter (fun x => f a ≤ f x)).card + (B.filter (fun x => f x < f a)).card = B.card := by
+    let upper := (B.filter (fun x => f a ≤ f x)).card
+    let lower := (B.filter (fun x => f x < f a)).card
+    change _ ≤ lower at rank
+    have cutoff : upper + lower = B.card := by
       simpa using (B.card_filter_add_card_filter_not (fun x => f a ≤ f x))
-    have core := rank_edges B f hf m a hm haB hmin
+    have core : (edges B (dist m a)).card ≤ 2*upper := rank_edges B f hf m a hm haB hmin
     have up := line_outlier_edges A B hc (dist m a)
     change _ ≤ (edges B (dist m a)).card + 4*t + w a at up
     have size : t + B.card = A.card := card_sdiff_add_card_eq_card sub
@@ -71,7 +73,7 @@ theorem rare_count_linear (A B : Finset Point) (sub : B ⊆ A)
     _ = (O.offDiag.filter (fun p => dist p.1 p.2 ∈ D.image (dist m))).card :=
       sum_card_fiberwise_eq_card_filter O.offDiag (D.image (dist m)) _
     _ ≤ _ := card_filter_le _ _
-  have oo : O.offDiag.card = t*t-t := offDiag_card
+  have oo : O.offDiag.card = t*t-t := offDiag_card O
   have tpos : 1 ≤ t := ht
   have loss : D.card + 2 ≤ 2*t := by
     by_contra! bad
@@ -98,3 +100,5 @@ theorem rare_count_linear (A B : Finset Point) (sub : B ⊆ A)
   omega
 
 end Erdos132.LineOutliers
+
+#print axioms Erdos132.LineOutliers.rare_count_linear

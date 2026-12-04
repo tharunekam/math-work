@@ -47,3 +47,7 @@ theorem frequent_endpoint_count (w : Nat → Nat) (t : Nat) (ht : 1 ≤ t) (b : 
 
 #print axioms frequent_endpoint_count
 end Erdos132.OutlierCharge
+
+#print axioms Erdos132.OutlierCharge.triangular_lower
+
+#print axioms Erdos132.OutlierCharge.frequent_endpoint_count

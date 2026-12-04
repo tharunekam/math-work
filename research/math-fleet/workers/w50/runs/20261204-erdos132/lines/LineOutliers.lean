@@ -14,7 +14,7 @@ open scoped Classical
 
 abbrev Point := EuclideanSpace ℝ (Fin 2)
 
-noncomputable def edges (A : Finset Point) (d : ℝ) : Finset (Point × Point) :=
+@[expose] noncomputable def edges (A : Finset Point) (d : ℝ) : Finset (Point × Point) :=
   A.offDiag.filter fun p => dist p.1 p.2 = d
 
 /-- A circle centered anywhere in the plane cuts a collinear sample in at most two points. -/
@@ -72,3 +72,7 @@ theorem line_outlier_edges (A B : Finset Point) (hB : Collinear ℝ (B : Set Poi
   omega
 
 end Erdos132.LineOutliers
+
+#print axioms Erdos132.LineOutliers.line_fiber
+
+#print axioms Erdos132.LineOutliers.line_outlier_edges
