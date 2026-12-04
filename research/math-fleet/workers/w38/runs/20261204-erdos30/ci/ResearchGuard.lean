@@ -1,3 +1,5 @@
+import IntervalCharacter
+import WindowOscillation
 import CubicPsdTools
 import FiniteSidonChecks
 import SingerCompression
@@ -118,3 +120,12 @@ import CyclicBoundary
 #print axioms W38.BoseRelativeDifference.difference_injective_offDiag
 #print axioms W38.BoseRelativeDifference.offDiag_image_eq_compl
 #print axioms W38.BoseRelativeDifference.faithful_character_norm_sq
+#print axioms W38.BoseRelativeDifference.exists_sidon_faithful_ruler
+#print axioms W38.WindowOscillation.upper_spectral_defect
+#print axioms W38.WindowOscillation.lower_spectral_defect
+#print axioms W38.WindowOscillation.character_window_extrema
+#print axioms W38.WindowOscillation.shifted_window_character_sum
+#print axioms W38.WindowOscillation.shifted_window_count_character_sum
+#print axioms W38.IntervalCharacter.negative_character_re
+#print axioms W38.IntervalCharacter.half_le_character_re
+#print axioms W38.IntervalCharacter.short_interval_norm_lower

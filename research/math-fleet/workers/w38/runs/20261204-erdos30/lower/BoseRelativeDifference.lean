@@ -167,6 +167,38 @@ theorem faithful_character_norm_sq [Fintype F] [Fintype E]
   rw [Complex.mul_conj'] at he
   exact_mod_cast he
 
+/-- One fixed Sidon ruler has the required coefficient for every faithful
+character. This permits transport along a cyclic group equivalence. -/
+theorem exists_sidon_faithful_ruler [Fintype F] [Fintype E]
+    (hsize : Fintype.card E = (Fintype.card F)^2) (hq : 2 < Fintype.card F) :
+    ∃ S : Finset (Additive Eˣ), IsSidon (S : Set (Additive Eˣ)) ∧
+      S.card = Fintype.card F ∧
+      ∀ χ : AddChar (Additive Eˣ) ℂ, Function.Injective χ →
+        ‖∑ g ∈ S, χ g‖ ^ 2 = (Fintype.card F : ℝ) := by
+  classical
+  have hlt : Fintype.card F < Fintype.card E := by
+    rw [hsize, pow_two]
+    have hp : 0 < Fintype.card F := by omega
+    have htwo : 1 < Fintype.card F := by omega
+    simpa only [Nat.mul_one] using Nat.mul_lt_mul_of_pos_left htwo hp
+  have hout : ∃ θ : E, θ ∉ Set.range (algebraMap F E) := by
+    by_contra! h
+    exact (not_le_of_gt hlt) (Fintype.card_le_of_surjective _ h)
+  obtain ⟨θ,hθ⟩ := hout
+  let S := Finset.univ.image (shifted θ hθ)
+  have hS : (S : Set (Additive Eˣ)) = Set.range (shifted θ hθ) := by
+    ext x
+    simp only [S, Finset.mem_coe, Finset.mem_image, Finset.mem_univ, true_and, Set.mem_range]
+  refine ⟨S, ?_, ?_, ?_⟩
+  · rw [hS]
+    exact shifted_range_sidon θ hθ
+  · exact (Finset.card_image_of_injective Finset.univ (shifted_injective θ hθ)).trans
+      Finset.card_univ
+  · intro χ hχ
+    dsimp only [S]
+    rw [Finset.sum_image (fun _ _ _ _ he => shifted_injective θ hθ he)]
+    exact faithful_character_norm_sq hsize hq θ hθ χ hχ
+
 end
 
 end W38.BoseRelativeDifference
