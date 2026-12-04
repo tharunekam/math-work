@@ -1,0 +1,2 @@
+import W19SimultaneousSplits
+#print axioms W19SimultaneousSplits.all

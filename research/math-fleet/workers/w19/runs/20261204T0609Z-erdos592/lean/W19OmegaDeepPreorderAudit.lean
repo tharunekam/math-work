@@ -1,0 +1,8 @@
+import W19OmegaDeepPreorder
+#print axioms W19OmegaDeepPreorder.append_interval
+#print axioms W19OmegaDeepPreorder.run_interval
+#print axioms W19OmegaDeepPreorder.built_interval
+#print axioms W19OmegaDeepPreorder.built_proper
+#print axioms W19OmegaDeepPreorder.within_built
+#print axioms W19OmegaDeepPreorder.within_leaves
+#print axioms W19OmegaDeepPreorder.all_last_unused

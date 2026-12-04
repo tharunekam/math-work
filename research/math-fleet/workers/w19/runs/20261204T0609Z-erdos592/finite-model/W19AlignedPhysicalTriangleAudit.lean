@@ -1,0 +1,6 @@
+import W19AlignedPhysicalTriangle
+#print axioms W19AlignedPhysicalTriangle.acceptsAligned
+#print axioms W19AlignedPhysicalTriangle.triangleAligned
+#print axioms W19AlignedPhysicalTriangle.unitRecord
+#print axioms W19AlignedPhysicalTriangle.acceptsUnit
+#print axioms W19AlignedPhysicalTriangle.triangleUnit

@@ -1,0 +1,7 @@
+import W19AlignedPhysicalTrees
+#print axioms W19AlignedPhysicalTrees.leaves_add
+#print axioms W19AlignedPhysicalTrees.boundaries_add
+#print axioms W19AlignedPhysicalTrees.prefixLeaves
+#print axioms W19AlignedPhysicalTrees.prefixScan
+#print axioms W19AlignedPhysicalTrees.extendedProfile
+#print axioms W19AlignedPhysicalTrees.realize

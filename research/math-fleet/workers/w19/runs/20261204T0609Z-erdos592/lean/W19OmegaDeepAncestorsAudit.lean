@@ -1,0 +1,9 @@
+import W19OmegaDeepAncestors
+#print axioms W19OmegaDeepAncestors.active_node
+#print axioms W19OmegaDeepAncestors.logical_node
+#print axioms W19OmegaDeepAncestors.child_length
+#print axioms W19OmegaDeepAncestors.child_certificate
+#print axioms W19OmegaDeepAncestors.active_iff
+#print axioms W19OmegaDeepAncestors.positions_iff
+#print axioms W19OmegaDeepAncestors.last_unretained
+#print axioms W19OmegaDeepAncestors.label_band

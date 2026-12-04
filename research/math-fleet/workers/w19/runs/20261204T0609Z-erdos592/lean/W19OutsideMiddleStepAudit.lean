@@ -1,0 +1,3 @@
+import W19OutsideMiddleStep
+#print axioms W19OutsideMiddleStep.descendJoint
+#print axioms W19OutsideMiddleStep.advance
