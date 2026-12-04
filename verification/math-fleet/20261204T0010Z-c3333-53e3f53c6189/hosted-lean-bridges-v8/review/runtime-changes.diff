@@ -1,0 +1,29 @@
+--- hosted-lean-bridges-v7/run_hosted.py
++++ hosted-lean-bridges-v8/run_hosted.py
+@@ -46,7 +46,7 @@
+     "PhysicalSymmetry35Review": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+     "BudgetNormalization35Review": "5e30ba167a36dd86e81c455f6cc14ed9be5ea6e43827106c3f451bfc81cbca2d",
+     "PhysicalBudgetNormalization35Review": "c8fd6b1893ab6d9d58f0e78b1d88a58e5bb116617fc6763cb5a09afe26a2a048",
+-    "PatternNormalization35Review": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8"
++    "PatternNormalization35Review": "cd45b005755ffb61a1978202db826100503360cd41fc8adb7ab871d017c13265"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -92,7 +92,7 @@
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+ PACKET_KIND = "hosted_lean_bridges"
+-PACKET_REVISION = 7
++PACKET_REVISION = 8
+ THEOREM_COUNT = 191
+ NEW_THEOREM_COUNT = 138
+ DEPENDENCY_THEOREM_COUNT = 53
+@@ -233,7 +233,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated hosted bridge v7 request")
++            "Expected the isolated hosted bridge v8 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False

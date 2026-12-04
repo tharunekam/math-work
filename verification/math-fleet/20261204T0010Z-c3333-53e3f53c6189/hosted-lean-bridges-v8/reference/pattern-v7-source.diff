@@ -1,0 +1,11 @@
+--- PatternNormalization35Review.v6.lean
++++ PatternNormalization35Review.v7.lean
+@@ -831,7 +831,7 @@
+     calc
+       values[j.val]! = (Array.ofFn f)[j.val]! :=
+         congrArg (fun rows : Array ℕ => rows[j.val]!) same
+-      _ = (Array.ofFn f)[j.val]'hi := getElem!_pos _ _ hi
++      _ = (Array.ofFn f)[j.val]'hi := getElem!_pos (Array.ofFn f) j.val hi
+       _ = f j := Array.getElem_ofFn hi
+   simpa only [transposeRaw] using
+     lookup_eq 658 transposeRows

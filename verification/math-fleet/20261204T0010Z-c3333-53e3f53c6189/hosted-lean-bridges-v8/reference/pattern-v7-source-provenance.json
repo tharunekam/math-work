@@ -1,0 +1,128 @@
+{
+  "kind": "actual_getElem_instance_error_minimal_repair",
+  "revision": 7,
+  "created_utc": "2026-12-04T08:07:23.750610+00:00",
+  "source": {
+    "path": "c3333-pattern-normalization-review-v7/PatternNormalization35Review.lean",
+    "bytes": 38944,
+    "sha256": "cd45b005755ffb61a1978202db826100503360cd41fc8adb7ab871d017c13265"
+  },
+  "prior_full_source": {
+    "path": "c3333-pattern-normalization-review-v7/reference/PatternNormalization35Review.v6.lean",
+    "bytes": 38927,
+    "sha256": "f5e1470a6a6d976711a4e4c6bdbc4b8e2339e014962d3b3e428cf01c216f4055"
+  },
+  "prior_full_manifest": {
+    "path": "c3333-pattern-normalization-review-v7/reference/full-v6-MANIFEST.json",
+    "bytes": 4944,
+    "sha256": "aa25c82353e290a6ebbddf327f35d39c6ebedcb9fef9b4d6d34c560b5279eee2"
+  },
+  "change": {
+    "full_source_line": 834,
+    "failed_prefix_line": 842,
+    "failed_prefix_columns": [
+      38,
+      57
+    ],
+    "old_application": "getElem!_pos _ _ hi",
+    "new_application": "getElem!_pos (Array.ofFn f) j.val hi",
+    "added_bytes": 17,
+    "old_proof_body_bytes": 623,
+    "new_proof_body_bytes": 640,
+    "all_other_source_bytes_unchanged": true,
+    "all26_statements_data_definitions_imports_options_reports_unchanged": true,
+    "new_public_helpers": 0
+  },
+  "actual_failure": {
+    "path": "c3333-pattern-normalization-review-v7/reference/failed-k-receipt.json",
+    "bytes": 22322,
+    "sha256": "f61d356725eac4fe5c8e13bb2c07d259911f44b23e31702e719c582220705643",
+    "run_id": 47293756565,
+    "job_id": 144908174897,
+    "evidence_commit": "53c51c86e3cf6b346d09964cd205bb10044e0074",
+    "request_sha256": "7c4bf0d567112ad7d7970dd06a22545ae732f5b2b12d03044efe19c87ab7ff98",
+    "module": "PatternPrefixKReview",
+    "source_sha256": "06cb748fe4433cb9c0871dec3aec48736208343441117858a78ed6acdc6f11d7",
+    "elapsed_seconds": 33.227800108,
+    "timeout_seconds": 180,
+    "exit_code": 1,
+    "stopped_for": null,
+    "compiler_errors": [
+      {
+        "caption": "",
+        "data": "failed to synthesize instance of type class\n  GetElem? \u2115 \u2115 ?m.103 LT.lt\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "endPos": {
+          "column": 57,
+          "line": 842
+        },
+        "fileName": "/packet/derived/PatternPrefixKReview.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "lean.synthInstanceFailed._namedError",
+        "pos": {
+          "column": 38,
+          "line": 842
+        },
+        "severity": "error"
+      }
+    ],
+    "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "successful_dependency_modules": 2,
+    "successful_dependency_reports": 60,
+    "failed_prefix_reports_credited": 0,
+    "interpretation": "The single recorded error selects the underspecified getElem!_pos application and reports GetElem? Nat Nat instance synthesis failure. The module exited1, without timeout or memory events. The failed elaboration provides no acceptance or resource-improvement evidence for the repaired source."
+  },
+  "artifact_integrity_record": {
+    "path": "c3333-pattern-normalization-review-v7/reference/failed-k-artifact-integrity.json",
+    "bytes": 9222,
+    "sha256": "cd4de52f03d4db099fdd726393c327b761b0866d5828f3b8e29e65d6bacff696"
+  },
+  "result_analysis": {
+    "path": "c3333-pattern-normalization-review-v7/reference/failed-k-result-analysis.json",
+    "bytes": 2995,
+    "sha256": "713345621989857e94c873898a449ffc6429e0917e507792332d3667386be056"
+  },
+  "proof_reasoning": "Supplying the collection Array.ofFn f and the Nat index j.val fixes the collection and index types for getElem!_pos. The bound proof hi already has precisely the required Array size predicate. This is the same explicit argument shape used in the cached Array lemma and elsewhere in the unchanged source.",
+  "pinned_api": {
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "excerpt": {
+      "path": "c3333-pattern-normalization-review-v7/reference/Array-explicit-bang-call.txt",
+      "bytes": 181,
+      "sha256": "1244f84bcd13f188d1f96d5d12758686a074e92d4dace47bceec2b214dd6933c"
+    }
+  },
+  "next_gate": {
+    "source_folder": "c3333-pattern-prefix-diagnostic-v6",
+    "module": "PatternPrefixLReview",
+    "namespace": "Packing35.PatternPrefixLReview",
+    "prefix_reports": 8,
+    "last_theorem": "transposeIndex_no_fixed",
+    "dependency_modules": [
+      "Geometry35",
+      "PhysicalSymmetry35Review"
+    ],
+    "total_modules": 3,
+    "total_reports": 68,
+    "prefix_timeout_seconds": 180,
+    "full_retry_before_prefix_success": false
+  },
+  "scope": {
+    "lean_executed": false,
+    "kernel_compile_success": false,
+    "helper_check_passed": false,
+    "official_checked": false,
+    "full_root_accepted": false,
+    "publication_ready": false,
+    "resource_improvement_established": false,
+    "source_options_changed": false,
+    "runtime_caps_changed": false,
+    "network_access": false,
+    "frozen_packets_modified": false
+  },
+  "independent_source_review": {
+    "path": "c3333-pattern-normalization-review-v7/SOURCE_REVIEW.json",
+    "bytes": 5533,
+    "sha256": "51ccf57192db8424a59104d7082ec8d44e796e918ea93e08f440c79761cb292a"
+  }
+}

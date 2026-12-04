@@ -1,0 +1,268 @@
+{
+  "kind": "independent_hosted_lean_bridges_v8_closing_review",
+  "reviewer": "/root/direct_rup_witnesses",
+  "review_date_utc": "2026-12-04",
+  "closing_review_passed": true,
+  "packet": "hosted-lean-bridges-v8",
+  "packet_manifest_sha256": "d648cb52642fe9635f747f6f4da73be93dcec0802aa4d8f4bf2015379eb06255",
+  "packet_inventory": {
+    "total_files": 51,
+    "total_bytes": 615185,
+    "manifest_bytes": 9571,
+    "bound_files": 50,
+    "bound_bytes": 605614
+  },
+  "finding": "All ten focused checks and the sealed manifest passed. Eleven exact modules already have 165 reports from the previous full run. The current full request recompiles all twelve modules and requires all 191 reports, including the 26 original Pattern declarations.",
+  "bindings": {
+    "request": {
+      "bytes": 47376,
+      "sha256": "d10f85d8d8e19aa767d13bd934ff002ebda6efaaca9ad578780463bc70561c45"
+    },
+    "driver": {
+      "bytes": 33944,
+      "sha256": "33e5204e3a990b87662ee42c33ccaf1922d932aa9dd0b05b419ebc5504cc81cc"
+    },
+    "workflow": {
+      "bytes": 11521,
+      "sha256": "2cc3bdc6329d20d3add46348c6b7deff3f1ef287246059af8b1e57d4415bf568"
+    },
+    "shell": {
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    "static_checker": {
+      "bytes": 20237,
+      "sha256": "4cb2e10470fbbdd32ae778e616ad211a83f174d3e714385dbdf60b1588e581c4"
+    },
+    "runtime_diff": {
+      "bytes": 1484,
+      "sha256": "b85ceef9090f7ff8546bc4ff0df5d5772b09b79e40aae568930ca1f074854adb"
+    },
+    "workflow_diff": {
+      "bytes": 5245,
+      "sha256": "3a1c90fddd3a044ee6c17697cc16bb22b300d35288ba3eb6ba2cccf2bab5170e"
+    },
+    "full_audit": {
+      "bytes": 22738,
+      "sha256": "4d72b53f546e562664e48e014be0c258e2b8304c42425dfd189ca43be74d1b1e"
+    }
+  },
+  "focused_check": {
+    "command": "python3 -B review/static_check.py --packet . --check-manifest",
+    "workdir": "/workspace/scratch/53e3f53c6189/hosted-lean-bridges-v8",
+    "invocations": 1,
+    "exit_code": 0,
+    "elapsed_seconds": 0.354005579,
+    "groups": 10,
+    "result": {
+      "status": "BRIDGES_V8_FOCUSED_STATIC_PASS_FULL_PATTERN_UNCOMPILED",
+      "packet_revision": 8,
+      "module_count": 12,
+      "theorem_count": 191,
+      "dependency_theorem_count": 53,
+      "new_theorem_count": 138,
+      "previously_checked_exact_module_count": 11,
+      "previously_checked_exact_report_count": 165,
+      "reports_pending_full_pattern": 26,
+      "diagnostic_report_credit": 0,
+      "accepted_L8_reports": 68,
+      "request_sha256": "d10f85d8d8e19aa767d13bd934ff002ebda6efaaca9ad578780463bc70561c45",
+      "driver_sha256": "33e5204e3a990b87662ee42c33ccaf1922d932aa9dd0b05b419ebc5504cc81cc",
+      "workflow_sha256": "2cc3bdc6329d20d3add46348c6b7deff3f1ef287246059af8b1e57d4415bf568",
+      "checks": {
+        "python_json_shell_syntax": "PASS",
+        "twelve_exact_sources_topology_original_three_and_191_report_audit": "PASS",
+        "single_full_proof_body_changed_same_data_other_bodies_26_original_namespace_reports": "PASS",
+        "genuine_full_v7_partial_audit_165_exact_declarations_and_recorded_pattern_failure": "PASS",
+        "actual_L8_complete_3_module_68_allowed_reports_and_identity_matched": "PASS",
+        "actual_L8_all_23_recovery_gates_and_complete_artifact_integrity": "PASS",
+        "L8_source_reconstructed_from_full_candidate_no_renamed_credit": "PASS",
+        "whole_runtime_only_three_metadata_changes_same_strict_gates_and_caps": "PASS",
+        "workflow_only_packet_paths_changed_same_owned_name_group_and_finalizer": "PASS",
+        "immutable_inputs_frozen_manifests_and_text_only_inventory": "PASS"
+      },
+      "manifest_checked": {
+        "sha256": "d648cb52642fe9635f747f6f4da73be93dcec0802aa4d8f4bf2015379eb06255",
+        "bound_files": 50,
+        "bound_bytes": 605614
+      },
+      "lean_executed": false,
+      "kernel_checked": false,
+      "controls_rerun": false,
+      "hosted_jobs_started": 0,
+      "official_checked": false,
+      "full_root_accepted": false,
+      "publication_ready": false
+    }
+  },
+  "full_source": {
+    "path": "c3333-pattern-normalization-review-v7/PatternNormalization35Review.lean",
+    "bytes": 38944,
+    "sha256": "cd45b005755ffb61a1978202db826100503360cd41fc8adb7ab871d017c13265",
+    "manifest_sha256": "d4847267b30d2fef4ab8bb242412ed5f96fbe01853d763109d583ba908a85836",
+    "prior_full_run_source_sha256": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8",
+    "combined_change": "Relative to the failed full bridge V7 source, only the body of transposeRaw_parity changes, from 514 to 640 bytes. The proof generalizes the array lookup and passes the concrete array and index to getElem!_pos. The source comparison includes the other 25 bodies, tables, theorem statements, imports, options and markers.",
+    "declarations": 26,
+    "progress_markers": 16,
+    "additional_public_helpers_this_revision": 0,
+    "catalog_membership_hypothesis_retained": true,
+    "full_candidate_kernel_checked": false
+  },
+  "prior_full_bridge": {
+    "run_id": 47287306446,
+    "job_id": 144886987132,
+    "evidence_commit": "0dea63e172ab4f85897b0bc35847ee1f88653099",
+    "raw_receipt_bytes": 58062,
+    "raw_receipt_sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+    "artifact_integrity_sha256": "4120b31ce4678f62cbee32dda7bcb9bc5e81b33b7093c42a718ac49f6d62dd9f",
+    "helper_check_passed": false,
+    "compiled_module_count": 11,
+    "allowed_reports": 165,
+    "audit_scope": "successful_modules_only",
+    "failing_theorem": "transposeRaw_parity",
+    "primary_error": "20,000,000 heartbeats during whnf",
+    "downstream_unknown_constant_error_lines": [
+      840,
+      851,
+      864
+    ],
+    "module_cap_seconds": 900,
+    "whole_module_elapsed_seconds": 900.351152729,
+    "all_recorded_memory_counters_zero": true
+  },
+  "observed_L8": {
+    "run_id": 47296906916,
+    "job_id": 144918585170,
+    "evidence_commit": "bb287f39c9347eebc77febb8d43ddbe2cc3eb8dd",
+    "raw_receipt_bytes": 22592,
+    "raw_receipt_sha256": "dddecee91dfdaa2a8e97f8655f7be8aeb190f5fe220df9021296332aa161a7af",
+    "request_sha256": "7bf4e7c6bf19cb769072585c1ba1c79c5130b65871df820a3f10e0cd38eecbe7",
+    "recovery_sha256": "2284ad175cb8378c6f0cc8481387c3ed441130cc04711168955a4bfc30aa3836",
+    "integrity_sha256": "85e89f5beca290e2ab38719cbf760bb4dea4deaadb9639fa1c97b3d1a12dd327",
+    "recovery_gates_passed": 23,
+    "helper_check_passed": true,
+    "artifact_integrity_passed": true,
+    "audit_scope": "all_modules",
+    "module_count": 3,
+    "allowed_reports": 68,
+    "dependency_reports": 60,
+    "prefix_reports": 8,
+    "prefix_sha256": "90ecb931f9cd6480a7ef9ac4ff39755adb7b91ba2ad5171659929d87aa7bbe70",
+    "prefix_cut_bytes": 24661,
+    "prefix_cut_lines": 875,
+    "elapsed_seconds": 26.222999439999967,
+    "all_recorded_memory_counters_zero": true,
+    "diagnostic_names_disjoint_from_full_191": true,
+    "new_full_theorem_credit": 0,
+    "full_pattern_reports_beyond_prefix": 18
+  },
+  "runtime": {
+    "module_order": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35",
+      "Component35Review",
+      "Projection35Review",
+      "RegionEncoding35Review",
+      "ConcreteCatalog35Review",
+      "CounterGates35Review",
+      "PhysicalSymmetry35Review",
+      "BudgetNormalization35Review",
+      "PhysicalBudgetNormalization35Review",
+      "PatternNormalization35Review"
+    ],
+    "reports_by_module": [
+      23,
+      7,
+      7,
+      3,
+      8,
+      5,
+      11,
+      6,
+      37,
+      42,
+      16,
+      26
+    ],
+    "all_prior_191_names_in_order": true,
+    "all_191_required_again": true,
+    "historical_accounting": {
+      "original_reports": 189,
+      "added_parity_helpers": 2,
+      "baseline_dependency_reports": 53,
+      "bridge_reports_above_baseline": 138
+    },
+    "actual_changed_driver_fields": [
+      "Pattern candidate source SHA256",
+      "packet revision from 7 to 8",
+      "request validation label"
+    ],
+    "original_source_authentication": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "workflow_only_packet_prefix_changed": true,
+    "workflow_path": ".github/workflows/c3333-independent-bridges.yml",
+    "trigger_paths": 18,
+    "contents_permission": "read",
+    "pattern_cap_seconds": 900,
+    "source_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "absolute_compile_seconds": 1500,
+    "memory": "6g",
+    "cpus": 2,
+    "shell_finalizer_scheduler_and_acceptance_logic_preserved": true,
+    "partial_audit_can_accept_full_request": false
+  },
+  "result_builder": {
+    "path": "prepare_completed_results.py",
+    "bytes": 25701,
+    "sha256": "30f3fa48c1e39a03b0bfcac1770abc0d055bd519e87cb68cd537daca9df0514b",
+    "bounded_profile_review_passed": true,
+    "executed_by_reviewer": false,
+    "profile": "V8 requires 12 modules and 191 reports. It checks all 189 prior names and both named parity helpers. Its union with the earlier ten-module/69-report check is conditional on a full pass and contains 207 unique declarations across 16 modules, with 53 overlapping names."
+  },
+  "manual_readback": {
+    "pr120_merged": true,
+    "pr120_merge_commit": "91b47728f1540111345cdd734d80dff5de286555",
+    "L8_result_archive_commit": "ede096b574591f68310645058255ec20b95944b6",
+    "L8_state": {
+      "strict_helper_check_passed": true,
+      "actual_reports": 68,
+      "full_pattern_checked": false
+    }
+  },
+  "source_or_packet_edits": false,
+  "source_author_checkers_rerun": false,
+  "old_controls_rerun": false,
+  "zip_rehashed": false,
+  "lean_executed": false,
+  "new_hosted_run_started": false,
+  "network_requests": 0,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "launch_builder": {
+    "path": "prepare_bridge_launch_v8.py",
+    "bytes": 10191,
+    "sha256": "1f2c51557007db70691dc7429ea1fb138d3235cae533e3cc329dd5bf51157772",
+    "source_review_passed": true,
+    "executed_by_reviewer": false,
+    "reviewed_predecessor_sha256": "3ca882181d55e8c1c649ee667b44ef1622b002aa3a7ebab9ebed7b2b3c662faf",
+    "closing_binding": "The first draft merely archived this closing file. The corrected builder requires a positive closing verdict and compares the packet manifest and its own actual SHA256 to this report before creating outputs. Removing those four lines reconstructs the reviewed predecessor hash.",
+    "findings": [
+      "It validates the candidate source manifest and the previous full request's twelve module names and ordered 191 declarations. Every retained source matches the actual V7 compiler ledger and prior request.",
+      "It requires the genuine L8 raw receipt, 23 successful recovery gates and its artifact-integrity record for all 68 reports. The successful prefix source, head and request are bound to their actual hashes.",
+      "It assembles versioned full V8 runtime and archive paths. Only the owned bridge workflow is intended for replacement. Remote parent and destination preflight remain with the operator."
+    ]
+  },
+  "concrete_blockers": [],
+  "hosted_full_acceptance_observed": false
+}
