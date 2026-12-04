@@ -1,0 +1,84 @@
+name: W21 Rule30 sponsor western band research check
+on:
+  push:
+    branches: [research/math-fleet/w21]
+    paths:
+      - .github/workflows/w21-rule30-sponsor-bands-check.yml
+      - research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/sponsor-verification-inputs/**
+permissions:
+  contents: read
+concurrency:
+  group: w21-rule30-sponsor-bands-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w21'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact sponsor research request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w21-rule30-sponsor-bands-check.yml
+            /research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/sponsor-verification-inputs/
+      - name: Check out exact sponsor core Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: WolframInstitute/Rule30PrizeKit
+          ref: 9cf48d591785a51168f591c763de379ae7bb22b6
+          path: kit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean/
+      - name: Verify official Lean Linux release archive before extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          boot="$RUNNER_TEMP/w21-sponsor-bootstrap"
+          archive="$RUNNER_TEMP/w21-lean435.tar.zst"
+          mkdir -p "$boot" "$RUNNER_TEMP/w21-lean435"
+          url='https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst'
+          curl --fail --location --silent --show-error --max-time 480 --max-filesize 594481375 "$url" -o "$archive" 2> "$boot/download.stderr.log"
+          test "$(stat -c %s "$archive")" = 594481375
+          printf '%s  %s\n' 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d "$archive" | sha256sum --check | tee "$boot/archive-hash.log"
+          timeout 300 tar --zstd -xf "$archive" --strip-components=1 -C "$RUNNER_TEMP/w21-lean435" > "$boot/extract.stdout.log" 2> "$boot/extract.stderr.log"
+          printf '%s\n' '{"sha256":"7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d","bytes":594481375,"tag":"v4.35.0"}' > "$boot/release.json"
+          rm -- "$archive"
+      - name: Build sponsor module and audit western band proofs
+        shell: bash
+        run: |
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/sponsor-verification-inputs/verify.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" --kit "$GITHUB_WORKSPACE/kit" \
+            --toolchain "$RUNNER_TEMP/w21-lean435" --bootstrap "$RUNNER_TEMP/w21-sponsor-bootstrap" \
+            --work "$RUNNER_TEMP/w21-sponsor-work" --results "$GITHUB_WORKSPACE/sponsor-results"
+      - name: Preserve bootstrap logs, outcome and complete receipt hashes
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/sponsor-results/bootstrap"
+          if [ -d "$RUNNER_TEMP/w21-sponsor-bootstrap" ]; then
+            cp -a "$RUNNER_TEMP/w21-sponsor-bootstrap/." "$GITHUB_WORKSPACE/sponsor-results/bootstrap/"
+          fi
+          python3 - <<'PY'
+          import os,hashlib,json
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE'])/'sponsor-results';out=root/'result.json'
+          if not out.exists():
+              out.write_text(json.dumps(dict(schema_version=1,target_id='Rule30.centerColumn_not_eventually_periodic',scope='sponsor_kit_research_helpers',status='infrastructure_fault',sponsor_research_kernel_checked=False,full_target_proved=False,official_oma_verdict=None,official_sponsor_prize_verdict=None,upstream_merged=False,github_sha=os.environ['GITHUB_SHA'],github_run_id=os.environ['GITHUB_RUN_ID'],github_run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],error='Driver produced no result; see bootstrap and complete hosted job log.'), indent=2,sort_keys=True)+'\n')
+          rows=[hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(root).as_posix() for p in sorted(root.rglob('*')) if p.is_file() and p.name!='SHA256SUMS']
+          (root/'SHA256SUMS').write_text('\n'.join(rows)+'\n')
+          PY
+      - name: Upload sponsor research receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w21-rule30-sponsor-bands-${{ github.sha }}-${{ github.run_attempt }}
+          path: sponsor-results/
+          if-no-files-found: error
+          retention-days: 30

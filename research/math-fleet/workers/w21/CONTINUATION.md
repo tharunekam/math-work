@@ -4,6 +4,10 @@ Target: `Rule30.centerColumn_not_eventually_periodic` (single initial black cell
 
 Read the current branch head and STATE.json, the current main AGENTS.md, FLEET_SETUP.md, ORCHESTRATION.md, and both coordination registries before doing work. Use the original guarded planner, generation and fresh branch compare-and-swap rules. A later recovery session must respect any active owner or public desk assignment, including this foreground session; do not race it. Refresh the modern/legacy ownership snapshots and public index. Do not recreate another worker's branch or submit an auxiliary result as a root. Keep desk credentials private. The current protected claim is generation 1; consult live state rather than replaying old timestamps.
 
+## Verified results (newest first)
+
+The sponsor all-past theorem PASSED in run 47308821093: 25 existing sponsor modules, two worker modules, three worker theorem types, two sponsor prerequisite types, separate standard-axiom checks, and a same-physical-site guard. Full original evidence and independent reviews in sponsor-verification-run-47308821093. The explicit canonical all-lag theorem PASSED in run 47307934972: four new declarations, 87 canonical declarations across five successful runs; full receipt in verification-run-47307934972. The sponsor declarations are separate. The fixed-center theorem is unproved. Later receipts and current STATE.json replace historical pending notices below.
+
 ## Evidence and work to resume
 
 Root formal source: FormalConjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Four complete canonical runs now cover 83 distinct type- and axiom-checked declarations (47293537206, 47296514943, 47301419526, 47303592304). The third distinguishes true singleton transport from the controlled 120-step witness. The fourth checks the inverse-marker/front bound, local diagonal constraints, and conditional western lag-two Hamming theorem. See the ROOT-REVIEW.json files in the corresponding verification-run directories. No full-root OMA verdict or Rule30 PR exists.

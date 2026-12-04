@@ -1,0 +1,130 @@
+{
+  "declarations": [
+    {
+      "expected_type": "\u2200 b q : Nat, 0 < q \u2192 \u2203 E : Nat, b \u2264 E \u2227 \u2203 T : Nat, \u2200 a : Nat, T \u2264 a \u2192 \u2200 y : Int \u2192 Bool, _root_.Ruliology.CellularAutomata.Rule30HorizontalVocabulary.ParityBarrier.Periodic q y \u2192 \u00ac _root_.Ruliology.CellularAutomata.Rule30HorizontalVocabulary.BackwardBarrier.Match (b : Int) (E : Int) (_root_.Ruliology.CellularAutomata.Rule30HorizontalVocabulary.ParityBarrier.edgeRow a) y",
+      "module": "Ruliology.CellularAutomata.Rule30HorizontalVocabulary",
+      "name": "Ruliology.CellularAutomata.Rule30HorizontalVocabulary.BackwardBarrier.no_periodic_strip",
+      "origin": "sponsor_prerequisite"
+    },
+    {
+      "expected_type": "\u2200 {b p E a : Nat}, 0 < p \u2192 (\u2200 j : Int, (b : Int) \u2264 j \u2192 j \u2264 ((b+2^(2*p)+E : Nat) : Int) \u2192 _root_.Ruliology.CellularAutomata.Rule30Jen.cell a (j-a) = _root_.Ruliology.CellularAutomata.Rule30Jen.cell (a+p) (j-a)) \u2192 \u2203 q : Nat, 0 < q \u2227 q \u2264 2^(2*p) \u2227 \u2203 y : Int \u2192 Bool, _root_.Ruliology.CellularAutomata.Rule30HorizontalVocabulary.ParityBarrier.Periodic q y \u2227 \u2200 j : Int, ((b+2^(2*p) : Nat) : Int) \u2264 j \u2192 j \u2264 (E : Int) \u2192 _root_.Ruliology.CellularAutomata.Rule30HorizontalVocabulary.ParityBarrier.edgeRow a j = y j",
+      "module": "Ruliology.CellularAutomata.Rule30HorizontalVocabulary",
+      "name": "Ruliology.CellularAutomata.Rule30HorizontalVocabulary.EdgePeriod.local_return_model",
+      "origin": "sponsor_prerequisite"
+    },
+    {
+      "expected_type": "\u2200 (p b : Nat), 0 < p \u2192 \u2203 e t0 : Nat, \u2200 t : Nat, t0 \u2264 t \u2192 \u2203 j : Nat, b \u2264 j \u2227 j \u2264 e \u2227 _root_.Ruliology.CellularAutomata.Rule30Jen.cell t ((j : Int) - t) \u2260 _root_.Ruliology.CellularAutomata.Rule30Jen.cell (t+p) ((j : Int) - t)",
+      "module": "W21Rule30.SponsorAllLateBands",
+      "name": "MathFleetW21Rule30.SponsorBands.fixed_lag_band",
+      "origin": "worker_wrapper"
+    },
+    {
+      "expected_type": "\u2200 b : Nat, \u2203 R : Nat, b \u2264 R \u2227 \u2203 T : Nat, R < T \u2227 \u2200 u : Nat, T \u2264 u \u2192 \u2200 t : Nat, t < u \u2192 \u2203 k : Nat, b \u2264 k \u2227 k \u2264 R \u2227 _root_.MathFleetW21Rule30.SponsorBands.pastDiff u t k",
+      "module": "W21Rule30.SponsorUniformBands",
+      "name": "MathFleetW21Rule30.SponsorBands.all_late_past_hit",
+      "origin": "worker_wrapper"
+    },
+    {
+      "expected_type": "\u2200 M b : Nat, \u2203 R : Nat, b \u2264 R \u2227 \u2203 T : Nat, R < T \u2227 \u2200 u : Nat, T \u2264 u \u2192 \u2200 t : Nat, t < u \u2192 \u2203 js : List Nat, js.length = M \u2227 js.Nodup \u2227 \u2200 j \u2208 js, b \u2264 j \u2227 j \u2264 R \u2227 _root_.MathFleetW21Rule30.SponsorBands.pastDiff u t j",
+      "module": "W21Rule30.SponsorUniformBands",
+      "name": "MathFleetW21Rule30.SponsorBands.all_late_past_hamming",
+      "origin": "worker_wrapper"
+    }
+  ],
+  "full_target_proved": false,
+  "milestone": "All late singleton rows differ from every earlier row at an arbitrarily prescribed number of distinct sites in a uniform western band, in the exact sponsor dynamics.",
+  "modules": [
+    {
+      "bytes": 1839,
+      "git_blob": "4fb386e5a9179f124d9db1214bd014e323a62e0b",
+      "imports": [
+        "Ruliology.CellularAutomata.Rule30HorizontalVocabulary"
+      ],
+      "module": "W21Rule30.SponsorAllLateBands",
+      "sha256": "0b6ea293e5616bc4ad54a901d29ef50d1dcff021edadc320a74c12b7e598b7e9",
+      "source_path": "SponsorAllLateBands.lean"
+    },
+    {
+      "bytes": 3828,
+      "git_blob": "c8f0674fdd83d146bbc108cd83411b47c99f97a8",
+      "imports": [
+        "W21Rule30.SponsorAllLateBands"
+      ],
+      "module": "W21Rule30.SponsorUniformBands",
+      "sha256": "da0c76bbd366cca16d4b83a4bc1e4634d65d26e2fedef2cfedb27f4623bd5e13",
+      "source_path": "SponsorUniformBands.lean"
+    }
+  ],
+  "official_oma_verdict": null,
+  "official_sponsor_prize_verdict": null,
+  "packet_path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/sponsor-verification-inputs",
+  "previous_attempt": {
+    "artifact_id": 15828005837,
+    "diagnostic": "Lake child compilers exited 134 at thread creation under a virtual-address cap while measured peak child RSS was 354580 KiB. Wrapper sources and guard not reached. Retry computes the pinned source import closure and compiles sequentially using explicit -j1 -M4096; bound real aggregate RSS to 6144 MiB rather than address reservation.",
+    "evidence_commit": "7b78fc23b71fc04efbb9675737add84897d31b60",
+    "job_id": 144955600425,
+    "run_id": 47307935538,
+    "status": "sponsor_dependency_build_failed",
+    "zip_sha256": "51941760866a7e5c99640a297eebe209edde5f76b40f1d280a580b1abcbfdbfd"
+  },
+  "resource_limits": {
+    "aggregate_rss_abort_mib": 6144,
+    "candidate_memory_mib": 4096,
+    "dependency_module_seconds": 180,
+    "driver_seconds": 1800,
+    "job_timeout_minutes": 45,
+    "kit_build_seconds": 900,
+    "max_cpu_affinity": 2,
+    "module_or_audit_seconds": 180,
+    "sponsor_dependency_parallelism": 1
+  },
+  "runtime": {
+    "external_lake_dependencies": [],
+    "kit_build_directory": "lean",
+    "kit_files": [
+      {
+        "bytes": 25,
+        "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "path": "lean/lean-toolchain",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      {
+        "bytes": 103,
+        "git_blob": "4b37d8bff37808b6295e5e18be3993bc7ef28b83",
+        "path": "lean/lakefile.toml",
+        "sha256": "88de90d6e7b1e88c078f8c8f017e9f657040935ed7e4d8de08aa0755c446455f"
+      },
+      {
+        "bytes": 143,
+        "git_blob": "1973f8bd5d36cbf05ffecfb7f88dfdbb40e6ba95",
+        "path": "lean/lake-manifest.json",
+        "sha256": "4f43aee49ac9acb89515d543e926a0acf9c89676e8fb5dbb0a83613f0b9f2d1b"
+      },
+      {
+        "bytes": 92273,
+        "git_blob": "b72ee86093018476cbdf3ba3ddc19368a849e991",
+        "path": "lean/Ruliology/CellularAutomata/Rule30HorizontalVocabulary.lean",
+        "sha256": "4448edbca00f820ef06f63740f5bd85d32142f455f44a8c39d51271661335c66"
+      }
+    ],
+    "lake_binary_sha256_x86_64_linux": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+    "lean_binary_sha256_x86_64_linux": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "lean_compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_release_asset_id": 634574462,
+    "lean_release_tar_bytes": 594481375,
+    "lean_release_tar_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+    "lean_toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "schema_version": 1,
+  "scope": "sponsor_kit_research_helpers",
+  "scope_limits": [
+    "Separate sponsor-kit partial result; unavailable as a canonical FormalConjectures theorem absent a separate port.",
+    "Same-site differences occur in a moving western interval. No fixed-center conclusion follows.",
+    "No prize submission, sponsor comparator verdict, or OMA root verdict is requested."
+  ],
+  "sponsor_commit": "9cf48d591785a51168f591c763de379ae7bb22b6",
+  "sponsor_repository": "WolframInstitute/Rule30PrizeKit",
+  "target_id": "Rule30.centerColumn_not_eventually_periodic",
+  "upstream_merged": false,
+  "workflow_path": ".github/workflows/w21-rule30-sponsor-bands-check.yml"
+}
