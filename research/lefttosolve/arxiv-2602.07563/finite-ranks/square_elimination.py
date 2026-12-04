@@ -36,12 +36,12 @@ def vals(poly):
 def iz(x):return '('+str(x)+')' if x<0 else str(x)
 def pp(i,j):return f'p_{i}_{j}'
 def ww(i,j):return f'w_{i}_{j}'
-out=[f'import SquareSchurRank{k}','',f'namespace {ns}','noncomputable section','open WastlundIntegerSchur','set_option maxRecDepth 100000','']
+out=[f'import SquareSchurRank{k}','','noncomputable section',f'namespace {ns}','open WastlundIntegerSchur','set_option maxRecDepth 100000','']
 for i,j in nodes:
  out += [f'def {pp(i,j)} : List ℤ := '+vals(w[i,j]),f'def {ww(i,j)} (u : ℂ) : ℂ := value u {pp(i,j)}']
 out+=['def dp : List ℤ := '+vals(D),'def D (u : ℂ) : ℂ := value u dp','',f'end {ns}'];wr(base,out)
 fm=f'SquareClear{k}Adjoint'
-out=[f'import {base}','import SquareAdjointTools',f'namespace {ns}','noncomputable section','open WastlundIntegerSchur WastlundSquareAdjointTools','set_option maxRecDepth 100000','set_option maxHeartbeats 4000000','']
+out=[f'import {base}','import SquareAdjointTools','noncomputable section',f'namespace {ns}','open WastlundIntegerSchur WastlundSquareAdjointTools','set_option maxRecDepth 100000','set_option maxHeartbeats 4000000','']
 def aff(q):
  a,b=[int(q.get((i,),0)) for i in (0,1)];assert q==a+b*u
  return a,b
@@ -63,9 +63,9 @@ for v in nodes:
 sc=int(scale[(0,)])
 out += [f'theorem first (u : ℂ) : w_0_0 u = ({sc}:ℂ)*value u WastlundSquareSchurRank{k}.coefficients := by',
         f'  have h : p_0_0 = mulC {sc} WastlundSquareSchurRank{k}.coefficients := by decide +kernel',
-        '  rw [w_0_0, h, value_mulC]; norm_num','',f'end {ns}'];wr(fm,out)
+        '  rw [w_0_0, h, value_mulC] <;> norm_num','',f'end {ns}'];wr(fm,out)
 end=f'SquareClear{k}Result'
-out=[f'import {fm}',f'namespace {ns}','noncomputable section','open WastlundIntegerSchur','set_option maxRecDepth 100000','set_option maxHeartbeats 20000000','',
+out=[f'import {fm}','noncomputable section',f'namespace {ns}','open WastlundIntegerSchur','set_option maxRecDepth 100000','set_option maxHeartbeats 20000000','',
  f'def off (z : ℂ) (L : ℕ → ℕ → ℂ) : Prop := ∀ i : ℕ, 1 ≤ i → i ≤ {k} → ∀ j : ℕ, j < i →',
  f'  ((({k}-j : ℕ):ℂ)*(({k}-{k}+i : ℕ):ℂ)-((i-j : ℕ):ℂ)*z)*L i j =',
  f'    (({k}-{k}+i : ℕ):ℂ)*L (i-1) j + if j=0 then 0 else',
@@ -83,7 +83,7 @@ out+=['  norm_num at '+' '.join(f'h_{i}_{j}' for i,j in nodes[1:]),'  linear_com
  f'  have h := eliminate u L h0 (he.symm ▸ hO) (he.symm ▸ hD)','  intro hzero','  rw [hzero,mul_zero,first] at h',
  f'  exact (WastlundSquareSchurRank{k}.closed_disk u hn) ((mul_eq_zero.mp h.symm).resolve_left (by norm_num))','',f'end {ns}'];wr(end,out)
 q=f'GhostSquarePhysical{k}'
-wr(q,['import GhostHOneStepCandidate',f'import {end}',f'namespace WastlundPhysicalSquare{k}','noncomputable section',
+wr(q,['import GhostHOneStepCandidate',f'import {end}','noncomputable section',f'namespace WastlundPhysicalSquare{k}',
  f'theorem nonzero (z : ℂ) (hz : ‖z‖ < {k}) : WastlundGhostPhysicalTriangle.registeredIntegralValue {k} {k} {k} z ≠ 0 := by',
  f'  obtain ⟨L,h0,ho,hd,hv⟩ := WastlundGhostH1Result.result {k} {k} {k} (by decide) (by decide) (by decide) z (by norm_num <;> exact hz)',
  f'  change WastlundGhostH1Assembly.momentGF {k} {k} {k} z ≠ 0','  rw [←hv]',f'  exact {ns}.r1 z hz.le L h0 ho hd',f'end WastlundPhysicalSquare{k}'])

@@ -1,0 +1,9 @@
+# Sharper zero-free region verified for the original integral at every feasible rank
+
+Let $R=mn/k$ and $u=z/R$. The positive matching queue admits an explicit factorization into $k$ one-stage exponential factors and a positive residual. Every residual path has at most $2k-3$ positive holding scales, each in $[0,1]$. Its weight on paths with no positive holds is exactly $1/k!$. These are statements about the original normalized physical matching transform, through its already verified finite path representation.
+
+The [pinned checker](https://github.com/tharunekam/math-work/actions/runs/47340834964/job/145067936262) compiled 120 modules and audited 471 declarations. Its raw 76,655-byte receipt has SHA-256 `11aa0a2ce638ca370a7f105aba3a8e893a344a9ec421e87d2c8e7f3bb0de6595` at input commit `f9224e1a6674ef1a37beeb80358128cc65e08ce4`. It includes the [terminal factorization](lean/QueueAntidiagonalStages.lean), the [exact residual atom](lean/QueueAntidiagonalAtom.lean) and the [physical integral theorems](lean/QueuePhysicalAntidiagonal.lean).
+
+For $k\ge2$, the registered integral never vanishes when $|u|<1$ and $(2k-3)|\arg(1-u)|<\pi$. At $k=2$ this covers the full open catalog disk. For every $k\ge3$ it contains the complete centered disk $|u|<\sin(\pi/(2k-3))$. This improves the [previous wedge with denominator $2k-1$](ALL_RANK_PHYSICAL_ZERO_FREE.md).
+
+Two different residual distributions appear in this archive. The **$1/k!$** atom above is in the factorization in the original spectral coordinate and its exact path-weight formula is Lean-verified. The distinct [complementary law in the Cayley coordinate](ALL_BOARD_COMPLEMENT.md) has atom **$k!/k^k$**, yielding the all-board angular zero count. That separate theorem has an ordinary proof, an independent review, and exact arithmetic corroboration. Neither atom alone proves nonvanishing on the whole disk at arbitrary rank.
