@@ -26,6 +26,7 @@ All sources below have independent fresh Lean checks with source hashes and comp
 
   `N*(N-1)^q ≤ 2^(q-1)*(2*(R(s,k)-1)*N^q + choose(N,s)*(R(k-s,k)-1)^q)`.
 
+- `RamseyCertificate.Checkpoint1.lean`: a reusable finite numerical certificate derived from the closed moment inequality, together with the explicit test instance `R(3) ≤ 6`. It has a fresh successful receipt.
 - `CriticalCover.Checkpoint1.lean`, SHA256 `ed00db805f69117cf2c2d425ec4a3443cf77912f125f152a3e5b8895324d96c1`: actual critical-graph coverage, `2N ≤ n*(red n-cliques + blue n-cliques)`, and the stronger `2*ceil(N/n)` count when n>0, where N=R(n+1)-1.
 
 The checked helpers use only `propext`, `Classical.choice`, and `Quot.sound`, with zero proof placeholders. This statement does not apply to the unfinished `Target.lean` skeleton.
@@ -36,7 +37,7 @@ The checked helpers use only `propext`, `Classical.choice`, and `Quot.sound`, wi
 
 `independent_review.md` checks endpoint hypotheses and proposes mixed-color pins. A red s-clique S and blue s-clique T have a mixed common neighborhood of size at most `R(k-s,k-s)-1`. There is an exact incidence identity between these neighborhoods and the product of local red/blue clique counts. Critical coverage gives a lower bound, but the elementary upper bound on the mixed pair census is much too weak. Formalizing the exact identity and finding a useful weighted census estimate are substantive next tasks.
 
-At the time this note was written, parallel work was assigned to (1) a mixed-pin finite module, (2) a reusable numerical certificate and the test case R(3)≤6 from Support, and (3) analysis of a sharper mixed-pin census. Read later commits and STATE before duplicating these assignments.
+The numerical certificate and its R(3)≤6 instance are complete. Parallel work continues on (1) mixed-pin bounds and exact higher-moment incidence identities, (2) the finite mixed-moment deletion recurrence, and (3) analysis of weighted pin censuses and the limits of local saturation. Read later commits and STATE before duplicating these assignments.
 
 The decisive unresolved work remains an unconditional relation across separated diagonal scales that forces cluster-point uniqueness, and an explicit independent value for the limit. Adjacent-ratio control, compactness, an improved limsup bound, or conditional recurrence lemmas do not supply the missing result. The review also records the exact boundary-uniformity gap in a published convergence claim; do not rely on it.
 
