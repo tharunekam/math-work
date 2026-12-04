@@ -65,5 +65,20 @@ coin pairs with a denomination as their common difference force an arithmetic
 progression of coins. Positivity and the original unbounded-gap assumption then
 force uniqueness of such a pair. This formalizes an existing idea from the public
 problem brief; no new mathematical discovery is claimed. The separate pinned
-hosted check is pending for this file. The already successful marker check above
+[hosted check](https://github.com/tharunekam/math-work/actions/runs/47261346007) passed on December4 at 03:45UTC.
+The exact source, original receipt and raw compiler output are saved [beside it](research-coin/denomination-mates/receipt/). The already successful marker check above
 remains unchanged.
+
+## Current mathematical frontier
+
+The [mate and counting note](research-coin/denomination-mates/mates-and-links.md)
+removes the previous subsequence restriction: in the period-one, eventual-rank-three
+branch, canonical squarefree triples have density one along all scales.
+[Link transport](research-coin/counterexamples/LINK_TRANSPORT.md) gives uniform finite
+completion pools, exact link propagation through primitive collisions, and a bound
+on consecutive singleton-link events. [The four-coin shadow](research-coin/structural/FOUR_COIN_SHADOW.md)
+connects pair extensions to actual optimizer intersections under translation.
+[Odd-period masks](research-coin/marker-transport/odd-period-residue-masks.md)
+strengthens necessary residue-count constraints. All these later deductions are
+paper arguments, with their prerequisites and remaining gaps stated. Neither
+the rank-three branch nor the full root has been closed.

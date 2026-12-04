@@ -32,3 +32,15 @@ global UniqueSSR and the existing rule that a denomination occurs as a positive
 coin difference at most once. The latter is also present in the public brief;
 credit its source, and describe any new Lean file as formalization. Auxiliary
 countermodels are frozen; do not spend a new session rebuilding them.
+
+The denomination-mates file also passed pinned Lean4.33.1 at evidence commit
+04df9b1ff9a814f130fb757a24a625d299c73c53, run47261346007, job144801270387.
+Its original source and receipt are now saved; no retry is needed. Read the latest
+mates-and-links.md, LINK_TRANSPORT.md and FOUR_COIN_SHADOW.md before continuing.
+The all-X squarefree estimate strengthens the earlier subsequence notes. New
+finite pools are uniform over canonical pairs but do not assert that one typical
+triple hits every link simultaneously. Preserve that quantifier distinction.
+Parent ownership is still run w10-20261204-mo489584/generation1; the latest verified
+heartbeat b3d84fa81b3c438f04717e5dacadc00d66229cec expires05:12:38UTC. Refresh live
+state before taking any action. The last publication hold check (03:43UTC) still
+finds upstream PR186865 open at its old head.
