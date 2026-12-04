@@ -1,0 +1,94 @@
+--- hosted-lean-signed-gates-v2/run_hosted.py
++++ hosted-lean-weighted-prefix-v1/run_hosted.py
+@@ -39,7 +39,10 @@
+     "Sinz35": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+     "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+     "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+-    "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
++    "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
++    "WeightedNetwork35ReviewPrefixA": "2d28bc91703f823313f70b7e91cce0584e4e9b57f188373ba140b08d052ad954",
++    "WeightedNetwork35ReviewPrefixB": "0854c7809738d320c74c5101fe681548640a083c06f62ffafde2e4adfb75206e",
++    "WeightedNetwork35ReviewPrefixC": "df5678a1a3067d2a3ff6d12c53ed4dd90c6b3ba406e2caa6e29601a41a146416"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -57,14 +60,23 @@
+     ],
+     "SignedGateAssembly35Review": [
+         "CounterGates35Review"
++    ],
++    "WeightedNetwork35ReviewPrefixA": [
++        "SignedGateAssembly35Review"
++    ],
++    "WeightedNetwork35ReviewPrefixB": [
++        "SignedGateAssembly35Review"
++    ],
++    "WeightedNetwork35ReviewPrefixC": [
++        "SignedGateAssembly35Review"
+     ]
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+-PACKET_KIND = "hosted_signed_gate_assembly"
+-PACKET_REVISION = 2
+-THEOREM_COUNT = 54
+-NEW_THEOREM_COUNT = 11
+-DEPENDENCY_THEOREM_COUNT = 43
++PACKET_KIND = "hosted_weighted_prefix_diagnostics"
++PACKET_REVISION = 1
++THEOREM_COUNT = 70
++NEW_THEOREM_COUNT = 16
++DEPENDENCY_THEOREM_COUNT = 54
+ ORIGINAL_PREFIX = "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/"
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ FORBIDDEN_TOKENS = {
+@@ -80,7 +92,10 @@
+     "Sinz35": 480,
+     "Encoding35": 480,
+     "CounterGates35Review": 120,
+-    "SignedGateAssembly35Review": 300
++    "SignedGateAssembly35Review": 300,
++    "WeightedNetwork35ReviewPrefixA": 180,
++    "WeightedNetwork35ReviewPrefixB": 180,
++    "WeightedNetwork35ReviewPrefixC": 180
+ }
+ AUDIT_SECONDS = 180
+ COMPILE_SECONDS = 1500
+@@ -195,7 +210,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated signed gate assembly v2 request")
++            "Expected the isolated weighted prefix diagnostic v1 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -222,7 +237,7 @@
+         require(policy["declared_theorems"] == module["declarations"], "Theorem inventory mismatch: " + name)
+         seen.extend(module["declarations"])
+     require(len(seen) == THEOREM_COUNT and len(set(seen)) == THEOREM_COUNT,
+-            "Expected exactly 54 distinct helper theorems")
++            "Expected exactly 70 distinct helper theorems")
+     require(sha(packet / "reference/pinned-statement.lean") == PINS["statement_sha256"], "Reference statement changed")
+     require(sha(packet / "reference/lake-manifest.json") == PINS["manifest_sha256"], "Reference manifest changed")
+     return data
+@@ -559,12 +574,14 @@
+                "compile_ledger": ledger, "evidence_commit": validation.get("evidence_commit"),
+                "request_sha256": sha(packet / "helper-request.json"), "source_sha256": MODULE_HASHES,
+                "limitations": [
+-    "SignedGateAssembly35Review establishes signed literal substitution, finite gate conjunction and one exact fourteen-clause saved example.",
+-    "Repeated and complemented inputs are permitted without an injectivity premise; no fresh-output construction is proved.",
+-    "Weighted network telescoping, binary output uniqueness, exact complete gate-ledger correspondence and physical boundary predicates remain separate.",
+-    "The retained Geometry35, Sinz35 and Encoding35 helpers keep their existing conditional hypotheses.",
+-    "Prior exact dependency receipts do not accept this new request; all five modules and all 54 reports must pass again.",
+-    "Partial diagnostic audits are never whole-request acceptance. This job supplies no official target verdict, complete A214294 disproof or publication intent."
++    "Diagnostic prefixes only: this request does not accept the full eleven-report WeightedNetwork35Review source or its six-module/65-report request.",
++    "Prefix A ends after cross_level_0_conservation; B after all six levels and cross_gates_conservation; C after cross_formula_eq. Their distinct closed namespaces permit one joint audit.",
++    "Sixteen namespace-separated report names are diagnostic bookkeeping and provide no additional full Weighted theorem credit.",
++    "Each prefix retains exact full Weighted V2 bytes except one opening namespace substitution, followed by explicit reports and its matching close. Data, proof bodies and options are otherwise unchanged.",
++    "The genuine full Weighted V2 receipt remains false with a recorded OOM kill. No internal failing command is inferred from elapsed time or empty logs.",
++    "All eight exact modules and all 70 requested reports must pass in this diagnostic job. Prior Signed V2 acceptance and partial diagnostic audits cannot accept an incomplete request.",
++    "The full eleven Weighted reports and all 65 reports of the full request remain separate requirements. No concrete extension fold, complete CNF, physical interpretation, kernel refutation or official target verdict is supplied.",
++    "The retained Geometry35, Sinz35 and Encoding35 helpers preserve their existing conditional hypotheses. Full root acceptance and publication intent remain false."
+ ]}
+     save(results / "research-helper-receipt.json", receipt)
+     print(json.dumps(receipt, indent=2))
