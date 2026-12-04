@@ -2,17 +2,7 @@
 
 ## Current result and original target
 
-The **length-five product ratios 4/3 and 3 are excluded completely at every height**.
-The [4/3 proof](rank-four/README.md) uses certified elliptic rank and complete
-rational-direction classification. The [new coefficient 3 proof](ratio-three/README.md)
-uses the full rational Jacobian modulo 4 and exhaustive local conditions at 2 and 3;
-its 49,888 comparisons leave no possible collision, including overlapping blocks.
-
-The original Justin problem remains open. Five length-five ratios remain:
-3/2,2,4,6,12, as well as arbitrary interval lengths. These coefficient proofs
-have independently replayed mathematical and computer-algebra certificates;
-neither is an end-to-end Lean proof. No complete Justin submission, upstream
-merge, organizer acceptance or award is claimed.
+[Full five-term theorem](five-term/README.md): all disjoint positive intervals of length five have distinct LCMs, without any cutoff in the theorem. The original arbitrary-length problem is open. There are 41 kernel-checked Lean research sources; the full proof uses written mathematics and computational certificates.
 
 For the original problem put `M(n,k)=lcm(n+1,...,n+k)`. The target is
 `k>0` and `m>=n+k` imply `M(m,k)!=M(n,k)`. Work belongs to
@@ -22,11 +12,11 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint 24](descent/CHECKPOINT_TWENTY_FOUR_REVIEW.md) classifies fifth binomial coefficients in ratio 3/2: the only pair with N>M≥5 is (15,14). Therefore disjoint five-term intervals cannot give this coefficient. Three coefficients and the arbitrary-length original remain open. There are 40 kernel-checked Lean research sources; the full analytic proof is written and computational.
+[Full five-term theorem](five-term/README.md): all disjoint positive intervals of length five have distinct LCMs, without any cutoff in the theorem. The original arbitrary-length problem is open. There are 41 kernel-checked Lean research sources; the full proof uses written mathematics and computational certificates.
 
 ## Checked results retained
 
-The packet retains 40 kernel-checked Lean sources. In particular,
+The packet retains 41 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -44,14 +34,13 @@ at most nine, and the complete box with later start below 2898242. See the
 machine-readable [status](status.json) for their precise scopes and proof levels.
 
 The seven genus-two rank lower bounds, endomorphism results and plane-quintic
-two-torsion obstruction constrain further methods. They do not settle the
-remaining ratios or the original conjecture. Historical notes that described
+two-torsion obstruction constrain further methods. They do not settle the original arbitrary-length conjecture. Historical notes that described
 the 4/3 curve as unresolved predate this checkpoint; the new rank-four packet
 supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The twenty-two archives in [reproduction](reproduction/) preserve the successive
+The twenty-three archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact
