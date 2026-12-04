@@ -1544,15 +1544,15 @@ lemma rat_det_zero_exists_multiple (u v : ℚ × ℚ)
     · change v.1 = (v.2 / u.2) * u.1
       simp only [hv1, hu1, mul_zero]
     · change v.2 = (v.2 / u.2) * u.2
-      field_simp [hu2] <;> ring
+      field_simp [hu2]
   · refine ⟨v.1 / u.1, ?_⟩
     apply Prod.ext
     · change v.1 = (v.1 / u.1) * u.1
-      field_simp [hu1] <;> ring
+      field_simp [hu1]
     · change v.2 = (v.1 / u.1) * u.2
       calc
         v.2 = (u.1 * v.2) / u.1 := by
-          field_simp [hu1] <;> ring
+          field_simp [hu1]
         _ = (u.2 * v.1) / u.1 := by rw [hcross]
         _ = (v.1 / u.1) * u.2 := by ring
 
@@ -1590,7 +1590,11 @@ lemma same_nonzero_level_det_zero
     simpa only [ht, one_mul] using hmultiple
   · have ht : t = -1 := by linarith only [hplus]
     right
-    simpa only [ht, neg_one_mul] using hmultiple
+    have hpair : v = (-u.1, -u.2) := by
+      simpa only [ht, neg_one_mul] using hmultiple
+    apply Prod.ext
+    · simpa only [Prod.fst_neg] using congrArg Prod.fst hpair
+    · simpa only [Prod.snd_neg] using congrArg Prod.snd hpair
 
 /-- Cramer identities for a rational coefficient matrix and constant right side. -/
 lemma rational_three_equations_force_proportional
@@ -1687,7 +1691,7 @@ theorem rat_binary_quadratic_level_card_le_four
         S.card ≤ ({u, -u} : Finset (ℚ × ℚ)).card := Finset.card_le_card hsubset
         _ ≤ 2 := Finset.card_le_two
         _ ≤ 4 := by decide
-    · push_neg at hall
+    · push Not at hall
       obtain ⟨v, hv, huv⟩ := hall
       have hsubset : S ⊆ ({u, -u, v, -v} : Finset (ℚ × ℚ)) := by
         intro w hw
@@ -1747,5 +1751,174 @@ theorem rat_binary_quadratic_card_le_four_mul_image_card
   exact rat_binary_quadratic_level_card_le_four a b c r hr0 hnonarith
     (S.filter (fun w => binaryQuadraticValue a b c w = r))
     (fun w hw => (Finset.mem_filter.mp hw).2)
+
+end Fleet661
+
+namespace Fleet661
+
+noncomputable def rationalGramVector
+    (u v : EuclideanSpace ℝ (Fin 2)) (z : ℚ × ℚ) :
+    EuclideanSpace ℝ (Fin 2) :=
+  (z.1 : ℝ) • u + (z.2 : ℝ) • v
+
+noncomputable def rationalGramPoint
+    (o u v : EuclideanSpace ℝ (Fin 2)) (z : ℚ × ℚ) :
+    EuclideanSpace ℝ (Fin 2) :=
+  o + rationalGramVector u v z
+
+noncomputable def rationalGramCloud
+    (o u v : EuclideanSpace ℝ (Fin 2)) (S : Finset (ℚ × ℚ)) :
+    Finset (EuclideanSpace ℝ (Fin 2)) := by
+  classical
+  exact S.image (rationalGramPoint o u v)
+
+lemma rationalGramVector_norm_sq
+    (u v : EuclideanSpace ℝ (Fin 2)) (z : ℚ × ℚ) :
+    ‖rationalGramVector u v z‖ ^ 2 =
+      binaryQuadraticValue (‖u‖ ^ 2) (inner ℝ u v) (‖v‖ ^ 2) z := by
+  dsimp only [rationalGramVector, binaryQuadraticValue]
+  rw [norm_add_sq_real]
+  simp only [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
+    real_inner_smul_left, real_inner_smul_right]
+  ring
+
+lemma rationalGramPoint_sub
+    (o u v : EuclideanSpace ℝ (Fin 2)) (z w : ℚ × ℚ) :
+    rationalGramPoint o u v z - rationalGramPoint o u v w =
+      rationalGramVector u v (z - w) := by
+  simp only [rationalGramPoint, rationalGramVector,
+    Prod.fst_sub, Prod.snd_sub, Rat.cast_sub, sub_smul]
+  abel
+
+lemma rationalGramPoint_dist_sq
+    (o u v : EuclideanSpace ℝ (Fin 2)) (z w : ℚ × ℚ) :
+    dist (rationalGramPoint o u v z) (rationalGramPoint o u v w) ^ 2 =
+      binaryQuadraticValue (‖u‖ ^ 2) (inner ℝ u v) (‖v‖ ^ 2) (z - w) := by
+  rw [dist_eq_norm, rationalGramPoint_sub, rationalGramVector_norm_sq]
+
+lemma rationalGramPoint_injective
+    (o u v : EuclideanSpace ℝ (Fin 2))
+    (hinj : Function.Injective (rationalGramVector u v)) :
+    Function.Injective (rationalGramPoint o u v) := by
+  intro z w hzw
+  apply hinj
+  exact add_left_cancel hzw
+
+lemma rationalGramCloud_card
+    (o u v : EuclideanSpace ℝ (Fin 2)) (S : Finset (ℚ × ℚ))
+    (hinj : Function.Injective (rationalGramVector u v)) :
+    (rationalGramCloud o u v S).card = S.card := by
+  classical
+  exact Finset.card_image_of_injective S (rationalGramPoint_injective o u v hinj)
+
+lemma crossDistanceSet_ne_zero_of_disjoint
+    {X : Type*} [MetricSpace X] {A B : Finset X}
+    (hAB : Disjoint A B) {r : ℝ}
+    (hr : r ∈ Erdos661.crossDistanceSet A B) : r ≠ 0 := by
+  classical
+  obtain ⟨⟨p, q⟩, hpq, rfl⟩ := Finset.mem_image.mp hr
+  obtain ⟨hp, hq⟩ := Finset.mem_product.mp hpq
+  apply dist_ne_zero.mpr
+  intro heq
+  subst q
+  exact Finset.disjoint_left.mp hAB hp hq
+
+lemma canonical_crossDistanceSet_comm
+    {X : Type*} [MetricSpace X] (A B : Finset X) :
+    Erdos661.crossDistanceSet A B = Erdos661.crossDistanceSet B A := by
+  classical
+  have hswap (C D : Finset X) {r : ℝ}
+      (hr : r ∈ Erdos661.crossDistanceSet C D) :
+      r ∈ Erdos661.crossDistanceSet D C := by
+    obtain ⟨⟨p, q⟩, hpq, hval⟩ := Finset.mem_image.mp hr
+    obtain ⟨hp, hq⟩ := Finset.mem_product.mp hpq
+    exact Finset.mem_image.mpr
+      ⟨(q, p), Finset.mem_product.mpr ⟨hq, hp⟩, (dist_comm q p).trans hval⟩
+  ext r
+  exact ⟨fun h => hswap A B h, fun h => hswap B A h⟩
+
+/-- A nonzero Euclidean distance has at most four rational-coordinate
+preimages for a nonarithmetic Gram triple. -/
+lemma rationalGram_distance_fiber_card_le_four
+    (o u v : EuclideanSpace ℝ (Fin 2))
+    (hnonarith : ¬ RatProportionalTriple (‖u‖ ^ 2) (inner ℝ u v) (‖v‖ ^ 2))
+    (p : ℚ × ℚ) (r : ℝ) (hr : r ≠ 0) (T : Finset (ℚ × ℚ)) :
+    (T.filter (fun q =>
+      dist (rationalGramPoint o u v p) (rationalGramPoint o u v q) = r)).card ≤ 4 := by
+  classical
+  let F : Finset (ℚ × ℚ) := T.filter (fun q =>
+    dist (rationalGramPoint o u v p) (rationalGramPoint o u v q) = r)
+  let g : ℚ × ℚ → ℚ × ℚ := fun q => p - q
+  have hinjg : Function.Injective g := by
+    intro q₁ q₂ hq
+    change p - q₁ = p - q₂ at hq
+    have hneg : -q₁ = -q₂ := add_left_cancel
+      (show p + -q₁ = p + -q₂ by simpa only [sub_eq_add_neg] using hq)
+    simpa only [neg_neg] using congrArg (fun z : ℚ × ℚ => -z) hneg
+  have hlevels : ∀ z ∈ F.image g,
+      binaryQuadraticValue (‖u‖ ^ 2) (inner ℝ u v) (‖v‖ ^ 2) z = r ^ 2 := by
+    intro z hz
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hz
+    have hqr :
+        dist (rationalGramPoint o u v p) (rationalGramPoint o u v q) = r :=
+      (Finset.mem_filter.mp hq).2
+    calc
+      binaryQuadraticValue (‖u‖ ^ 2) (inner ℝ u v) (‖v‖ ^ 2) (g q) =
+          dist (rationalGramPoint o u v p) (rationalGramPoint o u v q) ^ 2 :=
+        (rationalGramPoint_dist_sq o u v p q).symm
+      _ = r ^ 2 := congrArg (fun t : ℝ => t ^ 2) hqr
+  have hbound := rat_binary_quadratic_level_card_le_four
+    (‖u‖ ^ 2) (inner ℝ u v) (‖v‖ ^ 2) (r ^ 2)
+    (pow_ne_zero 2 hr) hnonarith (F.image g) hlevels
+  simpa only [Finset.card_image_of_injective F hinjg] using hbound
+
+/-- One point of the left cloud suffices to bound the size of the right cloud. -/
+theorem rationalGramCloud_right_card_le_four_crossDistanceSet
+    (o u v : EuclideanSpace ℝ (Fin 2)) (S T : Finset (ℚ × ℚ))
+    (hinj : Function.Injective (rationalGramVector u v))
+    (hnonarith : ¬ RatProportionalTriple (‖u‖ ^ 2) (inner ℝ u v) (‖v‖ ^ 2))
+    (hS : S.Nonempty)
+    (hdisj : Disjoint (rationalGramCloud o u v S) (rationalGramCloud o u v T)) :
+    (rationalGramCloud o u v T).card ≤
+      4 * (Erdos661.crossDistanceSet
+        (rationalGramCloud o u v S) (rationalGramCloud o u v T)).card := by
+  classical
+  obtain ⟨p, hp⟩ := hS
+  let f : ℚ × ℚ → ℝ := fun q =>
+    dist (rationalGramPoint o u v p) (rationalGramPoint o u v q)
+  have hT : T.card ≤
+      4 * (Erdos661.crossDistanceSet
+        (rationalGramCloud o u v S) (rationalGramCloud o u v T)).card := by
+    refine Finset.card_le_mul_card_image_of_maps_to (f := f) ?_ 4 ?_
+    · intro q hq
+      exact Finset.mem_image.mpr
+        ⟨(rationalGramPoint o u v p, rationalGramPoint o u v q),
+          Finset.mem_product.mpr
+            ⟨Finset.mem_image_of_mem (rationalGramPoint o u v) hp,
+              Finset.mem_image_of_mem (rationalGramPoint o u v) hq⟩,
+          rfl⟩
+    · intro r hr
+      exact rationalGram_distance_fiber_card_le_four o u v hnonarith p r
+        (crossDistanceSet_ne_zero_of_disjoint hdisj hr) T
+  simpa only [rationalGramCloud_card o u v T hinj] using hT
+
+/-- Balanced or unbalanced disjoint rational-coordinate clouds in a common
+nonarithmetic Gram plane have a linear cross-distance lower bound. -/
+theorem rationalGramCloud_max_card_le_four_crossDistanceSet
+    (o u v : EuclideanSpace ℝ (Fin 2)) (S T : Finset (ℚ × ℚ))
+    (hinj : Function.Injective (rationalGramVector u v))
+    (hnonarith : ¬ RatProportionalTriple (‖u‖ ^ 2) (inner ℝ u v) (‖v‖ ^ 2))
+    (hS : S.Nonempty) (hT : T.Nonempty)
+    (hdisj : Disjoint (rationalGramCloud o u v S) (rationalGramCloud o u v T)) :
+    max (rationalGramCloud o u v S).card (rationalGramCloud o u v T).card ≤
+      4 * (Erdos661.crossDistanceSet
+        (rationalGramCloud o u v S) (rationalGramCloud o u v T)).card := by
+  apply max_le
+  · have h := rationalGramCloud_right_card_le_four_crossDistanceSet
+      o u v T S hinj hnonarith hT hdisj.symm
+    simpa only [canonical_crossDistanceSet_comm
+      (rationalGramCloud o u v T) (rationalGramCloud o u v S)] using h
+  · exact rationalGramCloud_right_card_le_four_crossDistanceSet
+      o u v S T hinj hnonarith hS hdisj
 
 end Fleet661
