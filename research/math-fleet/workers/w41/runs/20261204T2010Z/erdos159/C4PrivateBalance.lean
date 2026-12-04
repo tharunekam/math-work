@@ -72,7 +72,7 @@ def IsPrivateOptimalMaximum [Finite V] (I : Finset V) : Prop :=
 theorem private_optimal_maximum_exists [Finite V] :
     ∃ I : Finset V, IsPrivateOptimalMaximum G I := by
   classical
-  letI : Fintype V := Fintype.ofFinite V
+  let _ : Fintype V := Fintype.ofFinite V
   let choices : Finset (Finset V) :=
     Finset.univ.filter (fun I : Finset V => G.IsMaximumIndepSet I)
   have hchoices : choices.Nonempty := by

@@ -82,7 +82,9 @@ theorem privateLossOrientations_card (I : Finset V) (p : V → V) :
       exact privateLossOrientations_fiber_card G I p a
     _ = ∑ v ∈ positivePrivateRoots G I,
         (privateSwapLosses G I v (p v)).card := by
-      rw [Finset.univ_eq_attach, Finset.sum_attach]
+      rw [Finset.univ_eq_attach]
+      exact Finset.sum_attach (positivePrivateRoots G I)
+        (fun v : V => (privateSwapLosses G I v (p v)).card)
 
 /-- A loss orientation is an actual edge between the selected private representatives. -/
 theorem privateLossOrientations_adj [Fintype V]

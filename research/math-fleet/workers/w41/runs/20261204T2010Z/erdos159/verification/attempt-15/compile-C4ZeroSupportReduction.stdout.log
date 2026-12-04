@@ -1,0 +1,22 @@
+/tmp/erdos159-helper-eyjwhog8/C4ZeroSupportReduction.lean:93:4: error: Tactic `apply` failed: could not unify the conclusion of `card_bij fun v x => v`
+  #?m.64 = #?m.65
+with the goal
+  #S = #T
+
+Note: The full type of `card_bij fun v x => v` is
+  (∀ a ∈ ?m.64, a ∈ ?m.65) →
+    (∀ a₁ ∈ ?m.64, ∀ a₂ ∈ ?m.64, a₁ = a₂ → a₁ = a₂) → (∀ b ∈ ?m.65, ∃ a, ∃ (_ : a ∈ ?m.64), a = b) → #?m.64 = #?m.65
+
+V : Type u
+G : SimpleGraph V
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+I J : Finset V
+hI : G.IsMaximumIndepSet I
+hJI : J ⊆ I
+U : Finset V := zeroSupportResidual G J
+H : SimpleGraph ↑↑U := induce (↑U) G
+T : Finset V := I \ J
+hTU : T ⊆ U
+S : Finset ↥U := {v | ↑v ∈ T}
+⊢ #S = #T

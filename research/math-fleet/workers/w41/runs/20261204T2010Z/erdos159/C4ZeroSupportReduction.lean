@@ -90,7 +90,7 @@ theorem zeroSupportResidual_exists_maximum [Fintype V] [DecidableEq V]
   have hTU : T ⊆ U := sdiff_subset_zeroSupportResidual G hI.isIndepSet hJI
   let S : Finset U := Finset.univ.filter (fun v : U => (v : V) ∈ T)
   have hScard : S.card = T.card := by
-    apply Finset.card_bij (fun v _ => (v : V))
+    apply Finset.card_bij (fun (v : U) _ => (v : V))
     · intro v hv
       exact (Finset.mem_filter.mp hv).2
     · intro a _ha b _hb hab
