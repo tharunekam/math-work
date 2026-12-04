@@ -1,0 +1,11 @@
+# Recovering the missing coordinates from two oriented equations
+
+For the original equation N_{K(sqrt A)/K}(w)=B we already have z0 with N(z0)=B B'. It is enough to construct w' with N(w')=B', and take w=z0/w'. Here N_{K/Q}(A)=-2 and N_{K/Q}(B')=3*621077860407229, so neither A nor B' is a square.
+
+The reversed factorization is A=s² dH dL. Suppose for each d in {dH,dL} we have u²-d v²=B'. Then v is nonzero, and (u+sqrt(B'))/v has norm d in K(sqrt(B')). Therefore s times the product of the two resulting elements has norm A. Write this product r+t sqrt(B'). Then t is nonzero, since A is not a square. The exact identity (r/t)²-A(1/t)²=B' gives w'=(r+sqrt(A))/t. The starting equation now follows by division of z0 by w'. Both norm reversals preserve explicit coordinates.
+
+If one works with chi*d in one slot, the same construction instead produces an element of norm chi*d. An explicit solution X²-chi Y²=B' gives an element (X+sqrt(B'))/Y of norm chi. Divide by that element once for each changed slot, before forming r and t. Thus the orientations can be chosen independently; making that adjustment requires an actual norm witness, not just a Hilbert symbol.
+
+The proposed factors' relative discriminant norms are 262144 and 32768. The previously checked conductor exponent of the quadratic character of A at the place of index 12 over 2 is 18. For a product of local quadratic characters the conductor exponent is at most their maximum: beyond the largest level every factor is trivial. Thus a decomposition of A modulo squares must contain a factor of local conductor at least 18. The quadratic conductor-discriminant formula and residue norm two force its relative discriminant norm to be at least 2^18. This proves optimality of the maximum discriminant in this precise sense. It does not minimize degree, class number or time to find a point.
+
+An element generating an oriented ideal over the two primes of B' is not automatically a norm-B' witness. Its norm is correct only up to a unit of K; that unit must itself be removed by a verified relative norm. Any answer discovered using class-group bounds, or on a public calculator, must be converted to an exact arithmetic identity before it can be used. No full norm witness or intended Cassels–Tate value is inferred from the factorization, lower bound or local solubility alone.

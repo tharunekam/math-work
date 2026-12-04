@@ -1,0 +1,23 @@
+read("cofactor.gp");
+read("reversed/data.gp");
+read("reversed/absolute.gp");
+ds=apply(decode,viceData[1]);sc=apply(decode,viceData[2]);cchi=decode(viceData[3]);tw=apply(decode,viceData[4]);[ccx,ccy]=apply(decode,chiBp);
+if(chi!=cchi||ccx^2-chi*ccy^2!=Bp,error("unramified target norm"));
+if(sc[1]^2*ds[1]*ds[2]!=A||sc[2]^2*ds[3]*ds[4]!=A,error("two-factor products"));
+if(ds[3]!=chi*ds[1]*tw[1]^2||ds[4]!=chi*ds[2]*tw[2]^2,error("twist scalars"));
+q2=idealprimedec(nf,2);PH=select(p->p[3]==12,q2)[1];PL=select(p->p[3]==3,q2)[1];
+DF=vector(4,k,rnfdisc(nf,x^2-ds[k])[1]);Dvals=vector(4,k,[idealval(nf,DF[k],PH),idealval(nf,DF[k],PL)]);dn=apply(d->idealnorm(nf,d),DF);
+if(dn!=[262144,32768,262144,32768]||Dvals!=[[18,0],[8,7],[18,0],[8,7]],error("relative discriminants"));
+if(apply(d->nfeltnorm(nf,d),ds)!=[1,-2,1,-2],error("coefficient norms"));
+if(vecmin(apply(d->nfhilbert(nf,d,Bp),ds))!=1,error("local normability"));
+if(idealval(nf,rnfdisc(nf,x^2-A)[1],PH)!=18,error("lower bound"));
+print("TWO REVERSALS ",[apply(d->nfeltnorm(nf,d),ds),Dvals,dn]);
+print("EXACT UNRAMIFIED TARGET NORM ",nfeltnorm(nf,ccx^2-chi*ccy^2));
+d=ds[2];R=rnfinit(nf,x^2-d);nL=nfinit(R);qr=Mod(x,x^2-d);g=decode(absData[2])+qr*decode(absData[3]);sm=Polrev(absData[1]);if(subst(sm,x,g)!=0||poldegree(sm)!=30||!polisirreducible(sm),error("absolute generator"));
+ga=rnfeltreltoabs(R,g);fb=idealfactor(nf,Bp);P3=fb[1,1];p=fb[2,1][1];split=vector(2,k,rnfidealprimedec(R,fb[k,1]));if(apply(length,split)!=[2,2],error("wrong splitting"));
+low(q)={if(q[3]!=2||q[4]!=1,return(-1));for(h=0,1,if(nfeltval(nL,ga-h,q)==1&&nfeltval(nL,(ga-h)^2-3,q)>2,return(h)));return(-1);}
+lp=idealprimedec(nL,3);accepted=select(q->low(q)>=0,lp);
+if(#accepted!=2||Set(apply(q->idealhnf(nL,q),accepted))!=Set(apply(q->idealhnf(nL,q),split[1])),error("low-prime orientations"));
+bigRoots=[221284945804110,380376825845863];if(!vecprod(vector(2,j,subst(sm,x,Mod(bigRoots[j],p))==0&&subst(deriv(sm),x,Mod(bigRoots[j],p))!=0)),error("non-simple large root"));
+if(!vecprod(vector(2,j,vecsum(vector(2,k,nfmodpr(nL,ga,split[2][k])==bigRoots[j]))==1)),error("large-prime orientations"));
+print("ABSOLUTE GENERATOR AND ORIENTATIONS ",[poldegree(sm),nL.sign,vecsort(apply(low,split[1])),bigRoots,3*p]);

@@ -65,3 +65,7 @@ The original remains open; earlier headings retain their historical scope.
 ## Checkpoint sixteen
 
 [Checkpoint sixteen](CHECKPOINT_SIXTEEN_REVIEW.md).
+
+## Checkpoint seventeen
+
+[Checkpoint seventeen](CHECKPOINT_SEVENTEEN_REVIEW.md).

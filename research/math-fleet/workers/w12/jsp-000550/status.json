@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "6ad0371cb148fed737ecb9212e0fc2c1b6aef0f1",
+  "checkpoint_parent": "91670bb7b0f5eda4b7b19ab2759b6d5d372bcded",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -41,7 +41,8 @@
     "lean/TwoPrimePowerObstruction.lean",
     "lean/ExactPairingJacobi.lean",
     "lean/DoubleProjection.lean",
-    "lean/CompatibleProjection.lean"
+    "lean/CompatibleProjection.lean",
+    "lean/PrincipalMinorIndex.lean"
   ],
   "kernel_checked_original_statement_subcase": {
     "length": 5,
@@ -119,9 +120,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "Original open. Five full length-five ratios and arbitrary lengths remain unresolved. Coefficient2 has exact compact covers and three known-subgroup search controls but no missing independent point or unrestricted rank upper bound. Coefficient6 has two exact norm substitutions and fourteen locally soluble reciprocal equations but no complete set of witnesses or intended pairing value. Projected-prime restrictions do not contradict original equality.",
+  "remaining_gap": "Original conjecture and five length-five ratios remain open. Coefficient two: full projected S-unit basis supplied, unknown projected S-class group and unresolved global points remain. Coefficient six: two reciprocal norm equations or a small primitive ternary conic, but no final coordinates or pairing. No full solution PR.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T08:24:54.113494+00:00",
+  "saved_at_utc": "2026-12-04T08:46:39.248403+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -1423,5 +1424,111 @@
     "sha256": "23726b3f02e363f3b326b59a9d01863d6bff4680fe330ccea68eb41ded9aee45",
     "members": 169,
     "manifest": "reproduction/CHECKPOINT_SIXTEEN_MANIFEST.json"
+  },
+  "checkpoint_seventeen": {
+    "review": "descent/CHECKPOINT_SEVENTEEN_REVIEW.md",
+    "projected_S_unit_dimension": 19,
+    "certified_independent_projected_S_units": 19,
+    "explicit_signed_unit_exponent_products": 19,
+    "nonS_valuations_certified_zero": 10849,
+    "maximum_exponent": 3054,
+    "finite_divisor_matrix": [
+      571,
+      589
+    ],
+    "independent_rows": 570,
+    "principal_divisor_lattice_index": 1,
+    "individual_ideals_principal_mod_S": 569,
+    "remaining_two_product_principal_mod_S": true,
+    "full_nonS_class_group_proved_odd": false,
+    "transferred_degree45_images": 589,
+    "all_rational_primes_labelled": 306,
+    "good_primes_strict_dimension_reduced": 305,
+    "good_primes_strict_component_forced_zero": 34,
+    "alternate_quartics_with_explicit_generic_inverse": 3,
+    "small_alternate_heights": [
+      2362,
+      4008
+    ],
+    "reciprocal_norm_equations_remaining": 2,
+    "reciprocal_discriminant_norms": [
+      262144,
+      32768
+    ],
+    "primitive_ternary_discriminant": 1,
+    "primitive_ternary_original_norm_witness": false,
+    "intended_CTP_value": null,
+    "arithmetic_replays": [
+      "divisor-index-one",
+      "exact-unit-products",
+      "good-prime-bounds",
+      "good-prime-labels",
+      "six-primitive-conic",
+      "six-reversed",
+      "two-alternate-covers",
+      "two-minimized-alternates",
+      "two-orbit-norm",
+      "two-transfer-coordinates",
+      "two-unit-characters",
+      "two-unit-divisors"
+    ],
+    "public_magma_runs": [
+      {
+        "input": "root/magma-brave/two-integral-three.m",
+        "input_sha256": "73c91a709efb75ba520585a0c0f31aab39221e94455c0ccd740ba85c52757d58",
+        "output": "root/magma-brave/two-integral-three.txt",
+        "output_sha256": "54103496833f6bb81aeceff2dd4a24c80ea7e44fc612e490795f291d94af532d",
+        "seed": 2498594691,
+        "status": "The Bound=2 and DenominatorBound=6 batch timed out at 299.3 s on its first integral model. Neither of the other two inputs was reached.",
+        "completed_masks": []
+      },
+      {
+        "input": "c/ratio6/ct-conics/oriented/reversed/oriented_principal.m",
+        "input_sha256": "61d2427013b51ed5c79ba13a64d81362458fc8a0675f5608ba919aeb9513655a",
+        "output": "root/magma-brave/six-oriented-principal.txt",
+        "output_sha256": "cc81a01686758bb522796e3138cf2b7eeeb1b8311e44a3c005f03bb8327da9bf",
+        "seed": 1779661183,
+        "status": "Magma constructed the degree-30 field and four exact oriented ideals; no generator before 299.4 s timeout.",
+        "generator_returned": false
+      },
+      {
+        "input": "general/ratio2/matching-points/small-alternates/direct_8404992.m",
+        "input_sha256": "cde5e8d0a533011ad14448d99533a58821cb7e210f29af8ac32a85fd7fe244e6",
+        "output": "root/magma-brave/two-alt-8404992.txt",
+        "output_sha256": "23d55166e57f340576bc7109f08889d5e5f2eec09e0bb266a3215dc795036bf7",
+        "seed": 1779661542,
+        "status": "Known-point control returned both signed points; finite direct search on the changed degree-two model returned the empty set.",
+        "verified_control_points": 2,
+        "finite_target_points": 0,
+        "target_seconds": 2.19
+      },
+      {
+        "input": "general/ratio2/matching-points/small-alternates/direct_2277420.m",
+        "input_sha256": "716fe06c1a79c4295663e6adc3e13410b62dbdc2e20a8ffa252d1236228b12db",
+        "output": "root/magma-brave/two-alt-2277420.txt",
+        "output_sha256": "1ee5e776a469ba270b27bb7bca920cd7d628f06f7587925f89586c1e7b24d7b9",
+        "seed": 1779661545,
+        "status": "Known-point control returned both signed points; finite direct search on the changed degree-two model returned the empty set.",
+        "verified_control_points": 2,
+        "finite_target_points": 0,
+        "target_seconds": 2.08
+      },
+      {
+        "input": "c/ratio6/ct-conics/oriented/primitive/discriminant_one.m",
+        "input_sha256": "30afb9e7f7914663bcca4cb69a7d96ecc23621dd91c06658997c12a82067fb6a",
+        "output": "root/magma-brave/six-primitive.txt",
+        "output_sha256": "4410893efce3964537641190709926d0701b96ef55c1146b7d16aace8bb1c391",
+        "seed": 1779662255,
+        "status": "Confirmed Hessian determinant -2 and validated global model. HasRationalPoint exhausted memory after 92.3s; no point or norm coordinates.",
+        "point_returned": false,
+        "failed_allocation_MB": 3170.2
+      }
+    ]
+  },
+  "checkpoint_seventeen_reproduction_archive": {
+    "file": "reproduction/units-transfer-and-conics.tar.gz",
+    "sha256": "3af30c3ee42dc28b9cd9d2749517cd42593bf37b425a9e47fbae37a1b6e72fbd",
+    "members": 227,
+    "manifest": "reproduction/CHECKPOINT_SEVENTEEN_MANIFEST.json"
   }
 }

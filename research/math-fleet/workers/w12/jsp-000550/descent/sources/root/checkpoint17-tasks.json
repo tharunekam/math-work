@@ -1,0 +1,217 @@
+{
+  "six-reversed": {
+    "cwd": "c/ratio6/ct-conics/oriented",
+    "target": "reversed/receipt.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "390M",
+      "reversed/verify.gp"
+    ],
+    "manifests": [
+      [
+        "c/ratio6/ct-conics/oriented/reversed/REVERSED_SHA256SUMS",
+        "c/ratio6/ct-conics/oriented"
+      ]
+    ]
+  },
+  "two-unit-divisors": {
+    "cwd": "search2/ratio2-steinberg-arithmetic/projected-units",
+    "target": "divisor_rows.jsonl",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "145M",
+      "valuations.gp"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-steinberg-arithmetic/projected-units/UNITS_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/projected-units"
+      ]
+    ]
+  },
+  "two-unit-characters": {
+    "cwd": "search2/ratio2-steinberg-arithmetic/projected-units",
+    "target": "units.json",
+    "command": [
+      "@PYTHON",
+      "verify_units.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-steinberg-arithmetic/projected-units/UNITS_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/projected-units"
+      ]
+    ]
+  },
+  "two-alternate-covers": {
+    "cwd": "general/ratio2/matching-points/alternate-covers",
+    "target": "replay.json",
+    "command": [
+      "@PYTHON",
+      "verify.py",
+      "--gp",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "general/ratio2/matching-points/alternate-covers/ALTERNATE_COVERS_SHA256SUMS",
+        "general/ratio2/matching-points/alternate-covers"
+      ],
+      [
+        "general/ratio2/matching-points/INTEGRAL_QUARTICS_SHA256SUMS",
+        "general/ratio2/matching-points"
+      ],
+      [
+        "general/ratio2/matching-points/rulings/RULING_SHA256SUMS",
+        "general/ratio2/matching-points/rulings"
+      ]
+    ],
+    "extra": [
+      "general/ratio2/classes.gp",
+      "general/ratio2/pair.gp",
+      "general/ratio2/field36-work/halves.txt"
+    ]
+  },
+  "exact-unit-products": {
+    "cwd": "root/exact-s-units",
+    "target": "verified.json",
+    "command": [
+      "@PYTHON",
+      "verify_factored_units.py"
+    ],
+    "manifests": [
+      [
+        "root/exact-s-units/EXACT_UNITS_SHA256SUMS",
+        "root/exact-s-units"
+      ]
+    ],
+    "extra": [
+      "search2/ratio2-steinberg-arithmetic/verify.py",
+      "search2/ratio2-steinberg-arithmetic/split.jsonl"
+    ]
+  },
+  "divisor-index-one": {
+    "cwd": "root/exact-s-units",
+    "target": "index-verified.json",
+    "command": [
+      "@PYTHON",
+      "verify_index.py"
+    ],
+    "manifests": [
+      [
+        "root/exact-s-units/PRINCIPAL_INDEX_SHA256SUMS",
+        "root/exact-s-units"
+      ]
+    ]
+  },
+  "two-orbit-norm": {
+    "cwd": "search2/ratio2-steinberg-arithmetic/projected-transfer",
+    "target": "orbit.json",
+    "command": [
+      "@PYTHON",
+      "verify_orbit.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-steinberg-arithmetic/projected-transfer/TRANSFER_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/projected-transfer"
+      ]
+    ]
+  },
+  "two-transfer-coordinates": {
+    "cwd": "search2/ratio2-steinberg-arithmetic/projected-transfer",
+    "target": "reconstruction.txt",
+    "command": [
+      "@PYTHON",
+      "../../../root/replay_transfer_coordinates.py",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-steinberg-arithmetic/projected-transfer/TRANSFER_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/projected-transfer"
+      ]
+    ],
+    "extra": [
+      "root/replay_transfer_coordinates.py"
+    ]
+  },
+  "two-minimized-alternates": {
+    "cwd": "general/ratio2/matching-points/small-alternates",
+    "target": "replay.json",
+    "command": [
+      "@PYTHON",
+      "verify.py",
+      "--gp",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "general/ratio2/matching-points/small-alternates/SMALL_ALTERNATES_SHA256SUMS",
+        "general/ratio2/matching-points/small-alternates"
+      ],
+      [
+        "general/ratio2/matching-points/alternate-covers/ALTERNATE_COVERS_SHA256SUMS",
+        "general/ratio2/matching-points/alternate-covers"
+      ],
+      [
+        "general/ratio2/matching-points/INTEGRAL_QUARTICS_SHA256SUMS",
+        "general/ratio2/matching-points"
+      ]
+    ],
+    "extra": [
+      "general/ratio2/classes.gp",
+      "general/ratio2/pair.gp",
+      "general/ratio2/field36-work/halves.txt"
+    ]
+  },
+  "six-primitive-conic": {
+    "cwd": "c/ratio6/ct-conics/oriented",
+    "target": "primitive/receipt.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "175M",
+      "primitive/verify.gp"
+    ],
+    "manifests": [
+      [
+        "c/ratio6/ct-conics/oriented/primitive/PRIMITIVE_SHA256SUMS",
+        "c/ratio6/ct-conics/oriented"
+      ]
+    ]
+  },
+  "good-prime-bounds": {
+    "cwd": "root/good-prime-transfer",
+    "target": "verified.json",
+    "command": [
+      "@PYTHON",
+      "strict_test.py"
+    ],
+    "manifests": [
+      [
+        "root/good-prime-transfer/GOOD_PRIME_SHA256SUMS",
+        "root/good-prime-transfer"
+      ]
+    ]
+  },
+  "good-prime-labels": {
+    "cwd": "root/good-prime-transfer",
+    "target": "labels.jsonl",
+    "command": [
+      "@PYTHON",
+      "make_labels.py"
+    ],
+    "manifests": [
+      [
+        "root/good-prime-transfer/GOOD_PRIME_SHA256SUMS",
+        "root/good-prime-transfer"
+      ]
+    ]
+  }
+}

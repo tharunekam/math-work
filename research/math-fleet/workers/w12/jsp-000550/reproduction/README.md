@@ -178,3 +178,7 @@ Extract `compact-covers-and-oriented-norms.tar.gz` after the preceding twelve ar
 ## Checkpoint sixteen
 
 Extract the fourteenth archive, trace-ideal-relations-and-compatible-projections.tar.gz, over the retained earlier sources. All members and hashes appear in CHECKPOINT_SIXTEEN_MANIFEST.json.
+
+## Checkpoint seventeen
+
+The fifteenth archive, units-transfer-and-conics.tar.gz, contains the signed S-unit products, checked ideal matrix, norm images and exact conic models. See CHECKPOINT_SEVENTEEN_MANIFEST.json.

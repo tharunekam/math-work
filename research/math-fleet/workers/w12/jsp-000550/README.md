@@ -22,11 +22,11 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint sixteen](descent/CHECKPOINT_SIXTEEN_REVIEW.md) gives an exact compatibility theorem for common prime powers, an explicit quadratic transfer control and independently checked degree-36 ideal relations. The coefficient-two ruling and coefficient-six norm reductions have their exact current scope in the review. The lane now has 31 kernel-checked research sources. Five full length-five cases and arbitrary lengths remain unresolved. No complete Justin submission, acceptance or upstream solution merge is recorded.
+[Checkpoint seventeen](descent/CHECKPOINT_SEVENTEEN_REVIEW.md) supplies all 19 projected S-unit basis classes in the degree-36 descent, an exact index-one ideal relation lattice, transfer of 589 elements, and the local vanishing of the unknown strict component at 34 good primes. Three explicit alternate genus-one models and two reduced norm equations are verified. There are 32 kernel-checked Lean research sources. The original prize conjecture and five full length-five ratios remain open; no original-solution PR, acceptance or upstream merge.
 
 ## Checked results retained
 
-The packet retains 31 kernel-checked Lean sources. In particular,
+The packet retains 32 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -51,7 +51,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The fourteen archives in [reproduction](reproduction/) preserve the successive
+The fifteen archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact
