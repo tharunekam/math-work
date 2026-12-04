@@ -4,13 +4,15 @@
   "root_proved": false,
   "official_checker_accepted": false,
   "compiler_verified": false,
-  "reason": "W18Counting has nine locally kernel-verified lemmas. Updated Extension, Bridge, Defect, and Sidon snapshots are unverified candidates. A branch-scoped fresh-runtime workflow has been prepared to compile the exact manifest; no workflow result or root proof is yet claimed.",
+  "reason": "Independent pinned-runtime CI reproduced the verified Counting module and its exact olean hash. Other modules failed their first check and remain unverified; the next snapshot fixes those diagnostics and adds Regularity/AllOrders. Root theorem unproved.",
   "helper_files": {
     "W18Counting.lean": "6c5276fe3bf584e8e946e8f1040426219fe0fe7047cc68c92e540614ea4d257d",
-    "W18Extension.lean": "1a7a02353f9093fc86e35a0ec9a351f91b4e5a3310ff0111838475bc4d4f402b",
-    "W18Bridge.lean": "ade82e2f668e40710aa1fa4957fa796fa8221d304924310d3c9267a96c19f5da",
-    "W18Defect.lean": "afe92de94794a135c30e99840ec28355ebe06518c9328426d85178a0ecd8adca",
-    "W18Sidon.lean": "86a91330792e19e6be7137ee8bf920bb6ba77e8f0fafd28cdda051f98d440ee6"
+    "W18Regularity.lean": "79a6a1e10d124d22781e142614e58dc08c1207291d7f36e2b14553850b2e8ec6",
+    "W18Extension.lean": "4697f0bced0515bb7ef87e68356060083bfac89201374f0783214b025dcaeafa",
+    "W18Bridge.lean": "7beed18ab122760e1749e94649287f8f5065152090dabf8922cffcd2ab7d1c29",
+    "W18Defect.lean": "0691f4ff6050bf008f393905a9917a46f86002db40f6516db080796272b74ef1",
+    "W18Sidon.lean": "84f528acd77eaf5b6eba8d2931a996f9905ad08dce929878c7f4121bcdae2e04",
+    "W18AllOrders.lean": "470f2feb5eaec89c05d07e7a3be29f3a006018de7794917a18480c861cb300a9"
   },
   "raw_audit_sha256": "856304395a26bba9ee79c228201853b8587f78a8a91466777cfed3c97c1343ac",
   "verified_helpers": {
@@ -23,14 +25,16 @@
         "propext",
         "Classical.choice",
         "Quot.sound"
-      ]
+      ],
+      "independent_ci_receipt": "verification/ci-run1-helper-receipt.json"
     }
   },
-  "updated_at_utc": "2026-12-04T06:38:16.514410+00:00",
+  "updated_at_utc": "2026-12-04T06:44:31.826133+00:00",
   "remote_verification": {
     "workflow": ".github/workflows/w18-erdos552-helper-check.yml",
-    "status": "PREPARED",
-    "scope": "research helper modules only",
+    "latest_completed_run": "https://github.com/tharunekam/math-work/actions/runs/47282905359",
+    "status": "FAILED_WITH_PARTIAL_VERIFICATION",
+    "next_snapshot": "compiler fixes and two new supporting modules",
     "root_proved": false
   }
 }

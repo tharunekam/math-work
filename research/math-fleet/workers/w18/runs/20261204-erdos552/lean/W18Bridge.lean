@@ -87,7 +87,8 @@ theorem graphRamsey_le_iff_ramseyAt {α β : Type*} [Fintype α] [Fintype β]
   constructor
   · intro h
     exact ramseyAt_mono (Nat.sInf_mem hfinite) h
-  · exact Nat.sInf_le
+  · intro h
+    exact Nat.sInf_le (s := {M | RamseyAt F H M}) h
 
 /-- An elementary finite Ramsey bound, derived from the minimum-degree Moore
 bound rather than assuming finiteness of the defining set. -/
@@ -101,7 +102,7 @@ theorem c4_star_ramseyAt (n : ℕ) :
   by_contra hstar
   have hdeg := (not_compl_star_isContained_iff G n).mp hstar
   simp only [Fintype.card_fin] at hdeg
-  letI : Nonempty (Fin (2 * n + 2)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n + 2)) := ⟨⟨0, by omega⟩⟩
   have hmoore := W18Counting.min_degree_moore_bound G hC4 (n + 2)
     (fun v => by have := hdeg v; omega)
   simp only [Fintype.card_fin] at hmoore
@@ -169,7 +170,7 @@ theorem lt_c4_star_ramsey_of_finite_witness {V : Type*} [Fintype V]
   · intro v
     have h := hdeg (e.symm v)
     have heq : H.degree v = G.degree (e.symm v) := by
-      simpa using e.degree_eq (e.symm v)
+      exact (e.symm.degree_eq v).symm
     simpa only [heq] using h
 
 /-- Every proposed strict lower bound has such a graph witness as well. -/
@@ -198,8 +199,12 @@ end W18Bridge
 #print axioms W18Bridge.star_isContained_iff_exists_degree
 #print axioms W18Bridge.compl_star_isContained_iff
 #print axioms W18Bridge.not_compl_star_isContained_iff
+#print axioms W18Bridge.ramseyAt_mono
+#print axioms W18Bridge.graphRamsey_le_iff_ramseyAt
 #print axioms W18Bridge.c4_star_ramseyAt
+#print axioms W18Bridge.c4_star_ramsey_le_two_mul_add_two
 #print axioms W18Bridge.c4_star_ramsey_le_iff
+#print axioms W18Bridge.lt_c4_star_ramsey_of_witness
 #print axioms W18Bridge.lt_c4_star_ramsey_of_min_degree
 #print axioms W18Bridge.lt_c4_star_ramsey_of_finite_witness
 #print axioms W18Bridge.lt_c4_star_ramsey_iff_witness

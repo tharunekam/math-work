@@ -213,7 +213,10 @@ end UniformFamily
 
 end W18Sidon
 
+#print axioms W18Sidon.sumGraph_adj
+#print axioms W18Sidon.sumGraph_common_neighbor_unique
 #print axioms W18Sidon.sumGraph_c4_free
+#print axioms W18Sidon.neighborFinset_sumGraph
 #print axioms W18Sidon.degree_sumGraph
 #print axioms W18Sidon.card_pred_le_degree
 #print axioms W18Sidon.lt_c4_star_ramsey_of_sidon

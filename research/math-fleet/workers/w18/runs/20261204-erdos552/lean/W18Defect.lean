@@ -13,15 +13,14 @@ open Finset Matrix SimpleGraph
 
 namespace W18Defect
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 
 /-- Distinct vertices are joined when they have no common neighbor in `G`. -/
 def defectGraph (G : SimpleGraph V) : SimpleGraph V where
   Adj v w := v ≠ w ∧ G.commonNeighbors v w = ∅
-  symm := by
-    intro v w h
+  symm.symm v w h := by
     exact ⟨h.1.symm, by simpa only [SimpleGraph.commonNeighbors_symm] using h.2⟩
-  loopless := by intro v h; exact h.1 rfl
+  loopless.irrefl v h := h.1 rfl
 
 noncomputable instance defectDecidable (G : SimpleGraph V) :
     DecidableRel (defectGraph G).Adj := Classical.decRel _
@@ -40,6 +39,8 @@ theorem square_entry (v w : V) :
   rw [hset]
   simp
 
+variable [DecidableEq V]
+
 /-- The exact adjacency-matrix identity; codegrees at most one are the only graph hypothesis. -/
 theorem square_add_defect
     (hcodeg : ∀ v w : V, v ≠ w → Fintype.card (G.commonNeighbors v w) ≤ 1) :
@@ -49,15 +50,13 @@ theorem square_add_defect
   ext v w
   by_cases hvw : v = w
   · subst w
-    simp [SimpleGraph.adjMatrix_mul_self_apply_self]
+    rw [Matrix.add_apply, SimpleGraph.adjMatrix_mul_self_apply_self]
+    simp
   · have hsmall := hcodeg v w hvw
     rw [Matrix.add_apply, square_entry, Matrix.add_apply, Matrix.diagonal_apply_ne _ hvw]
     simp only [Matrix.of_apply, zero_add, SimpleGraph.adjMatrix_apply]
     by_cases hempty : G.commonNeighbors v w = ∅
-    · have hc : Fintype.card (G.commonNeighbors v w) = 0 := by
-        rw [← Set.toFinset_card, hempty]
-        simp
-      simp [defectGraph, hvw, hempty, hc]
+    · simp [defectGraph, hvw, hempty]
     · have hcpos : 0 < Fintype.card (G.commonNeighbors v w) := by
         rw [← Set.toFinset_card, Finset.card_pos]
         simpa using (Set.nonempty_iff_ne_empty.mpr hempty)
@@ -156,7 +155,10 @@ theorem regular_commute
   have hdiag : Matrix.diagonal (fun v => (G.degree v : ℤ) - 1) =
       ((d : ℤ) - 1) • (1 : Matrix V V ℤ) := by
     ext v w
-    by_cases h : v = w <;> simp [h, hregular]
+    by_cases h : v = w
+    · subst w
+      simp [hregular v]
+    · simp [h]
   have he : E = ((d : ℤ) - 1) • (1 : Matrix V V ℤ) + J - A * A := by
     have hi := square_add_defect G hcodeg
     rw [hdiag] at hi
@@ -164,7 +166,7 @@ theorem regular_commute
     exact eq_sub_of_add_eq' hi
   have haj : A * J = J * A := by
     ext v w
-    simp [A, J, hregular]
+    simp [A, J, hregular v, hregular w]
   change A * E = E * A
   rw [he]
   simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul,
