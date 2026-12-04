@@ -1,0 +1,1 @@
+The Lean files in positive/, counting/, lifting/ and periods/ are development candidates under verification in Lean 4.33.1. No whole-problem submission is ready. Separate result logs accompany verified sources as available.
