@@ -844,7 +844,7 @@ lemma opposite_invol (v : Cube n) (i j : Fin n) :
   · have hcomm :
         flipCube (flipCube (flipCube v i) j) i =
           flipCube (flipCube (flipCube v i) i) j :=
-      OMA.R_Erdos86_erdos_86_R2.flip_comm (flipCube v i) hij.symm
+      OMA.R_Erdos86_erdos_86_R2.flip_comm (flipCube v i) (Ne.symm hij)
     have hi : flipCube (flipCube v i) i = v :=
       OMA.R_Erdos86_erdos_86_R2.flip_invol v i
     have hj : flipCube (flipCube v j) j = v :=
