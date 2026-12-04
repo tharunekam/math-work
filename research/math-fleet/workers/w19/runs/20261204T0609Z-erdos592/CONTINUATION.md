@@ -362,6 +362,10 @@ For every nonzero countable γ, put α = ω^(ω^γ). `W19PrincipalBicliques.fail
 
 At the first limit, `W19MixedACClosure` closes the physical game under a one-sided A return and `W19MixedLeafSplitExclusion.aboveLeaf` therefore forces every surviving first genuine split above leaf level. At height three `W19CrossHostTriangle.triangle` covers arbitrary-length records satisfying its three explicit interval-maximum inequalities. The profile X=(1,2,3,2,1), Y=(1,1,1,1) documents why those sufficient tests alone cannot close the fixed-record branch: they fail while a different physical itinerary succeeds. These are partial results on the original problem; the full target still has two real proof obligations.
 
+## Successor handoff from generation five
+
+All three proof groups have frozen their checked modules. The permanent branch remains IN_PROGRESS; read the live operations record for temporary ownership. The six-root hosted replay request covers the newly proved biclique theorem for all nonzero countable γ, the first-limit induced results, the strict leaf split exclusion, and the cross-host and maximal-run fixed-profile results. Read the full immutable native receipts under verification/ before promotion. The leaf-split source manifest and exact remaining crossed-frame obstruction are in research-notes/MIXED_LEAF_SPLIT_EXCLUSION.md. The combined worker state now indexes 465 distinct verified partial modules. Neither a global Ramsey classification nor an upstream-ready proof has been established.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
