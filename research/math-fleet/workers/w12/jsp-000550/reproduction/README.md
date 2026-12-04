@@ -174,3 +174,7 @@ on finite searches. The original problem remains open.
 ## Checkpoint fifteen
 
 Extract `compact-covers-and-oriented-norms.tar.gz` after the preceding twelve archives. `CHECKPOINT_FIFTEEN_MANIFEST.json` lists all members. Six actual root CAS/Python replays, exact mathematical reviews, and two successful Lean receipts are preserved. The direct pair and reciprocal Magma timeouts are recorded as a failed discovery attempt.
+
+## Checkpoint sixteen
+
+Extract the fourteenth archive, trace-ideal-relations-and-compatible-projections.tar.gz, over the retained earlier sources. All members and hashes appear in CHECKPOINT_SIXTEEN_MANIFEST.json.

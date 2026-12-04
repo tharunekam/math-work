@@ -22,25 +22,11 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint fifteen](descent/CHECKPOINT_FIFTEEN_REVIEW.md) supplies three
-compact coefficient-two quartics, a small elliptic search model and three
-exact positive search controls. All three points belong to the known
-subgroup. The unrestricted rank upper bound and missing points remain open.
-
-Two explicit coefficient-six norm changes reduce the missing conic point
-to fourteen locally soluble reciprocal factors, with a complete exact
-formula recovering the original coordinates from witnesses. The witnesses
-are not all known, and the intended pairing is unresolved. At length five,
-108 projected-site certificates imply large excess prime contributions
-without an original contradiction. The preceding complete matching pairing
-is zero. The complete coefficients 4/3 and 3 and prior root exclusions
-remain intact. Five full length-five cases and arbitrary lengths are open.
-
-Kernel-checked research files: 30. New successfully checked files: ExactPairingJacobi, DoubleProjection. No complete Justin submission, acceptance, award or original-solution merge.
+[Checkpoint sixteen](descent/CHECKPOINT_SIXTEEN_REVIEW.md) gives an exact compatibility theorem for common prime powers, an explicit quadratic transfer control and independently checked degree-36 ideal relations. The coefficient-two ruling and coefficient-six norm reductions have their exact current scope in the review. The lane now has 31 kernel-checked research sources. Five full length-five cases and arbitrary lengths remain unresolved. No complete Justin submission, acceptance or upstream solution merge is recorded.
 
 ## Checked results retained
 
-The packet retains 30 kernel-checked Lean sources. In particular,
+The packet retains 31 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -65,7 +51,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The thirteen archives in [reproduction](reproduction/) preserve the successive
+The fourteen archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact

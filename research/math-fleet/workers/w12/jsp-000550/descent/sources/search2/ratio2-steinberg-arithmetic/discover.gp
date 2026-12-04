@@ -1,0 +1,21 @@
+read("field.gp");
+setrand(677509);
+S=[2,3,5,509];prs=concat(vector(4,i,idealprimedec(nf,S[i])));emb=matconcat(vector(36,j,Col(nfeltembed(nf,matid(36)[,j]))));prprod=prod(i=1,primepi(3000),prime(i));
+stripS(n)={if(!n,return(0));for(j=1,4,n/=S[j]^valuation(n,S[j]));return(n);}
+sm(n)={if(!n,return(0));while(n>1,my(z=gcd(n,prprod));if(z==1,return(0));n/=z);return(1);}
+trial(tr)={
+ my(I=matid(36),cnt=0,knt=0);
+ for(i=1,7,my(P=prs[1+random(#prs)],e=1+random(3));I=idealmul(nf,I,idealpow(nf,P,e)));
+ my(ni=idealnorm(nf,I),ee=emb*I,wt=vector(18,i,exp((random(101)-50)/20.)),gr=2*real(conj(ee)~*matdiagonal(wt)*ee),rr=I*qflllgram(gr),be=emb*rr);
+ for(i=1,30,
+  for(j=0,i-1,
+   forstep(sg=1,if(j,3,1),2,
+    my(sign=sg-2,vec=if(j,rr[,i]+sign*rr[,j],rr[,i]),ev=if(j,be[,i]+sign*be[,j],be[,i]),n=round(abs(vecprod(ev))^2/ni),sf=stripS(n));
+    cnt++;
+    if(sf && (sf<10^17||sm(sf)),my(ex=nfeltnorm(nf,vec));if(ex!=ni*n,error("norm"));knt++;print([Vec(vec),ex]));
+   );
+  );
+ );
+ return(knt);
+}
+for(tr=1,48,trial(tr));

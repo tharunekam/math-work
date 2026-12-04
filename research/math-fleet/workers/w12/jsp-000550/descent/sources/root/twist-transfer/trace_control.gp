@@ -1,0 +1,18 @@
+d40=dat6[2];d43=dat6[3];e40=d40[5];e43=d43[5];chi43=d43[2]/d40[2];
+if(nfeltissquare(pairnf,chi43)||!nfeltissquare(pairnf,chi43/pushRoot(3)),error("wrong nontrivial character"));
+tz=varhigher("sqrtchi",x);quad=tz^2-chi43;z=Mod(tz,quad);
+conjug43(v)=subst(lift(v),tz,-z);
+targ=d43[1];ord43=d43[4];lifted=onNext(d40,targ,z*ord43);conjpt=onNext(d40,targ,-z*ord43);
+if(apply(conjug43,lifted)!=conjpt||offNext(d40,lifted)!=targ||lifted==conjpt,error("unverified conjugation"));
+bpoint=torNext(d40);if(elladd(e40,lifted,conjpt)!=bpoint,error("trace"));
+anti=ellsub(e40,lifted,conjpt);if(#anti!=2||apply(conjug43,anti)!=ellneg(e40,anti),error("anti-invariant difference"));
+if(ellmul(e40,lifted,2)!=elladd(e40,bpoint,anti),error("half of plus-minus"));
+scl=e43.c6*e40.c4/(e43.c4*e40.c6);if(!nfeltissquare(pairnf,scl/chi43)||scl^2!=e43.c4/e40.c4||scl^3!=e43.c6/e40.c6,error("twist isomorphism"));
+sroot=nfroots(pairnf,x^2-scl/chi43)[1]*z;
+to43(V)=[lift((V[1]+e40.a2/3)*scl-e43.a2/3),lift(V[2]*sroot^3)];
+araw=to43(anti);if(poldegree(araw[1],tz)>0||poldegree(araw[2],tz)>0,error("does not descend"));
+a43=apply(qv->polcoef(qv,0,tz),araw);if(!ellisoncurve(e43,a43),error("rational twist point"));
+bb43=torNext(d43);if(a43!=bb43&&a43!=ellneg(e43,bb43),error("unexpected opposite branch relation"));
+sg43=if(a43==bb43,1,-1);
+print("QUADRATIC TRACE CONTROL ",[targ,poldegree(pairpoly),poldegree(quad,tz),sg43]);
+print("VERIFIED Tr(R)=B40, 2R=B40+A, A maps to signed B43; R is not fixed");

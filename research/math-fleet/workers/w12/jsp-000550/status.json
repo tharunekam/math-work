@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "0a9c3a0cac2abcecba1231c4525b2272e81c27d0",
+  "checkpoint_parent": "6ad0371cb148fed737ecb9212e0fc2c1b6aef0f1",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -40,7 +40,8 @@
     "lean/FourThirdsIntegralLift.lean",
     "lean/TwoPrimePowerObstruction.lean",
     "lean/ExactPairingJacobi.lean",
-    "lean/DoubleProjection.lean"
+    "lean/DoubleProjection.lean",
+    "lean/CompatibleProjection.lean"
   ],
   "kernel_checked_original_statement_subcase": {
     "length": 5,
@@ -120,7 +121,7 @@
   },
   "remaining_gap": "Original open. Five full length-five ratios and arbitrary lengths remain unresolved. Coefficient2 has exact compact covers and three known-subgroup search controls but no missing independent point or unrestricted rank upper bound. Coefficient6 has two exact norm substitutions and fourteen locally soluble reciprocal equations but no complete set of witnesses or intended pairing value. Projected-prime restrictions do not contradict original equality.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T08:07:19.692335+00:00",
+  "saved_at_utc": "2026-12-04T08:24:54.113494+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -1333,5 +1334,94 @@
     "sha256": "a4dba696071f352f48274120a987929672dfa8682bc97f6e5d134de36acd2e1a",
     "members": 154,
     "manifest": "reproduction/CHECKPOINT_FIFTEEN_MANIFEST.json"
+  },
+  "checkpoint_sixteen": {
+    "research_review": "descent/CHECKPOINT_SIXTEEN_REVIEW.md",
+    "prime_power_diamond_iff": true,
+    "independent_finite_controls": {
+      "windows": 52479,
+      "prime_power_tests": 1836765,
+      "projection_only_rejected": 193087,
+      "unique_site_false_positives": 126053,
+      "examples": {
+        "odd_length5": {
+          "n": 0,
+          "m": 5,
+          "k": 5,
+          "l": 5,
+          "p": 3,
+          "q": 9,
+          "common": 60,
+          "projected": 2520
+        },
+        "two_length5": {
+          "n": 0,
+          "m": 12,
+          "k": 5,
+          "l": 5,
+          "p": 2,
+          "q": 16,
+          "common": 60,
+          "projected": 55440
+        }
+      }
+    },
+    "arithmetic_replays": [
+      "dyadic",
+      "s-analytic",
+      "s-graph",
+      "s-norms",
+      "s-orbit-label",
+      "s-orbits",
+      "s-prime-data",
+      "s-principals",
+      "s-split",
+      "s-valuation",
+      "two-rulings"
+    ],
+    "trace_of_quadratic_point": "B40",
+    "anti_invariant_twist_image": "-B43",
+    "known_trace_class": "b",
+    "h40_or_c_selmer_corestriction_proved": false,
+    "intended_pairing": null,
+    "degree36_principals": 436,
+    "projected_valuation_rank": 432,
+    "remaining_new_S_unit": false,
+    "brave_runs": [
+      {
+        "input": "c/ratio6/ct-conics/direct-pair/pairing.m",
+        "input_sha256": "1cf6650f9269d1a113adfd56b5ff5f30199ffb78d4cfd528ad6f809d637df3d7",
+        "output": "root/magma-brave/six-direct-repeat.txt",
+        "output_sha256": "06ec03e249cdaa9eb61a35792771d33d6e796c2ff5b0fa451f9b8b536263daf0",
+        "seed": 2498595787,
+        "status": "The editor retained the previous program. This repeated direct pairing run timed out at 299.5 s and was server-truncated. Not counted as new arithmetic or as a quartic search.",
+        "pairing_value": null
+      },
+      {
+        "input": "general/ratio2/matching-points/point_search_8404992.m",
+        "input_sha256": "90d0cd29dc814cef1ae6e7e47927f2218d1d431b63f0dd61beb64980b86cf6fa",
+        "output": "root/magma-brave/two-integral-minimise.txt",
+        "output_sha256": "790176bb031a554fa206b3050b7ec479ba279f4dcd12946ddf95ccc774d4daec",
+        "seed": 1779659923,
+        "status": "Copied input and verified the entire program in a fresh tab. Confirmed integral cover, timed out at 299.4 s during unconditional minimisation. No minimal model or search result.",
+        "point_count": null
+      },
+      {
+        "input": "root/magma-brave/two-integral-direct.m",
+        "input_sha256": "598100f9ed8feaadfaf7bfd2532f41a5ba779478ac138e309499b1101438c939",
+        "output": "root/magma-brave/two-integral-direct.txt",
+        "output_sha256": "2fb69cbe4689e1b02f6dd3de05da31e1b78a2db8442efa04e0bd4bb4900a12fa",
+        "seed": 1779660795,
+        "status": "Bypassed minimisation, enabled GRH only for discovery, and searched at Bound=1,DenominatorBound=2,NPrimes=40. Magma returned an empty set in this finite calculation. No global nonexistence or rank conclusion.",
+        "bounded_points_returned": 0
+      }
+    ],
+    "ruling_choices": 93
+  },
+  "checkpoint_sixteen_reproduction_archive": {
+    "file": "reproduction/trace-ideal-relations-and-compatible-projections.tar.gz",
+    "sha256": "23726b3f02e363f3b326b59a9d01863d6bff4680fe330ccea68eb41ded9aee45",
+    "members": 169,
+    "manifest": "reproduction/CHECKPOINT_SIXTEEN_MANIFEST.json"
   }
 }
