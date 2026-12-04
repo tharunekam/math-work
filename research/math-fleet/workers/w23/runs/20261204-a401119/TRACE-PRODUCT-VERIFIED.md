@@ -1,0 +1,3 @@
+# An exact global criterion for differential uniformity four or less
+
+Run 47324862190 passed all 53 guards. For each positive n and each exponent d, let P_0=0, P_1=1, P_(d+2)=P_(d+1)+uP_d. Then (x+1)^d+x^d=P_d(x²+x). Each trace-zero u has precisely two preimages. Form the monic product over all such u of (Y−P_d(u)). The upstream definition diffUnif n d≤4 is equivalent to that product dividing (Y^(2^n)−Y)^2 over GF(2^n). This is exact for every n>0, including nonpermutation exponents. Counting the d for which the divisibility holds remains necessary for the upstream root. Kernel receipt and full log are attached.
