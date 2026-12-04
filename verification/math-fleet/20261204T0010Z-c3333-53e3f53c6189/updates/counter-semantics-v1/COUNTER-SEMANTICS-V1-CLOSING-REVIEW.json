@@ -1,0 +1,114 @@
+{
+  "kind": "independent_prelaunch_closing_review",
+  "closing_review_passed": true,
+  "packet": "hosted-lean-counter-semantics-v1",
+  "packet_manifest_sha256": "6dbc73059cc4c8d729509a1d12ffd07dd01794869354131ccbe125af35866e5d",
+  "source_manifest_sha256": {
+    "c3333-counter-block-semantics-v1": "e1c1811bd9b2445171bfec82259fcf204192c648a1209218dd6af21be4e66319",
+    "c3333-counter-composition-v1": "b429f0719ccecdaac0cf4613cfe4b29e7455afecd0795853c07febe741c5c0ae"
+  },
+  "files_including_manifest": 28,
+  "bytes_including_manifest": 240580,
+  "runtime": {
+    "MANIFEST.json": {
+      "path": "hosted-lean-counter-semantics-v1/MANIFEST.json",
+      "bytes": 4590,
+      "sha256": "6dbc73059cc4c8d729509a1d12ffd07dd01794869354131ccbe125af35866e5d"
+    },
+    "helper-request.json": {
+      "path": "hosted-lean-counter-semantics-v1/helper-request.json",
+      "bytes": 17197,
+      "sha256": "c5bdf45191d5a5ec9846056f21474fa8c87e3eed596ec7826f566422b30accab"
+    },
+    "run_hosted.py": {
+      "path": "hosted-lean-counter-semantics-v1/run_hosted.py",
+      "bytes": 32714,
+      "sha256": "928323f5dfa7112c071a2369650dc2015d1e189b856ac77a8f1322457a4d45f5"
+    },
+    "run_hosted.sh": {
+      "path": "hosted-lean-counter-semantics-v1/run_hosted.sh",
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    "replay.yml": {
+      "path": "hosted-lean-counter-semantics-v1/replay.yml",
+      "bytes": 11460,
+      "sha256": "131f9e49a0293bf471bbbd3f1fb4fced345025c626e4f21e36f6e692277d44d9"
+    }
+  },
+  "launch_builder": {
+    "path": "prepare_counter_semantics_launch.py",
+    "bytes": 7317,
+    "sha256": "b84d16b30d01f900e35035e3c03e03196593c2e57fba629bbdb89d0074a20d94",
+    "source_review_passed": true,
+    "corrected_predecessor_sha256": "cd48a5b76442a593c2720c750f3a1d4302cca2543522e1f5771ecd5f5da5a8fa",
+    "executed_in_this_review": false
+  },
+  "result_builder": {
+    "path": "prepare_counter_semantics_completed_results.py",
+    "bytes": 17678,
+    "sha256": "aa5766f0cecf1516299a18410cb9c77960962e6ba09dd381033f7d47f84c9176",
+    "author_role": "Closing reviewer authored the result profile. The assembler independently read its changes from the previous profile.",
+    "result_assembly_executed": false
+  },
+  "verified_predecessor": {
+    "run_id": 47304161629,
+    "head": "e75015356fee368b1ab5fd474b97ac9a81eadd8b",
+    "receipt_sha256": "83be5ede019f163d33d2c886ac984d0e5319d69a4881d17490f48d36f07a7628",
+    "integrity_sha256": "c5221047faa8ac806054a82f098046b48344730a4aad9ba22ff31a665f3632c6",
+    "exact_dependency_modules": 8,
+    "reports": 66,
+    "recovery_gates": 23
+  },
+  "new_declarations": [
+    "Packing35.CounterBlockSemanticsReview.area_word",
+    "Packing35.CounterBlockSemanticsReview.area_block_iff",
+    "Packing35.CounterBlockSemanticsReview.axis_word",
+    "Packing35.CounterBlockSemanticsReview.axis_block_iff",
+    "Packing35.CounterFamilyCompositionReview.extendFamily_correct"
+  ],
+  "strict_requirements": {
+    "modules": 10,
+    "allowed_axiom_reports": 71,
+    "complete_all_module_audit": true,
+    "new_module_caps_seconds": [
+      300,
+      300
+    ],
+    "source_seconds": 1320,
+    "audit_seconds": 180,
+    "memory": "6g",
+    "cpus": 2
+  },
+  "scope": {
+    "generated_block_equivalence_templates": [
+      "area",
+      "axis"
+    ],
+    "area_boundary_predicate": "sum % 5 = 1",
+    "axis_boundary_predicate": "sum = 25",
+    "equivalence_requires_gate_satisfaction_on_fixed_assignment": true,
+    "abstract_family_composition_requires_block_extensions_and_support": true,
+    "concrete_saved_CNF_equalities": 0,
+    "concrete_lean_family_instances": 0
+  },
+  "checks": {
+    "command": "python3 -B hosted-lean-counter-semantics-v1/review/static_check.py --check-manifest",
+    "single_invocation": true,
+    "exit_code": 0,
+    "groups": {
+      "source_syntax_reference_bytes_and_accepted_runtime_manifest": "PASS",
+      "accepted_templates_8_66_exact_source_ledger_artifact_and_23_recovery_gates": "PASS",
+      "frozen_new_sources_and_71_declarations_ordinal_weights_and_conditional_family_scope": "PASS",
+      "full_runtime_structure_offline_shell_caps_original_authentication_and_axiom_gate": "PASS",
+      "dedicated_owned_branch_workflow_16_paths_and_failure_receipt_emission": "PASS"
+    }
+  },
+  "runtime_review": "Direct comparison with the accepted 8/66 driver restricts edits to hashes, imports, caps, counts, request identity and descriptions. The workflow delta introduces the dedicated branch-scoped workflow, group and 16 trigger paths. The compilation, strict audit, shell and failure receipt handling are preserved.",
+  "launch_review": "The source loop retains the corrected source_folder variable. Five closing fields and both new sources are validated before temporary staging. Only dedicated text paths and the new workflow are staged. Remote collision checking remains at publication.",
+  "new_hosted_result_observed": false,
+  "kernel_compiled_new_modules_in_review": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

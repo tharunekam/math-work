@@ -1,0 +1,75 @@
+--- hosted-lean-counter-templates-v1/replay.yml
++++ hosted-lean-counter-semantics-v1/replay.yml
+@@ -1,27 +1,29 @@
+-name: C3333 counter template arithmetic
++name: C3333 counter block semantics
+ on:
+   push:
+     branches:
+       - verification/math-fleet/20261204-c3333-53e3f53c6189
+     paths:
+-      - .github/workflows/c3333-counter-templates.yml
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/run_hosted.py
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/run_hosted.sh
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/helper-request.json
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/derived/Geometry35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/derived/Sinz35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/derived/Encoding35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/derived/CounterGates35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/derived/SignedGateAssembly35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/derived/CounterLedgerConservation35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/derived/CounterTemplateInstances35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/derived/CounterTerminals35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/reference/pinned-statement.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1/reference/lake-manifest.json
++      - .github/workflows/c3333-counter-semantics.yml
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/run_hosted.py
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/run_hosted.sh
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/helper-request.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/Geometry35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/Sinz35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/Encoding35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/CounterGates35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/SignedGateAssembly35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/CounterLedgerConservation35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/CounterTemplateInstances35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/CounterTerminals35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/CounterBlockSemantics35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/derived/CounterFamilyComposition35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/reference/pinned-statement.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1/reference/lake-manifest.json
+ permissions:
+   contents: read
+ concurrency:
+-  group: c3333-counter-templates-53e3f53c6189
++  group: c3333-counter-semantics-53e3f53c6189
+   cancel-in-progress: false
+ jobs:
+   helpers:
+@@ -29,7 +31,7 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 80
+     env:
+-      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1
++      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1
+       GIT_OPTIONAL_LOCKS: '0'
+       GIT_TERMINAL_PROMPT: '0'
+       MATHLIB_NO_CACHE_ON_UPDATE: '1'
+@@ -49,7 +51,7 @@
+           path: evidence
+           fetch-depth: 1
+           persist-credentials: false
+-          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-templates-v1
++          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-counter-semantics-v1
+       - name: Read the original three dependencies at the frozen source commit
+         timeout-minutes: 3
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -218,7 +220,7 @@
+         timeout-minutes: 5
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: c3333-counter-templates-${{ github.sha }}-${{ github.run_attempt }}
++          name: c3333-counter-semantics-${{ github.sha }}-${{ github.run_attempt }}
+           path: results/
+           if-no-files-found: error
+           compression-level: 6
