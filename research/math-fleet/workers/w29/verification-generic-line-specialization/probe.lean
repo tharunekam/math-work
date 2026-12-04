@@ -477,7 +477,7 @@ theorem exists_away_genericLine_absolutelyIrreducible
       apply MvPolynomial.algHom_ext
       intro i
       simpa only [AlgHom.comp_apply, lamS, MvPolynomial.aeval_X,
-        Polynomial.coe_mapAlgHom] using hΛF i
+        Polynomial.coe_mapAlgHom, AlgHom.toRingHom_eq_coe] using hΛF i
     exact congrArg AlgHom.toRingHom h
   have hRF : RS.map φS.toRingHom =
       Bivariate.equivMvPolynomial F

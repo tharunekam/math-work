@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T22:32:33.594Z",
+  "updated_at": "2026-12-04T22:33:16.586Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -1364,25 +1364,17 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/fiber-quotients/47420774653/summary.json"
       },
       "generic-line-specialization": {
-        "status": "NEEDS_REPAIR",
-        "sha256": "06c137092ad0216e2c7961fc02db20fb895f599be4c21cdb034f44b09670f93f",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "1ac4b7f779c401c49559665fb65baa70239e987faac7315952fb91a4497cac0c",
         "requested_helpers": [
           "MvPolynomial.exists_away_irreducible_map",
           "ProfiniteDomain.GenericLine.genericLinePolynomialCoordinates_scaled",
           "ProfiniteDomain.GenericLine.exists_away_genericLine_absolutelyIrreducible"
         ],
-        "previous_failed_run": 47423224743,
-        "previous_source_sha256": "8ea7a49a0e8461863deed63d50eb929487b4e8f19582155dfa4b231f637481a8",
-        "previous_receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/checkpoint-ffa3ec1/connector-recovery-audit.json",
-        "run": 47438184820,
-        "source_commit": "5b02b44e67ad3bff8bf6d4d4b6165ab94671501c",
-        "compiler_exit": 1,
-        "error_count": 1,
-        "warning_count": 5,
-        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/checkpoint-5b02b44/repair-checker-audit.json",
-        "receipt_sha256": "f3005c52d1e51db618355f93dca8ad25f6ef839e44df61e844e1303330de4905",
-        "requested_helper_axioms_standard_only": false,
-        "official_checked": false
+        "previous_failed_run": 47438184820,
+        "previous_source_sha256": "06c137092ad0216e2c7961fc02db20fb895f599be4c21cdb034f44b09670f93f",
+        "previous_receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/checkpoint-5b02b44/repair-checker-audit.json",
+        "diagnosis": "Normalize AlgHom.toRingHom to its coercion using the pinned Mathlib AlgHom.toRingHom_eq_coe simp theorem; the two displayed polynomial maps differ only in this normal form."
       },
       "good-line-curve-bound": {
         "status": "VERIFIED",
@@ -1645,5 +1637,5 @@
       "official_checked": false
     }
   },
-  "next_action": "Primitive generic plane verified. Repair remaining generic-line specialization diagnostic; read back Bertini; finish uniform geometric estimates and global component transfer."
+  "next_action": "Read back specialization coercion repair and pending Bertini; primitive generic plane is verified. Complete uniform geometric estimates and arithmetic/periodic counts/component transfer."
 }
