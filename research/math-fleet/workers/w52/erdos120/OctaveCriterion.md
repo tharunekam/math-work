@@ -1,0 +1,22 @@
+# An exact finite criterion for one bounded pattern
+
+Let A be a bounded nonempty set of real numbers. The following two statements are equivalent.
+
+1. A compact set K of positive Lebesgue measure avoids all nonconstant affine images of A.
+2. For each ε>0 there is a **period-one** open set H, consisting of finitely many rational intervals modulo one, with measure <ε in a period, such that every b+sA meets H for every b in the real line and every s in the **one fixed octave [1,2]**.
+
+The scale interval and period are independent of ε. Negative dilations are accounted for in the reverse implication. Finite and empty patterns do not acquire spurious avoidance through this formulation.
+
+**1 implies 2.** Take a compact positive witness K and a Lebesgue density point in it. Choose a bounded open interval J containing all b+sA for b∈[0,1], s∈[1,2]. By an affine change of a sufficiently short interval around the density point onto J, obtain a compact affine image K' for which |J minus K'|<ε. It too avoids all nonzero affine copies of A. Therefore each parameter pair in the compact rectangle [0,1]×[1,2] has a hit in the open set U=J minus K'. Around the hit choose a rational open interval with closure in U. By continuity, the same point of A hits this interval throughout a neighborhood of the parameter pair. A finite subcover gives finitely many points and finitely many rational intervals. Their union U₀ lies in U, even if the intervals overlap. **Periodize the holes**: H=U₀+ℤ. Its measure on the unit circle is at most |U₀|<ε. Reducing any translation modulo one extends the hit from [0,1] to every real b.
+
+**2 implies 1.** For each integer j choose an octave blocker H_j of cost p_j so small that Σ_j 2(1+2^j)p_j<1/2. Dilate the holes by 2^j: they now hit every positive-scale copy with 2^j≤s≤2^{j+1}. Reflect this set to hit negative scales in that octave. The Lebesgue measure removed from [0,1] by the positive mask is at most (1+2^j)p_j, by counting periods of length 2^j meeting the unit interval (with [0,1] starting at a period boundary); reflection obeys the same bound. Delete the union of the positive and negative open holes over all j. The remaining compact subset of [0,1] has measure at least 1/2 and avoids every required affine copy. Arbitrarily small total budgets give witnesses of measure arbitrarily close to one.
+
+## Exact reduction to finite set cover for a bounded rational sequence
+
+Let A be the range of a bounded rational sequence and F_N its first N terms. Partition the circle into Q equal cells. Define c(N,Q) to be the minimum number of closed cells whose union intersects every translate of sF_N, for every s∈[1,2]. Then A satisfies the conjecture exactly when
+
+    inf over N,Q of c(N,Q)/Q = 0.
+
+Indeed a successful finite interval blocker from statement 2 comes with finitely many source points witnessing all parameters on the compact cylinder. Some F_N contains them. Cover the finite union of hole intervals by closed Q-grid cells at extra measure tending to zero. In the opposite direction, enlarge a finite union of closed cells to open rational intervals at arbitrarily small extra cost. Enlarging N preserves a successful construction. Refining Q by a multiple preserves the same closed arcs without changing cost. In particular the nested sequence c(n,2^n)/2^n converges, and its limit is zero exactly for avoidable A: cover arbitrary finite rational intervals at sufficiently fine dyadic resolution. This is an equivalence for the original qualitative theorem on each such pattern, not a proof that the limit vanishes.
+
+The finite subproblem is decidable without floating-point arithmetic. In the slope-translation cylinder the cell boundaries are the lines Q(b+sx)∈ℤ. On each open arrangement cell the hit constraints are constant. A union of occupied closed cells hits every parameter iff it hits all open arrangement cells: any parameter missed by a finite pattern would have a relatively open neighborhood of missed parameters. Enumerate the critical slopes at which two boundary lines exchange order or cross the translation-grid origin, then sweep the fractional translation in each complementary slope interval. Each resulting discrete pattern contributes all its cyclic translates as constraints. This is an ordinary finite minimum hitting-set problem. It gives upper certificates by exhibiting occupied cells and lower certificates by exhaustively excluding smaller cell subsets. Exhaustion at a single grid gives a lower bound on that finite grid only.
