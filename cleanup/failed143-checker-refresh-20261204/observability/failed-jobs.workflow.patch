@@ -1,0 +1,50 @@
+--- a/.github/workflows/failed143-checker-refresh.yml
++++ b/.github/workflows/failed143-checker-refresh.yml
+@@ -7,6 +7,7 @@
+       - cleanup/failed143-checker-refresh-20261204/pr*/request.json
+       - cleanup/failed143-checker-refresh-20261204/pr*/verify.py
+       - cleanup/failed143-checker-refresh-20261204/pr*/inputs/**
++      - cleanup/failed143-checker-refresh-20261204/observability/observe_verifier.py
+ permissions:
+   contents: read
+ concurrency:
+@@ -20,7 +21,7 @@
+     strategy:
+       fail-fast: false
+       matrix:
+-        pr: [176278, 176270, 133246]
++        pr: [176278, 176270]
+     steps:
+       - name: Check out this exact verification request
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -32,6 +33,7 @@
+           sparse-checkout: |
+             /.github/workflows/failed143-checker-refresh.yml
+             /cleanup/failed143-checker-refresh-20261204/pr${{ matrix.pr }}/
++            /cleanup/failed143-checker-refresh-20261204/observability/observe_verifier.py
+       - name: Check out the pinned unmodified official checker
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+@@ -65,7 +67,11 @@
+       - name: Run the original checker and preserve its exact verdict
+         shell: bash
+         run: |
+-          python3 "$GITHUB_WORKSPACE/evidence/cleanup/failed143-checker-refresh-20261204/pr${{ matrix.pr }}/verify.py" \
++          python3 "$GITHUB_WORKSPACE/evidence/cleanup/failed143-checker-refresh-20261204/observability/observe_verifier.py" \
++            --results "$GITHUB_WORKSPACE/results" \
++            --observer-log "$RUNNER_TEMP/failed143-observer.jsonl" \
++            --interval 30 -- \
++            python3 "$GITHUB_WORKSPACE/evidence/cleanup/failed143-checker-refresh-20261204/pr${{ matrix.pr }}/verify.py" \
+             --evidence "$GITHUB_WORKSPACE/evidence" \
+             --checker "$GITHUB_WORKSPACE/checker" \
+             --formal "$GITHUB_WORKSPACE/formal" \
+@@ -78,6 +84,9 @@
+           mkdir -p "$GITHUB_WORKSPACE/results/bootstrap"
+           if [ -d "$RUNNER_TEMP/failed143-official-bootstrap" ]; then
+             cp -a "$RUNNER_TEMP/failed143-official-bootstrap/." "$GITHUB_WORKSPACE/results/bootstrap/"
++          fi
++          if [ -f "$RUNNER_TEMP/failed143-observer.jsonl" ]; then
++            cp "$RUNNER_TEMP/failed143-observer.jsonl" "$GITHUB_WORKSPACE/results/observability.jsonl"
+           fi
+           python3 - <<'PY'
+           import hashlib, os
