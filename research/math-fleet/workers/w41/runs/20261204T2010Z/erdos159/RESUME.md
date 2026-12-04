@@ -126,3 +126,7 @@ actual clean official checker receipt may proceed to a clean upstream PR.
 The user authorized that workflow, including periodic substantive pushes
 and the exact READY_FOR_PUBLISH fallback when writes are unavailable. Do not
 label this research packet ready merely because its helpers pass.
+
+
+## 2026-12-04 23:43 UTC continuation
+Read `research/joint-thinning-density.md` and `research/critical-surplus-lifts.md`. These new hand proofs couple density and representative reinsertion exactly and characterize residual critical witnesses by tight positive-surplus lifts. Root remains unproved; new proofs not Lean-verified. Exact finite replay is next, then use the full expansion and primary-score constraints to attack growing supports.
