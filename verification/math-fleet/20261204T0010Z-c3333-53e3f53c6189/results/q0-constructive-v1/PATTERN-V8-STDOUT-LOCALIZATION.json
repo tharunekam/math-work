@@ -1,0 +1,58 @@
+{
+  "kind": "full_pattern_v8_partial_stdout_localization",
+  "run_id": 47299524934,
+  "artifact_sha256": "37343e3ccc6eb9cecc6b40ecc6501fd3491a4553df55ec7288b6e7e0a4ffdfa7",
+  "member": "PatternNormalization35Review.jsonl",
+  "member_bytes": 4096,
+  "member_sha256": "cd2640d6df9c4339429d8aaf5a30b1830790fa32fc58cf41aa5b6c4b1c151a71",
+  "complete_information_messages": [
+    {
+      "line": 764,
+      "text": "Packing35.PatternNormalizationReview.catalogRows_size : catalogRows.size = 658"
+    },
+    {
+      "line": 768,
+      "text": "Packing35.PatternNormalizationReview.transposeRows_size : transposeRows.size = 658"
+    },
+    {
+      "line": 772,
+      "text": "Packing35.PatternNormalizationReview.catalogIndex_bounded (i : PatternIndex) : catalogIndex i < 662"
+    },
+    {
+      "line": 821,
+      "text": "Packing35.PatternNormalizationReview.transposeRows_parity :\n  transposeRows = Array.ofFn fun i => if \u2191i % 2 = 0 then \u2191i + 1 else \u2191i - 1"
+    },
+    {
+      "line": 841,
+      "text": "Packing35.PatternNormalizationReview.transposeRaw_parity (i : PatternIndex) :\n  transposeRaw i = if \u2191i % 2 = 0 then \u2191i + 1 else \u2191i - 1"
+    },
+    {
+      "line": 849,
+      "text": "Packing35.PatternNormalizationReview.transposeRaw_bounded (i : PatternIndex) : transposeRaw i < 658"
+    },
+    {
+      "line": 865,
+      "text": "Packing35.PatternNormalizationReview.transposeIndex_involutive (i : PatternIndex) :\n  transposeIndex (transposeIndex i) = i"
+    },
+    {
+      "line": 875,
+      "text": "Packing35.PatternNormalizationReview.transposeIndex_no_fixed (i : PatternIndex) : transposeIndex i \u2260 i"
+    },
+    {
+      "line": 919,
+      "text": "Packing35.PatternNormalizationReview.representatives_card : representatives.card = 329"
+    },
+    {
+      "line": 949,
+      "text": "Packing35.PatternNormalizationReview.representatives_lower (i : PatternIndex) :\n  i \u2208 representatives \u2194 \u2191i < \u2191(transposeIndex i)"
+    },
+    {
+      "line": 971,
+      "text": "Packing35.PatternNormalizationReview.normalizeIndex_mem (i : PatternIndex) : normalizeIndex i \u2208 representatives"
+    }
+  ],
+  "partial_final_record": "{\"caption\":\"\",\"data\":\"Packing35.PatternNormalizationReview.pattern_card (i : PatternIndex) : Finset.card (pattern i) = 3\",\"endPos\":{\"column\":6,\"line\":975},\"fileName\":\"/packet/derived/PatternNormalization35Review.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0",
+  "implication": "The output stream reached #check pattern_card (12th declaration); the memory kill is real but the given truncation and buffering do not identify a specific cause. Printed information is not an axiom audit and no declaration of the failed module is promoted here.",
+  "observed_oom_kills": 1,
+  "actual_full_module_acceptance": false
+}
