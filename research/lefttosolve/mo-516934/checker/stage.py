@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Stage hash-bound research sources and generate the complete declaration audit."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+
+source, manifest_path, formal, results = map(Path, sys.argv[1:])
+manifest = json.loads(manifest_path.read_text())
+if manifest.get('full_target') is not None:
+    raise SystemExit('This development checker verifies components only')
+results.mkdir(parents=True, exist_ok=True)
+names = []
+for entry in manifest['modules']:
+    name = entry['name']
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', name) or name in names:
+        raise SystemExit('Invalid or repeated module')
+    names.append(name)
+    data = (source / (name + '.lean')).read_bytes()
+    if hashlib.sha256(data).hexdigest() != entry['sha256']:
+        raise SystemExit('Source digest mismatch: ' + name)
+    (formal / (name + '.lean')).write_bytes(data)
+    (results / (name + '.lean')).write_bytes(data)
+declarations = manifest['declarations']
+if not declarations or len(declarations) != len(set(declarations)):
+    raise SystemExit('Empty or repeated declarations')
+lines = ['import ' + name for name in names] + ['']
+audit_lines = {}
+for declaration in declarations:
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.]*', declaration):
+        raise SystemExit('Invalid declaration')
+    lines += ['#check ' + declaration, '#print axioms ' + declaration]
+    audit_lines[declaration] = len(lines)
+data = ('\n'.join(lines) + '\n').encode()
+(formal / 'MO516934Audit.lean').write_bytes(data)
+(results / 'MO516934Audit.lean').write_bytes(data)
+(results / 'audit-lines.json').write_text(json.dumps(audit_lines, indent=2) + '\n')
+shutil.copyfile(manifest_path, results / 'manifest.json')
