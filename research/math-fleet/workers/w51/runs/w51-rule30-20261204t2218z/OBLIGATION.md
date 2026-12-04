@@ -79,3 +79,12 @@ or find a different all-period argument, not assume the missing absorption resul
 
 [Rule30CoupledEmptyRight.lean](https://github.com/WolframInstitute/Rule30PrizeKit/blob/9cf48d591785a51168f591c763de379ae7bb22b6/lean/Ruliology/CellularAutomata/Rule30CoupledEmptyRight.lean)
 already proves abstract first-disagreement and finite-survival results for general clocks and right halves, and nonsilent masked-periodicity exclusion. Our contribution here is a canonical FC integration, the concrete sharp certificate, and its kernel audit. We do not claim discovery of the general left-inversion or survival mechanism. In particular, periodic clocks do not come with a known eventual-periodicity theorem for their masked east observations from arbitrary compact input.
+
+When testing periodicity of a forced right trace, do not require its period to
+be the original clock's primitive period. In the sponsor's
+[Rule30EtherFamilies](https://github.com/WolframInstitute/Rule30PrizeKit/blob/9cf48d591785a51168f591c763de379ae7bb22b6/lean/Ruliology/CellularAutomata/Rule30EtherFamilies.lean),
+`CQ01_prefix31` gives a finite initial eastern input under an alternating
+period-two wall whose observed bits alternate between successive white
+phases. They repeat after four physical ticks, not two. This counterexample
+rejects the common attempted shortcut; the existence of *some* eventual
+period for every relevant right input is still missing.
