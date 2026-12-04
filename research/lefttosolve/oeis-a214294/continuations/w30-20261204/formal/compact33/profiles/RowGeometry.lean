@@ -68,13 +68,15 @@ theorem selected_disjoint {pool chosen : List G} (s : Selection pool chosen) (j 
       intro p ht hp
       exact Finset.disjoint_left.mp (disjoint_stamps j _ _ clear) ht ((footprint_point ..).mpr ⟨v,hv,hp⟩)
     intro g hg v hv ne
-    rcases List.mem_cons.mp hg with rfl | hg
-    · rcases List.mem_cons.mp hv with rfl | hv
-      · exact (ne rfl).elim
-      · exact cross _ hv
-    · rcases List.mem_cons.mp hv with rfl | hv
-      · exact (cross _ hg).symm
-      · exact ih _ hg _ hv ne
+    rcases List.mem_cons.mp hg with headG | tailG
+    · rcases List.mem_cons.mp hv with headV | tailV
+      · exact (ne (headG.trans headV.symm)).elim
+      · rw [headG]
+        exact cross v tailV
+    · rcases List.mem_cons.mp hv with headV | tailV
+      · rw [headV]
+        exact (cross g tailG).symm
+      · exact ih g tailG v tailV ne
 
 def original (chosen : List G) : Family := (chosen.map (stamp 0)).toFinset
 
@@ -152,8 +154,9 @@ theorem picture_column (chosen : List G) (c : Nat) :
     refine ⟨hd,?_⟩
     change (d,c) ∈ covered (Packing33Pilot.Symmetry.transform _ _)
     rw [Packing33Pilot.Symmetry.covered_transform,original_covered]
-    exact Finset.mem_image.mpr ⟨(c,d),by simpa only [Nat.zero_add] using
-      (mem_stamp_lane 0 _ c d hd).mpr hit,rfl⟩
+    have source : (c,d)∈stamp 0 (footprint chosen) := by
+      simpa only [Nat.zero_add] using (mem_stamp_lane 0 (footprint chosen) c d hd).mpr hit
+    exact Finset.mem_image.mpr ⟨(c,d),source,rfl⟩
 
 def poolAt (h c : Nat) : List G := if c<h then tilesAt 1 else []
 

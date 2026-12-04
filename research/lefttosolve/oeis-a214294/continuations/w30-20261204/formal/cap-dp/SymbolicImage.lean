@@ -120,7 +120,8 @@ theorem universal_inclusion (child : Children) (dead : ∀ i, child 0 i=0) (bank
   | @step row rs q q' i g is ds os allow physical rest ih =>
     have localCheck := checked.1 _ present
     rcases localCheck with empty | all
-    · subst src
+    · change src=0 at empty
+      subst src
       exact (dead_rejects child dead (i::is) readable).elim
     · rcases all i g allow q' physical with empty | nextKey
       · change Reads child (child src i) is at readable

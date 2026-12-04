@@ -15,8 +15,7 @@ theorem counts_transpose {F : Family} (hF : IsPacking 33 F) :
   simp only [ofHoles,transposeCounts,Finset.filter_filter]
   simp only [filtered_holes_card transpose hF]
   simp only [transpose,transposePoint,and_comm]
-  congr 1 <;> apply congrArg Finset.card <;> ext p <;>
-    simp only [Finset.mem_filter] <;> tauto
+  congr 1
 
 theorem counts_reflectRow {F : Family} (hF : IsPacking 33 F) :
     ofHoles (holes 33 (transform reflectRow F)) = reflectRowCounts (ofHoles (holes 33 F)) := by

@@ -56,12 +56,33 @@ theorem cut_ledger (F : Family) :
     coreCost F false 16 0 = ((lowerHoles F).filter (fun p => p.2 < 16)).card ∧
     coreCost F true 15 0 + (holeRows F false 17).card =
       ((lowerHoles F).filter (fun p => 16 < p.2)).card := by
+  have cut (f : Nat → Nat) (n : Nat) (hn : n ≤ 33) :
+      (∑ c ∈ Finset.range 33, if c < n then f c else 0) = prefix f n := by
+    have es : (Finset.range 33).filter (fun c => c<n) = Finset.range n := by
+      ext c
+      simp only [Finset.mem_filter,Finset.mem_range]
+      omega
+    rw [←Finset.sum_filter,es]
+    rfl
   have left (f : Nat → Nat) : countFrom f false 16 0 =
       ∑ c ∈ Finset.range 33, if c < 16 then f c else 0 := by
-    norm_num [countFrom,absCol,Finset.sum_range_succ] <;> omega
+    rw [cut _ _ (by decide)]
+    simpa only [prefix_zero,Nat.zero_add] using forward_prefix f 16 0
   have right (f : Nat → Nat) : countFrom f true 15 0 + f 17 =
       ∑ c ∈ Finset.range 33, if 16 < c then f c else 0 := by
-    norm_num [countFrom,absCol,Finset.sum_range_succ] <;> omega
+    have sum : prefix f 33 = (∑ c ∈ Finset.range 33, if c < 17 then f c else 0) +
+        (∑ c ∈ Finset.range 33, if 16<c then f c else 0) := by
+      rw [←Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro c _
+      by_cases h : c < 17
+      · simp [h,show ¬16<c by omega]
+      · simp [h,show 16<c by omega]
+    rw [cut _ _ (by decide)] at sum
+    have back := backward_prefix f 15 0 (by decide)
+    change countFrom f true 15 0 + prefix f 18 = prefix f 33 at back
+    have s := prefix_succ f 17
+    omega
   constructor
   · rw [cost_absolute,selected_columns]
     exact left _

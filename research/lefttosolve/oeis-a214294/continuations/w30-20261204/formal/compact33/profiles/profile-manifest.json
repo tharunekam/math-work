@@ -190,6 +190,30 @@
       ],
       "control": "WeightedSeam",
       "audit": "AuditWeightedPhysical"
+    },
+    "lower-stack": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier"
+      ],
+      "control": "LowerStack",
+      "audit": "AuditLowerStack",
+      "per_declaration_heartbeat_diagnostic_limit": 150000
+    },
+    "symbolic-stack": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "RowMachine"
+      ],
+      "control": "SymbolicStack",
+      "audit": "AuditSymbolicStack"
     }
   },
   "files": {
@@ -242,8 +266,8 @@
       "sha256": "85e77021b55e2f44ce9bbb0a3b1eb88408b43b02f41c0a30b1c1821c123a534d"
     },
     "SymbolicImage.lean": {
-      "bytes": 6127,
-      "sha256": "3ffc56809012716a0f02ce421c1ecbe5bf22fa6a73fc2a77d324b139e2731386"
+      "bytes": 6155,
+      "sha256": "6d44f52d8b49793b53693fb1bb5af233e40a227a1e9e59466ff3ce261b489478"
     },
     "SymbolicControl.lean": {
       "bytes": 2792,
@@ -326,8 +350,8 @@
       "sha256": "8b0075ea43ad71060cb46f7788fc865b128f6d32019ddfd6119d041f7a27a3a6"
     },
     "SymmetryCounts.lean": {
-      "bytes": 2499,
-      "sha256": "cad2aeeb49e7e2f60e28f9dae8e199b5aca8f0f48530bbcc0e1216dd5d349205"
+      "bytes": 2410,
+      "sha256": "2806f5fe62443f5e74e783108d39dd281121be4b7a442744b86de46bd19c324e"
     },
     "PhysicalCases.lean": {
       "bytes": 6770,
@@ -338,8 +362,8 @@
       "sha256": "165600b68fca385198ecf2c25a59107ad62edd3942934277ab2a814d39d1c153"
     },
     "RowGeometry.lean": {
-      "bytes": 11052,
-      "sha256": "8c192c1d10c8ec0fa5ed88380c24c0837f71af3a6d17c0c88ecd52703493f83b"
+      "bytes": 11218,
+      "sha256": "0e61a3614a6f28462832f13855ea5cd0e12e6c92f5962066cce2fd0cddac323d"
     },
     "PhysicalImage.lean": {
       "bytes": 9680,
@@ -372,6 +396,34 @@
     "AuditWeightedPhysical.lean": {
       "bytes": 1062,
       "sha256": "fefb3ac3331b1e8f2892a3bd0f1054971e3bd6bea3b75b5a60eadb5be243e13b"
+    },
+    "LowerTransfer.lean": {
+      "bytes": 12388,
+      "sha256": "9052f048be60f31a5b830a17e224c030cd2c094884ee20334bb00b0ef02d5186"
+    },
+    "InterfaceProjection.lean": {
+      "bytes": 5901,
+      "sha256": "d54587f61d3925da07ae3bf64e95ed377c646416f6d9dd45a124eba16e550121"
+    },
+    "BitFrontier.lean": {
+      "bytes": 6001,
+      "sha256": "11e4cc9b7c8feb383dbe36b4d1413de86835ebb82f424b57c28e7f65a3f9937a"
+    },
+    "LowerStack.lean": {
+      "bytes": 54386,
+      "sha256": "b6474eaab0d6e2731477c8ee71ce436c6a1fa0fa447a76e63ce8c1692dedf832"
+    },
+    "AuditLowerStack.lean": {
+      "bytes": 4040,
+      "sha256": "82a95e07c3952a9d7bbd97672a72462ad3f27bd9391bb9bfa2e8eafc06ca2368"
+    },
+    "SymbolicStack.lean": {
+      "bytes": 22715,
+      "sha256": "591175daf49e88592b6b0b4ad0b4c18ae52692ea3f5ad3c53538659e43a33a59"
+    },
+    "AuditSymbolicStack.lean": {
+      "bytes": 766,
+      "sha256": "6e45b1cd69f905b2af3b489c511038303e4a55309a3a469e7fbdc09d6a537687"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"

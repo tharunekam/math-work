@@ -73,12 +73,50 @@ theorem cost_absolute (F : Family) (rev : Bool) (n c : Nat) :
   | zero => rfl
   | succ n ih => rw [coreCost,countFrom,holeRows_abs F rev c,ih]
 
-/-- This 33-term identity depends only on the fixed partition of column IDs. -/
+def prefix (f : Nat → Nat) (n : Nat) : Nat := ∑ i ∈ Finset.range n, f i
+
+theorem prefix_succ (f : Nat → Nat) (n : Nat) : prefix f (n+1) = prefix f n + f n := by
+  exact Finset.sum_range_succ _ _
+
+theorem forward_prefix (f : Nat → Nat) (n c : Nat) :
+    prefix f c + countFrom f false n c = prefix f (c+n) := by
+  induction n generalizing c with
+  | zero => simp [countFrom]
+  | succ n ih =>
+    have h := ih (c+1)
+    rw [prefix_succ] at h
+    change prefix f c + (f c + countFrom f false n (c+1)) = prefix f (c+(n+1))
+    rw [show c+(n+1)=c+1+n by omega]
+    omega
+
+theorem backward_prefix (f : Nat → Nat) (n c : Nat) (fit : c+n ≤ 33) :
+    countFrom f true n c + prefix f (33-c-n) = prefix f (33-c) := by
+  induction n generalizing c with
+  | zero => simp [countFrom]
+  | succ n ih =>
+    have h := ih (c+1) (by omega)
+    have next : 33-(c+1)=32-c := by omega
+    have rest : 33-(c+1)-n=33-c-(n+1) := by omega
+    rw [rest,next] at h
+    have p := prefix_succ f (32-c)
+    rw [show 32-c+1=33-c by omega] at p
+    change (f (32-c) + countFrom f true n (c+1)) + prefix f (33-c-(n+1)) = prefix f (33-c)
+    omega
+
+theorem prefix_zero (f : Nat → Nat) : prefix f 0 = 0 := by simp [prefix]
+
+/-- The two sweep intervals meet at columns sixteen and seventeen. -/
 theorem account (f : Nat → Nat) :
     countFrom f false 16 0 + countFrom f true 15 0 + (f 16 + f 17) =
       ∑ c ∈ Finset.range 33, f c := by
-  norm_num [countFrom,absCol,Finset.sum_range_succ]
-  <;> omega
+  have left := forward_prefix f 16 0
+  rw [prefix_zero] at left
+  have right := backward_prefix f 15 0 (by decide)
+  change countFrom f true 15 0 + prefix f 18 = prefix f 33 at right
+  have a := prefix_succ f 16
+  have b := prefix_succ f 17
+  change _ = prefix f 33
+  omega
 
 theorem full_lower_ledger (F : Family) :
     coreCost F false 16 0 + coreCost F true 15 0 +
