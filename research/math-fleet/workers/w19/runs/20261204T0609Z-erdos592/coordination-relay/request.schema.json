@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["op","run_id"],
+  "properties":{
+    "op":{"enum":["diagnostic","claim","heartbeat","release"]},
+    "run_id":{"type":"string","maxLength":80,"pattern":"^w19-[a-z0-9]+(?:[.-][a-z0-9]+)*$"},
+    "generation":{"type":"integer","minimum":1,"maximum":2147483647},
+    "checkpoint":{
+      "type":"object","additionalProperties":false,"required":["commit","path"],
+      "properties":{
+        "commit":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+        "path":{"type":"string","maxLength":320,"pattern":"^research/math-fleet/workers/w19/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*$"}
+      }
+    }
+  },
+  "allOf":[
+    {"if":{"properties":{"op":{"enum":["heartbeat","release"]}}},
+     "then":{"required":["generation"]},
+     "else":{"not":{"anyOf":[{"required":["generation"]},{"required":["checkpoint"]}]}}}
+  ]
+}
