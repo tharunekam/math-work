@@ -448,6 +448,10 @@ Generation seven acquired the existing lane with registration 51160e4c30f98d0350
 
 `W19PentagonEdgeFrame.realize` constructs eight distinct vertices from two induced pentagons on the same fixed edge ab, assuming their opposite vertices c,d are adjacent. The cycle order is a,xc,c,zc,b,zd,d,xd. Its only optional edges are xc–zd and zc–xd. `W19WagnerTemplates.transfer_in` yields an induced six-cycle when either optional edge is absent, and the eight-vertex Wagner graph when both are present. Both conclusions preserve containment in the original subset. The stronger `induced_completion` proves injectivity and the entire induced eight-vertex classification directly from any homomorphism of the ten required edges into a triangle-free graph.
 
+## A full suborder forces a six-cycle or a Wagner graph
+
+`W19SixCycleOrWagner.alternative` proves, for every countable nonzero γ and α=ω^(ω^γ) in the registered universe, that any full suborder of a triangle-free graph on α either contains an independent copy of α or contains an induced six-cycle or an induced eight-vertex Wagner graph. `countergraph` expresses this directly at the original Ramsey proposition. `anchored` is stronger: choose one actual edge ab and one full suborder T; every edge cd in T extends to an induced eight-vertex completion with a,b,c,d at the four assigned vertices. This fully formalizes the finite pattern proposed in the independent scheduled run. No absence condition on either graph holds for an unrestricted counterexample.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
