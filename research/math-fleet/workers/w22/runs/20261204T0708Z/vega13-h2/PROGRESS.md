@@ -77,3 +77,7 @@ Lean 4.33.1 checked NormalizedTemplateCore, SidonPacking and FastPacked, with un
 ### Cell 0: four splits and five affine certificates
 
 The 1,612 endpoint leaves of the original cover can be replaced by five certificates on four exhaustive binary splits. Replayed the portable 138,889-byte packet from scratch with standard-library exact rational arithmetic: 71 positively weighted policies, 1,846 row bounds, 923 column-sum identities, and 384 nonnegative generator terms. The verifier expands the 28 graph edges directly and checks all 91 coefficients per leaf. This is an exact external proof of one conditional cell; the packet has not yet been checked by Lean.
+
+### Affine selector soundness in Lean
+
+Lean checked doubled_mass, half_of_margin, and half_of_mixture. Any positive finite mixture suffices; the integer mixing weights need no common normalization. The generic lemma does not by itself verify a concrete packet.
