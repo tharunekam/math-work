@@ -1,0 +1,68 @@
+{
+  "entries": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M2048",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-R",
+        "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized",
+        "-o",
+        "/workspace/scratch/0cb2449a39b6/audit/seven-sharp-build/SevenResidueTableSound.olean",
+        "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenResidueTableSound.lean"
+      ],
+      "cwd": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized",
+      "started_at": "2026-12-04T22:16:10.445732+00:00",
+      "result": "COMPLETED",
+      "exit_status": 1,
+      "source_sha256": "fd567562e7ce7297b879634c74ce50df2af82dc494dbf06b8fe9b3a3f208d889",
+      "source_bytes": 8021,
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "lean_path": "/workspace/scratch/0cb2449a39b6/audit/seven-sharp-build:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "log": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/logs/SevenResidueTableSound-0.log",
+      "output": "/workspace/scratch/0cb2449a39b6/audit/seven-sharp-build/SevenResidueTableSound.olean",
+      "dependencies": {
+        "SevenResiduePotential.lean": "e23cb8a7019df13cf0ab8536d58982e51d88e47274719f2d67c0560209535dac",
+        "SevenResidueTableData.lean": "c352aba38c61dfdd20f7f98cf1c5b14e2c6c7b435be328eea9ebd2991f19e01c"
+      },
+      "elapsed_seconds": 10.051,
+      "stdout": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenResidueTableSound.lean:74:24: error: Tactic `decide` failed for proposition\n  0 \u2264 2 / 16\nbecause its `Decidable` instance\n  Rat.instDecidableLe 0 (2 / 16)\ndid not reduce to `isTrue` or `isFalse`.\n\nAfter unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLe`, reduction got stuck at the `Decidable` instance\n  match (2 / 16).blt 0, false with\n  | false, false => isTrue \u22ef\n  | false, true => isFalse \u22ef\n  | true, false => isFalse \u22ef\n  | true, true => isTrue \u22ef\n/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenResidueTableSound.lean:100:2: error: Unused tactic linter: `change Nat.gcd (p % modulus) modulus = 1` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenResidueTableSound.lean:142:68: error: mod_cast has type\n  p + 1 = m * q\nbut is expected to have type\n  \u2191(p + 1) = ?m.71 * \u2191q\n/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenResidueTableSound.lean:146:4: error: No goals to be solved\n/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenResidueTableSound.lean:157:6: error: Type mismatch: After simplification, term\n  hedge\n has type\n  1 + alphaAt (p % modulus) \u2264 \u2191m * alphaAt (q % modulus)\nbut is expected to have type\n  1 + alphaAt (p % modulus) \u2264 (1 + alphaAt (p % modulus)) * alphaAt (q % modulus)\n/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenResidueTableSound.lean:160:8: error: mod_cast has type\n  (16 : \u2115) \u2264 m\nbut is expected to have type\n  (16 : \u211a) \u2264 1 + alphaAt (p % modulus)\n'SevenResidueTableSound.weight_bounds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'SevenResidueTableSound.weight_step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "max_child_rss_kib": 1689004
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M2048",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-R",
+        "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized",
+        "-o",
+        "/workspace/scratch/0cb2449a39b6/audit/seven-sharp-build/SevenResidueTableSound.olean",
+        "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenResidueTableSound.lean"
+      ],
+      "cwd": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized",
+      "started_at": "2026-12-04T22:16:30.906041+00:00",
+      "result": "COMPLETED",
+      "exit_status": 0,
+      "source_sha256": "c9bfcd210847c2455f1a71977c21428f3fe22d3318fd329274d0e8470836e277",
+      "source_bytes": 8061,
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "lean_path": "/workspace/scratch/0cb2449a39b6/audit/seven-sharp-build:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/0cb2449a39b6/lean-env/open-math-agents/.oma/formal-conjectures/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "log": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/logs/SevenResidueTableSound-1.log",
+      "output": "/workspace/scratch/0cb2449a39b6/audit/seven-sharp-build/SevenResidueTableSound.olean",
+      "dependencies": {
+        "SevenResiduePotential.lean": "e23cb8a7019df13cf0ab8536d58982e51d88e47274719f2d67c0560209535dac",
+        "SevenResidueTableData.lean": "c352aba38c61dfdd20f7f98cf1c5b14e2c6c7b435be328eea9ebd2991f19e01c"
+      },
+      "elapsed_seconds": 7.541,
+      "stdout": "'SevenResidueTableSound.weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SevenResidueTableSound.weight_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "max_child_rss_kib": 1735908
+    }
+  ]
+}
