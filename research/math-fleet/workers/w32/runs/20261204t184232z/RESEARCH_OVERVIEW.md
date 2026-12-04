@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated:2026-12-04T20:35:00Z.
+Updated:2026-12-04T20:41:01Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -56,6 +56,12 @@ These statements have their own explicit hypotheses; they do not classify all pl
 for arbitrary compact windows in C^d, where Phi gives coordinatewise squared norms. Separate windows, anisotropy and correlations do not reduce this volume factor. Different fractional ideals contribute an additional factor at least1. Exact covolume normalization is included.
 
 This is an envelope calculation, not a lower bound on actual discrete cross distances. Growing-field counting errors, sparse subsets, exceptional point concentrations and arithmetic/geometric correlations remain unresolved. A separate elementary circle-intersection bound shows that direct use of r norm shells needs r/sqrt(log n)->infinity.
+
+### Further actual-distance bounds
+
+[short-unit-orbit-distance-obstruction.md](audit/short-unit-orbit-distance-obstruction.md) proves at least n cross distances for adjacent L-long unit-power blocks on any finite set of positive rational radial shells when the trace degree is at least2L. Long-orbit extensions require separate analysis: rational trace relations and real distance collisions exist beyond this range.
+
+[finite-gaussian-coset-transfer.md](audit/finite-gaussian-coset-transfer.md) gives an exact finite transfer from coprime sums of two squares to norms in any prescribed Gaussian vector coset. Its fixed-modulus consequence excludes complete periodic disk windows, including negligible trimming, by an actual-distance bound. This root-authored proof is pending independent review and is not Lean-verified.
 
 ## Remaining research paths
 
