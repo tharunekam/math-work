@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T20:47:53Z",
+  "updated_at": "2026-12-04T20:53:53Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -691,15 +691,16 @@
       },
       "bertini": {
         "status": "REQUESTED_REPAIR",
-        "sha256": "b2b4ca73e83b4d8a18285bd1c8584a3381aa6e421593f2d0ce1fc242a0db273b",
+        "sha256": "791c7f186d36d0396f3085c597103597c8c554dca4a986e679ff4b4e6afd41a0",
         "requested_helpers": [
           "Algebra.exists_isGeometricallyIrreducible_genericLine",
           "Field.exists_primitive_hypersurface_model",
           "Field.exists_nonempty_algHom_of_hypersurface_model",
           "MvPolynomial.exists_away_irreducible_map",
-          "Algebra.exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence"
-        ],
-        "previous_failed_run": 47418694782
+          "Algebra.exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence",
+          "ProfiniteDomain.FiniteConstants.isGeometricallyIrreducible_over_constants",
+          "ProfiniteDomain.FiniteConstants.isGeometricallyIrreducible_of_injective_over_constants"
+        ]
       },
       "minpoly-geometric": {
         "status": "VERIFIED",
@@ -1361,13 +1362,12 @@
       },
       "generic-line-specialization": {
         "status": "REQUESTED_REPAIR",
-        "sha256": "885c24c625dc443824fe48c81f3aa84f7a4b65acbe0155c2c3740753ca9af989",
+        "sha256": "8ea7a49a0e8461863deed63d50eb929487b4e8f19582155dfa4b231f637481a8",
         "requested_helpers": [
           "MvPolynomial.exists_away_irreducible_map",
           "ProfiniteDomain.GenericLine.genericLinePolynomialCoordinates_scaled",
           "ProfiniteDomain.GenericLine.exists_away_genericLine_absolutelyIrreducible"
-        ],
-        "previous_failed_run": 47420774553
+        ]
       },
       "good-line-curve-bound": {
         "status": "REQUESTED_REPAIR",
@@ -1411,8 +1411,8 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/hypersurface-relative-threshold/47420774820/summary.json"
       },
       "primitive-model-inputs": {
-        "status": "REQUESTED",
-        "sha256": "575eede15be4516c67f329d47c916a3654c467d7f5c7874662b981c3be341615",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "1bdf58e280094cdff947babbb9455481ffee71e8606b05f8dc25a830c52f7039",
         "requested_helpers": [
           "ProfiniteDomain.GenericLine.coordinatesInAdjoin_generate",
           "ProfiniteDomain.GenericLine.primitive_polynomial_irreducible_over_coordinateField"
@@ -1486,8 +1486,8 @@
         ]
       },
       "constant-field-points": {
-        "status": "REQUESTED",
-        "sha256": "5a1dff23919437f86c141395a3f26974c3e2bf9f80862c9c22440b7b4b29cdc2",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "344b1e42f4621b415685830222d9d806b795950c52420c8d29a924f7420a9ae2",
         "requested_helpers": [
           "ProfiniteDomain.ClosedPointDegree.finite_algHom",
           "ProfiniteDomain.ConstantFieldPoints.pointRestrictionEquiv",
@@ -1497,6 +1497,46 @@
           "ProfiniteDomain.ConstantFieldPoints.natCard_constantEmbeddings",
           "ProfiniteDomain.ConstantFieldPoints.isEmpty_points_of_finrank_not_dvd",
           "ProfiniteDomain.ConstantFieldPoints.relative_error_periodic_of_fiber_bounds"
+        ]
+      },
+      "primitive-generic-plane": {
+        "status": "REQUESTED",
+        "sha256": "683049b29e512f6e9e62725cc79ad99e451112d9db97ab2856719145e1695bd3",
+        "requested_helpers": [
+          "ProfiniteDomain.GenericLine.primitive_adjoin_pair_top_of_coordinates",
+          "ProfiniteDomain.GenericLine.genericLine_absolutelyIrreducible_of_primitive_model"
+        ]
+      },
+      "constant-field-open": {
+        "status": "REQUESTED",
+        "sha256": "c91f1765819ddf0137992981c77b24c17d2ef89f36c7f86f1c7cc5f97cc140d8",
+        "requested_helpers": [
+          "finite_separableClosure_kernel_aux_domain",
+          "finite_separableClosure_kernel",
+          "essFiniteType_separableClosure",
+          "part2",
+          "ProfiniteDomain.FiniteConstants.algebraicClosure_eq_separableClosure",
+          "ProfiniteDomain.FiniteConstants.moduleFinite_algebraicClosure",
+          "ProfiniteDomain.FiniteConstants.finite_algebraicClosure",
+          "ProfiniteDomain.FiniteConstants.algebraicClosure_card_eq_pow",
+          "ProfiniteDomain.FiniteConstants.separableClosure_over_constants_eq_bot",
+          "ProfiniteDomain.FiniteConstants.fractionRing_constants_finite",
+          "directedUnion_subdomain_isDomain",
+          "tensorSep_minpoly_irreducible",
+          "tensorSep_finite_isField",
+          "geomIrred_tensor_sep_isDomain",
+          "ProfiniteDomain.FiniteConstants.numberField_algebraicClosure",
+          "ProfiniteDomain.FiniteConstants.numberField_constants_of_finiteType_int",
+          "ProfiniteDomain.FiniteConstants.isDomain_tensor_algebraicClosure_over_constants",
+          "ProfiniteDomain.FiniteConstants.isDomain_tensor_algebraicClosure_of_injective_constants",
+          "ProfiniteDomain.PointBounds.exists_away_isLocalization_of_fraction_embedding",
+          "ProfiniteDomain.PointBounds.exists_away_equiv_of_fraction_embedding",
+          "ProfiniteDomain.Spreading.awayToFraction",
+          "ProfiniteDomain.Spreading.awayToFraction_algebraMap",
+          "ProfiniteDomain.Spreading.awayToFraction_injective",
+          "ProfiniteDomain.Spreading.exists_away_lift_of_finiteType",
+          "ProfiniteDomain.Spreading.exists_away_lift_of_finiteType_injective",
+          "ProfiniteDomain.FiniteConstants.exists_away_over_constants"
         ]
       }
     }

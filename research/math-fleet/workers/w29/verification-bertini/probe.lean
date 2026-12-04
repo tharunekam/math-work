@@ -1605,11 +1605,8 @@ theorem perfectBase_fg_assemble
         obtain ⟨n, hn⟩ := hxnil
         refine IsNilpotent.map ?_ estar.toRingHom
         refine ⟨n, ?_⟩
-        have hpow :
-            (TensorProduct.tmul P e (x : P ⊗[Ls] L)) ^ n =
-              TensorProduct.tmul P (e ^ n) ((x : P ⊗[Ls] L) ^ n) :=
-          Algebra.TensorProduct.tmul_pow (R := P) (A := Ebar) (B := P ⊗[Ls] L)
-            e (x : P ⊗[Ls] L) n
+        have hpow := Algebra.TensorProduct.tmul_pow
+          (R := P) (A := Ebar) (B := P ⊗[Ls] L) e (x : P ⊗[Ls] L) n
         exact hpow.trans (by rw [hn]; exact TensorProduct.tmul_zero _)
     | add a b ha hb =>
         simp only [map_add]
@@ -5379,6 +5376,8 @@ namespace Algebra
 universe u
 open MvPolynomial
 
+set_option maxHeartbeats 2000000 in
+set_option backward.isDefEq.respectTransparency true in
 theorem exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence (k K : Type u) [Field k] [Field K]
     [Algebra k K] [Algebra.IsGeometricallyIrreducible k K]
     (hfg : (⊤ : IntermediateField k K).FG) (n : ℕ) {ι : Type u} (s : K) (t : Fin n → K)
@@ -5506,14 +5505,23 @@ theorem exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence (k 
       funext o
       rcases o with _ | _ <;> simp [IsScalarTower.algebraMap_apply K L Ω]
     · rw [hparfun]
-      exact algebraicIndependent_lastCases (hparind.sumElim_comp hx)
+      have hsum : AlgebraicIndependent K
+          (Sum.elim x (algebraMap L Ω ∘
+            (fun q : Fin n × Fin 2 => algebraMap E L (p q.1 q.2.castSucc)))) :=
+        AlgebraicIndependent.sumElim_comp (R := K) (S := L) (A := Ω)
+          (x := fun q : Fin n × Fin 2 => algebraMap E L (p q.1 q.2.castSucc))
+          (y := x) hparind hx
+      exact algebraicIndependent_lastCases (R := K) (A := Ω) (β := Fin 2)
+        (n := n) (a := x)
+        (b := fun q : Fin n × Fin 2 =>
+          algebraMap L Ω (algebraMap E L (p q.1 q.2.castSucc))) hsum
     · rw [hparfun, range_lastCases]
       change IntermediateField.adjoin K
         (Set.range (algebraMap L Ω ∘
           (fun q : Fin n × Fin 2 => algebraMap E L (p q.1 q.2.castSucc))) ∪
           Set.range x) = ⊤
-      rw [adjoin_range_comp_union_eq_restrictScalars hpargen,
-        hxgen, IntermediateField.restrictScalars_top]
+      rw [adjoin_range_comp_union_eq_restrictScalars (k := K) (E := L) (Ω := Ω)
+        hpargen (Set.range x), hxgen, IntermediateField.restrictScalars_top]
     · intro i
       induction i using Fin.lastCases with
       | last =>
@@ -5535,3 +5543,41 @@ end Algebra
 
 
 #print axioms Algebra.exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence
+
+namespace ProfiniteDomain.FiniteConstants
+
+theorem separableClosure_over_constants_eq_bot
+    (k K : Type*) [Field k] [Field K] [Algebra k K] :
+    separableClosure (algebraicClosure k K) K = ⊥ := by
+  apply bot_unique
+  intro x hx
+  rw [← algebraicClosure.algebraicClosure_eq_bot k K]
+  exact (mem_separableClosure_iff.mp hx).isIntegral
+
+end ProfiniteDomain.FiniteConstants
+
+namespace ProfiniteDomain.FiniteConstants
+
+universe u
+
+/-- The function field is geometrically irreducible over its full algebraic constants. -/
+theorem isGeometricallyIrreducible_over_constants
+    (k K : Type u) [Field k] [Field K] [Algebra k K] :
+    Algebra.IsGeometricallyIrreducible (algebraicClosure k K) K :=
+  (separableClosure.eq_bot_iff_geometricallyIrreducible (algebraicClosure k K) K).mp
+    (separableClosure_over_constants_eq_bot k K)
+
+/-- Geometric irreducibility descends to each constants-algebra embedded in the function field. -/
+theorem isGeometricallyIrreducible_of_injective_over_constants
+    (k K : Type u) [Field k] [Field K] [Algebra k K]
+    (A : Type u) [CommRing A] [Algebra (algebraicClosure k K) A]
+    (ι : A →ₐ[algebraicClosure k K] K) (hι : Function.Injective ι) :
+    Algebra.IsGeometricallyIrreducible (algebraicClosure k K) A := by
+  letI : Algebra.IsGeometricallyIrreducible (algebraicClosure k K) K :=
+    isGeometricallyIrreducible_over_constants k K
+  exact Stacks.Irreducibility.TrivialSepClosure.isGeometricallyIrreducible_of_injective ι hι
+
+end ProfiniteDomain.FiniteConstants
+
+#print axioms ProfiniteDomain.FiniteConstants.isGeometricallyIrreducible_over_constants
+#print axioms ProfiniteDomain.FiniteConstants.isGeometricallyIrreducible_of_injective_over_constants

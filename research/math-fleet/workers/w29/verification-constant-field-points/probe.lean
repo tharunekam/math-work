@@ -75,7 +75,7 @@ theorem relative_error_le_embedding_count
   classical
   have hcard : (Nat.card (A →ₐ[k] F) : ℝ) =
       ∑ η : E →ₐ[k] F, (Nat.card (constantPointFiber ι η) : ℝ) := by
-    exact_mod_cast natCard_points_eq_sum_fibers ι
+    exact_mod_cast natCard_points_eq_sum_fibers (F := F) ι
   calc
     _ = |∑ η : E →ₐ[k] F, ((Nat.card (constantPointFiber ι η) : ℝ) / Q - 1)| := by
       rw [hcard]
@@ -98,7 +98,7 @@ theorem natCard_constantEmbeddings
   classical
   split_ifs with h
   · exact FiniteField.natCard_algHom_of_finrank_dvd h
-  · letI : IsEmpty (E →ₐ[k] F) :=
+  · let : IsEmpty (E →ₐ[k] F) :=
       ⟨fun f => h (FiniteField.nonempty_algHom_iff_finrank_dvd.mp ⟨f⟩)⟩
     exact Nat.card_of_isEmpty
 
@@ -124,7 +124,7 @@ theorem relative_error_periodic_of_fiber_bounds
       (if Module.finrank k E ∣ Module.finrank k F
        then (Module.finrank k E : ℝ) else 0) * ε := by
   classical
-  letI : Finite (A →ₐ[k] F) := ProfiniteDomain.ClosedPointDegree.finite_algHom k A F
+  let : Finite (A →ₐ[k] F) := ProfiniteDomain.ClosedPointDegree.finite_algHom k A F
   have h := relative_error_le_embedding_count ι Q ε hfiber
   rw [natCard_constantEmbeddings k E F] at h
   split_ifs at h ⊢ <;> simpa using h

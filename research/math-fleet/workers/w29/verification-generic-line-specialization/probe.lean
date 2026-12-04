@@ -464,7 +464,9 @@ theorem exists_away_genericLine_absolutelyIrreducible
       change C (φS (algebraMap D S (p j 0))) * (ΛS j.succ).map φS.toRingHom =
         C (φS (algebraMap D S (p j 2))) + C (φS (algebraMap D S (p j 1))) * X at hh
       simp only [hφS] at hh
-      rw [hh, genericLinePolynomialCoordinates_scaled _ hden j]
+      rw [hh]
+      exact (genericLinePolynomialCoordinates_scaled (E := F) (n := n)
+        (fun i j => φ (p i j)) hden j).symm
   have hlamF :
       (mapRingHom φS.toRingHom).comp lamS.toRingHom =
         (MvPolynomial.aeval

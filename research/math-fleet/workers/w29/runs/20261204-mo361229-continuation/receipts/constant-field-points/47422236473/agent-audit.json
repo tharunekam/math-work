@@ -1,0 +1,215 @@
+{
+  "kind": "failed_research_probe_diagnostic",
+  "run": 47422236473,
+  "job": 145353480969,
+  "commit": "5d7386ac9dc03947a5325cd016571cbd09a7c96f",
+  "audit": {
+    "success": false,
+    "receipt": {
+      "git_blob": "28e75c5478b18426bbf56e5211b241f977f12598",
+      "bytes": 30010,
+      "sha256": "f619c51c7cbab66024f9e1bb8cc97a6eca3de6056be857c6a8de3fce8939932e"
+    },
+    "source": {
+      "bytes": 6276,
+      "sha256": "5a1dff23919437f86c141395a3f26974c3e2bf9f80862c9c22440b7b4b29cdc2",
+      "git_blob": "adaf7e6a2b2ab42bb3983940bc91ba45d2daf6bd"
+    },
+    "request": {
+      "bytes": 1570,
+      "sha256": "66338b9a64ad47cf91e85d5073315f4680316e831424030ff3e96193ff6d7697",
+      "git_blob": "6067438ffdb15e025ff7ced405f980469027644d"
+    },
+    "reports": [
+      {
+        "name": "ProfiniteDomain.ClosedPointDegree.finite_algHom",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "ProfiniteDomain.ConstantFieldPoints.pointRestrictionEquiv",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "ProfiniteDomain.ConstantFieldPoints.natCard_points_eq_sum_fibers",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "ProfiniteDomain.ConstantFieldPoints.constantPointFiberEquiv",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "ProfiniteDomain.ConstantFieldPoints.relative_error_le_embedding_count",
+        "axioms": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "ProfiniteDomain.ConstantFieldPoints.natCard_constantEmbeddings",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "ProfiniteDomain.ConstantFieldPoints.isEmpty_points_of_finrank_not_dvd",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "ProfiniteDomain.ConstantFieldPoints.relative_error_periodic_of_fiber_bounds",
+        "axioms": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "warnings": 2,
+    "errors": [
+      {
+        "caption": "",
+        "data": "mod_cast has type\n  Nat.card.{u_3} (A →ₐ[k] A) = ∑ η, Nat.card (constantPointFiber ι η)\nbut is expected to have type\n  Nat.card.{max u_4 u_3} (A →ₐ[k] F) = ∑ x, Nat.card (constantPointFiber ι x)",
+        "endPos": {
+          "column": 49,
+          "line": 78
+        },
+        "fileName": "/probe/probe.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 4,
+          "line": 78
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "failed to synthesize instance of type class\n  Fintype (E →ₐ[k] A)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "endPos": {
+          "column": 49,
+          "line": 78
+        },
+        "fileName": "/probe/probe.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "lean.synthInstanceFailed._namedError",
+        "pos": {
+          "column": 19,
+          "line": 78
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "failed to synthesize instance of type class\n  Finite (A →ₐ[k] A)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "endPos": {
+          "column": 49,
+          "line": 78
+        },
+        "fileName": "/probe/probe.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "lean.synthInstanceFailed._namedError",
+        "pos": {
+          "column": 19,
+          "line": 78
+        },
+        "severity": "error"
+      }
+    ],
+    "invocation": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "512",
+        "--memory",
+        "6g",
+        "--user",
+        "1001:1001",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+        "-v",
+        "/usr:/usr:ro",
+        "-v",
+        "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+        "-v",
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-constant-field-points:/probe:ro",
+        "-v",
+        "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+        "-e",
+        "LANG=C.UTF-8",
+        "-e",
+        "HOME=/tmp",
+        "-e",
+        "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+        "-w",
+        "/home/runner/work/math-work/math-work/formal",
+        "w29-lean-probe-rootfs:local",
+        "lake",
+        "env",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lean",
+        "-j1",
+        "--json",
+        "/probe/probe.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_seconds": 8.585,
+      "exit_code": 1,
+      "finished_at": "2026-12-04T20:50:03.907151+00:00",
+      "started_at": "2026-12-04T20:49:55.322543+00:00",
+      "timed_out": false
+    },
+    "stderr_bytes": 0
+  },
+  "checksum_entries": 36,
+  "repair": "Specify (F := F) in the exact_mod_cast call to natCard_points_eq_sum_fibers; otherwise Lean inferred the codomain as A from the constant inclusion. Six independent roots were standard-only; the two dependent error estimates were not accepted because elaboration generated sorryAx. No mathematical change. Also replace two local propositional letI declarations by let, as requested by the observed Lean linter; no extra check beyond the required error repair.",
+  "revision_source": {
+    "bytes": 6283,
+    "sha256": "344b1e42f4621b415685830222d9d806b795950c52420c8d29a924f7420a9ae2",
+    "git_blob": "1e2c1631226addcc8ae742abae4224f17502487b"
+  },
+  "revision_request": {
+    "bytes": 1570,
+    "sha256": "bba73c1649f30a4eff1a5da69ba86f4113071f0665abfc550e90561b37d3e922",
+    "git_blob": "39ffac072073566df9e77e3597e89bb0a6ab5f12"
+  }
+}

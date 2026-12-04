@@ -85,7 +85,7 @@ theorem primitive_polynomial_irreducible_over_coordinateField
     Polynomial.eq_of_monic_of_associated hP (minpoly.monic hint)
       (associated_of_dvd_dvd hPdiv hminDiv)
   have hintM : IsIntegral M y := ⟨P.map (algebraMap R M), hP.map _, by
-    rw [aeval_map_algebraMap]
+    rw [eval₂_map]
     exact hroot⟩
   change Irreducible (P.map (algebraMap R M))
   rw [hmin, ← minpoly.isIntegrallyClosed_eq_field_fractions' M hint]
