@@ -1,0 +1,3 @@
+# Sponsor-kit compiler resource failure
+
+[Run 47307935538](https://github.com/tharunekam/math-work/actions/runs/47307935538) pinned Lean 4.35.0 and the original kit. Lake child compilers exited 134 while creating threads before either wrapper was compiled. No mathematical proof was accepted in this run. All 33 original ZIP members were verified against the archive, and all 32 SHA256SUMS rows checked. Complete raw commands, stdout/stderr, job log, binary identities and result are here; SOURCE-REFERENCES.json identifies the unchanged upstream source member by immutable Git commit/blob and SHA-256. The new request compiles each pinned sponsor dependency sequentially with bounded memory and threads.

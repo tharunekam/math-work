@@ -109,8 +109,12 @@ def source_policy(data, expected_imports):
 
 
 
+def terminate_handler(signum,frame):
+    raise RuntimeError('sponsor verifier terminated by signal '+str(signum))
+signal.signal(signal.SIGTERM,terminate_handler)
+
 def resource_caps():
-    allowed=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,set(allowed[:2]));lim=8192*1024**2;resource.setrlimit(resource.RLIMIT_AS,(lim,lim))
+    allowed=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,set(allowed[:2]))
 
 def invoke(command, cwd, results, label, env, timeout):
     remaining = 1800 - (time.monotonic() - STARTED)
@@ -121,14 +125,33 @@ def invoke(command, cwd, results, label, env, timeout):
     with (results / (label + ".stdout.log")).open("wb") as out, (results / (label + ".stderr.log")).open("wb") as err:
         process = subprocess.Popen(command, cwd=cwd, env=env, stdout=out, stderr=err, start_new_session=True, preexec_fn=resource_caps)
         timed_out = False
+        hit_mem=False;peak_rss=peak_vm=peak_threads=0
         try:
-            rc = process.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            timed_out = True
-            os.killpg(process.pid, signal.SIGKILL)
-            process.wait()
-            rc = 124
-    record = {"argv": command, "cwd": str(cwd), "exit_code": rc, "timed_out": timed_out,
+            while True:
+                rss,vm,threads=0,0,0
+                for proc in Path('/proc').iterdir():
+                    if not proc.name.isdecimal():continue
+                    try:
+                        stat=(proc/'stat').read_text().rsplit(')',1)[1].split()
+                        if int(stat[3])!=process.pid:continue
+                        info=(proc/'status').read_text()
+                        def metric(k):
+                            mt=re.search(r'(?m)^'+k+r':\s+(\d+)',info);return int(mt.group(1)) if mt else 0
+                        rss+=metric('VmRSS');vm+=metric('VmSize');threads+=metric('Threads')
+                    except (OSError,ValueError,IndexError):pass
+                peak_rss=max(peak_rss,rss);peak_vm=max(peak_vm,vm);peak_threads=max(peak_threads,threads)
+                hit_mem=rss>6144*1024;timed_out=time.monotonic()-started >= timeout
+                if hit_mem or timed_out:
+                    try:os.killpg(process.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                    process.wait();rc=137 if hit_mem else 124;break
+                try:rc=process.wait(timeout=min(.25,max(.01, timeout-(time.monotonic()-started))));break
+                except subprocess.TimeoutExpired:continue
+        except BaseException:
+            try:os.killpg(process.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+            process.wait();raise
+    record = {"argv": command, "cwd": str(cwd), "exit_code": rc, "timed_out": timed_out, "aggregate_rss_limit_hit": hit_mem, "process_group_peak_rss_kib": peak_rss, "process_group_peak_vm_kib": peak_vm, "process_group_peak_threads": peak_threads,
               "elapsed_seconds": round(time.monotonic() - started, 3), "timeout_seconds": round(timeout, 3),
               "resources_before": resources_before, "resources_after": resource_snapshot()}
     write_json(results / (label + ".invocation.json"), record)
@@ -204,7 +227,7 @@ def validate(r):
     require(r['scope']=='sponsor_kit_research_helpers' and r['target_id']==TARGET and r['sponsor_commit']==KIT and r['sponsor_repository']=='WolframInstitute/Rule30PrizeKit','sponsor scope/identity mismatch')
     require(r['packet_path']==PACKET and r['workflow_path']==WORKFLOW and r['full_target_proved'] is False and r['upstream_merged'] is False and r['official_oma_verdict'] is None and r['official_sponsor_prize_verdict'] is None,'incorrect receipt scope')
     rt=r['runtime'];require(rt['lean_toolchain']=='leanprover/lean4:v4.35.0' and rt['lean_compiler_commit']==LEAN_COMMIT and rt['lean_release_tar_sha256']==TAR_SHA and rt['lean_release_tar_bytes']==594481375 and rt['external_lake_dependencies']==[],'unapproved runtime')
-    require(r['resource_limits']=={'job_timeout_minutes':45,'driver_seconds':1800,'kit_build_seconds':900,'module_or_audit_seconds':180,'max_cpu_affinity':2,'candidate_memory_mib':4096,'process_virtual_memory_mib':8192},'unapproved resource policy')
+    require(r['resource_limits']=={'job_timeout_minutes':45,'driver_seconds':1800,'kit_build_seconds':900,'module_or_audit_seconds':180,'max_cpu_affinity':2,'candidate_memory_mib':4096,'aggregate_rss_abort_mib':6144,'dependency_module_seconds':180,'sponsor_dependency_parallelism':1},'unapproved resource policy')
     modules=['W21Rule30.SponsorAllLateBands','W21Rule30.SponsorUniformBands'];require([m['module'] for m in r['modules']]==modules,'unexpected candidate modules')
     for i,m in enumerate(r['modules']):
         require(m['source_path']==modules[i].split('.')[-1]+'.lean' and 0<m['bytes']<65536 and m['imports']==[[CORE_MODULE],[modules[0]]][i],'candidate import/path mismatch')
@@ -221,6 +244,41 @@ def snapshot(kit,r):
     for row in files:require(git(kit,'rev-parse','HEAD:'+row['path'])==row['git_blob'],'pinned Git blob mismatch')
     packages=kit/'lean/.lake/packages';require(not packages.exists() or not any(packages.iterdir()),'unexpected acquired Lake dependency')
     return {'sponsor_commit':KIT,'lean_project_git_tree':git(kit,'rev-parse','HEAD:lean'),'external_lake_dependencies':[],'kit_files':files}
+
+def header_imports(source):
+    # Read only the import header; any comment (including nested Lean documentation) is skipped.
+    depth=0;imports=[]
+    for raw in source.splitlines():
+        i=0;normal=''
+        while i<len(raw):
+            if raw.startswith('/-',i):depth+=1;i+=2;continue
+            if depth:
+                if raw.startswith('-/',i):depth-=1;i+=2
+                else:i+=1
+                continue
+            if raw.startswith('--',i):break
+            normal+=raw[i];i+=1
+        line=normal.strip()
+        if not line or line in ('module','prelude'):continue
+        match=re.fullmatch(r'(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_.]*)',line)
+        if match:imports.append(match[1]);continue
+        require(not re.search(r'\bimport\b',line),'unknown sponsor import syntax: '+line)
+        break
+    return imports
+
+def closure(kit):
+    ordered=[];seen=set();visiting=set()
+    def visit(mod):
+        if mod in seen:return
+        require(NAME.fullmatch(mod) and mod.startswith('Ruliology.') and mod not in visiting and len(seen)+len(visiting)<100,'cyclic or out-of-scope sponsor closure');visiting.add(mod)
+        fname='lean/'+mod.replace('.','/')+'.lean';row=check_file(kit,fname,{})
+        require(row['bytes']<8*1024**2 and row['git_blob']==git(kit,'rev-parse','HEAD:'+fname),'untrusted sponsor source')
+        imports=header_imports((kit/fname).read_text());
+        for imp in imports:
+            if imp.startswith('Ruliology.'):visit(imp)
+            else:require(imp.split('.')[0] in ('Init','Std','Lean'),'unexpected sponsor dependency: '+imp)
+        visiting.remove(mod);seen.add(mod);ordered.append(dict(module=mod,imports=imports,**row))
+    visit(CORE_MODULE);return ordered
 
 def main():
     a=argparse.ArgumentParser();[a.add_argument('--'+n,type=Path,required=True) for n in ['evidence','kit','toolchain','results','work','bootstrap']];args=a.parse_args()
@@ -241,13 +299,18 @@ def main():
             row=check_file(base,m['source_path'],m);require(git(evidence,'rev-parse','HEAD:'+PACKET+'/'+m['source_path'])==row['git_blob'],'candidate not bound to evidence commit');inputs.append(row);data=(base/m['source_path']).read_bytes();policy.append({'module':m['module'],**source_policy(data,m['imports'])});dst=sources.joinpath(*m['module'].split('.')).with_suffix('.lean');dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(data);dst=results/'sources'/m['source_path'];dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(data)
         write_json(results/'inputs-before.json',inputs);write_json(results/'source-policy.json',policy);write_json(results/'resource-limits.json',r['resource_limits'])
         env={k:v for k,v in os.environ.items() if not k.startswith(('LEAN','ELAN','LAKE','GH_','GITHUB_','ACTIONS_','OMA_')) and k not in ('GIT_ASKPASS','SSH_ASKPASS','LD_PRELOAD','PYTHONPATH')};env.update(PATH=str(tchain/'bin')+os.pathsep+env['PATH'],LEAN_NUM_THREADS='1',LEAN_SYSROOT=str(tchain))
-        lc=tchain/'bin/lean';lake=tchain/'bin/lake';binaries={n:sha((tchain/'bin'/n).read_bytes()) for n in ('lean','lake')};require(invoke([str(lc),'--version'],proj,results,'lean-version',env,30)==0,'version failure');version=(results/'lean-version.stdout.log').read_text().strip();require(re.fullmatch(r'Lean \(version 4\.35\.0, x86_64-unknown-linux-gnu, commit '+LEAN_COMMIT+r', Release\)',version),'version/tag commit mismatch: '+version);require(invoke([str(lake),'--version'],proj,results,'lake-version',env,30)==0,'lake version failure');write_json(results/'compiler.json',{'version':version,'release_archive_sha256':TAR_SHA,'release_archive_bytes':594481375,'binaries_sha256':binaries,'compiler_path':str(lc),'lake_path':str(lake)})
-        res['status']='sponsor_dependency_build_failed';require(invoke([str(lake),'build',CORE_MODULE],proj,results,'sponsor-build',env,900)==0,'core-only sponsor module build failed');kitlib=proj/'.lake/build/lib/lean';original=kitlib.joinpath(*CORE_MODULE.split('.')).with_suffix('.olean');require(original.is_file(),'missing sponsor olean');outputs={p.relative_to(kitlib).as_posix():sha(p.read_bytes()) for p in sorted(kitlib.rglob('*.olean*')) if p.is_file()};write_json(results/'sponsor-build-outputs.json',outputs);env['LEAN_PATH']=os.pathsep.join([str(out),str(kitlib)]);write_json(results/'compile-environment.json',{'LEAN_PATH':env['LEAN_PATH'],'LEAN_NUM_THREADS':'1','LEAN_SYSROOT':str(tchain),'cpu_affinity_limit':2,'module_max_memory_mib':4096,'address_space_limit_mib':8192})
+        lc=tchain/'bin/lean';lake=tchain/'bin/lake';binaries={n:sha((tchain/'bin'/n).read_bytes()) for n in ('lean','lake')};require(binaries=={'lean':r['runtime']['lean_binary_sha256_x86_64_linux'],'lake':r['runtime']['lake_binary_sha256_x86_64_linux']},'release binary hashes differ from first receipt');require(invoke([str(lc),'--version'],proj,results,'lean-version',env,30)==0,'version failure');version=(results/'lean-version.stdout.log').read_text().strip();require(re.fullmatch(r'Lean \(version 4\.35\.0, x86_64-unknown-linux-gnu, commit '+LEAN_COMMIT+r', Release\)',version),'version/tag commit mismatch: '+version);require(invoke([str(lake),'--version'],proj,results,'lake-version',env,30)==0,'lake version failure');write_json(results/'compiler.json',{'version':version,'release_archive_sha256':TAR_SHA,'release_archive_bytes':594481375,'binaries_sha256':binaries,'compiler_path':str(lc),'lake_path':str(lake)})
+        res['status']='sponsor_dependency_build_failed';ordered=closure(kit);write_json(results/'sponsor-import-closure.json',ordered);kitlib=work/'sponsor-lib/lean';kitlib.mkdir(parents=True);env['LEAN_PATH']=str(kitlib);deadline=time.monotonic()+900;outputs={}
+        for i,m in enumerate(ordered,1):
+            budget=min(180,deadline-time.monotonic());require(budget>0,'aggregate sponsor dependency build deadline exceeded');original_source=kit/m['path'];product=kitlib.joinpath(*m['module'].split('.')).with_suffix('.olean');product.parent.mkdir(parents=True,exist_ok=True);label='sponsor-dependency-%03d'%i
+            cmd=[str(lc),'--json','-j1','-M4096','--root='+str(proj),'-o',str(product),str(original_source)]
+            require(invoke(cmd,proj,results,label,env,budget)==0,'sponsor dependency failed: '+m['module']);read_messages(results/(label+'.stdout.log'));require(product.is_file(),'missing pinned sponsor output: '+m['module']);outputs[product.relative_to(kitlib).as_posix()]=sha(product.read_bytes());write_json(results/'sponsor-build-outputs.json',outputs)
+        require(ordered and ordered[-1]['module']==CORE_MODULE,'sponsor target absent');outputs={p.relative_to(kitlib).as_posix():sha(p.read_bytes()) for p in sorted(kitlib.rglob('*.olean*')) if p.is_file()};write_json(results/'sponsor-build-outputs.json',outputs);env['LEAN_PATH']=os.pathsep.join([str(out),str(kitlib)]);write_json(results/'compile-environment.json',{'LEAN_PATH':env['LEAN_PATH'],'LEAN_NUM_THREADS':'1','LEAN_SYSROOT':str(tchain),'cpu_affinity_limit':2,'dependency_parallelism':1,'sequential_lean_flags':['-j1','-M4096'],'session_rss_abort_mib':6144,'dependency_total_timeout_seconds':900,'module_max_memory_mib':4096})
         res['status']='sponsor_wrapper_compile_failed';built=[]
         for i,m in enumerate(r['modules'],1):
             src=sources.joinpath(*m['module'].split('.')).with_suffix('.lean');dest=out.joinpath(*m['module'].split('.')).with_suffix('.olean');dest.parent.mkdir(parents=True,exist_ok=True);label='module-'+str(i);require(invoke([str(lc),'--json','-j1','-M4096','-DautoImplicit=false','-DrelaxedAutoImplicit=false','--root='+str(sources),'-o',str(dest),str(src)],sources,results,label,env,180)==0,'candidate module failed: '+m['module']);read_messages(results/(label+'.stdout.log'));require(dest.is_file(),'no Lean output');built.append({'module':m['module'],'olean_sha256':sha(dest.read_bytes())});write_json(results/'module-outputs.json',built)
         guard,audits=make_guard(r);g=sources/'W21SponsorBandAudit.lean';g.write_text(guard);shutil.copyfile(g,results/'AuditGuard.lean');write_json(results/'audit-requests.json',audits);res['status']='sponsor_research_audit_failed';require(invoke([str(lc),'--json','-j1','-M4096','-DautoImplicit=false','-DrelaxedAutoImplicit=false','--root='+str(sources),str(g)],sources,results,'axiom-audit',env,180)==0,'explicit sponsor type/axiom guard failed');checked=inspect_audits(read_messages(results/'axiom-audit.stdout.log'),audits,g);write_json(results/'axiom-reports.json',checked)
-        after=snapshot(kit,r);write_json(results/'runtime-after.json',after);require(before==after,'sponsor dependency changed');require(outputs=={p.relative_to(kitlib).as_posix():sha(p.read_bytes()) for p in sorted(kitlib.rglob('*.olean*')) if p.is_file()},'sponsor outputs changed during wrapper check');require(binaries=={n:sha((tchain/'bin'/n).read_bytes()) for n in ('lean','lake')},'compiler changed during check');after_inputs=[check_file(base,m['source_path'],m) for m in r['modules']];write_json(results/'inputs-after.json',after_inputs);require(inputs==after_inputs,'source changed during check');
+        after=snapshot(kit,r);write_json(results/'runtime-after.json',after);require(before==after and closure(kit)==ordered,'sponsor dependency changed');require(outputs=={p.relative_to(kitlib).as_posix():sha(p.read_bytes()) for p in sorted(kitlib.rglob('*.olean*')) if p.is_file()},'sponsor outputs changed during wrapper check');require(binaries=={n:sha((tchain/'bin'/n).read_bytes()) for n in ('lean','lake')},'compiler changed during check');after_inputs=[check_file(base,m['source_path'],m) for m in r['modules']];write_json(results/'inputs-after.json',after_inputs);require(inputs==after_inputs,'source changed during check');
         for m in r['modules']:check_file(sources,m['module'].replace('.','/')+'.lean',m)
         require(not git(evidence,'diff','--name-only','HEAD','--'),'evidence checkout changed');res.update(status='sponsor_research_kernel_checked',sponsor_research_kernel_checked=True,checked_worker_declarations=[d['name'] for d in r['declarations'] if d['origin']=='worker_wrapper'],checked_existing_sponsor_prerequisites=[d['name'] for d in r['declarations'] if d['origin']=='sponsor_prerequisite'],axiom_union=sorted({a for x in checked for a in x['axioms']}),lean_version=version,same_site_definition_guard=True)
     except Exception as error:res['error']=str(error)

@@ -28,3 +28,7 @@ Earlier cleanup: MO341854, existing upstream PR #177886, official OMA accepted r
 ## Exact compiler handoff
 
 Sponsor-kit all-past check: run 47307935538. Canonical quantified western peak (finite count repair): run 47307934972. The separate black-diagonal request at commit 6ce177ec failed in CanonicalPhaseWords with an unapplied induction hypothesis at line 34, after four successful compilation units; full receipt under verification-run-47306156781. This checkpoint sends its one-line repair as request 9e7dc79bec9eeca86177878bf18d0b888d0e25137c744d916e0983ddaea1427f. The next run number comes from the current branch Actions API; avoid duplicate dispatch.
+
+## Sponsor resource correction and fixed eastern obligation
+
+Run 47307935538 failed in upstream dependency compilation (thread creation), before worker wrappers. This checkpoint keeps the same theorem and dependency bytes, using a sequential bounded-resource compiler driver, request 511aaf91f6b79a31d93a08f5ce54b1d0ab00b84531a42431906b591bd288f78b. Run 47308338957 is independently queued for the canonical black-diagonal induction repair. The fixed-site implication in forward/VISIBLE-EPOCH-COMPLEXITY.md transfers the sponsor's western row-vocabulary estimates to the visible eastern observations under an arbitrary candidate periodic center. The unresolved east complexity upper bound is a concrete sufficient route; ordinary mathematics only, not the full prize proof.
