@@ -1,0 +1,13 @@
+# Why density cannot force the 13-edge pattern
+
+The exact local theorem in cubic-local-rigidity.md concerns a specific labeled incidence pattern H. This note gives a combinatorial obstruction even in the same real, strictly convex, first-order model; it does not construct distinct exact unit circles of quadratic density.
+
+The shadow of H (join two vertices if some designated triple contains them) contains K4 on labels −5,0,1,2. The respective third labels for the pairs (−5,0),(−5,1),(−5,2),(0,1),(0,2),(1,2) are 5,4,3,−1,−2,−3. Thus H cannot occur even as an unlabeled subhypergraph of any tripartite triple system in which every edge meets every part. A shadow K4 cannot have its vertices assigned three colors with all adjacent vertices differently colored.
+
+For a concrete dense cubic system take an even positive integer m and integer label intervals
+
+    A=[m,2m], B=[3m,4m], C=[−11m/2,−9m/2].
+
+There are 3m+3 labels. Take **all** distinct triples of labels with sum zero. Two labels from A have sum at most 4m; two from B have sum at least 6m; two from C have negative sum whose magnitude exceeds any positive label. Hence every zero-sum triple has exactly one label in each interval. For fixed a in A, eligible b are in [3m,4m]∩[9m/2−a,11m/2−a]; at every a in A this intersection has at least m/2+1 integers. Symmetrically each b has at least m/2+1 partners. For a fixed sum −c in [9m/2,11m/2], its representations in A+B number at least m/2+1 by the triangular convolution of two intervals (or the same interval intersection). Consequently all vertices have degree at least m/2+1, every pair has codegree at most one, and there are at least (m+1)(m/2+1) edges. Nevertheless H is absent.
+
+Set t=j/(6m), u_t=(1,t)/sqrt(1+t²), and use the explicit cubic velocities from cubic-jet-obstruction.md. Every edge has a distinct center velocity and all its linearized incidence equations hold. The point tuple is strictly convex for sufficiently small perturbations at each fixed m. This stronger example rules out trying to force H using just first-order circle compatibility, positive quadratic edge density, bounded pair multiplicity, and linear vertex degree. It leaves open whether the *exact* real circle constraints force a different pattern. In particular a tripartite grid of three line families can itself display second-order incompatibilities (convex-order-and-linearization.md), so the next question is whether a suitable such obstruction survives uncontrolled angular drift and arises in real high-density configurations. Do not assume a representation by arithmetic grid coordinates for arbitrary data.
