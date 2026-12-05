@@ -138,3 +138,7 @@ inequalities, first in the interval sequence, then \(K\to\infty\), and
 finally \(T\to\infty\). Bounded convergence for the continuous cutoff
 functions gives (6) with coefficient one on both sides. This argument is
 valid separately for each jointly chosen weak limit.
+
+## Pinned moving-interval inputs
+
+For the capped transfer on every sufficiently wide moving rank interval, [CappedMovingRankTail.lean](https://github.com/tharunekam/math-work/tree/66444ad695bcab33f8650fd1da1f8680c8d22238/research/lefttosolve/Erdos41.erdos_41) supplies independently kernel-checked finite arithmetic. The later [UniformMovingRankTail.lean](https://github.com/tharunekam/math-work/tree/17a3172d61bb49ed4dfdc135a51bb492c7762a96/research/lefttosolve/Erdos41.erdos_41) proves a positive first-moment tail and divergent square mean on every sequence of intervals of diverging logarithmic width for arbitrary increasing B₃ rows. In particular, the proof of (3) can invoke that cap-free gap input and use the cubic cap solely in the elementary comparison (1). The explicit constant from the cap-free proof is 1/(486·6612480·log 2); the sharper capped paper constant in (2) remains as stated.
