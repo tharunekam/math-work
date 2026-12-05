@@ -14,6 +14,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DyadicCongruence.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DyadicResidueModel.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PadicPlane.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PadicField.lean
 permissions:
   contents: read
 concurrency:
@@ -74,7 +75,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/PlanarGram incidence/GaussianDyadic incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/DyadicCongruence incidence/DyadicResidueModel incidence/PadicPlane; do
+          for module in finite/PlanarGram incidence/GaussianDyadic incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/DyadicCongruence incidence/DyadicResidueModel incidence/PadicPlane incidence/PadicField; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
