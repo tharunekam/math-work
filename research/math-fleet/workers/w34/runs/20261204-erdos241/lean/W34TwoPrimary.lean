@@ -68,7 +68,8 @@ theorem amplitude_vanish_of_two_power [DecidableEq G] {A : Finset G} (hB3 : IsB3
     have hv (k : ℕ) (_ : k < 2^n) (hk : k • (χ+χ) ≠ 0) :
         amplitude A (k • (χ+χ))=0 := by
       refine ih hn _ ?_ hk
-      rw [smul_comm (2^n) k,hψ,smul_zero]
+      rw [smul_comm (2^n) k,hψ]
+      exact nsmul_zero k
     have he := two_dvd_amplitudes_of_even_square_fibers A χ
       (fun b _ => even_value_fibers A (χ+χ) (pow_pos (by decide) n) hψ hv hd' b)
     have hm4 : (4:OInt) ∣ (A.card:OInt) := by

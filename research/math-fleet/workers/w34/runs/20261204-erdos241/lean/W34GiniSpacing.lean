@@ -24,7 +24,7 @@ theorem localized_signed_cap {A S : Finset G} (hb : IsB3 A)
         apply Finset.sum_congr rfl
         intro t ht
         by_cases h : t ∈ A <;> simp [h]
-      _ = ∑ t ∈ S.filter (fun t => t ∈ A), c*w t := (Finset.sum_filter _ _ _).symm
+      _ = ∑ t ∈ S.filter (fun t => t ∈ A), c*w t := (Finset.sum_filter _ _).symm
       _ = c * ∑ a ∈ A, w a := by
         have he : S.filter (fun t => t ∈ A) = A := by
           ext t
@@ -39,6 +39,7 @@ theorem localized_signed_cap {A S : Finset G} (hb : IsB3 A)
   dsimp [c] at h
   linarith only [h,hn]
 
+omit [AddCommGroup G] [DecidableEq G] in
 theorem localized_peak {A B : Finset G} {w : G → ℝ} {K : ℝ} (hBA : B ⊆ A)
     (hzero : ∀ a ∈ A, a ∉ B → w a = 0) (hmax : ∀ b ∈ B, w b ≤ K) :
     (∑ a ∈ A, w a) ≤ (B.card:ℝ)*K := by
@@ -87,7 +88,7 @@ theorem undo_jitter {G₀ H m b : ℝ} (hm : 0 < m) (hH : 0 < H) (hb : 0 ≤ b)
   apply (div_lt_iff₀ hd).mpr
   have hfac : 2+3*b/(2*H) = 2*(1+3*b/(4*H)) := by
     field_simp [ne_of_gt hH]
-    <;> ring
+    ring
   rw [hfac] at hbnd
   nlinarith only [hbnd]
 

@@ -39,7 +39,8 @@ theorem pointwise_of_energy_zero (u v : B → Bool) (he : signEnergy u v=0) (i :
     Finset.single_le_sum (f := fun j : B => (sign (u j)+sign (v j))^2)
       (fun j hj => sq_nonneg _) (Finset.mem_univ i)
   rw [he] at hle
-  cases hu : u i <;> cases hv : v i <;> norm_num [hu,hv,sign] at hle ⊢
+  have hsquare := le_antisymm hle (sq_nonneg _)
+  simpa only [pow_two, mul_eq_zero, or_self] using hsquare
 
 theorem all_opposite_of_two_level_parseval (u v : B → Bool) (d : ℤ)
     (hb : (Fintype.card B:ℤ)=2*d+1) (hm : 6≤2*(Fintype.card B:ℤ))

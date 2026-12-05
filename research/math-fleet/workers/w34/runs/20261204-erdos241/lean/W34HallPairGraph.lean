@@ -33,6 +33,7 @@ theorem exists_pair_over_fst (A : Finset (B × C)) (b : B)
     · exact (Finset.mem_filter.mp hi).1
     · exact (Finset.mem_filter.mp hj).1
 
+omit [AddCommGroup B] [AddCommGroup C] in
 theorem exists_pair_graph_of_fibers (A : Finset (B × C))
     (h : ∀ b, (A.filter (fun p => p.1=b)).card=2) :
     ∃ x y : B → C, (∀ b, x b≠y b) ∧ A=twoLabels x y := by

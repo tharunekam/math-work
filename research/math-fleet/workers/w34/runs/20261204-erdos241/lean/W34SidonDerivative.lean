@@ -25,6 +25,7 @@ theorem derivative_injective {A : Finset (B × C)} (hB3 : IsB3 A)
   · have h : i+t=i := congrArg Prod.fst e.1
     exact (ht (add_left_cancel (show i+t=i+0 by simpa using h))).elim
 
+omit [DecidableEq B] [DecidableEq C] in
 theorem card_le_torsion [Fintype B] [Finite C] {A : Finset (B × C)} (hB3 : IsB3 A)
     (f : B → C) (hf : ∀ i, (i,f i) ∈ A) {n : ℕ}
     (hc : ∀ i, n • f i=n • f 0) {t : B} (ht : t≠0) :

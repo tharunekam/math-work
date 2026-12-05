@@ -10,6 +10,16 @@ coordinate functional.
 
 namespace W34PrimeQuotient
 
+theorem exists_surjective_of_nonzero_vector (k : Type*) {V : Type*} [Field k]
+    [AddCommGroup V] [Module k V] {v : V} (hv : v ≠ 0) :
+    ∃ l : V →+ k, Function.Surjective l := by
+  obtain ⟨f,hf⟩ := Module.Projective.exists_dual_eq_one k hv
+  refine ⟨f.toAddMonoidHom,?_⟩
+  intro a
+  refine ⟨a • v,?_⟩
+  change f (a • v) = a
+  rw [map_smul,hf,smul_eq_mul,mul_one]
+
 theorem exists_surjective_zmod (G : Type*) [AddCommGroup G] [Fintype G]
     (p : ℕ) [Fact p.Prime] (hd : p ∣ Fintype.card G) :
     ∃ l : G →+ ZMod p, Function.Surjective l := by
@@ -34,16 +44,7 @@ theorem exists_surjective_zmod (G : Type*) [AddCommGroup G] [Fintype G]
     intro he
     exact hz ((QuotientAddGroup.eq_zero_iff z).mp he)
   let _ : Module (ZMod p) (G ⧸ K) := QuotientAddGroup.zmodModule (fun x : G => ⟨x,rfl⟩)
-  let B := Module.Basis.ofVectorSpace (ZMod p) (G ⧸ K)
-  have hi : ∃ i, (B.repr (π z)) i ≠ 0 := by
-    by_contra! h
-    exact hne ((B.forall_coord_eq_zero_iff).mp h)
-  obtain ⟨i,_⟩ := hi
-  have hsurj : Function.Surjective (B.coord i).toAddMonoidHom := by
-    intro q
-    refine ⟨q • B i,?_⟩
-    change B.repr (q • B i) i = q
-    simp
-  exact ⟨(B.coord i).toAddMonoidHom.comp π,hsurj.comp hπ⟩
+  obtain ⟨l,hl⟩ := exists_surjective_of_nonzero_vector (ZMod p) (V := G ⧸ K) hne
+  exact ⟨l.comp π, hl.comp hπ⟩
 
 end W34PrimeQuotient

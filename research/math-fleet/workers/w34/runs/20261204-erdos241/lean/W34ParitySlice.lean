@@ -12,10 +12,11 @@ open W34GroupSigned W34TwoLabelConstraint W34QuotientCentroid W34ParitySection
 variable {B C : Type*} [AddCommGroup B] [Fintype B] [DecidableEq B]
     [AddCommGroup C] [Fintype C] [DecidableEq C]
 
+omit [DecidableEq C] in
 theorem cancel_centroid {m b : ℕ} (hm : m=2*b)
     (hM : (Fintype.card C:ℤ)=(m:ℤ)^2-(m:ℤ)+2)
     {z : C} (hz : (2*(m:ℤ)-2) • z=0) : (2:ℕ) • z=0 := by
-  have hc : (Fintype.card C:ℤ) • z=0 := by simpa using card_nsmul_eq_zero (x:=z)
+  have hc : (Fintype.card C:ℤ) • z=0 := by simp
   have h4 : (4:ℤ) • z=0 := by
     have he : (4:ℤ)=2*(Fintype.card C:ℤ)-(m:ℤ)*(2*(m:ℤ)-2) := by nlinarith only [hM]
     rw [he,sub_zsmul,mul_zsmul,mul_zsmul,hc,hz]

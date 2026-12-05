@@ -53,7 +53,7 @@ theorem r4_cutoffs {A : Finset ℕ} (hb : IsB3 A) {t : ℤ}
   have h := abs_weighted_cutoffs A (fun i => (i : ℝ)) _ _ L U 2 _ hf hg hF hG
   calc
     |(t : ℝ)| * (r4 A t : ℝ) = |(t : ℝ) * (r4 A t : ℝ)| := by
-      rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
+      rw [abs_mul, abs_of_nonneg (show (0:ℝ) ≤ (r4 A t:ℝ) from Nat.cast_nonneg _)]
     _ = _ := by rw [marginal_moment_identity,abs_mul,abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
     _ ≤ _ := mul_le_mul_of_nonneg_left h (by norm_num)
 

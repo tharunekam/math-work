@@ -41,7 +41,7 @@ theorem signedSupport_ne_univ_of_odd_graph {f : B → C} (hB3 : IsB3 (labels f))
     intro e
     subst s
     norm_num at ht
-    rw [ht] at horder
+    rw [ht,Nat.cast_one] at horder
     have hm' : (5:ℤ) ≤ (Fintype.card B:ℤ) := by exact_mod_cast hm
     nlinarith [mul_nonneg (show (0:ℤ)≤(Fintype.card B:ℤ)-5 by omega)
       (show (0:ℤ)≤(Fintype.card B:ℤ) by positivity)]
