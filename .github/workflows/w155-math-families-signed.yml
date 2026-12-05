@@ -1,0 +1,23 @@
+name: Verify signed Erdos 373 and exact-coloring submissions from genesis
+on:
+  push:
+    branches: ['research/math-fleet/w155']
+    paths: ['research/math-fleet/workers/w155/family-audit/signed_ledger.py', '.github/workflows/w155-math-families-signed.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/math-fleet/workers/w155/family-audit/signed_ledger.py
+          sparse-checkout-cone-mode: false
+      - name: Hash-check public signed receipts
+        run: python3 research/math-fleet/workers/w155/family-audit/signed_ledger.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-family-census
+          path: signed-family-census.json
