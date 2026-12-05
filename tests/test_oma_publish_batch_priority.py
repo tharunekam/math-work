@@ -221,6 +221,32 @@ build_open_paths() {{
         self.assertEqual(selected(available[:1], {statement: "a" * 40}), [proof])
         self.assertEqual(selected(older + available), [row["path"] for row in older])
 
+    def test_missing_reduction_waits_for_canonical_or_a_staged_prerequisite(self):
+        reduction = "reductions/mo-1234.R1.lean"
+        proof = "proofs/mo-1234.R1.H3.lean"
+        parent = {"path": reduction}
+        child = {"path": proof, "prerequisite_path": reduction}
+        self.assertEqual(list(publisher.check_inputs([child], {})), [])
+        self.assertEqual(list(publisher.check_inputs([child], {reduction: "a" * 40})), [child])
+        self.assertEqual(list(publisher.check_inputs([parent, child], {})), [parent, child])
+
+    def test_legacy_missing_prerequisite_verdict_does_not_delay_a_landed_parent(self):
+        reduction = "reductions/mo-1234.R1.lean"
+        proof = "proofs/mo-1234.R1.H3.lean"
+        row = {"path": proof, "prerequisite_path": reduction, "digest": "a" * 64}
+        cached = {"status": "rejected", "next_attempt": 300}
+        with TemporaryDirectory() as temporary, mock.patch.object(publisher.time, "time", return_value=100):
+            state_dir = Path(temporary)
+            receipts = state_dir / "receipts"
+            receipts.mkdir()
+            verdict = receipts / f"{row['digest']}.json"
+            verdict.write_text(json.dumps({"file": proof, "verdict": "rejected", "missingPrerequisite": reduction}))
+            self.assertFalse(publisher.retry_cooling_down(cached, row, state_dir))
+            self.assertTrue(publisher.waiting_for_prerequisite(row, {}, set()))
+            self.assertFalse(publisher.waiting_for_prerequisite(row, {reduction: "b" * 40}, set()))
+            verdict.write_text(json.dumps({"file": proof, "verdict": "rejected", "errors": ["invalid declaration"]}))
+            self.assertTrue(publisher.retry_cooling_down(cached, row, state_dir))
+
     def test_live_receipt_keeps_proof_out_of_the_pr_queue(self):
         submission = "1" * 24
         binding = {"gitBlob": "b" * 40, "sha256": "d" * 64}

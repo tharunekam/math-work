@@ -445,6 +445,13 @@ def accepted_receipt(raw, path):
     return receipt
 
 
+def checked_prerequisite(verdict):
+    path = verdict.get("prerequisite")
+    if isinstance(path, str) and path.startswith(("reductions/", "statements/")) and SOURCE_PATH.fullmatch(path):
+        return {"prerequisite_path": path}
+    return {}
+
+
 def target_reserved(entry):
     intent = entry.get("publish_intent") or {}
     lease = entry.get("lease") or {}
@@ -489,7 +496,7 @@ def checked_worker_candidates(math_work, control):
             revision, receipt_path = receipt_location(official.get("verdict_ref") or official["report_ref"])
             if not receipt_path.startswith(worker_root + "/"):
                 continue
-            accepted_receipt(git_blob(math_work, revision, receipt_path), path)
+            verdict = accepted_receipt(git_blob(math_work, revision, receipt_path), path)
             run_folder = Path(receipt_path).relative_to(worker_root)
             if len(run_folder.parts) < 2:
                 continue
@@ -503,7 +510,8 @@ def checked_worker_candidates(math_work, control):
                 raw = git(math_work, "cat-file", "blob", oid)
                 if sha256(raw) == digest:
                     yield {"path": path, "source": raw, "digest": digest, "worker": worker,
-                           "folder": folder, "receipt_commit": revision}
+                           "folder": folder, "receipt_commit": revision,
+                           **checked_prerequisite(verdict)}
                     break
         except (Unavailable, ValueError, KeyError):
             # Older reports may live on the former fork. Their bytes need an
@@ -541,8 +549,9 @@ def archive_candidate(math_work, main, directory, path, source, digest, receipt_
     receipt = git_blob(math_work, main, receipt_path)
     if sha256(raw) != digest or sha256(receipt) != receipt_digest:
         raise ValueError("archive proof or receipt changed")
-    accepted_receipt(receipt, path)
-    return {"path": path, "source": raw, "digest": digest, "worker": None, "receipt_commit": main}
+    verdict = accepted_receipt(receipt, path)
+    return {"path": path, "source": raw, "digest": digest, "worker": None, "receipt_commit": main,
+            **checked_prerequisite(verdict)}
 
 
 def retired_ready(math_work, main):
@@ -573,6 +582,27 @@ def make_checker(oma, canonical, folder):
     return project
 
 
+def waiting_for_prerequisite(row, upstream_files, staged):
+    prerequisite = row.get("prerequisite_path")
+    return bool(prerequisite and prerequisite not in upstream_files and prerequisite not in staged)
+
+
+def retry_cooling_down(cached, row, state_dir):
+    if cached.get("status") not in {"rejected", "fault"} or cached.get("next_attempt", 0) <= time.time():
+        return False
+    prerequisite = row.get("prerequisite_path")
+    if prerequisite and cached["status"] == "rejected":
+        try:
+            verdict = json.loads((state_dir / "receipts" / f"{row['digest']}.json").read_bytes())
+        except (OSError, ValueError):
+            return True
+        if (isinstance(verdict, dict) and verdict.get("file") == row["path"] and verdict.get("verdict") == "rejected"
+                and verdict.get("missingPrerequisite") == prerequisite):
+            # The prerequisite is checked again below, including for legacy cached verdicts.
+            return False
+    return True
+
+
 def check_inputs(requested, upstream_files):
     available = {row["path"]: row for row in requested}
     selected = {}
@@ -583,7 +613,13 @@ def check_inputs(requested, upstream_files):
         needed = [member for member in group if member == path or member not in upstream_files]
         if any(member not in available for member in needed) or len(selected.keys() | set(needed)) > CHECKS_PER_RUN:
             continue
-        selected.update((member, available[member]) for member in needed)
+        staged = set(selected)
+        for member in needed:
+            if waiting_for_prerequisite(available[member], upstream_files, staged):
+                break
+            staged.add(member)
+        else:
+            selected.update((member, available[member]) for member in needed)
     return selected.values()
 
 
@@ -596,6 +632,8 @@ def fresh_checks(oma, upstream, state_dir, formal, requested, receipts):
         scratch = Path(tmp)
         checker = make_checker(oma, upstream["head"], scratch)
         for candidate in requested:
+            if waiting_for_prerequisite(candidate, upstream["files"], accepted):
+                continue
             path, raw, digest = candidate["path"], candidate["source"], candidate["digest"]
             src = checker / path
             src.parent.mkdir(parents=True, exist_ok=True)
@@ -644,8 +682,7 @@ def fresh_checks(oma, upstream, state_dir, formal, requested, receipts):
                     src.write_bytes(git_blob(oma, upstream["head"], path))
                 else:
                     src.unlink()
-    return {path: row for path, row in accepted.items()
-            if all(member in accepted or member in upstream["files"] for member in row.get("paired_paths", []))}
+    return {row["path"]: row for row in check_inputs(accepted.values(), upstream["files"])}
 
 
 def prepare_batch(oma, base, accepted, state_dir):
@@ -1830,7 +1867,7 @@ def publish(args, state_file, state, priority_paths=None):
         if (path in covered or Path(path).stem in active_targets or (path, blob) in historical_blobs
                 or current_blob == blob or (current_blob and not path.startswith("proofs/"))
                 or (cached.get("status") == "upstream_incumbent" and cached.get("incumbent") == current_blob)
-                or (cached.get("status") in {"rejected", "fault"} and cached.get("next_attempt", 0) > time.time())):
+                or retry_cooling_down(cached, row, args.state_dir)):
             continue
         if path in paired:
             row = dict(row, paired_paths=paired[path])
@@ -1850,14 +1887,17 @@ def publish(args, state_file, state, priority_paths=None):
     changed_files = upstream.get("changed_files", ())
     checkable = [] if checker_changes else [row for row in eligible if row["path"] not in changed_files
                                            and upstream_paths_known(upstream, [row["path"]])]
+    staged = {row["path"] for row in checkable}
+    unblocked = [row for row in checkable if not waiting_for_prerequisite(row, upstream["files"], staged)]
     state["handoff_status"].update(earlier_pull_request_files=len(earlier_prs),
                                    earlier_receipt_files=len(earlier_receipts),
                                    held_for_filing_order=len(competitors),
                                    awaiting_git_checkout=len(eligible) - len(checkable),
-                                   ready_for_checker=len(checkable))
+                                   awaiting_prerequisite=len(checkable) - len(unblocked),
+                                   ready_for_checker=len(unblocked))
     if args.dry_run:
         return
-    accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, checkable, state["receipts"])
+    accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, unblocked, state["receipts"])
     if accepted:
         batch = prepare_batch(args.oma, upstream["head"], accepted, args.state_dir)
         if site is not None:
