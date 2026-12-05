@@ -36,13 +36,21 @@ def reorder (p : Equiv.Perm (Fin 3)) : Equiv.Perm (Frame n) where
   toFun s := (s.1, p.toEmbedding.trans s.2)
   invFun s := (s.1, p.symm.toEmbedding.trans s.2)
   left_inv s := by
-    apply Prod.ext rfl
-    ext i
-    simp
+    rcases s with ⟨x, a⟩
+    apply Prod.ext
+    · rfl
+    · apply DFunLike.ext
+      intro i
+      change a (p (p.symm i)) = a i
+      rw [p.apply_symm_apply]
   right_inv s := by
-    apply Prod.ext rfl
-    ext i
-    simp
+    rcases s with ⟨x, a⟩
+    apply Prod.ext
+    · rfl
+    · apply DFunLike.ext
+      intro i
+      change a (p.symm (p i)) = a i
+      rw [p.symm_apply_apply]
 
 def reroot (u : Finset (Fin 3)) (p : Equiv.Perm (Fin 3)) : Equiv.Perm (Frame n) :=
   (shift u).trans (reorder p)
