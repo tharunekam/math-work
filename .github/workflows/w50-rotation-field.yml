@@ -5,12 +5,14 @@ on:
     paths:
       - .github/workflows/w50-rotation-field.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/Rotation*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionIncidence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionCardinality.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ShapeField.lean
 permissions:
   contents: read
 concurrency:
   group: w50-rotation-field
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
