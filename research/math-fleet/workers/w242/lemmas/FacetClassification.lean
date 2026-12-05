@@ -206,4 +206,53 @@ noncomputable def tetraFacetEquiv [FiniteDimensional ℝ E] (b : AffineBasis (Fi
       obtain ⟨i, hi⟩ := eq_tetraFacet_of_mem b F.property
       exact ⟨i, Subtype.ext hi⟩⟩
 
+/-- The base facet is opposite vertex 3. Each other facet is hinged to it. -/
+def baseHinges (b : AffineBasis (Fin 4) ℝ E) : Set (Set E) :=
+  {e | ∃ i : Fin 4, i ≠ 3 ∧ e = tetraFacet b i ∩ tetraFacet b 3}
+
+theorem tetraFacet_inter_is_edge [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E)
+    {i j : Fin 4} (hij : i ≠ j) :
+    tetraFacet b i ∩ tetraFacet b j ∈ faceFamily (convexHull ℝ (range b)) 1 := by
+  let t := Finset.univ.erase i ∩ Finset.univ.erase j
+  have heq : t = (Finset.univ.erase i).erase j := by
+    ext k
+    simp [t, and_comm]
+  have hcard : t.card = 2 := by
+    have hj : j ∈ Finset.univ.erase i := by simp [Ne.symm hij]
+    rw [heq, Finset.card_erase_of_mem hj, three_vertices]
+  have ht : t.Nonempty := Finset.card_pos.mp (by rw [hcard]; decide)
+  have hface : tetraFacet b i ∩ tetraFacet b j = vertexHull b t :=
+    inter_vertexHull b _ _
+  rw [hface]
+  exact ⟨(exposed_vertexHull b t ht).1, indexed_hull_nonempty b ht,
+    finrank_vertexHull b.ind hcard⟩
+
+theorem baseHinges_subset_edges [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E) :
+    baseHinges b ⊆ faceFamily (convexHull ℝ (range b)) 1 := by
+  rintro e ⟨i, hi, rfl⟩
+  exact tetraFacet_inter_is_edge b hi
+
+theorem facet_inter_mem_baseHinges_iff [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E)
+    {i j : Fin 4} (hij : i ≠ j) :
+    (tetraFacet b i ∩ tetraFacet b j) ∈ baseHinges b ↔ i = 3 ∨ j = 3 := by
+  constructor
+  · rintro ⟨k, _, heq⟩
+    by_cases hi : i = 3
+    · exact Or.inl hi
+    right
+    by_contra hj
+    have hm : b 3 ∈ tetraFacet b i ∩ tetraFacet b j :=
+      ⟨(mem_tetraFacet_vertex b i 3).2 (Ne.symm hi),
+       (mem_tetraFacet_vertex b j 3).2 (Ne.symm hj)⟩
+    rw [heq] at hm
+    exact (mem_tetraFacet_vertex b 3 3).1 hm.2 rfl
+  · rintro (rfl | rfl)
+    · exact ⟨j, Ne.symm hij, Set.inter_comm _ _⟩
+    · exact ⟨i, hij, rfl⟩
+
+theorem facet_index_val [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E)
+    (F : faceFamily (convexHull ℝ (range b)) 2) :
+    tetraFacet b ((tetraFacetEquiv b).symm F) = F.val :=
+  congrArg Subtype.val ((tetraFacetEquiv b).apply_symm_apply F)
+
 end DurerFleet
