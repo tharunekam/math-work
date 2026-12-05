@@ -35,6 +35,8 @@ jobs:
           node "$src/verify.cjs" | tee receipt/monotone-incoming-shares.log
           node "$src/verify-edge-sectors.cjs" | tee receipt/actual-edge-sectors.log
           node "$src/verify-interior.cjs" | tee receipt/symbolic-certificate.log
+          node "$src/verify-optimal-even-sector.cjs" | tee receipt/physical-sector-hall.log
+          node "$src/verify-optimal-signed-spheres.cjs" | tee receipt/physical-sphere-hall.log
           curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c | tee receipt/release.log
           tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
@@ -48,7 +50,7 @@ jobs:
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
           export LEAN_PATH="$PWD/receipt/objects"
           sha256sum receipt/src/*.lean > receipt/sources.sha256
-          for name in ProfileTransfer CircleAverage FoldedSector EndpointAllocation IntegralEndpoint{2..9}; do
+          for name in ProfileTransfer CircleAverage FoldedSector EndpointAllocation SignedPhysicalTransport IntegralEndpoint{2..9}; do
             lean -j1 -R receipt/src -o "receipt/objects/$name.olean" "receipt/src/$name.lean" 2>&1 | tee "receipt/logs/$name.log"
             grep -E 'depends on axioms|does not depend on any axioms' "receipt/logs/$name.log"
             if grep -F sorryAx "receipt/logs/$name.log"; then exit 1; fi
