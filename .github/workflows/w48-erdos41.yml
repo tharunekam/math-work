@@ -69,7 +69,7 @@ jobs:
           leanbin=$(elan which lean)
           cd "$stage"
           result=0
-          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale HistogramVariance CompatibleShifts DigitProjections SumsetCircuits IntegerHistogram DepthFourteen DepthFourteenUpstream IntegerAntialignment ShellBinPacking CollisionResidual; do
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale HistogramVariance CompatibleShifts DigitProjections SumsetCircuits IntegerHistogram DepthFourteen DepthFourteenUpstream IntegerAntialignment ShellBinPacking CollisionResidual PrefixTransplant StructuralUpstream RootedDeadline DepthFourteenExtensions; do
             echo "Compiling $module"
             sha256sum "$module.lean"
             "$leanbin" -o "$module.olean" "$module.lean" || result=1
@@ -95,6 +95,10 @@ jobs:
           echo 'import IntegerAntialignment' >> Audit.lean
           echo 'import ShellBinPacking' >> Audit.lean
           echo 'import CollisionResidual' >> Audit.lean
+          echo 'import RootedDeadline' >> Audit.lean
+          echo 'import DepthFourteenExtensions' >> Audit.lean
+          echo '#print axioms Erdos41.PrefixSearch.root_iff_prescribed_prefix' >> Audit.lean
+          echo '#print axioms Erdos41.DepthFourteen.smaller_extension_collision' >> Audit.lean
           echo '#print axioms Erdos41.IntegerHistogram.antialignment_defect' >> Audit.lean
           echo '#print axioms Erdos41.shell_occurrences_budget' >> Audit.lean
           echo '#print axioms Erdos41.ColoredCollision.residual_three' >> Audit.lean

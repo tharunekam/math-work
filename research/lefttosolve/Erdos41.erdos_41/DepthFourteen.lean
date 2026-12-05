@@ -8,6 +8,9 @@ namespace Erdos41.DepthFourteen
 /-- The normalized row attaining the computational depth-fourteen optimum. -/
 def row : List Nat := [0,1,4,26,38,83,126,300,393,546,769,1007,1297,1566]
 
+/-- First admissible one-point continuation of this row. -/
+def continuation : List Nat := row ++ [2704]
+
 /-- Bucket s/64 stores the three row indices, packed in base sixteen, at key
 s%64. Every entry is checked against the original integers in the theorem below. -/
 private def decodeTable : Array (List (Nat × Nat)) := #[
@@ -53,51 +56,104 @@ private def decodeTable : Array (List (Nat × Nat)) := #[
   [(9,2205), (49,2731)],
   [(0,2491), (13,189), (14,445), (17,701), (34,204), (35,460), (38,716), (39,957), (44,1980), (51,1213), (52,2476), (60,972)],
   [(8,1228), (11,1965), (32,1469), (34,2461), (53,1484)],
-  [(9,2236), (11,1725), (32,1740), (40,2221)],
-  [(31,2747)],
-  [(19,2732), (34,2492), (47,205), (48,461), (51,717), (57,1981)],
-  [(1,2477), (9,973), (14,1996), (21,1229)],
-  [(2,1485), (22,2237), (43,2252), (45,1741)],
-  [(13,3003)],
-  [(1,2748), (32,2733), (47,2493), (60,221), (61,477)],
-  [(0,733), (4,2508), (22,989), (27,1997), (34,1245)],
-  [(15,1501), (56,2253), (58,1757)],
-  [(47,3004)],
-  [(14,2749), (35,2764)],
-  [(17,2509), (40,2013)],
+  [(9,2236), (11,1725), (16,14), (17,30), (18,286), (20,46), (21,302), (24,558), (32,1740), (40,2221), (42,62), (43,318), (46,574), (54,78), (55,334), (58,590)],
+  [(4,830), (16,846), (28,1102), (31,2747), (35,94), (36,350), (39,606), (61,862)],
+  [(9,1118), (14,110), (15,366), (18,622), (19,2732), (34,2492), (40,878), (47,205), (48,461), (51,717), (52,1134), (54,1374), (57,1981)],
+  [(1,2477), (9,973), (14,1996), (21,1229), (33,1390)],
+  [(2,1485), (12,1646), (22,2237), (43,2252), (45,1741), (60,126), (61,382)],
+  [(0,638), (13,3003), (22,894), (34,1150)],
+  [(1,2748), (15,1406), (25,142), (26,398), (29,654), (32,2733), (47,2493), (51,910), (58,1662), (60,221), (61,477), (63,1166)],
+  [(0,733), (4,2508), (22,989), (27,1997), (34,1245), (44,1422)],
+  [(15,1501), (23,1678), (50,158), (51,414), (54,670), (56,2253), (58,1757)],
+  [(12,926), (24,1182), (40,1918), (47,3004)],
+  [(5,1438), (14,2749), (35,2764), (48,1694)],
+  [(5,1934), (17,2509), (40,2013)],
+  [(17,174), (18,430), (21,686), (34,2190), (43,942), (55,1198)],
+  [(5,2269), (30,1950), (36,1454), (60,3005)],
+  [(15,1710), (17,3020), (48,2765), (59,2206)],
+  [(30,2525), (63,190)],
+  [(0,446), (3,702), (25,958), (37,1214), (61,1966)],
+  [(18,1470), (20,2462), (61,1726)],
+  [(26,2222), (30,3021), (51,3276), (61,2781)],
   [],
-  [(5,2269), (60,3005)],
-  [(17,3020), (48,2765)],
-  [(30,2525)],
-  [],
-  [],
-  [(30,3021), (51,3276), (61,2781)],
-  [],
-  [],
-  [],
-  [(43,3037)],
+  [(33,206), (34,462), (37,718), (43,1982), (51,2478), (59,974)],
+  [(7,1230), (52,1486)],
+  [(8,2238), (31,1742), (43,3037)],
   [(0,3277)],
-  [],
-  [],
-  [],
+  [(18,2734), (33,2494), (46,222), (47,478), (50,734)],
+  [(8,990), (13,1998), (20,1246)],
+  [(1,1502), (42,2254), (44,1758)],
   [(13,3293)],
+  [(0,2750)],
+  [(3,2510), (26,2014)],
+  [(55,2270)],
+  [(26,3549), (46,3006)],
+  [(34,2766)],
+  [(16,2526)],
+  [],
+  [],
+  [(16,3022), (47,2782)],
   [],
   [],
   [],
-  [(26,3549)]]
+  [(29,3038), (50,3278)],
+  [],
+  [(32,238), (33,494), (36,750), (58,1006)],
+  [(6,1262), (51,1518)],
+  [(30,1774), (63,3294)],
+  [],
+  [],
+  [(12,2030)],
+  [(41,2286)],
+  [(12,3550)],
+  [],
+  [(2,2542)],
+  [],
+  [],
+  [(33,2798)],
+  [],
+  [],
+  [],
+  [(15,3054)],
+  [],
+  [],
+  [],
+  [(49,3310)],
+  [],
+  [],
+  [],
+  [(62,3566)],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [(48,3822)]]
 
 private def decode (s : Nat) : List Nat :=
   let bucket := decodeTable[s / 64]?.getD []
   let code := (List.lookup (s % 64) bucket).getD 0
-  [row[code / 256]?.getD 0, row[code / 16 % 16]?.getD 0, row[code % 16]?.getD 0]
+  [continuation[code / 256]?.getD 0, continuation[code / 16 % 16]?.getD 0, continuation[code % 16]?.getD 0]
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 1600000 in
 private theorem decoded :
-    row.all (fun a => row.all (fun b => row.all (fun c =>
+    continuation.all (fun a => continuation.all (fun b => continuation.all (fun c =>
       (decode (a+b+c)).isPerm [a,b,c]))) = true := by decide
 
-private theorem represents {a b c : Nat} (ha : a ∈ row) (hb : b ∈ row) (hc : c ∈ row) :
+private theorem represents {a b c : Nat} (ha : a ∈ continuation) (hb : b ∈ continuation) (hc : c ∈ continuation) :
     (decode (a+b+c)).Perm [a,b,c] := by
   have H := List.all_eq_true.mp decoded a ha
   have H' := List.all_eq_true.mp H b hb
@@ -105,13 +161,21 @@ private theorem represents {a b c : Nat} (ha : a ∈ row) (hb : b ∈ row) (hc :
 
 /-- Every unordered triple of actual row values, including repetitions, is
 uniquely determined by its sum. -/
-theorem triple_unique {a b c d e f : Nat}
-    (ha : a ∈ row) (hb : b ∈ row) (hc : c ∈ row)
-    (hd : d ∈ row) (he : e ∈ row) (hf : f ∈ row)
+theorem continuation_unique {a b c d e f : Nat}
+    (ha : a ∈ continuation) (hb : b ∈ continuation) (hc : c ∈ continuation)
+    (hd : d ∈ continuation) (he : e ∈ continuation) (hf : f ∈ continuation)
     (hs : a+b+c=d+e+f) : [a,b,c].Perm [d,e,f] := by
   have H := (represents ha hb hc).symm
   rw [hs] at H
   exact H.trans (represents hd he hf)
+
+theorem triple_unique {a b c d e f : Nat}
+    (ha : a ∈ row) (hb : b ∈ row) (hc : c ∈ row)
+    (hd : d ∈ row) (he : e ∈ row) (hf : f ∈ row)
+    (hs : a+b+c=d+e+f) : [a,b,c].Perm [d,e,f] := by
+  exact continuation_unique (List.mem_append_left _ ha) (List.mem_append_left _ hb)
+    (List.mem_append_left _ hc) (List.mem_append_left _ hd) (List.mem_append_left _ he)
+    (List.mem_append_left _ hf) hs
 
 theorem increasing : row.Pairwise (· < ·) ∧ row.length = 14 := by decide
 
@@ -119,6 +183,7 @@ theorem increasing : row.Pairwise (· < ·) ∧ row.length = 14 := by decide
 theorem cubic_deadlines : row.zipIdx.all (fun p =>
     decide (2197*p.1 ≤ 1297*(p.2+1)^3)) = true ∧ row[12]? = some 1297 := by decide
 
+#print axioms continuation_unique
 #print axioms triple_unique
 #print axioms cubic_deadlines
 end Erdos41.DepthFourteen
