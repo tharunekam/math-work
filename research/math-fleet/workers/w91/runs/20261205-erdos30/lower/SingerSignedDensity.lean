@@ -21,7 +21,7 @@ theorem fourier_error_of_density (f : ℝ → ℝ) (hf : Integrable f)
     |∫ x in l..r, Real.cos (t*x+θ) * f x| ≤ |t| * (2*(A+(b-c)*H)) := by
   let D := cumulative f l
   have hI (a b' : ℝ) : IntervalIntegrable f volume a b' := hf.intervalIntegrable
-  have hD : Continuous D := intervalIntegral.continuous_primitive hI l
+  have hD : Continuous D := hf.continuous_primitive l
   have hAC : AbsolutelyContinuousOnInterval D l r :=
     (hI l r).absolutelyContinuousOnInterval_intervalIntegral (c := l) (by simp)
   have hDl : D l=0 := by simp [D, cumulative]
@@ -34,6 +34,7 @@ theorem fourier_error_of_density (f : ℝ → ℝ) (hf : Integrable f)
       calc
         _ ≤ ∫ _ in x..y, (0:ℝ) := by
           apply intervalIntegral.integral_mono_ae_restrict hxy (hI x y) intervalIntegrable_const
+          change ∀ᵐ z ∂volume.restrict (Icc x y), f z ≤ (0 : ℝ)
           rw [ae_restrict_iff' measurableSet_Icc]
           filter_upwards [hmiddle] with z hz hmem
           exact hz ⟨hx.1.trans hmem.1, hmem.2.trans hy.2⟩
@@ -42,6 +43,7 @@ theorem fourier_error_of_density (f : ℝ → ℝ) (hf : Integrable f)
   have htail (x : ℝ) (hx : x ∈ Icc b r) : D x ≤ 0 := by
     have hsign : 0 ≤ ∫ z in x..r, f z := by
       apply intervalIntegral.integral_nonneg_of_ae_restrict hx.2
+      change ∀ᵐ z ∂volume.restrict (Icc x r), (0 : ℝ) ≤ f z
       rw [ae_restrict_iff' measurableSet_Icc]
       filter_upwards [hafter] with z hz hmem
       exact hz ⟨hx.1.trans hmem.1, hmem.2⟩

@@ -154,7 +154,7 @@ if ok:
     ok, audit = audit_guard(args.guard)
     receipt.update(audit)
 
-for guard_name, receipt_key in [('VerifiedCoreGuard', 'verified_core'), ('VerifiedNextGuard', 'verified_next'), ('VerifiedConstructionGuard', 'verified_construction')]:
+for guard_name, receipt_key in [('VerifiedCoreGuard', 'verified_core'), ('VerifiedNextGuard', 'verified_next'), ('VerifiedConstructionGuard', 'verified_construction'), ('VerifiedTransportGuard', 'verified_transport')]:
     source = root / 'ci' / (guard_name + '.lean')
     imports = set(re.findall(r'^import (\w+)$', source.read_text(), re.M))
     passed = {Path(step['source']).stem for step in receipt['steps'] if step['exit_code'] == 0 and step.get('clean_source_output', True)}

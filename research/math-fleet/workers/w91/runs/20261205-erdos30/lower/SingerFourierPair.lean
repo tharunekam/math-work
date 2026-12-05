@@ -59,8 +59,8 @@ theorem paired_cosine_error (D : ℝ → ℝ) (hD : Continuous D) {l r : ℝ} (h
   intro x
   have harg : HasDerivAt (fun z : ℝ => t*z+θ) t x := by
     simpa using (((hasDerivAt_id x).const_mul t).add_const θ)
-  have hd := ((harg.cos.const_mul A).sub ((harg.sub_const t).cos.const_mul B)).deriv
-  change |deriv (fun z : ℝ => A*Real.cos (t*z+θ)-B*Real.cos (t*z+θ-t)) x| ≤ _
+  have hd : deriv g x = A*(-Real.sin (t*x+θ)*t)-B*(-Real.sin (t*x+θ-t)*t) :=
+    ((harg.cos.const_mul A).sub ((harg.sub_const t).cos.const_mul B)).deriv
   rw [hd]
   calc
     _ = |t| * |A*Real.sin (t*x+θ)-B*Real.sin (t*x+θ-t)| := by

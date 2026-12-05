@@ -104,7 +104,7 @@ private theorem position_balance {p : ZMod k → ZMod M} (hp : ordered p)
 
 private theorem sum_rotate (a : ZMod k) (f : ZMod k → ℕ) :
     (∑ i : ZMod k, f (i+a))=∑ i : ZMod k, f i := by
-  exact (Equiv.addRight a).sum_comp f
+  exact Fintype.sum_equiv (Equiv.addRight a) (fun i => f (i+a)) f (fun _ => rfl)
 
 private theorem sum_carry (j : ℕ) (hj : j < k) :
     (∑ i : ZMod k, carry i j)=j := by

@@ -75,6 +75,16 @@ jobs:
           if [[ "$RULERS_ONLY" == true ]]; then extra+=(--rulers); fi
           if [[ "$SPECTRAL_ONLY" == true ]]; then extra+=(--spectral); fi
           python3 evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py --fc "$GITHUB_WORKSPACE/formal" --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --results "$GITHUB_WORKSPACE/results" "${extra[@]}"
+      - name: Print the exact compiler receipt for remote replay
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f results/RESEARCH_KERNEL_RECEIPT.json ]]; then
+            echo W91_KERNEL_RECEIPT_BEGIN
+            cat results/RESEARCH_KERNEL_RECEIPT.json
+            echo W91_KERNEL_RECEIPT_END
+            sha256sum results/RESEARCH_KERNEL_RECEIPT.json
+          fi
       - name: Preserve standalone research receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
