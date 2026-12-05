@@ -39,3 +39,17 @@ node check-witnesses.mjs
 Two depth-one SAT witnesses, one at each endpoint, make the bound sharp. The five stored witnesses also exhibit both joined edge types. The compressed proof traces occupy 823,878 and 1,000,319 bytes. Each is larger than the current direct 16-point candidate.
 
 The original direct canonical H1 and all proposed parent/child check statuses are tracked separately. This packet has no effect on upstream claims or submission status.
+
+## Reproduced unit-mask census
+
+The archived census now contains 256 pairwise distinct forced-sign-mask projections for each endpoint. For each side, masks-*.jsonl records 128 projections from the unrestricted instance, and disjoint-*.jsonl records 128 more after adding clauses forcing the two masks to be disjoint. Both tables were checked together for pairwise distinctness. Each entry contains all 455 old triple signs and 210 unary projection bits. The independent all-triples validator checks all seven pins, all old packets, every relevant monochromatic set and joined pair, recreates both masks and measures the shortest conflict path.
+
+The first 128 on each side all have an immediate unit clash. In the second group every example has a shortest path of one edge. For 11 left examples and 69 right examples no packet-only path exists at any length, so a joined implication is needed. The other 117 left and 59 right examples admit a one-edge packet contradiction. The separate distance-two examples above show why the one-edge bound is insufficient globally. Enumeration was stopped at 128 per group; counts are lower bounds.
+
+Run the independent verification with:
+
+```sh
+python3 check_unit_masks.py masks-0.jsonl disjoint-0.jsonl masks-15.jsonl disjoint-15.jsonl
+```
+
+To regenerate a group, use `python3 enumerate_units.py --omitted 0 --solver /path/to/cadical --out masks-0.jsonl`. Pass `--disjoint` for the restricted group and `--omitted 15` for the right endpoint. Each summary records elapsed time and the base clause counts.
