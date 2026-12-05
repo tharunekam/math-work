@@ -1,0 +1,15 @@
+# A pentagon-packing proof of the exact regular-center minimum
+
+Write q=(1,3,3,1,3,4,4,3,4,4,3,1,1) and work initially in units of q. The edge weight on the unordered original edge {i,j} is q_i q_j. The total edge weight is 210, with weighted degree sum_j A_ij q_j = 12 at every vertex. A half has total mass 35/2.
+
+The 22 listed original pentagons, counted with their specified integer multiplicities, give an exact decomposition of the weighted edges into 42 pentagons. For each of the 28 original edges the sum of the multiplicities of pentagons containing that edge equals q_i q_j. A binary cut crosses at most four edges in each pentagon, so its total weight is at most 168. The cut of a vertex subset S has weight 12 q(S) minus twice the total internal edge weight, so every such cut has even weight. The cuts exceeding 166 must attain 168 and cross every pentagon of the decomposition four times.
+
+Fourteen pentagons from the decomposition already restrict the 8,192 masks to eight possible cuts. The numbers left by successive filters are 2,560, 800, 268, 98, 52, 40, 34, 28, 22, 16, 14, 12, 10, 8. The eight survivors are 1452, 1731, 3398, 3417, 4774, 4793, 6460 and 6739. Each attains 168, and its vertex mass is either 17 or 18.
+
+For a real selection 0<=s<=q, the unordered crossing weight is the sum over edges of s_i(q_j-s_j)+s_j(q_i-s_i). At total mass 35/2, regularity gives crossing weight 210-2E(s), where E(s) is unordered internal energy. To maximize crossing weight on this mass slice, it suffices to allow at most one coordinate strictly between its bounds. Indeed on a mass exchange between two free coordinates, E is concave or affine and can be decreased weakly by moving to an endpoint. The resulting maximizer lies along an edge joining two binary selections. Crossing weight is affine on that edge because the graph has no loops.
+
+If neither binary endpoint has cut weight 168, the whole edge has crossing weight at most 166. Otherwise start at a weight-168 cut. An endpoint of vertex mass 17 must add a half unit at an absent vertex i. The loss per unit added is 2 q(N(i) intersect S)-12. An endpoint of vertex mass 18 must remove a half unit at a present vertex i. The loss per unit removed is 12-2 q(N(i) intersect S). For the eight masks, the exact original adjacency rows give restoring losses only 4, 6 or 12 at every eligible vertex. The half-unit adjustment therefore costs at least two and gives a balanced crossing weight at most 166.
+
+Hence every real half has E(s)>=22. The explicit half (0,5,6,0,0,0,8,0,8,0,6,2,0)/2 in q units attains 22. Normalizing the capacities by 35 yields minimum 22/1225. This lower bound uses the 42-cycle decomposition, parity and the finite list of exceptional maximum cuts. It is independent of the earlier enumeration of 10,722 half-polytope vertices.
+
+Run `node verify_pentagon_packing.mjs regular-center.json cycle-packing.json` to reproduce the edge-by-edge decomposition, the complete extremal masks and every restoring slope. An exact packing, its row trace and the finite verifier are included.
