@@ -216,13 +216,35 @@ def emit(cuts, roots, final=False):
     return "".join(lines) + "\nend MathFleet.W114.Branch47Upper\n"
 
 
+
+def apply_degree_cursors(cuts, degree):
+    if degree["format"] != "W114-degree-v1" or degree["root"] != cuts["root"]:
+        raise ValueError("the degree stream does not cover the same root")
+    rows = cuts["chunks"]
+    positions = degree["cut_start_end"]
+    assert len(positions) == len(rows)
+    for row, (index, start, stop) in zip(rows, positions):
+        assert row["id"] == index and 0 <= start <= stop <= degree["cut_bits"]
+        row["begin"]["bit"] = start
+        row["end"]["bit"] = stop
+    for row in rows:
+        for dep in row["deps"]:
+            assert row["begin"]["bit"] <= rows[dep]["begin"]["bit"] <= rows[dep]["end"]["bit"] <= row["end"]["bit"]
+    root = rows[cuts["root"]]
+    assert root["begin"]["bit"] == 0 and root["end"]["bit"] == degree["cut_bits"]
+    assert root["end"]["byte"] == degree["sparse_bytes"]
+    assert root["end"]["index"] == degree["nonterminals"]
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("cuts",type=Path)
+    cli.add_argument("degree_cursors",type=Path)
     cli.add_argument("destination",type=Path)
     cli.add_argument("--benchmark",nargs="+",type=int)
     args=cli.parse_args()
     cuts=json.loads(args.cuts.read_text())
+    apply_degree_cursors(cuts, json.loads(args.degree_cursors.read_text()))
     args.destination.mkdir(parents=True,exist_ok=True)
     out=emit(cuts,args.benchmark or [cuts["root"]],not args.benchmark)
     name="Branch47Benchmark" if args.benchmark else "Branch47Upper"
