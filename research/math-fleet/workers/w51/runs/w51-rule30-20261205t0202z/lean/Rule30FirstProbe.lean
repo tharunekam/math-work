@@ -1,5 +1,7 @@
 import Rule30PhysicalRewind
 
+/-! One rewound snapshot records the least incorrect center-clock sample. -/
+
 namespace W51.PhysicalRewind
 
 open W51.ForcedEast W51.DyadicDetector W51.RootCriterion

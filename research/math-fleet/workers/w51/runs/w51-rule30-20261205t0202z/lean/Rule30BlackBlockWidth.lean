@@ -1,5 +1,11 @@
 import FormalConjectures.Other.Rule30
 
+/-! # Minimum western support width for a black run ending in white
+
+The R2 western recurrence forces a checkerboard prefix and one flipped terminal bit.
+This gives the exact least support width for the finite block.
+-/
+
 namespace W51.ForcedWest
 
 abbrev Row := ℕ → Bool

@@ -24,7 +24,8 @@ private theorem diff (a b c : Bool) : xor (xor a c) (xor b c) = xor a b := by
   cases a <;> cases b <;> cases c <;> rfl
 
 private theorem same (a b c : Bool) (h : xor a b = xor b c) : a = c := by
-  cases a <;> cases b <;> cases c <;> decide +revert
+  revert h
+  cases a <;> cases b <;> cases c <;> decide
 
 theorem step_local (a b : Row) (d : ℕ) (h : ∀ j ≤ d, a j = b j) :
     step a d = step b d := by

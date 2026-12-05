@@ -1,5 +1,7 @@
 import Rule30StripeObstruction
 
+/-! Finite stripe truncations retain two sharp, outward-moving fronts at every age. -/
+
 namespace W51.StripeObstruction
 
 def Sharp (row : ℤ → Bool) (r : ℕ) : Prop :=
@@ -28,13 +30,16 @@ theorem sharp_step (row : ℤ → Bool) (r : ℕ) (fronts : Sharp row r) :
   constructor
   · have hi : -((r+1 : ℕ) : ℤ) + 1 = -(r : ℤ) := by omega
     rw [Rule30.step, out (-((r+1 : ℕ) : ℤ)-1) (by left; omega),
-      out (-((r+1 : ℕ) : ℤ)) (by left; omega), hi, west] <;> rfl
+      out (-((r+1 : ℕ) : ℤ)) (by left; omega), hi, west]
+    rfl
   constructor
   · have hi : ((r+1 : ℕ) : ℤ) - 1 = (r : ℤ) := by omega
     rw [Rule30.step, hi, east, out ((r+1 : ℕ) : ℤ) (by right; omega),
-      out (((r+1 : ℕ) : ℤ)+1) (by right; omega)] <;> rfl
+      out (((r+1 : ℕ) : ℤ)+1) (by right; omega)]
+    rfl
   · intro i hi
-    rw [Rule30.step, out (i-1) (by omega), out i (by omega), out (i+1) (by omega)] <;> rfl
+    rw [Rule30.step, out (i-1) (by omega), out i (by omega), out (i+1) (by omega)]
+    rfl
 
 /-- The finite truncations with the arbitrarily long fixed-lag
 obstruction have two exact outward-moving occupied fronts at every

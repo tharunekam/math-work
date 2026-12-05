@@ -45,14 +45,14 @@ theorem has_extension_iff (a : Code) :
     (∃ b, extend b = a) ↔ a 0 ≠ a 1 := by
   constructor
   · rintro ⟨b, rfl⟩
-    change !(b 0) ≠ b 0
+    change (!(b 0)) ≠ b 0
     cases b 0 <;> decide
   · intro h
     refine ⟨fun j => a (j + 1), ?_⟩
     funext j
     cases j with
     | zero =>
-      change !(a 1) = a 0
+      change (!(a 1)) = a 0
       cases hv : a 0 <;> cases hw : a 1 <;> simp_all
     | succ j => rfl
 
@@ -83,9 +83,6 @@ theorem tick_extension_depth_iff (a : Code) (n : ℕ) :
 def edgeCode (row : ℤ → Bool) (R : ℤ) : Code :=
   fun j => row (R - (j : ℤ) - 1)
 
-private theorem xor_one (a : Bool) : xor a true = !a := by
-  cases a <;> rfl
-
 /-- The physical update in a frame traveling with the black right edge. -/
 theorem edgeCode_step (row : ℤ → Bool) (R : ℤ) (h : row R = true) :
     edgeCode (Rule30.step row) (R + 1) = tick (edgeCode row R) := by
@@ -96,10 +93,10 @@ theorem edgeCode_step (row : ℤ → Bool) (R : ℤ) (h : row R = true) :
     rw [show R + 1 - (k : ℤ) - 1 = R - k by omega]
   rw [at_depth]
   cases j with
-  | zero => simp [tick, edgeCode, h, xor_one]
+  | zero => simp [tick, edgeCode, h]
   | succ j =>
     cases j with
-    | zero => simp [tick, edgeCode, h, xor_one]
+    | zero => simp [tick, edgeCode, h]
     | succ k =>
       change xor (row (R - ((k + 2 : ℕ) : ℤ) - 1))
         (row (R - ((k + 2 : ℕ) : ℤ)) || row (R - ((k + 2 : ℕ) : ℤ) + 1)) =

@@ -55,11 +55,11 @@ private theorem right_period (d : ℕ) (i : ℤ) (hi : i ≤ (d : ℤ)) (t : ℕ
 /-- Depth d resets to its initially white value at absolute time 2^d. -/
 theorem singleton_dyadic_white (d : ℕ) (hd : 0 < d) :
     Rule30.state (2^d) (((2^d : ℕ) : ℤ) - (d : ℤ)) = false := by
+  change rightBit (d : ℤ) (2^d) = false
   have h := right_period d (d : ℤ) (by omega) 0
-  have hn : (0 : ℤ) - (d : ℤ) ≠ 0 := by omega
   simpa only [Nat.zero_add] using
     (show rightBit (d : ℤ) (0+2^d) = false from
-      h.trans (by simp [rightBit, Rule30.state, hd.ne', hn]))
+      h.trans (by simp [rightBit, Rule30.state, hd.ne']))
 
 theorem equal_interior (w v a : ℕ → Bool) (s : ℕ)
     (h : ∀ u < s, w u = v u) : ∀ j, east w a s (j+1) = east v a s (j+1) := by
@@ -75,7 +75,8 @@ theorem equal_interior (w v a : ℕ → Bool) (s : ℕ)
     rw [east_succ, east_succ, eqs j, eqs (j+1), eqs (j+2)]
 
 private theorem xor_ne (a b c : Bool) (h : a ≠ b) : xor a c ≠ xor b c := by
-  cases a <;> cases b <;> cases c <;> decide +revert
+  revert h
+  cases a <;> cases b <;> cases c <;> decide
 
 /-- A first boundary error propagates along its fastest eastern ray.
 Later boundary values can be arbitrary. -/
@@ -130,7 +131,9 @@ theorem first_error_black (N p s : ℕ)
   have bound := le_pow d
   have ht : N+(s+k) = 2^d := by dsimp [k,d] at *; omega
   have ht' : 2^d-N = s+k := by omega
-  have hx : (k : ℤ) = ((2^d : ℕ) : ℤ) - (d : ℤ) := by dsimp [k]; omega
+  have hx : (k : ℤ) = ((2^d : ℕ) : ℤ) - (d : ℤ) := by
+    change ((2^d-d : ℕ) : ℤ) = ((2^d : ℕ) : ℤ)-(d : ℤ)
+    exact Nat.cast_sub bound
   have bad := (rightmost_error (guess N p) (fun u => Rule30.centerColumn (N+u))
     (fun j => Rule30.state N ((j+1 : ℕ) : ℤ)) s k h hs).1
   rw [canonical_restart, ht, hx, singleton_dyadic_white d hd] at bad

@@ -1,5 +1,7 @@
 import Rule30TwoFronts
 
+/-! Sharp singleton fronts bound the first spatial discrepancies and give a sufficient criterion for temporal nonperiodicity. -/
+
 namespace W51.TwoFronts
 
 open W51.Rule30Strip
@@ -12,7 +14,8 @@ theorem right_exterior (t : ℕ) (i : ℤ) (outside : (t : ℤ) < i) :
     simp [hne]
   | succ t ih =>
     change xor (Rule30.state t (i-1)) (Rule30.state t i || Rule30.state t (i+1)) = false
-    rw [ih (i-1) (by omega), ih i (by omega), ih (i+1) (by omega)] <;> rfl
+    rw [ih (i-1) (by omega), ih i (by omega), ih (i+1) (by omega)]
+    rfl
 
 theorem right_edge (t : ℕ) : Rule30.state t (t : ℤ) = true := by
   induction t with
@@ -21,7 +24,8 @@ theorem right_edge (t : ℕ) : Rule30.state t (t : ℤ) = true := by
     rw [Rule30.state_succ, Rule30.step]
     have hl : ((t+1 : ℕ) : ℤ) - 1 = (t : ℤ) := by omega
     rw [hl, ih, right_exterior t ((t+1 : ℕ) : ℤ) (by omega),
-      right_exterior t (((t+1 : ℕ) : ℤ)+1) (by omega)] <;> rfl
+      right_exterior t (((t+1 : ℕ) : ℤ)+1) (by omega)]
+    rfl
 
 def FirstEast (T U d : ℕ) : Prop :=
   0 < d ∧ Rule30.state T (d : ℤ) ≠ Rule30.state U (d : ℤ) ∧

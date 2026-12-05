@@ -1,6 +1,8 @@
 import Rule30TwoFronts
 import Rule30DecoderEndpoints
 
+/-! The two outer discrepancies of a finite cone are related by the gate colors along its inward eastern diagonal. -/
+
 namespace W51.TwoFronts
 
 open W51.ForcedEast W51.WestInverse

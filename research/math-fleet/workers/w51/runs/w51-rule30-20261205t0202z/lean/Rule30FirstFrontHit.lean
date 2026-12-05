@@ -1,5 +1,7 @@
 import Rule30FrontRadii
 
+/-! Equal starting centers diverge at exactly the western discrepancy radius when the first eastern discrepancy is farther away. -/
+
 namespace W51.TwoFronts
 
 /-- Equality of a radius-n interval at two starting ages determines its
@@ -32,7 +34,9 @@ theorem first_center_hit_of_strict_radii (T U e w : ℕ)
     | ofNat j =>
       cases j with
       | zero => exact initial
-      | succ j => exact east.2.2 (j+1) (by omega) (by omega)
+      | succ j =>
+        change (j : ℤ) + 1 ≤ 0 + (k : ℤ) at high
+        exact east.2.2 (j+1) (by omega) (by omega)
     | negSucc j => exact west.2.2 (j+1) (by omega) (by omega)
   obtain ⟨k,hk,bad⟩ := strict_radii_force_center T U e w east west order
   have last : k = w := by

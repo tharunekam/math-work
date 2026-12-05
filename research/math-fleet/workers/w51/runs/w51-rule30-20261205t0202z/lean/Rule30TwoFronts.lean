@@ -1,6 +1,8 @@
 import ForcedEastCone
 import Rule30FiniteDeadline
 
+/-! Comparing two singleton snapshots with equal finite center traces locates a forced eastern discrepancy. -/
+
 namespace W51.TwoFronts
 
 open W51.ForcedEast W51.WestInverse W51.Rule30Strip
@@ -45,7 +47,8 @@ theorem east_mismatch_of_west (T U d : ℕ)
 /-- The cell immediately east of the left edge is always black
 after the first tick. -/
 theorem left_inner_black (t : ℕ) : Rule30.state (t+1) (-(t : ℤ)) = true := by
-  rw [Rule30.state_succ, Rule30.step, left_exterior t (-(t : ℤ)-1) (by omega), left_edge t] <;> rfl
+  rw [Rule30.state_succ, Rule30.step, left_exterior t (-(t : ℤ)-1) (by omega), left_edge t]
+  rfl
 
 /-- For two rows at least two ticks apart, a center collision through
 the penultimate western depth forces different initial eastern sites

@@ -1,6 +1,8 @@
 import FormalConjectures.Other.Rule30
 import Mathlib.Data.ZMod.Basic
 
+/-! A period-seven spatial pattern and its finite truncations obstruct strict radius separation at odd temporal lags. -/
+
 namespace W51.StripeObstruction
 
 /-- Four successive rows on the spatial ring of length seven.
@@ -28,7 +30,7 @@ private theorem ring_east : ∀ t a : ZMod 4,
 /-- At every positive odd lag, the first eastern discrepancy is already
 at the first site at every tick. A strictly nearer western site is impossible. -/
 theorem east_differs_every_odd_lag (t a : ℕ) : line (t + (2*a+1)) 1 ≠ line t 1 := by
-  simpa only [line, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Int.cast_one] using
+  simpa only [line, Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat, Int.cast_one] using
     ring_east (t : ZMod 4) (a : ZMod 4)
 
 private theorem ring_center : ∀ a : ZMod 4,
@@ -40,7 +42,7 @@ theorem center_differs_cofinally_odd (a N : ℕ) :
     ∃ t ≥ N, line (t+(2*a+1)) 0 ≠ line t 0 := by
   refine ⟨4*N+2, by omega, ?_⟩
   have h4 : (4 : ZMod 4) = 0 := by decide
-  simpa only [line, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Int.cast_zero, h4,
+  simpa only [line, Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat, Int.cast_zero, h4,
     zero_mul, zero_add] using ring_center (a : ZMod 4)
 
 def evol (row : ℤ → Bool) : ℕ → ℤ → Bool

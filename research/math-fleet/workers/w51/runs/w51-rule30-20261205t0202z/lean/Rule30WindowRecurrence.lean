@@ -1,5 +1,7 @@
 import Rule30FirstFrontHit
 
+/-! Pigeonhole and finite propagation give aligned repetitions of every fixed finite observation shape. -/
+
 namespace W51.TwoFronts
 
 /-- Fix a spatial radius B, duration H, earliest age N and desired lag

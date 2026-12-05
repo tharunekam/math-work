@@ -1,5 +1,10 @@
 import FormalConjectures.Other.Rule30
 
+/-! # Two western stripe histories for isolated black clocks
+
+The two infinite histories have opposite exterior cells for every even-supported clock.
+-/
+
 namespace W51.StripeWitnesses
 
 def evenBit (n : ℕ) : Bool := decide (n % 2 = 0)
