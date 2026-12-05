@@ -25,13 +25,13 @@ def activity (t : Nat) : Int :=
     signed00 (cell t 5) (cell t 6) (cell t 0)
 
 theorem cycle_bias :
-    prefix (fun t => sign (cell t 0)) 4 = 2 ∧
-    prefix (fun t => sign (cell t 5)) 4 = 0 ∧ prefix activity 4 = 1 := by decide
+    signedPrefix (fun t => sign (cell t 0)) 4 = 2 ∧
+    signedPrefix (fun t => sign (cell t 5)) 4 = 0 ∧ signedPrefix activity 4 = 1 := by decide
 
 theorem cycle_activity_repeats (t : Nat) : activity (t + 4) = activity t := by
   simp only [activity, period_four]
 
-theorem activity_all_cycles (m : Nat) : prefix activity (4 * m) = (m : Int) := by
+theorem activity_all_cycles (m : Nat) : signedPrefix activity (4 * m) = (m : Int) := by
   induction m with
   | zero => decide
   | succ m ih =>
@@ -42,7 +42,7 @@ theorem activity_all_cycles (m : Nat) : prefix activity (4 * m) = (m : Int) := b
       | succ k hk =>
         rw [show 4 * (k + 1) + r = (4 * k + r) + 4 by omega, cycle_activity_repeats, hk]
     rw [show 4 * (m + 1) = (4 * m + 0) + 1 + 1 + 1 + 1 by omega]
-    simp only [prefix]
+    simp only [signedPrefix]
     rw [Nat.add_zero, ih]
     have h0 := ha 0
     have h1 := ha 1

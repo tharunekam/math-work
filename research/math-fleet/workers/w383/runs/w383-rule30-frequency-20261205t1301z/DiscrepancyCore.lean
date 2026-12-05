@@ -8,9 +8,9 @@ def sign (b : Bool) : Int := if b then 1 else -1
 def signed00 (left middle right : Bool) : Int :=
   if middle || right then 0 else sign left
 
-def prefix (f : Nat → Int) : Nat → Int
+def signedPrefix (f : Nat → Int) : Nat → Int
   | 0 => 0
-  | n + 1 => prefix f n + f n
+  | n + 1 => signedPrefix f n + f n
 
 theorem local_balance (left middle right : Bool) :
     sign (xor left (middle || right)) + sign left =
@@ -21,15 +21,15 @@ theorem local_balance (left middle right : Bool) :
 theorem prefix_balance (row : Nat → Int → Bool)
     (update : ∀ t i, row (t + 1) i = xor (row t (i - 1)) (row t i || row t (i + 1)))
     (n : Nat) (i : Int) :
-    prefix (fun t => sign (row t i)) n + prefix (fun t => sign (row t (i - 1))) n =
-      2 * prefix (fun t => signed00 (row t (i - 1)) (row t i) (row t (i + 1))) n +
+    signedPrefix (fun t => sign (row t i)) n + signedPrefix (fun t => sign (row t (i - 1))) n =
+      2 * signedPrefix (fun t => signed00 (row t (i - 1)) (row t i) (row t (i + 1))) n +
         sign (row 0 i) - sign (row n i) := by
   induction n with
-  | zero => simp [prefix]
+  | zero => simp [signedPrefix]
   | succ n ih =>
     have h := local_balance (row n (i - 1)) (row n i) (row n (i + 1))
     rw [← update n i] at h
-    simp only [prefix]
+    simp only [signedPrefix]
     omega
 
 /-- Alternating sum along a spatial segment, starting at its right endpoint. -/

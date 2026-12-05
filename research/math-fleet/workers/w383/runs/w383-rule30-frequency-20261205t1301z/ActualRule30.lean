@@ -4,10 +4,10 @@ import DiscrepancyCore
 namespace Rule30Frequency
 
 theorem actual_prefix_eq_sum (f : ℕ → ℤ) (n : ℕ) :
-    prefix f n = ∑ t ∈ Finset.range n, f t := by
+    signedPrefix f n = ∑ t ∈ Finset.range n, f t := by
   induction n with
-  | zero => simp [prefix]
-  | succ n ih => simp [prefix, Finset.sum_range_succ, ih]
+  | zero => simp [signedPrefix]
+  | succ n ih => simp [signedPrefix, Finset.sum_range_succ, ih]
 
 def columnBias (n : ℕ) (i : ℤ) : ℤ :=
   ∑ t ∈ Finset.range n, sign (Rule30.state t i)

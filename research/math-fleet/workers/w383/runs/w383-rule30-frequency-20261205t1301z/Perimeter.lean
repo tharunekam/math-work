@@ -6,12 +6,12 @@ theorem sign_bounds (b : Bool) : -1 ≤ sign b ∧ sign b ≤ 1 := by
   cases b <;> decide
 
 theorem prefix_bounds (f : Nat → Int) (hf : ∀ t, -1 ≤ f t ∧ f t ≤ 1) (n : Nat) :
-    -(n : Int) ≤ prefix f n ∧ prefix f n ≤ (n : Int) := by
+    -(n : Int) ≤ signedPrefix f n ∧ signedPrefix f n ≤ (n : Int) := by
   induction n with
-  | zero => simp [prefix]
+  | zero => simp [signedPrefix]
   | succ n ih =>
     have h := hf n
-    simp only [prefix]
+    simp only [signedPrefix]
     omega
 
 theorem alternating_double_add (f g : Int → Int) (k : Nat) (i : Int) :
@@ -41,11 +41,11 @@ theorem pattern_perimeter (row : Nat → Int → Bool)
     (update : ∀ t j, row (t + 1) j = xor (row t (j - 1)) (row t j || row t (j + 1)))
     (n width : Nat) (i : Int) :
     let activity := fun j =>
-      prefix (fun t => signed00 (row t (j - 1)) (row t j) (row t (j + 1))) n
+      signedPrefix (fun t => signed00 (row t (j - 1)) (row t j) (row t (j + 1))) n
     -((n : Int) + 2 * (width : Int)) ≤ alternating activity (2 * width) i ∧
       alternating activity (2 * width) i ≤ (n : Int) + 2 * (width : Int) := by
   let activity := fun j =>
-    prefix (fun t => signed00 (row t (j - 1)) (row t j) (row t (j + 1))) n
+    signedPrefix (fun t => signed00 (row t (j - 1)) (row t j) (row t (j + 1))) n
   let endpoint := fun j => sign (row 0 j) - sign (row n j)
   change -((n : Int) + 2 * (width : Int)) ≤ alternating activity (2 * width) i ∧
     alternating activity (2 * width) i ≤ (n : Int) + 2 * (width : Int)
@@ -55,12 +55,12 @@ theorem pattern_perimeter (row : Nat → Int → Bool)
     dsimp [endpoint]
     omega
   have hp (j : Int) :
-      prefix (fun t => sign (row t j)) n + prefix (fun t => sign (row t (j - 1))) n =
+      signedPrefix (fun t => sign (row t j)) n + signedPrefix (fun t => sign (row t (j - 1))) n =
         2 * activity j + endpoint j := by
     have hp' := prefix_balance row update n j
     dsimp only [activity, endpoint]
     omega
-  have h := alternating_pair (fun j => prefix (fun t => sign (row t j)) n)
+  have h := alternating_pair (fun j => signedPrefix (fun t => sign (row t j)) n)
     (fun j => 2 * activity j + endpoint j) hp width i
   rw [alternating_double_add] at h
   have hleft := prefix_bounds (fun t => sign (row t i)) (fun t => sign_bounds _) n
