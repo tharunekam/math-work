@@ -39,11 +39,13 @@ theorem energy_increment {f g : V → ℝ} (hf : ∀ i, 0 ≤ f i)
         (if R i j then f i * f j else 0)) := by simp [energy, Finset.sum_sub_distrib]
     _ ≤ ∑ i, ∑ j, (g i * g j - f i * f j) :=
       Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
-    _ = _ := by simp only [pow_two, Finset.sum_sub_distrib, Finset.sum_mul, Finset.mul_sum]
+    _ = _ := by
+      simp only [pow_two, Finset.sum_sub_distrib, Finset.sum_mul, Finset.mul_sum]
+      congr 1 <;> exact Finset.sum_comm
 
 /-- Retain a feasible subweight f and fill the missing mass proportionally from
 the unused capacity. This includes zero deficit. -/
-theorem fill_half (w f : V → ℝ) (hf : ∀ i, 0 ≤ f i) (hfw : ∀ i, f i ≤ w i)
+theorem fill_half (w f : V → ℝ) (_hf : ∀ i, 0 ≤ f i) (hfw : ∀ i, f i ≤ w i)
     (hw : (∑ i, w i) = 1) (hm : (∑ i, f i) ≤ 1/2) :
     ∃ s : V → ℝ, (∀ i, f i ≤ s i ∧ s i ≤ w i) ∧ (∑ i, s i) = 1/2 := by
   let m : ℝ := ∑ i, f i
