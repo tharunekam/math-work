@@ -52,19 +52,34 @@ theorem excluded_iff {P : Nat → Prop} {s : Nat} (seed : P s) (valid : PrefixTr
   rw [same]
   exact obstructs seed valid missing (maximal x missing)
 
-theorem cubic_witness
-    (bounded : ∃D : Nat,∀n,FrontierMinimax.numerator (FrontierRationalMinimax.common n) n≤
-      D*FrontierRationalMinimax.common n) :
-    ∃(D : Nat) (f : Nat → Nat), f 0=0 ∧ (∀i j,i<j → f i<f j) ∧ (∀i,f i≤D*(i+1)^3) ∧
+/-- A normalized maximal cubic witness with positively certified exclusions and
+an effectively bounded approximation to membership. -/
+def Certificate (D : Nat) (f : Nat → Nat) : Prop :=
+  f 0=0 ∧ (∀i j,i<j → f i<f j) ∧ (∀i,f i≤D*(i+1)^3) ∧
       PrefixTransplant.B3 (fun a => ∃i,f i=a) ∧
       (∀x,(¬∃i,f i=x) ↔ Obstructs (fun a => (∃i,f i=a) ∧ a≠x) x) ∧
       (∀N,∃H,∀h,H≤h → ∀x,x≤N → (CubicLimitMembership.memberGuess D h x=true ↔ ∃i,f i=x)) ∧
       ∀x H,FrontierMindChanges.changes (fun h => CubicLimitMembership.memberGuess D h x) H<
-        FrontierMindChanges.capacity (fun t => D*t^3) 0 (x+1) := by
+        FrontierMindChanges.capacity (fun t => D*t^3) 0 (x+1)
+
+theorem cubic_witness
+    (bounded : ∃D : Nat,∀n,FrontierMinimax.numerator (FrontierRationalMinimax.common n) n≤
+      D*FrontierRationalMinimax.common n) :
+    ∃(D : Nat) (f : Nat → Nat), Certificate D f := by
   obtain ⟨D,f,zero,inc,cap,hb,full,_,stable,changes⟩ := FrontierSaturatedWitness.cubic_witness bounded
   exact ⟨D,f,zero,inc,cap,hb,excluded_iff (s:=f 0) ⟨0,rfl⟩ hb full,stable,changes⟩
 
+/-- The finite minimax stays bounded exactly if such a saturated witness exists. -/
+theorem bounded_iff :
+    (∃D : Nat,∀n,FrontierMinimax.numerator (FrontierRationalMinimax.common n) n≤
+      D*FrontierRationalMinimax.common n) ↔ ∃(D : Nat) (f : Nat → Nat),Certificate D f := by
+  refine ⟨cubic_witness,?_⟩
+  rintro ⟨D,f,_,inc,cap,hb,_,_,_⟩
+  have live := (FrontierCanonicalCounterexample.exact (fun i => D*i^3)).mpr ⟨f,inc,cap,hb⟩
+  exact CubicLimitCounterexample.bounded_minimax_iff.mpr ⟨D,FrontierLimitPath.witness live⟩
+
 end Erdos41.FrontierPositiveObstructions
+#print axioms Erdos41.FrontierPositiveObstructions.bounded_iff
 #print axioms Erdos41.FrontierPositiveObstructions.sound
 #print axioms Erdos41.FrontierPositiveObstructions.excluded_iff
 #print axioms Erdos41.FrontierPositiveObstructions.cubic_witness
