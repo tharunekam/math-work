@@ -29,7 +29,7 @@ theorem unique_defective_partner {n : ℕ} (mate : Fin n → Fin n → Fin n)
   have same : (univ.erase x).card = (univ.erase k).card := by
     rw [card_erase_of_mem (mem_univ x), card_erase_of_mem (mem_univ k)]
   rw [same] at bound
-  exact (not_lt_of_ge bound) (card_erase_lt_of_mem (mem_erase.mpr ⟨hkl.symm, mem_univ l⟩))
+  exact (not_lt_of_ge bound) (card_erase_lt_of_mem (mem_erase.mpr ⟨Ne.symm hkl, mem_univ l⟩))
 
 /-- Two colors with a failed round trip at the same point must coincide. -/
 theorem unique_broken_partner {n : ℕ} (mate : Fin n → Fin n → Fin n)
