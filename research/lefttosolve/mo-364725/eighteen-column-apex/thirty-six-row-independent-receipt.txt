@@ -1,0 +1,13 @@
+Eighteen columns and 36 eligible tetrahedral coordinates
+Independent JavaScript exact finite check, V8.
+Maximum-apex source b98184458eba08998681fda36cc105d93cda7a0b; two-exterior source b2a8f89bf8e6c52b676e91f485a89c5b64c65e6e.
+Portable run with the saved CommonJS modules from their directory:
+const O=[15,23,27,39,45,54,71,78,85,89,90,99,105,108,114,116];
+for(const n of [7,8]) console.log(require('./SmallOrdinaryReplay.cjs').censusSmall(n,O,36));
+for(const n of [9,10]) console.log(require('./ExteriorOrdinaryReplay.cjs').censusLarge(n,O,36));
+Each run returned normally and the board partition was checked at every ground.
+{"n":7,"need":36,"fill":0,"dense":0,"boards":0,"dependent":0,"disconnected":0,"trivalent":0,"units":0,"misses":0}
+{"n":8,"need":36,"fill":13069,"dense":10491,"boards":237075,"dependent":19259,"disconnected":0,"trivalent":214711,"units":3105,"misses":0}
+{"n":9,"need":36,"fill":9276,"dense":9276,"boards":283596,"dependent":141696,"disconnected":0,"trivalent":141528,"units":372,"misses":0,"seeds":920,"trials":8781122}
+{"n":10,"need":36,"fill":2800,"dense":2800,"boards":83440,"dependent":83440,"disconnected":0,"trivalent":0,"units":0,"misses":0,"seeds":1180,"trials":26873182}
+Totals {"boards":604111,"dependent":244395,"disconnected":0,"trivalent":356239,"units":3477,"misses":0}
