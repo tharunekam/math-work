@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-auto-20261205t0350z-verify",
-  "updated_at": "2026-12-05T03:57:00Z",
+  "updated_at": "2026-12-05T04:00:00Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -41,7 +41,7 @@
     "last_observed_utc": "2026-12-05T03:54:00Z",
     "last_observed_status": "PR189032 open, unmerged, unchanged head 2ea73a535e788be127010bbda053f92f0182dd10"
   },
-  "next_action": "Follow the existing publisher and exact PR193436 without refiling. If an own earlier signed receipt exists, track it. If the third-party proof lands first, verify its actual canonical blob and let the ordinary shorter-proof comparator/recheck decide whether the preserved full proof is eligible. Record only an actual canonical landing of our exact bytes as our MERGED result. Continue the separately owned Erdős50 research; scouts have not admitted a fresh nonoverlapping root.",
+  "next_action": "Follow the existing publisher and exact PR193436 without refiling. If an own earlier signed receipt exists, track it. If the third-party proof lands first, verify its actual canonical blob and let the ordinary shorter-proof comparator/recheck decide whether the preserved full proof is eligible. Record only an actual canonical landing of our exact bytes as our MERGED result. Continue the separately owned Erdős50 research; scouts have not admitted a fresh nonoverlapping root. First finish exact pending SignedPrefixShell run 47476213625 and archive the real artifact verdict. Review the signed shell estimate; the main arithmetic gap is balanced small-gcd triples and unrestricted support, not merely another thin-sector bound.",
   "claim_policy": "Current explicit user allocation uses next unused wNN branch, with exact target ownership separately fenced. Other workers' branches and active claims remain untouched.",
   "completed_reconciliation": {
     "oeis-a101406.R1.H1": "99153112608ca65fb0fdb48744200525116405f3",
@@ -340,12 +340,16 @@
   "research_handoff": null,
   "pending_two_odd_base_obstruction": null,
   "pending_signed_prefix_shell": {
-    "status": "requested_on_push",
+    "status": "running",
     "declaration": "MathFleet.W28.signed_prefix_shell",
     "source_sha256": "b72a99bdaa9fbd4f04d099ee9b6fce39f5fa54e198fab41f7f94abb965b5e024",
     "goal_sha256": "fd9e7fddb4c97812e67e48919079d8a8edcd5afe42aa25035186203bfdc66175",
     "path": "research/math-fleet/workers/w28/runs/20261205T0350Z-signed-shell/SignedPrefixShell.lean",
     "scope": "finite nonresonance and shell packing factor only",
-    "request_path": "research/math-fleet/workers/w28/erdos50/verifier/request.json"
+    "request_path": "research/math-fleet/workers/w28/erdos50/verifier/request.json",
+    "run_id": 47476213625,
+    "job_id": 145536192777,
+    "source_commit": "d532dbdf592ded25d7b866b19de27c58187c0172",
+    "last_observed": "Immutable source and goal readback, pinned compiler and isolation preflight passed. Trusted Mathlib restore/build in progress; no Lean verdict yet."
   }
 }
