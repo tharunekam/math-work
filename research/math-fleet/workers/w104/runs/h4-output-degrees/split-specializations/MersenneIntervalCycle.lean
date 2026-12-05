@@ -1,5 +1,8 @@
-import Init
-import Init.Omega
+module
+public import Init
+public import Init.Omega
+
+@[expose] public section
 
 namespace A401119.MersenneIntervalCycle
 
