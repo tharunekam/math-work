@@ -111,13 +111,18 @@ static void roots(const Field& f,const Poly& p,std::mt19937_64& rng,std::vector<
 int main(int argc,char**argv) {
     unsigned m,h;Word low;int budget=argc>1?std::stoi(argv[1]):150;
     while(std::cin>>m>>h>>low){
-        if(m<2 || m>=63 || h>63 || h<3)throw std::runtime_error("unsupported case");
+        if(m<2 || m>=96 || h>511 || h<3)throw std::runtime_error("unsupported case");
         Field f{int(m),low,(Elem(1)<<m)-1};
-        Word A=0,B=1;
-        for(unsigned k=2;k<=idx;++k) {Word C=B^(A<<1);A=B;B=C;}
-        Word coeff=B<<1;
-        Poly p0;
-        while(coeff){p0.push_back(coeff&1);coeff>>=1;}
+        const bool mersenne=(h&(h+1))==0;
+        const unsigned a=(h-1)/2,idx=mersenne?a:h+1,top=mersenne?a:h;
+        Poly A{},B{1};
+        for(unsigned k=2;k<=idx;++k) {
+            Poly C(A.size()+1);
+            for(unsigned i=0;i<A.size();++i)C[i+1]=A[i];
+            add(C,B);A=std::move(B);B=std::move(C);
+        }
+        Poly p0(top+1);
+        for(unsigned i=0;i<B.size();++i)p0[top-i]=B[i];
         std::mt19937_64 rng(0xf8892aULL*m+5033*h);
         bool ok=false;
         for(int j=0;j<budget&&!ok;++j){
