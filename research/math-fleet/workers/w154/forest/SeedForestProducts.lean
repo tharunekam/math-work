@@ -54,7 +54,7 @@ theorem component_product (S : Finset ℕ) (supplier : ℕ → Option ℕ) (powe
       _ = ∏ p ∈ S, (power p * ∏ q ∈ S.filter (fun q => supplier q = some p), (q : ℚ)) :=
         Finset.prod_congr rfl factor
       _ = _ := Finset.prod_mul_distrib
-  rw [Finset.prod_div_distrib, ← mul_div_assoc, div_eq_iff₀ denom, numer, ← cancel]
+  rw [Finset.prod_div_distrib, ← mul_div_assoc, div_eq_iff denom, numer, ← cancel]
   ring
 
 /-- The prime-power factors left by cancellation multiply by summing their
@@ -78,8 +78,8 @@ theorem normalized_products {D B H J U V : ℚ}
     (1 + 1 / (H * J)) * ((H / B) * V) = 2 := by
   have h₁ : D * B + 1 ≠ 0 := by positivity
   have h₂ : H * J + 1 ≠ 0 := by positivity
-  have hu : U = D * H / (D * B + 1) := (eq_div_iff₀ h₁).mpr ((mul_comm _ _).trans u)
-  have hv : V = 2 * B * J / (H * J + 1) := (eq_div_iff₀ h₂).mpr ((mul_comm _ _).trans v)
+  have hu : U = D * H / (D * B + 1) := (eq_div_iff h₁).mpr ((mul_comm _ _).trans u)
+  have hv : V = 2 * B * J / (H * J + 1) := (eq_div_iff h₂).mpr ((mul_comm _ _).trans v)
   rw [hu, hv]
   constructor <;> field_simp [dpos.ne', bpos.ne', hpos.ne', jpos.ne', h₁, h₂] <;> ring
 

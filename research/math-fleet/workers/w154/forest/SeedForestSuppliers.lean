@@ -81,7 +81,7 @@ private theorem slots_product (P : Finset ℕ) (U V : ℕ) :
 theorem simple_product {P : Finset ℕ} (primes : ∀ p ∈ P, Nat.Prime p)
     {q : ℕ} (hq : q ∈ P) : (∏ p ∈ P, p).factorization q = 1 := by
   classical
-  rw [product_exponent (I := P) (f := id) (fun p hp => (primes p hp).pos) q]
+  rw [product_exponent (I := P) (f := fun p : ℕ => p) (fun p hp => (primes p hp).pos) q]
   change (∑ p ∈ P, p.factorization q) = 1
   calc
     _ = q.factorization q := Finset.sum_eq_single q (by
@@ -120,8 +120,9 @@ theorem edge_increases {p q : ℕ} (pp : p.Prime) (qp : q.Prime)
   obtain ⟨y, hy⟩ := qp.odd_of_ne_two q2
   have hne : q ≠ p := by
     intro h
-    subst p
-    have h1 : q ∣ 1 := by simpa using Nat.dvd_sub hd (dvd_refl q)
+    have plus : q ∣ q + 1 := by simpa only [← h] using hd
+    have h1 := Nat.dvd_sub plus (dvd_refl q)
+    rw [show q + 1 - q = 1 by omega] at h1
     have hsmall := Nat.le_of_dvd Nat.one_pos h1
     have hbig := qp.two_le
     omega

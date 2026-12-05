@@ -82,7 +82,7 @@ def main(staged, results):
         result["compile"] = compile
         if compile["exit"] == 0:
             audit_name = "ResearchAxiomAudit.lean"
-            Path(audit_name).write_text(f"import {module}\n\n" + "".join(
+            Path(audit_name).write_text(f"import {module}\n\n/-! Audit the named research declarations. -/\n\n" + "".join(
                 f"#print axioms _root_.{d}\n" for d in item["theorems"]))
             audit = run(tool + [audit_name], 150)
             result["audit"] = audit

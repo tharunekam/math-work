@@ -1,6 +1,8 @@
 import Repeated53Levels
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
 
+/-! The level-23 seed prime and its occurrence in a unitary perfect number. -/
+
 namespace Unitary53Level23
 
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1 (mem_pf odd_dvd single_dvd)

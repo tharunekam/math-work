@@ -1,6 +1,8 @@
 import Repeated53Levels
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
 
+/-! Transfer twelve modular witnesses to the repeated-53 unitary balance. -/
+
 namespace Repeated53Levels
 
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1

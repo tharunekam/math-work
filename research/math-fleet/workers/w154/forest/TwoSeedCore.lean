@@ -86,7 +86,7 @@ private theorem scan_sound {rows : List Window} {w : Window} {tMin costMin : ℕ
   | zero => omega
   | succ fuel ih =>
     change (goodAt rows tMin costMin start x && scan rows tMin costMin fuel (start+1) (x*53)) = true at hc
-    obtain ⟨hnow, hrest⟩ := Bool.and_eq_true.mp hc
+    obtain ⟨hnow, hrest⟩ := Bool.and_eq_true_iff.mp hc
     cases j with
     | zero =>
       have hf' : Fits w x (2 ^ x.log2) := by simpa using hf
