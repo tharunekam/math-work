@@ -111,4 +111,23 @@ theorem empty_starts_le_triangle {M : ℕ} [NeZero M] (S T : Finset (ZMod M))
   have eq := twice_triangle K
   omega
 
+/-- Enough distinct short empty starts force a longer empty arc. -/
+theorem longer_arc_of_many_starts {M : ℕ} [NeZero M] (S T : Finset (ZMod M))
+    (sidon : IsSidon (S : Set (ZMod M))) (L K : ℕ) (short : L+K<M)
+    (empty : ∀ t ∈ T, ∀ i : ℕ, i<L → t+(i : ZMod M) ∉ S)
+    (many : K*(K+1)/2 < T.card) :
+    ∃ t : ZMod M, ∀ i : ℕ, i<L+K → t+(i : ZMod M) ∉ S := by
+  classical
+  by_contra! cover
+  exact (Nat.not_lt_of_ge (empty_starts_le_triangle S T sidon L K short cover empty)) many
+
+/-- The complement of the forced longer arc contains the complete integer ruler. -/
+theorem integer_bound_of_many_starts {M : ℕ} [NeZero M] (S T : Finset (ZMod M))
+    (sidon : IsSidon (S : Set (ZMod M))) (L K : ℕ) (short : L+K<M)
+    (empty : ∀ t ∈ T, ∀ i : ℕ, i<L → t+(i : ZMod M) ∉ S)
+    (many : K*(K+1)/2 < T.card) :
+    S.card ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (M-(L+K))) := by
+  obtain ⟨t,ht⟩ := longer_arc_of_many_starts S T sidon L K short empty many
+  exact W38.SingerWindows.full_ruler_from_empty_arc S sidon (L+K) short.le t ht
+
 end W91.PhaseCount
