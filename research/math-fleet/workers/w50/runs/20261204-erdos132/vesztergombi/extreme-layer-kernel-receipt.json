@@ -1,6 +1,6 @@
 {
-  "status": "VERIFIED_COMPLETE_INNER_LAYER_COVER_AND_THREE_DIAMETER_NEIGHBORS",
-  "scope": "All seventeen inner-neighbor declarations, all eighteen weighted graph and geometric support declarations, all seven arbitrary-rank cover and one-outlier equality declarations and all four three-diameter-neighbor declarations passed their full pinned kernel suites. Three star-bound declarations occur in both the eighteen- and seven-declaration suites.",
+  "status": "VERIFIED_COMPLETE_INNER_LAYER_COVER_DIAMETER_STAR_AND_TWO_UPPER_RADII",
+  "scope": "Kernel-verified suites cover all seventeen inner-neighbor declarations, eighteen weighted graph and geometric support declarations, seven arbitrary-rank cover and one-outlier equality declarations, four three-diameter-neighbor declarations, and five two-radius and upper-rarity declarations. The eighteen- and seven-declaration suites share three declarations. The finite sharpness example was separately verified by exact rational arithmetic in the same two-radius CI job.",
   "canonical_geometry": {
     "upstream": "lefttosolve2/open-math-agents",
     "kind": "Canonical geometry prerequisite",
@@ -777,6 +777,98 @@
         ]
       },
       "kernel_stdout": "DiameterStarFocused.lean:55:8: warning: declaration uses `sorry`\n'Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nDiameterStarFocused.lean:1482:4: warning: Try `simp at member` instead of `simpa using member`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n'Erdos132.DiameterStar.nearer_middle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.DiameterStar.exists_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.DiameterStar.second_multiplicity_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.DiameterStar.second_rare' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "verified_joint_upper_radii": {
+    "verdict": "PASS",
+    "scope": "A quadratic lower bound on the size of a deletion cover for two popular upper distances and a canonical lower bound on rare upper lengths.",
+    "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47548244165",
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47548244165/job/145761708341",
+    "runner": "cover (ubuntu-22.04)",
+    "exit_code": 0,
+    "command": "lake env lean TwoRadiiCoverFocused.lean",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": [
+      "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2  upstream/statements/erdos-132.lean",
+      "80f98b45d418c36fd18b2a82686a8db7e952c98cda8e37be8d115894336e9477  upstream/reductions/erdos-132.R2.lean",
+      "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",
+      "e22ebefcedaa882d2e417b68ac4ddaf16e486135ef7a83ff04fecbe51488e4aa  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerSupport.lean",
+      "571a324f9e8ea9818f4ed33d4ee1bc8712bb47d8ce3a57c8f09f1d112ab9df0f  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStar.lean",
+      "5bc839fa8994fdf21ee533a274b9d777e8139af1db0162318d9c21f7a58b97a0  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ThreeDiameterNeighbors.lean",
+      "33cecde048402a0b81ea27be7363ac5869013064917f471d846de23b7ef3f79e  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairCover.lean",
+      "98a08b15d83a87b1500e0bd480ffda0c6e9e31c85bba395661632c80017076b6  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/TwoRadiiCover.lean",
+      "765193c7c1e19ad38f6b35b100e400b1a5bed70cd4cc5c8d21f8908d3a9d0771  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/UpperCoverRarity.lean",
+      "812b366135bbb4c27cc843d9417da955b456739451c03a951aa1501bca6e1735  formal/TwoRadiiCoverFocused.lean",
+      "1e4525125284c2e7c21dccf8d799f1bcc093471a39ab20ab726ff91981887a20  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/two_radii_sharpness.py"
+    ],
+    "exact_repository_commits": [
+      "b4efa44b0303210657bed0550cfbca970f4508aa",
+      "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
+      "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    ],
+    "checked_axioms": {
+      "Erdos132.ExtremeLayerSupport.larger_contacts_nonisolates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.two_radii_cover": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.two_popular_cover_size": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.at_most_one_popular_upper": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.upper_spectrum_le_rare_add_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "kernel_stdout": "TwoRadiiCoverFocused.lean:55:8: warning: declaration uses `sorry`\n'Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nTwoRadiiCoverFocused.lean:1482:4: warning: Try `simp at member` instead of `simpa using member`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n'Erdos132.DiameterStar.nearer_middle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.DiameterStar.exists_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.DiameterStar.second_multiplicity_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.DiameterStar.second_rare' depends on axioms: [propext, Classical.choice, Quot.sound]\nTwoRadiiCoverFocused.lean:1602:15: warning: This simp argument is unused:\n  Nat.succ_eq_add_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos132.ExtremeLayerSupport.contacts_nonisolates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]\nTwoRadiiCoverFocused.lean:1767:15: warning: This simp argument is unused:\n  Nat.succ_eq_add_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos132.ExtremeLayerSupport.larger_contacts_nonisolates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.two_radii_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.two_popular_cover_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.at_most_one_popular_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.upper_spectrum_le_rare_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "numeric_sharpness": {
+      "command": "python3 two_radii_sharpness.py 50",
+      "result": {
+        "k": 50,
+        "d": 250000,
+        "D_squared": 62500000045,
+        "X_size": 2216,
+        "A_size": 2266,
+        "special_size": 64,
+        "multiplicity_d": 2306,
+        "multiplicity_D": 2288,
+        "contact_degree_histogram": {
+          "1,1": 2126,
+          "2,1": 18,
+          "2,2": 72
+        }
+      },
+      "script_sha256": [
+        "1e4525125284c2e7c21dccf8d799f1bcc093471a39ab20ab726ff91981887a20  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/two_radii_sharpness.py"
+      ],
+      "exit_code": 0,
+      "method": "Exact rational arithmetic for squared center distances and square-root height comparisons."
+    },
+    "artifacts": [
+      {
+        "id": 15945400098,
+        "name": "two-radii-cover-ubuntu-22.04",
+        "digest": "sha256:9c7290ab77195cb1ea89ab6af0738210f0ee234a7063eaf3dc1c3c5dbd0143b9",
+        "size_in_bytes": 2655
+      }
+    ],
+    "infinite_family": {
+      "status": "Written proof",
+      "location": "two-radii-cover-and-sharpness.md",
+      "scope": "For all k>=50, a set of n=Theta(k^2) sites with two popular lengths and a k-site cover whose deletion leaves diameter strictly below either length. The all-k construction has a mathematical proof. The k=50 example additionally has a passing exact computation."
     }
   }
 }

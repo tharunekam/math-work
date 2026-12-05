@@ -1,6 +1,6 @@
 # Two popular distances after deleting a small cover
 
-Let A be a finite set of n plane points. Delete C⊆A of size k to leave X of diameter at most d>0, and let D>d. Write μ_Y(r) for the number of unordered pairs in Y at distance r. The proposed bound is
+Let A be a finite set of n plane points. Delete C⊆A of size k to leave X of diameter at most d>0, and let D>d. Write μ_Y(r) for the number of unordered pairs in Y at distance r. The Lean theorem `two_radii_cover` gives
 
     μ_A(d)+μ_A(D) ≤ n + 3k + 4k(k−1) + μ_C(d)+μ_C(D).
 
