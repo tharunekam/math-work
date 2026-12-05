@@ -1,0 +1,108 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CanonicalLindstrom.lean:34:53: error: unexpected token 'prefix'; expected '}'
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CanonicalLindstrom.lean:34:60: error: unexpected identifier; expected ':'
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CanonicalLindstrom.lean:35:58: error: unexpected token '='; expected ':'
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CanonicalLindstrom.lean:72:16: error: unsolved goals
+case succ.hr
+N : ℕ
+A : Finset ℕ
+hA : A ⊆ Icc 1 N
+hS : IsSidon ↑A
+k : ℕ := #A
+e : Fin #A ≃o ↥A := A.orderIsoOfFin ⋯
+a : ℕ → ℕ := fun i => if h : i < k then ↑(e ⟨i, h⟩) else 0
+ha_mono : ∀ {i j : ℕ}, i < j → j < k → a i < a j
+ha_mem : ∀ {i : ℕ}, i < k → a i ∈ A
+ha_le : ∀ (i : ℕ), a i ≤ N
+df : (_ : ℕ) × ℕ → ℕ := fun p => a (p.snd + p.fst) - a p.snd
+m : ℕ
+ih :
+  m < k →
+    ¬k ≤ m →
+      let P := (Icc 1 m).sigma fun d => range (k - d);
+      (∀ {p : (_ : ℕ) × ℕ}, p ∈ P → 1 ≤ p.fst ∧ p.fst ≤ m ∧ p.snd + p.fst < k) →
+        Set.InjOn df ↑P → 2 * ∑ d ∈ Icc 1 m, d = m * (m + 1)
+hr : m + 1 < k
+hkr : ¬k ≤ m + 1
+P : Finset ((_ : ℕ) × ℕ) := (Icc 1 (m + 1)).sigma fun d => range (k - d)
+hmem : ∀ {p : (_ : ℕ) × ℕ}, p ∈ P → 1 ≤ p.fst ∧ p.fst ≤ m + 1 ∧ p.snd + p.fst < k
+hinj : Set.InjOn df ↑P
+⊢ m < k
+
+case succ.hkr
+N : ℕ
+A : Finset ℕ
+hA : A ⊆ Icc 1 N
+hS : IsSidon ↑A
+k : ℕ := #A
+e : Fin #A ≃o ↥A := A.orderIsoOfFin ⋯
+a : ℕ → ℕ := fun i => if h : i < k then ↑(e ⟨i, h⟩) else 0
+ha_mono : ∀ {i j : ℕ}, i < j → j < k → a i < a j
+ha_mem : ∀ {i : ℕ}, i < k → a i ∈ A
+ha_le : ∀ (i : ℕ), a i ≤ N
+df : (_ : ℕ) × ℕ → ℕ := fun p => a (p.snd + p.fst) - a p.snd
+m : ℕ
+ih :
+  m < k →
+    ¬k ≤ m →
+      let P := (Icc 1 m).sigma fun d => range (k - d);
+      (∀ {p : (_ : ℕ) × ℕ}, p ∈ P → 1 ≤ p.fst ∧ p.fst ≤ m ∧ p.snd + p.fst < k) →
+        Set.InjOn df ↑P → 2 * ∑ d ∈ Icc 1 m, d = m * (m + 1)
+hr : m + 1 < k
+hkr : ¬k ≤ m + 1
+P : Finset ((_ : ℕ) × ℕ) := (Icc 1 (m + 1)).sigma fun d => range (k - d)
+hmem : ∀ {p : (_ : ℕ) × ℕ}, p ∈ P → 1 ≤ p.fst ∧ p.fst ≤ m + 1 ∧ p.snd + p.fst < k
+hinj : Set.InjOn df ↑P
+⊢ ¬k ≤ m
+
+case succ.hmem
+N : ℕ
+A : Finset ℕ
+hA : A ⊆ Icc 1 N
+hS : IsSidon ↑A
+k : ℕ := #A
+e : Fin #A ≃o ↥A := A.orderIsoOfFin ⋯
+a : ℕ → ℕ := fun i => if h : i < k then ↑(e ⟨i, h⟩) else 0
+ha_mono : ∀ {i j : ℕ}, i < j → j < k → a i < a j
+ha_mem : ∀ {i : ℕ}, i < k → a i ∈ A
+ha_le : ∀ (i : ℕ), a i ≤ N
+df : (_ : ℕ) × ℕ → ℕ := fun p => a (p.snd + p.fst) - a p.snd
+m : ℕ
+ih :
+  m < k →
+    ¬k ≤ m →
+      let P := (Icc 1 m).sigma fun d => range (k - d);
+      (∀ {p : (_ : ℕ) × ℕ}, p ∈ P → 1 ≤ p.fst ∧ p.fst ≤ m ∧ p.snd + p.fst < k) →
+        Set.InjOn df ↑P → 2 * ∑ d ∈ Icc 1 m, d = m * (m + 1)
+hr : m + 1 < k
+hkr : ¬k ≤ m + 1
+P : Finset ((_ : ℕ) × ℕ) := (Icc 1 (m + 1)).sigma fun d => range (k - d)
+hmem : ∀ {p : (_ : ℕ) × ℕ}, p ∈ P → 1 ≤ p.fst ∧ p.fst ≤ m + 1 ∧ p.snd + p.fst < k
+hinj : Set.InjOn df ↑P
+⊢ ∀ {p : (_ : ℕ) × ℕ}, (p ∈ (Icc 1 m).sigma fun d => range (k - d)) → 1 ≤ p.fst ∧ p.fst ≤ m ∧ p.snd + p.fst < k
+
+case succ.hinj
+N : ℕ
+A : Finset ℕ
+hA : A ⊆ Icc 1 N
+hS : IsSidon ↑A
+k : ℕ := #A
+e : Fin #A ≃o ↥A := A.orderIsoOfFin ⋯
+a : ℕ → ℕ := fun i => if h : i < k then ↑(e ⟨i, h⟩) else 0
+ha_mono : ∀ {i j : ℕ}, i < j → j < k → a i < a j
+ha_mem : ∀ {i : ℕ}, i < k → a i ∈ A
+ha_le : ∀ (i : ℕ), a i ≤ N
+df : (_ : ℕ) × ℕ → ℕ := fun p => a (p.snd + p.fst) - a p.snd
+m : ℕ
+ih :
+  m < k →
+    ¬k ≤ m →
+      let P := (Icc 1 m).sigma fun d => range (k - d);
+      (∀ {p : (_ : ℕ) × ℕ}, p ∈ P → 1 ≤ p.fst ∧ p.fst ≤ m ∧ p.snd + p.fst < k) →
+        Set.InjOn df ↑P → 2 * ∑ d ∈ Icc 1 m, d = m * (m + 1)
+hr : m + 1 < k
+hkr : ¬k ≤ m + 1
+P : Finset ((_ : ℕ) × ℕ) := (Icc 1 (m + 1)).sigma fun d => range (k - d)
+hmem : ∀ {p : (_ : ℕ) × ℕ}, p ∈ P → 1 ≤ p.fst ∧ p.fst ≤ m + 1 ∧ p.snd + p.fst < k
+hinj : Set.InjOn df ↑P
+⊢ Set.InjOn df ↑((Icc 1 m).sigma fun d => range (k - d))
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CanonicalLindstrom.lean:98:10: error(lean.unknownIdentifier): Unknown identifier `telescoping_le`
