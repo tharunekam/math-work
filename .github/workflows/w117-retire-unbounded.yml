@@ -1,0 +1,35 @@
+name: W117 retire superseded unbounded numerical run
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-retire-unbounded.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  retire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Cancel only the scoped numerical run after verifying its known failure and preserved basis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          old=47504384299
+          api="repos/$GITHUB_REPOSITORY/actions"
+          gh api "$api/runs/$old" > run.json
+          gh api "$api/jobs/145635277858" > failure.json
+          gh api "$api/artifacts/15927009370" > basis.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("run.json")); f=json.load(open("failure.json")); b=json.load(open("basis.json"))
+          assert r["head_branch"]=="research/math-fleet/w117-chunks" and r["head_sha"]=="e4beba402c4a91aa744298ff521a2a496f78160f"
+          assert r["path"]==".github/workflows/w117-ap-only-eight.yml"
+          assert f["run_id"]==47504384299 and f["name"]=="cuts (07)" and f["conclusion"]=="failure"
+          assert b["digest"]=="sha256:c5e33f01b1cd73d0cffdc85c0c986e0a657c9104c6d3ddd09234e102801b4c32" and not b["expired"]
+          PY
+          state="$(python3 -c 'import json;print(json.load(open("run.json"))["status"])')"
+          if [[ "$state" != completed ]]; then
+            gh api --method POST "$api/runs/$old/cancel"
+          fi
