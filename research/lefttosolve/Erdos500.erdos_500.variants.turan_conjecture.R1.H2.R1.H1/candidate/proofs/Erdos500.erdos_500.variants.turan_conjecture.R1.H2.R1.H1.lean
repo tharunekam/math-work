@@ -302,7 +302,7 @@ private theorem bit_succ (m i : ℕ) : bit m (i + 1) = bit (m / 2) i := by
 theorem bit_pack (l : List ℕ) (hl : ∀ b ∈ l, b ≤ 1) (i : ℕ) :
     bit (pack l) i = l[i]?.getD 0 := by
   induction l generalizing i with
-  | nil => simp [pack, bit]
+  | nil => simp [pack, bit, Nat.shiftRight_eq_div_pow]
   | cons a l ih =>
     have ha := hl a (by simp)
     have hr : ∀ b ∈ l, b ≤ 1 := fun b hb => hl b (List.mem_cons_of_mem _ hb)
@@ -316,8 +316,10 @@ theorem bit_pack (l : List ℕ) (hl : ∀ b ∈ l, b ≤ 1) (i : ℕ) :
       rw [bit_succ, show (a + 2 * pack l) / 2 = pack l by omega]
       exact ih hr i
 
+def toVertex (a : ℕ) : Fin 6 := ⟨a % 6, Nat.mod_lt _ (by decide)⟩
+
 def tripleSet (t : ℕ × ℕ × ℕ) : Finset (Fin 6) :=
-  {↑t.1, ↑t.2.1, ↑t.2.2}
+  {toVertex t.1, toVertex t.2.1, toVertex t.2.2}
 
 def edgeDigit (H : Finset (Finset (Fin 6))) (t : ℕ × ℕ × ℕ) : ℕ :=
   if tripleSet t ∈ H then 1 else 0
@@ -342,8 +344,8 @@ def faceAt (i : ℕ) : Finset (Fin 6) := tripleSet (triples[i]?.getD (0, 0, 0))
 theorem bit_encode (H : Finset (Finset (Fin 6))) (i : ℕ) (hi : i < triples.length) :
     bit (encode H) i = if faceAt i ∈ H then 1 else 0 := by
   rw [encode, bit_pack _ (digits_binary H)]
-  simp only [List.getElem?_map, getElem?_eq_getElem hi, Option.map_some, Option.getD_some,
-    edgeDigit, faceAt]
+  have hlookup : triples[i]? = some triples[i] := List.getElem?_eq_some_iff.mpr ⟨hi, rfl⟩
+  simp only [List.getElem?_map, hlookup, Option.map_some, Option.getD_some, edgeDigit, faceAt]
 
 private theorem coordinate_lookup :
     ∀ a b c : Fin 6, a ≠ b → a ≠ c → b ≠ c →
@@ -404,7 +406,8 @@ theorem admissible_encode (H : Finset (Finset (Fin 6)))
     simp [Nat.add_assoc]
   obtain ⟨hn0, hn3⟩ := ha _ hs
   rw [hsum] at hn0 hn3
-  simp [hn0, hn3]
+  simp [hn3]
+  omega
 
 end W251Encode
 
@@ -422,6 +425,7 @@ variable {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
 def pullback (f : V ↪ W) (H : Finset (Finset W)) : Finset (Finset V) :=
   (Finset.univ.powersetCard 3).filter (fun e => e.map f ∈ H)
 
+omit [Fintype W] [DecidableEq V] in
 theorem mem_pullback (f : V ↪ W) (H : Finset (Finset W)) (e : Finset V) :
     e ∈ pullback f H ↔ e.card = 3 ∧ e.map f ∈ H := by
   simp only [pullback, Finset.mem_filter, Finset.mem_powersetCard, Finset.subset_univ, true_and]
@@ -441,10 +445,13 @@ theorem map_induce (f : V ↪ W) (H : Finset (Finset W))
     have ht : e ∈ (S.map f).powersetCard 3 :=
       Finset.mem_powersetCard.mpr ⟨heS, (Finset.mem_powersetCard.mp (hH heH)).2⟩
     rw [Finset.powersetCard_map] at ht
-    obtain ⟨t, ht, rfl⟩ := Finset.mem_map.mp ht
-    obtain ⟨htS, ht3⟩ := Finset.mem_powersetCard.mp ht
+    obtain ⟨t, hface, hmap⟩ := Finset.mem_map.mp ht
+    obtain ⟨htS, ht3⟩ := Finset.mem_powersetCard.mp hface
+    have heH' : t.map f ∈ H := by
+      change t.map f = e at hmap
+      rwa [hmap]
     apply Finset.mem_map.mpr
-    exact ⟨t, Finset.mem_filter.mpr ⟨(mem_pullback f H t).mpr ⟨ht3, heH⟩, htS⟩, rfl⟩
+    exact ⟨t, Finset.mem_filter.mpr ⟨(mem_pullback f H t).mpr ⟨ht3, heH'⟩, htS⟩, hmap⟩
 
 theorem induce_card_eq (f : V ↪ W) (H : Finset (Finset W))
     (hH : H ⊆ Finset.univ.powersetCard 3) (S : Finset V) :
@@ -474,13 +481,13 @@ def orderList (σ : Equiv.Perm (Fin 6)) : List ℕ :=
 theorem orderList_get (σ : Equiv.Perm (Fin 6)) (i : ℕ) (hi : i < 6) :
     (orderList σ)[i]! = (σ ⟨i,hi⟩).val := by
   have h : i < (orderList σ).length := by simpa [orderList] using hi
-  rw [getElem!_pos _ _ h]
-  simp [orderList]
+  rw [getElem!_pos (orderList σ) i h]
+  exact List.getElem_ofFn (f := fun j : Fin 6 => (σ j).val) h
 
 theorem orderList_injective : Function.Injective orderList := by
   intro σ τ h
   ext i
-  exact Fin.ext (congrFun (List.ofFn_injective h) i)
+  exact congrFun (List.ofFn_injective h) i
 
 theorem orderList_perm (σ : Equiv.Perm (Fin 6)) : (orderList σ).Perm (List.range 6) := by
   have h := σ.ofFn_comp_perm (fun i : Fin 6 => i.val)
@@ -495,7 +502,7 @@ theorem all_orderings :
     exact List.mem_toFinset.mpr (List.mem_permutations.mpr (orderList_perm σ))
   · rw [Finset.card_image_of_injective _ orderList_injective, Finset.card_univ,
       Fintype.card_perm, Fintype.card_fin,
-      List.toFinset_card_of_nodup (List.nodup_permutations _ (List.nodup_range _)),
+      List.toFinset_card_of_nodup (List.nodup_permutations _ List.nodup_range),
       List.length_permutations, List.length_range]
 
 theorem exists_orderList {p : List ℕ} (hp : p.Perm (List.range 6)) :
@@ -509,7 +516,7 @@ theorem exists_orderList {p : List ℕ} (hp : p.Perm (List.range 6)) :
 theorem sum_orderList {A : Type*} [AddCommMonoid A] (w : List ℕ → A) :
     (∑ σ : Equiv.Perm (Fin 6), w (orderList σ)) = ((List.range 6).permutations.map w).sum := by
   classical
-  rw [← List.sum_toFinset w (List.nodup_permutations _ (List.nodup_range _)),
+  rw [← List.sum_toFinset w (List.nodup_permutations _ List.nodup_range),
     ← all_orderings, Finset.sum_image (orderList_injective.injOn)]
 
 def pattern {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fin n) :
@@ -532,6 +539,7 @@ theorem pattern_avoids {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fi
   have heq : pattern H s = W251Pullback.pullback f H := by
     ext t
     rw [mem_pattern, W251Pullback.mem_pullback, Finset.map_eq_image]
+    rfl
   rw [heq]
   exact W251Pullback.avoids_pullback f H hH ha
 
@@ -562,8 +570,8 @@ theorem relabel_eq_pack (m : ℕ) (p : List ℕ) :
 
 private theorem indices_in_range :
     triples.all (fun (a, b, c) => decide
-      ((a : Fin 6).val = a ∧ (b : Fin 6).val = b ∧ (c : Fin 6).val = c ∧
-        (a : Fin 6) ≠ (b : Fin 6) ∧ (a : Fin 6) ≠ (c : Fin 6) ∧ (b : Fin 6) ≠ (c : Fin 6))) = true := by
+      ((toVertex a).val = a ∧ (toVertex b).val = b ∧ (toVertex c).val = c ∧
+        (toVertex a) ≠ (toVertex b) ∧ (toVertex a) ≠ (toVertex c) ∧ (toVertex b) ≠ (toVertex c))) = true := by
   decide +kernel
 
 private theorem digit_permute {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fin n)
@@ -597,157 +605,19 @@ theorem encode_relabel {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fi
   rintro ⟨a, b, c⟩ ht
   obtain ⟨ha, hb, hc, hab, hac, hbc⟩ :=
     of_decide_eq_true (List.all_eq_true.mp indices_in_range (a, b, c) ht)
-  have va : (orderList σ)[a]! = (σ (a : Fin 6)).val := by
-    simpa only [ha] using orderList_get_fin σ (a : Fin 6)
-  have vb : (orderList σ)[b]! = (σ (b : Fin 6)).val := by
-    simpa only [hb] using orderList_get_fin σ (b : Fin 6)
-  have vc : (orderList σ)[c]! = (σ (c : Fin 6)).val := by
-    simpa only [hc] using orderList_get_fin σ (c : Fin 6)
-  change (if ({(a : Fin 6), (b : Fin 6), (c : Fin 6)} : Finset (Fin 6)) ∈
+  have va : (orderList σ)[a]! = (σ (toVertex a)).val := by
+    simpa only [ha] using orderList_get_fin σ (toVertex a)
+  have vb : (orderList σ)[b]! = (σ (toVertex b)).val := by
+    simpa only [hb] using orderList_get_fin σ (toVertex b)
+  have vc : (orderList σ)[c]! = (σ (toVertex c)).val := by
+    simpa only [hc] using orderList_get_fin σ (toVertex c)
+  change (if ({(toVertex a), (toVertex b), (toVertex c)} : Finset (Fin 6)) ∈
     pattern H (s ∘ σ) then 1 else 0) =
     edge (encode (pattern H s)) (orderList σ)[a]! (orderList σ)[b]! (orderList σ)[c]!
   rw [va, vb, vc]
   exact digit_permute H s σ _ _ _ hab hac hbc
 
 end W251Relabel
-
-end
-
-section
-
-/-! # Classifying the six-vertex masks through their last five vertices
-
-The ten high bits are the triples avoiding vertex 0. First normalize these
-ten bits under vertex permutations fixing 0. There are nine possibilities.
-Each of their 1024 extensions can then be checked directly. -/
-
-namespace W251NormalForm
-
-open W251Six
-
-private structure Move where
-  perm : List ℕ
-  lowBits : List ℕ
-  highBits : List ℕ
-
-private def moves : List Move := [
-    ⟨[0, 1, 5, 2, 3, 4], [3, 0, 1, 2, 6, 8, 9, 4, 5, 7], [2, 4, 5, 0, 1, 3, 7, 8, 9, 6]⟩,
-    ⟨[0, 1, 4, 2, 3, 5], [2, 0, 1, 3, 5, 7, 9, 4, 6, 8], [1, 3, 5, 0, 2, 4, 6, 8, 9, 7]⟩,
-    ⟨[0, 2, 1, 5, 3, 4], [0, 6, 4, 5, 3, 1, 2, 8, 9, 7], [2, 0, 1, 7, 8, 6, 4, 5, 3, 9]⟩,
-    ⟨[0, 1, 3, 2, 4, 5], [1, 0, 2, 3, 4, 7, 8, 5, 6, 9], [0, 3, 4, 1, 2, 5, 6, 7, 9, 8]⟩,
-    ⟨[0, 2, 1, 3, 5, 4], [0, 4, 6, 5, 1, 3, 2, 8, 7, 9], [0, 2, 1, 7, 6, 8, 4, 3, 5, 9]⟩]
-
-private def highReps : List ℕ := [75, 76, 79, 86, 116, 223, 235, 236, 1023]
-
-private def highQuads : List (ℕ × ℕ × ℕ × ℕ) := [(0, 1, 3, 6), (0, 2, 4, 7), (1, 2, 5, 8), (3, 4, 5, 9), (6, 7, 8, 9)]
-
-private def shiftQuad : ℕ × ℕ × ℕ × ℕ → ℕ × ℕ × ℕ × ℕ
-  | (a,b,c,d) => (10+a,10+b,10+c,10+d)
-
-private def goodQuad (m : ℕ) : ℕ × ℕ × ℕ × ℕ → Bool
-  | (a,b,c,d) =>
-    let n := bit m a + bit m b + bit m c + bit m d
-    n != 0 && n != 3
-
-private def high (m : ℕ) := m >>> 10
-
-private theorem high_div (m : ℕ) : high m = m / 1024 :=
-  Nat.shiftRight_eq_div_pow m 10
-
-private theorem high_bit (m i : ℕ) : bit (high m) i = bit m (10+i) := by
-  simp only [high, bit, Nat.shiftRight_add]
-
-private theorem highQuads_present :
-    highQuads.all (fun q => quadrupleIndices.contains (shiftQuad q)) = true := by decide +kernel
-
-private theorem high_admissible {m : ℕ} (hm : admissible m = true) :
-    highQuads.all (goodQuad (high m)) = true := by
-  apply List.all_eq_true.mpr
-  intro q hq
-  have hmem : shiftQuad q ∈ quadrupleIndices := by
-    simpa using List.all_eq_true.mp highQuads_present q hq
-  have hfull := List.all_eq_true.mp hm (shiftQuad q) hmem
-  rcases q with ⟨a,b,c,d⟩
-  change goodQuad m (10+a,10+b,10+c,10+d) = true at hfull
-  simpa only [goodQuad, high_bit] using hfull
-
-private theorem moves_valid : moves.all (fun v => decide
-    (v.perm.Perm (List.range 6) ∧ v.lowBits.length = 10 ∧
-      inducedBits v.perm = v.lowBits ++ v.highBits.map (10+·))) = true := by decide +kernel
-
-private theorem relabel_bound (m : ℕ) (p : List ℕ) : relabel m p < 2^p.length := by
-  induction p with
-  | nil => decide
-  | cons i tail ih =>
-    simp only [relabel, List.length_cons, pow_succ]
-    split <;> omega
-
-private theorem relabel_append (m : ℕ) (p q : List ℕ) :
-    relabel m (p++q) = relabel m p + 2^p.length * relabel m q := by
-  induction p with
-  | nil => simp [relabel]
-  | cons i tail ih =>
-    simp only [List.cons_append, List.length_cons, relabel, ih, pow_succ]
-    ring
-
-private theorem relabel_high (m : ℕ) (p : List ℕ) :
-    relabel m (p.map (10+·)) = relabel (high m) p := by
-  induction p with
-  | nil => rfl
-  | cons i tail ih =>
-    simp only [List.map_cons, relabel, ih, high, Nat.testBit_shiftRight, Nat.add_comm]
-
-private def highAccepted (q : ℕ) : Bool :=
-  !(highQuads.all (goodQuad q)) || !(moves.all (fun v => decide (q ≤ relabel q v.highBits))) ||
-    highReps.contains q
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
-private theorem high_table : (List.range 1024).all highAccepted = true := by decide +kernel
-
-set_option maxRecDepth 14000 in
-set_option maxHeartbeats 0 in
-private theorem extension_table : highReps.all (fun q =>
-    (List.range 1024).all (fun r => accepted (1024*q+r))) = true := by decide +kernel
-
-/-- Global minimality is only used for actual permutations of the six vertices.
-The larger finite check considers nine families of 1024 ten-bit extensions. -/
-theorem mem_representatives {m : ℕ} (bound : m < 2^20) (adm : admissible m = true)
-    (least : ∀ p : List ℕ, p.Perm (List.range 6) → m ≤ relabel m (inducedBits p)) :
-    m ∈ representatives := by
-  have highLeast : moves.all (fun v => decide (high m ≤ relabel (high m) v.highBits)) = true := by
-    apply List.all_eq_true.mpr
-    intro v hv
-    obtain ⟨hp,hl,hi⟩ := of_decide_eq_true (List.all_eq_true.mp moves_valid v hv)
-    have hle := least v.perm hp
-    rw [hi, relabel_append, relabel_high, hl] at hle
-    have hlow := relabel_bound m v.lowBits
-    rw [hl] at hlow
-    change m ≤ relabel m v.lowBits + 1024 * relabel (high m) v.highBits at hle
-    change relabel m v.lowBits < 1024 at hlow
-    apply decide_eq_true
-    have hd := high_div m
-    omega
-  have hq : high m < 1024 := by
-    rw [high_div]
-    change m < 1048576 at bound
-    omega
-  have hrep : high m ∈ highReps := by
-    have h := List.all_eq_true.mp high_table (high m) (List.mem_range.mpr hq)
-    simpa [highAccepted, high_admissible adm, highLeast] using h
-  have test := List.all_eq_true.mp (List.all_eq_true.mp extension_table (high m) hrep)
-    (m%1024) (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
-  have reconstruct : 1024*high m + m%1024 = m := by rw [high_div]; omega
-  rw [reconstruct] at test
-  have fineLeast : bitPermutations.all (fun p => decide (m ≤ relabel m p)) = true := by
-    apply List.all_eq_true.mpr
-    intro p hp
-    rw [← actions_are_induced.2] at hp
-    obtain ⟨v,hv,rfl⟩ := List.mem_map.mp hp
-    exact decide_eq_true (least v (of_decide_eq_true (List.all_eq_true.mp actions_are_induced.1 v hv)))
-  simpa [accepted, adm, fineLeast] using test
-
-end W251NormalForm
 
 end
 
@@ -836,192 +706,6 @@ def slotScore (m : ℕ) (p : List ℕ) : ℤ := scoreOf (slotEdge m p)
 /-- 720 times the mean integer score over all labelings of six vertices. -/
 def totalScore (m : ℕ) : ℤ :=
   ((List.range 6).permutations.map (slotScore m)).sum
-
-end W251Flags
-
-end
-
-section
-
-/-! # Exact six-vertex flag scores, in units of 1/(72 × 720) -/
-
-namespace W251Flags
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H1 : totalScore 78593 = 0 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H2 : totalScore 77128 = 0 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H3 : totalScore 76984 = 0 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H4 : totalScore 77640 = 0 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H5 : totalScore 76983 = 0 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H6 : totalScore 119631 = 0 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H7 : totalScore 228863 = 0 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H8 : totalScore 1048575 = 0 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H9 : totalScore 77000 = 216 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H10 : totalScore 78612 = 432 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H11 : totalScore 78595 = 900 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H12 : totalScore 78157 = 2436 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H13 : totalScore 88770 = 1368 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H14 : totalScore 77132 = 1236 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H15 : totalScore 78613 = 1152 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H16 : totalScore 78665 = 144 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H17 : totalScore 78262 = 168 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H18 : totalScore 77006 = 1044 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H19 : totalScore 78031 = 1728 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H20 : totalScore 81684 = 252 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H21 : totalScore 81688 = 804 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H22 : totalScore 88662 = 5364 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H23 : totalScore 81683 = 4584 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H24 : totalScore 81336 = 2856 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H25 : totalScore 81353 = 240 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H26 : totalScore 81737 = 5088 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H27 : totalScore 242467 = 14400 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H28 : totalScore 76991 = 288 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H29 : totalScore 81261 = 3132 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H30 : totalScore 81335 = 288 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H31 : totalScore 229048 = 2304 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H32 : totalScore 241500 = 4608 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H33 : totalScore 81151 = 972 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 0 in
-theorem score_H34 : totalScore 229047 = 5184 := by decide +kernel
-
-/-- Each representative has nonnegative average flag score. -/
-theorem representative_score_nonneg {m : ℕ} (hm : m ∈ W251Six.representatives) :
-    0 ≤ totalScore m := by
-  simp only [W251Six.representatives, List.mem_cons, List.not_mem_nil, or_false] at hm
-  rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H5.symm
-  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H3.symm
-  · exact (show (0 : ℤ) ≤ 288 by decide).trans_eq score_H28.symm
-  · exact (show (0 : ℤ) ≤ 216 by decide).trans_eq score_H9.symm
-  · exact (show (0 : ℤ) ≤ 1044 by decide).trans_eq score_H18.symm
-  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H2.symm
-  · exact (show (0 : ℤ) ≤ 1236 by decide).trans_eq score_H14.symm
-  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H4.symm
-  · exact (show (0 : ℤ) ≤ 1728 by decide).trans_eq score_H19.symm
-  · exact (show (0 : ℤ) ≤ 2436 by decide).trans_eq score_H12.symm
-  · exact (show (0 : ℤ) ≤ 168 by decide).trans_eq score_H17.symm
-  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H1.symm
-  · exact (show (0 : ℤ) ≤ 900 by decide).trans_eq score_H11.symm
-  · exact (show (0 : ℤ) ≤ 432 by decide).trans_eq score_H10.symm
-  · exact (show (0 : ℤ) ≤ 1152 by decide).trans_eq score_H15.symm
-  · exact (show (0 : ℤ) ≤ 144 by decide).trans_eq score_H16.symm
-  · exact (show (0 : ℤ) ≤ 972 by decide).trans_eq score_H33.symm
-  · exact (show (0 : ℤ) ≤ 3132 by decide).trans_eq score_H29.symm
-  · exact (show (0 : ℤ) ≤ 288 by decide).trans_eq score_H30.symm
-  · exact (show (0 : ℤ) ≤ 2856 by decide).trans_eq score_H24.symm
-  · exact (show (0 : ℤ) ≤ 240 by decide).trans_eq score_H25.symm
-  · exact (show (0 : ℤ) ≤ 4584 by decide).trans_eq score_H23.symm
-  · exact (show (0 : ℤ) ≤ 252 by decide).trans_eq score_H20.symm
-  · exact (show (0 : ℤ) ≤ 804 by decide).trans_eq score_H21.symm
-  · exact (show (0 : ℤ) ≤ 5088 by decide).trans_eq score_H26.symm
-  · exact (show (0 : ℤ) ≤ 5364 by decide).trans_eq score_H22.symm
-  · exact (show (0 : ℤ) ≤ 1368 by decide).trans_eq score_H13.symm
-  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H6.symm
-  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H7.symm
-  · exact (show (0 : ℤ) ≤ 5184 by decide).trans_eq score_H34.symm
-  · exact (show (0 : ℤ) ≤ 2304 by decide).trans_eq score_H31.symm
-  · exact (show (0 : ℤ) ≤ 4608 by decide).trans_eq score_H32.symm
-  · exact (show (0 : ℤ) ≤ 14400 by decide).trans_eq score_H27.symm
-  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H8.symm
 
 end W251Flags
 
@@ -1481,7 +1165,7 @@ private def tripleEquiv (V : Type*) : (Fin 3 → V) ≃ V × (V × V) where
 
 theorem extensionAverage_eq_mean {k n : ℕ} (w : (Fin k → Fin n) → ℝ) :
     extensionAverage k n w = mean w := by
-  simp [extensionAverage, mean, Fintype.card_fun]
+  simp [extensionAverage, mean]
 
 private theorem mean_reindex {α β : Type*} [Fintype α] [Fintype β]
     (e : α ≃ β) (g : β → ℝ) : mean (fun x => g (e x)) = mean g := by
@@ -1566,7 +1250,7 @@ theorem rooted_edge_average (n : ℕ) (e : Fin n → Fin n → Fin n → ℝ) :
   let g : Fin n × (Fin n × Fin n) → ℝ := fun p => e p.1 p.2.1 p.2.2
   change _ = mean (fun s => g (tripleEquiv (Fin n) s))
   rw [mean_reindex, mean_product g]
-  <;> rfl
+  rfl
 
 private theorem mean_two_pairs {V : Type*} [Fintype V] [Nonempty V]
     (a b : V × V → ℝ) :
@@ -1587,7 +1271,7 @@ theorem one_root_edge_product (n : ℕ) (hn : 0 < n) (e : Fin n → Fin n → Fi
     extensionAverage 6 n (fun s =>
       (e (s 0) (s 1) (s 2) - 4 / 9) * (1 - e (s 0) (s 3) (s 4))) =
     mean (fun v => (rootedEdgeMean e v - 4 / 9) * (1 - rootedEdgeMean e v)) := by
-  letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   rw [extensionAverage_eq_mean]
   let g : Fin n × (Fin n × Fin n) × (Fin n × Fin n) × Fin n → ℝ := fun p =>
     (e p.1 p.2.1.1 p.2.1.2 - 4 / 9) * (1 - e p.1 p.2.2.1.1 p.2.2.1.2)
@@ -1644,12 +1328,12 @@ def secondVector (x : Second) : Fin 5 → ℝ := ![(x.g1 : ℝ), x.g2, x.g3, x.g
 theorem first_cross_cast (x y : First) :
     (firstCross x y : ℝ) = bilinear firstMatrix (firstVector x) (firstVector y) := by
   simp [firstCross, bilinear, firstMatrix, firstVector, Fin.sum_univ_succ]
-  <;> ring
+  ring
 
 theorem second_cross_cast (x y : Second) :
     (secondCross x y : ℝ) = bilinear secondMatrix (secondVector x) (secondVector y) := by
   simp [secondCross, bilinear, secondMatrix, secondVector, Fin.sum_univ_succ]
-  <;> ring
+  ring
 
 private theorem correction_other {r x y : ℕ} (h1 : r ≠ 1) (h3 : r ≠ 3) :
     correction r x y = 0 := by
@@ -1819,18 +1503,18 @@ private def relabelEmbedding {k n : ℕ} (σ : Equiv.Perm (Fin k)) :
   toFun f := σ.toEmbedding.trans f
   invFun f := σ.symm.toEmbedding.trans f
   left_inv f := by
-    ext i
-    change f (σ (σ.symm i)) = f i
-    simp
+    apply Function.Embedding.ext
+    intro i
+    exact congrArg f (σ.apply_symm_apply i)
   right_inv f := by
-    ext i
-    change f (σ.symm (σ i)) = f i
-    simp
+    apply Function.Embedding.ext
+    intro i
+    exact congrArg f (σ.symm_apply_apply i)
 
 /-- Relabeling positions preserves the total of any statistic on ordered samples. -/
 theorem sum_relabel {k n : ℕ} (w : (Fin k → Fin n) → ℝ) (σ : Equiv.Perm (Fin k)) :
     (∑ f : Fin k → Fin n, w (f ∘ σ)) = ∑ f, w f :=
-  (relabel σ).sum_comp w
+  Equiv.sum_comp (relabel (n := n) σ) w
 
 private theorem sum_embeddings {k n : ℕ} (w : (Fin k → Fin n) → ℝ) :
     (∑ f ∈ injectiveMaps k n, w f) = ∑ e : Fin k ↪ Fin n, w e := by
@@ -1842,7 +1526,7 @@ theorem sum_injective_relabel {k n : ℕ} (w : (Fin k → Fin n) → ℝ)
     (σ : Equiv.Perm (Fin k)) :
     (∑ f ∈ injectiveMaps k n, w (f ∘ σ)) = ∑ f ∈ injectiveMaps k n, w f := by
   rw [sum_embeddings, sum_embeddings]
-  exact (relabelEmbedding σ).sum_comp (fun e => w e)
+  exact Equiv.sum_comp (relabelEmbedding (n := n) σ) (fun e : Fin k ↪ Fin n => w e)
 
 /-- Average the statistic on a labeled sample over every permutation of its slots. -/
 noncomputable def symmetrize {k n : ℕ} (w : (Fin k → Fin n) → ℝ) (f : Fin k → Fin n) : ℝ :=
@@ -1855,7 +1539,7 @@ theorem symmetrize_relabel {k n : ℕ} (w : (Fin k → Fin n) → ℝ)
     symmetrize w (f ∘ τ) = symmetrize w f := by
   unfold symmetrize
   congr 1
-  exact (Equiv.mulLeft τ).sum_comp (fun σ : Equiv.Perm (Fin k) => w (f ∘ σ))
+  exact Equiv.sum_comp (Equiv.mulLeft τ) (fun σ : Equiv.Perm (Fin k) => w (f ∘ σ))
 
 private theorem sum_symmetrize_of_invariant {k n : ℕ} (w : (Fin k → Fin n) → ℝ)
     (s : Finset (Fin k → Fin n))
@@ -1983,7 +1667,6 @@ theorem edgeDensity_sub_orderedEdgeProbability {n : ℕ} (hn : 3 ≤ n)
     have h := mul_lt_mul_of_pos_right hlarge hp
     have hratio : 3 / (n : ℝ) * (n : ℝ) ^ 3 = 3 * (n : ℝ) ^ 2 := by
       field_simp [hn0.ne']
-      ring
     rw [hratio, heq] at h
     have hu := mul_le_mul_of_nonneg_right hd1 hpoly
     nlinarith only [h, hu, hn0.le]
@@ -2076,7 +1759,12 @@ theorem card_maps_with_image {V : Type*} [Fintype V] [DecidableEq V]
        fun _ _ hh => hinj (congrArg Subtype.val hh)⟩
     exact ⟨g, Subtype.ext rfl⟩
   have h := (Fintype.card_congr (Equiv.ofBijective toFiber ⟨hI, hS⟩)).symm
-  simpa [F, Fintype.card_embedding_eq, he, Nat.descFactorial_self] using h
+  change F.card = k.factorial
+  calc
+    F.card = Fintype.card ↥F := (Fintype.card_coe F).symm
+    _ = Fintype.card (Fin k ↪ ↥e) := h
+    _ = k.factorial := by
+      rw [Fintype.card_embedding_eq, Fintype.card_coe, Fintype.card_fin, he, Nat.descFactorial_self]
 
 /-- An ordered triple is accepted exactly when its image is an edge. -/
 def edgeIndicator {n : ℕ} (H : Finset (Finset (Fin n))) (f : Fin 3 → Fin n) : ℝ :=
@@ -2111,8 +1799,8 @@ theorem average_edgeIndicator {n : ℕ} (H : Finset (Finset (Fin n)))
     (hH : H ⊆ Finset.univ.powersetCard 3) :
     (∑ f : Fin 3 → Fin n, edgeIndicator H f) / (n : ℝ) ^ 3 =
       W251Limit.orderedEdgeProbability H := by
+  unfold W251Limit.orderedEdgeProbability
   rw [sum_edgeIndicator H hH]
-  rfl
 
 end W251EdgeAverage
 
@@ -2168,7 +1856,7 @@ theorem ordered_lower_of_certificate {n : ℕ} (hn : 6 ≤ n) (H : Finset (Finse
       0 ≤ symmetrize (fun u => (sampleScore (hostEdge H) u : ℝ)) s) :
     4 / 9 ≤ orderedEdgeProbability H + (1239 / 4) / (n : ℝ) := by
   have hn0 : 0 < n := by omega
-  letI : Nonempty (Fin n) := ⟨⟨0, hn0⟩⟩
+  let _ : Nonempty (Fin n) := ⟨⟨0, hn0⟩⟩
   let e := hostEdge H
   let d := rootedEdgeMean (fun a b c => (e a b c : ℝ))
   have hs := with_replacement_lower hn hn0 (fun u => (sampleScore e u : ℝ))
@@ -2236,6 +1924,7 @@ private theorem sampled_edge_eq {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin
   rw [edge_encode (pattern H s) (σ i) (σ j) (σ k) hij hik hjk]
   simp only [sampleEdge, hostEdge, Function.comp_apply, Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb,
     Nat.mod_eq_of_lt hc, mem_pattern, hcard, true_and, Finset.image_insert, Finset.image_singleton]
+  rfl
 
 theorem sample_score_eq_slot {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fin n)
     (σ : Equiv.Perm (Fin 6)) :
@@ -2244,7 +1933,12 @@ theorem sample_score_eq_slot {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 
 
 /-- Relabel the sample to minimize its encoded mask, then apply the finite
 certificate and sum over the bijection between the two permutation enumerators. -/
-theorem certificate_nonnegative : W251Density.CertificateNonnegative := by
+theorem certificate_of_tables
+    (classify : ∀ m : ℕ, m < 2^20 → W251Six.admissible m = true →
+      (∀ p : List ℕ, p.Perm (List.range 6) → m ≤ W251Six.relabel m (W251Six.inducedBits p)) →
+      m ∈ W251Six.representatives)
+    (scores : ∀ m : ℕ, m ∈ W251Six.representatives → 0 ≤ totalScore m) :
+    W251Density.CertificateNonnegative := by
   classical
   intro n H hH ha s hs
   let c (σ : Equiv.Perm (Fin 6)) := encode (pattern H (s ∘ σ))
@@ -2255,7 +1949,7 @@ theorem certificate_nonnegative : W251Density.CertificateNonnegative := by
   have hadm : W251Six.admissible m = true :=
     admissible_encode _ (pattern_subset H u) (pattern_avoids H u hu hH ha)
   have hmem : m ∈ W251Six.representatives := by
-    apply W251NormalForm.mem_representatives (encode_lt _) hadm
+    apply classify m (encode_lt _) hadm
     intro p hp
     obtain ⟨τ, rfl⟩ := exists_orderList hp
     rw [← W251Relabel.encode_relabel H u τ]
@@ -2266,11 +1960,354 @@ theorem certificate_nonnegative : W251Density.CertificateNonnegative := by
         Finset.sum_congr rfl fun τ _ => sample_score_eq_slot H u τ
       _ = _ := sum_orderList (slotScore m)
   have hnonneg : (0 : ℤ) ≤ ∑ τ : Equiv.Perm (Fin 6), sampleScore (hostEdge H) (u ∘ τ) :=
-    hsum.symm ▸ representative_score_nonneg hmem
+    hsum.symm ▸ scores m hmem
   rw [← symmetrize_relabel (fun t => (sampleScore (hostEdge H) t : ℝ)) s σ]
   unfold symmetrize
   apply div_nonneg _ (Nat.cast_nonneg _)
-  exact_mod_cast hnonneg
+  have hr : (0 : ℝ) ≤ ((∑ τ : Equiv.Perm (Fin 6), sampleScore (hostEdge H) (u ∘ τ) : ℤ) : ℝ) := by
+    exact_mod_cast hnonneg
+  change (0 : ℝ) ≤ ∑ τ : Equiv.Perm (Fin 6), (sampleScore (hostEdge H) (u ∘ τ) : ℝ)
+  simpa only [Int.cast_sum] using hr
+
+end W251Canonical
+
+end
+
+section
+
+/-! # Classifying the six-vertex masks through their last five vertices
+
+The ten high bits are the triples avoiding vertex 0. First normalize these
+ten bits under vertex permutations fixing 0. There are nine possibilities.
+Each of their 1024 extensions can then be checked directly. -/
+
+namespace W251NormalForm
+
+open W251Six
+
+private structure Move where
+  perm : List ℕ
+  lowBits : List ℕ
+  highBits : List ℕ
+
+private def moves : List Move := [
+    ⟨[0, 1, 5, 2, 3, 4], [3, 0, 1, 2, 6, 8, 9, 4, 5, 7], [2, 4, 5, 0, 1, 3, 7, 8, 9, 6]⟩,
+    ⟨[0, 1, 4, 2, 3, 5], [2, 0, 1, 3, 5, 7, 9, 4, 6, 8], [1, 3, 5, 0, 2, 4, 6, 8, 9, 7]⟩,
+    ⟨[0, 2, 1, 5, 3, 4], [0, 6, 4, 5, 3, 1, 2, 8, 9, 7], [2, 0, 1, 7, 8, 6, 4, 5, 3, 9]⟩,
+    ⟨[0, 1, 3, 2, 4, 5], [1, 0, 2, 3, 4, 7, 8, 5, 6, 9], [0, 3, 4, 1, 2, 5, 6, 7, 9, 8]⟩,
+    ⟨[0, 2, 1, 3, 5, 4], [0, 4, 6, 5, 1, 3, 2, 8, 7, 9], [0, 2, 1, 7, 6, 8, 4, 3, 5, 9]⟩]
+
+private def highReps : List ℕ := [75, 76, 79, 86, 116, 223, 235, 236, 1023]
+
+private def highQuads : List (ℕ × ℕ × ℕ × ℕ) := [(0, 1, 3, 6), (0, 2, 4, 7), (1, 2, 5, 8), (3, 4, 5, 9), (6, 7, 8, 9)]
+
+private def shiftQuad : ℕ × ℕ × ℕ × ℕ → ℕ × ℕ × ℕ × ℕ
+  | (a,b,c,d) => (10+a,10+b,10+c,10+d)
+
+private def goodQuad (m : ℕ) : ℕ × ℕ × ℕ × ℕ → Bool
+  | (a,b,c,d) =>
+    let n := bit m a + bit m b + bit m c + bit m d
+    n != 0 && n != 3
+
+private def high (m : ℕ) := m >>> 10
+
+private theorem high_div (m : ℕ) : high m = m / 1024 :=
+  Nat.shiftRight_eq_div_pow m 10
+
+private theorem high_bit (m i : ℕ) : bit (high m) i = bit m (10+i) := by
+  simp only [high, bit, Nat.shiftRight_add]
+
+private theorem highQuads_present :
+    highQuads.all (fun q => quadrupleIndices.contains (shiftQuad q)) = true := by decide +kernel
+
+private theorem high_admissible {m : ℕ} (hm : admissible m = true) :
+    highQuads.all (goodQuad (high m)) = true := by
+  apply List.all_eq_true.mpr
+  intro q hq
+  have hmem : shiftQuad q ∈ quadrupleIndices := by
+    simpa using List.all_eq_true.mp highQuads_present q hq
+  have hfull := List.all_eq_true.mp hm (shiftQuad q) hmem
+  rcases q with ⟨a,b,c,d⟩
+  change goodQuad m (10+a,10+b,10+c,10+d) = true at hfull
+  simpa only [goodQuad, high_bit] using hfull
+
+private theorem moves_valid : moves.all (fun v => decide
+    (v.perm.Perm (List.range 6) ∧ v.lowBits.length = 10 ∧
+      inducedBits v.perm = v.lowBits ++ v.highBits.map (10+·))) = true := by decide +kernel
+
+private theorem relabel_bound (m : ℕ) (p : List ℕ) : relabel m p < 2^p.length := by
+  induction p with
+  | nil => decide
+  | cons i tail ih =>
+    simp only [relabel, List.length_cons, pow_succ]
+    split <;> omega
+
+private theorem relabel_append (m : ℕ) (p q : List ℕ) :
+    relabel m (p++q) = relabel m p + 2^p.length * relabel m q := by
+  induction p with
+  | nil => simp [relabel]
+  | cons i tail ih =>
+    simp only [List.cons_append, List.length_cons, relabel, ih, pow_succ]
+    ring
+
+private theorem relabel_high (m : ℕ) (p : List ℕ) :
+    relabel m (p.map (10+·)) = relabel (high m) p := by
+  induction p with
+  | nil => rfl
+  | cons i tail ih =>
+    simp only [List.map_cons, relabel, ih, high, Nat.testBit_shiftRight, Nat.add_comm]
+
+private def highAccepted (q : ℕ) : Bool :=
+  !(highQuads.all (goodQuad q)) || !(moves.all (fun v => decide (q ≤ relabel q v.highBits))) ||
+    highReps.contains q
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+private theorem high_table : (List.range 1024).all highAccepted = true := by decide +kernel
+
+set_option maxRecDepth 14000 in
+set_option maxHeartbeats 0 in
+private theorem extension_table : highReps.all (fun q =>
+    (List.range 1024).all (fun r => accepted (1024*q+r))) = true := by decide +kernel
+
+/-- Global minimality is only used for actual permutations of the six vertices.
+The larger finite check considers nine families of 1024 ten-bit extensions. -/
+theorem mem_representatives {m : ℕ} (bound : m < 2^20) (adm : admissible m = true)
+    (least : ∀ p : List ℕ, p.Perm (List.range 6) → m ≤ relabel m (inducedBits p)) :
+    m ∈ representatives := by
+  have highLeast : moves.all (fun v => decide (high m ≤ relabel (high m) v.highBits)) = true := by
+    apply List.all_eq_true.mpr
+    intro v hv
+    obtain ⟨hp,hl,hi⟩ := of_decide_eq_true (List.all_eq_true.mp moves_valid v hv)
+    have hle := least v.perm hp
+    rw [hi, relabel_append, relabel_high, hl] at hle
+    have hlow := relabel_bound m v.lowBits
+    rw [hl] at hlow
+    change m ≤ relabel m v.lowBits + 1024 * relabel (high m) v.highBits at hle
+    change relabel m v.lowBits < 1024 at hlow
+    apply decide_eq_true
+    have hd := high_div m
+    omega
+  have hq : high m < 1024 := by
+    rw [high_div]
+    change m < 1048576 at bound
+    omega
+  have hrep : high m ∈ highReps := by
+    have h := List.all_eq_true.mp high_table (high m) (List.mem_range.mpr hq)
+    simpa [highAccepted, high_admissible adm, highLeast] using h
+  have test := List.all_eq_true.mp (List.all_eq_true.mp extension_table (high m) hrep)
+    (m%1024) (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
+  have reconstruct : 1024*high m + m%1024 = m := by rw [high_div]; omega
+  rw [reconstruct] at test
+  have fineLeast : bitPermutations.all (fun p => decide (m ≤ relabel m p)) = true := by
+    apply List.all_eq_true.mpr
+    intro p hp
+    rw [← actions_are_induced.2] at hp
+    obtain ⟨v,hv,rfl⟩ := List.mem_map.mp hp
+    exact decide_eq_true (least v (of_decide_eq_true (List.all_eq_true.mp actions_are_induced.1 v hv)))
+  simpa [accepted, adm, fineLeast] using test
+
+end W251NormalForm
+
+end
+
+section
+
+/-! # Exact six-vertex flag scores, in units of 1/(72 × 720) -/
+
+namespace W251Flags
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H1 : totalScore 78593 = 0 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H2 : totalScore 77128 = 0 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H3 : totalScore 76984 = 0 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H4 : totalScore 77640 = 0 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H5 : totalScore 76983 = 0 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H6 : totalScore 119631 = 0 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H7 : totalScore 228863 = 0 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H8 : totalScore 1048575 = 0 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H9 : totalScore 77000 = 216 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H10 : totalScore 78612 = 432 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H11 : totalScore 78595 = 900 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H12 : totalScore 78157 = 2436 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H13 : totalScore 88770 = 1368 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H14 : totalScore 77132 = 1236 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H15 : totalScore 78613 = 1152 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H16 : totalScore 78665 = 144 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H17 : totalScore 78262 = 168 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H18 : totalScore 77006 = 1044 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H19 : totalScore 78031 = 1728 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H20 : totalScore 81684 = 252 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H21 : totalScore 81688 = 804 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H22 : totalScore 88662 = 5364 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H23 : totalScore 81683 = 4584 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H24 : totalScore 81336 = 2856 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H25 : totalScore 81353 = 240 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H26 : totalScore 81737 = 5088 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H27 : totalScore 242467 = 14400 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H28 : totalScore 76991 = 288 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H29 : totalScore 81261 = 3132 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H30 : totalScore 81335 = 288 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H31 : totalScore 229048 = 2304 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H32 : totalScore 241500 = 4608 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H33 : totalScore 81151 = 972 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem score_H34 : totalScore 229047 = 5184 := by decide +kernel
+
+/-- Each representative has nonnegative average flag score. -/
+theorem representative_score_nonneg {m : ℕ} (hm : m ∈ W251Six.representatives) :
+    0 ≤ totalScore m := by
+  simp only [W251Six.representatives, List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H5.symm
+  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H3.symm
+  · exact (show (0 : ℤ) ≤ 288 by decide).trans_eq score_H28.symm
+  · exact (show (0 : ℤ) ≤ 216 by decide).trans_eq score_H9.symm
+  · exact (show (0 : ℤ) ≤ 1044 by decide).trans_eq score_H18.symm
+  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H2.symm
+  · exact (show (0 : ℤ) ≤ 1236 by decide).trans_eq score_H14.symm
+  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H4.symm
+  · exact (show (0 : ℤ) ≤ 1728 by decide).trans_eq score_H19.symm
+  · exact (show (0 : ℤ) ≤ 2436 by decide).trans_eq score_H12.symm
+  · exact (show (0 : ℤ) ≤ 168 by decide).trans_eq score_H17.symm
+  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H1.symm
+  · exact (show (0 : ℤ) ≤ 900 by decide).trans_eq score_H11.symm
+  · exact (show (0 : ℤ) ≤ 432 by decide).trans_eq score_H10.symm
+  · exact (show (0 : ℤ) ≤ 1152 by decide).trans_eq score_H15.symm
+  · exact (show (0 : ℤ) ≤ 144 by decide).trans_eq score_H16.symm
+  · exact (show (0 : ℤ) ≤ 972 by decide).trans_eq score_H33.symm
+  · exact (show (0 : ℤ) ≤ 3132 by decide).trans_eq score_H29.symm
+  · exact (show (0 : ℤ) ≤ 288 by decide).trans_eq score_H30.symm
+  · exact (show (0 : ℤ) ≤ 2856 by decide).trans_eq score_H24.symm
+  · exact (show (0 : ℤ) ≤ 240 by decide).trans_eq score_H25.symm
+  · exact (show (0 : ℤ) ≤ 4584 by decide).trans_eq score_H23.symm
+  · exact (show (0 : ℤ) ≤ 252 by decide).trans_eq score_H20.symm
+  · exact (show (0 : ℤ) ≤ 804 by decide).trans_eq score_H21.symm
+  · exact (show (0 : ℤ) ≤ 5088 by decide).trans_eq score_H26.symm
+  · exact (show (0 : ℤ) ≤ 5364 by decide).trans_eq score_H22.symm
+  · exact (show (0 : ℤ) ≤ 1368 by decide).trans_eq score_H13.symm
+  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H6.symm
+  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H7.symm
+  · exact (show (0 : ℤ) ≤ 5184 by decide).trans_eq score_H34.symm
+  · exact (show (0 : ℤ) ≤ 2304 by decide).trans_eq score_H31.symm
+  · exact (show (0 : ℤ) ≤ 4608 by decide).trans_eq score_H32.symm
+  · exact (show (0 : ℤ) ≤ 14400 by decide).trans_eq score_H27.symm
+  · exact (show (0 : ℤ) ≤ 0 by decide).trans_eq score_H8.symm
+
+end W251Flags
+
+end
+
+section
+
+/-! # The restricted tetrahedron inequality -/
+
+namespace W251Canonical
+
+open Filter
+
+theorem certificate_nonnegative : W251Density.CertificateNonnegative :=
+  certificate_of_tables (fun _ => W251NormalForm.mem_representatives)
+    (fun _ => W251Flags.representative_score_nonneg)
 
 /-- The restricted tetrahedron upper bound in the registered finite-hypergraph formulation. -/
 theorem restricted_tetrahedron :

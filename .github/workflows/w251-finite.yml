@@ -75,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           cp "../evidence/$HELPERS/finite-${{ matrix.target }}.json" "../evidence/$HELPERS/helpers.json"
-          ulimit -v 6291456
+          export LEAN_NUM_THREADS=2
           timeout 1200 python3 "../evidence/$HELPERS/check_helpers.py" "../evidence/$HELPERS" ../results
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

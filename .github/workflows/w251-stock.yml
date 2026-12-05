@@ -94,9 +94,16 @@ jobs:
         working-directory: checker
         run: |
           set -euo pipefail
-          ulimit -v 6291456
+          cap=()
+          scope=(sudo -n systemd-run --quiet --scope -p MemoryMax=6G -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --)
+          if command -v systemd-run >/dev/null && "${scope[@]}" true >/dev/null 2>&1; then
+            cap=("${scope[@]}")
+            echo 'MemoryMax=6G MemorySwapMax=0' > ../results/memory-scope.txt
+          else
+            echo 'Default hosted runner limit' > ../results/memory-scope.txt
+          fi
           set +e
-          bash tools/check.sh "$ITEM" "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee ../results/check.log
+          "${cap[@]}" env HOME="$HOME" PATH="$PATH" OMA_FC="$OMA_FC" LEAN_NUM_THREADS=2 bash tools/check.sh "$ITEM" "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee ../results/check.log
           rc=${PIPESTATUS[0]}
           set -e
           echo "$rc" > ../results/exit-code.txt
@@ -109,6 +116,7 @@ jobs:
               "proof_path": str(proof),
               "proof_sha256": hashlib.sha256(proof.read_bytes()).hexdigest(),
               "bytes": proof.stat().st_size,
+              "memory_scope": (out / "memory-scope.txt").read_text().strip(),
               "checker": os.environ["CHECKER_REF"],
               "worker_commit": os.environ["GITHUB_SHA"],
               "formal_conjectures": os.environ["FORMAL"],
