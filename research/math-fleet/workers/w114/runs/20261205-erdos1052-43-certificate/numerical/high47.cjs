@@ -1,10 +1,31 @@
 "use strict";
 
-const {findRow: previousRow, primeRows, charges, seedOK, possiblyPrime, K, budget} = require("./high_horizon.cjs");
+const {findRow: previousRow, primeRows, charges: oldCharges, seedOK, possiblyPrime, K, budget} = require("./high_horizon.cjs");
 const excluded = new Set([23n, 137n, 547n]);
 const asJSON=x=>x<=BigInt(Number.MAX_SAFE_INTEGER)?Number(x):x.toString();
 const max=(a,b)=>a>b?a:b;
 const ceilDiv=(a,b)=>(a+b-1n)/b;
+const {proposePrices} = require("./linear_prices.cjs");
+function charges(st,rows,z,H,scale) {
+  const old=oldCharges(st,rows,z,H,scale);
+  if(old)return old;
+  // Floating proposals can be low by one at an exact power-of-two boundary.
+  // The adjusted integer vector below satisfies the exact dyadic inequalities.
+  const data=rows.filter(t=>t.q>=z).map(t=>({...t,q:Number(t.q)}));
+  const proposal=proposePrices(st,Number(z),Number(H),data,Number(scale));
+  if(!proposal||proposal.some(q=>!Number.isSafeInteger(q)))return null;
+  const floor=ceilDiv(2n*scale,H-1n);
+  const prices=proposal.map(q=>max(BigInt(q),floor));
+  for(const t of rows){
+    if(t.q<z||(!t.j&&!t.indices.length))continue;
+    const target=ceilDiv(2n*scale,t.q-1n);
+    const paid=t.indices.reduce((n,i)=>n+prices[i+1],BigInt(t.j)*prices[0]);
+    if(paid<target){if(t.indices.length)prices[t.indices[0]+1]+=target-paid;
+      else prices[0]+=ceilDiv(target-paid,BigInt(t.j));}
+  }
+  if(prices.some(q=>q>BigInt(Number.MAX_SAFE_INTEGER)))return null;
+  return prices.map(Number);
+}
 function mersenneExponent(z) {
   return [2,3,5,7,13,17,19,31,61,89,107,127,521].find(k=>(1n<<BigInt(k))-1n>=z);
 }
