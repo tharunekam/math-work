@@ -1,9 +1,9 @@
-name: Check W120 bounded primality lemma
+name: Check W120 certificate components
 on:
   push:
     branches: [research/math-fleet/w120]
     paths:
-      - research/math-fleet/workers/w120/probes/PrimeFlag.lean
+      - research/math-fleet/workers/w120/probes/*.lean
 permissions:
   contents: read
 jobs:
@@ -58,6 +58,16 @@ jobs:
           sha256sum "$probe" | tee results/input.sha256
           cd formal
           lake env lean -DwarningAsError=true "$probe" 2>&1 | tee "$GITHUB_WORKSPACE/results/probe.log"
+      - name: Check the packed record arithmetic with the Lean kernel
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w120/probes/PackedFull.lean"
+          if [[ -f "$file" ]]; then
+            cd formal
+            lake env lean -DwarningAsError=true "$file" 2>&1 | tee "$GITHUB_WORKSPACE/results/packed.log"
+          fi
       - name: Preserve source hashes, diagnostics and verdict
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
