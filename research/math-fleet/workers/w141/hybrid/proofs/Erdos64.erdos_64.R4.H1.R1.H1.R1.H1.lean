@@ -902,8 +902,10 @@ def degreeIn (S : Finset V) (v : V) : ℕ := ∑ w ∈ S, edgeWeight G v w
 def incidence (S T : Finset V) : ℕ := ∑ v ∈ S, degreeIn G T v
 
 theorem edgeWeight_symm (u v : V) : edgeWeight G u v = edgeWeight G v u := by
-  unfold edgeWeight
-  rw [G.adj_comm]
+  by_cases h : G.Adj u v
+  · simp [edgeWeight, h, h.symm]
+  · have reverse : ¬ G.Adj v u := fun edge => h edge.symm
+    simp [edgeWeight, h, reverse]
 
 theorem degreeIn_eq_card (S : Finset V) (v : V) :
     degreeIn G S v = (S.filter (G.Adj v)).card := by
