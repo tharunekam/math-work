@@ -34,10 +34,10 @@ def emit_page(rows, number, output):
     for j, chunk in enumerate(chunks):
         lines += [f'@[expose] def rows{j} : List Adapter := [' +
                   ','.join(term(row) for row in chunk) + ']',
-                  f'theorem ok{j} : rows{j}.all (fun a => decide (Valid a)) = true := by decide']
+                  f'theorem ok{j} : rows{j}.all (fun a => decide (Erdos132.Coverage.ProjectionAdapter.Valid a)) = true := by decide']
     lines += ['@[expose] def blocks : List (List Adapter) := [' +
               ','.join(f'rows{i}' for i in range(len(chunks))) + ']',
-              'theorem checked : blocks.flatten.all (fun a => decide (Valid a)) = true :=',
+              'theorem checked : blocks.flatten.all (fun a => decide (Erdos132.Coverage.ProjectionAdapter.Valid a)) = true :=',
               '  checked_flatten blocks (' + conjunction(['ok'+str(i) for i in range(len(chunks))]) + ')',
               f'end {ns}', f'#print axioms {ns}.checked']
     (output/f'AdapterPage{number}.lean').write_text('\n'.join(lines)+'\n')
@@ -56,7 +56,7 @@ def emit_aggregate(kind, number, parents, rows, output):
               'set_option maxRecDepth 32768', 'set_option maxHeartbeats 0',
               '@[expose] def blocks : List (List Adapter) := [' +
               ','.join(g+'.blocks.flatten' for g in groups) + ']',
-              'theorem checked : blocks.flatten.all (fun a => decide (Valid a)) = true :=',
+              'theorem checked : blocks.flatten.all (fun a => decide (Erdos132.Coverage.ProjectionAdapter.Valid a)) = true :=',
               '  checked_flatten blocks ('+conjunction([g+'.checked' for g in groups])+')']
     if kind == 'All':
         # Count lists separately so the kernel never recurses over the full flat table.
