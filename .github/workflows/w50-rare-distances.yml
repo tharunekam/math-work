@@ -80,3 +80,245 @@ jobs:
             echo "::endgroup::"
           done
           exit "$failed"
+
+  official-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      PROOF: proofs/erdos-132.R1.H1.R2.H3.R1.H1.lean
+      PACKET: research/math-fleet/workers/w50/runs/20261204-erdos132
+    steps:
+      - name: Read worker proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the exact upstream checker and prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 06b1e9bc031a40e0e6590a903cac76e91f1116d9
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R2.lean
+            /reductions/erdos-132.R1.H1.R2.H3.R1.lean
+      - name: Assemble the exact submission on a clean upstream branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C checker switch -c w50-verify-seven
+          test -z "$(git -C checker status --porcelain)"
+          mkdir -p results/proofs
+          python - --source "evidence/$PACKET" --output "checker/$PROOF" <<'PYTHON'
+          """Pack W50's seven-point argument for the exact three-distance reduction child."""
+          import argparse
+          import re
+          from pathlib import Path
+          
+          TARGET = "erdos-132.R1.H1.R2.H3.R1.H1"
+          REDUCTION = "R_erdos_132_R1_H1_R2_H3_R1"
+          DEFAULT_INPUT = Path("w50/research/math-fleet/workers/w50/runs/20261204-erdos132")
+          DEFAULT_OUTPUT = Path("build/submission/proofs") / f"{TARGET}.lean"
+          IMPORT = re.compile(r"^(?:public )?import (\S+)\s*$", re.M)
+          DECL = re.compile(r"^(?:(?:private|noncomputable|protected) )*(?:theorem|lemma|def|abbrev|inductive|instance|structure)\b")
+          SET_OPTION = re.compile(r"^set_option (maxRecDepth|maxHeartbeats) (\d+)( in)?$")
+          
+          
+          def replace_once(source, old, new):
+              count = source.count(old)
+              if count != 1:
+                  raise ValueError(f"Expected one occurrence of {old[:75]!r}, got {count}")
+              return source.replace(old, new)
+          
+          
+          def between(source, start, end, replacement):
+              left = source.index(start)
+              right = source.index(end, left + len(start))
+              return source[:left] + replacement + source[right:]
+          
+          
+          def specialize(name, source):
+              if name == "SevenFrequency":
+                  source = replace_once(source, "import SixMain\nimport AllDiameter\nimport FrequencyBudget",
+                                        "import DiameterCount")
+                  source = between(source, "/-- The six-site geometric", "/-- A seven-site counterexample", "")
+                  source = replace_once(source, "    (hr : (rareDistances A).card<2) :",
+                                        "    (hthree : (A.offDiag.image (fun p => dist p.1 p.2)).card = 3)\n"
+                                        "    (hr : (rareDistances A).card<2) :")
+                  source = between(source, "  have cardUpper :", "  obtain ⟨c,hc,e,he,hce⟩", """  let F := D.erase d
+            have cardFexact : F.card = 2 := by
+              change (D.erase d).card = 2
+              rw [card_erase_of_mem hd]
+              change D.card = 3 at hthree
+              omega
+            have cardF : F.card ≤ 2 := cardFexact.le
+            have twoF : 1 < F.card := by omega
+          """)
+                  source = source.replace("Erdos132.CollinearRare.realized_pos",
+                                          f"OMA.{REDUCTION}.one_le_pairMultiplicity")
+              elif name == "SevenEdgeBridge":
+                  source = replace_once(source, "import FrequencyBudget\n", "")
+              elif name == "FiveColors":
+                  # Only the four-point Gram classification is used by the seven-point case.
+                  source = between(source, "@[expose] def quadShape", "end Erdos132.FiveColors", "")
+              elif name == "SevenMain":
+                  source = replace_once(source, "theorem two_rare_of_card_seven (A : Finset Plane) (hn : A.card=7) :",
+                                        "theorem two_rare_of_card_seven (A : Finset Plane) (hn : A.card=7)\n"
+                                        "    (hthree : (A.offDiag.image (fun p => dist p.1 p.2)).card = 3) :")
+                  source = replace_once(source, "SevenFrequency.seven_failure_spectrum A hn fail",
+                                        "SevenFrequency.seven_failure_spectrum A hn hthree fail")
+              if "(config := { decide := true })" in source:
+                  # These finite chart proofs only compare numeric labels in Fin 4.
+                  # Provide ordinary kernel-proved local simp lemmas for those comparisons.
+                  marker = "namespace Erdos132.Seven"
+                  facts = "\n".join(
+                      f"@[local simp] private theorem {name}_label_{i}_ne_{j} : "
+                      f"({i} : Fin 4) ≠ {j} := by decide"
+                      for i in range(4) for j in range(4) if i != j
+                  )
+                  source = replace_once(source, marker + "\n", marker + "\n\n" + facts + "\n")
+                  source = source.replace(" (config := { decide := true })", "")
+              return source
+          
+          
+          def single_file_body(name, source):
+              # File-local attributes and options can be dropped or scoped once all bodies are in one module.
+              options = {}
+              body = []
+              for line in source.splitlines():
+                  if line in {"module", "public section"} or IMPORT.fullmatch(line) or line.startswith("#print axioms "):
+                      continue
+                  match = SET_OPTION.fullmatch(line)
+                  if match and match[3] is None:
+                      options[match[1]] = match[2]
+                      continue
+                  line = line.replace("@[expose] ", "").replace("/--", "/-")
+                  if DECL.match(line):
+                      for key, value in options.items():
+                          body.append(f"set_option {key} {value} in")
+                  body.append(line)
+              return f"-- {name}\nsection\n" + "\n".join(body).strip() + "\nend\n"
+          
+          
+          WRAPPER = r"""
+          open Finset
+          open scoped Classical
+          open OMA.S_erdos_132 (pairMultiplicity rareDistances)
+          
+          /-- On seven points with three realized distances, two rare distances leave at most
+          one realized distance with eight or more unordered pairs. -/
+          theorem OMA.solution : OMA.R_erdos_132_R1_H1_R2_H3_R1.H1 := by
+            classical
+            intro A hseven hthree
+            let D := A.offDiag.image (fun p => dist p.1 p.2)
+            have hrare := Erdos132.Seven.two_rare_of_card_seven A hseven hthree
+            have hsub : rareDistances A ⊆ D := Finset.filter_subset _ _
+            have hbig : D.filter (fun d => 8 ≤ pairMultiplicity A d) ⊆ D \ rareDistances A := by
+              intro d hd
+              obtain ⟨hdD, hlarge⟩ := Finset.mem_filter.mp hd
+              refine Finset.mem_sdiff.mpr ⟨hdD, ?_⟩
+              intro hdrare
+              have hsmall : pairMultiplicity A d ≤ A.card := (Finset.mem_filter.mp hdrare).2.2
+              omega
+            have hcount := Finset.card_le_card hbig
+            rw [Finset.card_sdiff_of_subset hsub] at hcount
+            change D.card = 3 at hthree
+            change (D.filter (fun d => 8 ≤ pairMultiplicity A d)).card ≤ 1
+            omega
+          """
+          
+          
+          def pack(root, output):
+              paths = {path.stem: path for path in sorted(root.rglob("*.lean"))}
+              visited = set()
+              bodies = []
+              mathlib = set()
+          
+              def add(name):
+                  if name in visited:
+                      return
+                  visited.add(name)
+                  source = specialize(name, paths[name].read_text())
+                  for dep in IMPORT.findall(source):
+                      if dep in paths:
+                          add(dep)
+                      elif dep.startswith("Mathlib."):
+                          mathlib.add(dep)
+                      elif dep != "OMAStatements.S_erdos_132":
+                          raise ValueError(f"unavailable module {dep} from {name}")
+                  bodies.append(single_file_body(name, source))
+          
+              add("SevenMain")
+              imports = [f"import OMAReductions.{REDUCTION}"] + [f"import {name}" for name in sorted(mathlib)]
+              result = "\n".join(imports) + "\n\n" + "\n".join(bodies) + WRAPPER
+              output.parent.mkdir(parents=True, exist_ok=True)
+              output.write_text(result)
+              print(f"{output}: {len(bodies)} source modules, {len(result.encode('utf-8'))} bytes")
+          
+          
+          if __name__ == "__main__":
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument("--source", type=Path, default=DEFAULT_INPUT)
+              parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+              a = parser.parse_args()
+              pack(a.source, a.output)
+          PYTHON
+          cp "checker/$PROOF" "results/$PROOF"
+          {
+            echo "worker: $(git -C evidence rev-parse HEAD)"
+            echo "upstream: $(git -C checker rev-parse HEAD)"
+            git -C checker status --short --untracked-files=all
+            git -C checker hash-object "$PROOF"
+            sha256sum "checker/$PROOF"
+          } | tee results/source.txt
+          cd checker
+          python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/lint.json
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/toolchain.txt
+          lake exe cache get
+      - name: Run the official type and axiom checker
+        working-directory: checker
+        shell: bash
+        run: |
+          set -uo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          echo "OMA_FC=$OMA_FC bash tools/check.sh $PROOF $GITHUB_WORKSPACE/results/verdict.json" | tee ../results/command.txt
+          bash tools/check.sh "$PROOF" "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee ../results/check.log
+          status=("${PIPESTATUS[@]}")
+          echo "Checker exit ${status[0]}" | tee ../results/status.txt
+          cat ../results/verdict.json || exit 1
+          (( status[0] == 0 && status[1] == 0 ))
+      - name: Save the single proof and checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos-132-seven-point-proof-and-receipt
+          path: results/
+          if-no-files-found: error
