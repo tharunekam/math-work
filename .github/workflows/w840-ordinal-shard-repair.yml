@@ -1,0 +1,35 @@
+name: Finish the exact ordinal-root shard with zero-padded directory modes
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-ordinal-shard-repair.yml', 'research/math-fleet/workers/w840/priority/ordinal-recover.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  finish:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority/
+      - name: Recover the exact roster and existing native object receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15953295293/zip > roster.zip
+          gh api repos/tharunekam/math-work/actions/artifacts/15954849854/zip > shard.zip
+          echo '3250c8535f3c53dae9807b2633709a63c574a487a2ee3ce75705cd634cb4adf0  roster.zip' | sha256sum --check
+          python -I -u research/math-fleet/workers/w840/priority/ordinal-recover.py research/math-fleet/workers/w840/priority/erdos601-upstream.py roster.zip shard.zip efd3ab910e7eac157640e77fc5f0294680867c54c475907ec908526262e5840a
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ordinal-root-recovered-mode-shard-1
+          path: prize-601-evidence/
+          retention-days: 30
