@@ -25,8 +25,10 @@ def join(scoped, archive, out):
     for row in sources.values():
         derived = required_parent(row["path"])
         recorded = row["prerequisites"]
-        if recorded and derived not in recorded:
-            raise ValueError(("different prerequisite", row["path"], derived, recorded))
+        indexed_parents = [p for p in recorded if p.startswith(("proofs/", "reductions/"))]
+        if indexed_parents and derived not in indexed_parents:
+            raise ValueError(("different prerequisite", row["path"], derived, indexed_parents))
+        parents.update(indexed_parents)
         if derived:
             parents.add(derived)
     all_paths = destinations | parents
