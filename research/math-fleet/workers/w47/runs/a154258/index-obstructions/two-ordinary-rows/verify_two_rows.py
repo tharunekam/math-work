@@ -4,6 +4,7 @@ from itertools import combinations
 from math import gcd, isqrt
 from pathlib import Path
 import json
+import sys
 
 
 def is_prime(n):
@@ -116,7 +117,8 @@ def check_obstruction(row):
 
 
 if __name__ == "__main__":
-    data = json.loads(Path(__file__).with_name("two-row-thresholds.json").read_text())
+    filename = sys.argv[1] if len(sys.argv) > 1 else "two-row-thresholds.json"
+    data = json.loads(Path(__file__).with_name(filename).read_text())
     for row in data["thresholds"]:
         check_threshold(row)
         print(row["parity"], row["budget"], row["first_square_index"])
