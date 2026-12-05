@@ -17,9 +17,13 @@ theorem center_multiple (P q u v a : Int) (bezout : u*P+v*q=1) :
     q ∣ a+(-a*u)*P := by
   refine ⟨a*v,?_⟩
   calc
-    a+(-a*u)*P = a*(1-u*P) := by simp [Int.mul_sub,Int.mul_assoc,Int.sub_eq_add_neg]
-    _ = a*(v*q) := by have e : 1-u*P=v*q := by omega; rw [e]
-    _ = q*(a*v) := by ac_rfl
+    a+(-a*u)*P = a*(1-u*P) := by
+      rw [Int.mul_sub,Int.mul_one,Int.sub_eq_add_neg,Int.neg_mul,Int.neg_mul,Int.mul_assoc]
+    _ = a*(v*q) := by
+      have e : 1-u*P=v*q := by omega
+      rw [e]
+    _ = (a*v)*q := (Int.mul_assoc _ _ _).symm
+    _ = q*(a*v) := Int.mul_comm _ _
 
 theorem same_class (q a b s : Int) (ha : q ∣ a+s) :
     q ∣ b+s ↔ q ∣ b-a := by
@@ -41,7 +45,7 @@ theorem period_divisors (Q : Int → Prop) (P : Int) (contains : ∀ p, Q p → 
     have h : p ∣ (0:Int)+t*P := by
       refine ⟨t*k,?_⟩
       rw [hk,Int.zero_add]
-      ac_rfl
+      exact Int.mul_left_comm _ _ _
     simpa using same_class p 0 z (t*P) h
   constructor <;> intro survive p hp
   · exact fun div => survive p hp ((one p hp).2 div)
