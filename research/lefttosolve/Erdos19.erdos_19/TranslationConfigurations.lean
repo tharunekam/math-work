@@ -55,6 +55,36 @@ theorem matching_factor_chromaticNumber {V : Type*} {n : ℕ} (C : Erdos19.EFLCo
     rw [kv]
     exact ⟨by simp,uv⟩
 
+/-- More generally, a fixed-point-free reflection on each large support
+suffices over any abelian group labeling the indices. A pair is always
+swapped by reflection in the sum of its labels. The label group can have
+odd or even order. -/
+theorem reflection_chromaticNumber {V G : Type*} [AddCommGroup G] {n : ℕ}
+    (C : Erdos19.EFLConfig V n) (label : Fin n ≃ G)
+    (heavy : ∀ A ∈ sharedSupports C, 3 ≤ A.card →
+      ∃ k : G, ∀ x ∈ A, label.symm (k - label x) ∈ A ∧ k ≠ label x + label x) :
+    C.graph.chromaticNumber = n := by
+  let mate (k x : Fin n) := label.symm (label k - label x)
+  apply matching_factor_chromaticNumber C mate
+  · intro u v _
+    refine ⟨label.symm (label u + label v), ?_, ?_⟩
+    · change label.symm (label (label.symm (label u + label v)) - label u) = v
+      simp
+    · change label.symm (label (label.symm (label u + label v)) - label v) = u
+      simp
+  · intro A hA size
+    obtain ⟨k, cert⟩ := heavy A hA size
+    refine ⟨label.symm k, ?_⟩
+    intro x hx
+    change label.symm (label (label.symm k) - label x) ∈ A ∧
+      label.symm (label (label.symm k) - label x) ≠ x
+    rw [label.apply_symm_apply]
+    refine ⟨(cert x hx).1, ?_⟩
+    intro fixed
+    have eqn : k - label x = label x := by
+      simpa only [label.apply_symm_apply] using congrArg label fixed
+    exact (cert x hx).2 (sub_eq_iff_eq_add.mp eqn)
+
 /-- On a binary additive group, all two-point supports have an internal
 translation. If every larger support also admits a nonzero translation,
 the original EFL graph has chromatic number n. This includes affine
