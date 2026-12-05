@@ -4,7 +4,7 @@ import LocalGap
 
 namespace Fleet687.Progression
 
-private theorem next_toward {a : ℕ → ℕ} {z y u v : ℕ}
+theorem next_survivor_toward {a : ℕ → ℕ} {z y u v : ℕ}
     (vold : survivesThrough a z y v) (uv : u < v) :
     ∃ k, survivesThrough a z y k ∧ u < k ∧ k ≤ v ∧ k-u ≤ Erdos687.Y z + 1 := by
   let G := Erdos687.Y z + 1
@@ -49,6 +49,26 @@ private theorem triple_misses_three {a : ℕ → ℕ} {z y u p : ℕ} (three : 3
   · exact b1 ((reduced 2).trans hit)
   · exact b2 ((reduced 4).trans hit)
 
+/-- Earlier survivors in a covered interval agree modulo both 2 and the last prime. -/
+theorem survivor_difference_dvd {x z p y : ℕ} (two : 2 ≤ z) (zp : z < p)
+    (prime : p.Prime) (only : ∀ q ≤ x, q.Prime → z < q → q = p) (a : ℕ → ℕ)
+    (cover : ∀ n ∈ Finset.Icc 1 y, ∃ q ≤ x, q.Prime ∧ n ≡ a q [MOD q])
+    {u v : ℕ} (hu : survivesThrough a z y u) (hv : survivesThrough a z y v)
+    (uv : u < v) : 2*p ∣ v-u := by
+  have cp : Nat.Coprime 2 p := (Nat.coprime_primes Nat.prime_two prime).mpr (by omega)
+  have in_row {u} (hu : survivesThrough a z y u) : u ≡ a p [MOD p] := by
+    obtain ⟨q, qx, hq, eq⟩ := cover u hu.1
+    have zq : z < q := by
+      by_contra! qz
+      exact hu.2 ⟨q, qz, hq, eq⟩
+    obtain rfl := only q qx hq zq
+    exact eq
+  have no_u : u%2 ≠ a 2%2 := fun e => hu.2 ⟨2, by omega, Nat.prime_two, e⟩
+  have no_v : v%2 ≠ a 2%2 := fun e => hv.2 ⟨2, by omega, Nat.prime_two, e⟩
+  have same : u ≡ v [MOD 2] := by change u%2 = v%2; omega
+  exact (Nat.modEq_iff_dvd' uv.le).mp
+    ((Nat.modEq_and_modEq_iff_modEq_mul cp).mp ⟨same, (in_row hu).trans (in_row hv).symm⟩)
+
 /-- In any fully covered interval, two distinct earlier survivors are exactly
 2p apart whenever the old maximum gap is strictly below 4p. Consequently a
 single new class can erase at most two old survivors in such an interval. -/
@@ -57,32 +77,17 @@ theorem survivor_pair_at_four_times {x z p y : ℕ} (three : 3 ≤ z)
     (gap : Erdos687.Y z + 1 < 4*p) (a : ℕ → ℕ)
     (cover : ∀ n ∈ Finset.Icc 1 y, ∃ q ≤ x, q.Prime ∧ n ≡ a q [MOD q]) :
     ∀ u v : ℕ, survivesThrough a z y u → survivesThrough a z y v → u < v → v = u+2*p := by
-  have cp : Nat.Coprime 2 p := (Nat.coprime_primes Nat.prime_two prime).mpr (by omega)
   have rem : p % 3 ≠ 0 := by
     intro h
     have dv : 3 ∣ p := Nat.dvd_of_mod_eq_zero h
     rcases (Nat.dvd_prime prime).mp dv with h | h <;> omega
-  have in_row {u} (hu : survivesThrough a z y u) : u ≡ a p [MOD p] := by
-    obtain ⟨q, qx, hq, eq⟩ := cover u hu.1
-    have zq : z < q := by
-      by_contra! qz
-      exact hu.2 ⟨q, qz, hq, eq⟩
-    obtain rfl := only q qx hq zq
-    exact eq
-  have multiple {u v} (hu : survivesThrough a z y u) (hv : survivesThrough a z y v)
-      (uv : u < v) : 2*p ∣ v-u := by
-    have no_u : u%2 ≠ a 2%2 := fun e => hu.2 ⟨2, by omega, Nat.prime_two, e⟩
-    have no_v : v%2 ≠ a 2%2 := fun e => hv.2 ⟨2, by omega, Nat.prime_two, e⟩
-    have same : u ≡ v [MOD 2] := by change u%2 = v%2; omega
-    exact (Nat.modEq_iff_dvd' uv.le).mp
-      ((Nat.modEq_and_modEq_iff_modEq_mul cp).mp ⟨same, (in_row hu).trans (in_row hv).symm⟩)
   intro u v hu hv uv
-  obtain ⟨k, hk, uk, kv, short⟩ := next_toward hv uv
-  have kpos := only_double_step prime.pos uk (lt_of_le_of_lt short gap) (multiple hu hk uk)
+  obtain ⟨k, hk, uk, kv, short⟩ := next_survivor_toward hv uv
+  have kpos := only_double_step prime.pos uk (lt_of_le_of_lt short gap) (survivor_difference_dvd (by omega) zp prime only a cover hu hk uk)
   by_contra ne
   have before : k < v := by omega
-  obtain ⟨l, hl, kl, _, short2⟩ := next_toward hv before
-  have lpos := only_double_step prime.pos kl (lt_of_le_of_lt short2 gap) (multiple hk hl kl)
+  obtain ⟨l, hl, kl, _, short2⟩ := next_survivor_toward hv before
+  have lpos := only_double_step prime.pos kl (lt_of_le_of_lt short2 gap) (survivor_difference_dvd (by omega) zp prime only a cover hk hl kl)
   have left : survivesThrough a z y (u+2*p) := kpos ▸ hk
   have right : survivesThrough a z y (u+4*p) := by
     have eq : l = u+4*p := by omega
@@ -109,6 +114,8 @@ theorem next_prime_bound_four_times {x z p : ℕ} (three : 3 ≤ z)
   have forced := survivor_pair_at_four_times three zp prime only gap a full u v hu hv (by omega)
   omega
 
+#print axioms next_survivor_toward
+#print axioms survivor_difference_dvd
 #print axioms survivor_pair_at_four_times
 #print axioms next_prime_bound_four_times
 

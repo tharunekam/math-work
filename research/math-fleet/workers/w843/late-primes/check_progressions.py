@@ -1,4 +1,4 @@
-"""Compile the four local-obstruction modules in dependency order and audit their exact axioms."""
+"""Compile the local-obstruction modules in dependency order and audit their exact axioms."""
 from hashlib import sha256
 import json
 import os
@@ -20,6 +20,10 @@ def main():
             "no_cover_of_progressions", "Y_lt_of_noncover", "no_cover_iff_last_prime_split"]),
         "LocalGap": ("Fleet687.Progression", ["next_survivor", "all_modEq_of_local",
             "no_cover_iff_local_split", "covered_iff_at_most_one_old_survivor", "next_prime_bound"]),
+        "FourTimesPrime": ("Fleet687.Progression", ["next_survivor_toward", "survivor_difference_dvd",
+            "survivor_pair_at_four_times", "next_prime_bound_four_times"]),
+        "WheelComponent": ("Fleet687.Progression", ["survivor_diameter_of_block", "survivor_diameter_six_times",
+            "next_prime_bound_six_times"]),
     }
     for name, (namespace, theorems) in modules.items():
         source, artifact = src / (name+".lean"), report / (name+".olean")

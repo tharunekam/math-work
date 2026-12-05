@@ -6,12 +6,14 @@ on:
       - .github/workflows/w843-exact71.yml
       - 'research/math-fleet/workers/w843/finite-next/certificate71.json'
       - 'research/math-fleet/workers/w843/late-primes/check_progressions.py'
+      - 'research/math-fleet/workers/w843/late-primes/FourTimesPrime.lean'
+      - 'research/math-fleet/workers/w843/late-primes/WheelComponent.lean'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   kernel:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
     env:
       SOURCES: research/math-fleet/workers/w843/finite-next
@@ -60,12 +62,14 @@ jobs:
           lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
 
-      - name: Check the sharp 142-gap and every localized matching theorem
+      - name: Check sharp examples, matching bounds, and both one-prime recurrences
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           src="$PWD/evidence/research/math-fleet/workers/w843/late-primes"
           report="$PWD/results/progressions"
+          node "$src/four-times-prime.mjs" | cmp - "$src/four-times-prime.json"
+          node "$src/wheel-components.mjs" | cmp - "$src/wheel-components.json"
           cd formal
           lake env python3 -I "$src/check_progressions.py" "$src" "$report"
       - name: Replay integer evidence, generate exact Lean, and compile every dependency
