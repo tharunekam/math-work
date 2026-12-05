@@ -18,7 +18,7 @@ Give each remaining prime p an independent uniform residue. Let L = Σ 1/p. For 
 
 Consequently the maximum score of any fixed forest, even one chosen after seeing S and the weights, is at least |S| L(1−1/z) for unit weights, or the same factor times the total site weight. When L(1−1/z) ≥ 1 the maximized forest bound cannot certify a hole. This obstruction includes every pairing of primes and every choice of a single tree optimized for the observed survivor sites. It does not cover choosing the forest individually for each full assignment before maximizing over assignments, since that changes the order of minimization and maximization.
 
-By the prime reciprocal asymptotic, for fixed 0 < α < 1 the primes between xᵅ and x have reciprocal sum tending to log(1/α). Hence for every fixed α < 1/e, all sufficiently large x are obstructed for all survivor sets at that cutoff and all fixed forests. At deeper cutoffs even the existence of sites remaining after the first sieve still needs proof at the conjectured scale.
+By the prime reciprocal asymptotic, for fixed 0 < α < 1 the primes between xᵅ and x have reciprocal sum tending to log(1/α). Hence for every fixed α < 1/e, all sufficiently large x are obstructed for all survivor sets at that cutoff and all fixed forests. When 1/e ≤ α < (1+ε)/2 the lower-bound linear sieve still supplies small-prime survivors. Bounding how many the remaining primes can cover is a separate condition. For α ≥ (1+ε)/2 the stated choice of level no longer gives a sieve parameter greater than 2.
 
 ## Choosing a forest after seeing all residues
 

@@ -213,3 +213,103 @@ theorem forest_capacity {k : ℕ} (rows : Fin k → Finset ℕ)
 end Fleet687
 
 #print axioms Fleet687.forest_capacity
+
+
+namespace Fleet687.Exact23
+
+private def witnessResidue : ℕ → ℕ
+  | 2 => 1
+  | 3 => 2
+  | 5 => 4
+  | 7 => 2
+  | 11 => 6
+  | 13 => 10
+  | 17 => 5
+  | 19 => 18
+  | 23 => 12
+  | _ => 0
+
+private theorem cover39 : Green46.IsCoveredByResidues 23 39 := by
+  have table : ∀ m : Fin 40, 1 ≤ m.val → ∃ p : Fin 24,
+      p.val.Prime ∧ m.val % p.val = witnessResidue p.val % p.val := by decide
+  refine ⟨witnessResidue, fun m hm => ?_⟩
+  obtain ⟨h1, h39⟩ := Finset.mem_Icc.mp hm
+  obtain ⟨p, hp, hit⟩ := table ⟨m, by omega⟩ h1
+  exact ⟨p.val, by have := p.isLt; omega, hp, hit⟩
+
+private def remaining : Finset ℕ := {7, 11, 13, 17, 19, 23}
+
+/-- An index above 40 is a second copy of the site 40 smaller. -/
+private def site (i : ℕ) : ℕ := if 40 < i then i - 40 else i
+
+/-- Sample the sites missed by the first three primes. Four profiles assign a
+second unit of weight to some sites so no union of the remaining six rows can
+have enough total weight. All bounds are checked independently below. -/
+private def sample (a b c : ℕ) : Finset ℕ :=
+  ((Finset.Icc 1 40).filter (fun n => n % 2 ≠ a ∧ n % 3 ≠ b ∧ n % 5 ≠ c)) ∪
+    (match a, b, c with
+     | 0, 0, 2 => {51, 53, 59, 63, 69}
+     | 0, 1, 3 => {49, 51, 57, 61, 67, 69}
+     | 1, 1, 3 => {52, 54, 60, 64, 70}
+     | 1, 2, 4 => {50, 52, 58, 62, 68, 70}
+     | _, _, _ => ∅)
+
+private def row (s : Finset ℕ) (p r : ℕ) : Finset ℕ :=
+  s.filter fun i => site i % p = r
+
+private def capacity (s : Finset ℕ) (p : ℕ) : ℕ :=
+  (Finset.range p).sup fun r => (row s p r).card
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 12000000 in
+private theorem capacity_table : ∀ a : Fin 2, ∀ b : Fin 3, ∀ c : Fin 5,
+    let s := sample a.val b.val c.val
+    (∀ i ∈ s, site i ∈ Finset.Icc 1 40 ∧ site i % 2 ≠ a.val ∧
+      site i % 3 ≠ b.val ∧ site i % 5 ≠ c.val) ∧
+    (∑ p ∈ remaining, capacity s p) < s.card := by decide +kernel
+
+private theorem noCover40 : ¬ Green46.IsCoveredByResidues 23 40 := by
+  rintro ⟨a, ha⟩
+  let s := sample (a 2 % 2) (a 3 % 3) (a 5 % 5)
+  obtain ⟨sites, bound⟩ := capacity_table ⟨a 2 % 2, Nat.mod_lt _ (by decide)⟩
+    ⟨a 3 % 3, Nat.mod_lt _ (by decide)⟩ ⟨a 5 % 5, Nat.mod_lt _ (by decide)⟩
+  have primes : ∀ p : Fin 24, p.val.Prime →
+      p.val = 2 ∨ p.val = 3 ∨ p.val = 5 ∨ p.val ∈ remaining := by decide
+  let chosen (p : ℕ) := row s p (a p % p)
+  have sub : s ⊆ remaining.biUnion chosen := by
+    intro i hi
+    obtain ⟨inRange, h2, h3, h5⟩ := sites i hi
+    obtain ⟨p, h23, hp, hit⟩ := ha (site i) inRange
+    change site i % p = a p % p at hit
+    rcases primes ⟨p, by omega⟩ hp with h | h | h | h
+    · change p = 2 at h
+      exact False.elim (h2 (h ▸ hit))
+    · change p = 3 at h
+      exact False.elim (h3 (h ▸ hit))
+    · change p = 5 at h
+      exact False.elim (h5 (h ▸ hit))
+    · exact Finset.mem_biUnion.mpr ⟨p, h, Finset.mem_filter.mpr ⟨hi, hit⟩⟩
+  have rowBound : ∀ p ∈ remaining, (chosen p).card ≤ capacity s p := by
+    intro p hp
+    have pos : ∀ t ∈ remaining, 0 < t := by decide
+    exact Finset.le_sup (f := fun r => (row s p r).card)
+      (Finset.mem_range.mpr (Nat.mod_lt _ (pos p hp)))
+  have impossible : s.card ≤ ∑ p ∈ remaining, capacity s p :=
+    (Finset.card_le_card sub).trans (Finset.card_biUnion_le.trans (Finset.sum_le_sum rowBound))
+  exact (Nat.not_lt_of_ge impossible) bound
+
+/-- Exact finite check at the ninth prime. -/
+theorem Y_twenty_three : Erdos687.Y 23 = 39 := by
+  rw [Erdos687.Y]
+  refine IsGreatest.csSup_eq ⟨cover39, ?_⟩
+  intro y hy
+  by_contra h
+  obtain ⟨a, ha⟩ := hy
+  apply noCover40
+  refine ⟨a, fun m hm => ha m ?_⟩
+  obtain ⟨h1, h40⟩ := Finset.mem_Icc.mp hm
+  exact Finset.mem_Icc.mpr ⟨h1, by omega⟩
+
+end Fleet687.Exact23
+
+#print axioms Fleet687.Exact23.Y_twenty_three
