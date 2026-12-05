@@ -1,0 +1,68 @@
+name: W48 Bose collinearity over fields
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-bose-field-reduction.yml
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseDegreeBase.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseDegreeAlgebra.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseQuarticReduction.lean
+permissions:
+  contents: write
+concurrency:
+  group: w48-bose-field-reduction
+  cancel-in-progress: false
+jobs:
+  field:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the upstream Lean release
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee /tmp/lean-version
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' /tmp/lean-version
+      - name: Kernel-check the cubic-basis reduction
+        working-directory: research/lefttosolve/Erdos41.erdos_41
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python - <<'PY'
+          import hashlib, json, os, re, subprocess, time
+          from pathlib import Path
+          root=Path.cwd()
+          folder=root/'finite-packing'
+          receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
+          for module in ('BoseDegreeBase','BoseDegreeAlgebra','BoseQuarticReduction'):
+              command=['lean','-j1','-DElab.async=false','-o',module+'.olean',module+'.lean']
+              start=time.monotonic()
+              result=subprocess.run(command,cwd=folder,env=dict(os.environ,LEAN_PATH='.'),text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              print(result.stdout,flush=True)
+              if result.returncode or re.search(r'warning:|error:|sorryAx',result.stdout):
+                  raise SystemExit(result.returncode or 1)
+              for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',result.stdout):
+                  if set(x.strip() for x in ax.split(','))-{'propext','Classical.choice','Quot.sound'}:
+                      raise SystemExit('unexpected axiom list '+ax)
+              if 'axioms' not in result.stdout or not (folder/(module+'.olean')).stat().st_size:
+                  raise SystemExit('missing axiom or kernel output')
+              receipt['modules'].append({'module':module,'command':command,'source_sha256':hashlib.sha256((folder/(module+'.lean')).read_bytes()).hexdigest(),'exit_status':result.returncode,'seconds':round(time.monotonic()-start,3),'stdout':result.stdout})
+          (root/'receipts/bose-field-quartic-hosted.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+          git config user.name 'math-fleet w48'
+          git config user.email 'math-fleet-w48@users.noreply.github.com'
+          git add receipts/bose-field-quartic-hosted.json
+          git commit -m 'Erdos41: archive pinned quartic collinearity reduction [root sorry: 1]'
+          for attempt in 1 2 3 4 5 6; do
+            git pull --rebase origin research/math-fleet/w48
+            if git push origin HEAD:research/math-fleet/w48; then exit 0; fi
+            sleep 4
+          done
+          exit 1
