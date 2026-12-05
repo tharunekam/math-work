@@ -1,4 +1,4 @@
-name: Verify the ordered resolution proof for Erdős 107 H1
+name: Verify single-bit resolution for Erdős 107 H1
 
 on:
   push:
@@ -69,7 +69,7 @@ jobs:
           cp "evidence/$WORKER/erdos107-h1/resolution/blocks/$file" "canonical/$file"
           test "$(git -C canonical hash-object "$file")" = "$worker_blob"
           sha256sum "canonical/$file" > result/proof.sha256
-          printf 'lean_num_threads=1\ncanonical=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=%s\nproof_blob=%s\n' \
+          printf 'lean_num_threads=1\ncanonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=%s\nproof_blob=%s\n' \
             "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "" "$worker_blob" > result/revisions.txt
           jq -e --arg target "$FORMAL" '.meta.upstreamCommit == $target' canonical/data/catalog.json >/dev/null
           code=0
@@ -133,6 +133,7 @@ jobs:
               smoke_rc=$?
               printf "%s\n" "$smoke_rc" >/out/smoke.exit
               cat /sys/fs/cgroup/memory.events > /out/memory-before.txt || :
+              if [[ "$smoke_rc" -ne 0 ]]; then cat /out/smoke.stdout /out/smoke.stderr >&2; exit "$smoke_rc"; fi
               /usr/bin/time -v -o /out/resource-usage.txt "$@"
               rc=$?
               cat /sys/fs/cgroup/memory.events > /out/memory-after.txt || :

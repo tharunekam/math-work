@@ -36,16 +36,54 @@ theorem mergeAt_sat (v : Valuation) (i : Nat) {a b : Clause}
     · have hne : i ≠ j := by rintro rfl; simp_all
       exact Or.inr ⟨j, by simp [mergeAt, hne, hj], hv⟩
 
+/-- Halving preserves the one-bit test for even numbers. For an odd input,
+halving the input and its predecessor gives the same number, which must be zero. -/
+private theorem oneBitPow (n : Nat) (hn : n ≠ 0) (hm : n &&& (n-1) = 0) :
+    ∃ i : Nat, n = 2^i := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    have hd : n / 2 &&& ((n - 1) / 2) = 0 := by
+      rw [← Nat.and_div_two, hm] <;> rfl
+    by_cases odd : n % 2 = 1
+    · have e : (n-1)/2 = n/2 := by omega
+      rw [e] at hd
+      have hzero : n / 2 = 0 := by simpa using hd
+      exact ⟨0, by simp; omega⟩
+    · have hhalf : n / 2 ≠ 0 := by omega
+      have e : (n-1)/2 = n/2-1 := by omega
+      rw [e] at hd
+      obtain ⟨i, hi⟩ := ih (n/2) (by omega) hhalf hd
+      refine ⟨i+1, ?_⟩
+      rw [pow_succ, ← hi]
+      omega
+
+/-- Resolve using the opposing bit directly. Invalid or ambiguous masks
+return the universally satisfied clause. The executable path uses no logarithm. -/
+def mergeBit (p : Nat) (a b : Clause) : Clause :=
+  if p = 0 then taut else if p &&& (p - 1) = 0 then
+    ((a.1 ^^^ p) ||| b.1, a.2 ||| (b.2 ^^^ p))
+  else taut
+
+theorem mergeBit_sat {v : Valuation} {a b : Clause}
+    (ha : Sat v a) (hb : Sat v b) (p : Nat) : Sat v (mergeBit p a b) := by
+  by_cases hp : p = 0
+  · simp only [mergeBit, if_pos hp]
+    exact taut_sat v
+  · by_cases hm : p &&& (p-1) = 0
+    · rw [mergeBit, if_neg hp, if_pos hm]
+      obtain ⟨i, rfl⟩ := oneBitPow p hp hm
+      exact mergeAt_sat v i ha hb
+    · simpa only [mergeBit, if_neg hp, if_neg hm] using taut_sat v
+
 def resolve (a b : Clause) : Clause :=
   let pos := a.1 &&& b.2
-  if pos = 0 then mergeAt (Nat.log2 (b.1 &&& a.2)) b a
-  else mergeAt (Nat.log2 pos) a b
+  if pos = 0 then mergeBit (b.1 &&& a.2) b a else mergeBit pos a b
 
 theorem resolve_sat {v : Valuation} {a b : Clause}
     (ha : Sat v a) (hb : Sat v b) : Sat v (resolve a b) := by
   by_cases hz : (a.1 &&& b.2) = 0
-  · simpa [resolve, hz] using mergeAt_sat v (Nat.log2 (b.1 &&& a.2)) hb ha
-  · simpa [resolve, hz] using mergeAt_sat v (Nat.log2 (a.1 &&& b.2)) ha hb
+  · simpa [resolve, hz] using mergeBit_sat hb ha (b.1 &&& a.2)
+  · simpa [resolve, hz] using mergeBit_sat ha hb (a.1 &&& b.2)
 
 def encode : List Nat → Clause
   | [] => (0, 0)
