@@ -1,4 +1,4 @@
-name: W112 ARM pinned H2 three-density equality
+name: W112 ARM original H2 equality and geometric cases
 on:
   push:
     branches: [research/math-fleet/w112]
@@ -136,9 +136,9 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"TraceSaturation":["StoppingFamilies"],"TraceBudget":[],"RelativeChains":[],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"ComponentBasis":["SelectFacets"]}
-          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","TraceSaturation","TraceBudget","ComponentBasis"}
-          exports={"MissingCoboundary":["second_even","no_missing_coboundary"],"TraceSaturation":["saturated","exchange_witness"],"TraceBudget":["constant_case","mixed_large","small_case"],"StoppingIncidence":["odd_in_subfamily","cost_of_stopping_subfamily","stopping_obstruction","extend_of_local_costs"],"ComponentBasis":["extension_iff_johnson_components"]}
+          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"TraceSaturation":["StoppingFamilies"],"TraceBudget":[],"ThreeEdgeStar":[],"TraceExceptional":["TraceSaturation","TraceBudget"],"TraceSmall":["TraceExceptional"],"TraceConstant":["TraceSmall","ThreeEdgeStar","MissingCoboundary"],"GraphCore":["StoppingComponents"],"ThreeDensityEquality":["TraceConstant","GraphCore"],"RelativeChains":[],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"ComponentBasis":["SelectFacets"]}
+          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","TraceSaturation","TraceBudget","ThreeEdgeStar","TraceExceptional","TraceSmall","TraceConstant","GraphCore","ThreeDensityEquality","ComponentBasis"}
+          exports={"ThreeDensityEquality":["strict_cost","extend_at_three_density"],"TraceConstant":["constant_shape","exclude_constant"],"TraceSmall":["marked_count","common_core_of_small"],"TraceExceptional":["no_disjoint_five"],"ThreeEdgeStar":["classify"],"GraphCore":["no_rank_two_core"],"MissingCoboundary":["second_even","no_missing_coboundary"],"TraceSaturation":["saturated","exchange_witness"],"TraceBudget":["constant_case","mixed_large","small_case"],"StoppingIncidence":["odd_in_subfamily","cost_of_stopping_subfamily","stopping_obstruction","extend_of_local_costs"],"ComponentBasis":["extension_iff_johnson_components"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
