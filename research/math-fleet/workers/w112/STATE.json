@@ -13,7 +13,7 @@
     "other_workers_when_taken": 0,
     "online": true
   },
-  "checked_at": "2026-12-05T06:50:34Z",
+  "checked_at": "2026-12-05T07:05:00Z",
   "lean_research_receipt": {
     "run_id": 47488764893,
     "conclusion": "success",
@@ -89,10 +89,14 @@
       "extra_top_faces": 18223,
       "actual_unit_minor": 1,
       "method": "Multiple independent integer-determinant evaluations, including exact Bareiss on a 108×108 block after 1,117 singleton blocks. This is an explicit finite computational completion."
+    },
+    "cylinder_573": {
+      "certificate": "158d3dc217db433d6ceeff361dff61cc1d995c28:research/lefttosolve/mo-364725/crt-mapping-cylinder/PROOF.md",
+      "witness": "4200-square signed integral unit minor"
     }
   },
   "inherited_credit": "The Lean proofs reuse W01's verified simplicial gluing lemma and canonical R1 and R2. Preserve W01's existing submission rights and credits.",
-  "remaining": "Prove or disprove the registered unrestricted statement. The 18-vertex torsion join has an actual integral completion. Priority now is the geometric realization criterion in canonical chains, exact formal coverage of the stronger paper theorem, and testing genuinely new candidate obstructions. Preserve the W01 contribution and avoid resubmitting old or narrower work.",
+  "remaining": "Resolve unrestricted existence of a physical integral basis, or verify an unrestricted obstruction and its geometric transfer. The 573-vertex cylinder has a certified extension and its dual obstruction fails. The next candidate is described in c12d562f94e8f86c80f3423ab3048e058038e221:research/lefttosolve/mo-364725/crt-mapping-cylinder/NEXT-NONORIENTABLE.md. Preserve W01's prior scoped results and authorship.",
   "upstream": {
     "root_pr": null,
     "root_receipt": null
@@ -178,5 +182,45 @@
     "commit": "db04117c23252267dd110ed1d346e765f839a9ae",
     "file": "research/math-fleet/workers/w112/OddCofaceGap.md",
     "scope": "Ordinary mathematical proof for a covering by unused ridges with a common outside vertex, and for at most 2(m−n−1) exceptional cofaces when m−n≥3. The full covering and second-support threshold have further Lean obligations."
+  },
+  "latest_lean_receipt": {
+    "source": "e72538c4044883cba68ee8d03626733bd4a8001a",
+    "receipt_commit": "04f80286add72cdf5fbbcee567cfcb086714a2b4",
+    "path": "research/math-fleet/workers/w112/receipts/47491724883-1/receipt.json",
+    "archive_sha256": "824a303fb63cf400be72e1ef67be56499a70079d37ab620701133e0bedf590c8",
+    "run_id": 47491724883,
+    "job_id": 145585786369,
+    "checks": {
+      "vertex": true,
+      "two_missing_ridges": true,
+      "relative_chains": true,
+      "parity": true,
+      "odd_coface_count": true,
+      "integral_basis": true,
+      "quantitative_extension": true,
+      "cover_chains": true,
+      "completion_basis": true,
+      "select_facets": true
+    },
+    "lean": "4.33.1",
+    "selector_argv": [
+      "lake",
+      "env",
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      ".lake/build/lib/lean/SelectFacets.olean",
+      "SelectFacets.lean"
+    ],
+    "selector_exit_code": 0,
+    "selector_stdout": "",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_dimension_equivalence": "W112.SelectFacets.extension_iff_selected_columns",
+    "scope": "For a given finite acyclic X of positive dimension, the entire registered geometric conclusion is equivalent to existence of a family J of actual new top simplices whose signed boundaries induce the required integral basis on the missing ridges. The universal existence of such a J is open.",
+    "prior_general_sufficient_condition": "W112.Quantitative.extend_of_few_bad_cofaces proves the registered conclusion for n ≥ 2 and fewer than m − n candidate top simplices containing at least three missing ridges."
   }
 }
