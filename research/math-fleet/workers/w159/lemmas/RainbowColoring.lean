@@ -29,6 +29,7 @@ private theorem count_rainbow_at {V : Type*} [Fintype V] [DecidableEq V]
     left_inv := by
       intro f
       funext v
+      dsimp only
       split_ifs <;> simp_all
     right_inv := by
       rintro ⟨⟨i, j, k⟩, g⟩
@@ -53,7 +54,8 @@ private theorem count_rainbow_at {V : Type*} [Fintype V] [DecidableEq V]
       apply Prod.ext
       · apply Subtype.ext
         exact congrArg Prod.fst (e.apply_symm_apply (p.1.val, p.2))
-      · exact congrArg Prod.snd (e.apply_symm_apply (p.1.val, p.2))
+      · change (e (e.symm (p.1.val, p.2))).2 = p.2
+        rw [e.apply_symm_apply]
   }
   have all_count := Fintype.card_congr e
   have good_count := Fintype.card_congr good
@@ -87,7 +89,7 @@ theorem exists_rainbow_coloring {V T : Type*} [Fintype V] [DecidableEq V] [Decid
         intro t ht
         obtain ⟨hxy, hxz, hyz⟩ := h t ht
         exact count_rainbow_at (x t) (y t) (z t) hxy hxz hyz
-      _ = _ := by simp [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+      _ = _ := by simp [Nat.mul_comm, Nat.mul_assoc]
   by_contra! hn
   have strict : (∑ c : V → Fin 3, 9 * (s.filter (rainbow c)).card) <
       ∑ _ : V → Fin 3, 2 * s.card :=
