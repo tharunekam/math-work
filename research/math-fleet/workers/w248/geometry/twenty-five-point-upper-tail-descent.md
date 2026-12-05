@@ -1,0 +1,29 @@
+# The whole upper tail of at most twenty-five projective points descends
+
+For every sufficiently large principal level n, let h and g be respectively the projective and original signed word spheres for the registered pair. At every d≥1 for which the projective superlevel U={x : |x|≥d} has at most 25 points, one has h[d]≤h[d−1] and g[d]≤g[d−1]. Since these superlevels are nested, this proves consecutive original inequalities throughout a final interval of radii. The magnitude restriction is on the entire superlevel, including the points above the selected rank.
+
+Let P, F denote the projective spheres at d−1 and d. Form right components of U and its exterior N, retaining all edges incident to U. N is precisely the subset of P having a right neighbor in F. Label N by 1, F by 2, U minus F by 3, and all remaining points by 0. The nearest-neighbor distance property imposes the following local conditions.
+
+* A 0 has only 0 or 1 neighbors.
+* A 1 sees a 0, a 2, and no 3. Its two translation neighbors cannot both have color 2 with a rotation neighbor of color different from 1, by the two-translation forced predecessor obstruction. For the 0 neighbor use a geodesic predecessor of the point of P, since d−1≥1 on a bounded superlevel at large n.
+* A 2 sees a 1 and no 0. Every 3 has only 2 or 3 neighbors.
+
+Count u as the number of 2 and 3 vertices, and charge +1 for a 1, −1 for a 2, 0 otherwise. The total charge of any component is its exterior size minus its number of points at the selected rank. A connected component with u≤25 has uniformly bounded diameter and cardinal. Thus it and its native faces lift to the integral projective graph at every sufficiently large n, using injectivity on each fixed ball. Reflection is conjugation by diag(1,−1), preserving these colors. The center argument and lifts of reflected contours are as in the terminal-contour certificates. A 2 is determined by the set U and the right edges: it has a neighbor outside U. Therefore two colorings with the same normalized U produce the same high/boundary partition.
+
+The exact finite-state recurrence is in upper_tail_inverse_contours.js. Its 400 states record the ordered colors (a,b) on a shared rotation pair and the labels (u,v) of the previous translation neighbors. A 2 neighbor whose own rotation partner is not color 1 is labeled 4; this label decodes as color 2 when testing all other local conditions. The two further ordered pairs in the next native hexagon give its two child states. Min-plus splitting on nonnegative sublevel size and saturation over finite half-trees exhaust all bounded components, by the tree of native faces. The two possible fixed centers of the reflection use the same two branch splits as in the three-color terminal computation. Connected components may be extracted from any admissible finite coloring without changing their charge, since 1 cannot exist without an incident 2, and 3 contributes only in a component meeting 2. The ordinary minimum need only be a lower bound for a single component.
+
+For u=0,…,25 the ordinary lower bounds for charge are
+
+    0 2 2 2 2 1 0 1 0 0 0 0 0 -1 -1 -1 -2 -2 -2 -2 -2 -3 -3 -3 -4 -4
+
+and the reflected lower bounds are
+
+    0 2 2 2 2 2 0 2 0 2 0 0 0 0 0 0 -2 -2 -2 -2 -2 -2 -2 -2 -4 -2.
+
+A negative component would be unique since 2·13>25, hence reflection invariant. Enumerating both fixed-center cases gives respectively 8,4,32,10,126,42,544,152,2302,674 standardized negative U sets for u=16,…,25. In the single-component case U must be inverse-closed, since inverses preserve the metric at every radius. No translate of any listed shape has this property at sufficiently large n. The exact test is the simultaneous projective conjugacy calculation of twenty-five-point-terminal-descent.md applied to the superlevel sets.
+
+If other components occur, the charge bounds give exactly the same potential major/minor combinations as in the previous three-color proof. The deficit of a reflected major is at most two, except at size 24. A negative sum with such a major admits just one minor, necessarily reflected, of size 6 or 8 and zero charge. At 6 and 8 the central-dart-fixed minimum is two and the exchanged-dart minimum is even. There are two normalized zero-charge shapes at either size. The only extra possibility is a size-24 major of charge ≤−3 and one singleton minor. For size pair (16,6),(17,6),(18,6),(19,6),(16,8),(17,8),(24,1) the counts of candidate necessarily missed subsets after overlap linear algebra are respectively 4,0,4,0,54,6,0. None has an embedding preserving the absolute traces of all relative products into a possible minor. Thus the sum of charges cannot be negative, and |P|≥|F|.
+
+One also has |N|≥|F|−2 by the reflected deficit bound, since the size-24 exceptional component can occur only with a singleton contributing two or as the whole inverse-closed U, which the full test excludes. If the signed graph rose here, the two-spike formula would imply |P|−|F|≤1 and at most three points of P outside N. The polynomial signed-reversal theorem at c62aeb7e7229ac7eb3b50a0fa0a83be143dcf3f2 would then force |U|≥n^(0.86005716−o(1)), contradicting |U|≤25. The same propagation theorem applies when the projective sphere is empty: either there are four unused parents or the reversal is impossible for sufficiently large n.
+
+The four-color executable is upper_tail_inverse_contours.js at 0dec6e8049837e5df63183144130be88ebe30963. Its exact inverse-overlap engine is terminal_partial_inverse_contours.js at 47ce80bf51475a79bbb32b050049f338c221392d and the full normalized linear solver is terminal_inverse_contours.js at f5cb30c9271d0f5d7c4357c18990ff1e0feee8b1. Run node upper_tail_inverse_contours.js from this folder. The mathematical obstruction applies to prime and composite n because it tests bounded integer minors and congruences using invertible g, with no field assumption about the residue ring.
