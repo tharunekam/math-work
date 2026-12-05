@@ -41,13 +41,13 @@ theorem convex_polygon (A : Finset Plane) (o : Plane) (symm : SymmetricAbout A o
   obtain ⟨m,num⟩ := Erdos132.CentralParity.even_card_without_origin
     (A.map f.toEquiv.toEmbedding) (recentered_closed A o symm) (recentered_absent A o absent)
   rw [card_map] at num
-  letI : Fact (Module.finrank ℝ Plane = 2) := ⟨by simp [Plane]⟩
+  let _ : Fact (Module.finrank ℝ Plane = 2) := ⟨by simp [Plane]⟩
   have bound := Erdos93.erdos_93 A A.card (by omega) rfl convex
   have sets : Erdos93.distinctDistances A = A.offDiag.image (fun p => dist p.1 p.2) := by
     unfold Erdos93.distinctDistances
     congr 1
     ext ⟨x,y⟩
-    simp only [mem_filter,mem_product,mem_offDiag,and_assoc]
+    simp only [Finset.product_eq_sprod,mem_filter,mem_product,mem_offDiag,and_assoc]
   rw [sets] at bound
   exact two_rare_about A o symm m num (by omega) (by omega)
 
