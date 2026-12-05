@@ -1,5 +1,7 @@
 """Extend the validated sample-323 first host by depth-first complete canonical orbit sweeps."""
 import argparse
+import importlib.util
+from itertools import product
 from collections import Counter, deque
 from hashlib import sha256
 import json
@@ -51,8 +53,12 @@ def fresh_tip():
     return tip
 
 
-def publish(node_id, node, receipt, tmp):
-    paths = {SCOPE+'/nodes/'+node_id+'.json':node,SCOPE+'/receipts/'+node_id+'.json':receipt}
+def publish(node_id,node,receipt,tmp):
+    paths={SCOPE+'/nodes/'+node_id+'.json':node,SCOPE+'/receipts/'+node_id+'.json':receipt}
+    return publish_files(paths,'mo-460505: finish positive sample 323 prefix '+node_id[:14],tmp)
+
+
+def publish_files(paths,title,tmp):
     blobs = {path:git('hash-object','-w','--stdin',data=body).stdout.decode().strip()
              for path,body in paths.items()}
     env={**os.environ,'GIT_INDEX_FILE':str(tmp/'publish-index')}
@@ -70,7 +76,6 @@ def publish(node_id, node, receipt, tmp):
         if all(existing): return tip
         check(not any(existing),'Partial pre-existing publication')
         tree=git('write-tree',env=env).stdout.decode().strip()
-        title='mo-460505: extend sample 323 positive first-host prefix '+node_id[:14]+' (0 new Lean placeholders)'
         commit=git('commit-tree',tree,'-p',tip,'-m',title).stdout.decode().strip()
         if git('push','--porcelain','origin',commit+':'+REF,check=False).returncode==0:
             return commit
@@ -117,6 +122,54 @@ def load_saved(tip,tmp):
     return {p.stem:json.loads(p.read_bytes()) for p in dest.glob('*.json')}
 
 
+def node_chunks(src,checker,hosts,key,tmp,deadline):
+    spec=importlib.util.spec_from_file_location('w102_canonical_orbit',src/'screen-one-bose-orbit.py')
+    driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
+    basefile=tmp/'enumerator-base.json';basefile.write_bytes(canonical(driver.make_base(323)))
+    hostfile=tmp/'enumerator-hosts.json';hostfile.write_bytes(canonical({'sample_index':323,'hosts':hosts}))
+    tools,options=driver.options_after(basefile,hosts)
+    orbit=min(options,key=lambda i:(len(options[i]),i));choices=sorted(options[orbit],key=lambda x:(x[3],x[4]))
+    full_counts={str(i):len(v) for i,v in options.items()}
+    ranges=[(i,min(i+32,len(choices))) for i in range(0,len(choices),32)] or [(0,0)]
+    outcomes=Counter();survivors=[];rows=[];pieces={};binary_ids={};more=0;result=None
+    cohort=fresh_tip()
+    for a,b in ranges:
+        path=SCOPE+f'/intervals/{key}/signed-{4*a:05d}-{4*b:05d}.json'
+        if git('ls-tree',cohort,'--',path).stdout:
+            raw=git('show',cohort+':'+path).stdout
+            chunk=json.loads(raw)
+        else:
+            if time.monotonic()>=deadline:return None,more
+            driver.options_after=lambda _base,_fixed:(tools,{orbit:choices[a:b]})
+            chunk=driver.screen(323,hostfile,0,checker)
+            # Rehydrate tuples before checking or storing stable JSON.
+            chunk=json.loads(canonical(chunk))
+            chunk['durable_interval']={'node':key,'signed_range':[4*a,4*b],'source_commit':SOURCE,
+                'trigger_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT']}
+            raw=canonical(chunk)+b'\n'
+        part=chunk['durable_interval']
+        expected=[[v,a0,*sg] for _,_,_,v,a0 in choices[a:b] for sg in product(range(2),repeat=2)]
+        check(part['node']==key and part['signed_range']==[4*a,4*b] and part['source_commit']==SOURCE
+              and chunk['sample_index']==323 and chunk['sample_sha256']==SAMPLE and chunk['input_hosts']==hosts
+              and chunk['input_host_sha256']==key and chunk['selected_orbit_zero_based']==orbit
+              and chunk['enumeration_exhausted'] and chunk['signed_placements_checked']==len(expected)
+              and [w[:4] for w in chunk['witnesses']]==expected
+              and Counter(w[4]+':'+str(w[5]) for w in chunk['witnesses'])==chunk['outcomes']
+              and len(chunk['survivors'])==chunk['outcomes'].get('survived:0',0),'Invalid interval identity or coverage')
+        if not git('ls-tree',cohort,'--',path).stdout:
+            c=publish_files({path:raw},f'mo-460505: check positive prefix {key[:12]} signed placements {4*a} to {4*b}',tmp)
+            print('PUBLISHED interval',c,4*a,4*b,flush=True);more+=1
+        pieces[path]=sha256(raw).hexdigest();binary_ids[path]=chunk['checker_sha256']
+        outcomes.update(chunk['outcomes']);rows.extend(chunk['witnesses']);survivors.extend(chunk['survivors']);result=chunk
+    result=dict(result);result.pop('durable_interval');result.pop('hosts',None)
+    result.update(unsigned_counts_by_unassigned_orbit=full_counts,signed_placements=4*len(choices),
+                  signed_placements_checked=len(rows),witnesses=rows,survivors=survivors,outcomes=dict(outcomes),
+                  frozen_assignment_excluded_by_this_orbit=not survivors,interval_sha256=pieces,
+                  interval_checker_binary_sha256=binary_ids)
+    if survivors:result['hosts']=hosts+[survivors[0]['host']]
+    return result,more
+
+
 def run():
     check(os.environ.get('GITHUB_REF')==REF and os.environ.get('GITHUB_REPOSITORY')=='tharunekam/math-work',
           'Ref or repository outside W102')
@@ -149,7 +202,7 @@ def run():
         checker=tmp/'checks.so'
         subprocess.run(['g++','-O1','-std=c++17','-shared','-fPIC',str(src/'check-plane-classes.cpp'),'-o',str(checker)],check=True)
         binary_sha=sha256(checker.read_bytes()).hexdigest()
-        expanded=0
+        expanded=0;chunk_progress=0
         deadline=time.monotonic()+35*60
         while queue:
             coordination=WORKER+'/bare-gluing/deeper/coordination.json'
@@ -178,13 +231,13 @@ def run():
                     queue.append((root,hosts))
                     print('Budget reached. Rerunning this workflow resumes from immutable node records.',flush=True)
                     break
-                hp=tmp/'hosts.json'; rp=tmp/'result.json'
-                hp.write_bytes(canonical({'sample_index':323,'hosts':hosts}))
-                print('Checking root',root,'depth',len(hosts),'prefix',key,flush=True)
-                subprocess.run([sys.executable,str(src/'screen-one-bose-orbit.py'),'--sample','323',
-                                '--hosts',str(hp),'--checker',str(checker),'--output',str(rp)],check=True,timeout=600)
-                result=json.loads(rp.read_bytes()); children=audit(result,hosts)
-                check(result['checker_sha256']==binary_sha,'Checker hash mismatch')
+                print('Checking depth',len(hosts),'prefix',key,flush=True)
+                result,fresh_chunks=node_chunks(src,checker,hosts,key,tmp,deadline)
+                chunk_progress+=fresh_chunks
+                if result is None:
+                    queue.append((root,hosts))
+                    break
+                children=audit(result,hosts)
                 evidence=canonical(result)+b'\n'
                 n={'node':key,'root_index':root,'root_index_base':1,'depth':len(hosts),'input_hosts':hosts,
                    'source_commit':SOURCE,'roots_commit':ROOTS,'root_census_sha256':ROOT_HASH,
@@ -202,7 +255,7 @@ def run():
                 queue.extend((root,hosts+[h]) for h in reversed(children))
         print('New censuses',expanded,'frontier exhausted',not queue,flush=True)
         with open(os.environ['GITHUB_OUTPUT'],'a') as stream:
-            print('more='+str(bool(queue) and expanded>0 and not paused).lower(),file=stream)
+            print('more='+str(bool(queue) and (expanded>0 or chunk_progress>0) and not paused).lower(),file=stream)
 
 
 if __name__=='__main__':
