@@ -64,8 +64,11 @@ theorem cutoff_tendsto (x : ℝ) :
     have hl : Tendsto (fun j : ℕ => Real.sinc (π*x/(2:ℝ)^j)^2) atTop (𝓝 1) := by
       simpa only [Function.comp_apply, Pi.pow_apply, Real.sinc_zero, one_pow] using (Real.continuous_sinc.continuousAt.tendsto.comp hz).pow 2
     have hr : Tendsto (fun j : ℕ => periodKernel ((2:ℝ)^j) x) atTop (𝓝 (kernel x)) := by
-      simpa only [Pi.div_apply, periodKernel, div_one] using
-        ((tendsto_const_nhds : Tendsto (fun _ : ℕ => kernel x) atTop (𝓝 (kernel x))).div hl one_ne_zero)
+      have hh := (tendsto_const_nhds :
+        Tendsto (fun _ : ℕ => kernel x) atTop (𝓝 (kernel x))).div hl one_ne_zero
+      change Tendsto (fun j : ℕ => kernel x / Real.sinc (π*x/(2:ℝ)^j)^2)
+        atTop (𝓝 (kernel x / 1)) at hh
+      simpa only [periodKernel, div_one] using hh
     apply hr.congr'
     filter_upwards [he] with j hj
     exact (indicator_of_mem (show x ∈ Ioc 0 ((2:ℝ)^j/2) from ⟨hx, by linarith⟩) _).symm

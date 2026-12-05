@@ -24,24 +24,27 @@ theorem annulus_loss_le (G : ℝ → ℝ) (hG : Continuous G)
   have hFp (t : ℝ) : 0 ≤ F t := mul_nonneg (by positivity) (endpointLoss_nonneg _)
   have he : (∫ x in B..R, (G x ^ 4 + G (-x) ^ 4)*endpointLoss (x*h)) =
       (∫ x in B..R, F x) + (∫ t in -R..-B, F t) := by
-    rw [← intervalIntegral.integral_comp_neg F, ← intervalIntegral.integral_add
-      (hFc.intervalIntegrable B R) ((hFc.comp continuous_neg).intervalIntegrable B R)]
+    have hneg : IntervalIntegrable (fun t : ℝ => F (-t)) volume B R :=
+      (hFc.comp continuous_neg).intervalIntegrable B R
+    rw [← intervalIntegral.integral_comp_neg F,
+      ← intervalIntegral.integral_add (hFc.intervalIntegrable B R) hneg]
     apply intervalIntegral.integral_congr
     intro x _
-    dsimp [F, endpointLoss]
-    rw [mul_neg, mul_neg, Real.cos_neg, mul_comm x h]
-    ring
+    simp [F, endpointLoss, mul_neg, Real.cos_neg, mul_comm x h, add_mul]
   have hc : 0 ≤ ∫ x in -B..B, F x :=
     intervalIntegral.integral_nonneg (by linarith) (fun t _ => hFp t)
   have hfull : (∫ t in -R..R, F t) ≤ loss G h := by
     rw [intervalIntegral.integral_of_le (by linarith)]
     exact setIntegral_le_integral hFi (Filter.Eventually.of_forall hFp)
-  have hleft := intervalIntegral.integral_add_adjacent_intervals
-    (hFc.intervalIntegrable (-R) (-B)) (hFc.intervalIntegrable (-B) B)
-  have hright := intervalIntegral.integral_add_adjacent_intervals
-    (hFc.intervalIntegrable (-R) B) (hFc.intervalIntegrable B R)
+  have hsum :
+      (∫ x in -R..-B, F x) + (∫ x in -B..B, F x) + (∫ x in B..R, F x) =
+      ∫ x in -R..R, F x := by
+    rw [intervalIntegral.integral_add_adjacent_intervals
+      (hFc.intervalIntegrable (-R) (-B)) (hFc.intervalIntegrable (-B) B)]
+    exact intervalIntegral.integral_add_adjacent_intervals
+      (hFc.intervalIntegrable (-R) B) (hFc.intervalIntegrable B R)
   rw [he]
-  linarith
+  linarith only [hsum, hc, hfull]
 
 theorem annulus_from_endpoint_competitors (G : ℝ → ℝ) (hG : Continuous G) (hn : ∀ t, 0 ≤ G t)
     (hi : Integrable fun t : ℝ => G t ^ 4)

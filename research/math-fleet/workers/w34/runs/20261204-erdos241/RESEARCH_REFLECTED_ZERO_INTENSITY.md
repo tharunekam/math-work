@@ -79,3 +79,36 @@ Symmetry of the carrier measure makes k(h)=∫exp(2πixh)dμ(x) real. The fourth
 Integration in s gives exactly D, since ∫(1−cos(2πxh))/h² dh=2π²|x|. Since B acts on PW_I, B applied to the sinc evaluation vector k_t is the kernel column at t. Therefore D=E∥Bk_t∥²≤4 E∥P_U k_t∥².
 
 Finally all common zero jets vanish on U. Apply the separated-jet interpolation and stationary mass-transport argument above to U orthogonal complement inside PW_I. For a common zero α of multiplicity at least j the functions W/(z−α)^i, with indices chosen for the desired jets up to order j−1 as in the full-zero argument, provide independent interpolation in PW_I; projecting these functions onto U orthogonal complement preserves every common jet. Truncating heights and multiplicities and increasing the separated selections gives r≤1−E∥P_U k_t∥². Combining proves the upper bound. The earlier projective sixth-moment manuscript already gives the associated exact Gaussian phase-contrast moments. This density estimate uses its divided-kernel geometry together with the operator norm and zero-jet count.
+
+
+## A sixth-moment improvement of the lower bound
+
+Write q=1−D and λ=2/c_*. The exact principal-reserved sixth law from RESEARCH_PRINCIPAL_SIXTH_EXHAUSTION.md gives the additional lower bound
+
+    r ≥ 1 − (4q−1−λ tr(T_g³))/2 ≥ 1 − (4q−1−λq³)/2,
+
+where T_g is the positive operator on L²(I) with kernel g(x−y), g the density of μ*μ̃. There is a slightly sharper variational version below. The uniform trial c_*≤2/3 already implies r≥11/18. With c_*≤0.57465 the displayed elementary bound gives r>0.6749. These estimates hold for the limiting common multiplicities at scalar saturation.
+
+Define C on PW_I as the nonnegative selfadjoint compression of multiplication by X=|W|²: its closed quadratic form is ∫X|f|². The form domain is dense in PW_I: a countable family of smooth bandlimited Schwartz functions with dense linear span belongs to the domain almost surely by stationarity. Define τ(A)=E⟨k₀,A k₀⟩ for positive covariant operators, with spectral truncation for unbounded operators. The convention gives τ(1)=1. No finiteness of an eighth moment is needed.
+
+Every unshared zero jet used in the first part admits its interpolation functions f=W/(z−α)^j in the two-eigenspace of C. Indeed Xf−2f belongs to L² and its spectrum avoids the interior of I by the divided-sideband argument; multiplying by X also lies in L². Thus C f=2 f. The same separated-jet count bounds the unshared intensity 1−r by τ(1_{2}(C)). For every real s≠2 the pointwise scalar inequality on y≥0 gives
+
+    1_{2}(y) ≤ y(y−s)² / (2(2−s)²).
+
+We compute the first three moments:
+
+    τ C=1,       τ C²=1+q,       τ C³=6q−λ tr(T_g³).                 (A)
+
+Here are details of the third one. Let P(t)=sin(πt)/(πt), so convolution by P is the band projection, and let k(t)=∫exp(2πitx)dμ(x). The latter is real and even. The first moment follows by stationarity. For the second, C k₀=P*(XP) almost surely: XP∈L² in expectation by the fourth kernel. The squared norm gives 1+∫P(t)²k(t)²dt=1+q, using the Fourier transform of P².
+
+The third moment is E∫ X(u)|C k₀(u)|²du. Expanding C k₀ as the projection integral, applying stationarity and then integrating in the common translation yields
+
+    ∬ P(a)P(b)P(a−b) E[X(0)X(a)X(b)] da db.
+
+Absolute integrability before the translation follows from the uniform sixth moment and ∫(|P|*|P|)²<∞ by Young's inequality with |P|∈L^(4/3). This calculation proves Ck₀ is in the form domain almost surely and justifies the third-moment formula by spectral calculus. The exact sixth law replaces the joint product by the Gaussian Wick moment minus λ∫ |k(v)k(v+a)k(v+b)|²dv. The latter term is integrable after multiplication by |P(a)P(b)P(a−b)|: the v-integral is bounded by ∫|k|⁶, and |P| is in L^(3/2).
+
+The Wick constant contributes 1. Each of the three terms involving one squared covariance contributes ∫P(t)²k(t)²dt=q. The two three-cycles each contribute ∫(1_I*μ)(x)³dx by Plancherel. Three independent μ-points have expected range 3D/2 (twice the range is the sum of their three pairwise distances). The length of the intersection of their three translated unit intervals is one minus that range. Thus the total Gaussian contribution is 1+3q+2(1−3D/2)=6q.
+
+For the principal term, translate the three factors |k|² and use the three projection kernels between them. The integral is the trace of the cube of Π M_{|k|²} Π. On the Fourier side this is T_g. The kernel of T_g is square-integrable because g is in L²; its cube is trace class. For a direct justification replace |k|² by bounded compactly supported truncations, for which the trace identity follows by Fubini. Nonnegative absolute domination above allows removal of the truncation in the triple integral; the compressed operators converge in Hilbert–Schmidt norm by Plancherel and |k|²∈L², so the traces of their cubes converge. This proves (A). Positivity and the unit vector 1_I give tr(T_g³)≥⟨1_I,T_g1_I⟩³=q³ by spectral Jensen. The further bound tr(T_g³)≥(∫_I w(x)² dx)²/q follows from the spectral Cauchy–Schwarz inequality when q>0.
+
+Inserting (A) yields 1−r≤[6q−λ tr(T_g³)−2s(1+q)+s²]/[2(2−s)²]. Taking s=1 gives the stated inequality. The elementary bounds q≤1/2+sqrt((c_*−1/2)/6) and λ≥3 imply 4q−1−λq³≤4(2/3)−1−3(2/3)³, since 4q−1−3q³ increases up to 2/3. The numerical claim uses λ≥2/0.57465 and q<0.61155; the cubic using this lower value for λ is increasing throughout that range. The nontrivial lower and upper shared intensities still leave a positive interval of possibilities at White's threshold.
