@@ -4,7 +4,7 @@ The registered target is `type_of% @Erdos19.erdos_19`. The worker root
 calls `solution_of_remaining` and leaves one proof obligation. The
 working tree contains no official full-root submission.
 
-## Foreground handoff
+## Original foreground handoff
 
 The original w64 run released its operations lease at commit
 `745f9dc3e2ebefc66d9b674afc7383b7bf56e301`. The problem desk accepted
@@ -49,3 +49,35 @@ existing R1 descendants before developing a new adapter. The [worker's
 Actions history](https://github.com/tharunekam/math-work/actions/workflows/w64-erdos19.yml)
 and per-run archived receipts distinguish complete kernel verification
 from the outstanding unrestricted theorem.
+
+
+## Second run on the sparse pair branch
+
+Generation 2 renewed the exclusive operations and problem-desk leases and checked the
+existing reduction catalog before working on the pair-support problem. The subcubic
+list-coloring proof already occurs in the upstream small-block reduction.
+[SubcubicPairs.md](SubcubicPairs.md) identifies the declarations. An arbitrary proper
+heavy coloring can fail to extend even on a pair forest, as witnessed by
+[GridPrecolor.lean](GridPrecolor.lean). Coloring the sparse heavy supports injectively
+restores the stronger Hall inequalities used here.
+
+The [forest receipt](receipts/47474859382/receipt.json) verifies that the original
+graph has chromatic number n whenever at most n heavy shared supports remain and
+the pair graph is acyclic, with no bound on its degrees. The [core-coloring
+receipt](receipts/47475122021/receipt.json) also covers a fixed subcubic pair core
+with arbitrary forest attachments, and the four-blocker estimate. A receipt scopes
+its result to the precise checked commit, including its full transitive axiom audit.
+
+[GlobalPairLists.md](GlobalPairLists.md) gives the Hall threshold and examples.
+[NearFullPairs.md](NearFullPairs.md) proves the n−1 extension by allowing two
+disjoint pairs to share a color. [EqualPairs.md](EqualPairs.md) proves the n-pair
+extension on paper; in the two-blocker case the only tight crossing subfamily
+is a complete rectangle, whose exceptional four-cycle has two available colors
+per edge. For the formal status of each implication use the newest receipt and
+the current checker run. The general sparse problem beyond these cases and the
+dense high-rank residuals are still open in this branch.
+
+On 2026-12-05 the canonical main commit
+`0d02968fa8a042d0164a56089aefa4f26c50ae0d` retained checker tree
+`ff744ae408df214f4bc01bdc9f7de86c2468d33c` and catalog blob
+`a9ce8999fa8f93813d0477e74a15f82f63133996`, both matching the pinned receipt.
