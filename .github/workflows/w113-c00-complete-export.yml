@@ -1,0 +1,148 @@
+name: W113 register a complete C00 certificate
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/search/endpoint-c00-export-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-c00-single-canonical-export
+  cancel-in-progress: false
+env:
+  EXPORTER: research/math-fleet/workers/w113/search/endpoint_c00_export.py
+jobs:
+  first:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 263
+    outputs:
+      outcome: ${{ steps.observe.outputs.outcome }}
+      head: ${{ steps.observe.outputs.head }}
+      route: ${{ steps.observe.outputs.route }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/*.py
+            /research/math-fleet/workers/w113/search/c00-original-prior.json
+            /research/math-fleet/workers/w113/search/endpoint-c00-export-request.json
+            /research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+            /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
+            /research/math-fleet/workers/w113/bridge/verify_emitted.py
+      - name: Validate the compiler inputs and multipart registration
+        run: python3 -S "$EXPORTER" selftest
+      - id: observe
+        name: Wait for the first whole proof without running discovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S "$EXPORTER" observe --seconds 14400 --out observation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c00-observation-first-${{ github.run_attempt }}
+          path: observation/
+          if-no-files-found: warn
+  second:
+    needs: first
+    if: needs.first.outputs.outcome == 'waiting'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 263
+    outputs:
+      outcome: ${{ steps.observe.outputs.outcome }}
+      head: ${{ steps.observe.outputs.head }}
+      route: ${{ steps.observe.outputs.route }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/*.py
+            /research/math-fleet/workers/w113/search/c00-original-prior.json
+            /research/math-fleet/workers/w113/search/endpoint-c00-export-request.json
+            /research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+            /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
+            /research/math-fleet/workers/w113/bridge/verify_emitted.py
+      - name: Validate the compiler inputs and multipart registration
+        run: python3 -S "$EXPORTER" selftest
+      - id: observe
+        name: Wait for the first whole proof without running discovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S "$EXPORTER" observe --seconds 14400 --out observation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c00-observation-second-${{ github.run_attempt }}
+          path: observation/
+          if-no-files-found: warn
+  third:
+    needs: second
+    if: needs.second.outputs.outcome == 'waiting'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 263
+    outputs:
+      outcome: ${{ steps.observe.outputs.outcome }}
+      head: ${{ steps.observe.outputs.head }}
+      route: ${{ steps.observe.outputs.route }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/*.py
+            /research/math-fleet/workers/w113/search/c00-original-prior.json
+            /research/math-fleet/workers/w113/search/endpoint-c00-export-request.json
+            /research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+            /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
+            /research/math-fleet/workers/w113/bridge/verify_emitted.py
+      - name: Validate the compiler inputs and multipart registration
+        run: python3 -S "$EXPORTER" selftest
+      - id: observe
+        name: Wait for the first whole proof without running discovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S "$EXPORTER" observe --seconds 14400 --out observation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c00-observation-third-${{ github.run_attempt }}
+          path: observation/
+          if-no-files-found: warn
+  register:
+    needs: [first, second, third]
+    if: always() && (needs.first.outputs.outcome == 'ready' || needs.second.outputs.outcome == 'ready' || needs.third.outputs.outcome == 'ready')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    env:
+      SOURCE_HEAD: ${{ needs.first.outputs.head && needs.first.outputs.outcome == 'ready' && needs.first.outputs.head || needs.second.outputs.outcome == 'ready' && needs.second.outputs.head || needs.third.outputs.head }}
+      ROUTE: ${{ needs.first.outputs.route || needs.second.outputs.route || needs.third.outputs.route }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/*.py
+            /research/math-fleet/workers/w113/search/c00-original-prior.json
+            /research/math-fleet/workers/w113/search/endpoint-c00-export-request.json
+            /research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+            /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
+            /research/math-fleet/workers/w113/bridge/verify_emitted.py
+      - name: Replay the canonical certificate and commit its complete delivery
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -S "$EXPORTER" build --head "$SOURCE_HEAD" --route "$ROUTE" --out export
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c00-canonical-source-and-modules-${{ github.run_attempt }}
+          path: |
+            export/artifact/
+            export/*-receipt.json
+            export/literal-replay.json
+          if-no-files-found: warn
