@@ -1,0 +1,50 @@
+name: Plan the W40 continuation with the canonical fleet registry
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths:
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/auxiliary-operations-action.json
+      - .github/workflows/w40-continuation-registry.yml
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/auxiliary-operations-action.json
+      - name: Run the unmodified planner on the two immutable registry inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTION_PATH: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/auxiliary-operations-action.json
+        run: |
+          python3 - <<'PY'
+          import base64, datetime, hashlib, json, os, pathlib, runpy, tempfile, urllib.request
+          root="https://api.github.com/repos/tharunekam/math-work/"
+          def request(path):
+              h={"Accept":"application/vnd.github+json","Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"W40-registry-plan"}
+              with urllib.request.urlopen(urllib.request.Request(root+path,headers=h),timeout=20) as response: return json.load(response)
+          def snap(branch,path):
+              head=request("git/ref/heads/"+branch)["object"]["sha"]
+              obj=request("contents/"+path+"?ref="+head)
+              raw=base64.b64decode(obj["content"])
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==obj["sha"]
+              return head,obj["sha"],raw
+          _,pin,src=snap("main","tools/agent_claims.py")
+          assert pin=="64238cfd456f6017c3e78dbf0747b44ac0cb435d"
+          head,blob,state=snap("agent-operations","research/agent-operations/CONTROL.json")
+          legacy,legacy_blob,old=snap("math-fleet-control","research/math-fleet/CONTROL.json")
+          action=json.loads(pathlib.Path(os.environ["ACTION_PATH"]).read_bytes())
+          assert action["task"]=="Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1" and action["run_id"]=="w40-primary-3a5d-g5"
+          action["now"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          with tempfile.TemporaryDirectory() as tmp:
+              script=pathlib.Path(tmp)/"planner.py"
+              script.write_bytes(src)
+              planned=runpy.run_path(str(script))["plan"](state,action,head,blob,legacy_raw=old,legacy_head=legacy,legacy_blob=legacy_blob)
+          print("W40_CANONICAL_PLAN="+json.dumps({k:v for k,v in planned.items() if k!="content"},separators=(",",":")),flush=True)
+          PY
