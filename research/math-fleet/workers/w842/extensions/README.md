@@ -7,7 +7,7 @@ For each target color count obtained from either family below and every larger i
 | Monochromatic cliques of orders 3 and 4 | 27 | 432 | 54 | 702 |
 | A monochromatic triple and affine-plane blocks of orders 5 and 6 | 28 | 222 | 56 | 756 |
 
-Together with the previously constructed four- and six-vertex XOR family, the union contains 453 distinct targets. The first family adds 15 to that earlier list of 432. The second family adds 51, 59, 84, 113, 146 and 224 to the resulting 447. Six of the first 15 are already in @ordinarybob's recorded uniform triangular families. Counts describe coverage of explicit constructions. Earlier finite verification and published asymptotic results are credited below.
+Together with the previously constructed four- and six-vertex XOR family, the union contains 453 distinct targets. The first family adds 15 to that earlier list of 432. The second family adds 51, 59, 84, 113, 146 and 224 to the resulting 447. Six of the first 15 are already in @ordinarybob's recorded uniform triangular families. Counts describe coverage of explicit constructions. The public desk note by @ordinarybob already reported computational coverage of every pair 3≤m<c≤512. The finite certificates here give explicit reproducible witnesses in that range. Stacey and Weidl proved eventual avoidance for fixed m, and Ranđelović proved all-c avoidance for sufficiently large m.
 
 ## How the finite colorings work
 
