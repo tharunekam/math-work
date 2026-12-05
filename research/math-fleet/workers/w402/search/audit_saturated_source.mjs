@@ -18,7 +18,7 @@ export function auditLean(source) {
   const basesText=source.match(/private def bases : Array [^:]+ := #\[([\s\S]*?)\]/);
   required(basesText,"missing graph basis array");
   const bases=[...basesText[1].matchAll(/0x[0-9a-f]+/g)].map(x=>BigInt(x[0]));
-  const tag=source.match(/namespace W402\.(?:LocalDistance(\d+)|EarDistance(\d+)Mask(\d+))/);
+  const tag=source.match(/namespace (?:W402|Erdos64BoundedCycles)\.(?:LocalDistance(\d+)|EarDistance(\d+)Mask(\d+))/);
   required(tag, "missing certificate namespace");
   const d=+(tag[1]??tag[2]), ear=tag[3]===undefined?null:+tag[3];
   const conclusion=source.match(/(?:local|ear)_search_conclude \(total := (\d+)\) \(root := (\d+)\)/);
@@ -27,7 +27,7 @@ export function auditLean(source) {
   const rootNames=JSON.parse(source.match(/(?:near|near seed) db witness (\[[,\d]+\])/)[1]);
   required(source.includes("decodeSaturatedCell 21 i (bases[k]?.getD 0) text"),"unexpected checker call");
   required(banks.length===bases.length&&banks.flat().length===total,"cell count");
-  const rows=[], tally={};
+  const rows=[], tally={}; const effort={neighborhood_list_pair_comparisons:0,neighborhood_mask_bit_tests:0,rank_range_candidates:0,rank_neighbor_candidates:0,rank_steps:0};
   const add=k=>{tally[k]=(tally[k]||0)+1;};
   const nat=(x,lo,hi)=>Number.isInteger(x)&&lo<=x&&x<hi;
   const sequence=(x,n)=>Array.from({length:n},(_,i)=>i).filter(i=>(x>>i)&1);
@@ -65,11 +65,26 @@ export function auditLean(source) {
     for(let v=0;v<n;v++) for(let u=0;u<v;u++) if(((graph>>BigInt(v*(v-1)/2+u))&1n)!==0n) {
       old[u]|=1<<v;old[v]|=1<<u;edges.push([u,v]);
     }
-    function recoverPath(host,start,finish,len,rank) {
+    const m = edges.length;
+    effort.neighborhood_list_pair_comparisons += m*(2*n*n-2*m+1);
+    effort.neighborhood_mask_bit_tests += n*(n-1);
+    const listed = new Set(edges.map(([u,v]) => 32*u+v));
+    const listedEdge = (u,v) => listed.has(32*u+v) || listed.has(32*v+u);
+    for (let u=0;u<n;u++) for (let v=0;v<n;v++) {
+      required(listedEdge(u,v) === Boolean((old[u]>>v)&1), "triangle mask and edge list disagree");
+    }
+    function recoverPath(host,start,finish,len,rank,extension=-1) {
       const used=[start];
       while(used.length<len-1) {
         const last=used.at(-1);
+        effort.rank_steps++; effort.rank_range_candidates+=host.length; effort.rank_neighbor_candidates+=sequence(host[last],host.length).length;
         const opts=sequence(host[last],host.length).filter(x=>x!==finish&&!used.includes(x));
+        const scanned=[];
+        for(let v=0;v<host.length;v++) {
+          const extra=(last===p && v===extension)||(v===p && last===extension);
+          if(v!==finish && !used.includes(v) && (extra||listedEdge(last,v))) scanned.push(v);
+        }
+        required(scanned.length===opts.length && opts.every((v,k)=>v===scanned[k]),"neighbor rank order");
         required(opts.length>0,"empty path radix");
         const k=BigInt(opts.length);
         used.push(opts[Number(rank%k)]);rank/=k;
@@ -107,7 +122,7 @@ export function auditLean(source) {
           const kind=small(2);
           if(kind===1) ring=recoverPath(old,p,j,16,gamma());
           else if(kind===3) {
-            const len=small(5),path=recoverPath(host,0,1,len,gamma());
+            const len=small(5),path=recoverPath(host,0,1,len,gamma(),j);
             required(path.length-1<d&&validWalk(host,path),"shorter route");
             add("shorter_walk");continue;
           } else {
@@ -140,7 +155,7 @@ export function auditLean(source) {
     for(let i=0;i<=d;i++){if(i===0||!(ear&(1<<(i-1)))){label++;start.push(0);}connect(path[i],label);}
   }
   verifyCopy(start,rootNames,root,total,false);
-  return {distance:d,ear_mask:ear,rows:total,root,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
+  return {distance:d,ear_mask:ear,rows:total,root,effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
