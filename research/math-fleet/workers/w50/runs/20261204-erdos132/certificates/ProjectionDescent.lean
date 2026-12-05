@@ -9,7 +9,7 @@ open Erdos132.Coverage.ProfileOrbit Erdos132.Coverage.ProjectionFinish
 open Erdos132.Coverage.TriangleJoin Erdos132.Coverage.Catalogue Erdos132.Coverage.ReducedExcluded
 
 /-- A complete nine-site graph can be rooted on a smaller catalogue index. -/
-def Lower (i : Id) (G : Graph 9) : Prop :=
+@[expose] def Lower (i : Id) (G : Graph 9) : Prop :=
   ∃ j : Id, j.val < i.val ∧ sites j = 6 ∧ excluded j = false ∧
     ∃ t : Triple, Embeds (ambient (codes j) t) G
 
