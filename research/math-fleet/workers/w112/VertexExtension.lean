@@ -300,7 +300,9 @@ theorem patchBase_acyclic_inter {a : Fin m} {S : Finset (Family m)}
     omega
   have inH : s ⊆ H K := Finset.insert_subset hb sub
   apply Finset.mem_inter.mpr
-  refine ⟨mem_patchBase.mpr ⟨sn, by omega, fun h => by omega, ?_⟩, full s sn inH size⟩
+  have capS : s.card ≤ n+1 := size.trans (Nat.le_succ n)
+  have apexS : s.card = n+1 → a ∈ s := fun eq => False.elim ((Nat.lt_succ_of_le size).ne eq)
+  refine ⟨mem_patchBase.mpr ⟨sn, capS, apexS, ?_⟩, full s sn inH size⟩
   intro L hL r rs deg rL
   have eq : r = s := Finset.eq_of_subset_of_card_le rs (by omega)
   by_cases e : K = L
