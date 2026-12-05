@@ -254,3 +254,6 @@ The least representative of the 17,933-bit progression has a candidate summand a
 
 
 The certificate-only run reads the authenticated probable-prime identity, measures available memory and cgroup limits, and reserves at least 1.5 GiB or a quarter of available memory. It records partial chains and diagnostics with a 52-minute computation budget. The previously checked candidate scan is not repeated.
+
+
+A uniform lattice-point bound for log Catalan numbers and their short-offset differences gives O((log X)^(2/3)) pairs of colliding Fibonacci–Catalan shifts through X. Thus all but O(X/(log X)^(1/3)) integers have a different prime for every registered witness, and both terms of the indexed mean transfer to the distinct-prime mean with an o(1) difference. The written proof was independently reviewed. The argument is outside Lean.
