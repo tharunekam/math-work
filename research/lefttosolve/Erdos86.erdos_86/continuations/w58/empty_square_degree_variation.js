@@ -29,7 +29,7 @@ function inspect(n, mask, testMatrix) {
   }
   if (posThird*faceCount > (N*n*n+3*n*movement)*faceCount+6*N*n**3*hist[2])
     throw Error("robust moment bound");
-  let flags=0;
+  let flags=0, starChecks=0, highMinimum=false;
   if (noTwo) {
     const diag=Array.from({length:N},()=>new Uint8Array(N));
     let correlation=0;
@@ -44,6 +44,20 @@ function inspect(n, mask, testMatrix) {
       if(sum> -8) throw Error("corner degree bound");
       correlation+=sum;
       diag[x][w]=diag[w][x]=diag[y][z]=diag[z][y]=1;
+    }
+    highMinimum=degree.every(d=>2*d>=n);
+    if(highMinimum && empty.length) throw Error("minimum degree excludes empty squares");
+    for(let root=0;root<N;root++) {
+      const flipped=(x,i)=>edge(x,i)^Number(x===root || (x^(1<<i))===root);
+      let alteredDegree=0;
+      for(let i=0;i<n;i++) alteredDegree+=flipped(root,i);
+      if(alteredDegree!==n-degree[root]) throw Error("star complement size");
+      for(let x=0;x<N;x++) for(let i=0;i<n;i++) for(let j=0;j<i;j++) {
+        if(x & ((1<<i)|(1<<j))) continue;
+        if(flipped(x,i)+flipped(x,j)+flipped(x^(1<<i),j)+flipped(x^(1<<j),i)===4)
+          throw Error("complementary star feasibility");
+      }
+      starChecks++;
     }
     if (testMatrix) {
       let cubeSum=0, first=t.reduce((a,b)=>a+b,0);
@@ -62,20 +76,20 @@ function inspect(n, mask, testMatrix) {
         throw Error("signed cube");
     }
   }
-  return {hist,rows,noTwo,flags};
+  return {hist,rows,noTwo,flags,starChecks,highMinimum};
 }
 
 function verify() {
   const dimensions=[];
   for(const n of [2,3]) {
-    let squareFree=0,noTwo=0,rungFlags=0;
+    let squareFree=0,noTwo=0,rungFlags=0,starChecks=0,highMinimum=0;
     for(let k=0;k<2**(n*2**(n-1));k++) {
       const h=inspect(n,BigInt(k),true);
       if(!h) continue;
       squareFree++; if(h.noTwo) noTwo++;
-      rungFlags+=h.flags;
+      rungFlags+=h.flags; starChecks+=h.starChecks; highMinimum+=Number(h.highMinimum);
     }
-    dimensions.push({n,squareFree,noTwo,rungFlags});
+    dimensions.push({n,squareFree,noTwo,rungFlags,starChecks,highMinimum});
   }
   const n=6, baseCorners=[0,1,3,2], baseAxes=[0,1,0,1];
   const hex="c303500080a0c0000023a001200130001002000500204", mask=BigInt("0x"+hex);

@@ -58,3 +58,12 @@ The no-two condition alone does not eliminate the four designated detours from t
 Within each direction, index bit-zero endpoints by their integer labels with the direction bit deleted. This graph has 29 edges. Its complete histogram of two-faces by retained edge count \(0,1,2,3,4\) is \((137,82,0,21,0)\). The cyclic base square has vertices \(0,1,3,2\), and directions \(2,3,4,5\) furnish the respective three-edge detours around its four sides. In particular the resulting twelve-cycle is retained and has negative standard cube sign. This is a finite sparse example, with no near-maximizing assertion.
 
 The executable *empty_square_degree_variation.js* checks the robust inequality on every square-free cube of dimensions two and three. In the exact no-two cases it separately multiplies the signed matrix, compares every entry of its square and verifies the cubic-moment identity. It repeats those checks on the six-dimensional witness and directly tests its four detours. Run `node empty_square_degree_variation.js` and compare to *empty_square_degree_variation.json*.
+
+
+## Star replacement in the exact class
+
+Suppose \(z=0\), and suppose that replacing all edges incident to any single vertex by another square-free star cannot increase the number of retained edges. The complementary star at a vertex is always feasible. A newly full square would have had both root edges missing and its two opposite edges retained, giving a forbidden two-edge square in the original graph. The complementary star has \(n-D(x)\) edges, so local optimality gives \(D(x)\ge n/2\) at every vertex.
+
+An empty square would then have corner-degree sum at least \(2n\), whereas the four-rung bound gives at most \(2(n-2)\). Consequently there are no empty squares. Every square has one or three retained edges. The graph is therefore the positive edge set of a switching of the fully frustrated signing, and the covered-square Clifford bound applies. This proves the implication in every dimension at least two, with the two-dimensional case obtained by the same corner count. It also shows directly that a no-two graph with minimum degree at least \(n/2\) has no empty square.
+
+The local optimality hypothesis holds for every global edge maximum. The replay checks the feasible complementary star separately at every vertex of every no-two graph through dimension three and of the displayed six-dimensional witness.

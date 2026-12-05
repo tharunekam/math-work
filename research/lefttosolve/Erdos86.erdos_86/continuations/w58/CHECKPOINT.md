@@ -2,7 +2,13 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
-## Verified direct handoff, December 5 at 21:40 UTC
+## Active progress, December 5 at 21:59 UTC
+
+The expected-head acquisition at `b432c38137948ae441132f1d248e5b7a33e85e11` established token `w58-audit-20261205t2141z-edge-moments`. The official generation-six lease runs through 23:09:07 UTC. All six tracked pinned jobs remained queued at 21:55:49 UTC.
+
+The finite theorem in `empty_square_degree_variation.md` proves `E(s_+)^3 ≤ 1/n+3V+6z`, where `s=2D/n−1`, `V` is the mean absolute change across a random cube edge, and `z` is the two-edge-square fraction. It also proves that exact no-two graphs with minimum degree at least `n/2` have no empty squares. Complementary stars are feasible in this class, so local star optimality implies that degree condition. The exact replay covers all 15 square-free Q2 masks, all 2,902 square-free Q3 masks, and a specified no-two Q6 negative twelve-cycle witness. It checks 1,660 complementary stars in addition to the moment and matrix identities. These are research theorems with finite computational checks. Kernel verification of the new statement is pending.
+
+## Predecessor handoff, December 5 at 21:40 UTC
 
 The incoming worker independently reviewed the two-shore thinning argument. Six Lean jobs remained queued at the last status read. Exact source hashes, job IDs, the live official generation-six lease, the rechecked offline planner, and the substantive next obstruction are in `receipts/20261205T2140Z-successor.json`. The autonomous recovery remains enabled. Acquire this explicit handoff by an expected-head change with a fresh token. The unrestricted root is still open.
 
