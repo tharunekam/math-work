@@ -2,6 +2,8 @@
 
 The exact target is `Set.Infinite Erdos470.PrimitiveWeird`. The research skeleton contains one open root proof. Only a passing official checker on the exact original statement qualifies for submission.
 
+The complete floor-family classification was checked against the canonical R2 criterion. With the positive even denominator and range in `W92.FloorPrime.primitiveWeird_iff_prime_floor`, the constructed number is primitive weird exactly when its floor partner is prime. Every composite partner gives an explicit pseudoperfectness theorem. All seven declarations in the combined source passed the pinned Lean checker with zero warnings or errors. See [the combined source](../verification/sources/FloorClassification.lean) and [the checker run](https://github.com/tharunekam/math-work/actions/runs/47491114770).
+
 ## Filed reductions and remaining mathematical work
 
 The pinned upstream snapshot is `ab2cc0806bb982e6b8a0704a38fea3a2556dd2dc`. Reductions R1, R2 and R3 give sufficient prime configurations and turn unbounded exponents into infinitude. The first reduction uses Melfi's near-dyadic prime criterion. The published infinitude theorem assumes a uniform short-prime-gap bound. An almost-everywhere estimate alone allows all dyadic centers to be exceptional.
@@ -16,7 +18,7 @@ Thus `0 < A < q` gives precisely `s*(p+1)/(u+1) < q < s*(p+1)/u` using rational 
 
 ## Eligibility and prize provenance
 
-The original theorem file was absent on canonical main and the official exact-path filing index returned an empty `earliest` object at 2026-12-05T05:28:15.364Z. The first-party account rejection view returned total 0. The pinned upstream `tools/oma.sh` documents that the merger republishes a cross-author exact-path index every 15 minutes. The supplementary fork and pull-request inventory is still running. The initial GitHub GraphQL object queries returned 502 in workflow 47484655233. The replacement audits all in-scope PR titles and heads, reads family-candidate manifests, checks each fork branch's root path, and records the official exact-path answer separately.
+The original theorem file was absent from canonical main at selection. The filing audit recorded 59,345 distinct pull requests. It checked the exact path in 173 family-shortlisted pull-request head trees and all 154 distinct closing fork heads, representing 157 branches, and found zero matches. Other pull requests received a metadata review. The GitHub runner received HTTP 403 on its final request to Left to Solve. A separate live Brave read of the official exact-path index with `by=tharunekam` returned an empty `earliest` object as of 2026-12-05T06:29:22.654Z. See [the filing receipt](../receipts/filing-47487904383/filing-receipt.json).
 
 Erdős Problems attributes the $10 offer to the odd weird number question, part (i). The shared Left to Solve badge does not establish a prize for part (ii). See https://www.erdosproblems.com/latex/470 and Melfi, Journal of Number Theory 147 (2015), 508–514.
 
