@@ -1,0 +1,81 @@
+
+name: Recheck sparse physical certificates and inductive caps on native Apple Silicon Lean
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-core-recovery.yml'
+      - 'research/math-fleet/workers/w382/census/CappedSearch.lean'
+      - 'research/math-fleet/workers/w382/census/check_caps.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/positive-cores
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/erasures
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: adjacent-base
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+      - name: Restore the original individually verified base
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          assert hashlib.sha256(Path("adjacent-base.tar.gz").read_bytes()).hexdigest()=="b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5"
+          PY
+          mkdir build
+          tar -xzf adjacent-base.tar.gz -C build
+      - name: Prove the 3506 exact physical cases using general positive-prefix containment
+        run: |
+          set -euo pipefail
+          python3 current/research/math-fleet/workers/w382/positive-cores/check_sparse.py build prior/research/math-fleet/workers/w128 | tee sparse.stdout
+      - name: Check all 1011 independent trees through their reflected byte-count verifier
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 current/research/math-fleet/workers/w382/forest/check_forest.py build | tee forest.stdout
+      - name: Prove every suffix capacity through length 32 by induction from zero
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 current/research/math-fleet/workers/w382/census/check_caps.py inductive prior/research/math-fleet/workers/w128 32 | tee caps.stdout
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-core-${{ github.sha }}
+          path: |
+            build/*.command
+            build/*.log
+            build/*receipt.json
+            build/forest-result.json
+            build/Sparse*.lean
+            build/Physical*.lean
+            build/PositiveSuffix.lean
+            build/Audit*.jsonl
+            build/UnitCover.lean
+            inductive/Cap*.lean
+            inductive/Cap*.command
+            inductive/Cap*.log
+            inductive/Audit*.jsonl
+            inductive/caps-receipt.json
+            *.stdout
+          retention-days: 30
