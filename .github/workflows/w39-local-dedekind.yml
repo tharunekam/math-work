@@ -1,0 +1,74 @@
+name: W39 local Dedekind Euler estimate
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-local-dedekind.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/local-dedekind/DedekindLocal.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/local-dedekind/DedekindLocal.lean
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the runtime and restore compiled dependencies
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          mkdir results
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          { lake env lean --version; git rev-parse HEAD; git -C .lake/packages/mathlib rev-parse HEAD; } | tee ../results/pins.txt
+      - name: Compile the number field estimate and audit its axioms
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          cp evidence/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/local-dedekind/DedekindLocal.lean formal/
+          cd formal
+          sha256sum DedekindLocal.lean | tee ../results/source.sha256
+          lake env lean -o DedekindLocal.olean DedekindLocal.lean 2>&1 | tee ../results/lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re
+          text=Path("../results/lean.log").read_text()
+          rows={}
+          for n in ["above_card_le","log_remainder_bounds","remainder_bounds","summable_remainder"]:
+              name="W39.DedekindLocal."+n
+              matches=re.findall("'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",text)
+              free=text.count("'"+name+"' does not depend on any axioms")
+              assert len(matches)+free==1, (name,matches,free)
+              axioms=[x.strip() for x in matches[0].split(",") if x.strip()] if matches else []
+              assert set(axioms)<={"propext","Classical.choice","Quot.sound"}, (name,axioms)
+              rows[name]=axioms
+          Path("../results/axioms.json").write_text(json.dumps(rows,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w39-local-dedekind-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/

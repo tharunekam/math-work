@@ -317,3 +317,6 @@ Archived original successful first-row job log, the 205 independently checked ax
 
 
 Run 47458657652 independently compiled the split-prime Fibonacci arguments and their axiom audit. Cassini had one error in the quotient-window cardinality lemma where omega saw separate projection terms. Pass the already proved inequality directly. Rerun all 23 declarations, with zero placeholders.
+
+
+Sent four independent number-field estimates to pinned Lean. Local factors use genuine prime ideals above rational primes and pin a summable, s-independent quadratic majorant after extracting degree-one first-order contributions. The external analytic dependency audit records exact versions. The full positive-density argument still has further formal dependencies.
