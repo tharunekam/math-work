@@ -42,14 +42,14 @@ theorem kernel_lower (g : ι → ι → ℝ) (K : ℝ)
   have hsum : (∑ i : ι, ∑ j ∈ (univ.erase i), g i j) + (∑ i : ι, g i i) =
       ∑ i : ι, ∑ j : ι, g i j := by
     rw [← sum_add_distrib]
-    exact sum_congr rfl (fun i _ => sum_erase_add (g i) (mem_univ i))
+    exact sum_congr rfl (fun i _ => sum_erase_add (s := (univ : Finset ι)) (g i) (mem_univ i))
   have hcap := sum_le_sum (s := (univ : Finset ι)) (fun i _ => hdiag i)
   simp only [sum_const, card_univ, nsmul_eq_mul] at hcap
   linarith only [hsum, htotal, hcap]
 
+omit [DecidableEq ι] in
 /-- A nonnegative weighted sum of rank-one flag kernels has nonnegative total
 for any list of sampled directions, including lists with repeated states. -/
-omit [DecidableEq ι] in
 theorem gram_total_nonneg {L : Type*} [Fintype L] (w : L → ℝ) (hw : ∀ l, 0 ≤ w l)
     (f : L → ι → ℝ) : 0 ≤ ∑ i : ι, ∑ j : ι, ∑ l : L, w l * f l i * f l j := by
   calc
@@ -61,6 +61,13 @@ theorem gram_total_nonneg {L : Type*} [Fintype L] (w : L → ℝ) (hw : ∀ l, 0
         _ = ∑ i : ι, ∑ l : L, ∑ j : ι, w l * f l i * f l j := Finset.sum_comm
         _ = _ := sum_congr rfl (fun _ _ => Finset.sum_comm)
 
+theorem density_lt_five_eighths {n ρ : ℝ} (hn : 240 ≤ n)
+    (h : ρ ≤ 31 / 50 + 5943 / (5000 * (n - 2))) : ρ < 5 / 8 := by
+  have hp : 0 < 5000 * (n - 2) := by linarith
+  have hr : 5943 / (5000 * (n - 2)) < (1 / 200 : ℝ) :=
+    (div_lt_iff₀ hp).mpr (by linarith only [hn])
+  linarith only [h, hr]
+
 end MathFleet.W58.DistinctDirections
 
 #print axioms MathFleet.W58.DistinctDirections.distinct_pair_identity
@@ -68,3 +75,5 @@ end MathFleet.W58.DistinctDirections
 
 #print axioms MathFleet.W58.DistinctDirections.kernel_lower
 #print axioms MathFleet.W58.DistinctDirections.gram_total_nonneg
+
+#print axioms MathFleet.W58.DistinctDirections.density_lt_five_eighths
