@@ -13,14 +13,14 @@ noncomputable def crossSquares (J : Finset (ℕ × ℕ)) (A : ℕ → Finset ℂ
   J.biUnion (fun p => (A p.1 ×ˢ A p.2).image
     (fun edge => ‖u^(2^p.1)*edge.1-u^(2^p.2)*edge.2‖^2))
 
-private noncomputable def tagged (A : ℕ → Finset ℂ) (p : ℕ × ℕ) : Finset Row :=
+noncomputable def tagged (A : ℕ → Finset ℂ) (p : ℕ × ℕ) : Finset Row :=
   (signatures (A p.1) (A p.2)).image (fun q => (gap p.1 p.2,q))
 
 private theorem tagged_card (A : ℕ → Finset ℂ) (p : ℕ × ℕ) :
     (tagged A p).card=(signatures (A p.1) (A p.2)).card :=
   card_image_of_injective _ (fun _ _ h => congrArg Prod.snd h)
 
-private theorem count_tags (J : Finset (ℕ × ℕ)) (A : ℕ → Finset ℂ) (ordered : ∀ p∈J,p.1<p.2) :
+theorem count_tags (J : Finset (ℕ × ℕ)) (A : ℕ → Finset ℂ) (ordered : ∀ p∈J,p.1<p.2) :
     (J.biUnion (tagged A)).card=∑ p ∈ J,(signatures (A p.1) (A p.2)).card := by
   have apart : (J : Set (ℕ × ℕ)).PairwiseDisjoint (tagged A) := by
     intro p hp q hq ne
