@@ -96,19 +96,20 @@ theorem registered_extension_of_bounded_cover {X R : Family m} (hn : 0<n)
         have order := removable_at_equality_of_nonprivate degree eq hr hs sr other
         exact extend_of_removable_small_cover hX hd ac a degree budget order unused cover
 
-/-- Counting bad physical cofaces instead of giving a ridge cover: choose one
-actually missing ridge in each coface. Equality in the codimension bound is allowed. -/
-theorem registered_extension_of_few_bad_cofaces {X : Family m} (hn : 0<n)
+/-- An arbitrary family of unused marked ridges can cover part of the bad
+cofaces. One additional mark for each uncovered coface suffices. -/
+theorem extend_of_partial_cover {X P : Family m} (hn : 0<n)
     (hX : IsComplex X) (hd : HasDim X n) (verts : ∀ v : Fin m, {v} ∈ X)
-    (ac : Acyclic X)
-    (few : (Finset.univ.filter (fun t : Face m => t.card=n+1 ∧
-      3 ≤ (absent X n t).card)).card ≤ m-n) :
+    (ac : Acyclic X) (degree : ∀ r ∈ P, r.card=n)
+    (unused : ∀ r ∈ P, ∀ v : Fin m, v ∉ r → insert v r ∉ X)
+    (few : P.card+(Finset.univ.filter (fun t : Face m => t.card=n+1 ∧
+      3 ≤ (absent X n t).card ∧ avoids P t)).card ≤ m-n) :
     ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
       ∀ s : Face m, s.card=n → s ∈ Y := by
   classical
-  let B := Finset.univ.filter (fun t : Face m => t.card=n+1 ∧ 3 ≤ (absent X n t).card)
+  let B := Finset.univ.filter (fun t : Face m => t.card=n+1 ∧ 3 ≤ (absent X n t).card ∧ avoids P t)
   have witness (t : Face m) (ht : t ∈ B) : (absent X n t).Nonempty := by
-    have big := (Finset.mem_filter.mp ht).2.2
+    have big := (Finset.mem_filter.mp ht).2.2.1
     exact Finset.card_pos.mp (by omega)
   let pick (t : Face m) : Face m := if h : t ∈ B then (witness t h).choose else ∅
   have present (t : Face m) (ht : t ∈ B) : pick t ∈ absent X n t := by
@@ -117,13 +118,85 @@ theorem registered_extension_of_few_bad_cofaces {X : Family m} (hn : 0<n)
   have info (r : Face m) (hr : r ∈ R) : r.card=n ∧ r ∉ X := by
     obtain ⟨t,ht,rfl⟩ := Finset.mem_image.mp hr
     exact ⟨(Finset.mem_filter.mp (present t ht)).2.1,(Finset.mem_filter.mp (present t ht)).2.2.1⟩
-  apply registered_extension_of_bounded_cover hn hX hd verts ac (R:=R)
-    (fun r hr => (info r hr).1) ((Finset.card_image_le).trans few)
-  · intro r hr v _ old
-    obtain ⟨sz,missing⟩ := info r hr
-    exact missing (hX.2 _ old r (Finset.card_pos.mp (by omega)) (Finset.subset_insert _ _))
+  have cardR : R.card ≤ B.card := Finset.card_image_le
+  apply registered_extension_of_bounded_cover hn hX hd verts ac (R:=P ∪ R)
+  · intro r hr
+    exact (Finset.mem_union.mp hr).elim (degree r) (fun h => (info r h).1)
+  · exact (Finset.card_union_le P R).trans ((Nat.add_le_add_left cardR P.card).trans few)
+  · intro r hr v off old
+    rcases Finset.mem_union.mp hr with prev | new
+    · exact unused r prev v off old
+    · obtain ⟨sz,missing⟩ := info r new
+      exact missing (hX.2 _ old r (Finset.card_pos.mp (by omega)) (Finset.subset_insert _ _))
   · intro t sz bad
-    have ht : t ∈ B := Finset.mem_filter.mpr ⟨Finset.mem_univ _,sz,bad⟩
-    exact ⟨pick t,Finset.mem_image.mpr ⟨t,ht,rfl⟩,(Finset.mem_filter.mp (present t ht)).2.2.2⟩
+    by_cases covered : ∃ r ∈ P, r ⊆ t
+    · obtain ⟨r,hr,sub⟩ := covered
+      exact ⟨r,Finset.mem_union_left _ hr,sub⟩
+    · have ht : t ∈ B := Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _,sz,bad,fun r hr sub => covered ⟨r,hr,sub⟩⟩
+      exact ⟨pick t,Finset.mem_union_right _ (Finset.mem_image.mpr ⟨t,ht,rfl⟩),
+        (Finset.mem_filter.mp (present t ht)).2.2.2⟩
+
+/-- Counting bad physical cofaces without supplying any ridge cover. -/
+theorem registered_extension_of_few_bad_cofaces {X : Family m} (hn : 0<n)
+    (hX : IsComplex X) (hd : HasDim X n) (verts : ∀ v : Fin m, {v} ∈ X)
+    (ac : Acyclic X)
+    (few : (Finset.univ.filter (fun t : Face m => t.card=n+1 ∧
+      3 ≤ (absent X n t).card)).card ≤ m-n) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ s : Face m, s.card=n → s ∈ Y := by
+  apply extend_of_partial_cover hn hX hd verts ac (P:=∅) (by simp) (by simp)
+  simpa [avoids] using few
+
+/-- A complete star of bad cofaces saves k−1 marks, where k=m−n. Hence
+2k−1 bad cofaces are allowed in the complete-star branch. -/
+theorem extend_of_full_bad_star {X : Family m} (hn : 0<n)
+    (hX : IsComplex X) (hd : HasDim X n) (verts : ∀ v : Fin m, {v} ∈ X)
+    (ac : Acyclic X) (r : Face m) (dr : r.card=n)
+    (star : ∀ v : Fin m, v ∉ r → 3 ≤ (absent X n (insert v r)).card)
+    (few : (Finset.univ.filter (fun t : Face m => t.card=n+1 ∧
+      3 ≤ (absent X n t).card)).card ≤ 2*(m-n)-1) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ s : Face m, s.card=n → s ∈ Y := by
+  classical
+  let D := Finset.univ.filter (fun t : Face m => t.card=n+1 ∧ 3 ≤ (absent X n t).card)
+  let A := rᶜ.image (fun v => insert v r)
+  let B := Finset.univ.filter (fun t : Face m => t.card=n+1 ∧
+    3 ≤ (absent X n t).card ∧ avoids {r} t)
+  have count : A.card=m-n := (card_enlargements r).trans (by rw [dr])
+  have disjoint : Disjoint A B := by
+    refine Finset.disjoint_left.mpr ?_
+    intro t ha hb
+    obtain ⟨v,_,rfl⟩ := Finset.mem_image.mp ha
+    exact (Finset.mem_filter.mp hb).2.2.2 r (Finset.mem_singleton_self r) (Finset.subset_insert _ _)
+  have sub : A ∪ B ⊆ D := by
+    intro t ht
+    rcases Finset.mem_union.mp ht with ha | hb
+    · obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp ha
+      have off := Finset.mem_compl.mp hv
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,by rw [Finset.card_insert_of_notMem off,dr],star v off⟩
+    · obtain ⟨size,bad,_⟩ := (Finset.mem_filter.mp hb).2
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,size,bad⟩
+  have total := Finset.card_le_card sub
+  rw [Finset.card_union_of_disjoint disjoint,count] at total
+  obtain ⟨t,_,ts⟩ := hd.1
+  have room := Finset.card_le_card (Finset.subset_univ t)
+  rw [Finset.card_univ,Fintype.card_fin] at room
+  apply extend_of_partial_cover hn hX hd verts ac (P:={r})
+  · intro q h
+    have eq := Finset.mem_singleton.mp h
+    rw [eq]
+    exact dr
+  · intro q h v off old
+    have eq := Finset.mem_singleton.mp h
+    subst q
+    have big := star v off
+    obtain ⟨s,hs⟩ := Finset.card_pos.mp (by omega : 0<(absent X n (insert v r)).card)
+    obtain ⟨size,missing,st⟩ := (Finset.mem_filter.mp hs).2
+    exact missing (hX.2 _ old s (Finset.card_pos.mp (by omega)) st)
+  · change D.card ≤ 2*(m-n)-1 at few
+    change ({r} : Family m).card+B.card ≤ m-n
+    rw [Finset.card_singleton]
+    omega
 
 end W112.CoverBound
