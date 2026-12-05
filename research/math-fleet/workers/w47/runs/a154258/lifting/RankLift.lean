@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Nat.Fib.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Push
