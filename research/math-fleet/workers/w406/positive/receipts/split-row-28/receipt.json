@@ -1,0 +1,50 @@
+{
+  "lane": "W406",
+  "scope": "Exact 47-positive catalogue index 27 (row 28 including the initial 43); the previously memory-limited combined check now has an assembled axiom-free kernel certificate.",
+  "source_base": "529b1226143edebb9519ae4192e35a5803e28f88",
+  "w114_source": "65636a5254d440b7e5af90fe02a3531c0cb5b653",
+  "w114_catalogue_git_blob": "7942d5a1596d940563df5e39507669be70f31721",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "extended_core_sha256": "e0946aa6982bdef8d2bbcdcf5ead65b0432829f073c938cd28d1d0d80d21efa2",
+  "build": "Append SplitRowBridge.lean.inc byte-for-byte to the pinned, generated MathFleet/W406/CatalogueCore.lean; copy the two prebuilt dependency oleans; set LEAN_PATH to the directory with MathFleet.",
+  "steps": [
+    {
+      "command": "LEAN_PATH=$PWD lean -j1 -M 780 -DwarningAsError=true -o MathFleet/W406/CatalogueCore.olean MathFleet/W406/CatalogueCore.lean",
+      "exit": 0,
+      "stdout": []
+    },
+    {
+      "command": "LEAN_PATH=$PWD lean -j1 -M 780 -DwarningAsError=true -o Data.olean Data.lean",
+      "exit": 0,
+      "stdout": []
+    },
+    {
+      "command": "LEAN_PATH=$PWD lean -j1 -M 800 -DwarningAsError=true -o PriceRfl.olean PriceRfl.lean",
+      "exit": 0,
+      "stdout": [
+        "'price_28' does not depend on any axioms"
+      ]
+    },
+    {
+      "command": "LEAN_PATH=$PWD lean -j1 -M 900 -DwarningAsError=true -o EdgeStandalone.olean EdgeStandalone.lean",
+      "exit": 0,
+      "stdout": [
+        "'edges_28' does not depend on any axioms"
+      ]
+    },
+    {
+      "command": "LEAN_PATH=$PWD lean -j1 -M 780 -DwarningAsError=true -o Join28.olean Join28.lean",
+      "exit": 0,
+      "stdout": [
+        "'W406Inventory.row_00028' does not depend on any axioms"
+      ]
+    }
+  ],
+  "sha256": {
+    "SplitRowBridge.lean.inc": "16b14942b93b0e10a9d10c711a91a136d4f87a4bb7e83b6664591456850bd6f7",
+    "receipts/split-row-28/Data.lean": "426592c2bcfa3dc92aa116421866891bed76f32a53e3f0e8eca50cfbdd2ece8e",
+    "receipts/split-row-28/PriceRfl.lean": "f6314b357d80dddf0ab2db302b07a1b156c270e3b4c60f59ec2137b6937f012b",
+    "receipts/split-row-28/EdgeStandalone.lean": "c601e757efa27891dced4e9a5acfe3b130900491f8a78475991971983f6e298f",
+    "receipts/split-row-28/Join28.lean": "7d7a6f42235bc4cc1bd1cad02c59540b6560c66b1e753d4ca8576051c3eeaba5"
+  }
+}
