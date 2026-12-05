@@ -1,0 +1,47 @@
+{
+  "main": "c9132bf46efe1547846d1358cd2bf7c65df7ca04",
+  "rows": [
+    {
+      "path": "statements/arxiv-1804.07104.lean",
+      "bytes": 713,
+      "git_blob": "ec1c06ce3f56984dbe8399cf1cdf4a58f8af0cb3",
+      "sha256": "c7f356fa36a6e6cc8b4a763c0c00736917c05dd5990f3c4a8ac0797eb1213f31"
+    },
+    {
+      "path": "proofs/arxiv-1804.07104.lean",
+      "bytes": 420808,
+      "git_blob": "6a24fe84c34a1e433256e6156f8ed5db9e25ab0b",
+      "sha256": "563bd5b208ba1e1a1049d408560148c0f90fe927d6e95e1b5e87584d6ec45b7d",
+      "last_declarations": [
+        "      obtain \u27e8lt,lo,cap',thin'\u27e9 := step",
+        "      obtain \u27e8out\u27e9 := triple_contract old hN size hd room space de p q r",
+        "      exact ih _ lt _ lo (by omega) cap' thin' N (by omega) out",
+        "",
+        "/-- Filz's prime-circle conjecture for every even order at least four. -/",
+        "theorem allEven (m : \u2115) (hm : 2 \u2264 m) : CircleAt (2*m) := by",
+        "  let n := 2*m",
+        "  have hn : 2 \u2264 n := by dsimp [n]; omega",
+        "  have cap : SizeBound Erdos473TripleConstants.C n 0 := by",
+        "    unfold SizeBound",
+        "    have h : 1 \u2264 2*(n:\u211d) := by exact_mod_cast (show 1 \u2264 2*n by omega)",
+        "    have positive : (0:\u211d) \u2264 Erdos473TripleConstants.C := by norm_num [Erdos473TripleConstants.C]",
+        "    simpa using mul_nonneg positive (pow_nonneg (Real.log_nonneg h) 3)",
+        "  exact solveBoundary n 0 hn (by dsimp [n]; omega) cap (by omega) n le_rfl (emptyBoundary n)",
+        "",
+        "end PrimeCircle",
+        "",
+        "theorem child2_solution : OMA.R_arxiv_1804_07104_R1.H2 := by",
+        "  intro m hm _",
+        "  exact PrimeCircle.allEven m hm",
+        "",
+        "end Child2",
+        "",
+        "",
+        "theorem OMA.solution : type_of% @OMA.S_arxiv_1804_07104.main :=",
+        "  OMA.R_arxiv_1804_07104_R1.main",
+        "    Child1.child1_solution",
+        "    Child2.child2_solution"
+      ]
+    }
+  ]
+}
