@@ -1,0 +1,58 @@
+name: W100 verify the Cayley cubic normal quartic
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-cayley-normal-kernel.yml'
+      - 'research/math-fleet/workers/w100/quartic-rigidity/CayleyNormal.lean'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/quartic-rigidity/CayleyNormal.lean
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the source file
+        run: |
+          mkdir -p results
+          cp work/research/math-fleet/workers/w100/quartic-rigidity/CayleyNormal.lean formal/CayleyNormal.lean
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile and reimport the Cayley cubic scalar normal theorem
+        run: |
+          set -euo pipefail
+          cd formal
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/CayleyNormal.olean CayleyNormal.lean
+          echo 'import CayleyNormal' > VerifyCayley.lean
+          echo '#print axioms MidpointQuartic.Cayley.cayley_normal_kernel' >> VerifyCayley.lean
+          lake env lean VerifyCayley.lean | tee ../results/kernel.log
+          grep -F 'MidpointQuartic.Cayley.cayley_normal_kernel' ../results/kernel.log
+          if grep -E 'sorryAx|admitAx' ../results/kernel.log; then exit 1; fi
