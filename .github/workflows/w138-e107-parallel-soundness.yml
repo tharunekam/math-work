@@ -1,0 +1,44 @@
+name: W138 parallel finite propagation soundness
+on:
+  push:
+    branches: [verification/w138-e107-solver-20261205]
+    paths:
+      - '.github/workflows/w138-e107-parallel-soundness.yml'
+      - 'verification/w138-e107-solver/ParallelComplete.lean'
+permissions:
+  contents: write
+jobs:
+  soundness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: verification/w138-e107-solver
+      - name: Install the pinned Lean kernel
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/install-elan"
+          sh "$RUNNER_TEMP/install-elan" -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Verify soundness and report signature
+        run: |
+          cd verification/w138-e107-solver
+          cp ParallelComplete.lean ParallelGate.lean
+          echo '#print axioms W138Parallel.consequence' >> ParallelGate.lean
+          "$HOME/.elan/bin/lean" +leanprover/lean4:v4.33.1 --version > PARALLEL_GATE.log
+          sha256sum ParallelComplete.lean >> PARALLEL_GATE.log
+          set +e
+          "$HOME/.elan/bin/lean" +leanprover/lean4:v4.33.1 -j1 -DwarningAsError=true ParallelGate.lean >> PARALLEL_GATE.log 2>&1
+          status=$?
+          set -e
+          echo "exit=$status" >> PARALLEL_GATE.log
+          cat PARALLEL_GATE.log
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add PARALLEL_GATE.log
+          if ! git diff --cached --quiet; then
+            git commit -m 'W138: checkpoint the 128-way Boolean propagation soundness gate'
+            git pull --rebase origin verification/w138-e107-solver-20261205
+            git push origin HEAD:refs/heads/verification/w138-e107-solver-20261205
+          fi
+          exit "$status"
