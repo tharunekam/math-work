@@ -1,9 +1,5 @@
-module
-
-public import SignedPacking
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-
-public section
+import SignedPacking
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 namespace Erdos41
 
