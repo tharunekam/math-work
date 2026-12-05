@@ -1,0 +1,51 @@
+/home/runner/work/_temp/w34-lean-c0erwtle/W34MellinIntegral.lean:81:6: error: linarith failed to find a contradiction
+g k : ℝ → ℝ
+hg : Continuous g
+hk : Continuous k
+hgn : ∀ (x : ℝ), 0 ≤ g x
+hkn : ∀ (x : ℝ), 0 ≤ k x
+B R a b u v : ℝ
+hB : 0 < B
+hBR : B ≤ R
+ha : 0 < a
+hab : a ≤ b
+hRu : R * a ≤ u
+huv : u ≤ v
+hvB : v ≤ B * b
+F : ℝ → ℝ → ℝ := fun x h => g x * k (x * h) / max a h ^ 2
+hF : Continuous (Function.uncurry F)
+hiF : IntegrableOn (Function.uncurry F) (Ι B R ×ˢ Ι a b) volume
+hCont : Continuous fun x => ∫ (h : ℝ) in a..b, F x h
+x : ℝ
+hx : x ∈ Icc B R
+hxpos : 0 < x
+hwin : x * ∫ (w : ℝ) in u..v, k w / w ^ 2 ≤ ∫ (h : ℝ) in a..b, k (x * h) / h ^ 2
+he : ∫ (h : ℝ) in a..b, F x h = g x * ∫ (h : ℝ) in a..b, k (x * h) / h ^ 2
+a✝ : g x * ∫ (h : ℝ) in a..b, k (x * h) / h ^ 2 < ((fun x => ∫ (w : ℝ) in u..v, k w / w ^ 2) * (id * g)) x
+⊢ False
+failed
+/home/runner/work/_temp/w34-lean-c0erwtle/W34MellinIntegral.lean:88:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a / ?b
+in the target expression
+  (fun x => ∫ (x_1 : ℝ) in B..R, F x_1 x) h = (fun x => (∫ (x_1 : ℝ) in B..R, g x_1 * k (x_1 * x)) / x ^ 2) h
+
+g k : ℝ → ℝ
+hg : Continuous g
+hk : Continuous k
+hgn : ∀ (x : ℝ), 0 ≤ g x
+hkn : ∀ (x : ℝ), 0 ≤ k x
+B R a b u v : ℝ
+hB : 0 < B
+hBR : B ≤ R
+ha : 0 < a
+hab : a ≤ b
+hRu : R * a ≤ u
+huv : u ≤ v
+hvB : v ≤ B * b
+F : ℝ → ℝ → ℝ := fun x h => g x * k (x * h) / max a h ^ 2
+hF : Continuous (Function.uncurry F)
+hiF : IntegrableOn (Function.uncurry F) (Ι B R ×ˢ Ι a b) volume
+hCont : Continuous fun x => ∫ (h : ℝ) in a..b, F x h
+h : ℝ
+hh : h ∈ Icc a b
+⊢ (fun x => ∫ (x_1 : ℝ) in B..R, F x_1 x) h = (fun x => (∫ (x_1 : ℝ) in B..R, g x_1 * k (x_1 * x)) / x ^ 2) h

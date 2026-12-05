@@ -487,3 +487,9 @@ This request includes the exact import closure for the candidate late-record equ
 ## 2026-12-05T03:53:40Z white development result
 
 Run 47473336520 on 488fddb55c24cf4372070d93348cf5e6bb7c83a7 compiled and audited 10 of 10 modules (57 of 57 requested names). Accepted declarations use the standard allowed axioms. Arithmetic or analytic conclusions remain scoped to their accepted statements. The development job recorded 0 direct failures. The other failed modules, if present, are identified individually in the original receipt. 1 accepted modules had nonempty compiler output. The unmodified artifact members, including actual compile and audit invocations, are under checks/run-47473336520/artifact, with provenance beside them. The complete original interval theorem remains IN_PROGRESS with one explicit cubic-density gap.
+
+## 2026-12-05T03:53:40Z core development result
+
+Run 47474196005 on d5148bba5512bdbb9dc5d6360d9ae03a9c0f63b2 compiled and audited 28 of 33 modules (145 of 171 requested names). Accepted declarations use the standard allowed axioms. Arithmetic or analytic conclusions remain scoped to their accepted statements. The development job recorded 3 direct failures in W34SimultaneousPencil, W34MellinIntegral, W34LateRecords. The other failed modules, if present, are identified individually in the original receipt. 1 accepted modules had nonempty compiler output. The unmodified artifact members, including actual compile and audit invocations, are under checks/run-47474196005/artifact, with provenance beside them. The complete original interval theorem remains IN_PROGRESS with one explicit cubic-density gap.
+
+Additional accepted statements: W34VerifiedLowerBridge.root_iff_density_limits, W34RootLimsup.root_iff_upperLimit_one, W34SpreadReduction.root_iff_spreadUpper, W34FourierPeak.captured_arc, W34SeparatedRoot.root_iff_separatedUpper, W34FiniteRecords.root_iff_recordUpper.
