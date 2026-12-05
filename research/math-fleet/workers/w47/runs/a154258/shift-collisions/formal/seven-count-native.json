@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-05T17:37:59Z",
+  "toolchain": "Lean 4.33.1, 819816b2",
+  "compiler": "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "compiled_native_dependencies": "verified worker collision modules from W47 91a86b4f4938f178f3fa98cbe7221bc76b81fda5 and duplicate profiles from 87dd93f5 archive",
+  "seven_sources": "65200eebaafc3d53153d8dc316131a7b0709976b",
+  "prime_count_source": "c4d63ff33c40f9019e46eed99512900329c874aa",
+  "modules": [
+    {
+      "module": "SevenProfiles",
+      "git_blob": "085f9f9e6699296a70182ede2dfc95ab49c8cd7a",
+      "sha256": "ed69af387456bc0862c019c108ec48d3c05aa84c7db9b4fc5297b566a2b37bef",
+      "command": [
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-o",
+        "SevenProfiles.olean",
+        "SevenProfiles.lean"
+      ],
+      "stdout_stderr": "'A154258.SevenProfiles.even_large' depends on axioms: [propext, Quot.sound]\n'A154258.SevenProfiles.odd_large' depends on axioms: [propext, Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "SevenUnique",
+      "git_blob": "d55448c8bd98f3940121a131eee5b5f89e594b63",
+      "sha256": "8c5502e58d4b61b16f4197659420eb3f49f5ec493de6e759464de55270a07711",
+      "command": [
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-o",
+        "SevenUnique.olean",
+        "SevenUnique.lean"
+      ],
+      "stdout_stderr": "'A154258.SevenProfiles.unique_prime_indices' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0
+    },
+    {
+      "module": "NatFibPrimeCount",
+      "git_blob": "bba0a6af20dac755f4a607d72705edd36c922348",
+      "sha256": "dfe4b50d79d368381c202ecedeab9d6bc9e091e6dc5642772fab10756c4e5ea1",
+      "command": [
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-o",
+        "NatFibPrimeCount.olean",
+        "NatFibPrimeCount.lean"
+      ],
+      "stdout_stderr": "'A154258.NatFibPrimeCount.prime_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.NatFibPrimeCount.finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.NatFibPrimeCount.count_distinct_primes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit": 0
+    }
+  ]
+}

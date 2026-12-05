@@ -32,7 +32,7 @@ bool separated(const mpz_class& candidate, const std::vector<mpz_class>& values,
 }
 
 int main(int argc, char** argv) {
-    if (argc != 6) return 2;
+    if (argc != 6 && argc != 7) return 2;
     std::ifstream input(argv[1]);
     mpz_class cofactor;
     if (!(input >> cofactor) || cofactor <= 1) return 2;
@@ -44,6 +44,19 @@ int main(int argc, char** argv) {
     std::mt19937 generator(717164 + parity);
     std::set<mpz_class> seen;
     std::vector<std::pair<int,int>> accepted;
+    std::vector<std::pair<int,int>> prefix;
+    std::size_t prefix_examined = 0;
+    if (argc == 7) {
+        std::ifstream old(argv[6]);
+        int size = 0;
+        if (!(old >> size >> prefix_examined) || size < 0 || size > count ||
+            prefix_examined < static_cast<std::size_t>(size)) return 2;
+        for (int i = 0; i < size; ++i) {
+            int s, t;
+            if (!(old >> s >> t) || s < 2 || t < 2 || s > max_index || t > max_index) return 2;
+            prefix.emplace_back(s, t);
+        }
+    }
     auto save = [&]() {
         std::ofstream out(std::string(argv[5])+".part");
         out << "{\"N\":" << accepted.size() << ",\"max_index\":" << max_index
@@ -63,10 +76,17 @@ int main(int argc, char** argv) {
         int odds = (s%3 != 0) + (t%3 != 0);
         if (odds == 0 || odds%2 == parity) continue;
         mpz_class value = f[s] + f[t]*f[t];
-        if (!seen.insert(value).second || !separated(value,v,cofactor)) continue;
+        if (!seen.insert(value).second) continue;
+        if (accepted.size() < prefix.size()) {
+            if (seen.size() > prefix_examined) return 3;
+            if (prefix[accepted.size()] != std::make_pair(s,t)) continue;
+            if (accepted.size() + 1 == prefix.size() && seen.size() != prefix_examined) return 3;
+        } else if (!separated(value, v, cofactor)) {
+            continue;
+        }
         accepted.emplace_back(s,t);
         v.push_back(value);
-        if (v.size()%512 == 0) {
+        if (v.size()%512 == 0 && v.size() > prefix.size()) {
             save();
             std::cerr << "parity " << parity << " verified " << v.size() << '\n';
         }
