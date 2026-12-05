@@ -1,0 +1,25 @@
+import W69Compact
+import W69UniformCap
+
+/-! # One-parameter finite certificates for the critical Sidon density conjecture -/
+
+namespace W69Certificates
+
+/-- At each coefficient the conjecture requires an empty finite search space at some horizon. -/
+theorem root_iff_finite_certificates :
+    (type_of% @Erdos1191.erdos_1191.parts.i) ↔
+      ∀ D : ℕ, ∃ H, ¬ W69Compact.Prefix (fun k => 2 ^ k)
+        (fun k => D * (k + 1) * (2 ^ k) ^ 2) H := by
+  rw [W69UniformCap.root_iff_no_uniform_cap]
+  have obstruction (D : ℕ) := W69Compact.no_sequence_iff_finite_obstruction
+    (fun k => 2 ^ k) (fun k => D * (k + 1) * (2 ^ k) ^ 2)
+    (fun _ _ h => Nat.pow_le_pow_right (by decide) h) (fun _ => Nat.lt_two_pow_self.le)
+  constructor
+  · intro noCap D
+    apply (obstruction D).mp
+    rintro ⟨a, ha, hs, cap⟩
+    exact noCap ⟨a, ha, hs, D, cap⟩
+  · rintro cert ⟨a, ha, hs, D, cap⟩
+    exact (obstruction D).mpr (cert D) ⟨a, ha, hs, cap⟩
+
+end W69Certificates
