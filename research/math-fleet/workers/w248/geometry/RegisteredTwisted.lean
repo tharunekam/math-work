@@ -96,13 +96,15 @@ theorem marking_inverting_local_maximum {n D : ℕ} {z : SL(2,ZMod n)}
         exact ⟨d,he,hp⟩
       · obtain ⟨d,he,hm,_⟩ := TwistedWords.both_predecessors letters product stable
           (flip b⁻¹ (closed_inv n _ hb)) h
-        exact ⟨d,he,by simpa only [inv_inv] using hm⟩
+        rw [inv_inv] at hm
+        exact ⟨d,he,hm⟩
     have hD : D=d+1 := hw ▸ eq
     refine ⟨d,hD,reach,?_⟩
     intro e h
     apply TwistedWords.neighbor_lower_bound (a:=b⁻¹) (z:=z) (A:=fun x => x ∈ generators n)
       (fun i hi => hD ▸ shortest i hi) (closed_inv n _ hb)
-    simpa only [inv_inv] using h
+    rw [inv_inv]
+    exact h
   intro a ha
   rcases listed.mp ha with rfl | rfl | rfl | rfl
   · exact step _ S_mem hS
