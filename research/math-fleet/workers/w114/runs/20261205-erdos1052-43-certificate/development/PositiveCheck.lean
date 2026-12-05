@@ -51,10 +51,17 @@ def CheckedBounds (b c D : ℕ) (xs : List ℕ) (p : Prices) : Prop :=
   (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+
    ((c:ℚ)*rate p+∑f∈X,cost xs p f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100
 
+private def bothDec {P Q : Prop} (p : Decidable P) (q : Decidable Q) : Decidable (P ∧ Q) := by
+  letI := p
+  letI := q
+  infer_instance
+
 private instance (b c D : ℕ) (xs : List ℕ) (p : Prices) :
     Decidable (CheckedBounds b c D xs p) := by
   unfold CheckedBounds
-  infer_instance
+  dsimp only
+  repeat' apply bothDec
+  all_goals infer_instance
 
 private def nextLabels (y : ℕ) (xs : List ℕ) (U : Finset ℕ) : List ℕ :=
   y :: xs.filter (fun x => decide (x ∉ U))
