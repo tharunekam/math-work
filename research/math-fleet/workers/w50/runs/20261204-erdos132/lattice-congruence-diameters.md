@@ -1,0 +1,22 @@
+# Congruence diameters and the height of a lattice counterexample
+
+Let A be n≥2 integer points, D its Euclidean diameter in the given square lattice, and R its number of positive lengths with at most n unordered realizations. Then
+
+    R log D ≥ Σ_{p≤√(n−1), p≡3 (mod 4)} log p = (1/2+o(1))√n.
+
+Thus every sequence of configurations with log D=o(√n) has an unbounded number of rare lengths, even at stretched-exponential coordinate scale. If R≤r, the diameter of every integral representative must reach exp((1/2+o(1))√n/r). For example D≤exp(n^β) with fixed β<1/2 gives R≥(1/2+o(1)) n^(1/2−β). These are ordinary mathematical deductions.
+
+**Why a congruence maximum is globally rare.** Fix a prime p≡3 modulo 4 and any k≥1 such that p^(2k)<n. Partition A by both coordinates modulo p^k. Some class contains a pair of distinct sites. Among all pairs internal to any one class, choose the largest squared distance s. Its endpoints differ by coordinate multiples of p^k, so p^(2k) divides s. For integers x,y and p≡3 modulo 4, p|(x²+y²) implies p|x and p|y because −1 is a quadratic nonresidue. Iteration gives p^(2k)|(x²+y²) if and only if p^k divides both x and y. Consequently **every** pair in A of square s is internal to one of the residue classes. In each such class C realizing s, these pairs are diameter pairs of C. The planar diameter bound (Hopf–Pannwitz) gives at most |C| unordered realizations, including classes of size two. Summing over disjoint classes gives at most n globally.
+
+Equivalently, every congruence maximum is rare whenever membership in a common bucket depends only on the pair's squared length. The same reasoning works with products of powers of the indicated primes.
+
+For every p≤√(n−1) congruent to 3 modulo 4, some rare squared length is divisible by p². The product of all R rare squared lengths is an integer, is at most D^(2R), and is divisible by the product of all those p². Taking logs gives the first inequality. More strongly it is divisible by the square of the least common multiple of all powers p^k≤√(n−1) for these primes. The weighted prime number theorem in the progression 3 modulo 4 yields the asymptotic. The finite inequality is independent of any analytic estimate. For the prime input see Bennett, Martin, O'Bryant and Rechnitzer, [Explicit Bounds for Primes in Arithmetic Progressions](https://personal.math.ubc.ca/~andrewr/pubs/EBPAP.pdf). The other geometric input is the planar diameter bound already proved in W50's DiameterCount module.
+
+# All similarity classes of rank-two lattices
+
+Let a fixed rank-two Euclidean lattice have squared norm on integer coordinates Q(x,y)=αx²+βxy+γy². There are two cases.
+
+* If the rational span of α,β,γ has dimension at least two, each realized lattice length uses at most two unoriented displacement directions, regardless of lattice height. Choose a rational linear functional f on that span for which (f(α),f(β),f(γ)) is not proportional to (α,β,γ); this is possible because the rational coefficient vectors of a basis expansion span a space of dimension at least two. Displacements giving the same original Q-value also give the same value of Q′(x,y)=f(α)x²+f(β)xy+f(γ)y² by rational linearity. In real coordinates making Q Euclidean, Q′ is a nonscalar symmetric quadratic form. Diagonalizing it, prescribed values of Q and Q′ uniquely determine both squared coordinates. This gives at most four signed vectors, hence two unoriented directions. The displacement-direction-excess.md result then gives R≥n/2−o(n). This consequence is uniform over these lattice shapes.
+* If the span has dimension one, rescale lengths so that the squared norm is a positive definite primitive integral form Q(x,y)=ax²+bxy+cy². Write Δ=b²−4ac<0. At any odd prime p coprime to 2aΔ where Δ is a quadratic nonresidue, Q(x,y)=0 modulo p forces x=y=0 modulo p, by completing the square. Thus the preceding proof applies to every such prime, with D measured in the rescaled norm. For each **fixed** form Q these primes occupy half the reduced residue classes for the corresponding nontrivial quadratic Dirichlet character, up to finitely many exceptions. The prime number theorem in these progressions gives the same (1/2+o_Q(1))√n lower bound for R log D. Uniformity in a varying discriminant is not asserted.
+
+No intrinsic height bound on an unrestricted set follows here. A sufficiently large rare squared length can be divisible by arbitrarily many inert primes.

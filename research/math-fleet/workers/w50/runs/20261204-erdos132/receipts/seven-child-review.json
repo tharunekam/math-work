@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "open_frontier",
+  "reviewer_role": "Independent mathematical and source reviewer. I did not author or edit the seven-point submission.",
+  "verdict": "pass",
+  "proof_sha256": "c585a407a66dbb8896c9ce0660fbead8a6eabcfbabc918ae588cfc00f92588e8",
+  "proof_git_blob": "0b8b00f0c0427e5c8a8489ec5b4ffcf3a5322cf4",
+  "path": "proofs/erdos-132.R1.H1.R2.H3.R1.H1.lean",
+  "fork_commit": "678fb5ea658e9142910fe880d12d24ea41762d75",
+  "upstream_base": "7426aa3819b95b23ad41b2f08ecc3f65b01fc9a8",
+  "canonical_reduction_blob": "dcb857e7d2bb042f3e41eaedafb8da229c365f13",
+  "target": "OMA.R_erdos_132_R1_H1_R2_H3_R1.H1",
+  "reviewed_at_utc": "2026-12-05T06:45:08Z",
+  "reasons": [
+    "Computed the SHA-256 and Git blob from the full local candidate. Independently fetched the file metadata at the immutable fork commit and confirmed the identical blob. The fork commit changes one proof path.",
+    "Compared the upstream reduction blob at the submission base to its local source. Its H1 quantifies over every seven-site finset of the real Euclidean plane having exactly three realized distances and concludes that at most one length is realized by eight or more unordered pairs. The import on line 1 and the closed OMA.solution declaration match exactly. The theorem introduces only the canonical site set and the two given hypotheses.",
+    "Inspected the final bridge and the proved geometric helper. The helper supplies two rare lengths for the same seven sites under the same distance-count hypothesis. Every length with eight or more pairs lies in the complement of the rare subset inside the three realized lengths, so the complement has size at most one. Certificate tables and geometric reductions are within the Lean file. No external classification is assumed in the target theorem.",
+    "Scanned for explicit proof holes and unsupported axiom or execution commands. Independently queried both completed official-check jobs and compared their decoded output and durable verdicts. Both exited zero on the same proof digest, accepted the exact target with no reported errors, and audited OMA.solution against precisely propext, Classical.choice, and Quot.sound.",
+    "The upstream parent reduction explicitly credits @MisterElmo and acknowledges the computer-assisted seven-point argument, Hopf–Pannwitz and Einhorn–Schoenberg. W50 supplied the Lean proof artifact. This is a formal proof of its seven-point reduction child; sibling H2 and both unrestricted Erdős 132 questions remain outside this verdict. The seven-point geometric case already has a mathematical literature, including Erdős–Fishburn (1996).",
+    "Lean reported routine tactic/linter warnings. Neither official checker reported proof errors. This review audited two actual hosted kernel runs and the source, with no independent local recompilation of the 362 KiB submission."
+  ],
+  "official_receipts": [
+    {
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47489129792/job/145577670366",
+      "exit_status": 0
+    },
+    {
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47489699575/job/145579369258",
+      "exit_status": 0
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

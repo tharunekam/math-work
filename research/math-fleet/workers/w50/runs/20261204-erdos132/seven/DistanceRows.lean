@@ -21,6 +21,7 @@ theorem row_sum (A : Finset Plane) (p : Plane) :
       ring
     _ = _ := by
       simp only [sum_add_distrib, sum_sub_distrib, ← mul_sum, sum_const, nsmul_eq_mul]
+      ring
 
 /-- Equal sums of squared distances put all sites on the circle about
 their centroid. The circle may have radius zero for a singleton. -/
@@ -29,7 +30,9 @@ theorem on_circle_of_constant_rows (A : Finset Plane) (hA : A.Nonempty)
     ∃ C : Sphere Plane, ∀ p ∈ A, p ∈ C := by
   obtain ⟨q,hq⟩ := hA
   let n : ℝ := A.card
-  have hn : 0 < n := by exact_mod_cast (card_pos.mpr (show A.Nonempty from ⟨q,hq⟩))
+  have hn : 0 < n := by
+    change 0 < (A.card : ℝ)
+    exact_mod_cast (card_pos.mpr (show A.Nonempty from ⟨q,hq⟩))
   let c : Plane := WithLp.toLp 2 (fun i : Fin 2 => (∑ z ∈ A, z i) / n)
   have moments (i : Fin 2) : (∑ z ∈ A, z i) = n * c i := by
     change (∑ z ∈ A, z i) = n * ((∑ z ∈ A, z i) / n)
@@ -45,7 +48,8 @@ theorem on_circle_of_constant_rows (A : Finset Plane) (hA : A.Nonempty)
     linear_combination h
   have equal := (mul_eq_zero.mp delta).resolve_left hn.ne'
   unfold sqDist at equal
-  nlinarith [dist_nonneg p c, dist_nonneg q c]
+  exact (sq_eq_sq₀ (show 0 ≤ dist p c from dist_nonneg)
+    (show 0 ≤ dist q c from dist_nonneg)).mp (sub_eq_zero.mp equal)
 
 /-- Two circles containing the same three distinct sites coincide. -/
 theorem circle_eq_of_common_set (A : Finset Plane) (hA : 3 ≤ A.card)

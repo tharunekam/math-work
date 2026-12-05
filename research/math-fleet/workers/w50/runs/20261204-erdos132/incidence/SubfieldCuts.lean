@@ -71,8 +71,10 @@ theorem circle_le_two_of_excluded (B : Finset Plane) (o : Plane) (d : ℝ)
   intro c hc
   by_contra hnot
   simp only [mem_insert,mem_singleton,not_or] at hnot
-  exact exclude a (get ha).1 b (get hb).1 c (get hc).1 hab hnot.1.symm hnot.2.symm
-    (squared_radius_formula o a b c d hab hnot.1.symm hnot.2.symm
+  have hac : a ≠ c := Ne.symm (show c ≠ a from hnot.1)
+  have hbc : b ≠ c := Ne.symm (show c ≠ b from hnot.2)
+  exact exclude a (get ha).1 b (get hb).1 c (get hc).1 hab hac hbc
+    (squared_radius_formula o a b c d hab hac hbc
       (get ha).2 (get hb).2 (get hc).2)
 
 /-- A circle of squared radius outside the internal squared-distance field
