@@ -41,7 +41,10 @@ MODULES = {
     "RamseyPinnedFamily": 1,
     "RamseyTwoPinBound": 2,
     "RamseyPinnedCodegrees": 4,
-    "RamseyCliqueCovariance": 2
+    "RamseyCliqueCovariance": 2,
+    "RamseyMatchingCensus": 3,
+    "RamseyFreeCliqueCovariance": 4,
+    "RamseyLowPinBarrier": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

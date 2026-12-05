@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w16-conditional-census.yml'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyActualConditional.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyPinnedCodegrees.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyLowPinBarrier.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_conditional.py'
 permissions:
   contents: read
@@ -64,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           lean=$(cd formal && "$HOME/.elan/bin/elan" which lean)
-          for mod in BinaryFibers RamseyCriticalRows RamseyOppositeClique BinaryGraphCaps BinaryBent BinaryTripleException RamseySwitchRigidity RamseyLocalWalsh RamseyCliqueLocal RamseyConditionalCovariance RamseyChildCovariance RamseyConditionalTest RamseyCubeWalk RamseyCycleGap RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPairCylinder RamseyCliqueIndependence RamseyPropertyBCensus RamseyCliqueFamily RamseyActualConditional RamseyPinnedCliques RamseyPinnedOpposites RamseyPinnedFamily RamseyTwoPinBound RamseyPinnedCodegrees RamseyCliqueCovariance; do
+          for mod in BinaryFibers RamseyCriticalRows RamseyOppositeClique BinaryGraphCaps BinaryBent BinaryTripleException RamseySwitchRigidity RamseyLocalWalsh RamseyCliqueLocal RamseyConditionalCovariance RamseyChildCovariance RamseyConditionalTest RamseyCubeWalk RamseyCycleGap RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPairCylinder RamseyCliqueIndependence RamseyPropertyBCensus RamseyCliqueFamily RamseyActualConditional RamseyPinnedCliques RamseyPinnedOpposites RamseyPinnedFamily RamseyTwoPinBound RamseyPinnedCodegrees RamseyCliqueCovariance RamseyMatchingCensus RamseyFreeCliqueCovariance RamseyLowPinBarrier; do
             cp "evidence/$PACKET/$mod.lean" build/
           done
           test "$(git -C prerequisite rev-parse HEAD)" = afe518111ea702c7d57beedf2217add50a3b6f80
