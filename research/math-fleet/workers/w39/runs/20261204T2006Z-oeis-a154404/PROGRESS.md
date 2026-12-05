@@ -329,3 +329,6 @@ A positive proportion of either parity (and every fixed progression with a survi
 
 
 Twenty Cassini, period, fiber and resultant declarations and three algebraic split-prime declarations passed in the repaired job 145479658388. Four more declarations, including uniform summability of the true higher-degree Dedekind Euler remainder, passed job 145480318963. Archived sources, logs and artifact identities have independent checks. The remainder still needs the global Euler-product connection to establish the analytic divergence formally.
+
+
+At a fixed-height plateau above 3.11 quadrillion, four different CRT selection orders produced 8,778 distinct target integers. The unique minimum sampled is 3186443884748293 with exactly 7 indexed witnesses. The complete independent finite certificate classifies all 2,137 residuals using 2,088 proper divisors, 42 Fermat witnesses, and 7 recursive Lucas primality certificates. Four fresh nearby residue classes exclude every pilot point and define a follow-up search. No zero was found.
