@@ -1,8 +1,10 @@
 import FormalConjectures.ErdosProblems.«470»
 
+/-! Exact floor partners for the second primitive-weird-number criterion. -/
+
 namespace W92.R2Arithmetic
 
-private theorem openCell (p u x : ℕ) (hp : 0 < p) (hu : u ≤ p) :
+private theorem openCell (p u x : ℕ) (hu : u ≤ p) :
     (∃ j : ℕ, j * p < x ∧ x < j * p + u) ↔ 0 < x % p ∧ x % p < u := by
   constructor
   · rintro ⟨j, hlo, hhi⟩
@@ -20,7 +22,7 @@ private theorem openCell (p u x : ℕ) (hp : 0 < p) (hu : u ≤ p) :
     exact ⟨x / p, by omega, by omega⟩
 
 private theorem complementaryResidues (p t u a b : ℕ)
-    (hp : 0 < p) (ht : 0 < t) (hu : u ≤ p)
+    (hp : 0 < p) (ht : 0 < t)
     (hwidth : t + u = p + 1) (hab : a + b = t * p) :
     t ≤ a % p ↔ 0 < b % p ∧ b % p < u := by
   have ha := Nat.mod_lt a hp
@@ -60,8 +62,8 @@ theorem residueIffOpenMultiple {s u p q : ℕ} (hs : s + u = p) (hp : 0 < p)
     s + 1 ≤ (s * (p + 1) * (q + 1) - (s + 1) * p * q) % p ↔
       ∃ j : ℕ, u * q < j * p ∧ j * p < u * (q + 1) := by
   have hu : u ≤ p := by omega
-  rw [complementaryResidues p (s + 1) u _ (u * (q + 1)) hp (by omega) hu
-        (by omega) (excessComplement hs hab), ← openCell p u _ hp hu]
+  rw [complementaryResidues p (s + 1) u _ (u * (q + 1)) hp (by omega)
+        (by omega) (excessComplement hs hab), ← openCell p u _ hu]
   simp only [Nat.mul_add, Nat.mul_one]
   constructor
   · rintro ⟨j, h₁, h₂⟩
@@ -94,5 +96,42 @@ theorem floorFamilyCutoff {s u p q b r : ℕ} (hs : s + u = p) (hu : 0 < u)
     by_contra! hle
     have hmul := Nat.mul_le_mul_left u hle
     nlinarith only [hmul, hy]
+
+/-- An odd numerator j and even denominator u give an explicit R2 partner.
+Only primality of both entries must be checked separately. -/
+theorem evenFloorPartner {s p u j b : ℕ} (hu : 0 < u) (hs : s + u = p)
+    (hj : j + b = s) (hb : 2 ≤ b) (hwide : (b + 1) * u ≤ j)
+    (heu : u % 2 = 0) (hoj : j % 2 = 1) (hop : p % 2 = 1) :
+    let q := j * p / u
+    let e := s * (p + 1) * (q + 1) - (s + 1) * p * q
+    s + 1 < p ∧ s + 1 < q ∧ p ≠ q ∧ 0 < e ∧ e < q ∧ s + 1 ≤ e % p := by
+  let q := j * p / u
+  let r := j * p % u
+  let e := s * (p + 1) * (q + 1) - (s + 1) * p * q
+  change s + 1 < p ∧ s + 1 < q ∧ p ≠ q ∧ 0 < e ∧ e < q ∧ s + 1 ≤ e % p
+  have hr : r < u := Nat.mod_lt _ hu
+  have hd : u * q + r = j * p := (Nat.add_comm _ _).trans (Nat.mod_add_div _ _)
+  have hodd : (j * p) % 2 = 1 := by rw [Nat.mul_mod, hoj, hop]; decide
+  have hrpos : 0 < r := by
+    by_contra! hrzero
+    have heq : j * p = u * q := by omega
+    rw [heq, Nat.mul_mod, heu] at hodd
+    simp at hodd
+  have hsplit : j * p + b * p = s * p := by rw [← hj]; ring
+  have hline : u * q + (b * p + r) = s * p := by omega
+  have hab := floorFamilyExcess hs hline
+  have he : e = b * p + (s + r) := by dsimp [e]; omega
+  have hsr : s + r < p := by omega
+  have hrem : e % p = s + r := by
+    rw [he, Nat.add_mod]
+    simp [Nat.mod_eq_of_lt hsr]
+  have hq : (b + 1) * p ≤ q := by
+    apply (Nat.le_div_iff_mul_le hu).2
+    calc
+      (b + 1) * p * u = ((b + 1) * u) * p := by ring
+      _ ≤ j * p := Nat.mul_le_mul_right p hwide
+  have htwo : 2 * p ≤ (b + 1) * p := Nat.mul_le_mul_right p (by omega)
+  have hnext : (b + 1) * p = b * p + p := by ring
+  exact ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩
 
 end W92.R2Arithmetic
