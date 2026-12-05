@@ -74,8 +74,8 @@ theorem profile_mass {a d w k : Nat} (shape : Profile w k) (pos : 0<d)
     (fit : a+(w-1)*d<278) : 200*k≤strideMass a d w := by
   apply lower_of_check fit
   rcases shape with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
-  · have cases : d=1 ∨ d=2 ∨ d=3 ∨ d=4 ∨ d=5 ∨ d=6 ∨ d=7 ∨ d=8 ∨ d=9 ∨ d=10 ∨ d=11 ∨ d=12 ∨ d=13 ∨ d=14 ∨ d=15 ∨ d=16 ∨ d=17 := by omega
-    rcases cases with e|e|e|e|e|e|e|e|e|e|e|e|e|e|e|e|e <;> subst d
+  · have possibilities : d=1 ∨ d=2 ∨ d=3 ∨ d=4 ∨ d=5 ∨ d=6 ∨ d=7 ∨ d=8 ∨ d=9 ∨ d=10 ∨ d=11 ∨ d=12 ∨ d=13 ∨ d=14 ∨ d=15 ∨ d=16 ∨ d=17 := by omega
+    rcases possibilities with e|e|e|e|e|e|e|e|e|e|e|e|e|e|e|e|e <;> subst d
     · exact good_17_1
     · exact good_17_2
     · exact good_17_3
@@ -93,8 +93,8 @@ theorem profile_mass {a d w k : Nat} (shape : Profile w k) (pos : 0<d)
     · exact good_17_15
     · exact good_17_16
     · exact good_17_17
-  · have cases : d=1 ∨ d=2 ∨ d=3 ∨ d=4 ∨ d=5 ∨ d=6 ∨ d=7 ∨ d=8 := by omega
-    rcases cases with e|e|e|e|e|e|e|e <;> subst d
+  · have possibilities : d=1 ∨ d=2 ∨ d=3 ∨ d=4 ∨ d=5 ∨ d=6 ∨ d=7 ∨ d=8 := by omega
+    rcases possibilities with e|e|e|e|e|e|e|e <;> subst d
     · exact good_34_1
     · exact good_34_2
     · exact good_34_3
@@ -103,37 +103,37 @@ theorem profile_mass {a d w k : Nat} (shape : Profile w k) (pos : 0<d)
     · exact good_34_6
     · exact good_34_7
     · exact good_34_8
-  · have cases : d=1 ∨ d=2 ∨ d=3 ∨ d=4 ∨ d=5 := by omega
-    rcases cases with e|e|e|e|e <;> subst d
+  · have possibilities : d=1 ∨ d=2 ∨ d=3 ∨ d=4 ∨ d=5 := by omega
+    rcases possibilities with e|e|e|e|e <;> subst d
     · exact good_51_1
     · exact good_51_2
     · exact good_51_3
     · exact good_51_4
     · exact good_51_5
-  · have cases : d=1 ∨ d=2 ∨ d=3 ∨ d=4 := by omega
-    rcases cases with e|e|e|e <;> subst d
+  · have possibilities : d=1 ∨ d=2 ∨ d=3 ∨ d=4 := by omega
+    rcases possibilities with e|e|e|e <;> subst d
     · exact good_62_1
     · exact good_62_2
     · exact good_62_3
     · exact good_62_4
-  · have cases : d=1 ∨ d=2 ∨ d=3 ∨ d=4 := by omega
-    rcases cases with e|e|e|e <;> subst d
+  · have possibilities : d=1 ∨ d=2 ∨ d=3 ∨ d=4 := by omega
+    rcases possibilities with e|e|e|e <;> subst d
     · exact good_69_1
     · exact good_69_2
     · exact good_69_3
     · exact good_69_4
-  · have cases : d=1 ∨ d=2 ∨ d=3 := by omega
-    rcases cases with e|e|e <;> subst d
+  · have possibilities : d=1 ∨ d=2 ∨ d=3 := by omega
+    rcases possibilities with e|e|e <;> subst d
     · exact good_73_1
     · exact good_73_2
     · exact good_73_3
-  · have cases : d=1 ∨ d=2 ∨ d=3 := by omega
-    rcases cases with e|e|e <;> subst d
+  · have possibilities : d=1 ∨ d=2 ∨ d=3 := by omega
+    rcases possibilities with e|e|e <;> subst d
     · exact good_85_1
     · exact good_85_2
     · exact good_85_3
-  · have cases : d=1 ∨ d=2 := by omega
-    rcases cases with e|e <;> subst d
+  · have possibilities : d=1 ∨ d=2 := by omega
+    rcases possibilities with e|e <;> subst d
     · exact good_102_1
     · exact good_102_2
 

@@ -18,11 +18,13 @@ theorem filter_found (xs : List Nat) (f : Nat → Bool) :
     obtain ⟨k,h⟩ := ih
     cases b : f x
     · refine ⟨2*k,?_⟩
-      simp only [List.filter_cons,b,Bool.false_eq_true,reduceIte,subsets,List.mem_append]
-      exact Or.inl (List.mem_map.mpr ⟨(k,xs.filter f),h,rfl⟩)
+      have stored : (2*k,xs.filter f)∈subsets (x::xs) :=
+        List.mem_append.mpr (Or.inl (List.mem_map.mpr ⟨(k,xs.filter f),h,rfl⟩))
+      simpa [List.filter_cons,b] using stored
     · refine ⟨2*k+1,?_⟩
-      simp only [List.filter_cons,b,reduceIte,subsets,List.mem_append]
-      exact Or.inr (List.mem_map.mpr ⟨(k,xs.filter f),h,rfl⟩)
+      have stored : (2*k+1,x::xs.filter f)∈subsets (x::xs) :=
+        List.mem_append.mpr (Or.inr (List.mem_map.mpr ⟨(k,xs.filter f),h,rfl⟩))
+      simpa [List.filter_cons,b] using stored
 
 abbrev obstruction (tag : Nat) (ys : List Nat) : Prop :=
   let a := (tag/2)%69
