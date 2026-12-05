@@ -1,0 +1,86 @@
+name: W114 complete and verify the corrected 47 witness
+on:
+  push:
+    branches: [research/math-fleet/w114]
+    paths:
+      - .github/workflows/w114-complete-forest.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  exact_price_47:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6286562958202d2f90611a1ce2d57b31d999c865
+          path: worker
+          persist-credentials: true
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 493f4f4534d2858494a86709696ef4e9aaa0cfb3
+          path: source
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+      - name: Generate fresh high-precision prices and independently verify all rows
+        env:
+          W114_SOLVER: high47
+        run: |
+          set -euo pipefail
+          mkdir -p output working
+          base="$GITHUB_WORKSPACE/output"
+          file="$GITHUB_WORKSPACE/working/high47.jsonl"
+          saved="worker/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/hosted-evidence/high47.jsonl.gz"
+          echo "cd8d95a910cd02681346c2904a2e40f2c84dc8d3c0a7aefd2e25ea38fe9f2d43  $saved" | sha256sum --strict -c
+          gzip -dc "$saved" > "$file"
+          echo "e54c7ca90dbe92bdf681ca9ff77061f968d7adb88a3eacdd75db7169a12ac2a8  $file" | sha256sum --strict -c
+          cd source/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+          rc=0
+          node numerical/forest.cjs run 47 "$file" 900 > "$base/search.json" 2> "$base/search.stderr" || rc=$?
+          test "$rc" -eq 0 || test "$rc" -eq 2
+          node numerical/forest.cjs verify 47 "$file" > "$base/verified.json" 2> "$base/verify.stderr"
+          gzip -n -6 -c "$file" > "$base/high47-complete.jsonl.gz"
+          python3 - "$base" "$file" <<'PY'
+          import hashlib,json,os,pathlib,sys
+          out=pathlib.Path(sys.argv[1]); f=pathlib.Path(sys.argv[2])
+          s=json.loads((out/"search.json").read_bytes()); v=json.loads((out/"verified.json").read_bytes())
+          for k in ["complete","subroot","verified_records","reachable_records","missing"]:assert s[k]==v[k]
+          assert v["subroot"]==47 and v["complete"] and v["missing"]==0 and v["verified_records"]==369516
+          def digest(p):
+              with p.open("rb") as src: return hashlib.file_digest(src,"sha256").hexdigest()
+          r={"source_commit":"493f4f4534d2858494a86709696ef4e9aaa0cfb3","run":os.environ["GITHUB_RUN_ID"],"solver":"high47","seconds":900,"search":s,"verified":v,
+             "official_lean_verdict":False,"raw_bytes":f.stat().st_size,"raw_sha256":digest(f),"gzip_sha256":digest(out/"high47-complete.jsonl.gz")}
+          (out/"high47-complete.receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+          print(json.dumps(v))
+          PY
+      - name: Preserve the validated compressed JSONL and its full receipt
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          git config user.name 'math-fleet numerical witness'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          out="$GITHUB_WORKSPACE/output"
+          dest=research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/hosted-evidence
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w114
+            git checkout --quiet --detach FETCH_HEAD
+            mkdir -p "$dest"
+            if test -f "$dest/high47-complete.jsonl.gz"; then
+              cmp "$out/high47-complete.jsonl.gz" "$dest/high47-complete.jsonl.gz"
+              exit 0
+            fi
+            cp "$out/high47-complete.jsonl.gz" "$out/high47-complete.receipt.json" "$dest/"
+            git add -- "$dest/high47-complete.jsonl.gz" "$dest/high47-complete.receipt.json"
+            git commit -m 'W114: close and independently replay all 369516 rows of the 47 witness; 1 target sorry'
+            if git push origin HEAD:refs/heads/research/math-fleet/w114; then exit 0; fi
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w114-high47-complete-${{ github.sha }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
