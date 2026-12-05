@@ -57,6 +57,35 @@ Writing $Q_x=A(x)^{-1}\sum_{1\le a\le x,\ a\in A}\delta_{ag}$, summation by part
 
 Choosing $G=b\mathbb Z$, the Bohr compactification, produces one cluster probability for all compact monothetic quotients. Its pushforward on each quotient has the same density bound, since lifting a test function through a continuous surjective homomorphism preserves its Haar $L^2$ norm. The common subnet is independent of the quotient. [Universal property of the Bohr compactification](https://pageperso.lis-lab.fr/jean-paul.gauthier/papers/145.pdf#page=32)
 
+## Differences that are return times
+
+Let $A\subseteq\mathbb N$ be Sidon, let $L=\liminf_{x\to\infty} A(x)\sqrt{\log x/x}>0$, and fix a tail cutoff $R\ge0$. Fix $0\le\alpha<1/2$. For each sufficiently large integer $t$, put
+$$
+ K=\left\lfloor t^{1-2\alpha}/(\log t)^2\right\rfloor,\qquad
+ D_t=\{b-a: a,b\in A,\ R<a<b\le Kt,\ b-a<t\}.
+$$
+Let $T$ preserve a probability measure $\mu$, and let $W$ be measurable with $w=\mu(W)>0$. Write $c_W(d)=\mu(W\cap T^{-d}W)$ and $R_W=\{d\ge1:c_W(d)>0\}$. The following estimates hold uniformly over the systems and sets $W$ with $w\ge t^{-\alpha}$, even when they vary with $t$.
+$$
+ \frac{|D_t\cap R_W|}{tw}
+ \ \ge\ \frac{1}{tw^2}\sum_{d\in D_t}c_W(d)
+ \ \ge\ \frac{L^2}{8}\log(2-2\alpha)-o(1).
+$$
+
+Let $b_j$ count tail marks in $((j-1)t,jt]$, and let $M=\sum_{j\le K}b_j$. The distinct positive differences of these marks give $M=O(\sqrt{Kt})=O(t^{1-\alpha}/\log t)$. For $F(x)=\sqrt{x/\log x}$, put $f_0=0$, $f_j=F(jt)$, and $v_j=f_j-f_{j-1}$. For any $0<c<L$, the tail prefix counts through $jt$ are at least $cf_j$ for all large $t$. Summation by parts against the decreasing increments $v_j$ and Cauchy–Schwarz give $\sum b_j^2\ge c^2\sum v_j^2$. The derivative estimate $v_j\ge tF'(jt)$ for $j\ge2$ gives $\sum v_j^2/t\ge\frac14\log(2-2\alpha)-o(1)$. [Prefix and derivative estimates](MODULAR-DIFFERENCES.md)
+
+In each bin sum the indicators $Y_j=\sum_a \mathbf1_W\circ T^a$ over its tail marks. Then $\int Y_j^2\,d\mu\ge w^2 b_j^2$. On expansion the diagonal contributes $wb_j$, and each pair $a<b$ contributes $2c_W(b-a)$, by invariance under $T^a$. All these positive differences are distinct across all bins and belong to $D_t$. Thus
+$$
+ 2w|D_t\cap R_W|\ \ge\ 2\sum_{d\in D_t}c_W(d)
+ \ \ge\ w^2\sum_j b_j^2-wM .
+$$
+Divide by $tw^2$, use $M/(tw)=O(1/\log t)$, and let $c\uparrow L$. For each fixed $w>0$, the same argument with $K=\lfloor t/(\log t)^2\rfloor$ gives the constant $L^2\log(2)/8$, since $M/(tw)\to0$ for this $w$.
+
+If $S\subseteq\mathbb Z$ has upper Banach density $\delta>0$, there is such a system with $w=\delta$ and $R_W\subseteq S-S$. Choose intervals $I_i$ of lengths tending to infinity along which the density of $S$ tends to $\delta$. In the binary shift let $z=\mathbf1_S$, $(Tx)(k)=x(k+1)$, and $W=\{x:x(0)=1\}$. A weak-* subsequential limit of $|I_i|^{-1}\sum_{r\in I_i}\delta_{T^r z}$ is shift invariant, by the endpoint error $2/|I_i|$, and gives $W$ mass $\delta$. Both $W$ and $W\cap T^{-d}W$ are clopen. A positive limiting mass for the second set therefore requires some $r,r+d\in S$, as asserted. In particular, for $K=\lfloor t/(\log t)^2\rfloor$,
+$$
+ \liminf_{t\to\infty}\frac{|D_t\cap(S-S)|}{t}
+ \ \ge\ \frac{\delta L^2\log 2}{8}.
+$$
+
 ## A sparse Sidon set equidistributed in the Bohr compactification
 
 There is an infinite Sidon set $B\subseteq\mathbb N$ with $B(X)=O(X^{1/3}/\log X)$ having the following three properties.
