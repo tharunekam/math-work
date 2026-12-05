@@ -6,11 +6,12 @@ out=Path(sys.argv[1]);tag=sys.argv[2];indices=list(map(int,sys.argv[3:]))
 h=lambda b:sha256(b).hexdigest()
 root=(out/'roots.json').read_bytes();assert h(root)=='31ddc2388f82da684bd318eb6a72f0dea6234ed5b0713b3db427735db9c6a612'
 roots=json.loads(root)
-form=Path('/workspace/scratch/3a5d334baf73/green17-frontier6/input/inputs/formula.cnf').read_bytes()
+form=Path(os.environ.get('W117_ORIGINAL_FORMULA','/workspace/scratch/3a5d334baf73/green17-frontier6/input/inputs/formula.cnf')).read_bytes()
 assert h(form)=='0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729'
 original=[list(map(int,l.split()[:-1])) for l in form.decode().splitlines()[1:]]
 earlier=[[-171,-204,-230,-249,-255,-262],[-121,-151,-160,-208,-233,-247,-249,-262]]
-base=original+earlier
+bare_original=os.environ.get("W117_BARE_ORIGINAL")=="1"
+base=original if bare_original else original+earlier
 def trace(initial,required):
     values=set(initial); unit=[]
     if not set(required)<=values:
@@ -53,7 +54,12 @@ with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
             item['covered']=[t['id'] for t in transfers]
         items.append(item)
 doc={'selection':'18ce366732505651d1046713bb5ba16184981be8','starting_ledger':'b59ce8acd0a87c324f005538e5e2f1a26857e364','starting_count':1240,'source_sha256':h(form),'roots_sha256':h(root),'optional_preexisting_global_units':{'clause21603':{'lits':earlier[0],'source':'5dec87028016d528cc7bbb5855ff2abfee4be0a8'},'clause21604':{'lits':earlier[1],'source':'b59ce8acd0a87c324f005538e5e2f1a26857e364'}},'entries':items,'covered':sorted(covered),'archive_sha256':h(archive.read_bytes())}
+if bare_original:
+    doc['optional_preexisting_global_units']={}
+    doc['transfer_basis']='exactly the 21602 original CNF rows'
 doc['selection']=os.environ.get('W117_PROPOSAL_COMMIT',doc['selection'])
+doc['starting_ledger']=os.environ.get('W117_BASELINE_COMMIT',doc['starting_ledger'])
+doc['starting_count']=int(os.environ.get('W117_BASELINE_COUNT',doc['starting_count']))
 doc['proposal_path']=os.environ.get('W117_PROPOSAL_PATH','positive-cohorts/proposals-from-1240.json')
 (out/(tag+'.json')).write_text(json.dumps(doc,indent=2)+'\n')
 print(tag,len(covered),sorted(covered),flush=True)
