@@ -27,6 +27,7 @@ theorem target_order (x y : B → C) (hxy : ∀ i, x i≠y i)
   have hb : (0:ℝ)<(Fintype.card B:ℝ) := by exact_mod_cast Fintype.card_pos
   exact_mod_cast mul_left_cancel₀ (show 2*(Fintype.card B:ℝ)≠0 by positivity) he
 
+omit [AddCommGroup B] [Fintype B] [DecidableEq B] [Fintype C] [DecidableEq C] in
 theorem parity_separation (l : C →+ ZMod 2) (hl : Function.Surjective l) (x y : B → C)
     (hop : ∀ χ : AddChar C ℂ, χ≠0 → χ+χ=0 → ∀ i, χ (x i)≠χ (y i)) :
     ∀ i, l (x i)≠l (y i) := by
@@ -79,7 +80,7 @@ theorem signedSupport_ne_univ (x y : B → C) (hxy : ∀ i, x i≠y i)
   have hseparate := parity_separation l hl x y hop
   have ht : ∃ t : B, t≠0 := by
     by_contra! hh
-    letI : Unique B := { default := 0, uniq := hh }
+    let : Unique B := { default := 0, uniq := hh }
     have he : Fintype.card B=1 := Fintype.card_unique
     omega
   obtain ⟨t,ht⟩ := ht

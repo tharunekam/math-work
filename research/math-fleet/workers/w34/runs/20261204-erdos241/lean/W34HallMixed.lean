@@ -41,7 +41,7 @@ theorem amplitude_vanish_of_divisor_of_four_dvd {A : Finset G} (hB3 : IsB3 A)
       by_cases hγ : γ=0
       · exact Or.inl hγ
       · exact Or.inr (ih q hql hq (hqd.trans hd) γ hg hγ)
-    letI : Fact p.Prime := ⟨hp⟩
+    let _ : Fact p.Prime := ⟨hp⟩
     rw [← hab]
     exact amplitude_vanish_of_prime_twist_or_principal hB3 hS hp2 (hpn.trans hd) ha
       (hab.symm ▸ hχ) (hv β hb) (hv (β+β) (by rw [smul_add,hb,zero_add]))

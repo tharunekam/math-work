@@ -359,3 +359,7 @@ The pinned canonical lower-bound proof compiled in 17.014 seconds and its strict
 ## Precise remaining upper bound at 2026-12-05T01:53:33Z
 
 The excluded `ProofSkeleton.lean` now derives the exact upstream `type_of% @Erdos241.erdos_241` from the verified `root_iff_density_limits` equivalence. Its sole explicit `sorry` occurs in `W34RootResearch.cubic_density_limit_le_one`, asserting `W34DensityLimit.LimitsAtMostOne` for arbitrary convergent cubic densities of integer B3 sets on expanding intervals. This file is outside the verified manifest. Erdos241.erdos_241 remains IN_PROGRESS.
+
+## Interval geometry, residue codes and finite classification at 2026-12-05T01:54:28Z
+
+The request covers 789 declarations in 142 modules. It includes the interval arc and cyclic code results, the proposed equivalence with the limsup of the true upstream maximum, and repairs to the last two direct errors in the finite-group classification chain. `RESEARCH_GALOIS_HOLE_SPECTRUM.md` is a written finite-group result. The excluded proof skeleton retains its one open density-limit assertion.

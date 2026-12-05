@@ -63,6 +63,7 @@ theorem label_card (x y : B → C) (hxy : ∀ i, x i ≠ y i) :
 
 def profile (u v : B → Bool) (i : B) : ℤ := sign (u i)+sign (v i)
 
+omit [DecidableEq B] in
 theorem coeff_principal (u v : B → Bool) :
     coeff (profile u v) 0=(totalSign u v:ℂ) := by
   simp [coeff,profile,totalSign]

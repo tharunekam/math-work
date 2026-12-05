@@ -32,6 +32,7 @@ theorem sum_mod (u : (ZMod P)ˣ) (c : ZMod P) (v : Multiset ℕ) :
     rw [ih]
     ring
 
+omit [NeZero P] in
 theorem unit_cancel (u : (ZMod P)ˣ) {a b : ZMod P} (h : (u:ZMod P)*a = (u:ZMod P)*b) :
     a=b := by
   have he := congrArg (fun z : ZMod P => (↑u⁻¹:ZMod P)*z) h

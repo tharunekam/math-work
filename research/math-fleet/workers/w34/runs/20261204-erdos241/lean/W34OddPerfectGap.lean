@@ -28,9 +28,10 @@ theorem signedSupport_ne_univ_of_odd {A : Finset G} (hB3 : IsB3 A)
   have hord : Fintype.card G = A.card*v := factor_order hB3 hS hk
   have hc : A.card.Coprime v := by
     dsimp [v]
-    simp only [Nat.coprime_mul_left_add_right,Nat.coprime_mul_right_add_right,Nat.coprime_one_right]
-  letI : Fintype (torsion G A.card) := Fintype.ofFinite _
-  letI : Fintype (torsion G v) := Fintype.ofFinite _
+    rw [Nat.coprime_mul_left_add_right]
+    exact (Nat.coprime_one_right_iff _).mpr trivial
+  let : Fintype (torsion G A.card) := Fintype.ofFinite _
+  let : Fintype (torsion G v) := Fintype.ofFinite _
   have hsize : Fintype.card (torsion G A.card)=A.card := by
     simpa only [Nat.card_eq_fintype_card] using (factor_cards G hc hord).1
   obtain ⟨f,_,hB,hP⟩ := W34HallTransport.graph_form_of_coprime_order hB3 hS hc hord

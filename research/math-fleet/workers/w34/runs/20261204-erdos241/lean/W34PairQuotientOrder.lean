@@ -17,7 +17,7 @@ theorem power_of_two (x y : B → C) (hxy : ∀ i, x i≠y i)
     ∃ n : ℕ, Fintype.card C=2^n := by
   rcases Nat.eq_two_pow_or_exists_odd_prime_and_dvd (Fintype.card C) with h | ⟨p,hp,hpc,ho⟩
   · exact h
-  · letI : Fact p.Prime := ⟨hp⟩
+  · let : Fact p.Prime := ⟨hp⟩
     obtain ⟨l,hl⟩ := W34PrimeQuotient.exists_surjective_zmod C p hpc
     have hz : (Fintype.card C:ZMod p)=0 := (ZMod.natCast_eq_zero_iff _ _).mpr hpc
     have h2 : (2:ZMod p)≠0 := by

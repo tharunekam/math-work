@@ -36,8 +36,15 @@ theorem exists_graph_of_four_dvd {A : Finset (G × H)} (hB3 : IsB3 A)
   intro b
   have h := fiber_card_of_four_dvd hB3 hS h4 (AddMonoidHom.fst G H)
     (fun z => ⟨(z,0),rfl⟩) (by rw [hm]) b
-  apply Nat.eq_of_mul_eq_mul_left (Fintype.card_pos (α := G))
-  simpa only [Nat.mul_one,hm] using h
+  trans (A.filter (fun p => (AddMonoidHom.fst G H) p = b)).card
+  · apply congrArg Finset.card
+    apply Finset.filter_congr
+    intro p _
+    rfl
+  · apply Nat.eq_of_mul_eq_mul_left (Fintype.card_pos (α := G))
+    calc
+      _ = A.card := h
+      _ = _ := by rw [Nat.mul_one, hm]
 
 theorem graph_form_of_four_dvd {A : Finset G} (hB3 : IsB3 A)
     (hS : signedSupport A=Finset.univ) {u v : ℕ}
