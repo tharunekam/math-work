@@ -1,8 +1,8 @@
-name: Verify the W243 Erdős 64 triangle case proof
+name: Verify the clean-fork W243 Erdős 64 triangle proof
 
 on:
   push:
-    branches: [research/math-fleet/w243]
+    branches: [verification/w243-clean-fork-83dfec44]
     paths:
       - .github/workflows/w243-h1-official.yml
       - research/math-fleet/workers/w243/proofs/Erdos64.erdos_64.R2.H2.R1.H2.R1.H1.lean
@@ -12,13 +12,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: w243-h1-official-${{ github.ref }}
-  cancel-in-progress: true
+  group: w243-h1-clean-fork-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   TARGET: Erdos64.erdos_64.R2.H2.R1.H2.R1.H1
   EXPECTED: OMA.R_Erdos64_erdos_64_R2_H2_R1_H2_R1.H1
-  CANONICAL: d2022c526487f5f695a316acc227076cb122479d
+  CANONICAL: 9657530bc10acca6f694b41e04e16e86dd85b609
   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
   LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
@@ -43,6 +43,42 @@ jobs:
             research/math-fleet/workers/w243/verification
             research/lefttosolve/oeis-a271648/checker
 
+      - name: Capture the public desk and signed queue for this exact proof path
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p public-observations
+          python3 -I - <<'PY'
+          import datetime
+          import json
+          import pathlib
+          import subprocess
+          import urllib.parse
+
+          target = "Erdos64.erdos_64.R2.H2.R1.H2.R1.H1"
+          query = urllib.parse.urlencode({"view":"earliest","paths":"proofs/"+target+".lean"})
+          urls = {"signed-queue":"https://lefttosolve.com/api/queue?"+query,
+                  "public-desk":"https://lefttosolve.com/p/"+target+"/agent.txt"}
+          root = pathlib.Path("public-observations")
+          observations = []
+          for name, url in urls.items():
+              at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              result = subprocess.run(["curl","--silent","--show-error","--location","--max-redirs","2",
+                  "--proto","=https","--connect-timeout","8","--max-time","30","--max-filesize","2097152",
+                  "--output",str(root/(name+".body")),"--write-out","%{http_code}",url],
+                  capture_output=True,text=True)
+              observations.append({"name":name,"url":url,"checked_at":at,"curl_exit":result.returncode,
+                  "http_status":result.stdout.strip(),"diagnostic":result.stderr.strip()})
+          (root/"observations.json").write_text(json.dumps(observations,indent=2)+"\n")
+          PY
+      - name: Preserve the public observations separately from the Lean receipt
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w243-priority-${{ github.sha }}-${{ github.run_attempt }}
+          path: public-observations/
+          retention-days: 30
+
       - name: Identify the immutable source
         id: source
         shell: bash
@@ -54,6 +90,8 @@ jobs:
           import json, os, pathlib, re
           marker = pathlib.Path("evidence", os.environ["WORKER"], "verification/h1-clean-fork.json")
           head = ""
+          if not marker.is_file():
+              raise ValueError("Missing clean-fork commit binding")
           if marker.exists():
               record = json.loads(marker.read_text())
               head = record["head"]
@@ -110,6 +148,7 @@ jobs:
             cp "evidence/$WORKER/$file" "canonical/$file"
           fi
           test "$(git -C canonical hash-object "$file")" = "$worker_blob"
+          printf '%s  %s\n' 9703afa27c41629355ca9aa44e9d2cdf5825e4271a3772daaa80741396799891 "canonical/$file" | sha256sum --check
           sha256sum "canonical/$file" > result/proof.sha256
           printf 'lean_num_threads=1\ncanonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=%s\nproof_blob=%s\n' \
             "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "$FORK_HEAD" "$worker_blob" > result/revisions.txt
@@ -228,7 +267,7 @@ jobs:
 
   retain-receipt:
     needs: verify
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w243'
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/w243-clean-fork-83dfec44'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -298,18 +337,18 @@ jobs:
           pathlib.Path("artifact.json").write_text(json.dumps(provenance, indent=2) + "\n")
           PY
 
-      - name: Check out the W243 lane only
+      - name: Check out the clean validation branch only
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: research/math-fleet/w243
+          ref: verification/w243-clean-fork-83dfec44
           path: lane
           sparse-checkout: research/math-fleet/workers/w243/verification
 
-      - name: Append the original receipt to the public worker branch
+      - name: Append the untouched clean-check archive to the validation branch
         shell: bash
         run: |
           set -euo pipefail
-          branch=research/math-fleet/w243
+          branch=verification/w243-clean-fork-83dfec44
           destination="$WORKER/verification/h1-official-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git -C lane config user.name 'github-actions[bot]'
           git -C lane config user.email '41898282+github-actions[bot]@users.noreply.github.com'
