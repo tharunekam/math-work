@@ -40,17 +40,19 @@ def bit_walk(num, den, width):
     return False
 
 
+ADJACENT = [[tuple(t for t in range(10) if abs(t - d) == edge) for d in range(10)]
+            for edge in range(10)]
+
+
 def reverse_walk(num, den, width):
     q = 10**width - 1
     edges = tuple(map(int, str(num * (q // den)).zfill(width)))[::-1]
-    graph = [{d: tuple(t for t in range(10) if abs(t - d) == edge)
-              for d in range(10)} for edge in edges]
     for first in range(10):
         @lru_cache(None)
         def closes(position, current):
             if position == width:
                 return current == first
-            return any(closes(position + 1, target) for target in graph[position][current])
+            return any(closes(position + 1, target) for target in ADJACENT[edges[position]][current])
         if closes(0, first):
             return True
     return False
