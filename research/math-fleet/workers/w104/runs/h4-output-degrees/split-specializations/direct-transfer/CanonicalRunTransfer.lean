@@ -1,6 +1,5 @@
 import SixFromSlopes
 import FleetResearch.W23.A401119.Subfield
-import FleetResearch.W23.A401119.AbsoluteArtinSchreier
 
 namespace MathFleet.W104.Mersenne
 open MathFleet.W23.A401119 OMA.S_oeis_a401119 A401119.FoldedMersenne
