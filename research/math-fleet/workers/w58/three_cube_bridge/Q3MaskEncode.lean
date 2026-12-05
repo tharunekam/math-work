@@ -24,11 +24,11 @@ theorem realizes_frameMask (H : SimpleGraph (Cube n)) (s : Frame n) :
     (w = stepWord (low e) (axis e) ∧ stepWord w i = low e) at hends
   have ha : firstAt H s (low e) (axis e) ↔ firstAt H s w i := by
     rcases hends with ⟨hw, he⟩ | ⟨hw, he⟩
-    · change H.Adj _ _ ↔ H.Adj (label s w) (label s (stepWord w i))
-      rw [he, hw]
-    · change H.Adj _ _ ↔ H.Adj (label s w) (label s (stepWord w i))
-      rw [he, hw]
-      exact ⟨fun h => h.symm, fun h => h.symm⟩
+    · exact (congrArg₂ (fun a b : Fin 8 => H.Adj (label s a) (label s b))
+        hw.symm he.symm).to_iff
+    · have same := (congrArg₂ (fun a b : Fin 8 => H.Adj (label s a) (label s b))
+        he.symm hw.symm).to_iff
+      exact same.trans ⟨fun h => h.symm, fun h => h.symm⟩
   change edgeBit (encode _).val e.val = _
   rw [decode]
   simp [ha]

@@ -64,7 +64,12 @@ theorem transverse_state (H : SimpleGraph (Cube n)) (s : Frame n) (g : Fin 4096)
       (toggle {s.2 (p j)} (toggle {s.2 (p 0)} (label s w))) then 1 else 0) = _
   unfold Realizes at hg
   simp only [← label_step, maskState, hg, firstAt]
-  simp only [step_interchange w (p j) (p 0)]
+  exact congrArg (fun z : Fin 8 =>
+    4 * (if H.Adj (label s (stepWord w (p j))) (label s z) then (1 : ℕ) else 0) +
+      2 * (if H.Adj (label s w) (label s (stepWord w (p j))) then 1 else 0) +
+      (if H.Adj (label s (stepWord w (p 0)))
+        (label s (stepWord (stepWord w (p 0)) (p j))) then 1 else 0))
+    (step_interchange w (p 0) (p j))
 
 /-- The twelve source positions of the integer certificate now evaluate to
 actual edge and face statistics of the original graph. -/
