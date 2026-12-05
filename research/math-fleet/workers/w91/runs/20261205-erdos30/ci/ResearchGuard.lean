@@ -1,3 +1,4 @@
+import PrimeSieveProfile
 import PrimorialSieveGrowth
 import CyclicCoverSieve
 import PrimitiveExceptionalTraces
@@ -333,3 +334,6 @@ import CyclicBoundary
 #print axioms W91.PrimorialSieveGrowth.product_growth
 #print axioms W91.PrimorialSieveGrowth.high_prime_factor_product
 #print axioms W91.PrimorialSieveGrowth.quadratic_order_growth
+#print axioms W91.PrimeSieveProfile.partition_primes
+#print axioms W91.PrimeSieveProfile.tail_reciprocal_le
+#print axioms W91.PrimeSieveProfile.core_density_lower

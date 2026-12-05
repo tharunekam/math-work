@@ -1,3 +1,4 @@
+import FiveMarkSharpness
 import CertifiedExactRulers
 import BosePrimitiveCycle
 import BoseQuarticConstruction
@@ -297,3 +298,5 @@ import CyclicBoundary
 #print axioms W91.CertifiedExactRulers.rulerThirteen_spec
 #print axioms W91.CertifiedExactRulers.eleven_le_h_ninety_three
 #print axioms W91.CertifiedExactRulers.thirteen_le_h_one_hundred_eighteen
+#print axioms W91.FiveMarkSharpness.h_eleven_eq_four
+#print axioms W91.FiveMarkSharpness.no_uniform_five_site_gain

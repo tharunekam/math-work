@@ -1,0 +1,12 @@
+import BosePrimitiveCycle
+import BoseQuarticCriterion
+import BoseQuarticConstruction
+import BoseChosenGenerator
+
+#print axioms W91.BosePrimitiveCycle.primitive_cycle_binomial
+#print axioms W91.BosePrimitiveCycle.primitive_phase
+#print axioms W91.BosePrimitiveCycle.primitive_direction
+#print axioms W91.BoseQuarticCriterion.interval_of_critical_coefficient
+#print axioms W91.BoseQuarticConstruction.interval_of_nonexceptional_quartic
+#print axioms W91.BoseChosenGenerator.exists_phase_equiv
+#print axioms W91.BoseChosenGenerator.interval_of_primitive_point
