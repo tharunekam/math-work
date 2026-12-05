@@ -1,0 +1,102 @@
+name: W147 prime towers and cubic Euler factors
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - '.github/workflows/w147-towers-cubic.yml'
+      - 'research/math-fleet/workers/w147/sha-towers/PrimaryTower.lean'
+      - 'research/math-fleet/workers/w147/sha-towers/GlobalPrimary.lean'
+      - 'research/math-fleet/workers/w147/continuation/*.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w147-primary-cubic
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          sparse-checkout: |
+            research/math-fleet/workers/w147/continuation
+            research/math-fleet/workers/w147/sha-layers
+            research/math-fleet/workers/w147/sha-towers
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Compile both field lemmas and the prime-primary criterion
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results formal/BSDResearch
+          git -C worker rev-parse HEAD > results/worker
+          git -C formal rev-parse HEAD > results/formal
+          root=worker/research/math-fleet/workers/w147
+          cp "$root"/continuation/*.lean "$root"/sha-layers/Finite*.lean "$root"/sha-towers/{PrimaryTower,GlobalPrimary}.lean formal/BSDResearch/
+          sha256sum formal/BSDResearch/*.lean > results/sources.sha256
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version
+          lake exe cache get Mathlib.Algebra.Polynomial.SpecificDegree Mathlib.FieldTheory.Minpoly.Field Mathlib.FieldTheory.Minpoly.Finite Mathlib.Tactic.Ring Mathlib.Order.KonigLemma Mathlib.Algebra.Group.Basic Mathlib.Data.Set.Finite.Lattice Mathlib.Data.Nat.Factorization.Induction Mathlib.Data.Nat.Factorization.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib
+          test "$(cat ../results/mathlib)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env bash <<'LEAN_CHECK'
+          set -uo pipefail
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          run() {
+            lean -j1 -o "BSDResearch/$1.olean" "BSDResearch/$1.lean" 2>&1 | tee "../results/$1.log"
+            local result=${PIPESTATUS[0]}
+            echo "$result" > "../results/$1.exit"
+            return "$result"
+          }
+          status=0
+          run CubicFieldObstruction || status=1
+          run CubicEulerFactors || status=1
+          if run FiniteTorsionLayers; then
+            run FinitePrimeKernels || status=1
+            run PrimaryTower || status=1
+            if test -e BSDResearch/FinitePrimeKernels.olean && test -e BSDResearch/PrimaryTower.olean; then
+              run GlobalPrimary || status=1
+            else
+              status=1
+            fi
+          else
+            status=1
+          fi
+          exit "$status"
+          LEAN_CHECK
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {
+              'CubicFieldObstruction': ['degree_le_of_irreducible_root', 'cubic_root_in_quadratic_gives_base_root'],
+              'CubicEulerFactors': ['CubicBaseChange.'+k for k in ['goodFactor_from_roots','degree_two_factor','degree_three_factor','third_root_twist']],
+              'FiniteTorsionLayers': ['finite_killed_mul','finite_killed_pow'],
+              'FinitePrimeKernels': ['finite_killed_of_prime_kernels','finite_iff_uniform_annihilator'],
+              'PrimaryTower': ['power_kernel_stabilizes','exists_compatible_power_tower','unbounded_iff_compatible_power_tower','finite_primary_iff_no_compatible_power_tower'],
+              'GlobalPrimary': ['finite_iff_finite_prime_support_and_no_tower'],
+          }
+          permitted = {'propext','Classical.choice','Quot.sound'}
+          for module, names in expected.items():
+              out = Path('../results', module + '.log').read_text()
+              for n in names:
+                  prefix = "'" + 'BSDResearch.' + n + "'"
+                  m = re.search(re.escape(prefix) + r" depends on axioms: \[([^\]]*)\]", out, re.S)
+                  trivial = prefix + " does not depend on any axioms" in out
+                  assert trivial or (m and {w.strip() for w in m[1].split(',')} <= permitted), (module,n)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-towers-cubic-${{ github.run_id }}
+          path: results
