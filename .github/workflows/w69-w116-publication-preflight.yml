@@ -1,0 +1,32 @@
+name: W69 W116 publication path census
+on:
+  push:
+    branches: [verification/w69-w116-publication-preflight]
+    paths:
+      - verification/w69-w116/**
+      - .github/workflows/w69-w116-publication-preflight.yml
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 84
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            verification/w69-w116
+      - name: Read all competing batch file lists and refresh identities
+        run: python3 verification/w69-w116/census.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Preserve path census and resumable file cache
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-publication-path-census
+          path: preflight-output/
+          if-no-files-found: error
