@@ -3,8 +3,7 @@ on:
   push:
     branches: ['research/math-fleet/w117-analytic']
     paths:
-      - '.github/workflows/w117-analytic.yml'
-      - 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/*.lean'
+      - 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/verify-selection.json'
 permissions:
   contents: read
 jobs:
@@ -77,7 +76,7 @@ jobs:
           lean -o OMAReductions/R_Green14_W_3_17_R1_H1_R1.olean OMAReductions/R_Green14_W_3_17_R1_H1_R1.lean
           /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -o H4Density.olean H4Density.lean 2>&1 | tee "$basedir/results/bridge.log"
           sha256sum Dyadic.lean Dyadic.olean H4Density.lean H4Density.olean | tee "$basedir/results/hashes.txt"
-      - name: Check both finite progression certificates and their red counts
+      - name: Verify both local covers and the original H4 twenty-red restriction
         if: ${{ !cancelled() }}
         shell: bash
         run: |
@@ -86,8 +85,10 @@ jobs:
           code="$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic"
           cd formal
           export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
-          cp "$code"/{PackedCover,Flat73Base,FourBlocks,Flat85Base,TwoRows,Local73,Local85}.lean .
+          cp "$code"/{PackedCover,Flat73Base,FourBlocks,Flat85Base,TwoRows,SixBand,Bands,WeightData,WeightCover,Twenty,ListToCards,H4Twenty,Local73,Local85}.lean .
           python3 -I "$code/generate_coords.py"
+          python3 -I "$code/generate_weights.py"
+          python3 -I "$code/check_cover20.py" | tee "$basedir/results/cover-20.txt"
           python3 -I "$code/check_rows.py" | tee "$basedir/results/cover-73.txt"
           python3 -I "$code/check_two_rows.py" | tee "$basedir/results/cover-85.txt"
           check() {
@@ -101,6 +102,14 @@ jobs:
             for first in $(seq 0 16); do check "Flat${size}Part${first}"; done
             if [[ "$size" == 73 ]]; then check FourBlocks; else check TwoRows; fi
           done
+          check SixBand
+          check Bands
+          check WeightData
+          for part in $(seq 0 17); do check "WeightPart$part"; done
+          check WeightCover
+          check Twenty
+          check ListToCards
+          check H4Twenty
           check Local73
           check Local85
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
