@@ -57,10 +57,11 @@ theorem pair_product (x f g : I → ℝ) :
   intro k _
   ring
 
-theorem slice_le (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i)
-    (total : ∀ {i j}, i≠j → r i j ∨ r j i) (x : I → ℝ)
-    (nn : ∀ j, 0 ≤ x j) (mass : ∑ j, x j = 1) (i : I) :
-    slice (entries r) x i ≤ 2*x i*outMass r x i+(1-x i-outMass r x i)^2+
+theorem slice_le_of_cap (A : I → I → I → ℝ) (r : I → I → Prop) (x : I → ℝ)
+    (nn : ∀ j, 0 ≤ x j) (mass : ∑ j, x j = 1) (i : I)
+    (hcap : ∀ j k, A i j k ≤ (1-flag (i=j))*(1-flag (i=k))-
+      flag (r i j)*flag (r i k)+flag (i=j)*flag (r i k)+flag (r i j)*flag (i=k)) :
+    slice A x i ≤ 2*x i*outMass r x i+(1-x i-outMass r x i)^2+
       2*outMass r x i*(1-x i-outMass r x i) := by
   classical
   let u (j : I) := flag (i=j)
@@ -73,17 +74,24 @@ theorem slice_le (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i)
     simp only [mul_sub,mul_one,Finset.sum_sub_distrib,mass]
     rw [show (∑ j, x j*u j) = x i from a]
   calc
-    slice (entries r) x i ≤ pairScore x (fun j k => v j*v k-o j*o k+u j*o k+o j*u k) := by
+    slice A x i ≤ pairScore x (fun j k => v j*v k-o j*o k+u j*o k+o j*u k) := by
       apply Finset.sum_le_sum
       intro j _
       apply Finset.sum_le_sum
       intro k _
-      exact mul_le_mul_of_nonneg_left (cap_entry r asym total i j k) (mul_nonneg (nn j) (nn k))
+      exact mul_le_mul_of_nonneg_left (hcap j k) (mul_nonneg (nn j) (nn k))
     _ = massOf x v*massOf x v-massOf x o*massOf x o+
         massOf x u*massOf x o+massOf x o*massOf x u := by
       rw [← pair_product,← pair_product,← pair_product,← pair_product]
       simp only [pairScore,mul_sub,mul_add,Finset.sum_sub_distrib,Finset.sum_add_distrib]
     _ = _ := by rw [a,b,c]; ring
+
+theorem slice_le (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i)
+    (total : ∀ {i j}, i≠j → r i j ∨ r j i) (x : I → ℝ)
+    (nn : ∀ j, 0 ≤ x j) (mass : ∑ j, x j = 1) (i : I) :
+    slice (entries r) x i ≤ 2*x i*outMass r x i+(1-x i-outMass r x i)^2+
+      2*outMass r x i*(1-x i-outMass r x i) :=
+  slice_le_of_cap (entries r) r x nn mass i (cap_entry r asym total i)
 
 theorem out_le (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i)
     (x : I → ℝ) (nn : ∀ j, 0 ≤ x j) (mass : ∑ j, x j = 1) (i : I) :

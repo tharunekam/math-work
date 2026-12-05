@@ -1,0 +1,75 @@
+name: W67 complete near-extremal source partitions
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: ['research/math-fleet/workers/w67/near-intermediate-ci/request.json']
+permissions:
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w67/near-intermediate-ci
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/near-intermediate-ci
+      - name: Check both production source archives and the seven-vertex fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          for stage in 12-133 14-219; do
+            python3 "$PACKET/run.py" --config "$PACKET/request.json" --stage "$stage" --shard 0 --shards 24 --out "smoke/input-$stage" --input-check
+          done
+          for shard in 0 1; do
+            python3 "$PACKET/run.py" --config "$PACKET/request.json" --stage 7-23 --shard "$shard" --shards 2 --out "smoke/parts/$shard"
+          done
+          python3 "$PACKET/combine.py" --stage 7-23 --in smoke/parts --shards 2 --out smoke/combined
+          python3 "$PACKET/check_fixture.py"
+  enumerate:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        stage: ['12-133', '14-219']
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/near-intermediate-ci
+      - run: python3 "$PACKET/run.py" --config "$PACKET/request.json" --stage '${{ matrix.stage }}' --shard '${{ matrix.shard }}' --shards 24 --out result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: near-${{ matrix.stage }}-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result
+          if-no-files-found: error
+          compression-level: 0
+  combine:
+    needs: enumerate
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        stage: ['12-133', '14-219']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/near-intermediate-ci
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: near-${{ matrix.stage }}-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: parts
+      - run: python3 "$PACKET/combine.py" --stage '${{ matrix.stage }}' --in parts --shards 24 --out combined
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: near-combined-${{ matrix.stage }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: combined
+          if-no-files-found: error
+          compression-level: 0
