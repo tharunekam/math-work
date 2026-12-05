@@ -1,4 +1,5 @@
 """Independent standard-library check of the exact one-orbit exclusion, including every witness."""
+import argparse
 import hashlib
 import json
 from functools import cache
@@ -6,12 +7,44 @@ from itertools import combinations, product
 from pathlib import Path
 
 root=Path(__file__).resolve().parent
-frozen=root/'guarded-185-five.json'
-certificate=root/'exact-one-host-185.json'
-five=json.loads(frozen.read_text())
-base=json.loads((root/five['base']).read_text())
+cli=argparse.ArgumentParser(description=__doc__)
+cli.add_argument('--frozen',type=Path,default=root/'guarded-185-five.json')
+cli.add_argument('--certificate',type=Path,default=root/'exact-one-host-185.json')
+args=cli.parse_args()
+frozen=args.frozen
+certificate=args.certificate
+prefix=json.loads(frozen.read_text())
 proof=json.loads(certificate.read_text())
-assert hashlib.sha256(frozen.read_bytes()).hexdigest()==proof['frozen_sha256']
+frozen_digest=hashlib.sha256(frozen.read_bytes()).hexdigest()
+def digest(value):
+    raw=json.dumps(value,sort_keys=True,separators=(',',':')).encode()
+    return hashlib.sha256(raw).hexdigest()
+if 'sample_index' in proof:
+    sample=proof['sample_index']
+    assert prefix['sample_index']==sample and prefix['hosts']==proof['input_hosts']
+    assert proof['input_host_sha256']==digest(prefix['hosts'])
+    assert proof['enumeration_exhausted'] and not proof['survivors']
+    expected=proof['signed_placements_checked']
+    assert expected==proof['signed_placements'] and proof['frozen_assignment_excluded_by_this_orbit']
+    case=json.loads((root/'rigid-bose-screen.json').read_text())['survivors'][sample]
+    assert digest(case)==proof['sample_sha256']==prefix['sample_sha256']
+    i=case['infinity']
+    labels={a:b for b,a in enumerate(k for k in range(10) if k!=i)}
+    spec=[]
+    for f in (root/'k10-factorizations.txt').read_text().splitlines()[case['factorization']].split():
+        matching=[(int(f[j]),int(f[j+1])) for j in range(0,len(f),2)]
+        target,=[a if a!=i else b for a,b in matching if i in (a,b)]
+        spec.extend([labels[a],labels[b],labels[target]] for a,b in matching if i not in (a,b))
+    assert spec==case['specification']
+    K=case['rows'];p=case['phases']
+    seeds=[[K[a]+[p[a]],K[b]+[p[b]],K[c]+[(p[c]+1)%3]] for a,b,c in spec]
+    conclusion='The frozen '+str(len(prefix['hosts']))+'-host assignment cannot extend to a uniform 27-point plane geometry.'
+else:
+    sample=185
+    expected=proof['visited']
+    seeds=json.loads((root/prefix['base']).read_text())['long_orbit_seeds']
+    assert frozen_digest==proof['frozen_sha256']
+    conclusion='The frozen five-host assignment cannot extend to a uniform 27-point plane geometry.'
 
 def small_table(size):
     def ternary(a,b):
@@ -48,7 +81,7 @@ def signed_table(D,G1,G2,shorts,v,a,sa,sv):
     return D
 initial={1:0,2:0}
 Gs=[];holes=[]
-for coords in base['long_orbit_seeds']:
+for coords in seeds:
     x,y,z=map(enc,coords)
     defect=add(add(x,y),z)
     h=proj(defect)
@@ -60,7 +93,7 @@ assert len(set().union(*Gs))==144
 old_ns=set().union(*Gs)
 old_short={1}
 fixed=set()
-for rec in five['hosts']:
+for rec in prefix['hosts']:
     i=rec['orbit'];fixed.add(i)
     v=enc(rec['vertex_v']);a=enc(rec['vertex_a'])
     H,G1,G2,shorts=model(Gs[i],holes[i],v,a)
@@ -125,11 +158,11 @@ for vi,ai,sa,sv,stage,status,w in proof['witnesses']:
     assert len(xs)==28
     triangle_count+=1
     longest=max(longest,len(xs)-3)
-assert not todo and triangle_count==signed_count==proof['visited']
-print(json.dumps({'specimen':185,'frozen':frozen.name,'frozen_sha256':proof['frozen_sha256'],
+assert not todo and triangle_count==signed_count==expected
+print(json.dumps({'specimen':sample,'frozen':frozen.name,'frozen_sha256':frozen_digest,
     'certificate_sha256':hashlib.sha256(certificate.read_bytes()).hexdigest(),
     'selected_unassigned_orbit_zero_based':selected,'unassigned_orbits_compared':len(counts),
     'projective_three_spaces_per_support':121,'unsigned_models_after_frozen_constraints':counts[selected],
     'signed_models_exhausted':triangle_count,'explicit_28_point_witnesses_replayed':triangle_count,
     'joins_per_replayed_witness':longest,'surviving_placements':0,
-    'conclusion':'The frozen five-host assignment cannot extend to a uniform 27-point plane geometry.'},indent=2))
+    'conclusion':conclusion},indent=2))
