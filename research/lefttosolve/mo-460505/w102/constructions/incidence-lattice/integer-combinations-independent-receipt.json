@@ -1,0 +1,104 @@
+{
+  "catalogue_git_blob": "5ef40b2fcd50d12856f7ec68df99b7134bb1e2ce",
+  "full_witness_and_executable_commit": "4c5669ac6c2165494b9b54bd08d2c22bb0beda10",
+  "integer_witness_blob": "de908875ad4e1d1d8bd0010d3638a8849fe4de3d",
+  "standard_library_replay_blob": "acd9b834590a3bdb2daa44faedefb582ed9494cb",
+  "integers": {
+    "command": "python verify_integer_combinations.py rigid-bose-screen.json",
+    "exit_status": 0,
+    "stdout": "{\"coefficients_per_design\": 3159, \"conclusion\": \"The local incidence lattices all contain 3e0 and ej-e0 for 1<=j<=26.\", \"distinct_local_designs\": 6, \"integer_matrix_entries_checked\": 8019, \"samples\": [211, 219, 248, 249, 257, 291, 293, 294, 296, 302, 323]}\n",
+    "stderr": "",
+    "details": "The six 117-by-27 coefficient matrices are explicit integer data. The checker reconstructs all 117 ordered block columns and verifies A*T=Y pointwise in every sample. The column sums of A are all three. These two facts yield the exact local lattice.",
+    "witness_sha256": "0738263b98f8cd2661f0f204472e77ec97a291e8f1ea5a9a3635f676f7f8f57c",
+    "checker_sha256": "00b8212734f878702aa78abd7b19aa075b695155fb913b9d56bde5df8a9f2653"
+  },
+  "original_reproductions": {
+    "source_commit": "a6de1867dbfea039e3c867dbd5a006ce5a14b32c",
+    "hermite_normal_form": {
+      "command": "python check_incidence_lattice.py rigid-bose-screen.json",
+      "exit_status": 0,
+      "exact_published_output": true,
+      "stdout_sha256": "351397fb18a2512b80e845e5b538b0811213d9531cbc6cd787940ff36dca778e"
+    },
+    "minors": {
+      "command": "python check_minors.py rigid-bose-screen.json",
+      "exit_status": 0,
+      "exact_published_output": true,
+      "stdout_sha256": "b827470931e82498a8f4d54ce486228f69c76445955cc66a7d0c463a019d12f3"
+    }
+  },
+  "independent_observations": {
+    "local_blocks_from_rooted_one_factorization": {
+      "factorizations_blob": "f9b1dadfe373c8fd647d8b585bf8b5641dfd642f",
+      "factorization": 393,
+      "blocks": 117,
+      "covered_unordered_pairs": 351
+    },
+    "minor_check": "Modular Gaussian elimination at primes 1009, 1013, and 1019. The product is greater than twice the Hadamard bound 3^(27/2), so matching residues determine each verified signed determinant exactly.",
+    "minor_values": {
+      "211": [
+        -6,
+        33
+      ],
+      "219": [
+        -6,
+        33
+      ],
+      "248": [
+        -6,
+        63
+      ],
+      "249": [
+        -6,
+        63
+      ],
+      "257": [
+        93,
+        -33
+      ],
+      "291": [
+        -3
+      ],
+      "293": [
+        -3
+      ],
+      "294": [
+        -3
+      ],
+      "296": [
+        -3
+      ],
+      "302": [
+        -15,
+        36
+      ],
+      "323": [
+        36,
+        -33
+      ]
+    },
+    "ternary_rank_of_root_differences": 7,
+    "in_every_sample": true
+  },
+  "scope": "Local integer generators for six specified designs represented by eleven samples. The eleven full 2187-point translated partial systems attain the requisite lattice by connectivity. The unrestricted existence problem remains open.",
+  "numeric_lean_status": "The complete six-design numerical instance was not established in Lean. Dense and packed literal runs on the shared local machine terminated with exit 137 before producing a completed axiom audit.",
+  "generic_lean_lemma": {
+    "theorem": "IncidenceSpanReflection.check_sound",
+    "scope": "If the computed check is true for a supplied integer coefficient matrix and its incidence rows match the block list, every one of the 27 target columns belongs to the integer span of the original block vectors.",
+    "source_commit": "b2143f2d07a9683eedb236a5e95e8e503d607a54",
+    "source_file": "IncidenceSpanReflection.lean",
+    "source_git_blob": "3b90eca4617f1c9351be1726f1b75dda04aadeb0",
+    "source_sha256": "07a96bbbf743c7afad4ee69bd6751bb2709892d1b3f2dcdde8dbefe117e77c95",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "command": "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -j 1 -o IncidenceSpanReflection.olean IncidenceSpanReflection.lean",
+    "exit_status": 0,
+    "stdout": "'IncidenceSpanReflection.check_sound' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "custom_axioms": 0,
+    "placeholders": 0
+  }
+}
