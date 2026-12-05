@@ -1,0 +1,39 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "PredecessorRosters12": {
+      "source_blob": "0588e5e65b360239014b18f93ee9eecfbe4455e8",
+      "source_sha256": "6be8381a3f74659fda2a4c8423f39114111841a01c446e76ea4c8fdfd40f7df8",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/PredecessorRosters12.olean",
+        "FleetHelpers/PredecessorRosters12.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 6.019,
+      "user_cpu_s": 2.409961,
+      "system_cpu_s": 0.11320699999999999,
+      "peak_rss_kib": 672892,
+      "olean_sha256": "cd7586f65a4d48c849c3fb0ecfb0f2b847350c249e37232fc23f672ff0b82d85"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-PredecessorRosters12.lean"
+    ],
+    "source": "import FleetHelpers.PredecessorRosters12\n#print axioms FleetHelpers.PredecessorRosters12.upper_in_all\n#print axioms FleetHelpers.PredecessorRosters12.lengths\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.PredecessorRosters12.upper_in_all' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.PredecessorRosters12.lengths' does not depend on any axioms\n"
+  }
+}
