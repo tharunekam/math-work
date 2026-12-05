@@ -9,6 +9,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/RankOneLens.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/DiametralFlanks.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/FiveOuterFan.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/OuterFanCharge.lean
 permissions:
   contents: read
 concurrency:
@@ -82,7 +83,7 @@ jobs:
           prior_status=("${PIPESTATUS[@]}")
           failed=0
           if (( prior_status[0] != 0 || prior_status[1] != 0 )); then failed=1; fi
-          for module in vesztergombi/RankOneMiddle vesztergombi/RankOneLens vesztergombi/DiametralFlanks vesztergombi/FiveOuterFan; do
+          for module in vesztergombi/RankOneMiddle vesztergombi/RankOneLens vesztergombi/DiametralFlanks vesztergombi/FiveOuterFan vesztergombi/OuterFanCharge; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
