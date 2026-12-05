@@ -1,0 +1,11 @@
+# Minimum number of earlier red points for a direct consecutive obstruction
+
+Eight red points suffice to force all seventeen immediately following consecutive positions blue by red-three exclusions alone. Seven do not suffice, even if the condition that the red points are themselves progression-free is removed. This counts direct completions from two given red points. It does not bound multi-step unit propagation or obstructions for a progression of arbitrary step.
+
+Translate the last selected red point to 0 and write the earlier red coordinates as negative distances. The finite set of distances A contains 0. A future cell t is forced blue by one pair exactly when t=a-2b for distinct distances a,b in A. A single unordered pair can represent at most one positive t. Six earlier red points supply at most 15 pairs, fewer than 17.
+
+Suppose A has seven elements and supplies t=1 through t=17. Form a graph on those elements, joining x<y when 1≤y-2x≤17. The graph needs at least 17 edges. If the largest distance M is greater than 51, the vertices 0 and M are nonadjacent and have no common neighbor. Indeed a neighbor x of 0 is at most 17. If x were also adjacent to M, then M≤2x+17≤51. The five interior vertices therefore supply at most five edges to the two extrema, as well as at most ten edges among themselves. This yields at most 15 edges, a contradiction. Thus M≤51.
+
+The remaining exact enumeration chooses six increasing positive distances at most 51, with 0 included. Whenever the current k distances leave m additional distances to be selected, at most mk+m(m-1)/2 new positive targets can arise. The program prunes only when that number is smaller than the number of as-yet unrepresented members of 1 through 17. It checks 453,104 recursively reached nodes and returns no seven-distance solution, without imposing a red-progression restriction. The explicit eight-distance set [0,1,3,4,12,13,16,17] covers every required t and has no three-term progression. It gives the sharp 35-cell template [0,1,4,5,13,14,16,17] recorded in frontiers.json.
+
+The same enumerator finds exactly fourteen eight-distance progression-free solutions when the maximum distance is at most 40. The original-coloring and single-deletion witnesses for those fourteen are recorded separately. Run `node minimum-direct-rank.js` to reproduce both finite counts.
