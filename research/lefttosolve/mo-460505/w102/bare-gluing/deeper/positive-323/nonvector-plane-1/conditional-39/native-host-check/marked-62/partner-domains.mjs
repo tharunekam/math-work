@@ -1,5 +1,5 @@
 // Necessary constraints on a 27-point marked plane given the complete signed mask.
-export function engine(root, physical, implications, model, mask) {
+export function engine(root, physical, implications, model, mask, {periods: usePeriods = false, partition = false} = {}) {
   const n = 2187;
   const add = new Int16Array(n * n), neg = new Int16Array(n), rep = new Int16Array(n);
   for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
@@ -32,7 +32,7 @@ export function engine(root, physical, implications, model, mask) {
   const live = physical.records.filter(r => r.terminal === null);
   const cascade = new Map(live.map(r => [r.point, [...new Set([...r.points, ...(implications[r.point] || [])])]]));
   const original = [...new Set([...base, ...live.map(r => r.point)])].sort((a,b) => a-b);
-  function check(optional, allowed, append = []) {
+  function check(optional, allowed, append = [], assumptions = []) {
     const state = signed.slice();
     const inside = new Uint8Array(n), points = [];
     let terminal;
@@ -51,7 +51,15 @@ export function engine(root, physical, implications, model, mask) {
       }
       return true;
     }
-    let changed = true, passes = 0, partnerDeletions = 0;
+    function enforce(d,t) {
+      if (!legal(d,t)) {terminal=['incompatible-orbit',d,t];return false;}
+      let fresh=false;
+      for(const a of [d,rep[plus(d,t)],rep[minus(d,t)]]) if(state[a]<0) {state[a]=t;fresh=true;}
+      return fresh;
+    }
+    for(const [d,t] of assumptions) if(!terminal) enforce(d,t);
+    let changed = true, passes = 0, partnerDeletions = 0, best = null;
+    const periods=new Set();
     while (changed && !terminal) {
       passes++; changed = false;
       const oldCount = points.length;
@@ -109,6 +117,49 @@ export function engine(root, physical, implications, model, mask) {
         }
       }
       if (terminal) break;
+      if(usePeriods) {
+      const activeNonshort=new Uint8Array(nonshort);
+      for(let d=1;d<n;d++)if(state[d]>0){activeNonshort[d]=1;activeNonshort[rep[state[d]]]=1;}
+      const overlaps=new Map();
+      for(let i=1;i<points.length&&!terminal;i++)for(let j=0;j<i;j++){
+        const a=points[i],b=points[j],difference=minus(a,b),d=rep[difference];
+        if(inside[neg[plus(a,b)]] && activeNonshort[d]){
+          terminal=['nonshort-affine-triple',d,a,b];break;
+        }
+        if(!overlaps.has(d))overlaps.set(d,[]);
+        overlaps.get(d).push(difference===d?a:b);
+      }
+      if(terminal)break;
+      const viable=(d,t)=>legal(d,t) && [d,rep[plus(d,t)],rep[minus(d,t)]].every(axis=>{
+        const opts=domains.get(axis);return !opts||opts.has(t);
+      });
+      for(const [d,tops]of overlaps){
+        if(tops.length<3)continue;
+        const [x,y,z]=tops, e=axis(x,y),t=plus(x,plus(y,z));
+        const linePossible=tops.length===3&&viable(e,t);
+        let periodPossible=!activeNonshort[d]&&viable(d,0)&&(!periods.size||periods.has(d));
+        const extended=new Set(points);
+        if(periodPossible){
+          for(const x of points){extended.add(plus(x,d));extended.add(minus(x,d));}
+          periodPossible=extended.size<=27&&[...extended].every(x=>allowed[x]);
+        }
+        if(!linePossible&&!periodPossible){terminal=['translated-intersection',d,tops];break;}
+        if(!linePossible){
+          periods.add(d);
+          if(enforce(d,0))changed=true;
+          for(const x of extended)point(x);
+        }else if(!periodPossible&&enforce(e,t))changed=true;
+        if(terminal)break;
+      }
+      }
+      if(terminal)break;
+      best=null;
+      if(partition) for(const [d,opts]of domains){
+        if(opts.size<2)continue;
+        if(!best||opts.size<best[1].length||(opts.size===best[1].length&&d<best[0])){
+          best=[d,[...opts.keys()].sort((a,b)=>a-b)];
+        }
+      }
       for (const [d, options] of domains) {
         if (options.size === 1) {
           const t=options.keys().next().value;
@@ -127,7 +178,7 @@ export function engine(root, physical, implications, model, mask) {
       }
       if (oldCount !== points.length) changed = true;
     }
-    return {terminal: terminal || null, points, passes, partner_deletions:partnerDeletions};
+    return {terminal: terminal || null, points, passes, partner_deletions:partnerDeletions,...(partition?{best}:{})};
   }
   return {original, base, check};
 }
@@ -158,7 +209,7 @@ export const screenRound = (model, engine, root, physical, arrows, mask, given) 
   return {before:old.length,required:base.points,base_partner_deletions:base.partner_deletions,result:left.length<27?'EXCLUDED':excluded.length?'REDUCED':'STABLE_RELAXATION',excluded,obstructions:hist,remaining:left}
 };
 
-export function classify(id) {
+export function loadCaseInputs(id) {
   const root=read(CASES+'/signed-input-39.json');
   const arrows=read(CASES+'/conditional-39-implications.json');
   const previous=read(CASES+'/hosted/first-pass/sum-62.json');
@@ -174,6 +225,11 @@ export function classify(id) {
   const source=read(STUDY+'/global-vector-hosts/absolute-signed-635162.json');
   const mask=inflateSync(Buffer.from(source.bitmask_zlib_base64,'base64'));
   if(mask.length!==597872||digest(mask)!=='9ffb917eb0bcf1aff0ee780e3f70d4eb902c348fd32c468a21c00a896f6af4ad')throw Error('Wrong universal mask.');
+  return {root,physical,arrows,model,mask,source,previous};
+}
+
+export function classify(id) {
+  const {root,physical,arrows,model,mask,source,previous}=loadCaseInputs(id);
   let remaining=null;
   const rounds=[];
   // Each nonterminal round deletes a point of the 406-point initial list.
