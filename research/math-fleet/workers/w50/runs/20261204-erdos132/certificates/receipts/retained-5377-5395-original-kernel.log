@@ -1,0 +1,1599 @@
+﻿2026-12-05T16:46:58.7181809Z Current runner version: '2.338.2'
+2026-12-05T16:46:58.7209682Z ##[group]Runner Image Provisioner
+2026-12-05T16:46:58.7210593Z Hosted Compute Agent
+2026-12-05T16:46:58.7211525Z Version: 20261111.635
+2026-12-05T16:46:58.7212219Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T16:46:58.7212957Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T16:46:58.7213598Z Worker ID: {84861f8e-35e1-459e-9d2e-2238369fd011}
+2026-12-05T16:46:58.7214304Z Region: us-east-1
+2026-12-05T16:46:58.7214875Z Cloud: AWS
+2026-12-05T16:46:58.7215412Z ##[endgroup]
+2026-12-05T16:46:58.7217068Z ##[group]Operating System
+2026-12-05T16:46:58.7217756Z Ubuntu
+2026-12-05T16:46:58.7218366Z 24.04.5
+2026-12-05T16:46:58.7218866Z LTS
+2026-12-05T16:46:58.7219358Z ##[endgroup]
+2026-12-05T16:46:58.7219941Z ##[group]Runner Image
+2026-12-05T16:46:58.7220543Z Image: ubuntu-24.04
+2026-12-05T16:46:58.7221413Z Version: 20261129.29.1
+2026-12-05T16:46:58.7222769Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T16:46:58.7224367Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T16:46:58.7225269Z ##[endgroup]
+2026-12-05T16:46:58.7226488Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T16:46:58.7228912Z Actions: read
+2026-12-05T16:46:58.7229513Z Contents: read
+2026-12-05T16:46:58.7230065Z Metadata: read
+2026-12-05T16:46:58.7230588Z ##[endgroup]
+2026-12-05T16:46:58.7233504Z Secret source: Actions
+2026-12-05T16:46:58.7234452Z Cache mode: write
+2026-12-05T16:46:58.7235234Z Prepare workflow directory
+2026-12-05T16:46:58.7629647Z Prepare all required actions
+2026-12-05T16:46:58.7706163Z Getting action download info
+2026-12-05T16:46:58.9147951Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T16:46:59.4624750Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T16:46:59.6892479Z Complete job name: arithmetic (5377, 5395)
+2026-12-05T16:46:59.7644663Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T16:46:59.7646220Z with:
+2026-12-05T16:46:59.7647104Z   ref: 560908bb90bc22e72dd59a7b272d79295f9552ee
+2026-12-05T16:46:59.7648158Z   persist-credentials: false
+2026-12-05T16:46:59.7650922Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-05T16:46:59.7653618Z   repository: tharunekam/math-work
+2026-12-05T16:46:59.7660153Z   token: ***
+2026-12-05T16:46:59.7661051Z   ssh-strict: true
+2026-12-05T16:46:59.7661843Z   ssh-user: git
+2026-12-05T16:46:59.7662623Z   clean: true
+2026-12-05T16:46:59.7663401Z   sparse-checkout-cone-mode: true
+2026-12-05T16:46:59.7664362Z   fetch-depth: 1
+2026-12-05T16:46:59.7665143Z   fetch-tags: false
+2026-12-05T16:46:59.7665921Z   show-progress: true
+2026-12-05T16:46:59.7666722Z   lfs: false
+2026-12-05T16:46:59.7667558Z   submodules: false
+2026-12-05T16:46:59.7668343Z   set-safe-directory: true
+2026-12-05T16:46:59.7669228Z   allow-unsafe-pr-checkout: false
+2026-12-05T16:46:59.7670308Z env:
+2026-12-05T16:46:59.7671546Z   CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+2026-12-05T16:46:59.7672873Z ##[endgroup]
+2026-12-05T16:47:01.9689973Z Syncing repository: tharunekam/math-work
+2026-12-05T16:47:01.9691664Z ##[group]Getting Git version info
+2026-12-05T16:47:01.9692127Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-05T16:47:01.9692780Z [command]/usr/bin/git version
+2026-12-05T16:47:02.2221037Z git version 2.56.1
+2026-12-05T16:47:02.2235359Z ##[endgroup]
+2026-12-05T16:47:02.2246278Z Temporarily overriding HOME='/home/runner/work/_temp/2b4dd13f-c263-40e8-9b64-3cc18494b3ad' before making global git config changes
+2026-12-05T16:47:02.2246988Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T16:47:02.2250261Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T16:47:02.2584565Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-05T16:47:02.2589354Z ##[group]Initializing the repository
+2026-12-05T16:47:02.2592027Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-05T16:47:02.3031341Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T16:47:02.3031917Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T16:47:02.3032382Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T16:47:02.3032784Z hint: call:
+2026-12-05T16:47:02.3032996Z hint:
+2026-12-05T16:47:02.3033330Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T16:47:02.3033734Z hint:
+2026-12-05T16:47:02.3034033Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T16:47:02.3034536Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T16:47:02.3034908Z hint:
+2026-12-05T16:47:02.3035124Z hint: 	git branch -m <name>
+2026-12-05T16:47:02.3035364Z hint:
+2026-12-05T16:47:02.3035733Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T16:47:02.3039919Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-05T16:47:02.3048117Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T16:47:02.3096904Z ##[endgroup]
+2026-12-05T16:47:02.3097450Z ##[group]Disabling automatic garbage collection
+2026-12-05T16:47:02.3100138Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T16:47:02.3122398Z ##[endgroup]
+2026-12-05T16:47:02.3122946Z ##[group]Setting up auth
+2026-12-05T16:47:02.3127292Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T16:47:02.3152408Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T16:47:02.5692486Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T16:47:02.5717427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T16:47:02.5867434Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T16:47:02.5889258Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T16:47:02.6037123Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T16:47:02.6062673Z ##[endgroup]
+2026-12-05T16:47:02.6063236Z ##[group]Fetching the repository
+2026-12-05T16:47:02.6074510Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 560908bb90bc22e72dd59a7b272d79295f9552ee
+2026-12-05T16:47:02.8350605Z From https://github.com/tharunekam/math-work
+2026-12-05T16:47:02.8351275Z  * branch            560908bb90bc22e72dd59a7b272d79295f9552ee -> FETCH_HEAD
+2026-12-05T16:47:02.8373975Z ##[endgroup]
+2026-12-05T16:47:02.8374365Z ##[group]Determining the checkout info
+2026-12-05T16:47:02.8374822Z ##[endgroup]
+2026-12-05T16:47:02.8375224Z ##[group]Setting up sparse checkout
+2026-12-05T16:47:02.8375950Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/certificates research/math-fleet/workers/w50/runs/20261204-erdos132/checks cleanup/issue84-divisor-density-proof-review/checker
+2026-12-05T16:47:02.8420327Z ##[endgroup]
+2026-12-05T16:47:02.8421145Z ##[group]Checking out the ref
+2026-12-05T16:47:02.8424330Z [command]/usr/bin/git checkout --progress --force 560908bb90bc22e72dd59a7b272d79295f9552ee
+2026-12-05T16:47:03.0373523Z Note: switching to '560908bb90bc22e72dd59a7b272d79295f9552ee'.
+2026-12-05T16:47:03.0373823Z 
+2026-12-05T16:47:03.0374037Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T16:47:03.0374699Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T16:47:03.0375234Z state without impacting any branches by switching back to a branch.
+2026-12-05T16:47:03.0375537Z 
+2026-12-05T16:47:03.0375828Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T16:47:03.0376350Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T16:47:03.0376629Z 
+2026-12-05T16:47:03.0376756Z   git switch -c <new-branch-name>
+2026-12-05T16:47:03.0376952Z 
+2026-12-05T16:47:03.0377200Z Or undo this operation with:
+2026-12-05T16:47:03.0377433Z 
+2026-12-05T16:47:03.0377568Z   git switch -
+2026-12-05T16:47:03.0377728Z 
+2026-12-05T16:47:03.0378046Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T16:47:03.0378375Z 
+2026-12-05T16:47:03.0378817Z HEAD is now at 560908b erdos-132: release 96 independent six-to-nine arithmetic ranges with a checked geometric binding (0 sorry)
+2026-12-05T16:47:03.0384352Z ##[endgroup]
+2026-12-05T16:47:03.0426210Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T16:47:03.0446688Z 560908bb90bc22e72dd59a7b272d79295f9552ee
+2026-12-05T16:47:03.0454466Z ##[group]Removing auth
+2026-12-05T16:47:03.0458333Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T16:47:03.0482266Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T16:47:03.0649095Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T16:47:03.0668827Z http.https://github.com/.extraheader
+2026-12-05T16:47:03.0673759Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T16:47:03.0694696Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T16:47:03.0848481Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T16:47:03.0869100Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T16:47:03.1019112Z ##[endgroup]
+2026-12-05T16:47:03.1208084Z ##[group]Run set -euo pipefail
+2026-12-05T16:47:03.1208502Z [36;1mset -euo pipefail[0m
+2026-12-05T16:47:03.1208904Z [36;1mgh api repos/tharunekam/math-work/actions/artifacts/15931642837/zip > support.zip[0m
+2026-12-05T16:47:03.1209444Z [36;1mecho "f3335205fc646f15ad4e25035d095e2bdd0b9eb2d8f5b9c33dbae96ddd4ee11e  support.zip" | sha256sum -c[0m
+2026-12-05T16:47:03.1209906Z [36;1munzip -q support.zip -d support[0m
+2026-12-05T16:47:03.3638513Z shell: /usr/bin/bash -e {0}
+2026-12-05T16:47:03.3638981Z env:
+2026-12-05T16:47:03.3639344Z   CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+2026-12-05T16:47:03.3641822Z   GH_TOKEN: ***
+2026-12-05T16:47:03.3642082Z ##[endgroup]
+2026-12-05T16:47:05.8162091Z support.zip: OK
+2026-12-05T16:47:06.0857308Z ##[group]Run set -euo pipefail
+2026-12-05T16:47:06.0857655Z [36;1mset -euo pipefail[0m
+2026-12-05T16:47:06.0858005Z [36;1minstaller=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-05T16:47:06.0858527Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-05T16:47:06.0859067Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1[0m
+2026-12-05T16:47:06.0859445Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-05T16:47:06.0859809Z [36;1mgit rev-parse HEAD[0m
+2026-12-05T16:47:06.0860573Z [36;1mpython "$CERTIFICATES/run_numeric_projection.py" check arithmetic --support support --cover support/root-projected-sets.tsv.xz --first "$FIRST" --last "$LAST" | tee complete-kernel.log[0m
+2026-12-05T16:47:06.0861779Z [36;1mpython - "$FIRST" "$LAST" <<'PY'[0m
+2026-12-05T16:47:06.0862128Z [36;1mimport hashlib,json,sys[0m
+2026-12-05T16:47:06.0862477Z [36;1mfrom pathlib import Path[0m
+2026-12-05T16:47:06.0862786Z [36;1mfirst,last=map(int,sys.argv[1:])[0m
+2026-12-05T16:47:06.0863209Z [36;1msources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in Path('arithmetic').glob('*.lean')}[0m
+2026-12-05T16:47:06.0863742Z [36;1mif not all('ProjectionNumeric'+str(r)+'.lean' in sources for r in range(first,last+1)):[0m
+2026-12-05T16:47:06.0864151Z [36;1m    raise ValueError('missing retained root')[0m
+2026-12-05T16:47:06.0864588Z [36;1mPath('sources.json').write_text(json.dumps({'first':first,'last':last,'source_sha256':sources},indent=2)+'\n')[0m
+2026-12-05T16:47:06.0865050Z [36;1mPY[0m
+2026-12-05T16:47:06.0894854Z shell: /usr/bin/bash -e {0}
+2026-12-05T16:47:06.0895140Z env:
+2026-12-05T16:47:06.0895469Z   CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+2026-12-05T16:47:06.0895877Z   FIRST: 5377
+2026-12-05T16:47:06.0896092Z   LAST: 5395
+2026-12-05T16:47:06.0896300Z ##[endgroup]
+2026-12-05T16:47:06.0951588Z cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-05T16:47:06.1045827Z info: downloading installer
+2026-12-05T16:47:06.2830714Z info: default toolchain set to 'leanprover/lean4:v4.33.1'
+2026-12-05T16:47:06.2885231Z 560908bb90bc22e72dd59a7b272d79295f9552ee
+2026-12-05T16:47:06.3237577Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T16:47:06.3238211Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T16:47:06.3238760Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T16:47:06.3239362Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T16:47:06.3239914Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T16:47:06.3240499Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T16:47:06.5510523Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-05T16:47:10.3715608Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-05T16:47:15.3291523Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T16:47:16.7991112Z roots and bounded Lean modules: 19 307
+2026-12-05T16:47:16.8496148Z 27 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:47:16.8535106Z 2a854b6e477e031327234f0073f65a6ba6e67a2c82a6e7b9fbed64320e1adeec ProjectionLight5377.lean
+2026-12-05T16:47:16.8535729Z + lean -j1 -o ProjectionLight5377.olean ProjectionLight5377.lean
+2026-12-05T16:47:17.0398715Z 0d4513f88b71f8ee8f3cbed5f09f769592b733ae178b739862f0bb1f5a2abf04 ProjectionR5377Data.lean
+2026-12-05T16:47:17.0399356Z + lean -j1 -o ProjectionR5377Data.olean ProjectionR5377Data.lean
+2026-12-05T16:47:17.2131722Z 6fee260631eb14e232cef7ba638f0d4b743910c0733b266b597287836361e66a ProjectionR5377Masks0.lean
+2026-12-05T16:47:17.2132383Z + lean -j1 -o ProjectionR5377Masks0.olean ProjectionR5377Masks0.lean
+2026-12-05T16:47:21.3807516Z 'Erdos132.Coverage.ProjectionRoot.R5377.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:47:21.3982523Z Axiom audit passed for ProjectionR5377Masks0.lean
+2026-12-05T16:47:21.4013063Z 957ef636afcf5bf20c1951bb905a39018a7d84f575140537a2b46073d6b587e6 ProjectionR5377Masks1.lean
+2026-12-05T16:47:21.4013928Z + lean -j1 -o ProjectionR5377Masks1.olean ProjectionR5377Masks1.lean
+2026-12-05T16:47:27.2889504Z 'Erdos132.Coverage.ProjectionRoot.R5377.mask45' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:47:27.3072435Z Axiom audit passed for ProjectionR5377Masks1.lean
+2026-12-05T16:47:27.3105294Z b89822ec05325a4273bd92689ce41c01b8513ca0dc06e319a759a255e73ffa00 ProjectionR5377Rows0.lean
+2026-12-05T16:47:27.3105884Z + lean -j1 -o ProjectionR5377Rows0.olean ProjectionR5377Rows0.lean
+2026-12-05T16:47:28.3110123Z 'Erdos132.Coverage.ProjectionRoot.R5377.pairs2711_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:28.3299124Z Axiom audit passed for ProjectionR5377Rows0.lean
+2026-12-05T16:47:28.3332501Z c209dc3e0f49978ea1ea74b788b7ff16a0a3645460865d5111ef630274656d9b ProjectionR5377.lean
+2026-12-05T16:47:28.3333261Z + lean -j1 -o ProjectionR5377.olean ProjectionR5377.lean
+2026-12-05T16:47:28.5432088Z 'Erdos132.Coverage.ProjectionRoot.R5377.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:28.5433461Z 'Erdos132.Coverage.ProjectionRoot.R5377.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:28.5605552Z Axiom audit passed for ProjectionR5377.lean
+2026-12-05T16:47:28.5638416Z e705be5f87ae244265408bd60e1b940913b9110f1178a8aee2f32ca1958ca3e8 ProjectionNumeric5377.lean
+2026-12-05T16:47:28.5639509Z + lean -j1 -o ProjectionNumeric5377.olean ProjectionNumeric5377.lean
+2026-12-05T16:47:28.7252930Z 'Erdos132.Coverage.ProjectionNumeric.R5377.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:28.7253704Z 'Erdos132.Coverage.ProjectionNumeric.R5377.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:28.7418640Z Axiom audit passed for ProjectionNumeric5377.lean
+2026-12-05T16:47:28.7814659Z 39 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:47:28.7854224Z 0fbb045bc077008b2ad2b774630490c1abf9eb15867caa017a89894a197ca524 ProjectionLight5378.lean
+2026-12-05T16:47:28.7854961Z + lean -j1 -o ProjectionLight5378.olean ProjectionLight5378.lean
+2026-12-05T16:47:28.9808200Z c17a9a554aae153e498417a868f48d02660742fda2b08c438b9d3a959cff9f1e ProjectionR5378Data.lean
+2026-12-05T16:47:28.9809101Z + lean -j1 -o ProjectionR5378Data.olean ProjectionR5378Data.lean
+2026-12-05T16:47:29.1526601Z 2c007fb24209a4e9dcd1619f75f66b007762960de21981b08b1c018a390a6efe ProjectionR5378Masks0.lean
+2026-12-05T16:47:29.1527350Z + lean -j1 -o ProjectionR5378Masks0.olean ProjectionR5378Masks0.lean
+2026-12-05T16:47:33.0085535Z 'Erdos132.Coverage.ProjectionRoot.R5378.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:47:33.0260089Z Axiom audit passed for ProjectionR5378Masks0.lean
+2026-12-05T16:47:33.0291131Z 29530825fe6fe0a64f5edc643fd14a06e26ee806a5587adb24bb8001ee779b89 ProjectionR5378Masks1.lean
+2026-12-05T16:47:33.0291879Z + lean -j1 -o ProjectionR5378Masks1.olean ProjectionR5378Masks1.lean
+2026-12-05T16:47:40.0225781Z 'Erdos132.Coverage.ProjectionRoot.R5378.mask52' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:47:40.0400251Z Axiom audit passed for ProjectionR5378Masks1.lean
+2026-12-05T16:47:40.0431696Z 72b77698ff3df004c01005e0eac7e066cd06f6cd88aebf09b706e616fdb14215 ProjectionR5378Rows0.lean
+2026-12-05T16:47:40.0432437Z + lean -j1 -o ProjectionR5378Rows0.olean ProjectionR5378Rows0.lean
+2026-12-05T16:47:41.0639853Z 'Erdos132.Coverage.ProjectionRoot.R5378.pairs3669_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:41.0823868Z Axiom audit passed for ProjectionR5378Rows0.lean
+2026-12-05T16:47:41.0854514Z ed40d2c13c53e35e4f20f1ef62af95135ee14de8b50d10ae41c6ca72832d3828 ProjectionR5378.lean
+2026-12-05T16:47:41.0855449Z + lean -j1 -o ProjectionR5378.olean ProjectionR5378.lean
+2026-12-05T16:47:41.2924322Z 'Erdos132.Coverage.ProjectionRoot.R5378.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:41.2925157Z 'Erdos132.Coverage.ProjectionRoot.R5378.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:41.3094425Z Axiom audit passed for ProjectionR5378.lean
+2026-12-05T16:47:41.3125819Z 07a100ff5d6acb66405a2613275288df62be5e708be771b67ed98ae45259b541 ProjectionNumeric5378.lean
+2026-12-05T16:47:41.3126698Z + lean -j1 -o ProjectionNumeric5378.olean ProjectionNumeric5378.lean
+2026-12-05T16:47:41.4729401Z 'Erdos132.Coverage.ProjectionNumeric.R5378.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:41.4730178Z 'Erdos132.Coverage.ProjectionNumeric.R5378.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:47:41.4897608Z Axiom audit passed for ProjectionNumeric5378.lean
+2026-12-05T16:47:41.5436679Z 107 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:47:41.5477726Z ccc9f73437595f9d42f6b9e573e38fbaa0fca8f9de06f5077417d43fc83ef36f ProjectionLight5379.lean
+2026-12-05T16:47:41.5478215Z + lean -j1 -o ProjectionLight5379.olean ProjectionLight5379.lean
+2026-12-05T16:47:41.8150189Z 98ae98e10c70c4188fb4cede9e55c5e6b5859046a427a89038313c0956dbf106 ProjectionR5379Data.lean
+2026-12-05T16:47:41.8150698Z + lean -j1 -o ProjectionR5379Data.olean ProjectionR5379Data.lean
+2026-12-05T16:47:42.0471183Z 957fbed534c2a1cc2040d9b41ec21b00b7aabdbc524f07d6443ec1373d207d8c ProjectionR5379Masks0.lean
+2026-12-05T16:47:42.0471950Z + lean -j1 -o ProjectionR5379Masks0.olean ProjectionR5379Masks0.lean
+2026-12-05T16:47:46.6362871Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:47:46.6540092Z Axiom audit passed for ProjectionR5379Masks0.lean
+2026-12-05T16:47:46.6571033Z ec08f6bf62d20733b7c1e3ab40b80c22f7cf891f8309834893441d546784c6a3 ProjectionR5379Masks1.lean
+2026-12-05T16:47:46.6571710Z + lean -j1 -o ProjectionR5379Masks1.olean ProjectionR5379Masks1.lean
+2026-12-05T16:47:50.4168298Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:47:50.4345008Z Axiom audit passed for ProjectionR5379Masks1.lean
+2026-12-05T16:47:50.4375863Z 31ff83be2d1b8294b669f578e3fb155364d4eaf3d1e3d650ef81e7f45c4a1783 ProjectionR5379Masks2.lean
+2026-12-05T16:47:50.4376578Z + lean -j1 -o ProjectionR5379Masks2.olean ProjectionR5379Masks2.lean
+2026-12-05T16:47:54.6754374Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:47:54.6929206Z Axiom audit passed for ProjectionR5379Masks2.lean
+2026-12-05T16:47:54.6959751Z e9185507538b5aa8065ee8432d219a4a8f86c3c55c7be1c72721e189eefa1fef ProjectionR5379Masks3.lean
+2026-12-05T16:47:54.6960455Z + lean -j1 -o ProjectionR5379Masks3.olean ProjectionR5379Masks3.lean
+2026-12-05T16:47:58.5570554Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:47:58.5749728Z Axiom audit passed for ProjectionR5379Masks3.lean
+2026-12-05T16:47:58.5780965Z f6867ba3d921a2f83eeaf3a9d5099331be61b7c63b0b77993efcee78505729ef ProjectionR5379Masks4.lean
+2026-12-05T16:47:58.5781686Z + lean -j1 -o ProjectionR5379Masks4.olean ProjectionR5379Masks4.lean
+2026-12-05T16:48:02.0736230Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:02.0915195Z Axiom audit passed for ProjectionR5379Masks4.lean
+2026-12-05T16:48:02.0946232Z e1a848ccc2925701aadafd5d7fbf9ddda71db6c7dd7e0e63f5f3163ad4b28f07 ProjectionR5379Masks5.lean
+2026-12-05T16:48:02.0946997Z + lean -j1 -o ProjectionR5379Masks5.olean ProjectionR5379Masks5.lean
+2026-12-05T16:48:05.7317706Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:05.7491403Z Axiom audit passed for ProjectionR5379Masks5.lean
+2026-12-05T16:48:05.7523535Z d06e182ad406996f504b51ffa11e90150aab790958a252002ae73f2d20e6102b ProjectionR5379Masks6.lean
+2026-12-05T16:48:05.7524346Z + lean -j1 -o ProjectionR5379Masks6.olean ProjectionR5379Masks6.lean
+2026-12-05T16:48:09.5658952Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:09.5835529Z Axiom audit passed for ProjectionR5379Masks6.lean
+2026-12-05T16:48:09.5866639Z 476967a2702a66dae10efb4bca592220e66f18f29573bf4530f2ba97927febc4 ProjectionR5379Masks7.lean
+2026-12-05T16:48:09.5867424Z + lean -j1 -o ProjectionR5379Masks7.olean ProjectionR5379Masks7.lean
+2026-12-05T16:48:13.8132361Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:13.8314538Z Axiom audit passed for ProjectionR5379Masks7.lean
+2026-12-05T16:48:13.8347525Z 85b3c4c2feab5fbbb7ff61a66634165293862f4783430fda111ffc2e6e8fb4d4 ProjectionR5379Masks8.lean
+2026-12-05T16:48:13.8348244Z + lean -j1 -o ProjectionR5379Masks8.olean ProjectionR5379Masks8.lean
+2026-12-05T16:48:16.9198053Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:16.9375130Z Axiom audit passed for ProjectionR5379Masks8.lean
+2026-12-05T16:48:16.9408025Z 4d863539a425572220adfcda0d15d7bd89ac154633565a812f72935d8c9c51ba ProjectionR5379Masks9.lean
+2026-12-05T16:48:16.9408696Z + lean -j1 -o ProjectionR5379Masks9.olean ProjectionR5379Masks9.lean
+2026-12-05T16:48:19.4290643Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:19.4469959Z Axiom audit passed for ProjectionR5379Masks9.lean
+2026-12-05T16:48:19.4501713Z 6cbaa143745f0cfb8cb1a1108ff4b8f76ae819699bb961399775405fa6159a6a ProjectionR5379Masks10.lean
+2026-12-05T16:48:19.4502410Z + lean -j1 -o ProjectionR5379Masks10.olean ProjectionR5379Masks10.lean
+2026-12-05T16:48:22.3267351Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:22.3447367Z Axiom audit passed for ProjectionR5379Masks10.lean
+2026-12-05T16:48:22.3478845Z b23e413858bc7aed82aed964f5303fbdfda3bf531511bd181538c4c17b266ada ProjectionR5379Masks11.lean
+2026-12-05T16:48:22.3479365Z + lean -j1 -o ProjectionR5379Masks11.olean ProjectionR5379Masks11.lean
+2026-12-05T16:48:25.3796329Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:25.3971786Z Axiom audit passed for ProjectionR5379Masks11.lean
+2026-12-05T16:48:25.4002439Z 52846c6e2df0607eed3127c17ef4b4f0519ca71348bbf0833a2800d6e7ce0204 ProjectionR5379Masks12.lean
+2026-12-05T16:48:25.4003164Z + lean -j1 -o ProjectionR5379Masks12.olean ProjectionR5379Masks12.lean
+2026-12-05T16:48:29.6573442Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:29.6755055Z Axiom audit passed for ProjectionR5379Masks12.lean
+2026-12-05T16:48:29.6787243Z 81bc77bdaa109163bc0fcbd801af4739f2e5285f4cf22bf5092335a5b396498b ProjectionR5379Masks13.lean
+2026-12-05T16:48:29.6787809Z + lean -j1 -o ProjectionR5379Masks13.olean ProjectionR5379Masks13.lean
+2026-12-05T16:48:33.4531235Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:33.4710246Z Axiom audit passed for ProjectionR5379Masks13.lean
+2026-12-05T16:48:33.4741635Z f921d21cfed28339bd0aee239439ea4c495a6c5a79d6d9caaf039e9cdf7d393f ProjectionR5379Masks14.lean
+2026-12-05T16:48:33.4742368Z + lean -j1 -o ProjectionR5379Masks14.olean ProjectionR5379Masks14.lean
+2026-12-05T16:48:36.1086071Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:36.1261838Z Axiom audit passed for ProjectionR5379Masks14.lean
+2026-12-05T16:48:36.1293825Z bb3fbddb1234d08de9725b780ab467e283d3329cd1af46362f16c003c23800a0 ProjectionR5379Masks15.lean
+2026-12-05T16:48:36.1294352Z + lean -j1 -o ProjectionR5379Masks15.olean ProjectionR5379Masks15.lean
+2026-12-05T16:48:43.8029016Z 'Erdos132.Coverage.ProjectionRoot.R5379.mask509' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:43.8209372Z Axiom audit passed for ProjectionR5379Masks15.lean
+2026-12-05T16:48:43.8241203Z 314f75e3e9cba792f1f68a5aacb5782a4bf0dedada130edfb82a42d09e7e1ae7 ProjectionR5379Rows0.lean
+2026-12-05T16:48:43.8242035Z + lean -j1 -o ProjectionR5379Rows0.olean ProjectionR5379Rows0.lean
+2026-12-05T16:48:45.8409365Z 'Erdos132.Coverage.ProjectionRoot.R5379.pairs1131_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:48:45.8603176Z Axiom audit passed for ProjectionR5379Rows0.lean
+2026-12-05T16:48:45.8636170Z 14beb068821abfffd02231495eeed53d37791acdcdc3d58bc2736cc634032449 ProjectionR5379Rows1.lean
+2026-12-05T16:48:45.8637089Z + lean -j1 -o ProjectionR5379Rows1.olean ProjectionR5379Rows1.lean
+2026-12-05T16:48:47.9291824Z 'Erdos132.Coverage.ProjectionRoot.R5379.pairs1455_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:48:47.9487883Z Axiom audit passed for ProjectionR5379Rows1.lean
+2026-12-05T16:48:47.9520333Z 54255fcbbca156481b490d844e6038cea64a328f62c097799e6c3713c9245efb ProjectionR5379Rows2.lean
+2026-12-05T16:48:47.9521224Z + lean -j1 -o ProjectionR5379Rows2.olean ProjectionR5379Rows2.lean
+2026-12-05T16:48:50.0361663Z 'Erdos132.Coverage.ProjectionRoot.R5379.pairs2951_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:48:50.0556948Z Axiom audit passed for ProjectionR5379Rows2.lean
+2026-12-05T16:48:50.0590260Z d430e546c3a809d62d6b866844aaf9a7c6bead04f79c37fcd5be2cad6b149f8e ProjectionR5379Rows3.lean
+2026-12-05T16:48:50.0591077Z + lean -j1 -o ProjectionR5379Rows3.olean ProjectionR5379Rows3.lean
+2026-12-05T16:48:51.9311337Z 'Erdos132.Coverage.ProjectionRoot.R5379.pairs4010_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:48:51.9505155Z Axiom audit passed for ProjectionR5379Rows3.lean
+2026-12-05T16:48:51.9536401Z 67faeb9ba1bd73fad83a2128e6557fbd6d59d5bfa9cebb6e67431d6b02a4ea39 ProjectionR5379.lean
+2026-12-05T16:48:51.9536910Z + lean -j1 -o ProjectionR5379.olean ProjectionR5379.lean
+2026-12-05T16:48:52.3308422Z 'Erdos132.Coverage.ProjectionRoot.R5379.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:48:52.3309121Z 'Erdos132.Coverage.ProjectionRoot.R5379.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:48:52.3480364Z Axiom audit passed for ProjectionR5379.lean
+2026-12-05T16:48:52.3509389Z 54955014ac0e652268a9da21af25fb64db0a2cb84938b996d9c1861f6060a18b ProjectionNumeric5379.lean
+2026-12-05T16:48:52.3510045Z + lean -j1 -o ProjectionNumeric5379.olean ProjectionNumeric5379.lean
+2026-12-05T16:48:52.5167429Z 'Erdos132.Coverage.ProjectionNumeric.R5379.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:48:52.5168145Z 'Erdos132.Coverage.ProjectionNumeric.R5379.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:48:52.5339280Z Axiom audit passed for ProjectionNumeric5379.lean
+2026-12-05T16:48:52.6018456Z 123 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:48:52.6063185Z ddef0be6276e3ce335a2db8b68f91a2d219dd9a694e474e30d8614efcf5b7ebb ProjectionLight5380.lean
+2026-12-05T16:48:52.6063728Z + lean -j1 -o ProjectionLight5380.olean ProjectionLight5380.lean
+2026-12-05T16:48:52.8899898Z e895d4d36ff42adc036e16a99126fa3e9d94bceb79e8234c6703c8851f799696 ProjectionR5380Data.lean
+2026-12-05T16:48:52.8900577Z + lean -j1 -o ProjectionR5380Data.olean ProjectionR5380Data.lean
+2026-12-05T16:48:53.1896133Z 28de78317a7da4c84f0f6672f58897cd72d967ed3ebc609b9d7d4f895c87db94 ProjectionR5380Masks0.lean
+2026-12-05T16:48:53.1896746Z + lean -j1 -o ProjectionR5380Masks0.olean ProjectionR5380Masks0.lean
+2026-12-05T16:48:57.9168803Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:48:57.9347207Z Axiom audit passed for ProjectionR5380Masks0.lean
+2026-12-05T16:48:57.9378933Z 0fe039934fc3f698a9ceb7e338760837397d644bd594ee868d8dfa654fad0f1b ProjectionR5380Masks1.lean
+2026-12-05T16:48:57.9379618Z + lean -j1 -o ProjectionR5380Masks1.olean ProjectionR5380Masks1.lean
+2026-12-05T16:49:01.6309013Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:01.6484966Z Axiom audit passed for ProjectionR5380Masks1.lean
+2026-12-05T16:49:01.6516040Z 596195207996d3070d265bdfc932f55694a586e07631b977d50a565f719501b0 ProjectionR5380Masks2.lean
+2026-12-05T16:49:01.6516698Z + lean -j1 -o ProjectionR5380Masks2.olean ProjectionR5380Masks2.lean
+2026-12-05T16:49:05.6593747Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:05.6768229Z Axiom audit passed for ProjectionR5380Masks2.lean
+2026-12-05T16:49:05.6799998Z 090dfac6696e7bf5cfb82836bcdae5468bfc523fff30e97af13e90d1b6e5bd0a ProjectionR5380Masks3.lean
+2026-12-05T16:49:05.6801000Z + lean -j1 -o ProjectionR5380Masks3.olean ProjectionR5380Masks3.lean
+2026-12-05T16:49:09.3295799Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:09.3472792Z Axiom audit passed for ProjectionR5380Masks3.lean
+2026-12-05T16:49:09.3506115Z d8c902fcdb581b656af1fe3dc92499dedefab02898ac8406742b80bb86a1d128 ProjectionR5380Masks4.lean
+2026-12-05T16:49:09.3506942Z + lean -j1 -o ProjectionR5380Masks4.olean ProjectionR5380Masks4.lean
+2026-12-05T16:49:12.6884173Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:12.7060559Z Axiom audit passed for ProjectionR5380Masks4.lean
+2026-12-05T16:49:12.7092004Z f52f51ee44f7bcafd557b0d86c3025acb23fb4fde2be7222c8829e44a8334105 ProjectionR5380Masks5.lean
+2026-12-05T16:49:12.7092712Z + lean -j1 -o ProjectionR5380Masks5.olean ProjectionR5380Masks5.lean
+2026-12-05T16:49:16.4059330Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:16.4238015Z Axiom audit passed for ProjectionR5380Masks5.lean
+2026-12-05T16:49:16.4270051Z 88122f772f0b24571ae2a9f534dca7d1afce28d8782972ace21afa91030c7ed5 ProjectionR5380Masks6.lean
+2026-12-05T16:49:16.4270575Z + lean -j1 -o ProjectionR5380Masks6.olean ProjectionR5380Masks6.lean
+2026-12-05T16:49:20.4964439Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:20.5144864Z Axiom audit passed for ProjectionR5380Masks6.lean
+2026-12-05T16:49:20.5176637Z 1c7306df357e765e48326fa1e785bca62d2190bc6da09dc3b38d7299d60e2b56 ProjectionR5380Masks7.lean
+2026-12-05T16:49:20.5177309Z + lean -j1 -o ProjectionR5380Masks7.olean ProjectionR5380Masks7.lean
+2026-12-05T16:49:24.2629071Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:24.2809098Z Axiom audit passed for ProjectionR5380Masks7.lean
+2026-12-05T16:49:24.2841559Z 69ffdbd08f758be2f0cfb16595957826187ce028b5296b0bbb489a9b64eb4264 ProjectionR5380Masks8.lean
+2026-12-05T16:49:24.2842127Z + lean -j1 -o ProjectionR5380Masks8.olean ProjectionR5380Masks8.lean
+2026-12-05T16:49:28.3544178Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:28.3721203Z Axiom audit passed for ProjectionR5380Masks8.lean
+2026-12-05T16:49:28.3752921Z 92ff82a6216f5d3cfbf5eb5c7b4db5aa0832d03c369f53d2c70f9ec69bfbf32a ProjectionR5380Masks9.lean
+2026-12-05T16:49:28.3753643Z + lean -j1 -o ProjectionR5380Masks9.olean ProjectionR5380Masks9.lean
+2026-12-05T16:49:32.0687890Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:32.0866079Z Axiom audit passed for ProjectionR5380Masks9.lean
+2026-12-05T16:49:32.0898491Z 6c5f1b1c32140638323f26e1625817def0fa49c9ebc86946f2c71050e485be11 ProjectionR5380Masks10.lean
+2026-12-05T16:49:32.0899204Z + lean -j1 -o ProjectionR5380Masks10.olean ProjectionR5380Masks10.lean
+2026-12-05T16:49:35.9597029Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:35.9774896Z Axiom audit passed for ProjectionR5380Masks10.lean
+2026-12-05T16:49:35.9806935Z 027b4b66419a933b1d7371182d47be36a81859a7d868274b6dc6cfe1ecf55a49 ProjectionR5380Masks11.lean
+2026-12-05T16:49:35.9807801Z + lean -j1 -o ProjectionR5380Masks11.olean ProjectionR5380Masks11.lean
+2026-12-05T16:49:40.1072356Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:40.1254420Z Axiom audit passed for ProjectionR5380Masks11.lean
+2026-12-05T16:49:40.1286647Z 1b1b07985a98312dcb0b6e6d8ee1efb790164deefacb978ed485170501fad392 ProjectionR5380Masks12.lean
+2026-12-05T16:49:40.1287310Z + lean -j1 -o ProjectionR5380Masks12.olean ProjectionR5380Masks12.lean
+2026-12-05T16:49:44.5638772Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:44.5816004Z Axiom audit passed for ProjectionR5380Masks12.lean
+2026-12-05T16:49:44.5848860Z e66c896f9f246fc027350ec82cdeb3bcd296b1a536286d09c8fe52f168421cef ProjectionR5380Masks13.lean
+2026-12-05T16:49:44.5849583Z + lean -j1 -o ProjectionR5380Masks13.olean ProjectionR5380Masks13.lean
+2026-12-05T16:49:47.3031778Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:47.3211921Z Axiom audit passed for ProjectionR5380Masks13.lean
+2026-12-05T16:49:47.3244499Z 86b65c0d7c449e153106e250c48fb906d37397e4663fdcf864873e52bbe16091 ProjectionR5380Masks14.lean
+2026-12-05T16:49:47.3245368Z + lean -j1 -o ProjectionR5380Masks14.olean ProjectionR5380Masks14.lean
+2026-12-05T16:49:49.7133856Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:49.7311301Z Axiom audit passed for ProjectionR5380Masks14.lean
+2026-12-05T16:49:49.7344423Z 29299b199c3cf90d196e0d59c96bd772532d560ce8f998d8e816c633eaecce82 ProjectionR5380Masks15.lean
+2026-12-05T16:49:52.2574202Z + lean -j1 -o ProjectionR5380Masks15.olean ProjectionR5380Masks15.lean
+2026-12-05T16:49:52.2574917Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask511' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:52.2759783Z Axiom audit passed for ProjectionR5380Masks15.lean
+2026-12-05T16:49:52.2791911Z a0f090b55bc8adcac2b1bb86097b227bc0936aaf6504c12faa092fa636754c2d ProjectionR5380Masks16.lean
+2026-12-05T16:49:52.2792739Z + lean -j1 -o ProjectionR5380Masks16.olean ProjectionR5380Masks16.lean
+2026-12-05T16:49:55.8682077Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask543' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:55.8867468Z Axiom audit passed for ProjectionR5380Masks16.lean
+2026-12-05T16:49:55.8901136Z e155547251d7c31d04ddbb7382855e4a8daf7dd1f2abb06c781a5a33fe93336a ProjectionR5380Masks17.lean
+2026-12-05T16:49:55.8901716Z + lean -j1 -o ProjectionR5380Masks17.olean ProjectionR5380Masks17.lean
+2026-12-05T16:49:58.9964596Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask575' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:49:59.0147430Z Axiom audit passed for ProjectionR5380Masks17.lean
+2026-12-05T16:49:59.0179187Z 60c901af31e6912bcdfcc640747f0d68ed91da035bf796531c8ce7210427e2a0 ProjectionR5380Masks18.lean
+2026-12-05T16:49:59.0179830Z + lean -j1 -o ProjectionR5380Masks18.olean ProjectionR5380Masks18.lean
+2026-12-05T16:50:01.6806778Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask607' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:01.6987540Z Axiom audit passed for ProjectionR5380Masks18.lean
+2026-12-05T16:50:01.7020177Z 108ee06b541553170ce8c404b058bb52a05ce330bb7873bcb7c6207e89af872e ProjectionR5380Masks19.lean
+2026-12-05T16:50:01.7020695Z + lean -j1 -o ProjectionR5380Masks19.olean ProjectionR5380Masks19.lean
+2026-12-05T16:50:05.2360007Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask639' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:05.2540346Z Axiom audit passed for ProjectionR5380Masks19.lean
+2026-12-05T16:50:05.2572886Z 5611049013d1c531f8715af45f7d2d6dd1d8032e5062398fe2624f663f146a4c ProjectionR5380Masks20.lean
+2026-12-05T16:50:05.2573450Z + lean -j1 -o ProjectionR5380Masks20.olean ProjectionR5380Masks20.lean
+2026-12-05T16:50:09.0687926Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask671' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:09.0866080Z Axiom audit passed for ProjectionR5380Masks20.lean
+2026-12-05T16:50:09.0898508Z 363cbb59a55820e9282e29eb9c68b51e835ee595928498f3b1a2220ee075e13c ProjectionR5380Masks21.lean
+2026-12-05T16:50:09.0899124Z + lean -j1 -o ProjectionR5380Masks21.olean ProjectionR5380Masks21.lean
+2026-12-05T16:50:12.7672668Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask703' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:12.7853556Z Axiom audit passed for ProjectionR5380Masks21.lean
+2026-12-05T16:50:12.7885577Z 28d8bbca2f68990bc97141f908608fe3bba396f3cd49610b3d7e9b14adb9673a ProjectionR5380Masks22.lean
+2026-12-05T16:50:12.7886337Z + lean -j1 -o ProjectionR5380Masks22.olean ProjectionR5380Masks22.lean
+2026-12-05T16:50:15.1056926Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask735' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:15.1239448Z Axiom audit passed for ProjectionR5380Masks22.lean
+2026-12-05T16:50:15.1271177Z 99cdf5cbf844961a5ba381d5c914c223b02682690cfae7e5a76b8f5c53085284 ProjectionR5380Masks23.lean
+2026-12-05T16:50:15.1272117Z + lean -j1 -o ProjectionR5380Masks23.olean ProjectionR5380Masks23.lean
+2026-12-05T16:50:17.7160435Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask767' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:17.7337343Z Axiom audit passed for ProjectionR5380Masks23.lean
+2026-12-05T16:50:17.7370192Z d926246c43914cb5d20a68d887d5a18efd78575ae6ce8e581d2556859361f2e8 ProjectionR5380Masks24.lean
+2026-12-05T16:50:17.7371080Z + lean -j1 -o ProjectionR5380Masks24.olean ProjectionR5380Masks24.lean
+2026-12-05T16:50:20.1428505Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask799' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:20.1610897Z Axiom audit passed for ProjectionR5380Masks24.lean
+2026-12-05T16:50:20.1643659Z 9b0032d7857eef5bf36665f2b394db4ea15131f2c3325dada522f49b4ff427d5 ProjectionR5380Masks25.lean
+2026-12-05T16:50:20.1644370Z + lean -j1 -o ProjectionR5380Masks25.olean ProjectionR5380Masks25.lean
+2026-12-05T16:50:26.7203374Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask831' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:26.7390055Z Axiom audit passed for ProjectionR5380Masks25.lean
+2026-12-05T16:50:26.7422582Z 017e2fbb3a13ca6b89093296da1091b4d883e62033b70a0916990be13965e44d ProjectionR5380Masks26.lean
+2026-12-05T16:50:26.7423285Z + lean -j1 -o ProjectionR5380Masks26.olean ProjectionR5380Masks26.lean
+2026-12-05T16:50:27.0102230Z 'Erdos132.Coverage.ProjectionRoot.R5380.mask833' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:27.0278397Z Axiom audit passed for ProjectionR5380Masks26.lean
+2026-12-05T16:50:27.0311279Z 9fe287de2b32862f5341e6247d9b6a795d9a3e004d3cf0e28128725c0b633450 ProjectionR5380Rows0.lean
+2026-12-05T16:50:27.0311974Z + lean -j1 -o ProjectionR5380Rows0.olean ProjectionR5380Rows0.lean
+2026-12-05T16:50:29.6113641Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs1671_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:29.6316053Z Axiom audit passed for ProjectionR5380Rows0.lean
+2026-12-05T16:50:29.6350253Z db031b9e234d7d2107a05149795674d498c383689b48bc02580434710d6a0998 ProjectionR5380Rows1.lean
+2026-12-05T16:50:29.6351283Z + lean -j1 -o ProjectionR5380Rows1.olean ProjectionR5380Rows1.lean
+2026-12-05T16:50:32.0878558Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs2319_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:32.1077391Z Axiom audit passed for ProjectionR5380Rows1.lean
+2026-12-05T16:50:32.1112984Z 553d6553f1130eb96f65328a3308eca1ab133ef08e577b64df84ad473ba9c41b ProjectionR5380Rows2.lean
+2026-12-05T16:50:32.1113526Z + lean -j1 -o ProjectionR5380Rows2.olean ProjectionR5380Rows2.lean
+2026-12-05T16:50:34.5746286Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs3111_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:34.5943000Z Axiom audit passed for ProjectionR5380Rows2.lean
+2026-12-05T16:50:34.5977466Z 99085afd81fba71912de77d260ec63999020e2298c889f428cc8feb26c22fbe0 ProjectionR5380Rows3.lean
+2026-12-05T16:50:34.5978017Z + lean -j1 -o ProjectionR5380Rows3.olean ProjectionR5380Rows3.lean
+2026-12-05T16:50:37.0455865Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs3175_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:37.0655838Z Axiom audit passed for ProjectionR5380Rows3.lean
+2026-12-05T16:50:37.0690972Z 2989edf52d467b45759822424def808ff33c043032008d07b96b60f36e6e7a12 ProjectionR5380Rows4.lean
+2026-12-05T16:50:39.4179474Z + lean -j1 -o ProjectionR5380Rows4.olean ProjectionR5380Rows4.lean
+2026-12-05T16:50:39.4180205Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs3255_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:39.4379188Z Axiom audit passed for ProjectionR5380Rows4.lean
+2026-12-05T16:50:39.4414079Z 6198026357ad854e525b60d7cd75a96bc861ce4fa4641cc8cb919bb3090d2e34 ProjectionR5380Rows5.lean
+2026-12-05T16:50:39.4415015Z + lean -j1 -o ProjectionR5380Rows5.olean ProjectionR5380Rows5.lean
+2026-12-05T16:50:41.9973564Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs3403_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:42.0173607Z Axiom audit passed for ProjectionR5380Rows5.lean
+2026-12-05T16:50:42.0208814Z 955a7403abaa46c39d59bf14d1ec820e8fc269ba064790c532a67bef0a0cfd9f ProjectionR5380Rows6.lean
+2026-12-05T16:50:42.0209438Z + lean -j1 -o ProjectionR5380Rows6.olean ProjectionR5380Rows6.lean
+2026-12-05T16:50:44.4504360Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs3614_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:44.4702165Z Axiom audit passed for ProjectionR5380Rows6.lean
+2026-12-05T16:50:44.4736847Z 9c040db28af087e72016d87335cc52e4da24f946bb7df494b3acbde5b92e109b ProjectionR5380Rows7.lean
+2026-12-05T16:50:44.4737356Z + lean -j1 -o ProjectionR5380Rows7.olean ProjectionR5380Rows7.lean
+2026-12-05T16:50:46.8206054Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs3879_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:46.8403190Z Axiom audit passed for ProjectionR5380Rows7.lean
+2026-12-05T16:50:46.8438587Z 05dd2221bbf1305572311410e1e12819afd3e5172eda094483db7cbfbc73a3a6 ProjectionR5380Rows8.lean
+2026-12-05T16:50:46.8439198Z + lean -j1 -o ProjectionR5380Rows8.olean ProjectionR5380Rows8.lean
+2026-12-05T16:50:48.1945098Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs4003_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:48.2132729Z Axiom audit passed for ProjectionR5380Rows8.lean
+2026-12-05T16:50:48.2165974Z 2c4f22cc0d326339d263359479b6954c636812484f591b8fadef8e3fcc951a66 ProjectionR5380.lean
+2026-12-05T16:50:48.2166759Z + lean -j1 -o ProjectionR5380.olean ProjectionR5380.lean
+2026-12-05T16:50:50.0587221Z 'Erdos132.Coverage.ProjectionRoot.R5380.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:50.0588375Z 'Erdos132.Coverage.ProjectionRoot.R5380.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:50.0763684Z Axiom audit passed for ProjectionR5380.lean
+2026-12-05T16:50:50.0795739Z 35537fac5ce6b7989ce016a3ed97f07a77ca035006886a52a86fe4703f729fdf ProjectionNumeric5380.lean
+2026-12-05T16:50:50.0796462Z + lean -j1 -o ProjectionNumeric5380.olean ProjectionNumeric5380.lean
+2026-12-05T16:50:50.2622284Z 'Erdos132.Coverage.ProjectionNumeric.R5380.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:50.2623243Z 'Erdos132.Coverage.ProjectionNumeric.R5380.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:50:50.2794042Z Axiom audit passed for ProjectionNumeric5380.lean
+2026-12-05T16:50:50.3343190Z 98 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:50:50.3392180Z 7b963ad54794f488bcfe1898c7e335cdc1ab01968e21fc3f955d8df1760dc6de ProjectionLight5381.lean
+2026-12-05T16:50:50.3392741Z + lean -j1 -o ProjectionLight5381.olean ProjectionLight5381.lean
+2026-12-05T16:50:50.6044205Z bbb4637e29b7dd435d5aa4c214a9b8f0f8601e88dd02a36f2fc0592a26339b9f ProjectionR5381Data.lean
+2026-12-05T16:50:50.6044720Z + lean -j1 -o ProjectionR5381Data.olean ProjectionR5381Data.lean
+2026-12-05T16:50:50.8580014Z 0f2f0e44efc258bf1c74884292a72d9cc0ae3aa0ad76ea8d8bd2fe6695bdab45 ProjectionR5381Masks0.lean
+2026-12-05T16:50:50.8581176Z + lean -j1 -o ProjectionR5381Masks0.olean ProjectionR5381Masks0.lean
+2026-12-05T16:50:55.8308391Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:50:55.8489399Z Axiom audit passed for ProjectionR5381Masks0.lean
+2026-12-05T16:50:55.8521949Z c1102c1c0be94663931ddd8d91833d94cdc5e27003272f8478258d29175873fc ProjectionR5381Masks1.lean
+2026-12-05T16:50:55.8522637Z + lean -j1 -o ProjectionR5381Masks1.olean ProjectionR5381Masks1.lean
+2026-12-05T16:51:00.1633090Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:00.1809440Z Axiom audit passed for ProjectionR5381Masks1.lean
+2026-12-05T16:51:00.1841455Z 910cd3904bcf79d60e04b5e673d5ccfb6b0fd2e45b120797ba657e2399907054 ProjectionR5381Masks2.lean
+2026-12-05T16:51:00.1841965Z + lean -j1 -o ProjectionR5381Masks2.olean ProjectionR5381Masks2.lean
+2026-12-05T16:51:04.4465290Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:04.4643534Z Axiom audit passed for ProjectionR5381Masks2.lean
+2026-12-05T16:51:04.4674621Z e6cc6102f75acb49a5e6441a4c9ceaba8f9f0ffccc1b609d8c2ea0aca4bdb116 ProjectionR5381Masks3.lean
+2026-12-05T16:51:04.4675296Z + lean -j1 -o ProjectionR5381Masks3.olean ProjectionR5381Masks3.lean
+2026-12-05T16:51:08.0027249Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:08.0205449Z Axiom audit passed for ProjectionR5381Masks3.lean
+2026-12-05T16:51:08.0236944Z 8246baaafc08245200342b60de16e55f1c86b8b923a4037b4e4df5f300de587c ProjectionR5381Masks4.lean
+2026-12-05T16:51:08.0237509Z + lean -j1 -o ProjectionR5381Masks4.olean ProjectionR5381Masks4.lean
+2026-12-05T16:51:11.9630265Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:11.9810983Z Axiom audit passed for ProjectionR5381Masks4.lean
+2026-12-05T16:51:11.9842212Z d1165396323448aabd063c1c2dd3c3836290dd39a87cd8bc7119aa91c973de6c ProjectionR5381Masks5.lean
+2026-12-05T16:51:11.9842813Z + lean -j1 -o ProjectionR5381Masks5.olean ProjectionR5381Masks5.lean
+2026-12-05T16:51:15.5941973Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:15.6121199Z Axiom audit passed for ProjectionR5381Masks5.lean
+2026-12-05T16:51:15.6152247Z 00b46fc430408e6fafedd792fcec3c230d8c1a7831973a6720e56a7f02258d66 ProjectionR5381Masks6.lean
+2026-12-05T16:51:15.6152873Z + lean -j1 -o ProjectionR5381Masks6.olean ProjectionR5381Masks6.lean
+2026-12-05T16:51:19.4295054Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:19.4473670Z Axiom audit passed for ProjectionR5381Masks6.lean
+2026-12-05T16:51:19.4504880Z 2acca35620f2e22b67334f95ca054d6a48b2f7fdba6e9fc6e53237c60df33371 ProjectionR5381Masks7.lean
+2026-12-05T16:51:19.4505616Z + lean -j1 -o ProjectionR5381Masks7.olean ProjectionR5381Masks7.lean
+2026-12-05T16:51:22.9306589Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:22.9477038Z Axiom audit passed for ProjectionR5381Masks7.lean
+2026-12-05T16:51:22.9508911Z 06b48b63cbd44d140316950d49f51f05e10cb6c50f1b71192be4cd148fe6302c ProjectionR5381Masks8.lean
+2026-12-05T16:51:22.9509632Z + lean -j1 -o ProjectionR5381Masks8.olean ProjectionR5381Masks8.lean
+2026-12-05T16:51:25.3241942Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:25.3415977Z Axiom audit passed for ProjectionR5381Masks8.lean
+2026-12-05T16:51:25.3447290Z b2aa158718b8a787469ea98fc74e207d874466b88fcca3029c950c413e885be5 ProjectionR5381Masks9.lean
+2026-12-05T16:51:25.3448186Z + lean -j1 -o ProjectionR5381Masks9.olean ProjectionR5381Masks9.lean
+2026-12-05T16:51:28.1902449Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:28.2077254Z Axiom audit passed for ProjectionR5381Masks9.lean
+2026-12-05T16:51:28.2109176Z acd39176be8ca4893374b7dad1844172f1aa019ffa05b12f7aa433b0b796b976 ProjectionR5381Masks10.lean
+2026-12-05T16:51:28.2109889Z + lean -j1 -o ProjectionR5381Masks10.olean ProjectionR5381Masks10.lean
+2026-12-05T16:51:31.1614933Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:31.1788757Z Axiom audit passed for ProjectionR5381Masks10.lean
+2026-12-05T16:51:31.1821278Z 23db07a29eb0292b0a3b3ef52f64a392dd198c2925eb5aa9baf2b6de5623bb23 ProjectionR5381Masks11.lean
+2026-12-05T16:51:31.1821795Z + lean -j1 -o ProjectionR5381Masks11.olean ProjectionR5381Masks11.lean
+2026-12-05T16:51:35.5764991Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:35.5938373Z Axiom audit passed for ProjectionR5381Masks11.lean
+2026-12-05T16:51:35.5970150Z 5aee15a31fa8c1e78bf1af815f866ac58348f5bc17be9aec5a423d42e84856a1 ProjectionR5381Masks12.lean
+2026-12-05T16:51:35.5970897Z + lean -j1 -o ProjectionR5381Masks12.olean ProjectionR5381Masks12.lean
+2026-12-05T16:51:39.9584226Z 'Erdos132.Coverage.ProjectionRoot.R5381.mask402' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:39.9760322Z Axiom audit passed for ProjectionR5381Masks12.lean
+2026-12-05T16:51:39.9793211Z 2e4f4eb8dec2e49b9efa0220e968596901c974aae313c3706b859f8ee67794a6 ProjectionR5381Rows0.lean
+2026-12-05T16:51:39.9793709Z + lean -j1 -o ProjectionR5381Rows0.olean ProjectionR5381Rows0.lean
+2026-12-05T16:51:41.8889779Z 'Erdos132.Coverage.ProjectionRoot.R5381.pairs2174_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:41.9080078Z Axiom audit passed for ProjectionR5381Rows0.lean
+2026-12-05T16:51:41.9112505Z 45276bbbdcc0938edbdfa3bf73a8ca5e081afe035b9cc37e17a21133b459dbc7 ProjectionR5381Rows1.lean
+2026-12-05T16:51:41.9113250Z + lean -j1 -o ProjectionR5381Rows1.olean ProjectionR5381Rows1.lean
+2026-12-05T16:51:43.7182067Z 'Erdos132.Coverage.ProjectionRoot.R5381.pairs2297_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:43.7372090Z Axiom audit passed for ProjectionR5381Rows1.lean
+2026-12-05T16:51:43.7404465Z fa7da58b69047e2bee2d817a18423255ed4d07f2d827d4fea08d4e7e30be85a4 ProjectionR5381Rows2.lean
+2026-12-05T16:51:43.7405010Z + lean -j1 -o ProjectionR5381Rows2.olean ProjectionR5381Rows2.lean
+2026-12-05T16:51:45.6305421Z 'Erdos132.Coverage.ProjectionRoot.R5381.pairs2555_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:45.6497760Z Axiom audit passed for ProjectionR5381Rows2.lean
+2026-12-05T16:51:45.6530886Z c6b5bc1fedede78db98ba3878e30cdd4875a42e495e36aba6d161fc9d71d9ff9 ProjectionR5381Rows3.lean
+2026-12-05T16:51:45.6531439Z + lean -j1 -o ProjectionR5381Rows3.olean ProjectionR5381Rows3.lean
+2026-12-05T16:51:47.4609862Z 'Erdos132.Coverage.ProjectionRoot.R5381.pairs2663_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:47.4799099Z Axiom audit passed for ProjectionR5381Rows3.lean
+2026-12-05T16:51:47.4832449Z 2d3fa30be0156abff1eb0eb6d0941acc1a2cc29a7f1a411a2c3cb5a0e7595fa5 ProjectionR5381Rows4.lean
+2026-12-05T16:51:47.4833033Z + lean -j1 -o ProjectionR5381Rows4.olean ProjectionR5381Rows4.lean
+2026-12-05T16:51:49.4285007Z 'Erdos132.Coverage.ProjectionRoot.R5381.pairs2861_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:49.4481063Z Axiom audit passed for ProjectionR5381Rows4.lean
+2026-12-05T16:51:49.4513148Z 5e24ef2e72bef4e35d3530f0e1585516c73d7ffac057a2ae1c30a702667a5129 ProjectionR5381Rows5.lean
+2026-12-05T16:51:49.4513856Z + lean -j1 -o ProjectionR5381Rows5.olean ProjectionR5381Rows5.lean
+2026-12-05T16:51:51.1934452Z 'Erdos132.Coverage.ProjectionRoot.R5381.pairs2991_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:51.2127680Z Axiom audit passed for ProjectionR5381Rows5.lean
+2026-12-05T16:51:51.2159628Z b2684c6d870806a0589e8bdfcb5379a1c027cf939f88e29d89350c71bf6b7091 ProjectionR5381.lean
+2026-12-05T16:51:51.2160245Z + lean -j1 -o ProjectionR5381.olean ProjectionR5381.lean
+2026-12-05T16:51:51.9177068Z 'Erdos132.Coverage.ProjectionRoot.R5381.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:51.9178114Z 'Erdos132.Coverage.ProjectionRoot.R5381.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:51.9350963Z Axiom audit passed for ProjectionR5381.lean
+2026-12-05T16:51:51.9384359Z c995cff2d3a0594582a07ee76876b20fc5ccc27882a9f48807bde8387706f667 ProjectionNumeric5381.lean
+2026-12-05T16:51:51.9384918Z + lean -j1 -o ProjectionNumeric5381.olean ProjectionNumeric5381.lean
+2026-12-05T16:51:52.1086621Z 'Erdos132.Coverage.ProjectionNumeric.R5381.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:52.1087652Z 'Erdos132.Coverage.ProjectionNumeric.R5381.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:51:52.1255295Z Axiom audit passed for ProjectionNumeric5381.lean
+2026-12-05T16:51:52.1836068Z 113 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:51:52.1882313Z 3cfb565ca96410450221f19435427c2577b3f77330f7d4b0f3ed937e309c7154 ProjectionLight5382.lean
+2026-12-05T16:51:52.1882918Z + lean -j1 -o ProjectionLight5382.olean ProjectionLight5382.lean
+2026-12-05T16:51:52.4639271Z 28fd49efe051dbf9b3c523a7878e40a2c07b2b964d0128058fff539c2a9659cc ProjectionR5382Data.lean
+2026-12-05T16:51:52.4639933Z + lean -j1 -o ProjectionR5382Data.olean ProjectionR5382Data.lean
+2026-12-05T16:51:52.7654043Z acd84937450c7e5f7a9f7f5cf6375e69080bc958152fd83920aad2de865b011c ProjectionR5382Masks0.lean
+2026-12-05T16:51:52.7654599Z + lean -j1 -o ProjectionR5382Masks0.olean ProjectionR5382Masks0.lean
+2026-12-05T16:51:57.1171202Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:51:57.1346295Z Axiom audit passed for ProjectionR5382Masks0.lean
+2026-12-05T16:51:57.1377647Z fbfd0d9c94734804fbede943c1a8867f1526b31d4af34b60f0bd320fa6286c00 ProjectionR5382Masks1.lean
+2026-12-05T16:51:57.1378201Z + lean -j1 -o ProjectionR5382Masks1.olean ProjectionR5382Masks1.lean
+2026-12-05T16:52:00.8865934Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:00.9047327Z Axiom audit passed for ProjectionR5382Masks1.lean
+2026-12-05T16:52:00.9079593Z 5e8de6010896eeb2953c36434d8c64908a6cea211f65de93c480d9289f81fa7f ProjectionR5382Masks2.lean
+2026-12-05T16:52:00.9080287Z + lean -j1 -o ProjectionR5382Masks2.olean ProjectionR5382Masks2.lean
+2026-12-05T16:52:04.6901911Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:04.7082381Z Axiom audit passed for ProjectionR5382Masks2.lean
+2026-12-05T16:52:04.7114326Z 0eac268e0115ad9a07acbb49b67f7502a70f9b48c6ac690e2ece7d27fe8fbb5d ProjectionR5382Masks3.lean
+2026-12-05T16:52:04.7115070Z + lean -j1 -o ProjectionR5382Masks3.olean ProjectionR5382Masks3.lean
+2026-12-05T16:52:08.5067049Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:08.5243890Z Axiom audit passed for ProjectionR5382Masks3.lean
+2026-12-05T16:52:08.5275985Z 0a37ceb67fdaece06342f6c7b2f800d82be4c88feb35fb40476c0f081f9176f5 ProjectionR5382Masks4.lean
+2026-12-05T16:52:08.5276678Z + lean -j1 -o ProjectionR5382Masks4.olean ProjectionR5382Masks4.lean
+2026-12-05T16:52:12.3163424Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:12.3345613Z Axiom audit passed for ProjectionR5382Masks4.lean
+2026-12-05T16:52:12.3377693Z e31a6bc77a5dd9d1c131c9baa456c3880291998d5f299adc78d14495b7eb43df ProjectionR5382Masks5.lean
+2026-12-05T16:52:12.3378356Z + lean -j1 -o ProjectionR5382Masks5.olean ProjectionR5382Masks5.lean
+2026-12-05T16:52:16.5646676Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:16.5827322Z Axiom audit passed for ProjectionR5382Masks5.lean
+2026-12-05T16:52:16.5859114Z f2ca436844603692d60033380da79d97e219c2b3be10be045ebfc7a854d11074 ProjectionR5382Masks6.lean
+2026-12-05T16:52:16.5859807Z + lean -j1 -o ProjectionR5382Masks6.olean ProjectionR5382Masks6.lean
+2026-12-05T16:52:20.1932868Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:20.2106770Z Axiom audit passed for ProjectionR5382Masks6.lean
+2026-12-05T16:52:20.2139442Z 0788e274c1d439b3902b4d7193b8c0fab201d6ca024e5f1d2c91f1a75183889f ProjectionR5382Masks7.lean
+2026-12-05T16:52:20.2139969Z + lean -j1 -o ProjectionR5382Masks7.olean ProjectionR5382Masks7.lean
+2026-12-05T16:52:24.0305208Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:24.0482241Z Axiom audit passed for ProjectionR5382Masks7.lean
+2026-12-05T16:52:24.0513114Z 83230dc9028d54ca2e004b2f4b85d5591d0da9d0ceeca0ed7e333b484c2b9746 ProjectionR5382Masks8.lean
+2026-12-05T16:52:24.0513627Z + lean -j1 -o ProjectionR5382Masks8.olean ProjectionR5382Masks8.lean
+2026-12-05T16:52:28.0721077Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:28.0896647Z Axiom audit passed for ProjectionR5382Masks8.lean
+2026-12-05T16:52:28.0927830Z 46f6f52d785cb73acb0b372fdf7d9383db80a11e5f8e18c8fa850e5e0f5d4d4a ProjectionR5382Masks9.lean
+2026-12-05T16:52:28.0928553Z + lean -j1 -o ProjectionR5382Masks9.olean ProjectionR5382Masks9.lean
+2026-12-05T16:52:30.6879622Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:30.7054823Z Axiom audit passed for ProjectionR5382Masks9.lean
+2026-12-05T16:52:30.7085457Z b7c7a7b7072b97caaf70273450193b5749ba39d7f6a844fa4c701061f746c58b ProjectionR5382Masks10.lean
+2026-12-05T16:52:30.7086248Z + lean -j1 -o ProjectionR5382Masks10.olean ProjectionR5382Masks10.lean
+2026-12-05T16:52:33.0646815Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:33.0825782Z Axiom audit passed for ProjectionR5382Masks10.lean
+2026-12-05T16:52:33.0858737Z 58442f7195a0bb833d17271e0b443c71e14398fdaa060b29d662c1024d10bafa ProjectionR5382Masks11.lean
+2026-12-05T16:52:33.0859561Z + lean -j1 -o ProjectionR5382Masks11.olean ProjectionR5382Masks11.lean
+2026-12-05T16:52:35.2305386Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:35.2481317Z Axiom audit passed for ProjectionR5382Masks11.lean
+2026-12-05T16:52:35.2512286Z 06906f639a156c302965b224d4048c183bba9d0d06deb3461bac01aa6b2abe3c ProjectionR5382Masks12.lean
+2026-12-05T16:52:35.2512990Z + lean -j1 -o ProjectionR5382Masks12.olean ProjectionR5382Masks12.lean
+2026-12-05T16:52:37.8891502Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:37.9067703Z Axiom audit passed for ProjectionR5382Masks12.lean
+2026-12-05T16:52:37.9098885Z 074581888c113e4d2226420aa2e5c297c2591665a91b4b74d02060bb6d6d4a3c ProjectionR5382Masks13.lean
+2026-12-05T16:52:37.9099676Z + lean -j1 -o ProjectionR5382Masks13.olean ProjectionR5382Masks13.lean
+2026-12-05T16:52:41.1459395Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:41.1635141Z Axiom audit passed for ProjectionR5382Masks13.lean
+2026-12-05T16:52:41.1666906Z fa60630d3113d574acfd2df5b7a389141f14076e1023a457c6d2756463dc9e31 ProjectionR5382Masks14.lean
+2026-12-05T16:52:41.1667455Z + lean -j1 -o ProjectionR5382Masks14.olean ProjectionR5382Masks14.lean
+2026-12-05T16:52:44.2014678Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:44.2191730Z Axiom audit passed for ProjectionR5382Masks14.lean
+2026-12-05T16:52:44.2221710Z 3bad728598aba8e1e9eaf2eb62be25a1f0c816719000870e1590e41fb95a074a ProjectionR5382Masks15.lean
+2026-12-05T16:52:44.2222467Z + lean -j1 -o ProjectionR5382Masks15.olean ProjectionR5382Masks15.lean
+2026-12-05T16:52:47.9834685Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask511' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:48.0010282Z Axiom audit passed for ProjectionR5382Masks15.lean
+2026-12-05T16:52:48.0041512Z db776a35bb55d31376a2bcfd72c7804919c8e53c6fa7a9d5a8590ca107f857d9 ProjectionR5382Masks16.lean
+2026-12-05T16:52:48.0042294Z + lean -j1 -o ProjectionR5382Masks16.olean ProjectionR5382Masks16.lean
+2026-12-05T16:52:50.7897981Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask543' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:50.8074257Z Axiom audit passed for ProjectionR5382Masks16.lean
+2026-12-05T16:52:50.8105774Z 782273c6de904e820e8010bc2a3f129c82e8e196e65f953f8811edcb94ee49b9 ProjectionR5382Masks17.lean
+2026-12-05T16:52:50.8106772Z + lean -j1 -o ProjectionR5382Masks17.olean ProjectionR5382Masks17.lean
+2026-12-05T16:52:53.2320022Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask575' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:52:53.2501294Z Axiom audit passed for ProjectionR5382Masks17.lean
+2026-12-05T16:52:53.2533179Z eb1e0558326555f860b9f1e844953067280e1574748ae80a9b9d59b0232b4e39 ProjectionR5382Masks18.lean
+2026-12-05T16:52:53.2533851Z + lean -j1 -o ProjectionR5382Masks18.olean ProjectionR5382Masks18.lean
+2026-12-05T16:53:00.7219612Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask607' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:00.7401812Z Axiom audit passed for ProjectionR5382Masks18.lean
+2026-12-05T16:53:00.7433507Z de676eed943016e5f73854a82000555b328f608d77eee58dcf1482918d406c62 ProjectionR5382Masks19.lean
+2026-12-05T16:53:00.7434182Z + lean -j1 -o ProjectionR5382Masks19.olean ProjectionR5382Masks19.lean
+2026-12-05T16:53:01.3030483Z 'Erdos132.Coverage.ProjectionRoot.R5382.mask618' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:01.3199442Z Axiom audit passed for ProjectionR5382Masks19.lean
+2026-12-05T16:53:01.3232628Z 57218965981b3c10f77f06b9c785359f4d77c0c9789d390295f27fdef762734e ProjectionR5382Rows0.lean
+2026-12-05T16:53:01.3233233Z + lean -j1 -o ProjectionR5382Rows0.olean ProjectionR5382Rows0.lean
+2026-12-05T16:53:03.5227704Z 'Erdos132.Coverage.ProjectionRoot.R5382.pairs638_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:03.5419777Z Axiom audit passed for ProjectionR5382Rows0.lean
+2026-12-05T16:53:03.5451834Z 53c13ce65465535663f0118fd2cd0e3f16da5ea0a4c25d138c9d19cd5506d9ab ProjectionR5382Rows1.lean
+2026-12-05T16:53:03.5452640Z + lean -j1 -o ProjectionR5382Rows1.olean ProjectionR5382Rows1.lean
+2026-12-05T16:53:05.7908870Z 'Erdos132.Coverage.ProjectionRoot.R5382.pairs1167_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:05.8105723Z Axiom audit passed for ProjectionR5382Rows1.lean
+2026-12-05T16:53:05.8138143Z f6b1f09cbfd6d597253e844be1b244b0645ef7e872327937fe64774a424b9e6b ProjectionR5382Rows2.lean
+2026-12-05T16:53:05.8138812Z + lean -j1 -o ProjectionR5382Rows2.olean ProjectionR5382Rows2.lean
+2026-12-05T16:53:07.9793826Z 'Erdos132.Coverage.ProjectionRoot.R5382.pairs2547_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:07.9986625Z Axiom audit passed for ProjectionR5382Rows2.lean
+2026-12-05T16:53:08.0017937Z 11732e564916c7728842b5650a278b05fac2dc8e9e60891ee95eaff6a5128fd6 ProjectionR5382Rows3.lean
+2026-12-05T16:53:08.0018627Z + lean -j1 -o ProjectionR5382Rows3.olean ProjectionR5382Rows3.lean
+2026-12-05T16:53:10.2348287Z 'Erdos132.Coverage.ProjectionRoot.R5382.pairs2895_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:10.2542862Z Axiom audit passed for ProjectionR5382Rows3.lean
+2026-12-05T16:53:10.2574941Z 1024ec79c19461abab7d0257c04fc04c94932704ad53235425716ce80c49315c ProjectionR5382Rows4.lean
+2026-12-05T16:53:10.2575686Z + lean -j1 -o ProjectionR5382Rows4.olean ProjectionR5382Rows4.lean
+2026-12-05T16:53:11.9952568Z 'Erdos132.Coverage.ProjectionRoot.R5382.pairs3382_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:12.0143507Z Axiom audit passed for ProjectionR5382Rows4.lean
+2026-12-05T16:53:12.0175216Z f051f496ca7549d89e3e147757c6062b63f895eae4e5abceabc8da7d286c2358 ProjectionR5382.lean
+2026-12-05T16:53:12.0175703Z + lean -j1 -o ProjectionR5382.olean ProjectionR5382.lean
+2026-12-05T16:53:12.5013329Z 'Erdos132.Coverage.ProjectionRoot.R5382.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:12.5014254Z 'Erdos132.Coverage.ProjectionRoot.R5382.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:12.5186177Z Axiom audit passed for ProjectionR5382.lean
+2026-12-05T16:53:12.5218918Z 6bd1b20582a1f13a6b68755a97c47e410e4ceceeb59a0b383e0252fdac48f266 ProjectionNumeric5382.lean
+2026-12-05T16:53:12.5219508Z + lean -j1 -o ProjectionNumeric5382.olean ProjectionNumeric5382.lean
+2026-12-05T16:53:12.6877546Z 'Erdos132.Coverage.ProjectionNumeric.R5382.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:12.6878402Z 'Erdos132.Coverage.ProjectionNumeric.R5382.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:12.7046364Z Axiom audit passed for ProjectionNumeric5382.lean
+2026-12-05T16:53:12.7532409Z 167 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:53:12.7570201Z f56dfcbd713e8e8f09af3d292a9e46536f4c692c4a81d7cacd1df958e3713a0e ProjectionLight5383.lean
+2026-12-05T16:53:12.7571019Z + lean -j1 -o ProjectionLight5383.olean ProjectionLight5383.lean
+2026-12-05T16:53:13.0904342Z 49e03344409d5fa376c9b5baf7596c63b588b45f14c796eeccec40351cb662f7 ProjectionR5383Data.lean
+2026-12-05T16:53:13.0905162Z + lean -j1 -o ProjectionR5383Data.olean ProjectionR5383Data.lean
+2026-12-05T16:53:13.3088081Z 49939525cbc75c7f8b7a51ab6398e6989ba1375d9368f9982f661cfa505a350d ProjectionR5383Masks0.lean
+2026-12-05T16:53:17.1424116Z + lean -j1 -o ProjectionR5383Masks0.olean ProjectionR5383Masks0.lean
+2026-12-05T16:53:17.1424606Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:17.1598032Z Axiom audit passed for ProjectionR5383Masks0.lean
+2026-12-05T16:53:17.1629568Z 741bdb5f0a880952adf38cad4511db4f23314914a0eb818ab4889865141ac5b8 ProjectionR5383Masks1.lean
+2026-12-05T16:53:17.1630135Z + lean -j1 -o ProjectionR5383Masks1.olean ProjectionR5383Masks1.lean
+2026-12-05T16:53:20.9867924Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:21.0042001Z Axiom audit passed for ProjectionR5383Masks1.lean
+2026-12-05T16:53:21.0073287Z c9754ec299720a6fc37b138de734eb3cd1943605094495e64869d0941c74591c ProjectionR5383Masks2.lean
+2026-12-05T16:53:21.0073789Z + lean -j1 -o ProjectionR5383Masks2.olean ProjectionR5383Masks2.lean
+2026-12-05T16:53:25.1202992Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:25.1383243Z Axiom audit passed for ProjectionR5383Masks2.lean
+2026-12-05T16:53:25.1415195Z 743bcc7813d9295eabda1a83e22b834fa44fcf2c22bf78b2e8685e05cbdd1437 ProjectionR5383Masks3.lean
+2026-12-05T16:53:25.1415787Z + lean -j1 -o ProjectionR5383Masks3.olean ProjectionR5383Masks3.lean
+2026-12-05T16:53:29.8325609Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:29.8501214Z Axiom audit passed for ProjectionR5383Masks3.lean
+2026-12-05T16:53:29.8532900Z a65291c17f56480f35909e97088a7a8ddf9b70b91838c14bf1bfd5c21a7cf71e ProjectionR5383Masks4.lean
+2026-12-05T16:53:29.8533516Z + lean -j1 -o ProjectionR5383Masks4.olean ProjectionR5383Masks4.lean
+2026-12-05T16:53:33.5726248Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:33.5901660Z Axiom audit passed for ProjectionR5383Masks4.lean
+2026-12-05T16:53:33.5932674Z 92933a2ad8056bf120d62bb7c6b13c842767c1ef694f692847c863e755ccbc44 ProjectionR5383Masks5.lean
+2026-12-05T16:53:33.5933212Z + lean -j1 -o ProjectionR5383Masks5.olean ProjectionR5383Masks5.lean
+2026-12-05T16:53:37.1024351Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:37.1202958Z Axiom audit passed for ProjectionR5383Masks5.lean
+2026-12-05T16:53:37.1236270Z 7c034cd2e9ebcf2b7af0cd6cfe21d503307b9062905047b685fe7a30c8166a59 ProjectionR5383Masks6.lean
+2026-12-05T16:53:37.1236809Z + lean -j1 -o ProjectionR5383Masks6.olean ProjectionR5383Masks6.lean
+2026-12-05T16:53:40.9937473Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:41.0114533Z Axiom audit passed for ProjectionR5383Masks6.lean
+2026-12-05T16:53:41.0145547Z 0e7747e841bd1781e0803f097f71b5bf50a53ef5fa38a048f9d35eb10648a85d ProjectionR5383Masks7.lean
+2026-12-05T16:53:41.0146241Z + lean -j1 -o ProjectionR5383Masks7.olean ProjectionR5383Masks7.lean
+2026-12-05T16:53:44.5065968Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:44.5242172Z Axiom audit passed for ProjectionR5383Masks7.lean
+2026-12-05T16:53:44.5273679Z fec35a25a0b028c376e77248a649e487af9f1e7da776d3cd1e7d43b3499db902 ProjectionR5383Masks8.lean
+2026-12-05T16:53:44.5274691Z + lean -j1 -o ProjectionR5383Masks8.olean ProjectionR5383Masks8.lean
+2026-12-05T16:53:51.4355672Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:51.4535281Z Axiom audit passed for ProjectionR5383Masks8.lean
+2026-12-05T16:53:51.4565788Z 6cb032ab2e34eba3400f3f2a3e02a58f7fa641dec5f7f36f9451c706d0d71bc2 ProjectionR5383Masks9.lean
+2026-12-05T16:53:51.4566549Z + lean -j1 -o ProjectionR5383Masks9.olean ProjectionR5383Masks9.lean
+2026-12-05T16:53:52.7582529Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:52.7758432Z Axiom audit passed for ProjectionR5383Masks9.lean
+2026-12-05T16:53:52.7790550Z d3e2bd453a7147c63506fe406a3e13939c1bef91175c417379e78e8db063a507 ProjectionR5383Masks10.lean
+2026-12-05T16:53:52.7791320Z + lean -j1 -o ProjectionR5383Masks10.olean ProjectionR5383Masks10.lean
+2026-12-05T16:53:54.0517597Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:54.0692806Z Axiom audit passed for ProjectionR5383Masks10.lean
+2026-12-05T16:53:54.0723531Z 5407b0ff01539ece2da9a857d70b23ddcad839db7be60054b2ee25c7390186be ProjectionR5383Masks11.lean
+2026-12-05T16:53:54.0724349Z + lean -j1 -o ProjectionR5383Masks11.olean ProjectionR5383Masks11.lean
+2026-12-05T16:53:54.4727438Z 'Erdos132.Coverage.ProjectionRoot.R5383.mask357' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:53:54.4903360Z Axiom audit passed for ProjectionR5383Masks11.lean
+2026-12-05T16:53:54.4935401Z 1e21ba70029238014ae88d7e9fa51be91e122ae049ea36fd61cd5eb41a14e285 ProjectionR5383Rows0.lean
+2026-12-05T16:53:54.4935928Z + lean -j1 -o ProjectionR5383Rows0.olean ProjectionR5383Rows0.lean
+2026-12-05T16:53:56.5193183Z 'Erdos132.Coverage.ProjectionRoot.R5383.pairs842_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:56.5389774Z Axiom audit passed for ProjectionR5383Rows0.lean
+2026-12-05T16:53:56.5421174Z b49f53c08e8fec042d98f59d6a02115c05f1fe8c1048e1daffe7906356f9f238 ProjectionR5383Rows1.lean
+2026-12-05T16:53:56.5421890Z + lean -j1 -o ProjectionR5383Rows1.olean ProjectionR5383Rows1.lean
+2026-12-05T16:53:58.4369390Z 'Erdos132.Coverage.ProjectionRoot.R5383.pairs2727_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:58.4559428Z Axiom audit passed for ProjectionR5383Rows1.lean
+2026-12-05T16:53:58.4591484Z 9766ff8e108934202fd3e84f7d6aebc0885f748afdafeb5e3d03cc03662c3d95 ProjectionR5383Rows2.lean
+2026-12-05T16:53:58.4592146Z + lean -j1 -o ProjectionR5383Rows2.olean ProjectionR5383Rows2.lean
+2026-12-05T16:53:59.6940521Z 'Erdos132.Coverage.ProjectionRoot.R5383.pairs3624_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:53:59.7126385Z Axiom audit passed for ProjectionR5383Rows2.lean
+2026-12-05T16:53:59.7157484Z bdcd8e0e60a3befdf4fac3249f30872c2be94c70c908d3df685c07d430d293ca ProjectionR5383.lean
+2026-12-05T16:53:59.7157961Z + lean -j1 -o ProjectionR5383.olean ProjectionR5383.lean
+2026-12-05T16:54:00.0053101Z 'Erdos132.Coverage.ProjectionRoot.R5383.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:00.0053944Z 'Erdos132.Coverage.ProjectionRoot.R5383.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:00.0226247Z Axiom audit passed for ProjectionR5383.lean
+2026-12-05T16:54:00.0257617Z ee580054d1635cac9f091fe18039f69735ac035431086f1bb6f07dd8c212aa64 ProjectionNumeric5383.lean
+2026-12-05T16:54:00.0258323Z + lean -j1 -o ProjectionNumeric5383.olean ProjectionNumeric5383.lean
+2026-12-05T16:54:00.1913009Z 'Erdos132.Coverage.ProjectionNumeric.R5383.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:00.1913689Z 'Erdos132.Coverage.ProjectionNumeric.R5383.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:00.2082484Z Axiom audit passed for ProjectionNumeric5383.lean
+2026-12-05T16:54:00.2544816Z 97 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:54:00.2584998Z 8f53a4227d53aea6eb54c67b329a08fe3b591ffa4e43e16eab239ef2481abd51 ProjectionLight5384.lean
+2026-12-05T16:54:00.2585633Z + lean -j1 -o ProjectionLight5384.olean ProjectionLight5384.lean
+2026-12-05T16:54:00.5079612Z ea985ae579367d3d33ea854ba4a83e63be4ffb1eb68045d4705ac10c214d51fd ProjectionR5384Data.lean
+2026-12-05T16:54:00.5080395Z + lean -j1 -o ProjectionR5384Data.olean ProjectionR5384Data.lean
+2026-12-05T16:54:00.7207365Z 0199339783c7ffd31a7b335c72f189573288c163bb5e2be04725b883fd655b23 ProjectionR5384Masks0.lean
+2026-12-05T16:54:00.7208153Z + lean -j1 -o ProjectionR5384Masks0.olean ProjectionR5384Masks0.lean
+2026-12-05T16:54:04.5710210Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:04.5883540Z Axiom audit passed for ProjectionR5384Masks0.lean
+2026-12-05T16:54:04.5914769Z 90e00cae1625cc97666c5b81d40b90c582ff43bcf961ef71aa01b3d0a94a1091 ProjectionR5384Masks1.lean
+2026-12-05T16:54:04.5915384Z + lean -j1 -o ProjectionR5384Masks1.olean ProjectionR5384Masks1.lean
+2026-12-05T16:54:08.7993006Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:08.8167280Z Axiom audit passed for ProjectionR5384Masks1.lean
+2026-12-05T16:54:08.8198339Z d9c62d717f3a7a390b6f207822e246386276498ef4bc17a993cca31e08411d46 ProjectionR5384Masks2.lean
+2026-12-05T16:54:08.8198962Z + lean -j1 -o ProjectionR5384Masks2.olean ProjectionR5384Masks2.lean
+2026-12-05T16:54:12.2911664Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:12.3091003Z Axiom audit passed for ProjectionR5384Masks2.lean
+2026-12-05T16:54:12.3121708Z 670c5fafceba31354bfc0da69d16e2547195fd3b9487a1f418a9d514ce630519 ProjectionR5384Masks3.lean
+2026-12-05T16:54:12.3122269Z + lean -j1 -o ProjectionR5384Masks3.olean ProjectionR5384Masks3.lean
+2026-12-05T16:54:15.7631414Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:15.7812028Z Axiom audit passed for ProjectionR5384Masks3.lean
+2026-12-05T16:54:15.7844092Z 4de8739305eb1705d32b73f390063d3b26a2840f7c0e77fc6a7cd85915f71574 ProjectionR5384Masks4.lean
+2026-12-05T16:54:15.7844851Z + lean -j1 -o ProjectionR5384Masks4.olean ProjectionR5384Masks4.lean
+2026-12-05T16:54:19.1313479Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:19.1491445Z Axiom audit passed for ProjectionR5384Masks4.lean
+2026-12-05T16:54:19.1523229Z bb633889ec82f60aba514c1982951c9cac1def075db6c0f80c6b5745c2b1b2d2 ProjectionR5384Masks5.lean
+2026-12-05T16:54:19.1523939Z + lean -j1 -o ProjectionR5384Masks5.olean ProjectionR5384Masks5.lean
+2026-12-05T16:54:22.6233139Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:22.6412658Z Axiom audit passed for ProjectionR5384Masks5.lean
+2026-12-05T16:54:22.6444079Z 5c24d34d123e19285166791f51f73f1add7508c41404f8c770270e1ee793401b ProjectionR5384Masks6.lean
+2026-12-05T16:54:22.6444854Z + lean -j1 -o ProjectionR5384Masks6.olean ProjectionR5384Masks6.lean
+2026-12-05T16:54:26.4883588Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:26.5056699Z Axiom audit passed for ProjectionR5384Masks6.lean
+2026-12-05T16:54:26.5087338Z 94fad7c46a19995bd4c8765a55e483dd202d2f620a2a1399f9282d53efbd2b6c ProjectionR5384Masks7.lean
+2026-12-05T16:54:26.5088088Z + lean -j1 -o ProjectionR5384Masks7.olean ProjectionR5384Masks7.lean
+2026-12-05T16:54:32.2896182Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:32.3070826Z Axiom audit passed for ProjectionR5384Masks7.lean
+2026-12-05T16:54:32.3103406Z 2dda985b678ff94b3b997630a67e1fb8121ecf6fe9f1886c90709ea6d8b0677f ProjectionR5384Masks8.lean
+2026-12-05T16:54:32.3104042Z + lean -j1 -o ProjectionR5384Masks8.olean ProjectionR5384Masks8.lean
+2026-12-05T16:54:33.0942235Z 'Erdos132.Coverage.ProjectionRoot.R5384.mask270' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:33.1113452Z Axiom audit passed for ProjectionR5384Masks8.lean
+2026-12-05T16:54:33.1144930Z d37c78c899def73632dd7910169d888621774dcdad49ba5f2bca77e4c772f8e2 ProjectionR5384Rows0.lean
+2026-12-05T16:54:33.1145913Z + lean -j1 -o ProjectionR5384Rows0.olean ProjectionR5384Rows0.lean
+2026-12-05T16:54:34.9850190Z 'Erdos132.Coverage.ProjectionRoot.R5384.pairs1168_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:35.0044310Z Axiom audit passed for ProjectionR5384Rows0.lean
+2026-12-05T16:54:35.0076554Z 1f46450f0a74ded051a5ee01fcb6fdc12c65b164d7dec74b25ae4c1ce76c8c1e ProjectionR5384Rows1.lean
+2026-12-05T16:54:35.0077443Z + lean -j1 -o ProjectionR5384Rows1.olean ProjectionR5384Rows1.lean
+2026-12-05T16:54:36.7356334Z 'Erdos132.Coverage.ProjectionRoot.R5384.pairs2069_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:36.7547385Z Axiom audit passed for ProjectionR5384Rows1.lean
+2026-12-05T16:54:36.7578074Z 1f9dd2ed1c37ce0c37f3b2e6e487eb5f9b99a2e591cb5a4838b8c6b44a17fde9 ProjectionR5384Rows2.lean
+2026-12-05T16:54:36.7578731Z + lean -j1 -o ProjectionR5384Rows2.olean ProjectionR5384Rows2.lean
+2026-12-05T16:54:37.3469495Z 'Erdos132.Coverage.ProjectionRoot.R5384.pairs3135_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:37.3647550Z Axiom audit passed for ProjectionR5384Rows2.lean
+2026-12-05T16:54:37.3679086Z 27e4276a82bcd6ce217ee50bdbdc3fdf884544ed9b6b1180414e507c8fb470bb ProjectionR5384.lean
+2026-12-05T16:54:37.3679817Z + lean -j1 -o ProjectionR5384.olean ProjectionR5384.lean
+2026-12-05T16:54:37.6345663Z 'Erdos132.Coverage.ProjectionRoot.R5384.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:37.6346497Z 'Erdos132.Coverage.ProjectionRoot.R5384.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:37.6511538Z Axiom audit passed for ProjectionR5384.lean
+2026-12-05T16:54:37.6542651Z 594d9f3e794d0c53b89eac0b39e7a06cccf5501bc7f4d4ff48120b1193ff1949 ProjectionNumeric5384.lean
+2026-12-05T16:54:37.6543424Z + lean -j1 -o ProjectionNumeric5384.olean ProjectionNumeric5384.lean
+2026-12-05T16:54:37.8179522Z 'Erdos132.Coverage.ProjectionNumeric.R5384.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:37.8180310Z 'Erdos132.Coverage.ProjectionNumeric.R5384.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:54:37.8348736Z Axiom audit passed for ProjectionNumeric5384.lean
+2026-12-05T16:54:37.8881919Z 180 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:54:37.8925705Z deac761730cd5e879d4f5dab89a120d1eb6bdaee4f0a28c0cd6ab921b7decc7d ProjectionLight5385.lean
+2026-12-05T16:54:37.8926380Z + lean -j1 -o ProjectionLight5385.olean ProjectionLight5385.lean
+2026-12-05T16:54:38.2465288Z b50d7fbc137de27233cbddbbbbe79a7f9646727614856fafcedb7885a3b47c87 ProjectionR5385Data.lean
+2026-12-05T16:54:38.2465937Z + lean -j1 -o ProjectionR5385Data.olean ProjectionR5385Data.lean
+2026-12-05T16:54:38.5032483Z 4497ec5b669e5c2c6af4529631680f61daad7fcb6cc40089d7a11df50e00038b ProjectionR5385Masks0.lean
+2026-12-05T16:54:38.5033137Z + lean -j1 -o ProjectionR5385Masks0.olean ProjectionR5385Masks0.lean
+2026-12-05T16:54:42.7904632Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:42.8083460Z Axiom audit passed for ProjectionR5385Masks0.lean
+2026-12-05T16:54:42.8115586Z 96e32f9df64faadafd709f724be0d2b874a1a814bfd7dca0fc4070f16bd57dbd ProjectionR5385Masks1.lean
+2026-12-05T16:54:42.8116231Z + lean -j1 -o ProjectionR5385Masks1.olean ProjectionR5385Masks1.lean
+2026-12-05T16:54:47.0614394Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:47.0792248Z Axiom audit passed for ProjectionR5385Masks1.lean
+2026-12-05T16:54:47.0824329Z 4ecb201daf0ce4b38ce10cc9474fdea9cdd546841146700c8088b0fa18d4f063 ProjectionR5385Masks2.lean
+2026-12-05T16:54:47.0825057Z + lean -j1 -o ProjectionR5385Masks2.olean ProjectionR5385Masks2.lean
+2026-12-05T16:54:51.4423388Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:51.4601975Z Axiom audit passed for ProjectionR5385Masks2.lean
+2026-12-05T16:54:51.4632832Z 22740e41d4a93e6687df1422bb3fdb643b83f1f03bd3f580818365cb0e2eb6f9 ProjectionR5385Masks3.lean
+2026-12-05T16:54:51.4633545Z + lean -j1 -o ProjectionR5385Masks3.olean ProjectionR5385Masks3.lean
+2026-12-05T16:54:55.3465686Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:54:55.3640701Z Axiom audit passed for ProjectionR5385Masks3.lean
+2026-12-05T16:54:55.3672242Z 7f8664d72856b7f0892874f38e1f1dbfdea47ad772a1c82c5322d1bc91b6cd60 ProjectionR5385Masks4.lean
+2026-12-05T16:54:55.3672762Z + lean -j1 -o ProjectionR5385Masks4.olean ProjectionR5385Masks4.lean
+2026-12-05T16:55:00.0482822Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:00.0663032Z Axiom audit passed for ProjectionR5385Masks4.lean
+2026-12-05T16:55:00.0694294Z 40f8257a6c3c0df2ab03154c45be604f9ba7dc44732e8190d2e01b32adc80697 ProjectionR5385Masks5.lean
+2026-12-05T16:55:00.0694958Z + lean -j1 -o ProjectionR5385Masks5.olean ProjectionR5385Masks5.lean
+2026-12-05T16:55:04.1418260Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:04.1599244Z Axiom audit passed for ProjectionR5385Masks5.lean
+2026-12-05T16:55:04.1630839Z 903c7d416aa17e49f1163f3b60d7f5462190b6d7f47c4b467998be6523992302 ProjectionR5385Masks6.lean
+2026-12-05T16:55:04.1631572Z + lean -j1 -o ProjectionR5385Masks6.olean ProjectionR5385Masks6.lean
+2026-12-05T16:55:07.3278372Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:07.3459051Z Axiom audit passed for ProjectionR5385Masks6.lean
+2026-12-05T16:55:07.3489445Z 28e4910b0f4581ebb9a739d9b703b3aa9c20a3f37cc5fc188778b3dab320615f ProjectionR5385Masks7.lean
+2026-12-05T16:55:07.3490105Z + lean -j1 -o ProjectionR5385Masks7.olean ProjectionR5385Masks7.lean
+2026-12-05T16:55:10.8054555Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:10.8235344Z Axiom audit passed for ProjectionR5385Masks7.lean
+2026-12-05T16:55:10.8268218Z 8c4b1ea5ae6ddd05f91e53bfd1efc878541c526c003b87f23c7d9b7709eb01d9 ProjectionR5385Masks8.lean
+2026-12-05T16:55:10.8268886Z + lean -j1 -o ProjectionR5385Masks8.olean ProjectionR5385Masks8.lean
+2026-12-05T16:55:14.6488523Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:14.6665643Z Axiom audit passed for ProjectionR5385Masks8.lean
+2026-12-05T16:55:14.6697675Z e43efeb76c40bf78b24396413dbbe6809a5df6e324f8e5ef80e18818996a27c9 ProjectionR5385Masks9.lean
+2026-12-05T16:55:14.6698335Z + lean -j1 -o ProjectionR5385Masks9.olean ProjectionR5385Masks9.lean
+2026-12-05T16:55:18.2173997Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:18.2349943Z Axiom audit passed for ProjectionR5385Masks9.lean
+2026-12-05T16:55:18.2380860Z 4ee9e5927e1bac59a776816060a6fe3d6c2d10124a36c7bec9e54916ddb3d37a ProjectionR5385Masks10.lean
+2026-12-05T16:55:18.2381742Z + lean -j1 -o ProjectionR5385Masks10.olean ProjectionR5385Masks10.lean
+2026-12-05T16:55:21.8626193Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:21.8806644Z Axiom audit passed for ProjectionR5385Masks10.lean
+2026-12-05T16:55:21.8837869Z 520ed4b4f39293b9e8cbe0152819c9b268192a54e13330ce549bd330165186ac ProjectionR5385Masks11.lean
+2026-12-05T16:55:21.8838409Z + lean -j1 -o ProjectionR5385Masks11.olean ProjectionR5385Masks11.lean
+2026-12-05T16:55:30.0449974Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:30.0628479Z Axiom audit passed for ProjectionR5385Masks11.lean
+2026-12-05T16:55:30.0659669Z 9b23cfec86a667ed9f266a1d36c32b7852e2693017b61fb90ca17017c87ed8b6 ProjectionR5385Masks12.lean
+2026-12-05T16:55:30.0660640Z + lean -j1 -o ProjectionR5385Masks12.olean ProjectionR5385Masks12.lean
+2026-12-05T16:55:31.3595235Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:31.3773502Z Axiom audit passed for ProjectionR5385Masks12.lean
+2026-12-05T16:55:31.3804783Z 18bc81605e01e7b29be47203e950138a3408d00d67f6411472cd13751c66e48c ProjectionR5385Masks13.lean
+2026-12-05T16:55:31.3805526Z + lean -j1 -o ProjectionR5385Masks13.olean ProjectionR5385Masks13.lean
+2026-12-05T16:55:32.6918207Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:32.7095818Z Axiom audit passed for ProjectionR5385Masks13.lean
+2026-12-05T16:55:32.7127206Z 8650b20c00f44ac5e84430ade1a50ff35659ed5b7b3466a939bd58103cc3fc60 ProjectionR5385Masks14.lean
+2026-12-05T16:55:32.7127886Z + lean -j1 -o ProjectionR5385Masks14.olean ProjectionR5385Masks14.lean
+2026-12-05T16:55:33.9913359Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:34.0090005Z Axiom audit passed for ProjectionR5385Masks14.lean
+2026-12-05T16:55:34.0122467Z 723f7498103ae80f379c9fb1e931f38f6793935d6c7fe0d11cb1c413f31579d3 ProjectionR5385Masks15.lean
+2026-12-05T16:55:34.0123239Z + lean -j1 -o ProjectionR5385Masks15.olean ProjectionR5385Masks15.lean
+2026-12-05T16:55:35.2966120Z 'Erdos132.Coverage.ProjectionRoot.R5385.mask510' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:35.3145466Z Axiom audit passed for ProjectionR5385Masks15.lean
+2026-12-05T16:55:35.3176831Z 588610613b40a9cd0cc3c1e4eaa57ac5ebcc0ebd0f296f840d7a69a253fc85fa ProjectionR5385Rows0.lean
+2026-12-05T16:55:35.3177504Z + lean -j1 -o ProjectionR5385Rows0.olean ProjectionR5385Rows0.lean
+2026-12-05T16:55:37.3720922Z 'Erdos132.Coverage.ProjectionRoot.R5385.pairs551_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:55:37.3911428Z Axiom audit passed for ProjectionR5385Rows0.lean
+2026-12-05T16:55:37.3944377Z 677736339eaca7bfa4f2c6a83eb155061e052ac6cce25795be7caadaaa18437c ProjectionR5385Rows1.lean
+2026-12-05T16:55:37.3945100Z + lean -j1 -o ProjectionR5385Rows1.olean ProjectionR5385Rows1.lean
+2026-12-05T16:55:39.5457616Z 'Erdos132.Coverage.ProjectionRoot.R5385.pairs1963_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:55:39.5646709Z Axiom audit passed for ProjectionR5385Rows1.lean
+2026-12-05T16:55:39.5678463Z 25d9d467653a28aee5ed740da0aceefe5eb6a9d3795eebf77d0b20445cbb354d ProjectionR5385Rows2.lean
+2026-12-05T16:55:39.5679271Z + lean -j1 -o ProjectionR5385Rows2.olean ProjectionR5385Rows2.lean
+2026-12-05T16:55:41.6554693Z 'Erdos132.Coverage.ProjectionRoot.R5385.pairs2864_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:55:41.6747120Z Axiom audit passed for ProjectionR5385Rows2.lean
+2026-12-05T16:55:41.6778500Z 05ccb231e9f88b49155aea21859978e4a7c752952d5d31033d544bba1f8db239 ProjectionR5385Rows3.lean
+2026-12-05T16:55:41.6779181Z + lean -j1 -o ProjectionR5385Rows3.olean ProjectionR5385Rows3.lean
+2026-12-05T16:55:42.5940283Z 'Erdos132.Coverage.ProjectionRoot.R5385.pairs4059_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:55:42.6118556Z Axiom audit passed for ProjectionR5385Rows3.lean
+2026-12-05T16:55:42.6150021Z f905f01f0738ef720b7ca749a29c7fa66dddb11692114402e7d3aea678092174 ProjectionR5385.lean
+2026-12-05T16:55:42.6150494Z + lean -j1 -o ProjectionR5385.olean ProjectionR5385.lean
+2026-12-05T16:55:42.9485145Z 'Erdos132.Coverage.ProjectionRoot.R5385.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:55:42.9485801Z 'Erdos132.Coverage.ProjectionRoot.R5385.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:55:42.9654391Z Axiom audit passed for ProjectionR5385.lean
+2026-12-05T16:55:42.9685110Z 49afe2d76b761a2614c6bfa58a5910b3c99b7ace2c9f82cfe093594edef7c7b0 ProjectionNumeric5385.lean
+2026-12-05T16:55:42.9685618Z + lean -j1 -o ProjectionNumeric5385.olean ProjectionNumeric5385.lean
+2026-12-05T16:55:43.1341551Z 'Erdos132.Coverage.ProjectionNumeric.R5385.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:55:43.1342368Z 'Erdos132.Coverage.ProjectionNumeric.R5385.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:55:43.1513053Z Axiom audit passed for ProjectionNumeric5385.lean
+2026-12-05T16:55:43.1932211Z 54 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:55:43.1970213Z d65272a2a2cdfb4cb37ca63d27653ee3edae39684cd02aeeb7a429bce20aaa20 ProjectionLight5386.lean
+2026-12-05T16:55:43.1971062Z + lean -j1 -o ProjectionLight5386.olean ProjectionLight5386.lean
+2026-12-05T16:55:43.4034078Z 8b44601692c5e7c99feadf19119b77cd1afa15bbce767fcbc1b492bf3e70f13e ProjectionR5386Data.lean
+2026-12-05T16:55:43.4034623Z + lean -j1 -o ProjectionR5386Data.olean ProjectionR5386Data.lean
+2026-12-05T16:55:43.5693138Z f4a59ddad7cfc5536e571a5b30440f2ec2aeb651c1e4a899f4ca10dac8a41013 ProjectionR5386Masks0.lean
+2026-12-05T16:55:43.5693700Z + lean -j1 -o ProjectionR5386Masks0.olean ProjectionR5386Masks0.lean
+2026-12-05T16:55:47.5571817Z 'Erdos132.Coverage.ProjectionRoot.R5386.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:47.5750953Z Axiom audit passed for ProjectionR5386Masks0.lean
+2026-12-05T16:55:47.5781823Z 7fc21649ace6ed7138a11e2d1c93b749ccb2feea23985d4481c336d128b51bca ProjectionR5386Masks1.lean
+2026-12-05T16:55:47.5782564Z + lean -j1 -o ProjectionR5386Masks1.olean ProjectionR5386Masks1.lean
+2026-12-05T16:55:51.5835515Z 'Erdos132.Coverage.ProjectionRoot.R5386.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:51.6015604Z Axiom audit passed for ProjectionR5386Masks1.lean
+2026-12-05T16:55:51.6046250Z daf822cb3c1f25a8dd0eea5b604dc37c68d4228ecea44f509257002b804ec095 ProjectionR5386Masks2.lean
+2026-12-05T16:55:51.6047177Z + lean -j1 -o ProjectionR5386Masks2.olean ProjectionR5386Masks2.lean
+2026-12-05T16:55:58.6467818Z 'Erdos132.Coverage.ProjectionRoot.R5386.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:55:58.6643159Z Axiom audit passed for ProjectionR5386Masks2.lean
+2026-12-05T16:55:58.6674944Z 159aa351b280ad9a79b41c5ea00bb8faea66117434db8903b7a890a3b510e22f ProjectionR5386Masks3.lean
+2026-12-05T16:55:58.6675662Z + lean -j1 -o ProjectionR5386Masks3.olean ProjectionR5386Masks3.lean
+2026-12-05T16:56:00.8014853Z 'Erdos132.Coverage.ProjectionRoot.R5386.mask102' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:00.8188487Z Axiom audit passed for ProjectionR5386Masks3.lean
+2026-12-05T16:56:00.8220501Z 1333b51d85163a377cd9207ca1a23b4eb5f9bd8af794500d54ac3b8cc5317e06 ProjectionR5386Rows0.lean
+2026-12-05T16:56:00.8221362Z + lean -j1 -o ProjectionR5386Rows0.olean ProjectionR5386Rows0.lean
+2026-12-05T16:56:02.1504020Z 'Erdos132.Coverage.ProjectionRoot.R5386.pairs1156_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:56:02.1689930Z Axiom audit passed for ProjectionR5386Rows0.lean
+2026-12-05T16:56:02.1722249Z 74656e29c922d09f8f57a209e2f5af0b5ead9de4e658c87426b2b654594af8ed ProjectionR5386Rows1.lean
+2026-12-05T16:56:02.1722778Z + lean -j1 -o ProjectionR5386Rows1.olean ProjectionR5386Rows1.lean
+2026-12-05T16:56:02.9838031Z 'Erdos132.Coverage.ProjectionRoot.R5386.pairs2071_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:56:03.0016272Z Axiom audit passed for ProjectionR5386Rows1.lean
+2026-12-05T16:56:03.0047153Z 494dd94f3317c416f22540957357d5f8fee78c89876ecd117865b83c2a80b97d ProjectionR5386.lean
+2026-12-05T16:56:03.0048092Z + lean -j1 -o ProjectionR5386.olean ProjectionR5386.lean
+2026-12-05T16:56:03.2363000Z 'Erdos132.Coverage.ProjectionRoot.R5386.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:56:03.2363635Z 'Erdos132.Coverage.ProjectionRoot.R5386.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:56:03.2531267Z Axiom audit passed for ProjectionR5386.lean
+2026-12-05T16:56:03.2562977Z 097a403f86001175487d252ecf6306b70b5e61b877c32c9ec3d7be4c8221207f ProjectionNumeric5386.lean
+2026-12-05T16:56:03.2563631Z + lean -j1 -o ProjectionNumeric5386.olean ProjectionNumeric5386.lean
+2026-12-05T16:56:03.4163703Z 'Erdos132.Coverage.ProjectionNumeric.R5386.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:56:03.4164476Z 'Erdos132.Coverage.ProjectionNumeric.R5386.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:56:03.4330635Z Axiom audit passed for ProjectionNumeric5386.lean
+2026-12-05T16:56:03.4854237Z 142 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:56:03.4893298Z 252e77f64b928670686d093a5292de208048cc88b367a6be268ef477c7f5b969 ProjectionLight5387.lean
+2026-12-05T16:56:03.4893800Z + lean -j1 -o ProjectionLight5387.olean ProjectionLight5387.lean
+2026-12-05T16:56:03.7939386Z c7c686f08ca0fed381fd4cabe5e28b8851898a00e251b4cf32fd3f2f7129cec3 ProjectionR5387Data.lean
+2026-12-05T16:56:03.7939963Z + lean -j1 -o ProjectionR5387Data.olean ProjectionR5387Data.lean
+2026-12-05T16:56:04.0354238Z cce343f6e006cdd302dd6ab1ecea83bf435327cee5de3322eb12e32e593ee969 ProjectionR5387Masks0.lean
+2026-12-05T16:56:04.0354849Z + lean -j1 -o ProjectionR5387Masks0.olean ProjectionR5387Masks0.lean
+2026-12-05T16:56:08.0091600Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:08.0270581Z Axiom audit passed for ProjectionR5387Masks0.lean
+2026-12-05T16:56:08.0302182Z 38faf809b79d2646b36710157176b9a8c84f63966d49c3dabac1ed951befdf4d ProjectionR5387Masks1.lean
+2026-12-05T16:56:08.0302743Z + lean -j1 -o ProjectionR5387Masks1.olean ProjectionR5387Masks1.lean
+2026-12-05T16:56:12.1065843Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:12.1243648Z Axiom audit passed for ProjectionR5387Masks1.lean
+2026-12-05T16:56:12.1274974Z e1a457ed658d6bb64c48d105aceaec4a17570e91043afcc13b66e25fb2d72afe ProjectionR5387Masks2.lean
+2026-12-05T16:56:12.1275691Z + lean -j1 -o ProjectionR5387Masks2.olean ProjectionR5387Masks2.lean
+2026-12-05T16:56:16.3965521Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:16.4142102Z Axiom audit passed for ProjectionR5387Masks2.lean
+2026-12-05T16:56:16.4173087Z 36cfee5455ea1b8d5e9ca388e7e2a29ac65dca7055554c0e790ad576c0032859 ProjectionR5387Masks3.lean
+2026-12-05T16:56:16.4173784Z + lean -j1 -o ProjectionR5387Masks3.olean ProjectionR5387Masks3.lean
+2026-12-05T16:56:20.3746949Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:20.3923039Z Axiom audit passed for ProjectionR5387Masks3.lean
+2026-12-05T16:56:20.3954475Z d3608ac53c97246b4755b69656e0a8ed4f498e03a3ed14b6ac4c8e96fc2ac7f7 ProjectionR5387Masks4.lean
+2026-12-05T16:56:20.3955132Z + lean -j1 -o ProjectionR5387Masks4.olean ProjectionR5387Masks4.lean
+2026-12-05T16:56:24.5142874Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:24.5317291Z Axiom audit passed for ProjectionR5387Masks4.lean
+2026-12-05T16:56:24.5348136Z 28da08d0a6f8212125d08580b0f2299baa071e81de90f1421a8ba4b72f025895 ProjectionR5387Masks5.lean
+2026-12-05T16:56:24.5348778Z + lean -j1 -o ProjectionR5387Masks5.olean ProjectionR5387Masks5.lean
+2026-12-05T16:56:28.1684138Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:28.1861373Z Axiom audit passed for ProjectionR5387Masks5.lean
+2026-12-05T16:56:28.1892947Z f7da52ff7edcfbc004f3512241b695a2ded3f68a966fc8d2504ddac64009ffa9 ProjectionR5387Masks6.lean
+2026-12-05T16:56:28.1893897Z + lean -j1 -o ProjectionR5387Masks6.olean ProjectionR5387Masks6.lean
+2026-12-05T16:56:31.5535784Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:31.5713534Z Axiom audit passed for ProjectionR5387Masks6.lean
+2026-12-05T16:56:31.5745625Z 8c261a2f4a2bdb392080a8c31ac0c528c42ff58b2e37fa8a0401cdde8d1dc134 ProjectionR5387Masks7.lean
+2026-12-05T16:56:31.5746153Z + lean -j1 -o ProjectionR5387Masks7.olean ProjectionR5387Masks7.lean
+2026-12-05T16:56:34.2118065Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:34.2292907Z Axiom audit passed for ProjectionR5387Masks7.lean
+2026-12-05T16:56:34.2326270Z 23db4dd6523057d32c43263befc3788a00ec311700b439636fb6e10a7d4fcdcf ProjectionR5387Masks8.lean
+2026-12-05T16:56:34.2326873Z + lean -j1 -o ProjectionR5387Masks8.olean ProjectionR5387Masks8.lean
+2026-12-05T16:56:37.9574154Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:37.9754535Z Axiom audit passed for ProjectionR5387Masks8.lean
+2026-12-05T16:56:37.9785678Z f27174a2dc9af4986f9e84c1f9e1ec71767a9bfaf3f39955282b46341504d291 ProjectionR5387Masks9.lean
+2026-12-05T16:56:37.9786194Z + lean -j1 -o ProjectionR5387Masks9.olean ProjectionR5387Masks9.lean
+2026-12-05T16:56:41.0772645Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:41.0950490Z Axiom audit passed for ProjectionR5387Masks9.lean
+2026-12-05T16:56:41.0981448Z 438c82020b1a34119de7530f97105b79fa37f9b826e2cb682669fdf73e15d018 ProjectionR5387Masks10.lean
+2026-12-05T16:56:41.0982017Z + lean -j1 -o ProjectionR5387Masks10.olean ProjectionR5387Masks10.lean
+2026-12-05T16:56:44.1663588Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:44.1839800Z Axiom audit passed for ProjectionR5387Masks10.lean
+2026-12-05T16:56:44.1871359Z 9091b635289e9b245a4ccf34e06d3b3f7f94b60e7df60b59355583a7b33cd1d6 ProjectionR5387Masks11.lean
+2026-12-05T16:56:44.1872115Z + lean -j1 -o ProjectionR5387Masks11.olean ProjectionR5387Masks11.lean
+2026-12-05T16:56:52.9764489Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:52.9945078Z Axiom audit passed for ProjectionR5387Masks11.lean
+2026-12-05T16:56:52.9976756Z 57e3c1cf9e7fd823caed54e505e3bcaa6fa644c5390edd4299e6a888df424ac7 ProjectionR5387Masks12.lean
+2026-12-05T16:56:52.9977328Z + lean -j1 -o ProjectionR5387Masks12.olean ProjectionR5387Masks12.lean
+2026-12-05T16:56:54.3142844Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:54.3318714Z Axiom audit passed for ProjectionR5387Masks12.lean
+2026-12-05T16:56:54.3351927Z 33f293ff8f55cad95a978f1495a61621cca6413e52d5e50aabba04c5e3af829b ProjectionR5387Masks13.lean
+2026-12-05T16:56:54.3352660Z + lean -j1 -o ProjectionR5387Masks13.olean ProjectionR5387Masks13.lean
+2026-12-05T16:56:55.6399557Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:55.6575137Z Axiom audit passed for ProjectionR5387Masks13.lean
+2026-12-05T16:56:55.6607049Z 2891369c1e5dbb1ccebb1bc552133a841f3c9b8231102ac081d8e780f7e7050e ProjectionR5387Masks14.lean
+2026-12-05T16:56:55.6607877Z + lean -j1 -o ProjectionR5387Masks14.olean ProjectionR5387Masks14.lean
+2026-12-05T16:56:56.6707614Z 'Erdos132.Coverage.ProjectionRoot.R5387.mask471' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:56:56.6883009Z Axiom audit passed for ProjectionR5387Masks14.lean
+2026-12-05T16:56:56.6916110Z 4ba0b9863cbed8582f0a47947233f069236082e17ec3daac3d0e412c9f45244e ProjectionR5387Rows0.lean
+2026-12-05T16:56:56.6916784Z + lean -j1 -o ProjectionR5387Rows0.olean ProjectionR5387Rows0.lean
+2026-12-05T16:56:58.8601464Z 'Erdos132.Coverage.ProjectionRoot.R5387.pairs932_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:56:58.8792054Z Axiom audit passed for ProjectionR5387Rows0.lean
+2026-12-05T16:56:58.8824523Z 307462c08c07b01063851083c12c38a5354f20560365870d32d0fa9923c5b9c3 ProjectionR5387Rows1.lean
+2026-12-05T16:56:58.8825282Z + lean -j1 -o ProjectionR5387Rows1.olean ProjectionR5387Rows1.lean
+2026-12-05T16:57:00.8224657Z 'Erdos132.Coverage.ProjectionRoot.R5387.pairs1559_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:00.8413170Z Axiom audit passed for ProjectionR5387Rows1.lean
+2026-12-05T16:57:00.8445907Z 2282848aa8e8535b2b67aa695e6a9f857283864d3b3ad65cdac744a13f411347 ProjectionR5387Rows2.lean
+2026-12-05T16:57:00.8447029Z + lean -j1 -o ProjectionR5387Rows2.olean ProjectionR5387Rows2.lean
+2026-12-05T16:57:02.9084558Z 'Erdos132.Coverage.ProjectionRoot.R5387.pairs2868_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:02.9278353Z Axiom audit passed for ProjectionR5387Rows2.lean
+2026-12-05T16:57:02.9310315Z 9df77e6f6825553775b2d607406580474424da1711c67e995e6a6dc959b50592 ProjectionR5387Rows3.lean
+2026-12-05T16:57:02.9311194Z + lean -j1 -o ProjectionR5387Rows3.olean ProjectionR5387Rows3.lean
+2026-12-05T16:57:03.6605412Z 'Erdos132.Coverage.ProjectionRoot.R5387.pairs3643_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:03.6782693Z Axiom audit passed for ProjectionR5387Rows3.lean
+2026-12-05T16:57:03.6813566Z 2679090a063f1d222c11798003bc5b2763e0766b19f0f7f1fc88269a2dd67e39 ProjectionR5387.lean
+2026-12-05T16:57:03.6814356Z + lean -j1 -o ProjectionR5387.olean ProjectionR5387.lean
+2026-12-05T16:57:04.0076183Z 'Erdos132.Coverage.ProjectionRoot.R5387.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:04.0076913Z 'Erdos132.Coverage.ProjectionRoot.R5387.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:04.0244004Z Axiom audit passed for ProjectionR5387.lean
+2026-12-05T16:57:04.0275504Z c9ebc784ff032fd0d05b4c523fac66329048597a873d44ae24d63fff61fcea8f ProjectionNumeric5387.lean
+2026-12-05T16:57:04.0277396Z + lean -j1 -o ProjectionNumeric5387.olean ProjectionNumeric5387.lean
+2026-12-05T16:57:04.1930188Z 'Erdos132.Coverage.ProjectionNumeric.R5387.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:04.1931085Z 'Erdos132.Coverage.ProjectionNumeric.R5387.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:04.2102892Z Axiom audit passed for ProjectionNumeric5387.lean
+2026-12-05T16:57:04.2582706Z 95 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:57:04.2622044Z 8beca4299be734e0f0fea588411caa2ed0db424ea1659b1b993590981ee3f663 ProjectionLight5388.lean
+2026-12-05T16:57:04.2622695Z + lean -j1 -o ProjectionLight5388.olean ProjectionLight5388.lean
+2026-12-05T16:57:04.5178921Z 009b204982648895a4ebeba30348850a6e15f7529c4f8ba54816b9b30b0892b9 ProjectionR5388Data.lean
+2026-12-05T16:57:04.5179813Z + lean -j1 -o ProjectionR5388Data.olean ProjectionR5388Data.lean
+2026-12-05T16:57:04.7115879Z 8b095a622e9bbf9168136ed21fccdd1b715acd2e024697d66786e6deb09b3336 ProjectionR5388Masks0.lean
+2026-12-05T16:57:04.7116412Z + lean -j1 -o ProjectionR5388Masks0.olean ProjectionR5388Masks0.lean
+2026-12-05T16:57:09.1428490Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:09.1601500Z Axiom audit passed for ProjectionR5388Masks0.lean
+2026-12-05T16:57:09.1632477Z 55585e1f818888888d3b812fd6d65dfa0af47315a9ef6385bd3c15f691ec1620 ProjectionR5388Masks1.lean
+2026-12-05T16:57:09.1633236Z + lean -j1 -o ProjectionR5388Masks1.olean ProjectionR5388Masks1.lean
+2026-12-05T16:57:12.9922563Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:13.0104794Z Axiom audit passed for ProjectionR5388Masks1.lean
+2026-12-05T16:57:13.0136617Z 61fdc257b8376960fb2837964d9e21fa43946c6768d17acfbec686abc34ea337 ProjectionR5388Masks2.lean
+2026-12-05T16:57:13.0137151Z + lean -j1 -o ProjectionR5388Masks2.olean ProjectionR5388Masks2.lean
+2026-12-05T16:57:16.8437578Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:16.8620646Z Axiom audit passed for ProjectionR5388Masks2.lean
+2026-12-05T16:57:16.8655318Z f3b58033b3ff9022ce27c3eebbce886475608bd91afb177ca9aa5dd6985091bb ProjectionR5388Masks3.lean
+2026-12-05T16:57:16.8655826Z + lean -j1 -o ProjectionR5388Masks3.olean ProjectionR5388Masks3.lean
+2026-12-05T16:57:21.0122534Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:21.0301742Z Axiom audit passed for ProjectionR5388Masks3.lean
+2026-12-05T16:57:21.0333431Z a9144c0ffbc9968097e68074a47b0ea7e81dc0d966b369f202f833c6c0979dd1 ProjectionR5388Masks4.lean
+2026-12-05T16:57:21.0333928Z + lean -j1 -o ProjectionR5388Masks4.olean ProjectionR5388Masks4.lean
+2026-12-05T16:57:24.2969562Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:24.3148778Z Axiom audit passed for ProjectionR5388Masks4.lean
+2026-12-05T16:57:24.3180401Z 8f3697c6f3780d5ef6f6027416b108456cadb3b18f0e8f3af39dda1ec8ba5122 ProjectionR5388Masks5.lean
+2026-12-05T16:57:24.3181262Z + lean -j1 -o ProjectionR5388Masks5.olean ProjectionR5388Masks5.lean
+2026-12-05T16:57:26.7670013Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:26.7845524Z Axiom audit passed for ProjectionR5388Masks5.lean
+2026-12-05T16:57:26.7877052Z a510746cbf21581923e9f5d3ee5d234a37cba38e8a9ac49847c7141e20c34fcf ProjectionR5388Masks6.lean
+2026-12-05T16:57:26.7877575Z + lean -j1 -o ProjectionR5388Masks6.olean ProjectionR5388Masks6.lean
+2026-12-05T16:57:30.2458276Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:30.2632586Z Axiom audit passed for ProjectionR5388Masks6.lean
+2026-12-05T16:57:30.2664383Z aa7845889bb79462524479a53272864e591abaa317ba7703f7417d031a20df7c ProjectionR5388Masks7.lean
+2026-12-05T16:57:30.2665083Z + lean -j1 -o ProjectionR5388Masks7.olean ProjectionR5388Masks7.lean
+2026-12-05T16:57:33.4734643Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:33.4914778Z Axiom audit passed for ProjectionR5388Masks7.lean
+2026-12-05T16:57:33.4946126Z a231a16c9e613585888661c3f87653234dfaa34226c6111a723e047178e983af ProjectionR5388Masks8.lean
+2026-12-05T16:57:33.4946838Z + lean -j1 -o ProjectionR5388Masks8.olean ProjectionR5388Masks8.lean
+2026-12-05T16:57:41.0375269Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:41.0556411Z Axiom audit passed for ProjectionR5388Masks8.lean
+2026-12-05T16:57:41.0588508Z 93a773fcb291f263725adb7f705148b26e4536d585e2a1244d3a3e7bc4c65f8f ProjectionR5388Masks9.lean
+2026-12-05T16:57:41.0589035Z + lean -j1 -o ProjectionR5388Masks9.olean ProjectionR5388Masks9.lean
+2026-12-05T16:57:41.3618011Z 'Erdos132.Coverage.ProjectionRoot.R5388.mask290' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:41.3787321Z Axiom audit passed for ProjectionR5388Masks9.lean
+2026-12-05T16:57:41.3819971Z c116bde299c5f2453b3b7ecb87f188c2e5cfac5b486532b096f8bbceb016ddf4 ProjectionR5388Rows0.lean
+2026-12-05T16:57:41.3820621Z + lean -j1 -o ProjectionR5388Rows0.olean ProjectionR5388Rows0.lean
+2026-12-05T16:57:43.0665430Z 'Erdos132.Coverage.ProjectionRoot.R5388.pairs318_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:43.0854995Z Axiom audit passed for ProjectionR5388Rows0.lean
+2026-12-05T16:57:43.0891518Z f2e8620c88477315d802c364cff76f74d369a1851b58b74ed0a0b5ad95937bd6 ProjectionR5388Rows1.lean
+2026-12-05T16:57:43.0892268Z + lean -j1 -o ProjectionR5388Rows1.olean ProjectionR5388Rows1.lean
+2026-12-05T16:57:44.8033359Z 'Erdos132.Coverage.ProjectionRoot.R5388.pairs926_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:44.8226192Z Axiom audit passed for ProjectionR5388Rows1.lean
+2026-12-05T16:57:44.8258886Z 2c481c0c68c39c0fd26b2f7382b6159a92e49cf9cec80607580fe4e3449edc99 ProjectionR5388Rows2.lean
+2026-12-05T16:57:44.8259820Z + lean -j1 -o ProjectionR5388Rows2.olean ProjectionR5388Rows2.lean
+2026-12-05T16:57:46.4977639Z 'Erdos132.Coverage.ProjectionRoot.R5388.pairs3180_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:46.5168373Z Axiom audit passed for ProjectionR5388Rows2.lean
+2026-12-05T16:57:46.5200171Z 379f16495a1591b12eb246baf8ecd48d743f327fa3ea6870e11b158a6008c9e0 ProjectionR5388.lean
+2026-12-05T16:57:46.5200685Z + lean -j1 -o ProjectionR5388.olean ProjectionR5388.lean
+2026-12-05T16:57:46.8226314Z 'Erdos132.Coverage.ProjectionRoot.R5388.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:46.8227264Z 'Erdos132.Coverage.ProjectionRoot.R5388.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:46.8393707Z Axiom audit passed for ProjectionR5388.lean
+2026-12-05T16:57:46.8428065Z 70195ac6f8a1a4d0af0c06f786a376af4156af7478f607d6fd1d18019f1cc54e ProjectionNumeric5388.lean
+2026-12-05T16:57:46.8428827Z + lean -j1 -o ProjectionNumeric5388.olean ProjectionNumeric5388.lean
+2026-12-05T16:57:47.0081419Z 'Erdos132.Coverage.ProjectionNumeric.R5388.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:47.0082211Z 'Erdos132.Coverage.ProjectionNumeric.R5388.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:57:47.0249907Z Axiom audit passed for ProjectionNumeric5388.lean
+2026-12-05T16:57:47.0642172Z 34 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:57:47.0680487Z 2439c168de4d21ff8f61710fdcb86b26c440b59a65b1a2b4aa942a4a006d54ba ProjectionLight5389.lean
+2026-12-05T16:57:47.0681567Z + lean -j1 -o ProjectionLight5389.olean ProjectionLight5389.lean
+2026-12-05T16:57:47.2554620Z c915cdfd69909aa7bb50f78d3074b541823db4004035ad6d7c54590430773b0c ProjectionR5389Data.lean
+2026-12-05T16:57:47.2555130Z + lean -j1 -o ProjectionR5389Data.olean ProjectionR5389Data.lean
+2026-12-05T16:57:47.4186382Z bd47528932260ff3f7b96986b86171064133a993aba3eb3a5d3a8dfe867f795e ProjectionR5389Masks0.lean
+2026-12-05T16:57:47.4186950Z + lean -j1 -o ProjectionR5389Masks0.olean ProjectionR5389Masks0.lean
+2026-12-05T16:57:51.7594533Z 'Erdos132.Coverage.ProjectionRoot.R5389.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:57:51.7769942Z Axiom audit passed for ProjectionR5389Masks0.lean
+2026-12-05T16:57:51.7800891Z b410190dc651b459bb8f2a5ef4c856c43613a5da8fed05fbb6c63458a83ddf24 ProjectionR5389Masks1.lean
+2026-12-05T16:57:51.7801584Z + lean -j1 -o ProjectionR5389Masks1.olean ProjectionR5389Masks1.lean
+2026-12-05T16:58:00.7331956Z 'Erdos132.Coverage.ProjectionRoot.R5389.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:00.7509097Z Axiom audit passed for ProjectionR5389Masks1.lean
+2026-12-05T16:58:00.7540541Z b3adb08b5c4f5f66f5ff3f23a2caefebf2539006344c22f03f45503ff1009788 ProjectionR5389Rows0.lean
+2026-12-05T16:58:00.7541386Z + lean -j1 -o ProjectionR5389Rows0.olean ProjectionR5389Rows0.lean
+2026-12-05T16:58:01.9537021Z 'Erdos132.Coverage.ProjectionRoot.R5389.pairs3432_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:58:01.9726864Z Axiom audit passed for ProjectionR5389Rows0.lean
+2026-12-05T16:58:01.9758836Z 72361f376c87fef8cc18a94bfc92a346792874cc543296d680aa493368e121b3 ProjectionR5389.lean
+2026-12-05T16:58:01.9759397Z + lean -j1 -o ProjectionR5389.olean ProjectionR5389.lean
+2026-12-05T16:58:02.1895910Z 'Erdos132.Coverage.ProjectionRoot.R5389.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:58:02.1896730Z 'Erdos132.Coverage.ProjectionRoot.R5389.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:58:02.2062709Z Axiom audit passed for ProjectionR5389.lean
+2026-12-05T16:58:02.2094219Z b062a890a15d7379f53d140ad7c3f86c9dd9c8091f26893804e234e95326f45b ProjectionNumeric5389.lean
+2026-12-05T16:58:02.2094949Z + lean -j1 -o ProjectionNumeric5389.olean ProjectionNumeric5389.lean
+2026-12-05T16:58:02.3758749Z 'Erdos132.Coverage.ProjectionNumeric.R5389.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:58:02.3759568Z 'Erdos132.Coverage.ProjectionNumeric.R5389.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:58:02.3934456Z Axiom audit passed for ProjectionNumeric5389.lean
+2026-12-05T16:58:02.4513300Z 108 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:58:02.4555941Z de2e4f5289a3dfecc4ba298755b64da96ad2273ca839142bb65669f3af6bfb40 ProjectionLight5390.lean
+2026-12-05T16:58:02.4556520Z + lean -j1 -o ProjectionLight5390.olean ProjectionLight5390.lean
+2026-12-05T16:58:02.7229718Z 1a92b60b0aea60acea7d5f930b814abec2f8a16f3678bddf5e5f49913e522a33 ProjectionR5390Data.lean
+2026-12-05T16:58:02.7230418Z + lean -j1 -o ProjectionR5390Data.olean ProjectionR5390Data.lean
+2026-12-05T16:58:02.9509813Z 363f134bde1c70f175c360260b58d26870d431507e22579d46efc6f41c0e8485 ProjectionR5390Masks0.lean
+2026-12-05T16:58:02.9510472Z + lean -j1 -o ProjectionR5390Masks0.olean ProjectionR5390Masks0.lean
+2026-12-05T16:58:07.9070472Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:07.9248409Z Axiom audit passed for ProjectionR5390Masks0.lean
+2026-12-05T16:58:07.9279804Z 70f41a1699f80e85132676deddea4a29e1eda8bc1f17a185f5b094cf95985ae1 ProjectionR5390Masks1.lean
+2026-12-05T16:58:07.9280577Z + lean -j1 -o ProjectionR5390Masks1.olean ProjectionR5390Masks1.lean
+2026-12-05T16:58:12.2446169Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:12.2629412Z Axiom audit passed for ProjectionR5390Masks1.lean
+2026-12-05T16:58:12.2661792Z 3eab2bcde82eab774abd5acfc55867523c8bf0e29fe936cc85f698b07e2ed2c1 ProjectionR5390Masks2.lean
+2026-12-05T16:58:12.2662570Z + lean -j1 -o ProjectionR5390Masks2.olean ProjectionR5390Masks2.lean
+2026-12-05T16:58:16.0931414Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:16.1109872Z Axiom audit passed for ProjectionR5390Masks2.lean
+2026-12-05T16:58:16.1141080Z e51a95470b6abcb9e8956c97f4b25bf9430dac9fcacd8cd0b78870cf482ef431 ProjectionR5390Masks3.lean
+2026-12-05T16:58:16.1141612Z + lean -j1 -o ProjectionR5390Masks3.olean ProjectionR5390Masks3.lean
+2026-12-05T16:58:19.6547129Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:19.6722608Z Axiom audit passed for ProjectionR5390Masks3.lean
+2026-12-05T16:58:19.6754137Z cf390341c8e21a5b47453866a2982f24fe1815dd4864766734f60833888e8ca1 ProjectionR5390Masks4.lean
+2026-12-05T16:58:19.6754660Z + lean -j1 -o ProjectionR5390Masks4.olean ProjectionR5390Masks4.lean
+2026-12-05T16:58:23.4582857Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:23.4755432Z Axiom audit passed for ProjectionR5390Masks4.lean
+2026-12-05T16:58:23.4786925Z ea0773a3ee29acad68fe8af5b02b12afe50a52aedf58c9794586290f3daf774a ProjectionR5390Masks5.lean
+2026-12-05T16:58:23.4787653Z + lean -j1 -o ProjectionR5390Masks5.olean ProjectionR5390Masks5.lean
+2026-12-05T16:58:27.2737210Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:27.2912233Z Axiom audit passed for ProjectionR5390Masks5.lean
+2026-12-05T16:58:27.2944474Z 154876a532d25da6f7f45428ee15a489dcce74fd705077f70207b03399f1a576 ProjectionR5390Masks6.lean
+2026-12-05T16:58:27.2945131Z + lean -j1 -o ProjectionR5390Masks6.olean ProjectionR5390Masks6.lean
+2026-12-05T16:58:31.1532738Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:31.1713324Z Axiom audit passed for ProjectionR5390Masks6.lean
+2026-12-05T16:58:31.1745822Z 4b4176c564dec5467cab002516053d03401177421a529cf1b236336d66fb2ae4 ProjectionR5390Masks7.lean
+2026-12-05T16:58:31.1746369Z + lean -j1 -o ProjectionR5390Masks7.olean ProjectionR5390Masks7.lean
+2026-12-05T16:58:34.8882360Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:34.9058318Z Axiom audit passed for ProjectionR5390Masks7.lean
+2026-12-05T16:58:34.9089977Z d36e0f4f5db0367dafde336404cc7b2e1a4c9cd1062ee88a2a6194aa6a40ac6c ProjectionR5390Masks8.lean
+2026-12-05T16:58:34.9090628Z + lean -j1 -o ProjectionR5390Masks8.olean ProjectionR5390Masks8.lean
+2026-12-05T16:58:39.1710492Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:39.1884319Z Axiom audit passed for ProjectionR5390Masks8.lean
+2026-12-05T16:58:39.1915754Z 226ae60ab0803c1d51571f6d31a5fde772c99f4f2ac54bd0ad68216f75464bac ProjectionR5390Masks9.lean
+2026-12-05T16:58:39.1916281Z + lean -j1 -o ProjectionR5390Masks9.olean ProjectionR5390Masks9.lean
+2026-12-05T16:58:43.2943358Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:43.3120499Z Axiom audit passed for ProjectionR5390Masks9.lean
+2026-12-05T16:58:43.3152321Z a57f1ee74266b24d7b235c6c6bef6bed65f905911e63f6d36dc4ccc2c7dc5815 ProjectionR5390Masks10.lean
+2026-12-05T16:58:43.3153294Z + lean -j1 -o ProjectionR5390Masks10.olean ProjectionR5390Masks10.lean
+2026-12-05T16:58:45.8908572Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:45.9083864Z Axiom audit passed for ProjectionR5390Masks10.lean
+2026-12-05T16:58:45.9117039Z 9fa90289ac977715777d85ef960894f066b908809a6eb9846222eec16214b9ab ProjectionR5390Masks11.lean
+2026-12-05T16:58:45.9117696Z + lean -j1 -o ProjectionR5390Masks11.olean ProjectionR5390Masks11.lean
+2026-12-05T16:58:48.8144050Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:48.8319919Z Axiom audit passed for ProjectionR5390Masks11.lean
+2026-12-05T16:58:48.8353771Z 7f7913ade09e606636f5c9e399e5071899ad0eac60e441a8e318f8974ceb500b ProjectionR5390Masks12.lean
+2026-12-05T16:58:48.8354445Z + lean -j1 -o ProjectionR5390Masks12.olean ProjectionR5390Masks12.lean
+2026-12-05T16:58:51.8661979Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:51.8843314Z Axiom audit passed for ProjectionR5390Masks12.lean
+2026-12-05T16:58:51.8874380Z da9d052998199c5c3c8381d5556a4a9ad5e0721f298d69063e4bc00ef4cee33f ProjectionR5390Masks13.lean
+2026-12-05T16:58:51.8875090Z + lean -j1 -o ProjectionR5390Masks13.olean ProjectionR5390Masks13.lean
+2026-12-05T16:58:55.9882971Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:56.0057838Z Axiom audit passed for ProjectionR5390Masks13.lean
+2026-12-05T16:58:56.0089050Z 094aa2ac0b24230fa2babb442384300fa03a347c224c2fce7276a3e4125b2814 ProjectionR5390Masks14.lean
+2026-12-05T16:58:56.0089649Z + lean -j1 -o ProjectionR5390Masks14.olean ProjectionR5390Masks14.lean
+2026-12-05T16:58:59.7745669Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:58:59.7924463Z Axiom audit passed for ProjectionR5390Masks14.lean
+2026-12-05T16:58:59.7955955Z 703fabdb4d1b2687415f8d44020d9f35d042038fa7c786745a4c57c09fe5c340 ProjectionR5390Masks15.lean
+2026-12-05T16:58:59.7956737Z + lean -j1 -o ProjectionR5390Masks15.olean ProjectionR5390Masks15.lean
+2026-12-05T16:59:02.6792780Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask511' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:02.6968742Z Axiom audit passed for ProjectionR5390Masks15.lean
+2026-12-05T16:59:02.7000049Z 4645ea41fb017b4d111176ea4678ecf66a76f3834ef469b03019d83d4f837698 ProjectionR5390Masks16.lean
+2026-12-05T16:59:02.7000601Z + lean -j1 -o ProjectionR5390Masks16.olean ProjectionR5390Masks16.lean
+2026-12-05T16:59:04.9911995Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask543' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:05.0086456Z Axiom audit passed for ProjectionR5390Masks16.lean
+2026-12-05T16:59:05.0117333Z 2042c1b46190fe5c2415a2d2c06698a476ff9b544340fd2ec023eec99231f39e ProjectionR5390Masks17.lean
+2026-12-05T16:59:05.0117974Z + lean -j1 -o ProjectionR5390Masks17.olean ProjectionR5390Masks17.lean
+2026-12-05T16:59:11.7424010Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask575' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:11.7597818Z Axiom audit passed for ProjectionR5390Masks17.lean
+2026-12-05T16:59:11.7629481Z e414e9c0b3deb1d39efba7aeb96e44bdc529a7072fa6b1879e92d42c0115e0aa ProjectionR5390Masks18.lean
+2026-12-05T16:59:11.7630212Z + lean -j1 -o ProjectionR5390Masks18.olean ProjectionR5390Masks18.lean
+2026-12-05T16:59:12.3276778Z 'Erdos132.Coverage.ProjectionRoot.R5390.mask580' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:12.3450115Z Axiom audit passed for ProjectionR5390Masks18.lean
+2026-12-05T16:59:12.3482302Z 770ea08a6a5b64c9bfa9cc450ef503eb00d32501efea916334eb84fb1c29263f ProjectionR5390Rows0.lean
+2026-12-05T16:59:12.3483049Z + lean -j1 -o ProjectionR5390Rows0.olean ProjectionR5390Rows0.lean
+2026-12-05T16:59:14.5307585Z 'Erdos132.Coverage.ProjectionRoot.R5390.pairs391_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:14.5500102Z Axiom audit passed for ProjectionR5390Rows0.lean
+2026-12-05T16:59:14.5532234Z f54abd5b44b817bd9aa0ee89cfdc6178a62108a4152bb7828b8c7f823aeb7210 ProjectionR5390Rows1.lean
+2026-12-05T16:59:14.5532745Z + lean -j1 -o ProjectionR5390Rows1.olean ProjectionR5390Rows1.lean
+2026-12-05T16:59:16.5562437Z 'Erdos132.Coverage.ProjectionRoot.R5390.pairs695_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:16.5752952Z Axiom audit passed for ProjectionR5390Rows1.lean
+2026-12-05T16:59:16.5785159Z 7153c67c13cded430b30442affe5d0a68c526b8a8aa97fcb51b80191be0124c8 ProjectionR5390Rows2.lean
+2026-12-05T16:59:16.5785766Z + lean -j1 -o ProjectionR5390Rows2.olean ProjectionR5390Rows2.lean
+2026-12-05T16:59:18.6391297Z 'Erdos132.Coverage.ProjectionRoot.R5390.pairs1067_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:18.6582337Z Axiom audit passed for ProjectionR5390Rows2.lean
+2026-12-05T16:59:18.6614651Z 5dd880540a37d0bed472a14007d8b634735e47897cdbbbb323d34176d59067be ProjectionR5390Rows3.lean
+2026-12-05T16:59:18.6615387Z + lean -j1 -o ProjectionR5390Rows3.olean ProjectionR5390Rows3.lean
+2026-12-05T16:59:20.6230321Z 'Erdos132.Coverage.ProjectionRoot.R5390.pairs2459_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:20.6420356Z Axiom audit passed for ProjectionR5390Rows3.lean
+2026-12-05T16:59:20.6452298Z d127c53ffe31ede07ed5faba28076d8680263b36ce837f022b064eed9acbd05b ProjectionR5390Rows4.lean
+2026-12-05T16:59:20.6452943Z + lean -j1 -o ProjectionR5390Rows4.olean ProjectionR5390Rows4.lean
+2026-12-05T16:59:22.6217006Z 'Erdos132.Coverage.ProjectionRoot.R5390.pairs3568_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:22.6406016Z Axiom audit passed for ProjectionR5390Rows4.lean
+2026-12-05T16:59:22.6436968Z 9d277ac8952b7470612f6b5fd093ff454ad32a475d4367dbf621e78d5a3c30f6 ProjectionR5390Rows5.lean
+2026-12-05T16:59:22.6437756Z + lean -j1 -o ProjectionR5390Rows5.olean ProjectionR5390Rows5.lean
+2026-12-05T16:59:23.7500624Z 'Erdos132.Coverage.ProjectionRoot.R5390.pairs3996_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:23.7681908Z Axiom audit passed for ProjectionR5390Rows5.lean
+2026-12-05T16:59:23.7714172Z bc3ff1a321414aee6a3909c5df384a9c38394a1100eb7247c001ff4c53f57658 ProjectionR5390.lean
+2026-12-05T16:59:23.7714736Z + lean -j1 -o ProjectionR5390.olean ProjectionR5390.lean
+2026-12-05T16:59:24.3745388Z 'Erdos132.Coverage.ProjectionRoot.R5390.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:24.3746498Z 'Erdos132.Coverage.ProjectionRoot.R5390.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:24.3913566Z Axiom audit passed for ProjectionR5390.lean
+2026-12-05T16:59:24.3945688Z ac2f6a96018b23fc3ac3f9b20059fb55c033e255c1bc07a1d35defdda8170684 ProjectionNumeric5390.lean
+2026-12-05T16:59:24.3946418Z + lean -j1 -o ProjectionNumeric5390.olean ProjectionNumeric5390.lean
+2026-12-05T16:59:24.5598888Z 'Erdos132.Coverage.ProjectionNumeric.R5390.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:24.5599945Z 'Erdos132.Coverage.ProjectionNumeric.R5390.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:24.5764300Z Axiom audit passed for ProjectionNumeric5390.lean
+2026-12-05T16:59:24.6214636Z 58 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:59:24.6254013Z 5ec721d07af0c54bfd10b3960d9a5e5926d226e5eab6b6b8b7561ed04790027f ProjectionLight5391.lean
+2026-12-05T16:59:24.6254858Z + lean -j1 -o ProjectionLight5391.olean ProjectionLight5391.lean
+2026-12-05T16:59:24.8413636Z 000c363a179f6045335bd5c10dd80e2c71051447c71ea61e4876f5790f67ff5f ProjectionR5391Data.lean
+2026-12-05T16:59:24.8414389Z + lean -j1 -o ProjectionR5391Data.olean ProjectionR5391Data.lean
+2026-12-05T16:59:25.0329526Z 6958ad101c24742a4f92ba44909502e91d8e77d5ce534990f35dc024452db220 ProjectionR5391Masks0.lean
+2026-12-05T16:59:25.0330320Z + lean -j1 -o ProjectionR5391Masks0.olean ProjectionR5391Masks0.lean
+2026-12-05T16:59:28.8267453Z 'Erdos132.Coverage.ProjectionRoot.R5391.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:28.8442918Z Axiom audit passed for ProjectionR5391Masks0.lean
+2026-12-05T16:59:28.8473322Z b1a56d8513e5c3e867a66358cd98df1324edf945bcf4bf805eff0853bb78e2f1 ProjectionR5391Masks1.lean
+2026-12-05T16:59:28.8474036Z + lean -j1 -o ProjectionR5391Masks1.olean ProjectionR5391Masks1.lean
+2026-12-05T16:59:32.2641623Z 'Erdos132.Coverage.ProjectionRoot.R5391.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:32.2817841Z Axiom audit passed for ProjectionR5391Masks1.lean
+2026-12-05T16:59:32.2849610Z 2d0a0701e022ef25cd0785276bf39379344df0c02f0bdcb81ae7c21b2d8d3cce ProjectionR5391Masks2.lean
+2026-12-05T16:59:32.2850184Z + lean -j1 -o ProjectionR5391Masks2.olean ProjectionR5391Masks2.lean
+2026-12-05T16:59:36.0664363Z 'Erdos132.Coverage.ProjectionRoot.R5391.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:36.0837378Z Axiom audit passed for ProjectionR5391Masks2.lean
+2026-12-05T16:59:36.0868145Z e02d75d1d3e618cfa65ce87e80b7bff9a522a90dc3c4d5934639124d9f954276 ProjectionR5391Masks3.lean
+2026-12-05T16:59:36.0868846Z + lean -j1 -o ProjectionR5391Masks3.olean ProjectionR5391Masks3.lean
+2026-12-05T16:59:39.8584674Z 'Erdos132.Coverage.ProjectionRoot.R5391.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:39.8761108Z Axiom audit passed for ProjectionR5391Masks3.lean
+2026-12-05T16:59:39.8792829Z f381687016ef9594f7bb51fb6a91de7c406c2c0d6c3ccf9860f5fa015cc7b5b0 ProjectionR5391Masks4.lean
+2026-12-05T16:59:39.8793483Z + lean -j1 -o ProjectionR5391Masks4.olean ProjectionR5391Masks4.lean
+2026-12-05T16:59:42.6938511Z 'Erdos132.Coverage.ProjectionRoot.R5391.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:42.7114148Z Axiom audit passed for ProjectionR5391Masks4.lean
+2026-12-05T16:59:42.7145453Z abb7784d63a5abebacb366ce907b1487ca3c0493a61107c2f7581402bbae193e ProjectionR5391Masks5.lean
+2026-12-05T16:59:42.7146376Z + lean -j1 -o ProjectionR5391Masks5.olean ProjectionR5391Masks5.lean
+2026-12-05T16:59:50.1913917Z 'Erdos132.Coverage.ProjectionRoot.R5391.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:50.2088160Z Axiom audit passed for ProjectionR5391Masks5.lean
+2026-12-05T16:59:50.2118850Z 531b9637d273063b63b0f4238c80713801daaa8224e66826fc9060197f6b4c17 ProjectionR5391Masks6.lean
+2026-12-05T16:59:50.2119575Z + lean -j1 -o ProjectionR5391Masks6.olean ProjectionR5391Masks6.lean
+2026-12-05T16:59:51.6483329Z 'Erdos132.Coverage.ProjectionRoot.R5391.mask195' depends on axioms: [propext, Quot.sound]
+2026-12-05T16:59:51.6654972Z Axiom audit passed for ProjectionR5391Masks6.lean
+2026-12-05T16:59:51.6687446Z 0632b7ef9dcb03c88c5e39ffa0d9b52ceeb7321ee2fce2c13e460c2474afb9e3 ProjectionR5391Rows0.lean
+2026-12-05T16:59:51.6688050Z + lean -j1 -o ProjectionR5391Rows0.olean ProjectionR5391Rows0.lean
+2026-12-05T16:59:53.3540079Z 'Erdos132.Coverage.ProjectionRoot.R5391.pairs3159_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:53.3731676Z Axiom audit passed for ProjectionR5391Rows0.lean
+2026-12-05T16:59:53.3763976Z 76decd24a670e674982e23c9c0562a8c66847be883284f5fd9acc48a3e37c8f7 ProjectionR5391Rows1.lean
+2026-12-05T16:59:53.3764511Z + lean -j1 -o ProjectionR5391Rows1.olean ProjectionR5391Rows1.lean
+2026-12-05T16:59:55.0424989Z 'Erdos132.Coverage.ProjectionRoot.R5391.pairs4055_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:55.0616276Z Axiom audit passed for ProjectionR5391Rows1.lean
+2026-12-05T16:59:55.0647729Z a7358db9f267565c16acaef08dbf4c66d726eef017ef1118a838090436f5482f ProjectionR5391Rows2.lean
+2026-12-05T16:59:55.0648519Z + lean -j1 -o ProjectionR5391Rows2.olean ProjectionR5391Rows2.lean
+2026-12-05T16:59:55.6123686Z 'Erdos132.Coverage.ProjectionRoot.R5391.pairs4071_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:55.6299552Z Axiom audit passed for ProjectionR5391Rows2.lean
+2026-12-05T16:59:55.6330566Z d7be8114f8578646e9320e702ba3600cbad30ad98ec939379fce969f2301b067 ProjectionR5391.lean
+2026-12-05T16:59:55.6331461Z + lean -j1 -o ProjectionR5391.olean ProjectionR5391.lean
+2026-12-05T16:59:55.8993446Z 'Erdos132.Coverage.ProjectionRoot.R5391.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:55.8994138Z 'Erdos132.Coverage.ProjectionRoot.R5391.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:55.9163201Z Axiom audit passed for ProjectionR5391.lean
+2026-12-05T16:59:55.9195306Z 65fe4fb9ba9b7c83958bf74172decef5203ec112ed0673bae1d123981db3adc3 ProjectionNumeric5391.lean
+2026-12-05T16:59:55.9195972Z + lean -j1 -o ProjectionNumeric5391.olean ProjectionNumeric5391.lean
+2026-12-05T16:59:56.0843101Z 'Erdos132.Coverage.ProjectionNumeric.R5391.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:56.0843779Z 'Erdos132.Coverage.ProjectionNumeric.R5391.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T16:59:56.1010289Z Axiom audit passed for ProjectionNumeric5391.lean
+2026-12-05T16:59:56.1411442Z 24 concrete group premises, all paired with their certified global discharge
+2026-12-05T16:59:56.1448085Z 3fb5185372242e768930e48c17dd78e0033210ff91763fa319a12da9a637b08a ProjectionLight5392.lean
+2026-12-05T16:59:56.1448582Z + lean -j1 -o ProjectionLight5392.olean ProjectionLight5392.lean
+2026-12-05T16:59:56.3244050Z 7bdb098dc5a6fcfb276814524325120e47db681518c2547964fedde094f90790 ProjectionR5392Data.lean
+2026-12-05T16:59:56.3244793Z + lean -j1 -o ProjectionR5392Data.olean ProjectionR5392Data.lean
+2026-12-05T16:59:56.4808968Z ac10b7cd8f6823917e54c1f1d6f1f42ec0c07253c4fc9c3f6e8ea9711bf9d328 ProjectionR5392Masks0.lean
+2026-12-05T16:59:56.4809884Z + lean -j1 -o ProjectionR5392Masks0.olean ProjectionR5392Masks0.lean
+2026-12-05T17:00:00.2500501Z 'Erdos132.Coverage.ProjectionRoot.R5392.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:00.2678951Z Axiom audit passed for ProjectionR5392Masks0.lean
+2026-12-05T17:00:00.2711075Z 1e04483cb89ea469c945a0ce526ea90d80d2be4310a7de3649ab3b3862bb2d63 ProjectionR5392Masks1.lean
+2026-12-05T17:00:07.9386778Z + lean -j1 -o ProjectionR5392Masks1.olean ProjectionR5392Masks1.lean
+2026-12-05T17:00:07.9387326Z 'Erdos132.Coverage.ProjectionRoot.R5392.mask50' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:07.9557899Z Axiom audit passed for ProjectionR5392Masks1.lean
+2026-12-05T17:00:07.9590516Z 221faaacd83a55ff273f52d0e3e0a8d14de5a9ccd69d3be838d69f7fd32d00b6 ProjectionR5392Rows0.lean
+2026-12-05T17:00:07.9591359Z + lean -j1 -o ProjectionR5392Rows0.olean ProjectionR5392Rows0.lean
+2026-12-05T17:00:08.8832138Z 'Erdos132.Coverage.ProjectionRoot.R5392.pairs4033_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:00:08.9011482Z Axiom audit passed for ProjectionR5392Rows0.lean
+2026-12-05T17:00:08.9042616Z 545fcdc6a26459ce1fe3a7a6bf9312247743ed84057d79836ad5b12f82831e22 ProjectionR5392.lean
+2026-12-05T17:00:08.9043258Z + lean -j1 -o ProjectionR5392.olean ProjectionR5392.lean
+2026-12-05T17:00:09.1013300Z 'Erdos132.Coverage.ProjectionRoot.R5392.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:00:09.1014192Z 'Erdos132.Coverage.ProjectionRoot.R5392.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:00:09.1178221Z Axiom audit passed for ProjectionR5392.lean
+2026-12-05T17:00:09.1209928Z 89b1abf74e47416510643bc8272f53e75b2b9c57c49f3a0804d7c0f4e1ed2a9a ProjectionNumeric5392.lean
+2026-12-05T17:00:09.1210655Z + lean -j1 -o ProjectionNumeric5392.olean ProjectionNumeric5392.lean
+2026-12-05T17:00:09.2803479Z 'Erdos132.Coverage.ProjectionNumeric.R5392.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:00:09.2804563Z 'Erdos132.Coverage.ProjectionNumeric.R5392.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:00:09.2971969Z Axiom audit passed for ProjectionNumeric5392.lean
+2026-12-05T17:00:09.3531309Z 121 concrete group premises, all paired with their certified global discharge
+2026-12-05T17:00:09.3570000Z 16933622b4739ded9e28513cc13a962208b66d48d046dbcdb380458948f1bb3b ProjectionLight5393.lean
+2026-12-05T17:00:09.3570576Z + lean -j1 -o ProjectionLight5393.olean ProjectionLight5393.lean
+2026-12-05T17:00:09.6293252Z 9f99a5e084fe9f205b2a520e965cd496eb8a81bb87411fce0cc14876f35046db ProjectionR5393Data.lean
+2026-12-05T17:00:09.6293953Z + lean -j1 -o ProjectionR5393Data.olean ProjectionR5393Data.lean
+2026-12-05T17:00:09.8710263Z 9a6e4fca73212b4cb275f5e442296a2e2a0b6bf4c2f5ec9f55bd22294700e543 ProjectionR5393Masks0.lean
+2026-12-05T17:00:09.8711014Z + lean -j1 -o ProjectionR5393Masks0.olean ProjectionR5393Masks0.lean
+2026-12-05T17:00:14.1345597Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:14.1522145Z Axiom audit passed for ProjectionR5393Masks0.lean
+2026-12-05T17:00:14.1553484Z 818e82d4ff59c4d1176625c66fc7203b635f3cba93205cfb48d327419e5e06fe ProjectionR5393Masks1.lean
+2026-12-05T17:00:14.1554022Z + lean -j1 -o ProjectionR5393Masks1.olean ProjectionR5393Masks1.lean
+2026-12-05T17:00:18.2148656Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:18.2323233Z Axiom audit passed for ProjectionR5393Masks1.lean
+2026-12-05T17:00:18.2355763Z 26effb4613a23081f0a61c72a0504632e0872f58c2321d0e9f75a4ca1a0eb925 ProjectionR5393Masks2.lean
+2026-12-05T17:00:18.2356570Z + lean -j1 -o ProjectionR5393Masks2.olean ProjectionR5393Masks2.lean
+2026-12-05T17:00:21.6109193Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:21.6283184Z Axiom audit passed for ProjectionR5393Masks2.lean
+2026-12-05T17:00:21.6315467Z dcb8f3162a30040ddbbf03d6bbce740953afebfd7a36cdd8ddcc4835470fe01e ProjectionR5393Masks3.lean
+2026-12-05T17:00:21.6316048Z + lean -j1 -o ProjectionR5393Masks3.olean ProjectionR5393Masks3.lean
+2026-12-05T17:00:25.1909333Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:25.2084037Z Axiom audit passed for ProjectionR5393Masks3.lean
+2026-12-05T17:00:25.2116066Z 536bf56a2ff24ced3c6c978d30261af9bdac8bf4f115541ae17c89714663a40b ProjectionR5393Masks4.lean
+2026-12-05T17:00:25.2116699Z + lean -j1 -o ProjectionR5393Masks4.olean ProjectionR5393Masks4.lean
+2026-12-05T17:00:28.8472962Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:28.8652337Z Axiom audit passed for ProjectionR5393Masks4.lean
+2026-12-05T17:00:28.8684730Z 8a9b002b67f9f97bb93718316ce1fc92eace4d1ff7df1de24f1ab9cf2a1a6b80 ProjectionR5393Masks5.lean
+2026-12-05T17:00:28.8685455Z + lean -j1 -o ProjectionR5393Masks5.olean ProjectionR5393Masks5.lean
+2026-12-05T17:00:32.5561798Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:32.5734959Z Axiom audit passed for ProjectionR5393Masks5.lean
+2026-12-05T17:00:32.5767003Z 65e07c4c5c022ab552c9aace3a898f036c8dfdaf8641392c1316746893dfa66d ProjectionR5393Masks6.lean
+2026-12-05T17:00:32.5767650Z + lean -j1 -o ProjectionR5393Masks6.olean ProjectionR5393Masks6.lean
+2026-12-05T17:00:36.5692336Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:36.5869608Z Axiom audit passed for ProjectionR5393Masks6.lean
+2026-12-05T17:00:36.5901744Z af7a66b75ffc8fa3530d514a3b2be59d818baa091bcf7329113356f25b96d4b1 ProjectionR5393Masks7.lean
+2026-12-05T17:00:36.5902643Z + lean -j1 -o ProjectionR5393Masks7.olean ProjectionR5393Masks7.lean
+2026-12-05T17:00:40.9595690Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:40.9770541Z Axiom audit passed for ProjectionR5393Masks7.lean
+2026-12-05T17:00:40.9801465Z 9c23397ffa9d1c37cf8d6706adb63950874aa1b65e20725726e58b1351c0675e ProjectionR5393Masks8.lean
+2026-12-05T17:00:40.9802234Z + lean -j1 -o ProjectionR5393Masks8.olean ProjectionR5393Masks8.lean
+2026-12-05T17:00:43.7254745Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:43.7428376Z Axiom audit passed for ProjectionR5393Masks8.lean
+2026-12-05T17:00:43.7458812Z 1e6782e34c478f08008015162c7add5cef1b04f484254bacef67083bffe04225 ProjectionR5393Masks9.lean
+2026-12-05T17:00:43.7459536Z + lean -j1 -o ProjectionR5393Masks9.olean ProjectionR5393Masks9.lean
+2026-12-05T17:00:46.1817737Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:46.1989850Z Axiom audit passed for ProjectionR5393Masks9.lean
+2026-12-05T17:00:46.2020362Z 93956df3204d4a94de88ee128f2c124aede697c8037cfb69e3f1d4a5f054b0ae ProjectionR5393Masks10.lean
+2026-12-05T17:00:46.2021209Z + lean -j1 -o ProjectionR5393Masks10.olean ProjectionR5393Masks10.lean
+2026-12-05T17:00:48.8409468Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:48.8584675Z Axiom audit passed for ProjectionR5393Masks10.lean
+2026-12-05T17:00:48.8615526Z 97b75d38c3c8641d2c50501e1d856839856a7408c7d3409af208810fa5532e97 ProjectionR5393Masks11.lean
+2026-12-05T17:00:48.8616271Z + lean -j1 -o ProjectionR5393Masks11.olean ProjectionR5393Masks11.lean
+2026-12-05T17:00:51.9718484Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:51.9895404Z Axiom audit passed for ProjectionR5393Masks11.lean
+2026-12-05T17:00:51.9926832Z f261cf21e141deec14f58c3a96f50df7601fa838c12a8eec6009a02816f6a844 ProjectionR5393Masks12.lean
+2026-12-05T17:00:51.9927390Z + lean -j1 -o ProjectionR5393Masks12.olean ProjectionR5393Masks12.lean
+2026-12-05T17:00:54.4786893Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:54.4961284Z Axiom audit passed for ProjectionR5393Masks12.lean
+2026-12-05T17:00:54.4992118Z 36971882af450746564c165860a09b2d8ca9eb8cbd05c3f31d8219d67379de0a ProjectionR5393Masks13.lean
+2026-12-05T17:00:54.4992773Z + lean -j1 -o ProjectionR5393Masks13.olean ProjectionR5393Masks13.lean
+2026-12-05T17:00:58.0065260Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:00:58.0244280Z Axiom audit passed for ProjectionR5393Masks13.lean
+2026-12-05T17:00:58.0276088Z 44ec6a80c8b939b9e02b7233a36e2c34b47b13128f851aede93153a97b3d3de1 ProjectionR5393Masks14.lean
+2026-12-05T17:00:58.0276939Z + lean -j1 -o ProjectionR5393Masks14.olean ProjectionR5393Masks14.lean
+2026-12-05T17:01:01.0866153Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:01.1043084Z Axiom audit passed for ProjectionR5393Masks14.lean
+2026-12-05T17:01:01.1073437Z 4cecba1446d7af17551f9a3299f266afa8dbc9f26d5d46f117a7210fa3f2a951 ProjectionR5393Masks15.lean
+2026-12-05T17:01:01.1074157Z + lean -j1 -o ProjectionR5393Masks15.olean ProjectionR5393Masks15.lean
+2026-12-05T17:01:08.8150946Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask511' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:08.8326191Z Axiom audit passed for ProjectionR5393Masks15.lean
+2026-12-05T17:01:08.8356992Z 8632da16a5f54ce49ba542bd614bb5c9361446ab1c474a4470b884222a85b7ee ProjectionR5393Masks16.lean
+2026-12-05T17:01:08.8357932Z + lean -j1 -o ProjectionR5393Masks16.olean ProjectionR5393Masks16.lean
+2026-12-05T17:01:10.7534590Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask543' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:10.7707243Z Axiom audit passed for ProjectionR5393Masks16.lean
+2026-12-05T17:01:10.7738708Z 3c7f0965d6daf41ba93066191b6a1c98ace62eb703215dcd88b29422c9a7cac1 ProjectionR5393Masks17.lean
+2026-12-05T17:01:10.7739258Z + lean -j1 -o ProjectionR5393Masks17.olean ProjectionR5393Masks17.lean
+2026-12-05T17:01:12.0330353Z 'Erdos132.Coverage.ProjectionRoot.R5393.mask573' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:12.0505235Z Axiom audit passed for ProjectionR5393Masks17.lean
+2026-12-05T17:01:12.0538064Z 02cc33dfef4c5032754c010ac759a88cbda45a5d13704f5371bb4e8d3e69a077 ProjectionR5393Rows0.lean
+2026-12-05T17:01:12.0538607Z + lean -j1 -o ProjectionR5393Rows0.olean ProjectionR5393Rows0.lean
+2026-12-05T17:01:14.0709596Z 'Erdos132.Coverage.ProjectionRoot.R5393.pairs165_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:14.0901451Z Axiom audit passed for ProjectionR5393Rows0.lean
+2026-12-05T17:01:14.0933044Z b019fd354d26b1cd718a3063d0fb2975fea44e60f905f56017d17a86bf76fb58 ProjectionR5393Rows1.lean
+2026-12-05T17:01:14.0933743Z + lean -j1 -o ProjectionR5393Rows1.olean ProjectionR5393Rows1.lean
+2026-12-05T17:01:16.1923166Z 'Erdos132.Coverage.ProjectionRoot.R5393.pairs839_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:16.2118477Z Axiom audit passed for ProjectionR5393Rows1.lean
+2026-12-05T17:01:16.2151205Z 0b46f0419bdd0de7103338da73fdbb0b9645558ffe65b6c84f7932e5e48f36ca ProjectionR5393Rows2.lean
+2026-12-05T17:01:16.2151905Z + lean -j1 -o ProjectionR5393Rows2.olean ProjectionR5393Rows2.lean
+2026-12-05T17:01:18.1118191Z 'Erdos132.Coverage.ProjectionRoot.R5393.pairs1110_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:18.1310693Z Axiom audit passed for ProjectionR5393Rows2.lean
+2026-12-05T17:01:18.1343514Z 04b3e6b1cbc012c9db7996a845d0426207e35a759ffd8fb5abecd53a33b69905 ProjectionR5393Rows3.lean
+2026-12-05T17:01:18.1344055Z + lean -j1 -o ProjectionR5393Rows3.olean ProjectionR5393Rows3.lean
+2026-12-05T17:01:20.2530023Z 'Erdos132.Coverage.ProjectionRoot.R5393.pairs1302_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:20.2721643Z Axiom audit passed for ProjectionR5393Rows3.lean
+2026-12-05T17:01:20.2752522Z 3f811f5f8e3c7dc264980bd45133545fb83c6441629816a847665a76e19845eb ProjectionR5393Rows4.lean
+2026-12-05T17:01:20.2753367Z + lean -j1 -o ProjectionR5393Rows4.olean ProjectionR5393Rows4.lean
+2026-12-05T17:01:21.6601129Z 'Erdos132.Coverage.ProjectionRoot.R5393.pairs1844_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:21.6781908Z Axiom audit passed for ProjectionR5393Rows4.lean
+2026-12-05T17:01:21.6811954Z 389457827cbb8eda32d1dc87cfbb2a26b6c085a477e18220f7c187cdf14168c1 ProjectionR5393.lean
+2026-12-05T17:01:21.6812711Z + lean -j1 -o ProjectionR5393.olean ProjectionR5393.lean
+2026-12-05T17:01:22.1348926Z 'Erdos132.Coverage.ProjectionRoot.R5393.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:22.1349804Z 'Erdos132.Coverage.ProjectionRoot.R5393.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:22.1516982Z Axiom audit passed for ProjectionR5393.lean
+2026-12-05T17:01:22.1549478Z dcfd64ead1d827f1d8b3bc0a63a2c08e84b575bd0dd7963760dd69a443b3e015 ProjectionNumeric5393.lean
+2026-12-05T17:01:22.1550324Z + lean -j1 -o ProjectionNumeric5393.olean ProjectionNumeric5393.lean
+2026-12-05T17:01:22.3139894Z 'Erdos132.Coverage.ProjectionNumeric.R5393.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:22.3140611Z 'Erdos132.Coverage.ProjectionNumeric.R5393.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:22.3310618Z Axiom audit passed for ProjectionNumeric5393.lean
+2026-12-05T17:01:22.3701340Z 29 concrete group premises, all paired with their certified global discharge
+2026-12-05T17:01:22.3736336Z ffdd94366dfc5884bb0516d7ca4c75069f11cac03659f55ba4eb1cff03693950 ProjectionLight5394.lean
+2026-12-05T17:01:22.3736948Z + lean -j1 -o ProjectionLight5394.olean ProjectionLight5394.lean
+2026-12-05T17:01:22.5553024Z c17bcc587f10cf6e4e4725e535ce7ffb00173f131bb07dc35be16400eaf7c603 ProjectionR5394Data.lean
+2026-12-05T17:01:22.5553556Z + lean -j1 -o ProjectionR5394Data.olean ProjectionR5394Data.lean
+2026-12-05T17:01:22.7164994Z 37e2df0bbf7e3b3f5e47082bad48aafd071531c2f02578f5e65b7bb6a3964c77 ProjectionR5394Masks0.lean
+2026-12-05T17:01:22.7165523Z + lean -j1 -o ProjectionR5394Masks0.olean ProjectionR5394Masks0.lean
+2026-12-05T17:01:26.9542583Z 'Erdos132.Coverage.ProjectionRoot.R5394.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:26.9720088Z Axiom audit passed for ProjectionR5394Masks0.lean
+2026-12-05T17:01:26.9750540Z f167cef850b85dbf945422c13dd38c5329fc2acba67d902e44c8026d6ec0642b ProjectionR5394Masks1.lean
+2026-12-05T17:01:26.9751222Z + lean -j1 -o ProjectionR5394Masks1.olean ProjectionR5394Masks1.lean
+2026-12-05T17:01:32.1910353Z 'Erdos132.Coverage.ProjectionRoot.R5394.mask40' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:32.2083524Z Axiom audit passed for ProjectionR5394Masks1.lean
+2026-12-05T17:01:32.2114743Z 945ea3419cdeb985bcdc90e18d503f078ba14bfa48e378eabfd921e546ef3bb4 ProjectionR5394Rows0.lean
+2026-12-05T17:01:32.2115278Z + lean -j1 -o ProjectionR5394Rows0.olean ProjectionR5394Rows0.lean
+2026-12-05T17:01:33.0515456Z 'Erdos132.Coverage.ProjectionRoot.R5394.pairs3618_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:33.0698844Z Axiom audit passed for ProjectionR5394Rows0.lean
+2026-12-05T17:01:33.0730274Z b05e4d263d384d5e4e9e1bba8dfc43b55e37128be2dc2b788e83cce0e602f626 ProjectionR5394.lean
+2026-12-05T17:01:33.0730954Z + lean -j1 -o ProjectionR5394.olean ProjectionR5394.lean
+2026-12-05T17:01:33.2706549Z 'Erdos132.Coverage.ProjectionRoot.R5394.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:33.2707220Z 'Erdos132.Coverage.ProjectionRoot.R5394.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:33.2874284Z Axiom audit passed for ProjectionR5394.lean
+2026-12-05T17:01:33.2905566Z 06b887ceeea6ad1e0ce8e2f1eb09220ae7ab36092b1ef38b29068b2333565364 ProjectionNumeric5394.lean
+2026-12-05T17:01:33.2906053Z + lean -j1 -o ProjectionNumeric5394.olean ProjectionNumeric5394.lean
+2026-12-05T17:01:33.4490222Z 'Erdos132.Coverage.ProjectionNumeric.R5394.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:33.4491098Z 'Erdos132.Coverage.ProjectionNumeric.R5394.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:01:33.4665750Z Axiom audit passed for ProjectionNumeric5394.lean
+2026-12-05T17:01:33.5115195Z 128 concrete group premises, all paired with their certified global discharge
+2026-12-05T17:01:33.5151907Z 639f950440f5848b41fbcdb5c608cecc89da796dbb9cfd52cdfee3e9f115673f ProjectionLight5395.lean
+2026-12-05T17:01:33.5152527Z + lean -j1 -o ProjectionLight5395.olean ProjectionLight5395.lean
+2026-12-05T17:01:33.7911217Z f5c857bdb51cc16e5a5b38336442385e9d45d5b7d3ee2faba449837b7f07da68 ProjectionR5395Data.lean
+2026-12-05T17:01:33.7911787Z + lean -j1 -o ProjectionR5395Data.olean ProjectionR5395Data.lean
+2026-12-05T17:01:33.9999535Z 55ebad8e8cfda32ea2cbfafbea498c3309ebfe77efcaa5202abc7e42b6f68031 ProjectionR5395Masks0.lean
+2026-12-05T17:01:34.0000417Z + lean -j1 -o ProjectionR5395Masks0.olean ProjectionR5395Masks0.lean
+2026-12-05T17:01:38.1137738Z 'Erdos132.Coverage.ProjectionRoot.R5395.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:38.1310537Z Axiom audit passed for ProjectionR5395Masks0.lean
+2026-12-05T17:01:38.1341309Z 84c6460e1f198c06a36574e0827bc625fad57ac32b2f1cee59a695347227d5ea ProjectionR5395Masks1.lean
+2026-12-05T17:01:38.1342087Z + lean -j1 -o ProjectionR5395Masks1.olean ProjectionR5395Masks1.lean
+2026-12-05T17:01:42.2282450Z 'Erdos132.Coverage.ProjectionRoot.R5395.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:42.2462340Z Axiom audit passed for ProjectionR5395Masks1.lean
+2026-12-05T17:01:42.2492137Z a873f9fc9c1311ee2b5ecf5cbd471839fa8ac4d88be51a527a9418cbe429eea2 ProjectionR5395Masks2.lean
+2026-12-05T17:01:42.2492740Z + lean -j1 -o ProjectionR5395Masks2.olean ProjectionR5395Masks2.lean
+2026-12-05T17:01:46.1545224Z 'Erdos132.Coverage.ProjectionRoot.R5395.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:46.1720499Z Axiom audit passed for ProjectionR5395Masks2.lean
+2026-12-05T17:01:46.1751560Z a1b4d127e4d89a5bacdd1c2f893a167d99bc938f3adb2033d64dd290251196f9 ProjectionR5395Masks3.lean
+2026-12-05T17:01:46.1752443Z + lean -j1 -o ProjectionR5395Masks3.olean ProjectionR5395Masks3.lean
+2026-12-05T17:01:49.5964353Z 'Erdos132.Coverage.ProjectionRoot.R5395.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:49.6135914Z Axiom audit passed for ProjectionR5395Masks3.lean
+2026-12-05T17:01:49.6166846Z c7ea6126a1c16a22aa20981dbeee93d0806fc27aaee6607fe926bab7928ebd79 ProjectionR5395Masks4.lean
+2026-12-05T17:01:49.6167563Z + lean -j1 -o ProjectionR5395Masks4.olean ProjectionR5395Masks4.lean
+2026-12-05T17:01:53.2886356Z 'Erdos132.Coverage.ProjectionRoot.R5395.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:01:53.3061647Z Axiom audit passed for ProjectionR5395Masks4.lean
+2026-12-05T17:01:53.3091966Z 31fc68ce5379d9bdc3aaff8f714e277cd90d1b0b31a335aa4f8d14c11ef8ca00 ProjectionR5395Masks5.lean
+2026-12-05T17:01:53.3092466Z + lean -j1 -o ProjectionR5395Masks5.olean ProjectionR5395Masks5.lean
+2026-12-05T17:02:01.2689813Z 'Erdos132.Coverage.ProjectionRoot.R5395.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:02:01.2864279Z Axiom audit passed for ProjectionR5395Masks5.lean
+2026-12-05T17:02:01.2894939Z 2d0ea53aadb94fc05e487cb3722ef7c9c0258ff786c8a21dec6e4e71476ed008 ProjectionR5395Masks6.lean
+2026-12-05T17:02:01.2895646Z + lean -j1 -o ProjectionR5395Masks6.olean ProjectionR5395Masks6.lean
+2026-12-05T17:02:02.5761745Z 'Erdos132.Coverage.ProjectionRoot.R5395.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:02:02.5933659Z Axiom audit passed for ProjectionR5395Masks6.lean
+2026-12-05T17:02:02.5964861Z 484b121b84b24e2d1c72b2f0d0d3fdec611a3846e6e59a47deeae4caec2018fb ProjectionR5395Masks7.lean
+2026-12-05T17:02:02.5965416Z + lean -j1 -o ProjectionR5395Masks7.olean ProjectionR5395Masks7.lean
+2026-12-05T17:02:03.6479533Z 'Erdos132.Coverage.ProjectionRoot.R5395.mask247' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:02:03.6651796Z Axiom audit passed for ProjectionR5395Masks7.lean
+2026-12-05T17:02:03.6683491Z 07af6940859cc5649d09432009d32339ae483de1663627d5e3050df27bc875d7 ProjectionR5395Rows0.lean
+2026-12-05T17:02:03.6684032Z + lean -j1 -o ProjectionR5395Rows0.olean ProjectionR5395Rows0.lean
+2026-12-05T17:02:05.4732101Z 'Erdos132.Coverage.ProjectionRoot.R5395.pairs2067_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:02:05.4921904Z Axiom audit passed for ProjectionR5395Rows0.lean
+2026-12-05T17:02:05.4954333Z 26a8af20b329ff589a4095756061bd13c973d8944949d1b0dcba58bdd288f435 ProjectionR5395Rows1.lean
+2026-12-05T17:02:05.4954868Z + lean -j1 -o ProjectionR5395Rows1.olean ProjectionR5395Rows1.lean
+2026-12-05T17:02:07.2272348Z 'Erdos132.Coverage.ProjectionRoot.R5395.pairs3494_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:02:07.2463478Z Axiom audit passed for ProjectionR5395Rows1.lean
+2026-12-05T17:02:07.2496718Z f2013f22a399f6ba623a2c1c2a4f132f35e9f834b7d4b70a9ee96965867dffb5 ProjectionR5395Rows2.lean
+2026-12-05T17:02:07.2497404Z + lean -j1 -o ProjectionR5395Rows2.olean ProjectionR5395Rows2.lean
+2026-12-05T17:02:07.4871399Z 'Erdos132.Coverage.ProjectionRoot.R5395.pairs3494_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:02:07.5044077Z Axiom audit passed for ProjectionR5395Rows2.lean
+2026-12-05T17:02:07.5075981Z 76b9c3590942f4535f99485c0b207c80d6d6d99584a6e835e5cdafc5ae5f7afd ProjectionR5395.lean
+2026-12-05T17:02:07.5076554Z + lean -j1 -o ProjectionR5395.olean ProjectionR5395.lean
+2026-12-05T17:02:07.7765126Z 'Erdos132.Coverage.ProjectionRoot.R5395.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:02:07.7766027Z 'Erdos132.Coverage.ProjectionRoot.R5395.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:02:07.7938670Z Axiom audit passed for ProjectionR5395.lean
+2026-12-05T17:02:07.7972429Z 37c46ac3cfe8c4e161cac78dbc79a166e1888207d791560f14ac4d82d152e7aa ProjectionNumeric5395.lean
+2026-12-05T17:02:07.7973157Z + lean -j1 -o ProjectionNumeric5395.olean ProjectionNumeric5395.lean
+2026-12-05T17:02:07.9690163Z 'Erdos132.Coverage.ProjectionNumeric.R5395.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:02:07.9691535Z 'Erdos132.Coverage.ProjectionNumeric.R5395.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T17:02:07.9860604Z Axiom audit passed for ProjectionNumeric5395.lean
+2026-12-05T17:02:07.9891804Z 19 rooted numerical certificates check; exit status 0
+2026-12-05T17:02:08.0511979Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T17:02:08.0512271Z with:
+2026-12-05T17:02:08.0512417Z   name: w50-kept-six-5377-5395
+2026-12-05T17:02:08.0512899Z   path: arithmetic/*.lean
+arithmetic/ProjectionLight*.olean*
+arithmetic/ProjectionR*Data.olean*
+arithmetic/ProjectionNumeric*.olean*
+complete-kernel.log
+sources.json
+
+2026-12-05T17:02:08.0513371Z   retention-days: 21
+2026-12-05T17:02:08.0513536Z   if-no-files-found: error
+2026-12-05T17:02:08.0513709Z   compression-level: 6
+2026-12-05T17:02:08.0513864Z   overwrite: false
+2026-12-05T17:02:08.0514021Z   include-hidden-files: false
+2026-12-05T17:02:08.0514205Z env:
+2026-12-05T17:02:08.0514463Z   CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+2026-12-05T17:02:08.0514742Z ##[endgroup]
+2026-12-05T17:02:08.1777866Z (node:4802) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T17:02:08.1778531Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T17:02:08.4235599Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-05T17:02:08.4236782Z The least common ancestor is /home/runner/work/math-work/math-work. This will be the root directory of the artifact
+2026-12-05T17:02:08.4237247Z With the provided path, there will be 537 files uploaded
+2026-12-05T17:02:08.4242079Z Artifact name is valid!
+2026-12-05T17:02:08.4242337Z Root directory input is valid!
+2026-12-05T17:02:08.7891893Z Beginning upload of artifact content to blob storage
+2026-12-05T17:02:09.4426573Z (node:4802) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T17:02:09.6148164Z Uploaded bytes 8035715
+2026-12-05T17:02:09.6337257Z Finished uploading artifact content to blob storage!
+2026-12-05T17:02:09.6337920Z SHA256 digest of uploaded artifact zip is 41dff612c1dca368c5842a52b31b12d541f1dbc9cca32d315e21cfb67d0a0e7f
+2026-12-05T17:02:09.6338673Z Finalizing artifact upload
+2026-12-05T17:02:09.9543316Z Artifact w50-kept-six-5377-5395.zip successfully finalized. Artifact ID 15943018942
+2026-12-05T17:02:09.9543851Z Artifact w50-kept-six-5377-5395 has been successfully uploaded! Final size is 8035715 bytes. Artifact ID is 15943018942
+2026-12-05T17:02:09.9549061Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47532156074/artifacts/15943018942
+2026-12-05T17:02:09.9750644Z Post job cleanup.
+2026-12-05T17:02:10.0391566Z [command]/usr/bin/git version
+2026-12-05T17:02:10.0421035Z git version 2.56.1
+2026-12-05T17:02:10.0445069Z Temporarily overriding HOME='/home/runner/work/_temp/b93e5e3c-061b-4271-b02f-c388ad1dbe87' before making global git config changes
+2026-12-05T17:02:10.0445842Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T17:02:10.0448607Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T17:02:10.0477090Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T17:02:10.0500585Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T17:02:10.0693753Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T17:02:10.0718374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T17:02:10.0878593Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T17:02:10.0902035Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T17:02:10.1174728Z Cleaning up orphan processes
+2026-12-05T17:02:10.1421530Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
