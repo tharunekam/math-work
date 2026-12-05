@@ -121,3 +121,11 @@ Set $r=q/M$. Multiplying all class sizes by a common positive integer gives a li
 \]
 
 This is a necessary bound for every valid choice of the registered removal threshold. The finite certificate and the asymptotic derivation are separate from the kernel check of the existence theorem.
+
+An integer choice gives the same coefficient directly, without differentiating. For small $\eta>0$ put $A=6/(125\eta)$ and $m=\lceil A\rceil-5$, so $m+4<A\le m+5$. For $m\ge2$, $(5m+4)^3\le125(m+4)m^2$. Taking $(q,M)=(1,m)$ therefore gives an edit fraction greater than $\eta$ and forces $\delta(\eta)\le24/(5m+4)^4$. Since $\eta\ge6/[125(m+5)]$, for $m\ge5$ one has
+
+\[
+\frac{\delta(\eta)}{\eta^4}\le \frac{390625}{54}\left(1+\frac5m\right)^4\le\frac{390625}{54}\left(1+\frac{75}{m}\right).
+\]
+
+The final inequality follows by expanding and using $0\le5/m\le1$. As $\eta$ decreases to zero, $m$ exceeds every fixed integer. The research theorem `W390ObstructionScale.quartic_threshold` states the resulting uniform bound with an explicit positive radius for each slack $\varepsilon>0$.

@@ -8,8 +8,7 @@ namespace W390RefinedTable
 
 open W390Representatives W390AnchorBlocks
 
-variable {V I J : Type*} [Fintype V] [DecidableEq V] [Fintype I] [DecidableEq I]
-  [Fintype J] [DecidableEq J]
+variable {V I J : Type*} [Fintype V]
 
 theorem prediction_change (c d : V → I) (T : I → I → I → Bool) (E : Finset V)
     (h : ∀ v, v ∉ E → d v = c v) :
@@ -41,6 +40,8 @@ theorem prediction_change (c d : V → I) (T : I → I → I → Bool) (E : Fins
       simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
         nsmul_eq_mul, ← Finset.mul_sum, sumMark, Nat.cast_id]
       ring
+
+variable [DecidableEq V] [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
 
 omit [Fintype V] in
 private theorem absolute_error_as_bit (G : Finset (Finset V)) (a b z : V) (y : Bool) :

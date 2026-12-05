@@ -11,7 +11,9 @@ def ValidAt (η δ : ℝ) : Prop :=
   ∀ᶠ n : ℕ in atTop, ∀ G : Finset (Finset (Fin n)), G ⊆ Finset.univ.powersetCard 3 →
     ¬ G.ContainsCompleteHypergraph 3 4 →
     ((W390.singleFour G).card : ℝ) ≤ δ * (n.choose 4 : ℝ) →
-    ∃ H : Finset (Finset (Fin n)), H ⊆ Finset.univ.powersetCard 3 ∧ W390Structure.Clean H ∧
+    ∃ H : Finset (Finset (Fin n)), H ⊆ Finset.univ.powersetCard 3 ∧
+      ¬ H.ContainsCompleteHypergraph 3 4 ∧
+      (∀ S : Finset (Fin n), S.card = 4 → (H.hypergraphInduce S).card ≠ 1) ∧
       ((G \ H).card : ℝ) + ((H \ G).card : ℝ) ≤ η * (n.choose 3 : ℝ)
 
 private theorem choose_bounds (n : ℕ) (hn : 4 ≤ n) :
@@ -66,9 +68,9 @@ theorem necessary_profile (q M : ℕ) (hq : 0 < q) (hqM : q ≤ M)
     rw [bad]
     push_cast
     nlinarith only [scaled, count4]
-  obtain ⟨H, hH, clean, cheap⟩ := after n hnN G uniform free fits
+  obtain ⟨H, hH, hfree, hsingle, cheap⟩ := after n hnN G uniform free fits
   have costly : (k : ℝ)*(q : ℝ)*((k : ℝ)*(M : ℝ))^2 ≤
-      ((G \ H).card : ℝ) + ((H \ G).card : ℝ) := by exact_mod_cast far H hH clean
+      ((G \ H).card : ℝ) + ((H \ G).card : ℝ) := by exact_mod_cast far H hH ⟨hfree, hsingle⟩
   have incompatible := mul_lt_mul_of_pos_right edit (pow_pos hkR 3)
   nlinarith only [costly, cheap, count3, incompatible]
 
