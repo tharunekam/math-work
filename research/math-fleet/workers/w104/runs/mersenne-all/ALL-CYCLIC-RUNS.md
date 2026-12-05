@@ -2,6 +2,8 @@
 
 Let n=2m≥6, 1≤t<n, and d=2ᵗ−1. For every 3≤t≤n−2 a direction-one differential fibre of x↦xᵈ on GF(2ⁿ) contains at least six inputs. The only four-uniform permutation in this full family, up to Frobenius rotations and inversion, is the inverse at t=n−1. This is an ordinary proof in all dimensions, with no asymptotic or computational hypothesis.
 
+Blondeau, Canteaut and Charpin (2011, Corollary 4 and conclusion) reduce this classification to their even-degree APN question, which Göloğlu resolved in 2012. The present argument supplies a direct half-field determinant proof and a path to kernel verification. [Blondeau–Canteaut–Charpin](https://users.ics.aalto.fi/~blondeau/PDF/i3e-BloCanCha.pdf) · [Göloğlu](https://doi.org/10.1109/TIT.2012.2208447)
+
 ## Using every tag in the half-field
 
 Put q=2ᵐ and L_t(Z)=Σ_{j=0}^{t−1} Z^(2ʲ). For x≠0,1 and z=x²+x, algebra in characteristic two gives
