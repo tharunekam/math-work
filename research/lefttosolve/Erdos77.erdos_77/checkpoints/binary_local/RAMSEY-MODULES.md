@@ -20,6 +20,15 @@ The red-complete outsiders avoid both a K_(k−r) in red, which could be joined 
 
 The two caps in this restriction are properties of an actual module. An arbitrary extremal graph need not have a proper nontrivial module.
 
+## Every induced subset forces distinguishing outsiders
+
+For any vertex subset S, let z be the number of outside vertices with at least one red and one blue edge into S. Delete these z vertices. If replacing S by a local extremal graph gained more than z vertices, the resulting coloring would beat the original critical order. The remaining outsiders split into the same two uniform colors. For arbitrary S, writing r and b for its actual clique numbers, these arguments give both inequalities
+
+    R(r+1,b+1) ≤ |S| + z + 1,
+    R(k,l) + 1 ≤ |S| + z + R(k−r,l) + R(l−b,k).
+
+For instance, in a (3,4)-critical graph a four-vertex S with r=2 and b=3 forces every one of the four outside vertices to distinguish it. A three-vertex S with r=b=2 forces at least three distinguishing outsiders by the external inequality. Both lower bounds are attained in the first isomorphism class below.
+
 ## Exhaustive finite check
 
 The ECMAScript verifier enumerates one graph for each labeled adjacency table. Each new vertex chooses a neighborhood among all subsets of earlier vertices. It rejects exactly the extensions containing a forbidden clique through the new vertex. At the last two orders, it tests every proper vertex subset of size at least two against the uniform-adjacency definition. It also computes every permutation of each surviving isomorphism representative and checks that the orbit partitions the entire set of enumerated labels.
@@ -30,3 +39,5 @@ The ECMAScript verifier enumerates one graph for each labeled adjacency table. E
 | 3,4 | 8 | 17,640 | 5,040, 10,080, 2,520 | 0 | 0 |
 
 Run `node module-census.mjs` and compare its stdout to `module-census.json`. These are finite computations with a direct exact algorithm. The Lean sources have a separate pin- and axiom-checked native workflow. The general limit in Erdős 77 remains open.
+
+The checker also evaluates both distinguishing-outsider inequalities on every subset of every class, weighted by the independently measured number of labelings. For (3,4) it checks 4,515,840 labeled graph/subset pairs; 4,339,440 have a positive certified lower bound and 2,298,240 achieve that positive bound exactly. For (3,3) the corresponding counts are 384, 300 and 180. The complete output contains masks and canonical graph codes for equality witnesses.

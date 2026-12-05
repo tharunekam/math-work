@@ -29,5 +29,28 @@ function census(k,l,limit){
  }
  };ext(0,[],[]);return {k,l,limit,layers,classes:isomorphismClasses(criticalRows,limit-1)};
 }
+function verifyDeficits(graphCase) {
+ const {k,l,limit,classes}=graphCase,n=limit-1,all=(1<<n)-1;
+ const ramsey=(x,y)=>{if(x>y)return ramsey(y,x);if(x===1)return 1;if(x===2)return y;if(x===3&&y===3)return 6;if(x===3&&y===4)return 9;throw Error('unexpected threshold '+x+','+y);};
+ const summary={labeled_subsets:0,local_forces_positive:0,external_forces_positive:0,at_least_one_positive:0,at_least_one_positive_tight:0,max_local_lower:0,max_external_lower:0,examples:[]};
+ for(const {canonical_upper_triangle_code:code,labeled_copies:weight} of classes){
+  const adj=new Int32Array(n),red=new Uint8Array(all+1),blue=new Uint8Array(all+1),count=new Uint8Array(all+1);
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)if((code>>(i*(i-1)/2+j))&1){adj[i]|=1<<j;adj[j]|=1<<i;}
+  for(let s=0;s<=all;s++){
+   if(s){const b=s&-s,v=31-Math.clz32(b),rest=s^b;count[s]=1+count[rest];red[s]=Math.max(red[rest],1+red[rest&adj[v]]);blue[s]=Math.max(blue[rest],1+blue[rest&~adj[v]]);}
+   let z=0;for(let v=0;v<n;v++)if(!(s>>v&1)){const p=adj[v]&s;if(p!==0&&p!==s)z++;}
+   const r=red[s],b=blue[s],internal=ramsey(r+1,b+1)-1-count[s],external=ramsey(k,l)+1-count[s]-ramsey(k-r,l)-ramsey(l-b,k);
+   if(Math.max(internal,external)>z)throw Error('deficit bound violation');
+   const best=Math.max(internal,external);summary.labeled_subsets+=weight;
+   if(internal>0)summary.local_forces_positive+=weight;if(external>0)summary.external_forces_positive+=weight;
+   if(best>0){summary.at_least_one_positive+=weight;if(best===z)summary.at_least_one_positive_tight+=weight;}
+   summary.max_local_lower=Math.max(summary.max_local_lower,internal);summary.max_external_lower=Math.max(summary.max_external_lower,external);
+   if(best>0&&z===best&&!summary.examples.some(e=>e.r===r&&e.b===b&&e.size===count[s])){
+    summary.examples.push({code,mask:s,size:count[s],r,b,z,internal,external});
+   }
+  }
+ }return summary;
+}
 const result={description:'All labeled forbidden-clique avoiders and all proper homogeneous subsets at the final two orders.',encoding:'canonical integer uses bit i*(i-1)/2+j for unordered pair 0<=j<i',cases:[census(3,3,6),census(3,4,9)]};
+result.deficit_checks=result.cases.map(c=>({k:c.k,l:c.l,...verifyDeficits(c)}));
 console.log(JSON.stringify(result,null,2));
