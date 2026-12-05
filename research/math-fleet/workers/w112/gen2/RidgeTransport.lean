@@ -52,6 +52,7 @@ private theorem realize_add_mul {P : Family m} {r : Face m} {g h : Fin m → ℤ
     rw [bd_add_mul,zc,zd]
     ring
   · intro a ha
+    change star r (fun s => c s + k*d s) a = g a + k*h a
     rw [←sc a ha,←sd a ha]
     unfold star
     ring
@@ -109,8 +110,9 @@ theorem edge_transfer {P : Family m} {r : Face m} {v w : Fin m}
   have sw : star r b w = -e := by dsimp [e]; omega
   refine ⟨fun t => e*b t,?_,?_,?_,?_⟩
   · intro t nz
-    exact gb t (fun h => nz (by rw [h,mul_zero]))
+    exact gb t (fun h => nz (by simp [h]))
   · intro t ht
+    change e*b t = 0
     rw [ab t ht,mul_zero]
   · intro t
     rw [scale_bd]

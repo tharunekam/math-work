@@ -3,7 +3,7 @@ import CentralCover
 import CommonApex
 import MinimalPresentation
 
-/-! The sharp cardinality threshold for the unused-ridge covering condition. -/
+/-! A codimension bound for the unused-ridge covering condition. -/
 namespace W112.CoverBound
 
 open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.RelativeChains W112.CoverProjection
