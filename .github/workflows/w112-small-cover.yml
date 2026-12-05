@@ -6,6 +6,11 @@ on:
       - .github/workflows/w112-small-cover.yml
       - research/math-fleet/workers/w112/PrivateCover.lean
       - research/math-fleet/workers/w112/gen2/SmallCover.lean
+      - research/math-fleet/workers/w112/gen2/OrderedCover.lean
+      - research/math-fleet/workers/w112/gen2/LocalCover.lean
+      - research/math-fleet/workers/w112/gen2/CentralCover.lean
+      - research/math-fleet/workers/w112/gen2/CoverBound.lean
+      - research/math-fleet/workers/w112/MinimalPresentation.lean
 permissions:
   contents: read
 jobs:
@@ -21,9 +26,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w112/*.lean
-            /research/math-fleet/workers/w112/gen2/ExteriorCut.lean
-            /research/math-fleet/workers/w112/gen2/RidgeTransport.lean
-            /research/math-fleet/workers/w112/gen2/SmallCover.lean
+            /research/math-fleet/workers/w112/gen2/*.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: c64b6e141e4e73bdbc760ae10020d764f2b39ed6
@@ -94,26 +97,52 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          modules=["SignedColumnBasis","RelativeChains","CoverChains","CompletionBasis","SelectFacets","CoverProjection","CoverAssembly",
-              "OddCofaceCount","PrivateCover","ExteriorCut","RidgeTransport","SmallCover"]
-          for m in modules:
-              sub="gen2/" if m in {"ExteriorCut","RidgeTransport","SmallCover"} else ""
+          dependencies={
+            "SignedColumnBasis":[],"RelativeChains":[],"OddCofaceCount":[],"ExteriorCut":[],
+            "MinimalPresentation":["RelativeChains"],"CoverChains":["RelativeChains"],
+            "CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],
+            "CoverProjection":["SignedColumnBasis","CoverChains"],"CoverAssembly":["CoverProjection","SelectFacets"],
+            "CommonApex":["CoverProjection","SelectFacets"],"RidgeTransport":["RelativeChains","ExteriorCut"],
+            "PrivateCover":["CoverAssembly","OddCofaceCount"],"OrderedCover":["CoverAssembly","RidgeTransport"],
+            "SmallCover":["RidgeTransport","PrivateCover"],"LocalCover":["OrderedCover","OddCofaceCount"],
+            "CentralCover":["OrderedCover"],"CoverBound":["SmallCover","CentralCover","CommonApex","MinimalPresentation"]}
+          under_gen2={"ExteriorCut","RidgeTransport","SmallCover","OrderedCover","LocalCover","CentralCover","CoverBound"}
+          exports={
+            "MinimalPresentation":["central_presentation"],"ExteriorCut":["cut_bound","joined_of_small","tight_cut","private_vertex_of_not_joined"],
+            "CoverProjection":["eval_projected","choose_avoiding_columns"],"CoverAssembly":["extend_of_cover_sections"],
+            "CommonApex":["extend_of_common_apex","registered_extension_of_common_apex"],
+            "RidgeTransport":["edge_transfer","path_transfer","remove_ridge","fill_avoiding_of_removable","removable_of_small"],
+            "PrivateCover":["diagonal_sections","extend_of_small_cover_filling"],"OrderedCover":["extend_of_pivot_order"],
+            "SmallCover":["extend_of_removable_small_cover","registered_extension_of_small_cover"],
+            "LocalCover":["pivot_order_of_local_bound","registered_extension_of_local_cover"],
+            "CentralCover":["central_order","extend_of_central_presentation"],
+            "CoverBound":["removable_at_equality_of_nonprivate","registered_extension_of_bounded_cover"]}
+          for m in dependencies:
+              sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
-          exports=["W112.PrivateCover.diagonal_sections","W112.PrivateCover.extend_of_small_cover_filling",
-            "W112.SmallCover.extend_of_removable_small_cover","W112.SmallCover.registered_extension_of_small_cover"]
-          info["declarations"]=exports
+          info["declarations"]=["W112."+m+"."+n for m in exports for n in exports[m]]
+          checked=info["checked"]={}
           try:
               if call("canonical",["lake","build","OMAReductions.R_mo_364725_R2"]):raise SystemExit(1)
-              for m in modules:
-                  if call(m,["lake","env","lean","-DwarningAsError=true","-o",".lake/build/lib/lean/"+m+".olean",m+".lean"]):raise SystemExit(1)
-              Path("formal/Audit.lean").write_text("import SmallCover\n"+"".join("#print axioms _root_."+n+"\n" for n in exports))
-              if call("axioms",["lake","env","lean","-DwarningAsError=true","Audit.lean"]):raise SystemExit(1)
-              logs=Path("results/axioms.stdout.log").read_text()
-              for n in exports:
-                  pattern=r"'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
-                  hits=list(re.finditer(pattern,logs))
-                  assert len(hits)==1 and (not hits[0][1] or {s.strip() for s in hits[0][1].split(",")} <= {"propext","Classical.choice","Quot.sound"})
-              info["accepted"]=True
+              for m,deps in dependencies.items():
+                  if any(checked.get(d) in {"compile-failed","dependency-failed",None} for d in deps):
+                      checked[m]="dependency-failed"; continue
+                  if call(m,["lake","env","lean","-DwarningAsError=true","-o",".lake/build/lib/lean/"+m+".olean",m+".lean"]):
+                      checked[m]="compile-failed"; continue
+                  checked[m]="passed"
+                  names=["W112."+m+"."+n for n in exports.get(m,[])]
+                  if not names:continue
+                  Path("formal/Audit.lean").write_text("import "+m+"\n"+"".join("#print axioms _root_."+n+"\n" for n in names))
+                  if call(m+"-axioms",["lake","env","lean","-DwarningAsError=true","Audit.lean"]):
+                      checked[m]="audit-failed";continue
+                  logs=Path("results",m+"-axioms.stdout.log").read_text()
+                  for n in names:
+                      pattern=r"'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
+                      hits=list(re.finditer(pattern,logs))
+                      if len(hits)!=1 or (hits[0][1] and not {s.strip() for s in hits[0][1].split(",")} <= {"propext","Classical.choice","Quot.sound"}):
+                          checked[m]="audit-failed"
+              info["accepted"]=all(v=="passed" for v in checked.values())
+              if not info["accepted"]:raise SystemExit(1)
           finally:
               Path("results/receipt.json").write_text(json.dumps(info,indent=2)+"\n")
           PY
@@ -157,7 +186,10 @@ jobs:
           with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
           raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
           assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
-          allowed={"receipt.json","lean-version.txt","cache.log"} | {m+"."+c+".log" for m in ["canonical","SignedColumnBasis","RelativeChains","CoverChains","CompletionBasis","SelectFacets","CoverProjection","CoverAssembly","OddCofaceCount","PrivateCover","ExteriorCut","RidgeTransport","SmallCover","axioms"] for c in ["stdout","stderr"]}
+          modules={"canonical","SignedColumnBasis","RelativeChains","OddCofaceCount","ExteriorCut","MinimalPresentation","CoverChains",
+              "CompletionBasis","SelectFacets","CoverProjection","CoverAssembly","CommonApex","RidgeTransport","PrivateCover",
+              "OrderedCover","SmallCover","LocalCover","CentralCover","CoverBound"}
+          allowed={"receipt.json","lean-version.txt","cache.log"} | {m+a+"."+c+".log" for m in modules for a in ["","-axioms"] for c in ["stdout","stderr"]}
           with zipfile.ZipFile(dest/"checker.zip") as z:
               assert set(z.namelist())<=allowed and len(z.namelist())==len(set(z.namelist())) and sum(i.file_size for i in z.infolist())<100_000_000
               for name in z.namelist():

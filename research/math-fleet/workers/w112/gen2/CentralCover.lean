@@ -118,37 +118,22 @@ theorem central_order (R : Family m) (Y : Face m) (ne : R.Nonempty)
 the original family still covers every bad top after adjoining it. -/
 theorem extend_of_central_presentation {X R : Family m} (hX : IsComplex X)
     (hd : HasDim X (p+2)) (ac : Acyclic X) (ne : R.Nonempty)
-    (degree : ∀ r ∈ R, r.card=p+2) (budget : R.card=m-(p+2))
+    (degree : ∀ r ∈ R, r.card=p+2)
     (unused : ∀ r ∈ R, ∀ v : Fin m, v ∉ r → insert v r ∉ X)
     (cover : Covered X R (p+2)) (Y : Face m)
     (x y : ↥R → Fin m) (injective : Function.Injective x)
     (off : ∀ i, x i ∉ Y) (inside : ∀ i, y i ∈ Y)
     (shape : ∀ i : ↥R, i.1=insert (x i) (Y.erase (y i)))
-    (variation : ∀ i, ∃ j, y j≠y i) :
+    (variation : ∀ i, ∃ j, y j≠y i) (sz : Y.card=p+2)
+    (exterior : ∀ v ∉ Y, ∃ i, x i=v) :
     ∃ Z : Family m, X ⊆ Z ∧ IsComplex Z ∧ HasDim Z (p+2) ∧ Acyclic Z ∧
       ∀ s : Face m, s.card=p+2 → s ∈ Z := by
   classical
   obtain ⟨r,hr⟩ := ne
   let i : ↥R := ⟨r,hr⟩
-  have sz : Y.card=p+2 := by
-    have xi : x i ∉ Y.erase (y i) := fun h => off i (Finset.mem_erase.mp h).2
-    have er := degree i.1 i.2
-    rw [shape i,Finset.card_insert_of_notMem xi,Finset.card_erase_of_mem (inside i)] at er
-    have pos := Finset.card_pos.mpr ⟨y i,inside i⟩
-    omega
-  let A : Face m := Finset.univ.image x
-  have sub : A ⊆ Finset.univ \ Y := by
-    rintro v hv
-    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hv
-    exact Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,off j⟩
-  have ae : A=Finset.univ \ Y := Finset.eq_of_subset_of_card_le sub (by
-    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin,sz]
-    change m-(p+2) ≤ (Finset.univ.image x).card
-    rw [Finset.card_image_of_injective _ injective]
-    simpa using budget.ge)
   have centralUnused (v : Fin m) (hv : v ∉ Y) : insert v Y ∉ X := by
-    have vm : v ∈ A := by rw [ae]; exact Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hv⟩
-    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp vm
+    obtain ⟨j,eq⟩ := exterior v hv
+    subst v
     have diff : y j ≠ x j := fun eq => off j (eq ▸ inside j)
     have missing : y j ∉ j.1 := by
       rw [shape j]
