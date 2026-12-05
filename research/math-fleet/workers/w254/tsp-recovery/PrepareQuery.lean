@@ -6,7 +6,7 @@ open OMA.S_mo_515627
 
 theorem prepare_query (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeOracle)
     (limit : Nat) (first : Bool) (a b : Nat) (U out : List Nat) (s : Registers)
-    (state : RoundState tour n w first a b U out s) (hk : 2≤U.length) :
+    (state : AtRound tour n w first a b U out s) (hk : 2≤U.length) :
     ∃ k≤U.length*W254.rowCost U.length+6, ∃ t,
       W254.Exec (program tour) (inputWeight n w) o limit k s t ∧
       t.pc=83 ∧ RoundRegs tour n w first a b U out t ∧
