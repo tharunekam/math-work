@@ -55,6 +55,6 @@ theorem modular_error {c u X Y : ℝ} (hc : (1/2:ℝ) ≤ c)
       mul_nonneg hu (sub_nonneg.mpr hc)]
   calc
     X ≤ (2+27*u*c)/c := (le_div_iff₀ hpos).mpr hfinal
-    _ = 2/c+27*u := by field_simp; ring
+    _ = 2/c+27*u := by field_simp
 
 end W34ModularCubeRate

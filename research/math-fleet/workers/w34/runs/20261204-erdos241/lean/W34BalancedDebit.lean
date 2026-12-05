@@ -9,7 +9,7 @@ open W34PairAverages
 
 namespace W34BalancedDebit
 
-theorem kernel_debit (m H T : ℝ) (d : ℤ) (hm : 0≤m) (hH : 0<H)
+theorem kernel_debit (m H T : ℝ) (d : ℤ) (hm : 0≤ m) (hH : 0<H)
     (hd : |(d:ℝ)| ≤ H+T) :
     2*m*|(d:ℝ)| + (3*H+T)*kernel m H d ≤ 2*m*(3*H+T) := by
   let y := |(d:ℝ)|
@@ -36,7 +36,7 @@ theorem full_debit {A : Finset ℕ} (hB3 : IsB3 A) (t : ℤ)
   let P := A ×ˢ A
   have hH : 0<H := sub_pos.mpr hLU
   have hT : 0≤T := abs_nonneg _
-  have hm : 0≤m := Nat.cast_nonneg _
+  have hm : 0≤ m := Nat.cast_nonneg _
   have hpoint (p : ℕ × ℕ) (hp : p ∈ P) : |(residual t p:ℝ)| ≤ H+T := by
     obtain ⟨hi,hj⟩ := Finset.mem_product.mp hp
     obtain ⟨hiL,hiU⟩ := hpos _ hi

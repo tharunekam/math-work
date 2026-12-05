@@ -57,7 +57,7 @@ theorem card_mul_sum_abs_centered_le {A : Finset ℕ} (hk : 0 < A.card) (t : ℤ
       ∑ j ∈ A, |(i:ℝ)-(j:ℝ)| := by
     have he : (A.card:ℝ)*centeredLabel A i = ∑ j ∈ A, ((i:ℝ)-(j:ℝ)) := by
       simp only [centeredLabel,meanLabel,Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul]
-      field_simp [hk'] <;> ring
+      field_simp [hk']
     calc
       _ = |(A.card:ℝ)*centeredLabel A i| := by rw [abs_mul,abs_of_nonneg (show 0 ≤ (A.card:ℝ) by positivity)]
       _ = |∑ j ∈ A, ((i:ℝ)-(j:ℝ))| := by rw [he]

@@ -30,7 +30,7 @@ theorem gram_diag (A : Finset ℕ) (t : ℤ) (i : ℕ) :
       intro B hB
       rw [← pow_two]
       exact blockVector_sq (mem_blocks.mp hB).2.2.2.2.1 i
-    _ = _ := by rw [sum_conditional_real, mul_one]
+    _ = _ := by rw [sum_conditional_real, mul_one]; rfl
 
 theorem gram_eq_roles (A : Finset ℕ) (t : ℤ) (i j : ℕ) :
     gram A t i j = ((through A t {i,j} ∅).card : ℝ) +
@@ -47,7 +47,7 @@ theorem gram_eq_roles (A : Finset ℕ) (t : ℤ) (i j : ℕ) :
     simp [mem_through, Finset.singleton_subset_iff]
   have hnp : through A t {j} {i} = (blocks A t).filter (fun B => i ∈ B.2 ∧ j ∈ B.1) := by
     ext B
-    simp [mem_through, Finset.singleton_subset_iff, and_comm, and_left_comm]
+    simp [mem_through, Finset.singleton_subset_iff, and_comm]
   rw [hpp, hnn, hpn, hnp]
   exact sum_blockVector_mul _ _ _
 
@@ -71,6 +71,7 @@ theorem gram_offdiag_bound {A : Finset ℕ} (hB3 : IsB3 A) (t : ℤ)
   have h2R : (4:ℝ)*(((through A t {i} {j}).card:ℝ) + ((through A t {j} {i}).card:ℝ)) ≤
       3*((A.card-2:ℕ):ℝ) := by exact_mod_cast h2
   rw [Nat.cast_sub hk] at h1R h2R
+  norm_num only [Nat.cast_ofNat] at h1R h2R
   rw [gram_eq_roles, abs_le]
   have hp0 : (0:ℝ) ≤ ((through A t {i,j} ∅).card:ℝ) := by positivity
   have hn0 : (0:ℝ) ≤ ((through A t ∅ {i,j}).card:ℝ) := by positivity
@@ -110,7 +111,7 @@ theorem degree_abs_bound {A : Finset ℕ} (hB3 : IsB3 A) (t : ℤ)
   have heq : (degree A t i : ℝ) * x i = -(∑ j ∈ A.erase i, gram A t i j * x j) := by
     linarith
   calc
-    _ = |(degree A t i : ℝ) * x i| := by rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
+    _ = |(degree A t i : ℝ) * x i| := by rw [abs_mul, abs_of_nonneg (show (0:ℝ) ≤ (degree A t i : ℝ) by positivity)]
     _ = |∑ j ∈ A.erase i, gram A t i j * x j| := by rw [heq, abs_neg]
     _ ≤ ∑ j ∈ A.erase i, |gram A t i j * x j| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ j ∈ A.erase i, c * |x j| := by

@@ -17,7 +17,8 @@ theorem pp_eq_filter {A : Finset ℕ} {t : ℤ} {i j : ℕ} (hij : i ≠ j) :
   ext B
   simp only [mem_through, Finset.mem_filter, Finset.mem_offDiag,
     Finset.insert_subset_iff, Finset.singleton_subset_iff, Finset.empty_subset,
-    hij, and_true]
+    and_true]
+  tauto
 
 theorem sum_pp_card (A : Finset ℕ) (t : ℤ) :
     (∑ p ∈ A.offDiag, (pp A t p.1 p.2).card) = (blocks A t).card * 12 := by

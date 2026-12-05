@@ -65,7 +65,7 @@ theorem reindex_mem {A : Finset ℕ} {t : ℤ} {p : Six} (hp : p ∈ fourTwoFibe
   refine ⟨fun i => by simpa only [reindex,pos_pack] using ha (π i),
     fun j => by simpa only [reindex,neg_pack] using hb (τ j), ?_⟩
   simp only [reindex, pos_pack, neg_pack]
-  rw [π.sum_comp (fun i => (pos p i : ℤ)), τ.sum_comp (fun j => (neg p j : ℤ))]
+  rw [Equiv.sum_comp π (fun i => (pos p i : ℤ)), Equiv.sum_comp τ (fun j => (neg p j : ℤ))]
   exact hs
 
 theorem exists_perm_pair {α : Type*} [DecidableEq α] {a b i j : α}
