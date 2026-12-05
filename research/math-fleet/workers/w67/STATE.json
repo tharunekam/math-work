@@ -61,9 +61,11 @@
     "prize_fork_snapshot": "research/math-fleet/workers/w67/preflight/prize-fork-current.json",
     "eligibility_scan_run": "https://github.com/tharunekam/math-work/actions/runs/47483022840",
     "scope_sha256": "13f30515cff44e09d5244b97379e62c2e6635dca281d0be1995e410964f0e6eb",
-    "eligibility_evidence": "research/math-fleet/workers/w67/preflight/erdos-165-712-eligibility.json"
+    "eligibility_evidence": "research/math-fleet/workers/w67/preflight/erdos-165-712-eligibility.json",
+    "preferred_target_if_clear": "Erdos712.erdos_712",
+    "reserve_target_if_clear": "Erdos165.erdos_165"
   },
-  "updated_at": "2026-12-05T05:33:23Z",
+  "updated_at": "2026-12-05T05:43:22Z",
   "historical_landing_cleanup": {
     "status": "MERGED",
     "math_work_pr": "https://github.com/tharunekam/math-work/pull/206",
@@ -120,6 +122,23 @@
   "continuation": {
     "worker": "w67",
     "run": "Coordinate foreground and scheduled continuation of this same worker. Reuse the committed census state, read exact receipts, and refresh before staking a claim. If a current owner for w67 has the proof underway, avoid parallel claims and duplicate research.",
-    "substantive_only": true
+    "substantive_only": true,
+    "claim_run_ids": {
+      "Erdos712.erdos_712": "w67-712-r47483022840",
+      "Erdos165.erdos_165": "w67-165-r47483022840"
+    },
+    "concurrent_work": "Before writing a claim, check the current worker state and pending ownership request. If a foreground worker has submitted the same transaction, follow its receipt. After ownership is confirmed, coordinate any proof edits by disjoint files and named lemma."
+  },
+  "additional_landing_cleanup": {
+    "status": "MERGED",
+    "math_work_pr": 214,
+    "math_work_merge": "59b3eab8cd194a4fcc6002ebefb636f90884afdc",
+    "operations_completion": "0a1ce57724399558b5654159fa3503483edfc1d5",
+    "additional_prs": 8,
+    "full_proofs": 2,
+    "reduction_steps": 6,
+    "archived_prs_in_total": 80,
+    "receipt": "cleanup/historical-fleet-landing-receipts-20261205/additional-eight-landings.json",
+    "verified_against_upstream": "017eaeb9e09f05b40c5c2209e87efe85afbbba92"
   }
 }
