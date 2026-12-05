@@ -30,11 +30,10 @@ private theorem infinite_row_pieces (n : ℕ) : InfinitePieces (rowMass (n+1)) :
   by_contra bad
   have hfin : {x : Row (n+1) | S x}.Finite :=
     L.finite_toSet.subset (fun x hx => Classical.byContradiction (fun h => bad ⟨x, hx, h⟩))
-  let := hfin.fintype
-  have hsmall : typeLT {x : Row (n+1) // S x} < ω := by
-    change Ordinal.type (α := {x : Row (n+1) // S x}) (· < ·) < ω
-    rw [Ordinal.type_fintype]
-    exact natCast_lt_omega0 _
+  let fs : Fintype {x : Row (n+1) // S x} := hfin.fintype
+  have hsmall : typeLT {x : Row (n+1) // S x} < ω :=
+    (@Ordinal.type_fintype {x : Row (n+1) // S x} (· < ·) inferInstance fs).le.trans_lt
+      (natCast_lt_omega0 _)
   exact (not_lt_of_ge (hω.trans full.ge)) hsmall
 
 /-- On the cubic word host, finite forward template profiles modulo rowwise
@@ -87,9 +86,12 @@ theorem independent_of_locally_finite_forward_profiles
     have hn : n ≤ B.rows j + 1 := Nat.le_succ_of_le hj
     have hpos : 0 < typeLT Alphabet := zero_lt_one.trans (one_lt_two.trans_le Fact.out)
     have bound : typeLT (Row n) ≤ typeLT (Row (B.rows j+1)) := by
-      simpa only [opow_natCast, tupleType] using
-        (opow_le_opow_right hpos (show (n : Ordinal) ≤ ((B.rows j+1 : ℕ) : Ordinal) by
-          exact_mod_cast hn))
+      calc typeLT (Row n) = (typeLT Alphabet) ^ n := tupleType Alphabet n
+           _ ≤ (typeLT Alphabet) ^ (B.rows j+1) := by
+             simpa only [opow_natCast] using
+               (opow_le_opow_right hpos (show (n : Ordinal) ≤ ((B.rows j+1 : ℕ) : Ordinal) by
+                 exact_mod_cast hn))
+           _ = typeLT (Row (B.rows j+1)) := (tupleType Alphabet (B.rows j+1)).symm
     exact ⟨j, bound.trans (full.ge.trans (W19NeighborhoodPruning.monoBound e hm))⟩
   · intro j
     rintro _ ⟨x, _, rfl⟩ _ ⟨y, _, rfl⟩ _
