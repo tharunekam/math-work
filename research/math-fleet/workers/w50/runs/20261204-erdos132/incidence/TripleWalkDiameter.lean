@@ -57,11 +57,14 @@ private theorem step_symm {δ a b : G} (h : step δ a b) : step δ b a := by
 theorem step_three {δ a b c d : G} (one : step δ a b) (two : step δ b c)
     (three : step δ c d) : step δ a d ∨ step (δ+δ+δ) a d := by
   rcases one with rfl | rfl <;> rcases two with rfl | rfl <;> rcases three with rfl | rfl
-  all_goals first
-    | exact Or.inl (Or.inl (by abel))
-    | exact Or.inl (Or.inr (by abel))
-    | exact Or.inr (Or.inl (by abel))
-    | exact Or.inr (Or.inr (by abel))
+  · exact Or.inr (Or.inl (by abel))
+  · exact Or.inl (Or.inl (by abel))
+  · exact Or.inl (Or.inl (by abel))
+  · exact Or.inl (Or.inr (by abel))
+  · exact Or.inl (Or.inl (by abel))
+  · exact Or.inl (Or.inr (by abel))
+  · exact Or.inl (Or.inr (by abel))
+  · exact Or.inr (Or.inr (by abel))
 
 /-- A signed digit grade δ gives a rare largest length provided that
 the competing grade 3δ has no larger pair. Parent classes are arbitrary. -/

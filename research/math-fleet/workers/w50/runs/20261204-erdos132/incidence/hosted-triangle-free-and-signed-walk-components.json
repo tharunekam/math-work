@@ -1,0 +1,62 @@
+{
+  "verdict": "PARTIAL",
+  "source_commit": "2cedf142854611b2020e2d0fec4876051d59b0d0",
+  "scope": "Exact standalone modules and declarations in the 17-module signed-walk run. The overall job failed only in the additive eight-case step (plus dependent module), which is repaired alongside this receipt.",
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47523617043/job/145685130390",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "TriangleFreeDiameter": {
+      "hash": "0e16cd2b3247d4cc1d6f930f5d8cc874337b6a5fbdd73a601f4269018e66490a  TriangleFreeDiameter.lean",
+      "command": "lean -o TriangleFreeDiameter.olean TriangleFreeDiameter.lean",
+      "exit_status": 0,
+      "axiom_report": {
+        "Erdos132.TriangleFreeDiameter.core_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.TriangleFreeDiameter.triangle_free_edges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "approved_axioms_only": true,
+      "kernel_stdout": "'Erdos132.TriangleFreeDiameter.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TriangleFreeDiameter.triangle_free_edges' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "TripleWalkDiameter": {
+      "hash": "000174df562dcab86cd1b50e848c7abbf910b669d00e3bb888507e7f21f95c7a  TripleWalkDiameter.lean",
+      "command": "lean -o TripleWalkDiameter.olean TripleWalkDiameter.lean",
+      "exit_status": 1,
+      "axiom_report": {
+        "Erdos132.TripleWalkDiameter.walk3_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.TripleWalkDiameter.signed_grade_bound": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "approved_axioms_only": false,
+      "kernel_stdout": "Try this:\n  [apply] abel_nf\nTripleWalkDiameter.lean:61:28: error: unsolved goals\nG : Type u_1\ninst✝ : AddCommGroup G\nδ a : G\n⊢ a + 3 • δ = a + δ\nTry this:\n  [apply] abel_nf\nTripleWalkDiameter.lean:61:28: error: unsolved goals\nG : Type u_1\ninst✝ : AddCommGroup G\nδ a : G\n⊢ a + -1 • δ = a + δ\nTry this:\n  [apply] abel_nf\nTripleWalkDiameter.lean:61:28: error: unsolved goals\nG : Type u_1\ninst✝ : AddCommGroup G\nδ a : G\n⊢ a + -1 • δ = a + δ\nTry this:\n  [apply] abel_nf\nTripleWalkDiameter.lean:61:28: error: unsolved goals\nG : Type u_1\ninst✝ : AddCommGroup G\nδ a : G\n⊢ a + -1 • δ = a + δ\nTry this:\n  [apply] abel_nf\nTripleWalkDiameter.lean:61:28: error: unsolved goals\nG : Type u_1\ninst✝ : AddCommGroup G\nδ a : G\n⊢ a + -3 • δ = a + δ\n'Erdos132.TripleWalkDiameter.walk3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TripleWalkDiameter.signed_grade_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    },
+    "SeparatedDigits": {
+      "hash": "81f6f980ccc27babdff7c8f82357fa59739f2208fa623d634ba0a939c6855633  SeparatedDigits.lean",
+      "command": "lean -o SeparatedDigits.olean SeparatedDigits.lean",
+      "exit_status": 0,
+      "axiom_report": {
+        "Erdos132.SeparatedDigits.card_le_alphabet_pow_rare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "approved_axioms_only": true,
+      "kernel_stdout": "'Erdos132.SeparatedDigits.card_le_alphabet_pow_rare' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  }
+}
