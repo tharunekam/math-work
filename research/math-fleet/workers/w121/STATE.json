@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-root",
-  "generation": 1,
+  "run_id": "w121-erdos165-deletion-exchange-20261205t0838z",
+  "generation": 2,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Work on the deletion-critical induced subgraph in residual/CriticalSubgraph.md. Study how the independent-set exchange constraints in residual/MaximumSetSwitching.md behave simultaneously across maximum sets. The saturated counterexamples rule out an unconditional ratio of two below the critical coefficient. The official R(3,k) asymptotic and its prize remain open. Direct any publication follow-up on W95/W115 through their existing signed publisher intake and visible active publisher ownership.",
-  "checkpointed_at": "2026-12-05T08:32:00Z",
+  "next_action": "Read residual/NearMaximumExchangeComponents.md. Deletion-criticality forces macroscopic components in the near-maximum active exchange graph. Seek an actual bound on large active components or an independent argument. Check the pinned NearExchange research-module compiler receipt before describing the helper as Lean checked. The Ramsey root is open.",
+  "checkpointed_at": "2026-12-05T08:49:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -63,6 +63,19 @@
     },
     "batch_shearer_lean": "974b9cf338ab91d397ab24bfb53b1f31849cd744",
     "interpolation_lean_job": "https://github.com/tharunekam/math-work/actions/runs/47496619722/job/145601076798",
-    "interpolation_source": "af75440dae176a608e8ef0864a11dc4cfc199294"
+    "interpolation_source": "af75440dae176a608e8ef0864a11dc4cfc199294",
+    "near_maximum_exchange_components": {
+      "source_commit": "6808d8eafe7acff257ec732e17ed12fb0387a0bf",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/NearMaximumExchangeComponents.md",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/NearExchange.lean",
+      "lean_sha256": "5c8b1f100d638eaf1691d9d9a01e2e5a7cb361ec0607328c5de3716988444172",
+      "checker_request_commit": "993a883164fa01df5ed744062825cdeae201a682",
+      "lean_status": "candidate; requested pinned research-module compilation, not an official exact-target proof",
+      "finite_audit": "research/math-fleet/workers/w121/runs/erdos165/residual/exchange_components.json",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/exchange_components.py",
+      "audit_source_sha256": "494e6a78f3b66265263b2b09a3c0437ec34a264a325108762e83363a190b32ca",
+      "audit_result_sha256": "87740870c15dc0c50ba2f83b579f9f8b8be2623834a22b4878dba9e631e72e4e",
+      "scope": "Auxiliary Hall injection and component packing; necessary macroscopic active exchange components for deletion-critical potential counterexamples; no full result."
+    }
   }
 }
