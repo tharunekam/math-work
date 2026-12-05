@@ -57,8 +57,8 @@ private theorem triangle_mono {a b : Nat} (ab : a≤b) : triangle a≤triangle b
   Nat.div_le_div_right (Nat.mul_le_mul ab (Nat.sub_le_sub_right ab 1))
 
 /-- Every full internal palette of size at least 120 has a block layout. -/
-theorem from_120 {k : Nat} (hk : 120≤k) : ∃ n, Layout n k := by
-  obtain ⟨n,r,pos,hi,total⟩ := next k
+theorem from_120 {k : Nat} (hi : 120≤k) : ∃ n, Layout n k := by
+  obtain ⟨n,r,pos,rsmall,total⟩ := next k
   have lo : 16≤n := by
     apply Classical.byContradiction
     intro small
@@ -74,7 +74,7 @@ theorem from_120 {k : Nat} (hk : 120≤k) : ∃ n, Layout n k := by
       omega
     obtain ⟨a,b,d,room,loss⟩ := large_deficit (n+1) enough
     exact ⟨n+1,a,b,d,room,by rw [triangle_succ]; omega⟩
-  · obtain ⟨a,b,d,room,loss⟩ := near lo hi one
+  · obtain ⟨a,b,d,room,loss⟩ := near lo rsmall one
     exact ⟨n,a,b,d,room,by omega⟩
 
 private structure LowerWitness where
