@@ -4,7 +4,7 @@
 // verifies the constructor proof terms in FirstCut847.lean.
 "use strict";
 const fs = require("node:fs");
-const verify = (original, certificate) => {
+const arithmetic = original => {
   const parseList = s => s.split(",").map(x=>x.trim()).filter(Boolean).map(BigInt);
   function table(name) {
     const part = original.split("private def "+name+" : Array ℕ := #[")[1];
@@ -64,6 +64,10 @@ const verify = (original, certificate) => {
     if(!charges(0,1n,0n))return "charge";
     return "";
   }
+  return {price, successor, metrics, parseList};
+};
+const verify = (original, certificate) => {
+  const {price, successor, metrics, parseList} = arithmetic(original);
   const states=new Map();
   const re=/^theorem valid(\d+) : Valid (\d+) (\d+) (\d+) \[([^\]]*)\]/m;
   const num=/^private theorem node\d+ : nodeTest \d+ \d+ \[[^\]]*\] (\d+) (\d+) (\d+) \[([^\]]*)\]/m;
@@ -85,8 +89,9 @@ const verify = (original, certificate) => {
   if(states.get(0)!=="39/6007/35184372088832/6007,113,103,43,1951"||metrics.states!==847||metrics.successor_edges!==846)throw Error("incomplete root");
   delete metrics.excluded_factors;return metrics
 };
-if (process.argv.length !== 4) {
-  throw Error("usage: node verify_847.cjs <ZeroThree.lean> <FirstCut847.lean>");
+module.exports = {arithmetic, verify};
+if (require.main === module) {
+  if (process.argv.length !== 4) throw Error("usage: node verify_847.cjs <ZeroThree.lean> <FirstCut847.lean>");
+  const [original, certificate] = process.argv.slice(2).map(p => fs.readFileSync(p, "utf8"));
+  console.log(JSON.stringify(verify(original, certificate), null, 2));
 }
-const [original, certificate] = process.argv.slice(2).map(p => fs.readFileSync(p, "utf8"));
-console.log(JSON.stringify(verify(original, certificate), null, 2));
