@@ -1,0 +1,28 @@
+IntegralTranspose.lean:20:19: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  AddCommGroup.toIntModule ↥g.range
+inferred
+  g.range.module
+IntegralTranspose.lean:21:4: error: Application type mismatch: The argument
+  LinearMap.id
+has type
+  @LinearMap ℤ ℤ Int.instSemiring Int.instSemiring (RingHom.id ℤ) (↥g.range) (↥g.range) g.range.addCommMonoid
+    g.range.addCommMonoid (AddCommGroup.toIntModule ↥g.range) (AddCommGroup.toIntModule ↥g.range)
+but is expected to have type
+  @LinearMap ℤ ℤ Int.instSemiring Int.instSemiring (RingHom.id ℤ) ?m.102 ↥g.range ?m.103 g.range.addCommMonoid ?m.104
+    g.range.module
+in the application
+  Module.projective_lifting_property g.rangeRestrict LinearMap.id
+IntegralTranspose.lean:32:45: error: Application type mismatch: The argument
+  h.rangeRestrict
+has type
+  @LinearMap ℤ ℤ Int.instSemiring Int.instSemiring (RingHom.id ℤ) C (↥h.range) inst✝⁷.toAddCommMonoid
+    h.range.addCommMonoid inst✝³ h.range.module
+but is expected to have type
+  @LinearMap ℤ ℤ Int.instSemiring Int.instSemiring ?m.164 C (↥h.range) inst✝⁷.toAddCommMonoid h.range.addCommMonoid
+    inst✝³ (AddCommGroup.toIntModule ↥h.range)
+in the application
+  t ∘ₛₗ h.rangeRestrict
+IntegralTranspose.lean:65:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module.Projective ℤ ↥g.range
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
