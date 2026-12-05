@@ -1,0 +1,74 @@
+name: Check w96 standalone Lean helpers
+
+'on':
+  push:
+    branches: ['research/math-fleet/w96']
+    paths:
+      - '.github/workflows/w96-helpers.yml'
+      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/*.lean'
+      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/check_helpers.py'
+      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/helpers.json'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      HELPERS: 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96'
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/research/lefttosolve/Erdos1191.erdos_1191.parts.i/'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          mkdir ../results
+          lean --version | tee ../results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name revision; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Compile the source and audit the specified declarations
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          python3 "../evidence/${HELPERS%/*}/check_helpers.py" "../evidence/$HELPERS" ../results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 'w96-helpers-${{ github.sha }}-${{ github.run_attempt }}'
+          path: results/
+          if-no-files-found: warn
+          retention-days: 14
