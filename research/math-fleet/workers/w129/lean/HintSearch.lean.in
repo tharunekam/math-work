@@ -1,0 +1,67 @@
+/-- A candidate clause occupies one bit. Subtracting a bitset decreases the
+number of non-false literals in all affected clauses simultaneously. The
+result only predicts hint indices; the RUP checker revalidates every hint. -/
+structure Matrix where
+  occurrence : Array Nat
+  count0 : Nat
+  count1 : Nat
+  count2 : Nat
+  count3 : Nat
+  count4 : Nat
+  count5 : Nat
+
+def place (old bit : Nat) (take : Bool) : Nat := if take then old ||| bit else old
+
+def indexRow (m : Matrix) (j : Nat) : Matrix := Id.run do
+  let lits := db j
+  let n := lits.length
+  let bit := 1 <<< j
+  let occur := lits.foldl (fun (a : Array Nat) l =>
+    a.modify l (fun old => old ||| bit)) m.occurrence
+  return ⟨occur, place m.count0 bit (n.testBit 0), place m.count1 bit (n.testBit 1),
+    place m.count2 bit (n.testBit 2), place m.count3 bit (n.testBit 3),
+    place m.count4 bit (n.testBit 4), place m.count5 bit (n.testBit 5)⟩
+
+def matrix : Matrix := (List.range ROWS).foldl indexRow
+  ⟨Array.replicate LITERALS 0, 0, 0, 0, 0, 0, 0⟩
+
+structure SearchState where
+  live : Nat
+  mask : Nat
+  c0 : Nat
+  c1 : Nat
+  c2 : Nat
+  c3 : Nat
+  c4 : Nat
+  c5 : Nat
+
+def clearBits (v s : Nat) : Nat := v ^^^ (v &&& s)
+
+def exclude (st : SearchState) (l : Nat) : SearchState := Id.run do
+  if st.mask.testBit l then return st
+  let live := clearBits st.live (matrix.occurrence.getD (opp l) 0)
+  let b0 := live &&& matrix.occurrence.getD l 0
+  let b1 := clearBits b0 st.c0
+  let b2 := clearBits b1 st.c1
+  let b3 := clearBits b2 st.c2
+  let b4 := clearBits b3 st.c3
+  let b5 := clearBits b4 st.c4
+  return ⟨live, W93Rup.mark st.mask l, st.c0 ^^^ b0, st.c1 ^^^ b1, st.c2 ^^^ b2,
+    st.c3 ^^^ b3, st.c4 ^^^ b4, st.c5 ^^^ b5⟩
+
+def steps : Nat → SearchState → List Nat
+  | 0, _ => []
+  | fuel+1, st =>
+    let oneOrZero := clearBits st.live (st.c1 ||| st.c2 ||| st.c3 ||| st.c4 ||| st.c5)
+    let conflicts := clearBits oneOrZero st.c0
+    if conflicts != 0 then [conflicts.log2] else
+    if oneOrZero = 0 then [] else
+    let j := oneOrZero.log2
+    match (db j).find? (fun l => !(st.mask.testBit l)) with
+    | none => []
+    | some l => j :: steps fuel (exclude st (opp l))
+
+def hints (i : Nat) : List Nat :=
+  let seed : SearchState := ⟨(1 <<< i)-1, 0, matrix.count0, matrix.count1,
+    matrix.count2, matrix.count3, matrix.count4, matrix.count5⟩
+  steps LITERALS ((db i).foldl exclude seed)
