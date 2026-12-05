@@ -1,0 +1,73 @@
+name: Preserve the verified cubic-row proof receipt
+on:
+  push:
+    branches: [research/math-fleet/w97]
+    paths: [.github/workflows/w97-cofinal-receipt.yml]
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w97'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w97
+          sparse-checkout: research/lefttosolve/Erdos592.erdos_592/w97/receipts
+      - name: Verify original archive and preserve all checker outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: e9056fcad3b26e3694f2d383b9b81da84be17178
+          ARTIFACT_DIGEST: sha256:c361373bf1bec0f46203ff32cfb1ef80c760543d52b1f5bba898b271196e8452
+        run: |
+          set -euo pipefail
+          api="repos/tharunekam/math-work/actions/runs/47488873406"
+          gh api "$api" | jq -e --arg sha "$SOURCE_SHA" '.conclusion == "success" and .head_sha == $sha' > /dev/null
+          aid=$(gh api "$api/artifacts" | jq -er --arg d "$ARTIFACT_DIGEST" --arg name "erdos592-worker-$SOURCE_SHA-1" '[.artifacts[] | select(.name == $name and .digest == $d and (.expired | not))] | if length == 1 then .[0].id else error("exact artifact missing") end')
+          gh api "repos/tharunekam/math-work/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/source.zip"
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib, json, os, re
+          out=Path("research/lefttosolve/Erdos592.erdos_592/w97/receipts")
+          archive=Path(os.environ["RUNNER_TEMP"])/"source.zip"
+          raw=archive.read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == os.environ["ARTIFACT_DIGEST"].removeprefix("sha256:")
+          with ZipFile(archive) as z:
+              assert z.testzip() is None
+              rb=z.read("results/receipt.json")
+              d=json.loads(rb); assert d["status"]=="PASS" and d["exit_status"]==0 and not d["official_target_check"]
+              assert d["pins"]["lean_commit"]=="819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+              required={"W19CubicCofinalSlices","W19CubicSubsequence","W19CubicLocalProfiles","W19CofinalSparseRows","W19CubicFiniteDegrees","W19ProfileDiscrepancies"}
+              assert required <= {c["label"] for c in d["commands"]}
+              streams={}; seen=set()
+              for c in d["commands"]:
+                  assert c["exit_status"]==0
+                  for k in ("stdout","stderr"):
+                      e=c[k]; path=e["path"]; content=z.read("results/"+path)
+                      assert path not in seen and e["bytes"]==len(content)
+                      assert hashlib.sha256(content).hexdigest()==e["sha256"]
+                      seen.add(path)
+                      if content: streams[path]=content.decode()
+              assert seen=={p.removeprefix("results/") for p in z.namelist() if p.startswith("results/logs/") and not p.endswith("/")}
+              for m in required:
+                  labels=[c for c in d["commands"] if c["label"]==m+"Audit"]
+                  assert len(labels)==1
+                  a=streams[labels[0]["stdout"]["path"]]
+                  assert "sorryAx" not in a
+                  for name, axioms in re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",a,re.S):
+                      assert {s.strip() for s in axioms.split(",")} <= {"","propext","Quot.sound","Classical.choice"}
+              payload=dict(archive_sha256=hashlib.sha256(raw).hexdigest(),nonempty_streams=streams,empty_streams_recorded_in="cubic-cofinal-slices-native.json")
+              (out/"cubic-cofinal-slices-native.json").write_bytes(rb)
+              (out/"cubic-cofinal-slices-streams.json").write_text(json.dumps(payload,indent=2)+"\n")
+              print(f"Saved {len(d['commands'])} commands and {len(seen)} checked output streams.")
+          PYTHON
+          out=research/lefttosolve/Erdos592.erdos_592/w97/receipts
+          git add -- "$out/cubic-cofinal-slices-native.json" "$out/cubic-cofinal-slices-streams.json"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="Erdős 592 worker" -c user.email="87104995+tharunekam@users.noreply.github.com" commit -m "Erdos592: bind the native cubic cofinal slice receipts and compiler streams (root 2 sorry)"
+          git push origin HEAD:refs/heads/research/math-fleet/w97
