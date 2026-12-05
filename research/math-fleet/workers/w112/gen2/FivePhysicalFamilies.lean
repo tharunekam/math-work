@@ -247,7 +247,10 @@ private def AllColumns (p : Pattern) : Prop :=
   ∀ t : Finset (Fin 9), t.card = 5 → Classified ((numerator p).mulVec (column p t))
 
 private theorem checked (p : Pattern) : AllColumns p := by
-  fin_cases p <;> unfold AllColumns Classified <;> decide
+  fin_cases p
+  all_goals
+    unfold AllColumns Classified
+    decide
 
 theorem all_physical_replacements (p : Pattern) (t : Finset (Fin 9)) (h : t.card = 5) :
     (∀ i, (5 : ℤ) ∣ ((physical p).updateCol i (column p t)).det) ∨
