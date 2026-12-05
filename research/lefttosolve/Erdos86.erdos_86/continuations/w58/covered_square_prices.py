@@ -35,13 +35,16 @@ def check_three():
             continue
         free += 1
         signed_sum = sum(2*s.bit_count()-n for s in stars)
+        for r in (-3, 0, 2, 4):
+            residual = sum((2*s.bit_count()-n-r)**2 for s in stars)
+            assert residual == (1 << n)*(n+r*r) - 2*r*signed_sum + 8*(faces[0]-opposite)
         for r in (2, 4):
             assert 2*r*signed_sum <= (n+r*r-1)*(1 << n) + 8*(faces[0]-opposite)
         if not faces[0]:
             covered += 1
             axis_bias = [sum(1 if s & 1 << i else -1 for s in stars) for i in range(n)]
             assert sum(max(0, bias)**2 for bias in axis_bias) <= (1 << n)**2
-    print(f"Q3: parity-tangent inequalities on {free} square-free graphs; "
+    print(f"Q3: signed residual identities and parity tangents on {free} square-free graphs; "
           f"directional square-sum bound on all {covered} covered graphs")
 
 

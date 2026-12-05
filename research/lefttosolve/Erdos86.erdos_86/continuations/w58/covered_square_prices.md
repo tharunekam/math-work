@@ -24,6 +24,20 @@ This is Wang's Proposition 6.1 expressed for the retained class. For \(n=4^j\) u
 
 In particular no estimate of the form \(V_n(\lambda_n)\le1/2+o(n^{-1/2})\) can hold in all dimensions, regardless of the chosen prices. The examples have exactly zero vacancy. Their positive surplus tends to zero, leaving the asymptotic density problem open.
 
+## Stability of all sufficiently high-price optimizers
+
+Let \(\lambda_0=(n-1)/(4\sqrt n)\). Completing the signed-degree square at \(\sqrt n\) gives an exact identity for every individual graph,
+\[
+ \tfrac12+\tfrac1{2\sqrt n}-(p-\lambda v)=
+ \frac{\mathbb E(D-\sqrt n)^2}{4n\sqrt n}+\lambda_0 o+(\lambda-\lambda_0)v.
+\]
+When \(\lambda\ge\lambda_0\) every term on the right is nonnegative. Wang's all-dimension covered construction, summarized in §6 as \(B_n=(n+\sqrt n+O(n^{-1/2}))2^{n-2}\), supplies a graph of price at least \(1/2+1/(2\sqrt n)-O(n^{-3/2})\) at *every* price. Consequently all maximizing graphs at prices \(\lambda\ge\lambda_0\), uniformly in dimension and price, have
+\[
+ V_n(\lambda)=\tfrac12+\tfrac1{2\sqrt n}+O(n^{-3/2}),\qquad
+ \mathbb E(D-\sqrt n)^2=O(1),\qquad o=O(n^{-2}).
+\]
+At prices \(\lambda\ge(1+\eta)\lambda_0\) for fixed \(\eta>0\), they also have \(v=O_\eta(n^{-2})\) and \(p=1/2+1/(2\sqrt n)+O_\eta(n^{-3/2})\). For the density upper bound use the displayed identity at \(\lambda_0\), which gives \(p\le1/2+1/(2\sqrt n)+\lambda_0v\); for the lower bound use \(p\ge V_n(\lambda)\). Even at the threshold \(\lambda_0\), Cauchy–Schwarz gives \(|\mathbb E D-\sqrt n|=O(1)\) and hence \(v=(p-V_n(\lambda_0))/\lambda_0=O(n^{-3/2})\). This describes all maximizers, including possible ties. [Wang, §6](https://arxiv.org/abs/2611.14906)
+
 ## Directional certificate and equality
 
 For a covered square-free graph, let \(X_i(x)\in\{-1,1\}\) be the edge sign in direction \(i\) at \(x\), positive for a retained edge. Write \(m_i=\mathbb E_x X_i(x)\). On each \((i,j)\)-square with edge signs \(a,b,c,d\) in cyclic order, the sum of the four products at its corners is \((a+c)(b+d)\). For a covered square-free graph this is either zero or minus four. Hence \(\mathbb E X_iX_j\le0\) for \(i\ne j\). For any nonnegative weights \(w_i\),
