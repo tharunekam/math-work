@@ -1,0 +1,90 @@
+name: Kernel-check the W402 masked distance-seven graph certificate
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-masked-seven.yml'
+      - 'research/math-fleet/workers/w402/mask-seven/**'
+      - 'research/math-fleet/workers/w402/search/masked_*.py'
+      - 'research/math-fleet/workers/w402/checker/masked-packet.json'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          sparse-checkout-cone-mode: false
+      - name: Check out the pinned upstream Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Verify the exact Lean sources and independently regenerate the mathematical packet
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w402
+          mkdir -p replay/receipts
+          cp "$worker/mask-seven/"*.lean replay/
+          (cd replay && sha256sum -c ../"$worker/mask-seven/sources.sha256")
+          sed -n 's/^import \(Mathlib\..*\)$/\1/p' replay/MaskedCore.lean > replay/mathlib-imports.txt
+          if python3 "$worker/search/masked_seven.py" "$worker" regenerated > replay/receipts/regeneration.log 2>&1; then
+            cmp replay/MaskedCore.lean regenerated/MaskedCore.lean
+            cmp replay/MaskedSeven.lean regenerated/MaskedSeven.lean
+            cp regenerated/source-sha256.json replay/receipts/
+            echo 0 > replay/receipts/regeneration.exit
+          else
+            status=$?
+            echo "$status" > replay/receipts/regeneration.exit
+            cat replay/receipts/regeneration.log
+          fi
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          printf '%s\n' leanprover/lean4:v4.33.1 > replay/lean-toolchain
+      - name: Compile the adjacency lemmas and all 1425 distance-seven certificate rows
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd replay
+          git -C ../mathlib rev-parse HEAD > receipts/mathlib-commit
+          mapfile -t imports < mathlib-imports.txt
+          test "${#imports[@]}" -gt 0
+          (cd ../mathlib && lake exe cache get "${imports[@]}") > receipts/cache.log 2>&1 || { tail -c 5000 receipts/cache.log; exit 1; }
+          mathlib_path=$(cd ../mathlib && lake env printenv LEAN_PATH)
+          export LEAN_PATH="$PWD:$mathlib_path"
+          git rev-parse HEAD | tee receipts/worker-head
+          lean --version | tee receipts/lean-version
+          printf '%s\n' 'import MaskedCore' '#print axioms Erdos64BoundedCycles.maskedRow_sound' '#print axioms Erdos64BoundedCycles.sparseCopy_sound' '#print axioms Erdos64BoundedCycles.previous_valid_of_masks' > MaskedAudit.lean
+          for module in MaskedCore MaskedAudit MaskedSeven; do
+            sha256sum "$module.lean" >> receipts/source-sha256
+            printf '%s\n' "timeout 1800 lean -j1 -o $module.olean $module.lean" | tee -a receipts/commands
+            if timeout 1800 lean -j1 -o "$module.olean" "$module.lean" > "receipts/$module.log" 2>&1; then
+              echo 0 > "receipts/$module.exit"
+              sha256sum "$module.olean" >> receipts/olean-sha256
+              cat "receipts/$module.log"
+            else
+              status=$?
+              echo "$status" > "receipts/$module.exit"
+              cat "receipts/$module.log"
+              exit "$status"
+            fi
+          done
+          test "$(cat receipts/regeneration.exit)" = 0
+      - name: Preserve exact kernel diagnostics and independent source checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-masked-seven-${{ github.run_id }}
+          path: replay/receipts
+          retention-days: 30
