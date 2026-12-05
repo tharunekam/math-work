@@ -28,7 +28,7 @@ theorem take_succ (t : ℕ) :
     take (t+1) = step (Rule30.centerColumn t) (Rule30.state t 7) (take t) := by
   rfl
 
-inductive Stage | fresh | once | stable deriving DecidableEq, Fintype
+inductive Stage | fresh | once | stable deriving DecidableEq
 
 def advance : Stage → Stage
   | .fresh => .once

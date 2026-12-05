@@ -33,14 +33,17 @@ theorem initial_admit (m : Bool) (x : Window) : phase .fresh m 0 x = true := ini
 
 private theorem tick_checked : ∀ (l : Stage) (m : Bool) (j : Fin 14) (x : Window) (z : Bool),
     phase l m j.val x = true → phase l m (j.val+1) (step (symbol m j.val) z x) = true := by
-  decide
+  intro l
+  cases l <;> decide
 
 theorem tick_admit (l : Stage) (m : Bool) (j : ℕ) (hj : j < 14) (x : Window) (z : Bool) :
     phase l m j x = true → phase l m (j+1) (step (symbol m j) z x) = true :=
   tick_checked l m ⟨j,hj⟩ x z
 
 private theorem restart_checked : ∀ (l : Stage) (m m' : Bool) (x : Window),
-    phase l m 14 x = true → phase (advance l) m' 0 x = true := by decide
+    phase l m 14 x = true → phase (advance l) m' 0 x = true := by
+  intro l
+  cases l <;> decide
 
 theorem restart_admit (l : Stage) (m m' : Bool) (x : Window) :
     phase l m 14 x = true → phase (advance l) m' 0 x = true := restart_checked l m m' x
@@ -55,7 +58,9 @@ theorem stable_masked (m : Bool) (j : ℕ) (hj : j < 14) (x y : Window)
   (visible_checked m ⟨j,hj⟩ x hx).trans (visible_checked m ⟨j,hj⟩ y hy).symm
 
 private theorem idle_checked : ∀ (l : Stage) (m m' : Bool) (x : Window) (z : Bool),
-    phase l m 0 x = true → phase l m' 0 (step false z x) = true := by decide
+    phase l m 0 x = true → phase l m' 0 (step false z x) = true := by
+  intro l
+  cases l <;> decide
 
 theorem idle_admit (l : Stage) (m m' : Bool) (x : Window) (z : Bool) :
     phase l m 0 x = true → phase l m' 0 (step false z x) = true := idle_checked l m m' x z
