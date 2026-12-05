@@ -11,8 +11,19 @@ def ringNamePosition (arc label : ℕ) : ℕ :=
 
 theorem position_name_ring (arc j : ℕ) (nontrivial : 2 ≤ arc) :
     ringNamePosition arc (ringPositionName arc j) = j := by
-  unfold ringPositionName ringNamePosition
-  split_ifs <;> omega
+  by_cases zero : j = 0
+  · subst j
+    simp [ringPositionName, ringNamePosition]
+  by_cases endpoint : j = arc
+  · subst j
+    simp [ringPositionName, ringNamePosition, show arc ≠ 0 by omega]
+  by_cases inside : j < arc
+  · have before : j + 1 ≤ arc := by omega
+    have shifted : j + 1 ≠ 1 := by omega
+    simp [ringPositionName, ringNamePosition, zero, endpoint, inside, before, shifted]
+  · have later : ¬ j ≤ arc := by omega
+    have nonunit : j ≠ 1 := by omega
+    simp [ringPositionName, ringNamePosition, zero, endpoint, inside, later, nonunit]
 
 theorem name_position_ring (arc j : ℕ) (nontrivial : 2 ≤ arc) :
     ringPositionName arc (ringNamePosition arc j) = j := by
@@ -102,11 +113,14 @@ theorem dyadic_or_named_ring {V : Type*} {G : SimpleGraph V} {a b : V} {n arc : 
     (next : ∀ i < n, G.Adj (f i) (f ((i+1)%n))) : Dyadic G ∨ RingSeed G a b n arc := by
   have cycle := cycle_of_successors (by omega : 3 ≤ n) f inject next
   by_cases four : n = 4
-  · exact Or.inl ⟨2,by decide,four ▸ cycle⟩
+  · subst n
+    exact Or.inl ⟨2,by decide,cycle⟩
   by_cases eight : n = 8
-  · exact Or.inl ⟨3,by decide,eight ▸ cycle⟩
+  · subst n
+    exact Or.inl ⟨3,by decide,cycle⟩
   by_cases sixteen : n = 16
-  · exact Or.inl ⟨4,by decide,sixteen ▸ cycle⟩
+  · subst n
+    exact Or.inl ⟨4,by decide,cycle⟩
   exact Or.inr (named_ring_placement ⟨lower,orient,cap,four,eight,sixteen⟩ f inject left right next)
 
 end W402

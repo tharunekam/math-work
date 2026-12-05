@@ -1,0 +1,33 @@
+{
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47556510177",
+  "job_id": 145787871182,
+  "verdict": "partial: genuine helper checks accepted; other modules failed",
+  "verified": [
+    "2026-12-05T20:41:42.6407745Z 'W402.full_neighbor_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T20:41:42.6408769Z 'W402.local_search_conclude' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T20:41:44.8124836Z 'W402.long_mark_distance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T20:41:47.4651626Z 'W402.ears_of_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T20:41:47.4652559Z 'W402.connected_path_ears' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T20:41:49.9413396Z 'W402.ear_search_conclude' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T20:41:52.7024614Z 'W402.EarCases2.split' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "diagnostics": [
+    "2026-12-05T20:39:15.4174964Z MinimalTwo.lean:38:10: error: `simp` made no progress",
+    "2026-12-05T20:39:15.4176122Z MinimalTwo.lean:40:10: error: `simp` made no progress",
+    "2026-12-05T20:40:46.0375013Z EightDistances.lean:1:0: error: unknown module prefix 'MinimalTwo'",
+    "2026-12-05T20:41:17.6654598Z NamedRingPlacement.lean:15:16: error: omega could not prove the goal:",
+    "2026-12-05T20:41:17.6696583Z NamedRingPlacement.lean:15:16: error: omega could not prove the goal:",
+    "2026-12-05T20:41:17.6698952Z NamedRingPlacement.lean:105:30: error: invalid `▸` notation, expected result type of cast is ",
+    "2026-12-05T20:41:17.6702178Z NamedRingPlacement.lean:107:30: error: invalid `▸` notation, expected result type of cast is ",
+    "2026-12-05T20:41:17.6737349Z NamedRingPlacement.lean:109:30: error: invalid `▸` notation, expected result type of cast is ",
+    "2026-12-05T20:41:38.7672530Z BridgeReduction.lean:81:56: error: Application type mismatch: The argument",
+    "2026-12-05T20:41:38.7714271Z BridgeReduction.lean:81:68: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached",
+    "2026-12-05T20:41:38.7716806Z BridgeReduction.lean:59:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+    "2026-12-05T20:41:39.5511355Z CutSeparation.lean:1:0: error: unknown module prefix 'BridgeReduction'",
+    "2026-12-05T20:41:40.4469633Z BypassRing.lean:1:0: error: unknown module prefix 'NamedRingPlacement'"
+  ],
+  "repairs": [
+    "MinimalTwo explicit equality substitution and BridgeReduction canonical subtype Fintype are included in already queued 47558118815.",
+    "NamedRingPlacement expands the forward index map before its inverse and substitutes the cycle length in the dyadic cases."
+  ]
+}
