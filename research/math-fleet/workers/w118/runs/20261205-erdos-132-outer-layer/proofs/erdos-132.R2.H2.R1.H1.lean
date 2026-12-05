@@ -64,7 +64,7 @@ private lemma refute_of_five_edges (a b c d : Plane)
     rcases classify x y hx hy hne with e | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · simp [e]
     · simp
-    · simp [dist_comm c a]
+    · exact mem_insert.mpr (Or.inr (mem_singleton.mpr (dist_comm _ _)))
   have nD : D.card ≤ 2 :=
     (card_le_card spectrum).trans ((card_insert_le _ _).trans (by simp))
   have two_mem : (2 : ℝ) ∈ D :=
@@ -124,4 +124,4 @@ theorem OMA.disproof : ¬ (OMA.R_erdos_132_R2_H2_R1.H1) := by
   all_goals first | exact OMA.Erdos132Rhombus.coordinate_ne (by norm_num) | skip
   all_goals
     apply OMA.Erdos132Rhombus.side_length
-    norm_num <;> nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+    norm_num
