@@ -1,0 +1,47 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_paper": "8d33546f4598f7532da031ec2dbd37d85fdb7adb",
+  "scope": "The full-block arithmetic lemma used in the negative rational monodromy proof; the broader geometric result is an ordinary mathematical proof.",
+  "artifacts": {
+    "RationalBlocks.lean": {
+      "bytes": 2703,
+      "sha256": "6f7a565968218939c9b3f08401a43a60cb4d97772127e150f577821d1cb12cd3"
+    },
+    "RationalBlocksAudit.lean": {
+      "bytes": 234,
+      "sha256": "7e05cf4e2e26533abcf8570872fb113e41bb26ea675d3d693f12451363b389ab"
+    },
+    "RationalBlocks.olean": {
+      "bytes": 193200,
+      "sha256": "10fdf4aaa815c0eec5095ac5c217c0127f3511164926d23f25003813f48b9bde"
+    },
+    "rational-blocks.log": {
+      "bytes": 171,
+      "sha256": "c6f3f5732b803b874f346bc093803fab7276c37e0235401eedff80ae1a43af67"
+    },
+    "rational-blocks-reimport.log": {
+      "bytes": 555,
+      "sha256": "6786239e7eddaa99d7c74b9b94bf17e0f0fce449735de7c9f584281131b7f3a9"
+    }
+  },
+  "compile_argv": [
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-o",
+    "RationalBlocks.olean",
+    "RationalBlocks.lean"
+  ],
+  "audit_argv": [
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "RationalBlocksAudit.lean"
+  ],
+  "compile_exit": 0,
+  "audit_exit": 0,
+  "compile_stdout": "'MathFleet.W104.RationalBlocks.full_block' depends on axioms: [propext, Quot.sound]\n'MathFleet.W104.RationalBlocks.central_block' depends on axioms: [propext, Quot.sound]\n",
+  "reimport_stdout": "MathFleet.W104.RationalBlocks.full_block {a b t p q : Nat} (ha : 0 < a) (hb : 0 < b) (hp : 0 < p) (hq : 0 < q)\n  (hc : a.gcd b = 1) (hd : t ∣ a * b) (he : 2 * t = p * a + q * b) : t = a * b\nMathFleet.W104.RationalBlocks.central_block {a b h t i j : Nat} (ha : 0 < a) (hb : 0 < b) (hc : a.gcd b = 1)\n  (hh : 2 * h = a + b) (hd : t ∣ a * b) (ht : t = h + i * a + j * b) : t = a * b\n'MathFleet.W104.RationalBlocks.full_block' depends on axioms: [propext, Quot.sound]\n'MathFleet.W104.RationalBlocks.central_block' depends on axioms: [propext, Quot.sound]\n"
+}
