@@ -23,9 +23,6 @@ private def getWord : Bytes → ℕ → ℕ
 private def packetByte (s : Bytes) (offset : ℕ) : ℕ :=
   Nat.land (Nat.shiftRight (getWord s (offset/512)) (8*(offset%512))) 255
 
-private def bitAt (s : Bytes) (p : ℕ) : ℕ :=
-  Nat.land (Nat.shiftRight (packetByte s (p/8)) (7-p%8)) 1
-
 structure Packet where
   cut : Bytes
   sparse : Bytes
@@ -42,15 +39,17 @@ structure Position where
 def endIndex : ℕ := 2^128
 
 private def readSymbol (s : Bytes) (book : Book) (p : ℕ) : ℕ × ℕ :=
-  go book.counts p 0 0 0
+  go book.counts p 0 0 0 (packetByte s (p/8)) (8-p%8)
 where
-  go : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ × ℕ
-    | [], bit, _, _, _ => (0,bit)
-    | count::rest, bit, priorCode, first, start =>
-      let code := 2*priorCode + bitAt s bit
+  go : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ × ℕ
+    | [], bit, _, _, _, _, _ => (0,bit)
+    | count::rest, bit, priorCode, first, start, value, remaining =>
+      let (bits,left) := if remaining=0 then (packetByte s (bit/8),8) else (value,remaining)
+      let shift := left-1
+      let code := 2*priorCode + Nat.land (Nat.shiftRight bits shift) 1
       if first ≤ code && code < first+count then
         ((book.symbols[start+code-first]?).getD 0,bit+1)
-      else go rest (bit+1) code (2*(first+count)) (start+count)
+      else go rest (bit+1) code (2*(first+count)) (start+count) bits shift
 
 private def varint (getByte : ℕ → ℕ) (start : ℕ) : ℕ × ℕ :=
   go 32 start 0 1
