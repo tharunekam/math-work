@@ -1,6 +1,6 @@
 """Prove that a near-optimal affine exponential graph must use the packet's prime."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -148,6 +148,41 @@ def field_controls(xs,groups,case):
     return {"row_difference_prime_factors":sorted(support),
             "largest_single_residue_classes":residue_counts,"all_group_differences_coprime":True}
 
+
+def raw_controls(xs,groups,case):
+    """Check the small characteristics which survive without the distinct-label capacity bound."""
+    p,score,*_=CASES[case]
+    small=set()
+    raw_rows=[]
+    for group in groups:
+        rows=[relation([xs[i] for i in row]) for row in group]
+        raw_rows.extend(rows)
+        cofactor=common_divisor(rows)//p
+        for q in range(2,isqrt(cofactor)+1):
+            if cofactor%q==0:
+                small.add(q)
+            while cofactor%q==0:
+                cofactor//=q
+        if cofactor>1:
+            small.add(cofactor)
+    checks={}
+    for q in sorted(small):
+        nonzero=sum(a%q!=0 for a,b in raw_rows)
+        assert nonzero>len(xs)-score
+        positions=Counter((x%q,x%(q-1)) for x in xs)
+        best=0
+        for g in range(1,q):
+            powers=[pow(g,j,q) for j in range(q-1)]
+            for a in range(1,q):
+                hist=[0]*q
+                for (x,j),copies in positions.items():
+                    hist[(powers[j]-a*x)%q]+=copies
+                best=max(best,max(hist))
+        assert best<score
+        checks[q]={"nonzero_slopes":nonzero,"largest_raw_fit":best}
+    assert (p-1)//2+len(xs)-score<score
+    return checks
+
 def robust_bound(xs,groups,case):
     """Upper bound on the score of any graph over a different prime, using the same rows."""
     p,score,*_=CASES[case]
@@ -204,6 +239,7 @@ if __name__=="__main__":
     for name,xs in packets.items():
         receipt=verify(xs,groups[name],name)
         receipt.update(field_controls(xs,groups[name],name))
+        receipt["small_characteristics_raw_fits"]=raw_controls(xs,groups[name],name)
         if ns.robust:
             receipt.update(robust_bound(xs,groups[name],name))
         print(name,json.dumps(receipt,sort_keys=True))
