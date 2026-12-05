@@ -55,10 +55,10 @@ jobs:
           for file in "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w59/runs/20261205-erdos66"/bridges/*.lean; do
             sha256sum "$file"
             if grep -nE '\b(sorry|admit|axiom|native_decide)\b' "$file"; then exit 1; fi
-            echo "lake env lean -DwarningAsError=true $file"
             audit="$RUNNER_TEMP/$(basename "$file").log"
             name="$(basename "$file")"
             cp "$file" "$name"
+            echo "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/${name%.lean}.olean $name"
             if lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/${name%.lean}.olean" "$name" 2>&1 | tee "$audit" && python - "$audit" <<'PY'
           import pathlib, re, sys
           output = pathlib.Path(sys.argv[1]).read_text()

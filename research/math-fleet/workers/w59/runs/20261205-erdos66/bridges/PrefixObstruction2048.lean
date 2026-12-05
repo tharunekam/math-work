@@ -31,8 +31,10 @@ private def hits : Finset (ℕ × ℕ) :=
 
 private theorem hit_card : hits.card = 32 := by decide
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 4000000 in
 private theorem hit_data : ∀ p ∈ hits,
-    p.1 + p.2 = 2080 ∧ p.1 ∈ frozenSet ∧ p.2 ∈ frozenSet := by decide
+    p.1 + p.2 = 2080 ∧ p.1 ∈ frozenSet ∧ p.2 ∈ frozenSet := by decide +kernel
 
 /-- Every extension of this specific finite witness exceeds the upper bound
 on row 2080. At least one old membership must change. -/
@@ -47,7 +49,10 @@ theorem cannot_extend (A : Set ℕ) (h : (frozenSet : Set ℕ) ⊆ A) :
     exact Finset.mem_filter.mpr ⟨Finset.HasAntidiagonal.mem_antidiagonal.mpr hs, h hx, h hy⟩
   intro ok
   have hu := ok.2
-  change sumRep A 2080 ≤ 30 at hu
+  have hlevel : Nat.log 2 (2080 + 1) = 11 :=
+    Nat.log_eq_of_pow_le_of_lt_pow (by decide +kernel) (by decide +kernel)
+  have hsqrt : Nat.sqrt (11 - 1) = 3 := by decide +kernel
+  rw [hlevel, hsqrt] at hu
   omega
 
 end Erdos66Certificates.Prefix2048

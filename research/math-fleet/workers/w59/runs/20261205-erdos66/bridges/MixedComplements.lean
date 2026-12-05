@@ -38,11 +38,14 @@ theorem mixed_card_of_complements (U V D E : Set ℕ) (n : ℕ)
   let rows := (Finset.HasAntidiagonal.antidiagonal n).filter
     fun p => p.1 ∈ pairSums U D ∧ p.2 ∈ pairSums V E
   have sparse_mem (d e : ℕ) : (d, e) ∈ sparse ↔ d ∈ D ∧ e ∈ E ∧ d + e ≤ n := by
-    simp only [sparse, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
     constructor
-    · exact fun h => h.2
+    · intro hp
+      exact (Finset.mem_filter.mp hp).2
     · rintro ⟨hd, he, hle⟩
-      exact ⟨⟨by omega, by omega⟩, hd, he, hle⟩
+      have hd_lt : d < n + 1 := by omega
+      have he_lt : e < n + 1 := by omega
+      exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+        ⟨Finset.mem_range.mpr hd_lt, Finset.mem_range.mpr he_lt⟩, hd, he, hle⟩
   have rows_mem (x y : ℕ) : (x, y) ∈ rows ↔
       x + y = n ∧ x ∈ pairSums U D ∧ y ∈ pairSums V E := by
     simp only [rows, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal]

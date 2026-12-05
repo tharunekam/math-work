@@ -22,7 +22,7 @@ private theorem rowCount_eq (n : ℕ) : sumRep (sample : Set ℕ) n = rowCount n
   rw [sumRep_def, rowCount]
   apply congrArg Finset.card
   ext p
-  simp only [Finset.mem_filter]
+  simp only [Finset.mem_filter, Finset.mem_coe]
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 4000000 in
