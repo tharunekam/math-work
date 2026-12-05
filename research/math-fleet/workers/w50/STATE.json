@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T13:51:00Z",
+  "updated_at": "2026-12-05T14:05:00Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -430,7 +430,14 @@
       "snapshot": "canonical-second/receipts/official-arm-acceptance.json",
       "verdict": "accepted",
       "accepted_job": 145684524772,
-      "compiled_against": "32293c08c8411ad2f141370d018f715b3d90fa89"
+      "compiled_against": "32293c08c8411ad2f141370d018f715b3d90fa89",
+      "independent_exact": {
+        "run": 47523565083,
+        "job": 145684972092,
+        "status": "KERNEL_VERIFIED",
+        "receipt": "checks/second-distance-independent-exact-kernel.json",
+        "source": "8fa3e63f98ed7995e7c934904498bb5b8eba3677"
+      }
     },
     "first_verified_geometry": {
       "run": 47515702801,
@@ -470,7 +477,9 @@
     "current_all_author_preflight": 47521973029,
     "reason": "The authorized signed-publisher reservation pins W69 generation 4. The 6,259-version exact path census and its 12:45 update were clear. A fresh all-author audit is in progress.",
     "inspected_missing_ref": "PR 160638 changes one OEIS proof. PR 170942 changes six unrelated Erdős 820 or OEIS proofs. Both exact-head manifests are in checks/w116-reviewed-heads.json.",
-    "enrolled_signed_release": "checks/w116-enrolled-operator.json"
+    "enrolled_signed_release": "checks/w116-enrolled-operator.json",
+    "incremental_audit": 47528028537,
+    "resolved_in_current_scan": "checks/w116-pr-171763-immutable.json"
   },
   "conjugate_plane": {
     "status": "VERIFIED_RESEARCH_THEOREM",
@@ -499,17 +508,17 @@
       "theorem": "Erdos132.TwoRowPins.linear_bound",
       "conclusion": "n ≤ 6R+2, hence R ≥ 2 from nine sites onward on two horizontal rows.",
       "status": "CHECKING",
-      "run": 47525216191
+      "run": 47527516474
     },
     "isometry_and_small_cases": {
       "source": "5e75762b259c598b2cb8350545ff390cb25a1622",
-      "run": 47525894944,
+      "run": 47527516634,
       "status": "CHECKING"
     }
   },
   "separated_radii": {
     "source": "be46587da3e30168ab5295aee412f98b8535ff07",
-    "run": 47526659011,
+    "run": 47526812953,
     "status": "CHECKING",
     "result": "If occupied concentric radii differ by at least ε times the enclosing radius, the number of rare distances grows uniformly with the number of sites."
   },
@@ -521,5 +530,15 @@
     "reproduced_rows": 960,
     "found_counterexamples": 0,
     "scope": "Fixed concentric radii and phases; exhaustive over the selected subsets."
+  },
+  "ramified_prime_geometry": {
+    "status": "KERNEL_VERIFIED",
+    "source": "cf1e11198b474e3317368d8608694c083e28f3a6",
+    "receipt": "checks/ramified-pinned-circles-exact-kernel.json",
+    "run": 47524144671,
+    "job": 145686756741,
+    "scope": "For the verified ramified odd-prime rational Gram models, three points at equal pinned distance force a deeper chord of opposite valuation parity. Under a shared parity hypothesis every distance is rare and n−1≤2R.",
+    "modules": 9,
+    "geometry_style_warnings": 2
   }
 }
