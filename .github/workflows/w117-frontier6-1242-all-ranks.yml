@@ -1,0 +1,49 @@
+name: Prove complete disjoint original parity subtrees of historical 1242
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/hosted/controller.py']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/hosted/
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1508/native-driver/engine.cjs
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a0a1cf11d54b2e4046c9d7e97686fd57fda048d6
+          path: producer
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/hit_original.c
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: publish
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/hosted-progress/
+      - name: Check and preserve complete original contradiction subtrees
+        run: python3 evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/hosted/controller.py run ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-1242-unrestricted-ordinal-cover-${{ matrix.lane }}
+          path: checked
+          if-no-files-found: error
