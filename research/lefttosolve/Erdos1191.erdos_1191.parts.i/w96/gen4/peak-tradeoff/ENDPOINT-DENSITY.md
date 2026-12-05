@@ -56,6 +56,39 @@ $$
 $$
 Integration yields $\delta(1+25C\delta/8)^2\ge1/15$. The left side is strictly increasing in $\delta\ge0$, so $1-S(C)$ is at least the unique positive root of the corresponding equality for every $C$. This alone gives a lower bound of order $C^{-2/3}$ with leading coefficient $(64/9375)^{1/3}$.
 
+## A quantitative example at slope two
+
+Every perfect difference set satisfies
+$
+ \liminf_{N\to\infty}N^{-1}\#\{d\le N:a_d>2d\}\ \ge\ 0.66784 .
+$
+Even the simpler strict bound $S(2)<1/3$ has a short certificate. Symmetrize the accepted-region indicator to a kernel $K$ with entry $1/2$ on allowed unordered pairs and zero elsewhere. Then $J_2(f)=\langle f,Kf\rangle$ and, for $0\le x\le2$,
+$
+ (Kv)(x)=\tfrac12\int_{\max(0,x-1)}^{x/2}v(y)\,dy
+   +\tfrac12{\bf1}_{x\le1}\int_{2x}^{x+1}v(y)\,dy .
+$
+Let $v$ interpolate linearly between the following values at $x=0,0.1,\ldots,2$ in order:
+$
+ 1000,\ 886,\ 800,\ 736,\ 686,\ 616,\ 547,\ 522,\ 526,\ 550,\
+ 588,\ 491,\ 407,\ 333,\ 266,\ 207,\ 159,\ 119,\ 82,\ 43,\ 2 .
+$
+The margin $v/3-Kv$ is quadratic on each of the forty intervals $[i/20,(i+1)/20]$. If the endpoint, midpoint and endpoint values of one such quadratic are $a,b,c$, its quadratic Bernstein coefficients are $a,2b-(a+c)/2,c$. The smallest of the 120 coefficients is exactly $23/480$, as verified with rational arithmetic by the companion script. For an explicit replay, at $i/10\le x\le(i+1)/10$ the integral from zero to $x$ is the sum of the $i$ complete trapezoids of width $1/10$ plus $(x-i/10)(v(i/10)+v(x))/2$. Thus $Kv/v\le1/3-23/480000$ since $v\le1000$. Weighted Cauchy–Schwarz in the form $2f(x)f(y)\le f(x)^2v(y)/v(x)+f(y)^2v(x)/v(y)$ shows $J_2(f)\le\int f^2 Kv/v$. [Exact certificate and replay](check_endpoint_density.py).
+
+The stronger numerical bound above comes from upper and lower simple kernels. For $C=p/r>1$ divide $[0,C]$ into $n$ cells numbered from zero, of common width $p/(rn)$. A forward cell pair $i<j$ lies inside the admissible region up to boundaries if $p(i+1)\le(p-r)j$ and $p(j+1-i)\le nr$. A necessary condition for a forward pair to meet the region in positive area is $pi<(p-r)(j+1)$ and $p(j-i-1)<nr$. Use the sufficient condition to fill a lower symmetric binary matrix $L$ and the necessary condition to fill an upper matrix $U$. The lower diagonal is zero. An upper diagonal entry is one whenever $pi<(p-r)(i+1)$. Multiplying each by $p/(2rn)$ gives the operators on the span of the normalized cell indicators. These simple kernels bound $J_C$ on nonnegative functions. They vanish on the orthogonal complement of their respective cell indicators, so their largest eigenvalues bracket $S(C)$.
+
+The replay bounds the largest eigenvalue of $L$ from below by the Rayleigh quotient of a positive vector $v$, and that of $U$ from above by $\max_i(Uv)_i/v_i$. It obtains the two test vectors by multiplying the all-ones vector 96 times by the relevant matrix plus a positive integer multiple of the identity. All operations, including outward rounding of the bounds to five decimal places, are exact integer or rational arithmetic. With 8,192 cells the bounds are as follows.
+
+| $C$ | Lower bound on $S(C)$ | Upper bound on $S(C)$ |
+|---:|---:|---:|
+| $11/10$ | 0.09997 | 0.10025 |
+| $3/2$ | 0.22950 | 0.22983 |
+| $2$ | 0.33177 | 0.33216 |
+| $4$ | 0.55644 | 0.55754 |
+| $10$ | 0.74941 | 0.75356 |
+| $100$ | 0.91481 | 0.96227 |
+
+Only the upper column gives bounds on fast-difference proportions in actual integer sets. The positive margin below $1/3$ at $C=2$ is also independently reproduced by the smaller 21-knot certificate. Run `python3 check_endpoint_density.py` to reproduce the table and verify the spline coefficients. The script compares its fast matrix multiplication to entrywise multiplication on 180 small matrices.
+
 ## Sharp asymptotic in the variational problem
 
 Write $\varepsilon=C^{-1/3}$ and $f(y)=\sqrt{\varepsilon}\,g(\varepsilon y)$. The new functions are nonnegative, normalized in $L^2(\mathbb R)$, and vanish outside $[0,\varepsilon^{-2}]$. Use the unitary Fourier transform with phase $e^{-iz\xi}$. Let $\operatorname{sinc}u=\sin(u)/u$ with value one at zero. Plancherel and the substitution $t=\varepsilon^2s,\ z=\varepsilon y$ on the rejected region give the exact identity
