@@ -1,0 +1,52 @@
+{
+  "schema": "w67-native-map-workflow-preflight-v1",
+  "overlay": "afc35787c9ab3d1b9428ccea44cd2edcfd4f24fd",
+  "paths": [
+    {
+      "path": ".github/workflows/w67-native-map-corpus.yml",
+      "sha": "20150aecd55212500f8d58ce4301cd4c3431ec35",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "research/math-fleet/workers/w67/hosted-check/wordmaps/driver.py",
+      "sha": "9ce90b406293896ea2f9c5a6e269a7e5fc64781c",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "research/math-fleet/workers/w67/hosted-check/wordmaps/request.json",
+      "sha": "2e4dde582e381bc629d6849ef1347a90618bad52",
+      "type": "blob",
+      "mode": "100644"
+    }
+  ],
+  "reproducible_fixture": "04e838ab952e6c3d4ed921ee1c45b7e96a6d5414",
+  "previous_live_lean_runner_receipt": "4068d3cef8b1851bae2216828152f5327e9e5566",
+  "previous_live_cache_lean_receipt": "26776223db93d94b18b8eab93e6347ceafeae46d",
+  "environment": "Linux scratch with Python 3.12, PyYAML 6.0.3, zstd and Git; no new Lean SDK was downloaded",
+  "inputs": "Authenticated GitHub action artifact interface recorded in official pinned source. Local fixture used the pinned Git source archive, 82-component foundation receipt, real 21-group/672-map precompiled cache and its previously verified ordinary Lean OLeans. Additional kernel and shard results were simulated to test control-plane reconciliation.",
+  "checks": [
+    {
+      "command": "python3 -m py_compile research/math-fleet/workers/w67/hosted-check/wordmaps/driver.py",
+      "exit": 0
+    },
+    {
+      "command": "actionlint -color=false .github/workflows/w67-native-map-corpus.yml",
+      "version": "1.7.7",
+      "exit": 0
+    },
+    {
+      "command": "python3 -I fixture.py",
+      "exit": 0,
+      "stdout": [
+        "pinned inputs verified; members 2220 true cache 21 672 rows",
+        "priority nonoverlapping shards: [9, 8, 8, 8] rows 1036",
+        "remaining nonoverlapping shards: [170, 169, 169, 169, 169, 169, 169, 169, 169, 169, 169, 169] rows 64700",
+        "actual-manifest synthetic-worker end-to-end union: 2212 2062 24 65736",
+        "rejected swapped scope, foreign run and altered joined digest"
+      ]
+    }
+  ],
+  "production": "All green scoped and full joins require the actual ordinary Lean compiler and per-stage #print axioms. No proof claim about the 65,736-row corpus is made by this preflight."
+}
