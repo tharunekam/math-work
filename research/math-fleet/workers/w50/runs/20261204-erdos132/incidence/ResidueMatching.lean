@@ -31,13 +31,13 @@ theorem partner_iff {D : Type*} [LinearOrder D] (f : D → D)
 /-- Each grade fixes a prefix and pairs its possible digits by an involution.
 The size of the digit alphabet is unrestricted. -/
 theorem card_le_of_involutions {T P D : Type*} [LinearOrder D] (A : Finset Plane)
-    (grade : ℝ → T) (prefix : T → Plane → P) (digit : T → Plane → D) (flip : T → D → D)
+    (grade : ℝ → T) (blockKey : T → Plane → P) (digit : T → Plane → D) (flip : T → D → D)
     (invol : ∀ t, Function.Involutive (flip t)) (free : ∀ t d, flip t d ≠ d)
     (model : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → ∀ t, grade (dist x y) = t ↔
-      prefix t x = prefix t y ∧ flip t (digit t x) = digit t y) :
+      blockKey t x = blockKey t y ∧ flip t (digit t x) = digit t y) :
     A.card ≤ 2^(rareDistances A).card := by
   apply DyadicRare.card_le_two_pow_rare_of_bipartite_blocks A grade
-    (fun t x => (prefix t x, min (digit t x) (flip t (digit t x))))
+    (fun t x => (blockKey t x, min (digit t x) (flip t (digit t x))))
     (fun t x => decide (digit t x < flip t (digit t x)))
   intro x hx y hy ne t
   rw [model x hx y hy ne t, partner_iff (flip t) (invol t) (free t)]
@@ -48,12 +48,12 @@ theorem card_le_of_involutions {T P D : Type*} [LinearOrder D] (A : Finset Plane
 leading difference pairs each digit with exactly one other digit. The
 chosen linear order is used only to orient each pair. -/
 theorem card_le_of_leading_difference {T P D : Type*} [AddCommGroup D] [LinearOrder D]
-    (A : Finset Plane) (grade : ℝ → T) (prefix : T → Plane → P) (digit : T → Plane → D)
+    (A : Finset Plane) (grade : ℝ → T) (blockKey : T → Plane → P) (digit : T → Plane → D)
     (delta : T → D) (nonzero : ∀ t, delta t ≠ 0) (two : ∀ d : D, d+d=0)
     (model : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → ∀ t, grade (dist x y) = t ↔
-      prefix t x = prefix t y ∧ digit t x + delta t = digit t y) :
+      blockKey t x = blockKey t y ∧ digit t x + delta t = digit t y) :
     A.card ≤ 2^(rareDistances A).card := by
-  apply card_le_of_involutions A grade prefix digit (fun t x => x + delta t) _ _ model
+  apply card_le_of_involutions A grade blockKey digit (fun t x => x + delta t) _ _ model
   · intro t x
     exact (add_assoc x (delta t) (delta t)).trans (by rw [two, add_zero])
   · intro t x h
