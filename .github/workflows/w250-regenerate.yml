@@ -1,0 +1,57 @@
+name: W250 deterministic full certificate replay
+on:
+  push:
+    branches: [research/math-fleet/w250]
+    paths:
+      - 'research/math-fleet/workers/w250/replay/**'
+      - '.github/workflows/w250-regenerate.yml'
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Read the current proof, compressed certificate and generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w250/replay/
+            /research/math-fleet/workers/w250/certificates/unsplit-vivified.lrat.gz
+            /research/math-fleet/workers/w250/fast/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean
+      - name: Read the immutable W40, W93 and W138 dependencies
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ba6071d69a6367ff63f35097bd51cfe438e01a3
+          path: support
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w138-e107-solver/assemble.py
+            /verification/w138-e107-solver/solve.py
+            /research/math-fleet/workers/w93/audit/pack_seed19.py
+            /research/math-fleet/workers/w93/cert/replay.py
+            /research/math-fleet/workers/w93/replay/Geometry.lean.in
+            /research/math-fleet/workers/w93/replay/generate.py
+            /research/math-fleet/workers/w93/replay/trim.py
+            /research/math-fleet/workers/w93/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.lean
+            /research/math-fleet/workers/w93/geometric_cnf.py
+      - name: Replay all integer deductions and regenerate the one-file Lean proof
+        run: |
+          set -euo pipefail
+          test "$(git -C support rev-parse HEAD)" = 7ba6071d69a6367ff63f35097bd51cfe438e01a3
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          worker="$PWD/evidence/research/math-fleet/workers/w250"
+          mkdir -p result
+          python3 "$worker/replay/replay_release.py" "$PWD/support" "$worker" "$PWD/result" | tee result/replay.log
+          echo "$GITHUB_SHA" > result/revision
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w250-certificate-replay-${{ github.sha }}
+          path: result/
+          retention-days: 30
