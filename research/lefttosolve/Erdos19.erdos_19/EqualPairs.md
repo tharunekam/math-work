@@ -1,6 +1,6 @@
 # A proper extension when the number of pair supports equals n
 
-This is an ordinary mathematical proof. A Lean verification of the complete n-pair statement is pending. Assume n≥8, distinct supports meet in at most one point, and each support has two points or at least three. Fix an injective n-coloring of the heavy supports. For a pair e, L(e) consists of colors avoiding every heavy support meeting e. Suppose the number of pairs is n. Smaller families are treated in [NearFullPairs.md](NearFullPairs.md).
+The complete n-pair extension and its graph corollary were verified in Lean in [W107 run 47488700776](https://github.com/tharunekam/math-work/actions/runs/47488700776). The formal statements are in [EqualPairsConfigurations.lean](EqualPairsConfigurations.lean). Assume n≥8, distinct supports meet in at most one point, and each support has two points or at least three. Fix an injective n-coloring of the heavy supports. For a pair e, L(e) consists of colors avoiding every heavy support meeting e. Suppose the number of pairs is n. Smaller families are treated in [NearFullPairs.md](NearFullPairs.md).
 
 A heavy support *blocks* a pair when it meets it. A pair meets a blocker in exactly one point. For any nonempty set of pairs, missing colors in the union of their lists correspond exactly to the heavy supports blocking them all. A color unused on the heavy supports occurs in every pair list.
 
