@@ -122,7 +122,8 @@ theorem indexed (ceiling : Nat) (d : Nat → Nat) (k : Nat) (target : List Nat)
   have inc : (List.ofFn f).Pairwise (· < ·) := by
     apply List.pairwise_iff_getElem.mpr
     intro i j hi hj hij
-    simpa using strict ⟨i,by simpa using hi⟩ ⟨j,by simpa using hj⟩ hij
+    simpa only [List.getElem_ofFn] using strict ⟨i,by simpa only [List.length_ofFn] using hi⟩
+      ⟨j,by simpa only [List.length_ofFn] using hj⟩ hij
   have supported (a : Nat) (ha : a∈tail) : ∃i,f i=a := by
     obtain ⟨i,eq⟩ := List.mem_ofFn.mp ha
     exact ⟨i.succ,eq⟩
