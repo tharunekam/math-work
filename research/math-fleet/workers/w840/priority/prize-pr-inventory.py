@@ -25,14 +25,21 @@ def summarize(archive, archived_rows):
         hits={root:[] for root in sorted(roots)}
         for line in stream:
             row=json.loads(line)
-            assert row["pr"] not in heads and len(row["paths"])>=row["changed"]>=0
+            paths=row["paths"]; count=row["changed"]
+            assert row["pr"] not in heads and len(paths)==len(set(paths))
+            if count is None:
+                # Both sides of every rename are retained in the full Git diff.
+                if archived_rows=="current-changed-paths.jsonl.gz":
+                    assert {194321:100795,194681:101539}.get(row["pr"])==len(paths)
+                else: assert paths
+            else: assert type(count) is int and len(paths)>=count>=0
             heads[row["pr"]]=[row["base"],row["head"]];total+=1;changed+=len(row["paths"])
             for path in set(row["paths"]):
                 parts=path.split("/")
                 if len(parts)!=2 or parts[0] not in ("proofs","reductions") or not parts[1].endswith(".lean"):continue
                 root=re.split(r"\.R[1-9]\d*(?:\.|$)|\.disproof$",parts[1][:-5],maxsplit=1)[0]
                 if root not in roots:continue
-                hits[root].append({"pr":row["pr"],"base":row["base"],"head":row["head"],"path":path})
+                hits[root].append({"pr":row["pr"],"base":row["base"],"head":row["head"],"path":path,"listed_paths":len(paths),"rename_aware_count":count})
     return {"heads":total,"changed_path_entries":changed,"families":hits}
 def obtain(artifact,expect,path):
     record=api("actions/artifacts/"+str(artifact))
@@ -58,16 +65,16 @@ obtain(origin,fingerprint,Path("baseline.zip"))
 with ZipFile("baseline.zip") as z: earlier=json.loads(z.read("clearance.json"))
 baseline=summarize("baseline.zip","current-changed-paths.jsonl.gz")
 assert earlier["terminal_profiles"]["gaps"]==0 and baseline["heads"]==6464
-baseline.update(index_run=47542558178,source_artifact=origin,source_digest=fingerprint,source_cutoff=earlier["terminal_profiles"]["check_end"],source_index_complete=True,scope=earlier["scope"])
+baseline.update(interpretation="The presence of a path is a potential overlap. Inspect actual head and merge-base blobs for directory-wide replacements and deletions before deciding whether a live proof is competing.",index_run=47542558178,source_artifact=origin,source_digest=fingerprint,source_cutoff=earlier["terminal_profiles"]["check_end"],source_index_complete=True,scope=earlier["scope"])
 persistent(worker/"prize-pr-index-6464.json",baseline)
-current=api("actions/runs/47557223475")
+current=api("actions/runs/47562665711")
 if current["conclusion"]=="success":
-    artifacts=api("actions/runs/47557223475/artifacts")["artifacts"]
+    artifacts=api("actions/runs/47562665711/artifacts")["artifacts"]
     art=next(r for r in artifacts if r["name"].startswith("w840-all-upstream-pr-heads-"))
     obtain(art["id"],art["digest"].split(":")[1],Path("current.zip"))
     with ZipFile("current.zip") as z: meta=json.loads(z.read("coverage.json"))
     assert meta["complete_at_new_cutoff"] and meta["unresolved"]==0
     now=summarize("current.zip","verified-paths.jsonl.gz")
     assert meta["checked"]==now["heads"]
-    now.update(index_run=47557223475,source_artifact=art["id"],source_digest=art["digest"],source_cutoff=meta["finished"],source_index_complete=True,roster=meta["roster"],recent_mergers_since=meta["recent_mergers_since"],scope="All open main pull requests and those merged in the preceding 24 hours with the terminal head delta verified.")
+    now.update(index_run=47562665711,source_artifact=art["id"],source_digest=art["digest"],source_cutoff=meta["finished"],source_index_complete=True,roster=meta["roster"],recent_mergers_since=meta["recent_mergers_since"],scope="All open main pull requests and those merged in the preceding 24 hours with the terminal head delta verified.")
     persistent(worker/"prize-pr-index-current.json",now)
