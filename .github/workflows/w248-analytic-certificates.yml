@@ -1,0 +1,86 @@
+name: W248 checked Fourier schedules and finite Fibonacci windows
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/geometry/marked-fourier/generate_lean.py'
+      - 'research/math-fleet/workers/w248/geometry/marked-fourier/optimized-schedules.json'
+      - 'research/math-fleet/workers/w248/structure/fibonacci-defects/generate_windows.py'
+      - '.github/workflows/w248-analytic-certificates.yml'
+permissions:
+  contents: read
+jobs:
+  stock-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/geometry/marked-fourier
+            research/math-fleet/workers/w248/structure/fibonacci-defects
+            research/math-fleet/workers/w248/structure/critical-radius
+            research/math-fleet/workers/w248/enumeration/signed-sphere-polynomials-2-1024.csv
+          sparse-checkout-cone-mode: false
+      - name: Replay exact integer and rational inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w248
+          mkdir -p receipts/src receipts/objects receipts/logs
+          python "$worker/geometry/marked-fourier/verify-schedules.py" | tee receipts/rational.log
+          node "$worker/structure/fibonacci-defects/verify.cjs" | tee receipts/defects.log
+          node "$worker/structure/critical-radius/unit-disk-census.cjs" | tee receipts/schur.log
+          python "$worker/geometry/marked-fourier/generate_lean.py" "$worker/geometry/marked-fourier/optimized-schedules.json" receipts/src
+          python "$worker/structure/fibonacci-defects/generate_windows.py" receipts/src
+          sha256sum receipts/src/* > receipts/sources.sha256
+      - name: Install and identify official stock Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c | tee receipts/release.log
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          stock="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$stock/lean" --version | tee receipts/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipts/lean-version.txt
+          echo "$stock" >> "$GITHUB_PATH"
+      - name: Compile the generated exact inequalities and audit dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD/receipts/objects"
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          from collections import Counter
+          p=Path("receipts")
+          src=p/"src"
+          order=json.loads((src/"order.json").read_text())+json.loads((src/"window-order.json").read_text())
+          reports=Counter()
+          for name in order:
+              s=src/(name+".lean")
+              obj=p/"objects"/(name+".olean")
+              result=subprocess.run(["lean","-j1","-DwarningAsError=true","-R",str(src),"-o",str(obj),str(s)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+              (p/"logs"/(name+".log")).write_text(result.stdout)
+              print(name,result.returncode,result.stdout[:2000],flush=True)
+              if result.returncode or not obj.exists() or not obj.stat().st_size:
+                  raise SystemExit(name)
+              if "sorryAx" in result.stdout or "sorryAx" in s.read_text():
+                  raise SystemExit("inadmissible proof dependency")
+              for line in result.stdout.splitlines():
+                  if "depends on axioms" in line or "does not depend on any axioms" in line:
+                      reports["windows" if name.startswith("Fibonacci") else "cells"]+=1
+          assert reports=={"windows":26,"cells":96},reports
+          (p/"report-counts.json").write_text(json.dumps(reports))
+          PY
+          sha256sum receipts/objects/*.olean > receipts/objects.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-analytic-stock-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
+          retention-days: 30
