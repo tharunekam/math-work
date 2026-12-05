@@ -85,5 +85,27 @@ theorem maximum (I : Type) [Fintype I] [DecidableEq I] (h k : ℕ)
   rw [← he] at hupper
   exact Nat.le_of_mul_le_mul_left hupper (by positivity)
 
+/-- Logarithmic closed form with no numerical hypotheses. -/
+theorem maximum_by_dimension (I : Type) [Fintype I] [DecidableEq I] :
+    let h := Nat.log 2 (Fintype.card I + 1)
+    let k := Fintype.card I + 1 - 2^h
+    ∃ r : I → Row I, (∀ i, (r i).FreeAt i) ∧ SquareFree r ∧
+      2^h * mass r = Fintype.card (Finset I) * (2^h * h + k) ∧
+      ∀ s : I → Row I, SquareFree s → mass s ≤ mass r := by
+  let n := Fintype.card I + 1
+  have hn : n ≠ 0 := by dsimp [n]; omega
+  have lower := Nat.pow_log_le_self 2 hn
+  have upper := Nat.lt_pow_succ_log_self (b := 2) (by decide) n
+  rw [pow_succ] at upper
+  change ∃ r : I → Row I, (∀ i, (r i).FreeAt i) ∧ SquareFree r ∧
+    2^(Nat.log 2 n) * mass r = Fintype.card (Finset I) *
+      (2^(Nat.log 2 n) * Nat.log 2 n + (n - 2^(Nat.log 2 n))) ∧
+    ∀ s : I → Row I, SquareFree s → mass s ≤ mass r
+  apply maximum I (Nat.log 2 n) (n - 2^(Nat.log 2 n))
+  · change n = _
+    omega
+  · omega
+
 #print axioms maximum
+#print axioms maximum_by_dimension
 end MathFleet.W58.Subcube.Tree
