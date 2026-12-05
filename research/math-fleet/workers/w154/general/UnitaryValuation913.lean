@@ -1,6 +1,10 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H2_R1_H1_R1
 
 /-! Excluding 11 and 83 from the 2-adic valuation of a unitary perfect number.
+OjusSinghal's canonical `odd_sieve_extra` covers all eight registered specializations.
+The 83 proof below uses only large-prime residues modulo 3, without the other regional hypotheses.
+The witness 46202197673 already appears in @7fff-zip’s `not_dvd_m_83` and in
+@honggyu420’s reduction. Here the argument avoids certifying primality of that witness.
 The chain 397 → 199 previously appeared in @adammcarter's `e2_class_22` for a
 repeated prime 5 of exponent 2. Here only the simplicity of 397 and exclusion
 of 199 are needed for this chain. -/

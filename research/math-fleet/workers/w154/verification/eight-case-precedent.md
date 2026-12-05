@@ -1,0 +1,28 @@
+# Prior proof of all eight divisor cases
+
+Ojus Singhal contributed `odd_sieve_extra` on November 29, 2026, at 10:21:24 UTC. The commit is `459e8eedca2318db01cc445a4a1ce4a6456638cd`, and the canonical Lean source has Git blob ID `62df27658fd5c07e046fa9f7d20d6fa6e48c7708`. The theorem supplies the contradiction required by each of the eight proof files listed below. Each registered proposition has the form “there exists a bound for all numbers satisfying these hypotheses,” so an impossible hypothesis allows the bound zero. [Canonical theorem](https://github.com/lefttosolve2/open-math-agents/blob/459e8eedca2318db01cc445a4a1ce4a6456638cd/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.lean#L326-L382) · [Introduction commit](https://github.com/lefttosolve2/open-math-agents/commit/459e8eedca2318db01cc445a4a1ce4a6456638cd)
+
+Write \(a=v_2(n)\). The theorem assumes unitary perfection, that 53 is the unique repeated odd prime, \(a\equiv2\pmod4\), \(13\mid n\), and the displayed joint restrictions modulo 3 and 5 on all prime divisors outside \(\{2,3,5,53\}\). The conclusion excludes every element of `[11,29,83,137,271,281]` as a divisor of \(a\). The bound \(a\ge64\) enters the later application in `main`. It plays no role in the theorem or any of these applications. [Theorem signature](https://github.com/lefttosolve2/open-math-agents/blob/459e8eedca2318db01cc445a4a1ce4a6456638cd/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.lean#L326-L331) · [The later size split](https://github.com/lefttosolve2/open-math-agents/blob/459e8eedca2318db01cc445a4a1ce4a6456638cd/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.lean#L997-L1006)
+
+The common registered target prefix is `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1`. Append the suffix in each row to recover the complete target name. Every row has all five hypotheses of the canonical theorem.
+
+| Target suffix | Assumed divisor of \(a\) | \(3\mid a\) | \(8191\mid n\) | \(a\bmod16\) | Source of \(13\mid n\) |
+| --- | ---: | --- | --- | ---: | --- |
+| `.H1.R1.H1.R1.H1.R1.H1` | 83 | Yes | Yes | 2 | Explicit, also in the finite set |
+| `.H1.R1.H1.R1.H2.R1.H1` | 83 | Yes | Yes | 6 | Explicit, also in the finite set |
+| `.H1.R1.H2.R1.H1.R1.H1` | 83 | Yes | No | 2 | Explicit, also in the finite set |
+| `.H1.R1.H2.R1.H2.R1.H1` | 83 | Yes | No | 6 | Explicit, also in the finite set |
+| `.H2.R1.H1.R1.H1.R1.H1` | 11 | No | Yes | 2 | Finite-set membership |
+| `.H2.R1.H1.R1.H2.R1.H1` | 11 | No | Yes | 6 | Finite-set membership |
+| `.H2.R1.H2.R1.H1.R1.H1` | 11 | No | No | 2 | Finite-set membership |
+| `.H2.R1.H2.R1.H2.R1.H1` | 11 | No | No | 6 | Finite-set membership |
+
+All eight cases assume `∀ p ∈ ({7, 13, 127, 211, 421} : Finset ℕ), p ∣ n`. In the last four rows, applying that hypothesis to 13 supplies the remaining argument to `odd_sieve_extra`.
+
+The alternate reduction’s `main` still requires `H1`, `H2`, and `H3` for its own parent. At canonical snapshot `18fb091c41081f8c001d07081bc44c4cf8fa84f1`, none of the three had a proof file. Only its `H1` had a further registered reduction, also with no descendant proof file. These open obligations bound the remaining permissible numbers. The divisor statement at line 326 is self-contained, so its eight applications are already available. [Reduction statement](https://github.com/lefttosolve2/open-math-agents/blob/459e8eedca2318db01cc445a4a1ce4a6456638cd/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R3.lean#L997-L1006)
+
+The existing 11 argument goes through 397 and 199. The existing 83 argument goes through 997 and 499. Both chains also occur in @adammcarter’s work on the separate case with repeated odd prime 5 of exponent 2. [11 chain](https://github.com/lefttosolve2/open-math-agents/blob/18fb091c41081f8c001d07081bc44c4cf8fa84f1/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean#L8534-L8542) · [83 chain](https://github.com/lefttosolve2/open-math-agents/blob/18fb091c41081f8c001d07081bc44c4cf8fa84f1/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean#L8738-L8748)
+
+The local research lemma `UnitaryValuation913.not_dvd_83` gives a stricter comparison of hypotheses. It assumes only unitary perfection, \(a\equiv2\pmod4\), and that every prime divisor of \(n\) above 53 is 1 modulo 3. It uses a divisor of \(2^{166}+1\) that is 2 modulo 3 and coprime to \(53!\). This removes the repeated-prime condition, divisibility by 13 and the mod-5 condition from the canonical theorem for this one divisor. None of these distinctions rescues novelty for the eight registered specializations.
+
+The number 46,202,197,673 and its use as a modulus-3 obstruction for divisor 83 also predate this work. @7fff-zip used it in `not_dvd_m_83` on November 29, 2026, in commit `c2969113`. That source proves primality and invokes `obs_m_mod3`. @honggyu420 applied the same number to divisor 83 in a second reduction. The scan found the literal in six of 9,914 canonical Erdős 1052 proof and reduction files at `18fb091c`. The present proof replaces that primality certificate with an existence argument and gives an explicit large-prime-only statement. Neither the integer nor its obstruction is new. [Earlier named theorem](https://github.com/lefttosolve2/open-math-agents/blob/c29691139ebfbea9a476e6e555964414d57460db/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.lean#L1379-L1383) · [Earlier direct application](https://github.com/lefttosolve2/open-math-agents/blob/18fb091c41081f8c001d07081bc44c4cf8fa84f1/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R3.H2.R1.lean#L89-L97)
