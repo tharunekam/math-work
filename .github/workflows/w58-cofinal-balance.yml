@@ -58,10 +58,7 @@ jobs:
           set -euo pipefail
           test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
           jq -e '.packages[] | select(.name == "mathlib" and .rev == "0df444a360eaa60ab8c11dca51a86af692955474")' lake-manifest.json
-          installer="$RUNNER_TEMP/elan-init.sh"
-          curl --fail --silent --show-error --location --retry 3 \
-            https://raw.githubusercontent.com/tharunekam/math-work/cd1f293d01a1c2378429b1c7baa2d34e2f1356a9/research/math-fleet/workers/w33/runs/20261204T1844Z/verification/inputs/runtime/elan-init.sh \
-            --output "$installer"
+          installer="../evidence/research/math-fleet/workers/w58/verification_inputs/elan-init.sh"
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
           sh "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
@@ -81,12 +78,12 @@ jobs:
           lean --version | tee "$results/lean-version.txt"
           base=93387769d75516e9580b80fb4d895740c9f750b6
           reduction=OMAReductions/R_Erdos86_erdos_86_R2.lean
-          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$base/reductions/Erdos86.erdos_86.R2.lean" -o "$reduction"
+          cp ../evidence/research/math-fleet/workers/w58/verification_inputs/Erdos86.erdos_86.R2.lean "$reduction"
           test "$(git hash-object "$reduction")" = 209a0b86384547bb6285d239afe6b11b314ab2cb
           r1=OMAReductions/R_Erdos86_erdos_86_R1.lean
-          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$base/reductions/Erdos86.erdos_86.R1.lean" -o "$r1"
+          cp ../evidence/research/math-fleet/workers/w58/verification_inputs/Erdos86.erdos_86.R1.lean "$r1"
           test "$(git hash-object "$r1")" = 32b9ae3fc0b56a17c44ec4e67d87f6c4712a432f
-          curl -fsSL --retry 3 'https://raw.githubusercontent.com/tharunekam/math-work/cd1f293d01a1c2378429b1c7baa2d34e2f1356a9/research/math-fleet/workers/w33/runs/20261204T1844Z/verification/sources/CubeFaceBridge.lean' -o CubeFaceBridge.lean
+          cp ../evidence/research/math-fleet/workers/w58/verification_inputs/CubeFaceBridge.lean CubeFaceBridge.lean
           test "$(git hash-object CubeFaceBridge.lean)" = a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede
           printf '%s\n' "$base" > "$results/upstream-base.txt"
           cp ../evidence/research/math-fleet/workers/w58/helpers/{Transposition,RowContraction,MultilinearRounding,UniformDirections,CoveredRowStability,PairPadding}.lean .
