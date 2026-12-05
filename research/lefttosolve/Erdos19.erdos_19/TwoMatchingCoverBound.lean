@@ -89,10 +89,14 @@ theorem two_matching_cover_bound {n : ℕ} (P : Finset (Finset (Fin n))) (B C : 
     exact ⟨⟨x,mem_inter.mpr ⟨xe,mem_sdiff.mpr ⟨xd,disjoint_left.mp avoids xe⟩⟩⟩,
       y,mem_inter.mpr ⟨ye,mem_sdiff.mpr ⟨mem_univ _,fun h => (mem_union.mp h).elim yd
         (disjoint_left.mp avoids ye)⟩⟩⟩
-  have xz : Disjoint X Z := disjoint_left.mpr fun he hz =>
-    not_disjoint_iff_nonempty_inter.mpr (xdata _ he).2.1 (zdata _ hz).2.1
-  have yz : Disjoint Y Z := disjoint_left.mpr fun he hz =>
-    not_disjoint_iff_nonempty_inter.mpr (ydata _ he).2.1 (zdata _ hz).2.2
+  have xz : Disjoint X Z := by
+    apply disjoint_left.mpr
+    intro e he hz
+    exact not_disjoint_iff_nonempty_inter.mpr (xdata e he).2.1 (zdata e hz).2.1
+  have yz : Disjoint Y Z := by
+    apply disjoint_left.mpr
+    intro e he hz
+    exact not_disjoint_iff_nonempty_inter.mpr (ydata e he).2.1 (zdata e hz).2.2
   have onX (e) (he : e ∈ X ∪ Z) : e ∈ P ∧ Disjoint e C := by
     rcases mem_union.mp he with h | h
     · exact ⟨(xdata e h).1,(xdata e h).2.2⟩
