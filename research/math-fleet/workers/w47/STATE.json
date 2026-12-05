@@ -6,7 +6,7 @@
   "run_id": "w47-a154258-20261204",
   "status": "IN_PROGRESS",
   "timestamp_utc": "2026-12-04T22:14:03Z",
-  "updated_utc": "2026-12-05T08:06:38Z",
+  "updated_utc": "2026-12-05T08:30:00Z",
   "upstream_base": "11978ba2c65c65b87f0594127d407432ffb7174a",
   "latest_canonical_main_with_matching_statement": "d78bcb588ac3eb4057842895bf2e347c967c414e",
   "statement_sha256": "5bf5fa4dd69bea6719ca818c4df2dd943658cf1492dbd9e2b0d664fbb81a9f7d",
@@ -23,14 +23,14 @@
     "formal_finite_lower": 5,
     "formal_finite_upper": 3012,
     "computational_lower": 5,
-    "computational_upper": 100000000000,
-    "computational_count": 99999999996,
+    "computational_upper": 107000000000,
+    "computational_count": 106999999996,
     "computational_uncovered": 0,
-    "range_receipt": "research/math-fleet/workers/w47/runs/a154258/odd-search/both-100b.json",
+    "range_receipt": "research/math-fleet/workers/w47/runs/a154258/interval/correct-parity-through-107b.json",
     "modular_obstruction": {
       "distinct_odd_primes_minimum": 25,
-      "largest_prime_minimum": 2203,
-      "progression_step_minimum": "6728586184097928412684992762149317865505",
+      "largest_prime_minimum": 2309,
+      "progression_step_minimum": "24348811232180713860674054403107000739405",
       "receipt": "research/math-fleet/workers/w47/runs/a154258/cover-strengthening/receipt.json",
       "pair_orbit_receipt": "research/math-fleet/workers/w47/runs/a154258/pair-orbit/receipt.json",
       "pair_orbit_scope": "computational and mathematical; no new Lean theorem",
@@ -115,8 +115,8 @@
         "source": "debbb0e1b5b91b866863e17d2c33faf73503c941",
         "replay": "21567dea1d896e362fe03024042f33701b255be3"
       },
-      "second_largest_prime_minimum": 257,
-      "second_largest_note": "research/math-fleet/workers/w47/runs/a154258/weighted-cover/second-largest/triples/b251.json",
+      "second_largest_prime_minimum": 503,
+      "second_largest_note": "research/math-fleet/workers/w47/runs/a154258/weighted-cover/second-largest/triples/rank-block/B500.md",
       "odd_weighted_3000": {
         "parity": "odd",
         "prime_upper": 3000,
@@ -126,7 +126,20 @@
         "search_nodes": 1276,
         "receipt": "research/math-fleet/workers/w47/runs/a154258/pair-orbit/weighted-3000/odd-reservoir.log",
         "scope": "odd input only; even pending"
-      }
+      },
+      "weighted_2300": {
+        "bound": 2300,
+        "primes": 341,
+        "groups": 89,
+        "exact_pair_refinements": 71,
+        "core": 57,
+        "even_nodes": 662,
+        "odd_nodes": 142,
+        "scope": "Both parities. Computational exclusion of a prime-residue cover, a necessary condition on a full progression.",
+        "receipt": "research/math-fleet/workers/w47/runs/a154258/pair-orbit/weighted-2300/README.md"
+      },
+      "third_largest_prime_minimum": 157,
+      "third_largest_receipt": "research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/b151.json"
     },
     "large_candidates": {
       "inputs": 48,
@@ -150,9 +163,26 @@
         1000000000000
       ],
       "ten_trillion_experiment": "ff472dfd85522dd814a17b74161844edc42c7bc8"
+    },
+    "hosted_25_public": {
+      "source": "472e4d0ba9761030d2ed6af209b7f21a1c85a8b2",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47495803277",
+      "job": 145598515576,
+      "status": "success",
+      "modules": 25,
+      "summary_receipt": "research/math-fleet/workers/w47/runs/a154258/verification/green-25-public.json",
+      "complete_stdout": "requested"
+    },
+    "hosted_26_public": {
+      "source": "8dd148672c6c5d77dd4eb84ad3b5beb0a3e2a3d3",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47497341173",
+      "job": 145603295560,
+      "status": "success",
+      "modules": 26,
+      "complete_stdout": "requested"
     }
   },
-  "remaining": "Prove the existence of a prime residual for every individual n≥5 or produce a verified missing integer. Supported/unsupported class results and the all-primes-through-2000 exclusion concern arithmetic progressions.",
+  "remaining": "Prove the existence of a prime residual for every individual n\u22655 or produce a verified missing integer. Supported/unsupported class results and the all-primes-through-2000 exclusion concern arithmetic progressions.",
   "verification_notes": "research/math-fleet/workers/w47/runs/a154258/CHECKS.md",
   "lean_candidate": {
     "source_commit": "8dd148672c6c5d77dd4eb84ad3b5beb0a3e2a3d3",
@@ -160,5 +190,12 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47497341173",
     "previous_run": "https://github.com/tharunekam/math-work/actions/runs/47495803277",
     "scope": "Check the sharp real-log coefficient, the two-prime stride lemma and arbitrary finite-prime simultaneous escape with the same pinned toolchain."
+  },
+  "pending_finite_prefix": {
+    "source_bound": 10180,
+    "independent_enumeration_inputs": 10176,
+    "status": "awaiting hosted kernel checker",
+    "request_source": "4a528f0b4a638d39f6c028713ed20197cdce67b7",
+    "modules": 27
   }
 }
