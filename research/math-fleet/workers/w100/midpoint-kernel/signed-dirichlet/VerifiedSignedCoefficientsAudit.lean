@@ -1,0 +1,5 @@
+import VerifiedSignedCoefficients
+#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.positiveBoundary
+#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.negativeBoundary
+#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.quarticCoefficient
+#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.sixthCoefficient

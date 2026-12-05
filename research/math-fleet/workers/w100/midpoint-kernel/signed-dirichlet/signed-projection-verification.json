@@ -1,0 +1,240 @@
+{
+  "problem": "arxiv-2609.07551",
+  "original_standalone_source_sha256": "e32a07c99d390a54df3201296e77a58c0c1d1e50b171bbc707557706e276de25",
+  "source_credit": "JD Jones (MIT), EuclideanMidpointRigidity commit 4929a3c843e8b8c2905581575d9d5644694e0c79. W100 paired projection, W100/W165 universal signed boundary proof.",
+  "verified_original_named_declarations": {
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": "4ea8d924ee5837e6cc4e38b1c26462cc3c405d558997560a88a7917cf345afe5",
+    "stdin": "import AllSignedCertificates\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.positiveBoundary\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.negativeBoundary\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.quarticCoefficient\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.sixthCoefficient\n",
+    "build": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "AllSignedCertificates.olean",
+        "AllSignedCertificates.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.209,
+      "stdout": "",
+      "stderr": ""
+    },
+    "olean": {
+      "bytes": 11328,
+      "sha256": "93f1d27ffe53a2d6047efa8cba1903e6493a0ac20a0a23e3601207c53f8dee07"
+    },
+    "fresh_import": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "seconds": 3.096,
+      "stdout": "'EuclideanMidpointRigidity.Jet.DirichletTables.positiveBoundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.negativeBoundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.quarticCoefficient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.sixthCoefficient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    "axioms": {
+      "EuclideanMidpointRigidity.Jet.DirichletTables.positiveBoundary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EuclideanMidpointRigidity.Jet.DirichletTables.negativeBoundary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EuclideanMidpointRigidity.Jet.DirichletTables.quarticCoefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EuclideanMidpointRigidity.Jet.DirichletTables.sixthCoefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "passed": true
+  },
+  "projected_coefficient_proofs": {
+    "projector_source_sha256": "1b0a256e13b2757d32b601ad3ce61abf74d734965b2f93ce59e780bf14b498f6",
+    "projector_olean_sha256": "340c771732dee1ed1f1324adb5a36bc2c68cc1a3d33e648b0cee24a8f586aa4b",
+    "steps": [
+      {
+        "order": 4,
+        "exit_code": 0,
+        "seconds": 4.016,
+        "source_sha256": "80f1be537bd5fac47b52385c68b5d008170298b01933fcb6e433205711c4c76a",
+        "olean_bytes": 25224,
+        "olean_sha256": "05672dcb064f9d8a08d1890a24cb7fdaf44b5d44d1d2ea74bd0b872a611be0f4",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "order": 6,
+        "exit_code": 0,
+        "seconds": 10.579,
+        "source_sha256": "fbd303535e9826693d6a63afb2fd31614a9000b54790e70aecb3c4be8ac9b2fc",
+        "olean_bytes": 25600,
+        "olean_sha256": "3d535ff02f3a6e5ed505ca1de5876705f9d631cabcb5423f3848aef2a4e69741",
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "fresh_import": {
+      "exit_code": 0,
+      "seconds": 1.395,
+      "stdin": "import ProjectedOrder4\nimport ProjectedOrder6\n#print axioms EuclideanMidpointRigidity.Jet.DirichletNormal.pair_midpoint_sound\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.projected_order_4\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.exact_midpoint_4\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.projected_order_6\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.exact_midpoint_6\n",
+      "stdout": "'EuclideanMidpointRigidity.Jet.DirichletNormal.pair_midpoint_sound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.projected_order_4' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.exact_midpoint_4' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.projected_order_6' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.exact_midpoint_6' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    "passed": true
+  },
+  "independent_exact_rational_coefficient_check": {
+    "4": {
+      "input_rows_per_sign": 9,
+      "nonzero_paired_rows": 5,
+      "result_trees": 3,
+      "tree_id_coefficients": {
+        "5": "5/12",
+        "6": "-1/3",
+        "7": "1/6"
+      }
+    },
+    "6": {
+      "input_rows_per_sign": 121,
+      "nonzero_paired_rows": 59,
+      "result_trees": 27,
+      "tree_id_coefficients": {
+        "28": "1/40",
+        "29": "-1/45",
+        "30": "1/60",
+        "34": "-1/180",
+        "37": "7/180",
+        "41": "-11/90",
+        "42": "7/90",
+        "44": "1/15",
+        "46": "-8/45",
+        "47": "1/20",
+        "48": "-1/45",
+        "52": "2/15",
+        "53": "-2/45",
+        "55": "-1/45",
+        "56": "1/90",
+        "60": "-1/30",
+        "61": "-1/10",
+        "63": "1/45",
+        "64": "1/15",
+        "66": "-13/90",
+        "67": "4/45",
+        "68": "-1/15",
+        "71": "1/90",
+        "74": "13/90",
+        "75": "-4/45",
+        "76": "1/15",
+        "80": "-1/15"
+      }
+    }
+  },
+  "checked_modular_archive": {
+    "filename": "signed-projection-modules.tar.gz",
+    "bytes": 12350,
+    "sha256": "dcc509b4ccb59a104ac1de866ef85ddc5d3dd88b3c99095ad3fb24f02a3ac587",
+    "members": {
+      "SignedDirichletAlgebra.lean": "668cde2a8f1f02aefbccd5acbe622ea9a00eeea012ffc5a1df066fa1a88f2c77",
+      "ForcingTriangular.lean": "44d80ce2751175d321f37b18d7fb79e78d49f6d1ad24a39242cca2413ddb491e",
+      "SignedTableLiterals.lean": "ba186e6e824ebbcd85e27a12d035576e37e7b5bfb7e109d42b904e26f60a288f",
+      "SignedStep2.lean": "703bebd40a4e9c8ef691dd8029f5cedbfc5a89f3696fab3ee92b9ccbc12189ad",
+      "SignedStep3.lean": "627656e7f515163d74f3071a3a95b332e3ed387c634e6739d073aaf56cb908dd",
+      "SignedStep4.lean": "30f75b84aa9bc3a828257105c5a4741af57613d886ffc0852df6769f89a76569",
+      "SignedStep5.lean": "577fac3b9e74c3677d8972f6857b360c13b1434d64bd627e1ad9cf83a7164665",
+      "SignedStep6.lean": "e7c9ef3dd162b65affa653cd1c219d8f42baf265693dfb5602b55bdcf4f9443f",
+      "SignedTablePaths.lean": "d9ccc5430be124bae02c9b0956aa9f2d5c25589bd674e5d23fb77af343eb2ebd",
+      "DirichletNormalizer.lean": "5f2a041f016d8b66015de60a67158b7ad8c728da4ce1ed829594bec004ac5ee9",
+      "DirichletWeights.lean": "b57038a894c55c94fa31c5cd6c2f92fd3e883fef2585146e15f056a467e1b1f7",
+      "DirichletMonomial.lean": "cb9339fee21915de6737293888d15e3ed628e621b9b20ebaea17ea362ee8fd89",
+      "DirichletScalars.lean": "295329ff048b3f1841d77711ad10d3a22434670e076a26b0e7f57818af3c8dc5",
+      "SignedBoundaryAssembly.lean": "041f305589e957139b9a137da2466ab3e7a76f17ab089ac31ef276bc7cf84c94",
+      "DirichletIdentities.lean": "3a9098db91e148e377b23829bbece2e8e1db85740d66b8f4b4eda87bb371c656",
+      "DirichletUniversal.lean": "c21ffc21777c55bf6fde2b5ddc88904e9a43c8dc0e0ed9ccd3c22d3d9afc9b80",
+      "MomentPair.lean": "1b0a256e13b2757d32b601ad3ce61abf74d734965b2f93ce59e780bf14b498f6",
+      "ProjectedOrder4.lean": "80f1be537bd5fac47b52385c68b5d008170298b01933fcb6e433205711c4c76a",
+      "ProjectedOrder6.lean": "fbd303535e9826693d6a63afb2fd31614a9000b54790e70aecb3c4be8ac9b2fc",
+      "AllSignedCertificates.lean": "4ea8d924ee5837e6cc4e38b1c26462cc3c405d558997560a88a7917cf345afe5",
+      "Audit.lean": "1463235baaafc02f690138d33fcbd581c0aaa64718cb3a8cf84f651d79718c8a",
+      "LICENSE-Jones.txt": "8d464f723696204001f7ef63b6146ffc544aa6837aa74c53f6f9c53d8a18b0f0",
+      "replay.sh": "f8926f4defdbbb9e452f8fb9fdd2c5da83f9ec345c625db208c5e736e59b121c"
+    }
+  },
+  "whole_rigidity_verifier": {
+    "latest_protected_commit": "dbda32fdea149de14295e0e7460dc37ae9b02b64",
+    "run": 47526988006
+  },
+  "standalone": {
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": "ba8b6fd5bae39b79ef670ffc3fe73dca9b1fbcbe641eb1a4fbbd3131930eaba5",
+    "source_bytes": 48128,
+    "audit_stdin": "import VerifiedSignedCoefficients\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.positiveBoundary\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.negativeBoundary\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.quarticCoefficient\n#print axioms EuclideanMidpointRigidity.Jet.DirichletTables.sixthCoefficient\n",
+    "build": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "-o",
+        "VerifiedSignedCoefficients.olean",
+        "VerifiedSignedCoefficients.lean"
+      ],
+      "returncode": 0,
+      "seconds": 119.624,
+      "stdout": "",
+      "stderr": ""
+    },
+    "olean": {
+      "bytes": 2230072,
+      "sha256": "2a69ed66bb03fd1833c5650d8f75d98b0d19cd7982b000bb6463a819eaa4f1a2"
+    },
+    "fresh_import": {
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "--stdin"
+      ],
+      "returncode": 0,
+      "seconds": 1.231,
+      "stdout": "'EuclideanMidpointRigidity.Jet.DirichletTables.positiveBoundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.negativeBoundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.quarticCoefficient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.sixthCoefficient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    "axioms": {
+      "EuclideanMidpointRigidity.Jet.DirichletTables.positiveBoundary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EuclideanMidpointRigidity.Jet.DirichletTables.negativeBoundary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EuclideanMidpointRigidity.Jet.DirichletTables.quarticCoefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EuclideanMidpointRigidity.Jet.DirichletTables.sixthCoefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "passed": true
+  }
+}
