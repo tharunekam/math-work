@@ -19,7 +19,7 @@ def V : Set ℕ := (fun a : ℕ => 2*a) '' U
 def shifts : Set ℕ := Set.range (fun k : ℕ => 4^k)
 def S : Set ℕ := U ∪ pairSums V shifts
 
-private theorem peel {a : ℕ} (h : Thin a) : Thin (a/4) ∧ a%4 < 2 := by
+theorem thin_quarter {a : ℕ} (h : Thin a) : Thin (a/4) ∧ a%4 < 2 := by
   cases h with
   | zero => exact ⟨Thin.zero, by decide⟩
   | @digit n hn r hr =>
@@ -42,10 +42,10 @@ private theorem unique_digits (n : ℕ) : ∀ {a b c d : ℕ},
     intro a b c d ha hb hc hd hab hcd
     by_cases hz : n = 0
     · omega
-    obtain ⟨ha', ha0⟩ := peel ha
-    obtain ⟨hb', hb0⟩ := peel hb
-    obtain ⟨hc', hc0⟩ := peel hc
-    obtain ⟨hd', hd0⟩ := peel hd
+    obtain ⟨ha', ha0⟩ := thin_quarter ha
+    obtain ⟨hb', hb0⟩ := thin_quarter hb
+    obtain ⟨hc', hc0⟩ := thin_quarter hc
+    obtain ⟨hd', hd0⟩ := thin_quarter hd
     have h₁ : a/4 + 2*(b/4) = n/4 := by omega
     have h₂ : c/4 + 2*(d/4) = n/4 := by omega
     obtain ⟨he,hf⟩ := ih (n/4) (by omega) ha' hb' hc' hd' h₁ h₂
