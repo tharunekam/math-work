@@ -3,7 +3,7 @@
   "branch": "research/math-fleet/w103",
   "problem_id": "Erdos552.erdos_552.parts.ii",
   "problem_url": "https://lefttosolve.com/p/Erdos552.erdos_552.parts.ii",
-  "updated_at": "2026-12-05T10:20:53.956Z",
+  "updated_at": "2026-12-05T10:29:35.115666+00:00",
   "status": "IN_PROGRESS",
   "run_id": "resonance-queue-20261205",
   "claim": {
@@ -16,7 +16,7 @@
     "commit": "7b4397f41171f49064c077d9520f765ac1411695",
     "path": "research/math-fleet/workers/w18/runs/20261204-erdos552/PROGRESS.md"
   },
-  "target": "For every real c > 0, infinitely many n satisfy R(C4,K1,n) ≤ n + sqrt(n) − c.",
+  "target": "For every real c > 0, infinitely many n satisfy R(C4,K1,n) \u2264 n + sqrt(n) \u2212 c.",
   "verification": {
     "root_accepted": false,
     "root_submitted": false,
@@ -44,7 +44,7 @@
   "filing_scope": "Both linked PRs address the integer-to-real bridge R3.H1. The remaining integer-core assertion R3.H2 and the root are open.",
   "remaining": "Verify the assembled regular-factor candidate against the exact official target. The missing-order hypothesis and the original prize problem remain open.",
   "result_path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103",
-  "research_result": "For every fixed C and all sufficiently large N, a C4-free graph of order N and minimum degree d ≥ sqrt(N) − C contains a spanning even regular subgraph of degree at least d−2. Together with the previous all-orders equivalence, the remaining question is whether there exists one fixed loss c for which every sufficiently large N supports a C4-free regular graph at degree 2*floor((floor(sqrt(N))−c−1)/2).",
+  "research_result": "For every fixed C and all sufficiently large N, a C4-free graph of order N and minimum degree d \u2265 sqrt(N) \u2212 C contains a spanning even regular subgraph of degree at least d\u22122. Together with the previous all-orders equivalence, the remaining question is whether there exists one fixed loss c for which every sufficiently large N supports a C4-free regular graph at degree 2*floor((floor(sqrt(N))\u2212c\u22121)/2).",
   "checked_sources": [
     "KernelSupport.lean",
     "AllOrders.lean",
@@ -70,7 +70,7 @@
     "signed_submission": "bccd97847958dd9ee57586ea"
   },
   "current_research": {
-    "component_threshold": "For N ≤ (d+c)^2 and d>45c+240, the neighborhood inequality for component unions and independent representatives implies 2·components ≤ deleted vertices whenever at least two components survive.",
+    "component_threshold": "For N \u2264 (d+c)^2 and d>45c+240, the neighborhood inequality for component unions and independent representatives implies 2\u00b7components \u2264 deleted vertices whenever at least two components survive.",
     "new_verified_files": [
       "CutIncidence.lean",
       "ExpansionThreshold.lean",
@@ -86,8 +86,8 @@
     "official_reduction_proofs": "The official checker accepted main on the exact registered parent H2. The two new hypotheses and the original prize problem remain open.",
     "factor_candidate": {
       "path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/official/proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
-      "sha256": "b8c981e99a611b97938c941b71aa5403029e417773b495292b457e3419135c1d",
-      "bytes": 192416,
+      "sha256": "e4c118342d881e1adfeabab902ef015d3a860edce7480ab0259ccdd301d19711",
+      "bytes": 192452,
       "modules": 40,
       "pure_kernel_receipt": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/full-factor-kernel-receipt.json",
       "local_official_lint": "passed",
@@ -96,7 +96,8 @@
       "original_prize_proved": false,
       "official_run": "https://github.com/tharunekam/math-work/actions/runs/47504527274",
       "module_diagnostics": "https://github.com/tharunekam/math-work/actions/runs/47503098100",
-      "status": "Repaired GraphFactorLocal, GraphTutte and GraphIncidence after the pinned module build. All 40 modules reassembled and exact-target lint passed. Awaiting the official kernel checker."
+      "status": "The official isolated build identified an additional port type error in GraphOriginalCuts. Both congruences now specify the port type. The 40-module submission passes exact-target static lint. The new kernel build is pending.",
+      "previous_official_run": "https://github.com/tharunekam/math-work/actions/runs/47504527274"
     },
     "regular_order_support": "cleanup:support-4881ff21603049107b8c9241b0fe8b8139ce2faeeb8ada6ecc88f97c512e1b78",
     "missing_order_constraints": {

@@ -99,9 +99,9 @@ theorem cuts (spare f : V → Nat) (vs : Enumeration V) (ps : Enumeration (Port 
   let x := ∑ v ∈ T,(G.neighborFinset v ∩ S).card
   let r := ∑ v ∈ T,(G.neighborFinset v \ S).card
   have edges : num ps.elems (fun p => kind g live (g.atPort p)=.t ∧ kind g live (g.atPort (g.opposite p))=.s) = x :=
-    (numCongr _ _ _ (fun p => and_congr (hT p.val.1).symm (hS p.val.2).symm)).trans (crossing_count G ps S T)
+    (numCongr ps.elems _ _ (fun (p : Port G) => and_congr (hT p.val.1).symm (hS p.val.2).symm)).trans (crossing_count G ps S T)
   have degree : num ps.elems (fun p => kind g live (g.atPort p)=.t) = ∑ v ∈ T, G.degree v :=
-    (numCongr _ _ _ (fun p => (hT p.val.1).symm)).trans (total_ports G ps T)
+    (numCongr ps.elems _ _ (fun (p : Port G) => (hT p.val.1).symm)).trans (total_ports G ps T)
   have split : r+x = ∑ v ∈ T, G.degree v := by
     dsimp [r,x]
     rw [← Finset.sum_add_distrib]
