@@ -35,6 +35,8 @@ def SparseMatchingCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Pr
       ∀ a ∈ P, Disjoint a D → ∀ b ∈ P, Disjoint b D → a ≠ b → Disjoint a b) ∨
     (P.card = n ∧ ∀ D ∈ H, ∃ e ∈ P, Disjoint e D))
 
+/-- A matching can use one common color, or Hall supplies representatives when the
+full pair family has no common heavy transversal. Both yield the original graph equality. -/
 theorem sparse_matching_chromaticNumber {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n)
     (covered : SparseMatchingCovered C) : C.graph.chromaticNumber = n := by
   classical

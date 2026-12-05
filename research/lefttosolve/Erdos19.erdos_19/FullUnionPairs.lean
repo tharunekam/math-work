@@ -22,7 +22,7 @@ theorem color_full_union_pairs {n : ℕ} (P H : Finset (Finset (Fin n)))
   · obtain ⟨g, listed, proper⟩ :=
       total_listed_of_sdr P H c (distinct_pair_colors_of_hall P H c hall)
     exact assemble_listed_pairs P H c pair large inj g listed proper
-  push_neg at hall
+  push Not at hall
   obtain ⟨F, sub, deficit⟩ := hall
   have size := card_le_card sub
   have almost : ¬ F.card + 2 ≤ n := fun few =>
