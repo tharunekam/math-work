@@ -1,0 +1,153 @@
+name: Grade coordinate ranks, independent distance graphs and polynomial horizontal motions on Windows
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-native-coordinate-proof.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_windows_geometry.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HorizontalRuler.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReciprocalSampling.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/IndependentDistanceClique.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TwoAnchorAlgebraic.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/GeneratedSubfieldRank.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircumcenterFieldLinear.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircumcenterPeeling.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PopularCenterBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircumcenterChordDeterminant.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PopularCircumcenters.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircumcenterReconstruction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircumcenterField.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircumcenterTranscendence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SubfieldCenters.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DistanceFieldGenerators.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DistanceSpectrumDimension.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DistanceAlgebraicDimension.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IndependentCoordinateBound.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterArc.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HullDiameterIncidence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterChart.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/RefinedFiber.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/DiameterCountBase.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/EndpointChart.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/DiameterCount.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DiameterDegree.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircumcenterConcentration.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/OneRareConcentration.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/OneRareTranscendence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/UniquePlanarDistances.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/HorizontalPerturbation.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/HorizontalPerturbationBounds.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-native-coordinate-proof
+  cancel-in-progress: false
+jobs:
+  lean:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Preserve Lean source bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - name: Check out the exact canonical problem
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9bd5deaa1b9f7a8b20c6b68933cc1d5aa8db45a2
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Load the pinned portable dependencies
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $packet = "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Unexpected Lean version" }
+          python "$packet/checks/check_windows_geometry.py" cache $packet ../results/pure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Grade nine independent arithmetic and geometry modules
+        id: pure
+        continue-on-error: true
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $packet = "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          lake.exe env python "$packet/checks/check_windows_geometry.py" pure $packet ../results/pure
+          exit $LASTEXITCODE
+      - name: Compile the exact canonical statement and each physical declaration
+        id: physical
+        continue-on-error: true
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $packet = "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          $canonical = "../upstream/statements/erdos-132.lean"
+          $blob = (git hash-object $canonical).Trim()
+          if ($blob -ne "dbd51d6176978b2a6a89be618e5deb0843295f57") { throw "Wrong canonical statement" }
+          New-Item -ItemType Directory -Force "../results" | Out-Null
+          @(git -C ../evidence rev-parse HEAD; git -C ../upstream rev-parse HEAD; git rev-parse HEAD; lean.exe --version) | Set-Content ../results/source-and-kernel.txt
+          lake.exe exe cache get Mathlib
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force OMAStatements | Out-Null
+          Copy-Item $canonical OMAStatements/S_erdos_132.lean
+          lake.exe env lean.exe -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          lake.exe env python "$packet/checks/check_windows_geometry.py" physical $packet ../results/physical
+          exit $LASTEXITCODE
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-native-coordinate-kernel
+          path: results/
+          if-no-files-found: warn
+      - name: Require successful independent and physical grades
+        if: always()
+        shell: pwsh
+        run: |
+          if ("${{ steps.pure.outcome }}" -ne "success" -or "${{ steps.physical.outcome }}" -ne "success") { exit 1 }
