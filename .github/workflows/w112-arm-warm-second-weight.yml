@@ -46,7 +46,7 @@ jobs:
             /reductions/mo-364725.R2.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 7e1d255a5cc3d7e7a5d470ec7070cf0c32f3535c
+          ref: 0466c48a36de94f5dc53beb25ce71f8a154567e7
           path: fenced
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -149,7 +149,7 @@ jobs:
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               if m=="SingleChamberExchange":
-                  assert git("fenced","rev-parse","HEAD")=="7e1d255a5cc3d7e7a5d470ec7070cf0c32f3535c"
+                  assert git("fenced","rev-parse","HEAD")=="0466c48a36de94f5dc53beb25ce71f8a154567e7"
                   stage("fenced","research/math-fleet/support/mo364725-single-chamber-exchange/SingleChamberExchange.lean",m)
               else:
                   stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
