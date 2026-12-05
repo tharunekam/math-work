@@ -1,0 +1,42 @@
+name: Authenticate the seven published W140 and W246 geometry receipt bindings
+on:
+  push:
+    branches: [research/math-fleet/w126]
+    paths:
+      - '.github/workflows/w126-signed-geometry.yml'
+      - 'research/math-fleet/workers/w126/delivery/signed-geometry/**'
+permissions:
+  contents: write
+jobs:
+  authenticate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w126
+      - name: Verify the signed source manifest and read individual landing states
+        run: python3 research/math-fleet/workers/w126/delivery/signed-geometry/authenticate.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: seven-authenticated-geometry-receipts
+          path: evidence-out/
+      - name: Preserve the exact signed observations on the audit branch
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w126
+          dest=research/math-fleet/workers/w126/verification/signed-geometry/${{ github.run_id }}
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for a in 1 2 3; do
+            git fetch --depth=1 origin "refs/heads/$branch"
+            git checkout --detach FETCH_HEAD
+            mkdir -p "$dest"
+            cp -R evidence-out/. "$dest/"
+            git add "$dest"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Erdos107: retain seven signed publication records and their cryptographic source bindings'
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+          done
+          exit 1
