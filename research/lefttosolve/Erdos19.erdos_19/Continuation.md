@@ -95,3 +95,13 @@ one common transversal. The newest code also treats a matching given one palette
 color and the case of exactly n pairs without a common heavy transversal. The
 checked n−1 theorem and its complete kernel log are in the receipt linked above.
 If an archived receipt predates a helper, verify that helper at its own commit.
+
+The final [generation 2 receipt](receipts/47477825820/receipt.json) covers all 90
+modules and 767 declaration audits at source `e3af0d6a8b80e1e127347646f46c007a1faaa904`.
+The graph equality for n pairs with no common heavy transversal, the matching
+criterion, both sharp finite examples, the three-blocker equality cover, the
+rectangle saturation theorem, and its four-cycle coloring helper are kernel-verified.
+For each one, the raw build and axiom log is in the receipt directory. The remaining
+work is the exact graph theorem outside the recorded criteria, starting with the
+unassembled one- and two-transversal branches for n pairs. The operations ledger
+and the live site board determine lease ownership for the next research run.
