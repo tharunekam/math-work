@@ -93,6 +93,7 @@ theorem four_edge_triangle (reg : ∀ v, G.degree v = 4)
   have parity := H.sum_degrees_eq_twice_card_edges
   omega
 
+omit [DecidableRel G.Adj] in
 /-- Identify the third vertex of a triangle containing two specified vertices. -/
 private theorem four_third_vertex {s : Finset (Fin n)} (hs : G.IsNClique 3 s)
     {a b : Fin n} (hab : a ≠ b) (ha : a ∈ s) (hb : b ∈ s) :
@@ -146,7 +147,7 @@ theorem four_necessary {n : ℕ} (h : HasOrder 4 n) : n = 0 ∨ 15 ≤ n := by
   right
   by_contra! small
   obtain ⟨G, reg, free⟩ := h
-  letI : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
   have lower := W18Counting.min_degree_moore_bound G free 4 (fun w => Nat.le_of_eq (reg w).symm)
   have thirteen : 13 ≤ n := by simpa using lower
   have triangles := (four_locally_linear G (fun w => reg w) free (by omega)).card_edgeFinset
