@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-05T06:46:15.791964+00:00",
+  "updated_at": "2026-12-05T06:56:45Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "1bc0eec4c0c6a6f6218e1c68bdb83f166a466446",
@@ -2028,15 +2028,111 @@
         ],
         "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47489996909.json",
         "run": 47489996909
+      },
+      "full_prime_characteristic_domain_transfer": {
+        "source_commit": "2df9cf7e465cc0f7b1f8ba18f1eacceac040cbad",
+        "source_sha256": "451e0c4b6a3239a496d176db229e70501e64381167f0275ea7eed404e20ee976",
+        "compiler_exit_code": 0,
+        "error_count": 0,
+        "receipt_sha256": "4ad6e7561b47371100c2eeb4dbda45662b8add0506f1b1bafb84f48db9950b60",
+        "axiom_reports": [
+          {
+            "declaration": "ProfiniteDomain.PointBounds.geometric_affine_point_threshold",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "ProfiniteDomain.PrimeEndgame.prime_characteristic_domain_transfer",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "run": 47490064760,
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47490064760.json"
+      },
+      "uniform_incidence_error_across_characteristics": {
+        "source_commit": "4f99f5b0a15a508fa31e73f1b83af1aad54ac161",
+        "source_sha256": "38b2df94c694cf0dd4a601be5194d684a07f517cca2d200137444382fb8daca5",
+        "compiler_exit_code": 0,
+        "error_count": 0,
+        "receipt_sha256": "43cfd51f8fcf5d2ca1f5a3c131e119e8b0927f60e4a6bf3a43afe6654423572b",
+        "axiom_reports": [
+          {
+            "declaration": "ProfiniteDomain.PointBounds.sqrt_error_uniform",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "ProfiniteDomain.PointBounds.uniform_monic_incidence_sqrt_error",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "run": 47490641785,
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47490641785.json"
+      },
+      "specialization_on_number_ring_open": {
+        "source_commit": "29187ecb2c6e02301e5ef44712512d7e00aa87ad",
+        "source_sha256": "31c97177306445c8c00b11462d56a7a721c7b25589c02f8d54d67b770b7113a1",
+        "compiler_exit_code": 0,
+        "error_count": 0,
+        "receipt_sha256": "d7ef0f0aa9fd1d01db9fb25ff69c8b2528cb3ffa9a57e3311c66d288dc4ec535",
+        "axiom_reports": [
+          {
+            "declaration": "ProfiniteDomain.ArithmeticSpecialization.preserve_nonzero_localized_coefficient",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "ProfiniteDomain.ArithmeticSpecialization.preserve_nonzero_localized_polynomial",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "run": 47491092877,
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47491092877.json"
+      },
+      "common_principal_open_arbitrary_base": {
+        "source_commit": "0e9f20f317310dcde70b87ed77bcb434e0802c55",
+        "source_sha256": "ec76dc567142c0e1b6e3e11b0051f575e1613ce6ef9beba2d929639c48bac873",
+        "compiler_exit_code": 0,
+        "error_count": 0,
+        "receipt_sha256": "093bd810de790e4fdfb86b98dab71acb3e512522341bf2f28020f0cb4e751dd6",
+        "axiom_reports": [
+          {
+            "declaration": "ProfiniteDomain.Spreading.common_principal_open_of_same_fraction_field",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "run": 47490775169,
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47490775169.json"
       }
     },
     "pending_integrations": {
-      "positive_characteristic": {
-        "run": 47490064760,
-        "request_commit": "2df9cf7e465cc0f7b1f8ba18f1eacceac040cbad"
-      },
       "characteristic_zero": "Number-field case under integration; higher-dimensional mass comparison requires the integral model and lower-dimensional boundaries."
     }
   },
-  "next_action": "Read the full prime-characteristic modular result, complete the number-field-source check, construct arithmetic models in higher dimension, transfer the verified mass through nonempty opens and carry out official single-file checking only when the unrestricted theorem is proved."
+  "next_action": "Finish the characteristic-zero branch using arithmetic models over localized rings of integers, quantitative estimates and negligible boundaries. Positive characteristic is proved in all dimensions. Audit single-file size and exact-target acceptance before submitting upstream."
 }
