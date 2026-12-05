@@ -191,7 +191,8 @@ theorem avoidsOdd_of_check {d : Nat} {points omitted : List Nat}
   intro p hp hodd
   by_cases small : p < d+2
   · have pass := checked.2 p (List.mem_range.mpr small)
-    simp only [if_pos ⟨hp, hodd⟩, Bool.and_eq_true, List.all_eq_true,
+    have valid : 1 < p ∧ p % 2 = 1 := ⟨hp, hodd⟩
+    simp only [if_pos valid, Bool.and_eq_true, List.all_eq_true,
       decide_eq_true_eq, bne_iff_ne] at pass
     exact ⟨⟨_, pass.1⟩, pass.2⟩
   · have large : d+1 < p := by omega
@@ -246,7 +247,7 @@ private theorem embed_walk {gap x : Nat} {xs : List Nat} {f : Nat → Nat}
 private theorem rotate_cancel {p : Nat} (pos : 0 < p) (a c : Nat) :
     ((a + (p - c%p)) + c) % p = a % p := by
   have neutral : ((p-c%p) + c) % p = 0 := by
-    rw [← Nat.add_mod_mod (p-c%p) c p, Nat.sub_add_cancel (Nat.mod_lt c pos).le, Nat.mod_self]
+    rw [← Nat.add_mod_mod (p-c%p) c p, Nat.sub_add_cancel (Nat.le_of_lt (Nat.mod_lt c pos)), Nat.mod_self]
   rw [Nat.add_assoc, Nat.add_mod a _ p, neutral, Nat.add_zero, Nat.mod_mod]
 
 private theorem offset_cancel {a b c p : Nat} (pos : 0 < p)
