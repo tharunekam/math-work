@@ -1,0 +1,4 @@
+function infiniteDirections(R){let mat=[[1,0,0,1]],dst=[0],id=new Map([['1,0,0,1',0]]),seen=[];function canon(g){if(g[0]<0||g[0]===0&&(g[1]<0||g[1]===0&&g[2]<0))return g.map(x=>-x);return g;}for(let i=0;i<mat.length;i++){let [a,b,c,d]=mat[i],h=dst[i];if(h>R)break;let mask=0;for(let [j,y] of [[0,[b,-a,d,-c]],[1,[a,a+b,c,c+d]],[2,[a,b-a,c,d-c]]]){let z=canon(y),key=z.join();let v=id.get(key);if(v===undefined){v=mat.length;mat.push(z);dst.push(h+1);id.set(key,v);}if(dst[v]===h-1)mask+=1<<j;}if(!seen[h])seen[h]=Array(8).fill(0);seen[h][mask]++;}return seen;}
+const R=Number(process.argv[2]||17),f=[0,1];for(let i=2;i<=R+4;i++)f.push(f[i-1]+f[i-2]);
+for(const [d,a] of infiniteDirections(R).entries()){if(d<3)continue;const expected=[0,2*f[d-1],f[d+1],f[d-2],f[d+1],f[d-2],0,0];if(a.join()!==expected.join())throw Error('mask census at '+d);}
+console.log('Exact projective integral marked predecessor census through radius '+R);
