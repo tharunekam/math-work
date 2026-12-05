@@ -97,7 +97,12 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
         if dense - separated:
             targets.extend(['W51DenseResetPhysical','W51DensePeriods','W51DenseOnline','W51DenseSharp'])
     if 'gate-language' in groups:
-        targets.extend(['W51PhaseGrowth','W51PhysicalComplexity'])
+        gate={Path(p).stem for p in changed if '/candidate/gate-language/' in p and p.endswith('.lean')}
+        recognition={'W51PhaseRecognition','W51SpatialDecode'}
+        if gate & recognition:
+            targets.append('W51SpatialDecode')
+        if gate - recognition:
+            targets.extend(['W51PhaseGrowth','W51PhysicalComplexity'])
     if not targets:
         targets=['W51DenseResetPhysical','W51DensePeriods','W51PhaseGrowth','W51SevenCatalogue']
 else:
@@ -133,4 +138,11 @@ if 'W51BlackSeparated' in seen:
         print(replay.stderr.decode(),file=sys.stderr)
         raise SystemExit(replay.returncode)
     (out/'black-separated.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
+if 'W51SpatialDecode' in seen:
+    replay=subprocess.run([sys.executable,str(base/'check_recognition.py'),'--verify',str(base)],capture_output=True)
+    (out/'recognition.stderr').write_bytes(replay.stderr)
+    if replay.returncode:
+        print(replay.stderr.decode(),file=sys.stderr)
+        raise SystemExit(replay.returncode)
+    (out/'recognition.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
 raise SystemExit(0 if receipt['passed'] else 1)
