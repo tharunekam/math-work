@@ -13,7 +13,9 @@ import zipfile
 
 packet, archived, output = map(lambda x: Path(x).resolve(), sys.argv[1:4])
 name = sys.argv[4]
-assert name in ("EightRed", "SevenRed", "SixRed")
+spec_file = packet/"kernel-input.json"
+spec = json.loads(spec_file.read_bytes()) if spec_file.is_file() else None
+assert name == spec["name"] if spec else name in ("EightRed", "SevenRed", "SixRed")
 source = packet.parents[3]
 generator = packet/"generate_strengthening.py"
 reduction = source/"spectrum"/"reductions"/"lean"
@@ -45,13 +47,17 @@ def checked(work, names):
 checked(engine,["SignedReplay","SignedOriginal"])
 subprocess.run([sys.executable,str(generator),str(packet),name,str(modules)],check=True)
 manifest=(modules/"source-manifest.json").read_bytes()
-expected=json.loads((packet/"strengthening-manifests.json").read_bytes())[name]
-assert sha(manifest)==expected["sha256"]
 data=json.loads(manifest)
-assert data["source_sha256"]==expected["ordinal_sha256"]
+if spec is None:
+    expected=json.loads((packet/"strengthening-manifests.json").read_bytes())[name]
+    assert sha(manifest)==expected["sha256"] and data["source_sha256"]==expected["ordinal_sha256"]
+else:
+    assert data["id"] == name and data["source_sha256"] == spec["ordinal_sha256"]
+    assert data["guard"] == spec["guard"] and data["independently_checked_nodes"] == spec["nodes"]
+    assert data["independently_checked_conflicts"] == spec["conflicts"]
 ordered=data["modules"]
 checkpoints=[]
-prefix="research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/edge-order/positive-167/kernel"
+prefix="research/math-fleet/workers/w117/ap-only-eight/"+packet.relative_to(source).as_posix()+"/kernel"
 for first in range(0,len(ordered),24):
     batch=ordered[first:first+24]
     checked(modules,batch)
@@ -74,6 +80,9 @@ for first in range(0,len(ordered),24):
 top=ordered[-1]
 final=json.loads((modules/(top+".json")).read_bytes())
 assert "'W117ExactGuard"+name+".red_excluded' depends on axioms:" in final["stdout"]
+if spec:
+    for theorem in spec["additional_axiom_reports"]:
+        assert "'W117ExactGuard"+name+"."+theorem+"' depends on axioms:" in final["stdout"]
 found=[t.strip() for group in re.findall(r"depends on axioms: \[([^\]]+)\]",final["stdout"]) for t in group.split(",")]
 assert found and set(found)<={"propext","Quot.sound","Classical.choice"}
 result={"scope":"This signed all-red exclusion follows from the exact original counterexampleCNF for every assignment.",

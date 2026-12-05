@@ -1,0 +1,64 @@
+namespace W117ExactGuardAffineSeven
+
+theorem red_excluded (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ reds, f x = true) : False :=
+  original f hf hr (by simp [blues])
+
+private theorem included1118 : reds.all (fun x => decide (x ∈ ([261,248,262,214,242,225,227,181] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1118 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([261,248,262,214,242,225,227,181] : List Nat), f x = true)
+    (_hb : ∀ x ∈ ([229,232,238,241,247,250,253,259,256,211,233,237,239,243,240,245,236] : List Nat), f x = false) : False := by
+  apply red_excluded f hf
+  intro x hx
+  exact hr x (of_decide_eq_true (List.all_eq_true.mp included1118 x hx))
+
+private theorem included1119 : reds.all (fun x => decide (x ∈ ([261,248,262,214,242,225,227,171] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1119 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([261,248,262,214,242,225,227,171] : List Nat), f x = true)
+    (_hb : ∀ x ∈ ([229,232,238,241,247,250,253,259,256,211,233,237,239,243,240,245,236,181] : List Nat), f x = false) : False := by
+  apply red_excluded f hf
+  intro x hx
+  exact hr x (of_decide_eq_true (List.all_eq_true.mp included1119 x hx))
+
+private theorem included1138 : reds.all (fun x => decide (x ∈ ([261,248,262,214,242,225,227,196] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1138 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([261,248,262,214,242,225,227,196] : List Nat), f x = true)
+    (_hb : ∀ x ∈ ([229,232,238,241,247,250,253,259,256,211,233,237,239,243,240,245,236,181,171,191] : List Nat), f x = false) : False := by
+  apply red_excluded f hf
+  intro x hx
+  exact hr x (of_decide_eq_true (List.all_eq_true.mp included1138 x hx))
+
+private theorem included1139 : reds.all (fun x => decide (x ∈ ([261,248,262,214,242,225,227,216] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1139 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([261,248,262,214,242,225,227,216] : List Nat), f x = true)
+    (_hb : ∀ x ∈ ([229,232,238,241,247,250,253,259,256,211,233,237,239,243,240,245,236,181,171,191,196] : List Nat), f x = false) : False := by
+  apply red_excluded f hf
+  intro x hx
+  exact hr x (of_decide_eq_true (List.all_eq_true.mp included1139 x hx))
+
+private theorem included1140 : reds.all (fun x => decide (x ∈ ([261,248,262,214,242,225,227,221] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1140 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([261,248,262,214,242,225,227,221] : List Nat), f x = true)
+    (_hb : ∀ x ∈ ([229,232,238,241,247,250,253,259,256,211,233,237,239,243,240,245,236,181,171,191,196,216] : List Nat), f x = false) : False := by
+  apply red_excluded f hf
+  intro x hx
+  exact hr x (of_decide_eq_true (List.all_eq_true.mp included1140 x hx))
+
+end W117ExactGuardAffineSeven
+
+#print axioms W117ExactGuardAffineSeven.red_excluded
+#print axioms W117ExactGuardAffineSeven.historical1118
+#print axioms W117ExactGuardAffineSeven.historical1119
+#print axioms W117ExactGuardAffineSeven.historical1138
+#print axioms W117ExactGuardAffineSeven.historical1139
+#print axioms W117ExactGuardAffineSeven.historical1140
