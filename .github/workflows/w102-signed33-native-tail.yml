@@ -1,0 +1,60 @@
+name: W102 signed-33 native tail census
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/hosted-tail/requests/first-census.json
+permissions:
+  contents: write
+concurrency:
+  group: w102-marked-33-exclusive-native-tail
+  cancel-in-progress: false
+jobs:
+  census:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[W102 D33 native] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SCIENCE_SHA: e6caffdfd8b60ce42fff3268052a427457d0049e
+      REQUEST_SHA: c8b38c57e288b108142156829b055f1857d42e8629dea1b70ebe9bdb4cd6bc50
+      TAIL: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/hosted-tail
+      NODE_OPTIONS: --max-old-space-size=768 --max-semi-space-size=4
+      OMP_NUM_THREADS: '1'
+      UV_THREADPOOL_SIZE: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Check out the signed worker request
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: operation
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/hosted-tail/requests
+      - name: Check out immutable geometry and verifiers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: science
+          ref: e6caffdfd8b60ce42fff3268052a427457d0049e
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/native-pair-census/pencil-41
+      - name: Check exact scope and scientific code syntax
+        run: |
+          set -euo pipefail
+          test "$(git -C science rev-parse HEAD)" = "$SCIENCE_SHA"
+          test "$(git -C operation rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "$REQUEST_SHA  operation/$TAIL/requests/first-census.json" | sha256sum -c -
+          echo "9e002920c74a43cb5c76a11263f6fb2f559a57ca58c62d259c06c3a6a9902659  science/$TAIL/coordinate.py" | sha256sum -c -
+          python3 -m py_compile "science/$TAIL/coordinate.py"
+          cd "science/$TAIL"
+          node --check screen-tail.mjs
+          node --check ../search-case.mjs
+          node --check ../verify-continuation.mjs
+      - name: Check the released roots and preserve physical results
+        working-directory: operation
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 "$GITHUB_WORKSPACE/science/$TAIL/coordinate.py" "$GITHUB_WORKSPACE/science" "$RUNNER_TEMP/w102-signed33-native"
