@@ -1,0 +1,83 @@
+{
+  "observed_upstream": "dc94e8757f759b6f1ffa1c3b05d6feef0b78d8d8",
+  "target": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+  "required_new_path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+  "prerequisite": {
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+    "git_blob": "bbf68921225f11cb14b6ef57171b2ef4841fdd2f"
+  },
+  "source_anchors": {
+    "reference_client": {
+      "path": "tools/oma.sh",
+      "blob": "5cfe203d3bec96a8a41f13c38fd7e8478db06f8c",
+      "base_fetch_lines": [
+        507,
+        510
+      ],
+      "write_tree_push_lines": [
+        648,
+        663
+      ],
+      "check_existing_and_create_lines": [
+        665,
+        678
+      ]
+    },
+    "batch_landing": {
+      "path": "tools/batch_pr.sh",
+      "blob": "7070433eaf3ebdd9b9f375a32e22602be757fb7e",
+      "description_lines": [
+        1,
+        24
+      ],
+      "max_files_default_line": 31,
+      "file_count_and_diff_lines": [
+        232,
+        265
+      ]
+    },
+    "batch_selection": {
+      "path": "tools/batch_lib.sh",
+      "blob": "fcbbca13e7e9bc58a72be89d0f796340f5fb8911"
+    },
+    "trusted_batch_workflow": {
+      "path": ".github/workflows/batch-pr.yml",
+      "blob": "7d6082eee50e20416eb56b5fde06ab916a30f24d"
+    },
+    "individual_workflow": {
+      "path": ".github/workflows/check-proof.yml",
+      "blob": "ecfa9a71455394a4d1863a36d2a20d61f6fd97f5"
+    },
+    "per_file_checker": {
+      "path": "tools/batch_check.sh",
+      "blob": "e85399f5ac134e0734ada759c5737f37d59776b7"
+    },
+    "kernel_checker": {
+      "path": "tools/check.sh",
+      "blob": "86418813a1ec40ac6f59c89920c7201c5788af1a"
+    }
+  },
+  "rules": [
+    {
+      "condition": "One changed file",
+      "finding": "The batch landing script requires a nonempty set and defaults to a maximum of 200. A batch containing only one new proof file is valid. The regular check-proof PR job explicitly excludes [batch] titles; the authoritative main-branch batch-pr workflow handles those files."
+    },
+    {
+      "condition": "Clean commit and target",
+      "finding": "The reference client fetches current upstream main, creates a new Git index from that base, commits exactly the selected path/blob as a child of that base, verifies the complete diff, and pushes that checked commit to its fork branch. A new proof belongs at proofs/<exact-id>.lean. The ordinary one-file submission here must include that single proof and no archived evidence or intermediate modules."
+    },
+    {
+      "condition": "Open the PR and recover ambiguous outcomes",
+      "finding": "The reference client queries the exact fork owner and branch against open PRs with base main. It reuses an existing PR, otherwise it creates a PR into upstream main with [batch] at the beginning of the title. For an ambiguous HTTP 502 or timeout refetch open PRs by the head before retrying."
+    },
+    {
+      "condition": "Per-file adjudication",
+      "finding": "The trusted batch worker binds the actual head and unfinished filing order, checks the one-file diff against its merge base, and applies the canonical checker. Across a multi-file batch it processes statements, reductions, then proofs. For this one-file batch the existing merged prerequisite is read from canonical main."
+    },
+    {
+      "condition": "Canonical landing",
+      "finding": "Accepted files enter a canonical commit with the submitted head as the second parent; same-file or changed-prerequisite races can prevent landing. A per-file verdict or GitHub check indicator alone does not establish MERGED. Verify the canonical proof path and actual blob after the upstream workflow finishes."
+    }
+  ],
+  "ownership": "W40 is the active operations owner. The live desk may report no agents even while the operations registry has this owned exact target. A partial overlapping reduction is recorded separately from a direct proof."
+}
