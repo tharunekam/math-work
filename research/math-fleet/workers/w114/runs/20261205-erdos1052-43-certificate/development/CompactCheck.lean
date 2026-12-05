@@ -14,16 +14,16 @@ structure LocalPrices where
 abbrev Child := ℕ × ℕ × List ℕ
 abbrev Policy (σ : Type) := State → ℕ → σ → LocalPrices × σ
 
-def checkChildren {σ : Type} (check : Child → σ → Bool × σ) : List Child → σ → Bool × σ
+def checkChildren {α σ : Type} (check : α → σ → Bool × σ) : List α → σ → Bool × σ
   | [], cursor => (true, cursor)
   | child :: rest, cursor =>
     match check child cursor with
     | (false, next) => (false, next)
     | (true, next) => checkChildren check rest next
 
-private theorem checkChildren_sound {σ : Type} {check : Child → σ → Bool × σ}
-    {P : Child → Prop} (sound : ∀ child cursor, (check child cursor).1 = true → P child)
-    (children : List Child) (cursor : σ) (ok : (checkChildren check children cursor).1 = true) :
+theorem checkChildren_sound {α σ : Type} {check : α → σ → Bool × σ}
+    {P : α → Prop} (sound : ∀ child cursor, (check child cursor).1 = true → P child)
+    (children : List α) (cursor : σ) (ok : (checkChildren check children cursor).1 = true) :
     ∀ c ∈ children, P c := by
   induction children generalizing cursor with
   | nil => simp
