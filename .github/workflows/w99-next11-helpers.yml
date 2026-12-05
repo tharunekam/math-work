@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
+          fetch-depth: 2
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w99
@@ -79,11 +80,22 @@ jobs:
           OMA_FC="$GITHUB_WORKSPACE/formal" bash tools/check.sh "proofs/$id.lean" "$RUNNER_TEMP/setup-verdict.json"
           jq -e '.verdict=="accepted"' "$RUNNER_TEMP/setup-verdict.json"
       - name: Check the source modules and retain each compiler result
+        env:
+          BEFORE: ${{ github.event.before }}
         working-directory: formal
         run: |
           set -euo pipefail
           worker="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w99"
-          lake env python3 "$worker/verification/check_helpers.py" "$worker/next11" "$GITHUB_WORKSPACE/results"
+          args=()
+          if [[ -n "$BEFORE" && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
+            evidence="$GITHUB_WORKSPACE/evidence"
+            if ! git -C "$evidence" cat-file -e "$BEFORE^{commit}"; then
+              git -C "$evidence" fetch --depth=1 origin "$BEFORE"
+            fi
+            git -C "$evidence" diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'research/math-fleet/workers/w99/next11/*.lean' | sed 's|.*/||' > "$RUNNER_TEMP/changed-helpers"
+            args+=("$RUNNER_TEMP/changed-helpers")
+          fi
+          lake env python3 "$worker/verification/check_helpers.py" "$worker/next11" "$GITHUB_WORKSPACE/results" "${args[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
