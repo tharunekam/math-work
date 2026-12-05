@@ -16,7 +16,8 @@ private theorem repeated_digit_diff (b : Fin 10) (w : ℕ) :
   | succ w ih =>
     rw [List.replicate_succ,readEdges,ih]
     have hh : (List.replicate w b).headD b=b := by cases w <;> simp [List.replicate_succ]
-    simp [hh,edgeDifference]
+    rw [hh]
+    simp [edgeDifference]
 
 private theorem force_leading (F s : ℕ → ℕ) (A B C i d q : ℕ)
     (hq : 0<q) (s0 : s 0=0) (s1 : s 1=1) (s2 : s 2=q+1)
