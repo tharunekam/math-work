@@ -23,7 +23,7 @@ jobs:
       MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
       SOURCE_DIR: research/math-fleet/workers/w253/lean
       MODULES_JSON: |
-        [{"name":"HomogeneousSlots","sha256":"4e73d3011a4cdd6698865f60a4677c495ec13b6c3a35a2765a268441cb8b7a7c","declarations":["Erickson.Homogeneous.Mode.mem_support","Erickson.Homogeneous.Mode.card_support","Erickson.Homogeneous.pair_tokens","Erickson.Homogeneous.palette_card"]}]
+        [{"name":"HomogeneousSlots","sha256":"ff7e026a471c982d53d63a67e8ad7d023b1798d440d6c0fe43c8d9083310ca59","declarations":["Erickson.Homogeneous.Mode.mem_support","Erickson.Homogeneous.Mode.card_support","Erickson.Homogeneous.pair_tokens","Erickson.Homogeneous.palette_card"]},{"name":"HomogeneousRealized","sha256":"276b81e3050f6c3c34184fa0091edf0f23e7dc29dcfd7ce5a2a0930afd90215e","declarations":["Erickson.Homogeneous.pattern_symm","Erickson.Homogeneous.raw_realized","Erickson.Homogeneous.rendered_mem","Erickson.Homogeneous.edge_symm","Erickson.Homogeneous.exact_palette","Erickson.Homogeneous.actual_palette_card"]},{"name":"HomogeneousCases","sha256":"544ea30b4409cce68de8c502f50aef5a62ae91635dc572bb06b4b590bf33d848","declarations":["Erickson.Homogeneous.homogeneous","Erickson.Homogeneous.case_11_6","Erickson.Homogeneous.case_12_6","Erickson.Homogeneous.case_13_7","Erickson.Homogeneous.case_14_8","Erickson.Homogeneous.case_20_10","Erickson.Homogeneous.case_22_11","Erickson.Homogeneous.case_23_12","Erickson.Homogeneous.case_24_12","Erickson.Homogeneous.case_35_18","Erickson.Homogeneous.case_48_24","Erickson.Homogeneous.case_60_30","Erickson.Homogeneous.case_61_31","Erickson.Homogeneous.case_74_38","Erickson.Homogeneous.case_109_55","Erickson.Homogeneous.case_110_56","Erickson.Homogeneous.case_168_84","Erickson.Homogeneous.case_180_90","Erickson.Homogeneous.case_181_91","Erickson.Homogeneous.case_420_210"]}]
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
@@ -41,6 +41,18 @@ jobs:
           path: formal
           persist-credentials: false
 
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 537ea1a3e423375a3ed295f35fcbedb8759e3049
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+
       - name: Check sources and install the pinned Lean and Mathlib
         shell: bash
         run: |
@@ -48,6 +60,8 @@ jobs:
           mkdir -p results
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL_COMMIT"
+          test "$(git -C canonical rev-parse HEAD)" = 537ea1a3e423375a3ed295f35fcbedb8759e3049
+          test "$(git -C canonical hash-object reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean)" = 32cb1c706f3a56bff32507b37aed4762defc0199
           printf '%s' "$MODULES_JSON" > results/modules.json
           jq -er '.[] | "\(.sha256)  \(.name).lean"' results/modules.json > results/source-sha256.txt
           (cd "evidence/$SOURCE_DIR" && sha256sum --strict --check "$GITHUB_WORKSPACE/results/source-sha256.txt")
@@ -109,6 +123,20 @@ jobs:
                   raise SystemExit(f"{log.name}: Lean exited {run.returncode}")
               return run.stdout.decode()
 
+          canonical_inputs = [
+              ("statements/opg-exact-colorings-of-graphs.lean","OMAStatements/S_opg_exact_colorings_of_graphs"),
+              ("reductions/opg-exact-colorings-of-graphs.R2.lean","OMAReductions/R_opg_exact_colorings_of_graphs_R2"),
+              ("reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean","OMAReductions/R_opg_exact_colorings_of_graphs_R2_H1_R1"),
+          ]
+          receipt["upstream_commit"] = "537ea1a3e423375a3ed295f35fcbedb8759e3049"
+          receipt["canonical_inputs"] = []
+          for filename, module in canonical_inputs:
+              target = work / (module + ".lean")
+              target.parent.mkdir(parents=True, exist_ok=True)
+              raw = (root / "canonical" / filename).read_bytes()
+              target.write_bytes(raw)
+              lean(["-o", str(target.with_suffix(".olean")), str(target)], out / (target.stem + ".compile.log"))
+              receipt["canonical_inputs"].append({"path":filename,"sha256":hashlib.sha256(raw).hexdigest()})
           failed_modules = []
           compiled = []
           for spec in json.loads(env["MODULES_JSON"]):

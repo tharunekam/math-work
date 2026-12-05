@@ -38,7 +38,7 @@ theorem Mode.mem_support {A : Type*} [DecidableEq A] (m : Mode) (s : Finset A) (
   | shared =>
     by_cases hs : s.Nonempty
     · obtain ⟨w, hw⟩ := hs
-      simp only [Mode.support, Mode.paint, if_pos ⟨w, hw⟩, Finset.mem_singleton,
+      simp only [Mode.support, Mode.paint, if_pos (show s.Nonempty from ⟨w, hw⟩), Finset.mem_singleton,
         Option.some.injEq]
       constructor
       · rintro rfl
@@ -53,7 +53,9 @@ theorem Mode.card_support {A : Type*} [DecidableEq A] (m : Mode) (s : Finset A) 
     (m.support s).card = m.count s.card := by
   cases m with
   | off => simp [Mode.support, Mode.count]
-  | unique => simp [Mode.support, Mode.count, Finset.card_image_of_injective _ Option.some_injective]
+  | unique =>
+    change (s.image some).card = s.card
+    exact Finset.card_image_of_injective _ (fun _ _ e => Option.some.inj e)
   | shared =>
     by_cases hs : s.Nonempty
     · simp [Mode.support, Mode.count, hs, Finset.card_pos.mpr hs]
