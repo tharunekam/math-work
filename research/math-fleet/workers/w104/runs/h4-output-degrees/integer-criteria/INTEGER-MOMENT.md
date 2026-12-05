@@ -18,8 +18,12 @@ For any $z\in B$ whose residue is nonzero, the residue of $z^N$ is one. Starting
 
 Inputs pair as $x,x+1$, so every fibre has even size. The integer moment is nonnegative and vanishes exactly for fibre sizes 0, 2 or 4. For $q\ge4$ it is at most $q(q-2)(q-4)<q^3$, by summing over inputs. For $q=2$ it is zero. The computed residue is consequently the exact integer.
 
+For even $n$ and an eligible unit exponent, the restriction to the four-element subfield is the identity or squaring. All four subfield inputs give output one, so the catalogue’s uniformity-four test is equivalent to $R=0$. More generally, using $M=2^L$ and $E=N2^L$ computes the indicated moment modulo $2^L$ for any $L\ge1$. Any nonzero residue already excludes the exponent.
+
 ## Evaluation
 
 The final congruence uses only ordinary integer coefficient arithmetic. A binary coefficient lift of $D$ can be read from the submasks of $d$. Positive monomial exponents reduce by $u\mapsto1+((u-1)\bmod N)$. The exponent $E=(2^n-1)2^{3n}$ has at most $4n$ bits. The accompanying pure Python verifier performs repeated squaring and obtains bivariate convolutions by ordinary packed-integer multiplication; it independently enumerates binary field fibres in degrees 2 through 7.
 
 The ring $B$ and its polynomial occur only in the proof. The arithmetic cost of the displayed method still grows with $q$; the congruence supplies an alternative number-theoretic target for the unresolved global classification.
+
+The companion Lean theorem `A401119.PowerFilter.distinguishes` verifies the repeated-squaring step for arbitrary commutative rings. The finite-ring construction and coefficient-sum identity are proved above.
