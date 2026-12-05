@@ -1,6 +1,6 @@
 # A primitive quartic construction for a 2q+2-site empty arc
 
-For every sufficiently large prime power q there is a q-mark integer Sidon set in [1,(q−1)²−4]. Equivalently, a quadratic Bose ruler of modulus q²−1 has a translate with at least 2q+2 consecutive empty sites. The result concerns full-cardinality crops of these finite-field rulers. The full two-sided estimate in Erdős 30 remains open.
+For every sufficiently large prime power q there is a q-mark integer Sidon set in [1,(q−1)²−4]. We prove this by finding a translate of a quadratic Bose ruler of modulus q²−1 with at least 2q+2 consecutive empty sites. The result concerns full-cardinality crops of these finite-field rulers. The full two-sided estimate in Erdős 30 remains open.
 
 ## From a shorter gap to three forced interior points
 
@@ -40,6 +40,6 @@ Möbius inversion now bounds the count of s with primitive image below by
 
 ## Finite checks
 
-The accompanying script computes in actual fields and enumerates every trace/norm pair on the quartic outside G=0 for the listed prime powers. For every primitive such pair it directly checks all three determinant identities at the prescribed exponents, constructs the q exponents of the affine line, and checks their maximum empty arc. The output describes the base field encoding. If no generator survives on this quartic, the script searches the full quadratic family. For q=4 the best such arc has length 7, below 2q+2. For q=7,8,9 the quartic has no permitted generator; their unrestricted best arcs have lengths 19,25,32. These finite exceptions to a method are consistent with the sufficiently-large assertion.
+The accompanying script computes in actual fields and enumerates every trace/norm pair on the quartic outside G=0 for the listed prime powers. For every primitive such pair it directly checks all three determinant identities at the prescribed exponents, constructs the q exponents of the affine line, and checks their maximum empty arc. The verifier specifies the base-field encoding used in the output. If no generator survives on this quartic, the script searches the full quadratic family. For q=4 the best such arc has length 7, below 2q+2. For q=7,8,9 the quartic has no permitted generator; their unrestricted best arcs have lengths 19,25,32. These finite exceptions to a method are consistent with the sufficiently-large assertion.
 
 The short-gap input uses the existing quadratic Bose construction and the polynomial gap observation credited in grid-sharpness.md. The newly derived quartic, arithmetic sieve, and finite computations are mathematical research on the prize problem; the geometric argument in this file has not been compiled in Lean.
