@@ -1,0 +1,12 @@
+Through 100,000,000 every input from 136932 has at least four different prime summands, every input from 850942 has at least six, and every input from 33064392 has at least seven. The immediate preceding inputs hit the stated endpoints (three, five and six respectively). Five and six alone have one distinct prime; only 7,8,11 have two. The file records all histogram bucket sizes and extrema, for both parities and both conventions. No extrapolation beyond the interval.
+
+Native source revision b58cd1421aa136bd09d12204d59138dd214a9f8e. Exact command ./block_census 100000000 > 100000000.txt, exit 0. Output SHA256 and compiler:
+b072839bbf1ef8ca808ba3ad3435107c13b6c1861c8a31432e81aca8a1a20297  100000000-block.txt
+g++ (Debian 14.2.0-19) 14.2.0
+
+Prior 20-million result 12291cc5aa02a45433d94770b0a504d4974e77c6 independently matched every bucket: python3 verify.py 20000000.txt, exit 0, stdout: Independent shifted-array census agrees for every bucket through 20000000.
+
+CENSUS 100000000 1 0 312 1650395318
+CENSUS 100000000 1 1 325 1721323154
+CENSUS 100000000 0 0 306 1626009638
+CENSUS 100000000 0 1 318 1693879119
