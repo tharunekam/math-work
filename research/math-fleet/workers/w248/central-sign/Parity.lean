@@ -50,6 +50,7 @@ theorem colour_product {n : ℕ} (h : 2 ∣ n) (w : List (SL(2, ZMod n)))
   induction w with
   | nil =>
     rw [List.prod_nil, map_one]
+    change colour 1 = 0
     decide
   | cons a rest ih =>
     have hr := ih (fun x hx => hw x (List.mem_cons_of_mem _ hx))
