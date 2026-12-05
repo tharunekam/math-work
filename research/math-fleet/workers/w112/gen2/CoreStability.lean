@@ -54,4 +54,32 @@ theorem exact_core {m p : ℕ} {M : Family m} {K : Face m} (stop : Stopping M)
   have compare := Finset.card_le_card inc
   omega
 
+/-- After removing coordinates shared by all faces, the number of live
+vertices is at most the number of physical members of a stopping family. -/
+theorem vertices_le_members {m p : ℕ} {M : Family m} (stop : Stopping M)
+    (degrees : ∀s∈M,s.card=p) (room : 0<m-p)
+    (omitted : ∀u : Fin m,∃s∈M,u∉s) : m≤M.card := by
+  classical
+  have rows (u : Fin m) : (M.filter (fun t => u∉t)).card=
+      ∑ t∈M,if u∉t then 1 else 0 := by
+    rw [Finset.card_eq_sum_ones,Finset.sum_filter]
+  have cols (t : Face m) : (∑ u : Fin m,if u∉t then 1 else 0)=tᶜ.card := by
+    have cf : tᶜ=Finset.univ.filter (fun u => u∉t) := by ext x;simp
+    rw [cf,Finset.card_eq_sum_ones,Finset.sum_filter]
+  have count (u : Fin m) : m-p≤(M.filter (fun t => u∉t)).card := by
+    obtain ⟨s,hs,off⟩ := omitted u
+    exact many_omitting stop hs (degrees s hs) off
+  have budget := Finset.sum_le_sum (s:=Finset.univ) (fun u _ => count u)
+  have balance : (∑ u : Fin m,(M.filter (fun t => u∉t)).card)=M.card*(m-p) := calc
+    _ = ∑ u : Fin m,∑ t∈M,if u∉t then 1 else 0 :=
+      Finset.sum_congr rfl (fun u _ => rows u)
+    _ = ∑ t∈M,∑ u : Fin m,if u∉t then 1 else 0 := Finset.sum_comm
+    _ = ∑ _t∈M,m-p := Finset.sum_congr rfl (fun t ht => by
+      rw [cols,Finset.card_compl,Fintype.card_fin,degrees t ht])
+    _ = _ := by simp
+  rw [balance] at budget
+  have bound : m*(m-p) ≤ M.card*(m-p) := by simpa using budget
+  by_contra! small
+  exact (not_lt_of_ge bound) (Nat.mul_lt_mul_of_pos_right small room)
+
 end W112.CoreStability
