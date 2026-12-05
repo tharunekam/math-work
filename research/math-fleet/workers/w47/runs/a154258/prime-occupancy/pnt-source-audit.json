@@ -1,0 +1,113 @@
+{
+  "project": "AlexKontorovich/PrimeNumberTheoremAnd",
+  "commit": "55270df807213fc3584523d09e0311d7dc073ff5",
+  "official_build": {
+    "run": 35989911633,
+    "job": 107601262409,
+    "conclusion": "success",
+    "started_at": "2026-09-24T10:54:17Z",
+    "completed_at": "2026-09-24T12:51:11Z"
+  },
+  "local_source_import_closure": [
+    {
+      "path": "PrimeNumberTheoremAnd/Consequences.lean",
+      "git": "2d9e5b2240193c17ad5fac6d6768951c8b6d497a",
+      "imports": [
+        "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+        "PrimeNumberTheoremAnd/Defs.lean",
+        "PrimeNumberTheoremAnd/Wiener.lean"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "git": "1fa2d2b6a88a2b891dc7674914e8e3fa7d19472c",
+      "imports": [],
+      "candidates": []
+    },
+    {
+      "path": "PrimeNumberTheoremAnd/Defs.lean",
+      "git": "d7c9a7d60360e00cf02934003a45da58387010a3",
+      "imports": [
+        "PrimeNumberTheoremAnd/Fourier.lean"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "PrimeNumberTheoremAnd/Wiener.lean",
+      "git": "85103d1d03348c392cb0bdb9dff64adcf1ef3f51",
+      "imports": [
+        "PrimeNumberTheoremAnd/Mathlib/Analysis/Asymptotics/Asymptotics.lean",
+        "PrimeNumberTheoremAnd/Fourier.lean",
+        "PrimeNumberTheoremAnd/SmoothExistence.lean"
+      ],
+      "candidates": [
+        [
+          327,
+          "    ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ (eVariationOn ψ Set.univ).toReal / (2 * π * ‖u‖) := by sorry"
+        ],
+        [
+          347,
+          "    ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ (eVariationOn (deriv ψ) Set.univ).toReal / (2 * π * ‖u‖) ^ 2 := by sorry"
+        ]
+      ]
+    },
+    {
+      "path": "PrimeNumberTheoremAnd/Fourier.lean",
+      "git": "06a1cb76243a6956b1e2bc83e2e282748889ce43",
+      "imports": [
+        "PrimeNumberTheoremAnd/Sobolev.lean"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "PrimeNumberTheoremAnd/Mathlib/Analysis/Asymptotics/Asymptotics.lean",
+      "git": "dc51688f7332e0caf3bd4d1b50c1d0052d304103",
+      "imports": [],
+      "candidates": []
+    },
+    {
+      "path": "PrimeNumberTheoremAnd/SmoothExistence.lean",
+      "git": "b33edf879b1117ae0912512529051f0ba77b7d9e",
+      "imports": [
+        "PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "PrimeNumberTheoremAnd/Sobolev.lean",
+      "git": "1f98bcbccc7ba3b9c9ee02ec95404731085368f9",
+      "imports": [],
+      "candidates": []
+    },
+    {
+      "path": "PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean",
+      "git": "13d3575b14d663481b15e0099f75c42739668f40",
+      "imports": [],
+      "candidates": []
+    }
+  ],
+  "declarations": {
+    "prelim_decay_2": {
+      "reference_lines": [
+        325
+      ]
+    },
+    "prelim_decay_3": {
+      "reference_lines": [
+        344,
+        376
+      ]
+    },
+    "decay_alt": {
+      "reference_lines": [
+        360
+      ]
+    },
+    "WeakPNT_AP": {
+      "declaration": 4025,
+      "use_in_chebyshev_asymptotic_pnt": 2455
+    }
+  },
+  "certification": "This source inspection documents the two unrelated alternate Fourier-decay estimates. Acceptance of the AP theorem requires the separate pinned Lean #print axioms run."
+}

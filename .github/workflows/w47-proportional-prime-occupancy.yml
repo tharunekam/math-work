@@ -10,6 +10,8 @@ on:
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/PrimeAPWindow.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/SeedWindow.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/ExactSeedOccupancy.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/StrongSeeds.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/StrongSeedOccupancy.lean
 permissions:
   contents: read
 jobs:
@@ -38,7 +40,38 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
-          lake exe cache get
+          lake exe cache get \
+            Mathlib.Algebra.Notation.Support \
+            Mathlib.Algebra.Order.Floor.Defs \
+            Mathlib.Algebra.Order.Floor.Ring \
+            Mathlib.Algebra.Order.Floor.Semiring \
+            Mathlib.Analysis.Asymptotics.AsymptoticEquivalent \
+            Mathlib.Analysis.Asymptotics.Lemmas \
+            Mathlib.Analysis.Calculus.Deriv.Support \
+            Mathlib.Analysis.Convolution \
+            Mathlib.Analysis.Distribution.SchwartzSpace.Deriv \
+            Mathlib.Analysis.Fourier.FourierTransformDeriv \
+            Mathlib.Analysis.Fourier.RiemannLebesgueLemma \
+            Mathlib.Analysis.Normed.Group.Tannery \
+            Mathlib.Analysis.SpecialFunctions.Log.Basic \
+            Mathlib.Analysis.SpecialFunctions.Pow.Continuity \
+            Mathlib.Analysis.SumIntegralComparisons \
+            Mathlib.Data.Nat.Fib.Basic \
+            Mathlib.Geometry.Manifold.PartitionOfUnity \
+            Mathlib.MeasureTheory.Integral.IntegralEqImproper \
+            Mathlib.NumberTheory.Chebyshev \
+            Mathlib.NumberTheory.Harmonic.Bounds \
+            Mathlib.NumberTheory.LSeries.PrimesInAP \
+            Mathlib.NumberTheory.MulChar.Lemmas \
+            Mathlib.Order.Filter.ZeroAndBoundedAtFilter \
+            Mathlib.Tactic.Bound \
+            Mathlib.Tactic.FieldSimp \
+            Mathlib.Tactic.Linarith \
+            Mathlib.Tactic.NormNum \
+            Mathlib.Tactic.Ring \
+            Mathlib.Topology.ContinuousMap.Bounded.Basic \
+            Mathlib.Topology.EMetricSpace.BoundedVariation \
+            Mathlib.Topology.Order.Compact
           lake build PrimeNumberTheoremAnd.Consequences
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Check kernel dependency axioms and prime occupancy
@@ -49,7 +82,7 @@ jobs:
           out=$(mktemp -d)
           printf 'source=%s\npnt=%s\nmathlib=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD)" "$(git -C .lake/packages/mathlib rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
           lake env lean --version | tee -a "$GITHUB_STEP_SUMMARY"
-          for name in APSource ResidueData OccupancyWeights PrimeAPWindow SeedWindow ExactSeedOccupancy; do
+          for name in APSource ResidueData StrongSeeds OccupancyWeights PrimeAPWindow SeedWindow ExactSeedOccupancy StrongSeedOccupancy; do
             cp "$d/$name.lean" "$out/$name.lean"
             printf 'module=%s git_blob=%s\n' "$name" "$(git hash-object "$out/$name.lean")" | tee -a "$GITHUB_STEP_SUMMARY"
             if grep -Ew 'sorry|admit|axiom|native_decide' "$out/$name.lean"; then exit 1; fi
