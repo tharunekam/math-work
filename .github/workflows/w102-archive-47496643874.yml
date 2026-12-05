@@ -1,0 +1,172 @@
+name: Preserve W102 audit 47496643874
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths: [.github/workflows/w102-archive-47496643874.yml]
+permissions: {}
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    env:
+      WORKER: research/math-fleet/w102
+      SOURCE: 53766b217471639d8ef717c4756d7ee6701f7a35
+      UPSTREAM: dd6ddf0a43d7f68e563e0c11941fe4f291a36b96
+      EXPECTED_ZIP: 838603d8be638570cf8c09b8a3beb4e979ff142e43795140ea237f0eb8088544
+      ARTIFACT_ID: '15924136980'
+      VERIFY_RUN: '47496643874'
+      VERIFY_JOB: '145601152601'
+      STATE: research/math-fleet/workers/w102/STATE.json
+      TARGET: research/lefttosolve/mo-460505/w102/receipts/run-47496643874
+    steps:
+      - name: Check out this worker revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Download the accepted kernel archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = tharunekam/math-work
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$VERIFY_JOB" > "$RUNNER_TEMP/kernel-job.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/kernel-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/artifact.zip"
+          echo "$EXPECTED_ZIP  $RUNNER_TEMP/artifact.zip" | sha256sum -c -
+          git fetch --no-tags --depth=1 origin "$SOURCE"
+      - name: Recheck every archived input and kernel result
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess, zipfile
+          from pathlib import Path
+          e = os.environ
+          tmp = Path(e['RUNNER_TEMP'])
+          archive = tmp / 'artifact.zip'
+          target = Path(e['TARGET'])
+          manifest = json.loads((target / 'kernel-job-receipt.json').read_bytes())
+          artifact = json.loads((tmp / 'kernel-artifact.json').read_bytes())
+          job = json.loads((tmp / 'kernel-job.json').read_bytes())
+          run = int(e['VERIFY_RUN'])
+          source = e['SOURCE']
+          assert job['run_id'] == run and job['id'] == int(e['VERIFY_JOB'])
+          assert job['conclusion'] == 'success' and job['status'] == 'completed'
+          assert artifact['id'] == int(e['ARTIFACT_ID']) and artifact['workflow_run']['id'] == run
+          assert artifact['workflow_run']['head_sha'] == source == manifest['source_commit']
+          assert artifact['digest'] == 'sha256:' + e['EXPECTED_ZIP']
+          assert artifact['size_in_bytes'] == archive.stat().st_size == 25237
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == e['EXPECTED_ZIP']
+          raw = tmp / 'kernel-raw'
+          raw.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              for entry in z.infolist():
+                  path = Path(entry.filename)
+                  assert path.name == entry.filename and path.name not in ('.','..') and not entry.is_dir()
+                  assert entry.file_size < 5_000_000
+                  dest = raw / path
+                  assert not dest.exists()
+                  dest.write_bytes(z.read(entry))
+          inputs = json.loads((raw / 'inputs.json').read_bytes())
+          assert inputs['GITHUB_SHA'] == source and int(inputs['GITHUB_RUN_ID']) == run
+          assert inputs['GITHUB_RUN_ATTEMPT'] == '1' and inputs['UPSTREAM'] == e['UPSTREAM']
+          for key, expected in [('FORMAL',manifest['formal_conjectures']),('MATHLIB',manifest['mathlib']),('LEAN_COMMIT',manifest['lean_commit'])]:
+              assert inputs[key] == expected
+          assert manifest['lean_commit'] in (raw / 'lean-version.txt').read_text()
+          sources = dict(inputs['source_sha256'])
+          assert sources.pop('canonical/statements/mo-460505.lean') == 'a580179a75ee3fca61dba6557a78ebb4b63a2fa7986c0e20ac59f3ade7556a67'
+          modules = manifest['research_modules']
+          assert len(sources) == len(modules) == 35
+          assert {Path(path).stem for path in sources} == set(modules)
+          for path, digest in sources.items():
+              data = subprocess.check_output(['git','show',source+':'+path])
+              assert hashlib.sha256(data).hexdigest() == digest, path
+          checks = [line.split('\t') for line in (raw/'exits.tsv').read_text().splitlines()]
+          assert all(len(row)==2 and row[1]=='0' for row in checks)
+          expected = {manifest['official_statement_module'], 'audit', *modules}
+          assert {row[0] for row in checks} == expected and len(checks) == len(expected)
+          for module in expected - {'audit'}:
+              assert (raw / (Path(module).name+'.log')).is_file()
+          for file in ('commands.txt','Audit.lean','declarations.txt','audit.jsonl','axioms.json'):
+              assert (raw / file).is_file()
+          declarations = (raw/'declarations.txt').read_text().splitlines()
+          assert len(declarations) == len(set(declarations)) == 356
+          observed = {}
+          for line in (raw / 'audit.jsonl').read_text().splitlines():
+              item = json.loads(line)
+              assert item['severity'] != 'error'
+              match = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", item['data'].strip())
+              if match:
+                  name, ax = match.groups()
+                  assert name not in observed
+                  observed[name] = sorted(s.strip() for s in (ax or '').split(',') if s.strip())
+          assert observed == json.loads((raw/'axioms.json').read_bytes())
+          assert set(declarations) == set(observed)
+          allowed = {'propext','Quot.sound','Classical.choice'}
+          assert all(set(v) <= allowed for v in observed.values())
+          assert sum(not a for a in observed.values()) == 125
+          for name in ['ClosedPencil.trace_eq_line','ClosedPencil.pencil_embedding','ClosedRestriction.image_hull','ClosedRestriction.witness_of_triangle_exterior','CardinalWitness.lobachevsky_of_large_planes','CardinalWitness.witness_of_cardinalities','CardinalWitness.existence_iff_uniform_sizes']:
+              assert set(observed['OMA.S_mo_460505.'+name]) == allowed
+          print(f'Verified {len(modules)} research modules, {len(observed)} declarations and {len(list(raw.iterdir()))} raw files.')
+          PY
+      - name: Append exact bytes to the latest W102 branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          ref="refs/heads/$WORKER"
+          for attempt in $(seq 1 12); do
+            git fetch --no-tags origin "$ref"
+            base=$(git rev-parse FETCH_HEAD)
+            git reset --hard "$base"
+            python3 - <<'PY'
+          from pathlib import Path
+          import json, os, re
+          e = os.environ
+          tmp, dest, sp = Path(e['RUNNER_TEMP']), Path(e['TARGET']), Path(e['STATE'])
+          manifest = json.loads((dest / 'kernel-job-receipt.json').read_bytes())
+          assert manifest['source_commit']==e['SOURCE'] and manifest['artifact']['sha256']==e['EXPECTED_ZIP']
+          for src in [tmp / 'artifact.zip', *sorted((tmp / 'kernel-raw').iterdir())]:
+              dst = dest / src.name
+              data = src.read_bytes()
+              if dst.exists():
+                  assert dst.read_bytes() == data, f'Conflicting recorded bytes: {dst}'
+              else:
+                  dst.write_bytes(data)
+          state = json.loads(sp.read_bytes())
+          original = json.loads(sp.read_bytes())
+          url = manifest['workflow_url']
+          last = state.get('last_full_audit',{})
+          old_run = re.fullmatch(r'https://github\.com/tharunekam/math-work/actions/runs/(\d+)', last.get('url',''))
+          assert old_run, 'Unknown audit format; preserving newer state requires review'
+          if int(old_run[1]) <= int(e['VERIFY_RUN']):
+              state['last_full_audit'] = dict(commit=e['SOURCE'],url=url,modules=len(manifest['research_modules']),declarations=356,no_axioms=125,artifact_sha256=e['EXPECTED_ZIP'],path=e['TARGET']+'/')
+          pending = state.get('verification_in_progress',{})
+          if pending.get('source_revision') == e['SOURCE'] and pending.get('run_url') == url:
+              del state['verification_in_progress']
+          assert {k for k in set(original) | set(state) if state.get(k) != original.get(k)} <= {'last_full_audit','verification_in_progress'}
+          if state != original:
+              sp.write_text(json.dumps(state,indent=2)+'\n')
+          PY
+            git add -- "$TARGET" "$STATE"
+            if git diff --cached --quiet; then echo "Receipt already present on $base"; exit 0; fi
+            git commit -m 'mo-460505: archive the verified 35-module kernel run and update passing audit; one root sorry'
+            test "$(git rev-parse HEAD^)" = "$base"
+            if git push origin "HEAD:$ref"; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
+  check_construction_verifier:
+    needs: preserve
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 890ef47865c87f41ab19fbacf38ab3d71b38dd0f
+          persist-credentials: false
+      - name: Exercise the independent Node CLI
+        run: node research/lefttosolve/mo-460505/w102/constructions/verify-sample-227-tree.mjs
