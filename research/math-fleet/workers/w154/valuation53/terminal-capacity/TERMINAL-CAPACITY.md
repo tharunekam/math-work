@@ -1,6 +1,6 @@
 # A lower bound on the largest odd prime in the repeated-53 branch
 
-Suppose that n is unitary perfect and that 53 is its unique repeated odd prime. Write e = v₅₃(n), a = v₂(n), and let P be the largest odd prime divisor. The two residual cases of the proposed Erdős 1052 reduction H4.R3.H2 both give e ≥ 262144. **In either case P > 53³²⁶ > 2¹⁸⁶⁷.** This is a necessary condition on an actual prime factor of n. The extension in [SUPPLIER-REACHABILITY.md](SUPPLIER-REACHABILITY.md) strengthens the conclusion to P ≥ 2²⁰⁴⁰. The uniform upper bound on a remains open.
+Suppose that n is unitary perfect and that 53 is its unique repeated odd prime. Write e = v₅₃(n), a = v₂(n), and let P be the largest odd prime divisor. The two residual cases of the proposed Erdős 1052 reduction H4.R3.H2 both give e ≥ 262144. **In either case P > 53³²⁶ > 2¹⁸⁶⁷.** This is a necessary condition on an actual prime factor of n. The extension in [SUPPLIER-REACHABILITY.md](SUPPLIER-REACHABILITY.md) strengthens the conclusion to P ≥ 2²⁰⁴⁰. [CORE-SUPPLIER-BOUND.md](CORE-SUPPLIER-BOUND.md) gives P > 2²⁰⁴⁸ for the entire stated 4,096-divisible region when a ≡ 2 (mod 4). The uniform upper bound on a remains open.
 
 ## A finite inequality
 
