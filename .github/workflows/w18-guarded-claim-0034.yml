@@ -1,7 +1,7 @@
-name: W18 guarded continuation generation 9
+name: W18 guarded continuation generation 10
 on:
   push:
-    branches: [research/w18-guarded-claim-20261205t0034z]
+    branches: [research/w18-guarded-claim-20261205t0054z]
 permissions:
   contents: write
 jobs:
@@ -17,8 +17,8 @@ jobs:
           import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, urllib.request
           repo = "tharunekam/math-work"
           key = "lefttosolve:Erdos552.erdos_552.parts.ii"
-          run = "w18-continuation-20261205t0034z"
-          checkpoint = "88dc0b4c88707f4eb0c2252011352c2d36823289"
+          run = "w18-continuation-20261205t0054z"
+          checkpoint = "7b4397f41171f49064c077d9520f765ac1411695"
           planner_pin = "acdedcfaec0464c2a40ba8b1d800e79e29f2e8bf"
           path = "research/agent-operations/CONTROL.json"
           root = pathlib.Path.cwd()
@@ -64,21 +64,21 @@ jobs:
               b=read("research/math-fleet/CONTROL.json",legacy,"legacy.json")
               before=json.loads((root/"ops.json").read_bytes())
               old=before["tasks"][key]
-              if old["generation"]!=8 or (old["expires_at"] is not None and dt.datetime.fromisoformat(old["expires_at"]) > dt.datetime.now(dt.UTC)) or old["checkpoint"]["commit"]!=checkpoint or old["phase"]!="work":
-                  raise SystemExit("Generation 8 expired checkpoint fence no longer matches; no write")
+              if old["generation"]!=9 or (old["expires_at"] is not None and dt.datetime.fromisoformat(old["expires_at"]) > dt.datetime.now(dt.UTC)) or old["checkpoint"]["commit"]!=checkpoint or old["phase"]!="work":
+                  raise SystemExit("Generation 9 released checkpoint fence no longer matches; no write")
               action={"op":"claim","track":"lefttosolve","task":"Erdos552.erdos_552.parts.ii","run_id":run,"now":dt.datetime.now(dt.UTC).isoformat()}
               (root/"action.json").write_text(json.dumps(action))
               output=subprocess.check_output([sys.executable,str(root/"agent_claims.py"),"--state",str(root/"ops.json"),"--action",str(root/"action.json"),"--head",ops,"--blob",a,"--legacy-state",str(root/"legacy.json"),"--legacy-head",legacy,"--legacy-blob",b],env=env)
               p=json.loads(output)
               if not p["changed"] or p["status"]!="claim":
                   raise SystemExit("Planner declined: "+p["status"])
-              assert p["task"]==key and p["generation"]==9 and p["run_id"]==run and p["expected_head"]==ops and p["expected_blob"]==a and p["legacy_head"]==legacy
+              assert p["task"]==key and p["generation"]==10 and p["run_id"]==run and p["expected_head"]==ops and p["expected_blob"]==a and p["legacy_head"]==legacy
               raw=p["content"].encode()
               assert blob(raw)==p["new_blob"]
               after=json.loads(raw)
               assert after["revision"]==before["revision"]+1
               new=after["tasks"][key]
-              assert new["generation"]==9 and new["run_id"]==run and new["expires_at"]==p["expires_at"] and new["checkpoint"]==old["checkpoint"]
+              assert new["generation"]==10 and new["run_id"]==run and new["expires_at"]==p["expires_at"] and new["checkpoint"]==old["checkpoint"]
               before.pop("revision"); after.pop("revision")
               before["tasks"].pop(key); after["tasks"].pop(key)
               assert before==after
@@ -90,7 +90,7 @@ jobs:
               assert (root/"checkout"/path).read_bytes()==(root/"ops.json").read_bytes()
               (root/"checkout"/path).write_bytes(raw)
               git("add","--",path)
-              git("commit","-q","-m","Claim exact Erdos552(ii) continuation generation 9 via original planner")
+              git("commit","-q","-m","Claim exact Erdos552(ii) continuation generation 10 via original planner")
               commit=git("rev-parse","HEAD").stdout.strip()
               assert git("rev-parse","HEAD^").stdout.strip()==ops
               if head("math-fleet-control")!=legacy or head("agent-operations")!=ops or head("research/math-fleet/w18")!=checkpoint:
