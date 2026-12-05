@@ -1,0 +1,169 @@
+name: W102 finite-geometry research proofs
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - '**/HullPlane.lean'
+      - '**/ExternalPlane.lean'
+      - '**/Complement.lean'
+      - '**/OrbitHulls.lean'
+      - '**/Order21.lean'
+      - '**/NettoCertificate.lean'
+      - '.github/workflows/*460505*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      UPSTREAM: dd6ddf0a43d7f68e563e0c11941fe4f291a36b96
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - name: Fetch this research commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: research
+      - name: Fetch the registered statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-460505.lean
+            /data/catalog.json
+      - name: Fetch the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind original sources and exact revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p outputs stage/OMAStatements
+          test "$(git -C research rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$UPSTREAM"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r .meta.upstreamCommit canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name=="mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB"
+          cp canonical/statements/mo-460505.lean stage/OMAStatements/S_mo_460505.lean
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, subprocess
+          files = subprocess.check_output(['git','-C','research','ls-files','-z']).decode().split('\0')
+          inputs = {}
+          for name in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate']:
+              paths = [p for p in files if Path(p).name == name + '.lean']
+              own = [p for p in paths if '/w102/' in '/' + p]
+              selected = own or paths
+              if len(selected) != 1:
+                  raise SystemExit(f'{name}: expected one worker source, found {selected}')
+              path, = selected
+              data = subprocess.check_output(['git','-C','research','show','HEAD:' + path])
+              Path(f'stage/{name}.lean').write_bytes(data)
+              inputs[path] = hashlib.sha256(data).hexdigest()
+          inputs['canonical/statements/mo-460505.lean'] = hashlib.sha256(
+              Path('stage/OMAStatements/S_mo_460505.lean').read_bytes()).hexdigest()
+          receipt = {key:os.environ[key] for key in ['GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','UPSTREAM','FORMAL','MATHLIB','LEAN_COMMIT']}
+          receipt['source_sha256'] = inputs
+          Path('outputs/inputs.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt,indent=2))
+          PY
+      - name: Prepare pinned Mathlib
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y elan zstd
+          fi
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../outputs/lean-version.txt
+          test "$(lean --githash)" = "$LEAN_COMMIT"
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile the official statement, original proofs and independent axiom audit
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          stage="$GITHUB_WORKSPACE/stage"
+          out="$GITHUB_WORKSPACE/outputs"
+          export LEAN_PATH="$stage${LEAN_PATH:+:$LEAN_PATH}"
+          any_failed=0
+          for mod in OMAStatements/S_mo_460505 HullPlane ExternalPlane Complement OrbitHulls Order21 NettoCertificate; do
+            log="$out/${mod##*/}.log"
+            printf '%q ' lake env lean -j2 -R "$stage" -o "$stage/$mod.olean" "$stage/$mod.lean" >> "$out/commands.txt"
+            printf '\n' >> "$out/commands.txt"
+            rc=0
+            lake env lean -j2 -R "$stage" -o "$stage/$mod.olean" "$stage/$mod.lean" > "$log" 2>&1 || rc=$?
+            cat "$log"
+            printf '%s\t%d\n' "$mod" "$rc" >> "$out/exits.tsv"
+            if [ "$rc" -ne 0 ]; then any_failed=1; fi
+          done
+          test "$any_failed" -eq 0
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          root=Path(os.environ['GITHUB_WORKSPACE'])
+          groups={
+              'OMA.S_mo_460505.PlaneIntersection':'hull_subset_closed hull_isClosed plane_isClosed planes_eq_of_shared_triple intersection_is_unique_line subset_hull unique_plane_through_line_and_point',
+              'OMA.S_mo_460505.Projection':'transverse_triple externalPlaneEquiv externalPlane_card',
+              'MO460505.Projection':'complementary_triples',
+              'MO460505.PrimeOrbit':'seven eleven nineteen_single nineteen_pairs',
+              'MO460505.Order21':'orderThreeMultipliers cycles capBound differentIntersections sharedTriangle',
+              'NettoCertificate':'symbolic_joins endpoint_norms'}
+          declarations=[f'{ns}.{n}' for ns,names in groups.items() for n in names.split()]
+          audit=''.join(f'import {m}\n' for m in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate'])
+          audit+='\n'+''.join(f'#print axioms _root_.{d}\n' for d in declarations)
+          (root/'stage/Audit.lean').write_text(audit)
+          (root/'outputs/declarations.txt').write_text('\n'.join(declarations)+'\n')
+          (root/'outputs/Audit.lean').write_text(audit)
+          PY
+          printf '%q ' lake env lean -j2 --json -R "$stage" "$stage/Audit.lean" >> "$out/commands.txt"
+          printf '\n' >> "$out/commands.txt"
+          rc=0
+          lake env lean -j2 --json -R "$stage" "$stage/Audit.lean" > "$out/audit.jsonl" || rc=$?
+          cat "$out/audit.jsonl"
+          printf 'audit\t%d\n' "$rc" >> "$out/exits.tsv"
+          test "$rc" -eq 0
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          out=Path(os.environ['GITHUB_WORKSPACE'])/'outputs'
+          expected=set((out/'declarations.txt').read_text().splitlines())
+          allowed={'propext','Classical.choice','Quot.sound'}
+          observed={}
+          for line in (out/'audit.jsonl').read_text().splitlines():
+              entry=json.loads(line)
+              if entry['severity']=='error': raise SystemExit(entry['data'])
+              msg=entry['data'].strip()
+              match=re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",msg)
+              if not match: continue
+              name,axioms=match.groups()
+              ax={s.strip() for s in (axioms or '').split(',') if s.strip()}
+              if ax-allowed: raise SystemExit(f'Unapproved axioms for {name}: {sorted(ax-allowed)}')
+              observed[name]=sorted(ax)
+          if set(observed)!=expected: raise SystemExit(f'Axiom output mismatch: {set(observed)^expected}')
+          (out/'axioms.json').write_text(json.dumps(observed,indent=2)+'\n')
+          PY
+      - name: Retain inputs, command lines, raw compiler output and axiom results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-geometry-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: outputs/
