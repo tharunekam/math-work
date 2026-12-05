@@ -41,27 +41,34 @@ private theorem checkChildren_sound {σ : Type} {check : Child → σ → Bool �
         · exact hc
         · exact ih next ht t hm
 
-def checkPolicy {σ : Type} (cuts : List State) (policy : Policy σ) :
-    ℕ → ℕ → ℕ → List ℕ → ℕ → σ → Bool × σ
+private def arrange (ordered : Bool) (children : List Child) : List Child :=
+  if ordered then children.mergeSort (fun a b => Nat.ble a.1 b.1) else children
+
+private theorem mem_arrange (ordered : Bool) {c : Child} {cs : List Child} (h : c ∈ cs) :
+    c ∈ arrange ordered cs := by
+  cases ordered <;> simpa [arrange] using h
+
+def checkPolicyWith {σ : Type} (ordered : Bool) (cuts : List State) (policy : Policy σ)
+    (atCut : State → σ → σ) : ℕ → ℕ → ℕ → List ℕ → ℕ → σ → Bool × σ
   | 0, _, _, _, _, cursor => (false, cursor)
   | l+1, b, D, xs, prior, cursor =>
-    if (l+1, b, D, xs) ∈ cuts then (true, cursor)
+    if (l+1, b, D, xs) ∈ cuts then (true, atCut (l+1,b,D,xs) cursor)
     else if 6 * xs.prod ≤ D then (true, cursor)
     else
       let (r, next) := policy (l+1,b,D,xs) prior cursor
       if nodeTest b D xs r.cutoff r.horizon r.denominator r.numerators then
         checkChildren (fun child reader =>
-          checkPolicy cuts policy l child.1 child.2.1 child.2.2 r.cutoff reader)
-          (successorList b D xs r.cutoff) next
+          checkPolicyWith ordered cuts policy atCut l child.1 child.2.1 child.2.2 r.cutoff reader)
+          (arrange ordered (successorList b D xs r.cutoff)) next
       else (false, next)
 
-theorem checkPolicy_sound {σ : Type} {cuts : List State}
-    (cutValid : ∀ s ∈ cuts, StateValid s) (policy : Policy σ) :
+theorem checkPolicyWith_sound {σ : Type} (ordered : Bool) {cuts : List State}
+    (cutValid : ∀ s ∈ cuts, StateValid s) (policy : Policy σ) (atCut : State → σ → σ) :
     ∀ l b D xs prior cursor,
-    (checkPolicy cuts policy l b D xs prior cursor).1 = true → Valid l b D xs := by
+    (checkPolicyWith ordered cuts policy atCut l b D xs prior cursor).1 = true → Valid l b D xs := by
   intro l
   induction l with
-  | zero => simp [checkPolicy]
+  | zero => simp [checkPolicyWith]
   | succ l ih =>
     intro b D xs prior cursor ok
     by_cases hc : (l+1,b,D,xs) ∈ cuts
@@ -71,22 +78,39 @@ theorem checkPolicy_sound {σ : Type} {cuts : List State}
     cases hp : policy (l+1,b,D,xs) prior cursor with
     | mk r next =>
       cases hj : nodeTest b D xs r.cutoff r.horizon r.denominator r.numerators with
-      | false => simp [checkPolicy, hc, ht, hp, hj] at ok
+      | false => simp [checkPolicyWith, hc, ht, hp, hj] at ok
       | true =>
-        apply Valid.step hj
-        apply checkChildren_sound
-          (check := fun child reader =>
-            checkPolicy cuts policy l child.1 child.2.1 child.2.2 r.cutoff reader)
-          (cursor := next)
-        · intro child reader yes
-          exact ih _ _ _ _ _ yes
-        · simpa only [checkPolicy, if_neg hc, if_neg ht, hp, hj, Bool.true_eq, if_true] using ok
+        let check := fun (child : Child) (reader : σ) =>
+          checkPolicyWith ordered cuts policy atCut l child.1 child.2.1 child.2.2 r.cutoff reader
+        have pass : (checkChildren check (arrange ordered (successorList b D xs r.cutoff)) next).1 = true := by
+          simpa [checkPolicyWith, hc, ht, hp, hj, check] using ok
+        have sub := checkChildren_sound (P := fun t => Valid l t.1 t.2.1 t.2.2)
+          (check := check) (fun t reader yes => ih _ _ _ _ _ yes) _ _ pass
+        exact Valid.step hj (fun t hm => sub t (mem_arrange ordered hm))
+
+abbrev checkPolicy {σ : Type} (cuts : List State) (policy : Policy σ) :=
+  checkPolicyWith false cuts policy (fun _ cursor => cursor)
+
+theorem checkPolicy_sound {σ : Type} {cuts : List State}
+    (cutValid : ∀ s ∈ cuts, StateValid s) (policy : Policy σ) :
+    ∀ l b D xs prior cursor,
+    (checkPolicy cuts policy l b D xs prior cursor).1 = true → Valid l b D xs :=
+  checkPolicyWith_sound false cutValid policy (fun _ cursor => cursor)
 
 theorem verifyPolicyChunk {σ : Type} (s : State) (cuts : List Accepted)
     (policy : Policy σ) (prior : ℕ) (cursor : σ)
     (ok : (checkPolicy (cuts.map Accepted.state) policy s.1 s.2.1 s.2.2.1 s.2.2.2 prior cursor).1 = true) :
     StateValid s := by
   apply checkPolicy_sound (cuts := cuts.map Accepted.state) ?_ policy _ _ _ _ _ _ ok
+  intro t ht
+  obtain ⟨p, _, rfl⟩ := List.mem_map.mp ht
+  exact p.proof
+
+theorem verifyOrderedChunk {σ : Type} (s : State) (cuts : List Accepted)
+    (policy : Policy σ) (atCut : State → σ → σ) (prior : ℕ) (cursor : σ)
+    (ok : (checkPolicyWith true (cuts.map Accepted.state) policy atCut
+      s.1 s.2.1 s.2.2.1 s.2.2.2 prior cursor).1 = true) : StateValid s := by
+  apply checkPolicyWith_sound true (cuts := cuts.map Accepted.state) ?_ policy atCut _ _ _ _ _ _ ok
   intro t ht
   obtain ⟨p, _, rfl⟩ := List.mem_map.mp ht
   exact p.proof
