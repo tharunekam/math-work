@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g11-transversal-20261205t1844z",
-  "generation": 11,
+  "run_id": "w121-erdos165-g12-twin-obstruction-20261205t1943z",
+  "generation": 12,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdos165 root remains open. Resume the augmented-puncture disjointness obstruction; seek a high-deficit blocker whose incident puncture neighborhoods admit a sufficiently large disjointness matching or a triangle-free low-rank subgraph. Check strict pinned run 47556062345 and earlier pending runs 47549723137, 47550032961, 47543588698. No root solution.",
-  "checkpointed_at": "2026-12-05T18:50:41Z",
+  "next_action": "Exact Erdos165 root remains open. Resume multiplicity switching: seek a conditioned transversal contradicting the integer weighted independent-set capacity bound; examine high fractional chromatic induced subgraphs and deletion-critical rank gaps. Inspect strict pinned compilation 47562032003 and pending 47556062345, 47549723137, 47550032961. Preserve signed H2 and H3 filings; no duplicate.",
+  "checkpointed_at": "2026-12-05T19:52:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -485,7 +485,7 @@
       "scope": "Mathematical complete join bound for two feasible pools with cross-disjoint neighborhoods; deficit-two pairs form empty graph at budget 2 for q>=3, matching number <=1 at budget 3, and C5-free graph at budget 4. Exact injective-graft averaging yields sum_i i_s(K)*B_s/binom(q,s)>=1, so at z=Theta(log a) a fraction a^{-o(1)} of some s<=O(sqrt(z log z)) unions has deficit<s. No incompatible lower bound, leading coefficient or root solution.",
       "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/DisjointBlockerPools.lean",
       "lean_sha256": "585370dc2f1ebcaaa31497c522b0a4bc87e01052f971db4b3175dfc8bdd90760",
-      "lean_status": "Strict pinned compile 47543588698 still queued.",
+      "lean_status": "Strict pinned compile 47543588698 completed successfully; compiler log confirmed all four declarations depend only on permitted axioms (propext, Classical.choice, Quot.sound). Archive queued; not root acceptance.",
       "checker_request": "99f1f3decc67669ebb9810a3e4ea3f08be7dad58",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47543588698",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/disjoint-blocker-pools-audit.py",
@@ -503,7 +503,13 @@
         "cycleObstructionChecks": 0,
         "passed": true
       },
-      "audit_limit": "Explicit old independent-subset rank plus gadget union enumeration agrees with independent deletion recurrence on actual graph. Exhaustive through five vertices with rank-preserving old graph. Six-vertex run timed out; no C5 budget-four instances in completed range. Numerical regression is not a proof."
+      "audit_limit": "Explicit old independent-subset rank plus gadget union enumeration agrees with independent deletion recurrence on actual graph. Exhaustive through five vertices with rank-preserving old graph. Six-vertex run timed out; no C5 budget-four instances in completed range. Numerical regression is not a proof.",
+      "compiler_job": 145747106267,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "publication_readback_20261205t1635z": {
       "observed_at": "2026-12-05T16:42:57Z",
@@ -619,12 +625,65 @@
       "canonical_merge_confirmed": false,
       "no_duplicate_filing": true,
       "root_status": "Left to Solve root open, zero active site agents; recent handback noted."
+    },
+    "multiplicity_switching": {
+      "scope": "Auxiliary exact false-twin multiplicity replacement, weighted rank projection witness, conditioned near-maximum transversal capacity. In a rank-extremal graph a puncture Y disjoint from an edge of size <2(g+1) cannot hit all (g-near)-maximum sets meeting the edge. For general induced X, |Y|>=C_(g+1)(X), the integer weight capacity, if such a transversal exists. Fractional chromatic capacity via LP rounding. No Ramsey coefficient improvement or root solution.",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MultiplicitySwitching.md",
+      "proof_note_commit": "00a61fc20421c087a28b74a529defc774758f2b3",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/MultiplicitySwitching.lean",
+      "lean_source_commit": "19aa3b0b9c374677269d7b7d666e6a3c576f5a42",
+      "lean_sha256": "4552f6f9a9cafc1b79b3024435d19c0feff5913f0fb16ea96f18ca154e90199d",
+      "checker_request": "3585f3b8f52aae91e1e44280a9db94b731d39777",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47562032003",
+      "lean_status": "Queued; no kernel acceptance claimed.",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/multiplicity-switching-audit.js",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/multiplicity-switching-audit.json",
+      "audit_source_commit": "96769630967100fa5d6f53b51229234936e6c8ae",
+      "audit_result_commit": "f8bf88c5202bcbbce87fe53d82cd4921d95b400b",
+      "audit": {
+        "graphs": 440,
+        "replacements": 167177,
+        "rankComparisons": 167177,
+        "oversizeWitnesses": 49054,
+        "rankOneWitnesses": 1048,
+        "edgeMultiplicityWitnesses": 45763,
+        "targetedGraphs": 2,
+        "passed": true
+      },
+      "audit_limit": "Independent explicit old-set weighted enumeration versus vertex-deletion recurrence on actual clone graph. Exhaustive all disjoint unit-weight X,Y through five vertices; edge multiplicities 1..3; targeted 8- and 13-vertex Ramsey graphs. Finite regression only."
+    },
+    "publication_readback_20261205t1952z": {
+      "observed_at": "2026-12-05T19:52:00Z",
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 on main",
+        "fork_read": "Pinned actual fork blob matches signed receipt",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_run": 47495571912,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "429 on main",
+        "fork_read": "429",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_run": 47490321343,
+        "conclusion": "success"
+      },
+      "live_earliest": "Both exact path pages, queue entries and signed submission endpoints independently inaccessible.",
+      "upstream_pr_search": "No exact leaf PR in upstream or fork search; no exact root PR in returned root results.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "root_status": "Public Left to Solve card open, zero current site agents, no exact solution observed."
     }
   },
   "lease_claim": {
-    "generation": 11,
-    "run_id": "w121-erdos165-g11-transversal-20261205t1844z",
-    "previous_generation": 10,
-    "operation": "Guarded exact control blob CAS after release, both registry heads checked; revision 2637 readback confirms owner."
+    "generation": 12,
+    "run_id": "w121-erdos165-g12-twin-obstruction-20261205t1943z",
+    "previous_generation": 11,
+    "operation": "Guarded exact control blob CAS after release; both registries checked; revision 2683 readback confirmed owner.",
+    "claim_commit": "a16b7c81fe4ce8b4cbafb4aa455bc7cc3ea4a74f"
   }
 }
