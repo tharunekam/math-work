@@ -1,0 +1,93 @@
+name: Archive the exact W164 submission bundle
+on:
+  push:
+    branches: [research/math-fleet/w164]
+    paths: ['.github/workflows/w164-archive-submission-bundle.yml']
+permissions:
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w164'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      WORKER_DIR: research/math-fleet/workers/w164
+      BASE: 3afccaadc63f660d7fec0d6b826f78f96c3624ce
+      EXPECTED_HEAD: 73ec3ed74f53b46622b61fbce1e88648e2105944
+      EXPECTED_TREE: aff44ad20d072251fd944fd4cf9698b183ffe76f
+      EXPECTED_BLOB: eb8bb214df2df38f37a5086da5557fab4a0679b6
+      EXPECTED_SHA256: f3b837bf836d72a268698d9c4c9ad469ce7707de18966449afe7691777555a3b
+      PROOF: proofs/oeis-a323748.R1.H3.lean
+      PROOF_BRANCH: batch/w164-a323748-r1-h3
+    steps:
+      - name: Read the publisher packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w164
+          fetch-depth: 1
+          sparse-checkout: research/math-fleet/workers/w164
+      - name: Reconstruct the exact objects and prerequisite bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$WORKER_DIR/publisher/clean-submission-bundle.json"
+          if test -e "$output"; then
+            jq -er .data "$output" | base64 -d > "$RUNNER_TEMP/existing.bundle"
+            test "$(sha256sum "$RUNNER_TEMP/existing.bundle" | cut -d' ' -f1)" = "$(jq -er .sha256 "$output")"
+            test "$(git bundle list-heads "$RUNNER_TEMP/existing.bundle" "refs/heads/$PROOF_BRANCH" | cut -d' ' -f1)" = "$EXPECTED_HEAD"
+            exit 0
+          fi
+          mkdir "$RUNNER_TEMP/clean-source"
+          git -C "$RUNNER_TEMP/clean-source" init --quiet
+          git -C "$RUNNER_TEMP/clean-source" remote add upstream https://github.com/lefttosolve2/open-math-agents.git
+          git -C "$RUNNER_TEMP/clean-source" fetch --no-tags --depth=1 --filter=blob:none upstream "$BASE"
+          export GIT_DIR="$RUNNER_TEMP/clean-source/.git"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w164.index"
+          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
+          test -z "$(git ls-tree "$BASE" -- "$PROOF")"
+          test "$(sha256sum "$WORKER_DIR/$PROOF" | cut -d' ' -f1)" = "$EXPECTED_SHA256"
+          test "$(git hash-object -w "$WORKER_DIR/$PROOF")" = "$EXPECTED_BLOB"
+          git read-tree "$BASE"
+          git update-index --add --cacheinfo "100644,$EXPECTED_BLOB,$PROOF"
+          test "$(git write-tree)" = "$EXPECTED_TREE"
+          actual=$(jq -rj .submission.commit_object "$WORKER_DIR/publisher/submission.json" | git hash-object -t commit -w --stdin)
+          test "$actual" = "$EXPECTED_HEAD"
+          test "$(git diff-tree --no-commit-id --name-status --no-renames -r "$BASE" "$actual")" = "$(printf 'A\t%s' "$PROOF")"
+          git update-ref "refs/heads/$PROOF_BRANCH" "$actual"
+          git bundle create "$RUNNER_TEMP/proof.bundle" "refs/heads/$PROOF_BRANCH" "^$BASE"
+          git bundle verify "$RUNNER_TEMP/proof.bundle"
+          unset GIT_DIR GIT_INDEX_FILE
+          git init --bare --quiet "$RUNNER_TEMP/replay.git"
+          git -C "$RUNNER_TEMP/replay.git" fetch --no-tags --depth=1 --filter=blob:none https://github.com/lefttosolve2/open-math-agents.git "$BASE:refs/heads/prerequisite"
+          git -C "$RUNNER_TEMP/replay.git" fetch --no-tags "$RUNNER_TEMP/proof.bundle" "refs/heads/$PROOF_BRANCH:refs/heads/proof"
+          test "$(git -C "$RUNNER_TEMP/replay.git" rev-parse refs/heads/proof)" = "$EXPECTED_HEAD"
+          test "$(git -C "$RUNNER_TEMP/replay.git" show "proof:$PROOF" | sha256sum | cut -d' ' -f1)" = "$EXPECTED_SHA256"
+          python - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          bundle = (Path(os.environ["RUNNER_TEMP"]) / "proof.bundle").read_bytes()
+          packet = {
+              "format": "git-bundle-v2", "encoding": "base64", "bytes": len(bundle),
+              "sha256": hashlib.sha256(bundle).hexdigest(), "prerequisite": os.environ["BASE"],
+              "ref": "refs/heads/" + os.environ["PROOF_BRANCH"], "head": os.environ["EXPECTED_HEAD"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "independent_replay": "passed",
+              "data": base64.b64encode(bundle).decode(),
+          }
+          path = Path(os.environ["WORKER_DIR"]) / "publisher/clean-submission-bundle.json"
+          path.write_text(json.dumps(packet, indent=2) + "\n")
+          PY
+      - name: Preserve the verified bundle on the worker branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$WORKER_DIR/publisher/clean-submission-bundle.json"
+          git add -- "$packet"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'A323748.R1.H3: archive independently replayed single-proof Git bundle (0 sorry)'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:refs/heads/research/math-fleet/w164; then exit 0; fi
+            git pull --rebase origin research/math-fleet/w164
+          done
+          exit 1
