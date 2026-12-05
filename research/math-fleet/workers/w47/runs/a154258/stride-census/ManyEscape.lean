@@ -19,7 +19,7 @@ theorem many_escape (Q : Finset ℕ) (prime : ∀ p ∈ Q, Nat.Prime p)
   let J := 2*Q.card+1
   let A (p : ℕ) := (Finset.range J).filter (fun i => (Nat.fib (s+i*D) : ZMod p) = bad p)
   have ha (p : ℕ) (hp : p ∈ Q) : (A p).card ≤ 2 := by
-    letI : Fact (Nat.Prime p) := ⟨prime p hp⟩
+    let : Fact (Nat.Prime p) := ⟨prime p hp⟩
     apply short_fiber s D J (bad p) hd
     intro k hk hJ hzero
     exact hf p hp k hk hJ ((ZMod.natCast_eq_zero_iff _ _).mp hzero)
@@ -49,8 +49,8 @@ position among s,s+6,s+12,s+18,s+24. The two forbidden values are independent. -
 theorem two_large_escape (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpl : 23 < p) (hql : 23 < q)
     (s : ℕ) (a : ZMod p) (b : ZMod q) :
     ∃ i < 5, (Nat.fib (s+i*6) : ZMod p) ≠ a ∧ (Nat.fib (s+i*6) : ZMod q) ≠ b := by
-  letI : Fact (Nat.Prime p) := ⟨hp⟩
-  letI : Fact (Nat.Prime q) := ⟨hq⟩
+  let : Fact (Nat.Prime p) := ⟨hp⟩
+  let : Fact (Nat.Prime q) := ⟨hq⟩
   exact five_escape s 6 a b (by decide) (six_free p hp hpl) (six_free q hq hql)
 
 end A154258.Strides

@@ -101,7 +101,6 @@ theorem unsupported_log_main_term {M r d : ℕ} (hM : 0 < M) (hd : 0 < d)
   have hk : 0 ≤ (k:ℝ) := Nat.cast_nonneg _
   have hlow : (2:ℝ)*D*(k:ℝ)^2 ≤ ((representedThrough M r X).card:ℝ)+c*k := by
     dsimp [D,c]
-    push_cast
     have ht : (2:ℝ)*(residueTable M r d).card*(k:ℝ)^2 ≤
         ((representedThrough M r X).card:ℝ)+((M:ℝ)+1)*(d*k)*(32*M+64) := by exact_mod_cast hlo
     nlinarith only [ht]
@@ -119,7 +118,7 @@ theorem unsupported_log_main_term {M r d : ℕ} (hM : 0 < M) (hd : 0 < d)
   have hcoeff : 2*D*z^2 = ((residueTable M r d).card:ℝ)*(Real.log X)^2 /
       (2*(d:ℝ)^2*(Real.log φ)^2) := by
     dsimp [D,z,q]
-    field_simp [hdpos.ne',hphi.ne'] <;> ring
+    field_simp [hdpos.ne',hphi.ne']
   rw [← hcoeff]
   calc
     _ ≤ _ := he

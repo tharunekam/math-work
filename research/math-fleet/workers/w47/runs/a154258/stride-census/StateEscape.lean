@@ -43,7 +43,7 @@ theorem short_fiber_by_gcd (p : ℕ) (hp : p.Prime) (s D J : ℕ) (bad : ZMod p)
     (hfree : ∀ k, 0 < k → k < J →
       ¬ p ∣ (Nat.fib (k*D)).gcd (Nat.fib (k*D+1)-1)) :
     ((Finset.range J).filter (fun i => (Nat.fib (s+i*D) : ZMod p) = bad)).card ≤ 2 := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   apply A154258.Lifting.fiber_card_le_two (Finset.range J) (fun i => s+i*D) bad
   · intro i _ j _
     simp [Nat.add_mod, Nat.mul_mod, hd]
