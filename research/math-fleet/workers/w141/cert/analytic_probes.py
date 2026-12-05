@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 from pathlib import Path
+import re
 
 
 IMPORTS = [
@@ -10,9 +11,15 @@ IMPORTS = [
     'Mathlib.Combinatorics.SimpleGraph.Finite',
     'Mathlib.Combinatorics.SimpleGraph.DegreeSum',
     'Mathlib.Combinatorics.SimpleGraph.Triangle.Basic',
+    'Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected',
+    'Mathlib.Combinatorics.Enumerative.DoubleCounting',
     'Mathlib.Data.Finset.Card',
+    'Mathlib.Data.Finset.Powerset',
+    'Mathlib.Data.Finset.SDiff',
     'Mathlib.Data.List.Chain',
     'Mathlib.Data.List.Nodup',
+    'Mathlib.Data.List.Perm.Basic',
+    'Mathlib.Tactic.Push',
 ]
 PREFIX = 'OMA.R_Erdos64_erdos_64_R4'
 
@@ -29,6 +36,23 @@ def render(canonical, helpers, project):
     (project/'W141CanonicalRing.lean').write_text(base)
     print('Canonical reduction SHA-256:', sha256(canonical.read_bytes()).hexdigest())
     print('Canonical ring and square theorem text SHA-256:', sha256(piece.encode()).hexdigest())
+    statement = canonical.with_name('Erdos64.erdos_64.R4.H1.R1.H1.R1.lean')
+    ancestry = statement.read_text()
+    ns = re.search(r'^namespace (\S+)$', ancestry, re.M)[1]
+    h1 = re.search(r'^def H1 : Prop :=\n.*?(?=\n\n)', ancestry, re.M | re.S)[0]
+    assert ns == PREFIX + '_H1_R1_H1_R1'
+    (project/'W141CanonicalStatement.lean').write_text(
+        'import W141CanonicalRing\n\nnamespace '+ns+'\nopen SimpleGraph\n\n'+h1+'\n\nend '+ns+'\n')
+    # Preserve the full generic proof exactly as assembled for the stock checker.
+    proof, = (helpers.parent/'quotient'/'proofs').glob('*.lean')
+    prefix, tail = proof.read_text().split('\nnamespace W141\n\n\nprivate def cardRow0', 1)
+    assert 'theorem completeOfQuotient ' in prefix and 'theorem OMA.solution ' in tail
+    lines = prefix.splitlines()
+    assert lines[:2] == ['import OMAReductions.R_Erdos64_erdos_64_R4_H1_R1_H1_R1','import Mathlib']
+    (project/'W141Generic.lean').write_text(
+        'import W141CanonicalStatement\n'+'\n'.join(lines[2:])+'\n\n#print axioms W141.completeOfQuotient\n')
+    print('Canonical target definition file SHA-256:',sha256(statement.read_bytes()).hexdigest())
+    print('Quotient proof source SHA-256:',sha256(proof.read_bytes()).hexdigest())
     modules = [('TriangleDetour','Erdos64C8.TrianglePath','no_short_fan'),
                ('LeafPaths','W141.LeafPaths','exterior_path_closes'),
                ('LeafCore','W141.LeafPaths','no_propagating_leaf_degrees'),
@@ -39,7 +63,9 @@ def render(canonical, helpers, project):
                ('ExteriorBalance','W141.LeafPaths','exterior_balance'),
                ('TriangleFreeCase','W141.LeafPaths','triangle_free_vertex_forces_eight'),
                ('TriangleCount','Erdos64C8','threeDvdEdgeCountOfUniqueCommonNeighbor'),
-               ('TriangleIntersection','Erdos64C8','uncovered_edge_unique')]
+               ('TriangleIntersection','Erdos64C8','uncovered_edge_unique'),
+               ('TriangleIncidences','Erdos64C8','private_triangle_count'),
+               ('TriangleDegrees','Erdos64C8','triangle_degree_add_private')]
     names = {name for name, _, _ in modules}
     for name, namespace, thm in modules:
         path = helpers/(name + '.lean')

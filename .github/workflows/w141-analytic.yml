@@ -15,6 +15,9 @@ on:
       - 'research/math-fleet/workers/w141/lean/TriangleFreeCase.lean'
       - 'research/math-fleet/workers/w141/lean/TriangleCount.lean'
       - 'research/math-fleet/workers/w141/lean/TriangleIntersection.lean'
+      - 'research/math-fleet/workers/w141/lean/TriangleIncidences.lean'
+      - 'research/math-fleet/workers/w141/lean/TriangleDegrees.lean'
+      - 'research/math-fleet/workers/w141/quotient/proofs/Erdos64.erdos_64.R4.H1.R1.H1.R1.H1.lean'
       - 'research/math-fleet/workers/w141/lean/TriangleForestSizes.lean'
 permissions:
   contents: read
@@ -30,6 +33,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w141/lean
+            research/math-fleet/workers/w141/quotient/proofs
             research/math-fleet/workers/w141/cert
             research/lefttosolve/oeis-a271648/checker
       - name: Read the immutable canonical ring construction
@@ -42,6 +46,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /reductions/Erdos64.erdos_64.R4.lean
+            /reductions/Erdos64.erdos_64.R4.H1.R1.H1.R1.lean
       - name: Obtain pinned Mathlib
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -71,7 +76,7 @@ jobs:
           mkdir -p .lake/build/lib/lean
           lake env lean -j1 -o .lake/build/lib/lean/W141CanonicalRing.olean W141CanonicalRing.lean
           rc=0
-          for module in TriangleDetour LeafPaths LeafCore TriangleForestSizes SecondLayer LeafCounting LeafSparse ExteriorBalance TriangleFreeCase TriangleCount TriangleIntersection; do
+          for module in W141CanonicalStatement W141Generic TriangleDetour LeafPaths LeafCore TriangleForestSizes SecondLayer LeafCounting LeafSparse ExteriorBalance TriangleFreeCase TriangleCount TriangleIntersection TriangleIncidences TriangleDegrees; do
             printf 'W141_ANALYTIC_MODULE %s\n' "$module"
             status=0
             lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean" || status=$?
