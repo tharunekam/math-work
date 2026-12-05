@@ -6,7 +6,7 @@
   "run_id": "w47-a154258-20261204",
   "status": "IN_PROGRESS",
   "timestamp_utc": "2026-12-04T22:14:03Z",
-  "updated_utc": "2026-12-05T07:07:11Z",
+  "updated_utc": "2026-12-05T07:20:34Z",
   "upstream_base": "11978ba2c65c65b87f0594127d407432ffb7174a",
   "latest_canonical_main_with_matching_statement": "8d5bc413b1bf65162cad4d10ebc62acbe4c46d10",
   "statement_sha256": "5bf5fa4dd69bea6719ca818c4df2dd943658cf1492dbd9e2b0d664fbb81a9f7d",
@@ -17,9 +17,9 @@
   "upstream_pr": null,
   "summary": "research/math-fleet/workers/w47/runs/a154258/RESUME.md",
   "verified": {
-    "hosted_lean_run": "https://github.com/tharunekam/math-work/actions/runs/47483893951",
-    "hosted_lean_source": "92a1bcad28e27025eb8d29ffbe4cb96da5709033",
-    "kernel_modules": 14,
+    "hosted_lean_run": "https://github.com/tharunekam/math-work/actions/runs/47493023506",
+    "hosted_lean_source": "2352ce59efd4455994caa2f51a85aa1f2665b598",
+    "kernel_modules": 16,
     "formal_finite_lower": 5,
     "formal_finite_upper": 3012,
     "computational_lower": 5,
@@ -29,8 +29,8 @@
     "range_receipt": "research/math-fleet/workers/w47/runs/a154258/odd-search/both-100b.json",
     "modular_obstruction": {
       "distinct_odd_primes_minimum": 25,
-      "largest_prime_minimum": 1601,
-      "progression_step_minimum": "1845607155138387499014858268939070734035",
+      "largest_prime_minimum": 2003,
+      "progression_step_minimum": "2309026315891436702390231800552753704105",
       "receipt": "research/math-fleet/workers/w47/runs/a154258/cover-strengthening/receipt.json",
       "pair_orbit_receipt": "research/math-fleet/workers/w47/runs/a154258/pair-orbit/receipt.json",
       "pair_orbit_scope": "computational and mathematical; no new Lean theorem",
@@ -87,6 +87,14 @@
         "commit": "f4e5fdcba6bd0bc13ddd55c335724835c68e54c6",
         "scope": "29 of 43 core primes halve square period; separate strides tested, no additional peel observed; no increased bound",
         "status": "exact classification for every squared-coordinate period kernel-checked"
+      },
+      "weighted_cover": {
+        "bound": 2000,
+        "primes": 302,
+        "groups": 80,
+        "core": 51,
+        "source_commit": "7745a0c94b9a3a634d4cc017c590d4921bf7b138",
+        "note": "research/math-fleet/workers/w47/runs/a154258/weighted-cover/RANGE-2000.md"
       }
     },
     "large_candidates": {
@@ -95,15 +103,19 @@
       "certificate_prime_nodes": 448,
       "receipt": "research/math-fleet/workers/w47/runs/a154258/large-candidates/witnesses.json"
     },
-    "reported_declarations": 60,
-    "checker_receipt": "research/math-fleet/workers/w47/runs/a154258/verification/hosted-92a1bcad.log"
+    "reported_declarations": 64,
+    "checker_receipt": "research/math-fleet/workers/w47/runs/a154258/verification/hosted-2352ce59.log",
+    "sparse_count": {
+      "note": "The number of distinct represented integers up to X in every nonempty unsupported residue class grows on the order of (log X)^2, with both inequalities verified directly in Lean.",
+      "file": "research/math-fleet/workers/w47/runs/a154258/sparse-count/SparseBounds.lean"
+    }
   },
-  "remaining": "Pointwise prime-residual existence or a certified counterexample remains open. Both-parity bounds through 1597 and odd-input bounds through 1699 are established computationally.",
+  "remaining": "Prove the existence of a prime residual for every individual n≥5 or produce a verified missing integer. Supported/unsupported class results and the all-primes-through-2000 exclusion concern arithmetic progressions.",
   "verification_notes": "research/math-fleet/workers/w47/runs/a154258/CHECKS.md",
   "lean_candidate": {
-    "source_commit": "77bbdc563271ca69a66396e3d5e744e10b7878ba",
-    "request_commit": "92a1bcad28e27025eb8d29ffbe4cb96da5709033",
-    "status": "VERIFIED",
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47483893951"
+    "source_commit": "4c6f854720b5093b712bd79a71428b587468d72e",
+    "status": "PENDING",
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47493428895",
+    "scope": "Exact gap between Fibonacci values and squares, and uniqueness of off-diagonal representations with bounded primes."
   }
 }
