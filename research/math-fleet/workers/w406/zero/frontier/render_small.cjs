@@ -97,7 +97,7 @@ function generate(repository, output, limit) {
   if(counts.remaining+counts.discharged!==4958)throw Error("incorrect root partition");
   return counts;
 }
-module.exports={generate};
+module.exports={generate,proof};
 if(require.main===module){
   if(process.argv.length!==5)throw Error("usage: node render_small.cjs <math-work> <output> <maximum-root-size>");
   console.log(JSON.stringify(generate(process.argv[2],process.argv[3],Number(process.argv[4])),null,2));

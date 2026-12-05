@@ -4,12 +4,9 @@
 // by the original exact arithmetic and independent complete successor generator.
 const path = require("node:path");
 const {loadEvidence} = require("./replay_frontier.cjs");
-function retuneZero(root,reader,tools,propose,multipliers=[1n,16n,256n]){
- const s=root.state,b=BigInt(s.b),D=BigInt(s.D),xs=s.X.map(BigInt),K=6n*xs.reduce((r,x)=>r*x,1n);
- if(root.rows<2)return null;
- Object.assign(reader,root.begin);
- const w=reader.step(s,root.parentZ),z=w.children.reduce((v,t)=>BigInt(t.b)<v?BigInt(t.b):v,BigInt(w.z));
- if(z<=b||tools.successor(b,D,xs,z).length!==0)throw Error("unexpected child cutoff");
+function priceAt(s,w,z,tools,propose,multipliers=[1n,16n,256n]) {
+ const b=BigInt(s.b),D=BigInt(s.D),xs=s.X.map(BigInt),K=6n*xs.reduce((r,x)=>r*x,1n);
+ if(z<=b||z>BigInt(w.z))throw Error("invalid alternative cutoff");
  const baseH=BigInt(w.H),n=xs.length;
  const M=1n<<112n;
  const ceil=(a,b)=>(a+b-1n)/b;
@@ -41,10 +38,22 @@ function retuneZero(root,reader,tools,propose,multipliers=[1n,16n,256n]){
   for(const t of buckets.sort((p,q)=>p.target>q.target?-1:1)){
     const sum=t.indices.reduce((acc,i)=>acc+a[i],0n);if(sum<t.target){const k=t.indices.reduce((i,j)=>a[i]>a[j]?i:j);a[k]+=t.target-sum;}
   }
-  if(!tools.price(b,D,xs,z,H,M,a))return {z:String(z),H:String(H),M:String(M),a:a.map(String),originalRows:root.rows};
+  if(!tools.price(b,D,xs,z,H,M,a))return {z:String(z),H:String(H),M:String(M),a:a.map(String),unchangedCutoff:z===BigInt(w.z)};
  }
  return null;
 }
+function retuneZero(root,reader,tools,propose,multipliers=[1n,16n,256n]) {
+ if(root.rows<2)return null;
+ const s=root.state;
+ Object.assign(reader,root.begin);
+ const w=reader.step(s,root.parentZ),z=w.children.reduce((v,t)=>BigInt(t.b)<v?BigInt(t.b):v,BigInt(w.z));
+ if(z<=BigInt(s.b)||tools.successor(BigInt(s.b),BigInt(s.D),s.X.map(BigInt),z).length!==0)throw Error("unexpected child cutoff");
+ const row=priceAt(s,w,z,tools,propose,multipliers);
+ if(!row)return null;
+ const {unchangedCutoff,...proof}=row;
+ return {...proof,originalRows:root.rows};
+}
+module.exports={priceAt,retuneZero};
 if(require.main===module){
   if(process.argv.length!==3)throw Error("usage: node retune_roots.cjs <math-work>");
   const {rows,reader,checker}=loadEvidence(process.argv[2]);
