@@ -14,9 +14,24 @@ Let M be the size of the largest parent block at this depth. There are at most n
 
 Argue by contradiction along a subsequence with R≤r constant. Pass to a further subsequence with the number of occupied depths fixed. Start at the bottom with singleton children. We show inductively that bounded child sizes at a depth imply bounded parent sizes there. Suppose all child sizes are at most m, while the largest parent has M→∞ on a subsequence. Let X be its set of occupied child digits and b=|X|. Then M/m≤b≤M. Every difference in X−X belongs to an occupied signed grade or is zero, so |X−X|≤2|T|+1≤2r+M+1=O_m(b).
 
-View the finite span of X as an 𝔽_p-vector space. A uniformly chosen linear functional into 𝔽_p has expected number of colliding unordered pairs at most b(b−1)/(2p)=o(b). Select one functional with at most this many collisions. Its image Y has |Y|≥b−o(b), |Y−Y|=O_m(|Y|), and |Y|/p→0. Theorem 1.2 of Green and Ruzsa gives an affine dilation of Y lying in an integer interval [0,s] modulo p, with s=o(p). Its definition of diameter is precisely minimal arithmetic progression length; shrink the interval so that both endpoints are occupied. Theorem 1.2 directly permits bounded difference sets, not just bounded sumsets. See B. Green and I. Ruzsa, Sets with small sumset and rectification, Bulletin of the London Mathematical Society 38 (2006), 43–52, https://arxiv.org/abs/math/0403338 and https://doi.org/10.1112/S0024609305018102 .
+View the finite span of all the occupied digits at this depth as an 𝔽_p-vector space. A uniformly chosen linear functional into 𝔽_p has expected number of colliding unordered pairs at most b(b−1)/(2p)=o(b). Select one functional with at most this many collisions. Its image Y has |Y|≥b−o(b), |Y−Y|=O_m(|Y|), and |Y|/p→0. Theorem 1.2 of Green and Ruzsa gives an affine dilation of Y lying in an integer interval [0,s] modulo p, with s=o(p). Its definition of diameter is precisely minimal arithmetic progression length; shrink the interval so that both endpoints are occupied. Theorem 1.2 directly permits bounded difference sets, not just bounded sumsets. See B. Green and I. Ruzsa, Sets with small sumset and rectification, Bulletin of the London Mathematical Society 38 (2006), 43–52, https://arxiv.org/abs/math/0403338 and https://doi.org/10.1112/S0024609305018102 .
 
 One endpoint of [0,s] has at least (|Y|−1)/2 distinct positive differences in [s/2,s] to other points. Choose one original site digit for that endpoint and for each of the other points. The resulting signed grades in T are distinct for large n, since the chosen projected absolute differences are distinct and s<p/2. A path going forward j steps in the multiplication-by-three permutation from one selected grade to a different one would give 3^j a≡±b′ mod p for two integers a,b′∈[s/2,s]. For 1≤j≤L with 3^L s<p−s this is impossible: 3^j a≥3s/2>s, and 3^j a<p−s excludes the negative residue as well. Here L→∞ because s=o(p). Reversing a path merely interchanges its endpoints. Therefore each path or cycle component containing k selected vertices uses at least (k−1)L vertices, and the total selected count is at most r+|T|/L. This is o(b), since |T|=O_m(b), contradicting at least (|Y|−1)/2 selected grades. Thus parent sizes remain bounded. Induction reaches the root, contradicting n→∞.
+
+## A quantitative version of the induction
+
+Fix r≥1. Set B=[12(r+1)]^r and K₀=4B. Choose a constant C_r≥2 such that for every 0<α≤1/C_r,
+
+    α ≤ (16K₀)^{−12K₀²},
+    12 α^{1/(4K₀²)} √log(1/α) < 1/(2·3^{4B}).
+
+Such a C_r is effective, depending only on r. This is the dependence in Green–Ruzsa Theorem 1.2 for rectifying diameter ≤12α^{1/(4K²)}√log(1/α)·p. The finitary inference here is: if R≤r and p≥C_r n then n≤B.
+
+To see the constants, suppose child sizes are ≤m with 1≤m≤B. If M<2r+1 there is nothing to show. Otherwise, for the largest parent's b digits, p≥n ensures one projection with b′≥b/2 distinct images. Take the random functional on the finite span of every occupied digit, hence all the global 3-orbit paths are in its domain. The image difference set has size ≤2r+M+1≤2M, and the ratio to b′ is at most 4m≤K₀. Its density α=b′/p≤1/C_r. The preceding progression bound gives s/p<1/(2·3^{4B}). For b′≥2 the selected distant half supplies at least b/4−1/2 distinct signed grades. No directed path between two of these grades has between 1 and 4m steps: after that many multiplications by three the positive integer representative remains <p/2, but already after one multiplication it exceeds s. An induced path component containing a chosen sequence has at least 4m edges between successive selected vertices; an induced cycle can be cut at one selected vertex and the same weaker estimate used. Counting all components yields
+
+    b/4−1/2 ≤ r + |T|/(4m) ≤ r + r/(4m) + b/8.
+
+Consequently b≤10r+4 and M≤12(r+1)m. If b′≤1 the same latter bound is immediate. Starting at singleton leaves and iterating at most r times yields B. This confirms all constants are independent of residue degree and field discriminant.
 
 ## Elementary explicit bound for p>8^n
 
