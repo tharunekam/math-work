@@ -11,8 +11,9 @@ current, previous, formal, out = map(lambda p: Path(p).resolve(), sys.argv[1:])
 out.mkdir(exist_ok=True)
 source = out / "sources"
 source.mkdir()
-roots = ["Classification", "W19CommonBlockHits", "W61DiagonalBlockHits"]
+roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "Classification"]
 audits = {
+    "W61OmegaBlockSelection": ["W61OmegaBlockSelection.cofinal_selection", "W61OmegaBlockSelection.independent_copy"],
     "Classification": ["Erdos592Research.assemble"],
     "W19CommonBlockHits": ["W19CommonBlockHits." + n for n in ("mem_hit", "hit_full", "localized", "distinct_witnesses")],
     "W61DiagonalBlockHits": ["W61DiagonalBlockHits." + n for n in ("mem_prune", "bounded_on_full_copy", "eventually_hits_blocks")],

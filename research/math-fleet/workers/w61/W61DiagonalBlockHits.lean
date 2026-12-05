@@ -1,5 +1,6 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 import W19PrincipalResidual
+import W19DiagonalSuborders
 
 namespace W61DiagonalBlockHits
 
@@ -39,44 +40,20 @@ theorem bounded_on_full_copy [Countable V] [Nonempty V] [NoMaxOrder V]
     ∃ W ⊆ T, typeLT W = typeLT V ∧
       ∀ i, ∃ z : V, ∀ y ∈ W, z < y → y ∉ D i := by
   classical
-  obtain ⟨e, onto⟩ := exists_surjective_nat V
   have prefixFull (n : ℕ) : typeLT (prune T D n) = ω ^ a := by
     induction n with
     | zero => exact full.trans hV
     | succ n ih => exact delete_small hV _ ih _ ((small n).trans_eq hV)
-  let T' (n : ℕ) (z : V) := prune T D n \ Set.Iic z
-  have tailFull (n : ℕ) (z : V) : typeLT (T' n z) = ω ^ a :=
-    delete_small hV _ (prefixFull n) _ ((bounded_prefix_small z).trans_eq hV)
-  have next (n : ℕ) (z : V) :
-      ∃ w : V, z < w ∧ typeLT (Set.Iic (e n)) ≤ typeLT (T' n z ∩ Set.Iio w : Set V) := by
-    have mass : typeLT (Set.Iic (e n)) < typeLT (T' n z) := by
-      rw [tailFull, ← hV]
-      exact bounded_prefix_small _
-    obtain ⟨w,hw,cutMass⟩ := block_cut (T' n z) mass
-    exact ⟨w,lt_of_not_ge hw.2,cutMass⟩
-  choose rise asc mass using next
-  let cut : ℕ → V := Nat.rec (e 0) (fun n z => rise n z)
-  have increasing : StrictMono cut := strictMono_nat_of_lt_succ (fun n => asc n (cut n))
-  let block (n : ℕ) := T' n (cut n) ∩ Set.Iio (cut (n+1))
-  let W := ⋃ n, block n
-  refine ⟨W,?_,le_antisymm (type_set_le W) (prefixes_cofinal e onto _ ?_),?_⟩
-  · intro y hy
-    obtain ⟨n,hn⟩ := Set.mem_iUnion.mp hy
-    exact ((mem_prune T D n y).mp hn.1.1).1
-  · intro n
-    have hm : typeLT (Set.Iic (e n)) ≤ typeLT (block n) := mass n (cut n)
-    let incl (x : block n) : W := ⟨x.val,Set.mem_iUnion.mpr ⟨n,x.property⟩⟩
-    exact hm.trans (monoBound incl (fun _ _ h => h))
-  · intro i
-    refine ⟨cut (i+1),?_⟩
-    intro y hy after
-    obtain ⟨n,hn⟩ := Set.mem_iUnion.mp hy
-    have hi : i < n := by
-      by_contra! h
-      have upper : y < cut (n+1) := hn.2
-      have bound : cut (n+1) ≤ cut (i+1) := increasing.monotone (Nat.succ_le_succ h)
-      exact lt_irrefl _ ((after.trans upper).trans_le bound)
-    exact ((mem_prune T D n y).mp hn.1.1).2 i hi
+  have decreasing : Antitone (prune T D) :=
+    antitone_nat_of_succ_le (fun _ _ hx => hx.1)
+  obtain ⟨W,hWT,hW,eventual⟩ :=
+    W19DiagonalSuborders.diagonal hV (prune T D) decreasing prefixFull
+  refine ⟨W,hWT,hW.trans hV.symm,?_⟩
+  intro i
+  obtain ⟨z,_,after⟩ := eventual (i+1)
+  refine ⟨z,?_⟩
+  intro y hy hzy
+  exact ((mem_prune T D (i+1) y).mp (after y hy hzy)).2 i (Nat.lt_succ_self i)
 
 /-- On a triangle-free localized reservoir, every countable list of sufficiently
 large independent blocks has one full copy whose tail hits each block.
