@@ -28,13 +28,13 @@ theorem mergeAt_sat (v : Valuation) (i : Nat) {a b : Clause}
   | false =>
     rcases ha with ⟨j, hj, hv⟩ | ⟨j, hj, hv⟩
     · have hne : i ≠ j := by rintro rfl; simp_all
-      exact Or.inl ⟨j, by simp [mergeAt, Nat.testBit_two_pow, hne, hj], hv⟩
+      exact Or.inl ⟨j, by simp [mergeAt, hne, hj], hv⟩
     · exact Or.inr ⟨j, by simp [mergeAt, hj], hv⟩
   | true =>
     rcases hb with ⟨j, hj, hv⟩ | ⟨j, hj, hv⟩
     · exact Or.inl ⟨j, by simp [mergeAt, hj], hv⟩
     · have hne : i ≠ j := by rintro rfl; simp_all
-      exact Or.inr ⟨j, by simp [mergeAt, Nat.testBit_two_pow, hne, hj], hv⟩
+      exact Or.inr ⟨j, by simp [mergeAt, hne, hj], hv⟩
 
 def resolve (a b : Clause) : Clause :=
   let pos := a.1 &&& b.2
@@ -43,10 +43,9 @@ def resolve (a b : Clause) : Clause :=
 
 theorem resolve_sat {v : Valuation} {a b : Clause}
     (ha : Sat v a) (hb : Sat v b) : Sat v (resolve a b) := by
-  unfold resolve
-  split
-  · exact mergeAt_sat v _ hb ha
-  · exact mergeAt_sat v _ ha hb
+  by_cases hz : (a.1 &&& b.2) = 0
+  · simpa [resolve, hz] using mergeAt_sat v (Nat.log2 (b.1 &&& a.2)) hb ha
+  · simpa [resolve, hz] using mergeAt_sat v (Nat.log2 (a.1 &&& b.2)) ha hb
 
 def encode : List Nat → Clause
   | [] => (0, 0)
@@ -63,8 +62,8 @@ theorem encode_sat (v : Valuation) {ls : List Nat} {l : Nat}
     rcases List.mem_cons.mp hm with he | ht
     · subst a
       by_cases h : l % 2 = 1
-      · exact Or.inl ⟨l / 2, by simp [encode, h, Nat.testBit_two_pow], by simpa [h] using hv⟩
-      · exact Or.inr ⟨l / 2, by simp [encode, h, Nat.testBit_two_pow], by simpa [h] using hv⟩
+      · exact Or.inl ⟨l / 2, by simp [encode, h], by simpa [h] using hv⟩
+      · exact Or.inr ⟨l / 2, by simp [encode, h], by simpa [h] using hv⟩
     · rcases ih ht with ⟨i, hi, huv⟩ | ⟨i, hi, huv⟩
       · exact Or.inl ⟨i, by by_cases h : a % 2 = 1 <;> simp [encode, h, hi], huv⟩
       · exact Or.inr ⟨i, by by_cases h : a % 2 = 1 <;> simp [encode, h, hi], huv⟩
