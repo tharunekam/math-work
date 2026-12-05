@@ -60,6 +60,7 @@ theorem mixed_integrable {G H : ℝ → ℝ} (hG : Continuous G) (hH : Continuou
   apply (hgi.add hhi).mono' ((hG.pow 3).mul hH).aestronglyMeasurable
   apply Filter.Eventually.of_forall
   intro t
+  change ‖G t ^ 3 * H t‖ ≤ G t ^ 4 + H t ^ 4
   rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (pow_nonneg (hgn t) _) (hhn t))]
   exact mixed_le_fourths (hgn t) (hhn t)
 
@@ -99,8 +100,11 @@ theorem first_variation_of_minimal (G H : ℝ → ℝ) (hG : Continuous G) (hH :
     have hsi := (hgi.add hhi).const_mul (6*e^2)
     have hbound := integral_mono hzi ((hgi.add hdi).add hsi)
       (fun t => mixture_quartic_upper (hgn t) (hhn t) he.le he1)
-    rw [integral_add (hgi.add hdi) hsi, integral_add hgi hdi, integral_const_mul,
-      integral_sub hmi hgi, integral_const_mul, integral_add hgi hhi] at hbound
+    have hsplit := integral_add (hgi.add hdi) hsi
+    have hfirst := integral_add hgi hdi
+    simp only [Pi.add_apply, Pi.sub_apply] at hsplit hfirst hbound
+    rw [hsplit, hfirst, integral_const_mul, integral_sub hmi hgi,
+      integral_const_mul, integral_add hgi hhi] at hbound
     have hvar := (hmin e he he1).trans hbound
     change energy G ≤ energy G + (4*e)*(J-energy G) + (6*e^2)*(energy G+energy H) at hvar
     have hprod : 0 ≤ e*(4*(J-energy G)+e*K) := by dsimp [K]; nlinarith only [hvar]
@@ -128,6 +132,7 @@ theorem endpoint_loss_of_mixture_min (G : ℝ → ℝ) (hG : Continuous G) (hn :
     apply (hi.comp_mul_left' hs.ne').mono' (hH.pow 4).aestronglyMeasurable
     apply Filter.Eventually.of_forall
     intro t
+    change ‖H t ^ 4‖ ≤ G ((1+h)⁻¹*t) ^ 4
     rw [Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ H t ^ 4 by positivity)]
     apply pow_le_pow_left₀ (hHn t)
     exact mul_le_of_le_one_right (hn _) (mask_le_one _)
