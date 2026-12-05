@@ -1,0 +1,65 @@
+name: W67 recent PR path changes
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/preflight/delta-request.json]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: w67-recent-pr-paths
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight
+          persist-credentials: false
+      - name: Resolve the saved inventory and check later pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import json
+          import os
+          import subprocess
+          import sys
+
+          preflight = Path("research/math-fleet/workers/w67/preflight")
+          request = json.loads((preflight / "delta-request.json").read_text())
+
+          def restore(item, destination):
+              names = {"inventory": "w67-pr-paths", "delta": "w67-pr-delta"}
+              run, attempt = item["run"], item["attempt"]
+              if not all(type(n) is int and n > 0 for n in (run, attempt)):
+                  raise ValueError("Invalid Actions run or attempt")
+              name = f'{names[item["kind"]]}-{run}-{attempt}'
+              subprocess.run(["gh", "run", "download", str(run), "-R", os.environ["GITHUB_REPOSITORY"],
+                              "-n", name, "-D", destination], check=True)
+
+          restore(request["base"], "previous-coverage")
+          if "resume" in request:
+              restore(request["resume"], "delta-coverage")
+              if "until" not in request:
+                  raise ValueError("A resumed delta needs its original cutoff")
+          cutoff = request.get("until") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          subprocess.run([sys.executable, "-I", str(preflight / "pr_paths_delta.py"),
+                          "--base", "previous-coverage/coverage.sqlite", "--state", "delta-coverage",
+                          "--until", cutoff], check=True)
+          PY
+      - name: Save changed PR paths and coverage
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-pr-delta-${{ github.run_id }}-${{ github.run_attempt }}
+          path: delta-coverage/
+          if-no-files-found: error
+          retention-days: 30
