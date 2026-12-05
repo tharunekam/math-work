@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w241-resumable-pr-files.yml'
       - 'research/math-fleet/workers/w241/next-census/pr_resume.py'
+      - 'research/math-fleet/workers/w241/next-census/pr_search.py'
 permissions:
   contents: read
   pull-requests: read
@@ -14,9 +15,9 @@ jobs:
     uses: ./.github/workflows/w241-pr-page-part.yml
     with:
       slot: 0
-      previous: 0
-      source_run: 47536975446
-      source_commit: 2fc3459c83dd811492e59086764205f2a129da11
+      previous: 1
+      source_run: 47537702761
+      source_commit: f2e4384601d13d3dab27bcadc3e7d29f3ee6265b
   part1:
     needs: part0
     if: needs.part0.result == 'success' && needs.part0.outputs.complete == 'false' && needs.part0.outputs.progress == 'true'
