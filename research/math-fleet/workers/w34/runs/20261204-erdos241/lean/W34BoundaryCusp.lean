@@ -47,7 +47,7 @@ theorem quadratic_error {s d B : ℝ} (hs : 0 ≤ s) (ht : s ≤ 1/3)
 theorem boundary_ratio {s d B : ℝ} (hs : 0 < s) (ht : s ≤ 1/3)
     (hd : 0 ≤ d) (hB : 0 ≤ B) (hBs : B ≤ s*d) (flux : s*(1-d) = 2*(d-2*B)) :
     |d/s-1/2| ≤ 3*s/2 := by
-  have he : d/s-1/2 = (d-s/2)/s := by field_simp; ring
+  have he : d/s-1/2 = (d-s/2)/s := by field_simp
   rw [he, abs_div, abs_of_pos hs]
   apply (div_le_iff₀ hs).2
   nlinarith only [quadratic_error hs.le ht hd hB hBs flux]
