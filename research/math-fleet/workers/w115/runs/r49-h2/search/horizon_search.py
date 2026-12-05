@@ -1,9 +1,10 @@
 """Explore H2 using exact abundance windows and certified adaptive tail inequalities."""
-import sys,os,time,math
+import sys
 from functools import cache
 from collections import Counter
-from pathlib import Path
-# Shared helpers for the independent verification (own code).
+# Primality filtering and subset enumeration are adapted from common.py in
+# Mason Hargrave, Zenodo 24713536, proofs/verify-thmC. The full certificate
+# verifier audit_certificate.py does not use probable-prime tests.
 SMALLP = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71)
 
 def is_prime(n):
