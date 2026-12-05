@@ -32,7 +32,7 @@ theorem recovery_of_finished (tour : Bool) (allDone : AllFinished tour) :
   refine ⟨program tour,7,?_⟩
   intro o valid n hn w
   obtain ⟨ticks,done,trace,budget,pc,result⟩ := allDone o valid n hn w
-  have beyond : (program tour).length≤done.pc := by rw [program_length,pc]
+  have beyond : (program tour).length≤done.pc := by rw [program_length,pc] <;> decide
   have raw := W254.exec_run_at_end trace (Nat.le_trans budget (W254.programBound_le_cap n hn)) beyond
   change (program tour)[(run (program tour) (inputWeight n w) o ((n+1)^7) ((n+1)^7)
     (initialRegisters n)).pc]?=none ∧ goalFor tour n (undirected w) (outputOrder n
