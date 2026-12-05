@@ -1,3 +1,4 @@
+import PrimorialSieveGrowth
 import CyclicCoverSieve
 import PrimitiveExceptionalTraces
 import SquarefreeDivisorSieve
@@ -329,3 +330,6 @@ import CyclicBoundary
 #print axioms W91.PrimitiveExceptionalTraces.trace_ne_zero_and_two
 #print axioms W91.PrimitiveExceptionalTraces.norm_eq_one_of_two_eq_zero
 #print axioms W91.PrimitiveExceptionalTraces.residual_quartic
+#print axioms W91.PrimorialSieveGrowth.product_growth
+#print axioms W91.PrimorialSieveGrowth.high_prime_factor_product
+#print axioms W91.PrimorialSieveGrowth.quadratic_order_growth
