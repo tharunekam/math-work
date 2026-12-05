@@ -70,7 +70,10 @@ theorem hcForward_candidate_priority (μ : YoungDiagram) (t h : HCGrid) (p : Cel
     have join : ∀ x ∈ μ.cells, p.2 ≤ x.2 → x.2 ≤ e.2 → e.1 ≤ x.1 →
         ∀ n, hcRank x ≤ n → ∃ ys, hcBackPath μ.cells u p n x = some ys := by
       intro x hx lo hi down n room
-      have flo := ((hcOwnFloor_mono p path hi).trans (tr.at_ownFloor e tr.start_mem)).trans down
+      have endpoint : e ∈ path := by
+        obtain ⟨rest,eq⟩ := tr.head
+        simp [eq]
+      have flo := ((hcOwnFloor_mono p path hi).trans (tr.at_ownFloor e endpoint)).trans down
       obtain ⟨ys,hy,_⟩ := hcBackPath_in_barrier (hcBarrier_of_own_path ok) n x hx lo hi flo room
       exact ⟨ys,hy⟩
     have room := hcRank_succ_le_card (μ := μ) bm
