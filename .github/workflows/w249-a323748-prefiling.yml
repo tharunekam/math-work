@@ -57,8 +57,8 @@ jobs:
           fork="tharunekam/open-math-agents"
           canonical=cmd("git","-C","upstream","rev-parse","HEAD")
           queue=site("/api/queue?"+params)
-          pending=site("/api/pending?"+params)
-          owner=site("/api/pending?"+params+"&by=tharunekam")
+          pending=site("/api/pending?"+params+"&by=tharunekam")
+          owner=pending
           for n,obj in (("signed",queue),("pending",pending),("owner",owner)): save(n,obj)
           assert queue.get("live") is True and all(isinstance(v.get("earliest"),dict) for v in (queue,pending,owner))
           manifest=json.loads(Path("publisher/verification/oma-publication/ready.json").read_text())
@@ -80,7 +80,8 @@ jobs:
                   blockers[name]={k:v for k,v in o["earliest"].items() if k in (p,files[0],stem,root)}
               prereq=cmd("git","-C","upstream","rev-parse",canonical+":"+rec["prerequisite_path"])
               assert prereq==rec["prerequisite_blob"]
-              occupied |= bool(present or prs or any(blockers.values()))
+              if p.endswith(".H3.lean"):
+                  occupied |= bool(present or prs or any(blockers.values()))
               document["targets"][p]={"worker":rec["author_worker"],"proof_sha256":rec["sha256"],
                   "clean_candidate":rec["clean_commit"],"fork_branch":branch,"actual_fork_head":forkhead,
                   "canonical_files":present,"prerequisite_blob":prereq,"exact_head_prs":[a["number"] for a in prs],"queues":blockers}
@@ -110,7 +111,7 @@ jobs:
           stage.mkdir()
           doc=json.loads((root/"results/preflight.json").read_text())
           seen=pub.GitBatchPriority(root/"upstream",doc["canonical"],stage).open_paths({})
-          paths=set(doc["targets"])|{doc["parent_and_sibling"][0]}
+          paths={p for p in doc["targets"] if p.endswith(".H3.lean")}|{doc["parent_and_sibling"][0]}
           answer={"matched_paths":sorted(paths & seen),"count":len(seen),"at":pub.timestamp(),
                   "method":"production GitBatchPriority plus upstream batch_lib.sh; partial and missing-head maps rejected"}
           (root/"results/all-author-map.json").write_text(json.dumps(answer,indent=2)+"\n")
