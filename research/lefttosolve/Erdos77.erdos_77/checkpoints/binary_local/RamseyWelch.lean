@@ -47,7 +47,7 @@ theorem gram_energy (m n : Nat) (a : Nat → Nat → Int) :
       intro i _
       apply total_congr
       intro j _
-      simp only [F,Int.mul_comm,Int.mul_left_comm,Int.mul_assoc]
+      simp only [F,Int.mul_comm,Int.mul_left_comm]
 
 private theorem self_dot {n : Nat} {f : Nat → Int}
     (sign : ∀i, i<n → f i=1 ∨ f i= -1) : dot n f f=(n:Int) := by
@@ -81,7 +81,7 @@ theorem rectangular_bound {m n : Nat} (hm : 0<m) (a : Nat → Nat → Int) (T : 
         exact cap i hi j hj eq
     have h := sum_mono point
     rw [total_add,total_constant,total_single,if_pos hi] at h
-    dsimp only [B]
+    dsimp only [B,M]
     rw [Int.sub_mul,Int.one_mul]
     omega
   have cols (x : Nat) (hx : x<n) : M*M≤total n (fun y => C x y*C x y) := by
