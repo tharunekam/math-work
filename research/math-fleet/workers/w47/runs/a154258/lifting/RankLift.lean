@@ -190,3 +190,68 @@ theorem pair_fiber_card_le_two_mul
 end A154258.Lifting
 
 #print axioms A154258.Lifting.pair_fiber_card_le_two_mul
+
+namespace A154258.Lifting
+
+/-- A return of the Fibonacci state to (0,1) has even length in any
+commutative ring in which 1 and -1 are distinct. In particular, every
+Pisano period modulo an odd prime is even. -/
+theorem state_period_even {R : Type*} [CommRing R] (L : ℕ)
+    (hchar : (1 : R) ≠ -1)
+    (h0 : (Nat.fib L : R) = 0)
+    (h1 : (Nat.fib (L+1) : R) = 1) : L % 2 = 0 := by
+  change f (R := R) L = 0 at h0
+  change f (R := R) (L+1) = 1 at h1
+  have h := wronskian (R := R) L 1
+  rw [h0, h1] at h
+  have h' : (-1 : R)^(L+1) = -1 := by
+    simpa [f] using h.symm
+  rw [neg_one_pow_eq_pow_mod_two] at h'
+  by_contra! hbad
+  have he : (L+1) % 2 = 0 := by omega
+  rw [he, pow_zero] at h'
+  exact hchar h'
+
+/-- Reflection of the Fibonacci state across a return to (0,1).
+The second reflected index is b+1, so the predecessor b is nonnegative. -/
+theorem reflection_at_period {R : Type*} [CommRing R] (a b : ℕ)
+    (h0 : (Nat.fib (a+(b+1)) : R) = 0)
+    (h1 : (Nat.fib (a+(b+1)+1) : R) = 1) :
+    (Nat.fib a : R) = (-1 : R)^(a+1) * (Nat.fib (b+1) : R) ∧
+    (Nat.fib (a+1) : R) = (-1 : R)^(a+2) * (Nat.fib b : R) := by
+  change f (R := R) (a+(b+1)) = 0 at h0
+  change f (R := R) (a+(b+1)+1) = 1 at h1
+  have hA := wronskian (R := R) a (b+1)
+  have hB := wronskian (R := R) (a+1) b
+  rw [show a+1+b+1 = a+(b+1)+1 by omega,
+    show a+1+b = a+(b+1) by omega] at hB
+  rw [h0, h1, mul_one, mul_zero, sub_zero] at hA hB
+  exact ⟨hA, hB⟩
+
+/-- At odd index parity the reflected state has the same Fibonacci
+value and complementary successor. This realizes the two alternatives
+in successor_alternatives by a period reflection. -/
+theorem odd_reflection_at_period {R : Type*} [CommRing R] (a b : ℕ)
+    (ha : a % 2 = 1)
+    (h0 : (Nat.fib (a+(b+1)) : R) = 0)
+    (h1 : (Nat.fib (a+(b+1)+1) : R) = 1) :
+    (Nat.fib a : R) = (Nat.fib (b+1) : R) ∧
+    (Nat.fib (a+1) : R) + (Nat.fib (b+2) : R) = (Nat.fib (b+1) : R) := by
+  obtain ⟨hA, hB⟩ := reflection_at_period a b h0 h1
+  have e1 : (-1 : R)^(a+1) = 1 := by
+    rw [neg_one_pow_eq_pow_mod_two, show (a+1)%2 = 0 by omega, pow_zero]
+  have e2 : (-1 : R)^(a+2) = -1 := by
+    rw [neg_one_pow_eq_pow_mod_two, show (a+2)%2 = 1 by omega, pow_one]
+  rw [e1, one_mul] at hA
+  rw [e2, neg_one_mul] at hB
+  refine ⟨hA, ?_⟩
+  change f (R := R) (a+1) + f (b+2) = f (b+1)
+  change f (R := R) (a+1) = -f b at hB
+  rw [rec]
+  linear_combination hB
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.state_period_even
+#print axioms A154258.Lifting.reflection_at_period
+#print axioms A154258.Lifting.odd_reflection_at_period
