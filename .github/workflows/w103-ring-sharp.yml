@@ -1,0 +1,68 @@
+name: W103 sharp full-table ring degree bound
+on:
+  push:
+    branches: [research/math-fleet/w103-ring-sharp]
+    paths:
+      - '.github/workflows/w103-ring-sharp.yml'
+      - 'research/math-fleet/workers/w103-ring-sharp/**'
+  workflow_dispatch:
+concurrency:
+  group: w103-ring-sharp-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: research
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w103-ring-sharp/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          persist-credentials: false
+      - name: Check out platform Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Restore the pinned compiler
+        run: |
+          set -euo pipefail
+          mkdir result
+          installer=research/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile sources and fresh-import named theorems
+        run: |
+          set -euo pipefail
+          packet="$PWD/research/research/math-fleet/workers/w103-ring-sharp"
+          mkdir -p result/sources
+          cp "$packet"/*.lean result/sources/
+          cp "$packet/sources.json" result/
+          python3 -I "$packet/check_examples.py"
+          cp "$packet/examples.json" result/enumeration.json
+          cp mathlib/lake-manifest.json mathlib/lean-toolchain result/
+          python3 -I "$packet/check.py" "$packet" "$PWD/mathlib" "$PWD/result"
+      - name: Seal raw evidence
+        if: always()
+        run: |
+          mkdir -p result
+          if test -d result/objects; then rm -r result/objects; fi
+          cd result
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - name: Upload the research receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w103-ring-sharp-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
