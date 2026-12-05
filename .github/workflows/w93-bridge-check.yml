@@ -1,0 +1,91 @@
+name: W93 exact H3 bridge kernel check
+on:
+  push:
+    branches: [research/math-fleet/w93]
+    paths:
+      - research/math-fleet/workers/w93/bridge/**
+      - .github/workflows/w93-bridge-check.yml
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANONICAL: 50828f906b92a5547bcbb42834c2bb29277620ce
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      W40: 973beb1bbe3bea985b817f141a6f89fbaed40049
+      BASE: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/semantic-checked/W40SemanticBase.lean
+      BRIDGE: research/math-fleet/workers/w93/bridge
+    steps:
+      - name: Check out bridge and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w93/bridge
+            research/lefttosolve/mo-455291/solution/checker
+      - name: Check out immutable W40 coloring semantics
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.W40 }}
+          path: w40
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.BASE }}
+      - name: Check out the registered reduction ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          persist-credentials: false
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the pins and install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C w40 rev-parse HEAD)" = "$W40"
+          cp "w40/$BASE" "evidence/$BRIDGE/W40SemanticBase.lean"
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          printf '%s\n' "$GITHUB_SHA" "$CANONICAL" "$FORMAL" "$W40" > results/pins.txt
+      - name: Compile exact ancestor modules and the conditional H3 bridge
+        run: python3 -I "evidence/$BRIDGE/check.py" formal canonical evidence results
+      - name: Retain sources, diagnostics and axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w93-bridge-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 14
