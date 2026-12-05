@@ -4,7 +4,7 @@
   "worker": "w159",
   "branch": "research/math-fleet/w159",
   "claimed_at": "2026-12-05T09:40:36.365451+00:00",
-  "status": "IN_PROGRESS",
+  "status": "BLOCKED_EARLIER_FILING",
   "upstream": "lefttosolve2/open-math-agents:main",
   "upstream_base": "afca2931cc3318b338d22628b34657912da3fb03",
   "prerequisite": {
@@ -34,10 +34,10 @@
   ],
   "lean_status": "The original proof passed the stock checker. A one-byte module documentation correction is independently reviewed and queued for clean stock replay.",
   "checkpoint": {
-    "time": "2026-12-05 10:43:47 UTC",
+    "time": "2026-12-05 10:58:32 UTC",
     "source_commit": "ec6fa816beeddda830947358d9d14c55dc3ee220",
     "source_blob": "8beec8a7c4f17b06822194707379b0d84b74a02e",
-    "stage": "Warning-free revision submitted for its exact stock replay.",
+    "stage": "Existing upstream proof PR opened before our public filing. Duplicate publication is on hold.",
     "literal_sorry_count": 0,
     "literal_admit_count": 0,
     "passing_static_gate": {
@@ -79,5 +79,26 @@
         "w159/STATE.json"
       ]
     }
+  },
+  "publication_hold": {
+    "checked_at_utc": "2026-12-05 10:58:32 UTC",
+    "worker": "w159",
+    "problem_id": "Green69.green_69.R5.H1",
+    "action": "hold_publication",
+    "reason": "Another contributor filed a distinct proof of the exact same registered leaf before this worker made a public filing.",
+    "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/197995",
+    "opened_at": "2026-12-05T10:52:23Z",
+    "head_repository": "leandromusser/open-math-agents",
+    "head_sha": "da54108030cd853269361a6b7c579cbbe4933d47",
+    "author": "leandromusser",
+    "changed_files": [
+      "proofs/Green69.green_69.R5.H1.lean"
+    ],
+    "proof_lines": 300,
+    "our_public_submission": null,
+    "our_clean_candidate": "1b78086015fff2994b6248eeddb398dc80df2e99",
+    "our_working_bytes_sha256": "d130fd5203b6669b5cb7860ecc9bfd870bfe0f7e7e1810c1d5a30079d1b6b268",
+    "prior_stock_checker_accepted_at": "2026-12-05T10:24:38Z",
+    "next": "Finish the final-byte stock replay and monitor the earlier filing. Resume only if the earlier item closes without landing and the authoritative filing checks clear."
   }
 }
