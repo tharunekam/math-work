@@ -26,6 +26,14 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          path: period-worker
+          ref: 83066c60ddfe623024bcd45d8f62bda1ce6a181e
+          sparse-checkout: |
+            research/math-fleet/workers/w147/sha
+            research/math-fleet/workers/w147/sha-quotients
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           path: registry
           repository: lefttosolve2/open-math-agents
           ref: 0fc25ebec133404b0ba28ea80a6abadb7f1953ee
@@ -48,13 +56,14 @@ jobs:
           cp worker/research/math-fleet/workers/w147/descent/FiniteGaloisDescent.lean kernel/BSDResearch/
           cp worker/research/math-fleet/workers/w147/descent/RegisteredShaDescent.lean kernel/BSDResearch/
           cp worker/research/math-fleet/workers/w147/descent/factor/RegisteredShaFactor.lean kernel/BSDResearch/
-          cp worker/research/math-fleet/workers/w147/sha/{FiniteCocycleOrbit,OrbitPeriod,RegisteredShaTorsion,RegisteredPeriod}.lean kernel/BSDResearch/
-          cp worker/research/math-fleet/workers/w147/sha-quotients/FiniteQuotientPeriod.lean kernel/BSDResearch/
+          cp period-worker/research/math-fleet/workers/w147/sha/{FiniteCocycleOrbit,OrbitPeriod,RegisteredShaTorsion,RegisteredPeriod}.lean kernel/BSDResearch/
+          cp period-worker/research/math-fleet/workers/w147/sha-quotients/FiniteQuotientPeriod.lean kernel/BSDResearch/
           cp worker/research/math-fleet/workers/w147/descent/degree/RegisteredSplittingDegree.lean kernel/BSDResearch/
           cp worker/research/math-fleet/workers/w147/descent/principal/RegisteredPrincipalSplittingDegree.lean kernel/BSDResearch/
           cp worker/research/math-fleet/workers/w147/descent/index/{CocycleOrbitIndex,RegisteredPeriodIndex,RegisteredTwistedOrbits}.lean kernel/BSDResearch/
           cp worker/research/math-fleet/workers/w147/descent/abstract/RegisteredEmbeddedExtensions.lean kernel/BSDResearch/
           git -C worker rev-parse HEAD > results/worker-commit
+          git -C period-worker rev-parse HEAD > results/period-worker-commit
           git -C registry rev-parse HEAD > results/registry-commit
           sha256sum kernel/OMAStatements/*.lean kernel/BSDResearch/*.lean > results/source-sha256
           curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
@@ -99,6 +108,18 @@ jobs:
               m = re.search(r"'BSDResearch\."+name+r"' depends on axioms:\s*\[([^\]]*)\]",raw,re.S)
               assert m and set(s.strip() for s in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'}, raw[-4000:]
           PY
+      - name: Preserve successfully produced kernel objects and hashes
+        if: always()
+        shell: bash
+        run: |
+          if test -d kernel && test -d results; then
+            cd kernel
+            find OMAStatements BSDResearch -maxdepth 1 -type f \( -name '*.olean*' -o -name '*.ir' \) -print0 | sort -z > ../results/objects.list0
+            if test -s ../results/objects.list0; then
+              tar --null -T ../results/objects.list0 -czf ../results/kernel-objects.tar.gz
+              xargs -0 sha256sum < ../results/objects.list0 > ../results/object-sha256
+            fi
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
