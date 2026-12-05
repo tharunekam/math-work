@@ -6,6 +6,7 @@ const cases = [
   [8898,6859,[3969,5302,6380,8898,10214,11735,13384,15155]],
   [2363,1728,[4331,5664,7637,8546,10738,12107,13970,16316,18904]],
   [3763,2662,[4883,5843,8232,8979,10543,12491,15052,17025,19398,22052]],
+  [22848,15625,[4022,6082,8075,8984,10957,12166,15178,17432,20171,22848,25549]],
 ];
 function check([numerator, denominator, tail]) {
   const row = [...origin,...tail], sums = new Set();
@@ -52,4 +53,8 @@ function check([numerator, denominator, tail]) {
   return {depth:row.length, price:numerator+'/'+denominator, tail,
     tightRank:slacks.indexOf(0)+1, distinctTriples:sums.size, strictLevels:levels};
 }
-console.log(JSON.stringify({command:'node verify_optimal15_pair_frontiers.mjs',origin,cases:cases.map(check)},null,2));
+const depth = process.argv[2] === undefined ? null : Number(process.argv[2]);
+const selected = depth === null ? cases : cases.filter(c => origin.length+c[2].length===depth);
+if (selected.length===0) throw Error('unknown fixed-prefix depth');
+const command = 'node verify_optimal15_pair_frontiers.mjs'+(depth===null?'':' '+depth);
+console.log(JSON.stringify({command,origin,cases:selected.map(check)},null,2));
