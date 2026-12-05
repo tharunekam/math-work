@@ -65,3 +65,24 @@ assert abs(minor) == 3
 print("five-set facets", len(facets), "ridge degrees", sorted(degrees.items()))
 print("binary rank", len(binary), "ternary rank", len(ternary), "integer minor", minor)
 print("ternary cycle in lexicographic facet order", z)
+
+# Determine the whole physical closure on this ground. A five-set in the
+# rational span must use only occupied four-ridges. In each such column
+# outside the family, one original facet can be exchanged to get a unit.
+candidates = [t for t in combinations(range(8), 5) if t not in facets
+              and all(r in ridges for r in combinations(t, 4))]
+assert len(candidates) == 7
+for coface in candidates:
+    y = [(-1)**coface.index(next(iter(set(coface)-set(r)))) if set(r)<=set(coface) else 0
+         for r in ridges]
+    adjugate_coordinates = []
+    for j in range(len(facets)):
+        square = [boundary[i][:] for i in selected]
+        for h, i in enumerate(selected):
+            square[h][j] = y[i]
+        adjugate_coordinates.append(determinant(square))
+    assert all(sum(a*b for a, b in zip(row, adjugate_coordinates)) == minor*target
+               for row, target in zip(boundary, y))
+    assert {abs(a) for a in adjugate_coordinates} == {1, 2}
+print("extra physical columns supported on the same rows", len(candidates))
+print("each extra column admits a literal determinant-one exchange")
