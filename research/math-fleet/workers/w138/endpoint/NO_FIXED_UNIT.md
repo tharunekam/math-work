@@ -1,0 +1,5 @@
+# No fixed forced endpoint bit
+
+For each omitted endpoint and every possible first pair (i,j), at least one valid old orientation has no true four-arm beginning at that pair. Likewise at least one old orientation has no false five-arm beginning there. Thus no fixed input unit of either polarity occurs across all valid old orientations. This assertion concerns the initial monochromatic-arm units, before taking implication closure.
+
+For deletion of 0, six terminal pairs were shared by the original 256 projections: (1,2), (2,5), (8,13), (10,13), (11,13), and (12,13). For deletion of 15, the only shared terminal was (7,8) in the reversed label system. For each such pair, a further valid old orientation was found after adding clauses forbidding true four-arms that begin with that pair. The old orientations and their masks are included in no-fixed-unit.jsonl. No forced-true pair was shared even in the initial sample. Independently check the pairwise intersections of the complete masks with `python3 check_no_fixed_unit.py`.
