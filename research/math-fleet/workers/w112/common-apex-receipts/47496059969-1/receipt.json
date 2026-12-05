@@ -1,0 +1,82 @@
+{
+  "source_commit": "af7ec7558efd46aa76fc96da59d4e74af6a5ae0f",
+  "canonical_commit": "cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sources": {
+    "OMAStatements.S_mo_364725": {
+      "path": "statements/mo-364725.lean",
+      "sha256": "ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c",
+      "blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62"
+    },
+    "OMAReductions.R_mo_364725_R2": {
+      "path": "reductions/mo-364725.R2.lean",
+      "sha256": "f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258",
+      "blob": "8aa2c0a7fbe7863b060425fa2d319b89d016b073"
+    },
+    "SignedColumnBasis": {
+      "path": "research/math-fleet/workers/w112/SignedColumnBasis.lean",
+      "sha256": "fed5955ec75d5a544283f13c006217bcc822649d621d4a3d1110f1c9d24c4a8e",
+      "blob": "a747e70926f116b2a172c652934dbe6f93836bfd"
+    },
+    "RelativeChains": {
+      "path": "research/math-fleet/workers/w112/RelativeChains.lean",
+      "sha256": "dd7ce21347c897f61e782335379223c224c63718d04daeed4df8f91cfe3485b1",
+      "blob": "ea005e07b3a1f83d346f3dbffaaaabfe40e4a856"
+    },
+    "CoverChains": {
+      "path": "research/math-fleet/workers/w112/CoverChains.lean",
+      "sha256": "05f42e01a5731efd25babe53c627c93430cc60a6a062fccca5f43c651a3b14bf",
+      "blob": "e2614a7dabe61fee8520e35c5971f54c898bd6d5"
+    },
+    "CompletionBasis": {
+      "path": "research/math-fleet/workers/w112/CompletionBasis.lean",
+      "sha256": "7f89b71c44803c33c5bc7033f809c0d8f27ff1bb127c13b1fe55f3ce5dd5829f",
+      "blob": "223f19d44d37589e93b9d9aba6fb70be5775b3d0"
+    },
+    "SelectFacets": {
+      "path": "research/math-fleet/workers/w112/SelectFacets.lean",
+      "sha256": "15bae41c94a47256687197db711b1b3af1383fa28c8c909a0ee83940753e530a",
+      "blob": "ceab0aea393a84b9cc603994f29b2b7752759618"
+    },
+    "CoverProjection": {
+      "path": "research/math-fleet/workers/w112/CoverProjection.lean",
+      "sha256": "da449becb48e7c0c77ec3035969d96817c4ab009696c9f239c5a872f929ea6c0",
+      "blob": "8d92535c45b167f2ab4bb138f314c6c6df459707"
+    },
+    "CommonApex": {
+      "path": "research/math-fleet/workers/w112/CommonApex.lean",
+      "sha256": "a294c797043fc9002c1653e626d27cb8623c0aafc744527b4e0fb9c7a84faa66",
+      "blob": "c94be7897935939b76e60d9415847da34284dcea"
+    }
+  },
+  "commands": [
+    {
+      "label": "canonical",
+      "argv": [
+        "lake",
+        "build",
+        "OMAReductions.R_mo_364725_R2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "SignedColumnBasis",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/SignedColumnBasis.olean",
+        "SignedColumnBasis.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "declarations": [
+    "W112.CoverProjection.eval_projected",
+    "W112.CoverProjection.choose_avoiding_columns",
+    "W112.CommonApex.extend_of_common_apex",
+    "W112.CommonApex.registered_extension_of_common_apex"
+  ]
+}
