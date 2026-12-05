@@ -41,7 +41,7 @@ private theorem word_mem (row u : List Nat) (lo : Nat)
     refine ⟨a,List.mem_filter.mpr ⟨ok a (by simp),by simpa using above a (by simp)⟩,?_⟩
     exact List.mem_map.mpr ⟨u,suffix,rfl⟩
 
-private theorem representative (row u : List Nat) (h : Nat)
+theorem representative (row u : List Nat) (h : Nat)
     (ok : ∀ a∈u, a∈row) (sz : u.length=h) : ∃ v∈words row h 0, v.Perm u := by
   let cmp (a b : Nat) := decide (a≤b)
   let v := u.mergeSort cmp
