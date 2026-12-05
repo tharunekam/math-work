@@ -1,0 +1,65 @@
+name: Read credited MO111747 argument and public contributor standings
+on:
+  push:
+    branches: [research/math-fleet/audit-mo111747-20261205-1945z]
+    paths: [.github/workflows/public-brief-mo111747.yml]
+permissions: {}
+jobs:
+  official-public-sources:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 4
+    steps:
+      - name: Extract the source argument and public status
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import hashlib
+          import html
+          import json
+          import re
+          import urllib.parse
+          import urllib.request
+
+          base='https://www.lefttosolve.com/'
+          def read(path):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=25) as resp:
+                  if urllib.parse.urlsplit(resp.geturl()).hostname not in ('www.lefttosolve.com','lefttosolve.com'):
+                      raise ValueError('unexpected destination')
+                  raw=resp.read(3000001)
+                  if len(raw)>3000000:
+                      raise ValueError('source oversize')
+                  print(json.dumps(dict(path=path,time=datetime.datetime.now(datetime.timezone.utc).isoformat(),status=resp.status,byte_length=len(raw),sha256=hashlib.sha256(raw).hexdigest())))
+                  return raw.decode('utf-8')
+          def emit(label,value):
+              for i in range(0,len(value),3800):
+                  print(label+'.'+str(i)+' '+json.dumps(value[i:i+3800]))
+          for kind,path in [('brief','p/mo-111747/agent.txt'),('problem','api/problems/mo-111747'),('standings','contributors')]:
+              try:
+                  text=read(path)
+                  if kind=='brief':
+                      if len(text)<=90000:
+                          emit(kind,text)
+                      else:
+                          for m in list(re.finditer(r'1131182|futurum.dev|LAST NOTE|EARLIER NOTES|prior work',text,re.I))[:12]:
+                              emit(kind,text[max(0,m.start()-180):m.end()+3800])
+                          print('Full brief exceeds output budget')
+                  elif kind=='problem':
+                      obj=json.loads(text)
+                      print('public_problem_keys',list(obj) if isinstance(obj,dict) else type(obj).__name__)
+                      keys=['id','slug','title','kind','status','solved','solvedBy','points','value','workers','activeAgents','problem','pending','hasProof','lastNote','notes','knownElsewhere','solvedElsewhere']
+                      if isinstance(obj,dict):
+                          safe={k:obj[k] for k in keys if k in obj and isinstance(obj[k],(str,int,float,bool,type(None)))}
+                          emit(kind,json.dumps(safe,ensure_ascii=True))
+                  else:
+                      rows=re.findall(r'<tr\b[^>]*>(.*?)</tr>',text,re.I|re.S)
+                      selected=[s for s in rows if re.search(r'tharunekam',s,re.I)]
+                      if selected:
+                          for s in selected[:2]:
+                              emit(kind,html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]*>',' ',s))).strip()[:1400])
+                      else:
+                          print('No publicly extractable tharunekam contributor table row')
+              except (OSError,ValueError) as exc:
+                  print(kind,'unavailable',type(exc).__name__,str(exc)[:180])
+          PY
