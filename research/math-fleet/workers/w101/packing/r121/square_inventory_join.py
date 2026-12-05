@@ -16,6 +16,7 @@ def select_masks(atlas,n,budget):
     full=(1<<n)-1
     rows=[(mask,side) for mask,side in atlas.items() if mask<full]
     size=len(rows);width=(size+7)//8
+    minimum=min((m.bit_count() for m,s in rows),default=n+1)
     packed=[bytearray(width) for k in range(n)]
     for i,(m,s) in enumerate(rows):
         v=m;b=i//8;q=1<<(i%8)
@@ -34,7 +35,7 @@ def select_masks(atlas,n,budget):
         nonlocal nodes,capped
         if not todo:return []
         if not minimum_depth and todo in atlas:return [todo]
-        if todo.bit_count()<14:return None
+        if todo.bit_count()<2*minimum:return None
         if nodes>=budget:capped=True;return None
         nodes+=1
         opts=None;best=size+1;words=todo
@@ -67,7 +68,6 @@ def main():
     a=p.parse_args();assert 39<=a.from_n<=a.to_n<=96
     files=sorted(Path(a.src).rglob("square-*.jsonl.gz"))
     atlas={};novel=set()
-    small={}
     def add(m,s,boxes,novel_source):
         if m.bit_length()>a.to_n:return
         if m in atlas:return
