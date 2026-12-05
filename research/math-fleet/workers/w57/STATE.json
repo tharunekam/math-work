@@ -9,32 +9,40 @@
   "registry_claim": "0302b4b5fc208120f7774acebd317da7c426ca3f",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "ad267b41e0a38919798d34081edf7bb39dc9ca03",
-    "path": "research/math-fleet/workers/w57/erdos99/lean/W57PatchHall.lean"
+    "commit": "4cb503bfe28ccfcb78fe633d6316a86de2a2db64",
+    "path": "research/math-fleet/workers/w57/erdos99/lean/W57LatticeThreshold.lean"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
     "path": "research/math-fleet/workers/w57/erdos41/HANDOFF.json"
   },
   "verified_helpers": {
-    "evidence": "https://github.com/tharunekam/math-work/actions/runs/47468022204",
+    "source": "df74898bfacb5a27fd26d65089eabdbdc799edb9",
     "modules": [
-      "W57Centers",
-      "W57Minimizer"
+      "W57Centers.lean",
+      "W57GraphBall.lean",
+      "W57LatticeCount.lean",
+      "W57Patch.lean",
+      "W57Peeling.lean",
+      "W57Rhombic.lean",
+      "W57Minimizer.lean",
+      "W57LatticeMean.lean",
+      "W57PatchFree.lean",
+      "W57Directions.lean",
+      "W57RingProjection.lean",
+      "W57Size.lean",
+      "W57LatticeDiscrete.lean",
+      "W57PatchHall.lean",
+      "W57LatticeFloor.lean"
     ],
-    "result": "At least one contact component fails every open half-diameter ball cover.",
+    "all_modules_replayed": true,
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47470134119",
+    "exit_code": 0,
     "receipt": {
-      "commit": "4365fa0b066dc02d92e47e57608fbda04c734a06",
-      "path": "research/math-fleet/workers/w57/erdos99/receipts/70835d7/helper-receipt.json"
+      "commit": "5840fd477d16111132719bc73249f504ce177775",
+      "path": "research/math-fleet/workers/w57/erdos99/receipts/df74898/helper-receipt.json"
     },
-    "additional": {
-      "revision": "47f509d28ca3a9ac71e5f5f865eaf89718aa755a",
-      "modules": [
-        "W57GraphBall",
-        "W57Size"
-      ],
-      "scope": "Both modules compiled, replayed and passed transitive axiom audit in a multi-module run that also reported failures in separate modules. There is a contact component of size at least D+1 and a component of size at least sqrt(pi*n)/2."
-    }
+    "scope": "Necessary conditions on global optimizers, exact discrete triangular-lattice competitors, global replacement matching and bounds on the contact graph. These claims do not prove the root theorem."
   },
   "checked_mathematical_obstruction": {
     "commit": "f05ed170488080f5b2c05812e1b87ea3ca356070",
@@ -43,10 +51,24 @@
   },
   "open_obligation": "Force an exact equilateral unit triangle using global optimality for every sufficiently large cardinality. Triangle-free local minima with near-optimal density defeat a local rigidity or tolerance argument.",
   "current_research": {
-    "global_replacement": "research/math-fleet/workers/w57/erdos99/PATCH-REPLACEMENT.md",
-    "ring_cap": "research/math-fleet/workers/w57/erdos99/RING-DIRECTIONS.md",
-    "pending": "Independent Hall matching, scalar-product boundary caps, rhombic lattice contact classification and Eisenstein norm rounding are being replayed at the checkpoint. The n−1 continuous diameter estimate is a prior result of the FP19 authors.",
-    "gap": "For arbitrary large triangle-free globally optimal configurations, construct a strict mixed-packing improvement or prove the FP19 bound on isolated points. Local examples can satisfy the known component and density conditions."
+    "diameter_path": {
+      "file": "research/math-fleet/workers/w57/erdos99/DIAMETER-PATH.md",
+      "cut": "Naveen Stewart; pinned published Euclidean adaptation",
+      "source": "ddfb79fe0543192e8210084a454a59abfea3d5f6",
+      "kernel": "Pending extended run"
+    },
+    "lattice_class": {
+      "file": "research/math-fleet/workers/w57/erdos99/LATTICE-TRIANGLES.md",
+      "source": "4cb503bfe28ccfcb78fe633d6316a86de2a2db64",
+      "kernel": "Pending extended run",
+      "scope": "Exact triangle for n≥283 when all sites lie in one isometric copy of the unit triangular lattice. In a counterexample the fraction on any such lattice is at most 2/3+O(1/sqrt(n))."
+    },
+    "local_obstructions": [
+      "research/math-fleet/workers/w57/erdos99/LOCAL-MINIMA.md",
+      "research/math-fleet/workers/w57/erdos99/PATCH-REPLACEMENT.md",
+      "research/math-fleet/workers/w57/erdos99/RING-DIRECTIONS.md"
+    ],
+    "gap": "The known constraints permit a connected ring of unit edges with free nonlattice sites. A proof must force an exact triangle for arbitrary sufficiently large global minimizers or exclude all such configurations. The FP19 free-site bound is one equivalent global route."
   },
   "upstream_recheck": {
     "main": "d7c105dc7228f6f856b40d08f846b2e3b92690e4",
