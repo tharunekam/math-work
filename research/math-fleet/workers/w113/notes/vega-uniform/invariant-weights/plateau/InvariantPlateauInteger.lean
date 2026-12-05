@@ -1,7 +1,10 @@
+import Init
 import C00PrimitiveGuard
 
 namespace VegaPlateauInteger
 open VegaC00Primitive (bit rowMask)
+
+noncomputable section
 
 structure Aff where
   c : Int
@@ -73,4 +76,5 @@ def verified (r : Row) : Bool :=
 
 def checked (p m : Nat) : Bool := bit m p || verified (row p m)
 
+end
 end VegaPlateauInteger
