@@ -88,7 +88,7 @@ received = set(free) | {name for name,_ in reports}
 receipt.update(expected=sorted(expected), missing=sorted(expected-received), axiom_free=free,
     unexpected=sorted({a.strip() for _,xs in reports for a in xs.split(',')}-permitted),
     axiom_reports=reports)
-receipt['passed'] = (len(expected)==12 and received==expected and not receipt['unexpected']
+receipt['passed'] = (len(expected)==14 and received==expected and not receipt['unexpected']
     and all(s['exit_code']==0 for s in receipt['steps'])
     and all((results/s['log']).stat().st_size==0 for s in receipt['steps'] if s['module']!='StressGuard'))
 (results / 'STRESS_KERNEL_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
