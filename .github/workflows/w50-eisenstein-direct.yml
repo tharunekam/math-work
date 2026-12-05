@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: w50-direct-eisenstein-20261205
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
@@ -65,7 +65,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in incidence/EisensteinTernary incidence/EisensteinTriangleFamily finite/PlanarGram incidence/EisensteinPlanarSites incidence/EisensteinExtremalWords incidence/EisensteinGradePartners incidence/EisensteinFamilyDirect incidence/EisensteinTipExtrema incidence/EisensteinTerminalGrade; do
+          for module in incidence/EisensteinTernary incidence/EisensteinTriangleFamily finite/PlanarGram incidence/EisensteinPlanarSites incidence/EisensteinExtremalWords incidence/EisensteinGradePartners incidence/EisensteinFamilyDirect incidence/EisensteinTipExtrema incidence/EisensteinTerminalGrade incidence/EisensteinTrianglePairs incidence/EisensteinCrossCounts incidence/EisensteinSparseCounts; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
