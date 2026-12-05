@@ -61,6 +61,8 @@ theorem hcReverseState_step {μ : YoungDiagram} {k : ℕ} {p : Cell} {tail : Lis
     rw [picked]
     change xs.head?.bind (fun last => some (hcUndoPath xs t, hcUnrecordGrid p last h)) = _
     rw [hhead]
+    change some (hcUndoPath xs t, hcUnrecordGrid p a h) = some (t',h')
+    rfl
   · refine ⟨?_,admissible,?_,?_,?_,?_⟩
     · intro u hu v hv edge
       exact newOrder u (List.mem_cons_of_mem p hu) v (List.mem_cons_of_mem p hv) edge (nohead u hu)
