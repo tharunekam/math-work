@@ -1,0 +1,95 @@
+name: Prove an entire historical frontier-6 child in the ordinary Lean kernel
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: [.github/workflows/w117-aux-f6-full-child-kernel.yml, 'research/math-fleet/audits/20261205-w117-frontier6/F6UnitCore.lean', 'research/math-fleet/audits/20261205-w117-frontier6/emit_dpll_kernel.py']
+permissions:
+  contents: write
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 790fe5b5b06dd87539fe97ab83aef00668909695
+          path: support
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/audits/20261205-w117-sparse-cases
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact parent, replay the original proof, and preserve all generated Lean sources
+        run: |
+          set -euo pipefail
+          mkdir -p suite receipts
+          cp evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/{KernelBridge,ResidualCases}.lean suite/
+          cp support/research/math-fleet/audits/20261205-w117-sparse-cases/SparseCore.lean suite/
+          cp evidence/research/math-fleet/audits/20261205-w117-frontier6/F6UnitCore.lean suite/
+          python3 evidence/research/math-fleet/audits/20261205-w117-frontier6/emit_dpll_kernel.py --residual evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual --audit evidence/research/math-fleet/audits/20261205-w117-frontier6 --out suite | tee receipts/reconstruction.log
+          cp suite/{kernel-source.tar.gz,source-binding.json,modules.txt} receipts/
+          git -C evidence rev-parse HEAD > receipts/source-commit.txt
+          cd evidence
+          treepath=research/math-fleet/audits/20261205-w117-frontier6/generated
+          ref=refs/heads/research/math-fleet/aux-w117-frontier6
+          export GIT_INDEX_FILE="$RUNNER_TEMP/child-source-index"
+          for attempt in {1..20}; do
+            git fetch --quiet --depth=1 --no-tags origin "$ref"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            for f in kernel-source.tar.gz source-binding.json modules.txt; do
+              id=$(git hash-object -w "../suite/$f")
+              git update-index --add --cacheinfo "100644,$id,$treepath/$f"
+            done
+            tree=$(git write-tree)
+            if test "$tree" = "$(git show -s --format=%T "$parent")"; then break; fi
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m 'Green17 frontier 6: save source-complete kernel reconstruction of all 559 terminal conflicts, zero sorry')
+            if git push --quiet origin "$commit:$ref"; then echo "$commit" | tee ../receipts/generated-commit.txt;break;fi
+            sleep 5
+          done
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Compile all original-kernel conflicts, exact Boolean joins and rTTTTT conclusion
+        run: |
+          set -euo pipefail
+          cp suite/*.lean formal/
+          cp lean-version.txt receipts/
+          cd formal
+          git rev-parse HEAD > ../receipts/formal-base.txt
+          git -C .lake/packages/mathlib rev-parse HEAD > ../receipts/mathlib-base.txt
+          sha256sum KernelBridge.lean ResidualCases.lean SparseCore.lean F6*.lean > ../receipts/sources.sha256
+          test "$(git hash-object SparseCore.lean)" = "94666ac0de86f0ab4f2d7792bf06d1576c9db661"
+          while read -r m; do
+            echo "lake env lean -j1 -o $m.olean $m.lean" | tee -a ../receipts/commands.txt
+            /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/$m.time" lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; exec lean -j1 -o "$1.olean" "$1.lean"' bash "$m" 2>&1 | tee "../receipts/$m.log"
+          done < ../receipts/modules.txt
+          grep -F 'Green17Bridge.FrontierSix.DPLL.historical6_rTTTTT_excluded' ../receipts/F6Closed.log
+          if grep -E 'sorryAx|declaration uses .sorry.|warning:|error:' ../receipts/*.log; then exit 1; fi
+          sha256sum KernelBridge.olean ResidualCases.olean SparseCore.olean F6*.olean > ../receipts/oleans.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-frontier6-entire-original-rTTTTT-kernel
+          path: receipts
