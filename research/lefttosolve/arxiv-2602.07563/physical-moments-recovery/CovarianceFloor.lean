@@ -28,7 +28,8 @@ theorem coordinate_covariance {Ω T : Type*} [MeasurableSpace Ω] [MeasurableSpa
   have hy0 : Integrable (fun z => B - F A z) ν := (integrable_const B).sub hcut
   have hcross :
       (∫ p : Ω × T, (X p.1 - A)*(B - F A p.2) ∂μ.prod ν) = 0 := by
-    rw [integral_prod_mul, hcenter, zero_mul]
+    have fact := integral_prod_mul (μ := μ) (ν := ν) (fun x => X x - A) (fun z => B - F A z)
+    simpa only [hcenter, zero_mul] using fact
   have hmain : Integrable (fun p : Ω × T => (X p.1 - A)*(F (X p.1) p.2 - B))
       (μ.prod ν) :=
     ((hX.comp_fst ν).sub (memLp_const A)).integrable_mul (hR.sub (memLp_const B))
