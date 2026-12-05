@@ -63,7 +63,7 @@ jobs:
           mkdir result
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
           printf '%s\n' "$GITHUB_SHA" > result/worker.txt
-          sha256sum "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean" "evidence/$PROOFS/deletions/VegaDeletion.lean" >result/source.sha256
+          sha256sum "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/uniform-interpolation/SelectorCover.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean" "evidence/$PROOFS/deletions/VegaDeletion.lean" >result/source.sha256
       - name: Read pinned Formal Conjectures
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -94,8 +94,8 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           { printf 'import Mathlib\n'
-            awk '$1 != "import"' "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean" "evidence/$PROOFS/deletions/VegaDeletion.lean"
-            printf '\n#print axioms W160UniformInterpolation.interpolate_interval\n#print axioms W160UniformInterpolation.convex_pair_bound\n#print axioms W160SharpNeighborhood.interpolate_all_directions\n#print axioms W160VegaDeletion.all_core_deletions\n#print axioms W160VegaDeletion.injective_of_separating\n'
+            awk '$1 != "import"' "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/uniform-interpolation/SelectorCover.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean" "evidence/$PROOFS/deletions/VegaDeletion.lean"
+            printf '\n#print axioms W160SelectorCover.sparse_on_hull\n#print axioms W160UniformInterpolation.interpolate_interval\n#print axioms W160UniformInterpolation.convex_pair_bound\n#print axioms W160SharpNeighborhood.interpolate_all_directions\n#print axioms W160VegaDeletion.all_core_deletions\n#print axioms W160VegaDeletion.injective_of_separating\n'
           } > formal/Interpolation.lean
           printf 'lake env lean Interpolation.lean\n' >result/command.txt
           rc=0
@@ -103,7 +103,7 @@ jobs:
           printf '%s\n' "$rc" >result/lean.exit
           cat result/lean.stdout result/lean.stderr
           test "$rc" -eq 0
-          for lemma in W160UniformInterpolation.interpolate_interval W160UniformInterpolation.convex_pair_bound W160SharpNeighborhood.interpolate_all_directions W160VegaDeletion.injective_of_separating; do
+          for lemma in W160SelectorCover.sparse_on_hull W160UniformInterpolation.interpolate_interval W160UniformInterpolation.convex_pair_bound W160SharpNeighborhood.interpolate_all_directions W160VegaDeletion.injective_of_separating; do
             grep -F "'$lemma' depends on axioms:" result/lean.stdout
           done
           if grep -Ei 'sorryAx|declaration uses .sorry.|error:' result/lean.stdout result/lean.stderr; then exit 1; fi
