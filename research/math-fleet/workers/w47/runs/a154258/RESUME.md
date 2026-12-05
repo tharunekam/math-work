@@ -2,6 +2,17 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 progress at 08:01 UTC
+
+The full representation theorem remains open. The current registered state and the run-specific receipts are in [STATE.json](../../STATE.json).
+
+* In the 19-module pinned run, Lean checked both inequalities giving the order of growth of distinct represented integers in every inhabited unsupported class. For a fixed upper bound on the prime residual, Lean also bounded the excess of witness triples over distinct outputs by a constant times the logarithm of the numerical cutoff. The complete kernel output is [archived here](verification/hosted-4b17d5ba.log).
+* An entire progression of counterexamples requires at least 25 different odd primes dividing its step. Their largest is at least 2203 and their second-largest is at least 257. The resulting lower bound for the step is 6728586184097928412684992762149317865505. The two-factor restriction follows from the 30 three-position prohibitions [in the B251 certificate](weighted-cover/second-largest/triples/b251.json). The B151 subresult has a fully independent [replay](weighted-cover/second-largest/triples/validation/receipt.json).
+* A direct search across 1,139,512 selected integers in the interval from 100000000001 through 1000000000000 found at least eight distinct prime residuals at every tested input. Each attained minimum was recounted by independent enumeration. [Candidate and witness receipts](height-beam/review.json).
+* The odd-input 3000 exclusion has a finished 81-prime core search. The even-input run is separate. [Odd-input receipt](pair-orbit/weighted-3000/odd-reservoir.log).
+
+The sharp logarithmic leading coefficient for the unsupported class, and the two-prime five-position escape, have separate compiler requests. Consult the current receipt before attributing either conclusion to Lean. The remaining root question is whether each individual integer above the checked range has a prime residual.
+
 All 14 supporting Lean modules passed together against the canonical toolchain. The 32 axiom reports and exact build command are in verification/hosted-dd24c203.*. The universal conjecture remains under active research.
 
 ## Checked mathematical reductions

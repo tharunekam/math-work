@@ -2,6 +2,12 @@
 
 The registered statement is the universal assertion in statements/oeis-a154258.lean. The official upstream submission would go in proofs/oeis-a154258.lean. The root is open.
 
+## December 5 receipts
+
+The 19-module run on commit 4b17d5ba07d44afc43fa3874634299db76c7b76c passed with Lean 4.33.1. Every source hash and every reported axiom dependency are in the [full checker output](verification/hosted-4b17d5ba.log). The last module counts collisions below a numerical cutoff and proves the logarithmic bound on distinct outputs having more than one witness triple. The statements in this run are helper theorems for the registered conjecture.
+
+The two numerical searches through 2200 and the three-position searches through 251 are finite computational certificates. Their conclusions concern prime factors of the step of an entire progression of counterexamples. Commands, source and checks are included with the [2200 exclusion](weighted-cover/RANGE-2200.md) and the [three-position lifting certificate](weighted-cover/second-largest/triples/b251.json).
+
 ## Latest complete check
 
 All 14 modules in check-modules.sh compiled at dd24c2031d66d318aa58674463e335d88197fbd1. All exits were zero and there were no compiler warnings. The 32 printed declaration reports list only propext, Classical.choice and Quot.sound or subsets. See verification/hosted-dd24c203.log and verification/hosted-dd24c203.json for the complete checker output, exact command, versions, source and upstream hashes. [Hosted Lean check](https://github.com/tharunekam/math-work/actions/runs/47443877469)
