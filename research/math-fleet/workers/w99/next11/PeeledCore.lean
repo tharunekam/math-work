@@ -55,14 +55,14 @@ ledger, and the full seed floor that the present target supplies. -/
 theorem peeled_core {a : ℕ} {P : Finset ℕ} (hlarge : 2^80 < a)
     (hm : a%6=1)
     (hP : ∀ p ∈ P, p.Prime ∧ 3 < p ∧ p ∉ ({23,137,547} : Finset ℕ))
-    (E : (2^a+1)*256*(∏ p ∈ P,p+1) = 2^(a+1)*243*(∏ p ∈ P,p))
+    (E : (2^a+1)*256*(∏ p ∈ P,(p+1)) = 2^(a+1)*243*(∏ p ∈ P,p))
     (floor : ∀ p ∈ P, p ∣ 2^a+1 → 2^81 ≤ p)
     (hsmall : ({5,7,11} : Finset ℕ) ⊆ P) (h17 : 17 ∉ P) :
     ∃ R : Finset ℕ,
       (∀ q ∈ R, q.Prime ∧ q ∉ ({2,3,5,7,11,17,23,137,547} : Finset ℕ)) ∧
       (∑ q ∈ R,(q+1).factorization 2)+13 = a ∧
       (∑ q ∈ R,(q+1).factorization 3) = 2 ∧
-      (2^a+1)*(∏ q ∈ R,q+1) =
+      (2^a+1)*(∏ q ∈ R,(q+1)) =
         2^(∑ q ∈ R,(q+1).factorization 2)*10395*(∏ q ∈ R,q) ∧
       (∀ q ∈ R, q ∣ 2^a+1 → 2^81 ≤ q) ∧
       (¬ 5 ∣ 2^a+1) ∧ (¬ 7 ∣ 2^a+1) ∧ (¬ 11 ∣ 2^a+1) := by
@@ -71,20 +71,20 @@ theorem peeled_core {a : ℕ} {P : Finset ℕ} (hlarge : 2^80 < a)
   have good {p} (hp : p ∈ R) := hP p (Finset.mem_sdiff.mp hp).1
   have hD1 : ∏ p ∈ D, (p+1) = 576 := by dsimp [D]; decide +kernel
   have hD2 : ∏ p ∈ D, p = 385 := by dsimp [D]; decide +kernel
-  have hu : (∏ p ∈ P, p+1) = 576 * ∏ p ∈ R, p+1 := by
+  have hu : (∏ p ∈ P, (p+1)) = 576 * ∏ p ∈ R, (p+1) := by
     rw [← Finset.prod_sdiff (f := fun p : ℕ => p+1) hsmall]
-    change (∏ p ∈ R,p+1) * (∏ p ∈ D,p+1) = 576 * ∏ p ∈ R,p+1
+    change (∏ p ∈ R,(p+1)) * (∏ p ∈ D,(p+1)) = 576 * ∏ p ∈ R,(p+1)
     rw [hD1, Nat.mul_comm]
   have hv : (∏ p ∈ P, p) = 385 * ∏ p ∈ R, p := by
     rw [← Finset.prod_sdiff (f := fun p : ℕ => p) hsmall]
     change (∏ p ∈ R,p) * (∏ p ∈ D,p) = 385 * ∏ p ∈ R,p
     rw [hD2, Nat.mul_comm]
   rw [hu,hv,pow_succ] at E
-  have norm : 2^13*(2^a+1)*(∏ q ∈ R,q+1) =
+  have norm : 2^13*(2^a+1)*(∏ q ∈ R,(q+1)) =
       2^a*10395*(∏ q ∈ R,q) := by
     apply Nat.eq_of_mul_eq_mul_left (by decide : 0<18)
     calc
-      _ = (2^a+1)*256*(576*∏ q ∈ R,q+1) := by ring
+      _ = (2^a+1)*256*(576*∏ q ∈ R,(q+1)) := by ring
       _ = _ := E
       _ = _ := by ring
   have hv0 : a.factorization 3 = 0 := Nat.factorization_eq_zero_of_not_dvd
@@ -98,14 +98,14 @@ theorem peeled_core {a : ℕ} {P : Finset ℕ} (hlarge : 2^80 < a)
         ((Nat.prime_three.pow_dvd_iff_le_factorization (by decide : (10395:ℕ) ≠ 0)).mpr h)
     omega
   obtain ⟨w2,w3⟩ := residual_weights (by omega : 0<a) (Nat.odd_iff.mpr (by omega))
-    (Q := R) (fun p hp => ⟨(good hp).1, by have := (good hp).2.1; omega,
+    (Q := R) (K := 10395) (c := 13) (fun p hp => ⟨(good hp).1, by have := (good hp).2.1; omega,
                                   by have := (good hp).2.1; omega⟩)
     (by decide) (by decide) norm
-  have reduced : (2^a+1)*(∏ q ∈ R,q+1) =
+  have reduced : (2^a+1)*(∏ q ∈ R,(q+1)) =
         2^(∑ q ∈ R,(q+1).factorization 2)*10395*(∏ q ∈ R,q) := by
     apply Nat.eq_of_mul_eq_mul_left (by decide : 0 < (2:ℕ)^13)
     calc
-      _ = 2^13*(2^a+1)*(∏ q ∈ R,q+1) := by ring
+      _ = 2^13*(2^a+1)*(∏ q ∈ R,(q+1)) := by ring
       _ = _ := norm
       _ = _ := by rw [←w2,pow_add]; ring
   refine ⟨R, ?_, w2, by omega, reduced, ?_, ?_, ?_, ?_⟩

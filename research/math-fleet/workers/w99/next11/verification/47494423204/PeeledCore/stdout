@@ -1,0 +1,50 @@
+PeeledCore.lean:75:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ x ∈ P, (x + 1)
+in the target expression
+  ∏ p ∈ P, p + 1 = 576 * ∏ p ∈ R, p + 1
+
+a : ℕ
+P : Finset ℕ
+hlarge : 2 ^ 80 < a
+hm : a % 6 = 1
+hP : ∀ p ∈ P, Nat.Prime p ∧ 3 < p ∧ p ∉ {23, 137, 547}
+E : (2 ^ a + 1) * 256 * (∏ p ∈ P, p + 1) = 2 ^ (a + 1) * 243 * ∏ p ∈ P, p
+floor : ∀ p ∈ P, p ∣ 2 ^ a + 1 → 2 ^ 81 ≤ p
+hsmall : {5, 7, 11} ⊆ P
+h17 : 17 ∉ P
+D : Finset ℕ := {5, 7, 11}
+R : Finset ℕ := P \ D
+good : ∀ {p : ℕ}, p ∈ R → Nat.Prime p ∧ 3 < p ∧ p ∉ {23, 137, 547}
+hD1 : ∏ p ∈ D, (p + 1) = 576
+hD2 : ∏ p ∈ D, p = 385
+⊢ ∏ p ∈ P, p + 1 = 576 * ∏ p ∈ R, p + 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+PeeledCore.lean:87:43: error: unsolved goals
+a : ℕ
+P : Finset ℕ
+hlarge : 2 ^ 80 < a
+hm : a % 6 = 1
+hP : ∀ p ∈ P, Nat.Prime p ∧ 3 < p ∧ p ∉ {23, 137, 547}
+floor : ∀ p ∈ P, p ∣ 2 ^ a + 1 → 2 ^ 81 ≤ p
+hsmall : {5, 7, 11} ⊆ P
+h17 : 17 ∉ P
+D : Finset ℕ := {5, 7, 11}
+R : Finset ℕ := P \ D
+E : (2 ^ a + 1) * 256 * (576 * ∏ p ∈ R, p + 1) = 2 ^ a * 2 * 243 * (385 * ∏ p ∈ R, p)
+good : ∀ {p : ℕ}, p ∈ R → Nat.Prime p ∧ 3 < p ∧ p ∉ {23, 137, 547}
+hD1 : ∏ p ∈ D, (p + 1) = 576
+hD2 : ∏ p ∈ D, p = 385
+hu : ∏ p ∈ P, p + 1 = 576 * ∏ p ∈ R, p + 1
+hv : ∏ p ∈ P, p = 385 * ∏ p ∈ R, p
+⊢ 147456 + (∏ q ∈ R, q) * 147456 + (∏ q ∈ R, q) * 2 ^ a * 147456 + 2 ^ a * 147456 =
+    256 + (∏ q ∈ R, q) * 147456 + (∏ q ∈ R, q) * 2 ^ a * 147456 + 2 ^ a * 256
+PeeledCore.lean:103:8: error: Expected type must not contain metavariables
+  0 < ?m.960
+PeeledCore.lean:103:20: error: Expected type must not contain metavariables
+  ¬2 ∣ ?m.960
+'MathFleet.W99.NextEleven.peeled_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

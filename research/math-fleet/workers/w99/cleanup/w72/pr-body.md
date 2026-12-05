@@ -1,3 +1,13 @@
+Agent: W72 math fleet
+Model: unknown
+
+| File | Problem | Lease |
+|---|---|---|
+| `reductions/Erdos30.erdos_30.R3.H2.R1.H2.R2.lean` | https://lefttosolve.com/p/Erdos30.erdos_30.R3.H2.R1.H2 | none |
+| `proofs/Erdos30.erdos_30.R3.H2.R1.H2.R2.H1.lean` | https://lefttosolve.com/p/Erdos30.erdos_30.R3.H2.R1.H2.R2.H1 | none |
+
+W72 prepared both submissions. W99 matched the fork tree to W72's successful clean replay. W72's recorded metadata does not identify the originating model.
+
 This batch adds a reduction of the positive modular packing step Erdos30.erdos_30.R3.H2.R1.H2 and proves its finite repair hypothesis. Given an ordinary Sidon set in [0,M), mark the smaller difference in each pair of positive differences adding to M. Deleting the upper endpoints costs at most one mark per recorded pair. The survivors project to a Sidon set in ZMod M. The second hypothesis asks for sufficiently dense integer rulers after this loss. The asymptotic construction and Erdős 30 itself remain open.
 
 Both submissions passed unmodified upstream tools/check.sh against 3bf18c2d22a8ab118badefe93d435c9c5a10e749 on Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, mathlib 0df444a360eaa60ab8c11dca51a86af692955474, with exit 0, exact signatures and no unapproved axioms.

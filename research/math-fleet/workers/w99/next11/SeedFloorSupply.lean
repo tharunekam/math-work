@@ -1,6 +1,4 @@
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+import Mathlib
 
 /-! Exact supply of each low residual prime in the registered next-prime-11
 balance. The seed-floor hypothesis comes from @alanaut24's reduction.
@@ -28,7 +26,7 @@ This preserves the global product constraint when an individual q is
 temporarily unmatched in a finite search prefix. -/
 theorem low_prime_supply {a q : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ 3 < p)
-    (E : (2 ^ a + 1) * 256 * (∏ p ∈ P, p + 1) =
+    (E : (2 ^ a + 1) * 256 * (∏ p ∈ P, (p+1)) =
       2 ^ (a + 1) * 243 * (∏ p ∈ P, p))
     (floor : ∀ p ∈ P, p ∣ 2 ^ a + 1 → 2 ^ 81 ≤ p)
     (hq : q ∈ P) (hlt : q < 2 ^ 81) :
@@ -43,10 +41,10 @@ theorem low_prime_supply {a q : ℕ} {P : Finset ℕ}
   have h243 : ¬ q ∣ 243 := fun h =>
     hn3 (hqp.dvd_of_dvd_pow (show q ∣ 3 ^ 5 from h))
   have h2a : ¬ q ∣ 2 ^ (a+1) := fun h => hn2 (hqp.dvd_of_dvd_pow h)
-  have hu : (∏ p ∈ P, p+1) ≠ 0 := (Finset.prod_pos (fun p _ => Nat.succ_pos p)).ne'
+  have hu : (∏ p ∈ P, (p+1)) ≠ 0 := (Finset.prod_pos (fun p _ => Nat.succ_pos p)).ne'
   have hv : (∏ p ∈ P, p) ≠ 0 := (Finset.prod_pos (fun p hp => (hP p hp).1.pos)).ne'
   have val := congrArg (fun n : ℕ => n.factorization q) E
-  change (((2^a+1)*256)*(∏ p ∈ P,p+1)).factorization q =
+  change (((2^a+1)*256)*(∏ p ∈ P,(p+1))).factorization q =
     (((2^(a+1))*243)*(∏ p ∈ P,p)).factorization q at val
   rw [Nat.factorization_mul (by positivity) hu, Nat.factorization_mul (by positivity) hv,
       Nat.factorization_mul (a := 2^a+1) (by positivity) (by decide),

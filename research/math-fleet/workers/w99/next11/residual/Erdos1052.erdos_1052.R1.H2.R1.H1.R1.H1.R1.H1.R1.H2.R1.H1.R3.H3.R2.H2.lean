@@ -6541,11 +6541,17 @@ theorem seventeen_impossible {a : ℕ} {P : Finset ℕ} (ha : 256 ≤ a) (hodd :
     · exact (by decide : ¬ 3 ∣ 2) (Nat.prime_three.dvd_of_dvd_pow hd)
     · obtain ⟨p,hp,hd⟩ := (Prime.dvd_finsetProd_iff Nat.prime_three.prime _).mp hd
       exact h3 (((Nat.prime_dvd_prime_iff_eq Nat.prime_three (good p hp).1).mp hd).symm ▸ hp)
-  have C : Ctx (restore P) a := { hP := good, hz := h3, E := hfull
-    s1 := fun c hc hc2 hc3 => s1 c hc hc2 (hn3 hc3)
-    s3 := fun c hc hc2 hc3 => s3 c hc hc2 (hn3 hc3)
-    s6 := fun c hc hc2 hc3 => s6 c hc hc2 (hn3 hc3)
-    hc547 := h547, hc5 := h547, led := led, hm := ha }
+  have C : Ctx (restore P) a :=
+    { hP := good
+      hz := h3
+      E := hfull
+      s1 := fun c hc hc2 hc3 => s1 c hc hc2 (hn3 hc3)
+      s3 := fun c hc hc2 hc3 => s3 c hc hc2 (hn3 hc3)
+      s6 := fun c hc hc2 hc3 => s6 c hc hc2 (hn3 hc3)
+      hc547 := h547
+      hc5 := h547
+      led := led
+      hm := ha }
   apply root_false C x0
   apply inv_root C _ (by decide +kernel) _ (by decide) (by decide)
   · intro x hx

@@ -2336,20 +2336,20 @@ open OMA.OddBothSearch
 
 theorem seventeen_impossible {a : ℕ} {P : Finset ℕ} (ha : 256 ≤ a) (hodd : a%2=1)
     (hP : ∀ p ∈ P, p.Prime ∧ 3 < p ∧ p ∉ ({23,137,547} : Finset ℕ))
-    (E : (2^a+1)*256*(∏ p ∈ P,p+1) = 2^(a+1)*243*(∏ p ∈ P,p))
+    (E : (2^a+1)*256*(∏ p ∈ P,(p+1)) = 2^(a+1)*243*(∏ p ∈ P,p))
     (h5 : 5 ∈ P) (h7 : 7 ∈ P) (h11 : 11 ∈ P) (h17 : 17 ∈ P) : False := by
   obtain ⟨good,h3⟩ := restored_primes hP
-  have hfull : (2^a+1)*(1+3^7)*(∏ p ∈ restore P,p+1) =
+  have hfull : (2^a+1)*(1+3^7)*(∏ p ∈ restore P,(p+1)) =
       2^(a+1)*3^7*(∏ p ∈ restore P,p) := restored_balance hP E
   have hn3 : ∀ {c : ℕ}, c ≠ 3 → c ∉ ({3} : Finset ℕ) := fun h hx =>
     h (Finset.mem_singleton.mp hx)
   obtain ⟨s1, _, s3, _, _, s6, _, s8⟩ :=
     facts good (prime_dvd_prime_pow (z := 3) (e := 7) (by decide)) hfull
   have h547 := s8 547 prime_547 (by decide) (hn3 (by decide)) ⟨4,rfl⟩
-  have led : ¬ 3^7 ∣ ∏ p ∈ restore P,p+1 := by
+  have led : ¬ 3^7 ∣ ∏ p ∈ restore P,(p+1) := by
     intro h
     have hm := Nat.mul_dvd_mul (three_dvd_two_pow_add_one hodd) h
-    have h8 : 3^7*3 ∣ (2^a+1)*(1+3^7)*(∏ p ∈ restore P,p+1) := by
+    have h8 : 3^7*3 ∣ (2^a+1)*(1+3^7)*(∏ p ∈ restore P,(p+1)) := by
       convert Nat.dvd_mul_right_of_dvd hm (1+3^7) using 1 <;> ring
     rw [hfull,show 2^(a+1)*3^7*(∏ p ∈ restore P,p) =
       3^7*(2^(a+1)*(∏ p ∈ restore P,p)) by ring] at h8
@@ -2358,11 +2358,17 @@ theorem seventeen_impossible {a : ℕ} {P : Finset ℕ} (ha : 256 ≤ a) (hodd :
     · exact (by decide : ¬ 3 ∣ 2) (Nat.prime_three.dvd_of_dvd_pow hd)
     · obtain ⟨p,hp,hd⟩ := (Prime.dvd_finsetProd_iff Nat.prime_three.prime _).mp hd
       exact h3 (((Nat.prime_dvd_prime_iff_eq Nat.prime_three (good p hp).1).mp hd).symm ▸ hp)
-  have C : Ctx (restore P) a := { hP := good, hz := h3, E := hfull
-    s1 := fun c hc hc2 hc3 => s1 c hc hc2 (hn3 hc3)
-    s3 := fun c hc hc2 hc3 => s3 c hc hc2 (hn3 hc3)
-    s6 := fun c hc hc2 hc3 => s6 c hc hc2 (hn3 hc3)
-    hc547 := h547, hc5 := h547, led := led, hm := ha }
+  have C : Ctx (restore P) a :=
+    { hP := good
+      hz := h3
+      E := hfull
+      s1 := fun c hc hc2 hc3 => s1 c hc hc2 (hn3 hc3)
+      s3 := fun c hc hc2 hc3 => s3 c hc hc2 (hn3 hc3)
+      s6 := fun c hc hc2 hc3 => s6 c hc hc2 (hn3 hc3)
+      hc547 := h547
+      hc5 := h547
+      led := led
+      hm := ha }
   apply root_false C x0
   apply inv_root C _ (by decide +kernel) _ (by decide) (by decide)
   · intro x hx

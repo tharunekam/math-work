@@ -11,7 +11,7 @@ open scoped BigOperators
 
 theorem source_above {a q : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ 3 < p)
-    (E : (2 ^ a + 1) * 256 * (∏ p ∈ P, p + 1) =
+    (E : (2 ^ a + 1) * 256 * (∏ p ∈ P, (p+1)) =
       2 ^ (a + 1) * 243 * (∏ p ∈ P, p))
     (floor : ∀ p ∈ P, p ∣ 2 ^ a + 1 → 2 ^ 81 ≤ p)
     (hq : q ∈ P) (hlt : q < 2 ^ 81) :
@@ -19,10 +19,10 @@ theorem source_above {a q : ℕ} {P : Finset ℕ}
   have hqp := (hP q hq).1
   have hgt := (hP q hq).2
   have hd : q ∣ ∏ p ∈ P, p := Finset.dvd_prod_of_mem id hq
-  have hleft : q ∣ (2 ^ a + 1) * 256 * (∏ p ∈ P, p + 1) := by
+  have hleft : q ∣ (2 ^ a + 1) * 256 * (∏ p ∈ P, (p+1)) := by
     rw [E]
     exact dvd_mul_of_dvd_right hd _
-  have hu : q ∣ ∏ p ∈ P, p+1 := by
+  have hu : q ∣ ∏ p ∈ P, (p+1) := by
     rcases hqp.dvd_mul.mp hleft with hcoeff | hsucc
     · rcases hqp.dvd_mul.mp hcoeff with hseed | h256
       · exact False.elim ((Nat.not_le_of_gt hlt) (floor q hq hseed))
@@ -51,7 +51,7 @@ upper boundary. A check may eliminate it as soon as every possible crossing
 is forbidden, even if several primes in it share one large supplier. -/
 theorem crosses_cut {a : ℕ} {P T : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ 3 < p)
-    (E : (2 ^ a + 1) * 256 * (∏ p ∈ P, p + 1) =
+    (E : (2 ^ a + 1) * 256 * (∏ p ∈ P, (p+1)) =
       2 ^ (a + 1) * 243 * (∏ p ∈ P, p))
     (floor : ∀ p ∈ P, p ∣ 2 ^ a + 1 → 2 ^ 81 ≤ p)
     (hne : T.Nonempty) (sub : T ⊆ P) (small : ∀ p ∈ T, p < 2 ^ 81) :

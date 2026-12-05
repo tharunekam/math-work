@@ -11,10 +11,13 @@ source, output = (Path(a).resolve() for a in sys.argv[1:3])
 output.mkdir(parents=True, exist_ok=True)
 modules = ["SeedFloorSupply", "SeedFloorCut", "PeeledSupply385", "PeeledCore", "PriorSeventeen",
            "SmallSuppliersData", "SmallSuppliers", "ForcedSuppliersData", "ForcedSuppliers",
-           "HardPrefixData", "HardPrefix", "GlobalBridge"]
+           "HardPrefixData", "HardPrefix", "Prior17BridgeOnly", "GlobalBridge"]
 if len(sys.argv) > 3:
     changed = set(Path(sys.argv[3]).read_text().splitlines())
     modules = [name for name in modules if name + ".lean" in changed]
+    # GlobalBridge includes the complete 173-piece PriorSeventeen certificate.
+    if "GlobalBridge" in modules and "PriorSeventeen" in modules:
+        modules.remove("PriorSeventeen")
 failed = False
 for name in modules:
     path = source / (name + ".lean")
