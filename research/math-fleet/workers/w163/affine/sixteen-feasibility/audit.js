@@ -1,0 +1,14 @@
+function rank(rows){const p=new Map(); for(let x of rows){while(x){let k=x.toString(2).length;if(p.has(k))x^=p.get(k);else{p.set(k,x);break}}}return p.size}
+
+function dual(A,m){A=[...A].sort((a,b)=>a-b);const n=A.length,E=[],ids=new Map(),same=new Map(),eq=[]; const id=(i,j)=>ids.get(i*n+j); for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){ids.set(i*n+j,1n<<BigInt(E.length));E.push([i,j])}
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){let line=[A[i]^A[j],A[i]^A[k],A[j]^A[k]].sort((a,b)=>a-b).join(","),x=id(i,j)^id(i,k)^id(j,k);if(same.has(line))eq.push(x^same.get(line));else same.set(line,x)}
+const D=new Map(),deps=[];for(let t=0;t<E.length;t++){let [i,j]=E[t],d=A[i]^A[j],top=1<<(31-Math.clz32(d)),x=(1<<m)|(A[i]&top?A[j]:A[i]),v=1n<<BigInt(t);if(!D.has(d))D.set(d,new Map());let p=D.get(d);while(x){let k=31-Math.clz32(x);if(p.has(k)){const [q,w]=p.get(k);x^=q;v^=w}else{p.set(k,[x,v]);break}}if(!x)deps.push(v)}
+const P=new Map(),cyc=[];for(let v of deps){let x=0;for(let t=0;t<E.length;t++)if((v>>BigInt(t))&1n){const [i,j]=E[t];x^=(1<<i)^(1<<j)}while(x){let k=31-Math.clz32(x);if(P.has(k)){const [q,w]=P.get(k);x^=q;v^=w}else{P.set(k,[x,v]);break}}if(!x)cyc.push(v)}
+return {gap:rank(eq.concat(cyc))-rank(eq),cycles:cyc.length}}
+
+function audit(){let state=163;const rng=n=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return (state>>>8)%n};const sample=(N,k,exclude=[])=>{let s=new Set(exclude),a=[];while(a.length<k){let x=rng(N);if(!s.has(x)){s.add(x);a.push(x)}}return a};const totals={random:0,fullFlat:0,quotient8:0,quotient9:0,tripleSquares:0,planeTriples:0,nonzeroCycles:0};function check(A,m,tag){if(new Set(A).size!==16)throw Error("size");let r=dual(A,m);if(r.gap)throw Error(JSON.stringify({A,m,tag,r}));totals[tag]++;if(r.cycles)totals.nonzeroCycles++}
+for(let t=0;t<1500;t++){let m=5+rng(3),N=1<<m;check(sample(N,16),m,"random");check([...Array(8).keys(),...sample(N,8,[...Array(8).keys()])],m,"fullFlat")}
+for(let t=0;t<1500;t++){for(let q of [8,9]){let Q=t%2===0?(q===8?[1,2,3,4,5,6,7]:[1,2,3,4,5,6,7,8]):sample(16,q-1,[0]);let A=[...Array(8).keys(),...Q.map(x=>8*x+rng(8))];if(q===8){let y=A[8+rng(7)];A.push((y&~7)|((y+rng(7)+1)&7))}check(A,7,q===8?"quotient8":"quotient9")}}
+for(let t=0;t<1500;t++){let Q=sample(32,4,[0]), A=[0,1,2,3];for(let x of Q){let miss=rng(4);for(let j=0;j<4;j++)if(j!==miss)A.push(4*x+j)}check(A,7,"tripleSquares");let b=8+rng(8);let T=[b,b^1,b^2,b^3],misses=T.map(x=>4*x+rng(4)), B=[0,1,2,3];for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(4*T[i]+j!==misses[i])B.push(4*T[i]+j);let xor=misses.reduce((a,b)=>a^b,0),h=xor||1;if(h>3)throw Error("projection");let pair=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++){let z=4*T[i]+j;if(z!==misses[i]&&(z^h)!==misses[i])pair.push(z)}let S=new Set(pair);if(S.size!==8)throw Error("pair");for(let x of S)for(let y of S)for(let z of S)if(!S.has(x^y^z))throw Error("not flat");check(B,7,"planeTriples")}
+return totals}
+console.log(JSON.stringify(audit()));
