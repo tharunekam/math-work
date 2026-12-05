@@ -115,6 +115,8 @@ jobs:
           cp ../upstream/reductions/erdos-132.R1.H1.R1.lean OMAReductions/R_erdos_132_R1_H1_R1.lean
           lean -o OMAReductions/R_erdos_132_R1.olean OMAReductions/R_erdos_132_R1.lean
           lean -o OMAReductions/R_erdos_132_R1_H1_R1.olean OMAReductions/R_erdos_132_R1_H1_R1.lean
+          cp "$odd/OddConvexErase.lean" OddConvexErase.lean
+          check_module OddConvexErase
           cp "$odd/OddCentralConvex.lean" OddCentralConvex.lean
           check_module OddCentralConvex
           python - <<'PY' || exit 1
