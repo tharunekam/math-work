@@ -26,7 +26,11 @@ def build(stage, base, fork, direct_hash=None):
         raise ValueError("unknown submission stage")
     bounds = [[(row["path"], row["sha256"]) for row in group] for group in groups]
     paths = [path for group in bounds for path, _ in group]
-    source = (HERE / "sign-cases.yml").read_text()
+    template = HERE / "sign-cases.yml"
+    if not template.is_file():
+        template = next(parent / ".github/workflows/w129-sign-cases.yml" for parent in HERE.parents
+                        if (parent / ".github/workflows/w129-sign-cases.yml").is_file())
+    source = template.read_text()
     source = source.replace("Official Lean checks for the eight H4 sign cases",
                             "Verify the clean H4 " + stage + " fork submission")
     source = source.replace("w129-sign-cases.yml","w129-clean-" + stage + ".yml")

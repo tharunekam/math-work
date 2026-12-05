@@ -1,6 +1,4 @@
 """Verify the phase-one publication commit offline from its canonical Git base."""
-from pathlib import Path
-import argparse,re
 from clean_fork_check import build
 
 BASE = 'ecd11c4acf562aceeae4a14a0a8af77ff66e0ecb'
