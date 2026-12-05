@@ -12,7 +12,7 @@ The original conjecture remains open. The finite coefficient is exactly one thro
 
 Each published tuple has a canonical input, deterministic reconstruction, exact rational rank table and independent enumeration of every difference and unordered sum including doubles. H13, H14 and H15 also have a separate bitset replay.
 
-At commit `e13723db`, the prefix build checked 35 declarations across 13 modules, and the perfect-difference build checked 29 across 11 modules. They cover 57 distinct declarations after removing overlap. They include the prescribed-prefix equivalence, exact affine slope, finite-deletion bounds and the permanent-survivor and protected-recursion results. Both builds also report failed modules. The quantitative density transfer and the full infinite construction remain open.
+At commit `e13723db`, the prefix build checked 35 declarations across 13 modules, and the perfect-difference build checked 29 across 11 modules. They cover 57 distinct declarations after removing overlap. They include the prescribed-prefix equivalence, exact affine slope, finite-deletion bounds and the permanent-survivor and protected-recursion results. Both builds also report failed modules. A subsequent source-matched build checked seven further declarations about floor dilations, bringing the combined total to 64. In particular, applying $x\mapsto\lfloor\alpha x\rfloor$ with $\alpha\ge2$ preserves the Sidon property. The quantitative density transfer and the full infinite construction remain open.
 
 - [Finite witnesses at H11 and H12](finite/README.md)
 - [H13 tuple and replay](finite/H13/README.md)
@@ -33,6 +33,7 @@ At commit `e13723db`, the prefix build checked 35 declarations across 13 modules
 - [Permanent survivors and protected recursion Lean audit](receipts/extended-perfect-audit.json)
 - [Counting Lean audit](receipts/range-count-audit.json)
 - [Arbitrary prescribed prefixes and terminal windows](arbitrary-horizon/PREFIX-AND-TERMINAL-WINDOW.md)
+- [Floor-dilation Lean audit](receipts/floor-dilation-audit.json)
 - [Exact affine slope](EXACT-AFFINE-SLOPE.md)
 - [Real example and integer rounding](real-obstruction/REAL-SHELL-OBSTRUCTION.md)
 - [Initial Lean audit](receipts/prefix-initial-audit.json)
