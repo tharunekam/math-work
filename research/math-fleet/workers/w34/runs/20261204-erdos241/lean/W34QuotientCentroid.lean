@@ -32,10 +32,10 @@ theorem quotient_centroid {A : Finset G} (hB3 : IsB3 A) (hS : signedSupport A=Fi
   simp only [sum_section hinj ha] at h
   have htr : (∑ i : D, ∑ j : D, ∑ k : D, fiberWeight π l r (u i+u j-u k)) =
       Fintype.card D • (∑ i : D, l (u i)) := by
-    simpa only [fiberWeight,map_sub,map_add,hu] using triple_moment (l ∘ u) r
+    simpa only [fiberWeight,map_sub,map_add,hu,Function.comp_apply] using triple_moment (l ∘ u) r
   have hdb : (∑ i : D, ∑ j : D, fiberWeight π l r (u i+u i-u j)) =
       (2:ℤ) • (∑ i : D, l (u i)) - ∑ i : D, l (u (i+i-r)) := by
-    simpa only [fiberWeight,map_sub,map_add,hu] using doubled_moment (l ∘ u) r
+    simpa only [fiberWeight,map_sub,map_add,hu,Function.comp_apply] using doubled_moment (l ∘ u) r
   rw [htr,hdb] at h
   simpa only [fiberWeight,hu,Finset.sum_ite_eq',Finset.mem_univ,if_true] using h
 

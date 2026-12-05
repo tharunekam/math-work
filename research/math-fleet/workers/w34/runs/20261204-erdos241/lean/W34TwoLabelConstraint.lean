@@ -13,6 +13,7 @@ variable {B C K : Type*} [AddCommGroup B] [Fintype B] [DecidableEq B]
 
 noncomputable def twoLabels (x y : B → C) : Finset (B × C) := labels x ∪ labels y
 
+omit [AddCommGroup B] [AddCommGroup C] in
 theorem mem_labels_iff (x : B → C) (p : B × C) :
     p ∈ labels x ↔ p.2=x p.1 := by
   classical
@@ -72,6 +73,7 @@ theorem sum_label_weight (x y : B → C) (hxy : ∀ i, x i ≠ y i)
   rw [sum_twoLabels x y hxy]
   simp [weight, Finset.sum_add_distrib]
 
+omit [AddCommGroup B] [DecidableEq C] in
 theorem sum_univ_weight [Fintype C] (l : C →+ K) (r : B) (n : ℕ) :
     (∑ a : B × C, weight l r n a) = ∑ c : C, (l c)^n := by
   classical

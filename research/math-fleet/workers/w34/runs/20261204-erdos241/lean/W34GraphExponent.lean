@@ -55,7 +55,7 @@ theorem four_smul_eq_zero {f : B → C} (hB3 : IsB3 (labels f))
   have hk := kill_of_constant hS (2*(Fintype.card B:ℤ)-2)
     (fun i => constant_of_bijective_double hB3 hS hd 0 i) y
   have hc : (Fintype.card C:ℤ) • y=0 := by
-    simpa using (card_nsmul_eq_zero (x:=y))
+    simp
   have hz : (4:ℤ)=4*(Fintype.card C:ℤ)-
       (Fintype.card B:ℤ)*(2*(Fintype.card B:ℤ)-2) := by
     nlinarith only [target_order hB3 hS]

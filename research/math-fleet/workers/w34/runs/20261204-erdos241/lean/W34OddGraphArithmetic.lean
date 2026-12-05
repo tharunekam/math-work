@@ -23,11 +23,11 @@ theorem factors_impossible {m k s : ℕ} (hm : 5 ≤ m) (hodd : k%2=1)
     by_contra! h
     interval_cases k <;> norm_num at hsq <;> omega
   have hmul := Nat.mul_le_mul_right k hk
-  have hlt : 2<m-k := by
+  have hlt : 2 < m-k := by
     rw [pow_two] at hsq
     omega
   have hx := four_dvd_large_factor hlt (show m-k ∣ 2^s from ⟨m+k,hprod.symm⟩)
-  have hy := four_dvd_large_factor (show 2<m+k by omega)
+  have hy := four_dvd_large_factor (show 2 < m+k by omega)
     (show m+k ∣ 2^s from ⟨m-k,by rw [← hprod,Nat.mul_comm]⟩)
   omega
 
@@ -45,7 +45,7 @@ theorem integer_order_impossible {m t s : ℕ} (hm : 5 ≤ m) {z : ℤ}
       omega
     · rw [abs_of_neg (lt_of_not_ge h)] at hkc
       omega
-  have hk : k≤m := by
+  have hk : k ≤ m := by
     by_cases h : k=0
     · omega
     have he := Nat.mul_le_mul_right k (show 1≤k by omega)

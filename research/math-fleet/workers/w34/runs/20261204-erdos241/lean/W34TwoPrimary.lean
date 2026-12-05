@@ -16,7 +16,7 @@ open W34GroupSigned W34GroupFourier W34HallCharacters W34HallReduction
 open W34TwoHistogram W34TwoDivisibility
 
 theorem recurrence_two_contradiction {R K : Type*} [CommRing R] [IsDomain R]
-    [CharZero R] [Field K] [CharP K 2] (φ : R →+* K)
+    [CharZero R] [CommRing K] [Nontrivial K] [CharP K 2] (φ : R →+* K)
     {m x x' y y' : R} (hm : (2:R) ∣ m)
     (hx : (2:R) ∣ x) (hx' : (2:R) ∣ x') (hy : (4:R) ∣ y) (hy' : (4:R) ∣ y')
     (hr : y*y'=(x*x'-(2*m-2))^2) : False := by
@@ -85,8 +85,8 @@ theorem amplitude_vanish_of_two_power [DecidableEq G] {A : Finset G} (hB3 : IsB3
         rw [hz',ampStar_eq_zero_of_amp_eq_zero A _ hz]
         exact ⟨dvd_zero _,dvd_zero _⟩
     obtain ⟨Q,hQ,hpQ⟩ := exists_residue_ideal OInt 2
-    letI : Q.IsMaximal := hQ
-    letI : CharP (OInt ⧸ Q) 2 := hpQ
+    let _ : Q.IsMaximal := hQ
+    let _ : CharP (OInt ⧸ Q) 2 := hpQ
     by_contra hnon
     have hnon' : amp A χ≠0 := by
       intro hz

@@ -33,8 +33,8 @@ theorem exists_surjective_zmod (G : Type*) [AddCommGroup G] [Fintype G]
   have hne : π z ≠0 := by
     intro he
     exact hz ((QuotientAddGroup.eq_zero_iff z).mp he)
-  letI : Module (ZMod p) (G ⧸ K) := QuotientAddGroup.zmodModule (fun x : G => ⟨x,rfl⟩)
-  let B := Module.Free.chooseBasis (ZMod p) (G ⧸ K)
+  let _ : Module (ZMod p) (G ⧸ K) := QuotientAddGroup.zmodModule (fun x : G => ⟨x,rfl⟩)
+  let B := Module.Basis.ofVectorSpace (ZMod p) (G ⧸ K)
   have hi : ∃ i, B.coord i (π z) ≠ 0 := by
     by_contra! h
     exact hne ((B.forall_coord_eq_zero_iff).mp h)

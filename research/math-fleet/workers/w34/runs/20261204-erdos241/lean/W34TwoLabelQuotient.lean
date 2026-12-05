@@ -85,7 +85,9 @@ theorem no_odd_prime_quotient (p : ℕ) [Fact p.Prime] (x y : B → C)
   rw [ZMod.card] at hp4
   have hp : p.Prime := Fact.out
   have hpmin := hp.two_le
-  have hp2 : p ≠ 2 := by rintro rfl; exact h2 (by decide)
+  have hp2 : p ≠ 2 := by
+    rintro rfl
+    exact h2 (by simpa using (ZMod.natCast_self 2))
   have hp4' : p ≠ 4 := by rintro rfl; norm_num at hp
   have hp3 : p=3 := by omega
   subst p

@@ -83,6 +83,7 @@ theorem signed_support_transport {A : Finset ℕ} (hB3 : W34Signed.IsB3 A) (x : 
   have hsum (f : ℤ → ℤ) : (∑ z ∈ castSet A, f z) = ∑ n ∈ A, f (n:ℤ) := by
     apply Finset.sum_image
     intro a _ b _ he
+    change (a:ℤ) = (b:ℤ) at he
     exact_mod_cast he
   simpa only [cast_signedSupport,card_castSet,hsum] using h
 

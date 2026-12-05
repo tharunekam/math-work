@@ -58,7 +58,7 @@ theorem amp_nsmul (A : Finset G) (β : AddChar G ℂ) (k : ℕ) :
   apply emb_injective
   simp only [emb_amp, amplitude, AddChar.nsmul_apply, map_sum, map_pow, emb_value]
 
-theorem residue_twist {K : Type*} [Field K] {p n : ℕ} [Fact p.Prime] [CharP K p]
+theorem residue_twist {K : Type*} [CommRing K] [IsDomain K] {p n : ℕ} [Fact p.Prime] [CharP K p]
     (φ : OInt →+* K) (A : Finset G) {α : AddChar G ℂ} (β : AddChar G ℂ)
     (hα : (p^n) • α = 0) (k : ℕ) :
     φ (amp A (k • (α+β))) = φ (amp A (k • β)) := by

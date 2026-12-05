@@ -61,7 +61,7 @@ theorem four_dvd_of_one_opposition (u v : B → Bool) (b : ℤ) (hb : (Fintype.c
   refine ⟨totalBothPlus u v-b, ?_⟩
   linarith [plus_identity u v, sign_identity u v]
 
-theorem not_power_two_of_four_dvd (m k : ℤ) (hm : 6≤m) (hk : k^2=m-2)
+theorem not_power_two_of_four_dvd (m k : ℤ) (hm : 6 ≤ m) (hk : k^2=m-2)
     (h4 : (4:ℤ)∣k) (n : ℕ) : (2:ℤ)^n ≠ m^2-m+2 := by
   intro horder
   obtain ⟨t, rfl⟩ := h4
@@ -71,7 +71,7 @@ theorem not_power_two_of_four_dvd (m k : ℤ) (hm : 6≤m) (hk : k^2=m-2)
     rw [hmeq]
     ring
   have hlarge : (4:ℤ)<m^2-m+2 := by nlinarith [sq_nonneg (m-3)]
-  have hn : 3≤n := by
+  have hn : 3 ≤ n := by
     by_contra! h
     interval_cases n <;> norm_num at horder <;> omega
   obtain ⟨j,hj⟩ := Nat.exists_eq_add_of_le hn

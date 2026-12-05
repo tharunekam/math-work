@@ -26,7 +26,7 @@ theorem exists_residue_ideal (R : Type*) [CommRing R] [Algebra.IsIntegral ℤ R]
   have hzero := (Ideal.Quotient.eq_zero_iff_mem).mpr hpQ
   simpa using hzero
 
-theorem prime_power_root_reduces_to_one {R K : Type*} [CommRing R] [Field K]
+theorem prime_power_root_reduces_to_one {R K : Type*} [CommRing R] [CommRing K] [IsDomain K]
     {p : ℕ} [Fact p.Prime] [CharP K p] (φ : R →+* K)
     {z : R} {n : ℕ} (hz : z ^ (p ^ n) = 1) : φ z = 1 := by
   have h : (φ z - 1) ^ (p ^ n) = 0 := by
@@ -34,7 +34,7 @@ theorem prime_power_root_reduces_to_one {R K : Type*} [CommRing R] [Field K]
   by_contra hn
   exact (pow_ne_zero _ (sub_ne_zero.mpr hn)) h
 
-theorem reduced_twisted_sum {ι R K : Type*} [CommRing R] [Field K]
+theorem reduced_twisted_sum {ι R K : Type*} [CommRing R] [CommRing K] [IsDomain K]
     {p : ℕ} [Fact p.Prime] [CharP K p] (φ : R →+* K)
     (s : Finset ι) (u v : ι → R) {n : ℕ}
     (hu : ∀ a ∈ s, u a ^ (p ^ n) = 1) (k : ℕ) :
@@ -44,7 +44,7 @@ theorem reduced_twisted_sum {ι R K : Type*} [CommRing R] [Field K]
   intro a ha
   rw [prime_power_root_reduces_to_one φ (hu a ha), one_mul]
 
-theorem vanish_of_reduced_recurrence {R K : Type*} [CommRing R] [Field K]
+theorem vanish_of_reduced_recurrence {R K : Type*} [CommRing R] [CommRing K] [IsDomain K]
     {p m : ℕ} [CharP K p] (φ : R →+* K) (hp : p ≠ 2) (hm : p ∣ m)
     {x y x' y' : R} (hx : φ x = 0) (hy : φ y = 0)
     (hrec : x ≠ 0 → y*y' = (x*x' - (2*(m:R)-2))^2) : x = 0 := by

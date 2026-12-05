@@ -21,12 +21,13 @@ theorem quad_pairs (s : B → ℤ) (χ : AddChar B ℂ) :
     quad s χ = ∑ i : B, ∑ j : B, ((s i:ℂ)*(s j:ℂ))*χ (i-j) := by
   unfold quad coeff
   simp only [map_sum, Finset.sum_mul, Finset.mul_sum]
+  conv_lhs => rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  simp [sub_eq_add_neg, AddChar.map_add_eq_mul, AddChar.map_neg_eq_conj, mul_comm,
-    mul_assoc, mul_left_comm]
+  simp only [sub_eq_add_neg, AddChar.map_add_eq_mul, AddChar.map_neg_eq_conj, map_mul, map_intCast]
+  ring
 
 theorem parseval (s : B → ℤ) :
     (∑ χ : AddChar B ℂ, quad s χ)=(Fintype.card B:ℂ)*((∑ i : B, (s i)^2):ℂ) := by
@@ -41,11 +42,10 @@ theorem parseval (s : B → ℤ) :
     _ = ∑ i : B, ∑ j : B, ((s i:ℂ)*(s j:ℂ))*(if i=j then (Fintype.card B:ℂ) else 0) := by
       simp only [← Finset.mul_sum, AddChar.sum_apply_eq_ite, sub_eq_zero]
     _ = _ := by
-      push_cast
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i hi
-      simp [mul_ite, pow_two, mul_comm, mul_left_comm, mul_assoc]
+      simp [mul_ite, pow_two, mul_comm, mul_assoc]
 
 theorem two_level_count (s : B → ℤ) (c : ℤ)
     (hlevel : ∀ χ : AddChar B ℂ, χ≠0 → quad s χ=0 ∨ quad s χ=(c:ℂ)) :

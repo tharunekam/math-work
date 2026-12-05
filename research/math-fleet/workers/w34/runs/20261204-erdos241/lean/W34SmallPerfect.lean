@@ -19,6 +19,7 @@ def orderedCheck (A : Finset G) : Prop :=
     p.1.1+p.1.2+p.2 = q.1.1+q.1.2+q.2 →
       ({p.1.1,p.1.2,p.2} : Multiset G) = {q.1.1,q.1.2,q.2}
 
+omit [DecidableEq G] in
 theorem isB3_of_orderedCheck {A : Finset G} (h : orderedCheck A) : IsB3 A := by
   intro m n hm hn hms hns hs
   obtain ⟨a,b,c,rfl⟩ := Multiset.card_eq_three.mp hm
