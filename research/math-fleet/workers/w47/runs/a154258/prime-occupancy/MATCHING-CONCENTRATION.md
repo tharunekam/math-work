@@ -1,0 +1,81 @@
+# Concentration of matched prime witnesses in every supported progression
+
+Let $m=\log X$, $X^{0.525}\le H\le X$, and $M=\operatorname{lcm}(2,q)$.
+Fix separated positive power bands for $F_s$ and $F_t^2$, with strict margins as in [the progression argument](GROWING-MODULUS-MATCHING.md). The index intervals have length between $cm$ and $Cm$, all their shifts are $o(X)$, and the shifts $d_{st}=F_s+F_t^2$ are distinct. Choose a residue and compatible input parity for which the finite local condition has a witness, and take the resulting residue modulo $M$. Put $k=\omega_{\mathrm{odd}}(q)$ and $B=6\cdot3^k$.
+
+For every fixed $A$, all $q\le m^A$, and all sufficiently large $X$, there are
+\[
+ \gg {H\over M\log(2B)}
+ \quad\text{inputs in this one class, each with}\quad
+ \gg {M\over\varphi(M)}\,{m\over B^2}
+\]
+pairwise matched prime representations. In particular the input proportion within the class is $\gg1/(1+k)$, uniformly in the prime factors, their powers, the supported residue and the parity. Both the ordinary and the squared Fibonacci indices are distinct within each matching, as are the primes. Constants may depend on the fixed power bands and $A$.
+
+## Counting a sparse set of admissible pairs
+
+Partition each index band into disjoint intervals of length $B$, leaving a shorter interval at the end. The [translated rectangle theorem](../index-obstructions/translated-gaps/UniformRectangle.md) supplies an admissible pair in each Cartesian product of two full intervals. Select exactly one such pair per product. Call the resulting set $D$. For $q\le m^A$ the factorial bound on $k$ implies $B=m^{o(1)}$, uniformly, so
+\[
+ |D|\asymp m^2/B^2,\qquad \max_v\deg_D(v)\ll m/B.
+\]
+A fixed ordinary index belongs to one ordinary-index interval and can contribute once per squared-index interval. The same argument works after interchanging the two indices. For each input $n$ let $G_n$ consist of the pairs in $D$ with a prime residual and the prescribed congruence for $n$. Denote its edge count by $E_n$ and maximum matching size by $\nu_n$. The uniform prime supply in each reduced progression from Alweiss–Luo, Theorem 2.3, gives
+\[
+ S=\sum_n E_n \gg {Hm\over\varphi(M)B^2}.
+\]
+
+## Singular factors in translated Fibonacci sequences
+
+Write $W(h)=\prod_{p\mid h}(1+1/p)$ for nonzero integers $h$. For every fixed real $r\ge1$, uniformly in integer $c$ and an interval $I$ of $O(m)$ consecutive nonnegative indices with $1\le|F_i-c|\le e^{Cm}$ whenever the difference is nonzero,
+\[
+ \sum_{i\in I:\,F_i\ne c} W(F_i-c)^r\ll_{C,r}m.
+\]
+Here and below $p$ is prime. The factors from $p>m^2$ are bounded by an absolute constant depending on $C,r$: the number of such divisors is at most $Cm/(2\log m)$, and each contributes at most $\exp(r/m^2)$. On the smaller primes expand $W^r$ into its positive squarefree-divisor sum with prime coefficients $a_r(p)=(1+1/p)^r-1$. For a nontrivial squarefree divisor $d$ write $T(d)=\max_{p\mid d}T_p$, where $T_p$ is the period of the consecutive Fibonacci pair modulo $p$. The congruence $d\mid F_i-c$ implies the corresponding congruence at a prime attaining $T(d)$. By Cassini's identity a prescribed residue occurs at most four times per period: for either parity the second coordinate satisfies a monic quadratic, and a given consecutive pair occurs once. Thus the number of indices in $I$ satisfying this divisibility condition is at most $4(Cm/T(d)+1)$.
+
+For $R\ge2$, each prime of period at most $R$ divides $P_R=\prod_{1\le j\le\lfloor R\rfloor}F_j$. Consequently
+\[
+ \sum_{d:\,T(d)\le R} a_r(d)\le W(P_R)^r\ll_r (\log(2R))^r.
+\]
+Indeed $\log P_R=O(R^2)$; apply the Mertens product up to $R^2$ and bound $\sum_{p\mid P_R,\,p>R^2}1/p$ by $O(1)$. Dyadically summing $a_r(d)/T(d)$ now gives a bounded total. The additive counting error contributes at most $\sum_{d:\,p\mid d\Rightarrow p\le m^2}a_r(d)\ll_r(\log(2m))^r$. After dividing by $m$ this term is bounded for fixed $r$. The divisor $1$ gives the initial $O(m)$.
+
+## Incidences with a common index
+
+For the ordinary-summand side, distinct pairs incident to the same squared index have shift difference $F_s-F_u$. For the squared-summand side, the same ordinary index gives difference $F_t^2-F_v^2$. Group the varying neighbor indices by their residue modulo 12 before squaring degrees, at a cost of at most 12 by Cauchy–Schwarz. In a squared-summand group, $W(F_t^2-F_v^2)\le W(F_{t+v})W(F_{t-v})$ for $t>v$. The map $(t,v)\mapsto(t+v,t-v)$ is injective. The ordinary groups can use the translated Fibonacci estimate directly. In both cases the sum of fourth powers of $W$ over all ordered off-diagonal pairs of neighbors and their common vertices is $O(m^3)$, using the bounded fourth moment over index intervals of length $O(m)$ and the $O(m)$ choices for the common index.
+
+Within $D$ the number of these ordered collision triples is at most $2|D|\max_v\deg_D(v)\ll m^3/B^3$. Hölder bounds the sum of their weights by
+\[
+ (m^3/B^3)^{3/4}(m^3)^{1/4}\ll m^3/B^{9/4}.
+\]
+The uniform two-form upper-bound sieve for each pair of shifts in the progression gives $O(HM W(h)/(\varphi(M)^2m^2))$ prime pairs. Diagonal terms use the single-prime upper bound $O(H/(\varphi(M)m))$. Therefore
+\[
+ \sum_n\sum_{v\in G_n}\deg_n(v)^2
+ \ll {Hm\over\varphi(M)B^2}
+ \left(1+{M\over\varphi(M)}B^{-1/4}\right)
+ \ll {Hm\over\varphi(M)B^2}.
+\]
+In the last inequality $M/\varphi(M)\le k+2$ by bounding the product over the at most $k+1$ distinct prime factors successively by $2/1,3/2,\ldots$. Exponential growth of $6\cdot3^k$ dominates $k+2$. The matched endpoints of a maximal matching meet every edge, so $E_n^2\le 2\nu_n\sum_v\deg_n(v)^2$. Cauchy–Schwarz over $n$ then yields
+\[
+ \sum_n\nu_n\gg {Hm\over\varphi(M)B^2}.
+\]
+
+## Pairs of arbitrary edges and the input count
+
+It remains to control the concentration of $\nu_n$ across the progression. For distinct $e,e'\in D$, put $h=d_e-d_{e'}$, which is nonzero and at most $e^{Cm}$ in absolute value. For small-prime squarefree $d$ as above, fix the squared index of $e$ and both indices of $e'$. The condition $d\mid h$ forces the ordinary index of $e$ into a fixed Fibonacci residue modulo a prime attaining $T(d)$. Enlarging to the full bands gives
+\[
+ {1\over |D|^2}\#\{e\ne e':d\mid d_e-d_{e'}\}
+   \ \ll\ \min\left(1,{C B^4\over T(d)}+{C B^4\over m}\right).
+\]
+For $T(d)\le B^4$, the sum of divisor coefficients for $W$ is $O(\log(2B))$. For $2^j B^4<T(d)\le2^{j+1}B^4$ use $O(2^{-j})$ for the first term and $O(\log(2^{j+1}B^4))$ for the coefficient sum. Their product sums to $O(\log(2B))$. The second term is summed only once over divisors on primes $\le m^2$, giving $O(B^4\log(2m)/m)$. The primes exceeding $m^2$ have a bounded product as before. It follows that
+\[
+ {1\over |D|^2}\sum_{e\ne e'}W(d_e-d_{e'})
+ \ll \log(2B)+{B^4\log(2m)\over m}
+ \ll \log(2B).
+\]
+Apply the same one- and two-form sieve bounds to $E_n^2$. Since $B=m^{o(1)}$,
+\[
+ \sum_n E_n^2
+ \ll {Hm\over\varphi(M)B^2}
+       + {HMm^2\log(2B)\over\varphi(M)^2B^4}
+ \ll {HMm^2\log(2B)\over\varphi(M)^2B^4}.
+\]
+There are at most $2H/M$ candidate inputs. Removing those with $\nu_n<c(M/\varphi(M))m/B^2$, for sufficiently small fixed $c$, leaves at least half the lower bound for $\sum\nu_n$. Cauchy–Schwarz on the remaining set, using $\nu_n\le E_n$, gives the asserted $\gg H/(M\log(2B))$ inputs.
+
+The persistence of the first moment after retaining one pair per box uses the published Alweiss–Luo prime minorant. The divisor and matching estimates above are elementary apart from the standard one- and two-linear-form upper-bound sieves. This is a mathematical consequence of those results and the translated rectangle lemma; the seven-module Lean decimal verifier concerns a separate residue theorem.
