@@ -1,6 +1,6 @@
 {
   "upstream_base": "7426aa3819b95b23ad41b2f08ecc3f65b01fc9a8",
-  "source_revision": "5768884f6c45fef1bbd9707ea35c229b41e1f490",
+  "source_revision": "99ec875ad7e34ca3c10bf8b26985a076ebf1d8a8",
   "modules": [
     {
       "name": "MathFleet.W114.LocalRule",
@@ -13,6 +13,8 @@
       "name": "MathFleet.W114.OneStep",
       "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/OneStep.lean",
       "axioms": [
+        "MathFleet.W114.derives_hasWitness",
+        "MathFleet.W114.derive_terminal",
         "MathFleet.W114.derive_row"
       ]
     },
@@ -27,14 +29,15 @@
       "name": "MathFleet.W114.ZeroThree",
       "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean",
       "axioms": [
-        "MathFleet.W114.ZeroThree.compositeTest_sound",
-        "MathFleet.W114.ZeroThree.certExponent_sound"
+        "MathFleet.W114.ZeroThree.derive_of_valid",
+        "MathFleet.W114.ZeroThree.checkTree_sound"
       ]
     },
     {
       "name": "MathFleet.W114.SmallSubsets",
       "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/SmallSubsets.lean",
       "axioms": [
+        "MathFleet.W114.smallSubsets_complete",
         "MathFleet.W114.subset_of_candidate_le"
       ]
     },
@@ -46,12 +49,53 @@
       ]
     },
     {
-      "name": "MathFleet.W114.PositiveSmoke",
-      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/PositiveSmoke.lean",
+      "name": "MathFleet.W114.ChunkProof",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ChunkProof.lean",
       "axioms": [
-        "MathFleet.W114.PositiveSmoke.children47",
-        "MathFleet.W114.PositiveSmoke.row47",
-        "MathFleet.W114.PositiveSmoke.row113"
+        "MathFleet.W114.ZeroThree.verifyChunk"
+      ]
+    },
+    {
+      "name": "MathFleet.W114.CompactCheck",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/CompactCheck.lean",
+      "axioms": [
+        "MathFleet.W114.ZeroThree.verifyOrderedChunk"
+      ]
+    },
+    {
+      "name": "MathFleet.W114.CompactPrices",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/CompactPrices.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathFleet.W114.Stream47",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/Stream47.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathFleet.W114.StreamPrices47",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/StreamPrices47.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathFleet.W114.Forest47",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/Forest47.lean",
+      "axioms": [
+        "MathFleet.W114.Forest47.verifyZeroChunk",
+        "MathFleet.W114.Forest47.verifyMixedChunk"
+      ]
+    },
+    {
+      "name": "MathFleet.W114.Branch47Data",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/Branch47Data.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathFleet.W114.Branch47Benchmark",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/Branch47Benchmark.lean",
+      "axioms": [
+        "MathFleet.W114.Branch47Upper.benchmark_0",
+        "MathFleet.W114.Branch47Upper.benchmark_19"
       ]
     }
   ]
