@@ -251,3 +251,6 @@ Two independent exhaustive ternary digit algorithms show that in 1 ≤ k ≤ 2·
 
 
 The least representative of the 17,933-bit progression has a candidate summand at (s,t)=(25170,5). The exact sum and six strong probable-prime bases were checked independently. PARI reached its internal two-gigabyte stack limit before producing a curve. The 6,286-bit chain's 45-bit terminal prime meanwhile passed Lean with standard axioms. Repair evaluator support for the separate elliptic step.
+
+
+The certificate-only run reads the authenticated probable-prime identity, measures available memory and cgroup limits, and reserves at least 1.5 GiB or a quarter of available memory. It records partial chains and diagnostics with a 52-minute computation budget. The previously checked candidate scan is not repeated.

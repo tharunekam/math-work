@@ -1,0 +1,33 @@
+name: W39 resume ECPP for the saved 17933-bit probable residual
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-hou-zeng-17933-certificate-recovery.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/row-candidates/zero-four-17933/recover.py
+permissions:
+  contents: read
+jobs:
+  certificate-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install PARI and ECPP data
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp pari-seadata
+      - name: Revalidate the saved equation and resume bounded ECPP checkpoints
+        timeout-minutes: 54
+        run: python3 -u "$PACKET/row-candidates/zero-four-17933/recover.py" "$PACKET" results
+      - name: Preserve all completed curve checkpoints and resource diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-certificate-only-17933-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/proof/
+          if-no-files-found: warn
