@@ -64,11 +64,18 @@ def main():
             yes,no=(left,right) if lc[-1]>0 else (right,left)
             nodes[ix]=(choice,None,(abs(lc[-1]),yes,no))
     root=max(nodes);assert not nodes[root][0]
-    def select(i,d):
+    weight={}
+    for i,(_,rows,children) in nodes.items():
+        if rows is not None:weight[i]=(1,len(rows))
+        else:
+            _,l,r=children
+            weight[i]=(weight[l][0]+weight[r][0],weight[l][1]+weight[r][1])
+    def select(i):
         children=nodes[i][2]
-        if d==0 or children is None:roots.append(i);return
-        _,p,q=children;select(p,d-1);select(q,d-1)
-    select(root,4)
+        if children is None or (weight[i][0]<=28 and weight[i][1]<=2200):
+            roots.append(i);return
+        _,p,q=children;select(p);select(q)
+    select(root)
     assert len(roots)==len(set(roots))
     ns="Green17Bridge.FrontierSix.DPLL"
     common="\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nopen Green17Bridge.Sparse\n\n"
