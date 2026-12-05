@@ -1,0 +1,11 @@
+# Degree limits for multiplication-table matching lifts over finite commutative rings
+
+Let R be a finite commutative ring with identity and q elements. Let t class labels L(i) be arbitrary elements of R. A directed class relation E selects which class pairs are retained. Vertices are pairs (i,x); an edge from (i,x) to (j,y) requires E(i,j) and x+y=L(i)L(j). A pair of distinct common neighbors means two distinct row vertices admit two distinct targets. For symmetric irreflexive class relations this gives a quadrilateral.
+
+For nontrivial nonfields, a class minimum degree k forces a repeated pair whenever k≤t≤q and 3q<4k. A stronger bound holds if q<2t and t+⌊√q⌋<2k. When t=q and q≠9, every relation avoiding repeated pairs has k≤⌊q/2⌋+1, including q=16. The same upper bound holds at the one-element ring because a class contains at most one target. At q=9 the exact maximum over all nine-element nonfields is six. The construction attaining six has bijective labels and gives a simple, undirected, 6-regular quadrilateral-free graph on 81 vertices. The partial-table three-quarters theorem requires a nonzero nonunit; at the one-element ring one self-edge gives k=t=q=1 without a repeated pair.
+
+The formal proof picks a nonzero nonunit a. It lists the principal ideal aR and the cosets of its additive subgroup, and gives a bijection between aR times those cosets and R by adding chosen coset representatives. Both factors have size at least two. Equal quotient colors force y−x=aw, and equal product colors force a(v−u)=0. Thus (y−x)(v−u)=0. Two-row and three-row overlap counts supply the rectangle. The order-nine lower and upper proofs are independent of this quotient argument.
+
+The public results are `Ramsey552.PrincipalColors.factors`, `Ramsey552.UniversalRingBound.three_quarters`, `partial_bound`, `full_obstruction`, `upper`, `classification`, and `all_nonfields`. `NineRegularLift.attained` gives the actual graph. `NineExactLift.maximum` proves sharpness at order nine. The overall Ramsey problem and arbitrary quadrilateral-free graphs allow constructions beyond this family.
+
+Run `LEAN=/absolute/path/to/lean python3 reproduce.py` to rebuild every source in an empty directory and print the independent fresh-import record. The release version is Lean 4.33.1, compiler commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6.
