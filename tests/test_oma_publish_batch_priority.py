@@ -237,6 +237,35 @@ build_open_paths() {{
         self.assertEqual(selected(available[:1], {statement: "a" * 40}), [proof])
         self.assertEqual(selected(older + available), [row["path"] for row in older])
 
+    def test_publisher_reports_incomplete_groups_as_waiting(self):
+        pair = [LATIN, A172125]
+        candidates = [
+            {"path": path, "source": path.encode(), "digest": publisher.sha256(path.encode()), "paired_paths": pair}
+            for path in pair
+        ]
+        state = {"batches": {}, "receipts": {}}
+        args = SimpleNamespace(math_work=None, oma=None, state_dir=None, dry_run=True)
+        upstream = {"head": "a" * 40, "files": {}}
+        with ExitStack() as stack:
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            patch("fetch_context", return_value=("main", {"targets": {}}, upstream))
+            patch("load_starter_batches")
+            patch("load_verified_fork")
+            patch("sync_fork_main")
+            patch("own_open_paths", return_value=set())
+            patch("checked_worker_candidates", return_value=[])
+            patch("archived_ready", return_value=candidates)
+            patch("retired_ready", return_value=[])
+            earlier = patch("earlier_paths", return_value={LATIN: 123})
+            publisher.publish(args, None, state, priority_paths=lambda _: set())
+            self.assertEqual(state["handoff_status"]["awaiting_submission_group"], 1)
+            self.assertEqual(state["handoff_status"]["ready_for_checker"], 0)
+            earlier.return_value = {}
+            publisher.publish(args, None, state, priority_paths=lambda _: set())
+            self.assertEqual(state["handoff_status"]["awaiting_submission_group"], 0)
+            self.assertEqual(state["handoff_status"]["ready_for_checker"], 2)
+
     def test_archive_keeps_four_leaves_with_their_reduction(self):
         parent = "reductions/mo-1234.R1.lean"
         children = [f"proofs/mo-1234.R1.H{i}.lean" for i in range(1, 5)]

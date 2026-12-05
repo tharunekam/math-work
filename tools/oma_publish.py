@@ -734,7 +734,7 @@ def retry_cooling_down(cached, row, state_dir):
     return True
 
 
-def check_inputs(requested, upstream_files):
+def check_inputs(requested, upstream_files, *, limit=CHECKS_PER_RUN):
     available = {row["path"]: row for row in requested}
     selected = {}
     for path, row in available.items():
@@ -742,7 +742,7 @@ def check_inputs(requested, upstream_files):
             continue
         group = row.get("paired_paths", [path])
         needed = [member for member in group if member == path or member not in upstream_files]
-        if any(member not in available for member in needed) or len(selected.keys() | set(needed)) > CHECKS_PER_RUN:
+        if any(member not in available for member in needed) or len(selected.keys() | set(needed)) > limit:
             continue
         staged = set(selected)
         for member in needed:
@@ -2175,12 +2175,15 @@ def publish(args, state_file, state, priority_paths=None):
                                            and upstream_paths_known(upstream, [row["path"]])]
     staged = {row["path"] for row in checkable}
     unblocked = [row for row in checkable if not waiting_for_prerequisite(row, upstream["files"], staged)]
+    # Count all complete groups independently of this run's checker budget.
+    ready = check_inputs(unblocked, upstream["files"], limit=len(unblocked))
     state["handoff_status"].update(earlier_pull_request_files=len(earlier_prs),
                                    earlier_receipt_files=len(earlier_receipts),
                                    held_for_filing_order=len(competitors),
                                    awaiting_git_checkout=len(eligible) - len(checkable),
                                    awaiting_prerequisite=len(checkable) - len(unblocked),
-                                   ready_for_checker=len(unblocked))
+                                   awaiting_submission_group=len(unblocked) - len(ready),
+                                   ready_for_checker=len(ready))
     if args.dry_run:
         return
     accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, unblocked, state["receipts"])
