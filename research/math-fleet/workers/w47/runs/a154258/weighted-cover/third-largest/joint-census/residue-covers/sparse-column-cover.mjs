@@ -113,5 +113,22 @@ for (let j=0;j<columnCount;j++) {
   columns.push({width,entries});
 }
 if(at!==tokens.length)throw Error("trailing input");
-const result=coverColumns(rowCount,columns,wildcards,{rounds:8,smallcap:8,pivot:"peak"});
+function coverWithPrefix(rows, columns, wildcardBudget, depth) {
+  if (depth===0) return coverColumns(rows,columns,wildcardBudget,{rounds:24,smallcap:4,pivot:"peak"});
+  const [column,...tail]=columns;
+  if (!column) throw Error("split depth exceeds column count");
+  const result={feasible:false,nodes:1,cuts:0,injective:0,individual:0};
+  for (let value=0;value<column.width;value++) {
+    const remaining=[];
+    for (let i=0;i<rows;i++) if (column.entries[i]!==value) remaining.push(i);
+    const restricted=tail.map(c=>({width:c.width,entries:Uint16Array.from(remaining,i=>c.entries[i])}));
+    const child=coverWithPrefix(remaining.length,restricted,wildcardBudget,depth-1);
+    for (const key of ["nodes","cuts","injective","individual"]) result[key]+=child[key];
+    if (child.feasible) { result.feasible=true;return result; }
+  }
+  return result;
+}
+const argumentsList=process.argv.slice(2);
+if(argumentsList.length>1 || (argumentsList.length===1 && argumentsList[0]!=="--split-two")) throw Error("unknown solver option");
+const result=argumentsList.length===1 ? coverWithPrefix(rowCount,columns,wildcards,2) : coverColumns(rowCount,columns,wildcards,{rounds:8,smallcap:8,pivot:"peak"});
 process.stdout.write(JSON.stringify(result)+"\n");

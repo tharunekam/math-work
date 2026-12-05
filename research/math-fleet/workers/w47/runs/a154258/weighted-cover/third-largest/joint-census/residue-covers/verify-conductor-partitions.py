@@ -101,7 +101,17 @@ def main():
                 check_units(args.unit_checker,a,p,list(representatives.values()))
     if args.covers is not None and args.part in ("all","covers"):
         assert args.cover_checker is not None
-        rows=json.loads(args.covers.read_text())["cases"]
+        results=json.loads(args.covers.read_text())
+        rows=results["cases"]
+        if results.get("status")=="COMPLETE_BY_UNION":
+            earlier=json.loads((args.covers.parent/results["prior_manifest"]).read_text())
+            assert earlier["weight"]==results["weight"]==receipt["weight"]
+            prior={(r["parity"],r["M"]) for r in earlier["cases"] if r["feasible"] is False}
+            new={(r["parity"],r["M"]) for r in rows if r["feasible"] is False}
+            full={(p,int(m)) for m in census for p in (0,1)}
+            assert len(prior)==len(earlier["cases"])==results["prior_count"]
+            assert len(new)==len(rows)==results["new_count"] and not prior&new
+            assert prior|new==full and len(full)==results["union_count"]
         assert len(rows)==len({(r["parity"],r["M"]) for r in rows})
         for r in rows:
             p,m=r["parity"],r["M"]
@@ -124,7 +134,14 @@ def main():
                 residues=[v%a for v in vals]
                 ids={x:j for j,x in enumerate(sorted(set(residues)))}
                 tables.append([ids[x] for x in residues])
-            outcome=run.run(args.cover_checker,len(vals),wild,tables)
+            if r.get("split_prefix") == [3,5]:
+                assert moduli[:2] == [3,5]
+                replay=subprocess.run([str(args.cover_checker),"--split-two"],
+                                      input=run.serialize(len(vals),wild,tables),
+                                      text=True,capture_output=True,check=True)
+                outcome=json.loads(replay.stdout)
+            else:
+                outcome=run.run(args.cover_checker,len(vals),wild,tables)
             assert outcome["feasible"] is False
             print("excluded",p,m,outcome["nodes"],outcome["cuts"],flush=True)
     print("complete",args.part,flush=True)
