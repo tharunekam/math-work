@@ -16,3 +16,5 @@ import SortedSidonExamples
 #print axioms W91.SortedSidonCertificate.interval_of_checks
 #print axioms W91.SortedSidonExamples.ruler8_bound
 #print axioms W91.SortedSidonExamples.ruler37_bound
+#print axioms W91.SortedSidonCertificate.sidon_of_bitmap
+#print axioms W91.SortedSidonCertificate.interval_of_bitmap
