@@ -12,7 +12,7 @@ The Landau–Ramanujan theorem gives absolute two-sided bounds R(Y) ≍ Y/√log
 
 ## Actual scalar overlap for a sparse alphabet
 
-Let ℘ contain every prime factor of any d∈𝒟. Write
+Let ℘ be the union of the prime supports of the elements of 𝒟, so all its primes split. Write
 
     L(℘)=Σ_{p∈℘} √(1+log p)/p.
 
@@ -50,6 +50,6 @@ This leaves the near-top canonical factors m>X^(1−δ). A hypothetical general 
 
 At a fixed X the split-only integers a≤X form a finite poset with directed edges a→ap for split primes whenever ap≤X. The two vertex weights are v(a)=R(⌊X/a⌋) and w(a)=K(⌊X/a⌋). Let V=Σ_a v(a), W=Σ_a w(a). An exact integer max-flow tests whether every upward subset U has W Σ_U v ≤ V Σ_U w. Give vertex a signed weight Wv(a)−Vw(a). Connect its positives to the source, its negatives to the sink, and each upward edge with capacity exceeding the total positive supply. A cut of capacity less than the supply exists exactly when an upward set violates the inequality. The script checks exact integer capacities and compares the integer max-flow with that supply.
 
-Every integer X from 1 through 2000 passed, as did X=5000,10000,30000,100000. Thus at precisely these tested cutoffs the unrestricted F (all positive integers) attains the maximum G_F(X)/R_F(X) among all nonempty upstairs families. At X=100000 the test has 9623 vertices, V=78549, W=24028, and total positive supply and exact max-flow both 961811212. The reproduction script is blob 48d3ca576b1fda474ddd992aeb717d9addf3f5a5. It makes no assertion between the four larger test cutoffs.
+Every integer X from 1 through 2000 passed. The eight additional tested values were 5000, 10000, 30000, 100000, 250000, 390625, 500000 and 1000000. At those cutoffs the full family attains the maximum of G_F(X)/R_F(X) over all nonempty upward-closed families. At X=1000000 the graph has 87882 vertices, V=785387 and W=216341. The total positive supply and exact maximum flow both equal 93899466465. [Reproduction script](check-divisor-upsets.js) and [integer results](divisor-upsets-results.json).
 
 Standard analytic inputs are the two-sided Landau–Ramanujan estimate (for an explicit primary treatment see Landau's result and the sum-of-two-squares progression asymptotics in Ofir Gorodetsky, https://arxiv.org/abs/2111.12662) and the fixed-modulus prime number theorem. All statements above are ordinary mathematics concerning the construction search.

@@ -125,7 +125,7 @@ function run() {
     const row=verify(n);
     if(!row.allUpwardSetsPass) throw new Error(JSON.stringify(row));
   }
-  const rows=[5000,10000,30000,100000].map(verify);
+  const rows=[5000,10000,30000,100000,250000,390625,500000,1000000].map(verify);
   if(rows.some(x=>!x.allUpwardSetsPass)) throw new Error(JSON.stringify(rows));
   return {interval:[1,2000],everyIntegerInIntervalPasses:true,rows};
 }
