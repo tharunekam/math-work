@@ -12,28 +12,108 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "W67 disjoint five-clique work: verify the new 180-edge witness at order twelve and the general soundness of maximum-coverage pruning. The concrete parent-link obstruction will be checked after its queued dependencies are available.",
+  "purpose": "Check graph-theoretic cycle obstruction, the exact one-colour extension equivalence, and the orientation-free two-colour 17/32 bound with its registered monotone consequence.",
   "helpers": [
     {
-      "module": "FleetHelpers.TwelveFiveWitness",
-      "git_blob": "20cbd2302d07cd682aaa4e6e118b50aa0289305c",
+      "module": "FleetHelpers.BlankPseudoforest",
+      "git_blob": "d2cc23d19d4a36ff04c123f075facbe4c683475a",
       "exports": [
-        "FleetHelpers.TwelveFiveWitness.missing_card",
-        "FleetHelpers.TwelveFiveWitness.family_card",
-        "FleetHelpers.TwelveFiveWitness.family_free",
-        "FleetHelpers.TwelveFiveWitness.twelve_lower"
+        "FleetHelpers.BlankPseudoforest.blank_degree_sum"
       ]
     },
     {
-      "module": "FleetHelpers.FiveCoverSearchPrune",
-      "git_blob": "221eaec43ce5a1ced8cdd44dc7676e7a128e6e85",
+      "module": "FleetHelpers.BlankCycle",
+      "git_blob": "a86271f39468c4e76eec4c7a7b5ed878c44577f8",
       "exports": [
-        "FleetHelpers.FiveCoverSearchPrune.split",
-        "FleetHelpers.FiveCoverSearchPrune.hits_uncovered_le",
-        "FleetHelpers.FiveCoverSearchPrune.hits_zero",
-        "FleetHelpers.FiveCoverSearchPrune.hits_le_cap",
-        "FleetHelpers.FiveCoverSearchPrune.cover_count",
-        "FleetHelpers.FiveCoverSearchPrune.search_complete"
+        "FleetHelpers.BlankCycle.retreat",
+        "FleetHelpers.BlankCycle.no_rise",
+        "FleetHelpers.BlankCycle.backward_two",
+        "FleetHelpers.BlankCycle.no_forward_cycle"
+      ]
+    },
+    {
+      "module": "FleetHelpers.ColourExtension",
+      "git_blob": "2241fb9de38c83d96a888987dce264cca932ed0b",
+      "exports": [
+        "FleetHelpers.ColourExtension.valid_iff"
+      ]
+    },
+    {
+      "module": "FleetHelpers.OrderedTripleCount",
+      "git_blob": "0f93d96a09053e7ec75510b7c47d21096e3a2893",
+      "exports": [
+        "FleetHelpers.OrderedTripleCount.bound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteSix",
+      "git_blob": "56d8c547f119b37e7030ba334c3264854ad90a5a",
+      "exports": [
+        "FleetHelpers.WeakBipartiteSix.six"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteScalar",
+      "git_blob": "cec7b690addd0ebf1cbc6037e443df603b1eb9bf",
+      "exports": [
+        "FleetHelpers.WeakBipartiteScalar.bound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteSampling",
+      "git_blob": "00bbcdf822c26c0b707bce0c0312e0033735dfb4",
+      "exports": [
+        "FleetHelpers.WeakBipartiteSampling.upper"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteOrdinary",
+      "git_blob": "ee3cffa870c2d27f528b95f5bf13fe7f389aec0a",
+      "exports": [
+        "FleetHelpers.WeakBipartiteOrdinary.count_bound",
+        "FleetHelpers.WeakBipartiteOrdinary.normalized"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteRegistered",
+      "git_blob": "27333033d2081224eed9afcaa8520bee4a355d03",
+      "exports": [
+        "FleetHelpers.WeakBipartiteRegistered.upper",
+        "FleetHelpers.WeakBipartiteRegistered.mixed_bound",
+        "FleetHelpers.WeakBipartiteRegistered.monochromatic_gap"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteQuadratic",
+      "git_blob": "6e3bdb64fbc1d7b2ffda9e59ad4a2975eb780ff0",
+      "exports": [
+        "FleetHelpers.WeakBipartiteQuadratic.copositive",
+        "FleetHelpers.WeakBipartiteQuadratic.envelope",
+        "FleetHelpers.WeakBipartiteQuadratic.mass"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteMasks",
+      "git_blob": "dd19917c81052d4b7e903ecd144b50900d3cbf79",
+      "exports": [
+        "FleetHelpers.WeakBipartiteMasks.expected_cap",
+        "FleetHelpers.WeakBipartiteMasks.expected_size"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteSeventeen",
+      "git_blob": "7f3ad16c4f997454d922833ff7de55b6764e371f",
+      "exports": [
+        "FleetHelpers.WeakBipartiteSeventeen.upper"
+      ]
+    },
+    {
+      "module": "FleetHelpers.WeakBipartiteFinal",
+      "git_blob": "76228a49f3b2f98cad736430884b5654d9e7e346",
+      "exports": [
+        "FleetHelpers.WeakBipartiteFinal.upper",
+        "FleetHelpers.WeakBipartiteFinal.mixed_bound",
+        "FleetHelpers.WeakBipartiteFinal.monochromatic_gap"
       ]
     }
   ]
