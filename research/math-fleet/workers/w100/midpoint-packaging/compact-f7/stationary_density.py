@@ -34,14 +34,14 @@ theorem dense_stationaryMaximum_of_midpoint_jets {d : ℕ} {Ω : Set (Space d)} 
 end EuclideanMidpointRigidity
 end
 '''
-def run(source_file,index_file,graph_file,tool_dir,target):
+def run(source_file,index_file,graph_file,tool_dir,target, *, additional_roots=()):
     source=source_file.read_bytes();ranges=json.loads(index_file.read_bytes())
     assert hashlib.sha256(source).hexdigest()==ranges['sha256']=='d9e1a10605d4cb0739713ec60be6aec48caf1e33eadf636eadd1cc26ca6e99a8'
     sys.path.insert(0,str(tool_dir.resolve()))
     from source_graph import command_nodes
     records={a['name']:a for a in map(json.loads,gzip.open(graph_file,'rt'))}
     def normalize(name):return re.sub(r'^_private\..*?\.\d+\.','',name)
-    active=set();todo=[PREFIX+n for n in ROOTS]+[PREFIX+'MidpointJetEquations.mono']
+    active=set();todo=[PREFIX+n for n in ROOTS]+[PREFIX+'MidpointJetEquations.mono', *additional_roots]
     while todo:
         name=todo.pop()
         if name in active or name not in records:continue

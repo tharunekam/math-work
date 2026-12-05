@@ -11,4 +11,5 @@ theorem scalar_amplitude_of_midpoint_jets {d : ℕ} {Ω : Set (Space d)} {C : Sp
   amplitude_constant_of_dense_stationaryMaximum hΩ conn hC
     (dense_stationaryMaximum_of_midpoint_jets hΩ hC jets)
 #print axioms scalar_amplitude_of_midpoint_jets""")
-density.run(p/'F7.lean',work/'abstract-trajectory-graph/source-locations.json',work/'native-graph/native-exact-reachable.jsonl.gz',work/'packaging',p/'StationaryDensity.lean')
+if __name__ == '__main__':
+    density.run(p/'F7.lean',work/'abstract-trajectory-graph/source-locations.json',work/'native-graph/native-exact-reachable.jsonl.gz',work/'packaging',p/'StationaryDensity.lean')
