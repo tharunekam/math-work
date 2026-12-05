@@ -1,0 +1,159 @@
+name: Archive W94 verification receipts
+on:
+  push:
+    branches: [research/math-fleet/w94]
+    paths: [.github/workflows/w94-archive-receipts.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w94'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: official
+            run: '47484989127'
+            job: '145564461593'
+            head: 'fc100f7cb0d02ac5dc89e753fd0a6f2661fe90b5'
+            artifacts: 'w94-forest-preflight,w94-official-forest'
+          - label: ancestor_45761
+            run: '47484989127'
+            job: '145564461889'
+            head: 'fc100f7cb0d02ac5dc89e753fd0a6f2661fe90b5'
+            artifacts: 'w94-pr45761-preflight,w94-pr45761-receipt'
+          - label: bridge
+            run: '47485179237'
+            job: '145565057250'
+            head: '9acc014cad726dd5d10c90fecac7a7aebc5b23bf'
+            artifacts: 'w94-ancestor-implication'
+    name: Archive ${{ matrix.label }}
+    env:
+      VERIFY_RUN: ${{ matrix.run }}
+      VERIFY_JOB: ${{ matrix.job }}
+      VERIFY_LABEL: ${{ matrix.label }}
+      VERIFY_HEAD: ${{ matrix.head }}
+      VERIFY_PREFIXES: ${{ matrix.artifacts }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w94
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w94/receipts/
+      - name: Verify source run, artifact digests and bounded receipt inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, stat, subprocess, time, zipfile
+          from pathlib import Path
+          repo = "tharunekam/math-work"
+          branch = "research/math-fleet/w94"
+          run = os.environ["VERIFY_RUN"]
+          job = os.environ["VERIFY_JOB"]
+          label = os.environ["VERIFY_LABEL"]
+          head = os.environ["VERIFY_HEAD"]
+          dest = Path(os.environ["RUNNER_TEMP"],"receipt-payload")
+          dest.mkdir()
+          def api(endpoint):
+              raw = subprocess.check_output(["gh","api",f"repos/{repo}/actions/{endpoint}"])
+              return json.loads(raw)
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          expected_workflow = ".github/workflows/" + ("w94-verify-ancestor-implication.yml" if label == "bridge" else "w94-verify-filing.yml")
+          origin = api("runs/" + run)
+          assert origin["head_sha"] == head and origin["head_branch"] == branch and origin["path"] == expected_workflow
+          while True:
+              status = api("jobs/" + job)
+              assert status["run_id"] == int(run) and status["name"] == label
+              if status["status"] == "completed":
+                  break
+              time.sleep(45)
+          manifest = dict(repository=repo, branch=branch, run_id=int(run), job_id=int(job), workflow=expected_workflow,
+              verifier_commit=head, conclusion=status["conclusion"], completed_at=status["completed_at"], artifacts=[])
+          base = {"SHA256SUMS","candidate.lean","preparation.json","result.json","verdict.json","runtime-before.json",
+              "runtime-after.json","staged-canonical-inputs.json","official.stdout.log","official.stderr.log"}
+          for prefix in ["lean-version","cache","lint"]:
+              base.update(prefix+"."+ext for ext in ("invocation.json","stderr.log","stdout.log"))
+          base.update(["canonical-sources/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.lean","canonical-sources/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.lean","canonical-sources/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.lean","canonical-sources/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean","canonical-sources/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean","canonical-sources/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean","canonical-sources/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean","canonical-sources/reductions/Erdos1052.erdos_1052.R1.H2.R1.lean","canonical-sources/reductions/Erdos1052.erdos_1052.R1.lean"])
+          bridge_files = {"SHA256SUMS","AncestorImplication.lean","prerequisites.json","lean.stdout.log","lean.stderr.log",
+              "version.txt","cache.log","build.log","axioms.log","exit-status.txt"}
+          secret = re.compile(rb"(?:gh[pousr]_[A-Za-z0-9_]{26,}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----|https?://[^\s/:@]+:[^\s/@]+@|[?&]sig=[A-Za-z0-9%+/]{25,})")
+          listed = {a["name"]:a for a in api("runs/"+run+"/artifacts?per_page=100")["artifacts"]}
+          for prefix in os.environ["VERIFY_PREFIXES"].split(","):
+              name = f"{prefix}-{run}-1"
+              if name not in listed and "preflight" in prefix and status["conclusion"] != "success":
+                  manifest["preflight_missing"] = True
+                  continue
+              artifact = listed[name]
+              assert artifact["expired"] is False and artifact["workflow_run"]["head_sha"] == head
+              assert 0 < artifact["size_in_bytes"] < 64_000_000 and re.fullmatch(r"sha256:[0-9a-f]{64}",artifact["digest"])
+              archive = dest / (name+".zip")
+              with archive.open("wb") as out:
+                  subprocess.run(["gh","api",f"repos/{repo}/actions/artifacts/{artifact['id']}/zip"],check=True,stdout=out)
+              assert archive.stat().st_size == artifact["size_in_bytes"]
+              assert "sha256:"+digest(archive.read_bytes()) == artifact["digest"]
+              files = {}
+              with zipfile.ZipFile(archive) as z:
+                  entries = z.infolist()
+                  assert len(entries) <= 150 and sum(item.file_size for item in entries) <= 256_000_000
+                  allowed = bridge_files if label == "bridge" else base
+                  if "preflight" in prefix:
+                      allowed = {"candidate.lean","preparation.json"}
+                  for item in entries:
+                      path = item.filename
+                      assert path not in files and path in allowed and not item.is_dir()
+                      mode_type = stat.S_IFMT(item.external_attr >> 16)
+                      assert mode_type in (0,stat.S_IFREG)
+                      data = z.read(item)
+                      assert not secret.search(data), f"potential credential in {path}"
+                      files[path] = digest(data)
+                  if "preflight" not in prefix:
+                      lines = z.read("SHA256SUMS").decode().splitlines()
+                      parsed = {}
+                      for line in lines:
+                          match = re.fullmatch(r"([0-9a-f]{64})  \./([^\r\n]+)",line)
+                          assert match and match[2] not in parsed
+                          parsed[match[2]] = match[1]
+                      assert parsed == {p:h for p,h in files.items() if p != "SHA256SUMS"}
+                      for key in ("verdict.json","result.json","preparation.json","axioms.log","version.txt","exit-status.txt"):
+                          if key in files:
+                              (dest/key).write_bytes(z.read(key))
+                  manifest["artifacts"].append(dict(artifact_id=artifact["id"], name=name, bytes=archive.stat().st_size,
+                      sha256=artifact["digest"].split(":",1)[1], entries=files))
+          (dest/"receipt-manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
+          print(json.dumps(dict(job=label,conclusion=status["conclusion"], archives=[x["name"] for x in manifest["artifacts"]])))
+          PY
+      - name: Publish only this verified receipt, retrying on concurrent fast forwards
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w94
+          dest="research/math-fleet/workers/w94/receipts/$VERIFY_RUN/$VERIFY_LABEL"
+          payload="$RUNNER_TEMP/receipt-payload"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in $(seq 1 12); do
+            git fetch --no-tags --depth=1 origin "refs/heads/$branch"
+            git reset --hard FETCH_HEAD
+            if test -d "$dest"; then
+              diff -qr -- "$payload" "$dest"
+              echo "Already archived at $(git rev-parse HEAD)"
+              exit 0
+            fi
+            mkdir -p "$(dirname "$dest")"
+            cp -a "$payload" "$dest"
+            git add -f -- "$dest"
+            git commit -m "Erdos1052 H1: archive exact $VERIFY_LABEL checker receipt from run $VERIFY_RUN"
+            if git push origin "HEAD:refs/heads/$branch"; then
+              echo "Archived at $(git rev-parse HEAD)"
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
