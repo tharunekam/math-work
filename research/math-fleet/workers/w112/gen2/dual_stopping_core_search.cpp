@@ -1,33 +1,27 @@
 #include <algorithm>
 #include <array>
-#include <bitset>
+#include <bit>
+#include <unordered_map>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
 #include <vector>
 
 using Mask = unsigned;
-using Boundary = std::bitset<4096>;
+using Boundary = std::vector<Mask>;
 
 struct Search {
     const int k, limit;
     const Mask board;
-    std::vector<int> row;
     std::vector<unsigned char> degree, excluded;
-    std::vector<Boundary> basis;
+    std::unordered_map<Mask,Boundary> basis;
     std::vector<Mask> chosen, encountered;
     std::uint64_t nodes = 0, cap, tight = 0, dependent = 0;
     bool interrupted = false;
 
     Search(int rank, int bound, std::uint64_t budget)
-        : k(rank), limit(bound), board((1u << bound)-1), row(1u << bound,-1),
-          degree(1u << bound), excluded(1u << bound), cap(budget) {
-        int count=0;
-        for (Mask x=0;x<=board;++x)
-            if (__builtin_popcount(x)==k-1) row[x]=count++;
-        if (count>4096) std::abort();
-        basis.resize(count);
-    }
+        : k(rank), limit(bound), board((1u << bound)-1),
+          degree(1u << bound), excluded(1u << bound), cap(budget) {}
 
     static Mask low(Mask x) {return x & -x;}
     template <class F> static void facets(Mask f,F action) {
@@ -35,11 +29,16 @@ struct Search {
     }
 
     int independent_pivot(Mask f, Boundary &v) const {
-        facets(f,[&](Mask r){v.set(row[r]);});
-        while (v.any()) {
-            int i=(int)v._Find_first();
-            if (basis[i].none()) return i;
-            v^=basis[i];
+        facets(f,[&](Mask r){v.push_back(r);});
+        std::sort(v.begin(),v.end());
+        while(!v.empty()){
+            Mask i=v.front();
+            auto entry=basis.find(i);
+            if(entry==basis.end())return (int)i;
+            Boundary changed;
+            std::set_symmetric_difference(v.begin(),v.end(),entry->second.begin(),
+                entry->second.end(),std::back_inserter(changed));
+            v.swap(changed);
         }
         return -1;
     }
@@ -59,9 +58,10 @@ struct Search {
         const int remain=limit-(int)chosen.size();
         std::vector<Mask> selected;
         int opened=0,best=limit+1;
+        std::vector<Mask> open_ridges;
         const Mask active=(1u<<vertices)-1;
         for(Mask r:encountered) if(degree[r]==1) {
-            ++opened;
+            ++opened;open_ridges.push_back(r);
             std::vector<Mask> options;
             for(Mask a=active & ~r; a; a-=low(a)) {
                 Mask f=r|low(a);
@@ -72,6 +72,18 @@ struct Search {
         }
         if(!opened) return true;
         if(best==0 || opened>k*remain){++tight;return false;}
+        std::vector<Mask> packing;
+        for(Mask r:open_ridges){
+            bool compatible=false;
+            for(Mask t:packing){
+                Mask f=r|t;
+                if(std::popcount(f)==k && !excluded[f]){compatible=true;break;}
+            }
+            if(!compatible){
+                packing.push_back(r);
+                if((int)packing.size()>remain){++tight;return false;}
+            }
+        }
         // A remaining facet shares at most k ridges with all current open ridges.
         // For choosing the next facet, additions which close more open ridges first
         // are tried first. This affects only order.
@@ -82,12 +94,14 @@ struct Search {
         });
         std::size_t undo=0;
         for(Mask f:selected) {
+            int fresh=0;facets(f,[&](Mask r){fresh+=!degree[r];});
+            if(fresh>=remain){++tight;++excluded[f];++undo;continue;}
             Boundary v; int pivot=independent_pivot(f,v);
             if(pivot>=0) {
                 std::size_t old=encountered.size();basis[pivot]=v;
                 add(f);
                 if(solve(vertices+bool(f&~active)))return true;
-                remove(f,old);basis[pivot].reset();
+                remove(f,old);basis.erase(pivot);
             } else ++dependent;
             if(interrupted)break;
             // Among all target facets on this open ridge, branch by the first
