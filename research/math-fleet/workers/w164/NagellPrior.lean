@@ -41,7 +41,7 @@ private theorem small (x : R) {y : R} (nz : y≠0) :
     have eq : (y.norm:R)=y*star y := by
       simpa using QuadraticAlgebra.algebraMap_norm_eq_mul_star y
     dsimp only [u,r]; rw [eq]; ring
-  have q : quotient x y=⟨u.re.bdiv m,u.im.bdiv m⟩ := by rw [quotient,if_neg nz]
+  have q : quotient x y=⟨u.re.bdiv m,u.im.bdiv m⟩ := by simp [quotient, nz, u, m]
   have rem : r*star y=⟨u.re.bmod m,u.im.bmod m⟩ := by
     rw [identity,q]
     ext <;> simp <;> rw [←cast]
