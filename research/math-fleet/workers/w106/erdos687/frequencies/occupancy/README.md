@@ -2,6 +2,8 @@
 
 Let $P_X=\prod_{q\le X,\ q\text{ prime}}q$ and choose a start $b$ uniformly modulo $P_X$. Let $U_X(b)$ count the sites in $b+1,\dots,b+X$ that are coprime to $P_X$. The table gives the exact number of starts with $U_X=k$ for every integer $5\le X\le66$. It has 666 positive bins. Omitted bins have count zero. In particular the $k=0$ bin is the diagonal empty-window count used in the reduction for Erdős 687(iii). [Occupancy counts](diagonal-occupancy.csv)
 
+A consecutive interval minimizes this variance among every finite choice of equally many sites, for every positive modulus. At the 13-primorial, moving one site preserves the exact minimum variance and changes the number of empty starts from 28 to 26. [Window shapes, equality cases and counterexamples](SHAPE-VARIANCE.md)
+
 ## A prime step preserves the mean and increases the variance
 
 For **every odd prime** $p$,
