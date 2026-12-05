@@ -2,11 +2,11 @@ import ExtensionPatterns
 
 namespace Erdos77Extension
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*}
 
 /-- A forbidden clique in the two-apex extension with a red joining edge
 contains both new vertices. The remaining old clique lies in both red neighborhoods. -/
-theorem joined_pair_witness {G : SimpleGraph V} {A B : Finset V} {r : ℕ}
+theorem joined_pair_witness [DecidableEq V] {G : SimpleGraph V} {A B : Finset V} {r : ℕ}
     (hA : (extension G A).CliqueFree (r+2)) (hB : (extension G B).CliqueFree (r+2))
     (bad : ¬(extension (extension G A) B.insertNone).CliqueFree (r+2)) :
     ∃ S : Finset V, G.IsNClique r S ∧ S ⊆ A ∩ B := by
@@ -34,6 +34,8 @@ private theorem unjoined_pair_free {G : SimpleGraph V} {A B : Finset V} {r : ℕ
   have sub : s.eraseNone ⊆ B := fun x hx => old x (hs (Finset.mem_eraseNone.mp hx))
   exact hB s.eraseNone.insertNone ((extension_isNClique_insertNone_iff G B s.eraseNone r).mpr
     ⟨isNClique_eraseNone_of_not_mem G A h hn',sub⟩)
+
+variable [Fintype V] [DecidableEq V]
 
 private theorem red_witness_of_no_two_extensions (G : SimpleGraph V) (A B : Finset V) (r b : ℕ)
     (ar : (extension G A).CliqueFree (r+2)) (ab : (extension G A)ᶜ.CliqueFree (b+2))

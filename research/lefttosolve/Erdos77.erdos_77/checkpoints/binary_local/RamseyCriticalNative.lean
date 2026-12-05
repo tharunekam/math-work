@@ -24,7 +24,7 @@ theorem native_compl (n : ℕ) (g : Table) : (nativeGraph n g true)ᶜ=nativeGra
 private def setMask {n : ℕ} (s : Finset (Fin n)) (i : ℕ) : Bool :=
   if hi : i<n then decide (⟨i,hi⟩ ∈ s) else false
 
-private theorem size_sum (n : ℕ) (s : Mask) : size n s=∑ i : Fin n, if s i then 1 else 0 := by
+theorem size_sum (n : ℕ) (s : Mask) : size n s=∑ i : Fin n, if s i then 1 else 0 := by
   induction n with
   | zero => simp [size]
   | succ n ih =>
@@ -36,9 +36,8 @@ private theorem setMask_size {n : ℕ} (s : Finset (Fin n)) : size n (setMask s)
   have val (i : Fin n) : (if setMask s i then 1 else 0 : ℕ)=(if i∈s then 1 else 0) := by
     simp [setMask,i.isLt]
   rw [Finset.sum_congr rfl (fun i _ => val i), Finset.sum_boole]
-  congr 1
-  ext i
-  simp
+  have filter : (Finset.univ.filter (fun i : Fin n => i∈s))=s := Finset.ext (fun _ => by simp)
+  exact congrArg Finset.card filter
 
 private theorem row_has_of_clique {n k : ℕ} {g : Table} {c : Bool} {s : Finset (Fin n)}
     (h : (nativeGraph n g c).IsNClique k s) : Has n g c k := by
@@ -65,8 +64,9 @@ theorem threshold_of_classicalRamsey {n k l : ℕ}
     rw [Fintype.card_fin] at hc
     exact row_has_of_clique hc
   · right
+    rw [native_compl] at h
     have hc:=SimpleGraph.isNClique_map_copy_top h.some
-    rw [Fintype.card_fin,native_compl] at hc
+    rw [Fintype.card_fin] at hc
     exact row_has_of_clique hc
 
 /-- The admissible-neighborhood density bound at the original Mathlib /
