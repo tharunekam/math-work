@@ -103,3 +103,10 @@ The stable radial case with different centers in each direction and the exact ra
 Nine completed targeted, aggregate and replay jobs are reconciled in *receipts/20261205T1325Z-verified.json*. The corrected WeightedRepair and ExchangeComponents sources passed. Run 47516210156 checked 21 helpers and 53 declarations. UnitFlip and LiftDescent separately passed at 47496950350 and 47497425890 and their exact source bytes were promoted to the worker branch. The subsequent jobs listed in *receipts/20261205T1340Z-pending.json* had been queued at the recorded observation time.
 
 The original Lean draft still contains one placeholder at the cofinal sparse-witness obligation. The bounded-degree theorem is a written proof with finite replays. No restriction on the Boolean degrees of unrestricted extremal graphs has been established. The exact child R2.H1.R1.H2 already has an open upstream filing (PR 193175). The signed queue and its defining reduction were checked to avoid duplicating that submission.
+
+
+## Exact six-cube census and 544 seven-cube witnesses, 5 December 2026
+
+The complete Q5 dense catalogue at 032b8ea9849983d76a736b67347f1b28e8fd9289 and its facet and matching replay give 122 isometry classes of 132-edge Q6 graphs, representing 3,375,360 labelled graphs. The maximum falls to 131 when one prescribed coordinate square must be empty. A 131-edge graph with exactly one empty face can require twelve deletions and thirteen insertions to reach any maximizer. The counts and the independent distance audit are at f05a88eb010e6215461d8de17df9cda32c30c7dd.
+
+The 180 released seven-cube seeds and single vertex-star or template changes give 544 distinct cube-isometry classes of 304-edge graphs. *q7_extended_catalog.md* gives the full list, a direct isometry check and replay instructions. All 544 meet every face. The ordered prefix/suffix profile bound is now one half plus 10/sqrt(n)+8/n. The unrestricted asymptotic Erdős problem remains open. The staged Lean and CI jobs listed in *receipts/20261205T1416Z-pending.json* were still queued at this observation.
