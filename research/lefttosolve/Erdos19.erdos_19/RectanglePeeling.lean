@@ -23,10 +23,11 @@ theorem color_around_rectangle {E K : Type*} [DecidableEq E] [DecidableEq K]
   have onC (i : Fin 4) : edge i ∈ C := mem_image.mpr ⟨i,mem_univ _,rfl⟩
   obtain ⟨g,listed,good⟩ := color_of_peeling S L R symm irr fallback (by
     intro T sub occupied
-    apply peel T (sub.trans (sdiff_subset)) _ occupied
-    intro eqn
-    have h := sub (eqn ▸ atP 0)
-    exact (mem_sdiff.mp h).2 (onC 0))
+    have proper : T ≠ P := by
+      intro eqn
+      have inside : edge 0 ∈ T := by rw [eqn]; exact atP 0
+      exact (mem_sdiff.mp (sub inside)).2 (onC 0)
+    exact peel T (sub.trans sdiff_subset) proper occupied)
   let used (i : Fin 4) := (S.filter (R (edge i))).image g
   let avail (i : Fin 4) := L (edge i) \ used i
   have room (i : Fin 4) : 2 ≤ (avail i).card := by
