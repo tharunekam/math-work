@@ -14,7 +14,7 @@ theorem odd_prime_solution (x y p : ℕ) (hp : p.Prime) (ho : Odd p)
   subst a
   change ((1 : GaussianInt) ^ p).re - ((1 : GaussianInt) ^ p).im = (x : ℤ) ∨
     ((1 : GaussianInt) ^ p).re - ((1 : GaussianInt) ^ p).im = -(x : ℤ) at hx
-  simp only [one_pow, Zsqrtd.one_re, Zsqrtd.one_im, sub_zero] at hx
+  simp only [one_pow, Zsqrtd.re_one, Zsqrtd.im_one, sub_zero] at hx
   omega
 
 end Stormer
