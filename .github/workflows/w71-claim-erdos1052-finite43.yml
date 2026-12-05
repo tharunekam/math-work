@@ -78,6 +78,7 @@ jobs:
             if not ls:ls=dec("ls-tree","-r",h,"--",RESEARCH)
             for line in ls.splitlines():
              meta,name=line.split("\t",1); filename=name.rsplit("/",1)[-1]
+             if name.startswith(RESEARCH+"workers/w71/checker/recovery/"):continue
              if not name.startswith(ws) and not re.search(r"(?i)(?:/claims/|[/_-]"+w+r"(?:[/_.-]|$))",name):continue
              if filename.lower().endswith((".json",".jsonl",".toml",".yaml",".yml",".tsv",".txt",".md")) and re.search(r"(?i)claim|lease|state|status|active",filename):
               blobs.setdefault(meta.split()[2],[]).append(name)
