@@ -1,3 +1,14 @@
+import BoseQuarticField
+import SmallQuarticRulers
+import BoseQuarticInterval
+import BoseQuarticBridge
+import CertifiedTraceNorm
+import CertifiedBoseLine
+import QuadraticRingCertificate
+import BinaryRingCertificate
+import FiniteRingCertificate
+import PhaseCount
+import BoseMomentArithmetic
 import TwoSiteLoci
 import QuarticResultant
 import EmptyArcExtension
@@ -200,3 +211,33 @@ import CyclicBoundary
 #print axioms W91.TwoSiteLoci.binary_fifth_site_trace
 #print axioms W91.TwoSiteLoci.binary_cubic_interior_hit
 #print axioms W91.TwoSiteLoci.artin_schreier_norm
+#print axioms W91.BoseMomentArithmetic.unique_positive_period
+#print axioms W91.PhaseCount.empty_starts_le_triangle
+#print axioms W91.FiniteRingCertificate.order_eq_of_checks
+#print axioms W91.FiniteRingCertificate.exists_power_of_checks
+#print axioms W91.FiniteRingCertificate.isField_of_checks
+#print axioms W91.BinaryRingCertificate.power_eq_pow
+#print axioms W91.BinaryRingCertificate.checks_of_binary_factorization
+#print axioms W91.QuadraticRingCertificate.field_and_order
+#print axioms W91.QuadraticRingCertificate.order_certificate_five
+#print axioms W91.QuadraticRingCertificate.field_and_order_five
+#print axioms W91.CertifiedBoseLine.shifted_sidon_of_checks
+#print axioms W91.CertifiedTraceNorm.trace_norm_of_order
+#print axioms W91.CertifiedTraceNorm.trace_norm_of_checks
+#print axioms W91.BoseQuarticBridge.phase_add
+#print axioms W91.BoseQuarticBridge.phase_nat
+#print axioms W91.BoseQuarticBridge.phase_injective
+#print axioms W91.BoseQuarticBridge.phase_pow_ne_one
+#print axioms W91.BoseQuarticBridge.mem_ruler
+#print axioms W91.BoseQuarticBridge.mem_shift
+#print axioms W91.BoseQuarticBridge.trace_ruler_sidon
+#print axioms W91.BoseQuarticBridge.trace_hit_of_determinant
+#print axioms W91.BoseQuarticBridge.quartic_extends_trace_ruler
+#print axioms W91.BoseQuarticInterval.trace_ruler_card_lower
+#print axioms W91.BoseQuarticInterval.quartic_interval_bound
+#print axioms W91.SmallQuarticRulers.five_le_h_twelve
+#print axioms W91.SmallQuarticRulers.eight_le_h_forty_five
+#print axioms W91.SmallQuarticRulers.nine_le_h_sixty
+#print axioms W91.BoseQuarticField.conjugation_apply
+#print axioms W91.BoseQuarticField.conjugation_base
+#print axioms W91.BoseQuarticField.quartic_interval_of_quadratic_field
