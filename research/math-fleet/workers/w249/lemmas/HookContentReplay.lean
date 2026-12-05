@@ -46,5 +46,6 @@ theorem hcExtract_after_insert (s : Finset Cell) (t h : HCGrid) (p : Cell)
     simp [eq]
   have bindSome {α β : Type} (v : α) (f : α → Option β) : (some v >>= f) = f v := rfl
   simp only [hcExtract, pick, bindSome, head, undo, hcInsert_unrecord s t h p hp zero]
+  rfl
 
 end TableauFleet
