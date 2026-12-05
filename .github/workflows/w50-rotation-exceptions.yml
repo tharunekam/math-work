@@ -17,7 +17,7 @@ jobs:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 5eefb84e244c8999baa7f1881e8075758b1f1495
+          ref: b3be975df77966fa97224f0d7ed63cafb7631d42
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -69,4 +69,6 @@ jobs:
           check_module RotationExceptions
           cp "$packet/incidence/RotationCoincidence.lean" RotationCoincidence.lean
           check_module RotationCoincidence
+          cp "$packet/incidence/GenericRotationSpectrum.lean" GenericRotationSpectrum.lean
+          check_module GenericRotationSpectrum
           exit "$failed"
