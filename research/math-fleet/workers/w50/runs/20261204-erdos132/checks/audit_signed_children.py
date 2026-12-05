@@ -7,6 +7,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 repository = Path(sys.argv[1])
 parents = {}
 proofs = {}
@@ -15,10 +16,10 @@ identifier_re = re.compile(r"^erdos-132(?:\.R\d+\.H\d+)*$")
 hypothesis_re = re.compile(r"^def (H\d+)\s*:\s*Prop\s*:=\s*(.+?)(?=\n\s*\n|\n(?:theorem|lemma|end)\b|\Z)", re.MULTILINE | re.DOTALL)
 for file in sorted((repository/"reductions").glob("erdos-132*.lean")):
     if reduction_re.fullmatch(file.stem):
-        parents[file.stem] = {file.stem+"."+m[1]:m[2].strip() for m in hypothesis_re.finditer(file.read_text())}
+        parents[file.stem] = {file.stem+"."+m[1]:m[2].strip() for m in hypothesis_re.finditer(file.read_text(encoding="utf-8"))}
 for file in sorted((repository/"proofs").glob("erdos-132*.lean")):
     if identifier_re.fullmatch(file.stem):
-        decls = re.findall(r"^\s*(?:theorem|lemma)\s+OMA\.(solution|disproof)\b",file.read_text(),re.MULTILINE)
+        decls = re.findall(r"^\s*(?:theorem|lemma)\s+OMA\.(solution|disproof)\b",file.read_text(encoding="utf-8"),re.MULTILINE)
         proofs[file.stem] = decls
 children = sorted(s for source in parents.values() for s in source)
 print("CANONICAL_CHILDREN "+json.dumps({"reductions":parents,"proofs":proofs,"child_count":len(children),
