@@ -58,6 +58,21 @@ D_t(T)=\sum_{j=t+1}^{h}(-1)^{j-t-1}\binom{j-2}{t-1}\Delta M_j\,\rho_j(T).
 $
 The coefficient is the $j$th forward difference of $(k-t)_+$ at zero. Equivalently, its generating polynomial coefficients follow from the binomial transform of the series $z^{t+1}/(1-z)^2$, which gives $z^{t+1}/(1+z)^t$. For $1\le t<m$ the first term has positive coefficient 1 and moment difference $\Delta M_{t+1}>0$. All later terms are negligible relative to $\rho_{t+1}$ along any divergent-reciprocal sequence. There are only finitely many thresholds. Those at and above $m$ vanish identically, so a finite prefix gives convex order. If every moment difference vanishes, binomial inversion gives equality of the laws before and after every extension.
 
+## A variance increase that can never give convex order
+
+Compare length 22 modulo 42 with length 23 modulo $966=23\cdot42$. Counting all shifts in the two periods gives these nonzero bins.
+
+| Number of units | 4 | 5 | 6 | 7 | 8 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Length 22 modulo 42 | 0 | 4 | 24 | 12 | 2 |
+| Length 23 modulo 966 | 10 | 138 | 429 | 344 | 45 |
+
+In units of $1/966$, the binomial-moment differences from degree 2 through 8 are $75,364,705,680,325,60,-1$. All higher moments vanish. The variance increases by $150/966$ and the empty-window probability eventually increases along every admissible sequence with divergent reciprocal sum. Yet the expected payoff $(K-7)_+$ is strictly **smaller** after every finite common extension $T$. It counts precisely the event $K=8$ here, and its probability difference is
+$
+-\frac{1}{966}\prod_{q\in T}(1-8/q).
+$
+The strictly positive second moment difference also persists at every finite stage. Thus neither experiment can dominate the other in convex order after any finite common extension. This gives separate outcomes for the empty bin and the full set of convex payoffs within the interval prime-insertion model itself.
+
 ## Five primes cannot reverse the sparse deficit
 
 Use length 10 modulo 21 for experiment 1 and length 11 modulo 231 for experiment 2. For $R=\prod_{q\in T}q$ let $S(T)$ be 231 times $R$ times the difference of empty-window probabilities. Equivalently $S(T)$ is the number of empty starts in the second period minus eleven times the number in the first. Direct counts in the two original periods give the following moment differences.
