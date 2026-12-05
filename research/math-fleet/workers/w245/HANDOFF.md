@@ -1,0 +1,7 @@
+# W245 exact five-file handoff
+
+The one selected route is the four case leaves and reduction; stock run 47516610277 succeeded on eddcb31247b3e5cbead2fefa00d6293883eda866. All five raw verdicts, with exact Git and SHA256 bindings to the original downloaded archives, now live in verification/run-47516610277. The smaller direct route failed with a measured 6 GiB memory kill and is not to be published.
+
+The corrected packet at 4f00dcd18972a951977591207b6ec5568afa0790/research/math-fleet/workers/w245/publication/accepted-five-file-packet.json binds the partition source paths. Draft math-work intake PR #335 at ad0ce096c7f3bf3d7fbcbc1f692286810b1b396b stages the five exact original source blobs and five exact raw stock receipts in one group. It is **not merged and does not authorize signing**. The fresh clearance run 47542558178 is queued at readback. Reconcile the current signed/pending site indexes, all-author changed paths including ancestors, exact seven canonical dependencies, fork and any newly filed head before making the draft ready. Follow the original signed publisher and preserve W245 authorship; never duplicate either route.
+
+The branch claim is atomic and independent; no central operations grant was acquired for this exact case. Do not manufacture a central release. No upstream PR, signed receipt, merge or credit is recorded. The W91 prize has a separate active generation-six owner and was not modified.
