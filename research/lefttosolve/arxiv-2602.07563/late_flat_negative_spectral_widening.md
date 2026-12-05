@@ -150,3 +150,47 @@ The pathwise logarithmic error satisfies \(|L_g|\le C_K g D_*\) with an absolute
      \mathbb E_h|L_g-s_k|\le C(g+g^2)k^{-c},\qquad |s_k|\le Cg,
 \]
 with \(c>0\) independent of \(g\). By (12), \(\mathbb E e^{2|L_g|}\le e^{C'g}\) as long as \(c_0\) is small enough, and \(\mathbb E e^{L_g}\ge e^{-C'g}\) by Jensen. Markov on \(|L_g-s_k|>k^{-c/3}\), Cauchy–Schwarz, then these exponential upper and lower bounds give total variation \(O(k^{-c''})\) with \(c''>0\) after decreasing \(c_0\) once more. The coupled cost error in (11) grows only to \(C g(1+\log k)\). Its product with the proposed width is still \(O(k^{-1/2}(1+\log k)^{5/2})\), yielding (1) as before.
+
+## Universal bounded-surplus moments and the real cutoff law
+
+For fixed \(A\in K\) and \(n=k+h\) with \(h=o(k)\), write \(F_g=F_{k,k+g,n}(-An)\) and
+\[
+ D_{g,k}=\prod_{i=1}^k(i+g)/(i+\lambda g),\qquad
+ U_{k,h}=F_1/(F_0 D_{1,k}).
+\]
+The scale \(U_{k,h}\) is bounded above and away from zero by the real path comparison. For every fixed nonnegative integer \(g\),
+\[
+                       \frac{F_g}{F_0 D_{g,k} U_{k,h}^{,g}}\longrightarrow1. \tag{13}
+\]
+Indeed the deterministic approximation \(s_{k,d}\) is linear in \(g\) up to \(O_g(1/(kd^2))\): the integral term is exactly linear, and the deterministic summands on the support of \(\psi\) have this total Taylor error after the summation. The endpoint bounds permit first fixed \(d\), then \(d\downarrow0\); alternatively choose a common slowly shrinking \(d\) for the finitely many fixed values in question. The exponential moments of the log corrections turn their convergence in probability into convergence of the scalar ratios, giving (13) after comparison with its \(g=1\) case. Also \(U_{k,h}/U_{k,0}\to1\): at any fixed bulk cutoff the same mean square death measure \(M_k\) is used, the only differing parameter of the smooth bulk function is \(n/k\to1\), and its derivatives converge uniformly there. The endpoint errors tend to zero after the bulk cutoff is sent to zero. Consequently the two near-square shape corrections factor asymptotically relative to the two single-surplus corrections at the corresponding normalized price.
+
+Let \(T\) be the physical replacement threshold on the saturated \(k\)-by-\(n\) board (the sum over columns of the cost losses on removing one matching edge as specified in `added-row-beta-gram.md`). Under its genuine tilt \(e^{-An C}\),
+\[
+       \frac{e^{-T}}{\mathbb E_{-An}e^{-T}}\ \Longrightarrow\
+                     \frac{E^\lambda}{\Gamma(1+\lambda)},\qquad E\sim\mathrm{Exp}(1). \tag{14}
+\]
+In fact the exact added-row formula gives \(\mathbb E_{-An}e^{-gT}=(F_g/F_0)/{k+g\choose g}\). For each fixed positive integer \(g\), use (13) and \(D_{g,k}\sim k^{(1-\lambda)g}\Gamma(1+\lambda g)/\Gamma(1+g)\): the \(g\)-th moment of the left side of (14) tends to \(\Gamma(1+\lambda g)/\Gamma(1+\lambda)^g\). The displayed limiting law has exponential moments at every positive argument since \(0<\lambda<1\), so the moment method gives convergence.
+
+Finally in the global physical cutoff representation *with horizon dimension \(k+g\)*, for each fixed integer \(g\ge1\) and the same near-square other dimension,
+\[
+     k q\,U_{k,h}^{-1/\lambda}\ \Longrightarrow\ W,\qquad
+                                  W\sim\mathrm{Gamma}(\lambda g,1). \tag{15}
+\]
+Indeed its exact Mellin ratios give \(\mathbb E_g q^{\lambda r}=B(g+r,k)F_{g+r}/[B(g,k) F_g]\). Equations (13) and the gamma product constants give
+\[
+  \mathbb E_g\!\left[\big((kq)^\lambda/U_{k,h}\big)^r\right] \longrightarrow
+                         \frac{\Gamma(\lambda(g+r))}{\Gamma(\lambda g)}
+\]
+for each fixed positive integer \(r\). This is the moment sequence of \(W^\lambda\), again determinate by its exponential moments. Taking a continuous positive power proves (15). This result supplies the full real distribution of the non-flat interacting cutoff at negative physical tilt; no nonperturbative complex-cutoff estimate follows from the moment statement alone.
+
+## An explicit width throughout the closing-surplus regime
+
+There are constants \(c,c_0>0\) depending only on \(K\) such that for \(B_*=k/(h+1)\ge1\) and \(g\le c_0\log(e B_*)\) the width in (1) can be taken as
+\[
+                        |t|\le c\sqrt{\log(e B_*)/k}. \tag{16}
+\]
+For each fixed bound \(G\) the same width holds at all \(g\le G\) with \(c\) also depending on \(G\). In particular it applies to both positive surpluses diverging under the indicated tradeoff. The two orientations can be exchanged if desired.
+
+It suffices to treat \(B_*\to\infty\). On bounded \(B_*\), the established all-board negative variance bound (`ALL_RECTANGLE_OPTIMAL_CONE_VARIANCE_TUBE.md`, in unscaled coordinates) already gives a half-width at least \(c_K/\sqrt{k}\) in \(t\) since the real unscaled mark is \(-An\). For large \(B_*\), equation (4) gives \(\Pr(Q>kB_*^{-d})=O_N(B_*^{-N})\) with a sufficiently small positive absolute-to-\(K\) \(d\), by choosing its moment order in terms of \(N\). The unmarked binomial log and the other terms in (8) are at most \(C k\log(eB_*)/B_*+C\log(k+1)+CkB_*^{-d}\). (At \(h=0\) the last bound is unnecessary.) Apply (6) with \(v=B_*^{-\beta}\), choosing \(0<2\beta<\min(d,1/2)\) and \(3\beta<1\). Each comparison cost is negligible versus \(kB_*^{-2\beta}\) uniformly as \(B_*\to\infty\), since \(B_*\le k\). The net entropy \(C B_*^\beta\) is also negligible. This gives the uniform version of (9) with both occurrences of \(k\) in the tolerance and the polynomial tail replaced by \(B_*\).
+
+In the ensuing deterministic-bulk proof take the smoothing cutoff to be \(B_*^{-\beta/100}\). The boundary errors and the bulk update error times \((g+g^2)\) are then \(O((g+g^2) B_*^{-c_3})\). The weighted death estimate (12) still uses \(k\), hence is valid up to \(c_2\log(eB_*)\). Exactly the same normalization and truncation now give path total variation \(O(B_*^{-c_4})\) for \(g\le c_0\log(eB_*)\) with sufficiently small \(c_0\), or for each fixed \(G\) with a different constant. At the proposed width the expected-holding difference cost \(C g(1+\log k)|t|\) is at most \(C(1+\log k)^{5/2}/\sqrt{k}\), hence also \(O(B_*^{-1/3})\). The saturated lower bound is at least \((eB_*)^{-C_K c^2}\), and choosing \(c\) small closes (16).
