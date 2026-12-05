@@ -377,6 +377,26 @@ function parseLeanRows(text) {
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
+if (process.argv[2] === '--read-lean') {
+  const bytes = fs.readFileSync(process.argv[3]);
+  const source = bytes.toString('utf8');
+  const table = parseLeanRows(source);
+  const report = {source_sha256:createHash('sha256').update(bytes).digest('hex'),
+    source_bytes:bytes.length,...auditCertificate(table), negative_controls:{}};
+  for (const [name,mutate] of Object.entries({
+    missing_branch: row => {row[4]=[]},
+    self_reference: row => {row[4][0][1]=2*table.root_index},
+    repeated_vertex_cycle: row => {row[4][0][1]=1}
+  })) {
+    const changed=structuredClone(table);
+    mutate(changed.database[changed.root_index]);
+    try {auditCertificate(changed)}
+    catch(e) {report.negative_controls[name]=e.message; continue}
+    throw Error('accepted corrupted root: '+name);
+  }
+  console.log(JSON.stringify(report,null,2));
+  return;
+}
 const dest=process.argv[2] || 'single-vertex-output';
 fs.mkdirSync(dest,{recursive:true});
 const raw=buildCertificate(16);
