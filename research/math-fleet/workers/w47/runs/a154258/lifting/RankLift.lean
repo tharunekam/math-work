@@ -471,3 +471,95 @@ end A154258.Lifting
 #print axioms A154258.Lifting.state_period_mod
 #print axioms A154258.Lifting.negative_state_is_half
 #print axioms A154258.Lifting.even_collision_only_half_reflection
+
+namespace A154258.Lifting
+
+/-- Cassini also controls collisions of a Fibonacci coordinate with the
+negative of another coordinate at the same index parity. -/
+theorem negative_successor_alternatives {R : Type*} [CommRing R] [IsDomain R]
+    (a b : ℕ) (hpar : a % 2 = b % 2)
+    (he : (Nat.fib a : R) = -(Nat.fib b : R)) :
+    (Nat.fib (a+1) : R) = -(Nat.fib (b+1) : R) ∨
+      (Nat.fib (a+1) : R) - (Nat.fib (b+1) : R) = (Nat.fib a : R) := by
+  have hpow : (-1 : R)^(a+1) = (-1 : R)^(b+1) := by
+    rw [neg_one_pow_eq_pow_mod_two (a+1), neg_one_pow_eq_pow_mod_two (b+1)]
+    congr 1
+    omega
+  have hA := wronskian (R := R) a 1
+  have hB := wronskian (R := R) b 1
+  rw [rec] at hA hB
+  change f (R := R) a = -f b at he
+  have he' : f (R := R) b = -f a := by linear_combination he
+  rw [he', ← hpow] at hB
+  have hp : (f (R := R) (a+1) + f (b+1)) *
+      (f (a+1) - f (b+1) - f a) = 0 := by
+    linear_combination hB - hA
+  rcases mul_eq_zero.mp hp with h | h
+  · exact Or.inl (by linear_combination h)
+  · exact Or.inr (sub_eq_zero.mp h)
+
+/-- A signed complementary collision produces a scalar state at the
+sum of the indices, with the opposite sign from an ordinary collision. -/
+theorem negative_complementary_state_sum {R : Type*} [CommRing R] (a b : ℕ)
+    (he : (Nat.fib a : R) = -(Nat.fib b : R))
+    (hs : (Nat.fib (a+1) : R) - (Nat.fib (b+1) : R) = (Nat.fib a : R)) :
+    (Nat.fib (a+b) : R) = 0 ∧
+      (Nat.fib (a+b+1) : R) = -((-1 : R)^(a+1)) := by
+  change f (R := R) a = -f b at he
+  change f (R := R) (a+1) - f (b+1) = f a at hs
+  have he' : f (R := R) b = -f a := by linear_combination he
+  have h1 := state_add_first (R := R) a b
+  change f (R := R) (a+b) = (f (a+1)-f a)*f b + f a*f (b+1) at h1
+  have h2 := addition (R := R) a b
+  rw [show a+(b+1) = a+b+1 by omega] at h2
+  have hw := wronskian (R := R) a 1
+  rw [rec] at hw
+  simp only [f, Nat.fib_one, Nat.cast_one, mul_one] at hw
+  change f (R := R) a * (f a + f (a+1)) - f (a+1)*f (a+1) = (-1 : R)^(a+1) at hw
+  rw [he'] at h1 h2
+  refine ⟨?_, ?_⟩
+  · change f (R := R) (a+b) = 0
+    linear_combination h1 - f a * hs
+  · change f (R := R) (a+b+1) = -((-1 : R)^(a+1))
+    linear_combination h2 - hw - f (a+1) * hs
+
+/-- Two opposite full states imply the negative initial state at their
+nonnegative index difference. This avoids constructing an inverse matrix. -/
+theorem negative_state_difference {R : Type*} [CommRing R] [IsDomain R]
+    (a d : ℕ) (hx : (Nat.fib (a+d) : R) = -(Nat.fib a : R))
+    (hy : (Nat.fib (a+d+1) : R) = -(Nat.fib (a+1) : R)) :
+    (Nat.fib d : R) = 0 ∧ (Nat.fib (d+1) : R) = -1 := by
+  change f (R := R) (a+d) = -f a at hx
+  change f (R := R) (a+d+1) = -f (a+1) at hy
+  have hw := wronskian (R := R) a d
+  rw [hx,hy] at hw
+  have hn : (-1 : R)^(a+1) ≠ 0 := pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)
+  have hz : f (R := R) d = 0 := by
+    have hp : (-1 : R)^(a+1)*f d = 0 := by linear_combination -hw
+    exact (mul_eq_zero.mp hp).resolve_left hn
+  have e0 := state_add_first (R := R) a d
+  change f (R := R) (a+d) = (f (a+1)-f a)*f d + f a*f (d+1) at e0
+  have e1 := addition (R := R) a d
+  rw [show a+(d+1) = a+d+1 by omega] at e1
+  rw [hz,hx] at e0
+  rw [hz,hy] at e1
+  have hA : f (R := R) a * (f (d+1)+1) = 0 := by linear_combination -e0
+  have hB : f (R := R) (a+1) * (f (d+1)+1) = 0 := by linear_combination -e1
+  have hnon : f (R := R) a ≠ 0 ∨ f (a+1) ≠ 0 := by
+    by_contra! h
+    have w := wronskian (R := R) a 1
+    rw [h.1,h.2] at w
+    exact hn (by simpa [f] using w.symm)
+  refine ⟨hz, ?_⟩
+  change f (R := R) (d+1) = -1
+  rcases hnon with h | h
+  · have e := (mul_eq_zero.mp hA).resolve_left h
+    linear_combination e
+  · have e := (mul_eq_zero.mp hB).resolve_left h
+    linear_combination e
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.negative_successor_alternatives
+#print axioms A154258.Lifting.negative_complementary_state_sum
+#print axioms A154258.Lifting.negative_state_difference
