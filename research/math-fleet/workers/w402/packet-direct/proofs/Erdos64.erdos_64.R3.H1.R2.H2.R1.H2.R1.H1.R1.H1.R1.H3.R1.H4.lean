@@ -1,0 +1,965 @@
+import OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1
+import Mathlib.Combinatorics.SimpleGraph.Copy
+import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Combinatorics.SimpleGraph.Metric
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.List.Chain
+import Mathlib.Data.List.Nodup
+import Mathlib.Data.List.OfFn
+import Mathlib.Tactic.Push
+
+namespace Erdos64BoundedCycles
+
+open SimpleGraph
+
+theorem missing_neighbor {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (v : V) (excluded : List V) (short : excluded.length < G.degree v) :
+    ∃ w, G.Adj v w ∧ w ∉ excluded := by
+  classical
+  by_contra! bad
+  have sub : G.neighborFinset v ⊆ excluded.toFinset := by
+    intro w hw
+    exact List.mem_toFinset.mpr (bad w ((G.mem_neighborFinset v w).mp hw))
+  have bound := (Finset.card_le_card sub).trans excluded.toFinset_card_le
+  rw [SimpleGraph.card_neighborFinset_eq_degree] at bound
+  omega
+
+theorem grow_one {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (v : V) (xs excluded : List V) (names : xs.Nodup)
+    (short : excluded.length < G.degree v) :
+    (∃ w ∈ xs, G.Adj v w ∧ w ∉ excluded) ∨
+    (∃ w, w ∉ xs ∧ G.Adj v w ∧ w ∉ excluded ∧
+      (xs ++ [w]).Nodup ∧ xs.length < Fintype.card V) := by
+  classical
+  obtain ⟨w, edge, unused⟩ := missing_neighbor G v excluded short
+  by_cases old : w ∈ xs
+  · exact Or.inl ⟨w, old, edge, unused⟩
+  · have fresh : (xs ++ [w]).Nodup := by
+      rw [List.nodup_append]
+      refine ⟨names, by simp, ?_⟩
+      intro a ha b hb eq
+      have bw : b = w := List.mem_singleton.mp hb
+      exact old (eq.trans bw ▸ ha)
+    have bound := Finset.card_le_univ (xs ++ [w]).toFinset
+    rw [List.toFinset_card_of_nodup fresh, List.length_append] at bound
+    change xs.length + 1 ≤ Fintype.card V at bound
+    exact Or.inr ⟨w, old, edge, unused, fresh, by omega⟩
+
+abbrev EdgeList := List (ℕ × ℕ)
+
+def name {V : Type*} (xs : List V) (fallback : V) (i : ℕ) : V := (xs[i]?).getD fallback
+
+theorem name_at {V : Type*} (xs : List V) (a : V) {i : ℕ} (hi : i < xs.length) :
+    name xs a i = xs[i] := by
+  have eq : xs[i]? = some xs[i] := List.getElem?_eq_some_iff.mpr ⟨hi, rfl⟩
+  exact congrArg (fun o : Option V => o.getD a) eq
+
+theorem name_mem {V : Type*} (xs : List V) (a : V) {i : ℕ} (hi : i < xs.length) :
+    name xs a i ∈ xs := by rw [name_at xs a hi]; exact List.getElem_mem hi
+
+theorem index_of_mem {V : Type*} (xs : List V) (a : V) {w : V} (hw : w ∈ xs) :
+    ∃ i < xs.length, name xs a i = w := by
+  obtain ⟨i, hi, eq⟩ := List.getElem_of_mem hw
+  exact ⟨i, hi, (name_at xs a hi).trans eq⟩
+
+def required (i : ℕ) : ℕ := if i < 2 then 2 else 3
+
+structure Placement {V : Type*} (G : SimpleGraph V) (a b : V) (xs : List V)
+    (n : ℕ) (edges : EdgeList) : Prop where
+  size : xs.length = n
+  distinct : xs.Nodup
+  pair : xs.take 2 = [a,b]
+  edges_hold : ∀ e ∈ edges, e.1 < n ∧ e.2 < n ∧ G.Adj (name xs a e.1) (name xs a e.2)
+
+theorem placement_degree {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} (floor : ∀ x, 2 ≤ G.degree x) (ordinary : ∀ v, v ≠ a → v ≠ b → 3 ≤ G.degree v)
+    {xs : List V} {n : ℕ} {E : EdgeList} (s : Placement G a b xs n E) (i : ℕ) (hi : i < n) :
+    required i ≤ G.degree (name xs a i) := by
+  by_cases small : i < 2
+  · simpa [required, small] using floor (name xs a i)
+  · rw [required, if_neg small]
+    cases xs with
+    | nil => have bad := s.pair; simp at bad
+    | cons u us =>
+      cases us with
+      | nil => have bad := s.pair; simp at bad
+      | cons v rest =>
+        have pair := s.pair
+        simp at pair
+        have inRange : i < (u :: v :: rest).length := s.size.symm ▸ hi
+        let f := (u :: v :: rest).get
+        have injective := s.distinct.injective_get
+        have left (j : Fin (u :: v :: rest).length) (h : i ≠ j.val) :
+            name (u :: v :: rest) a i ≠ f j := by
+          intro eq
+          have eq' : f ⟨i, inRange⟩ = f j := by
+            simpa only [f, name_at _ _ inRange, List.get_eq_getElem] using eq
+          exact h (congrArg Fin.val (injective eq'))
+        apply ordinary
+        · exact fun eq => left ⟨0, by simp⟩ (by change i ≠ 0; omega) (eq.trans pair.1.symm)
+        · exact fun eq => left ⟨1, by simp⟩ (by change i ≠ 1; omega) (eq.trans pair.2.symm)
+
+theorem name_append {V : Type*} (xs : List V) (a w : V) {j : ℕ} (hj : j < xs.length) :
+    name (xs ++ [w]) a j = name xs a j := by simp only [name, List.getElem?_append_left hj]
+
+theorem name_fresh {V : Type*} (xs : List V) (a w : V) :
+    name (xs ++ [w]) a xs.length = w := by simp [name]
+
+theorem resolve_row {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} (floor : ∀ x, 2 ≤ G.degree x) (ordinary : ∀ v, v ≠ a → v ≠ b → 3 ≤ G.degree v)
+    {bound n i : ℕ} (cap : Fintype.card V ≤ bound) {E : EdgeList} {xs : List V}
+    (s : Placement G a b xs n E) (hi : i < n) (seen : List ℕ) (few : seen.length < required i)
+    (old : ∀ j < n, j ≠ i → j ∉ seen → Placement G a b xs n ((i,j)::E) → False)
+    (fresh : n < bound → ∀ ys, Placement G a b ys (n+1) ((i,n)::E) → False) : False := by
+  let f := name xs a
+  have short : (seen.map f).length < G.degree (f i) := by
+    rw [List.length_map]
+    exact lt_of_lt_of_le few (placement_degree G floor ordinary s i hi)
+  rcases grow_one G (f i) xs (seen.map f) s.distinct short with
+    ⟨w, member, edge, unused⟩ | ⟨w, _, edge, _, distinct, space⟩
+  · obtain ⟨j, hj, hjw⟩ := index_of_mem xs a member
+    have valid : j < n := s.size ▸ hj
+    have adj : G.Adj (f i) (f j) := by
+      rw [show f j = w from hjw]
+      exact edge
+    have diff : j ≠ i := by rintro rfl; exact adj.ne rfl
+    have unseen : j ∉ seen := fun h => unused (List.mem_map.mpr ⟨j, h, hjw⟩)
+    apply old j valid diff unseen
+    refine ⟨s.size, s.distinct, s.pair, ?_⟩
+    intro e he
+    rcases List.mem_cons.mp he with rfl | earlier
+    · exact ⟨hi, valid, adj⟩
+    · exact s.edges_hold e earlier
+  · have sz := s.size
+    apply fresh (by omega) (xs ++ [w])
+    have enough : 2 ≤ xs.length := by
+      have eq := congrArg List.length s.pair
+      simp only [List.length_take, List.length_cons, List.length_nil] at eq
+      omega
+    have keep (j : ℕ) (hj : j < n) := name_append xs a w (s.size.symm ▸ hj)
+    refine ⟨by simp [s.size], distinct, ?_, ?_⟩
+    · simpa [List.take_append, Nat.sub_eq_zero_of_le enough] using s.pair
+    · intro e he
+      rcases List.mem_cons.mp he with rfl | earlier
+      · refine ⟨by omega, by omega, ?_⟩
+        change G.Adj (name (xs ++ [w]) a i) (name (xs ++ [w]) a n)
+        rw [keep i hi, ← s.size, name_fresh]
+        exact edge
+      · obtain ⟨h₁,h₂,h⟩ := s.edges_hold e earlier
+        exact ⟨by omega, by omega, by rwa [keep e.1 h₁, keep e.2 h₂]⟩
+
+theorem placement_copy {V : Type*} {G : SimpleGraph V} {a b : V} {xs : List V}
+    {k : ℕ} {E : EdgeList} (s : Placement G a b xs k E)
+    (names : List ℕ) (distinct : names.Nodup) (bound : ∀ i ∈ names, i < k)
+    (marks : names.take 2 = [0,1]) (target : EdgeList)
+    (edges : ∀ e ∈ target, e.1 < names.length ∧ e.2 < names.length ∧
+      G.Adj (name xs a (name names 0 e.1)) (name xs a (name names 0 e.2))) :
+    Placement G a b (names.map (name xs a)) names.length target := by
+  let f := name xs a
+  have at_index (j : ℕ) (hj : j < names.length) :
+      name (names.map f) a j = f (name names 0 j) := by
+    have hr : j < (names.map f).length := by simpa using hj
+    rw [name_at (names.map f) a hr, name_at names 0 hj, List.getElem_map]
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · apply List.pairwise_map.mpr
+    refine List.Pairwise.imp_of_mem ?_ distinct
+    intro u v hu hv diff eq
+    have ub : u < xs.length := s.size.symm ▸ bound u hu
+    have vb : v < xs.length := s.size.symm ▸ bound v hv
+    have same : xs.get ⟨u,ub⟩ = xs.get ⟨v,vb⟩ := by
+      simpa only [f, name_at xs a ub, name_at xs a vb, List.get_eq_getElem] using eq
+    exact diff (congrArg Fin.val (s.distinct.injective_get same))
+  · have pair := s.pair
+    have takes (ys : List ℕ) : (ys.map f).take 2 = (ys.take 2).map f := by
+      cases ys with
+      | nil => rfl
+      | cons u tail => cases tail <;> rfl
+    rw [takes, marks]
+    cases xs with
+    | nil => simp at pair
+    | cons u tail =>
+      cases tail with
+      | nil => simp at pair
+      | cons v tail => simpa [f, name] using pair
+  · intro e he
+    obtain ⟨u,v,adj⟩ := edges e he
+    exact ⟨u,v, by rwa [at_index e.1 u, at_index e.2 v]⟩
+
+theorem cycle_of_ring {V : Type*} (G : SimpleGraph V) (l : List V)
+    (large : 3 ≤ l.length) (distinct : l.Nodup) (path : l.IsChain G.Adj)
+    (close : ∀ h : l ≠ [], G.Adj (l.getLast h) (l.head h)) : cycleGraph l.length ⊑ G := by
+  let : NeZero l.length := ⟨by omega⟩
+  have pos : 1 < l.length := by omega
+  have next (i : Fin l.length) : G.Adj (l.get i) (l.get (i+1)) := by
+    have val : (i+1 : Fin l.length).val = (i.val+1) % l.length := by
+      rw [Fin.val_add,Fin.val_one',Nat.mod_eq_of_lt pos]
+    by_cases inside : i.val+1 < l.length
+    · have eq : (i+1 : Fin l.length).val = i.val+1 := val.trans (Nat.mod_eq_of_lt inside)
+      simpa only [List.get_eq_getElem,eq] using path.getElem i.val inside
+    · have last : i.val=l.length-1 := by omega
+      have start : (i+1 : Fin l.length).val = 0 := by rw [val,show i.val+1=l.length by omega,Nat.mod_self]
+      have h := close (List.length_pos_iff.mp (by omega))
+      simpa only [List.get_eq_getElem,last,start,List.head_eq_getElem,List.getLast_eq_getElem] using h
+  refine ⟨⟨⟨l.get,?_⟩,distinct.injective_get⟩⟩
+  intro i j adj
+  have diff : i-j=1 ∨ j-i=1 := by
+    simpa only [Fin.ext_iff,Fin.val_one',Nat.mod_eq_of_lt pos] using cycleGraph_adj'.mp adj
+  rcases diff with h | h
+  · have eq : i=j+1 := by simpa [add_comm] using sub_eq_iff_eq_add.mp h
+    simpa only [eq] using (next j).symm
+  · have eq : j=i+1 := by simpa [add_comm] using sub_eq_iff_eq_add.mp h
+    simpa only [eq] using next i
+
+def edgeBit (E : EdgeList) (i j : ℕ) : Bool := E.contains (i,j) || E.contains (j,i)
+
+theorem edgeBit_sound {V : Type*} {G : SimpleGraph V} {a b : V} {xs : List V} {k : ℕ}
+    {E : EdgeList} (s : Placement G a b xs k E) {i j : ℕ} (h : edgeBit E i j) :
+    G.Adj (name xs a i) (name xs a j) := by
+  have e : (i,j) ∈ E ∨ (j,i) ∈ E := by simpa [edgeBit] using h
+  rcases e with e | e
+  · exact (s.edges_hold _ e).2.2
+  · exact (s.edges_hold _ e).2.2.symm
+
+def closed (k : ℕ) (E : EdgeList) (i j : ℕ) (p : List ℕ) : Bool :=
+  decide (p.length = 4 ∨ p.length = 8 ∨ p.length = 16) && decide p.Nodup &&
+  p.all (fun t => decide (t < k)) && decide (p.IsChain (fun u v => edgeBit E u v = true)) &&
+  decide (p.head? = some i) && decide (p.getLast? = some j) && edgeBit E j i
+
+abbrev Dyadic {V : Type*} (G : SimpleGraph V) := ∃ e : ℕ, 2 ≤ e ∧ cycleGraph (2^e) ⊑ G
+
+theorem closed_sound {V : Type*} {G : SimpleGraph V} {a b : V} {xs : List V} {k : ℕ}
+    {E : EdgeList} (s : Placement G a b xs k E) {i j : ℕ} (p : List ℕ) (h : closed k E i j p) :
+    Dyadic G := by
+  simp only [closed, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+  obtain ⟨⟨⟨⟨⟨⟨len, distinct⟩, bound⟩, chain⟩, first⟩, last⟩, endEdge⟩ := h
+  have nonempty : p ≠ [] := by intro eq; simp [eq] at len
+  have hfirst : p.head nonempty = i := by simpa [List.head?_eq_some_head nonempty] using first
+  have hlast : p.getLast nonempty = j := by simpa [List.getLast?_eq_some_getLast nonempty] using last
+  let f := name xs a
+  have mapped : (p.map f).Nodup := by
+    apply List.pairwise_map.mpr
+    refine List.Pairwise.imp_of_mem ?_ distinct
+    intro u v hu hv different eq
+    have ub : u < xs.length := s.size.symm ▸ bound u hu
+    have vb : v < xs.length := s.size.symm ▸ bound v hv
+    have same : xs.get ⟨u, ub⟩ = xs.get ⟨v, vb⟩ := by
+      simpa only [f, name_at xs a ub, name_at xs a vb, List.get_eq_getElem] using eq
+    exact different (congrArg Fin.val (s.distinct.injective_get same))
+  have ring := cycle_of_ring G (p.map f) (by rw [List.length_map]; omega) mapped
+    ((List.isChain_map f).mpr (chain.imp (fun _ _ e => edgeBit_sound s e)))
+    (fun hne => by
+      simpa only [List.getLast_map, List.head_map, hfirst, hlast] using edgeBit_sound s endEdge)
+  rw [List.length_map] at ring
+  rcases len with L | L | L
+  · rw [L] at ring
+    exact ⟨2, by decide, ring⟩
+  · rw [L] at ring
+    exact ⟨3, by decide, ring⟩
+  · rw [L] at ring
+    exact ⟨4, by decide, ring⟩
+
+inductive Outcome where
+  | ring (first last : ℕ) (vertices : List ℕ)
+  | previous (index : ℕ)
+  | copy (index : ℕ) (names : List ℕ)
+  deriving Inhabited
+
+structure SearchRow where
+  order : ℕ
+  edges : EdgeList
+  pivot : ℕ
+  seen : List ℕ
+  outcomes : List Outcome
+  deriving Inhabited
+
+def checkedCopy (k : ℕ) (E : EdgeList) (child : SearchRow) (names : List ℕ) : Bool :=
+  decide (names.length = child.order ∧ names.take 2 = [0,1] ∧ names.Nodup) &&
+  names.all (fun i => decide (i < k)) && child.edges.all fun e =>
+    decide (e.1 < names.length ∧ e.2 < names.length) &&
+      edgeBit E (name names 0 e.1) (name names 0 e.2)
+
+theorem checkedCopy_sound {V : Type*} {G : SimpleGraph V} {a b : V} {xs : List V}
+    {k : ℕ} {E : EdgeList} (s : Placement G a b xs k E) (child : SearchRow)
+    (names : List ℕ) (pass : checkedCopy k E child names) :
+    ∃ ys, Placement G a b ys child.order child.edges := by
+  simp only [checkedCopy, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at pass
+  obtain ⟨⟨⟨size,marks,distinct⟩,bound⟩,links⟩ := pass
+  refine ⟨names.map (name xs a), ?_⟩
+  rw [← size]
+  apply placement_copy s names distinct bound marks child.edges
+  intro e he
+  obtain ⟨⟨u,v⟩,linked⟩ := links e he
+  exact ⟨u,v,edgeBit_sound s linked⟩
+
+def actionValid (db : ℕ → SearchRow) (idx k : ℕ) (E : EdgeList) : Outcome → Bool
+  | .ring i j p => closed k E i j p
+  | .copy c names => decide (c < idx) && checkedCopy k E (db c) names
+  | .previous c =>
+    decide (c < idx ∧ (db c).order = k) && (db c).edges.all fun e =>
+      decide (e.1 < k ∧ e.2 < k) && edgeBit E e.1 e.2
+
+def SearchRow.action (r : SearchRow) (j : ℕ) : Outcome := r.outcomes[j]?.getD (.ring 0 0 [])
+
+theorem geodesic_position {V : Type*} {G : SimpleGraph V} {a b : V}
+    (p : G.Walk a b) (geod : p.length = G.dist a b) (i : ℕ) (inside : i ≤ p.length) :
+    G.dist a (p.getVert i) = i := by
+  have initialSegment := SimpleGraph.length_eq_dist_of_subwalk (G := G) geod (p.isSubwalk_take i)
+  simpa only [Walk.take_length, Nat.min_eq_left inside] using initialSegment.symm
+
+def pathLabel (d j : ℕ) : ℕ :=
+  if j = 0 then 0 else if j = d then 1 else j+1
+
+def pathPosition (d name : ℕ) : ℕ :=
+  if name = 0 then 0 else if name = 1 then d else name-1
+
+theorem position_label (d j : ℕ) :
+    pathPosition d (pathLabel d j) = j := by
+  by_cases start : j = 0
+  · simp [pathLabel,pathPosition,start]
+  by_cases finish : j = d
+  · subst j
+    simp [pathLabel,pathPosition,start]
+  · simp [pathLabel,pathPosition,start,finish]
+
+theorem label_position {d name : ℕ} (positive : 0 < d) (bound : name ≤ d) :
+    pathLabel d (pathPosition d name) = name := by
+  by_cases start : name = 0
+  · simp [pathLabel,pathPosition,start]
+  by_cases last : name = 1
+  · simp [pathLabel,pathPosition,last,positive.ne']
+  · have first : name-1 ≠ 0 := by omega
+    have final : name-1 ≠ d := by omega
+    simp [pathLabel,pathPosition,start,last,first,final]
+    omega
+
+theorem position_le {d name : ℕ} (bound : name ≤ d) : pathPosition d name ≤ d := by
+  unfold pathPosition
+  split <;> first | omega | split <;> omega
+
+def namedPathEdges (d : ℕ) : EdgeList :=
+  (List.range d).map fun j => (pathLabel d j,pathLabel d (j+1))
+
+theorem named_path_embedding {V : Type*} {G : SimpleGraph V} {a b : V}
+    (p : G.Walk a b) (geod : p.length = G.dist a b) (positive : 0 < p.length) :
+    Function.Injective (fun i : Fin (p.length+1) => p.getVert (pathPosition p.length i.val)) := by
+  intro i j eq
+  have hi : i.val ≤ p.length := by have := i.isLt; omega
+  have hj : j.val ≤ p.length := by have := j.isLt; omega
+  have ranks := congrArg (G.dist a) eq
+  rw [geodesic_position p geod _ (position_le hi),geodesic_position p geod _ (position_le hj)] at ranks
+  have labels := congrArg (pathLabel p.length) ranks
+  rw [label_position positive hi,label_position positive hj] at labels
+  exact Fin.ext labels
+
+def followsTo (E : EdgeList) (last : ℕ) : ℕ → List ℕ → Bool
+  | u, [] => u == last
+  | u, v :: tail => edgeBit E u v && followsTo E last v tail
+
+def shortcutOK (E : EdgeList) (d : ℕ) (tail : List ℕ) : Bool :=
+  decide (tail.length < d) && followsTo E 1 0 tail
+
+theorem follows_walk {V : Type*} (G : SimpleGraph V) (f : ℕ → V) (E : EdgeList)
+    (edges : ∀ u v, edgeBit E u v = true → G.Adj (f u) (f v)) (last : ℕ) (tail : List ℕ)
+    (u : ℕ) (ok : followsTo E last u tail = true) :
+    ∃ w : G.Walk (f u) (f last), w.length = tail.length := by
+  induction tail generalizing u with
+  | nil =>
+    have eq : u = last := by simpa [followsTo] using ok
+    subst u
+    exact ⟨.nil,rfl⟩
+  | cons v tail ih =>
+    simp only [followsTo, Bool.and_eq_true] at ok
+    obtain ⟨w,length⟩ := ih v ok.2
+    refine ⟨.cons (edges _ _ ok.1) w,?_⟩
+    simp [length]
+
+theorem shortcut_impossible {V : Type*} (G : SimpleGraph V) (f : ℕ → V) (E : EdgeList)
+    (d : ℕ) (tail : List ℕ) (distance : d ≤ G.dist (f 0) (f 1))
+    (edges : ∀ u v, edgeBit E u v = true → G.Adj (f u) (f v))
+    (ok : shortcutOK E d tail = true) : False := by
+  simp only [shortcutOK, Bool.and_eq_true, decide_eq_true_eq] at ok
+  have less := ok.1
+  obtain ⟨w,length⟩ := follows_walk G f E edges 1 tail 0 ok.2
+  have bound := SimpleGraph.dist_le (G := G) w
+  rw [length] at bound
+  omega
+
+theorem placement_names {V : Type*} {G : SimpleGraph V} {a b : V} {xs : List V}
+    {k : ℕ} {E : EdgeList} (s : Placement G a b xs k E) :
+    name xs a 0 = a ∧ name xs a 1 = b := by
+  have marks := s.pair
+  cases xs with
+  | nil => simp at marks
+  | cons u tail =>
+    cases tail with
+    | nil => simp at marks
+    | cons v rest => simpa [name] using marks
+
+def guardedRowValid (db : ℕ → SearchRow) (guard : ℕ → ℕ → ℕ → EdgeList → Bool) (bound idx : ℕ) : Bool :=
+  let r := db idx
+  decide (r.pivot < r.order ∧ r.seen.length < required r.pivot) &&
+  (List.range r.order).all (fun j => decide (j = r.pivot ∨ j ∈ r.seen) ||
+    (guard idx j r.order ((r.pivot,j)::r.edges) || actionValid db idx r.order ((r.pivot,j)::r.edges) (r.action j))) &&
+  (decide (bound ≤ r.order) ||
+    (guard idx r.order (r.order+1) ((r.pivot,r.order)::r.edges) || actionValid db idx (r.order+1) ((r.pivot,r.order)::r.edges) (r.action r.order)))
+
+theorem guarded_row_sound {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} (floor : ∀ x, 2 ≤ G.degree x) (ordinary : ∀ v, v ≠ a → v ≠ b → 3 ≤ G.degree v)
+    {bound : ℕ} (cap : Fintype.card V ≤ bound) (db : ℕ → SearchRow) (guard : ℕ → ℕ → ℕ → EdgeList → Bool) (total : ℕ)
+    (impossible : ∀ i j k E xs, Placement G a b xs k E → guard i j k E = true → False)
+    (checked : ∀ i : Fin total, guardedRowValid db guard bound i = true) (none : ¬ Dyadic G) :
+    ∀ i < total, ∀ xs, Placement G a b xs (db i).order (db i).edges → False := by
+  intro i
+  refine Nat.strong_induction_on i ?_
+  intro i ih hi xs place
+  let r := db i
+  have good := checked ⟨i,hi⟩
+  change ((decide (r.pivot < r.order ∧ r.seen.length < required r.pivot) &&
+    (List.range r.order).all (fun j => decide (j = r.pivot ∨ j ∈ r.seen) ||
+      (guard i j r.order ((r.pivot,j)::r.edges) || actionValid db i r.order ((r.pivot,j)::r.edges) (r.action j)))) &&
+    (decide (bound ≤ r.order) ||
+      (guard i r.order (r.order+1) ((r.pivot,r.order)::r.edges) || actionValid db i (r.order+1) ((r.pivot,r.order)::r.edges) (r.action r.order)))) = true at good
+  simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, List.all_eq_true] at good
+  obtain ⟨⟨⟨hp,hfew⟩,old⟩,fresh⟩ := good
+  have act {k : ℕ} {E : EdgeList} {ys : List V} (s : Placement G a b ys k E)
+      (out : Outcome) (pass : actionValid db i k E out = true) : False := by
+    cases out with
+    | ring u v p => exact none (closed_sound s p pass)
+    | copy child names =>
+      simp only [actionValid, Bool.and_eq_true, decide_eq_true_eq] at pass
+      obtain ⟨ys, childPlace⟩ := checkedCopy_sound s (db child) names pass.2
+      exact ih child pass.1 (lt_trans pass.1 hi) ys childPlace
+    | previous child =>
+      simp only [actionValid, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at pass
+      obtain ⟨⟨lt, size⟩, links⟩ := pass
+      apply ih child lt (lt_trans lt hi) ys
+      rw [size]
+      refine ⟨s.size, s.distinct, s.pair, ?_⟩
+      intro e he
+      obtain ⟨⟨u,v⟩,adj⟩ := links e he
+      exact ⟨u, v, edgeBit_sound s adj⟩
+  apply resolve_row G floor ordinary cap place hp r.seen hfew
+  · intro j hj diff unused next
+    have checkedOld := old j (List.mem_range.mpr hj)
+    rcases checkedOld.resolve_left (by simp [diff,unused]) with excluded | pass
+    · exact impossible i j _ _ _ next excluded
+    · exact act next _ pass
+  · intro room ys next
+    rcases fresh.resolve_left (Nat.not_le_of_lt room) with excluded | pass
+    · exact impossible i r.order _ _ _ next excluded
+    · exact act next _ pass
+
+theorem route_guard_sound {V : Type*} {G : SimpleGraph V} {a b : V}
+    {xs : List V} {k d : ℕ} {E : EdgeList} (place : Placement G a b xs k E)
+    (geodesic : d ≤ G.dist a b) (tail : List ℕ) (ok : shortcutOK E d tail = true) : False := by
+  let f := name xs a
+  have names := placement_names place
+  have bound : d ≤ G.dist (f 0) (f 1) := by simpa only [f,names.1,names.2] using geodesic
+  exact shortcut_impossible G f E d tail bound (fun _ _ => edgeBit_sound place) ok
+
+theorem pathLabel_le {d j : ℕ} (bound : j ≤ d) : pathLabel d j ≤ d := by
+  unfold pathLabel
+  split <;> first | omega | split <;> omega
+
+theorem walk_end_positions {V : Type*} {G : SimpleGraph V} {a b : V} (p : G.Walk a b) :
+    p.getVert 0 = a ∧ p.getVert p.length = b := by
+  induction p with
+  | nil => exact ⟨rfl,rfl⟩
+  | cons edge tail ih => exact ⟨rfl,ih.2⟩
+
+theorem geodesic_placement {V : Type*} {G : SimpleGraph V} {a b : V}
+    (p : G.Walk a b) (geod : p.length = G.dist a b) (positive : 0 < p.length) :
+    ∃ xs, Placement G a b xs (p.length+1) (namedPathEdges p.length) := by
+  let f : Fin (p.length+1) → V := fun i => p.getVert (pathPosition p.length i.val)
+  let xs := List.ofFn f
+  have size : xs.length = p.length+1 := by simp [xs]
+  have atName (i : ℕ) (hi : i ≤ p.length) :
+      name xs a i = p.getVert (pathPosition p.length i) := by
+    have room : i < xs.length := by omega
+    rw [name_at xs a room]
+    simp only [xs,List.getElem_ofFn,f]
+  refine ⟨xs,size,?_,?_,?_⟩
+  · apply List.nodup_iff_injective_getElem.mpr
+    intro i j eq
+    have hi : i.val < p.length+1 := size ▸ i.isLt
+    have hj : j.val < p.length+1 := size ▸ j.isLt
+    have step : f ⟨i.val,hi⟩ = f ⟨j.val,hj⟩ := by simpa only [xs,List.getElem_ofFn] using eq
+    have equal := named_path_embedding p geod positive step
+    exact Fin.ext (congrArg (fun t : Fin (p.length+1) => t.val) equal)
+  · apply List.ext_getElem
+    · simp [size]
+      omega
+    · intro i h₁ h₂
+      have range : i < 2 := by simpa using h₂
+      have ends := walk_end_positions p
+      have h : i = 0 ∨ i = 1 := by omega
+      rcases h with rfl | rfl <;> simp [xs,f,pathPosition,ends.1,ends.2]
+  · intro e he
+    obtain ⟨i,inRange,eq⟩ := List.mem_map.mp he
+    have hi := List.mem_range.mp inRange
+    subst e
+    have lo := pathLabel_le hi.le
+    have up := pathLabel_le (show i+1 ≤ p.length by omega)
+    refine ⟨by simpa using Nat.lt_succ_of_le lo,by simpa using Nat.lt_succ_of_le up,?_⟩
+    change G.Adj (name xs a (pathLabel p.length i)) (name xs a (pathLabel p.length (i+1)))
+    rw [atName _ lo,atName _ up,position_label,position_label]
+    exact p.adj_getVert_succ hi
+
+inductive MetricWitness where
+  | none
+  | route (tail : List ℕ)
+  | crowd (mark u v w : ℕ)
+  deriving Inhabited
+
+def crowdOK (E : EdgeList) (k m u v w : ℕ) : Bool :=
+  decide (m < 2 ∧ u < k ∧ v < k ∧ w < k ∧ u ≠ v ∧ u ≠ w ∧ v ≠ w) &&
+    edgeBit E m u && edgeBit E m v && edgeBit E m w
+
+def metricOK (d k : ℕ) (E : EdgeList) : MetricWitness → Bool
+  | .none => false
+  | .route tail => shortcutOK E d tail
+  | .crowd m u v w => crowdOK E k m u v w
+
+theorem placement_name_injective {V : Type*} {G : SimpleGraph V} {a b : V} {xs : List V}
+    {k : ℕ} {E : EdgeList} (s : Placement G a b xs k E) {i j : ℕ} (hi : i < k) (hj : j < k)
+    (eq : name xs a i = name xs a j) : i = j := by
+  have ib : i < xs.length := s.size.symm ▸ hi
+  have jb : j < xs.length := s.size.symm ▸ hj
+  have same : xs.get ⟨i,ib⟩ = xs.get ⟨j,jb⟩ := by
+    simpa only [name_at xs a ib,name_at xs a jb,List.get_eq_getElem] using eq
+  exact congrArg Fin.val (s.distinct.injective_get same)
+
+theorem crowded_mark_impossible {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} {xs : List V} {k : ℕ} {E : EdgeList} (s : Placement G a b xs k E)
+    (atA : G.degree a ≤ 2) (atB : G.degree b ≤ 2) {m u v w : ℕ}
+    (good : crowdOK E k m u v w = true) : False := by
+  classical
+  simp only [crowdOK,Bool.and_eq_true,decide_eq_true_eq] at good
+  obtain ⟨⟨⟨⟨mark,hu,hv,hw,uv,uw,vw⟩,mu⟩,mv⟩,mw⟩ := good
+  let f := name xs a
+  have names := placement_names s
+  have thin : G.degree (f m) ≤ 2 := by
+    have which : m = 0 ∨ m = 1 := by omega
+    rcases which with rfl | rfl
+    · change G.degree (name xs a 0) ≤ 2
+      rw [names.1]
+      exact atA
+    · change G.degree (name xs a 1) ≤ 2
+      rw [names.2]
+      exact atB
+  have uv' : f u ≠ f v := fun eq => uv (placement_name_injective s hu hv eq)
+  have uw' : f u ≠ f w := fun eq => uw (placement_name_injective s hu hw eq)
+  have vw' : f v ≠ f w := fun eq => vw (placement_name_injective s hv hw eq)
+  let T : Finset V := {f u,f v,f w}
+  have count : T.card = 3 := by simp [T,uv',uw',vw']
+  have incl : T ⊆ G.neighborFinset (f m) := by
+    intro z hz
+    rcases Finset.mem_insert.mp hz with rfl | other
+    · exact (G.mem_neighborFinset _ _).mpr (edgeBit_sound s mu)
+    rcases Finset.mem_insert.mp other with rfl | last
+    · exact (G.mem_neighborFinset _ _).mpr (edgeBit_sound s mv)
+    · rw [Finset.mem_singleton.mp last]
+      exact (G.mem_neighborFinset _ _).mpr (edgeBit_sound s mw)
+  have bound := Finset.card_le_card incl
+  rw [count,SimpleGraph.card_neighborFinset_eq_degree] at bound
+  omega
+
+def fullNeighborOK (E : EdgeList) (k m center u v w z : ℕ) : Bool :=
+  decide (m < 2 ∧ center < k ∧ u < v ∧ v < w ∧ w < z ∧ z < k) &&
+    edgeBit E m center && edgeBit E center u && edgeBit E center v &&
+    edgeBit E center w && edgeBit E center z
+
+theorem full_neighbor_impossible {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} {xs : List V} {k : ℕ} {E : EdgeList} (s : Placement G a b xs k E)
+    (near : ∀ c, G.Adj a c ∨ G.Adj b c → G.degree c = 3) {m center u v w z : ℕ}
+    (valid : fullNeighborOK E k m center u v w z = true) : False := by
+  classical
+  simp only [fullNeighborOK,Bool.and_eq_true,decide_eq_true_eq] at valid
+  obtain ⟨⟨⟨⟨⟨⟨hm,hc,hu,hv,hw,hz⟩,touch⟩,atU⟩,atV⟩,atW⟩,atZ⟩ := valid
+  let f := name xs a
+  have names := placement_names s
+  have edge : G.Adj (name xs a m) (f center) := edgeBit_sound s touch
+  have thin : G.degree (f center) = 3 := by
+    apply near
+    have casesM : m = 0 ∨ m = 1 := by omega
+    rcases casesM with rfl | rfl
+    · rw [names.1] at edge
+      exact Or.inl edge
+    · rw [names.2] at edge
+      exact Or.inr edge
+  have differ {i j : ℕ} (hi : i < k) (hj : j < k) (ij : i < j) : f i ≠ f j :=
+    fun eq => ij.ne (placement_name_injective s hi hj eq)
+  have uv := differ (by omega : u < k) (by omega : v < k) hu
+  have uw := differ (by omega : u < k) (by omega : w < k) (by omega : u < w)
+  have uz := differ (by omega : u < k) hz (by omega : u < z)
+  have vw := differ (by omega : v < k) (by omega : w < k) hv
+  have vz := differ (by omega : v < k) hz (by omega : v < z)
+  have wz := differ (by omega : w < k) hz hw
+  let T : Finset V := {f u,f v,f w,f z}
+  have count : T.card = 4 := by simp [T,uv,uw,uz,vw,vz,wz]
+  have all : T ⊆ G.neighborFinset (f center) := by
+    intro y hy
+    have member : y = f u ∨ y = f v ∨ y = f w ∨ y = f z := by simpa [T] using hy
+    rcases member with rfl | rfl | rfl | rfl
+    · exact (G.mem_neighborFinset _ _).mpr (edgeBit_sound s atU)
+    · exact (G.mem_neighborFinset _ _).mpr (edgeBit_sound s atV)
+    · exact (G.mem_neighborFinset _ _).mpr (edgeBit_sound s atW)
+    · exact (G.mem_neighborFinset _ _).mpr (edgeBit_sound s atZ)
+  have bound := Finset.card_le_card all
+  rw [count,SimpleGraph.card_neighborFinset_eq_degree,thin] at bound
+  omega
+
+inductive LocalWitness where
+  | ordinary (check : MetricWitness)
+  | full (m center u v w z : ℕ)
+  deriving Inhabited
+
+def localOK (d k : ℕ) (E : EdgeList) : LocalWitness → Bool
+  | .ordinary w => metricOK d k E w
+  | .full m c u v w z => fullNeighborOK E k m c u v w z
+
+theorem local_search_conclude {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} {d bound total root : ℕ} (connected : G.Connected) (positive : 0 < d)
+    (distance : G.dist a b = d) (cap : Fintype.card V ≤ bound)
+    (floor : ∀ v, 2 ≤ G.degree v) (ordinary : ∀ v, v ≠ a → v ≠ b → 3 ≤ G.degree v)
+    (atA : G.degree a ≤ 2) (atB : G.degree b ≤ 2)
+    (near : ∀ c, G.Adj a c ∨ G.Adj b c → G.degree c = 3)
+    (db : ℕ → SearchRow) (advice : ℕ → ℕ → LocalWitness) (labels : List ℕ) (within : root < total)
+    (start : checkedCopy (d+1) (namedPathEdges d) (db root) labels = true)
+    (verified : ∀ i : Fin total, guardedRowValid db
+      (fun row j k E => localOK d k E (advice row j)) bound i = true) : Dyadic G := by
+  obtain ⟨p,_,geod⟩ := connected.exists_path_of_dist a b
+  have len := geod.trans distance
+  obtain ⟨xs,placed⟩ := geodesic_placement p geod (by omega)
+  rw [len] at placed
+  obtain ⟨ys,ready⟩ := checkedCopy_sound placed (db root) labels start
+  by_contra none
+  apply guarded_row_sound G floor ordinary cap db _ total _ verified none root within ys ready
+  intro i j k E zs state pass
+  cases thing : advice i j with
+  | full m c u v w z =>
+    rw [thing] at pass
+    exact full_neighbor_impossible G state near pass
+  | ordinary w =>
+    rw [thing] at pass
+    cases w with
+    | none => simp [localOK,metricOK] at pass
+    | route route => exact route_guard_sound state distance.ge route pass
+    | crowd m u v w => exact crowded_mark_impossible G state atA atB pass
+
+def belowMask (mask n : ℕ) : List ℕ :=
+  (List.range n).filter fun j => mask.testBit j
+
+def triangularIndex (a b : ℕ) : ℕ := a*(a-1)/2+b
+
+def unpackEdges (mask n : ℕ) : EdgeList :=
+  (List.range n).flatMap fun a =>
+    ((List.range a).filter fun b => mask.testBit (triangularIndex a b)).map fun b => (a,b)
+
+def unpackImages : ℕ → ℕ → ℕ → ℕ → List ℕ
+  | 0, _, _, _ => []
+  | left+1, j, mask, digits =>
+    if mask % 2 = 0 then j :: unpackImages left (j+1) (mask/2) digits
+    else digits%32 :: unpackImages left (j+1) (mask/2) (digits/32)
+
+def base64Digit (c : Char) : ℕ :=
+  let n := c.toNat
+  if 65 ≤ n ∧ n ≤ 90 then n-65 else
+  if 97 ≤ n ∧ n ≤ 122 then n-97+26 else
+  if 48 ≤ n ∧ n ≤ 57 then n-48+52 else
+  if n = 43 then 62 else 63
+
+def readWord (s : String) : ℕ := s.toList.foldl (fun n c => n*64+base64Digit c) 0
+
+def leadingZeroBits : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | fuel+1, bits => if bits%2 = 0 then 1+leadingZeroBits fuel (bits/2) else 0
+
+def variableField (bits : ℕ) : ℕ × ℕ :=
+  let width := leadingZeroBits 64 bits
+  let scale := 2^width
+  let data := bits/(2*scale)
+  (scale + data%scale - 1,data/scale)
+
+def graphChanges (scale : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ × ℕ
+  | 0, _, bits, mask => (mask,bits)
+  | count+1, lower, bits, mask =>
+    let quotient := leadingZeroBits 64 bits
+    let tail := bits/(2^(quotient+1))
+    let index := lower + scale*quotient + tail%scale
+    graphChanges scale count (index+1) (tail/scale) (mask+2^index)
+
+def compactGraphField (basis width bits : ℕ) : ℕ × ℕ :=
+  let data := bits/2
+  if bits%2 = 0 then (data%(2^width),data/(2^width))
+  else
+    let count := data%64
+    let shift := (data/64)%4
+    let fields := graphChanges (2^shift) count 0 (data/256) 0
+    ((basis%(2^width)).xor fields.1,fields.2)
+
+def insertNeighbor (j : ℕ) : List ℕ → List ℕ
+  | [] => [j]
+  | x::xs =>
+    if j < x then j::x::xs else if j = x then x::xs else x::insertNeighbor j xs
+
+def saturatedMark (m : ℕ) (neighbors : List ℕ) : Option (Outcome × LocalWitness) :=
+  if m < 2 then
+    match neighbors with
+    | x::y::z::_ => some (.previous 0,.ordinary (.crowd m x y z))
+    | _ => none
+  else none
+
+def saturatedNeighbor (c : ℕ) (neighbors : List ℕ) : Option (Outcome × LocalWitness) :=
+  match neighbors with
+  | x::y::z::w::_ =>
+    if x < 2 then some (.previous 0,.full x c x y z w) else none
+  | _ => none
+
+def squareAcross (old : Array (List ℕ)) (u v : ℕ) : Option (Outcome × LocalWitness) :=
+  let nu := old[u]?.getD []
+  let nv := old[v]?.getD []
+  nu.findSome? fun a =>
+    if a = v then none else
+    (nv.find? fun b => decide (b ≠ u) && (old[a]?.getD []).contains b).map fun b =>
+      (.ring u v [u,a,b,v],.ordinary .none)
+
+def forcedLocal (old : Array (List ℕ)) (u v : ℕ) : Option (Outcome × LocalWitness) :=
+  let nu := insertNeighbor v (old[u]?.getD [])
+  let nv := insertNeighbor u (old[v]?.getD [])
+  saturatedMark u nu <|> saturatedMark v nv <|>
+    saturatedNeighbor u nu <|> saturatedNeighbor v nv <|> squareAcross old u v
+
+def maskAdj (n mask u v : ℕ) : Bool :=
+  if u < v then decide (v < n) && mask.testBit (triangularIndex v u)
+  else if v < u then decide (u < n) && mask.testBit (triangularIndex u v)
+  else false
+
+def maskNeighborhoods (n mask : ℕ) : Array (List ℕ) :=
+  ((List.range n).map fun u => (List.range n).filter (maskAdj n mask u)).toArray
+
+def rankedNeighborPath (neighbors : ℕ → List ℕ) (last : ℕ) :
+    ℕ → ℕ → ℕ → List ℕ → List ℕ
+  | 0, _, _, reversed => reversed.reverse ++ [last]
+  | steps+1, rank, u, reversed =>
+    let choices := (neighbors u).filter fun v => decide (v ≠ last ∧ v ∉ reversed)
+    let next := choices[rank % choices.length]?.getD 0
+    rankedNeighborPath neighbors last steps (rank / choices.length) next (next::reversed)
+
+def extendedNeighbors (old : ℕ → List ℕ) (u v w : ℕ) : List ℕ :=
+  if w = u then insertNeighbor v (old w)
+  else if w = v then insertNeighbor u (old w)
+  else old w
+
+def neighborResidual (idx pivot j : ℕ) (old : ℕ → List ℕ) (bits : ℕ) :
+    (Outcome × LocalWitness) × ℕ :=
+  if bits%2 = 0 then
+    let (rank, rest) := variableField (bits/2)
+    ((.ring pivot j (rankedNeighborPath old j 6 rank pivot [pivot]),.ordinary .none),rest)
+  else
+    let payload := bits/8
+    if bits%8 = 3 then
+      let (rank, rest) := variableField payload
+      ((.ring pivot j (rankedNeighborPath old j 14 rank pivot [pivot]),.ordinary .none),rest)
+    else if bits%8 = 7 then
+      let length := payload%32
+      let (rank, rest) := variableField (payload/32)
+      let route := rankedNeighborPath (extendedNeighbors old pivot j) 1 (length-2) rank 0 [0]
+      ((.previous 0,.ordinary (.route route.tail)),rest)
+    else
+      let (delta, rest) := variableField payload
+      let child := idx-1-delta
+      if bits%8 = 5 then ((.previous child,.ordinary .none),rest)
+      else
+        let count := rest%32
+        let changes := (rest/32)%(2^count)
+        let digits := (rest/32)/(2^count)
+        let names := unpackImages count 0 changes digits
+        let used := (belowMask changes count).length
+        ((.copy child names,.ordinary .none),digits/(2^(5*used)))
+
+def closingLayers (old : Array (List ℕ)) (last : ℕ) : ℕ → Array ℕ
+  | 0 => #[2^last]
+  | depth+1 =>
+    let layers := closingLayers old last depth
+    let previous := layers[depth]?.getD 0
+    let next := (List.range old.size).foldl (fun mask u =>
+      if u ≠ last ∧ (old[u]?.getD []).any (fun v => previous.testBit v) then mask + 2^u else mask) 0
+    layers.push next
+
+def findClosingPath (old : Array (List ℕ)) (layers : Array ℕ) (last : ℕ) :
+    ℕ → ℕ → List ℕ → Option (List ℕ)
+  | 0, u, reversed =>
+    if (old[u]?.getD []).contains last then some (reversed.reverse ++ [last]) else none
+  | left+1, u, reversed =>
+    let reachable := layers[left+1]?.getD 0
+    (old[u]?.getD []).findSome? fun v =>
+      if v ≠ last ∧ v ∉ reversed ∧ reachable.testBit v then
+        findClosingPath old layers last left v (v::reversed)
+      else none
+
+def searchClosingCycle (old : Array (List ℕ)) (pivot last steps : ℕ) : Outcome × LocalWitness :=
+  let path := findClosingPath old (closingLayers old last steps) last steps pivot [pivot]
+  (.ring pivot last (path.getD []),.ordinary .none)
+
+def ranklessResidual (idx pivot j : ℕ) (old : Array (List ℕ)) (bits : ℕ) :
+    (Outcome × LocalWitness) × ℕ :=
+  if bits%2 = 0 then (searchClosingCycle old pivot j 6,bits/2)
+  else if bits%8 = 3 then (searchClosingCycle old pivot j 14,bits/8)
+  else neighborResidual idx pivot j (fun u => old[u]?.getD []) bits
+
+def ranklessActions (idx pivot : ℕ) (old : Array (List ℕ)) (seen : List ℕ) :
+    ℕ → ℕ → ℕ → List (Outcome × LocalWitness)
+  | 0, _, _ => []
+  | count+1, j, bits =>
+    if j = pivot ∨ j ∈ seen then
+      (.previous 0,.ordinary .none)::ranklessActions idx pivot old seen count (j+1) bits
+    else
+      match forcedLocal old pivot j with
+      | some act => act::ranklessActions idx pivot old seen count (j+1) bits
+      | none =>
+        let (act,rest) := ranklessResidual idx pivot j old bits
+        act::ranklessActions idx pivot old seen count (j+1) rest
+
+def decodeRanklessCell (bound idx basis : ℕ) (text : String) : SearchRow × List LocalWitness :=
+  let bits := readWord text
+  let n := bits%32
+  let pivot := (bits/32)%32
+  let count := (bits/1024)%4
+  let tail := bits/4096
+  let seen := (List.range count).map fun j => (tail/2^(5*j))%32
+  let fields := compactGraphField basis (n*(n-1)/2) (tail/2^(5*count))
+  let actions := ranklessActions idx pivot (maskNeighborhoods n fields.1) seen
+    (n+(if n < bound then 1 else 0)) 0 fields.2
+  (⟨n,unpackEdges fields.1 n,pivot,seen,actions.map Prod.fst⟩,actions.map Prod.snd)
+
+end Erdos64BoundedCycles
+
+namespace Erdos64BoundedCycles.LocalDistance9
+
+open SimpleGraph
+
+private def cells : Array String := #[
+  "hPEI4g/BBHCDcQbhA/CCOIT3tC2gZHBJkaPp1.BohPEI4g/BBHCDcQbhA/CCOIT3tC2gZHBJkXkp0.BohHEH4g3BA/IXkL5BvIP5CPoW0DIIBjWKnz.RPIjkPwhHENyG4g/EI5E8sloSAZHBJkXjqV.aIjkPyG4QfgAAJokLyF4g3EH4hHEJ8tCQDIIBjVEn0.DbCfYR7B/rsEewb2DfYH+wR9CQDIIBiyDmT.DRB/sEcjAT0wI6wP3EGgBh4Ooy.DRBvGBP2B/DAT0wH6wN3EGgBh1noR.BqQ/LCOGBPGCOYPzkGgBh4Goy.BOAABMhJSH7ToNJK4Rd2vAmQrCOBgTxgjmD+wkGgBh4Ioz.GkNxgnq2D8AAEcQwJ4YEcYH5g3kGgBhYroS.BpDcYJ9g/JQwJ4YEcYH5g3kGgBhWroR.DSF4wR7BuGBHGB+YN2F+gBg0hlw.IJ4QjpgnuE+h/ME+wn8P1JDC1OFNPBkzljV.BB+Q/IbtOaMHDYMCsovYj7jdE5hHYfsN8X4nUkMLVoNPBkUhl1.hAnogT8QI4ID/RYCPAgAIYgYBPBgI4YD9STwVYABi4ooV.DYgnogR0QTwg3iB/EEeIJ6TwVYABiZvpU.0IJ8QRwQTwg3CB+EEcIJ7wVYABh3kpT.0II8QPwQRyF8g3kH8hHVYABhWKny.EQJ+IEdECfEE8QbxA/iCPEE86jhaL8CABkZvqV.DSQR8gfsgR5COQvkG8g/kI8hP0cLRYgABjZqn1.CQT8gjsgT5CeIbyD+QjyE83STRYgABi6Pp1.EhPSCO2BPSB/vYEeBAAQUEDAJ4MBHDAf6SSAgABiYooV.GhCfIRwhPENxB+IRxCeSSAgABh3jp0.NCEeQfhCOAABKhIXiDcQfiEcQnyAgABhVEnz.G7BPbAj8uwT7BvsD/YI4gABgyDmS.0Qf7BHgQAENBRgJ6YEdYH4gABg3IoR.GiDeMCf4uwP4YCeGA/GBuAUnkQ.0QniD8hOILxBuIPxCOARAlP.DRgfiEeMCeATEiu.eE9wnvBHsJ5DcYT1gjuD/hvZaXFp1D8SxRJnaRp1.GvCe4T3gj2E8huYT1gjuD/hvZaXFp1D8SxRJnYnp0",
+  "DfCO4R3gf2EchfME9YH7g34XuooiA0PBj1noz.G/BPuCeeBH2CeIN2wI6wP/BuoiA0PBi0Hmy.BsYJ4wRxGAnhBPGB+MD+MCeME9QdA1EBAicIBlzEi1.h+Q/IbkL2FJB7g6BhWZCPIN9ITkJxBeINxB+IR1B0DUQEDIIBlRAlV.D4BgACs7sE8QfhgT1B0DUwGgBjzljV.2wnsT1gjjCeQ3DBPGCOYPx0DUwGgBjZxpU.CwnsT1gjmE8hu06JJXGfFcBSRgnjBHMH9nFlMAoBxj5Rp1.WE9iesEcYTyG+gwTxgjmD+xgUwGgBi5xpV.BthHYjrA/AAAKYmEcheAABLhGCeMEcYH5g3sIgUwGgBjZLo1.0JewJ9YE82Aj5gTwgbswEdMB+IgUwGgBi0Hm0.G2E9iesEcYTyG4ME8YI5g/UwGgBh4opT.G2EdiOsD8wjkL1FGCeMEcYH5g3UwGgBh2roy.2wfsP2G5g/ITjBHGB+YN2F+gBg0hlx.EP2YR2H5DdhuyF4wRzB+YN2F66DQMQXoBj0hl1.aBATwED8ECOCBPaAQCCQBiXmqV.SmwAAKzuMBPJBPGB/GBPGCf4ACCQBhzEi1.DYQJ8IE8CAjogniDeIH8QR4gniCQBhXMn0.CIJ8QTwQI59BgACkhBPEG4QPwgjhBPoJilAxyQNgACQBhXsqV.GxBHiCOCA/fAYAAoiqEEcQXhA3CB+EE+QBg1EmU.BkCeyBP5AjsgnyDfIH+QRwAA5oFQAs5NABi3kmV.CII8QRwQH8hH0hfIN5B/IR5CeoAe4ABh3Kn1.BosBPFgJ7sBHDAnmDcMB+GBHDAn+4ABhXDoU.k4UZ0g9Wn46YGbhRlSD1afjpgQICeZwm0g9Wj46YEED8ECOCBPcKkHqUPHTAtAHNABJiYEqV.NMdhSSfGcHf4eFGFpjsKSb4yg7/Dwow2wE/SwftgR2wJ7CkfBw6BhRhAAAFEVAA4ABhaOoV.BrTHYUknxnB3+HhShaY7Ckm+MoO/w8KUPYE8sH+wR9gnsKR8HDoGFKFq4ABg3uoU.iCPEEcEB++gwABSZCPB1HxwACtCQvkG8g/kI8hPoAgAU4ZEAAABhXqqV.CQjyEcIH74BgACs6+gwABREQjkLxBuIPxCOIT6AIAFBBEAAABg2KqV.bIP5B+EDd8BgACmOog/MUhOILxBuIPxCOARAlU.1sCeWBPFgI6YE+QbxEABEIFGAngwEcMB+AZIoz.N2CesE9sCPME8QbxEABEYGMCemBHWB+AUGoy.bsEdYI+wPyhZgjiC+MCeGA/GBuAUnkR.NWCew3WB+sEdYJ7kABwoCAXjnQ",
+  "bYT2G9g/sI9hPcgAOHAfl/SIBjSjnP.G2EckFYX2Dewf2E9/SIBiSChu.CEcQjiEciBHOD4LeBoBjZwpV.NCD8QfiD+IH8QR4gnpPBbQABiaRp1.NCD8QfiD8IH4QRwgnvBbQABh5Rp0.0INxBuINwgbhA/CCfbQABhVEoz.BB+IPxB+CB+EEcQnvDwABJh6Rp1.NBB+IPxB+CB+EEcQnvDwABJh4kp0.OI/EfiOCBPeCOppoaAPBi4MpV.BoAABRGwf2D+wf7A/2COpYDQABhyDmV.0SBPIbkNyG+sg3kH8hHkJ4AACbDYDQABhZqo0.aSCeQ3IbkNxBuIPxCOIT6XQABg2Koz.DQgnxgT4wJ8YE/QABgzFoS.BSEySZogYUodgj7BH2CP2BPcMe1JAABjWGpV.oUk2YIGFOHbB/YP7B/sD/YI7hhlJAABiyDmV.BoIJ4g3EG4g3CBuED8IJ5hlJAABiVEo0.CQniG5DchvSeAABQwZBvIP5CPITwAACkuGG8AABiaKo1.aEJ4huQ3IbiDcQfiEcQnqmG8AABh2Ko0.GhgnjBPGCfGBPAAAlQm8AABhSkoT.aIR+UMCeGBPDAnwwE8MCeATljS.ScMABKSF4wR9sG4YE8MCOMD8wbsLzABg3Bly.DRCeQvIXiD8hOILxBuIPxCO9gBhRAlR.0YI4wRxgfiEeMCe9gBhTEiw.DwnuE94I6wnkNxhPWCO4P+G7ni5D8t6xRJl3IqV.3wjuEfwf2EchfMEdYH5g34X+LkPy3rPBk1onU.3wjuEfwfrCOQvmCesD8wb8L7kPy3rPBkVnmz.Difk9wjmJ6NynmEdh/jcwuQ30p6xRJl6Pp1.DiPkfH+sR0XmEcwf43xfoYXIainrPBlWrnV.bxPye4RzE9G4YTzCOw/xuYXIainrPBk3tp0.3iPkfH7noSto6wCZCxHReMJ5hHMH+N8X3IainrPBkXJnz.cT8nuEcxPRuU8wjsP8buCFyG5h6xRJl3Ip1.HEfI+P9AAATRYjovAAAToTCeYRzB/jfF7ghch2HrPBk5rnV",
+  "DXEfI+P3PQlbR1gE+FiOi9z0JW0dYBPEwnmEcwf43xf4ADABhXJn0.DeI+R8fkrEdF4imE8wjmD/G+LzABg3rnT.4n5PcI5iejcp5hHYf43UFVADQBJjZvqV.DeI+R8fmI6LzCeYRzB/jfF4qoAOABiZpn0.Difk9wjmJ6NynmEdh/jfxVADQBJi5vqV.N4j5HcH6piOi8wnmEcwfsN8XqoAOABh3Lp0.DwnuE94I5YTyG4wnrBHcH/Dcx1ADQBJi3IqV.BxHyO4P9AAAKIsR0XzBAAToTCeYRzB+w3xfYoAOABh2rp1.DdfCO4R/B/YRyF83BgAJ8MwR1gfmDfheoAOABhVonU.Difk9wjmJ6NynmEdh/jfxdAKABJi5oqV.DiPkdwf6YjovdOEAAojMEABMwTCeYRzB+w3xeo0B4ABh6Lp1.BvEfI7g/MR0XunCAAUxmCAAmoJhPMI5g/Yb4v0B4ABhXLp0.HEfI7g/dOEAApJiOi904QAChDMEABNwTCeYRzB+w3xeougAABh3Lp1.N4j5Hx+qYjovZZuDAATkEwnmEcwf43xeugAABhZrnU.cR8juD904QACmIAABSWI6L3ThAAKUMwQAE7BMJ5hHMH7DfF9mgAABhWrp1.BqvEfI+PyViOi/lm4MABPQTCeYRzB/jfF+gAABg2rnU.N4f4/xv4rD9E5hPMI5g/Yb4vxOAXBlz.GsP2H6wT2G6wP1gjrBPgIAELgfBg4joS.BrD9h/YT2G9g/sI9hPgIAEMgfBgyjoR.aw3Yb2EfYVhfYN7B/YT/BgyChw.GsPwAB04CQnMJ5g/YbsL/Bg0Bkv.aw/IT0gphPMI5g/YbsL/Bg2hlu.IP+H9D+wnmE9YI9g/00L5eWi2RkHBJn4nqV.CD/h/Q/sJ+mE9YI9g/014peWi2RkHBJn6IpV.GiDfhvQ3sI6wP7BvrxS8tFsiI4IBnVno0.BB/w/of2E8wnrBHsH5pWHxSJotkRHHBJo4nqV.If4/R+Yn6p5hHYf6WHxSJotkRHHBJoZRqV.NIb43RuYjgAAFMRgnmEcwfsN9NeKRNFsiI4IBnaLo1.0Q3xujcxHJRgnmEcwfsN9eKRNFsiI4IBm5Lo0.aCCP4R9CPsEfxSJotkRJaIBmzmmz.GiDfhvQ32COMD+wbyJotkRJaIBl0nkS.0hfi9F8YE+wfjBHMH7DdhfotkRJaIBk0hlx",
+  "Yf2D8MN2F7C+wb2D+wn+eJFUnCjIIBlyCh1.FhP2Ce1YR7B/YP9gj+eJFQgUbaIBlykmV.CQnuE9QnxEABHHVgn+eJcIF14BkZGo1.BoQb8N6G+wRwYCesD+wb+JcIF14Bj1nm0.0IN+G9DfYI4MBPGB/YN5cIF14BjUnkT.CD/h/Q/2CeWCPYP1WNQlzg14Bk5nm1.If4/R+sJ+hgnmEdh+INQlzg14BkZyqV.Ib43RvthHmCAAniGBPGCOYP2G6hQlzg14Bj6Lp1.GhDfG6N7CPMEABMhDAnjBHMH7DdQlzg14BjWrp0.0ME8hfi9F7LYPxgjmD9huwvlzg14Bi0hlz.0Qn8T6J4wT4iAAi4NhPlzg14BizFoy.NEI/EeiPIowR4wJ7g14BhzljR.2h/oT0T0L6G9D+iPRP14BhXAlQ.Bw/EH9D8xPsI9g/cAIYFmBJjZxpV.GvB+ED/Qf2E/YI+wP7AIYFmBJjUHm0.KCAAFJWE/eI4hHoj2E+wKAXoBiTljU.GUcKgAUkQfyDcQXiE/Qb7Qvob0P6I9E+wGaBoBiXAlU.3h+Q/sJ4g3JgT1gj2D8ywABhYwpT.NmCfw3Ib2EcQXxgT1gf2DcywABhVnoy.wnhjtgkGBKZgnsgoAEOFTw8ECQBizFoV.Q/IfkNyF4hPKBvtC+hvQ/oj0T1PDywABiXAlV.DWP0fmJ5DcME8wjsP/DywABh5xpU.ax+j8xPIbjBPMI7D/ywABhYmpT.BcEfII9QR6wI66sAIgXoBj4NqV.BpYT/CeEE/Qn6sAIgXoBjTFoV.NAAAE8fB+ED/oH7YEfYH9gBECQBiUHm0.cTxCfoT6CAAFJsJ/6AECQBiTmqV.BoME9XiOIRxgn6AECQBhzljU.hHBgn8R6I4wR4wJ4wT3aB+hYIBjTljV.CB+AAAJ8O+D/Qf7BPbAj7A/doCwABh0Hm1.BpDchuQvEJ+g31oX0N6H9EeifoCwABhXAlU.0wn43RuYrEcheAABKwRgnjBHMH7DewABg5Loz",
+  "GmE/G6N2I5C/RRgnjBHMH7DeVMAaQBi2roy.NMI+L0XsP0TjBHMH7DdheaQBhUhlx.iCeCBHiCeCCeINxBuED8II4hPCOA0WHBJjXDp1.1oI/QP2gjtCPQvoX6DfQf6E9wGiwIBiVEmU.DYgjggP4gjhBHEF4gvCBuED8II+iwIBh1DnT.B4E+8COvATzwT+G7wP3gjvBPNFAPeABiaPp1.EQRwQH8IEfQgjkL5BvIP5CPooAeABh2KnV.NcJ/hHeCe4n434f8R+J4oAeABhXsp0.GuEfwfvBH4jueMTFDUDJkOL+G/D/iPxPeABg3Cnz.BEE8ECPEE8EE8QbiDcIH4QRxCeOOAvQHBJjXDp1.kEfIH7IEfZCOAAAmiQvkG8g/kI8hPAAAToXDAAABhZqnV.DThH8H7wR+I7njExQ1AyfDi/hvw/4j8T3PGJihqBk8TAAABg3Cn0.NkI4QP4gjiEclIXiDcQfiEcQniKAXqnT.4T3Cf4RzifjfG/D/iPk8EcFACXBJjXsqV.sEdYI+wP1hH1hewvsG9g/sJ4jgIGgIBiyCh1.a4R3CP4P3EecnPGJirqBk3Bxfi/hvw/4j8TzgIGgIBiXCn0.aCO0EfoH85OeMTFXUDJyCAAAUnQj0L6F+g30H+hPc8YmKBqBlcfOHgAIBiVEmV.NkI8hHCB+EI6pC8heINxB+IRxCfOVAACdguHgAIBh3qnU.bSuD+QftA/iIACIwIMBPDAjrA/EAABg5Ioz.Eg/OD9QfrBPDAjrA/1qQBKQBi4tpV.g31MCfw3ob2EcGAnrA/sG+nABKQBiVnm1.NEI5xHojxgT4wJ4wT3ABKQBhzljU.EN2nNSMHIMCk43RuYj0AgAKSME8YI5g/Yb64IACQBiZLqV.Q31pzUjByDAojME/G6N2I9AIACiIwTxgjmD9hu4IACQBh2rqV.BpC9pzSjByDApiYR8Xov1YfjBHMH7DdheIACQBhUhl0.B4I5wR7gfnCOxfi9wbuD9wjuE+QXkGAMcIBkZin1.EQR4gjggP2yEcQvkG8g/kI8hPseQYAyQBjXKp1.BoI+tBH6B+0I9C/Qb6D/QjzcFAAmYJiQYAyQBi1DnV.EhHkI4QPwhHELxBuIPxCOIT5gQAJqC6aEAArJiQIKCQBi3Kp1.DQRygj1A/aoRyL1BuoP1COoT5uCgATcFWx5DgCQBi5qnV.oR9UI+g/K0R0X0N6H9EeifNwUACcg6mJDgCQBiWKnV.2Qf8rg/UH6wT4iAAj0CDATwwI6wP5DgCQBh5Io0",
+  "0QfyDcQn0P9FRPQvob0P6I9E8QMrkAIBjXAlT.G8PyH9hPEG8RAARBAUwJ6wR7B+MrkAIBi4Ioy.2YJ/DchuGC2EehfGBPGB/YN7kAIBh0nkR.G8TyJ94KYP6I8wT7CeIBgzEiw.OG7hvw3eEdwbuD9wj5PUpYNAA1i2Cn1.aw3MN2G6wj2Dewf2EdiepYNAA1iSCh0.BYTwg3cN6G6wRxgf2DdxSwgEgBi0nkV.BsE8ECfsE/YJ/wT+gni4poAl4BjWsqV.aCCOq8I+hH2CO4poAl4Bizmm1.bYR1hHsI5K2COpoAl4BiSkmU.BpC/F6L4wJ9g/DAnjBHMH7DdhfoAl4Bh4Blz.GG7Dcw3sG9g/sJ/gZWBw9gBjyCh1.LCPYR9WEfYI/gZGAHt4BjykmV.CQnjhPUJ7ZkgAJ46sE/xYwAZ4Bi6Gp1.GiE84n0T2zJAATIbCfYwAZ4BiTFp0.DYJ8hH2CfsE9wjqEfsCf5YQAp4Bi2Hm1.FhHWEewj0gAAKOC3YI/lnAB4BiSkmV.BowTyF+L0X62D8MCeMEcwfsN2F9nAB4Bh4Bl0.GiEcYJ4wT+I9EcRRgjxgT3AB4BhTljT.GkLyF9D/QnonoX0N6H9Eeif4Bg3AlS.cJ+N8b8N3Dfh/xH4n6sCATKQBjRin1.1EE8QbiDcIG4QNwgfhBHsCATKQBi1DnU.x/j9j/h/xH4npycynFAAq4PrAyAOKQBj3sqV.0cE/G+N+G7njExQagZRHhvw/4j8T1gdAtKQBjXCn0.OeMTFA1AyqJIJ5DchuIN9EG4g/EI4hP1sDIBKQBi3qnU.wnmE8TAnpgTwAACkskKABKh3RIBKQBi5lpV.GqjBPGCfxHEI8YE+MCeME/RIBKQBiTljU.0wnmE8mCfME9khQAJCDIBKQBhzFpT.IN4gniDcQbhBHCBuED8II5jQQAyQBi1DnV.DG7hPxvjfiO54xMUDUDKzw34f8R+J4xp4CiQBi3Cn1.IbyE8huQ3EI+iDcQfiEcQnqmNFACQBiXqnV.bME+YJ8wT/CeEE/QTACQBiTFpU",
+  "wnmE8wnkwTwAACkskKABKwTAA+QBh6FpV.YJ4AABREYJ4wT+I4hH2MCeME8wYACQBhzljV.NMJ5hPMJ5ME/VkhQAJeCYACQBhWlpU.aYR8XkLxFoXjBPGCOYP2G7C+QBg4Blz.MEcYI4YI4MBHuSxQFH9YBkZMqV.BoYH4wPyYD9MB+mBHUWKAo5YBjSDmV.DCOYR0wR5gjzBPAAAkcDqixQFDABi6EmV.4E/G+N3BucG7g/cI7hP2ybLADABi5in1.acE/G+N+G8psAACuwPDfh/xH4nqqLLADABiXCn1.aEE+YJ8wT/CfoT7LADABhzFpU.wnmE9ME+YJ4AABSZAgASeB04ADABh3lpV.GiEdUYJ4wT+I9EeMCfGBPGCe4ADABhTljU.mCeEE+YJ8wT/CfoT3LFAEgBiTFpV.YTxhPMJ6YJ+yBAAlUC4IAEgBh3lpV.CYJ4QT5gnzBP8J+hPcs8AABhzFpV.wTxCPowTxgn8R6I6sYE8YJ7lgAABhTljV.GkLzCPi9F7Kw/GCeMEcwfsN2F9gAABg4Bl0.BohPIXkL6H+ionoX0N6H9EeieAXAlT.BphHMI/E8if8KYP6I8wT7CeATEiy.Nxei9h+AAEIQFE5hPMH7DdheAUBkx.Nxei9h+ieMFMJ5hHMH7DdheAWhlw.G8P8TgADgEAcT8L+G/D/ieARghP.GkP0TonIXkNyH5EcieBgKAWAlO.DeJ7E8huxPsJ/D/huAUGjt.BuNyJ+N+H/E/ieASjiM.ah+nz+by+Tx8ApQr.BqHyE5C8huQ/InxcAiQK"]
+
+private def bases : Array ℕ := #[
+  0x100000000080001002000610100b02808104222,
+  0x100004000001004000800000402000410100b02808104222,
+  0x2000004000020040040020000600100b02808104222,
+  0x2000100000008040040002000400100302808104222,
+  0x4000008000000000820006000410100302808104222,
+  0x4000101000020000820002010410100302808104222,
+  0x2000800000820002000400100302808104222,
+  0x4002000800000820002000400100302808104222]
+
+private def entry (i : ℕ) : SearchRow × List LocalWitness :=
+  let k := i / 32
+  let text := (((cells[k]?.getD "").splitOn ".")[i%32]?).getD ""
+  decodeRanklessCell 21 i (bases[k]?.getD 0) text
+
+private def db (i : ℕ) : SearchRow := (entry i).1
+private def witness (i j : ℕ) : LocalWitness := (entry i).2[j]?.getD (.ordinary .none)
+private def guard (i j k : ℕ) (E : EdgeList) : Bool := localOK 9 k E (witness i j)
+
+private theorem join {P : ℕ → Prop} {offset left right : ℕ}
+    (a : ∀ j : Fin left, P (offset+j.val))
+    (b : ∀ j : Fin right, P ((offset+left)+j.val)) :
+    ∀ j : Fin (left+right), P (offset+j.val) := by
+  intro j
+  by_cases low : j.val < left
+  · exact a ⟨j.val,low⟩
+  · have inside : j.val-left < right := by have := j.isLt; omega
+    have step := b ⟨j.val-left,inside⟩
+    change P ((offset+left)+(j.val-left)) at step
+    rwa [show (offset+left)+(j.val-left) = offset+j.val by omega] at step
+
+private abbrev Good (i : ℕ) := guardedRowValid db guard 21 i = true
+private abbrev Segment (offset length : ℕ) := ∀ j : Fin length, Good (offset+j.val)
+private theorem append {a l r : ℕ} (hl : Segment a l) (hr : Segment (a+l) r) : Segment a (l+r) :=
+  join (P := Good) (offset := a) (left := l) (right := r) hl hr
+
+private theorem eightBlocks {a : ℕ}
+    (h0 : Segment a 16)
+    (h1 : Segment (a+16) 16)
+    (h2 : Segment (a+32) 16)
+    (h3 : Segment (a+48) 16)
+    (h4 : Segment (a+64) 16)
+    (h5 : Segment (a+80) 16)
+    (h6 : Segment (a+96) 16)
+    (h7 : Segment (a+112) 16)
+    : Segment a 128 :=
+  (append (append (append h0 h1) (append h2 h3)) (append (append h4 h5) (append h6 h7)))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page0 : Segment 0 128 :=
+  by apply eightBlocks <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page1 : Segment 128 16 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page2 : Segment 144 16 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page3 : Segment 160 16 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page4 : Segment 176 16 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page5 : Segment 192 16 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page6 : Segment 208 16 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page7 : Segment 224 16 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem page8 : Segment 240 11 := by
+  decide +kernel
+
+private theorem allRows (i : Fin 251) : guardedRowValid db guard 21 i = true := by
+  simpa using (append (append (append page0 page1) (append page2 page3)) (append (append page4 page5) (append page6 (append page7 page8)))) i
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem complete {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {a b : V} (connected : G.Connected)
+    (distance : G.dist a b = 9) (cap : Fintype.card V ≤ 21)
+    (floor : ∀ v, 2 ≤ G.degree v) (ordinary : ∀ v, v ≠ a → v ≠ b → 3 ≤ G.degree v)
+    (atA : G.degree a ≤ 2) (atB : G.degree b ≤ 2)
+    (near : ∀ c, G.Adj a c ∨ G.Adj b c → G.degree c = 3) : Dyadic G :=
+  local_search_conclude (total := 251) (root := 250) G connected (by decide)
+    distance cap floor ordinary atA atB near db witness [0,1,2,3,4,5,6,7,8,9]
+    (by decide) (by decide +kernel) allRows
+
+end Erdos64BoundedCycles.LocalDistance9
+
+theorem OMA.solution : OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.H4 := by
+  intro V _ G _ a b conn distance cap floor ordinary atA atB near
+  exact Erdos64BoundedCycles.LocalDistance9.complete G conn distance cap floor ordinary atA atB near
