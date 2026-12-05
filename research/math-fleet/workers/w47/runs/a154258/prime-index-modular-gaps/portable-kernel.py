@@ -7,10 +7,13 @@ import re
 import subprocess
 import sys
 
+sys.stdout.reconfigure(encoding='utf8',errors='backslashreplace')
+sys.stderr.reconfigure(encoding='utf8',errors='backslashreplace')
+
 GROUP = 'research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps'
 UNITS = ['ModularGapArithmetic','ModularGapFibers','ModularGapFactorBudget','ModularGapPrimeClasses',
          'ModularGapReduction','IndependentRankBlocks','ModularGapClassifier','ModularGapCoordinates',
-         'ModularGapCyclic','ModularGapWitness','ModularGapBands']
+         'ModularGapCyclic','ModularGapWitness','ModularGapBands','InfiniteRankHeights']
 WORK = Path(os.environ['GITHUB_WORKSPACE'])
 EVIDENCE = WORK / 'evidence'
 OUT = Path(os.environ['RUNNER_TEMP']) / 'rank-suite'
@@ -57,6 +60,8 @@ def check():
         log=proc.stdout.decode('utf8','replace')
         passed=proc.returncode==0 and output.is_file() and output.stat().st_size>0 and not re.search(r'\b(?:error|warning)(?:\([^)]*\))?:|sorryAx',log)
         results[name]={'blob':blob,'passed':passed,'command':args,'exit':proc.returncode,'stdout':log}
+        (OUT/(name+'.log')).write_text(log,encoding='utf8')
+        (OUT/'receipt.json').write_text(json.dumps({**header,'modules':results},indent=2)+'\n',encoding='utf8')
         print('KERNEL',name,blob,proc.returncode,passed,flush=True)
         print(log,flush=True)
     receipt=OUT/'receipt.json'

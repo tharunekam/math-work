@@ -46,7 +46,7 @@ jobs:
       - name: Recover pinned Mathlib imports
         working-directory: formal
         run: python -I -u "../evidence/research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/portable-kernel.py" cache
-      - name: Compile eleven proofs and audit their kernel output
+      - name: Compile rank, height and gap proofs and audit their kernel output
         working-directory: formal
         run: lake env python -I -u "../evidence/research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/portable-kernel.py" check
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
