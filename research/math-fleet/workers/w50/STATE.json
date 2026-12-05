@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T17:07:29Z",
+  "updated_at": "2026-12-05T17:08:10Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -372,6 +372,36 @@
         "module_count": 109,
         "status": "KERNEL_VERIFIED",
         "receipt": "certificates/receipts/realized-six-geometry-hosted.json"
+      },
+      "verified_artifacts": [
+        {
+          "name": "w50-realized-six-geometry",
+          "id": 15942204233,
+          "digest": "72d2ea8c91c6f79ab6b4d4fa8e33aa19f3d3889b16bf76377946b8c8122cbd87",
+          "run": 47535095833,
+          "source": "9a45df90509f30f0c48910ed4435dc08bbe0da73"
+        },
+        {
+          "name": "six-index-deps",
+          "id": 15942669615,
+          "digest": "0bbe7dee92159aff907b370ece65aa5b25c0899668732add681b6a62e4aff46f",
+          "run": 47535095837,
+          "source": "9a45df90509f30f0c48910ed4435dc08bbe0da73"
+        }
+      ],
+      "retained_arithmetic": {
+        "status": "ALL_SIX_INTERVALS_GREEN",
+        "roots": 111,
+        "separate_theorems": 222,
+        "release": "abc212f46fc3f6cfa4048afd0b31b84d28914906",
+        "binding_run": 47545487036,
+        "first_geometric_band": {
+          "lo": 5359,
+          "hi": 5376,
+          "verified": 18,
+          "archive_source": "74c88c67859f8d5fc148d94fc5ae3cc792135d71",
+          "sha256": "7c64866672a87c8ecea07b40b27c74957bdb03a2c55f73c4b2486fc5758b05fc"
+        }
       }
     }
   },
@@ -979,7 +1009,7 @@
     "diagnostic": "Six theorem axiom reports were clean; encode requires a noncomputable annotation for Real.decidableLT."
   },
   "odd_rare_mass": {
-    "status": "AWAITING_KERNEL",
+    "status": "KERNEL_VERIFIED",
     "file": "finite/OddRareMass.lean",
     "scope": "If n=2m+1, D≥m+1 and R≤2, then D=m+1, R=2 and the two rare colours together use at most m+2 unordered pairs. For n=13 this leaves only 46 sorted multiplicity vectors at D=7.",
     "extension_replay": {
@@ -993,6 +1023,24 @@
       "status": "EXACT_COMPUTATION",
       "receipt": "receipts/thirteen-seventh-independent.json",
       "remaining": "Geometric nine- and ten-site classification inputs and the complete link to the official thirteen-site theorem remain to be formalized in Lean."
+    },
+    "hosted": {
+      "source": "08ab2441ee68aa0acfeea8eddd229fe08bbf9604",
+      "job": 145731827741,
+      "run": 47538695699,
+      "version": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "module": "OddRareMass",
+      "stdout": [
+        "b6c0de2e9732c3957bb99886859371b15deb8aa1d97244272c1b26d8abc3c9f9  OddRareMass.lean",
+        "+ lean -o OddRareMass.olean OddRareMass.lean",
+        "'Erdos132.FrequencyBudget.weighted_rare_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos132.FrequencyBudget.odd_rare_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos132.FrequencyBudget.odd_sparse_distance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "Lean exit 0",
+        "Axiom audit passed for OddRareMass.lean"
+      ],
+      "exit": 0,
+      "statement": "For 2m+1 points with m≥1 and at least m+1 distances, if at most two are rare then exactly two are rare, the spectrum has m+1 lengths, and the two rare multiplicities sum to at most m+2. At least one rare length has multiplicity at most floor((m+2)/2)."
     }
   },
   "thirteen_site_exact": {
