@@ -1,6 +1,6 @@
 import OMAReductions.R_Erdos41_erdos_41_R2
 import FrontierCanonicalCounterexample
-import FrontierRationalMinimax
+import CubicLimitCounterexample
 import ListTripleBridge
 
 namespace Erdos41.CanonicalCubicRoot
@@ -57,7 +57,7 @@ theorem root_iff_frontier :
       ⟨f,fun _ _ lt => hf lt,limit,listB⟩
     obtain ⟨n,dead⟩ := obstruction D
     have hit := live n
-    simp only [dead] at hit
+    simp [dead] at hit
 
 /-- The canonical counterexample and the attained rational finite optimizer
 give an arithmetical statement of the exact root proposition. -/
@@ -66,6 +66,13 @@ theorem root_iff_rational_growth :
       D*FrontierRationalMinimax.common n<FrontierMinimax.numerator (FrontierRationalMinimax.common n) n :=
   root_iff_frontier.trans FrontierRationalMinimax.unbounded_iff
 
+/-- A failure of the original conjecture would have a B₃ witness whose
+coordinates are pointwise eventual values of explicit finite searches. -/
+theorem failure_iff_limit_counterexample :
+    (¬(type_of% @Erdos41.erdos_41)) ↔ ∃D,CubicLimitCounterexample.ExistsAt D :=
+  (not_congr root_iff_frontier).trans CubicLimitCounterexample.failure_iff
+
 end Erdos41.CanonicalCubicRoot
 #print axioms Erdos41.CanonicalCubicRoot.root_iff_frontier
 #print axioms Erdos41.CanonicalCubicRoot.root_iff_rational_growth
+#print axioms Erdos41.CanonicalCubicRoot.failure_iff_limit_counterexample
