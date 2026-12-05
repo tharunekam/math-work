@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ALLOWED = {'propext', 'Quot.sound', 'Classical.choice'}
-DECLS = {'Period.lean': 'MO511399.Period.period', 'Three.lean': 'MO511399.Three.positive_example', 'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares'}
+DECLS = {'Period.lean': 'MO511399.Period.period', 'Three.lean': 'MO511399.Three.positive_example', 'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares', 'Infinite.lean': 'MO511399.Three.unbounded'}
 
 def main():
     project, out = map(Path, sys.argv[1:])
@@ -17,7 +17,10 @@ def main():
         src = Path(__file__).with_name(filename).read_bytes()
         dest = project / filename
         dest.write_bytes(src)
-        cmd = ['lake', 'env', 'lean', str(dest)]
+        cmd = ['lake', 'env', 'lean']
+        if filename in {'Period.lean', 'Three.lean'}:
+            cmd += ['-o', str(project/'.lake/build/lib/lean'/dest.with_suffix('.olean').name)]
+        cmd.append(str(dest))
         ran = subprocess.run(cmd, cwd=project, capture_output=True, timeout=900)
         log = ran.stdout + ran.stderr
         (out / (filename + '.log')).write_bytes(log)
