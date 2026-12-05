@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T21:55:00Z",
+  "updated_at": "2026-12-05T01:52:00Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -186,8 +186,8 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "Investigate higher-order constant-sign stress on residual nonflex parabola a=2+3b²/4; classify exceptional steps and pursue unrestricted density-to-geometry and controlled metric scale.",
-    "Formalize arbitrary-grid projective closure and stress, preserving exact original target."
+    "Pursue unrestricted density-to-geometry extraction, controlled metric scale, and singular/degenerate limiting configurations; smooth-cubic step exception no longer needed at full-grid level.",
+    "Formalize/review the arbitrary-grid local closure, stress, and coarse-grid transfer while preserving exact root."
   ],
   "prose_results": [
     {
@@ -300,6 +300,12 @@
       "result": "Cubic coefficient -23*b*(b²+4)/1848 on residual parabola; quartic coefficient 3139/9240 at b=0. Removes residual real parameter locus for existence of small-step witness.",
       "status": "Exact rational Taylor arithmetic executed; ordinary mathematics review pending.",
       "scope": "restricted smooth group-law grids; root unsolved"
+    },
+    {
+      "file": "smooth-cubic-all-steps-by-dilation.md",
+      "result": "All elliptic steps in every smooth real cubic under the prior full-grid nondegeneracy assumptions admit fixed-metric local rigidity for m>=743207045785205, by selecting a good multiple outside the bounded finite witness-exception set and transferring the coarse local coincidence via homothety.",
+      "status": "Ordinary mathematics conditional on earlier lemmas; independent review and Lean formalization pending.",
+      "scope": "Restricted smooth-cubic full grids, no density extraction or uniform neighborhood."
     }
   ],
   "hosted_verification": {
@@ -331,8 +337,8 @@
     "archive_independently_unpacked": false,
     "artifact_id": 15860395221
   },
-  "local_runtime_note": "Exact rational Taylor arithmetic passed in local Python/SymPy 1.14.0, source and output Git blobs matched. Pinned unchanged ownership planner run 47432698378 and CAS acquired generation 10. Local Lean and Brave unavailable; existing 104 helpers preserved.",
-  "next_research_note": "nonflex-residual-parabola-eliminated.md",
+  "local_runtime_note": "Unchanged original planner run 47463714051 succeeded and fenced generation 11 acquired/read back by CAS; local Lean and Brave unavailable. Exact integer threshold checked in Python. No new Lean source or official target check.",
+  "next_research_note": "smooth-cubic-all-steps-by-dilation.md",
   "site_coordination": "site-prior-work-update-1210502.json",
   "metric_exceptional_locus": {
     "note": "grid-metric-exceptional-locus.md",
@@ -410,5 +416,14 @@
     "exit_status": 0,
     "status": "ordinary mathematics, exact rational certificate, independent review and formalization pending",
     "scope": "all real smooth nonflex parameters admit a small-step nonvanishing witness; finite step exceptions remain; no unrestricted extraction"
+  },
+  "smooth_cubic_all_steps": {
+    "note": "smooth-cubic-all-steps-by-dilation.md",
+    "minimum_m": 743207045785205,
+    "good_step_minimum_m": 65372165,
+    "step_witness_exception_bound": 11368860,
+    "maximum_dilation": 11368861,
+    "status": "ordinary mathematical deduction, independent review pending",
+    "scope": "No parameter or step exceptions in full smooth-cubic grid local conclusion; nondegeneracy and size required; no unrestricted claim."
   }
 }
