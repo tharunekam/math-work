@@ -36,12 +36,32 @@ jobs:
           python3 -I "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/generate_upper_parts.py"
           python3 -I generate_pair.py | tee "$root/pair-results/search-partition.txt"
           printf '%s  %s\n' 934a93a02357e340ba48bc14a812ee3b90708e896a46eaa4fe9b13df27c3deda PairTable.lean | sha256sum -c -
-          for name in UpperBase UpperRollup FastPair PairGlobal PairTable $(printf 'UpperPart%s ' {0..13}) Upper23 Final96; do
-            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$name.olean" "$name.lean" 2>&1 | tee "$root/pair-results/$name.log"
-            sha256sum "$name.lean" "$name.olean" | tee -a "$root/pair-results/hashes.txt"
+          check_module() {
+            local name="$1"
+            if /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$name.olean" "$name.lean" 2>&1 | tee "$root/pair-results/$name.log"; then
+              sha256sum "$name.lean" "$name.olean" | tee -a "$root/pair-results/hashes.txt"
+            else
+              return 1
+            fi
+          }
+          check_module UpperBase
+          check_module UpperRollup
+          check_module FastPair
+          geometry=0
+          check_module PairGlobal || geometry=$?
+          numeric=0
+          check_module PairTable || numeric=$?
+          for name in $(printf 'UpperPart%s ' {0..13}) Upper23; do
+            check_module "$name"
           done
+          final=1
+          if [[ "$geometry" = 0 && "$numeric" = 0 ]]; then
+            final=0
+            check_module Final96 || final=$?
+          fi
           tar -cJf "$root/pair-results/ordinary-objects.tar.xz" -- *.olean
           cp PairTable.lean "$root/pair-results/"
+          test "$final" = 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
