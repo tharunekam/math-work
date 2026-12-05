@@ -6,7 +6,9 @@ open Finset Erdos132.DiameterArc
 open OMA.S_erdos_132 (rareDistances)
 open scoped Classical
 
-private theorem zero_of_evaluations {F σ : Type*} [Field F] [Fintype F] [Finite σ]
+universe u
+
+private theorem zero_of_evaluations {F σ : Type u} [Field F] [Fintype F] [Finite σ]
     (f : MvPolynomial σ F) (deg : f.totalDegree < Fintype.card F)
     (vanish : ∀ v : σ → F, MvPolynomial.eval v f = 0) : f = 0 := by
   have htotal : f ∈ MvPolynomial.restrictTotalDegree σ F (Fintype.card F-1) := by
@@ -18,7 +20,7 @@ private theorem zero_of_evaluations {F σ : Type*} [Field F] [Fintype F] [Finite
 /-- Sums of two squares of polynomials of total degree below the field
 size remain nonzero whenever at least one component is nonzero, over an
 anisotropic finite field. -/
-theorem square_sum_nonzero {F σ : Type*} [Field F] [Fintype F] [Finite σ]
+theorem square_sum_nonzero {F σ : Type u} [Field F] [Fintype F] [Finite σ]
     (anisotropic : ∀ u v : F, u^2+v^2=0 → u=0 ∧ v=0) (f g : MvPolynomial σ F)
     (df : f.totalDegree < Fintype.card F) (dg : g.totalDegree < Fintype.card F)
     (ne : f ≠ 0 ∨ g ≠ 0) : f^2+g^2 ≠ 0 := by
@@ -33,7 +35,7 @@ theorem square_sum_nonzero {F σ : Type*} [Field F] [Fintype F] [Finite σ]
 /-- A polynomial reduction in which distinct sites remain distinct and
 each coordinate difference has total degree at most b supplies at least
 q/(2b) rare lengths whenever the residue field has q elements and q²<n. -/
-theorem field_card_le_twice_coordinate_degree {K F σ : Type*}
+theorem field_card_le_twice_coordinate_degree {K : Type*} {F σ : Type u}
     [CommRing K] [Field F] [Fintype F] [Finite σ]
     (A : Finset Plane) (coord : Plane → K × K) (emb : K →+* ℝ)
     (inj : Function.Injective emb)

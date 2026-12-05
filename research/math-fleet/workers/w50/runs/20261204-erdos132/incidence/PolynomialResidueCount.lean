@@ -8,10 +8,12 @@ open Finset Erdos132.DiameterArc
 open OMA.S_erdos_132 (rareDistances)
 open scoped Classical
 
+universe u
+
 /-- If each rare squared distance remains a nonzero polynomial of degree at
 most k under reduction, the field size is at most k times the rare count.
 All parameter evaluations participate, independently of the number of variables. -/
-theorem field_card_le_degree_mul_rare {K F σ : Type*}
+theorem field_card_le_degree_mul_rare {K : Type*} {F σ : Type u}
     [CommRing K] [Field F] [Fintype F] [Finite σ]
     (A : Finset Plane) (coord : Plane → K × K) (emb : K →+* ℝ)
     (inj : Function.Injective emb)
