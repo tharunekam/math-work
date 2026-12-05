@@ -1,0 +1,21 @@
+# Single-letter deletions in every geodesic spelling
+
+For the actual signed four-generator graph of MO515077, even allowing a deletion anywhere in every geodesic fails to give full-rank maps in both directions. The original sphere-size question remains open.
+
+For a vertex x at distance r let D(x) contain all vertices at distance r−1 obtained by deleting one letter from any geodesic for x. For every last letter s with u=xs⁻¹ at distance r−1, include u, and include zs whenever z belongs to D(u) and zs has distance r−1. Take the union over these last letters. To prove exhaustiveness, a deletion before the final letter leaves a word of length r−2 for z. Its extension by s has distance r−1, so this earlier word must itself be shortest. Conversely appending s to a witnessing geodesic of u realizes the indicated deletion. Thus the recurrence needs neither one preferred word per matrix nor enumeration of exponentially many spellings.
+
+The included census checks all 1,316 adjacent signed ranks of levels 2 through 64 and counts 35,580,756 incidences, each between distinct matrices. It orients the matching from the smaller sphere and records the first globally maximal rank as the peak. There are 41 failures before the peak and 26 at or after it. Every deletion relation includes both end-deletions.
+
+* At level 20, ranks 12 and 13 have 851 and 932 matrices. Three distinct lower matrices (7,10;10,3), (3,10;10,7), (17,10;10,13) have exactly the same two neighbors (10,17;7,10), (10,3;13,10). The exact maximum matching has size 849. This is the smallest level with a failing adjacent comparison.
+* At level 22, ranks 13 and 14 have 1,445 and 1,514 matrices. The matrix (11,8;15,11) cannot be obtained by deleting one letter from any shortest spelling of any rank-14 matrix. The exact maximum matching has size 1,443.
+* At level 30, ranks 14 and 15 have 2,288 and 2,259 matrices. A set of 31 upper matrices has only 30 distinct deletion neighbors, and the maximum matching has size 2,254. The following comparison also fails, with maximum 2,035 for 2,044 upper matrices. Level 30 is the first failure on the descending side. The JSON gives actual matrix lists and every incidence for each certificate.
+
+Over any field, a matrix for a linear operator between these adjacent ranks whose nonzero coefficients require a single geodesic deletion has rank at most the recorded maximum matching. Indeed any nonzero square minor has at least one nonzero determinant term, which requires a matching of that size. This excludes a full-rank proof using even arbitrary signed coefficients on the whole deletion incidence relation.
+
+## A two-letter insertion can cross the level-22 gap
+
+At level 22 the rank-13 matrix above has no rank-14 superword, but it is a geodesic subsequence of a shortest spelling of each of six distinct rank-15 matrices, eight rank-16 matrices and six rank-17 matrices. One rank-15 spelling for (21,16;11,21), in the alphabet 0=S, 1=S⁻¹, 2=T, 3=T⁻¹, is `020330222033020`. Deleting the two occurrences in positions 8 and 9 (one-based) produces a geodesic for (11,8;15,11). Thus there can be no intermediate geodesic matrix of rank 14 realizing a chain of two one-letter deletions for this pair.
+
+For the arbitrary-subsequence check, compute the interval of vertices p lying along a geodesic to the specified target y by the equality d(1,p)+d(p,y)=d(1,y). It contains 66 vertices here. At each v, maintain the set of interval vertices p such that a shortest spelling of p occurs as a subsequence of a shortest spelling of v along the interval. On each forward edge v→vs, retain p (skip the letter) or add ps when the latter is one step farther along the interval (take it). Union over all forward edges ending at vs. Prefix induction proves the equality with the stated relation. The replay counts *distinct matrix endpoints* and reconstructs an actual embedding in the first strictly higher rank after the gap.
+
+Run `node all-position-deletion.mjs` to compare every CSV row and all supplied certificates with a fresh search. These results are executable finite computations and counting arguments. They do not give a valley in the sphere-size sequence or a verified Lean proof of the original universal statement.
