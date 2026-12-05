@@ -1,0 +1,11 @@
+# Exchanging prior inputs and coefficients in the six-input search
+
+The 16,563 curves in the prescribed-input census supply 662 distinct positive square-producing inputs. Use those 662 integers as candidate coefficients. Test every one of their unordered triples at all 19,271 integers in the union of the original positive coefficients with 1 through 10,000. The largest candidate coefficient is 505,019,158,604.
+
+This covers 927,590,699,420 coefficient-triple/input combinations. There are 194,905 square incidences. Exactly 187,785 triples have one input in this set, 3,223 have two, 185 have three, 26 have four, and three have five. The five-input curves are recorded with integer square roots in results.json.
+
+For each input, find 64 odd primes dividing none of its candidate factors ax+1. Record the Legendre signs of every factor at those primes as a 64-bit vector. A square triple necessarily has XOR zero. Hash lookup then finds every possible third vector for each pair, and the exact integer-square-root pass removes false positives. The independent small-box oracle contains a known five-input curve.
+
+Of the 214 curves with three or more square inputs, 149 had not been covered by the earlier 16,563-curve census. Project every one of those 149 by the published square-class and generalized-Pell procedure through x=10^200. Exactly 131 produce three inputs, 17 produce four and one produces five. All 149 projections completed. The lone five-mark triple in this follow-up is the previously published (1,10,1407). All computed ordinates and every initial input were independently rechecked.
+
+The file coefficients.txt and the compressed inputs.txt.gz.b64 contain the exact reservoir. Decode the base64 and decompress gzip before replay. The projected ledger uses the same encoding. To repeat the primary search, compile scan.cpp with C++17, then run ./scan | python exact.py. The generator candidates.py reconstructs the reservoirs from the earlier prescribed-input ledgers. To replay the follow-up, use the project.py routine in the square-ratio packet with the checked mixed-Pell routines, fresh.jsonl, exponent 200, class budget 100000, and a per-curve time allowance of at least 30 seconds. check.py reads the finished ledgers and independently verifies the integer ordinates and small-box oracle.
