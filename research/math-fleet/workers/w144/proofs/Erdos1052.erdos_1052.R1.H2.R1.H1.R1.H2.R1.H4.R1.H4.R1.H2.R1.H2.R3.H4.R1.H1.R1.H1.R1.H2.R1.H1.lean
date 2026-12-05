@@ -2,6 +2,9 @@ import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_
 
 -- The parent reduction supplies wit. Its divisibility argument is credited to
 -- @lettucrisp. This sibling uses the same prime witness as fleet worker w143.
+-- @OjusSinghal previously proved the 83-divisibility exclusion via primes 997
+-- and 499 in upstream PR #81300. Here 218166829 gives an alternative certificate
+-- for this registered residue case. https://github.com/lefttosolve2/open-math-agents/pull/81300
 -- Since the exponent is two modulo four, its multiple of 498 has odd quotient.
 
 set_option maxHeartbeats 4000000 in
