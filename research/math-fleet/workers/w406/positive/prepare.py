@@ -70,6 +70,14 @@ def prepare(evidence):
         add("PositiveReflectionRows", w406=True,
             axioms=tuple("PositiveReflectionRows." + n for n in
                          ("row43", "row47", "row113", "step43", "step47", "closes113")))
+        from render_outer import render
+        (dev / "ReflectedOuter.lean").write_text(render(evidence))
+        zeros = ("closed_40_257_0_35184372088832_61_103_127_151_191_257",
+                 "closed_40_383_0_2251799813685248_43_61_103_127_151_191_383",
+                 "closed_41_191_0_4398046511104_43_61_103_113_127_191",
+                 "closed_44_71_0_268435456_13_19_43_61_71")
+        add("Branch61Zero", axioms=tuple("ZeroThree.Branch61." + name for name in zeros))
+        add("ReflectedOuter", w406=True, axioms=("ReflectedOuter.finish43",))
     else:
         add("PositiveFast", axioms=("PositiveFast.derive_of_checked", "PositiveFast.row47", "PositiveFast.row113"))
         add("PositiveOneStep", w406=True, axioms=("PositiveOneStep.children47", "PositiveOneStep.step47", "PositiveOneStep.closes113"))

@@ -12,6 +12,7 @@ on:
       - research/math-fleet/workers/w406/positive/PositiveWeights.lean
       - research/math-fleet/workers/w406/positive/PositiveReflection.lean
       - research/math-fleet/workers/w406/positive/PositiveReflectionRows.lean
+      - research/math-fleet/workers/w406/positive/render_outer.py
 permissions:
   contents: read
 jobs:
@@ -23,7 +24,7 @@ jobs:
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 75
     env:
       W406_REFLECTION: ${{ contains(github.event.head_commit.message, '[reflection]') }}
@@ -130,7 +131,7 @@ jobs:
     permissions:
       actions: read
       contents: write
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
