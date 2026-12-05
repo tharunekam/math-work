@@ -37,7 +37,7 @@ theorem negative_one_preserved (b a : ℤ) (hb : 0 ≤ b) (hb' : b ≤ 9)
   · rw [abs_of_neg (lt_of_not_ge h)]; omega
 
 theorem escape_growth (e b a : ℤ) (hb : 0 ≤ b) (hb' : b ≤ 9)
-    (ha : 0 ≤ a) (ha' : a ≤ 9) (he : 2 ≤ |e|) :
+    (ha : 0 ≤ a) (ha' : a ≤ 9) (_he : 2 ≤ |e|) :
     10 * (|e| - 1) ≤ |step e b a| - 1 := by
   have h := transition_bounds e b a hb hb' ha ha'
   by_cases h₁ : 0 ≤ e <;> by_cases h₂ : 0 ≤ step e b a
@@ -65,8 +65,7 @@ theorem discrepancy_append (x a : ℕ) (hx : 0 < x) (ha : a < 10) :
   have hd : (a + 10 * x) / 10 = x := by omega
   rw [hd]
   push_cast
-  rw [Int.natCast_natAbs, abs_sub_comm (a : ℤ) ↑(x % 10)]
-  have hsplit : (x : ℤ) = ↑(x % 10) + 10 * ↑(x / 10) := by omega
-  omega
+  rw [abs_sub_comm (a : ℤ) ((x : ℤ) % 10)]
+  linear_combination Int.emod_add_mul_ediv (x : ℤ) 10
 
 end A087597.Discrepancy
