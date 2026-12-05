@@ -1,0 +1,5 @@
+# The dyadic base of degree eight
+
+For half-degree m=8p with p odd, the prime-interval theorem leaves normalized shift ratios l=k/8 in {3,6,9,12,15,21}. The complete degree-80 witnesses eliminate 3,6,9,12,21 for every sufficiently large such m. Thus only l=15, or k=120, can remain beyond the original genus threshold at this base degree.
+
+Indeed in test degree p₀=5 all four nonzero shifts are genuine ten-input fibres from ../../quintic/original/degree80-complete-binary.json. The squared output Y has nonzero trace P=Y+Y^(2^40). Its normalized norm C=Y^(2^40+1)/P² lies in GF(256) and has absolute binary trace one. The verifier recomputes these conditions for all four field exponents and separately re-evaluates the forty original values. They give separated triples on the corresponding fixed-C folded covers. The tame period bound is 2l·257, which is coprime to 5 whenever l is not a multiple of 5. The component through the test triple descends, and the uniform Hasse–Weil bound in TAME-DESCENT.md applies. Of the six original residual ratios only 15 is divisible by five.
