@@ -315,3 +315,5 @@ The [generation-3 experiment](research/continuations/lts-w32-20261205t024814z/RE
 ## Whole-lattice anchored sparse spectra
 
 [Generation 7](research/continuations/lts-w32-20261205t075548z/README.md) removes the physical box entirely for prescribed positive integer spectra by fixing one point at the origin and enumerating finite shell intersections. The two exact implementations agree on 126 scope decisions, plus 560 one-odd-norm extensions through 4096 of the previous four-distance seed at t=7 (none primitive with both colors noncollinear). This is a restricted inverse-palette obstruction, not an asymptotic result. A six-point five-distance primitive example is exact but does not improve the finite bound.
+
+The anchored shell equivalence, translation lemma and finite witness are staged for a 403-declaration research checker. The exhaustive inverse-spectrum exclusions remain computational, not kernel-verified.
