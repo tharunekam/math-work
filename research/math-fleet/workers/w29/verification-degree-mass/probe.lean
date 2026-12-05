@@ -1793,6 +1793,7 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace ProfiniteDomain.Components
 
 /-- The integral polynomial normalization on one integer open is a finite
+module extension, since the target remains of finite type over the integers. -/
 theorem exists_integer_open_finite_normalization (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ n : ℕ,
