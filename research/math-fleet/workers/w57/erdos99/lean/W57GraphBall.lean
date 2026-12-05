@@ -20,7 +20,7 @@ private theorem extend_ball (c z : ℝ²) {r : ℝ} (hr : 0 ≤ r)
     linarith
   have htR : t * (r + 1) = 1 / 2 := by
     dsimp [t]
-    field_simp <;> ring
+    field_simp
   let c' := c + t • (z - c)
   have hcc : dist c' c ≤ 1 / 2 := calc
     dist c' c = t * dist z c := by simp [c', dist_eq_norm, norm_smul, abs_of_nonneg ht]
@@ -60,7 +60,7 @@ theorem connected_enclosing_ball {V : Type*} [Fintype V] (G : SimpleGraph V)
       exact hclosed x hx y hy hxy
     obtain ⟨a, ha⟩ := hne
     have hall (y : V) : y ∈ s := by
-      have h := SimpleGraph.reachable_iff_reflTransGen.mp (hG.preconnected a y)
+      have h := (SimpleGraph.reachable_iff_reflTransGen (G := G) a y).mp (hG.preconnected a y)
       induction h with
       | refl => exact ha
       | tail _ e ih => exact hstep ih e
