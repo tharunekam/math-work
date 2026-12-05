@@ -23,4 +23,20 @@ $$
 
 The executable checks $d h+h d=I$ on every relative basis simplex, every entry of the full consecutive product, the actual side separation, the normalized binary window, and its integer determinant. Its exact run is [BinaryTransferWindow.py](BinaryTransferWindow.py).
 
+## The full transfer image for ridges in one middle simplex
+
+The large binary windows above coexist with an actual unit basis of the full transfer image. This admits a general criterion on an arbitrary retained higher-face family $\mathcal H$. Let $R$ be any subset of the $k$-element facets of a single $(k+1)$-element simplex $T$, let $u$ be an arbitrary subset of middle simplices, and use the literal masked two-boundary composition. Put $E=\{x\notin T\mid T\cup\{x\}\in\mathcal H\}$. For each $r_i\in R$ form the graph on exterior vertices with edge $xy$ whenever $r_i\cup\{x,y\}\in\mathcal H$, where $x,y\notin T$ are distinct. Suppose that for each $i$, all vertices in $E$ belong to one connected component of this graph. The condition is vacuous when $|E|\le1$. Then a subset of actual higher-coface transfer columns forms an integral basis of the entire transfer image on $R$, and the chosen columns have a true unit minor.
+
+Indeed any higher face failing to contain $T$ contains at most one $r_i$, since any two distinct facets of $T$ have union $T$. Every nonzero transfer from such a higher face is thus a physical singleton $\pm e_i$. Write $\epsilon=\mathbf{1}_{T\in u}$ and $b_i(x)=\mathbf{1}_{r_i\cup\{x\}\in u}$. The entries at an actual coface $T\cup\{x\}$ are exactly
+
+$
+[r_i:T]\,[T:T\cup\{x\}]\,(\epsilon-b_i(x)).
+$
+
+For each edge $xy$ in the graph for row $i$, the only two intermediate simplices between $r_i$ and $r_i\cup\{x,y\}$ are $r_i\cup\{x\}$ and $r_i\cup\{y\}$. Their physical products are opposite units. A change $b_i(x)\ne b_i(y)$ therefore produces a literal singleton $\pm e_i$.
+
+Let $F$ be the set of rows admitting any singleton column, and choose one such higher face for each row in $F$. For each remaining row, $b_i$ is constant along every path, hence on $E$. After ignoring the singleton rows, every remaining coface column is zero or a copy of one fixed vector up to an overall orientation sign. If this vector is nonzero, choose any actual star coface giving it. Subtracting the matching signed multiple of that column from every other column leaves only rows in $F$, already spanned by actual singletons. Projecting off $F$ proves independence. The rows in $F$ and any one nonzero surviving row of the star vector give a triangular minor with diagonal entries $\pm1$. If the star vector vanishes, the chosen singletons alone suffice, with the empty basis allowed.
+
+In a full relative simplex chart $C(\Delta,K)$ containing the interface rows, each $r_i\cup\{x,y\}$ is retained, since every superset of a face outside $K$ stays outside $K$. The graph condition is therefore automatic for arbitrarily many rows in one middle simplex. In other restricted charts it suffices to check the stated graph condition. Under exactness and a separating interface, this also supplies a literal basis of the intersection of the two side images. A general basis of this intersection can still have nonzero entries on multiple interface rows; this conclusion alone does not justify arbitrary physical row deletions.
+
 The window uses a subset of the higher generators. The full transfer lattice can have additional unit minors from other generators. The example limits a uniform minor bound for arbitrary selected windows and leaves the unrestricted registered extension problem open.
