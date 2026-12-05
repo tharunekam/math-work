@@ -1,5 +1,13 @@
 # A154258 research checkpoint
 
+## December 5, 18:31 UTC
+
+The 384-branch obstruction at dfe281c4 excludes 35 or fewer odd-prime classes on either parity. Independent branch, input and reference-solver checks are in d80717fb. The translated-index theorem at 0b43ed07 gives a common explicit side B=6·3^35=300189270593998242. Every two intervals of B indices furnish an escape for each assignment of 35 residues. For every n≥F_(B+1)+F_(B+1)²+3 this implies at least 36 distinct least prime factors of admissible odd residuals. The ordinary and sign-quotient Cassini fibres were exhaustively checked at 668 primes; the row gap bound is attained for two primes. The generic `LeastFactors.lean` wrapper is awaiting its own stock check. The earlier finite-height bound of 35 least factors still has the much smaller parity-specific thresholds. The separate weighted exclusion now covers all 106 sectors through normalized conductor weight nine, at c7bc300a.
+
+The independently verified 22,387,212-input interval starting at 100000000000001 has maximum least admissible shift 49,289,803; e9edc3c9 binds all positive and negative certificates. The exact extremal input is 100000004202714. Its largest allowed odd prime is 99999954912911 at (33,20). The universal A154258 theorem remains open.
+
+Three W389 files received signed queue items 44176–44178, archived at 29eef6dd. W249's three-file owner enrolment #339 merged, its exact clean Git bundle is in 818cbef8, and its fresh-base checker is run 47552550022. W116's catalog-equivalence publisher change #338 has 64 native tests and 10 official lint replays at b7b27fed. No new upstream PR or merge is recorded for those two packets without a receipt.
+
 ## December 5, 17:52 UTC
 
 The stock kernel now certifies a list of six distinct odd prime summands for every input from 850,942 through 1,000,000, five for every input from 136,932 through 1,000,000, and the four lower multiplicities on their respective ranges. All nine new modules match immutable source and have clean stdout at 8578ebe5. Independently replayed Lucas certificates at f9b61a2b establish every first prime across the 92,739 quadrillion-scale sparse inputs, with 256,319 nontrivial prime nodes. The full numerical prefix remains two trillion.
