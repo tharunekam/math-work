@@ -1,0 +1,55 @@
+name: W388 gap second-moment identities
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths: ['research/math-fleet/workers/w388/research/GapMoment.lean']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w388/
+      - name: Restore pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Recheck all identities and the exact census
+        run: |
+          set -euo pipefail
+          d=research/math-fleet/workers/w388
+          mkdir result
+          lean --version | tee result/lean-version.txt
+          echo "$GITHUB_SHA" >result/source-commit.txt
+          cp "$d/research/GapMoment.lean" result/
+          (cd result && sha256sum GapMoment.lean >source.sha256)
+          (cd "$d/verification/gap-moments" && node second-moment.mjs >"$RUNNER_TEMP/replay.json")
+          jq -S . "$RUNNER_TEMP/replay.json" >result/replayed.json
+          jq -S . "$d/verification/gap-moments/census.json" >result/expected.json
+          cmp result/replayed.json result/expected.json
+          cd result
+          echo 'lean -j1 -M500 -DwarningAsError=true --json -o GapMoment.olean GapMoment.lean' >command.txt
+          rc=0
+          lean -j1 -M500 -DwarningAsError=true --json -o GapMoment.olean GapMoment.lean >checker.log 2>&1 || rc=$?
+          echo "$rc" >exit.txt
+          cat checker.log
+          test "$rc" = 0
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' checker.log)" -eq 5
+          ! grep -w sorryAx checker.log
+          sha256sum GapMoment.olean >output.sha256
+      - name: Archive full output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w388-second-moment-${{ github.sha }}
+          path: result/
+          retention-days: 30
