@@ -1,4 +1,5 @@
 import PrioritySelection
+import Mathlib.Tactic.Ring
 
 namespace Erdos77ConditionedSelection
 
@@ -164,6 +165,34 @@ theorem average_harris (n : ℕ) :
     exact (mix_covariance (hq 0) hfa hga).trans
       (mix_mono (hq 0) (ih q' hq' f0 g0 hf0 hg0) (ih q' hq' f1 g1 hf1 hg1))
 
+
+/-- Remove a subset of a red hitting set, replacing all its obligations. -/
+theorem exchange_hits [DecidableEq V] (R : I → Finset V) (H C T : Finset V)
+    (hH : Hits R (fun v => v ∈ H))
+    (hT : ∀ i, ∀ v ∈ C, v ∈ R i → ∃ u ∈ R i, u ∈ T) :
+    Hits R (fun v => v ∈ (H \ C) ∪ T) := by
+  intro i
+  obtain ⟨v, hv, hvH⟩ := hH i
+  by_cases hvC : v ∈ C
+  · obtain ⟨u, hu, huT⟩ := hT i v hvC hv
+    exact ⟨u, hu, Finset.mem_union.mpr (Or.inr huT)⟩
+  · exact ⟨v, hv, Finset.mem_union.mpr
+      (Or.inl (Finset.mem_sdiff.mpr ⟨hvH, hvC⟩))⟩
+
+/-- Every set of obligations removed from a minimum hitting set costs at least
+as many replacement variables. No opposite-linearity hypothesis is needed. -/
+theorem minimum_exchange_card [DecidableEq V] (R : I → Finset V)
+    (H C T : Finset V) (hH : Hits R (fun v => v ∈ H))
+    (hmin : ∀ H' : Finset V, Hits R (fun v => v ∈ H') → H.card ≤ H'.card)
+    (hC : C ⊆ H)
+    (hT : ∀ i, ∀ v ∈ C, v ∈ R i → ∃ u ∈ R i, u ∈ T) :
+    C.card ≤ T.card := by
+  have hm := hmin ((H \ C) ∪ T) (exchange_hits R H C T hH hT)
+  have hu := Finset.card_union_le (H \ C) T
+  rw [Finset.card_sdiff_of_subset hC] at hu
+  have hc := Finset.card_le_card hC
+  omega
+
 end Erdos77ConditionedSelection
 
 #print axioms Erdos77ConditionedSelection.outside_hits_congr
@@ -173,3 +202,5 @@ end Erdos77ConditionedSelection
 #print axioms Erdos77ConditionedSelection.mix_covariance
 #print axioms Erdos77ConditionedSelection.average_mono
 #print axioms Erdos77ConditionedSelection.average_harris
+#print axioms Erdos77ConditionedSelection.exchange_hits
+#print axioms Erdos77ConditionedSelection.minimum_exchange_card
