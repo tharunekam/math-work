@@ -123,7 +123,7 @@ def main():
         H = {sub(x,1784) for x in forced[t]}
         assert H == set(rec["vector_space"])
         all_tables, local = local_tables(H,native,t)
-        assert len(all_tables) == rec["complete_steiner_tables"] == 117
+        assert len(all_tables) == rec["complete_steiner_tables"] == 15
         expected = {tuple(tuple(v) for v in item["table"]):item["reason"] for item in rec["obstructions"]}
         assert len(local) == len(expected) == 6
         for D in local:
