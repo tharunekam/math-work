@@ -1,0 +1,11 @@
+# Measured official fallback
+
+The staged workflow checks the W126 W93 candidate with SHA-256 `c8b0ddab4eef1be880d24873fae02e0a9033e6cc87b366171b5515a9d15220db` and Git blob `b610ac6101f59466b7f75311877a8a881465d5f8`. The owner can activate it after an unsuccessful current official run by placing `w126-h1-w93-ordered.yml` at `.github/workflows/w126-h1-w93-ordered.yml` on the worker branch. Storing the file in this packet does not start a run. Its concurrency group differs from the existing pool and resolution jobs.
+
+The official script comes from upstream commit `5ca2da20c286d0f09e642c6d8fb11550d03ec1c3` and has SHA-256 `28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf`. On line 201 it saves the status of `timeout 1800 lake env lean --json ...` as `RC`. Lines 231–233 remove the compiler's temporary input and stderr, report timeout when `RC=124`, and map other nonzero statuses to the generic rejection and checker exit 1. The historical empty-log artifacts do not retain this status.
+
+The staged workflow runs the original shell script with Bash xtrace on a separate descriptor. A streaming filter retains only its numeric `RC=` assignment. The artifact contains `compile-command.exit`, `checker.exit`, the original verdict, cgroup memory events and peak memory. GNU time records process-tree resource use when available. A missing compile-command status indicates that the script did not reach or finish its compilation command; the working stage must be determined from the other retained evidence.
+
+A returned command status of 137 is consistent with SIGKILL. An increase in the cgroup's `oom_kill` count provides independent evidence that an OOM kill occurred. Status 139 is consistent with SIGSEGV. These values identify the wrapped compilation command and require interpretation alongside recorded counters and stderr. The proof source and the official strength, type, and axiom checks remain those of the pinned upstream implementation.
+
+The five shell controls in `trace-fixtures.json` run the exact filtering and descriptor management from the staged workflow. They demonstrate how different compile-command statuses survive even when the outer checker returns 1 for all failures. Run `python test_trace.py w126-h1-w93-ordered.yml` to repeat them with PyYAML installed.
