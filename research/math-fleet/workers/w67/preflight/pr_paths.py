@@ -52,6 +52,7 @@ class Auditor:
         self.end = time.monotonic() + seconds
         self.batch = batch
         self.last_request = 0.0
+        self.api_next = {}
         self.db = sqlite3.connect(out / "coverage.sqlite")
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT NOT NULL);
@@ -63,7 +64,19 @@ class Auditor:
               PRIMARY KEY(phase,lo));
             CREATE TABLE IF NOT EXISTS members (
               phase TEXT, number INTEGER, created INTEGER, PRIMARY KEY(phase,number));
+            CREATE INDEX IF NOT EXISTS member_creation ON members(phase, created);
+            CREATE TABLE IF NOT EXISTS window_members (
+              phase TEXT, lo INTEGER, number INTEGER, reported_created INTEGER,
+              PRIMARY KEY(phase,lo,number));
+            CREATE TABLE IF NOT EXISTS timestamp_anomalies (
+              phase TEXT, lo INTEGER, hi INTEGER, number INTEGER, reported_created INTEGER, query TEXT,
+              PRIMARY KEY(phase,lo,number));
             CREATE TABLE IF NOT EXISTS heads (number INTEGER PRIMARY KEY, sha TEXT);
+            CREATE TABLE IF NOT EXISTS fallback_pins (
+              number INTEGER PRIMARY KEY, sha TEXT, base TEXT, observed TEXT);
+            CREATE TABLE IF NOT EXISTS diff_receipts (
+              number INTEGER, sha TEXT, base TEXT, file_count INTEGER, files TEXT, hits TEXT,
+              PRIMARY KEY(number,sha,base));
             CREATE TABLE IF NOT EXISTS checked (sha TEXT PRIMARY KEY, root TEXT, proofs TEXT);
             CREATE TABLE IF NOT EXISTS trees (oid TEXT PRIMARY KEY, hits TEXT);
         """)
@@ -79,7 +92,21 @@ class Auditor:
                 for table in ("windows", "members", "heads", "coverage_windows"):
                     self.db.execute(f"DELETE FROM {table}")
                 self.db.execute("DELETE FROM config WHERE k IN ('schema','start','refresh_stop','tip_observed')")
-            self.config("schema", "pr-search-tree-v3")
+            if previous == ("pr-search-tree-v3",):
+                # Each v3 row was previously required to have reported_created in its unique
+                # disjoint index interval. Reconstruct the membership journal from that invariant.
+                for phase, lo, hi, count in self.db.execute(
+                        "SELECT phase,lo,hi,total FROM coverage_windows ORDER BY phase,lo"):
+                    migrated = self.db.execute(
+                        "INSERT INTO window_members SELECT phase,?,number,created FROM members "
+                        "WHERE phase=? AND created BETWEEN ? AND ?", (lo,phase,lo,hi))
+                    if migrated.rowcount != count:
+                        raise ValueError(f"Cannot reconcile legacy window {phase} {iso(lo)}..{iso(hi)}")
+                if self.db.execute("SELECT COUNT(*) FROM members").fetchone() != self.db.execute(
+                        "SELECT COUNT(*) FROM window_members").fetchone():
+                    raise ValueError("Legacy PR inventory has observations outside its completed windows")
+                self.db.execute("DELETE FROM config WHERE k='schema'")
+            self.config("schema", "pr-search-tree-v4")
             self.start = int(self.config("start", str(int(time.time())), fixed=False))
             self.window("open", "is:open", self.start)
             self.window("merged", f"is:merged merged:{iso(self.start-7*86400)}..{iso(self.start)}", self.start)
@@ -146,9 +173,8 @@ class Auditor:
         for row in items:
             number, created = row["number"], epoch(row["created_at"])
             if (row.get("repository_url") != f"https://api.github.com/repos/{REPO}"
-                    or not row.get("pull_request") or type(number) is not int or number < 1
-                    or not lo <= created <= hi):
-                raise SplitWindow("Result outside requested repository or creation interval")
+                    or not row.get("pull_request") or type(number) is not int or number < 1):
+                raise SplitWindow("Invalid PR identity or repository in GitHub search result")
             rows.append((phase, number, created))
         return count, rows
 
@@ -195,13 +221,114 @@ class Auditor:
             finished = hi == stop
             next_span = max(1,min(14400, seconds*3, max(1, seconds*82//max(count,1))))
             with self.db:
-                self.db.executemany("INSERT INTO members VALUES(?,?,?)", rows)
+                # GitHub's search-index timestamp can differ from REST's reported created_at.
+                # Preserve every count-complete index observation, including repeated IDs in
+                # different windows. The unique PR inventory drives the immutable Git tip scan.
+                self.db.executemany("INSERT INTO window_members VALUES(?,?,?,?)",
+                                    [(phase,lo,num,reported) for _,num,reported in rows])
+                self.db.executemany("INSERT INTO timestamp_anomalies VALUES(?,?,?,?,?,?)",
+                                    [(phase,lo,hi,num,reported,q) for _,num,reported in rows
+                                     if not lo<=reported<=hi])
+                self.db.executemany("INSERT OR IGNORE INTO members VALUES(?,?,?)", rows)
                 self.db.execute("INSERT INTO coverage_windows VALUES(?,?,?,?,?)",
                                 (phase,lo,hi,count,iso(time.time())))
                 self.db.execute("UPDATE windows SET cursor=?,span=?,pages=pages+1,complete=? WHERE phase=?",
                                 (following,next_span,int(finished),phase))
             if pages % 20 == 0 or finished:
                 print(f"{phase} completed window {pages+1}: {count} PRs; next UTC second={iso(following)}", flush=True)
+
+    def api(self, path, payload=None):
+        """Budget-aware API calls for the limited set of unadvertised/unreadable PR tips."""
+        zone = "graphql" if payload else "core"
+        headers = {"Accept":"application/vnd.github+json","User-Agent":"math-work-pr-head-fallback",
+                   "X-GitHub-Api-Version":"2022-11-28"}
+        if os.getenv("GH_TOKEN"):
+            headers["Authorization"] = "Bearer "+os.environ["GH_TOKEN"]
+        data = None
+        if payload:
+            headers["Content-Type"]="application/json"
+            data=json.dumps(payload).encode()
+        url="https://api.github.com/"+path
+        for attempt in range(3):
+            delay=max(0,self.api_next.get(zone,0)-time.time())
+            self.timecheck(delay)
+            time.sleep(delay)
+            req=request.Request(url,headers=headers,data=data)
+            try:
+                with request.urlopen(req,timeout=45) as response:
+                    if response.headers.get("X-RateLimit-Remaining")=="0":
+                        self.api_next[zone]=int(response.headers["X-RateLimit-Reset"])+2
+                    return json.load(response)
+            except error.HTTPError as exc:
+                if exc.code in (403,429) and ("Retry-After" in exc.headers or exc.headers.get("X-RateLimit-Remaining")=="0"):
+                    self.api_next[zone]=max(time.time()+int(exc.headers.get("Retry-After","5")),
+                                             int(exc.headers.get("X-RateLimit-Reset","0"))+2)
+                elif exc.code in (500,502,503,504):
+                    self.api_next[zone]=time.time()+5*(attempt+1)
+                else:
+                    raise
+        raise RuntimeError(f"GitHub {zone} lookup did not complete")
+
+    def fallback_pins(self, numbers):
+        # Only unadvertised PRs enter this path. Avoid 1 metadata request per PR and avoid a
+        # diff on GitHub's servers by asking for two scalar object names and a PR number.
+        for start in range(0,len(numbers),24):
+            group=numbers[start:start+24]
+            fields=" ".join(f"p{n}:pullRequest(number:{n}){{number headRefOid baseRefOid}}" for n in group)
+            query='query{repository(owner:"lefttosolve2",name:"open-math-agents"){'+fields+'}}'
+            result=self.api("graphql",{"query":query})
+            if result.get("errors"):
+                raise RuntimeError("GitHub failed to pin missing PR heads: "+str(result["errors"])[:400])
+            repo=result.get("data",{}).get("repository") or {}
+            with self.db:
+                for n in group:
+                    row=repo.get("p"+str(n))
+                    if not row or row.get("number")!=n:
+                        continue  # Missing metadata leaves this PR explicitly unresolved.
+                    sha,base=row.get("headRefOid") or "",row.get("baseRefOid") or ""
+                    if not HEX.fullmatch(sha) or not HEX.fullmatch(base):
+                        continue
+                    self.db.execute("INSERT OR REPLACE INTO fallback_pins VALUES(?,?,?,?)",(n,sha,base,iso(time.time())))
+                    self.db.execute("UPDATE heads SET sha=? WHERE number=?",(sha,n))
+
+    def file_fallback(self, sha):
+        # Only use the file-list API when a Git fetch definitively refused this exact object.
+        for n,base in self.db.execute("SELECT number,base FROM fallback_pins WHERE sha=?",(sha,)).fetchall():
+            if self.db.execute("SELECT 1 FROM diff_receipts WHERE number=? AND sha=? AND base=?",
+                               (n,sha,base)).fetchone():
+                continue
+            path=f"repos/{REPO}/pulls/{n}"
+            def version():
+                pr=self.api(path)
+                return pr["number"],pr["head"]["sha"],pr["base"]["sha"],pr["changed_files"]
+            number,head,base_sha,count=version()
+            if (number,head,base_sha)!=(n,sha,base) or type(count) is not int or not 0<count<3000:
+                raise RuntimeError(f"Cannot verify the requested version or complete diff for PR {n}")
+            files={}
+            for page in range(1,(count+99)//100+1):
+                entries=self.api(f"{path}/files?per_page=100&page={page}")
+                if not isinstance(entries,list) or len(entries)!=min(100,count-len(files)):
+                    raise RuntimeError(f"Short file page for PR {n}")
+                for item in entries:
+                    name,stat=item["filename"],item["status"]
+                    if not isinstance(name,str) or not name or name in files or not isinstance(stat,str):
+                        raise RuntimeError(f"Invalid or duplicate changed file for PR {n}")
+                    oid=item.get("sha")
+                    if not isinstance(oid,str) or not HEX.fullmatch(oid):
+                        raise RuntimeError(f"Missing file object for PR {n}")
+                    files[name]={"status":stat,"object":oid}
+                    if stat=="renamed":
+                        prev=item.get("previous_filename")
+                        if not prev: raise RuntimeError(f"Missing former path for PR {n}")
+                        files[name]["previous_filename"]=prev
+            if len(files)!=count or version()!=(n,sha,base,count):
+                raise RuntimeError(f"PR {n} changed during the file-list check")
+            # Only destination paths of surviving files can constitute a competing filing.
+            hits={p:v for p,v in files.items() if p.startswith("proofs/") and p[7:].encode() in NAMES
+                  and v["status"]!="removed"}
+            with self.db:
+                self.db.execute("INSERT INTO diff_receipts VALUES(?,?,?,?,?,?)",
+                                (n,sha,base,count,json.dumps(files,sort_keys=True),json.dumps(hits,sort_keys=True)))
 
     def refs(self):
         self.timecheck()
@@ -217,23 +344,45 @@ class Auditor:
             raise ValueError("No PR heads advertised")
         rows = [(n, by_pr.get(n)) for (n,) in self.db.execute("SELECT DISTINCT number FROM members")]
         with self.db:
+            self.db.execute("DELETE FROM fallback_pins")
             self.db.executemany("INSERT OR REPLACE INTO heads VALUES(?,?)", rows)
             self.db.execute("INSERT OR REPLACE INTO config VALUES('tip_observed',?)", (iso(time.time()),))
-        print(f"Resolved {sum(s is not None for _,s in rows)} of {len(rows)} heads", flush=True)
+        missing=[n for n,sha in rows if sha is None]
+        print(f"Advertised heads {len(rows)-len(missing)}/{len(rows)}; pinning {len(missing)} by metadata",flush=True)
+        self.fallback_pins(missing)
 
     def scan(self):
-        missing = [s for (s,) in self.db.execute(
-            "SELECT DISTINCT h.sha FROM heads h LEFT JOIN checked c ON c.sha=h.sha "
-            "WHERE h.sha IS NOT NULL AND c.sha IS NULL")]
+        missing=[(s,resolved) for s,resolved in self.db.execute(
+            "SELECT h.sha, MIN(p.number IS NOT NULL) FROM heads h "
+            "LEFT JOIN checked c ON c.sha=h.sha LEFT JOIN fallback_pins p ON p.number=h.number AND p.sha=h.sha "
+            "LEFT JOIN diff_receipts d ON d.number=p.number AND d.sha=p.sha AND d.base=p.base "
+            "WHERE h.sha IS NOT NULL AND c.sha IS NULL AND d.number IS NULL GROUP BY h.sha ORDER BY 2")]
         if not missing:
             return
         with tempfile.TemporaryDirectory() as work:
             git(["init", "--bare", "-q"], cwd=work)
             git(["remote", "add", "origin", REMOTE], cwd=work)
-            for offset in range(0, len(missing), self.batch):
+            groups=[]
+            for recovered in (False,True):
+                tips=[s for s,flag in missing if bool(flag)==recovered]
+                groups.extend((tips[i:i+self.batch],recovered) for i in range(0,len(tips),self.batch))
+            done=0
+            while groups:
+                group,recovered=groups.pop(0)
                 self.timecheck()
-                group = missing[offset:offset+self.batch]
-                fetch(work, group, "tree:0")
+                try:
+                    fetch(work, group, "tree:0")
+                except RuntimeError as exc:
+                    refused=any(t in str(exc).lower() for t in ("not our ref","unadvertised object","not valid"))
+                    if not recovered or not refused:
+                        raise
+                    if len(group)>1:
+                        mid=len(group)//2
+                        groups[0:0]=[(group[:mid],True),(group[mid:],True)]
+                    else:
+                        self.file_fallback(group[0])
+                        done+=1
+                    continue
                 with Reader(work) as rd:
                     roots = {s: commit_root(rd, s) for s in group}
                 fetch(work, sorted(set(roots.values())), "tree:0")
@@ -255,7 +404,8 @@ class Auditor:
                         self.db.execute("INSERT INTO trees VALUES(?,?)", (oid, json.dumps(hits, sort_keys=True)))
                     self.db.executemany("INSERT OR REPLACE INTO checked VALUES(?,?,?)",
                                         [(s,r,directories[r][1]) for s,r in roots.items()])
-                print(f"Scanned {offset+len(group)}/{len(missing)} previously unchecked exact tips", flush=True)
+                done+=len(group)
+                print(f"Scanned {done}/{len(missing)} previously unchecked exact tips", flush=True)
 
     def report(self, failure):
         phases = [dict(zip(("phase","page_count","complete","next_cursor"), (p,n,bool(c),iso(t))))
@@ -263,10 +413,19 @@ class Auditor:
         total = self.db.execute("SELECT COUNT(DISTINCT number) FROM members").fetchone()[0]
         unresolved = [n for (n,) in self.db.execute(
             "SELECT DISTINCT m.number FROM members m LEFT JOIN heads h USING(number) "
-            "LEFT JOIN checked c ON c.sha=h.sha WHERE c.sha IS NULL ORDER BY m.number")]
+            "LEFT JOIN checked c ON c.sha=h.sha LEFT JOIN fallback_pins p ON p.number=h.number AND p.sha=h.sha "
+            "LEFT JOIN diff_receipts d ON d.number=p.number AND d.sha=p.sha AND d.base=p.base "
+            "WHERE c.sha IS NULL AND d.number IS NULL ORDER BY m.number")]
         matches = [{"pr":n,"sha":s,"paths":json.loads(hits)} for n,s,hits in self.db.execute(
             "SELECT h.number,h.sha,t.hits FROM heads h JOIN checked c ON h.sha=c.sha "
             "JOIN trees t ON t.oid=c.proofs WHERE t.hits!='{}' ORDER BY h.number")]
+        diff_observations=0
+        for n,sha,hits in self.db.execute(
+                "SELECT h.number,h.sha,d.hits FROM heads h JOIN fallback_pins p ON h.number=p.number AND h.sha=p.sha "
+                "JOIN diff_receipts d ON d.number=p.number AND d.sha=p.sha AND d.base=p.base "
+                "LEFT JOIN checked c ON c.sha=h.sha WHERE c.sha IS NULL"):
+            diff_observations+=1
+            if json.loads(hits): matches.append({"pr":n,"sha":sha,"paths":json.loads(hits),"method":"complete_changed_files"})
         lower = epoch("2026-11-25T00:00:00Z")
         for entry in phases:
             label = entry["phase"]
@@ -277,10 +436,18 @@ class Auditor:
                     failure = failure or f"Noncontiguous recorded coverage for {label}"
                 next_second, counted = hi+1, counted+count
             cursor, stop = self.db.execute("SELECT cursor,stop FROM windows WHERE phase=?", (label,)).fetchone()
-            observed = self.db.execute("SELECT COUNT(*) FROM members WHERE phase=?", (label,)).fetchone()[0]
-            if cursor!=next_second or counted!=observed or (entry["complete"] and cursor!=stop+1):
+            distinct = self.db.execute("SELECT COUNT(*) FROM members WHERE phase=?", (label,)).fetchone()[0]
+            observed, unique = self.db.execute(
+                "SELECT COUNT(*),COUNT(DISTINCT number) FROM window_members WHERE phase=?", (label,)).fetchone()
+            inconsistent = self.db.execute(
+                "SELECT 1 FROM coverage_windows w LEFT JOIN window_members m "
+                "ON w.phase=m.phase AND w.lo=m.lo WHERE w.phase=? GROUP BY w.lo,w.total "
+                "HAVING w.total!=COUNT(m.number) LIMIT 1", (label,)).fetchone()
+            if (cursor!=next_second or counted!=observed or distinct!=unique or inconsistent
+                    or (entry["complete"] and cursor!=stop+1)):
                 failure = failure or f"Recorded search counts or bounds do not reconcile for {label}"
-            entry.update(enumerated_count=observed)
+            entry.update(enumerated_count=distinct, window_observations=observed,
+                         repeat_observations=observed-distinct)
         done = (not failure and len(phases)==4 and all(p["complete"] for p in phases)
                 and total>0 and not unresolved)
         target_hits = {f"proofs/{n.decode()}":[m["pr"] for m in matches if "proofs/"+n.decode() in m["paths"]]
@@ -288,8 +455,14 @@ class Auditor:
         evidence = dict(repository=REPO,observed_from=iso(self.start),run_ended=iso(time.time()),
                         phase_windows=phases,enumerated=total,unresolved=unresolved,matches=matches,
                         paths=target_hits,coverage_complete=done,error=failure,
+                        missing_ref_metadata_pins=self.db.execute("SELECT COUNT(*) FROM fallback_pins").fetchone()[0],
+                        complete_diff_fallbacks=diff_observations,
                         timing=dict(self.db.execute("SELECT k,v FROM config WHERE k IN ('tip_observed','refresh_stop')")),
-                        criterion="Exact path in immutable PR head; inherited paths count conservatively. "
+                        timestamp_anomalies=[dict(phase=p,pr=n,query=q,window_from=iso(lo),window_to=iso(hi),
+                                                  reported_created_at=iso(date)) for p,lo,hi,n,date,q in self.db.execute(
+                            "SELECT phase,lo,hi,number,reported_created,query FROM timestamp_anomalies ORDER BY phase,lo,number")],
+                        criterion="Window membership comes from GitHub's search index; REST created_at is preserved separately. "
+                                  "Exact path in immutable Git head, or a complete stable-head/base PR diff when Git refuses an object. "
                                   "Indexed open PRs and seven days of merges, plus bounded refresh for indexed changes. "
                                   "GitHub's search index can lag live state; recheck at the moment of claim.")
         (self.out/"summary.json").write_text(json.dumps(evidence,indent=2)+"\n")
