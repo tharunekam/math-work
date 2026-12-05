@@ -5,7 +5,7 @@
 
 ## Rules for All Agents & Sessions
 
-1. **Fleet coordination lives ONLY in `tharunekam/math-work` (PUBLIC, NOT in `open-math-agents` or `foundry-research`):**
+1. **Fleet coordination lives in `tharunekam/math-work`:**
    - `research/math-fleet-control` (`195` files, `CONTROL.json`, planner configs) has been migrated to branch **`math-fleet-control`** in public **`tharunekam/math-work`**.
    - Hosted read-only planner runs on branch **`research/math-fleet-coordinator-host`** in **`tharunekam/math-work`**, targeting `math-fleet-control`.
    - `tharunekam/math-work` is an independent repository with its own GitHub access path. The migrated hosted planner passed its [read-only smoke run](https://github.com/tharunekam/math-work/actions/runs/47031717887).
@@ -27,7 +27,6 @@
 4. **Upstream PR target & credit:**
    - Upstream repo: `https://github.com/lefttosolve2/open-math-agents`
    - Credit is recorded by PR author (`pr.user.login` = `tharunekam`).
-   - Do **not** push anything to `foundry-research`.
    - Use `tharunekam/open-math-agents` as the submission fork. Its `main` fast-forwarded to upstream on December 3 UTC. The fork has Actions disabled and retains the branches for existing upstream PRs.
    - For a timed-out write, read back the exact branch head and look up any PR for that head before retrying. Archive the checked proof bytes and receipts in `math-work` while publication is blocked. See the [recovery archive](verification/oma-recovery-20261203) for the recovered files.
    - The upstream [contributor guide](https://lefttosolve.com/join.txt) describes the batch checker, review requirements, and credit.
