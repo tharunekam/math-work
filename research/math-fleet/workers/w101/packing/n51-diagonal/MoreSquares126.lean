@@ -14,7 +14,7 @@ private theorem tiles_of_data (A : Finset ℕ) (row : ℕ → Entry 0)
     exact hb ⟨k, small hk⟩ hk
   · intro k hk l hl hne
     exact hs ⟨k, small hk⟩ ⟨l, small hl⟩ hk hl
-      (fun h => hne (congrArg Fin.val h)) rfl
+      (fun h => hne (congrArg Fin.val h)) (Subsingleton.elim _ _)
   · exact ha
 
 namespace Inventory48583030db0bf
