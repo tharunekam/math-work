@@ -1,15 +1,22 @@
 """Import all authenticated ordinary objects for the 138-cell proof after both prerequisite runs pass."""
 from pathlib import Path
 from io import BytesIO
-import hashlib,json,os,shutil,subprocess,sys,tarfile,urllib.request,zipfile
+import hashlib,json,os,shutil,sys,tarfile,urllib.parse,urllib.request,zipfile
 
 CODE,WORK,RECEIPTS=map(lambda p:Path(p).resolve(),sys.argv[1:4])
 RECEIPTS.mkdir(parents=True,exist_ok=True)
 API="https://api.github.com/repos/tharunekam/math-work/actions"
 HEADERS={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"green17-original-kernel","Accept":"application/vnd.github+json"}
 verified=[];imported={}
+class ArtifactRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,request,fp,code,msg,headers,newurl):
+        forwarded=super().redirect_request(request,fp,code,msg,headers,newurl)
+        if forwarded is not None and urllib.parse.urlsplit(request.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:
+            forwarded.remove_header("Authorization")
+        return forwarded
+opener=urllib.request.build_opener(ArtifactRedirect())
 def http(url):
-    return urllib.request.urlopen(urllib.request.Request(url,headers=HEADERS),timeout=240)
+    return opener.open(urllib.request.Request(url,headers=HEADERS),timeout=240)
 def api(url):
     with http(url) as r:return json.load(r)
 def datahash(data):return hashlib.sha256(data).hexdigest()
