@@ -1,0 +1,73 @@
+{
+  "scope": "Pre-registered six bounded inputs, residue fitting code, source and validation. No sweep conclusion before all class receipts.",
+  "archive_git_blob": "3a3208ec213adb1bc84ca3ff00466bc9cec46928",
+  "archive_sha256": "962a65ae6a833f3f76d1a88dc35ee59cd2a23c7c12d51642a2fd2eeef1beca9e",
+  "validation": {
+    "inputs": 5143,
+    "fully_cross_checked_risk_examples": 64,
+    "below_goal": 3828
+  },
+  "windows": [
+    {
+      "parity": 0,
+      "lower": 50000000000000,
+      "upper": 100000000000000,
+      "modulus": 6469693230,
+      "classes": 93,
+      "expected_inputs": 718736,
+      "smallest_uncovered_shift_count": 163,
+      "shifts": 978
+    },
+    {
+      "parity": 1,
+      "lower": 50000000000000,
+      "upper": 100000000000000,
+      "modulus": 6469693230,
+      "classes": 96,
+      "expected_inputs": 741919,
+      "smallest_uncovered_shift_count": 183,
+      "shifts": 1008
+    },
+    {
+      "parity": 0,
+      "lower": 5000000000000000,
+      "upper": 10000000000000000,
+      "modulus": 200560490130,
+      "classes": 96,
+      "expected_inputs": 2393294,
+      "smallest_uncovered_shift_count": 193,
+      "shifts": 1286
+    },
+    {
+      "parity": 1,
+      "lower": 5000000000000000,
+      "upper": 10000000000000000,
+      "modulus": 200560490130,
+      "classes": 96,
+      "expected_inputs": 2393295,
+      "smallest_uncovered_shift_count": 207,
+      "shifts": 1250
+    },
+    {
+      "parity": 0,
+      "lower": 4500000000000000000,
+      "upper": 9000000000000000000,
+      "modulus": 304250263527210,
+      "classes": 96,
+      "expected_inputs": 1419885,
+      "smallest_uncovered_shift_count": 240,
+      "shifts": 1813
+    },
+    {
+      "parity": 1,
+      "lower": 4500000000000000000,
+      "upper": 9000000000000000000,
+      "modulus": 304250263527210,
+      "classes": 96,
+      "expected_inputs": 1419883,
+      "smallest_uncovered_shift_count": 268,
+      "shifts": 1853
+    }
+  ],
+  "build_command": "sed '/^int main(/,$d' prior-primality-source.cpp > prime.cpp && c++ -std=c++20 -O3 sweep.cpp prime.cpp -o sweep"
+}
