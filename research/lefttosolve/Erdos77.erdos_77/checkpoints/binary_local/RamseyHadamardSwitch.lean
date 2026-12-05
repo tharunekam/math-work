@@ -99,6 +99,19 @@ private theorem restore (n z i : Nat) (hz : z<n) (hi : i<n) (ne : i≠z) (a : Na
   rw [←total_scale,funext factor,funext pt,total_add,total_add,total_single,total_single,if_pos hz,if_pos hi]
   rfl
 
+/-- Restoring the two deleted signs changes actual degree discrepancy by at
+most two, with no assumptions on the sign table. -/
+theorem score_bounds (n z : Nat) (hz : z<n) (a : Nat → Nat → Bool) (f : Nat → Bool) (B : Int)
+    (deg : ∀i, i<n → i≠z → -B≤signedDegree n z a f i ∧ signedDegree n z a f i≤B) :
+    ∀i, i<n → i≠z → -(B+2)≤score n a f i ∧ score n a f i≤B+2 := by
+  have ph (b : Bool) : phase b=1 ∨ phase b= -1 := by cases b <;> simp [phase]
+  intro i hi ne
+  have d:=restore n z i hz hi ne a f
+  have lo:=deg i hi ne
+  have v:=ph ((f i ^^ f z) ^^ a i z)
+  have v':=ph ((f i ^^ f i) ^^ a i i)
+  rcases ph (f i) with h|h <;> rw [h] at d <;> simp only [Int.one_mul,Int.neg_one_mul] at d <;> omega
+
 /-- For any Hadamard sign matrix, punctured degree balance permits only a
 bounded number of discrepancies from the reference row, up to a global
 complement. There is no Walsh, coordinate, or group hypothesis. -/
@@ -111,13 +124,7 @@ theorem hadamard_switch_sparse (n z : Nat) (hz : z<n) (a : Nat → Nat → Bool)
   have energy:=correlation_energy n (fun i x => phase (a i x)) (fun x => phase (f x)) orth
   change total n (fun i => score n a f i*score n a f i)=(n:Int)*total n (fun x => phase (f x)*phase (f x)) at energy
   rw [funext w,total_constant,Int.mul_one] at energy
-  have ph (b : Bool) : phase b=1 ∨ phase b= -1 := by cases b <;> simp [phase]
-  have bounded (i : Nat) (hi : i<n) (ne : i≠z) : -(B+2)≤score n a f i ∧ score n a f i≤B+2 := by
-    have d:=restore n z i hz hi ne a f
-    have lo:=deg i hi ne
-    have v:=ph ((f i ^^ f z) ^^ a i z)
-    have v':=ph ((f i ^^ f i) ^^ a i i)
-    rcases ph (f i) with h|h <;> rw [h] at d <;> simp only [Int.one_mul,Int.neg_one_mul] at d <;> omega
+  have bounded:=score_bounds n z hz a f B deg
   obtain ⟨e,h⟩:=concentration n z hz a f (B+2) 0 (by omega) (by rw [energy]; omega) bounded
   have sq:=Int.mul_nonneg (show 0≤B+2 by omega) (show 0≤B+2 by omega)
   rw [Int.sub_mul,Int.one_mul] at h
@@ -126,4 +133,5 @@ theorem hadamard_switch_sparse (n z : Nat) (hz : z<n) (a : Nat → Nat → Bool)
 end Erdos77HadamardSwitch
 
 #print axioms Erdos77HadamardSwitch.concentration
+#print axioms Erdos77HadamardSwitch.score_bounds
 #print axioms Erdos77HadamardSwitch.hadamard_switch_sparse
