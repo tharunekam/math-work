@@ -115,7 +115,7 @@ theorem terminal_form {p : ℕ} (mem : p ∈ terminals n) :
       (dv.trans (single h unique pm))
     exact leaf r (Finset.mem_filter.mpr ⟨Nat.mem_primeFactors.mpr ⟨prime,rn,h.2.ne'⟩,notBoth⟩) dv
   calc p+1 = ∏ r ∈ (p+1).primeFactors, r^((p+1).factorization r) :=
-         (Nat.prod_primeFactors_pow_factorization (Nat.succ_ne_zero _)).symm
+         Nat.prod_primeFactors_pow_factorization (show p+1 ≠ 0 by omega)
        _ = ∏ r ∈ ({2,53} : Finset ℕ), r^((p+1).factorization r) := by
          apply Finset.prod_subset restricted
          intro r pair missing

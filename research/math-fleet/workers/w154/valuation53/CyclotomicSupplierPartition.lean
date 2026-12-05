@@ -12,7 +12,7 @@ open scoped BigOperators
 def label (parent : ℕ → Option ℕ) (root : ℕ → ℕ) (top q : ℕ) : ℕ :=
   match parent q with
   | none => root q
-  | some p => if h : q < p ∧ p < top then label parent root top p else root q
+  | some p => if _h : q < p ∧ p < top then label parent root top p else root q
 termination_by top - q
 decreasing_by omega
 

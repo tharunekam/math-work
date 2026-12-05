@@ -12,7 +12,7 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_
 
 def doubledIndices (t : ℕ) : Finset ℕ := (2*t).divisors \ t.divisors
 
-def cyclotomicValue (x j : ℕ) : ℕ := ((cyclotomic j ℤ).eval (x : ℤ)).natAbs
+noncomputable def cyclotomicValue (x j : ℕ) : ℕ := ((cyclotomic j ℤ).eval (x : ℤ)).natAbs
 
 private theorem abs_product {ι : Type*} (I : Finset ι) (f : ι → ℤ) :
     (∏ i ∈ I, f i).natAbs = ∏ i ∈ I, (f i).natAbs := by
@@ -40,7 +40,8 @@ theorem component_product {x t : ℕ} (hx : 1 < x) (ht : 0 < t) :
          (abs_product _ _).symm
        _ = ((x : ℤ)^t+1).natAbs := congrArg Int.natAbs fact
        _ = x^t+1 := by
-         rw [show (x : ℤ)^t+1 = (↑(x^t+1 : ℕ) : ℤ) by push_cast <;> rfl] <;> rfl
+         rw [show (x : ℤ)^t+1 = (↑(x^t+1 : ℕ) : ℤ) by push_cast; rfl]
+         rfl
 
 private theorem large_value {x t j : ℕ} (hx : 3 ≤ x) (ht : 0 < t)
     (hj : j ∈ doubledIndices t) : 2 < cyclotomicValue x j := by
@@ -171,7 +172,7 @@ theorem divisor_count_le_binary {n a t : ℕ} (hyp : Erdos1052.IsUnitaryPerfect 
     · intro eq
       rw [eq] at dv
       have sub := Nat.dvd_sub dv (dvd_pow_self 53 (show n.factorization 53 ≠ 0 by omega))
-      exact pp.not_dvd_one (by simpa using sub)
+      simp at sub
     · exact Finset.mem_filter.mpr ⟨Nat.mem_primeFactors.mpr ⟨prime, pn, hyp.2.ne'⟩, neTwo⟩
   let G : ↥t.divisors → ↥(S.erase 53) := fun d => ⟨F d, source d⟩
   have inj : Function.Injective G := fun _ _ eq => injective (congrArg Subtype.val eq)
