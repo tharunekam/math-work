@@ -11,14 +11,15 @@ noncomputable def cliqueSupport {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n
   classical
   exact univ.filter fun i => v ∈ C.A i
 
-/-- Erdős 19 for configurations with uniform shared-vertex multiplicity and
-the displayed bound on the number of shared vertices. Private vertices have
-no extra multiplicity requirement. -/
-theorem uniform_configuration_chromaticNumber {V : Type*} {n r : ℕ}
-    (C : Erdos19.EFLConfig V n) (hr : 3 ≤ r) (high : 2 * r * r - r ≤ n)
+/-- Transfer a coloring theorem for rank-r supports to the graph of an EFL
+configuration. Only shared vertices are used to build the support family. -/
+theorem uniform_configuration_of_families {V : Type*} {n r : ℕ}
+    (C : Erdos19.EFLConfig V n) (hr : 2 ≤ r)
     (uniform : ∀ v ∈ C.sharedSet, (cliqueSupport C v).card = r)
-    (cutoff : C.sharedSet.card + (2 * ((n - 1) / (r - 1) + (r - 1) * (r - 1)) + r * r)
-        ≤ 3 * n) : C.graph.chromaticNumber = n := by
+    (families : ∀ K : Finset (Finset (Fin n)), (∀ A ∈ K, A.card = r) →
+      (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) → K.card ≤ C.sharedSet.card →
+      ∃ d : K → Fin n, ∀ A B : K, A ≠ B → (A.val ∩ B.val).Nonempty → d A ≠ d B) :
+    C.graph.chromaticNumber = n := by
   classical
   let s := cliqueSupport C
   let K := C.sharedSet.image s
@@ -43,7 +44,7 @@ theorem uniform_configuration_chromaticNumber {V : Type*} {n r : ℕ}
     obtain ⟨v, _, rfl⟩ := mem_image.mp hB
     exact lin (fun eqn => ne (congrArg s eqn))
   have sizeK : K.card ≤ C.sharedSet.card := card_image_le
-  obtain ⟨color, good⟩ := uniform_range K hr high rankK linK (by omega)
+  obtain ⟨color, good⟩ := families K rankK linK sizeK
   let col (v : V) : Fin n := if h : v ∈ C.sharedSet then color ⟨s v, mem_image_of_mem s h⟩
     else ⟨0, by
       obtain ⟨i, hi⟩ := C.cover v
@@ -67,5 +68,16 @@ theorem uniform_configuration_chromaticNumber {V : Type*} {n r : ℕ}
   apply good ⟨s u, mem_image_of_mem s mu⟩ ⟨s v, mem_image_of_mem s mv⟩
     (fun eqn => distinct (congrArg Subtype.val eqn)) hit
   simpa only [col, dif_pos mu, dif_pos mv] using same
+
+/-- Erdős 19 for configurations with uniform shared-vertex multiplicity and
+the displayed bound on the number of shared vertices. -/
+theorem uniform_configuration_chromaticNumber {V : Type*} {n r : ℕ}
+    (C : Erdos19.EFLConfig V n) (hr : 3 ≤ r) (high : 2 * r * r - r ≤ n)
+    (uniform : ∀ v ∈ C.sharedSet, (cliqueSupport C v).card = r)
+    (cutoff : C.sharedSet.card + (2 * ((n - 1) / (r - 1) + (r - 1) * (r - 1)) + r * r)
+        ≤ 3 * n) : C.graph.chromaticNumber = n := by
+  apply uniform_configuration_of_families C (by omega : 2 ≤ r) uniform
+  intro K rankK linK sizeK
+  exact uniform_range K hr high rankK linK (by omega)
 
 end Erdos19Packing
