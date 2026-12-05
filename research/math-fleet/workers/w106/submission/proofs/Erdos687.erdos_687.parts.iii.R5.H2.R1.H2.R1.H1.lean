@@ -41,9 +41,9 @@ theorem phase_lift :
   have maps : Set.MapsTo lift (↑(Finset.range k) : Set ℕ) (↑B : Set ℕ) := by
     intro j hj
     have hjk : j + 1 ≤ k := Finset.mem_range.mp hj
-    change lift j ∈ B
-    dsimp only [B]
-    rw [Finset.mem_filter]
+    apply (@Finset.mem_filter ℕ
+      (fun t => ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ Q, m % p = t % p)
+      (fun _ => Classical.propDecidable _) (Finset.range pq) (lift j)).mpr
     constructor
     · apply Finset.mem_range.mpr
       calc
