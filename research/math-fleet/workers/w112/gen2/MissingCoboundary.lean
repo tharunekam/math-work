@@ -3,7 +3,7 @@ import StoppingIncidence
 /-! Integral acyclicity over a complete lower layer excludes every nonempty
 physical binary coboundary from the missing ridges. -/
 namespace W112.MissingCoboundary
-open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.SecondWeight
+open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.SecondWeight W112.StoppingFamilies
 
 private theorem star_parity {m p : ℕ} {r T : Face m} (hp : 1≤p)
     (dr : r.card=p-1) (dt : T.card=p+1) :
@@ -12,7 +12,7 @@ private theorem star_parity {m p : ℕ} {r T : Face m} (hp : 1≤p)
   by_cases sub : r⊆T
   · have eq : (star (p-1) r).filter (· ⊆ T) = (T.powersetCard p).filter (r ⊆ ·) := by
       ext t
-      simp only [star,Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_powersetCard]
+      simp only [W112.SecondWeight.star,Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_powersetCard]
       rw [show p-1+1=p by omega]
       tauto
     rw [eq,parent_card dt (by omega : r.card+1=p) sub]

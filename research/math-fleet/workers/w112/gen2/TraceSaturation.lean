@@ -76,7 +76,7 @@ theorem saturated {m p : ℕ} {M : Family m} {T : Face m} (hp : 2≤p) (dt : T.c
     omega
   constructor
   · intro s hs
-    by_contra! over
+    by_contra! large
     exact remove s hs (by omega) (fun eq => by omega)
   · intro s hs t ht eq
     obtain ⟨sm,sz⟩ := Finset.mem_filter.mp hs

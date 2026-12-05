@@ -16,6 +16,7 @@ private theorem includes {W : Finset ι} {F : ι → Finset α} {P : Finset (Fin
     (v : ι) (hv : v∈W) (w : ι) (hw : w∈W) (diff : F v≠F w) :
     {v,w}∈unlike W F P := Finset.mem_filter.mpr ⟨pairs v hv w hw diff,v,hv,w,hw,diff,rfl⟩
 
+omit [DecidableEq ι] [DecidableEq α] in
 private theorem sum_min (W : Finset ι) (F : ι→Finset α) (k : ℕ)
     (bounds : ∀ v∈W,k≤(F v).card) : k*W.card≤ ∑ v∈W,(F v).card := by
   simpa [Nat.nsmul_eq_mul,Nat.mul_comm] using Finset.sum_le_sum bounds
@@ -46,7 +47,7 @@ theorem constant_case {W : Finset ι} {F : ι → Finset α} {P : Finset (Finset
   have pos := Finset.card_pos.mpr (show W.Nonempty from ⟨a,ha⟩)
   have upper : (F a).card≤3 := by
     by_contra! large
-    have over := Nat.mul_le_mul_left W.card large
+    have expensive := Nat.mul_le_mul_left W.card (show 4 ≤ (F a).card by omega)
     rw [exactSum] at cap
     omega
   have size : (F a).card=3 := by omega
