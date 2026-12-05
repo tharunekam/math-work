@@ -1,0 +1,42 @@
+{
+  "research_dependency_commit": "b0e04f0c073f28e7edeaab81ed5a4b163c894f33",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "sources": {
+    "independent_integer_crops.cpp": "346d48d79ef3c38321ab6ca1fb0740ed2dfe31822f8fc7700fa139492232892d",
+    "crops-8192.csv": "7d7eb763604b528cbd4989951e4d499f6637099b69584208e87861bb62609c31",
+    "../fifth-phases-65536.txt": "b03260849bdf5d96adc93365f5652503e65673084cd99d9d6c10edf7dfe5aec1",
+    "../independent_fifth_replay.cpp": "0afdf5dea84cee4473b24ce66065c2ca154f22fcb4b981132a522c10e56db130"
+  },
+  "runs": [
+    {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I..",
+        "independent_integer_crops.cpp",
+        "-o",
+        "independent_integer_crops"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "./independent_integer_crops",
+        "../fifth-phases-65536.txt",
+        "crops-8192.csv"
+      ],
+      "stdout": "{\"positive_rows\":8186,\"fields\":1074,\"dilations\":1341,\"last_contiguous_m\":8192,\"last_verified_m\":8192,\"first_N\":20,\"last_contiguous_N\":67108858,\"contiguous_N_count\":67108839}\n",
+      "stderr": "",
+      "exit": 0
+    }
+  ],
+  "integer_lengths": 67108839,
+  "from_N": 20,
+  "through_N": 67108858
+}

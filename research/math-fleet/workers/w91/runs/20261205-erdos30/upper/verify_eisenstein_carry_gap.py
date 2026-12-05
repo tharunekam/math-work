@@ -3,7 +3,7 @@
 
 from collections import Counter
 from itertools import combinations, combinations_with_replacement
-from math import comb, isqrt, prod
+from math import comb, gcd, isqrt, lcm, prod
 import json
 
 
@@ -156,12 +156,32 @@ def crt_gap(length):
             "certified_norm_distance": radius, "forced_natural_modulus_classes": (radius + 2) // 3}
 
 
+def lcm_gap(length):
+    common = lcm(*(3 * j - 1 for j in range(1, length + 1)))
+    start, rem = divmod(common * common - 1, 3)
+    assert rem == 0
+    for j in range(1, length + 1):
+        n = 3 * j - 1
+        cofactor = 1 + n * (common // n) ** 2
+        assert n * cofactor == 3 * (start + j) and gcd(n, cofactor) == 1
+        p, e = inert_witness(n)
+        assert (start + j) % p ** e == 0 and (start + j) % p ** (e + 1) != 0
+    midpoint_twice = 2 * start + length + 1
+    near = midpoint_twice // 2
+    rank_minus_one = min((n for n in range(near - 2, near + 4) if n % 3 == 1),
+                         key=lambda n: abs(2 * n - midpoint_twice))
+    radius = min(rank_minus_one - start, start + length + 1 - rank_minus_one)
+    assert radius * 2 >= length - 4
+    return {"length": length, "lcm_bits": common.bit_length(), "k": rank_minus_one + 1,
+            "certified_norm_distance": radius, "forced_natural_modulus_classes": (radius + 2) // 3}
+
+
 def main():
     report = {
         "near_norms": {str(k): near_norm(k, r) for k, r in [(11, 1), (86, 2), (1193, 3), (1913, 4)]},
         "arbitrary_cyclic_sets": {str(k): test_cycle(k) for k in (2, 5)},
         "intervals": test_intervals(), "elementary_gaps": [crt_gap(j) for j in (2, 4, 8, 16, 32, 64)],
-        "status": "passed",
+        "lcm_gaps": [lcm_gap(j) for j in (2, 4, 8, 16, 32, 64)], "status": "passed",
     }
     print(json.dumps(report, indent=2, sort_keys=True))
 

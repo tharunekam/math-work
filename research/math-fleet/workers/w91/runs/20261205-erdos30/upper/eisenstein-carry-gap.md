@@ -44,6 +44,12 @@ Choose Y in [P,2P) with 3Y=−1 modulo P, possible since 3∤P. For each 1≤j�
 
 For a self-contained size bound, write C(n)=lcm(1,…,n). The exponents in P are at most twice those in C(x), so P divides C(x)². The quotient C(2n)/C(n) divides the central binomial coefficient (2n choose n). Indeed its p-valuation counts prime powers p^a in (n,2n], each of which contributes 1 to the corresponding term in the factorial valuation of that binomial coefficient; the remaining terms are nonnegative. Thus C(2n)≤4^n C(n), giving C(2^h)≤4^(2^h−1). Taking the first power of two ≥x shows C(x)≤4^(2x). Hence log P≤12L log 4. Also P≥2^(⌊log₂ x⌋+1)>x. A k−1 congruent to 1 modulo 3 nearest the midpoint of [Y+1,Y+L] has distance at least L/2−2 from every norm, k≤3P, and k→∞. This proves the same logarithmic obstruction for the natural modulus and the same positive-width band, without the published theorem. The published estimate improves the explicit asymptotic coefficient.
 
+There is an equivalent shorter construction that only uses least common multiples. Let D be the least common multiple of 2,5,…,3L−1. None of its prime divisors is 3, so D² is 1 modulo 3. Put Y=(D²−1)/3. For each j, writing n=3j−1 gives exactly
+
+    3(Y+j) = D²+n = n[1+n(D/n)²].
+
+The bracket is 1 modulo n. Every prime dividing n therefore has the same valuation in 3(Y+j) as in n, and the chosen inert prime divides neither 3 nor the bracket. This again excludes each Y+j. Here D divides C(3L), and D≥3L−1, so Y grows and log Y≤12L log 4 by the same argument. This choice needs no modular inverse or logarithms in its construction.
+
 ## A statement for arbitrary cyclic sets
 
 For any k-point subset of ℤ/M₀ℤ with 3|M₀, let R(d) be the number of ordered pairs of different marks with difference d≠0. Put U=Σ_{d≠0}|R(d)−1|. Total surplus equals total deficit. The integer

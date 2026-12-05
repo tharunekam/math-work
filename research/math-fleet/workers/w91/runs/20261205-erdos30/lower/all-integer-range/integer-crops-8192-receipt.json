@@ -1,0 +1,65 @@
+{
+  "verification_kind": "independent ordinary finite arithmetic and cyclic-arc replay",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "inputs": {
+    "verify_integer_crops.cpp": {
+      "sha256": "f361636f2007d85797a2d6a5b1ba8cb4520418ab105bfce0ee4dd5713fe0c637",
+      "git_blob": "bfb37c1af48321824756d1db55b14531ddd92c3a",
+      "bytes": 5051
+    },
+    "independent_integer_crops.cpp": {
+      "sha256": "346d48d79ef3c38321ab6ca1fb0740ed2dfe31822f8fc7700fa139492232892d",
+      "git_blob": "00622a8cd868eaaebe9b73aee192b29ab2af35cd",
+      "bytes": 5737
+    },
+    "crops-8192.csv": {
+      "sha256": "7d7eb763604b528cbd4989951e4d499f6637099b69584208e87861bb62609c31",
+      "git_blob": "f5f76273865f628c162c76da25925d8f02ba7181",
+      "bytes": 224645
+    },
+    "../fifth-range/fifth-phases-65536.txt": {
+      "sha256": "b03260849bdf5d96adc93365f5652503e65673084cd99d9d6c10edf7dfe5aec1",
+      "git_blob": "b80f6ae55dead386620b39adc1cc1dea74b710ef",
+      "bytes": 246506
+    },
+    "../fifth-range/verify_fifth_phases.cpp": {
+      "sha256": "edfecd1711ee2ae747727db80d9bad8c99fc27bce6c0ea42940d7ab98ff45c3a",
+      "git_blob": "ff376bf9124a4755557ccf94be9a349726116ad6",
+      "bytes": 7052
+    },
+    "../fifth-range/independent_fifth_replay.cpp": {
+      "sha256": "0afdf5dea84cee4473b24ce66065c2ca154f22fcb4b981132a522c10e56db130",
+      "git_blob": "668dd7000ea7d4f807397868a3aaa1db6cc28c48",
+      "bytes": 5779
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I../fifth-range",
+        "independent_integer_crops.cpp",
+        "-o",
+        "independent_integer_crops"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./independent_integer_crops",
+        "../fifth-range/fifth-phases-65536.txt",
+        "crops-8192.csv"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"positive_rows\":8186,\"fields\":1074,\"dilations\":1341,\"last_contiguous_m\":8192,\"last_verified_m\":8192,\"first_N\":20,\"last_contiguous_N\":67108858,\"contiguous_N_count\":67108839}\n",
+      "stderr": ""
+    }
+  ]
+}
