@@ -17,25 +17,25 @@ open Index
 
 /-- An asymmetric relation on three vertices with an edge entering each vertex
 contains one of the two directed three-cycles. -/
-theorem cycle_of_incoming (R : Index â Index â Prop)
-    (asym : â {i j}, R i j â R j i â False)
-    (incoming : â j, â i, R i j) :
-    (R first second â§ R second third â§ R third first) â¨
-    (R second first â§ R third second â§ R first third) := by
-  have one : R second first â¨ R third first := by
-    obtain â¨i, eâ© := incoming first
+theorem cycle_of_incoming (R : Index → Index → Prop)
+    (asym : ∀ {i j}, R i j → R j i → False)
+    (incoming : ∀ j, ∃ i, R i j) :
+    (R first second ∧ R second third ∧ R third first) ∨
+    (R second first ∧ R third second ∧ R first third) := by
+  have one : R second first ∨ R third first := by
+    obtain ⟨i, e⟩ := incoming first
     cases i with
     | first => exact False.elim (asym e e)
     | second => exact Or.inl e
     | third => exact Or.inr e
-  have two : R first second â¨ R third second := by
-    obtain â¨i, eâ© := incoming second
+  have two : R first second ∨ R third second := by
+    obtain ⟨i, e⟩ := incoming second
     cases i with
     | first => exact Or.inl e
     | second => exact False.elim (asym e e)
     | third => exact Or.inr e
-  have three : R first third â¨ R second third := by
-    obtain â¨i, eâ© := incoming third
+  have three : R first third ∨ R second third := by
+    obtain ⟨i, e⟩ := incoming third
     cases i with
     | first => exact Or.inl e
     | second => exact Or.inr e
@@ -44,49 +44,49 @@ theorem cycle_of_incoming (R : Index â Index â Prop)
   | inl ba =>
     have cb : R third second := two.elim (fun ab => False.elim (asym ba ab)) id
     have ac : R first third := three.elim id (fun bc => False.elim (asym cb bc))
-    exact Or.inr â¨ba, cb, acâ©
+    exact Or.inr ⟨ba, cb, ac⟩
   | inr ca =>
     have bc : R second third := three.elim (fun ac => False.elim (asym ca ac)) id
     have ab : R first second := two.elim id (fun cb => False.elim (asym bc cb))
-    exact Or.inl â¨ab, bc, caâ©
+    exact Or.inl ⟨ab, bc, ca⟩
 
 universe u
 variable {Point : Type u}
 
 /-- A projective support is the union of its three orbit arms and its hole. -/
-def OnSupport (arm : Index â Point â Prop) (hole : Index â Point)
-    (i : Index) (p : Point) : Prop := arm i p â¨ p = hole i
+def OnSupport (arm : Index → Point → Prop) (hole : Index → Point)
+    (i : Index) (p : Point) : Prop := arm i p ∨ p = hole i
 
 /-- Support i crosses support j when an arm of i lies on the distinct support j. -/
-def Crosses (arm : Index â Point â Prop) (hole : Index â Point)
+def Crosses (arm : Index → Point → Prop) (hole : Index → Point)
     (i j : Index) : Prop :=
-  i â  j â§ â p, arm i p â§ OnSupport arm hole j p
+  i ≠ j ∧ ∃ p, arm i p ∧ OnSupport arm hole j p
 
 /-- Pairwise disjoint arms, unique intersections of distinct supports, and a
 crossing into every support force the holes to lie cyclically on the arms. -/
-theorem holes_form_cycle (arm : Index â Point â Prop) (hole : Index â Point)
-    (disjoint : â {i j p}, i â  j â arm i p â arm j p â False)
-    (thin : â {i j p q}, i â  j â
-      OnSupport arm hole i p â OnSupport arm hole j p â
-      OnSupport arm hole i q â OnSupport arm hole j q â p = q)
-    (incoming : â j, â i, Crosses arm hole i j) :
-    (arm first (hole second) â§ arm second (hole third) â§ arm third (hole first)) â¨
-    (arm second (hole first) â§ arm third (hole second) â§ arm first (hole third)) := by
-  have asym : â {i j}, Crosses arm hole i j â Crosses arm hole j i â False := by
+theorem holes_form_cycle (arm : Index → Point → Prop) (hole : Index → Point)
+    (disjoint : ∀ {i j p}, i ≠ j → arm i p → arm j p → False)
+    (thin : ∀ {i j p q}, i ≠ j →
+      OnSupport arm hole i p → OnSupport arm hole j p →
+      OnSupport arm hole i q → OnSupport arm hole j q → p = q)
+    (incoming : ∀ j, ∃ i, Crosses arm hole i j) :
+    (arm first (hole second) ∧ arm second (hole third) ∧ arm third (hole first)) ∨
+    (arm second (hole first) ∧ arm third (hole second) ∧ arm first (hole third)) := by
+  have asym : ∀ {i j}, Crosses arm hole i j → Crosses arm hole j i → False := by
     intro i j a b
-    obtain â¨different, p, hip, hjpâ© := a
-    obtain â¨_, q, hjq, hiqâ© := b
+    obtain ⟨different, p, hip, hjp⟩ := a
+    obtain ⟨_, q, hjq, hiq⟩ := b
     have e : p = q := thin different (Or.inl hip) hjp hiq (Or.inl hjq)
-    exact disjoint different (e â¸ hip) hjq
-  have atHole : â {i j}, Crosses arm hole i j â arm i (hole j) := by
+    exact disjoint different (e ▸ hip) hjq
+  have atHole : ∀ {i j}, Crosses arm hole i j → arm i (hole j) := by
     intro i j a
-    obtain â¨different, p, hip, hjpâ© := a
+    obtain ⟨different, p, hip, hjp⟩ := a
     cases hjp with
     | inl hj => exact False.elim (disjoint different hip hj)
-    | inr e => exact e â¸ hip
+    | inr e => exact e ▸ hip
   cases cycle_of_incoming (Crosses arm hole) asym incoming with
-  | inl e => exact Or.inl â¨atHole e.1, atHole e.2.1, atHole e.2.2â©
-  | inr e => exact Or.inr â¨atHole e.1, atHole e.2.1, atHole e.2.2â©
+  | inl e => exact Or.inl ⟨atHole e.1, atHole e.2.1, atHole e.2.2⟩
+  | inr e => exact Or.inr ⟨atHole e.1, atHole e.2.1, atHole e.2.2⟩
 
 end ThreeSupportCycle
 
