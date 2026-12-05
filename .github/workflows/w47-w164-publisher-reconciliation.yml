@@ -36,13 +36,18 @@ jobs:
           git ls-remote --heads https://github.com/lefttosolve2/open-math-agents.git main | tee evidence/upstream-main
           domain='repos/lefttosolve2/open-math-agents'
           base=$(cut -f1 evidence/upstream-main)
-          gh api --method GET "$domain/contents/reductions/oeis-a323748.R1.lean" -f ref="$base" --jq .sha | tee evidence/parent-blob
+          git init --bare --quiet canonical.git
+          git --git-dir=canonical.git -c protocol.version=2 fetch --quiet --no-tags --depth=1 --filter=blob:none https://github.com/lefttosolve2/open-math-agents.git "$base"
+          git --git-dir=canonical.git ls-tree -r "$base" -- reductions/oeis-a323748.R1.lean "$path" | tee evidence/canonical-tree
+          awk '$4 == "reductions/oeis-a323748.R1.lean" {print $3}' evidence/canonical-tree > evidence/parent-blob
           test "$(cat evidence/parent-blob)" = 91f256ca2326bb4735f7501aed39b0bf155b4243
-          status=$(curl --silent --show-error --location --output evidence/canonical-file-result --write-out '%{http_code}' "https://api.github.com/$domain/contents/$path?ref=$base")
-          echo "$status" | tee evidence/canonical-file-http
-          test "$status" = 404 -o "$status" = 200
-          gh api --method GET "$domain/pulls" -f state=all -f base=main -f head=tharunekam:batch/w164-a323748-r1-h3 > evidence/upstream-head-prs.json
-          jq -c '[.[] | {number,html_url,state}]' evidence/upstream-head-prs.json
+          awk -v path="$path" '$4 == path {print $3}' evidence/canonical-tree > evidence/canonical-proof-blob
+          jq -e --arg path "$path" '.enabled and .live and .earliest[$path].seq == 42564 and .earliest[$path].handle == "tharunekam"' evidence/signed-earliest.json
+          if gh api --method GET "$domain/pulls" -f state=all -f base=main -f head=tharunekam:batch/w164-a323748-r1-h3 > evidence/upstream-head-prs.json 2> evidence/upstream-head-prs.stderr; then
+            jq -c '[.[] | {number,html_url,state}]' evidence/upstream-head-prs.json
+          else
+            echo 'The optional PR metadata request failed; see upstream-head-prs.stderr.'
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
