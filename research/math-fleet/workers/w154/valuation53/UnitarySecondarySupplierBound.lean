@@ -40,7 +40,7 @@ private theorem divides_even_power {x : ℕ} (pos : 0 < x) :
 theorem binary_multiplicity {a : ℕ} (pos : 0 < a) :
     (2^a+1).factorization q₀ ≤ 1 + a.factorization q₀ := by
   have prime := Unitary53Level23.seed_prime
-  letI : Fact (Nat.Prime q₀) := ⟨prime⟩
+  let : Fact (Nat.Prime q₀) := ⟨prime⟩
   let x : ℕ := 2^(q₀-1)
   have big : 1 < x := one_lt_pow₀ (by decide : 1 < (2 : ℕ)) (by decide : q₀-1 ≠ 0)
   have res : x % (q₀^2) = 172124909739619988396262886842 := by

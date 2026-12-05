@@ -32,7 +32,7 @@ multiplicity in the odd part of the primary exponent. -/
 theorem primary_multiplicity {t : ℕ} (odd : Odd t) :
     (53^(8388608*t) + 1).factorization q₀ = 1 + t.factorization q₀ := by
   have prime := Unitary53Level23.seed_prime
-  letI : Fact (Nat.Prime q₀) := ⟨prime⟩
+  let : Fact (Nat.Prime q₀) := ⟨prime⟩
   have div : q₀ ∣ 53^8388608 + 1 :=
     Repeated53Levels.dvd_pow_add_one_of_powMod 53 8388608 q₀ 6
       (by decide) (by decide) (by decide +kernel)

@@ -19,7 +19,7 @@ private theorem not_both {p x : ℕ} (h : p.Prime) (succ : p ∣ x + 1) : ¬p �
 /-- Any common odd prime of an exponent and its plus-one power occurs at least twice. -/
 theorem common_prime_square {b e p : ℕ} (prime : p.Prime) (odd : p ≠ 2)
     (divExp : p ∣ e) (divPower : p ∣ b^e+1) : p^2 ∣ b^e+1 := by
-  letI : Fact p.Prime := ⟨prime⟩
+  let : Fact p.Prime := ⟨prime⟩
   obtain ⟨z, rfl⟩ := divExp
   rw [Nat.mul_comm p z, pow_mul] at divPower ⊢
   let x := b^z
@@ -124,7 +124,9 @@ private theorem second_avoids_53 {f : ℕ} (four : 4 ∣ f) : ¬53 ∣ 970157363
            rw [← pow_mul, ← pow_mul]
            congr 1
            omega
-         _ = -1 := by rw [neg] <;> decide +kernel
+         _ = -1 := by
+           rw [neg]
+           decide +kernel
   exact (by decide : (1 : ZMod 53) ≠ -1) impossible
 
 /-- Once four divides the second exponent, its plus-one component has a squarefree odd part. -/
@@ -133,9 +135,9 @@ theorem secondary_component_squarefree {n : ℕ} (hyp : Erdos1052.IsUnitaryPerfe
     (cover : ∀ p : ℕ, p.Prime → p ≠ 2 → p^2 ∣ n → p = 53 ∨ p = 970157363036161)
     (four : 4 ∣ n.factorization 970157363036161) :
     ∀ p : ℕ, p.Prime → p ≠ 2 → ¬p^2 ∣ 970157363036161^(n.factorization 970157363036161)+1 := by
-  let q : ℕ := 970157363036161
-  have qp : Nat.Prime q := Unitary53Level23.seed_prime
-  have pos := (qp.dvd_iff_one_le_factorization hyp.2.ne').mp qn
+  have qp := Unitary53Level23.seed_prime
+  have pos : 0 < n.factorization 970157363036161 :=
+    (qp.dvd_iff_one_le_factorization hyp.2.ne').mp qn
   have supplier := single_dvd hyp (mem_pf hyp.2.ne' qp qn)
   rw [Nat.add_comm 1] at supplier
   intro p prime p2 square
@@ -146,7 +148,7 @@ theorem secondary_component_squarefree {n : ℕ} (hyp : Erdos1052.IsUnitaryPerfe
   · subst p
     exact second_avoids_53 four pf
   · subst p
-    exact outside_base qp (by omega) pf
+    exact outside_base (e := n.factorization 970157363036161) qp pos.ne' pf
 
 /-- Every secondary exponent divisible by four is coprime to its odd unitary component. -/
 theorem secondary_exponent {n : ℕ} (hyp : Erdos1052.IsUnitaryPerfect n)

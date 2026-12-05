@@ -35,7 +35,7 @@ theorem binary_multiplicity (a : ℕ) (apos : 0 < a) :
         (by decide +kernel : ¬(53 : ℕ)^2 ∣ 2^26+1)
           ((prime53.pow_dvd_iff_le_factorization (Nat.succ_ne_zero _)).mpr ge)
       omega
-    letI : Fact (Nat.Prime 53) := ⟨prime53⟩
+    let : Fact (Nat.Prime 53) := ⟨prime53⟩
     have avoid : ¬ (53 : ℕ) ∣ 2^26 := fun h =>
       (by decide : ¬(53 : ℕ) ∣ 2) (prime53.dvd_of_dvd_pow h)
     have lifted := padicValNat.pow_add_pow (x := (2 : ℕ)^26) (y := 1)
@@ -72,7 +72,7 @@ theorem binary_exponent_bound {P : ℕ} (bound : ∀ p ∈ ordinary n, p ≤ P)
   have le := ((Nat.factorization_le_iff_dvd nz (Nat.factorial_pos _).ne').mpr div) 2
   rw [SeedForestSuppliers.product_exponent (fun p (_ : p ∈ S) => Nat.succ_pos p),
       total, Nat.factorization_def _ Nat.prime_two] at le
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have small := padicValNat_factorial_lt_of_ne_zero 2 (Nat.succ_ne_zero P)
   omega
 
