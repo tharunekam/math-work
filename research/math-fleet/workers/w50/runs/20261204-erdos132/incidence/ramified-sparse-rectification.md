@@ -33,6 +33,14 @@ To see the constants, suppose child sizes are ≤m with 1≤m≤B. If M<2r+1 the
 
 Consequently b≤10r+4 and M≤12(r+1)m. If b′≤1 the same latter bound is immediate. Starting at singleton leaves and iterating at most r times yields B. This confirms all constants are independent of residue degree and field discriminant.
 
+## Explicit inversion
+
+The independent reviewer supplied the following explicit choice. Put S=[4(r+1)]^r, K₁=8S, L=2K₁. If u=log(p/n)≥(16K₁)^4 and parent sizes one level down are at most m≤S, the projection retains b′≥3b/4 since p≥2n. Its difference-set ratio is at most (4/3)(2r+m+1)≤K₁. Write β=log(1/α)≥u. The bounds β≥(16K₁)^4, (log β)/2≤√β/2≤β/(8K₁²), and β/(8K₁²)>L log 3+log 24 verify both Green–Ruzsa hypotheses and give s/p<1/(3^L+1). The selected-grade argument becomes 3b/8−1/2≤r+(r+mb/2)/L≤r+1/8+b/16, giving b≤4(r+1). Induction gives n≤S. Thus every such configuration of R=r≥1 satisfies
+
+    min(n, log⁺(p/n)) ≤ (128·[4(r+1)]^r)^4.
+
+In particular, writing x=min(n,log⁺(p/n)), there is an absolute constant c>0 such that R≥c log(x)/log log(x) for all sufficiently large x. The height of the coordinate entries and the residue degree do not appear.
+
 ## Elementary explicit bound for p>4^{n−1}
 
 At each fixed depth, introduce one variable X_i for every site digit (using ≤n variables across all parents). Add each signed linear relation X_i−X_j=±(X_a−X_b) and X_i−X_j=±3(X_a−X_b) that holds among actual within-parent digit differences in the residue field; retain sign consistently with the actual equality. Repeated indices combine coefficients. Every row is an oriented incidence row u plus ±c times a second oriented incidence row v, with c=1 or 3. A comparison row appended to test equality of two digits consists of one incidence row. Every square submatrix of oriented incidence rows has determinant 0, 1 or −1: a row containing at most one nonzero permits cofactor induction, and if every row has two opposite signs the all-ones vector is in its kernel. Multilinearity thus bounds each k-minor in magnitude by ∏(1+c_i)≤4^k, with a factor of 1 for an appended comparison row. All complete rows sum to zero, so a nonzero minor has k≤n−1. This improves the elementary 8^n Hadamard estimate. Hence the ranks of the matrix and of every such augmented matrix are unchanged upon reduction modulo p when p>4^{n−1}.
