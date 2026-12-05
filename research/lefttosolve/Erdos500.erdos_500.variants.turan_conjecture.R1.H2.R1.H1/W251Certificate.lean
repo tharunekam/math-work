@@ -31,6 +31,7 @@ private theorem sampled_edge_eq {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin
   rw [edge_encode (pattern H s) (σ i) (σ j) (σ k) hij hik hjk]
   simp only [sampleEdge, hostEdge, Function.comp_apply, Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb,
     Nat.mod_eq_of_lt hc, mem_pattern, hcard, true_and, Finset.image_insert, Finset.image_singleton]
+  rfl
 
 theorem sample_score_eq_slot {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fin n)
     (σ : Equiv.Perm (Fin 6)) :
@@ -70,6 +71,9 @@ theorem certificate_of_tables
   rw [← symmetrize_relabel (fun t => (sampleScore (hostEdge H) t : ℝ)) s σ]
   unfold symmetrize
   apply div_nonneg _ (Nat.cast_nonneg _)
-  exact_mod_cast hnonneg
+  have hr : (0 : ℝ) ≤ ((∑ τ : Equiv.Perm (Fin 6), sampleScore (hostEdge H) (u ∘ τ) : ℤ) : ℝ) := by
+    exact_mod_cast hnonneg
+  change (0 : ℝ) ≤ ∑ τ : Equiv.Perm (Fin 6), (sampleScore (hostEdge H) (u ∘ τ) : ℝ)
+  simpa only [Int.cast_sum] using hr
 
 end W251Canonical
