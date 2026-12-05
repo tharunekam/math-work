@@ -40,7 +40,13 @@ theorem ordered_edge_sum (x y : V → Int) :
       apply congrArg (sigma (List.finRange 13))
       funext i
       exact sigma_map (List.finRange 13) (fun j => (i,j)) _
-    _ = _ := by simp only [Fin.sum_univ_def, sigma, adj]
+    _ = _ := by
+      simp only [Fin.sum_univ_def, sigma, adj]
+      apply congrArg (fun g : V → Int => ((List.finRange 13).map g).sum)
+      funext i
+      apply congrArg (fun g : V → Int => ((List.finRange 13).map g).sum)
+      funext j
+      cases h : Vega13Colors.edge13 i j <;> simp [h]
 
 private theorem total_fin (x y : Profile) : total x y =
     ∑ r : R, ∑ i : V, ∑ j : V, if adj i j then x r i * y r j else 0 := by

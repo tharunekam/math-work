@@ -5,13 +5,14 @@ on:
     paths:
       - research/math-fleet/workers/w113/notes/vega-uniform/coordinate-transfers/request.json
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: w113-elementary-transfer-rays
   cancel-in-progress: false
 jobs:
   prove:
+    if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -40,7 +41,9 @@ jobs:
     - name: Check the finite schedule, original graph and continuous tube
       env:
         GH_TOKEN: ${{ github.token }}
-      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/coordinate-transfers/check.py
+      run: |
+        python3 -S -m py_compile control/research/math-fleet/workers/w113/notes/vega-uniform/coordinate-transfers/check.py
+        python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/coordinate-transfers/check.py
     - if: always()
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
@@ -48,3 +51,8 @@ jobs:
         path: elementary-verdict/
         if-no-files-found: warn
         retention-days: 30
+    - name: Preserve the authenticated first kernel and its original full ZIP
+      if: ${{ always() && hashFiles('elementary-verdict/original-readback.json') != '' }}
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/coordinate-transfers/check.py seal
