@@ -12,6 +12,7 @@ MODULES = {
     "RamseyBounds": 13,
     "ErdosFirstMomentFinite": 3,
     "ErdosFirstMomentAnalytic": 3,
+    "ErdosFirstMomentEndpoint": 2,
     "ErdosFirstMomentLinear": 4,
     "ErdosFirstMomentSharp": 5,
     "ErdosFirstMomentCluster": 3,
@@ -21,7 +22,8 @@ MODULES = {
     "ProbMethodCombinatorics.PropertyB": 0,
     "ProbMethodCombinatorics.LocalLemma": 0,
     "ErdosSpencerArithmetic": 4,
-    "ErdosSpencerChoir": 4
+    "ErdosSpencerChoir": 4,
+    "ErdosFirstMomentExtended": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
