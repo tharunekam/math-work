@@ -10,7 +10,11 @@ The [384,714-byte candidate](https://github.com/tharunekam/math-work/actions/run
 
 ## Earlier submitted proofs
 
-The [maintainer index](../previous-branches/maintainer-existing-27-accepted-proofs.json) ties each of 27 open PRs to the original accepted upstream verdict, exact head, source, target, and prerequisite. All 27 verdicts reported zero errors and only the three allowed axioms. Twenty-six included linter warnings. At the audit snapshot all 27 submitted paths were absent from canonical main. The [ordinary merge attempt](../previous-branches/pr177033-exact-head-merge-result.json) for existing upstream PR #177033 received HTTP 403. Readback confirmed the same head remained open. These previous submissions retain status SUBMITTED.
+At canonical main `c09625feb0da7a97a962b06b5e1a387fe612154e`, [complete positive reduction trees](../previous-branches/positive-reduction-trees-47477319962.json) establish 46 of 56 earlier submitted proof targets. The [live project solved index](../previous-branches/original-live-solved-47477431358.json) records 44 of these as completed via reductions. Two more, #181096 and #181461, have both requisite positive child proofs physically on main. The existing 54 authored PRs retain their actual individual GitHub states.
+
+The [full reconciliation](../previous-branches/canonical-and-site-reconciliation.json) binds the 34 original upstream kernel acceptances to their existing heads. Thirty concern targets already established by canonical reductions. The other four are existing PRs #177886 (mo-341854), #179310 (mo-387302, disproof), #179759 (mo-503885), and #193210 (mo-489584). These four have genuine original upstream accepted verdicts and lacked a canonical or public solved entry at this snapshot. The [direct merge attempt](../previous-branches/pr177033-exact-head-merge-result.json) for #177033 returned HTTP 403; the project separately records the same target closed by earlier reduction #89949. A prior verdict and a later positive reduction do not change the authorship or merge status of an existing PR.
+
+The historical batch checker for #182070 and #151870 exited 124 without emitting a Lean verdict. For #182070, canonical reduction #68287 and both positive child sources already establish the exact theorem.
 
 ## Staged single-file proof and independent wave checks
 

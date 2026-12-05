@@ -1,0 +1,837 @@
+{
+  "source_inspection_utc": "2026-12-05T04:07:18.876174+00:00",
+  "canonical_main_at_snapshot": "ff5a561e8b130401db88a97fc717c2f27d228007",
+  "merger_state_commit": "44e8cb2215844891251eda1b25200457babc97d8",
+  "upstream_census_run": 47469420624,
+  "upstream_census_artifact": 15911520109,
+  "original_scope": "24 open PRs whose exact submitted head lacked a completed individual proof check (22 without a direct PR check and two whose direct check was skipped).",
+  "scope_count": 24,
+  "single_file_proof_prs": 23,
+  "multi_file_batches": [
+    193849
+  ],
+  "per_head_checks_skipped": [
+    179310,
+    193210
+  ],
+  "original_batch_verdicts": {
+    "accepted": [
+      150826,
+      177886,
+      179310,
+      179759,
+      180582,
+      180684,
+      193210
+    ],
+    "fault_exit_124": [
+      151870,
+      182070
+    ],
+    "no_original_verdict_in_queried_evidence": [
+      121408,
+      124769,
+      124842,
+      128158,
+      136635,
+      150919,
+      181010,
+      181154,
+      181461,
+      181605,
+      181837,
+      181887,
+      181969,
+      182163,
+      193849
+    ]
+  },
+  "workflow_semantics": {
+    "regular_check": "check-proof.yml runs on PR changes to proofs, reductions, and statements. The check job excludes batch and infra titles and can be switched off with OMA_CHECK_PROOF. Each of the two skipped regular jobs belongs to a [batch] PR.",
+    "regular_batch_census": "Official batch-check.yml runs on main and publishes signed-in bv-N shard records; those runs ordinarily have main head SHAs. Their omission from a PR-head check-run response is expected. Recheck.tsv marks recovery eligibility and does not encode the earlier verdict.",
+    "batch_titled_prs": "A [batch] PR is processed by the batch-pr.yml main-branch loop or a maintainer dispatch. The separate signed-in batch-check shard archives contain original accepted verdicts for four batch-titled heads: #177886, #179310, #179759, and #193210. An archive acceptance does not show the PR has landed.",
+    "other_missing_checks": "The API gave no per-head pull-request-triggered run for the other 22. There may be omitted or expired history. No further specific trigger failure is demonstrated by the signed-in responses."
+  },
+  "sources": {
+    "initial_inventory": {
+      "ref": "0be902b9632498b079b921161f903126cd91b6f8",
+      "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/confirmed-open-authored-47473730104.json",
+      "blob": "6872b003edd6fc9d9086dfb46e65336a67d73332"
+    },
+    "census_and_merger_state": {
+      "ref": "d30d7c4f5a4fb7c297096df3d467ce89d0bc4cfa",
+      "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/24-no-check-upstream-census-47476877064.json"
+    },
+    "seven_older_outcomes": {
+      "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/seven-upstream-shard-verdicts-47477129528.json",
+      "ref": "d8356163eda9dacc957a08dd75886d042c287471",
+      "blob": "c07d84fedfec676214e7f0629650189059ca37f2"
+    },
+    "two_more_outcomes": {
+      "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/two-upstream-census-recheck-verdicts-47477447085.json",
+      "ref": "000c80feb3cac89fa084ccf51e0822ba13f4418b",
+      "blob": "c88274138a36e090813d62c8d461954ec8e2a52c"
+    }
+  },
+  "selected_independent_check": {
+    "pr": 121408,
+    "reason": "Oldest of the 24; single untouched full-problem PR with a clean added file, registered statement, no source comments, and no located direct or batch verdict. Original submitted head author reported local tools/oma.sh check."
+  },
+  "pull_requests": [
+    {
+      "number": 121408,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "title": "oeis-a117547",
+      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/oeis-a117547.lean",
+          "original_git_blob": "457ab28600f8b8555ff48af966885ffbe0261775"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-11-29T21:48:20Z",
+      "updated": "2026-11-29T21:48:20Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 124769,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/124769",
+      "title": "Erdos138.erdos_138.variants.upper.R1.H2.R2.H3.R2.H2",
+      "head": "6951acc0cc402cb96e5ebe742519d1e72c6dd051",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos138.erdos_138.variants.upper.R1.H2.R2.H3.R2.H2.lean",
+          "original_git_blob": "24925ca9903a5a4fdb766c027c49c723686ef9b7"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-11-29T23:14:38Z",
+      "updated": "2026-11-29T23:14:38Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "bcensus/routes.tsv"
+      ],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "Exact path routing for the head was found in the current batch census. No original verdict recovered in the inspected evidence.",
+      "pr_comments": []
+    },
+    {
+      "number": 124842,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/124842",
+      "title": "Erdos239.erdos_239.R1.H2",
+      "head": "c62c5e762092739ca04c64f43505e3fce0598b80",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos239.erdos_239.R1.H2.lean",
+          "original_git_blob": "78241944150c575659334f760424bdbbd26fe732"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-11-29T23:17:26Z",
+      "updated": "2026-11-29T23:17:26Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "bcensus/routes.tsv"
+      ],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "Exact path routing for the head was found in the current batch census. No original verdict recovered in the inspected evidence.",
+      "pr_comments": []
+    },
+    {
+      "number": 128158,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/128158",
+      "title": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2",
+      "head": "2d5985d281e8128f41585baf2a51009e97e87922",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.lean",
+          "original_git_blob": "ebf881c662750e61270520850900c85c88a069ae"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-11-30T00:50:46Z",
+      "updated": "2026-11-30T00:50:46Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 136635,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/136635",
+      "title": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H4.R1.H2",
+      "head": "8bc5c7c2d7c5cf4b6a7b89f41a5330808a71b1f6",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H4.R1.H2.lean",
+          "original_git_blob": "aca029ad3814df4ef85ca41162410cba2f00309b"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-11-30T04:21:13Z",
+      "updated": "2026-11-30T10:11:47Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 150826,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/150826",
+      "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1",
+      "head": "9b3b97c4fcc45752629b16c828be3ede58ba639a",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.lean",
+          "original_git_blob": "b3859aa29a01f234397f6d7576638058320092e4"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-11-30T11:16:59Z",
+      "updated": "2026-11-30T11:16:59Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "bcensus/done.tsv",
+        "bcensus/recheck.tsv"
+      ],
+      "original_upstream_verdict": "accepted",
+      "original_upstream_reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "when_original_verdict_recorded": "2026-12-01T23:42:00.000Z",
+      "upstream_batch_artifact_id": 15553371552,
+      "upstream_batch_artifact_sha256": "sha256:f9d28131bb54b0f38c11a020e7d9fe694e18cebe84ed3a51364c02981cb8870d",
+      "upstream_batch_run": 46765412889,
+      "observation": "Kernel accepted this exact submitted head.",
+      "pr_comments": []
+    },
+    {
+      "number": 150919,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/150919",
+      "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2",
+      "head": "3c3c583fc065c22450715902f9f20e806c1af89a",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.lean",
+          "original_git_blob": "f0f647eafe3302f0e4058a8340bbddcaadd8a483"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-11-30T11:19:10Z",
+      "updated": "2026-11-30T11:19:10Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "bcensus/routes.tsv"
+      ],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "Exact path routing for the head was found in the current batch census. No original verdict recovered in the inspected evidence.",
+      "pr_comments": []
+    },
+    {
+      "number": 151870,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/151870",
+      "title": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H3",
+      "head": "184e49c90b78368fc569b52b28ddcac125710aa6",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H3.lean",
+          "original_git_blob": "ae1b5cc645e43a1ef8fa9e3eb3873f6ce217cbe0"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-11-30T11:45:31Z",
+      "updated": "2026-11-30T11:45:31Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "bcensus/done.tsv",
+        "bcensus/recheck.tsv"
+      ],
+      "original_upstream_verdict": "fault",
+      "original_upstream_reason": "checker produced no verdict (exit 124)",
+      "when_original_verdict_recorded": "2026-11-30T13:00:50.000Z",
+      "upstream_batch_artifact_id": 15380378321,
+      "upstream_batch_artifact_sha256": "sha256:125a86d279de9a435ae9b84a8859873a252caef772f75ee55099c05b7ab6a2a1",
+      "upstream_batch_run": 46416853711,
+      "observation": "Original shard marked this exact head fault after exit 124 without a checker verdict. It contains no Lean error or proof diagnostic.",
+      "pr_comments": []
+    },
+    {
+      "number": 177886,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+      "title": "[batch] mo-341854: involution product bases in every admissible dimension",
+      "head": "67a0d8a2ad041598284671e9e815b16821185c24",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/mo-341854.lean",
+          "original_git_blob": "27be221169753ea9af86f3c5033851d19e3ec38a"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T02:55:13Z",
+      "updated": "2026-12-04T06:38:59Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": true,
+      "latest_census_and_checkpoint_sources": [
+        "merger-state/queue.tsv",
+        "bcensus/done.tsv"
+      ],
+      "original_upstream_verdict": "accepted",
+      "original_upstream_reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "when_original_verdict_recorded": "2026-12-04T09:30:07.000Z",
+      "upstream_batch_artifact_id": 15826749113,
+      "upstream_batch_artifact_sha256": "sha256:a2e4b15562e602504f497ce4c736ac18c6509430928e6bdaf8067ff029eb0c5a",
+      "upstream_batch_run": 47299375264,
+      "observation": "Kernel accepted this exact submitted head.",
+      "pr_comments": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/177886#issuecomment-7396258415",
+        "https://github.com/lefttosolve2/open-math-agents/pull/177886#issuecomment-7403646447"
+      ]
+    },
+    {
+      "number": 179310,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
+      "title": "[batch] mo-387302: disprove the logarithmic triangular-solution bound",
+      "head": "093ea227def3252497f8b434ccbda53c6dfd5006",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/mo-387302.lean",
+          "original_git_blob": "b484307e75f0333c0fa455b5521ba1c58a18b105"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T04:34:49Z",
+      "updated": "2026-12-04T03:22:26Z",
+      "per_head_pull_request_workflow_runs": [
+        {
+          "id": 46811731172,
+          "name": "check-proof #179310",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_sha": "093ea227def3252497f8b434ccbda53c6dfd5006",
+          "path": ".github/workflows/check-proof.yml",
+          "run_attempt": 1,
+          "event": "pull_request",
+          "html_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46811731172",
+          "created_at": "2026-12-02T04:42:00Z"
+        }
+      ],
+      "official_batch": true,
+      "latest_census_and_checkpoint_sources": [
+        "merger-state/queue.tsv",
+        "bcensus/done.tsv"
+      ],
+      "original_upstream_verdict": "accepted",
+      "original_upstream_reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "when_original_verdict_recorded": "2026-12-02T05:07:45.000Z",
+      "upstream_batch_artifact_id": 15575431228,
+      "upstream_batch_artifact_sha256": "sha256:d19a15b29ad7cb542c2b54a5e955bad6780d0a3ca28d2c0917fa4cf27f9d0f81",
+      "upstream_batch_run": 46812959272,
+      "observation": "Kernel accepted this exact submitted head.",
+      "pr_comments": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/179310#issuecomment-7399722805",
+        "https://github.com/lefttosolve2/open-math-agents/pull/179310#issuecomment-7400005052"
+      ]
+    },
+    {
+      "number": 179759,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/179759",
+      "title": "[batch] mo-503885: stability of almost idempotent finite-group measures",
+      "head": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/mo-503885.lean",
+          "original_git_blob": "6182ecee0a8841732843a756b59befad1ba12d0e"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T05:05:36Z",
+      "updated": "2026-12-04T00:27:44Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": true,
+      "latest_census_and_checkpoint_sources": [
+        "merger-state/queue.tsv",
+        "bcensus/done.tsv",
+        "bcensus/routes.tsv"
+      ],
+      "original_upstream_verdict": "accepted",
+      "original_upstream_reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "when_original_verdict_recorded": "2026-12-02T06:43:27.000Z",
+      "upstream_batch_artifact_id": 15579162409,
+      "upstream_batch_artifact_sha256": "sha256:00e0c929c27bd95883c9a26fdd23728bea77ae124b8cb55908a082d5d8f691bd",
+      "upstream_batch_run": 46820639501,
+      "observation": "Kernel accepted this exact submitted head.",
+      "pr_comments": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/179759#issuecomment-7396728748",
+        "https://github.com/lefttosolve2/open-math-agents/pull/179759#issuecomment-7396746655"
+      ]
+    },
+    {
+      "number": 180582,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/180582",
+      "title": "OeisA218585.conjecture_4.R1.H2.R1.H1",
+      "head": "b156e3b195eda11a5f7d9091e42e4cf0f6b890d8",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/OeisA218585.conjecture_4.R1.H2.R1.H1.lean",
+          "original_git_blob": "7e823c8c85b53af80e0f3647df9bc116270fbe8d"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T06:01:47Z",
+      "updated": "2026-12-02T06:01:47Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "merger-state/queue.tsv",
+        "bcensus/done.tsv"
+      ],
+      "original_upstream_verdict": "accepted",
+      "original_upstream_reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "when_original_verdict_recorded": "2026-12-02T07:22:47.000Z",
+      "upstream_batch_artifact_id": 15581458543,
+      "upstream_batch_artifact_sha256": "sha256:cdee5694141a7b0864fd068c37f89bcc1acee9b5cde4d7be5887a2ed412b6c02",
+      "upstream_batch_run": 46829342003,
+      "observation": "Kernel accepted this exact submitted head.",
+      "pr_comments": []
+    },
+    {
+      "number": 180684,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/180684",
+      "title": "erdos-634.R1.H2.R1.H1.R1.H3.R1.H1",
+      "head": "20e16204dcf9957632b435b9fd55f072d95430c7",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/erdos-634.R1.H2.R1.H1.R1.H3.R1.H1.lean",
+          "original_git_blob": "dcfbeebd4a0ba2ae0436965195e6f0c25a719f54"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T06:12:15Z",
+      "updated": "2026-12-02T06:12:15Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "merger-state/queue.tsv",
+        "bcensus/done.tsv"
+      ],
+      "original_upstream_verdict": "accepted",
+      "original_upstream_reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "when_original_verdict_recorded": "2026-12-04T10:49:48.000Z",
+      "upstream_batch_artifact_id": 15832054650,
+      "upstream_batch_artifact_sha256": "sha256:e99a5b43d80d4c5c7de43504f3c6d16b19e4d41d1736ea38453b1b834578202a",
+      "upstream_batch_run": 47301658858,
+      "observation": "Kernel accepted this exact submitted head.",
+      "pr_comments": []
+    },
+    {
+      "number": 181010,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/181010",
+      "title": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2",
+      "head": "6ad8bec67a1851873f028da5320976d3f97ea384",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.lean",
+          "original_git_blob": "c424c65f1615c7ff66cdbe517986c1299413941a"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T06:35:31Z",
+      "updated": "2026-12-02T06:35:31Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "bcensus/routes.tsv"
+      ],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "Exact path routing for the head was found in the current batch census. No original verdict recovered in the inspected evidence.",
+      "pr_comments": []
+    },
+    {
+      "number": 181154,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/181154",
+      "title": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2",
+      "head": "3d92ecee31e6789638178d1b91a56f5990f11590",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.lean",
+          "original_git_blob": "b7b6bfac96f97f4727ef706479c28b5769f8499d"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T06:47:03Z",
+      "updated": "2026-12-02T06:47:03Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 181461,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/181461",
+      "title": "BusyBeaver.BB_4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H1.R1.H1",
+      "head": "21b1d6e976fae12b74f00648bc801547f7d5876d",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/BusyBeaver.BB_4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H1.R1.H1.lean",
+          "original_git_blob": "dd185cc9691c97be4c09e206542f18eb81a0cb8d"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T07:07:52Z",
+      "updated": "2026-12-02T07:07:52Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 181605,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/181605",
+      "title": "arxiv-1811.10503.R2.H1",
+      "head": "f1887c163926a5b146e8383765d1f8300ed5c612",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/arxiv-1811.10503.R2.H1.lean",
+          "original_git_blob": "914dab0b2446f0f650b9c424876e7937d2d828b5"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T07:24:51Z",
+      "updated": "2026-12-02T07:24:51Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 181837,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/181837",
+      "title": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H2",
+      "head": "c145532e737879db995742311886ec76c8947b29",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H2.lean",
+          "original_git_blob": "8cd101ff4a6d159284e988a7082ebcb5835de34f"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T07:44:04Z",
+      "updated": "2026-12-02T07:44:04Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 181887,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/181887",
+      "title": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H1.R1.H4",
+      "head": "6def53f74be215fce4bf555010aed2f5cded563d",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H1.R1.H4.lean",
+          "original_git_blob": "6877ff48201d8aa76385eb67ef2a861c67f6e022"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T07:49:53Z",
+      "updated": "2026-12-02T07:49:53Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "bcensus/routes.tsv"
+      ],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "Exact path routing for the head was found in the current batch census. No original verdict recovered in the inspected evidence.",
+      "pr_comments": []
+    },
+    {
+      "number": 181969,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/181969",
+      "title": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2",
+      "head": "bff566883a9f857ce67f7045e3ec4c2e9ef1bab0",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.lean",
+          "original_git_blob": "e3f6ef3868242150962a2146d284e4574f390438"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T07:58:18Z",
+      "updated": "2026-12-02T07:58:18Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 182070,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/182070",
+      "title": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3",
+      "head": "0463276ce2c0c68ffdd5c40ea12a4e678d6cfbf4",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.lean",
+          "original_git_blob": "c800eca3a60bb1f51361c2bb3148dd54897dc306"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T08:07:15Z",
+      "updated": "2026-12-02T08:07:15Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [
+        "merger-state/queue.tsv",
+        "bcensus/done.tsv"
+      ],
+      "original_upstream_verdict": "fault",
+      "original_upstream_reason": "checker produced no verdict (exit 124)",
+      "when_original_verdict_recorded": "2026-12-02T10:36:16.000Z",
+      "upstream_batch_artifact_id": 15593794965,
+      "upstream_batch_artifact_sha256": "sha256:1cc8b919279f8b0b8e5232913a0269736cc822cb2f73122ee0939a9d23da1e83",
+      "upstream_batch_run": 46855074762,
+      "observation": "Original shard marked this exact head fault after exit 124 without a checker verdict. It contains no Lean error or proof diagnostic.",
+      "pr_comments": []
+    },
+    {
+      "number": 182163,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/182163",
+      "title": "Green14.W_3_16.R2.H2.R1.H2",
+      "head": "cc6a24f4505980d05159d629c4538b5081101dbf",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/Green14.W_3_16.R2.H2.R1.H2.lean",
+          "original_git_blob": "e3bbc5a8fdb2902b6276ddcb3a33b98d1ca6f497"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-02T08:17:45Z",
+      "updated": "2026-12-02T08:17:45Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": false,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    },
+    {
+      "number": 193210,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/193210",
+      "title": "[batch] Prove full MO489584 coin-system characterization",
+      "head": "ac8742eb708f67f8e05ff58bf0fbba3fb0b9f9c8",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "proofs/mo-489584.lean",
+          "original_git_blob": "626a2f95e832ec5415e23dc886b2709c1a22da69"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-04T18:52:36Z",
+      "updated": "2026-12-04T19:01:22Z",
+      "per_head_pull_request_workflow_runs": [
+        {
+          "id": 47403087977,
+          "name": "check-proof #193210",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_sha": "ac8742eb708f67f8e05ff58bf0fbba3fb0b9f9c8",
+          "path": ".github/workflows/check-proof.yml",
+          "run_attempt": 1,
+          "event": "pull_request",
+          "html_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47403087977",
+          "created_at": "2026-12-04T18:56:51Z"
+        }
+      ],
+      "official_batch": true,
+      "latest_census_and_checkpoint_sources": [
+        "merger-state/queue.tsv",
+        "bcensus/done.tsv"
+      ],
+      "original_upstream_verdict": "accepted",
+      "original_upstream_reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "when_original_verdict_recorded": "2026-12-04T19:46:35.000Z",
+      "upstream_batch_artifact_id": 15883155077,
+      "upstream_batch_artifact_sha256": "sha256:32b710ed5860ab94614ef4f4ff75b7041401ddfaa9e94f31dbbbf0b42f3f2162",
+      "upstream_batch_run": 47393128631,
+      "observation": "Kernel accepted this exact submitted head.",
+      "pr_comments": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/193210#issuecomment-7421273638"
+      ]
+    },
+    {
+      "number": 193849,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/193849",
+      "title": "[batch] Green14 gap-112: three reductions and six checked case proofs",
+      "head": "ac86dce4f670f18b9f4a55f6dbfcc26faba89ad3",
+      "file_count": 9,
+      "files": [
+        {
+          "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.lean",
+          "original_git_blob": "61a2a2bd0d09e660d3cc410d5318a424ba76abd2"
+        },
+        {
+          "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.lean",
+          "original_git_blob": "911e77b3fe0874116568f3636ffa4df2e5c55767"
+        },
+        {
+          "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H3.lean",
+          "original_git_blob": "ff92da7d23f8153ce926ae314015119d0479b79b"
+        },
+        {
+          "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H4.lean",
+          "original_git_blob": "26f9fc24384a1b06d3dedf179185a96f72bf6381"
+        },
+        {
+          "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H1.lean",
+          "original_git_blob": "d43bf4259d5c15ccbb817310f6a1bfdd064b74d8"
+        },
+        {
+          "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H3.lean",
+          "original_git_blob": "45003b1b428d1760d2d0d2221f2320a6e51df6a1"
+        },
+        {
+          "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.lean",
+          "original_git_blob": "a9b6c0c59d1f2f2630bda5501fdbe27cd98548b0"
+        },
+        {
+          "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.lean",
+          "original_git_blob": "8f9bcc3716455bc337fb21f41e2ccaf2242d9750"
+        },
+        {
+          "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean",
+          "original_git_blob": "5810af56b3e9baeab086f1a0c40ecf54d776c44c"
+        }
+      ],
+      "submitted_by": "tharunekam",
+      "opened": "2026-12-04T21:32:09Z",
+      "updated": "2026-12-04T21:32:09Z",
+      "per_head_pull_request_workflow_runs": [],
+      "official_batch": true,
+      "latest_census_and_checkpoint_sources": [],
+      "original_upstream_verdict": null,
+      "original_upstream_reason": null,
+      "when_original_verdict_recorded": null,
+      "upstream_batch_artifact_id": null,
+      "upstream_batch_artifact_sha256": null,
+      "upstream_batch_run": null,
+      "observation": "No per-head verdict, census answer, or merger-queue answer found in the inspected samples.",
+      "pr_comments": []
+    }
+  ]
+}
