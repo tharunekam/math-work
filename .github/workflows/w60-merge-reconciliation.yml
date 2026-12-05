@@ -1,0 +1,24 @@
+name: Reconcile w60 accepted proof submissions
+on:
+  push:
+    branches: [research/math-fleet/w60]
+    paths:
+      - '.github/workflows/w60-merge-reconciliation.yml'
+      - 'cleanup/submitted-pr-queue-20261205/track_merges.py'
+permissions:
+  contents: write
+concurrency:
+  group: w60-canonical-merge-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: cleanup/submitted-pr-queue-20261205
+      - name: Record only newly confirmed upstream merges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u cleanup/submitted-pr-queue-20261205/track_merges.py
