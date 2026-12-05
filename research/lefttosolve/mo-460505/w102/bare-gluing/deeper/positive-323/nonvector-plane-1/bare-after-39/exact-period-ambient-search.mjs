@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {prepare} from './screen-bare-p1.mjs';
+import {makeAmbientProbe} from './ambient-witness-cache.mjs';
 import {findAmbientObstruction} from './ambient-generation.mjs';
 import {closeWithFullPlanes} from './propagate-full-plane-intersections.mjs';
 export function periodExactSearch(A,initial,model,mask,knownPlane,opts){
@@ -63,6 +64,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  if(!m||!out||!Number.isSafeInteger(budget)||budget<1)throw Error('Expected CENSUS PERIOD NODE_BUDGET OUTPUT [PRIOR]');
  const mask=Buffer.from(c.absolute);for(const d of [148,1266,1297]){const k=d*2187+1834;mask[k>>3]|=1<<(k&7);}
  const previous=prior?JSON.parse(readFileSync(prior)):null;if(previous&&previous.period!==m.period)throw Error('Wrong prior period');
- const z=periodExactSearch(c.A,c.initial,m,mask,c.fragments[0][1],{quick:findAmbientObstruction,full:process.env.FULL_GLUING==='1'?closeWithFullPlanes:null,previous,budget});writeFileSync(out,JSON.stringify(z)+'\n');
+ const seeds=(previous?.nodes||[]).filter(r=>r[1]==='EXCLUDED'&&r[2][0]==='ambient-hull').map(r=>r[2][1].seed);
+ const quick=makeAmbientProbe(findAmbientObstruction,seeds);
+ const z=periodExactSearch(c.A,c.initial,m,mask,c.fragments[0][1],{quick,full:process.env.FULL_GLUING==='1'?closeWithFullPlanes:null,previous,budget});writeFileSync(out,JSON.stringify(z)+'\n');
  console.log(JSON.stringify({period:m.period,nodes:z.nodes.length,pending:z.pending.length,open:z.open.length,status:z.status}));
 }
