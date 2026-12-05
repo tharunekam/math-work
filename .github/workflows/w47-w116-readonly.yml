@@ -1,0 +1,43 @@
+name: W116 read-only publication audit
+on:
+  push:
+    branches: [verification/w47-w116-readonly-20261205]
+    paths:
+      - verification/w47-w116-audit/check.py
+      - .github/workflows/w47-w116-readonly.yml
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  verify:
+    name: W116 ${{ matrix.method }} priority
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [publisher, native]
+    steps:
+      - name: Check out the pinned audit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Check the released proof against open filings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
+          GIT_TERMINAL_PROMPT: "0"
+        run: python3 verification/w47-w116-audit/check.py "${{ matrix.method }}"
+      - name: Preserve the observed file maps and release checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-${{ matrix.method }}-priority-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          path: |
+            w116-audit-results/*.json
+            w116-audit-results/*.jsonl
+            w116-audit-results/*.json.gz
