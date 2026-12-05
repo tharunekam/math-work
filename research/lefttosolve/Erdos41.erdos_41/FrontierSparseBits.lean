@@ -34,8 +34,9 @@ theorem at_bit (p : Nat → Bool) (k m i : Nat) (yes : all p k m=true) (bit : m.
 theorem of_bits (p : Nat → Bool) (k m : Nat) (bound : m<2^k)
     (ok : ∀i,m.testBit i=true → p i=true) : all p k m=true := by
   induction k generalizing m with
-  | zero => have z : m=0 := by simpa only [Nat.pow_zero,Nat.lt_one_iff] using bound
-            simp [all,z]
+  | zero =>
+    have z : m=0 := by simpa only [Nat.pow_zero,Nat.lt_one_iff] using bound
+    simp [all,z]
   | succ k ih =>
     by_cases z : m=0
     · simp [all,z]
@@ -49,45 +50,6 @@ theorem of_bits (p : Nat → Bool) (k m : Nat) (bound : m<2^k)
       rw [Nat.testBit_mod_two_pow] at hi
       exact ok _ (Bool.and_eq_true_iff.mp hi).2
 
-/-- Converse to FrontierSearch.at_bit for masks that fit the binary tree. -/
-theorem binary (p : Nat → Bool) (d lo m : Nat)
-    (bounded : ∀i,2^d≤i → m.testBit i=false) (ok : ∀i,m.testBit i=true → p (lo+i)=true) :
-    allBits p d lo m=true := by
-  induction d generalizing lo m with
-  | zero =>
-    by_cases z : m=0
-    · simp [allBits,z]
-    · have mark : m.testBit 0=true := by
-        cases h : m.testBit 0 with
-        | true => rfl
-        | false =>
-          exfalso; apply z
-          apply Nat.eq_of_testBit_eq
-          intro i
-          by_cases eq : i=0
-          · subst i; simpa only [Nat.zero_testBit] using h
-          · simpa only [Nat.zero_testBit] using bounded i (by simp only [Nat.pow_zero]; omega)
-      simpa only [allBits,if_neg z,Nat.add_zero] using ok 0 mark
-  | succ d ih =>
-    by_cases z : m=0
-    · simp [allBits,z]
-    · rw [allBits,if_neg z]
-      let h := 2^d
-      apply Bool.and_eq_true_iff.mpr
-      constructor
-      · apply ih
-        · intro i ge; simp [Nat.testBit_mod_two_pow,show ¬i<2^d by omega]
-        · intro i hit; rw [Nat.testBit_mod_two_pow] at hit
-          exact ok i (Bool.and_eq_true_iff.mp hit).2
-      · apply ih
-        · intro i ge
-          rw [Nat.testBit_shiftRight]
-          apply bounded
-          rw [Nat.pow_succ]; omega
-        · intro i hit; rw [Nat.testBit_shiftRight] at hit
-          simpa only [Nat.add_assoc] using ok (2^d+i) hit
-
 end Erdos41.FrontierSparseBits
 #print axioms Erdos41.FrontierSparseBits.at_bit
 #print axioms Erdos41.FrontierSparseBits.of_bits
-#print axioms Erdos41.FrontierSparseBits.binary

@@ -2,6 +2,7 @@ module
 prelude
 public import FrontierSparseBits
 public import FrontierCachedSearch
+public import FrontierDecision
 
 @[expose] public section
 namespace Erdos41.FrontierSparseCached
@@ -37,13 +38,15 @@ theorem sound (ceiling : Nat) (d : Nat → Nat) (k depth : Nat) (row : List Nat)
       else FrontierCandidates.empty d k (depth+1) (x::row)
     change FrontierSparseBits.all test (cap+1) options=true at yes
     rw [FrontierCachedSearch.empty]
-    apply FrontierSparseBits.binary
-    · intro i high
-      have top : cap<2^(cap.log2+1) := Nat.lt_log2_self
-      change 2^(cap.log2+1)≤i at high
-      change (available (fun _ => one) cap row).testBit i=false
-      simp [available,show ¬i<cap+1 by omega]
-    · intro i mark
+    apply FrontierDecision.all_bits
+    · let a := 2^(cap+1)-1
+      have pos_ := Nat.two_pow_pos (cap+1)
+      have lim : a<2^(cap+1) := by dsimp [a]; omega
+      have cb := Nat.lt_log2_self (n:=cap)
+      change available (fun _ => one) cap row<2^(2^(cap.log2+1))
+      apply Nat.lt_of_lt_of_le (Nat.xor_lt_two_pow lim (Nat.lt_of_le_of_lt Nat.and_le_left lim))
+      exact Nat.pow_le_pow_right (by decide) (by omega)
+    · intro i _ mark
       change options.testBit i=true at mark
       have paid := FrontierSparseBits.at_bit test (cap+1) options i yes mark
       change (two.testBit (2*(0+i)) || _) = true
