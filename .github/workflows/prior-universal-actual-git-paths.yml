@@ -1,0 +1,30 @@
+name: Read actual open-head proof trees for released MO460505
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/prior-universal-actual-git-paths.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/audits/20261205T0530Z-mo-460505/universal_upstream_tree_census.py
+            /research/math-fleet/audits/20261205T0530Z-mo-460505/authenticated-source-heads.json
+          persist-credentials: false
+      - env:
+          SHARD: ${{ matrix.shard }}
+        run: python3 research/math-fleet/audits/20261205T0530Z-mo-460505/universal_upstream_tree_census.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: all-actual-open-source-paths-${{ matrix.shard }}
+          path: universal-real-heads-*.json
