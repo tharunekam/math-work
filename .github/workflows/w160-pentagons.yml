@@ -1,0 +1,106 @@
+name: Verify full-dimensional pentagon regions for the Vega16 sparse-half problem
+
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - research/math-fleet/workers/w160/vega16/pentagons/**
+      - research/math-fleet/workers/w160/vega16/two_weight/PairedRounding.lean
+      - .github/workflows/w160-pentagons.yml
+
+concurrency:
+  group: w160-pentagon-regions
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  regional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      PROOFS: research/math-fleet/workers/w160/vega16
+    steps:
+      - name: Read the verified installer and regional sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w160/vega16
+            research/lefttosolve/oeis-a271648/checker
+      - name: Record source provenance
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s\n' "$GITHUB_SHA" > result/worker.txt
+          DIR="evidence/$PROOFS/pentagons"
+          sha256sum "$DIR"/*.lean "$DIR"/*.py "$DIR"/*.json >result/source.sha256
+          python3 "$DIR/verify.py" >result/finite-replay.json
+          python3 "$DIR/emit.py" 10 --basis --output Region10Basis.lean
+          python3 "$DIR/emit.py" 10 --output Region10.lean
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Compile simultaneous rounding, interpolation and both concrete regions
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          path=$(pwd)
+          cp "evidence/$PROOFS/W160Mask.lean" "evidence/$PROOFS/two_weight/PairedRounding.lean" "evidence/$PROOFS/nine/Interpolation.lean" "evidence/$PROOFS/pentagons/PairedSimplex.lean" "evidence/$PROOFS/pentagons/PentagonPacket.lean" Region10Basis.lean Region10.lean formal/
+          cd formal
+          export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
+          for file in W160Mask PairedRounding Interpolation PairedSimplex PentagonPacket Region10Basis Region10; do
+            printf 'lake env lean -o %s.olean %s.lean\n' "$file" "$file" >>"$path/result/commands.txt"
+            rc=0
+            lake env lean -o "$file.olean" "$file.lean" >"$path/result/$file.stdout" 2>"$path/result/$file.stderr" || rc=$?
+            echo "$rc" >"$path/result/$file.exit"
+            cat "$path/result/$file.stdout" "$path/result/$file.stderr"
+            test "$rc" = 0
+            if grep -Ei 'sorryAx|declaration uses .sorry.|error:' "$path/result/$file.stdout" "$path/result/$file.stderr"; then exit 1; fi
+          done
+          python3 - "$path" <<'PY'
+          import re,sys
+          from pathlib import Path
+          for name in ("Region10Basis","Region10"):
+              s=(Path(sys.argv[1])/"result"/(name+".stdout")).read_text()
+              m=re.search(r"region' depends on axioms:\s*\[([^\]]*)\]",s,re.S)
+              assert m and set(x.strip() for x in m.group(1).split(",")) <= {"propext","Classical.choice","Quot.sound"},s
+          PY
+      - name: Upload the exact check and command output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w160-pentagon-regions-and-kernel
+          path: |
+            result
+            Region10Basis.lean
+            Region10.lean
+          if-no-files-found: error
