@@ -106,4 +106,54 @@ theorem unique_grade {p s d e a b c f : ℕ} (prime : p.Prime) (sp : 0 < s)
     a c (by simpa only [Nat.mul_assoc] using eqn)
   exact ⟨ha, strip_power sp sd se b f rest⟩
 
+/-- All scaled copies in a finite or countable system of Sidon tags form one
+Sidon set if pair sums fit inside a place and the source omits both moduli
+from its positive differences. The tags may encode any distinct exponents. -/
+theorem scaled_tagged (I B : Set ℕ) (a b : ℕ → ℕ) {p s L : ℕ}
+    (prime : p.Prime) (sp : 0 < s) (ps : ¬p ∣ s) (hL : 0 < L)
+    (tags : IsSidon I) (sid : IsSidon B)
+    (coordinates : ∀ i ∈ I, ∀ j ∈ I, a i = a j → b i = b j → i = j)
+    (primitive : ∀ x ∈ B, ∀ y ∈ B, x<y → (¬p ∣ y-x) ∧ (¬s ∣ y-x))
+    (small : ∀ i ∈ I, ∀ j ∈ I, ∀ x ∈ B, ∀ y ∈ B,
+      (p^(a i)*s^(b i))*x + (p^(a j)*s^(b j))*y < L) :
+    IsSidon {n : ℕ | ∃ i ∈ I, ∃ x ∈ B, n=i*L+(p^(a i)*s^(b i))*x} := by
+  let q (i : ℕ) := p^(a i)*s^(b i)
+  let row (i : ℕ) := (fun x => q i*x) '' B
+  have pos (i : ℕ) : 0 < q i := Nat.mul_pos (pow_pos prime.pos _) (pow_pos sp _)
+  have inside (i : ℕ) (_hi : i ∈ I) : IsSidon (row i) := by
+    rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩ _ ⟨u,hu,rfl⟩ _ ⟨v,hv,rfl⟩ eqn
+    have scale : q i*(x+u)=q i*(y+v) := by simpa only [Nat.mul_add] using eqn
+    rcases sid x hx y hy u hu v hv (Nat.eq_of_mul_eq_mul_left (pos i) scale) with h | h
+    · exact Or.inl ⟨congrArg (q i * ·) h.1, congrArg (q i * ·) h.2⟩
+    · exact Or.inr ⟨congrArg (q i * ·) h.1, congrArg (q i * ·) h.2⟩
+  have fits : ∀ i ∈ I, ∀ j ∈ I, ∀ x ∈ row i, ∀ y ∈ row j, x+y<L := by
+    rintro i hi j hj _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩
+    exact small i hi j hj x hx y hy
+  have sameBlock {i j x y u v : ℕ} (hi : i ∈ I) (hj : j ∈ I)
+      (hx : x ∈ B) (hy : y ∈ B) (hu : u ∈ B) (hv : v ∈ B) (xy : x<y)
+      (eqn : q i*x+q j*u=q i*y+q j*v) : i=j := by
+    have ordered := Nat.mul_lt_mul_of_pos_left xy (pos i)
+    have vu : v<u := by
+      by_contra! h
+      have hmul := Nat.mul_le_mul_left (q j) h
+      omega
+    have gap : q i*(y-x)=q j*(u-v) := by
+      simp only [Nat.mul_sub_left_distrib]
+      omega
+    obtain ⟨pd,sd⟩ := primitive x hx y hy xy
+    obtain ⟨pe,se⟩ := primitive v hv u hu vu
+    obtain ⟨ha,hb,_⟩ := unique_grade prime sp ps pd pe sd se gap
+    exact coordinates i hi j hj ha hb
+  have cross : ∀ i ∈ I, ∀ j ∈ I, i≠j → ∀ x ∈ row i, ∀ y ∈ row i,
+      ∀ u ∈ row j, ∀ v ∈ row j, x+u=y+v → x=y ∧ u=v := by
+    rintro i hi j hj neq _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩ _ ⟨u,hu,rfl⟩ _ ⟨v,hv,rfl⟩ eqn
+    rcases lt_trichotomy x y with xy | xy | yx
+    · exact (neq (sameBlock hi hj hx hy hu hv xy eqn)).elim
+    · subst y
+      exact ⟨rfl,Nat.add_left_cancel eqn⟩
+    · exact (neq (sameBlock hi hj hy hx hv hu yx eqn.symm)).elim
+  apply Set.IsSidon.subset (tagged_sidon I row hL tags inside fits cross)
+  rintro _ ⟨i,hi,x,hx,rfl⟩
+  exact ⟨i,hi,q i*x,⟨x,hx,rfl⟩,rfl⟩
+
 end W96MatchedBlocks

@@ -2,7 +2,8 @@
 
 For three disjoint length-`H` arithmetic progressions, let the statistic be
 `(m₁²+m₂²+m₃²)/H`, where `mᵢ` is the number of marks of one Sidon set
-in the i-th progression. At `H=p²`, three steps `1,p−1,p` simultaneously
+in the i-th progression. All maximum-stride exponents θ below are nonnegative.
+At `H=p²`, three steps `1,p−1,p` simultaneously
 attain the limiting value 3. One infinite Sidon set realizes these peaks
 and can begin with any prescribed finite Sidon prefix.
 
@@ -108,9 +109,22 @@ so the construction continues with no deletions. If a finite old
 Sidon prefix F is prescribed, omit the q for which qD meets the
 positive differences of F. Disjointness of the qD shows that at most
 binom(|F|,2) strides can be omitted. The invariant and construction
-then apply to all the other strides. In contrast to the varying-prime
+then apply to all the other strides. These exclusions are necessary for
+complete copies lying above max(F): a shared old and internal gap would
+have two physically distinct pairs of endpoints. Thus the admissible list
+of complete dilates beyond that prefix is exact. In contrast to the varying-prime
 large-window result, this statement keeps the prime fixed and preserves
 every label of each included block.
+
+The finite collection of rulers, after each first mark is translated to
+zero, is a difference triangle set. Regular difference triangle systems
+and recursive constructions are established subjects. The additional
+constraints here are the specified homothetic copies, their small strides
+relative to the window length, and preservation inside one infinite Sidon
+set. Ding obtains residue-class moments for a dense finite ruler in a
+single ambient interval. The source checks identify related results and
+do not establish priority for the precise family statement. [Difference
+triangle systems](https://doi.org/10.1137/S0895480103436761) · [Ding](https://arxiv.org/abs/2606.15041)
 
 ## Critical coefficients for two windows
 
@@ -134,6 +148,7 @@ scale. It also checks all 527,770 scaled positive differences through grade
 three at those primes. For each fixed p=3,5,7,11 it constructs ten whole
 copies, verifies the global sum uniqueness after every stage and enforces
 that all cross differences avoid the entire infinite semigroup of forbidden
-internal differences. The Lean draft W96MatchedBlocks proves the incidence
-bound, the tag criterion and unique semigroup exponents. Its pinned checker
-receipt and a formal end-to-end proof of these family results are pending.
+internal differences. The Lean draft W96MatchedBlocks states the incidence bound, the tag criterion,
+uniqueness of the semigroup exponents and the resulting Sidon property of
+the union of scaled tagged copies. These four statements await pinned
+kernel verification. The infinite family assertions above have a paper proof.
