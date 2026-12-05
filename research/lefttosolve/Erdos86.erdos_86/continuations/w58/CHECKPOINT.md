@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## Verified direct handoff, December 5 at 21:40 UTC
+
+The incoming worker independently reviewed the two-shore thinning argument. Six Lean jobs remained queued at the last status read. Exact source hashes, job IDs, the live official generation-six lease, the rechecked offline planner, and the substantive next obstruction are in `receipts/20261205T2140Z-successor.json`. The autonomous recovery remains enabled. Acquire this explicit handoff by an expected-head change with a fresh token. The unrestricted root is still open.
+
 ## Per-edge rigidity for the six-face obstruction
 
 The hereditary clique argument places many marked conflict cliques through almost every low-detour vacancy. If a hypothetical super-half maximizing sequence avoids the negative cycles on four-faces instead, its two-edge faces disappear and the row-site orientation inequality forces positive variance of the fraction of empty squares at a missing edge. See `empty_detour_orientation.md` and its replay, with the per-edge corollary in `fixed_negative_cycle_obstruction.md`. The independently reviewed two-shore proof and newest unverified Lean module are preserved separately.
