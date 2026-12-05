@@ -55,7 +55,7 @@ receipt = dict(source_commit=os.environ['GITHUB_SHA'], workflow_run_id=os.enviro
     lean=version, lean_binary_sha256=origin['lean_binary_sha256'],
     formal_conjectures_pin=origin['formal_conjectures_pin'], mathlib_pin=origin['mathlib_pin'],
     dependency_receipt=pins, steps=[], passed=False)
-modules = ['CheckpointPowerCertificate', 'PrimeRow29989', 'PrimeRow315589', 'SortedSidonCertificate', 'SortedSidonExamples', 'RowSidonCertificate', 'FiniteSidonSources', 'FiniteSidonFamily', 'StressGuard']
+modules = ['CheckpointPowerCertificate', 'PrimeRow29989', 'PrimeRow315589', 'SortedSidonCertificate', 'SortedSidonExamples', 'RowSidonCertificate', 'FiniteSidonSources', 'SidonCropBounds', 'FiniteSidonCrop006to013', 'FiniteSidonCrop014to021', 'FiniteSidonCrop022to029', 'FiniteSidonCrop030to037', 'FiniteSidonCrop038to045', 'FiniteSidonCrop046to053', 'FiniteSidonCrop054to061', 'FiniteSidonCrop062to069', 'FiniteSidonCrop070to077', 'FiniteSidonCrop078to085', 'FiniteSidonCrop086to093', 'FiniteSidonCrop094to101', 'FiniteSidonCrop102to109', 'FiniteSidonCrop110to117', 'FiniteSidonCrop118to125', 'FiniteSidonCrop126to133', 'FiniteSidonCrop134to141', 'FiniteSidonCrop142to149', 'FiniteSidonCrop150to157', 'FiniteSidonCrop158to165', 'FiniteSidonCrop166to173', 'FiniteSidonCrop174to181', 'FiniteSidonCrop182to189', 'FiniteSidonCrop190to197', 'FiniteSidonCrop198to199', 'FiniteSidonFamily', 'StressGuard']
 for module in modules:
     src = source_dir / (module + '.lean')
     body = src.read_bytes()
@@ -89,7 +89,9 @@ received = set(free) | {name for name,_ in reports}
 receipt.update(expected=sorted(expected), missing=sorted(expected-received), axiom_free=free,
     unexpected=sorted({a.strip() for _,xs in reports for a in xs.split(',')}-permitted),
     axiom_reports=reports)
-receipt['passed'] = (len(expected)==20 and received==expected and not receipt['unexpected']
+receipt['passed'] = (len(expected)==253 and received==expected and not receipt['unexpected']
+    and all(re.fullmatch(r"'[^']+' (?:depends on axioms: \[[^\]]*\]|does not depend on any axioms)", line)
+            for line in guard_log.splitlines() if line.strip())
     and all(s['exit_code']==0 for s in receipt['steps'])
     and all((results/s['log']).stat().st_size==0 for s in receipt['steps'] if s['module']!='StressGuard'))
 (results / 'STRESS_KERNEL_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')

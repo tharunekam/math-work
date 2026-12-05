@@ -29,41 +29,36 @@ def source_module():
     return "".join(lines)
 
 
-def family_module():
-    lines = [
-        "import FiniteSidonSources\nimport Mathlib.Data.Nat.Sqrt\nimport Mathlib.Tactic.IntervalCases\n\n",
-        "namespace W91.FiniteSidonFamily\n\nopen W91.RowSidonCertificate W91.FiniteSidonSources\n\n",
-        OPTIONS,
-        "def sizeBound (m : ℕ) : Prop :=\n",
-        "  m ≤ (Finset.Icc 1 ((m-1)^2-5) : Finset ℕ).maxSidonSubsetCard\n\n",
-        "def crop (source : List ℕ) (start count offset : ℕ) : List ℕ :=\n",
-        "  ((source.drop start).take count).map (· - offset)\n\n",
-    ]
+def family_modules():
     expected = list(range(6, 200))
     if [row["m"] for row in CROPS] != expected:
         raise ValueError("missing or repeated size")
-    for row in CROPS:
-        m, name, i, offset = (row[k] for k in ("m", "source", "start_index", "translation_offset"))
-        marks = [a-offset for a in SOURCES[name][i:i+m]]
-        bound = (m-1)**2-5
-        if len(marks) != m or marks[0] != 1 or marks[-1] != row["width"] or marks[-1] > bound:
-            raise ValueError(f"invalid crop of size {m}")
-        lines += [
-            f"private def marks{m} : List ℕ := crop source{name} {i} {m} {offset}\n\n",
-            f"theorem size{m} : sizeBound {m} :=\n",
-            f"  interval_of_sidon marks{m} {bound} (by decide +kernel) (by decide +kernel)\n",
-            f"    (sidon_of_translated_sublist (xs := marks{m}) {offset} source{name}_sidon (by decide +kernel))\n\n",
-        ]
-    blocks = [expected[i:i+16] for i in range(0, len(expected), 16)]
-    for block in blocks:
-        lo, hi = block[0], block[-1]
-        lines += [
-            f"private theorem block{lo}_{hi} (m : ℕ) (hl : {lo} ≤ m) (hh : m ≤ {hi}) : sizeBound m := by\n",
-            "  interval_cases m\n",
-        ]
-        for m in block:
-            lines.append(f"  · exact size{m}\n")
-        lines.append("\n")
+    outputs = {}
+    groups = [CROPS[i:i+8] for i in range(0, len(CROPS), 8)]
+    ns = "namespace W91.FiniteSidonFamily\n\n"
+    end = "\nend W91.FiniteSidonFamily\n"
+    intervals = []
+    for group in groups:
+        lo, hi = group[0]["m"], group[-1]["m"]
+        name = f"FiniteSidonCrop{lo:03d}to{hi:03d}"
+        intervals.append((lo, hi, name))
+        lines = ["import SidonCropBounds\nimport Mathlib.Tactic.IntervalCases\n\n",
+                 ns, "open W91.FiniteSidonSources\n\n", OPTIONS]
+        for row in group:
+            m, source, start, offset = (row[k] for k in ("m", "source", "start_index", "translation_offset"))
+            marks = [a-offset for a in SOURCES[source][start:start+m]]
+            if len(marks) != m or marks != sorted(set(marks)) or marks[0] != 1 or marks[-1] != row["width"] or marks[-1] > (m-1)**2-5:
+                raise ValueError(f"invalid crop of size {m}")
+            lines.extend([f"theorem size{m} : sizeBound {m} :=\n",
+                          f"  size_of_crop source{source} {m} {start} {offset} source{source}_sidon\n",
+                          "    (by rfl) (by decide +kernel)\n\n"])
+        lines.extend([f"theorem block{lo}_{hi} (m : ℕ) (hl : {lo} ≤ m) (hh : m ≤ {hi}) : sizeBound m := by\n",
+                      "  interval_cases m\n"])
+        lines.extend(f"  · exact size{row['m']}\n" for row in group)
+        outputs[name] = "".join(lines) + end
+    lines = [f"import {name}\n" for lo, hi, name in intervals]
+    lines.extend(["import Mathlib.Data.Nat.Sqrt\n\n", ns, OPTIONS])
+    blocks = [list(range(lo, hi+1)) for lo, hi, name in intervals]
     lines += [
         "/-- Each of the 194 sizes has a certified integer Sidon ruler at the indicated endpoint. -/\n",
         "theorem all_sizes (m : ℕ) (hl : 6 ≤ m) (hh : m ≤ 199) :\n",
@@ -92,9 +87,11 @@ def family_module():
         "  exact (all_sizes ((N+5).sqrt+1) (by omega) (by omega)).trans (maxSidon_Icc_mono hfit)\n\n",
         "end W91.FiniteSidonFamily\n",
     ]
-    return "".join(lines)
+    outputs["FiniteSidonFamily"] = "".join(lines)
+    return outputs
 
 
 if __name__ == "__main__":
     (HERE / "FiniteSidonSources.lean").write_text(source_module())
-    (HERE / "FiniteSidonFamily.lean").write_text(family_module())
+    for module, content in family_modules().items():
+        (HERE / (module + ".lean")).write_text(content)
