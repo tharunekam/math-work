@@ -92,7 +92,10 @@ def main():
     run(["lake", "build", "W64Research"], FORMAL)
     audit = FORMAL / "W64DependencyAudit.lean"
     imports = ["Lean.Elab.Command", "Lean.Util.CollectAxioms", *modules]
-    audit.write_text("".join(f"import {m}\n" for m in imports)
+    official_source = FORMAL / "FormalConjectures" / "ErdosProblems" / "19.lean"
+    header = official_source.read_text().split("-/", 1)[0] + "-/\n"
+    audit.write_text(header + "".join(f"import {m}\n" for m in imports)
+                     + "\n/-!\nTransitive dependency audit for the Erdős 19 research declarations.\n-/\n"
                      + AUDIT.replace("MODULE_NAMES", json.dumps(modules, ensure_ascii=False)))
     run(["lake", "env", "lean", "-DwarningAsError=true", audit.name], FORMAL)
 
