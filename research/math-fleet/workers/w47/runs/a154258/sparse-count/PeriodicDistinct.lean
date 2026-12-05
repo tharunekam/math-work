@@ -59,7 +59,7 @@ theorem aligned_distinct (d k P : ℕ) (R : Finset (ℕ × ℕ × ℕ)) (hd : 0 
   have hdup := Gap.excess_linear A P X (by
     rintro ⟨p,s,t⟩ ha
     obtain ⟨hs,ht,hr⟩ := mem_rectangle.mp (hsub ha)
-    exact ⟨hP _ hr,hs,ht.trans_le hXY⟩)
+    exact ⟨hP (p,s%d,t%d) hr,hs,ht.trans_le hXY⟩)
   have herr : (P+1)*(2*X+2*Y) + (P+1)*X*(16*P+29) =
       (P+1)*(d*k)*(32*P+64) := by dsimp [X,Y]; ring
   change (A.image Gap.total).card ≤ _ ∧ _ ≤ (A.image Gap.total).card + _
