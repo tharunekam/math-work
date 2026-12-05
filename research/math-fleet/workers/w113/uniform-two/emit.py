@@ -31,11 +31,11 @@ match_steps=[]
 for i in range(13):
  match_steps.extend([f'  rcases xs with _ | ⟨v{i}, xs⟩','  · simp at h'])
 match_steps.extend(['  cases xs with','  | nil => rfl','  | cons a xs => simp at h <;> omega'])
-lines=['prelude','import Init.Data.List.Lemmas','import Init.Data.Bool','import Init.Data.Nat.Bitwise.Basic',
+lines=['prelude','import Init.Data.List.Lemmas','import Init.Data.Bool','import Init.Data.Nat.Bitwise.Basic','import Init.Omega',
        '','namespace VegaUniformTwo','set_option maxRecDepth 25000','set_option maxHeartbeats 0','',
        'def adjacencyMasks : List Nat := '+lit(masks),
        'def undirectedEdges : List (Nat × Nat) := '+lit([f'({i},{j})' for i,j in edges]),
-       'def upperEdges := (List.range 13).flatMap fun i =>',
+       'noncomputable def upperEdges := (List.range 13).flatMap fun i =>',
        '  ((List.range 13).filter fun j => decide (i < j) && ((adjacencyMasks[i]?).getD 0).testBit j).map fun j => (i,j)',
        'theorem exact_edge_set : upperEdges = undirectedEdges := rfl',
        'theorem edge_count : undirectedEdges.length = 28 := rfl','',
@@ -91,7 +91,7 @@ lines+=['','theorem all_endpoints_checked : visit safe 13 6 1 [] = true :=', '  
         'theorem minimum_lower (x : List Nat) (length13 : x.length = 13)',
         '    (alphabet : ∀ i ∈ x, i=0 ∨ i=1 ∨ i=2) (six : count 2 x=6) (single : count 1 x=1) :',
         '    12 ≤ graphCost x := by','  rw [← exact_evaluation x length13]','  have h := visit_sound safe x [] alphabet (by simpa [length13,six,single] using all_endpoints_checked)',
-        '  simpa [safe] using h','','def extremizer : List Nat := '+lit(witness),
+        '  exact of_decide_eq_true (by simpa only [List.reverse_nil, List.nil_append, safe] using h)','','def extremizer : List Nat := '+lit(witness),
         'theorem sharp : extremizer.length=13 ∧ (count 2 extremizer=6) ∧ (count 1 extremizer=1) ∧ graphCost extremizer=12 := by decide',
         'theorem extremizer_alphabet : ∀ i ∈ extremizer, i=0 ∨ i=1 ∨ i=2 := by',
         '  have h : extremizer.all (fun i => decide (i=0 ∨ i=1 ∨ i=2)) = true := rfl',

@@ -2,6 +2,7 @@ prelude
 import Init.Data.List.Lemmas
 import Init.Data.Bool
 import Init.Data.Nat.Bitwise.Basic
+import Init.Omega
 
 namespace VegaUniformTwo
 set_option maxRecDepth 25000
@@ -9,7 +10,7 @@ set_option maxHeartbeats 0
 
 def adjacencyMasks : List Nat := [300, 312, 593, 579, 1158, 3139, 4268, 2384, 4739, 3340, 4656, 4768, 3392]
 def undirectedEdges : List (Nat × Nat) := [(0,2), (0,3), (0,5), (0,8), (1,3), (1,4), (1,5), (1,8), (2,4), (2,6), (2,9), (3,6), (3,9), (4,7), (4,10), (5,6), (5,10), (5,11), (6,7), (6,12), (7,8), (7,11), (8,9), (8,12), (9,10), (9,11), (10,12), (11,12)]
-def upperEdges := (List.range 13).flatMap fun i =>
+noncomputable def upperEdges := (List.range 13).flatMap fun i =>
   ((List.range 13).filter fun j => decide (i < j) && ((adjacencyMasks[i]?).getD 0).testBit j).map fun j => (i,j)
 theorem exact_edge_set : upperEdges = undirectedEdges := rfl
 theorem edge_count : undirectedEdges.length = 28 := rfl
@@ -160,7 +161,7 @@ theorem minimum_lower (x : List Nat) (length13 : x.length = 13)
     12 ≤ graphCost x := by
   rw [← exact_evaluation x length13]
   have h := visit_sound safe x [] alphabet (by simpa [length13,six,single] using all_endpoints_checked)
-  simpa [safe] using h
+  exact of_decide_eq_true (by simpa only [List.reverse_nil, List.nil_append, safe] using h)
 
 def extremizer : List Nat := [2, 2, 2, 0, 0, 0, 2, 1, 0, 0, 2, 2, 0]
 theorem sharp : extremizer.length=13 ∧ (count 2 extremizer=6) ∧ (count 1 extremizer=1) ∧ graphCost extremizer=12 := by decide
