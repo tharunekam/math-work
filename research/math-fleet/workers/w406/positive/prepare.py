@@ -41,6 +41,11 @@ def prepare(evidence):
     for name in ("PositiveCheck", "PositiveSelections"):
         path = dev / (name + ".lean")
         path.write_text(patch_positive(path.read_text(), name == "PositiveSelections"))
+    generated = dev / "PositiveGenerated.lean"
+    source = replace_once(generated.read_text(), "      simp [y]", "      simp [y, candidate]")
+    source = replace_once(source, "apply PositiveFast.derive_of_checked (cs :=",
+                          "apply PositiveFast.derive_of_checked (p := p) (cs :=")
+    generated.write_text(source)
     modules = []
     def add(name, *, w406=False, axioms=()):
         namespace = "MathFleet.W406." if w406 else "MathFleet.W114."
