@@ -731,3 +731,75 @@ end A154258.Lifting
 #print axioms A154258.Lifting.square_eq_of_scalar_sum
 #print axioms A154258.Lifting.square_collision_of_dihedral
 #print axioms A154258.Lifting.square_collision_dihedral_iff
+
+namespace A154258.Lifting
+
+/-- Generic two-coordinate fiber bound by slicing in the first coordinate. -/
+theorem pair_fiber_card_le_slice_left {R ι κ : Type*}
+    [AddGroup R] [DecidableEq R]
+    (S : Finset ι) (T : Finset κ) (u : ι → R) (v : κ → R) (bad : R) (m : ℕ)
+    (hm : ∀ z : R, (S.filter (fun i => u i = z)).card ≤ m) :
+    ((S.product T).filter (fun z => u z.1 + v z.2 = bad)).card ≤ m*T.card := by
+  classical
+  let A := (S.product T).filter (fun z => u z.1 + v z.2 = bad)
+  let B : κ → Finset (ι × κ) := fun j =>
+    (S.filter (fun i => u i = bad - v j)).image (fun i => (i,j))
+  change A.card ≤ m*T.card
+  have hsubset : A ⊆ T.biUnion B := by
+    intro z hz
+    have h := Finset.mem_filter.mp hz
+    have hst := Finset.mem_product.mp h.1
+    apply Finset.mem_biUnion.mpr
+    refine ⟨z.2, hst.2, Finset.mem_image.mpr ⟨z.1, Finset.mem_filter.mpr ⟨hst.1, ?_⟩, Prod.eta z⟩⟩
+    exact eq_sub_iff_add_eq.mpr h.2
+  calc
+    A.card ≤ (T.biUnion B).card := Finset.card_le_card hsubset
+    _ ≤ ∑ j ∈ T, (B j).card := Finset.card_biUnion_le
+    _ ≤ ∑ j ∈ T, m := by
+      apply Finset.sum_le_sum
+      intro j _
+      exact Finset.card_image_le.trans (hm (bad-v j))
+    _ = m*T.card := by simp [Nat.mul_comm]
+
+/-- Symmetric slicing in the second coordinate, for a commutative group. -/
+theorem pair_fiber_card_le_slice_right {R ι κ : Type*}
+    [AddCommGroup R] [DecidableEq R]
+    (S : Finset ι) (T : Finset κ) (u : ι → R) (v : κ → R) (bad : R) (m : ℕ)
+    (hm : ∀ z : R, (T.filter (fun j => v j = z)).card ≤ m) :
+    ((S.product T).filter (fun z => u z.1 + v z.2 = bad)).card ≤ m*S.card := by
+  classical
+  let A := (S.product T).filter (fun z => u z.1 + v z.2 = bad)
+  let B : ι → Finset (ι × κ) := fun i =>
+    (T.filter (fun j => v j = bad - u i)).image (fun j => (i,j))
+  change A.card ≤ m*S.card
+  have hsubset : A ⊆ S.biUnion B := by
+    intro z hz
+    have h := Finset.mem_filter.mp hz
+    have hst := Finset.mem_product.mp h.1
+    apply Finset.mem_biUnion.mpr
+    refine ⟨z.1, hst.1, Finset.mem_image.mpr ⟨z.2, Finset.mem_filter.mpr ⟨hst.2, ?_⟩, Prod.eta z⟩⟩
+    exact eq_sub_iff_add_eq.mpr (by simpa [add_comm] using h.2)
+  calc
+    A.card ≤ (S.biUnion B).card := Finset.card_le_card hsubset
+    _ ≤ ∑ i ∈ S, (B i).card := Finset.card_biUnion_le
+    _ ≤ ∑ i ∈ S, m := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact Finset.card_image_le.trans (hm (bad-u i))
+    _ = m*S.card := by simp [Nat.mul_comm]
+
+/-- The exact symmetric bound used for two-coordinate coset lifting. -/
+theorem pair_fiber_card_le_min_slices {R ι κ : Type*}
+    [AddCommGroup R] [DecidableEq R]
+    (S : Finset ι) (T : Finset κ) (u : ι → R) (v : κ → R) (bad : R) (m n : ℕ)
+    (hm : ∀ z : R, (S.filter (fun i => u i = z)).card ≤ m)
+    (hn : ∀ z : R, (T.filter (fun j => v j = z)).card ≤ n) :
+    ((S.product T).filter (fun z => u z.1 + v z.2 = bad)).card ≤ min (m*T.card) (n*S.card) := by
+  exact le_min (pair_fiber_card_le_slice_left S T u v bad m hm)
+    (pair_fiber_card_le_slice_right S T u v bad n hn)
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.pair_fiber_card_le_slice_left
+#print axioms A154258.Lifting.pair_fiber_card_le_slice_right
+#print axioms A154258.Lifting.pair_fiber_card_le_min_slices
