@@ -1,0 +1,24 @@
+# Actual projective descent with twenty-three remaining points at every modulus n≥5
+
+In the true projective quotient of the registered modular group, all consecutive spheres at d≥1 descend whenever the *entire* superlevel U from d onward contains at most 23 elements, for every n≥5. Over the remaining n≥2 the exceptional pairs are (2,1),(3,1),(3,2),(4,1),(4,2),(4,3). On all n≥830 the stronger right boundary inequality |N(U)|≥|F| holds for the selected sphere F, including any unused vertices of the preceding sphere in the final cardinal comparison.
+
+The contour recurrence and proof of its soundness are in twenty-five-point-upper-tail-descent.md. A hypothetical negative right charge has a unique negative component fixed by the marking reflection. Its size must be at least sixteen. At total size through twenty-three it is either the sole component or has a neutral reflected minor of size six and a major of size sixteen or seventeen. At n≥830 every retained right component lifts to the integral projective graph: in a putative failure there are at most 2·23−1=45 right-contour vertices, the cyclic norm and principal parabolic bounds give n>max(45,√(2+α⁴⁵+α⁻⁴⁵)), and the right side is strictly between 829 and 830. This lift criterion and the projected graph argument are detailed in all-level-signed-upper-tail-descent.md.
+
+The new step is an effective calculation over every residue ring, rather than just the characteristic-zero rank obstructions. For a single normalized candidate A, reflection on the translate gA gives ρ(g)=±gK with Kρ(A)=A projectively, where ρ denotes conjugation by diag(1,−1). Compute candidate K from the image of the first member, then check the entire shape. The maximum possible absolute integer discrepancies in choosing the exact shift are listed in the table. For closure under inverse, for each a∈A there is b∈A with adj(ga)=±gb. Each possible assignment is a homogeneous integer linear system in the four coefficients of g, which must have determinant one. Combining one disjunction at a time, retain a canonical row Hermite normal form for each full integer row lattice. Two assignments with the same rational row span can induce different congruences; this computation merges only equal integer row lattices.
+
+If the row rank is four, let s₄ be its largest nonzero Smith invariant factor. Then s₄ times each coordinate of g vanishes modulo n. Since det(g)=1, this forces n to divide s₄. In rank three with a singular rational null vector v, use the quotient of the saturated row lattice by the actual row lattice. Its exponent is s₃. Thus s₃g satisfies every equation from the saturated row lattice. In a unimodular coordinate system with three of the coordinates cut out, s₃g is a scalar multiple of the primitive vector v modulo n. Taking determinants yields n dividing s₃². All Smith factors are computed by gcds of integer minors after exact row elimination. The program tests integer arithmetic for overflow and no other field-specific shortcuts are used.
+
+| Major size | Candidate shapes | Largest excluded modulus from Smith test | Max shift discrepancy |
+|---:|---:|---:|---:|
+|16|8|8|22|
+|17|4|6|16|
+|18|32|10|46|
+|19|10|12|36|
+|20|126|16|87|
+|21|42|16|72|
+|22|544|18|168|
+|23|152|25|143|
+
+No rationally nonsingular branch remains after the finite disjunctions. If two components occur, some pair of inverse points must cross between them, since otherwise the major would already pass the single-component test. Write the shapes gA,hB, normalize an anchor pair ga,hb with h=adj(ga)adj(b) after an immaterial sign choice, and impose the reflection equations separately and all inverse disjunctions jointly. For all 16+6 and 17+6 cases the largest excluded modulus is 16 and the maximum shift discrepancies are 22 and 16. These bounds work over arbitrarily composite levels. The source and its exact reference totals are effective_projective_upper_tail.js at 5027f2a15fe99041228ecea61e2366c7c0248e2f.
+
+For levels 5,…,829, write g,h for the signed and projective sphere sequences, and s_d for the split count at cutoff d. The sign-switch proof gives 0≤s_d≤4 and g_d=2h_d+s_d−s_{d+1}. A signed fall of at least eight therefore implies h_d≤h_{d−1}. If the signed superlevel contains at most 31 points, the projective one has at most 15, which is already covered by the uniform theorem. A projective superlevel of size at most 23 lifts to a signed superlevel of size at most 50. The physically enumerated original sphere polynomials (commit 27769147d7fb329dddb1671e58eda862e7a092c1, signed-sphere-polynomials-2-1024.csv) leave precisely one rank with signed superlevel in 32,…,50 and signed fall below eight. It is n=5, d=6, with signed sizes 20,20 and signed superlevel size 44. Direct double-seed projective BFS gives h₅=h₆=10. The small groups at levels two, three and four give the six stated exceptions. This completes the all-level claim.
