@@ -152,7 +152,7 @@ theorem pad_partition (F : Family) (rev : Bool) (j w r : Nat) :
   by_cases two : x<2
   · simp only [two,not_le.mpr two,and_true,and_false,or_false]
   · simp only [two,Nat.le_of_not_gt two,and_true,and_false,or_false]
-    tauto
+ 
 
 theorem row_fits {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r : Nat) (limit : j+w≤31) :
     LowerBand.FitsRow (encode (BandChart.state (rotatedValid h rev) j w r).now)
@@ -179,7 +179,7 @@ theorem physical_row {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r : Nat
       (encode (BandChart.state (rotatedValid h rev) j w r).now)
       (encode (BandChart.state (rotatedValid h rev) j w r).next)
       (stageAt F rev j w r) (letter h rev j w r) := by
-  exact ⟨_,encode_small _ (input_bound ..),_,physical_pool h rev j w r row,row_fits h rev j w r limit,rfl⟩
+  exact ⟨_,encode_small _ (input_bound F rev j w r),_,physical_pool h rev j w r row,row_fits h rev j w r limit,rfl⟩
 
 theorem next_row {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r : Nat) :
     (letter h rev j w r).low=encode (BandChart.state (rotatedValid h rev) j w (r+1)).now ∧
