@@ -50,7 +50,7 @@ theorem initialize_round (tour : Bool) (n : Nat) (hn : 3≤n) (w : Nat → Nat �
   · exact W
   · exact (rc 7 (by decide) (by decide) (by decide) (by decide)).trans hreg.pinScale
   · intro j hj
-    have jm : j<m := by simpa [firstActive,m] using hj
+    have jm : j < m := by simpa [firstActive,m] using hj
     have e := (frame.natReg (n+64+j) (by omega) (by omega)).trans (uf.labels j jm)
     simpa [labelAt,firstActive,List.getElem?_eq_getElem hj] using e
   · intro j hj
