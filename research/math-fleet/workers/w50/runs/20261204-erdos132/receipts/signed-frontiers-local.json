@@ -1,0 +1,32 @@
+{
+  "base": "google-deepmind/formal-conjectures@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream": "lefttosolve2/open-math-agents@b23e288fd2c864868bba6ea8c86c6627b1c3b482:statements/erdos-132.lean",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "module_results": [
+    {
+      "module": "SignedArea",
+      "sha256": "1c2581b3256e66b9a9d7032ef2344ca64f35befee41c0caeaf17e54ecf4febd2",
+      "command": "bash check.sh -o SignedArea.olean SignedArea.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos132.SignedArea.card_of_noncrossing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.SignedArea.positive_extreme_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "commit": "358bb0a35373fc1301df8bf49b8f4b7692aab823",
+      "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SignedArea.lean"
+    },
+    {
+      "module": "SignedFrontiers",
+      "sha256": "9cd43066bd21590240ccb929efea466c46573cf433d92527c05497aed02f8372",
+      "command": "bash check.sh -o SignedFrontiers.olean SignedFrontiers.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos132.SignedFrontiers.positive_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "commit": "358bb0a35373fc1301df8bf49b8f4b7692aab823",
+      "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SignedFrontiers.lean"
+    }
+  ],
+  "local_statement": {
+    "description": "These two foundational modules import only the pinned Mathlib modules listed in their checked source and their exact dependency SignedArea. Neither module imports the open canonical statement. Their hypotheses and conclusions are abstract finite signed-product geometry. The Euclidean transfer is a separate module."
+  },
+  "source_commit": "358bb0a35373fc1301df8bf49b8f4b7692aab823",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "executable": "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean",
+  "command_pattern": "The check.sh wrapper executes <executable> -j1 -o <module>.olean <module>.lean from the source directory. LEAN_PATH starts with that directory followed by formal-conjectures/.lake/build/lib/lean and the .lake/build/lib/lean directory of each pinned package."
+}
