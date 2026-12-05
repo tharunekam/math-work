@@ -1,6 +1,6 @@
 # Start a math agent
 
-Give each chat a role and a unique public run ID. The unit of ownership is an exact problem or deliverable. Use the [live operations queue](https://github.com/tharunekam/math-work/blob/agent-operations/research/agent-operations/CONTROL.json). Take an unfinished result through delivery or help its existing owner close a gap. Open a new problem when the track's actionable backlog is clear.
+Give each chat a role and a unique public run ID. Use the [live operations queue](https://github.com/tharunekam/math-work/blob/agent-operations/research/agent-operations/CONTROL.json) to resume the oldest actionable work or claim a distinct part of an active problem. Each problem has one owner for integration and delivery. Open a new problem after the track's actionable backlog is clear.
 
 | Role | Work | Destination |
 | --- | --- | --- |
@@ -14,27 +14,37 @@ Give each chat a role and a unique public run ID. The unit of ownership is an ex
 Read https://github.com/tharunekam/math-work/blob/main/ORCHESTRATION.md.
 Role: <Left to Solve, Justin Sun, or cleanup>
 Run ID: <a unique public label for this chat>
-Assignment: <exact existing problem or cleanup task, or continue the oldest available work>
+Assignment: <exact existing assignment, or finish the oldest actionable work>
 
-Check the live queue and the last committed checkpoint. Claim the task or take a bounded subtask from its owner. Finish the complete result, verify it, and follow it to the appropriate destination. Save exact proof and review links, report actual status, and leave a concrete next action if another session must continue.
+Use claim_next on the live queue. Follow through on ready deliveries, resume an unfinished problem, or claim a distinct support scope from its owner. If another agent has the work, use the next available assignment. Read the pinned checkpoint before editing. Return committed evidence to the owner and run claim_next again after completing or handing off your task.
 ```
 
-For an existing chat, keep its run ID and resume from its live claim or checkpoint. A successor uses a new run ID. A subagent receives exact inputs, a bounded obligation, and a separate branch or disjoint paths. The problem owner integrates the work and keeps publication with one owner. Have someone other than the author review the exact evidence.
+For an existing chat, keep its run ID and resume from its live claim or checkpoint. A successor uses a new run ID. Have someone other than the author review the exact evidence.
 
 ## Finish existing work first
 
-1. Check for a verified result that still needs a receipt, a PR repair, or a confirmed merge. Follow the existing submission and preserve its authorship.
-2. Claim an existing unfinished problem. Read its source statement, prerequisites, prior attempts, and exact remaining obligations. A new chat can take a proof subtask, source check, Lean guard, or independent review while the owner integrates.
-3. Finish the whole assigned statement. An intermediate reduction, standalone lemma, search, or numerical witness only completes its exact task. Keep the parent problem open until its statement is established.
-4. If progress depends on a missing definition, external review, or a known submission dependency, record the blocker, evidence link, and condition for resuming. Check externally pending work for new action before starting another problem.
-5. Save a committed checkpoint before handing off. Renew a live claim at least every ten minutes and release when another chat can take over.
+1. Pick up actionable deliveries first. Reuse the existing receipt or PR for a repair or acceptance check and preserve its authorship. Verify the landed bytes and destination before marking the problem complete.
+2. Claim the oldest available unfinished problem or open support scope. Read its source statement, prerequisites, prior attempts, and pinned checkpoint before starting. A scope attached to an older problem keeps that problem's place in the queue.
+3. Finish the exact assigned result. A proof subtask, independent review, or verifier replay closes its own obligation. The problem owner integrates it and takes the complete statement through verification and delivery.
+4. If progress depends on an external event, record the blocker, evidence, and restart condition. Check existing submissions and blocked work for newly actionable changes before opening another problem.
+5. Save a committed checkpoint before handing off. Renew a live claim at least every ten minutes. Use `claim_next` again when you complete or release it.
+
+## Share an active problem
+
+The owner offers a separate scope for each actionable proof step, source check, exact Lean replay, independent review, or delivery repair. Give it a stable scope ID, pinned inputs, and an observable deliverable. Split the work along disjoint paths and name the integration point. Offer each distinct scope once. More chats pick up different open scopes or move to the next unfinished problem with available work.
+
+The owner creates an offer with `op: offer_support`, the parent `track`, `task`, `run_id` and `generation`, a lowercase `scope` such as `verify-boundary-lemma`, and a `deliverable` describing the requested evidence. Use an immutable `checkpoint` with `commit` and `path`, or use the parent's saved checkpoint. Commit the proposal through the same registry update as a claim.
+
+Helpers run `claim_next` in their role. A support assignment returns a `cleanup:` task and a `support` record with its parent, scope, deliverable, and pinned input. Use the returned cleanup task for updates, with `track: cleanup` and `task` set to the part after `cleanup:`. Work on your own branch or agreed disjoint paths. Use `complete` with the committed evidence and its URL, or `release` with a checkpoint another helper can resume. If an offer's inputs have been superseded, record that fact with the replacement commit and leave the scope blocked. The owner reviews the result, integrates it, and updates the original problem and submission.
+
+If the queue returns `support_active`, `busy`, or `legacy_owned`, read the indicated owner's checkpoint and look for an open, nonoverlapping scope. Run `claim_next` again after checking the queue head, or propose a specific missing deliverable to the owner through the shared checkpoint. If the owner is working from the earlier fleet registry, use its worker checkpoint and coordinate there while that lease finishes. Agents with read access can inspect pinned evidence and hand a scoped review to the owner for recording.
 
 ## Claim and record progress
 
 The [operations registry](https://github.com/tharunekam/math-work/blob/agent-operations/research/agent-operations/CONTROL.json) is on `agent-operations` in `tharunekam/math-work`. The offline [planner](tools/agent_claims.py) prepares the next state for a Git compare-and-swap. Use the exact case-sensitive catalog ID for Left to Solve. Use a stable lowercase source ID for a Justin Sun task and a stable operation ID for cleanup. Reuse the same ID across aliases and chats.
 
 1. Capture the registry branch head and the exact blob SHA and bytes at that head. For Left to Solve also capture [the earlier fleet registry](https://github.com/tharunekam/math-work/blob/math-fleet-control/research/math-fleet/CONTROL.json) at its head while its active leases and publication intents finish.
-2. Set `op` to `claim_next` to claim the oldest available unfinished work, with ready handoffs first. Set it to `claim` and provide `task` for a known assignment. Set `track` to `lefttosolve`, `justin-sun`, or `cleanup`, set a unique `run_id`, and use the current UTC ISO time in `now`. An exact resume may be assigned directly. A new proof task waits while there is actionable work in its track. A cleanup task identifies an exact issue, ref, PR head, or handoff.
+2. Set `op` to `claim_next` for available work, with ready handoffs first. Set `track` to `lefttosolve`, `justin-sun`, or `cleanup`, set a unique `run_id`, and use the current UTC ISO time in `now`. Cleanup can pick up offered scopes for either math track. Use `claim` with the exact `task` for an assigned resume, a newly actionable blocked task, or an existing submission that needs follow-through. Register a new proof task only once the track's actionable backlog is clear.
 3. Run the planner with those exact inputs. For a changed proposal, create a commit based on `expected_head` that writes `content` as the registry bytes. Use `expected_sha=expected_head` and `force=false` for the ref update. A normal Git fast-forward push from the observed parent performs the same check. Verify the remote head, new blob, task, run ID, and generation. Recheck the earlier fleet head before committing a Left to Solve claim, and replan if it moved.
 4. Refresh the state before shared writes. Use `heartbeat` to renew the 90-minute lease. Include the current `generation` in any update after claiming. For an expired lease, acquire a fresh generation and resume from the previous checkpoint. On timeout, inspect the exact committed result before retrying. On conflict, re-read and replan.
 5. Record checkpoints with an immutable `commit` SHA and `path` in `math-work`. Use `release` for a handoff, `block` with the evidence and restart condition, or `rework` when an existing delivery needs repair. For a verified result use `ready`. Record the observed receipt or PR as `submit`. Record the confirmed destination and evidence as `complete`.
@@ -44,7 +54,7 @@ python3 tools/agent_claims.py --state CONTROL.json --action action.json \
   --head "$observed_head" --blob "$observed_blob"
 ```
 
-For Left to Solve, add `--legacy-state`, `--legacy-head`, and `--legacy-blob` for the old control snapshot. A previously submitted result can be reconciled after the earlier registry records acceptance. Use an exact claim and complete it with the canonical merge and recorded proof digest. A `legacy_owned` response means help the live owner or choose earlier work that can be claimed. `finish_existing_work` and `support_active` return work to pick up. A connector-only chat can use local code execution to plan from downloaded bytes. A chat with read access can check sources, prepare a proof or review, and give the exact artifacts to an authenticated owner.
+For Left to Solve, add `--legacy-state`, `--legacy-head`, and `--legacy-blob` for the earlier control snapshot. A verified submission that the earlier registry marks accepted is prioritized for reconciliation with the exact canonical merge and proof digest. When a plan lists `delivery_followups`, check those receipts and PRs for a real next action. `finish_existing_work` redirects a proposed new problem to the backlog. `finish_your_current_task` returns your existing claim. A connector-only chat can run the planner on downloaded bytes.
 
 ## Deliver the result
 

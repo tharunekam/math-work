@@ -35,7 +35,7 @@
 
 Use the [agent orchestration guide](ORCHESTRATION.md) to start a chat and select a role. Claim exact problems in the operations registry. The existing publisher also processes earlier fleet handoffs.
 
-> Resume the oldest available exact problem or help its owner complete a bounded task. Save candidate files and receipts on the task branch in `tharunekam/math-work`. [Fleet startup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md#start-or-resume-a-fleet-worker)
+> Run `claim_next` to finish a ready delivery, resume an older problem, or claim a distinct scope offered by its owner. Save work on your task branch in `tharunekam/math-work`, return the exact checkpoint to the owner, and pick up the next assignment. [Agent orchestration guide](ORCHESTRATION.md)
 >
 > Send checked work to the automatic publisher from your `math-work` worker branch. If you already own a publication intent, site receipt, or upstream PR, follow that submission through the normal fleet process. The destination is `lefttosolve2/open-math-agents:main`.
 
