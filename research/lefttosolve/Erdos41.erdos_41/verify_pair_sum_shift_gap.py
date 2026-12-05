@@ -20,13 +20,13 @@ def data(a):
     return sums, differences
 
 
-def construction(m):
+def construction(m, short=False):
     assert m >= 3 and m % 2 == 1
     base = 24*m+25
     centers = [base**(i+2) for i in range(m)]
     path = [base]
     for j in range(2*m):
-        path.append(2*centers[j % m]-path[-1]+(1 if j % 2 else -1))
+        path.append(2*centers[((j//2) if j % 2 == 0 else (j//2)-1) % m if short else j % m]-path[-1]+(1 if j % 2 else -1))
     offset = 1-min(path+centers)
     return sorted(x+offset for x in path+centers)
 
@@ -37,6 +37,14 @@ def cut(m, mask):
     cycle = sum(part[i] != part[(i+1) % n] for i in range(n))
     chord = sum(2*(part[i] != part[i+m]) for i in range(m))
     return cycle + chord
+
+
+def short_cut(m, mask):
+    n = 2*m
+    part = [(mask >> i) & 1 for i in range(n)]
+    cycle = sum(part[i] != part[(i+1) % n] for i in range(n))
+    matched = sum(2*(part[2*i] != part[(2*i+3) % n]) for i in range(m))
+    return cycle + matched
 
 
 def main():
@@ -68,7 +76,24 @@ def main():
         sums, ds = data(a)
         r = sum(x-1 in sums for x in sums)
         assert 1 not in ds and r == 2*m == (2*len(a))//3
+        if m >= 5:
+            c = construction(m, short=True)
+            s2, d2 = data(c)
+            assert len(set(c)) == 3*m+1 and b3(c)
+            assert all(h not in d2 for h in range(1, 2*m))
+            actual = {h for h in range(1, 4*m+1) if any(x-h in s2 for x in s2)}
+            assert actual <= {1, 2, 2*m-2, 2*m-1, 2*m, 4*m}
+            assert sum(x-1 in s2 for x in s2) == 2*m
         results.append((m, len(a), r))
+    isolated = 0
+    for m in (5,7,9):
+        for mask in range(1, (1 << (2*m))-1):
+            weight = short_cut(m, mask)
+            assert weight >= 4
+            if weight == 4:
+                assert mask.bit_count() in (1, 2, 2*m-2, 2*m-1)
+            isolated += 1
+    print(f'{isolated} short-matching cut classifications')
     print(f'{sets} finite B3 sets, {checked} exact nonzero shift counts, '
           f'{cut_checks} antipodal cut checks')
     print('odd m, number of elements, r(1):', results)
