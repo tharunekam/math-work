@@ -249,4 +249,54 @@ theorem scalar19_implies27 {a : Nat} (h : 19 ∣ 2^a+1) : 27 ∣ 2^a+1 := by
 #print axioms no_scalar37
 #print axioms scalar19_implies27
 
+/-- In the actual normalized balance each odd coefficient prime is
+supplied either by the scalar or by a residual successor. -/
+theorem coefficient_supply {a c K q : Nat} {S : Finset Nat}
+    (hq : q.Prime) (hq2 : q ≠ 2) (hqK : q ∣ K)
+    (E : 2^c*(2^a+1)*(∏ p ∈ S, (p+1)) = 2^a*K*(∏ p ∈ S,p)) :
+    q ∣ 2^a+1 ∨ ∃ r ∈ S, q ∣ r+1 := by
+  have hr : q ∣ 2^a*K*(∏ p ∈ S,p) :=
+    dvd_mul_of_dvd_left (dvd_mul_of_dvd_right hqK _) _
+  rw [← E] at hr
+  rcases hq.dvd_mul.mp hr with h | h
+  · rcases hq.dvd_mul.mp h with h | h
+    · exact False.elim (hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp
+        (hq.dvd_of_dvd_pow h)))
+    · exact Or.inl h
+  · exact Or.inr ((Prime.dvd_finsetProd_iff hq.prime _).mp h)
+
+/-- If 19 is supplied by the scalar, 27 is already supplied by the scalar.
+The right-hand side has exactly 27 in its ternary factor. No successor
+of a residual prime can supply any further 3. -/
+theorem scalar19_forbids_three {a : Nat} {S : Finset Nat}
+    (hS : ∀ p ∈ S, p.Prime ∧ 44 ≤ p)
+    (E : 2^23*(2^a+1)*(∏ p ∈ S,(p+1)) = 2^a*8889777*(∏ p ∈ S,p))
+    (h19 : 19 ∣ 2^a+1) {r : Nat} (hr : r ∈ S) : ¬ 3 ∣ r+1 := by
+  intro h3
+  have hsprod : r+1 ∣ ∏ p ∈ S,(p+1) :=
+    Finset.dvd_prod_of_mem (fun p => p+1) hr
+  have hd : 27*3 ∣ (2^a+1)*(∏ p ∈ S,(p+1)) :=
+    mul_dvd_mul (scalar19_implies27 h19) (dvd_trans h3 hsprod)
+  have he : 27*3 ∣ 2^23*(2^a+1)*(∏ p ∈ S,(p+1)) := by
+    convert dvd_mul_of_dvd_right hd (2^23) using 1 <;> ac_rfl
+  rw [E] at he
+  have hrewrite : 2^a*8889777*(∏ p ∈ S,p) =
+      27*(2^a*329251*(∏ p ∈ S,p)) := by ring
+  rw [hrewrite] at he
+  have hbad : 3 ∣ 2^a*329251*(∏ p ∈ S,p) :=
+    Nat.dvd_of_mul_dvd_mul_left (by decide) he
+  rcases Nat.prime_three.dvd_mul.mp hbad with h | h
+  · rcases Nat.prime_three.dvd_mul.mp h with h | h
+    · have hh := (Nat.prime_dvd_prime_iff_eq Nat.prime_three Nat.prime_two).mp
+        (Nat.prime_three.dvd_of_dvd_pow h)
+      omega
+    · exact (by decide : ¬ 3 ∣ 329251) h
+  · obtain ⟨p,hp,hd⟩ := (Prime.dvd_finsetProd_iff Nat.prime_three.prime _).mp h
+    have hh := (Nat.prime_dvd_prime_iff_eq Nat.prime_three (hS p hp).1).mp hd
+    have hf := (hS p hp).2
+    omega
+
+#print axioms coefficient_supply
+#print axioms scalar19_forbids_three
+
 end W99.RankBudget
