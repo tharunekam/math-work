@@ -1,0 +1,29 @@
+name: Reconcile candidate ownership across every worker and submission branch
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['research/math-fleet/workers/w840/priority/fleet-cases.py']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w840
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w840/priority/
+      - name: Check canonical dependencies, live filings, fork files, and recorded claims
+        run: |
+          set -euo pipefail
+          d=research/math-fleet/workers/w840/priority
+          python "$d/fleet-cases.py" "$d/fleet-cases.json"
+          git add --sparse "$d/fleet-cases.json"
+          git diff --cached --quiet && exit 0
+          git config user.name "math-work verification"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reconcile case candidates with every worker and physical submission branch"
+          git pull --rebase origin research/math-fleet/w840
+          git push origin HEAD:refs/heads/research/math-fleet/w840
