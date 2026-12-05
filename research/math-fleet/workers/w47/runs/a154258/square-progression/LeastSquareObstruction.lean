@@ -2,7 +2,7 @@ module
 public import AllSquareRanges
 public import SquarePrimeData
 public import Obstruction966
-public import FibonacciApplications
+public import SquareFibModel
 public import CoreMathlib
 
 @[expose] public section
@@ -16,12 +16,12 @@ theorem every_smaller_class {m r : Nat} (small : m<966) (hr : r<m) :
     ∃ p t : Nat, p.Prime ∧ p≤16381 ∧ 2≤t ∧ t≤72 ∧ (p+Nat.fib t^2)%m=r := by
   obtain ⟨p,t,mark,ht,ht',he⟩ := fromCheck hr (covered_below966 (by omega) small)
   exact ⟨p,t,(Bits.Core.prime_iff_unit_factors p).2 ⟨(marks_small mark).1,
-    marks_factorization mark⟩,(marks_small mark).2,ht,ht',by simpa only [fibPair_eq] using he⟩
+    marks_factorization mark⟩,(marks_small mark).2,ht,ht',by simpa only [fib_model, Bits.Core.fibPair_eq] using he⟩
 
 theorem impossible_of_profile {r : Nat} (prof : ∀ i : Fin 48, atIndex r i.val = true) :
     ¬ SquareRepresented 966 r := by
   rintro ⟨p,t,pr,_,h⟩
-  obtain ⟨q,large,differs,ne⟩ := obstruction966 (p:=p) (t:=t) prof (by simpa only [fibPair_eq] using h)
+  obtain ⟨q,large,differs,ne⟩ := obstruction966 (p:=p) (t:=t) prof (by simpa only [fib_model, Bits.Core.fibPair_eq] using h)
   rcases (Nat.prime_def.mp pr).2 q differs with h | h
   · omega
   · exact ne h
