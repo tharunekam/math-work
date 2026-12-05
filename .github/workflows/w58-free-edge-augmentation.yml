@@ -1,0 +1,94 @@
+name: W58 free-edge augmentation kernel check
+
+on:
+  push:
+    branches: [verify/w58-free-edge-augmentation-20261205]
+    paths:
+      - .github/workflows/w58-free-edge-augmentation.yml
+      - research/math-fleet/workers/w58/augmentation/*.lean
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w58
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Install the pinned toolchain
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          jq -e '.packages[] | select(.name == "mathlib" and .rev == "0df444a360eaa60ab8c11dca51a86af692955474")' lake-manifest.json
+          installer="../evidence/research/math-fleet/workers/w58/verification_inputs/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get
+
+      - name: Check the finite weighted augmentation proof
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          mkdir -p "$results"
+          name=FreeEdgeAugmentation
+          src="../evidence/research/math-fleet/workers/w58/augmentation/$name.lean"
+          cp "$src" "$name.lean"
+          git -C ../evidence rev-parse HEAD > "$results/verification-commit.txt"
+          git rev-parse HEAD > "$results/formal-conjectures-commit.txt"
+          git hash-object "$src" > "$results/source-blob.txt"
+          sha256sum "$name.lean" > "$results/source-sha256.txt"
+          lean --version > "$results/lean-version.txt"
+          cmd=(lake env lean -DwarningAsError=true -o "$name.olean" "$name.lean")
+          printf '%q ' "${cmd[@]}" > "$results/command.txt"
+          printf '\n' >> "$results/command.txt"
+          rc=0
+          "${cmd[@]}" > "$results/stdout.log" 2> "$results/stderr.log" || rc=$?
+          printf '%s\n' "$rc" > "$results/exit-status.txt"
+          cat "$results/stdout.log" "$results/stderr.log"
+          test "$rc" -eq 0
+          python3 - "$results" <<'PY'
+          import json, pathlib, re, sys
+          output = pathlib.Path(sys.argv[1])
+          log = (output / "stdout.log").read_text()
+          source = pathlib.Path("FreeEdgeAugmentation.lean").read_text()
+          reports = {name.split(".")[-1]: [a.strip() for a in axioms.split(",") if a.strip()]
+                     for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log)}
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", log):
+              reports[name.split(".")[-1]] = []
+          expected = set(re.findall(r"(?m)^#print axioms (\w+)$", source))
+          assert expected == set(reports) and expected, (expected, reports)
+          assert all(set(axioms) <= {"propext", "Classical.choice", "Quot.sound"}
+                     for axioms in reports.values()), reports
+          (output / "audited-axioms.json").write_text(json.dumps(reports, indent=2) + "\n")
+          PY
+
+      - name: Archive kernel receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w58-free-edge-augmentation-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
