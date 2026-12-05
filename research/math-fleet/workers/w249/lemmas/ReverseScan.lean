@@ -51,7 +51,11 @@ theorem hcFinishReverseScan {μ : YoungDiagram} {k : ℕ} (cells : List Cell) (t
     obtain ⟨t',h',step,undo,next⟩ := hcReverseState_step layout state
     obtain ⟨out,bounds,outside,done,replay⟩ := ih t' h' layout.tail next
     refine ⟨out,bounds,outside,?_,?_⟩
-    · simpa only [List.foldlM_cons,step,Option.bind_some] using done
+    · rw [List.foldlM_cons]
+      change (hcExtract μ.cells (t,h) p).bind
+        (fun init => tail.foldlM (hcExtract μ.cells) init) = some (out,fun _ => 0)
+      rw [step]
+      exact done
     · simpa only [List.foldr_cons,replay] using undo
 
 /-- Arbitrary genuine bounded tableaux and hook tabloids have a preimage
