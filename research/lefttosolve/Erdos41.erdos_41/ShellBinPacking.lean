@@ -1,6 +1,13 @@
 import SignedPacking
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+/-!
+# Shell occurrence packing
+
+Signed B₃ packing bounds the number of shell triples supporting disjoint
+lag patterns at the specified bin width.
+-/
+
 namespace Erdos41
 
 /-- The anchor precedes the shell. A lag within one bin width of the anchor

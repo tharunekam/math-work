@@ -1,0 +1,30 @@
+Pinned hosted Lean kernel receipt for the shell and integer histogram research helpers
+Working source commit e77c66e3b00d5eaf9a04051914dbe00ac34a7eb9
+Run https://github.com/tharunekam/math-work/actions/runs/47497343753
+Job https://github.com/tharunekam/math-work/actions/runs/47497343753/job/145604088615
+Formal Conjectures prerequisite 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+From the pinned Formal Conjectures checkout after cache download and the Erdős 41 build, set:
+stage="$RUNNER_TEMP/w48"
+export LEAN_PATH="$stage:$(lake env printenv LEAN_PATH)"
+leanbin=$(elan which lean)
+cd "$stage"
+
+Individual command for each module:
+  "$leanbin" -o "$module.olean" "$module.lean"
+
+Complete individual output for IntegerAntialignment and ShellBinPacking:
+Compiling IntegerAntialignment
+d44ba0d20ae56c670ce88d456bd2846475ecdee7050b7d579c8265af750e6e3f  IntegerAntialignment.lean
+'Erdos41.IntegerHistogram.antialignment_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling ShellBinPacking
+df17b19875cee5a50be53d70ab547972b925c962dc2f4177905c0058d8b75d23  ShellBinPacking.lean
+ShellBinPacking.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos41.shell_occurrences_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Individual results: both compilers succeeded. IntegerAntialignment produced no warnings. ShellBinPacking had one module-documentation style warning, addressed in the accompanying documentation-only change. The associated warnings and hashes above describe exactly the tested source commit.
+
+Aggregate result: exit 1. Two other research modules, CollisionProjection and RootedDeadline, had Lean elaboration errors in this run. The aggregate audit after the module loop did not run.
