@@ -1,0 +1,103 @@
+name: Erdős 552 W103 official checker
+on:
+  push:
+    branches: [research/math-fleet/w103]
+    paths:
+      - '.github/workflows/w103-erdos552-check.yml'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/official/**'
+permissions:
+  contents: read
+concurrency:
+  group: w103-official-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 185
+    env:
+      PACKET: research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/official
+      CANONICAL: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      ELAN_HOME: ${{ github.workspace }}/runtime/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      OMA_CHECK_GIT_SOURCE: '1'
+    steps:
+      - name: Fetch the committed submission bytes
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/official/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Fetch the official checker and catalog at the stated base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos552.*
+      - name: Stage a clean checkout and run upstream lint
+        run: python3 -I "evidence/$PACKET/verify.py" stage
+      - name: Fetch the catalog's Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned runtime and obtain the Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee results/bootstrap.stdout) 2> >(tee results/bootstrap.stderr >&2)
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd formal
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          lean --version | tee ../results/lean-version.txt
+          sha256sum "$(elan which lean)" > ../results/lean-executable.sha256
+          cp lean-toolchain lake-manifest.json ../results/
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/package-pins.tsv
+          while read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < ../results/package-pins.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run the unmodified official checker
+        run: python3 -I "evidence/$PACKET/verify.py" check
+      - name: Checksum the evidence and preserve the job state
+        if: always()
+        env:
+          PREVIOUS_STEPS: ${{ job.status }}
+        run: |
+          mkdir -p results
+          printf '%s\n' "$PREVIOUS_STEPS" > results/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > results/run-url.txt
+          (cd results && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Upload exact files, raw verdicts, logs and hashes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w103-erdos552-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
