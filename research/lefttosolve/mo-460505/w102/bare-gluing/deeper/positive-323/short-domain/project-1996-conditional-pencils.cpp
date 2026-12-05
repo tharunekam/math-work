@@ -22,7 +22,7 @@ struct UF {Vec v;explicit UF(int size):v(size,-1){}
  bool join(int x,int y){x=root(x);y=root(y);if(x==y)return false;if(v[x]>v[y])swap(x,y);v[x]+=v[y];v[y]=x;return true;}
 };
 int main(int argc,char**argv){
- if(argc!=6)throw runtime_error("usage: program geometry.bin labels.bin flags.bin mask.bin output-dir");
+ if(argc!=6&&argc!=7)throw runtime_error("usage: program geometry.bin labels.bin flags.bin mask.bin output-dir [13-entry-host.tsv]");
  const string out=argv[5];auto K=bin<uint32_t>(argv[2],V);auto prior=bin<uint8_t>(argv[3],V);auto mask=bin<uint8_t>(argv[4],(N*N+7)/8);
  ifstream in(argv[1],ios::binary);array<int16_t,N>D;array<uint8_t,N>ns;in.read((char*)D.data(),2*N);in.read((char*)ns.data(),N);
  vector<Vec>X(F);for(auto& b:X){uint16_t n;in.read((char*)&n,2);if(n<4||n>27)throw runtime_error("source fragment");
@@ -34,6 +34,7 @@ int main(int argc,char**argv){
  auto sub=[&](int x,int y){return add(x,neg[y]);};auto bit=[](auto& m,int j){return (m[j/8]>>(j%8))&1;};
  auto setbit=[](auto& m,int j){m[j/8]|=1<<(j%8);};
  map<int,int> model{{16,377},{354,377},{361,377},{377,1996},{922,0},{929,0},{942,1996},{1033,23},{1040,23},{1044,23},{1297,1996},{1313,0},{1317,0}};
+ if(argc==7){model.clear();ifstream chosen(argv[6]);int d,t;while(chosen>>d>>t){if(d<=0||d>=N||rep[d]!=d||t<0||t>=N||!model.emplace(d,t).second)throw runtime_error("invalid input model");}if(!chosen.eof()||model.size()!=13)throw runtime_error("incomplete input model");}
  Vec H{0};for(auto [d,t]:model){if(D[d]>=0&&D[d]!=t)throw runtime_error("model incompatible with original");
  D[d]=D[neg[d]]=t;H.push_back(d);H.push_back(neg[d]);}
  for(int d=1;d<N;d++){if(bit(mask,N*d))ns[d]=1;if(D[d]>0)ns[rep[d]]=ns[rep[D[d]]]=1;}
@@ -69,6 +70,6 @@ int main(int argc,char**argv){
  if(!ok)continue;for(int a:A)if(bit(delta,N*a+s))throw runtime_error("partial signed orbit");for(int a:A)setbit(delta,N*a+s);if(s)stats[4]++;else stats[5]++;}}
  }
  for(size_t i=0;i<delta.size();i++)stats[6]+=__builtin_popcount((unsigned)delta[i]);
- save(out+"/model-1996-projected-flags.bin",physical);save(out+"/model-1996-forbidden-sums.bin",delta);
+ string prefix=argc==7?"model-conditional":"model-1996";save(out+"/"+prefix+"-projected-flags.bin",physical);save(out+"/"+prefix+"-forbidden-sums.bin",delta);
  cout<<"{\"line_pencils\":"<<count<<",\"conditional_equivalences\":"<<merges<<",\"old_positive\":"<<stats[0]<<",\"model_positive\":"<<stats[1]<<",\"old_exterior\":"<<stats[2]<<",\"model_exterior\":"<<stats[3]<<",\"new_long_families\":"<<stats[4]<<",\"new_short_labels\":"<<stats[5]<<",\"new_conditional_cells\":"<<stats[6]<<"}\n";
 }
