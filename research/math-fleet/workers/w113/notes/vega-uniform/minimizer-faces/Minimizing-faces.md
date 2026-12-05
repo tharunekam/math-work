@@ -65,6 +65,12 @@ Keep coordinates in \(F\) at capacity and all coordinates outside \(F\cup I\) at
 
 Every free vertex listed in this table has capacity 3. Moving between a segment’s endpoints transfers exactly \(1/2\) in unnormalized coordinates. Complementing a half within the regular capacity exchanges the four \(r=11/2\) segments with the four \(r=1/2\) segments.
 
+## Components up to graph symmetry
+
+The original labeled graph has eight automorphisms, all of which preserve the regular capacities. Its eight regular minimizing segments form two orbits of four. Complementation within the regular capacity exchanges the two orbits. The 24 uniform minimizing segments form four orbits of respective sizes 8, 8, 4 and 4. The 28 isolated uniform points form four orbits of sizes 8, 8, 8 and 4.
+
+Run `node component-symmetries.mjs` for the complete vertex permutations and orbit memberships in `component-symmetries.json`. The enumeration maps vertices bijectively and preserves adjacency to every previously assigned vertex. It checks that every resulting component lies in the complete certified face list and that each source component occurs once.
+
 ## A direction of increasing minimum at the regular center
 
 Put \(a=(-2,1,1,-2,4,0,0,1,0,0,1,-2,-2)\). For \(0\le t\le1\), take capacities \((2q+ta)/70\). The least unordered energy of a real half at these capacities is
