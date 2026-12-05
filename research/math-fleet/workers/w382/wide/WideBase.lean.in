@@ -49,12 +49,12 @@ theorem known_site {s : Nat → Bool} {w m : Nat} (hm : mask s 0 w = m) {b : Boo
   exact eq.symm.trans (beq_iff_eq.mp bit)
 
 def Family (w : Nat) (xs : List Nat) : Prop :=
-  ∀ {s : Nat → Bool}, Free s (w+w) → mask s 0 w ∈ xs → count s 0 (w+w) ≤ 40
+  ∀ {s : Nat → Bool}, Free s (w+w) → mask s 0 w ∈ xs → count s 0 (w+w) ≤ UPPER_LIMIT
 
 /-- The mask equation combines the decided prefix with the remaining high bits. -/
 def Safe (w n i : Nat) (prior : List Nat) (code need : Nat) : Prop :=
   ∀ s : Nat → Bool, Free s (w+w) → (∀ y ∈ prior, s y = true) → need ≤ count s i n →
-    mask s 0 w = code + 2^i * mask s i n → count s 0 (w+w) ≤ 40
+    mask s 0 w = code + 2^i * mask s i n → count s 0 (w+w) ≤ UPPER_LIMIT
 
 theorem close {w n i code need : Nat} {prior targets : List Nat} (short : w ≤ 45)
     (inside : i+n ≤ w) (coverage : classify caps targets n i prior code need = true)
@@ -95,15 +95,15 @@ theorem empty_family (w : Nat) : Family w [] := by
   intro s _ impossible
   exact False.elim (List.not_mem_nil impossible)
 
-theorem upper {w : Nat} (root : Safe w w 0 [] 0 21) : Upper (w+w) 40 := by
-  have half {s : Nat → Bool} (free : Free s (w+w)) (dense : 21 ≤ count s 0 w) :
-      count s 0 (w+w) ≤ 40 := root s free (by simp) dense (by simp)
+theorem upper {w : Nat} (root : Safe w w 0 [] 0 DENSE_LIMIT) : Upper (w+w) UPPER_LIMIT := by
+  have half {s : Nat → Bool} (free : Free s (w+w)) (dense : DENSE_LIMIT ≤ count s 0 w) :
+      count s 0 (w+w) ≤ UPPER_LIMIT := root s free (by simp) dense (by simp)
   intro s free
   apply Nat.le_of_not_lt
   intro large
   have sum := count_join s 0 w w
   simp only [Nat.zero_add] at sum
-  by_cases dense : 21 ≤ count s 0 w
+  by_cases dense : DENSE_LIMIT ≤ count s 0 w
   · exact (Nat.not_le_of_lt large) (half free dense)
   · have flip := count_reflect s (w+w) 0 w (by omega)
     have whole := count_reflect s (w+w) 0 (w+w) (by omega)

@@ -21,15 +21,15 @@ def header(modules):
 
 END = f"end {NS}\n"
 
-def base(build):
+def base(build, upper=40):
     template=(HERE/"WideBase.lean.in").read_text()
-    (build/"WideBase.lean").write_text(template.replace("CAP_TABLE",str(CAP)).replace("PIECE_TABLE",str(PIECES)))
+    (build/"WideBase.lean").write_text(template.replace("CAP_TABLE",str(CAP)).replace("PIECE_TABLE",str(PIECES)).replace("UPPER_LIMIT",str(upper)).replace("DENSE_LIMIT",str(upper//2+1)))
 
-def body_mask(half, m, t, yes, no):
+def body_mask(half, m, t, yes, no, upper):
     if t[0]=="s":
         _,i,on,off=t
         assert half<=i<2*half and not (yes|no)>>i&1
-        return body_mask(half,m,on,yes|(1<<i),no)+body_mask(half,m,off,yes,no|(1<<i))
+        return body_mask(half,m,on,yes|(1<<i),no,upper)+body_mask(half,m,off,yes,no|(1<<i),upper)
     tag,den,rows=t
     assert tag=="l" and type(den) is int and den>=0
     coeff=[0]*(2*half);cost=0
@@ -37,24 +37,26 @@ def body_mask(half, m, t, yes, no):
         assert (w,cap) in ((4,3),(12,8),(18,11),(24,14)) and 0<=a and d>0 and a+(w-1)*d<2*half and v>0
         for k in range(w):coeff[a+k*d]+=v
         cost+=cap*v
-    assert cost+sum(max(0,den-v) for i,v in enumerate(coeff) if not no>>i&1)<41*den+sum(max(0,v-den) for i,v in enumerate(coeff) if yes>>i&1)
+    assert cost+sum(max(0,den-v) for i,v in enumerate(coeff) if not no>>i&1)<(upper+1)*den+sum(max(0,v-den) for i,v in enumerate(coeff) if yes>>i&1)
     return 1
 
 class Domain:
-    def __init__(self, half):
+    def __init__(self, half, folder=None):
         self.half=half
-        folder=HERE.parent/"short"
+        folder=folder or (HERE.parent/"short")
         self.receipt=json.loads((folder/f"width-{2*half}.json").read_bytes())
+        self.upper=self.receipt["upper"]
+        self.threshold=self.upper//2+1
         raw=(folder/f"physical{half}.jsonl.gz").read_bytes()
         assert hashlib.sha256(raw).hexdigest()==self.receipt["physical_sha256"]
         self.words={}
         leaves=0
         for line in gzip.decompress(raw).splitlines():
             m,t=json.loads(line)
-            assert m not in self.words and m.bit_count()>=21 and m<(1<<half)
+            assert m not in self.words and m.bit_count()>=self.threshold and m<(1<<half)
             assert not any(m&m>>d&m>>(2*d)&m>>(3*d) for d in range(1,(half-1)//3+1))
             self.words[m]=t
-            leaves+=body_mask(half,m,t,m,((1<<half)-1)^m)
+            leaves+=body_mask(half,m,t,m,((1<<half)-1)^m,self.upper)
         assert list(self.words)==sorted(self.words)
         assert len(self.words)==self.receipt["verified"]["profiles"] and leaves==self.receipt["verified"]["leaves"]
         self.trips=[[sum(1<<(i-k*d) for k in (1,2,3)) for d in range(1,i//3+1)] for i in range(half)]
@@ -78,7 +80,7 @@ class Domain:
             chosen=[m for m in words if m&bit]
             if b:visit(b,chosen)
             else:assert not chosen
-        visit((0,0,21),list(self.words))
+        visit((0,0,self.threshold),list(self.words))
         return roots
 
     def census(self,p,found):
@@ -126,10 +128,10 @@ class Domain:
                 nm=f"cell{j}_{counter}";counter+=1
                 yes="".join(str(i)+"::" for i in ys)+f"Erdos142Interval90.Wide.sites {h} {m} true"
                 no="".join(str(i)+"::" for i in ns)+f"Erdos142Interval90.Wide.sites {h} {m} false"
-                lines.append(f"private theorem {nm} : ConditionalBranch bounds {2*h} 40 ({yes}) ({no}) :=\n  {body}")
+                lines.append(f"private theorem {nm} : ConditionalBranch bounds {2*h} {self.upper} ({yes}) ({no}) :=\n  {body}")
                 return nm
             finished=prove(self.words[m],[],[])
-            lines.append(f"private theorem hit{j} {{s : Nat → Bool}} (free : Free s {2*h}) (hm : mask s 0 {h} = {m}) :\n    count s 0 {2*h} ≤ 40 :=\n  {finished} bounds_sound s free (fun _ q => known_site hm q) (fun _ q => known_site hm q)")
+            lines.append(f"private theorem hit{j} {{s : Nat → Bool}} (free : Free s {2*h}) (hm : mask s 0 {h} = {m}) :\n    count s 0 {2*h} ≤ {self.upper} :=\n  {finished} bounds_sound s free (fun _ q => known_site hm q) (fun _ q => known_site hm q)")
         if not words:
             lines.append(f"theorem family : Family {h} members := empty_family {h}")
         else:
@@ -189,9 +191,9 @@ class Domain:
             name=f"prefix{q[0]}x{q[1]}"
             lines.append(f"private theorem {name} : Safe {h} {self.args(q)} :=\n  step (by decide) {x} ({y})")
             return name
-        root=process((0,0,21),outer,True)
+        root=process((0,0,self.threshold),outer,True)
         nm=target+"Complete";extras=[self.stem(i) for p,i in ids.items() if p[0]<5]
-        text=header(modules+extras)+"\n\n".join(outer)+f"\ntheorem upper{h*2} : FourTermInterval.Endpoint.Upper {2*h} 40 := upper {root}\n"
-        text+=f"theorem through{h*2} {{n : Nat}} (hn : n ≤ {2*h}) : FourTermInterval.Endpoint.Upper n 40 :=\n  FourTermInterval.Endpoint.shorter hn upper{h*2}\n"
+        text=header(modules+extras)+"\n\n".join(outer)+f"\ntheorem upper{h*2} : FourTermInterval.Endpoint.Upper {2*h} {self.upper} := upper {root}\n"
+        text+=f"theorem through{h*2} {{n : Nat}} (hn : n ≤ {2*h}) : FourTermInterval.Endpoint.Upper n {self.upper} :=\n  FourTermInterval.Endpoint.shorter hn upper{h*2}\n"
         (build/(nm+".lean")).write_text(text+END)
         return modules+[nm]

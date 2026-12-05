@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE.parent / "extrema"))
 from check import COMPILER, PIN, audit, kernel
 
 HALF = int(os.environ.get("HALF", "40"))
-LANES = 40
+LANES = int(os.environ.get("LANES", "40"))
 ORIGINAL = "fc105956bbf4a0a863ba88fad6ab32f2a39f6081"
 
 
@@ -38,9 +38,12 @@ def prepare(build, prior):
         fname = name + ".lean"
         shutil.copyfile(HERE.parent / folder / fname, build / fname)
         kernel(build, name)
-    base(build)
+    folder = (build/"midcases") if (build/"midcases").is_dir() else None
+    domain = Domain(HALF,folder)
+    base(build,domain.upper)
     kernel(build, "WideBase")
-    domain = Domain(HALF)
+    if (build/"MidWitnesses.lean").is_file():
+        kernel(build,"MidWitnesses")
     plan = domain.plan(LANES)
     plan.update(worker=os.environ["GITHUB_SHA"], physical_sha256=domain.receipt["physical_sha256"],
                 base_axioms=audit(build,"AuditWideBase",[("WideBase",NS+"."+name) for name in ("caps_sound","close","step","upper")]))
@@ -48,7 +51,7 @@ def prepare(build, prior):
 
 def lane(build,plan,index):
     assert 0<=index<LANES
-    domain=Domain(plan["half"])
+    domain=Domain(plan["half"], (build/"midcases") if (build/"midcases").is_dir() else None)
     front=domain.front()
     assert [list(p) for p,words in front]==plan["roots"]
     modules=[]; decls=[]; groups=plan["bins"][index]
@@ -72,7 +75,7 @@ def lane(build,plan,index):
             tape.add(build/leaf,arcname=leaf)
 
 def join(build,plan,version):
-    domain=Domain(plan["half"])
+    domain=Domain(plan["half"], (build/"midcases") if (build/"midcases").is_dir() else None)
     numbered=[];total=0
     for j in range(LANES):
         r=json.loads((build/f"wide-lane{j:02}.json").read_bytes())
@@ -83,9 +86,21 @@ def join(build,plan,version):
     for n in modules:kernel(build,n)
     width=2*domain.half
     decls=[(modules[-1],NS+"."+key+str(width)) for key in ("upper","through")]
+    if (build/"MidWitnesses.lean").is_file():
+        sharp_module=f"Wide{width}Sharp"
+        sharp_decl=f"sharp{width}"
+        source=(f"import {modules[-1]}\nimport MidWitnesses\n\nnamespace {NS}\n"
+                f"open FourTermInterval FourTermInterval.Endpoint\n"
+                f"theorem {sharp_decl} : Upper {width} {domain.upper} ∧ "
+                f"(∃ s : Nat → Bool, Free s {width} ∧ count s 0 {width} = {domain.upper}) :=\n"
+                f"  ⟨upper{width}, Erdos142Interval90.MiddleWitness.witness{width}⟩\n"
+                f"#print axioms {sharp_decl}\nend {NS}\n")
+        (build/(sharp_module+".lean")).write_text(source)
+        kernel(build,sharp_module)
+        decls.append((sharp_module,NS+"."+sharp_decl))
     verdict=audit(build,"AuditWideEnd",decls)
     sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(build.glob("Wide*.lean"))}
-    dump(build/"wide-receipt.json",dict(worker=plan["worker"],compiler=version,upper=40,width=width,
+    dump(build/"wide-receipt.json",dict(worker=plan["worker"],compiler=version,upper=domain.upper,width=width,
          profiles=total,frontiers=len(numbered),physical_sha256=plan["physical_sha256"],sources=sources,
          axioms=verdict,exit_status=0))
 if __name__ == "__main__":
