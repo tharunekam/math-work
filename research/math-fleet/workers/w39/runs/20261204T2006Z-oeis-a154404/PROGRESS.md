@@ -207,3 +207,7 @@ The single job independently reconstructs its least positive representative, che
 
 ## Matching upper and lower mean order on the 110 exceptional phases
 Each of these phases has an index where 23 is its sole zero-shift obstruction. A Fourier count of base-23 words with digits 0…11 in a fixed coprime residue class gives enough admissible Catalan indices to match the carry-based upper bound. The dyadic means of both indexed and distinct prime counts have order (log X)^(log_23(12)) on every one. The compressed 17933-bit wheel has sole blocking prime 12315241 at index 1986, giving a lower exponent 0.957544 for a positive proportion of its targets. Written proof and finite certificates are in `theory/parity-and-distinct-primes/EXACT-EXCEPTIONAL-ORDER.md`.
+
+
+## Original result bytes recovered and preserved
+`review/kernel-47449013231` holds the unmodified original ZIP, all 77 extracted files, the generated five-row theorem and raw outputs for 37 compiler invocations. Every one of the 527 original axiom reports matched the resulting proof manifest. `search/activation-gap-fresh-lifts/evidence/witnesses.bin` now preserves all 1910106 original witness bytes in Git, with SHA-256 0700a9f4fc27d8472de64a42b81e4eff2a2d0ee0264a1e103904e8e2b9b3752f. The archive export performed no new Lean compilation or search.
