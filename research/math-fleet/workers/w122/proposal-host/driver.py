@@ -44,7 +44,7 @@ def main():
     if not owner or hashlib.sha1(owner.encode()).hexdigest()!=OWNER_DIGEST or old["phase"]!="work":
         print("W122_PROPOSAL unavailable");return
     action={"task":"mo-511399","track":"lefttosolve","run_id":owner,"op":op,"now":now}
-    if op=="heartbeat":action["generation"]=8
+    if op=="heartbeat":action["generation"]=9
     elif old["generation"]!=8 or old["expires_at"]>now:
         print("W122_PROPOSAL unavailable");return
     with tempfile.TemporaryDirectory() as fold:
