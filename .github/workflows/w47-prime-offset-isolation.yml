@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 4a6e90a377feacc65f94e5c198bea881549120d8
+          ref: 74c108c7223dc781af7cf17bc6cea81ba8c5548b
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -26,9 +26,9 @@ jobs:
       - name: Stage prime offset isolation and Dirichlet recurrence
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 4a6e90a377feacc65f94e5c198bea881549120d8
+          test "$(git -C research-checkout rev-parse HEAD)" = 74c108c7223dc781af7cf17bc6cea81ba8c5548b
           mkdir -p packet results
-          cp research-checkout/research/math-fleet/workers/w47/runs/a154258/analysis/PrimeOffsetIsolation.lean packet/
+          cp research-checkout/research/math-fleet/workers/w47/runs/a154258/analysis/{PrimeOffsetIsolation,SinglePrimeWindow}.lean packet/
           sha256sum packet/*.lean > results/source-sha256
           git -C research-checkout rev-parse HEAD > results/source-commit
       - name: Install the pinned toolchain and compiled dependencies
@@ -58,7 +58,7 @@ jobs:
             cd ../packet
             export LEAN_PATH="$PWD:$abs_paths"
             result=0
-            for name in PrimeOffsetIsolation; do
+            for name in PrimeOffsetIsolation SinglePrimeWindow; do
               printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands
               if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then
                 echo 0 > "../results/$name.exit"
