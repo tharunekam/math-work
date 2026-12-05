@@ -1,0 +1,167 @@
+name: W113 check an authenticated published fork part
+on:
+  workflow_call:
+    inputs:
+      request:
+        required: true
+        type: string
+      part:
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w113-clean-fork-${{ inputs.part }}
+  cancel-in-progress: false
+env:
+  SCRIPT: control/research/math-fleet/workers/w113/release/clean-batches/clean_batch.py
+  REQUEST: control/${{ inputs.request }}
+jobs:
+  authenticate:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.bind.outputs.matrix }}
+      sparse: ${{ steps.setup.outputs.sparse }}
+      fork: ${{ steps.setup.outputs.fork_commit }}
+      binding: ${{ steps.bind.outputs.sha256 }}
+    steps:
+      - name: Check out the append-only publication request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w113/release/clean-batches
+      - name: Check out the registered 654-file plan
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 509ee75afc661d35683ea84609a34730c63906fc
+          path: plan
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w113/release/final/full-plan
+      - id: setup
+        name: Resolve source, registration and prerequisites
+        run: python3 -S "$SCRIPT" setup --request "$REQUEST" --plan plan
+      - name: Fetch only the original evidence packet and index
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registered
+          ref: ${{ steps.setup.outputs.registration_commit }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /${{ steps.setup.outputs.registration_index }}
+            /${{ steps.setup.outputs.registration_packet }}
+      - name: Check out the actual published fork with its parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.setup.outputs.fork_commit }}
+          path: checker
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ steps.setup.outputs.sparse }}
+      - id: checker
+        name: Read the authenticated upstream checker revision
+        run: python3 -S "$SCRIPT" pinned_base --request "$REQUEST" --registration registered
+      - id: bind
+        name: Verify the exact one-parent delta and accepted source bytes
+        env:
+          BASE: ${{ steps.checker.outputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git -C checker fetch --no-tags --depth=1 https://github.com/lefttosolve2/open-math-agents.git "$BASE"
+          python3 -S "$SCRIPT" plan --request "$REQUEST" --plan plan --registration registered --checker checker --out bound/binding.json
+          echo "sha256=$(sha256sum bound/binding.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-clean-${{ inputs.part }}-${{ steps.setup.outputs.fork_commit }}-binding
+          path: bound/binding.json
+          if-no-files-found: error
+          retention-days: 30
+  check:
+    needs: authenticate
+    name: Original checker lane ${{ matrix.lane }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.authenticate.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/w113-modular-lean
+            research/math-fleet/workers/w113/release/clean-batches
+      - uses: ./control/.github/actions/w113-modular-lean
+      - name: Check out the exact published sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: checker
+          repository: tharunekam/open-math-agents
+          ref: ${{ needs.authenticate.outputs.fork }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ needs.authenticate.outputs.sparse }}
+      - name: Check out the pinned Formal Conjectures source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w113-clean-${{ inputs.part }}-${{ needs.authenticate.outputs.fork }}-binding
+          path: bound
+      - name: Restore pinned Mathlib dependencies
+        working-directory: formal
+        run: lake exe cache get
+      - name: Check real files and capture unmodified verdicts
+        env:
+          BINDING_SHA256: ${{ needs.authenticate.outputs.binding }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 -S "$SCRIPT" run_lane --binding bound/binding.json --binding-sha256 "$BINDING_SHA256" \
+            --checker checker --formal formal --lane "$LANE" --out raw
+      - name: Retain original checker output and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-clean-${{ inputs.part }}-${{ needs.authenticate.outputs.fork }}-lane-${{ matrix.lane }}
+          path: raw/
+          if-no-files-found: warn
+          retention-days: 30
+  aggregate:
+    needs: [authenticate, check]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w113/release/clean-batches
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w113-clean-${{ inputs.part }}-${{ needs.authenticate.outputs.fork }}-binding
+          path: result
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w113-clean-${{ inputs.part }}-${{ needs.authenticate.outputs.fork }}-lane-*
+          path: result/lanes
+      - name: Authenticate every original verdict and prove full coverage
+        env:
+          BINDING_SHA256: ${{ needs.authenticate.outputs.binding }}
+        run: python3 -S "$SCRIPT" merge --binding result/binding.json --binding-sha256 "$BINDING_SHA256" --results result/lanes --out result/batch-verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-clean-${{ inputs.part }}-${{ needs.authenticate.outputs.fork }}-verified
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+

@@ -1,0 +1,42 @@
+name: W113 verify published clean fork batches
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/release/clean-batches/requests/part-*.json
+permissions:
+  contents: read
+jobs:
+  requests:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.parts.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w113/release/clean-batches
+      - id: parts
+        name: Discover newly registered published commits
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$BEFORE"
+          python3 -S research/math-fleet/workers/w113/release/clean-batches/clean_batch.py discover --control . --before "$BEFORE" --head "$HEAD"
+  verify:
+    needs: requests
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.requests.outputs.matrix) }}
+    uses: ./.github/workflows/w113-check-published-fork-part.yml
+    with:
+      request: ${{ matrix.request }}
+      part: ${{ matrix.part }}
+    permissions:
+      actions: read
+      contents: read
+
