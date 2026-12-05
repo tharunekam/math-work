@@ -2,7 +2,6 @@ import FleetHelpers.CliqueFaces
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-! The average number of bad extensions, divided by choose(s,r−1), decreases along full faces. -/
@@ -33,7 +32,6 @@ theorem opposite_counts {α : Type*} (W : Finset α) (a b : α → ℕ) (C : ℕ
   change W.card*P ≤ A*B
   have l := congrArg (fun z : ℕ => W.card*z) weighted
   have h := congrArg (fun z : ℕ => A*z) totals
-  dsimp only at l h
   nlinarith only [cs,l,h]
 
 variable {V : Type*} [Fintype V] [DecidableEq V]

@@ -55,7 +55,8 @@ def no_placeholders(source):
             depth = 1
         # Lean also accepts `constant` as a local identifier in a proof.
         line_prefix = source[source.rfind("\n", 0, i) + 1:i].strip()
-        declaration = word == "constant" and line_prefix in {"", "private", "protected"}
+        field_type = re.match(r"\s*:", source[token.end():]) if word == "constant" else None
+        declaration = word == "constant" and line_prefix in {"", "private", "protected"} and not field_type
         require(not declaration and word not in {"sorry", "admit", "sorryAx", "axiom", "native_decide"},
                 f"Forbidden proof placeholder, axiom or tactic: {word}")
         i = token.end()

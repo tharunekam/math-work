@@ -37,8 +37,7 @@ theorem failed_extension_sum (H : Finset (Finset V)) (r : ℕ) (S : Finset V) (f
         S.filter (fun y => x ∈ no H r (S.erase y)) := by
       apply filter_congr
       intro y _
-      have erased : x ∉ S.erase y := fun hy => absent (mem_erase.mp hy).2
-      simp [no,erased]
+      simp [no, absent]
     rw [← card_filter,← eq]
     exact bad_swaps_lower H r S x absent full hbad
   calc
