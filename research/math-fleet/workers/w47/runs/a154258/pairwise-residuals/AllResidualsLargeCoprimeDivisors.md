@@ -1,0 +1,13 @@
+# Every small residual has a large divisor coprime to the divisors chosen on every other row
+
+Take any distinct integer shifts x_1,…,x_m in [0,H] with n−H≥2. Write r_i=n−x_i and P_i=∏_{j≠i}r_j. The explicit divisors
+```
+u_i = r_i / gcd(r_i,P_i)
+```
+are pairwise coprime and obey u_i ≥ (n−H)/H^(m−1) for H≥1. In particular, if H^(m−1)<n−H then ALL m residuals are multiplicatively independent with unrestricted integer exponents. This improves the earlier dissociation and rank estimate and applies to the entire chosen shift family.
+
+Proof. Reduce P_i modulo r_i. It is congruent to the nonzero signed integer ∏_{j≠i}(x_i−x_j), whose absolute value is at most H^(m−1). This bounds the gcd and proves the displayed lower bound. For any prime p, write v_i=v_p(r_i). Its exponent in u_i is max(0,v_i−∑_{j≠i}v_j). This can be positive for at most one i, so the u_i are pairwise coprime. If every u_i>1, choose one p_i dividing it. The valuation of p_i in r_i exceeds the sum of its valuations in every other residual. In a nonzero integral multiplicative relation ∏r_i^(c_i)=1, choose i maximizing |c_i|. Taking p_i-adic valuations gives |c_i|v_i≤|c_i|∑_{j≠i}v_j, impossible. Equivalently the selected valuation columns form a strictly diagonally dominant square minor. This gives full rational rank. First powers or an integral direct summand need a further condition and were separately proved in the finite 978-row example.
+
+For every η>0 choose c_η>0 sufficiently small. For every sufficiently large n and every distinct original admissible shift x=F_s+F_t²≤H=exp(c_η(log n)^(1/3)), there are pairwise coprime divisors u_x of the corresponding odd residuals, each ≥n^(1−η)/2. Indeed the whole family has m=O((log H)²) shifts by Fibonacci growth, hence H^(m−1)≤n^η and n−H≥n/2. For η<1 this proves full multiplicative independence of every residual in the entire range. The exact parity grid has ≍(log H)² distinct shifts, so the resulting rank is ≫_η(log n)^(2/3), with no logarithmic loss. A positive proportion of the u_x have a prime factor exceeding a constant times m log m: the pairwise coprimality allows the first ⌊m/2⌋ odd primes to divide at most that many u_x. These assigned primes are distinct. For a single fixed Fibonacci coordinate the same argument gives the full family up to H=exp(c_η√log n), with m=O(log H).
+
+The assumption H^(m−1)<n−H is deliberately explicit and works for arbitrary shift sets. It can be improved row by row by inserting ∏_{j≠i}|x_i−x_j| in the denominator instead of the common power of H. All conclusions concern divisors of the residuals; primality of a whole residual is a separate requirement.
