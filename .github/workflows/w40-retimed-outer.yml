@@ -1,0 +1,165 @@
+name: W40 retimed exact original outer implication
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-retimed-outer.yml
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+jobs:
+  canonical:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: lefttosolve2/open-math-agents
+          ref: 1c323b229d9b2ef8cf00cf0c7da663898c1b7a52
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos107.erdos_107*
+      - name: Prepare and independently compile original canonical reductions
+        run: |
+          set -euo pipefail
+          installer="evidence/$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lean --version | grep -F '819816b2'
+          lake exe cache get || lake exe cache get
+          lake build FormalConjecturesUtil
+          cd ..
+          export LEAN_PATH=$(cd formal && lake env python3 -c 'import os,pathlib;print(os.pathsep.join(str(pathlib.Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')
+          bin="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+          python3 "evidence/$PACKET/resume-g2/hosted/canonical_prerequisites.py" upstream formal "$bin" canonical
+      - name: Verify the 260 symbolic transitions and the unmodified finite outer argument
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin:$PATH"
+          dep_paths=$(cd formal && "$HOME/.elan/bin/lake" env python3 -c 'import os,pathlib;print(os.pathsep.join(str(pathlib.Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')
+          export LEAN_PATH="$PWD/canonical:$PWD/formal/.lake/build/lib/lean:$dep_paths"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,lzma,os,re,shutil,subprocess,sys
+          base=Path(os.environ["PACKET"]).resolve()
+          base=Path.cwd()/"evidence"/os.environ["PACKET"]/"resume-g2"
+          packet=base/"world-board/retimed-global"
+          checker=base/"shared-cubes/hosted-47461979201/check_module.py"
+          stage=Path("stage").resolve()
+          stage.mkdir(exist_ok=True)
+          out=stage/"report";out.mkdir(exist_ok=True)
+          lean=shutil.which("lean")
+          assert lean and "819816b2" in subprocess.check_output([lean,"--version"],text=True)
+          raw=lzma.decompress(next(packet.glob("*.lean.xz")).read_bytes())
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          assert len(raw)==402827 and sha(raw)=="6db3ea72e7c23ba2cc27c8c5fb75df26300a54f15cb49826a419147b9a11f4da"
+          s=raw.decode()
+          first,body=s.split("\n",1)
+          assert first=="import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1"
+          records={}
+          def check(name,code):
+              f=stage/(name+".lean")
+              f.write_text(code)
+              subprocess.run([sys.executable,str(checker),str(stage),lean,name],check=True)
+              r=json.loads((stage/(name+".json")).read_bytes())
+              assert r["exit"]==0 and r["stderr"]=="" and not any(x in r["stdout"] for x in ["sorryAx","warning:","error:"])
+              for group in re.findall(r"depends on axioms: \[([^\]]*)\]",r["stdout"]):
+                  assert set(group.split(", "))<={"propext","Classical.choice","Quot.sound"}
+              assert sha(f.read_bytes())==r["source_sha256"] and sha((stage/(name+".olean")).read_bytes())==r["olean_sha256"]
+              shutil.copyfile(f,out/f.name);shutil.copyfile(stage/(name+".json"),out/(name+".json"))
+              records[name]=r
+          headers=list(re.finditer(r"(?m)^namespace (Global(?:Seed|Prefix)\d+)\n",body))
+          assert len(headers)==30 and [m[1] for m in headers]==[p+str(i) for i in range(15) for p in ["GlobalSeed","GlobalPrefix"]]
+          check("BoundInitialBase","import Init\n"+body[:headers[0].start()])
+          previous="BoundInitialBase"
+          last_end=body.index("end GlobalPrefix14",headers[-1].start())+len("end GlobalPrefix14")
+          for i,header in enumerate(headers):
+              end=headers[i+1].start() if i+1<len(headers) else last_end
+              name="Bound"+header[1]
+              check(name,"import "+previous+"\n"+body[header.start():end]+"\n")
+              previous=name
+          gate=body.index("namespace W40Joint\nopen W40PackedBoard",body.index("def b260 := advance"))
+          stages=body[last_end:gate]
+          pattern=r'def b(\d+) := advance (initial|b\d+) (\d+) (\d+) \(by\n  refine ⟨\?v,\?e⟩\n  case e => conv => lhs; reduce\)'
+          matches=list(re.finditer(pattern,stages))
+          assert len(matches)==260
+          for i,m in enumerate(matches,1):assert int(m[1])==i and m[2]==("initial" if i==1 else "b"+str(i-1))
+          symbolic=re.sub(pattern,lambda m:f"def b{m[1]} := advance {m[2]} {m[3]} {m[4]} ⟨_,rfl⟩",stages)
+          assert "case e => conv => lhs; reduce)" not in symbolic
+          unique="""
+          namespace W40WaveTape
+          open W40PackedBoard W40Joint W40SharedWorlds
+          theorem normalized_result_unique {rs : List Region} (old : State rs) (page length : Nat)
+              (x y : {b : Board // sweep ((W40RiceTape.span page length).map read) mask old.val = b}) :
+              advance old page length x = advance old page length y := by
+            apply Subtype.ext
+            exact x.property.symm.trans y.property
+          end W40WaveTape
+          #print axioms W40WaveTape.normalized_result_unique
+          #print axioms W40WaveTape.b260
+          """
+          check("BoundRetimedStages","import "+previous+"\n"+symbolic+unique)
+          outer_start=body.index("namespace W40FullCover",gate)
+          checker_start=body.index("theorem W40FullCover.exactTarget",outer_start)
+          gate_src=body[gate:outer_start]
+          assert "def closed := (conflicts W40WaveTape.b260.val 1040 &&& W40WaveTape.mask) == W40WaveTape.mask" in gate_src
+          check("BoundRetimedGate","import BoundRetimedStages\n"+gate_src+"\n#print axioms W40Joint.geometric\n")
+          outer=body[outer_start:checker_start]
+          before,after=outer.split("private theorem joinAll",1)
+          joint,after=after.split("\n",1)
+          grouped,tail=after.split("theorem gAll",1)
+          check("BoundCoverLogic","import BoundRetimedGate\n"+before+"end W40FullCover\n#print axioms W40FullCover.fast_sound\n")
+          group_starts=list(re.finditer(r"set_option maxRecDepth 16384 in\nset_option maxHeartbeats 4000000 in\ndef g(\d+) :",grouped))
+          assert len(group_starts)==15
+          open_cover="namespace W40FullCover\nopen W40Coloring W40Reflection W40PairData W40FullPairs\n"
+          parts=[];all_text=""
+          for i,m in enumerate(group_starts):
+              assert int(m[1])==i
+              end=group_starts[i+1].start() if i+1<len(group_starts) else len(grouped)
+              chunk=grouped[m.start():end];all_text+=chunk
+              n="BoundCoverRows"+str(i);parts.append(n)
+              check(n,"import BoundCoverLogic\n"+open_cover+chunk+"end W40FullCover\n"+f"#print axioms W40FullCover.g{i}\n#print axioms W40FullCover.f{i}\n")
+          assert all_text==grouped
+          check("BoundVerified","".join("import "+n+"\n" for n in parts)+open_cover+"private theorem joinAll"+joint+"\ntheorem gAll"+tail+"\n#print axioms W40FullCover.cover\n")
+          typed=body[checker_start:].splitlines()[0]
+          assert typed.endswith(" := W40FullCover.cover passes")
+          canonical=first+"\nimport BoundVerified\n\n/-! The retimed original-row Erdős 107 certificate reduces to one terminal conflict equation. -/\n\n"+typed+"\n"+"""
+          theorem W40RetimedConditional.exactTarget
+              (closed : ((W40PackedBoard.conflicts W40WaveTape.b260.val 1040 &&& W40WaveTape.mask) == W40WaveTape.mask) = true) :
+              OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1 := W40FullCover.exactTarget closed
+          #print axioms W40RetimedConditional.exactTarget
+          """
+          check("BoundCanonical",canonical)
+          final=records["BoundCanonical"]
+          assert "W40RetimedConditional.exactTarget" in final["stdout"]
+          shutil.copyfile(stage/"BoundCanonical.olean",out/"BoundCanonical.olean")
+          (out/"source-binding.json").write_text(json.dumps(dict(candidate_sha256=sha(raw),candidate_bytes=len(raw),stages=len(matches),arithmetic_blocks=len(group_starts),physical_seed_modules=len(headers),outer_text_sha256=sha(outer.encode()),canonical_source_sha256=final["source_sha256"],canonical_olean_sha256=final["olean_sha256"],commit=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],unique_normalization_theorem=True,only_premise="((conflicts b260.val 1040 &&& mask) == mask) = true"),indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w40-retimed-outer-${{ github.sha }}
+          path: |
+            stage/report/
+            canonical/prerequisite-receipt.json
+            stage/*.json
+          retention-days: 30
+          if-no-files-found: warn
