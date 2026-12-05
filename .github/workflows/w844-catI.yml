@@ -12,7 +12,7 @@ permissions:
   contents: write
 jobs:
   cat:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 100
     strategy:
       fail-fast: false
@@ -72,8 +72,10 @@ jobs:
         run: |
           set -uo pipefail
           echo 'lake env lean ExactCatI.lean' > ../results/command.txt
+          date -u +%FT%TZ > ../results/elaboration-start.txt
           lake env lean ExactCatI.lean > ../results/check.stdout 2> ../results/check.stderr
           rc=$?
+          date -u +%FT%TZ > ../results/elaboration-finish.txt
           echo "$rc" > ../results/check.exit
           cat ../results/check.stdout
           cat ../results/check.stderr >&2

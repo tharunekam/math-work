@@ -11,7 +11,7 @@ permissions:
   contents: write
 jobs:
   middle:
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 100
     env:
       RANKS: research/math-fleet/workers/w844/ranks
@@ -19,6 +19,10 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
+      - name: Select GNU utilities used by the reproducible checker setup
+        run: |
+          brew list --versions coreutils >/dev/null || brew install coreutils
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
@@ -69,8 +73,10 @@ jobs:
         run: |
           set -uo pipefail
           echo 'lake env lean ExactMiddle.lean' > ../results/command.txt
+          date -u +%FT%TZ > ../results/elaboration-start.txt
           lake env lean ExactMiddle.lean > ../results/check.stdout 2> ../results/check.stderr
           rc=$?
+          date -u +%FT%TZ > ../results/elaboration-finish.txt
           echo "$rc" > ../results/check.exit
           cat ../results/check.stdout
           cat ../results/check.stderr >&2
