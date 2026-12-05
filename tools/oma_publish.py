@@ -34,7 +34,7 @@ STATE_REF = "refs/remotes/oma-publisher"
 RECHECK = {"partially_landed", "earlier_pr", "upstream_inputs_changed", "upstream_target_changed",
            "overlapping_pr", "worker_handoff_changed", "site_overlap", "dependency_recovery_hold"}
 SOURCE_PATH = re.compile(r"(?:proofs|reductions|statements)/[A-Za-z0-9_.'-]{1,200}\.lean")
-WORKER = re.compile(r"w(?:0[1-9]|10)")
+WORKER = re.compile(r"w(?:0[1-9]|[1-9][0-9]+)")
 GIT_SHA = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 BATCH_REF = re.compile(r"oma/batch-[A-Za-z0-9-]{1,80}")
