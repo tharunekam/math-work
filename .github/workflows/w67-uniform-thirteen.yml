@@ -1,0 +1,33 @@
+name: W67 independent thirteen-colour density checks
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/uniform-thirteen-ci/request.json]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w67/uniform-thirteen-ci/
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/fourteen/order12.json.gz
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-twelve/maximum_directions.cpp
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-thirteen/
+      - name: Run opposing-pair and outgoing-row checks
+        env:
+          SOURCE: research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations
+          CHECKER: research/math-fleet/workers/w67/uniform-thirteen-ci/check.py
+        run: python3 "$CHECKER" "$SOURCE"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-uniform-thirteen-independent
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
