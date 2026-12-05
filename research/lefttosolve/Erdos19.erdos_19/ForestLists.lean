@@ -11,12 +11,12 @@ def endpointsMeet {E V : Type*} (tail head : E → V) (a b : E) : Prop :=
 /-- Color a rooted forest from edge lists. Each edge points away from its
 root, as witnessed by increasing levels and at most one edge entering any
 vertex. A pairwise union bound suffices at each outgoing star. -/
-theorem forest_list_coloring {E V C : Type*} [DecidableEq E] [DecidableEq V] [DecidableEq C]
+theorem forest_root_lists_coloring {E V C : Type*} [DecidableEq E] [DecidableEq V] [DecidableEq C]
     (P : Finset E) (tail head : E → V) (level : V → ℕ)
     (growth : ∀ e ∈ P, level (tail e) < level (head e))
     (childUnique : Set.InjOn head (P : Set E))
     (fallback : C) (L : E → Finset C)
-    (size : ∀ e ∈ P, 2 ≤ (L e).card)
+    (size : ∀ e ∈ P, (P.filter (fun b => head b = tail e)).card < (L e).card)
     (pairUnion : ∀ e ∈ P, ∀ f ∈ P, e ≠ f → tail e = tail f →
       (P.filter (fun a => tail a = tail e ∨ head a = tail e)).card ≤ (L e ∪ L f).card) :
     ∃ c : E → C, (∀ e ∈ P, c e ∈ L e) ∧
@@ -57,11 +57,6 @@ theorem forest_list_coloring {E V C : Type*} [DecidableEq E] [DecidableEq V] [De
   let I := F.filter (fun a => head a = u)
   let used := I.image c
   let incident := P.filter (fun a => tail a = u ∨ head a = u)
-  have one : I.card ≤ 1 := by
-    apply card_le_one.mpr
-    intro a ha b hb
-    exact childUnique (fsub (mem_filter.mp ha).1) (fsub (mem_filter.mp hb).1)
-      ((mem_filter.mp ha).2.trans (mem_filter.mp hb).2.symm)
   have usedCard : used.card ≤ I.card := card_image_le
   have separate : Disjoint T I := disjoint_left.mpr (fun _ ht hi =>
     disjoint_left.mp apart (mem_filter.mp hi).1 ht)
@@ -78,8 +73,11 @@ theorem forest_list_coloring {E V C : Type*} [DecidableEq E] [DecidableEq V] [De
       have fs : (pendantFiber T (fun _ => ()) h).card ≤ T.card := card_le_card (filter_subset _ _)
       omega
     · intro a ha
-      have := size a (tsub ha)
-      omega
+      have subset : I ⊆ P.filter (fun b => head b = tail a) := by
+        intro b hb
+        exact mem_filter.mpr ⟨fsub (mem_filter.mp hb).1,
+          (mem_filter.mp hb).2.trans (mem_filter.mp ha).2.symm⟩
+      exact lt_of_le_of_lt (usedCard.trans (card_le_card subset)) (size a (tsub ha))
     · intro a ha b hb ne _
       have au := (mem_filter.mp ha).2
       have bu := (mem_filter.mp hb).2
@@ -115,5 +113,26 @@ theorem forest_list_coloring {E V C : Type*} [DecidableEq E] [DecidableEq V] [De
   have joined : a ∈ F ∪ T := union.symm ▸ ha
   rw [keep a at']
   exact listed a ((mem_union.mp joined).resolve_right at')
+
+/-- The uniform two-color singleton bound is sufficient for any rooted forest. -/
+theorem forest_list_coloring {E V C : Type*} [DecidableEq E] [DecidableEq V] [DecidableEq C]
+    (P : Finset E) (tail head : E → V) (level : V → ℕ)
+    (growth : ∀ e ∈ P, level (tail e) < level (head e))
+    (childUnique : Set.InjOn head (P : Set E))
+    (fallback : C) (L : E → Finset C)
+    (size : ∀ e ∈ P, 2 ≤ (L e).card)
+    (pairUnion : ∀ e ∈ P, ∀ f ∈ P, e ≠ f → tail e = tail f →
+      (P.filter (fun a => tail a = tail e ∨ head a = tail e)).card ≤ (L e ∪ L f).card) :
+    ∃ c : E → C, (∀ e ∈ P, c e ∈ L e) ∧
+      ∀ e ∈ P, ∀ f ∈ P, e ≠ f → endpointsMeet tail head e f → c e ≠ c f := by
+  apply forest_root_lists_coloring P tail head level growth childUnique fallback L _ pairUnion
+  intro e he
+  have one : (P.filter (fun a => head a = tail e)).card ≤ 1 := by
+    apply card_le_one.mpr
+    intro a ha b hb
+    exact childUnique (mem_filter.mp ha).1 (mem_filter.mp hb).1
+      ((mem_filter.mp ha).2.trans (mem_filter.mp hb).2.symm)
+  have available := size e he
+  omega
 
 end W64.PairPalette
