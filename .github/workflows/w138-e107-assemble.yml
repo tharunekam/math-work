@@ -14,43 +14,21 @@ jobs:
     timeout-minutes: 35
     steps:
       - name: Check out solver and the accepted W93 library
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: |
             verification/w138-e107-solver
             research/math-fleet/workers/w93
       - name: Check out the exact seven-pin semantic adapter
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 4e15b4c7c40f533d8d08d0068b87cf18a14ca321
           sparse-checkout: research/math-fleet/workers/w138/bridge
           path: semantic
-      - name: Wait for the named source-run certificate artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Reconstruct the archived original proof from its exact checked raw certificate
         run: |
-          for attempt in $(seq 1 100); do
-            count=$(gh api repos/tharunekam/math-work/actions/runs/47500776245/artifacts --jq '[.artifacts[] | select(.name == "w138-checked-boolean-certificates")] | length')
-            if test "$count" -ge 1; then exit 0; fi
-            outcome=$(gh api repos/tharunekam/math-work/actions/runs/47500776245 --jq '.conclusion // ""')
-            if test -n "$outcome"; then exit 1; fi
-            sleep 12
-          done
-          exit 1
-      - uses: actions/download-artifact@v4
-        with:
-          name: w138-checked-boolean-certificates
-          run-id: 47500776245
-          github-token: ${{ github.token }}
-          path: checked
-      - name: Pack each independently verified seed and retain smallest
-        run: |
-          ls -lh checked
-          if ! compgen -G 'checked/seed-*.lrat.gz' >/dev/null; then
-            cat checked/SAT_RECEIPT.json
-            exit 1
-          fi
-          python3 verification/w138-e107-solver/assemble.py semantic/research/math-fleet/workers/w138/bridge/SemanticToH1.lean verification/w138-e107-solver/portable checked/seed-*.lrat.gz
+          gzip -cd verification/w138-e107-solver/direct/best1.lrat.gz | sha256sum | awk '{if ($1 != "3d3bf392fd32aee34d95e8d70a5624a0cb6133007eb13544888e9927b5a915b7") exit 1}'
+          python3 verification/w138-e107-solver/assemble.py semantic/research/math-fleet/workers/w138/bridge/SemanticToH1.lean verification/w138-e107-solver/portable verification/w138-e107-solver/direct/best1.lrat.gz
       - name: Audit result and checkpoint the exact candidate
         run: |
           cd verification/w138-e107-solver/portable
@@ -63,7 +41,7 @@ jobs:
           git commit -m 'Erdős 107 H1: archive exact seven-pin proof candidate and finite certificate assembly receipts'
           git pull --rebase origin verification/w138-e107-solver-20261205
           git push origin HEAD:refs/heads/verification/w138-e107-solver-20261205
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w138-portable-lean-certificate
           path: verification/w138-e107-solver/portable
