@@ -13,3 +13,11 @@ This is at most 45+5bᵥ+L. Thus bᵥ≥2 everywhere. A subset avoiding the h ex
 If h=0 the full 27 blank edges exceed 16. If h=1, deletion of a vertex of its exceptional triple must remove at least 27−15=12 blank edges, which exceeds the maximum degree 11. The same argument excludes a vertex common to both exceptional triples at h=2. If the two triples are disjoint, deleting one vertex from each must remove at least 27−14=13 blank edges. The two minimum blank degrees on these triples therefore sum to at least 13, accounting for at least 39 blank incidences there. The other ten vertices contribute at least 20 further incidences, but the total is 54.
 
 Thus a counterexample to the sixteen-colour 5/9 bound would require **E=334 and A≥91**. The balanced 5,5,6 construction gives B=755. The 334-edge case is still open here.
+
+The exact fourteen-colour bound improves the global sixteen-colour score interval to 755≤B≤760. Every possible violation of 5/9 has exactly 334 ordinary triples and either 91 or 92 directions. The deletion inequalities are in residual-334.md.
+
+The pointwise pair-deletion and cover argument in score760/RESULT.md excludes 92 directions. The score interval is now 755–759, with a single remaining candidate above 5/9. Its independent orbit verifier covers all 41,698,891,230,360 labelled six-triple systems.
+
+The remaining 91-direction case has between five and eleven nonfork exceptional triples. Every point misses at least two of them. A separate finite check exhausts the seven possible four-triple types after the cover reductions. See residual-91-holes.md.
+
+The global conclusions use the explicit ordinary input coverage assumptions recorded in ../uniform-fourteen/RESULT.md, including the separate size-173 provenance check.

@@ -11,3 +11,11 @@ Consequently h≥3. For h=0, 29 blank edges exceed 16. A vertex meeting every ex
 For h=2 put L=Σ max(−u,0). The bound u²≥3|u|−2 at all integral u gives Σ|u|≤18, and its parity is odd. Thus L=(Σ|u|+5)/2≤11. From the ordinary degree floor 61 we have 5bᵥ≥16−L, so all bᵥ≥1. If bᵥ=1 we need L=11, uᵥ=0, and every negative deviation at an incoming source: equality forces uᵥ(uᵥ+1)=0 and v itself cannot be negative. In that case Σ|u|=17. Applying u²≥3|u|−2 to the nonzero vertices only shows there are at least (51−23)/2=14 nonzero deviations. At most two vertices can have b=1. Consequently the ten vertices outside the exceptional triples contribute at least eighteen additional blank incidences, incompatible with the total 58.
 
 The remaining E=334,A=91 cases therefore have h=3,…,11 and minimum ordinary degree at least 61.
+
+## Improved score restriction from fourteen-colour equality
+
+A fifteen-colour deletion with at most 274 ordinary edges has score at most 624. Indeed 13B′−2E′≤7575 by summing the fourteen-colour cap 505, and 13·625−2·274=7577. Every deletion of the residual sixteen-colour family has at most 273 ordinary edges, including when surplus directions are restored: deleting directions preserves the ordinary skeleton. Each ordinary edge on sixteen colours survives thirteen deletions and each direction survives fourteen, hence 14B−2·334≤16·624. This gives **B≤760**. A counterexample to 5/9 must therefore have E=334 and A=91 or 92. The global maximum lies between the witness score 755 and 760 inclusive.
+
+At A=91, put Dᵥ=61+tᵥ for the ordinary degree. The deletion score is 2(273−tᵥ)+76+bᵥ=622−2tᵥ+bᵥ. Thus bᵥ≤2+2tᵥ at every point. At A=92 the corresponding inequality strengthens to bᵥ≤1+2tᵥ. In both cases Σtᵥ=26.
+
+The subsequent score760/RESULT.md excludes A=92. The unit interval above 5/9 now consists of the single score B=759 at A=91.

@@ -1,0 +1,82 @@
+name: W67 independent uniform fourteen-colour replay
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths:
+      - .github/workflows/w67-uniform-fourteen-replay.yml
+      - .github/w67-uniform-fourteen-replay.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-parents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: Read the exact baseline from the triggering commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          control=.github/w67-uniform-fourteen-replay.json
+          target=$(jq -er '.path' "$control")
+          expected=$(jq -er '.tree' "$control")
+          [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$target" == research/math-fleet/workers/w67/* ]]
+          [[ "$(git rev-parse "$GITHUB_SHA:$target")" == "$expected" ]]
+          mkdir baseline
+          git archive "$expected" checker per-root manifest.json verify.cjs replay.cjs | tar -x -C baseline
+          echo "W67_BASELINE_TREE=$expected" >> "$GITHUB_ENV"
+      - name: Recompute every assigned starting family
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: node baseline/replay.cjs shard "$SHARD" 16 output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uniform14-roots-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: output/*.jsonl
+          if-no-files-found: error
+  join:
+    needs: verify-parents
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: Read the exact baseline from the triggering commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          control=.github/w67-uniform-fourteen-replay.json
+          target=$(jq -er '.path' "$control")
+          expected=$(jq -er '.tree' "$control")
+          [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$target" == research/math-fleet/workers/w67/* ]]
+          [[ "$(git rev-parse "$GITHUB_SHA:$target")" == "$expected" ]]
+          mkdir baseline
+          git archive "$expected" checker per-root manifest.json verify.cjs replay.cjs | tar -x -C baseline
+          echo "W67_BASELINE_TREE=$expected" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: uniform14-roots-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: output
+          merge-multiple: true
+      - name: Reconcile the full union
+        run: node baseline/replay.cjs join 16 output summary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uniform14-complete-${{ github.run_id }}-${{ github.run_attempt }}
+          path: summary.json
+          if-no-files-found: error

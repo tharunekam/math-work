@@ -1,0 +1,44 @@
+# Exact uniform fourteen-colour maximum
+
+A symmetric rule on 14 equally weighted colours accepts an ordered triple if the corresponding multiset is admitted. It is tetrahedron-free when no four-position word has all four of its triples admitted. Its largest accepted density is **1515/2744**, using the ordinary fourteen-vertex census attributed to Klas Markström. The cyclic 4,5,5 construction attains this value. An independent full Lean verification of the finite calculation remains open. The upstream problem asks for explicit Turán densities for every pair of uniformity and clique order in its stated range.
+
+## Reduction by the number of ordinary triples
+
+Let E be the number of admitted triples of distinct colours. Let i→j mean that the multiset i,i,j is admitted, and let A count these arcs. The word i,i,i,i rules out monochromatic triples; the word i,i,j,j rules out opposite arcs. Every ordinary triple contributes six ordered triples and every arc contributes three. Write B=2E+A. The witness in results.json has E=220, A=65 and B=505. The checker tests all 38,416 ordered quadruples of the witness.
+
+It suffices to rule out B≥506. Each pair of outgoing arcs at one source forces the ordinary triple on the same colours to be absent. A given ordinary triple has at most one such source. Writing dᵢ for the number of arcs from i gives E+Σ binom(dᵢ,2)≤364. Balancing the dᵢ minimizes the sum at fixed A and excludes B≥506 at every E≤217. The separate ordinary tetrahedron-free upper bound is E≤220.
+
+* At E=220, an exact search for 66 arcs is empty on each of 286 distinct representatives, in 74,818 search calls. The complete list uses Markström’s published enumeration of optimal (14,11,10) coverings. The bitwise comparison to the historical designs and the invariant distinguishing all 286 representatives are in historical-coverage. The proof ruling out E≥221 alone does not establish this membership list.
+* At E=219, delete a vertex retaining the most ordinary triples. Its thirteen-vertex ordinary family has 173 or 174 edges, with 13,577 and 138 possible isomorphism types respectively. The row capacities and forced missing pairs involving the deleted vertex exclude 69 arcs and reduce the 68-arc search to 1,461 parents. The two simultaneous arc bounds exclude all 136,843 remaining subsets in 410,721 calls. See README.md and results.json.
+* At E=218, convexity gives A≤71. The incident-fork and blank-degree calculation in README.md rules out A=71. To attain 506 we would need precisely A=70, and every ordinary vertex degree must then be at least 46.
+
+## Exhausting the 218-edge case
+
+Let h count missing ordinary triples without an outgoing fork. In this case h=6−Σ(dᵢ−5)²/2, so h≤6. A fork-covered restriction has at most as many blank pairs as colours. The cover arguments in blank-pseudoforest.md exclude h≤2. The independent argument in three-exceptions/RESULT.md treats all twelve possible three-triple intersection patterns and 1,637 completed blank graphs in the residual disjoint case. It proves h≥4. Its application of the fifteen-colour upper bound uses the earlier affine estimate in ../uniform-fifteen/RESULT.md, derived from the coarser bound B≤506 at fourteen colours. There is no dependence on the conclusion proved here.
+
+The link-independence, fork-increment and arc-compatibility tests in sparse-induced-subsets prove that every induced eleven-set spans at most 100 ordinary edges and every twelve-set at most 133. The ordinary degree lower bound gives at most 172 on thirteen vertices. At each order choose a one-vertex deletion retaining the largest number of ordinary triples. If the parent has n vertices and e triples, at least ⌈(n−3)e/n⌉ triples survive. Together with the ordinary maxima at 9 and 10 this forces the chain
+
+| Number of colours | 14 | 13 | 12 | 11 | 10 | 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Number of ordinary triples | 218 | 172 | 133 | 100 | 73–75 | 52–54 |
+
+The native search takes every qualifying nine-vertex skeleton, every admissible orientation consistent with the necessary final-degree and fork bounds, and every allowable extension in the reverse chain. Given one new vertex, it enumerates disjoint incoming and outgoing neighbour sets. It then enumerates every allowed link of the required size. An old ordinary triple must lose at least one of its three link pairs, and every forced absent pair is omitted. It tests the maximum-size deletion condition, the remaining arc and fork budgets, and the old and new forbidden quadruples. Symmetry pruning uses actual root automorphisms and their point stabilizers. Thus any example at fourteen would produce at least one surviving twelve-colour extension. The ordinary nine-colour roster and the eleven-colour high-density input also have independent generators in ordinary-nine-independent and ordinary-eleven-independent.
+
+| Native search measure | Count |
+| --- | ---: |
+| Nine-vertex roots with 52, 53, 54 edges | 1,337 + 26 + 2 |
+| Initial orientation search nodes | 360,523,491 |
+| Feasible labelled orientations at the roots | 3,026,289 |
+| Nine-colour orientations after the symmetry reduction | 949,077 |
+| Ten-colour oriented extensions | 506,823 |
+| Eleven-colour oriented extensions | 474 |
+| Preliminary direction choices tested at eleven | 574 |
+| Twelve-colour extensions | 0 |
+
+All 1,365 root IDs were reconciled. The final tree at sparse-extensions/final is `5e0ca4be66b85554dbfe25bff2945425ac2dfc0a`. It holds the complete per-root records, manifest and replay scripts. The checker blob is `1efc1a1f2c6c34ab88e42872a876532c43404466`. The sixteen-shard hosted replay uses this exact tree and compares every per-root counter to the baseline. The recorded native conclusion does not rely on that additional run finishing. Separate five- and six-exception deductions remain available in remaining-defects and regular-case.
+
+The three ordinary edge ranges and the exhaustive residual search establish B≤505. The witness has ordered density 3·505/14³. Cloning colours also gives this upper bound throughout the weight lattice with denominator fourteen.
+
+## Ordinary input coverage
+
+The 286 fourteen-vertex optima use the published count and the bitwise and isomorphism audit in historical-coverage. The 13,577 size-173 parents used in the 219-edge and thirteen-colour steps are the masks archived in ../uniform-thirteen/ordinary173-source.tar. The finite conclusion assumes this roster covers the required size-173 parents. The independent sparse-extension run proves the reported exclusion over all its listed inputs; a separate provenance check is tracking the generation scope of the size-173 roster. This caveat also applies to the downstream fifteen- and sixteen-colour deductions.

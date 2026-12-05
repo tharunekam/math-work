@@ -401,7 +401,7 @@
     "old_sha": "36d66cd0e5a7eb060e859763f07dc4a046d1c18c",
     "readback_sha": "a9231a88cf5b497d02feb8c5de7419bd8d430865"
   },
-  "updated_at": "2026-12-05T20:49:50.870Z",
+  "updated_at": "2026-12-05T21:28:15.857Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -447,10 +447,11 @@
       47523657642
     ],
     "latest_math_checkpoint": {
-      "commit": "be516505f6053f56b6de80d9bb4f09e527c6e12c",
-      "file": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/regular-case/full-orientation/RESULT.md",
       "status": "IN_PROGRESS",
-      "latest_formal_source": "3145dd5c953f8a6190d5d5d4459a460c5be8a74b"
+      "primary": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/RESULT.md",
+      "newest": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-sixteen/score760/receipt.json",
+      "native_tree": "5e0ca4be66b85554dbfe25bff2945425ac2dfc0a",
+      "conditional_formal_source": "0a78caba65a9f07e7df83040765a58c0d512da2a"
     },
     "independent_continuation": {
       "most_recent_commit": "48688ca1e72286768dec82d13467b84d7efc2c71",
@@ -661,7 +662,7 @@
       "partitions": 12,
       "order13_parent_cases": 138,
       "zero_exits": 6755,
-      "cohort_reimport": "queued as of 17:43 UTC",
+      "cohort_reimport": "success",
       "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/fourteen-terminal-kernel/receipt.json"
     },
     "matching_lean_checked": {
@@ -701,6 +702,7 @@
       "11": "732/1331",
       "12": "960/1728 = 5/9",
       "13": "1212/2197",
+      "14": "1515/2744 (finite native proof using documented ordinary rosters)",
       "15": "1875/3375 = 5/9",
       "method": "independent native censuses and orientation algorithms",
       "weighted_seven_uniform_winners": "All 173 direction assignments over three fixed ordinary representatives have supremum attained at 5/9 for arbitrary weights.",
@@ -745,29 +747,58 @@
         }
       },
       "fourteen": {
-        "lower": "1515/2744",
-        "upper": "1518/2744",
-        "census": "The 286 supplied 220-edge ordinary types are distinguished by deletion-degree sequences; completeness attributed to Markström.",
-        "residual": "Only E218, A70, h=4. Eight possible defect hypergraphs; two outdegrees 4, ten 5, two 6. Doubly and quadruply blank-adjacent vertices occur equally often (1 to 4 each).",
-        "sparse_cuts": "Every induced 12-set has ≤133 and every induced 11-set ≤100 ordinary triples.",
-        "regular_case": "Six nonfork holes: 146 possible hypergraph shapes, 86 excluded, 60 remain.",
-        "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/blank-pseudoforest.md",
-        "additional": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/sparse-induced-subsets",
-        "candidate_kernel": 47563675340,
-        "h6_receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/regular-case/full-orientation/receipt.json",
-        "exact_blank_criterion": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/blank-cycle-cover/THEOREM.md",
-        "independent_node_run": 47567401878
+        "density": "1515/2744",
+        "score": 505,
+        "witness": [
+          220,
+          65
+        ],
+        "quadruples": 38416,
+        "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/RESULT.md",
+        "residual_tree": "5e0ca4be66b85554dbfe25bff2945425ac2dfc0a",
+        "roots": 1365,
+        "oriented_nine": 949077,
+        "extensions": [
+          506823,
+          474,
+          0
+        ],
+        "scope": "Finite computation with attributed ordinary census inputs. Historical and independent generation paths are documented by edge count; independent full Lean closure is pending."
       },
       "fifteen": {
         "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fifteen/RESULT.md",
         "scope": "Finite mathematical proof using the attributed historical ordinary census; all 50,625 construction quadruples checked.",
-        "conditional_lean_run": 47562560483
+        "conditional_lean_run": 47562560483,
+        "classification": {
+          "score": 625,
+          "ordinary": 275,
+          "arcs": 75,
+          "assignments": 283,
+          "classes": 16,
+          "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fifteen/maximizers/RESULT.md",
+          "ordinary_census": "See the separate finite fourteen- and fifteen-vertex census premises."
+        }
       },
       "sixteen": {
-        "balanced": "2265/4096",
-        "upper_5_9_open_only": "E=334,A≥91",
-        "excluded_335": 958,
-        "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-sixteen/RESULT.md"
+        "score": [
+          755,
+          759
+        ],
+        "remaining_above_five_ninths": {
+          "ordinary": 334,
+          "arcs": 91
+        },
+        "excludes_335": 958,
+        "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-sixteen/score760/RESULT.md",
+        "six_hole_classification": {
+          "types": 4277,
+          "all_labelled": "41698891230360",
+          "eligible": 78,
+          "min_forced_high": 10,
+          "capacity": 8
+        },
+        "holes_at_least": 5,
+        "exception_hitting": "Every vertex misses at least two of the remaining exceptional triples."
       }
     },
     "multipartite_fdf": {

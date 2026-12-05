@@ -1,0 +1,35 @@
+name: W67 sixteen-colour deficit and orbit replay
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: ['research/math-fleet/workers/w67/sixteen-deficits/request.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-sixteen
+          persist-credentials: false
+      - name: Recount exceptional triples, orbit sizes and deletion budgets
+        env:
+          DIRECTORY: research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-sixteen
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          git rev-parse HEAD > receipts/commit.txt
+          node --version > receipts/node.txt
+          node "$DIRECTORY/score760/check.cjs" | tee receipts/weighted.json
+          node "$DIRECTORY/score760/audit-all-types.cjs" | tee receipts/orbits.json
+          node "$DIRECTORY/check-residual-91.cjs" | tee receipts/residual.json
+          node "$DIRECTORY/check-residual-91-four.cjs" | tee receipts/four.json
+          test "$(jq -r .labelled receipts/orbits.json)" = 41698891230360
+          test "$(jq -r .minimumForced receipts/orbits.json)" = 10
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sixteen-deletion-coverage
+          path: receipts/
+          if-no-files-found: error
