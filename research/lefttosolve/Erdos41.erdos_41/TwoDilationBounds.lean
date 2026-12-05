@@ -97,6 +97,71 @@ private theorem upper_smooth_bound (A : Set ℕ) (B3 : NtupleCondition A 3) (d a
     (mul_le_mul_left bd).mp (by nlinarith)
   have cap := mul_le_mul_of_nonneg_left (density_bound A B3 (a*v)) ep
   linarith
+/-- Stability under the two multiplicatively independent multipliers 2 and 3
+already gives stability under every fixed integer dilation. -/
+theorem stable_everywhere (A : Set ℕ) (B3 : NtupleCondition A 3)
+    (two : StableAt A 2) (three : StableAt A 3) (d : ℕ) (dp : 0<d) : StableAt A d := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε ep
+  let η := min (ε/16) (1/2:ℝ)
+  have ηp : 0<η := lt_min (by positivity) (by norm_num)
+  have ηsmall : η≤ε/16 := min_le_left _ _
+  have ηhalf : η≤1/2 := min_le_right _ _
+  have dr : 0<(d:ℝ) := by exact_mod_cast dp
+  obtain ⟨a,b,sa,sb,lowa,higha⟩ := SmoothDilationRatios.between ((1-η)*(d:ℝ)) d
+    (mul_pos (by linarith) dr) (by nlinarith [mul_pos ηp dr])
+  obtain ⟨p,q,sp,sq,lowp,highp⟩ := SmoothDilationRatios.between (d:ℝ) ((1+η)*(d:ℝ))
+    dr (by nlinarith [mul_pos ηp dr])
+  have br : (0:ℝ)<b := by exact_mod_cast smooth_pos sb
+  have qr : (0:ℝ)<q := by exact_mod_cast smooth_pos sq
+  have lower : (1-η)*((b:ℝ)*d)≤a := by
+    have h := (lt_div_iff₀ br).mp lowa
+    nlinarith
+  have upper : (p:ℝ)≤(1+η)*((q:ℝ)*d) := by
+    have h := (div_lt_iff₀ qr).mp highp
+    nlinarith
+  have left_order : a≤b*d := by
+    have h := (div_lt_iff₀ br).mp higha
+    exact_mod_cast (show (a:ℝ)≤(b:ℝ)*(d:ℝ) by linarith)
+  have right_order : q*d≤p := by
+    have h := (lt_div_iff₀ qr).mp lowp
+    exact_mod_cast (show (q:ℝ)*(d:ℝ)≤(p:ℝ) by linarith)
+  have rho : (0:ℝ)<ε/8 := by positivity
+  have near (s k : ℕ) (hs : Smooth s) (kp : 0<k) :
+      ∀ᶠ v : ℕ in atTop, -(ε/8)<density A (s*(k*v))-density A (k*v) ∧
+        density A (s*(k*v))-density A (k*v)<ε/8 := by
+    have stable := stable_smooth two three s hs
+    change Tendsto (fun v : ℕ => density A (s*v)-density A v) atTop (𝓝 0) at stable
+    exact (stable.comp (mul_cofinal k kp)).eventually (Ioo_mem_nhds (neg_lt_zero.mpr rho) rho)
+  filter_upwards [near a 1 sa (by decide),near b d sb dp,
+    near p 1 sp (by decide),near q d sq dp,eventually_ge_atTop (1:ℕ)] with v ha hb hp hq vpos
+  simp only [Nat.one_mul] at ha hp
+  have lower_bound := lower_smooth_bound A B3 d a b v dp (smooth_pos sa) (smooth_pos sb)
+    (by omega) η ηp.le lower left_order
+  have upper_bound := upper_smooth_bound A B3 d p q v dp (smooth_pos sp) (smooth_pos sq)
+    (by omega) η ηp.le upper right_order
+  change dist (density A (d*v)-density A v) 0<ε
+  rw [Real.dist_eq,sub_zero,abs_lt]
+  obtain ⟨al,ah⟩ := ha
+  obtain ⟨bl,bh⟩ := hb
+  obtain ⟨pl,ph⟩ := hp
+  obtain ⟨ql,qh⟩ := hq
+  constructor <;> linarith
+
+/-- A two-dilation sufficient condition for the exact upstream counting
+conclusion; in fact the entire normalized sequence tends to zero. -/
+theorem full_zero (A : Set ℕ) (h_triple : NtupleCondition A 3)
+    (two : StableAt A 2) (three : StableAt A 3) :
+    Tendsto (fun N => (A∩Icc 1 N).ncard/(N:ℝ)^(1/3:ℝ)) atTop (𝓝 0) :=
+  CubicCountInterpolation.full_zero_of_stability A h_triple (stable_everywhere A h_triple two three)
+
+theorem liminf_zero (A : Set ℕ) (h_triple : NtupleCondition A 3)
+    (two : StableAt A 2) (three : StableAt A 3) :
+    Filter.atTop.liminf (fun N => (A∩Icc 1 N).ncard/(N:ℝ)^(1/3:ℝ))=0 :=
+  (full_zero A h_triple two three).liminf_eq
 
 end Erdos41.TwoDilationCounting
 #print axioms Erdos41.TwoDilationCounting.stable_smooth
+#print axioms Erdos41.TwoDilationCounting.stable_everywhere
+#print axioms Erdos41.TwoDilationCounting.full_zero
+#print axioms Erdos41.TwoDilationCounting.liminf_zero
