@@ -1,4 +1,6 @@
 """Check the gap distributions, all diagonal counts, and all maximal starts at 59."""
+import argparse
+import csv
 import json
 from collections import Counter, defaultdict
 from itertools import product
@@ -48,6 +50,9 @@ def nonunits_at_length(gaps, length):
     return sum(max(0, g - length) * n for g, n in gaps.items())
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--windows', type=Path, help='CSV output from windows.cpp')
+    args = parser.parse_args()
     earlier = json.loads((HERE.parent / 'distribution.json').read_text())
     tables = json.loads((HERE / 'periods.json').read_text())
     assert list(map(int, tables)) == [31, 37, 41, 43, 47, 53, 59]
@@ -80,6 +85,15 @@ def main():
         assert 0 <= start < period
         assert gcd(start, period) == gcd(start + 118, period) == 1
         assert all(gcd(start + i, period) > 1 for i in range(1, 118))
+    if args.windows:
+        expected = {(int(p), h): nonunits_at_length(histograms[int(p)], h)
+                    for p in tables for h in range(0, max(histograms[int(p)]) + 1, 2)}
+        with args.windows.open(newline='') as source:
+            for row in csv.DictReader(source):
+                key = (int(row['prime']), int(row['length']))
+                assert expected.pop(key) == int(row['empty_starts']), key
+        assert not expected, expected.keys()
+        print('All 313 independently counted even-length windows match the gap distributions.')
     print('Seven complete gap distributions, 56 independent diagonal counts, and 60 maximal starts verified.')
 
 if __name__ == '__main__':
