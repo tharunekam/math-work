@@ -123,6 +123,27 @@ public:
         assert(positive.size()==2279);std::ifstream prev(seed);std::string line;
         while(std::getline(prev,line)){std::istringstream q(line);auto c=part(q),h=part(q);replay(c,h);Row key=c;std::sort(key.begin(),key.end());assert(learnt.insert(key).second);addBase(std::move(c));}
     }
+    void addProjectionFile(const std::string& file) {
+        std::ifstream f(file);
+        if(!f)throw std::runtime_error("missing clause file");
+        std::string line;
+        while(std::getline(f,line)){
+            if(line.empty()||line[0]=='p'||line[0]=='c')continue;
+            std::istringstream in(line);
+            addBase(part(in));
+        }
+    }
+    void snapshot(const std::string& file,const std::string& target) {
+        std::ifstream f(file);std::ofstream out(target);
+        if(!f||!out)throw std::runtime_error("missing guard file");
+        std::string line;
+        while(std::getline(f,line)){
+            std::istringstream in(line);int id;in>>id;
+            auto s=propagate(part(in));out<<id<<' '<<(s.conflict>=0?1:0);
+            if(s.conflict<0)for(int i=1;i<=278;++i)if(s.value[i])out<<' '<<i*s.value[i];
+            out<<" 0\n";
+        }
+    }
     void process(const std::string& file,long perGoal){
         std::ifstream q(file);std::string line;
         while(std::getline(q,line)){
@@ -136,6 +157,11 @@ public:
     }
 };
 int main(int argc,char**argv){
+    if(argc>=6&&std::string(argv[1])=="--census"){
+        Original solver(argv[2],"/dev/null","/dev/null");
+        for(int i=5;i<argc;++i)solver.addProjectionFile(argv[i]);
+        solver.snapshot(argv[3],argv[4]);return 0;
+    }
     if(argc!=6)return 2;
     Original solver(argv[1],argv[2],argv[4]);solver.process(argv[3],std::atol(argv[5]));
 }
