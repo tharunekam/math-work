@@ -36,9 +36,8 @@ private theorem triangle_cell (G : SimpleGraph V) [DecidableRel G.Adj] (i j k : 
   rw [sign_symm G i j, sign_symm G i k, sign_symm G j k]
   by_cases e : i = j <;> by_cases f : i = k <;> by_cases g : j = k <;>
     by_cases a : G.Adj i j <;> by_cases b : G.Adj i k <;> by_cases c : G.Adj j k <;>
-    subst_vars <;> first
-    | (solve | simp_all [triangle, completions, edgeSign, delta, SimpleGraph.compl_adj, SimpleGraph.adj_comm, eq_comm])
-    | (simp_all [triangle, completions, edgeSign, delta, SimpleGraph.compl_adj, SimpleGraph.adj_comm, eq_comm] <;> norm_num)
+    subst_vars <;> simp_all [triangle, completions, edgeSign, delta, SimpleGraph.compl_adj,
+      SimpleGraph.adj_comm, eq_comm]
 
 omit [DecidableEq V] in
 private theorem triples_add (f g : V → V → V → ℤ) :
@@ -134,7 +133,7 @@ theorem triangle_upper (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ} (hk : 
       Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => cap i j))
     _ = _ := by
       simp [← Finset.mul_sum, Finset.sum_sub_distrib, sum_delta, b]
-      <;> ring
+      ring
 
 /-- A two-edge scale bound for an actual Ramsey avoider of order at least two. -/
 theorem avoider_order_le (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ} (hk : 3 ≤ k)
