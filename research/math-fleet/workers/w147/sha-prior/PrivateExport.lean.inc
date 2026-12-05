@@ -4,6 +4,7 @@ The three arguments to finite_shaMultiple_p are the exact arguments already used
 in OMA_B6_Core.finite_sha_prime. The original registered theorem specializes this result to p=3. -/
 namespace OMA_B6_Core.W147Export
 
+open scoped Classical
 open WeierstrassCurve
 open OMA.S_wp_birch_and_swinnerton_dyer_conjecture BSDResearch
 

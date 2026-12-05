@@ -8,6 +8,7 @@ RegisteredShaTorsion module. All quotient types and operations in the concluding
 refer to the untouched registered module or the literal cocycle operations defined here.
 -/
 
+open scoped Classical
 open WeierstrassCurve NumberField IsDedekindDomain
 open OMA.S_wp_birch_and_swinnerton_dyer_conjecture
 
@@ -17,6 +18,8 @@ noncomputable section
 
 variable {K : Type} [Field K] [NumberField K] (E : Affine K)
 
+/-- The pointwise scaling and completion witnesses follow the construction in
+@carterleffen's BSD/ShaTorsion library, used upstream in #142982 by @tugayabdulla. -/
 theorem locallyTrivial_nsmul
     (c : Field.absoluteGaloisGroup K → Affine.Point (E⁄(AlgebraicClosure K)))
     (V : Type*) [Field V] [Algebra K V] (n : ℕ) (h : locallyTrivial E c V) :
