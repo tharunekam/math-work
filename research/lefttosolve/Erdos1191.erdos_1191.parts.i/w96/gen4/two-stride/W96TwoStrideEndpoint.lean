@@ -19,7 +19,7 @@ theorem residue_block (p : ℕ) (hp : p.Prime) :
     ∃ B : Finset ℕ, B ⊆ range (p * (p - 1)) ∧ IsSidon (B : Set ℕ) ∧
       B.card = p - 1 ∧ Set.InjOn (fun x : ℕ => x % p) (B : Set ℕ) ∧
       ∀ x ∈ B, x % p ≠ 0 := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   obtain ⟨g, hg⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := (ZMod p)ˣ)
   rw [Nat.card_eq_fintype_card, ZMod.card_units] at hg
   have co := (Nat.coprime_self_sub_right hp.one_lt.le).2 (Nat.coprime_one_right p)
@@ -108,6 +108,7 @@ theorem attach_after_deletion (F G : Finset ℕ) (sidF : IsSidon (F : Set ℕ))
   let T := (fun x : ℕ => u+x) '' ((G : Set ℕ) \ (R : Set ℕ))
   have shifted : IsSidon T := by
     rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ _ ⟨c, hc, rfl⟩ _ ⟨d, hd, rfl⟩ he
+    change (u+a)+(u+c) = (u+b)+(u+d) at he
     rcases sidG a ha.1 b hb.1 c hc.1 d hd.1 (by omega) with ⟨h, k⟩ | ⟨h, k⟩
     · exact Or.inl ⟨congrArg (u+·) h, congrArg (u+·) k⟩
     · exact Or.inr ⟨congrArg (u+·) h, congrArg (u+·) k⟩
@@ -118,6 +119,8 @@ theorem attach_after_deletion (F G : Finset ℕ) (sidF : IsSidon (F : Set ℕ))
   · intro a ha b hb x hx y hy ab xy eqn
     obtain ⟨v, hv, rfl⟩ := hx
     obtain ⟨w, hw, rfl⟩ := hy
+    change u+v < u+w at xy
+    change b-a = (u+w)-(u+v) at eqn
     exact separated a ha b hb v hv.1 w hw ab (by omega) (by omega)
 
 end W96TwoStrideEndpoint
