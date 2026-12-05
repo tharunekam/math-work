@@ -1,0 +1,25 @@
+{
+  "run": 47555823408,
+  "job": 145785685831,
+  "conclusion": "failure",
+  "exit": 143,
+  "artifacts": [],
+  "diagnosis": "Runner shutdown signal interrupted the checker; no compilation result, OLean hashes, or axiom audit was returned. This is infrastructure failure rather than a Lean diagnostic. Retry only the failed job at the original pinned head.",
+  "log_source": "https://github.com/tharunekam/math-work/actions/runs/47555823408/job/145785685831",
+  "actual_log_excerpt": [
+    "2026-12-05T22:48:03.5356993Z HEAD is now at e11f32d w67: request pinned kernel audit of independent eleven-point five-clique witness",
+    "2026-12-05T22:48:20.3793887Z HEAD is now at f1ea29bd mo-437819 (#185005)",
+    "2026-12-05T22:48:21.3351596Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)",
+    "2026-12-05T22:48:21.4109695Z git rev-parse HEAD > \"$out/formal-commit.txt\"",
+    "2026-12-05T22:48:21.4110111Z test \"$(cat \"$out/formal-commit.txt\")\" = \"$(jq -r .meta.upstreamCommit ../upstream/data/catalog.json)\"",
+    "2026-12-05T22:48:21.4114618Z \"$ELAN_HOME/bin/elan\" toolchain install \"$(cat lean-toolchain)\"",
+    "2026-12-05T22:48:21.4114983Z compiler_bin=$(dirname \"$(\"$ELAN_HOME/bin/elan\" which lean)\")",
+    "2026-12-05T22:48:21.4116932Z git -C .lake/packages/mathlib rev-parse HEAD > \"$out/mathlib-commit.txt\"",
+    "2026-12-05T22:48:21.4117434Z test \"$(cat \"$out/mathlib-commit.txt\")\" = \"$(jq -er '.packages[] | select(.name==\"mathlib\") | .rev' lake-manifest.json)\"",
+    "2026-12-05T22:48:38.8232818Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T22:48:38.8815594Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T22:49:59.3526611Z   python3 -I \"$WORKER_ROOT/hosted-check/check.py\" \"$WORKER_ROOT\" upstream formal results",
+    "2026-12-05T22:53:36.0378194Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.",
+    "2026-12-05T22:53:36.0388056Z ##[error]Process completed with exit code 143."
+  ]
+}
