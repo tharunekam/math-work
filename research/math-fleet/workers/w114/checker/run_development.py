@@ -111,6 +111,10 @@ def main():
                           "axioms_checked":theorems}),flush=True)
     receipt["exit"]=0
     save()
+    if req.get("compare_47"):
+        import runpy
+        compare = runpy.run_path(str(worker / HOME / "checker/compare47.py"))["compare"]
+        compare(work, req["compare_47"])
 
 if __name__=="__main__":
     main()
