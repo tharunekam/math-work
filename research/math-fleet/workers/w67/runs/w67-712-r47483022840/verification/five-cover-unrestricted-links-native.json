@@ -1,0 +1,20 @@
+{
+  "scope": "Independent final link replay, stronger because the last link has no degree restrictions; not yet Lean registration.",
+  "python": "3.13.5",
+  "command": "python /tmp/w67_parent.py",
+  "exit": 0,
+  "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/five_cover_unrestricted_links.py",
+  "source_sha256": "22fdc3393719314f04449bf16cb82430c8f93857437e83afe421a4180698ce32",
+  "source_git_blob": "e757e1b8346d2fd9ad86c762d171039c8d04bf87",
+  "stdout": "eight 10\nnine budget 4 parents 8\ncap None positive 0 caps Counter({54: 8}) nodes 29438\ncap 7 positive 0 caps Counter({54: 8}) nodes 29438\nnine budget 5 parents 192\ncap None positive 0 caps Counter({51: 192}) nodes 48593\ncap 7 positive 0 caps Counter({51: 192}) nodes 48593\n13-parent canonical classes 1\n((7, 25, 42, 76, 112, 146, 164, 193, 276, 289, 322, 392, 448), 192)\n",
+  "proof_explanation": "As in ten_five_exact_replay.md, the normalized 8-parent must have degree 3 at each vertex; its link at 0 has one of five graph types. Here the next link is enumerated by direct combinations, not the earlier pivot enumerator. For a final link, recursively select any pair in an unmet cap; deleting all caps it covers is exact. If remaining caps exceed budget times maximum single-pair coverage there is no completion. Dropping degree caps in the final link is a relaxation, so failure implies failure for every valid link. Degree-sorted canonicalization enumerates all bijections within the equal-degree classes to fixed disjoint consecutive target classes; two parents with equal degree-sorted canonical tuple are isomorphic. All 192 thirteen-triple parents share one tuple. This reduces the terminal kernel certificates to the affine representative (7-pair obstruction) and the new 13-triple representative (6-pair obstruction), once parent classification and relabel transport are checked.",
+  "lean_candidate": "FleetHelpers/FiveCoverThirteen.lean",
+  "lean_run": 47550624332,
+  "lean_request_commit": "5c99dfbb209de426b8170ff7ffa36d8f8e33aa0a",
+  "lean_status_at_checkpoint": "queued",
+  "open_obligations": [
+    "Kernel check terminal representative obstruction modules",
+    "Register the normalized eight/nine parent census and relabeling argument",
+    "Exact limiting density and root"
+  ]
+}
