@@ -1,0 +1,322 @@
+{
+  "format": "Little-endian uint16 original positive-AP ordinal preorder. Concatenate parts in order, then slice each trial by byte_offset,bytes. The independent verifier checks every positive edge index, branch, conflict and final word count. Model arrays list all red cells in an exact SAT coloring.",
+  "pattern_offsets": [
+    0,
+    15,
+    36,
+    39,
+    43,
+    62,
+    73,
+    90
+  ],
+  "coordinates": "One-based finite [1,N]. Red triples are forbidden and every 17-AP must meet red. The arithmetic-progression edges are in step-then-start order.",
+  "thresholds": [
+    {
+      "alignment": "rightmost red is N",
+      "last_sat": [
+        "pure1443-boundary-245",
+        245
+      ],
+      "first_unsat": [
+        "pure1443-boundary-246",
+        246
+      ]
+    },
+    {
+      "alignment": "first red fixed at 75",
+      "last_sat": [
+        "pure1443-min-at75-n233",
+        233
+      ],
+      "first_unsat": [
+        "pure1443-min-at75-n234",
+        234
+      ]
+    },
+    {
+      "alignment": "first red fixed at 110",
+      "last_sat": [
+        "pure1443-min-at110-n234",
+        234
+      ],
+      "first_unsat": [
+        "pure1443-min-at110-n235",
+        235
+      ]
+    }
+  ],
+  "monotonicity": "Restriction to an interval of consecutive sites preserves the no-red-3-AP and no-blue-17-AP constraints. For right alignment take the final interval. For a fixed first red take the initial interval.",
+  "whole_H4_proved": false,
+  "parts": [
+    {
+      "name": "tapes-000.bin",
+      "bytes": 340000,
+      "sha256": "c88f645019cab15c422a15a8f3700eaeeee1af2c77ee983e67af8afa8a4bfa3f",
+      "git_blob": "b864772437274bac8c8cd0696fb4efa005ada286"
+    },
+    {
+      "name": "tapes-001.bin",
+      "bytes": 340000,
+      "sha256": "481102e99b9bdb21ec2d2b7e429216b0d5ea4a6b1cd3fdfc12239837bc50cd87",
+      "git_blob": "8f947ef8d0786d9bf09073db5809fe7109588f3e"
+    },
+    {
+      "name": "tapes-002.bin",
+      "bytes": 340000,
+      "sha256": "b1c409ee2fc0418e53fedb49e8b38bc626d6310be2bba9bc5c0a92001a42197e",
+      "git_blob": "308b2206c543abc0a63b30858df73e3c6ffcc17a"
+    },
+    {
+      "name": "tapes-003.bin",
+      "bytes": 32172,
+      "sha256": "c6d3d76411139eab7910e9b33fab5840485ee0aa5115caf993ff17800248efbb",
+      "git_blob": "0337e9c77b948c105685ee39c36413fb3c1fbdea"
+    }
+  ],
+  "total_bytes": 1052172,
+  "pack_sha256": "a0d32fdb4134580662dcb805c710dbc2e612ca4fe486dfbd0bc85df988a17936",
+  "trials": [
+    {
+      "tag": "pure1443-boundary-245",
+      "n": 245,
+      "g": [
+        155,
+        170,
+        191,
+        194,
+        198,
+        217,
+        228,
+        245
+      ],
+      "cap": 1100000,
+      "visits": 47792,
+      "capped": false,
+      "model": [
+        155,
+        170,
+        191,
+        194,
+        198,
+        217,
+        228,
+        245,
+        109,
+        141,
+        153,
+        175,
+        92,
+        192,
+        117,
+        130,
+        208,
+        56,
+        144,
+        134,
+        106,
+        39,
+        58,
+        34,
+        87,
+        41,
+        72,
+        83,
+        16,
+        55,
+        5,
+        28
+      ],
+      "conflicts": 14552
+    },
+    {
+      "tag": "pure1443-boundary-246",
+      "n": 246,
+      "g": [
+        156,
+        171,
+        192,
+        195,
+        199,
+        218,
+        229,
+        246
+      ],
+      "cap": 1100000,
+      "visits": 297170,
+      "capped": false,
+      "model": null,
+      "conflicts": 90076,
+      "replay": {
+        "nodes": 297170,
+        "conflicts": 90076,
+        "forced": 123712,
+        "branch": 83382
+      },
+      "sha256": "2e6a0dc8acda8c0a247be1847a4b4e020976bf6fb26aab678ff8fedfd7b0f79a",
+      "byte_offset": 0,
+      "bytes": 594340
+    },
+    {
+      "tag": "pure1443-min-at75-n233",
+      "n": 233,
+      "g": [
+        75,
+        90,
+        111,
+        114,
+        118,
+        137,
+        148,
+        165
+      ],
+      "cap": 700000,
+      "visits": 23368,
+      "capped": false,
+      "model": [
+        75,
+        90,
+        111,
+        114,
+        118,
+        137,
+        148,
+        165,
+        29,
+        115,
+        67,
+        77,
+        98,
+        173,
+        3,
+        68,
+        136,
+        134,
+        26,
+        37,
+        28,
+        203,
+        192,
+        172,
+        149,
+        190,
+        12,
+        54,
+        9,
+        186,
+        175,
+        222,
+        217
+      ],
+      "conflicts": 7018
+    },
+    {
+      "tag": "pure1443-min-at75-n234",
+      "n": 234,
+      "g": [
+        75,
+        90,
+        111,
+        114,
+        118,
+        137,
+        148,
+        165
+      ],
+      "cap": 700000,
+      "visits": 105651,
+      "capped": false,
+      "model": null,
+      "conflicts": 32152,
+      "replay": {
+        "nodes": 105651,
+        "conflicts": 32152,
+        "forced": 43561,
+        "branch": 29938
+      },
+      "sha256": "5155f14df1e272f4bafd3eefd081caf6b2f6c35e31f53fda088fdfa41a45df0d",
+      "byte_offset": 594340,
+      "bytes": 211302
+    },
+    {
+      "tag": "pure1443-min-at110-n234",
+      "n": 234,
+      "g": [
+        110,
+        125,
+        146,
+        149,
+        153,
+        172,
+        183,
+        200
+      ],
+      "cap": 700000,
+      "visits": 9050,
+      "capped": false,
+      "model": [
+        110,
+        125,
+        146,
+        149,
+        153,
+        172,
+        183,
+        200,
+        57,
+        133,
+        169,
+        111,
+        102,
+        85,
+        64,
+        171,
+        199,
+        77,
+        150,
+        75,
+        136,
+        61,
+        30,
+        108,
+        203,
+        82,
+        214,
+        222,
+        38,
+        41,
+        27,
+        10
+      ],
+      "conflicts": 2791
+    },
+    {
+      "tag": "pure1443-min-at110-n235",
+      "n": 235,
+      "g": [
+        110,
+        125,
+        146,
+        149,
+        153,
+        172,
+        183,
+        200
+      ],
+      "cap": 700000,
+      "visits": 123265,
+      "capped": false,
+      "model": null,
+      "conflicts": 37742,
+      "replay": {
+        "nodes": 123265,
+        "conflicts": 37742,
+        "forced": 50462,
+        "branch": 35061
+      },
+      "sha256": "d0fa4fdd423949521821c64fec9f4ace1d052fd618a555c91c7f1daf9eeb551f",
+      "byte_offset": 805642,
+      "bytes": 246530
+    }
+  ]
+}
