@@ -28,3 +28,5 @@ The completed degree-14, 22, 34 and 38 classifications give the inverse-only con
 Here lcm(E)=24,871, L=672,747,186,518,931 and φ(L)=437,414,032,772,640. At half-degree 24,871 the inverse is the only possible dyadic torus direction at base −1 among all 24,871 indices modulo this half-degree. At every odd multiple of that half-degree the same simultaneous congruence admits only one in 218,707,016,386,320 of all unit torus residues. This gives a necessary condition on this specified base orbit. Torus directions outside the dyadic family and other base orbits still require classification.
 
 [Degree 14 including canonical Lean proof](../../../w23/runs/20261204-a401119/DEGREE14-EXACT-VERIFIED.md) · [Degree 22 replay](../degree22/README.md) · [Degree 34 and 38 arithmetic receipts](../quadratic-census/FINITE-REPLAY.json)
+
+[Connected subfield restrictions and binary-weight gaps](CONNECTED-SUBFIELDS.md) · [Inverse restrictions in four dimensions](SIMULTANEOUS-INVERSE.md) · [Possible minimal exceptions among dyadic directions](DYADIC-EXCEPTIONS.md) · [Fixed-ratio periodicity](FIXED-RELATIVE-ORDER.md)
