@@ -57,6 +57,33 @@ theorem original_three_mismatches (checks : ∀ g, (original (masks3 g) false).U
   intro g
   exact group_mismatch (checks g) r red blue (by intro h;contradiction) bad
 
+def distinctClasses (r : Fin 278 → Bool) : Prop :=
+  ∃ a b c : Fin 139,
+    bit r a.val≠bit r (277-a.val) ∧ bit r b.val≠bit r (277-b.val) ∧ bit r c.val≠bit r (277-c.val) ∧
+    residue a≠residue b ∧ residue c≠residue a ∧ residue c≠residue b ∧
+    signature (residue c)≠(signature (residue a) ^^^ signature (residue b))
+
+theorem original_classes (checks : ∀g, (original (masks3 g) false).Unsat)
+    (r : Fin 278 → Bool) (red : RedFree r) (blue : BlueFree r) (bad : ¬Conclusion r) :
+    distinctClasses r := by
+  apply independent_residues
+  intro g
+  exact group_mismatch (checks g) r red blue (by intro h;contradiction) bad
+
+theorem canonical_iff_independent_classes (checks : ∀g, (original (masks3 g) false).Unsat) :
+    OMA.R_Green14_W_3_17_R1_H1_R1.H4 ↔
+    ∀ r : Fin 278 → Bool, RedFree r → BlueFree r →
+      16 ≤ (redPoints r).card → (redPoints r).card ≤ 140 → r 277=false → r 276=false →
+      (∃ k : Nat, 261≤k ∧ k≤275 ∧ r (Fin.ofNat 278 k)=true) → distinctClasses r → Conclusion r := by
+  constructor
+  · intro h r red blue lo hi b p tail _
+    exact h r red blue lo hi b p tail
+  · intro h r red blue lo hi b p tail
+    by_contra bad
+    exact bad (h r red blue lo hi b p tail (original_classes checks r red blue bad))
+
+#print axioms canonical_iff_independent_classes
+
 #print axioms three_of_seven
 #print axioms independent_residues
 #print axioms original_three_mismatches
