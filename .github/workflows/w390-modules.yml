@@ -7,6 +7,7 @@ name: Verify W390 induced-removal lemmas
       - '.github/workflows/w390-modules.yml'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/check_batch.py'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/helpers.json'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/candidate-binding.json'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390*.lean'
 
 permissions:
@@ -64,7 +65,26 @@ jobs:
           while read -r name revision; do
             test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
           done < ../results/packages.tsv
-      - name: Compile the registered research modules and inspect their axioms
+      - name: Check the module set bound to the registered H2 theorem
+        id: registered
+        continue-on-error: true
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          python3 -I "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/registered "$GITHUB_SHA" --registered-only
+          jq -e '.scope == "registered" and .passed == true' ../results/registered/helper-receipt.json
+      - name: Upload the registered proof diagnostics before research checks
+        if: always() && hashFiles('results/registered/helper-receipt.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-registered-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/registered/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Compile all research modules and inspect their axioms
         id: original
         continue-on-error: true
         working-directory: formal
@@ -138,5 +158,5 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Preserve the result for the triggering revision
-        if: always() && steps.original.outcome == 'failure'
+        if: always() && (steps.registered.outcome == 'failure' || steps.original.outcome == 'failure')
         run: exit 1

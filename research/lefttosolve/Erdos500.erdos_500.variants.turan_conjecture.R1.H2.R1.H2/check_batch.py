@@ -37,6 +37,8 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("result", type=Path)
     parser.add_argument("revision")
+    parser.add_argument("--registered-only", action="store_true",
+                        help="Check the exact module set bound to the registered theorem.")
     args = parser.parse_args()
     args.result.mkdir(parents=True, exist_ok=True)
     objects = Path("W390Objects").resolve()
@@ -46,6 +48,13 @@ def main():
     cache_path = objects / "records.json"
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     manifest = json.loads((args.source / "helpers.json").read_text())
+    registered = {}
+    if args.registered_only:
+        binding = json.loads((args.source / "candidate-binding.json").read_text())
+        registered = {name + ".lean": sha for name, sha in binding["modules"].items()}
+        if not registered or not registered.keys() <= manifest.keys():
+            raise ValueError("Registered theorem references modules missing from helpers.json")
+        manifest = {file: names for file, names in manifest.items() if file in registered}
     for file, names in manifest.items():
         if not re.fullmatch(r"W390[A-Za-z0-9]+\.lean", file):
             raise ValueError(f"Invalid module filename {file}")
@@ -60,6 +69,12 @@ def main():
         Path(file).write_bytes(data)
         hashes[file] = digest(data)
         imports = [line[7:].strip() for line in data.decode().splitlines() if line.startswith("import ")]
+        if registered:
+            if hashes[file] != registered[file]:
+                raise ValueError(f"Registered theorem digest differs for {file}")
+            missing = [m for m in imports if m.startswith("W390") and m not in modules]
+            if missing:
+                raise ValueError(f"Unbound local imports in {file}: {missing}")
         dependencies[file] = [modules[m] for m in imports if m in modules]
         external.update(m for m in imports if m not in modules)
     warm_path = Path("W390Warm.lean")
@@ -106,7 +121,8 @@ def main():
                 print(file, "passed" if result["passed"] else result.get("compile", {}).get("output",
                       "waiting for " + ", ".join(result.get("skipped_dependencies", []))), flush=True)
     cache_path.write_text(json.dumps(cache))
-    report = {"commit": args.revision, "lean": command(["lean", "--version"]),
+    report = {"commit": args.revision, "scope": "registered" if registered else "all",
+              "lean": command(["lean", "--version"]),
               "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "files": {f: records[f] for f in manifest}, "passed": all(v["passed"] for v in records.values())}
     (args.result / "helper-receipt.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
