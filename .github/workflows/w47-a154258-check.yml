@@ -35,6 +35,17 @@ jobs:
       - name: Check each lemma file and its axiom report
         working-directory: formal
         run: |
-          set -eu
+          set -euo pipefail
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
-          lake env bash "$packet/check-modules.sh" "$packet"
+          echo '#### Pinned Lean checker output' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "source=$GITHUB_SHA"
+            echo 'command=lake env bash "$packet/check-modules.sh" "$packet"'
+            lake env lean --version
+            code=0
+            lake env bash "$packet/check-modules.sh" "$packet" || code=$?
+            echo "checker_exit=$code"
+            exit "$code"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
