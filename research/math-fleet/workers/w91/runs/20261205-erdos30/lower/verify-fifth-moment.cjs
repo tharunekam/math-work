@@ -1,12 +1,64 @@
 // Compare exact Hermite moments, cyclic window products, and candidate-gap ranks.
 // Run with: node verify-fifth-moment.cjs
 "use strict";
-const {gcd, quadraticField, longestEmpty} = require("./verify-projection.cjs");
+const {gcd, quadraticField} = require("./verify-projection.cjs");
 
-function analyze(p) {
-  const f=quadraticField(p), {powers,order,add,sub,multiply:mul,divide:div}=f;
-  const L=2*(p-1);
-  const row={p,primitive_quartic:0,actual_fifth_site:0,rank_two_certificate:0,rank_mixed_certificate:0,rank_cubic_certificate:0,cubic_tested:0,rank_quartic_certificate:0,quartic_tested:0};
+function fieldFromCertificate(model){
+  const {q,p:characteristic,k,x_to_k:relation,t,n}=model;
+  const digits=Array.from({length:q},(_,z)=>Array.from({length:k},(_,i)=>Math.floor(z/characteristic**i)%characteristic));
+  const encode=coeff=>coeff.reduceRight((v,c)=>v*characteristic+(c%characteristic+characteristic)%characteristic,0);
+  const sums=Array.from({length:q},(_,a)=>Int32Array.from({length:q},(_,b)=>encode(digits[a].map((v,i)=>v+digits[b][i]))));
+  const products=Array.from({length:q},(_,a)=>Int32Array.from({length:q},(_,b)=>{
+    const coeff=Array(2*k-1).fill(0);
+    for(let i=0;i<k;i++)for(let j=0;j<k;j++)coeff[i+j]+=digits[a][i]*digits[b][j];
+    for(let h=2*k-2;h>=k;h--)for(let j=0;j<k;j++)coeff[h-k+j]+=coeff[h]*relation[j];
+    return encode(coeff.slice(0,k));
+  }));
+  const negatives=digits.map(d=>encode(d.map(v=>-v)));
+  const plus=(a,b)=>sums[a][b],times=(a,b)=>products[a][b],minus=(a,b)=>plus(a,negatives[b]);
+  const add=(a,b)=>plus(a%q,b%q)+q*plus(Math.floor(a/q),Math.floor(b/q));
+  const sub=(a,b)=>minus(a%q,b%q)+q*minus(Math.floor(a/q),Math.floor(b/q));
+  const order=q*q-1,powers=[],logs=new Int32Array(order+1);
+  let z=1;
+  for(let j=0;j<order;j++){
+    if(j && z===1)throw Error("Certificate generator wrapped before the full group order");
+    powers.push(z);logs[z]=j;
+    const a=z%q,b=Math.floor(z/q);
+    z=negatives[times(n,b)]+q*plus(a,times(t,b));
+  }
+  if(z!==1||new Set(powers).size!==order||powers.includes(0))throw Error("Invalid extension power table");
+  const multiply=(a,b)=>a&&b?powers[(logs[a]+logs[b])%order]:0;
+  const divide=(a,b)=>{
+    if(!b)throw Error("Zero denominator");
+    return a ? powers[(logs[a]-logs[b]+order)%order]:0;
+  };
+  const conjugate=a=>a ? powers[q*logs[a]%order]:0;
+  return {order,powers,add,sub,multiply,divide,conjugate,characteristic};
+}
+
+function analyze(q,f=quadraticField(q)) {
+  const {powers,order,add,sub,multiply:mul,divide:div}=f;
+  const L=2*(q-1);
+  const row={q,primitive_quartic:0,actual_fifth_site:0,rank_two_certificate:0,rank_mixed_certificate:0,rank_cubic_certificate:0,cubic_tested:0,rank_quartic_certificate:0,quartic_tested:0};
+  const bar=f.conjugate || (z=>z%q+q*((q-Math.floor(z/q))%q));
+  const weight=z=>sub(1,add(z,bar(z)));
+  function inspectRuler(X){
+    const marks=[];
+    for(let i=0;i<order;i++)if(weight(X(i))===0)marks.push(i);
+    if(marks.length!==q)throw Error("Trace-one line has the wrong size");
+    const gaps=marks.map((i,j)=>(marks[(j+1)%q]+order-i)%order-1);
+    const longest=Math.max(...gaps), next=marks[(gaps.indexOf(longest)+1)%q];
+    const set=marks.map(i=>1+(i-next+order)%order).sort((a,b)=>a-b);
+    return {longest,set};
+  }
+  function retainWitness(witness){
+    if(witness.longest<L+5 || (row.ruler && row.ruler.at(-1)<=witness.set.at(-1)))return;
+    const diffs=new Set();
+    for(let j=0;j<q;j++)for(let i=0;i<j;i++)diffs.add(witness.set[j]-witness.set[i]);
+    if(witness.set[0]!==1||witness.set.at(-1)>(q-1)**2-5||diffs.size!==q*(q-1)/2)
+      throw Error("Direct integer Sidon witness verification failed");
+    row.ruler=witness.set;
+  }
   function rank(vectors) {
     const a=vectors.map(v=>v.slice());
     if(a.length===0)return 0;
@@ -27,11 +79,15 @@ function analyze(p) {
   for(let u=1;u<order;u++) {
     if(gcd(u,order)!==1)continue;
     const X=i=>powers[u*(i%order+order)%order];
-    const t=add(X(1),X(p)), n=X(p+1);
-    if((n*t*t-n*n-n-t)%p!==0 || (t*t*t-5*n*t+n+n*n)%p===0)continue;
+    const t=add(X(1),X(q)), n=X(q+1);
+    const n2=mul(n,n),t2=mul(t,t);
+    const curve=sub(sub(sub(mul(n,t2),n2),n),t);
+    const g=add(sub(mul(t,t2),mul(5%(f.characteristic||q),mul(n,t))),add(n,n2));
+    if(curve!==0||g===0){
+      if(q<=9)retainWitness(inspectRuler(X));
+      continue;
+    }
     row.primitive_quartic++;
-    const trace=z=>2*(z%p)%p, bar=z=>z%p+p*((p-Math.floor(z/p))%p);
-    const weight=z=>(1-trace(z)+p)%p;
     const features=z=>[1,z,mul(z,z),mul(z,bar(z)),mul(mul(z,z),z),mul(mul(z,z),mul(z,z))];
     const vector=()=>[0,0,0,0,0,0];
     const addRow=(v,s,z)=>features(z).forEach((a,i)=>{v[i]=add(v[i],mul(s,a))});
@@ -61,7 +117,7 @@ function analyze(p) {
       erase(fac[i]);insert(fac[(i+L)%order]);
     }
     // Two omissions away from the four tails contribute only if they are one double direction.
-    const Q=p+1, tails=[Q-4,Q-3,Q-2,Q-1], W=i=>X((p-1)*i);
+    const Q=q+1, tails=[Q-4,Q-3,Q-2,Q-1], W=i=>X((q-1)*i);
     const sites=Array.from({length:L},(_,i)=>i);
     function* choose(values,count,start=0,prefix=[]){
       if(count===0){yield prefix;return}
@@ -116,7 +172,8 @@ function analyze(p) {
       return rank([...templates,hermite].map(cut))>rank(templates.map(cut));
     }
     const e=separates([0,1,2]),h=separates([0,1,2,3]);
-    const actual=longestEmpty(f,u)>=L+5;
+    const witness=inspectRuler(X),actual=witness.longest>=L+5;
+    retainWitness(witness);
     let cubic=h;
     if(!cubic){
       row.cubic_tested++;
@@ -124,7 +181,7 @@ function analyze(p) {
       cubic=separates([0,1,2,4]);
     }
     let quartic=cubic;
-    if(!quartic && 4<p-1){
+    if(!quartic && 4<q-1){
       row.quartic_tested++;
       verifyMoment(4,0,5);
       quartic=separates([0,1,2,4,5]);
@@ -140,7 +197,25 @@ function analyze(p) {
   return row;
 }
 
+const extensionModels=require("./quartic-extension-certificates.json").filter(model=>model.q<=199);
+const models=new Map(extensionModels.map(m=>[m.q,m]));
 const rows=[];
-for(let p=5;p<=199;p+=2)if(!Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).some(d=>p%d===0))rows.push(analyze(p));
+for(let q=5;q<=199;q++){
+  let prime=2;
+  while(prime<q && q%prime!==0)prime++;
+  let rest=q;
+  while(rest%prime===0)rest/=prime;
+  if(rest!==1)continue;
+  if(q!==prime && !models.has(q))throw Error("Missing quadratic extension model for q="+q);
+  const row=q===prime?analyze(q):analyze(q,fieldFromCertificate(models.get(q)));
+  if(q>=7 && !row.ruler)throw Error("Missing integer ruler for q="+q);
+  rows.push(row);
+}
 const total=key=>rows.reduce((n,r)=>n+r[key],0);
-console.log(JSON.stringify({field_count:rows.length,generator_count:total("primitive_quartic"),actual_fifth_site:total("actual_fifth_site"),rank_two_certificate:total("rank_two_certificate"),rank_mixed_certificate:total("rank_mixed_certificate"),rank_cubic_certificate:total("rank_cubic_certificate"),cubic_tested:total("cubic_tested"),rank_quartic_certificate:total("rank_quartic_certificate"),quartic_tested:total("quartic_tested"),false_positives:0,fields:rows},null,2));
+const index={field_count:rows.length,generator_count:total("primitive_quartic"),
+  actual_fifth_site:total("actual_fifth_site"),rank_two_certificate:total("rank_two_certificate"),
+  rank_mixed_certificate:total("rank_mixed_certificate"),rank_cubic_certificate:total("rank_cubic_certificate"),
+  cubic_tested:total("cubic_tested"),rank_quartic_certificate:total("rank_quartic_certificate"),
+  quartic_tested:total("quartic_tested"),integer_witnesses:rows.filter(r=>r.ruler).length,
+  false_positives:0,fields:rows};
+console.log(JSON.stringify(index,null,2));
