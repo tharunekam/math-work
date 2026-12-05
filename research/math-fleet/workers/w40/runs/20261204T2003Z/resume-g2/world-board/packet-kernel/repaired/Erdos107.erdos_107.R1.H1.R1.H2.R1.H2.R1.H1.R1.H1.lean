@@ -2983,7 +2983,7 @@ private theorem visit_sound {v : Nat → Bool} {r : Nat} {snap : Trie} (hr : r <
 
 private theorem clipped (t : Trie) (k : Nat) :
     physicalColumn 31 5 t k &&& activeMask = physicalColumn 31 5 t k := by
-  simp [physicalColumn,Nat.and_assoc]
+  simp [physicalColumn]
 
 private theorem left_clipped (t : Trie) (k : Nat) :
     activeMask &&& physicalColumn 31 5 t k = physicalColumn 31 5 t k := by
