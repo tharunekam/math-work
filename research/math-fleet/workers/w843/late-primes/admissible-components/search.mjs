@@ -18,8 +18,8 @@ function sharpComponents(k, initialPrimes) {
  const odd=[];for(let i=3;i<=max;i+=2)if(!initialPrimes.includes(i)&&odd.concat(initialPrimes).every(q=>i===q||i%q!==0))odd.push(i);
  const seen=new Set();let best=-1,witness=[],nodes=0,split=0,pruned=0,maxQ=0;
  function dfs(c){
-  const key=c.join(',');if(seen.has(key))return;seen.add(key);nodes++;
   if(c.at(-1)<=best){pruned++;return;}
+  const key=c.join(',');if(seen.has(key))return;seen.add(key);nodes++;
   let bad=0;for(const p of odd){if(p>c.length)break;if(new Set(c.map(n=>n%p)).size===p){bad=p;break;}}
   if(!bad){best=c.at(-1);witness=c;return;}
   split++;maxQ=Math.max(maxQ,bad);
@@ -37,6 +37,6 @@ function sharpComponents(k, initialPrimes) {
    examined_shapes:nodes,splits:split,bounded_shapes:pruned,largest_split_prime:maxQ};
 }
 
-const instances = [[1,[3]],[2,[3,5]],[3,[3,5,7]],[4,[3,5,7]],[5,[3,5,7,11]],[6,[3,5,7,11]],[7,[3,5,7,11,13]],[8,[3,5,7,11,13]]];
+const instances = [[1,[3]],[2,[3,5]],[3,[3,5,7]],[4,[3,5,7]],[5,[3,5,7,11]],[6,[3,5,7,11]],[7,[3,5,7,11,13]],[8,[3,5,7,11,13]],[9,[3,5,7,11,13]],[10,[3,5,7,11,13]]];
 const result = instances.map(([k, primes]) => sharpComponents(k, primes));
 process.stdout.write(JSON.stringify(result, null, 2) + '\n');
