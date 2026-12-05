@@ -1,4 +1,4 @@
-name: W48 finite bounds and sparse B3 kernel
+name: W48 finite bounds and infinite power-tail kernel
 on:
   push:
     branches: [research/math-fleet/w48]
@@ -7,12 +7,15 @@ on:
       - 'research/lefttosolve/Erdos41.erdos_41/extremal-kernel/*.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/DepthSixteen2954Upper.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/DepthSixteenThirteenEighteenths.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/DepthSixteen2933Upper.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/ThreeHalvesTail.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/check_three_halves.sh'
 permissions:
   contents: read
 jobs:
   kernel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -21,6 +24,7 @@ jobs:
             research/lefttosolve/Erdos41.erdos_41
             cleanup/issue84-divisor-density-proof-review/checker
       - name: Install exact Lean and stage sources
+        id: prepare
         run: |
           set -euo pipefail
           installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
@@ -28,12 +32,13 @@ jobs:
           bash "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
-          leanbin=$(elan which --toolchain leanprover/lean4:v4.33.1 lean)
-          "$leanbin" --version
-          echo "LEAN_BIN=$leanbin" >> "$GITHUB_ENV"
           stage="$RUNNER_TEMP/w48-finite"
           mkdir -p "$stage"
-          cp research/lefttosolve/Erdos41.erdos_41/{PrefixTransplant,SortedTripleMask,DepthSixteen2954Upper,DepthSixteenThirteenEighteenths}.lean "$stage/"
+          echo leanprover/lean4:v4.33.1 > "$stage/lean-toolchain"
+          leanbin=$(cd "$stage" && elan which lean)
+          "$leanbin" --version
+          echo "LEAN_BIN=$leanbin" >> "$GITHUB_ENV"
+          cp research/lefttosolve/Erdos41.erdos_41/{PrefixTransplant,SortedTripleMask,DepthSixteen2954Upper,DepthSixteenThirteenEighteenths,DepthSixteen1969Upper,DepthSixteen2933Upper}.lean "$stage/"
           cp research/lefttosolve/Erdos41.erdos_41/extremal-kernel/*.lean "$stage/"
           echo "STAGE=$stage" >> "$GITHUB_ENV"
           echo "LEAN_PATH=$stage" >> "$GITHUB_ENV"
@@ -41,30 +46,23 @@ jobs:
         run: |
           set -euo pipefail
           cd "$STAGE"
-          for module in PrefixTransplant SortedTripleMask DepthSixteenThirteenEighteenths DepthSixteen2954Upper; do
+          for module in PrefixTransplant SortedTripleMask DepthSixteenThirteenEighteenths DepthSixteen2954Upper DepthSixteen1969Upper DepthSixteen2933Upper; do
             sha256sum "$module.lean"
             echo "lean -j1 -DElab.async=false -o $module.olean $module.lean"
             "$LEAN_BIN" -j1 -DElab.async=false -o "$module.olean" "$module.lean"
           done
       - name: Kernel-check the disjoint window hits
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: |
           cd "$STAGE"
           sha256sum GapWindowHits.lean
           "$LEAN_BIN" -j1 -DElab.async=false -o GapWindowHits.olean GapWindowHits.lean
       - name: Kernel-check the dyadic growth count
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: |
           cd "$STAGE"
           sha256sum DyadicPressure.lean
           "$LEAN_BIN" -j1 -DElab.async=false -o DyadicPressure.olean DyadicPressure.lean
-      - name: Kernel-check sparse triple hashing and the finite rational power window
-        if: ${{ !cancelled() }}
-        run: |
-          set -euo pipefail
-          cd "$STAGE"
-          for module in SparseTripleHash ThreeHalvesFiniteHash; do
-            sha256sum "$module.lean"
-            echo "lean -j1 -DElab.async=false -o $module.olean $module.lean"
-            "$LEAN_BIN" -j1 -DElab.async=false -o "$module.olean" "$module.lean"
-          done
+      - name: Kernel-check the infinite sharp rational-power B3 theorem
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: bash research/lefttosolve/Erdos41.erdos_41/power-kernel/check_three_halves.sh "$LEAN_BIN"
