@@ -37,7 +37,7 @@ function audit(src){
  function parse(w){ok(w>1n,"tree sentinel");if(!(w&1n))return [null,w>>1n];const v=Number((w>>2n)&1023n)-1,s=1-Number((w>>1n)&1n);ok(v>=0&&v<1040,"pivot");let [y,r]=parse(w>>12n),[n,z]=parse(r);return [[2*v+s,y,n],z]}
  function baseline(ids,root,initial){let scan=0,units=0,closed=0,splits=0,pruned=0,rounds=0;
  function run(m,tree){let leaf=tree===null,steps=leaf?24:1;
- for(let r=0;r<steps;r++){rounds++;let prev=m;for(let id of ids){scan++;let free=masks[id]&~m;if(!free){closed++;if(!leaf)pruned++;return true}if(!(free&(free-1n))){let l=log2(free)^1;m|=bit[l];units++}}if(m===prev)break}
+ for(let r=0;r<steps;r++){rounds++;let prev=m;for(let id of ids){scan++;let free=masks[id]&~m;if(!free){closed++;if(!leaf)pruned++;return true}if(!(free&(free-1n))){let l=log2(free)^1;if(!(m&bit[l])){m|=bit[l];units++}}}if(m===prev)break}
  if(leaf)return false;splits++;return run(m|bit[tree[0]^1],tree[1])&&run(m|bit[tree[0]],tree[2])}
  return {pass:run(initial,root),scan,units,closed,splits,pruned,rounds}}
  // Inference using occurrence lists, live counts, and a reversible assignment trail.
