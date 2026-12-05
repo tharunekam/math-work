@@ -28,6 +28,14 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c6583494d16328cfc55f03a2569440f7e713eea0
+          path: credited
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R3.H1.R1.H1.lean
       - name: Restore the pinned Lean release and Mathlib
         shell: bash
         run: |
@@ -48,11 +56,10 @@ jobs:
           set -euo pipefail
           printf '%s\n' "$GITHUB_SHA" > results/worker-commit.txt
           python3 - <<'PY'
-          import json, hashlib, pathlib, urllib.request
+          import json, hashlib, pathlib, subprocess
           meta = json.loads(pathlib.Path("worker/research/math-fleet/workers/w147/analytic/PRIOR-WORK.json").read_text())
-          url = "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/"+meta["landingCommit"]+"/"+meta["path"]
-          with urllib.request.urlopen(url, timeout=60) as r:
-              source = r.read()
+          assert subprocess.check_output(['git', '-C', 'credited', 'rev-parse', 'HEAD'], text=True).strip() == meta['landingCommit']
+          source = (pathlib.Path('credited') / meta['path']).read_bytes()
           assert hashlib.sha256(source).hexdigest() == meta["sha256"]
           assert hashlib.sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest() == meta["blob"]
           lines = source.splitlines(keepends=True)
@@ -69,6 +76,8 @@ jobs:
           for module in AcceptedAbscissa WPAbsoluteConvergence; do
             /usr/bin/time -v -o "../results/$module.resources" lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$module.log"
           done
+          cp AcceptedAbscissa.olean* ../results/
+          sha256sum AcceptedAbscissa.olean* > ../results/provider-oleans.sha256
           python3 - <<'PY'
           from pathlib import Path
           for name, declarations in [('AcceptedAbscissa',['BSDResearch.LSeriesSummable_of_three_halves_lt_re']),('WPAbsoluteConvergence',['abscissa_le_three_halves','moments_of_agreement'])]:
