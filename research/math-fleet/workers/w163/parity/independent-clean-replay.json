@@ -1,0 +1,37 @@
+{
+  "clean_replay": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "operations": [
+    {
+      "command": [
+        "sh",
+        "kernel-certificate/check_local.sh"
+      ],
+      "exit": 0,
+      "stdout": "'W163.FiniteSix.ordered_of_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W163.FiniteSix.N19.six' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W163.FiniteSix.N31.six' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean",
+        "-j1",
+        "-M1500",
+        "parity/ParitySwitch.lean"
+      ],
+      "exit": 0,
+      "stdout": "'W163.Parity.face_switch_invariant' does not depend on any axioms\n'W163.Parity.five_face_parity' does not depend on any axioms\n'W163.Parity.zero_face_iff_anchor' does not depend on any axioms\n'W163.Parity.odd_face_rules_out_constant' does not depend on any axioms\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "kernel-certificate/make_witness.py": "8bdbe7ad7116189073c7277ed0679159126d702c2b24547983751f24415521a6",
+    "kernel-certificate/Witness31.lean": "9102dab679d4ad346d155136c27054264152a698bfb4a731b174daab9f747244",
+    "kernel-certificate/Witness19.lean": "7f83c594e58682f8248aec3422e44817fa34d028e93eca4b8ad3d20a3a4dc32f",
+    "kernel-certificate/FiniteSix.lean": "5e15d069171a7df3697262352e5ab3c29acaec5e45635520dafd23f231307917",
+    "kernel-certificate/check_local.sh": "4b6ba20342049b0207b1ca0a2b01ef0395ce91da6d866dd4998b5ad045ddbe2c",
+    "parity/ParitySwitch.lean": "c629536562434ba704c507398103c59619b4f522caff1c4be64dc72b3e9052c9",
+    "parity/p31k6.json": "5173ede7eb2c8b1adc4d592e7760645c96e3a2961e81546539fac737524d86d0",
+    "parity/p19k6.json": "c04dcb1984cdac910a603e1d7c9c2cb6382bf1decea734fdf62713b2ea6c3b7c"
+  },
+  "scope": "Research-only N19 and N31 six-set certificates and four generic parity identities. Erdős 161(i) remains open."
+}
