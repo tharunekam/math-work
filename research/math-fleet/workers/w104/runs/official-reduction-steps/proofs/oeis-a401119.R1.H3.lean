@@ -2594,8 +2594,8 @@ theorem OMA.solution : OMA.R_oeis_a401119_R1.H3 := by
   intro n hn he
   classical
   letI : Fintype (GaloisField 2 n) := Fintype.ofFinite _
+  change ∀ s ∈ (if n%4=2 then explicitOrbitFamily n else if n%8=4 then brackenNamedOrbitFamily n else ordinaryInverseOrbitFamily n), _
   intro s hs
-  change s ∈ (if n%4=2 then explicitOrbitFamily n else if n%8=4 then brackenNamedOrbitFamily n else ordinaryInverseOrbitFamily n) at hs
   have hcan : s ∈ canonicalOrbitFamily n := by
     by_cases h : n%4=2
     · rw [if_pos h] at hs
