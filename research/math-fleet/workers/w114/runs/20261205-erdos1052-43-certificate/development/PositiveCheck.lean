@@ -86,13 +86,19 @@ theorem derive_of_checked {l b c D : ℕ} {xs : List ℕ} {p : Prices} {cs : Lis
       · exact Or.inl h
       · exact Or.inr (Or.inr h)
       · exact Or.inr (Or.inl (ZeroThree.compositeTest_sound h))
-    · intro j U hU hj hlo hhi hmod
+    · intro j U hU
+      dsimp only
+      intro hj hlo hhi hmod
       exact ZeroThree.compositeTest_sound
         (hx j U (subset_of_candidate_le pos hU hhi) hj hlo hhi hmod)
-    · intro k j U hU hk hlo hhi hp hlabel
+    · intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hlabel
       exact (hq k j U (subset_of_candidate_le pos hU hhi) hk hlo hhi hlabel).resolve_right
         (fun h => ZeroThree.compositeTest_sound h hp)
-  · intro k j U hU hk hlo hhi hp hne
+  · intro k j U hU
+    dsimp only
+    intro hk hlo hhi hp hne
     exact (hedges k j U (subset_of_candidate_le pos hU hhi.le) hk hlo hhi hne).resolve_right
       (fun h => ZeroThree.compositeTest_sound h hp)
   · intro state hs
