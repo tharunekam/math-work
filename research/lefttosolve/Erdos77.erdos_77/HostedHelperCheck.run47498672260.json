@@ -1,0 +1,636 @@
+{
+  "kind": "development_helper_check",
+  "parent_complete": false,
+  "official_checker_run": false,
+  "modules": {
+    "Support": {
+      "compiler_exit": 0,
+      "expected_audits": 4,
+      "observed_audits": 4,
+      "axioms": [
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      ],
+      "warnings_or_errors": [],
+      "success": true
+    },
+    "ConferenceBound": {
+      "compiler_exit": 1,
+      "expected_audits": 4,
+      "observed_audits": 4,
+      "axioms": [
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ]
+      ],
+      "warnings_or_errors": [
+        "automatically included section variable(s) unused in theorem `_private.ConferenceBound.0.Erdos77Conference.sign_symm`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+        "unsolved goals\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : j = k\na : G.Adj i j\nb : G.Adj i k\ne c : True\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : j = k\na : G.Adj i j\nb : ¬G.Adj i k\ne c : True\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : j = k\na : ¬G.Adj i j\nb : G.Adj i k\ne c : True\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : j = k\na : ¬G.Adj i j\nb : ¬G.Adj i k\ne c : True\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : G.Adj i j\nb : G.Adj i k\nc : G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : G.Adj i j\nb : G.Adj i k\nc : ¬G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : G.Adj i j\nb : ¬G.Adj i k\nc : G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : G.Adj i j\nb : ¬G.Adj i k\nc : ¬G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : ¬G.Adj i j\nb : G.Adj i k\nc : G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : ¬G.Adj i j\nb : G.Adj i k\nc : ¬G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : ¬G.Adj i j\nb : ¬G.Adj i k\nc : G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : ¬G.Adj i j\nb : ¬G.Adj i k\nc : ¬G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\nc : G.Adj j k\ne : ¬k = j\na : G.Adj k j\nb : True\n⊢ (if k ∈ if G.Adj k j then commonFinset G {k, j} else if ¬k = j ∧ ¬G.Adj k j then commonFinset Gᶜ {k, j} else ∅ then 4\n      else 0) +\n      2 * ((if k = j then 1 else 0) + 1) =\n    1 + if k = j then 0 else if G.Adj k j then 1 else -1\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\nc : ¬G.Adj j k\ne : ¬k = j\na : G.Adj k j\nb : True\n⊢ (if k ∈ if G.Adj k j then commonFinset G {k, j} else if ¬k = j ∧ ¬G.Adj k j then commonFinset Gᶜ {k, j} else ∅ then 4\n      else 0) +\n      2 * ((if k = j then 1 else 0) + 1) =\n    1 + -if k = j then 0 else if G.Adj k j then 1 else -1\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\nc : G.Adj j k\ne : ¬k = j\na : ¬G.Adj k j\nb : True\n⊢ (if k ∈ if G.Adj k j then commonFinset G {k, j} else if ¬k = j ∧ ¬G.Adj k j then commonFinset Gᶜ {k, j} else ∅ then 4\n      else 0) +\n      2 * ((if k = j then 1 else 0) + 1) =\n    1 + if k = j then 0 else if G.Adj k j then 1 else -1\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\nc : ¬G.Adj j k\ne : ¬k = j\na : ¬G.Adj k j\nb : True\n⊢ (if k ∈ if G.Adj k j then commonFinset G {k, j} else if ¬k = j ∧ ¬G.Adj k j then commonFinset Gᶜ {k, j} else ∅ then 4\n      else 0) +\n      2 * ((if k = j then 1 else 0) + 1) =\n    1 + -if k = j then 0 else if G.Adj k j then 1 else -1",
+        "automatically included section variable(s) unused in theorem `_private.ConferenceBound.0.Erdos77Conference.triples_add`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+        "automatically included section variable(s) unused in theorem `_private.ConferenceBound.0.Erdos77Conference.triples_mul`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+        "unsolved goals\nV : Type u_1\ninst✝¹ : Fintype V\ninst✝ : DecidableEq V\ns : V → V → ℤ\n⊢ ∑ x, ∑ x_1, ∑ x_2, s x x_1 * s x x_2 = ∑ x, ∑ x_1, ∑ i, s x i * s x x_1",
+        "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [triples, ← Finset.mul_sum, sum_delta, pow_two]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [triples, sum_delta, pow_two]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [triples, sum_delta, pow_two]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [triples, pow_succ, mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "mod_cast has type\n  (commonFinset G {i, j}).card ≤ SimpleGraph.classicalRamsey (k - 2) k - 1\nbut is expected to have type\n  ↑(commonFinset G {i, j}).card ≤ b",
+        "mod_cast has type\n  (commonFinset Gᶜ {i, j}).card ≤ SimpleGraph.classicalRamsey (k - 2) k - 1\nbut is expected to have type\n  ↑(commonFinset Gᶜ {i, j}).card ≤ b",
+        "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← Finset.mul_sum, Finset.sum_sub_distrib, sum_delta, b]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "mod_cast has type\n  (2 : ℕ) ≤ Fintype.card V\nbut is expected to have type\n  (2 : ℤ) ≤ N",
+        "mod_cast has type\n  N ≤ ↑(4 * R + 1)\nbut is expected to have type\n  Fintype.card V ≤ 4 * SimpleGraph.classicalRamsey (k - 2) k + 1"
+      ],
+      "success": false
+    },
+    "ConferenceEquality": {
+      "compiler_exit": 1,
+      "expected_audits": 2,
+      "observed_audits": 2,
+      "axioms": [
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ]
+      ],
+      "warnings_or_errors": [
+        "Type mismatch: After simplification, term\n  hblue v w hedge\n has type\n  Fintype.card ↑(Gᶜ.neighborSet v ∩ Gᶜ.neighborSet w) = B - 1\nbut is expected to have type\n  #(Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w) = B - 1",
+        "Tactic `rewrite` failed: motive is not type correct:\n  fun _a => Fintype.card ↑(_a.commonNeighbors v w) = Fintype.card V - #(Gᶜ.neighborFinset v ∪ Gᶜ.neighborFinset w)\nError: Application type mismatch: The argument\n  fun a b => Compl.adjDecidable V Gᶜ a b\nhas type\n  (a b : V) → Decidable (Gᶜᶜ.Adj a b)\nbut is expected to have type\n  DecidableRel _a.Adj\nin the application\n  @decidableMemCommonNeighbors V _a fun a b => Compl.adjDecidable V Gᶜ a b\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nB : ℕ\nhB : 0 < B\nhorder : Fintype.card V = 4 * B + 1\nhreg : G.IsRegularOfDegree (2 * B)\nhred : ∀ (v w : V), G.Adj v w → Fintype.card ↑(G.commonNeighbors v w) = B - 1\nhblue : ∀ (v w : V), Gᶜ.Adj v w → Fintype.card ↑(Gᶜ.commonNeighbors v w) = B - 1\nv w : V\nhvw : v ≠ w\nhnot : ¬G.Adj v w\nhedge : Gᶜ.Adj v w\nhdeg : Fintype.card V - 1 - 2 * B = 2 * B\nhreg' : Gᶜ.IsRegularOfDegree (2 * B)\nhi : #(Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w) = B - 1\nhu : #(Gᶜ.neighborFinset v ∪ Gᶜ.neighborFinset w) + (B - 1) = 2 * B + 2 * B\nhcount : Fintype.card ↑(Gᶜᶜ.commonNeighbors v w) = Fintype.card V - #(Gᶜ.neighborFinset v ∪ Gᶜ.neighborFinset w)\n⊢ Fintype.card ↑(G.commonNeighbors v w) = B"
+      ],
+      "success": false
+    },
+    "ConferenceSaturation": {
+      "compiler_exit": 1,
+      "expected_audits": 5,
+      "observed_audits": 0,
+      "axioms": [],
+      "warnings_or_errors": [
+        "unknown module prefix 'ConferenceBound'\n\nNo directory 'ConferenceBound' or file 'ConferenceBound.olean' in the search path entries:\n/out\n/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean\n/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean\n/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean"
+      ],
+      "success": false
+    }
+  },
+  "run_id": 47498672260,
+  "job_id": 145607486237,
+  "head_sha": "7e004fd5281ad83674aab6c5ee4fb45131175d7a",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47498672260",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47498672260/job/145607486237",
+  "artifact_id": 15923924473,
+  "artifact_sha256": "a649e2577a5cc16b5a22faac14dd318a41cbbb5ad9367261bc6fcad8012ea97c",
+  "artifact_bytes": 12325,
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "package_pins": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "sources": {
+    "ConferenceBound": "cd0dba8c20364bc33a660619b441f527a8fac614d01e7a6109b913055a6f6676",
+    "ConferenceEquality": "2591ab844634845a834f09545c2b06529d827ca2eea78e8242018999742569ee",
+    "ConferenceSaturation": "7e54f02a5164f860ea63c3738c2a94561d7a3eb31b46e7da29a27b853ed31112",
+    "Support": "69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6"
+  },
+  "commands": {
+    "Support": "lean -j1 -DwarningAsError=true --json --root=/src -o /out/Support.olean /src/Support.lean",
+    "ConferenceBound": "lean -j1 -DwarningAsError=true --json --root=/src -o /out/ConferenceBound.olean /src/ConferenceBound.lean",
+    "ConferenceEquality": "lean -j1 -DwarningAsError=true --json --root=/src -o /out/ConferenceEquality.olean /src/ConferenceEquality.lean",
+    "ConferenceSaturation": "lean -j1 -DwarningAsError=true --json --root=/src -o /out/ConferenceSaturation.olean /src/ConferenceSaturation.lean"
+  },
+  "workflow_conclusion": "failure",
+  "failed_modules": [
+    "ConferenceBound",
+    "ConferenceEquality",
+    "ConferenceSaturation"
+  ],
+  "evidence": {
+    "source": "The locally SHA-256-verified GitHub Actions ZIP supplied helper-receipt.json, all per-module compiler logs and exit codes, source hashes, prerequisite pins and compiler version. The workflow job log independently reported the same helper-receipt.json and source hashes.",
+    "job_log_url": "https://api.github.com/repos/tharunekam/math-work/actions/jobs/145607486237/logs",
+    "artifact_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15923924473/zip",
+    "artifact_digest_source": "GitHub Actions metadata and SHA-256 independently computed on the downloaded ZIP",
+    "workflow_path": ".github/workflows/w16-ramsey-conference-check.yml"
+  },
+  "stdout": {
+    "Support": [
+      {
+        "caption": "",
+        "data": "'Erdos77Finite.clique_common_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 777
+        },
+        "fileName": "/src/Support.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 777
+        },
+        "severity": "information"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Finite.coupled_ramsey_clique_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 778
+        },
+        "fileName": "/src/Support.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 778
+        },
+        "severity": "information"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Finite.clique_census_le_choose' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 779
+        },
+        "fileName": "/src/Support.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 779
+        },
+        "severity": "information"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Finite.coupled_ramsey_binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 780
+        },
+        "fileName": "/src/Support.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 780
+        },
+        "severity": "information"
+      }
+    ],
+    "ConferenceBound": [
+      {
+        "caption": "",
+        "data": "automatically included section variable(s) unused in theorem `_private.ConferenceBound.0.Erdos77Conference.sign_symm`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+        "endPos": {
+          "column": 48,
+          "line": 28
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSectionVars",
+        "pos": {
+          "column": 8,
+          "line": 26
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unsolved goals\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : j = k\na : G.Adj i j\nb : G.Adj i k\ne c : True\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : j = k\na : G.Adj i j\nb : ¬G.Adj i k\ne c : True\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : j = k\na : ¬G.Adj i j\nb : G.Adj i k\ne c : True\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : j = k\na : ¬G.Adj i j\nb : ¬G.Adj i k\ne c : True\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : G.Adj i j\nb : G.Adj i k\nc : G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : G.Adj i j\nb : G.Adj i k\nc : ¬G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : G.Adj i j\nb : ¬G.Adj i k\nc : G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : G.Adj i j\nb : ¬G.Adj i k\nc : ¬G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : ¬G.Adj i j\nb : G.Adj i k\nc : G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : ¬G.Adj i j\nb : G.Adj i k\nc : ¬G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : ¬G.Adj i j\nb : ¬G.Adj i k\nc : G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\na : ¬G.Adj i j\nb : ¬G.Adj i k\nc : ¬G.Adj j k\ne : k = j\n⊢ 4 * triangle G i j k + 2 * (delta i j + delta i k + delta j k) =\n    1 + edgeSign G i j * edgeSign G i k + edgeSign G i j * edgeSign G j k + edgeSign G i k * edgeSign G j k +\n      5 * (delta i j * delta j k)\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\nc : G.Adj j k\ne : ¬k = j\na : G.Adj k j\nb : True\n⊢ (if k ∈ if G.Adj k j then commonFinset G {k, j} else if ¬k = j ∧ ¬G.Adj k j then commonFinset Gᶜ {k, j} else ∅ then 4\n      else 0) +\n      2 * ((if k = j then 1 else 0) + 1) =\n    1 + if k = j then 0 else if G.Adj k j then 1 else -1\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\nc : ¬G.Adj j k\ne : ¬k = j\na : G.Adj k j\nb : True\n⊢ (if k ∈ if G.Adj k j then commonFinset G {k, j} else if ¬k = j ∧ ¬G.Adj k j then commonFinset Gᶜ {k, j} else ∅ then 4\n      else 0) +\n      2 * ((if k = j then 1 else 0) + 1) =\n    1 + -if k = j then 0 else if G.Adj k j then 1 else -1\n\ncase pos\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\nc : G.Adj j k\ne : ¬k = j\na : ¬G.Adj k j\nb : True\n⊢ (if k ∈ if G.Adj k j then commonFinset G {k, j} else if ¬k = j ∧ ¬G.Adj k j then commonFinset Gᶜ {k, j} else ∅ then 4\n      else 0) +\n      2 * ((if k = j then 1 else 0) + 1) =\n    1 + if k = j then 0 else if G.Adj k j then 1 else -1\n\ncase neg\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\ni j k : V\nf : i = k\ng : ¬j = k\nc : ¬G.Adj j k\ne : ¬k = j\na : ¬G.Adj k j\nb : True\n⊢ (if k ∈ if G.Adj k j then commonFinset G {k, j} else if ¬k = j ∧ ¬G.Adj k j then commonFinset Gᶜ {k, j} else ∅ then 4\n      else 0) +\n      2 * ((if k = j then 1 else 0) + 1) =\n    1 + -if k = j then 0 else if G.Adj k j then 1 else -1",
+        "endPos": {
+          "column": 84,
+          "line": 38
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 71,
+          "line": 34
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "automatically included section variable(s) unused in theorem `_private.ConferenceBound.0.Erdos77Conference.triples_add`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+        "endPos": {
+          "column": 40,
+          "line": 42
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSectionVars",
+        "pos": {
+          "column": 8,
+          "line": 40
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "automatically included section variable(s) unused in theorem `_private.ConferenceBound.0.Erdos77Conference.triples_mul`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+        "endPos": {
+          "column": 32,
+          "line": 46
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSectionVars",
+        "pos": {
+          "column": 8,
+          "line": 44
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unsolved goals\nV : Type u_1\ninst✝¹ : Fintype V\ninst✝ : DecidableEq V\ns : V → V → ℤ\n⊢ ∑ x, ∑ x_1, ∑ x_2, s x x_1 * s x x_2 = ∑ x, ∑ x_1, ∑ i, s x i * s x x_1",
+        "endPos": {
+          "column": 57,
+          "line": 53
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 68,
+          "line": 52
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [triples, ← Finset.mul_sum, sum_delta, pow_two]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 31,
+          "line": 76
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 19,
+          "line": 76
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [triples, sum_delta, pow_two]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 31,
+          "line": 78
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 19,
+          "line": 78
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [triples, sum_delta, pow_two]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 31,
+          "line": 80
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 19,
+          "line": 80
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [triples, pow_succ, mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 31,
+          "line": 84
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 19,
+          "line": 84
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "mod_cast has type\n  (commonFinset G {i, j}).card ≤ SimpleGraph.classicalRamsey (k - 2) k - 1\nbut is expected to have type\n  ↑(commonFinset G {i, j}).card ≤ b",
+        "endPos": {
+          "column": 44,
+          "line": 114
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 8,
+          "line": 114
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "mod_cast has type\n  (commonFinset Gᶜ {i, j}).card ≤ SimpleGraph.classicalRamsey (k - 2) k - 1\nbut is expected to have type\n  ↑(commonFinset Gᶜ {i, j}).card ≤ b",
+        "endPos": {
+          "column": 63,
+          "line": 117
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 8,
+          "line": 117
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  nsmul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← Finset.mul_sum, Finset.sum_sub_distrib, sum_delta, b]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 77,
+          "line": 122
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 65,
+          "line": 122
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "mod_cast has type\n  (2 : ℕ) ≤ Fintype.card V\nbut is expected to have type\n  (2 : ℤ) ≤ N",
+        "endPos": {
+          "column": 42,
+          "line": 147
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 25,
+          "line": 147
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "mod_cast has type\n  N ≤ ↑(4 * R + 1)\nbut is expected to have type\n  Fintype.card V ≤ 4 * SimpleGraph.classicalRamsey (k - 2) k + 1",
+        "endPos": {
+          "column": 23,
+          "line": 154
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 2,
+          "line": 154
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Conference.triangle_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 171
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 171
+        },
+        "severity": "information"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Conference.triangle_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 172
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 172
+        },
+        "severity": "information"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Conference.avoider_order_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 173
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 173
+        },
+        "severity": "information"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Conference.diagonalRamsey_le_four_offdiag_add_two' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 174
+        },
+        "fileName": "/src/ConferenceBound.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 174
+        },
+        "severity": "information"
+      }
+    ],
+    "ConferenceEquality": [
+      {
+        "caption": "",
+        "data": "Type mismatch: After simplification, term\n  hblue v w hedge\n has type\n  Fintype.card ↑(Gᶜ.neighborSet v ∩ Gᶜ.neighborSet w) = B - 1\nbut is expected to have type\n  #(Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w) = B - 1",
+        "endPos": {
+          "column": 27,
+          "line": 35
+        },
+        "fileName": "/src/ConferenceEquality.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 4,
+          "line": 34
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "Tactic `rewrite` failed: motive is not type correct:\n  fun _a => Fintype.card ↑(_a.commonNeighbors v w) = Fintype.card V - #(Gᶜ.neighborFinset v ∪ Gᶜ.neighborFinset w)\nError: Application type mismatch: The argument\n  fun a b => Compl.adjDecidable V Gᶜ a b\nhas type\n  (a b : V) → Decidable (Gᶜᶜ.Adj a b)\nbut is expected to have type\n  DecidableRel _a.Adj\nin the application\n  @decidableMemCommonNeighbors V _a fun a b => Compl.adjDecidable V Gᶜ a b\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\nB : ℕ\nhB : 0 < B\nhorder : Fintype.card V = 4 * B + 1\nhreg : G.IsRegularOfDegree (2 * B)\nhred : ∀ (v w : V), G.Adj v w → Fintype.card ↑(G.commonNeighbors v w) = B - 1\nhblue : ∀ (v w : V), Gᶜ.Adj v w → Fintype.card ↑(Gᶜ.commonNeighbors v w) = B - 1\nv w : V\nhvw : v ≠ w\nhnot : ¬G.Adj v w\nhedge : Gᶜ.Adj v w\nhdeg : Fintype.card V - 1 - 2 * B = 2 * B\nhreg' : Gᶜ.IsRegularOfDegree (2 * B)\nhi : #(Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w) = B - 1\nhu : #(Gᶜ.neighborFinset v ∪ Gᶜ.neighborFinset w) + (B - 1) = 2 * B + 2 * B\nhcount : Fintype.card ↑(Gᶜᶜ.commonNeighbors v w) = Fintype.card V - #(Gᶜ.neighborFinset v ∪ Gᶜ.neighborFinset w)\n⊢ Fintype.card ↑(G.commonNeighbors v w) = B",
+        "endPos": {
+          "column": 17,
+          "line": 40
+        },
+        "fileName": "/src/ConferenceEquality.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 6,
+          "line": 40
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Conference.opposite_common_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 43
+        },
+        "fileName": "/src/ConferenceEquality.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 43
+        },
+        "severity": "information"
+      },
+      {
+        "caption": "",
+        "data": "'Erdos77Conference.conference_of_saturated_edges' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "endPos": {
+          "column": 6,
+          "line": 44
+        },
+        "fileName": "/src/ConferenceEquality.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 44
+        },
+        "severity": "information"
+      }
+    ],
+    "ConferenceSaturation": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'ConferenceBound'\n\nNo directory 'ConferenceBound' or file 'ConferenceBound.olean' in the search path entries:\n/out\n/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean\n/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean\n/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean",
+        "endPos": null,
+        "fileName": "/src/ConferenceSaturation.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  "stdout_sha256": {
+    "Support": "0f9241c310c0fcd54388c5e13ed4ff2db3306eeb88661dca866d85e68572c13d",
+    "ConferenceBound": "0778174ad1068890833cddf46c05b843906ce4d742fba13d922fc3884d35e0d5",
+    "ConferenceEquality": "8ef2427984eca0897f8e3f084b0242d3cb0b12b434842f99343cb6dc7a2f3f7a",
+    "ConferenceSaturation": "fc111dba4a6afc399d0bfde8bc831bf19837463507c49cccbe2652cb2fef0e58"
+  }
+}
