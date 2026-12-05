@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w28-polynomial-verification
+  group: w28-polynomial-verification-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          printf '%s  %s\n' 5bf86d749c03ab025563f59562847f65ae529221af80655aa2b284b17ef6b642 "$DRIVER" | sha256sum -c -
+          printf '%s  %s\n' 9bd7ab6706873dee58ffe3a9866c8c01f69ce1372fd7920dce04c895a71fb19b "$DRIVER" | sha256sum -c -
           python3 -I "$DRIVER" stage
           slots="$(python3 -I "$DRIVER" slots)"
           printf 'W28_SLOTS=%s\n' "$slots" >> "$GITHUB_ENV"

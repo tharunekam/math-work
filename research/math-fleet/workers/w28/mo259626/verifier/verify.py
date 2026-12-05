@@ -19,7 +19,7 @@ WORKER = WORKER_ROOT + '/mo259626'
 RUN_PATH = 'runs/20261204T1907Z-mo259626/'
 REQUEST = WORKER + '/verifier/request.json'
 UPSTREAM = 'cb151dc4c59778f93d1616d2876f36655f85e5d8'
-CANDIDATE_HEAD = 'dcda25e982241bf9c350a711d5902515c20618ce'
+CANDIDATE_HEAD = 'f740e8db9a159c5febde2be65a992f77be6a1707'
 FORMAL = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 MATHLIB = '0df444a360eaa60ab8c11dca51a86af692955474'
 COMPILER = '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
@@ -110,12 +110,12 @@ def stage_root(raw, oid):
     git(CHECKER, 'update-index', '--add', '--cacheinfo', '100644,' + oid + ',' + PROOF)
     tree = git(CHECKER, 'write-tree')
     # Reconstruct the exact local publication commit, including its reviewed metadata.
-    stamp = '2026-12-05T18:40:46+00:00'
+    stamp = '2026-12-05T18:56:00+00:00'
     env = dict(os.environ, GIT_AUTHOR_NAME='Tharun', GIT_AUTHOR_EMAIL='87104995+tharunekam@users.noreply.github.com',
                GIT_COMMITTER_NAME='Tharun', GIT_COMMITTER_EMAIL='87104995+tharunekam@users.noreply.github.com',
                GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp)
     commit = subprocess.check_output(['git', '-C', CHECKER, 'commit-tree', tree, '-p', UPSTREAM,
-                                      '-m', 'Formalize the registered MathOverflow 259626 theorem'], env=env).decode().strip()
+                                      '-m', 'Simplify the local distribution and value gaps proof for MO 259626'], env=env).decode().strip()
     require(commit == CANDIDATE_HEAD, 'reconstructed submission differs from reviewed clean commit')
     require(git(CHECKER, 'diff', '--name-only', UPSTREAM, commit).splitlines() == [PROOF], 'unexpected Git delta')
     git(CHECKER, 'update-ref', '--no-deref', 'HEAD', commit, UPSTREAM)
