@@ -32,6 +32,22 @@ For E(N)≤C N^(3−ε) let σ=max(2,3−ε)<3 and B=max(24α,4C,1). The interva
 
 All windows N≤X are contained below u=3 log X+O_α(1); discard a fixed finite number so that their lower endpoints in u exceed 1. Integrating the overlap bound with weight du/u proves the asserted O(log log X) estimate. If instead E(N)=o(N³) along a selected family, use the full interval in (1). Its ordinary length in coordinates u=log H tends to infinity along that family. The bounded overlap gives total length O_α(log X). Taking an arbitrarily large lower bound on the individual lengths beyond a fixed cutoff proves that the selected family has o(log X) members up to X.
 
+## Variable coefficients and a positive fraction of exceptional ranks
+
+Independently in each dyadic window allow its own coefficient α_N∈[a,D], with 0<a≤D fixed, and allow up to N/4096 exceptional ranks in [N/2,N] on which the error is arbitrary. Let E_N be an upper bound for |f(n)−α_N n³| on the remaining ranks. The same O_(a,D,C,ε)(log log X) conclusion holds for E_N≤C N^(3−ε), and the same zero dyadic density conclusion holds for E_N=o(N³).
+
+To check robustness, use the same i,j,k and h with α replaced by α_N. Before deleting exceptions there are at least N²h/512 admissible triples. A fixed i or j occurs at most 2Nh times, as h≥2. A fixed k occurs at most 4Nh times: for each i the possible j³ lie in an interval of length at most 3N²h between (k−h)³−i³ and k³−i³. On the allowed j-range the derivative of j³ exceeds N², giving at most 3h+1≤4h integers j. The i,j,k ranges are pairwise disjoint. Deleting N/4096 ranks therefore leaves at least N²h/1024 triples. For the survivors the previous estimate still applies, giving H/(12288D) distinct integers per window. The common interval of H,
+
+    max(24D N²,4E_N,1) ≤ H ≤ aN³/4,
+
+therefore has overlap at most 36864D. The same integrals finish the two conclusions. At any fixed 0<δ<a/16, the upper dyadic density of windows with E_N≤δN³ is at most
+
+    min(1, (3 log 2)·36864D / log(a/(16δ))).
+
+Indeed [4δN³,aN³/4] is contained in the allowable interval for all sufficiently large N. Its length in coordinates log H is log(a/(16δ)). Use the unweighted overlap integral and divide by the total number of dyadic windows up to X.
+
+In particular this applies to a putative counterexample to Erdős 41. Its one-based enumeration f satisfies an eventual upper bound f(n)≤D₀n³, and has an eventual lower bound f(n)≥n³/20 by packing the binomial(n+2,3) distinct triple sums from its first n entries into [3f(1),3f(n)]. Hence any coefficient achieving even relative accuracy δN³ at all but N/4096 ranks is bounded above and below on all sufficiently large windows for sufficiently small absolute δ: evaluate at any nonexceptional n∈[N/2,N] and use N³/n³≤8. For instance [1/40,D₀+1] works if δ≤1/320. The theorem now applies to the best freely selected coefficient on each window. Fixing δ so that the last displayed upper density bound is less than 1/2 shows that a positive lower density of dyadic scales have **more than N/4096 macroscopic deviations from every local cubic coefficient**. The sign of each deviation may differ; no monotonicity of the normalized enumeration is assumed. This leaves sequences with rough behavior on such windows available to H2.
+
 ## Quadratic-error construction giving the matching order
 
 Use the folded construction in [NearCubicSubsequenceWindows.md](NearCubicSubsequenceWindows.md), with θ=1/2 and α=2²⁴. One may prescribe the dyadic rank N first and choose a prime p∈[16N,32N] by Bertrand's postulate. The smallest slope in the proof is now at least αθ²/(144·32²)>8, while N/p≤1/16 and y(N)/p≤α/(144·16³). Thus the same fixed integer bin width and the same matching proof give E(N)≤C N² for an absolute C, as long as p>2M for the largest old value M and N/2 exceeds the number of old ranks.
