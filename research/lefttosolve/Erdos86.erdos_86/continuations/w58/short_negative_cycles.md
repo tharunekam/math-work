@@ -41,3 +41,31 @@ Every missing edge contributes at least −1 and every retained edge contributes
 With the displayed choices of m and L, every face with no such negative cycle has density at most 1/2+ε/2. Other faces have density at most one. Averaging forces the claimed fraction. For the packing, repeatedly delete all edges of an available negative cycle of length ≤L lying in an m-face until none remains. The final density is at most 1/2+ε/2. At least (ε/2)n2^{n−1} edges were removed and each cycle accounted for at most L.
 
 The replay in short_negative_cycles.js checks all spanning subgraphs through Q3. It compares the signed-cover shortest path with exact switching minimization and checks the vector angle estimates by integer arithmetic. Of the 2,902 square-free Q3 graphs, 2,832 are balanced, 64 have a shortest negative cycle of length six, and six have one of length eight. The 113-edge acyclic Q6 witness admits ten edge-disjoint negative hexagons in the tested greedy packing. The unrestricted conjecture would require a further bound controlling these obstructions for near-maximizers.
+
+## Many rooted obstructions on disjoint sets of directions
+
+The face and packing bounds also locate cycles at the same vertex. With the choices m,L above, let q_x be the probability, over a uniform m-set S of free directions, that x lies on a retained negative simple cycle of length ≤L inside the face through x with directions S. Then E_x q_x≥ε/2.
+
+Indeed, in each m-face of density p_F delete short negative cycles until none remains. The residual density is at most 1/2+ε/2 by (1). All endpoints of removed edges lie on one of the original cycles. Since a face vertex meets at most m edges, at least a (p_F−1/2−ε/2) fraction of its vertices lie on such a cycle. Average over faces.
+
+For any fixed k and n≥km, sample k disjoint uniform ordered m-sets of directions and one common uniform root x. The probability that every one of the k faces has a qualifying cycle through x is at least
+\[
+ (\varepsilon/2)^k-\binom{k}{2}m^2/n .
+\]
+With independent direction sets the conditional probability is q_x^k and Jensen applies. Conditioning on disjointness costs at most the probability of an intersection, at most the displayed union bound. The resulting k cycles meet exactly at x, and use disjoint directions. Both requirements pertain to the same retained graph.
+
+## Whole-row replacement and prices of local negative cycles
+
+Fix r≥3, k≥1 and a cycle length limit L≥6, independent of n. Write b(H) for the probability that all k disjoint rooted r-faces in the preceding experiment contain a retained negative simple cycle of length at most L through their common root. Here r need not equal the m chosen for a lower bound. For any square-free G on Q_n with n≥kr and any 0≤t≤1, there is a random square-free H such that
+\[
+ \mathbb E[p(H)-1/2]=t(p(G)-1/2),\qquad
+ \mathbb E b(H)\le\binom r2^k t^{2k}.
+\]
+
+Keep the original edge row in each direction independently with probability t. For this realization order all kept directions first, and use the canonical fully frustrated signing in that order. In the other directions retain exactly the positive edges of the signing, after multiplying each of those directional signs by a uniform independent phase ±1. These phase changes are vertex switchings, so they preserve all cycle products. The expected density of every replaced row is one half. A square with a kept and a replaced direction has opposite signs on the two replaced edges. Among two replaced directions the later row has opposite signs on its two edges. These observations prove square-freeness.
+
+In a face containing at most one kept direction every cycle of H is positive. The replaced edges are all positive in the chosen signing. The sign in the sole kept direction depends only on earlier kept bits, which are fixed in the face, and a closed walk uses that direction an even number of times. A qualifying cycle therefore needs at least two kept directions within its own block. For k disjoint blocks these binomial events are independent; each has probability at most binom(r,2)t². This argument also bounds the probability of any negative cycle anywhere in each block face.
+
+Let p_* be the unrestricted cofinal square-free density. For every fixed λ>0 the cofinal upper limit of max_H [p(H)−λ b(H)] equals 1/2 if and only if p_*=1/2. Balanced positive-edge graphs achieve density at least one half and b=0. A superhalf sequence with limiting surplus δ>0 gives, for each fixed t, an expected priced surplus at least tδ−λ binom(r,2)^k t^{2k}, positive for small t. At sufficiently large prices taking t=(δ/(2kλ binom(r,2)^k))^{1/(2k−1)} gives a lower bound of order λ^{−1/(2k−1)}. More generally a uniform asymptotic inequality p−1/2≤C b^θ+o(1), with θ>1/(2k), would suffice for the root: when necessary replace θ by min(θ,1), then use concavity, the two displayed expectations, and t↓0. The argument supplies a criterion and the rooted obstruction, while the needed upper inequality remains open.
+
+On the explicit Q6 witness, 408 of 1,280 rooted three-face samples contain a negative hexagon through the root. There are 134 successful ordered samples out of 1,280 for complementary triples, occurring at 30 distinct roots. The replacement replay checked all 185,728 graph, mask and phase choices in Q3, including the 23,216 exact averages over phases.

@@ -175,4 +175,91 @@ for (;;) {
 }
 receipt.acyclic_six = {initial_edges: decode(six, mask).size, packed_lengths: lengths,
   balanced_remainder_edges: active.size};
+
+function popcount(v) {
+  let size = 0;
+  while (v) { v &= v - 1; size++; }
+  return size;
+}
+
+function replacement(g, before, kept, phase) {
+  const later = [];
+  for (let i = 0; i < g.n; i++) if (!(kept & (1 << i))) later.push(i);
+  let earlier = kept;
+  const bits = [];
+  for (const i of later) {
+    bits[i] = earlier;
+    earlier |= 1 << i;
+  }
+  const active = new Set();
+  for (let j = 0; j < g.edges.length; j++) {
+    const {x, i} = g.edges[j];
+    if (kept & (1 << i)) {
+      if (before.has(j)) active.add(j);
+    } else if ((popcount(x & bits[i]) & 1) === ((phase >> i) & 1)) active.add(j);
+  }
+  return active;
+}
+
+function rootedNegative(g, active, root, axes, maxLength) {
+  const visited = new Set([root]);
+  function extend(x, length, sign) {
+    for (const i of g.incidence[x]) {
+      const e = g.edges[i];
+      if (!(axes & (1 << e.i)) || !active.has(i)) continue;
+      const y = other(e, x), next = sign ^ e.negative;
+      if (y === root && length >= 2 && next) return true;
+      if (length + 1 >= maxLength || visited.has(y)) continue;
+      visited.add(y);
+      if (extend(y, length + 1, next)) return true;
+      visited.delete(y);
+    }
+    return false;
+  }
+  return extend(root, 0, 0);
+}
+
+const three = cube(3), table = [], full = (1 << three.n) - 1;
+const square = new Set();
+for (let mask = 0; mask < 2 ** three.edges.length; mask++) {
+  const active = decode(three, mask), girth = shortestNegative(three, active).length;
+  table[mask] = {active, girth};
+  if (girth !== 4) square.add(mask);
+}
+let replacements = 0, phaseChecks = 0;
+for (const mask of square) {
+  const before = table[mask].active;
+  for (let kept = 0; kept <= full; kept++) {
+    let totalSize = 0;
+    for (let phase = 0; phase <= full; phase++) {
+      const after = replacement(three, before, kept, phase);
+      let code = 0; for (const i of after) code |= 1 << i;
+      if (!square.has(code)) throw Error("introduced a square");
+      if (popcount(kept) <= 1 && table[code].girth) throw Error("negative cycle with one kept row");
+      totalSize += after.size;
+      replacements++;
+    }
+    const oldCount = [...before].filter(i => (kept & (1 << three.edges[i].i)) !== 0).length;
+    const oneHalf = (three.n - popcount(kept)) * (three.N / 4);
+    if (totalSize !== (full + 1) * (oldCount + oneHalf)) throw Error("replacement mean");
+    phaseChecks++;
+  }
+}
+receipt.replacement = {graphs: square.size, masks_and_phases: replacements, phase_means: phaseChecks};
+
+const original = decode(six, mask);
+const triples = Array.from({length: 64}, (_, s) => s).filter(s => popcount(s) === 3);
+let successes = 0, pairs = 0;
+for (let x = 0; x < six.N; x++) {
+  const flags = new Set(triples.filter(s => rootedNegative(six, original, x, s, 6)));
+  successes += flags.size;
+  for (const s of flags) if (flags.has(63 ^ s)) pairs++;
+}
+receipt.acyclic_six.rooted_hexagon_faces = successes;
+receipt.acyclic_six.rooted_disjoint_face_pairs = pairs;
+receipt.acyclic_six.total_ordered_samples_each = 64 * 20;
+receipt.acyclic_six.roots_with_two_disjoint_hexagons = Array.from({length: 64}, (_, x) =>
+  triples.some(s => rootedNegative(six, original, x, s, 6) &&
+    rootedNegative(six, original, x, 63 ^ s, 6))).filter(Boolean).length;
+
 console.log(JSON.stringify(receipt, null, 2));

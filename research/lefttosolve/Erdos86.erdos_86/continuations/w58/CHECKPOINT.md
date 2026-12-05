@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## December 5, 20:33 UTC — negative cycles through a common root
+
+For fixed k, an ε density excess forces a positive fraction of samples with k negative cycles through the same root on disjoint direction sets. A triangular replacement of entire rows makes that probability O(t^{2k}) while preserving a fraction t of the surplus in expectation. A cofinal upper bound by any power above 1/(2k) of the rooted event probability would prove the original conjecture. The proof and the exhaustive three-cube replacement replay are attached to the earlier signed-cover result. [Proof](short_negative_cycles.md) · [Finite replay](short_negative_cycles.json)
+
 ## December 5, 20:29 UTC — bounded negative cycles above half
 
 For every fixed excess ε, a positive fraction of coordinate faces of dimension ceil(4/ε²) contains a retained cycle of negative sign under the fully frustrated cube signing. Its length is O(ε^{-5/2}). Greedy deletion packs at least ε times the number of host edges divided by twice that length bound. The proof uses the signed double cover and applies to arbitrary cube subgraphs. The exact replay checked 49,218 lifted edges and found ten edge-disjoint negative hexagons in the acyclic 113-edge Q6 witness. [Proof](short_negative_cycles.md) · [Exact replay](short_negative_cycles.json)
