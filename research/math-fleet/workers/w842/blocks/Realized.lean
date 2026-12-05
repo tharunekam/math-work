@@ -35,8 +35,10 @@ private def trivialPattern (n : Nat) (small : n≤1) : Pattern (Fin n) (Fin 0) w
     intro S
     have b := Finset.card_le_univ S
     simp only [Fintype.card_fin] at b
-    have cases : S.card=0 ∨ S.card=1 := by omega
-    rcases cases with h | h <;> simp [Spec,h]
+    have hs : S.card=0 ∨ S.card=1 := by omega
+    rcases hs with h | h
+    · rw [h]; exact spec_rainbow 0
+    · rw [h]; exact spec_rainbow 1
 
 theorem realize_spec {n k : Nat} (h : Spec n k) : Realized n k := by
   exact compose_spec (realized_fin ⟨trivialPattern 0 (by decide)⟩)
