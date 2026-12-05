@@ -11,7 +11,10 @@ import {buildPairGraph,closeSixFlatOption} from './prune-sixflat-mandatory-pair-
 export function signedSixFlatNode(ctx,path) {
  const {graph,absolute,original,propagate,glue,clauses,probe}=ctx,{A,base,ids,idx,rows,n}=graph,N=2187;
  const axes=(d,t)=>[d,A.rep[A.plus(d,t)],A.rep[A.minus(d,t)]],long=new Set(),D=new Map(),S=new Set(base),optional=new Uint8Array(n).fill(1),global=new Uint8Array(N).fill(2);
- base.forEach(x=>global[x]=0);ids.forEach(x=>global[x]=0);
+ base.forEach(x=>global[x]=0);ids.forEach((x,i)=>{
+  if(ctx.localPhysical?.[x]===2)optional[i]=0;
+  else global[x]=0;
+ });
  let problem=null;
  function assign(d,t){
   const es=axes(d,t);if(t===d||t===A.neg[d]||(!t&&long.has(d))||(t&&D.get(A.rep[t])===0)){problem=['opposite-long-short',d,t];return false;}
