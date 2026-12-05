@@ -50,7 +50,9 @@ jobs:
               meta=json.loads(subprocess.check_output(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{row['run']}"]))
               assert meta['head_sha']==row['head'] and meta['conclusion']=='success' and meta['event']=='push'
               assert meta['workflow_id']==row['workflow_id'] and meta['head_branch']==release['branch']
-              with open(os.environ['GITHUB_OUTPUT'],'a') as f:print(f"{name}={row['run']}",file=f)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                  print(f"{name}={row['run']}",file=f)
+                  print(f"{name}_head={row['head']}",file=f)
           PYRUN
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: steps.inputs.outputs.numeric != ''
@@ -83,6 +85,52 @@ jobs:
           pattern: w50-join-shard-*
           path: support
           merge-multiple: true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+          ref: ${{ steps.inputs.outputs.geometry_head }}
+          path: source-geometry
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+          ref: ${{ steps.inputs.outputs.joins_head }}
+          path: source-joins
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.inputs.outputs.numeric != ''
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+          ref: ${{ steps.inputs.outputs.numeric_head }}
+          path: source-numeric
+      - name: Preserve the generators, inputs, and global Lean sources at their exact revisions
+        shell: bash
+        env:
+          NUMERIC: ${{ steps.inputs.outputs.numeric }}
+        run: |
+          set -euo pipefail
+          numeric_tree="$CERTIFICATES"
+          options=(--direct)
+          if [[ -n "$NUMERIC" ]]; then
+            numeric_tree="source-numeric/$CERTIFICATES"
+            options=()
+          fi
+          python "$CERTIFICATES/reconstruct_projection_sources.py" global source-archive/global --numeric "$numeric_tree" --geometry "source-geometry/$CERTIFICATES" --joins "source-joins/$CERTIFICATES" --bind "$CERTIFICATES" --release "$CERTIFICATES/projection-matrix-release.json" --cover support/root-projected-sets.tsv.xz "${options[@]}"
+          cp -a source-archive/global/inputs/numeric support/source-replay
+          tar -C source-archive --sort=name --mtime=@0 --owner=0 --group=0 -I 'xz -T2 -2' -cf global-source.tar.xz global
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-projection-source-global
+          path: global-source.tar.xz
+          retention-days: 30
+          if-no-files-found: error
       - name: Verify all serialized geometric and terminal pages arrived
         shell: bash
         run: |
@@ -99,6 +147,7 @@ jobs:
           path: |
             support/*.olean*
             support/root-projected-sets.tsv.xz
+            support/source-replay/
           retention-days: 14
           if-no-files-found: error
   range:
@@ -150,6 +199,23 @@ jobs:
           else
             python "$CERTIFICATES/run_projected_root.py" range --prepared support --cover support/root-projected-sets.tsv.xz --range-index "$INDEX" --shards 96
           fi
+      - name: Preserve each generated numerical and geometric-binding Lean source
+        shell: bash
+        env:
+          INDEX: ${{ matrix.index }}
+          NUMERIC: ${{ needs.support.outputs.numeric }}
+        run: |
+          set -euo pipefail
+          options=()
+          if [[ -z "$NUMERIC" ]]; then options=(--direct); fi
+          python "$CERTIFICATES/reconstruct_projection_sources.py" range "source-archive/range-$INDEX" --numeric support/source-replay/certificates --bind "$CERTIFICATES" --compiled range --cover support/root-projected-sets.tsv.xz --range-index "$INDEX" --shards 96 "${options[@]}"
+          tar -C source-archive --sort=name --mtime=@0 --owner=0 --group=0 -I 'xz -T2 -2' -cf range-source.tar.xz "range-$INDEX"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-projection-source-range-${{ matrix.index }}
+          path: range-source.tar.xz
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-projection-range-${{ matrix.index }}

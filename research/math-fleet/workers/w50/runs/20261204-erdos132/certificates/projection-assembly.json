@@ -99,5 +99,17 @@
       "ProjectionNumeric*.log"
     ],
     "binding": "An arithmetic root accepts finitely many propositions about specific shared group values. The binding phase constructs all these propositions from the checked geometry pages, then applies the exact checked terminal-join page."
+  },
+  "source_replay": {
+    "global_artifact": "w50-projection-source-global",
+    "range_artifacts": "w50-projection-source-range-{0..95}",
+    "includes": [
+      "exact Git-revision generator inputs from the numerical, normalized geometry, terminal join, and binding phases",
+      "the losslessly compressed 20,959,476-byte raw subset certificate",
+      "every generated Lean source in the public theorem dependency graph",
+      "per-file SHA-256 manifests",
+      "an isolated fresh-output Lean 4.33.1 source compiler"
+    ],
+    "recheck": "python global/recheck_projection_source_tree.py . fresh-objects --targets ProjectionExhaustive"
   }
 }
