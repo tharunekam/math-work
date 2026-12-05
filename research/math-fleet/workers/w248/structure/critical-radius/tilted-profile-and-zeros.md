@@ -66,3 +66,19 @@ On the same circle with r<π, |e^(−s)−1|≥1−e^(−r). Otherwise the conve
 Rouché's theorem now gives exactly one zero, counted with multiplicity, in each of these two s-disks. They miss s=0; the other zero of 1−z−z² is −φ and is far from q. Hence these are simple zeros of Pₙ itself. The substitution is injective on these bounded disks for all large n, and complex conjugation gives the corresponding two lower-half-plane roots.
 
 The integral marked growth series is in the W03 positive normal-form analysis. The signed Fibonacci upper recurrence is c6c18b6bbd86f4715256e2c8d8b6f50f6e4555a4; the power-saving prefix estimates are 1679efc1d4a81f69aba21f0929d30a56afca46ec and 59de2f44ca3c76f0bc1eb1c77922797126afeaf0.
+
+## Exactly two zeros inside the inner edge
+
+For a sufficiently large absolute C, there are exactly two zeros in the closed disk |z|≤q exp(−C/log n) at every sufficiently large level. They are simple, and converge at a power rate to the two nonreal zeros of z³+4z²+2z+1, approximately −0.244226429±0.474476778 i. In conjunction with the two pairs approaching q, this identifies the inner edge at all principal levels up to order 1/log n.
+
+Indeed A(z)=(1+z)(z³+4z²+2z+1). The cubic has discriminant −107 and its real root lies between −3.52 and −3.50. By the product of its roots the conjugate pair has modulus between 1/√3.52 and 1/√3.50, below 0.54. There are no A zeros in 0.57≤|z|≤q, and its minimum modulus on this compact annulus is a positive constant m. At every sufficiently large n the integral and finite balls agree at least through ⌊log n⌋, already by the elementary norm bound for a word of length at most twice this radius. The norm is at most α^(2⌊log n⌋+1)<n−1, so reducing to ±I forces the word's matrix itself to be ±I; choose the relevant sign in the signed comparison. Hence J>⌊log n⌋. On |z|=q exp(−C/log n) we have |Cₙ(z)|≤A(q) exp(−C) since J, an integer, exceeds log n. Choose C with A(q) exp(−C)<m. Rouché counts precisely the two numerator zeros there, and the denominator has no zeros in that disk. On each small fixed circle about either conjugate zero contained in |z|<0.55 the same comparison gives exactly one zero. Inside that circle the simple-root bound |A(z)|≥c|z−ζ| shows its displacement is O((0.55/q)^log n). All of these bounds are uniform in n.
+
+## A finite, centered version of the zero test
+
+A scale that also accounts for the starting coefficients is M=Tₙ−k₀=(1+q²)Pₙ(q)/A(q). Both simple-root conclusions hold with Tₙ replaced by M because they differ by a fixed constant and the analytic estimates have a strict margin. There is also a computable exact sufficient test for an individual n. For k≥1 and 0<r<π put
+
+    E = (2πk+r)²/(2M²) · [
+          E[(J−Tₙ)² exp(r|J−Tₙ|/M)]
+           + eʳ E[(K−k₀)² exp(r|K−k₀|/M)] ].
+
+If E<1−exp(−r), the disk |s−2πki|<r contains one simple zero of A(q exp(s/M))−Cₙ(q exp(s/M)). When the exponential map is injective there and the disk avoids preimages of q and −φ, it gives one simple zero of Pₙ. This follows by applying the centered exponential remainder separately to K and J after multiplying the zero equation by exp(−sTₙ/M); its leading terms are exactly exp(−s)−1. It accounts for the finite starting offset without an asymptotic error term.
