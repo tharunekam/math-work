@@ -123,3 +123,5 @@ if(typeof module!=='undefined' && require.main===module){
     console.log(JSON.stringify(r));
   }
 }
+
+if(typeof module!=='undefined')module.exports={decideOldGaps,maxima,auditWitness};
