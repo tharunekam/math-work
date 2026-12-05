@@ -11,7 +11,8 @@ MODULES = {
     "RamseyCriticalRows": 3,
     "RamseySpliceTools": 3,
     "RamseyPivotSplice": 3,
-    "RamseyPivotThreshold": 3
+    "RamseyPivotThreshold": 3,
+    "RamseyLexCoefficients": 3
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

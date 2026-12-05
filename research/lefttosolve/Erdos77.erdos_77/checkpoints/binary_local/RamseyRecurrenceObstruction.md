@@ -68,3 +68,5 @@ The adjacent difference T(n+1,n)−T(n,n) already grows faster than every polyno
 ## Verification scope
 
 The companion program performs exact integer tests through 1,024 with targeted additional tests at the shifted transition scales. It checks all 1,046,529 interior Pascal inequalities, all 1,048,576 binomial bounds, 522,752 doubling inequalities, and 3,502,176 small-domain sum inequalities plus 15,000 additional sum tests. The all-index argument above supplies the infinite statement. The Lean proofs of the pivot splice concern actual finite graphs. This array construction concerns which consequences follow from the specified numerical relations alone.
+
+The synthetic fixed-index bands do not reproduce all known Ramsey estimates. For example T(2,b)=4b−3 for b≥3, whereas the genuine R(3,b+1) has order b²/log b. This identifies a specific additional family of graph-theoretic facts outside the obstruction. [J. H. Kim, Random Structures & Algorithms (1995)](https://doi.org/10.1002/rsa.3240070302).

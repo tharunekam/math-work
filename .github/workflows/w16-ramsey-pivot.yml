@@ -61,7 +61,9 @@ jobs:
           for mod in RamseyCriticalRows RamseySpliceTools RamseyPivotSplice; do
             cp "evidence/$PACKET/$mod.lean" build/
           done
-          cp "evidence/$PACKET/pivot-drafts/RamseyPivotThreshold.lean" build/
+          for mod in RamseyPivotThreshold RamseyLexCoefficients; do
+            cp "evidence/$PACKET/pivot-drafts/$mod.lean" build/
+          done
           python3 "evidence/$PACKET/check_pivot_splice.py" --lean "$lean" --commit "$GITHUB_SHA" --source build --output result
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
