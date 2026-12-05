@@ -74,6 +74,11 @@ function inspect(n, mask, testMatrix) {
       let alteredDegree=0;
       for(let i=0;i<n;i++) alteredDegree+=flipped(root,i);
       if(alteredDegree!==n-degree[root]) throw Error("star complement size");
+      let alteredEdges=0;
+      for(let x=0;x<N;x++) for(let i=0;i<n;i++)
+        if(!(x & (1<<i))) alteredEdges+=flipped(x,i);
+      if(alteredEdges+2*degree[root]!==rows.reduce((a,b)=>a+b,0)+n)
+        throw Error("exact star complement edge count");
       for(let x=0;x<N;x++) for(let i=0;i<n;i++) for(let j=0;j<i;j++) {
         if(x & ((1<<i)|(1<<j))) continue;
         if(flipped(x,i)+flipped(x,j)+flipped(x^(1<<i),j)+flipped(x^(1<<j),i)===4)

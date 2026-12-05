@@ -105,7 +105,16 @@ Consequently any sequence with \(p\to(1+\mu)/2>1/2\) and \(z\to0\) satisfies
 \[
                     \liminf\operatorname{Var}(s)\ge\mu^4.
 \]
-For a convergent subsequence of the variance, the second-moment identity and \(0\le o\le z\) give \(a_0\to\mu^2+\nu\). Passing to (8) yields \(\mu^2 a_0^2\le\nu a_0(1-a_0)\), so \(\nu\ge\mu^2a_0\ge\mu^4\). Every subsequential limit has this property. Thus vanishing two-edge-face frequency also forces a quantitative degree-variance obstruction to a positive density excess.
+For a convergent subsequence of the variance, the second-moment identity and \(0\le o\le z\) give \(a_0\to\mu^2+\nu\). Passing to (8) yields \(\mu^2 a_0^2\le\nu a_0(1-a_0)\), so \(\nu\ge\mu^2a_0\ge\mu^4\). Every subsequential limit has this property. Retaining the factor \(1-a_0\) gives the sharper necessary inequality
+\[
+ \nu^2+(2\mu^2-1)\nu+\mu^4\le0.
+\]
+Its discriminant is \(1-4\mu^2\), so necessarily \(0<\mu\le1/2\) and
+\[
+ \liminf\operatorname{Var}(s)\ge
+ \frac{1-2\mu^2-\sqrt{1-4\mu^2}}2.
+\]
+Thus vanishing two-edge-face frequency also forces a quantitative degree-variance obstruction to a positive density excess.
 
 ## Exact signed matrix identity when no square has two edges
 
@@ -143,3 +152,9 @@ Suppose \(z=0\), and suppose that replacing all edges incident to any single ver
 An empty square would then have corner-degree sum at least \(2n\), whereas the four-rung bound gives at most \(2(n-2)\). Consequently there are no empty squares. Every square has one or three retained edges. The graph is therefore the positive edge set of a switching of the fully frustrated signing, and the covered-square Clifford bound applies. This proves the implication in every dimension at least two, with the two-dimensional case obtained by the same corner count. It also shows directly that a no-two graph with minimum degree at least \(n/2\) has no empty square.
 
 The local optimality hypothesis holds for every global edge maximum. The replay checks the feasible complementary star separately at every vertex of every no-two graph through dimension three and of the displayed six-dimensional witness.
+
+The Lean module `StarComplement.lean` constructs the competitor on the actual cube and proves the subtraction-free identity
+\[
+ |E(H^{\mathrm{star}(x)})|+2D_H(x)=|E(H)|+n.
+\]
+Its final theorem `MathFleet.W58.StarComplement.no_empty_of_maximal` uses the canonical embedded-four-cycle exclusion and compares H with every square-free cube subgraph. The earlier `NoTwoDegree.lean` supplies the corner-degree argument. These complete written sources have independent static review and await pinned kernel checking. The executable also checks the exact edge identity at every complementary-star test.

@@ -63,6 +63,47 @@ The constraint checker starts with these prescribed bits. It repeatedly propagat
 
 The six-dimensional claim is exhaustive because the detour-axis normalization is exhaustive. No assertion about ordinary saturation in higher dimensions is supplied by this computation.
 
+The same solver was also run with deterministic node limits in dimensions seven and eight, using the four normalized detours. Those runs reached their limits and returned no witness. Their outcomes are **UNKNOWN**.
+
+| Dimension | Node limit | Nodes entered | Outcome |
+| --- | --- | --- | --- |
+| 7 | 10,000 | 10,001 | UNKNOWN |
+| 8 | 5,000 | 5,001 | UNKNOWN |
+
+The count includes the first call that detects the limit. These bounded runs appear in the executable and receipt, so they are reproducible. The full updated replay completed in approximately 26 seconds in the execution used for this checkpoint.
+
+## Directed cycles among the empty axes
+
+For a missing direction-$i$ edge $h$, let $J(h)$ be the axes of its incident empty squares and $D(h)$ the axes of its three-edge detours. Put an arc $j\to k$ when $j\in J(h)$ and $k\in D(h+j)$. The no-two condition makes this an oriented graph on $J(h)$, as proved in *empty_detour_orientation.md*. It can contain a directed cycle.
+
+The four-dimensional mask $\mathtt{300c3068}$ consists of nine edges and has face histogram $(3,18,0,3,0)$. Take $h$ to be the direction-zero edge at vertex zero. Its empty axes are $1,2,3$, with exactly the arcs $1\to2$, $2\to3$, $3\to1$. Its retained graph is balanced. Adding one independent root detour in a fifth dimension gives mask $\mathtt{30030000c00300168}$, with twelve edges and histogram $(40,36,0,4,0)$. The directed cycle persists, and now $4\in D(h)$.
+
+Both examples fail ordinary saturation. They establish that acyclicity of this local directed graph cannot supply the higher-dimensional saturation theorem. The replay checks the masks, every face, the switching potentials and the exact arc sets.
+
+
+The cycle length is unbounded. For any $m\ge3$, take coordinates $0,1,\ldots,m$, put $\sigma(j)=j+1$ cyclically on $\{1,\ldots,m\}$, and retain, for each $j$, precisely the path
+$
+ e_j\;\longleftrightarrow\;e_j+e_{\sigma(j)}
+ \;\longleftrightarrow\;e_0+e_j+e_{\sigma(j)}
+ \;\longleftrightarrow\;e_0+e_j.
+$
+Here vertices are subsets of axes and addition is symmetric difference. The $m$ paths have disjoint vertex sets, since the cycle has no reverse arcs. In either facet perpendicular to coordinate zero, the retained transverse edges form a matching with exactly one edge of each direction. Consequently a square not using coordinate zero has at most one retained edge. A square using coordinate zero either contains the two copies of one transverse edge and exactly one vertical edge (three edges), or contains no transverse edge. In the latter case at most one vertical edge can be retained, since all retained vertical edges have transverse endpoints of Hamming weight two. This proves the no-two and square-free conditions in every dimension.
+
+For the missing root edge $h=\{0,e_0\}$, all $m$ other axes lie in $J(h)$, and a translated root edge has a detour exactly when its two transverse labels are $j,\sigma(j)$. Thus its directed graph is precisely the directed $m$-cycle. The retained graph is a disjoint union of three-edge paths, and so is balanced. Its edge count is $3m$, with $m$ three-edge faces and $3m(m-1)$ one-edge faces.
+
+An independent three-edge detour of $h$ along a new axis $m+1$ preserves the same cycle on $J(h)$ and gives $D(h)=\{m+1\}$. The additional retained transverse edge joins zero to the new singleton, so the matching argument and the vertical-weight argument still apply. There are $3(m+1)$ retained edges, $m+1$ three-edge faces and $3(m+1)m$ one-edge faces. Hence even a nonempty $D(h)$ imposes no universal bound on the directed girth of $J(h)$. These are sparse examples; they assert nothing about density-extremizing graphs.
+
+The executable constructs both variants for every $3\le m\le8$, checks every square, verifies that the exact arc set is the intended directed cycle, checks the optional root detour, and recovers a switching potential. This is a finite replay of the all-dimensional construction above.
+
+## A square-free cone counterexample with two-edge faces
+
+The three-dimensional mask $\mathtt{666}$ retains the six-cycle on vertices $1,2,3,4,5,6$. Its six faces each have two retained edges. For $u$ equal to one on these six vertices and zero on $0,7$,
+$
+ u^\mathsf{T}A_Hu=12,\qquad \|u\|_2^2=6,\qquad
+ \frac{u^\mathsf{T}A_Hu}{\|u\|_2^2}=2>\sqrt3.
+$
+This is an explicit failure of the cone inequality in the unrestricted square-free class.
+
 ## Reproduction
 
 Run `node no_two_spectral_checks.js` and compare stdout byte-for-byte with `no_two_spectral_checks.json`. The source contains the complete enumeration, potential check, signed-cycle search and finite constraint solver. These are executable finite certificates. Pinned Lean verification is a separate task.

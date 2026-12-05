@@ -179,9 +179,61 @@ function saturatedWithEmpty(n, limit) {
   const result=search(initial);
   return {n,nodes,limitReached:truncated,feasible:result!==null};
 }
+
+function directedEmptyAxes(n,mask) {
+  const c=cube(n),H=bits(c,BigInt('0x'+mask));
+  const square=(x,j)=>[c.id(x,0),c.id(x,j),c.id(x^1,j),c.id(x^(1<<j),0)];
+  const count=(x,j)=>square(x,j).reduce((a,e)=>a+H[e],0);
+  const empty=Array.from({length:n-1},(_,j)=>j+1).filter(j=>count(0,j)===0);
+  const rootDetours=Array.from({length:n-1},(_,j)=>j+1).filter(j=>count(0,j)===3);
+  const arcs=[];
+  for(const j of empty) for(const k of empty)
+    if(j!==k&&count(1<<j,k)===3)arcs.push([j,k]);
+  const st=stats(c,H);
+  verify(st.histogram[2]===0&&st.histogram[4]===0&&phase(c,H)!==null,'valid balanced J-cycle');
+  verify(JSON.stringify(empty)===JSON.stringify([1,2,3])&&
+    JSON.stringify(arcs)===JSON.stringify([[1,2],[2,3],[3,1]]),'directed empty-axis cycle');
+  if(n===5)verify(rootDetours.includes(4),'root missing edge has a detour');
+  return {n,mask,...st,emptyAxes:empty,rootDetours,arcs};
+}
+function coneDomainExample() {
+  const c=cube(3),H=bits(c,0x666),u=Array.from({length:8},(_,x)=>Number(x!==0&&x!==7));
+  const norm=u.reduce((a,x)=>a+x*x,0),quadratic=2*c.edges.reduce((a,[x,y],e)=>a+(2*H[e]-1)*u[x]*u[y],0);
+  const st=stats(c,H);
+  verify(st.histogram[4]===0&&quadratic>0&&quadratic*quadratic>3*norm*norm,'cube cone violation');
+  return {n:3,mask:'666',...st,normSquared:norm,quadratic,rayleighNumerator:quadratic,rayleighDenominator:norm};
+}
+
+
+function longEmptyAxisCycle(m,rootDetour=false) {
+  const c=cube(m+1+Number(rootDetour)),H=c.edges.map(()=>0);
+  for(let j=1;j<=m;++j){
+    const k=j===m?1:j+1,x=1<<j;
+    for(const e of[c.id(x,k),c.id(x^1,k),c.id(x^(1<<k),0)])H[e]=1;
+  }
+  if(rootDetour)for(const e of[c.id(0,m+1),c.id(1,m+1),c.id(1<<(m+1),0)])H[e]=1;
+  const count=(x,j)=>[c.id(x,0),c.id(x,j),c.id(x^1,j),c.id(x^(1<<j),0)].reduce((a,e)=>a+H[e],0);
+  const J=Array.from({length:c.n-1},(_,i)=>i+1).filter(j=>count(0,j)===0);
+  const D=Array.from({length:c.n-1},(_,i)=>i+1).filter(j=>count(0,j)===3);
+  const arcs=[];for(const j of J)for(const k of J)if(j!==k&&count(1<<j,k)===3)arcs.push([j,k]);
+  const expected=Array.from({length:m},(_,i)=>[i+1,i+1===m?1:i+2]),st=stats(c,H);
+  verify(st.edges===3*(m+Number(rootDetour))&&st.histogram[2]===0&&st.histogram[4]===0,'all-length no-two cycle faces');
+  verify(JSON.stringify(J)===JSON.stringify(expected.map(a=>a[0]))&&JSON.stringify(arcs)===JSON.stringify(expected),'exact all-length cycle arcs');
+  verify(JSON.stringify(D)===JSON.stringify(rootDetour?[m+1]:[]),'exact optional root detour');
+  verify(phase(c,H)!==null,'balanced all-length retained paths');
+  return {m,n:c.n,rootDetour,...st,emptyAxes:J,rootDetours:D,arcs};
+}
+
 const lists=[lowMasks(1),lowMasks(2),lowMasks(3)];
 lists.push(fourMasks(lists[2]));
 const result={catalogues:lists.map((m,i)=>catalogue(i+1,m)),fiveCube:witness(),
-  saturatedEmpty:[4,5,6].map(n=>saturatedWithEmpty(n,100000))};
+  saturatedEmpty:[4,5,6].map(n=>saturatedWithEmpty(n,100000)),
+  boundedSaturatedEmpty:[[7,10000],[8,5000]].map(([n,limit])=>{
+    const r=saturatedWithEmpty(n,limit);
+    return {...r,nodeLimit:limit,outcome:r.feasible?'SAT':r.limitReached?'UNKNOWN':'UNSAT'};
+  }),
+  emptyAxisCycles:[directedEmptyAxes(4,'300c3068'),directedEmptyAxes(5,'30030000c00300168')],
+  arbitraryLengthEmptyAxisCycles:Array.from({length:6},(_,i)=>[longEmptyAxisCycle(i+3),longEmptyAxisCycle(i+3,true)]).flat(),
+  unrestrictedCone:coneDomainExample()};
 verify(result.saturatedEmpty.every(r=>!r.limitReached&&!r.feasible),'complete saturation search');
 console.log(JSON.stringify(result,null,2));

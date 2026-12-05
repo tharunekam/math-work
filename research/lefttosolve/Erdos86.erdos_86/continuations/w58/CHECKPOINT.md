@@ -2,9 +2,9 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
-## Active progress, December 5 at 22:46 UTC
+## Active progress, December 5 at 23:02 UTC
 
-Worker token remains `w58-audit-20261205t2141z-edge-moments`. Official generation-six heartbeat `b9f1ca6bb34271999076379f385d67ff7a5b1d92` is live through December 6 at 00:06:36 UTC.
+Worker token remains `w58-audit-20261205t2141z-edge-moments`. Official generation-six heartbeat `b1022e43f33a2fcec1b60a3ba5a543b9f2c4cc7d` is live through December 6 at 00:17:20 UTC.
 
 Integrated run `47554165774` returned three concrete Lean elaboration failures in RowReplacementEdges, ReplacementVacancies and CanonicalPairPadding. All three fixes are staged at `90b3c7a7b8762269ff74d2409224aa044c9c2627`, with pinned recheck `47578704337` queued. The complete decoded job log and the exact diagnostics are archived in `receipts/47554165774-job.log` and `receipts/47554165774-diagnostics.json`. The artifact archive identity is recorded. Its per-file exit-status members still await checksum-verified extraction by the new dedicated runner.
 
@@ -12,9 +12,9 @@ The strengthened theorem in `empty_square_degree_variation.md` proves
 `E(s+)³ ≤ E(s+)/n + (n−1)V/n + (n−1)(n−2)z/n²`,
 where s=2D/n−1, V is the mean absolute change across a random cube edge and z is the geometric two-edge-square fraction. Its sharp three-cube budget, exact integer moment and empty-degree transport pass all square-free Q2–Q3 graphs and the specified Q6 witness. The covariance consequence forces degree variance at least μ⁴ on any cofinal super-half sequence with vanishing two-edge faces.
 
-`NoTwoDegree.lean` supplies a complete written actual-cube proof that a square-free graph with no two-edge face and minimum degree at least n/2 has no empty face. Its dependency `EmptySquareRungs.lean` also includes the finite Boolean Q3 budget. Both sources have independent static review. Their dedicated pinned stage `009f7649224870c57b5101be44b59facd9aaad58` is queued as `47578381941`.
+`NoTwoDegree.lean` supplies a complete written actual-cube proof that a square-free graph with no two-edge face and minimum degree at least n/2 has no empty face. Its dependency `EmptySquareRungs.lean` also includes the finite Boolean Q3 budget. Both sources have independent static review. The additional `StarComplement.lean` constructs the actual competing graph, proves `Enew+2degree=Eold+n`, and concludes that every unrestricted global maximum avoiding two-edge faces has no empty face. These three complete sources have independent static review. Expanded pinned stage `f9de3df09aec3a5519d3d1df602664e790f23438` is queued as `47580160931`, with the earlier two-module run also queued.
 
-The independent `no_two_spectral_checks` replay enumerated every allowed graph through Q4, verifies signed switching certificates for all 89,081 Q4 masks, and certifies an explicit Q5 obstruction to switching completion. It exhausts the saturated-empty condition through Q6 with a justified normalization. The universal positive-cone spectral inequality and unrestricted root remain open.
+The independent `no_two_spectral_checks` replay enumerated every allowed graph through Q4, verifies signed switching certificates for all 89,081 Q4 masks, and certifies an explicit Q5 obstruction to switching completion. It exhausts the saturated-empty condition through Q6 with a justified normalization. The final replay adds directed cycles of every length in the empty-axis graph, tested through dimension ten, so local acyclicity cannot close the saturation argument. Bounded Q7 and Q8 saturation searches returned UNKNOWN at their explicit node limits. The universal positive-cone spectral inequality and unrestricted root remain open.
 
 ## Predecessor handoff, December 5 at 21:40 UTC
 
