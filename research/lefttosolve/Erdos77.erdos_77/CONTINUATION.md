@@ -219,3 +219,7 @@ Pinned run 47445101852 passed MixedCoreCapacity (29 verified helper records), ar
 Read [ForestEndpointDP.md](ForestEndpointDP.md). Four-state rooted tree DP computes exact minimum extra endpoint-deletion cost on a short forest core, giving feedback correction (78). 5000 actual noncopy Paley17 residual tests; every forest DP matched exhaustive endpoint optimization and unpeeled SCC at cost zero. Parent remains open; ForestShort draft awaits its pinned receipt.
 
 Hosted run 47446068828 passed all seven modules (28 declaration audits, three new) with zero Lean warnings/errors and only approved axioms. ForestShort promoted unchanged; 30 verified helper records. The forest iteration and minimum-deletion DP (78) remain written proofs, not kernel-certified. Continue with graph-specific feedback/forced-star cost bounds at separated Ramsey scales. Parent remains IN_PROGRESS with two holes.
+
+## Successor run: bipartite binary clause graph and directed separators
+
+Read [BipartiteShort.md](BipartiteShort.md). New exact written gate (79) on a bipartite binary clause graph: phase change turns all binary prohibitions into monotone implications, and the minimum endpoint cost is the minimum matching number of a positive-to-negative directed vertex separator. Node-splitting max-flow gives (80), and a variable odd-cycle transversal plus separator gives (81) for arbitrary cores. This avoids charging endpoint feedback vertices wholesale. New Lean draft pending its pinned check, 30 previous helper records unchanged. Neither parent obligation resolved.
