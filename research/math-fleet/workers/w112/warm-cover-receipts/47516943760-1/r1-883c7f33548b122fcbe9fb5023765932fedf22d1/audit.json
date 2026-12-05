@@ -1,0 +1,78 @@
+{
+  "source_commit": "883c7f33548b122fcbe9fb5023765932fedf22d1",
+  "accepted": false,
+  "commands": 16,
+  "sources": 14,
+  "declared": 13,
+  "audited": 8,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "passed",
+    "TwoBlockShadow": "passed",
+    "TwoMissingRidges": "passed",
+    "QuantitativeLower": "passed",
+    "QuadraticLower": "passed",
+    "StoppingShadows": "passed",
+    "ThreeDensity": "compile-failed",
+    "ThreeBlockShadow": "compile-failed",
+    "ThreeBlockH1": "dependency-failed"
+  },
+  "failed_commands": [
+    {
+      "command": "ThreeDensity",
+      "exit_code": 1,
+      "stdout": "ThreeDensity.lean:28:4: error: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n",
+      "stderr": ""
+    },
+    {
+      "command": "ThreeBlockShadow",
+      "exit_code": 1,
+      "stdout": "ThreeBlockShadow.lean:95:47: error: Application type mismatch: The argument\n  hx\nhas type\n  x \u2208 P\nbut is expected to have type\n  \u2191x \u2208 Iio \u2191a\nin the application\n  mem_Iio.mp hx\nThreeBlockShadow.lean:105:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  r - 1 + 1\nin the target expression\n  (r - 1).succ.choose j.succ = (r - 1).choose j + (r - 1).choose j.succ\n\nm r i : \u2115\nS : Family m\nuniform : Set.Sized r \u2191S\nmany : 3 * r \u2264 #S\nroom : r + 2 \u2264 m\npos : 1 \u2264 r\nhi : i \u2264 r\na : Fin m := \u27e8r - 1, \u22ef\u27e9\nb : Fin m := \u27e8r + 1, \u22ef\u27e9\nP : Finset (Fin m) := Iio a\nU : Finset (Fin m) := insert b (Iio b)\nva : \u2191a = r - 1\nvb : \u2191b = r + 1\npSize : #P = r - 1\nuSize : #U = r + 2\ninU : \u2200 (x : Fin m), x \u2208 U \u2194 \u2191x \u2264 \u2191b\npu : P \u2286 U\nj : \u2115\nfit : j + 1 \u2264 r + 2\neq : #(segment U P (r + 2 - (j + 1))) + (r - 1).choose (j + 1) = (r + 2).choose (j + 1)\nx : (r + 1).succ.choose j.succ = (r + 1).choose j + (r + 1).choose j.succ\ny : r.succ.choose j.succ = r.choose j + r.choose j.succ\nz : (r - 1).succ.choose j.succ = (r - 1).choose j + (r - 1).choose j.succ\n\u22a2 #(segment U P (r + 2 - (j + 1))) = (r + 1).choose j + r.choose j + (r - 1).choose j\nThreeBlockShadow.lean:136:49: error: Application type mismatch: The argument\n  yp\nhas type\n  y \u2208 P\nbut is expected to have type\n  \u2191y \u2208 Iio \u2191a\nin the application\n  mem_Iio.mp yp\nThreeBlockShadow.lean:145:28: error: unsolved goals\nm r i : \u2115\nS : Family m\nuniform : Set.Sized r \u2191S\nmany : 3 * r \u2264 #S\nroom : r + 2 \u2264 m\npos : 1 \u2264 r\nhi : i \u2264 r\na : Fin m := \u27e8r - 1, \u22ef\u27e9\nb : Fin m := \u27e8r + 1, \u22ef\u27e9\nP : Finset (Fin m) := Iio a\nU : Finset (Fin m) := insert b (Iio b)\nva : \u2191a = r - 1\nvb : \u2191b = r + 1\npSize : #P = r - 1\nuSize : #U = r + 2\ninU : \u2200 (x : Fin m), x \u2208 U \u2194 \u2191x \u2264 \u2191b\npu : P \u2286 U\ncount : \u2200 (j : \u2115), j + 1 \u2264 r + 2 \u2192 #(segment U P (r + 2 - (j + 1))) = (r + 1).choose j + r.choose j + (r - 1).choose j\nD : Family m := segment U P r\ndSize : #D = 3 * r\ninitial : Colex.IsInitSeg D r\nt : Face m\nht : t \u2208 segment U P (r - i)\ntm : t \u2208 powersetCard (r - i) U\navoid : \u00acU \\ P \u2286 t\ntu : t \u2286 U\ndt : #t = r - i\ny : Fin m\ntop : y \u2208 U \\ P\nyt : y \u2209 t\nyu : y \u2208 U\nQ : Finset (Fin m) := U.erase y\n\u22a2 r + 2 - 1 = r + 1\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.BinarySecondWeight.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.star_of_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.missing_count_of_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.extend_layer_of_few_missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TwoBlockShadow.shadow_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingShadows.upper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingShadows.maximal_lower_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingShadows.extend_lower_of_shadow_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
