@@ -60,3 +60,30 @@ The final inequality follows from (2+γ)(1−6γ/100)≥2+γ/2 for 0<γ≤1. The
 In particular, in the spectral-flat cloud application of MesoscopicBins.md the surviving occupancy of a fixed fraction p of a flat cloud has δ≤p⁻¹−1+o(1) in the selected bins. With the same critical-size, common-width and disjoint-block hypotheses, p=1/2 gives δ≤1+o(1) and is covered by this arbitrary-location result. More generally any fixed survival fraction p>1/(2+γ/2) suffices. The constants depend on the critical prefix bounds; this argument does not force an arbitrary critical prefix to contain such clouds.
 
 The argument works for a single finite B₃ prefix whenever the counts of the bulk annulus [eY,Y] and distinguished annulus [eY/12,Y/12] are each comparable to Y^(1/3) with common constants at every shell under consideration. The stated two-sided prefix growth guarantees precisely those counts. A lower bound at just one terminal point of a finite prefix need not supply the two annuli. Even a global positive lower cubic density has not been shown to force a family of critical-size shells with δ≤1+γ. This is a uniform variance obstruction and leaves the unrestricted liminf problem open.
+
+## A finite Fourier proof with just one anchor annulus
+
+The same qualitative improvement, with possibly different positive constants, holds for W≥1 and uses only a bulk anchor set B⊂A∩[eY,Y] with m=|B|≥bY^(1/3), b,e>0 fixed. The second distinguished annulus in the odd-cycle proof is unnecessary for this argument.
+
+Write D=Y/W. Choose x uniformly in B and independently choose ξ=0 or 1 with equal probability. Let p be the law on integer lags d=floor(x/W)+ξ. Every chosen lag satisfies |x−dW|≤W; for eD≥2 every lag is positive. All lags are at most D+1. Use frequencies t∈[−1/2,1/2] and the unnormalized transform p̂(t)=Σ_d p(d)exp(2πitd). The independent rounding bit gives
+
+    |p̂(t)|≤|cos(πt)|.
+
+Let F=p*p*p. If a particular lag triple sums to s, the corresponding integer anchor sum lies within 3W of sW. There are at most 6W+1 integers in this interval and each has at most six ordered triple representations. Summing over the independent rounding choices costs at most probability one for each fixed anchor triple. Thus F(s)≤6(6W+1)/m³≤K/D for K=max(1,42/b³). Its support lies in the integers in [0,3(D+1)].
+
+We claim that Re p̂(t)≥−ρ for all t with a uniform ρ<1, once D≥16K and eD≥2. Take τ=1/(1000K) and δ₁=τ. For |t|≤1/(8(D+1)), every phase in p̂ has nonnegative real part. For |t|≥τ, the rounding bit bounds the absolute value by cos(πτ). In the remaining band any circular phase arc of radius δ₁ (measured in turns) contains at most
+
+    (3(D+1)|t|+2)(2δ₁/|t|+1)
+      ≤38(D+1)δ₁+3(D+1)τ+2
+
+integers s in [0,3(D+1)] through the map s↦ts modulo one. Indeed there are at most 3(D+1)|t|+2 component intervals before restriction to the integers, each of length at most 2δ₁/|t|. Multiplication by K/D bounds their F-mass by less than 1/2. Project F̂(t) onto its own phase; the complement of the arc contributes at most cos(2πδ₁) per unit mass. Since F̂=p̂³, it suffices to take
+
+    ρ=max(cos(πτ), ((1+cos(2πδ₁))/2)^(1/3)) < 1.               (3)
+
+Pad the shell histogram with ceil(D+1) zeros to an array on the cyclic group of P=J+ceil(D+1) sites. All lag correlations in p agree with their noncyclic values. Parseval and (3) at the P discrete Fourier frequencies give
+
+    Σ_d p(d) C_d ≥ q²/P − ρ(Q−q²/P).
+
+Let γ₁=(1−ρ)/(2ρ). For δ≤1+γ₁ the right side divided by q²/J is at least (1−ρ)/2−2(P−J)/J. Choose Y=ηM with η sufficiently small in terms of (1−ρ); then choose J large so D=ηJ meets the above thresholds and (P−J)/J≤(1−ρ)/8. This yields a positive lower bound (1−ρ)q²/(4J) for the average correlation, uniform in W.
+
+When T>Y, the 2m anchor/lag choices provide exactly 2mΣ_d p(d)C_d ordered signed triples. Each actual triple appears once: x identifies the anchor, and its two possible lags are distinct and are determined by the endpoint bins. Signed packing again bounds all contributions from disjoint blocks by 4W+1. Trimming the initial bins as above, with γ₁ in place of γ and a smaller η if necessary, gives the arbitrary-location conclusion with threshold δ≤1+γ₁/2. This proof is finite, uses neither continuum smoothing nor compatible circuit extraction, and only needs the local critical-size anchor annulus for each considered shell.
