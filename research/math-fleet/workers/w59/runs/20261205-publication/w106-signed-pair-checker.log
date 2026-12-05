@@ -1,0 +1,43 @@
+2026-12-05T11:07:07.9593692Z ##[group]Run set -euo pipefail
+2026-12-05T11:07:07.9594029Z set -euo pipefail
+2026-12-05T11:07:07.9594412Z export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+2026-12-05T11:07:07.9594736Z export OMA_FC="$PWD/formal"
+2026-12-05T11:07:07.9595026Z cd upstream
+2026-12-05T11:07:07.9595307Z for label in reduction proof; do
+2026-12-05T11:07:07.9595631Z   if test "$label" = reduction; then
+2026-12-05T11:07:07.9595934Z     file="$TARGET"
+2026-12-05T11:07:07.9596243Z     theorem=OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.main
+2026-12-05T11:07:07.9596645Z     target=OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1.H2
+2026-12-05T11:07:07.9597325Z   else
+2026-12-05T11:07:07.9597570Z     file="$CHILD"
+2026-12-05T11:07:07.9597853Z     theorem=OMA.solution
+2026-12-05T11:07:07.9598175Z     target=OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.H1
+2026-12-05T11:07:07.9598585Z   fi
+2026-12-05T11:07:07.9598835Z   output="$GITHUB_WORKSPACE/results/$label"
+2026-12-05T11:07:07.9599455Z   printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$file" "$output/verdict.json" > "$output/command.txt"
+2026-12-05T11:07:07.9599869Z   code=0
+2026-12-05T11:07:07.9600246Z   bash tools/check.sh "$file" "$output/verdict.json" >"$output/stdout.log" 2>"$output/stderr.log" || code=$?
+2026-12-05T11:07:07.9600745Z   printf '%s\n' "$code" > "$output/exit.txt"
+2026-12-05T11:07:07.9601065Z   cat "$output/stdout.log" "$output/stderr.log"
+2026-12-05T11:07:07.9601460Z   test ! -f "$output/verdict.json" || cat "$output/verdict.json"
+2026-12-05T11:07:07.9601793Z   test "$code" = 0
+2026-12-05T11:07:07.9602111Z   jq -e --arg file "$file" --arg theorem "$theorem" --arg target "$target" \
+2026-12-05T11:07:07.9602744Z     '.ok and .file == $file and .target == $target and .theorem == $theorem and .verdict == "accepted" and .errors == [] and (.log | contains("warning:") | not)' \
+2026-12-05T11:07:07.9603272Z     "$output/verdict.json"
+2026-12-05T11:07:07.9603581Z done
+2026-12-05T11:07:07.9603847Z sha256sum --check ../results/submissions.sha256
+2026-12-05T11:07:07.9634279Z shell: /usr/bin/bash -e {0}
+2026-12-05T11:07:07.9634576Z env:
+2026-12-05T11:07:07.9634839Z   BASE: c1440a4e5b08a375d595e89f5d9a70391b4fb175
+2026-12-05T11:07:07.9635202Z   FC_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T11:07:07.9635491Z   ML_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-05T11:07:07.9635868Z   EVIDENCE: research/math-fleet/workers/w59/runs/20261205-erdos687-pair
+2026-12-05T11:07:07.9636267Z   TARGET: reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean
+2026-12-05T11:07:07.9636717Z   CHILD: proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean
+2026-12-05T11:07:07.9637182Z ##[endgroup]
+2026-12-05T11:09:22.7428980Z {"file": "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean", "type": "reduction", "problem": "Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1", "hypotheses": ["∀ x X : ℕ, x ≤ X →\n    let P := (Finset.range (x+1)).filter Nat.Prime\n    let Q := (Finset.range (X+1)).filter Nat.Prime\n    let px := ∏ p ∈ P, p\n    let pq := ∏ p ∈ Q, p\n    (∃ b < px, ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ P, m % p = b % p) →\n      pq ≤ px * ((Finset.range pq).filter fun t =>\n        ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ Q, m % p = t % p).card", "∀ k : ℕ, 2 ≤ k → ∀ᶠ x : ℕ in Filter.atTop,\n    let X := x * 2 ^ (Nat.log 2 x / k)\n    let P := (Finset.range (x+1)).filter Nat.Prime\n    let Q := (Finset.range (X+1)).filter Nat.Prime\n    let px := ∏ p ∈ P, p\n    let pq := ∏ p ∈ Q, p\n    px * ((Finset.range pq).filter fun t =>\n      ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ Q, m % p = t % p).card < pq"], "module": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.main", "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R5_H2_R1", "errors": [], "target": "OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1.H2", "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.lean", "needsReduction": "Erdos687.erdos_687.parts.iii.R5.H2.R1", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "log": "OMA_AUDIT_130ef941e486bf381db169c6ca347f96\n'OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"}
+2026-12-05T11:09:22.7441340Z true
+2026-12-05T11:09:33.4977231Z {"file": "proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean", "type": "step", "problem": "Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1", "errors": [], "target": "OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.H1", "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean", "needsReduction": "Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "log": "OMA_AUDIT_13ce188bc6bd28f806c5e27d31817aac\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"}
+2026-12-05T11:09:33.4992631Z true
+2026-12-05T11:09:33.5003354Z reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean: OK
+2026-12-05T11:09:33.5003843Z proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean: OK

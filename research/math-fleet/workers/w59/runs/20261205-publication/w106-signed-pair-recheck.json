@@ -1,0 +1,73 @@
+{
+  "official_checker_base": "c1440a4e5b08a375d595e89f5d9a70391b4fb175",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "tested_commit": "97e588f6678dbaaf8006d6724256b8826c32b919",
+  "run": 47507455058,
+  "job": 145634882479,
+  "artifact": {
+    "id": 15929806241,
+    "bytes": 8081,
+    "sha256": "7ef5b00a7a9f021d3222c5a39b8f383d2c016dae8f9e4cc065f7b118ada7334a"
+  },
+  "checks": [
+    {
+      "receipt": 36941,
+      "blob": "d3ef3b6561cb3117be9c842035c94cd217c74c03",
+      "sha256": "3b53af3ef86ec38557076b8f8a4e375cdbd205e2b9e2f34c5db4823ee2054703",
+      "exit_code": 0,
+      "command": "bash tools/check.sh reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean <output>/verdict.json",
+      "verdict_json": {
+        "file": "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1",
+        "hypotheses": [
+          "∀ x X : ℕ, x ≤ X →\n    let P := (Finset.range (x+1)).filter Nat.Prime\n    let Q := (Finset.range (X+1)).filter Nat.Prime\n    let px := ∏ p ∈ P, p\n    let pq := ∏ p ∈ Q, p\n    (∃ b < px, ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ P, m % p = b % p) →\n      pq ≤ px * ((Finset.range pq).filter fun t =>\n        ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ Q, m % p = t % p).card",
+          "∀ k : ℕ, 2 ≤ k → ∀ᶠ x : ℕ in Filter.atTop,\n    let X := x * 2 ^ (Nat.log 2 x / k)\n    let P := (Finset.range (x+1)).filter Nat.Prime\n    let Q := (Finset.range (X+1)).filter Nat.Prime\n    let px := ∏ p ∈ P, p\n    let pq := ∏ p ∈ Q, p\n    px * ((Finset.range pq).filter fun t =>\n      ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ Q, m % p = t % p).card < pq"
+        ],
+        "module": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.main",
+        "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R5_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1.H2",
+        "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.lean",
+        "needsReduction": "Erdos687.erdos_687.parts.iii.R5.H2.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_130ef941e486bf381db169c6ca347f96\n'OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "receipt": 36940,
+      "blob": "bb75f780021b47b04a1c230683d4e547b68c30af",
+      "sha256": "fdbe73eb630b02ab7d1a63c6f070abafe7d7bb1141195884e8a8af2f55718151",
+      "exit_code": 0,
+      "command": "bash tools/check.sh proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean <output>/verdict.json",
+      "verdict_json": {
+        "file": "proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.H1",
+        "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean",
+        "needsReduction": "Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_13ce188bc6bd28f806c5e27d31817aac\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "signed_intake": "SUBMITTED",
+  "signed_batch": "532e02d6bdc2c56310c48f1f",
+  "open_mathematics": "The diagonal-frequency hypothesis H2 remains open."
+}
