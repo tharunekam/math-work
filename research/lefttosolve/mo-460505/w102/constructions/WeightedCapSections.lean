@@ -28,7 +28,8 @@ theorem total_congr {α : Type u} (xs : List α) (f g : α → Nat)
   | cons a xs ih =>
     have ha : f a = g a := h a (by simp)
     have ht : ∀ x, x ∈ xs → f x = g x := fun x hx => h x (by simp [hx])
-    exact congrArg₂ Nat.add ha (ih ht)
+    change f a + total xs f = g a + total xs g
+    rw [ha, ih ht]
 
 theorem total_zero {α : Type u} (xs : List α) : total xs (fun _ => 0) = 0 := by
   induction xs with
@@ -39,7 +40,9 @@ theorem total_const {α : Type u} (xs : List α) (k : Nat) :
     total xs (fun _ => k) = xs.length * k := by
   induction xs with
   | nil => simp [total]
-  | cons a xs ih => simp [total, ih, Nat.succ_mul, Nat.add_comm]
+  | cons a xs ih =>
+    change k + total xs (fun _ => k) = xs.length.succ * k
+    rw [ih, Nat.succ_mul, Nat.add_comm k]
 
 theorem total_add {α : Type u} (xs : List α) (f g : α → Nat) :
     total xs (fun x => f x + g x) = total xs f + total xs g := by
