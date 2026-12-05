@@ -62,7 +62,7 @@ theorem npsInsert_fold_packed (s : Finset Cell) (pivots : List Cell) (st : HCGri
 theorem npsForward_packed (s : Finset Cell) (r : HCGrid) (hr : PackedRanks s r) :
     PackedRanks s (npsForward s r).1 :=
   npsInsert_fold_packed s (hcColumnOrder s).reverse (r,fun _ => 0)
-    (fun _ hp => by simpa [hcColumnOrder] using hp) hr
+    (fun _ hp => hcColumnOrder_mem.mp (List.mem_reverse.mp hp)) hr
 
 theorem npsUndoPath_packed (s : Finset Cell) :
     ∀ (p : List Cell) (r : HCGrid), (∀ c ∈ p, c ∈ s) → PackedRanks s r →
