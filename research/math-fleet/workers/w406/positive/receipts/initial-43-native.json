@@ -1,0 +1,43 @@
+{
+  "command": [
+    "lean",
+    "-j1",
+    "-M",
+    "2500",
+    "-DwarningAsError=true",
+    "--root=/workspace/scratch/6a9c5f33a3f9/w406-847/smoke43",
+    "/workspace/scratch/6a9c5f33a3f9/w406-847/smoke43/kernel_000.lean"
+  ],
+  "exit_status": 0,
+  "elapsed_seconds": 0.838,
+  "tree": "529b1226143edebb9519ae4192e35a5803e28f88",
+  "scope": "Initial 43 price inequalities and exactly six ordered child tuples.",
+  "stdout": "'Catalogue.row_00000' does not depend on any axioms\n",
+  "lean_source": "import MathFleet.W406.CatalogueCore\nopen MathFleet.W406.PositiveNative\nset_option maxRecDepth 131072\nset_option maxHeartbeats 100000000\nnamespace Catalogue\ntheorem row_00000 : pricedRow 46 43 2 16777216 [13,19,31,43] ⟨128,512,13,16777216,176603,[65665,223697,65665,65665]⟩ [(47,1,268435456,[13,19,31,43,47]),(61,2,33554432,[13,19,43,61]),(71,0,134217728,[13,19,31,43,71]),(103,2,134217728,[19,31,43,103]),(113,1,33554432,[13,31,43,113]),(127,2,2147483648,[13,19,31,43,127])] = true := by decide +kernel\n#print axioms row_00000\nend Catalogue\n",
+  "lean_source_sha256": "9c858104abded327581bc80a2730849f86be835fbafe07213943809418befa00",
+  "inputs": {
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "w114_commit": "65636a5254d440b7e5af90fe02a3531c0cb5b653",
+    "catalogue_blob": "7942d5a1596d940563df5e39507669be70f31721",
+    "initial_blob": "ba21e52a2d5c7a0ef4aee9cd9ae2134de20438b9",
+    "catalogue_rows": 3972,
+    "catalogue_priced": 3267,
+    "catalogue_terminal": 705,
+    "catalogue_edges": 8929,
+    "initial_43_edges": 6,
+    "selected": 1,
+    "shard": 0,
+    "shards": 3973,
+    "source_sha256": {
+      "ProofSort.lean": "81ae8d04c19768fc00ef03097fbf7857d5f65aba7a5f02aecf3baaca2b67fef6",
+      "SortAgreement.lean": "3b1c8642a13e75d519c15b63bc0a2e94947fa877aab1cbf64d1789745569ff5c",
+      "PositiveNat.lean": "061cefd6c148285409f4d8c49ff52e58fd47891c51a2f8343be012ef45c521ae",
+      "PositiveSamples.lean": "659d370b96f59a19123be736ab94f1e0b184e3c26dbd4bdd7608ba6290d36d10",
+      "catalogue.py": "80fe254b9bf17ccc02136a8d9d55e2b2d5d5454a07e499e5e96f27f2760488c4"
+    },
+    "completed": {
+      "replay": 1,
+      "kernel": 1
+    }
+  }
+}
