@@ -1,0 +1,36 @@
+--- a/research/math-fleet/workers/w23/runs/20261204-a401119-helper-137/inputs/FleetResearch/W23/A401119/TwentyCensusProjection.lean
++++ b/research/math-fleet/workers/w23/runs/20261204-a401119-helper-137/inputs/FleetResearch/W23/A401119/TwentyCensusProjection.lean
+@@ -1391,8 +1391,7 @@
+   have h15 : u%15=d%15 := Nat.ModEq.of_dvd (by decide : 15∣5115) (Nat.mod_modEq d 5115)
+   have h1023 : u%1023=d%1023 := Nat.ModEq.of_dvd (by decide : 1023∣5115) (Nat.mod_modEq d 5115)
+   have hrestrict : twentyChartRestrict u = true := by
+-    apply Bool.and_eq_true.mpr
+-    exact ⟨(congrArg tenGoodBit h1023).trans h10,decide_eq_true_eq.mpr (by simpa only [h15] using h4)⟩
++    simpa only [twentyChartRestrict, Bool.and_eq_true, decide_eq_true_eq, h1023, h15] using And.intro h10 h4
+   have h := List.all_eq_true.mp twenty_normalization_table u (List.mem_range.mpr hu)
+   simp only [twentyNormalizeCheck,hrestrict,if_true,decide_eq_true_eq] at h
+   let k := c%20
+--- a/research/math-fleet/workers/w23/runs/20261204-a401119-helper-137/request.json
++++ b/research/math-fleet/workers/w23/runs/20261204-a401119-helper-137/request.json
+@@ -5,7 +5,7 @@
+   "packet_path": "research/math-fleet/workers/w23/runs/20261204-a401119-helper-137",
+   "workflow_path": ".github/workflows/math-fleet-w23-research.yml",
+   "checker_repository": "lefttosolve2/open-math-agents",
+-  "checker_commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
++  "checker_commit": "dd6ddf0a43d7f68e563e0c11941fe4f291a36b96",
+   "formal_repository": "google-deepmind/formal-conjectures",
+   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+   "statement": {
+@@ -92,9 +92,9 @@
+     {
+       "module": "FleetResearch.W23.A401119.TwentyCensusProjection",
+       "input_path": "inputs/FleetResearch/W23/A401119/TwentyCensusProjection.lean",
+-      "bytes": 81160,
+-      "git_blob": "d6b44ced1bfcee7dfee030b3cd40d5ebd4660d8b",
+-      "sha256": "f670e8febeb46c9cad995205b40dac381f9abef3056f31a66c0f99f4a73a44d1",
++      "bytes": 81131,
++      "git_blob": "9623bdf1b170e396ef37e38f0cd869a6a5b85aab",
++      "sha256": "4ae8e1344195fdd6936648404a8babb618cc42304e78f545cf1d10587ec5cedd",
+       "guard_declarations": [
+         "MathFleet.W23.A401119.twentyFullLogBlock03",
+         "MathFleet.W23.A401119.twenty_full_log_block_03",
