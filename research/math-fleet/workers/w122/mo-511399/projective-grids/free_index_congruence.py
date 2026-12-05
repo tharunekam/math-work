@@ -30,7 +30,7 @@ def solve(n,i,j):
             if k%2:x,y=(x*v+d*y*w)%mod,(x*w+y*v)%mod
             v,w=(v*v+d*w*w)%mod,2*v*w%mod;k//=2
         assert (y*y-a-b)%mod==0
-    return dict(n=n,i=i,j=j,ab=[a,b],local=local_tests,period=period,residue_count=len(classes),first_index=first)
+    return dict(n=n,i=i,j=j,ab=[a,b],local=local_tests,period=period,residues=classes,residue_count=len(classes),first_index=first)
 if __name__=='__main__':
     for n in range(2,6):
         for i,j in [(1,3),(1,4),(2,3),(2,4),(3,4)]:
