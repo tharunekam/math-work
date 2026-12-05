@@ -1,0 +1,36 @@
+{
+  "scope": "Integer row classification for a reduced dyadic rational orthogonal row with integral output on any odd integral four-square shell. Research helper.",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "DyadicRows.lean",
+  "source_sha256": "0fe849eb00e17c37c14c9cc592eecd704fd9538840550b8ea3a9e48f9e43b05b",
+  "olean_sha256": "e274196a1e524f9a6569442d16e16c414ea4ef7356bda6fbc741c02eb5020045",
+  "LEAN_PATH": "$PWD/sun-work/rotations",
+  "PATH_prefix": "$PWD/lean-runtime/bin",
+  "entry_points": [
+    "SunDyadic.reduced_row_denominator",
+    "SunDyadic.odd_shell_axis"
+  ],
+  "checks": [
+    {
+      "command": [
+        "lean-runtime/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "sun-work/rotations/DyadicRows.olean",
+        "sun-work/rotations/DyadicRows.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunDyadic.reduced_row_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadic.odd_shell_axis' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean-runtime/bin/leanchecker",
+        "DyadicRows"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
