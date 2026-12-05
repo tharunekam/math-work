@@ -62,4 +62,79 @@ theorem smallest_away_from_bottom
   subst u
   omega
 
+
+private theorem mirror_cell {s y h j : Nat} (inside : y + h ≤ s) (cell : j < s) :
+    (y ≤ s - 1 - j ∧ s - 1 - j < y + h) ↔
+    (s - (y+h) ≤ j ∧ j < s - (y+h) + h) := by
+  omega
+
+/-- The same obstruction applies on the high-coordinate edge, by reflecting
+cell indices and the rectangle origins. -/
+theorem smallest_away_from_top
+    (active : Nat → Prop) (x y w h : Nat → Nat) (s k : Nat)
+    (member : active k) (width_pos : 0 < w k) (height_pos : 0 < h k)
+    (taller_board : h k < s)
+    (fits : ∀ t, active t → x t + w t ≤ s ∧ y t + h t ≤ s)
+    (covers : ∀ i, i < s → ∀ j, j < s → ∃ t, Cell active x y w h t i j)
+    (unique : ∀ {i j t u}, Cell active x y w h t i j → Cell active x y w h u i j → t = u)
+    (larger : ∀ t, active t → t ≠ k → w k < w t ∧ h k < h t) :
+    y k + h k < s := by
+  let reflected (t : Nat) := s - (y t + h t)
+  have flip {i j t} (small : j < s) :
+      Cell active x y w h t i (s - 1 - j) ↔ Cell active x reflected w h t i j := by
+    constructor
+    · intro p
+      have pair := (mirror_cell (fits t p.mem).2 small).mp ⟨p.below, p.above⟩
+      exact ⟨p.mem, p.left, p.right, pair.1, pair.2⟩
+    · intro p
+      have pair := (mirror_cell (fits t p.mem).2 small).mpr ⟨p.below, p.above⟩
+      exact ⟨p.mem, p.left, p.right, pair.1, pair.2⟩
+  have cover' : ∀ i, i < s → ∀ j, j < s → ∃ t, Cell active x reflected w h t i j := by
+    intro i hi j hj
+    obtain ⟨t, p⟩ := covers i hi (s-1-j) (by omega)
+    exact ⟨t, (flip hj).mp p⟩
+  have unique' : ∀ {i j t u}, Cell active x reflected w h t i j →
+      Cell active x reflected w h u i j → t = u := by
+    intro i j t u a b
+    have within := (fits t a.mem).2
+    have end_tile := a.above
+    dsimp [reflected] at end_tile
+    have small : j < s := by omega
+    exact unique ((flip small).mpr a) ((flip small).mpr b)
+  have positive := smallest_away_from_bottom active x reflected w h s k member width_pos
+    height_pos taller_board (fun t ht => (fits t ht).1) cover' unique' larger
+  dsimp [reflected] at positive
+  omega
+
+/-- If every other tile is strictly larger in width and height, all four
+edges of the distinguished tile are internal to the square. -/
+theorem smallest_interior
+    (active : Nat → Prop) (x y w h : Nat → Nat) (s k : Nat)
+    (member : active k) (width_pos : 0 < w k) (height_pos : 0 < h k)
+    (wide_board : w k < s) (tall_board : h k < s)
+    (fits : ∀ t, active t → x t + w t ≤ s ∧ y t + h t ≤ s)
+    (covers : ∀ i, i < s → ∀ j, j < s → ∃ t, Cell active x y w h t i j)
+    (unique : ∀ {i j t u}, Cell active x y w h t i j → Cell active x y w h u i j → t = u)
+    (larger : ∀ t, active t → t ≠ k → w k < w t ∧ h k < h t) :
+    0 < x k ∧ x k + w k < s ∧ 0 < y k ∧ y k + h k < s := by
+  have transpose {i j t} : Cell active x y w h t i j ↔ Cell active y x h w t j i :=
+    ⟨fun p => ⟨p.mem, p.below, p.above, p.left, p.right⟩,
+     fun p => ⟨p.mem, p.below, p.above, p.left, p.right⟩⟩
+  have cover' : ∀ i, i < s → ∀ j, j < s → ∃ t, Cell active y x h w t i j := by
+    intro i hi j hj
+    obtain ⟨t, p⟩ := covers j hj i hi
+    exact ⟨t, transpose.mp p⟩
+  have unique' : ∀ {i j t u}, Cell active y x h w t i j →
+      Cell active y x h w u i j → t = u :=
+    fun a b => unique (transpose.mpr a) (transpose.mpr b)
+  have flipped := fun t mem ne => And.symm (larger t mem ne)
+  exact ⟨smallest_away_from_bottom active y x h w s k member height_pos width_pos wide_board
+           (fun t ht => (fits t ht).2) cover' unique' flipped,
+         smallest_away_from_top active y x h w s k member height_pos width_pos wide_board
+           (fun t ht => And.symm (fits t ht)) cover' unique' flipped,
+         smallest_away_from_bottom active x y w h s k member width_pos height_pos tall_board
+           (fun t ht => (fits t ht).1) covers unique larger,
+         smallest_away_from_top active x y w h s k member width_pos height_pos tall_board
+           fits covers unique larger⟩
+
 end OblongGeometry
