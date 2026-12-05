@@ -1,16 +1,44 @@
+// Search fixed integer rectangles in a square. Each input row begins with
+// side, tile count and a node budget, followed by width/height pairs.
+// Without flags orientations are fixed. --rotate permits transposition
+// of every tile except the largest (transpose the entire board if needed).
+// --memo also caches fully impossible remaining strip schedules.
+// --compact joins two half-inventories on demand and enables the cache.
+// Each rotated mode optionally accepts shard, shard_count, and the number
+// of already exhausted first-row choices to skip within that exact shard.
+// The compact traversal uses its own stable ordering of first-row choices.
 #include <algorithm>
 #include <array>
 #include <bit>
+#include <bitset>
 #include <cstdint>
 #include <iostream>
 #include <limits>
+#include <cstring>
 #include <string_view>
 #include <string>
 #include <vector>
 
-using Mask = std::uint32_t;
+using Mask = std::uint64_t;
 using std::vector;
 
+constexpr int max_cut_width = 256;
+using WidthSet = std::bitset<max_cut_width+1>;
+struct CutCache {
+    bool live = false;
+    Mask key = 0;
+    WidthSet lengths;
+};
+struct EventKey {
+    Mask unused = 0;
+    unsigned short row = 0;
+    unsigned char count = 0;
+    std::array<std::uint16_t,64> releases{};
+    bool operator==(const EventKey& other) const {
+        return unused==other.unused && row==other.row && count==other.count &&
+            std::memcmp(releases.data(),other.releases.data(),count*sizeof(releases[0]))==0;
+    }
+};
 struct RowChoice { Mask used, flipped; };
 
 struct Solver {
@@ -20,15 +48,23 @@ struct Solver {
     vector<int> width, height, y, x, occupied_to, freed;
     vector<int> base_width, base_height, minimum_height;
     vector<vector<RowChoice>> by_width;
+    vector<vector<RowChoice>> half_options[2];
+    bool compact = false, memo = false;
+    vector<EventKey> dead;
+    long long cache_hits = 0;
+    size_t available_first_rows = 0;
     bool rotate = false;
-    int anchor = -1;
+    int anchor = -1, max_dimension = 0;
+    size_t first_ordinal = 0;
+    vector<CutCache> cut_cache;
+    long long cut_rejections = 0;
     int shard = 0, shard_count = 1;
     long long first_rows = 0, first_rows_completed = 0;
     vector<vector<int>> starts;
     Mask full;
 
     void subsets(int next, int sum, Mask chosen, Mask flipped) {
-        if (chosen) by_width[sum].push_back({chosen,flipped});
+        if (chosen && (sum<=96 || sum==side)) by_width[sum].push_back({chosen,flipped});
         for (int i = next; i < n; ++i) {
             Mask bit=Mask(1)<<i;
             if (sum+base_width[i]<=side)
@@ -59,6 +95,58 @@ struct Solver {
         return false;
     }
 
+    void half_subsets(int group, int next, int sum, Mask chosen, Mask flipped) {
+        half_options[group][sum].push_back({chosen,flipped});
+        for (int i=next;i<n;i+=2) {
+            Mask bit=Mask(1)<<i;
+            if (sum+base_width[i]<=side)
+                half_subsets(group,i+2,sum+base_width[i],chosen|bit,flipped);
+            if (rotate && i!=anchor && base_height[i]!=base_width[i] && sum+base_height[i]<=side)
+                half_subsets(group,i+2,sum+base_height[i],chosen|bit,flipped|bit);
+        }
+    }
+
+    bool future_cuts_possible(int row, Mask unused) {
+        if (side > max_cut_width) return true;
+        std::uint32_t folded=static_cast<std::uint32_t>(unused ^ (unused>>32));
+        std::uint32_t mixed = folded * 2654435761u;
+        CutCache& entry = cut_cache[mixed >> 16];
+        if (!entry.live || entry.key != unused) {
+            entry.live = true;
+            entry.key = unused;
+            entry.lengths.reset();
+            entry.lengths.set(0);
+            for (Mask bits=unused; bits; bits&=bits-1) {
+                int i=std::countr_zero(bits);
+                WidthSet add = entry.lengths << base_width[i];
+                if (rotate && i!=anchor) add |= entry.lengths << base_height[i];
+                entry.lengths |= add;
+            }
+        }
+        // At a future cut, all assigned tiles that have ended leave a known
+        // total width. The rectangles still unassigned must supply that width.
+        int missing=0, stop=std::min(side,row+max_dimension+1);
+        for (int t=row;t<stop;++t) {
+            if (freed[t]==0) continue;
+            missing+=freed[t];
+            if (!entry.lengths[missing]) return false;
+        }
+        return true;
+    }
+
+    size_t event_key(int row, Mask unused, EventKey& key) const {
+        key.unused=unused; key.row=row; key.count=0;
+        std::uint64_t hash=(std::uint64_t(unused)<<8)^row;
+        int stop=std::min(side,row+max_dimension);
+        for(int t=row;t<=stop;++t) if(freed[t]) {
+            auto value=static_cast<std::uint16_t>(((t-row)<<8)|freed[t]);
+            key.releases[key.count++]=value;
+            hash=(hash^value)*1099511628211ull;
+        }
+        hash^=hash>>27;
+        return hash & (dead.size()-1);
+    }
+
     bool sweep(int row, Mask unused) {
         if (++visits>limit) { reached_limit=true; return false; }
         if (row==side) {
@@ -69,14 +157,19 @@ struct Solver {
             std::fill(occupied_to.begin(),occupied_to.end(),0);
             return place_columns(full);
         }
+        if (!future_cuts_possible(row,unused)) { ++cut_rejections; return false; }
+        EventKey key;
+        bool can_cache=memo && row>0 && side<256;
+        size_t slot=0;
+        if (can_cache) {
+            slot=event_key(row,unused,key);
+            if(dead[slot]==key) { ++cache_hits; return false; }
+        }
+        long long initial_projections=complete_axis;
         int need=freed[row];
-        const auto& candidates=by_width[need];
-        size_t start = row==0 ? static_cast<size_t>(shard) : 0;
-        size_t increment = row==0 ? static_cast<size_t>(shard_count) : 1;
-        for (size_t candidate=start; candidate<candidates.size(); candidate+=increment) {
-            RowChoice choice=candidates[candidate];
+        auto attempt = [&](RowChoice choice) {
             Mask chosen=choice.used;
-            if ((chosen&unused)!=chosen) continue;
+            if ((chosen&unused)!=chosen) return false;
             if (row==0) ++first_rows;
             bool fits=true;
             for (Mask v=chosen;v;v&=v-1) {
@@ -86,7 +179,7 @@ struct Solver {
                 height[i]=turn ? base_width[i] : base_height[i];
                 if(row+height[i]>side) { fits=false; break; }
             }
-            if (!fits) continue;
+            if (!fits) return false;
             for (Mask v=chosen;v;v&=v-1) {
                 int i=std::countr_zero(v);
                 y[i]=row;
@@ -106,20 +199,74 @@ struct Solver {
             }
             if (reached_limit) return false;
             if (row==0) ++first_rows_completed;
+            return false;
+        };
+        if (!compact && (need<=96 || need==side)) {
+            const auto& choices=by_width[need];
+            size_t first=row==0 ? size_t(shard)+first_ordinal*size_t(shard_count) : 0;
+            size_t stride=row==0 ? size_t(shard_count) : 1;
+            for (size_t j=first;j<choices.size();j+=stride) {
+                if (attempt(choices[j])) return true;
+                if (reached_limit) return false;
+            }
+        } else {
+            // Build a full row only after joining two compatible half-rows.
+            // Large inventories need storage proportional to the two half lists.
+            size_t offset=0;
+            size_t first=size_t(shard)+first_ordinal*size_t(shard_count);
+            for (int left=0;left<=need;++left) {
+                const auto& ls=half_options[0][left];
+                const auto& rs=half_options[1][need-left];
+                if (rs.empty()) continue;
+                for (RowChoice l : ls) {
+                    if (row!=0 && (l.used&unused)!=l.used) continue;
+                    size_t begin=0;
+                    if(row==0) {
+                        if(offset+rs.size()<=first) { offset+=rs.size(); continue; }
+                        if(offset<first) begin=first-offset;
+                        else begin=(shard_count-(offset-first)%shard_count)%shard_count;
+                    }
+                    size_t stride=row==0 ? size_t(shard_count) : 1;
+                    for(size_t i=begin;i<rs.size();i+=stride) {
+                        RowChoice r=rs[i];
+                        if ((r.used&unused)!=r.used) continue;
+                        if (attempt({l.used|r.used,l.flipped|r.flipped})) return true;
+                        if (reached_limit) return false;
+                    }
+                    if(row==0) offset+=rs.size();
+                }
+            }
         }
+        // A failed coordinate placement can depend on the past y-positions.
+        // Memoize only after exhausting all projections, with none reaching
+        // the upper boundary anywhere in this subtree.
+        if(can_cache && !reached_limit && complete_axis==initial_projections) dead[slot]=key;
         return false;
     }
 
     bool run() {
+        if (memo) dead.resize(1u<<18);
         full=(Mask(1)<<n)-1;
+        cut_cache.resize(65536);
         base_width=width; base_height=height; minimum_height=height;
         for (int i=0;i<n;++i) {
+            max_dimension=std::max({max_dimension,width[i],height[i]});
             if (anchor==-1 || width[i]*height[i]>width[anchor]*height[anchor]) anchor=i;
         }
         if (rotate) for(int i=0;i<n;++i) {
             if (i!=anchor) minimum_height[i]=std::min(width[i],height[i]);
         }
-        by_width.resize(side+1); subsets(0,0,0,0);
+        if(compact || side>96) for(int part=0;part<2;++part) {
+            half_options[part].resize(side+1);
+            half_subsets(part,part,0,0,0);
+        }
+        if (compact) {
+            for(int w=0;w<=side;++w)
+                available_first_rows+=half_options[0][w].size()*half_options[1][side-w].size();
+        } else {
+            by_width.resize(side+1); subsets(0,0,0,0);
+            available_first_rows=by_width[side].size();
+        }
         y.assign(n,0); x.assign(n,0); occupied_to.assign(side,0);
         freed.assign(side+1,0); freed[0]=side;
         return sweep(0,full);
@@ -127,16 +274,19 @@ struct Solver {
 };
 
 int main(int argc, char** argv) {
-    bool rotate = argc>=2 && std::string_view(argv[1])=="--rotate";
-    if (argc!=1 && !(rotate && (argc==2 || argc==4))) return 2;
-    int shard=argc==4 ? std::stoi(argv[2]) : 0;
-    int nshard=argc==4 ? std::stoi(argv[3]) : 1;
+    bool compact = argc>=2 && std::string_view(argv[1])=="--compact";
+    bool memo = compact || (argc>=2 && std::string_view(argv[1])=="--memo");
+    bool rotate = memo || (argc>=2 && std::string_view(argv[1])=="--rotate");
+    if (argc!=1 && !(rotate && (argc==2 || argc==4 || argc==5))) return 2;
+    int shard=argc>=4 ? std::stoi(argv[2]) : 0;
+    int nshard=argc>=4 ? std::stoi(argv[3]) : 1;
     if (shard<0 || shard>=nshard) return 2;
     int side,n;
     long long limit;
     while(std::cin>>side>>n>>limit) {
-        if(side<=0 || n<=0 || n>=31 || limit<=0) return 2;
-        Solver s{}; s.side=side; s.n=n; s.limit=limit; s.rotate=rotate; s.shard=shard; s.shard_count=nshard;
+        if(side<=0 || n<=0 || n>=64 || limit<=0) return 2;
+        Solver s{}; s.side=side; s.n=n; s.limit=limit; s.rotate=rotate; s.compact=compact; s.memo=memo; s.shard=shard; s.shard_count=nshard;
+        if (argc==5) s.first_ordinal=std::stoull(argv[4]);
         int area=0;
         for(int i=0;i<n;++i) {
             int w,h;
@@ -151,7 +301,7 @@ int main(int argc, char** argv) {
         if (rotate) {
             if (found) for(int i=0;i<n;++i) std::cout<<" "<<s.width[i]<<" "<<s.height[i];
             std::cout<<" first_rows "<<s.first_rows_completed<<"/"<<s.first_rows
-                     <<" available "<<s.by_width[side].size();
+                     <<" available "<<s.available_first_rows<<" skipped "<<s.first_ordinal<<" cut_rejections "<<s.cut_rejections<<" dead_hits "<<s.cache_hits;
         }
         std::cout<<std::endl;
     }
