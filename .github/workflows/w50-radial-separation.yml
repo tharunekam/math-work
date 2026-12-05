@@ -1,4 +1,4 @@
-name: Verify growth for configurations with separated concentric radii
+name: Verify Erdős 132 disk bounds and short frequent distances
 on:
   push:
     branches: [research/math-fleet/w50]
@@ -9,6 +9,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RadialSeparationBound.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/DiskClusters.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/ShortPopular.lean
 permissions:
   contents: read
 concurrency:
@@ -35,7 +37,9 @@ jobs:
           path: upstream
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /statements/erdos-132.lean
+          sparse-checkout: |
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R2.lean
       - name: Read the pinned formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -67,9 +71,12 @@ jobs:
           mkdir -p OMAStatements
           cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
+          mkdir -p OMAReductions
+          cp ../upstream/reductions/erdos-132.R2.lean OMAReductions/R_erdos_132_R2.lean
+          lean -o OMAReductions/R_erdos_132_R2.olean OMAReductions/R_erdos_132_R2.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in incidence/IncidenceBudget incidence/CircleIncidence lines/CollinearRare rings/SeparatedCircles rings/RadialSeparationBound; do
+          for module in incidence/IncidenceBudget incidence/CircleIncidence lines/CollinearRare rings/SeparatedCircles rings/DiskClusters rings/RadialSeparationBound rings/ShortPopular; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
