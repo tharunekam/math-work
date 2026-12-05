@@ -47,7 +47,7 @@ theorem hcEnrolled_exists_of_upper {μ : YoungDiagram} {h : HCGrid} {p : Cell}
   rw [hcLeg_colLen] at hb
   refine ⟨(i,p.2), hcColumnOrder_mem.mpr cell, rfl, ?_, ?_⟩
   · change p.1 ≤ μ.colLen p.2 - 1; omega
-  · dsimp [i] at hb
+  · dsimp [i] at hb ⊢
     omega
 
 /-- The lower hook bound places the encoded endpoint inside its actual row. -/
