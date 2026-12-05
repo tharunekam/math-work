@@ -1,0 +1,33 @@
+name: W113 verify the sharp uniform Vega2 endpoint cost
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [research/math-fleet/workers/w113/uniform-two/check-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: w113-uniform-two-endpoints
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/uniform-two/
+            /research/math-fleet/workers/w113/transport/anchors/H1N3AnchorNumbers.lean
+      - uses: ./.github/actions/w113-modular-lean
+      - name: Kernel-check the exact graph, all endpoint assignments, and sharp witness
+        run: python3 -S research/math-fleet/workers/w113/uniform-two/check_native.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w113-uniform-two-${{ github.sha }}
+          path: uniform-verdict/
+          if-no-files-found: error
+          retention-days: 30
