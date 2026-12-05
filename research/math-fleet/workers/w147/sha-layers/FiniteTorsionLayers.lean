@@ -33,7 +33,11 @@ theorem finite_killed_mul (m n : ℕ)
 theorem finite_killed_pow (p : ℕ) (hp : {x : A | p • x = 0}.Finite) (k : ℕ) :
     {x : A | p ^ k • x = 0}.Finite := by
   induction k with
-  | zero => simpa using (Set.finite_singleton (0 : A))
+  | zero =>
+    rw [pow_zero]
+    apply (Set.finite_singleton (0 : A)).subset
+    intro x hx
+    exact (one_nsmul x).symm.trans hx
   | succ k ih =>
     rw [pow_succ]
     exact finite_killed_mul (p ^ k) p ih hp
