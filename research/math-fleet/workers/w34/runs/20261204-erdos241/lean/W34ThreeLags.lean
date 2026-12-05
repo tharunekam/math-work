@@ -13,16 +13,16 @@ open W34Signed W34Difference W34OrderedPairSums
 namespace W34ThreeLags
 
 /-- Starts of a four-point chain with ordered successive lags. -/
-def starts₃ (A : Finset ℕ) (t u v : ℤ) : Finset ℤ :=
+def startsThree (A : Finset ℕ) (t u v : ℤ) : Finset ℤ :=
   (starts A t u).filter fun s => s + t + u + v ∈ pairSums A
 
 private theorem sum_mem {A : Finset ℕ} {y z : ℕ}
     (hy : y ∈ A) (hz : z ∈ A) : (y : ℤ) + (z : ℤ) ∈ pairSums A :=
   Finset.mem_image.mpr ⟨(y, z), Finset.mem_product.mpr ⟨hy, hz⟩, rfl⟩
 
-theorem forward_starts₃ {A : Finset ℕ} (hA : IsB3 A) {a b c d : ℕ}
+theorem forward_starts_three {A : Finset ℕ} (hA : IsB3 A) {a b c d : ℕ}
     (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A) (hd : d ∈ A) (hab : a ≠ b) :
-    starts₃ A ((b : ℤ) - a) ((c : ℤ) - b) ((d : ℤ) - c) =
+    startsThree A ((b : ℤ) - a) ((c : ℤ) - b) ((d : ℤ) - c) =
       A.image (fun z => (a : ℤ) + z) := by
   ext s
   constructor
@@ -37,11 +37,11 @@ theorem forward_starts₃ {A : Finset ℕ} (hA : IsB3 A) {a b c d : ℕ}
 
 /-- The first two reverse moves force the starting pair b+c, which becomes
 c+d. A third reverse move would require a as one of these two entries. -/
-theorem reverse_starts₃ {A : Finset ℕ} (hA : IsB3 A) {a b c d : ℕ}
+theorem reverse_starts_three {A : Finset ℕ} (hA : IsB3 A) {a b c d : ℕ}
     (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A) (hd : d ∈ A)
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
     (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
-    starts₃ A ((d : ℤ) - c) ((c : ℤ) - b) ((b : ℤ) - a) = ∅ := by
+    startsThree A ((d : ℤ) - c) ((c : ℤ) - b) ((b : ℤ) - a) = ∅ := by
   apply Finset.eq_empty_iff_forall_notMem.mpr
   intro s hs
   obtain ⟨hfirst, hlast⟩ := Finset.mem_filter.mp hs
