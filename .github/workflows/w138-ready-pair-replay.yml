@@ -97,7 +97,7 @@ jobs:
           done < expected-paths
           git -C canonical diff --cached --name-only HEAD | sort > actual-paths
           diff -u expected-paths actual-paths
-          tree=$(git -C canonical write-tree)
+          tree=$(git -C canonical write-tree --missing-ok)
           test "$tree" = "$EXPECTED_TREE"
           printf '%s\n' "$tree" > result/submission-tree.txt
           cp "canonical/$file" result/submission.lean
