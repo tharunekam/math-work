@@ -161,4 +161,34 @@ theorem registered_conclusion {X T : Family m} (hdim : m = n+d+2) (hn : 0 < n)
   obtain ⟨inc,cy,dy,_,full⟩ := forward hdim hn cx dim vx ct sub lower cap
   exact ⟨candidate T,inc,cy,dy,acyclic,full⟩
 
+/-- Registered geometric candidates for the affinely fixed original ground. -/
+def Extensions (X : Family m) (n : ℕ) :=
+  {Y : Family m // X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧
+    ∀ s : Face m, s.card = n → s ∈ Y}
+
+/-- Downward-closed dual candidates with their exact lower and upper size constraints. -/
+def DualCandidates (X : Family m) (d : ℕ) :=
+  {T : Family m // Down T ∧ T ⊆ dual (augmented X) ∧
+    (∀ t : Face m, t.card ≤ d → t ∈ T) ∧ ∀ t ∈ T, t.card ≤ d+1}
+
+/-- On the original finite ground the two constructions are an actual
+equivalence of geometric candidates, with no loss of small or empty faces. -/
+def geometryEquiv {X : Family m} (hdim : m = n+d+2) (hn : 0<n)
+    (cx : IsComplex X) (dim : HasDim X n) (vx : ∀ v : Fin m, {v} ∈ X) :
+    DualCandidates X d ≃ Extensions X n where
+  toFun t :=
+    let out := forward hdim hn cx dim vx t.property.1 t.property.2.1
+      t.property.2.2.1 t.property.2.2.2
+    ⟨candidate t.val,out.1,out.2.1,out.2.2.1,out.2.2.2.2⟩
+  invFun y := ⟨dual (augmented y.val),reverse_geometry hdim y.property.1 y.property.2.1
+    y.property.2.2.1 y.property.2.2.2⟩
+  left_inv t := Subtype.ext (forward_roundtrip hdim t.property.2.2.2)
+  right_inv y := Subtype.ext (reverse_roundtrip y.property.2.1)
+
+/-- The equivalence sends each candidate to the literal de-augmented complement. -/
+theorem geometryEquiv_apply {X : Family m} (hdim : m = n+d+2) (hn : 0<n)
+    (cx : IsComplex X) (dim : HasDim X n) (vx : ∀ v : Fin m, {v} ∈ X)
+    (t : DualCandidates X d) :
+    (geometryEquiv hdim hn cx dim vx t).val = candidate t.val := rfl
+
 end W112.DualShape
