@@ -5,6 +5,8 @@ on:
     paths:
       - research/math-fleet/workers/w119/a093811-tail/UniformBound.lean
       - research/math-fleet/workers/w119/a093811-tail/ResidualByCard.lean
+      - research/math-fleet/workers/w119/a093811-tail/DecimalCutoff.lean
+      - research/math-fleet/workers/w119/a093811-tail/UniformCutoff.lean
       - .github/workflows/w119-uniform.yml
 permissions:
   contents: read
@@ -70,8 +72,13 @@ jobs:
           sha256sum "$supplement" "$residual" | tee "$results/supplement.sha256"
           cd formal
           { echo 'import Mathlib'; sed -n '2,/^theorem OMA.solution/{/^theorem OMA.solution/!p;}' "$accepted"; cat "$supplement" "$residual"; } > UniformCheck.lean
+          basedir="$(dirname "$supplement")"
+          sed -n '/^namespace A093811.DecimalCutoff/,$p' "$basedir/DecimalCutoff.lean" >> UniformCheck.lean
+          cat "$basedir/UniformCutoff.lean" >> UniformCheck.lean
+          cp UniformCheck.lean "$results/UniformCheck.lean"
           sha256sum UniformCheck.lean | tee "$results/combined.sha256"
           lake env lean UniformCheck.lean | tee "$results/kernel.log"
+          grep -F 'strict_from_coefficient_one' "$results/kernel.log"
           grep -F 'uniform_earlier' "$results/kernel.log"
           grep -F 'residualByDivisorCount' "$results/kernel.log"
       - name: Preserve the source hashes and kernel diagnostics

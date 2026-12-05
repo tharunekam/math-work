@@ -10,6 +10,9 @@ on:
       - research/math-fleet/workers/w119/a093811-tail/ResidualByCard.lean
       - research/math-fleet/workers/w119/a093811-tail/quotient-blocks/verify.py
       - research/math-fleet/workers/w119/a093811-tail/quotient-blocks/HeadSegments.lean
+      - research/math-fleet/workers/w119/a093811-tail/DecimalCutoff.lean
+      - research/math-fleet/workers/w119/a093811-tail/UniformCutoff.lean
+      - research/math-fleet/workers/w119/a093811-tail/SharpCutoff.lean
       - .github/workflows/w119-sharp-complete.yml
 permissions:
   contents: read
@@ -71,7 +74,9 @@ jobs:
           dir="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail"
           export out="$RUNNER_TEMP/three-digit"
           export reference="$dir/quotient-blocks/kernel-receipt.json"
-          python "$dir/quotient-blocks/verify.py" --output "$out"
+          lean_bin="$(elan which lean)"
+          "$lean_bin" --version
+          python "$dir/quotient-blocks/verify.py" --lean "$lean_bin" --output "$out"
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -98,6 +103,7 @@ jobs:
           lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP/three-digit:$LEAN_PATH"; lean -j1 -DwarningAsError=true SharpCheck.lean' 2>&1 | tee "$results/kernel.log"
           grep -F 'A093811Tail.uniform_earlier' "$results/kernel.log"
           grep -F 'A093811Tail.residualByDivisorCount' "$results/kernel.log"
+          grep -F 'A093811Tail.strict_from_five_sixths' "$results/kernel.log"
           grep -F 'A093811Tail.sharp_earlier' "$results/kernel.log"
           if grep -F 'sorryAx' "$results/kernel.log"; then exit 1; fi
       - name: Retain original inputs and diagnostics
