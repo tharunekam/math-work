@@ -27,6 +27,15 @@ def check(source):
     targets=json.loads((here/"targets.json").read_text())["targets"]
     prize,registered,_,_=targets
     k1,k2,k3=["%040x"%v for v in (11,22,33)]
+    # Git accepts both encodings. Open PR #190062 stores all three folders with an octal leading zero.
+    padded=tree({d:(b"040000",v) for d,v in zip(audit.DIRS,(k1,k2,k3))})
+    assert audit.root_dirs(padded)==dict(zip(audit.DIRS,(k1,k2,k3)))
+    for mode in (b"100644",b"100755",b"120000",b"160000"):
+        raw=tree({"proofs":(b"40000",k1),"reductions":(mode,k2),"statements":(b"40000",k3)})
+        assert audit.root_dirs(raw)=={"proofs":k1,"reductions":None,"statements":k3}
+        try:audit.root_dirs(raw+tree({"reductions":(b"40000",k1)}))
+        except ValueError:pass
+        else:raise AssertionError("Repeated filing entry was accepted")
     with tempfile.TemporaryDirectory() as temp:
         folder=Path(temp);out=folder/"result";cf=folder/"scope.json"
         cf.write_text(json.dumps({"schema":"w67-pr-path-cohort-v1","targets":targets,"canonical_commit":k1}))

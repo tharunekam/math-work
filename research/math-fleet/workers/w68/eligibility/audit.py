@@ -141,13 +141,17 @@ def prior(folder,src,oldscope,scope,roots,proofs,pairs):
 
 
 def root_dirs(raw):
-    result=dict.fromkeys(DIRS); pos=0
+    result=dict.fromkeys(DIRS); seen=set(); pos=0
     while pos<len(raw):
         sep=raw.index(b" ",pos);end=raw.index(b"\0",sep+1);name=raw[sep+1:end]
         if end+21>len(raw):raise ValueError("Truncated directory")
         if name in (b"proofs",b"reductions",b"statements"):
-            if raw[pos:sep]!=b"40000" or result[name.decode()] is not None:raise ValueError("Invalid filing directory")
-            result[name.decode()]=raw[end+1:end+21].hex()
+            mode=raw[pos:sep].lstrip(b"0")
+            if name in seen or mode not in (b"40000",b"100644",b"100755",b"120000",b"160000"):
+                raise ValueError("Invalid or repeated filing entry")
+            seen.add(name)
+            # A blob, symlink or gitlink cannot store tracked descendants in this repository.
+            if mode==b"40000":result[name.decode()]=raw[end+1:end+21].hex()
         pos=end+21
     return result
 
