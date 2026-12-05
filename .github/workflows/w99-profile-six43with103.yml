@@ -1,0 +1,145 @@
+name: W99 profile the original 103 certificate
+on:
+  push:
+    branches: [research/math-fleet/w99]
+    paths: ['.github/workflows/w99-profile-six43with103.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CANONICAL: dd6ddf0a43d7f68e563e0c11941fe4f291a36b96
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      ID: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H3
+      FOLDER: six43with103/candidate
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2a99de8d57c48e21cf057ad05efb7335aad3b493
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w99
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact input and pin its toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          cp "evidence/research/math-fleet/workers/w99/$FOLDER/$ID.lean" "canonical/proofs/$ID.lean"
+          sha256sum "canonical/proofs/$ID.lean" > results/input.sha256
+          git -C evidence rev-parse HEAD > results/evidence-commit
+          git -C canonical rev-parse HEAD > results/canonical-commit
+          test "$(cat results/evidence-commit)" = "2a99de8d57c48e21cf057ad05efb7335aad3b493"
+          test "$(cut -d' ' -f1 results/input.sha256)" = "466c3227ac6e862c23ae9c0e9c4e907bcf8c205ccd94820ac6d2ea4389274c2b"
+          git -C formal rev-parse HEAD > results/formal-commit
+          test "$(cat results/canonical-commit)" = "$CANONICAL"
+          test "$(cat results/formal-commit)" = "$FORMAL"
+          test "$(jq -r .meta.upstreamCommit canonical/data/catalog.json)" = "$FORMAL"
+          (
+            cd canonical
+            python3 -I -c 'import runpy, sys; m = runpy.run_path("tools/proof_checkout.py"); m["restore"](m["lint_prerequisites"](sys.argv[1]), sys.argv[2])' "proofs/$ID.lean" "$CANONICAL"
+            python3 -I tools/lint.py "proofs/$ID.lean" data/catalog.json
+          ) > results/lint.json
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the pinned Mathlib dependency artifacts
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lean --version | tee ../results/lean-version
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version
+          lake exe cache get
+      - name: Capture compiler timings under the original checker deadline
+        working-directory: canonical
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          export W99_PROFILE_DIR="$GITHUB_WORKSPACE/results"
+          export W99_REAL_LAKE="$(command -v lake)"
+          shim="$RUNNER_TEMP/w99-profile"
+          mkdir -p "$shim"
+          cat > "$shim/lake" <<'SH'
+          #!/usr/bin/env bash
+          set -eu
+          if [[ ${1:-} == env && ${2:-} == lean && ${3:-} == --json ]]; then
+            shift 3
+            exec python3 -u "$W99_PROFILE_DIR/capture.py" "$@"
+          fi
+          exec "$W99_REAL_LAKE" "$@"
+          SH
+          chmod +x "$shim/lake"
+          cat > "$W99_PROFILE_DIR/capture.py" <<'PY'
+          import json, os, pathlib, re, subprocess, sys, threading, time
+          out = pathlib.Path(os.environ["W99_PROFILE_DIR"])
+          cmd = [os.environ["W99_REAL_LAKE"], "env", "lean", "--profile", "--json", *sys.argv[1:]]
+          (out / "profile-command.json").write_text(json.dumps(cmd) + "\n")
+          source = pathlib.Path(sys.argv[-1])
+          pattern = re.compile(r"\b(?:def|theorem)\s+((?:ck|cl|part|passed|done)\d+)\b")
+          with (out / "declarations.tsv").open("w") as declarations:
+              for i, line in enumerate(source.read_text().splitlines(), 1):
+                  match = pattern.search(line)
+                  if match:
+                      print(i, match[1], sep="\t", file=declarations)
+          start = time.monotonic()
+          lock = threading.Lock()
+          with (out / "timeline.jsonl").open("w", buffering=1) as timeline, (out / "chunks.jsonl").open("w", buffering=1) as chunks:
+              proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+              def capture(name, pipe, target):
+                  with (out / ("lean-profile." + name)).open("wb", buffering=0) as raw:
+                      for line in pipe:
+                          elapsed = time.monotonic() - start
+                          raw.write(line)
+                          msg = line.decode("utf-8", errors="replace").rstrip("\r\n")
+                          data = json.dumps({"seconds": round(elapsed, 3), "stream": name, "line": msg})
+                          with lock:
+                              print(data, file=timeline)
+                              if re.search(r"\b(?:ck|cl|part|passed|done)\d+\b", msg):
+                                  print(data, file=chunks)
+                          target.write(line)
+                          target.flush()
+              threads = [threading.Thread(target=capture, args=(k, p, t)) for k, p, t in (("stdout", proc.stdout, sys.stdout.buffer), ("stderr", proc.stderr, sys.stderr.buffer))]
+              for thread in threads:
+                  thread.start()
+              for thread in threads:
+                  thread.join()
+              sys.exit(proc.wait())
+          PY
+          export PATH="$shim:$PATH"
+          out="$W99_PROFILE_DIR"
+          rc=0
+          bash tools/check.sh "proofs/$ID.lean" "$out/diagnostic-verdict.json" > "$out/driver.stdout" 2> "$out/driver.stderr" || rc=$?
+          echo "$rc" > "$out/diagnostic-exit"
+          test -s "$out/profile-command.json"
+          if [[ -s "$out/diagnostic-verdict.json" ]]; then jq -c '{verdict,reason}' "$out/diagnostic-verdict.json"; fi
+          if [[ -s "$out/chunks.jsonl" ]]; then tail -12 "$out/chunks.jsonl"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w99-profile-original-103-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
