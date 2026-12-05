@@ -1,0 +1,47 @@
+name: Check the exact remaining 12-even and 12-odd registered H4 endpoint case
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/endpoint24/selection.json']
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/endpoint24/
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/strict.cpp
+      - name: Install the pinned Lean distribution's SAT checker
+        run: |
+          set -euo pipefail
+          mkdir results
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          homebin=$(dirname "$("$HOME/.elan/bin/elan" which lean)")
+          "$homebin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          "$homebin/cadical" --version | tee results/cadical-version.txt
+          echo "$homebin" >> "$GITHUB_PATH"
+          g++ -std=c++17 -O2 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/strict.cpp' -o "$RUNNER_TEMP/strict"
+          echo "W117_REPLAY=$RUNNER_TEMP/strict" >> "$GITHUB_ENV"
+      - name: Search the original two-tail endpoint with exactly twelve reds on each parity
+        run: |
+          set -euo pipefail
+          for mode in registered parity69 experimental; do
+            python3 -I 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/endpoint24/endpoint24.py' "$PWD/results" "$mode" 1500000 | tee "results/progress-$mode.log"
+            r=$(python3 -Ic 'import json,sys; print(json.load(open(sys.argv[1]))["solver_result"])' "results/counter-24-$mode.json")
+            if [ "$r" != 0 ]; then break; fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-original-negated-endpoint-24
+          path: results
