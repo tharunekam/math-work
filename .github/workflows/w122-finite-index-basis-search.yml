@@ -1,0 +1,66 @@
+name: W122 finite-index basis search
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths:
+      - '.github/workflows/w122-finite-index-basis-search.yml'
+      - 'research/math-fleet/workers/w122/mo-511399/finite-index-search/run.py'
+permissions:
+  contents: read
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      PACKET: research/math-fleet/workers/w122/mo-511399
+    steps:
+      - name: Read the job at the triggering commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/finite-index-search
+      - name: Read the exact 381-curve rank and reduction certificates
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          ref: be79b5cf1bf71f78cb9e20ff0002e4f37efc1207
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w122/mo-511399/marked-curve-ranks
+            research/math-fleet/workers/w122/mo-511399/three-saturation
+            research/math-fleet/workers/w122/mo-511399/two-saturation
+            research/math-fleet/workers/w122/mo-511399/external-saturation
+            research/math-fleet/workers/w122/mo-511399/rational-halving
+      - name: Check the arithmetic engine and source pins
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C source rev-parse HEAD)" = be79b5cf1bf71f78cb9e20ff0002e4f37efc1207
+          test "$(git hash-object "source/$PACKET/marked-curve-ranks/rank-ledgers.zip")" = 86dd326aae314a9985dec060200a804ebad09bc8
+          curl -fsSL --retry 3 'https://deb.debian.org/debian/pool/main/p/pari/pari-gp_2.17.3-1~bpo12+1_amd64.deb' -o gp.deb
+          echo 'f8651642f4e4024bdf19943812ba7e0d92f92771c06b8058d6badf3d142b1895  gp.deb' | sha256sum -c -
+          dpkg-deb -x gp.deb pari
+          pari/usr/bin/gp --version 2>&1 | tee results/pari-version.txt
+          git -C source rev-parse HEAD > results/rank-source.txt
+          git -C job rev-parse HEAD > results/job-source.txt
+          python3 "source/$PACKET/marked-curve-ranks/verify_last_rank.py"
+      - name: Saturate, reduce and search the signed rational point pools
+        run: |
+          set -euo pipefail
+          if ! dpkg-query -W -f='${Status}' libgmp-dev 2>/dev/null | grep -q 'install ok installed'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libgmp-dev
+          fi
+          root="source/$PACKET"
+          g++ -std=c++20 -O2 -I"$root/rational-halving" -I"$root/two-saturation" "$root/external-saturation/general_indexed_ball.cpp" -lgmpxx -lgmp -o search
+          python3 "job/$PACKET/finite-index-search/run.py" "$root" results pari/usr/bin/gp search 2>&1 | tee results/search.log
+      - name: Save bases, exact witnesses and completed search radii
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w122-finite-index-search-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
