@@ -1,5 +1,9 @@
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.CharP.Two
+module
+public import FleetResearch.W104.A401119.MersenneOmittedValue
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 namespace A401119.MersenneSlopes
 open scoped BigOperators
@@ -12,26 +16,13 @@ of the multiplicative group into the field is the negative of its value sum. -/
 theorem omitted_value (hq : 2 < Fintype.card K) (s : Kˣ → K) (hs : Function.Injective s) :
     ∀ x : Kˣ, s x ≠ -∑ u : Kˣ, s u := by
   classical
-  let e : Kˣ ↪ K := ⟨s,hs⟩
-  let V := (Finset.univ : Finset Kˣ).map e
-  have hc : Vᶜ.card = 1 := by
-    rw [Finset.card_compl]
-    simp only [V, Finset.card_map, Finset.card_univ, Fintype.card_units]
+  have hsize : Fintype.card Kˣ+1=Fintype.card K := by
+    rw [Fintype.card_units]
     omega
-  obtain ⟨c, hsingle⟩ := Finset.card_eq_one.mp hc
+  have h := MersenneOmittedValue.missed_sum s hs hsize
   have ht : (∑ x : K, x) = 0 := by
     simpa only [pow_one] using FiniteField.sum_pow_lt_card_sub_one K 1 (by omega)
-  have hv : (∑ x ∈ V, x) = ∑ u : Kˣ, s u := by
-    simp [V,e]
-  have H := Finset.sum_add_sum_compl V (fun v : K => v)
-  rw [hsingle, Finset.sum_singleton, hv, ht] at H
-  have heq : c= -∑ u : Kˣ, s u := eq_neg_of_add_eq_zero_right H
-  intro u hu
-  have hmem : s u ∈ V := by exact Finset.mem_map.mpr ⟨u, Finset.mem_univ u, rfl⟩
-  have hcnot : c ∉ V := by
-    have : c∈Vᶜ := by rw [hsingle]; simp
-    exact Finset.mem_compl.mp this
-  exact hcnot (by rwa [heq, ← hu])
+  simpa only [ht,zero_sub] using h
 
 /-- The slope of the binary partial trace, in power-sum form on nonzero tags. -/
 def slope (k : ℕ) (u : Kˣ) : K := ∑ i ∈ Finset.range k, (u : K)^(2^i-1)

@@ -1,5 +1,8 @@
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Combinatorics.Colex
+module
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.Combinatorics.Colex
+
+@[expose] public section
 
 namespace A401119.MersennePrincipalMinors
 
