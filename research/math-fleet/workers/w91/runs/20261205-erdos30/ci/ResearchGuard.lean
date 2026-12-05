@@ -115,6 +115,11 @@ import ShortPublishedDrops
 import SingerElementaryInterval
 import DyadicPrimeBlocks
 import SingerShortGapPairs
+import SidonDerivativeOmission
+import SidonDerivativeHistogram
+import SidonFiberMultiplicity
+import SidonSignCorrelation
+import SidonTransversalParity
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -557,3 +562,24 @@ import SingerShortGapPairs
 #print axioms W91.SingerShortGapPairs.triangular
 #print axioms W91.SingerShortGapPairs.all_distances
 #print axioms W91.SingerShortGapPairs.complete_triangular
+#print axioms W91.SidonDerivativeOmission.derivative_sum_zero
+#print axioms W91.SidonDerivativeOmission.complement_derivative_image
+#print axioms W91.SidonDerivativeOmission.injective_derivative_of_graph
+#print axioms W91.SidonDerivativeOmission.total_zmod
+#print axioms W91.SidonDerivativeOmission.total_zmod_odd
+#print axioms W91.SidonDerivativeOmission.total_zmod_even
+#print axioms W91.SidonDerivativeOmission.omitted_half_even
+#print axioms W91.SidonDerivativeHistogram.derivative_mem_iff
+#print axioms W91.SidonDerivativeHistogram.row_count
+#print axioms W91.SidonDerivativeHistogram.pair_count
+#print axioms W91.SidonDerivativeHistogram.no_antipodal_pair
+#print axioms W91.SidonDerivativeHistogram.image_card_le_half
+#print axioms W91.SidonFiberMultiplicity.first_moment
+#print axioms W91.SidonFiberMultiplicity.second_moment
+#print axioms W91.SidonFiberMultiplicity.multiplicity_from_moments
+#print axioms W91.SidonFiberMultiplicity.exact_even_multiplicity
+#print axioms W91.SidonSignCorrelation.correlation_mod_four
+#print axioms W91.SidonSignCorrelation.order_of_self_correlation
+#print axioms W91.SidonTransversalParity.transversal_sum
+#print axioms W91.SidonTransversalParity.crossing_parity
+#print axioms W91.SidonTransversalParity.overlap_parity
