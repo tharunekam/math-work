@@ -1,0 +1,63 @@
+name: Recover missing verdicts from the two historical census recheck entries
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/w40-historical-census-recheck-archive.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, concurrent.futures as cf, datetime as dt, gzip, hashlib, io, json, os, pathlib, subprocess, time, zipfile, zlib
+          targets=[[150826,"9b3b97c4fcc45752629b16c828be3ede58ba639a","proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.lean",1796168520],[151870,"184e49c90b78368fc569b52b28ddcac125710aa6","proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H3.lean",1796043650]]
+          def fetch(route):
+              for n in range(3):
+                  p=subprocess.run(["gh","api","repos/lefttosolve2/open-math-agents/"+route],capture_output=True,timeout=75)
+                  if p.returncode==0:return p.stdout
+                  if n==2:raise RuntimeError("API fetch unavailable")
+                  time.sleep(n+1)
+          def one(t):
+              pr,head,path,when=t
+              row={"pr":pr,"head":head,"path":path,"census_time":when,"scanned":[],"gaps":[]}
+              def iso(x):return dt.datetime.fromtimestamp(x,dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+              runs=json.loads(fetch("actions/workflows/batch-check.yml/runs?per_page=100&created="+iso(when-6*3600)+".."+iso(when+5*3600)))["workflow_runs"]
+              runs.sort(key=lambda r:abs(dt.datetime.fromisoformat(r["created_at"]).timestamp()-when+1200))
+              for r in runs:
+                  if r["path"]!=".github/workflows/batch-check.yml" or r["head_branch"]!="main" or r["event"] not in ("workflow_dispatch","schedule","push") or r["repository"]["full_name"]!=r["head_repository"]["full_name"]:continue
+                  try:
+                      arts=json.loads(fetch("actions/runs/"+str(r["id"])+"/artifacts?per_page=100"))["artifacts"]
+                      shards=[a for a in arts if a["name"].startswith("bv-") and not a["expired"]]
+                      if not shards:continue
+                      count=max(int(a["name"][3:]) for a in shards)+1
+                      ns={zlib.crc32(path.encode())%count}
+                      for a in shards:
+                          if int(a["name"][3:]) not in ns:continue
+                          stamp=dt.datetime.fromisoformat(a["created_at"]).timestamp()
+                          if stamp<when-180 or stamp>when+6*3600:continue
+                          packed=fetch("actions/artifacts/"+str(a["id"])+"/zip")
+                          assert "sha256:"+hashlib.sha256(packed).hexdigest()==a["digest"]
+                          with zipfile.ZipFile(io.BytesIO(packed)) as z: lines=z.read("verdicts.jsonl").splitlines()
+                          row["scanned"].append([r["id"],a["id"],a["name"],a["created_at"]])
+                          hits=[json.loads(l) for l in lines if head.encode() in l and str(pr).encode() in l]
+                          if hits:
+                              row["records"]=hits;row["artifact"]={k:a[k] for k in ("id","name","size_in_bytes","digest","created_at","workflow_run")};row["workflow"]={k:r[k] for k in ("id","path","head_sha","created_at","event","conclusion")};return row
+                  except Exception as e:row["gaps"].append([r["id"],str(e)])
+              return row
+          with cf.ThreadPoolExecutor(max_workers=2) as pool: results=list(pool.map(one,targets))
+          raw=(json.dumps(results,sort_keys=True,ensure_ascii=True,indent=2)+"\n").encode()
+          pathlib.Path("two-upstream-census-recheck-outcomes.json").write_bytes(raw)
+          print("W40_TWO_SHA",hashlib.sha256(raw).hexdigest())
+          payload=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
+          for i in range(0,len(payload),6000):print("W40_TWO_CHUNK",i//6000,payload[i:i+6000])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: two-historical-census-recheck-verdicts
+          path: two-upstream-census-recheck-outcomes.json
