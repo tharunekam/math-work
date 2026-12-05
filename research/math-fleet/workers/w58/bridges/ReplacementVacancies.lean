@@ -88,9 +88,10 @@ theorem vacancyPart_binary (G : SimpleGraph (Cube n)) (S : Finset (Fin n)) :
 
 theorem vacancyPart_interpolates (G : SimpleGraph (Cube n)) : Interpolates (vacancyPart G) := by
   have hs : Interpolates (selector G) := by
+    intro x hx i t ht
     have h := weighted_sum_interpolates (emptyFlags G) (fun _ => (1 : ℝ))
       (fun q => ({q.2.1, q.2.2} : Finset (Fin n)))
-    simpa only [selector, one_mul] using h
+    simpa only [selector, one_mul] using h x hx i t ht
   intro x hx i t ht
   unfold vacancyPart
   rw [hs x hx i t ht]

@@ -44,7 +44,20 @@ theorem view_flip_old {n : ℕ} (v : Cube (n+2)) (i : Fin n) :
       simp [view, flip]
     · have h' : j.succ.succ ≠ i.succ.succ := fun e => h (Fin.succ_inj.mp (Fin.succ_inj.mp e))
       simp [view, flip, h, h']
-  · simp [view, flip]
+  · apply Prod.ext
+    · change Function.update v i.succ.succ (!v i.succ.succ) 0 = v 0
+      apply Function.update_of_ne
+      intro h
+      have hval := congrArg Fin.val h
+      change 0 = i.val + 1 + 1 at hval
+      omega
+    · change Function.update v i.succ.succ (!v i.succ.succ)
+          (0 : Fin (n+1)).succ = v (0 : Fin (n+1)).succ
+      apply Function.update_of_ne
+      intro h
+      have hval := congrArg Fin.val h
+      change 1 = i.val + 1 + 1 at hval
+      omega
 
 theorem view_flip_first {n : ℕ} (v : Cube (n+2)) :
     view (flip v 0) = ((view v).1, partner false (view v).2) := by
@@ -57,7 +70,13 @@ theorem view_flip_second {n : ℕ} (v : Cube (n+2)) :
     view (flip v (0 : Fin (n+1)).succ) = ((view v).1, partner true (view v).2) := by
   apply Prod.ext
   · funext j
-    simp [view, flip]
+    change Function.update v (0 : Fin (n+1)).succ
+        (!v (0 : Fin (n+1)).succ) j.succ.succ = v j.succ.succ
+    apply Function.update_of_ne
+    intro h
+    have hval := congrArg Fin.val h
+    change j.val + 1 + 1 = 1 at hval
+    omega
   · simp [view, flip, partner]
 
 def graph {n : ℕ} (H : Rail → SimpleGraph (Cube n)) (color : Cube n → Bool) :
@@ -95,18 +114,21 @@ private theorem degree_comap_equiv {α β : Type*} [Fintype α] [Fintype β]
     rw [mem_map, mem_neighborFinset]
     constructor
     · rintro ⟨u, hu, rfl⟩
-      exact mem_neighborFinset.mp hu
+      exact (mem_neighborFinset (H.comap e) v u).mp hu
     · intro h
-      refine ⟨e.symm w, mem_neighborFinset.mpr ?_, e.apply_symm_apply w⟩
+      refine ⟨e.symm w, (mem_neighborFinset (H.comap e) v (e.symm w)).mpr ?_,
+        e.apply_symm_apply w⟩
       change H.Adj (e v) (e (e.symm w))
       simpa only [e.apply_symm_apply] using h
   rw [← card_neighborFinset_eq_degree, ← card_neighborFinset_eq_degree, ← hsets, card_map]
 
 theorem graph_degree {n : ℕ} (H : Rail → SimpleGraph (Cube n)) (color : Cube n → Bool)
     (v : Cube (n+2)) : (graph H color).degree v = (H (view v).2).degree (view v).1 + 1 := by
-  unfold graph
-  rw [degree_comap_equiv]
-  exact PairPadding.graph_degree H color _ _
+  calc
+    (graph H color).degree v = (PairPadding.graph H color).degree ((rails n) v) :=
+      degree_comap_equiv (rails n) (PairPadding.graph H color) v
+    _ = (H (view v).2).degree (view v).1 + 1 :=
+      PairPadding.graph_degree H color _ _
 
 def parity {n : ℕ} (v : Cube n) : Bool :=
   decide ((∑ i, (v i).toNat) % 2 = 1)
