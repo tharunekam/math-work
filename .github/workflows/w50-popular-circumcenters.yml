@@ -1,0 +1,95 @@
+name: Verify the unconditional rare-distance bound from popular circumcenters
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-popular-circumcenters.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_popular_circumcenters.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_popular_circumcenters.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PopularCenterBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PopularCircumcenters.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircumcenterConcentration.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircumcenterReceipt.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-popular-circumcenters
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/seven
+            research/math-fleet/workers/w50/runs/20261204-erdos132/eight
+            research/math-fleet/workers/w50/runs/20261204-erdos132/six
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Double-count degrees on the exact planar ground set and reimport the unconditional theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p results formal/OMAStatements
+          for source in evidence upstream formal; do git -C "$source" rev-parse HEAD; done | tee results/commits.txt
+          sha256sum upstream/statements/erdos-132.lean | tee results/canonical-sha256.txt
+          node "$packet/checks/replay_popular_circumcenters.mjs" | tee results/exhaustive-complete-graph-colourings.json
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean --version | tee ../results/lean-version.txt
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          python "$packet/checks/check_popular_circumcenters.py" "$packet" ../results | tee ../results/full-kernel.log
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-popular-circumcenters-kernel
+          path: results/
