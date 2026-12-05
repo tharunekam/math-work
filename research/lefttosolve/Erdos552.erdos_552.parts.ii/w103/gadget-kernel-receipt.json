@@ -1,0 +1,29 @@
+{
+  "kind": "Standalone proof checks of half-edge gadget projection and restored reachability/odd counts",
+  "cwd": "next-factor",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "modules": [
+    {
+      "command": [
+        "../checker-runtime/lean/bin/lean",
+        "GadgetMatching.lean"
+      ],
+      "source_sha256": "b9db2955d46b3a847d976c1201bf3ce6886829b086cacee998ceea776cae9394",
+      "exit_code": 0,
+      "stdout": "'Ramsey552.GadgetMatching.oppositeSelected' depends on axioms: [propext]\n'Ramsey552.GadgetMatching.extractedDegree' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "../checker-runtime/lean/bin/lean",
+        "RestoreComponent.lean"
+      ],
+      "source_sha256": "382b9c9d5f5da87504a89dfd5c313109382ffe9071bcba592f8236b2ad0331b8",
+      "exit_code": 0,
+      "stdout": "'Ramsey552.RestoreComponent.restoredReachability' does not depend on any axioms\n'Ramsey552.RestoreComponent.deficiencyMonotone' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "This does not establish the Mathlib f-factor or Ramsey theorem."
+}
