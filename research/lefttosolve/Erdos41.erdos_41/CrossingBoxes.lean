@@ -7,7 +7,7 @@ namespace Erdos41.CrossingBoxes
 
 /-- Tag a list of fibers with their indices. Distinct tags preserve
 disjointness of the component lists. -/
-def family {α β : Type} (xs : List α) (ys : α → List β) : List (α × β) :=
+noncomputable def family {α β : Type} (xs : List α) (ys : α → List β) : List (α × β) :=
   xs.flatMap (fun x => (ys x).map (fun y => (x,y)))
 
 theorem mem_family {α β : Type} {xs : List α} {ys : α → List β} {x : α} {y : β} :
@@ -28,7 +28,8 @@ theorem distinct_family {α β : Type} {xs : List α} {ys : α → List β}
   · intro x mem
     apply List.pairwise_map.mpr
     apply List.Pairwise.imp_of_mem _ (hy x mem)
-    exact fun a b _ _ ne eq => ne (congrArg Prod.snd eq)
+    intro a b _ _ ne eq
+    exact ne (congrArg Prod.snd eq)
   · apply List.Pairwise.imp_of_mem _ hx
     intro x y _ _ ne a ha b hb same
     obtain ⟨c,_,rfl⟩ := List.mem_map.mp ha
@@ -47,7 +48,7 @@ theorem length_family {α β : Type} (xs : List α) (ys : α → List β) (n : N
 abbrev Triple := Nat × (Nat × Nat)
 abbrev Ticket := Nat × Triple
 
-def box (m r : Nat) : List Triple :=
+noncomputable def box (m r : Nat) : List Triple :=
   family (List.range m) (fun _ => family (List.range m) (fun _ => List.range r))
 
 theorem mem_box {m r a b s : Nat} : (a,b,s)∈box m r ↔ a<m ∧ b<m ∧ s<r := by
@@ -63,7 +64,7 @@ theorem length_box (m r : Nat) : (box m r).length=m*m*r := by
   simpa only [box,List.length_range,Nat.mul_assoc] using
     length_family (List.range m) (fun _ => family (List.range m) (fun _ => List.range r)) (m*r) (fun _ _ => inside)
 
-def catalog (L : Nat) (m r : Nat → Nat) : List Ticket :=
+noncomputable def catalog (L : Nat) (m r : Nat → Nat) : List Ticket :=
   family (List.range L) (fun j => box (m j) (r j))
 
 theorem mem_catalog {L j a b s : Nat} {m r : Nat → Nat} :

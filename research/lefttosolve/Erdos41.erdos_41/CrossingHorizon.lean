@@ -1,5 +1,6 @@
 module
 prelude
+public import Init
 public import CrossingBoxes
 public import Init.Grind
 
@@ -12,7 +13,7 @@ def Gaps (f : Nat → Nat) (G : Nat) : Prop := ∀i,f (i+1)≤f i+G*(i+1)^2
 
 theorem mono {f : Nat → Nat} (inc : Increasing f) {i j : Nat} (le : i≤j) : f i≤f j := by
   by_cases eq : i=j
-  · rw [eq]
+  · subst j; exact Nat.le_refl _
   · exact Nat.le_of_lt (inc i j (by omega))
 
 theorem injective {f : Nat → Nat} (inc : Increasing f) {i j : Nat} : f i=f j ↔ i=j := by
@@ -76,7 +77,7 @@ theorem span {f : Nat → Nat} {G : Nat} (gap : Gaps f G) (a n T : Nat) (top : a
     have old := ih (by omega)
     have one := gap (a+n)
     have cost := Nat.mul_le_mul_left G (Nat.pow_le_pow_left (show a+n+1≤T by omega) 2)
-    rw [Nat.succ_mul]
+    rw [Nat.succ_mul,←Nat.add_assoc a n 1]
     omega
 
 theorem horizon (f : Nat → Nat) (G : Nat) (inc : Increasing f)
