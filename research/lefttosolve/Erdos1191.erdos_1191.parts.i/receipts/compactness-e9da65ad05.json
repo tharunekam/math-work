@@ -1,0 +1,77 @@
+{
+  "source_commit": "e9da65ad054714e086f149e06e309e875c8ac147",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47470537947",
+  "job_id": 145517783015,
+  "job_conclusion": "failure",
+  "scope": "Both compactness modules passed. The full run flagged a missing module docstring in W69UniformCap and a tactic failure in W69Rectangle; subsequent source corrections are under separate verification.",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "W69Compact.lean": {
+      "sha256": "a85875525df948743ed0e8da721a88ba9d5c4ad27b2563305312388ecf388653",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean -o \"$1\" \"$2\"",
+          "check",
+          "W69Objects/W69Compact.olean",
+          "W69Compact.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean W69Audit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Compact.exists_sequence_iff_all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W69Compact.no_sequence_iff_finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "passed": true
+    },
+    "W69Certificates.lean": {
+      "sha256": "0a1607a62d3d2cb74c078a51386fd92b3e6ed63e21efec718f484aac99474fe2",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean -o \"$1\" \"$2\"",
+          "check",
+          "W69Objects/W69Certificates.olean",
+          "W69Certificates.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean W69Audit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Certificates.root_iff_finite_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "passed": true
+    }
+  }
+}
