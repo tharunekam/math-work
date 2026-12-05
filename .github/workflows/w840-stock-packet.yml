@@ -1,0 +1,161 @@
+name: W840 exact three-file packet verification
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths:
+      - 'research/math-fleet/workers/w840/packet/index.json'
+permissions:
+  contents: read
+concurrency:
+  group: w840-packet-three-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1
+          - Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H1
+          - Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H2
+    name: Check ${{ matrix.target }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 145
+    env:
+      TARGET: ${{ matrix.target }}
+      CANONICAL: 02f4dd58bdab95aa79e2b9f306a5c000e8f84775
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w840/packet/
+            /research/math-fleet/workers/w840/ancestry.tsv
+      - name: Obtain the canonical checker, catalogue and R2.H1 ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the canonical case reduction and check the selected file
+        run: |
+          set -euo pipefail
+          mkdir -p result canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          case "$TARGET" in *.R1) file="reductions/$TARGET.lean";; *) file="proofs/$TARGET.lean";; esac
+          printf 'FILE=%s\n' "$file" >> "$GITHUB_ENV"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test -z "$(git -C canonical ls-tree HEAD -- "$file")"
+          test "$(find canonical/reductions -type f -name '*.lean' | wc -l)" = 7
+          while IFS=$'\t' read -r expected ancestor; do
+            test "$(git -C canonical rev-parse "HEAD:$ancestor")" = "$expected"
+          done < evidence/research/math-fleet/workers/w840/ancestry.tsv
+          reducer="reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.lean"
+          git -C evidence show "$GITHUB_SHA:research/math-fleet/workers/w840/packet/$reducer" > "canonical/$reducer"
+          cmp "canonical/$reducer" "evidence/research/math-fleet/workers/w840/packet/$reducer"
+          git -C evidence show "$GITHUB_SHA:research/math-fleet/workers/w840/packet/$file" > "canonical/$file"
+          cmp "evidence/research/math-fleet/workers/w840/packet/$file" "canonical/$file"
+          printf '%s  %s\n' 28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf canonical/tools/check.sh | sha256sum -c -
+          source_hash=$(jq -er --arg file "$file" '.sources[$file].sha256' evidence/research/math-fleet/workers/w840/packet/index.json)
+          echo "$source_hash  canonical/$file" | sha256sum -c -
+          cp "canonical/$file" result/submission.lean
+          git -C evidence rev-parse "$GITHUB_SHA:research/math-fleet/workers/w840/packet/$file" > result/source.blob
+          (cd canonical && sha256sum tools/check.sh tools/lint.py data/catalog.json reductions/*.lean) > result/canonical-inputs.sha256
+          git -C canonical ls-tree HEAD -- $(find canonical/reductions -name '*.lean' -printf 'reductions/%f\n' | sort) > result/ancestor-blobs.txt
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json > result/package-pins.tsv
+          sha256sum "canonical/$file" | tee result/proof.sha256
+          printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          rc=0
+          (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >result/lint.txt 2>result/lint.stderr || rc=$?
+          cat result/lint.txt result/lint.stderr
+          printf '%s\n' "$rc" > result/lint.exit
+          test "$rc" = 0
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the proof against the canonical theorem in isolation
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          base="$RUNNER_TEMP/w840-rootfs"
+          out="$RUNNER_TEMP/w840-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w840-lts-rootfs:local >/dev/null
+          printf '%s\n' "bash /repo/tools/check.sh $FILE /out/verdict.json" >result/command.txt
+          rc=0
+          timeout -k 20 6800 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w840-lts-rootfs:local bash /repo/tools/check.sh "$FILE" /out/verdict.json \
+            >result/checker.log 2>&1 || rc=$?
+          cat result/checker.log
+          printf '%s\n' "$rc" > result/checker.exit
+          cp -a "$out/." result/
+          test "$rc" = 0
+          jq -e --arg file "$FILE" '.file == $file and .verdict == "accepted" and ((.log // "") | test("warning:"; "i") | not)' result/verdict.json
+          cmp "canonical/$FILE" result/submission.lean
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w840-packet-${{ matrix.target }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
