@@ -42,7 +42,7 @@ jobs:
           read("research/agent-claims-host-w70/request.json",os.environ["REQUEST_COMMIT"],"request.json")
           request=json.loads(pathlib.Path("request.json").read_bytes())
           assert request["run_id"]==run and request["track"]=="lefttosolve" and request["task"]=="oeis-a214294"
-          assert request["op"] == "claim" and "generation" not in request
+          assert request["op"] == "release" and request["generation"] == 4
           if request["op"] in ("heartbeat", "release"):
               cp=request["checkpoint"]
               read(cp["path"],cp["commit"],"checkpoint.txt")
@@ -66,13 +66,13 @@ jobs:
               b=read(legacy_path,legacy,"legacy.json")
               before=json.loads((root/"ops.json").read_bytes())
               old=before["tasks"][key]
-              if old["generation"] != 3 or old["run_id"] != "w55-20261205t0009z":
+              if old["generation"] != 4 or old["run_id"] != run:
                   print("Predecessor changed; no mutation"); break
               if request["op"]=="release" and old["generation"]==request["generation"] and old["run_id"]==run and old["expires_at"] is None and old["checkpoint"]==request["checkpoint"]:
                   print("Already released at exact requested checkpoint; no write")
                   break
               now=dt.datetime.now(dt.UTC)
-              if not dt.datetime.fromisoformat('2026-12-05T02:30:00+00:00') <= now <= dt.datetime.fromisoformat('2026-12-05T02:55:00+00:00'):
+              if not dt.datetime.fromisoformat('2026-12-05T02:30:00+00:00') <= now <= dt.datetime.fromisoformat('2026-12-05T03:10:00+00:00'):
                   raise SystemExit('Request freshness window elapsed; no mutation')
               worker=json.loads((root/"legacy.json").read_bytes())["workers"].get("w70",{}).get("lease")
               if worker and worker.get("expires_at") and dt.datetime.fromisoformat(worker["expires_at"])>now:
