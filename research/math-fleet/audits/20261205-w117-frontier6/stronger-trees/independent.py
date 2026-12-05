@@ -3,10 +3,14 @@ import gzip,hashlib,json,re,struct,sys
 from pathlib import Path
 D=Path(__file__).resolve().parent;R=D.parent
 sha=lambda b:hashlib.sha256(b).hexdigest()
-for data in sys.argv[1:]:
+args=sys.argv[1:]
+formula=R/'input/inputs/formula.cnf'
+if args[:1]==['--formula']:
+ formula=Path(args[1]);args=args[2:]
+for data in args:
  p=Path(data);s=p.read_text();d=p.parent;receipt=json.loads((d/'receipt.json').read_bytes());raw=gzip.decompress((d/'proof.ptree.gz').read_bytes())
  assert sha(raw)==receipt['proof_raw_sha256'] and not re.search(r'\b(sorry|admit|axiom|native_decide)\b',s)
- cnf=(R/'input/inputs/formula.cnf').read_bytes();assert sha(cnf)=='0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729'
+ cnf=formula.read_bytes();assert sha(cnf)=='0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729'
  rows=[tuple(map(int,l.split()[:-1])) for l in cnf.splitlines()[1:]];codes=[]
  for span,offset in [(2,0),(16,38642)]:
   for delta in range(1,277//span+1):
