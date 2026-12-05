@@ -81,7 +81,7 @@ jobs:
           git -C ../evidence rev-parse HEAD > ../receipts/research-commit.txt
           git rev-parse HEAD > ../receipts/formal-conjectures-commit.txt
           lean --version > ../receipts/lean-version.txt
-          for name in TOne Endpoint InverseGrowth TTwo Classes UniformityLift RamseyCrossing TripleCriterion FourStep LargeUniformity Classification; do
+          for name in TOne Endpoint InverseGrowth TTwo Classes UniformityLift RamseyCrossing TripleCriterion FourStep LargeUniformity Classification DeltaBound; do
             cp "$directory/$name.lean" "$name.lean"
             sha256sum "$name.lean" | tee "../receipts/$name.sha256"
             echo "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/$name.olean $name.lean" > "../receipts/$name.command"
