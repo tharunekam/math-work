@@ -3,7 +3,7 @@ import UpperSpill
 set_option maxHeartbeats 150000
 
 /-! Small physical band core, independent of the nine/eleven/sixteen-stage
-history assembly. Explicit witness arguments avoid expensive definal unfolding. -/
+history assembly. Explicit witness arguments avoid expensive definitional unfolding. -/
 namespace CapDP.UpperChart
 open OMA.S_oeis_a214294 Packing33Pilot
 open CapDP.GeometryTransfer CapDP.PhysicalProjection CapDP.InterfaceProjection
@@ -16,7 +16,7 @@ theorem upper_mono (F : Family) {lo hi : Nat} (le : lo≤hi) : upperCovered F lo
   exact (upper_witness F hi p).mpr ⟨i,j,a,b,Nat.lt_of_lt_of_le irow le,jcol,ha,hb,chosen,cell⟩
 
 theorem band_witness {F : Family} (valid : IsPacking 33 F) (lo hi : Nat) (p : Cell) :
-    p∈bandCover F lo hi ↔ ∃ i j a b : Nat, lo≤i ∧ i<hi ∧ j<31 ∧ a≤1 ∧ b≤1 ∧
+    p∈bandCover F lo hi ↔ ∃ i j a b : Nat, Nat.le lo i ∧ Nat.lt i hi ∧ Nat.lt j 31 ∧ Nat.le a 1 ∧ Nat.le b 1 ∧
       vCells i j a b∈F ∧ p∈vCells i j a b := by
   change p∈upperCovered F hi \ upperCovered F lo ↔ _
   constructor
