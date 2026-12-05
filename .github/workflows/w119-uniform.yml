@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w119]
     paths:
       - research/math-fleet/workers/w119/a093811-tail/UniformBound.lean
+      - research/math-fleet/workers/w119/a093811-tail/ResidualByCard.lean
       - .github/workflows/w119-uniform.yml
 permissions:
   contents: read
@@ -65,12 +66,14 @@ jobs:
           supplement="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail/UniformBound.lean"
           results="$GITHUB_WORKSPACE/results"
           echo "adbf2c2493541e210de2984f0b17cabbcb0bb6f2344def677df8a73b7cb4ba26  $accepted" | sha256sum -c
-          sha256sum "$supplement" | tee "$results/supplement.sha256"
+          residual="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail/ResidualByCard.lean"
+          sha256sum "$supplement" "$residual" | tee "$results/supplement.sha256"
           cd formal
-          { echo 'import Mathlib'; sed -n '2,/^theorem OMA.solution/{/^theorem OMA.solution/!p;}' "$accepted"; cat "$supplement"; } > UniformCheck.lean
+          { echo 'import Mathlib'; sed -n '2,/^theorem OMA.solution/{/^theorem OMA.solution/!p;}' "$accepted"; cat "$supplement" "$residual"; } > UniformCheck.lean
           sha256sum UniformCheck.lean | tee "$results/combined.sha256"
           lake env lean UniformCheck.lean | tee "$results/kernel.log"
-          grep -F 'uniform_large' "$results/kernel.log"
+          grep -F 'uniform_earlier' "$results/kernel.log"
+          grep -F 'residualByDivisorCount' "$results/kernel.log"
       - name: Preserve the source hashes and kernel diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
