@@ -1,0 +1,34 @@
+name: W102 bare third points on direction 1446
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/point-sum-1446/requests/residual-sums.json'
+permissions:
+  contents: write
+jobs:
+  classify:
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[w102-bare-sums] ')
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+      max-parallel: 4
+    concurrency:
+      group: w102-bare-323-1446-lane-${{ matrix.lane }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - name: Classify third points and check surviving signed defect tables
+        env:
+          LANE: ${{ matrix.lane }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/point-sum-1446/hosted.py --lane "$LANE"
