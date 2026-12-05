@@ -1,0 +1,7 @@
+# Published exclusions beyond low binary weight
+
+For a fixed positive odd representative d, results of Aubry, Herbaut and Voloch give an infinite set of d for which the power over GF(2^n) eventually reaches the largest derivative fiber possible, of size d−1. The difference increment can always be normalized to one by the monomial identity D_h(x)=h^d D_1(x/h). Their results apply to all polynomials of each stated degree.
+
+Specifically, Corollary 5.4 of *Maximal differential uniformity polynomials* includes d=2ℓ^(2j+1)+1 for j≥1 and primes ℓ in an explicit list including 3, 11, 19 and 23. The differential uniformity is then d−1 for every sufficiently large n, with the threshold depending on d. Taking ℓ=3 and j=1 gives d=55, of binary weight five. More broadly their Theorem 5.3 applies to d≡7 modulo 8 satisfying the roots-of-unity test of Proposition 3.11, and Theorem 5.5(i) applies for sufficiently large even n to d≡3 modulo 8 that pass that test and are greater than seven. [Paper, Proposition 3.11 and Section 5](https://arxiv.org/pdf/1708.01940)
+
+For every fixed such d>5, once n is large enough, the entire Frobenius orbit is excluded from A401119. When d is an invertible exponent the same conclusion holds for the orbit of its compositional inverse. Any degree-n residue agreeing with a certified degree-r exclusion on a subfield, r dividing n, is likewise excluded. These tests can certify exponents of arbitrary ambient weight. The dependence of the threshold on d leaves the full field-dependent classification open.
