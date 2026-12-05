@@ -1,0 +1,18 @@
+name: W122 original-planner digest
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths: [research/math-fleet/workers/w122/proposal-host/request.json]
+permissions:
+  contents: read
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read-only original planner
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python research/math-fleet/workers/w122/proposal-host/driver.py
