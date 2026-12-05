@@ -40,7 +40,7 @@ def cheaper {C : Type*} (left right : C → ℕ) (c : C) : Bool :=
 theorem local_cost {C : Type*} (left right : C → ℕ) (c : C) :
     (if cheaper left right c then left c else right c) = min (left c) (right c) := by
   by_cases h : left c ≤ right c
-  · simp [cheaper, h, min_eq_left h]
+  · simp [cheaper, h]
   · have h' : right c ≤ left c := by omega
     simp [cheaper, h, min_eq_right h']
 
@@ -48,7 +48,7 @@ theorem local_cost {C : Type*} (left right : C → ℕ) (c : C) :
     both the total cost and the local imbalance without rounding. -/
 theorem twice_cost_add_imbalance {C : Type*} (blocks : Finset C) (left right : C → ℕ) :
     2 * (∑ c ∈ blocks, if cheaper left right c then left c else right c) +
-        (∑ c ∈ blocks, max (left c) (right c) - min (left c) (right c)) =
+        (∑ c ∈ blocks, (max (left c) (right c) - min (left c) (right c))) =
         ∑ c ∈ blocks, (left c + right c) := by
   rw [Finset.mul_sum, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
