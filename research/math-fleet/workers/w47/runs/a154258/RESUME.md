@@ -231,3 +231,7 @@ Immediate research priorities are to find a prime-cover obstruction or a concret
 ## Four-spoke wheel and complementary supports
 
 See [four-spoke/FOUR-SPOKE.md](four-spoke/FOUR-SPOKE.md) and [fixed exact certificates](four-spoke/fixed_cert.log). Complete squarefree components of four distinct spoke primes are excluded if the least is >=199, or the second >=2^13, or the third >=2^46, or the fourth >=2^700000. Five- and six-vertex large-component bounds and a general lacunary extension are included. Two independent rank enumerations agree and all fixed exact certificates passed. No root proof, no Lean verdict yet. Existing submissions remain with their owners.
+
+## Small four-spoke refinement
+
+[SMALL-TWO-BASE.md](four-spoke/SMALL-TWO-BASE.md) and exact replay `small_two_base_cert.py` exclude ten additional small four-spoke tuples by splitting period 2D from 6D and summing conditioned bounds over two index bases. One exceptional small component can coexist with fixed-base-escapable components. Multiple exceptional components may conflict in base and are not claimed. All ten plain union bounds failed; conditional exact bounds pass. No root or Lean verdict.
