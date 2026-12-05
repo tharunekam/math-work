@@ -60,7 +60,7 @@ jobs:
           printf '%s  %s\n' 69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6 stage/Support.lean | sha256sum --check
           cp "evidence/$RESEARCH/checkpoints/conference/ConferenceBound.lean" stage/
           cp "evidence/$RESEARCH/RamseyCertificate.Checkpoint1.lean" stage/RamseyCertificate.lean
-          for module in AsymmetricAlgebra AsymmetricRamsey RamseyDegreeWindow WagnerRamsey RamseyTableCertificate RamseyTableBounds RamseyHandshakeCertificate RamseyHandshakeBounds RamseySqrtAlgebra RamseySqrtBound RamseySqrtResidual RamseySqrtParity; do
+          for module in AsymmetricAlgebra AsymmetricRamsey RamseyDegreeWindow WagnerRamsey RamseyTableCertificate RamseyTableBounds RamseyHandshakeCertificate RamseyHandshakeBounds RamseySqrtAlgebra RamseySqrtBound RamseySqrtResidual RamseySqrtParity RamseySqrtTransfer RamseyResidualGraph; do
             cp "evidence/$RESEARCH/checkpoints/asymmetric/$module.lean" stage/
           done
           sha256sum stage/*.lean > results/source.sha256
@@ -86,12 +86,12 @@ jobs:
             -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-ramsey-out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
             -e LEAN_PATH="/out:$lean_path" -w "$PWD/formal" w16-ramsey-rootfs:local \
-            bash -c 'set +e; for mod in AsymmetricAlgebra Support ConferenceBound AsymmetricRamsey RamseyCertificate RamseyDegreeWindow WagnerRamsey RamseyTableCertificate RamseyTableBounds RamseyHandshakeCertificate RamseyHandshakeBounds RamseySqrtAlgebra RamseySqrtBound RamseySqrtResidual RamseySqrtParity; do
+            bash -c 'set +e; for mod in AsymmetricAlgebra Support ConferenceBound AsymmetricRamsey RamseyCertificate RamseyDegreeWindow WagnerRamsey RamseyTableCertificate RamseyTableBounds RamseyHandshakeCertificate RamseyHandshakeBounds RamseySqrtAlgebra RamseySqrtBound RamseySqrtResidual RamseySqrtParity RamseySqrtTransfer RamseyResidualGraph; do
               lean -j1 -DwarningAsError=true --json --root=/src -o "/out/$mod.olean" "/src/$mod.lean" > "/out/$mod.log" 2>&1
               code=$?; printf "%s\n" "$code" > "/out/$mod.exit"
             done' > results/compile-console.log 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/runner.exit
-          for mod in AsymmetricAlgebra Support ConferenceBound AsymmetricRamsey RamseyCertificate RamseyDegreeWindow WagnerRamsey RamseyTableCertificate RamseyTableBounds RamseyHandshakeCertificate RamseyHandshakeBounds RamseySqrtAlgebra RamseySqrtBound RamseySqrtResidual RamseySqrtParity; do
+          for mod in AsymmetricAlgebra Support ConferenceBound AsymmetricRamsey RamseyCertificate RamseyDegreeWindow WagnerRamsey RamseyTableCertificate RamseyTableBounds RamseyHandshakeCertificate RamseyHandshakeBounds RamseySqrtAlgebra RamseySqrtBound RamseySqrtResidual RamseySqrtParity RamseySqrtTransfer RamseyResidualGraph; do
             cp "$RUNNER_TEMP/w16-ramsey-out/$mod.log" "$RUNNER_TEMP/w16-ramsey-out/$mod.exit" results/ || true
           done
           python3 - <<'PY'
@@ -99,7 +99,7 @@ jobs:
           out=pathlib.Path('results')
           allowed={'propext','Classical.choice','Quot.sound'}
           result={'kind':'development_helper_check','parent_complete':False,'official_checker_run':False,'modules':{}}
-          for mod,count in [('Support', None), ('ConferenceBound', 4), ('AsymmetricAlgebra', 4), ('AsymmetricRamsey', 4), ('RamseyCertificate', 4), ('RamseyDegreeWindow', 6), ('WagnerRamsey', 2), ('RamseyTableCertificate', 5), ('RamseyTableBounds', 64), ('RamseyHandshakeCertificate', 7), ('RamseyHandshakeBounds', 64), ('RamseySqrtAlgebra', 4), ('RamseySqrtBound', 3), ('RamseySqrtResidual', 2), ('RamseySqrtParity', 4)]:
+          for mod,count in [('Support', None), ('ConferenceBound', 4), ('AsymmetricAlgebra', 4), ('AsymmetricRamsey', 4), ('RamseyCertificate', 4), ('RamseyDegreeWindow', 6), ('WagnerRamsey', 2), ('RamseyTableCertificate', 5), ('RamseyTableBounds', 64), ('RamseyHandshakeCertificate', 7), ('RamseyHandshakeBounds', 64), ('RamseySqrtAlgebra', 4), ('RamseySqrtBound', 3), ('RamseySqrtResidual', 2), ('RamseySqrtParity', 4), ('RamseySqrtTransfer', 3), ('RamseyResidualGraph', 1)]:
               src=pathlib.Path('stage',mod+'.lean')
               log=out/(mod+'.log')
               code=out/(mod+'.exit')
