@@ -37,3 +37,17 @@ $$
 With $h_1=1$ and $h_2=\cdots=h_9=\infty$, exact rational arithmetic gives $497015743244033/522391480934400<1$. Replacing finite exponents by these larger sums bounds every finite least common multiple in the stated family. For $h_1=2$ and the other caps equal to one, the corresponding fraction is $222440089/227082240$, leaving at least 41,779,359 of 2,043,740,160 surviving digit tuples uncovered.
 
 Run `python3 period_crosscheck.py` for the nine finite integer-cell computations and `python3 period_geometric_tail.py` for the geometric calculation and its comparison with all nine finite results. These are exact Python computations and a counting argument. The unrestricted odd covering problem includes arbitrary prime ranks and higher powers of the smallest prime.
+
+## Joint count for two stars
+
+A second estimate counts together the pair $3\cdot5$ and the fourteen other pairs incident with 3 or 5. Rename their two distinguished digits for the pair $3\cdot5$ to $(0,0)$. Each of the seven remaining hub states $(a,b)$ specifies one surviving ternary digit and one surviving quinary digit. For a leaf $j$ with $d_j$ available digits, write $u_j,v_j$ for the respective hub colors on its two incident pairs. In state $(a,b)$, at least
+
+$$
+d_j-\mathbf1_{a=u_j}-\mathbf1_{b=v_j}
+$$
+
+leaf values miss both incident pairs. The seven leaf choices are independent in a fixed hub state. Multiply the seven factors, then sum over the seven hub states. Minimizing this integer over the colors $(u_j,v_j)$ gives a lower bound for the missed cells of the two stars. The three nonzero quinary colors may be renamed in order of first appearance. Processing all twenty-one remaining pairs in the previous order gives the improved pair-union bound $37067813/68124672$.
+
+The geometric tail is unchanged by this regrouping of the first thirty-six cylinders. For the exponent caps $(2,1,1,1,1,\infty,\infty,\infty,\infty)$, the resulting upper bound is $32677796241439/32832685670400<1$. Thus the smallest prime may occur twice, the next four primes may occur once, and the four largest primes may occur to arbitrarily high powers. Prime ranks transfer as above.
+
+Reordering the pairs alone cannot handle nine unrestricted exponents with this tail estimate. Even if their initial union cost were zero, the tail charge would still be $248191801422071/244871006688000>1$. Run `python3 period_two_stars.py` to reproduce the joint count, the new exponent case, and this limit of the estimate.
