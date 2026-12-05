@@ -137,6 +137,22 @@ def main():
         "stdout_sha256": digest((results/"checker.stdout").read_bytes()), "stderr_sha256": digest((results/"checker.stderr").read_bytes()),
     }
     save(results/"official-receipt.json", meta)
+    if rc and v and v.get("reason") == "does not compile":
+        # The canonical verdict intentionally keeps only the last 6,000 log characters.
+        # Capture primary errors from the same already-built project, after preserving the real verdict.
+        diag_source = formal / "W114RejectedDiagnostic.lean"
+        diag_source.write_bytes(data)
+        cmd = ["lake", "env", "lean", "--json", "-DmaxErrors=10", str(diag_source)]
+        began = time.monotonic()
+        out_path, err_path = results/"diagnostic.jsonl", results/"diagnostic.stderr"
+        with out_path.open("wb") as out, err_path.open("wb") as err:
+            diag = subprocess.run(["timeout", "--kill-after=5", "120", *cmd], cwd=formal,
+                                  stdout=out, stderr=err, check=False)
+        save(results/"diagnostic-receipt.json", {
+            "official_verdict": False, "command":cmd, "timeout_s":120, "exit":diag.returncode,
+            "source_sha256":digest(data), "cwd":str(formal), "elapsed_s":round(time.monotonic()-began,3),
+            "stdout_sha256":digest(out_path.read_bytes()), "stderr_sha256":digest(err_path.read_bytes()),
+        })
     print(json.dumps({"exit_code": rc, "verdict": v and v.get("verdict"), "reason": v and v.get("reason")}, ensure_ascii=False))
     return 0 if clean else 1
 
