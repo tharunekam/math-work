@@ -5,8 +5,7 @@ import Mathlib.Tactic.NormNum
 namespace W91.SingerLagExact
 
 /-- The two transport envelopes at the endpoints of the common deficit budget. -/
-def transport (far : Bool) (δ c : ℚ) (j : ℕ) : ℚ :=
-  let H : ℚ := 1/20000000
+def transportAt (H : ℚ) (far : Bool) (δ c : ℚ) (j : ℕ) : ℚ :=
   let e := δ+H
   let b := (j:ℚ)+1/2-c
   if j=1 then 2*e else
@@ -16,13 +15,17 @@ def transport (far : Bool) (δ c : ℚ) (j : ℕ) : ℚ :=
         c*s/(s/2-H)+b*s/(s/2-c-H))).sum)
     else 2*e*(1+b*(1/(c-1/2-e)-1))
 
+def transport : Bool → ℚ → ℚ → ℕ → ℚ := transportAt (1/20000000)
+
 private def weighted (f : ℕ → ℚ) : List ℚ → ℕ → ℚ
   | [], _ => 0
   | x::xs, j => x*f j + weighted f xs (j+1)
 
-def totalError (δ c : ℚ) (upper : List ℚ) : ℚ :=
-  max (weighted (transport false δ c) upper 1)
-      (weighted (transport true δ c) upper 1)
+def totalErrorAt (H δ c : ℚ) (upper : List ℚ) : ℚ :=
+  max (weighted (transportAt H false δ c) upper 1)
+      (weighted (transportAt H true δ c) upper 1)
+
+def totalError : ℚ → ℚ → List ℚ → ℚ := totalErrorAt (1/20000000)
 
 def tenMagnitudes : List ℚ :=
   [69759/100,59847/100,1911/4,8773/25,23337/100,6823/50,3267/50,557/25,4]
@@ -53,6 +56,14 @@ set_option maxHeartbeats 1600000 in
 theorem ten_upper_negative :
     (446:ℚ) - 2*(427+378+312+238+165+102+53+20+4)*(433/250)/(176/21) +
         2*(176/21)*totalError (1/10000) (7/12) tenMagnitudes < -6 := by
+  decide
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1600000 in
+/-- The larger cell width covers mean lattice spacing at least 250,000. -/
+theorem ten_effective_upper_negative :
+    (446:ℚ) - 2*(427+378+312+238+165+102+53+20+4)*(433/250)/(176/21) +
+        2*(176/21)*totalErrorAt (1/500000) (1/10000) (7/12) tenMagnitudes < -(12129/10000) := by
   decide
 
 end W91.SingerLagExact

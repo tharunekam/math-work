@@ -8,6 +8,7 @@ import SingerLagDeficit
 import UniformSpacingBridge
 import CyclicSpacingDefect
 import SingerCyclicLags
+import SingerSmoothedLags
 import EisensteinGapConstruction
 import EisensteinUnboundedDefect
 import SingerLagGram
@@ -403,3 +404,13 @@ import CyclicBoundary
 #print axioms W91.SingerCyclicLags.normalized_mean
 #print axioms W91.SingerCyclicLags.nine_lag_facts
 #print axioms W91.SingerCyclicLags.nine_lags_of_finset
+#print axioms W91.SingerSmoothedLags.disjoint_cells
+#print axioms W91.SingerSmoothedLags.density_le_height
+#print axioms W91.SingerSmoothedLags.density_nonneg
+#print axioms W91.SingerSmoothedLags.density_integrable
+#print axioms W91.SingerSmoothedLags.mass
+#print axioms W91.SingerSmoothedLags.first_moment
+#print axioms W91.SingerSmoothedLags.lag_mass
+#print axioms W91.SingerSmoothedLags.lag_first_moment
+#print axioms W91.SingerSmoothedLags.sum_lagDensity_le_one
+#print axioms W91.SingerLagExact.ten_effective_upper_negative
