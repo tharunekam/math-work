@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-retained-joined-geometry.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/assemble_nine_ten.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/w50_inventory.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/RetainedJoinedGeometry.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/retained-joined-inputs.json
 permissions:
@@ -26,6 +27,8 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             cleanup/issue84-divisor-density-proof-review/checker
+      - name: Verify both checksum ledger formats and reject missing objects
+        run: python evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/test_bundle_inventory.py
       - name: Read the pinned formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
