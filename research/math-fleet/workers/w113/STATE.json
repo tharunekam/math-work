@@ -60,7 +60,7 @@
       47490929686
     ],
     "conditional_assembly_commit": "76a222da574e05ac5dd5fda89163f7aee52b6cf9",
-    "integrated_kernel_status": "The kernel accepted C12 and the original H1 assembly conditional only on regions 00, 04, and 08 (29 of 32 covered).",
+    "integrated_kernel_status": "The original H1 assembly typechecks conditional on C00,C04,C08. Independent native aggregates now close C04 and C08. Only C00 remains for the unconditional pentagon-light theorem.",
     "notes": "The four broad C00 sources form a complete positive-free certificate. All 32 cases now have mathematical coverage. The native integrated theorem and the remaining standalone original-checker receipts are in progress. The original W22 alternate N3 search is superseded for whole-cell coverage.",
     "kernel_accepted_regions": {
       "direct_canonical": [
@@ -121,7 +121,13 @@
           "Classical.choice",
           "Quot.sound",
           "propext"
-        ]
+        ],
+        "retained_objects": {
+          "run": 47504628742,
+          "job": 145670920422,
+          "artifact": 15933679048,
+          "zip_sha256": "6ec33874f51db48a3f155db9f0298e0265a5f377bbcc0889acb2b55cc579d064"
+        }
       },
       "verification_commit": "f7cee1d25fe91a5ede8bad9ec6b71767c3103e0c",
       "native_receipt": "checks/C04-native-positive.json",
@@ -247,7 +253,10 @@
         "next_clean_checker_commit": "18322ad4342fdef8871b197fd3cf1b57a9283e61",
         "part_002_observer_run": 47519794168,
         "later_checked_source_and_verdict_packer": "b76fa6f5047961031533bc2a56a77b8395978c4d"
-      }
+      },
+      "native_covered_regions": 31,
+      "unconditional_light_pending_cell": 0,
+      "original_region_archives_commit": "2ad79995140c1ae0a0a929fb002f2b84a64efa43"
     },
     "neighborhood_lean_receipt": "checks/47492230929.json",
     "cell08": {
@@ -258,7 +267,7 @@
       "coefficients": 285194,
       "unresolved_paths": 0,
       "positive_density_terms": 0,
-      "kernel_status": "All eight native certificate lanes passed. Aggregate theorem job 145672127205 is awaiting execution.",
+      "kernel_status": "The original Lean aggregate accepted W113Vega13.C08.solved : W113Vega13.ChildRouter.SolvesCell 8.",
       "emitted_lean_sha256": "4717b1a5eb7964e0094b8f28a51dfdd6a8ee05d968f4d7030620173cf25625fe",
       "capacity_rows": 666731,
       "region_archive_sha256": "d07d44c88983a310c597773e6a7360da12c8d193127b8ef3de365bce7d8fbae4",
@@ -279,6 +288,23 @@
           "f52752cd566f10927da8988cde3a1615ba2b357f",
           "5ce5b2edae16f5d9c58683604863b2f2b6ab43a8"
         ]
+      },
+      "native_verification": {
+        "run": 47499932264,
+        "job": 145672127205,
+        "artifact": 15933584887,
+        "zip_sha256": "2d2607b641dfff7aad76dace63a89794aad76234b0b5a4574b1dd9cf8901ae0c",
+        "object_archive_sha256": "cf73747de3ed378112da11eec9ee142d21373e5fdcb3ca971d67349a9a17654b",
+        "receipt_commit": "fc7635fc72a39bd209b8ca918395bad38260c104",
+        "target": "W113Vega13.C08.solved",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "leaves": 3134,
+        "policies": 51287,
+        "proof_modules": 283
       }
     },
     "cell00": {
