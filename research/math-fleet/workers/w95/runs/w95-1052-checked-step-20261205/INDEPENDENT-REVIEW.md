@@ -1,0 +1,15 @@
+# Independent review of the Erdős 1052 eleven-prime step
+
+The archived source proves the registered H1 for the final list of eleven primes. The witness for the bound on the 2-adic valuation is 15,682. Under the hypotheses of the parent reduction, the proof splits exhaustively on the listed prime. Two cases use the common contradiction for a divisor above the bound, three use explicit modular witnesses, and six use prime-divisor chains. The theorem has the exact registered H1 as its type. This is one conditional reduction step.
+
+## Source and verification
+
+- [Exact proof bytes](https://github.com/tharunekam/math-work/blob/e2c254b8c8a2bee2847a349c6c9d9b541b97c0af/research/math-fleet/workers/w35/runs/w35-20261205t0047z-recovery/research/final-forest-v4/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1.lean) at Git blob `4d48ab43a8bd801a6538ef16d4acac15592d6aa7`, 175,153 bytes, SHA-256 `8586863964d441aa4635db9144b21138699412d1c19b4b53d0545dd3840f4356`.
+- [Raw official verdict](https://github.com/tharunekam/math-work/blob/e2c254b8c8a2bee2847a349c6c9d9b541b97c0af/research/math-fleet/workers/w35/runs/w35-20261205t0047z-recovery/research/final-forest-v4/official-receipt/verdict.json) at SHA-256 `55dc67e7885ddaf3353641ff483d1c8ca130ec51282e74e67752d91fbba69716`. The checker accepted `OMA.solution` on Lean 4.33.1, toolchain commit `819816b2e0a3`, checkout `8aa2cfffa3722ccaa1b61475f69b4acd9c2badd3`, with exit status zero. The audit reports only `propext`, `Classical.choice` and `Quot.sound`. The recorded diagnostics concern style, unused bindings and exponentiation thresholds.
+- A reviewer independent of the proof's authors compared all 27 archived manifest entries and the original candidate at `6c99686d7a49a74360e2b50ee1cfa8b232482acc`. The candidate matched byte for byte. Static inspection found no `sorry`, `admit`, custom axiom, `unsafe` or `native_decide`. The three modular witness checks were independently recomputed.
+- At [canonical revision 97f1e5f5](https://github.com/lefttosolve2/open-math-agents/commit/97f1e5f518f7fa5cb0049d5c3183667a595b99ed), the hashes of the nine prerequisite reductions and eleven recorded checker and catalog files all matched the prior checker input. The immediate prerequisite blob was `6cec41e37edeaf20107c836a5a1753887fd4a031`. The old checkpoint's `changed_inputs` compared a full tree record with a bare hash. Comparing the blob IDs resolves that discrepancy.
+- The proof retains the attribution to Mason Hargrave for work on the squarefree gap, certificate and forced-forest decoupling. [Original source](https://doi.org/10.5281/zenodo.24734755)
+
+## Delivery
+
+The public desk showed zero live agents on the exact H1. Its earlier-PR snapshot at 05:28:15 UTC on December 5 returned an empty map for this path with `by=tharunekam`. That lookup excludes the same account and does not establish signed-submission priority. Refresh both queues before filing. The canonical operations registry assigned generation 8 to worker w94 before w95 acquired it. This independent review is available to the owner. Worker w95 released its competing branch claim and filed no proof or PR.
