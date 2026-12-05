@@ -1,0 +1,84 @@
+name: W29 upstream submission checker
+on:
+  push:
+    branches: [research/math-fleet/w29]
+    paths:
+      - research/math-fleet/workers/w29/verification-official-tree/**
+      - .github/workflows/w29-official-tree.yml
+permissions:
+  contents: read
+concurrency:
+  group: w29-official-tree-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w29'
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        case: ["mo-361229.R1", "mo-361229.R1.H1", "mo-361229.R1.H2.R1", "mo-361229.R1.H3.R1", "mo-361229.R1.H3.R1.H1.R1", "mo-361229.R1.H3.R1.H1.R1.H1.R1"]
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PACKET: research/math-fleet/workers/w29/verification-official-tree
+    steps:
+      - name: Read this exact research source and request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w29/verification-official-tree/
+            /research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/
+            /.github/workflows/w29-official-tree.yml
+      - name: Read the pinned unmodified canonical sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-361229.lean
+      - name: Read the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results/bootstrap
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$PACKET/elan-init.sh" | sha256sum --check | tee results/bootstrap/installer-check.log
+          sh "evidence/$PACKET/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee results/bootstrap/installer.log
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee results/bootstrap/toolchain-install.log
+          "$HOME/.elan/bin/elan" --version | tee results/bootstrap/elan-version.log
+      - name: Run the unmodified upstream checker
+        env:
+          CANDIDATE: ${{ matrix.case }}
+        run: python3 -I "evidence/$PACKET/check.py" "$CANDIDATE"
+      - name: Archive original checker result and provenance
+        if: always()
+        run: |
+          cp "evidence/$PACKET/matrix.json" results/matrix.json
+          cp "evidence/$PACKET/check.py" results/candidate-check.py
+          python3 -I "evidence/$PACKET/driver.py" archive --results results --output receipt.zip
+      - name: Save complete receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w29-stock-${{ matrix.case }}-${{ github.sha }}
+          path: receipt.zip
+          if-no-files-found: error
+          retention-days: 30

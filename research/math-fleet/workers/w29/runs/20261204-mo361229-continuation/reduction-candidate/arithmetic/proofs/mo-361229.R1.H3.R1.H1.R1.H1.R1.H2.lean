@@ -5505,7 +5505,7 @@ universe u v w x y
 
 namespace MvPolynomial
 
-local noncomputable instance : type_of% @MvPolynomial.algebraMvPolynomial := @MvPolynomial.algebraMvPolynomial
+noncomputable local instance : type_of% @MvPolynomial.algebraMvPolynomial := @MvPolynomial.algebraMvPolynomial
 
 set_option maxHeartbeats 2000000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -6646,7 +6646,7 @@ theorem fraction_ring_before_localization (R S K : Type*) [CommRing R] [IsDomain
 
 section
 
-local noncomputable instance : type_of% @MvPolynomial.algebraMvPolynomial := @MvPolynomial.algebraMvPolynomial
+noncomputable local instance : type_of% @MvPolynomial.algebraMvPolynomial := @MvPolynomial.algebraMvPolynomial
 
 /-- The generic parameter field over the number field is also the fraction field
 of the integral parameter ring. This permits spreading Bertini over all residual
@@ -6672,7 +6672,7 @@ namespace ProfiniteDomain.PointBounds
 
 open Polynomial ProfiniteDomain.GenericLine
 
-local noncomputable instance : type_of% @MvPolynomial.algebraMvPolynomial := @MvPolynomial.algebraMvPolynomial
+noncomputable local instance : type_of% @MvPolynomial.algebraMvPolynomial := @MvPolynomial.algebraMvPolynomial
 
 /-- Move the generic plane condition on the original number-field equation to
 its actual integral equation and its polynomial ring of Bertini parameters. -/
