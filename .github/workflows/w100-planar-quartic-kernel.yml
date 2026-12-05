@@ -45,16 +45,16 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Compile and reimport the three classification and transversality theorems
+      - name: Compile and reimport the classification and differentiable orbit tests
         run: |
           set -euo pipefail
           cd formal
           mkdir -p .lake/build/lib/lean
           lake env lean -o .lake/build/lib/lean/PlanarQuarticClassification.olean PlanarQuarticClassification.lean
           echo 'import PlanarQuarticClassification' > VerifyPlanar.lean
-          for theorem in normalized_binary_kernel pure_cube_tangent orthogonal_double_tangent; do
+          for theorem in normalized_binary_kernel pure_cube_tangent orthogonal_double_tangent pure_orbit_vanishes double_orbit_vanishes pure_curve_jet_zero double_curve_jet_zero; do
             echo "#print axioms MidpointQuartic.Planar.$theorem" >> VerifyPlanar.lean
           done
           lake env lean VerifyPlanar.lean | tee ../results/kernel.log
-          test "$(grep -c 'depends on axioms' ../results/kernel.log)" -eq 3
+          test "$(grep -c 'depends on axioms' ../results/kernel.log)" -eq 7
           if grep -E 'sorryAx|admitAx' ../results/kernel.log; then exit 1; fi

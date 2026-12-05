@@ -249,4 +249,75 @@ theorem orthogonal_double_tangent (A B : Cubic)
   subst_vars
   exact ⟨rfl,rfl⟩
 
+/-- Two polynomial equations satisfied in every fixed frame on the singular cubic orbits. -/
+def orbitTest (p q r s : ℝ) :=
+  (p^2 + 3*q^2 + 3*r^2 + s^2 - 3*((p+r)^2 + (q+s)^2)) * (p*s-q*r)
+
+def discriminant (p q r s : ℝ) :=
+  81*q^2*r^2 - 108*p*r^3 - 108*q^3*s - 27*p^2*s^2 + 162*p*q*r*s
+
+theorem pure_orbit_vanishes (l m k : ℝ) :
+    orbitTest (k*l^3) (k*l^2*m) (k*l*m^2) (k*m^3) = 0 ∧
+    discriminant (k*l^3) (k*l^2*m) (k*l*m^2) (k*m^3) = 0 := by
+  constructor <;> simp only [orbitTest, discriminant] <;> ring
+
+theorem double_orbit_vanishes (l m k : ℝ) :
+    let p := -k*l^2*m
+    let q := k*(l^3-2*l*m^2)/3
+    let r := k*(2*l^2*m-m^3)/3
+    let s := k*l*m^2
+    orbitTest p q r s = 0 ∧ discriminant p q r s = 0 := by
+  dsimp [orbitTest,discriminant]
+  constructor <;> ring
+
+/-- Differentiate the two orbit equations along genuine differentiable coefficient curves. -/
+theorem orbitTest_derivative_at_pure {p q r s : ℝ → ℝ} {P Q R S t : ℝ}
+    (dp : HasDerivAt p P t) (dq : HasDerivAt q Q t)
+    (dr : HasDerivAt r R t) (ds : HasDerivAt s S t)
+    (vp : p t = 1) (vq : q t = 0) (vr : r t = 0) (vs : s t = 0) :
+    HasDerivAt (fun x ↦ orbitTest (p x) (q x) (r x) (s x)) (-2*S) t := by
+  have u := ((((dp.pow 2).add ((dq.pow 2).const_mul 3)).add
+    ((dr.pow 2).const_mul 3)).add (ds.pow 2))
+  have v := (((dp.add dr).pow 2).add ((dq.add ds).pow 2)).const_mul 3
+  have w := (dp.mul ds).sub (dq.mul dr)
+  convert (u.sub v).mul w using 1 <;>
+    simp [orbitTest,vp,vq,vr,vs,Pi.add_apply,Pi.sub_apply,Pi.mul_apply] <;> ring
+
+theorem discriminant_derivative_at_double {p q r s : ℝ → ℝ} {P Q R S t : ℝ}
+    (dp : HasDerivAt p P t) (dq : HasDerivAt q Q t)
+    (dr : HasDerivAt r R t) (ds : HasDerivAt s S t)
+    (vp : p t = 0) (vq : q t = 1) (vr : r t = 0) (vs : s t = 0) :
+    HasDerivAt (fun x ↦ discriminant (p x) (q x) (r x) (s x)) (-108*S) t := by
+  have t1 := ((dq.pow 2).const_mul 81).mul (dr.pow 2)
+  have t2 := (dp.const_mul 108).mul (dr.pow 3)
+  have t3 := ((dq.pow 3).const_mul 108).mul ds
+  have t4 := ((dp.pow 2).const_mul 27).mul (ds.pow 2)
+  have t5 := (((dp.const_mul 162).mul dq).mul dr).mul ds
+  convert ((((t1.sub t2).sub t3).sub t4).add t5) using 1 <;>
+    simp [discriminant,vp,vq,vr,vs,Pi.add_apply,Pi.sub_apply,Pi.mul_apply] <;> ring
+
+open Filter in
+theorem pure_curve_jet_zero (A B : Cubic) (obstruct : ∀ z, obstruction ⟨1,0,0,0⟩ A B z = 0)
+    {p q r s : ℝ → ℝ} {t : ℝ}
+    (dp : HasDerivAt p B.p t) (dq : HasDerivAt q B.q t)
+    (dr : HasDerivAt r B.r t) (ds : HasDerivAt s B.s t)
+    (vp : p t = 1) (vq : q t = 0) (vr : r t = 0) (vs : s t = 0)
+    (localOrbit : (fun x ↦ orbitTest (p x) (q x) (r x) (s x)) =ᶠ[nhds t] fun _ ↦ 0) :
+    A = 0 ∧ B = 0 := by
+  have h := orbitTest_derivative_at_pure dp dq dr ds vp vq vr vs
+  have z := h.unique ((hasDerivAt_const t (0:ℝ)).congr_of_eventuallyEq localOrbit)
+  exact pure_cube_tangent A B obstruct (by linarith only [z])
+
+open Filter in
+theorem double_curve_jet_zero (A B : Cubic) (obstruct : ∀ z, obstruction ⟨0,1,0,0⟩ A B z = 0)
+    {p q r s : ℝ → ℝ} {t : ℝ}
+    (dp : HasDerivAt p B.p t) (dq : HasDerivAt q B.q t)
+    (dr : HasDerivAt r B.r t) (ds : HasDerivAt s B.s t)
+    (vp : p t = 0) (vq : q t = 1) (vr : r t = 0) (vs : s t = 0)
+    (localOrbit : (fun x ↦ discriminant (p x) (q x) (r x) (s x)) =ᶠ[nhds t] fun _ ↦ 0) :
+    A = 0 ∧ B = 0 := by
+  have h := discriminant_derivative_at_double dp dq dr ds vp vq vr vs
+  have z := h.unique ((hasDerivAt_const t (0:ℝ)).congr_of_eventuallyEq localOrbit)
+  exact orthogonal_double_tangent A B obstruct (by linarith only [z])
+
 end MidpointQuartic.Planar
