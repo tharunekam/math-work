@@ -30,11 +30,11 @@ theorem mid_eq (src dst : Array ℕ) (p q : V) (h : midOK src dst p.val q.val = 
   have hi := h i.val i.isLt x.val x.isLt
   by_cases hip : i = p
   · subst i
-    simp only [if_pos rfl, decide_eq_true_eq] at hi
+    simp at hi
     have hn : 2 * (digit dst[p.val]! x.val : ℝ) =
         (digit src[p.val]! x.val : ℝ) + (digit src[q.val]! x.val : ℝ) := by exact_mod_cast hi
-    simp only [replaceEndpoint, if_pos rfl, mass]
-    linarith
+    simp [replaceEndpoint, mass]
+    linarith only [hn]
   · have hne : i.val ≠ p.val := fun he => hip (Fin.ext he)
     simp only [if_neg hne, decide_eq_true_eq] at hi
     simp only [replaceEndpoint, if_neg hip, mass, hi]

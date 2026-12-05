@@ -63,7 +63,8 @@ theorem real_cross (k l : ℕ) (hl : bankOK l = true) :
   intro x _
   apply Finset.sum_congr rfl
   intro y _
-  by_cases hxy : rel x y <;> simp [hxy, half] <;> ring
+  by_cases hxy : rel x y <;> simp [hxy]
+  all_goals ring
 
 theorem policy_facts (weights : Array ℕ) (p : ℕ × ℕ) (hp : policyOK weights p = true) :
     0 < p.1 ∧ ∀ i : V, selected p.2 i.val < bank.size ∧
@@ -102,7 +103,7 @@ theorem decoded_leaf (weights : Array ℕ) (policies : List (ℕ × ℕ))
     cases policies with
     | nil => simp at h
     | cons _ _ => simp
-  letI : Nonempty P := ⟨⟨0,hlen⟩⟩
+  let _ : Nonempty P := ⟨⟨0,hlen⟩⟩
   have pf (p : P) := policy_facts weights (policies.get p) (h.1.2 _ (List.get_mem _ _))
   have valid (p : P) (i : V) := hb (k p i) ((pf p).2 i).1
   have ht : (0 : ℝ) < total := by exact_mod_cast htotal

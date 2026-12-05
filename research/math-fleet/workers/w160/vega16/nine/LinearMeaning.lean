@@ -45,7 +45,19 @@ theorem reconstruct (caps signs mult : Array ℕ) (den : ℕ) (w : V → ℝ)
     rw [raw9_sum] at hc
     have eqn : (∑ i : V, (digit caps[i.val]! x.val : ℝ) * (mult[i.val]! : ℝ) *
         (coeff signs[i.val]! y.val : ℝ)) = if x.val = y.val then (480 : ℝ) * den else 0 := by
-      split_ifs with hxy <;> simp only [hxy, if_true, if_false] at hc <;> exact_mod_cast hc
+      by_cases hxy : x = y
+      · subst y
+        have diag : (∑ i : V, (digit caps[i.val]! x.val : ℤ) * (mult[i.val]! : ℤ) *
+            coeff signs[i.val]! x.val) = (480 : ℤ) * den := by simpa using hc
+        have realDiag : (∑ i : V, (digit caps[i.val]! x.val : ℝ) * (mult[i.val]! : ℝ) *
+            (coeff signs[i.val]! x.val : ℝ)) = (480 : ℝ) * den := by exact_mod_cast diag
+        simpa using realDiag
+      · have hne : x.val ≠ y.val := fun he => hxy (Fin.ext he)
+        have off : (∑ i : V, (digit caps[i.val]! x.val : ℤ) * (mult[i.val]! : ℤ) *
+            coeff signs[i.val]! y.val) = 0 := by simpa [hne] using hc
+        have realOff : (∑ i : V, (digit caps[i.val]! x.val : ℝ) * (mult[i.val]! : ℝ) *
+            (coeff signs[i.val]! y.val : ℝ)) = 0 := by exact_mod_cast off
+        simpa [hne] using realOff
     have hr : (∑ i : V, mass caps i x * facet i y) =
         (∑ i : V, (digit caps[i.val]! x.val : ℝ) * (mult[i.val]! : ℝ) *
         (coeff signs[i.val]! y.val : ℝ)) / (480 * den) := by
@@ -82,7 +94,8 @@ theorem conic_nonneg (terms : List (ℕ × ℕ)) (w : V → ℝ)
         simp only [eval, Finset.mul_sum, ← Finset.sum_add_distrib]
         apply Finset.sum_congr rfl
         intro x _
-        simp [conic] <;> ring
+        simp [conic]
+        ring
 
 theorem implication (den target : ℕ) (terms : List (ℕ × ℕ)) (w : V → ℝ)
     (hc : implicationOK den target terms = true)
