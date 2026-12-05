@@ -89,7 +89,12 @@ jobs:
             lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean" > "../receipts/$name.stdout" 2>&1 || rc=$?
             cat "../receipts/$name.stdout" | tee compile.log
             echo "$rc" > "../receipts/$name.exit"
-            if [ "$rc" -ne 0 ]; then result=1; continue; fi
+            if [ "$rc" -ne 0 ]; then
+              result=1
+              # Continue checking dependent modules when a style warning is the only failure.
+              lake env lean -o ".lake/build/lib/lean/$name.olean" "$name.lean" > "../receipts/$name.diagnostic" 2>&1 || true
+              continue
+            fi
             python3 -c 'import re,sys; s=open("compile.log").read(); matches=re.findall(r"depends on axioms:\s*\[([^]]*)\]",s); sys.exit(0 if (matches or "does not depend on any axioms" in s) and all(set(x.strip() for x in group.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"} for group in matches) else 1)' || result=1
           done
           exit "$result"

@@ -47,7 +47,7 @@ theorem four_from_pairs {N n k : ℕ} (hn : n ≤ 2^N) (hk : 1 ≤ k)
   have size : k+1+(k+1)-1 = 2*k+1 := by omega
   rw [size] at ψ0 ψ1
   let iso : Fin (2^N) ≃ (Fin N → Bool) :=
-    Fintype.equivOfCardEq (by simp [Fintype.card_fun])
+    Fintype.equivOfCardEq (by simp)
   let f := (Fin.castLEEmb hn).trans iso.toEmbedding
   let c (e : Finset (Fin n)) := decide (ψ (e.map f) = 1)
   apply (threshold_zero_le_iff _ _ _).2

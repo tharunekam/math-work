@@ -29,7 +29,8 @@ theorem quadratic_envelope_iff_sqrt_log {F R : ℕ → ℕ}
   have hg : Monotone g := by
     intro a b hab
     dsimp [g]
-    gcongr <;> norm_num
+    gcongr
+    norm_num
   change (∀ k, R k ≤ g k) ↔ _
   rw [envelope_iff cross hg]
   constructor
@@ -74,7 +75,7 @@ theorem eventual_envelope_iff_sqrt_log {F R : ℕ → ℕ}
           _ ≤ D * (k + 1) := Nat.mul_le_mul_left _ (by omega)
       have hsquare : D * (k + 1) ≤ (D * (k + 1)) ^ 2 := by
         generalize D * (k + 1) = m
-        cases m <;> simp [pow_two] <;> nlinarith
+        cases m <;> simp [pow_two]
       calc
         R k ≤ R K := hsmall
         _ ≤ 2 ^ (R K) := Nat.le_of_lt Nat.lt_two_pow_self
