@@ -5,7 +5,7 @@ public import Mathlib.Data.Nat.ChineseRemainder
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
-public section
+@[expose] public section
 namespace A154258.Compact
 
 open scoped BigOperators Function
@@ -51,7 +51,7 @@ theorem progression_of_prime_cover (k : Nat) (S : Set Nat)
     have hz : z ≡ a.2 [MOD a.1] := (align a ha).2
     have hxz : x ≡ z [MOD a.1] := by
       change x % a.1 = z % a.1
-      exact hit.2.trans (by simpa [Nat.mod_eq_of_lt (hit.2 ▸ Nat.mod_lt x hit.1)] using hz.symm)
+      exact hit.2.trans (by simpa only [Nat.ModEq, Nat.mod_eq_of_lt (hit.2 ▸ Nat.mod_lt x hit.1)] using hz.symm)
     have eqn : z + M*t ≡ z + 0 [MOD a.1] :=
       (Nat.ModEq.refl _).add ht.modEq_zero_nat
     exact ⟨a.1,Finset.mem_image_of_mem _ ha,

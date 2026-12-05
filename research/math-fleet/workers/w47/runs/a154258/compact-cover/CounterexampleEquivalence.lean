@@ -3,7 +3,7 @@ module
 public import FibonacciCriterion
 public import LocalCriterion
 
-public section
+@[expose] public section
 namespace A154258.Compact
 
 def BoundedFrequently (k ε : Nat) : Prop :=

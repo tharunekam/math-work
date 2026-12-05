@@ -3,7 +3,7 @@ module
 public import Progression
 public import PeriodicHoles
 
-public section
+@[expose] public section
 namespace A154258.Compact
 
 def Shifts (ε : Nat) : Set Nat := {x | ∃ s t : Nat, 1 < s ∧ 1 < t ∧

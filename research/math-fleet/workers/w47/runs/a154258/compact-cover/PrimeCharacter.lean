@@ -2,9 +2,11 @@ module
 
 public import FiniteCharacter
 public import Mathlib.Data.Nat.ModEq
-public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Finset.Lattice.Fold
 
-public section
+@[expose] public section
 namespace A154258.Compact
 
 /-- A configured odd prime and its chosen residue. -/
@@ -35,7 +37,7 @@ theorem finite_prime_character (k : Nat) (S : Set Nat)
       ∃ D, PrimeConfig k D ∧ Covers Hits D W) :
     ∃ D, PrimeConfig k D ∧ Covers Hits D S :=
   finite_character Hits edgeBounds (fun h hx hy => pair_in_bounds h hx hy)
-    k {D | PrimeConfig k D} S (fun D h => h.1) loc
+    k {D | PrimeConfig k D} S (fun _D h => h.1) loc
 
 /-- If there is no global cover with k odd primes, one finite set of shifts
 forces every sufficiently large input to defeat every k-prime divisor cover. -/

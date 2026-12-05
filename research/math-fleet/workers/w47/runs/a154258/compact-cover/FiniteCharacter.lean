@@ -4,7 +4,7 @@ public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Data.Finset.Card
 
-public section
+@[expose] public section
 namespace A154258.Compact
 
 variable {α β : Type*}
