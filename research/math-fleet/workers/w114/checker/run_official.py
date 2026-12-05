@@ -94,6 +94,10 @@ def main():
     v = json.loads(verdict.read_text()) if verdict.is_file() else None
     rc = p.returncode
     accepted = bool(rc == 0 and v and v.get("verdict") == "accepted" and v.get("theorem") == "OMA.solution" and v.get("file") == TARGET)
+    expected_type = "OMA.R_" + TARGET.removeprefix("proofs/").removesuffix(".H2.lean").replace(".", "_") + ".H2"
+    diagnostics = re.findall(r"(?m)^.*:\d+:\d+: (?:warning|error):.*$", (v or {}).get("log", ""))
+    clean = bool(accepted and v.get("ok") is True and v.get("errors") == []
+                 and v.get("target") == expected_type and v.get("prerequisite") == REDUCTION and not diagnostics)
     meta = {
         "reserved_leaf": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2", "checker": "canonical tools/check.sh",
         "mode": mode, "source_commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
@@ -107,12 +111,12 @@ def main():
         "mathlib": next(x["rev"] for x in json.loads((formal/"lake-manifest.json").read_text())["packages"] if x["name"]=="mathlib"),
         "command": argv, "cwd": str(repo), "environment": {"OMA_FC":str(formal),"OMA_CHECK_GIT_SOURCE":"1"},
         "elapsed_seconds": round(time.monotonic()-start,3), "exit_code": rc,
-        "verdict": v, "official_checked": accepted,
+        "verdict": v, "official_checked": accepted, "warning_free_exact_target": clean, "diagnostics": diagnostics,
         "stdout_sha256": digest((results/"checker.stdout").read_bytes()), "stderr_sha256": digest((results/"checker.stderr").read_bytes()),
     }
     save(results/"official-receipt.json", meta)
     print(json.dumps({"exit_code": rc, "verdict": v and v.get("verdict"), "reason": v and v.get("reason")}, ensure_ascii=False))
-    return 0 if accepted else 1
+    return 0 if clean else 1
 
 if __name__ == "__main__":
     raise SystemExit(main())
