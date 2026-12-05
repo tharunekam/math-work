@@ -33,7 +33,7 @@ There is no factor 2^(−N) in this bound. Sum over unordered distinct u,w. The 
 
     (r−1)(s−1)J + B choose(r,2)f + A choose(s,2)h ≤ choose(N,2) A B.
 
-Also J=Σ_v d_F(v)d_H(v), with the one-vertex degrees defined by clique incidence. The exact bias formulas and this two-pin consequence are derived here mathematically; the separate fair pair and family counts already have Lean receipts. No diagonal Ramsey-root limit or improvement at exponential scales is asserted.
+Also J=Σ_v d_F(v)d_H(v), with the one-vertex degrees defined by clique incidence. `RamseyPinnedCodegrees.lean` verifies the pointwise opposite-pin inequality and its exact mixed codegree sum. `RamseyTwoPinBound.lean` verifies the two single-family masses and their joint obstruction, with all powers of two cleared. The summed inequality, same-color pin formula, and general probabilities are derived above. These finite results leave the diagonal Ramsey-root limit open.
 
 ## Exact finite calibration
 
