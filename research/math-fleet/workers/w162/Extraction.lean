@@ -10,7 +10,7 @@ private theorem unit_times_pow_of_coprime {a b c : GaussianInt} {p : ℕ}
     rw [Associates.mk_mul_mk, hprod, Associates.mk_pow]
   obtain ⟨d, hd⟩ := Associates.eq_pow_of_mul_eq_pow
     (Associates.mk_ne_zero.mpr ha) (Associates.mk_ne_zero.mpr hb)
-    (fun _ h₁ h₂ hp => hp.not_unit (hrel h₁ h₂)) hprod'
+    (fun _ h₁ h₂ hp => hp.not_isUnit (hrel h₁ h₂)) hprod'
   obtain ⟨z, rfl⟩ := Associates.mk_surjective d
   rw [← Associates.mk_pow] at hd
   obtain ⟨u, hu⟩ := (Associates.mk_eq_mk_iff_associated.mp hd).symm
@@ -49,7 +49,9 @@ theorem extract_gaussian_power {x y p : ℕ} (heq : x ^ 2 + 1 = 2 * y ^ p) :
   let t := k * (k + 1)
   have hcop : IsCoprime a b := by
     refine ⟨(⟨k + 1 - t, k + t⟩ : GaussianInt), (⟨-t, -t⟩ : GaussianInt), ?_⟩
-    apply Zsqrtd.ext <;> simp [a, b, t] <;> ring
+    apply Zsqrtd.ext
+    all_goals simp [a, b, t]
+    all_goals ring
   have ha : a ≠ 0 := by
     intro h
     have e : k + 1 = 0 := congrArg Zsqrtd.re h
@@ -63,6 +65,8 @@ theorem extract_gaussian_power {x y p : ℕ} (heq : x ^ 2 + 1 = 2 * y ^ p) :
   obtain ⟨z, u, hu⟩ := unit_times_pow_of_coprime ha hb hcop hprod
   refine ⟨z, u, ?_⟩
   rw [← hu]
-  apply Zsqrtd.ext <;> simp [a, k] <;> ring
+  apply Zsqrtd.ext
+  all_goals simp [a, k]
+  all_goals ring
 
 end Stormer
