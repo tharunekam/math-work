@@ -1,76 +1,48 @@
 import OMAStatements.S_mo_361229
-import W29AffineChart
-namespace ProfiniteDomain.PointBounds
-open Polynomial ProfiniteDomain.GenericLine
-universe u
-noncomputable section
-/-- Apply the large-field estimate for a single generic plane section to
-the actual section furnished by the primitive-model Bertini theorem. -/
-theorem exists_monic_quotient_point_threshold_of_primitive_model
-    {k K : Type u} [Field k] [Field K] [Algebra k K]
-    [Algebra.IsGeometricallyIrreducible k K] {n : ℕ}
-    (t : Fin (n + 1) → K) (ht : AlgebraicIndependent k t)
-    (y : K) (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hP : P.Monic)
-    (hker : ∀ f, eval₂ (MvPolynomial.aeval t).toRingHom y f = 0 ↔ P ∣ f)
-    (hder : eval₂ (MvPolynomial.aeval t).toRingHom y (derivative P) ≠ 0)
-    (hgen : IntermediateField.adjoin k (Set.range t ∪ {y}) = ⊤)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ M : ℕ, ∀ (F : Type u) [Field F] [Fintype F] [Algebra k F], M ≤ Nat.card F →
-      |(Nat.card ((Polynomial (MvPolynomial (Fin (n + 1)) k) ⧸ Ideal.span {P}) →ₐ[k] F) : ℝ) /
-        (Nat.card F : ℝ) ^ (n + 1) - 1| ≤ ε := by
-  obtain ⟨E, _, _, p, hind, hgenerate, hirr⟩ :=
-    exists_generic_plane_of_primitive_model t ht y P hP hker hder hgen
-  exact exists_monic_quotient_point_threshold_of_generic_plane P hP p hind hgenerate hirr hε
-
-/-- A positive-transcendence-degree geometrically irreducible function field
-has a single primitive hypersurface model whose point-count thresholds work
-for every tolerance and every finite target field. -/
-theorem exists_primitive_model_with_point_threshold
-    (k K : Type u) [Field k] [PerfectField k] [Field K] [Algebra k K]
-    [Algebra.EssFiniteType k K] [Algebra.IsGeometricallyIrreducible k K]
-    {z : K} (hz : Transcendental k z) :
-    ∃ (n : ℕ) (t : Fin (n + 1) → K) (y : K) (P : Polynomial (MvPolynomial (Fin (n + 1)) k)),
-      AlgebraicIndependent k t ∧ P.Monic ∧
-      (∀ f, eval₂ (MvPolynomial.aeval t).toRingHom y f = 0 ↔ P ∣ f) ∧
-      eval₂ (MvPolynomial.aeval t).toRingHom y (derivative P) ≠ 0 ∧
-      IntermediateField.adjoin k (Set.range t ∪ {y}) = ⊤ ∧
-      ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ (F : Type u) [Field F] [Fintype F] [Algebra k F],
-        M ≤ Nat.card F →
-        |(Nat.card ((Polynomial (MvPolynomial (Fin (n + 1)) k) ⧸ Ideal.span {P}) →ₐ[k] F) : ℝ) /
-          (Nat.card F : ℝ) ^ (n + 1) - 1| ≤ ε := by
-  obtain ⟨n, t, y, P, ht, hP, hker, hder, hgen⟩ :=
-    Field.exists_primitive_hypersurface_model k K hz
-  exact ⟨n, t, y, P, ht, hP, hker, hder, hgen, fun _ hε =>
-    exists_monic_quotient_point_threshold_of_primitive_model t ht y P hP hker hder hgen hε⟩
-
-end
-end ProfiniteDomain.PointBounds
+import W29PrimeComponents
 
 namespace ProfiniteDomain.PointBounds
-open Polynomial
-open scoped nonZeroDivisors
-/-- Uniform relative point counts for the given affine algebra itself. The
-hypersurface model, the common open, both dimensions, and the exceptional
-locus are constructed internally. Only the existence of a transcendental
-element is used to select the positive-dimensional case. -/
-theorem exists_affine_point_threshold_of_transcendental
-    (k K : Type) [Field k] [PerfectField k] [Field K] [Algebra k K]
-    [Algebra.EssFiniteType k K] [Algebra.IsGeometricallyIrreducible k K]
-    (A : Subalgebra k K) [Algebra.FiniteType k A] [IsFractionRing A K]
-    {z : K} (hz : Transcendental k z) :
-    ∃ d : ℕ, ringKrullDim A = (d : WithBot ℕ∞) + 1 ∧
-      ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ (F : Type) [Field F] [Algebra k F] [Finite F],
-        M ≤ Nat.card F →
-        |(Nat.card (A →ₐ[k] F) : ℝ) / (Nat.card F : ℝ) ^ (d + 1) - 1| ≤ ε := by
-  classical
-  obtain ⟨d, t, y, P, ht, hP, hker, _hder, hgen, hpoints⟩ :=
-    exists_primitive_model_with_point_threshold k K hz
-  exact ⟨d, affine_point_threshold_of_monic_model k K A t ht y P hP hker hgen hpoints⟩
+
+open scoped TensorProduct
+
+/-- Uniform geometric point count on every positive-dimensional geometrically
+integral affine algebra over a finite field. -/
+theorem geometric_affine_point_threshold
+    (k B : Type) [Field k] [Finite k] [CommRing B] [Algebra k B] [Algebra.FiniteType k B]
+    [IsDomain (B ⊗[k] AlgebraicClosure k)] (n : ℕ)
+    (hd : ringKrullDim B = (n : WithBot ℕ∞) + 1) :
+    ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ (F : Type) [Field F] [Algebra k F] [Finite F],
+      M ≤ Nat.card F → |(Nat.card (B →ₐ[k] F) : ℝ) / (Nat.card F : ℝ)^(n+1) - 1| ≤ ε := by
+  apply geometric_point_threshold_of_generic_models k B n hd
+  intro K _ _ _ _ A _ _ z hz
+  letI : Algebra.IsGeometricallyIrreducible k K :=
+    ((AlgebraicGeometry.geometricallyIrreducible_tfae k K
+      (separableClosure k (AlgebraicClosure k)) (AlgebraicClosure k)).out 3 4).mp
+        (inferInstance : IrreducibleSpace (PrimeSpectrum (K ⊗[k] AlgebraicClosure k)))
+  exact exists_affine_point_threshold_of_transcendental k K A hz
 
 end ProfiniteDomain.PointBounds
 
-#print axioms ProfiniteDomain.PointBounds.exists_monic_quotient_point_threshold_of_primitive_model
+namespace ProfiniteDomain.PrimeEndgame
 
-#print axioms ProfiniteDomain.PointBounds.exists_primitive_model_with_point_threshold
+open OMA.S_mo_361229
 
-#print axioms ProfiniteDomain.PointBounds.exists_affine_point_threshold_of_transcendental
+/-- The prime-characteristic case of the registered profinite domain-transfer question. -/
+theorem prime_characteristic_domain_transfer
+    (p : ℕ) [Fact p.Prime] (R S : Type) [CommRing R] [CommRing S]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [CharP R p]
+    (e : profCompl R ≃+* profCompl S) (domain : IsDomain R) : IsDomain S := by
+  letI := domain
+  apply domain_of_prime_periodic_estimate p R S e
+  intro A _ _ _ _ d hd
+  obtain ⟨r, hr, hp⟩ := PointBounds.integral_periodic_threshold_of_geometric (ZMod p) A d hd
+    (fun E B _ _ _ _ _ _ n => PointBounds.geometric_affine_point_threshold E B n)
+  obtain ⟨M, hM⟩ := hp (1/4) (by norm_num)
+  refine ⟨r, hr, M, fun F _ _ _ hF => ?_⟩
+  have h := hM F hF
+  split_ifs at h <;> simpa [FrobeniusCounts.orbitContribution, *] using h
+
+end ProfiniteDomain.PrimeEndgame
+
+#print axioms ProfiniteDomain.PointBounds.geometric_affine_point_threshold
+#print axioms ProfiniteDomain.PrimeEndgame.prime_characteristic_domain_transfer
