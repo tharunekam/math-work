@@ -99,11 +99,12 @@ theorem hcPickPath_supported (s : Finset Cell) (t h : HCGrid) (pivot : Cell)
   have each : ∀ a xs, scan a = some xs → good xs := by
     intro a xs e
     let start := (a.1,pivot.2 + (-(h a)).toNat)
+    change (if start ∈ s then hcBackPath s t pivot (s.card + 1) start else none) = some xs at e
     by_cases mem : start ∈ s
     · have trace : hcBackPath s t pivot (s.card + 1) start = some xs := by
-        simpa only [scan, if_pos mem] using e
+        simpa only [if_pos mem] using e
       exact ⟨hcBackPath_mem _ _ _ _ _ _ mem trace, hcBackPath_length _ _ _ _ _ _ trace⟩
-    · simp only [scan, if_neg mem] at e
+    · simp only [if_neg mem] at e
   change (cells.mapM scan).bind (fun ps => match ps with
     | [] => none
     | p :: tail => some (tail.foldl hcEarlierPath p)) = some path at eq
