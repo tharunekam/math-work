@@ -4,7 +4,7 @@ Let n be a positive even unitary perfect integer, a=v₂(n)>0, and let
 ```
 R = Σ_{p odd, v_p(n)≥2} v_p(n).
 ```
-For odd a, **τ(a)≤R+1**. For even a write a=2^t m with m odd and t≥1. If m=∏q_i^b_i>1 and k is its number of prime factors without multiplicity, then
+For odd a, **τ(a)≤R+1**, strengthened to **τ(a)≤R when 3 is repeated**. For even a write a=2^t m with m odd and t≥1. If m=∏q_i^b_i>1 and k is its number of prime factors without multiplicity, then
 ```
 R ≥ τ(m) − ∏b_i − 1 + 1_{k even} ∏(b_i−1).
 ```
@@ -53,13 +53,22 @@ Here t=0, B=2 and C₁=3. Any free part S_d with d>1 omits 3. If 3 is ordinary i
 
 Every root p|C_d satisfies (2^((a+1)/2))²≡−2 mod p. The standard supplementary laws of quadratic reciprocity give p≡1 or 3 mod 8. The second option would give v₂(p+1)=2. Hence **every root of a free part at d>1 is 1 mod 8**, and C_d≡1 mod 8. If d>1 is squarefree, the unnormalized Möbius product ∏_(e|d)(1+2^e)^μ(d/e) is 3^μ(d)≡3 mod 8, since e>1 is odd and each factor is a unit modulo 8. Thus all nontrivial squarefree parts are charged. This handles X=2 separately, including both support parities.
 
-For nonsquare d, s=d/rad(d) is odd and at least 3, so X=2^s≥8. An odd-support free part would have a Mersenne terminal of exponent s+1, an even integer ≥4. This is impossible. Every even-support free part with d>1 has weight >3/2. If 3 is ordinary, then S₁={3}, its charge is zero because 3+1=4, and W₁=4/3. This rules out every remaining even-support free part. If 3 is repeated, then C₁ already gives at least one unit of charge, and at most one even-support part can be free. In either case at least τ(a)−1 of the parts have positive charge. Therefore τ(a)≤R+1.
+For nonsquare d, s=d/rad(d) is odd and at least 3, so X=2^s≥8. An odd-support free part would have a Mersenne terminal of exponent s+1, an even integer ≥4. This is impossible.
+
+There is also an absolute bound on the product of any free component omitting 3. Along a selected path with terminal z=2^u−1 its ith ancestor is at least 2^i(z−1)+1. The product along the whole path is strictly less than
+```
+∏_(i≥0) [2^i(z−1)+2]/[2^i(z−1)+1] = (z+1)/(z−1) = 1/(1−2^(1−u)).
+```
+The finite partial products telescope. All exponents u are distinct and odd ≥3, and Σ_(u≥3 odd)2^(1−u)=1/3. Since the part is finite, the product of the lower denominators is at least one minus their sum and is strictly greater than 2/3. Thus W_d<3/2. This is Graham's path-product bound (Lemma 2), applied inside an individual part. It rules out every even-support nonsquare free part at d>1, which would instead require W_d>3/2. Consequently **each d>1 is charged**. If 3 is ordinary, S₁={3} and its charge is zero because 3+1=4. If 3 is repeated, C₁=3 already contributes one. We have proved the stronger inequality
+```
+R ≥ τ(a)−1 + 1_{v₃(n)>1}.
+```
 
 ## Even binary valuation
 
 Now B≥4. Each free odd-support d>1 forces a terminal of exponent 2^t s+1. The same prime cannot belong to two distinct parts. At most one such d is free for each s. If d has prime-exponent vector e_i, its corresponding s has exponents max(0,e_i−1), so there are ∏b_i possible s when m>1. If k is even, the ∏(b_i−1) choices where every exponent of s is positive force d to have all k prime factors and hence even support. They cannot represent an odd-support part.
 
-At most one even-support d>1 can be free. If d=1 is itself free it has W₁=2^K/(B+1) with 1≤W₁<2. The unique possible numerator is 2B, hence W₁≥8/5, incompatible with a second free weight >3/2. Thus d=1 and all even-support d>1 together contribute at most one free part. Subtracting the resulting upper bound on free indices from τ(m) proves the displayed estimate. For k≥2 one has τ(m)−∏b_i−1≥Σb_i by expanding ∏(1+b_i). For k=2 the parity correction yields b₁b₂+1.
+A free even-support d>1 must contain the ordinary terminal 3 by the path-product bound; in particular at most one can be free. If d=1 is itself free it has W₁=2^K/(B+1) with 1≤W₁<2. The unique possible numerator is 2B, hence W₁≥8/5, incompatible with a second free weight >3/2. Thus d=1 and all even-support d>1 together contribute at most one free part. Subtracting the resulting upper bound on free indices from τ(m) proves the displayed estimate. For k≥2 one has τ(m)−∏b_i−1≥Σb_i by expanding ∏(1+b_i). For k=2 the parity correction yields b₁b₂+1.
 
 ## Descent from any complete set of free divisor parts
 
@@ -75,6 +84,6 @@ therefore has unitary ratio (1+B^−v)∏_(d|v)W_d=2. Its odd part is squarefree
 
 In particular, when R=0 every divisor ideal is free, so the only ambient possibilities are the three already classified by Graham. At a=2 and v=1 the root 5 supplies 3, giving 60. The only further prime-base extension of this case has v=3 and a=6: the new factor is 13, which supplies 7, giving 87360. At v=9 the factor C₉=4033 contains 37, which would supply 19 and then the already supplied 5. At a=1 the single ordinary root 3 gives 6. Entirely free ideals with t≥2 are impossible. These observations do not require a Mersenne-prime search.
 
-The five known unitary perfect integers have (a,R) respectively (1,0), (2,0), (1,2), (6,0), (18,4). The odd-a bound is immediate in the first and third examples. The only examples with m>1 and even a have odd parts of a equal to 3 and 9, both prime powers; thus no two-base example is being asserted. Wall's fifth number has odd repeated factor 5⁴. Direct multiplication verifies the unitary identity in each case. [Subbarao–Warren, 1966](https://doi.org/10.4153/CMB-1966-018-4) · [Wall, 1975](https://doi.org/10.4153/CMB-1975-021-9)
+The five known unitary perfect integers have (a,R) respectively (1,0), (2,0), (1,2), (6,0), (18,4). The odd-a bound is immediate in the first and third examples. The only examples with m>1 and even a have odd parts of a equal to 3 and 9, both prime powers; thus no two-base example is being asserted. Wall's fifth number has odd repeated factor 5⁴. The [exact integer replay](verify_general_divisor_budget.mjs) checks all five unitary identities, actual charges and squarefree descents; their total binary-branch charges are respectively 0,0,1,0,3. It independently enumerates the allowed s for each of the 256 odd m≤511. [Subbarao–Warren, 1966](https://doi.org/10.4153/CMB-1966-018-4) · [Wall, 1975](https://doi.org/10.4153/CMB-1975-021-9)
 
 This is an ordinary mathematical proof reviewed on December 5, 2026. The counting and conditional descent statements extend the W154 cyclotomic allocation beyond its unique-53 setting. Graham supplies the prior forest method and squarefree classification; Subbarao and Warren give the basic product identity, parity conditions, and finiteness at fixed binary exponent or fixed number of primes. The divisor-count inequalities and their conditional application to arbitrary ambient n have no Lean kernel receipt.
