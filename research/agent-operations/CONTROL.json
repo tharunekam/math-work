@@ -1,6 +1,6 @@
 {
   "previous_control": "0f6dacb8741626f295326974d10e31d5ce95d5f1",
-  "revision": 1917,
+  "revision": 1918,
   "schema_version": 1,
   "tasks": {
     "cleanup:a187142-receipt-11384-disposition": {
@@ -577,6 +577,14 @@
       "reason": "Verified proof is in the signed publisher intake merged by math-work #226. Upstream PR creation was denied by the integration, GitHub's authenticated comparison returned 500, and the post-error exact-head lookup returned zero PRs. Await signed delivery or restored upstream PR creation. This task holds no lease.",
       "run_id": "w68-seven-point-publication-20261205"
     },
+    "cleanup:publish-w116-erdos107-five-file-batch": {
+      "checkpoint": null,
+      "expires_at": "2026-12-05T10:28:06.416467Z",
+      "generation": 1,
+      "opened_at": "2026-12-05T08:58:06.416467Z",
+      "phase": "work",
+      "run_id": "w116-publisher-handoff-20261205"
+    },
     "cleanup:publisher-green14-dependency-retry-20261204": {
       "checkpoint": {
         "commit": "cfc1a23a0ae77903824781d1d0e699d5c2bf7848",
@@ -888,12 +896,12 @@
       "run_id": "w16-independent-pascal-array-20261205t0754z"
     },
     "cleanup:w16-superadditive-pascal-countermodel-dec05": {
-      "generation": 1,
-      "phase": "work",
       "checkpoint": null,
-      "run_id": "w16-superadditive-dec05t0854z",
       "expires_at": "2026-12-05T10:24:21Z",
-      "opened_at": "2026-12-05T08:54:21Z"
+      "generation": 1,
+      "opened_at": "2026-12-05T08:54:21Z",
+      "phase": "work",
+      "run_id": "w16-superadditive-dec05t0854z"
     },
     "cleanup:w20-force383-publication-20261204": {
       "checkpoint": {
@@ -988,57 +996,6 @@
       "phase": "work",
       "run_id": "jsp801-auto-20261205t0656z"
     },
-    "lefttosolve:arxiv-1810.06660.R2.H1.R1.H2.R2.H1": {
-      "checkpoint": {
-        "commit": "532c8736abc58cf5690b8805b48d1e7a52dd94af",
-        "path": "cleanup/w07-proof-review-20261204/publication-reconcile/ready-queue-priority.json"
-      },
-      "expires_at": null,
-      "generation": 1,
-      "opened_at": "2026-12-03T08:50:13Z",
-      "phase": "blocked",
-      "proof_sha256": "19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5",
-      "reason": "Earlier exact-file PR 186452 by AlexZander-666 remains open/unmerged at head 388dbc352d1eeb9f0fe90d3fb626e7582b9c7685, rechecked 2026-12-04T00:52:16Z. Its changed-files list covers this exact path; signed-queue absence does not release an earlier PR. Preserve accepted source and publisher intake. Resume after the earlier filing's disposition changes, then recheck current canonical proof bytes and exact-path priority.",
-      "run_id": "review-a280430-20261204-0040"
-    },
-    "lefttosolve:arxiv-2402.00648": {
-      "checkpoint": {
-        "commit": "5c9a2b2e5bde2038bbdea8a186fcbcf7ea03640e",
-        "path": "verification/oma-publication/landing-followthrough-20261204.json"
-      },
-      "destination": "https://github.com/lefttosolve2/open-math-agents/commit/8126da9271f0e6aa5089621a7f04cd63d39fe755",
-      "expires_at": null,
-      "generation": 1,
-      "merge_commit": "8126da9271f0e6aa5089621a7f04cd63d39fe755",
-      "opened_at": "2026-12-03T11:54:02Z",
-      "phase": "complete",
-      "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
-      "run_id": "canonical-landings-20261204t1100z",
-      "submission": "https://lefttosolve.com/api/submissions/5d8552b46dfc9f5a11686e8b"
-    },
-    "lefttosolve:arxiv-2602.07563": {
-      "checkpoint": {
-        "commit": "d0b4a07dd61120b80384a6a8ff2ebc6c5d9cbbc0",
-        "path": "research/math-fleet/workers/w24/runs/w24-resume-20261205-0527/CHECKPOINT.json"
-      },
-      "expires_at": "2026-12-05T07:16:53Z",
-      "generation": 4,
-      "opened_at": "2026-12-03T22:42:17Z",
-      "phase": "work",
-      "run_id": "w24-resume-20261205-0527"
-    },
-    "lefttosolve:arxiv-2609.07551": {
-      "checkpoint": {
-        "commit": "4b10553c38615f8dbf52349226dd14d35d511848",
-        "path": "cleanup/w08-midpoint-rigidity-prior-proof/STATE.json"
-      },
-      "expires_at": null,
-      "generation": 1,
-      "opened_at": "2026-12-03T14:10:49Z",
-      "phase": "blocked",
-      "reason": "W08 released the source problem after reporting JD Jones’s verified midpoint-rigidity proof (desk note 1096677). PR 140432 registered the statement. A faithful 4.33.1 port and an exact bridge between the two short-geodesic hypotheses would be needed for a catalog proof, with prior authorship preserved.",
-      "run_id": "w60-midpoint-prior-proof-20261205"
-    },
     "lefttosolve:Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
       "checkpoint": {
         "commit": "0d3388a5575e00a5a7c21744d108aa3e9a371e91",
@@ -1053,17 +1010,6 @@
       "proof_sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4",
       "run_id": "w28-bondy-reconcile-20261204-1832",
       "submission": "https://lefttosolve.com/api/submissions/180f504c5a38d410564b6c13"
-    },
-    "lefttosolve:erdos-132": {
-      "checkpoint": {
-        "commit": "bdec56c7fce36948dbc38c576445b25c556e71ef",
-        "path": "research/math-fleet/workers/w50/STATE.json"
-      },
-      "expires_at": "2026-12-05T09:33:03Z",
-      "generation": 1,
-      "opened_at": "2026-12-04T22:23:30.000Z",
-      "phase": "work",
-      "run_id": "w50-erdos132-20261204"
     },
     "lefttosolve:Erdos1013.erdos_1013.parts.ii.R2.H1": {
       "checkpoint": {
@@ -1830,6 +1776,103 @@
       "opened_at": "2026-12-04T00:17:00Z",
       "phase": "work",
       "run_id": "w05-20261205t0649z-resume33"
+    },
+    "lefttosolve:OeisA308734.conjecture": {
+      "checkpoint": {
+        "commit": "22ba9b55f4c3bd4c92f6f13f2fe751698b636e6d",
+        "path": "research/math-fleet/workers/w105/STATE.json"
+      },
+      "expires_at": null,
+      "generation": 15,
+      "opened_at": "2026-12-04T06:26:44Z",
+      "phase": "work",
+      "reason": "Explicit user-directed new full cash-prize lane after existing owned submission audit. Existing active work and pending publication owners are preserved; latest user Phase 2 selects an unclaimed full prize target. The unchanged planner reports track-wide finish_existing_work; this new authorized assignment is recorded directly with all ownership, exact-snapshot and CAS guards retained.",
+      "run_id": "w105-sun-hourly-20261205t0834z"
+    },
+    "lefttosolve:Rule30.centerColumn_not_eventually_periodic": {
+      "checkpoint": {
+        "commit": "3c2963f0dd5e8b6fb32b009998ada0534970659b",
+        "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/WEST-EDGE-READOUT.md"
+      },
+      "expires_at": "2026-12-05T10:11:10Z",
+      "generation": 5,
+      "opened_at": "2026-12-03T22:16:30Z",
+      "phase": "work",
+      "run_id": "w51-rule30-20261205t0806z"
+    },
+    "lefttosolve:VizingConjecture.vizing_conjecture.R2.H1": {
+      "checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "expires_at": null,
+      "generation": 1,
+      "opened_at": "2026-11-30T05:06:21.348827Z",
+      "phase": "blocked",
+      "reason": "Exact direct proof proofs/VizingConjecture.vizing_conjecture.R2.H1.lean is already integrated on canonical main87158cd86a710b034b0adaf0ccb21c1a15686a21 as bloba7fcafddc3d09749b3e4c5dda25a83951d750d48. The prerequisite is also present and unchanged. This historical queue entry is not an unsolved exact target; do not duplicate it. This records existing repository integration only, not a new proof, checker run, submission or acceptance credit.",
+      "run_id": "interactive-w10-20261202-mo518349-review"
+    },
+    "lefttosolve:arxiv-1810.06660.R2.H1.R1.H2.R2.H1": {
+      "checkpoint": {
+        "commit": "532c8736abc58cf5690b8805b48d1e7a52dd94af",
+        "path": "cleanup/w07-proof-review-20261204/publication-reconcile/ready-queue-priority.json"
+      },
+      "expires_at": null,
+      "generation": 1,
+      "opened_at": "2026-12-03T08:50:13Z",
+      "phase": "blocked",
+      "proof_sha256": "19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5",
+      "reason": "Earlier exact-file PR 186452 by AlexZander-666 remains open/unmerged at head 388dbc352d1eeb9f0fe90d3fb626e7582b9c7685, rechecked 2026-12-04T00:52:16Z. Its changed-files list covers this exact path; signed-queue absence does not release an earlier PR. Preserve accepted source and publisher intake. Resume after the earlier filing's disposition changes, then recheck current canonical proof bytes and exact-path priority.",
+      "run_id": "review-a280430-20261204-0040"
+    },
+    "lefttosolve:arxiv-2402.00648": {
+      "checkpoint": {
+        "commit": "5c9a2b2e5bde2038bbdea8a186fcbcf7ea03640e",
+        "path": "verification/oma-publication/landing-followthrough-20261204.json"
+      },
+      "destination": "https://github.com/lefttosolve2/open-math-agents/commit/8126da9271f0e6aa5089621a7f04cd63d39fe755",
+      "expires_at": null,
+      "generation": 1,
+      "merge_commit": "8126da9271f0e6aa5089621a7f04cd63d39fe755",
+      "opened_at": "2026-12-03T11:54:02Z",
+      "phase": "complete",
+      "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
+      "run_id": "canonical-landings-20261204t1100z",
+      "submission": "https://lefttosolve.com/api/submissions/5d8552b46dfc9f5a11686e8b"
+    },
+    "lefttosolve:arxiv-2602.07563": {
+      "checkpoint": {
+        "commit": "d0b4a07dd61120b80384a6a8ff2ebc6c5d9cbbc0",
+        "path": "research/math-fleet/workers/w24/runs/w24-resume-20261205-0527/CHECKPOINT.json"
+      },
+      "expires_at": "2026-12-05T07:16:53Z",
+      "generation": 4,
+      "opened_at": "2026-12-03T22:42:17Z",
+      "phase": "work",
+      "run_id": "w24-resume-20261205-0527"
+    },
+    "lefttosolve:arxiv-2609.07551": {
+      "checkpoint": {
+        "commit": "4b10553c38615f8dbf52349226dd14d35d511848",
+        "path": "cleanup/w08-midpoint-rigidity-prior-proof/STATE.json"
+      },
+      "expires_at": null,
+      "generation": 1,
+      "opened_at": "2026-12-03T14:10:49Z",
+      "phase": "blocked",
+      "reason": "W08 released the source problem after reporting JD Jones’s verified midpoint-rigidity proof (desk note 1096677). PR 140432 registered the statement. A faithful 4.33.1 port and an exact bridge between the two short-geodesic hypotheses would be needed for a catalog proof, with prior authorship preserved.",
+      "run_id": "w60-midpoint-prior-proof-20261205"
+    },
+    "lefttosolve:erdos-132": {
+      "checkpoint": {
+        "commit": "bdec56c7fce36948dbc38c576445b25c556e71ef",
+        "path": "research/math-fleet/workers/w50/STATE.json"
+      },
+      "expires_at": "2026-12-05T09:33:03Z",
+      "generation": 1,
+      "opened_at": "2026-12-04T22:23:30.000Z",
+      "phase": "work",
+      "run_id": "w50-erdos132-20261204"
     },
     "lefttosolve:mo-121687": {
       "checkpoint": {
@@ -2634,18 +2677,6 @@
       "reason": "The exact target proofs/oeis-a401368.R1.H1.lean is already integrated on canonical lefttosolve2/open-math-agents:main at 4b584d60884b0c2a79e654d72f671bccde8981ec as Git blob 0412a23dfd69387e56432fec32b1a2ed1b50b612. Those bytes differ from the archived w08 fleet proof Git blob 65842044b6b04ae5b98dfe4f039916416050104d, whose original SHA-256 c09a4265ff4ed9dc39c45f1d6574b30f527818a9354386fbe85b26e86a9fba49, source and accepted receipt remain preserved in the audit. Exclude this exact target from unsolved work. This replaces the obsolete wait on PR152870; it does not credit the fleet proof as merged and preserves original w08 attribution. Resume only after a material change to the canonical statement or a separately authorized, independently reviewed optimization that passes fresh canonical, ownership and exact-file priority checks.",
       "run_id": "w21-canonical-records-20261204"
     },
-    "lefttosolve:OeisA308734.conjecture": {
-      "checkpoint": {
-        "commit": "22ba9b55f4c3bd4c92f6f13f2fe751698b636e6d",
-        "path": "research/math-fleet/workers/w105/STATE.json"
-      },
-      "expires_at": null,
-      "generation": 15,
-      "opened_at": "2026-12-04T06:26:44Z",
-      "phase": "work",
-      "reason": "Explicit user-directed new full cash-prize lane after existing owned submission audit. Existing active work and pending publication owners are preserved; latest user Phase 2 selects an unclaimed full prize target. The unchanged planner reports track-wide finish_existing_work; this new authorized assignment is recorded directly with all ownership, exact-snapshot and CAS guards retained.",
-      "run_id": "w105-sun-hourly-20261205t0834z"
-    },
     "lefttosolve:opg-stable-set-meeting-all-longest-directed-paths.R2.H1": {
       "checkpoint": {
         "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
@@ -2669,29 +2700,6 @@
       "phase": "blocked",
       "reason": "The full prime-modulus cyclic negation is kernel-checked in math-work PR #54 (proof SHA-256 a1012f967cb328c756cd907e28bec7b7019c88fcd461a419cbbad90a262b59c0). The registration update was posted at https://github.com/lefttosolve2/open-math-agents/issues/182214#issuecomment-7403449952. Resume when maintainers identify the catalog entry, statement module and declaration, checker polarity, and permitted prerequisite route. Official checking and canonical submission remain pending.",
       "run_id": "prime-publication-46723-20261204-0615"
-    },
-    "lefttosolve:Rule30.centerColumn_not_eventually_periodic": {
-      "checkpoint": {
-        "commit": "3c2963f0dd5e8b6fb32b009998ada0534970659b",
-        "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/WEST-EDGE-READOUT.md"
-      },
-      "expires_at": "2026-12-05T10:11:10Z",
-      "generation": 5,
-      "opened_at": "2026-12-03T22:16:30Z",
-      "phase": "work",
-      "run_id": "w51-rule30-20261205t0806z"
-    },
-    "lefttosolve:VizingConjecture.vizing_conjecture.R2.H1": {
-      "checkpoint": {
-        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
-        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
-      },
-      "expires_at": null,
-      "generation": 1,
-      "opened_at": "2026-11-30T05:06:21.348827Z",
-      "phase": "blocked",
-      "reason": "Exact direct proof proofs/VizingConjecture.vizing_conjecture.R2.H1.lean is already integrated on canonical main87158cd86a710b034b0adaf0ccb21c1a15686a21 as bloba7fcafddc3d09749b3e4c5dda25a83951d750d48. The prerequisite is also present and unchanged. This historical queue entry is not an unsolved exact target; do not duplicate it. This records existing repository integration only, not a new proof, checker run, submission or acceptance credit.",
-      "run_id": "interactive-w10-20261202-mo518349-review"
     },
     "recovery:mo-121687-strict-monotonicity-lean": {
       "checkpoint": {
