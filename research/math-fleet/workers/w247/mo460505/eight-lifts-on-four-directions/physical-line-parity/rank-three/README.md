@@ -45,4 +45,10 @@ Let r be the rank of C modulo 7. Row reduction modulo 7 and lifting the elementa
 
 Consequently neither rank two nor rank three can occur. The argument restricts transitive automorphism actions. It leaves asymmetric geometries and actions of larger rank open.
 
+## Unordered pair and root-direction orbits
+
+The same proof applies whenever a point-transitive group has just two orbits on **unordered** pairs. The common-neighbour counts are symmetric in their pair of arguments, so transitivity on each unordered colour suffices for the strongly regular equations. A physical line with a distinguished point corresponds equivariantly to the unordered pair of its other two points. Hence the number of unordered-pair orbits equals the number of orbits on point-line flags. By transitivity on points this is also the number of orbits of a fixed point stabilizer on its 66 incident lines. Every point-transitive group therefore has **at least three orbits of directions at every root**.
+
+It follows as well that a rank-four point action would have three self-paired non-diagonal orbitals. If two were paired by reversing ordered pairs, there would be only two unordered-pair orbits, already excluded.
+
 Run `node verify-parameters.cjs` to regenerate `parameters.json`. The earlier `../verify.cjs` gives the complete local input for the ray parity used here.
