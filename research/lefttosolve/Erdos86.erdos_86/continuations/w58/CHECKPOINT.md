@@ -2,7 +2,15 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
-## Current research and checker state
+## Bounded-read rows and canonical odd dilation
+
+The proof in *bounded_read_rows.md* shows that for each fixed input read multiplicity and each fixed positive surplus, only boundedly many rows can exceed that surplus with formulas of the given multiplicity. The gates may be arbitrary binary Boolean functions and the formula trees have no depth bound. The pointwise polynomial subrows preserve square-freeness. Commit 972798431991a5ed3712ad235790ca2c51c14dd3 includes the independent finite replay.
+
+Commit 42a9fa23339dddc69a4c84873a20c5bc5fec5fbc assembles the second full Lean reduction, `DegreeBandCriterion.root_iff_bandCap`, using deterministic matching padding on the canonical cubes. Its pinned run [47543954399](https://github.com/tharunekam/math-work/actions/runs/47543954399) on 6e0bc5c14f451de8f63de8489497e16ea121382b is queued. The exact unrestricted analytic problem is to prove the resulting price cap for some fixed positive vertex-degree bandwidth and price.
+
+The original artifact ZIPs for the verified `QuadraticBias`, `OrderedModular`, and `SubcubeCount` sources are linked in *receipts/20261205T1650Z-verified-and-diagnostics.json*. The first two standalone jobs and the individual counting module all compiled with warnings treated as errors and only the standard axioms. Corrected `IntegralEmpty` and `SubcubeFiber` are under recheck in [47544441512](https://github.com/tharunekam/math-work/actions/runs/47544441512) and [47544441536](https://github.com/tharunekam/math-work/actions/runs/47544441536). An earlier cofinal run [47536901120](https://github.com/tharunekam/math-work/actions/runs/47536901120) individually passed the signed degree identity, regular construction, and cofinal balanced-witness equivalence, then failed at the argument order in `SquarePrices.lower_half`. The exact line has been corrected at b29c564b8ce9bab5e6298bb877312ac3f70c9e9a and awaits a check on the corrected source.
+
+## Earlier integration stages
 
 The finite replacement assembly is in commit 622617841a80aec2c5658d8ea204736176e6a162. The latest pinned integration run [47542215739](https://github.com/tharunekam/math-work/actions/runs/47542215739) on b370bee113e77735e86a28db202d8ae0bca618aa checks the full replacement proof, its degree-energy consequence, row stability and the abstract matching extension. The preceding integration runs are [47540428758](https://github.com/tharunekam/math-work/actions/runs/47540428758) and [47538477341](https://github.com/tharunekam/math-work/actions/runs/47538477341). All three cofinal runs were still queued at 16:38 UTC. Use each emitted module's own status and exact source hash. Two independent passing canonical-packing ZIP receipts are preserved at 36cecf53fc04af0f037564f2c8c735f7b08ea07c.
 
