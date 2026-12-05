@@ -40,7 +40,7 @@ Fix n and c>0. For all x∈D_n and integers K≤k≤2K, consider those balls of 
 
 The resulting g-cost is at most O_(n,c)(w(2K log 2 + O(1))/K). The sum of these bounds for K=2^j converges, by monotonicity and the integral hypothesis on w. Every x∈B∩D_n has such a ball in infinitely many blocks for some c=1/m>0: a radius with positive quotient can be enlarged to the next dyadic radius, losing at most a factor two. Taking the covers over a tail of blocks and then the countable union over m proves g-nullity on every D_n.
 
-The complement of the union of the D_n consists of attained ratios and points lying infinitely often within 1/[d ceil(log₂(2d))⁴] of some r_d as d tends to infinity. The attained ratios are countable. Monotonicity and the integral criterion imply w(t)=O(t), by integrating from t to 2t. Thus the total g-cost of the approximation intervals with d≥D is O(∑_(d≥D) 1/[d log³(2d)]), tending to zero. This completes the proof of the Hausdorff theorem for B.
+The complement of the union of the D_n is contained in the union of the attained ratios and the points lying infinitely often within 1/[d ceil(log₂(2d))⁴] of some r_d as d tends to infinity. The attained ratios are countable. Monotonicity and the integral criterion imply w(t)=O(t), by integrating from t to 2t. Thus the total g-cost of the approximation intervals with d≥D is O(∑_(d≥D) 1/[d log³(2d)]), tending to zero. This completes the proof of the Hausdorff theorem for B.
 
 ## Effective packing for the sparse binary law
 
