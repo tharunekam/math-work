@@ -18,7 +18,8 @@ WORKER_ROOT = 'research/math-fleet/workers/w28'
 WORKER = WORKER_ROOT + '/mo259626'
 RUN_PATH = 'runs/20261204T1907Z-mo259626/'
 REQUEST = WORKER + '/verifier/request.json'
-UPSTREAM = '8c63e18ba679f06c9395c9fe6d7a8a3d08d3799d'
+UPSTREAM = 'cb151dc4c59778f93d1616d2876f36655f85e5d8'
+CANDIDATE_HEAD = 'dcda25e982241bf9c350a711d5902515c20618ce'
 FORMAL = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 MATHLIB = '0df444a360eaa60ab8c11dca51a86af692955474'
 COMPILER = '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
@@ -71,7 +72,8 @@ def valid_request(req):
         require(isinstance(req.get('declaration'), str) and re.fullmatch(r'(?:MathFleet\.W28|OMA\.S_mo_259626)\.(?:[A-Za-z][A-Za-z0-9_]*\.)*[A-Za-z][A-Za-z0-9_]*', req['declaration']), 'invalid lemma declaration')
     else:
         require(req.get('mode') == 'root', 'invalid verification mode')
-        expected = common
+        expected = common | {'candidate_head'}
+        require(req.get('candidate_head') == CANDIDATE_HEAD, 'wrong clean-root commit')
     require(set(req) == expected and req['target'] == TARGET, 'wrong fields or problem')
     for key in expected & {'source', 'goal'}:
         require(isinstance(req[key], str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,96}\.lean', req[key].removeprefix(RUN_PATH)), 'invalid candidate basename')
@@ -107,12 +109,14 @@ def stage_root(raw, oid):
     require(git(CHECKER, 'hash-object', '-w', PROOF) == oid, 'candidate blob differs')
     git(CHECKER, 'update-index', '--add', '--cacheinfo', '100644,' + oid + ',' + PROOF)
     tree = git(CHECKER, 'write-tree')
-    stamp = git(EVIDENCE, 'show', '-s', '--format=%cI', 'HEAD')
-    env = dict(os.environ, GIT_AUTHOR_NAME='w28 verification', GIT_AUTHOR_EMAIL='verifier@localhost',
-               GIT_COMMITTER_NAME='w28 verification', GIT_COMMITTER_EMAIL='verifier@localhost',
+    # Reconstruct the exact local publication commit, including its reviewed metadata.
+    stamp = '2026-12-05T18:40:46+00:00'
+    env = dict(os.environ, GIT_AUTHOR_NAME='Tharun', GIT_AUTHOR_EMAIL='87104995+tharunekam@users.noreply.github.com',
+               GIT_COMMITTER_NAME='Tharun', GIT_COMMITTER_EMAIL='87104995+tharunekam@users.noreply.github.com',
                GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp)
     commit = subprocess.check_output(['git', '-C', CHECKER, 'commit-tree', tree, '-p', UPSTREAM,
-                                      '-m', 'Verify ' + TARGET], env=env).decode().strip()
+                                      '-m', 'Formalize the registered MathOverflow 259626 theorem'], env=env).decode().strip()
+    require(commit == CANDIDATE_HEAD, 'reconstructed submission differs from reviewed clean commit')
     require(git(CHECKER, 'diff', '--name-only', UPSTREAM, commit).splitlines() == [PROOF], 'unexpected Git delta')
     git(CHECKER, 'update-ref', '--no-deref', 'HEAD', commit, UPSTREAM)
     require(git(CHECKER, 'rev-parse', f'HEAD:{PROOF}') == oid, 'candidate readback mismatch')

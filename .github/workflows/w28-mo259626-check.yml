@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 8c63e18ba679f06c9395c9fe6d7a8a3d08d3799d
+          ref: cb151dc4c59778f93d1616d2876f36655f85e5d8
           path: checker
           persist-credentials: false
           sparse-checkout: |
@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          printf '%s  %s\n' 81a8f923d41c696f0662f469b9e678fb75ba269f8d5b55cbe2b66329ff857f1f "$DRIVER" | sha256sum -c -
+          printf '%s  %s\n' 5bf86d749c03ab025563f59562847f65ae529221af80655aa2b284b17ef6b642 "$DRIVER" | sha256sum -c -
           python3 -I "$DRIVER" stage
           slots="$(python3 -I "$DRIVER" slots)"
           printf 'W28_SLOTS=%s\n' "$slots" >> "$GITHUB_ENV"
