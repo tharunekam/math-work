@@ -21,11 +21,13 @@ theorem independent_on_subsequence (G : SimpleGraph Host) (free : G.CliqueFree 3
     ∃ S : Set Host, (∀ w ∈ S, w.len ∈ Set.range L) ∧ G.IsIndepSet S ∧ typeLT S = target := by
   classical
   have layer (n : ℕ) : ∃ f : Row n → Row (L n), StrictMono f := by
-    apply Erdos591Proof.fit
-    change typeLT (Tuple Alphabet n) ≤ typeLT (Tuple Alphabet (L n))
-    rw [tupleType,tupleType,← opow_natCast,← opow_natCast]
-    have hpos : 0 < typeLT Alphabet := zero_lt_two.trans_le Fact.out
-    exact opow_le_opow_right hpos (Nat.cast_le.mpr (inc.id_le n))
+    apply Erdos591Proof.fit (X := Row n) (Y := Row (L n))
+    have hpos : 0 < typeLT Alphabet := zero_lt_one.trans (one_lt_two.trans_le Fact.out)
+    calc typeLT (Row n) = (typeLT Alphabet) ^ n := tupleType Alphabet n
+         _ ≤ (typeLT Alphabet) ^ (L n) := by
+           have hn : (n : Ordinal) ≤ ((L n : ℕ) : Ordinal) := Nat.cast_le.mpr (inc.id_le n)
+           simpa only [opow_natCast] using (opow_le_opow_right hpos hn)
+         _ = typeLT (Row (L n)) := (tupleType Alphabet (L n)).symm
   choose d hd using layer
   let place (w : Host) : Host := point (L w.len) (d w.len w.letters)
   have hm : StrictMono place := by
