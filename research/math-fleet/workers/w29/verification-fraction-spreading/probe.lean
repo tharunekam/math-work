@@ -1620,6 +1620,9 @@ namespace ProfiniteDomain.Components
 
 open ProfiniteDomain.Decomposition
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 /-- On an affine characteristic-zero arithmetic domain of dimension at most one,
 every closed point has height exactly one. -/
 theorem closed_height_one_of_charZero_dimension_one (C : Type) [CommRing C] [IsDomain C]
@@ -1670,12 +1673,12 @@ theorem monic_arithmetic_curve_closed_stalk_dimension
     (C : Type) [CommRing C] [IsDomain C] [CharZero C]
     [Algebra.FiniteType ℤ C] [Ring.KrullDimLE 1 C] (d : ℕ)
     (P : Polynomial (MvPolynomial (Fin d) C)) (hP : P.Monic)
-    (m : MaximalSpectrum (Polynomial (MvPolynomial (Fin d) C) ⧸ Ideal.span {P})) :
+    (m : MaximalSpectrum (AdjoinRoot P)) :
     ringKrullDim (Stalk m) = ((d + 1 : ℕ) : WithBot ℕ∞) := by
   let D := MvPolynomial (Fin d) C
-  let Q := Polynomial D ⧸ Ideal.span {P}
-  letI : Module.Finite D Q := hP.finite_quotient
-  letI : Module.Free D Q := hP.free_quotient
+  let Q := AdjoinRoot P
+  letI : Module.Finite D Q := hP.finite_adjoinRoot
+  letI : Module.Free D Q := hP.free_adjoinRoot
   letI : Algebra.HasGoingDown D Q := Algebra.HasGoingDown.of_flat
   letI : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing ℤ C
   letI : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
@@ -1684,8 +1687,7 @@ theorem monic_arithmetic_curve_closed_stalk_dimension
   have hd := height_maximal_mvPolynomial_of_base C 1 (closed_height_one_of_charZero_dimension_one C) d
     (m.asIdeal.under D) (Ideal.IsMaximal.under D m.asIdeal)
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height m.asIdeal (Stalk m), hu, hd]
-  norm_cast
-  omega
+  norm_cast <;> simp [add_comm]
 
 private theorem finiteType_change_integer_algebra {A : Type} [CommRing A] {a b : Algebra ℤ A}
     (h : @Algebra.FiniteType ℤ A _ _ a) : @Algebra.FiniteType ℤ A _ _ b :=
@@ -1697,10 +1699,8 @@ theorem number_ring_monic_quotient_dimensions (K : Type) [Field K] [NumberField 
     (s : ℤ) (hs : s ≠ 0) (d : ℕ)
     (P : Polynomial (MvPolynomial (Fin d) (Localization.Away (s : NumberField.RingOfIntegers K))))
     (hP : P.Monic)
-    [IsDomain (Polynomial (MvPolynomial (Fin d) (Localization.Away (s : NumberField.RingOfIntegers K))) ⧸
-      Ideal.span {P})] :
-    let C := Localization.Away (s : NumberField.RingOfIntegers K)
-    let Q := Polynomial (MvPolynomial (Fin d) C) ⧸ Ideal.span {P}
+    [IsDomain (AdjoinRoot P)] :
+    let Q := AdjoinRoot P
     let D : WithBot ℕ∞ := (d+1 : ℕ)
     (∀ m : MaximalSpectrum Q, ringKrullDim (Stalk m) = D) ∧ ringKrullDim Q = D ∧
       ∀ x : Q, x ≠ 0 → (∀ m : MaximalSpectrum (Localization.Away x), ringKrullDim (Stalk m) = D) ∧
@@ -1708,7 +1708,7 @@ theorem number_ring_monic_quotient_dimensions (K : Type) [Field K] [NumberField 
   let O := NumberField.RingOfIntegers K
   let C := Localization.Away (s : O)
   let B := MvPolynomial (Fin d) C
-  let Q := Polynomial B ⧸ Ideal.span {P}
+  let Q := AdjoinRoot P
   let D : WithBot ℕ∞ := (d+1 : ℕ)
   have hr := powers_le_nonZeroDivisors_of_noZeroDivisors (Int.cast_ne_zero.mpr hs : (s : O) ≠ 0)
   letI : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors C hr
@@ -1716,7 +1716,7 @@ theorem number_ring_monic_quotient_dimensions (K : Type) [Field K] [NumberField 
   letI : CharZero C := charZero_of_injective_ringHom (IsLocalization.injective C hr)
   have hftC : Algebra.FiniteType ℤ C := Algebra.FiniteType.trans (S := O) inferInstance inferInstance
   have hftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.trans (S := C) hftC inferInstance
-  letI : Module.Finite B Q := hP.finite_quotient
+  letI : Module.Finite B Q := hP.finite_adjoinRoot
   have hftQ : Algebra.FiniteType ℤ Q := Algebra.FiniteType.trans (S := B) hftB inferInstance
   have hcl (m : MaximalSpectrum Q) : ringKrullDim (Stalk m) = D :=
     @monic_arithmetic_curve_closed_stalk_dimension C _ _ _ (finiteType_change_integer_algebra hftC)
