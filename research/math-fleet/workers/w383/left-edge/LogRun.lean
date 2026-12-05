@@ -30,7 +30,6 @@ theorem logarithmic_run_bound (x : Nat → Int → Bool) (seed : Rule30WhiteGap.
   have p2 : 5*s+8*P+8≤15*M := by omega
   have eq : 2^(2*s+7)=128*(M*M) := by
     rw [show 2*s+7=7+(s+s) by omega,Nat.pow_add,Nat.pow_add]
-    rfl
   apply run_le_from_clock x seed law a (5*s) n b ?_ run
   change 8*P*(5*s+8*P+8)≤a
   calc
