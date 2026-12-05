@@ -1,0 +1,7 @@
+# Hosted audit of the 113 legacy destinations
+
+Run 47530878519, job 145707567722, passed both the canonical-priority audit and the signed-receipt-chain replay. The downloaded 23,862-byte ZIP matched GitHub's digest. It contains the 182-path canonical/prerequisite snapshot and the 43,078-entry signed ledger checkpoint. The digest and both member hashes are in HOSTED-113-ARTIFACT.json. Fourteen source-identical canonical files are already accounted for. Twelve destinations have different canonical bytes and 87 are vacant. A vacant destination still needs its prerequisite, current filing priority and owner authorization checks.
+
+The hosted API returned HTTP 500 for three pull requests. The independently read immutable file inventories cover these and the other eleven previously audited pulls. Live pull metadata confirms all fourteen heads and changed-file counts. The additional pull #191242 has a sole commit over its reported base. Native Git enumerated 111 changed paths. Six proofs and one reduction address the Green14 p118 subtree. It remains open. The H2 parent requires a fresh canonical closure check before any future direct filing.
+
+An independent 43-destination input set, now including W250, was replayed from genesis to sequence 43170. It has 32 path-overlap rows and 29 distinct destinations with exact-source receipts. The owner-signed 43098–43103 envelope and its six byte-level bindings are archived separately. Service receipt state and a canonical landing are separate observations.
