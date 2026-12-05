@@ -32,7 +32,7 @@ jobs:
           cd grade
           echo 'leanprover/lean4:v4.33.1' > lean-toolchain
           sha256sum *.lean > source-sha256.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-transversal-sources
           path: grade
@@ -45,7 +45,7 @@ jobs:
       matrix:
         partition: [0, 1, 2, 3]
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: w50-transversal-sources
           path: grade
@@ -67,7 +67,7 @@ jobs:
             if grep -Eq 'warning:|error:|sorryAx|Lean.ofReduceBool' "outputs/$src.log"; then exit 1; fi
             cp "$src.olean" outputs/
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-transversal-${{ matrix.partition }}
           path: grade/outputs
@@ -75,11 +75,11 @@ jobs:
     needs: kernel
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: w50-transversal-sources
           path: grade
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: w50-transversal-[0-3]
           merge-multiple: true
@@ -97,7 +97,7 @@ jobs:
           test "$(ls MatchingFirst*.olean | wc -l)" = 74
           lean -j1 -o ThirteenMatchingsAll.olean ThirteenMatchingsAll.lean 2>&1 | tee all.log
           if grep -Eq 'warning:|error:|sorryAx|Lean.ofReduceBool' all.log; then exit 1; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-thirteen-transversals
           path: grade
