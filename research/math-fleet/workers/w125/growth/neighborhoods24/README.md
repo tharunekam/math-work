@@ -1,16 +1,27 @@
-# The 24-digit layer near repeated leading digits
+# Five complete 24-digit output bands
 
-Across **54,169,655,769 distinct new triangular input indices**, the searches in this archive found zero members of A087597. Together with the earlier neighborhood and separate input-prefix archives this determines the low-output part of the 24-digit layer completely.
+The exhaustive interval searches in this archive and the [input-prefix archive](../../census/layer24-prefix/README.md) cover all **71,558,512,544 triangular inputs** with 24 digits and $D(T(n))<5\cdot10^{21}$. None has a triangular transform. The two new archives together add 137,259,428,247 disjoint 24-digit inputs across their full ranges. Their input sets also include values outside the five bands.
 
-**Every 24-digit A087597 member has output index at least 89,442,719,100 and output triangle at least 4,000,000,000,045,473,764,550.** This lower bound does not establish existence at this length.
+**Any 24-digit A087597 member has output index at least 100,000,000,001 and output triangle at least 5,000,000,000,150,000,000,001.** The numerical certificate gives $j\ge10^{11}$. A separate elementary argument rules out equality by listing all nine possible digit words for $T(10^{11})$ and giving a nonsquare modulus for each. Existence of a member in this decimal length remains open. [Nine-word proof](../power-output-indices/EXPONENT_11.md)
 
-The first three digits of a 24-digit input must be identical if its adjacent-digit transform is below $10^{21}$. For each $b=1,\ldots,9$ all such inputs belong to the closed integer interval from $111b\,10^{21}$ to $(111b+1)10^{21}-1$. Integer square roots give the exact first and last triangular indices. Across these nine intervals there are 9,975,959,939 triangular inputs. The previous and new scans together cover them all. The next output band, $10^{21}\le D<2\cdot10^{21}$, is characterized by three leading input digits $b,b,c$ with $|b-c|=1$. These prefixes contain 19,245,158,544 triangular inputs. After subtracting all scheduled and completed intervals, 53 new shards covering 12,206,785,226 indices completed the band. The third band, $2\cdot10^{21}\le D<3\cdot10^{21}$, has $|b-c|=2$ and 16,359,821,903 triangular inputs. A further 49 disjoint scans completed it by testing 10,723,608,194 new indices. The fourth band has $3\cdot10^{21}\le D<4\cdot10^{21}$ and $|b-c|=3$. Its 14,041,956,101 triangular inputs include 2,089,696,878 in the separately archived input prefix “114”. Fifty-one new disjoint scans, covering 11,323,302,967 indices, completed this band after the previous scans were removed. The first four bands together contain 59,622,896,487 triangular inputs. Each original interval appears separately in the certificate, and the verifier checks disjointness against every earlier interval.
+For a 24-digit input, the padded transform has 23 digits. The first difference occupies the $10^{22}$ position and the second occupies the $10^{21}$ position. An output in band $d\cdot10^{21}\le D<(d+1)\cdot10^{21}$ for $0\le d\le4$ therefore has leading input digits $b,b,c$ with $|b-c|=d$. Conversely every such input lies in that band. Each decimal prefix $e=110b+c$ determines the interval $[e\cdot10^{21},(e+1)\cdot10^{21}-1]$. The verifier computes the exact first and last triangular indices by integer square roots and checks that the archived scan intervals cover every index, with no gaps.
 
-For the stronger bound above, “minimum_outside.py” determines the exact smallest $D(T(n))$ over the remaining input indices after including the separate input-prefix census. This value is 4,000,000,000,023,735,071,512, attained at $n=821921867062$. The algorithm keeps the exact possible index interval for every current decimal prefix of $T(n)$. The differences supplied by the fixed prefix, followed by zero digits, give a lower bound for every completion. Each accepted child appends one possible next digit, and exact square roots intersect the corresponding number interval with the parent index interval. Short intervals are checked by direct arithmetic. Once the smallest pending lower bound reaches the best attained value, the minimum is proved. This run expanded 96 prefixes and evaluated 9855 leaf indices directly. Rounding the resulting bound up to the next triangular output gives the stated conclusion.
+| $d$ | Triangular inputs | Members |
+|---:|---:|---:|
+| 0 | 9,975,959,939 | 0 |
+| 1 | 19,245,158,544 | 0 |
+| 2 | 16,359,821,903 | 0 |
+| 3 | 14,041,956,101 | 0 |
+| 4 | 11,935,616,057 | 0 |
+| **Total** | **71,558,512,544** | **0** |
+
+In the fifth band 44 new intervals cover 9,854,985,236 indices. The input prefix 115, already covered in the input-prefix archive, contributes the other 2,080,630,821 indices.
+
+The smallest transform on the complement of all archived input intervals is **5,000,000,000,012,398,305,252** at $n=948683298050$. The optimizer partitions each of the eight remaining index intervals by successive digits of $T(n)$. Each fixed prefix of the input gives a rigorous lower bound for the transform when its remaining differences are filled with zeros. Each branch intersects the index interval determined by the next input digit using exact integer square roots. Short intervals are checked directly. Once every pending bound reaches the best attained value, the minimum is proved. The final check expanded 80 prefixes and evaluated 7,843 indices directly. Rounding the complement minimum up to the next triangle independently gives the same first candidate $T(10^{11})$.
 
 ## Enumerators
 
-The 240 new intervals are split by method. Twelve intervals, totaling 2,000,000,004 input indices, used the previous wide C++ enumerator. The other 228 intervals, totaling 52,169,655,765 indices, used the strided C++ enumerator in this directory. Reported positives, when present, are replayed by both C++ executables and a separate arbitrary-precision decimal-string calculation.
+The 284 new intervals are split by method. Twelve intervals, totaling 2,000,000,004 input indices, used the previous wide C++ enumerator. The other 272 intervals, totaling 62,024,641,001 indices, used the strided C++ enumerator in this directory. Reported positives, when present, are replayed by both C++ executables and a separate arbitrary-precision decimal-string calculation.
 
 The strided enumerator first writes $n=200000q+r$. Since both $T(200000q)$ and $200000qr$ are multiples of 100000, the last five digits of $T(n)$ coincide with those of $T(r)$, including zero padding. The last four adjacent differences therefore depend only on $r$. If they are not a triangular residue modulo 625, the whole transform cannot be triangular. All triangular residues are included because $T(j+625)\equiv T(j)\pmod{625}$. Exactly 96,612 of the 200,000 index classes survive this necessary test.
 
@@ -23,6 +34,7 @@ Both programs recovered four registered high positives. An instrumented version 
 ~~~sh
 python3 verify.py
 python3 ../../census/layer24-prefix/verify.py
+python3 verify_bands.py --prefix ../../census/layer24-prefix/coverage.json
 python3 minimum_outside.py --prefix ../../census/layer24-prefix/coverage.json
 ~~~
 
