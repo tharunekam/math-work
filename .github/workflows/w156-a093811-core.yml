@@ -1,0 +1,46 @@
+name: Check A093811 pure kernel bounds
+on:
+  push:
+    branches: [research/math-fleet/w156]
+    paths:
+      - .github/workflows/w156-a093811-core.yml
+      - research/math-fleet/workers/w156/components/FiniteHeads.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w156
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check the common arithmetic and both finite bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          env ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 lean --version | tee results/lean-version.txt
+          worker=research/math-fleet/workers/w156
+          python3 -I "$worker/evidence/verify.py" | tee results/finite-python.txt
+          for name in Certificate ScaleBounds Normalize PaddingArithmetic FiniteHeads; do
+            file="$worker/components/$name.lean"
+            sha256sum "$file" | tee -a results/source.sha256
+            env ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 lean -j1 -DwarningAsError=true "$file" > "results/$name.log" 2>&1 || { cat "results/$name.log"; exit 1; }
+            echo "$name: accepted" | tee -a results/accepted.txt
+          done
+      - name: Preserve exact source hashes and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w156-analytic-core-${{ github.sha }}
+          path: results
