@@ -17,6 +17,11 @@ assert.equal(root.length,17);assert.equal(allowed.size,659);assert.equal(manifes
 const out=new Set(Array.from({length:V},(_,x)=>x).filter(x=>!allowed.has(x)||excluded.includes(x)));
 assert(root.every(x=>!out.has(x)));
 const baseD=new Int16Array(V).fill(-1);for(const [d,s] of defectsOfSample(corpus.sample_record))baseD[d]=s;
+if(manifestFile.native_model){
+ const model=manifestFile.native_model;
+ assert(Number.isInteger(model.signed_id)&&model.signed_native_table.length===13);
+ for(const [d,s] of model.signed_native_table){assert(d===rep[d]&&(baseD[d]===-1||baseD[d]===s));baseD[d]=baseD[neg[d]]=s;}
+}
 const baseNonshort=new Set(data.certified_nonshort);for(let d=1;d<V;d++)if(baseD[d]>0){baseNonshort.add(rep[d]);baseNonshort.add(rep[baseD[d]]);}
 let D,nonshort;
 const masks=maskPaths.map(p=>{const m=read(p),b=inflateSync(Buffer.from(m.bitmask_zlib_base64,'base64'));assert.equal(hash(b),m.bitmask_sha256);return [m.bitmask_sha256,b];});
@@ -88,7 +93,7 @@ for(const t of manifestFile.opts){
    const universe=[...allowed].filter(x=>!out.has(x)&&!base.points.includes(x)).sort((a,b)=>a-b);
    for(const x of universe)records.push(test(x));
  }
- const result={sample:323,plane:1,t,dir:e,dirs,base,records,allowed_at_start:allowed.size,
+ const result={...(manifestFile.native_model?{native_id:manifestFile.native_model.signed_id}:{}),sample:323,plane:1,t,dir:e,dirs,base,records,allowed_at_start:allowed.size,
   newly_excluded_by_proved_p1_exterior:[...allowed].filter(x=>out.has(x)),ambient_completion_proved:false};
  writeFileSync(output+'.part',JSON.stringify(result)+'\n');renameSync(output+'.part',output);
  console.log(t,base.status,base.points.length,records.length,records.filter(r=>!r.terminal).length);
