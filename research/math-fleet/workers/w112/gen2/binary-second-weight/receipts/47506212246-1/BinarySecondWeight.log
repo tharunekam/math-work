@@ -1,0 +1,75 @@
+BinarySecondWeight.lean:28:30: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 : ℕ) → ℕ → Face x_0 → Family x_0
+BinarySecondWeight.lean:42:8: error: 'change' tactic failed, pattern
+  (E.card - 1) % 2 = 1 ↔ E.card % 2 = 1 ∧ ¬r ⊆ t ∨ r ⊆ t ∧ ¬E.card % 2 = 1
+is not definitionally equal to target
+  (E.card - 1) % 2 = 1 ↔
+    {s ∈ W | s ⊆ t}.card % 2 = 1 ∧ t ∉ SecondWeight.star n r ∨ t ∈ SecondWeight.star n r ∧ ¬{s ∈ W | s ⊆ t}.card % 2 = 1
+BinarySecondWeight.lean:45:6: error: unsolved goals
+case neg
+m n : ℕ
+W : Family m
+r : Face m
+t : Finset (Fin m)
+hcard : t.card = n + 1
+E : Finset (Finset (Fin m)) := {s ∈ W | s ⊆ t}
+hw : r ∈ W
+he : {s ∈ Finset.erase W r | s ⊆ t} = E.erase r
+hr : ¬r ⊆ t
+hn : r ∉ E
+⊢ {s ∈ W | s ⊆ t}.card % 2 = 1 ↔
+    {s ∈ W | s ⊆ t}.card % 2 = 1 ∧ t ∉ SecondWeight.star n r ∨ t ∈ SecondWeight.star n r ∧ {s ∈ W | s ⊆ t}.card % 2 = 0
+BinarySecondWeight.lean:57:8: error: 'change' tactic failed, pattern
+  (E.card + 1) % 2 = 1 ↔ E.card % 2 = 1 ∧ ¬r ⊆ t ∨ r ⊆ t ∧ ¬E.card % 2 = 1
+is not definitionally equal to target
+  (E.card + 1) % 2 = 1 ↔
+    {s ∈ W | s ⊆ t}.card % 2 = 1 ∧ t ∉ SecondWeight.star n r ∨ t ∈ SecondWeight.star n r ∧ ¬{s ∈ W | s ⊆ t}.card % 2 = 1
+BinarySecondWeight.lean:60:6: error: unsolved goals
+case neg
+m n : ℕ
+W : Family m
+r : Face m
+t : Finset (Fin m)
+hcard : t.card = n + 1
+E : Finset (Finset (Fin m)) := {s ∈ W | s ⊆ t}
+hw : r ∉ W
+hr : ¬r ⊆ t
+he : {s ∈ insert r W | s ⊆ t} = E
+⊢ {s ∈ W | s ⊆ t}.card % 2 = 1 ↔
+    {s ∈ W | s ⊆ t}.card % 2 = 1 ∧ t ∉ SecondWeight.star n r ∨ t ∈ SecondWeight.star n r ∧ {s ∈ W | s ⊆ t}.card % 2 = 0
+BinarySecondWeight.lean:67:2: error: unsolved goals
+case neg
+m n : ℕ
+W : Family m
+r : Face m
+t : Finset (Fin m)
+hcard : ¬t.card = n + 1
+⊢ t ∉ SecondWeight.star n r
+BinarySecondWeight.lean:36:24: error: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E, and_left_comm, and_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BinarySecondWeight.lean:47:16: error: This simp argument is unused:
+  hr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BinarySecondWeight.lean:66:16: error: This simp argument is unused:
+  hr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BinarySecondWeight.lean:107:32: error: invalid `▸` notation, expected result type of cast is 
+  a ∈ insert b r
+however, the equality 
+  h
+of type 
+  (fun w => insert w r) a = (fun w => insert w r) b
+does not contain the expected result type on either the left or the right hand side
