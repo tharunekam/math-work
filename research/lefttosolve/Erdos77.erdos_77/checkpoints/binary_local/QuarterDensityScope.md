@@ -25,3 +25,19 @@ prove pₕ≤1/√(h+1) by induction. The two block choices are independent. Whe
 Consequently, along any sequence with r+b=o(√n) and these divisibility conditions on n, the density tends to 1/4. This includes residual sizes growing logarithmically with n. The constant 1/4 cannot be uniformly decreased by a fixed amount using only the pairwise common-coordinate requirements. The block construction does not assert that the common coordinates form the necessary colored cliques in an avoiding old graph. Any stronger bound that persists at Ramsey growth scales must exploit more structure, such as the internal colors or simultaneous validity against every forbidden clique.
 
 For r=b=1 there is also an exact finite equality example. Fix one coordinate to 1 and a different coordinate to 0, leaving all other coordinates free. Its cardinality is exactly 2ⁿ/4.
+
+## Independent biased attachments and their reflections
+
+Let μ choose coordinate i independently with probability p_i for a red edge. Let ν use 1−p_i at every coordinate. Write U and D for the upward and downward closures of admissible rows. With r,b positive, U and its coordinatewise complement image are disjoint, as are D and its complement image. Thus μ(U)+ν(U)≤1 and μ(D)+ν(D)≤1. Harris's inequality for independent, possibly non-identically biased coordinates gives μ(F)≤μ(U)μ(D) and ν(F)≤ν(U)ν(D). Cauchy–Schwarz for the two-component vectors yields
+
+    √μ(F) + √ν(F)
+      ≤ √μ(U)√μ(D) + √ν(U)√ν(D)
+      ≤ √[(μ(U)+ν(U))(μ(D)+ν(D))] ≤ 1.
+
+In particular μ(F)ν(F)≤1/16. Uniform coordinates specialize to μ(F)≤1/4. The W16 module ConditionedSelection.lean already verifies positive association for general biased coordinates; applying it to the increasing event U and the complement of the decreasing event D gives the required negative correlation. The reflected bound above is a written derivation.
+
+For an anchor row A∈F, additional information from the graph is retained by counting the red r-cliques inside A and the blue b-cliques outside A. Write c_R and c_B for those counts. A feasible word must select an entire one of the former and omit an entire one of the latter. Under uniform bits these events involve disjoint coordinate blocks and are independent. The ordinary union bound therefore gives
+
+    μ(F) ≤ min(1,c_R·2⁻ʳ) min(1,c_B·2⁻ᵇ).
+
+This conditional bound can be much smaller than one quarter on graphs with few witnesses at the chosen anchor. Deriving such sparsity at infinitely many actual Ramsey scales is an additional mathematical requirement.
