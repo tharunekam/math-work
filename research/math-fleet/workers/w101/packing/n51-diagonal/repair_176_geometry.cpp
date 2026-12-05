@@ -27,7 +27,9 @@ struct Repair{
  }
 };
 int main(int argc,char**argv){
- if(argc!=4)return 2;
+ if(argc!=4 && argc!=5)return 2;
+ const bool selected=argc==5 && std::string(argv[4])=="selected";
+ if(argc==5 && !selected)return 2;
  int r=std::stoi(argv[1]),order=std::stoi(argv[3]);auto budget=std::stoull(argv[2]);
  int id,n;M small;
  while(std::cin>>id>>std::hex>>small>>std::dec>>n){
@@ -35,7 +37,12 @@ int main(int argc,char**argv){
    for(int i=0;i<n;++i){Tile t;std::cin>>t.k>>t.x>>t.y>>t.w>>t.h;
      if(target&(M{1}<<(t.k-1)))q.retained.push_back(t);
    }
-   q.branch(0,r,0);
+   if(selected){
+     M release; if(!(std::cin>>std::hex>>release>>std::dec))return 2;
+     M allowed=0;for(auto t:q.retained)allowed|=M{1}<<(t.k-1);
+     if((release & ~allowed) || std::popcount(release)!=r)return 2;
+     q.branch(0,0,release);
+   }else q.branch(0,r,0);
    std::cout<<"result "<<id<<" "<<std::hex<<small<<std::dec<<" "<<r<<" "<<q.retained.size()<<" "<<q.trials<<" "<<q.nodes<<" "<<q.exhausted<<" "<<q.partial;
    for(M m:q.open)std::cout<<" "<<std::hex<<m<<std::dec;
    std::cout<<"\n";
