@@ -1,0 +1,1 @@
+The proof in W69KernelH9.lean certifies the 513 marks in finite/D1-H9.json by checking the disjointness of positive-difference bitsets in Lean's kernel. It reuses W96BitCertificate.lean from worker W96, source commit 4fa5ba17415d039debd248e2fd3f55a2841e231e. The coefficient is one and the finite horizon is nine. The unrestricted conjecture remains open.
