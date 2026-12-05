@@ -59,7 +59,7 @@ theorem registered_augmented {X : Family m} (c : IsComplex X) : registered (augm
   exact Finset.erase_insert hn
 
 theorem complement_card (s : Face m) : s.card + sᶜ.card = m := by
-  have h : sᶜ.card = m - s.card := by simp
+  have h : sᶜ.card = m - s.card := by rw [Finset.card_compl, Fintype.card_fin]
   have le : s.card ≤ m := by simpa using Finset.card_le_card (Finset.subset_univ s)
   omega
 
