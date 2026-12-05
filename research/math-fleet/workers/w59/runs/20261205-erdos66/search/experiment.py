@@ -138,4 +138,12 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    if plan.get('mode') == 'lp-refit':
+        refit = plan['lp_refit']
+        subprocess.run([sys.executable, '-u', str(search / 'hosted_lp_refits.py'),
+                        '--budget', str(refit['seconds']), '--target', str(refit['target']),
+                        '--seed', str(refit['seed']), '--jobs', str(refit['jobs']),
+                        '--lp-seconds', str(refit['lp_seconds']), '--walk-seconds', str(refit['walk_seconds']),
+                        '--refresh-seconds', str(refit['refresh_seconds'])], check=True)
+    else:
+        run()
