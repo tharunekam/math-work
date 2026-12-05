@@ -14,6 +14,12 @@ theorem HCWestIn.high_mem {i j : ℕ} {xs : List Cell} (h : HCWestIn i j xs) :
   | here => simp
   | later a _ ih => exact List.mem_cons_of_mem a ih
 
+theorem HCWestIn.low_mem {i j : ℕ} {xs : List Cell} (h : HCWestIn i j xs) :
+    (i,j) ∈ xs := by
+  induction h with
+  | here => simp
+  | later a _ ih => exact List.mem_cons_of_mem a ih
+
 /-- Once a west edge has been traversed, its former marked cell contains
 the old value of its western neighbor minus one. The cell southwest of it
 has retained its original entry through the entire inverse slide. -/

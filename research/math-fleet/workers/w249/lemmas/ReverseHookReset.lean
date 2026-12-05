@@ -3,12 +3,6 @@ import ReverseHookAdvance
 
 namespace TableauFleet
 
-theorem HCWestIn.low_mem {i j : ℕ} {xs : List Cell} (h : HCWestIn i j xs) :
-    (i,j) ∈ xs := by
-  induction h with
-  | here => simp
-  | later a _ ih => exact List.mem_cons_of_mem a ih
-
 theorem hcSelected_strict {μ : YoungDiagram} {A : Set Cell} {t : HCGrid} {xs : List Cell}
     (R : HCActiveRegion μ.cells A) (ord : HCOrdered A (hcNormal t))
     (inside : ∀ z ∈ xs, z ∈ A) :

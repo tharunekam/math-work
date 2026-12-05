@@ -57,13 +57,20 @@ def contentToSigned (k : ℕ) (s : Finset Cell) (hr : ∀ c ∈ s, c.1 < k) :
 
 /-- Integer entries as in Algorithm HC. The default off the diagram is one,
 which is the image of Mathlib's off-diagram default zero. -/
-@[ext] structure HCTableau (shape : YoungDiagram) (k : ℕ) where
+structure HCTableau (shape : YoungDiagram) (k : ℕ) where
   entry : ℕ → ℕ → ℤ
   positive : ∀ i j, 1 ≤ entry i j
   bounded : ∀ i j, (i, j) ∈ shape → entry i j ≤ k
   rows : ∀ {i j₁ j₂}, j₁ < j₂ → (i, j₂) ∈ shape → entry i j₁ ≤ entry i j₂
   cols : ∀ {i₁ i₂ j}, i₁ < i₂ → (i₂, j) ∈ shape → entry i₁ j < entry i₂ j
   outside : ∀ i j, (i, j) ∉ shape → entry i j = 1
+
+theorem HCTableau.ext {shape : YoungDiagram} {k : ℕ} {T U : HCTableau shape k}
+    (entries : T.entry = U.entry) : T = U := by
+  cases T
+  cases U
+  cases entries
+  rfl
 
 def toHCTableau {shape : YoungDiagram} {k : ℕ}
     (T : BoundedTableau shape k) : HCTableau shape k where

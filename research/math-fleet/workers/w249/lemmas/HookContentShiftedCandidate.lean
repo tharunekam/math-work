@@ -16,12 +16,6 @@ theorem HCBackTrace.swap_axes {p a : Cell} {xs : List Cell} (tr : HCBackTrace p 
     · exact Or.inr rfl
     · exact Or.inl rfl
 
-theorem HCWestIn.low_mem {i j : ℕ} {xs : List Cell} (e : HCWestIn i j xs) :
-    (i,j) ∈ xs := by
-  induction e with
-  | here => simp
-  | later a _ ih => exact List.mem_cons_of_mem a ih
-
 private theorem hcSwap_back_mem {xs : List Cell} {q : Cell} (h : q ∈ xs.map hcSwap) :
     hcSwap q ∈ xs := by
   obtain ⟨z,hz,rfl⟩ := List.mem_map.mp h

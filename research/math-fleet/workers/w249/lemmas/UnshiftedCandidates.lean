@@ -75,7 +75,7 @@ theorem hcNext_outside {s : Finset Cell} {t : HCGrid} {p a c : Cell} {xs : List 
 /-- Outside the preceding path's last column, the comparison neighbors
 are untouched by its slide. Follow the old trace to the first column
 inside the barrier, then switch to the barrier totality theorem. -/
-private theorem hcFollow_lower {μ : YoungDiagram} {t : HCGrid} {p a : Cell} {xs : List Cell}
+private theorem hcFollowLowerBackward {μ : YoungDiagram} {t : HCGrid} {p a : Cell} {xs : List Cell}
     {f : ℕ → ℕ} (tr : HCBackTrace p a xs) (selected_floor : HCAboveFloor f xs)
     (strict : ∀ i j, HCWestIn i j xs → (i+1,j) ∈ μ → t (i,j) < t (i+1,j))
     (fuel : ℕ) (c : Cell) {k : ℕ} {ys : List Cell} (hy : hcBackPath μ.cells t p k c = some ys)
@@ -155,7 +155,7 @@ theorem hcUnshiftedCandidate_history {μ : YoungDiagram} {t : HCGrid} {p a b : C
     ∃ path, hcBackPath μ.cells (hcUndoPath xs t) (hcDown p) (μ.cells.card+1) b = some path ∧
       HCAboveFloor (hcAdvanceFloor f p xs) path := by
   have bound := hcRank_succ_le_card hb
-  exact hcFollow_lower (hcBackPath_trace _ _ _ _ _ _ hx) selected_floor strict (μ.cells.card+1) b
+  exact hcFollowLowerBackward (hcBackPath_trace _ _ _ _ _ _ hx) selected_floor strict (μ.cells.card+1) b
     hy hb height (fun _ hz hcol => hcOther_beyond_endpoint hx hy order hz hcol) old (by omega)
 
 theorem hcUnshiftedCandidate_reaches {μ : YoungDiagram} {t : HCGrid} {p a b : Cell} {n k : ℕ}
