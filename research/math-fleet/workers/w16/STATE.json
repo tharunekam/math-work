@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T16:35:00Z",
+  "updated_at": "2026-12-05T17:20:55Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -1501,5 +1501,51 @@
     "archive": "research/math-fleet/workers/w16/verification/critical-partitions/26-modules.zip",
     "archive_sha256": "72208ab42f6fdd15875c5d4da3d3bf74d9dec7a0862fac5c0ca3691271e17341",
     "scope": "Includes the critical bipartition clique obstruction, its many-block extension, and the two vertex-colouring census bounds. The classical diagonal Ramsey root limit remains open."
+  },
+  "conditional_clique_replay": {
+    "source_commit": "ce97b9e71d6befde2b3bc18aef8826b1cb2991b9",
+    "verification_commit": "d83dbca45555a40718ca399ae4497904e773406b",
+    "prerequisite": "afe518111ea702c7d57beedf2217add50a3b6f80",
+    "modules": 34,
+    "accepted_axiom_audits": 91,
+    "exit_code": 0,
+    "diagnostics": 0,
+    "receipt_sha256": "4df274e5aa2cf6da614d2e9ab42f139c96325bf1376c46c773780e893dde343b",
+    "archive": "research/math-fleet/workers/w16/verification/critical-partitions/conditional-34-modules.zip",
+    "archive_sha256": "977c275a58279b77c842a36254ad973ced04a79601a895f2ac061946a2799acc",
+    "earlier_transient_kills_logged": 13,
+    "scope": "For actual opposite-color clique families the conditional covariance on every partial coloring equals the sum of single-coordinate child products. Negative certificates yield a failed covering. With two opposite pins the obstruction is an explicit mixed codegree inequality."
+  },
+  "matching_clique_census": {
+    "source_commit": "8a5706a20a8fabdd618aa38f4c4ee672f0f60f8d",
+    "source": "research/math-fleet/workers/w16/verification/critical-partitions/matching/RamseyMatchingCensus.lean",
+    "source_sha256": "b9da3082181b14d651864040b9b4903d5d15b85afd193bf0bb64a752c7727a37",
+    "receipt": "research/math-fleet/workers/w16/verification/critical-partitions/matching/RamseyMatchingCensus.receipt.json",
+    "receipt_sha256": "20db25c4245f60b7574e27839498f67565f8e05a95a6808aae5626d331078fb9",
+    "accepted_axiom_audits": 3,
+    "exit_code": 0,
+    "scope": "For any family of (r+1)-sets covering all vertex colorings, every fixed matching leaves at least 2^r family members containing no matched pair. Unmatched vertices are allowed; each matched pair receives opposite colors."
+  },
+  "native_ramsey_density_and_switch": {
+    "source_commit": "0676439af714363b54c8bbe0c5fc8e2374cb1cb3",
+    "density": {
+      "run": 47539646489,
+      "artifact": 15943333022,
+      "modules": 15,
+      "axiom_audits": 49,
+      "archive": "research/math-fleet/workers/w16/verification/critical-partitions/native-47539646489.zip",
+      "sha256": "3bd01a7848ca1059f31b2fe75bbdd8408300dec7a9a2a9377eed04d5dcde2fbc",
+      "receipt_sha256": "2e95742a359ee944b1a826f986e4a03c8d3928544dba7cf20e8cf04895b21576"
+    },
+    "finite_switch": {
+      "run": 47539646454,
+      "artifact": 15943452506,
+      "modules": 20,
+      "axiom_audits": 68,
+      "archive": "research/math-fleet/workers/w16/verification/critical-partitions/native-47539646454.zip",
+      "sha256": "6c4ab39ac34f05cd7a34a4d74e3ff5b14a4fa8ee6cc38c87b2b60a1da10a042a",
+      "receipt_sha256": "2bce826d6da43abf209e5cb81728f22e37d5e205217dca6ec9b486f6eb47cb62"
+    },
+    "scope": "Successful hosted Lean checks at the pinned FormalConjectures classicalRamsey include the native one-neighborhood density bound and finite saturated graph switching. The diagonal exponential limit remains open."
   }
 }
