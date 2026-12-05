@@ -29,6 +29,16 @@ B_D(t) ≤ D·4^(D−1)·(5/4)^(2t)
 
 The exponent is strictly below one (approximately 0.988595). Thus for sufficiently large m the extension condition holds through r, and the compatible set has at least √m vertices. This gives a necessary asymptotic degree threshold for this parity-certificate approach: a template family witnessing m/k²→∞ must eventually avoid having degree ≤(log₂m)/3. The threshold is for a polynomial extension in the two binary difference vectors, not for an arbitrary encoding of the projective lines.
 
+### Entropy refinement
+
+The constant 1/3 above is not optimal. Fix any δ<1/2, take D≤δ log₂m and r=ceil((log₂m)/2). Set z=δ/(1−δ)∈(0,1). For t<r,
+
+B_D(t) ≤ D z^(−(D−1))(1+z)^(2t) ≤ D m^H₂(δ),
+
+where H₂(δ)=−δ log₂δ−(1−δ)log₂(1−δ)<1. The last inequality uses 2t≤log₂m and D−1≤δ log₂m. Thus the same extension succeeds to r for all sufficiently large m. More generally, for any fixed λ≥1/2 and D≤δ(2λ log₂m), taking r=ceil(λ log₂m) works if 2λ H₂(δ)<1, yielding a compatible set of size at least m^λ.
+
+A quantitative near-half threshold follows by taking L=log₂m and δ=1/2−sqrt(ln(L)/L) for sufficiently large L. Binary entropy satisfies 1−H₂(1/2−ε)≥2ε²/ln 2 by integrating its second derivative H₂''(x)=−1/[ln 2·x(1−x)]≤−4/ln 2. Consequently m^H₂(δ)≤m/L² and B_D(t)≤m/(2L) when D≤L/2−sqrt(L ln L). This too gives the r-dimensional constant subspace. Hence a superquadratic parity-coverage sequence must have degree greater than L/2−sqrt(L ln L) eventually. This sharper threshold is still a necessary condition only, not a construction.
+
 A stronger conclusion for D≤3 survives **arbitrary edge switching**. On U the switched triple sign is a constant plus the parity of three edge labels. A monochromatic clique in the edge-label graph therefore gives a monochromatic triple set. Classical graph Ramsey R(s,s)≤4^(s−1) ensures a monochromatic clique of size at least floor(r/2)+1 in 2^r vertices. For D=2 or 3, r≥c_D√m eventually, hence all such switched colorings contain a monochromatic triple set of size Ω_D(√m). Degree 0 or 1 can be treated as degree 2. This excludes this particular family from proving superquadratic log R₃(k,k)/k² even with a specially chosen switching. For D≥4 this graph-Ramsey argument is insufficient and no such exclusion is asserted.
 
 ## Next mathematical target
