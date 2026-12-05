@@ -1,0 +1,97 @@
+name: Inspect formalization-ready MathOverflow and OEIS root statements
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-known-roots-source-evidence.yml]
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a167161.lean
+            /statements/oeis-a329450.lean
+            /reductions/oeis-a167161.R1.lean
+            /reductions/oeis-a329450.R1.lean
+            /proofs/oeis-a167161.R1.H1.lean
+            /proofs/oeis-a329450.R1.H2.lean
+      - name: Check exact declarations and discover unfiled known roots
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, os, time, urllib.parse, urllib.request, subprocess
+          from pathlib import Path
+          repo="lefttosolve2/open-math-agents"
+          def request(url):
+              for i in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"math-work-known-root-inspection"}),timeout=35) as f:return json.load(f)
+                  except Exception:
+                      if i==2:raise
+                      time.sleep(1+i)
+          def site(p,**kw):
+              return request("https://lefttosolve.com"+p+("?" + urllib.parse.urlencode(kw) if kw else ""))
+          def git(*args):
+              return subprocess.check_output(["git","-C","upstream",*args]).decode()
+          def proof_obj(tree):
+              return {n.split("\t")[1][:-5]:n.split("\t")[0].split()[-1] for n in git("ls-tree","HEAD:"+tree).splitlines() if n.endswith(".lean")}
+          proofs=proof_obj("proofs"); statements=proof_obj("statements")
+          base=git("rev-parse","HEAD").strip(); print("CANONICAL",base,flush=True)
+          for n in ("oeis-a167161","oeis-a329450"):
+              for path in ("statements/"+n+".lean","reductions/"+n+".R1.lean","proofs/"+n+".R1."+("H1" if n.endswith("167161") else "H2")+".lean"):
+                  raw=git("show","HEAD:"+path)
+                  print("POLARITY_SOURCE",path,len(raw),flush=True)
+                  print(raw[:1300],flush=True)
+                  print("\n".join(l for l in raw.splitlines() if l.startswith(("def H1","def H2","theorem OMA.")))[-1000:],flush=True)
+                  print(raw[-350:],flush=True)
+          sources=["OEIS conjectures (not formalized)","MathOverflow"]
+          records={}; stats={}
+          for source in sources:
+              query=dict(kind="known",source=source,sort="easiest",limit=200)
+              d=site("/api/problems",**query)
+              step=len(d.get("items",[])); total=d.get("total",0)
+              print("SOURCE",source,total,step,flush=True)
+              if not step:continue
+              cap=min(10000,total)
+              def page(i):
+                  return site("/api/problems",offset=i,**query).get("items",[])
+              pages=[d["items"]]+list(concurrent.futures.ThreadPoolExecutor(4).map(page,range(step,cap,step)))
+              allrecs={a["id"]:a for p in pages for a in p};un={n:a for n,a in allrecs.items() if a.get("kind")=="known" and not a.get("solved") and not a.get("liveAgents") and n not in proofs and n in statements}
+              print("FILTER",source,len(allrecs),len(un),flush=True)
+              stats[source]=[total,len(allrecs),len(un)]; records.update(un)
+          paths=sorted(records)
+          signed={}; pending={}; batch=[]
+          def priority(batch):
+              paths=",".join("proofs/"+n+".lean" for n in batch)
+              a=site("/api/queue",view="earliest",paths=paths)
+              b=site("/api/pending",view="earliest",paths=paths,by="tharunekam")
+              assert a.get("live") and "earliest" in a and "earliest" in b
+              signed.update(a["earliest"]);pending.update(b["earliest"])
+          for n in paths:
+              if sum(map(len,batch))+len(n)+20*len(batch)>4000:priority(batch);batch=[]
+              batch.append(n)
+          if batch:priority(batch)
+          void=[n for n in paths if not signed.get("proofs/"+n+".lean") and not pending.get("proofs/"+n+".lean")]
+          def details(n):
+              card=site("/api/problems/"+urllib.parse.quote(n,safe=""))
+              return n,{k:card.get(k) for k in ("id","kind","title","prize","source","liveAgents","solution","solvedElsewhere","lean","statement","ref","skeleton","proofFile")}
+          cards=dict(concurrent.futures.ThreadPoolExecutor(4).map(details,void))
+          for n,a in cards.items():
+              if not a.get("solution") and not a.get("solvedElsewhere") and not a.get("liveAgents") and a.get("proofFile"):
+                  print("KNOWN_OPEN",json.dumps([n,a["title"],a["prize"],str(a["lean"])[:1050],str(a["statement"])[:300]]),flush=True)
+          result=dict(canonical=base,sources=stats,known_root_items=records,public_signed=signed,owner_pending=pending,apparently_vacant=cards,scope="Exact PR path history and every fleet claim still require individual verification; an open catalog card alone confers no claim.")
+          Path("known.json").write_text(json.dumps(result,ensure_ascii=False,indent=1))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: credited-known-root-source-evidence
+          path: known.json
+          if-no-files-found: error
