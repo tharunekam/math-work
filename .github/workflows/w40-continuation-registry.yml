@@ -40,7 +40,7 @@ jobs:
           head,blob,state=snap("agent-operations","research/agent-operations/CONTROL.json")
           legacy,legacy_blob,old=snap("math-fleet-control","research/math-fleet/CONTROL.json")
           action=json.loads(pathlib.Path(os.environ["ACTION_PATH"]).read_bytes())
-          assert action["task"]=="Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1" and action["run_id"]=="w40-primary-3a5d-g5"
+          assert action["task"]=="Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1" and action["run_id"]=="w40-primary-3a5d-g6"
           action["now"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
           with tempfile.TemporaryDirectory() as tmp:
               script=pathlib.Path(tmp)/"planner.py"
