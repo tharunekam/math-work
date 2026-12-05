@@ -1,0 +1,52 @@
+name: Verify W402 graph extension lemmas
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-graph-helpers.yml'
+      - 'research/math-fleet/workers/w402/lean/DegreeGrowth.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - name: Read the exact worker source and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/lean
+            research/lefttosolve/oeis-a271648/checker
+      - name: Obtain the upstream checker Mathlib pin
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Check the helper proofs and their axioms
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cp evidence/research/math-fleet/workers/w402/lean/DegreeGrowth.lean mathlib
+          cd mathlib
+          lean --version
+          sha256sum DegreeGrowth.lean
+          mapfile -t modules < <(sed -n 's/^import //p' DegreeGrowth.lean)
+          lake exe cache get "${modules[@]}" > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
+          mkdir -p .lake/build/lib/lean
+          lake env lean -j1 -o .lake/build/lib/lean/DegreeGrowth.olean DegreeGrowth.lean
+          cat > AuditW402.lean <<'LEAN'
+          import DegreeGrowth
+          #print axioms W402.mark_two
+          #print axioms W402.missing_neighbor
+          #print axioms W402.grow_one
+          LEAN
+          lake env lean -j1 AuditW402.lean
