@@ -29,7 +29,7 @@ theorem prefix_square_energy (b v : ℕ → ℝ) (n : ℕ)
           rw [sum_range_succ, mul_add]
         _ ≤ ∑ i ∈ range (k + 1), v i * (b i - v i) := by
           rw [sum_range_succ]
-          exact add_le_add_right (ih hk.le) _
+          exact add_le_add (ih hk.le) le_rfl
   have he : 0 ≤ ∑ i ∈ range n, v i * (b i - v i) :=
     (mul_nonneg hfinal (hprefix n le_rfl)).trans (weighted n le_rfl)
   calc
