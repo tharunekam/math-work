@@ -95,7 +95,9 @@ theorem row208_scalar :
 
 theorem row208_prime : Nat.Prime 672042693148404895903 := by
   apply W39ElementaryECPP.prime_of_reduced_torsion (q := 26399286116587)
-    (by decide) prime26399286116587 (by decide)
+    (by decide) prime26399286116587 (by
+      have hs : Nat.sqrt 672042693148404895903 < 34359738368 := Nat.sqrt_lt'.2 (by decide)
+      omega)
   intro p hpFact hp
   exact Hex.ECPP.reduced_torsion_of_computedBits
     (n := 672042693148404895903) (q := 26399286116587) (k := 45)

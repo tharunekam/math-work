@@ -260,3 +260,6 @@ A uniform lattice-point bound for log Catalan numbers and their short-offset dif
 
 
 On odd integers the distinct-prime mean is c log X + (7c/2) log log X + O(1), where c = 2/(3 log φ log 4). On even integers it is 2c log X + c log log X + O(1). The excess from counting any repeated prime has mean O((log X)^(-1/3)) overall and on each fixed progression. A354457 was already marked complete in the central registry at checkpoint 5c9a2b2e5bde2038bbdea8a186fcbcf7ea03640e. The separate W08 branch handoff was historical.
+
+
+All 39 modules for W39SixthRow.arbitrarily_large_at_minimum compiled, including the original registered witnesses. The theorem gives arbitrarily large n in the five-row progression with least Catalan index exactly six and a(n)>0. It uses only propext, Classical.choice and Quot.sound. The separate elliptic trace now checks the real scalar multiplication in row 208. Replace the opaque evaluation of Nat.sqrt in its remaining size inequality with the public square-root lemma.
