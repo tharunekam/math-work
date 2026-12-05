@@ -17,7 +17,9 @@ function componentStats(D, h) {
       ++population;
     }
   }
-  return {maxSpan, maxPopulation};
+  const largestGap = gaps.reduce((m, g) => Math.max(m, g), 0);
+  check(maxSpan <= D-largestGap, "normalized gap failed to bound every component");
+  return {maxSpan, maxPopulation, largestGap};
 }
 
 function verifyQuotients(P, q, gaps) {
@@ -58,7 +60,7 @@ function verifyQuotients(P, q, gaps) {
 function runBarrierCensus() {
   const primes = [2,3,5,7,11,13];
   let transitions = 0, deletedBlocks = 0, scaledSteps = 0, barrierDivisors = 0;
-  let smallGapTransitions = 0, sharpTwoDeletions = 0;
+  let smallGapTransitions = 0, sharpTwoDeletions = 0, sharperThanPeriodMinusGap = 0;
   const selected = [];
   for (let mask = 0; mask < 1 << primes.length; ++mask) {
     const factors = primes.filter((_, i) => (mask & (1 << i)) !== 0);
@@ -78,6 +80,7 @@ function runBarrierCensus() {
         const bounds = componentStats(D, actual.h);
         if (bounds === null) continue;
         ++barrierDivisors;
+        if (bounds.maxSpan < D - bounds.largestGap) ++sharperThanPeriodMinusGap;
         check(actual.maxSpan <= bounds.maxSpan &&
           actual.maxPopulation <= bounds.maxPopulation, "a quotient crossed a barrier");
         check(liftResult.newMaximum <= 2*liftResult.oldMaximum + q*bounds.maxSpan,
@@ -93,7 +96,7 @@ function runBarrierCensus() {
       }
     }
   }
-  return {transitions,deletedBlocks,scaledSteps,barrierDivisors,smallGapTransitions,
+  return {transitions,deletedBlocks,scaledSteps,barrierDivisors,sharperThanPeriodMinusGap,smallGapTransitions,
     sharpTwoDeletions,firstSharpCases:selected};
 }
 
