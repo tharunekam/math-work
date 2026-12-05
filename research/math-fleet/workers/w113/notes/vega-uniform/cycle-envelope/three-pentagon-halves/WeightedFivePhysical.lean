@@ -35,7 +35,7 @@ theorem original_one_fiftieth_iff {r : Record} (mem : r∈maximal)
        ∀ i, VegaBalancedCollapse.fiber (fiberMap r) w i=1/5 := by
   have exactMin := original_arbitrary_cycle_minimum mem w nonneg support mass
   have classMass := (VegaBalancedCollapse.fiber_mass (fiberMap r) w).trans mass
-  have criterion :=  VegaWeightedFive.optimum_eq_iff _ classMass
+  have criterion := VegaWeightedFive.optimum_eq_iff _ classMass
   constructor
   · intro target
     exact criterion.mp (le_antisymm (exactMin.2 target.1) (target.2 exactMin.1))

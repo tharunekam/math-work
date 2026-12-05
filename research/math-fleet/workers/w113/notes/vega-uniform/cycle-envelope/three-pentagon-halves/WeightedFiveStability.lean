@@ -32,8 +32,7 @@ theorem quantitative_bound (a : Point) (mass : (∑ i,a i)=1) (light : ∀ i,0<d
         _ = _ := by rw [twice_minimum]; unfold pairMass; ring
     linarith only [upper,value]
   have sumrow : 10*optimum a ≤ total (fun i => deficit a i*pairMass a i) - imbalance a := by
-    unfold total imbalance
-    dsimp only
+    simp only [total, imbalance]
     linarith only [row 0,row 1,row 2,row 3,row 4]
   have identity : total (fun i => deficit a i * pairMass a i) = 1/5 - variance a := by
     rw [sum_five] at mass

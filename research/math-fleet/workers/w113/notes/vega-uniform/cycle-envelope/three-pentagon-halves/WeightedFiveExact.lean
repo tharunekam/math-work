@@ -100,11 +100,11 @@ private theorem light_witness (a : Point) (nn : ∀ i,0≤a i) (mass : (∑ i,a 
     (light : ∀ i,0<deficit a i) (i : Fin 5) :
     ∃ x : Point, (∀ k, 0≤x k ∧ x k≤a k) ∧ (∑ k,x k)=1/2 ∧ energy x=pairCost a i := by
   have h3 : deficit a i ≤ a (hop i 3) := by
-    have row :=  congrFun (recover a mass) (hop i 3)
+    have row := congrFun (recover a mass) (hop i 3)
     have pos := light (hop i 4)
     fin_cases i <;> norm_num [capacity,hop] at row pos ⊢ <;> linarith only [row,pos]
   have h4 : deficit a i ≤ a (hop i 4) := by
-    have row :=  congrFun (recover a mass) (hop i 4)
+    have row := congrFun (recover a mass) (hop i 4)
     have pos := light (hop i 1)
     fin_cases i <;> norm_num [capacity,hop] at row pos ⊢ <;> linarith only [row,pos]
   rcases le_total (a i) (a (hop i 2)) with left | right
