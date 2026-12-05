@@ -1,0 +1,109 @@
+name: Certify seven extremal Green17 searches for the 84-red bound
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/92/seven-selection.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  CODE: research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic
+jobs:
+  cases:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: '7913'
+            quota: '7 9 13'
+          - slug: '8813'
+            quota: '8 8 13'
+          - slug: '9713'
+            quota: '9 7 13'
+          - slug: '6914'
+            quota: '6 9 14'
+          - slug: '7814'
+            quota: '7 8 14'
+          - slug: '8714'
+            quota: '8 7 14'
+          - slug: '9614'
+            quota: '9 6 14'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/92
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/pair/ordinary-upper96-local.tar.xz
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the common geometry and the selected quota
+        shell: bash
+        env:
+          QUOTA: ${{ matrix.quota }}
+        run: |
+          set -euo pipefail
+          code="$PWD/$CODE"
+          result="$PWD/receipts"
+          work="$RUNNER_TEMP/proof"
+          bash "$code/upper/92/setup84.sh" "$code" "$work" "$result"
+          read -r left middle right <<< "$QUOTA"
+          bash "$code/upper/92/case84.sh" "$code" "$work" "$result" "$left" "$middle" "$right"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-cap84-${{ matrix.slug }}
+          path: receipts
+  join:
+    needs: cases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/92
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/pair/ordinary-upper96-local.tar.xz
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Link all seven typed search roots to the 92-cell and blue-tail inequalities
+        shell: bash
+        env:
+          ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          code="$PWD/$CODE"
+          result="$PWD/receipts"
+          work="$RUNNER_TEMP/proof"
+          bash "$code/upper/92/setup84.sh" "$code" "$work" "$result"
+          python3 -I "$code/upper/92/collect84.py" "$work" "$result"
+          cd "$work"
+          cp "$code/upper/92/Final84.lean" .
+          export LEAN_PATH="$PWD"
+          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o Final84.olean Final84.lean 2>&1 | tee "$result/Final84.log"
+          sha256sum Final84.lean Final84.olean | tee "$result/hashes.txt"
+          cp Final84.{lean,olean} "$result/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-cap84-final
+          path: receipts
