@@ -5,7 +5,7 @@ name: Check w69 standalone Lean helpers
     branches: ['research/math-fleet/w69']
     paths:
       - '.github/workflows/w69-helpers.yml'
-      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/W69Differences.lean'
+      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/W69Energy.lean'
 
 permissions:
   contents: read
@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      SOURCE: 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/W69Differences.lean'
-      DECLARATIONS: 'Erdos1191Research.disjoint_window_difference_budget'
+      SOURCE: 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/W69Energy.lean'
+      DECLARATIONS: 'W69Energy.prefix_square_energy'
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
@@ -27,7 +27,7 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: '/research/lefttosolve/Erdos1191.erdos_1191.parts.i/W69Differences.lean'
+          sparse-checkout: '/research/lefttosolve/Erdos1191.erdos_1191.parts.i/W69Energy.lean'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
