@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T08:27:08Z",
+  "updated_at": "2026-12-05T08:44:47Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -32,7 +32,7 @@
   "next_research": [
     "Reconcile the existing signed seven-site intake and track #196887 for the four-site false-step review.",
     "Check for canonical acceptance of the reduction in PR #125812, then deconflict its proposed finite child before publishing the 5–8 theorem against its exact signature.",
-    "Prove exhaustive nine- and ten-site geometric coverage, and verify the geometric prerequisites of the rational and quadratic-lattice bounds."
+    "Prove exhaustive nine- and ten-site geometric coverage. Check the intrinsic three-anchor, weighted quadratic-lattice, and two-field-plane extensions of the rational-plane theorem."
   ],
   "continuation_schedule": "hourly",
   "latest_partial_check": {
@@ -93,7 +93,22 @@
     "example_certificate": "finite/FiveSiteCertificate.lean",
     "python_coverage": "The independent all-edge replay checked 3,295,488 explicit embeddings through ten sites. It is computational evidence until Lean verifies coverage and the obstruction catalogue.",
     "canonical_transfer": "finite/PatternMultiplicity.lean",
-    "encoding": "finite/PaletteEncoding.lean"
+    "encoding": "finite/PaletteEncoding.lean",
+    "triangle_join": {
+      "theorem": "Erdos132.Coverage.TriangleJoin.all_of_checked",
+      "verified_in": "df84812777e9ab9897543e107b52b8c3bc651e29",
+      "source": "certificates/TriangleJoin.lean",
+      "receipt": "receipts/triangle-join-kernel.log",
+      "scope": "For an adjacency table, every compatible triple is in the generated triangle list. Coverage by the actual table must still be proved."
+    },
+    "checked_six_shards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "checked_six_theorems": 2419,
+    "terminals_job": "https://github.com/tharunekam/math-work/actions/runs/47500099635"
   },
   "claim_expires_at": "2026-12-05T09:33:03Z",
   "claim_checkpoint_commit": "3b98631e3fb714e0727dac1252ac2226251c011c",
@@ -150,5 +165,14 @@
     "eisenstein_family": "115fc696268b4f91bcd6f2356b953b26fb25a112",
     "weighted_quadratic_grade": "4aaea7556c1f80626157dc56c248125dcf4000ee",
     "scope": "Arithmetic valuations and exact family structure. The full rare-distance bound for all rational sites awaits geometric compilation."
+  },
+  "rational_plane": {
+    "status": "KERNEL_VERIFIED",
+    "scope": "For rational-coordinate planar sets A, |A| ≤ 2^|rareDistances A|. Five such sites force at least three distinct rare distances.",
+    "theorem": "Erdos132.GaussianLatticeRare.rational_coordinates",
+    "source": "53035fcbd8d0ddea4b6abd70d7d6bfdaa12f47d2",
+    "receipt": "receipts/rational-plane-bound.json",
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47497286562/job/145604647000",
+    "check": "All nine individual modules in the rational dependency chain exited 0 with allowed axioms. The combined job failed in separate modules."
   }
 }
