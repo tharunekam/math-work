@@ -73,7 +73,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in lines/CollinearRare finite/FrequencyBudget finite/EvenRareExcess finite/PlanarGram finite/TriangularModels incidence/EisensteinTernary incidence/EisensteinTriangleFamily incidence/EisensteinPlanarSites finite/LatticeRareExamples finite/MidteenRareExamples finite/SmallRareEndpoints; do
+          for module in lines/CollinearRare finite/FrequencyBudget finite/EvenRareExcess finite/TriangularModels finite/SevenLengthCensusCore finite/FifteenLatticeCensus finite/FourteenLatticeCensus incidence/RareSimilarity finite/PlanarGram incidence/EisensteinTernary incidence/EisensteinTriangleFamily incidence/EisensteinPlanarSites finite/LatticeRareExamples finite/SevenDistanceModels finite/MidteenRareExamples finite/SmallRareEndpoints; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"

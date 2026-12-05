@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
+import Mathlib.Data.Nat.Cast.Basic
 import Mathlib.Tactic.Ring
 
 namespace Erdos132.FieldTrilateration
@@ -86,12 +87,12 @@ def mapPoint (f : K →+* L) (p : K × K) : L × L := (f p.1,f p.2)
 
 theorem map_distance (f : K →+* L) (g : Form K) (p q : K × K) :
     f (distance g p q)=distance (mapForm f g) (mapPoint f p) (mapPoint f q) := by
-  simp [distance,norm,difference,mapPoint,mapForm]
+  simp [distance,norm,difference,mapPoint,mapForm,map_ofNat]
 
 theorem map_reconstruct (f : K →+* L) (g : Form K) (a b c : K × K) (r s t : K) :
     mapPoint f (reconstruct g a b c r s t)=
       reconstruct (mapForm f g) (mapPoint f a) (mapPoint f b) (mapPoint f c) (f r) (f s) (f t) := by
-  apply Prod.ext <;> simp [reconstruct,rhs,row,dual,difference,norm,det,mapPoint,mapForm]
+  apply Prod.ext <;> simp [reconstruct,rhs,row,dual,difference,norm,det,mapPoint,mapForm,map_ofNat]
 
 end Erdos132.FieldTrilateration
 #print axioms Erdos132.FieldTrilateration.row_det
