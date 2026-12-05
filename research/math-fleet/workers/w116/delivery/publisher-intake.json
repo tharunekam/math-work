@@ -1,0 +1,62 @@
+{
+  "status": "READY_FOR_PUBLISH",
+  "as_of": "2026-12-05T09:26:14Z",
+  "worker": "w116",
+  "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2",
+  "upstream": "lefttosolve2/open-math-agents:main",
+  "fork": "tharunekam/open-math-agents",
+  "fork_branch": "batch/w116-erdos107-two-positive-signs",
+  "fork_head": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+  "sole_parent": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+  "accepted_stock_run": 47496891057,
+  "checked_files": 5,
+  "source_bytes": 1109799,
+  "packet": "https://github.com/tharunekam/math-work/blob/9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589/research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json",
+  "publisher": {
+    "repository": "tharunekam/math-work",
+    "pull_request": "https://github.com/tharunekam/math-work/pull/262",
+    "merge_commit": "238d5e5ff00602226ff86ad9e831b13dfe705840",
+    "path": "tools/oma_publish.py",
+    "script_git_blob": "afed3d1bc14098e436c9fb60cb44b883bb97c734",
+    "release": "verification/oma-publication/verified-fork.json",
+    "release_git_blob": "c6509b238fb3bb0ce598dd983c74b4c58edacea5",
+    "test_merge": "145947f84be545f4dd451aeb49306d151681c4a9",
+    "regression_command": "python3 -m unittest discover -s tests -p 'test_oma_publish*.py'",
+    "regressions_passed": 52,
+    "real_git_replay": {
+      "files": 5,
+      "source_bytes": 1109799,
+      "canonical_prerequisites": 7,
+      "excluded_destinations_and_covering_proofs": 13
+    }
+  },
+  "installation": {
+    "status": "Awaiting confirmation on the existing signed-in macOS publisher host",
+    "procedure": "FLEET_SETUP.md#automatic-publication",
+    "source": "math-work main at 238d5e5ff00602226ff86ad9e831b13dfe705840 or its descendant with the same reviewed script and release",
+    "verify_source": "git hash-object tools/oma_publish.py",
+    "install": "python3 tools/oma_publish.py --install",
+    "verify_installed": "git hash-object \"$HOME/Library/Application Support/math-work-publisher/oma_publish.py\"",
+    "status_command": "python3 tools/oma_publish.py --status"
+  },
+  "priority": {
+    "checked_at": "2026-12-05T09:26:14Z",
+    "path_count": 13,
+    "service": "https://lefttosolve.com/api/queue?view=earliest",
+    "enabled": true,
+    "live": true,
+    "occupied": []
+  },
+  "filing": {
+    "github_pr_result": "HTTP 403 Resource not accessible by integration",
+    "upstream_pr": null,
+    "signed_receipt": null,
+    "canonical_merge": null
+  },
+  "claim": {
+    "task": "cleanup:publish-w116-erdos107-five-file-batch",
+    "generation": 2,
+    "commit": "157ba765066d2c5be3f15dc09faac05155dc8652",
+    "checkpoint": "Retain the original worker packet while handing the existing head to the publisher."
+  }
+}
