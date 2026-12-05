@@ -1,0 +1,247 @@
+import F6HintedRows
+namespace Green17FastPropagation.F6.Hinted.FrontierSixTerminalUnits
+open Green17FastPropagation Green17FastPropagation.F6
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+def unit2064Guard : List Lit := [(275,true), (259,true), (252,true), (210,true), (237,true), (221,false), (216,true), (177,true), (239,true), (228,true), (201,false), (194,true), (209,false)]
+
+theorem unit2064 : Excluded unit2064Guard :=
+  exclude_tree _ (.leaf 16 720736619714259804173827530239459407514712378930069353065222868365652465225180313294222134106056439667952603547900069) (by decide +kernel)
+
+def unit3287Guard : List Lit := [(269,false), (275,true), (259,true), (252,true), (210,true), (237,true), (221,false), (216,false), (236,true), (224,false), (228,true), (214,false), (208,true), (227,false), (225,false), (217,false), (203,false), (200,false), (191,false)]
+
+theorem unit3287 : Excluded unit3287Guard :=
+  exclude_tree _ (.leaf 50 22588771693662464239016240341395327616575245806019696973252888877913032614298120980015615711529141586275009549895396841935757653250017313704119464376740171104090548647310759411056087669644056222875845252737682105153338484912361369891262018822702146907043153326029826800221646486095420866232467998868300462698102017288655735944656251482545947063467691806890667251375628170985) (by decide +kernel)
+
+def unit4455Guard : List Lit := [(275,true), (259,true), (252,true), (218,false), (210,true), (237,true), (221,false), (216,false), (236,false), (251,true), (230,false), (228,false), (225,false), (220,false), (219,false), (232,false)]
+
+theorem unit4455 : Excluded unit4455Guard :=
+  exclude_tree _ (.leaf 18 212930099751274547728553894045727532338773268460695642658557339595364291999461567663900734354900485351723403261792694075634495655954) (by decide +kernel)
+
+def unit5190Guard : List Lit := [(275,true), (259,true), (252,true), (210,true), (237,true), (221,false), (211,false), (251,false), (206,true), (238,true), (257,false), (254,false), (233,false), (230,false), (209,false), (177,true), (200,true)]
+
+theorem unit5190 : Excluded unit5190Guard :=
+  exclude_tree _ (.leaf 35 293644806088307183773450209180271157853207145531784560086965210162367155653619390394119654284770115283895367025660121784050903483194515533070247210221728982133895480348598723659724884103414427276907090436858534050937159840416406055269168033362691487817838888502) (by decide +kernel)
+
+def unit5397Guard : List Lit := [(271,false), (275,true), (252,true), (210,true), (237,true), (211,false), (241,false), (242,true), (228,true), (223,true), (190,true), (227,false), (220,true)]
+
+theorem unit5397 : Excluded unit5397Guard :=
+  exclude_tree _ (.leaf 56 32906914922659615298393223533213366749774275978742013575708859215124714753287607916728395305472106032483380251024782974862330328765548213373992446602495684217566795795075118407029378426758098352564602550772232727016857872761003761132326473759452137261475248111803259467956468629679345028675900443616541288630153416274993830645172873947723113867366280742142848114213896858101660707762503825579761955914049418525196953798) (by decide +kernel)
+
+def unit5499Guard : List Lit := [(268,false), (259,true), (246,false), (252,true), (210,true), (237,true), (221,false), (211,false), (242,true), (223,true), (200,false), (203,true), (234,true), (208,false), (184,false)]
+
+theorem unit5499 : Excluded unit5499Guard :=
+  exclude_tree _ (.leaf 34 8873693780868990670649446401808957551292228034478399566089485979006267011424563360087004169700921531112226665730024336659746065820727019858347848206904098487110292942600835796418579853590069988872027942036510633629406897065388523759013499728459678919334) (by decide +kernel)
+
+def unit5517Guard : List Lit := [(275,true), (259,true), (252,true), (210,true), (237,true), (221,false), (236,false), (211,false), (251,false), (234,true), (239,true), (214,true)]
+
+theorem unit5517 : Excluded unit5517Guard :=
+  exclude_tree _ (.leaf 76 25902875908307436704108074352526188692260132116546290564740261784178665457851314056645107383520998562031838944617694360236962803433329709703644876492393601872896837443524307745437547459357279056964908110069021940468701939340511299022066006803016712650580376579498647954333467000119136993490575369542729216475085360895684999734017146112750415421457759951177688676967449277297143982041450852054580635247753013856491712264965957821607437592963900318527369061947574434036108938828645364572244924514255094628471632064370636516658099534784773726906304264818172993824643030259) (by decide +kernel)
+
+def unit5815Guard : List Lit := [(275,true), (259,true), (252,true), (210,true), (233,true), (216,true), (239,true), (201,false), (215,false), (166,true), (225,false), (195,false), (189,false), (183,true), (217,false), (205,false)]
+
+theorem unit5815 : Excluded unit5815Guard :=
+  exclude_tree _ (.leaf 17 9124216520663230919239321499777743227524345891683723396189719187022331507474195053270999287681162548580875728602372333312159) (by decide +kernel)
+
+def unit7475Guard : List Lit := [(275,true), (252,true), (218,false), (210,true), (233,true), (216,false), (221,false), (211,true), (249,true), (228,false), (227,false), (225,false), (224,false), (219,false)]
+
+theorem unit7475 : Excluded unit7475Guard :=
+  exclude_tree _ (.leaf 12 283110861438781164265637739383381762577223117602262707002130937613168688330475883074658) (by decide +kernel)
+
+def unit8378Guard : List Lit := [(275,true), (259,true), (248,false), (252,true), (210,true), (233,true), (251,true), (222,true), (249,false), (247,false), (241,false), (239,false), (238,false), (236,false), (225,false), (213,false), (201,false), (189,false), (183,true), (205,false), (203,false), (199,false)]
+
+theorem unit8378 : Excluded unit8378Guard :=
+  exclude_tree _ (.leaf 28 553916612519516713534253456243112924721927991877235717503645847021630349937144526528480745386019354073622892544300084184657406708120518784063750192922100918404117603395284491976810353954823270621007738120145) (by decide +kernel)
+
+def unit8382Guard : List Lit := [(261,false), (273,false), (275,true), (259,true), (248,false), (252,true), (210,true), (233,true), (221,false), (251,true), (222,true), (249,false), (247,false), (241,false), (239,false), (238,false), (236,false), (225,false), (213,false), (201,false), (189,false), (183,false), (203,false), (199,false)]
+
+theorem unit8382 : Excluded unit8382Guard :=
+  exclude_tree _ (.leaf 31 231680488335729152314432451754512486045928325719251664156695423080194065473265598171260746882249537020719782022131805583473097528654264555031596735312202336143239509071107887600246178043508909323694674198349207819827802273623968964) (by decide +kernel)
+
+def unit8546Guard : List Lit := [(275,true), (259,true), (248,false), (252,true), (210,true), (237,false), (233,true), (211,false), (251,true), (230,true), (223,false), (219,true), (238,false), (232,false)]
+
+theorem unit8546 : Excluded unit8546Guard :=
+  exclude_tree _ (.leaf 23 143279686625883347257650889621331904583534332570491256984595113402919456725981870523065251228691267084409861011185939156277073867695244245145481335386391297047407388069611) (by decide +kernel)
+
+def unit9825Guard : List Lit := [(269,false), (275,true), (259,true), (248,false), (252,true), (210,true), (233,true), (221,false), (241,false), (236,true), (209,false), (202,true), (224,false), (222,true), (215,false), (203,false), (199,false)]
+
+theorem unit9825 : Excluded unit9825Guard :=
+  exclude_tree _ (.leaf 40 12665918830586811261546830175259929040406853324514024935820127948503173128514720505379210828435912718357118669985677124359741529564514962701927134486076729792785111896989886419719379273814022310724224749323527248048125331321904734133038081639418190607666335816700218926719801257873093522141371635871) (by decide +kernel)
+
+def unit10486Guard : List Lit := [(275,true), (252,true), (218,false), (210,true), (233,true), (216,false), (221,false), (206,true), (249,true), (238,true), (225,false), (219,false), (230,false)]
+
+theorem unit10486 : Excluded unit10486Guard :=
+  exclude_tree _ (.leaf 14 318754492520058744110243629556497994194548476557112990711117437349559021719471665929377089128355992674) (by decide +kernel)
+
+def unit11117Guard : List Lit := [(275,true), (259,true), (252,true), (218,false), (210,true), (233,true), (216,false), (221,false), (201,true), (249,true), (228,false), (227,false), (224,false), (222,false)]
+
+theorem unit11117 : Excluded unit11117Guard :=
+  exclude_tree _ (.leaf 13 9499624148609004739232171462777856500820175251476383833835698422328825669950456148262657594466) (by decide +kernel)
+
+def unit11184Guard : List Lit := [(275,true), (252,true), (218,false), (210,true), (233,true), (221,false), (201,true), (242,true), (223,true), (220,true), (203,false), (185,false)]
+
+theorem unit11184 : Excluded unit11184Guard :=
+  exclude_tree _ (.leaf 15 100217735059919057989644679067189278051279012150206938017736319939682800261276120184145400299743046535899977601) (by decide +kernel)
+
+def unit11212Guard : List Lit := [(275,true), (252,true), (218,false), (210,true), (233,true), (221,false), (201,true), (242,true), (223,true), (200,false), (215,false), (203,false), (185,false), (182,false)]
+
+theorem unit11212 : Excluded unit11212Guard :=
+  exclude_tree _ (.leaf 12 2652741359217308289900917375747580781780659531983439087729277972402235065270474126858113) (by decide +kernel)
+
+def unit11526Guard : List Lit := [(261,false), (275,true), (259,true), (252,true), (210,true), (233,true), (216,false), (221,false), (211,false), (242,true), (223,false), (217,false), (230,true), (215,false), (222,false)]
+
+theorem unit11526 : Excluded unit11526Guard :=
+  exclude_tree _ (.leaf 25 18118637609952891772170924563213384166132233721777887231778682101953834913905543421630897851021493445594473853776765545593838917798546923866654770758783550583268788712695664095715601733) (by decide +kernel)
+
+def unit11694Guard : List Lit := [(261,false), (275,true), (259,true), (252,true), (218,false), (210,true), (233,true), (216,false), (221,false), (251,false), (206,false), (230,true), (249,true), (225,false), (222,false), (219,false), (215,false)]
+
+theorem unit11694 : Excluded unit11694Guard :=
+  exclude_tree _ (.leaf 23 16092582919527213445017576776775122624515988367785923277786199189727919547919538821485041338971870836599587772824248783307477483648804206986086873236433367613606232796485) (by decide +kernel)
+
+def unit11720Guard : List Lit := [(275,true), (259,true), (252,true), (218,false), (210,true), (233,true), (221,false), (211,false), (251,false), (206,false), (230,true), (247,true), (222,false), (215,false), (225,false), (223,false), (217,false)]
+
+theorem unit11720 : Excluded unit11720Guard :=
+  exclude_tree _ (.leaf 23 16092582919527213445017576776775122624515987848575517883057992148670672760145395907227195420356001704221723118000434828580553169069742175145860017006505258451678451936581) (by decide +kernel)
+
+def unit11754Guard : List Lit := [(261,false), (275,true), (259,true), (252,true), (218,false), (210,true), (233,true), (216,false), (211,false), (251,false), (206,false), (230,true), (239,true), (215,false), (222,false), (225,false), (223,false), (217,false)]
+
+theorem unit11754 : Excluded unit11754Guard :=
+  exclude_tree _ (.leaf 22 479596344218469066769408487581465322509884472148880890366599790247742906803827522136368993867905692945179955428169382426395998413782521261261248479675886728064325) (by decide +kernel)
+
+def unit12199Guard : List Lit := [(275,true), (259,true), (248,false), (252,true), (210,true), (233,false), (241,true), (213,true), (209,false), (195,true), (234,false), (232,true), (239,false), (224,false), (215,false)]
+
+theorem unit12199 : Excluded unit12199Guard :=
+  exclude_tree _ (.leaf 26 5558732175230595639280324148104853519664264279107043577945258263404609492171663156117668615320405111386688298124617308108639772876699523962451480413558910792405666945897013081933368939731228022) (by decide +kernel)
+
+def unit12857Guard : List Lit := [(275,true), (252,true), (218,false), (210,true), (233,false), (208,true), (251,true), (236,true), (232,false), (228,false), (225,false), (219,false)]
+
+theorem unit12857 : Excluded unit12857Guard :=
+  exclude_tree _ (.leaf 13 9503706177853272944737926941510552955046005982603144517692833375447018121347014664847378616614) (by decide +kernel)
+
+def unit13025Guard : List Lit := [(259,true), (210,true), (241,true), (208,true), (249,true), (227,true), (224,true), (181,true), (219,false), (203,false), (201,false), (197,false)]
+
+theorem unit13025 : Excluded unit13025Guard :=
+  exclude_tree _ (.leaf 16 720736619714400812806266474447575404908138712566773479417127266689340147133891510983836418316341934614270317736825929) (by decide +kernel)
+
+def unit13261Guard : List Lit := [(261,false), (275,true), (259,true), (252,true), (210,true), (237,false), (233,false), (241,true), (213,false), (208,true), (249,false), (186,true), (228,true), (189,false), (221,false), (205,false), (225,false), (201,false), (183,false), (227,false), (217,false), (211,false)]
+
+theorem unit13261 : Excluded unit13261Guard :=
+  exclude_tree _ (.leaf 44 15728048705594350284240767112822032281875967484345666149289135583791375583724912141764732433289076515081494889200510579476904693493683546844530229251500396573603847716429936533910104632287821328574567886802204825466032535521030424207339255184678887348848770899708664347136050785085725173719425419180315899891863194387416224104934) (by decide +kernel)
+
+def unit13959Guard : List Lit := [(259,true), (246,false), (248,false), (252,true), (210,true), (233,false), (241,true), (208,true), (222,false), (219,true), (236,false), (234,false), (232,false), (224,false), (235,true), (242,false)]
+
+theorem unit13959 : Excluded unit13959Guard :=
+  exclude_tree _ (.leaf 21 128956789553288700241777494465396033659108776307301884041298669124194820298995556045565216890938269643581323983850422894568324969599565104939136162709444499) (by decide +kernel)
+
+def unit14002Guard : List Lit := [(275,true), (259,true), (252,true), (210,true), (237,false), (233,false), (241,true), (222,false), (255,true), (225,false), (236,false), (234,false), (228,false), (224,false)]
+
+theorem unit14002 : Excluded unit14002Guard :=
+  exclude_tree _ (.leaf 11 8448237874909988592115802488079335018989846915758652454258749243190016930157397) (by decide +kernel)
+
+def unit14625Guard : List Lit := [(275,true), (252,true), (233,false), (241,true), (253,true), (239,true), (255,true), (224,false), (222,false), (234,false), (221,false)]
+
+theorem unit14625 : Excluded unit14625Guard :=
+  exclude_tree _ (.leaf 15 89128635503769431883072579080695012073217045447071422002054776926053123090897953485620273581832725340371226921) (by decide +kernel)
+
+def unit15038Guard : List Lit := [(269,false), (259,true), (248,false), (252,true), (210,true), (233,false), (241,true), (253,true), (260,false), (257,false), (242,false), (239,false), (236,false), (227,false), (203,false), (198,true), (235,false), (221,true), (219,false), (215,false), (191,false)]
+
+theorem unit15038 : Excluded unit15038Guard :=
+  exclude_tree _ (.leaf 23 34501900713340918400881844663109840684690662571439359121261397425784696925775176708057949438171553673543810098743629355067759417133508762726347491519381908680476992673939) (by decide +kernel)
+
+def unit15107Guard : List Lit := [(269,false), (259,true), (248,false), (252,true), (210,true), (233,false), (241,true), (213,false), (208,false), (253,true), (260,false), (257,false), (242,false), (239,false), (236,false), (227,false), (203,false), (198,false), (193,false), (188,false), (221,true), (219,false), (235,false), (211,false), (191,false)]
+
+theorem unit15107 : Excluded unit15107Guard :=
+  exclude_tree _ (.leaf 28 1467548554750857863431805482614153350145328782203886721986382919495772794059314460266860722455118790800317594380955860649870959519490746794429028584534752294623773518593555581072294965076259602928587116847431) (by decide +kernel)
+
+def unit15965Guard : List Lit := [(275,true), (259,true), (252,true), (210,true), (237,false), (233,false), (241,true), (238,true), (227,false), (221,false), (219,false), (209,true), (228,false), (222,false), (232,false)]
+
+theorem unit15965 : Excluded unit15965Guard :=
+  exclude_tree _ (.leaf 12 266537941745387099777968141362757168277021638186225468418530056479290246409862042817365) (by decide +kernel)
+
+def unit16410Guard : List Lit := [(259,true), (210,true), (241,true), (228,true), (221,false), (173,true), (227,true), (249,true), (209,false), (174,true), (217,false), (203,false), (199,false)]
+
+theorem unit16410 : Excluded unit16410Guard :=
+  exclude_tree _ (.leaf 14 640142711917821397958957661040547379947954037695066842103278108127508458835986566754217571233371853345) (by decide +kernel)
+
+def unit16416Guard : List Lit := [(259,true), (210,true), (241,true), (228,true), (221,false), (173,true), (227,true), (249,true), (209,false), (217,false), (203,false), (201,false), (199,false)]
+
+theorem unit16416 : Excluded unit16416Guard :=
+  exclude_tree _ (.leaf 13 19077739474708479582040240199582200644849361112566794219710770491585387552563128631721013088801) (by decide +kernel)
+
+def unit17501Guard : List Lit := [(275,true), (259,true), (252,true), (218,false), (210,true), (241,true), (228,false), (198,true), (234,true), (224,false), (221,false), (220,false), (219,false), (217,false)]
+
+theorem unit17501 : Excluded unit17501Guard :=
+  exclude_tree _ (.leaf 12 282078818589731490639781448487731838447149251955194173274712254067492862459965871756110) (by decide +kernel)
+
+def unit18491Guard : List Lit := [(275,true), (252,true), (210,true), (225,true), (251,true), (228,true), (234,true), (203,true), (206,true)]
+
+theorem unit18491 : Excluded unit18491Guard :=
+  exclude_tree _ (.leaf 78 20663588025411353694281980489190805663165179767783129491325842433764002158806556684070474718792586092761239316793140273391544684087074191127960318732102962377127607334878287551310022600648058591062688704905605446152792081795209306634723470535166999784693764680951128672441426667161746210488911108858721256702747284680077966005930716018428734107564247527566870027831096686489300512023257110495652021517186901163569796626748227915514933392818700017250934241044228838260993539921090002682642135988934044408998413994412073517105154990076353574760002253127887093650187626580317412167528830) (by decide +kernel)
+
+def unit18547Guard : List Lit := [(259,true), (210,true), (225,true), (235,true), (251,true), (232,true), (203,false), (223,true), (209,false), (206,true), (207,false), (201,false), (193,false)]
+
+theorem unit18547 : Excluded unit18547Guard :=
+  exclude_tree _ (.leaf 14 639594831226779567538397392816040760323778400593051886996304801158082143995480479377515229821951089353) (by decide +kernel)
+
+def unit20275Guard : List Lit := [(275,true), (259,true), (252,true), (210,true), (225,true), (235,false), (239,false), (236,true), (202,true), (203,false), (215,false), (221,true), (211,false), (207,false)]
+
+theorem unit20275 : Excluded unit20275Guard :=
+  exclude_tree _ (.leaf 16 720433302013474008526756891328121563860759868434314214442984445501820235174044883515324326386089276092635036280370661) (by decide +kernel)
+
+def unit20930Guard : List Lit := [(275,true), (252,true), (210,true), (233,false), (225,false), (249,true), (235,true), (251,true), (232,false), (230,false), (228,false), (222,false)]
+
+theorem unit20930 : Excluded unit20930Guard :=
+  exclude_tree _ (.leaf 13 9503706177853272944737926941405721131588798231994317714676457417296844833977478561472903254586) (by decide +kernel)
+
+def unit21362Guard : List Lit := [(273,false), (275,true), (258,false), (252,true), (210,true), (237,false), (233,false), (241,false), (249,true), (242,true), (227,false), (221,true), (234,false), (213,false), (192,true), (238,false), (236,false), (253,false)]
+
+theorem unit21362 : Excluded unit21362Guard :=
+  exclude_tree _ (.leaf 32 7938464399554460123574411990683564200151232214608465184022027883916151961714494158863829642675584261176639932312769213295686982733048858340641939803263530756725749284728927456728897568407171396174295654653343366739006180782432778845232659) (by decide +kernel)
+
+def unit21716Guard : List Lit := [(275,true), (259,true), (252,true), (210,true), (237,false), (233,false), (241,false), (225,false), (249,true), (235,false), (238,true), (221,false), (219,false), (215,false)]
+
+theorem unit21716 : Excluded unit21716Guard :=
+  exclude_tree _ (.leaf 23 145281062439442068246089861531011274135529731090244826539206984666759771953926273679787559573166795222678131030445907052900086546715172350340034977247734809017428062768894) (by decide +kernel)
+
+def unit22536Guard : List Lit := [(271,false), (275,true), (259,true), (246,false), (252,true), (210,true), (237,false), (233,false), (241,false), (257,true), (242,true), (253,true), (235,false), (234,true), (221,false), (223,false)]
+
+theorem unit22536 : Excluded unit22536Guard :=
+  exclude_tree _ (.leaf 23 147238123240268195484409004083009298340697203191354264054275661054213513137792952097559881086285414644706535398269926426441178171028051394076072951192375810093288037356097) (by decide +kernel)
+
+def unit24770Guard : List Lit := [(275,true), (259,true), (252,true), (237,false), (233,false), (241,false), (249,false), (253,true), (239,false), (235,false), (242,true), (227,false), (223,false), (221,false), (216,true), (230,false)]
+
+theorem unit24770 : Excluded unit24770Guard :=
+  exclude_tree _ (.leaf 18 332587448622201486007651162092078356588523648812512229860743901716784241981244431770332004590124221068144600987347586166130762388033) (by decide +kernel)
+
+def unit27359Guard : List Lit := [(252,true), (218,false), (210,true), (221,false), (217,true), (239,true), (223,true), (201,true), (215,false), (206,false), (191,false), (188,false)]
+
+theorem unit27359 : Excluded unit27359Guard :=
+  exclude_tree _ (.leaf 13 89011229551444744236516588087801447954703390921244375755380645508711903600190398101888802428801) (by decide +kernel)
+
+def unit27809Guard : List Lit := [(269,false), (275,true), (259,true), (248,false), (252,true), (210,true), (237,false), (233,false), (241,false), (225,false), (249,false), (257,false), (253,false), (217,true), (247,false), (239,false), (235,false), (251,false), (227,false), (242,false)]
+
+theorem unit27809 : Excluded unit27809Guard :=
+  exclude_tree _ (.leaf 19 114615293070981270528872678073649597857240749360903612707733134797631247089118055513651436283605109649015384223408815850737314807687160006486) (by decide +kernel)
+
+
+private theorem consFamily {h : List Lit} {t : List (List Lit)}
+    (head : Excluded h) (tail : ∀ g ∈ t, Excluded g) : ∀ g ∈ h :: t, Excluded g := by
+  intro g mem
+  rcases List.mem_cons.mp mem with eq | rest
+  · subst g
+    exact head
+  · exact tail g rest
+
+private theorem emptyFamily : ∀ g ∈ ([] : List (List Lit)), Excluded g := by
+  intro g mem
+  cases mem
+
+def terminalGuards : List (List Lit) := [unit2064Guard, unit3287Guard, unit4455Guard, unit5190Guard, unit5397Guard, unit5499Guard, unit5517Guard, unit5815Guard, unit7475Guard, unit8378Guard, unit8382Guard, unit8546Guard, unit9825Guard, unit10486Guard, unit11117Guard, unit11184Guard, unit11212Guard, unit11526Guard, unit11694Guard, unit11720Guard, unit11754Guard, unit12199Guard, unit12857Guard, unit13025Guard, unit13261Guard, unit13959Guard, unit14002Guard, unit14625Guard, unit15038Guard, unit15107Guard, unit15965Guard, unit16410Guard, unit16416Guard, unit17501Guard, unit18491Guard, unit18547Guard, unit20275Guard, unit20930Guard, unit21362Guard, unit21716Guard, unit22536Guard, unit24770Guard, unit27359Guard, unit27809Guard]
+
+theorem allFortyFour : ∀ g ∈ terminalGuards, Excluded g :=
+  consFamily unit2064 (consFamily unit3287 (consFamily unit4455 (consFamily unit5190 (consFamily unit5397 (consFamily unit5499 (consFamily unit5517 (consFamily unit5815 (consFamily unit7475 (consFamily unit8378 (consFamily unit8382 (consFamily unit8546 (consFamily unit9825 (consFamily unit10486 (consFamily unit11117 (consFamily unit11184 (consFamily unit11212 (consFamily unit11526 (consFamily unit11694 (consFamily unit11720 (consFamily unit11754 (consFamily unit12199 (consFamily unit12857 (consFamily unit13025 (consFamily unit13261 (consFamily unit13959 (consFamily unit14002 (consFamily unit14625 (consFamily unit15038 (consFamily unit15107 (consFamily unit15965 (consFamily unit16410 (consFamily unit16416 (consFamily unit17501 (consFamily unit18491 (consFamily unit18547 (consFamily unit20275 (consFamily unit20930 (consFamily unit21362 (consFamily unit21716 (consFamily unit22536 (consFamily unit24770 (consFamily unit27359 (consFamily unit27809 (emptyFamily))))))))))))))))))))))))))))))))))))))))))))
+
+#print axioms allFortyFour
+
+end Green17FastPropagation.F6.Hinted.FrontierSixTerminalUnits
