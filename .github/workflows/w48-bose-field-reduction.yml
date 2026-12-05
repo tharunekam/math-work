@@ -26,6 +26,7 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/QuarticChartResultant.lean
       - research/lefttosolve/Erdos41.erdos_41/ProjectiveChartTraces.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/WeakMinkowskiGrid.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/SymmetricTripleSpectrum.lean
 permissions:
   contents: write
 concurrency:
@@ -64,6 +65,7 @@ jobs:
               shutil.copyfile(root/(source+'.lean'),folder/(source+'.lean'))
           dependencies={
               'PrefixTransplant': [], 'SortedTripleMask': ['PrefixTransplant'],
+              'SymmetricTripleSpectrum': ['PrefixTransplant'],
               'DepthSeventeenCatalogUpper': ['SortedTripleMask'], 'DepthEighteenCatalogUpper': ['SortedTripleMask'],
               'QuarticChartResultant': [], 'ProjectiveChartTraces': [], 'WeakMinkowskiGrid': [], 'FourDigitProjections': [],
               'FourDigitLanguage': ['FourDigitProjections'],
