@@ -54,6 +54,30 @@ Applying (1) gives \(\mathbb E D\le\mathbb E g(D)\le L_n\). The case \(n=1\) has
 
 The scaled optimal laws have a simple limit. For \(b_0=1/\sqrt2\), \(a_0=1-b_0\), the law of \(D/n\) converges to density \(1/b_0\) on \([a_0,b_0]\) and an additional atom of mass \(a_0/b_0\) at \(b_0\). Its mean is \(2-\sqrt2\).
 
+## A local bound for unrestricted square-free graphs
+
+The finite bound extends to a quantitative statement with no global acyclicity assumption. At a root \(x\) write \(R=\{i:x\text{ is retained to }x_i=x\oplus e_i\}\). Form a digraph on \(R\) with the arc \(j\to i\) whenever \(x_i\) is retained to \(x\oplus e_i\oplus e_j\). It has at most one arc per unordered pair by square-freeness. Define \(B_x\) to be the minimum number of backward arcs over all orders of this digraph. A directed cycle of \(\ell\) arcs lifts to a cycle of \(2\ell\) alternating retained and missing cube edges on \(\ell\) axes in the first two distance layers about \(x\).
+
+Order first the unretained directions at \(x\), then \(R\) in order achieving \(B_x\). If \(i\) has rank \(r\) within \(R\), all but at most \(n-|R|+1\) of the retained edges at \(x_i\) supply incoming arcs at \(i\). At most \(r-1\) of those arcs come from earlier vertices. Thus
+\[
+ D(x_i)\le n-|R|+r+b_i,\qquad \sum_{i\in R}b_i=B_x,
+\]
+where \(b_i\) counts backward arcs ending at \(i\). For the increasing test in the upper certificate, put \(\Lambda_n=\max_{1\le j\le n}(\phi_j-\phi_{j-1})\). Sum over \(i\in R\), charging at most \(\Lambda_n b_i\) above the test at its full rank \(n-|R|+r\). Averaging over \(x\) counts \(D(y)\phi(D(y))\) at each \(y\), and gives
+\[
+               p(G)\le L_n/n+(\Lambda_n/n)\mathbb E_x B_x.                        \tag{2}
+\]
+In particular the bound \(L_n/n\) needs only acyclicity of every retained-direction link. The finite dual also gives \(n\Lambda_n\le8\) for \(n\ge2\). In fact \(0\le q_k\le2\) by its reflection identity, and \(\phi_a\le2/a\) by \(C\le b(b+1)\). Moreover \(a>n/4\), since \(b\ge3n/4+1\) would imply \(b(b-1)>C\).
+
+Two explicit sampling consequences give bounded-dimensional witnesses. For \(2\le k\le n\), take a uniform root \(x\) and uniform \(k\)-set \(S\) of axes. The rooted link in this face is the induced subgraph of the original link on \(R\cap S\). A random order puts at most half its arcs backward on average, so its minimum is at most \(k(k-1)/4\). Apply (2) on each face and average, using preservation of mean edge density under random coordinate restriction. For \(\Lambda_k>0\) this gives
+\[
+ \Pr_{x,S}[\text{the induced link contains a directed cycle}]
+ \ \ge\ \frac{4(p(G)-L_k/k)_+}{(k-1)\Lambda_k}.                                 \tag{3}
+\]
+
+Alternatively, roots whose links already have large \(B_x\) permit a direct sample. Suppose \(B_x\ge t n^2\), \(t>0\). Successively remove any vertex of current indegree less than \(tn/2\). If every vertex were removed, the removal order would have fewer than \(tn^2/2\) backward arcs. Hence a nonempty core remains with at least \(tn/2\) vertices and minimum indegree at least \(tn/2\). Take \(k\) with \(k(1-t/2)^{k-1}<1/2\) and \(n\ge4k/t\). In a uniform sample of \(k\) distinct core vertices, given one sampled vertex, the probability no other sample is an in-neighbor is at most \((1-t/2)^{k-1}\). This follows by sampling without replacement and using that the total core size is at most \(n\). With probability at least \(1/2\) the induced subgraph has positive minimum indegree and contains a cycle. A uniform \(k\)-set of all axes lies entirely in the core with probability at least \((t/4)^k\), by bounding each successive fraction using the core size and \(n\ge4k/t\).
+
+For instance suppose \(p(G)\ge2-\sqrt2+\varepsilon\) and \(n\) is sufficiently large for \(L_n/n\le2-\sqrt2+\varepsilon/2\). Equation (2) gives \(\mathbb E[B_x/n^2]\ge\varepsilon/16\). Since \(B_x/n^2\le1/4\), at least an \(\varepsilon/8\) fraction of roots have \(B_x\ge tn^2\) for \(t=\varepsilon/32\). For the \(k,n\) above the joint probability of finding such a local alternating cycle in the sampled face is at least \((\varepsilon/16)(t/4)^k\). The cycle length is at most \(2k\).
+
 ## Reproduction
 
-Run `python3 acyclic_rank_lp.py` beside *pole_tournaments.py* and compare stdout with *acyclic_rank_lp.json*. The replay checks the edgewise ranks and both directed shore inequalities on all acyclic square-free orientations through dimension three. For each linear program it uses exact rational probabilities, test values and objectives.
+Run `python3 acyclic_rank_lp.py` beside *pole_tournaments.py* and compare stdout with *acyclic_rank_lp.json*. The replay also checks minimum feedback counts in all retained-direction links of all square-free cubes through dimension three, including the rooted sampling inequality (3). It checks the edgewise ranks and both directed shore inequalities on all acyclic square-free orientations through dimension three. For each linear program it uses exact rational probabilities, test values and objectives.
