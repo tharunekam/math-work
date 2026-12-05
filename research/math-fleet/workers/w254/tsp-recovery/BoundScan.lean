@@ -130,7 +130,10 @@ theorem bound_scan (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeOr
       RowStart start n w i t := by
     intro i
     induction i with
-    | zero => intro _; exact ⟨beginScan,.zero _,beginState⟩
+    | zero =>
+      intro _
+      simp only [Nat.zero_mul]
+      exact ⟨beginScan,.zero _,beginState⟩
     | succ i ih =>
       intro le
       obtain ⟨v,old,hv⟩ := ih (by omega)
