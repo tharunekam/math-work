@@ -1,0 +1,42 @@
+MooreSectorTrees.lean:18:8: error: automatically included section variable(s) unused in theorem `_private.MooreSectorTrees.0.W112.MooreSectorTrees.in_neighbors`:
+  [Fintype A]
+  [DecidableEq A]
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MooreSectorTrees.lean:64:53: error: Type mismatch: After simplification, term
+  eq
+ has type
+  @Eq ℕ (q * s.card) (p * ↑(neighbors w s).card)
+but is expected to have type
+  @Eq ℕ (q * s.card) (p * (neighbors w s).card)
+MooreSectorTrees.lean:73:69: error: unexpected token '∧'; expected term
+MooreSectorTrees.lean:108:54: error: unsolved goals
+A : Type u_1
+B : Type u_2
+inst✝³ : Fintype A
+inst✝² : Fintype B
+inst✝¹ : DecidableEq A
+inst✝ : DecidableEq B
+w : A → B → ℕ
+s : Finset A
+t : Finset B
+tree : Grown w s t
+sub : t ⊆ neighbors w s
+k : ℕ
+ih : t.card + k ≤ (neighbors w s).card → ∃ u, Grown w s u ∧ u.card = t.card + k
+enough : t.card + (k + 1) ≤ (neighbors w s).card
+u : Finset B
+grown : Grown w s u
+size : u.card = t.card + k
+h : ¬neighbors w s ⊆ u
+b : B
+hb : b ∈ neighbors w s
+hbu : b ∉ u
+a : A
+ha : a ∈ s
+ok : 0 < w a b
+⊢ t.card + k + 1 = t.card + (k + 1)
+MooreSectorTrees.lean:112:8: error: declaration uses `sorry`
