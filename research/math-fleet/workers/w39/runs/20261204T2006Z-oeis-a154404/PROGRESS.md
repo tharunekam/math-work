@@ -227,3 +227,6 @@ The new Lean packet applies Mathlib's Dirichlet theorem to the residue for F₂�
 
 ## Repaired sixth-row witness proof
 The pinned numeric modulus, Bézout identity, coprimality, registered inputs and residue equation passed. The initial theorem file reported four concrete elaboration errors. The fix explicitly converts the lower bound to positivity, types both closed index comparisons, and removes a tactic after a solved goal. The original compiler output is preserved. The retrigger checks the full new theorem.
+
+
+The least positive representative of the compressed five-row progression equals F₈₅₁₉ + C₇ + p. PARI generated and reloaded the 208-curve ECPP certificate. An independent Jacobian checker validated all curves and recursively proved the 45-bit terminal prime using Lucas certificates. The witness resolves this integer. The universal A154404 problem is open.
