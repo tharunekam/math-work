@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Finset.Powerset
 
@@ -25,7 +26,7 @@ private theorem xor_cancel (a b c : Bool) (h : (a ^^ b) = (a ^^ c)) : b = c := b
   cases a <;> cases b <;> cases c <;> simp_all
 
 private theorem xor_solve (a s b : Bool) (h : (a ^^ s) = b) : (b ^^ s) = a := by
-  cases a <;> cases s <;> cases b <;> decide +revert
+  cases a <;> cases s <;> cases b <;> simp_all
 
 theorem mono_consistent {block : E → C} {sign : E → Bool} {o : C → Bool}
     (h : Mono block sign o) : Consistent block sign := by
@@ -74,6 +75,7 @@ noncomputable def monoEquiv (block : E → C) (sign : E → Bool)
     obtain ⟨b, hb⟩ := o.property
     apply Subtype.ext
     funext c
+    change extend block sign (o.val (block e₀) ^^ sign e₀) (fun c => o.val c.val) c = o.val c
     by_cases hc : ∃ e, block e = c
     · obtain ⟨e, rfl⟩ := hc
       rw [extend_at block sign h, hb e₀]

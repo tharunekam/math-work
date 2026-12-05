@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w163-ramsey.yml'
       - 'research/math-fleet/workers/w163/catalog/SignedTriples.lean'
       - 'research/math-fleet/workers/w163/parity/ParitySwitch.lean'
+      - 'research/math-fleet/workers/w163/kernel-certificate/**.lean'
+      - 'research/math-fleet/workers/w163/kernel-certificate/check_local.sh'
 permissions:
   contents: read
 jobs:
@@ -58,6 +60,13 @@ jobs:
             cat "$results/$module.stdout" "$results/$module.stderr"
             if [ "$rc" -ne 0 ] || grep -q 'sorryAx' "$results/$module.stdout"; then result=1; fi
           done
+          rc=0
+          tool=$(elan which lean)
+          LEAN="$tool" sh "$src/kernel-certificate/check_local.sh" > "$results/finite.stdout" 2> "$results/finite.stderr" || rc=$?
+          echo "$rc" > "$results/finite.exit"
+          cat "$results/finite.stdout" "$results/finite.stderr"
+          if [ "$rc" -ne 0 ] || grep -q 'sorryAx' "$results/finite.stdout"; then result=1; fi
+          sha256sum "$src"/kernel-certificate/*.lean >> "$results/sources.sha256"
           exit "$result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
