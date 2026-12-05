@@ -86,9 +86,15 @@ theorem even_of_balanced_deletions (A : Finset Plane) (m : ℕ) (atLeast : 3 ≤
       have le := Erdos132.DiameterSeparation.multiplicity_mono (erase_subset v A) d
       omega
     have at_diameter : DiameterEnd A v := by
-      rcases endpt with rfl | rfl
-      · exact ⟨u,hu,ou,by simpa only [edge] using upper⟩
-      · exact ⟨o,ho,ou.symm,by simpa only [dist_comm u o,edge] using upper⟩
+      rcases endpt with vo | vu
+      · rw [vo]
+        refine ⟨u,hu,ou,?_⟩
+        rw [show dist o u=D from edge]
+        exact upper
+      · rw [vu]
+        refine ⟨o,ho,ou.symm,?_⟩
+        rw [dist_comm u o,show dist o u=D from edge]
+        exact upper
     have rows := classify v hv at_diameter (by rw [eq,cT]) small
     simpa only [eq] using rows
   obtain ⟨eqO,rowO⟩ := cut o ho (Or.inl rfl)

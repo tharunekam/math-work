@@ -46,7 +46,7 @@ theorem convex_polygon (A : Finset Plane) (o : Plane) (symm : SymmetricAbout A o
   have sets : Erdos93.distinctDistances A = A.offDiag.image (fun p => dist p.1 p.2) := by
     unfold Erdos93.distinctDistances
     congr 1
-    ext p
+    ext ⟨x,y⟩
     simp only [mem_filter,mem_product,mem_offDiag,and_assoc]
   rw [sets] at bound
   exact two_rare_about A o symm m num (by omega) (by omega)

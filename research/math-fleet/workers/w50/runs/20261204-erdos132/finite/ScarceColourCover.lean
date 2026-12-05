@@ -51,7 +51,8 @@ private theorem split (A : Finset Plane) (v : Plane) (d : ℝ) :
     by_cases smaller : rank A v x < rank A v y
     · exact mem_union_left _ (mem_filter.mpr ⟨h,smaller⟩)
     · have diff : rank A v x ≠ rank A v y := fun eq => ne (rank_inj A v hx hy eq)
-      exact mem_union_right _ (mem_image.mpr ⟨(y,x),mem_filter.mpr ⟨flipped h,by omega⟩,rfl⟩)
+      have reversed : rank A v y < rank A v x := by omega
+      exact mem_union_right _ (mem_image.mpr ⟨(y,x),mem_filter.mpr ⟨flipped h,reversed⟩,rfl⟩)
 
 private theorem forward_disjoint (A : Finset Plane) (v : Plane) (d : ℝ) :
     Disjoint (forward A v d) ((forward A v d).image Prod.swap) := by

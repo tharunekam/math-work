@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Field.Hom.Basic
+import Mathlib
 import Mathlib.Tactic.Ring
 
 namespace Erdos132.FieldTrilateration
