@@ -1,6 +1,7 @@
 """Enumerate least binary-even tetrahedral families with ternary-independent boundaries."""
 from collections import Counter
 from itertools import combinations
+from math import gcd
 import argparse
 import json
 
@@ -14,18 +15,53 @@ def ternary_add(first, second):
     return positive, negative
 
 
-def enumerate_cycles(vertex_limit, facet_limit):
+def rational_reduce(column, pivots):
+    """Compute the unreduced next pivot using primitive integer elimination."""
+    residual = dict(column)
+    while residual:
+        row = max(residual)
+        if row not in pivots:
+            return row, residual
+        pivot = pivots[row]
+        a, b = residual[row], pivot[row]
+        reduced = {i: b * residual.get(i, 0) - a * pivot.get(i, 0)
+                   for i in residual.keys() | pivot.keys()}
+        common = gcd(*reduced.values())
+        residual = {i: v // common for i, v in reduced.items() if v}
+    return None, None
+
+
+def ternary_reduce(column, pivots):
+    positive, negative = column
+    while positive | negative:
+        row = (positive | negative).bit_length() - 1
+        lead_positive = (positive >> row) & 1
+        if row not in pivots:
+            normalized = (positive, negative) if lead_positive else (negative, positive)
+            return row, normalized
+        plus, minus = pivots[row]
+        correction = (minus, plus) if lead_positive else (plus, minus)
+        positive, negative = ternary_add((positive, negative), correction)
+    return None, None
+
+
+def enumerate_cycles(vertex_limit, facet_limit, rational=False):
     vertices = range(vertex_limit)
     tops = sorted(sum(1 << v for v in t) for t in combinations(vertices, 4))
     sides = {t: [t ^ (1 << v) for v in vertices if t >> v & 1] for t in tops}
     triangles = sorted(set().union(*sides.values()))
     row_index = {triangle: i for i, triangle in enumerate(triangles)}
     cofaces = {r: [t for t in tops if r & t == r] for r in triangles}
-    vectors = {
-        t: (sum(1 << row_index[r] for r in sides[t][::2]),
-            sum(1 << row_index[r] for r in sides[t][1::2]))
-        for t in tops
-    }
+    if rational:
+        reduce_column = rational_reduce
+        vectors = {t: {row_index[r]: (-1)**i for i, r in enumerate(sides[t])} for t in tops}
+    else:
+        reduce_column = ternary_reduce
+        vectors = {
+            t: (sum(1 << row_index[r] for r in sides[t][::2]),
+                sum(1 << row_index[r] for r in sides[t][1::2]))
+            for t in tops
+        }
     pivots = {}
     active = []
     blocked = set()
@@ -36,18 +72,12 @@ def enumerate_cycles(vertex_limit, facet_limit):
 
     def add(t):
         nonlocal dependent
-        positive, negative = vectors[t]
-        while positive | negative:
-            row = (positive | negative).bit_length() - 1
-            lead_positive = (positive >> row) & 1
-            if row not in pivots:
-                pivots[row] = (positive, negative) if lead_positive else (negative, positive)
-                active.append(t)
-                odd.symmetric_difference_update(sides[t])
-                return row
-            plus, minus = pivots[row]
-            correction = (minus, plus) if lead_positive else (plus, minus)
-            positive, negative = ternary_add((positive, negative), correction)
+        row, residual = reduce_column(vectors[t], pivots)
+        if row is not None:
+            pivots[row] = residual
+            active.append(t)
+            odd.symmetric_difference_update(sides[t])
+            return row
         dependent += 1
         return None
 
@@ -97,5 +127,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("vertices", type=int)
     parser.add_argument("facets", type=int)
+    parser.add_argument('--rational', action='store_true', help='use exact integer elimination over Q')
     args = parser.parse_args()
-    print(json.dumps(enumerate_cycles(args.vertices, args.facets)))
+    print(json.dumps(enumerate_cycles(args.vertices, args.facets, args.rational)))
