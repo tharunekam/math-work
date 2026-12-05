@@ -113,6 +113,18 @@ theorem product_le_of_disjoint (A B : Finset ℂ) (apart : Disjoint (levels A) (
     _ = (T.image sumProduct).card := (card_image_of_injOn injective).symm
     _ ≤ _ := radial_card A B
 
+/-- A pair of equal signatures identifies the two endpoint radii up to their order. -/
+theorem radii_eq_or_swap {a b c d : ℂ} (same : signature (a,b)=signature (c,d)) :
+    (‖a‖,‖b‖)=(‖c‖,‖d‖) ∨ (‖a‖,‖b‖)=(‖d‖,‖c‖) := by
+  apply sum_product_fiber
+  exact (radial_view a b).symm.trans ((congrArg radialView same).trans (radial_view c d))
+
+/-- One bit which orders the endpoint radii recovers their ordered pair. -/
+theorem ordered_radii {a b c d : ℂ} (same : signature (a,b)=signature (c,d))
+    (side : decide (‖a‖≤‖b‖)=decide (‖c‖≤‖d‖)) : (‖a‖,‖b‖)=(‖c‖,‖d‖) := by
+  apply oriented_injective
+  exact Prod.ext ((radial_view a b).symm.trans ((congrArg radialView same).trans (radial_view c d))) side
+
 end Erdos132.RotationRadialPalettes
 
 #print axioms Erdos132.RotationRadialPalettes.radial_image
