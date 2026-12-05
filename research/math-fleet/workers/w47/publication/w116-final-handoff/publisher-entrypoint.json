@@ -1,0 +1,19 @@
+{
+  "observed": "2026-12-05 23:18:19 UTC",
+  "reviewed_main": "b3d1c02df19ff611f09db16196e825ef6adc1072",
+  "source_blobs": {
+    "tools/oma_publish.py": "856d1b602654165b2bf44158de02b16d30e8c7c0",
+    "FLEET_SETUP.md": "417642d9de9b812c94037c24903269b41cc27941"
+  },
+  "guide": "FLEET_SETUP.md documents that --install installs or updates the local macOS LaunchAgent; its ordinary interval is 1,800 seconds.",
+  "implementation": {
+    "script_destination": "state / oma_publish.py",
+    "launch_arguments": "sys.executable plus the private copied script",
+    "installer": "writes Path(__file__).read_bytes() to a temporary file and uses os.replace into the private state directory",
+    "update_method": "python3 tools/oma_publish.py --install from an authenticated current local checkout"
+  },
+  "conclusion": "Repository merge is independently confirmed. It cannot establish the private installed copy's deployed revision. No private publisher log or revision is available from this session.",
+  "available_alternative": "python research/math-fleet/workers/w116/delivery/publish_verified_batch.py --manifest research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json --math-work .",
+  "ready_handoff": "dab02b898ad9eefd112326540a39f13d6b8fc0a6",
+  "cross_fork_post": "403 Resource not accessible by integration"
+}
