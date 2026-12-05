@@ -60,16 +60,23 @@ def partner (s t : Nat) : Nat × Nat :=
   else if 4≤t ∧ s=2*t+3 then (2*t+1,t+2)
   else boundaryPartner s t
 
+private theorem pair_eq {a b c d : Nat} (h : a=c) (k : b=d) : (a,b)=(c,d) := by
+  cases h
+  cases k
+  rfl
+
 theorem computed_partner {s t b u : Nat} (h : partners s t b u) : partner s t=(b,u) := by
   rcases h with (p|p)|(p|p)
   · rcases p with p|p|p|p|p|p
     all_goals rcases p with ⟨rfl,rfl,rfl,rfl⟩ <;> decide
   · rcases p with ⟨lo,rt,⟨x,y⟩|⟨x,y,z⟩⟩
-    · simp only [partner,if_pos ⟨lo,x⟩]
-      exact Prod.ext (by omega) (by omega)
+    · have cond : 6≤t ∧ s+1=2*t := ⟨lo,x⟩
+      simp only [partner,if_pos cond]
+      exact pair_eq (by omega) (by omega)
     · have nex : ¬(6≤t ∧ s+1=2*t) := by omega
-      simp only [partner,if_neg nex,if_pos ⟨lo,x⟩]
-      exact Prod.ext (by omega) (by omega)
+      have cond : 6≤t ∧ s+3=2*t := ⟨lo,x⟩
+      simp only [partner,if_neg nex,if_pos cond]
+      exact pair_eq (by omega) (by omega)
   · rcases p with p|p|p|p|p|p
     all_goals rcases p with ⟨rfl,rfl,rfl,rfl⟩ <;> decide
   · rcases p with ⟨lo,rt,⟨x,y⟩|⟨x,y,z⟩⟩
@@ -77,13 +84,13 @@ theorem computed_partner {s t b u : Nat} (h : partners s t b u) : partner s t=(b
       have b' : ¬(6≤t ∧ s+3=2*t) := by omega
       have c : 4≤t ∧ s=2*t+4 := by omega
       simp only [partner,if_neg a,if_neg b',if_pos c]
-      exact Prod.ext (by omega) (by omega)
+      exact pair_eq (by omega) (by omega)
     · have a : ¬(6≤t ∧ s+1=2*t) := by omega
       have b' : ¬(6≤t ∧ s+3=2*t) := by omega
       have c : ¬(4≤t ∧ s=2*t+4) := by omega
       have d : 4≤t ∧ s=2*t+3 := by omega
       simp only [partner,if_neg a,if_neg b',if_neg c,if_pos d]
-      exact Prod.ext (by omega) (by omega)
+      exact pair_eq (by omega) (by omega)
 
 theorem unique_partner {s t b u c v : Nat} (p : partners s t b u) (q : partners s t c v) :
     b=c ∧ u=v := by

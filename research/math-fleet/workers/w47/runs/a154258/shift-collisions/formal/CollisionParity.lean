@@ -1,21 +1,24 @@
 prelude
 import CollisionBoundary
-import Init.Data.Nat.Lemmas
 
 namespace A154258.CollisionParity
 
 open A154258.CollisionFacts A154258.CollisionClassification A154258.CollisionBoundary
 
-theorem square_parity (n : Nat) : sq n%2=fib n%2 := by
-  unfold sq
-  rw [Nat.mul_mod]
-  have z : fib n%2=0 ∨ fib n%2=1 := by omega
-  rcases z with z|z <;> rw [z] <;> decide
+private theorem square_mod : ∀ n : Nat, n*n%2=n%2
+  | 0 => rfl
+  | n+1 => by
+    have h := square_mod n
+    rw [Nat.succ_mul,Nat.mul_succ]
+    omega
+
+theorem square_parity (n : Nat) : sq n%2=fib n%2 := square_mod (fib n)
 
 theorem shift_parity (s t : Nat) :
     shift s t%2=(fib s%2+fib t%2)%2 := by
   unfold shift
-  rw [Nat.add_mod,square_parity]
+  have h := square_parity t
+  omega
 
 theorem even_iff (n : Nat) : fib n%2=0 ↔ n%3=0 := by
   have h := odd_iff n
