@@ -1,0 +1,609 @@
+﻿2026-12-05T22:37:19.7925600Z Current runner version: '2.338.2'
+2026-12-05T22:37:19.7946704Z ##[group]Runner Image Provisioner
+2026-12-05T22:37:19.7947450Z Hosted Compute Agent
+2026-12-05T22:37:19.7947958Z Version: 20261111.635
+2026-12-05T22:37:19.7948570Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T22:37:19.7949221Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T22:37:19.7949838Z Worker ID: {62b057cc-a816-45bf-a4d9-bbf150b49699}
+2026-12-05T22:37:19.7950645Z Region: westus2
+2026-12-05T22:37:19.7951123Z Cloud: Azure
+2026-12-05T22:37:19.7951660Z ##[endgroup]
+2026-12-05T22:37:19.7952785Z ##[group]Operating System
+2026-12-05T22:37:19.7953285Z Ubuntu
+2026-12-05T22:37:19.7953803Z 26.04.1
+2026-12-05T22:37:19.7954253Z LTS
+2026-12-05T22:37:19.7954760Z ##[endgroup]
+2026-12-05T22:37:19.7955285Z ##[group]Runner Image
+2026-12-05T22:37:19.7955764Z Image: ubuntu-26.04
+2026-12-05T22:37:19.7956634Z Version: 20261129.15.1
+2026-12-05T22:37:19.7957727Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T22:37:19.7959023Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T22:37:19.7959798Z ##[endgroup]
+2026-12-05T22:37:19.7960890Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T22:37:19.7962760Z Contents: read
+2026-12-05T22:37:19.7963348Z Metadata: read
+2026-12-05T22:37:19.7963820Z ##[endgroup]
+2026-12-05T22:37:19.7965943Z Secret source: Actions
+2026-12-05T22:37:19.7966793Z Cache mode: write
+2026-12-05T22:37:19.7967406Z Prepare workflow directory
+2026-12-05T22:37:19.8232466Z Prepare all required actions
+2026-12-05T22:37:19.8289061Z Getting action download info
+2026-12-05T22:37:20.1429579Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T22:37:20.2542684Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T22:37:20.4591926Z Complete job name: check
+2026-12-05T22:37:20.5286540Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:37:20.5287364Z with:
+2026-12-05T22:37:20.5287767Z   repository: google-deepmind/formal-conjectures
+2026-12-05T22:37:20.5288284Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T22:37:20.5288734Z   path: formal
+2026-12-05T22:37:20.5289091Z   persist-credentials: false
+2026-12-05T22:37:20.5292439Z   token: ***
+2026-12-05T22:37:20.5292805Z   ssh-strict: true
+2026-12-05T22:37:20.5293165Z   ssh-user: git
+2026-12-05T22:37:20.5293511Z   clean: true
+2026-12-05T22:37:20.5293872Z   sparse-checkout-cone-mode: true
+2026-12-05T22:37:20.5294294Z   fetch-depth: 1
+2026-12-05T22:37:20.5294730Z   fetch-tags: false
+2026-12-05T22:37:20.5295095Z   show-progress: true
+2026-12-05T22:37:20.5295456Z   lfs: false
+2026-12-05T22:37:20.5295786Z   submodules: false
+2026-12-05T22:37:20.5296157Z   set-safe-directory: true
+2026-12-05T22:37:20.5296581Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:37:20.5297246Z ##[endgroup]
+2026-12-05T22:37:20.9705435Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-05T22:37:20.9707115Z ##[group]Getting Git version info
+2026-12-05T22:37:20.9707776Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-05T22:37:20.9709107Z [command]/usr/bin/git version
+2026-12-05T22:37:20.9745385Z git version 2.56.1
+2026-12-05T22:37:20.9760948Z ##[endgroup]
+2026-12-05T22:37:20.9773220Z Temporarily overriding HOME='/home/runner/work/_temp/aef1ee3b-7586-460b-a2d0-7b3512e013c2' before making global git config changes
+2026-12-05T22:37:20.9774523Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:37:20.9776359Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-05T22:37:20.9846053Z ##[group]Initializing the repository
+2026-12-05T22:37:20.9849249Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-05T22:37:20.9947394Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:37:20.9949142Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:37:20.9949968Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:37:20.9950833Z hint: call:
+2026-12-05T22:37:20.9951216Z hint:
+2026-12-05T22:37:20.9951695Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:37:20.9952235Z hint:
+2026-12-05T22:37:20.9952731Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:37:20.9953497Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:37:20.9954129Z hint:
+2026-12-05T22:37:20.9954496Z hint: 	git branch -m <name>
+2026-12-05T22:37:20.9954912Z hint:
+2026-12-05T22:37:20.9955456Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:37:20.9959765Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-05T22:37:20.9968337Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-05T22:37:21.0017430Z ##[endgroup]
+2026-12-05T22:37:21.0018558Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:37:21.0021448Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T22:37:21.0050599Z ##[endgroup]
+2026-12-05T22:37:21.0051900Z ##[group]Setting up auth
+2026-12-05T22:37:21.0056230Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:37:21.0084091Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:37:21.0887548Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:37:21.0916785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:37:21.1165137Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:37:21.1195697Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:37:21.1432104Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:37:21.1466450Z ##[endgroup]
+2026-12-05T22:37:21.1467208Z ##[group]Fetching the repository
+2026-12-05T22:37:21.1477114Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T22:37:21.7245259Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-05T22:37:21.7246922Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-05T22:37:21.7250522Z ##[endgroup]
+2026-12-05T22:37:21.7251987Z ##[group]Determining the checkout info
+2026-12-05T22:37:21.7253478Z ##[endgroup]
+2026-12-05T22:37:21.7255332Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T22:37:21.7317458Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T22:37:21.7345753Z ##[group]Checking out the ref
+2026-12-05T22:37:21.7349200Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T22:37:21.8500123Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-05T22:37:21.8501216Z 
+2026-12-05T22:37:21.8501793Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T22:37:21.8503148Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T22:37:21.8504479Z state without impacting any branches by switching back to a branch.
+2026-12-05T22:37:21.8505234Z 
+2026-12-05T22:37:21.8505755Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T22:37:21.8507314Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T22:37:21.8508023Z 
+2026-12-05T22:37:21.8508429Z   git switch -c <new-branch-name>
+2026-12-05T22:37:21.8509245Z 
+2026-12-05T22:37:21.8509717Z Or undo this operation with:
+2026-12-05T22:37:21.8510495Z 
+2026-12-05T22:37:21.8510893Z   git switch -
+2026-12-05T22:37:21.8511411Z 
+2026-12-05T22:37:21.8512159Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T22:37:21.8513259Z 
+2026-12-05T22:37:21.8514359Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-05T22:37:21.8518232Z ##[endgroup]
+2026-12-05T22:37:21.8566347Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T22:37:21.8597595Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T22:37:21.8606206Z ##[group]Removing auth
+2026-12-05T22:37:21.8612089Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:37:21.8639187Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:37:21.8890843Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:37:21.8915047Z http.https://github.com/.extraheader
+2026-12-05T22:37:21.8924234Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:37:21.8961360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:37:21.9229776Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:37:21.9263325Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:37:21.9521495Z ##[endgroup]
+2026-12-05T22:37:22.0053425Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:37:22.0054695Z with:
+2026-12-05T22:37:22.0055469Z   ref: 4e3e85d3a9830ac9efca4535a909964a7e2767aa
+2026-12-05T22:37:22.0056505Z   path: research-checkout
+2026-12-05T22:37:22.0057367Z   persist-credentials: false
+2026-12-05T22:37:22.0059292Z   sparse-checkout: research/math-fleet/workers/w47/runs/a154258/bit-prefix
+research/math-fleet/workers/w47/runs/a154258/prime-mask
+
+2026-12-05T22:37:22.0061493Z   repository: tharunekam/math-work
+2026-12-05T22:37:22.0069598Z   token: ***
+2026-12-05T22:37:22.0070600Z   ssh-strict: true
+2026-12-05T22:37:22.0071350Z   ssh-user: git
+2026-12-05T22:37:22.0072082Z   clean: true
+2026-12-05T22:37:22.0072866Z   sparse-checkout-cone-mode: true
+2026-12-05T22:37:22.0073794Z   fetch-depth: 1
+2026-12-05T22:37:22.0074530Z   fetch-tags: false
+2026-12-05T22:37:22.0075287Z   show-progress: true
+2026-12-05T22:37:22.0076061Z   lfs: false
+2026-12-05T22:37:22.0076842Z   submodules: false
+2026-12-05T22:37:22.0077611Z   set-safe-directory: true
+2026-12-05T22:37:22.0078497Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:37:22.0079399Z ##[endgroup]
+2026-12-05T22:37:22.0816621Z Syncing repository: tharunekam/math-work
+2026-12-05T22:37:22.0820563Z ##[group]Getting Git version info
+2026-12-05T22:37:22.0822636Z Working directory is '/home/runner/work/math-work/math-work/research-checkout'
+2026-12-05T22:37:22.0846681Z [command]/usr/bin/git version
+2026-12-05T22:37:22.0913380Z git version 2.56.1
+2026-12-05T22:37:22.0928896Z ##[endgroup]
+2026-12-05T22:37:22.0941484Z Temporarily overriding HOME='/home/runner/work/_temp/ed526372-4d1d-4bfc-8bc9-eb161d99f358' before making global git config changes
+2026-12-05T22:37:22.0944806Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:37:22.0947611Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/research-checkout
+2026-12-05T22:37:22.0977825Z ##[group]Initializing the repository
+2026-12-05T22:37:22.0982887Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/research-checkout
+2026-12-05T22:37:22.1022186Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:37:22.1024848Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:37:22.1027488Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:37:22.1029583Z hint: call:
+2026-12-05T22:37:22.1031014Z hint:
+2026-12-05T22:37:22.1032513Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:37:22.1034250Z hint:
+2026-12-05T22:37:22.1035869Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:37:22.1038348Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:37:22.1040684Z hint:
+2026-12-05T22:37:22.1041649Z hint: 	git branch -m <name>
+2026-12-05T22:37:22.1042744Z hint:
+2026-12-05T22:37:22.1044093Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:37:22.1046611Z Initialized empty Git repository in /home/runner/work/math-work/math-work/research-checkout/.git/
+2026-12-05T22:37:22.1050874Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T22:37:22.1068489Z ##[endgroup]
+2026-12-05T22:37:22.1070475Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:37:22.1072236Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T22:37:22.1103989Z ##[endgroup]
+2026-12-05T22:37:22.1105737Z ##[group]Setting up auth
+2026-12-05T22:37:22.1110209Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:37:22.1141299Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:37:22.1387411Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:37:22.1417150Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:37:22.1663343Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:37:22.1693816Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:37:22.1928838Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:37:22.1964127Z ##[endgroup]
+2026-12-05T22:37:22.1965452Z ##[group]Fetching the repository
+2026-12-05T22:37:22.1971878Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4e3e85d3a9830ac9efca4535a909964a7e2767aa
+2026-12-05T22:37:22.5114425Z From https://github.com/tharunekam/math-work
+2026-12-05T22:37:22.5115046Z  * branch            4e3e85d3a9830ac9efca4535a909964a7e2767aa -> FETCH_HEAD
+2026-12-05T22:37:22.5119201Z ##[endgroup]
+2026-12-05T22:37:22.5119653Z ##[group]Determining the checkout info
+2026-12-05T22:37:22.5122019Z ##[endgroup]
+2026-12-05T22:37:22.5122451Z ##[group]Setting up sparse checkout
+2026-12-05T22:37:22.5127718Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w47/runs/a154258/bit-prefix research/math-fleet/workers/w47/runs/a154258/prime-mask
+2026-12-05T22:37:22.5165157Z ##[endgroup]
+2026-12-05T22:37:22.5165646Z ##[group]Checking out the ref
+2026-12-05T22:37:22.5169325Z [command]/usr/bin/git checkout --progress --force 4e3e85d3a9830ac9efca4535a909964a7e2767aa
+2026-12-05T22:37:22.8639775Z Note: switching to '4e3e85d3a9830ac9efca4535a909964a7e2767aa'.
+2026-12-05T22:37:22.8641378Z 
+2026-12-05T22:37:22.8641977Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T22:37:22.8643426Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T22:37:22.8644170Z state without impacting any branches by switching back to a branch.
+2026-12-05T22:37:22.8644662Z 
+2026-12-05T22:37:22.8645045Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T22:37:22.8645744Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T22:37:22.8646198Z 
+2026-12-05T22:37:22.8646477Z   git switch -c <new-branch-name>
+2026-12-05T22:37:22.8646822Z 
+2026-12-05T22:37:22.8647062Z Or undo this operation with:
+2026-12-05T22:37:22.8647397Z 
+2026-12-05T22:37:22.8647652Z   git switch -
+2026-12-05T22:37:22.8647925Z 
+2026-12-05T22:37:22.8648400Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T22:37:22.8648902Z 
+2026-12-05T22:37:22.8649571Z HEAD is now at 4e3e85d A154258: assemble complete two-million prefix witness proof source; archive four newly signed public rows; 0 sorry
+2026-12-05T22:37:22.8659007Z ##[endgroup]
+2026-12-05T22:37:22.8694566Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T22:37:22.8717181Z 4e3e85d3a9830ac9efca4535a909964a7e2767aa
+2026-12-05T22:37:22.8725213Z ##[group]Removing auth
+2026-12-05T22:37:22.8728543Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:37:22.8755601Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:37:22.9000230Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:37:22.9022835Z http.https://github.com/.extraheader
+2026-12-05T22:37:22.9028584Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:37:22.9553030Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:37:22.9822447Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:37:22.9854660Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:37:23.0139872Z ##[endgroup]
+2026-12-05T22:37:23.1094282Z ##[group]Run set -euo pipefail
+2026-12-05T22:37:23.1094850Z [36;1mset -euo pipefail[0m
+2026-12-05T22:37:23.1095317Z [36;1mtest "$(git -C research-checkout rev-parse HEAD)" = 4e3e85d3a9830ac9efca4535a909964a7e2767aa[0m
+2026-12-05T22:37:23.1095764Z [36;1mmkdir -p packet results[0m
+2026-12-05T22:37:23.1096333Z [36;1mbase=research-checkout/research/math-fleet/workers/w47/runs/a154258[0m
+2026-12-05T22:37:23.1097442Z [36;1mfor name in PeriodicMask ShiftBits BitSieveData BitFactors CorePrefix DivisorBasis CoreMathlib; do cp "$base/bit-prefix/$name.lean" packet/; done[0m
+2026-12-05T22:37:23.1098067Z [36;1mcp "$base/prime-mask/GeometricMask.lean" packet/[0m
+2026-12-05T22:37:23.1098487Z [36;1mcp "$base"/bit-prefix/two-million/*.lean packet/[0m
+2026-12-05T22:37:23.1099023Z [36;1msha256sum packet/*.lean > results/source-sha256[0m
+2026-12-05T22:37:23.1099623Z [36;1mgit -C research-checkout rev-parse HEAD > results/source-commit[0m
+2026-12-05T22:37:23.1140908Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:37:23.1141269Z ##[endgroup]
+2026-12-05T22:37:23.1540700Z ##[group]Run set -euo pipefail
+2026-12-05T22:37:23.1540988Z [36;1mset -euo pipefail[0m
+2026-12-05T22:37:23.1541289Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-05T22:37:23.1541658Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-05T22:37:23.1542152Z [36;1mtest "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-05T22:37:23.1542619Z [36;1mtarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"[0m
+2026-12-05T22:37:23.1543309Z [36;1mcurl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst[0m
+2026-12-05T22:37:23.1543968Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -[0m
+2026-12-05T22:37:23.1544393Z [36;1mtar --zstd -xf "$tarball" -C "$RUNNER_TEMP"[0m
+2026-12-05T22:37:23.1544633Z [36;1mrm "$tarball"[0m
+2026-12-05T22:37:23.1544908Z [36;1mexport PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"[0m
+2026-12-05T22:37:23.1545240Z [36;1mecho "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"[0m
+2026-12-05T22:37:23.1545548Z [36;1mlean --version | tee ../results/lean-version[0m
+2026-12-05T22:37:23.1545935Z [36;1mmapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib[^ ]*)$/\2/p' ../packet/*.lean | sort -u)[0m
+2026-12-05T22:37:23.1546308Z [36;1mlake exe cache get "${imports[@]}"[0m
+2026-12-05T22:37:23.1575814Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:37:23.1576044Z ##[endgroup]
+2026-12-05T22:37:30.9114233Z /home/runner/work/_temp/lean-4.33.1-linux.tar.zst: OK
+2026-12-05T22:37:38.8050989Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T22:37:38.8449745Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-05T22:38:04.6947866Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-05T22:38:06.7271719Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-05T22:38:07.0861581Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-05T22:38:07.0994069Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-05T22:38:07.4854850Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-05T22:38:07.4971333Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-05T22:38:08.0091272Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-05T22:38:08.0275197Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-05T22:38:08.5008775Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-05T22:38:09.0351710Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-05T22:38:09.4945584Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-05T22:38:09.5113357Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-05T22:38:09.8177335Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-05T22:38:09.8312295Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-05T22:38:13.0879463Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-05T22:38:13.1203465Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-05T22:38:13.6094482Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-05T22:38:14.2249082Z ✔ [3/27] Built Cache.Cli (302ms)
+2026-12-05T22:38:14.3228358Z ✔ [6/27] Built Cache.Lean (371ms)
+2026-12-05T22:38:14.4230400Z ✔ [7/27] Built Cache.Cli:c.o (139ms)
+2026-12-05T22:38:14.5231993Z ✔ [8/27] Built Cache.Lean:c.o (168ms)
+2026-12-05T22:38:14.6226311Z ✔ [9/27] Built Cache.Infra (422ms)
+2026-12-05T22:38:14.8232224Z ✔ [10/27] Built Cache.Infra:c.o (186ms)
+2026-12-05T22:38:15.0271488Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (885ms)
+2026-12-05T22:38:16.1283992Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.0s)
+2026-12-05T22:38:16.2311724Z ✔ [13/27] Built Cache.IO (1.2s)
+2026-12-05T22:38:17.0311931Z ✔ [14/27] Built Cache.Hashing (744ms)
+2026-12-05T22:38:17.4325463Z ✔ [15/27] Built Cache.Hashing:c.o (417ms)
+2026-12-05T22:38:17.6327172Z ✔ [16/27] Built Cache.IO:c.o (1.4s)
+2026-12-05T22:38:18.7340546Z ✔ [17/27] Built Cache.Requests (1.8s)
+2026-12-05T22:38:19.2387609Z ✔ [18/27] Built Cache.Marker (509ms)
+2026-12-05T22:38:19.3385940Z ✔ [19/27] Built Cache.Marker:c.o (102ms)
+2026-12-05T22:38:20.1411709Z ✔ [20/27] Built Cache.Query (902ms)
+2026-12-05T22:38:20.5409564Z ✔ [21/27] Built Cache.Query:c.o (335ms)
+2026-12-05T22:38:20.9413948Z ✔ [22/27] Built Cache.Warning (720ms)
+2026-12-05T22:38:21.0415489Z ✔ [23/27] Built Cache.Requests:c.o (2.3s)
+2026-12-05T22:38:21.1416282Z ✔ [24/27] Built Cache.Warning:c.o (288ms)
+2026-12-05T22:38:21.9416251Z ✔ [25/27] Built Cache.Main (1.0s)
+2026-12-05T22:38:22.6424555Z ✔ [26/27] Built Cache.Main:c.o (730ms)
+2026-12-05T22:38:23.3433359Z ✔ [27/27] Built cache:exe (701ms)
+2026-12-05T22:38:25.5152388Z Current branch: HEAD
+2026-12-05T22:38:25.5152737Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-05T22:38:25.5153353Z Attempting to download 876 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-05T22:38:26.0607713Z 
+2026-12-05T22:38:26.1633800Z Downloaded: 1 file(s) [attempted 1/876 = 0%, 152 KB/s], Decompressed: 0
+2026-12-05T22:38:26.2652715Z Downloaded: 58 file(s) [attempted 58/876 = 6%, 273 KB/s], Decompressed: 33
+2026-12-05T22:38:26.3681583Z Downloaded: 129 file(s) [attempted 129/876 = 14%, 1162 KB/s], Decompressed: 55
+2026-12-05T22:38:26.4710921Z Downloaded: 219 file(s) [attempted 219/876 = 25%, 941 KB/s], Decompressed: 87
+2026-12-05T22:38:26.5791629Z Downloaded: 317 file(s) [attempted 317/876 = 36%, 4711 KB/s], Decompressed: 87
+2026-12-05T22:38:26.6776460Z Downloaded: 420 file(s) [attempted 420/876 = 47%, 456 KB/s], Decompressed: 161
+2026-12-05T22:38:26.7801916Z Downloaded: 533 file(s) [attempted 533/876 = 60%, 2109 KB/s], Decompressed: 161
+2026-12-05T22:38:26.8851437Z Downloaded: 637 file(s) [attempted 637/876 = 72%, 142 KB/s], Decompressed: 161
+2026-12-05T22:38:26.9829926Z Downloaded: 744 file(s) [attempted 744/876 = 84%, 1407 KB/s], Decompressed: 161
+2026-12-05T22:38:27.0651464Z Downloaded: 864 file(s) [attempted 864/876 = 98%, 1465 KB/s], Decompressed: 161
+2026-12-05T22:38:27.0652181Z Downloaded: 876 file(s) [attempted 876/876 = 100%, 1465 KB/s], Decompressed: 161
+2026-12-05T22:38:28.4509715Z Decompressed 876 file(s)
+2026-12-05T22:38:28.4510091Z Already decompressed 876 file(s)
+2026-12-05T22:38:28.5204451Z ##[group]Run set -euo pipefail
+2026-12-05T22:38:28.5204753Z [36;1mset -euo pipefail[0m
+2026-12-05T22:38:28.5204959Z [36;1mlake env bash -c '[0m
+2026-12-05T22:38:28.5205150Z [36;1m  set -euo pipefail[0m
+2026-12-05T22:38:28.5205606Z [36;1m  abs_paths=$(python3 -c "import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ[\"LEAN_PATH\"].split(os.pathsep) if p))")[0m
+2026-12-05T22:38:28.5206091Z [36;1m  cd ../packet[0m
+2026-12-05T22:38:28.5206297Z [36;1m  export LEAN_PATH="$PWD:$abs_paths"[0m
+2026-12-05T22:38:28.5206525Z [36;1m  result=0[0m
+2026-12-05T22:38:28.5210446Z [36;1m  for name in PeriodicMask ShiftBits BitSieveData BitFactors CorePrefix GeometricMask DivisorBasis CoreMathlib TwoMWord00 TwoMWord01 TwoMWord02 TwoMWord03 TwoMWord04 TwoMWord05 TwoMWord06 TwoMWord07 TwoMWord08 TwoMWord09 TwoMWord10 TwoMWord11 TwoMWord12 TwoMWord13 TwoMWord14 TwoMWord15 TwoMWord16 TwoMWord17 TwoMWord18 TwoMWord19 TwoMWord20 TwoMWord21 TwoMWord22 TwoMWord23 TwoMWord24 TwoMWord25 TwoMWord26 TwoMWord27 TwoMWord28 TwoMWord29 TwoMWord30 TwoMillionWords TwoMBasis TwoMTrial00 TwoMTrial01 TwoMTrial02 TwoMTrial03 TwoMTrial04 TwoMTrial05 TwoMTrial06 TwoMTrial07 TwoMTrial08 TwoMTrial09 TwoMTrial10 TwoMTrial11 TwoMTrial12 TwoMTrial13 TwoMTrial14 TwoMTrial15 TwoMTrial16 TwoMTrial17 TwoMTrial18 TwoMTrial19 TwoMTrial20 TwoMTrial21 TwoMTrial22 TwoMTrial23 TwoMTrial24 TwoMTrial25 TwoMTrial26 TwoMTrial27 TwoMAggregate TwoMRange00 TwoMRange01 TwoMRange02 TwoMRange03 TwoMRange04 TwoMRange05 TwoMRange06 TwoMRange07 TwoMRange08 TwoMRange09 TwoMRange10 TwoMRange11 TwoMRange12 TwoMRange13 TwoMRange14 TwoMRange15 TwoMRange16 TwoMRange17 TwoMRange18 TwoMRange19 TwoMRange20 TwoMRange21 TwoMRange22 TwoMRange23 TwoMRange24 TwoMRange25 TwoMRange26 TwoMRange27 TwoMRange28 TwoMRange29 TwoMRange30 TwoMRange31 TwoMRange32 TwoMRange33 TwoMRange34 TwoMRange35 TwoMRange36 TwoMRange37 TwoMRange38 TwoMRange39 TwoMRange40 TwoMRange41 TwoMRange42 TwoMRange43 TwoMRange44 TwoMFactorCheck TwoMCover TwoMCore TwoMExact; do[0m
+2026-12-05T22:38:28.5214756Z [36;1m    printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands[0m
+2026-12-05T22:38:28.5215516Z [36;1m    if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then[0m
+2026-12-05T22:38:28.5216089Z [36;1m      echo 0 > "../results/$name.exit"[0m
+2026-12-05T22:38:28.5216320Z [36;1m    else[0m
+2026-12-05T22:38:28.5216500Z [36;1m      echo 1 > "../results/$name.exit"[0m
+2026-12-05T22:38:28.5216721Z [36;1m      result=1[0m
+2026-12-05T22:38:28.5216898Z [36;1m    fi[0m
+2026-12-05T22:38:28.5217056Z [36;1m  done[0m
+2026-12-05T22:38:28.5217244Z [36;1m  echo "$result" > ../results/check.exit[0m
+2026-12-05T22:38:28.5217472Z [36;1m  exit "$result"[0m
+2026-12-05T22:38:28.5217649Z [36;1m'[0m
+2026-12-05T22:38:28.5250724Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:38:28.5250978Z ##[endgroup]
+2026-12-05T22:38:29.3288226Z lean -j2 --root=. -DautoImplicit=false -o PeriodicMask.olean PeriodicMask.lean
+2026-12-05T22:38:29.4873442Z 'A154258.PrimeMask.testBit_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:29.4874012Z 'A154258.PrimeMask.testBit_mask_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:29.4874521Z 'A154258.PrimeMask.testBit_mask_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:29.4963623Z lean -j2 --root=. -DautoImplicit=false -o ShiftBits.olean ShiftBits.lean
+2026-12-05T22:38:29.6078557Z 'A154258.Bits.witness_of_shiftedUnion' depends on axioms: [propext, Quot.sound]
+2026-12-05T22:38:29.6081145Z 'A154258.Bits.interval_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:29.6081810Z 'A154258.Bits.only_factor_bit' depends on axioms: [propext, Quot.sound]
+2026-12-05T22:38:29.6163913Z lean -j2 --root=. -DautoImplicit=false -o BitSieveData.olean BitSieveData.lean
+2026-12-05T22:38:29.7177283Z lean -j2 --root=. -DautoImplicit=false -o BitFactors.olean BitFactors.lean
+2026-12-05T22:38:29.8379025Z 'A154258.Bits.tested_divisor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:29.8391240Z 'A154258.Bits.unit_factor_of_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:29.8471685Z lean -j2 --root=. -DautoImplicit=false -o CorePrefix.olean CorePrefix.lean
+2026-12-05T22:38:30.0775504Z 'A154258.Bits.Core.represents_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:30.0865035Z lean -j2 --root=. -DautoImplicit=false -o GeometricMask.olean GeometricMask.lean
+2026-12-05T22:38:30.2266204Z 'A154258.PrimeMask.mask_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:30.2351002Z lean -j2 --root=. -DautoImplicit=false -o DivisorBasis.olean DivisorBasis.lean
+2026-12-05T22:38:30.3890096Z 'A154258.Bits.all_factors_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:30.3978669Z lean -j2 --root=. -DautoImplicit=false -o CoreMathlib.olean CoreMathlib.lean
+2026-12-05T22:38:31.2111042Z 'A154258.Bits.Core.fibPair_eq' depends on axioms: [propext, Quot.sound]
+2026-12-05T22:38:31.2111708Z 'A154258.Bits.Core.prime_iff_unit_factors' depends on axioms: [propext]
+2026-12-05T22:38:31.2112429Z 'A154258.Bits.Core.represents_iff_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:31.2549781Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord00.olean TwoMWord00.lean
+2026-12-05T22:38:31.3598022Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord01.olean TwoMWord01.lean
+2026-12-05T22:38:31.4666936Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord02.olean TwoMWord02.lean
+2026-12-05T22:38:31.5712527Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord03.olean TwoMWord03.lean
+2026-12-05T22:38:31.6762832Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord04.olean TwoMWord04.lean
+2026-12-05T22:38:31.7821989Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord05.olean TwoMWord05.lean
+2026-12-05T22:38:31.8866958Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord06.olean TwoMWord06.lean
+2026-12-05T22:38:31.9920608Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord07.olean TwoMWord07.lean
+2026-12-05T22:38:32.0969683Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord08.olean TwoMWord08.lean
+2026-12-05T22:38:32.2058889Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord09.olean TwoMWord09.lean
+2026-12-05T22:38:32.3127179Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord10.olean TwoMWord10.lean
+2026-12-05T22:38:32.4194835Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord11.olean TwoMWord11.lean
+2026-12-05T22:38:32.5249521Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord12.olean TwoMWord12.lean
+2026-12-05T22:38:32.6306305Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord13.olean TwoMWord13.lean
+2026-12-05T22:38:32.7383084Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord14.olean TwoMWord14.lean
+2026-12-05T22:38:32.8444941Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord15.olean TwoMWord15.lean
+2026-12-05T22:38:32.9546066Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord16.olean TwoMWord16.lean
+2026-12-05T22:38:33.0604039Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord17.olean TwoMWord17.lean
+2026-12-05T22:38:33.1668403Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord18.olean TwoMWord18.lean
+2026-12-05T22:38:33.2721414Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord19.olean TwoMWord19.lean
+2026-12-05T22:38:33.3786079Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord20.olean TwoMWord20.lean
+2026-12-05T22:38:33.4880369Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord21.olean TwoMWord21.lean
+2026-12-05T22:38:33.5939538Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord22.olean TwoMWord22.lean
+2026-12-05T22:38:33.7003178Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord23.olean TwoMWord23.lean
+2026-12-05T22:38:33.8064996Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord24.olean TwoMWord24.lean
+2026-12-05T22:38:33.9165863Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord25.olean TwoMWord25.lean
+2026-12-05T22:38:34.0291829Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord26.olean TwoMWord26.lean
+2026-12-05T22:38:34.1407343Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord27.olean TwoMWord27.lean
+2026-12-05T22:38:34.2543423Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord28.olean TwoMWord28.lean
+2026-12-05T22:38:34.3732875Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord29.olean TwoMWord29.lean
+2026-12-05T22:38:34.4852960Z lean -j2 --root=. -DautoImplicit=false -o TwoMWord30.olean TwoMWord30.lean
+2026-12-05T22:38:34.5823674Z lean -j2 --root=. -DautoImplicit=false -o TwoMillionWords.olean TwoMillionWords.lean
+2026-12-05T22:38:34.8342875Z lean -j2 --root=. -DautoImplicit=false -o TwoMBasis.olean TwoMBasis.lean
+2026-12-05T22:38:34.9978352Z 'A154258.Bits.Cert2000000.Basis.join' depends on axioms: [propext]
+2026-12-05T22:38:35.0066415Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial00.olean TwoMTrial00.lean
+2026-12-05T22:38:35.0994234Z 'A154258.Bits.Cert2000000.Basis.verified0' depends on axioms: [propext]
+2026-12-05T22:38:35.1083639Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial01.olean TwoMTrial01.lean
+2026-12-05T22:38:35.2075741Z 'A154258.Bits.Cert2000000.Basis.verified1' depends on axioms: [propext]
+2026-12-05T22:38:35.2171618Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial02.olean TwoMTrial02.lean
+2026-12-05T22:38:35.3142041Z 'A154258.Bits.Cert2000000.Basis.verified2' depends on axioms: [propext]
+2026-12-05T22:38:35.3233076Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial03.olean TwoMTrial03.lean
+2026-12-05T22:38:35.4248808Z 'A154258.Bits.Cert2000000.Basis.verified3' depends on axioms: [propext]
+2026-12-05T22:38:35.4341686Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial04.olean TwoMTrial04.lean
+2026-12-05T22:38:35.5329337Z 'A154258.Bits.Cert2000000.Basis.verified4' depends on axioms: [propext]
+2026-12-05T22:38:35.5424001Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial05.olean TwoMTrial05.lean
+2026-12-05T22:38:35.6445896Z 'A154258.Bits.Cert2000000.Basis.verified5' depends on axioms: [propext]
+2026-12-05T22:38:35.6537064Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial06.olean TwoMTrial06.lean
+2026-12-05T22:38:35.7545187Z 'A154258.Bits.Cert2000000.Basis.verified6' depends on axioms: [propext]
+2026-12-05T22:38:35.7636920Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial07.olean TwoMTrial07.lean
+2026-12-05T22:38:35.8618846Z 'A154258.Bits.Cert2000000.Basis.verified7' depends on axioms: [propext]
+2026-12-05T22:38:35.8710645Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial08.olean TwoMTrial08.lean
+2026-12-05T22:38:35.9720157Z 'A154258.Bits.Cert2000000.Basis.verified8' depends on axioms: [propext]
+2026-12-05T22:38:35.9812202Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial09.olean TwoMTrial09.lean
+2026-12-05T22:38:36.0830927Z 'A154258.Bits.Cert2000000.Basis.verified9' depends on axioms: [propext]
+2026-12-05T22:38:36.0924906Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial10.olean TwoMTrial10.lean
+2026-12-05T22:38:36.1946985Z 'A154258.Bits.Cert2000000.Basis.verified10' depends on axioms: [propext]
+2026-12-05T22:38:36.2042830Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial11.olean TwoMTrial11.lean
+2026-12-05T22:38:36.3072833Z 'A154258.Bits.Cert2000000.Basis.verified11' depends on axioms: [propext]
+2026-12-05T22:38:36.3164309Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial12.olean TwoMTrial12.lean
+2026-12-05T22:38:36.4162501Z 'A154258.Bits.Cert2000000.Basis.verified12' depends on axioms: [propext]
+2026-12-05T22:38:36.4257881Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial13.olean TwoMTrial13.lean
+2026-12-05T22:38:36.5227535Z 'A154258.Bits.Cert2000000.Basis.verified13' depends on axioms: [propext]
+2026-12-05T22:38:36.5319101Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial14.olean TwoMTrial14.lean
+2026-12-05T22:38:36.6382064Z 'A154258.Bits.Cert2000000.Basis.verified14' depends on axioms: [propext]
+2026-12-05T22:38:36.6476552Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial15.olean TwoMTrial15.lean
+2026-12-05T22:38:36.7481540Z 'A154258.Bits.Cert2000000.Basis.verified15' depends on axioms: [propext]
+2026-12-05T22:38:36.7571282Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial16.olean TwoMTrial16.lean
+2026-12-05T22:38:36.8575300Z 'A154258.Bits.Cert2000000.Basis.verified16' depends on axioms: [propext]
+2026-12-05T22:38:36.8670508Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial17.olean TwoMTrial17.lean
+2026-12-05T22:38:36.9709849Z 'A154258.Bits.Cert2000000.Basis.verified17' depends on axioms: [propext]
+2026-12-05T22:38:36.9801139Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial18.olean TwoMTrial18.lean
+2026-12-05T22:38:37.0869939Z 'A154258.Bits.Cert2000000.Basis.verified18' depends on axioms: [propext]
+2026-12-05T22:38:37.0963144Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial19.olean TwoMTrial19.lean
+2026-12-05T22:38:37.2041118Z 'A154258.Bits.Cert2000000.Basis.verified19' depends on axioms: [propext]
+2026-12-05T22:38:37.2137682Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial20.olean TwoMTrial20.lean
+2026-12-05T22:38:37.3181707Z 'A154258.Bits.Cert2000000.Basis.verified20' depends on axioms: [propext]
+2026-12-05T22:38:37.3272119Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial21.olean TwoMTrial21.lean
+2026-12-05T22:38:37.4275275Z 'A154258.Bits.Cert2000000.Basis.verified21' depends on axioms: [propext]
+2026-12-05T22:38:37.4371669Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial22.olean TwoMTrial22.lean
+2026-12-05T22:38:37.5350456Z 'A154258.Bits.Cert2000000.Basis.verified22' depends on axioms: [propext]
+2026-12-05T22:38:37.5442641Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial23.olean TwoMTrial23.lean
+2026-12-05T22:38:37.6461552Z 'A154258.Bits.Cert2000000.Basis.verified23' depends on axioms: [propext]
+2026-12-05T22:38:37.6530696Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial24.olean TwoMTrial24.lean
+2026-12-05T22:38:37.7506301Z 'A154258.Bits.Cert2000000.Basis.verified24' depends on axioms: [propext]
+2026-12-05T22:38:37.7598499Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial25.olean TwoMTrial25.lean
+2026-12-05T22:38:37.8615437Z 'A154258.Bits.Cert2000000.Basis.verified25' depends on axioms: [propext]
+2026-12-05T22:38:37.8705976Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial26.olean TwoMTrial26.lean
+2026-12-05T22:38:37.9663219Z 'A154258.Bits.Cert2000000.Basis.verified26' depends on axioms: [propext]
+2026-12-05T22:38:37.9753965Z lean -j2 --root=. -DautoImplicit=false -o TwoMTrial27.olean TwoMTrial27.lean
+2026-12-05T22:38:38.0749087Z 'A154258.Bits.Cert2000000.Basis.verified27' depends on axioms: [propext]
+2026-12-05T22:38:38.0845231Z lean -j2 --root=. -DautoImplicit=false -o TwoMAggregate.olean TwoMAggregate.lean
+2026-12-05T22:38:38.2155967Z 'A154258.Bits.Cert2000000.Basis.tests' depends on axioms: [propext]
+2026-12-05T22:38:38.2245101Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange00.olean TwoMRange00.lean
+2026-12-05T22:38:38.3113457Z 'A154258.Bits.Cert2000000.Basis.hit0' depends on axioms: [propext]
+2026-12-05T22:38:38.3204380Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange01.olean TwoMRange01.lean
+2026-12-05T22:38:38.4089039Z 'A154258.Bits.Cert2000000.Basis.hit1' depends on axioms: [propext]
+2026-12-05T22:38:38.4175546Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange02.olean TwoMRange02.lean
+2026-12-05T22:38:38.5042410Z 'A154258.Bits.Cert2000000.Basis.hit2' depends on axioms: [propext]
+2026-12-05T22:38:38.5133579Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange03.olean TwoMRange03.lean
+2026-12-05T22:38:38.6125821Z 'A154258.Bits.Cert2000000.Basis.hit3' depends on axioms: [propext]
+2026-12-05T22:38:38.6211125Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange04.olean TwoMRange04.lean
+2026-12-05T22:38:38.7196856Z 'A154258.Bits.Cert2000000.Basis.hit4' depends on axioms: [propext]
+2026-12-05T22:38:38.7285460Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange05.olean TwoMRange05.lean
+2026-12-05T22:38:38.8281570Z 'A154258.Bits.Cert2000000.Basis.hit5' depends on axioms: [propext]
+2026-12-05T22:38:38.8374637Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange06.olean TwoMRange06.lean
+2026-12-05T22:38:38.9368197Z 'A154258.Bits.Cert2000000.Basis.hit6' depends on axioms: [propext]
+2026-12-05T22:38:38.9453004Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange07.olean TwoMRange07.lean
+2026-12-05T22:38:39.0441896Z 'A154258.Bits.Cert2000000.Basis.hit7' depends on axioms: [propext]
+2026-12-05T22:38:39.0529635Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange08.olean TwoMRange08.lean
+2026-12-05T22:38:39.1641697Z 'A154258.Bits.Cert2000000.Basis.hit8' depends on axioms: [propext]
+2026-12-05T22:38:39.1731479Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange09.olean TwoMRange09.lean
+2026-12-05T22:38:39.2768182Z 'A154258.Bits.Cert2000000.Basis.hit9' depends on axioms: [propext]
+2026-12-05T22:38:39.2855186Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange10.olean TwoMRange10.lean
+2026-12-05T22:38:39.3872249Z 'A154258.Bits.Cert2000000.Basis.hit10' depends on axioms: [propext]
+2026-12-05T22:38:39.3960035Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange11.olean TwoMRange11.lean
+2026-12-05T22:38:39.5106434Z 'A154258.Bits.Cert2000000.Basis.hit11' depends on axioms: [propext]
+2026-12-05T22:38:39.5193405Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange12.olean TwoMRange12.lean
+2026-12-05T22:38:39.6257643Z 'A154258.Bits.Cert2000000.Basis.hit12' depends on axioms: [propext]
+2026-12-05T22:38:39.6346612Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange13.olean TwoMRange13.lean
+2026-12-05T22:38:39.7489961Z 'A154258.Bits.Cert2000000.Basis.hit13' depends on axioms: [propext]
+2026-12-05T22:38:39.7577700Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange14.olean TwoMRange14.lean
+2026-12-05T22:38:39.8758323Z 'A154258.Bits.Cert2000000.Basis.hit14' depends on axioms: [propext]
+2026-12-05T22:38:39.8846463Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange15.olean TwoMRange15.lean
+2026-12-05T22:38:39.9984158Z 'A154258.Bits.Cert2000000.Basis.hit15' depends on axioms: [propext]
+2026-12-05T22:38:40.0072969Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange16.olean TwoMRange16.lean
+2026-12-05T22:38:40.1060987Z 'A154258.Bits.Cert2000000.Basis.hit16' depends on axioms: [propext]
+2026-12-05T22:38:40.1146675Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange17.olean TwoMRange17.lean
+2026-12-05T22:38:40.2299304Z 'A154258.Bits.Cert2000000.Basis.hit17' depends on axioms: [propext]
+2026-12-05T22:38:40.2386368Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange18.olean TwoMRange18.lean
+2026-12-05T22:38:40.3623382Z 'A154258.Bits.Cert2000000.Basis.hit18' depends on axioms: [propext]
+2026-12-05T22:38:40.3715003Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange19.olean TwoMRange19.lean
+2026-12-05T22:38:40.4841524Z 'A154258.Bits.Cert2000000.Basis.hit19' depends on axioms: [propext]
+2026-12-05T22:38:40.4931007Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange20.olean TwoMRange20.lean
+2026-12-05T22:38:40.6217521Z 'A154258.Bits.Cert2000000.Basis.hit20' depends on axioms: [propext]
+2026-12-05T22:38:40.6306411Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange21.olean TwoMRange21.lean
+2026-12-05T22:38:40.7540576Z 'A154258.Bits.Cert2000000.Basis.hit21' depends on axioms: [propext]
+2026-12-05T22:38:40.7627270Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange22.olean TwoMRange22.lean
+2026-12-05T22:38:40.8800156Z 'A154258.Bits.Cert2000000.Basis.hit22' depends on axioms: [propext]
+2026-12-05T22:38:40.8887844Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange23.olean TwoMRange23.lean
+2026-12-05T22:38:41.0139459Z 'A154258.Bits.Cert2000000.Basis.hit23' depends on axioms: [propext]
+2026-12-05T22:38:41.0228318Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange24.olean TwoMRange24.lean
+2026-12-05T22:38:41.1392016Z 'A154258.Bits.Cert2000000.Basis.hit24' depends on axioms: [propext]
+2026-12-05T22:38:41.1482474Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange25.olean TwoMRange25.lean
+2026-12-05T22:38:41.2882969Z 'A154258.Bits.Cert2000000.Basis.hit25' depends on axioms: [propext]
+2026-12-05T22:38:41.2971630Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange26.olean TwoMRange26.lean
+2026-12-05T22:38:41.4250016Z 'A154258.Bits.Cert2000000.Basis.hit26' depends on axioms: [propext]
+2026-12-05T22:38:41.4336979Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange27.olean TwoMRange27.lean
+2026-12-05T22:38:41.5539670Z 'A154258.Bits.Cert2000000.Basis.hit27' depends on axioms: [propext]
+2026-12-05T22:38:41.5626757Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange28.olean TwoMRange28.lean
+2026-12-05T22:38:41.6742866Z 'A154258.Bits.Cert2000000.Basis.hit28' depends on axioms: [propext]
+2026-12-05T22:38:41.6831659Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange29.olean TwoMRange29.lean
+2026-12-05T22:38:41.8197515Z 'A154258.Bits.Cert2000000.Basis.hit29' depends on axioms: [propext]
+2026-12-05T22:38:41.8283542Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange30.olean TwoMRange30.lean
+2026-12-05T22:38:41.9637430Z 'A154258.Bits.Cert2000000.Basis.hit30' depends on axioms: [propext]
+2026-12-05T22:38:41.9722558Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange31.olean TwoMRange31.lean
+2026-12-05T22:38:42.1094151Z 'A154258.Bits.Cert2000000.Basis.hit31' depends on axioms: [propext]
+2026-12-05T22:38:42.1179513Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange32.olean TwoMRange32.lean
+2026-12-05T22:38:42.2669609Z 'A154258.Bits.Cert2000000.Basis.hit32' depends on axioms: [propext]
+2026-12-05T22:38:42.2756454Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange33.olean TwoMRange33.lean
+2026-12-05T22:38:42.4086213Z 'A154258.Bits.Cert2000000.Basis.hit33' depends on axioms: [propext]
+2026-12-05T22:38:42.4175250Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange34.olean TwoMRange34.lean
+2026-12-05T22:38:42.5732613Z 'A154258.Bits.Cert2000000.Basis.hit34' depends on axioms: [propext]
+2026-12-05T22:38:42.5821372Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange35.olean TwoMRange35.lean
+2026-12-05T22:38:42.7005798Z 'A154258.Bits.Cert2000000.Basis.hit35' depends on axioms: [propext]
+2026-12-05T22:38:42.7090818Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange36.olean TwoMRange36.lean
+2026-12-05T22:38:42.8445507Z 'A154258.Bits.Cert2000000.Basis.hit36' depends on axioms: [propext]
+2026-12-05T22:38:42.8533355Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange37.olean TwoMRange37.lean
+2026-12-05T22:38:42.9889007Z 'A154258.Bits.Cert2000000.Basis.hit37' depends on axioms: [propext]
+2026-12-05T22:38:42.9978563Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange38.olean TwoMRange38.lean
+2026-12-05T22:38:43.1625898Z 'A154258.Bits.Cert2000000.Basis.hit38' depends on axioms: [propext]
+2026-12-05T22:38:43.1713415Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange39.olean TwoMRange39.lean
+2026-12-05T22:38:43.3207637Z 'A154258.Bits.Cert2000000.Basis.hit39' depends on axioms: [propext]
+2026-12-05T22:38:43.3294478Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange40.olean TwoMRange40.lean
+2026-12-05T22:38:43.5370153Z 'A154258.Bits.Cert2000000.Basis.hit40' depends on axioms: [propext]
+2026-12-05T22:38:43.5459548Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange41.olean TwoMRange41.lean
+2026-12-05T22:38:43.6839187Z 'A154258.Bits.Cert2000000.Basis.hit41' depends on axioms: [propext]
+2026-12-05T22:38:43.7353879Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange42.olean TwoMRange42.lean
+2026-12-05T22:38:43.8762593Z 'A154258.Bits.Cert2000000.Basis.hit42' depends on axioms: [propext]
+2026-12-05T22:38:43.8851376Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange43.olean TwoMRange43.lean
+2026-12-05T22:38:43.9977557Z 'A154258.Bits.Cert2000000.Basis.hit43' depends on axioms: [propext]
+2026-12-05T22:38:44.0064702Z lean -j2 --root=. -DautoImplicit=false -o TwoMRange44.olean TwoMRange44.lean
+2026-12-05T22:38:44.0964980Z 'A154258.Bits.Cert2000000.Basis.hit44' depends on axioms: [propext]
+2026-12-05T22:38:44.1050739Z lean -j2 --root=. -DautoImplicit=false -o TwoMFactorCheck.olean TwoMFactorCheck.lean
+2026-12-05T22:38:44.2264669Z 'A154258.Bits.Cert2000000.Basis.checked_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:44.2360170Z lean -j2 --root=. -DautoImplicit=false -o TwoMCover.olean TwoMCover.lean
+2026-12-05T22:38:44.3833550Z 'A154258.Bits.Cert2000000.Basis.checked_cover' depends on axioms: [propext]
+2026-12-05T22:38:44.3922950Z lean -j2 --root=. -DautoImplicit=false -o TwoMCore.olean TwoMCore.lean
+2026-12-05T22:38:44.5132217Z 'A154258.Bits.Cert2000000.Basis.core_two_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:44.5224771Z lean -j2 --root=. -DautoImplicit=false -o TwoMExact.olean TwoMExact.lean
+2026-12-05T22:38:45.2975757Z 'A154258.Bits.Cert2000000.Basis.exact_two_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:38:45.3786983Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:38:45.3787308Z with:
+2026-12-05T22:38:45.3787494Z   name: w47-two-million
+2026-12-05T22:38:45.3787678Z   path: results/
+2026-12-05T22:38:45.3787855Z   if-no-files-found: warn
+2026-12-05T22:38:45.3788045Z   compression-level: 6
+2026-12-05T22:38:45.3788218Z   overwrite: false
+2026-12-05T22:38:45.3788395Z   include-hidden-files: false
+2026-12-05T22:38:45.3788590Z ##[endgroup]
+2026-12-05T22:38:45.5545307Z (node:4342) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:38:45.5545868Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:38:45.5847323Z With the provided path, there will be 243 files uploaded
+2026-12-05T22:38:45.5852312Z Artifact name is valid!
+2026-12-05T22:38:45.5852715Z Root directory input is valid!
+2026-12-05T22:38:45.9863094Z Beginning upload of artifact content to blob storage
+2026-12-05T22:38:46.1699587Z (node:4342) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:38:46.5913628Z Uploaded bytes 42270
+2026-12-05T22:38:46.6708767Z Finished uploading artifact content to blob storage!
+2026-12-05T22:38:46.6709494Z SHA256 digest of uploaded artifact zip is bc61819454e5c20bdbfc2fd5dcbc21ce13f5244783bf19c05d2aaa7652464cc6
+2026-12-05T22:38:46.6710455Z Finalizing artifact upload
+2026-12-05T22:38:47.0703211Z Artifact w47-two-million.zip successfully finalized. Artifact ID 15956817128
+2026-12-05T22:38:47.0704082Z Artifact w47-two-million has been successfully uploaded! Final size is 42270 bytes. Artifact ID is 15956817128
+2026-12-05T22:38:47.0708634Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47572318842/artifacts/15956817128
+2026-12-05T22:38:47.0893105Z Post job cleanup.
+2026-12-05T22:38:47.1587227Z [command]/usr/bin/git version
+2026-12-05T22:38:47.1619713Z git version 2.56.1
+2026-12-05T22:38:47.1650990Z Temporarily overriding HOME='/home/runner/work/_temp/583196a8-6cd0-4742-9788-55f01c443011' before making global git config changes
+2026-12-05T22:38:47.1652036Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:38:47.1656438Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/research-checkout
+2026-12-05T22:38:47.1692226Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:38:47.1721814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:38:47.1968930Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:38:47.1999371Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:38:47.2251282Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:38:47.2279422Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:38:47.2669683Z Post job cleanup.
+2026-12-05T22:38:47.3390987Z [command]/usr/bin/git version
+2026-12-05T22:38:47.3427024Z git version 2.56.1
+2026-12-05T22:38:47.3455804Z Temporarily overriding HOME='/home/runner/work/_temp/883fab68-09ff-467e-b70c-b9505e0cacbb' before making global git config changes
+2026-12-05T22:38:47.3456801Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:38:47.3460964Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-05T22:38:47.3496951Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:38:47.3526606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:38:47.3769112Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:38:47.3799473Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:38:47.4041734Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:38:47.4069500Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:38:47.4432377Z Cleaning up orphan processes
+2026-12-05T22:38:47.4738637Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
