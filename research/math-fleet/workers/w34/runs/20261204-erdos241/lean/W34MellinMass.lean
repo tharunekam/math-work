@@ -54,7 +54,7 @@ theorem cutoff_tendsto (x : ℝ) :
     Tendsto (fun j : ℕ => (Ioc 0 ((2:ℝ)^j/2)).indicator (periodKernel ((2:ℝ)^j)) x)
       atTop (𝓝 ((Ioi 0).indicator kernel x)) := by
   by_cases hx : 0 < x
-  · rw [indicator_of_mem hx]
+  · rw [indicator_of_mem (show x ∈ Ioi (0:ℝ) from hx)]
     have hN := tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1:ℝ) < 2)
     have he : ∀ᶠ j : ℕ in atTop, 2*x ≤ (2:ℝ)^j := hN.eventually_ge_atTop (2*x)
     have hz : Tendsto (fun j : ℕ => π*x/(2:ℝ)^j) atTop (𝓝 0) := by
