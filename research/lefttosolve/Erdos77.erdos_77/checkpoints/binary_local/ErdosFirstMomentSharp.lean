@@ -17,8 +17,11 @@ private theorem pair_and_diagonal (k : ℕ) : k+2*k.choose 2=k*k := by
   induction k with
   | zero => decide
   | succ k ih =>
-    rw [Nat.choose_succ_succ k 1,Nat.choose_one_right,Nat.mul_add,Nat.succ_mul,Nat.mul_succ]
-    omega
+    change k+1+2*((k+1).choose 2)=(k+1)*(k+1)
+    have step : (k+1).choose 2=k+k.choose 2:=by
+      simpa only [Nat.choose_one_right] using Nat.choose_succ_succ k 1
+    rw [step]
+    nlinarith only [ih]
 
 theorem exp_factorial_power (k : ℕ) : (k:ℝ)^k≤(Real.exp 1)^k*(k.factorial:ℝ) := by
   have a:=Real.pow_div_factorial_le_exp (k:ℝ) (Nat.cast_nonneg k) k
@@ -57,6 +60,7 @@ theorem erdos_power_prefactor (k : ℕ) (hk : 2≤k) :
   have q0 : 0<q := by dsimp [q];positivity
   have factorial:=exp_factorial_power k
   have count : (k.factorial:ℝ)*(2:ℝ)^(k.choose 2)≤2*R^k := by
+    dsimp only [R]
     exact_mod_cast factorial_entropy k hk
   have combined : (2:ℝ)^(k.choose 2)*(k:ℝ)^k≤2*((Real.exp 1)*R)^k :=
     calc

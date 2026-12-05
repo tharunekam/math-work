@@ -25,9 +25,9 @@ theorem lowerCurve_le_normalized {n : ℕ} (large : 4≤n) :
   have pos:(0:ℝ)<n:=by exact_mod_cast (show 0<n by omega)
   have ex:(1:ℝ)/2-(3/2)/(n:ℝ)≤(t:ℝ)*(1/(n:ℝ)):=by
     calc
-      (1:ℝ)/2-(3/2)/(n:ℝ)=((n:ℝ)-3)/(2*(n:ℝ)) := by field_simp <;> ring
+      (1:ℝ)/2-(3/2)/(n:ℝ)=((n:ℝ)-3)/(2*(n:ℝ)) := by field_simp
       _ ≤ (2*(t:ℝ))/(2*(n:ℝ)) := (div_le_div_iff_of_pos_right (by positivity)).2 (by linarith)
-      _ = (t:ℝ)*(1/(n:ℝ)) := by field_simp <;> ring
+      _ = (t:ℝ)*(1/(n:ℝ)) := by field_simp
   calc
     lowerCurve n≤(2:ℝ)^((t:ℝ)*(1/(n:ℝ))) := Real.rpow_le_rpow_of_exponent_le (by norm_num) ex
     _ = ((2:ℝ)^t)^(1/(n:ℝ)) := by rw [Real.rpow_mul (by norm_num : (0:ℝ)≤2),Real.rpow_natCast]
