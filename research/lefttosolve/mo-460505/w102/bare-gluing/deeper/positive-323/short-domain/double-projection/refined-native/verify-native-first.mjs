@@ -45,7 +45,7 @@ const mask=json(join(data,'signed1834-'+k+'-full-45-mask.json')),horn=json(join(
 const negativeMask=inflateSync(Buffer.from(mask.bitmask_zlib_base64,'base64')),delta=inflateSync(Buffer.from(horn.z,'base64'));
 if(sha(negativeMask)!==mask.bitmask_sha256||sha(delta)!==horn.sha)throw Error('conditional signed mask');
 for(let i=0;i<negativeMask.length;i++)negativeMask[i]|=delta[i];
-const templateBank=Uint8Array.from(allTemplateTables().balanced.flat());
+const templateBank=process.env.W102_CANONICAL_TEMPLATE_BANK?readFileSync(process.env.W102_CANONICAL_TEMPLATE_BANK):Uint8Array.from(allTemplateTables().balanced.flat());
 if(sha(templateBank)!=='e3b6ca70448aef7be26237a011914ba08834230fbc91d1d00d3765dc2b24cee4')throw Error('wrong canonical bank');
 const result=verifyAdditionalNativeHosts({cert,flags:physical,first,secondary:second,native:g.D,templateBank,negativeMask,geometry:g});
 console.log(JSON.stringify({primary:k,native_index:cert.native_index,...result}));
