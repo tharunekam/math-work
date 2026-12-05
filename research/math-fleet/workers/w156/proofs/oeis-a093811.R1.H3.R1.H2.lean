@@ -79,7 +79,7 @@ theorem prefix_weight (tail value : ℕ) : weight value ≤ 9^tail * weight (val
     calc
       weight value ≤ 9 * weight (value/10) := one
       _ ≤ 9 * (9^tail * weight ((value/10)/10^tail)) := Nat.mul_le_mul_left 9 (ih _)
-      _ = _ := by rw [Nat.div_div_eq_div_mul, pow_succ]; ac_rfl
+      _ = _ := by simp only [Nat.div_div_eq_div_mul, Nat.pow_succ]; ac_rfl
 
 def appendNines : ℕ → ℕ → ℕ
   | 0, v => v
