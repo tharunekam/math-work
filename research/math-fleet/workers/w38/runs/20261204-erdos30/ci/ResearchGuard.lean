@@ -1,3 +1,4 @@
+import GridPuncture
 import EmptyArcLift
 import CyclicCropBound
 import CyclicCropVariance
@@ -161,3 +162,5 @@ import CyclicBoundary
 #print axioms W38.CyclicCropVariance.more_than_half_density
 #print axioms W38.WindowOscillation.window_count_le_extremum
 #print axioms W38.SingerWindows.full_ruler_from_empty_arc
+#print axioms W38.GridPuncture.exists_avoiding_linear_forms
+#print axioms W38.GridPuncture.exists_avoiding_linear_forms_of_lt
