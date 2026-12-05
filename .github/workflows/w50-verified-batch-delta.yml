@@ -1,0 +1,64 @@
+name: Refresh the verified W116 all-author batch census
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-verified-batch-delta.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/summarize_verified_delta.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  inventory:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 80
+    steps:
+      - name: Read W68's exact successful census implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          path: census
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            tests
+            research/math-fleet/workers/w68/open-batch-index
+      - name: Read the W50 target-specific report
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - name: Verify the previous 6259-revision inventory and seed the immutable cache
+        working-directory: census
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15931978583/zip > previous.zip
+          echo '12073ad9028d3cebe987991683df48c55afde4989ba3de1ece23f764167dc535  previous.zip' | sha256sum -c -
+          mkdir -p previous open-batch-result
+          python3 -I -m zipfile -e previous.zip previous
+          python3 -I research/math-fleet/workers/w68/open-batch-index/replay.py previous
+          cp previous/cache.sqlite open-batch-result/cache.sqlite
+      - name: Reconcile new or modified versions and refresh the terminal inventory
+        working-directory: census
+        env:
+          GH_TOKEN: ${{ github.token }}
+          W68_COMPLETE_DAG: '1'
+        run: |
+          set -euo pipefail
+          python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 65 --prior previous
+          python3 -I research/math-fleet/workers/w68/open-batch-index/replay.py open-batch-result
+          python3 -I "../worker/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/summarize_verified_delta.py"
+      - name: Archive the exact PR identities, paths, unresolved versions and W116 matches
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-verified-batch-delta-${{ github.run_id }}
+          path: census/open-batch-result/
+          retention-days: 30
+          if-no-files-found: warn
