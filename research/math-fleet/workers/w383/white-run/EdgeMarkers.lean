@@ -13,8 +13,15 @@ def step (s : Nat) := if s=40 then 33 else s+1
 theorem slot_bound (t : Nat) : slot t<41 := by unfold slot; split <;> omega
 
 theorem next_slot (t : Nat) : slot (t+1)=step (slot t) := by
-  unfold slot step
-  repeat' split <;> omega
+  by_cases early : t<32
+  · simp [slot,step,show t+1<33 by omega,show t<33 by omega,show t≠40 by omega]
+  by_cases border : t=32
+  · subst t
+    decide
+  have late : ¬t<33 := by omega
+  have later : ¬t+1<33 := by omega
+  simp only [slot,step,if_neg late,if_neg later]
+  split <;> omega
 
 set_option maxRecDepth 4096 in
 theorem finite_orbit : ∀ s : Fin 41, next (row s.val) % 2^31 = row (step s.val) := by decide
@@ -53,6 +60,9 @@ theorem packed_marks (t : Nat) (ht : 33≤t) :
   let p := (t-33)%8
   have m := finite_marks ⟨p,Nat.mod_lt _ (by decide)⟩
   obtain ⟨hj,hd,lo,hk,p₁,p₂,p₃,p₄⟩ := m
+  change 18≤first p at hj
+  change first p<second p at hd
+  change second p<30 at hk
   have eq : slot t = 33+p := if_neg (by omega)
   refine ⟨first p,second p,hj,hd,lo,hk,?_,?_,?_,?_⟩
   · rw [low_bits t _ (by omega),eq]; exact p₁
@@ -71,7 +81,7 @@ theorem orbit_marks (x : Nat → Int → Bool) (seed : ∀i, x 0 i=decide (i=0))
   have bridge (i : Nat) : (packed t).testBit i=x t ((i:Int)-(t:Int)) := by
     have e := orbit_correct x seed u t ((i:Int)-(t:Int))
     rw [show ((i:Int)-(t:Int))+(t:Int)=(i:Int) by omega] at e
-    simpa [read] using e
+    simpa [Rule30Packed.read] using e
   obtain ⟨j,k,hj,hd,lo,hk,p₁,p₂,p₃,p₄⟩ := packed_marks t ht
   refine ⟨j,k,hj,hd,lo,hk,(bridge j).symm.trans p₁,?_,(bridge k).symm.trans p₃,?_⟩
   · exact (bridge (j+1)).symm.trans p₂

@@ -9,8 +9,8 @@ def single (x : Nat → Int → Bool) := ∀i : Int, x 0 i=decide (i=0)
 
 theorem first_on (f : Nat → Bool) (n : Nat) (h : f n=true) :
     ∃d, d≤n ∧ FrontState f d := by
-  induction n using Nat.strongInductionOn with
-  | h n ih =>
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
     by_cases he : ∃j<n, f j=true
     · obtain ⟨j,hj,hb⟩ := he
       obtain ⟨d,hd,hf⟩ := ih j hj hb
@@ -51,7 +51,7 @@ theorem left_inner (x : Nat → Int → Bool) (u : correct x) (h : single x) (t 
   rfl
 
 theorem right_inner (x : Nat → Int → Bool) (u : correct x) (h : single x) (t : Nat) :
-    x t ((t:Int)-1)=decide(t%2=1) ∧ x t ((t:Int)-2)=decide(t%2=1) := by
+    x t ((t:Int)-1)=decide (t%2=1) ∧ x t ((t:Int)-2)=decide (t%2=1) := by
   induction t with
   | zero => constructor <;> rw [h] <;> decide
   | succ t ih =>
