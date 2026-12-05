@@ -43,7 +43,6 @@ theorem constant_squared_coordinates {A : Type*} [CommRing A] (v : ℕ → A) (L
   change v i ^ 2 = y at hi
   change v (i+1) ^ 2 = y at hj
   change v (i+2) ^ 2 = y at hk
-  change v (i+3) ^ 2 = y
   calc
     v (i+3) ^ 2 = (L^2-1)*v (i+2)^2 - (L^2-1)*v (i+1)^2 + v i^2 := by
       rw [rec (i+1), rec i]
