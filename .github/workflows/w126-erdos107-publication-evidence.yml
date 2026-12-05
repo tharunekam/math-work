@@ -17,9 +17,15 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w126/delivery
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
       - name: Resolve every path on the same main revision and read the live signed queue
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: python3 research/math-fleet/workers/w126/delivery/publication-evidence.py
       - name: Keep original public responses
         if: always()

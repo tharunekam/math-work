@@ -2,11 +2,11 @@
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 import hashlib
 import json
-import os
+import subprocess
 import time
 
 FILES = [
@@ -20,16 +20,12 @@ FILES = [
     "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.R1.H1.lean",
     "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.R1.H2.lean"
 ]
-REPO = "https://api.github.com/repos/lefttosolve2/open-math-agents"
 OUT = Path("publication-receipt")
 OUT.mkdir(exist_ok=True)
 
 
-def fetch(url, name, *, github=False, missing=False):
+def fetch(url, name):
     headers = {"User-Agent": "tharunekam/math-work-publication-check"}
-    if github:
-        headers.update({"Accept": "application/vnd.github+json",
-                        "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]})
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers=headers), timeout=30) as response:
@@ -37,8 +33,6 @@ def fetch(url, name, *, github=False, missing=False):
                 (OUT / name).write_bytes(data)
                 return json.loads(data)
         except HTTPError as exc:
-            if missing and exc.code == 404:
-                return None
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
         except URLError:
@@ -49,21 +43,27 @@ def fetch(url, name, *, github=False, missing=False):
 
 
 def main():
-    head = fetch(REPO + "/git/ref/heads/main", "upstream-head.json", github=True)["object"]["sha"]
+    head = subprocess.check_output(["git", "-C", "canonical", "rev-parse", "HEAD"], text=True).strip()
+    (OUT / "upstream-head.json").write_text(json.dumps({"commit": head}) + "\n")
     assert len(head) == 40
     queue = fetch("https://lefttosolve.com/api/queue?" + urlencode({
         "view": "earliest", "paths": ",".join(FILES)
     }), "signed-queue.json")
     if not isinstance(queue.get("earliest"), dict) or not queue.get("enabled") or not queue.get("live"):
         raise RuntimeError("Unexpected signed-queue response: " + repr(queue)[:400])
+    print("Signed priority by path:", json.dumps(queue["earliest"], sort_keys=True), flush=True)
     files = {}
-    for i, path in enumerate(FILES):
-        raw = fetch(REPO + "/contents/" + quote(path) + "?ref=" + head,
-                    "path-" + str(i) + ".json", github=True, missing=True)
-        if raw is not None and (raw["type"] != "file" or raw["path"] != path or not raw["sha"]):
-            raise ValueError("Unrecognized canonical file response for " + path)
-        files[path] = {"canonical_blob": raw["sha"] if raw else None,
-                       "earliest_signed": queue["earliest"].get(path)}
+    tree = subprocess.check_output(["git", "-C", "canonical", "ls-tree", "-rz", "HEAD", "--", *FILES])
+    for entry in tree.decode().split("\0"):
+        if not entry:
+            continue
+        meta, path = entry.split("\t", 1)
+        mode, kind, sha = meta.split()
+        if path not in FILES or kind != "blob" or mode != "100644" or len(sha) != 40:
+            raise ValueError("Unexpected upstream tree entry " + entry)
+        files[path] = sha
+    files = {path: {"canonical_blob": files.get(path), "earliest_signed": queue["earliest"].get(path)}
+             for path in FILES}
     report = {"read_at": datetime.now(timezone.utc).isoformat(), "canonical": head,
               "signed_queue_sha256": hashlib.sha256((OUT / "signed-queue.json").read_bytes()).hexdigest(),
               "signed_live": True, "paths": files}
