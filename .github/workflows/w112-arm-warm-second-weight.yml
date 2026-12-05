@@ -1,4 +1,4 @@
-name: W112 ARM bounded replay of registered three-density parent and missing-core stability
+name: W112 ARM bounded replay for stopping certificates and physical integral obstructions
 on:
   push:
     branches: [research/math-fleet/w112]
@@ -44,6 +44,13 @@ jobs:
             /statements/mo-364725.lean
             /reductions/mo-364725.R1.lean
             /reductions/mo-364725.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7e1d255a5cc3d7e7a5d470ec7070cf0c32f3535c
+          path: fenced
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/support/mo364725-single-chamber-exchange/SingleChamberExchange.lean
       - name: Install pinned compiler and cached dependencies
         shell: bash
         run: |
@@ -136,12 +143,16 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"TraceSaturation":["StoppingFamilies"],"TraceBudget":[],"ThreeEdgeStar":[],"TraceExceptional":["TraceSaturation","TraceBudget"],"TraceSmall":["TraceExceptional"],"TraceConstant":["TraceSmall","ThreeEdgeStar","MissingCoboundary"],"GraphCore":["StoppingComponents"],"ThreeDensityEquality":["TraceConstant","GraphCore"],"CoreStability":["GraphCore"],"TwoBlockShadow":[],"TwoMissingRidges":[],"QuantitativeLower":["TwoMissingRidges"],"QuadraticLower":["QuantitativeLower"],"StoppingShadows":["StoppingFamilies","TwoBlockShadow","QuadraticLower"],"ThreeDensityRoot":["ThreeDensityEquality","StoppingShadows"],"RelativeChains":[],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"ComponentBasis":["SelectFacets"]}
-          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","TraceSaturation","TraceBudget","ThreeEdgeStar","TraceExceptional","TraceSmall","TraceConstant","GraphCore","ThreeDensityEquality","CoreStability","TwoBlockShadow","QuadraticLower","StoppingShadows","ThreeDensityRoot","ComponentBasis"}
-          exports={"CoreStability":["many_omitting","exact_core"],"ThreeDensityRoot":["registered_at_three_density"],"ThreeDensityEquality":["strict_cost","extend_at_three_density"],"TraceConstant":["constant_shape","exclude_constant"],"TraceSmall":["marked_count","common_core_of_small"],"TraceExceptional":["no_disjoint_five"],"ThreeEdgeStar":["classify"],"GraphCore":["no_rank_two_core"],"MissingCoboundary":["second_even","no_missing_coboundary","no_xor_stars"],"TraceSaturation":["saturated","exchange_witness"],"TraceBudget":["constant_case","mixed_large","small_case"],"StoppingIncidence":["odd_in_subfamily","cost_of_stopping_subfamily","stopping_obstruction","extend_of_local_costs"],"ComponentBasis":["extension_iff_johnson_components"]}
+          dependencies={"BoundaryPeeling":[],"MooreSectorTrees":[],"SignedGateWalk":[],"SingleChamberExchange":[],"ColexBoundary":[],"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"TwinStopping":["StoppingFamilies"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"StoppingCertificates":["StoppingIncidence"],"GraphCore":["StoppingComponents"],"CoreStability":["GraphCore"]}
+          under_gen2={"BoundaryPeeling","MooreSectorTrees","SignedGateWalk","ColexBoundary","SecondWeightInterface","BinarySecondWeight","StoppingFamilies","TwinStopping","StoppingComponents","StoppingIncidence","StoppingCertificates","GraphCore","CoreStability"}
+          exports={"BoundaryPeeling":["odd_decomposition","scalar_peeling","oriented_row_peeling","variation_peeling","variation_sign_le","variation_lower_bound"],"MooreSectorTrees":["neighbor_capacity","cross_cut","grow_left","connected_counts"],"SignedGateWalk":["odd_score_ne_zero","step_bounds","antipodal_score_unit","bounded_crossing","two_per_gate_unit"],"SingleChamberExchange":["cramer_image_iff","outside_column","replacement_matrix","injective_of_selected_unit","single_chamber_unit","exchange_from_determinants"],"ColexBoundary":["shadow_bound"],"TwinStopping":["no_double","substitute"],"StoppingCertificates":["exclude_even_pivot","branch_at_coface"],"CoreStability":["many_omitting","exact_core","vertices_le_members"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
-              stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
+              if m=="SingleChamberExchange":
+                  assert git("fenced","rev-parse","HEAD")=="7e1d255a5cc3d7e7a5d470ec7070cf0c32f3535c"
+                  stage("fenced","research/math-fleet/support/mo364725-single-chamber-exchange/SingleChamberExchange.lean",m)
+              else:
+                  stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
               Path("formal/.lake/build/lib/lean",m+".olean").unlink(missing_ok=True)
           info["declarations"]=["W112."+("SecondWeight" if m in {"SecondWeightApplication","SecondWeightBound"} else m)+"."+n for m in exports for n in exports[m]]
           checked=info["checked"]={}
