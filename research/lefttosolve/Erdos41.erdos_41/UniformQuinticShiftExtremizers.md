@@ -2,10 +2,11 @@
 
 Let F₀ be any nonempty finite positive B₃ set with 1 and 2 absent from F₀−F₀. For an infinite extension enumerated increasingly by f, let F_n be its first n elements and put r_n=|(F_n+F_n)∩(1+F_n+F_n)|. Repetitions are allowed in a pair or triple. The finite upper bound is r_n≤⌊2n/3⌋ whenever 1 is absent from F_n−F_n.
 
-1. There is a B₃ extension retaining F₀ as an initial segment, with 1,2 absent from its differences, f(n)=O(n⁵ log(2+n)), and **r_n/n→2/3 at every prefix**.
-2. For every ε>0 there is such an extension with f(n)=O_ε(n⁵), limsup r_n/n=2/3 and liminf r_n/n≥2/3−ε. The growth constants can also depend on the initial segment.
+There is a B₃ extension retaining F₀ as an initial segment, with 1,2 absent from its differences, satisfying simultaneously
 
-The construction uses local affine parameters, so imposing triple uniqueness costs only a quintic increment per block. It preserves one ordinary integer shift without rescaling across blocks. The construction and growth estimates here are paper proofs.
+    f(n)=O_(F₀)(n⁵),       r_n/n → 2/3 at every ordinary prefix.
+
+The construction preserves an ordinary integer shift without rescaling across blocks. A scan of disjoint intervals handles one-new-vertex collisions using their persistence as the old set grows. Collisions involving more new vertices have a lower local parameter count. The infinite construction and its growth estimates are paper proofs.
 
 ## A bounded-occurrence parametrization
 
@@ -38,28 +39,41 @@ No nontrivial equality of two triples in the old set and symbolic block is ident
 
 There is also no forced violation of the exclusions required after block j. For a difference of individual sites landing in H_k or E_k+E_l for k,l>j, the only new balanced case would be two new sites with constant difference in E_j, already excluded by the modular observations. For a difference of pair sums landing in E_k, two new entries on each side would force an element of H_j. With one new and one old on each side, the old difference would have to lie in E_k or E_k+E_j, both excluded before the step. A comparison with unequal numbers of new sites has nonzero coefficient of C and is nonconstant.
 
-## Integer realization with a quintic increment
+## Scanning integer intervals with a global quintic budget
 
-Let N=|F|+3m+1 be the final block-end cardinality and M=max F. For the two block-size sequences used below, among the future offsets with absolute value at most B, there are O((log(2+B))²) one-index offsets (E or H, counting each integer once), and O((log(2+B))⁴) two-index offsets E_k+E_l. These estimates are deliberately loose and hold uniformly in the starting index. Constants for the geometric choice may depend on its fixed ratio.
+Use m_j=2⌊exp(√(s+j))⌋+1, j≥0, with a sufficiently large fixed integer s. The consecutive gaps can be made arbitrarily large by increasing s. For offsets of absolute value at most B, there are O((log(2+B))²) distinct one-index offsets E or H and O((log(2+B))⁴) distinct two-index offsets E_k+E_l, uniformly in the current stage. For a two-index offset, the consecutive gap immediately before its highest index l is at most B in absolute value, since it is no larger than m_l−m_k. That gap is ≫exp(√(s+l))/√(s+l) for l>0, so s+l=O((log(2+B))²). The nonconstant one-index offsets give the same conclusion directly; ±1,±2 contribute a fixed four values.
 
-Fix a sufficiently large absolute K. Write W=K N⁵. Choose integers in the ranges
+At stage j put m=m_j, N=|F|+3m+1, and W=KmN⁴ for a large fixed integer K. Maintain an integer cursor after all intervals already tried, initially max F₀. From that cursor L inspect successive disjoint intervals
 
-    0≤U≤W,   M+10W≤C≤M+11W,   0≤b_i≤W.
+    I=(L,L+20W] ∩ Z,          V(F)=3F−2F.
 
-Every new site is strictly above M and at most M+20W. Hence it suffices to exclude future offsets of magnitude at most B=2(M+20W). Irrespective of the block sizes, the proposed increment gives M≤max F₀+20K N⁶ by the previous stages and their strictly increasing cardinalities. Thus, by starting with m₀ sufficiently large after fixing K, there are at most N relevant one-index offsets and N² relevant two-index offsets at every stage. This uses only polylogarithmic target counts with B polynomial in N.
+Here 3F−2F consists of all sums of three old vertices minus two old vertices, with repetitions allowed. If |I∩V(F)|>W/10, skip the interval and advance the cursor by 20W. Otherwise use the interval to place the new block and advance the cursor by the same amount. With F finite the scan always finds an interval passing the count test.
 
-List the nontrivial triple equalities and all the future exclusion violations in the range |h|≤B. Each is an affine integer equation. Identically constant equations on this list are impossible by the preceding argument. Assign U, then C, then the b variables in any order. Resolve an equation at its last variable with a nonzero coefficient. With the earlier variables fixed, each such equation forbids at most one integer at that step.
+Every skipped interval has length at most 200 times the number of permanent forbidden sites it contains. The intervals from all stages are disjoint, and all previously forbidden sites lie in V(F) because the sets F increase. At the current stage, the cumulative length of all rejected intervals, including rejections during the present scan, is therefore ≤200N⁵. The total lengths of the successful intervals, including the interval about to be used, are at most
 
-For a particular b_i, a triple equality using it must include one of at most five specific sites. Counting six possible positions and at most N choices for each other position gives at most 30N⁵. A future pair-sum comparison has at most four positions, so for each specified b_i it gives at most 20N³ choices per offset in E; a future single-difference comparison gives at most 10N per offset. Their combined contribution is O(N⁵).
+    20K Σ_(i≤j) m_i N_i⁴ ≤ 20K N⁵,
 
-For either common variable U,C, account only for equations whose b coefficients all vanish. In a triple equality with a new occurrence, choose one such occurrence and a b coordinate in its support. A second new occurrence must contain that coordinate to cancel its nonzero coefficient. There are at most 3m+1 choices for the first site, two coordinates, at most five choices for the second site, at most 30 ordered pairs of distinct positions, and at most N⁴ choices for the remaining positions. Repeated occurrences of the same site are included. This bounds the total by O(mN⁴)=O(N⁵). Triple equalities using no new sites were settled before the stage. For the future constraints one can count *all* quadruples and pairs: N⁴ times at most N two-sum offsets, and N² times at most N+N² single-difference offsets. Thus each common variable also encounters O(N⁵) forbidden integers with an absolute implied constant. Take K greater than these universal counting constants. Each variable then has an available integer in its assigned interval. The resulting set is B₃, has N distinct sites (single-site equality is also ruled out by padding), and satisfies the exclusions for the next stage.
+where N_i is the endpoint cardinality at stage i and Σm_i≤N. Consequently every coordinate to be chosen is bounded by max F₀+(200+20K)N⁵. This estimate holds before selecting any parameters in the passing interval.
 
-## Choosing block sizes and passing to all prefixes
+Choose integer parameters in
 
-Put N_j=|F₀|+Σ_(i≤j)(3m_i+1). The terminal prefix retains at least Σ_(i≤j)2m_i=(2/3)(N_j−|F₀|−j−1) records. Distinct records from different blocks cannot give the same integer site because the upper pair-sum multisets from disjoint blocks are different and the union is B₂. The finite odd-shift upper bound gives limsup r_n/n=2/3 whenever (j+1)/N_j→0. Since r_n is nondecreasing, for N_(j−1)≤n≤N_j its ratio is at least r_(N_(j−1))/N_j.
+    0≤U≤W,     L+10W≤C≤L+11W,     0≤b_i≤W.
 
-For the first assertion use m_j=2⌊exp(√(s+j))⌋+1 for j≥0 and a sufficiently large fixed integer s. Both the terms and their consecutive gaps are eventually increasing, and the minimum gap can be made arbitrarily large by increasing s (the derivative is increasing for large arguments, and the rounding loss is at most 2). A two-index target of size ≤B bounds m_l−m_k for its larger index l, or bounds the terms themselves for a sum of the same sign. The consecutive gap at l is ≫exp(√(s+l))/√(s+l), so s+l=O((log(2+B))²) whenever such a target is relevant. This proves the stated target counts; the small fixed offsets ±1,±2 in H contribute just four distinct targets. The integral of exp(√x) shows N_j∼12√(s+j)exp(√(s+j)) as j→∞. In particular N_j/N_(j−1)→1. The endpoint lower bound thus gives r_n/n→2/3. Summing the maximum increments, M_j≤max F₀+20KΣ_(i≤j)N_i⁵=O(N_j⁵√(s+j))=O(N_j⁵ log(2+N_j)); the displayed sum estimate follows by comparison with ∫x^(5/2)exp(5√x)dx. Since neighboring endpoint sizes have bounded ratio, this is the claimed bound at every index n.
+Every new site lies in I, strictly after the old set. To impose the future exclusions, take B=2(L+20W). The preceding bound on B and the polylogarithmic target counts show there are at most m relevant one-index offsets and at most m² relevant two-index offsets, at every stage after taking s sufficiently large. Indeed N=O_F₀(m log(2+m)) uniformly for these block sizes (sum the increasing sequence using the integral of exp(√x)). Take K first, then s large enough to absorb all constants and the initial segment.
 
-For the second assertion fix q>1 and take m_j=2⌊Tqʲ⌋+1 with T sufficiently large. The gaps grow geometrically up to bounded rounding error, so the target count follows already from O_q(log(2+B)) possible indices. Then N_j/N_(j−1)→q and Σ_(i≤j)N_i⁵=O_q(N_j⁵). The construction gives f(n)=O_q(n⁵) at every prefix and liminf r_n/n≥2/(3q). Choosing q close enough to 1 proves the assertion.
+Make a list of the nontrivial triple equalities and the future exclusion violations with |h|≤B. Identically constant equations on this list are impossible by the earlier argument. Assign U, then C, then the b variables in any order. A nonconstant affine equation is resolved at its last variable having nonzero coefficient and forbids at most one integer there. The following bounds leave a value available at each step.
 
-These sequences establish persistence of the largest possible normalized correlation at a fixed exceptional shift, with polynomially controlled enumeration. Whether a B₃ enumeration can have f(n)=O(n³) is the unresolved Erdős 41 assertion.
+* **Triple comparisons with exactly one new occurrence.** These require only that the indicated new site avoid V(F). Every site involves a local b, so such an equation is never resolved at U or C. For a particular last local variable b_i there are at most five relevant affine site expressions. Once the earlier variables are fixed, each of these sites is injective as a function of b_i and stays in I throughout its range. The number of excluded integers is at most 5|I∩V(F)|≤W/2, irrespective of how many ordered quintuples represent each forbidden site.
+* **Triple comparisons with at least two new occurrences.** If resolved at b_i, there are at most five choices for a site containing it, at most 3m+1 choices for a second new occurrence, at most 30 ordered position pairs, and N⁴ choices for the other entries. This gives O(mN⁴) excluded integers. Repeated sites in distinct positions are included.
+* **Triple comparisons resolved at U or C.** Here all b coefficients vanish. Select a new position, its site (at most 3m+1 choices), and one of its at most two local coordinates. Some second new occurrence must contain that coordinate in order to cancel it. There are at most five choices for this site and N⁴ choices for the other positions. Allowing both position choices gives O(mN⁴) total comparisons.
+* **Future offsets.** For every variable it suffices to count all pair-sum comparisons at the at most m two-sum offsets and all single-difference comparisons at the at most m+m² single-difference offsets. This gives at most mN⁴+(m+m²)N²=O(mN⁴).
+
+All constants in these counting bounds are absolute. Choose K greater than twice the sum of their constants. Each variable then loses fewer than the W+1 integers in its interval, even after charging W/2 for the one-new-vertex comparisons. The integer block satisfies the new B₃ and future exclusion invariants. Single-site collisions are also ruled out by padding to triples. The scan bound gives max F_j≤max F₀+(200+20K)N_j⁵ at *every* endpoint.
+
+## The correlation limit at every prefix
+
+The terminal prefix retains at least Σ_(i≤j)2m_i=(2/3)(N_j−|F₀|−j−1) unit-shift records. Distinct records from different blocks cannot give the same integer site because their upper pair-sum multisets belong to disjoint blocks, and the union is B₂. By the finite odd-shift bound r_(N_j)≤2N_j/3. Integrating exp(√x) gives N_j∼12√(s+j)exp(√(s+j)), so (j+1)/N_j→0 and N_j/N_(j−1)→1. For N_(j−1)≤n≤N_j, monotonicity yields r_n/n≥r_(N_(j−1))/N_j, proving r_n/n→2/3. Also f(n)≤max F_j=O(N_j⁵)=O(n⁵) throughout the block. This yields the simultaneous quintic and extremal-correlation assertions.
+
+[verify_uniform_quintic_shift_extremizers.py](verify_uniform_quintic_shift_extremizers.py) checks 15,530 formal one-, two- and three-sum multisets and three actual integer block extensions. Its finite samples illustrate the affine and invariant checks. The interval-scan growth bound follows from the proof above.
+
+The critical cubic enumeration f(n)=O(n³) remains the unresolved Erdős 41 assertion.
