@@ -1,0 +1,46 @@
+name: Materialize verified W14 checkpoints 33 and 34
+on:
+  push:
+    branches: [research/math-fleet/w14]
+    paths: ['.github/workflows/w14-restore-verified-checkpoints.yml']
+permissions:
+  contents: write
+jobs:
+  restore:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w14'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w14
+          fetch-depth: 1
+      - name: Verify archived bytes and materialize the exact file set
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PYTHON'
+          import base64, gzip, hashlib, os, pathlib, subprocess, tempfile
+          path = pathlib.Path('research/magic-cubes/20261204/root/W14-CHECKPOINTS-33-34.md')
+          raw = path.read_text().split('-----BEGIN PATCH-----\n', 1)[1].split('\n-----END PATCH-----', 1)[0]
+          patch = gzip.decompress(base64.b64decode(''.join(raw.splitlines()), validate=True))
+          if hashlib.sha256(patch).hexdigest() != 'da5274cda5223774374eb424442ba93866e34a8a0172c202a9872022f22c8eb0':
+              raise SystemExit('Archived patch digest changed')
+          expected = {'research/magic-cubes/20261204/root/crossleaf33/CHECKPOINT33.json': '157661f66eeb88e54ec0d5e1c094cb5fa706cc4e', 'research/magic-cubes/20261204/root/crossleaf33/GRAPH.md': '79f7365582cbb29a6dbfff5acb4519844a23efc2', 'research/magic-cubes/20261204/root/crossleaf33/RANK-GRID.md': '9f832287a2463e6bf55ba72e9571d13a391da40e', 'research/magic-cubes/20261204/root/crossleaf33/audit.json': '6291d7c4c6d1cf642f42d28e3c3b0821a5b1464c', 'research/magic-cubes/20261204/root/crossleaf33/audit.py': '920dc0e821c800630cad54ef1839342f6cfdf49c', 'research/magic-cubes/20261204/root/crossleaf33/graph-manifest.json': '61f022be45877c2ae0f2867cdbbb6766dbe9b1c1', 'research/magic-cubes/20261204/root/crossleaf33/pivot-audit.json': 'fad10571b3602b4d92efa40b5badcd06306bd2a8', 'research/magic-cubes/20261204/root/crossleaf33/pivots.json': 'c79a4d8da03afab599c76f87af2a94130604f8b3', 'research/magic-cubes/20261204/root/crossleaf33/positive-sums-2-audit.json': 'faa8d857db06b886521631d265f44499ef300b01', 'research/magic-cubes/20261204/root/crossleaf33/positive-sums-2.json': '175427e8be38c4d95b1fef1369a95419a6419f48', 'research/magic-cubes/20261204/root/crossleaf33/positive_sum_grid.py': '83041d557f44b79274cba25818f311ca0265b0fa', 'research/magic-cubes/20261204/root/crossleaf33/rank-grid-2-audit.json': '757890081f7004e6f3ba6835a027bbbc6a5876ab', 'research/magic-cubes/20261204/root/crossleaf33/rank-grid-2.json': 'fc3c13b32917bc9ffe3dc4edb90b2ddd6f1f583a', 'research/magic-cubes/20261204/root/crossleaf33/rank-grid-manifest.json': '30f4f1b4ebff1dc369bbfb9270dcaf5f7b4d4cb2', 'research/magic-cubes/20261204/root/crossleaf33/rank/README.md': '5af5141c508d5ac110ff0f3768f5805d366cad53', 'research/magic-cubes/20261204/root/crossleaf33/rank/audit.json': 'e6fee56624348ed1fdb3a9cba32ec89b14d67956', 'research/magic-cubes/20261204/root/crossleaf33/rank/audit.py': 'f87962dde5ce53f4075a97e5661b6e6ebb5a5e05', 'research/magic-cubes/20261204/root/crossleaf33/rank/points.json': '00c6a8aa3a390639a1c1d813817dcea95e6d2bc0', 'research/magic-cubes/20261204/root/crossleaf33/rank/points.py': '6d82ae3e53873d3c9c506b1ce43772d33e7a6125', 'research/magic-cubes/20261204/root/crossleaf33/rank_grid.py': '889f563af1b40f9482d253e8e2c01eecf471d2c7', 'research/magic-cubes/20261204/root/crossleaf33/results.json': 'd4143484224b8f85cf8d9818995fcdf5625395ec', 'research/magic-cubes/20261204/root/crossleaf33/search.py': 'd14213bb5a255aa649e12c823535ce141e91e3a3', 'research/magic-cubes/20261204/root/fullwedges34/CHECKPOINT34.json': '200e5b52bd31088de3c634911adcec22eb473515', 'research/magic-cubes/20261204/root/fullwedges34/README.md': 'd27e967ac21b1e936f4d5ceb715dbf5ed91cb647', 'research/magic-cubes/20261204/root/fullwedges34/cube_sieve.cpp': 'eb521b835f776ec4c8d0df3d5854d72ba2b49e1d', 'research/magic-cubes/20261204/root/fullwedges34/exact-3.json': 'bba520e81382e1f28e7fa8b68bd0cfaca2f25180', 'research/magic-cubes/20261204/root/fullwedges34/full-2.json': 'e810e3f459cd4c4d52a3ff140f122b87fad9af10', 'research/magic-cubes/20261204/root/fullwedges34/full-3.json': '9771eb6d447f9d348b7b73055dec2ff30c517c8c', 'research/magic-cubes/20261204/root/fullwedges34/full.py': '6e356b84ca4ada6b206811771097632ad2e4f0a8', 'research/magic-cubes/20261204/root/fullwedges34/path-3.json': '42d669c8118eb144b2dddd15bb4998d895110158', 'research/magic-cubes/20261204/root/fullwedges34/path-exact-3.json': '8fa86a0b2e5fa86200d9141818b88f8c3012967e', 'research/math-fleet/workers/w14/STATE.json': 'aa9690941ee050137b8cdf121f1f0a4c7b4c0b0c'}
+          def git(*args, data=None):
+              return subprocess.run(['git',*args],input=data,stdout=subprocess.PIPE,check=True).stdout
+          already = all(pathlib.Path(p).is_file() and git('hash-object',p).decode().strip()==blob for p,blob in expected.items())
+          if already:
+              print('All checkpoint blobs already present')
+          else:
+              git('apply','--index','--check','-',data=patch)
+              git('apply','--index','-',data=patch)
+              names = set(git('diff','--cached','--name-only','-z').decode().split('\0')) - {''}
+              if names!=set(expected):
+                  raise SystemExit('Unexpected staged file paths')
+              for p,blob in expected.items():
+                  if git('rev-parse',':'+p).decode().strip()!=blob:
+                      raise SystemExit('Checkpoint blob mismatch for '+p)
+              git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','W14: publish six rank certificates and exhaustive three-edge grid completions')
+              git('push','origin','HEAD:refs/heads/research/math-fleet/w14')
+          PYTHON
