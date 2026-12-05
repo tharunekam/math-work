@@ -72,18 +72,19 @@ jobs:
           cp "$basedir/checker/reductions/Green14.W_3_17.R1.H1.R1.lean" OMAReductions/R_Green14_W_3_17_R1_H1_R1.lean
           git -C "$basedir/checker" ls-tree HEAD -- reductions/Green14.W_3_17.R1.lean reductions/Green14.W_3_17.R1.H1.R1.lean | tee "$basedir/results/reductions.txt"
           lake build 'FormalConjectures.GreensOpenProblems.«14»'
-          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
           lean -o OMAReductions/R_Green14_W_3_17_R1.olean OMAReductions/R_Green14_W_3_17_R1.lean
           lean -o OMAReductions/R_Green14_W_3_17_R1_H1_R1.olean OMAReductions/R_Green14_W_3_17_R1_H1_R1.lean
           /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -o H4Density.olean H4Density.lean 2>&1 | tee "$basedir/results/bridge.log"
           sha256sum Dyadic.lean Dyadic.olean H4Density.lean H4Density.olean | tee "$basedir/results/hashes.txt"
       - name: Verify the 73-cell local red-count certificate
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -eu -o pipefail
           basedir="$PWD"
           cd formal
-          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
           cp "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/FourBlocks.lean" .
           cp "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/Local73.lean" .
           python3 -I "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/check_rows.py" | tee "$basedir/results/cover-enumeration.txt"
