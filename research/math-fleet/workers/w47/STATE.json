@@ -6,7 +6,7 @@
   "run_id": "w47-a154258-20261204",
   "status": "IN_PROGRESS",
   "timestamp_utc": "2026-12-04T22:14:03Z",
-  "updated_utc": "2026-12-05T09:52:00Z",
+  "updated_utc": "2026-12-05T10:11:25Z",
   "upstream_base": "11978ba2c65c65b87f0594127d407432ffb7174a",
   "latest_canonical_main_with_matching_statement": "d78bcb588ac3eb4057842895bf2e347c967c414e",
   "statement_sha256": "5bf5fa4dd69bea6719ca818c4df2dd943658cf1492dbd9e2b0d664fbb81a9f7d",
@@ -17,16 +17,16 @@
   "upstream_pr": null,
   "summary": "research/math-fleet/workers/w47/runs/a154258/RESUME.md",
   "verified": {
-    "hosted_lean_run": "https://github.com/tharunekam/math-work/actions/runs/47499196274",
-    "hosted_lean_source": "4a528f0b4a638d39f6c028713ed20197cdce67b7",
-    "kernel_modules": 27,
+    "hosted_lean_run": "https://github.com/tharunekam/math-work/actions/runs/47502928205/job/145620768707",
+    "hosted_lean_source": "54ce813d2886c8c30e52dbf25e32aeec65b122c7",
+    "kernel_modules": 31,
     "formal_finite_lower": 5,
     "formal_finite_upper": 10180,
     "computational_lower": 5,
-    "computational_upper": 250000000000,
-    "computational_count": 249999999996,
+    "computational_upper": 300000000000,
+    "computational_count": 299999999996,
     "computational_uncovered": 0,
-    "range_receipt": "research/math-fleet/workers/w47/runs/a154258/interval/correct-parity-through-250b.json",
+    "range_receipt": "research/math-fleet/workers/w47/runs/a154258/interval/correct-parity-through-300b.json",
     "modular_obstruction": {
       "distinct_odd_primes_minimum": 30,
       "largest_prime_minimum": 3001,
@@ -233,7 +233,12 @@
       "seven_full_period_sets": "research/math-fleet/workers/w47/runs/a154258/period-support/replay.json",
       "count_29_receipt": "research/math-fleet/workers/w47/runs/a154258/cardinal-25/ap-sharing-28.json",
       "count_30_receipt": "research/math-fleet/workers/w47/runs/a154258/cardinal-25/unrestricted-native-29.json",
-      "full_periods_through_150": "research/math-fleet/workers/w47/runs/a154258/period-upper/FIBER-150.md"
+      "full_periods_through_150": "research/math-fleet/workers/w47/runs/a154258/period-upper/FIBER-150.md",
+      "maximum_required_state_period_strictly_above": 240,
+      "state_period_receipts": [
+        "research/math-fleet/workers/w47/runs/a154258/period-upper/240-0.json",
+        "research/math-fleet/workers/w47/runs/a154258/period-upper/240-1.json"
+      ]
     },
     "large_candidates": {
       "inputs": 48,
@@ -242,7 +247,7 @@
       "receipt": "research/math-fleet/workers/w47/runs/a154258/large-candidates/witnesses.json"
     },
     "reported_declarations": 64,
-    "checker_receipt": "research/math-fleet/workers/w47/runs/a154258/verification/hosted-4a528f0b.log",
+    "checker_receipt": "research/math-fleet/workers/w47/runs/a154258/verification/hosted-54ce813d.log",
     "sparse_count": {
       "note": "The number of distinct represented integers up to X in every nonempty unsupported residue class grows on the order of (log X)^2, with both inequalities verified directly in Lean.",
       "file": "research/math-fleet/workers/w47/runs/a154258/sparse-count/SparseBounds.lean",
@@ -319,6 +324,14 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    "hosted_31_public": {
+      "source": "54ce813d2886c8c30e52dbf25e32aeec65b122c7",
+      "job": 145620768707,
+      "exit": 0,
+      "source_digests_checked": 31,
+      "warnings": 0,
+      "receipt_blob": "9b0ffbd5fa9ca84ba9f58f27babe199a4f12a622"
     }
   },
   "remaining": "Prove that every n ≥ 5 has an eligible prime residual or exhibit a certified counterexample. A pointwise lower bound on the number of distinct least factors allows all of the residuals to be composite.",
@@ -337,18 +350,29 @@
     ]
   },
   "group_escape_candidate": {
-    "source_commit": "e42aa07f6802ac47008582fe922bec606e0d04ee",
-    "checker_commit": "fb9cf161a91ae7fcedd6560463db073bb71250ea",
-    "status": "PENDING",
-    "scope": "Heterogeneous ZMod product-fiber group escape and preservation lemma; no claim of acceptance before pinned check.",
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47499817700"
+    "verification": "green",
+    "receipt": "research/math-fleet/workers/w47/runs/a154258/verification/hosted-54ce813d.log"
   },
   "pending_full_interval": {
-    "start": 107000000001,
-    "stop": 1000000000000,
-    "prior_certified_by_scan": 107000000000,
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47500278915",
-    "source": "9c5296b0957efb3d9c4d8634d83392ce2e7112f0",
-    "scope": "Both input parities. Promote the bound only after joining all verified contiguous shards."
+    "hosted_run": 47500278915,
+    "complete_shards": [
+      2,
+      5,
+      7,
+      8,
+      9
+    ],
+    "additional_fully_verified_ranges": [
+      [
+        500000000001,
+        600000000000
+      ],
+      [
+        700000000001,
+        1000000000000
+      ]
+    ],
+    "contiguous_through": 300000000000,
+    "range_joiner": "research/math-fleet/workers/w47/runs/a154258/interval/hosted-trillion/join.py"
   }
 }

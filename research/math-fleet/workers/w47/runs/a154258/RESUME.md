@@ -2,6 +2,12 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 10:11 UTC
+
+The corrected 31-module suite passed on the pinned compiler with matching SHA-256 values for every source, zero warnings, and only the standard axioms. It includes the stride-six prime classification, individual-input factor bridge and group escape lemma. The kernel-verified prefix is 5 through 10,180. The separate exhaustive numerical prefix is 5 through 300,000,000,000. Shards also verify 500,000,000,001 through 600,000,000,000 and 700,000,000,001 through one trillion, including every integer and both Fibonacci parity requirements. [Clean Lean stdout](verification/hosted-54ce813d.log) · [Contiguous prefix](interval/correct-parity-through-300b.json) · [Exact parity logs and range joiner](interval/hosted-trillion)
+
+A covering modulus must involve an odd prime whose full Fibonacci state period exceeds 240. All 185 eligible odd primes through that period bound were certified from Fibonacci gcd factorizations. The independently replayed two-index fiber estimates and exhaustive residue search exclude both parities. The harmonic-mass argument also characterizes supported classes by divergence of the logarithmically weighted harmonic series of *distinct* represented integers. Its positive implication has a Lean candidate in the 38-module check. [Bounded-period receipts](period-upper) · [Series theorem and proof](density/LOG-HARMONIC.md) · [38-module kernel request](https://github.com/tharunekam/math-work/actions/runs/47507840167)
+
 ## December 5 at 09:52 UTC
 
 The exact upstream conjecture is still open. Lean verified the full statement for every integer from 5 through 10,180. A separate deterministic prime-sieve computation verifies every integer from 5 through 250 billion, including the requirement that at least one Fibonacci value be odd. Two further completed hosted sweeps cover (700 billion, 800 billion] and (900 billion, one trillion]. [Finite Lean proof and 27-module checker output](verification/hosted-4a528f0b.log) · [Contiguous computational receipt](interval/correct-parity-through-250b.json) · [Hosted jobs](https://github.com/tharunekam/math-work/actions/runs/47500278915)
