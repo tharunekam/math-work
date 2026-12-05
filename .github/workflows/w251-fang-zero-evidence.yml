@@ -1,0 +1,87 @@
+name: Resolve the four nominally empty W245 PR versions from native Git
+'on':
+  push:
+    branches: ['research/math-fleet/w251']
+    paths:
+      - 'research/math-fleet/workers/w251/open-pr-inventory/fang-w245-receipt.json'
+      - '.github/workflows/w251-fang-zero-evidence.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      INVENTORY: research/math-fleet/workers/w251/open-pr-inventory
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: lane
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w251/open-pr-inventory
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: auditor
+          persist-credentials: false
+          ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          sparse-checkout: |
+            tools
+            research/math-fleet/workers/w68/open-batch-index
+      - name: Recover four immutable versions from the verified path projection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15952853102/zip > projection.zip
+          echo '224dfaaf919380543676fc310f37af8788176a8722bd5b26503804a8e4bd7755  projection.zip' | shasum -a 256 -c -
+          python3 -I - <<'PY'
+          import gzip, hashlib, json, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("projection.zip") as z:
+              projection = json.loads(z.read("projection.json"))
+          versions = projection["empty_lists_requiring_tree_evidence"]
+          if len(versions) != 4 or len({v["pr"] for v in versions}) != 4:
+              raise ValueError("Unexpected set of empty versions")
+          raw = Path("raw")
+          raw.mkdir()
+          roster = [{"number":v["pr"],"baseRefOid":v["base"],"headRefOid":v["head"]} for v in versions]
+          paths = [dict(v, paths=[], changed=0) for v in versions]
+          sums = {}
+          for name, rows in [("current-roster.jsonl.gz", roster),("current-paths.jsonl.gz",paths),("unresolved.jsonl.gz",[])]:
+              blob = gzip.compress("".join(json.dumps(r)+"\n" for r in rows).encode(), mtime=0)
+              (raw/name).write_bytes(blob)
+              sums[name] = hashlib.sha256(blob).hexdigest()
+          summary = {"run":"47567033454/four-empty-rows","membership_scan_finished":True,"listed":4,
+                     "verified":4,"unresolved":0,"sha256":sums}
+          (raw/"summary.json").write_text(json.dumps(summary)+"\n")
+          print(json.dumps(versions))
+          PY
+      - name: Verify three-dot tree equality and retain all unresolved identities
+        run: |
+          set -euo pipefail
+          git init -q --bare objects.git
+          python3 -I "lane/$INVENTORY/verify_empty_paths.py" auditor raw verified --repo objects.git --fetch --minutes 10
+          gzip -dc verified/zero-tree-certificates.jsonl.gz
+          python3 -I - <<'PY'
+          import gzip, json, os, subprocess, sys
+          from pathlib import Path
+          folder = Path("lane") / os.environ["INVENTORY"]
+          with gzip.open("verified/unresolved.jsonl.gz","rt") as f:
+              gaps = [json.loads(line)["pr"] for line in f]
+          if gaps:
+              args = [sys.executable,"-I",str(folder/"verify_fang_paths.py"),str(folder/"verify_empty_paths.py"),
+                      "auditor","verified","objects.git","--fetch"]
+              for number in gaps: args += ["--pr",str(number)]
+              with open("verified/fang-paths.json","w") as f:
+                  subprocess.run(args,check=True,stdout=f)
+              print(Path("verified/fang-paths.json").read_text())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('verified/summary.json') != ''
+        with:
+          name: w251-fang-zero-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: verified/
+          if-no-files-found: error
+          retention-days: 14
