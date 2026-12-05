@@ -222,7 +222,7 @@ theorem star_of_small {m d : ℕ} (S : Family m) (deg : ∀ s ∈ S, s.card=d+1)
         Finset.mem_singleton.mpr ((union_eq z hz).symm.trans (union_eq q hq))
       simpa only [Finset.card_singleton] using Finset.card_le_card inc
     · rw [Finset.not_nonempty_iff_eq_empty.mp exists_]
-      decide
+      simp
   have sum := Finset.card_union_add_card_inter (star d r) (star d s)
   have cap := Finset.card_le_card (Finset.union_subset sub sub')
   rw [W112.BinarySecondWeight.card_star r hr,W112.BinarySecondWeight.card_star s hs] at sum
