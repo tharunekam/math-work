@@ -12,6 +12,7 @@ def free (E : I → I → I → Prop) : Prop :=
 def rpair (E : I → I → I → Prop) (i j : I) := E i i j
 def entry (E : I → I → I → Prop) (i j k : I) : ℝ := flag (E i j k)
 
+omit [Fintype I] in
 theorem rpair_asymm (E : I → I → I → Prop)
     (s12 : ∀ i j k, E i j k ↔ E j i k) (s23 : ∀ i j k, E i j k ↔ E i k j)
     (hf : free E) {i j : I} (a : rpair E i j) : ¬rpair E j i := by
@@ -20,8 +21,9 @@ theorem rpair_asymm (E : I → I → I → Prop)
   have h' := (s12 j i j).mp h
   exact hf i i j j ⟨a,a,h',h'⟩
 
+omit [Fintype I] in
 theorem cap (E : I → I → I → Prop)
-    (s12 : ∀ i j k, E i j k ↔ E j i k) (s23 : ∀ i j k, E i j k ↔ E i k j)
+    (_s12 : ∀ i j k, E i j k ↔ E j i k) (s23 : ∀ i j k, E i j k ↔ E i k j)
     (hf : free E) (i j k : I) :
     entry E i j k ≤ (1-flag (i=j))*(1-flag (i=k))-
       flag (rpair E i j)*flag (rpair E i k)+flag (i=j)*flag (rpair E i k)+

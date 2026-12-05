@@ -1,5 +1,6 @@
 import FleetHelpers.TournamentWeights
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 noncomputable section
 namespace FleetHelpers.TournamentPattern
@@ -29,6 +30,7 @@ def entries (r : I → I → Prop) (i j k : I) : ℝ := flag (allowed r i j k)
 def outMass (r : I → I → Prop) (x : I → ℝ) (i : I) : ℝ :=
   ∑ j, x j*flag (r i j)
 
+omit [Fintype I] in
 theorem entries_formula (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i) (i j k : I) :
     entries r i j k = 1-flag (i=j ∧ j=k)-top r i j k-top r j k i-top r k i j := by
   classical
@@ -75,6 +77,11 @@ theorem score_rotate (A : I → I → I → ℝ) (x : I → ℝ) :
 theorem score_one (x : I → ℝ) : score (fun _ _ _ => 1) x = (∑ i, x i)^3 := by
   unfold score
   simp only [pow_succ, pow_zero, one_mul, mul_one, Finset.sum_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  exact Finset.sum_congr rfl fun k _ => by ring
 
 theorem score_mono (x : I → ℝ) : score (fun i j k => flag (i=j ∧ j=k)) x = ∑ i, (x i)^3 := by
   classical
@@ -120,7 +127,7 @@ theorem score_identity (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j
     simp only [score, entries_formula r asym, mul_sub, Finset.sum_sub_distrib]
   have h₂ := score_rotate (fun i j k => top r j k i) x
   change score (fun i j k => top r k i j) x = score (fun i j k => top r j k i) x at h₂
-  rw [h₂, score_rotate, score_top, score_mono, score_one, mass] at h
+  simp only [h₂, score_rotate (top r) x, score_top, score_mono, score_one, mass, one_pow] at h
   linarith
 
 theorem pair_identity (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i)
@@ -148,7 +155,11 @@ theorem pair_identity (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j 
     simp [flag, mul_ite, sq]
   have pairs : (∑ i, ∑ j, x i*x j) = 1 := by
     calc
-      (∑ i, ∑ j, x i*x j) = (∑ i, x i)*(∑ j, x j) := by simp only [Finset.sum_mul,Finset.mul_sum]
+      (∑ i, ∑ j, x i*x j) = (∑ i, x i)*(∑ j, x j) := by
+        simp only [Finset.sum_mul,Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        exact Finset.sum_congr rfl fun j _ => mul_comm _ _
       _ = 1 := by rw [mass,mul_one]
   have degree : (∑ i, x i*outMass r x i) = ∑ i, ∑ j, x i*x j*flag (r i j) := by
     simp only [outMass,Finset.mul_sum,mul_assoc]

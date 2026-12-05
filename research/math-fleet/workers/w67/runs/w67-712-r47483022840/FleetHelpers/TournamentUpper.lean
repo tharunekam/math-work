@@ -8,10 +8,12 @@ namespace FleetHelpers.TournamentPattern
 open scoped BigOperators
 variable {I : Type*} [Fintype I]
 
+omit [Fintype I] in
 theorem entries_le_one (r : I → I → Prop) (i j k : I) : entries r i j k ≤ 1 := by
   classical
   by_cases h : allowed r i j k <;> simp [entries,flag,h]
 
+omit [Fintype I] in
 theorem cap_entry (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i)
     (total : ∀ {i j}, i≠j → r i j ∨ r j i) (i j k : I) :
     entries r i j k ≤
@@ -51,6 +53,7 @@ theorem pair_product (x f g : I → ℝ) :
     pairScore x (fun j k => f j*g k) = massOf x f*massOf x g := by
   unfold pairScore massOf
   simp only [Finset.sum_mul,Finset.mul_sum]
+  rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro j _
   apply Finset.sum_congr rfl
@@ -107,12 +110,14 @@ theorem out_le (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i)
     simp [flag,hi]
   · by_cases hh : r i j <;> simp [flag,hj,hh,nn j]
 
+omit [Fintype I] in
 theorem entries_swap12 (r : I → I → Prop) (i j k : I) : entries r i j k = entries r j i k := by
   unfold entries
   congr 1
   unfold allowed
   grind
 
+omit [Fintype I] in
 theorem entries_swap23 (r : I → I → Prop) (i j k : I) : entries r i j k = entries r i k j := by
   unfold entries
   congr 1
@@ -133,7 +138,7 @@ theorem upper (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r j i)
   by_cases h : ∀ i, y i ≤ 1/3
   · exact FleetHelpers.TournamentWeights.diffuse_bound y (outMass r y) _
       hy.1 hy.2 h (pair_identity r asym total y hy.2) (score_identity r asym y hy.2)
-  · push_neg at h
+  · push Not at h
     obtain ⟨i,hi⟩ := h
     have positive : 0 < y i := by linarith
     have station := FleetHelpers.SimplexStationarity.conditional_eq (entries r)
