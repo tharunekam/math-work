@@ -1,0 +1,33 @@
+name: Reproduce the previously accepted single-file Git bundle
+on:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths: [research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/reproduce_verified_bundle.py, .github/workflows/w40-reproduce-verified-bundle.yml]
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/reproduce_verified_bundle.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/official-request.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape-repair/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          persist-credentials: false
+          ref: 145237ebffad5a6fe10a978467ad068304e4df12
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /lean-toolchain
+      - name: Rebuild clean Git objects and require the original bundle digest
+        env:
+          PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+        run: python3 evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/reproduce_verified_bundle.py
