@@ -1,0 +1,28 @@
+name: Independently verify the A154258 Lucas witness dictionary
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - '.github/workflows/w47-sparse-lucas-replay.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 61a7922df75059b8f426f9cc97ff402696ae6161
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/large-candidates/hundred-million-anchor-lifts
+      - name: Check every stored Lucas node and every Fibonacci witness
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 61a7922df75059b8f426f9cc97ff402696ae6161
+          git rev-parse HEAD
+          python3 --version
+          cd research/math-fleet/workers/w47/runs/a154258/large-candidates/hundred-million-anchor-lifts
+          sha256sum verify_lucas_dictionary.py lucas-certificate-manifest.json
+          python3 verify_lucas_dictionary.py
