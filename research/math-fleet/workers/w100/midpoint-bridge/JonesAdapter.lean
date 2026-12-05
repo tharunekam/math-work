@@ -20,7 +20,9 @@ without changing position or velocity on the unit interval. -/
 theorem short_registered {d : ℕ} {Ω : Set (Space d)} {B : Space d → ConnectionTensor d}
     {C : Space d → Cubic d} {p P Q : Space d} {r σ : ℝ} {γ v : ℝ → Space d}
     (h : IsShortGeodesic C σ p r P Q γ v) (hb : ball p r ⊆ Ω)
-    (hB : ContinuousOn B Ω)
+    (continuous_force : ∀ g w : ℝ → Space d, ContinuousOn g UnitInterval →
+      ContinuousOn w UnitInterval → MapsTo g UnitInterval Ω →
+      ContinuousOn (fun t => -(B (g t) (w t) (w t))) UnitInterval)
     (force : ∀ x ∈ Ω, ∀ u, -σ • EuclideanMidpointRigidity.K (C x) u u = -(B x u u)) :
     ∃ X, Geodesic Ω B X ∧ (∀ t ∈ UnitInterval, X t = γ t) ∧
       ∀ t ∈ UnitInterval, deriv X t = v t := by
@@ -30,7 +32,7 @@ theorem short_registered {d : ℕ} {Ω : Set (Space d)} {B : Space d → Connect
   have hv : ContinuousOn v UnitInterval := fun t ht => (h.1.2 t ht).continuousAt.continuousWithinAt
   let a : AccelerationCurve d :=
     ⟨fun t => -(B (γ t) (v t) (v t)), continuousOn_iff_continuous_domRestrict.mp
-      ((((hB.comp hγ hγΩ).clm_apply hv).clm_apply hv).neg)⟩
+      (continuous_force γ v hγ hv hγΩ)⟩
   have ha (t : ℝ) (ht : t ∈ UnitInterval) :
       pathExtend a t = -(B (γ t) (v t) (v t)) := by rw [pathExtend_mem a t ht]; rfl
   let X := bvpPosition P Q a
@@ -90,9 +92,17 @@ theorem canonical_of_registered {d : ℕ} {Ω : Set (Space d)}
   obtain ⟨γ,v,hγ⟩ := sp P Q (ball_subset_ball hεp hP) (ball_subset_ball hεp hQ)
   obtain ⟨η,w,hη⟩ := sm P Q (ball_subset_ball hεm hP) (ball_subset_ball hεm hQ)
   have hinside : ball p ρ ⊆ Ω := (ball_subset_ball heρ).trans hball
-  obtain ⟨X,Xgeo,Xpos,Xvel⟩ := short_registered hγ hinside hB (fun x hx u => by
+  have applied (g w : ℝ → Space d) (hg : ContinuousOn g UnitInterval)
+      (hw : ContinuousOn w UnitInterval) (hgΩ : MapsTo g UnitInterval Ω) :
+      ContinuousOn (fun t => B (g t) (w t) (w t)) UnitInterval :=
+    ((hB.comp hg hgΩ).clm_apply hw).clm_apply hw
+  obtain ⟨X,Xgeo,Xpos,Xvel⟩ := short_registered hγ hinside
+    (fun g w hg hw hgΩ => (applied g w hg hw hgΩ).neg) (fun x hx u => by
     simp [EuclideanMidpointRigidity.K, agree x hx])
-  obtain ⟨Y,Ygeo,Ypos,Yvel⟩ := short_registered (B := -B) hη hinside hB.neg (fun x hx u => by
+  obtain ⟨Y,Ygeo,Ypos,Yvel⟩ := short_registered (B := -B) hη hinside
+    (fun g w hg hw hgΩ => by
+      change ContinuousOn (fun t => -(-(B (g t) (w t) (w t)))) UnitInterval
+      simpa only [neg_neg] using applied g w hg hw hgΩ) (fun x hx u => by
     simp [EuclideanMidpointRigidity.K, agree x hx])
   have hz : (0:ℝ) ∈ UnitInterval := by constructor <;> norm_num
   have ho : (1:ℝ) ∈ UnitInterval := by constructor <;> norm_num

@@ -1,3 +1,14 @@
+--- a/EuclideanMidpointRigidity/CanonicalMidpoints.lean
++++ b/EuclideanMidpointRigidity/CanonicalMidpoints.lean
+@@ -61,7 +61,7 @@
+   refine ⟨Classical.choose sol,Classical.choose (Classical.choose_spec sol),
+     (Classical.choose_spec (Classical.choose_spec sol)).1,?_,
+     (Classical.choose_spec (Classical.choose_spec sol)).2⟩
+-  simp only [A,dite_eq_left hPQ]
++  simp only [A, dif_pos hPQ]
+ 
+ /-- Any two canonical midpoint constructions for the same local connection
+ agree after restriction to a common open neighborhood of the diagonal point.
 --- a/EuclideanMidpointRigidity/ChannelOverlap.lean
 +++ b/EuclideanMidpointRigidity/ChannelOverlap.lean
 @@ -82,7 +82,9 @@
@@ -44,14 +55,31 @@
    have hu : u ∈ O := by
      have hcomp := ((hr.differentiable (by decide) u).hasFDerivAt).comp u.2
        (hasFDerivAt_prodMk_right (𝕜 := ℝ) u.1 u.2)
+--- a/EuclideanMidpointRigidity/GeodesicBVP.lean
++++ b/EuclideanMidpointRigidity/GeodesicBVP.lean
+@@ -101,7 +101,9 @@
+     rw [dist_add_left]
+     calc
+       dist (G (composeBallPath hF y)) (G (composeBallPath hF z))
+-          ≤ ‖G‖ * dist (composeBallPath hF y) (composeBallPath hF z) := G.lipschitzWith.dist_le_mul _ _
++          ≤ ‖G‖ * dist (composeBallPath hF y) (composeBallPath hF z) := by
++            simpa only [dist_eq_norm, map_sub] using
++              G.le_opNorm (composeBallPath hF y - composeBallPath hF z)
+       _ ≤ ‖G‖ * (L * dist y z) :=
+         mul_le_mul_of_nonneg_left (composeBallPath_dist hF y z) (norm_nonneg G)
+       _ ≤ ((1 / 2 : ℝ≥0) : ℝ) * dist y z := by
 --- a/EuclideanMidpointRigidity/GeodesicFlow.lean
 +++ b/EuclideanMidpointRigidity/GeodesicFlow.lean
-@@ -25,7 +25,7 @@
+@@ -24,8 +24,10 @@
+   let inc : Cubic d →L[ℝ] (E →L[ℝ] E →L[ℝ] E) := (cubicSubspace d).subtypeL
    have hinc := ContinuousLinearMap.hasStrictFDerivAt (𝕜 := ℝ) («E» := Cubic d)
      (F := E →L[ℝ] E →L[ℝ] E) (x := C p) inc
-   have hc := (hinc.comp p
+-  have hc := (hinc.comp p
 -    (hC.hasStrictFDerivAt_fderiv one_ne_zero)).comp z₀ (hasStrictFDerivAt_fst (𝕜 := ℝ))
-+    (hC.hasStrictFDerivAt one_ne_zero)).comp z₀ (hasStrictFDerivAt_fst (𝕜 := ℝ))
++  have hc₀ := HasStrictFDerivAt.comp (𝕜 := ℝ) (f := C)
++    (g := fun c : Cubic d => inc c) (f' := fderiv ℝ C p) (g' := inc)
++    p hinc (hC.hasStrictFDerivAt one_ne_zero)
++  have hc := hc₀.comp (f := fun z : E × E => z.1) z₀ (hasStrictFDerivAt_fst (𝕜 := ℝ))
    have hv := hasStrictFDerivAt_snd (𝕜 := ℝ) (p := z₀)
    apply (((hc.clm_apply hv).clm_apply hv).const_smul (-σ)).congr_fderiv
    apply ContinuousLinearMap.ext
