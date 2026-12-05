@@ -24,6 +24,12 @@ jobs:
           path: release
           sparse-checkout: research/math-fleet/workers/w116/delivery
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d7fc305214294dcc706c32194bee64f827ff0ea6
+          path: baseline
+          sparse-checkout: research/math-fleet/workers/w245/publication
+          persist-credentials: false
       - name: Requery named individual PRs and fresh batch revisions
         run: python -I -u research/math-fleet/workers/w47/publication/w116_recent_and_named.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

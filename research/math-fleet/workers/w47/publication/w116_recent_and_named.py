@@ -1,5 +1,6 @@
 """Refresh ordinary Erdos 107 titles and all recent batches beside the full W116 census."""
-import collections
+import ast
+import re
 import datetime as dt
 import json
 import os
@@ -59,44 +60,47 @@ def signed():
             assert data['live'] is True
         value[path]=data
     return value
-def graphql(ids):
-    selector = 'state baseRefOid headRefOid changedFiles files(first:100){totalCount pageInfo{hasNextPage} nodes{path changeType}}'
-    query = '{repository(owner:"lefttosolve2",name:"open-math-agents"){'+ ' '.join('p%d:pullRequest(number:%d){%s}'%(n,n,selector) for n in ids) + '}}'
-    raw = api('graphql', {'query':query})
-    assert 'errors' not in raw,raw.get('errors')
-    return {int(k[1:]):v for k,v in raw['data']['repository'].items()}
-def full_compare(p):
-    c=api('repos/'+REPO+'/compare/'+p['baseRefOid']+'...'+p['headRefOid'])
-    rows=c['files']
-    if len(rows)>0:
-        assert len(rows)==p['changedFiles'] and len(rows)<300
-    else:
-        mb,h=c['merge_base_commit']['sha'],p['headRefOid']
-        if mb != h:
-            roots=[api('repos/'+REPO+'/git/commits/'+k)['tree']['sha'] for k in [mb,h]]
-            assert roots[0]==roots[1], (mb,h,roots)
-        assert p['changedFiles']==0
-    return sorted({x[key] for x in rows for key in ('filename','previous_filename') if key in x})
+def git_helpers():
+    source = ROOT / 'baseline/research/math-fleet/workers/w245/publication/check_census.py'
+    names = {'cli','fetch','tree_rows','fill_objects'}
+    keep=[node for node in ast.parse(source.read_text(encoding='utf8')).body
+          if isinstance(node,ast.FunctionDef) and node.name in names]
+    assert {n.name for n in keep} == names
+    ns={'re':re,'subprocess':subprocess}
+    exec(compile(ast.Module(body=keep,type_ignores=[]),str(source),'exec'),ns)
+    return ns['cli'],ns['fill_objects']
 def check_versions(todo):
-    versions={}
-    ids=sorted(todo)
-    for j in range(0,len(ids),8):
-        chunk=graphql(ids[j:j+8])
-        for n,p in chunk.items():
-            if p['state']!='OPEN':
-                versions[n]=p['state']
-                continue
-            conn=p['files']
-            nodes=conn['nodes']
-            count=p['changedFiles']
-            if count>0 and count==conn['totalCount']==len(nodes) and not conn['pageInfo']['hasNextPage'] and all(x['changeType']!='RENAMED' for x in nodes):
-                paths=sorted(x['path'] for x in nodes)
-                method='terminal-graphql-files'
-            else:
-                paths=full_compare(p)
-                method='rest-comparison-and-empty-git-trees'
-            versions[n]=dict(base=p['baseRefOid'],head=p['headRefOid'],path_count=count,paths=paths,method=method)
-    return versions
+    if not todo:
+        return {}
+    cli,fill=git_helpers()
+    repo=OUT/'objects.git'
+    if not (repo/'HEAD').is_file():
+        cli('git','init','--bare',str(repo))
+        cli('git','-C',str(repo),'remote','add','upstream','https://github.com/'+REPO+'.git')
+    wanted=['refs/pull/%d/head'%n for n in sorted(todo)]+['refs/heads/main']
+    args=['git','ls-remote','https://github.com/'+REPO+'.git',*wanted]
+    def snapshot():
+        return {ref:oid for oid,ref in (line.split() for line in cli(*args,timeout=180).decode().splitlines())}
+    refs=snapshot()
+    assert set(refs)==set(wanted)
+    found={}
+    paths=sorted(WATCH|set(PACKET['prerequisites']))
+    for _ in range(3):
+        needed=set(refs.values())-set(found)
+        if needed:
+            found.update(fill(repo,'upstream',needed,paths))
+        fresh=snapshot()
+        if refs==fresh:
+            break
+        refs=fresh
+    else:
+        raise ValueError('branch heads changed during all three reads')
+    main=found[refs['refs/heads/main']]
+    assert not WATCH.intersection(main)
+    assert all(main.get(p)==v for p,v in PACKET['prerequisite_blobs'].items())
+    return {n:dict(head=refs['refs/pull/%d/head'%n],method='git-head-tree',
+                   paths=sorted(WATCH.intersection(found[refs['refs/pull/%d/head'%n]])),
+                   checked_main=refs['refs/heads/main']) for n in todo}
 def main():
     observations = {'began':now(), 'versioned_census_run':47568848990,'cutoff':T0,'complete':False}
     try:
