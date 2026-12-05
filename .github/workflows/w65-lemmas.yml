@@ -1,0 +1,81 @@
+name: 'W65 Sidon research checks'
+on:
+  push:
+    branches: [research/math-fleet/w65]
+    paths:
+      - research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/*.lean
+      - .github/workflows/w65-lemmas.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      SOURCE: research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/Target.lean
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: research
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore exact compiler, dependency cache and source module
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C research rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = "$MATHLIB"
+          printf 'research=%s\nformal-conjectures=%s\nmathlib=%s\n' "$GITHUB_SHA" "$FORMAL" "$MATHLIB" > results/revisions.txt
+          cp research/research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/*.lean formal/
+          sha256sum research/research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/*.lean formal/lake-manifest.json > results/inputs.sha256
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" && rm "$archive"
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          export PATH="$toolchain/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[]|[.name,.rev]|@tsv' lake-manifest.json)
+          lake build 'FormalConjectures.ErdosProblems.«30»' > ../results/upstream-build.log 2>&1
+      - name: Verify each research declaration and its axioms
+        env:
+          SOURCE_DIR: research/research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          failed=0
+          for path in "$SOURCE_DIR"/*.lean; do
+            name=$(basename "$path" .lean)
+            echo "lake env lean --json -DautoImplicit=false $name.lean" > "results/$name.command"
+            rc=0
+            (cd formal && lake env lean --json -DautoImplicit=false "$name.lean") > "results/$name.jsonl" 2> "results/$name.stderr" || rc=$?
+            echo "$rc" > "results/$name.exit"
+            cat "results/$name.jsonl" "results/$name.stderr"
+            if [ "$rc" != 0 ]; then failed=1; fi
+          done
+          python3 "$SOURCE_DIR/audit_checker.py" "$SOURCE_DIR" results || failed=1
+          exit "$failed"
+      - name: Save full commands, receipts and source manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w65-sidon-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
