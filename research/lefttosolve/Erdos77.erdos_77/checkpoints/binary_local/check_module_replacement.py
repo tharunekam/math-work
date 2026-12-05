@@ -10,6 +10,7 @@ import subprocess
 MODULES = {
     "Support": 4,
     "RamseyModuleReplacement": 3,
+    "RamseyModuleInduced": 1,
     "RamseyCriticalRows": 3,
     "BinaryFibers": 4,
     "RamseyCubeWalk": 2,
@@ -28,7 +29,8 @@ MODULES = {
     "RamseyPivotSplice": 3,
     "RamseyPivotThreshold": 3,
     "RamseyNativeThreshold": 3,
-    "RamseyModuleMixed": 3
+    "RamseyModuleMixed": 3,
+    "RamseyModuleColor": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
