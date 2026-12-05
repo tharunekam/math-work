@@ -15,7 +15,15 @@ periods = {int(p): t for p, t in table["periods"]}
 primes = list(map(int, receipt["core"]))
 count = receipt["samples"]
 assert 0 < count < 65536
-s, t = verifier.pair_sample(count, receipt["parity"], receipt["seed"])
+selection=receipt.get("restricted_pairs")
+pool=selection["pool"] if selection else count
+s,t=verifier.pair_sample(pool, receipt["parity"], receipt["seed"])
+if selection:
+    period=selection["period"]
+    cells={tuple(pair) for pair in selection["cells"]}
+    chosen=[i for i,(u,v) in enumerate(zip(s%period,t%period)) if (int(u),int(v)) in cells][:count]
+    assert len(chosen)==count
+    s,t=s[chosen],t[chosen]
 with open(sys.argv[2], "wb") as out:
     out.write(struct.pack("<II", count, len(primes)))
     for prime in primes:
