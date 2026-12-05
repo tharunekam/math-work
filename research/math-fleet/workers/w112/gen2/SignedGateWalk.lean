@@ -10,6 +10,7 @@ variable {I G : Type*} [Fintype I]
 def score (gate : I → G) (weight : I → ℤ) (x : G → ℤ) : ℤ :=
   ∑ i, weight i * x (gate i)
 
+omit [Fintype I] in
 private theorem parity_sum (u : I → ℤ) (hu : ∀ i, u i = 1 ∨ u i = -1) (s : Finset I) :
     ∃ k : ℤ, ∑ i ∈ s, u i = (s.card : ℤ) + 2*k := by
   classical
