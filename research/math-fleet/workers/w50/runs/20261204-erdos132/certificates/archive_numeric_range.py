@@ -16,6 +16,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 from emit_bulk_projected import group_pages, render
+from pack_lean_literals import pack_bytes, unpack_bytes
 from projected_domains import Domains
 
 
@@ -27,7 +28,7 @@ def write_member(archive, name, contents):
     archive.addfile(info, io.BytesIO(contents))
 
 
-def compare_root(root, rows, *, data, homes, source, seen, expected, archive, scratch):
+def compare_root(root, rows, *, data, homes, source, seen, expected, archive, scratch, packed):
     with TemporaryDirectory(dir=scratch) as tmp:
         work = Path(tmp)
         raw = work/'raw'
@@ -44,7 +45,13 @@ def compare_root(root, rows, *, data, homes, source, seen, expected, archive, sc
             if filename in seen or expected.get(filename) != digest:
                 raise ValueError(('duplicate or mismatched source', filename, digest, expected.get(filename)))
             seen.add(filename)
-            write_member(archive, 'lean/'+filename, contents)
+            if packed:
+                encoded = pack_bytes(contents)
+                if unpack_bytes(encoded) != contents:
+                    raise ValueError('failed numeric literal round trip: '+filename)
+                write_member(archive, 'lean/'+filename+'.dat', encoded)
+            else:
+                write_member(archive, 'lean/'+filename, contents)
     if len(seen) % 100 < len(order):
         print('matched through root', root, ':', len(seen), 'exact sources', flush=True)
 
@@ -57,6 +64,7 @@ def main():
     args.add_argument('--first', type=int, required=True)
     args.add_argument('--last', type=int, required=True)
     args.add_argument('--scratch', type=Path)
+    args.add_argument('--packed', action='store_true', help='write a smaller lossless literal archive')
     a = args.parse_args()
     root = Path(__file__).resolve().parent
     record = json.loads(a.manifest.read_text())
@@ -67,9 +75,9 @@ def main():
     data = Domains(root)
     homes = group_pages(data.groups)
     temp = a.output.with_suffix(a.output.suffix+'.partial')
-    with tarfile.open(temp, 'w:xz', preset=3) as archive:
+    with tarfile.open(temp, 'w:xz', preset=4 if a.packed else 3) as archive:
         visit = partial(compare_root, data=data, homes=homes, source=root, seen=seen, expected=expected,
-                        archive=archive, scratch=a.scratch)
+                        archive=archive, scratch=a.scratch, packed=a.packed)
         data.run(a.cover, visit, a.first, a.last)
         if seen != set(expected):
             raise ValueError(('the range has missing sources', sorted(set(expected)-seen)))
