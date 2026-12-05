@@ -51,7 +51,9 @@ jobs:
               run = json.loads(subprocess.check_output(
                   ["gh", "api", f"repos/{repo}/actions/runs/{rid}"]))
               assert run["head_branch"] == "research/math-fleet/w34"
-              assert run["path"] == ".github/workflows/w34-core-development.yml"
+              assert run["path"] in {".github/workflows/w34-core-development.yml",
+                                     ".github/workflows/w34-development.yml"}
+              assert run["path"] == spec.get("workflow_path", ".github/workflows/w34-core-development.yml")
               assert run["head_sha"] == commit and run["status"] == "completed"
               item = json.loads(subprocess.check_output(
                   ["gh", "api", f"repos/{repo}/actions/artifacts/{aid}"]))
@@ -75,7 +77,8 @@ jobs:
                   preserve(base / "original-artifact.zip", payload)
                   preserve(base / "artifact/development-receipt.json", receipt)
                   for member in archive.namelist():
-                      if re.fullmatch(r"module-[0-9]+/compile\.log", member):
+                      if (re.fullmatch(r"module-[0-9]+/compile\.log", member) or
+                              member == "prerequisite-canonical-lower/compile.log"):
                           log = archive.read(member)
                           if log.strip():
                               preserve(base / "artifact" / member, log)

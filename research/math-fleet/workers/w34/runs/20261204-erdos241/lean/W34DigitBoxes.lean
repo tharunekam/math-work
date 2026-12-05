@@ -80,7 +80,8 @@ theorem sum_pack_cons (d : Digit) (ds : List Digit) (z : Multiset ℕ) :
   induction z using Multiset.induction_on with
   | empty => simp
   | cons a z ih =>
-    simp only [Multiset.map_cons, Multiset.sum_cons, ih, pack]
+    simp only [Multiset.map_cons, Multiset.sum_cons]
+    rw [ih, show pack (d::ds) a = d.modulus * pack ds (a/d.radix) + d.address (a%d.radix) from rfl]
     ring
 
 theorem pack_reflects_sum {h : ℕ} (ds : List Digit) (hv : ∀ d ∈ ds, Valid d h)

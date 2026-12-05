@@ -67,19 +67,71 @@ theorem filtered_card_le_of_cyclic_code {u : ℕ} [NeZero u]
 def threeCode : Finset (ZMod 13) := {0,1,4}
 def fourCode : Finset (ZMod 30) := {0,1,5,19}
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 12000000 in
-theorem three_code_verified : threeCode.card=3 ∧ IsB3 threeCode := by
-  refine ⟨by decide, isB3_of_orderedCheck ?_⟩
-  unfold orderedCheck
-  decide
+private theorem isB3_of_decoder {u : ℕ} [NeZero u] {A : Finset (ZMod u)}
+    (decode : ZMod u → Multiset (ZMod u))
+    (cert : ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A,
+      decode (a+b+c) = ({a,b,c} : Multiset (ZMod u))) : IsB3 A := by
+  intro m n hm hn hms hns he
+  obtain ⟨a,b,c,rfl⟩ := Multiset.card_eq_three.mp hm
+  obtain ⟨d,e,f,rfl⟩ := Multiset.card_eq_three.mp hn
+  have hp := cert a (hms a (by simp)) b (hms b (by simp)) c (hms c (by simp))
+  have hq := cert d (hns d (by simp)) e (hns e (by simp)) f (hns f (by simp))
+  have hs : a+b+c = d+e+f := by simpa [add_assoc] using he
+  exact hp.symm.trans ((congrArg decode hs).trans hq)
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 12000000 in
+private def decodeThree (s : ZMod 13) : Multiset (ZMod 13) :=
+  match s.val with
+  | 0 => {0,0,0}
+  | 1 => {0,0,1}
+  | 2 => {0,1,1}
+  | 3 => {1,1,1}
+  | 4 => {0,0,4}
+  | 5 => {0,1,4}
+  | 6 => {1,1,4}
+  | 8 => {0,4,4}
+  | 9 => {1,4,4}
+  | 12 => {4,4,4}
+  | _ => 0
+
+theorem three_code_verified : threeCode.card=3 ∧ IsB3 threeCode := by
+  refine ⟨by decide, isB3_of_decoder decodeThree ?_⟩
+  intro a ha b hb c hc
+  simp only [threeCode, Finset.mem_insert, Finset.mem_singleton] at ha hb hc
+  rcases ha with rfl | rfl | rfl <;>
+    rcases hb with rfl | rfl | rfl <;>
+    rcases hc with rfl | rfl | rfl <;> decide
+
+private def decodeFour (s : ZMod 30) : Multiset (ZMod 30) :=
+  match s.val with
+  | 0 => {0,0,0}
+  | 1 => {0,0,1}
+  | 2 => {0,1,1}
+  | 3 => {1,1,1}
+  | 5 => {0,0,5}
+  | 6 => {0,1,5}
+  | 7 => {1,1,5}
+  | 8 => {0,19,19}
+  | 9 => {1,19,19}
+  | 10 => {0,5,5}
+  | 11 => {1,5,5}
+  | 13 => {5,19,19}
+  | 15 => {5,5,5}
+  | 19 => {0,0,19}
+  | 20 => {0,1,19}
+  | 21 => {1,1,19}
+  | 24 => {0,5,19}
+  | 25 => {1,5,19}
+  | 27 => {19,19,19}
+  | 29 => {5,5,19}
+  | _ => 0
+
 theorem four_code_verified : fourCode.card=4 ∧ IsB3 fourCode := by
-  refine ⟨by decide, isB3_of_orderedCheck ?_⟩
-  unfold orderedCheck
-  decide
+  refine ⟨by decide, isB3_of_decoder decodeFour ?_⟩
+  intro a ha b hb c hc
+  simp only [fourCode, Finset.mem_insert, Finset.mem_singleton] at ha hb hc
+  rcases ha with rfl | rfl | rfl | rfl <;>
+    rcases hb with rfl | rfl | rfl | rfl <;>
+    rcases hc with rfl | rfl | rfl | rfl <;> decide
 
 theorem at_most_two_residues {A R : Finset ℕ} {N Q : ℕ}
     (hc : R.card ≤ 2) (hI : A ⊆ Finset.Icc 1 N) (hA : IsBh A 3) :

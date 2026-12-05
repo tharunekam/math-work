@@ -7,11 +7,11 @@ namespace W34SignedResidueWindow
 
 open W34B3 W34RegionalMass
 
-def intLabels (A : Finset ℕ) : Finset ℤ := A.image (fun a => (a:ℤ))
+def intLabels (A : Finset ℕ) : Finset ℤ := A.image (fun a : ℕ => (a:ℤ))
 
 theorem lift_int_labels {A : Finset ℕ} (v : Multiset ℤ)
     (hv : ∀ t ∈ v, t ∈ intLabels A) :
-    ∃ w : Multiset ℕ, (∀ a ∈ w, a ∈ A) ∧ w.map (fun a => (a:ℤ))=v := by
+    ∃ w : Multiset ℕ, (∀ a ∈ w, a ∈ A) ∧ w.map (fun a : ℕ => (a:ℤ))=v := by
   induction v using Multiset.induction_on with
   | empty => exact ⟨0,by simp,by simp⟩
   | cons t v ih =>
@@ -20,10 +20,10 @@ theorem lift_int_labels {A : Finset ℕ} (v : Multiset ℤ)
     exact ⟨a ::ₘ w,Multiset.forall_mem_cons.mpr ⟨ha,hw⟩,by simp only [Multiset.map_cons,he,hmap]⟩
 
 theorem sum_int_map (v : Multiset ℕ) :
-    (v.map (fun a => (a:ℤ))).sum=(v.sum:ℤ) := by
+    (v.map (fun a : ℕ => (a:ℤ))).sum=(v.sum:ℤ) := by
   induction v using Multiset.induction_on with
   | empty => simp
-  | cons a v ih => simp [ih]
+  | cons a v ih => simp only [Multiset.map_cons, Multiset.sum_cons, Nat.cast_add, ih]
 
 theorem intLabels_B3 {A : Finset ℕ} (hb : IsBh A 3) :
     W34GroupSigned.IsB3 (intLabels A) := by
@@ -37,7 +37,7 @@ theorem intLabels_B3 {A : Finset ℕ} (hb : IsBh A 3) :
   exact hv'.symm.trans ((congrArg (Multiset.map (fun a : ℕ => (a:ℤ)))
     (hb v' w' hcv hcw hV hW hs)).trans hw')
 
-def window (L U q r : ℤ) : Finset ℤ :=
+noncomputable def window (L U q r : ℤ) : Finset ℤ :=
   (Finset.Icc L U).filter (fun t => t%q=r%q)
 
 theorem card_window {L U q r : ℤ} (hLU : L≤U) (hq : 0<q) :
