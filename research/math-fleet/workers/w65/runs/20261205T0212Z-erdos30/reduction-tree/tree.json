@@ -1,0 +1,356 @@
+{
+  "upstream_main": "561ab77073cce5db91d06621f892f9242bf2e7f5",
+  "site_root_points": 119,
+  "rows": [
+    {
+      "id": "Erdos30.erdos_30.R1.H1.R1.H1",
+      "parent": "Erdos30.erdos_30.R1.H1",
+      "points": 26,
+      "definition": "∀ η : ℝ, 0 < η → ∀ᶠ x : ℕ in Filter.atTop,\n    |(∑ k ∈ Finset.Icc 1 x, ArithmeticFunction.vonMangoldt k) - (x : ℝ)| ≤\n      (x : ℝ) ^ ((1 : ℝ) / 2 + η)",
+      "path": "reductions/Erdos30.erdos_30.R1.H1.R1.lean",
+      "line": 33,
+      "blob": "b840cc42d2d41310f31d7cdfeaae0f56aecf08f4",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R1.H1.R1.H2",
+      "parent": "Erdos30.erdos_30.R1.H1",
+      "points": 26,
+      "definition": "∀ ε : ℝ, 0 < ε → ε ≤ (1 : ℝ) / 2 → ∀ᶠ n : ℕ in Filter.atTop,\n    (0 : ℝ) < ∑ k ∈ Finset.Icc (Nat.ceil ((n : ℝ) - (n : ℝ) ^ ε)) n,\n      ArithmeticFunction.vonMangoldt k",
+      "path": "reductions/Erdos30.erdos_30.R1.H1.R1.lean",
+      "line": 40,
+      "blob": "b840cc42d2d41310f31d7cdfeaae0f56aecf08f4",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R1.H1.R2.H1",
+      "parent": "Erdos30.erdos_30.R1.H1",
+      "points": 26,
+      "definition": "∀ᶠ n : ℕ in Filter.atTop,\n    (n : ℝ) ^ ((21 : ℝ) / 40) / 2 ≤\n      Chebyshev.psi (n : ℝ) - Chebyshev.psi ((n : ℝ) - (n : ℝ) ^ ((21 : ℝ) / 40))",
+      "path": "reductions/Erdos30.erdos_30.R1.H1.R2.lean",
+      "line": 40,
+      "blob": "24f3d65456ca40a4671b032f25c6cc30a4645e8b",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R1.H1.R2.H2",
+      "parent": "Erdos30.erdos_30.R1.H1",
+      "points": 26,
+      "definition": "∀ ε : ℝ, 0 < ε → ε < (21 : ℝ) / 40 → ∀ᶠ n : ℕ in Filter.atTop,\n    Chebyshev.psi ((n : ℝ) - (n : ℝ) ^ ε) < Chebyshev.psi (n : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R1.H1.R2.lean",
+      "line": 46,
+      "blob": "24f3d65456ca40a4671b032f25c6cc30a4645e8b",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R1.H2.R1.H1",
+      "parent": "Erdos30.erdos_30.R1.H2",
+      "points": 17,
+      "definition": "∀ (m : ℕ) [NeZero m] (D : Finset (ZMod m)) (A : Finset ℕ) (x : ZMod m),\n    IsSidon (D : Set (ZMod m)) →\n    (∀ z : ZMod m, z ≠ 0 → ∃ b ∈ D, ∃ c ∈ D, b-c=z) →\n    IsSidon (A : Set ℕ) → x ∉ D → x.val ∈ A →\n    let p (d : ZMod m) : ℤ :=\n      if d.val<x.val then (x.val : ℤ)-2*d.val else 2*(d.val : ℤ)-x.val-m\n    let g (d : ZMod m) : ℤ := max 0 ((m : ℤ)-4*min (d.val : ℤ) ((m : ℤ)-d.val))\n    (m : ℤ)*D.card ≤ 16*m*((D.filter (fun d => d.val ∉ A)).card : ℤ) +\n      4*(∑ d ∈ D, p d) + 2*(∑ d ∈ D, g d)",
+      "path": "reductions/Erdos30.erdos_30.R1.H2.R1.lean",
+      "line": 17,
+      "blob": "100c8d1ff712c794f0fd92d32ef94c52f9dbfabc",
+      "proof_blob": "cd8b0af0cb604b5321f4faf2f59b435d5040edeb"
+    },
+    {
+      "id": "Erdos30.erdos_30.R1.H2.R1.H2",
+      "parent": "Erdos30.erdos_30.R1.H2",
+      "points": 17,
+      "definition": "∃ K : ℕ, ∀ (m : ℕ) [NeZero m] (D : Finset (ZMod m)) (x : ZMod m), K ≤ D.card →\n    IsSidon (D : Set (ZMod m)) →\n    (∀ z : ZMod m, z ≠ 0 → ∃ b ∈ D, ∃ c ∈ D, b-c=z) →\n    let p (d : ZMod m) : ℤ :=\n      if d.val<x.val then (x.val : ℤ)-2*d.val else 2*(d.val : ℤ)-x.val-m\n    let g (d : ZMod m) : ℤ := max 0 ((m : ℤ)-4*min (d.val : ℤ) ((m : ℤ)-d.val))\n    16*(∑ d ∈ D, p d) + 8*(∑ d ∈ D, g d) ≤ 3*(m : ℤ)*D.card",
+      "path": "reductions/Erdos30.erdos_30.R1.H2.R1.lean",
+      "line": 28,
+      "blob": "100c8d1ff712c794f0fd92d32ef94c52f9dbfabc",
+      "proof_blob": "23d9776d491dcdba49200f44046be4e713789856"
+    },
+    {
+      "id": "Erdos30.erdos_30.R1.H2.R1.H3",
+      "parent": "Erdos30.erdos_30.R1.H2",
+      "points": 17,
+      "definition": "∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ A : Finset ℕ, IsSidon (A : Set ℕ) → K ≤ A.card →\n    (¬ ∃ (s m : ℕ) (_ : NeZero m) (D : Finset (ZMod m)),\n      s ∈ A ∧ (∀ a ∈ A, s ≤ a) ∧ D.card+1=A.card ∧ A.card^2 ≤ m+3*A.card ∧\n      IsSidon (D : Set (ZMod m)) ∧ (∀ z : ZMod m, z ≠ 0 → ∃ b ∈ D, ∃ c ∈ D, b-c=z) ∧\n      64*(D.filter (fun d => s+d.val ∉ A)).card < D.card) →\n    ∃ a ∈ A, ∃ b ∈ A, (A.card : ℝ)^2-(A.card : ℝ)^(1+ε) ≤ (b : ℝ)-a",
+      "path": "reductions/Erdos30.erdos_30.R1.H2.R1.lean",
+      "line": 37,
+      "blob": "100c8d1ff712c794f0fd92d32ef94c52f9dbfabc",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R1.H1",
+      "parent": "Erdos30.erdos_30",
+      "points": 52,
+      "definition": "∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in Filter.atTop,\n    ∃ q : ℕ, IsPrimePow q ∧ (n : ℝ) - (n : ℝ) ^ ε ≤ (q : ℝ) ∧ q ≤ n",
+      "path": "reductions/Erdos30.erdos_30.R1.lean",
+      "line": 33,
+      "blob": "bcde1db9ffe03f738cd0bc76a930eeb0c3533e1b",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R1.H2",
+      "parent": "Erdos30.erdos_30",
+      "points": 52,
+      "definition": "∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ A : Finset ℕ, IsSidon (A : Set ℕ) → K ≤ A.card →\n    ∃ a ∈ A, ∃ b ∈ A, (A.card : ℝ) ^ 2 - (A.card : ℝ) ^ (1 + ε) ≤ (b : ℝ) - (a : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R1.lean",
+      "line": 39,
+      "blob": "bcde1db9ffe03f738cd0bc76a930eeb0c3533e1b",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H1.R1.H1",
+      "parent": "Erdos30.erdos_30.R2.H1",
+      "points": 26,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    (Erdos30.h (m ^ 2) : ℝ) ≤ (m : ℝ) + (m : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R2.H1.R1.lean",
+      "line": 26,
+      "blob": "7b5bdfbd6588a2312526fc1b2000a968069e2fa1",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H1.R1.H2",
+      "parent": "Erdos30.erdos_30.R2.H1",
+      "points": 26,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    (m : ℝ) ≤ (Erdos30.h (m ^ 2) : ℝ) + (m : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R2.H1.R1.lean",
+      "line": 31,
+      "blob": "7b5bdfbd6588a2312526fc1b2000a968069e2fa1",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H1.R3.H1",
+      "parent": "Erdos30.erdos_30.R2.H1",
+      "points": 26,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ n ≥ K,\n  2 * (h (n^2) : ℝ) ≤ h ((2*n)^2) + (n : ℝ)^δ",
+      "path": "reductions/Erdos30.erdos_30.R2.H1.R3.lean",
+      "line": 16,
+      "blob": "3c1801d1d9251b193629a224a7ac210a623e8193",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H1.R3.H2",
+      "parent": "Erdos30.erdos_30.R2.H1",
+      "points": 26,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ n ≥ K,\n  ∃ p r : ℕ, n = p+r ∧ p.Prime ∧ n ≤ 3*p ∧ 3*p ≤ 2*n ∧\n    (h (p^2) : ℝ) + h (r^2) ≤ h (n^2) + (n : ℝ)^δ",
+      "path": "reductions/Erdos30.erdos_30.R2.H1.R3.lean",
+      "line": 20,
+      "blob": "3c1801d1d9251b193629a224a7ac210a623e8193",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R1.H1.R1.H2.R1.H1",
+      "parent": "Erdos30.erdos_30.R2.H2.R1.H1.R1.H2",
+      "points": 6,
+      "definition": "∀ δ : ℝ, (21 : ℝ) / 40 < δ → δ ≤ 1 → ∃ K : ℕ, ∀ n : ℕ, K ≤ n →\n    (n : ℝ) ^ δ / 16 ≤ Chebyshev.psi (n : ℝ) - Chebyshev.psi ((n : ℝ) - (n : ℝ) ^ δ / 8)",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R1.H1.R1.H2.R1.lean",
+      "line": 33,
+      "blob": "3f83024772f2077b179716e266f61bade8d7c172",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R1.H1.R1.H2.R1.H2",
+      "parent": "Erdos30.erdos_30.R2.H2.R1.H1.R1.H2",
+      "points": 6,
+      "definition": "∀ δ : ℝ, (1 : ℝ) / 2 < δ → δ ≤ (21 : ℝ) / 40 → ∃ K : ℕ, ∀ n : ℕ, K ≤ n →\n    (n : ℝ) ^ δ / 16 ≤ Chebyshev.psi (n : ℝ) - Chebyshev.psi ((n : ℝ) - (n : ℝ) ^ δ / 8)",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R1.H1.R1.H2.R1.lean",
+      "line": 38,
+      "blob": "3f83024772f2077b179716e266f61bade8d7c172",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R1.H1.R1.H1",
+      "parent": "Erdos30.erdos_30.R2.H2.R1.H1",
+      "points": 13,
+      "definition": "∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 → ∃ K : ℕ, ∀ n : ℕ, K ≤ n →\n  ∃ p : ℕ, p.Prime ∧ p ≤ n ∧ (n : ℝ) - (n : ℝ) ^ δ / 8 ≤ (p : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R1.H1.R1.lean",
+      "line": 10,
+      "blob": "991bc79c9ccb3b5c6299556c848d8fefe24a9a36",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R1.H1.R1.H2",
+      "parent": "Erdos30.erdos_30.R2.H2.R1.H1",
+      "points": 13,
+      "definition": "∀ δ : ℝ, 1 / 2 < δ → δ ≤ 1 → ∃ K : ℕ, ∀ n : ℕ, K ≤ n →\n  ∃ p : ℕ, p.Prime ∧ p ≤ n ∧ (n : ℝ) - (n : ℝ) ^ δ / 8 ≤ (p : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R1.H1.R1.lean",
+      "line": 13,
+      "blob": "991bc79c9ccb3b5c6299556c848d8fefe24a9a36",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R1.H2.R1.H1",
+      "parent": "Erdos30.erdos_30.R2.H2.R1.H2",
+      "points": 13,
+      "definition": "∀ A : Finset ℕ, IsSidon (A : Set ℕ) → 2 ≤ A.card →\n    ∃ x ∈ A, ∃ y ∈ A, x ≤ y ∧\n      A.card * (A.card - 1) ≤ 2 * (y - x) ∧\n      A.card ≤ Erdos30.h (y - x + 1)",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R1.H2.R1.lean",
+      "line": 30,
+      "blob": "eaf771649066a84ee0b801a8a06fbfcd2387aff7",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R1.H2.R1.H2",
+      "parent": "Erdos30.erdos_30.R2.H2.R1.H2",
+      "points": 13,
+      "definition": "∀ δ : ℝ, 0 < δ → δ < (1 : ℝ) / 4 → ∃ M : ℕ, ∀ N : ℕ, M ≤ N →\n    (Erdos30.h N : ℝ) ≤ Real.sqrt (N : ℝ) + (N : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R1.H2.R1.lean",
+      "line": 37,
+      "blob": "eaf771649066a84ee0b801a8a06fbfcd2387aff7",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R1.H1",
+      "parent": "Erdos30.erdos_30.R2.H2",
+      "points": 26,
+      "definition": "∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∃ K : ℕ, ∀ n : ℕ, K ≤ n →\n    ∃ p : ℕ, p.Prime ∧ p ≤ n ∧ (n : ℝ) - (n : ℝ) ^ δ / 8 ≤ (p : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R1.lean",
+      "line": 34,
+      "blob": "98ecae467ef6cf7c10bec50a0f2858c254e9f5e1",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R1.H2",
+      "parent": "Erdos30.erdos_30.R2.H2",
+      "points": 26,
+      "definition": "∀ η : ℝ, 0 < η → η ≤ (1 : ℝ) / 2 → ∃ K : ℕ, ∀ A : Finset ℕ, IsSidon (A : Set ℕ) → K ≤ A.card →\n    ∃ x ∈ A, ∃ y ∈ A, (A.card : ℝ) ^ 2 - (A.card : ℝ) ^ (1 + η) ≤ (y : ℝ) - (x : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R1.lean",
+      "line": 40,
+      "blob": "98ecae467ef6cf7c10bec50a0f2858c254e9f5e1",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R2.H1",
+      "parent": "Erdos30.erdos_30.R2.H2",
+      "points": 26,
+      "definition": "∀ δ : ℝ, (21 : ℝ) / 40 < δ → δ ≤ 1 → ∃ K : ℕ, ∀ n : ℕ, K ≤ n →\n    ∃ p : ℕ, p.Prime ∧ p ≤ n ∧ (n : ℝ) - (n : ℝ) ^ δ / 12 ≤ (p : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R2.lean",
+      "line": 34,
+      "blob": "3194762af8136ee4866744a2e9a648857be9b3ce",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2.R2.H2",
+      "parent": "Erdos30.erdos_30.R2.H2",
+      "points": 26,
+      "definition": "∀ δ : ℝ, 0 < δ → δ ≤ (21 : ℝ) / 40 → ∃ K : ℕ, ∀ a b : ℕ, K ≤ a → a ≤ b → b ≤ 2 * a →\n    (Erdos30.h ((a + b) ^ 2) : ℝ) ≤\n      Erdos30.h (a ^ 2) + (Erdos30.h (b ^ 2) : ℝ) + (a : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R2.H2.R2.lean",
+      "line": 40,
+      "blob": "3194762af8136ee4866744a2e9a648857be9b3ce",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H1",
+      "parent": "Erdos30.erdos_30",
+      "points": 52,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ a b : ℕ, K ≤ a → a ≤ b → b ≤ 2 * a →\n    (Erdos30.h (a ^ 2) : ℝ) + Erdos30.h (b ^ 2) ≤\n      Erdos30.h ((a + b) ^ 2) + (a : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R2.lean",
+      "line": 33,
+      "blob": "7456bd627aa97acff07bb680f7ec773bab6b651a",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R2.H2",
+      "parent": "Erdos30.erdos_30",
+      "points": 52,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ a b : ℕ, K ≤ a → a ≤ b → b ≤ 2 * a →\n    (Erdos30.h ((a + b) ^ 2) : ℝ) ≤\n      Erdos30.h (a ^ 2) + (Erdos30.h (b ^ 2) : ℝ) + (a : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R2.lean",
+      "line": 40,
+      "blob": "7456bd627aa97acff07bb680f7ec773bab6b651a",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H1.R1.H1",
+      "parent": "Erdos30.erdos_30.R3.H1",
+      "points": 26,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    2 * (Erdos30.h (m ^ 2) : ℝ) ≤ Erdos30.h ((2 * m) ^ 2)",
+      "path": "reductions/Erdos30.erdos_30.R3.H1.R1.lean",
+      "line": 10,
+      "blob": "2d7f393e641b44735b8258a93aaa66902ffc1d67",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H1.R1.H2",
+      "parent": "Erdos30.erdos_30.R3.H1",
+      "points": 26,
+      "definition": "(∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    2 * (Erdos30.h (m ^ 2) : ℝ) ≤ Erdos30.h ((2 * m) ^ 2)) →\n  ∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    2 * (Erdos30.h (m ^ 2) : ℝ) ≤ Erdos30.h ((2 * m) ^ 2) + (m : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R3.H1.R1.lean",
+      "line": 14,
+      "blob": "2d7f393e641b44735b8258a93aaa66902ffc1d67",
+      "proof_blob": "20d5d6c075971f2fea90785faa22c34f7238d277"
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H1.R2.H1",
+      "parent": "Erdos30.erdos_30.R3.H1",
+      "points": null,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    (Erdos30.h (m ^ 2) : ℝ) ≤ (m : ℝ) + (m : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R3.H1.R2.lean",
+      "line": 31,
+      "blob": "00cf41cff544af6db984364bfc5cf8c556a45fd1",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H1.R2.H2",
+      "parent": "Erdos30.erdos_30.R3.H1",
+      "points": null,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    (2 * m : ℝ) - (m : ℝ) ^ δ ≤ (Erdos30.h ((2 * m) ^ 2) : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R3.H1.R2.lean",
+      "line": 37,
+      "blob": "00cf41cff544af6db984364bfc5cf8c556a45fd1",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H2.R1.H1",
+      "parent": "Erdos30.erdos_30.R3.H2",
+      "points": 26,
+      "definition": "∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ N : ℕ, M ≤ N → ∀ A : Finset ℕ,\n    IsSidon (A : Set ℕ) → A ⊆ Finset.range (N + 1) →\n      ((A + A).card : ℝ) ≤ (N : ℝ) / 2 + (N : ℝ) ^ ((1 : ℝ) / 2 + ε)",
+      "path": "reductions/Erdos30.erdos_30.R3.H2.R1.lean",
+      "line": 36,
+      "blob": "e9f6323a8629f69d22ecb9faec6b5265b0cf74b4",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H2.R1.H2",
+      "parent": "Erdos30.erdos_30.R3.H2",
+      "points": 26,
+      "definition": "∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    ∃ M : ℕ, 0 < M ∧ M ≤ m ^ 2 ∧\n      ∃ S : Finset (ZMod M), IsSidon (S : Set (ZMod M)) ∧\n        (m : ℝ) - (m : ℝ) ^ ε ≤ (S.card : ℝ)",
+      "path": "reductions/Erdos30.erdos_30.R3.H2.R1.lean",
+      "line": 43,
+      "blob": "e9f6323a8629f69d22ecb9faec6b5265b0cf74b4",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H2.R2.H1",
+      "parent": "Erdos30.erdos_30.R3.H2",
+      "points": 26,
+      "definition": "let width := fun marks : ℕ => sInf {size : ℕ | marks ≤ Erdos30.h size}\n  ∀ exponent : ℝ, 0 < exponent → exponent ≤ 1 / 2 → ∃ cutoff : ℕ, ∀ marks ≥ cutoff,\n    4 * (width marks : ℝ) ≤ width (2 * marks) + (marks : ℝ) ^ (1 + exponent)",
+      "path": "reductions/Erdos30.erdos_30.R3.H2.R2.lean",
+      "line": 24,
+      "blob": "50c95b9cc241be9a9d160c1ea94ed6d0b6245c8e",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H2.R2.H2",
+      "parent": "Erdos30.erdos_30.R3.H2",
+      "points": 26,
+      "definition": "let width := fun marks : ℕ => sInf {size : ℕ | marks ≤ Erdos30.h size}\n  ∀ exponent : ℝ, 0 < exponent → exponent ≤ 1 / 2 → ∃ cutoff : ℕ, ∀ marks ≥ cutoff,\n    (width marks : ℝ) + (marks : ℝ) ^ (1 + exponent) ≤\n      width (marks + ⌈(marks : ℝ) ^ exponent⌉₊)",
+      "path": "reductions/Erdos30.erdos_30.R3.H2.R2.lean",
+      "line": 29,
+      "blob": "50c95b9cc241be9a9d160c1ea94ed6d0b6245c8e",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H1",
+      "parent": "Erdos30.erdos_30",
+      "points": 52,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    2 * (Erdos30.h (m ^ 2) : ℝ) ≤ Erdos30.h ((2 * m) ^ 2) + (m : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R3.lean",
+      "line": 32,
+      "blob": "527027c56b65e8a934c968e9a5db5846ef609e62",
+      "proof_blob": null
+    },
+    {
+      "id": "Erdos30.erdos_30.R3.H2",
+      "parent": "Erdos30.erdos_30",
+      "points": 52,
+      "definition": "∀ δ : ℝ, 0 < δ → ∃ K : ℕ, ∀ m : ℕ, K ≤ m →\n    (Erdos30.h ((2 * m) ^ 2) : ℝ) ≤ 2 * Erdos30.h (m ^ 2) + (m : ℝ) ^ δ",
+      "path": "reductions/Erdos30.erdos_30.R3.lean",
+      "line": 37,
+      "blob": "527027c56b65e8a934c968e9a5db5846ef609e62",
+      "proof_blob": null
+    }
+  ]
+}
