@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261205t0435z",
+  "run_id": "w39-recovery-20261205t0653z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-05T04:40:00Z",
+  "updated_at": "2026-12-05T06:57:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 2,
-  "operations_claim_commit": "a8eb72d64b2efc396357013708890522bc7cfd45",
+  "operations_generation": 3,
+  "operations_claim_commit": "f481369cbc7a18ef5536ba2d3c455886f3652011",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Reconcile the degree-one divergence compilation, then use genuinely new finite-height obstruction or algebraic method; never repeat completed searches. Root remains open.",
+  "next_action": "Read fresh pinned degree-one checker, repair any actual failures. Continue genuinely new finite-height obstruction or proof work, respecting completed search ranges; root open.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -218,12 +218,12 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "a8eb72d64b2efc396357013708890522bc7cfd45",
-    "registry_blob": "589a0e5b0ee1f9fb15a0042224479fb0d7040897",
-    "revision": 1559,
-    "generation": 2,
+    "commit": "f481369cbc7a18ef5536ba2d3c455886f3652011",
+    "registry_blob": "108174fa3a2586012989a0e797ac7b53d6d18983",
+    "revision": 1717,
+    "generation": 3,
     "phase": "work",
-    "lease_expires_at": "2026-12-05T06:08:44.980690Z"
+    "lease_expires_at": "2026-12-05T08:26:36.193934Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -789,13 +789,17 @@
     "planned_fresh": 5427826
   },
   "degree_one_reciprocal_sum": {
-    "state": "repair submitted; not yet kernel verified",
+    "state": "generation3 parser repair submitted; final divergence not yet kernel verified",
     "tree": "4c5875a819dd7713635bfcc587d31fcd3e3a14b9",
     "source_license": "Apache-2.0 with original license and attribution",
     "failed_job": 145484401357,
     "failed_run": 47460444385,
     "failed_source_blob": "85dc266ab4a3f3d283f12e87a3072bf95ad0c961",
-    "repair": "Ideal.span_le, pointwise indicator equality, distributivity in finite sum"
+    "repair": "Rename reserved Lean keyword partial in the local finite product inequality; do not change mathematical claim.",
+    "last_failed_run": 47480002687,
+    "last_failed_job": 145548421615,
+    "last_failed_source_blob": "1629be9d506f07626a2e1ef5643e67aa36f2c1dd",
+    "failed_receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/degree-one-47480002687/RECEIPT.json"
   },
   "recovery_generation2": {
     "claim": "a8eb72d64b2efc396357013708890522bc7cfd45",
@@ -806,5 +810,15 @@
     "legacy_head": "30b5e69779699d901ed7caf8d0b0f3497195012e",
     "legacy_blob": "a6171023d892a96a1250c58afbb58a0ea68ddc7f",
     "fresh_plan_verified": true
+  },
+  "recovery_generation3": {
+    "claim": "f481369cbc7a18ef5536ba2d3c455886f3652011",
+    "planner_run": 47491195106,
+    "planner_job": 145584908808,
+    "planner_blob": "64238cfd456f6017c3e78dbf0747b44ac0cb435d",
+    "expected_head": "6734297ca3092ee68fb427e6a21708830e47321f",
+    "expected_blob": "1c4151c899196920757c409c71b582dd34643b9f",
+    "legacy_head": "d4342ad829e1a15805934eddd60f30c19fc406ce",
+    "proposal_blob": "108174fa3a2586012989a0e797ac7b53d6d18983"
   }
 }

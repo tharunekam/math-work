@@ -335,3 +335,6 @@ At a fixed-height plateau above 3.11 quadrillion, four different CRT selection o
 
 
 Submitted the number-field analytic bridge to the presumed finite-prefix argument. The final Lean statement asserts divergence of the reciprocal sum over distinct rational primes with a degree-one prime ideal in an arbitrary number field. The source combines the pinned Dedekind pole, checked local bounds, and an attributed Apache-licensed port of the formal prime-ideal Euler product. Await the compiler verdict before treating the final statement as formal evidence.
+
+
+Generation 3 recovery acquired through the unchanged planner (run 47491195106, job 145584908808) with exact CAS at f481369cbc7a18ef5536ba2d3c455886f3652011. The previous degree-one compile succeeded in EulerProduct, DedekindLocal and DegreeOneTransport but failed in DegreeOneBounds. Rename the reserved parser token `partial` to `hpartial`, preserving all mathematical statements. Retain the previous raw failed job log and artifact identity; the new run is a proposed repair, not a verified theorem. The unrestricted root remains open.

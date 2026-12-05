@@ -43,7 +43,7 @@ theorem euler_products_bounded
       _ ≤ 1 + 2*u I := (div_le_iff₀ hx).mpr (by
         nlinarith [mul_nonneg (hu I) (show 0 ≤ 1-2*u I by linarith)])
       _ ≤ _ := by linarith [Real.add_one_le_exp (2*u I)]
-  have partial (T : Finset (PrimeIdeal K)) : ‖∏ I ∈ T, term I‖ ≤ Real.exp B := by
+  have hpartial (T : Finset (PrimeIdeal K)) : ‖∏ I ∈ T, term I‖ ≤ Real.exp B := by
     have pf : ‖∏ I ∈ T, term I‖ ≤ Real.exp (∑ I ∈ T, 2*u I) := by
       induction T using Finset.induction_on with
       | empty => simp
@@ -55,7 +55,7 @@ theorem euler_products_bounded
   change ‖∏' I, term I‖ ≤ Real.exp B
   by_cases hprod : Multipliable term
   · apply le_of_tendsto (continuous_norm.continuousAt.tendsto.comp hprod.hasProd)
-    exact Eventually.of_forall partial
+    exact Eventually.of_forall hpartial
   · rw [tprod_eq_one_of_not_multipliable hprod, norm_one]
     exact Real.one_le_exp (tsum_nonneg fun I => mul_nonneg (by norm_num) (hu I))
 
