@@ -27,3 +27,25 @@ Once the former is at most the latter, *all* tails beginning with gap j or great
 Multiplying by λ^38 already gives a number strictly greater than three. Thus a putative collision in the tail must have every remaining exponent below 38. Enumerating the 27 values v₁₁,…,v₃₇ with exact integer exponentiation and division yields all 3,654 unordered triple sums distinct. This also excludes equal sums with fewer residual terms on either side by padding with the same v₁₁. The counterexample and both parts of the finite verification are reproducible with `node verify_three_halves_power_tail.mjs`.
 
 This is an explicit infinite nonintegral-slope orbit in the class of B₃ sets. Its logarithmic counting growth does not attain the cubic-density endpoint asked about in Erdős 41.
+
+## Pinned Lean proof
+
+The sharp tail classification is formalized as
+`Erdos41.ThreeHalvesTail.b3_iff`. For every natural number `m`, the set of
+all `3^n / 2^n` with `m ≤ n` has unique unordered three-term sums exactly
+when `11 ≤ m`. Here division is natural-number floor division. The theorem
+`Erdos41.ThreeHalvesTail.unbounded` gives values above every prescribed
+bound for every tail. The separate theorem `Erdos41.ThreeHalvesGrowth.escapes`
+finds an index past every prescribed start where `C*(n+1)^3 < 3^n/2^n`.
+
+Replay the 18-module tail theorem from a fresh temporary directory with
+
+```sh
+bash power-kernel/check_three_halves.sh /absolute/path/to/lean
+```
+
+Run the command from this problem directory with Lean 4.33.1 at commit
+`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. The script prints the source
+SHA-256 and compiler command for every module. The signed-separation table
+is checked recursively by the kernel; the finite triple-sum check uses a
+sparse lookup table whose entries are verified against the actual sums.
