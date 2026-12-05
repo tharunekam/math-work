@@ -1,10 +1,11 @@
-name: MO316208 scoped one-shot guarded successor
+name: MO316208 scoped one-shot checked-artifact handoff
 on:
   push:
     branches: ['research/agent-claims-host-mo316208-auto-20261205t0350z']
     paths: ['.github/workflows/mo316208-auto-20261205t0350z.yml']
 permissions:
   contents: write
+  actions: read
 jobs:
   bounded:
     runs-on: ubuntu-latest
@@ -16,7 +17,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, json, urllib.request, base64, hashlib
-          path="cleanup/mo316208-upper-cap-support-998114cb/successor-host-20261205t0350z.py"
+          path="cleanup/mo316208-upper-cap-support-998114cb/successor-host-20261205t0354z-archive.py"
           url="https://api.github.com/repos/tharunekam/math-work/contents/"+path+"?ref="+os.environ["GITHUB_SHA"]
           req=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_AUTH_TOKEN"],"Accept":"application/vnd.github+json"})
           with urllib.request.urlopen(req,timeout=25) as r: obj=json.load(r)
@@ -25,11 +26,7 @@ jobs:
           open("runner.py","wb").write(raw)
           print("RUNNER_SHA256="+hashlib.sha256(raw).hexdigest())
           PY
-      - name: Validate local execution dependencies before acquiring ownership
-        run: |
-          python3 -m venv .venv
-          .venv/bin/pip install 'ortools==9.15.6755' 'numpy==2.3.5' 'scipy==1.17.0'
-      - name: Exact planner and bounded candidate construction
+      - name: Verify and archive exact checked research artifact under fresh fence
         env:
           GH_AUTH_TOKEN: ${{ github.token }}
-        run: .venv/bin/python runner.py
+        run: python3 runner.py
