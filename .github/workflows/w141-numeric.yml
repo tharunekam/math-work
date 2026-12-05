@@ -1,14 +1,21 @@
-name: Isolate W141 finite row kernel reductions
+name: Check every W141 representative and compare bounded binary lookup
 on:
   push:
     branches: [research/math-fleet/w141]
     paths:
       - '.github/workflows/w141-numeric.yml'
       - 'research/math-fleet/workers/w141/cert/numeric_probes.py'
+      - 'research/math-fleet/workers/w141/cert/binary_lookup.py'
 permissions:
   contents: read
 jobs:
   numeric:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [separate, binary]
+    env:
+      VARIANT: ${{ matrix.variant }}
     runs-on: ubuntu-slim
     timeout-minutes: 14
     steps:
@@ -38,7 +45,13 @@ jobs:
           elan toolchain install leanprover/lean4:v4.33.1
           worker=evidence/research/math-fleet/workers/w141
           sha256sum "$worker"/subgraph/proofs/*.lean
-          python3 "$worker/cert/numeric_probes.py" "$worker"/subgraph/proofs/*.lean mathlib
+          sources=("$worker"/subgraph/proofs/*.lean)
+          if [ "$VARIANT" = binary ]; then
+            python3 "$worker/cert/binary_lookup.py" "${sources[0]}" --render binary.lean
+            sources=(binary.lean)
+          fi
+          sha256sum "${sources[0]}"
+          python3 "$worker/cert/numeric_probes.py" "${sources[0]}" mathlib
           cd mathlib
           lean --version
           lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Range Mathlib.Data.Finset.SDiff Mathlib.Data.List.Chain Mathlib.Tactic.FinCases > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
@@ -49,13 +62,22 @@ jobs:
           cd mathlib
           mkdir -p .lake/build/lib/lean
           timeout -k 5 80 lake env lean -j1 -o .lake/build/lib/lean/W141Numeric.olean W141Numeric.lean
-          rc=0
-          for f in check*.lean; do
-            case "$f" in check09*) limit=360 ;; check07*|check08*) limit=75 ;; *) limit=35 ;; esac
-            status=0
-            timeout -k 4 "$limit" lake env lean -j1 "$f" > ../trace.txt 2>&1 || status=$?
-            printf 'W141_NUMERIC_RESULT %s %s\n' "$f" "$status"
-            head -c 7000 ../trace.txt
-            if [ "$status" != 0 ]; then rc=1; fi
-          done
-          exit "$rc"
+          if [ "$VARIANT" = binary ]; then
+            for f in check08_largest_row.lean check09_all_rows.lean; do
+              status=0
+              timeout -k 5 420 lake env lean -j1 "$f" || status=$?
+              printf 'W141_BINARY_RESULT %s %s\n' "$f" "$status"
+              if [ "$status" != 0 ]; then exit "$status"; fi
+            done
+          else
+            rc=0
+            for f in W141Row*.lean; do
+              module=${f%.lean}
+              status=0
+              timeout -k 5 100 lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$f" || status=$?
+              printf 'W141_ROW_RESULT %s %s\n' "$module" "$status"
+              if [ "$status" != 0 ]; then rc=1; fi
+            done
+            if [ "$rc" != 0 ]; then exit "$rc"; fi
+            lake env lean -j1 W141Split.lean
+          fi

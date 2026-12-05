@@ -8,6 +8,8 @@ Let $t(v)$ be the number of triangles through $v$. The twelve walks of length tw
 
 At orders 13 and 14 this count forces $t(v)=2$ at every vertex. Every edge then lies in exactly one triangle. The triangles partition the edges, so three divides the edge count $2|V(G)|$. Neither 13 nor 14 is divisible by three.
 
-At any order up to 20, the presence of a vertex in no triangle is impossible by the radius-two argument in [A triangle-free vertex forces order at least 21](triangle_free_root.md). If every vertex belongs to a triangle, partition vertices by whether they lie in one triangle or two. The case where every vertex lies in two is excluded by the lower bound of 69 proved in [Four-regular graphs whose edges all lie in triangles](all_edges_in_triangles.md). For the remaining cases, the intersection graph of the triangles has girth at least nine. The restrictions on edges outside triangles contradict the possible orders, sizes and component diameters in [The 15-, 16-, and 17-vertex cases](triangle_path_orders.md) and [The triangle-covered case in orders 18, 19 and 20](triangle_path_large_orders.md).
+At any order up to 20, a vertex in no triangle is impossible by the [radius-two argument](triangle_free_root.md). If every vertex belongs to a triangle, the [triangle intersection graph argument](triangle_covered_bound.md) rules out all orders up to 20 at once. Its component count uses the fact that each triangle sends at most one edge to a given small component. When all edges already belong to triangles, the [cubic line graph argument](all_edges_in_triangles.md) gives the stronger lower bound of 69.
+
+The triangle-case counts can also be checked separately for [orders 15 through 17](triangle_path_orders.md) and [orders 18 through 20](triangle_path_large_orders.md).
 
 These arguments prove the stated bounded step mathematically. The separate reflected Lean proof and the stock checker receipts record progress toward formal acceptance.

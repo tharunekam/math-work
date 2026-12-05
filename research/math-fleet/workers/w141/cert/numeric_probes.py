@@ -22,8 +22,11 @@ def main():
                 'stateKey','QuotientRow','QuotientRow.blocks','relabelNames','copyOK','actionOK','quotientOK']
     row_names = [k for k in declarations if re.fullmatch(r'cardRow\d+', k)]
     assert row_names == [f'cardRow{i}' for i in range(len(row_names))]
+    if 'sortedAction' in declarations:
+        required.insert(required.index('actionOK'), 'sortedAction')
     required += row_names + ['representatives','representative']
-    types = [literal_eval('('+re.search(r'⟨([^\n]*)⟩',declarations[n])[1]+')') for n in row_names]
+    types = [literal_eval('('+re.search(r'⟨([^\n]*)⟩',declarations[n])[1].replace('#[','[')+')')
+             for n in row_names]
     out = args.output
     out.mkdir(exist_ok=True,parents=True)
     intro = ('import Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Finset.Range\n'
@@ -70,6 +73,20 @@ def main():
                   '  fin_cases i', *[f'  · exact checked{i}' for i in range(len(row_names))],
                   '', '#print axioms allNumericRows', ''])
     (out/'check09_all_rows.lean').write_text(chr(10).join(group))
+    # Each proof has its own elaboration process; the final theorem imports all
+    # the resulting constants and covers exactly the same finite index type.
+    for i in range(len(row_names)):
+        module = f'W141Row{i:02d}'
+        (out/(module+'.lean')).write_text(
+            'import W141Numeric\nopen W141Probe\nset_option maxRecDepth 100000 in\n'
+            'set_option maxHeartbeats 0 in\n'
+            f'theorem {module}.verified : quotientOK rowRef {i} = true := by decide +kernel\n')
+    combined = [f'import W141Row{i:02d}' for i in range(len(row_names))]
+    combined += ['import Mathlib.Tactic.FinCases', 'open W141Probe',
+                 f'theorem allSplitRows (i : Fin {len(row_names)}) : quotientOK rowRef i = true := by',
+                 '  fin_cases i', *[f'  · exact W141Row{i:02d}.verified' for i in range(len(row_names))],
+                 '#print axioms allSplitRows', '']
+    (out/'W141Split.lean').write_text('\n'.join(combined))
     print(f'{len(row_names)} literal rows, {count} targeted checks and one full-database theorem')
 
 

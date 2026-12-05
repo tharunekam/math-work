@@ -28,13 +28,15 @@ def render(canonical, helpers, project):
     print('Canonical reduction SHA-256:', sha256(canonical.read_bytes()).hexdigest())
     print('Canonical ring and square theorem text SHA-256:', sha256(piece.encode()).hexdigest())
     for name, namespace, thm in [('TriangleDetour','Erdos64C8.TrianglePath','two_routes'),
-                                 ('LeafPaths','W141.LeafPaths','exterior_path_closes')]:
+                                 ('LeafPaths','W141.LeafPaths','exterior_path_closes'),
+                                 ('TriangleForestSizes','Erdos64C8','triangle_forest_excluded')]:
         path = helpers/(name + '.lean')
         contents = path.read_text()
         lines = contents.splitlines(keepends=True)
         while lines and (lines[0].startswith('import ') or not lines[0].strip()):
             lines.pop(0)
-        assert 'import ' + MODULE in contents.splitlines()
+        if name != 'TriangleForestSizes':
+            assert 'import ' + MODULE in contents.splitlines()
         (project/(name+'.lean')).write_text('import W141CanonicalRing\n\n' + ''.join(lines) +
                                             '\n#print axioms '+namespace+'.'+thm+'\n')
         print(name, sha256(path.read_bytes()).hexdigest())
