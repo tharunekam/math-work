@@ -14,3 +14,28 @@ const answer=enumerate(parity,5,[],850,500000);
 const open=answer.unresolved.filter(([s,kind])=>s.split(",").length<5 || kind!=="late escape");
 if(open.length) throw Error("Unfinished branches: "+JSON.stringify(open));
 console.log(JSON.stringify({states:answer.visited,negativeLate:answer.unresolved.length,largePrimes:answer.uncertified,counts:answer.found.reduce((a,s)=>(a[s.length]=(a[s.length]||0)+1,a),{})}));
+
+if (process.argv.includes("--compare")) {
+  const {readFileSync} = await import("node:fs");
+  const {default: assert} = await import("node:assert/strict");
+  const read = file => readFileSync(new URL(file, import.meta.url), "utf8");
+  const json = name => JSON.parse(read(name));
+  const key = s => s.map(([p,r]) => String(p) + ":" + String(r)).join(",");
+  const parityName = parity ? "odd" : "even";
+  const expected = json("four-all-" + parityName + ".json").classes.map(row => key(row.classes));
+  if (parity) {
+    for (let i=1; i<=9; i++) {
+      const lines=read("five-prime-odd-systems-"+i+".tsv").trim().split("\n");
+      expected.push(...lines.map(row=>row.split("\t").join(",")));
+    }
+  } else {
+    for (let i=1; i<=5; i++) {
+      const rows=json("five-prime-even-0"+i+".json");
+      expected.push(...rows.map(row => key(row.classes)));
+    }
+  }
+  const roots=new Set(json("five-large-mixed-certificates.json").map(node => node.n));
+  for (const n of answer.uncertified) assert(roots.has(n), "Uncertified primality "+n);
+  assert.deepEqual(answer.found.map(key).sort(), expected.sort());
+  console.log("Exact search recovered every one of the "+expected.length+" archived "+parityName+" systems.");
+}
