@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w248]
     paths:
       - 'research/math-fleet/workers/w248/structure/finite-certificates/*.lean'
+      - 'research/math-fleet/workers/w248/structure/inward-matchings/*.lean'
       - '.github/workflows/w248-finite-distance.yml'
 permissions:
   contents: read
@@ -20,7 +21,10 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           path: evidence
-          sparse-checkout: research/math-fleet/workers/w248/structure/finite-certificates
+          sparse-checkout: |
+            research/math-fleet/workers/w248/structure/finite-certificates
+            research/math-fleet/workers/w248/structure/inward-matchings
+            research/math-fleet/workers/w248/structure/odd-parity-cover
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -64,6 +68,8 @@ jobs:
           out="$PWD/receipts/build"
           logs="$PWD/receipts"
           cp evidence/research/math-fleet/workers/w248/structure/finite-certificates/*.lean "$src/"
+          cp evidence/research/math-fleet/workers/w248/structure/inward-matchings/*.lean "$src/"
+          cp evidence/research/math-fleet/workers/w248/structure/odd-parity-cover/VerticalCost.lean "$src/"
           export LEAN_PATH="$out:$(cd formal && lake env printenv LEAN_PATH)"
           sha256sum "$src"/OMAStatements/*.lean "$src"/*.lean | tee "$logs/sources.sha256"
           lean -R "$src" -o "$out/OMAStatements/S_mo_515077.olean" "$src/OMAStatements/S_mo_515077.lean" 2>&1 | tee "$logs/statement.log"
@@ -88,6 +94,11 @@ jobs:
             if test -f "$out/MatrixCoordinates.olean"; then
               compile_module SmallLevels || result=1
             fi
+          fi
+          if compile_module VerticalCost && compile_module MeetInMiddle && compile_module HallNine; then
+            compile_module RegisteredHallNine || result=1
+          else
+            result=1
           fi
           sha256sum "$out"/OMAStatements/*.olean "$out"/*.olean | tee "$logs/objects.sha256"
           exit "$result"
