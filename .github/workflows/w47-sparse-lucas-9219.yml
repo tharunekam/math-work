@@ -1,0 +1,44 @@
+name: Replay 9219 large Fibonacci representations and prime certificates
+on:
+  push:
+    branches: [verification/w47-sparse-lucas-9219]
+    paths: ['.github/workflows/w47-sparse-lucas-9219.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 61dc351cc0e43c5ef7e2417091e71324be373d97
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/sparse-progressions
+      - name: Verify recursive prime certificates and repeat direct trial division
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 61dc351cc0e43c5ef7e2417091e71324be373d97
+          mkdir results
+          git rev-parse HEAD > results/source-commit
+          node --version > results/node-version
+          cd 'research/math-fleet/workers/w47/runs/a154258/sparse-progressions'
+          sha256sum *.json *.mjs > "$GITHUB_WORKSPACE/results/source-sha256"
+          node verify.mjs | tee "$GITHUB_WORKSPACE/results/prime-and-witness-replay.json"
+          node search.mjs | tee "$GITHUB_WORKSPACE/results/search-and-trial-replay.jsonl"
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          const read = (f) => fs.readFileSync(f, 'utf8');
+          const b = JSON.parse(read('result.json'));
+          const v = JSON.parse(read(process.env.GITHUB_WORKSPACE+'/results/prime-and-witness-replay.json'));
+          if (v.verified !== b.certified_inputs || v.prime_nodes !== b.certificate_nodes) throw Error('prime count mismatch');
+          const rows = read(process.env.GITHUB_WORKSPACE+'/results/search-and-trial-replay.jsonl').trim().split('\n').map(JSON.parse);
+          if (JSON.stringify(rows.map(x=>x.summary)) !== JSON.stringify(b.groups)) throw Error('search mismatch');
+          if (JSON.stringify(rows.flatMap(x=>x.recheck)) !== JSON.stringify(b.all_minimizers_and_anchors_direct_trial_division)) throw Error('direct trial division mismatch');
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sparse-prime-and-witness-replay
+          path: results/
