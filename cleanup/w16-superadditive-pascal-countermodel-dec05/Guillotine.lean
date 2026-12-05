@@ -22,6 +22,7 @@ theorem monotone_first {W : ℕ → ℕ → ℕ} (h : SeparatelySuperadditive W)
   intro a x hax
   have hs := h.1 a (x - a) y
   rw [show a + (x - a) = x by omega] at hs
+  change W a y ≤ W x y
   omega
 
 theorem monotone_second {W : ℕ → ℕ → ℕ} (h : SeparatelySuperadditive W)
@@ -53,7 +54,8 @@ theorem pascal_of_optimalCut {V W : ℕ → ℕ → ℕ}
       · have h0 := ih a y (by omega) ha hy
         have h1 := hs.1 (a - 1) b y
         rw [show a - 1 + b = x - 1 by omega] at h1
-        have h2 := monotone_first hs (y - 1) (show a ≤ x by omega)
+        have h2 : W a (y - 1) ≤ W x (y - 1) :=
+          monotone_first hs (y - 1) (show a ≤ x by omega)
         omega
       · have h0 := ih x a (by omega) hx ha
         have h1 := hs.2 x (a - 1) b
