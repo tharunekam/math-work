@@ -19,9 +19,9 @@ theorem add (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n h) :
  intro j hj
  rw [coeff_add] at hj ⊢
  by_cases hgj : g.coeff j = 0
- · rw [hgj,zero_add] at hj ⊢; exact hh j hj
+ ·rw [hgj,zero_add] at hj ⊢; exact hh j hj
  by_cases hhj : h.coeff j = 0
- · rw [hhj,add_zero] at hj ⊢; exact hg j hj
+ ·rw [hhj,add_zero] at hj ⊢; exact hg j hj
  have := natDegree_add_le (g.coeff j) (h.coeff j)
  have h1 := hg j hgj
  have h2 := hh j hhj
@@ -38,8 +38,8 @@ theorem C_mul_X_pow {a : R[X]} {j : ℕ} (ha : a.natDegree + w * j ≤ n) :
  intro j' hj'
  rw [coeff_C_mul_X_pow] at hj' ⊢
  split_ifs at hj' ⊢ with h
- · subst h; exact ha
- · exact absurd rfl hj'
+ ·subst h; exact ha
+ ·exact absurd rfl hj'
 theorem C {a : R[X]} (ha : a.natDegree ≤ n) : WeightedDegreeLE w n (C a : R[X][Y]) := by
  simpa using C_mul_X_pow (w := w) (j := 0) (a := a) (by simpa using ha)
 theorem smul (hg : WeightedDegreeLE w n g) (c : R) : WeightedDegreeLE w n (c • g) := by
@@ -73,7 +73,7 @@ theorem mul (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n' h) :
  refine (Nat.add_le_add_right (natDegree_sum_le_of_forall_le _ _ (n := n + n' - w * j)
   fun x hx => ?_) _).trans (by omega)
  by_cases hne : g.coeff x.1 * h.coeff x.2 = 0
- · simp [hne]
+ ·simp [hne]
  have := key x hx hne
  omega
 theorem one : WeightedDegreeLE w n (1 : R[X][Y]) := by
@@ -94,18 +94,18 @@ theorem derivative (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w n (derivat
  omega
 theorem coeff_natDegree_le (hg : WeightedDegreeLE w n g) (j : ℕ) : (g.coeff j).natDegree ≤ n := by
  by_cases hj : g.coeff j = 0
- · simp [hj]
- · exact (Nat.le_add_right _ _).trans (hg j hj)
+ ·simp [hj]
+ ·exact (Nat.le_add_right _ _).trans (hg j hj)
 theorem modByMonic {Ψ : R[X][Y]} (hΨ : Ψ.Monic) (hΨw : WeightedDegreeLE w (w * Ψ.natDegree) Ψ)
   (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w n (g %ₘ Ψ) := by
  rcases subsingleton_or_nontrivial R with hR | hR
- · intro j hj; exact absurd (Subsingleton.elim _ _) hj
+ ·intro j hj; exact absurd (Subsingleton.elim _ _) hj
  by_cases hΨ0 : Ψ.natDegree = 0
- · rw [eq_one_of_monic_natDegree_zero hΨ hΨ0,modByMonic_one]; exact zero
+ ·rw [eq_one_of_monic_natDegree_zero hΨ hΨ0,modByMonic_one]; exact zero
  induction hd : g.natDegree using Nat.strong_induction_on generalizing g with
  | _ d ih =>
  by_cases hlt : g.natDegree < Ψ.natDegree
- · rwa [(modByMonic_eq_self_iff hΨ).mpr ((degree_le_natDegree).trans_lt
+ ·rwa [(modByMonic_eq_self_iff hΨ).mpr ((degree_le_natDegree).trans_lt
    (by rwa [degree_eq_natDegree hΨ.ne_zero,Nat.cast_lt]))]
  push Not at hlt
  have hg0 : g ≠ 0 := by rintro rfl; simp at hlt; omega
@@ -129,7 +129,7 @@ theorem modByMonic {Ψ : R[X][Y]} (hΨ : Ψ.Monic) (hΨw : WeightedDegreeLE w (w
  have hdvd : Ψ ∣ g - (g - t) := ⟨Polynomial.C g.leadingCoeff * X ^ a,by simp only [t]; ring⟩
  rw [modByMonic_eq_of_dvd_sub hΨ hdvd]
  by_cases hz : g - t = 0
- · rw [hz,zero_modByMonic]; exact zero
+ ·rw [hz,zero_modByMonic]; exact zero
  have ht0 : t ≠ 0 := fun h => hlc (by rw [← htlc,h,leadingCoeff_zero])
  have hdeg : (g - t).natDegree < g.natDegree := by
   refine (natDegree_lt_iff_degree_lt hz).mpr ?_
@@ -143,8 +143,8 @@ theorem coeff_coeff_monomialXY (ij : ℕ × ℕ) (i j : ℕ) :
  obtain ⟨i',j'⟩ := ij
  simp only [monomialXY,coeff_C_mul_X_pow,Prod.mk.injEq]
  by_cases hj : j = j'
- · subst hj; simp [coeff_X_pow,eq_comm]
- · simp [hj,Ne.symm hj]
+ ·subst hj; simp [coeff_X_pow,eq_comm]
+ ·simp [hj,Ne.symm hj]
 theorem WeightedDegreeLE.monomialXY {w n : ℕ} {ij : ℕ × ℕ} (h : ij.1 + w * ij.2 ≤ n) :
   WeightedDegreeLE w n (monomialXY ij : R[X][Y]) :=
  WeightedDegreeLE.C_mul_X_pow ((Nat.add_le_add_right (natDegree_X_pow_le _) _).trans h)
@@ -243,39 +243,39 @@ theorem card_le_of_evalEval_eq_zero_of_not_dvd [DecidableEq K] {f g : K[X][Y]}
   (T : Finset (K × K)) (hT : ∀ P ∈ T,f.evalEval P.1 P.2 = 0 ∧ g.evalEval P.1 P.2 = 0) :
   T.card ≤ 2 * D ^ 3 := by
  by_cases h0 : f.natDegree = 0
- · obtain ⟨p,rfl⟩ : ∃ p,f = C p := ⟨_,eq_C_of_natDegree_eq_zero h0⟩
+ ·obtain ⟨p,rfl⟩ : ∃ p,f = C p := ⟨_,eq_C_of_natDegree_eq_zero h0⟩
   have hp0 : p ≠ 0 := C_ne_zero.mp hf.ne_zero
   refine (card_le_card_mul_of_fibres p.roots.toFinset T (fun a => g.map (evalRingHom a))
    (D := D) (fun P hP => ?_) (fun a _ => natDegree_map_le.trans hgn)).trans ?_
-  · have h1 : p.eval P.1 = 0 := by simpa [evalEval_C] using (hT P hP).1
+  ·have h1 : p.eval P.1 = 0 := by simpa [evalEval_C] using (hT P hP).1
    refine ⟨Multiset.mem_toFinset.mpr ((mem_roots hp0).mpr h1),
     (map_evalRingHom_ne_zero_or hf hfg P.1).resolve_left (not_not.mpr (by simp [h1])),?_⟩
    simpa [IsRoot,map_evalRingHom_eval] using (hT P hP).2
-  · have hp : p.natDegree ≤ D := by simpa using hfD 0
+  ·have hp : p.natDegree ≤ D := by simpa using hfD 0
    calc p.roots.toFinset.card * D ≤ D * D :=
       Nat.mul_le_mul_right _ (card_roots_toFinset_le _ hp)
     _ ≤ 2 * D ^ 3 := by
       rcases Nat.eq_zero_or_pos D with rfl | hD
-      · simp
-      · nlinarith [Nat.one_le_pow 1 D hD]
- · have hr := resultant_ne_zero_of_irreducible_of_not_dvd hf h0 hfg
+      ·simp
+      ·nlinarith [Nat.one_le_pow 1 D hD]
+ ·have hr := resultant_ne_zero_of_irreducible_of_not_dvd hf h0 hfg
   obtain ⟨u,v,-,-,huv⟩ :=
    exists_mul_add_mul_eq_C_resultant f g le_rfl le_rfl (Or.inl h0)
   refine (card_le_card_mul_of_fibres (resultant f g).roots.toFinset T
    (fun a => f.map (evalRingHom a)) (D := D) (fun P hP => ?_)
    (fun a _ => natDegree_map_le.trans hfn)).trans ?_
-  · have h1 : (resultant f g).eval P.1 = 0 := by
+  ·have h1 : (resultant f g).eval P.1 = 0 := by
     simpa [evalEval_add,evalEval_mul,evalEval_C,(hT P hP).1,(hT P hP).2] using
      (congrArg (evalEval P.1 P.2) huv).symm
    refine ⟨Multiset.mem_toFinset.mpr ((mem_roots hr).mpr h1),fun hz => ?_,?_⟩
-   · obtain ⟨w,hw⟩ := (map_evalRingHom_eq_zero_iff).mp hz
+   ·obtain ⟨w,hw⟩ := (map_evalRingHom_eq_zero_iff).mp hz
     have hw0 : w ≠ 0 := by rintro rfl; exact hf.ne_zero (by simpa using hw)
     apply h0
     rw [hw,natDegree_mul (C_ne_zero.mpr (X_sub_C_ne_zero _)) hw0,natDegree_C,zero_add]
     exact natDegree_eq_zero_of_isUnit
      ((hf.isUnit_or_isUnit hw).resolve_left (mt isUnit_C.mp (not_isUnit_X_sub_C _)))
-   · simpa [IsRoot,map_evalRingHom_eval] using (hT P hP).1
-  · have hdeg : (resultant f g).natDegree ≤ (D + D) * D :=
+   ·simpa [IsRoot,map_evalRingHom_eval] using (hT P hP).1
+  ·have hdeg : (resultant f g).natDegree ≤ (D + D) * D :=
     (natDegree_resultant_le_add_mul f g _ _ hfD hgD).trans
      (Nat.mul_le_mul_right _ (Nat.add_le_add hfn hgn))
    calc (resultant f g).roots.toFinset.card * D ≤ (D + D) * D * D :=
@@ -308,14 +308,14 @@ theorem coeff_equivMvPolynomial (f : R[X][Y]) (i j : ℕ) :
     simp [equivMvPolynomial,← C_mul_X_pow_eq_monomial,MvPolynomial.monomial_eq,mul_assoc]
    rw [hmon,MvPolynomial.coeff_monomial,coeff_monomial]
    by_cases hn : n = j
-   · subst hn
+   ·subst hn
     rw [if_pos rfl,coeff_monomial]
     by_cases hm : m = i
-    · simp [hm]
-    · rw [if_neg,if_neg hm]
+    ·simp [hm]
+    ·rw [if_neg,if_neg hm]
      intro h
      exact hm (by simpa using congrArg (· 0) h)
-   · rw [if_neg hn,coeff_zero,if_neg]
+   ·rw [if_neg hn,coeff_zero,if_neg]
     intro h
     exact hn (by simpa using congrArg (· 1) h)
 theorem natDegree_coeff_add_le_totalDegree (f : R[X][Y]) (j : ℕ) (hj : f.coeff j ≠ 0) :
@@ -331,8 +331,8 @@ theorem natDegree_coeff_add_le_totalDegree (f : R[X][Y]) (j : ℕ) (hj : f.coeff
 theorem natDegree_le_totalDegree (f : R[X][Y]) :
   f.natDegree ≤ (equivMvPolynomial R f).totalDegree := by
  by_cases hf : f = 0
- · simp [hf]
- · exact (Nat.le_add_left _ _).trans
+ ·simp [hf]
+ ·exact (Nat.le_add_left _ _).trans
    (natDegree_coeff_add_le_totalDegree f _ (leadingCoeff_ne_zero.mpr hf))
 end Polynomial.Bivariate
 namespace MvPolynomial
@@ -356,8 +356,8 @@ theorem dvd_of_forall_pderiv_eq_zero {f : MvPolynomial σ R} (h : ∀ i,pderiv i
  rw [h i,coeff_zero,tsub_add_cancel_of_le hle,Finsupp.tsub_apply,Finsupp.single_eq_same,
   eq_comm,mul_eq_zero] at hc
  rcases hc with hc | hc
- · exact (mem_support_iff.mp hm) hc
- · rw [← Nat.cast_succ,Nat.succ_eq_add_one,Nat.sub_add_cancel hmi,
+ ·exact (mem_support_iff.mp hm) hc
+ ·rw [← Nat.cast_succ,Nat.succ_eq_add_one,Nat.sub_add_cancel hmi,
    CharP.cast_eq_zero_iff R p] at hc
   exact hp hc
 theorem exists_pow_eq_of_forall_pderiv_eq_zero [Fact p.Prime] [PerfectRing R p]
@@ -408,8 +408,8 @@ theorem isHomogeneous_shear (a : R) {f : MvPolynomial (Fin 2) R} {n : ℕ}
   (hf : f.IsHomogeneous n) : (shear a f).IsHomogeneous n := by
  have h := hf.aeval (![X 0 + C a * X 1,X 1] : Fin 2 → MvPolynomial (Fin 2) R) (n := 1) fun i => by
   fin_cases i
-  · simpa using (isHomogeneous_X R 0).add ((isHomogeneous_C _ a).mul (isHomogeneous_X R 1))
-  · simpa using isHomogeneous_X R 1
+  ·simpa using (isHomogeneous_X R 0).add ((isHomogeneous_C _ a).mul (isHomogeneous_X R 1))
+  ·simpa using isHomogeneous_X R 1
  rw [shear_apply]
  simpa [one_mul] using h
 theorem totalDegree_shear_le (a : R) (f : MvPolynomial (Fin 2) R) :
@@ -435,13 +435,13 @@ theorem coeff_single_one_shear (a : R) (f : MvPolynomial (Fin 2) R) (d : ℕ) :
   coeff (Finsupp.single 1 d) (shear a f) = eval ![a,1] (homogeneousComponent d f) := by
  conv_lhs => rw [← sum_homogeneousComponent f]
  rw [map_sum,coeff_sum,Finset.sum_eq_single d]
- · rw [(isHomogeneous_shear a (homogeneousComponent_isHomogeneous d f)).coeff_single_one_eq_eval,
+ ·rw [(isHomogeneous_shear a (homogeneousComponent_isHomogeneous d f)).coeff_single_one_eq_eval,
    eval_shear]
   simp
- · intro i _ hid
+ ·intro i _ hid
   refine (isHomogeneous_shear a (homogeneousComponent_isHomogeneous i f)).coeff_eq_zero ?_
   simpa using Ne.symm hid
- · intro hd'
+ ·intro hd'
   rw [homogeneousComponent_eq_zero d f (by simpa [Nat.lt_succ_iff] using hd'),map_zero,
    coeff_zero]
 end Shear
@@ -480,23 +480,23 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
   exact not_irreducible_pow (Fact.out : p.Prime).ne_one hf
  obtain ⟨a₀,ha₀⟩ : ∃ a₀ : F,∀ a,a ≠ a₀ → C a * pderiv 0 f + pderiv 1 f ≠ 0 := by
   by_cases hex : ∃ a₀ : F,C a₀ * pderiv 0 f + pderiv 1 f = 0
-  · obtain ⟨a₀,h₀⟩ := hex
+  ·obtain ⟨a₀,h₀⟩ := hex
    refine ⟨a₀,fun a ha h => ?_⟩
    have h₁ : C (a - a₀) * pderiv 0 f = 0 := by
     rw [C_sub]; linear_combination h - h₀
    rcases mul_eq_zero.mp h₁ with h₂ | h₂
-   · exact ha (sub_eq_zero.mp (C_eq_zero.mp h₂))
-   · rw [h₂,mul_zero,zero_add] at h₀
+   ·exact ha (sub_eq_zero.mp (C_eq_zero.mp h₂))
+   ·rw [h₂,mul_zero,zero_add] at h₀
     exact hpd.elim (· h₂) (· h₀)
-  · exact ⟨0,fun a _ h => hex ⟨a,h⟩⟩
+  ·exact ⟨0,fun a _ h => hex ⟨a,h⟩⟩
  set d := f.totalDegree with hd
  have hf0 : f ≠ 0 := fun h => hf.ne_zero (by rw [h,map_zero])
  have hd0 : d ≠ 0 := by
   intro h0
   rw [totalDegree_eq_zero_iff_eq_C.mp h0,map_C] at hf
   by_cases hb : φ (coeff 0 f) = 0
-  · exact hf.ne_zero (by rw [hb,map_zero])
-  · exact hf.not_isUnit ((isUnit_iff_ne_zero.mpr hb).map C)
+  ·exact hf.ne_zero (by rw [hb,map_zero])
+  ·exact hf.not_isUnit ((isUnit_iff_ne_zero.mpr hb).map C)
  set H := homogeneousComponent d f
  have hH : H.IsHomogeneous d := homogeneousComponent_isHomogeneous d f
  have hH0 : H ≠ 0 := by
@@ -534,8 +534,8 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
   ext i
   rw [← coeff_equivMvPolynomial g' i d,Polynomial.coeff_C]
   split_ifs with hi
-  · rw [hi,Finsupp.single_zero,zero_add,hEg',coeff_single_one_shear]
-  · by_contra hne
+  ·rw [hi,Finsupp.single_zero,zero_add,hEg',coeff_single_one_shear]
+  ·by_contra hne
    have := (le_totalDegree (mem_support_iff.mpr hne)).trans htd
    rw [Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl),Finsupp.sum_single_index rfl,
     Finsupp.sum_single_index rfl] at this
@@ -559,15 +559,15 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
   rw [hEg,map_mul,eval_C,eval_shear] at this
   simpa using this.symm
  refine ⟨g,?_,by omega,hnat,?_,?_,?_,?_⟩
- · rw [Polynomial.Monic,Polynomial.leadingCoeff,hnat,Polynomial.coeff_C_mul,hlead,
+ ·rw [Polynomial.Monic,Polynomial.leadingCoeff,hnat,Polynomial.coeff_C_mul,hlead,
    ← Polynomial.C_mul,inv_mul_cancel₀ hc,Polynomial.C_1]
- · intro j hj
+ ·intro j hj
   rw [Polynomial.coeff_C_mul] at hj ⊢
   rw [Polynomial.natDegree_C_mul (inv_ne_zero hc),hnat,one_mul]
   exact hcoeff j (right_ne_zero_of_mul hj)
- · rw [Polynomial.derivative_C_mul]
+ ·rw [Polynomial.derivative_C_mul]
   exact mul_ne_zero (Polynomial.C_ne_zero.mpr hu) hder'
- · have hmap : equivMvPolynomial (AlgebraicClosure F) (g.map (mapRingHom φ)) =
+ ·have hmap : equivMvPolynomial (AlgebraicClosure F) (g.map (mapRingHom φ)) =
     C (φ c⁻¹) * shear (φ a) (map φ f) := by
    rw [equivMvPolynomial_map,hEg,map_mul,map_C,map_shear]
   rw [← (equivMvPolynomial (AlgebraicClosure F)).symm_apply_apply (g.map (mapRingHom φ)),hmap,
@@ -575,7 +575,7 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
     ((isUnit_iff_ne_zero.mpr ((map_ne_zero φ).mpr (inv_ne_zero hc))).map C),
    MulEquiv.irreducible_iff]
   exact hf
- · have hinj : Function.Injective fun P : F × F => ![P.1 + a * P.2,P.2] := by
+ ·have hinj : Function.Injective fun P : F × F => ![P.1 + a * P.2,P.2] := by
    intro P Q h
    have h0 := congrFun h 0
    have h1 := congrFun h 1
@@ -587,9 +587,9 @@ theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
    simp only [Set.mem_setOf_eq,Set.mem_image,hev,mul_eq_zero,inv_eq_zero,hc,false_or]
    have hp : ![p 0,p 1] = p := by ext i; fin_cases i <;> rfl
    constructor
-   · intro h
+   ·intro h
     exact ⟨(p 0 - a * p 1,p 1),by simpa [hp] using h,by simpa using hp⟩
-   · rintro ⟨P,hP,rfl⟩
+   ·rintro ⟨P,hP,rfl⟩
     exact hP
   rw [hset,Set.ncard_image_of_injective _ hinj]
 end MvPolynomial
@@ -616,13 +616,13 @@ theorem prod_erase_mul_left {M : Type*} [CommMonoid M] (e π : Equiv.Perm (Fin m
   (F : Equiv.Perm (Fin m) → M) :
   ∏ ρ ∈ univ.erase (e * π),F ρ = ∏ ρ ∈ univ.erase π,F (e * ρ) := by
  refine Finset.prod_nbij' (e⁻¹ * ·) (e * ·) ?_ ?_ ?_ ?_ ?_ <;> intro x hx
- · simp only [Finset.mem_erase,Finset.mem_univ,and_true,ne_eq] at hx ⊢
+ ·simp only [Finset.mem_erase,Finset.mem_univ,and_true,ne_eq] at hx ⊢
   exact fun h => hx (by rw [← h]; group)
- · simp only [Finset.mem_erase,Finset.mem_univ,and_true,ne_eq] at hx ⊢
+ ·simp only [Finset.mem_erase,Finset.mem_univ,and_true,ne_eq] at hx ⊢
   exact fun h => hx (mul_left_cancel h)
- · simp
- · simp
- · simp
+ ·simp
+ ·simp
+ ·simp
 def discOff (π : Equiv.Perm (Fin m)) : RootRing m :=
  ∏ ρ ∈ univ.erase π,∏ ρ' ∈ univ.erase ρ,(t m ρ - t m ρ')
 def lagNum (π : Equiv.Perm (Fin m)) : (RootRing m)[X] :=
@@ -743,13 +743,13 @@ theorem Δ_eq_mul_discOff (π : Equiv.Perm (Fin m)) :
 variable (m) in
 theorem eval_R (τ π : Equiv.Perm (Fin m)) : (R m τ).eval (t m π) = Δ m * t m (π * τ) := by
  rw [R_eq,eval_finset_sum,Finset.sum_eq_single π]
- · rw [eval_mul,eval_C,lagNum,eval_prod,Δ_eq_mul_discOff m π]
+ ·rw [eval_mul,eval_C,lagNum,eval_prod,Δ_eq_mul_discOff m π]
   simp only [eval_sub,eval_X,eval_C]
   ring
- · intro ρ _ hρ
+ ·intro ρ _ hρ
   rw [eval_mul,lagNum,eval_prod,Finset.prod_eq_zero (i := π)
    (Finset.mem_erase.mpr ⟨Ne.symm hρ,Finset.mem_univ π⟩) (by simp),mul_zero]
- · intro h; exact absurd (Finset.mem_univ π) h
+ ·intro h; exact absurd (Finset.mem_univ π) h
 def specPoly (f : A[X]) (c : Fin m → A) (P : (RootRing m)[X])
   (hP : ∀ k,(P.coeff k).IsSymmetric) : A[X] :=
  ∑ k ∈ range (m ! + 1),C (MvPolynomial.eval c (κ f (desym m _ (hP k)))) * X ^ k
@@ -792,10 +792,10 @@ theorem galoisResolvent_spec (f : A[X]) (c : Fin m → A) (ψ : A →+* B) (b : 
     ψ (resolventDisc f c) * ∑ i,ψ (c i) * b ((π * τ) i) := by
  have hΔ : ψ (resolventDisc f c) = evalRoot ψ c b (Δ m) := map_eval_κ_desym f ψ b hb c _ _
  refine ⟨?_,?_,fun τ π => ?_⟩
- · rw [galoisResolvent,map_specPoly f ψ b hb c _ _ (natDegree_Φ m).le,Φ,Polynomial.map_prod]
+ ·rw [galoisResolvent,map_specPoly f ψ b hb c _ _ (natDegree_Φ m).le,Φ,Polynomial.map_prod]
   simp [evalRoot_t]
- · rw [hΔ,Δ]; simp [evalRoot_t]
- · rw [resolventPerm,map_specPoly f ψ b hb c _ _ (natDegree_R_le m τ),← evalRoot_t ψ c b π,
+ ·rw [hΔ,Δ]; simp [evalRoot_t]
+ ·rw [resolventPerm,map_specPoly f ψ b hb c _ _ (natDegree_R_le m τ),← evalRoot_t ψ c b π,
    eval_map,eval₂_at_apply,eval_R,map_mul,hΔ,evalRoot_t]
 theorem galoisResolvent_monic (f : A[X]) (c : Fin m → A) : (galoisResolvent f c).Monic := by
  nontriviality A
@@ -831,7 +831,7 @@ theorem natDegree_eval_κ_le {R : Type*} [CommRing R] (f : R[X][X]) (c : Fin m �
   (MvPolynomial.eval (fun i => C (c i)) (κ f P)).natDegree ≤ P.totalDegree * d := by
  rw [κ,MvPolynomial.coe_eval₂Hom,MvPolynomial.eval₂_comp_left]
  refine natDegree_eval₂_le _ (fun r => ?_) _ d (fun j => ?_) P
- · have : (MvPolynomial.eval fun i => C (c i)) (MvPolynomial.map (Int.castRingHom R[X]) r) =
+ ·have : (MvPolynomial.eval fun i => C (c i)) (MvPolynomial.map (Int.castRingHom R[X]) r) =
     C (MvPolynomial.eval₂ (Int.castRingHom R) c r) := by
    rw [MvPolynomial.eval_map,MvPolynomial.hom_eval₂]
    congr 1
@@ -848,8 +848,8 @@ private theorem natDegree_coeff_specPoly_le {R : Type*} [CommRing R] (f : R[X][X
   ((specPoly f (fun i => C (c i)) P hP).coeff k).natDegree ≤ S * d := by
  rw [coeff_specPoly]
  split_ifs with hk
- · exact (natDegree_eval_κ_le f c d hf _).trans (Nat.mul_le_mul_right _ (hS k hk))
- · simp
+ ·exact (natDegree_eval_κ_le f c d hf _).trans (Nat.mul_le_mul_right _ (hS k hk))
+ ·simp
 end GaloisResolvent
 open GaloisResolvent in
 theorem exists_natDegree_resolvent_le (m d : ℕ) : ∃ D : ℕ,∀ (R : Type*) [CommRing R]
@@ -865,25 +865,25 @@ theorem exists_natDegree_resolvent_le (m d : ℕ) : ∃ D : ℕ,∀ (R : Type*) 
   (desym m _ (isSymmetric_coeff_R m τ k)).totalDegree
  refine ⟨m ! + (S₁ + S₂ + S₃) * d,fun R _ f c _ _ hf =>
   ⟨fun k => ?_,?_,fun τ => ⟨?_,fun k => ?_⟩⟩⟩
- · refine (natDegree_coeff_specPoly_le f c d hf _ _ S₁ (fun k hk => ?_) k).trans ?_
-  · exact Finset.single_le_sum (f := fun k => (desym m _ (isSymmetric_coeff_Φ m k)).totalDegree)
+ ·refine (natDegree_coeff_specPoly_le f c d hf _ _ S₁ (fun k hk => ?_) k).trans ?_
+  ·exact Finset.single_le_sum (f := fun k => (desym m _ (isSymmetric_coeff_Φ m k)).totalDegree)
     (fun _ _ => Nat.zero_le _) hk
-  · nlinarith
- · rw [resolventDisc,resolventDiscPoly]
+  ·nlinarith
+ ·rw [resolventDisc,resolventDiscPoly]
   refine (natDegree_eval_κ_le f c d hf _).trans ?_
   nlinarith
- · rw [resolventPerm,specPoly]
+ ·rw [resolventPerm,specPoly]
   refine (natDegree_sum_le_of_forall_le _ _ fun k hk => ?_)
   refine (natDegree_C_mul_X_pow_le _ _).trans ?_
   have := Finset.mem_range.mp hk
   omega
- · refine (natDegree_coeff_specPoly_le f c d hf _ _ S₃ (fun k hk => ?_) k).trans ?_
-  · refine le_trans (Finset.single_le_sum (f := fun k =>
+ ·refine (natDegree_coeff_specPoly_le f c d hf _ _ S₃ (fun k hk => ?_) k).trans ?_
+  ·refine le_trans (Finset.single_le_sum (f := fun k =>
     (desym m _ (isSymmetric_coeff_R m τ k)).totalDegree) (fun _ _ => Nat.zero_le _) hk)
     (Finset.single_le_sum (f := fun τ => ∑ k ∈ range (m ! + 1),
      (desym m _ (isSymmetric_coeff_R m τ k)).totalDegree) (fun _ _ => Nat.zero_le _)
      (Finset.mem_univ τ))
-  · nlinarith
+  ·nlinarith
 namespace GaloisResolvent
 theorem eval_X_κ_map_C {A : Type*} [CommRing A] (f : A[X])
   (P : MvPolynomial (Fin m) (CoeffRing m)) :
@@ -891,10 +891,10 @@ theorem eval_X_κ_map_C {A : Type*} [CommRing A] (f : A[X])
    κ f P := by
  rw [κ,κ,MvPolynomial.coe_eval₂Hom,MvPolynomial.coe_eval₂Hom,MvPolynomial.eval₂_comp_left]
  congr 1
- · refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => by simp)
+ ·refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => by simp)
   simp only [RingHom.comp_apply,MvPolynomial.map_C,MvPolynomial.eval_C]
   rfl
- · funext j; simp [coeff_map]
+ ·funext j; simp [coeff_map]
 theorem totalDegree_map_of_injective {σ R S : Type*} [CommSemiring R] [CommSemiring S]
   {g : R →+* S} (hg : Function.Injective g) (p : MvPolynomial σ R) :
   (MvPolynomial.map g p).totalDegree = p.totalDegree := by
@@ -959,12 +959,12 @@ theorem exists_resolventDisc_ne_zero {A : Type*} [CommRing A] [IsDomain A] (f : 
   obtain ⟨i,hi⟩ : ∃ i,π i ≠ π' i := by
    by_contra! h; exact hne (Equiv.ext fun i => (h i).symm)
   refine ⟨fun h0 => ?_,?_⟩
-  · have := congrArg (MvPolynomial.coeff (Finsupp.single i 1)) h0
+  ·have := congrArg (MvPolynomial.coeff (Finsupp.single i 1)) h0
    simp only [MvPolynomial.coeff_sum,MvPolynomial.coeff_C_mul,MvPolynomial.coeff_X',
     MvPolynomial.coeff_zero,Finsupp.single_left_inj one_ne_zero,mul_ite,mul_one,mul_zero,
     Finset.sum_ite_eq',Finset.mem_univ,if_true] at this
    exact hi (hbinj (sub_eq_zero.mp this))
-  · refine (MvPolynomial.totalDegree_finset_sum _ _).trans (Finset.sup_le fun j _ => ?_)
+  ·refine (MvPolynomial.totalDegree_finset_sum _ _).trans (Finset.sup_le fun j _ => ?_)
    refine (MvPolynomial.totalDegree_mul _ _).trans ?_
    rw [MvPolynomial.totalDegree_C,MvPolynomial.totalDegree_X]
  have hQ0 : resolventDiscPoly m f ≠ 0 := by
@@ -1006,10 +1006,10 @@ theorem card_fixed_conj {n : ℕ} (α ρ : Equiv.Perm (Fin n)) :
   (univ.filter fun i => (ρ⁻¹ * α * ρ) i = i).card = (univ.filter fun i => α i = i).card := by
  refine Finset.card_bij (fun i _ ↦ ρ i) (fun i hi ↦ ?_) (fun i _ j _ h ↦ ρ.injective h)
   (fun j hj ↦ ⟨ρ⁻¹ j,?_,by simp⟩)
- · have hi' := (Finset.mem_filter.mp hi).2
+ ·have hi' := (Finset.mem_filter.mp hi).2
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
   simpa [Equiv.Perm.mul_apply] using congrArg ρ hi'
- · have hj' := (Finset.mem_filter.mp hj).2
+ ·have hj' := (Finset.mem_filter.mp hj).2
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
   simp [Equiv.Perm.mul_apply,hj']
 theorem sum_card_fixed_mul {H : Type*} [Group H] [Fintype H] {n : ℕ} (hn : 0 < n)
@@ -1024,12 +1024,12 @@ theorem sum_card_fixed_mul {H : Type*} [Group H] [Fintype H] {n : ℕ} (hn : 0 <
    obtain ⟨g,hg⟩ := htrans i j'
    refine Finset.card_bij (fun h _ ↦ g⁻¹ * h) (fun h hh ↦ ?_) (fun a _ b _ hab ↦ ?_)
     (fun h hh ↦ ⟨g * h,?_,by simp⟩)
-   · have hh' := (Finset.mem_filter.mp hh).2
+   ·have hh' := (Finset.mem_filter.mp hh).2
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
     rw [map_mul,Equiv.Perm.mul_apply,hh',← hg,map_inv]
     simp [Equiv.Perm.inv_def]
-   · simpa using hab
-   · have hh' := (Finset.mem_filter.mp hh).2
+   ·simpa using hab
+   ·have hh' := (Finset.mem_filter.mp hh).2
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
     rw [map_mul,Equiv.Perm.mul_apply,hh',hg]
   have htot : ∑ j' : Fin n,(univ.filter fun h : H ↦ σ h i = j').card = Fintype.card H := by
@@ -1080,8 +1080,8 @@ theorem exists_roots_labelling {m : ℕ} (f : K[X][X]) (hf : f.Monic) (hm : f.na
  refine (Finset.prod_bij (fun x hx ↦ e.symm ⟨x,?_⟩) (fun _ _ ↦ Finset.mem_univ _)
   (fun a ha b hb h ↦ by simpa using congrArg (fun i ↦ ((e i : _) : L)) h)
   (fun i _ ↦ ⟨(e i : L),?_,by simp⟩) (fun x hx ↦ by simp)).trans rfl
- · exact (mem_rootSet_iff_mem_roots_map fF x).mpr (Multiset.mem_toFinset.mp hx)
- · exact Multiset.mem_toFinset.mpr ((mem_rootSet_iff_mem_roots_map fF _).mp (e i).2)
+ ·exact (mem_rootSet_iff_mem_roots_map fF x).mpr (Multiset.mem_toFinset.mp hx)
+ ·exact Multiset.mem_toFinset.mpr ((mem_rootSet_iff_mem_roots_map fF _).mp (e i).2)
 def TwistedField (F L : Type*) [Field F] [Field L] [Algebra F L] (_tw : F →+* F) : Type _ := L
 instance {F L : Type*} [Field F] [Field L] [Algebra F L] (tw : F →+* F) :
   Field (TwistedField F L tw) := inferInstanceAs (Field L)
@@ -1259,13 +1259,13 @@ theorem exists_factors_galoisResolvent {K : Type*} [Field K] {m : ℕ} (f : K[X]
  have hfibre : ∀ π π',Ψ π' = Ψ π ↔ ∃ g : G,π' = σ g * π := by
   intro π π'
   constructor
-  · intro h
+  ·intro h
    have h0 : ((Ψ π).map ψ).eval (t π') = 0 := by
     rw [← h,eval_map,← aeval_def]; exact minpoly.aeval _ _
    rw [hΨL,eval_prod] at h0
    obtain ⟨g,-,hg⟩ := Finset.prod_eq_zero_iff.mp h0
    exact ⟨g,htinj (sub_eq_zero.mp (by simpa using hg))⟩
-  · rintro ⟨g,rfl⟩
+  ·rintro ⟨g,rfl⟩
    simp only [Ψ,← htg]
    exact minpoly.algEquiv_eq ((g : L ≃ₐ[F] L).restrictScalars K[X]) (t π)
  have hfibre_eq : ∀ π,(Finset.univ.filter fun π' ↦ Ψ π' = Ψ π) =
@@ -1339,10 +1339,10 @@ theorem exists_factors_galoisResolvent {K : Type*} [Field K] {m : ℕ} (f : K[X]
   rw [Finset.prod_eq_zero_iff]
   simp only [Finset.mem_univ,true_and,sub_eq_zero]
   constructor
-  · rintro ⟨g,hg⟩
+  ·rintro ⟨g,hg⟩
    refine ⟨g,?_⟩
    rw [← htinj hg]; group
-  · rintro ⟨g,rfl⟩
+  ·rintro ⟨g,rfl⟩
    refine ⟨g,congrArg t ?_⟩
    group
  have hTinj : ∀ π₀,Function.Injective fun g : G ↦ π₀⁻¹ * (πσ * (σ g * π₀)) := by
@@ -1350,11 +1350,11 @@ theorem exists_factors_galoisResolvent {K : Type*} [Field K] {m : ℕ} (f : K[X]
   simp only [mul_left_cancel_iff,mul_right_cancel_iff] at h
   exact hσinj h
  refine ⟨𝒪,fun Ψ₀ h ↦ ?_,hprod,?_,?_⟩
- · obtain ⟨π,rfl⟩ := hrep Ψ₀ h
+ ·obtain ⟨π,rfl⟩ := hrep Ψ₀ h
   exact ⟨hΨmon π,hΨirr π⟩
- · refine hconst _ fun π ↦ ?_
+ ·refine hconst _ fun π ↦ ?_
   rw [hT,Finset.card_image_of_injective _ (hTinj π),Finset.card_univ]
- · refine hconst _ fun π ↦ ?_
+ ·refine hconst _ fun π ↦ ?_
   rw [hT,Finset.sum_image fun g _ g' _ hg ↦ hTinj π hg,← sum_card_fixed_mul hm0 σ htrans πσ]
   refine Finset.sum_congr rfl fun g _ ↦ ?_
   simpa only [mul_assoc] using card_fixed_conj (πσ * σ g) π
@@ -1380,8 +1380,8 @@ theorem FiniteField.exists_algebraMap_eq_of_pow_card_eq {F L : Type*} [Field F] 
   intro y hy
   rw [Multiset.mem_toFinset,mem_roots hp0,IsRoot,eval_sub,eval_pow,eval_X,sub_eq_zero]
   rcases Finset.mem_insert.mp hy with rfl | hy
-  · exact hx
-  · obtain ⟨a,-,rfl⟩ := Finset.mem_image.mp hy
+  ·exact hx
+  ·obtain ⟨a,-,rfl⟩ := Finset.mem_image.mp hy
    rw [← map_pow,FiniteField.pow_card]
  have hcard := Finset.card_le_card hsub
  rw [Finset.card_insert_of_notMem (fun h => by
@@ -1451,7 +1451,7 @@ theorem existsUnique_factor_root {K : Type*} [Field K] {𝒪 : Finset K[X][X]} {
  have hroot : ∀ Ψ,Ψ.evalEval a (t i) = 0 ↔ (P Ψ).IsRoot (t i) := fun Ψ => by
   rw [IsRoot,map_evalRingHom_eval]
  refine ⟨?_,fun Ψ hΨ h0 h1 => ?_⟩
- · obtain ⟨Ψ,hΨ,hpos⟩ : ∃ Ψ ∈ 𝒪,0 < (P Ψ).rootMultiplicity (t i) := by
+ ·obtain ⟨Ψ,hΨ,hpos⟩ : ∃ Ψ ∈ 𝒪,0 < (P Ψ).rootMultiplicity (t i) := by
    by_contra! h
    rw [Finset.sum_eq_zero fun Ψ hΨ => Nat.le_zero.mp (h Ψ hΨ)] at hone
    exact zero_ne_one hone
@@ -1465,10 +1465,10 @@ theorem existsUnique_factor_root {K : Type*} [Field K] {𝒪 : Finset K[X][X]} {
    rw [← Finset.sum_pair (f := fun Ψ => (P Ψ).rootMultiplicity (t i)) (Ne.symm hne')]
    exact Finset.sum_le_sum_of_subset (by
     intro x hx; rcases Finset.mem_insert.mp hx with rfl | hx
-    · exact hΨ
-    · rw [Finset.mem_singleton.mp hx]; exact hΨ')
+    ·exact hΨ
+    ·rw [Finset.mem_singleton.mp hx]; exact hΨ')
   omega
- · have hlt : 1 < (P Ψ).rootMultiplicity (t i) := by
+ ·have hlt : 1 < (P Ψ).rootMultiplicity (t i) := by
    rw [one_lt_rootMultiplicity_iff_isRoot (hPne Ψ hΨ)]
    refine ⟨(hroot Ψ).mp h0,?_⟩
    rw [IsRoot,show derivative (P Ψ) = (derivative Ψ).map (evalRingHom a) from
@@ -1534,8 +1534,8 @@ theorem coeff_derivX (g : R[X][Y]) (j : ℕ) : (derivX g).coeff j = derivative (
  rw [derivX,finset_sum_coeff]
  simp only [coeff_monomial]
  by_cases hj : j ∈ g.support
- · rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun h => absurd hj h),if_pos rfl]
- · rw [Finset.sum_eq_zero fun b hb => if_neg fun h => hj (by rw [← h]; exact hb)]
+ ·rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun h => absurd hj h),if_pos rfl]
+ ·rw [Finset.sum_eq_zero fun b hb => if_neg fun h => hj (by rw [← h]; exact hb)]
   rw [notMem_support_iff.mp hj,derivative_zero]
 theorem derivX_add (g h : R[X][Y]) : derivX (g + h) = derivX g + derivX h := by
  ext1 j; simp
@@ -1783,7 +1783,7 @@ theorem natDegree_det_le_of_natDegree_le_add {R : Type*} [CommRing R] {ι : Type
  rw [Matrix.det_apply]
  refine natDegree_sum_le_of_forall_le _ _ fun σ _ => (natDegree_smul_le _ _).trans ?_
  by_cases h0 : ∃ i,M (σ i) i = 0
- · obtain ⟨i,hi⟩ := h0
+ ·obtain ⟨i,hi⟩ := h0
   have h : ∏ i,M (σ i) i = 0 := Finset.prod_eq_zero (Finset.mem_univ i) hi
   rw [h,natDegree_zero]
   exact Nat.zero_le _
@@ -1810,21 +1810,21 @@ theorem natDegree_resultant_le_of_weightedDegree_le {R : Type*} [CommRing R] {Ψ
  let b : Fin (m + k) → ℤ := fun j => j.addCases (fun j₁ => (n : ℤ) + w * (j₁ : ℕ))
   (fun j₁ => (w : ℤ) * m + w * (j₁ : ℕ))
  have hbound := natDegree_det_le_of_natDegree_le_add (sylvester Ψ g m k) a b ?_
- · refine hbound.trans (le_of_eq ?_)
+ ·refine hbound.trans (le_of_eq ?_)
   have hsum : ∑ i,a i + ∑ j,b j = ((m * n : ℕ) : ℤ) := by
    simp [a,b,Fin.sum_univ_add,Finset.sum_add_distrib,← Finset.mul_sum]
    ring
   rw [hsum]; exact Int.toNat_natCast _
- · have key : ∀ (p : R[X][X]) (c d : ℕ),(∀ j,p.coeff j ≠ 0 → (p.coeff j).natDegree + w * j ≤ c) →
+ ·have key : ∀ (p : R[X][X]) (c d : ℕ),(∀ j,p.coeff j ≠ 0 → (p.coeff j).natDegree + w * j ≤ c) →
     ∀ i j : ℕ,(if i ∈ Set.Icc j (j + d) then p.coeff (i - j) else 0) ≠ 0 →
      ((if i ∈ Set.Icc j (j + d) then p.coeff (i - j) else 0).natDegree : ℤ) ≤
       -(w * i) + (c + w * j) := by
    intro p c d hp i j hij
    split_ifs at hij ⊢ with hi
-   · have h' := hp _ hij
+   ·have h' := hp _ hij
     zify [hi.1] at h'
     linarith
-   · exact absurd rfl hij
+   ·exact absurd rfl hij
   intro i j hij
   induction j using Fin.addCases with
   | left j₁ =>
@@ -1847,9 +1847,9 @@ theorem order_mul_derivative_eq {u F : K⟦X⟧} (hu : constantCoeff u ≠ 0) {t
  rw [order_mul,hu0,zero_add,order_eq_nat]
  obtain ⟨h1,h2⟩ := order_eq_nat.mp hF
  refine ⟨?_,fun i hi => ?_⟩
- · rw [coeff_derivative]
+ ·rw [coeff_derivative]
   exact mul_ne_zero h1 (by exact_mod_cast ht)
- · rw [coeff_derivative,h2 (i + 1) (by omega),zero_mul]
+ ·rw [coeff_derivative,h2 (i + 1) (by omega),zero_mul]
 theorem nat_le_order_of_constantCoeff_iterate_eq_zero {u : K⟦X⟧} (hu : constantCoeff u ≠ 0)
   (F : K⟦X⟧) {k : ℕ} (hk : ∀ t : ℕ,0 < t → t < k → (t : K) ≠ 0)
   (h : ∀ j < k,constantCoeff ((fun G => u * d⁄dX K G)^[j] F) = 0) :
@@ -1893,7 +1893,7 @@ private lemma aux (a : ℕ) {ι : Type*} [Fintype ι] {y : ι → K⟦X⟧} (hy 
  intro U _ hn hU u hu
  set σ := p ^ a
  by_cases hbot : U = ⊥
- · have h0 : ∀ i,u i = 0 := fun i => by simpa [hbot] using hu i
+ ·have h0 : ∀ i,u i = 0 := fun i => by simpa [hbot] using hu i
   simp [h0]
  have hex : ∃ o : ℕ,∃ u ∈ U,u ≠ 0 ∧ u.order = o := by
   obtain ⟨v,hv,hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
@@ -1967,8 +1967,8 @@ private lemma aux (a : ℕ) {ι : Type*} [Fintype ι] {y : ι → K⟦X⟧} (hy 
    rw [hsplit]
    have heord : e.order.toNat = o₀ := by rw [heo,ENat.toNat_coe]
    by_cases hB : ∑ i,u' i * y i ^ σ = 0
-   · exact ⟨e,he,he0,t,by rw [hB,add_zero,hA,heord]⟩
-   · obtain ⟨v,hv,hv0,N,hN⟩ := ih2 hB
+   ·exact ⟨e,he,he0,t,by rw [hB,add_zero,hA,heord]⟩
+   ·obtain ⟨v,hv,hv0,N,hN⟩ := ih2 hB
     have hvfin : v.order ≠ ⊤ := order_eq_top.not.mpr hv0
     have hvlt : v.order.toNat < σ := by
      have := hU' v hv hv0
@@ -1986,8 +1986,8 @@ private lemma aux (a : ℕ) {ι : Type*} [Fintype ι] {y : ι → K⟦X⟧} (hy 
      omega
     rw [order_add_of_order_ne _ _ hne]
     rcases le_total (e * z ^ σ).order (∑ i,u' i * y i ^ σ).order with hle | hle
-    · exact ⟨e,he,he0,t,by rw [min_eq_left hle,hA,heord]⟩
-    · exact ⟨v,hU'le hv,hv0,N,by rw [min_eq_right hle,hN]⟩
+    ·exact ⟨e,he,he0,t,by rw [min_eq_left hle,hA,heord]⟩
+    ·exact ⟨v,hU'le hv,hv0,N,by rw [min_eq_right hle,hN]⟩
   refine ⟨fun h0 => ?_,fun _ => key⟩
   obtain ⟨v,-,-,N,hN⟩ := key
   rw [h0,order_zero] at hN
@@ -2065,10 +2065,10 @@ theorem le_order_branchEval_sum_mul_pow {Ψ : K[X][Y]} {a₀ b₀ : K} {β : Pow
  have hG : (k : ℕ∞) ≤ G.order := by
   refine PowerSeries.nat_le_order_of_constantCoeff_iterate_eq_zero
    (u := ι₀ (derivative Ψ)) (by rw [hconst]; exact hP) G (fun t ht htk => ?_) fun j hj => ?_
-  · intro h0
+  ·intro h0
    rw [CharP.cast_eq_zero_iff K p] at h0
    exact absurd (Nat.le_of_dvd ht h0) (by omega)
-  · have hit : (fun G => ι₀ (derivative Ψ) * PowerSeries.derivative K G)^[j] G =
+  ·have hit : (fun G => ι₀ (derivative Ψ) * PowerSeries.derivative K G)^[j] G =
      ∑ i,γ i • ι₀ ((curveDeriv Ψ)^[j] (v i)) := by
     rw [iterate_twistedDerivative,map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -2264,11 +2264,11 @@ theorem exists_auxiliary {Ψ R D : K[X][Y]} (hΨ : Ψ.Monic) {m w r : ℕ} (hm :
  let v : Fin (aW + 1) × Fin m → K[X][Y] := fun ι => ∑ β,fr.symm (d (ι,β)) • monoFin β
  refine ⟨v,fun ι => Submodule.sum_mem _ fun β _ =>
   Submodule.smul_mem _ _ (Submodule.subset_span ⟨β,rfl⟩),?_,fun j hj => ?_⟩
- · obtain ⟨x,hx⟩ := Function.ne_iff.mp hd0
+ ·obtain ⟨x,hx⟩ := Function.ne_iff.mp hd0
   refine ⟨x.1,fun h0 => hx ?_⟩
   have := eq_zero_of_sum_smul_monomialXY_eq_zero' (K := K) injective_val_prod h0 x.2
   rwa [Prod.mk.eta,map_eq_zero_iff _ fr.symm.injective] at this
- · convert hdvd j hj using 1
+ ·convert hdvd j hj using 1
   rw [show (∑ x,d x • vec j x) = ∑ ι,∑ β,d (ι,β) • vec j (ι,β) from
    Fintype.sum_prod_type _]
   refine Finset.sum_congr rfl fun ι _ => ?_
@@ -2324,8 +2324,8 @@ theorem resultant_ne_zero_auxiliary [IsAlgClosed K] {Ψ : K[X][Y]} (hΨ : Ψ.Mon
    rw [map_sum,Finset.sum_congr rfl fun i _ => branchEval_smul a₀ β₀ (c i) (monoFin i)]
    exact hc
   by_cases hz : ∑ ι,c ι • (monoFin ι : K[X][Y]) = 0
-  · exact eq_zero_of_sum_smul_monomialXY_eq_zero' injective_val_prod hz i
-  · have hlt := (degree_lt_and_weightedDegreeLE_of_mem_span_monoFin w
+  ·exact eq_zero_of_sum_smul_monomialXY_eq_zero' injective_val_prod hz i
+  ·have hlt := (degree_lt_and_weightedDegreeLE_of_mem_span_monoFin w
     (h := ∑ ι,c ι • monoFin ι) (Submodule.sum_mem _ fun ι _ =>
      Submodule.smul_mem _ _ (Submodule.subset_span ⟨ι,rfl⟩))).1
    exact absurd hc' (key _ hz hlt).1
@@ -2370,7 +2370,7 @@ theorem card_mul_le_of_stepanov [IsAlgClosed K] {Ψ R D : K[X][Y]} (hΨ : Ψ.Mon
   refine le_order_branchEval_sum_mul_pow p (hβf P hP).1 hβ h1 v (fun ι => monoFin ι)
    (fun ι => frobModel R D m ((ι.1 : ℕ),(ι.2 : ℕ))) hk hkq
    (lam := D.evalEval P.1 P.2 ^ (m - 1)) (pow_ne_zero _ hD0) (fun ι => ?_) (fun j hj => ?_)
-  · have hl : (ι.2 : ℕ) + (m - 1 - ι.2) = m - 1 := by have := ι.2.2; omega
+  ·have hl : (ι.2 : ℕ) + (m - 1 - ι.2) = m - 1 := by have := ι.2.2; omega
    simp only [frobModel,monoFin,monomialXY,evalEval_mul,evalEval_pow,evalEval_C,
     eval_pow,eval_X,evalEval_X,← hRD,mul_pow,← pow_mul]
    have hD' : D.evalEval P.1 P.2 ^ (m - 1) =
@@ -2378,7 +2378,7 @@ theorem card_mul_le_of_stepanov [IsAlgClosed K] {Ψ R D : K[X][Y]} (hΨ : Ψ.Mon
     rw [← pow_add,hl]
    rw [pow_mul' P.1,hq,mul_comm (ι.2 : ℕ) (p ^ (a + b)),hD']
    ring
-  · obtain ⟨t,ht⟩ := hE j hj
+  ·obtain ⟨t,ht⟩ := hE j hj
    rw [ht,evalEval_mul,h0,zero_mul]
  have hsum := sum_order_le_natDegree_resultant hΨ S βf hβf hres
  simp only [← branchEval_apply] at hsum
@@ -2418,12 +2418,12 @@ theorem card_le_mul_of_frobenius {Ψ : K[X][Y]} (hΨ : Ψ.Monic) {q : ℕ} (hq :
  refine (card_le_card_mul_of_fibres (X ^ q - X : K[X]).roots.toFinset S
   (fun a => Ψ.map (evalRingHom a)) (D := Ψ.natDegree) (fun P hP => ⟨?_,?_,?_⟩)
   (fun a _ => natDegree_map_le)).trans (Nat.mul_le_mul_right _ ?_)
- · refine Multiset.mem_toFinset.mpr ((mem_roots hX).mpr ?_)
+ ·refine Multiset.mem_toFinset.mpr ((mem_roots hX).mpr ?_)
   simp [(hS P hP).2]
- · exact (hΨ.map _).ne_zero
- · rw [IsRoot,map_evalRingHom_eval]
+ ·exact (hΨ.map _).ne_zero
+ ·rw [IsRoot,map_evalRingHom_eval]
   exact (hS P hP).1
- · exact (Multiset.toFinset_card_le _).trans ((card_roots' _).trans
+ ·exact (Multiset.toFinset_card_le _).trans ((card_roots' _).trans
    (FiniteField.X_pow_card_sub_X_natDegree_eq K hq).le)
 private theorem mul_div_bounds {m : ℕ} (hm : 0 < m) (n : ℕ) :
   m * (n / m) ≤ n ∧ n < m * (n / m) + m :=
@@ -2455,9 +2455,9 @@ theorem exists_stepanov_parameters (m w r : ℕ) (hm : 0 < m) :
  set aW := (k * ρ + c) / m
  have htu : t - w * (m - 1) + w * (m - 1) = t := Nat.sub_add_cancel (by omega)
  refine ⟨t - w * (m - 1),aW,?_,?_,?_⟩
- · rw [htu]
+ ·rw [htu]
   omega
- · rw [htu]
+ ·rw [htu]
   have hkB : 2 * (k * B) ≤ σ := by
    have : (2 * (k * B)) ^ 2 ≤ σ ^ 2 := by
     calc (2 * (k * B)) ^ 2 = k ^ 2 * (4 * B ^ 2) := by ring
@@ -2504,7 +2504,7 @@ theorem exists_stepanov_parameters (m w r : ℕ) (hm : 0 < m) :
   rw [expand]
   calc _ < (k * ρ + c + 1) * Yv := by omega
    _ ≤ m * (aW + 1) * Yv := Nat.mul_le_mul_right _ hmw2
- · rw [htu]
+ ·rw [htu]
   have hmt : m * t ≤ σ := by omega
   calc m * (t + σ * (aW + w * (m - 1))) = m * t + σ * (m * aW) + σ * (m * (w * (m - 1))) := by
      ring
@@ -2516,12 +2516,12 @@ theorem exists_stepanov_k (p e : ℕ) (hp : p.Prime) :
    p ^ (e - e / 2) ≤ 4 * k ^ 2 * p ^ (e / 2) := by
  have hp2 := hp.two_le
  rcases Nat.even_or_odd e with he | he
- · have h : e - e / 2 = e / 2 := by
+ ·have h : e - e / 2 = e / 2 := by
    obtain ⟨j,rfl⟩ := he
    omega
   rw [h]
   exact ⟨1,le_rfl,by omega,by simp,by nlinarith [Nat.one_le_pow (e / 2) p (by omega)]⟩
- · have hb : e - e / 2 = e / 2 + 1 := by
+ ·have hb : e - e / 2 = e / 2 + 1 := by
    obtain ⟨j,rfl⟩ := he
    omega
   rw [hb,pow_succ]
@@ -2529,9 +2529,9 @@ theorem exists_stepanov_k (p e : ℕ) (hp : p.Prime) :
   have hk2 : Nat.sqrt p ^ 2 ≤ p := Nat.sqrt_le' p
   have hk3 : p < (Nat.sqrt p + 1) ^ 2 := Nat.lt_succ_sqrt' p
   refine ⟨Nat.sqrt p,hk1,Nat.sqrt_le_self p,?_,?_⟩
-  · rw [mul_comm]
+  ·rw [mul_comm]
    exact Nat.mul_le_mul_left _ hk2
-  · have : p ≤ 4 * Nat.sqrt p ^ 2 := by nlinarith
+  ·have : p ≤ 4 * Nat.sqrt p ^ 2 := by nlinarith
    calc p ^ (e / 2) * p ≤ p ^ (e / 2) * (4 * Nat.sqrt p ^ 2) := Nat.mul_le_mul_left _ this
     _ = 4 * Nat.sqrt p ^ 2 * p ^ (e / 2) := by ring
 theorem exists_card_le_add_mul_sqrt (m w r : ℕ) :
@@ -2544,7 +2544,7 @@ theorem exists_card_le_add_mul_sqrt (m w r : ℕ) :
     D.evalEval P.1 P.2 * P.2 ^ p ^ e = R.evalEval P.1 P.2) →
    (S.card : ℝ) ≤ (p : ℝ) ^ e + C * √((p : ℝ) ^ e) := by
  rcases Nat.eq_zero_or_pos m with rfl | hm
- · refine ⟨0,fun K _ _ p _ _ e he Ψ R D hΨ hirr _ hm _ _ _ S hS => ?_⟩
+ ·refine ⟨0,fun K _ _ p _ _ e he Ψ R D hΨ hirr _ hm _ _ _ S hS => ?_⟩
   simpa [eq_one_of_monic_natDegree_zero hΨ hm] using hirr.not_isUnit
  obtain ⟨σ₀,C₀,hpar⟩ := exists_stepanov_parameters m w r hm
  refine ⟨max (2 * (C₀ : ℝ)) (((m : ℝ) - 1) * σ₀),fun K _ _ p _ _ e he Ψ R D hΨ hirr hder hmΨ
@@ -2562,7 +2562,7 @@ theorem exists_card_le_add_mul_sqrt (m w r : ℕ) :
   rw [hab,pow_add]
   simp [ρ,σ]
  by_cases hσ : σ₀ ≤ σ
- · obtain ⟨aV,aW,hV,hcount,hfin⟩ := hpar ρ σ k hk1 hρ1 hkρ hσ
+ ·obtain ⟨aV,aW,hV,hcount,hfin⟩ := hpar ρ σ k hk1 hρ1 hkρ hσ
   have hkq : k * p ^ a ≤ p ^ (a + b) := by
    rw [pow_add]
    calc k * p ^ a ≤ k ^ 2 * p ^ a := Nat.mul_le_mul_right _ (Nat.le_self_pow two_ne_zero k)
@@ -2595,7 +2595,7 @@ theorem exists_card_le_add_mul_sqrt (m w r : ℕ) :
    _ ≤ (p : ℝ) ^ e + max (2 * (C₀ : ℝ)) (((m : ℝ) - 1) * σ₀) * √((p : ℝ) ^ e) := by
      gcongr
      exact le_max_left _ _
- · push Not at hσ
+ ·push Not at hσ
   have hq1 : 1 < p ^ e := Nat.one_lt_pow he.ne' hp.one_lt
   have htriv := card_le_mul_of_frobenius hΨ hq1 S fun P hP => ⟨(hS P hP).1,(hS P hP).2.2.1⟩
   rw [hmΨ] at htriv
@@ -2689,9 +2689,9 @@ theorem fiber_twisted_count {m : ℕ} {X : Type*} (𝒪 : Finset X)
      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun Ψ _ => by split_ifs <;> simp
    _ = w (π⁻¹ * α * π) := by rw [hone,mul_one]
  refine ⟨?_,?_⟩
- · simpa only [one_mul,Finset.sum_const,Finset.card_univ,Fintype.card_perm,Fintype.card_fin,
+ ·simpa only [one_mul,Finset.sum_const,Finset.card_univ,Fintype.card_perm,Fintype.card_fin,
    smul_eq_mul,mul_one] using key fun _ => 1
- · rw [key fun τ => (univ.filter fun i => τ i = i).card]
+ ·rw [key fun τ => (univ.filter fun i => τ i = i).card]
   simp only [GaloisResolventFactors.card_fixed_conj,Finset.sum_const,Finset.card_univ,
    Fintype.card_perm,Fintype.card_fin,smul_eq_mul]
 theorem exists_eq_prod_X_sub_C {K : Type*} [Field K] [IsAlgClosed K] :
@@ -2739,17 +2739,17 @@ theorem exists_fibre_labelling [IsAlgClosed Ω] {m : ℕ} {f : Polynomial (Polyn
    (Finset.mem_erase.mpr ⟨Ne.symm hne,Finset.mem_univ _⟩) ?_)
   exact sub_eq_zero.mpr h
  refine ⟨b,hb,fun i j hij => ?_,hu,h1,fun τ π => ?_⟩
- · by_contra hne
+ ·by_contra hne
   have := @hu 1 (Equiv.swap i j) (by
    simp only [Equiv.Perm.one_apply]
    refine Finset.sum_congr rfl fun k _ => ?_
    by_cases hki : k = i
-   · subst hki; simp [Equiv.swap_apply_left,hij]
-   · by_cases hkj : k = j
-    · subst hkj; simp [Equiv.swap_apply_right,hij]
-    · rw [Equiv.swap_apply_of_ne_of_ne hki hkj])
+   ·subst hki; simp [Equiv.swap_apply_left,hij]
+   ·by_cases hkj : k = j
+    ·subst hkj; simp [Equiv.swap_apply_right,hij]
+    ·rw [Equiv.swap_apply_of_ne_of_ne hki hkj])
   exact hne (by simpa using congrArg (· i) this.symm |>.symm)
- · have := h3 τ π
+ ·have := h3 τ π
   rw [← map_evalRingHom_eval,this]
 theorem exists_frobenius_perm {m : ℕ} {f : Polynomial (Polynomial Ω)} (fr : Ω ≃+* Ω)
   (hfr : f.map (mapRingHom (fr : Ω →+* Ω)) = f) {α : Ω} (hα : fr α = α) {b : Fin m → Ω}
@@ -2802,13 +2802,13 @@ theorem card_le_of_twisted_points [IsAlgClosed Ω] (p : ℕ) [Fact p.Prime] [Cha
  classical
  have hsq : 0 ≤ C * √((p : ℝ) ^ e) := mul_nonneg hC0 (Real.sqrt_nonneg _)
  split_ifs with hdvd
- · have := hC S fun P hP => by
+ ·have := hC S fun P hP => by
    obtain ⟨h0,h1,h2,h3,h4⟩ := hS P hP
    refine ⟨h0,h1,by rw [← hfr]; exact h2,by simpa [evalEval_C] using h3,?_⟩
    rw [h4,evalEval_C,hfr]
   have h2 : (0 : ℝ) ≤ 2 * Dz ^ 3 := by positivity
   linarith
- · have := card_le_of_evalEval_eq_zero_of_not_dvd hirr hdvd hΨD hGD hΨn hGn S
+ ·have := card_le_of_evalEval_eq_zero_of_not_dvd hirr hdvd hΨD hGD hΨn hGn S
    fun P hP => ⟨(hS P hP).1,hG P hP⟩
   have h1 : (S.card : ℝ) ≤ 2 * Dz ^ 3 := by exact_mod_cast this
   linarith
@@ -2830,11 +2830,11 @@ theorem global_twisted_count {m : ℕ} {A X : Type*} (good : Finset A) (𝒪 : F
   simp only [Finset.card_filter]
  simp only [hsplit,Finset.mul_sum]
  refine ⟨?_,?_⟩
- · rw [Finset.sum_comm,Finset.sum_congr rfl fun Ψ _ => Finset.sum_comm,Finset.sum_comm]
+ ·rw [Finset.sum_comm,Finset.sum_congr rfl fun Ψ _ => Finset.sum_comm,Finset.sum_comm]
   rw [Finset.card_eq_sum_ones,Finset.mul_sum]
   refine Finset.sum_congr rfl fun a ha => ?_
   rw [Finset.sum_comm,(fiber_twisted_count 𝒪 (Z a) (hZ a ha) (πF a)).1,mul_one]
- · rw [Finset.sum_comm,Finset.sum_congr rfl fun Ψ _ => Finset.sum_comm,Finset.sum_comm]
+ ·rw [Finset.sum_comm,Finset.sum_congr rfl fun Ψ _ => Finset.sum_comm,Finset.sum_comm]
   refine Finset.sum_congr rfl fun a ha => ?_
   rw [Finset.sum_comm]
   exact (fiber_twisted_count 𝒪 (Z a) (hZ a ha) (πF a)).2
@@ -2860,7 +2860,7 @@ theorem exists_card_ge_of_monic (m : ℕ) :
     ({P : F × F | g.evalEval P.1 P.2 = 0}.ncard : ℝ) := by
  classical
  rcases Nat.eq_zero_or_pos m with rfl | hm
- · refine ⟨0,fun F _ _ g hg hgm _ _ hirr => ?_⟩
+ ·refine ⟨0,fun F _ _ g hg hgm _ _ hirr => ?_⟩
   exact (hirr.not_isUnit
    (by rw [eq_one_of_monic_natDegree_zero hg hgm,Polynomial.map_one]; exact isUnit_one)).elim
  obtain ⟨D,hD⟩ := exists_natDegree_resolvent_le.{u} m m
@@ -2998,11 +2998,11 @@ theorem exists_card_ge_of_monic (m : ℕ) :
   intro Ψ hΨ j hj
   have hj' : j ≤ Ψ.natDegree := le_natDegree_of_ne_zero hj
   rcases hj'.lt_or_eq with hlt | heq
-  · have h1 := (h𝒪deg Ψ hΨ).2.coeff_natDegree_le j
+  ·have h1 := (h𝒪deg Ψ hΨ).2.coeff_natDegree_le j
    have : T * j + T ≤ T * Ψ.natDegree := by
     rw [← Nat.mul_succ]; exact Nat.mul_le_mul_left _ hlt
    omega
-  · subst heq
+  ·subst heq
    rw [(h𝒪 Ψ hΨ).1.coeff_natDegree,natDegree_one,zero_add]
  have hRw : ∀ τ,WeightedDegreeLE T r (resolventPerm f (fun i => C (c' i)) τ) := by
   intro τ j hj
@@ -3046,11 +3046,11 @@ theorem exists_card_ge_of_monic (m : ℕ) :
    (fun P hP => ?_)
   ·
    by_cases hd : derivative Ψ = 0
-   · have hS0 : S = ∅ := Finset.eq_empty_of_forall_notMem fun P hP =>
+   ·have hS0 : S = ∅ := Finset.eq_empty_of_forall_notMem fun P hP =>
      (hS P hP).2.1 (by rw [hd]; simp)
     rw [hS0,Finset.card_empty,Nat.cast_zero]
     positivity
-   · have h := hCf Ψ.natDegree (AlgebraicClosure F) p e he Ψ
+   ·have h := hCf Ψ.natDegree (AlgebraicClosure F) p e he Ψ
      (resolventPerm f (fun i => C (c' i)) τ) (C Δ) (h𝒪 Ψ hΨ).1 (h𝒪 Ψ hΨ).2 hd rfl
      (h𝒪w Ψ hΨ) (hRw τ) hΔw S hS
     have hCle : Cf Ψ.natDegree ≤ Cmax :=
@@ -3065,11 +3065,11 @@ theorem exists_card_ge_of_monic (m : ℕ) :
    refine (hw0.coeff_natDegree_le j).trans ?_
    have : Ψ.natDegree * (D + D) ≤ M * (D + D) := Nat.mul_le_mul_right _ (h𝒪deg Ψ hΨ).1
    simp only [Dz]; omega
-  · refine (natDegree_twistedComp_le _ _ _ _).trans ?_
+  ·refine (natDegree_twistedComp_le _ _ _ _).trans ?_
    have : Ψ.natDegree * (resolventPerm f (fun i => C (c' i)) τ).natDegree ≤ M * D :=
     Nat.mul_le_mul (h𝒪deg Ψ hΨ).1 (hRD τ).1
    simp only [Dz]; omega
-  · obtain ⟨h0,-,h2,-,h4⟩ := hS' P hP
+  ·obtain ⟨h0,-,h2,-,h4⟩ := hS' P hP
    rw [evalEval_twistedComp _ _ _ _ h2 h4,h0,map_zero,mul_zero]
  have hfix : ∀ a ∈ good,(univ.filter fun i => πF a i = i).card =
    (univ.filter fun y : F => g.evalEval a y = 0).card := by
@@ -3084,7 +3084,7 @@ theorem exists_card_ge_of_monic (m : ℕ) :
    ext x
    simp only [Finset.mem_image,Finset.mem_filter,Finset.mem_univ,true_and]
    constructor
-   · rintro ⟨i,hi,rfl⟩
+   ·rintro ⟨i,hi,rfl⟩
     have hfixi : fr (bF a i) = bF a i := by rw [← hπ1,hi]
     obtain ⟨y,hy⟩ := FiniteField.exists_algebraMap_eq_of_pow_card_eq (F := F)
      (x := bF a i) (by
@@ -3094,7 +3094,7 @@ theorem exists_card_ge_of_monic (m : ℕ) :
     refine ⟨y,alg.injective ?_,hy⟩
     rw [map_zero,← halg,hy,hroot]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (sub_self _)
-   · rintro ⟨y,hy,rfl⟩
+   ·rintro ⟨y,hy,rfl⟩
     have h0 : ∏ i,(alg y - bF a i) = 0 := by rw [← hroot,halg,hy,map_zero]
     obtain ⟨i,-,hi⟩ := Finset.prod_eq_zero_iff.mp h0
     have hi' : alg y = bF a i := sub_eq_zero.mp hi
@@ -3196,12 +3196,12 @@ theorem exists_card_zeroSet_ge_of_absolutelyIrreducible (d : ℕ) :
  have hss : √(Fintype.card F : ℝ) * √(Fintype.card F) = Fintype.card F :=
   Real.mul_self_sqrt (Nat.cast_nonneg _)
  rcases le_or_gt (Fintype.card F) (d + 1) with hq | hq
- · have hle : √(Fintype.card F : ℝ) ≤ √(d + 2) :=
+ ·have hle : √(Fintype.card F : ℝ) ≤ √(d + 2) :=
    Real.sqrt_le_sqrt (by exact_mod_cast (by omega : Fintype.card F ≤ d + 2))
   have : (Fintype.card F : ℝ) ≤ (S + √(d + 2)) * √(Fintype.card F) := by
    nlinarith [mul_le_mul_of_nonneg_right hle hsq]
   exact (sub_nonpos.mpr this).trans (Nat.cast_nonneg _)
- · obtain ⟨g,hmon,-,hnat,hw,hder,hirr',hcard⟩ :=
+ ·obtain ⟨g,hmon,-,hnat,hw,hder,hirr',hcard⟩ :=
    exists_monic_normalization f hirr (lt_of_le_of_lt (by omega) hq)
   rw [hnat] at hw
   have h := hcm f.totalDegree F g hmon hnat hw hder hirr'
@@ -3252,8 +3252,8 @@ theorem exists_card_all_frobenius_le_add_mul_sqrt (m : ℕ) :
   intro P hP
   obtain ⟨hPS,hd⟩ := Finset.mem_filter.mp hP
   refine ⟨(hS P hPS).1,hd,(hS P hPS).2.1,?_,?_⟩
-  · simp
-  · simpa using (hS P hPS).2.2
+  ·simp
+  ·simpa using (hS P hPS).2.2
  have hsplit : (S.card : ℝ) = (good.card : ℝ) + (bad.card : ℝ) := by
   exact_mod_cast (Finset.card_filter_add_card_filter_not (s := S)
    (fun P => (derivative Ψ).evalEval P.1 P.2 ≠ 0)).symm
@@ -3313,11 +3313,11 @@ theorem exists_card_le_of_monic (m : ℕ) :
   obtain ⟨Q,hQ,rfl⟩ := Finset.mem_image.mp hP
   have hQ0 := (Finset.mem_filter.mp hQ).2
   refine ⟨?_,?_,?_⟩
-  · change (g.map (mapRingHom alg)).evalEval (alg Q.1) (alg Q.2) = 0
+  ·change (g.map (mapRingHom alg)).evalEval (alg Q.1) (alg Q.2) = 0
    rw [map_mapRingHom_evalEval,hQ0,map_zero]
-  · change (alg Q.1) ^ p ^ (n : ℕ) = alg Q.1
+  ·change (alg Q.1) ^ p ^ (n : ℕ) = alg Q.1
    rw [← map_pow,← hcard,FiniteField.pow_card]
-  · change (alg Q.2) ^ p ^ (n : ℕ) = alg Q.2
+  ·change (alg Q.2) ^ p ^ (n : ℕ) = alg Q.2
    rw [← map_pow,← hcard,FiniteField.pow_card]
  have h := hc (AlgebraicClosure F) p n n.pos f hf hirr hfd hfm hfw S hS
  have hqR : (p : ℝ) ^ (n : ℕ) = (Fintype.card F : ℝ) := by exact_mod_cast hcard.symm
@@ -3345,7 +3345,7 @@ theorem exists_card_zeroSet_le_of_absolutelyIrreducible (d : ℕ) :
   rw [Real.one_le_sqrt]
   exact_mod_cast (Nat.succ_le_of_lt (Fintype.card_pos (α := F)))
  rcases le_or_gt (Fintype.card F) (d + 1) with hq | hq
- · have hn : {p : Fin 2 → F | MvPolynomial.eval p f = 0}.ncard ≤ (Fintype.card F) ^ 2 := by
+ ·have hn : {p : Fin 2 → F | MvPolynomial.eval p f = 0}.ncard ≤ (Fintype.card F) ^ 2 := by
    simpa only [Nat.card_eq_fintype_card,Fintype.card_fun,Fintype.card_fin] using
     Set.ncard_le_card {p : Fin 2 → F | MvPolynomial.eval p f = 0}
   have hnR : ({p : Fin 2 → F | MvPolynomial.eval p f = 0}.ncard : ℝ) ≤
@@ -3357,7 +3357,7 @@ theorem exists_card_zeroSet_le_of_absolutelyIrreducible (d : ℕ) :
   have hb := mul_nonneg (sq_nonneg ((d : ℝ) + 1)) (sub_nonneg.mpr hsq1)
   have hs := mul_nonneg hS hsq
   nlinarith
- · obtain ⟨g,hmon,-,hnat,hw,hder,hirr',hcard⟩ :=
+ ·obtain ⟨g,hmon,-,hnat,hw,hder,hirr',hcard⟩ :=
    exists_monic_normalization f hirr (lt_of_le_of_lt (by omega) hq)
   rw [hnat] at hw
   have h := hcm f.totalDegree F g hmon hnat hw hder hirr'
@@ -3397,8 +3397,8 @@ theorem scaledLineCoordinates_recover {K : Type*} [Field K] {n : ℕ}
   scaledLineCoordinates c (fun i => (c i : K) * x i.succ - b i * x 0) b (x 0) = x := by
  funext i
  refine Fin.cases ?_ (fun j => ?_) i
- · rfl
- · simp only [scaledLineCoordinates,Fin.cons_succ]
+ ·rfl
+ ·simp only [scaledLineCoordinates,Fin.cons_succ]
   field_simp [Units.ne_zero] <;> ring
 noncomputable def scaledLineIncidenceEquiv {K : Type*} [Field K] {n : ℕ}
   (P : (Fin (n + 1) → K) × K → Prop) :
@@ -3422,13 +3422,13 @@ noncomputable def scaledLineIncidenceEquiv {K : Type*} [Field K] {n : ℕ}
    field_simp [Units.ne_zero] <;> ring
   refine Sigma.ext (Prod.ext rfl (Prod.ext ha rfl)) ?_
   refine (Subtype.heq_iff_coe_eq ?_).2 ?_
-  · intro z
+  ·intro z
    change P (scaledLineCoordinates c
     (fun i => (c i : K) * scaledLineCoordinates c a b t i.succ -
      b i * scaledLineCoordinates c a b t 0) b z.1,z.2) ↔
     P (scaledLineCoordinates c a b z.1,z.2)
    rw [ha]
-  · rfl
+  ·rfl
  right_inv v := by
   rcases v with ⟨⟨⟨x,y⟩,h⟩,c,b⟩
   simp only [scaledLineCoordinates_recover]
@@ -3527,11 +3527,11 @@ theorem card_monic_scaledLineFiber_le
    (scaledLineCoordinates c a b z.1)) z.2 = 0
  have hbound : T.card ≤ (Finset.univ : Finset F).card * P.natDegree := by
   apply Polynomial.Bivariate.card_le_card_mul_of_fibres Finset.univ T Q
-  · intro z hz
+  ·intro z hz
    refine ⟨Finset.mem_univ _,(hP.map (ev z.1)).ne_zero,?_⟩
    change (Q z.1).eval z.2 = 0
    simpa only [Q,Polynomial.eval_map] using (Finset.mem_filter.mp hz).2
-  · intro t ht
+  ·intro t ht
    exact Polynomial.natDegree_map_le
  have hcard : Nat.card {z : F × F //
    P.eval₂ (MvPolynomial.eval₂Hom (algebraMap k F)
@@ -3577,9 +3577,9 @@ theorem schwartzZippel_fintype_card_lower_bound
    x ∈ Fintype.piFinset S ↔ E x ∈ Fintype.piFinset S' := by
   simp only [Fintype.mem_piFinset]
   constructor
-  · intro h j
+  ·intro h j
    exact h (e.symm j)
-  · intro h i
+  ·intro h i
    have hi := h (e i)
    change x (e.symm (e i)) ∈ S (e.symm (e i)) at hi
    simpa only [Equiv.symm_apply_apply] using hi
@@ -3626,10 +3626,10 @@ def scaledParameterEquiv (F : Type*) [Field F] [Fintype F] (n : ℕ) :
  left_inv v := by
   rcases v with ⟨c,a,b⟩
   apply Prod.ext
-  · funext i
+  ·funext i
    apply Units.ext
    rfl
-  · exact Prod.ext rfl rfl
+  ·exact Prod.ext rfl rfl
  right_inv p := by
   apply Subtype.ext
   funext ij
@@ -3663,12 +3663,12 @@ theorem scaledParameter_bad_fraction
     MvPolynomial.eval₂ (algebraMap k F) (scaledParameterVector v) B = 0).card =
    ((Fintype.piFinset S).filter (fun p => MvPolynomial.eval p BF = 0)).card := by
   refine Finset.card_bij (fun v _ => scaledParameterVector v) ?_ ?_ ?_
-  · intro v hv
+  ·intro v hv
    refine Finset.mem_filter.mpr ⟨scaledParameterVector_mem v,?_⟩
    simpa only [BF,MvPolynomial.eval_map] using (Finset.mem_filter.mp hv).2
-  · intro v hv w hw h
+  ·intro v hv w hw h
    exact e.injective (Subtype.ext h)
-  · intro p hp
+  ·intro p hp
    let v := e.symm ⟨p,(Finset.mem_filter.mp hp).1⟩
    have hv : scaledParameterVector v = p :=
     congrArg Subtype.val (e.apply_symm_apply ⟨p,(Finset.mem_filter.mp hp).1⟩)
@@ -3680,8 +3680,8 @@ theorem scaledParameter_bad_fraction
   exact Fintype.card_pos
  have hS (i : Fin n × Fin 3) : Fintype.card F - 1 ≤ (S i).card := by
   by_cases h : i.2 = 0
-  · simp [S,scaledParameterCoordinateSet,h]
-  · simpa [S,scaledParameterCoordinateSet,h] using
+  ·simp [S,scaledParameterCoordinateSet,h]
+  ·simpa [S,scaledParameterCoordinateSet,h] using
     Nat.sub_le (Fintype.card F) 1
  have hz := schwartzZippel_fintype_card_lower_bound hBF S (Fintype.card F - 1) hq hS
  have hprod : (∏ i,((S i).card : ℚ≥0)) =
@@ -3829,8 +3829,8 @@ theorem eval_scaledLinePlanePolynomial {k F : Type*} [Field k] [Field F] [Algebr
   apply MvPolynomial.algHom_ext
   intro i
   refine Fin.cases ?_ (fun j => ?_) i
-  · simp [Λ,genericLinePolynomialCoordinates,scaledLineCoordinates]
-  · simp [Λ,genericLinePolynomialCoordinates,scaledParameterVector,scaledLineCoordinates,
+  ·simp [Λ,genericLinePolynomialCoordinates,scaledLineCoordinates]
+  ·simp [Λ,genericLinePolynomialCoordinates,scaledParameterVector,scaledLineCoordinates,
     div_mul_eq_mul_div,add_div]
  have hcoeff' :
    (Polynomial.evalRingHom (z 0)).comp (MvPolynomial.aeval Λ).toRingHom =
@@ -3930,8 +3930,8 @@ private lemma exists_nonzero_coeff_of_not_isUnit
  have he : p = C (p.coeff 0) := by
   ext d
   by_cases hd : d = 0
-  · simp [hd]
-  · simp [coeff_C_of_ne_zero hd,h d hd]
+  ·simp [hd]
+  ·simp [coeff_C_of_ne_zero hd,h d hd]
  apply hu
  rw [he]
  apply IsUnit.map C
@@ -4018,8 +4018,8 @@ private lemma not_isUnit_map_genericPolynomial
   apply Finset.sum_eq_zero
   intro d _
   by_cases hd : d.val = 0
-  · simp [hd]
-  · simp [hd,hx d hd]
+  ·simp [hd]
+  ·simp [hd,hx d hd]
  exact zero_ne_one (hz.symm.trans h)
 private lemma eval_nonconstantCertificate
   {R S ι β : Type*} [CommSemiring R] [Field S] [DecidableEq ι]
@@ -4032,10 +4032,10 @@ private lemma eval_nonconstantCertificate
  simp only [nonconstantCertificate,map_sum,apply_ite,map_zero,map_mul,
   eval₂Hom_X',hx]
  rw [Finset.sum_eq_single d]
- · simp [hd,hc]
- · intro e _ he
+ ·simp [hd,hc]
+ ·intro e _ he
   simp [he]
- · simp
+ ·simp
 private noncomputable def factorizationIdeal
   {A ι : Type*} [CommRing A] (P : MvPolynomial ι A) (s : Finset (ι →₀ ℕ)) :
   Ideal (MvPolynomial (Fin 4 × s) A) :=
@@ -4063,8 +4063,8 @@ private lemma not_forall_eval_factorizationIdeal
  have hU := hone _ (Ideal.subset_span (Or.inr (Set.mem_insert _ _)))
  have hV := hone _ (Ideal.subset_span (Or.inr (Set.mem_insert_of_mem _ rfl)))
  rcases hP.isUnit_or_isUnit hfac with hQ | hR
- · exact not_isUnit_map_genericPolynomial s 0 2 c x hU hQ
- · exact not_isUnit_map_genericPolynomial s 1 3 c x hV hR
+ ·exact not_isUnit_map_genericPolynomial s 0 2 c x hU hQ
+ ·exact not_isUnit_map_genericPolynomial s 1 3 c x hV hR
 private lemma exists_factorizationIdeal_le_ker
   {A S ι : Type*} [CommRing A] [Field S] (P : MvPolynomial ι A) (s : Finset (ι →₀ ℕ))
   (φ : A →+* S) {q r : MvPolynomial ι S} (hqs : q.support ⊆ s) (hrs : r.support ⊆ s)
@@ -4088,22 +4088,22 @@ private lemma exists_factorizationIdeal_le_ker
   map_genericPolynomial_eq s 1 φ x r hrs fun _ => by simp [x]
  have hU : F (nonconstantCertificate A s (0 : Fin 4) 2) = 1 := by
   apply eval_nonconstantCertificate s 0 2 φ x d' hd
-  · simpa [x,d'] using hqd
-  · exact fun a => by simp [x,d']
+  ·simpa [x,d'] using hqd
+  ·exact fun a => by simp [x,d']
  have hV : F (nonconstantCertificate A s (1 : Fin 4) 3) = 1 := by
   apply eval_nonconstantCertificate s 1 3 φ x e' he
-  · simpa [x,e'] using hre
-  · exact fun a => by simp [x,e']
+  ·simpa [x,e'] using hre
+  ·exact fun a => by simp [x,e']
  have hE : (P.map C - genericPolynomial A s (0 : Fin 4) * genericPolynomial A s 1).map F = 0 := by
   simp only [map_sub,map_mul,map_map,hFC,hQ,hR,hqr,sub_self]
  refine ⟨x,?_⟩
  unfold factorizationIdeal
  apply Ideal.span_le.mpr
  rintro a (⟨d,rfl⟩ | rfl | rfl)
- · simpa only [SetLike.mem_coe,RingHom.mem_ker,coeff_map,coeff_zero] using
+ ·simpa only [SetLike.mem_coe,RingHom.mem_ker,coeff_map,coeff_zero] using
    congrArg (coeff d) hE
- · simpa only [SetLike.mem_coe,RingHom.mem_ker,map_sub,map_one,sub_eq_zero] using hU
- · simpa only [SetLike.mem_coe,RingHom.mem_ker,map_sub,map_one,sub_eq_zero] using hV
+ ·simpa only [SetLike.mem_coe,RingHom.mem_ker,map_sub,map_one,sub_eq_zero] using hU
+ ·simpa only [SetLike.mem_coe,RingHom.mem_ker,map_sub,map_one,sub_eq_zero] using hV
 private lemma exists_nonzero_no_bounded_factorization
   (A K L ι : Type*) [CommRing A] [IsDomain A]
   [Field K] [Algebra A K] [IsFractionRing A K]
@@ -4166,11 +4166,11 @@ theorem map_planePolynomial {A B : Type*} [CommRing A] [CommRing B]
    (Bivariate.equivMvPolynomial B).toRingEquiv.toRingHom.comp
     (mapRingHom (mapRingHom ψ)) := by
   apply Polynomial.ringHom_ext
-  · intro a
+  ·intro a
    induction a using Polynomial.induction_on' with
    | add p q hp hq => simp only [map_add] at hp hq ⊢; rw [hp,hq]
    | monomial n a => simp [← C_mul_X_pow_eq_monomial]
-  · simp
+  ·simp
  exact RingHom.congr_fun h p
 theorem totalDegree_map_le {A B σ : Type*} [CommSemiring A] [CommSemiring B]
   (ψ : A →+* B) (p : MvPolynomial σ A) :
@@ -4235,9 +4235,9 @@ theorem exists_away_genericLine_absolutelyIrreducible
   intro i
   refine (mem_lifts _).mp ((lifts_iff_coeff_lifts _).mpr fun m => ?_)
   by_cases hm : (Λ i).coeff m = 0
-  · rw [hm]
+  ·rw [hm]
    exact ⟨0,map_zero _⟩
-  · exact hZS _ (Finset.mem_biUnion.mpr
+  ·exact hZS _ (Finset.mem_biUnion.mpr
     ⟨i,Finset.mem_univ _,coeff_mem_coeffs hm⟩)
  choose ΛS hΛS using hΛS
  haveI : IsScalarTower k S E := IsScalarTower.of_algebraMap_eq fun c => by
@@ -4299,9 +4299,9 @@ theorem exists_away_genericLine_absolutelyIrreducible
    genericLinePolynomialCoordinates (fun i j => φ (p i j)) i := by
   intro i
   refine Fin.cases ?_ (fun j => ?_) i
-  · rw [hΛzero]
+  ·rw [hΛzero]
    simp [genericLinePolynomialCoordinates]
-  · apply mul_left_cancel₀ (Polynomial.C_ne_zero.mpr (hden j))
+  ·apply mul_left_cancel₀ (Polynomial.C_ne_zero.mpr (hden j))
    have hh := congrArg (Polynomial.map φS.toRingHom) (hΛscaled j)
    simp only [Polynomial.map_mul,Polynomial.map_add,Polynomial.map_C,
     Polynomial.map_X] at hh
@@ -4434,25 +4434,25 @@ noncomputable def hypersurface_hom_equiv_zeroSet
  invFun xy := AdjoinRoot.liftAlgHom P (MvPolynomial.aeval xy.1.1) xy.1.2 xy.2
  left_inv φ := by
   apply AdjoinRoot.algHom_ext'
-  · apply MvPolynomial.algHom_ext
+  ·apply MvPolynomial.algHom_ext
    intro i
    change Polynomial.eval₂
     (MvPolynomial.aeval (fun j => φ (AdjoinRoot.of P (MvPolynomial.X j)))).toRingHom
     (φ (AdjoinRoot.root P)) (C (MvPolynomial.X i)) =
      φ (AdjoinRoot.of P (MvPolynomial.X i))
    simp
-  · change Polynomial.eval₂
+  ·change Polynomial.eval₂
     (MvPolynomial.aeval (fun j => φ (AdjoinRoot.of P (MvPolynomial.X j)))).toRingHom
     (φ (AdjoinRoot.root P)) X = φ (AdjoinRoot.root P)
    rw [Polynomial.eval₂_X]
  right_inv xy := by
   apply Subtype.ext
   apply Prod.ext
-  · funext i
+  ·funext i
    change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom
     xy.1.2 (C (MvPolynomial.X i)) = xy.1.1 i
    simp
-  · change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom xy.1.2 X = xy.1.2
+  ·change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom xy.1.2 X = xy.1.2
    rw [Polynomial.eval₂_X]
 theorem card_hypersurface_hom_eq_zeroSet
   (P : Polynomial (MvPolynomial ι k)) :
@@ -4700,10 +4700,10 @@ theorem directedUnion_subdomain_isDomain
   push_cast
   simpa using hab
  rcases mul_eq_zero.mp hab' with h | h
- · left
+ ·left
   have : (a' : R) = 0 := by rw [h]; rfl
   simpa [ha'] using this
- · right
+ ·right
   have : (b' : R) = 0 := by rw [h]; rfl
   simpa [hb'] using this
 private theorem coeff_isSeparable_of_factor
@@ -4773,11 +4773,11 @@ theorem tensorSep_minpoly_irreducible (F K : Type*) [Field F] [Field K] [Algebra
  have hinjFK : Function.Injective (algebraMap F K) := FaithfulSMul.algebraMap_injective F K
  rw [Polynomial.Monic.irreducible_iff_natDegree hpKm]
  refine ⟨?_,?_⟩
- · intro h1
+ ·intro h1
   have : pK.natDegree = 0 := by rw [h1]; simp
   rw [hpKdeg] at this
   omega
- · intro g h hgm hhm hgh
+ ·intro g h hgm hhm hgh
   have hgdvd : g ∣ pK := ⟨h,hgh.symm⟩
   have hglift : g ∈ Polynomial.lifts (algebraMap F K) := by
    rw [Polynomial.lifts_iff_coeff_lifts]
@@ -4794,10 +4794,10 @@ theorem tensorSep_minpoly_irreducible (F K : Type*) [Field F] [Field K] [Algebra
    exact hgdvd
   obtain ⟨e,he⟩ := hg₀dvd
   rcases hirr.isUnit_or_isUnit he with hu | hu
-  · left
+  ·left
    have hz : g₀.natDegree = 0 := Polynomial.natDegree_eq_zero_of_isUnit hu
    omega
-  · right
+  ·right
    have hez : e.natDegree = 0 := Polynomial.natDegree_eq_zero_of_isUnit hu
    have hpdeg2 : p.natDegree = g₀.natDegree + e.natDegree := by
     rw [he]; exact Polynomial.natDegree_mul (hg₀mon.ne_zero)
@@ -4879,10 +4879,10 @@ theorem geomIrred_tensor_sep_isDomain (F K : Type*) [Field F] [Field K] [Algebra
   | zero => exact ⟨⊥,inferInstance,Subalgebra.zero_mem _⟩
   | tmul k s =>
     refine ⟨IntermediateField.adjoin F {s},?_,?_⟩
-    · exact IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral s)
-    · refine ⟨k ⊗ₜ[F] ⟨s,?_⟩,?_⟩
-     · exact IntermediateField.subset_adjoin F {s} (Set.mem_singleton s)
-     · show Algebra.TensorProduct.map (AlgHom.id K K) _ _ = _
+    ·exact IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral s)
+    ·refine ⟨k ⊗ₜ[F] ⟨s,?_⟩,?_⟩
+     ·exact IntermediateField.subset_adjoin F {s} (Set.mem_singleton s)
+     ·show Algebra.TensorProduct.map (AlgHom.id K K) _ _ = _
       rw [Algebra.TensorProduct.map_tmul]; rfl
   | add a b ha hb =>
     obtain ⟨L₁,hL₁,haL₁⟩ := ha
@@ -4896,8 +4896,8 @@ theorem geomIrred_tensor_sep_isDomain (F K : Type*) [Field F] [Field K] [Algebra
    rintro A₁ ⟨L₁,hL₁,rfl⟩ A₂ ⟨L₂,hL₂,rfl⟩
    refine ⟨((φ (L₁ ⊔ L₂)).range).restrictScalars ℕ,
     ⟨L₁ ⊔ L₂,IntermediateField.finiteDimensional_sup L₁ L₂,rfl⟩,?_,?_⟩
-   · exact fun x hx => hmono L₁ (L₁ ⊔ L₂) le_sup_left hx
-   · exact fun x hx => hmono L₂ (L₁ ⊔ L₂) le_sup_right hx
+   ·exact fun x hx => hmono L₁ (L₁ ⊔ L₂) le_sup_left hx
+   ·exact fun x hx => hmono L₂ (L₁ ⊔ L₂) le_sup_right hx
   ·
    intro x
    obtain ⟨L,hL,hxL⟩ := hcov x
@@ -4942,10 +4942,10 @@ private theorem flat_algebraMap_mem_nonZeroDivisors
   exact congrArg _ (h1 hab)
  rw [mem_nonZeroDivisors_iff]
  refine ⟨fun y hy => ?_,fun y hy => ?_⟩
- · apply hRinj
+ ·apply hRinj
   simp only [LinearMap.lsmul_apply,map_zero]
   rw [Algebra.smul_def]; exact hy
- · apply hRinj
+ ·apply hRinj
   simp only [LinearMap.lsmul_apply,map_zero]
   rw [Algebra.smul_def,mul_comm]; exact hy
 private theorem comap_nilradical_of_injective {R S : Type*} [CommRing R] [CommRing S]
@@ -5045,10 +5045,10 @@ theorem irreducibleSpace_baseChange_purelyInseparable
     exact Subring.add_mem _ (hext z nz hnz _ (le_max_left _ _))
      (hext w nw hnw _ (le_max_right _ _))
  constructor
- · rw [Ideal.ne_top_iff_one,mem_nilradical]
+ ·rw [Ideal.ne_top_iff_one,mem_nilradical]
   rintro ⟨k,hk⟩
   simp at hk
- · intro x y hxy
+ ·intro x y hxy
   rw [mem_nilradical] at hxy
   obtain ⟨nx,ax,hax⟩ := key x
   obtain ⟨ny,ay,hay⟩ := key y
@@ -5070,10 +5070,10 @@ theorem irreducibleSpace_baseChange_purelyInseparable
    exact ⟨k,hφinj (by rwa [map_pow,map_zero])⟩
   have hab0 : a * b = 0 := IsReduced.eq_zero _ habnil
   rcases mul_eq_zero.mp hab0 with h0 | h0
-  · left
+  ·left
    rw [mem_nilradical]
    exact ⟨q ^ N,by rw [← ha,h0,map_zero]⟩
-  · right
+  ·right
    rw [mem_nilradical]
    exact ⟨q ^ N,by rw [← hb,h0,map_zero]⟩
 set_option synthInstance.maxHeartbeats 40000 in
@@ -5126,10 +5126,10 @@ theorem perfectBase_algClosure_tensor_isField
   | zero => exact ⟨⊥,inferInstance,Subalgebra.zero_mem _⟩
   | tmul k s =>
     refine ⟨IntermediateField.adjoin P {s},?_,?_⟩
-    · exact IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral s)
-    · refine ⟨k ⊗ₜ[P] ⟨s,?_⟩,?_⟩
-     · exact IntermediateField.subset_adjoin P {s} (Set.mem_singleton s)
-     · show Algebra.TensorProduct.map (AlgHom.id L' L') _ _ = _
+    ·exact IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral s)
+    ·refine ⟨k ⊗ₜ[P] ⟨s,?_⟩,?_⟩
+     ·exact IntermediateField.subset_adjoin P {s} (Set.mem_singleton s)
+     ·show Algebra.TensorProduct.map (AlgHom.id L' L') _ _ = _
       rw [Algebra.TensorProduct.map_tmul]; rfl
   | add a b ha hb =>
     obtain ⟨L₁,hL₁,haL₁⟩ := ha
@@ -5269,11 +5269,11 @@ theorem algClosedBase_mvpoly_eq_zero_of_vanish
   intro x
   rw [map_mul,map_zero]
   by_cases hx : MvPolynomial.eval x a = 0
-  · rw [hx,zero_mul]
-  · rw [hvanish x hx,mul_zero]
+  ·rw [hx,zero_mul]
+  ·rw [hvanish x hx,mul_zero]
  rcases mul_eq_zero.mp hag with h | h
- · exact absurd h ha
- · exact h
+ ·exact absurd h ha
+ ·exact h
 open MvPolynomial in
 noncomputable def algClosedBase_myPhi (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar]
   [Algebra Ω Ebar] (ι : Type*) (lam : ι → Ω) :
@@ -5408,12 +5408,12 @@ theorem algClosedBase_isIntegral_of_relation (Ω : Type*) [Field Ω] (Ebar : Typ
   IsIntegral Ω β := by
  rw [← isAlgebraic_iff_isIntegral]
  refine ⟨∑ j ∈ Finset.range (d+1),Polynomial.C (c j) * Polynomial.X ^ j,?_,?_⟩
- · intro hp
+ ·intro hp
   apply hcd
   have := congrArg (fun q => Polynomial.coeff q d) hp
   simpa [Polynomial.finsetSum_coeff,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,
    Finset.sum_ite_eq'] using this
- · rw [map_sum,← hroot]
+ ·rw [map_sum,← hroot]
   apply Finset.sum_congr rfl
   intro j hj
   rw [map_mul,map_pow,Polynomial.aeval_C,Polynomial.aeval_X]
@@ -5454,7 +5454,7 @@ theorem algClosedBase_specialization_slice
   intro i
   have := algClosedBase_mvpoly_eq_zero_of_vanish Ω ι (a d * co v istar)
    (co u i * co v istar - co u istar * co v i) (mul_ne_zero had hvstar) ?_
-  · exact sub_eq_zero.mp this
+  ·exact sub_eq_zero.mp this
   ·
    intro lam hlam
    rw [map_mul] at hlam
@@ -5812,10 +5812,10 @@ theorem algClosedBase_tensor_isDomain
   have hxK0 : x ∈ Submodule.span ↥K₀ (b : Set F') := by rw [hb]; trivial
   refine Submodule.span_induction (p := fun y _ => y ∈ Submodule.span Kt (b : Set F'))
    ?_ ?_ ?_ ?_ hxK0
-  · intro y hy; exact Submodule.subset_span hy
-  · exact Submodule.zero_mem _
-  · intro y z _ _ hy hz; exact Submodule.add_mem _ hy hz
-  · intro a y _ hy
+  ·intro y hy; exact Submodule.subset_span hy
+  ·exact Submodule.zero_mem _
+  ·intro y z _ _ hy hz; exact Submodule.add_mem _ hy hz
+  ·intro a y _ hy
    have hrw : a • y = (efield.symm a) • y := by
     rw [Algebra.smul_def,Algebra.smul_def,hKtmap,AlgEquiv.apply_symm_apply]
    rw [hrw]; exact Submodule.smul_mem _ _ hy
@@ -5967,9 +5967,9 @@ theorem reducedQuotient_isField_of_qpow
   obtain ⟨t,rfl⟩ := Ideal.Quotient.mk_surjective x
   obtain ⟨n,a,ha⟩ := hkey t
   refine ⟨Polynomial.X ^ (q ^ n) - Polynomial.C a,?_,?_⟩
-  · apply Polynomial.monic_X_pow_sub_C
+  ·apply Polynomial.monic_X_pow_sub_C
    exact (Nat.one_le_iff_ne_zero).mp (Nat.one_le_pow _ _ hq)
-  · rw [Polynomial.eval₂_sub,Polynomial.eval₂_X_pow,Polynomial.eval₂_C]
+  ·rw [Polynomial.eval₂_sub,Polynomial.eval₂_X_pow,Polynomial.eval₂_C]
    have : (Ideal.Quotient.mk N) t ^ (q ^ n) = algebraMap L (T ⧸ N) a := by
     rw [← map_pow]
     show (Ideal.Quotient.mk N) (t ^ (q^n)) = (Ideal.Quotient.mk N) (algebraMap L T a)
@@ -6010,8 +6010,8 @@ theorem tensor_qpow_mem_rightRange
     simpa [iterateFrobenius_def] using this
    rw [hadd]
    refine Subring.add_mem _ ?_ ?_
-   · exact hmono z nz _ hnz (le_max_left _ _)
-   · exact hmono w nw _ hnw (le_max_right _ _)
+   ·exact hmono z nz _ hnz (le_max_left _ _)
+   ·exact hmono w nw _ hnw (le_max_right _ _)
 theorem nilradicalIsPrime_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B)
   (hB : (nilradical B).IsPrime) : (nilradical A).IsPrime := by
  have h1 : nilradical A = Ideal.comap (e : A →+* B) (nilradical B) := by
@@ -6043,13 +6043,13 @@ theorem fg_top_of_span_adjoin
   have hcomap :
     (IntermediateField.adjoin Ls (s : Set L)).toSubfield ≤ Subfield.comap φ K.toSubfield := by
    apply IntermediateField.adjoin_le_subfield
-   · intro y hy
+   ·intro y hy
     obtain ⟨c,rfl⟩ := hy
     simp only [SetLike.mem_coe,Subfield.mem_comap]
     obtain ⟨p,hp⟩ := hLs c
     rw [← hp]
     exact K.algebraMap_mem p
-   · intro y hy
+   ·intro y hy
     simp only [SetLike.mem_coe,Subfield.mem_comap]
     exact hsK ⟨y,hy,rfl⟩
   rw [hs] at hcomap
@@ -6060,10 +6060,10 @@ theorem fg_top_of_span_adjoin
  intro y _
  have hy : y ∈ Submodule.span P (Set.range φ) := by rw [hspan]; trivial
  refine Submodule.span_induction ?_ ?_ ?_ ?_ hy
- · rintro _ ⟨l,rfl⟩; exact hφL l
- · exact zero_mem _
- · intro a b _ _ ha hb; exact add_mem ha hb
- · intro p a _ ha; exact Submodule.smul_mem K.toSubmodule p ha
+ ·rintro _ ⟨l,rfl⟩; exact hφL l
+ ·exact zero_mem _
+ ·intro a b _ _ ha hb; exact add_mem ha hb
+ ·intro p a _ ha; exact Submodule.smul_mem K.toSubmodule p ha
 theorem span_range_includeRight_map_eq_top
   (Ls : Type*) [Field Ls] (P : Type*) [Field P] [Algebra Ls P]
   (L : Type*) [Field L] [Algebra Ls L]
@@ -6228,10 +6228,10 @@ theorem perfectBase_reducedQuotient_field_abstract
    rw [Ideal.Quotient.eq_zero_iff_mem]
   rw [hk]
  refine ⟨(P ⊗[Ls] L) ⧸ nilradical (P ⊗[Ls] L),fieldInst,inferInstance,g,hsurj,hker,?_,?_⟩
- · obtain ⟨s,hs⟩ := hfgL
+ ·obtain ⟨s,hs⟩ := hfgL
   refine fg_top_of_span_adjoin Ls P L _ ((g : (P ⊗[Ls] L) →+* _).comp
    (Algebra.TensorProduct.includeRight : L →ₐ[Ls] (P ⊗[Ls] L)).toRingHom) s hs ?_ ?_
-  · intro c
+  ·intro c
    refine ⟨algebraMap Ls P c,?_⟩
    rw [RingHom.comp_apply]
    show algebraMap P ((P ⊗[Ls] L) ⧸ nilradical (P ⊗[Ls] L)) (algebraMap Ls P c)
@@ -6243,8 +6243,8 @@ theorem perfectBase_reducedQuotient_field_abstract
      Algebra.TensorProduct.algebraMap_apply,Algebra.algebraMap_eq_smul_one,
      Algebra.algebraMap_eq_smul_one,← TensorProduct.smul_tmul]
    rw [h1,AlgHom.commutes]
-  · exact span_range_includeRight_map_eq_top Ls P L _ g hsurj
- · exact perfectBase_reducedQuotient_sepClosed Ls P L hsc _ g hsurj
+  ·exact span_range_includeRight_map_eq_top Ls P L _ g hsurj
+ ·exact perfectBase_reducedQuotient_sepClosed Ls P L hsc _ g hsurj
 theorem perfectBase_reducedQuotient_field
   (Ls : Type uLs) [Field Ls] (Ebar : Type uEbar) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
   (L : Type uL) [Field L] [Algebra Ls L]
@@ -6305,12 +6305,12 @@ theorem tensorAlgClosed_perfectBase_irreducible_colimit
   | zero => exact ⟨⊥,IntermediateField.fg_bot,Subalgebra.zero_mem _⟩
   | tmul e s =>
     refine ⟨IntermediateField.adjoin Ls {s},?_,?_⟩
-    · have h := IntermediateField.fg_adjoin_finset (F := Ls) ({s} : Finset L)
+    ·have h := IntermediateField.fg_adjoin_finset (F := Ls) ({s} : Finset L)
      rw [Finset.coe_singleton] at h
      exact h
-    · refine ⟨e ⊗ₜ[Ls] ⟨s,?_⟩,?_⟩
-     · exact IntermediateField.subset_adjoin Ls {s} (Set.mem_singleton s)
-     · show Algebra.TensorProduct.map (AlgHom.id Ebar Ebar) _ _ = _
+    ·refine ⟨e ⊗ₜ[Ls] ⟨s,?_⟩,?_⟩
+     ·exact IntermediateField.subset_adjoin Ls {s} (Set.mem_singleton s)
+     ·show Algebra.TensorProduct.map (AlgHom.id Ebar Ebar) _ _ = _
       rw [Algebra.TensorProduct.map_tmul]; rfl
   | add a b ha hb =>
     obtain ⟨M₁,hM₁,haM₁⟩ := ha
@@ -6328,9 +6328,9 @@ theorem tensorAlgClosed_perfectBase_irreducible_colimit
   rw [map_zero,e1]
   exact hn
  constructor
- · rw [Ideal.ne_top_iff_one,mem_nilradical]
+ ·rw [Ideal.ne_top_iff_one,mem_nilradical]
   exact not_isNilpotent_one
- · intro a b hab
+ ·intro a b hab
   rw [mem_nilradical] at hab
   obtain ⟨Ma,hMa,ha⟩ := hcov a
   obtain ⟨Mb,hMb,hb⟩ := hcov b
@@ -6351,8 +6351,8 @@ theorem tensorAlgClosed_perfectBase_irreducible_colimit
     φ M x ∈ nilradical (Ebar ⊗[Ls] L) := fun x hx =>
    mem_nilradical.mpr ((mem_nilradical.mp hx).map (φ M).toRingHom)
   rcases hMprime.mem_or_mem hmem with h | h
-  · exact Or.inl (ha'' ▸ hpush _ h)
-  · exact Or.inr (hb'' ▸ hpush _ h)
+  ·exact Or.inl (ha'' ▸ hpush _ h)
+  ·exact Or.inr (hb'' ▸ hpush _ h)
 theorem tensorAlgClosed_irreducible_of_perfectBase_domain
   (Ls : Type uLs) [Field Ls] (Ebar : Type uEbar) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
   (L : Type uL) [Field L] [Algebra Ls L]
@@ -6469,8 +6469,8 @@ private theorem isPrime_nilradical_tensorProduct_of_forall_finiteDimensional
   nilradical_eq_comap_of_injective _
    (injective_tensorProduct_map_id E.val E.val.toRingHom.injective)
  refine Ideal.isPrime_iff.2 ⟨fun htop => (h ⊥ inferInstance).ne_top ?_,fun {x y} hxy => ?_⟩
- · rw [key ⊥,htop,Ideal.comap_top]
- · obtain ⟨E₁,h₁,hx⟩ := exists_finiteDimensional_mem_range (R := R) x
+ ·rw [key ⊥,htop,Ideal.comap_top]
+ ·obtain ⟨E₁,h₁,hx⟩ := exists_finiteDimensional_mem_range (R := R) x
   obtain ⟨E₂,h₂,hy⟩ := exists_finiteDimensional_mem_range (R := R) y
   obtain ⟨E,hE₁,hE₂,hfd⟩ :
     ∃ E : IntermediateField k K,E₁ ≤ E ∧ E₂ ≤ E ∧ FiniteDimensional k E :=
@@ -6483,8 +6483,8 @@ private theorem isPrime_nilradical_tensorProduct_of_forall_finiteDimensional
     (nilradical (R ⊗[k] K)) := by
    rw [Ideal.mem_comap,map_mul,ha,hb]; exact hxy
   rcases hprime.mem_or_mem hab with hm | hm
-  · exact Or.inl (by rw [← ha]; exact Ideal.mem_comap.1 hm)
-  · exact Or.inr (by rw [← hb]; exact Ideal.mem_comap.1 hm)
+  ·exact Or.inl (by rw [← ha]; exact Ideal.mem_comap.1 hm)
+  ·exact Or.inr (by rw [← hb]; exact Ideal.mem_comap.1 hm)
 end TensorMap
 private theorem isPrime_nilradical_tensorProduct_of_isSepClosed (K : Type*) [Field K]
   [IsSepClosed K] (A B : Type*) [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
@@ -6495,12 +6495,12 @@ private theorem isPrime_nilradical_tensorProduct_of_isSepClosed (K : Type*) [Fie
  refine isPrime_nilradical_of_ker_le_nilradical
   (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ K (nilradical A))
    (Ideal.Quotient.mkₐ K (nilradical B))) ?_ ?_
- · rw [Algebra.TensorProduct.map_ker _ _ (Ideal.Quotient.mkₐ_surjective K _)
+ ·rw [Algebra.TensorProduct.map_ker _ _ (Ideal.Quotient.mkₐ_surjective K _)
    (Ideal.Quotient.mkₐ_surjective K _),← RingHom.ker_coe_toRingHom,
    ← RingHom.ker_coe_toRingHom (Ideal.Quotient.mkₐ K (nilradical B)),
    Ideal.Quotient.mkₐ_ker,Ideal.Quotient.mkₐ_ker]
   exact sup_le (map_nilradical_le _) (map_nilradical_le _)
- · have hF : (nilradical ((A ⧸ nilradical A) ⊗[K]
+ ·have hF : (nilradical ((A ⧸ nilradical A) ⊗[K]
     FractionRing (B ⧸ nilradical B))).IsPrime := by
    rw [← PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical]
    exact geomPure_baseChange_irreducible K (A ⧸ nilradical A)
@@ -6683,7 +6683,7 @@ theorem solution (k K : Type u) [Field k] [Field K] [Algebra k K] :
   GeometricallyIrreducible (Spec.map (ofHom (algebraMap k K))) ↔
    GeometricallyIrreducible (Spec.map (ofHom (algebraMap k⟮X⟯ K⟮X⟯))) := by
  refine ⟨fun h ↦ ?_,fun h ↦ ?_⟩
- · refine (Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum_tensorProduct
+ ·refine (Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum_tensorProduct
    k⟮X⟯ K⟮X⟯).mpr fun Ω _ _ ↦ ?_
   let _ : Algebra k Ω := ((algebraMap k⟮X⟯ Ω).comp (algebraMap k k⟮X⟯)).toAlgebra
   have _ : IsScalarTower k k⟮X⟯ Ω := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -6692,7 +6692,7 @@ theorem solution (k K : Type u) [Field k] [Field K] [Algebra k K] :
    ← PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical]
   exact (Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum_tensorProduct
    k K).mp h Ω
- · exact geometricallyIrreducible_of_isPrime_nilradical k K (AlgebraicClosure k⟮X⟯)
+ ·exact geometricallyIrreducible_of_isPrime_nilradical k K (AlgebraicClosure k⟮X⟯)
    ((isPrime_nilradical_tensorProduct_ratFunc_iff k K (AlgebraicClosure k⟮X⟯)).mpr
     (PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical.mp
      ((Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum_tensorProduct
@@ -6749,7 +6749,6 @@ private def IntermediateField.ringEquivOfMemIff {F F' E : Type*} [Field F] [Fiel
  right_inv _ := rfl
  map_mul' _ _ := rfl
  map_add' _ _ := rfl
-attribute [local simp] IntermediateField.coe_ringEquivOfMemIff
 section RatFuncMap
 variable {M L : Type u} [Field M] [Field L] [Algebra M L]
 private theorem algebraMap_ratFunc_algebraMap (p : M[X]) :
@@ -6803,9 +6802,9 @@ private theorem algebraMap_algEquivOfTranscendental_comm (hxM : Transcendental M
     (IntermediateField.ringEquivOfMemIff (L⟮x⟯ : IntermediateField L K) _
      mem_adjoin_range_algebraMap_iff)).toRingHom.comp
     (algebraMap (RatFunc M) (RatFunc L)))) (fun a ↦ ?_) ?_) u)
- · simp [algebraMap_ratFunc_C,RatFunc.coe_algEquivOfTranscendental_C,
+ ·simp [algebraMap_ratFunc_C,RatFunc.coe_algEquivOfTranscendental_C,
    IsScalarTower.algebraMap_apply M L K]
- · simp [algebraMap_ratFunc_X]
+ ·simp [algebraMap_ratFunc_X]
 end Tower
 theorem solution
   {M L K : Type u} [Field M] [Field L] [Field K] [Algebra M L] [Algebra M K] [Algebra L K]
@@ -7049,7 +7048,7 @@ theorem solution (k K : Type u) [Field k]
   [Field K] [Algebra k K] :
   separableClosure k K = ⊥ ↔ GeometricallyIrreducible (Spec.map (ofHom (algebraMap k K))) := by
  constructor
- · intro h
+ ·intro h
   have := isPurelyInseparable_of_separableClosure_eq_bot h (algebraicClosure k K)
   have h1 : Algebra.IsGeometricallyIrreducible k ↥(algebraicClosure k K) :=
    isGeometricallyIrreducible_of_isPurelyInseparable k _
@@ -7057,7 +7056,7 @@ theorem solution (k K : Type u) [Field k]
    Algebra.IsGeometricallyIrreducible.of_algebraicClosure_eq_bot _ K
     (algebraicClosure.algebraicClosure_eq_bot k K)
   exact Algebra.IsGeometricallyIrreducible.trans k ↥(algebraicClosure k K) K
- · intro h
+ ·intro h
   rw [eq_bot_iff,SetLike.le_def]
   intro α hα
   have hsep : IsSeparable k α := mem_separableClosure_iff.mp hα
@@ -7128,9 +7127,9 @@ private noncomputable def translatePolynomialEquiv
     (translatePolynomial_comp k K n c a)
  have hf : Function.Bijective f := by
   constructor
-  · intro x y h
+  ·intro x y h
    rw [← hleft x,← hleft y,h]
-  · intro y
+  ·intro y
    exact ⟨translatePolynomial k K n c (-a) y,hright y⟩
  exact AlgEquiv.ofBijective f hf
 private noncomputable def translateFractionRing
@@ -7326,17 +7325,17 @@ private theorem exists_mem_adjoin_of_separable_family
  have hSM : S.toSubfield ≤ M.toSubfield := by
   rw [← hgen i j hij]
   apply IntermediateField.adjoin_le_subfield
-  · rintro a ⟨b,rfl⟩
+  ·rintro a ⟨b,rfl⟩
    exact hLM (L.algebraMap_mem b)
-  · intro a ha
+  ·intro a ha
    rcases Set.mem_insert_iff.mp ha with rfl | ha
-   · exact hLM hti
-   · exact Set.mem_singleton_iff.mp ha ▸ htj
+   ·exact hLM hti
+   ·exact Set.mem_singleton_iff.mp ha ▸ htj
  have hsup : (IntermediateField.adjoin S {z i}).toSubfield ≤ M.toSubfield := by
   apply IntermediateField.adjoin_le_subfield
-  · rintro a ⟨b,rfl⟩
+  ·rintro a ⟨b,rfl⟩
    exact hSM b.property
-  · intro a ha
+  ·intro a ha
    exact Set.mem_singleton_iff.mp ha ▸ hLM hLi
  apply hsup
  rw [heq]
@@ -7360,12 +7359,12 @@ private theorem map_adjoin_of_translate
    IntermediateField.adjoin F (Set.range x) := by
  let B := IntermediateField.adjoin F (Set.range x)
  apply le_antisymm
- · rw [IntermediateField.adjoin_map]
+ ·rw [IntermediateField.adjoin_map]
   apply IntermediateField.adjoin_le_iff.mpr
   rintro _ ⟨_,⟨i,rfl⟩,rfl⟩
   rw [AlgEquiv.coe_toAlgHom,he]
   exact B.add_mem (IntermediateField.subset_adjoin F _ ⟨i,rfl⟩) (B.algebraMap_mem _)
- · apply IntermediateField.adjoin_le_iff.mpr
+ ·apply IntermediateField.adjoin_le_iff.mpr
   rintro _ ⟨i,rfl⟩
   have hx : e (x i) ∈ B.map e.toAlgHom :=
    ⟨x i,IntermediateField.subset_adjoin F _ ⟨i,rfl⟩,rfl⟩
@@ -7382,10 +7381,10 @@ private theorem mem_adjoin_map_iff
    IntermediateField.adjoin_map]
   simp
  refine ⟨fun hz ↦ ?_,fun hz ↦ ?_⟩
- · have : e z ∈ ((IntermediateField.adjoin B {t}).restrictScalars F).map e.toAlgHom :=
+ ·have : e z ∈ ((IntermediateField.adjoin B {t}).restrictScalars F).map e.toAlgHom :=
    ⟨z,hz,rfl⟩
   rwa [h] at this
- · obtain ⟨w,hw,hew⟩ :
+ ·obtain ⟨w,hw,hew⟩ :
     e z ∈ ((IntermediateField.adjoin B {t}).restrictScalars F).map e.toAlgHom := by
    rwa [h]
   exact e.injective hew ▸ hw
@@ -7433,12 +7432,12 @@ private theorem adjoin_pair_affine
   rw [← heq]
   exact L.div_mem (L.sub_mem hb ha) (L.sub_mem (L.algebraMap_mem _) (L.algebraMap_mem _))
  apply le_antisymm
- · refine IntermediateField.adjoin_le_iff.mpr ?_
+ ·refine IntermediateField.adjoin_le_iff.mpr ?_
   rintro z (rfl | rfl) <;> exact M.add_mem hx (M.mul_mem (M.algebraMap_mem _) hy)
- · refine IntermediateField.adjoin_le_iff.mpr ?_
+ ·refine IntermediateField.adjoin_le_iff.mpr ?_
   rintro z (rfl | rfl)
-  · simpa using L.sub_mem ha (L.mul_mem (L.algebraMap_mem a) hyL)
-  · exact hyL
+  ·simpa using L.sub_mem ha (L.mul_mem (L.algebraMap_mem a) hyL)
+  ·exact hyL
 private theorem transcendental_add_mul
   {F E : Type u} [Field F] [Field E] [Algebra F E]
   {x y : E} (hx : IsAlgebraic F x) (hy : Transcendental F y)
@@ -7543,10 +7542,10 @@ private theorem adjoin_base_le
   (s : Set E) : (IntermediateField.adjoin F s).toSubfield ≤
    (IntermediateField.adjoin K s).toSubfield := by
  apply IntermediateField.adjoin_le_subfield
- · rintro z ⟨a,rfl⟩
+ ·rintro z ⟨a,rfl⟩
   rw [IsScalarTower.algebraMap_apply F K E]
   exact IntermediateField.algebraMap_mem _ _
- · exact IntermediateField.subset_adjoin K s
+ ·exact IntermediateField.subset_adjoin K s
 private theorem mem_adjoin_range_iff
   {F K E : Type u} [Field F] [Field K] [Field E]
   [Algebra F K] [Algebra K E] [Algebra F E] [IsScalarTower F K E]
@@ -7556,13 +7555,13 @@ private theorem mem_adjoin_range_iff
  let D := IntermediateField.adjoin A (Set.range (algebraMap K E))
  let C := IntermediateField.adjoin K {t}
  constructor
- · apply IntermediateField.adjoin_le_subfield
-  · rintro z ⟨a,rfl⟩
+ ·apply IntermediateField.adjoin_le_subfield
+  ·rintro z ⟨a,rfl⟩
    exact adjoin_base_le F K E {t} a.property
-  · exact C.set_range_subset
- · apply IntermediateField.adjoin_le_subfield
-  · exact IntermediateField.subset_adjoin A _
-  · intro w hw
+  ·exact C.set_range_subset
+ ·apply IntermediateField.adjoin_le_subfield
+  ·exact IntermediateField.subset_adjoin A _
+  ·intro w hw
    rw [Set.mem_singleton_iff.mp hw]
    exact self_mem_adjoin_adjoin t _
 private theorem isGeometricallyIrreducible_adjoin_transcendental
@@ -7660,7 +7659,7 @@ private theorem isGeometricallyIrreducible_adjoin_finset
   have ht : Transcendental C (x i) :=
    IntermediateField.transcendental_adjoin_iff.mpr (hx.transcendental_adjoin hi)
   apply isGeometricallyIrreducible_adjoin_of_restrictScalars_eq B C (x i) ht hC B' C' <;>
-  · rw [IntermediateField.adjoin_adjoin_left]
+  ·rw [IntermediateField.adjoin_adjoin_left]
    congr 1
    simp [Finset.coe_insert,Set.image_insert_eq]
 private theorem isGeometricallyIrreducible_of_adjoin_eq_top
@@ -7714,11 +7713,11 @@ private theorem algebraMap_mem_adjoin_image
  let M := IntermediateField.adjoin (IntermediateField.adjoin F {t}) (algebraMap E L '' s)
  have hle : (IntermediateField.adjoin F s).toSubfield ≤ M.toSubfield.comap (algebraMap E L) := by
   apply IntermediateField.adjoin_le_subfield
-  · rintro _ ⟨a,rfl⟩
+  ·rintro _ ⟨a,rfl⟩
    show algebraMap E L (algebraMap F E a) ∈ M
    rw [← IsScalarTower.algebraMap_apply F E L]
    exact M.algebraMap_mem (algebraMap F (IntermediateField.adjoin F {t}) a)
-  · intro b hb
+  ·intro b hb
    exact IntermediateField.subset_adjoin _ _ ⟨b,hb,rfl⟩
  exact hle hz
 private theorem adjoin_adjoin_transcendental_eq_top
@@ -7737,9 +7736,9 @@ private theorem adjoin_adjoin_transcendental_eq_top
   simpa [M,A,Set.range_comp] using algebraMap_mem_adjoin_image t (Set.range x) hz
  have hle : (IntermediateField.adjoin E {t}).toSubfield ≤ M.toSubfield := by
   apply IntermediateField.adjoin_le_subfield
-  · rintro z ⟨a,rfl⟩
+  ·rintro z ⟨a,rfl⟩
    exact hE a
-  · intro z hz
+  ·intro z hz
    rw [Set.mem_singleton_iff.mp hz]
    exact self_mem_adjoin_adjoin t _
  exact top_unique fun z _ ↦ hle (by rw [ht]; trivial)
@@ -7776,14 +7775,14 @@ private theorem isGeometricallyIrreducible_of_adjoin_transcendental
  have hc : (algebraMap A L).comp f =
    g.toRingHom.comp (algebraMap (RatFunc F) (RatFunc E)) := by
   apply ratFunc_ringHom_ext
-  · intro a
+  ·intro a
    simp only [RingHom.comp_apply,ratFunc_algebraMap_C]
    show ((RatFunc.algEquivOfTranscendental t (ht.of_tower_top F)) (RatFunc.C a) : L) =
     g (RatFunc.C (algebraMap F E a))
    rw [← RatFunc.algebraMap_eq_C,AlgEquiv.commutes,
     ← RatFunc.algebraMap_eq_C,AlgEquiv.commutes]
    exact IsScalarTower.algebraMap_apply F E L a
-  · simp only [RingHom.comp_apply,ratFunc_algebraMap_X]
+  ·simp only [RingHom.comp_apply,ratFunc_algebraMap_X]
    show ((RatFunc.algEquivOfTranscendental t (ht.of_tower_top F)) RatFunc.X : L) =
     ((RatFunc.algEquivOfTranscendental t ht) RatFunc.X : L)
    simp only [RatFunc.algEquivOfTranscendental_X]
@@ -7804,15 +7803,15 @@ private theorem adjoin_baseChange_comm
  have htC : t ∈ C := IntermediateField.mem_adjoin_simple_self B t
  have hAD : t ∈ D := self_mem_adjoin_adjoin t _
  apply le_antisymm
- · apply IntermediateField.adjoin_le_subfield
-  · rintro _ ⟨a,rfl⟩
+ ·apply IntermediateField.adjoin_le_subfield
+  ·rintro _ ⟨a,rfl⟩
    exact adjoin_base_le F B L {t} a.property
-  · rintro _ ⟨b,hb,rfl⟩
+  ·rintro _ ⟨b,hb,rfl⟩
    exact C.algebraMap_mem ⟨b,IntermediateField.subset_adjoin F s hb⟩
- · apply IntermediateField.adjoin_le_subfield
-  · rintro _ ⟨b,rfl⟩
+ ·apply IntermediateField.adjoin_le_subfield
+  ·rintro _ ⟨b,rfl⟩
    exact algebraMap_mem_adjoin_image t s b.property
-  · intro z hz
+  ·intro z hz
    rwa [Set.mem_singleton_iff.mp hz]
 theorem isGeometricallyIrreducible_adjoin_linearCombination
   (k K Ω : Type u) [Field k] [Field K] [Field Ω]
@@ -7879,11 +7878,11 @@ theorem isGeometricallyIrreducible_adjoin_linearCombination
   have h := algebraicIndependent_adjoin_transcendental hind hT
   rw [hξ,hδ]
   convert h using 1
-  · funext i
+  ·funext i
    cases i with
    | inl i => rfl
    | inr b => cases b <;> rfl
-  · rfl
+  ·rfl
  have hL := isGeometricallyIrreducible_linearCombination_of_infinite k' K' L n x' g'
   hgen' hx' (isGeometricallyIrreducible_of_adjoin_eq_top k' K' L x' hx' hgen' hK')
   hfg' c' hind'
@@ -8008,9 +8007,9 @@ theorem isGeometricallyIrreducible_lineCut [hL : Algebra.IsGeometricallyIrreduci
    convert hAI.comp f hf using 1
    funext o
    rcases o with i | _ | _
-   · simp [f]
-   · simp [f,hξ]
-   · simp [f])
+   ·simp [f]
+   ·simp [f,hξ]
+   ·simp [f])
  exact hξ ▸ key
 theorem algebraicIndependent_adjoin_lineCut {ι : Type*} {x : Fin 2 → Ω}
   (hx : AlgebraicIndependent L x) {s t : L} {w : ι → L}
@@ -8094,8 +8093,8 @@ theorem adjoin_range_algebraMap_eq_top_of_subset {Ω : Type*} [Field Ω] [Algebr
   rw [IntermediateField.adjoin_toSubfield]
   refine Subfield.closure_le.mpr ?_
   rintro _ (⟨l,rfl⟩ | ⟨i,rfl⟩)
-  · exact hL l
-  · exact M.algebraMap_mem (⟨x i,hx ⟨i,rfl⟩⟩ : F)
+  ·exact hL l
+  ·exact M.algebraMap_mem (⟨x i,hx ⟨i,rfl⟩⟩ : F)
  exact hle hz
 omit [Algebra k K] [Algebra K L] [IsScalarTower k K L] [Algebra E L] [Algebra k L]
  [IsScalarTower k E L] in
@@ -8106,11 +8105,11 @@ theorem adjoin_range_comp_union_eq_restrictScalars {Ω : Type*} [Field Ω] [Alge
    (IntermediateField.adjoin E T).restrictScalars k := by
  set M := IntermediateField.adjoin k (Set.range (algebraMap E Ω ∘ p) ∪ T)
  refine le_antisymm ?_ fun z hz => ?_
- · rw [IntermediateField.adjoin_le_iff]
+ ·rw [IntermediateField.adjoin_le_iff]
   rintro _ (⟨i,rfl⟩ | hT)
-  · exact IntermediateField.algebraMap_mem _ (p i)
-  · exact IntermediateField.subset_adjoin E T hT
- · have hE : ∀ e : E,algebraMap E Ω e ∈ M := by
+  ·exact IntermediateField.algebraMap_mem _ (p i)
+  ·exact IntermediateField.subset_adjoin E T hT
+ ·have hE : ∀ e : E,algebraMap E Ω e ∈ M := by
    intro e
    have he : e ∈ IntermediateField.adjoin k (Set.range p) := hp ▸ IntermediateField.mem_top
    have hmap : IsScalarTower.toAlgHom k E Ω e ∈
@@ -8123,8 +8122,8 @@ theorem adjoin_range_comp_union_eq_restrictScalars {Ω : Type*} [Field Ω] [Alge
    rw [IntermediateField.adjoin_toSubfield]
    refine Subfield.closure_le.mpr ?_
    rintro _ (⟨e,rfl⟩ | hT)
-   · exact hE e
-   · exact IntermediateField.subset_adjoin k _ (Set.mem_union_right _ hT)
+   ·exact hE e
+   ·exact IntermediateField.subset_adjoin k _ (Set.mem_union_right _ hT)
   exact hle hz'
 omit [Algebra k K] [Algebra K L] [IsScalarTower k K L] [Algebra E L] [Algebra k L]
  [IsScalarTower k E L] in
@@ -8162,13 +8161,13 @@ theorem range_lastCases {α β : Type*} {n : ℕ} (a : β → α) (b : Fin n × 
    Set.range b ∪ Set.range a := by
  ext z
  constructor
- · rintro ⟨⟨i,j⟩,rfl⟩
+ ·rintro ⟨⟨i,j⟩,rfl⟩
   induction i using Fin.lastCases with
   | last => exact Or.inr ⟨j,by simp⟩
   | cast i => exact Or.inl ⟨(i,j),by simp⟩
- · rintro (⟨⟨i,j⟩,rfl⟩ | ⟨j,rfl⟩)
-  · exact ⟨(i.castSucc,j),by simp⟩
-  · exact ⟨(Fin.last n,j),by simp⟩
+ ·rintro (⟨⟨i,j⟩,rfl⟩ | ⟨j,rfl⟩)
+  ·exact ⟨(i.castSucc,j),by simp⟩
+  ·exact ⟨(Fin.last n,j),by simp⟩
 theorem algebraicIndependent_three_of_option {ι : Type*} {ξ : A} {x : Fin 2 → A} {z : ι → A}
   (h : AlgebraicIndependent R fun o : Option (Fin 2 ⊕ ι) => o.elim ξ (Sum.elim x z)) :
   AlgebraicIndependent R ![x 0,x 1,ξ] := by
@@ -8197,9 +8196,9 @@ namespace IntermediateField
 theorem adjoin_simple_smul {K L : Type*} [Field K] [Field L] [Algebra K L] {c : K}
   (hc : c ≠ 0) (x : L) : K⟮c • x⟯ = K⟮x⟯ := by
  refine le_antisymm ?_ ?_ <;> rw [adjoin_simple_le_iff]
- · rw [Algebra.smul_def]
+ ·rw [Algebra.smul_def]
   exact mul_mem (algebraMap_mem _ c) (mem_adjoin_simple_self K x)
- · have hmem : algebraMap K L c⁻¹ * (c • x) ∈ K⟮c • x⟯ :=
+ ·have hmem : algebraMap K L c⁻¹ * (c • x) ∈ K⟮c • x⟯ :=
    mul_mem (algebraMap_mem _ c⁻¹) (mem_adjoin_simple_self K (c • x))
   rwa [← Algebra.smul_def,smul_smul,inv_mul_cancel₀ hc,one_smul] at hmem
 end IntermediateField
@@ -8240,7 +8239,7 @@ theorem exists_integral_primitive_element_of_isFractionRing :
   intro n
   rw [coeff_scaleRoots]
   rcases lt_trichotomy n P.natDegree with hn | hn | hn
-  · obtain ⟨r,hr⟩ := hb n (Finset.mem_range.mpr (by lia))
+  ·obtain ⟨r,hr⟩ := hb n (Finset.mem_range.mpr (by lia))
    refine ⟨r * (b : R) ^ (P.natDegree - n - 1),?_⟩
    have hpow : c ^ (P.natDegree - n) = c * c ^ (P.natDegree - n - 1) := by
     rw [← pow_succ']
@@ -8249,16 +8248,16 @@ theorem exists_integral_primitive_element_of_isFractionRing :
    rw [Algebra.smul_def,← hcdef] at hr
    rw [map_mul,map_pow,hpow,← hcdef,← mul_assoc,hr]
    ring
-  · subst hn
+  ·subst hn
    rw [hPmonic.coeff_natDegree,Nat.sub_self,pow_zero,one_mul]
    exact ⟨1,map_one _⟩
-  · rw [P.coeff_eq_zero_of_natDegree_lt hn,zero_mul]
+  ·rw [P.coeff_eq_zero_of_natDegree_lt hn,zero_mul]
    exact ⟨0,map_zero _⟩
  obtain ⟨F,hFmap,-,hFmonic⟩ :=
   lifts_and_natDegree_eq_and_monic hlifts ((monic_scaleRoots_iff c).mpr hPmonic)
  refine ⟨F,c • α,hFmonic,?_,?_⟩
- · rw [hFmap,hPdef,minpoly_scaleRoots_smul hc0 hint]
- · rw [IntermediateField.adjoin_simple_smul hc0,hα]
+ ·rw [hFmap,hPdef,minpoly_scaleRoots_smul hc0 hint]
+ ·rw [IntermediateField.adjoin_simple_smul hc0,hα]
 end Field
 end
 end PortModule12
@@ -8325,11 +8324,11 @@ theorem exists_primitive_hypersurface_model (k K : Type u) [Field k] [PerfectFie
   apply map_injective (algebraMap R0 M) hinj
   rw [← minpoly.isIntegrallyClosed_eq_field_fractions' M hint,hFmin]
  refine ⟨n,t,β,F,ht,hFm,fun f => ?_,?_,?_⟩
- · rw [hAeq,← aeval_def,← hmin]
+ ·rw [hAeq,← aeval_def,← hmin]
   exact minpoly.isIntegrallyClosed_dvd_iff hint f
- · rw [hAeq,← aeval_def,← aeval_map_algebraMap M,← derivative_map,hFmin]
+ ·rw [hAeq,← aeval_def,← aeval_map_algebraMap M,← derivative_map,hFmin]
   exact (Algebra.IsSeparable.isSeparable M β).aeval_derivative_ne_zero (minpoly.aeval M β)
- · rw [← IntermediateField.adjoin_adjoin_left,← hM,hβ,IntermediateField.restrictScalars_top]
+ ·rw [← IntermediateField.adjoin_adjoin_left,← hM,hβ,IntermediateField.restrictScalars_top]
 end Field
 end
 end PortModule13
@@ -8362,18 +8361,18 @@ theorem exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence (k 
   refine ⟨k,K,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
    inferInstance,inferInstance,inferInstance,Fin.elim0,?_,?_,inferInstance,?_,?_,?_,?_,
    fun i => i.elim0⟩
-  · exact algebraicIndependent_empty_type
-  · refine top_le_iff.mp fun z _ => ?_
+  ·exact algebraicIndependent_empty_type
+  ·refine top_le_iff.mp fun z _ => ?_
    exact IntermediateField.algebraMap_mem _ z
-  · simp
-  · let f : Option ι → Option (Fin 0 ⊕ ι) := fun o => o.elim none fun j => some (Sum.inr j)
+  ·simp
+  ·let f : Option ι → Option (Fin 0 ⊕ ι) := fun o => o.elim none fun j => some (Sum.inr j)
    have hf : Function.Injective f := by
     rintro (_ | _) (_ | _) <;> simp [f]
    convert hind.comp f hf using 1
    funext o
    rcases o with _ | _ <;> simp [f]
-  · exact algebraicIndependent_empty_type
-  · refine top_le_iff.mp fun z _ => ?_
+  ·exact algebraicIndependent_empty_type
+  ·refine top_le_iff.mp fun z _ => ?_
    exact IntermediateField.algebraMap_mem _ z
  | succ n ih =>
   let w' : Option ι → K := fun o => o.elim (t (Fin.last n)) w
@@ -8438,7 +8437,7 @@ theorem exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence (k 
      ← IsScalarTower.algebraMap_apply E L Ω]
   refine ⟨F,Ω,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
    inferInstance,this,inferInstance,p',?_,?_,hFgi,?_,?_,?_,?_,?_⟩
-  · have hold : AlgebraicIndependent k fun q : Fin n × Fin 3 => algebraMap E F (p q.1 q.2) :=
+  ·have hold : AlgebraicIndependent k fun q : Fin n × Fin 3 => algebraMap E F (p q.1 q.2) :=
     hpind.map' (f := IsScalarTower.toAlgHom k E F) (algebraMap E F).injective
    have hnew : AlgebraicIndependent E newp := by
     refine AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom E F Ω) ?_
@@ -8451,18 +8450,18 @@ theorem exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence (k 
    have hsum := hold.sumElim_of_tower (S := E) hrange hnew
    have hfin := algebraicIndependent_lastCases hsum
    exact hfin
-  · refine adjoin_range_eq_top_of_restrictScalars F _ ?_
+  ·refine adjoin_range_eq_top_of_restrictScalars F _ ?_
    rw [← adjoin_range_comp_union_eq_restrictScalars hpgen,← range_three x ξ,Set.range_comp]
    have hr := range_lastCases newp fun q : Fin n × Fin 3 => algebraMap E F (p q.1 q.2)
    rw [show (fun q : Fin (n + 1) × Fin 3 => p' q.1 q.2) = _ from rfl,hr,Set.image_union,
     ← Set.range_comp,← Set.range_comp,hcomp]
    rfl
-  · exact adjoin_range_algebraMap_eq_top_of_subset hxgen hLgen F
+  ·exact adjoin_range_algebraMap_eq_top_of_subset hxgen hLgen F
     (by rintro _ ⟨i,rfl⟩; exact hxF i)
-  · convert hFind using 1
+  ·convert hFind using 1
    funext o
    rcases o with _ | _ <;> simp [IsScalarTower.algebraMap_apply K L Ω]
-  · rw [hparfun]
+  ·rw [hparfun]
    have hsum : AlgebraicIndependent K
      (Sum.elim x (algebraMap L Ω ∘
       (fun q : Fin n × Fin 2 => algebraMap E L (p q.1 q.2.castSucc)))) :=
@@ -8473,7 +8472,7 @@ theorem exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence (k 
     (n := n) (a := x)
     (b := fun q : Fin n × Fin 2 =>
      algebraMap L Ω (algebraMap E L (p q.1 q.2.castSucc))) hsum
-  · rw [hparfun,range_lastCases (α := Ω) (β := Fin 2) (n := n) x
+  ·rw [hparfun,range_lastCases (α := Ω) (β := Fin 2) (n := n) x
     (fun q : Fin n × Fin 2 => algebraMap L Ω (algebraMap E L (p q.1 q.2.castSucc)))]
    change IntermediateField.adjoin K
     (Set.range (algebraMap L Ω ∘
@@ -8481,7 +8480,7 @@ theorem exists_isGeometricallyIrreducible_genericLine_with_pureTranscendence (k 
      Set.range x) = ⊤
    rw [adjoin_range_comp_union_eq_restrictScalars (k := K) (E := L) (Ω := Ω)
     hpargen (Set.range x),hxgen,IntermediateField.restrictScalars_top]
-  · intro i
+  ·intro i
    induction i using Fin.lastCases with
    | last =>
     simp only [p',newp,Fin.lastCases_last]
@@ -8878,9 +8877,9 @@ theorem coordinate_field_eq
  have hpD (q : Fin n × Fin 3) : algebraMap E L (p q.1 q.2) ∈ D := by
   rcases q with ⟨i,j⟩
   fin_cases j
-  · exact hrD (i,0)
-  · exact hrD (i,1)
-  · have heq : algebraMap E L (p i 2) =
+  ·exact hrD (i,0)
+  ·exact hrD (i,1)
+  ·have heq : algebraMap E L (p i 2) =
      algebraMap K L (t i.succ) * algebraMap E L (p i 0) -
       algebraMap E L (p i 1) * τ := by
     rw [hrel]
@@ -8907,8 +8906,8 @@ theorem coordinate_field_eq
  have hτN : τ ∈ N := IntermediateField.mem_adjoin_simple_self E τ
  have htN (i : Fin (n + 1)) : algebraMap K L (t i) ∈ N := by
   refine Fin.cases ?_ (fun j => ?_) i
-  · exact hτN
-  · have h0 : algebraMap E L (p j 0) ≠ 0 := fun h =>
+  ·exact hτN
+  ·have h0 : algebraMap E L (p j 0) ≠ 0 := fun h =>
     hp0 j ((algebraMap E L).injective (h.trans (map_zero _).symm))
    have heq : algebraMap K L (t j.succ) =
      (algebraMap E L (p j 2) + algebraMap E L (p j 1) * τ) /
@@ -8921,15 +8920,15 @@ theorem coordinate_field_eq
     (N.algebraMap_mem (p j 0))
  change N.restrictScalars k = D
  refine le_antisymm ?_ ?_
- · have hND : N.toSubfield ≤ D.toSubfield :=
+ ·have hND : N.toSubfield ≤ D.toSubfield :=
    IntermediateField.adjoin_le_subfield E {τ}
     (by rintro _ ⟨e,rfl⟩; exact hE e)
     (Set.singleton_subset_iff.mpr (htD 0))
   exact fun z hz => hND hz
- · apply IntermediateField.adjoin_le_iff.mpr
+ ·apply IntermediateField.adjoin_le_iff.mpr
   rintro _ (⟨i,rfl⟩ | ⟨q,rfl⟩)
-  · exact htN i
-  · exact N.algebraMap_mem (p q.1 q.2.castSucc)
+  ·exact htN i
+  ·exact N.algebraMap_mem (p q.1 q.2.castSucc)
 end ProfiniteDomain.GenericLine
 namespace ProfiniteDomain.GenericLine
 open Polynomial
@@ -8942,11 +8941,11 @@ theorem adjoin_parameters_restrictScalars
    (IntermediateField.adjoin M T).restrictScalars k := by
  set D := IntermediateField.adjoin k (Set.range (algebraMap M L ∘ t) ∪ T)
  refine le_antisymm ?_ fun z hz => ?_
- · rw [IntermediateField.adjoin_le_iff]
+ ·rw [IntermediateField.adjoin_le_iff]
   rintro _ (⟨i,rfl⟩ | hT)
-  · exact IntermediateField.algebraMap_mem _ (t i)
-  · exact IntermediateField.subset_adjoin M T hT
- · have hM : ∀ e : M,algebraMap M L e ∈ D := by
+  ·exact IntermediateField.algebraMap_mem _ (t i)
+  ·exact IntermediateField.subset_adjoin M T hT
+ ·have hM : ∀ e : M,algebraMap M L e ∈ D := by
    intro e
    have he : e ∈ IntermediateField.adjoin k (Set.range t) :=
     ht ▸ IntermediateField.mem_top
@@ -8959,8 +8958,8 @@ theorem adjoin_parameters_restrictScalars
    rw [IntermediateField.adjoin_toSubfield]
    refine Subfield.closure_le.mpr ?_
    rintro _ (⟨e,rfl⟩ | hT)
-   · exact hM e
-   · exact IntermediateField.subset_adjoin k _ (Set.mem_union_right _ hT)
+   ·exact hM e
+   ·exact IntermediateField.subset_adjoin k _ (Set.mem_union_right _ hT)
   exact hle hz
 theorem eval_genericLinePolynomialCoordinates
   {k M E L : Type*} [Field k] [Field M] [Field E] [Field L]
@@ -8981,8 +8980,8 @@ theorem eval_genericLinePolynomialCoordinates
   apply MvPolynomial.algHom_ext
   intro i
   refine Fin.cases ?_ (fun j => ?_) i
-  · simp [genericLinePolynomialCoordinates]
-  · simp only [AlgHom.comp_apply,MvPolynomial.aeval_X,
+  ·simp [genericLinePolynomialCoordinates]
+  ·simp only [AlgHom.comp_apply,MvPolynomial.aeval_X,
     genericLinePolynomialCoordinates,Fin.cons_succ,AlgHom.restrictScalars_apply,
     map_add,map_mul,aeval_C,aeval_X,IsScalarTower.coe_toAlgHom',map_div₀]
    rw [div_mul_eq_mul_div,← add_div,
@@ -9105,9 +9104,9 @@ theorem coordinatesInAdjoin_generate (t : ι → K) :
   have hrange : M.val '' Set.range (coordinatesInAdjoin (k := k) t) = Set.range t := by
    ext x
    constructor
-   · rintro ⟨z,⟨i,rfl⟩,rfl⟩
+   ·rintro ⟨z,⟨i,rfl⟩,rfl⟩
     exact ⟨i,rfl⟩
-   · rintro ⟨i,rfl⟩
+   ·rintro ⟨i,rfl⟩
     exact ⟨coordinatesInAdjoin (k := k) t i,⟨i,rfl⟩,rfl⟩
   rw [hrange]
  refine top_le_iff.mp fun z _ => ?_
@@ -9198,12 +9197,12 @@ theorem primitive_adjoin_pair_top_of_coordinates
  refine primitive_adjoin_top_of_image_subset hgen hLgen ?_
  rintro _ ⟨w,hw,rfl⟩
  rcases hw with ⟨i,rfl⟩ | hw
- · obtain ⟨q,hq⟩ := hτ i
+ ·obtain ⟨q,hq⟩ := hτ i
   rw [hq]
   exact IntermediateField.algebra_adjoin_le_adjoin E _
    (Algebra.adjoin_mono (Set.singleton_subset_iff.mpr (Set.mem_insert _ _))
     (Polynomial.aeval_mem_adjoin_singleton E τ))
- · rw [Set.mem_singleton_iff.mp hw]
+ ·rw [Set.mem_singleton_iff.mp hw]
   exact IntermediateField.subset_adjoin E _ (Set.mem_insert_of_mem _ rfl)
 theorem genericLine_absolutelyIrreducible_of_primitive_model
   [Algebra.IsGeometricallyIrreducible E L]
@@ -9364,9 +9363,6 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 end Transport
 variable (φ : (∀ i,R i) ≃+* (∀ j,S j))
 section Factor
-omit [∀ i,IsLocalRing (R i)] [∀ j,IsLocalRing (S j)] in
-open Classical in
-include φ in
 end Factor
 end ProfiniteDomain.LocalFactors
 namespace ProfiniteDomain.Decomposition
@@ -9578,7 +9574,7 @@ theorem principalBoundary_bound (k A : Type*) [Field k] [CommRing A] [Algebra k 
    Nat.card ((A ⧸ Ideal.span {a}) →ₐ[k] K) ≤ C * Nat.card K ^ d := by
  let D := A ⧸ Ideal.span {a}
  rcases subsingleton_or_nontrivial D with htriv | hn
- · let : Subsingleton D := htriv
+ ·let : Subsingleton D := htriv
   refine ⟨0,?_⟩
   intro K _ _ _
   let : IsEmpty (D →ₐ[k] K) := ⟨fun f => zero_ne_one
@@ -9586,7 +9582,7 @@ theorem principalBoundary_bound (k A : Type*) [Field k] [CommRing A] [Algebra k 
     (congrArg f (Subsingleton.elim (0 : D) 1)) : (0 : K) = 1)⟩
   change Nat.card (D →ₐ[k] K) ≤ 0 * Nat.card K ^ d
   simp
- · let : Nontrivial D := hn
+ ·let : Nontrivial D := hn
   obtain ⟨e,C,he,bound⟩ := intrinsic_point_bound k D
   have hdrop := ringKrullDim_quotient_succ_le_of_nonZeroDivisor ha
   change ringKrullDim D + 1 ≤ ringKrullDim A at hdrop
@@ -9685,9 +9681,9 @@ theorem exists_away_isLocalization_of_fraction_embedding
   simpa only [← IsScalarTower.algebraMap_apply R T U] using hab
  refine ⟨f,hf0,?_⟩
  apply IsLocalization.Away.mk
- · rw [IsScalarTower.algebraMap_apply R T U]
+ ·rw [IsScalarTower.algebraMap_apply R T U]
   exact IsLocalization.Away.algebraMap_isUnit (algebraMap R T (f : R))
- · intro z
+ ·intro z
   let x := (IsLocalization.Away.sec (algebraMap R T (f : R)) z).1
   let n := (IsLocalization.Away.sec (algebraMap R T (f : R)) z).2
   have hx : z * algebraMap T U (algebraMap R T (f : R)) ^ n = algebraMap T U x := by
@@ -9701,7 +9697,7 @@ theorem exists_away_isLocalization_of_fraction_embedding
     simp only [map_mul,map_pow,mul_comm]
    _ = algebraMap T U (algebraMap R T a) := congrArg (algebraMap T U) ha
    _ = algebraMap R U a := (IsScalarTower.algebraMap_apply R T U a).symm
- · intro a b hab
+ ·intro a b hab
   exact ⟨0,by simpa using hRU hab⟩
 end ProfiniteDomain.PointBounds
 section PortModule13
@@ -9733,10 +9729,10 @@ theorem exists_hypersurface_localization_embedding {k K : Type u} [Field k] [Fie
  have hle : Algebra.adjoin k (Set.range t ∪ {y}) ≤ S.restrictScalars k := by
   rw [Algebra.adjoin_le_iff]
   rintro z (⟨i,rfl⟩ | rfl)
-  · have : algebraMap R0 K (MvPolynomial.X i) = t i := by simp [hR0]
+  ·have : algebraMap R0 K (MvPolynomial.X i) = t i := by simp [hR0]
    rw [← this]
    exact S.algebraMap_mem _
-  · exact Algebra.self_mem_adjoin_singleton R0 _
+  ·exact Algebra.self_mem_adjoin_singleton R0 _
  have hden : ∀ z : K,∃ g : R0,MvPolynomial.aeval t g ≠ 0 ∧ ∃ f : R0[X],
    MvPolynomial.aeval t g * z = aeval y f := by
   intro z
@@ -9745,7 +9741,7 @@ theorem exists_hypersurface_localization_embedding {k K : Type u} [Field k] [Fie
   obtain ⟨a,ha,b,hb,rfl⟩ := IntermediateField.mem_adjoin_iff_div.mp hz
   have hb' : b ∈ S := hle hb
   by_cases hb0 : b = 0
-  · exact ⟨1,by simp,0,by simp [hb0]⟩
+  ·exact ⟨1,by simp,0,by simp [hb0]⟩
   have hbS : (⟨b,hb'⟩ : S) ≠ 0 := fun h => hb0 (congrArg Subtype.val h)
   have hbint : IsIntegral R0 (⟨b,hb'⟩ : S) :=
    (isIntegral_algHom_iff S.val Subtype.val_injective).mp (adjoin_le_integralClosure hyint hb')
