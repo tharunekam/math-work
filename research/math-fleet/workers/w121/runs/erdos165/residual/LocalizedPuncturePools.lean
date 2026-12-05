@@ -300,8 +300,92 @@ theorem localized_full_deficit (E : V → V → Prop) (W : Finset V) (a n r : �
   subst L
   exact ⟨I, hI, hiI, by omega⟩
 
+
+variable {Y : Type*} [DecidableEq Y]
+
+/-- Quantitative reserve-side avoidance. Append new twins with old
+neighborhood A to the reserve side of a complete join. If the enlarged
+graft exceeds the envelope, a violating set must select new twins and
+possibly some original reserve vertices, but cannot select the feasible
+opposite pool. Its old and original-reserve parts jointly avoid A.
+The number of new twins is the available slack plus one. -/
+theorem reserve_side_avoidance (E : V → V → Prop) (W : Finset V) (a n : ℕ)
+    (P : U → Finset V) (J : Finset U) (Q : X → Finset V) (T : Finset X)
+    (A : Finset V) (M : Finset Y)
+    (hE : TriangleFree E) (hW : RankLE E W a)
+    (hP : ∀ p, Independent E (P p)) (hQ : ∀ q, Independent E (Q q))
+    (hA : Independent E A)
+    (hcross : ∀ p q, Disjoint (P p) (Q q))
+    (hcrossA : ∀ p, Disjoint (P p) A)
+    (hpool : FeasiblePool E W a P J) (hreserve : FeasiblePool E W a Q T)
+    (horder : ∀ (R : V ⊕ ((X ⊕ Y) ⊕ U) → V ⊕ ((X ⊕ Y) ⊕ U) → Prop)
+      (B : Finset (V ⊕ ((X ⊕ Y) ⊕ U))),
+      TriangleFree R → RankLE R B a → B.card ≤ n)
+    (hsize : n < W.card + J.card + T.card + M.card) :
+    ∃ B ⊆ T, ∃ I ⊆ W \ (A ∪ B.biUnion Q),
+      Independent E I ∧ a < I.card + B.card + M.card := by
+  classical
+  let K := T.disjSum M
+  let Q' : X ⊕ Y → Finset V := Sum.elim Q (fun _ => A)
+  have hQ' : ∀ x, Independent E (Q' x) := by
+    intro x
+    rcases x with x | y
+    · exact hQ x
+    · exact hA
+  have hd : ∀ x p, Disjoint (Q' x) (P p) := by
+    intro x p
+    rcases x with x | y
+    · exact (hcross p x).symm
+    · exact (hcrossA p).symm
+  have hs : n < W.card + K.card + J.card := by
+    dsimp [K]
+    rw [Finset.card_disjSum]
+    omega
+  obtain ⟨D, hDK, hnD, I, hI, hiI, hsum⟩ :=
+    localized_bad_union E W a n Q' K P J hE hW hQ' hP hd hpool horder hs
+  let B := D.toLeft
+  let R := D.toRight
+  have hB : B ⊆ T := by
+    intro q hq
+    have h := hDK (Finset.mem_toLeft.mp hq)
+    simpa [K] using h
+  have hR : R ⊆ M := by
+    intro q hq
+    have h := hDK (Finset.mem_toRight.mp hq)
+    simpa [K] using h
+  have hcard : B.card + R.card = D.card :=
+    Finset.card_toLeft_add_card_toRight
+  have havB : I ⊆ W \ B.biUnion Q := by
+    intro x hx
+    obtain ⟨hw, hnot⟩ := Finset.mem_sdiff.mp (hI hx)
+    refine Finset.mem_sdiff.mpr ⟨hw, ?_⟩
+    intro hxU
+    obtain ⟨p, hp, hxP⟩ := Finset.mem_biUnion.mp hxU
+    apply hnot
+    exact Finset.mem_biUnion.mpr ⟨Sum.inl p, Finset.mem_toLeft.mp hp, hxP⟩
+  have hnR : R.Nonempty := by
+    by_contra hn
+    have he : R = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
+    have hz : R.card = 0 := by simp [he]
+    have hb := hreserve B hB I havB hiI
+    omega
+  obtain ⟨p, hp⟩ := hnR
+  have hav : I ⊆ W \ (A ∪ B.biUnion Q) := by
+    intro x hx
+    obtain ⟨hw, hnot⟩ := Finset.mem_sdiff.mp (hI hx)
+    refine Finset.mem_sdiff.mpr ⟨hw, ?_⟩
+    intro hU
+    rcases Finset.mem_union.mp hU with hxA | hxB
+    · exact hnot (Finset.mem_biUnion.mpr
+        ⟨Sum.inr p, Finset.mem_toRight.mp hp, hxA⟩)
+    · exact (Finset.mem_sdiff.mp (havB hx)).2 hxB
+  have hle := Finset.card_le_card hR
+  exact ⟨B, hB, I, hav, hiI, by omega⟩
+
 end Erdos165.LocalizedPuncturePools
 
 #print axioms Erdos165.LocalizedPuncturePools.localized_bad_union
 #print axioms Erdos165.LocalizedPuncturePools.localized_pool_bound
 #print axioms Erdos165.LocalizedPuncturePools.localized_full_deficit
+
+#print axioms Erdos165.LocalizedPuncturePools.reserve_side_avoidance
