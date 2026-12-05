@@ -39,7 +39,24 @@ def certificate(bits):
     raise ValueError(f'no certificate for {bits}')
 
 
+def check_cyclic_identity():
+    def plus(a,b):
+        return [x+y for x,y in zip(a,b)]
+    for i in range(N):
+        j = (i+3)%N
+        k = (i+5)%N
+        h = (i+6)%N
+        p = product_coeff(P[i],plus(T,[2*x for x in E[i]]))
+        r = product_coeff(P[k],plus(T,[2*x for x in E[j]]))
+        gap = [8*z-2*x-2*y for z,x,y in zip(product_coeff(T,T),p,r)]
+        positive = [8*x+4*y+8*z+8*t for x,y,z,t in zip(
+            product_coeff(plus(E[i],E[j]),plus(E[i],E[j])),
+            product_coeff(plus(E[k],E[h]),T),
+            product_coeff(E[i],E[h]),product_coeff(E[j],E[k]))]
+        assert gap==positive
+
 def all_cells():
+    check_cyclic_identity()
     return {''.join(map(str,b)):certificate(b) for b in product(range(2),repeat=4)}
 
 

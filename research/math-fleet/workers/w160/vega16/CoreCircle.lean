@@ -123,23 +123,21 @@ theorem adjacent_heavy (a : C → ℝ) :
 theorem core_half (a : C → ℝ) (u : ℝ) (hu : 0 ≤ u) (hlow : ∀ k, u ≤ a k)
     (hnorm : total a = 1) :
     ∃ t : V → ℝ, (∀ z, 0 ≤ t z ∧ t z ≤ capacity a z) ∧
-      (∑ z, t z) = 1/2 ∧ energy t ≤ 1/25 - (14/25)*u^2 := by
+      (∑ z, t z) = 1/2 ∧ energy t ≤ 1/25 - (u + 6*u^2)/25 := by
   obtain ⟨i, hi, hj⟩ := adjacent_heavy a
   have ha (j : C) : 0 ≤ a j := hu.trans (hlow j)
   have h1 : 2*u ≤ a i + a (i+3) := by linarith only [hlow i, hlow (i+3)]
   have h2 : 2*u ≤ a (i+5) + a (i+6) := by linarith only [hlow (i+5), hlow (i+6)]
   have hq := mul_le_mul h1 h1 (by linarith : 0 ≤ 2*u) (add_nonneg (ha i) (ha (i+3)))
-  have hp := mul_le_mul h2 (total_floor a u hlow) (by linarith : 0 ≤ 8*u)
-    (add_nonneg (ha (i+5)) (ha (i+6)))
   have hxy := mul_le_mul (hlow i) (hlow (i+6)) hu (ha i)
   have hxy' := mul_le_mul (hlow (i+3)) (hlow (i+5)) hu (ha (i+3))
   have hm := margin_identity a i
-  rw [hnorm] at hm hp
+  rw [hnorm] at hm
   obtain ⟨j,r,hblock,hcost⟩ : ∃ (j : C) (r : Bool),
-      5*total a ≤ block a j ∧ cost a j r ≤ 4-56*u^2 := by
-    by_cases h : cost a i false ≤ 4-56*u^2
+      5*total a ≤ block a j ∧ cost a j r ≤ 4 - 4*u - 24*u^2 := by
+    by_cases h : cost a i false ≤ 4 - 4*u - 24*u^2
     · exact ⟨i,false,hi,h⟩
-    · exact ⟨i+2,true,hj,by nlinarith only [hm,hq,hp,hxy,hxy',h]⟩
+    · exact ⟨i+2,true,hj,by nlinarith only [hm,hq,h2,hxy,hxy',h]⟩
   refine ⟨embed (selected a j r), ?_, by rw [selected_mass, hnorm], ?_⟩
   · rintro (p|p)
     · exact selected_le ha j r hblock p
@@ -151,7 +149,7 @@ are allowed. The lost capacities can be restored from any of the 16 vertices. -/
 theorem core_neighborhood_mask (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
     (hwtotal : (∑ z, w z) = 1) (a : C → ℝ) (u : ℝ)
     (hu : 0 ≤ u) (hlow : ∀ k, u ≤ a k) (hnorm : total a = 1)
-    (hdef : (∑ z, max (capacity a z - w z) 0) ≤ (14/25)*u^2) :
+    (hdef : (∑ z, max (capacity a z - w z) 0) ≤ (u + 6*u^2)/25) :
     ∃ (I : Finset V) (j : V), j ∉ I ∧
       (∑ z ∈ I, w z) ≤ 1/2 ∧ 1/2 - (∑ z ∈ I, w z) ≤ w j ∧
       25 * energy (choose w I j) ≤ 1 := by
@@ -165,9 +163,87 @@ theorem core_neighborhood_mask (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
   have hkeep := (Finset.sum_le_sum (fun z _ => hpoint z)).trans hdef
   rw [Finset.sum_sub_distrib, hm] at hkeep
   obtain ⟨s, hs, hsm, hE⟩ := W160RobustHalf.of_deficit adj w t hw (fun z => (ht z).1)
-    hwtotal hm (1/25 - (14/25)*u^2) ((14/25)*u^2) he hkeep
+    hwtotal hm (1/25 - (u + 6*u^2)/25) ((u + 6*u^2)/25) he hkeep
   apply mask_of_half w s hs hsm
-  change energy s ≤ (1/25 - (14/25)*u^2) + (14/25)*u^2 at hE
+  change energy s ≤ (1/25 - (u + 6*u^2)/25) + (u + 6*u^2)/25 at hE
   linarith
+
+
+def tripleMass (v : C → ℝ) (i : C) : ℝ := v i + v (i+1) + v (i+2)
+
+def bary (v : C → ℝ) (i : C) : ℝ := 2 - 5*tripleMass v i
+
+theorem total_bary (v : C → ℝ) (h : total v = 1) : total (bary v) = 1 := by
+  unfold total at h ⊢
+  norm_num [bary, tripleMass] <;> linarith only [h]
+
+theorem cap_bary (v : C → ℝ) (h : total v = 1) (i : C) :
+    cap (bary v) i / 10 = v i := by
+  unfold total at h
+  fin_cases i <;> norm_num [cap, bary, tripleMass] <;> linarith only [h]
+
+/-- A criterion involving only the actual core weight and its largest
+consecutive triple. Write q for the crown mass and d for a common lower bound
+on the gaps between 2/5 and the three-vertex independent-set masses. -/
+theorem heavy_core_small_crown (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
+    (htotal : (∑ z, w z) = 1) (q d : ℝ) (hq : 0 ≤ q) (hd : 0 ≤ d)
+    (hcore : total (fun p => w (Sum.inl p)) + q = 1)
+    (htriple : ∀ i, tripleMass (fun p => w (Sum.inl p)) i ≤ 2/5 - d)
+    (hbudget : 80*q*(1+15*q) ≤ d*(1+15*q) + 30*d^2) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ z ∈ I, w z) ≤ 1/2 ∧ 1/2 - (∑ z ∈ I, w z) ≤ w j ∧
+      25 * energy (choose w I j) ≤ 1 := by
+  let D : ℝ := 1+15*q
+  have hD : 0 < D := by dsimp [D]; linarith
+  let v : C → ℝ := fun i => (w (Sum.inl i)+2*q)/D
+  let u : ℝ := 5*d/D
+  have hu : 0 ≤ u := div_nonneg (by positivity) hD.le
+  have hv : total v = 1 := by
+    unfold total at hcore ⊢
+    dsimp only [v]
+    field_simp [hD.ne']
+    dsimp only [D]
+    linarith only [hcore]
+  have hb (i : C) : u ≤ bary v i := by
+    have hid : bary v i = (2-5*tripleMass (fun p => w (Sum.inl p)) i)/D := by
+      dsimp only [bary, tripleMass, v]
+      field_simp [hD.ne']
+      dsimp only [D]
+      ring
+    rw [hid]
+    exact (div_le_div_iff_of_pos_right hD).2 (by linarith only [htriple i])
+  let loss : V → ℝ := embed (fun _ => 2*q/D)
+  have hpoint (z : V) : max (capacity (bary v) z - w z) 0 ≤ loss z := by
+    cases z with
+    | inl i =>
+      change max (cap (bary v) i /10 - w (Sum.inl i)) 0 ≤ 2*q/D
+      rw [cap_bary v hv]
+      have hdiff : v i - w (Sum.inl i) = (2*q - 15*q*w (Sum.inl i))/D := by
+        dsimp only [v]
+        field_simp [hD.ne']
+        dsimp only [D]
+        ring
+      rw [hdiff]
+      apply max_le
+      · apply (div_le_div_iff_of_pos_right hD).2
+        nlinarith only [mul_nonneg hq (hw (Sum.inl i))]
+      · exact div_nonneg (by positivity) hD.le
+    | inr i =>
+      change max (0 - w (Sum.inr i)) 0 ≤ 0
+      exact max_le (by linarith only [hw (Sum.inr i)]) le_rfl
+  have hsum : (∑ z, loss z) = 16*q/D := by
+    rw [sum_V]
+    dsimp [loss, embed]
+    ring
+  have hsafe : 16*q/D ≤ (u+6*u^2)/25 := by
+    calc
+      _ = (16*q*D)/D^2 := by field_simp [hD.ne'] <;> ring
+      _ ≤ (d*D/5 + 6*d^2)/D^2 := by
+        apply (div_le_div_iff_of_pos_right (sq_pos_of_pos hD)).2
+        dsimp only [D]
+        linarith only [hbudget]
+      _ = (u+6*u^2)/25 := by dsimp only [u]; field_simp [hD.ne'] <;> ring
+  apply core_neighborhood_mask w hw htotal (bary v) u hu hb (total_bary v hv)
+  exact (Finset.sum_le_sum (fun z _ => hpoint z)).trans (hsum.le.trans hsafe)
 
 end W160CoreCircle
