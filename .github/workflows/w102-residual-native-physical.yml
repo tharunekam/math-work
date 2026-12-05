@@ -1,0 +1,38 @@
+name: W102 native physical continuation
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/hosted-76/requests/*.json'
+permissions:
+  contents: write
+concurrency:
+  group: w102-native-secondary-physical
+  cancel-in-progress: false
+jobs:
+  native-secondary:
+    if: startsWith(github.event.head_commit.message, '[w102-native76] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      W102_BUDGET_SECONDS: '7200'
+      OMP_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+      - name: Verify explicit range and run independent signed geometry
+        shell: bash
+        env:
+          SCOPE: 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap'
+        run: |
+          set -euo pipefail
+          mapfile -t req < <(git diff --name-only --diff-filter=A "$GITHUB_SHA^" "$GITHUB_SHA" -- "$SCOPE/hosted-76/requests/")
+          test "${#req[@]}" = 1
+          test -f "${req[0]}"
+          python3 -m py_compile "$SCOPE/hosted-76/run.py"
+          python3 "$SCOPE/hosted-76/run.py" "${req[0]}" "$RUNNER_TEMP/w102-native-physical"
