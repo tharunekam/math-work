@@ -1,4 +1,4 @@
-name: W47 binary and decimal Fibonacci residue proofs
+name: W47 Fibonacci residues and exact Mathlib decimal suffix theorem
 on:
   push:
     branches: [research/math-fleet/w47]
@@ -10,6 +10,7 @@ on:
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalQuinaryLift.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalQuinaryClasses.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalIndexCRT.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalNatFib.lean
 permissions:
   contents: read
 jobs:
@@ -41,6 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           out=$(mktemp -d)
+          echo "W47_DECIMAL_OUT=$out" >> "$GITHUB_ENV"
           export LEAN_PATH="$out"
           for name in DecimalSeedBases DecimalBinaryLift DecimalBinaryClasses DecimalQuinaryLift DecimalQuinaryClasses DecimalIndexCRT; do
             src="$SOURCE_DIR/$name.lean"
@@ -63,3 +65,35 @@ jobs:
           assert all({a.strip() for a in group.split(',')} <= permitted for group in reports), log
           PY
           done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: pinned-mathlib
+          persist-credentials: false
+      - name: Check the standard Nat.fib theorem against the submission pin
+        working-directory: pinned-mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.ModEq
+          export LEAN_PATH="$W47_DECIMAL_OUT:$(lake env printenv LEAN_PATH)"
+          src="$GITHUB_WORKSPACE/research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalNatFib.lean"
+          if grep -Ew 'sorry|admit|axiom|native_decide' "$src"; then exit 1; fi
+          cp "$src" "$W47_DECIMAL_OUT/DecimalNatFib.lean"
+          printf 'module=DecimalNatFib git_blob=%s source=%s\n' "$(git hash-object "$src")" "$GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          code=0
+          lean -j1 -DautoImplicit=false --root="$W47_DECIMAL_OUT" -o "$W47_DECIMAL_OUT/DecimalNatFib.olean" "$W47_DECIMAL_OUT/DecimalNatFib.lean" > "$W47_DECIMAL_OUT/bridge.log" 2>&1 || code=$?
+          cat "$W47_DECIMAL_OUT/bridge.log" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf 'lean_exit=%s\n' "$code" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$code" = 0
+          test -s "$W47_DECIMAL_OUT/DecimalNatFib.olean"
+          python3 - "$W47_DECIMAL_OUT/bridge.log" <<'PY'
+          import pathlib, re, sys
+          log = pathlib.Path(sys.argv[1]).read_text()
+          assert not re.search(r'warning:|sorryAx|error(?:\([^)]*\))?:', log), log
+          reports = re.findall(r'depends on axioms: \[([^\]]*)\]', log)
+          assert len(reports) + log.count('does not depend on any axioms') == 3, log
+          assert all({a.strip() for a in s.split(',')} <= {'propext','Classical.choice','Quot.sound'} for s in reports), log
+          PY
