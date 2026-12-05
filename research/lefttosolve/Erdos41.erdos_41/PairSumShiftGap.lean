@@ -107,23 +107,26 @@ private theorem double_same (P : Nat → Prop) (uniq : ListTripleBridge.Unique P
   have ap : a=p := by omega
   cases cu; cases ap; rfl
 
-private theorem three_cost (rs : List PairRow) :
-    3*rs.length ≤ (rs.flatMap PairRow.pos).length+(rs.flatMap PairRow.neg).length+
+def PairRow.ordinary (r : PairRow) : Bool := decide (r.a≠r.b ∧ r.c≠r.d)
+
+private theorem exact_slots (rs : List PairRow) :
+    3*rs.length + (rs.filter PairRow.ordinary).length =
+      (rs.flatMap PairRow.pos).length+(rs.flatMap PairRow.neg).length+
       (rs.filter PairRow.double).length := by
   induction rs with
   | nil => simp
   | cons r tl ih =>
     obtain ⟨a,b,c,d⟩ := r
     rcases Classical.em (a=b) with hab|hab <;> rcases Classical.em (c=d) with hcd|hcd <;>
-      simp [List.flatMap_cons,PairRow.pos,PairRow.neg,supportPair,PairRow.double,hab,hcd] at ih ⊢ <;> omega
+      simp [List.flatMap_cons,PairRow.pos,PairRow.neg,supportPair,
+        PairRow.double,PairRow.ordinary,hab,hcd] at ih ⊢ <;> omega
 
-/-- Every shifted pair sum outside the original difference set consumes three
-signed vertex slots, except for one possible double-to-double record. -/
-theorem off_difference_gap (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
+private theorem signed_capacities (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
     (rows : List PairRow) (ambient : List Nat) (t : Int) (off : ¬Difference P t)
     (nd : rows.Nodup) (vr : ∀ r∈rows, r.valid P t)
     (inside : ∀ r∈rows, r.a∈ambient ∧ r.b∈ambient ∧ r.c∈ambient ∧ r.d∈ambient) :
-    3*rows.length ≤ 2*ambient.length+1 := by
+    (rows.flatMap PairRow.pos).length ≤ ambient.length ∧
+      (rows.flatMap PairRow.neg).length ≤ ambient.length := by
   have pos := sign_capacity rows PairRow.pos ambient nd (fun r => unique_support r.a r.b)
       (by
         intro r hr x hx
@@ -144,6 +147,16 @@ theorem off_difference_gap (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
         intro r hr s hs x hx hy
         have z := positive_same P uniq minus (flip_valid (vr r hr)) (flip_valid (vr s hs)) hx hy
         exact congrArg PairRow.flip z)
+  exact ⟨pos, neg⟩
+
+/-- Every shifted pair sum outside the original difference set consumes three
+signed vertex slots, except for one possible double-to-double record. -/
+theorem off_difference_gap (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
+    (rows : List PairRow) (ambient : List Nat) (t : Int) (off : ¬Difference P t)
+    (nd : rows.Nodup) (vr : ∀ r∈rows, r.valid P t)
+    (inside : ∀ r∈rows, r.a∈ambient ∧ r.b∈ambient ∧ r.c∈ambient ∧ r.d∈ambient) :
+    3*rows.length ≤ 2*ambient.length+1 := by
+  obtain ⟨pos,neg⟩ := signed_capacities P uniq rows ambient t off nd vr inside
   have single : (rows.filter PairRow.double).length≤1 := by
     cases hf : rows.filter PairRow.double with
     | nil => simp
@@ -159,7 +172,53 @@ theorem off_difference_gap (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
         have distinct : (rows.filter PairRow.double).Nodup := nd.filter PairRow.double
         rw [hf,List.nodup_cons] at distinct
         exact False.elim (distinct.1 (by simp [eq]))
-  have total := three_cost rows
+  have total := exact_slots rows
+  omega
+
+/-- Exact deficit counts four-distinct rows and unused signed slots. The
+double-to-double correction vanishes when t is outside twice the difference set. -/
+theorem slot_deficit (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
+    (rows : List PairRow) (ambient : List Nat) (t : Int) (off : ¬Difference P t)
+    (nd : rows.Nodup) (vr : ∀ r∈rows, r.valid P t)
+    (inside : ∀ r∈rows, r.a∈ambient ∧ r.b∈ambient ∧ r.c∈ambient ∧ r.d∈ambient) :
+    3*rows.length + (rows.filter PairRow.ordinary).length +
+        (ambient.length - (rows.flatMap PairRow.pos).length) +
+        (ambient.length - (rows.flatMap PairRow.neg).length) =
+      2*ambient.length + (rows.filter PairRow.double).length := by
+  obtain ⟨pos, neg⟩ := signed_capacities P uniq rows ambient t off nd vr inside
+  have exactCount := exact_slots rows
+  omega
+
+/-- At an off-difference shift outside twice the difference set, the bound
+is exactly 2n/3 even when both signs admit repeated summands. -/
+theorem off_twice_difference_gap (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
+    (rows : List PairRow) (ambient : List Nat) (t : Int) (off : ¬Difference P t)
+    (nd : rows.Nodup) (vr : ∀ r∈rows, r.valid P t)
+    (inside : ∀ r∈rows, r.a∈ambient ∧ r.b∈ambient ∧ r.c∈ambient ∧ r.d∈ambient)
+    (noHalf : ∀ d : Int, Difference P d → t ≠ 2*d) :
+    3*rows.length + (rows.filter PairRow.ordinary).length ≤ 2*ambient.length := by
+  have empty : rows.filter PairRow.double = [] := by
+    apply List.eq_nil_iff_forall_not_mem.mpr
+    intro r hr
+    obtain ⟨h,dbl⟩ := List.mem_filter.mp hr
+    obtain ⟨a,b,c,d⟩ := r
+    change decide (a=b ∧ c=d)=true at dbl
+    obtain ⟨rfl,rfl⟩ := of_decide_eq_true dbl
+    obtain ⟨ha,_,hc,_,_,_,equation⟩ := vr _ h
+    exact noHalf ((a:Int)-c) ⟨a,c,ha,hc,rfl⟩ (by dsimp at equation; omega)
+  have total := slot_deficit P uniq rows ambient t off nd vr inside
+  rw [empty] at total
+  simp only [List.length_nil,Nat.add_zero] at total
+  omega
+
+theorem odd_shift_gap (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
+    (rows : List PairRow) (ambient : List Nat) (t : Int) (off : ¬Difference P t)
+    (nd : rows.Nodup) (vr : ∀ r∈rows, r.valid P t)
+    (inside : ∀ r∈rows, r.a∈ambient ∧ r.b∈ambient ∧ r.c∈ambient ∧ r.d∈ambient)
+    (odd : t % 2 = 1) :
+    3*rows.length + (rows.filter PairRow.ordinary).length ≤ 2*ambient.length := by
+  apply off_twice_difference_gap P uniq rows ambient t off nd vr inside
+  intro d _ eq
   omega
 
 def PairSum (P : Nat → Prop) (z : Int) : Prop :=
@@ -191,3 +250,6 @@ theorem on_difference_readout (P : Nat → Prop) (uniq : ListTripleBridge.Unique
 end Erdos41.PairSumShiftGap
 #print axioms Erdos41.PairSumShiftGap.off_difference_gap
 #print axioms Erdos41.PairSumShiftGap.on_difference_readout
+#print axioms Erdos41.PairSumShiftGap.slot_deficit
+#print axioms Erdos41.PairSumShiftGap.off_twice_difference_gap
+#print axioms Erdos41.PairSumShiftGap.odd_shift_gap
