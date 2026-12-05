@@ -136,14 +136,14 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"CutRidgeExactness":[],"CutRidgeSimplex":["CutRidgeExactness"]}
+          dependencies={"CutRidgeExactness":[],"CutRidgeSimplex":["CutRidgeExactness"],"CommonCoreTransfer":["CutRidgeSimplex"]}
           under_gen2=set(dependencies)
-          exports={"CutRidgeExactness":["side_eval_of_two_term","positive_periods_eq_one","exact_project_drop","exact_project_keep","unit_period_of_other_zero"],"CutRidgeSimplex":["simplex_boundary_two_term","simplex_positive_periods_eq_one"]}
+          exports={"CutRidgeExactness":["side_eval_of_two_term","positive_periods_eq_one","exact_project_drop","exact_project_keep","unit_period_of_other_zero"],"CutRidgeSimplex":["simplex_boundary_two_term","simplex_positive_periods_eq_one"],"CommonCoreTransfer":["total_zero","unit_coefficients","supported_outside_core","graphic_transfer"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
               Path("formal/.lake/build/lib/lean",m+".olean").unlink(missing_ok=True)
-          info["declarations"]=["W112."+"CutRidgeExactness"+"."+n for m in exports for n in exports[m]]
+          info["declarations"]=["W112."+("CommonCoreTransfer" if m=="CommonCoreTransfer" else "CutRidgeExactness")+"."+n for m in exports for n in exports[m]]
           checked=info["checked"]={}
           try:
               if call("canonical",["lake","build","OMAReductions.R_mo_364725_R2"]):raise SystemExit(1)
@@ -153,7 +153,7 @@ jobs:
                   if call(m,["lake","env","lean","-DwarningAsError=true","-o",".lake/build/lib/lean/"+m+".olean",m+".lean"]):
                       checked[m]="compile-failed"; continue
                   checked[m]="passed"
-                  names=["W112."+"CutRidgeExactness"+"."+n for n in exports.get(m,[])]
+                  names=["W112."+("CommonCoreTransfer" if m=="CommonCoreTransfer" else "CutRidgeExactness")+"."+n for n in exports.get(m,[])]
                   if not names:continue
                   Path("formal/Audit.lean").write_text("import "+m+"\n"+"".join("#print axioms _root_."+n+"\n" for n in names))
                   if call(m+"-axioms",["lake","env","lean","-DwarningAsError=true","Audit.lean"]):
