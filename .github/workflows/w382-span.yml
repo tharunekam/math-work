@@ -1,0 +1,38 @@
+name: Check the 90-position span reduction and disjoint dense fringes
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-span.yml'
+      - 'research/math-fleet/workers/w382/span/SpanReduction.lean'
+      - 'research/math-fleet/workers/w382/span/check.py'
+      - 'research/math-fleet/workers/w382/span/dense_fringes.py'
+      - 'research/math-fleet/workers/w382/span/check_covers.py'
+      - 'research/math-fleet/workers/w382/span/crossing-covers.json'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/span
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Replay padding and endpoint reductions
+        run: python3 current/research/math-fleet/workers/w382/span/check.py prior/research/math-fleet/workers/w128 build
+      - name: Check dense catalogues and crossing progressions for spans 78 through 82
+        run: python3 current/research/math-fleet/workers/w382/span/check_covers.py > build/fringes.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: span-reduction-${{ github.sha }}
+          path: build/
+          retention-days: 30
