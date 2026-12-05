@@ -34,6 +34,59 @@ private theorem cross_reorder (I : Finset V) (w g : V → ℝ) :
 set_option maxRecDepth 10000 in
 private theorem symmetric_adj : ∀ x y : V, adj x y ↔ adj y x := by decide +kernel
 
+/-- Donor vertices may have different price bounds. Their weighted sum controls
+the energy, so a costly last pivot can be financed by less costly donors. -/
+theorem sparse_mask_of_priced_wing (I B : Finset V) (w g price : V → ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hdisj : Disjoint I B)
+    (hind : ∀ x ∈ I, ∀ y ∈ I, ¬ adj x y) (hbnd : ∀ x ∈ B, ∀ y ∈ B, ¬ adj x y)
+    (hg : ∀ z, 0 ≤ g z ∧ g z ≤ w z) (hsupp : ∀ z, z ∉ B → g z = 0)
+    (hm : (∑ x, onSet I w x) + (∑ x, g x) = 1/2)
+    (hprice : ∀ y ∈ B, degreeTo I w y ≤ price y)
+    (hbudget : 2*(∑ y, price y*g y) ≤ 1/25) :
+    ∃ (K : Finset V) (j : V), j ∉ K ∧
+      (∑ x ∈ K, w x) ≤ 1/2 ∧ 1/2 - (∑ x ∈ K, w x) ≤ w j ∧
+      25 * energy (choose w K j) ≤ 1 := by
+  have bound (x : V) : 0 ≤ onSet I w x + g x ∧ onSet I w x + g x ≤ w x := by
+    refine ⟨add_nonneg (onSet_nonneg I w hw x) (hg x).1, ?_⟩
+    by_cases hi : x ∈ I
+    · have hb : x ∉ B := fun h => Finset.disjoint_left.mp hdisj hi h
+      simp [onSet,hi,hsupp x hb]
+    · simpa [onSet,hi] using (hg x).2
+  have hpoint (x y : V) :
+      (if adj x y then (onSet I w x+g x)*(onSet I w y+g y) else 0) =
+      (if adj x y then onSet I w x*g y else 0) +
+      (if adj y x then onSet I w y*g x else 0) := by
+    by_cases h : adj x y
+    · have h' := (symmetric_adj x y).1 h
+      simp only [if_pos h, if_pos h']
+      have ha := no_internal I w hind h
+      have hg' : g x * g y = 0 := by
+        by_cases hx : x ∈ B
+        · have hy : y ∉ B := fun hy => hbnd x hx y hy h
+          rw [hsupp y hy, mul_zero]
+        · rw [hsupp x hx, zero_mul]
+      nlinarith only [ha,hg']
+    · have h' : ¬ adj y x := fun hp => h ((symmetric_adj x y).2 hp)
+      simp [h,h']
+  have he : energy (fun x => onSet I w x+g x) =
+      2*∑ y, degreeTo I w y*g y := by
+    unfold energy
+    simp_rw [hpoint]
+    simp only [Finset.sum_add_distrib]
+    rw [Finset.sum_comm (f := fun x y => if adj y x then onSet I w y*g x else 0)]
+    rw [cross_reorder I w g]
+    ring
+  have hcost : (∑ y, degreeTo I w y*g y) ≤ ∑ y, price y*g y := by
+    apply Finset.sum_le_sum
+    intro y _
+    by_cases hy : y ∈ B
+    · exact mul_le_mul_of_nonneg_right (hprice y hy) (hg y).1
+    · simp [hsupp y hy]
+  apply mask_of_half w (fun x => onSet I w x+g x) bound
+  · rwa [Finset.sum_add_distrib]
+  · rw [he]
+    linarith only [hcost, hbudget]
+
 theorem sparse_mask_of_cheap_wing (I B : Finset V) (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
     (hdisj : Disjoint I B)
     (hind : ∀ x ∈ I, ∀ y ∈ I, ¬ adj x y)
@@ -68,50 +121,20 @@ theorem sparse_mask_of_cheap_wing (I B : Finset V) (w : V → ℝ) (hw : ∀ z, 
     change (∑ x, k * onSet B w x) = r
     rw [← Finset.mul_sum]
     exact hkn
-  have bound (x : V) : 0 ≤ onSet I w x + g x ∧ onSet I w x + g x ≤ w x := by
-    refine ⟨add_nonneg (onSet_nonneg I w hw x) (hg x), ?_⟩
-    by_cases hi : x ∈ I
-    · have hb : x ∉ B := fun h => Finset.disjoint_left.mp hdisj hi h
-      simp [onSet,g,hi,hb]
-    · by_cases hb : x ∈ B
-      · simpa [onSet,g,hi,hb] using mul_le_of_le_one_left (hw x) hk1
-      · simp [onSet,g,hi,hb,hw x]
-  have hpoint (x y : V) :
-      (if adj x y then (onSet I w x+g x)*(onSet I w y+g y) else 0) =
-      (if adj x y then onSet I w x*g y else 0) +
-      (if adj y x then onSet I w y*g x else 0) := by
-    by_cases h : adj x y
-    · have h' := (symmetric_adj x y).1 h
-      simp only [if_pos h, if_pos h']
-      have ha := no_internal I w hind h
-      have hb := no_internal B w hbnd h
-      have hg' : g x*g y = 0 := by
-        calc _ = k^2*(onSet B w x*onSet B w y) := by dsimp [g]; ring
-             _ = 0 := by rw [hb,mul_zero]
-      nlinarith only [ha,hg']
-    · have h' : ¬ adj y x := fun hp => h ((symmetric_adj x y).2 hp)
-      simp [h,h']
-  have he : energy (fun x => onSet I w x+g x) =
-      2*∑ y, degreeTo I w y*g y := by
-    unfold energy
-    simp_rw [hpoint]
-    simp only [Finset.sum_add_distrib]
-    rw [Finset.sum_comm (f := fun x y => if adj y x then onSet I w y*g x else 0)]
-    rw [cross_reorder I w g]
-    ring
-  have hcost : (∑ y, degreeTo I w y*g y) ≤ c*r := by
-    rw [← hg_sum, Finset.mul_sum]
-    apply Finset.sum_le_sum
-    intro y _
-    by_cases hy : y ∈ B
-    · exact mul_le_mul_of_nonneg_right (hcheap y hy) (hg y)
-    · simp [g,onSet,hy]
-  apply mask_of_half w (fun x => onSet I w x+g x) bound
-  · rw [Finset.sum_add_distrib,hg_sum]
+  apply sparse_mask_of_priced_wing I B w g (fun _ => c) hw hdisj hind hbnd
+  · intro x
+    refine ⟨hg x, ?_⟩
+    by_cases hx : x ∈ B
+    · simpa [g,onSet,hx] using mul_le_of_le_one_left (hw x) hk1
+    · simp [g,onSet,hx,hw x]
+  · intro x hx
+    simp [g,onSet,hx]
+  · rw [hg_sum]
     dsimp only [r]
     ring
-  · rw [he]
-    dsimp only [c] at hcost
-    nlinarith only [hcost, sq_nonneg (10*z*r-1/5)]
+  · exact hcheap
+  · rw [← Finset.mul_sum,hg_sum]
+    dsimp only [c]
+    nlinarith only [sq_nonneg (10*z*r-1/5)]
 
 end W160CheapWing
