@@ -9,18 +9,6 @@ theorem HCWestIn.low_mem {i j : ℕ} {xs : List Cell} (h : HCWestIn i j xs) :
   | here => simp
   | later a _ ih => exact List.mem_cons_of_mem a ih
 
-theorem HCBackTrace.pivot_le_vertex {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a xs)
-    (z : Cell) (hz : z ∈ xs) : p.1 ≤ z.1 ∧ p.2 ≤ z.2 := by
-  induction tr with
-  | done =>
-    have eq := List.mem_singleton.mp hz
-    subst z
-    exact ⟨le_rfl, le_rfl⟩
-  | step move trans ih =>
-    rcases List.mem_cons.mp hz with rfl | hm
-    · exact (HCBackTrace.step move trans).pivot_le
-    · exact ih hm
-
 theorem hcSelected_strict {μ : YoungDiagram} {A : Set Cell} {t : HCGrid} {xs : List Cell}
     (R : HCActiveRegion μ.cells A) (ord : HCOrdered A (hcNormal t))
     (inside : ∀ z ∈ xs, z ∈ A) :
@@ -77,7 +65,7 @@ theorem hcUnrecord_zero_outside {μ : YoungDiagram} {A : Set Cell} {p a : Cell} 
   by_cases col : c.2 = p.2
   · have outside : ¬ (p.1 ≤ c.1 ∧ c.1 ≤ a.1) := by
       intro hi
-      have mem : c ∈ μ := μ.up_left_mem hi.2 (col ▸ hj) ha
+      have mem : c ∈ μ := μ.up_left_mem hi.2 (col.le.trans hj) ha
       exact out (cover c mem (Or.inr ⟨col.symm,hi.1⟩))
     have same : (c.1,p.2) = c := Prod.ext rfl col.symm
     simpa [hcUnrecordGrid,hcUnrecord,col,outside,same] using cleared c out
