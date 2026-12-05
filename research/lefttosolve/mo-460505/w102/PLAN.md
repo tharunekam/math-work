@@ -7,3 +7,15 @@ Fix a root c and three distinct lines through c that lie in no common plane. Cho
 The Lean work separates the finite-balance plane intersection theorem, the endpoint-to-plane bijection and its cardinal consequence. Additional scopes test group actions and candidate constructions. In the (183,3,21) parameter set the 91 directions and 10 directions per root plane give a projective plane of order nine. Projection of any external plane would supply a 21-point maximal arc of degree three. This is the previously published nonexistence argument for orders (2,9), DOI 10.1016/0097-3165(95)90009-8. No part of that classification is claimed as a new result.
 
 The catalog root still requires a witness or a nonexistence proof covering all parameters.
+
+## Pinned kernel verification and current target
+
+At research revision 29e027a4ba1f4e5eb9076308ed24ce4fb85db841 the Lean 4.33.1 hosted job compiled the upstream statement and six research modules. All 22 named research declarations passed the independent axiom audit. The full command lines, stdout, recorded exit codes, and source hashes are in the retained verification artifact.
+
+- Workflow: https://github.com/tharunekam/math-work/actions/runs/47487817459
+- Artifact ID 15918789455, SHA-256 d296cfe35fe7b3868665c8ab0f7d4f9d9e1125676cd94440486ed2f95aec721f.
+- Registered upstream revision dd6ddf0a43d7f68e563e0c11941fe4f291a36b96.
+
+The 27-point translation plane is unique up to linear change of coordinates among elementary-abelian translation models on F₃³ in which every noncollinear triple generates. Its three non-affine line families have projective supports forming the sides of a triangle. Each side omits one of its vertices, cyclically. The four remaining short directions form a quadrangle. There are 234 quadrangles and 16 labelled choices per quadrangle, all in one linear orbit. In the associated 2,187-point candidate, a necessary condition is a complete 112-cap meeting every hyperplane in PG(6,3), with 109 three-dimensional vector subspaces supplying the non-short directions.
+
+The 27-point example is a single plane. The requested 3-dimensional existence theorem remains open in this branch.
