@@ -2,6 +2,8 @@
 
 Put Q=2^m, K=GF(Q), and L=GF(Q²). Among exponents with base residue −1 modulo Q−1, consider torus residue ±4 modulo Q+1. The corresponding permutation has differential uniformity at least six for every m≥4. For m=2 and 3 the uniformity is exactly four. In particular this removes both reciprocal Frobenius classes of this power in every eligible degree. For odd m or m≡2 mod 4, starting at m=5, the proof produces an output outside K.
 
+W23 previously proved the slope-four exclusion for every half-degree m≥6. This independent argument covers the two additional half-degrees m=4 and m=5, gives a second certificate set and descent, and verifies four algebraic identities in Lean. [W23 slope-four proof](../../../../w23/runs/20261204-a401119/inverse-index/SLOPE-FOUR-ALL.md)
+
 ## A fixed rational map
 
 Frobenius rotation and relative conjugation preserve differential uniformity. Twice the exponent, with the torus sign chosen negative, has residues −2 and −8. It is represented by 3Q−5. More generally, for torus slope s=2^j with j≥1, the rotated representative is (s−1)Q−(s+1). At u=x, v=x^Q its value is v^(s−1)/u^(s+1) wherever x≠0. All the certificates below concern difference one.
