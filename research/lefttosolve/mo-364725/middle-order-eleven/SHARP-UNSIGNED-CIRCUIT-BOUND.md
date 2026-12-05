@@ -1,0 +1,19 @@
+# A sharp vertex bound for minimal unsigned tetrahedral cycles
+
+Let a minimal binary cycle consist of N tetrahedra on v vertices. If it has no integral cycle on exactly those tetrahedra with all coefficients ±1, then N≥3v−6. The unsigned 15-tetrahedron cycle on seven vertices attains equality. In particular every minimal unsigned cycle of weight 21 or 23 uses at most nine vertices.
+
+Split vertices into separate copies for the facet-disjoint subcycles of a nonminimal vertex link as in MINIMAL-CYCLE-FACET-BOUND.md (c06c558e6eb192664465a113929c55bec59f1a17). The resulting minimal tetrahedral cycle has V≥v vertices, every vertex link a minimal binary triangle cycle, and exactly the original number of tetrahedra. An integral unit signing on the split complex would project to one on the original, since projection is bijective on top facets and commutes with the boundary.
+
+Let E count the edges of the split complex and g=E−4V+10. By Fogelsanger's generic rigidity theorem its graph is generically rigid in four-space. Thus g≥0 is its equilibrium stress space dimension. Fix a generic placement, simultaneously generic on vertex subsets. At a vertex x let l,e,t be the counts of vertices, edges and triangles in its link and let b be the link's first mod-two Betti number. Minimality gives zeroth and second Betti numbers one. Write α=3t−2e, the sum of the excesses over valence two of its edges; α≥0. Then
+
+    t−2l+4 = α+2b,       e−3l+6 = α+3b.
+
+The cone from x on the link graph has l+1 vertices and e+l edges. Its rigidity matrix rank in four dimensions is at most 4(l+1)−10, because the underlying points affinely span four-space (l≥4). Consequently its stress space dimension is at least e−3l+6. Every such stress extends by zero to the whole graph, giving g≥α+3b at each link. Summing t−2l+4 over all links also gives
+
+    N−3V+10 = g + (1/4) sum_x (α_x+2b_x).
+
+Suppose N−3V+10≤3. If a triangle had at least four incident tetrahedra, that triangle would contribute at least two to α at each of its three vertices. Then g≥2 and the sum term is at least 6/4, contradiction. All triangles have degree two. If any link had b≥1, we would have g≥3 and the sum term at least 2/4, again a contradiction. Hence each vertex link is a connected minimal triangle pseudomanifold of Euler characteristic two. Each edge lies on two triangles and the triangle adjacency graph is connected by minimality. Splitting any link vertex according to its disjoint cycle links gives a connected closed surface with the same triangle adjacencies, at least the same vertex count, and unchanged edge count (each old neighbor belongs to exactly one cycle). The surface has Euler characteristic at most two, so no split was needed and the link was a two-sphere. Thus the tetrahedral cycle itself triangulates a connected closed three-manifold.
+
+A nonorientable closed three-manifold has nonzero first Stiefel–Whitney class and hence positive first Betti number over the binary field. The Novik–Swartz lower bound for connected field-orientable homology manifolds in dimensions at least three, used over the binary field (or its algebraic closure), would give g≥10 times that Betti number, impossible here. Therefore the manifold is orientable. Its integral fundamental cycle gives the desired signing, a contradiction. This proves the claim. The 15-facet sharpness witness was classified in THIRTEEN-COLUMN-APEX.md (9679207dd91729ba93c6f1a53164d9b179041f9f).
+
+Fogelsanger's rigidity theorem is stated in Murai and Novik immediately following their Theorem 5.7. The Novik–Swartz bound used here reads g₂≥choose(d+1,2)β₁ for connected orientable homology manifolds of dimension d−1≥3. [Murai and Novik](https://sites.math.washington.edu/~novik/publications/manifolds-bdry.pdf#page=18) · [Novik and Swartz, bound cited as Theorem 5.3](https://www.mscand.dk/article/download/15204/13199/34705#page=14)
