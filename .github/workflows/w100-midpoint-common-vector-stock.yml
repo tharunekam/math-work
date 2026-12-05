@@ -6,16 +6,46 @@ on:
       - '.github/workflows/w100-midpoint-common-vector-stock.yml'
 permissions:
   contents: read
+  actions: write
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 260
     env:
       PROBLEM: arxiv-2609.07551
       PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Replace only the superseded queued check
+        id: supersede
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import json, os, urllib.request
+          repo = "tharunekam/math-work"
+          run_id = 47572855970
+          expected_head = "4c25bdd91fc43e7a4186a60b4e4f8375872d19d5"
+          assert os.environ["GITHUB_REPOSITORY"] == repo
+          base = f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json"}
+          with urllib.request.urlopen(urllib.request.Request(base, headers=headers), timeout=30) as response:
+              previous = json.load(response)
+          assert previous["head_sha"] == expected_head
+          replay = previous["status"] == "queued"
+          if replay:
+              request = urllib.request.Request(base + "/cancel", data=b"", headers=headers, method="POST")
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  assert response.status == 202
+          print(json.dumps({"previous": run_id, "head": expected_head,
+                            "status": previous["status"], "replacement": replay}))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("replay=" + str(replay).lower() + "\n")
+          PY
+      - if: steps.supersede.outputs.replay == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           path: work
@@ -26,7 +56,8 @@ jobs:
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/common-vector-package.json
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - if: steps.supersede.outputs.replay == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
@@ -41,13 +72,15 @@ jobs:
             /data/extra3.json.gz
             /data/placeholders.json
             /statements/arxiv-2609.07551.lean
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - if: steps.supersede.outputs.replay == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Stage and verify the research prerequisites and each separate candidate
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Stage and verify the research prerequisites and each separate candidate
         run: |
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
@@ -74,9 +107,10 @@ jobs:
           (results / "targets.txt").write_text("".join(f'{row["path"]}\n' for row in package["targets"]))
           PY
           cd canonical
-          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | shasum -a 256 -c -
           test -z "$(git diff --name-only -- tools)"
-      - name: Record the canonical linter verdict for every registered midpoint source
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Record the canonical linter verdict for every registered midpoint source
         run: |
           set -euo pipefail
           python3 -I - <<'PY'
@@ -114,22 +148,37 @@ jobs:
           failures = [e["path"] for e in entries if e["returncode"] or not e["verdict"].get("ok")]
           assert not failures, failures
           PY
-      - name: Install the catalog Lean and Mathlib
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Restore the pinned arm64 compiler and Mathlib
+        shell: bash
         run: |
           set -euo pipefail
-          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
-          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
-          bash "$installer" -y --no-modify-path --default-toolchain none
-          export PATH="$HOME/.elan/bin:$PATH"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          cd formal
-          elan toolchain install "$(cat lean-toolchain)"
-          lean --version | tee ../results/lean-version.txt
-          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
-          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
-          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
-          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Check the corrected registered reductions and proof files
+          test "$(uname -m)" = arm64
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
+          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
+          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$tarball"
+          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
+          fi
+          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
+          command -v timeout
+          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Check the corrected registered reductions and proof files
         run: |
           set -euo pipefail
           export OMA_FC="$PWD/formal"
@@ -139,12 +188,12 @@ jobs:
           while IFS= read -r rel; do
             kind="${rel##*/}"
             skip=false
-            for failed in "${failed_reductions[@]}"; do
+            for failed in ${failed_reductions[@]+"${failed_reductions[@]}"}; do
               if [[ "$kind" == "$failed".H* ]]; then skip=true; break; fi
             done
             if "$skip"; then continue; fi
             set +e
-            /usr/bin/time -v -o "../results/$kind-resources.txt" bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
+            bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
             rc=$?
             set -e
             cat "../results/$kind-verdict.json"
