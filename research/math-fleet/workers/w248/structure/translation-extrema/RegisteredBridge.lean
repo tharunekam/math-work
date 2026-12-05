@@ -70,4 +70,24 @@ theorem step_of_parity (n : ℕ)
 #print axioms layerSize_eq_card
 #print axioms step_of_parity
 
+
+/-- Right translation changes the registered distance by at most one at
+every level, including odd levels with horizontal edges. -/
+theorem weak_translation_step (n : ℕ) (x : Reached n) :
+    (wordHeight n x : ℤ) - 1 ≤ (wordHeight n (translate n x) : ℤ) ∧
+    (wordHeight n (translate n x) : ℤ) ≤ (wordHeight n x : ℤ) + 1 := by
+  have forward : HasWordOfLength n (translate n x).val (wordHeight n x + 1) :=
+    append_letter (Reachable.height_spec (HasWordOfLength n) x) (translation_mem n)
+  have back : HasWordOfLength n x.val (wordHeight n (translate n x) + 1) := by
+    have raw := append_letter (Reachable.height_spec (HasWordOfLength n) (translate n x))
+      (translation_inv_mem n)
+    simpa [translate, move] using raw
+  have upper : wordHeight n (translate n x) ≤ wordHeight n x + 1 :=
+    Reachable.height_le _ _ forward
+  have lower : wordHeight n x ≤ wordHeight n (translate n x) + 1 :=
+    Reachable.height_le _ _ back
+  omega
+
+#print axioms weak_translation_step
+
 end MO515077.Registered
