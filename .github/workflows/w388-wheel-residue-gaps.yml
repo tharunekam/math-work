@@ -5,7 +5,9 @@ on:
     branches: [verification/w388-wheel-residue-gaps-20261205]
     paths:
       - '.github/workflows/w388-wheel-residue-gaps.yml'
-      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/**'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*.mjs'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*census.json'
 
 permissions:
   contents: read
@@ -33,9 +35,11 @@ jobs:
           mkdir results
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD | tee results/commit.txt
-          sha256sum "$WHEEL/WheelGap.lean" "$WHEEL/wheel-census.mjs" "$WHEEL/census.json" | tee results/source.sha256
+          sha256sum "$WHEEL"/*.lean "$WHEEL"/*.mjs "$WHEEL"/*census.json | tee results/source.sha256
           node "$WHEEL/wheel-census.mjs" > results/census.json
           cmp "$WHEEL/census.json" results/census.json
+          node "$WHEEL/barrier-census.mjs" > results/barrier-census.json
+          cmp "$WHEEL/barrier-census.json" results/barrier-census.json
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$INSTALLER" | sha256sum --check
           bash "$INSTALLER" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
@@ -44,6 +48,7 @@ jobs:
           grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/version.txt
           printf '%s\n' 'lean +leanprover/lean4:v4.33.1 -j1 -DwarningAsError=true WheelGap.lean' > results/command.txt
           (cd "$WHEEL" && lean "+$TOOLCHAIN" -j1 -DwarningAsError=true WheelGap.lean) 2>&1 | tee results/lean.log
+          (cd "$WHEEL" && lean "+$TOOLCHAIN" -j1 -DwarningAsError=true DivisorBarrier.lean) 2>&1 | tee results/divisor-barrier.log
           echo 0 > results/exit-code.txt
       - name: Preserve the complete verifier transcript
         if: always()

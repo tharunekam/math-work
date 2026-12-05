@@ -1,0 +1,17 @@
+# Quotients of deleted residues and divisor barriers
+
+Suppose q is prime and coprime to P. Write G(P) for the largest distance between consecutive units modulo P, in their cyclic natural order. Consider a new gap after adjoining q. If it contains d ≥ 1 deleted old residues, write these q·t₁ < ⋯ < q·t_d, choosing positive periodic representatives outside a fixed period when necessary.
+
+**Quotient lemma.** The numbers t₁ through t_d are consecutive P-units. Each is a unit because q·tᵢ is. If there were another P-unit t strictly between consecutive quotients, q·t would be another old unit strictly between consecutive deleted old units. In particular every step of the quotient walk is at most h = ⌊G(P)/q⌋. This also holds with q replaced by any positive multiplier coprime to P when one is considering consecutive multiples in the old wheel.
+
+**Divisor barrier.** Take any divisor D of P with a gap in the D-wheel strictly greater than h. Cut the periodic D-unit line at every gap greater than h. Each connected component is finite. Let L_D(h) be the maximum span from first to last unit in a component and C_D(h) its maximum number of units. Every tᵢ is a D-unit, and the quotient walk has steps at most h, so it stays in one component. Consequently d ≤ C_D(h). The entire block swallowed by closure has length q(t_d−t₁) ≤ q L_D(h) between its first and last deleted units. At each end lies one old gap of length at most G(P), so
+
+    G(Pq) ≤ 2 G(P) + q L_D(h).
+
+An unjoined new gap also satisfies this inequality. Periodicity permits computing both component maxima in one period of D by starting just after a cut. If every gap of the D-wheel is at most h, this argument supplies no finite bound from D.
+
+**A short exact form.** If 6 divides P, q is coprime to P and G(P) < 4q, the deleted run length is at most two. All quotient units are odd, so the only possible positive step below 4 is 2. Three terms with successive differences 2 cannot all be units modulo 3. For the histogram rule this means that a joined gap is either an adjacent pair sum or a triple sum whose middle gap is exactly 2q. Its two surrounding gaps are nondivisible by q. The condition G(P) < 2q further excludes the triple sums. Among the enumerated examples two deletions actually occur at P = 462, q = 5, with G(462) = 10.
+
+**Finite checks.** Run node barrier-census.mjs from this directory. The 187 old-wheel/prime extensions from the companion census contain 21,988 joined blocks, with a total of 2,533 successive quotient steps. Every step passed the direct gcd check for consecutiveness of the quotients. Across all divisors D of each P there were 1,134 choices of D with a strict barrier, and all bounds on span and population passed. The short exact form applied to 31 transitions, with two deletions attained in four.
+
+In the Lean module, adjacent_units_of_scaled and quotient_step_size prove the exact quotient claim, divisor_barrier proves that no bounded-step walk crosses a large D-gap, and three_spaced_residues_hit_three proves the modulo-three assertion. The closed maximum-over-components estimate above is a written consequence of those local results. Obtaining a useful asymptotic estimate requires quantitative information on the old gap and the lengths of components in a suitable divisor wheel for growing primorials. The finite bounds alone do not determine the requested explicit two-sided growth scale in Erdős 687(i).

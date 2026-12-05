@@ -1,3 +1,5 @@
+import {pathToFileURL} from 'node:url';
+
 function gcd(a, b) {
   while (b !== 0) [a, b] = [b, a % b];
   return a;
@@ -134,4 +136,7 @@ function runCensus() {
     outOfOrderExample: example};
 }
 
-console.log(JSON.stringify(runCensus(), null, 2));
+export {check,gcd,lift,reducedGaps,runCensus};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  console.log(JSON.stringify(runCensus(), null, 2));
