@@ -6,7 +6,7 @@ namespace DurerFleet
 open Set
 
 /-- First coordinate in the ordered basis of two independent planar edge directions. -/
-private def edgeCoord (u v : Plane) : Plane →ₗ[ℝ] ℝ where
+private noncomputable def edgeCoord (u v : Plane) : Plane →ₗ[ℝ] ℝ where
   toFun w := det w v / det u v
   map_add' x y := by
     change ((x 0 + y 0) * v 1 - (x 1 + y 1) * v 0) / det u v = _
@@ -32,7 +32,8 @@ private lemma edgeCoord_expansion (u v w : Plane) (huv : det u v ≠ 0) :
   ext i
   change w i = det w v / det u v * u i + det w u / det v u * v i
   field_simp [huv, hvu]
-  fin_cases i <;> unfold det <;> ring
+  have hi : i = 0 ∨ i = 1 := by fin_cases i <;> decide
+  rcases hi with rfl | rfl <;> unfold det <;> ring
 
 /-- In any affine planar realization of a facet with noncollinear images, the
 relative interior lies strictly between its two hinge rays at each vertex. -/
