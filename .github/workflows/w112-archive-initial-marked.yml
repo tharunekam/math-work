@@ -1,0 +1,82 @@
+name: Archive W112 initial marked proof checks
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-archive-initial-marked.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w112'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Retain exact checker packets with their GitHub artifact digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,io,json,re,subprocess,time,zipfile
+          repo="repos/tharunekam/math-work"
+          branch="research/math-fleet/w112"
+          run=47538492985
+          workflow="3671994eb90f654a83219a91397e826b051e32da"
+          def gh(s,body=None,verb="GET",raw=False):
+              cmd=["gh","api","--method",verb,repo+"/"+s]
+              if body is not None:cmd+=["--input","-"]
+              result=subprocess.check_output(cmd,input=json.dumps(body).encode() if body is not None else None)
+              return result if raw else json.loads(result)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return gh("git/blobs",{"content":base64.b64encode(b).decode(),"encoding":"base64"},"POST")["sha"]
+          seen=set()
+          for poll in range(92):
+              info=gh(f"actions/runs/{run}")
+              assert info["head_branch"]==branch and info["head_sha"]==workflow and info["path"]==".github/workflows/w112-arm-initial-marked-rank.yml"
+              for a in gh(f"actions/runs/{run}/artifacts")["artifacts"]:
+                  if a["id"] in seen:continue
+                  m=re.fullmatch(r"w112-warm-47538492985-(\d+)-r([1-6])-([a-f0-9]{40})",a["name"])
+                  assert m and a["workflow_run"]["id"]==run and a["workflow_run"]["head_sha"]==workflow and a["size_in_bytes"]<1200000
+                  attempt,round,src=m.groups()
+                  z=gh("actions/artifacts/"+str(a["id"])+"/zip",raw=True)
+                  assert len(z)==a["size_in_bytes"] and a["digest"]=="sha256:"+sha(z)
+                  arc=zipfile.ZipFile(io.BytesIO(z));names=[i.filename for i in arc.infolist() if not i.is_dir()]
+                  assert len(names)==len(set(names)) and sum(i.file_size for i in arc.infolist())<4000000
+                  receipt=arc.read("receipt.json");r=json.loads(receipt)
+                  assert r["source_commit"]==src and r["workflow_commit"]==workflow and r["run_id"]==str(run) and r["round"]==int(round)
+                  assert r["canonical_commit"]=="cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462" and r["formal_commit"]=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+                  allowed={"receipt.json","lean-version.txt","cache.log"}
+                  for item in r["sources"].values():
+                      p=item["snapshot"];assert re.fullmatch(r"sources/(worker|canonical)/[A-Za-z0-9_.]+\.lean",p)
+                      assert sha(arc.read(p))==item["sha256"];allowed.add(p)
+                  errors=[]
+                  for c in r["commands"]:
+                      label=c["label"];assert re.fullmatch(r"[a-zA-Z0-9_-]+",label)
+                      for side in ["stdout","stderr"]:
+                          f=label+"."+side+".log";allowed.add(f)
+                          if c["exit_code"]:errors.append(arc.read(f).decode())
+                  assert set(names)==allowed
+                  err="".join(errors)
+                  directory=f"research/math-fleet/workers/w112/warm-cover-receipts/{run}-{attempt}/r{round}-{src}/"
+                  fields={"checker.zip":z,"receipt.json":receipt,"artifact.json":(json.dumps({"id":a["id"],"digest":a["digest"],"source":src,"attempt":int(attempt),"round":int(round),"run":run,"bytes":len(z)},indent=2)+"\n").encode()}
+                  if err:fields["diagnostics.txt"]=err.encode()
+                  for retry in range(8):
+                      head=gh("git/ref/heads/"+branch)["object"]["sha"]
+                      prior=subprocess.run(["gh","api",repo+"/contents/"+directory+"checker.zip?ref="+head],capture_output=True)
+                      if prior.returncode==0:
+                          assert json.loads(prior.stdout)["sha"]==hashlib.sha1(b"blob "+str(len(z)).encode()+b"\0"+z).hexdigest()
+                          break
+                      assert b"404" in prior.stderr
+                      entries=[{"path":directory+k,"mode":"100644","type":"blob","sha":blob(b)} for k,b in fields.items()]
+                      tree=gh("git/trees",{"base_tree":gh("git/commits/"+head)["tree"]["sha"],"tree":entries},"POST")["sha"]
+                      commit=gh("git/commits",{"message":f"mo-364725: retain strict marked checker round {round} at {src[:12]}","tree":tree,"parents":[head]},"POST")["sha"]
+                      update=subprocess.run(["gh","api","--method","PATCH",repo+"/git/refs/heads/"+branch,"--input","-"],input=json.dumps({"sha":commit,"force":False}).encode(),capture_output=True)
+                      if update.returncode==0:
+                          print(directory,commit,a["digest"],flush=True);break
+                      if retry==7:raise RuntimeError(update.stderr.decode())
+                      time.sleep(3)
+                  seen.add(a["id"])
+              if info["status"]=="completed":break
+              time.sleep(45)
+          else:raise RuntimeError("The bounded archive window ended before the target run completed")
+          PY
