@@ -19,7 +19,8 @@ function extendBlocks(z,target){
  return {i,S,a,b,T,stopped_zero:b===0,predecessor_parity:q&1,observations};
 }
 const root=initialWords(),z={i:root.W-1,S:root.T,T:root.T,a:root.prev,b:root.cur};
-const end=extendBlocks(z,1420878968);if(!end.stopped_zero||end.i!==1420878968||end.a!==799911479||end.S!==2848126829||end.predecessor_parity!==0)throw Error('first unresolved phase mismatch');
+const firstQuarterBillion=extendBlocks(z,250000000);
+const end=extendBlocks(firstQuarterBillion,1420878968);if(!end.stopped_zero||end.i!==1420878968||end.a!==799911479||end.S!==2848126829||end.predecessor_parity!==0)throw Error('first unresolved phase mismatch');
 let b=0,v=0;for(let t=0;t<31;t++){b^=(end.a>>>t)&1;v|=(b<<(t+1));}v>>>=0;
 if(((((v>>>1)|(v<<31))^v)>>>0)!==end.a)throw Error('even-word integration mismatch');
 const branches=[v,(~v)>>>0].map(b=>({i:end.i+1,S:end.S,a:0,b,T:root.T}));
@@ -34,4 +35,5 @@ function commonSeedBit(j,choice){
  const q=extendBlocks(z,j);if(q.i!==j)throw Error('unreachable seed prefix');return q.b&1;
 }
 const optional=process.argv.length>2?{position:Number(process.argv[2]),seed0:commonSeedBit(Number(process.argv[2]),0),seed1:commonSeedBit(Number(process.argv[2]),1)}:null;
-console.log(JSON.stringify({ambiguous:end,roots:branches,zero,one,optional},null,2));
+const result={firstZero:end,roots:branches,zero,one};if(optional)result.optional=optional;
+console.log(JSON.stringify(result,null,2));

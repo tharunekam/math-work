@@ -21,7 +21,7 @@ function segment(z,target,old){
  if(i!==target)throw Error('zero before target at '+i);
  return {target,minimum_fraction:minFraction,checkpoints:snap,last:{i,S,a,b,T},finalMarks:old};
 }
-const T=117324,base={i:250000000,S:501066836,white:249999987,black:249999994};
+const T=117324,base={i:250000000,S:501066836,prev:2412779648,cur:3673893718,white:249999987,black:249999994};
 const trunk=segment({i:base.i,S:base.S,a:2412779648,b:3673893718,T},1420878968,base);
 if(trunk.last.b!==0||trunk.last.a!==799911479||trunk.last.S!==2848126829)throw Error('common trunk mismatch');
 const guard={i:trunk.last.i,S:trunk.last.S,white:1420877969,black:1420877969};
