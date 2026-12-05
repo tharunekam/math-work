@@ -60,9 +60,11 @@ theorem line_locus (K : Subfield ℝ) (p : Plane) (hout : ∃ i, p i ∉ K) :
   refine ⟨2*L (p 0),2*L (p 1),L (p 0 ^ 2 + p 1 ^ 2),?_,?_⟩
   · fin_cases i
     · left
+      change L (p 0) = 1 at hiL
       rw [hiL]
       norm_num
     · right
+      change L (p 1) = 1 at hiL
       rw [hiL]
       norm_num
   · intro x hx hsq
