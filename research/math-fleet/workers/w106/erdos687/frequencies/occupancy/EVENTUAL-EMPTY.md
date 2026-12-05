@@ -106,4 +106,6 @@ $$
 $$
 All higher thresholds give zero. Together with the equal means, these inequalities give convex order. The [threshold recurrence](LATE-PRIMES.md) preserves it under every further finite set of admissible primes, in any order. At $t=1$ the inequality stays strict because the coefficient on the old value is positive. For equal means this threshold difference equals the empty-bin probability difference, by $(K-1)_+=K-1+\mathbf1_{K=0}$.
 
+Direct gcd classification over $1\le N\le60$ and $p\in\{3,5,7,11,13,17,19,23\}$ with $p\nmid N$ gives 423 pairs. In 105 the laws agree. In 316 more the longer window already dominates. The pair $(N,p)=(21,11)$ is the only one that can acquire dominance but lacks it initially. The pair $(42,23)$ is the only one for which dominance is impossible. These counts refer to this finite range.
+
 Run **python3 -I check_eventual_empty.py** from this directory. The [exact-integer verifier](check_eventual_empty.py) compares the moment formula against direct gcd enumeration for 672 full histograms over all shapes in four sites. For the sparse example it computes the initial full periods directly, then checks every bin at all six stages by both moment inversion and the one-prime histogram recurrence.
