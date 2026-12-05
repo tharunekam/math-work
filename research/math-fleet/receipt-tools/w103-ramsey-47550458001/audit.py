@@ -49,7 +49,7 @@ with zipfile.ZipFile(io.BytesIO(archive)) as zin:
         members[name]=zin.read(entry)
 signed={}
 for line in members["SHA256SUMS"].decode().splitlines():
-    m=re.fullmatch(r"([0-9a-f]{64}) [ *]\./(.+)",line)
+    m=re.fullmatch(r"([0-9a-f]{64}) [ *](?:\./)?(.+)",line)
     assert m and m[2] not in signed
     signed[m[2]]=m[1]
 assert set(signed)==set(members)-{"SHA256SUMS"}
