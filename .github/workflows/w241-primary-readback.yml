@@ -1,0 +1,63 @@
+name: Readback of the W241 primary kernel receipts
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-primary-readback.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - name: Read the versioned stock receipt validator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/split
+      - name: Return the available immutable primary archives and audited verdicts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w241/split
+          mkdir result
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47511584673/artifacts?per_page=100" >result/artifacts.json
+          python3 - <<'PYTHON'
+          import base64, hashlib, json, os, pathlib, subprocess, sys, zipfile
+          sys.path.insert(0,"research/math-fleet/workers/w241/split")
+          from read_receipt import read
+          worker="8c5f8cabc65cc454675220fb84b64b6ff9eb633c"
+          artifacts=json.loads(pathlib.Path("result/artifacts.json").read_bytes())["artifacts"]
+          encode=lambda data:base64.b64encode(data).decode()
+          for g in range(5):
+              name=f"w241-sign-cases-{g}-{worker}"
+              matching=[a for a in artifacts if a["name"]==name and not a["expired"]]
+              if not matching:
+                  if g in (1,2,3):raise ValueError("required primary archive is missing: "+name)
+                  continue
+              if len(matching)!=1:raise ValueError("duplicated primary archive: "+name)
+              a=matching[0]
+              data=subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{a['id']}/zip"])
+              digest=a["digest"].removeprefix("sha256:")
+              if hashlib.sha256(data).hexdigest()!=digest:raise ValueError("artifact digest mismatch")
+              path=pathlib.Path(f"result/group{g}.zip");path.write_bytes(data)
+              rec=read(path,g,digest,worker)
+              if not rec["accepted"]:raise ValueError("recorded stock checker did not accept "+rec["file"])
+              tag=pathlib.Path(rec["file"]).stem
+              with zipfile.ZipFile(path) as z:raw=z.read(tag+"/verdict.json")
+              if hashlib.sha256(raw).hexdigest()!=rec["verdict_sha256"]:raise ValueError("verdict digest mismatch")
+              row={"group":g,"artifact":a["id"],"record":rec,"zip":encode(data),"raw":encode(raw)}
+              pathlib.Path(f"result/group{g}.json").write_text(json.dumps(rec,indent=2)+"\n")
+              print("W241_PRIMARY_READBACK="+json.dumps(row,separators=(",",":")))
+          PYTHON
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-primary-readback-${{ github.sha }}
+          path: result/
+          retention-days: 30
