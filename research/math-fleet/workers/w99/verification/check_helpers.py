@@ -10,7 +10,7 @@ import time
 source, output = (Path(a).resolve() for a in sys.argv[1:3])
 output.mkdir(parents=True, exist_ok=True)
 modules = ["SeedFloorSupply", "SeedFloorCut", "PeeledSupply385", "PeeledCore", "PriorSeventeen",
-           "SmallSuppliersData", "SmallSuppliers"]
+           "SmallSuppliersData", "SmallSuppliers", "ForcedSuppliersData", "ForcedSuppliers"]
 if len(sys.argv) > 3:
     changed = set(Path(sys.argv[3]).read_text().splitlines())
     modules = [name for name in modules if name + ".lean" in changed]

@@ -1,0 +1,67 @@
+/-- The finite certificate forces one of the candidate pair into the support. -/
+theorem forced_pair {P : Finset Nat} {a : Nat} (C : SevenHigh.Ctx P a)
+    (state : SevenHigh.St P [11,7,5,23,137,547] [3] 12) (h17 : 17 ∉ P) :
+    ∃ t ∈ candidatePairs, t.1 ∈ P ∧ t.2 ∈ P := by
+  classical
+  by_contra h
+  apply SevenHighStrong.sharpSound C holes ?_ 64 _ _ _ checked state
+  intro X N he st
+  have cover := List.all_eq_true.mp covered (X,N) he
+  change (X.contains 17 || candidatePairs.any (fun t => X.contains t.1 && X.contains t.2)) = true at cover
+  rcases Bool.or_eq_true.mp cover with h17' | hp
+  · exact h17 (st.1 17 (by simpa using h17'))
+  obtain ⟨t,ht,htX⟩ := List.any_eq_true.mp hp
+  obtain ⟨hl,hr⟩ := Bool.and_eq_true.mp htX
+  exact h ⟨t,ht,st.1 t.1 (by simpa using hl),st.1 t.2 (by simpa using hr)⟩
+
+theorem canonical_pair {P : Finset Nat} {a : Nat} (ha : 256≤a) (hodd : a%2=1)
+    (hP : ∀ p ∈ P, p.Prime ∧ 3 < p ∧ p ∉ ({23,137,547} : Finset Nat))
+    (E : (2^a+1)*256*(∏ p ∈ P,p+1) = 2^(a+1)*243*(∏ p ∈ P,p))
+    (pos : insert 11 ({5,7} : Finset Nat) ⊆ P)
+    (neg : ∀ p ∈ P, p < 12 → p ∈ insert 11 ({5,7} : Finset Nat)) (h17 : 17 ∉ P) :
+    ∃ t ∈ candidatePairs, t.1 ∈ P ∧ t.2 ∈ P := by
+  have C := odd_context ha hodd hP E
+  have limbs (x : Nat) (hx : x ∈ [11,7,5,23,137,547]) : x ∈ restore P := by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+    simp only [restore,Finset.mem_insert]
+    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inr (Or.inr (Or.inr (pos (by decide))))
+    · exact Or.inr (Or.inr (Or.inr (pos (by decide))))
+    · exact Or.inr (Or.inr (Or.inr (pos (by decide))))
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr (Or.inl rfl))
+  have state : St (restore P) [11,7,5,23,137,547] [3] 12 := by
+    refine ⟨limbs,by decide,?_,?_⟩
+    · intro x hx
+      have hx3 : x=3 := by simpa using hx
+      simpa only [hx3] using (restored_primes hP).2
+    · intro x hx hlt
+      simp only [restore,Finset.mem_insert] at hx
+      rcases hx with rfl | rfl | rfl | hx <;> try omega
+      have h := neg x hx hlt
+      simp only [Finset.mem_insert,Finset.mem_singleton] at h
+      rcases h with rfl | rfl | rfl <;> decide
+  have h17' : 17 ∉ restore P := by simpa [restore] using h17
+  obtain ⟨t,ht,hp,hq⟩ := forced_pair C state h17'
+  refine ⟨t,ht,?_⟩
+  simp only [candidatePairs,List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl
+  simp_all [restore]
+
+/-- In the 17-absent branch the successor 20 supplies 5 and 14 supplies 7. -/
+theorem thirteen_nineteen {P : Finset Nat} {a : Nat} (ha : 256 ≤ a) (hodd : a%2=1)
+    (hP : ∀ p ∈ P, p.Prime ∧ 3 < p ∧ p ∉ ({23,137,547} : Finset Nat))
+    (E : (2^a+1)*256*(∏ p ∈ P,p+1) = 2^(a+1)*243*(∏ p ∈ P,p))
+    (pos : insert 11 ({5,7} : Finset Nat) ⊆ P)
+    (neg : ∀ p ∈ P, p < 12 → p ∈ insert 11 ({5,7} : Finset Nat)) (h17 : 17 ∉ P) :
+    13 ∈ P ∧ 19 ∈ P := by
+  obtain ⟨t,ht,h1,h2⟩ := canonical_pair ha hodd hP E pos neg h17
+  have ht' : t=(19,13) := by simpa [candidatePairs] using ht
+  subst t
+  exact ⟨h2,h1⟩
+
+end MathFleet.W99.NextEleven.ForcedSuppliers
+#print axioms MathFleet.W99.NextEleven.ForcedSuppliers.thirteen_nineteen
+#print axioms MathFleet.W99.NextEleven.ForcedSuppliers.checked
+#print axioms MathFleet.W99.NextEleven.ForcedSuppliers.canonical_pair
