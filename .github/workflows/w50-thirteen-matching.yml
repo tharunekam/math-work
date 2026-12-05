@@ -1,0 +1,59 @@
+name: Cross-check the two-matching thirteen-site exception
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-thirteen-matching.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/independent_field_candidates.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/independent_thirteen_matching.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/thirteen_matching_published_growth.py
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/receipts
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: 2291ca086a40cbe91af37edcaaa608d5d0b4cab1
+          path: classification
+          sparse-checkout: seven-distances
+          persist-credentials: false
+      - name: Independently replay all finite selections and the two geometric extensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          input="classification/seven-distances"
+          node "$packet/checks/independent_thirteen_cores.mjs" "$input" ten.json
+          node "$packet/checks/independent_thirteen_matching.mjs" "$input" nine.json
+          cmp "$packet/receipts/thirteen-seventh-independent.json" ten.json
+          cmp "$packet/receipts/thirteen-matching-nine.json" nine.json
+          python -m venv "$RUNNER_TEMP/algebra"
+          "$RUNNER_TEMP/algebra/bin/pip" install sympy==1.14.0
+          "$RUNNER_TEMP/algebra/bin/python" "$packet/checks/thirteen_matching_published_growth.py" "$input" alternate.json
+          python - <<'PY'
+          import json
+          native=json.load(open("nine.json"))["rows"]
+          second=json.load(open("alternate.json"))
+          assert not second["critical_witnesses"] and all(not r["hits"] for r in native)
+          assert [(r["pattern"],r["solution"],r["legal"]) for r in native] == [(r["pattern"],r["solution"],r["distinguished_matchings"]) for r in second["rows"]]
+          assert sum(r["legal"] for r in native)==1129
+          PY
+          sha256sum ten.json nine.json alternate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w50-thirteen-matching-crosscheck
+          path: |
+            nine.json
+            ten.json
+            alternate.json
