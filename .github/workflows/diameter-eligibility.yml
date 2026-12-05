@@ -1,0 +1,56 @@
+name: Check original planner disposition for rational diameter
+on:
+  push:
+    branches: [research/priority/mo-341865]
+    paths: ['.github/workflows/diameter-eligibility.yml']
+permissions:
+  contents: read
+jobs:
+  eligibility:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: planner
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/agent_claims.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          path: modern
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/agent-operations/CONTROL.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: math-fleet-control
+          path: legacy
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/CONTROL.json
+      - name: Evaluate the original planner against its exact input blobs
+        run: |
+          set -euo pipefail
+          echo '553edba88110f4e28feb4c7ada79ddaecb80ef83a627436b2394984aa6c4b776  planner/tools/agent_claims.py' | sha256sum -c -
+          python3 - <<'PY'
+          import datetime, json, subprocess
+          from pathlib import Path
+          def git(repo,*args):
+              return subprocess.check_output(['git','-C',repo,*args],text=True).strip()
+          modern='research/agent-operations/CONTROL.json'
+          legacy='research/math-fleet/CONTROL.json'
+          now=datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')
+          action={'op':'claim','track':'lefttosolve','task':'mo-341865',
+                  'run_id':'rational-diameter-20261205-central','now':now}
+          Path('action.json').write_text(json.dumps(action))
+          command=['python3','-I','planner/tools/agent_claims.py','--state','modern/'+modern,
+                   '--head',git('modern','rev-parse','HEAD'),'--blob',git('modern','rev-parse','HEAD:'+modern),
+                   '--legacy-state','legacy/'+legacy,'--legacy-head',git('legacy','rev-parse','HEAD'),
+                   '--legacy-blob',git('legacy','rev-parse','HEAD:'+legacy),'--action','action.json']
+          result=json.loads(subprocess.check_output(command,text=True))
+          print(json.dumps({k:result[k] for k in ('status','changed','expected_head','new_blob','generation','expires_at') if k in result}))
+          print('earlier_tasks',len(result.get('earlier_tasks',[])))
+          PY
