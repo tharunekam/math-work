@@ -29,3 +29,5 @@ To reproduce the exact finite calculations, run the following command with the s
     python3 check_raw_four_mark.py H10.json H15.json four-mark-identities.json
 
 [Exact verifier](check_raw_four_mark.py) · [Characteristic checks and quartet counts](raw-four-mark-results.json) · [Original raw optimality proof](PACKET-PRIMES.md)
+
+The accompanying Lean draft expresses the characteristic-power gcd argument and its reduction from two equal affine labels. Its pinned compiler receipt is pending. [Quartet proof draft](W96CharacteristicQuartet.lean)
