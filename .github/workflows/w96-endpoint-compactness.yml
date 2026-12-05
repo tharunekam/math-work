@@ -1,0 +1,102 @@
+name: Check the W96 bounded endpoint reduction
+on:
+  push:
+    branches: [research/math-fleet/w96]
+    paths:
+      - '.github/workflows/w96-endpoint-compactness.yml'
+      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/endpoint-compactness/reductions/*.lean'
+
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w96'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      PACKET: research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/endpoint-compactness
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/endpoint-compactness
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 8cc592507c6a42c88925e66b5885a9aaed2e3a45
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - name: Restore pinned Lean and Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          mkdir ../results
+          lean --version | tee ../results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name revision; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Check the reduction with the pinned canonical checker
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          id=Erdos1191.erdos_1191.parts.i
+          parent="$id.R2.H1.R3"
+          candidate="reductions/$parent.H1.R1.lean"
+          results="$(realpath ../results)"
+          test "$(git rev-parse HEAD)" = 8cc592507c6a42c88925e66b5885a9aaed2e3a45
+          test "$(git rev-parse "HEAD:reductions/$parent.lean")" = 12cb7c65ad08cc3ad0584197ed1708ba1292f8d4
+          test "$(jq -r .meta.upstreamCommit data/catalog.json)" = "$FORMAL"
+          mkdir -p reductions
+          for prerequisite in "$id.R2" "$parent"; do
+            git show "HEAD:reductions/$prerequisite.lean" > "reductions/$prerequisite.lean"
+          done
+          cp "../evidence/$PACKET/$candidate" "$candidate"
+          cp "$candidate" "$results/"
+          sha256sum "$candidate" > "$results/source.sha256"
+          git hash-object "$candidate" > "$results/source.gitblob"
+          git -C ../evidence rev-parse HEAD > "$results/evidence-commit.txt"
+          git rev-parse HEAD > "$results/canonical-commit.txt"
+          export OMA_FC="$(realpath ../formal)"
+          export OMA_CHECK_GIT_SOURCE=1
+          bash tools/check.sh "$candidate" "$results/reduction.json"
+          jq -e '.ok == true and .verdict == "accepted" and .type == "reduction" and (.hypotheses|length) == 2' "$results/reduction.json"
+      - name: Print the original canonical verdict
+        if: always()
+        run: |
+          if test -f results/reduction.json; then jq . results/reduction.json; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 'w96-endpoint-compactness-${{ github.sha }}-${{ github.run_attempt }}'
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
