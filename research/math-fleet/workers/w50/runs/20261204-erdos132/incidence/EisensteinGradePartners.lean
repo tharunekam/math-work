@@ -97,7 +97,8 @@ theorem forced_partner (k : Nat) (w v : List Bool) (s t : Tip)
       | nil => simp at len
       | cons c v =>
         have eq : b=c := by
-          by_contra opp
+          apply Classical.byContradiction
+          intro opp
           have e := (graded_opposite opp (encode w s) (encode v t)).2
           change grade (normSq (prepend b (encode w s)) (prepend c (encode v t)))=k+1 at geq
           omega
@@ -126,7 +127,7 @@ theorem exists_grade (m k : Nat) (hk : k≤m) :
   induction k generalizing m with
   | zero =>
     cases m with
-    | zero => exact ⟨[],[],.origin,.unit,rfl,rfl,by decide,by decide⟩
+    | zero => exact ⟨[],[],.origin,.unit,rfl,rfl,by decide,(grade_iff 0 _ _ (by decide)).mpr ⟨rfl,by decide⟩⟩
     | succ m =>
       let w := List.replicate m false
       obtain ⟨nz,g⟩ := graded_opposite (b:=false) (c:=true) (by decide) (encode w .origin) (encode w .origin)

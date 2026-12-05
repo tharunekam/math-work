@@ -44,7 +44,8 @@ theorem size_pos {p : Site} (ne : p≠(0,0)) : 0<size p := by
   have h1 := Int.sq_nonneg p.1
   have h2 := Int.sq_nonneg p.2
   have h3 := Int.sq_nonneg (p.1-p.2)
-  by_contra n
+  apply Classical.byContradiction
+  intro n
   have z1 : p.1*p.1=0 := by
     have t : p.1^2=0 := by omega
     simpa [Int.pow_succ] using t
@@ -86,7 +87,7 @@ theorem excludes_common_move (o : Site) (k : Nat) (p q e : Site) (hne : e≠(0,0
   have eq₁ : vector o k (plus p e) q = plus w h := by
     have d : minus (plus p e) q=plus (minus p q) e := by
       apply Prod.ext <;> dsimp [minus,plus] <;> omega
-    unfold vector w h
+    change plus o (stretch k (minus (plus p e) q)) = plus (plus o (stretch k (minus p q))) (stretch k e)
     rw [d,stretch_plus]
     apply Prod.ext <;> dsimp only [plus] <;> omega
   have eq₂ : vector o k p (plus q e) = minus w h := by
@@ -133,7 +134,8 @@ theorem complement_of_top (o : Site) (k : Nat) (w v : List Bool) (s t : Tip)
     | nil => simp at length_eq
     | cons c v =>
       have opposite : c=(!b) := by
-        by_contra h
+        apply Classical.byContradiction
+        intro h
         have equal : c=b := by cases c <;> cases b <;> simp_all
         subst c
         let delta := bitStep (!b) b
