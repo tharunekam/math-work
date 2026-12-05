@@ -19,6 +19,10 @@ The solutions of 4φ(m)=3m+1 having at most six prime factors in m are exactly 1
 
 At every nonattained rational centre a/b, both signs satisfy the explicit gap 1/[2b(2br)^(2^r−1)] for products with r distinct primes. Thus both finite half-window sums near such a centre require more than (1−ε)log log(1/h)/log 2 primes, for every fixed ε>0 at sufficiently small h. [Quantitative gap](runs/20261205T0610Z-fixed-power-prefix/quantitative-rank-gap.md) · [Earlier upstream results and exact open obligations](runs/20261205T0610Z-fixed-power-prefix/fixed-power-upstream-comparison.md)
 
+## Classical equation with few primes in n+1
+
+With no restriction on the factor count of n, the solutions of 2φ(n)=n+1 having at most two distinct primes in n+1 are **1, 3, 15, 255, 65535 and 4294967295**. All six have n+1 a power of two. Two different finite rectangles establish the only delicate case in the 3-free part. [Paper and exact certificates](runs/20261205T1626Z-classical-support/classical-rank-two.md)
+
 ## Complete classification with at most two supporting primes
 
 The positive integers m satisfying 4φ(m)=3m+1 with at most two distinct primes dividing 4φ(m) are exactly **1, 5, 85, 21845 and 1431655765**. Their values of 4φ(m) are 2², 2⁴, 2⁸, 2¹⁶ and 2³². No case with one odd prime divisor survives. The proof forces a hypothetical solution above 2^16384, uses a binary digit constraint to produce a finite cover, and checks the remaining intervals by exact arithmetic. Two independent runs agreed, and a separate implementation reproduced all 24 interval unions. [Classification and independent audit](runs/20261205T0536Z-fermat-support/rank-two-classification-independent-review.md) · [Digit-cover proof](runs/20261205T0536Z-fermat-support/unknown-fermat-digit-cover.md) · [Low-range certificate](runs/20261205T0536Z-fermat-support/unknown-fermat-rank-two-certificate.py) · [High-range certificate](runs/20261205T0536Z-fermat-support/unknown-fermat-digit-cover.py)
