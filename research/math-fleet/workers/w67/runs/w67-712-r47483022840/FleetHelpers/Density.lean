@@ -1,4 +1,6 @@
-import FormalConjectures.ErdosProblems.«712»
+import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Topology.Algebra.Ring.Real
 
 open Filter
 open scoped Topology

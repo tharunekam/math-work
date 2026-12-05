@@ -21,7 +21,7 @@ theorem lower_of_finite_table {n a : ℕ} (H : Finset (Finset (Fin n)))
   rw [← hcard]
   unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.le_sup (f := Finset.card)
-  rw [mem_filter, mem_powerset]
+  simp only [Finset.mem_filter, Finset.mem_powerset]
   exact ⟨hsub, hfree⟩
 
 /-- The balanced cyclic family on 6 labeled vertices, listed by its complement. -/

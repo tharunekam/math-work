@@ -1,3 +1,6 @@
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import FleetHelpers.BlowupDensity
 import FleetHelpers.MissingDensity
 

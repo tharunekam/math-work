@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Topology.Algebra.Ring.Real
 import FleetHelpers.FiniteClique
 
 namespace FleetHelpers

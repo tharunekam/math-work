@@ -199,7 +199,8 @@ theorem nine_mul_extremal_le (n : ℕ) :
     unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
     apply Finset.sup_le
     intro H hH
-    obtain ⟨hpow, hfree⟩ := Finset.mem_filter.mp hH
+    simp only [Finset.mem_filter] at hH
+    obtain ⟨hpow, hfree⟩ := hH
     have hu : H.IsUniform 3 := by
       intro e he
       exact (Finset.mem_powersetCard.mp ((Finset.mem_powerset.mp hpow) he)).2

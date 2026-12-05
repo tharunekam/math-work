@@ -1,3 +1,8 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fin.SuccPred
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import FleetHelpers.Density
 import FleetHelpers.FiniteClique
 

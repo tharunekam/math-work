@@ -1,0 +1,45 @@
+{
+  "schema": "w67-lean-core-finite-coverage-audit-v1",
+  "recorded_utc": "2026-12-05 12:51:35 UTC",
+  "problem_id": "Erdos712.erdos_712",
+  "worker": "w67",
+  "run_id": "w67-712-r47483022840",
+  "scope": "Finite covering theorem for seven vertices. The registered hypergraph bridge and the general upstream problem are outside this core-only receipt.",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_repository": "tharunekam/math-work",
+  "worker_reference_observed": "1586ee9540540a5837ef671701ec7327aea5340d",
+  "source_blob_pins": {
+    "FleetHelpers/DualCertificate.lean": "91bdd765585a7aa3c6ea25e1c1afe4cc2df5d2ff",
+    "FleetHelpers/SevenCertificate.lean": "257902280dd92bd6a29d2dc8a306f998c0ff6aa9",
+    "FleetHelpers/SevenCover.lean": "dc5b59fd0ca22be9c6602ae14b54bb38c2204b72"
+  },
+  "source_sha256": {
+    "FleetHelpers/DualCertificate.lean": "e925063d942cd930c6eb6df83aa28dd8873159f7e57054dc8b4d6c84a7e2fff8",
+    "FleetHelpers/SevenCertificate.lean": "ff6d0cc0a6139448bae1ab8bed07bf60e14afdb27858ab1cc4c9032834c464ef",
+    "FleetHelpers/SevenCover.lean": "242f767108e8272670e5b354e2731623927d66cf1db19e2223478fc6240d1a94"
+  },
+  "compile_commands": [
+    "LEAN_PATH=. leanRoot/bin/lean -j1 -DElab.async=false -o FleetHelpers/DualCertificate.olean FleetHelpers/DualCertificate.lean",
+    "LEAN_PATH=. leanRoot/bin/lean -j1 -DElab.async=false -o FleetHelpers/SevenCertificate.olean FleetHelpers/SevenCertificate.lean",
+    "LEAN_PATH=. leanRoot/bin/lean -j1 -DElab.async=false -o FleetHelpers/SevenCover.olean FleetHelpers/SevenCover.lean"
+  ],
+  "compile_wall_seconds": {
+    "SevenCertificate": 178.397,
+    "SevenCover": 0.709
+  },
+  "audit_source": "import FleetHelpers.SevenCover\n#print axioms FleetHelpers.DualCertificate.sound\n#print axioms FleetHelpers.SevenCertificate.no_eleven\n#print axioms FleetHelpers.SevenCertificate.twelve_le\n",
+  "audit_command": "LEAN_PATH=. leanRoot/bin/lean -j1 -DElab.async=false AuditSeven.lean",
+  "audit_stdout": "'FleetHelpers.DualCertificate.sound' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SevenCertificate.no_eleven' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.SevenCertificate.twelve_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "audit_exit": 0,
+  "verified_finite_values": {
+    "variables": 35,
+    "four_sets": 35,
+    "maximum_missing_budget_refuted": 11,
+    "missing_triples_lower_bound": 12,
+    "validated_integer_dual_leaves": 447,
+    "binary_branches": 446
+  },
+  "compiled_facets_tar_zstd_git_blob": "9f7489196529f4cb7ee534e0bb2bc26f4692d0f7",
+  "compiled_facets_tar_zstd_sha256": "efa07f6ab3926880bc37b299f533583ba3425a3972d277c5e1de80647aff5006",
+  "compiled_facets_transfer_manifest": "e1c63936deee292716b534aee4bb934c7234a0d3"
+}
