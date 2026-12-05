@@ -3,7 +3,7 @@ import StoppingFamilies
 /-! Exact substitution of repeated vertices forced by a small budget of faces
 meeting a vertex class twice. All witnesses are physical faces. -/
 namespace W112.TwinStopping
-open OMA.R_mo_364725_R2 W112.StoppingFamilies
+open OMA.R_mo_364725_R2 W112.StoppingFamilies W112.SecondWeight
 
 def crowded {m : ℕ} (M : Family m) (G : Face m) : Family m :=
   M.filter (fun s => 2 ≤ (s ∩ G).card)

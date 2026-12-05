@@ -3,7 +3,7 @@ import GraphCore
 /-! An almost common core in a stopping family is forced on the original
 mesh. The threshold counts distinct physical ridges around one member. -/
 namespace W112.CoreStability
-open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.StoppingFamilies
+open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.StoppingFamilies W112.SecondWeight
 
 theorem many_omitting {m p : ℕ} {M : Family m} {s : Face m} {u : Fin m}
     (stop : Stopping M) (hs : s∈M) (ds : s.card=p) (off : u∉s) :
@@ -29,9 +29,9 @@ theorem many_omitting {m p : ℕ} {M : Family m} {s : Face m} {u : Fin m}
     · exact eq ▸ Finset.mem_filter.mpr ⟨hs,off⟩
     · obtain ⟨z,hz,eq⟩ := Finset.mem_image.mp im
       obtain ⟨old,_,sub⟩ := spec z hz
-      have omit : u∉f z := fun present =>
+      have notIn : u∉f z := fun present =>
         Finset.ne_of_mem_erase hz ((Finset.mem_insert.mp (sub present)).resolve_right off).symm
-      exact eq ▸ Finset.mem_filter.mpr ⟨old,omit⟩
+      exact eq ▸ Finset.mem_filter.mpr ⟨old,notIn⟩
   have bound := Finset.card_le_card inc
   rw [Finset.card_insert_of_notMem noimage,Finset.card_image_of_injOn inj] at bound
   have uin : u∈sᶜ := Finset.mem_compl.mpr off

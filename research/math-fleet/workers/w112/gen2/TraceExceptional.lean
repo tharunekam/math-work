@@ -6,7 +6,7 @@ physical two-exterior face. Its inside (p−2)-trace has only three parents in T
 namespace W112.TraceExceptional
 open OMA.R_mo_364725_R2 W112.SecondWeight W112.StoppingFamilies W112.TraceSaturation
 
-private theorem parent_cap {m p : ℕ} {R T : Face m} {S : Family m} (hp : 2≤p)
+private theorem parent_cap {m p : ℕ} {R T : Face m} {S : Family m} (_hp : 2≤p)
     (dt : T.card=p+1) (dr : R.card+2=p) (rt : R⊆T)
     (bounds : ∀ e∈S,R⊆e ∧ e⊆T ∧ e.card=p-1) : S.card≤3 := by
   classical
