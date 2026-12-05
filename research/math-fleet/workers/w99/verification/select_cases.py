@@ -9,6 +9,7 @@ cases = [
     ('exponent-seven','assembly',parent),
     ('next-prime-13','leaf13/candidate',parent+'.R1.H1.R3.H3.R2.H3'),
     ('six-budget-47','six47/candidate',parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H2'),
+    ('six-budget-47-after43','six47after43/candidate',parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H1'),
 ]
 before = os.environ.get('BEFORE')
 if before and before != '0'*40:
