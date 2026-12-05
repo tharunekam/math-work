@@ -99,3 +99,5 @@ node verify.mjs
 ~~~
 
 Both programs use exact integer arithmetic for the modular certificates. The Python program also uses rational polynomial coefficients and checks the two word identities symbolically. The JavaScript program checks them by polynomial uniqueness, and checks square classes by direct enumeration of squares. Their implementations share only the JSON certificate. The argument using Matveev and continued fractions is a conventional mathematical proof. This packet makes no claim of a Lean proof of the full classification.
+
+The row for digit 3 also has a standalone kernel proof in [SharpFamily.lean](SharpFamily.lean), using the equivalent recursive decimal transform defined in that file. Lean 4.33.1, revision `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, accepted `lean -DwarningAsError=true SharpFamily.lean`. The arithmetic and exact word-output theorems use `propext` and `Quot.sound`. The classification theorem additionally uses `Classical.choice`.
