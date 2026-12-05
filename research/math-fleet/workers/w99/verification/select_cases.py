@@ -31,9 +31,15 @@ clean_cases = [
     ('six-budget-47-after43', 'six47after43', parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H1',
      'd78bcb588ac3eb4057842895bf2e347c967c414e',
      '2b29d9fdd8a6530b5a853eb222ef85caa91d238f'),
+    ('six-budget-43-with61', 'six43with61', parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H2',
+     'ea53d937f249c08153c7a090d0104e71ca00c4a7',
+     'cd29f64ef0dc0e6612c9db506b8a4b99084609a0'),
+    ('six-budget-43-with103', 'six43with103', parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H3',
+     'ea53d937f249c08153c7a090d0104e71ca00c4a7',
+     'beda53ecc57e59a92a9f5d8a72b7c7e8476826a7'),
     ('six-budget-43-other', 'six43other', parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H4',
-     'd78bcb588ac3eb4057842895bf2e347c967c414e',
-     'dffb36bbb8702e20b96a7bea2df44849d351d365'),
+     'ea53d937f249c08153c7a090d0104e71ca00c4a7',
+     '5fe4830fc93e969b8ab18a6b381bdb7a1813225d'),
 ]
 for case, area, target, base, head in clean_cases:
     bundle = f'{area}/submission/clean-submission.bundle'
