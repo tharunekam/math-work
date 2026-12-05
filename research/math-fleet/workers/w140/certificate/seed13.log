@@ -1,0 +1,132 @@
+solver input rows 35751
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2 3ff42f04384489916f017acd6d5e7cbfa7257be7
+c g++ (Debian 14.2.0-19) 14.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sat Dec 5 00:18:29 PST 2026 Linux af7d03acaa3e 6.18.64 x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/workspace/scratch/f7c7c1232851/w140-h4-r1-h1/tmpjmm_7oca/raw.lrat'
+c writing non-binary proof trace to '/workspace/scratch/f7c7c1232851/w140-h4-r1-h1/tmpjmm_7oca/raw.lrat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/workspace/scratch/f7c7c1232851/w140-h4-r1-h1/tmpjmm_7oca/renamed.cnf'
+c opening file to read '/workspace/scratch/f7c7c1232851/w140-h4-r1-h1/tmpjmm_7oca/renamed.cnf'
+c found 'p cnf 1040 35751' header
+c parsed 35751 clauses in 0.01 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c   --chrono=0                     (different from default '1')
+c   --compact=false                (different from default 'true')
+c   --decompose=false              (different from default 'true')
+c   --deduplicate=false            (different from default 'true')
+c   --lrat=true                    (different from default 'false')
+c   --probe=false                  (different from default 'true')
+c   --stabilizeonly=true           (different from default 'false')
+c   --subsume=false                (different from default 'true')
+c   --ternary=false                (different from default 'true')
+c   --transred=false               (different from default 'true')
+c   --vivify=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail     variables
+c          level   conflicts       glue       remaining
+c 
+c *  0.01  6  0 0   0    0    0  0% 0 35744 1017 98%
+c [  0.02  7  0 0   0    0    0  0% 0 35744 1017 98%
+c -  0.04  7 18 1   0  300  279 52% 8 33143 1017 98%
+c -  0.09  9 11 2   0  900  715 48% 6 33143 1017 98%
+c I  0.09  9 11 2   0 1003  808 48% 6 33143 1017 98%
+c -  0.14  9 11 3   1 1803 1315 46% 7 33143 1017 98%
+c -  0.22  9 10 4   2 3003 1722 45% 6 33143 1017 98%
+c B  0.22  9 10 4   2 3004 1723 45% 6 33143 1017 98%
+c -  0.33  9 10 5   3 4505 2275 45% 6 33143 1017 98%
+c i  0.41  9  9 5   4 5624 3179 45% 6 33143 1016 98%
+c i  0.43  8  9 5   4 5969 3404 45% 6 33143 1012 97%
+c W  0.44  8  9 5   4 6005 1727 45% 6 32573 1012 97%
+c -  0.46 10  9 6   5 6305 1471 45% 6 32573 1012 97%
+c i  0.49 10  8 6   5 6700 1772 45% 6 32573 986 95%
+c i  0.51 10  8 6   5 7217 2141 45% 6 32573 946 91%
+c i  0.52 10  8 6   5 7276 2187 45% 6 32573 871 84%
+c i  0.52 10  8 6   5 7278 2188 45% 6 32573 867 83%
+c ]  0.52 10  8 6   5 7280 2188 45% 6 32573 800 77%
+c 0  0.52 10  8 6   5 7280 2188 45% 6 32573 800 77%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file '/workspace/scratch/f7c7c1232851/w140-h4-r1-h1/tmpjmm_7oca/raw.lrat' closed
+c LRAT 11285 added clauses 48.39%
+c LRAT 12034 deleted clauses 51.61%
+c LRAT 2056823 bytes (1.96 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.51   99.98% search
+c         0.49   97.07% stable
+c         0.01    2.05% parse
+c         0.01    1.56% walk
+c         0.01    1.31% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.51   97.91% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c conflicts:                  7280     14389.40    per second
+c decisions:                  9053     17893.85    per second
+c fixed:                       240        23.08 %  of all variables
+c learned:                    7273        99.90 %  per conflict
+c learned_lits:             111013       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  21701        19.55 %  learned literals
+c minishrunken:              10177         9.17 %  learned literals
+c otfs:                         15         0.21 %  of conflict
+c propagations:            1401178         2.77 M  per second
+c reduced:                    2135        29.33 %  per conflict
+c rephased:                      3      2426.67    interval
+c restarts:                      5      1456.00    interval
+c subsumed:                   1235         2.87 %  of all clauses
+c strengthened:                 15         0.03 %  of all clauses
+c walked:                        1      7280.00    interval
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.52    seconds
+c total real time since initialization:            3.83    seconds
+c maximum resident set size of process:           22.88    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
+verified /workspace/scratch/f7c7c1232851/w140-h4-r1-h1/tmpjmm_7oca/translated.lrat to /workspace/scratch/f7c7c1232851/w140-h4-r1-h1/tmpjmm_7oca/checked.lrat rows 8172 hints 222046 geom 7615 sha256 40a73c12b2810015ce5662f74ae5eac5f59c4a562e7c219d2c676becbd667987
+c parsed a formula with 1040 variables and 35751 clauses
+c VERIFIED
+c allocated 1024 361977 10400
+c Added clauses = 43923.  Deleted clauses = 0.  Max live clauses = 43923
+c verification time = 0.32 secs
+seed 13 clauses 35751 raw_bytes 1731814 sha256 40a73c12b2810015ce5662f74ae5eac5f59c4a562e7c219d2c676becbd667987
