@@ -1,0 +1,41 @@
+name: W40 authenticated minimal147 endpoint objects
+on:
+  push:
+    branches: [research/math-fleet-aux/w40-live-mask-20261205]
+    paths:
+      - .github/workflows/w40-minimal147-endpoints.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/rebuild.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  endpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Rebuild previous Lean objects and require identical source and object digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer=research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --default-toolchain none --no-modify-path
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/rebuild.py "$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 -C full -cf - . | zstd -T2 -4 -o minimal147-endpoints.tar.zst
+          sha256sum minimal147-endpoints.tar.zst
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: minimal147-certified-endpoint-objects
+          retention-days: 60
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            minimal147-endpoints.tar.zst
+            full/object-manifest.json
+            full/reproduction.json
