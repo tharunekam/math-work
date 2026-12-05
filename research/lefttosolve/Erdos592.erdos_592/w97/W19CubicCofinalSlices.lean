@@ -61,8 +61,11 @@ theorem late_slice (S : Set Host) (full : typeLT S = target) (n k : ℕ) :
       (fun x : S => x.val.len) mono
       (fun i => (fiber_le_piece S i).trans_lt (low i))
     have below : rank m < target := by
-      rw [rank_eq m,← host_type,Word.orderType]
-      exact (opow_lt_opow_iff_right (one_lt_two.trans_le Fact.out)).mpr (natCast_lt_omega0 m)
+      have hbase : 1 < typeLT Alphabet := one_lt_two.trans_le Fact.out
+      have top : target = (typeLT Alphabet) ^ (ω : Ordinal) :=
+        host_type.symm.trans (Word.orderType (X := Alphabet))
+      rw [rank_eq m, top]
+      exact (opow_lt_opow_iff_right hbase).mpr (natCast_lt_omega0 m)
     exact (not_lt_of_ge (full.ge.trans bound)) below
   obtain ⟨i,hi⟩ := high
   have sliceBound (j : ℕ) : sliceRank S j ≤ rank j := type_set_le _
