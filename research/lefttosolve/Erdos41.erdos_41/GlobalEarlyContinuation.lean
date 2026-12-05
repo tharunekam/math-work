@@ -26,7 +26,7 @@ private theorem price {r : List Nat} {n p q M : Nat}
     (attain : GlobalCubicCertificate.Attains (r++[M]) (n+1) M ((n+1)^3) n) :
     Price r n p q M :=
   ⟨GlobalNextCoordinate.jump_of_unique n p q M r unique
-    (fun {P} hp x supported above present => GlobalNextCoordinate.next_lower hp r M x blocked supported above present),attain⟩
+    (fun {_} hp x supported above present => GlobalNextCoordinate.next_lower hp r M x blocked supported above present),attain⟩
 
 theorem price6 : Price GlobalEarlyRanks.row6 6 33 125 124 :=
   price GlobalEarlyRanks.unique6 (by decide +kernel)
