@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/w58-cofinal-balance.yml
       - research/math-fleet/workers/w58/bridges/CofinalBalance.lean
+      - research/math-fleet/workers/w58/bridges/RegularPairs.lean
 
 permissions:
   contents: read
@@ -71,8 +72,8 @@ jobs:
           cp ../evidence/research/math-fleet/workers/w58/helpers/Transposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/CanonicalTransposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/EmptySquare.lean .
-          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,PartialCoverage}.lean .
-          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean PartialCoverage.lean > "$results/source-sha256.txt"
+          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,RegularPairs,PartialCoverage}.lean .
+          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean RegularPairs.lean PartialCoverage.lean > "$results/source-sha256.txt"
           check() {
             local name="$1" rc=0
             shift
@@ -100,6 +101,7 @@ jobs:
           fi
           if check AlternatingLayers lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlternatingLayers.olean AlternatingLayers.lean; then
             check SparseEquivalence lake env lean -DwarningAsError=true -o .lake/build/lib/lean/SparseEquivalence.olean SparseEquivalence.lean || failed=1
+            check RegularPairs lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean || failed=1
             check CofinalBalance lake env lean -DwarningAsError=true CofinalBalance.lean || failed=1
           else
             failed=1
