@@ -63,9 +63,17 @@ def write_packets(out, plan, root, run, base, receipts):
         paths=part["paths"]
         title=f"[batch] Weighted Vega13 pentagon-light proof, {part['id']} of {len(plan)}"
         (dest/"PR-title.txt").write_text(title+"\n")
-        body=(f"This batch contributes {len(paths)} of the verified reductions and proofs for "
+        body=(f"Agent: Codex\nModel: GPT-6\n\nThis batch contributes {len(paths)} of the verified reductions and proofs for "
               f"the registered Erdős 128 step `{root}`. Every listed source passed the unchanged "
               f"upstream checker. The integrated Lean theorem closes the full pentagon-light step.\n\n"
-              f"[Integrated theorem and original checker receipts](https://github.com/tharunekam/math-work/actions/runs/{run})\n")
+              f"[Integrated theorem and original checker receipts](https://github.com/tharunekam/math-work/actions/runs/{run})\n\n"
+              "| File | Verified SHA-256 |\n|---|---|\n")
+        for path in paths:
+            digest=receipts[path]["sha256"]
+            if not re.fullmatch(r"[0-9a-f]{64}",digest):
+                raise ValueError("invalid verified source digest for "+path)
+            body+=f"| `{path}` | `{digest}` |\n"
+        if len(body)>65536:
+            raise ValueError("the upstream pull request body exceeds GitHub's maximum length")
         (dest/"PR-body.md").write_text(body)
         (dest/"files.json").write_text(json.dumps({t:receipts[t] for t in paths},indent=2)+"\n")
