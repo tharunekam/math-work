@@ -1,0 +1,36 @@
+name: Bind earlier authored upstream merges to their exact canonical Lean source blobs
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths: ['research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/verify_merged_paths.py', '.github/workflows/w40-confirm-previous-canonical-merges.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: fleet
+          sparse-checkout: |
+            research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/original-72-canonical-merged-prs.json
+            research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/verify_merged_paths.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 450a36f11e709504bdf22958174eb683e83523f9
+          path: upstream
+          sparse-checkout: /README.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Resolve the exact submitted and current canonical source for each actual merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 fleet/research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/verify_merged_paths.py fleet/research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/original-72-canonical-merged-prs.json upstream
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-earlier-upstream-merges
+          path: actual-canonical-merged-proofs.json
