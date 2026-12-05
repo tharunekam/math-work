@@ -17,14 +17,22 @@ assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 meta = json.loads((archive/"exact/ARCHIVE.json").read_bytes())
 assert meta["run_id"] == 47546648904 and meta["artifact_sha256"] == "96cd019be4788c028db0dcc05f789aaf836597724ce7cc90c639214e046a395e"
 digest = lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
-for f in ("WeightedCapacity.lean","WeightPacked.lean"):
-    shutil.copyfile(wheel/f,build/f)
-for line in meta["original_generated_sha256"].strip().splitlines():
-    h,name=line.split()
-    blob=archive/"generated"/name
-    assert digest(blob)==h
-    shutil.copyfile(blob,build/name)
-assert len(list((archive/"generated").glob("*.lean"))) == 17
+# The official receipt hashes 17 generated files and four versioned source modules.
+generated = {path.name: path for path in (archive / "generated").glob("*.lean")}
+versioned = {name: wheel / name for name in (
+    "WeightedCapacity.lean", "WeightPacked.lean", "WeightParity.lean", "Exact73.lean"
+)}
+assert len(generated) == 17 and not (generated.keys() & versioned.keys())
+inputs = {**generated, **versioned}
+expected_digests = {
+    name: checksum for checksum, name in (
+        line.split() for line in meta["original_generated_sha256"].strip().splitlines()
+    )
+}
+assert inputs.keys() == expected_digests.keys() and len(inputs) == 21
+for name, source in inputs.items():
+    assert digest(source) == expected_digests[name], name
+    shutil.copyfile(source, build / name)
 groups={}
 for original in sorted((archive/"generated").glob("WeightCase*.lean")):
     s=original.read_text()
@@ -85,7 +93,7 @@ for module,name in all_cases:
 for group in groups:
     compile(group)
 compile("WeightAll","no_odd_cover")
-summary={"standard_axioms_only":True,"source_workflow":47546648904,"original_generated_modules_verified":17,
+summary={"standard_axioms_only":True,"source_workflow":47546648904,"original_generated_modules_verified":17,"additional_pinned_modules_verified":4,
          "independently_compiled_cases":len(all_cases),"separate_import_groups":len(groups),
          "assembled_theorem":"WheelWeighted73.no_odd_cover","lean_version":version,"exit":0}
 (results/"SUMMARY.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n")
