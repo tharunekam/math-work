@@ -44,6 +44,54 @@ sources = ["Execution","Forward","Loops","BlockBudget","Program","MachineAdapter
            "ProgramBlocks","Paths","Header","Initialize"]
 for name in sources:
     shutil.copyfile(a.source / (name+".lean"), a.build / (name+".lean"))
+# Build the physical setup through the first oracle round. The specialized
+# magnitude is the same finite sum, defined here by its two recursion equations.
+def section_of(body, begin, end):
+    return body[body.index(begin):body.index(end, body.index(begin))]
+
+ns = "namespace OMA.TspRecovery\nopen OMA.S_mo_515627\n"
+end = "\nend OMA.TspRecovery\n"
+mag = (a.source / "Magnitude.lean").read_text()
+registers = (a.source / "RoundRegs.lean").read_text()
+label = (a.source / "OracleMath.lean").read_text()
+inputs = section_of(mag, "def inputWeight", "def squareRow")
+recurrence = (a.source / "verification" / "integer-square-sums.lean").read_text()
+(a.build / "Magnitude.lean").write_text("prelude\nimport OMAStatements.S_mo_515627\n" + ns + inputs + recurrence + end)
+weights = section_of(registers, "def commonMagnitude", "theorem logical_symmetric")
+fields = section_of(registers, "structure RoundRegs", "variable {tour first")
+label_line = next(line for line in label.splitlines() if line.startswith("abbrev labelAt") or line.startswith("def labelAt"))
+(a.build / "RoundRegs.lean").write_text("prelude\nimport Magnitude\n" + ns + label_line + "\n" + weights + fields + end)
+bound = (a.source / "BoundScan.lean").read_text()
+(a.build / "BoundScan.lean").write_text("prelude\n" + bound.replace(",add_assoc]",",Int.add_assoc]"))
+round_init = (a.source / "RoundInitial.lean").read_text()
+(a.build / "RoundInitial.lean").write_text("prelude\n" + round_init + "\n#print axioms OMA.TspRecovery.initialize_round\n")
+sources.extend(["Magnitude","RoundRegs","BoundScan","RoundInitial"])
+# Recheck the unchanged final assembly body against explicit input contracts for
+# the two physical round transitions and the independently compiled cycle bridge.
+# The complete real submission checks these particular implementations separately.
+focused = a.source / "verification" / "focused-round"
+public_reference = (focused / "CompactRecovery.lean").read_text()
+logic = section_of(public_reference, "namespace OMA.S_mo_515627", "end OMA.S_mo_515627") + "end OMA.S_mo_515627\n"
+relabel = (a.source / "Relabel.lean").read_text()
+public_logic = ns + section_of(relabel, "theorem pathCost_congr_on", "theorem relabel_optimal") + end
+for name in ("EffectiveResult", "RecoveryAssembly"):
+    source = (a.source/(name+".lean")).read_text()
+    public_logic += source[source.index("namespace OMA.TspRecovery"):]
+(a.build / "PublicResult.lean").write_text("prelude\nimport Header\nimport BlockBudget\nimport Magnitude\nimport Init.Data.List.Perm\n" + logic + public_logic)
+trace_reference = (focused / "CompactBackward.lean").read_text()
+pinned = section_of(trace_reference, "namespace OMA.TspRecovery", "end OMA.TspRecovery") + end
+round_logic = "prelude\nimport RoundInitial\nimport PublicResult\nimport Init.Data.List.Nat.Perm\nimport Init.RCases\nimport Init.ByCases\nimport Init.TacticsExtra\n" + pinned
+for name in ("SwapErase", "AbstractTrace", "RoundChoice", "Backward"):
+    source = (a.source / (name+".lean")).read_text()
+    round_logic += source[source.index("namespace OMA.TspRecovery"):]
+(a.build / "CoherentRounds.lean").write_text(round_logic)
+final = (a.source/"Finished.lean").read_text()
+weight_symmetry = section_of(mag, "theorem effectiveWeight_symm", "theorem inputMagnitude_one_le")
+logical_weight = section_of(registers, "def logicalWeight", "def commonMagnitude")
+contracts = (a.source/"verification"/"final-round-contracts.lean").read_text()
+final_body = section_of(final, "theorem all_finished", "end OMA.TspRecovery")
+(a.build/"FinalInterface.lean").write_text("prelude\nimport CoherentRounds\n" + ns + logical_weight + weight_symmetry + contracts + final_body + "\n#print axioms all_finished\nend\n" + end)
+sources.extend(["PublicResult","CoherentRounds","FinalInterface"])
 import os
 env = dict(os.environ)
 env["LEAN_PATH"] = str(a.build.resolve()) + (":" + env["LEAN_PATH"] if env.get("LEAN_PATH") else "")
