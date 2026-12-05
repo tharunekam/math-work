@@ -37,9 +37,7 @@ def write_project(repo, output, batch_size):
     start = split.index("private def state0 ")
     shared = span(split, "namespace MathFleet.W406.SplitFirstCut", "private def state0 ")
     assembled.append(shared.replace("private def packet", "def packet") + "\nend MathFleet.W406.SplitFirstCut")
-    # Nat multiplication in this core-only Valid is extensionally the usual Mathlib List.prod.
-    # The canonical SplitFirstCut file retains the original imported Valid and List.prod.
-    out = "\n\n".join(assembled).replace("xs.prod", "(xs.foldr Nat.mul 1)")
+    out = "\n\n".join(assembled)
     # Only the first docstring is module documentation in the concatenated diagnostic.
     first = out.index("/-!")
     out = out[:first+3] + out[first+3:].replace("/-!", "/-")
