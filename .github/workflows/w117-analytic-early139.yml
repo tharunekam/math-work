@@ -1,0 +1,73 @@
+name: Replay the original early-139 refutation and kernel-check its physical inference pages
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths:
+      - 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/tight139/receipt-selection.json'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/tight139
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional
+      - name: Link the release compiler, emit both exact encodings and validate the positive hints
+        shell: bash
+        run: |
+          set -euo pipefail
+          code="$PWD/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/tight139"
+          mkdir -p work/result
+          cd work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo 'leanprover/lean4:v4.33.1' > lean-toolchain
+          lean --version | tee result/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          solver="$(lean --print-prefix)/bin/cadical"
+          "$solver" --version | tee result/solver-version.txt
+          for shape in original weak69; do
+            stem="early139-$shape"
+            sed "s|/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/cadical|$solver|" "$code/$stem.py" > "$stem.py"
+            python3 -I "$stem.py" | tee "result/$stem-solve.log"
+            grep '^result 20 ' "result/$stem-solve.log"
+            python3 -I "$code/strict.py" "$stem" | tee "result/$stem-replay.log"
+            cp "$stem.cnf" "$stem.trim.lrat.xz" "$stem-verified.json" result/
+          done
+          printf '%s  %s\n' 568163c4522bc2409500662898d930b0566119a295f3d292bbfa7a5f65359640 early139-original.cnf f251322191fd07b64c4cbd542798a2fc602aa611c690498b69046122134b2f73 early139-weak69.cnf | sha256sum -c -
+      - name: Prove actual first, middle and final ordinary inference pages of the original-only proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          translate="$PWD/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional/translate.py"
+          cd work
+          base="$PWD"
+          count=$(wc -l < early139-original.trim.lrat)
+          for page in 0 "$(( (count/2)/16 ))" "$(( (count-1)/16 ))"; do
+            dir="$base/sample-$page"
+            python3 -I "$translate" early139-original.cnf early139-original.trim.lrat "$dir" --size 16 --first "$page" --pages 1
+            cd "$dir"
+            export LEAN_PATH="$dir"
+            for f in BoolElimBase.lean BoolClauses*.lean BoolSteps*.lean; do
+              m=${f%.lean}
+              /usr/bin/time -f 'seconds=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$f" 2>&1 | tee -a "$base/result/sample-$page.log"
+              sha256sum "$f" "$m.olean" >> "$base/result/sample-$page-sha256.txt"
+            done
+            if grep -E '(^|[[:space:]])(error:|warning:)|sorryAx|Lean.ofReduceBool' "$base/result/sample-$page.log"; then exit 1; fi
+            tar -cJf "$base/result/sample-$page.tar.xz" *.olean *.lean manifest.json
+            cd "$base"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: early139-exact-refutations-and-kernel-pages
+          path: work/result
