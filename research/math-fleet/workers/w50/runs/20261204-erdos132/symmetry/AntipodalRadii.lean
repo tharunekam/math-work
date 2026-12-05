@@ -1,4 +1,5 @@
 import Mathlib.Data.Finset.Max
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 
 namespace Erdos132.AntipodalRadii
