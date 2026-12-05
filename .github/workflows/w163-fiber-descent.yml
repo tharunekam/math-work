@@ -1,0 +1,78 @@
+name: W163 fiber descent and affine receipt reconciliation
+on:
+  push:
+    branches: [research/math-fleet/w163-support-fiber-descent]
+    paths:
+      - '.github/workflows/w163-fiber-descent.yml'
+      - 'research/math-fleet/workers/w163/affine/fiber-descent/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w163/affine/fiber-descent
+            research/math-fleet/workers/w163/affine/basepoint-linear
+            research/lefttosolve/mo-455291/solution/checker
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Research verification and prior false-negative correction
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          root=research/math-fleet/workers/w163/affine
+          git rev-parse HEAD > results/research-commit.txt
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
+          sha256sum "$root/fiber-descent/FiberDescent.lean" "$root/fiber-descent/dual_audit.py" "$root/basepoint-linear/AffineBasepoint.lean" > results/sources.sha256
+          for item in fiber-descent/FiberDescent basepoint-linear/AffineBasepoint; do
+            name=${item##*/}
+            rc=0
+            elan run leanprover/lean4:v4.33.1 lean -j1 "$root/$item.lean" > "results/$name.stdout" 2> "results/$name.stderr" || rc=$?
+            echo "$rc" > "results/$name.exit"
+            cat "results/$name.stdout" "results/$name.stderr"
+          done
+          rc=0
+          python3 "$root/fiber-descent/dual_audit.py" > results/audit.stdout 2> results/audit.stderr || rc=$?
+          echo "$rc" > results/audit.exit
+          cat results/audit.stdout results/audit.stderr
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          p=Path("results")
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for name,expected in [("FiberDescent",7),("AffineBasepoint",5)]:
+              assert (p/(name+".exit")).read_text().strip()=="0",name
+              lines=(p/(name+".stdout")).read_text().splitlines()
+              seen=[]
+              for l in lines:
+                  if "does not depend on any axioms" in l:
+                      seen.append(l)
+                  elif "depends on axioms:" in l:
+                      m=re.search(r"depends on axioms: \[([^\]]*)\]$",l)
+                      assert m and set(m.group(1).split(", "))<=allowed,l
+                      seen.append(l)
+              assert len(seen)==expected,(name,seen)
+          assert (p/"audit.exit").read_text().strip()=="0"
+          j=json.loads((p/"audit.stdout").read_text())
+          assert j["count"]==912 and j["first_gap"] is None,j
+          print("Pinned research checks passed with approved axiom allowlist; not an official root verdict.")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w163-fiber-descent-research
+          path: results/
+          if-no-files-found: warn
