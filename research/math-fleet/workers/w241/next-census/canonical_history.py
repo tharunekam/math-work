@@ -36,6 +36,12 @@ def get(route):
             if err.code==429 or (err.code==403 and "rate" in body.lower()):
                 reset=err.headers.get("X-RateLimit-Reset","")
                 after=err.headers.get("Retry-After","")
+                pause=max(int(after) if after.isdigit() else 0,
+                          int(reset)-int(time.time())+2 if reset.isdigit() else 0)
+                if attempt==0 and 1<=pause<=330:
+                    print(f"Server paused history reads for {pause} seconds",flush=True)
+                    time.sleep(pause)
+                    continue
                 raise TimeoutError(f"API HTTP {err.code}, retry-after={after}, reset={reset}")
             if err.code not in (502,503,504) or attempt:raise RuntimeError(f"API HTTP {err.code}: "+body[:180])
         except (URLError,TimeoutError) as exc:
