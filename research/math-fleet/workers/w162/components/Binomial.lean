@@ -68,7 +68,6 @@ private lemma choose_tail_dvd (p j : ℕ) (hj : 2 ≤ j) (hjp : j ≤ p) :
   have htail : (p-2).choose (j-2) ≠ 0 := Nat.choose_ne_zero (by omega)
   have hjtwo := Nat.choose_ne_zero hj
   have h := congrArg (fun n : ℕ => n.factorization 2) (Nat.choose_mul (n := p) (k := j) (s := 2) hj)
-  dsimp only at h
   rw [Nat.factorization_mul hc hjtwo, Nat.factorization_mul htwo htail, Finsupp.add_apply, Finsupp.add_apply] at h
   apply (Nat.prime_two.pow_dvd_iff_le_factorization (mul_ne_zero hc (pow_ne_zero _ (by decide : 2 ≠ 0)))).2
   rw [Nat.factorization_mul hc (pow_ne_zero _ (by decide : 2 ≠ 0)), Finsupp.add_apply, Nat.factorization_pow_self Nat.prime_two]
@@ -108,9 +107,8 @@ private lemma plus_obstruction (p : ℕ) (hp : Odd p) (b : ℤ) (hb : Even b)
   obtain ⟨v, hv⟩ := even_iff_two_dvd.mp hb
   have dterm (j : ℕ) : 4 * b ∣ binTerm p 1 b (2+j) := by
     have hdir := direction_div 1 (Or.inl rfl) (2+j)
-    have hle : 1 ≤ (2+j)/2 := by omega
     have ht : (2 : ℤ) ∣ coordSum (direction 1 ^ (2+j)) :=
-      (show (2 : ℤ) ∣ 2 ^ ((2+j)/2) by simpa using pow_dvd_pow (2 : ℤ) hle).trans hdir
+      (dvd_pow_self (2 : ℤ) (by omega : (2+j)/2 ≠ 0)).trans hdir
     obtain ⟨q, hq⟩ := ht
     refine ⟨(p.choose (2+j) : ℤ) * v * b^j * q, ?_⟩
     rw [binTerm, hq, pow_add b 2 j, hv]
