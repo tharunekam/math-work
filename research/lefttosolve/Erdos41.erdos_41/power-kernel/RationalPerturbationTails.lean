@@ -57,11 +57,14 @@ private theorem rounded_bound (p q s r E first D h : Nat) (a : Nat → Nat)
     exact Nat.mul_le_mul_right _ sz
   apply absdiff s _ _ _ hs <;> omega
 
-/-- Every integer sequence with a fixed bounded error from a positive
-rational multiple of (p/q)^n has an explicit order-h tail for h<p+q. -/
-theorem below (p q s r E first h : Nat) (a : Nat → Nat) (hq : 0<q) (hp : q<p)
-    (co : Nat.gcd p q=1) (hs : 0<s) (small : h<p+q) (fits : Fits p q s r E first a) :
-    BH h (tail a (cutoff p q h E first)) := by
+/-- A common-denominator error bound for finite equal sums suffices for
+an explicit B_h tail, without prescribing how the sequence is generated. -/
+theorem of_raw_error (p q E first h : Nat) (a : Nat → Nat) (hq : 0<q) (hp : q<p)
+    (co : Nat.gcd p q=1) (small : h<p+q)
+    (error : ∀ (D : Nat) (xs ys : List Nat), (∀ i∈xs,first≤i ∧ i≤D) →
+      (∀ i∈ys,first≤i ∧ i≤D) → xs.length+ys.length≤2*h → (xs.map a).sum=(ys.map a).sum →
+      ((((xs.map (weight p q D)).sum : Nat) : Int)-(((ys.map (weight p q D)).sum : Nat) : Int)).natAbs≤
+        (2*h*E)*q^D) : BH h (tail a (cutoff p q h E first)) := by
   let m:=cutoff p q h E first
   let K:=2*h
   let F:=UniformRationalSeparation.factor p q K
@@ -79,7 +82,7 @@ theorem below (p q s r E first h : Nat) (a : Nat → Nat) (hq : 0<q) (hp : q<p)
     omega
   have size : xs.length+ys.length≤K := by dsimp [K]; omega
   have lo:=difference_bound p q K m D xs ys hq hp size rx ry unequal
-  have hi:=rounded_bound p q s r E first D h a fits hs xs ys
+  have hi:=error D xs ys
     (fun i hi => ⟨Nat.le_trans fm (rx i hi).1,(rx i hi).2⟩)
     (fun i hi => ⟨Nat.le_trans fm (ry i hi).1,(ry i hi).2⟩) size same
   have moved := Nat.le_trans lo (Nat.mul_le_mul_left F hi)
@@ -89,5 +92,14 @@ theorem below (p q s r E first h : Nat) (a : Nat → Nat) (hq : 0<q) (hp : q<p)
   rw [←Nat.mul_assoc] at moved
   exact (Nat.not_lt_of_ge moved) break_
 
+/-- Every integer sequence with a fixed bounded error from a positive
+rational multiple of (p/q)^n has an explicit order-h tail for h<p+q. -/
+theorem below (p q s r E first h : Nat) (a : Nat → Nat) (hq : 0<q) (hp : q<p)
+    (co : Nat.gcd p q=1) (hs : 0<s) (small : h<p+q) (fits : Fits p q s r E first a) :
+    BH h (tail a (cutoff p q h E first)) := by
+  exact of_raw_error p q E first h a hq hp co small
+    (fun D => rounded_bound p q s r E first D h a fits hs)
+
 end Erdos41.RationalPerturbationTails
+#print axioms Erdos41.RationalPerturbationTails.of_raw_error
 #print axioms Erdos41.RationalPerturbationTails.below
