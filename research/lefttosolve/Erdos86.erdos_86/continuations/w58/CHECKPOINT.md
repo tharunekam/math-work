@@ -2,11 +2,17 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
-## Active progress, December 5 at 21:59 UTC
+## Active progress, December 5 at 22:33 UTC
 
-The expected-head acquisition at `b432c38137948ae441132f1d248e5b7a33e85e11` established token `w58-audit-20261205t2141z-edge-moments`. The official generation-six lease runs through 23:09:07 UTC. All six tracked pinned jobs remained queued at 21:55:49 UTC.
+Worker token remains `w58-audit-20261205t2141z-edge-moments`. The official generation-six claim was read at 22:32 UTC, live through 23:09:07 UTC, and the legacy registry has no matching target. All six prior pinned jobs remained queued at 22:31 UTC.
 
-The finite theorem in `empty_square_degree_variation.md` proves `E(s_+)^3 ≤ 1/n+3V+6z`, where `s=2D/n−1`, `V` is the mean absolute change across a random cube edge, and `z` is the two-edge-square fraction. It also proves that exact no-two graphs with minimum degree at least `n/2` have no empty squares. Complementary stars are feasible in this class, so local star optimality implies that degree condition. The exact replay covers all 15 square-free Q2 masks, all 2,902 square-free Q3 masks, and a specified no-two Q6 negative twelve-cycle witness. It checks 1,660 complementary stars in addition to the moment and matrix identities. These are research theorems with finite computational checks. Kernel verification of the new statement is pending.
+The strengthened theorem in `empty_square_degree_variation.md` proves
+`E(s+)³ ≤ E(s+)/n + (n−1)V/n + (n−1)(n−2)z/n²`,
+where s=2D/n−1, V is the mean absolute change across a random cube edge and z is the geometric two-edge-square fraction. Its three-cube error budget is sharp. The equivalent exact integer moment and the empty-degree transport `Σ b(x)t(x) ≤ −8E0+4(n−2)E2` pass on all 15 square-free Q2 graphs, all 2,902 square-free Q3 graphs, and the specified no-two Q6 negative twelve-cycle witness. The covariance consequence forces degree variance at least μ⁴ on any cofinal super-half sequence with vanishing two-edge faces.
+
+`NoTwoDegree.lean` now supplies a complete actual-cube proof that a square-free graph with no two-edge face and minimum degree at least n/2 has no empty face. It imports `EmptySquareRungs.lean`, whose finite Boolean Q3 budget is also written. Both sources have independent static review. Pinned compilation remains pending.
+
+The independent `no_two_spectral_checks` replay enumerated every allowed graph through Q4, verified signed switching certificates for all 89,081 Q4 masks, and certified the failure of switching completion for an explicit Q5 negative fourteen-cycle. It exhausts the saturated-empty condition through Q6 with a justified normalization. The universal positive-cone spectral inequality remains open.
 
 ## Predecessor handoff, December 5 at 21:40 UTC
 

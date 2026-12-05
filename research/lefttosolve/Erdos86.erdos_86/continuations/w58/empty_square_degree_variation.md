@@ -1,35 +1,111 @@
 # Empty squares, signed adjacency and the variation of retained degree
 
-Let \(H\subseteq Q_n\), \(n\ge3\), be any square-free graph. Write \(D(x)\) for its retained degree, \(p\) for its retained edge fraction, \(v\) for its empty-square fraction, and \(z\) for its fraction of squares with exactly two retained edges in either configuration. Put
+Let \(H\subseteq Q_n\), \(n\ge3\), be a square-free graph. Write \(D(x)\) for its retained degree, \(p\) for its retained edge fraction, and \(z\) for the fraction of geometric squares with exactly two retained edges in either configuration. Put
 \[
  s(x)=2D(x)/n-1,\qquad
- V=\mathbb E_{x,i}|s(x)-s(x+e_i)|,
+ V=\mathbb E_{x,i}|s(x)-s(x+e_i)|,\qquad g(x)=s(x)_+,
 \]
-where the vertex and axis are independently uniform. Then
+where the vertex and axis are independently uniform. Then the exact finite moment bound is
 \[
- \mathbb E s(x)_+^3\ \le\ \frac1n+3V+6z.
+ \mathbb E g^3\le \frac{\mathbb E g}{n}
+       +\frac{n-1}{n}V+\frac{(n-1)(n-2)}{n^2}z.                 \tag{1}
 \]
-In particular, every sequence with \(V\to0\) and \(z\to0\) has \(\limsup p\le1/2\). For a sequence with density at least \(1/2+\epsilon\), the same inequality gives \(3V+6z\ge 8\epsilon^3-1/n\). No extremality or saturation assumption is used.
+Consequently
+\[
+ p\le\frac12+\frac1{2\sqrt n}+\frac12(V+z)^{1/3}.             \tag{2}
+\]
+Every sequence with \(V\to0\) and \(z\to0\) therefore has \(\limsup p\le1/2\). A sequence of density at least \(1/2+\epsilon\) must have \(\liminf(V+z)\ge8\epsilon^3\).
 
 ## Four vertices of an empty square
 
-Fix an empty square \(F\) and a transverse direction \(k\). Its four \(k\)-edges are the rungs of a three-cube. If that three-cube has no two-edge square, a side face with both of its rungs retained must retain its opposite edge, since its base edge is absent. If just one rung is retained, it must omit the opposite edge. Four retained rungs would therefore force a full translated square. Three would force exactly two adjacent edges in the translated square. Thus at most two rungs are retained. When two adjacent rungs are retained, the unique mandatory top edge is the only top edge: the opposite optional edge would give a two-edge square. In particular the four detour-direction sets of an empty square are pairwise disjoint in the exact \(z=0\) class.
+Fix an empty square \(F\) and a transverse direction \(k\). Its four \(k\)-edges are the rungs of a three-cube. If that three-cube has no two-edge square, a side face with both of its rungs retained must retain its opposite edge, since its base edge is absent. If just one rung is retained, it must omit the opposite edge. Four retained rungs would therefore force a full translated square. Three would force exactly two adjacent edges in the translated square. Thus at most two rungs are retained. When two adjacent rungs are retained, the unique mandatory top edge is the only top edge, since the optional opposite edge would give a two-edge square. In particular the four detour-direction sets of an empty square are pairwise disjoint in the exact \(z=0\) class.
 
 If the whole graph has \(z=0\), summing the rung counts over all \(n-2\) transverse axes gives
 \[
- \sum_{x\in F}D(x)\le2(n-2),\qquad\sum_{x\in F}s(x)\le-8/n .
+ \sum_{x\in F}D(x)\le2(n-2),\qquad\sum_{x\in F}s(x)\le-8/n.    \tag{3}
 \]
-For general \(H\), let \(\beta_F\) be the fraction of the transverse three-cubes of \(F\) containing any two-edge square. Every bad three-cube has at most four retained rungs, so the average \(\bar s_F\) over the four corners satisfies \(\bar s_F\le -2/n+((n-2)/n)\beta_F\) for empty \(F\). Sampling a square and a transverse direction gives a uniform three-face, and the union bound on its six squares yields \(\mathbb E_F\beta_F\le6z\). Here \(\beta_F\) can be defined on all squares, including nonempty ones.
 
-## A positive-degree moment
+## The exact three-dimensional error budget
 
-Write \(\sigma_i(x)=+1\) on a retained edge and \(-1\) on a missing edge, and let \(q_F(x)=\sigma_i(x)\sigma_j(x)\) at the four corners of an \(ij\)-square. This product is uniformly \(+1\) on an empty square and uniformly \(-1\) on a square with an opposite retained pair. On each one-edge, three-edge, or adjacent-two-edge square, two corners have each sign.
-
-For \(g(x)=s(x)_+\), it follows that \(\overline{gq}_F=\bar g_F\) on an empty square, is nonpositive on an opposite-pair square, and is at most \(\operatorname{osc}_F(s)/2\) otherwise. The oscillation is the difference of the maximum and minimum corner values. It is at most half the total absolute change on the four perimeter edges since both paths around the perimeter from a minimizer to a maximizer account for that change. Therefore \(\mathbb E_F\operatorname{osc}_F(s)\le2V\). On an empty square,
+In any square-free three-cube, let \(r_F\) be the number of rungs above an empty face \(F\), and let \(N_2\) count its two-edge faces. Then
 \[
- \bar g_F\le(\bar s_F)_++\operatorname{osc}_F(s)\le\beta_F+\operatorname{osc}_F(s).
+                 \sum_{F\ {\rm empty}}(r_F-2)_+\le2N_2.     \tag{4}
 \]
-Thus \(\mathbb E_F\overline{gq}_F\le6z+3V\). A uniform corner and pair of distinct directions can equivalently be sampled by first choosing the vertex. The conditional mean of the sign product there is \((n s(x)^2-1)/(n-1)\). Rearranging the preceding inequality gives the displayed bound on \(\mathbb E s_+^3\). Finally \((2p-1)_+^3\le\mathbb E s_+^3\) by convexity.
+An empty face with at least three retained rungs has no adjacent empty face. Such a neighbor would contain two of its rungs. Hence faces making a positive contribution to the left side number at most two, and two of them must be opposite.
+
+If just one face contributes, its contribution is at most two. It forces some two-edge face by the preceding rung argument, so (4) follows. If two opposite empty faces contribute, they share the same rungs. Three retained rungs give two two-edge side faces, and four give four. Their total contributions are respectively two and four, proving (4) in these cases. The factor two is attained, for example, by the axis-major three-cube mask \(\mathtt{15f}\), whose face histogram is \((1,0,1,4,0)\).
+
+For an empty square in \(Q_n\), write \(r_{F,k}\) for the rung count on direction \(k\). Its mean signed degree satisfies the exact identity
+\[
+ \bar s_F=-\frac2n+\frac1{2n}\sum_{k\notin F}(r_{F,k}-2).
+\]
+Thus
+\[
+ \mathbf1_{\{F\ {\rm empty}\}}(\bar s_F)_+
+ \le\frac1{2n}\mathbf1_{\{F\ {\rm empty}\}}
+                      \sum_{k\notin F}(r_{F,k}-2)_+.
+\]
+Sampling a square and a transverse axis gives a uniform three-face with a uniform one of its six faces. Averaging (4) therefore yields
+\[
+ \mathbb E_F\!\left[\mathbf1_{\{F\ {\rm empty}\}}(\bar s_F)_+\right]
+                  \le\frac{n-2}{n}z.                       \tag{5}
+\]
+
+## The positive-degree moment
+
+Write \(\sigma_i(x)=+1\) on a retained edge and \(-1\) on a missing edge, and let \(q_F(x)=\sigma_i(x)\sigma_j(x)\) at the corners of an \(ij\)-square. This product is uniformly \(+1\) on an empty square and uniformly \(-1\) on a square with an opposite retained pair. On a one-edge, three-edge, or adjacent-two-edge square, two corners have each sign.
+
+For \(g=s_+\), the average \(\overline{gq}_F\) equals \(\bar g_F\) on an empty square, is nonpositive on an opposite-pair square, and is at most \(\operatorname{osc}_F(s)/2\) in the balanced cases. Here oscillation is the difference of the largest and smallest corner values. On an empty square the identity \(u_+=(u+|u|)/2\) and the triangle inequality give
+\[
+ \bar g_F\le(\bar s_F)_+
+       +\frac12\,\overline{|s-\bar s_F|}
+ \le(\bar s_F)_++\frac12\operatorname{osc}_F(s).
+\]
+The oscillation is at most half the total absolute change on the four perimeter edges. Both perimeter paths from a minimizing corner to a maximizing corner account for that change. Consequently \(\mathbb E_F\operatorname{osc}_F(s)\le2V\). Together with (5), this proves
+\[
+              \mathbb E_F\overline{gq}_F\le V+\frac{n-2}{n}z.
+\]
+A uniform corner and pair of distinct directions can equivalently be sampled by first choosing the vertex. The conditional mean of the sign product there is \((ns(x)^2-1)/(n-1)\). Since \(g s^2=g^3\), rearranging gives (1).
+
+To obtain (2), put \(m=\mathbb Eg\). Jensen gives \(m^3\le m/n+V+z\). If \(m\le1/\sqrt n\), the bound follows immediately. Otherwise write \(m=1/\sqrt n+t\), where \(t>0\). Expansion gives
+\[
+              m^3-m/n=t^3+3t^2/\sqrt n+2t/n\ge t^3.
+\]
+Use \(2p-1=\mathbb Es\le m\).
+
+For exact integer replay, let \(t(x)=2D(x)-n\), and let \(E_2\) be the number of geometric two-edge squares. Formula (1) is precisely
+\[
+ \sum_x t(x)_+^3\le n\sum_x t(x)_+
+       +(n-1)\sum_{x,i}|t(x)-t(x+e_i)|+8(n-2)E_2.           \tag{6}
+\]
+The ordered sum over \((x,i)\) counts each undirected cube edge twice.
+
+## Empty-square incidence and degree variance
+
+Let \(b(x)\) count the empty squares through \(x\), let \(a_0\) be the empty-square fraction, and put \(r(x)=b(x)/\binom n2\). Thus \(\mathbb Er=a_0\) and \(0\le r\le1\). Summing the untruncated mean-corner identity and using (4) gives the exact integer inequality
+\[
+              \sum_x b(x)t(x)\le-8E_0+4(n-2)E_2,           \tag{7}
+\]
+where \(E_0\) is the number of empty squares. This is equivalent to
+\[
+          \mathbb E(rs)\le-\frac2n a_0+\frac{n-2}{n}z.
+\]
+Write \(\mu=\mathbb Es=2p-1\) and \(\nu=\operatorname{Var}(s)\). Cauchy–Schwarz and \(\operatorname{Var}(r)\le a_0(1-a_0)\) imply
+\[
+ \left[(\mu+2/n)a_0-\frac{n-2}{n}z\right]_+^2
+                         \le \nu a_0(1-a_0).              \tag{8}
+\]
+The finite replay checks both (7) and (8) by clearing all denominators.
+
+If \(o\) is the opposite-only-square fraction, the signed second-moment identity is
+\[
+       \mathbb E s^2=\frac1n+\frac{n-1}{n}(a_0-o).
+\]
+Consequently any sequence with \(p\to(1+\mu)/2>1/2\) and \(z\to0\) satisfies
+\[
+                    \liminf\operatorname{Var}(s)\ge\mu^4.
+\]
+For a convergent subsequence of the variance, the second-moment identity and \(0\le o\le z\) give \(a_0\to\mu^2+\nu\). Passing to (8) yields \(\mu^2 a_0^2\le\nu a_0(1-a_0)\), so \(\nu\ge\mu^2a_0\ge\mu^4\). Every subsequential limit has this property. Thus vanishing two-edge-face frequency also forces a quantitative degree-variance obstruction to a positive density excess.
 
 ## Exact signed matrix identity when no square has two edges
 
@@ -57,7 +133,7 @@ The no-two condition alone does not eliminate the four designated detours from t
 \]
 Within each direction, index bit-zero endpoints by their integer labels with the direction bit deleted. This graph has 29 edges. Its complete histogram of two-faces by retained edge count \(0,1,2,3,4\) is \((137,82,0,21,0)\). The cyclic base square has vertices \(0,1,3,2\), and directions \(2,3,4,5\) furnish the respective three-edge detours around its four sides. In particular the resulting twelve-cycle is retained and has negative standard cube sign. This is a finite sparse example, with no near-maximizing assertion.
 
-The executable *empty_square_degree_variation.js* checks the robust inequality on every square-free cube of dimensions two and three. In the exact no-two cases it separately multiplies the signed matrix, compares every entry of its square and verifies the cubic-moment identity. It repeats those checks on the six-dimensional witness and directly tests its four detours. Run `node empty_square_degree_variation.js` and compare to *empty_square_degree_variation.json*.
+The executable *empty_square_degree_variation.js* checks the robust inequality on every square-free cube of dimensions two and three. In the exact no-two cases it separately multiplies the signed matrix, compares every entry of its square and verifies the cubic-moment identity. It repeats those checks on the six-dimensional witness and directly tests its four detours. It also verifies the three-dimensional budget on all 2,902 square-free three-cubes and all 160 three-faces of that witness, and checks the exact integer moment (6). Run `node empty_square_degree_variation.js` and compare to *empty_square_degree_variation.json*.
 
 
 ## Star replacement in the exact class

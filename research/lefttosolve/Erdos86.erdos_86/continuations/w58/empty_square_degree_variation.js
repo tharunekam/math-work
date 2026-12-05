@@ -22,14 +22,36 @@ function inspect(n, mask, testMatrix) {
   }
   if (hist[4]) return null;
   const faceCount=hist.reduce((a,b)=>a+b), noTwo=hist[2]===0;
-  let movement=0, posThird=0;
+  let movement=0, posThird=0, posFirst=0;
   for (let x=0; x<N; x++) {
     posThird+=Math.max(t[x],0)**3;
+    posFirst+=Math.max(t[x],0);
     for (let i=0; i<n; i++) movement+=Math.abs(t[x]-t[x^(1<<i)]);
   }
-  if (posThird*faceCount > (N*n*n+3*n*movement)*faceCount+6*N*n**3*hist[2])
-    throw Error("robust moment bound");
-  let flags=0, starChecks=0, highMinimum=false;
+  if (posThird > n*posFirst+(n-1)*movement+8*(n-2)*hist[2])
+    throw Error("exact robust moment bound");
+  const emptyCorrelation=empty.reduce((sum,[x,i,j]) =>
+    sum+t[x]+t[x^(1<<i)]+t[x^(1<<j)]+t[x^(1<<i)^(1<<j)],0);
+  const transportBound=-8*empty.length+4*(n-2)*hist[2];
+  if(emptyCorrelation>transportBound)throw Error("empty-degree transport");
+  const total=t.reduce((sum,x)=>sum+x,0), squareTotal=t.reduce((sum,x)=>sum+x*x,0);
+  const covarianceNumerator=Math.max(0,(total+2*N)*empty.length-N*(n-2)*hist[2]);
+  if(covarianceNumerator**2 > (N*squareTotal-total**2)*empty.length*(faceCount-empty.length))
+    throw Error("empty-degree covariance");
+  let flags=0, starChecks=0, highMinimum=false, localBudgetChecks=0;
+  for(let a=0;a<n;a++) for(let b=a+1;b<n;b++) for(let c=b+1;c<n;c++)
+    for(let root=0;root<N;root++) {
+      if(root & ((1<<a)|(1<<b)|(1<<c)))continue;
+      let rungExcess=0,twoFaces=0;
+      for(const [i,j,k] of [[a,b,c],[a,c,b],[b,c,a]]) for(let side=0;side<2;side++) {
+        const x=root^(side<<k), corners=[x,x^(1<<i),x^(1<<j),x^(1<<i)^(1<<j)];
+        const count=edge(x,i)+edge(x,j)+edge(x^(1<<i),j)+edge(x^(1<<j),i);
+        if(count===2)twoFaces++;
+        if(count===0)rungExcess+=Math.max(0,corners.reduce((s,v)=>s+edge(v,k),0)-2);
+      }
+      if(rungExcess>2*twoFaces)throw Error("three-cube excess budget");
+      localBudgetChecks++;
+    }
   if (noTwo) {
     const diag=Array.from({length:N},()=>new Uint8Array(N));
     let correlation=0;
@@ -76,20 +98,20 @@ function inspect(n, mask, testMatrix) {
         throw Error("signed cube");
     }
   }
-  return {hist,rows,noTwo,flags,starChecks,highMinimum};
+  return {hist,rows,noTwo,flags,starChecks,highMinimum,localBudgetChecks,emptyCorrelation,transportBound};
 }
 
 function verify() {
   const dimensions=[];
   for(const n of [2,3]) {
-    let squareFree=0,noTwo=0,rungFlags=0,starChecks=0,highMinimum=0;
+    let squareFree=0,noTwo=0,rungFlags=0,starChecks=0,highMinimum=0,localBudgetChecks=0;
     for(let k=0;k<2**(n*2**(n-1));k++) {
       const h=inspect(n,BigInt(k),true);
       if(!h) continue;
       squareFree++; if(h.noTwo) noTwo++;
-      rungFlags+=h.flags; starChecks+=h.starChecks; highMinimum+=Number(h.highMinimum);
+      rungFlags+=h.flags; starChecks+=h.starChecks; highMinimum+=Number(h.highMinimum); localBudgetChecks+=h.localBudgetChecks;
     }
-    dimensions.push({n,squareFree,noTwo,rungFlags,starChecks,highMinimum});
+    dimensions.push({n,squareFree,noTwo,rungFlags,starChecks,highMinimum,localBudgetChecks});
   }
   const n=6, baseCorners=[0,1,3,2], baseAxes=[0,1,0,1];
   const hex="c303500080a0c0000023a001200130001002000500204", mask=BigInt("0x"+hex);
