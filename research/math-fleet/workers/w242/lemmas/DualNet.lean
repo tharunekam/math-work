@@ -13,7 +13,7 @@ theorem dual_hinges_tree (b : AffineBasis (Fin 4) ℝ E3) :
   let e := (tetraFacetEquiv b).symm
   apply isTree_of_base_facet _ e
   intro F G
-  rw [SimpleGraph.fromRel_adj]
+  change (F ≠ G ∧ ((F : Set E3) ∩ G ∈ baseHinges b ∨ (G : Set E3) ∩ F ∈ baseHinges b)) ↔ _
   constructor
   · rintro ⟨hne, h | h⟩
     · refine ⟨hne, (facet_inter_mem_baseHinges_iff b (e.injective.ne hne)).1 ?_⟩
@@ -60,6 +60,7 @@ theorem unfolding_of_indexed_placements (b : AffineBasis (Fin 4) ℝ E3)
   · intro F hF G hG hFG
     by_cases heq : idx F = idx G
     · intro x _
+      change f (idx F) x = f (idx G) x
       rw [heq]
     have hm : tetraFacet b (idx F) ∩ tetraFacet b (idx G) ∈ baseHinges b := by
       simpa only [repr F hF, repr G hG] using hFG
@@ -67,6 +68,7 @@ theorem unfolding_of_indexed_placements (b : AffineBasis (Fin 4) ℝ E3)
     · have hn : idx G ≠ 3 := by simpa only [hf] using Ne.symm heq
       have hh := (side_agrees_on_hinge b f hglue hn).symm
       intro x hx
+      change f (idx F) x = f (idx G) x
       rw [hf]
       apply hh
       rw [repr G hG, ← hf, repr F hF, Set.inter_comm]
@@ -74,6 +76,7 @@ theorem unfolding_of_indexed_placements (b : AffineBasis (Fin 4) ℝ E3)
     · have hn : idx F ≠ 3 := by simpa only [hg] using heq
       have hh := side_agrees_on_hinge b f hglue hn
       intro x hx
+      change f (idx F) x = f (idx G) x
       rw [hg]
       apply hh
       rw [repr F hF, ← hg, repr G hG]
