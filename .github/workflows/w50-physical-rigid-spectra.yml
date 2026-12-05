@@ -12,12 +12,20 @@ concurrency:
 jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04-arm
+    runs-on: windows-2022
+    timeout-minutes: 170
+    env:
+      PYTHONUTF8: 1
     steps:
+      - name: Preserve raw source bytes and support long Lean paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: f9204da26ff9eb885c533365612b41ea0ec85f85
+          ref: fe3b1f06335e2615d925f11f4de960366b7162b8
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -34,7 +42,7 @@ jobs:
       - name: Read the exact finite translation and parabolic equation bounds
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3f1f3159fb659f456175baf13ffc51a9b53d93de
+          ref: f49c839ecb9b998748ce4a2478a7dc00966e1071
           path: translation
           persist-credentials: false
           sparse-checkout: |
@@ -55,53 +63,32 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Load the pinned Lean and Mathlib versions
-        shell: bash
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
         run: |
-          set -euo pipefail
-          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
-          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
-          bash "$installer" -y --no-modify-path --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          export PATH="$HOME/.elan/bin:$PATH"
-          cd formal
-          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
-          lean --version
-          lake exe cache get
-      - name: Compile the rotation identities and finite-exception certificates
-        shell: bash
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Download the canonical Mathlib import on the exact toolchain
+        shell: pwsh
+        working-directory: formal
         run: |
-          set -euo pipefail
-          cd formal
-          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
-          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
-          failed=0
-          check_module() {
-            local name="$1"
-            echo "::group::$name"
-            sha256sum "$name.lean"
-            echo "+ lean -o $name.olean $name.lean"
-            set +e
-            lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
-            local status=("${PIPESTATUS[@]}")
-            set -e
-            echo "Lean exit ${status[0]}"
-            if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
-            python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
-            echo "::endgroup::"
-          }
-          mkdir -p OMAStatements
-          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
-          sha256sum OMAStatements/S_erdos_132.lean
-          lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
-          source_dir="research/math-fleet/workers/w50/runs/20261204-erdos132"
-          for entry in placement:incidence/IncidenceBudget placement:incidence/CircleIncidence placement:lines/CollinearRare placement:rings/SeparatedCircles placement:rings/TwoRingGeometry placement:rings/RegularRingCoordinates evidence:incidence/RotationRationalParameters evidence:incidence/DistinctDisplacements evidence:incidence/RotationExceptions evidence:incidence/RotationCoincidence evidence:incidence/GenericRotationSpectrum placement:incidence/TemplateRotation placement:incidence/TemplatePlacement placement:rings/TemplateCrossRarity translation:rings/TranslationParabola translation:rings/GenericTranslation translation:rings/TranslationParameterBudget evidence:incidence/PhysicalRotationSpectrum evidence:incidence/GenericRigidPlacement evidence:incidence/RotationRadialPalettes evidence:incidence/RadialPaletteOverlap placement:rings/PinInsertion placement:incidence/GenericTemplateRarity placement:incidence/RotationSignatureRarity evidence:incidence/RadialPaletteRarity evidence:incidence/RadialRaySharpness evidence:incidence/RadialOccupancy evidence:incidence/RadialOccupancyRarity; do
-            source_repo="${entry%%:*}"
-            module="${entry#*:}"
-            name="${module##*/}"
-            cp "$GITHUB_WORKSPACE/$source_repo/$source_dir/$module.lean" "$name.lean"
-            check_module "$name"
-          done
-          node "$packet/checks/replay_radial_occupancy.mjs" > radial-occupancy.json
-          diff -u "$packet/checks/radial-occupancy-replay.json" radial-occupancy.json
-          exit "$failed"
+          if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong Lean pin" }
+          lake.exe exe cache get Mathlib
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "Wrong Mathlib pin" }
+      - name: Compile actual geometric rarity, shell and placement conclusions
+        shell: pwsh
+        working-directory: formal
+        run: |
+          lake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_native_generic_shells.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
