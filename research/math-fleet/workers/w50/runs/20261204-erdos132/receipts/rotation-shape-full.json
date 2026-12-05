@@ -1,0 +1,91 @@
+{
+  "verdict": "PASS",
+  "repository": "tharunekam/math-work",
+  "source_commit": "21b53b23493e3b9789d086b7d62441cad749e068",
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47502443395",
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47502443395/job/145619255141",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "canonical_statement": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
+    "path": "statements/erdos-132.lean",
+    "imports_modified": false,
+    "note": "The upstream statement itself declares its open main goal with sorry. No research theorem uses that declaration or sorryAx; the printed dependencies below verify this.",
+    "sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2"
+  },
+  "modules": {
+    "DirectionIncidence": {
+      "source": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionIncidence.lean",
+      "output": [
+        "1ff381f7e6bb0a46ddf86fa50b751623e9b5c9738bf7074700852b57af667c6d  DirectionIncidence.lean",
+        "+ lean -o DirectionIncidence.olean DirectionIncidence.lean",
+        "'Erdos132.DirectionIncidence.Directions.inject_into_direction_pairs' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "Lean exit 0",
+        "Axiom audit passed for DirectionIncidence.lean"
+      ]
+    },
+    "DirectionCardinality": {
+      "source": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionCardinality.lean",
+      "output": [
+        "9816484a438416171f75c4ab9b903981b19b6b3597f7fbda155eacf5bc204949  DirectionCardinality.lean",
+        "+ lean -o DirectionCardinality.olean DirectionCardinality.lean",
+        "'Erdos132.DirectionIncidence.Directions.card_le_directions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "Lean exit 0",
+        "Axiom audit passed for DirectionCardinality.lean"
+      ]
+    },
+    "RotationDirections": {
+      "source": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RotationDirections.lean",
+      "output": [
+        "b6eafd1a6909b69b23d8f7c8373f4d4f66553566faea30b7f6c3c03091a3603d  RotationDirections.lean",
+        "+ lean -o RotationDirections.olean RotationDirections.lean",
+        "'Erdos132.RotationDirections.equal_lengths_direction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos132.RotationDirections.card_rotation_directions_le_rare' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "Lean exit 0",
+        "Axiom audit passed for RotationDirections.lean"
+      ]
+    },
+    "RotationFrame": {
+      "source": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RotationFrame.lean",
+      "output": [
+        "4f109971dd3cc080692655435fd633475435914ffc0ca92c4afd8fbe9350b073  RotationFrame.lean",
+        "+ lean -o RotationFrame.olean RotationFrame.lean",
+        "RotationFrame.lean:45:6: warning: Unused tactic linter: `change coord x.val - coord y.val ∈ (pick F A defaultDirection x y).val` does nothing",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+        "RotationFrame.lean:48:6: warning: Unused tactic linter: `change coord x.val - coord y.val ∈ (pick F A defaultDirection x y).val` does nothing",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+        "'Erdos132.RotationFrame.card_le_occupied_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos132.RotationFrame.card_le_rare_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "Lean exit 0",
+        "Axiom audit passed for RotationFrame.lean"
+      ]
+    },
+    "ShapeField": {
+      "source": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ShapeField.lean",
+      "output": [
+        "e5e5923e4f95269694b2475a83cdb7ecd25beab5c2ea8876d75833be897eb320  ShapeField.lean",
+        "+ lean -o ShapeField.olean ShapeField.lean",
+        "ShapeField.lean:57:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+        "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
+        "```",
+        "open Lean.Parser.Tactic in",
+        "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
+        "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
+        "```",
+        "'Erdos132.ShapeField.rotation_le_shape' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos132.ShapeField.shape_le_of_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos132.ShapeField.field_or_rare_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "Lean exit 0",
+        "Axiom audit passed for ShapeField.lean"
+      ]
+    }
+  }
+}
