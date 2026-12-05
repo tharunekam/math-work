@@ -56,6 +56,7 @@ private theorem gaps (n : Nat) (X Y : Cube n → Int)
   rw [gap,Int.sub_mul,Int.mul_sub,Int.mul_sub,Int.mul_add,Int.mul_sub,Int.mul_sub]
   change _=D*J-D*total n X-D*total n Y+D*D
   rw [show D*J=total n X*total n Y from uncorrelated,Int.mul_comm (total n X) D]
+  dsimp only [D]
   omega
 
 private theorem monoFamily_at_constant (n : Nat) (F : List Mask) (c : Bool) :
@@ -77,10 +78,14 @@ theorem joint_propertyB_surplus (n r s : Nat) (G : Table) (F H : List Mask)
     (red : ∀e∈F,size (n+1) e=r ∧ Monochrome (n+1) G true e)
     (blue : ∀f∈H,size (n+1) f=s ∧ Monochrome (n+1) G false f)
     (coverF : ∀x,1≤monoFamily (n+1) F x) (coverH : ∀x,1≤monoFamily (n+1) H x)
-    (nonemptyF : 0<F.length) (nonemptyH : 0<H.length) :
+    :
     (2:Int)^(n+1)*(2*(((F.length:Int)-1)*((H.length:Int)-1))) ≤
     (total (n+1) (monoFamily (n+1) F)-(2:Int)^(n+1))*
       (total (n+1) (monoFamily (n+1) H)-(2:Int)^(n+1)) := by
+  have nonemptyH : 0<H.length := by
+    cases H with
+    | nil => have bad:=coverH (constantWord (n+1) false); change 1≤(0:Int) at bad; omega
+    | cons h t => simp
   let N:=n+1
   let X:=monoFamily N F
   let Y:=monoFamily N H
