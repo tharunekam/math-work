@@ -2,6 +2,10 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 10:40 UTC
+
+The prime-sieve computation verifies every integer **from 5 through 1,000,000,000,000**, including the original odd-prime and Fibonacci parity conditions. All 12 hosted jobs passed. Nine interval shards supplied 358 parity rows over 179 disjoint subintervals, with 446,500,000,000 even and 446,500,000,000 odd inputs in (107 billion, one trillion]. The earlier contiguous prefix brings the count to **999,999,999,996 integers and zero uncovered**. The elementary kernel proof and its separate Mathlib transfer have their own bounds below. [One-trillion receipt](interval/correct-parity-through-1t.json) · [Raw logs and replay](interval/hosted-trillion) · [Hosted workflow](https://github.com/tharunekam/math-work/actions/runs/47500278915)
+
 ## December 5 at 10:37 UTC
 
 A seven-module clean pinned Lean build proved that every n from 5 through 65,535 has an odd prime plus two Fibonacci terms satisfying the full index and parity conditions, using elementary natural-number definitions for factorization and Fibonacci. A separate bridge to Mathlib's exact theorem predicate is in verification. The proof uses 6,541 odd-prime bits, 61 admissible shifts and 254 factor masks. Each source was rebuilt in a fresh directory, with exit 0, zero warnings and only the three approved axioms. [Clean kernel receipt](bit-prefix/clean-65535.json) · [Exact elementary predicate](bit-prefix/CorePrefix.lean)

@@ -1,0 +1,92 @@
+{
+  "lower": 5,
+  "upper": 1000000000000,
+  "total_inputs": 999999999996,
+  "uncovered": 0,
+  "proof_system": "Deterministic segmented prime sieve with exact admissible Fibonacci shifts; numerical result.",
+  "prior_prefix": {
+    "lower": 5,
+    "upper": 107000000000,
+    "total_inputs": 106999999996,
+    "receipt": "correct-parity-through-107b.json",
+    "blob": "2828b27eb9674bbc3917aec0b852cfca7d1d94e2"
+  },
+  "hosted_segment": {
+    "lower": 107000000001,
+    "upper": 1000000000000,
+    "total_inputs": 893000000000,
+    "odd": 446500000000,
+    "even": 446500000000,
+    "disjoint_intervals": 179,
+    "complete_parity_rows": 358,
+    "max_subinterval_size": 5000000000,
+    "uncovered": 0
+  },
+  "source_commit": "9c5296b0957efb3d9c4d8634d83392ce2e7112f0",
+  "solver": "../odd-search/odd_segments.cpp",
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47500278915",
+  "jobs": [
+    {
+      "name": "Even covering modulus, residue 2 mod 3",
+      "id": 145612522110,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 7",
+      "id": 145612522322,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 2",
+      "id": 145612522344,
+      "conclusion": "success"
+    },
+    {
+      "name": "Even covering modulus, residue 1 mod 3",
+      "id": 145612522345,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 9",
+      "id": 145612522355,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 8",
+      "id": 145612522358,
+      "conclusion": "success"
+    },
+    {
+      "name": "Even covering modulus, residue 0 mod 3",
+      "id": 145612522366,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 5",
+      "id": 145612522369,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 4",
+      "id": 145612522378,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 3",
+      "id": 145612522398,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 1",
+      "id": 145612522429,
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete interval shard 6",
+      "id": 145612522446,
+      "conclusion": "success"
+    }
+  ],
+  "replay": "python3 hosted-trillion/join.py 107000000001 1000000000000 hosted-trillion/shard-{1,2,3,4,5,6,7,8,9}.log",
+  "audit": "Each subinterval appears once per parity. Its exact parity-specific cardinality equals the sum of disjoint small-shift and large-shift hits. Both uncovered counters are zero. Sorted endpoints cover every integer with neither gaps nor overlaps."
+}
