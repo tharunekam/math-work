@@ -347,8 +347,12 @@ theorem counting_run (p i : ℕ) {q : ℕ} (hq : 0<q) (s : Stacks)
     | none =>
       simp only [he,Nat.add_zero] at borrow
       have low : 1 ≤ fuel+1+1 := by omega
-      have bound := Nat.mul_le_mul_right (2*ds.length+4) low
-      refine ⟨b+1,by simp at hb bound; omega,[],fuel,ds.length,by simp,by omega,le_rfl,?_⟩
+      have left : b+1 ≤ 2*ds.length+4 := by omega
+      have right : 2*ds.length+4 ≤ (fuel+1+1)*(2*ds.length+4) := by
+        calc
+          2*ds.length+4 = 1*(2*ds.length+4) := (Nat.one_mul _).symm
+          _ ≤ (fuel+1+1)*(2*ds.length+4) := Nat.mul_le_mul_right _ low
+      refine ⟨b+1,Nat.le_trans left right,[],fuel,ds.length,by simp,by omega,le_rfl,?_⟩
       simpa [ticks,he] using Runs.next start borrow
     | some ys =>
       simp only [he,List.replicate_zero,List.nil_append] at borrow
