@@ -1,4 +1,5 @@
-import Rule30MirrorFirst
+import Rule30WesternEdgeWindow
+import Rule30EasternEdgeWindow
 
 /-!
 # Recognizing the sign of a Rule 30 site from seven first-arrival readings
@@ -111,11 +112,17 @@ theorem opposite_signs (w e : ℕ) (hw : 0 < w) : ∃ r ∈ samples,
   rw [western w hw, eastern e] at same
   contradiction
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
+private theorem early256 : ∀ r : Fin 18,
+    leftRead 256 r.val = rightRead 256 r.val := by decide +kernel
+
 /-- The uniform endpoint age eighteen is sharp even when all earlier
 observations are available. -/
 theorem agrees_through_seventeen (r : ℕ) (early : r < 18) :
     Rule30.state (256+r) (-256) = Rule30.state (256+r) 256 :=
-  (MirrorFirst.sharp_on_multiples 0 r (by omega)).mpr early
+  (left_physical 256 r (by omega)).symm.trans
+    ((early256 ⟨r, early⟩).trans (right_physical 256 r (by omega)))
 
 /-- The displayed classifier uses seven distinct readings. -/
 theorem sample_count : samples.toFinset.card = 7 := by decide

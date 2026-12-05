@@ -13,6 +13,7 @@ def main():
     new = base.parent / "w51-rule30-20261205t0202z" / "lean"
     experiments = {
         "adaptive_sign": "adaptive-sign-receipt",
+        "western_separation": "western-separation-receipt",
         "arrival_sign": "arrival-sign-receipt",
         "frozen": "frozen-simulation",
         "factorial": "factorial-receipt",

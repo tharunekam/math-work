@@ -1,3 +1,4 @@
+import Rule30EasternEdgeWindow
 import Rule30EasternOddScales
 import Rule30FirstDiscrepancy
 
@@ -24,31 +25,6 @@ def age (k : ℕ) : ℕ :=
   if k=0 then 1 else if k=1 then 3 else if k=2 then 4 else if k=3 then 6
   else if k=4 then 7 else if k=5 then 9 else if k=6 then 15 else if k=7 then 16 else 18
 
-private def advance (x : ℕ) : ℕ := (x ^^^ ((x <<< 1) ||| (x <<< 2))) % (2^19)
-
-def front : ℕ → ℕ
-  | 0 => 1
-  | t+1 => advance (front t)
-
-private theorem advance_bit (x j : ℕ) (hj : j < 19) :
-    (advance x).testBit j = step x.testBit j := by
-  simp only [advance, Nat.testBit_mod_two_pow, hj, decide_true, Bool.true_and,
-    Nat.testBit_xor, Nat.testBit_or, Nat.testBit_shiftLeft]
-  rcases j with _ | _ | i
-  · simp [step]
-  · simp [step]
-  · simp [step, show 1 ≤ i+2 by omega, show 2 ≤ i+2 by omega,
-      show i+2-1=i+1 by omega]
-
-theorem accurate (t j : ℕ) (hj : j < 19) : (front t).testBit j = actual t j := by
-  induction t generalizing j with
-  | zero => interval_cases j <;> decide +kernel
-  | succ t ih =>
-    have tick : actual (t+1) = step (actual t) := by simpa using actual_add t 1
-    rw [tick]
-    exact (advance_bit (front t) j hj).trans
-      (step_local _ _ j (fun i hi => ih i (by omega)))
-
 private theorem small_age (k : ℕ) (hk : k < 8) : age k < 19 := by
   interval_cases k <;> decide
 
@@ -57,18 +33,6 @@ set_option maxHeartbeats 2500000 in
 private theorem table : ∀ k : Fin 8, ∀ j : Fin 19, j.val ≤ age k.val →
     ((front 0).testBit j.val = (front (2^k.val)).testBit j.val ↔ j.val < age k.val) := by
   decide +kernel
-
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 2500000 in
-private theorem return_256 : front 256 = front 0 := by decide +kernel
-
-/-- The nineteen-bit readout from the eastern edge repeats from time zero. -/
-theorem front_period (t : ℕ) : front (t+256) = front t := by
-  induction t with
-  | zero => exact return_256
-  | succ t ih =>
-    change advance (front (t+256)) = advance (front t)
-    exact congrArg advance ih
 
 private theorem east_small (k : ℕ) (hk : k < 8) :
     firstMismatch (2^k) (Nat.two_pow_pos _) = age k := by
@@ -87,7 +51,7 @@ private theorem east_small (k : ℕ) (hk : k < 8) :
 
 private theorem east_large (k : ℕ) (hk : 8 ≤ k) : 18 < firstMismatch (2^k) (Nat.two_pow_pos _) := by
   have rows (j : ℕ) (hj : j ≤ 18) : actual 0 j = actual 256 j := by
-    rw [← accurate 0 j (by omega), ← accurate 256 j (by omega), return_256]
+    rw [← accurate 0 j (by omega), ← accurate 256 j (by omega), show front 256 = front 0 from front_period 0]
   have common := (prefix_iff 0 256 18).mpr rows
   have past : 18 < firstMismatch (2^8) (Nat.two_pow_pos _) := by
     by_contra! tooSoon
