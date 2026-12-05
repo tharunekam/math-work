@@ -1,5 +1,11 @@
 # A154258 research checkpoint
 
+## December 5, 15:56 UTC
+
+For the two-summand prime-plus-Fibonacci-square problem, the Lean kernel now proves that 966 is the minimum obstructed step and that exactly 142, 427, 667, 855 and 952 are missed there. All 466,095 classes at smaller moduli have bounded actual witnesses. See square-progression/least-modulus-33-native-kernel-receipts.json and exactly-five-966-native-outputs.json. The direct root counterexample search verified 9,219 additional large, sparse inputs with an independently replayed Lucas certificate DAG. On odd inputs two distinct exact solvers excluded a complete obstruction made from the 629 primes of Fibonacci period at most 600; the even computation remains pending. The original three-summand theorem remains open.
+
+The new signed six-file envelope at 15:26:56Z is independently reproduced from canonical intake blobs, six checker hashes and the registered SSH key. W241 has three signed entries, with two leaves waiting on the parent; W250, W141 and W96 each have one signed entry. Math-work publisher repair PR #333 is merged. Actual upstream root PRs #193210 and #179759 remain in the maintainer queue. See STATE.json for exact commits, the current pinned verifier jobs, and the status of the separate K35 search. The lease was separately renewed through 17:03 UTC.
+
 ## December 5, 15:21 UTC
 
 Both parities now have explicit, locally supported progressions on whose repeated macroscopic windows **every** prime witness has p>0.99n. See the exact residues and window endpoints in index-obstructions/STRONG-PRIME-WINDOWS.md and EVEN-99-WINDOW.md. The finite pairs are removed by distinct prime pairs after full axis exclusions. The pinned Lean kernel verified that arbitrarily large inputs have logarithmically many distinct large odd-prime witnesses, and separately verified the even Fibonacci gap, the fourth modular family, the obstruction at 966, and the folded residue-witness extraction. Complete Lean verification that every smaller modulus has an actual prime-plus-Fibonacci-square witness in every class is being assembled. See the exact source receipts in research_and_publication_1521 in STATE.json.
