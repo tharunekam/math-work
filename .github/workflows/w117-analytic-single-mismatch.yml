@@ -1,0 +1,58 @@
+name: Kernel pilot for three original one-mismatch Green17 LRAT cases
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/single-pair/kernel-pilot.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/SingleRawCore.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/single-pair/
+          sparse-checkout-cone-mode: false
+      - name: Generate and replay the exact original-source proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$PWD/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/single-pair/"
+          mkdir -p results/sources
+          for i in 475 398 0; do node "$p/build-original-lrat.cjs" "$i" "$PWD/results/sources"; done
+          python3 -I - "$p/kernel-pilot.json" <<'PY'
+          import json,sys,pathlib
+          info=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          for row in info['cases']:
+            path=pathlib.Path('results/sources')/('GapCase'+str(row['id']).zfill(3)+'.json')
+            assert json.loads(path.read_text())==row
+          PY
+      - name: Check the three standard LRAT roots in Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd results/sources
+          export LEAN_PATH="$PWD"
+          lean --version | tee "$root/results/lean-version.txt"
+          cp "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/SingleRawCore.lean" .
+          for m in SingleRawCore GapCase475 GapCase398 GapCase000; do
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" 2>&1 | tee "$root/results/$m.log"
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then exit 1; fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/checksums.txt"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-one-mismatch-standard-kernel-pilot
+          path: results
