@@ -4,7 +4,15 @@
 one `sorry`. This packet is research infrastructure and a restricted graph
 theorem, not an official problem submission.
 
-## Current 34-module pinned run
+## Current 37-module pinned run
+
+Source `f17d19035a0fc6f2aa3b891df18136b3aafc7051` passed all 37 module compilations and 37 independent guards. All 169 requested axiom reports were present, using only propext, Classical.choice and Quot.sound. Every recorded command exited zero. Module compiler output and stderr were empty. The guards had no warnings. The verified run used Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+
+The exact distance-two sphere has maximum degree one in every graph with neither a four-cycle nor a five-cycle. Triangles are allowed. For independence number a the verified bounds are |V| ≤ a(2+⌊√(2a−1)⌋) and |V|² ≤ 16a³. The earlier triangle-free constant and both exact canonical Ramsey equivalences are included in this run.
+
+The original archive, checker input and output, and SHA-256 manifest are in `verification/attempt-22/original-artifact.zip`. Receipt SHA-256 `f0e9cb21d3a13b405c90e1892b1e8fc4735885b53e53386c86a5dca897cffa6f`. Archive SHA-256 `78b4e527575dd65da8d7d00f17d858430d3093146e711a94a6e1a18e26d58793`. [GitHub Actions](https://github.com/tharunekam/math-work/actions/runs/47469214524).
+
+## Historical 34-module pinned run
 
 Source `88dbfe7df0428c0181bf09f1aafac555c2215741` passed all 34 module compilations and 34 independent guards. All 158 requested axiom reports were present, using only propext, Classical.choice and Quot.sound. Every recorded command exited zero. Module compiler output and stderr were empty. The guards had no warnings. The verified run used Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
 
