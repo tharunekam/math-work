@@ -1,6 +1,7 @@
 """Audit the five-file W116 handoff and the second-distance child against current upstream."""
 import hashlib
-import importlib.util
+import os
+import tempfile
 import json
 import subprocess
 import urllib.parse
@@ -27,6 +28,37 @@ def api(url):
         return json.load(response)
 
 
+def open_batch_additions(canonical_repo, canonical, wanted):
+    """A proposed new file must exist in a PR's head tree. Reading trees avoids executing PR code."""
+    base_missing = set(wanted) - set(git(canonical_repo, "ls-tree", "-r", "--name-only",
+                                        canonical, "--", *sorted(wanted)).decode().splitlines())
+    with tempfile.TemporaryDirectory() as tmp:
+        scratch = Path(tmp)
+        helper = scratch / "batch_lib.sh"
+        helper.write_bytes(git(canonical_repo, "show", canonical + ":tools/batch_lib.sh"))
+        queue = scratch / "queue.tsv"
+        subprocess.run(["bash", "-uo", "pipefail", "-c",
+                        'source "$1" && REPO=$2 && list_open_batches "$3"',
+                        "w116-audit", str(helper), UP, str(queue)], check=True,
+                       env=dict(os.environ, BATCH_LIST_SECONDS="1200"))
+        numbers = [int(row.split()[0]) for row in queue.read_text().splitlines()]
+        assert numbers and len(set(numbers)) == len(numbers)
+        matches = {}
+        for start in range(0, len(numbers), 96):
+            group = numbers[start:start + 96]
+            refs = [f"+refs/pull/{n}/head:refs/batch/open/{n}" for n in group]
+            git(canonical_repo, "fetch", "--quiet", "--no-tags", "--depth=1",
+                "--filter=blob:none", "origin", *refs)
+            for n in group:
+                paths = git(canonical_repo, "ls-tree", "-r", "--name-only",
+                            f"refs/batch/open/{n}", "--", *sorted(base_missing)).decode().splitlines()
+                if paths:
+                    matches[str(n)] = paths
+            if start % 960 == 0:
+                print(f"Examined {min(start + 96, len(numbers))}/{len(numbers)} batch trees", flush=True)
+        return len(numbers), matches
+
+
 def main():
     manifest = json.loads(PACKET.read_text())
     files = manifest["files"]
@@ -45,19 +77,11 @@ def main():
     changed = [p for p, sha in manifest["prerequisite_blobs"].items()
                if git(upstream, "rev-parse", canonical + ":" + p).decode().strip() != sha]
     occupied = git(upstream, "ls-tree", "-r", "--name-only", canonical, "--", *sorted(targets)).decode().splitlines()
-    module = Path("publisher/tools/oma_publish.py")
-    spec = importlib.util.spec_from_file_location("fleet_publisher", module)
-    publisher = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(publisher)
-    batch_state = {}
-    paths = publisher.competing_batch_paths(batch_state)
-    overlaps = {number: sorted(targets.intersection(entry["paths"]))
-                for number, entry in batch_state["competing_batch_files"].items()
-                if targets.intersection(entry["paths"])}
-    second = {number: sorted(set(SECOND_PATHS).intersection(entry["paths"]))
-              for number, entry in batch_state["competing_batch_files"].items()
-              if set(SECOND_PATHS).intersection(entry["paths"])}
-    assert set(overlaps) or targets.isdisjoint(paths)
+    count, held = open_batch_additions(upstream, canonical, targets | set(SECOND_PATHS))
+    overlaps = {n: sorted(targets.intersection(paths)) for n, paths in held.items()
+                if targets.intersection(paths)}
+    second = {n: sorted(set(SECOND_PATHS).intersection(paths)) for n, paths in held.items()
+              if set(SECOND_PATHS).intersection(paths)}
     qs = {"view": "earliest", "paths": ",".join(sorted(targets))}
     pending = api("https://lefttosolve.com/api/pending?" + urllib.parse.urlencode({**qs, "by": "tharunekam"}))
     signed = api("https://lefttosolve.com/api/queue?" + urllib.parse.urlencode(qs))
@@ -67,7 +91,7 @@ def main():
         "-f", "state=all", "-f", "head=tharunekam:" + manifest["fork_branch"]]))
     result = {"fork": head, "base": base, "main": canonical, "verified_files": len(files),
               "prerequisites": len(manifest["prerequisite_blobs"]), "changed_prerequisites": changed,
-              "occupied_main_paths": occupied, "all_author_open_batches": len(batch_state["competing_batch_files"]),
+              "occupied_main_paths": occupied, "all_author_open_batches": count,
               "all_author_path_collisions": overlaps, "second_distance_batch_collisions": second,
               "pr_on_exact_head": [pr["html_url"] for pr in existing],
               "signed_earliest": signed["earliest"], "pending_earliest": pending["earliest"]}
