@@ -17,7 +17,6 @@ private theorem digit_succ (word index : ℕ) :
   have exponent : 3 * (index + 1) = 3 + 3 * index := by omega
   unfold octalDigit
   rw [exponent,Nat.shiftRight_add,Nat.shiftRight_eq_div_pow word 3]
-  rfl
 
 /-- The recurrence counts exactly the positions of the label in the low n octal digits. -/
 theorem occurrences_positions (label n word : ℕ) :
