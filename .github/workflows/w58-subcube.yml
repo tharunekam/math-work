@@ -59,12 +59,14 @@ jobs:
           git rev-parse HEAD | tee "$results/formal-conjectures-commit.txt"
           lean --version | tee "$results/lean-version.txt"
           failed=0
-          for name in SubcubeCount; do
+          for name in SubcubeCount SubcubeFiber SubcubeBound; do
             source="../evidence/research/math-fleet/workers/w58/subcube/$name.lean"
             sha256sum "$source" | tee -a "$results/source-sha256.txt"
-            printf '%s\n' "lake env lean -DwarningAsError=true $source" > "$results/$name.command.txt"
+            cp "$source" "$name.lean"
+            mkdir -p .lake/build/lib/lean
+            printf '%s\n' "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/$name.olean $name.lean" > "$results/$name.command.txt"
             rc=0
-            lake env lean -DwarningAsError=true "$source" > "$results/$name.stdout.log" 2> "$results/$name.stderr.log" || rc=$?
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean" > "$results/$name.stdout.log" 2> "$results/$name.stderr.log" || rc=$?
             cat "$results/$name.stdout.log"
             cat "$results/$name.stderr.log" >&2
             printf '%s\n' "$rc" | tee "$results/$name.exit-status.txt"
