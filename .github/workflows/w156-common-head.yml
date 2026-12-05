@@ -1,0 +1,47 @@
+name: Check the all-width digit-product certificate
+on:
+  push:
+    branches: [verification/w156-common-head-kernel]
+    paths: [.github/workflows/w156-common-head.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out the immutable certificate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ac86ebe8a29e293b9317da61c1278559cdc9bbcc
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w156/oeis-a093811/research
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Check all 90 mantissas, arithmetic and independent divisor sums
+        shell: bash
+        working-directory: research/math-fleet/workers/w156/oeis-a093811/research
+        run: |
+          set -euo pipefail
+          mkdir results
+          sha256sum CommonHead.lean verify_all_widths.py | tee results/sources.sha256
+          echo "2beffe6014bb1b64f714e479e019761efc05df8ca4ec91c50349489f1f9edbde  CommonHead.lean" | sha256sum -c
+          echo "2126cd03b31d271bdc09607bfbd5affa862b0f10a11216b310473542207375cf  verify_all_widths.py" | sha256sum -c
+          elan run leanprover/lean4:v4.33.1 lean --version | tee results/compiler.txt
+          elan run leanprover/lean4:v4.33.1 lean -DwarningAsError=true CommonHead.lean | tee results/kernel.log
+          test "$(grep -cF 'does not depend on any axioms' results/kernel.log)" = 4
+          python3 verify_all_widths.py | tee results/sieve.log
+          echo "e7be7ec2de1f905c7eb09cddf0edf66c0cf8b2d21584834424b6e068a8962195  results/sieve.log" | sha256sum -c
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: all-width-kernel-and-sieve
+          path: research/math-fleet/workers/w156/oeis-a093811/research/results
