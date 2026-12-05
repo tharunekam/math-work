@@ -219,3 +219,7 @@ A reviewed written argument constructs Catalans coprime to two prescribed odd pr
 
 ## Reconciled finite proof receipts and the mixed 2/3 limitation
 All four kernel-accepted exact multiplicities now carry their actual receipt and job next to the candidate in STATE, including the third three-count previously tagged computational in that older subrecord. The five-row job and unmodified raw receipt are also recorded beside the two- and four-row proofs. Cassini gives the short proof of the four-state Fibonacci fiber bound at every prime. The separate mixed-coordinate note proves exactly when C_t is 5 modulo 6, connecting the stronger prescription to Erdős's ternary digits question.
+
+
+## Sharpness of the fifth-row obstruction in the registered problem
+The new Lean packet applies Mathlib's Dirichlet theorem to the residue for F₂₇+C₆=196550. The Bézout certificate uses the exact same M,R literals as the archived 16094-bit progression. The checker compiles the byte-identical upstream module and audits every new theorem, including arbitrarily large n in that progression with a(n)>0 and t=6. The result is pending a clean kernel compilation.
