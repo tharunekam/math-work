@@ -61,7 +61,8 @@ theorem exists_allowed (seeds rs : List Nat) (a d : Nat) (dp : 0 < d)
   rw [Bool.and_eq_true]
   refine ⟨?_,by simp [not_clashes m rs h j bound r]⟩
   by_cases inside : j < 51
-  · exact Bool.or_eq_true.mpr (Or.inr (List.contains_iff_mem.mpr (s j inside r)))
+  · rw [Bool.or_eq_true]
+    exact Or.inr (List.contains_iff_mem.mpr (s j inside r))
   · simp [show 51 ≤ j by omega]
 
 inductive All (P : Nat → Prop) : List Nat → Prop
