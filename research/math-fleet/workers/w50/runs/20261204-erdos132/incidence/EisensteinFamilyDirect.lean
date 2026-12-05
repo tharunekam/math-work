@@ -113,7 +113,12 @@ private theorem grade_yields_rare (m k : ℕ) (valid : k ≤ m) :
         have z := (candidate i l (mem_filter.mp hl).2).1
         exact Prod.ext (List.ofFn_inj.mp (w.trans z.symm)) eq
     have total := ((card_le_card sub).trans card_image_le).trans choices
-    simpa [coord] using total
+    have erased : ((univ : Finset (Fin 3)).erase i.2).card=2 := by simp
+    rw [erased] at total
+    apply Nat.le_trans _ total
+    apply card_le_card
+    intro y hy
+    exact mem_filter.mpr ⟨(mem_filter.mp hy).1,by simpa only [coord] using (mem_filter.mp hy).2⟩
   refine ⟨d,mem_filter.mpr ⟨Occ,realized Occ,multiplicity_row_bound _ _ rows⟩,?_⟩
   rwa [dsq,Int.floor_intCast]
 

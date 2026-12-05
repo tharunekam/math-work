@@ -117,8 +117,60 @@ theorem many_rare (m : ℕ) : m+1≤(rareDistances (sites m)).card := by
     exact mem_image.mpr ⟨d,hd,g⟩
   simpa using (card_le_card sub).trans card_image_le
 
+private def other (a : Fin 3) (b : Bool) : Fin 3 := a+(if b then 1 else 2)
+
+private theorem other_ne (a : Fin 3) (b : Bool) : a≠other a b := by
+  fin_cases a <;> cases b <;> decide
+
+private theorem other_injective (a : Fin 3) : Function.Injective (other a) := by
+  intro b c
+  fin_cases a <;> cases b <;> cases c <;> decide
+
+/-- The terminal Euclidean side length occurs in exactly three times the
+number of binary words, hence exactly once per site on average. -/
+theorem terminal_exact (m : ℕ) :
+    pairMultiplicity (sites m) (Real.sqrt ((3 : ℝ)^m))=3*2^m := by
+  classical
+  let d := Real.sqrt ((3 : ℝ)^m)
+  let E := (sites m).offDiag.filter (fun e => dist e.1 e.2=d)
+  let pointAt := fun i : Index m => embed (code m i)
+  let second : Index m × Bool → Index m := fun p => (p.1.1,other p.1.2 p.2)
+  let f := fun p : Index m × Bool => (pointAt p.1,pointAt (second p))
+  have pointInj : Function.Injective pointAt := embed_injective.comp (code_injective m)
+  have includeSite (i : Index m) : pointAt i∈sites m := mem_image_of_mem _ (mem_univ i)
+  have finj : Function.Injective f := by
+    intro p q eq
+    obtain ⟨i,b⟩ := p
+    obtain ⟨j,c⟩ := q
+    have ij : i=j := pointInj (congrArg Prod.fst eq)
+    subst j
+    have tgt := pointInj (congrArg Prod.snd eq)
+    have same : other i.2 b=other i.2 c := congrArg Prod.snd tgt
+    exact Prod.ext rfl (other_injective i.2 same)
+  have image_mem (p : Index m × Bool) : f p∈E := by
+    have diff : pointAt p.1≠pointAt (second p) := by
+      intro eq
+      exact other_ne p.1.2 p.2 (congrArg Prod.snd (pointInj eq))
+    apply mem_filter.mpr
+    refine ⟨mem_offDiag.mpr ⟨includeSite _,includeSite _,diff⟩,?_⟩
+    exact terminal_distance p.1.1 p.1.2 (other p.1.2 p.2) (other_ne p.1.2 p.2)
+  have hsize : 2*(3*2^m)≤E.card := by
+    have inj := card_le_card_of_injOn (s:=(univ : Finset (Index m × Bool))) (t:=E) f
+      (fun p _ => image_mem p) finj.injOn
+    simpa [Index,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using inj
+  have sq : d^2=((3:ℤ)^m : ℝ) := by
+    dsimp [d]
+    rw [Real.sq_sqrt (by positivity)]
+    norm_cast
+  have up := multiplicity_le_count m d ((3:ℤ)^m) sq
+  rw [Erdos132.EisensteinTerminalCount.terminal_count] at up
+  change E.card/2=3*2^m
+  change E.card/2≤3*2^m at up
+  omega
+
 end Erdos132.EisensteinEuclideanProfile
 
 #print axioms Erdos132.EisensteinEuclideanProfile.multiplicity_le_count
 #print axioms Erdos132.EisensteinEuclideanProfile.many_sparse
 #print axioms Erdos132.EisensteinEuclideanProfile.many_rare
+#print axioms Erdos132.EisensteinEuclideanProfile.terminal_exact
