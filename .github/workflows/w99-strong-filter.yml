@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w99-strong-filter.yml'
       - 'research/math-fleet/workers/w99/strong-filter/StrongFilter.lean'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -44,9 +45,8 @@ jobs:
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$results/lean-version.txt"
           git rev-parse HEAD > "$results/formal-pin.txt"
           sha256sum "$src" > "$results/source-sha256.txt"
-          lake exe cache get
           set +e
-          lake env lean -j1 "$src" > "$results/stdout.txt" 2> "$results/stderr.txt"
+          lean -j1 "$src" > "$results/stdout.txt" 2> "$results/stderr.txt"
           rc=$?
           set -e
           printf '%s\n' "$rc" > "$results/exit.txt"

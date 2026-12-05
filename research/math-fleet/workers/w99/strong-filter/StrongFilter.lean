@@ -1,6 +1,5 @@
-import Mathlib.Tactic.Ring.Basic
-import Mathlib.Algebra.Order.Ring.Nat
-import Mathlib.Order.MinMax
+import Init
+local notation "ℕ" => Nat
 
 /-!
 A Strong search endpoint uses minima from a candidate list to bound a product.
@@ -33,7 +32,7 @@ theorem firstAt_lower {v : ℕ} (test : ℕ → Bool) (hv : 5 ≤ v) :
     have hps := ih (fun q hq => hall q (List.mem_cons_of_mem _ hq))
     cases ht : test p
     · simpa [firstAt, ht] using hps
-    · simpa [firstAt, ht] using le_min hp hps
+    · simpa [firstAt, ht] using Nat.le_min_of_le_of_le hp hps
 
 theorem firstAt_filter (v : ℕ) (test keep : ℕ → Bool) :
     ∀ xs : List ℕ, firstAt v test xs ≤ firstAt v test (xs.filter keep) := by
@@ -44,9 +43,11 @@ theorem firstAt_filter (v : ℕ) (test keep : ℕ → Bool) :
     cases hk : keep p <;> cases ht : test p
     · simpa [firstAt, List.filter, hk, ht] using ih
     · simpa [firstAt, List.filter, hk, ht] using
-        (min_le_right p (firstAt v test ps)).trans ih
+        Nat.le_trans (Nat.min_le_right p (firstAt v test ps)) ih
     · simpa [firstAt, List.filter, hk, ht] using ih
-    · simpa [firstAt, List.filter, hk, ht] using min_le_min_left p ih
+    · simpa [firstAt, List.filter, hk, ht] using
+        Nat.le_min_of_le_of_le (Nat.min_le_left p (firstAt v test ps))
+          (Nat.le_trans (Nat.min_le_right p (firstAt v test ps)) ih)
 
 theorem cross_gaps {x y : ℕ} (hx : 5 ≤ x) (hxy : x ≤ y) :
     (y + 1) * (x - 1) + 2 * (y - x) = (x + 1) * (y - 1) ∧
@@ -64,8 +65,8 @@ theorem cross_gaps {x y : ℕ} (hx : 5 ≤ x) (hxy : x ≤ y) :
   simp only [hgap, ax, ay, bx, byy, cx, cy]
   simp only [hb, ha]
   constructor
-  · ring
-  constructor <;> ring
+  · grind
+  constructor <;> grind
 
 private theorem le_from_gap {a b g : ℕ} (h : a + g = b) : a ≤ b := by omega
 
@@ -80,7 +81,7 @@ private theorem cross_pow {a b c d : ℕ} (h : a*d ≤ b*c) (k : ℕ) :
     a^k * d^k ≤ b^k * c^k := by
   induction k with
   | zero => simp
-  | succ k ih => simpa only [pow_succ] using cross_mul ih h
+  | succ k ih => simpa only [Nat.pow_succ] using cross_mul ih h
 
 def anchorNum (v : ℕ) (a : ℕ → ℕ → Bool) (anchors xs : List ℕ) : ℕ :=
   (anchors.map (fun q => firstAt v (a q) xs + 1)).prod
@@ -149,10 +150,7 @@ private theorem strict_transfer {A B n₀ d₀ n₁ d₁ : ℕ}
       (A*n₁)*d₀ ≤ (A*n₀)*d₁ := step₁
       _ < (B*d₀)*d₁ := Nat.mul_lt_mul_of_pos_right h hd
       _ = (B*d₁)*d₀ := by ac_rfl
-  by_contra hn
-  have back : B*d₁ ≤ A*n₁ := by omega
-  have contra := Nat.mul_le_mul_right d₀ back
-  omega
+  exact Nat.lt_of_mul_lt_mul_right step₂
 
 theorem strict_filter (A B v cap : ℕ) (anchors : List ℕ) (a : ℕ → ℕ → Bool)
     (three two keep : ℕ → Bool) (xs : List ℕ) (hv : 5 ≤ v) (hx : ∀ p ∈ xs, 5 ≤ p)
