@@ -13,7 +13,11 @@ on:
       - 'research/math-fleet/workers/w402/lean/RowCertificate.lean'
       - 'research/math-fleet/workers/w402/lean/RootBall.lean'
       - 'research/math-fleet/workers/w402/lean/PackedRows.lean'
-      - 'research/math-fleet/workers/w402/lean/PackedTen.lean'
+      - 'research/math-fleet/workers/w402/lean/FastEdges.lean'
+      - 'research/math-fleet/workers/w402/lean/ConnectedReduction.lean'
+      - 'research/math-fleet/workers/w402/lean/BoundaryReduction.lean'
+      - 'research/math-fleet/workers/w402/lean/Geodesic.lean'
+      - 'research/math-fleet/workers/w402/lean/DistanceBound.lean'
 permissions:
   contents: read
 jobs:
@@ -45,7 +49,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall PackedRows PackedTen)
+          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -62,7 +66,9 @@ jobs:
           import RootAndDefects
           import CycleWitness
           import RootBall
-          import PackedTen
+          import FastEdges
+          import BoundaryReduction
+          import DistanceBound
           #print axioms W402.mark_two
           #print axioms W402.missing_neighbor
           #print axioms W402.grow_one
@@ -79,6 +85,12 @@ jobs:
           #print axioms W402.child_pair
           #print axioms W402.disjoint_children
           #print axioms W402.no_adjacent_siblings
-          #print axioms W402.Packed10.complete
+          #print axioms W402.bitAdj_edges
+          #print axioms W402.augmented_edges
+          #print axioms W402.connected_reduction
+          #print axioms W402.one_boundary_reduction
+          #print axioms W402.outside_positions
+          #print axioms W402.order_of_marked_distance
+          #print axioms W402.distance_at_most_thirteen
           LEAN
           lake env lean -j1 AuditW402.lean
