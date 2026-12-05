@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## December 5, 20:29 UTC — bounded negative cycles above half
+
+For every fixed excess ε, a positive fraction of coordinate faces of dimension ceil(4/ε²) contains a retained cycle of negative sign under the fully frustrated cube signing. Its length is O(ε^{-5/2}). Greedy deletion packs at least ε times the number of host edges divided by twice that length bound. The proof uses the signed double cover and applies to arbitrary cube subgraphs. The exact replay checked 49,218 lifted edges and found ten edge-disjoint negative hexagons in the acyclic 113-edge Q6 witness. [Proof](short_negative_cycles.md) · [Exact replay](short_negative_cycles.json)
+
 ## December 5, 20:00 UTC — antipodal geodesics
 
 A graph with edge density p forces mean surviving geodesic fraction at least p^k in the limit on uniformly sampled rooted k-faces. The maximum fraction for a fixed antipodal pair is submultiplicative. Its exponential rate lies between 1/2 and (2380/40320)^(1/8). For a sublinear number of coordinate classes with square-free permutation-invariant edges, a weighted shadow and the Chebyshev distance inequality give sharp exponential rate at most 1/2. The general upper rate remains open. The independent finite replay checked 116,204 shadow inequalities and 8,738 density inequalities through the three-cube. [Proof](antipodal_geodesics.md) · [Replay](antipodal_geodesics.js) · [Exact counts](antipodal_geodesics.json)
