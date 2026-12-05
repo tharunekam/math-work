@@ -1,7 +1,7 @@
 """Replay the same-order center-lag test on literal physical Rule 30 rows."""
 from functools import lru_cache
 
-from check_common_horizon import physical_rows
+from check_common_horizon import physical_rows, white_parity
 
 
 def replay(last_age, longest_lag):
@@ -46,5 +46,22 @@ def replay(last_age, longest_lag):
     return counts
 
 
+def fixed_anchors(largest_exponent):
+    horizon = 2 << largest_exponent
+    rows = physical_rows(horizon)
+    reports = 0
+    for exponent in range(1, largest_exponent + 1):
+        length = 1 << exponent
+        for offset in range(1, length + 1):
+            start = length - offset
+            first = white_parity(rows, horizon, -offset - 2, start, length)
+            second = white_parity(rows, horizon, -offset, start + 1, length)
+            age = 2 * length - offset
+            assert first ^ second == (rows[age] >> horizon) & 1
+            reports += 1
+    return reports
+
+
 if __name__ == "__main__":
     print(replay(512, 256))
+    print(f"{fixed_anchors(10)} fixed-anchor predecessor reports passed")

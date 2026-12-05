@@ -13,3 +13,9 @@ For positive h the report is also the XOR of two adjacent erasure observations, 
 The independent program `check_west_edge_readout.py` reads every physical bit on each queried diagonal and repeatedly applies the first Boolean difference. It compares the result to direct center values for 131,584 age-lag combinations. The Lean module states the equivalence for all ages and lags in its hypotheses. Only the pinned kernel job can certify that code.
 
 This uses the elementary Boolean Frobenius identity already present in the W51 Lucas module, and the canonical singleton's left exterior and edge. The computational checks do not establish the universal mismatch.
+
+## Fixed west anchors at dyadic predecessors
+
+Write t=2M−b, where M=2^h, 0<b≤M and h>0. The two moving-left centers in the erasure formula are now the constant spatial anchors −b−2 and −b. Their windows of duration M start at ages M−b and M−b+1. These anchor positions do not depend on h. If b>p, the sample t+p has the same description with b replaced by b−p. Consequently a cofinal disagreement for any one such fixed pair would give arbitrarily late genuine center mismatches of lag p.
+
+This is a sufficient route for a chosen p. Proving that each p has such a fixed b would be stronger than what is known from the general equivalence. When 1≤b≤p, the earlier formula instead locates the correction on the west diagonal p−b. Restricting all the way to fixed anchors without establishing a cofinal disagreement would leave the open step intact.
