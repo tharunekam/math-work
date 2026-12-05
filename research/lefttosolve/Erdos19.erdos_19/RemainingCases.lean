@@ -15,6 +15,7 @@ limitations under the License.
 -/
 import DensityConfigurations
 import AcyclicConfigurations
+import DecoratedConfigurations
 import NonuniformConfigurations
 import VariableRange
 
@@ -40,12 +41,12 @@ def RankRangeCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Prop :=
     (∀ v ∈ C.sharedSet, r ≤ (cliqueSupport C v).card ∧ (cliqueSupport C v).card ≤ R) ∧
     ∀ t, r ≤ t → t ≤ R → admissibleRank n C.sharedSet.card t
 
-/-- A proof outside the two numerical ranges and sparse pair forests suffices for the upstream
+/-- A proof outside the numerical ranges, sparse pair forests and sparse cycle decorations suffices for the upstream
 statement. This theorem assumes that remaining mathematical obligation. -/
 theorem solution_of_remaining
     (finish : ∀ (V : Type) (n : ℕ) (C : Erdos19.EFLConfig V n),
       ¬ DensityCovered C → ¬ RankRangeCovered C → ¬ SparseAcyclicCovered C →
-        C.graph.chromaticNumber = n) :
+        ¬ SparseDecoratedCovered C → C.graph.chromaticNumber = n) :
     type_of% @Erdos19.erdos_19 := by
   classical
   intro V n C
@@ -61,6 +62,8 @@ theorem solution_of_remaining
     exact rankwise_density_chromaticNumber C hr ranks limit
   by_cases forest : SparseAcyclicCovered C
   · exact sparse_acyclic_chromaticNumber C forest
-  exact finish V n C dense bounded forest
+  by_cases decorated : SparseDecoratedCovered C
+  · exact sparse_decorated_chromaticNumber C decorated
+  exact finish V n C dense bounded forest decorated
 
 end Erdos19Packing
