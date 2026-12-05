@@ -84,3 +84,38 @@ At $r=1$ the fractions are $1/18$ and $1/54$. For any valid removal threshold $\
 =\frac83 .
 \]
 This upper bound uses only the six-vertex obstruction and transversal averaging.
+
+## A nine-vertex obstruction gives a quartic upper bound
+
+Let the four light vertices be $0,1,2,3$ and the five heavy vertices be $4,5,6,7,8$. On these labels take the following 45 triples.
+
+```
+012 014 015 017 018 024 025 027 028 034 035 036 047 048 057
+058 067 068 126 134 136 137 138 146 156 167 178 234 236 237
+238 246 256 267 268 278 345 348 356 357 358 468 478 568 578
+```
+
+Of the 126 quartets, 15 have zero edges, one has one edge, 61 have two edges and 49 have three edges. The unique exception is $0123$. Every clean repair must change a triple containing at least two heavy labels. The finite argument fixes the values of all 50 triples containing two or three heavy labels. For each pair of light vertices, list the possible subsets of heavy vertices completing the pair to an edge, subject to cleanliness on every quartet formed by this pair and two heavy labels.
+
+| Light pair | Possible heavy subsets |
+|---|---|
+| 01 | 458, 4578, 4568 |
+| 02 | 458, 457, 4578 |
+| 03 | 46, 456 |
+| 12 | 6 |
+| 13 | 4678, 457 |
+| 23 | 478, 4678, 4578 |
+
+There are $3\cdot3\cdot2\cdot1\cdot2\cdot3=108$ assignments. Checking the quartets with three light vertices eliminates 107 of them. For the surviving assignment the four light triples $012,013,023,123$ are forced to have indicators $1,0,0,0$, respectively. Thus the fixed boundary has no clean extension. The accompanying `verification/anchored_obstruction.py` also tests all $108\cdot16$ assignments to the remaining four bits directly. It records the same unique completion outside $0123$.
+
+Give each light label $q$ clones and each heavy label $M\ge q\ge1$ clones. The resulting graph is tetrahedron-free and has exactly $q^4$ one-edge quartets. In any clean repair, each transversal changes at least one boundary triple. Each such triple has weight at least $qM^2$. Averaging the weighted edits over transversals proves that at least $qM^2$ edits are necessary, including for repairs that change triples with repeated labels.
+
+Set $r=q/M$. Multiplying all class sizes by a common positive integer gives a limiting bad-quartet fraction $B(r)=24r^4/(5+4r)^4$ and a lower bound $E(r)=6r/(5+4r)^3$ on the limiting edit fraction. For fixed $\eta>0$ and rational $r$ satisfying $E(r)>\eta$, if $\delta(\eta)>B(r)$, sufficiently large multiples would satisfy the registered bad-quartet hypothesis and violate its edit conclusion. Thus $\delta(\eta)\le B(r)$. For $0<r<5/8$ the derivative $E'(r)=6(5-8r)/(5+4r)^4$ is positive. For every sufficiently small $\eta$, approach the unique solution of $E(r)=\eta$ on this interval by rationals from above. Continuity gives
+
+\[
+\limsup_{\eta\downarrow0}\frac{\delta(\eta)}{\eta^4}
+\le \lim_{r\downarrow0}\frac{B(r)}{E(r)^4}
+=\lim_{r\downarrow0}\frac{(5+4r)^8}{54}=\frac{390625}{54}.
+\]
+
+This is a necessary bound for every valid choice of the registered removal threshold. The finite certificate and the asymptotic derivation are separate from the kernel check of the existence theorem.

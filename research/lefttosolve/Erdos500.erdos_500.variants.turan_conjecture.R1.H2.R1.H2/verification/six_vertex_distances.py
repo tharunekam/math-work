@@ -121,6 +121,33 @@ def main():
                           for mask, w in zip(weight_groups, weights)) for diff in clean_diffs)
         assert optimum == q**3 + q**2 * big
         weighted_checks.append([q, big, optimum])
+
+    # Check the compact Lean certificate for all changes supported on the
+    # exceptional quartet. Each variant names one rejecting quartet.
+    for choice in range(16):
+        changes = [e for i, e in enumerate(toggles) if choice & (1 << i)]
+        graph = witness ^ sum(edge_bit(e) for e in changes)
+        certificate = next(iter(toggles[changes[0]])) if changes else '0235'
+        assert certificate in obstructions(graph)
+
+    # Construct two actual unequal blowups by enumerating vertex triples and
+    # four-sets, independently of the transversal argument and its formula.
+    blowup_checks = []
+    for q, big in [(1, 3), (2, 3)]:
+        labels = [i for i in vertices for _ in range(big if i in heavy else q)]
+        host = range(len(labels))
+        def expand(mask):
+            return {t for t in itertools.combinations(host, 3)
+                    if mask & index.get(tuple(labels[v] for v in t), 0)}
+        base_edges, repaired_edges = expand(witness), expand(repaired)
+        def pattern_counts(edges):
+            return Counter(sum(t in edges for t in itertools.combinations(s, 3))
+                           for s in itertools.combinations(host, 4))
+        host_patterns, repair_patterns = pattern_counts(base_edges), pattern_counts(repaired_edges)
+        cost = len(base_edges ^ repaired_edges)
+        assert host_patterns[1] == q**4 and host_patterns[4] == 0
+        assert repair_patterns[1] == repair_patterns[4] == 0 and cost == q**3 + q**2 * big
+        blowup_checks.append([q, big, len(labels), host_patterns[1], cost])
     # Independently certify the computed distance function: each positive
     # vertex has a neighbor of distance one less, and it is 1-Lipschitz.
     for g in range(total):
@@ -135,7 +162,9 @@ def main():
             'one_bad_four_set_witness':{'edges':named_edges,'unique_bad_quartet':'0235',
                 'single_edit_obstructions':toggles,'optimal_deletions':['234','235'],
                 'minimum_edits_by_direct_comparison':direct_distance,
-                'weighted_minimum_edits_q_M_edits':weighted_checks},
+                'weighted_minimum_edits_q_M_edits':weighted_checks,
+                'rejected_outer_fixed_base_graphs':16,
+                'explicit_blowups_q_M_n_bad_edits':blowup_checks},
             'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     dest=Path(__file__).with_suffix('.json');raw=(json.dumps(report,sort_keys=True,indent=2)+'\n').encode();dest.write_bytes(raw)
     print('graphs',total,'tetra-free',report['tetrahedron_free_count'],'clean',all_hist[0],
