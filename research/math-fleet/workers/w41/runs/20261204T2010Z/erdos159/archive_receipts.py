@@ -87,3 +87,39 @@ for item in request["runs"]:
     out = {name:blob(source) for name,source in [("original-artifact.zip",raw),
            ("receipt.json",data["receipt.json"]),("origin.json",(json.dumps(origin,indent=2,sort_keys=True)+"\n").encode())]}
     print("W41_ARCHIVE_RESULT " + json.dumps({"run_id":run_id,"blobs":out,"origin":origin},separators=(",",":")))
+
+    # Preserve a verified artifact on the worker branch. A parent may advance
+    # that branch while this job is running. A non-fast-forward race must leave
+    # all the parent's edits intact.
+    branch = "research/math-fleet/w41"
+    packet = path.as_posix()
+    request_path = packet + "/archive-request.json"
+    request_bytes = (path / "archive-request.json").read_bytes()
+    request_blob = hashlib.sha1(b"blob " + str(len(request_bytes)).encode() + b"\0" + request_bytes).hexdigest()
+    archive_dir = f"{packet}/verification/attempt-{run['run_number']}"
+    for retry in range(4):
+        tip = json.loads(api("git/ref/heads/" + branch))["object"]["sha"]
+        if json.loads(api(f"contents/{request_path}?ref={tip}"))["sha"] != request_blob:
+            raise RuntimeError("A newer archive request owns the worker checkpoint.")
+        expected_tree = json.loads(api("git/commits/" + tip))["tree"]["sha"]
+        entries = [{"path":archive_dir+"/"+name,"type":"blob","mode":"100644","sha":sha}
+                   for name,sha in out.items()]
+        new_tree = json.loads(api("git/trees", {"base_tree":expected_tree, "tree":entries}))["sha"]
+        if new_tree == expected_tree:
+            print("Archival paths already match at", tip)
+            break
+        result_kind = "passed" if run["conclusion"] == "success" else "failed"
+        commit = json.loads(api("git/commits", {
+            "message":f"Erdős 159: preserve {result_kind} checker run {run_id} with original evidence; 1 root sorry",
+            "tree":new_tree, "parents":[tip]}))["sha"]
+        target = "repos/" + repo + "/git/refs/heads/" + branch
+        update = subprocess.run(["gh","api","--method","PATCH",target,"--input","-"],
+                                input=json.dumps({"sha":commit,"force":False}).encode(),
+                                stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        if update.returncode == 0:
+            print("Archived original evidence at", commit)
+            break
+        if json.loads(api("git/ref/heads/" + branch))["object"]["sha"] == tip:
+            raise RuntimeError("The worker branch rejected the archive write.")
+    else:
+        raise RuntimeError("Worker branch advanced during all four fast-forward attempts.")
