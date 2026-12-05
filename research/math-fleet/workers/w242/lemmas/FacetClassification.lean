@@ -34,7 +34,8 @@ noncomputable def basisOfHullInterior [FiniteDimensional ℝ E] {n : ℕ}
   have hv : vectorSpan ℝ (range p) = ⊤ := by
     rw [← direction_affineSpan, hs, AffineSubspace.direction_top]
   refine ⟨p, (affineIndependent_iff_finrank_vectorSpan_eq ℝ p (Fintype.card_fin _)).2 ?_, hs⟩
-  simpa [hv] using hdim
+  rw [hv, finrank_top]
+  exact hdim
 
 /-- The hull of an indexed set of vertices. -/
 def vertexHull {ι : Type*} (p : ι → E) (t : Finset ι) : Set E :=
@@ -69,7 +70,8 @@ theorem finrank_vertexHull {ι : Type*} {p : ι → E} (hp : AffineIndependent �
   classical
   unfold vertexHull
   rw [← direction_affineSpan, affineSpan_convexHull, direction_affineSpan]
-  simpa only [Finset.coe_image] using hp.finrank_vectorSpan_image_finset hc
+  rw [← Finset.coe_image]
+  exact hp.finrank_vectorSpan_image_finset hc
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -87,6 +89,7 @@ theorem exposed_vertexHull [FiniteDimensional ℝ E] (b : AffineBasis ι ℝ E)
     simp only [L, _root_.sum_apply]
     apply Finset.sum_congr rfl
     intro i hi
+    rw [LinearMap.coe_toContinuousLinearMap\']
     simpa only [vsub_eq_sub, sub_zero] using (b.coord i).linearMap_vsub x (0 : E)
   have hv (j : ι) : (∑ i ∈ t, b.coord i (b j)) = if j ∈ t then 1 else 0 := by
     simp [AffineBasis.coord_apply]
@@ -126,7 +129,7 @@ theorem inter_vertexHull (b : AffineBasis ι ℝ E) (s t : Finset ι) :
   classical
   let S := Finset.univ.image b
   have hS : (S : Set E) = range b := by simp [S]
-  have hi : AffineIndependent ℝ ((↑) : (S : Set E) → E) := by
+  have hi : AffineIndependent ℝ (fun x : (S : Set E) => x.val) := by
     rw [hS]
     exact b.ind.range
   have hs : s.image b ⊆ S := Finset.image_subset_image (Finset.subset_univ s)
@@ -144,7 +147,7 @@ theorem face_vertices_card (b : AffineBasis ι ℝ E) (F : Set E) {k : ℕ}
     by_contra h
     have he := Finset.not_nonempty_iff_eq_empty.mp h
     rw [hFt, he] at hne
-    simpa [vertexHull] using hne
+    simpa only [vertexHull, Finset.coe_empty, Set.image_empty, convexHull_empty, Set.not_nonempty_empty] using hne
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (Finset.card_pos.mpr ht))
   have hdim := finrank_vertexHull b.ind (show t.card = m + 1 from hm)
   rw [← hFt, hd] at hdim
