@@ -21,8 +21,8 @@ theorem smallest_away_from_bottom
     (unique : ∀ {i j t u}, Cell active x y w h t i j → Cell active x y w h u i j → t = u)
     (larger : ∀ t, active t → t ≠ k → w k < w t ∧ h k < h t) :
     0 < y k := by
-  by_contra not_pos
-  have bottom : y k = 0 := by omega
+  apply Nat.pos_of_ne_zero
+  intro bottom
   have inside := fits k member
   obtain ⟨t, top⟩ := covers (x k) (by omega) (h k) taller_board
   have distinct : t ≠ k := by
@@ -33,7 +33,8 @@ theorem smallest_away_from_bottom
   obtain ⟨wide, _⟩ := larger t top.mem distinct
   have starts : y t = h k := by
     have below := top.below
-    by_contra off
+    apply Decidable.byContradiction
+    intro off
     have common₁ : Cell active x y w h t (x k) (h k - 1) :=
       ⟨top.mem, top.left, top.right, by omega, by have := top.above; omega⟩
     have common₂ : Cell active x y w h k (x k) (h k - 1) :=
