@@ -134,4 +134,76 @@ theorem inter_vertexHull (b : AffineBasis ι ℝ E) (s t : Finset ι) :
   simpa only [vertexHull, Finset.coe_inter, Finset.coe_image, Set.image_inter b.injective]
     using (hi.convexHull_inter hs ht).symm
 
+/-- Nonempty exposed faces of dimension k are spanned by exactly k+1 basis vertices. -/
+theorem face_vertices_card (b : AffineBasis ι ℝ E) (F : Set E) {k : ℕ}
+    (hF : IsExposed ℝ (convexHull ℝ (range b)) F) (hne : F.Nonempty)
+    (hd : Module.finrank ℝ (vectorSpan ℝ F) = k) :
+    ∃ t : Finset ι, t.card = k + 1 ∧ F = vertexHull b t := by
+  obtain ⟨t, hFt, _⟩ := exposed_eq_vertexHull b F hF
+  have ht : t.Nonempty := by
+    by_contra h
+    have he := Finset.not_nonempty_iff_eq_empty.mp h
+    rw [hFt, he] at hne
+    simpa [vertexHull] using hne
+  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (Finset.card_pos.mpr ht))
+  have hdim := finrank_vertexHull b.ind (show t.card = m + 1 from hm)
+  rw [← hFt, hd] at hdim
+  exact ⟨t, hdim.symm ▸ hm, hFt⟩
+
+/-- The facet opposite a given vertex. -/
+def tetraFacet (b : AffineBasis (Fin 4) ℝ E) (i : Fin 4) : Set E :=
+  vertexHull b (Finset.univ.erase i)
+
+private lemma three_vertices (i : Fin 4) : (Finset.univ.erase i).card = 3 := by
+  rw [Finset.card_erase_of_mem (Finset.mem_univ i)]
+  decide
+
+theorem mem_tetraFacet_vertex [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E)
+    (i j : Fin 4) : b j ∈ tetraFacet b i ↔ j ≠ i := by
+  have hne : (Finset.univ.erase i).Nonempty := Finset.card_pos.mp (by rw [three_vertices]; decide)
+  simpa [tetraFacet] using (exposed_vertexHull b (Finset.univ.erase i) hne).2 j
+
+theorem tetraFacet_injective [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E) :
+    Function.Injective (tetraFacet b) := by
+  intro i j hij
+  by_contra h
+  have hm := (mem_tetraFacet_vertex b j i).2 h
+  rw [← hij] at hm
+  exact (mem_tetraFacet_vertex b i i).1 hm rfl
+
+private lemma indexed_hull_nonempty (p : ι → E) {t : Finset ι} (ht : t.Nonempty) :
+    (vertexHull p t).Nonempty := by
+  obtain ⟨i, hi⟩ := ht
+  exact ⟨p i, subset_convexHull ℝ _ ⟨i, hi, rfl⟩⟩
+
+/-- These predicates are definitionally the face conditions in the registered problem. -/
+def faceFamily (P : Set E) (k : ℕ) : Set (Set E) :=
+  {F | IsExposed ℝ P F ∧ F.Nonempty ∧ Module.finrank ℝ (vectorSpan ℝ F) = k}
+
+theorem tetraFacet_mem [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E) (i : Fin 4) :
+    tetraFacet b i ∈ faceFamily (convexHull ℝ (range b)) 2 := by
+  have hne : (Finset.univ.erase i).Nonempty := Finset.card_pos.mp (by rw [three_vertices]; decide)
+  exact ⟨(exposed_vertexHull b _ hne).1, indexed_hull_nonempty b hne,
+    finrank_vertexHull b.ind (three_vertices i)⟩
+
+theorem eq_tetraFacet_of_mem (b : AffineBasis (Fin 4) ℝ E) {F : Set E}
+    (hF : F ∈ faceFamily (convexHull ℝ (range b)) 2) : ∃ i, tetraFacet b i = F := by
+  obtain ⟨t, ht, hFt⟩ := face_vertices_card b F hF.1 hF.2.1 hF.2.2
+  have hco : tᶜ.card = 1 := by rw [Finset.card_compl, ht]; decide
+  obtain ⟨i, hi⟩ := Finset.card_eq_one.mp hco
+  have ht' : t = Finset.univ.erase i := by
+    calc
+      t = tᶜᶜ := (compl_compl t).symm
+      _ = ({i} : Finset (Fin 4))ᶜ := by rw [hi]
+      _ = Finset.univ.erase i := by ext j; simp
+  exact ⟨i, by simpa [tetraFacet, ht'] using hFt.symm⟩
+
+/-- Enumerate all exposed facets by the omitted vertex. -/
+noncomputable def tetraFacetEquiv [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E) :
+    Fin 4 ≃ faceFamily (convexHull ℝ (range b)) 2 :=
+  Equiv.ofBijective (fun i => ⟨tetraFacet b i, tetraFacet_mem b i⟩)
+    ⟨fun _ _ h => tetraFacet_injective b (congrArg Subtype.val h), fun F => by
+      obtain ⟨i, hi⟩ := eq_tetraFacet_of_mem b F.property
+      exact ⟨i, Subtype.ext hi⟩⟩
+
 end DurerFleet
