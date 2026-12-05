@@ -41,7 +41,7 @@ theorem first_query (oracle : EdgeOracle) (valid : validEndpoints oracle)
     refine ⟨best.1,?_⟩
     intro s hs
     have len := hs.length_eq
-    obtain ⟨z,hz⟩ := route_of_list s (len ▸ hk)
+    obtain ⟨z,hz⟩ := route_of_list s (by rw [len]; exact hk)
     rw [← hz,pathCost_vertices,pathCost_vertices]
     exact best.2 z (hz.symm ▸ hs)
   · simp [hl]
@@ -55,7 +55,7 @@ theorem recover_first {w : Nat → Nat → ℝ} {U s t : List Nat} {i b : Nat}
 theorem seed_from_previous {U s : List Nat} {b : Nat} (hk : 2 ≤ U.length)
     (live : s.Perm U) (terminal : s.getLast?=some b) :
     ∃ r : Route Nat, r.vertices.Perm U ∧ r.endsAt b := by
-  obtain ⟨r,hr⟩ := route_of_list s (live.length_eq ▸ hk)
+  obtain ⟨r,hr⟩ := route_of_list s (by rw [live.length_eq]; exact hk)
   obtain ⟨_,last⟩ := route_ends r
   rw [hr] at last
   exact ⟨r,hr.symm ▸ live,Or.inr (Option.some.inj (last.symm.trans terminal))⟩
