@@ -1,4 +1,4 @@
-import GramSpecialization
+import GramOddResidues
 import CriticalRankArithmetic
 import IndependentPaletteDeficit
 import PopularCircumcenters
@@ -94,6 +94,16 @@ theorem odd_multiples (A : Finset Plane) (unit : ℝ) (hu : unit ≠ 0)
     push_cast
     exact odd_square _
 
+/-- This also treats two different residues modulo eight, provided all
+popular squared lengths have one odd residue modulo four. -/
+theorem odd_squared_residue (A : Finset Plane) (scale : ℝ) (hs : scale ≠ 0) (u : ℤ)
+    (all : ∀ d∈popular A, ∃ k : ℤ, d^2=scale*((2*u+1+4*k:ℤ):ℝ)) :
+    A.card ≤ 6*(rareDistances A).card+3 := by
+  apply many_of_clique_free A (free_of_local A (popular A) ?_)
+  intro B cover
+  exact GramOddResidues.clique_card_le_three scale hs u B
+    (fun x hx y hy ne => all _ (cover x hx y hy ne))
+
 theorem two_of_odd_multiples (A : Finset Plane) (unit : ℝ) (hu : unit ≠ 0)
     (all : ∀ d∈popular A, ∃ k : ℤ, d=unit*(2*(k:ℝ)+1)) (large : 10 ≤ A.card) :
     2 ≤ (rareDistances A).card := by
@@ -107,3 +117,4 @@ end Erdos132.PopularSpecialization
 #print axioms Erdos132.PopularSpecialization.independent_ratios
 #print axioms Erdos132.PopularSpecialization.odd_multiples
 #print axioms Erdos132.PopularSpecialization.two_of_odd_multiples
+#print axioms Erdos132.PopularSpecialization.odd_squared_residue
