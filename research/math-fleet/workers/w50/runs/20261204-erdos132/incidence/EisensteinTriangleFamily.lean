@@ -1,6 +1,4 @@
-module
-public import EisensteinTernary
-public section
+import EisensteinTernary
 
 namespace Erdos132.EisensteinTriangleFamily
 
