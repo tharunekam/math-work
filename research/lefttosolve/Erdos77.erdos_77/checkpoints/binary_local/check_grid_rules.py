@@ -8,6 +8,7 @@ import re
 import subprocess
 
 MODULES = {
+    "RamseyLabelScale": 4,
     "RamseyGridRules": 5,
     "RamseyCriticalRows": 3,
     "BinaryFibers": 4,
@@ -23,6 +24,7 @@ MODULES = {
     "RamseyCubeFamily": 1,
     "RamseyCriticalDensity": 4,
     "Support": 4,
+    "RamseyGridBinomial": 3,
     "RamseyCriticalNative": 3,
     "RamseySpliceTools": 3,
     "RamseyPivotSplice": 3,
@@ -33,7 +35,9 @@ MODULES = {
     "ErdosGridDensePacking": 4,
     "ErdosGridTilings": 2,
     "ErdosGridEdits": 4,
-    "ErdosGridLabels": 4
+    "ErdosGridLabels": 4,
+    "ErdosGridLabelBudget": 2,
+    "ErdosGridLabelRate": 6
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
