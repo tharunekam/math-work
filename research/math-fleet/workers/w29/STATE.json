@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-05T09:11:07Z",
+  "updated_at": "2026-12-05T09:33:30Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "1bc0eec4c0c6a6f6218e1c68bdb83f166a466446",
@@ -2335,7 +2335,8 @@
         "directory": "research/math-fleet/workers/w29/verification-zero-dimension",
         "target": "ProfiniteDomain.profinite_completion_domain_transfer",
         "standalone_upstream_submission": false,
-        "run": 47500485677
+        "run": 47500485677,
+        "offline_verifier_commit": "3cc9d31cbf2c1dccdb2fc50341406f77258639c1"
       }
     },
     "arithmetic_independent_checks": {
@@ -2475,6 +2476,17 @@
             "propext"
           ],
           "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47498610210/mo-361229.R1.H3.R1.H1.R1.json"
+        },
+        "proofs/mo-361229.R1.H2.R1.H2.lean": {
+          "run": 47496982369,
+          "run_url": "https://github.com/tharunekam/math-work/actions/runs/47496982369",
+          "source_sha256": "d1791bd0faee9e8674248a16dbb472f87ce29d89137e025f235dd5069f44a6d1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.H2.R1.H2.json"
         }
       },
       "stock_checker_run": 47496982369,
@@ -2503,7 +2515,6 @@
       "latest_specialization_research": 47502639857,
       "pending_official_inputs": [
         "proofs/mo-361229.R1.H2.R1.H1.lean",
-        "proofs/mo-361229.R1.H2.R1.H2.lean",
         "proofs/mo-361229.R1.H2.R1.H3.lean",
         "proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H1.lean",
         "proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H2.lean",
@@ -2517,8 +2528,18 @@
         "repair_commit": "0a5803a5b67f2b4b638e4e0353bf0e38fbc25a59",
         "previous_native_diagnostic": 47496561830
       },
-      "branch_content_verifier": "0cee5fb69ccab662eb6733011cff01feb1ce9532"
+      "branch_content_verifier": "0cee5fb69ccab662eb6733011cff01feb1ce9532",
+      "clean_wave_one": {
+        "base": "b85491a4a87db3b1ec887ee5b139155145929306",
+        "head": "d53b317b0fdf92ca9f3a053f9cd57b4094c57be9",
+        "tree": "db06abbfc6c42c8e93020fdd845f133b3c530fe9",
+        "branch": "batch/mo-361229-w29-wave-1-b85491a4a87d",
+        "packet": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/clean-submission/wave-1-b85491a4a87d.json",
+        "packet_commit": "d922999cb5e2d5203ad3dd7c6e5222d814da801f",
+        "git_bundle_sha256": "51f784372c27801ee597e2dacfc340d1152535a50eb2628f1ddeec9fc2e95769",
+        "clean_checker_run": 47503398091
+      }
     }
   },
-  "next_action": "Inspect the unrestricted proof and eight outstanding official leaf checks. All five reductions and reducedness have passing upstream-checker receipts on the exact family. Apply the four batches from fresh upstream main in dependency order after complete verification and deconfliction."
+  "next_action": "Collect the entire unrestricted theorem receipt and the seven outstanding official leaf checks. The root, all four additional reductions, reducedness, and positive-characteristic point estimate have passing current stock receipts. Verify the clean first batch against main, confirm the census result, then file the four dependent batches after verification."
 }
