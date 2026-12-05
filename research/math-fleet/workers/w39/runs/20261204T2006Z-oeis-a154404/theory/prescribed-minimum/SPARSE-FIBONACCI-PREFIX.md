@@ -1,31 +1,43 @@
-# Almost all integers exclude every slowly growing prefix of Fibonacci indices
+# How many integers are an odd prime plus a Catalan number?
 
-Let \(B(X)=\#\{v\le X:v=p+C_t,\ p\text{ an odd prime},\ t\ge1\}\). Then
+Let \(B(X)\) count the positive \(v\le X\) of the form \(p+C_t\) with \(p\) an odd prime and \(t\ge 1\). For large \(X\),
 \[
- B(X)\ll X/\sqrt{\log\log X}.
+ \frac{X}{\log\log X}\ll B(X)\ll
+ X\frac{\log\log\log X}{\log\log X}.
 \]
-Consequently the number of \(n\le X\) admitting a Hou–Zeng representation with \(2\le s\le K\) is \(O(KX/\sqrt{\log\log X})\). In particular, for \(K(X)=o(\sqrt{\log\log X})\), a density-one set of integers has no representation using those Fibonacci indices. The assertion applies also to integers that have representations using larger indices.
+In particular \(B(X)=X/(\log\log X)^{1+o(1)}\). The constants are absolute. These are written estimates. The proof gives no unrepresented integer for the full Hou–Zeng conjecture, in which a Fibonacci value is also available.
 
-The two sides of the problem behave differently. Every fixed Catalan index is the sole represented row in a prescribed finite prefix on a [positive lower-density set](POSITIVE-DENSITY.md). Taking away the density-zero set with small Fibonacci indices preserves positive lower density. Thus for each \(m\le T\) and any \(K(X)=o(\sqrt{\log\log X})\), a positive fraction in every sufficiently high dyadic interval has exactly one witness with \(t\le T\), at \(t=m\), and **every** representation there has \(s>K(X)\).
+## The upper bound
 
-## Uniform counting argument
+Put \(Y=\lceil2+\log X/\log2\rceil\) and \(u=\log Y\). Every admissible \(t\) is at most \(Y\), since consecutive positive Catalans at least double. Write \(A_t=\binom{2t}{t}\). The identity \(2C_t=4A_t-A_{t+1}\) implies that for an odd prime \(q\), \(q\nmid C_t\) requires \(q\nmid A_t\) or \(q\nmid A_{t+1}\). Kummer's carry criterion says that each base-\(q\) digit of an index \(j\) with \(q\nmid A_j\) is at most \((q-1)/2\).
 
-Every admissible Catalan index through \(X\) is at most \(Y=\lceil 2+\log X/\log 2\rceil\), since consecutive positive-index Catalans grow by at least a factor of two. Fix an odd prime \(q\). With \(A_t=\binom{2t}{t}\), the identity \(2C_t=4A_t-A_{t+1}\) implies that \(q\nmid C_t\) requires \(q\nmid A_t\) or \(q\nmid A_{t+1}\). Kummer's carry criterion bounds the number of \(t\le Y\) with this property by
+For \(3\le q\le Y\), let \(k=\lfloor\log(Y+2)/\log q\rfloor\). Partition the indices \(0\le j\le Y+1\) into complete blocks of length \(q^k\) and at most one incomplete block. Each block contributes at most \(((q+1)/2)^k\) indices with no low-digit carry. As \(q^k\le Y+2\), the number of blocks is at most \(2(Y+2)/q^k\). The number of possible \(t\) with \(q\nmid C_t\) is therefore
 \[
- 2q(Y+2)^{\gamma_q}, \qquad
- \gamma_q=\frac{\log((q+1)/2)}{\log q}.
+ \ll Y \big((q+1)/(2q)\big)^k
+ \ll Y\exp(-c u/\log q),\qquad c=\log(3/2).
 \]
-Indeed a no-carry base-\(q\) digit has at most \((q+1)/2\) options and the digit length is at most \(\lceil\log_q(Y+2)\rceil\).
+The implicit constants have no factor of \(q\).
 
-Among multiples \(v\) of \(q\), a row with \(q\mid C_t\) can only use \(p=q\), giving \(O(Y)\) integers. Any other row contributes at most \(\pi(X)\ll X/\log X\) integers. Choose
+Among multiples \(v\) of \(q\), a row with \(q\mid C_t\) can only use \(p=q\), producing at most \(Y\) integers. Every other row requires the unit class \(p\equiv-C_t\bmod q\). The Brun–Titchmarsh inequality gives at most \(O(X/(q\log X))\) such primes uniformly for \(q\le Y\). Choose \(Q=\exp(u/(D\log u))\), for an absolute \(D\) with \(cD>3\). Summing over \(3\le q\le Q\) bounds the represented integers having a small odd prime factor by
 \[
- Q=\exp\!\big(\tfrac14\sqrt{\log Y}\big).
+ \ll QY + X e^{-cu/\log Q}\sum_{q\le Q}q^{-1}
+ \ll QY + X u^{-cD}(1+\log Q).
 \]
-For \(3\le q\le Q\) one has \(1-\gamma_q=\log(2q/(q+1))/\log q\ge\log(3/2)/\log Q\). The number of represented \(v\le X\) divisible by some such \(q\) is at most
-\[
- O\!\left(QY+XQ^2\exp\{-\log(3/2)\log Y/\log Q\}\right)
- =o\big(X/\sqrt{\log Y}\big).
-\]
-The implicit constants here are uniform in the primes. The exponent from \(Q^2\) is \(\sqrt{\log Y}/2\), smaller than \(4\log(3/2)\sqrt{\log Y}\).
+Even the elementary bound on the reciprocal sum suffices. For the rest, let \(W\) be the product of the odd primes up to \(Q\). Complete intervals modulo \(W\) bound their count by \(X\varphi(W)/W+W\). The finite Euler product includes the harmonic sum to \(Q\), giving \(\varphi(W)/W\ll 1/\log Q\). Since \(\log W\le Q\log Q=o(\log X)\), the total is \(O(X\log u/u)\). The proof also applies to any translate when counting distinct targets.
 
-It remains to count positive integers \(v\le X\) with no such prime factor. Put \(W=\prod_{3\le q\le Q}q\) over the odd primes. An exact count by complete residue intervals gives at most \(X\varphi(W)/W+W\). The harmonic sum up to \(Q\) and the elementary Euler product bound give \(\varphi(W)/W\ll1/\log Q\). Also \(\log W\le Q\log Q=o(\log X)\). This proves the asserted bound for \(B(X)\). Finally, for each \(s\), translating by \(F_s\) gives at most \(B(X)\) representations counted as distinct target integers. Summing this bound over \(s\le K\) proves the claims. This is a written argument outside Lean.
+## The lower bound
+
+Take \(1\le t\le L=\lfloor\log X/(4\log4)\rfloor\). Then \(C_t\le4^t\le X^{1/4}\), the shifts are distinct, and \(L\asymp\log X\). Count odd primes \(X/2\le p\le 3X/4\). Every \(p+C_t\) belongs to \([X/2,X]\) for sufficiently large \(X\). If \(r(v)\) counts these representations, the ordinary prime number theorem yields \(\sum_v r(v)\gg L X/\log X\gg X\).
+
+For two distinct rows \(t,j\), put \(d=C_t-C_j\). Equal targets require \(p\) and \(p+d\) both prime. Odd \(d\) gives no contribution here. For nonzero even \(|d|\le X^{1/4}\) the two-prime upper-bound sieve gives at most
+\[
+ \frac{CX}{(\log X)^2}\prod_{\substack{q>2\\q\mid d}}\left(1+\frac{1}{q-2}\right)
+ \ll \frac{X\log\log X}{(\log X)^2},
+\]
+with an absolute constant. For the final inequality, each local factor equals \((1-1/q)^{-1}(1+1/(q(q-2)))\). The second factors have bounded total product. The first factors at primes \(q\le\log X\) contribute \(O(\log\log X)\) by Mertens' product theorem. For \(q>\log X\) there are at most \(\log|d|/\log\log X\) factors, hence their product remains bounded. The uniform two-prime sieve used here follows from [Montgomery–Vaughan, Corollary 1](https://doi.org/10.1112/S0025579300004708) by deleting the two forbidden residues away from \(2d\), as in the [finite-prefix argument](EVERY-CATALAN-INDEX.md). The same paper's Theorem 2 supplies Brun–Titchmarsh above.
+
+The diagonal contributes \(O(X)\). Thus \(\sum_v r(v)^2\ll X+L^2 X\log\log X/(\log X)^2\ll X\log\log X\). Cauchy–Schwarz gives at least \(cX/\log\log X\) distinct represented integers in the dyadic interval itself.
+
+## Consequence for the original three-term equation
+
+At most \(K B(X)\) integers \(n\le X\) have any registered witness with Fibonacci index \(s\le K\), since each \(F_s\) translates the counted set. For \(K(X)=o(\log\log X/\log\log\log X)\) this exceptional set has density zero. Therefore, for each fixed \(1\le m\le T\), a positive proportion of every sufficiently high dyadic interval has exactly one witness with Catalan index at most \(T\), that witness uses index \(m\), and **all** witnesses use Fibonacci indices exceeding \(K(X)\). This follows by removing the exceptional set from the [positive-density theorem](POSITIVE-DENSITY.md).

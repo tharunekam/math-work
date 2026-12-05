@@ -14,7 +14,7 @@ Over the complex numbers the roots are \(c\pm2/\sqrt5\) and \(c\pm2i/\sqrt5\). D
 
 ## 2. Controlling the weights for prime pairs
 
-Write \(P(q)\) for the period of the pair \((F_s,F_{s+1})\bmod q\). A residue \(F_s=b\bmod q\) occurs at most four times per period. Indeed \(y=F_{s+1}\) satisfies \(y^2-by-b^2=(-1)^s\) by Cassini's identity, with at most two roots per parity, and each pair determines its unique state in the period. The sign on the right has no effect on the count.
+Write \(P(q)\) for the least positive period of the pair \((F_s,F_{s+1})\bmod q\). A residue \(F_s=b\bmod q\) occurs at most four times per period. Indeed \(y=F_{s+1}\) satisfies \(y^2-by-b^2=(-1)^s\) by Cassini's identity, with at most two roots per parity, and each pair determines its unique state in the period. The sign on the right has no effect on the count.
 
 For each \(c\in S\), define the nonzero integer \(d_c(s)=h-F_s-c\), and
 \[

@@ -305,3 +305,6 @@ An elementary digit count and prime-factor sieve give # {v≤X:v=p+C_t} ≪ X/�
 
 
 Submit two exact finite-field arguments to the ordinary pinned Lean compiler. Audit full-period fibers, forbidden quadratic translates, and the simultaneous shift-image bound at a split prime. Each module reports independently. The universal representation conjecture remains open. The first 6,286-bit ECPP curve conditional implication passed 31 kernel commands in run 47456988317.
+
+
+An interval second-moment argument gives at least cX/loglog X prime-plus-Catalan targets per large dyadic interval. Uniform no-carry block counts plus Brun–Titchmarsh give at most CX logloglog X/loglog X across [1,X]. The two bounds determine the exponent of loglog X. Together with the finite-prefix density theorem this strengthens the growing lower bound on every Fibonacci index of a positive-density set. Written result, original theorem still open.

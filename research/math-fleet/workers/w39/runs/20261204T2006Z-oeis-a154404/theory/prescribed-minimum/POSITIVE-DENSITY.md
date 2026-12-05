@@ -16,7 +16,7 @@ Put \(\delta=(1-\alpha/2)/(1-\alpha)-1>0\). Choose an integer \(k\ge2\) so large
 \[
  B_M=\big(M/\varphi(M)\big)^b\sigma_M<\eta,\qquad (R-h_0,M)=1.
 \]
-While \(B_M\ge\eta\), process sufficiently large primes \(q\) in increasing order with \(P(q)>(\log q)^{b+2}\), where \(P(q)\) is the Fibonacci-pair period. As in the preceding proof, their reciprocal sum diverges. The surviving mass satisfies \(\sigma_M\gg\eta/(\log q)^b\) by Mertens' bound. The unconditional mass with \(F_s+c\equiv h_0\bmod q\) is at most \(4T/P(q)\) by Cassini. Thus the forbidden target residue \(h_0\) carries at most \(\alpha/2\) of the normalized surviving mass once \(q\) is sufficiently large, uniformly in all earlier choices. Among the available residues choose one with normalized surviving mass \(\mu\ge(1+\delta)/q\). On adjoining it to the CRT progression,
+While \(B_M\ge\eta\), process sufficiently large primes \(q\) in increasing order with \(P(q)>(\log q)^{b+2}\), where \(P(q)\) is the least positive Fibonacci-pair period. As in the preceding proof, their reciprocal sum diverges. The surviving mass satisfies \(\sigma_M\gg\eta/(\log q)^b\) by Mertens' bound. The unconditional mass with \(F_s+c\equiv h_0\bmod q\) is at most \(4T/P(q)\) by Cassini. Thus the forbidden target residue \(h_0\) carries at most \(\alpha/2\) of the normalized surviving mass once \(q\) is sufficiently large, uniformly in all earlier choices. Among the available residues choose one with normalized surviving mass \(\mu\ge(1+\delta)/q\). On adjoining it to the CRT progression,
 \[
  B_{Mq}/B_M=(1-1/q)^{-b}(1-\mu)
  \le 1-(1+\delta-b)/(2q)
