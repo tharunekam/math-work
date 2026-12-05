@@ -11,6 +11,9 @@ on:
       - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-one-long-first-spheres.cjs'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-near-sharp-spectrum.cjs'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-half-word-moment.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/QuadraticCut.lean'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-systolic-defect-ranks.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-odd-girth-gap.cjs'
       - '.github/workflows/w248-rational-first-spheres.yml'
 permissions:
   contents: read
@@ -31,8 +34,8 @@ jobs:
           set -euo pipefail
           src=research/math-fleet/workers/w248/structure/congruence-counting
           mkdir -p receipt/src receipt/objects
-          cp "$src/RationalTargetTrace.lean" "$src/HalfWordMoment.lean" receipt/src/
-          for test in verify-compact-rational-targets verify-extremal-first-spheres verify-one-short-first-spheres verify-one-long-first-spheres verify-near-sharp-spectrum verify-half-word-moment; do
+          cp "$src/RationalTargetTrace.lean" "$src/HalfWordMoment.lean" "$src/QuadraticCut.lean" receipt/src/
+          for test in verify-compact-rational-targets verify-extremal-first-spheres verify-one-short-first-spheres verify-one-long-first-spheres verify-near-sharp-spectrum verify-half-word-moment verify-systolic-defect-ranks verify-odd-girth-gap; do
             node "$src/$test.cjs" | tee "receipt/$test.log"
           done
           curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
@@ -46,7 +49,7 @@ jobs:
           lean --version | tee receipt/lean-version.txt
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
           sha256sum receipt/src/*.lean > receipt/sources.sha256
-          for mod in RationalTargetTrace HalfWordMoment; do
+          for mod in RationalTargetTrace HalfWordMoment QuadraticCut; do
             lean -j1 -R receipt/src -o "receipt/objects/$mod.olean" "receipt/src/$mod.lean" 2>&1 | tee "receipt/$mod.log"
             test -s "receipt/objects/$mod.olean"
             grep -E 'depends on axioms|does not depend on any axioms' "receipt/$mod.log"
