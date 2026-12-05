@@ -1,0 +1,57 @@
+name: Verify exact mixed Fibonacci fibre and catalogue capacity bounds
+on:
+  push:
+    branches: [verification/w47-k35-structural]
+    paths: ['.github/workflows/w47-mixed-fibre-cap.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Fetch immutable proof sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p packet results
+          while read -r name blob; do
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/tharunekam/math-work/git/blobs/$blob" |
+              jq -er .content | base64 -d > "packet/$name.lean"
+            test "$(git hash-object "packet/$name.lean")" = "$blob"
+            printf '%s %s\n' "$blob" "$name.lean" >> results/source-git-blobs
+          done <<'BLOBS'
+          FibreCap fd0d42dce5335d343dd351810db500ab8bedf851
+          MixedElevenThirteen 43964364c6a6e15b74e1893f29e530f6efdfa9e4
+          BLOBS
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean-version
+      - name: Check the catalogue dual and mixed-grid integer inequalities
+        run: |
+          set -euo pipefail
+          cd packet
+          export LEAN_PATH="$PWD"
+          for name in FibreCap MixedElevenThirteen; do
+            printf 'lean -j1 --root=. -o %s.olean %s.lean\n' "$name" "$name" | tee -a ../results/commands
+            lean -j1 --root=. -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log"
+            if grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then exit 1; fi
+          done
+          echo 0 > ../results/check.exit
+      - name: Archive compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-mixed-fibre-cap
+          path: results/
