@@ -31,7 +31,7 @@ theorem weighted_incidence (d : Finset I) (labels : Finset L) (support : L → F
       have hc := Finset.card_filter_powersetCard_subset (support e) d k hsub (by omega)
       rw [hcard] at hc
       rw [← Finset.sum_filter (s := d.powersetCard k) (fun s => support e ⊆ s)
-          (fun _ => weight e), Finset.sum_const, nsmul_eq_mul, hc]
+          (fun _ => weight e), Finset.sum_const, Nat.nsmul_eq_mul, hc]
     have hsum : (∑ s ∈ d.powersetCard k, selected labels support weight s) =
         (d.card - m).choose (k - m) * ∑ e ∈ labels, weight e := by
       calc
@@ -80,12 +80,12 @@ theorem pair_incidence (d : Finset I) (labels : Finset L) (u v : L → I)
   have hs (e : L) (he : e ∈ labels) :
       ({u e, v e} : Finset I) ⊆ d ∧ ({u e, v e} : Finset I).card = 2 := by
     obtain ⟨hu, hv, huv⟩ := h e he
-    exact ⟨by simp [hu, hv], Finset.card_pair huv⟩
+    exact ⟨Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv), Finset.card_pair huv⟩
   have hpair : d.card.choose 2 *
       (∑ s ∈ d.powersetCard k, ∑ e ∈ labels,
         if u e ∈ s ∧ v e ∈ s then weight e else 0) =
       d.card.choose k * k.choose 2 * ∑ e ∈ labels, weight e := by
-    simpa [selected] using
+    simpa only [selected, Finset.insert_subset_iff, Finset.singleton_subset_iff] using
       (weighted_incidence d labels (fun e => {u e, v e}) weight 2 k hs)
   rw [two_choose d.card, two_choose k]
   nlinarith only [hpair]
@@ -116,7 +116,7 @@ theorem averaged_budget (d : Finset I) (labels : Finset L) (u v : L → I)
       d.card.choose k * cost + ∑ s ∈ family, pairSum s := by
     calc
       _ ≤ ∑ s ∈ family, (cost + pairSum s) := Finset.sum_le_sum localBudget
-      _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hf]
+      _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_const, Nat.nsmul_eq_mul, hf]
   refine Nat.le_of_mul_le_mul_left (c := d.card.choose k) ?_ (Nat.choose_pos hk)
   calc
     _ = (d.card - 1) * (d.card * ∑ s ∈ family, vertexSum s) := by rw [hv]; ring
