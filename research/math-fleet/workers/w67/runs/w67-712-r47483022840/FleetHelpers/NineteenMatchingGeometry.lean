@@ -19,7 +19,7 @@ def containsThird (old : Nat) (e : Pair) (w : Nat) : Bool :=
   else old.testBit (tripleIndex e.1 e.2 w)
 
 def heavy (old : Nat) (e : Pair) : Bool :=
-  decide (11 ≤ ((List.range 18).filter (containsThird old e)).length)
+  decide (e.1 < e.2 ∧ e.2 < 18) && decide (11 ≤ ((List.range 18).filter (containsThird old e)).length)
 
 def pairs : List Pair :=
   (List.range 18).flatMap fun i =>

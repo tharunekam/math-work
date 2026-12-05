@@ -1,0 +1,81 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "HeavyMatchings": {
+      "source_blob": "c910dcab9608e578bad5420d6e7cc44ab16eb64a",
+      "source_sha256": "c68b353aaad1ef17427502864b5eb0253b2cb0f9a820c9a4fb6ec3809a84d2da",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/HeavyMatchings.olean",
+        "FleetHelpers/HeavyMatchings.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.HeavyMatchings.matched_absent' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":84},\"fileName\":\"FleetHelpers/HeavyMatchings.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":84},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'FleetHelpers.HeavyMatchings.exclude_ninety' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":85},\"fileName\":\"FleetHelpers/HeavyMatchings.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":85},\"severity\":\"information\"}\n",
+      "wall_s": 3.551,
+      "user_cpu_s": 0.660783,
+      "system_cpu_s": 0.134298,
+      "peak_rss_kib": 783428,
+      "olean_sha256": "7a1889d49ca1b969fce0cb84a8319851cf105bd94ad21454933d3cde92b4036f"
+    },
+    "NineteenMatchingGeometry": {
+      "source_blob": "ee1feae60498b37edde50961214d2af39884ffc5",
+      "source_sha256": "1a36f2929861cf96c9a3f568c98794761ffcaa864eb9c970aed332357f2074ed",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/NineteenMatchingGeometry.olean",
+        "FleetHelpers/NineteenMatchingGeometry.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 1.763,
+      "user_cpu_s": 0.369658,
+      "system_cpu_s": 0.127719,
+      "peak_rss_kib": 779952,
+      "olean_sha256": "97b68297cc9b7ff92f24d6497877b89f3723d2d78944119bbb3318607461d8d9"
+    },
+    "NineteenSeed00": {
+      "source_blob": "098ca93646840dd9b2780b08ec530d81a85d4152",
+      "source_sha256": "d6e14bc82586a783d550593b2f02cab0ec0ddbfb7a08e5027a1661d83b58f456",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/NineteenSeed00.olean",
+        "FleetHelpers/NineteenSeed00.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.NineteenSeed00.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":40},\"fileName\":\"FleetHelpers/NineteenSeed00.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":40},\"severity\":\"information\"}\n",
+      "wall_s": 7.44,
+      "user_cpu_s": 2.118151,
+      "system_cpu_s": 0.187578,
+      "peak_rss_kib": 922444,
+      "olean_sha256": "839f8605dba2fc70c5b53c4b4dbd3325d1ba0d2cd8d7eeeacd82a45d863d5098"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-NineteenSeed00.lean"
+    ],
+    "source": "import FleetHelpers.HeavyMatchings\nimport FleetHelpers.NineteenMatchingGeometry\nimport FleetHelpers.NineteenSeed00\n#print axioms FleetHelpers.HeavyMatchings.sum_cuts\n#print axioms FleetHelpers.HeavyMatchings.matched_absent\n#print axioms FleetHelpers.HeavyMatchings.exclude_ninety\n#print axioms FleetHelpers.NineteenMatchingGeometry.legalMatching_sound\n#print axioms FleetHelpers.NineteenMatchingGeometry.exclude\n#print axioms FleetHelpers.NineteenSeed00.valid0\n#print axioms FleetHelpers.NineteenSeed00.valid1\n#print axioms FleetHelpers.NineteenSeed00.valid2\n#print axioms FleetHelpers.NineteenSeed00.valid3\n#print axioms FleetHelpers.NineteenSeed00.valid4\n#print axioms FleetHelpers.NineteenSeed00.valid5\n#print axioms FleetHelpers.NineteenSeed00.valid6\n#print axioms FleetHelpers.NineteenSeed00.valid7\n#print axioms FleetHelpers.NineteenSeed00.smaller\n#print axioms FleetHelpers.NineteenSeed00.blocks\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.HeavyMatchings.sum_cuts' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.HeavyMatchings.matched_absent' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.HeavyMatchings.exclude_ninety' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.NineteenMatchingGeometry.legalMatching_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenMatchingGeometry.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.valid0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.valid1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.valid2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.valid3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.valid4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.valid6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.valid7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NineteenSeed00.smaller' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.NineteenSeed00.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
