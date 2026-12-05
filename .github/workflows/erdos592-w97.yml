@@ -1,0 +1,100 @@
+name: Erdős 592 subdivision verification
+
+on:
+  push:
+    branches: [research/math-fleet/w97]
+    paths:
+      - .github/workflows/erdos592-w97.yml
+      - research/lefttosolve/Erdos592.erdos_592/w97/W97SmallPrefix.lean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos592-w97-subdivision-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w97'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      RUN_DIR: research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592
+      INSTALLER: cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+    steps:
+      - name: Check out the candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos592.erdos_592/w97
+      - name: Check out the worker proof inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7303d82acc75f331a6d3dc1cbd799ba312f70c2f
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+            /research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592/lean/
+            /research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592/finite-model/*.lean
+            /research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592/drafts/*.lean
+            /research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592/remote-check/
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean toolchain and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bootstrap
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C evidence rev-parse HEAD)" = 7303d82acc75f331a6d3dc1cbd799ba312f70c2f
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee bootstrap/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' bootstrap/lean-version.txt
+          (cd formal && lake exe cache get) > bootstrap/mathlib-cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build and audit the requested worker roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/$RUN_DIR"
+          cp candidate/research/lefttosolve/Erdos592.erdos_592/w97/W97SmallPrefix.lean "$packet/drafts/W19SmallPrefix.lean"
+          sha256sum "$packet/drafts/W19SmallPrefix.lean"
+          cat > "$packet/drafts/W19SmallPrefixAudit.lean" <<'LEAN'
+          import W19SmallPrefix
+          #print axioms W97SmallPrefix.prefix_obstruction
+          #print axioms W97SmallPrefix.at_omega_cubed
+          #print axioms W97SmallPrefix.specker_with_induced_subdivision
+          LEAN
+          cat > request.json <<'JSON'
+          {"roots":["W19SmallPrefix","W19SubdivisionStep","W19CountableExtension"],"draft_modules":["W19SmallPrefix","W19CommonTwoHop","W19CommonBlockHits","W19PrivateFans","W19SubdivisionStep","W19CountableExtension"]}
+          JSON
+          python3 -I "$packet/remote-check/check.py" \
+            --run-dir "$packet" --formal "$GITHUB_WORKSPACE/formal" \
+            --out "$GITHUB_WORKSPACE/results" --request "$GITHUB_WORKSPACE/request.json"
+      - name: Retain native compiler outputs and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos592-worker-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/
+            bootstrap/
+          if-no-files-found: warn
+          retention-days: 30
