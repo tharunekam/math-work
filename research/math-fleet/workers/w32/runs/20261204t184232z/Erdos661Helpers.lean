@@ -9,6 +9,15 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Nat.GCD.BigOperators
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.BigOperators.Associated
+import Mathlib.NumberTheory.LSeries.PrimesInAP
+import Mathlib.Analysis.Normed.Group.Tannery
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Tactic
 
 /-!
 # Finite-field constraints for Erdős 661 research
@@ -4995,7 +5004,7 @@ theorem minimalCrossDistances_le_represented_nine (n : ℕ) (hn : 1 ≤ n) :
   push_cast
   nlinarith
 
-/-- Divide the represented numbers into full residue blocks and a final partial block. -/
+/-- Bound the count of represented numbers by grouping their quotients and remainders. -/
 theorem representedNatUpTo_card_le_residue_blocks (X Q : ℕ) (R : Finset ℕ)
     (hR : ∀ t : ℕ, (∃ x y : ℕ, t = x^2+y^2) → t % Q ∈ R) :
     (representedNatUpTo X).card ≤ (X/Q+1)*R.card := by
@@ -5044,5 +5053,340 @@ theorem minimalCrossDistances_isLittleO_linear_of_residue_covers
     _ = (c/10)*((((9*n)/Q+1 : ℕ) : ℝ)*(Q:ℝ)) := by ring
     _ ≤ (c/10)*(10*(n:ℝ)) := mul_le_mul_of_nonneg_left hspan (by positivity)
     _ = c*(n:ℝ) := by ring
+
+end Fleet661
+
+namespace Fleet661
+
+/-- An inert rational prime dividing a sum of two natural squares divides it twice. -/
+theorem prime_sq_dvd_of_dvd_sum_two_squares {t p : ℕ}
+    (hp : p.Prime) (hmod : p % 4 = 3)
+    (ht : ∃ x y : ℕ, t = x ^ 2 + y ^ 2) (h : p ∣ t) :
+    p ^ 2 ∣ t := by
+  rcases eq_or_ne t 0 with rfl | ht0
+  · exact dvd_zero _
+  letI : Fact p.Prime := ⟨hp⟩
+  have hmem : p ∈ t.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, h, ht0⟩
+  obtain ⟨k, hk⟩ := Nat.eq_sq_add_sq_iff.mp ht p hmem hmod
+  have hpos : 1 ≤ padicValNat p t := one_le_padicValNat_of_dvd ht0 h
+  apply (padicValNat_dvd_iff_le (p := p) ht0).2
+  omega
+
+
+def squareResidueLocalMask (p : ℕ) : Finset ℕ :=
+  insert 0 ((Finset.range (p ^ 2)).filter (fun r => (p ^ 2).Coprime r))
+
+theorem squareResidueLocalMask_card_le {p : ℕ} (hp : p.Prime) :
+    (squareResidueLocalMask p).card ≤ p ^ 2 - p + 1 := by
+  unfold squareResidueLocalMask
+  refine (Finset.card_insert_le _ _).trans ?_
+  rw [← Nat.totient_eq_card_coprime, Nat.totient_prime_pow_succ hp 1, pow_one,
+    Nat.mul_sub_left_distrib, mul_one, pow_two]
+
+theorem mod_mem_squareResidueLocalMask {p t : ℕ} (hp : p.Prime)
+    (hmod : p % 4 = 3) (ht : ∃ x y : ℕ, t = x ^ 2 + y ^ 2) :
+    t % (p ^ 2) ∈ squareResidueLocalMask p := by
+  by_cases h : p ∣ t
+  · rw [Nat.mod_eq_zero_of_dvd (prime_sq_dvd_of_dvd_sum_two_squares hp hmod ht h)]
+    exact Finset.mem_insert_self _ _
+  · apply Finset.mem_insert_of_mem
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_range.mpr (Nat.mod_lt _ (pow_pos hp.pos _)), ?_⟩
+    apply Nat.Coprime.pow_left
+    apply hp.coprime_iff_not_dvd.mpr
+    intro hpm
+    apply h
+    exact (Nat.dvd_mod_iff (show p ∣ p ^ 2 by rw [pow_two]; exact dvd_mul_right _ _)).mp hpm
+
+end Fleet661
+
+namespace Fleet661
+
+/-- The scalar period for the finite sum-of-two-squares sieve. -/
+def squareSievePeriod (P : Finset ℕ) : ℕ := ∏ p ∈ P, p ^ 2
+
+/-- Residues in the period that satisfy all the local square-prime tests. -/
+noncomputable def squareSieveMask (P : Finset ℕ) : Finset ℕ := by
+  classical
+  exact (Finset.range (squareSievePeriod P)).filter
+    (fun t => ∀ p ∈ P, t % (p ^ 2) ∈ squareResidueLocalMask p)
+
+lemma mem_squareSieveMask {P : Finset ℕ} {t : ℕ} :
+    t ∈ squareSieveMask P ↔
+      t < squareSievePeriod P ∧ ∀ p ∈ P, t % (p ^ 2) ∈ squareResidueLocalMask p := by
+  classical
+  simp only [squareSieveMask, Finset.mem_filter, Finset.mem_range]
+
+lemma squareSieveMask_subset_range (P : Finset ℕ) :
+    squareSieveMask P ⊆ Finset.range (squareSievePeriod P) := by
+  intro t ht
+  exact Finset.mem_range.mpr (mem_squareSieveMask.mp ht).1
+
+lemma squareSievePeriod_pos {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) :
+    0 < squareSievePeriod P := by
+  exact Finset.prod_pos fun p hp => pow_pos (hP p hp).pos 2
+
+lemma squareSieveFactor_dvd_period {P : Finset ℕ} {p : ℕ} (hp : p ∈ P) :
+    p ^ 2 ∣ squareSievePeriod P :=
+  Finset.dvd_prod_of_mem (fun q : ℕ => q ^ 2) hp
+
+/-- Every represented natural lands in the simultaneous sieve mask. -/
+theorem mod_mem_squareSieveMask {P : Finset ℕ} {t : ℕ}
+    (hP : ∀ p ∈ P, Nat.Prime p ∧ p % 4 = 3)
+    (ht : ∃ x y : ℕ, t = x ^ 2 + y ^ 2) :
+    t % squareSievePeriod P ∈ squareSieveMask P := by
+  apply mem_squareSieveMask.mpr
+  refine ⟨Nat.mod_lt _ (squareSievePeriod_pos fun p hp => (hP p hp).1), ?_⟩
+  intro p hp
+  rw [Nat.mod_mod_of_dvd t (squareSieveFactor_dvd_period hp)]
+  exact mod_mem_squareResidueLocalMask (hP p hp).1 (hP p hp).2 ht
+
+lemma squareSieveMask_insert_card_le {p : ℕ} {P : Finset ℕ} (hpP : p ∉ P)
+    (hp : p.Prime) (hP : ∀ q ∈ P, Nat.Prime q) :
+    (squareSieveMask (insert p P)).card ≤
+      (squareResidueLocalMask p).card * (squareSieveMask P).card := by
+  classical
+  have hcop : (p ^ 2).Coprime (squareSievePeriod P) := by
+    apply Nat.coprime_prod_right_iff.mpr
+    intro q hq
+    apply Nat.coprime_pow_primes 2 2 hp (hP q hq)
+    intro he
+    subst q
+    exact hpP hq
+  have hper : squareSievePeriod (insert p P) = p ^ 2 * squareSievePeriod P := by
+    simp only [squareSievePeriod, Finset.prod_insert hpP]
+  rw [← Finset.card_product]
+  apply Finset.card_le_card_of_injOn (fun r : ℕ => (r % (p ^ 2), r % squareSievePeriod P))
+  · intro r hr
+    have hall := (mem_squareSieveMask.mp hr).2
+    apply Finset.mem_product.mpr
+    refine ⟨hall p (Finset.mem_insert_self p P), mem_squareSieveMask.mpr ?_⟩
+    refine ⟨Nat.mod_lt _ (squareSievePeriod_pos hP), ?_⟩
+    intro q hq
+    rw [Nat.mod_mod_of_dvd r (squareSieveFactor_dvd_period hq)]
+    exact hall q (Finset.mem_insert_of_mem hq)
+  · intro r hr s hs he
+    have h₁ := congrArg (Prod.fst : ℕ × ℕ → ℕ) he
+    have h₂ := congrArg (Prod.snd : ℕ × ℕ → ℕ) he
+    change r % (p ^ 2) = s % (p ^ 2) at h₁
+    change r % squareSievePeriod P = s % squareSievePeriod P at h₂
+    have hmod : Nat.ModEq (p ^ 2 * squareSievePeriod P) r s :=
+      (Nat.modEq_and_modEq_iff_modEq_mul hcop).mp ⟨h₁, h₂⟩
+    apply hmod.eq_of_lt_of_lt
+    · simpa only [hper] using (mem_squareSieveMask.mp hr).1
+    · simpa only [hper] using (mem_squareSieveMask.mp hs).1
+
+/-- A full period contains at most the product of the one-prime capacities. -/
+theorem squareSieveMask_card_le (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) :
+    (squareSieveMask P).card ≤ ∏ p ∈ P, (p ^ 2 - p + 1) := by
+  classical
+  revert hP
+  induction P using Finset.induction_on with
+  | empty =>
+    intro _
+    calc
+      (squareSieveMask ∅).card ≤ (Finset.range (squareSievePeriod ∅)).card :=
+        Finset.card_le_card (squareSieveMask_subset_range ∅)
+      _ = _ := by simp [squareSievePeriod]
+  | @insert p P hpP ih =>
+    intro hpAll
+    have hp := hpAll p (Finset.mem_insert_self p P)
+    have hP : ∀ q ∈ P, Nat.Prime q := fun q hq => hpAll q (Finset.mem_insert_of_mem hq)
+    calc
+      (squareSieveMask (insert p P)).card ≤
+          (squareResidueLocalMask p).card * (squareSieveMask P).card :=
+        squareSieveMask_insert_card_le hpP hp hP
+      _ ≤ (p ^ 2 - p + 1) * ∏ q ∈ P, (q ^ 2 - q + 1) :=
+        Nat.mul_le_mul (squareResidueLocalMask_card_le hp) (ih hP)
+      _ = _ := (Finset.prod_insert hpP).symm
+
+end Fleet661
+
+
+namespace Fleet661
+
+open Filter ArithmeticFunction ArithmeticFunction.vonMangoldt
+open scoped Topology BigOperators
+
+theorem ap_scaled_log_le_inv {x t : ℝ} (hx : 0 < x) :
+    t * (Real.log x / x ^ (1 + t)) ≤ 1 / x := by
+  rw [Real.rpow_add hx, Real.rpow_one, ← mul_div_assoc]
+  apply (div_le_div_iff₀ (mul_pos hx (Real.rpow_pos_of_pos hx _)) hx).2
+  have h : t * Real.log x ≤ x ^ t := by
+    rw [Real.rpow_def_of_pos hx]
+    linarith [Real.add_one_le_exp (Real.log x * t)]
+  calc
+    t * Real.log x * x ≤ x ^ t * x := mul_le_mul_of_nonneg_right h hx.le
+    _ = 1 * (x * x ^ t) := by ring
+
+theorem not_summable_prime_three_mod_four_reciprocals :
+    ¬ Summable (fun n : ℕ => if n.Prime ∧ n % 4 = 3 then 1 / (n : ℝ) else 0) := by
+  classical
+  intro hsum
+  let a : ZMod 4 := 3
+  let V : ℕ → ℝ := residueClass a
+  let w : ℕ → ℝ := fun n => if n.Prime ∧ n % 4 = 3 then 1 / (n : ℝ) else 0
+  let e : ℕ → ℝ := fun n => (if n.Prime then 0 else V n) / (n : ℝ)
+  let F : ℝ → ℕ → ℝ := fun t n => t * (V n / (n : ℝ) ^ (1 + t))
+  have hV (n : ℕ) : 0 ≤ V n := residueClass_nonneg a n
+  have hw : Summable w := hsum
+  have he : Summable e := summable_residueClass_non_primes_div a
+  have hmem (n : ℕ) : (n : ZMod 4) = a ↔ n % 4 = 3 := by
+    simpa only [a, Nat.cast_ofNat, Nat.reduceMod] using ZMod.natCast_eq_natCast_iff' n 3 4
+  have htpos : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
+  have htlt : ∀ᶠ t : ℝ in 𝓝[>] 0, t < 1 :=
+    (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds
+  have hpoint (n : ℕ) : Tendsto (fun t => F t n) (𝓝[>] 0) (𝓝 0) := by
+    by_cases hn : n = 0
+    · subst n
+      simp [F, V]
+    have hn' : 0 < (n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hn
+    have hc : ContinuousAt (fun t : ℝ => t * (V n / (n : ℝ) ^ (1 + t))) 0 := by
+      fun_prop (disch := positivity)
+    simpa only [F, zero_mul] using hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+  have hdom : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ n, ‖F t n‖ ≤ w n + e n := by
+    filter_upwards [htpos, htlt] with t ht ht'
+    intro n
+    have hF : 0 ≤ F t n := mul_nonneg ht.le (div_nonneg (hV n) (Real.rpow_nonneg (Nat.cast_nonneg _) _))
+    rw [Real.norm_eq_abs, abs_of_nonneg hF]
+    by_cases hp : n.Prime
+    · by_cases hr : n % 4 = 3
+      · have hlog : V n ≤ Real.log (n : ℝ) := (residueClass_le a n).trans vonMangoldt_le_log
+        have hn : 0 < (n : ℝ) := by exact_mod_cast hp.pos
+        calc
+          F t n ≤ t * (Real.log (n : ℝ) / (n : ℝ) ^ (1 + t)) :=
+            mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hlog (Real.rpow_nonneg hn.le _)) ht.le
+          _ ≤ 1 / (n : ℝ) := ap_scaled_log_le_inv hn
+          _ = w n + e n := by simp [w, e, hp, hr]
+      · have hnot : (n : ZMod 4) ≠ a := fun hh => hr ((hmem n).mp hh)
+        have hz : V n = 0 := by
+          apply Set.indicator_of_notMem
+          exact hnot
+        simp [F, w, e, hp, hr, hz]
+    · simp only [w, e, hp, false_and, ↓reduceIte, zero_add]
+      by_cases hn : n = 0
+      · subst n
+        simp [F, V]
+      have hn' : 0 < (n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hn
+      have hn1 : 1 ≤ (n : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
+      have hden : (n : ℝ) ≤ (n : ℝ) ^ (1 + t) := by
+        simpa only [Real.rpow_one] using
+          (Real.rpow_le_rpow_of_exponent_le hn1 (show (1 : ℝ) ≤ 1 + t by linarith))
+      calc
+        F t n ≤ V n / (n : ℝ) ^ (1 + t) :=
+          mul_le_of_le_one_left (div_nonneg (hV n) (Real.rpow_nonneg hn'.le _)) ht'.le
+        _ ≤ V n / (n : ℝ) := div_le_div_of_nonneg_left (hV n) hn' hden
+  have hlim : Tendsto (fun t => ∑' n, F t n) (𝓝[>] 0) (𝓝 0) := by
+    simpa only [tsum_zero] using
+      (tendsto_tsum_of_dominated_convergence (g := fun _ : ℕ => (0 : ℝ))
+        (bound := fun n => w n + e n) (hw.add he) hpoint hdom)
+  have hunit : IsUnit a := by
+    have ha : a = -1 := by decide
+    rw [ha]
+    exact isUnit_one.neg
+  obtain ⟨C, hC⟩ := LSeries_residueClass_lower_bound hunit
+  have hlin : Tendsto (fun t : ℝ => t * C) (𝓝[>] 0) (𝓝 0) := by
+    simpa only [zero_mul] using
+      ((tendsto_id.mono_left nhdsWithin_le_nhds : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0)).mul
+        (tendsto_const_nhds (x := C)))
+  have hfinal : Tendsto (fun t => (∑' n, F t n) + t*C) (𝓝[>] 0) (𝓝 0) := by
+    simpa only [zero_add] using hlim.add hlin
+  have hbad : (Nat.totient 4 : ℝ)⁻¹ ≤ 0 := by
+    apply ge_of_tendsto hfinal
+    filter_upwards [htpos, htlt] with t ht ht'
+    have hx : 1 + t ∈ Set.Ioc (1 : ℝ) 2 := ⟨by linarith, by linarith⟩
+    have hh := hC hx
+    rw [add_sub_cancel_left] at hh
+    have hh' := (div_le_iff₀ ht).mp (sub_le_iff_le_add.mp hh)
+    simp only [F, tsum_mul_left]
+    dsimp only [V]
+    linarith [hh']
+  norm_num [show Nat.totient 4 = 2 by decide] at hbad
+
+theorem exists_prime_three_mod_four_reciprocal_sum_gt (C : ℝ) :
+    ∃ S : Finset ℕ, (∀ p ∈ S, p.Prime ∧ p % 4 = 3) ∧ C < ∑ p ∈ S, 1 / (p : ℝ) := by
+  classical
+  let w : ℕ → ℝ := fun p => if p.Prime ∧ p % 4 = 3 then 1 / (p : ℝ) else 0
+  have hn : ¬ Summable w := not_summable_prime_three_mod_four_reciprocals
+  have hw : 0 ≤ w := by
+    intro n
+    dsimp only [w]
+    split <;> positivity
+  have hu : ∃ T : Finset ℕ, C < ∑ n ∈ T, w n := by
+    by_contra! hh
+    exact hn (summable_of_sum_le hw hh)
+  obtain ⟨T, hT⟩ := hu
+  refine ⟨T.filter (fun p => p.Prime ∧ p % 4 = 3), fun p hp => (Finset.mem_filter.mp hp).2, ?_⟩
+  simpa only [Finset.sum_filter] using hT
+
+theorem exists_prime_three_mod_four_sieve_product_lt {ε : ℝ} (hε : 0 < ε) :
+    ∃ S : Finset ℕ, (∀ p ∈ S, p.Prime ∧ p % 4 = 3) ∧
+      (∏ p ∈ S, (1 - ((p : ℝ) - 1) / (p : ℝ)^2)) < ε := by
+  classical
+  obtain ⟨S, hS, hlarge⟩ := exists_prime_three_mod_four_reciprocal_sum_gt (-2 * Real.log ε)
+  let g : ℕ → ℝ := fun p => ((p : ℝ) - 1) / (p : ℝ)^2
+  have hloc (p : ℕ) (hp : p ∈ S) : (1 / (p : ℝ)) / 2 ≤ g p ∧ g p ≤ 1 := by
+    have ht : (2 : ℝ) ≤ p := by exact_mod_cast (hS p hp).1.two_le
+    have hpos : 0 < (p : ℝ) := by linarith
+    dsimp [g]
+    constructor
+    · rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
+      nlinarith [mul_nonneg hpos.le (sub_nonneg.mpr ht)]
+    · apply (div_le_iff₀ (sq_pos_of_pos hpos)).2
+      nlinarith [sq_nonneg ((p : ℝ) - 1)]
+  have hsum : (∑ p ∈ S, 1 / (p : ℝ)) / 2 ≤ ∑ p ∈ S, g p := by
+    rw [Finset.sum_div]
+    exact Finset.sum_le_sum fun p hp => (hloc p hp).1
+  refine ⟨S, hS, ?_⟩
+  calc
+    (∏ p ∈ S, (1 - g p)) ≤ ∏ p ∈ S, Real.exp (-g p) :=
+      Finset.prod_le_prod (fun p hp => sub_nonneg.mpr (hloc p hp).2)
+        (fun p _ => by linarith [Real.add_one_le_exp (-g p)])
+    _ = Real.exp (-(∑ p ∈ S, g p)) := by rw [← Real.exp_sum, Finset.sum_neg_distrib]
+    _ < Real.exp (Real.log ε) := Real.exp_lt_exp.mpr (by linarith)
+    _ = ε := Real.exp_log hε
+
+end Fleet661
+
+
+namespace Fleet661
+
+open Filter Asymptotics
+
+theorem squareSieveMask_card_le_real_product (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) :
+    ((squareSieveMask P).card : ℝ) ≤
+      (∏ p ∈ P, (1-((p:ℝ)-1)/(p:ℝ)^2)) * (squareSievePeriod P : ℝ) := by
+  have hc := squareSieveMask_card_le P hP
+  calc
+    _ ≤ ((∏ p ∈ P, (p^2-p+1) : ℕ) : ℝ) := by exact_mod_cast hc
+    _ = ∏ p ∈ P, (((p^2-p+1 : ℕ) : ℝ)) := by simp only [Nat.cast_prod]
+    _ = ∏ p ∈ P, ((1-((p:ℝ)-1)/(p:ℝ)^2)*(p:ℝ)^2) := by
+      apply Finset.prod_congr rfl
+      intro p hp
+      have hle : p ≤ p^2 := by
+        simpa only [pow_two, Nat.mul_one] using Nat.mul_le_mul_left p (hP p hp).one_le
+      have hne : (p:ℝ) ≠ 0 := by exact_mod_cast (hP p hp).ne_zero
+      rw [Nat.cast_add,Nat.cast_sub hle,Nat.cast_pow,Nat.cast_one]
+      field_simp
+      <;> ring
+    _ = _ := by simp only [Finset.prod_mul_distrib,squareSievePeriod,Nat.cast_prod,Nat.cast_pow]
+
+theorem exists_arbitrarily_sparse_sum_two_squares_cover {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (Q : ℕ) (R : Finset ℕ), 0 < Q ∧ (R.card : ℝ) ≤ δ*(Q:ℝ) ∧
+      ∀ t : ℕ, (∃ x y : ℕ, t = x^2+y^2) → t%Q ∈ R := by
+  obtain ⟨P,hP,hsmall⟩ := exists_prime_three_mod_four_sieve_product_lt hδ
+  have hpr : ∀ p ∈ P, Nat.Prime p := fun p hp => (hP p hp).1
+  refine ⟨squareSievePeriod P, squareSieveMask P, squareSievePeriod_pos hpr, ?_,
+    fun _ ht => mod_mem_squareSieveMask hP ht⟩
+  exact (squareSieveMask_card_le_real_product P hpr).trans
+    (mul_le_mul_of_nonneg_right hsmall.le (Nat.cast_nonneg _))
+
+/-- A direct periodic-sieve proof that the canonical balanced minimum grows
+sublinearly. The Erdős 661 question compares it to n / sqrt(log n). -/
+theorem minimalCrossDistances_isLittleO_linear :
+    (fun n : ℕ => (Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n : ℝ))
+        =o[atTop] (fun n : ℕ => (n : ℝ)) :=
+  minimalCrossDistances_isLittleO_linear_of_residue_covers
+    (fun _ hδ => exists_arbitrarily_sparse_sum_two_squares_cover hδ)
 
 end Fleet661

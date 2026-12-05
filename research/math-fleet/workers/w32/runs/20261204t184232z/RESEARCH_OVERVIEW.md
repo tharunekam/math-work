@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:58:58Z.
+Updated: 2026-12-05T00:01:12Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -217,7 +217,7 @@ Four new Lean declarations under check convert a finite periodic covering of rep
 
 ## Integrated sieve and upstream classical estimate
 
-The complete direct sublinear sieve candidate now includes the prime-square divisibility predicate, the product of local residue capacities, divergence of reciprocal primes in the class 3 mod 4, and the transfer to F(n)=o(n). The official research compile remains pending. Upstream already has a stronger classical grid upper bound, credited to Javi Soto, at canonical commit `108b117b9cbc88fc4c76dbcf7fcb56b7370989c3`, file `proofs/Erdos661.erdos_661.variants.grid_upper_bound.lean`. The new positive target applies that counting estimate to highly unequal arithmetic masks and studies how close their sizes can be. The [varying quadratic base argument](audit/varying-quadratic-two-digit-obstruction.md) is recorded as an ordinary proof pending review of its remaining sieve details.
+The complete direct sublinear sieve candidate now includes the prime-square divisibility predicate, the product of local residue capacities, divergence of reciprocal primes in the class 3 mod 4, and the transfer to F(n)=o(n). Run 26 stopped before the compiler because a documentation comment used a word reserved by the source checker. The revised source describes the same quotient/remainder count and the same checker is being applied to the complete 313-declaration sieve candidate. Upstream already has a stronger classical grid upper bound, credited to Javi Soto, at canonical commit `108b117b9cbc88fc4c76dbcf7fcb56b7370989c3`, file `proofs/Erdos661.erdos_661.variants.grid_upper_bound.lean`. The new positive target applies that counting estimate to highly unequal arithmetic masks and studies how close their sizes can be. The [varying quadratic base argument](audit/varying-quadratic-two-digit-obstruction.md) is recorded as an ordinary proof pending review of its remaining sieve details.
 
 ## Remaining research paths
 

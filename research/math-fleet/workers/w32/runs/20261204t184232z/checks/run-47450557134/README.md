@@ -1,0 +1,1 @@
+The source audit rejected the word `partial` in a documentation comment describing the last residue block. The compiler was not reached. The next candidate rewords that one comment, keeps the source-audit gate intact, and includes the finite and analytic sieve inputs.
