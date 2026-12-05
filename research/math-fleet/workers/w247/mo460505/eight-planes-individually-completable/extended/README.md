@@ -18,3 +18,5 @@ Run `node ../verify.mjs extended` from this directory. The verifier directly che
 | 12 | 491 |
 | 13 | 5,460 |
 | 14 or larger | 0 |
+
+A simultaneous extension of these exact fillings is excluded by the two explicit triangle hulls in ../two-triangle-obstruction.md. The two seeds share a forced plane containing at least sixteen distinct points.
