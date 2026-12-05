@@ -1,0 +1,66 @@
+name: W138 endpoint extension lemmas
+on:
+  push:
+    branches: [research/math-fleet/w138]
+    paths:
+      - 'research/math-fleet/workers/w138/experiments/endpoint/*.lean'
+      - '.github/workflows/w138-endpoint-lemmas.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w138/experiments/endpoint
+      - name: Check eight endpoint results in Lean core
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          file="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o "$file"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$file" | sha256sum --check
+          tar --zstd -xf "$file" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          export LEAN_PATH="$PWD/evidence"
+          lean --version | tee evidence/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 evidence/lean-version.txt
+          src="$PWD/research/math-fleet/workers/w138/experiments/endpoint"
+          sha256sum "$src"/*.lean > evidence/source.sha256
+          printf '%s\n' "$GITHUB_SHA" > evidence/commit
+          for name in EndpointReach LeftInsertion; do
+            code=0
+            printf 'lean -j1 -DwarningAsError=true --json --root=%s -o %s/%s.olean %s/%s.lean\n' "$src" "$LEAN_PATH" "$name" "$src" "$name" >> evidence/commands.txt
+            lean -j1 -DwarningAsError=true --json --root="$src" -o "evidence/$name.olean" "$src/$name.lean" > "evidence/$name.log" 2> "evidence/$name.stderr" || code=$?
+            printf '%s\n' "$code" > "evidence/$name.exit"
+            cat "evidence/$name.log" "evidence/$name.stderr"
+            test "$code" = 0
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re
+          for name,n in [('EndpointReach',6),('LeftInsertion',2)]:
+              entries=[json.loads(x) for x in Path('evidence',name+'.log').read_text().splitlines() if x]
+              assert not any(x.get('severity') in ('error','warning') for x in entries)
+              audit=[x['data'] for x in entries if ('depends on axioms:' in x['data'] or 'does not depend on any axioms' in x['data'])]
+              assert len(audit)==n,(name,audit)
+              for row in audit:
+                  match=re.search(r'axioms: \[([^\]]*)\]',row)
+                  assert not match or {x.strip() for x in match[1].split(',') if x.strip()} <= {'propext','Quot.sound','Classical.choice'},row
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w138-endpoint-lemmas-${{ github.sha }}
+          path: |
+            evidence/*.log
+            evidence/*.txt
+            evidence/*.stderr
+            evidence/*.exit
+            evidence/source.sha256
+            evidence/commit
+          retention-days: 30
