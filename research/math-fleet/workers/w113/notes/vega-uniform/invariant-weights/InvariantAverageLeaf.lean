@@ -118,7 +118,21 @@ theorem average_original (c : Cell) (wf : WellFormed c) (valid : verify c .avera
   exact original_upper_and_equality (w 0) (w 1) (w 2) (w 3)
     h.a_nonneg h.b_nonneg h.c_nonneg h.d_nonneg h.total p q
 
+/-- At any possible equality point of this leaf the normalized parameter
+lies in the full feasible interval of the mask-3417 competitor. -/
+theorem average_line_parameter (c : Cell) (wf : WellFormed c) (valid : verify c .average=true)
+    (w : Fin 4 → ℝ) (inside : Contains c w)
+    (lower : ∀ s : Vertex → ℝ, Feasible (onOriginal (cap w)) s →
+      3/160 ≤ W113Vega13.AffineSelectors.energy Adj s/2) :
+    0≤10*w 0 ∧ 10*w 0≤1/4 ∧ onOriginal (cap w)=lineCapacity (10*w 0) := by
+  have h := interior_average c wf valid w inside
+  obtain ⟨d,cw,ab⟩ := (average_original c wf valid w inside).2 lower
+  refine ⟨by linarith only [h.a_nonneg], by linarith only [h.second_pivot,d,ab], ?_⟩
+  unfold cap lineCapacity
+  rw [show 10*w 0/10=w 0 by ring, show (1-10*w 0)/10=w 1 by linarith only [ab],cw,d]
+
 end
 end VegaInvariantSubdivision.Leaf
 
 #print axioms VegaInvariantSubdivision.Leaf.average_original
+#print axioms VegaInvariantSubdivision.Leaf.average_line_parameter
