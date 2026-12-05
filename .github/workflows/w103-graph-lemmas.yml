@@ -54,12 +54,17 @@ jobs:
           set -euo pipefail
           export LEAN_PATH="$GITHUB_WORKSPACE/build:$(lake env printenv LEAN_PATH)"
           folder="$GITHUB_WORKSPACE/evidence/$PACKET"
-          for m in CutIncidence ExpansionThreshold DegreeThreshold FactorArithmetic FactorCut GraphCut GraphExpansion GraphToughness; do
+          failed=0
+          for m in CutIncidence ExpansionThreshold DegreeThreshold FactorArithmetic FactorCut GraphCut GraphDegree GraphExpansion GraphToughness GraphFactorCut; do
             cp "$folder/$m.lean" "$m.lean"
             sha256sum "$m.lean" >> ../result/source.sha256
-            lean -o "../build/$m.olean" "$m.lean" 2>&1 | tee "../result/$m.log"
-            if grep -Eq 'sorryAx|warning: declaration uses .sorry.|: error:' "../result/$m.log"; then exit 1; fi
+            if lean -o "../build/$m.olean" "$m.lean" > "../result/$m.log" 2>&1; then rc=0; else rc=$?; fi
+            cat "../result/$m.log"
+            if grep -Eq 'sorryAx|warning: declaration uses .sorry.|: error:' "../result/$m.log"; then rc=1; fi
+            printf '%s %s\n' "$m" "$rc" >> ../result/modules.txt
+            if (( rc != 0 )); then failed=1; fi
           done
+          exit "$failed"
       - name: Archive the source digests and compiler diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
