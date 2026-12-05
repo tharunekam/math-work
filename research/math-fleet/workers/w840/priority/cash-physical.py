@@ -22,7 +22,7 @@ def cmd(args,raw=None):
         if attempt<2: time.sleep(3*(attempt+1))
     raise RuntimeError((args[:6],r.stderr[-600:]))
 def git(db,*args,raw=None):
-    return cmd(['git','-C',str(db),*args],raw)
+    return cmd(['git','-c','protocol.version=2','-c','fetch.negotiationAlgorithm=noop','-C',str(db),*args],raw)
 def commit_tree(db,oid):
     line=git(db,"cat-file","commit",oid).split(b"\n",1)[0]
     assert re.fullmatch(rb"tree [0-9a-f]{40}",line),line
@@ -37,12 +37,12 @@ def load_objects(db,url,ids,kind="tree"):
     selection={"tree":"--filter=blob:none","blob":"--no-filter","commit":"--filter=tree:0"}[kind]
     need=[h for h in sorted(set(ids)) if not has(db,h)]
     for i in range(0,len(need),75):
-        git(db,'fetch','--quiet','--no-tags','--depth=1','--no-write-fetch-head','--no-auto-maintenance',selection,'origin',*need[i:i+75])
+        git(db,'fetch','--quiet','--no-tags','--no-write-fetch-head','--no-auto-maintenance','--recurse-submodules=no',selection,'--stdin','origin',raw=('\n'.join(need[i:i+75])+'\n').encode())
 def remote_head_objects(db,url,refs,treefilter):
     cmd(['git','init','--bare','--quiet',str(db)])
     git(db,'remote','add','origin',url)
     git(db,'config','remote.origin.promisor','true')
-    git(db,'config','remote.origin.partialclonefilter','tree:0')
+    git(db,'config','remote.origin.partialclonefilter','blob:none')
     refspec=['+refs/heads/'+b+':refs/audit/'+b for b in refs]
     for i in range(0,len(refspec),70):
         git(db,'fetch','--quiet','--no-tags','--depth=1','--no-write-fetch-head','--no-auto-maintenance','--filter='+treefilter,'origin',*refspec[i:i+70])
@@ -103,13 +103,13 @@ def claim_values(value,parent=""):
 with TemporaryDirectory() as tmp:
     top=Path(tmp)
     up=top/"canonical.git"
-    canonical_ref=remote_head_objects(up,remote_up,{"main":None},"tree:0")
+    canonical_ref=remote_head_objects(up,remote_up,{"main":None},"blob:none")
     upstream=canonical_ref["main"]
     uts,utables=source_roots(up,remote_up,canonical_ref)
     canonical=utables[uts["main"]]
     for path,(root,oid) in canonical.items():result[root]["canonical"][path]=oid
     fk=top/"fork.git"
-    forkheads=remote_head_objects(fk,remote_fork,list_refs(remote_fork,"*"),"tree:0")
+    forkheads=remote_head_objects(fk,remote_fork,list_refs(remote_fork,"*"),"blob:none")
     fts,ftables=source_roots(fk,remote_fork,forkheads)
     for branch,t in fts.items():
         for path,(family,oid) in ftables[t].items():
@@ -118,7 +118,7 @@ with TemporaryDirectory() as tmp:
             row=result[family]["fork_changes"].setdefault(path,[])
             row.append({"branch":branch,"head":forkheads[branch],"blob":oid,"canonical_blob":previous[1] if previous else None})
     math=top/"workers.git"
-    workers=remote_head_objects(math,remote_math,list_refs(remote_math,"research/math-fleet/w*"),"tree:0")
+    workers=remote_head_objects(math,remote_math,list_refs(remote_math,"research/math-fleet/w*"),"blob:none")
     current={b:commit_tree(math,h) for b,h in workers.items()}
     @lru_cache(maxsize=None)
     def listing(oid):return entries(math,oid)
@@ -130,9 +130,8 @@ with TemporaryDirectory() as tmp:
     for b,oid in current.items():
         match=re.match(r"(w\d+)",b.rsplit("/",1)[-1])
         if match and match[1] in listing(oid):subtrees[b]=listing(oid)[match[1]][1]
-    for i in range(0,len(set(subtrees.values())),48):
-        subset=sorted(set(subtrees.values()))[i:i+48]
-        git(math,"fetch","--quiet","--no-tags","--depth=1","--no-write-fetch-head","--no-auto-maintenance","--filter=blob:none",remote_math,*subset)
+    # The initial blobless fetch includes every reachable directory tree.
+    load_objects(math,remote_math,subtrees.values())
     found=defaultdict(list)
     for b,t in subtrees.items():
         for line in git(math,"ls-tree","-r",t).splitlines():
