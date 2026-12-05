@@ -14,3 +14,7 @@ Let P be the set left after two upstream convex-peeling steps: each step erases 
 The layer-count hypothesis can hold when the existing 3|T|≤2|A| estimate fails. For example, take three nested convex polygons whose vertex counts are 3, 12 and 4, each strictly inside its predecessor. The first two layers have 15 of the 19 sites, and the deep interior has four sites against three extremes. The comparison concerns the two layer conditions; this example makes no assertion about having few distinct distances.
 
 The modules are WeightedNeighbors.lean, ExtremeLayerSupport.lean and ExtremeLayerDeep.lean. They are independent root research under the existing W50 claim. The overlapping canonical second-distance filing remains held separately.
+
+## Refined excess at actual branching sites
+
+Let q_j count sites x of the d-edge support with at least j neighbors y whose d-degree in the original configuration is at least two. Every site counted by q₃ or q₄ is an original extreme. The high-degree subgraph has at most 2|H|+q₃+q₄ arcs, since its local degrees are at most four. The arcs outside it contribute at most 2|T\\H| after orienting the leaf incidences. Thus 2 μ_A(d) ≤ 2|T| + q₃ + q₄. A configuration with at least five sites and at most one rare distance has a popular second-largest d satisfying 2|deep(A)|+2 ≤ q₃+q₄. The two classes are nested and only vertices counted twice need four distinct high-degree neighbors. The candidates in WeightedNeighborDegrees.lean and ExtremeLayerBranching.lean formalize these precise hypotheses.
