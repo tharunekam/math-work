@@ -14,7 +14,7 @@ Both have one-dimensional first-jet kernels. Normalizing α=1 in the first case,
 | 2,002 | 4 |
 | 2,222 | 2 |
 
-All other entries vanish. Exact evaluation on the 125-point product grid proves Q_C(J)=0 as a polynomial, independently of β. Three 29×29 minors of the actual evaluation matrix, together with the first minor at −β, have polynomial greatest common divisor β³ over the rational numbers. Their row coordinates, deleted column and full integer coefficient vectors are included in the certificate. Thus every β≠0 has rank at least 29; the displayed kernel gives equality.
+All other entries vanish. Exact evaluation on the 125-point product grid proves Q_C(J)=0 as a polynomial, independently of β. Three 29×29 minors of the actual evaluation matrix, together with the first minor at −β, have polynomial greatest common divisor β³ over the rational numbers. The reflection y↦−y preserves C₀₀₂ and reverses β. It conjugates the whole jet operator, so a rank drop at β would also make the reflected minor at −β vanish. Their row coordinates, deleted column and full integer coefficient vectors are included in the certificate. Thus every β≠0 has rank at least 29; the displayed kernel gives equality.
 
 At h=(0,0,1), Q_C(A)(h) has zero z-coordinate for every first jet A, whereas Q_{J₂}(J)(h) has z-coordinate 12. Any nonzero kernel multiple therefore has a nonzero prolonged image outside im Q_C. The criterion applies with kernel dimension one. This proves local derivative vanishing on a neighborhood of every such value, and then global constancy on a connected domain containing that value.
 

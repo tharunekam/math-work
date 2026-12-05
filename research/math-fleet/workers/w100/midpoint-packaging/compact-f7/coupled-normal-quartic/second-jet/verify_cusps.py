@@ -113,6 +113,15 @@ def main():
         actual = determinant(matrix)
         assert actual == [int(value) for value in minor["det"]]
         determinants.append(actual)
+    for sample, output in certificate["initial"]["rows"]:
+        mirrored = [sample[0], -sample[1], sample[2]]
+        row_sign = -1 if output == 1 else 1
+        for cubic, parameter_sign in [({(0, 0, 2): 1}, 1), ({(1, 1, 1): 1}, -1)]:
+            original = QUARTIC.rows(cubic, sample)[output]
+            reflected = QUARTIC.rows(cubic, mirrored)[output]
+            for index, (value, transformed) in enumerate(zip(original, reflected)):
+                column_sign = (-1)**QUARTIC.BASIS[index].count(1)
+                assert parameter_sign * value == row_sign * column_sign * transformed
     common = polynomial_gcd(determinants[0], [(-1)**i * value
                                               for i, value in enumerate(determinants[0])])
     for poly in determinants[1:]:
