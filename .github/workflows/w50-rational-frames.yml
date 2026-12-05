@@ -6,6 +6,7 @@ on:
       - .github/workflows/w50-rational-frames.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IrrationalAspect.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineLatticeRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IntegerSpecialization.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PolynomialSpecialization.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RationalFunctionSpecialization.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionIncidence.lean
@@ -81,7 +82,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in incidence/DirectionIncidence incidence/DirectionCardinality finite/PlanarGram incidence/GaussianDyadic incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/RationalLatticeRare incidence/RationalRange incidence/RationalFrameModel incidence/RationalFrameAnchors incidence/IrrationalAspect incidence/AffineLatticeRare incidence/PolynomialSpecialization incidence/RationalFunctionSpecialization; do
+          for module in incidence/DirectionIncidence incidence/DirectionCardinality finite/PlanarGram incidence/GaussianDyadic incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/RationalLatticeRare incidence/RationalRange incidence/RationalFrameModel incidence/RationalFrameAnchors incidence/IrrationalAspect incidence/AffineLatticeRare incidence/IntegerSpecialization incidence/PolynomialSpecialization incidence/RationalFunctionSpecialization; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
