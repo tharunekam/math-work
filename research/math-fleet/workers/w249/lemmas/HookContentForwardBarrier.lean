@@ -43,7 +43,7 @@ theorem hcForwardWalk_under_ceiling (s : Finset Cell) (original : HCGrid)
   | zero => exact start
   | succ n ih =>
     have east : hcRank a < hcRank (hcRight a) := by simp [hcRank, hcRight]
-    have south : hcRank a < hcRank (hcDown a) := by simp [hcRank, hcDown]; omega
+    have south : hcRank a < hcRank (hcDown a) := by simp [hcRank, hcDown]
     cases ch : hcForwardChoice (t a) (hcRead s t (hcRight a)) (hcRead s t (hcDown a)) with
     | stop => simpa only [hcForwardWalk, ch] using start
     | right =>
