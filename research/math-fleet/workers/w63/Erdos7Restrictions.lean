@@ -144,16 +144,15 @@ namespace Erdos7Research
 /-- The digit product denominator counts the prime factors with multiplicity. -/
 theorem adjustedDenominator_eq_prime_product (n : ℕ) :
     (∏ p ∈ n.primeFactors, (p - 1) ^ n.factorization p) = adjustedDenominator n := by
-  change _ = ((n.primeFactorsList : Multiset ℕ).map (fun p => p - 1)).prod
-  rw [Finset.prod_multiset_map_count]
-  simp [Nat.primeFactors]
+  simpa only [adjustedDenominator, Nat.toFinset_factors, Nat.primeFactorsList_count_eq]
+    using (Finset.prod_list_map_count n.primeFactorsList (fun p => p - 1)).symm
 
 /-- Two distinct prime factors ensure that the finite census counts the modulus. -/
 theorem mixedModulus_of_primeFactors_nontrivial {n : ℕ} (h : n.primeFactors.Nontrivial) :
     mixedModulus n = true := by
   obtain ⟨p, hp, q, hq, hpq⟩ := h
   have hlist (a : ℕ) (ha : a ∈ n.primeFactors) : a ∈ n.primeFactorsList := by
-    simpa [Nat.primeFactors] using ha
+    exact Nat.mem_primeFactors_iff_mem_primeFactorsList.mp ha
   unfold mixedModulus
   apply List.any_eq_true.mpr
   by_cases heq : p = n.minFac
