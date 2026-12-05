@@ -9,7 +9,7 @@ def prime(n):
     return n > 1 and all(n % p for p in range(2, isqrt(n)+1))
 
 
-def recompute(b,limit):
+def recompute(b,limit,retained=None):
     top=1<<b
     powers=[1]
     while powers[-1]*53<=top:
@@ -43,6 +43,7 @@ def recompute(b,limit):
             if n<3 or n==53:continue
             checked+=1
             if pow(2,n-1,n)!=1:continue
+            if retained is not None:retained.append((u,w))
             count+=1;weight+=len(powers)-bisect_right(powers,n+1)+w
         totals.append((checked,count,weight))
     tests,ct,weight=map(sum,zip(*totals))

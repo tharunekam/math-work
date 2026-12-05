@@ -68,10 +68,12 @@ private theorem edge_bound {p r : ℕ} (pm : p ∈ ordinary n) (rm : r ∈ ordin
        _ ≤ p+1 := le
 
 include h unique in
-/-- The total multiplicity of 53 in all ordinary successors is bounded by the
-sum of the capacities of the terminal vertices. -/
-theorem terminal_bound (K : ℕ) (bounded : ∀ p ∈ ordinary n, potential p ≤ K) :
-    ∑ p ∈ ordinary n, weight p ≤ ∑ p ∈ terminals n, (K-potential p+weight p) := by
+/-- Any additive weight that decreases along a chosen ordinary divisor is
+controlled by the capacities of the terminal primes. -/
+theorem weight_bound (charge height : ℕ → ℕ) (K : ℕ)
+    (bounded : ∀ p ∈ ordinary n, height p ≤ K)
+    (step : ∀ p ∈ ordinary n, ∀ r ∈ ordinary n, r ∣ p+1 → charge p + height r ≤ height p) :
+    ∑ p ∈ ordinary n, charge p ≤ ∑ p ∈ terminals n, (K-height p+charge p) := by
   classical
   let U := ordinary n \ terminals n
   have child (p : ℕ) (hp : p ∈ U) : ∃ r ∈ ordinary n, r ∣ p+1 := by
@@ -82,14 +84,21 @@ theorem terminal_bound (K : ℕ) (bounded : ∀ p ∈ ordinary n, potential p �
   have valid (p : ℕ) (hp : p ∈ U) : next p ∈ ordinary n ∧ next p ∣ p+1 := by
     simpa only [next, dif_pos hp] using (child p hp).choose_spec
   apply FiniteTerminalCapacity.telescope (ordinary n) (terminals n) (Finset.filter_subset _ _)
-    next weight potential K (fun p hp => (valid p hp).1) _ _ bounded
+    next charge height K (fun p hp => (valid p hp).1) _ _ bounded
   · intro p hp s hs eq
     have left := valid p hp
     have right := valid s hs
     exact different_children h unique (Finset.mem_sdiff.mp hp).1 (Finset.mem_sdiff.mp hs).1 left.1
       left.2 (eq.symm ▸ right.2)
   · intro p hp
-    exact edge_bound (Finset.mem_sdiff.mp hp).1 (valid p hp).1 (valid p hp).2
+    exact step p (Finset.mem_sdiff.mp hp).1 (next p) (valid p hp).1 (valid p hp).2
+
+include h unique in
+/-- The total multiplicity of 53 in all ordinary successors is bounded by the
+sum of the capacities of the terminal vertices. -/
+theorem terminal_bound (K : ℕ) (bounded : ∀ p ∈ ordinary n, potential p ≤ K) :
+    ∑ p ∈ ordinary n, weight p ≤ ∑ p ∈ terminals n, (K-potential p+weight p) :=
+  weight_bound h unique weight potential K bounded (fun _ pm _ rm dv => edge_bound pm rm dv)
 
 include h unique in
 /-- Each terminal successor is exactly a power of two times a power of 53. -/
