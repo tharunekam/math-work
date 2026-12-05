@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w16-partition-census.yml'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyPartitionSlack.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyPropertyB*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCliqueCovariance.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_partition_census.py'
 permissions:
   contents: read
@@ -64,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           lean=$(cd formal && "$HOME/.elan/bin/elan" which lean)
-          for mod in RamseyCriticalRows RamseySpliceTools RamseyPivotSplice RamseyPivotThreshold RamseyCriticalJoin RamseyPartitionSlack BinaryFibers RamseyCubeWalk RamseyCycleGap BinaryGraphCaps BinaryBent BinaryTripleException RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPropertyBCensus RamseyPropertyBStrict RamseyLexCoefficients RamseyOscillatoryArray; do
+          for mod in RamseyCriticalRows RamseySpliceTools RamseyPivotSplice RamseyPivotThreshold RamseyCriticalJoin RamseyPartitionSlack BinaryFibers RamseyCubeWalk RamseyCycleGap BinaryGraphCaps BinaryBent BinaryTripleException RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPropertyBCensus RamseyPropertyBStrict RamseyLexCoefficients RamseyOscillatoryArray RamseyOppositeClique RamseyPairCylinder RamseyCliqueIndependence RamseyCliqueFamily RamseyCliqueCovariance; do
             cp "evidence/$PACKET/$mod.lean" build/
           done
           test "$(git -C prerequisite rev-parse HEAD)" = afe518111ea702c7d57beedf2217add50a3b6f80

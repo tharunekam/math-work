@@ -33,7 +33,12 @@ MODULES = {
     "RamseyPropertyBCensus": 3,
     "RamseyPropertyBStrict": 1,
     "RamseyLexCoefficients": 3,
-    "RamseyOscillatoryArray": 3
+    "RamseyOscillatoryArray": 3,
+    "RamseyOppositeClique": 2,
+    "RamseyPairCylinder": 1,
+    "RamseyCliqueIndependence": 1,
+    "RamseyCliqueFamily": 3,
+    "RamseyCliqueCovariance": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
