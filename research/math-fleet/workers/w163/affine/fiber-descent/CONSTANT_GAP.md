@@ -4,7 +4,7 @@ This is a new finite research witness for the remaining W163 universal-feasibili
 
 In F2^5 use integer bit-vector labels
 A = {0,2,6,9,14,23,26,28,29,31}.
-Let the only positive graph edges be the three pairs among {14,26,29}. Every graph triangle sum depends only on its unordered line of three nonzero differences; an exhaustive exact check of all 120 triangles establishes this. There are 110 distinct lines (translation relation rank 10). Thus these triangle signs are compatible, since any graph triangle sum has zero tetrahedron sum.
+Let the only positive graph edges be the three pairs among {14,26,29}. Every graph triangle sum depends only on its unordered line of three nonzero differences; an exhaustive exact check of all 120 triangles establishes this. There are 105 distinct lines: 100 occur once and five occur four times; the translation relation rank is 10. Thus these triangle signs are compatible, since any graph triangle sum has zero tetrahedron sum.
 
 The graph has a direction-affine realization with zero constants and only these nonzero linear masks:
 - direction 7, mask 16;
