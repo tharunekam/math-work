@@ -23,7 +23,7 @@ theorem extend_next {Y : Family m} (cy : IsComplex Y) (p : ℕ)
   have eq : (nextMatrix Y p).mulVec z = fun t => bd (extend Y (p+1) z) t.val :=
     funext (next_matrix_apply Y p z)
   rw [eq]
-  exact recover _ (boundary_is_chain cy (supported Y (p+1) z))
+  exact recover _ (W112.RelativeChains.boundary_is_chain cy (supported Y (p+1) z))
 
 theorem projected_next_zero {Y : Family m} (cy : IsComplex Y) (a : Fin m) (p : ℕ)
     (z : Chamber Y (p+1) → ℤ) :

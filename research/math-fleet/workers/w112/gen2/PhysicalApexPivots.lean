@@ -92,9 +92,15 @@ theorem extension_of_prescribed_apex {n : ℕ} {X : Family m}
   refine ⟨k,Int.isUnit_eq_one_or ?_⟩
   rw [prescribed_apex_det a (fullDual X) p k P cone]
   apply IsUnit.mul _ unit
-  apply Finset.isUnit_prod.mpr
-  intro j _
-  unfold sgn
-  exact (isUnit_one.neg).pow _
+  let w (j : Subtype P) := sgn (k j.val).val a
+  have square (j : Subtype P) : w j * w j = 1 := by
+    have u : IsUnit (w j) := by
+      unfold w sgn
+      exact (isUnit_one.neg).pow _
+    rcases Int.isUnit_eq_one_or u with h | h <;> simp [h]
+  have prodSquare : (∏ i, w i) * (∏ i, w i) = 1 := by
+    rw [← Finset.prod_mul_distrib]
+    simp only [square, Finset.prod_const_one]
+  exact ⟨⟨∏ i, w i, ∏ i, w i, prodSquare, prodSquare⟩, rfl⟩
 
 end W112.PhysicalApexPivots
