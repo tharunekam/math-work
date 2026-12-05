@@ -1,0 +1,35 @@
+name: Recover all original W117 hosted ordinal witnesses
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/hosted-source/full-12-request.json']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs
+      - name: Verify source tree joins and independent window certificates
+        run: |
+          root=research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting
+          formula=research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+          node "$root/native-adaptive/prefix-1159-1213/check_trie.cjs" "$root/regional-first-four/canonical-roster.json"
+          node "$root/native-adaptive/parity-on-replayed-prefix/check.cjs" "$formula"
+          node "$root/native-adaptive/verify_sourced_cover.cjs" "$formula" "$root/regional-first-four/canonical-roster.json" "$root/native-adaptive/near-1216/source-cover.json"
+      - name: Authenticate all twelve previous artifacts and preserve recovered bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/hosted-source/archive_hosted.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-fully-recovered-181-originals
+          path: ${{ runner.temp }}/w117-verified-ordinals
+          if-no-files-found: warn
