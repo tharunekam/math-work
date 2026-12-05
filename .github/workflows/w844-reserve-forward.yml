@@ -1,0 +1,23 @@
+name: Reserve the verified forward prime-count trap
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - research/math-fleet/workers/w844/priority/forward-trap-release.json
+permissions:
+  contents: write
+jobs:
+  reserve:
+    runs-on: macos-15
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w844/priority
+      - name: Check the immutable preflight and reserve both refs in one transaction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w844/priority/reserve-forward.py
