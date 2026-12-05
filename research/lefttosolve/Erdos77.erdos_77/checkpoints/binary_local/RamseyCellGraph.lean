@@ -32,7 +32,7 @@ theorem opposite_free {V : Type*} (G : SimpleGraph V) {k : ℕ}
   cases c <;> simp [shade,red,blue]
 
 /-- Asymmetric rectangular witness for a color-preserving diagonal table entry. -/
-theorem diagonal_rectangle {V W A : Type*} [DecidableEq V] [DecidableEq W]
+theorem diagonal_rectangle_on_atom {V W A : Type*} [DecidableEq V] [DecidableEq W]
     (G : SimpleGraph V) (H : SimpleGraph W) (lab : V×W→A)
     (f : A→A→Bool→Bool→Bool) (a : A) (c : Bool) (fixed : f a a c c=c)
     (X : Finset V) (Y : Finset W) (nbr : W→Finset V)
@@ -42,7 +42,7 @@ theorem diagonal_rectangle {V W A : Type*} [DecidableEq V] [DecidableEq W]
     (inside : ∀w∈Y,nbr w⊆X) (same : ∀w∈Y,∀v∈nbr w,lab (v,w)=a)
     (large : ∀w∈Y,L≤(nbr w).card)
     (mass : (B-1)*(X.card.choose t)*(C.choose t)<Y.card*L.choose t) :
-    ∃e : Fin t×Fin s↪V×W,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
+    ∃e : Fin t×Fin s↪V×W,mono (cellRule (colorOf G) (colorOf H) lab f) c e ∧ (∀z,lab (e z)=a) :=by
   classical
   obtain ⟨E,_,eg,many⟩:=clique_with_many_columns (shade G c) X Y nbr ht hC rowR
     (opposite_free G gr gb c) inside large mass
@@ -57,7 +57,7 @@ theorem diagonal_rectangle {V W A : Type*} [DecidableEq V] [DecidableEq W]
       exact same (q j) z.1 (p i) (z.2 (points_mem E eg.card_eq i))
     have pg:=points_color G c eg
     have qh:=points_color H c dh
-    refine ⟨e,?_⟩
+    refine ⟨e,?_,fun z=>fill z.1 z.2⟩
     rintro ⟨i,j⟩ ⟨i',j'⟩ ne
     change gridRule (colorOf G) (colorOf H) (f (lab (p i,q j)) (lab (p i',q j'))) (p i,q j) (p i',q j')=c
     rw [fill,fill]
@@ -72,6 +72,21 @@ theorem diagonal_rectangle {V W A : Type*} [DecidableEq V] [DecidableEq W]
       · subst j';rw [if_pos rfl];exact pg i i' first
       · rw [if_neg (fun z=>second (q.injective z)),pg i i' first,qh j j' second,fixed]
   · exact ((opposite_free H hr hb c) D bad).elim
+
+
+theorem diagonal_rectangle {V W A : Type*} [DecidableEq V] [DecidableEq W]
+    (G : SimpleGraph V) (H : SimpleGraph W) (lab : V×W→A)
+    (f : A→A→Bool→Bool→Bool) (a : A) (c : Bool) (fixed : f a a c c=c)
+    (X : Finset V) (Y : Finset W) (nbr : W→Finset V)
+    {t s k C L B : ℕ} (ht : t≤C) (hC : C≤L) (rowR : SimpleGraph.classicalRamsey t k≤C)
+    (colR : SimpleGraph.classicalRamsey s k≤B)
+    (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k) (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
+    (inside : ∀w∈Y,nbr w⊆X) (same : ∀w∈Y,∀v∈nbr w,lab (v,w)=a)
+    (large : ∀w∈Y,L≤(nbr w).card)
+    (mass : (B-1)*(X.card.choose t)*(C.choose t)<Y.card*L.choose t) :
+    ∃e : Fin t×Fin s↪V×W,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
+  obtain ⟨e,hit,_⟩:=diagonal_rectangle_on_atom G H lab f a c fixed X Y nbr ht hC rowR colR gr gb hr hb inside same large mass
+  exact ⟨e,hit⟩
 
 /-- Greedy fibers may use different allowed sets at every index. -/
 theorem disjoint_from_fibers {V : Type*} [DecidableEq V] (G : SimpleGraph V) (s k m : ℕ)
@@ -121,5 +136,6 @@ theorem disjoint_from_fibers {V : Type*} [DecidableEq V] (G : SimpleGraph V) (s 
 end Erdos77CellRules
 
 #print axioms Erdos77CellRules.points_color
+#print axioms Erdos77CellRules.diagonal_rectangle_on_atom
 #print axioms Erdos77CellRules.diagonal_rectangle
 #print axioms Erdos77CellRules.disjoint_from_fibers

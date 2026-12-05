@@ -14,6 +14,8 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellFortyTwo.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellExponent.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellCritical.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellAtom.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellAtomCritical.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentFinite.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/port_first_moment.py'
 permissions:
@@ -88,7 +90,7 @@ jobs:
           for mod in BinaryFibers RamseyTripleEnergy BinaryGraphCaps BinaryBent BinaryTripleException; do
             cp "prerequisite/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
-          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold RamseyGridRules RamseyGridPacking ErdosGridRulesNative RamseyCellDensity RamseyCellGraph RamseyCellBooks RamseyCellGrid RamseyGridBinomial RamseyCellSufficient RamseyCellFortyTwo RamseyCellExponent RamseyCellCritical; do
+          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold RamseyGridRules RamseyGridPacking ErdosGridRulesNative RamseyCellDensity RamseyCellGraph RamseyCellBooks RamseyCellGrid RamseyGridBinomial RamseyCellSufficient RamseyCellFortyTwo RamseyCellExponent RamseyCellCritical RamseyCellAtom RamseyCellAtomCritical; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           cp "evidence/$RESEARCH/checkpoints/binary_local/pivot-drafts/RamseyPivotThreshold.lean" stage/

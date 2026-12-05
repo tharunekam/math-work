@@ -32,15 +32,17 @@ MODULES = {
     "RamseyGridPacking": 6,
     "ErdosGridRulesNative": 5,
     "RamseyCellDensity": 3,
-    "RamseyCellGraph": 3,
-    "RamseyCellBooks": 2,
+    "RamseyCellGraph": 4,
+    "RamseyCellBooks": 4,
     "RamseyCellGrid": 2,
     "RamseyGridBinomial": 3,
-    "RamseyCellSufficient": 2,
+    "RamseyCellSufficient": 3,
     "RamseyCellFortyTwo": 3,
     "ErdosFirstMomentExternal": 0,
     "ErdosCellFirstMoment": 3,
-    "RamseyCellCritical": 2
+    "RamseyCellCritical": 2,
+    "RamseyCellAtom": 1,
+    "RamseyCellAtomCritical": 1
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
