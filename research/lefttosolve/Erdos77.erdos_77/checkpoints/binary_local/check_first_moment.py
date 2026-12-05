@@ -16,7 +16,12 @@ MODULES = {
     "ErdosFirstMomentSharp": 5,
     "ErdosFirstMomentCluster": 3,
     "ErdosRamseyModel": 4,
-    "ErdosAlteration": 2
+    "ErdosAlteration": 2,
+    "ProbMethodCombinatorics.Ramsey": 0,
+    "ProbMethodCombinatorics.PropertyB": 0,
+    "ProbMethodCombinatorics.LocalLemma": 0,
+    "ErdosSpencerArithmetic": 4,
+    "ErdosSpencerChoir": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
@@ -34,10 +39,12 @@ def check(args):
         raise ValueError(version)
     records = {}
     for name, expected in MODULES.items():
-        path = source / (name + ".lean")
+        module_path = Path(*name.split("."))
+        path = (source / module_path).with_suffix(".lean")
         data = path.read_bytes()
         module = data.decode()
-        dependencies = re.findall(r"^import (\w+)\s*$", module, re.M)
+        imports = re.findall(r"^(?:public )?import ([A-Za-z0-9_.]+)\s*$", module, re.M)
+        dependencies = [dep for dep in imports if dep in MODULES]
         missing = [dep for dep in dependencies if dep not in records]
         if missing:
             raise ValueError(f"{name} has missing or unordered dependencies {missing}")
@@ -53,7 +60,8 @@ def check(args):
             declarations = ["Erdos77Bounds." + declaration for declaration in declarations]
         if len(set(declarations)) != expected or len(declarations) != expected:
             raise ValueError(f"{name}: incorrect number of declarations")
-        obj = build / (name + ".olean")
+        obj = (build / module_path).with_suffix(".olean")
+        obj.parent.mkdir(parents=True, exist_ok=True)
         cmd = [args.lean, "-j1", "-DwarningAsError=true", "--json", "--root=" + str(source), "-o", str(obj), str(path)]
         search_path = os.pathsep.join(filter(None, (str(build), args.core_overlay)))
         run = subprocess.run(cmd, env=dict(os.environ, LEAN_PATH=search_path), stdout=subprocess.PIPE,
