@@ -13,6 +13,8 @@ A concrete version using Ben Green's published B³≤7/2 bound is
 
 For comparison, the direct envelope using the same vertex constant gives about 0.4153758832350921. In particular every sufficiently large interval [0,N] has a positive proportion of missing triple labels, uniformly over all B₃ rows. That qualitative conclusion already follows from Green's cardinality bound alone. The ratio in (1), the signed-strip strictness and its explicit deficit in (2) describe the additional constraint here. No optimality for the decimal constant is asserted. Green's original result is [The number of squares and B_h[g] sets, Acta Arithmetica 100 (2001), 365–390, DOI 10.4064/aa100-4-6](https://doi.org/10.4064/aa100-4-6).
 
+The later [smooth signed test](SmoothTripleDensityDeficit.md) replaces the grid loss in (2) by a deficit exceeding 1/110000, giving the stronger upper bound 0.415367.
+
 ## Strict comparison with the vertex envelope
 
 For a maximizing sequence pass to a vague limit μ of N^(−1/3)Σ_(a∈A)δ_(a/N). It has no atoms, and F(x)=μ([0,x])≤B x^(1/3) for all x>0, by the definition of the finite extremal constant and compact-window convergence. All such limits satisfy the common signed capacity
