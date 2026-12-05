@@ -82,4 +82,11 @@ def recoverPrices (xs : List ℕ) (z H scale mode : ℕ) : List ℕ :=
       (fun a b => Nat.ble a.q b.q)
     uses.foldl (applyUse xs target mode) floor
 
+/-- First candidate and sparse vector primitives shared by positive-three charge recovery. -/
+abbrev firstCandidate := firstUse
+abbrev maskTotal := totalAtMask
+abbrev maskRaise := raiseMask
+abbrev maskExtreme := extremeIndex
+abbrev addPrice := increaseAt
+
 end MathFleet.W114.ZeroThree
