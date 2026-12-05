@@ -1,0 +1,115 @@
+name: Check the exact 135-site red-pair threshold and both sharp witnesses
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat/width135-selection.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 'a0e9cfa2c4dd57f5466684a3145ab09b3adf90cb'
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            reductions/Green14.W_3_17.R1.lean
+            reductions/Green14.W_3_17.R1.H1.R1.lean
+          sparse-checkout-cone-mode: false
+      - run: mkdir results
+      - name: Install the catalogue's Lean and Mathlib pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_dir="$PWD"
+          fc="$base_dir/formal"
+          pin=$(python3 -I -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')
+          mkdir -p "$fc"
+          git -C "$fc" init -q
+          git -C "$fc" fetch -q --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$pin"
+          git -C "$fc" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$fc" rev-parse HEAD)" = "$pin"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$fc"
+          lean --version | tee "$base_dir/results/lean-version.txt"
+          lake exe cache get > "$base_dir/results/cache.log" 2>&1
+          python3 -I - <<'PY' | tee ../results/dependencies.txt
+          import json, pathlib, subprocess
+          for p in json.loads(pathlib.Path('lake-manifest.json').read_text())['packages']:
+              tip = subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'], text=True).strip()
+              assert tip == p['rev'], (p['name'], tip, p['rev'])
+              print(p['name'], tip)
+          PY
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "OMA_FC=$fc" >> "$GITHUB_ENV"
+          printf '%s\n' "$pin" > ../results/revisions.txt
+      - name: Verify the source of the sharp 135-site threshold and the original affine consequence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic"
+          project="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat"
+          cd formal
+          lake build 'FormalConjectures.GreensOpenProblems.«14»'
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15930132825/zip -o "$RUNNER_TEMP/lower21.zip"
+          printf '%s  %s\n' d0bba838bbfebb57ee30861072e7d08b6e210633b769e3fff8394e4fb705e7b6 "$RUNNER_TEMP/lower21.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/lower21.zip" canonical-objects.tar.xz
+          printf '%s  %s\n' 7a3acf2d4bb5905906058dc3b290cdf4e01d7dcca50bdc22a0eadaeade5dac18 canonical-objects.tar.xz | sha256sum -c -
+          tar -xJf canonical-objects.tar.xz
+          cp "$code/Dyadic.lean" "$code/H4Density.lean" "$project/"*.lean .
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" > "$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log";return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/checksums.txt"
+            cp "$m.lean" "$m.olean" "$root/results/"
+          }
+          for m in FirstZeroRaw FirstWidthRaw Dyadic H4Density;do compile "$m";done
+          semantic_errors=0
+          for m in FirstZeroMeaning FirstWidthMeaning AdjacentThreshold; do
+            if ! compile "$m";then semantic_errors=$((semantic_errors+1));fi
+          done
+          node --max-old-space-size=5500 "$project/width135.cjs" . 150000
+          cmp Width135.json "$project/pure135-exact-lrat.json"
+          lean --run Dump135.lean > "$RUNNER_TEMP/source.txt"
+          python3 -I - <<'PY'
+          import os,pathlib
+          expected=pathlib.Path('Width135.cnf').read_text().splitlines()[1:]
+          observed=(pathlib.Path(os.environ['RUNNER_TEMP'])/'source.txt').read_text().splitlines()
+          assert len(expected)==len(observed)==12018
+          for i,(a,b) in enumerate(zip(expected,observed)):
+              assert sorted(set(map(int,a.split())))==sorted(set(map(int,b.split()))),i
+          print('All 12018 actual Lean formula rows agree with the independent numeric source.')
+          PY
+          xz -1 -c -T2 Width135.lrat > "$root/results/Width135.lrat.xz"
+          cp Width135.json "$root/results/"
+          sha256sum Width135.lrat Width135.cnf >> "$root/results/checksums.txt"
+          compile Width135
+          test "$semantic_errors" -eq 0
+          compile ExactAdjacentThreshold
+          compile OriginalAffine135
+          grep -F "'Green17FirstZero.exact_adjacent_red_threshold' depends on axioms:" "$root/results/ExactAdjacentThreshold.log"
+          grep -F "'Green17FirstZero.original_affine_135' depends on axioms:" "$root/results/OriginalAffine135.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-sharp-135-adjacent-red-threshold
+          path: results
