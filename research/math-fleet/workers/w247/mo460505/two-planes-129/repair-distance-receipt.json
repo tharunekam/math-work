@@ -1,0 +1,47 @@
+{
+  "scope": "Exact minimum original-block deletions needed to realize an arbitrary projected Steiner triple system on the 13 fixed directions in witness.json, in any partial six-uniform linear packing. No restriction on the choice of triple system or the three outside vertices of its rows.",
+  "source_commit": "00618ca6a9baa24482f2ec3d5d5f45bda27b7078",
+  "witness_commit": "bb56b83b3e9a31de684f27ddf7b6f1588851b410",
+  "min_deleted": 19,
+  "max_retained": 124,
+  "reason": "Each of the 15 original rows meeting the section in exactly two directions must be removed because that direction-pair requires a three-secant. With three further deletions, choose the subset of the 21 original three-secants actually lost (size 0 to 3). Their complements leave some direction-pairs to cover by a triangle decomposition. Enumerate each eligible inside triple and all three outside vertices, remove rows which exceed the remaining deletion budget, then pack the required rows without a repeated physical pair. This exhausts all eligible partial geometries. Retaining 124 original blocks is achieved by witness.json.",
+  "budget_three": {
+    "mandatory_two_secant_deletions": 15,
+    "original_three_secants": 21,
+    "additional_budget": 3,
+    "candidate_physical_rows_tested": 6699836,
+    "eligible_rows": 6343,
+    "lost_secant_subsets_examined": 1562,
+    "failed_cases": 1562,
+    "abstract_completions": 26,
+    "physical_packing_nodes": 107,
+    "witness": null
+  },
+  "budget_four_positive_control": {
+    "mandatory_two_secant_deletions": 15,
+    "original_three_secants": 21,
+    "additional_budget": 4,
+    "candidate_physical_rows_tested": 6699836,
+    "eligible_rows": 36968,
+    "lost_secant_subsets_examined": 1,
+    "failed_cases": 0,
+    "abstract_completions": 1,
+    "physical_packing_nodes": 228,
+    "witness": {
+      "deleted_secants_mask": 0,
+      "other_loss": [
+        99,
+        132,
+        40,
+        83
+      ],
+      "new_rows": [
+        "18451269663569485840",
+        "153122395939407872",
+        "4616189686774238210",
+        "2305843559240048648",
+        "36893532127884224544"
+      ]
+    }
+  }
+}
