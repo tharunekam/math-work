@@ -1,0 +1,7 @@
+# Effective positive-Pell specialization bound
+
+For a specified section write its x-coordinate as a(t)+s b(t), with s²=33t²+46t+17. The routine subtracts the polynomial parts of a and b and clears their coefficient denominators with M. What remains is w=A+s B for two proper rational functions A,B. If the original abscissa is integral then w is integral. Its limit along positive Pell parameters is λ√33 for a rational λ. If λ≠0 this limit lies strictly between consecutive integers l,l+1. Use these two thresholds. If λ=0 use −1,0,1; a nonregular section cannot make the norm for threshold zero identically zero.
+
+A threshold h can be attained only at a zero of the numerator of (A−h)²−(33t²+46t+17)B². The script bounds every real root of these numerator polynomials and both denominators by the classical Cauchy root bound. Above that cutoff the inequalities have the signs of the limiting interval. For limit zero, w is nonzero and has absolute value less than one. The two known positive Pell orbits then give a finite, exhaustive list to check. At a conjugate denominator pole the program specializes the group law on the actual positive branch so that removable poles contribute correctly.
+
+The hosted radius-two run covers 251 finite sections, counting torsion translates and identifying opposites. Its artifact records each stopping bound, every positive integral specialization found, and whether that input belongs to Sadowski's five. The run's outcome must be taken from the completed artifact.
