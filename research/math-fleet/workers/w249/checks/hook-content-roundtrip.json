@@ -1,0 +1,18 @@
+{
+  "scope": "Executable finite tests of the independent HC and HC* model",
+  "reference": "https://arxiv.org/abs/math/9807068",
+  "worker": "research/math-fleet/w249",
+  "source_commit": "1f90ddec2d338add77f85837663fa1e768c75a0d",
+  "source_path": "research/math-fleet/workers/w249/checks/hook_content_roundtrip.py",
+  "source_blob": "407bc17a0609c3bc75291953dc08c0a799499fd1",
+  "executed_command": "python3 ../w249-hook-content.py",
+  "source_validation": "The script executed in the interactive shell and the source stored at the immutable commit are byte-identical.",
+  "stdout": "11 shapes/alphabets; 1178 independently enumerated inputs in each direction; 300 random larger inputs\n",
+  "exit_status_observation": "The terminal returned to the shell prompt after the final success print; the integer shell status was not separately printed.",
+  "small_case_tests": [
+    "Every content input yielded a bounded semistandard tableau and an admissible hook array, preserved the stated weight, and was recovered by the inverse.",
+    "Every independently generated bounded semistandard tableau paired with every admissible hook array was mapped to a valid content array and recovered exactly by the forward map."
+  ],
+  "large_case_tests": "One hundred random examples each for row lengths [4,3,3,2], [6,6,4,3,1], and [9,8,7,6,5,4,3,2,1].",
+  "lean_status": "This finite evidence supplements the ongoing general Lean inverse proof."
+}
