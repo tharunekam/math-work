@@ -11,3 +11,5 @@ A refutation shows that the coloring has a positive chain of length five, a nega
 ## Verification
 
 The modular proof compiles against the seven registered reduction ancestors on Lean 4.33.1. Its final declaration is `OMA.solution`. The kernel reports `propext`, `Classical.choice`, and `Quot.sound`. The recorded source digest covers the exact module used for this check. [Kernel verification](https://github.com/tharunekam/math-work/actions/runs/47490176484) · [Verification record](verification/modular.json)
+
+The upstream single-file checker also accepted the 517,826-byte submission. Its SHA-256 is `a54f8f786691aebd4417c28b8680467b42e1a58cc816d94bf9c7769b0926530a`. An independent review reconstructed each geometric input and replayed the entire embedded certificate to the empty clause. [Accepted proof](../../../verification/oma-publication/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.lean) · [Raw verdict](../../../verification/oma-publication/receipts/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.json) · [Independent review](verification/independent-review.json)
