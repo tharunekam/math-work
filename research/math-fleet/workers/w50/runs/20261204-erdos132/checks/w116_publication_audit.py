@@ -44,19 +44,36 @@ def open_batch_additions(canonical_repo, canonical, wanted):
         numbers = [int(row.split()[0]) for row in queue.read_text().splitlines()]
         assert numbers and len(set(numbers)) == len(numbers)
         matches = {}
+        missing_heads = []
         for start in range(0, len(numbers), 96):
             group = numbers[start:start + 96]
-            refs = [f"+refs/pull/{n}/head:refs/batch/open/{n}" for n in group]
-            git(canonical_repo, "fetch", "--quiet", "--no-tags", "--depth=1",
-                "--filter=blob:none", "origin", *refs)
+            advertised = git(canonical_repo, "ls-remote", "origin",
+                             *[f"refs/pull/{n}/head" for n in group]).decode().splitlines()
+            live = {int(row.split()[1].split("/")[2]): row.split()[0] for row in advertised}
+            if live:
+                git(canonical_repo, "fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none",
+                    "--no-write-fetch-head", "origin", *sorted(set(live.values())))
             for n in group:
-                paths = git(canonical_repo, "ls-tree", "-r", "--name-only",
-                            f"refs/batch/open/{n}", "--", *sorted(base_missing)).decode().splitlines()
+                if n in live:
+                    paths = git(canonical_repo, "ls-tree", "-r", "--name-only",
+                                live[n], "--", *sorted(base_missing)).decode().splitlines()
+                else:
+                    missing_heads.append(n)
+                    pr = json.loads(subprocess.check_output(["gh", "api", f"repos/{UP}/pulls/{n}"]))
+                    if pr["state"] == "closed":
+                        continue
+                    pages = json.loads(subprocess.check_output(["gh", "api", "--paginate", "--slurp",
+                        f"repos/{UP}/pulls/{n}/files?per_page=100"]))
+                    files = [row for page in pages for row in page]
+                    assert len(files) == pr["changed_files"] and len(files) < 3000
+                    paths = sorted(base_missing.intersection(row["filename"] for row in files))
+                    confirm = json.loads(subprocess.check_output(["gh", "api", f"repos/{UP}/pulls/{n}"]))
+                    assert pr["head"]["sha"] == confirm["head"]["sha"]
                 if paths:
                     matches[str(n)] = paths
             if start % 960 == 0:
                 print(f"Examined {min(start + 96, len(numbers))}/{len(numbers)} batch trees", flush=True)
-        return len(numbers), matches
+        return len(numbers), matches, missing_heads
 
 
 def main():
@@ -77,7 +94,7 @@ def main():
     changed = [p for p, sha in manifest["prerequisite_blobs"].items()
                if git(upstream, "rev-parse", canonical + ":" + p).decode().strip() != sha]
     occupied = git(upstream, "ls-tree", "-r", "--name-only", canonical, "--", *sorted(targets)).decode().splitlines()
-    count, held = open_batch_additions(upstream, canonical, targets | set(SECOND_PATHS))
+    count, held, missing_heads = open_batch_additions(upstream, canonical, targets | set(SECOND_PATHS))
     overlaps = {n: sorted(targets.intersection(paths)) for n, paths in held.items()
                 if targets.intersection(paths)}
     second = {n: sorted(set(SECOND_PATHS).intersection(paths)) for n, paths in held.items()
@@ -92,7 +109,7 @@ def main():
     result = {"fork": head, "base": base, "main": canonical, "verified_files": len(files),
               "prerequisites": len(manifest["prerequisite_blobs"]), "changed_prerequisites": changed,
               "occupied_main_paths": occupied, "all_author_open_batches": count,
-              "all_author_path_collisions": overlaps, "second_distance_batch_collisions": second,
+              "unadvertised_heads_resolved_via_rest": missing_heads, "all_author_path_collisions": overlaps, "second_distance_batch_collisions": second,
               "pr_on_exact_head": [pr["html_url"] for pr in existing],
               "signed_earliest": signed["earliest"], "pending_earliest": pending["earliest"]}
     result["clear_to_file"] = not any([changed, occupied, overlaps, existing, signed["earliest"], pending["earliest"]])
