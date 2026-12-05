@@ -332,3 +332,6 @@ Twenty Cassini, period, fiber and resultant declarations and three algebraic spl
 
 
 At a fixed-height plateau above 3.11 quadrillion, four different CRT selection orders produced 8,778 distinct target integers. The unique minimum sampled is 3186443884748293 with exactly 7 indexed witnesses. The complete independent finite certificate classifies all 2,137 residuals using 2,088 proper divisors, 42 Fermat witnesses, and 7 recursive Lucas primality certificates. Four fresh nearby residue classes exclude every pilot point and define a follow-up search. No zero was found.
+
+
+Submitted the number-field analytic bridge to the presumed finite-prefix argument. The final Lean statement asserts divergence of the reciprocal sum over distinct rational primes with a degree-one prime ideal in an arbitrary number field. The source combines the pinned Dedekind pole, checked local bounds, and an attributed Apache-licensed port of the formal prime-ideal Euler product. Await the compiler verdict before treating the final statement as formal evidence.

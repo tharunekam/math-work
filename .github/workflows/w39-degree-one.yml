@@ -1,0 +1,61 @@
+name: W39 degree-one rational prime divergence
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-degree-one.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/degree-one/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/local-dedekind/DedekindLocal.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/degree-one/
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the runtime and restore compiled dependencies
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          mkdir results
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          { lake env lean --version; git rev-parse HEAD; git -C .lake/packages/mathlib rev-parse HEAD; } | tee ../results/pins.txt
+      - name: Compile the independent estimate, imported Euler product, and the unconditional theorem
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          packet="$PWD/evidence/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/degree-one"
+          local="$PWD/evidence/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/local-dedekind"
+          sha256sum "$packet"/*.lean "$packet"/LICENSE "$local"/DedekindLocal.lean > results/sources.sha256
+          cd formal
+          lake env python3 -u "$packet/check.py" "$packet" "$local" ../results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w39-degree-one-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
