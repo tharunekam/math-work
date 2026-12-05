@@ -284,3 +284,6 @@ A control and three adjacent scalar segments from the real certificate successfu
 
 
 Eight disjoint inclusive shards each cover 2^29 consecutive integers above the OEIS endpoint. Independent C++ implementations generate the legal summands and verify odd primality. Both preserve any exact zero with proper-factor evidence. The union check requires exact endpoints, identical zero lists and complete coverage in both runs. Archive the successful head-segment metrics and draft a separate Lean bridge from the explicit 6,286-bit summand to the registered counting function.
+
+
+The 6,286-bit root generator produced all 197 scalar segments and 9,403 inverse witnesses in 25.286 seconds. The transport proof stopped before checking the numerical modules because Mathlib's mul_nsmul lemma writes the scalar factors in the opposite order. Use commutativity of natural multiplication explicitly and repeat the bounded job.

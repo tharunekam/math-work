@@ -18,7 +18,7 @@ theorem advance {p n a b w k startScalar endScalar : Nat} [Fact p.Prime]
     S.Rep p a b (endScalar • V) := by
   obtain ⟨ws, hrun⟩ := hv
   have hi := Hex.ECPP.replayBits_rep hp hn Q V hq k (startScalar • V) hr hrun
-  rw [← he, add_nsmul, mul_nsmul]
+  rw [← he, add_nsmul, Nat.mul_comm (2 ^ k) startScalar, mul_nsmul]
   exact hi
 
 end W39Segment
