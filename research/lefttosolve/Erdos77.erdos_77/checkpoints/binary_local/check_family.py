@@ -26,6 +26,12 @@ MODULES = {
     "BinaryArbitraryClique": 3, "BinaryLabelledClique": 3,
     "RamseyOneSidedEnergy": 3, "RamseyOneSidedBound": 2, "RamseyPositiveFour": 1, "RamseyPositiveScale": 2, "RamseyMonochromeFour": 2,
     "RamseySwitchRigidity": 2, "RamseySwitchGraph": 4, "RamseySwitchPlane": 4, "RamseySwitchCount": 2, "RamseySwitchScale": 3,
+    "RamseySwitchKernel": 4,
+    "RamseySwitchWitness": 2,
+    "RamseySwitchSingle": 3,
+    "RamseySwitchIff": 2,
+    "RamseySwitchMajority": 2,
+    "RamseySwitchCliques": 4,
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
