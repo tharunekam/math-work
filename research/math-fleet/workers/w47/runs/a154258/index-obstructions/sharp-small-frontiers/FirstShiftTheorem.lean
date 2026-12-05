@@ -31,12 +31,12 @@ private theorem mod_of_odd {n : ℕ} (h : Odd n) : n % 2 = 1 := by
 theorem certify {M r h s t : ℕ} (hM : 0 < M) (unit : r.Coprime M)
     (hcut : h < Nat.fib 26) (hs : 1 < s) (ht : 1 < t)
     (eligible : Nat.fib s % 2 = 1 ∨ Nat.fib t % 2 = 1)
-    (matches : shift s t = h) (checked : Check M r h) : Occurs h := by
+    (shift_eq : shift s t = h) (checked : Check M r h) : Occurs h := by
   intro bound
   obtain ⟨p, hpbig, hp, hm⟩ := Nat.forall_exists_prime_gt_and_modEq
     (bound+M+2) hM.ne' unit
   refine ⟨p+h, p, s, t, by omega, hp, hp.odd_of_ne_two (by omega), hs, ht,
-    eligible.imp odd_of_mod odd_of_mod, matches, by rw [matches], ?_⟩
+    eligible.imp odd_of_mod odd_of_mod, shift_eq, by rw [shift_eq], ?_⟩
   intro p' u v hp' _ hu hv heq hsum
   by_contra! small
   have hu' : u < 26 := by
