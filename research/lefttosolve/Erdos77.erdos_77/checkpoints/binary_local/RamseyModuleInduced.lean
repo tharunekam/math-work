@@ -25,8 +25,10 @@ theorem induced_module_is_critical {X : Type*} [Fintype X] (A : SimpleGraph X)
   have inj : Function.Injective paste:=by
     rintro (a|a) (b|b) eqn
     · exact congrArg Sum.inl (Subtype.ext eqn)
-    · exact (a.property (eqn.symm ▸ b.property)).elim
-    · exact (b.property (eqn ▸ a.property)).elim
+    · change a.1=b.1 at eqn
+      exact (a.property (eqn.symm ▸ b.property)).elim
+    · change a.1=b.1 at eqn
+      exact (b.property (eqn ▸ a.property)).elim
     · exact congrArg Sum.inr (Subtype.ext eqn)
   have onto : Function.Surjective paste:=by
     intro a
@@ -44,7 +46,7 @@ theorem induced_module_is_critical {X : Type*} [Fintype X] (A : SimpleGraph X)
       rintro (a|a) (b|b)
       · rfl
       · exact cross a b
-      · exact A.adj_comm.trans (cross b a)
+      · exact (A.adj_comm a.1 b.1).trans (cross b a)
       · rfl }
   have card:=Fintype.card_congr (Equiv.ofBijective paste ⟨inj,onto⟩)
   rw [Fintype.card_sum] at card
@@ -53,7 +55,10 @@ theorem induced_module_is_critical {X : Type*} [Fintype X] (A : SimpleGraph X)
   have r:=(SimpleGraph.CliqueFree.comap emb.isContained red)
   have b:=(SimpleGraph.CliqueFree.comap (SimpleGraph.Embedding.complEquiv emb).isContained blue)
   have bound:=module_is_critical G H touch size r b
-  simpa only [W,Fintype.card_coe] using bound
+  have cardW : Fintype.card W=M.card:=Fintype.card_of_finset' M (fun _=>Iff.rfl)
+  change SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1)=M.card+1
+  rw [←cardW]
+  exact bound
 
 end Erdos77Modules
 
