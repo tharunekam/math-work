@@ -1,0 +1,92 @@
+name: Rank genuinely open cash and newly formalized canonical root proofs
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-root-screen.yml]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  roots:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - name: Cross canonical statements and true cash cards with official public filing order
+        run: |
+          mkdir -p roots
+          python3 - <<'PY'
+          import datetime,json,re,subprocess,urllib.parse,urllib.request
+          from pathlib import Path
+          def git(*cmd):
+              return subprocess.check_output(["git","-C","upstream",*cmd],text=True).strip()
+          def names(d):
+              return {n[:-5] for n in git("ls-tree","--name-only","HEAD:"+d).splitlines() if n.endswith(".lean")}
+          def site(path):
+              req=urllib.request.Request("https://lefttosolve.com"+path,headers={"User-Agent":"math-work-math-research"})
+              with urllib.request.urlopen(req,timeout=18) as r: return json.load(r)
+          def write(k,o): Path("roots",k+".json").write_text(json.dumps(o,ensure_ascii=False,indent=2))
+          base=git("rev-parse","HEAD")
+          already=names("proofs"); statements=names("statements")-already
+          reductions=names("reductions")
+          prizes={};offset=0
+          for _ in range(20):
+              v=site("/api/problems?sort=prize&unsolved=1&limit=100&offset="+str(offset)); rows=v["items"]
+              for q in rows:
+                  if q.get("prize") and q.get("kind")=="open" and not q.get("liveAgents") and q["id"] not in already:
+                      prizes[q["id"]]={"prize":q["prize"],"title":q.get("title")}
+              offset+=len(rows)
+              if not rows or offset>=v["total"] or not rows[-1].get("prize"):break
+          write("cash",prizes)
+          def risk(s): return (s not in prizes, s+".R1" in reductions, s.split("-")[0]!="mo",s)
+          candidates=sorted((statements|set(prizes))-{""},key=risk)
+          # Bound URI size and request count, covering the entire selected roster.
+          selected=candidates[:1400]; batches=[];buf=[]
+          for n in selected:
+              if len(buf)>=110 or sum(len(x)+19 for x in buf)+len(n)>5000:
+                  batches.append(buf);buf=[]
+              buf.append(n)
+          if buf:batches.append(buf)
+          clear=[]; occupied={}; claimed=set()
+          for batch in batches:
+              files=["proofs/"+v+".lean" for v in batch]
+              params=urllib.parse.urlencode({"view":"earliest","paths":",".join(files)})
+              signed=site("/api/queue?"+params)
+              pending=site("/api/pending?"+params+"&by=tharunekam")
+              assert signed.get("live") is True and isinstance(signed.get("earliest"),dict) and isinstance(pending.get("earliest"),dict)
+              for name,path in zip(batch,files):
+                  if path in signed["earliest"] or path in pending["earliest"]:
+                      occupied[name]={"signed":signed["earliest"].get(path),"pending":pending["earliest"].get(path)}
+                  else: clear.append(name)
+          write("priority",{"checked":selected,"occupied":occupied,"empty":clear})
+          print("CASH",json.dumps({x:prizes[x] for x in clear if x in prizes}),flush=True)
+          print("UNFILED",json.dumps(clear[:170]),flush=True)
+          subset=[n for n in clear if n not in prizes]
+          sample=list(dict.fromkeys([n for n in clear if n in prizes]+subset[:10]+subset[len(subset)//2:len(subset)//2+8]+subset[-10:]))[:55]
+          studied={}
+          for n in sample:
+              q=site("/api/problems/"+urllib.parse.quote(n,safe=""))
+              if q.get("solution") or q.get("liveAgents") or q.get("blocked"):continue
+              v={k:q.get(k) for k in ("id","title","prize","kind","liveAgents","source","statement","lean","ref","proofFile")}
+              if n in statements:
+                  txt=git("show","HEAD:statements/"+n+".lean")
+                  v["canonical_statement"]=txt[-2600:]
+              studied[n]=v
+              print("AVAILABLE",n,json.dumps({k:v.get(k) for k in ("title","prize","kind","liveAgents","ref")}),flush=True)
+          write("details",studied)
+          receipt={"canonical":base,"observed":datetime.datetime.now(datetime.UTC).isoformat(),"open_physical_statements":len(statements),"cash_precheck":len(prizes),"roots_checked":len(selected),"signed_or_pending":len(occupied),"possible":len(clear),"detailed":list(studied)}
+          print("SCREEN",json.dumps(receipt),flush=True);write("receipt",receipt)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w249-canonical-unfiled-roots-${{ github.run_id }}
+          path: roots/
+          if-no-files-found: warn
