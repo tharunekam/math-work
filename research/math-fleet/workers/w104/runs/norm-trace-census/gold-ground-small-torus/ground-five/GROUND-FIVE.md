@@ -10,7 +10,7 @@ The same list transports under simultaneous compositional inversion of the resid
 
 ## A character test and explicit Weil bound
 
-If 4 divides m, then 5 divides q−1. Otherwise m≡2 modulo four. The derivative of the ground map x↦x⁵ is 1+x⁴+x. Its fibres have four elements whenever T(y)=1, where T is the relative trace K→GF(4). This follows from the four-element kernel of x↦x⁴+x, equality of kernel and trace-image dimensions in the usual additive Hilbert 90 identity, and T(1)=1.
+If 4 divides m, then 5 divides q−1. Otherwise m≡2 modulo four. The derivative of the ground map x↦x⁵ is 1+x⁴+x. Its fibres have four elements whenever T(y)=1, where T is the relative trace K→GF(4). This follows from the four-element kernel of x↦x⁴+x, the inclusion of the image in the trace-zero subspace and equality of their dimensions, and T(1)=1.
 
 Define H₀=0, H₁=1 and Hᵢ₊₂=Hᵢ₊₁+zHᵢ. For the two roots x,x+1 of X²+X=z, induction gives Hᵣ(z)=xʳ+(x+1)ʳ. When the absolute trace of z is one these roots lie outside K, their K-conjugates are each other's increment partners, and both norms equal z. Put F(z)=z^((5−r)/2)Hᵣ(z). Writing d=r+h(q+1), 2h≡5−r modulo q−1, shows that the actual derivative at either root is precisely F(z). Consequently a single nonzero z with absolute trace one and T(F(z))=1 yields six original inputs.
 
