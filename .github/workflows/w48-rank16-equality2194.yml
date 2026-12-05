@@ -1,0 +1,41 @@
+name: W48 depth-16 equality at 2194 over 3375
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-rank16-equality2194.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/depth16_equality2194.py'
+permissions:
+  contents: write
+concurrency:
+  group: w48-rank16-equality2194
+  cancel-in-progress: false
+jobs:
+  enumerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        second: [1, 2, 3, 4]
+        half: [0, 1]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+      - name: Restore the checked prefix-sharded solver
+        working-directory: research/lefttosolve/Erdos41.erdos_41
+        run: |
+          set -euo pipefail
+          python depth16_anchor_prefix.py
+      - name: Enumerate and durably save each third rank
+        env:
+          SECOND: ${{ matrix.second }}
+          HALF: ${{ matrix.half }}
+        run: |
+          set -euo pipefail
+          git config user.name 'math-fleet w48'
+          git config user.email 'math-fleet-w48@users.noreply.github.com'
+          python research/lefttosolve/Erdos41.erdos_41/depth16_equality2194.py "$SECOND" "$HALF"
