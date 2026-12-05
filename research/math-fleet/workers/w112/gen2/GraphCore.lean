@@ -96,7 +96,7 @@ private theorem cut_edge {m : ℕ} (F P : Face m) {u v : Fin m}
     have no : (insert u (insert v F)).erase x ∉ P.image (fun i => insert i F) := by
       intro h
       obtain ⟨i,_,ei⟩ := Finset.mem_image.mp h
-      exact (Finset.notMem_erase x _) (ei ▸ Finset.mem_insert_of_mem (a:=i) hx)
+      exact (Finset.notMem_erase x _) (ei ▸ Finset.mem_insert_of_mem (b:=i) hx)
     simp [cutCochain,no]
   rw [Finset.sum_insert uf',Finset.sum_insert vf,Finset.erase_insert uf',ev,zero,
     add_zero,cut_value F P vf,cut_value F P uf]
