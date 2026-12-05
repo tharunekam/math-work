@@ -14,20 +14,29 @@ theorem labeling_eq_of_close {s : Finset Cell} {M D E : ℤ}
     (hK : ∀ c ∈ s, InBand M E (paddedRank s K c) (t c)) : L = K := by
   apply Equiv.ext
   intro c
-  apply Fin.ext
-  have hl := hL c.val c.property
-  have hk := hK c.val c.property
-  simp only [paddedRank, dif_pos c.property, InBand] at hl hk
-  by_contra hn
-  rcases lt_or_gt_of_ne hn with h | h
-  · have le : (((L c).val : ℤ) + 1) + 1 ≤ ((K c).val : ℤ) + 1 := by omega
-    have q := mul_le_mul_of_nonneg_left le hm
-    rw [mul_add M (_ + 1) 1, mul_one] at q
-    omega
-  · have le : (((K c).val : ℤ) + 1) + 1 ≤ ((L c).val : ℤ) + 1 := by omega
-    have q := mul_le_mul_of_nonneg_left le hm
-    rw [mul_add M (_ + 1) 1, mul_one] at q
-    omega
+  let a : ℤ := ((L c).val : ℤ) + 1
+  let b : ℤ := ((K c).val : ℤ) + 1
+  have h₁ : InBand M D a (t c.val) := by
+    simpa only [a, paddedRank, dif_pos c.property] using hL c.val c.property
+  have h₂ : InBand M E b (t c.val) := by
+    simpa only [b, paddedRank, dif_pos c.property] using hK c.val c.property
+  have step (r s : ℤ) (hrs : r < s) : M*r + M ≤ M*s := by
+    calc
+      M*r + M = M * (r+1) := by ring
+      _ ≤ M*s := mul_le_mul_of_nonneg_left (by omega) hm
+  have same : a = b := by
+    rcases lt_trichotomy a b with hab | he | hba
+    · have apart := step a b hab
+      have top := h₁.2
+      have bottom := h₂.1
+      omega
+    · exact he
+    · have apart := step b a hba
+      have top := h₂.2
+      have bottom := h₁.1
+      omega
+  have values : ((L c).val : ℤ) = ((K c).val : ℤ) := add_right_cancel same
+  exact Fin.ext (by exact_mod_cast values)
 
 theorem gridPad_bands {s : Finset Cell} (rank t : HCGrid) {M D : ℤ} (hd : 0 ≤ D)
     (h : ∀ c ∈ s, InBand M D (rank c) (t c)) (c : Cell) :
