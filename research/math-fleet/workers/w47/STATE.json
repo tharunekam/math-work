@@ -6,7 +6,7 @@
   "run_id": "w47-a154258-20261204",
   "status": "IN_PROGRESS",
   "timestamp_utc": "2026-12-04T22:14:03Z",
-  "updated_utc": "2026-12-05T10:11:25Z",
+  "updated_utc": "2026-12-05T11:28:41Z",
   "upstream_base": "11978ba2c65c65b87f0594127d407432ffb7174a",
   "latest_canonical_main_with_matching_statement": "d78bcb588ac3eb4057842895bf2e347c967c414e",
   "statement_sha256": "5bf5fa4dd69bea6719ca818c4df2dd943658cf1492dbd9e2b0d664fbb81a9f7d",
@@ -308,10 +308,10 @@
       "scope": "Supporting modules, not root. The job logs contain only linter warnings in new files."
     },
     "pointwise_distinct_factors": {
-      "minimum": 30,
+      "minimum": 32,
       "even_n_lower": "867809064548559230",
       "odd_n_lower": "912170351456154965",
-      "unrestricted_finite_receipt": "research/math-fleet/workers/w47/runs/a154258/cardinal-25/unrestricted-native-29.json",
+      "unrestricted_finite_receipt": "research/math-fleet/workers/w47/runs/a154258/cardinal-25/unrestricted-native-31.json",
       "smaller_input_floor": {
         "minimum": 27,
         "even_n_lower": "818938183127480",
@@ -343,15 +343,23 @@
     },
     "core_arithmetic_prefix": {
       "lower": 5,
-      "upper": 65535,
-      "proof": "A154258.Bits.Cert65535.core_prefix",
-      "run": "2ae179ef0b847d4f9c03b875a7dc2cc8cb41c1e8",
-      "receipt": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/clean-65535.json",
-      "scope": "Kernel-verified all mathematical conditions in core Nat definitions. The separate exact upstream Mathlib signature bridge is under verification.",
-      "mathlib_transfer": "Kernel verified by CoreMathlib.represents_iff_upstream and Exact65535.exact_mathlib_prefix"
+      "upper": 1000000,
+      "count": 999996,
+      "proof": "A154258.Bits.Cert1000000.Basis.core_million",
+      "source_commit": "df451783757a4d59190b2e5b3687d87c951567eb",
+      "receipt": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/basis/core-million-58.json",
+      "scope": "Pinned Lean verified every elementary witness condition. The previously checked CoreMathlib.represents_iff_upstream equates these conditions to the registered predicate. The new direct wrapper is submitted to the 115-module hosted rebuild.",
+      "mathlib_equivalence": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/core-mathlib-receipt.json",
+      "hosted_rebuild": "https://github.com/tharunekam/math-work/actions/runs/47513726422"
     },
     "formal_finite_number": 65531,
-    "exact_prefix_receipt": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/exact-65535.log"
+    "exact_prefix_receipt": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/exact-65535.log",
+    "fixed_progression_mean": {
+      "period": 720,
+      "both_parities_coefficient_below_one": true,
+      "finite_coefficient_receipt": "research/math-fleet/workers/w47/runs/a154258/local-moment/verified-subunit.json",
+      "analytic_derivation": "research/math-fleet/workers/w47/runs/a154258/local-moment/SUBUNIT-FIRST-MOMENTS.md"
+    }
   },
   "remaining": "Prove that every n ≥ 5 has an eligible prime residual or exhibit a certified counterexample. A pointwise lower bound on the number of distinct least factors allows all of the residuals to be composite.",
   "verification_notes": "research/math-fleet/workers/w47/runs/a154258/CHECKS.md",

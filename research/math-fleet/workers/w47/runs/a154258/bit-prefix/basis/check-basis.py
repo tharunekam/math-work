@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import resource
 import shutil
 import subprocess
 import time
@@ -25,15 +24,18 @@ for name in options.modules:
     start = time.monotonic()
     print("checking", name, flush=True)
     with Path(name + ".log").open("w") as stream:
-        result = subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT)
+        with subprocess.Popen(cmd, stdout=stream, stderr=subprocess.STDOUT) as process:
+            _, status, usage = os.wait4(process.pid, 0)
+            process.returncode = os.waitstatus_to_exitcode(status)
+            code = process.returncode
     output = Path(name + ".log").read_text()
-    verified = (result.returncode == 0 and Path(name+".olean").is_file()
+    verified = (code == 0 and Path(name+".olean").is_file()
                 and all(w not in output for w in ["sorryAx", "warning:", "error:"]))
     row = dict(module=name, lean=version, command=cmd,
                source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-               exit=result.returncode, output=output, verified=verified,
+               exit=code, output=output, verified=verified,
                elapsed_seconds=round(time.monotonic()-start, 3),
-               peak_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+               peak_kib=usage.ru_maxrss,
                lean_path=os.environ.get("LEAN_PATH"))
     if verified:
         row["olean_sha256"] = hashlib.sha256(Path(name+".olean").read_bytes()).hexdigest()
