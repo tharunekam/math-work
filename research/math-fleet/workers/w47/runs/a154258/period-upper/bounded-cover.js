@@ -30,5 +30,5 @@ function check(D,parity,samples=24576,seed=457117,nodeLimit=20000) {
  return {period_upper:D,parity,universe_count:all.length,prime_periods:all.map(r=>[r.p,r.t]),layers,
    core:core.map(r=>r.p),samples,seed,nodeLimit,search:result};
 }
-module.exports={check};
+module.exports={check,matrix};
 if(require.main===module)console.log(JSON.stringify(check(...process.argv.slice(2).map(Number)),null,2));
