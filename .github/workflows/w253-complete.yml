@@ -5,6 +5,9 @@ on:
     paths: [.github/workflows/w253-complete.yml]
 permissions:
   contents: read
+concurrency:
+  group: w253-whole-stock-check
+  cancel-in-progress: true
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
@@ -16,7 +19,7 @@ jobs:
         with:
           path: evidence
           fetch-depth: 2
-          ref: 16386934cd1e1a7e398a5d117c072908fe37523f
+          ref: 4d704aceebd509f2636cb30b659192e7c201ccce
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w253
@@ -61,7 +64,7 @@ jobs:
           exec > >(tee results/setup.log) 2>&1
           trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
           for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
-          test "$(git -C evidence rev-parse HEAD)" = 16386934cd1e1a7e398a5d117c072908fe37523f
+          test "$(git -C evidence rev-parse HEAD)" = 4d704aceebd509f2636cb30b659192e7c201ccce
           test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
           installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
