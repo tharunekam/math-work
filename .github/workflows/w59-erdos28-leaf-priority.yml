@@ -1,0 +1,23 @@
+name: Check Erdős 28 cardinality-split leaf priority
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - 'research/math-fleet/workers/w59/runs/20261205-publication/erdos28-leaf-priority.json'
+      - '.github/workflows/w59-erdos28-leaf-priority.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out bound intake paths
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-publication
+      - name: Fetch the current public upstream main tree
+        run: git clone --depth 1 --no-checkout --filter=blob:none --single-branch --branch main https://github.com/lefttosolve2/open-math-agents.git upstream
+      - name: Read the main tree, signed priority, and pending pull requests
+        run: python3 research/math-fleet/workers/w59/runs/20261205-publication/verify_publication_priority.py research/math-fleet/workers/w59/runs/20261205-publication/erdos28-leaf-priority.json
