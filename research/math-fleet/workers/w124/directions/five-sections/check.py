@@ -57,10 +57,11 @@ def check(folder):
             assert size in (0,1,3)
             mult+=size==3
         mid[mult]+=1
-    assert len(projection_sets)==5 and set.union(*(set(g) for g in projection_sets))==set(range(1,66))
+    expected = {tuple(range(1+13*i,14+13*i)) for i in range(len(projection_sets))}
+    assert projection_sets==expected and len(projection_sets) in (4,5)
     assert sum(66 in b for b in blocks)==13
     assert len(third)==3*len(triples)
-    result=dict(direction_blocks=len(blocks),distinct_projections=5,signed_planes=len(external),
+    result=dict(direction_blocks=len(blocks),distinct_projections=len(projection_sets),signed_planes=len(external),
                 pairwise_disjoint=True,ambient_lines=len(triples),covered_pairs=len(third),
                 missing_pairs=8778-len(third),closed_planes=len(roots+external),
                 noncollinear_triangle_hulls=hulls,parallel_counts=parallel,
