@@ -241,7 +241,7 @@ theorem exists_rainbow_coloring {V T : Type*} [Fintype V] [DecidableEq V] [Decid
 
 end Green69Fleet
 
-/-!
+/-
 The parent reduction of @julianibarz chooses one triple from each rich line.
 We retain enough information about each representative to allow every permutation
 of its vertices. In particular, any two vertices recover the original line.

@@ -1,7 +1,7 @@
 import OMAReductions.R_Green69_green_69_R5
 import Mathlib
 
-/-!
+/-
 The parent reduction of @julianibarz chooses one triple from each rich line.
 We retain enough information about each representative to allow every permutation
 of its vertices. In particular, any two vertices recover the original line.
