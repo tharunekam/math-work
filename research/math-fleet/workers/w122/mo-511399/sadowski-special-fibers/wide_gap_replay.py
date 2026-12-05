@@ -42,15 +42,35 @@ def quotient(a,b):
     return min(v),max(v)
 def sub(a,b):return a[0]-b[1],a[1]-b[0]
 def combine(a,b):return a[0]+b[0],a[1]+b[1]
-def make(abc,op,limit):
-    bits,D,i,j,period=op;a,b=abc[i],abc[j];h=2*a*b;k=b-a;E,F,order=(large_unit if bits>40000 else short_unit)(D,limit)
+def make(abc,op,limit,unit_solver=None,norm_solver=None,log_solver=logquad):
+    bits,D,i,j,period=op;a,b=abc[i],abc[j];h=2*a*b;k=b-a;E,F,order=(unit_solver or (large_unit if bits>40000 else short_unit))(D,limit)
     assert period==order and E.bit_length()==bits;umax=int(((fmpz(k)**2*(fmpz(E)+1))//2).isqrt())
     seeds={(k,0)};fs=factorint(k)
-    for u,v in (checked_records if bits>40000 else records)(D,k,fs,umax):
+    for u,v in (norm_solver or (checked_records if bits>40000 else records))(D,k,fs,umax):
         assert u*u-D*v*v==k*k and 0<v and u<=umax;seeds.update(((u,-v),(u,v)))
-    unit=logquad(E,F,D);lc=lograt(k*k,1)
-    ls=[logquad(u,v,D) if v>=0 else sub(lc,logquad(u,-v,D)) for u,v in sorted(seeds)]
+    unit=log_solver(E,F,D);lc=lograt(k*k,1)
+    ls=[log_solver(u,v,D) if v>=0 else sub(lc,log_solver(u,-v,D)) for u,v in sorted(seeds)]
     return unit,ls,h
+
+def check_gap(first,second,gap):
+    E,A,h=first;F,B,hh=second;tau=quotient(E,F)
+    options=[]
+    for p,q in convergents(sum(tau)/2):
+        if q>10**280:break
+        if q<10**212:continue
+        high=max(abs(q*v-p) for v in tau);high=ceil(high.numerator*K,high.denominator)
+        if H*high<K//1000:options.append((p,q,high))
+    offset=lograt(hh,h);d=sha256();mx=0
+    for x in A:
+        for y in B:
+            l,u=quotient(sub(combine(offset,x),y),F);l=l.numerator*K//l.denominator;u=ceil(u.numerator*K,u.denominator)
+            for p,q,high in options:
+                k=(q*(l+u)+K)//(2*K);ll=q*l-k*K;uu=q*u-k*K
+                if ll*uu>0 and 2*max(abs(ll),abs(uu))<=K and min(abs(ll),abs(uu))-H*high>K//1000:
+                    d.update(f'{p},{q},{k}\n'.encode());mx=max(mx,q);break
+            else:raise ArithmeticError('inconclusive gap')
+    assert d.hexdigest()==gap['gap_digest'] and mx==int(gap['max_q']) and len(A)*len(B)==gap['pairs']
+    return len(A),len(B),d.hexdigest()
 
 def verify(i):
     scan=json.loads((root/f'wide-paired-{i}.json').read_bytes());s=json.loads((root/f'wide-independent-complete-{i}.json').read_bytes());abc=scan['abc'];checks=[];dgr=sha256()
@@ -60,24 +80,9 @@ def verify(i):
         if 'orbit_obstruction' in gap:
             from verify_orbit_sieve import replay
             assert replay(gap['orbit_obstruction']);continue
-        a,b=z['legs'][:2];E,A,h=make(abc,a,scan['limit']);F,B,hh=make(abc,b,scan['limit']);tau=quotient(E,F)
-        options=[]
-        for p,q in convergents(sum(tau)/2):
-            if q>10**280:break
-            if q<10**212:continue
-            high=max(abs(q*v-p) for v in tau);high=ceil(high.numerator*K,high.denominator)
-            if H*high<K//1000:options.append((p,q,high))
-        offset=lograt(hh,h);d=sha256();mx=0
-        for x in A:
-            for y in B:
-                l,u=quotient(sub(combine(offset,x),y),F);l=l.numerator*K//l.denominator;u=ceil(u.numerator*K,u.denominator)
-                for p,q,high in options:
-                    k=(q*(l+u)+K)//(2*K);ll=q*l-k*K;uu=q*u-k*K
-                    if ll*uu>0 and 2*max(abs(ll),abs(uu))<=K and min(abs(ll),abs(uu))-H*high>K//1000:
-                        d.update(f'{p},{q},{k}\n'.encode());mx=max(mx,q);break
-                else:raise ArithmeticError('inconclusive gap')
-        assert d.hexdigest()==gap['gap_digest'] and mx==int(gap['max_q']) and len(A)*len(B)==gap['pairs']
-        checks.append([j,len(A),len(B),d.hexdigest()]);dgr.update(d.digest())
+        a,b=z['legs'][:2];aa=make(abc,a,scan['limit']);bb=make(abc,b,scan['limit'])
+        na,nb,digest=check_gap(aa,bb,gap)
+        checks.append([j,na,nb,digest]);dgr.update(bytes.fromhex(digest))
     result=dict(index=i,checked_orbit_pairs=sum(a*b for _,a,b,_ in checks),classes=checks,combined_digest=dgr.hexdigest())
     (root/f'wide-replay-{i}.json').write_text(json.dumps(result,separators=(',',':'))+'\n');print('REPLAY',i,result['checked_orbit_pairs'],flush=True)
 if __name__=='__main__':

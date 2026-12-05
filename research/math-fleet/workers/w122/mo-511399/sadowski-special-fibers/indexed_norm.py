@@ -71,6 +71,7 @@ class PrincipalCycle:
             length=self.period;jump=self.full
 
 def indexed_records(D,k,factors,limit,cycle=None):
+    if limit<=k:return
     if isqrt(D)**2==D:
         yield from records(D,k,factors,limit);return
     pc=cycle or PrincipalCycle(D);tables=[]

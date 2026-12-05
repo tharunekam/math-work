@@ -17,11 +17,14 @@ root=Path(__file__).resolve().parent
 def run(t,j):
     A=[1,12*t+7,12*t*t+19*t+8];st=next(r for r in json.loads((root/'integral-classes.json').read_bytes()) if r['t']==t);ds=st['classes'][j]['squarefree']
     R=[A[0]*A[1],A[0]*A[2],A[1]*A[2]];B=sum(R);C=sum(a*b for a,b in combinations(R,2));dd=9**6*prod((a-b)**2 for a,b in combinations(R,2));shortA=81*C-27*B*B;log=lambda z:3*len(str(z));c1=11*(isqrt(dd)+1)*(8+log(dd))**4;c2=10**4*max(16*shortA**2,256*dd);HH=5*10**64*c1*log(c1)*(c1+log(c2));assert HH<10**200
-    options=[]
+    options=[];catalog=root/f'fiber-regulator-{t}.json'
+    cached={row[1]:row[0] for row in json.loads(catalog.read_bytes())['legs'][j]} if catalog.exists() else {}
     for l,m in combinations(range(3),2):
         D=int(prod(p for p,e in factorint(A[l]*A[m]*ds[3-l-m]).items() if e%2));hint=root/f'regulator-D-{D}.json'
-        if not hint.is_file():continue
-        est=json.loads(hint.read_bytes())[1];k=A[m]-A[l];fac=factorint(k);ns=prod(1+sum(root_count(D,p,2*i) for i in range(1,e+1)) for p,e in fac.items())
+        est=cached.get(D)
+        if est is None and hint.is_file() and hint.stat().st_size:est=json.loads(hint.read_bytes())[1]
+        if est is None:continue
+        k=A[m]-A[l];fac=factorint(k);ns=prod(1+sum(root_count(D,p,2*i) for i in range(1,e+1)) for p,e in fac.items())
         options.append((est*ns,est,D,l,m,ns))
     options.sort();legs=[];summary=[]
     for cost,est,D,l,m,ns in options[:2]:
