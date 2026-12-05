@@ -27,6 +27,25 @@ def prune(source, ranges, output):
     declaration = re.compile(
         r"(?:@\[[^\]\n]*\]\s*)*(?:(?:public|private|protected|noncomputable)\s+)*"
         r"(?:theorem|lemma|def|abbrev)\s+")
+    def named_command(text):
+        # Lean source ranges may start at the declaration's doc comment.
+        while text.startswith('/--'):
+            depth = 1
+            pos = 3
+            while pos < len(text) and depth:
+                if text.startswith('/-', pos):
+                    depth += 1
+                    pos += 2
+                elif text.startswith('-/', pos):
+                    depth -= 1
+                    pos += 2
+                else:
+                    pos += 1
+            if depth:
+                return False
+            text = text[pos:].lstrip()
+        return declaration.match(text) is not None
+
     conditional = re.compile(r"(?:\b(?:in|then|else|where|do)|:=)\s*$")
     for filename in sorted((source / "EuclideanMidpointRigidity").glob("*.lean")):
         relative = filename.relative_to(source)
@@ -60,7 +79,7 @@ def prune(source, ranges, output):
         for a, b, required in groups:
             prefix = content[:a]
             line_start = prefix.rfind("\n") + 1
-            if required or prefix[line_start:].strip() or not declaration.match(content[a:b]):
+            if required or prefix[line_start:].strip() or not named_command(content[a:b]):
                 continue
             # A scoped option, an omit/include, an attribute or a dependent
             # preceding command can require this declaration syntactically.
