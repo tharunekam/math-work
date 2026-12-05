@@ -187,4 +187,66 @@ theorem scalar27_period : 2^18 % 27 = 1 ∧ (2^9+1)%27 = 0 := by decide +kernel
 #print axioms scalar19_residue
 #print axioms scalar27_period
 
+/-- Reduce an arbitrary power to a checked modular period. -/
+theorem power_period {q period : Nat} (hq : 1 < q)
+    (hp : 2^period % q = 1) (a : Nat) :
+    2^a % q = 2^(a%period) % q := by
+  have hpow (k : Nat) : (2^period)^k % q = 1 := by
+    rw [Nat.pow_mod, hp, one_pow, Nat.mod_eq_of_lt hq]
+  calc
+    _ = 2^(period*(a/period)+a%period) % q := by
+      rw [Nat.div_add_mod]
+    _ = ((2^period)^(a/period)*2^(a%period)) % q := by rw [pow_add,pow_mul]
+    _ = (((2^period)^(a/period))%q * (2^(a%period))%q)%q := by
+      rw [Nat.mul_mod]
+    _ = _ := by rw [hpow,one_mul,Nat.mod_mod]
+
+theorem successor_period {q period : Nat} (hq : 1 < q)
+    (hp : 2^period % q = 1) (a : Nat) :
+    (2^a+1)%q = (2^(a%period)+1)%q := by
+  calc
+    _ = (2^a % q + 1%q)%q := Nat.add_mod _ _ _
+    _ = (2^(a%period)%q + 1%q)%q := by rw [power_period hq hp]
+    _ = _ := (Nat.add_mod _ _ _).symm
+
+theorem no_scalar13 {a : Nat} (ha : a%2=1) : ¬ 13 ∣ 2^a+1 := by
+  intro h
+  have hmod := Nat.mod_eq_zero_of_dvd h
+  rw [successor_period (q:=13) (period:=12) (by decide) (by decide +kernel)] at hmod
+  have hr : a%12 < 12 := Nat.mod_lt _ (by decide)
+  have hodd : a%12%2=1 := by omega
+  exact odd_no13 ⟨a%12,hr⟩ hodd hmod
+
+theorem no_scalar31 {a : Nat} (ha : a%2=1) : ¬ 31 ∣ 2^a+1 := by
+  intro h
+  have hmod := Nat.mod_eq_zero_of_dvd h
+  rw [successor_period (q:=31) (period:=10) (by decide) (by decide +kernel)] at hmod
+  have hr : a%10 < 10 := Nat.mod_lt _ (by decide)
+  have hodd : a%10%2=1 := by omega
+  exact odd_no31 ⟨a%10,hr⟩ hodd hmod
+
+theorem no_scalar37 {a : Nat} (ha : a%2=1) : ¬ 37 ∣ 2^a+1 := by
+  intro h
+  have hmod := Nat.mod_eq_zero_of_dvd h
+  rw [successor_period (q:=37) (period:=36) (by decide) (by decide +kernel)] at hmod
+  have hr : a%36 < 36 := Nat.mod_lt _ (by decide)
+  have hodd : a%36%2=1 := by omega
+  exact odd_no37 ⟨a%36,hr⟩ hodd hmod
+
+theorem scalar19_implies27 {a : Nat} (h : 19 ∣ 2^a+1) : 27 ∣ 2^a+1 := by
+  have hmod := Nat.mod_eq_zero_of_dvd h
+  rw [successor_period (q:=19) (period:=18) (by decide) (by decide +kernel)] at hmod
+  have hr : a%18 < 18 := Nat.mod_lt _ (by decide)
+  have ha : a%18=9 := scalar19_residue ⟨a%18,hr⟩ hmod
+  apply Nat.dvd_of_mod_eq_zero
+  rw [successor_period (q:=27) (period:=18) (by decide) scalar27_period.1,ha]
+  exact scalar27_period.2
+
+#print axioms power_period
+#print axioms successor_period
+#print axioms no_scalar13
+#print axioms no_scalar31
+#print axioms no_scalar37
+#print axioms scalar19_implies27
+
 end W99.RankBudget
