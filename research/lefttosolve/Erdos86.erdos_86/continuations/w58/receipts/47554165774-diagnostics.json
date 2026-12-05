@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-12-05T22:46:00Z",
+  "root_problem": "Erdos86.erdos_86",
+  "root_verified": false,
+  "root_remaining_sorry": 1,
+  "failed_run": 47554165774,
+  "job": 145780464244,
+  "stage": "0f386149db8f2aca626408d5cc914ff3ec56133d",
+  "conclusion": "failure",
+  "failure_class": "Lean elaboration errors",
+  "log": {
+    "blob": "f9ef2b5ad7f135450eea192cced1473c230861a4",
+    "path": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/47554165774-job.log",
+    "source": "Decoded complete GitHub job log"
+  },
+  "artifact": {
+    "id": 15956821691,
+    "name": "w58-cofinal-balance-0f386149db8f2aca626408d5cc914ff3ec56133d-1",
+    "size_bytes": 36660,
+    "sha256": "4e3fc267499762ad90d7a74d1cde7f349b8f6d035879011f333ae47edccfbcc5",
+    "members_read": false,
+    "recovery_stage": "009f7649224870c57b5101be44b59facd9aaad58",
+    "recovery_run": 47578381941
+  },
+  "pins": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "repairs": [
+    {
+      "file": "RowReplacementEdges.lean",
+      "source_before": "f0b53360cca87f906e0ac49a528dfa7c9e247e6c",
+      "source_after": "f87c403702b17d0e554c2645bae8606c7f4f2c72",
+      "diagnostic": "Line 67 negative membership branch leaves identical conditional expressions.",
+      "change": "Close the reflexive residual goal after replaced_adj rewriting."
+    },
+    {
+      "file": "ReplacementVacancies.lean",
+      "source_before": "5e35e04e1bf296005798117ab4549b03e9e3e648",
+      "source_after": "51f1157124e74d61724ab56e104a8e1767db31f5",
+      "diagnostic": "Line 93 cannot elaborate the Interpolates selector abbreviation from the weighted-sum theorem.",
+      "change": "Introduce the pointwise interpolation arguments and unfold selector and one_mul at the resulting equality."
+    },
+    {
+      "file": "CanonicalPairPadding.lean",
+      "source_before": "37d86e980ed4d10c874b7601b5eb2b36514ee2c2",
+      "source_after": "afdc4f206b607d228c5c323a9daf8cd8fe00ec12",
+      "diagnostic": "Coordinate update exclusions at 47 and 59, partially applied mem_neighborFinset at 98 and 100, and degree_comap_equiv rewrite at 108.",
+      "change": "Explicit Fin.val contradictions, fully applied neighbor equivalences, and an explicitly instantiated degree calc.",
+      "independent_reviewer": "/root/review"
+    }
+  ],
+  "downstream_import_failures": [
+    "ReplacementEdgePolynomial",
+    "ReplacementBound",
+    "PairPaddingEdges",
+    "PairPaddingVacancies",
+    "PairPaddingIterate",
+    "DegreeBandCriterion",
+    "DegreeEnergy"
+  ],
+  "corrected_stage": "90b3c7a7b8762269ff74d2409224aa044c9c2627",
+  "corrected_run": 47578704337,
+  "corrected_status": "queued",
+  "verification_scope": "Repairs are verified against the actual diagnostics and pinned API source. New Lean compilation and exact artifact per-file exit-status reconciliation remain pending.",
+  "new_no_two_stage": {
+    "commit": "009f7649224870c57b5101be44b59facd9aaad58",
+    "run": 47578381941,
+    "workflow_blob": "948b0e6d6d9eb5e2c3d6a50a7ca7623a10d1d4ea",
+    "status": "queued",
+    "sources": [
+      [
+        "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean",
+        "3530523299e194bc9f303c4e19abdbdd87ff3b9b"
+      ],
+      [
+        "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean",
+        "31ab4b639ce00b250dad24bb0f9fc69551ffe11f"
+      ]
+    ]
+  }
+}

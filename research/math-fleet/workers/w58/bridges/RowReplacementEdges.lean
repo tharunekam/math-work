@@ -69,6 +69,7 @@ theorem rowMass_graph (hn : 2 ≤ n) (H : SimpleGraph (Cube n))
     apply Finset.sum_congr rfl
     intro v _
     rw [replaced_adj H S v hi]
+    rfl
 
 /-- Exact contribution of retained and replaced directions to the canonical
 undirected edge count. The input graph may be any graph on cube vertices. -/
