@@ -1,4 +1,4 @@
-import Std.Tactic
+import Init
 
 namespace TwoStepTransfer
 
