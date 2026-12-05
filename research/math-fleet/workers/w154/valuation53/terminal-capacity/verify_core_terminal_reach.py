@@ -11,10 +11,13 @@ import json
 
 from verify_terminal_reachability import can_be_binary_root
 
-def coefficients(cap):
+def coefficients(cap, core=None, spent=None):
     """Generate possible even multipliers in increasing order after each new factor is found."""
-    core={3,5,7,13,127,211,421}
-    freely_available=sorted(core-{3,5,7,211})
+    if core is None:
+        core = {3,5,7,13,127,211,421}
+    if spent is None:
+        spent = {3,5,7,211}
+    freely_available=sorted(core-spent)
     product=prod(Fraction(p+1,p) for p in core)
     available=set()
     for mask in range(1<<len(freely_available)):
