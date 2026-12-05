@@ -59,16 +59,36 @@ function verifyCycle(graph, cycle, size) {
   }
 }
 
+function hasDyadic(graph,mask) {
+  const vs=vertices(mask);
+  for (let i=0;i<vs.length;i++) for (let j=0;j<i;j++) {
+    const common=(graph[vs[i]] & graph[vs[j]] & mask);
+    if (common && (common & (common-1))) return 4;
+  }
+  if(vs.length<8)return 0;
+  for(const start of vs) {
+    function recur(v,used,depth) {
+      if(depth===8)return Boolean(graph[v] & (1<<start));
+      let m=graph[v] & mask & ~used & ~((1<<(start+1))-1);
+      for(;m;m&=m-1){const bit=m & -m;if(recur(31-Math.clz32(bit),used|bit,depth+1))return true;}
+      return false;
+    }
+    if(recur(start,1<<start,1))return 8;
+  }
+  return 0;
+}
 function run(n) {
   const counts = {vertices:n, labeled:0, connected_bridgeless:0,
     root_neighbors_nonadjacent:0, triangle_with_unlinked_exits:0,
     triangle_with_equal_exits:0, triangle_with_adjacent_exits:0,
-    terminal_paths:0, checked_lifts:0};
+    terminal_paths:0, checked_lifts:0,original_shortest_dyadic:{0:0,4:0,8:0},deleted_shortest_dyadic:{0:0,4:0,8:0}};
   const all = (1 << n) - 1;
   enumerate([2, ...Array(n-1).fill(3)], graph => {
     counts.labeled++;
     if (!bridgeless(graph, all)) return;
     counts.connected_bridgeless++;
+    const originalDyadic=hasDyadic(graph,all);
+    counts.original_shortest_dyadic[originalDyadic]++;
     const [a,b] = vertices(graph[0]);
     const triangle = Boolean(graph[a] & (1 << b));
     let keep = all ^ 1, x = a, y = b;
@@ -99,6 +119,8 @@ function run(n) {
     marked[x] ^= 1 << y;
     marked[y] ^= 1 << x;
     check(vertices(keep).every(v => marked[v] === (graph[v] & keep)), "marked edge deletion");
+    const deletedDyadic=hasDyadic(marked,keep); counts.deleted_shortest_dyadic[deletedDyadic]++;
+    check(!deletedDyadic||originalDyadic,"cycle transfer to original graph");
     const path = [x];
     function trace(v, used) {
       if (v === y) {
