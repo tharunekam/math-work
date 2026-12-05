@@ -43,7 +43,8 @@ theorem integer_coordinates (A : Finset Plane) (site : Plane → Site)
     A.card ≤ 2^(rareDistances A).card := by
   apply of_scaled_integral_distances A site 1 zero_lt_one
   intro x hx y hy
-  rw [one_mul,PlanarGram.sqDist_coords]
+  have de : (dist x y)^2=(x 0-y 0)^2+(x 1-y 1)^2 := PlanarGram.sqDist_coords x y
+  rw [one_mul,de]
   simp only [normSq,Int.cast_add,Int.cast_pow,Int.cast_sub,(coordinates x hx).1,
     (coordinates x hx).2,(coordinates y hy).1,(coordinates y hy).2]
 

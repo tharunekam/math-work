@@ -37,7 +37,8 @@ theorem rational_coordinates (A : Finset Plane) (coord : Plane → ℚ × ℚ)
   have pos : 0 < (T : ℝ) := by exact_mod_cast positive
   apply of_scaled_integral_distances A site ((T : ℝ)^2) (sq_pos_of_pos pos)
   intro x hx y hy
-  rw [PlanarGram.sqDist_coords]
+  have de : (dist x y)^2=(x 0-y 0)^2+(x 1-y 1)^2 := PlanarGram.sqDist_coords x y
+  rw [de]
   simp only [GaussianDyadic.normSq,Int.cast_add,Int.cast_pow,Int.cast_sub,xs x hx,xs y hy,
     ys x hx,ys y hy]
   ring
