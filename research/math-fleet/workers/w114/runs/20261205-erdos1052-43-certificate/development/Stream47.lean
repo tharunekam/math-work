@@ -10,9 +10,24 @@ structure Book where
   counts : List ℕ
   symbols : Array ℕ
 
+inductive Bytes where
+  | word (value : ℕ)
+  | branch (even odd : Bytes)
+
+private def getWord : Bytes → ℕ → ℕ
+  | .word n, i => if i=0 then n else 0
+  | .branch left right, i =>
+    if i%2=0 then getWord left (i/2) else getWord right (i/2)
+
+private def packetByte (s : Bytes) (offset : ℕ) : ℕ :=
+  Nat.land (Nat.shiftRight (getWord s (offset/512)) (8*(offset%512))) 255
+
+private def bitAt (s : Bytes) (p : ℕ) : ℕ :=
+  Nat.land (Nat.shiftRight (packetByte s (p/8)) (7-p%8)) 1
+
 structure Packet where
-  cut : String
-  sparse : String
+  cut : Bytes
+  sparse : Bytes
   sparseBytes : ℕ
   tagBook : Book
   maskBook : Book
@@ -27,27 +42,11 @@ structure Position where
 
 def endIndex : ℕ := 2^128
 
-private def digit (s : String) (i : ℕ) : ℕ :=
-  let v := ((s.toUTF8[i]?).getD 0).toNat
-  if 65 ≤ v && v ≤ 90 then v-65
-  else if 97 ≤ v && v ≤ 122 then v-71
-  else if 48 ≤ v && v ≤ 57 then v+4
-  else if v=43 then 62 else if v=47 then 63 else 0
-
-private def packetByte (s : String) (offset : ℕ) : ℕ :=
-  let p := 4*(offset/3)
-  match offset%3 with
-  | 0 => 4*digit s p + digit s (p+1)/16
-  | 1 => 16*(digit s (p+1)%16) + digit s (p+2)/4
-  | _ => 64*(digit s (p+2)%4) + digit s (p+3)
-
-private def bitAt (s : String) (p : ℕ) : ℕ := digit s (p/6)/2^(5-p%6)%2
-
-private def takeBits (s : String) : ℕ → ℕ → ℕ → ℕ
+private def takeBits (s : Bytes) : ℕ → ℕ → ℕ → ℕ
   | 0, _, acc => acc
   | n+1, atBit, acc => takeBits s n (atBit+1) (2*acc+bitAt s atBit)
 
-private def readSymbol (s : String) (book : Book) (p : ℕ) : ℕ × ℕ :=
+private def readSymbol (s : Bytes) (book : Book) (p : ℕ) : ℕ × ℕ :=
   go book.counts p 0 0 0
 where
   go : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ × ℕ
