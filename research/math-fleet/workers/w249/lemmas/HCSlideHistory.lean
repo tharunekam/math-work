@@ -70,7 +70,7 @@ theorem hcSlideHistory_step {s : Finset Cell} {p a b : Cell} {initial t : HCGrid
         have d : hcBackDir s g p (hcRight a) = .right := by simpa [hcRight] using dir
         unfold hcBackDir at d
         simp only [hcBackPath, if_neg hit, if_neg good, d]
-        simpa [hcRight, tail]
+        simp [hcRight, tail]
       · have hit : hcDown a ≠ p := fun he => by
           have := congrArg Prod.fst he
           change a.1+1 = p.1 at this
@@ -80,6 +80,6 @@ theorem hcSlideHistory_step {s : Finset Cell} {p a b : Cell} {initial t : HCGrid
         have d : hcBackDir s g p (hcDown a) = .down := by simpa [hcDown] using dir
         unfold hcBackDir at d
         simp only [hcBackPath, if_neg hit, if_neg good, d]
-        simpa [hcDown, tail]
+        simp [hcDown, tail]
 
 end TableauFleet

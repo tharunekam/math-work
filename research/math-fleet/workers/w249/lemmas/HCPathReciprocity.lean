@@ -15,8 +15,6 @@ theorem hcBackDir_after_right {s : Finset Cell} {active : Set Cell} {p a : Cell}
   let z : Cell := (a.1-1,a.2+1)
   have hcol : p.2 < (hcRight a).2 := by change p.2 < a.2 + 1; omega
   have hleft : ((hcRight a).1,(hcRight a).2 - 1) = a := by simp [hcRight]
-  have hleftval : hcSlideEdge a (hcRight a) (hc_ne_right a) 1 t a = t (hcRight a) + 1 := by
-    simp [hcSlideEdge]
   by_cases row : 0 < a.1
   · have hrow : 0 < (hcRight a).1 := row
     have he : ((hcRight a).1 - 1,(hcRight a).2) = z := rfl
@@ -39,7 +37,7 @@ theorem hcBackDir_after_right {s : Finset Cell} {active : Set Cell} {p a : Cell}
       have hu := ord z hzA (hcRight a) hb (Or.inr edge) za
       change t z - ((a.1-1 : ℕ) : ℤ) ≤ t (hcRight a) - (a.1 : ℤ) at hu
       have ht : t z < t (hcRight a) := by omega
-      simp [hcBackDir, hcol, hrow, hleft, he, hcRead, ha, hz, hleftval,
+      simp [hcBackDir, hcol, hrow, hleft, he, hcRead, ha, hz,
         hcSlideEdge, za, zb, hcBackwardChoice, ht]
     · simp [hcBackDir, hcol, hrow, hleft, he, hcRead, ha, hz, hcBackwardChoice]
   · have hrow : ¬ 0 < (hcRight a).1 := row
@@ -78,7 +76,7 @@ theorem hcBackDir_after_down {s : Finset Cell} {active : Set Cell} {p a : Cell}
       have ht : t z ≤ t (hcDown a) := by omega
       have hcut : ¬ t z - 1 > t (hcDown a) + (-1) := by omega
       simp [hcBackDir, col, hrow, hup, zleft, hcRead, ha, hz,
-        hcSlideEdge, za, zb, hcBackwardChoice, ht, hcut]
+        hcSlideEdge, za, zb, hcBackwardChoice, hcut]
     · simp [hcBackDir, col, hrow, hup, zleft, hcRead, ha, hz, hcBackwardChoice]
   · simp [hcBackDir, col, hrow, hup, hcRead, ha, hcBackwardChoice]
 

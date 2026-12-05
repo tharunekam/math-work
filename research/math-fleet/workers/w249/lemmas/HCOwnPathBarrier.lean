@@ -60,7 +60,7 @@ theorem HCBackTrace.at_ownFloor {p a : Cell} {xs : List Cell} (tr : HCBackTrace 
       rw [same]
       rcases List.mem_cons.mp hz with rfl | hmem
       · have last := (hcColumnFloor_cuts tail).2.1 (b.2+1) (Nat.lt_succ_self _)
-        simpa [hcOwnFloor,hcRight,last]
+        simp [hcOwnFloor,hcRight,last]
       · exact ih _ hmem
     · rcases List.mem_cons.mp hz with rfl | hmem
       · have bmem : b ∈ ys := by obtain ⟨rest,rfl⟩ := tail.head; simp
