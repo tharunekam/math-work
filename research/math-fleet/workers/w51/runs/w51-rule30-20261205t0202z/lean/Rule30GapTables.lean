@@ -35,9 +35,15 @@ def pos (k : ℕ) : Fin 32 :=
   if h : k<28 then ⟨k,by omega⟩ else ⟨28+(k-28)%4,by omega⟩
 
 private theorem next_pos (k : ℕ) : pos (k+1) = pos ((pos k).val+1) := by
-  apply Fin.ext
-  unfold pos
-  split_ifs <;> simp_all <;> omega
+  by_cases early : k < 28
+  · have e : (pos k).val = k := by simp [pos, early]
+    rw [e]
+  · have tail (a : ℕ) (ha : 28 ≤ a) : (pos a).val = 28 + (a-28)%4 := by
+      simp [pos, show ¬ a<28 by omega]
+    apply Fin.ext
+    rw [tail k (by omega), tail (k+1) (by omega),
+      tail (28+(k-28)%4+1) (by omega)]
+    omega
 
 private theorem pos_initial {k : ℕ} (h : k<28) : (pos k).val = k := by simp [pos,h]
 private theorem pos_late {k : ℕ} (h : 28≤k) : 28 ≤ (pos k).val := by
