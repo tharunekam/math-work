@@ -21,6 +21,12 @@ on:
       - research/math-fleet/workers/w58/helpers/CoveredRowStability.lean
       - research/math-fleet/workers/w58/helpers/PairPadding.lean
       - research/math-fleet/workers/w58/bridges/DegreeEnergy.lean
+      - research/math-fleet/workers/w58/bridges/CanonicalPairPadding.lean
+      - research/math-fleet/workers/w58/bridges/PairPaddingCycleBridge.lean
+      - research/math-fleet/workers/w58/bridges/PairPaddingEdges.lean
+      - research/math-fleet/workers/w58/bridges/PairPaddingVacancies.lean
+      - research/math-fleet/workers/w58/bridges/PairPaddingIterate.lean
+      - research/math-fleet/workers/w58/bridges/DegreeBandCriterion.lean
 
 permissions:
   contents: read
@@ -86,8 +92,8 @@ jobs:
           cp ../evidence/research/math-fleet/workers/w58/helpers/{Transposition,RowContraction,MultilinearRounding,UniformDirections,CoveredRowStability,PairPadding}.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/CanonicalTransposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/EmptySquare.lean .
-          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,ParityVacancy,RegularPairs,SquarePrices,VacancyPrice,RowReplacement,RowReplacementEdges,ReplacementEdgePolynomial,ReplacementVacancies,ReplacementBound,DegreeEnergy,PartialCoverage}.lean .
-          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean ParityVacancy.lean RegularPairs.lean SquarePrices.lean RowContraction.lean VacancyPrice.lean RowReplacement.lean RowReplacementEdges.lean ReplacementEdgePolynomial.lean ReplacementVacancies.lean ReplacementBound.lean MultilinearRounding.lean UniformDirections.lean CoveredRowStability.lean PairPadding.lean DegreeEnergy.lean PartialCoverage.lean > "$results/source-sha256.txt"
+          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,ParityVacancy,RegularPairs,SquarePrices,VacancyPrice,RowReplacement,RowReplacementEdges,ReplacementEdgePolynomial,ReplacementVacancies,ReplacementBound,DegreeEnergy,CanonicalPairPadding,PairPaddingCycleBridge,PairPaddingEdges,PairPaddingVacancies,PairPaddingIterate,DegreeBandCriterion,PartialCoverage}.lean .
+          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean ParityVacancy.lean RegularPairs.lean SquarePrices.lean RowContraction.lean VacancyPrice.lean RowReplacement.lean RowReplacementEdges.lean ReplacementEdgePolynomial.lean ReplacementVacancies.lean ReplacementBound.lean MultilinearRounding.lean UniformDirections.lean CoveredRowStability.lean PairPadding.lean DegreeEnergy.lean CanonicalPairPadding.lean PairPaddingCycleBridge.lean PairPaddingEdges.lean PairPaddingVacancies.lean PairPaddingIterate.lean DegreeBandCriterion.lean PartialCoverage.lean > "$results/source-sha256.txt"
           check() {
             local name="$1" rc=0
             shift
@@ -125,6 +131,12 @@ jobs:
             check RowReplacementEdges lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowReplacementEdges.olean RowReplacementEdges.lean || failed=1
             check ReplacementEdgePolynomial lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementEdgePolynomial.olean ReplacementEdgePolynomial.lean || failed=1
             check ReplacementVacancies lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementVacancies.olean ReplacementVacancies.lean || failed=1
+            check PairPaddingCycleBridge lake env lean -DwarningAsError=true -o .lake/build/lib/lean/PairPaddingCycleBridge.olean PairPaddingCycleBridge.lean || failed=1
+            check CanonicalPairPadding lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CanonicalPairPadding.olean CanonicalPairPadding.lean || failed=1
+            check PairPaddingEdges lake env lean -DwarningAsError=true -o .lake/build/lib/lean/PairPaddingEdges.olean PairPaddingEdges.lean || failed=1
+            check PairPaddingVacancies lake env lean -DwarningAsError=true -o .lake/build/lib/lean/PairPaddingVacancies.olean PairPaddingVacancies.lean || failed=1
+            check PairPaddingIterate lake env lean -DwarningAsError=true -o .lake/build/lib/lean/PairPaddingIterate.olean PairPaddingIterate.lean || failed=1
+            check DegreeBandCriterion lake env lean -DwarningAsError=true -o .lake/build/lib/lean/DegreeBandCriterion.olean DegreeBandCriterion.lean || failed=1
             check ReplacementBound lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementBound.olean ReplacementBound.lean || failed=1
             check RegularPairs lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean || failed=1
             check CofinalBalance lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalBalance.olean CofinalBalance.lean || failed=1
