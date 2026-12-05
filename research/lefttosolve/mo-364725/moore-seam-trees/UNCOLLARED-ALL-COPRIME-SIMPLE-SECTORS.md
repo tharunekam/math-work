@@ -1,0 +1,15 @@
+# Every coprime degree pair on a simple physical sector graph in a fixed filling
+
+Use W01's uncollared fixed triangulation hypotheses from SHORT-SEAM-TWO-DISKS.md and the ordinary good-corridor notion. Suppose 1<p<q, gcd(p,q)=1, and each physical A-sector meets each physical B-sector exactly once over a prescribed base edge. This assumption concerns the terminal triangle sectors. It imposes no simplicity assumption on the different graph of positive and negative disk tiles in the normalized sphere.
+
+Choose the shorter of the two complementary Bezout solutions (x,y) and (p−x,q−y), with 1≤x<p, 1≤y<q, |qx−py|=1. Here the first solution is obtained by taking the positive inverse of q modulo p. Then x+y≤(p+q)/2<q. Let b denote the actual number of bad corridors. If
+
+    q−floor(b/p)>floor(b/(p−x+1))   and   q−floor(b/p)−x≥y−1,
+
+the given original triangulated filling has a physical full top unit and therefore an integral spanning two-tree. In particular b=0 works in every degree pair, as does b<p. The latter gives the fixed-circle range L≤p+1 from W01's packing bound. If the graph was precompleted as in W01's fixed relative model, each L≥4 has b=0, and the length-three case is already in the short range. Thus every length is covered for that class, without putting a staircase collar on the filling.
+
+Choose a physical A sector a with at most floor(b/p) bad corridors. A B sector failing to have x good A neighbours consumes at least p−x+1 bad corridors. By the first bound some good neighbour B0 of a has at least x good A neighbours. Choose x of them including a. Their incident edges to B0 give the initial physical star. Their negative tiles are distinct, as each occurrence of B0 belongs to a distinct negative tile; they form a normalized forest regardless of any positive labels shared.
+
+Among the q incidences at a, discard its bad edges and every positive tile used in the initial star. At least q−floor(b/p)−x edges remain. Their B sectors are distinct by the sector simplicity assumption; their positive tiles are distinct because there is exactly one copy of sector a per positive tile. No remaining edge lies at B0. Select y−1. They give fresh B leaves of the physical tree and each contributes a fresh positive vertex in the normalized tile forest. Apply the good-star complement and row contraction from UNCOLLARED-TWO-CENTERS.md. The remaining determinant is ±(qx−py)=±1. Every selected cell belongs to the original fixed triangulation. Simple terminal graphs here are a sufficient geometric condition; no such simplicity is required for the earlier all-coprime staircase-collar proof.
+
+The exact program `python3 simple_sector_seams.py` checks 900 pairings with independently permuted source labels and verifies both forests, using the largest b allowed by the two inequalities, with block-concentrated or random bad sets. For (8,13), (11,19), (13,21) and (17,29), the certified bad-corridor tolerances in this model are 47, 87, 116 and 197 respectively. These are conditional arithmetic cutoffs and abstract checks. A socket permutation does not establish existence of a sphere realization for any specific degree pair.
