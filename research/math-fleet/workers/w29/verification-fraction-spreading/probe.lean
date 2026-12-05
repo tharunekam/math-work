@@ -1214,6 +1214,9 @@ end ProfiniteDomain.Decomposition
 
 
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 namespace ProfiniteDomain.Spreading
 
 variable (A Q : Type*) [CommRing A] [CommRing Q] [Algebra A Q]
@@ -1525,6 +1528,9 @@ end ProfiniteDomain.Spreading
 
 namespace ProfiniteDomain.Spreading
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 open OMA.S_mo_361229
 open ProfiniteDomain.Decomposition
 
@@ -1535,8 +1541,6 @@ noncomputable def iteratedIntegerOpenEquiv (A : Type) [CommRing A] (z w : ℤ) :
       Localization.Away (w : Localization.Away (z : A)) := by
   let B := Localization.Away (z : A)
   let C := Localization.Away (w : B)
-  letI : Algebra A C := ((algebraMap B C).comp (algebraMap A B)).toAlgebra
-  letI : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq' rfl
   letI : IsLocalization.Away (algebraMap A B (w : A)) C := by
     rw [map_intCast]
     infer_instance
@@ -1548,9 +1552,9 @@ noncomputable def iteratedIntegerOpenEquiv (A : Type) [CommRing A] (z w : ℤ) :
 /-- An isomorphism induces an isomorphism on matching principal integer opens. -/
 noncomputable def integerOpenCongr {A B : Type} [CommRing A] [CommRing B]
     (e : A ≃+* B) (w : ℤ) : Localization.Away (w : A) ≃+* Localization.Away (w : B) :=
-  IsLocalization.ringEquivOfRingEquiv _ _ e (by
-    rw [Submonoid.map_powers]
-    exact congrArg Submonoid.powers (map_intCast e w))
+  IsLocalization.ringEquivOfRingEquiv (M := Submonoid.powers (w : A))
+    (T := Submonoid.powers (w : B)) _ _ e (by
+      simpa only [Submonoid.map_powers] using congrArg Submonoid.powers (map_intCast e w))
 
 theorem localized_target_dimension_le_one {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
@@ -1586,10 +1590,14 @@ theorem regular_integers_on_target_open {R S : Type} [CommRing R] [CommRing S]
     intro x hx
     exact Reducedness.charZero_int_mul_injective e w (mem_nonZeroDivisors_iff_ne_zero.mp hw)
       (hx.trans (mul_zero _).symm)
-  have h := IsLocalization.nonZeroDivisors_le_comap (Submonoid.powers (z : S))
+  change (w : Localization.Away (z : S)) ∈ nonZeroDivisors _
+  rw [← map_intCast (algebraMap S (Localization.Away (z : S))) w]
+  exact IsLocalization.nonZeroDivisors_le_comap (Submonoid.powers (z : S))
     (Localization.Away (z : S)) hs
-  change algebraMap S _ (w : S) ∈ _ at h
-  simpa only [map_intCast] using h
+
+private theorem finite_rational_quotient_module (E : Type*) [AddCommGroup E]
+    {m n : Module ℚ E} (h : @Module.Finite ℚ E _ _ m) : @Module.Finite ℚ E _ _ n :=
+  (Subsingleton.elim m n) ▸ h
 
 open scoped TensorProduct
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
@@ -1613,10 +1621,12 @@ theorem exists_numberRing_models_of_dimension_one (A : Type) [CommRing A]
   let I := MaximalSpectrum T
   let F := fun i : I => T ⧸ i.asIdeal
   letI : Fintype I := Fintype.ofFinite I
+  letI : Module.Finite ℚ T := integer_generic_module_finite A T
+  have hfd (i : I) : Module.Finite ℚ (T ⧸ i.asIdeal) := inferInstance
   letI (i : I) : Field (F i) := Ideal.Quotient.field i.asIdeal
   letI (i : I) : CharZero (F i) := charZero_of_injective_ringHom (algebraMap ℚ (F i)).injective
-  letI (i : I) : Module.Finite ℚ (F i) := finite_of_finite_type_of_isJacobsonRing ℚ (F i)
-  letI (i : I) : NumberField (F i) := NumberField.of_module_finite ℚ (F i)
+  letI (i : I) : NumberField (F i) := { to_charZero := inferInstance,
+    to_finiteDimensional := finite_rational_quotient_module (F i) (hfd i) }
   exact ⟨I, inferInstance, F, inferInstance, inferInstance,
     exists_numberRing_product_integer_open A T (IsLocalization.injective T hr)
       F (IsArtinianRing.equivPi T).toRingEquiv⟩
