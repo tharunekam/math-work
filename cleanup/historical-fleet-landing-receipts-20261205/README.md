@@ -21,3 +21,11 @@ Reproduce the receipt checks with Python's standard library.
 python3 -I cleanup/historical-fleet-landing-receipts-20261205/verify.py
 python3 -I cleanup/math04-filz-completion-audit-20261204/historical-checker-artifact/verify.py --proof cleanup/math04-filz-completion-audit-20261204/proof.lean
 ```
+
+## Eight additional landings on December 5
+
+Eight more submissions by `tharunekam` landed on December 5, 2026. Two prove complete OEIS statements and six prove reduction steps. Each has an accepted upstream checker artifact bound to its submitted head. All eight proof files match upstream main commit `017eaeb9e09f05b40c5c2209e87efe85afbbba92`. Together the two records cover 80 distinct PRs. [Eight landing records and original checker archives](additional-eight-landings.json)
+
+```sh
+python3 -I cleanup/historical-fleet-landing-receipts-20261205/verify_additional_eight.py
+```
