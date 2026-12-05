@@ -1,0 +1,76 @@
+{
+  "role": "Independent arithmetic review. The reviewer did not write the checked component.",
+  "scope": "The prime-power neighbour stage of W252 only. Assume n and n−1 have no prime divisors above five, at least one is a positive prime power, and n>16. The stage concludes n=25 or n=81.",
+  "mathematical_verdict": "pass",
+  "source_reviewed": {
+    "pr": 318,
+    "original_commit": "a63b1ebe85857a39fd6b93e94b4f4abaf73e6cef",
+    "original_core_git_blob": "6686b7b84691de9295174f21b9038fd0e19931cb",
+    "corrected_core_git_blob": "794281a8bfb4e0353f642cab034617d043826566",
+    "corrected_core_sha256": "b17f9a12664f6289eb5062da1ae90727e988e801e01ec4de370917bc015e2bd4",
+    "path": "research/math-fleet/workers/w252/source/Core.lean"
+  },
+  "arithmetic_verification": [
+    "Set x=p^a and suppose m=x−1 or x+1. Then m divides x^8−1, as follows by factorization, and gcd(m,x)=1. A prime q dividing m satisfies q∈{2,3,5} and q≠p. For all distinct p,q in this set, q divides p^4−1 and q does not divide p^4.",
+    "For odd q, the lifting-the-exponent formula at X=p^4, Y=1, N=2a yields v_q(X^N−1)=v_q(X−1)+v_q(2a). For q=2, p is odd, p^4≡1 modulo 16 and v_2(p^4+1)=1. The even-exponent formula gives the same equality after cancellation. Every prime-power divisor of m consequently divides (p^4−1)(2a).",
+    "Since p^4−1≤624 and p^a≤m+1, 2^a≤1248a+1. At a=16 we have 65536>19969. Doubling propagates 2^a>1248a+1 for a≥16. Hence a≤15.",
+    "An independent exact loop over p∈{2,3,5}, 0≤a≤15 and both m=p^a±1 yields the four rows recorded below after max(p^a,m)>16 and divisibility. The last two have 13∣m, whereas 13 is prime and exceeds 5. The survivors give precisely the larger endpoints 81 and 25."
+  ],
+  "table_columns": [
+    "p",
+    "a",
+    "p_to_a",
+    "m"
+  ],
+  "divisibility_survivors": [
+    [
+      3,
+      4,
+      81,
+      80
+    ],
+    [
+      5,
+      2,
+      25,
+      24
+    ],
+    [
+      5,
+      2,
+      25,
+      26
+    ],
+    [
+      5,
+      4,
+      625,
+      624
+    ]
+  ],
+  "excluded_by_13": [
+    [
+      5,
+      2,
+      25,
+      26
+    ],
+    [
+      5,
+      4,
+      625,
+      624
+    ]
+  ],
+  "elaboration_review": [
+    "The pinned odd-prime and 2-adic Mathlib formulas have the needed hypotheses. A separate pinned Lean experiment confirms 1^(2*n)=1 is not definitional at a variable n. The corrected source simplifies one_pow before composing the odd-prime equality and makes gcd(m,p^a)=1 explicit.",
+    "This record reports a mathematical review and one focused definitional-equality check. The owning worker maintains the actual full Lean checker verdict separately."
+  ],
+  "provenance": {
+    "registered_reduction_author": "Alewawa",
+    "registered_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/181130",
+    "registered_parent_blob": "6ce6fb943dfff27efc9c431f2bd2216943cc6bd4",
+    "known_consecutive_smooth_numbers": "D. H. Lehmer, On a problem of Størmer (1964), Table IA. Daniel Slilaty, The p-smooth and p-golden partial fields, Proposition 3.2. The numerical classification is classical. W252 specializes elementary valuations and a finite check to the formal factorial step.",
+    "published_reference": "https://doi.org/10.61091/jcmcc124-40"
+  }
+}
