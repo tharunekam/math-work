@@ -1,0 +1,70 @@
+ComponentColumnBasis.lean:148:8: error: unsolved goals
+case neg
+m p b : ℕ
+X : Family m
+label : Face m → Fin b
+v : Fin b → Fin m
+J : Fin b → Family m
+hX : IsComplex X
+dimX : HasDim X (p + 1)
+acX : Acyclic X
+sep : Separated X label p
+hj : ∀ (i : Fin b), ∀ T ∈ J i, T ∈ X ∧ v i ∉ T ∧ Finset.card T = p + 1 ∧ insert (v i) T ∉ X
+owner : ∀ (i : Fin b), ∀ T ∈ J i, ∃ e, Finset.card e = p + 1 ∧ e ∉ X ∧ label e = i ∧ e ⊆ insert (v i) T
+basis : ∀ (i : Fin b), ChartBasis (patch X label i p) (J i) (v i) p
+P : Fin b → Family m := fun i => selected (patch X label i p) (J i) (v i) p
+allTops : Family m := Finset.univ.biUnion P
+inAll : ∀ {i : Fin b} {H : Face m}, H ∈ P i → H ∈ allTops
+splitTop : ∀ {H : Face m}, H ∈ allTops → ∃ i, H ∈ P i
+owns : ∀ {i : Fin b} {s : Face m} {j : Fin m}, j ∉ s → s ∉ X → insert j s ∈ P i → Finset.card s = p + 1 ∧ label s = i
+z : Face m → ℤ
+gz : Grade (p + 1) z
+closed : ∀ (s : Finset (Fin m)), bd z s = 0
+c : Fin b → Face m → ℤ
+hc : ∀ (i : Fin b), OMA.S_mo_364725.IsChain (selected (patch X label i p) (J i) (v i) p) (p + 1) (c i)
+cover : ∀ (i : Fin b), ∀ s ∉ patch X label i p, bd (c i) s = z s
+u : Face m → ℤ := fun t => ∑ i, c i t
+chain : OMA.S_mo_364725.IsChain allTops (p + 1) u
+filled : ∀ s ∉ X, bd u s = z s
+w : Face m → ℤ
+hw : OMA.S_mo_364725.IsChain allTops (p + 1) w
+hwfill : ∀ s ∉ X, bd w s = z s
+d : Face m → ℤ := fun t => w t + -1 * u t
+hd : OMA.S_mo_364725.IsChain allTops (p + 1) d
+flat : ∀ s ∉ X, bd d s = 0
+i : Fin b
+g : Face m → ℤ := fun t => if t ∈ P i then d t else 0
+hg : OMA.S_mo_364725.IsChain (P i) (p + 1) g
+s : Face m
+out : s ∉ patch X label i p
+sx : s ∉ X
+j : Fin m
+hj' : j ∈ Finset.univ \ s
+fresh : j ∉ s
+nz : ¬d (insert j s) = 0
+deg : Finset.card s = p + 1
+same : label s = i
+hk : insert j s ∈ P (label s)
+ki : label s = i
+⊢ insert j s ∉ P i → sgn (insert j s) j = 0 ∨ d (insert j s) = 0
+ComponentColumnBasis.lean:155:18: error: This simp argument is unused:
+  hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'W112.ComponentColumnBasis.registered_of_component_columns' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'W112.ComponentColumnBasis.registered_of_component_lattice_bases' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+InitialMarkedRank.lean:63:4: error: Expected type must not contain free variables
+  ∅.card % 2 = 0
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+InitialMarkedRank.lean:111:6: error: `simp` made no progress
+'W112.InitialMarkedRank.cover_iff_previous_complete' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
