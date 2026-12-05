@@ -9,8 +9,8 @@ leanbin=$(elan which lean)
 case "$part" in
   core)
     mkdir -p "$stage"
-    cp "$src"/{PrefixTransplant,TripleRowCertificate,DepthFifteen,SumsetCircuits,StructuralUpstream,DepthFifteenUpstream}.lean "$stage/"
-    modules=(PrefixTransplant TripleRowCertificate DepthFifteen)
+    cp "$src"/{PrefixTransplant,SortedTripleMask,DepthFifteen,SumsetCircuits,StructuralUpstream,DepthFifteenUpstream}.lean "$stage/"
+    modules=(PrefixTransplant SortedTripleMask DepthFifteen)
     export LEAN_PATH="$stage"
     ;;
   upstream)
