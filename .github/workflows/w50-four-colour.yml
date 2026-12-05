@@ -1,0 +1,73 @@
+name: Verify planar four-colour exclusions
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-four-colour.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/four_colour_kernel.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_pattern_certificate.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/four-colour-small.jsonl
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-four-colour-identities
+  cancel-in-progress: true
+jobs:
+  exclusions:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - name: Read certificate sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Check every assigned obstruction theorem
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          for module in PlanarGram MixedGram PatternSoundness; do
+            cp "$packet/finite/$module.lean" "$module.lean"
+            sha256sum "$module.lean"
+            lean -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"
+            python "$packet/checks/audit_lean_log.py" "$module.lean" "$module.log"
+          done
+          PYTHONPATH="$packet/checks" python "$packet/certificates/four_colour_kernel.py" "$packet/certificates/four-colour-small.jsonl" f59bcc86709ff07dd3cf3d9abfd99ac8fdec75ad3d32419941368aa9301e7e21 "$SHARD" 2
