@@ -77,6 +77,49 @@ four earlier offsets 0,4,31,142 have residual polynomial degrees 29
 and 138. Their 223-digit integer resultant is zero modulo 33287 and
 is 229846735 modulo 33287², so its 33287-adic valuation is exactly one.
 
+## The sharp coefficient-one horizon across all primes
+
+The largest attainable horizon with coefficient one on a single unit-affine
+Ruzsa component is **5**. The bounds at zero-based indices 1, 2
+and 4 are 1, 8 and 48. The component selects at most
+one integer lift of each field label, as in the regular packet.
+
+The first two marks must be 0 and 1, hence s=G−1≠0. Let m be the third
+mark and n<t the next two marks. Put
+Pᵢ(T)=(Tⁱ−iT+i−1)/(T−1)², a monic polynomial with ascending coefficients
+i−1,i−2,…,1. All of Pₘ(G), Pₙ(G), Pₜ(G) vanish modulo p. In particular
+m≠2 since P₂=1. Thus 3≤m≤8 and m<n<t≤48, and p divides
+
+    gcd(|Res(Pₘ,Pₙ)|, |Res(Pₘ,Pₜ)|).
+
+The integer computation gives 255 nonzero resultants and 5,300 gcds.
+Their prime divisors form a set of 27 primes with maximum 809. For
+each candidate p, enumerate primitive G modulo p. For each exponent
+0≤a<p−1, the unique least nonnegative candidate has x≡a mod (p−1)
+and x≡(Gᵃ−1)/(G−1) mod p. These representatives lie in [0,p(p−1)).
+They have distinct field labels. Any other nonnegative lift of the
+same label adds a nonnegative multiple of the period, so the least
+representatives maximize the count at every upper bound simultaneously.
+
+The numbers of normalized pairs (p,G) passing every rank through levels
+2, 3, 4, 5 and 6 are respectively 18, 11, 5, 1 and 0. The level-five
+pair is (37,35). At ranks 1,2,4,8,16,32 its least representatives are
+1,3,43,198,417,1132. The inverse multiplier 145 is a unit modulo 1332
+and the rotation 900 realizes this normalized line on the original
+graph with generator 35. Its 36 marks have 666 different unordered
+sums. Consequently every coefficient-one prefix of horizon at least
+six requires a mark outside any one such regular component. The H10
+packet uses 34 exceptions to its chosen component.
+
+`check_coefficient_one.py` computes each resultant as an integer
+determinant of multiplication modulo Pₘ, with exact Bareiss elimination.
+It uses trial division and the CRT for the finite remaining search.
+Running it with `--sympy` checks all 255 integers by the polynomial
+resultant and checks each retained line's lift list by direct enumeration
+of the whole period. Both modes reproduce `coefficient-one.json`.
+These are integer computations and a mathematical proof. This
+classification has no Lean kernel receipt.
+
 ## A uniform short-interval obstruction
 
 Let L≥3 be an integer. If four integer marks of any normalized exponential
