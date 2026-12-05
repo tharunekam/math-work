@@ -104,7 +104,12 @@ theorem standardSlide_backward_total (shape : YoungDiagram) (M : ℕ) (pos : 0 <
   have initial (i : Cell) (hi : i ∈ s) :
       InBand M 0 (paddedRank s z.1.val i) (hcTableauGrid T i) := by
     rcases i with ⟨a,b⟩
-    simp [T, hcTableauGrid, liftRankTableau, hi, s, InBand] at *
+    have cell : (a,b) ∈ shape.cells := hi
+    let value := (M : ℤ) * paddedRank shape.cells z.1.val (a,b)
+    change InBand (M : ℤ) 0 (paddedRank shape.cells z.1.val (a,b))
+      (if (a,b) ∈ shape.cells then value else 1)
+    rw [if_pos cell]
+    constructor <;> simp [value]
   obtain ⟨L, back, bands⟩ := backward_signed_bands e T H z.1.val
     (M := (M : ℤ)) (D := 0) (by dsimp [s] at hf hb; omega) (by decide) initial
   have mid (i : Cell) (hi : i ∈ s) :
