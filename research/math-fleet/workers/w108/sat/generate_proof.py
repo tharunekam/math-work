@@ -4,10 +4,12 @@ The geometric chain and bit-index lemmas are adapted from the public sibling
 proof at lefttosolve2/open-math-agents PR 177692 (blob 3f0f3134f0b5d8bfdc6ad5ebfc51c77e001cfd15).
 The clause validation, certificate packing, and ordinary RUP replay are specific to this proof.
 """
+from argparse import ArgumentParser
 from pathlib import Path
 from itertools import combinations
 from math import comb
-import json,sys,hashlib,urllib.request
+import hashlib
+import json
 WORK=Path(__file__).resolve().parent
 TARGET='Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1'
 NS='OMA.E107Joined44W108'
@@ -15,22 +17,17 @@ PARENT='OMA.R_'+TARGET.rsplit('.',1)[0].replace('.','_')
 TEMPLATE_SHA = '3f0f3134f0b5d8bfdc6ad5ebfc51c77e001cfd15'
 TEMPLATE_FILE = 'proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H4.lean'
 TEMPLATE_COMMIT = '7aef0e461ec16b0d73796db8759a35dec73cdb99'
-def read_template():
-    cache = Path('/tmp/fleet107-template0.lean')
-    if cache.is_file():
-        data = cache.read_bytes()
-    else:
-        url = f'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/{TEMPLATE_COMMIT}/{TEMPLATE_FILE}'
-        with urllib.request.urlopen(url, timeout=60) as response:
-            data = response.read()
-    digest = hashlib.sha1(b'blob ' + str(len(data)).encode() + bytes([0]) + data).hexdigest()
+def read_template(path):
+    data = path.read_bytes()
+    git_blob = b'blob ' + str(len(data)).encode() + b'\0' + data
+    digest = hashlib.sha1(git_blob).hexdigest()
     if digest != TEMPLATE_SHA:
         raise ValueError(f'Public geometric template identity mismatch: {digest}')
-    return data.decode().splitlines()
-T=read_template()
+    return data.decode('utf-8').splitlines()
+
 A=[(6,7,8,1),(6,7,9,1),(6,8,9,0),(7,8,9,0),(4,5,6,0),(9,10,11,0),(5,6,8,0)]
-def lines(lo,hi):
-    return '\n'.join(T[lo-1:hi])+'\n'
+def source_lines(template, lo, hi):
+    return '\n'.join(template[lo-1:hi])+'\n'
 def funcs():
     quad=['abc','abd','acd','bcd']
     rules=[]
@@ -82,20 +79,16 @@ def funcs():
     defin+=['  | _ => tautClause']
     proof+=['  | _ + 19 => exact holds_taut _']
     return '\n'.join(defin+['']+proof)+'\n'
-def preamble():
-    return ('import OMAReductions.'+PARENT[4:]+'\n'+lines(2,3)+
+def preamble(template):
+    return ('import OMAReductions.'+PARENT[4:]+'\n'+source_lines(template, 2,3)+
       '\n/-! Finite Erdős–Szekeres signotope lemma. The reduction is due to @paulogeyer.\n'
       'The chain lemmas and colex index follow @bajisci’s public sibling proof in PR #177692.\n'
       'This certificate proves the asymmetric branch with g 5 6 8 = false. -/\n\nnamespace '+NS+'\n'+
-      lines(13,36)+'private def Anchors (g : Table) : Prop :=\n  '+' ∧ '.join(f'g {a} {b} {c} = '+('true' if t else 'false')for a,b,c,t in A)+'\n'+
-      lines(41,193)+lines(711,716)+funcs()+ (WORK/'checker.lean.in').read_text())
-def endmatter():
-    end=lines(1639,len(T));end=end.split('  have hanc :')[0].replace('OMA.E107H1R1H4',NS).replace('OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H1_R1.H4',PARENT+'.H1').replace('intro g hp hno5 _ hno6 hcent hflank','intro g hp hno5 _ hno6 hcent hflank h568')
-    return lines(1362,1386)+lines(1519,1636)+'end '+NS+'\n\n'+end+'  exact core_false g hp hm5 hm6 hj44 hj53 ⟨hcent.1, hcent.2.1, hcent.2.2.1, hcent.2.2.2, hflank.1, hflank.2, h568⟩\n'
-if __name__=='__main__':
-    if sys.argv[-1]=='--bridge':
-        (WORK/'Bridge.lean').write_text(preamble().replace('import OMAReductions.'+PARENT[4:]+'\n','')+f'\nend {NS}\n')
-
+      source_lines(template, 13,36)+'private def Anchors (g : Table) : Prop :=\n  '+' ∧ '.join(f'g {a} {b} {c} = '+('true' if t else 'false')for a,b,c,t in A)+'\n'+
+      source_lines(template, 41,193)+source_lines(template, 711,716)+funcs()+ (WORK/'checker.lean.in').read_text())
+def endmatter(template):
+    end=source_lines(template, 1639,len(template));end=end.split('  have hanc :')[0].replace('OMA.E107H1R1H4',NS).replace('OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H1_R1.H4',PARENT+'.H1').replace('intro g hp hno5 _ hno6 hcent hflank','intro g hp hno5 _ hno6 hcent hflank h568')
+    return source_lines(template, 1362,1386)+source_lines(template, 1519,1636)+'end '+NS+'\n\n'+end+'  exact core_false g hp hm5 hm6 hj44 hj53 ⟨hcent.1, hcent.2.1, hcent.2.2.1, hcent.2.2.2, hflank.1, hflank.2, h568⟩\n'
 def pack(values, width):
     return sum(x << (i*width) for i,x in enumerate(values))
 
@@ -110,7 +103,7 @@ def ttree(name,values):
             return '(l '+' '.join('0x'+format(i,'x') if i else '0' for i in v+[0]*(8-len(v)))+')'
         step=8**(height//3)
         return '(n '+' '.join(go(v[i*step:(i+1)*step],height-3)for i in range(8))+')'
-    return 'open T8 in\nprivate def '+name+' : T8 := '+go(values,n)+'\n',n
+    return 'set_option maxRecDepth 10000 in\nopen T8 in\nprivate def '+name+' : T8 := '+go(values,n)+'\n',n
 
 def canonical_orig(rec):
     pts=rec['points'];lits=rec['lits'];kd=rec['kind']
@@ -131,7 +124,7 @@ def make_data(data_dir):
         hints.append(pack([idx[a]+1 for a in hs],14));max_hint=max(max_hint,len(hs));max_lits=max(max_lits,len(lits));idx[x[0]]=len(orig)+len(learned)
         learned.append(pack([(abs(a)<<1)+int(a>0)for a in lits],11))
     assert learned[-1]==0 and max(idx.values())<16383
-    output=[]; tree_lookup=[]
+    output=['noncomputable section']; tree_lookup=[]
     for key,d in [('originalTable',labels),('learnedTable',learned),('hintTable',hints)]:
         tree,height=ttree(key,d);output.append(tree);tree_lookup.append(f'{key}.get {height}')
     output.extend(['private def original (i : Nat) := decodeRule (('+tree_lookup[0]+') i)',
@@ -151,10 +144,29 @@ def make_data(data_dir):
         output.append(f'  have s{start} := step {cnt} {start} {prev} row{start}')
     output +=[f'  have he := s{chunks[-1][0]} {len(learned)-1} (by decide)',
                f'  have hz : learned {len(learned)-1} = (0,0) := by decide +kernel',
-               '  rw [hz] at he','  exact not_holds_empty _ he']
+               '  rw [hz] at he','  exact not_holds_empty _ he','end']
     return '\n'.join(output)+'\n'
-if __name__=='__main__' and len(sys.argv)>1 and sys.argv[-1]!='--bridge':
-    extra=make_data(Path(sys.argv[1]))
-    output=WORK/(TARGET+'.lean')
-    output.write_text(preamble()+extra+endmatter())
-    print(output,output.stat().st_size)
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('certificate', type=Path, nargs='?', default=WORK / 'r2-s0',
+                        help='directory containing original_core.jsonl and trim.lrat')
+    parser.add_argument('--template', type=Path, default=WORK / 'vendor' / Path(TEMPLATE_FILE).name,
+                        help='exact sibling Lean source; its Git blob identity is checked')
+    parser.add_argument('--output', type=Path, help='destination for the generated UTF-8 Lean file')
+    parser.add_argument('--bridge', action='store_true', help='generate the standalone generic bridge')
+    args = parser.parse_args()
+    template = read_template(args.template)
+    text = preamble(template)
+    if args.bridge:
+        text = text.replace('import OMAReductions.' + PARENT[4:] + '\n', '', 1) + f'\nend {NS}\n'
+        output = args.output or Path('Bridge.lean')
+    else:
+        text += make_data(args.certificate) + endmatter(template)
+        output = args.output or Path(TARGET + '.lean')
+    payload = text.encode('utf-8')
+    output.write_bytes(payload)
+    print(f'{hashlib.sha256(payload).hexdigest()}  {output} ({len(payload)} bytes)')
+
+
+if __name__ == '__main__':
+    main()

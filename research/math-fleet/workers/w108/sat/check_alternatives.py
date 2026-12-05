@@ -1,4 +1,5 @@
 """Test whether either of the two joined-chain conclusions suffices on its own."""
+from argparse import ArgumentParser
 from pathlib import Path
 from itertools import combinations
 import json
@@ -50,7 +51,9 @@ def model_report(model):
 
 
 def main():
-    binary=next((Path.home()/'.elan/toolchains').glob('*/bin/cadical'))
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--cadical', default='cadical', help='CaDiCaL executable on PATH or an explicit path')
+    binary = parser.parse_args().cadical
     result={}
     with tempfile.TemporaryDirectory() as td:
         for forbid in ['join44','join53']:
