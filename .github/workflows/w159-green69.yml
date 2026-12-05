@@ -5,6 +5,7 @@ on:
     paths:
       - research/math-fleet/workers/w159/lemmas/**
       - research/math-fleet/workers/w159/proofs/**
+      - research/math-fleet/workers/w159/checks/clean-submission.commit
       - .github/workflows/w159-green69.yml
 permissions:
   contents: read
@@ -14,7 +15,7 @@ jobs:
     timeout-minutes: 75
     env:
       PACKET: research/math-fleet/workers/w159
-      UPSTREAM_BASE: afca2931cc3318b338d22628b34657912da3fb03
+      UPSTREAM_BASE: c1440a4e5b08a375d595e89f5d9a70391b4fb175
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -24,7 +25,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: afca2931cc3318b338d22628b34657912da3fb03
+          ref: c1440a4e5b08a375d595e89f5d9a70391b4fb175
           path: checker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -81,9 +82,20 @@ jobs:
           mkdir -p proofs
           file=proofs/Green69.green_69.R5.H1.lean
           cp "../evidence/$PACKET/$file" "$file"
+          git add --sparse "$file"
+          tree=$(git write-tree)
+          test "$tree" = de05420a9bad103edf6b579d3fb335cfee07c8b3
+          candidate=$(git hash-object -t commit -w "../evidence/$PACKET/checks/clean-submission.commit")
+          test "$candidate" = f3d995393a889990b431e37e984583bc9f48c0ee
+          test "$(git rev-parse "$candidate^")" = "$UPSTREAM_BASE"
+          test "$(git rev-parse "$candidate^{tree}")" = "$tree"
+          git switch --detach "$candidate"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$file"
+          git diff --check HEAD^ HEAD
           export OMA_FC="$GITHUB_WORKSPACE/formal"
           {
             printf 'Evidence %s\nUpstream %s\n' "$GITHUB_SHA" "$UPSTREAM_BASE"
+            printf 'Clean submission %s\n' "$(git rev-parse HEAD)"
             sha256sum "$file"
             cat ../results/lean-version.txt
             echo 'bash tools/check.sh proofs/Green69.green_69.R5.H1.lean ../results/verdict.json'
