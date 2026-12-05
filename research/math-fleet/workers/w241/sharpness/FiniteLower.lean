@@ -36,13 +36,13 @@ private theorem choices_sound {xs ys : List Nat} {n : Nat}
 
 def finPaint (bits : Nat) : Coloring := fun p q r => colorFor bits p.val q.val r.val
 
-/-- List the six members in increasing order with their original numeric labels. -/
-theorem list_of_even_set {bits bound : Nat}
-    (w : BoundedEvenSet (finPaint bits) 6 bound) :
-    ∃ xs : List Nat, xs.Sublist points ∧ xs.length = 6 ∧
+/-- List every member in increasing order with its original numeric label. -/
+theorem list_of_even_set_card {bits bound count : Nat} (positive : 0 < count)
+    (w : BoundedEvenSet (finPaint bits) count bound) :
+    ∃ xs : List Nat, xs.Sublist points ∧ xs.length = count ∧
       everyQuadrupleEven (colorFor bits) xs = true ∧ diameter xs ≤ bound := by
   classical
-  obtain ⟨lo, hi, s, count, bounds, span, even⟩ := w
+  obtain ⟨lo, hi, s, card, bounds, span, even⟩ := w
   let inside : Nat → Prop := fun n => ∃ p ∈ s, p.val = n
   let xs := (List.range 16).filter (fun n => decide (inside n))
   have sub : xs.Sublist points := List.filter_sublist
@@ -62,10 +62,10 @@ theorem list_of_even_set {bits bound : Nat}
     | exact List.nodup_range
     | exact List.nodup_range 16
     | exact List.Pairwise.imp (fun h => Nat.ne_of_lt h) List.pairwise_lt_range)
-  have six : xs.length = 6 := by
+  have size : xs.length = count := by
     rw [← List.toFinset_card_of_nodup nodup, image,
-      Finset.card_image_of_injective s (fun _ _ eq => Fin.ext eq), count]
-  refine ⟨xs, sub, six, ?_, ?_⟩
+      Finset.card_image_of_injective s (fun _ _ eq => Fin.ext eq), card]
+  refine ⟨xs, sub, size, ?_, ?_⟩
   · apply List.all_eq_true.mpr
     intro quad selected
     obtain ⟨sq, n⟩ := choices_sound selected
@@ -81,7 +81,10 @@ theorem list_of_even_set {bits bound : Nat}
     obtain ⟨t, ht, rfl⟩ := (lookup d).mp (sq.subset (by simp))
     have eq := even p hp q qmem r hr t ht four.1 four.2.1 four.2.2
     exact congrArg Bool.not eq
-  · have ne : xs ≠ [] := by intro eq; simp [eq] at six
+  · have ne : xs ≠ [] := by
+      intro eq
+      have nilLength : 0 = count := by simpa only [eq, List.length_nil] using size
+      omega
     have hs : xs.headD 0 ∈ xs := by
       rw [List.headD_eq_head?_getD, List.head?_eq_some_head ne]
       exact List.head_mem ne
@@ -94,6 +97,13 @@ theorem list_of_even_set {bits bound : Nat}
     have qx : q.val ≤ hi.val := (bounds q hq).2
     dsimp only [diameter]
     omega
+
+/-- List the six members in increasing order with their original numeric labels. -/
+theorem list_of_even_set {bits bound : Nat}
+    (w : BoundedEvenSet (finPaint bits) 6 bound) :
+    ∃ xs : List Nat, xs.Sublist points ∧ xs.length = 6 ∧
+      everyQuadrupleEven (colorFor bits) xs = true ∧ diameter xs ≤ bound :=
+  list_of_even_set_card (by decide) w
 
 /-- Any finite six-set satisfying every four-point parity in the first coloring
 has span at least twelve. This uses the exact upper-bound set predicate. -/
