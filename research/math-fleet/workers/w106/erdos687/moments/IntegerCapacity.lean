@@ -51,7 +51,8 @@ theorem all_rows_lt (ms : List Int) (k M : Int) (hk : k < M)
     (budget : collisionSum ms - (2*k+1)*ms.sum + (ms.length : Int)*k*(k+1)
       < (M-k)*(M-k-1)) : ∀ m ∈ ms, m < M := by
   intro m hm
-  by_contra h
+  apply Decidable.byContradiction
+  intro h
   have hm' : M ≤ m := by omega
   have h1 := row_le_energy hm k
   rw [energy_identity] at h1
