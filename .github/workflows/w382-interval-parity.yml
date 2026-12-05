@@ -1,0 +1,113 @@
+name: Check the interval-90 parity decomposition and twenty-anchor bound
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-interval-parity.yml'
+      - 'research/math-fleet/workers/w382/lean/Parity.lean'
+      - 'research/math-fleet/workers/w382/lean/AnchorCore.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - name: Read the exact interval-90 sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382
+            research/lefttosolve/oeis-a271648/checker
+      - name: Read the original finite-set and dual-checker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w128/IntervalSearch.lean
+            /research/math-fleet/workers/w128/adaptive/AffineCover.lean
+            /research/math-fleet/workers/w128/adaptive/FastCover.lean
+      - name: Reproduce the source and audit all finite constraints
+        run: |
+          set -euo pipefail
+          mkdir -p build result
+          worker=current/research/math-fleet/workers/w382
+          source=prior/research/math-fleet/workers/w128
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          test "$(git hash-object "$source/IntervalSearch.lean")" = 1bbbe429f44a6dda2b5e2012ffb5fef9845e069d
+          test "$(git hash-object "$source/adaptive/AffineCover.lean")" = 4631b049efb43e5b7ab6d2f3fa82a58733539814
+          test "$(git hash-object "$source/adaptive/FastCover.lean")" = 4de1602e58292665f08ed4fef366686c9b95bfb9
+          cp "$source/IntervalSearch.lean" "$source/adaptive/AffineCover.lean" "$source/adaptive/FastCover.lean" build/
+          cp "$worker/lean/Parity.lean" "$worker/lean/AnchorCore.lean" build/
+          python3 "$worker/search/parity.py" > result/parity-audit.json
+          diff "$worker/search/parity-audit.json" result/parity-audit.json
+          python3 "$worker/search/render_anchor.py" --reverse "$worker/search/four-anchor-1.json" result/AnchorCore.lean > result/anchor-audit.json
+          cmp build/AnchorCore.lean result/AnchorCore.lean
+          diff "$worker/search/anchor-audit.json" result/anchor-audit.json
+          sha256sum build/*.lean > result/sources.sha256
+          git -C current rev-parse HEAD > result/worker-commit.txt
+      - name: Run the pinned Lean 4 kernel
+        run: |
+          set -euo pipefail
+          installer=current/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          pin=leanprover/lean4:v4.33.1
+          elan toolchain install "$pin"
+          lean +"$pin" --version | tee result/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/version.txt
+          cd build
+          export LEAN_PATH="$PWD"
+          for m in IntervalSearch AffineCover FastCover; do
+            lean +"$pin" -o "$m.olean" "$m.lean" > "../result/$m.log" 2>&1
+          done
+          failed=0
+          for m in Parity AnchorCore; do
+            rc=0
+            printf 'lean +%s -o %s.olean %s.lean\n' "$pin" "$m" "$m" > "../result/$m.command"
+            lean +"$pin" -o "$m.olean" "$m.lean" > "../result/$m.log" 2>&1 || rc=$?
+            echo "$rc" > "../result/$m.exit"
+            cat "../result/$m.log"
+            if test "$rc" != 0; then failed=1; fi
+          done
+          test "$failed" = 0
+          cat > Audit.lean <<'LEAN'
+          import Parity
+          import AnchorCore
+          #print axioms Erdos142Interval90.part_free
+          #print axioms Erdos142Interval90.mixed_of_free
+          #print axioms Erdos142Interval90.free_iff_parity
+          #print axioms Erdos142Interval90.count_split
+          #print axioms Erdos142Interval90.dense_residue_of_41
+          #print axioms Erdos142Interval90.Anchor.witness_core_upper
+          LEAN
+          lean +"$pin" --json Audit.lean > ../result/axioms.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          expected = set(re.findall(r"^#print axioms (\S+)", Path("Audit.lean").read_text(), re.M))
+          for line in Path("../result/axioms.jsonl").read_text().splitlines():
+              m = json.loads(line)
+              assert m["severity"] == "information", m
+              text = m["data"].strip()
+              match = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", text)
+              assert match and match[1] in expected, text
+              expected.remove(match[1])
+              axioms = {x.strip() for x in (match[2] or '').split(',') if x.strip()}
+              assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, axioms
+          assert not expected, expected
+          PY
+      - name: Preserve kernel outputs and inputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-interval-parity-${{ github.sha }}
+          path: result/
+          retention-days: 30
