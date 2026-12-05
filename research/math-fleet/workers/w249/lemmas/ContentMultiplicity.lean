@@ -11,18 +11,19 @@ theorem content_count_rows {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells ⊆ 
   apply Finset.card_bij (fun c _ => c.1)
   · rintro ⟨i,j⟩ hc
     obtain ⟨hm,hd⟩ := Finset.mem_filter.mp hc
-    have hi := Finset.mem_range.mp (Finset.mem_product.mp (hs hm)).1
-    have hj := YoungDiagram.mem_iff_lt_rowLen.mp hm
+    have hi : i < m := Finset.mem_range.mp (Finset.mem_product.mp (hs hm)).1
+    have hj : j < μ.rowLen i := YoungDiagram.mem_iff_lt_rowLen.mp hm
     change m+j-i=d at hd
     apply Finset.mem_filter.mpr
     refine ⟨Finset.mem_range.mpr hi,?_,?_⟩
-    · omega
-    · unfold rowPosition
+    · change m-1-i < d
+      omega
+    · change d ≤ μ.rowLen i + (m-1-i)
       omega
   · rintro ⟨i,j⟩ ha ⟨k,l⟩ hb h
     obtain ⟨hma,hda⟩ := Finset.mem_filter.mp ha
     obtain ⟨hmb,hdb⟩ := Finset.mem_filter.mp hb
-    have hi := Finset.mem_range.mp (Finset.mem_product.mp (hs hma)).1
+    have hi : i < m := Finset.mem_range.mp (Finset.mem_product.mp (hs hma)).1
     change i=k at h
     change m+j-i=d at hda
     change m+l-k=d at hdb
@@ -93,7 +94,7 @@ theorem count_vertical_ends {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells ⊆
   · intro i hi k hk h
     obtain ⟨hri,hdi⟩ := Finset.mem_filter.mp hi
     obtain ⟨hrk,hdk⟩ := Finset.mem_filter.mp hk
-    apply rowPosition_inj (Finset.mem_range.mp hri) (Finset.mem_range.mp hrk)
+    apply rowPosition_inj (μ := μ) (Finset.mem_range.mp hri) (Finset.mem_range.mp hrk)
     omega
   · intro u hu
     obtain ⟨_,hv⟩ := Finset.mem_filter.mp hu

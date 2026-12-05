@@ -29,7 +29,7 @@ theorem boundary_of_complement_hook {μ : YoungDiagram} {m n d i j : ℕ}
     (hs : μ.cells ⊆ rectangle m n) (hr : (i,j) ∈ rectangle m n)
     (hc : (i,j) ∉ μ) (hd : hookLength (rotComplement m n μ.cells) (rotateCell m n (i,j)) = d) :
     colPosition μ m j = rowPosition μ m i + d := by
-  have ⟨hi,hj⟩ := (rect_mem_iff m n _).1 hr
+  have ⟨hi,hj⟩ : i < m ∧ j < n := (rect_mem_iff m n _).1 hr
   have he := complement_hook_position hs hi hj hc
   have hl := boundary_missing_lt hi hc
   omega
@@ -44,12 +44,12 @@ theorem count_complement_hooks {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells 
   · rintro ⟨i,j⟩ hc
     obtain ⟨hm,hh⟩ := Finset.mem_filter.mp hc
     obtain ⟨hr,hn⟩ := Finset.mem_sdiff.mp hm
-    obtain ⟨hi,hj⟩ := (rect_mem_iff m n _).1 hr
+    obtain ⟨hi,hj⟩ : i < m ∧ j < n := (rect_mem_iff m n _).1 hr
     have he := boundary_of_complement_hook hs hr hn hh
     have hl : colPosition μ m j < m+n := colPosition_lt hj
     have hh' : colPosition μ m j ∈ horizontalPositions μ m n :=
       Finset.mem_image.mpr ⟨j,Finset.mem_range.mpr hj,rfl⟩
-    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),
+    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by change rowPosition μ m i < m+n-d; omega),
       Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr hi,rfl⟩,?_⟩
     rw [← he]
     exact (horizontal_iff_not_vertical hs hl).1 hh'
@@ -58,10 +58,10 @@ theorem count_complement_hooks {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells 
     obtain ⟨hmb,hdb⟩ := Finset.mem_filter.mp hb
     obtain ⟨hra,hna⟩ := Finset.mem_sdiff.mp hma
     obtain ⟨hrb,hnb⟩ := Finset.mem_sdiff.mp hmb
-    have hi := ((rect_mem_iff m n _).1 hra).1
-    have hk := ((rect_mem_iff m n _).1 hrb).1
+    have hi : i < m := ((rect_mem_iff m n _).1 hra).1
+    have hk : k < m := ((rect_mem_iff m n _).1 hrb).1
     change rowPosition μ m i = rowPosition μ m k at h
-    have eqrow : i=k := rowPosition_inj hi hk h
+    have eqrow : i=k := rowPosition_inj (μ := μ) hi hk h
     have h₁ := boundary_of_complement_hook hs hra hna hda
     have h₂ := boundary_of_complement_hook hs hrb hnb hdb
     have eqcol : j=l := colPosition_inj hs (h₁.trans ((congrArg (· + d) h).trans h₂.symm))

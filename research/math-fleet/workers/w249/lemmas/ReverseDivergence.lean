@@ -53,7 +53,7 @@ theorem hcDivergenceWitness {last other a b : Cell} {xs ys : List Cell}
         exact disj c (List.mem_cons_of_mem _ hx) (List.mem_cons_of_mem _ hy)
       have different : a' ≠ b' := by
         intro he
-        exact separate a' forward.head_mem (he ▸ backward.head_mem)
+        exact separate a' forward.head_mem (by simpa only [he] using backward.head_mem)
       have strict : b'.2 < a'.2 := by
         by_contra hn
         apply different
