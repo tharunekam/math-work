@@ -2,11 +2,11 @@
 
 This batch advances the registered finite endpoint obligation `OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4`. It adds a reduction into four explicit bounds and proofs of its first two children, establishing the first three exact prime counts used by the parent argument.
 
-| Argument | Exact prime count |
-| --- | --- |
-| 28,006,150,079 | 1,217,243,858 |
-| 204,778,727,327 | 8,190,661,670 |
-| 555,157,672,301 | 21,351,698,638 |
+| Argument | Exact prime count | Checked equality |
+| --- | --- | --- |
+| 28,006,150,079 | 1,217,243,858 | `W844T4.endpoint` |
+| 204,778,727,327 | 8,190,661,670 | `W844T5.endpoint` |
+| 555,157,672,301 | 21,351,698,638 | `W844T6.endpoint` |
 
 The proofs use kernel-checked prime-count certificates. The remaining two children state the required bounds at 11,092,009,835,083 and 30,110,134,441,897.
 
