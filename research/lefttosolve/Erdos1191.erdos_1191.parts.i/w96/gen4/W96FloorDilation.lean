@@ -15,7 +15,7 @@ theorem bounds {α : ℝ} (hα : 0 ≤ α) (x : ℕ) :
 /-- More generally, a multiplier strictly larger than the spread of a pair's
 rounding errors preserves the ordering between distinct original pair sums. -/
 theorem ordered_sums_of_error {α E : ℝ} {f : ℕ → ℕ}
-    (hα : 0 ≤ α) (error : ∀ n, 0 ≤ α*(n : ℝ) - (f n : ℝ) ∧
+    (hα : 0 ≤ α) (error : ∀ n : ℕ, 0 ≤ α*(n : ℝ) - (f n : ℝ) ∧
       α*(n : ℝ) - (f n : ℝ) ≤ E) (room : 2*E < α)
     {a b c d : ℕ} (lt : a+b < c+d) : f a + f b < f c + f d := by
   have hn : a + b + 1 ≤ c + d := lt

@@ -12,7 +12,7 @@ The original conjecture remains open. The finite coefficient is exactly one thro
 
 Each published tuple has a canonical input, deterministic reconstruction, exact rational rank table and independent enumeration of every difference and unordered sum including doubles. H13, H14 and H15 also have a separate bitset replay.
 
-The corrected prefix build passed 26 declarations in ten modules, including the equivalence for an arbitrary prescribed prefix. A separate build passed the Sidon-union criterion and two quarter-arc lemmas. The two source-matched receipts cover 30 distinct declarations. The quantitative density and full completion builds are still open.
+The corrected prefix build passed 26 declarations in ten modules, including the equivalence for an arbitrary prescribed prefix. A separate build passed the Sidon-union criterion and two quarter-arc lemmas. A third run checked four permanent-survivor lemmas, two protected-recursion results and the diagonal-delay lemma. Together these three source-matched receipts cover 37 distinct declarations. The quantitative density and full completion builds are still open.
 
 - [Finite witnesses at H11 and H12](finite/README.md)
 - [H13 tuple and replay](finite/H13/README.md)
@@ -26,6 +26,7 @@ The corrected prefix build passed 26 declarations in ten modules, including the 
 - [Localized gap obstruction](LOCALIZED-MODULAR-GAPS.md)
 - [Prescribed-prefix Lean audit](receipts/prescribed-prefix-audit.json)
 - [Quarter-arc Lean audit](receipts/quarter-arcs-initial-audit.json)
+- [Permanent survivors and protected recursion Lean audit](receipts/extended-perfect-audit.json)
 - [Counting Lean audit](receipts/range-count-audit.json)
 - [Arbitrary prescribed prefixes and terminal windows](arbitrary-horizon/PREFIX-AND-TERMINAL-WINDOW.md)
 - [Exact affine slope](EXACT-AFFINE-SLOPE.md)

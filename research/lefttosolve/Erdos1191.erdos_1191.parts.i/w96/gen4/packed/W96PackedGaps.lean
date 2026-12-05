@@ -33,7 +33,7 @@ private theorem head_tail_sum (B : ℕ) (c : ℕ → ℕ) (n : ℕ) :
     (∑ i ∈ Finset.range (n + 1), c i * B ^ i) =
       c 0 + B * ∑ i ∈ Finset.range n, c (i + 1) * B ^ i := by
   rw [Finset.sum_range_succ', Finset.mul_sum]
-  simp [pow_succ, mul_left_comm, mul_assoc, mul_comm, add_comm]
+  simp [pow_succ, mul_assoc, mul_comm, add_comm]
 
 /-- Reading one digit commutes with evaluation of an arbitrary carry-free coefficient vector. -/
 theorem digit_sum_range (B : ℕ) (hB : 0 < B) (c : ℕ → ℕ) (hc : ∀ i, c i < B)
@@ -68,10 +68,11 @@ theorem convolution_expansion (S : Finset ℕ) (M B L : ℕ) (hM : ∀ x ∈ S, 
     omega
   calc
     forward S B * backward S M B = ∑ p ∈ S.product S, B ^ exponent p := by
-      simp only [forward, backward, Finset.sum_product, Finset.sum_mul_sum, exponent, pow_add]
+      simp only [forward, backward, Finset.sum_mul_sum, exponent, pow_add]
+      exact (Finset.sum_product' S S (fun i j => B ^ i * B ^ (M - j))).symm
     _ = ∑ k ∈ Finset.range L, ∑ _p ∈ (S.product S).filter (fun p => exponent p = k), B ^ k :=
       (Finset.sum_fiberwise_of_maps_to' hmap (fun k => B ^ k)).symm
-    _ = _ := by simp [fiber, exponent, nsmul_eq_mul]
+    _ = _ := by simp [fiber, exponent]
 
 /-- The digit at `M + d` counts exactly the ordered representations `s = t + d`.
 The statement works for every `d`, including zero and indices beyond the maximum. -/
@@ -85,13 +86,13 @@ theorem digit_eq_gap_card (S : Finset ℕ) (M B d : ℕ) (hM : ∀ x ∈ S, x �
       (fun k => lt_of_le_of_lt (fiber_card_le S M k) hB) L (M + d) (by dsimp [L]; omega)]
   apply congrArg Finset.card
   ext p
-  simp only [fiber, Finset.mem_filter, Finset.mem_product]
+  simp only [fiber, Finset.mem_filter]
   constructor
   · rintro ⟨hp, he⟩
-    have ht := hM p.2 hp.2
+    have ht := hM p.2 (Finset.mem_product.mp hp).2
     exact ⟨hp, by omega⟩
   · rintro ⟨hp, he⟩
-    have ht := hM p.2 hp.2
+    have ht := hM p.2 (Finset.mem_product.mp hp).2
     exact ⟨hp, by omega⟩
 
 /-- If every positive digit through `2*M` is at most one, every positive difference has
