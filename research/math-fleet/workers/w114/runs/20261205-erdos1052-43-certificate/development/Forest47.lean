@@ -34,8 +34,15 @@ private def zeroCuts (zs : List ZeroCut) := zs.map ZeroCut.certified
 private def zeroJump (zs : List ZeroCut) (s : ZeroThree.State) (p : Position) : Position :=
   ((zs.find? (fun z => z.certified.state == s)).map ZeroCut.after).getD p
 
-private def positiveJump (cuts : List PositiveCut) (s : Node) (p : Position) : Position :=
-  ((cuts.find? (fun c => c.root == s)).map PositiveCut.after).getD p
+private structure PositiveAt (s : Node) where
+  proof : Goal s
+  after : Position
+
+private def previousPositive (s : Node) : List PositiveCut → Option (PositiveAt s)
+  | [] => none
+  | cut :: rest =>
+    if h : cut.root = s then some ⟨h ▸ cut.proof, cut.after⟩
+    else previousPositive s rest
 
 def runZero (s : ZeroThree.State) (zs : List ZeroCut) (packet : Packet)
     (prior : ℕ) (p : Position) : Bool × Position :=
@@ -56,16 +63,18 @@ def runMixed (zs : List ZeroCut) (ps : List PositiveCut) (packet : Packet) :
     if c=0 then
       if xs.Nodup ∧ ∀ f ∈ xs, 1 < f ∧ f ≤ b then runZero (l+1,b,D,xs) zs packet prior p
       else (false,p)
-    else if (Node.mk (l+1) b c D xs) ∈ ps.map PositiveCut.root then
-      (true,positiveJump ps ⟨l+1,b,c,D,xs⟩ p)
-    else if 2*(3^(c+1)*(∏ f ∈ xs.toFinset, f)) ≤ D then (true,p)
     else
-      let (r,next) := row packet (l+1) b c D xs prior p
-      let cs := PositiveCheck.children b c D xs r.cutoff
-      if PositiveCheck.rowCheck b c D xs (positivePrices r) cs then
-        checkChildren (fun t reader =>
-          runMixed zs ps packet l t.1 t.2.1 t.2.2.1 t.2.2.2 r.cutoff reader) cs next
-      else (false,next)
+      match previousPositive ⟨l+1,b,c,D,xs⟩ ps with
+      | some hit => (true,hit.after)
+      | none =>
+        if 2*(3^(c+1)*(∏ f ∈ xs.toFinset, f)) ≤ D then (true,p)
+        else
+          let (r,next) := row packet (l+1) b c D xs prior p
+          let cs := PositiveCheck.children b c D xs r.cutoff
+          if PositiveCheck.rowCheck b c D xs (positivePrices r) cs then
+            checkChildren (fun t reader =>
+              runMixed zs ps packet l t.1 t.2.1 t.2.2.1 t.2.2.2 r.cutoff reader) cs next
+          else (false,next)
 
 private theorem mixed_sound (zs : List ZeroCut) (ps : List PositiveCut) (packet : Packet) :
     ∀ l b c D xs prior p, (runMixed zs ps packet l b c D xs prior p).1 = true →
@@ -77,35 +86,39 @@ private theorem mixed_sound (zs : List ZeroCut) (ps : List PositiveCut) (packet 
     intro b c D xs prior p ok
     by_cases hz : c=0
     · subst c
+      rw [runMixed, if_pos rfl] at ok
       by_cases hx : xs.Nodup ∧ ∀ f ∈ xs, 1 < f ∧ f ≤ b
-      · exact derive_of_valid hx.1 hx.2 (verifyZeroChunk (l+1,b,D,xs) zs packet prior p
-          (by simpa [runMixed,hx] using ok))
-      · simp [runMixed,hx] at ok
-    by_cases hc : Node.mk (l+1) b c D xs ∈ ps.map PositiveCut.root
-    · obtain ⟨cut, _, heq⟩ := List.mem_map.mp hc
-      have h : Goal (Node.mk (l+1) b c D xs) := heq ▸ cut.proof
-      exact h
-    by_cases ht : 2*(3^(c+1)*(∏ f ∈ xs.toFinset, f)) ≤ D
-    · exact derive_terminal ht
-    cases hr : row packet (l+1) b c D xs prior p with
-    | mk r next =>
-      let cs := PositiveCheck.children b c D xs r.cutoff
-      cases hj : PositiveCheck.rowCheck b c D xs (positivePrices r) cs with
-      | false =>
-        change PositiveCheck.rowCheck b c D xs (positivePrices r)
-          (PositiveCheck.children b c D xs r.cutoff) = false at hj
-        simp [runMixed,hz,hc,ht,hr,hj] at ok
-      | true =>
+      · rw [if_pos hx] at ok
+        exact derive_of_valid hx.1 hx.2
+          (verifyZeroChunk (l+1,b,D,xs) zs packet prior p ok)
+      · rw [if_neg hx] at ok
+        contradiction
+    rw [runMixed, if_neg hz] at ok
+    cases hc : previousPositive ⟨l+1,b,c,D,xs⟩ ps with
+    | some hit => exact hit.proof
+    | none =>
+      rw [hc] at ok
+      by_cases ht : 2*(3^(c+1)*(∏ f ∈ xs.toFinset, f)) ≤ D
+      · exact derive_terminal ht
+      rw [if_neg ht] at ok
+      cases hr : row packet (l+1) b c D xs prior p with
+      | mk r next =>
+        rw [hr] at ok
+        let cs := PositiveCheck.children b c D xs r.cutoff
         let run := fun (t : PositiveCheck.Child) (reader : Position) =>
           runMixed zs ps packet l t.1 t.2.1 t.2.2.1 t.2.2.2 r.cutoff reader
-        have pass : (checkChildren run cs next).1 = true := by
-          change PositiveCheck.rowCheck b c D xs (positivePrices r)
-            (PositiveCheck.children b c D xs r.cutoff) = true at hj
-          simpa [runMixed,hz,hc,ht,hr,hj,run,cs] using ok
-        apply PositiveCheck.derive_of_checked hj
-        exact checkChildren_sound (check := run)
-          (P := fun t => Derives l t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset)
-          (fun t reader yes => ih _ _ _ _ _ _ yes) _ _ pass
+        change (if PositiveCheck.rowCheck b c D xs (positivePrices r) cs then
+          checkChildren run cs next else (false,next)).1 = true at ok
+        cases hj : PositiveCheck.rowCheck b c D xs (positivePrices r) cs with
+        | false =>
+          rw [hj] at ok
+          contradiction
+        | true =>
+          rw [hj] at ok
+          apply PositiveCheck.derive_of_checked hj
+          exact checkChildren_sound (check := run)
+            (P := fun t => Derives l t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset)
+            (fun t reader yes => ih _ _ _ _ _ _ yes) _ _ ok
 
 theorem verifyMixedChunk (s : Node) (zs : List ZeroCut) (ps : List PositiveCut)
     (packet : Packet) (prior : ℕ) (p : Position)
