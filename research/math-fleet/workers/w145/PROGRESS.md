@@ -1,0 +1,1 @@
+The argument uses 397 dividing 2²² + 1 and 199 dividing 397 + 1. The single repeated odd prime divisor is 53. The source applies the ancestor reduction’s unitary Euler-product lemmas to force the forbidden residue 199 ≡ 4 modulo 5. Source has zero placeholders. Hosted checker pending.

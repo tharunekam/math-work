@@ -1,0 +1,156 @@
+name: Check Erdős 1052 valuation at 11
+on:
+  push:
+    branches: [research/math-fleet/w145]
+    paths:
+      - '.github/workflows/w145-witness11.yml'
+      - 'research/math-fleet/workers/w145/proofs/*.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w145-witness11-check
+  cancel-in-progress: true
+env:
+  PROBLEM: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H1.R1.H1.R1.H1
+  SOURCE_DIR: research/math-fleet/workers/w145
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w145
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1c0dc481caf15fcb6713e694ecd98154685bf387
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Prepare exactly one file above canonical main
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          mkdir -p ../results proofs
+          git rev-parse HEAD > ../results/upstream-base
+          git -C ../evidence rev-parse HEAD > ../results/worker-head
+          target="proofs/$PROBLEM.lean"
+          test "$(git ls-tree HEAD -- "$target" | wc -l)" -eq 0
+          cp "../evidence/$SOURCE_DIR/$target" "$target"
+          sha256sum "$target" | tee ../results/proof-sha256
+          git add --sparse -- "$target"
+          git -c user.name="Math fleet verifier" -c user.email="math-fleet@users.noreply.github.com" commit -m "Check $PROBLEM"
+          git rev-parse HEAD > ../results/tested-commit
+          git diff-tree --no-commit-id --name-status -r HEAD > ../results/diff
+          test "$(cat ../results/diff)" = "$(printf 'A\t%s' "$target")"
+          python3 -I tools/proof_checkout.py "$target"
+          python3 -I tools/lint.py "$target" data/catalog.json | tee ../results/lint.json
+          test "$(git -C ../formal rev-parse HEAD)" = "$(python3 -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')"
+      - name: Install the release required by the pinned catalog
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+      - name: Run upstream compiler, signature guard and axiom audit
+        working-directory: checker
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+          OMA_FC: ${{ github.workspace }}/formal
+        run: |
+          set -euo pipefail
+          target="proofs/$PROBLEM.lean"
+          echo "bash tools/check.sh $target ../results/verdict.json" > ../results/command
+          rc=0
+          bash tools/check.sh "$target" ../results/verdict.json > ../results/check.stdout 2>&1 || rc=$?
+          if test "$rc" -eq 2 && python3 - <<'PYRETRY'
+          import json
+          from pathlib import Path
+          result = Path("../results/verdict.json")
+          if not result.is_file():
+              raise SystemExit(1)
+          verdict = json.loads(result.read_text())
+          raise SystemExit(0 if verdict.get("verdict") == "fault"
+                           and verdict.get("reason", "").startswith("could not build imported module ") else 1)
+          PYRETRY
+          then
+            cp ../results/verdict.json ../results/initial-verdict.json
+            cp ../results/check.stdout ../results/initial-check.stdout
+            echo "$rc" > ../results/initial-check.exit
+            module=$(python3 -c 'import json; print(json.load(open("../results/lint.json"))["imports"])')
+            echo "lake build $module" > ../results/ancestor-command
+            build_rc=0
+            (cd ../formal && timeout 3600 lake build "$module") > ../results/ancestor.stdout 2>&1 || build_rc=$?
+            echo "$build_rc" > ../results/ancestor.exit
+            if test "$build_rc" -eq 0; then
+              rc=0
+              bash tools/check.sh "$target" ../results/verdict.json > ../results/check.stdout 2>&1 || rc=$?
+            fi
+          fi
+          cat ../results/check.stdout
+          echo "$rc" > ../results/check.exit
+          cat ../results/verdict.json
+          test "$rc" -eq 0
+          python3 - <<'PY'
+          import json, os
+          v=json.load(open("../results/verdict.json"))
+          expected="OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H2_R1_H1_R1_H1_R1.H1"
+          assert v["ok"] and v["verdict"]=="accepted" and v["polarity"]=="proof"
+          assert v["target"]==expected and v["file"]=="proofs/"+os.environ["PROBLEM"]+".lean"
+          PY
+      - name: Archive results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: witness11-receipt
+          path: results/
+          if-no-files-found: warn
+  receipt:
+    if: always() && !cancelled()
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w145
+          sparse-checkout: research/math-fleet/workers/w145
+      - uses: actions/download-artifact@v4
+        with:
+          name: witness11-receipt
+          path: incoming
+      - name: Commit the exact checker receipt
+        env:
+          CHECK_OUTCOME: ${{ needs.verify.result }}
+        run: |
+          set -euo pipefail
+          dest="$SOURCE_DIR/receipts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$dest"
+          for f in upstream-base worker-head proof-sha256 tested-commit diff lint.json lean-version command check.stdout check.exit verdict.json initial-verdict.json initial-check.stdout initial-check.exit ancestor-command ancestor.stdout ancestor.exit; do
+            if test -f "incoming/$f"; then cp -- "incoming/$f" "$dest/$f"; fi
+          done
+          echo "$CHECK_OUTCOME" > "$dest/job-outcome"
+          git add "$dest"
+          git -c user.name="Math fleet verifier" -c user.email="math-fleet@users.noreply.github.com" commit -m "Erdos1052 valuation at 11: record checker $GITHUB_RUN_ID ($CHECK_OUTCOME)"
+          git pull --rebase origin research/math-fleet/w145
+          git push origin HEAD:refs/heads/research/math-fleet/w145
