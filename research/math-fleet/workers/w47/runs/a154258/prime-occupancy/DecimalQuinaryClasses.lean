@@ -33,7 +33,7 @@ private theorem finite_digit_table :
         (List.range 4).all (fun u =>
           (List.range 5).any (fun j => (a+j*(u+1))%5 == b)))) = true := by decide
 
-private theorem choose_digit (a b u : Nat) (hu : u%5≠0) :
+theorem quinary_translate_digit (a b u : Nat) (hu : u%5≠0) :
     ∃ j, (a+j*u)%5=b%5 := by
   have hb := List.all_eq_true.mp finite_digit_table (b%5)
     (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
@@ -91,7 +91,7 @@ private theorem lift_digit (k n z : Nat)
   let d := 5*5^k
   let x := (fibPair n).1
   have hd : 0<d := Nat.mul_pos (by decide) (Nat.pow_pos (by decide))
-  obtain ⟨j,hj⟩ := choose_digit (x/d) (z/d) (quinaryDerivative n) (quinary_derivative_unit n)
+  obtain ⟨j,hj⟩ := quinary_translate_digit (x/d) (z/d) (quinaryDerivative n) (quinary_derivative_unit n)
   obtain ⟨a,_,ha,_⟩ := repeated_block k n j
   refine ⟨n+j*(20*5^k),?_,?_⟩
   · have e : j*(20*5^k)=4*(j*(5*5^k)) := by grind

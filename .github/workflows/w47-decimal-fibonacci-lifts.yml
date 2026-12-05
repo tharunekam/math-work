@@ -9,6 +9,7 @@ on:
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalBinaryClasses.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalQuinaryLift.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalQuinaryClasses.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalIndexCRT.lean
 permissions:
   contents: read
 jobs:
@@ -41,7 +42,7 @@ jobs:
           set -euo pipefail
           out=$(mktemp -d)
           export LEAN_PATH="$out"
-          for name in DecimalSeedBases DecimalBinaryLift DecimalBinaryClasses DecimalQuinaryLift DecimalQuinaryClasses; do
+          for name in DecimalSeedBases DecimalBinaryLift DecimalBinaryClasses DecimalQuinaryLift DecimalQuinaryClasses DecimalIndexCRT; do
             src="$SOURCE_DIR/$name.lean"
             cp "$src" "$out/$name.lean"
             if grep -Ew 'sorry|admit|axiom|native_decide' "$src"; then exit 1; fi
