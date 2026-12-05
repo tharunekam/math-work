@@ -1,0 +1,41 @@
+name: W843 finite witnesses and four-site obstruction
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - .github/workflows/w843-small-certificates.yml
+      - 'research/math-fleet/workers/w843/late-primes/FourSiteObstruction.lean'
+      - 'research/math-fleet/workers/w843/late-primes/check_small.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/late-primes
+            research/math-fleet/workers/w843/exact61
+            research/math-fleet/workers/w843/finite-next
+            research/lefttosolve/oeis-a271648/checker
+      - name: Compile each finite witness with the pinned standard library
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          worker=research/math-fleet/workers/w843
+          python3 -I "$worker/late-primes/check_small.py" "$worker"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-witnesses-${{ github.sha }}
+          path: out/
+          if-no-files-found: warn
