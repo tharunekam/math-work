@@ -54,7 +54,7 @@ export function throughDirectionGeometry(spec, nonvector){
  const localLines=[...lineMap.values()];return{n,add,sub,rep,neg,one,two,initial,nativeSupports,spaces,localDirs,localLines,lineId};
 }
 
-export function scanThrough41(G, templates, spec, mask, remaining, begin, end){
+export function scanThrough41(G, templates, spec, mask, remaining, begin, end, filterForSpace=null, onAccept=null){
  const {n,add,rep,neg,one,two,initial,nativeSupports,spaces,localDirs,localLines,lineId}=G,ns=new Set(spec.certified_nonshort),live=new Set(remaining),stats={},counts={},survived={},examples={};
  for(const [d,s]of initial)if(s){ns.add(d);ns.add(rep[s]);}
  for(let d=1;d<n;d++)if(rep[d]===d){const k=d*n;if(mask[k>>3]&(1<<(k%8)))ns.add(d);}
@@ -78,10 +78,11 @@ export function scanThrough41(G, templates, spec, mask, remaining, begin, end){
    if((req>=0&&s!==req)||(a===0&&!live.has(s))||(!s&&ns.has(d))||(mask[k>>3]&(1<<(k%8))))continue;legal[a*27+t]=1;c++;}
    prio.push([c,a]);}
   prio.sort((a,b)=>a[0]-b[0]);if(!prio[0][0]){addStat('cuts_empty_signed_cell');continue;}
+  const acceptTemplate=filterForSpace?.(ix,basis);
   const per=new Map();for(let i=0;i<templates.length;i++){
    const T=templates[i];if(!T[0])continue;let okay=true;
-   for(const [_,a]of prio)if(!legal[a*27+T[a]]){okay=false;break;}if(!okay)continue;
-   const t=V[T[0]];counts[t]=(counts[t]||0)+1;per.set(t,(per.get(t)||0)+1);
+   for(const [_,a]of prio)if(!legal[a*27+T[a]]){okay=false;break;}if(!okay||(acceptTemplate&&!acceptTemplate(T)))continue;
+   const t=V[T[0]];if(onAccept)onAccept(ix,i,t);counts[t]=(counts[t]||0)+1;per.set(t,(per.get(t)||0)+1);
    if(examples[t]===undefined)examples[t]={space:ix,basis,template:i,table:dirs.map((d,j)=>[d,V[T[j]]])};
   }
   if(!per.size){addStat('cuts_all_balanced_local_tables');continue;}
