@@ -1,4 +1,6 @@
 import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Algebra.Module.Pi
+import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Real.Basic

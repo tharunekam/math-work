@@ -9,15 +9,15 @@ namespace VegaFourBall
 def adj (i j : V) : Prop := Vega13Colors.edge13 i j = true
 instance : DecidableRel adj := fun _ _ => inferInstanceAs (Decidable (_ = true))
 abbrev Atom := V × V
-def capReal (a : Atom) (k : V) : ℝ := (generator a.1 a.2 k : ℝ)/26
-def rowReal (r : R) (a : Atom) (k : V) : ℝ := (allocation a.1 a.2 r k : ℝ)/26
+noncomputable def capReal (a : Atom) (k : V) : ℝ := (generator a.1 a.2 k : ℝ)/26
+noncomputable def rowReal (r : R) (a : Atom) (k : V) : ℝ := (allocation a.1 a.2 r k : ℝ)/26
 
 private theorem sigma_filter {α : Type} (xs : List α) (p : α → Bool) (f : α → Int) :
     sigma (xs.filter p) f = sigma xs (fun x => if p x then f x else 0) := by
   induction xs with
   | nil => rfl
   | cons a xs ih =>
-    cases h : p a <;> simp [sigma, List.filter_cons, h] at ih ⊢ <;> omega
+    cases h : p a <;> simp [sigma, h] at ih ⊢ <;> omega
 
 private theorem sigma_flat {α β : Type} (xs : List α) (ys : α → List β) (f : β → Int) :
     sigma (xs.flatMap ys) f = sigma xs (fun i => sigma (ys i) f) := by
@@ -26,10 +26,32 @@ private theorem sigma_flat {α β : Type} (xs : List α) (ys : α → List β) (
   | cons x xs ih => simpa only [sigma,List.flatMap_cons,List.map_append,List.sum_append,
       List.map_cons,List.sum_cons] using congrArg (fun z => sigma (ys x) f + z) ih
 
+private theorem sigma_map {α β : Type} (xs : List α) (g : α → β) (f : β → Int) :
+    sigma (xs.map g) f = sigma xs (fun i => f (g i)) := by
+  simp only [sigma, List.map_map, Function.comp_def]
+
+theorem ordered_edge_sum (x y : V → Int) :
+    sigma edges (fun e => x e.1 * y e.2) =
+      ∑ i : V, ∑ j : V, if adj i j then x i * y j else 0 := by
+  calc
+    _ = sigma (List.finRange 13) (fun i => sigma (List.finRange 13)
+        (fun j => if Vega13Colors.edge13 i j then x i * y j else 0)) := by
+      rw [exact_edges, sigma_filter, sigma_flat]
+      apply congrArg (sigma (List.finRange 13))
+      funext i
+      exact sigma_map (List.finRange 13) (fun j => (i,j)) _
+    _ = _ := by simp only [Fin.sum_univ_def, sigma, adj]
+
 private theorem total_fin (x y : Profile) : total x y =
     ∑ r : R, ∑ i : V, ∑ j : V, if adj i j then x r i * y r j else 0 := by
-  simp only [total,exact_edges,sigma_filter,sigma_flat,sigma,List.map_map,Function.comp_def,
-    adj,Fin.sum_univ_def]
+  unfold total
+  calc
+    _ = sigma (List.finRange 4) (fun r =>
+        ∑ i : V, ∑ j : V, if adj i j then x r i * y r j else 0) := by
+      apply congrArg (sigma (List.finRange 4))
+      funext r
+      exact ordered_edge_sum (x r) (y r)
+    _ = _ := by simp only [Fin.sum_univ_def, sigma]
 
 theorem row_feasible (r : R) (a : Atom) (i : V) :
     0 ≤ rowReal r a i ∧ rowReal r a i ≤ capReal a i := by

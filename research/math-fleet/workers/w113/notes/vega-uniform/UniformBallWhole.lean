@@ -7,7 +7,7 @@ import Mathlib.Data.Fintype.Prod
 open scoped BigOperators
 namespace VegaFourBall
 
-def uniform (_ : V) : ℝ := 1/13
+noncomputable def uniform (_ : V) : ℝ := 1/13
 private theorem uniform_mass : (∑ i : V, uniform i) = 1 := by norm_num [uniform]
 
 private theorem generator_atom (a : Atom) (k : V) :
