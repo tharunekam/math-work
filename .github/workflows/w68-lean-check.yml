@@ -1,0 +1,170 @@
+name: W68 Ramsey Lean check
+
+on:
+  push:
+    branches: [research/math-fleet/w68]
+    paths:
+      - .github/workflows/w68-lean-check.yml
+      - research/math-fleet/workers/w68/ramsey/Milestone.lean
+      - research/math-fleet/workers/w68/ramsey/proofs/Erdos564.erdos_564.lean
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PACKET: research/math-fleet/workers/w68/ramsey
+      TARGET: proofs/Erdos564.erdos_564.lean
+      UPSTREAM: bac0cdd49e6f5733fe505373d8a4631d1e4e4bf4
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: ${{ env.PACKET }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: official
+          sparse-checkout: |
+            data
+            tools
+          persist-credentials: false
+
+      - name: Restore the pinned toolchain and imported modules
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          src="$GITHUB_WORKSPACE/evidence/$PACKET"
+          mkdir -p "$out"
+          exec > >(tee "$out/setup.log") 2>&1
+          git -C ../evidence rev-parse HEAD | tee "$out/worker.commit"
+          git -C ../official rev-parse HEAD | tee "$out/upstream.commit"
+          git rev-parse HEAD | tee "$out/formal.commit"
+          test "$(cat "$out/worker.commit")" = "$GITHUB_SHA"
+          test "$(cat "$out/upstream.commit")" = "$UPSTREAM"
+          test "$(cat "$out/formal.commit")" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' ../official/data/catalog.json)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = "$MATHLIB"
+          # Reclaim the same unused hosted-runner SDKs as the verified W59 checker.
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h .
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$out/lean.version"
+          grep -F "$LEAN_COMMIT" "$out/lean.version"
+
+          modules=()
+          if [[ -f "$src/Milestone.lean" ]]; then
+            mapfile -t modules < <(sed -E 's/--.*//' "$src/Milestone.lean" |
+              awk '/^([[:space:]]*public)?[[:space:]]*import[[:space:]]/{for (i=1;i<=NF;i++) if ($i!="import" && $i!="public") print $i}' | sort -u)
+          fi
+          if [[ ! -f "$src/Milestone.lean" && ! -f "$src/$TARGET" ]]; then
+            modules=("FormalConjectures.ErdosProblems.«564»")
+          fi
+          formal_modules=()
+          cache_modules=()
+          for mod in "${modules[@]}"; do
+            case "$mod" in
+              FormalConjectures*) formal_modules+=("$mod") ;;
+              Mathlib|Mathlib.*) cache_modules+=("$mod") ;;
+            esac
+          done
+          if (( ${#formal_modules[@]} )) || [[ -f "$src/$TARGET" ]]; then
+            # The pinned formal-conjectures utility imports Mathlib.
+            lake exe cache get
+          elif (( ${#cache_modules[@]} )); then
+            lake exe cache get "${cache_modules[@]}"
+          else
+            lake env lean --version
+          fi
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$out/mathlib.commit"
+          test "$(cat "$out/mathlib.commit")" = "$MATHLIB"
+          for mod in "${formal_modules[@]}"; do lake build "$mod"; done
+
+      - name: Record Lean results and any official root verdict
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          src="$GITHUB_WORKSPACE/evidence/$PACKET"
+          record() {
+            local label=$1 rc=0
+            shift
+            printf '%s\n' "$PWD" > "$out/$label.cwd"
+            printf '%q ' "$@" > "$out/$label.command"
+            printf '\n' >> "$out/$label.command"
+            "$@" > "$out/$label.stdout" 2> "$out/$label.stderr" || rc=$?
+            printf '%s\n' "$rc" > "$out/$label.exit"
+            cat "$out/$label.stdout"
+            cat "$out/$label.stderr" >&2
+            return "$rc"
+          }
+          if [[ ! -f "$src/Milestone.lean" && ! -f "$src/$TARGET" ]]; then
+            cd "$GITHUB_WORKSPACE/formal"
+            printf '%s\n' 'import FormalConjectures.ErdosProblems.«564»' '#check @Erdos564.erdos_564' > "$out/TargetSignature.lean"
+            record signature lake env lean -DwarningAsError=true "$out/TargetSignature.lean"
+          fi
+          if [[ -f "$src/Milestone.lean" ]]; then
+            cd "$GITHUB_WORKSPACE/formal"
+            sha256sum "$src/Milestone.lean" > "$out/milestone.sha256"
+            record milestone lake env lean -DwarningAsError=true "$src/Milestone.lean"
+            python3 - "$src/Milestone.lean" "$out/milestone.stdout" <<'PY'
+          from pathlib import Path
+          import re, sys
+          source, log = (Path(p).read_text() for p in sys.argv[1:])
+          entries = re.findall(r"(?m)^\s*#print\s+axioms\s+([\w.']+)\s*$", source)
+          if not entries:
+              sys.exit("Milestone.lean must name its verified result with #print axioms.")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in entries:
+              prefix = rf"'{re.escape(name)}' "
+              if re.search(prefix + r"does not depend on any axioms", log):
+                  continue
+              result = re.search(prefix + r"depends on axioms:\s*\[([^\]]*)\]", log)
+              if not result or set(result[1].replace(" ", "").replace("\n", "").split(",")) - allowed:
+                  sys.exit(f"Missing or unapproved axiom report for {name}")
+          PY
+          fi
+          if [[ -f "$src/$TARGET" ]]; then
+            cd "$GITHUB_WORKSPACE/official"
+            mkdir -p proofs
+            cp -- "$src/$TARGET" "$TARGET"
+            sha256sum "$TARGET" > "$out/root.sha256"
+            export OMA_FC="$GITHUB_WORKSPACE/formal"
+            record root-lint python3 -I tools/lint.py "$TARGET" data/catalog.json
+            record root-check bash tools/check.sh "$TARGET" "$out/root-verdict.json"
+            jq -e '.verdict == "accepted"' "$out/root-verdict.json"
+          fi
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w68-lean-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
