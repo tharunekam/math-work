@@ -12,7 +12,7 @@ The original conjecture remains open. The finite coefficient is exactly one thro
 
 Each published tuple has a canonical input, deterministic reconstruction, exact rational rank table and independent enumeration of every difference and unordered sum including doubles. H13, H14 and H15 also have a separate bitset replay.
 
-The pinned Lean build passed 23 declarations in nine modules. Three modules in that build failed. The corrected density proof and the expanded manifests are in the worker state. The finite statements above use exhaustive integer checks.
+The corrected prefix build passed 26 declarations in ten modules, including the equivalence for an arbitrary prescribed prefix. A separate build passed the Sidon-union criterion and two quarter-arc lemmas. The two source-matched receipts cover 30 distinct declarations. The quantitative density and full completion builds are still open.
 
 - [Finite witnesses at H11 and H12](finite/README.md)
 - [H13 tuple and replay](finite/H13/README.md)
@@ -24,7 +24,9 @@ The pinned Lean build passed 23 declarations in nine modules. Three modules in t
 - [Overlap with a perfect difference set](PERFECT-DIFFERENCE-OVERLAP.md)
 - [Polynomial modulus estimates](METRIC-DILATION.md)
 - [Localized gap obstruction](LOCALIZED-MODULAR-GAPS.md)
-- [Latest Lean audit](receipts/range-count-audit.json)
+- [Prescribed-prefix Lean audit](receipts/prescribed-prefix-audit.json)
+- [Quarter-arc Lean audit](receipts/quarter-arcs-initial-audit.json)
+- [Counting Lean audit](receipts/range-count-audit.json)
 - [Arbitrary prescribed prefixes and terminal windows](arbitrary-horizon/PREFIX-AND-TERMINAL-WINDOW.md)
 - [Exact affine slope](EXACT-AFFINE-SLOPE.md)
 - [Real example and integer rounding](real-obstruction/REAL-SHELL-OBSTRUCTION.md)
