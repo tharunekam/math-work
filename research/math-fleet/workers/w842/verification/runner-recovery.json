@@ -1,0 +1,49 @@
+{
+  "purpose": "Recover four exact-source native verification jobs from the observed Ubuntu 24.04 assignment backlog.",
+  "createdUtc": "2026-12-05 23:54:41 UTC",
+  "originalAttempts": [
+    {
+      "label": "77",
+      "run": 47559210189,
+      "sourceCommit": "219ee4950fd2f20d7a380809531b4d053181915d",
+      "sourceWorkflow": ".github/workflows/w842-erickson-palettes.yml",
+      "originalStatus": "queued",
+      "newRunner": "ubuntu-26.04",
+      "evidenceCheckoutRef": "219ee4950fd2f20d7a380809531b4d053181915d"
+    },
+    {
+      "label": "432",
+      "run": 47561370172,
+      "sourceCommit": "ef973abeb41e015a0326614250be9570df5cdfb8",
+      "sourceWorkflow": ".github/workflows/w842-erickson-palettes432.yml",
+      "originalStatus": "queued",
+      "newRunner": "ubuntu-26.04",
+      "evidenceCheckoutRef": "ef973abeb41e015a0326614250be9570df5cdfb8"
+    },
+    {
+      "label": "upper",
+      "run": 47566326921,
+      "sourceCommit": "e6487b58c222ba07e032317fe67f24cf0ae1f38e",
+      "sourceWorkflow": ".github/workflows/w842-erickson-standalone.yml",
+      "originalStatus": "queued",
+      "newRunner": "ubuntu-26.04",
+      "evidenceCheckoutRef": "e6487b58c222ba07e032317fe67f24cf0ae1f38e"
+    },
+    {
+      "label": "21",
+      "run": 47567191297,
+      "sourceCommit": "7adecb0b140566001980c6f0f910b8c8c108a128",
+      "sourceWorkflow": ".github/workflows/w842-erickson-extensions.yml",
+      "originalStatus": "queued",
+      "newRunner": "ubuntu-26.04",
+      "evidenceCheckoutRef": "7adecb0b140566001980c6f0f910b8c8c108a128"
+    }
+  ],
+  "invariants": [
+    "Original evidence commit is checked out by exact SHA.",
+    "Canonical source, Formal Conjectures, Mathlib, Lean compiler and all package pins are unchanged.",
+    "All original verifier commands, timeouts, audit checks and artifact retention remain.",
+    "The only job changes are runner pool, immutable evidence checkout and printing diagnostic files."
+  ],
+  "credit": "Each source result is counted once, and any original queued result is reconciled by exact source hashes."
+}

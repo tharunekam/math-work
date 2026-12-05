@@ -1,0 +1,493 @@
+name: Recover W842 native verification on available Linux runners
+on:
+  push:
+    branches: [verification/w842-runner-recovery]
+    paths:
+      - '.github/workflows/w842-runner-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  verify_77:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 145
+    env:
+      TARGET: EricksonFamily.all_shifted_palettes
+      EXPECTED: EricksonFamily.all_shifted_palettes
+      CANONICAL: 8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the verifier and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 219ee4950fd2f20d7a380809531b4d053181915d
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w842/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the canonical verifier and graph reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact sources, imports and package pins
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 -I evidence/research/math-fleet/workers/w842/blocks/verification/prepare.py
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile each dependency and reimport the 77-palette theorem
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/blocks-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,formal,out}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w842-blocks-rootfs:local >/dev/null
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/result:/out:rw" \
+            -e PATH="$toolchain/bin:/usr/bin:/bin" -e LANG=C.UTF-8 -w "$PWD/formal" \
+            w842-blocks-rootfs:local bash -euo pipefail -c '
+              timeout 2400 lake build +OMAReductions.R_opg_exact_colorings_of_graphs_R2_H1_R1 > /out/ancestor-build.log 2>&1
+              timeout 4500 lake env python3 -I check_modules.py
+            '
+          python3 -I evidence/research/math-fleet/workers/w842/blocks/verification/audit_result.py
+      - name: Print complete verifier diagnostics
+        if: always()
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          root = Path("result")
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.suffix in {".log", ".stdout", ".stderr"}:
+                  if "objects" in path.parts or path.name == "cache.log":
+                      continue
+                  print(f"BEGIN DIAGNOSTIC {path}", flush=True)
+                  print(path.read_text(errors="replace"), flush=True)
+                  print(f"END DIAGNOSTIC {path}", flush=True)
+          PY
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -path './objects' -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the private theorem check
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erickson-77-palettes-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/
+            !result/objects/
+          retention-days: 30
+  verify_432:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 165
+    env:
+      TARGET: EricksonFamily.avoid_four_six_targets
+      EXPECTED: EricksonFamily.avoid_four_six_targets
+      CANONICAL: 8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the verifier and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ef973abeb41e015a0326614250be9570df5cdfb8
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w842/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the canonical verifier and graph reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact sources, imports and package pins
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 -I evidence/research/math-fleet/workers/w842/palettes432/verification/prepare.py
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile each dependency and reimport the 432-palette theorem
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/palette432-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,formal,out}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w842-palette432-rootfs:local >/dev/null
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/result:/out:rw" \
+            -e PATH="$toolchain/bin:/usr/bin:/bin" -e LANG=C.UTF-8 -w "$PWD/formal" \
+            w842-palette432-rootfs:local bash -euo pipefail -c '
+              timeout 2400 lake build +OMAReductions.R_opg_exact_colorings_of_graphs_R2_H1_R1 > /out/ancestor-build.log 2>&1
+              timeout 5400 lake env python3 -I check_modules.py
+            '
+          python3 -I evidence/research/math-fleet/workers/w842/palettes432/verification/audit_result.py
+      - name: Print complete verifier diagnostics
+        if: always()
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          root = Path("result")
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.suffix in {".log", ".stdout", ".stderr"}:
+                  if "objects" in path.parts or path.name == "cache.log":
+                      continue
+                  print(f"BEGIN DIAGNOSTIC {path}", flush=True)
+                  print(path.read_text(errors="replace"), flush=True)
+                  print(f"END DIAGNOSTIC {path}", flush=True)
+          PY
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -path './objects' -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the private theorem check
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erickson-432-palettes-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/
+            !result/objects/
+          retention-days: 30
+  verify_upper:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 220
+    env:
+      TARGET: opg-exact-colorings-of-graphs.R2.H2.R1
+      CANONICAL: 8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the verifier and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e6487b58c222ba07e032317fe67f24cf0ae1f38e
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w842/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the canonical verifier and graph reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact sources, imports and package pins
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 -I evidence/research/math-fleet/workers/w842/delivery/verification/prepare.py
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
+      - name: Replay the independent finite graph certificates
+        run: |
+          set -euo pipefail
+          python3 -I evidence/research/math-fleet/workers/w842/extensions/verify.py | tee result/finite-witnesses.txt
+      - name: Record stock admission checks for the three staged files
+        run: |
+          set -euo pipefail
+          for relative in "reductions/$TARGET.lean" "proofs/$TARGET.H1.lean" "proofs/$TARGET.H2.lean"; do
+            name=$(basename "$relative" .lean)
+            (cd canonical && python3 -I tools/lint.py "$relative" data/catalog.json) >"result/$name-lint.json" || true
+          done
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the parent and its two standalone proof files in isolation
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w842-rootfs"
+          out="$RUNNER_TEMP/w842-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w842-lts-rootfs:local >/dev/null
+          rc=0
+          timeout -k 20 10700 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -v "$PWD/evidence/research/math-fleet/workers/w842/delivery/verification/run_checks.py:/driver.py:ro" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w842-lts-rootfs:local python3 -I /driver.py >result/driver.log 2>&1 || rc=$?
+          cp -a "$out/." result/
+          cat result/driver.log
+          test "$rc" = 0
+      - name: Print complete verifier diagnostics
+        if: always()
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          root = Path("result")
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.suffix in {".log", ".stdout", ".stderr"}:
+                  if "objects" in path.parts or path.name == "cache.log":
+                      continue
+                  print(f"BEGIN DIAGNOSTIC {path}", flush=True)
+                  print(path.read_text(errors="replace"), flush=True)
+                  print(f"END DIAGNOSTIC {path}", flush=True)
+          PY
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -path './objects' -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erickson-upper-standalone-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/
+            !result/objects/
+          retention-days: 30
+  verify_21:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 165
+    env:
+      TARGET: EricksonFamily.avoid_extension_targets
+      EXPECTED: EricksonFamily.avoid_extension_targets
+      CANONICAL: 8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the verifier and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7adecb0b140566001980c6f0f910b8c8c108a128
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w842/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the canonical verifier and graph reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact sources, imports and package pins
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 -I evidence/research/math-fleet/workers/w842/extensions/verification/prepare.py
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile each dependency and reimport the 21-palette extension theorem
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/palette21-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,formal,out}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w842-palette21-rootfs:local >/dev/null
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/result:/out:rw" \
+            -e PATH="$toolchain/bin:/usr/bin:/bin" -e LANG=C.UTF-8 -w "$PWD/formal" \
+            w842-palette21-rootfs:local bash -euo pipefail -c '
+              timeout 2400 lake build +OMAReductions.R_opg_exact_colorings_of_graphs_R2_H1_R1 > /out/ancestor-build.log 2>&1
+              timeout 5400 lake env python3 -I check_modules.py
+            '
+          python3 -I evidence/research/math-fleet/workers/w842/extensions/verification/audit_result.py
+      - name: Print complete verifier diagnostics
+        if: always()
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          root = Path("result")
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.suffix in {".log", ".stdout", ".stderr"}:
+                  if "objects" in path.parts or path.name == "cache.log":
+                      continue
+                  print(f"BEGIN DIAGNOSTIC {path}", flush=True)
+                  print(path.read_text(errors="replace"), flush=True)
+                  print(f"END DIAGNOSTIC {path}", flush=True)
+          PY
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -path './objects' -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the private theorem check
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erickson-21-palette extensions-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/
+            !result/objects/
+          retention-days: 30
