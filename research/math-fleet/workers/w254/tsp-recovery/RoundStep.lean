@@ -46,8 +46,8 @@ theorem regs_after_ask (o : EdgeOracle) (limit : Nat)
     exact (stable _ (by omega)).trans (reg.output i hi)
 
 theorem regs_after_remove (i : Nat) (hi : i<U.length) (hk : 2≤U.length)
-    (reg : RoundRegs tour n w false a b U out s) (which : s.natReg 14=i) (chosen : a=labelAt U i)
-    (post : RemoveFinished s t) : RoundState tour n w false a b (swapErase U i) (out++[a]) t := by
+    (reg : RoundRegs tour n w false a b U out s) (which : s.natReg 14=i)
+    (post : RemoveFinished s t) : AtRound tour n w false a b (swapErase U i) (out++[a]) t := by
   obtain ⟨pc,dec,inc,rcount,_,rr,keep,heap⟩ := post
   have total := reg.total
   have stable (r : Nat) (small : r<32) (hr : r≠6 ∧ r≠9 ∧ r≠17 ∧ r≠18) : t.natReg r=s.natReg r :=
@@ -100,12 +100,12 @@ theorem regs_after_remove (i : Nat) (hi : i<U.length) (hk : 2≤U.length)
 theorem round_step (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeOracle)
     (valid : validEndpoints o) (hp : endpointStep) (limit : Nat) (cap : n≤limit)
     (first : Bool) (a b : Nat) (U out : List Nat) (s : Registers)
-    (state : RoundState tour n w first a b U out s) (hu : U.Nodup) (hk : 2≤U.length)
+    (state : AtRound tour n w first a b U out s) (hu : U.Nodup) (hk : 2≤U.length)
     (seed : first=false → TerminalSeed b U) :
     ∃ k≤W254.roundCost n, ∃ t i terminal,
       W254.Exec (program tour) (inputWeight n w) o limit k s t ∧ i<U.length ∧
       RoundChoice (logicalWeight tour n w) first a b U i terminal ∧
-      RoundState tour n w false (labelAt U i) terminal (swapErase U i) (out++[labelAt U i]) t := by
+      AtRound tour n w false (labelAt U i) terminal (swapErase U i) (out++[labelAt U i]) t := by
   obtain ⟨j,hj,u,make,pc,reg,mat⟩ := prepare_query tour n w o limit first a b U out s state hk
   obtain ⟨p,hp',v,ask,post⟩ := ask_select tour (inputWeight n w) o limit u pc (by rw [reg.n4]; omega) reg.n1
   obtain ⟨hi,sel,answer⟩ := choose_query tour n w o valid hp limit cap first a b U out u reg hu hk seed mat
@@ -122,6 +122,6 @@ theorem round_step (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeOr
   · apply Nat.le_trans _ (W254.roundCost_mono (show U.length≤n by have := reg.total; omega))
     unfold W254.roundCost
     omega
-  · exact regs_after_remove i hi hk rv post.2.1 rfl done
+  · exact regs_after_remove i hi hk rv post.2.1 done
 
 end OMA.TspRecovery
