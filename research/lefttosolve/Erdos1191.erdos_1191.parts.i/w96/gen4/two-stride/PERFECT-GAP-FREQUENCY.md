@@ -18,6 +18,22 @@ The constants are absolute. Consequently, for every positive function `ψ(n)=o(l
 
 In particular, for `ψ(n)→∞` with `ψ(n)=o(log n)`, the same generic sets have upper natural density one and logarithmic density zero for the fast gaps. All assertions persist in every nonempty exact-prefix cylinder. They can be imposed on the sets realizing the simultaneous local Sidon peaks in the companion construction. [Generic template completion](GENERIC-TEMPLATE-COMPLETION.md)
 
+## A finite obstruction for each fixed linear ratio
+
+Every perfect difference set satisfies the strict universal bound
+```
+upper natural density(E_C) ≤ 1 − 1/[3(C+1)²]  for every fixed C≥1.
+```
+Consequently, for a nondecreasing positive gauge ψ, existence of a perfect difference set with upper natural density one for the gaps with aₙ≤nψ(n) is **equivalent** to ψ(n)→∞. All diverging gauges work on the same generic set. The upper bound quantifies the positive proportion of late gaps forced by a fixed linear ceiling.
+
+Here is a finite translation argument. Let N,h be positive integers, retain only A's M marks in [0,CN], and define f(x)=h⁻¹Σₐ1_[a,a+h)(x). Its support lies in [0,T] with T=CN+h. Distinct positive integer differences and the triangular overlap integral give ∥f∥₂²≤1+(M−1)/h. Put U=N+h. Every realized fast gap with h≤d≤N contributes its whole unit of integral to ∫₀ᵁ⟨f,Tₜf⟩dt, where Tₜ translates by t. This follows from the triangular convolution of the two uniform intervals, whose support is [d−h,d+h] and area is one. There are at most h smaller positive gaps.
+
+For t>0, m=⌊T/t⌋+1 makes f and Tₘₜf disjoint. Telescoping gives √2∥f∥₂≤m∥f−Tₜf∥₂, hence ⟨f,Tₜf⟩≤(1−[t/(T+t)]²)∥f∥₂². Consequently
+```
+|E_C∩[1,N]| ≤ h + (U − U³/[3(T+U)²]) (1+(M−1)/h).
+```
+Here ∫₀ᵁ[t/(T+t)]²dt≥U³/[3(T+U)²]. For fixed C, the elementary Sidon bound is M=O_C(√N). Taking h=⌈N^{3/4}⌉ gives the claimed upper density. This argument is a consequence of the finite common-difference budget. [Translation and overlap estimates](../peak-tradeoff/CONTINUOUS-WINDOW-MOMENT.md)
+
 ## The universal estimate
 
 The translated-window difference estimate and Hardy's inequality give `∫_X^{X³} A(t)²dt/t²=O(1)` uniformly for Sidon sets, for sufficiently large `X`. One may partition at the successive fixed powers `X, X^{3/2}, X^{9/4}, X³`. Each interval has upper endpoint bounded by the lower endpoint to a power strictly below two. The elementary finite Sidon bound `A(t)=O(√t)` is uniform as well. [Derivation of the integral estimate](../peak-tradeoff/CONTINUOUS-WINDOW-MOMENT.md) · [O'Bryant on short differences](https://arxiv.org/abs/2606.28651)
@@ -71,6 +87,18 @@ In the first, far-translated construction, sum `1/(u+y)` over ordinary represent
 (1/M) Σ_{y<M} y/(u+y) + o(1)  →  ∫₀¹ z/(1+z) dz = 1−log 2.
 ```
 Indeed, there are at most `O(√M+p)` excluded small gaps and modularly absent classes together, each contributing at most `1/u`. Deletion loses at most `K(p−2)/u=o(1)`. With `X=⌈√M⌉` each counted gap belongs to `[X,X²]`. The lower bound is witnessed by finitely many pairs and can be included in the same countable Baire intersection. In particular the uniform quadratic-window moment estimate has the correct order of magnitude.
+
+## Global sharpness of the reciprocal order
+
+There is a single perfect difference set through any prescribed exact finite prefix for which
+```
+liminf_{N→∞} (Σ_{n≤N}1/aₙ) / log log N ≥ (1−log 2)/log 2.
+```
+Thus the order O(log log N) is attained globally. Fix a sufficiently large initial odd prime. After the block at scale Mⱼ=pⱼ(pⱼ−1), choose pⱼ₊₁ between j²Mⱼ and 2j²Mⱼ by Bertrand's postulate, increasing the first finite choices if needed. Before gluing the next block, fill the positive difference j if missing by adding two marks x,x+j with x>2B+j+1, where B is the old cutoff. Take the smallest such x; the two new marks then increase the old cutoff only to O(B+j).
+
+The number of existing marks at the next gluing is O(pⱼ) because the prime scales grow at least quadratically. The old maximum is O(Mⱼ), by the far-translate prescription and the intervening small gap repair. In particular the next translation satisfies u/Mⱼ₊₁→1. At most K=O(Mⱼ) marks are deleted from the new template. The reciprocal contribution lost is at most K(pⱼ₊₁−2)/u=O(1/j²). The small-gap, missing-residue, and Riemann-sum terms still tend to zero. Each scale therefore adds at least 1−log 2−o(1) to the sum in the window [⌈√Mⱼ₊₁⌉,Mⱼ₊₁]. These windows are disjoint since √Mⱼ₊₁>Mⱼ eventually. All contributing pairs are retained permanently, and the scheduled gap repairs make the union perfect.
+
+Writing Lⱼ=log Mⱼ gives Lⱼ₊₁=2Lⱼ+4log j+O(1), so Lⱼ/2ʲ tends to a finite positive limit. Hence log log Mⱼ=j log 2+O(1). Sum the contributions and use monotonicity between successive Mⱼ to obtain the displayed liminf. Complete silence stages from the generic argument are unnecessary for this particular construction.
 
 Erdős 1194 asks how large endpoints **must** get. Lev's greedy construction gives a cubic pointwise upper bound. The problem discussion records lower bounds of nearly quadratic order attained infinitely often, including Lech Mazur's formalized logarithmic refinement. Cilleruelo and Nathanson transfer anchored mark-count bounds to perfect difference sets. These are different quantitative statements from the natural- and logarithmic-density estimates for fast representations above. A targeted source search did not establish priority for those estimates. [Erdős 1194 and discussion](https://www.erdosproblems.com/forum/thread/1194) · [Cilleruelo and Nathanson](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf)
 
