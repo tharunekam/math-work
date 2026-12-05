@@ -1,0 +1,264 @@
+import { fileURLToPath } from "node:url";
+
+function recoverCoordinates(width, height, schedule) {
+  const columns = new Uint32Array(width);
+  const placements = [];
+  const failed = new Set();
+  let nodes = 0;
+
+  function search(remaining) {
+    nodes++;
+    if (!remaining) return true;
+    let y = height;
+    let x = 0;
+    for (let column = 0; column < width; column++) {
+      if (columns[column] < y) {
+        y = columns[column];
+        x = column;
+      }
+    }
+    let right = x + 1;
+    while (right < width && columns[right] === y) right++;
+    const key = remaining + ":" + Array.from(columns).join(",");
+    if (failed.has(key)) return false;
+
+    for (let index = 0; index < schedule.length; index++) {
+      const bit = 2 ** index;
+      if (!(Math.floor(remaining / bit) % 2)) continue;
+      const [label, start, tileWidth, tileHeight] = schedule[index];
+      if (start !== y || x + tileWidth > right) continue;
+      for (let column = x; column < x + tileWidth; column++) columns[column] += tileHeight;
+      placements.push([label, x, y, tileWidth, tileHeight]);
+      if (search(remaining - bit)) return true;
+      placements.pop();
+      for (let column = x; column < x + tileWidth; column++) columns[column] -= tileHeight;
+    }
+    failed.add(key);
+    return false;
+  }
+
+  const found = search(2 ** schedule.length - 1);
+  return [found ? placements : null, nodes];
+}
+
+// A two-board search uses a horizontal barrier halfway up the enclosing rectangle.
+// Reflections within the squares make the largest rectangle vertical. Board interchange
+// puts this domino in the first square. Its coordinates remain unrestricted.
+export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind = "domino") {
+  if (!Number.isSafeInteger(width) || width < 2 || width % 2 ||
+      (height !== width && height !== 2 * width)) {
+    throw new Error("Expected one or two equal even-sided squares");
+  }
+  if (tileKind !== "domino" && tileKind !== "oblong") throw new Error("Unknown rectangle family");
+  const longSide = label => tileKind === "domino" ? 2 * label : label + 1;
+  mask = String(mask).replace(/^0x/i, "").toLowerCase();
+  const labels = [];
+  let inventory = BigInt("0x" + mask);
+  for (let label = 1; inventory; label++, inventory >>= 1n) {
+    if (inventory & 1n) labels.push(label);
+  }
+  if (labels.length > 40) throw new Error("The subset tables support at most 40 rectangles");
+  const area = labels.reduce((total, label) => total + label * longSide(label), 0);
+  if (!Number.isSafeInteger(area) || area !== width * height) throw new Error("Area mismatch");
+  if (labels.some(label => longSide(label) > width)) throw new Error("A rectangle is longer than a square side");
+  labels.reverse();
+  const count = labels.length;
+  const all = 2 ** count - 1;
+  const half = count >> 1;
+  const lowerRadix = 2 ** half;
+  const lowerMask = lowerRadix - 1;
+  const widthMask = (1n << BigInt(width + 1)) - 1n;
+  const shifts = Array.from({ length: width + 1 }, (_, gap) => BigInt(width - gap));
+  const ends = new Int32Array(height + 1);
+  const schedule = [];
+  const failedProfiles = new Set();
+  const twoBoards = height === 2 * width;
+  let solution = null;
+  let complete = 0;
+  let geometryNodes = 0;
+  let geometryTests = 0;
+  let firstBoardTests = 0;
+  let firstBoardFeasible = 0;
+  let visits = 0;
+  let firstRows = 0;
+  let stopped = false;
+  let pruned = 0;
+  let maximumPlaced = 0;
+  let cacheHits = 0;
+
+  function widthTable(scales, reverse) {
+    const table = new Array(2 ** scales.length);
+    table[0] = reverse ? 1n << BigInt(width) : 1n;
+    for (let subset = 1; subset < table.length; subset++) {
+      const bit = subset & -subset;
+      const scale = scales[31 - Math.clz32(bit)];
+      const label = BigInt(scale);
+      const longer = BigInt(longSide(scale));
+      const previous = table[subset ^ bit];
+      table[subset] = reverse
+        ? previous | (previous >> label) | (previous >> longer)
+        : (previous | (previous << label) | (previous << longer)) & widthMask;
+    }
+    return table;
+  }
+
+  const widthLow = widthTable(labels.slice(0, half), false);
+  const widthHigh = widthTable(labels.slice(half), true);
+  function canFillWidth(remaining, gap) {
+    const low = remaining & lowerMask;
+    const high = Math.floor(remaining / lowerRadix);
+    return !!(widthLow[low] & (widthHigh[high] >> shifts[gap]));
+  }
+
+  let areaLow;
+  let areaHigh;
+  if (twoBoards) {
+    const target = width * width / 2;
+    const areaMask = (1n << BigInt(target + 1)) - 1n;
+    function areaTable(scales, reverse) {
+      const table = new Array(2 ** scales.length);
+      table[0] = reverse ? 1n << BigInt(target) : 1n;
+      for (let subset = 1; subset < table.length; subset++) {
+        const bit = subset & -subset;
+        const label = scales[31 - Math.clz32(bit)];
+        const square = BigInt(label * longSide(label) / 2);
+        const previous = table[subset ^ bit];
+        table[subset] = reverse ? previous | (previous >> square)
+          : (previous | (previous << square)) & areaMask;
+      }
+      return table;
+    }
+    areaLow = areaTable(labels.slice(0, half), false);
+    areaHigh = areaTable(labels.slice(half), true);
+  }
+
+  function canLeaveSecondBoard(remaining) {
+    const low = remaining & lowerMask;
+    const high = Math.floor(remaining / lowerRadix);
+    return !!(areaLow[low] & areaHigh[high]);
+  }
+
+  function fill(y, gap, remaining, start) {
+    if (twoBoards && y < width && !canLeaveSecondBoard(remaining)) return false;
+    if (!gap) {
+      if (!y) firstRows++;
+      return nextEvent(y, remaining);
+    }
+    const allowed = remaining - remaining % 2 ** start;
+    if (start >= count || !canFillWidth(allowed, gap)) return false;
+
+    let totalWidth = 0;
+    let smallest = 0;
+    for (let index = start; index < count; index++) {
+      const present = Math.floor(remaining / 2 ** index) % 2;
+      const label = labels[index];
+      if (present && label <= gap && label <= height - y) {
+        totalWidth += longSide(label);
+        smallest = label;
+      }
+    }
+    if (totalWidth < gap || !smallest || smallest > gap) return false;
+
+    for (let index = start; index < count; index++) {
+      const bit = 2 ** index;
+      if (!(Math.floor(remaining / bit) % 2)) continue;
+      const label = labels[index];
+      const longer = longSide(label);
+      const orientations = wideFirst ? [longer, label] : [label, longer];
+      for (const tileWidth of orientations) {
+        if (tileWidth > gap || (index === 0 && tileWidth === longer)) continue;
+        const tileHeight = label + longer - tileWidth;
+        if (y + tileHeight > height ||
+            (twoBoards && y < width && y + tileHeight > width)) continue;
+        ends[y + tileHeight] += tileWidth;
+        schedule.push([label, y, tileWidth, tileHeight]);
+        if (fill(y, gap - tileWidth, remaining - bit, index + 1)) return true;
+        schedule.pop();
+        ends[y + tileHeight] -= tileWidth;
+        if (stopped) return false;
+      }
+    }
+    return false;
+  }
+
+  function nextEvent(y, remaining) {
+    visits++;
+    if (visits > cap) {
+      stopped = true;
+      return false;
+    }
+    maximumPlaced = Math.max(maximumPlaced, schedule.length);
+    let next = y + 1;
+    while (next < height && !ends[next]) next++;
+    if (next === height) {
+      if (remaining || ends[height] !== width) return false;
+      complete++;
+      geometryTests++;
+      const [placement, nodes] = recoverCoordinates(width, height, schedule);
+      geometryNodes += nodes;
+      if (placement) {
+        solution = placement;
+        return true;
+      }
+      return false;
+    }
+    if (twoBoards && next === width) {
+      if (remaining % 2) return false;
+      geometryTests++;
+      firstBoardTests++;
+      const firstSchedule = schedule.filter(tile => tile[1] < width);
+      const [placement, nodes] = recoverCoordinates(width, width, firstSchedule);
+      geometryNodes += nodes;
+      if (!placement) return false;
+      firstBoardFeasible++;
+    }
+    if (!remaining) return false;
+    const low = remaining >>> 0;
+    const high = Math.floor(remaining / 4294967296);
+    const first = low ? 31 - Math.clz32(low & -low) : 63 - Math.clz32(high & -high);
+    if (labels[first] > height - next) {
+      pruned++;
+      return false;
+    }
+    let released = 0;
+    for (let level = next; level < height; level++) {
+      released += ends[level];
+      if (ends[level] && !canFillWidth(remaining, released)) {
+        pruned++;
+        return false;
+      }
+    }
+
+    let key = remaining + ":" + next + ":";
+    for (let level = next; level <= height; level++) {
+      if (ends[level]) key += level + "," + ends[level] + "/";
+    }
+    if (failedProfiles.has(key)) {
+      cacheHits++;
+      return false;
+    }
+    // Geometry depends on earlier start times. Cache a failed interval profile
+    // only when no coordinate-realization test occurred anywhere below it.
+    const previousTests = geometryTests;
+    const found = fill(next, ends[next], remaining, 0);
+    if (!found && !stopped && previousTests === geometryTests && failedProfiles.size < 300000) {
+      failedProfiles.add(key);
+    }
+    return found;
+  }
+
+  const found = fill(0, width, all, 0);
+  return {
+    method: twoBoards ? "two equal squares with a hard middle barrier" : "descending-scale interval search",
+    tileKind, wideFirst, cacheHits, firstBoardTests, firstBoardFeasible, geometricTests: geometryTests,
+    width, height, mask, status: found ? "witness" : stopped ? "partial" : "excluded",
+    visits, roots: firstRows, pruned, maxTilesInSomeSchedule: maximumPlaced,
+    complete, geoNodes: geometryNodes, solution
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [side, boardCount, mask, budget, orientation, tileKind] = process.argv.slice(2);
+  console.log(JSON.stringify(eventsFrom(Number(side), Number(side) * Number(boardCount),
+    mask, Number(budget), orientation === "wide", tileKind ?? "domino")));
+}
