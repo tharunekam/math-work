@@ -1,0 +1,3 @@
+# Original independently verified evidence
+
+[evidence](evidence) preserves the exact 27-file local package, including all 198,000 explicit degree-60 six-input witnesses, the complete degree-30 prerequisite, the original generating sources, and the full independent replay. Its [SHA256SUMS](evidence/SHA256SUMS) has SHA-256 `b14dc46eeb0b6ceae19271e93ec15b3f6f55b80706bddcf921508b542747a703`. The relative source link lets the original verification script resolve its pinned in-repository arithmetic support. Run `bash evidence/run.sh replay` to check the stored witnesses. The independent hosted source reconstruction was committed separately at `1d4012739a258a45a4999d2c124fe322c3cdaf6b`.
