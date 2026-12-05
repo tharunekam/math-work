@@ -84,7 +84,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
         if any(n.startswith('W51Coverage') for n in seven):
             targets.extend(['W51CoveragePhysical','W51CoverageTrial'])
         if any(n.startswith('W51Three') for n in seven):
-            targets.append('W51ThreeCalibration')
+            targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
         elif any(not n.startswith('W51Coverage') for n in seven):
@@ -112,7 +112,8 @@ if 'W51EasternSynchronization' in seen:
 if 'W51ThreeWitness' in seen:
     location = base.parent / 'seven-history'
     for script, arguments, filename in [('check_witness_data.py', ['--verify',str(location)],'three-data.json'),
-                                        ('all_columns.py', ['--verify-banks',str(location)], 'three-deadline.json')]:
+                                        ('all_columns.py', ['--verify-banks',str(location)], 'three-deadline.json'),
+                                        ('check_last_driver.py', [], 'three-last-driver.json')]:
         replay = subprocess.run([sys.executable,str(location/script),*arguments],capture_output=True)
         (out/(filename+'.stderr')).write_bytes(replay.stderr)
         if replay.returncode:
