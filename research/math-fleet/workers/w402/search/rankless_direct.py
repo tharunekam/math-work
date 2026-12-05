@@ -75,7 +75,7 @@ def helper_source(lean):
                       "\n\n".join(blocks), "", "end Erdos64BoundedCycles", ""])
 
 
-def direct_packet(worker, distance, output):
+def numerical_source(worker, distance):
     archive = worker / "search/certificates" / f"near-distance{distance}.json.gz"
     with gzip.open(archive, "rt") as stream:
         data = json.load(stream)
@@ -94,6 +94,11 @@ def direct_packet(worker, distance, output):
         raise ValueError("wrong finite proof extent")
     content = numerical_banks(packed)
     content = re.sub(r"^import \S+\n", "", content, flags=re.M).replace("W402", "Erdos64BoundedCycles").strip()
+    return content, rows, transformation
+
+
+def direct_packet(worker, distance, output):
+    content, rows, transformation = numerical_source(worker, distance)
     manifest = json.loads((worker / "checker/direct-packet.json").read_bytes())
     item, = [entry for entry in manifest["cases"] if entry["role"] == f"direct distance {distance}"]
     proof_id = Path(item["path"]).stem
