@@ -45,3 +45,21 @@ Write Δ_j=f(j+1)−f(j). For every admissible length m, the unnormalized sum of
 In the p-th moment, terms with V_N(i,m)>K contribute at least K^(p−1) times the first moment of those terms. Outside a zero-upper-Banach-density family this first moment is uniformly at least c/2, by the truncated statement. Choose K so K^(p−1)c/2>M. For m=1 the full first moment equals exactly (f(N)−f(N/2))/N³, which gives the assertion about the fraction of the actual value-span.
 
 The result complements [SparseRankIntervals.md](SparseRankIntervals.md), where some much steeper long intervals must occur on a positive fraction of scales. Both conclusions can hold for a sparse set of large jumps inside a single shell. The argument uses the proved measure-theoretic restriction in StationaryTangents.md, with no formal Lean implementation of that restriction or resolution of the unrestricted root.
+
+## The dual statement at ordinary integer cutoffs
+
+Here the starting objects are integer *value* cutoffs, not ranks of elements of A. For every integer B₃ set A, put C(x)=#(A∩[1,x]), fix B>1 and prescribe positive integer caps R_T=o(T) at dyadic T=2^k. For 1≤H≤R_T set
+
+    Y_T(x,H) = T^(2/3) [C(x+H)−C(x)]/H,   T≤x<BT.
+
+For every λ,η>0 the set of k for which more than ηT integer starts x have some such H with Y_T(x,H)>λ has upper Banach density zero. This conclusion does not require a positive lower counting quotient, by [UnconditionalStationaryTangents.md](UnconditionalStationaryTangents.md).
+
+In fact along any subsequence approaching a singular tangent μ, choose on [1,B+1] a finite union of s intervals of total length <δ containing all but <δ of the limiting mass. As in the first proof, the actual number of remaining A-points on [T,(B+1)T] is <2δT^(1/3) eventually. The starts whose forward cap interval meets the chosen union number at most δT+s(R_T+3). For all other bad starts choose a witnessing H and greedily retain the least uncovered start x, removing all bad starts in [x,x+H). The counting windows (x,x+H] of the retained choices are pairwise disjoint, each with more than λH/T^(2/3) residual points. They cover at most 2δT/λ bad starts in all. Send δ to zero and apply the same empirical invariant-law argument; every typical tangent, including the zero measure, is singular. This proves the uniform maximum estimate.
+
+For the exact normalized cutoff u(x)=C(x)/x^(1/3) it follows that, outside the same type of exceptional family, almost all x obey to any prescribed accuracy, simultaneously up to R_T,
+
+    [u(x+H)−u(x)]/(H/x) = −u(x)/3 + o(1).
+
+Precisely the upper Banach density of shells having more than ηT starts violating the identity by more than λ tends to zero (indeed it is zero for each λ,η). The numerator's count-increase term after division is at most B^(2/3)Y_T(x,H). Its denominator-change term is u(x)[(1+H/x)^(−1/3)−1]/(H/x), uniformly −u(x)/3+O_B(R_T/T) by the finite triple upper bound. Thus the displayed local decay describes the ordinary cutoffs of every B₃ set, even though in a positive-liminf example the mean quotient remains bounded below.
+
+If C(x)≥c x^(1/3) eventually, choose B large enough that [2T,(B−1)T] contains at least c₁T^(1/3) points for all large T, using the universal upper bound at 2T. Each such point belongs to exactly H of the windows based at T≤x<BT, for every H≤R_T and large T. Each point in [T,(B+1)T] belongs to at most H. Therefore (1/T)Σ_x Y_T(x,H) lies between two positive constants, uniformly for every H. The truncated first moments with Y_T≤K tend to zero in upper Banach density for every fixed K, uniformly in H, by the maximum estimate. Exactly as for the rank gaps, for any p>1 the p-th moments diverge in upper Banach density uniformly in H. The rare starting sites carrying these increments account for nearly all the local A-count, while almost all ordinary sites have much smaller local counts.
