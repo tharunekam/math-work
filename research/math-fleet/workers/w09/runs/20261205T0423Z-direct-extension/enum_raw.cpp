@@ -1,0 +1,11 @@
+#include <bits/stdc++.h>
+#include <boost/multiprecision/cpp_int.hpp>
+using namespace std; using boost::multiprecision::cpp_int; using U=uint64_t;
+const U P=(1ULL<<61)-1;
+U add(U a,U b){U c=a+b;return c>=P?c-P:c;} U neg(U a){return a?P-a:0;} U mul(U a,U b){return (__uint128_t)a*b%P;} U powm(U a,U b){U r=1;for(;b;b>>=1,a=mul(a,a))if(b&1)r=mul(r,a);return r;}
+struct Edge{int t,h,d;U w;};
+int main(int argc,char**argv){int maxk=atoi(argv[1]),nt,nh;cin>>nt>>nh;if(maxk<3||maxk>8||nt<1||nh<1)return 2;vector<int>T(nt),H(nh);for(int&x:T)cin>>x;for(int&x:H)cin>>x;map<int,vector<Edge>>g;U inv[256];for(int i=1;i<256;i++)inv[i]=powm(i,P-2);for(int i:T)for(int j:H)if(i!=j){int d=j-i;g[i+j].push_back({i,j,d,d>0?inv[d]:neg(inv[-d])});}long long counts[9][2]={};
+for(auto&[s,E]:g){struct HH{U w;array<unsigned char,4> idx;};for(int k=3;k<=maxk;k++){if((s&1)&&(k&1))continue;int a=k/2,b=k-a;vector<HH>L,R;array<unsigned char,4> ix{};auto gen=[&](auto&&self,vector<HH>&out,int depth,int size,int start,U w)->void{if(depth==size){out.push_back({w,ix});return;}if(depth>=4)abort();for(int i=start;i<(int)E.size();i++){bool ok=1;for(int j=0;j<depth;j++)if(abs(E[i].d)==abs(E[ix[j]].d)){ok=0;break;}if(!ok)continue;ix[depth]=i;self(self,out,depth+1,size,i+1,add(w,E[i].w));}};gen(gen,L,0,a,0,0);gen(gen,R,0,b,0,0);sort(R.begin(),R.end(),[](const HH&x,const HH&y){return x.w<y.w;});
+for(auto&l:L){auto it=lower_bound(R.begin(),R.end(),neg(l.w),[](const HH&x,U w){return x.w<w;});for(;it!=R.end()&&it->w==neg(l.w);++it){if(l.idx[a-1]>=it->idx[0])continue;int ids[8],d[8];for(int i=0;i<a;i++)ids[i]=l.idx[i];for(int i=0;i<b;i++)ids[a+i]=it->idx[i];bool ok=1;for(int i=0;i<k;i++){d[i]=E[ids[i]].d;for(int j=0;j<i;j++)if(abs(d[i])==abs(d[j]))ok=0;}if(!ok)continue;cpp_int prod=1,sum=0;for(int i=0;i<k;i++)prod*=d[i];for(int i=0;i<k;i++)sum+=prod/d[i];if(sum!=0)continue;if(k>=6){for(int mask=1;mask<(1<<k)-1;mask++){int z=__builtin_popcount((unsigned)mask);if(z<3||z>k-3||!(mask&1))continue;U q=0;for(int i=0;i<k;i++)if(mask>>i&1)q=add(q,E[ids[i]].w);if(q==0){cpp_int exact=0;for(int i=0;i<k;i++)if(mask>>i&1)exact+=prod/d[i];if(exact==0){ok=0;break;}}}}if(!ok)continue;cout<<k;for(int i=0;i<k;i++)cout<<' '<<E[ids[i]].t<<' '<<E[ids[i]].h;cout<<'\n';counts[k][s&1]++;}}}}
+for(int k=3;k<=maxk;k++)cerr<<k<<" even="<<counts[k][0]<<" odd="<<counts[k][1]<<"\n";
+}
