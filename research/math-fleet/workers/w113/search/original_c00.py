@@ -132,6 +132,14 @@ def final(dest,work):
         receipt={'whole_cell':True,'open_leaves':0,'cell':0,'packet_sha256':wire.digest(p),
                  'closed_leaves':stats['endpoint_mixture']+stats['empty']+1,'exact_endpoint_policies':stats['policies'],
                  'originals':rows,'original_w22_sha256':OLD_SHA,'synthetic_splits':synthetic}
+        if merged_path:=os.environ.get('W113_C00_MERGED_PACKET_XZ'):
+            merged=Path(merged_path);merged.parent.mkdir(parents=True,exist_ok=True)
+            temp=merged.with_suffix(merged.suffix+'.tmp')
+            with p.open('rb') as src,lzma.open(temp,'wb',preset=3) as sink:
+                shutil.copyfileobj(src,sink,1024*1024)
+            temp.replace(merged)
+            receipt['normalized_packet_xz']={'name':merged.name,'sha256':wire.digest(merged),'bytes':merged.stat().st_size,
+                'uncompressed_sha256':receipt['packet_sha256']}
         (dest/'five-source-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
         # The registered compiler replays the closed tree again and emits the actual proof.
         bound=Path(staging)/'lowered';bound.mkdir()
