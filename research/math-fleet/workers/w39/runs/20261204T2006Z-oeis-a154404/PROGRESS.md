@@ -266,3 +266,6 @@ All 39 modules for W39SixthRow.arbitrarily_large_at_minimum compiled, including 
 
 
 For every shift there are at most two registered decompositions. The file covers the exact equality example 3=1+2=2+1 and the bound a(n) ≤ twice the number of distinct prime summands, using the original index conventions. Launch the pinned compile and audit its 18 declarations. Preserve the previous successful ECPP scalar output separately.
+
+
+Lean 4.33.1 accepted the actual 70-bit prime at row 208 using the recursive 45-bit Lucas terminal and verified affine scalar theorem. The 12 audited declarations use only standard axioms. A bounded prefix benchmark now measures real 6,286-bit field operations. Independently, direct enumeration of the original progression gives exactly 52,536 of 604,800 Fibonacci index classes with a unit zero-shift residual.
