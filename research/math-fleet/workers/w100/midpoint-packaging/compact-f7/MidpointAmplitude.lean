@@ -202,6 +202,12 @@ private def rawStationary (B : Space d → ConnectionTensor d) (p : Space d) : P
   ∃ z ∈ closedBall (0 : Space d) 1, inner ℝ (B p z z) z = tensorAmplitude (B p) ∧
     ∀ l : Space d, inner ℝ ((fderiv ℝ B p l) z z) z = 0
 
+private theorem continuous_first_direction {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {Ω : Set V} {F : V → W} (hΩ : IsOpen Ω) (smooth : ContDiffOn ℝ ∞ F Ω) (v : V) :
+    Continuous (fun x : Ω ↦ fderiv ℝ F x v) :=
+  ((smooth.continuousOn_fderiv_of_isOpen hΩ (by simp)).clm_apply continuousOn_const).domRestrict
+
 private theorem isClosed_rawStationary {Ω : Set (Space d)} {B : Space d → ConnectionTensor d}
     (hΩ : IsOpen Ω) (hB : ContDiffOn ℝ ∞ B Ω) : IsClosed {p : Ω | rawStationary B p} := by
   let T := closedBall (0 : Space d) 1
@@ -211,11 +217,8 @@ private theorem isClosed_rawStationary {Ω : Set (Space d)} {B : Space d → Con
   let z := fun q : Ω × T ↦ (q.2 : Space d)
   have hf : Continuous f := hB.continuousOn.domRestrict.comp continuous_fst
   have hz : Continuous z := continuous_subtype_val.comp continuous_snd
-  have hj₀ : ContinuousOn (fderiv ℝ B) Ω := fun y hy ↦
-    ((hB.contDiffAt (hΩ.mem_nhds hy)).fderiv_right (m := 0) (by simp)).continuousAt.continuousWithinAt
-  have hj : Continuous j := hj₀.domRestrict.comp continuous_fst
   have hw (l : Space d) : Continuous (fun q ↦ inner ℝ (j q l (z q) (z q)) (z q)) :=
-    (((hj.clm_apply (continuous_const (y := l))).clm_apply hz).clm_apply hz).inner hz
+    ((((continuous_first_direction hΩ hB l).comp continuous_fst).clm_apply hz).clm_apply hz).inner hz
   have h := closed_exists_direction (fun q ↦ inner ℝ (f q (z q) (z q)) (z q))
     (fun q ↦ tensorAmplitude (f q)) (fun l q ↦ inner ℝ (j q l (z q) (z q)) (z q))
     (((hf.clm_apply hz).clm_apply hz).inner hz) (continuous_tensorAmplitude.comp hf) hw
