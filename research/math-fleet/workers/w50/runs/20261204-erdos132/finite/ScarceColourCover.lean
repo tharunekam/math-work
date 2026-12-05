@@ -53,20 +53,33 @@ private theorem split (A : Finset Plane) (v : Plane) (d : ℝ) :
     · have diff : rank A v x ≠ rank A v y := fun eq => ne (rank_inj A v hx hy eq)
       exact mem_union_right _ (mem_image.mpr ⟨(y,x),mem_filter.mpr ⟨flipped h,by omega⟩,rfl⟩)
 
+private theorem forward_disjoint (A : Finset Plane) (v : Plane) (d : ℝ) :
+    Disjoint (forward A v d) ((forward A v d).image Prod.swap) := by
+  classical
+  apply disjoint_left.mpr
+  rintro ⟨x,y⟩ hl hr
+  obtain ⟨⟨u,w⟩,hf,e⟩ := mem_image.mp hr
+  change (w,u)=(x,y) at e
+  obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
+  exact (not_lt_of_gt (mem_filter.mp hl).2) (mem_filter.mp hf).2
+
 private theorem forward_count (A : Finset Plane) (v : Plane) (d : ℝ) :
     (forward A v d).card = pairMultiplicity A d := by
   classical
-  have dis : Disjoint (forward A v d) ((forward A v d).image Prod.swap) := by
-    apply disjoint_left.mpr
-    rintro ⟨x,y⟩ hl hr
-    obtain ⟨⟨u,w⟩,hf,e⟩ := mem_image.mp hr
-    change (w,u)=(x,y) at e
-    obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
-    exact (not_lt_of_gt (mem_filter.mp hl).2) (mem_filter.mp hf).2
+  have dis := forward_disjoint A v d
   have both := congrArg Finset.card (split A v d)
   rw [card_union_of_disjoint dis,card_image_of_injective _ Prod.swap_injective] at both
   change _ = (edges A d).card/2
   omega
+
+/-- Choose one orientation of each unordered pair of a fixed length.
+The forward and reverse sets are disjoint and together are exactly the
+complete directed distance class. -/
+theorem orient (A : Finset Plane) (d : ℝ) :
+    ∃ F : Finset (Plane × Plane), F.card = pairMultiplicity A d ∧
+      Disjoint F (F.image Prod.swap) ∧
+      F ∪ F.image Prod.swap = A.offDiag.filter (fun p => dist p.1 p.2 = d) :=
+  ⟨forward A 0 d,forward_count A 0 d,forward_disjoint A 0 d,split A 0 d⟩
 
 /-- Delete no more than one site per unordered pair of a prescribed length.
 If two of its edges meet at the chosen pivot, their deletion saves one site. -/
@@ -145,6 +158,7 @@ theorem ten_core_of_incident {A : Finset Plane} {d : ℝ} {v x y : Plane}
   exact ten_core_of_cover size few has sub (by omega) free
 
 end Erdos132.ScarceColourCover
+#print axioms Erdos132.ScarceColourCover.orient
 #print axioms Erdos132.ScarceColourCover.cover
 #print axioms Erdos132.ScarceColourCover.ten_core_of_cover
 #print axioms Erdos132.ScarceColourCover.ten_core_of_scarce

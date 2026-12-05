@@ -6,6 +6,7 @@ on:
       - .github/workflows/w50-odd-scarce-core.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ScarceColourCover.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/OddScarceCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MatchingLabels.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/OddRareMass.lean
 permissions:
   contents: read
@@ -75,7 +76,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in lines/CollinearRare finite/FrequencyBudget finite/OddRareMass finite/ScarceColourCover finite/OddScarceCore; do
+          for module in lines/CollinearRare finite/FrequencyBudget finite/OddRareMass finite/ScarceColourCover finite/OddScarceCore finite/MatchingLabels; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
