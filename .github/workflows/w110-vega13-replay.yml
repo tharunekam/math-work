@@ -33,11 +33,11 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/ci/
             /research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/search-checkpoints/four-stratum-linted-*.tar.xz
-      - name: Get the unmodified upstream checker and prerequisites
+      - name: Check out the published fork commit and its upstream checker
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: lefttosolve2/open-math-agents
-          ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+          repository: tharunekam/open-math-agents
+          ref: ef410961f6459cfd6e96d432b01d75a29b86fe0a
           path: checker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -48,6 +48,11 @@ jobs:
             /reductions/Erdos128.erdos_128.R2.H2.R2.lean
             /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
             /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean
+            /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H1.lean
+            /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H2.lean
+            /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean
+            /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean
       - name: Get the exact Formal Conjectures revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -60,6 +65,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I "evidence/$EVIDENCE_PATH/ci/prepare_inputs.py" evidence checker results "$PART"
+          git -C checker diff --exit-code HEAD -- reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H1.lean proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H2.lean proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean
+          test -z "$(git -C checker status --porcelain --untracked-files=all)"
           url=$(python3 -c "import json; print(json.load(open('results/input.json'))['toolchain_url'])")
           checksum=$(python3 -c "import json; print(json.load(open('results/input.json'))['toolchain_sha256'])")
           curl --fail --location --retry 3 "$url" --output "$RUNNER_TEMP/lean.tar.zst"
@@ -80,7 +87,7 @@ jobs:
           set -euo pipefail
           export OMA_FC="$GITHUB_WORKSPACE/formal"
           target=$(cat ../results/target.txt)
-          test "$(git rev-parse HEAD)" = cf897bde0934deb069a1b2205766a03c07f71a5c
+          test "$(git rev-parse HEAD)" = ef410961f6459cfd6e96d432b01d75a29b86fe0a
           { git rev-parse HEAD; git -C "$OMA_FC" rev-parse HEAD; lean --version; sha256sum "$target" tools/check.sh tools/lint.py; } > ../results/versions.txt
           python3 -I tools/lint.py "$target" data/catalog.json | tee ../results/lint.json
           printf '%s\n' "bash tools/check.sh $target $GITHUB_WORKSPACE/results/verdict.json" > ../results/command.txt
