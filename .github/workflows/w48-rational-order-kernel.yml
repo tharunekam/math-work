@@ -9,6 +9,8 @@ on:
       - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalFloorOrder.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/DefectProgressions.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/OrderedSumCheck.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/WordDecoder.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPowerPerturbation.lean'
 permissions:
   contents: read
 concurrency:
@@ -44,12 +46,12 @@ jobs:
           echo "LEAN_BIN=$leanbin" >> "$GITHUB_ENV"
           echo "STAGE=$stage" >> "$GITHUB_ENV"
           echo "LEAN_PATH=$stage" >> "$GITHUB_ENV"
-          cp research/lefttosolve/Erdos41.erdos_41/power-kernel/{RationalPowerOrder,RationalCarryBudget,RationalFloorOrder,DefectProgressions,OrderedSumCheck}.lean "$stage/"
+          cp research/lefttosolve/Erdos41.erdos_41/power-kernel/{RationalPowerOrder,RationalCarryBudget,RationalFloorOrder,DefectProgressions,OrderedSumCheck,WordDecoder,RationalPowerPerturbation}.lean "$stage/"
       - name: Check the bounded integer defect and signed injectivity lemmas
         run: |
           set -euo pipefail
           cd "$STAGE"
-          for module in RationalPowerOrder DefectProgressions OrderedSumCheck; do
+          for module in RationalPowerOrder DefectProgressions OrderedSumCheck WordDecoder; do
             sha256sum "$module.lean"
             echo "lean -j1 -DElab.async=false -o $module.olean $module.lean"
             "$LEAN_BIN" -j1 -DElab.async=false -o "$module.olean" "$module.lean"
@@ -66,3 +68,5 @@ jobs:
           cd "$STAGE"
           sha256sum RationalFloorOrder.lean
           "$LEAN_BIN" -j1 -DElab.async=false -o RationalFloorOrder.olean RationalFloorOrder.lean
+          sha256sum RationalPowerPerturbation.lean
+          "$LEAN_BIN" -j1 -DElab.async=false -o RationalPowerPerturbation.olean RationalPowerPerturbation.lean
