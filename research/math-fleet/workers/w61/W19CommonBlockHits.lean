@@ -83,10 +83,10 @@ theorem localized [Countable V] [Nonempty V] {γ : Ordinal.{u}}
       exact hn.2 x hx hxy
   rwa [eq] at hf
 
+omit [LinearOrder V] [WellFoundedLT V] in
 /-- If prescribed blocks are disjoint, a single endpoint hitting each
 has a distinct neighbor for each block. This allows arbitrary finite
 multiplicity, without assuming a common choice of intermediate vertex. -/
-omit [LinearOrder V] [WellFoundedLT V] in
 theorem distinct_witnesses (G : SimpleGraph V) {ι : Type*} (B : ι → Set V)
     (disj : ∀ i j, i ≠ j → Disjoint (B i) (B j))
     (y : V) (hits : ∀ i, ∃ x ∈ B i, G.Adj x y) :

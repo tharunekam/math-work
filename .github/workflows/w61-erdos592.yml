@@ -1,0 +1,64 @@
+name: Erdős 592 diagonal block check
+on:
+  push:
+    branches: [research/math-fleet/w61]
+    paths:
+      - .github/workflows/w61-erdos592.yml
+      - research/math-fleet/workers/w61/*.lean
+      - research/math-fleet/workers/w61/verify.py
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w61
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ef5a8fa887d3946fa3332caea0e664c5f9f26ae0
+          path: previous
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check toolchain and build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=previous/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $d" | sha256sum -c
+          bash "$d" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile and audit helper declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C current rev-parse HEAD > results/commit.txt
+          git -C formal rev-parse HEAD > results/formal-commit.txt
+          d=current/research/math-fleet/workers/w61
+          python3 -I "$d/verify.py" "$d" previous/research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592 formal results | tee results/commands.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos592-diagonal-check
+          path: |
+            results/*.txt
+            results/*.json
+            results/*.log
