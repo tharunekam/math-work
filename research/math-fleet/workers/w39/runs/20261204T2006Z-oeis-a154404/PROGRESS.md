@@ -242,3 +242,6 @@ Exhausted all 9,054 eligible Fibonacci indices for C₆ = 132. Exactly 6,036 res
 
 
 Lean 4.33.1 accepted both elementary elliptic-curve group-order lemmas on the canonical pin and reported only propext, Classical.choice and Quot.sound. Archive the raw job log. The next staged compile targets the actual Lucas leaf, scalar transitions and the final elliptic row, each with separate diagnostics.
+
+
+W08's publication handoff for A354457 has landed. Upstream commit 8126da9271f0e6aa5089621a7f04cd63d39fe755 adds proofs/oeis-a354457.lean, blob 80a4d90af59ad8d9528c8d3a8bbd742e8f89d6d3, and credits tharunekam under receipt 11279. The accepted original OMA.solution is byte-identical to current main at 9abd43c7. Preserve authorship of the W08 work. No duplicate PR is needed.
