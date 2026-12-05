@@ -2,7 +2,7 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Order.Fin.Basic
 
 /-! Finite Erdős–Szekeres signotope lemma. The reduction is due to @paulogeyer.
-The chain lemmas and colex index follow the public sibling proof in PR #177692.
+The chain lemmas and colex index follow @bajisci’s public sibling proof in PR #177692.
 This certificate proves the asymmetric branch with g 5 6 8 = false. -/
 
 namespace OMA.E107Joined44W108
@@ -225,17 +225,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd⟩
       by_contra hh
       have h0 : g a b c = true := by
-        rw [← val_tri g a b c (by omega) (by omega)]
+        rw [← val_tri g a b c hab hbc]
         cases hv : val g (tri a.val b.val c.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
       have h1 : g a b d = false := by
-        rw [← val_tri g a b d (by omega) (by omega)]
+        rw [← val_tri g a b d hab (lt_trans hbc hcd)]
         cases hv : val g (tri a.val b.val d.val)
         · rfl
-        · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inl ⟨by simp, hv⟩⟩).elim
       have h2 : g a c d = true := by
-        rw [← val_tri g a c d (by omega) (by omega)]
+        rw [← val_tri g a c d (lt_trans hab hbc) hcd]
         cases hv : val g (tri a.val c.val d.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
@@ -248,17 +248,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd⟩
       by_contra hh
       have h0 : g a b c = false := by
-        rw [← val_tri g a b c (by omega) (by omega)]
+        rw [← val_tri g a b c hab hbc]
         cases hv : val g (tri a.val b.val c.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h1 : g a b d = true := by
-        rw [← val_tri g a b d (by omega) (by omega)]
+        rw [← val_tri g a b d hab (lt_trans hbc hcd)]
         cases hv : val g (tri a.val b.val d.val)
-        · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inr ⟨by simp, hv⟩⟩).elim
         · rfl
       have h2 : g a c d = false := by
-        rw [← val_tri g a c d (by omega) (by omega)]
+        rw [← val_tri g a c d (lt_trans hab hbc) hcd]
         cases hv : val g (tri a.val c.val d.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
@@ -271,17 +271,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd⟩
       by_contra hh
       have h0 : g a b c = true := by
-        rw [← val_tri g a b c (by omega) (by omega)]
+        rw [← val_tri g a b c hab hbc]
         cases hv : val g (tri a.val b.val c.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
       have h1 : g a b d = false := by
-        rw [← val_tri g a b d (by omega) (by omega)]
+        rw [← val_tri g a b d hab (lt_trans hbc hcd)]
         cases hv : val g (tri a.val b.val d.val)
         · rfl
-        · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inl ⟨by simp, hv⟩⟩).elim
       have h2 : g b c d = true := by
-        rw [← val_tri g b c d (by omega) (by omega)]
+        rw [← val_tri g b c d hbc hcd]
         cases hv : val g (tri b.val c.val d.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
@@ -294,17 +294,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd⟩
       by_contra hh
       have h0 : g a b c = false := by
-        rw [← val_tri g a b c (by omega) (by omega)]
+        rw [← val_tri g a b c hab hbc]
         cases hv : val g (tri a.val b.val c.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h1 : g a b d = true := by
-        rw [← val_tri g a b d (by omega) (by omega)]
+        rw [← val_tri g a b d hab (lt_trans hbc hcd)]
         cases hv : val g (tri a.val b.val d.val)
-        · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inr ⟨by simp, hv⟩⟩).elim
         · rfl
       have h2 : g b c d = false := by
-        rw [← val_tri g b c d (by omega) (by omega)]
+        rw [← val_tri g b c d hbc hcd]
         cases hv : val g (tri b.val c.val d.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
@@ -317,17 +317,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd⟩
       by_contra hh
       have h0 : g a b c = true := by
-        rw [← val_tri g a b c (by omega) (by omega)]
+        rw [← val_tri g a b c hab hbc]
         cases hv : val g (tri a.val b.val c.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
       have h1 : g a c d = false := by
-        rw [← val_tri g a c d (by omega) (by omega)]
+        rw [← val_tri g a c d (lt_trans hab hbc) hcd]
         cases hv : val g (tri a.val c.val d.val)
         · rfl
-        · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inl ⟨by simp, hv⟩⟩).elim
       have h2 : g b c d = true := by
-        rw [← val_tri g b c d (by omega) (by omega)]
+        rw [← val_tri g b c d hbc hcd]
         cases hv : val g (tri b.val c.val d.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
@@ -340,17 +340,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd⟩
       by_contra hh
       have h0 : g a b c = false := by
-        rw [← val_tri g a b c (by omega) (by omega)]
+        rw [← val_tri g a b c hab hbc]
         cases hv : val g (tri a.val b.val c.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h1 : g a c d = true := by
-        rw [← val_tri g a c d (by omega) (by omega)]
+        rw [← val_tri g a c d (lt_trans hab hbc) hcd]
         cases hv : val g (tri a.val c.val d.val)
-        · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inr ⟨by simp, hv⟩⟩).elim
         · rfl
       have h2 : g b c d = false := by
-        rw [← val_tri g b c d (by omega) (by omega)]
+        rw [← val_tri g b c d hbc hcd]
         cases hv : val g (tri b.val c.val d.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
@@ -363,17 +363,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd⟩
       by_contra hh
       have h0 : g a b d = true := by
-        rw [← val_tri g a b d (by omega) (by omega)]
+        rw [← val_tri g a b d hab (lt_trans hbc hcd)]
         cases hv : val g (tri a.val b.val d.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
       have h1 : g a c d = false := by
-        rw [← val_tri g a c d (by omega) (by omega)]
+        rw [← val_tri g a c d (lt_trans hab hbc) hcd]
         cases hv : val g (tri a.val c.val d.val)
         · rfl
-        · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inl ⟨by simp, hv⟩⟩).elim
       have h2 : g b c d = true := by
-        rw [← val_tri g b c d (by omega) (by omega)]
+        rw [← val_tri g b c d hbc hcd]
         cases hv : val g (tri b.val c.val d.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
@@ -386,17 +386,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd⟩
       by_contra hh
       have h0 : g a b d = false := by
-        rw [← val_tri g a b d (by omega) (by omega)]
+        rw [← val_tri g a b d hab (lt_trans hbc hcd)]
         cases hv : val g (tri a.val b.val d.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h1 : g a c d = true := by
-        rw [← val_tri g a c d (by omega) (by omega)]
+        rw [← val_tri g a c d (lt_trans hab hbc) hcd]
         cases hv : val g (tri a.val c.val d.val)
-        · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inr ⟨by simp, hv⟩⟩).elim
         · rfl
       have h2 : g b c d = false := by
-        rw [← val_tri g b c d (by omega) (by omega)]
+        rw [← val_tri g b c d hbc hcd]
         cases hv : val g (tri b.val c.val d.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
@@ -409,17 +409,17 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd, hde⟩
       by_contra hh
       have h0 : g a b c = true := by
-        rw [← val_tri g a b c (by omega) (by omega)]
+        rw [← val_tri g a b c hab hbc]
         cases hv : val g (tri a.val b.val c.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
       have h1 : g b c d = true := by
-        rw [← val_tri g b c d (by omega) (by omega)]
+        rw [← val_tri g b c d hbc hcd]
         cases hv : val g (tri b.val c.val d.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
       have h2 : g c d e = true := by
-        rw [← val_tri g c d e (by omega) (by omega)]
+        rw [← val_tri g c d e hcd hde]
         cases hv : val g (tri c.val d.val e.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
@@ -432,22 +432,22 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hab, hbc, hcd, hde, hef⟩
       by_contra hh
       have h0 : g a b c = false := by
-        rw [← val_tri g a b c (by omega) (by omega)]
+        rw [← val_tri g a b c hab hbc]
         cases hv : val g (tri a.val b.val c.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h1 : g b c d = false := by
-        rw [← val_tri g b c d (by omega) (by omega)]
+        rw [← val_tri g b c d hbc hcd]
         cases hv : val g (tri b.val c.val d.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h2 : g c d e = false := by
-        rw [← val_tri g c d e (by omega) (by omega)]
+        rw [← val_tri g c d e hcd hde]
         cases hv : val g (tri c.val d.val e.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h3 : g d e f = false := by
-        rw [← val_tri g d e f (by omega) (by omega)]
+        rw [← val_tri g d e f hde hef]
         cases hv : val g (tri d.val e.val f.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
@@ -460,22 +460,22 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hac, hcd, hdb, hae, hef, hfb⟩
       by_contra hh
       have h0 : g a c d = true := by
-        rw [← val_tri g a c d (by omega) (by omega)]
+        rw [← val_tri g a c d hac hcd]
         cases hv : val g (tri a.val c.val d.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
       have h1 : g c d b = true := by
-        rw [← val_tri g c d b (by omega) (by omega)]
+        rw [← val_tri g c d b hcd hdb]
         cases hv : val g (tri c.val d.val b.val)
         · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
         · rfl
       have h2 : g a e f = false := by
-        rw [← val_tri g a e f (by omega) (by omega)]
+        rw [← val_tri g a e f hae hef]
         cases hv : val g (tri a.val e.val f.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h3 : g e f b = false := by
-        rw [← val_tri g e f b (by omega) (by omega)]
+        rw [← val_tri g e f b hef hfb]
         cases hv : val g (tri e.val f.val b.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
@@ -488,22 +488,22 @@ private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : 
       rcases hs with ⟨hac, hcb, had, hde, hef, hfb⟩
       by_contra hh
       have h0 : g a c b = true := by
-        rw [← val_tri g a c b (by omega) (by omega)]
+        rw [← val_tri g a c b hac hcb]
         cases hv : val g (tri a.val c.val b.val)
-        · exact (hh ⟨_, Or.inr ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
+        · exact (hh ⟨_, Or.inr ⟨by simp, hv⟩⟩).elim
         · rfl
       have h1 : g a d e = false := by
-        rw [← val_tri g a d e (by omega) (by omega)]
+        rw [← val_tri g a d e had hde]
         cases hv : val g (tri a.val d.val e.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h2 : g d e f = false := by
-        rw [← val_tri g d e f (by omega) (by omega)]
+        rw [← val_tri g d e f hde hef]
         cases hv : val g (tri d.val e.val f.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
       have h3 : g e f b = false := by
-        rw [← val_tri g e f b (by omega) (by omega)]
+        rw [← val_tri g e f b hef hfb]
         cases hv : val g (tri e.val f.val b.val)
         · rfl
         · exact (hh ⟨_, Or.inl ⟨by simp [Nat.testBit_or], hv⟩⟩).elim
@@ -640,7 +640,7 @@ private theorem rows_sound {v : Nat → Bool} (o l : Nat → Clause) (ht : Nat �
     exact prev j (by omega)
   | succ n ih =>
     intro i prev h j hj
-    have hh := Bool.and_eq_true.mp h
+    have hh := Bool.and_eq_true_iff.mp h
     have hi : Holds v (l i) := by
       by_contra hnot
       exact proofHints_sound o l base i ho prev fuel _ _ (swapped_extends hnot) hh.1
