@@ -15,9 +15,17 @@ Fix a Young diagram λ with p cells inside an m-row, n-column rectangle R. Write
 - Factor an arbitrary labeling of R into the p-element subset of labels used on λ, the order of those labels, and the order of the complementary labels. Reindex the label subset by any fixed enumeration of the rectangle cells to give the canonical powersetCard factor.
 - The factor maps yield a concrete equivalence after equipping each side with the same nonempty finite tag. The image of each tagged input induces an edge of a regular bipartite multigraph. Hall matching cancellation gives a partner of each actual tableau tuple supported on an edge of this equivalence.
 
+## Bounded hook–content construction
+
+Use one-based entries on zero-based cells. A content entry at `(i,j)` ranges from `1+i−j` to the alphabet size, a signed hook ranges from minus the arm to the leg, and the tableau has weak rows and strict columns. Algorithm HC slides a distinguished entry through a column-major suffix. A right move replaces the old entry by the right neighbor plus one. A down move replaces it by the lower neighbor minus one. The hook records the endpoint row and horizontal displacement.
+
+For the reverse step, each nonpositive hook in the pivot column decodes a possible origin. Read each successful path outward from the pivot with right ordered before end and end before down. The forward endpoint wins this comparison. A surviving hook above the endpoint was shifted northwest, and the new forward path contains a vertex strictly east of its new origin in the same row. An unchanged hook below the endpoint follows its old reverse path until it enters the endpoint column. Every vertex still strictly east of the endpoint lies strictly below it. A successful path's horizontal edges give a lower row bound in every column and certify that both kinds of competing hooks reach the pivot.
+
+`HookContentStepPriority.lean` combines these inequalities with deterministic path comparison. `HookContentForwardInverse.lean` replays the entire forward image on an arbitrary integer grid. `ReverseScan.lean` uses the reverse moving-hole, column-floor and entry-bound invariants to obtain a signed content tabloid from each exact tableau and hook pair. `BoundedTraceEquiv.lean` connects these two directions to the finite factors. These modules are undergoing pinned Lean verification. The separate executable unrestricted-grid survey checked 36,088 insertion steps, including 2,742 shifted upper hooks and 33,139 unchanged lower hooks.
+
 ## References
 
 - Greta Panova and Piotr Śniady, *External powers of tensor products as representations of general linear groups*, original version, Problem 1.2. https://arxiv.org/abs/1705.07604v1
 - Piotr Śniady, MathOverflow 270482. https://mathoverflow.net/questions/270482
 - Jean-Christophe Novelli, Igor Pak, and Alexander V. Stoyanovskii, *A direct bijective proof of the hook-length formula*. https://doi.org/10.46298/dmtcs.239
-- Christian Krattenthaler, bijective hook–content algorithms for tableaux, including finite alphabets. A precise applicable algorithm and its domain must be verified against the defined bounded tableaux before integration.
+- Christian Krattenthaler, *Another involution principle-free bijective proof of Stanley’s hook-content formula*, J. Combin. Theory Ser. A 88 (1999), 66–92. Algorithms HC and HC* in Sections 2–3 provide the finite-alphabet slides and the candidate order. https://arxiv.org/abs/math/9807068
