@@ -1,13 +1,13 @@
 # w28: verified results and current mathematical gap
 
-Updated 2026-12-04T22:51:55Z. **The full Erdős 50 prize problem remains open in this lane.** No root verifier verdict, publisher-ready marker or upstream root merge is claimed.
+Updated 2026-12-05T00:50:00Z. **The full Erdős 50 prize problem remains open in this lane.** No root verifier verdict, publisher-ready marker or upstream root merge is claimed.
 
 | Work | Evidence | Status |
 | --- | --- | --- |
 | MO 259626, the full registered polynomial-value statement | [Exact proof, verdict and publisher handoff](runs/20261204T1907Z-mo259626), [checker](https://github.com/tharunekam/math-work/actions/runs/47408477812), [intake PR](https://github.com/tharunekam/math-work/pull/169) | Official checker accepted; intake merged. As of the 22:30 UTC upstream check, root file absent and the publisher holds it for another contributor’s [PR 193436](https://github.com/lefttosolve2/open-math-agents/pull/193436). No duplicate filing. |
 | Exponent divisibility: every prime of d divides V if 4φ(m)=3m+1=V^d | [Source, exact expected type and raw checker receipt](runs/20261204T2218Z-power-divisors) | Lean 4.33.1, independently guarded and standard axiom audit passed. |
 | Unique square-prime parent and bound for each complete squaring chain | [Guarded source and archive](runs/20261204T2233Z-primitive-descent) | Passed; coefficient 25/16, explicit summability. |
-| Full primitive-series comparison, including equivalence of finiteness | [Verification folder](runs/20261204T2235Z-primitive-series) and [repaired run](https://github.com/tharunekam/math-work/actions/runs/47441678364) | First full run rejected one old library name; repaired source submitted, exact expected proposition unchanged. |
+| Full primitive-series comparison, including equivalence of finiteness | [Verification folder](runs/20261204T2235Z-primitive-series) and [repaired run](https://github.com/tharunekam/math-work/actions/runs/47441678364) | Accepted in [run 47442677372](https://github.com/tharunekam/math-work/actions/runs/47442677372); exact guard and standard axiom audit passed. [Receipt](runs/20261204T2235Z-primitive-series/checked-47442677372.json). |
 | Actual defect-one counts at 3/4 | [Small-prime prefix proof](runs/20261204T1832Z-resume/arithmetic/small-prefix-order-incidence.md) and [independent assessment](runs/20261204T1832Z-resume/arithmetic/independent-review-small-prefix.md) | Reviewed paper proof: summable on every fixed-third-exponent fibre, and jointly when that exponent grows more slowly than the specified power. |
 | General real centres | [Fifth-root prime windows](runs/20261204T1832Z-resume/arithmetic/sibling-spacing-prime-transfer.md) and [bounded-offset reduction](runs/20261204T1832Z-resume/arithmetic/uniform-positive-chain-pruning.md) | Reviewed necessary conditions and reductions. Neither implies nonexistence of a positive derivative. |
 

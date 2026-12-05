@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
-  "run_id": "review-a280430-20261204-0040",
-  "updated_at": "2026-12-04T22:57:20Z",
+  "run_id": "w28-auto-20261205t004812z-primitive",
+  "updated_at": "2026-12-05T00:50:00Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -49,21 +49,21 @@
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": "99bc6d72adcdb341c4642bcaedfa6eb0adc87336"
   },
   "research_started": true,
-  "operations_claim_commit": "264ab9de58fb1f859bd5a853be22b4ffd861ee50",
-  "operations_generation": 2,
+  "operations_claim_commit": "1de7c9b5d750a73dca6fb17e2ffaf07fb42b4046",
+  "operations_generation": 3,
   "official_checked": false,
   "merged": false,
   "operations_heartbeat": {
-    "at": "2026-12-04T22:43:08Z",
-    "commit": "bd299df24ec22f8b2ed9d31358a7be56b5a1f149",
-    "blob": "08402af2029d8bb21bafa082912331c24c5f2cc2",
-    "generation": 2,
-    "expires_at": "2026-12-05T00:13:08Z",
+    "at": "2026-12-05T00:48:12Z",
+    "commit": "1de7c9b5d750a73dca6fb17e2ffaf07fb42b4046",
+    "blob": "7193063f36896124649ef6c271fa977788240414",
+    "generation": 3,
+    "expires_at": "2026-12-05T02:18:12Z",
     "checkpoint": {
-      "commit": "1f34981ae5dfeb9da16adb7abb87e3b31d4e27c7",
+      "commit": "794e978a9e75e1f0e0aed7ef79fe51ee45528644",
       "path": "research/math-fleet/workers/w28/STATE.json"
     },
-    "status": "verified"
+    "status": "fresh_claim_verified"
   },
   "public_desk_renewal": {
     "status": "blocked",
@@ -135,6 +135,20 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    "primitive_series_comparison": {
+      "declaration": "MathFleet.W28.primitive_series_full_packet",
+      "status": "standalone_lemma_checked",
+      "source_sha256": "7e3dc5f25ef2d3b2f37ef2bac988491c32535ba4fd9b5bbbc5916c9e1433c117",
+      "independent_expected_sha256": "c445b533314f6047b1b8ed8132ca821efe8c5bd082726f20b12b76ad6fc62475",
+      "source_commit": "794e978a9e75e1f0e0aed7ef79fe51ee45528644",
+      "run_id": 47442677372,
+      "receipt": "research/math-fleet/workers/w28/runs/20261204T2235Z-primitive-series/checked-47442677372.json",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   },
   "hosted_verification": {
@@ -148,8 +162,8 @@
     "fourth_run": "https://github.com/tharunekam/math-work/actions/runs/47293908979",
     "fourth_result": "SUCCESS: unchanged standalone source, independent expected proposition, exact universe-polymorphic guard, and standard axiom audit all accepted by pinned Lean; artifact and logs hashes verified.",
     "status": "standalone_lemma_checked",
-    "latest_arithmetic_run": "https://github.com/tharunekam/math-work/actions/runs/47439252259",
-    "latest_arithmetic_result": "Success: standalone source, independent expected proposition, guarded exact type and axiom check all passed. The exact square-prime descent is equivalent to a unique parent, and the entire iterated-squaring weight series is summable with upper coefficient 25/16."
+    "latest_arithmetic_run": "https://github.com/tharunekam/math-work/actions/runs/47442677372",
+    "latest_arithmetic_result": "Success: exact global primitive-series comparison and finiteness equivalence independently guarded by pinned Lean."
   },
   "paper_progress": [
     "Moving-cylinder normalized-defect obstruction",
@@ -263,26 +277,7 @@
     "scope": "No global availability claim. Same-invariant overlap with OEIS A399907 excluded A399908."
   },
   "pending_exponent_lemma": null,
-  "pending_primitive_descent": {
-    "stage": "first_exact_type_check",
-    "path": "research/math-fleet/workers/w28/runs/20261204T2233Z-primitive-descent",
-    "mode": "standalone_lemma",
-    "declaration": "MathFleet.W28.square_descent_and_weight",
-    "source_sha256": "f9bf4df4d8a0a82aba79c9408bf1d7cb753f652867a6f4844f728b8b632850e8",
-    "expected_sha256": "d80b17fe1d1b1c3b1a9632941f2efafec19b74b8d8c788cb9d238c86856bb33c",
-    "global_sum": "The pinned compiler inferred zero_le as a proof, not a function. Removed the surplus argument. The independent expected type is unchanged.",
-    "source_commit": "18bb89fd9a2318a73242339755d87e963c9b04ec",
-    "run_id": 47439252259,
-    "job_id": 145412325122,
-    "global_candidate": "research/math-fleet/workers/w28/runs/20261204T2235Z-primitive-series",
-    "global_declaration": "MathFleet.W28.primitive_series_full_packet",
-    "global_sha256": "7e3dc5f25ef2d3b2f37ef2bac988491c32535ba4fd9b5bbbc5916c9e1433c117",
-    "global_expected_sha256": "c445b533314f6047b1b8ed8132ca821efe8c5bd082726f20b12b76ad6fc62475",
-    "global_run": null,
-    "global_source_commit": null,
-    "components": "verified on 47439252259",
-    "prior_global_run": 47441678364
-  },
+  "pending_primitive_descent": null,
   "full_root_deconfliction": {
     "as_of": "2026-12-04T22:41:26Z",
     "canonical_commit": "ce98d63c9d6ead9f156e54ad41b1d789abac664f",
@@ -293,15 +288,9 @@
     "scope": "Publicly surfaced PRs only; browser desk could not be refreshed."
   },
   "latest_lean_diagnostic": {
-    "run": 47441678364,
-    "receipt": "research/math-fleet/workers/w28/runs/20261204T2235Z-primitive-series/failed-47441678364.json",
-    "failed_source": {
-      "path": "research/math-fleet/workers/w28/erdos50/candidates/PrimitiveSeriesFullPacket.lean",
-      "blob": "c570cd2a79652bb1f06d107371db2590f9b64071",
-      "sha256": "c870239e734c6e164d1115f257dd3ed5d69e335d9508ee96264145d490da095f",
-      "bytes": 15118
-    },
-    "global_source": "edb11f6eca9775187b186a2245009d9cb9435274",
-    "stage": "verification_failed"
+    "run": 47442677372,
+    "receipt": "research/math-fleet/workers/w28/runs/20261204T2235Z-primitive-series/checked-47442677372.json",
+    "stage": "standalone_lemma_checked",
+    "official_root_verdict": null
   }
 }
