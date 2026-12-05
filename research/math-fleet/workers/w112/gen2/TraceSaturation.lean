@@ -82,7 +82,7 @@ theorem saturated {m p : ℕ} {M : Family m} {T : Face m} (hp : 2≤p) (dt : T.c
     obtain ⟨sm,sz⟩ := Finset.mem_filter.mp hs
     obtain ⟨tm,_⟩ := Finset.mem_filter.mp ht
     by_contra distinct
-    exact remove s sm (by omega) (fun _ => ⟨t,tm,distinct.symm,eq.symm⟩)
+    exact remove s sm (by omega) (fun _ => ⟨t,tm,Ne.symm distinct,eq.symm⟩)
 
 
 /-- An asymmetric trace forces a physical two-exterior neighbor whose
