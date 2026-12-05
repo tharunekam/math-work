@@ -69,7 +69,6 @@ theorem edgeDensity_sub_orderedEdgeProbability {n : ℕ} (hn : 3 ≤ n)
     have h := mul_lt_mul_of_pos_right hlarge hp
     have hratio : 3 / (n : ℝ) * (n : ℝ) ^ 3 = 3 * (n : ℝ) ^ 2 := by
       field_simp [hn0.ne']
-      ring
     rw [hratio, heq] at h
     have hu := mul_le_mul_of_nonneg_right hd1 hpoly
     nlinarith only [h, hu, hn0.le]

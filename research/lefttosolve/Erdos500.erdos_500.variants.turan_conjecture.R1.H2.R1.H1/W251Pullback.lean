@@ -10,6 +10,7 @@ variable {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
 def pullback (f : V ↪ W) (H : Finset (Finset W)) : Finset (Finset V) :=
   (Finset.univ.powersetCard 3).filter (fun e => e.map f ∈ H)
 
+omit [Fintype W] [DecidableEq V] in
 theorem mem_pullback (f : V ↪ W) (H : Finset (Finset W)) (e : Finset V) :
     e ∈ pullback f H ↔ e.card = 3 ∧ e.map f ∈ H := by
   simp only [pullback, Finset.mem_filter, Finset.mem_powersetCard, Finset.subset_univ, true_and]
@@ -29,10 +30,13 @@ theorem map_induce (f : V ↪ W) (H : Finset (Finset W))
     have ht : e ∈ (S.map f).powersetCard 3 :=
       Finset.mem_powersetCard.mpr ⟨heS, (Finset.mem_powersetCard.mp (hH heH)).2⟩
     rw [Finset.powersetCard_map] at ht
-    obtain ⟨t, ht, rfl⟩ := Finset.mem_map.mp ht
-    obtain ⟨htS, ht3⟩ := Finset.mem_powersetCard.mp ht
+    obtain ⟨t, hface, hmap⟩ := Finset.mem_map.mp ht
+    obtain ⟨htS, ht3⟩ := Finset.mem_powersetCard.mp hface
+    have heH' : t.map f ∈ H := by
+      change t.map f = e at hmap
+      rwa [hmap]
     apply Finset.mem_map.mpr
-    exact ⟨t, Finset.mem_filter.mpr ⟨(mem_pullback f H t).mpr ⟨ht3, heH⟩, htS⟩, rfl⟩
+    exact ⟨t, Finset.mem_filter.mpr ⟨(mem_pullback f H t).mpr ⟨ht3, heH'⟩, htS⟩, hmap⟩
 
 theorem induce_card_eq (f : V ↪ W) (H : Finset (Finset W))
     (hH : H ⊆ Finset.univ.powersetCard 3) (S : Finset V) :
