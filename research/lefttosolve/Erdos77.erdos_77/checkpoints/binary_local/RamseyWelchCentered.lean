@@ -179,6 +179,15 @@ theorem pair_or_four {n : Nat} (hn : 9≤n) (a : Nat → Nat → Bool) (L : Int)
   have b : four n A 0 (u+2) 1 (v+2)*four n A 0 (u+2) 1 (v+2)≤D*D := square_cap h d0
   omega
 
+/-- The moment of an arbitrary distinct pair is controlled by its four
+centered exterior color cells, with the exact two-column puncture allowance. -/
+theorem pair_sign_bounds (n : Nat) (a : Nat → Nat → Bool) (i j : Nat) (L : Int)
+    (cap : ∀p q, 4*exteriorPair n a i j p q≤(n:Int)-2+L) :
+    let h:=dot n (fun x => phase (a i x)) (fun x => phase (a j x))
+    (-(L+2)≤h ∧ h≤L+2) := centered2 n [i,j] (a i) (a j) L cap
+
 end Erdos77WelchCentered
 
 #print axioms Erdos77WelchCentered.pair_or_four
+
+#print axioms Erdos77WelchCentered.pair_sign_bounds
