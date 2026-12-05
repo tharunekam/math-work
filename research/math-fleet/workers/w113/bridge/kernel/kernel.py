@@ -70,7 +70,14 @@ def setup():
     vars={}
     for key in ('LEAN_PATH','LD_LIBRARY_PATH'):
         text=run(['lake','env','sh','-c',f'printf %s "${key}"'],FORMAL)
-        if key=='LEAN_PATH':text=str(FORMAL)+':'+text
+        if key=='LEAN_PATH':
+            lib=FORMAL/'.lake/build/lib/lean'
+            path=[str(lib),*(d for d in text.split(':') if d and d not in (str(lib),str(FORMAL))),str(FORMAL)]
+            parent=Path(*ROOT.split('.')).with_suffix('.olean')
+            assert (lib/parent).is_file(), f'missing built parent: {lib/parent}'
+            first=next(Path(d) for d in path if (Path(d)/parent.parts[0]).is_dir())
+            assert (first/parent).is_file(), f'earlier source shadows compiled parent at {first}'
+            text=':'.join(path)
         vars[key]=text.replace(str(WS),'@WORK@').replace(os.environ['RUNNER_TEMP'],'@TEMP@')
     write(SH/'runtime.json',{'vars':vars,'formal':FORMAL_PIN,'mathlib':MATHLIB,'upstream':ORIGIN,
         'lean':run(['lean','--version']),'github_sha':os.environ['GITHUB_SHA'],'archive':digest(archive)})
