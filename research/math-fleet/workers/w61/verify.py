@@ -11,13 +11,15 @@ current, previous, formal, out = map(lambda p: Path(p).resolve(), sys.argv[1:])
 out.mkdir(exist_ok=True)
 source = out / "sources"
 source.mkdir()
-roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "W61EventualCodegrees", "W61ChromaticWitness", "W61MeasureLimsup", "W61OrdinalProbability", "Classification"]
+roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "W61EventualCodegrees", "W61ChromaticWitness", "W61MeasureLimsup", "W61OrdinalProbability", "W61FractionalCompact", "W61FractionalRamsey", "Classification"]
 audits = {
     "W61OmegaBlockSelection": ["W61OmegaBlockSelection.cofinal_selection", "W61OmegaBlockSelection.independent_copy", "W61OmegaBlockSelection.copy_of_bounded_sections"],
     "W61EventualCodegrees": ["W61EventualCodegrees.split_omega", "W61EventualCodegrees.simultaneous"],
     "W61ChromaticWitness": ["W61ChromaticWitness.notColorable", "W61ChromaticWitness.finite_witness"],
     "W61MeasureLimsup": ["W61MeasureLimsup.exists_event"],
     "W61OrdinalProbability": ["W61OrdinalProbability.omega_power"],
+    "W61FractionalCompact": ["W61FractionalCompact.event_isClopen", "W61FractionalCompact.event_measurable", "W61FractionalCompact.exists_probability"],
+    "W61FractionalRamsey": ["W61FractionalRamsey.independent_of_finite_marginals", "W61FractionalRamsey.reduce_to_unbounded"],
     "Classification": ["Erdos592Research.assemble"],
     "W19CommonBlockHits": ["W19CommonBlockHits." + n for n in ("mem_hit", "hit_full", "localized", "distinct_witnesses")],
     "W61DiagonalBlockHits": ["W61DiagonalBlockHits." + n for n in ("mem_prune", "bounded_on_full_copy", "eventually_hits_blocks")],
@@ -79,7 +81,7 @@ for name in ordered:
 for root, names in audits.items():
     if root in failures:
         continue
-    (source / "Audit.lean").write_text("import "+root+"\n"+"".join("#print axioms "+n+"\n" for n in names))
+    (source / "Audit.lean").write_text("import "+root+"\n\n/-! Dependency audit for the research declarations. -/\n\n"+"".join("#print axioms "+n+"\n" for n in names))
     result = run([lean,"-DwarningAsError=true","Audit.lean"],source,env,root+"-axioms.log")
     for name in names:
         m = re.search(r"^'"+re.escape(name)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$",result,re.M)
