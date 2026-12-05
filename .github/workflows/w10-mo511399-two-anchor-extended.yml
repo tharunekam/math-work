@@ -1,0 +1,60 @@
+name: W10 MO511399 high two-anchor search
+
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - .github/workflows/w10-mo511399-two-anchor-extended.yml
+      - research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/two-anchor-next/SOURCE.sha256
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        pair: ['1-8','1-5','3-19','5-24']
+    env:
+      PAIR: ${{ matrix.pair }}
+      PACKET: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/two-anchor-next
+    steps:
+      - name: Check out the pinned source and mathematical prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/two-anchor-next/
+      - name: Verify source and install the pinned mathematical dependencies
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p results
+          echo "$GITHUB_SHA" > results/source.txt
+          cd "$PACKET" && sha256sum -c SOURCE.sha256
+          python3 -m pip install --disable-pip-version-check sympy==1.14.0 mpmath==1.3.0
+          if ! dpkg-query -W libgmp-dev >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libgmp-dev; fi
+          python3 -m pip freeze > "$GITHUB_WORKSPACE/results/packages.txt"
+          dpkg-query -W libgmp-dev > "$GITHUB_WORKSPACE/results/gmp.txt"
+      - name: Calibrate against direct arithmetic and published examples
+        run: |
+          cd "$PACKET"
+          python3 -B driver.py preflight --pair "$PAIR" --out "$GITHUB_WORKSPACE/results/pilot-$PAIR"
+      - name: Enumerate the full coefficient slice and verify high-input completions
+        run: |
+          cd "$PACKET"
+          python3 -B driver.py production --pair "$PAIR" --out "$GITHUB_WORKSPACE/results/$PAIR"
+      - name: Save exact coefficient, input, and projection ledgers
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo511399-two-anchor-${{ matrix.pair }}-${{ github.sha }}
+          path: results/
+          retention-days: 21
+          if-no-files-found: error
