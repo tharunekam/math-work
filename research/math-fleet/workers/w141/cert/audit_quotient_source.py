@@ -12,7 +12,7 @@ import re
 from audit_cover import check, edge, witness
 
 
-def verify(path):
+def verify(path, *, triangle_root=False):
     raw = path.read_bytes()
     source = raw.decode()
     matches = re.findall(r"^private def cardRow(\d+) : QuotientRow :=\n  ⟨([^\n]*)⟩$", source, re.M)
@@ -26,8 +26,12 @@ def verify(path):
           "missing reflected row proof")
     checked = which(re.findall(r"^  · exact checkedRow(\d+)$", source, re.M))
     check(checked == list(range(len(rows))), "incorrect proof enumeration")
-    count, root = map(int, re.search(r"completeOfQuotient representative (\d+) (\d+) \(by decide\) rfl rfl checkedRows", source).groups())
-    check(count == len(rows) and rows[root][0:2] == (1, []), "incorrect root")
+    entry = "quotient_from_triangle G regular upper square eight" if triangle_root else "completeOfQuotient"
+    entry = re.escape(entry) + r" representative (\d+) (\d+) \(by decide\) rfl rfl checkedRows"
+    count, root = map(int, re.search(entry, source).groups())
+    triangle_edges = [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 5), (1, 6), (2, 7), (2, 8)]
+    expected_root = (9, triangle_edges) if triangle_root else (1, [])
+    check(count == len(rows) and rows[root][0:2] == expected_root, "incorrect root")
     counts = Counter()
     depths = []
     children = {}
@@ -94,8 +98,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--triangle-root", action="store_true")
     args = parser.parse_args()
-    result = verify(args.source)
+    result = verify(args.source, triangle_root=args.triangle_root)
     print(json.dumps(result, sort_keys=True))
     if args.receipt:
         args.receipt.write_text(json.dumps(result, indent=2) + "\n")

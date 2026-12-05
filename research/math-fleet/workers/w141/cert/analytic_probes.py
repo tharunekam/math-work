@@ -16,10 +16,13 @@ IMPORTS = [
     'Mathlib.Data.Finset.Card',
     'Mathlib.Data.Finset.Powerset',
     'Mathlib.Data.Finset.SDiff',
+    'Mathlib.Data.Fintype.Basic',
     'Mathlib.Data.List.Chain',
     'Mathlib.Data.List.Nodup',
     'Mathlib.Data.List.Perm.Basic',
     'Mathlib.Tactic.Push',
+    'Mathlib.Tactic.FinCases',
+    'Mathlib.Tactic.Tauto',
 ]
 PREFIX = 'OMA.R_Erdos64_erdos_64_R4'
 
@@ -65,7 +68,13 @@ def render(canonical, helpers, project):
                ('TriangleCount','Erdos64C8','threeDvdEdgeCountOfUniqueCommonNeighbor'),
                ('TriangleIntersection','Erdos64C8','uncovered_edge_unique'),
                ('TriangleIncidences','Erdos64C8','private_triangle_count'),
-               ('TriangleDegrees','Erdos64C8','triangle_degree_add_private')]
+               ('TriangleDegrees','Erdos64C8','sum_triangle_degrees_add_private'),
+               ('TriangleParameters','Erdos64C8','triangle_graph_counts'),
+               ('TriangleGirth','Erdos64C8','no_square_in_intersection_graph'),
+               ('TriangleCovered','Erdos64C8','bounded_quartic_triangle_counts'),
+               ('TriangleStrip','Erdos64C8.TriangleStrip','no_short_closure'),
+               ('TriangleNine','W141','quotient_from_triangle'),
+               ('TriangleHybrid','W141.Hybrid','finiteCase')]
     names = {name for name, _, _ in modules}
     for name, namespace, thm in modules:
         path = helpers/(name + '.lean')
@@ -75,6 +84,8 @@ def render(canonical, helpers, project):
             lines.pop(0)
         required = [line for line in contents.splitlines()
                     if line.startswith('import ') and line.removeprefix('import ') in names]
+        if 'import QuotientCheck' in contents.splitlines():
+            required.append('import W141Generic')
         imports = '\n'.join(['import W141CanonicalRing', *required])
         (project/(name+'.lean')).write_text(imports+'\n\n' + ''.join(lines) +
                                             '\n#print axioms '+namespace+'.'+thm+'\n')
