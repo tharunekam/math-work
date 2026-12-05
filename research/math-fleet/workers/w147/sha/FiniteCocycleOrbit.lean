@@ -19,8 +19,8 @@ theorem finiteRange_annihilator
       ∃ P : A, ∀ g, Nat.card (Set.range c) • c g = action g P - P := by
   classical
   let S := Set.range c
-  letI : Fintype S := finiteRange.fintype
-  letI : Nonempty S := ⟨⟨c 1, ⟨1, rfl⟩⟩⟩
+  let : Fintype S := finiteRange.fintype
+  let : Nonempty S := ⟨⟨c 1, ⟨1, rfl⟩⟩⟩
   let Q : A := ∑ x : S, x.val
   refine ⟨Nat.card_pos, -Q, ?_⟩
   intro g
