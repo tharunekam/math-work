@@ -11,6 +11,8 @@ The Rule30PrizeKit module `Rule30RightPeriods` at revision `b388c9f` proves
 right-column continuity and restart. Its diagonal antiperiod and spatial
 zero-gap results also imply the sharp first differing age. Here the finite
 record equivalence is proved directly for the Formal Conjectures singleton.
+David L. Condrey's edge_rigidity (R30-20261201-8b4ba1) also establishes
+spatial first-disagreement invariance under a common translation in time.
 -/
 
 namespace W51.EasternFirstArrival

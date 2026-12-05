@@ -9,6 +9,9 @@ Rule30PrizeKit's `Rule30ColumnSeparation.mirror_columns_distinguishable`
 This refines that bound to an exact age for each two-adic order of the
 displacement. The right-edge certificate uses the same finite-window method
 as the sponsor's `right_cycle`, projected to the nineteen bits needed here.
+The dyadic eastern ages are tabulated in R30-20261103-84a42c, the sponsor's
+Rule30ConeCube. Combining these values with the western prefix determines
+which mirror column is black at the first disagreement.
 -/
 
 namespace W51.MirrorFirst
@@ -132,6 +135,58 @@ theorem exact_mirror (k a r : ℕ) (bound : r ≤ age k) :
     have e := (east_window m r hm (by omega)).mpr (by omega)
     rw [e]
     exact (western_first_discrepancy m r hm (by omega)).trans (by rw [westCut])
+
+private theorem center_bit (r : ℕ) (hr : r < 19) :
+    Rule30.centerColumn r = (front r).testBit r := by
+  rw [accurate r r hr]
+  simp [Rule30.centerColumn, actual]
+
+private theorem center_small (k : ℕ) (small : k < 8) :
+    Rule30.centerColumn (age k) = !(decide (k = 3 ∨ k = 4)) := by
+  rw [center_bit _ (small_age k small)]
+  interval_cases k <;> decide +kernel
+
+private theorem complement_of_ne {u v : Bool} (h : u ≠ v) : u = !v := by
+  cases u <;> cases v <;> simp_all
+
+/-- At the first mirror disagreement the eastern bit is black exactly at
+two-adic orders three and four. The western bit has the complementary color. -/
+theorem colors (k a : ℕ) :
+    let m := 2^k*(2*a+1)
+    let east := decide (k = 3 ∨ k = 4)
+    Rule30.state (m+age k) (m : ℤ) = east ∧
+      Rule30.state (m+age k) (-(m : ℤ)) = !east := by
+  let m := 2^k*(2*a+1)
+  have hm : 0 < m := Nat.mul_pos (Nat.two_pow_pos _) (by omega)
+  let east := decide (k = 3 ∨ k = 4)
+  change Rule30.state (m+age k) (m : ℤ) = east ∧
+    Rule30.state (m+age k) (-(m : ℤ)) = !east
+  have westCut : mismatchAge m = westAge k := west_age k a
+  have west : Rule30.state (m+age k) (-(m : ℤ)) = !east := by
+    by_cases small : k < 8
+    · have older : age k < westAge k := by interval_cases k <;> decide
+      exact ((western_first_discrepancy m (age k) hm (by omega)).mpr (by omega)).trans
+        (center_small k small)
+    · have late : age k = 18 := by unfold age; split_ifs <;> omega
+      have cut : mismatchAge m = 18 := by
+        rw [westCut]
+        simp [westAge, show k ≠ 0 by omega, show k ≠ 1 by omega]
+      have center : Rule30.centerColumn 18 = false :=
+        (center_bit 18 (by decide)).trans (by decide +kernel)
+      have bad : Rule30.state (m+18) (-(m : ℤ)) ≠ Rule30.centerColumn 18 := by
+        intro eq
+        have early := (western_first_discrepancy m 18 hm (by omega)).mp eq
+        omega
+      have different := complement_of_ne bad
+      rw [center] at different
+      have eastFalse : east = false := by
+        simp [east, show k ≠ 3 by omega, show k ≠ 4 by omega]
+      simpa only [late, eastFalse] using different
+  have bad : Rule30.state (m+age k) (m : ℤ) ≠ Rule30.state (m+age k) (-(m : ℤ)) := by
+    intro eq
+    exact Nat.lt_irrefl _ ((exact_mirror k a (age k) (le_refl _)).mp eq.symm)
+  refine ⟨?_, west⟩
+  simpa only [west, Bool.not_not] using complement_of_ne bad
 
 private theorem factor : ∀ m : ℕ, 0 < m → ∃ k a : ℕ, m = 2^k*(2*a+1) := by
   intro m

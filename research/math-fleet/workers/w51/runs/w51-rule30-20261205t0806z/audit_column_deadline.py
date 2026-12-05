@@ -28,9 +28,15 @@ for p, q in pairs:
     for t in range(first+1):
         assert ((p in rows[t]) == (q in rows[t])) == (t < first), (p,q,t)
         comparisons += 1
+    if abs(p) != abs(q):
+        black, white = (p,q) if abs(p) < abs(q) else (q,p)
+    else:
+        east_black = abs(p) % 8 == 0 and abs(p) % 32 != 0
+        black, white = (q,p) if east_black else (p,q)
+    assert black in rows[first] and white not in rows[first], (p,q,first)
 
 source = Path(__file__).resolve().parent.parent / 'w51-rule30-20261205t0202z' / 'lean' / 'Rule30ColumnDeadline.lean'
 print(json.dumps({'source_sha256': sha256(source.read_bytes()).hexdigest(),
                   'distinct_site_pairs': len(pairs), 'cell_comparisons': comparisons,
                   'signed_interval': [-48,48], 'additional_mirror_radii_through': 512,
-                  'last_global_time': latest, 'lean_kernel_checked': False}, indent=2))
+                  'first_color_pairs_checked': len(pairs), 'last_global_time': latest, 'lean_kernel_checked': False}, indent=2))

@@ -111,4 +111,37 @@ theorem exact_first_time (p q : ℤ) (different : p ≠ q) (t : ℕ) (bound : t 
     · rw [firstTime, if_neg same, Nat.min_eq_right (Nat.le_of_lt near)] at bound ⊢
       exact eq_comm.trans (nearer q p t near bound)
 
+/-- The eastern mirror is black at the first difference in the three residue
+classes 8, 16 and 24 modulo 32. -/
+def eastBlack (m : ℕ) : Bool := decide (m % 8 = 0 ∧ m % 32 ≠ 0)
+
+theorem eastBlack_residues (m : ℕ) :
+    eastBlack m = true ↔ m%32 = 8 ∨ m%32 = 16 ∨ m%32 = 24 := by
+  simp only [eastBlack, decide_eq_true_eq]
+  omega
+
+private theorem eastBlack_factor (k a : ℕ) :
+    eastBlack (2^k*(2*a+1)) = decide (k = 3 ∨ k = 4) := by
+  by_cases small : k < 5
+  · interval_cases k <;> norm_num [eastBlack] <;> omega
+  · obtain ⟨v, rfl⟩ := Nat.exists_eq_add_of_le (show 5 ≤ k by omega)
+    have scaled : 2^(5+v)*(2*a+1) = 32*(2^v*(2*a+1)) := by rw [pow_add]; ring
+    rw [scaled]
+    simp [eastBlack, show 5+v ≠ 3 by omega, show 5+v ≠ 4 by omega]
+
+/-- For every positive mirror radius this gives both colors at the exact
+first distinguishing time. -/
+theorem mirror_colors (m : ℕ) (positive : 0 < m) :
+    Rule30.state (m+mirrorAge m) (m : ℤ) = eastBlack m ∧
+      Rule30.state (m+mirrorAge m) (-(m : ℤ)) = !eastBlack m := by
+  obtain ⟨k, a, rfl, _⟩ := every_distance m positive
+  rw [calibrated, eastBlack_factor]
+  exact colors k a
+
+/-- For unequal radii the nearer column is black at the first difference. -/
+theorem nearer_black (p q : ℤ) (near : p.natAbs < q.natAbs) :
+    Rule30.state (firstTime p q) p = true ∧ Rule30.state (firstTime p q) q = false := by
+  rw [firstTime, if_neg (Nat.ne_of_lt near), Nat.min_eq_left (Nat.le_of_lt near)]
+  exact ⟨first_black p, white_before _ q near⟩
+
 end W51.ColumnDeadline

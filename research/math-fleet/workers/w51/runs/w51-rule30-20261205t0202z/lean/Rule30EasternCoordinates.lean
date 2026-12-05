@@ -8,10 +8,12 @@ Read the eastern site at the first disagreement ages of displacements
 1, 2, 4, and so on. The first k readings identify the site's residue modulo
 2^k, and every possible k-bit word occurs once in every 2^k consecutive sites.
 
-The right-edge odometer was established by Coven, Pivato and Yassawi and
-formalized in Rule30PrizeKit's Odometer module. The kit's Rule30RightPeriods
-also gives individual antiperiods and half-black balance. Here the selected
-physical observations are jointly calibrated on the singleton's arrival clock.
+The physical sampling bijection, including arbitrary starting positions, was
+proved in Rule30PrizeKit's Rule30ConeCube by @AIOvernight, Claude and OpenAI
+Codex (R30-20261103-84a42c). Its fresh_digit and cube_unique use the first
+interior black cell of each dyadic row. Here the same sampling age arises from
+the vertical first-disagreement predicate of Formal Conjectures. The later
+Mahler-Lucas submission R30-20261204-929a06 also proves uniform doubling.
 -/
 
 namespace W51.EasternCoordinates

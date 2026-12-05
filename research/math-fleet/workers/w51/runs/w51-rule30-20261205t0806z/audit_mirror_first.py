@@ -21,6 +21,7 @@ for _ in range(maximum + width):
     right.append((b ^ ((b << 1) | (b << 2))) & mask)
 assert right[256] == right[0] and left[24] == left[20]
 counts = Counter()
+east_first_count = 0
 comparisons = 0
 for d in range(1, maximum+1):
     age = first_age(d)
@@ -28,6 +29,10 @@ for d in range(1, maximum+1):
         agrees = ((left[d+r] ^ right[d+r]) & (1 << r)) == 0
         assert agrees == (r < age), (d, r)
         comparisons += 1
+    east_black = d % 8 == 0 and d % 32 != 0
+    assert ((right[d+age] >> age) & 1) == east_black, d
+    assert ((left[d+age] >> age) & 1) == (not east_black), d
+    east_first_count += east_black
     counts[age] += 1
 
 direct_maximum = 512
@@ -38,6 +43,9 @@ for t in range(direct_maximum+width):
         d = t-r
         if 1 <= d <= direct_maximum and r <= first_age(d):
             assert ((-d in sites) == (d in sites)) == (r < first_age(d)), (d, r)
+            if r == first_age(d):
+                east_black = d % 8 == 0 and d % 32 != 0
+                assert (d in sites) == east_black and (-d in sites) != east_black
             direct += 1
     sites = {i for i in range(-t-1, t+2)
              if ((i-1 in sites) != ((i in sites) or (i+1 in sites)))}
@@ -47,4 +55,5 @@ print(json.dumps({'source_sha256': sha256(source.read_bytes()).hexdigest(),
                   'distance_range': [1, maximum], 'edge_comparisons': comparisons,
                   'direct_distance_range': [1, direct_maximum],
                   'direct_spacetime_comparisons': direct, 'first_age_histogram': counts,
+                  'east_black_first': east_first_count, 'west_black_first': maximum - east_first_count,
                   'lean_kernel_checked': False}, indent=2))
