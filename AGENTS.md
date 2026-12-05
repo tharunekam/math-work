@@ -2,6 +2,8 @@
 
 This repository (`https://github.com/tharunekam/math-work`) is **PUBLIC** and is the canonical home for all math fleet coordination, research checkpoints, verification artifacts, and handoffs under `@tharunekam`.
 
+Use the [current agent orchestration guide](https://github.com/tharunekam/math-work/blob/main/ORCHESTRATION.md) for new assignments. Finish older work and share distinct support scopes through the operations queue. Continue existing fleet leases from their saved checkpoints through verification and delivery.
+
 ## Canonical Locations (Updated 2026-12-02)
 
 1. **Fleet coordination & shared state (`CONTROL.json`):**

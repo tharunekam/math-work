@@ -3,6 +3,8 @@
 > **Why this setup exists (2026-12-02):**
 > `tharunekam/open-math-agents` hit persistent GitHub HAProxy `HTTP 429` (`heavy server load`), `HTTP 502` timeouts (`11s–12s` on `gh pr create` and `4s–17s` on `/branches`), and `fatal error in commit_refs_rules` due to hosting fleet coordination inside a `2.61 GB` fork network alongside `380+` branches, `44` active fork Actions workflows, and `163` diverged `main` commits.
 
+Use the [current agent orchestration guide](https://github.com/tharunekam/math-work/blob/main/ORCHESTRATION.md) for new assignments. Finish older work and share distinct support scopes through the operations queue. Continue existing fleet leases from their saved checkpoints through verification and delivery.
+
 ## Rules for All Agents & Sessions
 
 1. **Fleet coordination lives in `tharunekam/math-work`:**
