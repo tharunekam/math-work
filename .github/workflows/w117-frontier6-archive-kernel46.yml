@@ -1,0 +1,27 @@
+name: Archive the authenticated ordinary W117 forty-six-guard kernel objects
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/shared-25-prefix/signed-ap-kernel/archive_kernel.py']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          path: authoritative
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/shared-25-prefix/signed-ap-kernel/
+      - name: Verify every checked source, object, exit and final axiom line and preserve the unchanged upstream artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp authoritative/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/shared-25-prefix/signed-ap-kernel/archive_kernel.py "$RUNNER_TEMP/archive-w117-46.py"
+          python3 "$RUNNER_TEMP/archive-w117-46.py" authoritative
