@@ -1,6 +1,6 @@
 # Large common first- and third-moment fibers in a prescribed progression
 
-Problem Erdos41.erdos_41, worker w48. This is a restricted obstruction to a polynomially regular positive-liminf cubic enumeration. The enumeration in the unrestricted statement need not have this regularity.
+Problem Erdos41.erdos_41, worker w48. The earlier [CubicApproximation.md](CubicApproximation.md) already derived a maximum error of order (log N)^(1/3) on a fixed multiplicative window by an elliptic-curve argument. Here every prescribed window (θN,N] is allowed, the number of exceptional indices is quantified, and a category corollary extends to real quadratic/leading ratios. The unrestricted enumeration need not have this polynomial regularity. The impossibility of globally convergent normalized cubics for infinite B₃ enumerations is already formally proved in [upstream R2.H1, PR 20770](https://github.com/lefttosolve2/open-math-agents/pull/20770). The finite-window results below also apply on a single interval of a globally irregular sequence.
 
 ## Localized theorem
 
