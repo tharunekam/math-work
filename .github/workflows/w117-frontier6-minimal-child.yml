@@ -1,0 +1,84 @@
+name: Kernel-link the 17-guard historical frontier 6 child and export reusable proof objects
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-minimal-child.yml','research/math-fleet/audits/20261205-w117-frontier6/guards/Frontier6ReducedChild.lean']
+permissions:
+  contents: read
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/audits/20261205-w117-frontier6
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Recover the exact two accepted source archives and 42 expected object hashes
+        run: |
+          set -euo pipefail
+          p=evidence/research/math-fleet/audits/20261205-w117-frontier6
+          python3 "$p/guards/link_inputs.py" "$p" formal receipts | tee link-inputs.log
+          mv link-inputs.log receipts/
+          git -C evidence rev-parse HEAD > receipts/source-commit.txt
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Construct stronger closed theorem and check all predecessor object identities
+        run: |
+          set -euo pipefail
+          cd formal
+          cp ../lean-version.txt ../receipts/
+          git rev-parse HEAD > ../receipts/formal-base.txt
+          git -C .lake/packages/mathlib rev-parse HEAD > ../receipts/mathlib-base.txt
+          test "$(cat ../receipts/mathlib-base.txt)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          sha256sum -c ../receipts/source-manifest.sha256 > ../receipts/source-readback.txt
+          export LEAN_PATH="$(pwd):$(lake env printenv LEAN_PATH)"
+          function build_module () {
+            local m="$1"
+            echo "lean -j1 -o $m.olean $m.lean" > "../receipts/$m.command"
+            /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/$m.time" lean -j1 -o "$m.olean" "$m.lean" > "../receipts/$m.log" 2>&1
+          }
+          export -f build_module
+          for m in KernelBridge ResidualCases SparseCore F6UnitCore F6Case Frontier6Generalization; do build_module "$m"; done
+          reps=1
+          if awk '/^MemAvailable:/ {exit !($2 >= 11534336)}' /proc/meminfo; then reps=2; fi
+          printf '%s\n' "$reps" > ../receipts/group-concurrency.txt
+          seq -w 0 34 | sed 's/^/F6Group/' | xargs -n1 -P "$reps" bash -c 'build_module "$1"' bash
+          build_module F6Closed
+          build_module Frontier6ReducedChild
+          sha256sum -c ../receipts/expected-oleans.sha256 > ../receipts/exact-previous-object-matches.txt
+          grep -F 'historical6_rTTTTT_excluded_from_seventeen' ../receipts/Frontier6ReducedChild.log
+          if grep -E 'sorryAx|declaration uses .sorry.|warning:|error:' ../receipts/*.log; then exit 1; fi
+          while read -r mod; do sha256sum "$mod.olean"; done < ../receipts/modules.txt > ../receipts/oleans.sha256
+          while read -r mod; do
+            printf '%s\n' "$mod.lean" "$mod.olean"
+            for ext in .olean.private .olean.server .ilean; do
+              if test -f "$mod$ext"; then printf '%s\n' "$mod$ext"; fi
+            done
+          done < ../receipts/modules.txt | sort -u > ../receipts/bundle-manifest.txt
+          tar -czf ../receipts/exact-kernel-sources-and-objects.tar.gz -T ../receipts/bundle-manifest.txt
+          sha256sum ../receipts/exact-kernel-sources-and-objects.tar.gz > ../receipts/bundle.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-frontier6-minimal-child-sources-and-kernel-objects
+          path: receipts
