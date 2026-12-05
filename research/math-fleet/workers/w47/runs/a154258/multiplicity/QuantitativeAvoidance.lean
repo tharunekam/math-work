@@ -8,6 +8,10 @@ import Init.RCases
 @[expose] public section
 namespace A154258.Multiplicity.Core
 
+private theorem four_mul_pow (e : Nat) : 4*2^e = 2^(e+2) := by
+  rw [Nat.pow_add]
+  exact Nat.mul_comm 4 (2^e)
+
 /-- The large fiber has logarithmic size even after an arbitrary finite
 exclusion. All three coordinates in every representation can be made large. -/
 theorem quantitative_avoidance (f : Nat → Nat) (hf : FibonacciLaws f)
@@ -39,7 +43,7 @@ theorem quantitative_avoidance (f : Nat → Nat) (hf : FibonacciLaws f)
     calc
       n ≤ 3*2^m := hup
       _ < 4*2^m := Nat.mul_lt_mul_of_pos_right (by decide) (Nat.pow_pos (by decide))
-      _ = 2^(m+2) := (Nat.mul_comm (2^2) (2^m)).trans (Nat.pow_add 2 m 2).symm
+      _ = 2^(m+2) := four_mul_pow m
       _ ≤ 2^(3700*ys.length) := Nat.pow_le_pow_right (by decide) hm
   refine ⟨n,by omega,by omega,ys,by omega,(Nat.log2_lt (by omega)).mpr hlog,huy,?_⟩
   intro w hw
