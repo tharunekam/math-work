@@ -230,8 +230,8 @@ theorem trace_square : Algebra.trace ℚ K (reciprocal^2)= -20 := by
     linear_combination t*(t*(t^3-6*t-4)+3)*relation
   rw [Algebra.trace_eq_matrix_trace basis,Matrix.trace,Fin.sum_univ_four]
   simp only [Matrix.diag_apply,Algebra.leftMulMatrix_eq_repr_mul,c0,c1,c2,c3]
-  norm_num [Module.Basis.repr_self,Finsupp.single_apply]
-  norm_num [show (2:Fin 4)≠0 by decide,show (3:Fin 4)≠0 by decide,
+  norm_num [Module.Basis.repr_self,Finsupp.single_apply,
+    show (2:Fin 4)≠0 by decide,show (3:Fin 4)≠0 by decide,
     show (3:Fin 4)≠1 by decide,show (0:Fin 4)≠2 by decide,show (1:Fin 4)≠3 by decide]
 
 theorem unit_rank_le_two : NumberField.Units.rank K≤2 := by
@@ -479,8 +479,8 @@ private theorem relation_zero {D : ℤ} {u v w : Orderˣ} (nz : D≠0) (even : 2
     (hu : Direction D u (delta^3)) (hv : Direction D v (delta^2)) (hw : Direction D w delta)
     (a b c : ℤ) (rel : signed u v w a b c) : a=0 ∧ b=0 ∧ c=0 := by
   generalize hs : a.natAbs+b.natAbs+c.natAbs=s
-  induction s using Nat.strong_induction_on generalizing a b c with
-  | h s ih =>
+  induction s using Nat.strong_induction_on generalizing a b c
+  · rename_i s ih
     by_cases zero : a=0 ∧ b=0 ∧ c=0
     · exact zero
     have near := ((hu.1.zpow even hu.2 a).mul even (hv.1.zpow even hv.2 b)).mul even
@@ -839,9 +839,7 @@ private theorem discr_basis : Algebra.discr ℚ basis= -972 := by
     rw [Algebra.traceMatrix_apply,Algebra.traceForm_apply,basis_pow,basis_pow,←pow_add]
     fin_cases i <;> fin_cases j <;> norm_num [t0,t1,t2,t3,t4]
   rw [Algebra.discr_def,mat,Matrix.det_fin_three]
-  norm_num
-  change (3:ℚ)*18*18=972
-  norm_num
+  norm_num <;> decide
 
 theorem discriminant : NumberField.discr K= -972 := by
   apply Rat.intCast_inj.mp
@@ -968,7 +966,9 @@ private theorem five {P : Ideal O} [P.IsMaximal] (h : (5:O)∈P) (norm : P.absNo
   simpa [E,z,f,sub_eq_add_neg,add_comm] using sub_eq_zero.mpr z1
 
 instance principal : IsPrincipalIdealRing O := by
-  apply RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
+  first
+  | apply NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
+  | apply RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
   intro I hp bound
   let P:= (I:Ideal O)
   have small : P.absNorm≤8 := (Nat.le_floor bound).trans minkowski
@@ -1048,7 +1048,7 @@ theorem unit_classes (x : Oˣ) :
   obtain ⟨g,gen⟩:=generator
   obtain ⟨l,he⟩:=gen epsilon
   have odd : Odd l := by
-    by_contra! h
+    by_contra h
     obtain ⟨k,hk⟩:=(Int.not_odd_iff_even.mp h).two_dvd
     rw [hk,twice] at he
     obtain ⟨p,q⟩:=epsilon_nonsquare (↑(g^k):O)
