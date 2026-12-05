@@ -520,8 +520,11 @@ def verified_fork_current(math_work, oma, entry, upstream, state, state_dir=None
         raise Unavailable("invalid native batch priority evidence") from error
     # A first native fetch can take minutes. Recheck custody, fork, upstream inputs,
     # and the signed/PR priority indices before allowing the already-checked batch.
-    return (paths.isdisjoint(competing)
-            and verified_fork_inputs_current(math_work, oma, entry, fetch_upstream(oma, allow_tree_snapshot)))
+    if not paths.isdisjoint(competing):
+        return False
+    fresh = fetch_upstream(oma, allow_tree_snapshot)
+    return (fresh.get("canonical", fresh["head"]) == upstream.get("canonical", upstream["head"])
+            and verified_fork_inputs_current(math_work, oma, entry, fresh))
 
 
 def record_status(batch, upstream_files, pr):

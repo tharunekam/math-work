@@ -172,6 +172,22 @@ class VerifiedForkTests(TestCase):
         native.assert_called_once_with("fork", self.upstream["head"], "state", state)
         fresh.assert_called_once_with("fork", False)
 
+    def test_native_priority_requires_the_same_canonical_revision_after_the_scan(self):
+        entry = self.enroll()
+        self.patch("verified_fork_inputs_current", return_value=True)
+        self.patch("competing_batch_paths", side_effect=publisher.Unavailable("GraphQL offline"))
+        self.patch("verified_git_batch_paths", return_value=set())
+        refreshed = self.patch("fetch_upstream")
+        old, new = "a" * 40, "b" * 40
+        for initial, final, expected in [
+                ({"head": old}, {"head": new}, False),
+                ({"head": old, "canonical": old}, {"head": old, "canonical": new}, False),
+                ({"head": old, "canonical": new}, {"head": new}, True)]:
+            with self.subTest(initial=initial, final=final):
+                refreshed.return_value = final
+                self.assertEqual(publisher.verified_fork_current(
+                    "math-work", "fork", entry, initial, {}, "state", True), expected)
+
     def test_unreadable_native_inventory_keeps_the_release_held(self):
         entry = self.enroll()
         self.patch("verified_fork_inputs_current", return_value=True)
