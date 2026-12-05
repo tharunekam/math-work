@@ -10,7 +10,7 @@ abbrev Vertex (t p : Nat) := Fin t × Fin p
 def Block {t p : Nat} (u a : Vertex t p) : Prop :=
   (p : Int) ∣ (u.2.val : Int) + a.2.val - (u.1.val : Int)*a.1.val
 
-private theorem symmetric {t p : Nat} {u a : Vertex t p} (h : Block u a) : Block a u := by
+theorem symmetric {t p : Nat} {u a : Vertex t p} (h : Block u a) : Block a u := by
   change (p : Int) ∣ _ at h ⊢
   rw [Int.add_comm (a.2.val : Int),Int.mul_comm (a.1.val : Int)]
   exact h
@@ -21,7 +21,7 @@ private theorem same_label {p x y : Nat} (hx : x<p) (hy : y<p)
   rw [Int.emod_eq_of_lt (by omega) (by omega), Int.emod_eq_of_lt (by omega) (by omega)] at same
   omega
 
-private theorem one_in_class {t p : Nat} {u v a : Vertex t p} (same : u.1=v.1)
+theorem one_in_class {t p : Nat} {u v a : Vertex t p} (same : u.1=v.1)
     (ua : Block u a) (va : Block v a) : u=v := by
   obtain ⟨m,hm⟩ := ua
   obtain ⟨n,hn⟩ := va
@@ -70,7 +70,7 @@ private theorem residue_val {p : Nat} (pos : 0<p) (z : Int) :
 def neighbor {t p : Nat} (pos : 0<p) (u : Vertex t p) (j : Fin t) : Vertex t p :=
   (j,residue pos ((u.1.val : Int)*j.val-u.2.val))
 
-private theorem neighbor_block {t p : Nat} (pos : 0<p) (u : Vertex t p) (j : Fin t) :
+theorem neighbor_block {t p : Nat} (pos : 0<p) (u : Vertex t p) (j : Fin t) :
     Block u (neighbor pos u j) := by
   unfold Block neighbor
   dsimp only

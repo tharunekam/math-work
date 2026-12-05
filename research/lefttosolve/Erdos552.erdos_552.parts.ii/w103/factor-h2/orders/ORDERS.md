@@ -1,32 +1,30 @@
 # Orders of regular quadrilateral-free graphs
 
-For every natural degree $k$ and every even $n$ with
-$4(2k^3+k^2)+2 \le n$, there is a simple $k$-regular graph on
-`Fin n` in which distinct vertices have at most one common neighbor.
-`CubicEvenOrders.possible` proves this without any hypothesis on prime gaps or
-finite fields. The order threshold here is an upper bound.
+The theorem `Ramsey552.PrimePartial.possible` constructs a simple, four-cycle-free,
+$k$-regular graph on exactly $n$ vertices whenever $p$ is an odd prime, $k$ is
+even, $k\ge2$, and $(k+1)p\le n\le p^2$. It allows any remainder on division
+of $n$ by $p$. Its conclusion gives an explicit vertex type `Fin n` and a
+bijection from `Fin k` to each vertex's neighbors.
 
-The marks $a_i=2k^2 i+i^2$ form a Sidon ruler for $0 \le i < k$.
-Two equal mark sums have the same high and low digits because each sum of low
-digits is less than the base. Two integers with a prescribed sum and sum of
-squares are determined up to interchange. For $m=n/2$, join $x$ on the
-left to $y$ on the right whenever $y-x \equiv a_i \pmod m$. The kernel proofs
-give a bijection with all $k$ neighbors on each side. Two common neighbors
-would give two equal sums of marks, which the Sidon property resolves by
-identifying two vertices. The bound on $m$ makes the integer sums unique
-even after reduction.
+- [Finite construction and proof](PRIME_PARTIAL.md)
+- [Exact Lean theorem](PrimePartial.lean)
+- [Bounded primality check and consequences](TruncatedOrders.lean)
+- [Independent finite examples](prime-partial-examples.json)
+- [Relation to the regular Turán question and Erdős 552(ii)](REGULAR_TURAN.md)
 
-`QuadraticTail` also proves the following conditional refinement. A ruler
-of length at most $2pk$, with $p<2k$, suffices for every even order
-$n \ge 16k^2$. An additional odd regular graph of order $a$ suffices
-for all orders $n \ge 16k^2+a$ by taking a disjoint union. In particular
-an odd anchor of order $(k+1)(q-1)$ for $q \le 2k$ gives all orders
-$n \ge 18k^2+2k$. The unconditional construction above has no dependency
-on either input to this refinement.
+The proof arranges $t=\lfloor n/p\rfloor$ full classes and selects the remaining
+fiber labels in a final class. It deletes a matching across pairs of inverse
+class labels, then joins the freed vertices to the selected new vertices.
+The involution on the partial class makes the neighbor counts exact for either
+parity of $n$. The resulting graph is a subgraph of the affine prime-field graph.
 
-The executable examples build the prime ruler and characteristic-two line
-construction at seven even degrees, and check both parities. Every symmetry
-test, diagonal test, neighbor count and two-step endpoint uniqueness test runs
-against explicit adjacency lists. The local Lean receipt records five modules
-and their axiom audits. The examples and the order bounds leave the open
-linear-width obstruction near $k^2$ unresolved.
+Bertrand's theorem places a suitable prime above $\lfloor\sqrt n\rfloor$
+at every order $n\ge 4(k+1)^2$. A prime in the integer interval from
+$k+c+3$ to $k+2c+1$ certifies every order in the Erdős square band for
+that degree. The earlier Sidon-ruler development gives an unconditional
+elementary construction at all even orders $n\ge4(2k^3+k^2)+2$.
+
+The pure Lean sources include the finite construction and the implications
+from standard number-theoretic statements. Their receipts contain the observed
+axiom outputs. The companion Mathlib modules connect these statements to
+Mathlib prime numbers, ordinary graph degrees and four-cycle containment.

@@ -32,7 +32,7 @@ private theorem opposite {k t : Nat} (even : k%2=0) (room : k<t) (i : Fin k) :
 
 def ClassAdj {k t : Nat} (x y : Fin t) : Prop := ∃ i : Fin k, Shift x y (offset t i)
 
-private theorem symmetric {k t : Nat} (even : k%2=0) (room : k<t) {x y : Fin t}
+theorem symmetric {k t : Nat} (even : k%2=0) (room : k<t) {x y : Fin t}
     (edge : ClassAdj (k:=k) x y) : ClassAdj (k:=k) y x := by
   obtain ⟨i,shift⟩ := edge
   refine ⟨reverseIndex i,?_⟩
@@ -41,10 +41,10 @@ private theorem symmetric {k t : Nat} (even : k%2=0) (room : k<t) {x y : Fin t}
   · exact Or.inr (by omega)
   · exact Or.inl (by omega)
 
-private theorem irreflexive {k t : Nat} (room : k<t) (x : Fin t) : ¬ ClassAdj (k:=k) x x := by
+theorem irreflexive {k t : Nat} (room : k<t) (x : Fin t) : ¬ ClassAdj (k:=k) x x := by
   rintro ⟨i,h|h⟩ <;> have := offset_bounds room i <;> omega
 
-private theorem class_degree {k t : Nat} (room : k<t) (x : Fin t) :
+theorem class_degree {k t : Nat} (room : k<t) (x : Fin t) :
     ∃ f : Fin k→Fin t, (∀ i j, f i=f j → i=j) ∧ ∀ y, ClassAdj (k:=k) x y ↔ ∃ i, f i=y := by
   let f := fun i : Fin k => forward x (offset t i) (offset_bounds room i).2
   have coords (i : Fin k) : Shift x (f i) (offset t i) := shift_forward _ _ _
