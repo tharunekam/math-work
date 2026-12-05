@@ -85,7 +85,7 @@ theorem common_core_of_small {m p : ℕ} {M : Family m} {T : Face m}
       exact (Finset.ne_of_mem_erase hx) (Finset.mem_singleton.mp xm)
     have tr : s.erase w∈traces M p T w := Finset.mem_filter.mpr
       ⟨Finset.mem_powersetCard.mpr ⟨rt,by rw [Finset.card_erase_of_mem ws,degrees s hs]⟩,
-        Finset.insert_erase ws ▸ hs⟩
+        by simpa only [Finset.insert_erase ws] using hs⟩
     exact (traceCore w (Finset.mem_compl.mpr wt) _ tr).trans (Finset.erase_subset _ _)
   · have cap := fewOutside s hs
     have nz := Finset.card_pos.mpr nonzero
@@ -93,7 +93,8 @@ theorem common_core_of_small {m p : ℕ} {M : Family m} {T : Face m}
     have se : s∈M.filter (fun e => (e \ T).card=2) := Finset.mem_filter.mpr ⟨hs,twoOut⟩
     have listed : s \ T∈pairs M T := Finset.mem_image.mpr ⟨s,se,rfl⟩
     rw [allPairs] at listed
-    obtain ⟨v,hv,w,hw,diff,foot⟩ := (Finset.mem_filter.mp listed).2
+    simp only [W112.TraceBudget.unlike,Finset.mem_filter] at listed
+    obtain ⟨v,hv,w,hw,diff,foot⟩ := listed.2
     have vw : v≠w := fun eq => diff (eq ▸ rfl)
     have asym (i j : Fin m) (hi : i∈Tᶜ) (hj : j∈Tᶜ) (ne : traces M p T i≠traces M p T j) :
         ∃ r∈traces M p T i,r∉traces M p T j := by

@@ -74,7 +74,7 @@ theorem vertices_le_members {m p : ℕ} {M : Family m} (stop : Stopping M)
     _ = ∑ u : Fin m,∑ t∈M,if u∉t then 1 else 0 :=
       Finset.sum_congr rfl (fun u _ => rows u)
     _ = ∑ t∈M,∑ u : Fin m,if u∉t then 1 else 0 := Finset.sum_comm
-    _ = ∑ _t∈M,m-p := Finset.sum_congr rfl (fun t ht => by
+    _ = ∑ _t∈M,(m-p) := Finset.sum_congr rfl (fun t ht => by
       rw [cols,Finset.card_compl,Fintype.card_fin,degrees t ht])
     _ = _ := by simp
   rw [balance] at budget
