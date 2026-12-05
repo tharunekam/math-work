@@ -1,0 +1,10 @@
+/-- Recover an omitted list of signed literals from its stored antecedents.
+The RUP kernel checks the resulting clause against the original ordered proof. -/
+def db (i : Nat) :=
+  if i < 6189 then baseList i else
+  let k := i - 6189
+  if learnedRead k = 0 then
+    let xs := (reasonList k).flatMap litList
+    let mask := xs.foldl W93Rup.mark 0
+    (xs.filter (fun l => !(mask.testBit (opp l)))).eraseDups
+  else learnedList k

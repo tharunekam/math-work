@@ -1,0 +1,7 @@
+def learnedDecode (p q : Nat) : Nat → Nat → List Nat
+  | 0, _ => []
+  | n+1, x => if x ≤ 1 then [] else
+    if x % 2 = 0 then ((p >>> (11 * ((x >>> 1) % 32))) % 2048) :: learnedDecode p q n (x >>> 6)
+    else if x % 4 = 1 then ((q >>> (11 * ((x >>> 2) % 64))) % 2048) :: learnedDecode p q n (x >>> 8)
+    else ((x >>> 2) % 2048) :: learnedDecode p q n (x >>> 13)
+def learnedList (i : Nat) := learnedDecode (learnedA.getD (i / 256) 0) (learnedB.getD (i / 256) 0) 24 (learnedRead i)
