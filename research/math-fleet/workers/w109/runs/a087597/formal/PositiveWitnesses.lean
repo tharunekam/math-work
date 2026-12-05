@@ -1,0 +1,82 @@
+import OMAStatements.S_oeis_a087597
+
+namespace A087597.W109
+
+open OMA.S_oeis_a087597
+
+/-- A triangular input index and its output index certify membership. -/
+theorem witnessed (m n j : ℕ) (hin : m = n * (n + 1) / 2)
+    (hout : a040115 m = j * (j + 1) / 2) : m ∈ a087597Set :=
+  ⟨⟨n, hin⟩, ⟨j, hout⟩⟩
+
+
+theorem witness_101 : 23352912851794471 ∈ a087597Set := by
+  apply witnessed 23352912851794471 216115306 45250008 <;> decide
+
+theorem witness_102 : 33311587950056496 ∈ a087597Set := by
+  apply witnessed 33311587950056496 258114656 6392377 <;> decide
+
+theorem witness_103 : 37768915853935311 ∈ a087597Set := by
+  apply witnessed 37768915853935311 274841466 89578840 <;> decide
+
+theorem witness_104 : 43083063205876128 ∈ a087597Set := by
+  apply witnessed 43083063205876128 293540672 52637688 <;> decide
+
+theorem witness_105 : 44273239028799003 ∈ a087597Set := by
+  apply witnessed 44273239028799003 297567602 22544042 <;> decide
+
+theorem witness_106 : 46166934623828941 ∈ a087597Set := by
+  apply witnessed 46166934623828941 303864886 71419342 <;> decide
+
+theorem witness_107 : 50520379029779505 ∈ a087597Set := by
+  apply witnessed 50520379029779505 317869089 105188810 <;> decide
+
+theorem witness_108 : 56229616244144071 ∈ a087597Set := by
+  apply witnessed 56229616244144071 335349418 53053848 <;> decide
+
+theorem witness_109 : 68042357570367271 ∈ a087597Set := by
+  apply witnessed 68042357570367271 368896618 75393928 <;> decide
+
+theorem witness_110 : 75570244117268005 ∈ a087597Set := by
+  apply witnessed 75570244117268005 388767910 63674489 <;> decide
+
+theorem witness_111 : 87216288951573216 ∈ a087597Set := by
+  apply witnessed 87216288951573216 417651263 55053794 <;> decide
+
+theorem witness_112 : 88404078523635010 ∈ a087597Set := by
+  apply witnessed 88404078523635010 420485620 29815141 <;> decide
+
+theorem witness_113 : 89253915287999385 ∈ a087597Set := by
+  apply witnessed 89253915287999385 422501870 58867382 <;> decide
+
+theorem witness_114 : 127955437456464996 ∈ a087597Set := by
+  apply witnessed 127955437456464996 505876343 174585877 <;> decide
+
+theorem witness_115 : 398265349411202455 ∈ a087597Set := by
+  apply witnessed 398265349411202455 892485685 351115979 <;> decide
+
+theorem witness_116 : 442338024652128528 ∈ a087597Set := by
+  apply witnessed 442338024652128528 940572192 64897183 <;> decide
+
+theorem witness_117 : 724837471209574003 ∈ a087597Set := by
+  apply witnessed 724837471209574003 1204024477 323896082 <;> decide
+
+theorem witness_118 : 772722645039440901 ∈ a087597Set := by
+  apply witnessed 772722645039440901 1243159398 105360538 <;> decide
+
+theorem witness_119 : 865474782199906830 ∈ a087597Set := by
+  apply witnessed 865474782199906830 1315655564 205588502 <;> decide
+
+theorem witness_120 : 1070124037258522456 ∈ a087597Set := by
+  apply witnessed 1070124037258522456 1462958671 595167933 <;> decide
+
+theorem witness_121 : 2294942163229174278 ∈ a087597Set := by
+  apply witnessed 2294942163229174278 2142401532 388721373 <;> decide
+
+theorem witness_122 : 7193971390823652471 ∈ a087597Set := by
+  apply witnessed 7193971390823652471 3793144181 1171858583 <;> decide
+
+theorem witness_123 : 7777776640971231450 ∈ a087597Set := by
+  apply witnessed 7777776640971231450 3944052900 1431730 <;> decide
+
+end A087597.W109
