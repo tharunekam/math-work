@@ -27,6 +27,7 @@ jobs:
           /research/math-fleet/workers/w113/transport/Transport.lean
           /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
           /research/math-fleet/workers/w113/transport/convex/
+          /research/math-fleet/workers/w113/checks/original-ball-strict/47548175801/
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
         path: evidence
@@ -41,7 +42,9 @@ jobs:
     - name: Check source-bound modules and registered sparse-half theorem
       env:
         GH_TOKEN: ${{ github.token }}
-      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/check_original_ball.py
+      run: |
+        python3 -S -m py_compile control/research/math-fleet/workers/w113/notes/vega-uniform/check_original_ball.py
+        python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/check_original_ball.py
     - if: always()
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:

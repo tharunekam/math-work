@@ -1,5 +1,7 @@
-"""Compile the continuous C00 subcase and bind it to the authenticated original OMA graph."""
+"""Verify the closed radius-2/25 ball on the original Vega graph and retain its native evidence."""
 import importlib.util
+import hashlib
+import zipfile
 import json
 import os
 import re
@@ -43,9 +45,86 @@ def complete_cache(env):
     assert actual==MATHLIB
     subprocess.run(['lake','exe','cache','get',*missing],cwd=target,check=True)
     extra=subprocess.check_output(['lake','env','printenv','LEAN_PATH'],cwd=target,text=True).strip()
-    resolved=[str((target/p).resolve()) for p in extra.split(':') if p]
-    env['LEAN_PATH']=env['LEAN_PATH']+':'+':'.join(resolved)
+    for piece in extra.split(':'):
+        if not piece: continue
+        space=(target/piece).resolve()
+        if not space.is_dir(): continue
+        for namespace in space.iterdir():
+            if not namespace.is_dir(): continue
+            first=next((r/namespace.name for r in roots if (r/namespace.name).is_dir()),None)
+            if first is None: continue
+            for obj in namespace.rglob('*'):
+                if obj.is_file():
+                    dest=first/obj.relative_to(namespace)
+                    if not dest.exists():
+                        dest.parent.mkdir(parents=True,exist_ok=True)
+                        dest.symlink_to(obj)
+        env['LEAN_PATH']+=':'+str(space)
     return missing
+
+
+
+def read_partial(it,f,proof,entries,received):
+    """Only restore complete module objects bound to their original source, command and axiom report."""
+    run=it.api('/actions/runs/'+str(proof['run']))
+    assert (run['head_branch'],run['head_sha'],run['status'],run['conclusion'],run['path'])==(
+        'research/math-fleet/w113',proof['head'],'completed',proof['conclusion'],proof['workflow'])
+    art=it.api('/actions/artifacts/'+str(proof['artifact']))
+    assert art['workflow_run']['id']==run['id'] and art['workflow_run']['head_sha']==proof['head']
+    assert (art['size_in_bytes'],art['digest'],art['name'])==(
+        proof['bytes'],'sha256:'+proof['sha256'],proof['name'])
+    retained=proof.get('registered')
+    if retained:
+        packet=SOURCE/retained['archive']
+        receipt=SOURCE/retained['receipt']
+        assert packet.is_file() and receipt.is_file() and f.sha(receipt)==retained['receipt_sha256']
+        def git_blob(path):
+            result=subprocess.check_output(['git','hash-object',str(path)],cwd=ROOT/'control',text=True)
+            return result.strip()
+        assert git_blob(packet)==retained['archive_blob'] and git_blob(receipt)==retained['receipt_blob']
+        registration=json.loads(receipt.read_bytes())
+        bound=registration['source']
+        assert (bound['run'],bound['head'],bound['artifact'],bound['sha256'])==(
+            run['id'],run['head_sha'],art['id'],proof['sha256'])
+        assert registration['native_status']=='partial'
+    else:
+        assert not art['expired']
+        packet=OUT/(str(run['id'])+'-original.zip')
+        it.get_zip(art,packet)
+    assert packet.stat().st_size==proof['bytes'] and f.sha(packet)==proof['sha256']
+    with zipfile.ZipFile(packet) as z:
+        assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+        if proof.get('diagnostics'):
+            failure=json.loads(z.read('diagnostics.json'))
+            (OUT/(str(run['id'])+'-diagnostics.json')).write_bytes(z.read('diagnostics.json'))
+            assert sorted(failure)==sorted(proof['diagnostics'])
+        for n in proof['reuse']:
+            row=entries[n]
+            data=[z.read(n+suffix) for suffix in ('.lean','.olean','.log','.json')]
+            source,obj,log,meta=data
+            expected=json.loads(meta)
+            if retained:
+                assert expected==registration['accepted'][n]
+            assert source==(SOURCE/row['source']).read_bytes()
+            assert hashlib.sha256(source).hexdigest()==expected['source_sha256']==row['sha256']
+            assert hashlib.sha256(obj).hexdigest()==expected['olean_sha256']
+            assert hashlib.sha256(log).hexdigest()==expected['stdout_sha256']
+            assert expected['exit']==0 and expected['command']==[
+                'lean','-j1','-DautoImplicit=false','-o',n+'.olean',n+'.lean']
+            text=log.decode()
+            assert set(expected['axioms'])==set(row['theorems']) and 'sorryAx' not in text
+            for t in row['theorems']:
+                match=re.search(re.escape(t)+r"'? (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",text,re.S)
+                assert match, t
+                axs=sorted(a.strip() for a in (match[1] or '').split(',') if a.strip())
+                assert axs==sorted(expected['axioms'][t]) and set(axs)<={'propext','Quot.sound','Classical.choice'}
+            if n in received:
+                assert expected==received[n]
+                continue
+            for d,suffix in zip(data,('.lean','.olean','.log','.json')):
+                (OUT/(n+suffix)).write_bytes(d)
+                if suffix in ('.lean','.olean'):(FORMAL/(n+suffix)).write_bytes(d)
+            received[n]=expected
 
 
 def main():
@@ -64,9 +143,14 @@ def main():
     assert f.sha(FORMAL/'H1Bridge.lean')=='779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3'
     extra=complete_cache(env)
     results = {}
+    entries={r['module']:r for r in req['modules']}
+    for proof in req['native_inputs']:
+        read_partial(it,f,proof,entries,results)
+    f.record('reused-inputs.json',{'inputs':req['native_inputs'],'modules':sorted(results)})
     failures = {}
     for entry in req['modules']:
         name = entry['module']
+        if name in results:continue
         source = SOURCE / entry['source']
         imports = re.findall(r'^import\s+(\S+)\s*$', source.read_text(), re.M)
         failed_imports = [dep for dep in imports if dep in failures]
@@ -79,6 +163,10 @@ def main():
                 shutil.copyfile(FORMAL / (name + '.olean'), OUT / (name + '.olean'))
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
                 failures[name] = {'error': str(error)}
+                print('DIRECT_NATIVE_DIAGNOSTIC',name,str(error),flush=True)
+                log=OUT/(name+'.log')
+                if log.exists():
+                    print(log.read_text(),flush=True)
         f.record('modules.json', results)
         if failures:
             f.record('diagnostics.json', failures)
