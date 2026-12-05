@@ -1,6 +1,6 @@
 module
 prelude
-public import GlobalCubicCertificate
+public import GlobalRankUpper
 public import GlobalRank9Tree
 
 @[expose] public section
@@ -9,11 +9,10 @@ set_option maxRecDepth 65536
 set_option maxHeartbeats 1200000000
 set_option exponentiation.threshold 65536
 
-def row : List Nat := [0,2,8,21,45,54,122,194,278]
+abbrev row : List Nat := GlobalRankUpper.row9
 
-theorem attained : GlobalCubicCertificate.Attains row 9 278 729 8 := by
-  exact ⟨by decide,by decide,SortedTripleMask.b3_of_pass row (by decide +kernel),
-    by decide,by decide,by decide⟩
+theorem attained : GlobalCubicCertificate.Attains row 9 278 729 8 :=
+  GlobalRankUpper.attained9
 
 theorem refuted : FrontierCachedSearch.run 277 (fun i => (278*i^3-1)/729) 8 1 [0]=true := by
   exact GlobalRank9Certificate.part_0
