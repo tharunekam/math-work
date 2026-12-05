@@ -1,0 +1,47 @@
+{
+  "source_sha256": "6b0fab7bdc91841539cc22f3f4564be4a537b9fb66824adea6ab962a23373bc7",
+  "source_bytes": 384714,
+  "original_artifact": 15911138037,
+  "original_run": 47470385112,
+  "run": "47470724815",
+  "head": "c88c007702de75a2c91246c47efbb640b9e8815e",
+  "records": {
+    "scoped_seed": {
+      "command": [
+        "-j1",
+        "-o",
+        "DisjointInitial.olean",
+        "DisjointInitial.lean"
+      ],
+      "exit": 0,
+      "stdout": "'W40DisjointInitial.good' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.261
+    },
+    "three_actual_steps": {
+      "command": [
+        "-j1",
+        "-s",
+        "131072",
+        "-o",
+        "Combined.olean",
+        "Combined.lean"
+      ],
+      "exit": 0,
+      "stdout": "'W40WaveTape.b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W40WaveTape.result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 18.805
+    },
+    "executable_replay": {
+      "command": [
+        "--run",
+        "CombinedReplay.lean"
+      ],
+      "exit": 0,
+      "stdout": "2080 initial columns, 52664 row visits, 17329 terminal conflicts\n",
+      "stderr": "",
+      "seconds": 4.332
+    }
+  },
+  "official_single_file_verdict": false
+}
