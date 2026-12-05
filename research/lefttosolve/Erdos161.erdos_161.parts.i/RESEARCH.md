@@ -44,8 +44,19 @@ Exhaustion of all pairs of tables in dimensions 1, 2, 3 and 4 gives minimal larg
 
 ### Random choices of the two tables
 
-Random independent entries in the graph-to-triple rule also fail with high probability. Put N = 2ⁿ. For each coordinate pair choose its two table values independently of the other pairs, with each value marginally a fair bit. The two values at the same pair may be correlated. Fix a colour b. Let W(A) be the size produced by always using the split term W(L)+W(R) in the preceding recursion, with W(∅)=1. It is the size of an actual homogeneous set.
+Put N = 2ⁿ. For each coordinate pair choose its two table values independently of the other pairs, with each value marginally a fair bit. The two values at the same pair may be correlated. Fix a colour b. Let W(A) be the size produced by always using the split term W(L)+W(R) in the preceding recursion, with W(∅)=1. It is the size of an actual homogeneous set.
 
 For m=|A|, both |L| and |R| have the binomial distribution with m−1 trials and success probability 1/2. Conditional on either chosen coordinate subset, its internal tables still have their original law. The two recursive sizes need not be independent. Induction and linearity of expectation give E W(A)=m+1. For the second moment use (u+v)²≤2u²+2v². If B is binomial with these parameters, then E[B(B+1)]=(m−1)(m+2)/4. Consequently the bound E[W(A)²]≤1+3m(m+1)/2 holds by induction: its recursive upper bound is 4 E[1+3B(B+1)/2]=1+3m(m+1)/2. The base case is equality.
 
-Paley–Zygmund now gives probability at least 1/6 of a monochromatic set of size at least (m+1)/2 in each m-coordinate subcube. Partition the n coordinates into q disjoint blocks of size ⌊n/q⌋ and ignore any remainder. The within-block tests depend on disjoint table entries, hence the probability that they all fail is at most (5/6)ᑫ. Taking q=⌈log n⌉ shows that with probability tending to one these rules have a homogeneous set of order at least n/log n. This exceeds the square-root scale required to separate the triple endpoint, since n=log₂ N. The estimate leaves carefully chosen deterministic tables open.
+Paley–Zygmund now gives probability at least 1/6 of a monochromatic set of size at least (m+1)/2 in each m-coordinate subcube. Partition the n coordinates into q disjoint blocks of size ⌊n/q⌋ and ignore any remainder. The within-block tests depend on disjoint table entries, hence the probability that they all fail is at most (5/6)ᑫ. Taking q=⌈log n⌉ shows that with probability tending to one these rules have a homogeneous set of order at least n/log n. This exceeds the square-root scale required to separate the triple endpoint, since n=log₂ N. The following deterministic bound also covers exceptional tables.
+
+### A deterministic obstruction for every pair of tables
+
+Set p_b(A)=M_b(A)−1. These quantities are monotone under inclusion, by embedding a smaller cube as a coordinate subcube. For every finite set A of coordinates, |A| ≤ p_0(A)p_1(A). On the empty set both sides vanish. For the inductive step use the largest j in A, and for each b use its two restricted coordinate sets L_b and R_b from the recursion. Induction and monotonicity give
+
+    |L_b| + |R_b| ≤ (p_b(L_b) + p_b(R_b)) p_(1−b)(A)
+                   ≤ (p_b(A) − 1) p_(1−b)(A).
+
+The second inequality is the lower-bound direction of the split recursion. Summing over b counts each coordinate below j twice. Both p_b(A) are at least 1 when A is nonempty, since two vertices are homogeneous in either colour. Thus 2(|A|−1) ≤ 2p_0(A)p_1(A)−p_0(A)−p_1(A) ≤ 2p_0(A)p_1(A)−2, completing the induction.
+
+At least one colour therefore has a homogeneous set of size at least 1+⌈√n⌉ on a cube with n coordinates. Every two-table rule therefore falls short of the separation needed for triples on 2ⁿ vertices. The same product bound for a broader class of two-column colourings was established by Yi Yu. [A Quadratic Forcing Dimension for Ordered Two-Column Colourings](https://doi.org/10.5281/zenodo.24764944)

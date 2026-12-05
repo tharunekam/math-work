@@ -45,6 +45,7 @@ def main():
             ascending = {p: v // 2 for p, v in zip(pairs, entries)}
             descending = {p: v % 2 for p, v in zip(pairs, entries)}
             sizes = [largest(dimension, ascending, descending, b) for b in (0, 1)]
+            assert (sizes[0] - 1) * (sizes[1] - 1) >= dimension
             if dimension <= 3:
                 assert sizes == [brute_force(dimension, ascending, descending, b)
                                  for b in (0, 1)]
