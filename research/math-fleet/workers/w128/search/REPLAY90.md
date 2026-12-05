@@ -13,3 +13,5 @@ python3 merge-cases.py reproduction.tsv cases.tsv --n 90 --upper 40
 ```
 
 The full induction logged 47,051,718,784 search nodes. Both final runs independently enumerated the 42 prefixes, produced 29,527,983,227 nodes and found zero counterexamples. `complete-lengths-1-through-90.tsv` records the induction and `final-90-checked.tsv` records the individual prefix results. Elapsed time is machine-dependent. The checked 40-point example is in `../SharpWitness90Finset.lean`. The exhaustive C++ result is numerical evidence. The formal upper-bound theorem at 90 remains a separate Lean obligation.
+
+For the additional positive-control test, place the witness list at `../lower/cariboni-witnesses.txt` and run `python3 known-paths.py`. Its SHA-256 is `4bcf70847ea9436a68818c2896be1180783031663f525d8b85ade8544a11c254`. The witness compilation is available from [OEIS A003003](https://oeis.org/A003003/a003003_1.txt).
