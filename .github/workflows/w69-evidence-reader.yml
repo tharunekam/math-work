@@ -1,0 +1,64 @@
+name: Read W69 verification evidence and plan scoped checkpoints
+on:
+  push:
+    branches: ['verification/w69-evidence-reader']
+    paths:
+      - '.github/workflows/w69-evidence-reader.yml'
+      - 'verification/w69-evidence/request.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/verification/w69-evidence/request.json'
+      - name: Plan the W69 checkpoint with the repository planner
+        shell: bash
+        run: |
+          set -euo pipefail
+          request=verification/w69-evidence/request.json
+          jq -e '.task=="w69-context-free-sidon-bound-audit" and .track=="cleanup" and .run_id=="w69-context-free-dec05-0754z" and (.op=="heartbeat" or .op=="complete" or .op=="release" or .op=="claim" or .op=="read")' "$request" >/dev/null
+          if test "$(jq -r .op "$request")" = read; then exit 0; fi
+          git init --quiet registry
+          git -C registry remote add origin https://github.com/tharunekam/math-work.git
+          git -C registry fetch --quiet --depth=1 --filter=blob:none origin refs/heads/agent-operations
+          head=$(git -C registry rev-parse FETCH_HEAD)
+          control=research/agent-operations/CONTROL.json
+          blob=$(git -C registry rev-parse "$head:$control")
+          git -C registry show "$head:$control" > control.json
+          git -C registry show "$head:tools/agent_claims.py" > planner.py
+          jq --arg now "$(date -u +%FT%TZ)" 'del(.artifact)|.now=$now' "$request" > action.json
+          python3 planner.py --state control.json --action action.json --head "$head" --blob "$blob" > proposal.json
+          jq -c 'if .changed then .task as $t | .+{planned_entry:((.content|fromjson).tasks[$t])} | del(.content) else . end' proposal.json | sed 's/^/W69_PLAN /'
+      - name: Read the requested checksum-bound Lean verification receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=$(jq -r '.artifact // 0' verification/w69-evidence/request.json)
+          [[ "$id" =~ ^[0-9]+$ ]]
+          if test "$id" = 0; then exit 0; fi
+          gh api "repos/tharunekam/math-work/actions/artifacts/$id" > metadata.json
+          jq -e '(.workflow_run.id==47508116130 or .workflow_run.id==47511110403) and (.expired==false) and (.name|test("^w69-pass-[1-8]-[a-f0-9]{40}$")) and (.digest|test("^sha256:[a-f0-9]{64}$")) and .size_in_bytes<8388608' metadata.json >/dev/null
+          gh api "repos/tharunekam/math-work/actions/artifacts/$id/zip" > receipt.zip
+          printf '%s  receipt.zip\n' "$(jq -r '.digest|ltrimstr("sha256:")' metadata.json)" | sha256sum -c -
+          python3 - <<'PY'
+          import json, zipfile
+          with zipfile.ZipFile("receipt.zip") as z:
+              info = z.getinfo("helper-receipt.json")
+              assert info.file_size < 4194304
+              data = json.loads(z.read(info.filename))
+          meta = json.load(open("metadata.json"))
+          assert data["commit"] == meta["name"].split("-")[-1]
+          files = data.pop("files")
+          print("W69_META", json.dumps(data, ensure_ascii=True))
+          for filename, record in files.items():
+              print("W69_FILE", json.dumps([filename,record], ensure_ascii=True))
+          PY
