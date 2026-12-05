@@ -1,4 +1,6 @@
 import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1
+
+/-! Finite coloring proof for the indicated Erdős 107 reduction hypothesis. -/
 namespace W40Certificate
 def CNF.Clause.eval {α : Type} (v : α → Bool) (c : List (α × Bool)) := c.any fun l => v l.1 == l.2
 end W40Certificate
@@ -397,7 +399,7 @@ theorem clause_sound {h : Coloring} {units : List Unit} {r : Rule}
 
 end W40Rules
 
-/-! Reversing the sixteen indices preserves the packet condition and each of the four outcomes. -/
+/- Reversing the sixteen indices preserves the packet condition and each of the four outcomes. -/
 namespace W40Reflection
 open W40Coloring
 
@@ -447,7 +449,7 @@ theorem outcome_of_mirror {h : Coloring} (o : Outcome (mirror h)) : Outcome h :=
 end W40Reflection
 
 
-/-! A compact Boolean condition certifies that every coloring or its reversal meets a retained leaf. -/
+/- A compact Boolean condition certifies that every coloring or its reversal meets a retained leaf. -/
 namespace W40Reflection
 open W40Coloring
 

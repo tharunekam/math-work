@@ -1,0 +1,98 @@
+name: W40 genuine canonical solution from minimal147 endpoints
+on:
+  push:
+    branches: [research/math-fleet-aux/w40-live-mask-20261205]
+    paths:
+      - .github/workflows/w40-minimal147-canonical.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/canon.py
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+jobs:
+  canonical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [archived, physical]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: lefttosolve2/open-math-agents
+          ref: 08673a086d873c7356819d670227d6bc3c7516d8
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos107.erdos_107*
+            /tools/lint.py
+            /data/catalog.json
+            /data/extra.json
+      - name: Prepare and independently compile original canonical reductions
+        run: |
+          set -euo pipefail
+          installer="evidence/$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lean --version | grep -F '819816b2'
+          lake exe cache get || lake exe cache get
+          lake build FormalConjecturesUtil
+          cd ..
+          export LEAN_PATH=$(cd formal && lake env python3 -c 'import os,pathlib;print(os.pathsep.join(str(pathlib.Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')
+          bin="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+          python3 "evidence/$PACKET/resume-g2/hosted/canonical_prerequisites.py" upstream formal "$bin" canonical
+      - name: Link physical finite cover to the genuine canonical OMA.solution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin:$PATH"
+          dep_paths=$(cd formal && "$HOME/.elan/bin/lake" env python3 -c 'import os,pathlib;print(os.pathsep.join(str(pathlib.Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')
+          export LEAN_PATH="$PWD/canonical:$PWD/formal/.lake/build/lib/lean:$dep_paths"
+          python3 evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/canon.py "${{ matrix.source }}"
+      - name: Archive generated sources, root object and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: minimal147-canonical-${{ matrix.source }}
+          path: report/
+          retention-days: 60
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical
+      - name: Export exact publication bytes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import base64,json,lzma
+          file=next(Path("research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical").glob("*.lean"))
+          raw=file.read_bytes()
+          assert len(raw)==349825 and sha256(raw).hexdigest()=="000e13369ff1656b02bd3ab11c2323ecad2fe12db0994c815451590f4e59bbb5"
+          xz=lzma.compress(raw,preset=6)
+          bits=base64.b64encode(xz).decode()
+          for n,i in enumerate(range(0,len(bits),4096)):
+              print("W40_CORRECTED_XZ_"+str(n).zfill(3)+"="+bits[i:i+4096])
+          print("W40_CORRECTED_SOURCE "+json.dumps(dict(source_sha256=sha256(raw).hexdigest(),source_bytes=len(raw),xz_sha256=sha256(xz).hexdigest(),xz_bytes=len(xz))))
+          PY
