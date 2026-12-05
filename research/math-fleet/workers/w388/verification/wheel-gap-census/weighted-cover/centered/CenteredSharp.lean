@@ -35,7 +35,7 @@ private theorem slot_data {y L j : ℕ} (hy : 2 ≤ y) (hL : y ≤ L) (hj : j �
   rcases hj with hj | hj | hj
   · subst j
     simp only [slot, if_true]
-    refine ⟨by omega, by omega, rfl, ?_⟩
+    refine ⟨by omega, by omega, True.intro, ?_⟩
     intro p _ hp h
     exact not_one hp (by simpa using (Nat.modEq_iff_dvd' (Nat.le_succ L)).mp h)
   · subst j

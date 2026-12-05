@@ -77,8 +77,16 @@ theorem maximal_three_center_iff {a : ℕ → ℕ} {x : ℕ} (hx : 3 ≤ x)
   change 0%3 ≠ a 3%3 at l
   change (Erdos687.Y x+1)%3 ≠ a 3%3 at r
   change (Erdos687.Y x+1)/2 % 3 = a 3%3 ↔ _
+  let c := (Erdos687.Y x + 1) / 2
+  change c % 3 = a 3 % 3 ↔ c % 3 ≠ 0
   have even := maximal_width_is_odd (by omega : 2 ≤ x)
-  omega
+  have twice : Erdos687.Y x + 1 = 2 * c := by dsimp [c]; omega
+  have residues : (Erdos687.Y x + 1) % 3 = (2 * (c % 3)) % 3 := by
+    calc
+      (Erdos687.Y x + 1) % 3 = (2 * c) % 3 := congrArg (fun n : ℕ => n % 3) twice
+      _ = (2 * (c % 3)) % 3 := Nat.mul_mod 2 c 3
+  have cases : c % 3 = 0 ∨ c % 3 = 1 ∨ c % 3 = 2 := by omega
+  rcases cases with h | h | h <;> rw [h] at residues ⊢ <;> norm_num at residues ⊢ <;> omega
 
 /-- At the checked 73-sieve maximum, two and three use the center; five and nineteen avoid it. -/
 theorem restrictions_at_189 {a : ℕ → ℕ} (eq : Erdos687.Y 73 = 189)
