@@ -81,14 +81,13 @@ theorem extremal_iff (m : Nat) (hm : m<8192) :
     · exact member
   · intro member
     have e := Nat.eq_of_beq_eq_true (List.all_eq_true.mp extremal_values m member)
-    rw [e]
-    decide
+    simpa only [e] using (show 166 < 168 from by decide)
 
 theorem maximum_cut_bound (m : Nat) (hm : m<8192) : cutValue m ≤ 168 := by
   rcases bound_or_listed m hm with small | member
   · exact Nat.le_trans small (by decide)
   · have e := Nat.eq_of_beq_eq_true (List.all_eq_true.mp extremal_values m member)
-    exact e.le
+    rw [e] <;> exact Nat.le_refl _
 `+end+['full','bound_or_listed','extremal_iff','maximum_cut_bound'].map(n=>'#print axioms VegaRegularPacking.Census.'+n).join('\n')+'\n'
  return files
 }
