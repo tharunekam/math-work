@@ -1,0 +1,5 @@
+# Internal palette 14 and target 16
+
+This research packet uses disjoint monochrome triples, four-point XOR planes, six-point XOR blocks, and fully rainbow edges between blocks. It targets a uniform alternative proof for m=16, already covered by @ordinarybob’s triangular-number-plus-one family. The 3/4/6 block deficits are 2/3/8. The nine missing internal palette sizes through 40,000 are 2, 5, 9, 14, 27, 29, 46, 90 and 119. The arithmetic module gives an inductive proof above 120 and checks the finite lower table. The five finite complements for m=16 were independently tested using 303 actual class-size edge palettes. General realization of the monochrome triple is a separate graph module. Local Lean checking of these two new modules awaits recovery of the workspace; this checkpoint contains source and numerical verification.
+
+The arithmetic imports ThreeFourSix.lean at W842 0962a293df3482263a8cdcdf8a35bb422a9d356b, preserving the shared EricksonFamily.ThreeFourSix.Layout graph interface.
