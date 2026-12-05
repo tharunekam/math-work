@@ -1,5 +1,12 @@
 # A154258 research checkpoint
 
+## December 5, 15:01 UTC
+
+The universal target remains open. Start with the proof-specific receipts in STATE.json and research_and_publication_1501. The exact parity-dependent limsup of the smallest admissible odd integer residual divided by n is (12−7φ)/3 for even inputs and 7φ−11 for odd inputs. An additional completely enumerated pair of fixed progressions forces *every prime witness* above 94.4% and 96.5% of the input on the respective repeated macroscopic intervals; see index-obstructions/EXPLICIT-PRIME-SHARES.md. Computational classification establishes least step 966 for the two-summand prime-plus-Fibonacci-square subproblem. The independent integer witness bound, prime-shift recurrence and other native Lean results have individual receipts. Hosted checker 47532448551 checks the remaining ten-module packet. The second-trillion preflight passed; all ten range shards were queued.
+
+The 14:24 official envelope cca426fea844a68ae66e42c2 contains six submissions. W164 is receipt 42564 and its fork-only staging #143 is closed unmerged. W116 remains enrolled in its authenticated publisher. Preserve both open upstream full-root PRs and all prior receipts. The exact safe parent of every next wave must be present on canonical main. The generation-three lease was renewed to 16:07:42 UTC. The independent whole-shift gap proofs, table-driven small-prime filters, period-600/663 verification, and arbitrary-window porosity work have named owners in this lane.
+
+
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
 ## December 5 at 13:43 UTC
