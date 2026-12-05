@@ -49,3 +49,20 @@ kernel-checked in `MinimumRange.lean` and `NonuniformConfigurations.lean`.
 The last Cauchy–Schwarz argument converting the weighted count to a
 quadratic cardinality bound for arbitrary ranks is a mathematical derivation
 awaiting full Lean verification. [Checker receipt](receipts/47471134727/receipt.json)
+
+## Integer formulation used by the second-moment proof
+
+Write q=max(0,n+1−M), Λ=((t−2)n+t²)q, and T₀=t(t−1). The capped-mobile
+count gives Λ≤T₀u directly. From u²≤s(V+u) one obtains
+
+    Λ² ≤ s(T₀²V+T₀Λ).
+
+To see this without division, multiply both sides by V+u. The terms Λ²V
+and Λ²u are respectively bounded by T₀²u²V and T₀Λu². Apply the
+second-moment inequality and cancel V+u when positive. When V+u=0, Λ=0.
+The resulting test uses the unrounded mobile-count bound and is slightly
+weaker than first rounding b upward. It permits every shared vertex to
+belong to either four or five cliques, in any mixture, for n=1000 and at
+most 11916 shared vertices. `VariableDensity.lean` and `VariableRange.lean`
+implement this implication. Their exact verification status is recorded in
+the worker state's latest checker receipt.
