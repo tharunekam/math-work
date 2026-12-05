@@ -1,0 +1,44 @@
+name: Prove that 25 selected sites determine the maximal 40-point extension
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-witness-stability.yml'
+      - 'research/math-fleet/workers/w382/stability/WitnessDomination.lean'
+      - 'research/math-fleet/workers/w382/stability/check_domination.py'
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/stability
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Replay every six-deletion neighborhood and compare the complete census
+        run: |
+          dir=current/research/math-fleet/workers/w382/stability
+          node "$dir/witness-ball.mjs" 6 > census.json
+          cmp "$dir/radius6.json" census.json
+      - name: Compile the positive-only containment, upper bound and sharp witness
+        run: |
+          set -euo pipefail
+          python3 current/research/math-fleet/workers/w382/stability/check_domination.py prior/research/math-fleet/workers/w128 build | tee kernel.stdout
+      - name: Archive the original kernel exports, commands and compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-witness-stability-${{ github.sha }}
+          path: |
+            build/
+            kernel.stdout
+            census.json
+          if-no-files-found: error
+          retention-days: 30
