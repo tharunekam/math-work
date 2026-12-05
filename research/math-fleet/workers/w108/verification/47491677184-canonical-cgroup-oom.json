@@ -1,0 +1,235 @@
+{
+  "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1",
+  "disposition": "FAULT_CANONICAL_CGROUP_OOM_GUARDED_SUBMISSION",
+  "explanation": "The seven trusted reduction ancestors finished. The guarded Lean process compiling OMASubmission_2.lean exceeded the 6 GiB cgroup. The kernel journal identifies the killed PID and systemd records oom-kill. The outer wrapper synthesized a fault verdict.",
+  "run_id": 47491677184,
+  "job_id": 145585630061,
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47491677184/job/145585630061",
+  "artifact": {
+    "id": 15921516524,
+    "bytes": 166465,
+    "sha256": "0732f3e634cefe1f8a4ea5e7a182baf11ccd2ce35de1c04cd5d7192f46be361d",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47491677184/artifacts/15921516524"
+  },
+  "official_workflow_commit": "1e7264e9a645dae182214feb2fad5b84ded4a34c",
+  "workflow_path": ".github/workflows/w108-clean-submit.yml",
+  "fork_commit": "61f54b8080d997b67d70ec6bd35c5a45de176833",
+  "official_checker_commit": "7426aa3819b95b23ad41b2f08ecc3f65b01fc9a8",
+  "verified_raw_proof": {
+    "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1.lean",
+    "bytes": 399199,
+    "sha256": "a36cfa27b1ebd7eca63416da397ec80228b133f15637bba472d4d41c9fee4930"
+  },
+  "canonical_cgroup": {
+    "scope": "/sys/fs/cgroup/system.slice/run-p6243-i5705.scope",
+    "memory_limit_bytes": 6442450944,
+    "swap_limit_bytes": 0,
+    "peak_bytes": 6442450944,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 191,
+      "oom": 1,
+      "oom_kill": 1,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "kernel_victim_pid": 6508,
+    "victim_command": [
+      "lean",
+      "--json",
+      "OMASubmission_2.lean"
+    ],
+    "total_scope_samples": 223,
+    "guarded_samples": 177,
+    "guarded_observed_seconds": 187.485,
+    "checkpoints": [
+      {
+        "seconds_since_first_guarded_sample": 0.0,
+        "cgroup_memory_current_bytes": 519688192,
+        "process_VmRSS": "190632 kB"
+      },
+      {
+        "seconds_since_first_guarded_sample": 13.014,
+        "cgroup_memory_current_bytes": 2284818432,
+        "process_VmRSS": "8584364 kB"
+      },
+      {
+        "seconds_since_first_guarded_sample": 52.051,
+        "cgroup_memory_current_bytes": 3924631552,
+        "process_VmRSS": "10184352 kB"
+      },
+      {
+        "seconds_since_first_guarded_sample": 104.106,
+        "cgroup_memory_current_bytes": 5102575616,
+        "process_VmRSS": "11384132 kB"
+      },
+      {
+        "seconds_since_first_guarded_sample": 162.66,
+        "cgroup_memory_current_bytes": 6203105280,
+        "process_VmRSS": "12605268 kB"
+      },
+      {
+        "seconds_since_first_guarded_sample": 187.485,
+        "cgroup_memory_current_bytes": 6442450944,
+        "process_VmRSS": "12968452 kB"
+      }
+    ],
+    "systemd_failed_result": "oom-kill"
+  },
+  "official_sandbox_receipt": {
+    "command": [
+      "bash",
+      "tools/check.sh",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1.lean",
+      "/work/out/verdict.json",
+      "--batch-lint-result"
+    ],
+    "working_directory": "/work/root",
+    "outer_command": [
+      "bash",
+      "tools/batch_check.sh",
+      "commit",
+      "$BC/check",
+      "0",
+      "61f54b8080d997b67d70ec6bd35c5a45de176833"
+    ],
+    "sandbox": {
+      "driver": "canonical bubblewrap",
+      "MemoryMax": "6G",
+      "MemorySwapMax": 0,
+      "cap_enforced": true
+    },
+    "ubuntu_runner": "ubuntu-latest",
+    "host_observer": "scope-result.json and scope-samples.jsonl",
+    "wrapper_exit_code": 0,
+    "verdict_destination": "/work/out/verdict.json",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "worker_commit": "1e7264e9a645dae182214feb2fad5b84ded4a34c",
+    "checker_commit": "7426aa3819b95b23ad41b2f08ecc3f65b01fc9a8",
+    "submission_commit": "61f54b8080d997b67d70ec6bd35c5a45de176833",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "proof_sha256": "a36cfa27b1ebd7eca63416da397ec80228b133f15637bba472d4d41c9fee4930",
+    "proof_bytes": 399199,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47491677184",
+    "exit_code": 124,
+    "verdict": {
+      "verdict": "fault",
+      "reason": "checker produced no verdict (exit 124)"
+    }
+  },
+  "official_fault_verdict": {
+    "verdict": "fault",
+    "reason": "checker produced no verdict (exit 124)"
+  },
+  "diff": "A\tproofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1.lean\n",
+  "batch_lint": {
+    "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1.lean",
+    "type": "step",
+    "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1",
+    "errors": [],
+    "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1.H1",
+    "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.lean",
+    "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1"
+  },
+  "guarded_scope_summary": {
+    "scope": "/sys/fs/cgroup/system.slice/run-p6243-i5705.scope",
+    "scope_peak_bytes": 6442450944,
+    "last_live_sample": {
+      "memory.current": "3724009472",
+      "memory.peak": "6442450944",
+      "memory.max": "6442450944",
+      "memory.swap.max": "0",
+      "memory.oom.group": "0",
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 191,
+        "oom": 1,
+        "oom_kill": 1,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "memory.events.local": {
+        "low": 0,
+        "high": 0,
+        "max": 191,
+        "oom": 1,
+        "oom_kill": 1,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "processes": []
+    },
+    "host_events_before": {
+      "/sys/fs/cgroup": {},
+      "/sys/fs/cgroup/system.slice": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    "host_events_after": {
+      "/sys/fs/cgroup": {},
+      "/sys/fs/cgroup/system.slice": {
+        "low": 0,
+        "high": 0,
+        "max": 191,
+        "oom": 1,
+        "oom_kill": 1,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    "systemd_after": "LoadState=loaded\nActiveState=failed\nResult=oom-kill\nRuntimeMaxUSec=infinity\nOOMPolicy=stop\nMemoryPeak=6442450944\nManagedOOMMemoryPressure=auto\n",
+    "scope_journal": "2026-12-05T07:09:09+00:00 runnervm5g69j systemd[1]: Started run-p6243-i5705.scope - [systemd-run] /usr/bin/timeout -k 30 3400 bwrap --unshare-all --die-with-parent --new-session --clearenv --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --proc /proc --dev /dev --tmpfs /tmp --ro-bind /home/runner/.elan /home/runner/.elan --bind /home/runner/work/math-work/math-work/batch-work/check/up /home/runner/work/math-work/math-work/formal --ro-bind /home/runner/work/math-work/math-work/formal/.lake/packages /home/runner/work/math-work/math-work/formal/.lake/packages --ro-bind /home/runner/work/math-work/math-work/formal /work/fc-template --setenv OMA_FC_TEMPLATE /work/fc-template --setenv OMA_FC_SHARED_SOURCES 1 --ro-bind /home/runner/work/math-work/math-work/formal/FormalConjectures /home/runner/work/math-work/math-work/formal/FormalConjectures --ro-bind /home/runner/work/math-work/math-work/formal/FormalConjecturesForMathlib /home/runner/work/math-work/math-work/formal/FormalConjecturesForMathlib --ro-bind /home/runner/work/math-work/math-work/formal/FormalConjecturesTest /home/runner/work/math-work/math-work/formal/FormalConjecturesTest --ro-bind /home/runner/work/math-work/math-work/formal/FormalConjecturesUtil /home/runner/work/math-work/math-work/formal/FormalConjecturesUtil --ro-bind /home/runner/work/math-work/math-work/formal/docbuild /home/runner/work/math-work/math-work/formal/docbuild --ro-bind /home/runner/work/math-work/math-work/formal/scripts /home/runner/work/math-work/math-work/formal/scripts --ro-bind /home/runner/work/math-work/math-work/formal/site /home/runner/work/math-work/math-work/formal/site --ro-bind /home/runner/work/math-work/math-work/formal/.devcontainer /home/runner/work/math-work/math-work/formal/.devcontainer --ro-bind /home/runner/work/math-work/math-work/formal/.git /home/runner/work/math-work/math-work/formal/.git --ro-bind /home/runner/work/math-work/math-work/formal/.github /home/runner/work/math-work/math-work/formal/.github --ro-bind /home/runner/work/math-work/math-work/formal/.vscode /home/runner/work/math-work/math-work/formal/.vscode --ro-bind /home/runner/work/math-work/math-work/batch-work/check/lint.json /work/lint.json --ro-bind /home/runner/work/math-work/math-work/batch-work/check/root /work/root --bind /home/runner/work/math-work/math-work/batch-work/check/out /work/out --chdir /work/root --setenv PATH /home/runner/.elan/bin:/usr/bin:/bin --setenv HOME /tmp --setenv LANG C.UTF-8 --setenv ELAN_HOME /home/runner/.elan --setenv OMA_FC /home/runner/work/math-work/math-work/formal bash tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1.lean /work/out/verdict.json --batch-lint-result.\n2026-12-05T07:13:05+00:00 runnervm5g69j systemd[1]: run-p6243-i5705.scope: The kernel OOM killer killed some processes in this unit.\n2026-12-05T07:13:05+00:00 runnervm5g69j systemd[1]: run-p6243-i5705.scope: Failed with result 'oom-kill'.\n2026-12-05T07:13:05+00:00 runnervm5g69j systemd[1]: run-p6243-i5705.scope: Consumed 4min 19.863s CPU time over 3min 56.949s wall clock time, 6G memory peak.\n",
+    "kernel_memory_events": [
+      "2026-12-05T07:13:05+00:00 runnervm5g69j kernel: lean invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=500",
+      "2026-12-05T07:13:05+00:00 runnervm5g69j kernel:  oom_kill_process.cold+0x8/0xb5",
+      "2026-12-05T07:13:05+00:00 runnervm5g69j kernel: Memory cgroup stats for /system.slice/run-p6243-i5705.scope:",
+      "2026-12-05T07:13:05+00:00 runnervm5g69j kernel: Memory cgroup min protection 0kB -- low protection 0kB",
+      "2026-12-05T07:13:05+00:00 runnervm5g69j kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name",
+      "2026-12-05T07:13:05+00:00 runnervm5g69j kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=run-p6243-i5705.scope,mems_allowed=0,oom_memcg=/system.slice/run-p6243-i5705.scope,task_memcg=/system.slice/run-p6243-i5705.scope,task=lean,pid=6508,uid=1001",
+      "2026-12-05T07:13:05+00:00 runnervm5g69j kernel: Memory cgroup out of memory: Killed process 6508 (lean) total-vm:145442124kB, anon-rss:5954552kB, file-rss:7014044kB, shmem-rss:0kB, UID:1001 pgtables:205584kB oom_score_adj:500"
+    ],
+    "oomd_journal": "-- No entries --\n"
+  },
+  "archived_telemetry": {
+    "path": "results/scope-samples.jsonl",
+    "uncompressed_bytes": 429079,
+    "uncompressed_sha256": "35fe6075a6e5a1ef24d67aaba61d113b6e2cf2635a1adb1796ce76ba92273f7c",
+    "encoding": "base64 of gzip-compressed original JSONL bytes",
+    "data": "H4sIAAAAAAACA+3dXa8WR7oe4PP8ipGP4+L5qOcrZ0mUaJ9EiSaH0cjCDHvMNhgL8Ey2RvPfUw3YZnkVtnGqul+vuQ2CZQre7vdj9XVXddVTf//su2+e/d/P/tMfOMq7jR/VKKyi23/8w2evn7z89ulo/OzR639//ehfXz968pdXL7/79vi/N09ftNfPnz15+ujVd998/q1L18+fWZC1d/9o/OsXT1+8fPXv7cl3r149/ebN8TDsRUTlH7R++/Tx1x9pevH4OLHPvHfpRtX7B22v//b42+//An3w5y9fvmhvz/GnDU//Os7h9fjTv3/2/OXfxu802r569pev3n/57rGOr8ZD/PjVF18/e/78g/99+9gf/uHrl0++/uLNV69evnnz/Omfjz/8x08P2p6/fPL4+VmH/vbVyydPX79+ejzX//P3z759drQcb89o++bxi7dv55tnL56+/O7N8fK8en38xc/CTP7w9X85/uTxq7+8/befPfrq5Yu3b+83T189+tvLV18/evH4zVef/+SrLx+/efL+yydfPX3y9aPnz7550/7t9ctvjgd79+/u/NE4wZfjo/TfXv355WumaE+PL744vvojt3/ht7/K97/K91/3D1q5PX/6+IOHH0/l0V/Hwzx78v4ofxovxAdPvX/w1L/826vH337wxEWyP9gnbj/zxNno4T5x//CJP3791QfPW7PnT5/36SdoH74zT+58Hnv4T07vT//40z/+w99/eqE2amzVlXdcqLVrqIj0yZV6HLKUtQSXalyqcanGpXrjpdqvv1THz5yg8C2cYPz85aLXT0H57Mvvnj3/8/En//N//Oc/Pv3zd0/ePHv5zev2xy++P+svfjjrL/7IX/wLv/1Vvv9Vvv+6/9D603PKD87p+eOvn374aWbypNNPKT+8tPzl2YcvUeq9K+pHzOUmXdKLN5jbjTtzec7MnbTBXJgLc2EuzIW5v2RuRlQ/x9ypm9JU3GkHm0aWJGEyYXPWBjbBJtgEm2ATbP4SmyVy1ilN2dTWx4OI7xjitdElZsqkmZtHW6/A3Ti4CTfhJtyEm5/kZlDe/zyf52Zvvazs7fu62k0X8SKl2a3Rt229E8FNuAk34SbchJufcmuU+NDjOjitWVSSyg44VZkzZNbhnLUBTsAJOAEn4AScvwynCF95g9Obexd7e46r4RyHGLmApiO1szbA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"
+  },
+  "artifact_file_sha256": {
+    "results/batch-diff.txt": "e7f57573e01f5bc6eff7ea8994b7371a021541dcb0fe25e7bc60d333e50b3ed2",
+    "results/batch-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/batch-lint.json": "94f552b999e8d4e5494994dd6075965ec498669db05edb0753d4c94c93c9bcea",
+    "results/batch-verdict.json": "d73f10bfeebd578d5f21d2d2441a4647357fe7bf3a0672b779d02243a9bd25cb",
+    "results/batch.log": "05499e2ea85063cc598e8aae52fa068347a619af6db5cbf2fed99a93d1e2be87",
+    "results/check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/exit-code.txt": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "results/lean-version.txt": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+    "results/lint.json": "94f552b999e8d4e5494994dd6075965ec498669db05edb0753d4c94c93c9bcea",
+    "results/memory-cap.txt": "e056a35db086947e2f5969d747f0a7517bff00c7ffff1f9e7b47b72bfac9d948",
+    "results/observer.started": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/receipt.json": "0b26fb1cff9012caf658602f65c8bc0a9b02022605c00959d48420044d8f83f0",
+    "results/scope-result.json": "942786bad5d624cc07c7f505a68fc0181df85cfba2226284fb33a84d9b22642d",
+    "results/scope-samples.jsonl": "35fe6075a6e5a1ef24d67aaba61d113b6e2cf2635a1adb1796ce76ba92273f7c",
+    "results/verdict.json": "d73f10bfeebd578d5f21d2d2441a4647357fe7bf3a0672b779d02243a9bd25cb",
+    "results/wrapper-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "checker/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1.lean": "a36cfa27b1ebd7eca63416da397ec80228b133f15637bba472d4d41c9fee4930"
+  },
+  "earlier_uncapped_stock_verification": "https://github.com/tharunekam/math-work/actions/runs/47488586422",
+  "earlier_capped_fault_without_kernel_telemetry": "https://github.com/tharunekam/math-work/actions/runs/47490637976"
+}
