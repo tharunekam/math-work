@@ -43,6 +43,23 @@ def save():
     path.replace(OUT / "summary.json")
 
 
+def absent_candidate_file(error, data):
+    """GitHub returns NOT_FOUND alongside null for a missing Commit.file."""
+    location = error.get("path") or []
+    if not location or error.get("type") != "NOT_FOUND":
+        return False
+    for index, path in enumerate(PATHS):
+        if (location[-1] != f"p{index}" or
+                error.get("message") != f"Could not resolve file for path '{path}'."):
+            continue
+        parent = data
+        for key in location[:-1]:
+            parent = parent[key]
+        return (isinstance(parent, dict) and OID.fullmatch(parent.get("oid", "")) is not None
+                and location[-1] in parent and parent[location[-1]] is None)
+    return False
+
+
 def gql(query, variables):
     global last_request
     errors = []
@@ -70,7 +87,9 @@ def gql(query, variables):
         except (OSError, ValueError) as exc:
             errors.append(str(exc))
         else:
-            if not result.get("errors"):
+            unexpected = [error for error in result.get("errors", [])
+                          if not absent_candidate_file(error, result.get("data") or {})]
+            if not unexpected:
                 data = result["data"]
                 rate = data["rateLimit"]
                 receipt["last_rate_limit"] = rate
@@ -78,7 +97,7 @@ def gql(query, variables):
                     reset = dt.datetime.fromisoformat(rate["resetAt"].replace("Z", "+00:00"))
                     time.sleep(max(1, reset.timestamp() - time.time() + 2))
                 return data["repository"]
-            msg = json.dumps(result["errors"])[:2500]
+            msg = json.dumps(unexpected)[:2500]
             errors.append(msg)
             if not any(s in msg.lower() for s in ("rate limit", "timeout", "timed", "unavailable", "something went wrong")):
                 raise RuntimeError(msg)
