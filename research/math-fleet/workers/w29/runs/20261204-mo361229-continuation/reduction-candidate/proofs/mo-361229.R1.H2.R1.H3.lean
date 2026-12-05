@@ -78,6 +78,8 @@ theorem finite_separableClosure_kernel_aux_domain
   have d2 : IsDomain (TensorProduct k B k') := ec.symm.toMulEquiv.isDomain (TensorProduct P B S)
   have e2 : TensorProduct k B k' ≃ₐ[k] TensorProduct k k' B := Algebra.TensorProduct.comm k _ _
   exact e2.symm.toMulEquiv.isDomain (TensorProduct k B k')
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_separableClosure_kernel (k K : Type*) [Field k] [Field K] [Algebra k K]
     (s : Finset K) (htb : IsTranscendenceBasis k (fun x : (s : Set K) => (x : K)))
     (hfin : Module.Finite ↥(IntermediateField.adjoin k (s : Set K))
@@ -1401,7 +1403,8 @@ theorem perfectBase_fg_assemble
         have hxnil : IsNilpotent ((x : P ⊗[Ls] L)) := by
           apply hker
           have hx2 : g.toLinearMap (x : P ⊗[Ls] L) = 0 := x.property
-          simp [AlgHom.toRingHom_eq_coe]
+          change g (x : P ⊗[Ls] L) = 0
+          exact hx2
         obtain ⟨n, hn⟩ := hxnil
         refine IsNilpotent.map ?_ estar.toRingHom
         refine ⟨n, ?_⟩
@@ -2921,6 +2924,8 @@ theorem exists_hypersurface_localization_embedding {k K : Type u} [Field k] [Fie
   intro b
   exact congrArg (fun z : ι.range => (z : K))
     ((AlgEquiv.ofInjective ι hι).apply_symm_apply (Subalgebra.inclusion hB b))
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_common_principal_open_of_hypersurface_model {k K : Type u}
     [Field k] [Field K] [Algebra k K] {n : ℕ} {t : Fin (n + 1) → K}
     (ht : AlgebraicIndependent k t) {y : K}
