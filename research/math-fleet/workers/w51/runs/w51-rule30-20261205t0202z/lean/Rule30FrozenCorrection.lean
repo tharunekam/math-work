@@ -57,7 +57,7 @@ private theorem periodic_drive {x : ℕ → Bool} {f : ℕ → Bool → Bool} {T
     rw [word_run step ((s+P)+P) P,
       word_repeat clock (show T ≤ s+P by omega) P, word_repeat clock hs P]
   calc
-    x (t+2*P) = x (((s+P)+P)+P) := by rw [end1]; congr 1 <;> omega
+    x (t+2*P) = x (((s+P)+P)+P) := by rw [end1]; exact congrArg x (by omega)
     _ = F (F (F (x s))) := by rw [three, two, one]
     _ = F (x s) := triple _ _
     _ = x t := one.symm.trans (congrArg x end1)
@@ -130,7 +130,8 @@ theorem dyadic_read (r h : ℕ) (le : r ≤ h) : west r (2^h+r) = fixedBit r := 
     rw [pow_add, hm, Nat.mul_succ]
     ring
   rw [ages]
-  exact shift_west r m (2^r+r) (by omega)
+  exact shift_west r m (2^r+r)
+    ((Nat.sub_le (2^r) 1).trans (Nat.le_add_right (2^r) r))
 
 private theorem pow_bound (h : ℕ) : h+1 ≤ 2^h := by
   induction h with

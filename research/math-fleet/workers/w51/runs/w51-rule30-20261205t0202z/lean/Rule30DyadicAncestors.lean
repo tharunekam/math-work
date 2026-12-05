@@ -105,7 +105,7 @@ private theorem actual_tick (t : ℕ) : actual (t+1) = step (actual t) := by
         show ((t+1 : ℕ) : ℤ)-((d+2 : ℕ) : ℤ)+1 = (t : ℤ)-(d : ℤ) by omega,
         show ((t+1 : ℕ) : ℤ)-((d+2 : ℕ) : ℤ) = (t : ℤ)-((d+1 : ℕ) : ℤ) by omega]
 
-private theorem actual_add (t s : ℕ) : actual (t+s) = (step^[s]) (actual t) := by
+theorem actual_add (t s : ℕ) : actual (t+s) = (step^[s]) (actual t) := by
   induction s with
   | zero => rfl
   | succ s ih => rw [Nat.add_succ, actual_tick, Function.iterate_succ_apply', ih]

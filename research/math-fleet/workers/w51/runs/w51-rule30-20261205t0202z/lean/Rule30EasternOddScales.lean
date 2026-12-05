@@ -8,6 +8,11 @@ records and a power of two is a period. In a word with such a period, if an
 odd multiple of a displacement is a period then the displacement is itself a
 period. The proof cancels one factor of two at a time and applies to every
 finite vertical record.
+
+In the Rule30PrizeKit module `Rule30RightPeriods` (revision `b388c9f`),
+`rows_at_powers_of_two`, `column_continuity`, and `antiperiod` identify this
+first differing age as one plus the common spatial zero-gap length. This
+module works directly with finite vertical records in Formal Conjectures.
 -/
 
 namespace W51.EasternOddScales

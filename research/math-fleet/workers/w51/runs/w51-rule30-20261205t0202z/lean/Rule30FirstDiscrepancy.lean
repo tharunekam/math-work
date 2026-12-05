@@ -75,8 +75,7 @@ private theorem at_dyadic (h r : ℕ) (hh : 5 ≤ h) : front (2^h+r) = front (32
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (Nat.two_pow_pos a))
   have time : 2^(5+a)+r = (32+r)+(8*m)*4 := by
     rw [pow_add, hm, Nat.mul_succ]
-    norm_num
-    <;> omega
+    ring
   rw [time]
   exact repeat_blocks (32+r) (8*m) (by omega)
 
@@ -90,7 +89,8 @@ theorem first_discrepancy (h r : ℕ) (hh : 5 ≤ h) (hr : r < 19) :
     (Rule30.state (2^h+r) (-((2^h : ℕ) : ℤ)) = Rule30.centerColumn r ↔ r < 18) := by
   have lhs : Rule30.state (2^h+r) (-((2^h : ℕ) : ℤ)) = west r (2^h+r) := by
     unfold west
-    congr 1 <;> omega
+    congr 1
+    omega
   have rhs : Rule30.centerColumn r = west r r := by
     simp [Rule30.centerColumn, west]
   rw [lhs, rhs, ← accurate (2^h+r) r hr, ← accurate r r hr, at_dyadic h r hh]
@@ -118,7 +118,8 @@ theorem western_first_discrepancy (d r : ℕ) (hd : 0 < d) (hr : r ≤ mismatchA
   have hwidth : r < 19 := lt_of_le_of_lt hr (mismatch_bound d)
   have lhs : Rule30.state (d+r) (-(d : ℤ)) = west r (d+r) := by
     unfold west
-    congr 1 <;> omega
+    congr 1
+    omega
   have rhs : Rule30.centerColumn r = west r r := by simp [Rule30.centerColumn, west]
   rw [lhs, rhs, ← accurate (d+r) r hwidth, ← accurate r r hwidth]
   by_cases small : d < 24

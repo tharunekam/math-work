@@ -6,6 +6,11 @@ import Rule30DyadicAncestors
 The first differing bit of two right-edge rows reaches the aligned vertical
 observation sites at its own depth. Thus the first-arrival trace through age
 `R` determines the whole starting prefix through depth `R`.
+
+The Rule30PrizeKit module `Rule30RightPeriods` at revision `b388c9f` proves
+right-column continuity and restart. Its diagonal antiperiod and spatial
+zero-gap results also imply the sharp first differing age. Here the finite
+record equivalence is proved directly for the Formal Conjectures singleton.
 -/
 
 namespace W51.EasternFirstArrival
@@ -18,7 +23,8 @@ def trace (d r : ℕ) : Bool := Rule30.state (d+r) (d : ℤ)
 private theorem read_entry (d r : ℕ) : (step^[r]) (actual d) r = trace d r := by
   rw [← actual_add d r]
   unfold actual trace
-  congr 1 <;> omega
+  congr 1
+  omega
 
 private theorem eq_of_false_xor (a b : Bool) (h : false = xor a b) : a = b := by
   cases a <;> cases b <;> simp_all

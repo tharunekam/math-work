@@ -44,7 +44,7 @@ def main():
             dyadic_count += 1
     for gap in range(1, farthest//2+1):
         assert first_by_gap[gap] < first_by_gap[2*gap]
-    source = Path(__file__).with_name('Rule30EasternFirstArrival.lean')
+    source = Path(__file__).resolve().parent.parent / 'w51-rule30-20261205t0202z' / 'lean' / 'Rule30EasternFirstArrival.lean'
     print(json.dumps({
         'source_sha256': sha256(source.read_bytes()).hexdigest(),
         'max_site': farthest,

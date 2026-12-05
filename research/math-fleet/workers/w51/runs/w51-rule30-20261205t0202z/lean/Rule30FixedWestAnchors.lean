@@ -32,6 +32,7 @@ theorem predecessor_read (b h : ℕ) (positive : 0 < h)
   change xor (erasure (t : ℤ) (t - M) h) (erasure (t : ℤ) (t - M + 1) h) =
     Rule30.centerColumn t at r
   rw [age] at r
+  unfold predecessor
   simpa only [erasure, left, rightAnchor] using r
 
 /-- A fixed pair of western anchor observations can suffice for each lag:

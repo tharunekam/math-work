@@ -35,7 +35,7 @@ def main():
                 hit=d+p in direct[d+p+r]
                 assert (hit==(d in direct[d+r])) == (r<cutoff)
                 comparisons+=1
-    source=Path(__file__).with_name('Rule30EasternOddScales.lean')
+    source=Path(__file__).resolve().parent.parent / 'w51-rule30-20261205t0202z' / 'lean' / 'Rule30EasternOddScales.lean'
     print(json.dumps({'source_sha256':sha256(source.read_bytes()).hexdigest(),
          'offsets_checked':len(depths),'dyadic_first_mismatches':by_exponent,
          'direct_lattice_site_pairs':32*96,'direct_bit_comparisons':comparisons,
