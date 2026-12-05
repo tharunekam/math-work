@@ -35,10 +35,11 @@ private theorem variance_lower_bound {n : ℕ} (x : Fin n → ℤ) (hx : Functio
         intro j _
         ring
       _ = _ := by
-        simp [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul]
+        simp [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
   calc
     _ = ∑ i : Fin n, ∑ j : Fin n, (if j = i then 0 else 1 : ℤ) := by
-      simp [indicator, nsmul_eq_mul]
+      simp [indicator]
+      ring
     _ ≤ ∑ i : Fin n, ∑ j : Fin n, (x i - x j)^2 := by
       exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => lower i j
     _ = _ := by
@@ -63,7 +64,7 @@ theorem no_common_slope {n : ℕ} (hn : 2 ≤ n) (x : Fin n → ℤ)
     rw [← h t ht]
     calc
       _ = ∑ i : Fin n, (((a*t)^2+a*t) + (2*a*t+1)*x i + (x i)^2) := by
-        simp [S, Q, Finset.sum_add_distrib, ← Finset.mul_sum, nsmul_eq_mul]
+        simp [S, Q, Finset.sum_add_distrib, ← Finset.mul_sum]
       _ = _ := by
         apply Finset.sum_congr rfl
         intro i _
