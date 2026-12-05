@@ -1,0 +1,69 @@
+name: Regular Turán number of the four-cycle
+on:
+  push:
+    branches: [research/math-fleet/w103]
+    paths:
+      - '.github/workflows/w103-regular-turan.yml'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      ELAN_HOME: ${{ github.workspace }}/runtime/elan
+      PACKET: research/lefttosolve/Erdos552.erdos_552.parts.ii/w103
+    steps:
+      - name: Check out research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out mathlib with the relative prime interval theorem
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e465da23299d8d4561ea6d0f4d56728c46ece88f
+          path: mathlib
+          persist-credentials: false
+      - name: Restore the pinned toolchain and the imported mathlib files
+        run: |
+          set -euo pipefail
+          mkdir -p result build
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd mathlib
+          test "$(git rev-parse HEAD)" = e465da23299d8d4561ea6d0f4d56728c46ece88f
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.37.0-rc2
+          for attempt in 1 2 3; do
+            lake exe cache get Mathlib/NumberTheory/LSeries/WeakPNT.lean Mathlib/Tactic.lean && break
+            test "$attempt" -lt 3
+            sleep 15
+          done
+          git rev-parse HEAD > ../result/mathlib-commit.txt
+          git -C ../evidence rev-parse HEAD > ../result/source-commit.txt
+          lean --version | tee ../result/lean-version.txt
+          cp lake-manifest.json ../result/lake-manifest.json
+      - name: Check the prime theorem and graph estimates
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          export EVIDENCE="$GITHUB_WORKSPACE/evidence" RESULT="$GITHUB_WORKSPACE/result" BUILD="$GITHUB_WORKSPACE/build"
+          export LEAN_PATH="$BUILD:$(lake env printenv LEAN_PATH)"
+          python3 "$EVIDENCE/$PACKET/factor-h2/turan/check.py"
+      - name: Archive exact source digests and compiler results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regular-turan-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
