@@ -1,0 +1,34 @@
+# No quadratic planar graph projection can lift to the marked plane
+
+Let \(P\) be the 27-point plane required by canonical fragment 2 of bare specimen 323 in \(V=\mathbf F_3^7\). For every nonzero direction \(h\), the projection of \(P\) to \(V/\langle h\rangle\) cannot be affinely equivalent to the graph of a planar quadratic map \(\mathbf F_3^3\to\mathbf F_3^3\). The conclusion uses only the nine required points and the original 109 signed directions. The complete finite check permits every independent choice of seventh-coordinate heights and uses no exterior incidence ledger. The registered existence theorem and the extension of specimen 323 remain open.
+
+## Which graphs must be tested
+
+A map is planar when \(x\mapsto f(x+a)-f(x)\) permutes its output space for every nonzero \(a\). Removing the affine-linear part of a quadratic map changes its graph by an affine shear. Write the three homogeneous quadratic components as \(x^TM_i x\) with symmetric ternary matrices. For each \(a\), the linear part of the vector difference has rows \(2(M_i a)^T\). Thus planarity is equivalent to invertibility of every nonzero matrix in the three-space spanned by the \(M_i\). A basis change in this three-space just changes output coordinates. A linear change of input acts by simultaneous congruence on the three matrices.
+
+The reduced-row-echelon enumeration covered all 33,880 three-spaces of the six-dimensional space of ternary symmetric matrices. Exactly 288 consist entirely of nonsingular matrices apart from zero. Under the 11,232 changes of input basis they split into two orbits of size 144, each with stabilizer order 78. Representatives on \(\mathbf F_{27}\) are \(f(t)=t^2\) and \(f(t)=t^4\). The calculation also puts \(t^{10}\) in the fourth-power class. Both graphs are Sidon sets because a directed difference with fixed nonzero input component determines its starting point uniquely. [Net enumeration](classify-planar-quadratic-nets.mjs) · [net census](planar-quadratic-net-census.json). For the general classification of planar Dembowski–Ostrom polynomials over fields of degree three, see [Coulter and Henderson](https://doi.org/10.1016/j.aim.2007.07.007).
+
+## How the marked nine points account for every placement
+
+The nine required points are \(0,11,243,322,416,892,901,1781,2022\) in base-three coordinates. Their span \(H\) has dimension six. Its ordered basis is \(11,243,322,416,892,901\). The last two marked points have coefficient rows \((0,2,1,1,0,2)\) and \((2,0,1,1,2,0)\) in that basis.
+
+For a transverse kernel, projection identifies \(H\) with the whole six-dimensional quotient. An affine symmetry of either graph moves the preimage of the marked origin to zero, because \(f(t+s)-f(t)-f(s)\) is linear in \(t\). Multiplication in the field normalizes the first independent parameter to one by scaling both coordinates. The other five field parameters are distinct and avoid zero and one. Their two linear relations must hold in both graph coordinates. Simultaneous Frobenius gives equivalent parametrizations. We reconstruct the physical point sets and remove duplicates explicitly. There are 729 transverse kernels.
+
+For the 364 kernels contained in \(H\), 36 identify two marked points. A graph of the stated size uses one point per fibre, so these kernels are impossible. A further 289 give a repeated projected difference. The remaining 39 yield rank-five marked point systems. The three linear dependencies among the projected anchors determine the admissible rank-five graph frames. Each normalized frame has 486 possible images for a complementary sixth basis vector. The explicit candidate point sets were compared within each kernel.
+
+| Graph | Rank-six graphs | Transverse graph/kernel pairs | Rank-five frames | Internal graph/kernel pairs | Retained by first consistency check |
+|---|---:|---:|---:|---:|---:|
+| Square | 576 | 419,904 | 1,824 | 886,464 | 0 |
+| Fourth power | 1,872 | 1,364,688 | 528 | 256,608 | 1 |
+
+For the square graph exactly twelve internal kernels admit frames, with 152 in each. All 39 admit fourth-power frames, with eight on the same twelve and sixteen on the other 27. The two independent field models use the irreducible polynomials \(X^3-X-1\) and \(X^3-X+1\). The full square rank-five frame sets agree after a change of field presentation, with SHA-256 `9fe441109855a884dd194598b913d3d9ad0276737ec97cb9eba37d7c1c37cefe`. The fourth-power rank-five frames have SHA-256 `c57a8620d611371901fa23555ea9dd98ac1d3172587123877d0ac69fde78dcb5`. All 1,872 physical fourth-power graphs agree as sorted coordinate arrays, with SHA-256 `ad283f54fc8bf2d97d298335f35d031d7e3d2e1e90b2499e373de2d6376233d1`. [Square-frame independent archive](https://github.com/tharunekam/math-work/commit/416d4b155b329481cc1ce025a99c6758fe7477d4) · [fourth-power independent archive](https://github.com/tharunekam/math-work/commit/35b312bf35542a2aeca991614477eea0ed91988f).
+
+## Why a failed fibre proves exclusion
+
+In a proposed lift each projected graph point must have exactly one physical representative. The nine marked representatives are fixed. Suppose a possible point \(x\) has a second fibre such that every available choice \(y\) there has a prescribed bare signed direction. If each corresponding third point \(D([x-y])-x-y\) is absent or would require a second point in a used fibre, then no lift can contain \(x\). Delete that possibility and repeat. An empty fibre disproves the entire graph and kernel. This argument holds for arbitrary choices above the other graph points.
+
+This necessary test excludes 2,927,663 of the 2,927,664 pairs. The remaining fourth-power graph has kernel 952, zero-based frame 3 and complement 37. After propagating the original joins the fibre numbered 9 has two options. Fixing the first empties fibre 24; fixing the second empties fibre 14. The complete three-node tree records all forced values with their exact ternary third points. [Final tree](quadratic-final-lift-contradiction.json) · [two-branch replay](finish-remaining-quadratic-lift.mjs).
+
+## Reproduction
+
+All ten indexed outcome archives and their SHA-256 digests are listed in the [aggregate certificate](quadratic-planar-projection-obstruction.json). Each byte identifies the first empty fibre and its pruning round, or the single case passed to the final tree. The root polynomial enumeration, both rank-type calculations and all lifting tests run with Node and built-in modules. For an individual archive, pass the corresponding square or fourth-power catalogue and frames to `verify-quadratic-lift-archive.mjs CATALOGUE FRAMES ARCHIVE`. The command recomputes every byte. The final binary tree is regenerated by `finish-remaining-quadratic-lift.mjs quadratic-final-lift-candidate.json OUTPUT`. Run from the repository with paths to these scripts and archived inputs. The complete numerical exclusion has no Lean kernel certificate.
