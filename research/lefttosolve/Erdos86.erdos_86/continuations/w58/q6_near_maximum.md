@@ -2,7 +2,7 @@
 
 Exactly 543,928,320 labelled square-free subgraphs of \(Q_6\) have 131 edges. There are 432,230,400 with no empty square, 109,278,720 with one, and 2,419,200 with two. These are all the possibilities. The number with any one prescribed square empty is therefore \((109278720+2\cdot2419200)/240=475488\).
 
-For the graphs with an empty square, the largest possible minimum number of single-edge changes to reach a 132-edge square-free graph is **25**. Exactly 46,080 labelled graphs attain that distance. Each misses one square. For graphs with two empty squares the largest minimum is five. Edge-change distance is the size of the symmetric difference. Since the target has one more edge, distance 25 uses 12 deletions and 13 additions.
+For the graphs with an empty square, the largest possible minimum number of single-edge changes to reach a 132-edge square-free graph is **25**. The 46,080 labelled graphs attaining that distance form one class with trivial stabilizer. Each has exactly one closest maximizer. Each misses one square. For graphs with two empty squares the largest minimum is five. Edge-change distance is the size of the symmetric difference. Since the target has one more edge, distance 25 uses 12 deletions and 13 additions.
 
 | Minimum edge changes | Labelled graphs with one empty square | Labelled graphs with two empty squares |
 | ---: | ---: | ---: |
@@ -28,6 +28,8 @@ From an empty-face graph, a single edge can be added directly in 95,454,720 labe
 The input consists of the complete marked empty-face list and the 122 unmarked optimum representatives. Apply all 46,080 cube symmetries to each optimum representative. For each 131-edge input the minimum Hamming distance to the resulting masks is its exact edge-change distance. Duplicate isometric images of an optimum do not affect the minimum.
 
 For the first pass index the inputs by their six directional masks. At distance at most five, at least one of the six masks agrees exactly by the pigeonhole principle, so comparing only pairs with a common indexed mask finds every candidate in that range. For the remaining 64 marked inputs compute the distance to every optimum image without that filter. Store one attaining mask for every input. The independent summary checks its size, all 240 faces, its symmetric difference with the input, the endpoint encoding, and the orbit-weighted count. All 5,521 attaining masks passed these checks.
+
+A separate generator-based orbit traversal compared all 3,375,360 distinct labelled maxima with each of the four marked distance-25 inputs. The inputs lie in the same full-size cube orbit. Each has face histogram (1, 19, 24, 196, 0) and a unique nearest graph. The independent check is *q6_farthest_replay.py*.
 
 The following hex masks use the convention of *q6_dense_proof.md*.
 
