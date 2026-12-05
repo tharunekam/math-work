@@ -5,7 +5,7 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-05T03:27:58Z",
+  "timestamp": "2026-12-05T03:34:19Z",
   "status": "IN_PROGRESS",
   "operations_claim_commit": "d462f6dbb4898a71f65f0733116e900d03920dd9",
   "generation": 1,
@@ -57,7 +57,7 @@
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Archive final GitHub job metadata and any original logs for the unreceipted run, then inspect the focused development request.",
+  "next_action": "Prove W34SeparatedRoot.SeparatedUpper, the remaining excluded interval-root goal; continue independent verification of staged research sources.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "ff236c248e8346265e4d7c42cffc19a2024584fd",
@@ -330,12 +330,15 @@
     }
   ],
   "verified_root_reductions": {
-    "source_commit": "5b7ea6f15d2ad39e99fb019b50e0b3681a9e1cb4",
-    "run_id": 47462831618,
+    "source_commit": "83aedd1d31a520c3e8be46090686e3c9f8ee27d7",
+    "run_id": 47472016621,
     "status": "compiled_and_audited",
     "declarations": [
       "W34VerifiedLowerBridge.root_iff_cubic_upper",
-      "W34VerifiedLowerBridge.root_iff_density_limits"
+      "W34VerifiedLowerBridge.root_iff_density_limits",
+      "W34RootLimsup.root_iff_upperLimit_one",
+      "W34SpreadReduction.root_iff_spreadUpper",
+      "W34SeparatedRoot.root_iff_separatedUpper"
     ],
     "lower_construction": {
       "commit": "376d9f4680c31697433c5452c268a9c3feadc85c",
@@ -344,19 +347,21 @@
       "sha256": "fbec7c51522446809f272bad714e65466ba1d1b089cc294a6b115bee62a2e33a",
       "bytes": 152967
     },
-    "remaining_goal": "UniformCubicUpper, equivalently LimitsAtMostOne",
+    "remaining_goal": "W34SeparatedRoot.SeparatedUpper: prove the coefficient-one asymptotic upper bound on integer B3 sets whose normalized Fourier sum is strictly below 1−(1/648)^2 outside N‖θ‖<1/12.",
     "root_status": "IN_PROGRESS",
-    "official_checked": false
+    "official_checked": false,
+    "original_lower_bridge_receipt_run": 47462831618,
+    "receipt_sha256": "3e83d1fe3319d63fb47bf43e8dba81644c7225a92cdf9a9e6c946d87eb93b028"
   },
   "excluded_root_skeleton": {
     "path": "research/math-fleet/workers/w34/runs/20261204-erdos241/ProofSkeleton.lean",
-    "source_git_blob": "7546a2a383e39ba89f881374fe6f1299cfa46521",
-    "sha256": "d81ad4c07cded3d7da6aacc6f722215237ee7db8dc5ff080128ca08f1174175e",
+    "source_git_blob": "c211c179ed0cde367f8bc030d74043f43356869b",
+    "sha256": "a5433b85f2309cdbcc79eb03426813b9a8981875e4be969e721a89cb198279e8",
     "remaining_placeholders": 1,
-    "open_declaration": "W34RootResearch.cubic_density_limit_le_one",
-    "remaining_type": "W34DensityLimit.LimitsAtMostOne",
+    "open_declaration": "W34RootResearch.separated_upper",
+    "remaining_type": "W34SeparatedRoot.SeparatedUpper",
     "derived_root_type": "type_of% @Erdos241.erdos_241",
-    "last_verified_reduction_run": 47462831618,
+    "last_verified_reduction_run": 47472016621,
     "development_request_includes_skeleton": false,
     "official_checked": false
   },
@@ -403,9 +408,9 @@
   },
   "cumulative_source_catalog": {
     "path": "research/math-fleet/workers/w34/checker/development-catalog.json",
-    "module_count": 163,
-    "declared_checks": 894,
-    "sha256": "b2c97b585388e3be1ee2917a1940eb118a292873c92e7747fa073045489b3441",
+    "module_count": 165,
+    "declared_checks": 901,
+    "sha256": "d67f67f7183743200dc0d7b75197ec854b1f778863ca930de35e81cd1fc5c67f",
     "scope": "source inventory; not a single verification receipt"
   },
   "unreceipted_development_run": {
@@ -819,7 +824,7 @@
     "active_run": 47467103376
   },
   "parked_algebra_sources": {
-    "as_of": "2026-12-05T03:27:58Z",
+    "as_of": "2026-12-05T03:34:19Z",
     "scope": "Source candidates for the independent algebra request after the currently running digit/residue job",
     "sources": [
       {
@@ -845,6 +850,18 @@
         "sha256": "51516164a652577780bcd5b3a841e12e64bc82c8ba4f4f3e76a7e6373a4f3217",
         "git_blob": "0854803ac015aad135095e672b34d08e9eb71679",
         "audited_names": 3
+      },
+      {
+        "module": "W34MellinIntegral",
+        "sha256": "1cc1b559d6349a8edd76c4ea764b54590dec98df19ffd4f2755a11c4cfbefd17",
+        "git_blob": "74acae9575bfbe5191d934d8a1bde60182f6907f",
+        "audited_names": 3
+      },
+      {
+        "module": "W34MellinCauchy",
+        "sha256": "99177c9fe6d89709ab64b571355b90a73e3f848863318ca40abf6225f79be899",
+        "git_blob": "20fc79860320c7e92b377d64bf726b232bd1df22",
+        "audited_names": 4
       }
     ],
     "official_checked": false

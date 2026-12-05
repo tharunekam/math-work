@@ -473,3 +473,9 @@ The authentic pinned White certificate compiled and all five of its audited endp
 ## 2026-12-05T03:27:58Z Algebra source checkpoint
 
 The worker branch now contains the pending W34BoseMarginals, W34SimultaneousPencil, W34SimultaneousPacking, W34WhiteLogAlgebra sources, with a cumulative inventory of 163 modules and 894 named audits. They have been queued for a distinct algebra job after the current digit and residue verification. This commit leaves every active workflow manifest at its existing source.
+
+## 2026-12-05T03:34:19Z Sharper remaining interval assertion
+
+The excluded research skeleton now invokes the clean reduction W34SeparatedRoot.root_iff_separatedUpper (run 47472016621). Its single explicit placeholder is W34RootResearch.separated_upper of type W34SeparatedRoot.SeparatedUpper. The exact upstream type is derived from this still-open assertion. The file is absent from every development request and the source catalog. The original problem remains IN_PROGRESS, official_checked=false, without a submission PR.
+
+The same checkpoint preserves the first-variation White logarithmic manuscript and the finite rook frequency analysis. W34MellinIntegral and W34MellinCauchy are staged as unverified analytic Lean candidates for the next independent job. Written results and finite numerical error terms do not discharge the interval coefficient-one upper bound.

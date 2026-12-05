@@ -1,19 +1,23 @@
-import W34VerifiedLowerBridge
+import W34SeparatedRoot
 
-/-! # Research proof of the exact interval statement
+/-! # Exact interval statement and the remaining Fourier-separated case
 
-The checker has verified the canonical lower-bound proof and both directions
-of the reduction below. The remaining claim bounds the cubic densities of
-arbitrary convergent sequences of integer B3 sets in expanding intervals.
-This file is excluded from the verified development and from submission.
+The verified reduction shows that the missing upper bound need only be proved
+for sets whose exponential sum stays uniformly below their cardinality
+outside the arc of radius 1/(12N) about the integers. The loss in the
+normalized Fourier bound is (1/648)^2. The remaining assertion asks for
+cubic density at most 1 asymptotically on this subclass.
+
+This research file contains the outstanding conjectural step and is excluded
+from the verified development and submission.
 -/
 
 namespace W34RootResearch
 
-private theorem cubic_density_limit_le_one : W34DensityLimit.LimitsAtMostOne := by
+private theorem separated_upper : W34SeparatedRoot.SeparatedUpper := by
   sorry
 
 theorem interval_root : type_of% @Erdos241.erdos_241 :=
-  W34VerifiedLowerBridge.root_iff_density_limits.mpr cubic_density_limit_le_one
+  W34SeparatedRoot.root_iff_separatedUpper.mpr separated_upper
 
 end W34RootResearch
