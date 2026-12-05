@@ -67,7 +67,7 @@ theorem geometric_point_threshold_of_generic_models
   let A := f.range
   let e : B ≃ₐ[k] A := AlgEquiv.ofInjective f (IsFractionRing.injective B K)
   letI : Algebra.FiniteType k A := Algebra.FiniteType.of_surjective e.toAlgHom e.surjective
-  letI : IsFractionRing A K := IsFractionRing.of_field fun z => by
+  letI : IsFractionRing A K := IsFractionRing.of_field A K fun z => by
     obtain ⟨x,y,_,h⟩ := IsFractionRing.div_surjective B z
     exact ⟨e x, e y, h.symm⟩
   letI : Algebra.EssFiniteType B K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors B)
