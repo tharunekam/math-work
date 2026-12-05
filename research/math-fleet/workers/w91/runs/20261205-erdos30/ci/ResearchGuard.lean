@@ -1,5 +1,10 @@
 import SingerWeightedGram
 import SingerLagExact
+import CertifiedPhaseWindow
+import CertifiedPhaseExamples
+import SingerCDFTransport
+import SingerSignedDensity
+import SingerLagDeficit
 import EisensteinGapConstruction
 import EisensteinUnboundedDefect
 import SingerLagGram
@@ -367,3 +372,15 @@ import CyclicBoundary
 #print axioms W91.SingerLagExact.rational_sqrt_three_lower
 #print axioms W91.SingerLagExact.nine_upper_negative
 #print axioms W91.SingerLagExact.ten_upper_negative
+#print axioms W91.CertifiedPhaseWindow.interval_of_checks
+#print axioms W91.CertifiedPhaseExamples.interval_seven
+#print axioms W91.SingerCDFTransport.remaining_height
+#print axioms W91.SingerCDFTransport.integral_cdf_eq_zero
+#print axioms W91.SingerCDFTransport.cdf_abs_area_le
+#print axioms W91.SingerCDFTransport.cosine_error_le_cdf_area
+#print axioms W91.SingerCDFTransport.cosine_error_le_budget
+#print axioms W91.SingerCDFTransport.weighted_endpoint_budget
+#print axioms W91.SingerSignedDensity.fourier_error_of_density
+#print axioms W91.SingerLagDeficit.deficit_le_smoothed
+#print axioms W91.SingerLagDeficit.sum_cost_le
+#print axioms W91.SingerLagDeficit.short_lag_bounds
