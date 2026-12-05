@@ -5,7 +5,9 @@ on:
     branches: [research/math-fleet/w97]
     paths:
       - .github/workflows/erdos592-w97.yml
-      - research/lefttosolve/Erdos592.erdos_592/w97/W97SmallPrefix.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W97ForwardProfiles.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W19CubicForwardProfiles.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W19FullBipartiteImage.lean
 
 permissions:
   contents: read
@@ -74,20 +76,30 @@ jobs:
         run: |
           set -euo pipefail
           packet="$GITHUB_WORKSPACE/evidence/$RUN_DIR"
-          cp candidate/research/lefttosolve/Erdos592.erdos_592/w97/W97SmallPrefix.lean "$packet/drafts/W19SmallPrefix.lean"
-          sha256sum "$packet/drafts/W19SmallPrefix.lean"
-          cat > "$packet/drafts/W19SmallPrefixAudit.lean" <<'LEAN'
-          import W19SmallPrefix
-          #print axioms W97SmallPrefix.prefix_obstruction
-          #print axioms W97SmallPrefix.at_omega_cubed
-          #print axioms W97SmallPrefix.specker_with_induced_subdivision
+          source_dir=research/lefttosolve/Erdos592.erdos_592/w97
+          stage_source() {
+            cp "candidate/$source_dir/$1.lean" "$packet/drafts/$2.lean"
+            test "$(git -C candidate rev-parse "HEAD:$source_dir/$1.lean")" = "$(git hash-object "$packet/drafts/$2.lean")"
+            git -C evidence add --sparse -- "$RUN_DIR/drafts/$2.lean"
+          }
+          stage_source W97ForwardProfiles W19ForwardProfiles
+          stage_source W19CubicForwardProfiles W19CubicForwardProfiles
+          stage_source W19FullBipartiteImage W19FullBipartiteImage
+          cat > "$packet/drafts/W19CubicForwardProfilesAudit.lean" <<'LEAN'
+          import W19CubicForwardProfiles
+          #print axioms W97CubicForwardProfiles.host_type
+          #print axioms W97CubicForwardProfiles.row_type
+          #print axioms W97CubicForwardProfiles.independent_of_finite_forward_profiles
           LEAN
-          source_path=research/lefttosolve/Erdos592.erdos_592/w97/W97SmallPrefix.lean
-          test "$(git -C candidate rev-parse "HEAD:$source_path")" = "$(git hash-object "$packet/drafts/W19SmallPrefix.lean")"
-          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19SmallPrefix.lean" "$RUN_DIR/drafts/W19SmallPrefixAudit.lean"
-          git -C evidence -c user.name="Lean verification" -c user.email="ci@localhost" commit -m "Bind the exact candidate and audit to pinned W19 inputs"
+          cat > "$packet/drafts/W19FullBipartiteImageAudit.lean" <<'LEAN'
+          import W19FullBipartiteImage
+          #print axioms W97FullBipartiteImage.independent_of_two_colorable
+          #print axioms W97FullBipartiteImage.independent_of_full_subdivision
+          LEAN
+          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19CubicForwardProfilesAudit.lean" "$RUN_DIR/drafts/W19FullBipartiteImageAudit.lean"
+          git -C evidence -c user.name="Lean verification" -c user.email="ci@localhost" commit -m "Bind the exact candidates and audits to pinned W19 inputs"
           cat > request.json <<'JSON'
-          {"roots":["W19SmallPrefix","W19SubdivisionStep","W19CountableExtension"],"draft_modules":["W19SmallPrefix","W19CommonTwoHop","W19CommonBlockHits","W19PrivateFans","W19SubdivisionStep","W19CountableExtension"]}
+          {"roots":["W19CubicForwardProfiles","W19FullBipartiteImage"],"draft_modules":["W19ForwardProfiles","W19CubicForwardProfiles","W19FullBipartiteImage"]}
           JSON
           python3 -I "$packet/remote-check/check.py" \
             --run-dir "$packet" --formal "$GITHUB_WORKSPACE/formal" \
