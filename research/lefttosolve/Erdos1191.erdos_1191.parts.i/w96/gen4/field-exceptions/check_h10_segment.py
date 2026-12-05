@@ -25,21 +25,56 @@ GROUPS = {
 }
 
 
+def resident_kib(process_group):
+    """Count proportional resident memory so shared Lean mappings are charged once."""
+    total = 0
+    page_kib = os.sysconf("SC_PAGE_SIZE") // 1024
+    for stat in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            fields = stat.read_text().rsplit(")", 1)[1].split()
+            if int(fields[2]) != process_group:
+                continue
+            kib = int(fields[21]) * page_kib
+            try:
+                for line in (stat.parent / "smaps_rollup").read_text().splitlines():
+                    if line.startswith("Pss:"):
+                        kib = int(line.split()[1])
+                        break
+            except (FileNotFoundError, ProcessLookupError, PermissionError):
+                pass
+            total += kib
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+    return total
+
+
 def timed(command, output, seconds):
     start = time.monotonic()
-    # Bound Lean and its children while leaving memory for the runner to archive the log.
-    def memory_cap():
-        resource.setrlimit(resource.RLIMIT_AS, (8 << 30, 8 << 30))
-
+    deadline = start + seconds
+    peak_resident = 0
+    limit_kib = 6 * 1024 * 1024
     with output.open("wb") as stream:
         with subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT,
-                              start_new_session=True, preexec_fn=memory_cap) as proc:
-            try:
-                code = proc.wait(timeout=seconds)
-            except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
-                code = 124
+                              start_new_session=True) as proc:
+            while (code := proc.poll()) is None:
+                peak_resident = max(peak_resident, resident_kib(proc.pid))
+                if peak_resident > limit_kib or time.monotonic() >= deadline:
+                    exceeded_memory = peak_resident > limit_kib
+                    reason = "resident-memory limit exceeded" if exceeded_memory else "timeout"
+                    stream.write(("\nH10 verifier: " + reason + "\n").encode())
+                    stream.flush()
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    proc.wait()
+                    code = 125 if exceeded_memory else 124
+                    break
+                try:
+                    code = proc.wait(timeout=0.5)
+                    break
+                except subprocess.TimeoutExpired:
+                    continue
     size = output.stat().st_size
     with output.open("rb") as stream:
         digest = file_digest(stream, "sha256").hexdigest()
@@ -52,6 +87,7 @@ def timed(command, output, seconds):
             excerpt += b"\n[full output in log]\n" + stream.read()
     return {"exit": code, "seconds": round(time.monotonic()-start, 2),
             "output_sha256": digest, "output_bytes": size, "output": excerpt.decode(errors="replace"),
+            "process_group_peak_pss_kib": peak_resident, "resident_limit_kib": limit_kib,
             "child_peak_rss_kib_to_date": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss}
 
 
@@ -70,6 +106,7 @@ def main():
         raise ValueError("segment names do not partition the pinned H10 manifest")
     objects = Path("FieldObjects").resolve()
     objects.mkdir(exist_ok=True)
+    os.environ["LEAN_NUM_THREADS"] = "1"
     initial = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], text=True).strip()
     os.environ["LEAN_PATH"] = str(objects) + ":" + initial
     report = {"commit": os.environ["GITHUB_SHA"], "formal": os.environ["FORMAL"],
@@ -101,7 +138,7 @@ def main():
         report["files"][name] = row
         save()
         Path(name).write_bytes(body)
-        # The hard address-space limit also covers allocations outside Lean's own counter.
+        # The process-group RSS guard reserves room for the runner and the artifact uploader.
         raw_object = objects / (module + ".olean")
         lean = ["lean", "-j1", "-M4096"]
         print("Compiling", name, flush=True)
