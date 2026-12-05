@@ -1,0 +1,32 @@
+namespace W40Shortcut
+open W40Coloring W40Rules W40Reflection W40PairData W40FullPairs
+
+def index (i : Nat) := (((positions[i/32]?).getD 0) >>> (9*(i%32))) % 512
+def steps (k : Nat) := unpack 16 ((proofWords[k]?).getD 1)
+def direct (i : Nat) :=
+  let k := index i
+  if k = 0 then true else
+    W40PairMask.checked (cube (left (record i))) (cube (right (record i))) (steps k)
+def residual (i : Nat) := if index i = 0 then W40FullPairs.single i else true
+def batch (f : Nat → Bool) (j : Nat) := (List.range 24).all fun k => f (24*j+k)
+def All (f : Nat → Bool) : Prop := ∀ j : Nat, j < 80 → batch f j = true
+
+theorem atIndex {f : Nat → Bool} (p : All f) {i : Nat} (low : i < 1899) : f i = true := by
+  have h := List.all_eq_true.mp (p (i/24) (by omega)) (i%24) (List.mem_range.mpr (by omega))
+  have eq : 24*(i/24)+i%24=i := by omega
+  exact eq ▸ h
+
+@@FROM_SINGLE@@
+
+theorem answer {i : Nat} (low : i < 1899) (quick : All direct) (hard : All residual)
+    {h : Coloring} (p : Holds h (cube (left (record i)))) (q : Holds (mirror h) (cube (right (record i)))) :
+    Target h := by
+  by_cases empty : index i = 0
+  · apply fromSingle low _ p q
+    simpa only [residual,empty,if_true] using atIndex hard low
+  · have ok : W40PairMask.checked (cube (left (record i))) (cube (right (record i))) (steps (index i)) = true := by
+      simpa only [direct,if_neg empty] using atIndex quick low
+    intro hp h67 h78 h5 h8
+    exact W40PairMask.outcome ok h hp (fixedUnits_hold h67 h78 h5 h8) p q
+
+end W40Shortcut
