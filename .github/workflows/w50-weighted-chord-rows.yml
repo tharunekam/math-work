@@ -103,7 +103,7 @@ jobs:
           from pathlib import Path
           import re
           out=Path('../results/kernel.log').read_text()
-          expected=["internal_sector_sum","cross_sector_sum","double_internal","cross_count","aligned_physical_rows"]
+          expected=["internal_sector_sum","cross_sector_sum","double_internal","cross_count","aligned_physical_rows","singleton_internal","double_internal_positive","aligned_rows_with_singleton"]
           namespace="Erdos132.WeightedChordRows"
           found=dict(re.findall(r"'"+re.escape(namespace)+r"\.([^']+)' depends on axioms: \[([^\]]*)\]",out))
           found.update(dict.fromkeys(re.findall(r"'"+re.escape(namespace)+r"\.([^']+)' does not depend on any axioms",out),''))

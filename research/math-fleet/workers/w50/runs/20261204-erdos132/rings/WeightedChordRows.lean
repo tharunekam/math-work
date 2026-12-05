@@ -128,9 +128,54 @@ theorem aligned_physical_rows (P : Model) (n m : ℕ) [NeZero n] [NeZero m]
   rw [measure d hd,←double_internal hn out,←double_internal hm inn,cross_count hn hp out inn]
   omega
 
+theorem singleton_internal (r w : ℝ) : internalSectors 1 r w = 0 ∧ internalRows 1 r w = 0 := by
+  classical
+  constructor
+  · unfold internalSectors
+    apply card_eq_zero.mpr
+    apply eq_empty_iff_forall_notMem.mpr
+    intro i hi
+    have bound := i.isLt
+    exact (mem_filter.mp hi).2.1 (by omega)
+  · unfold internalRows
+    apply Finset.sum_eq_zero
+    intro i _
+    exact Fin.elim0 i
+
+/-- The same doubled internal-row identity holds for a singleton polygon:
+the list and all nonidentity sector counts are empty. -/
+theorem double_internal_positive {n : ℕ} [NeZero n] {r : ℝ} (hr : 0 < r) (w : ℝ) :
+    2*internalRows n r w = internalSectors n r w*n := by
+  by_cases large : 2 ≤ n
+  · exact double_internal large hr w
+  · have pos := Nat.pos_of_ne_zero (NeZero.ne n)
+    have one : n=1 := by omega
+    subst n
+    obtain ⟨sectors,rows⟩ := singleton_internal r w
+    rw [sectors,rows]
+
+/-- The general weighted formula allows the smaller polygon to consist of
+one site. Its internal sum is then exactly zero. -/
+theorem aligned_rows_with_singleton (P : Model) (n m : ℕ) [NeZero n] [NeZero m]
+    (hn : 2 ≤ n) (divides : m ∣ n) (aligned : P.phase^(2*n)=1) :
+    ∃ p : ℕ, p ≤ 1 ∧ ∀ d : ℝ, 0 < d →
+      pairMultiplicity (P.outer n ∪ P.inner m) d =
+        internalRows n ‖P.outerScale‖ (d^2)+internalRows m ‖P.base‖ (d^2)+
+        crossRows n m p ‖P.outerScale‖ ‖P.base‖ (d^2) := by
+  obtain ⟨p,hp,measure⟩ := Erdos132.IndexedRingWeights.aligned_multiplicity P n m divides aligned
+  refine ⟨p,hp,?_⟩
+  intro d hd
+  have out := norm_pos_iff.mpr P.outer_ne
+  have inn := norm_pos_iff.mpr P.base_ne
+  rw [measure d hd,←double_internal hn out,←double_internal_positive inn,cross_count hn hp out inn]
+  omega
+
 end Erdos132.WeightedChordRows
 #print axioms Erdos132.WeightedChordRows.internal_sector_sum
 #print axioms Erdos132.WeightedChordRows.cross_sector_sum
 #print axioms Erdos132.WeightedChordRows.double_internal
 #print axioms Erdos132.WeightedChordRows.cross_count
 #print axioms Erdos132.WeightedChordRows.aligned_physical_rows
+#print axioms Erdos132.WeightedChordRows.singleton_internal
+#print axioms Erdos132.WeightedChordRows.double_internal_positive
+#print axioms Erdos132.WeightedChordRows.aligned_rows_with_singleton
