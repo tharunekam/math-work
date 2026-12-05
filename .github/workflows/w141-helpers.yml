@@ -59,13 +59,19 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           cd formal
-          lake build FormalConjectures.ErdosProblems.64
-          mkdir -p OMAReductions .lake/build/lib/lean/OMAReductions
+          mkdir -p OMAReductions
+          cat >> lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
           for name in Erdos64.erdos_64.R4 Erdos64.erdos_64.R4.H1.R1 Erdos64.erdos_64.R4.H1.R1.H1.R1; do
             stem="R_${name//./_}"
             cp "../upstream/reductions/$name.lean" "OMAReductions/$stem.lean"
-            lake env lean -o ".lake/build/lib/lean/OMAReductions/$stem.olean" "OMAReductions/$stem.lean"
           done
+          lake build OMAReductions.R_Erdos64_erdos_64_R4_H1_R1_H1_R1
           rc=0
           files=../evidence/research/math-fleet/workers/w141/lean
           python3 - "$files" <<'PYTHON' > ../helper-order.txt
