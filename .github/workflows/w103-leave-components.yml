@@ -1,10 +1,12 @@
-name: Zero-codegree leave components
+name: Finite quadrilateral-free graph theorems
 on:
   push:
     branches: [research/math-fleet/w103]
     paths:
       - '.github/workflows/w103-leave-components.yml'
       - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/excess-spectral/LeaveComponents.lean'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/excess-spectral/Graph59.lean'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/apex/*.lean'
       - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/excess-spectral/CycleIndex.lean'
       - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/excess-spectral/check_components.py'
 permissions:
@@ -13,7 +15,7 @@ jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 110
     env:
       PACKET_ROOT: ${{ github.workspace }}/evidence/research/lefttosolve/Erdos552.erdos_552.parts.ii/w103
       RESULT: ${{ github.workspace }}/result
@@ -37,7 +39,7 @@ jobs:
           ref: 0df444a360eaa60ab8c11dca51a86af692955474
           path: mathlib
           persist-credentials: false
-      - name: Check the finite theorem in the pinned Mathlib project
+      - name: Check the finite theorems in the pinned Mathlib project
         shell: bash
         run: |
           set -euo pipefail
