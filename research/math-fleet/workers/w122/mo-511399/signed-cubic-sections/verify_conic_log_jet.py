@@ -70,4 +70,5 @@ def run(R):
     return dict(radius=R,off_line_exact_chord_derivatives=checked,cancelling_line=nulls)
 
 
-print(json.dumps(run(int(sys.argv[1])),indent=2))
+if __name__ == '__main__':
+    print(json.dumps(run(int(sys.argv[1])),indent=2))
