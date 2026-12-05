@@ -1,0 +1,38 @@
+name: Certify all five large characteristics in the five-prime Fibonacci-square census
+on:
+  push:
+    branches: [verification/w47-fibonacci-rectangle-kernel]
+    paths: ['.github/workflows/w47-five-square-ecpp.yml']
+permissions:
+  contents: read
+jobs:
+  ecpp:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0272ba0bf5fd18ed0177df54745684f369816b7a
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/index-obstructions/prime-plus-square
+      - name: Install PARI for certificate construction
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends pari-gp
+          gp --version
+      - name: Generate ECPP chains and verify them independently with Python
+        working-directory: research/math-fleet/workers/w47/runs/a154258/index-obstructions/prime-plus-square
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0272ba0bf5fd18ed0177df54745684f369816b7a
+          mkdir "$RUNNER_TEMP/five-prime-census"
+          gp -fq -s 256M five-large-primes.gp | tee "$RUNNER_TEMP/five-prime-census/chains.txt"
+          python3 check_five_ecpp.py "$RUNNER_TEMP/five-prime-census/chains.txt" | tee "$RUNNER_TEMP/five-prime-census/independent.log"
+          node enumerate-five.mjs 1 | tee "$RUNNER_TEMP/five-prime-census/odd-search.json"
+      - name: Preserve certificates and exact search
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-five-large-ecpp
+          path: ${{ runner.temp }}/five-prime-census/
