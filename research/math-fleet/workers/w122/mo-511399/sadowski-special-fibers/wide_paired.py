@@ -5,6 +5,7 @@ import json,sys
 from integral_classes import kernel,mask,integer,necessary
 from recover_cover import classes,rank_record
 from short_units import short_unit
+from long_pell import large_unit
 from stream_wide import data_index
 from prescribed_rank import root
 from segments import rows
@@ -21,7 +22,7 @@ def profile(idx,limit):
         legs=[]
         for i,j in combinations(range(3),2):
             D=integer(mask(abc[i]*abc[j]*ds[3-i-j],S),S)
-            if D not in units:units[D]=short_unit(D,limit) if D!=1 else None
+            if D not in units:units[D]=(large_unit if limit>25000 else short_unit)(D,limit) if D!=1 else None
             if D==1:legs.append([0,D,i,j,0])
             elif units[D]:
                 E,F,k=units[D];legs.append([E.bit_length(),D,i,j,k])

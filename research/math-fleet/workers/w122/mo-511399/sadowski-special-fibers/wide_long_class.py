@@ -12,7 +12,9 @@ from hashlib import sha256
 
 def do(i,j):
     f=root/f'wide-paired-{i}.json';rec=json.loads(f.read_bytes());z=rec['classes'][j];abc=rec['abc']
-    hints=next(v for ix,jx,v in json.loads((root/'wide-missing-regulators.json').read_bytes()) if (ix,jx)==(i,j))
+    hintfile=root/f'wide-estimate-{i}.json'
+    if not hintfile.exists():hintfile=root/'wide-missing-regulators.json'
+    hints=next(v for ix,jx,v in json.loads(hintfile.read_bytes()) if (ix,jx)==(i,j))
     Ds={prod(p for p,e in factorint(abc[l]*abc[m]*z['squarefree'][3-l-m]).items() if e%2):(l,m) for l,m in combinations(range(3),2)}
     ops=[];legs=[];limit=rec['limit']
     for estimate,D in hints[:2]:

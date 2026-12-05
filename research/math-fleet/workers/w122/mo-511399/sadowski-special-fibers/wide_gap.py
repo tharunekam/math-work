@@ -10,6 +10,8 @@ from exact_log import convergents
 from fast_project import fast_records
 from paired_pell import make_leg
 from short_units import short_unit
+from long_pell import large_unit,long_records
+from flint import fmpz
 import pell_fibers,w10_follow
 from prescribed_rank import root
 from census_height import verified_model
@@ -66,14 +68,20 @@ def run(idx,select):
     if len(ops)<2:raise ValueError('second Pell unit not yet found')
     legs=[]
     for bits,D,i,j,period in ops[:2]:
-        assert D>1;E,F,k=short_unit(D,rec['limit']);assert k==period and E.bit_length()==bits
-        l=make_leg(abc[i],abc[j],D,E,F);assert l['h']>l['k'] and l['h']>=l['g']
+        assert D>1;E,F,k=(large_unit if bits>40000 else short_unit)(D,rec['limit']);assert k==period and E.bit_length()==bits
+        if bits>40000:
+            a,b=abc[i],abc[j];n=b-a;h=2*a*b;seeds={(n,0)}
+            limit=int(((fmpz(n)**2*(fmpz(E)+1))//2).isqrt())
+            for u,v in long_records(D,n,factorint(n),limit):seeds.update(((u,v),(u,-v)))
+            l=dict(a=a,b=b,k=n,h=h,g=a+b,D=D,E=E,F=F,seeds=sorted(seeds))
+        else:l=make_leg(abc[i],abc[j],D,E,F)
+        assert l['h']>l['k'] and l['h']>=l['g']
         legs.append(l)
     proof=paircheck(*legs)
     # For x>=8, the logarithm of the quotient has absolute value <=8/x.
     # The grid proof gives absolute value >1/(1000q), with q<=10^280.
     assert 8000*int(proof['max_q']) < 10**285
-    z=dict(index=idx,abc=abc,squarefree=z['squarefree'],curve_rank_upper=rec['rank'],legs=[dict(D=l['D'],seed_count=len(l['seeds']),unit_bits=l['E'].bit_length(),unit_sha256=sha256(str(l['E']).encode()).hexdigest()) for l in legs],**proof)
+    z=dict(index=idx,abc=abc,squarefree=z['squarefree'],curve_rank_upper=rec['rank'],legs=[dict(D=l['D'],seed_count=len(l['seeds']),unit_bits=l['E'].bit_length(),unit_sha256=sha256(fmpz(l['E']).str().encode()).hexdigest()) for l in legs],**proof)
     (root/f'wide-gap-{idx}-{select}.json').write_text(json.dumps(z,separators=(',',':'))+'\n');print(idx,select,proof['pairs'],[len(l['seeds']) for l in legs],flush=True)
 
 if __name__=='__main__':
