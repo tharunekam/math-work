@@ -5,11 +5,11 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-05T03:14:02Z",
+  "timestamp": "2026-12-05T03:25:25Z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "abfd4af6241c62e6e0cb9cb5b368eed2c1569262",
+  "operations_claim_commit": "d462f6dbb4898a71f65f0733116e900d03920dd9",
   "generation": 1,
-  "expires_at": "2026-12-05T04:35:27Z",
+  "expires_at": "2026-12-05T04:55:42Z",
   "upstream_path": "proofs/Erdos241.erdos_241.lean",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "scope": "Full B3 asymptotic f(N,3) ~ N^(1/3), with repetitions allowed.",
@@ -361,7 +361,7 @@
     "official_checked": false
   },
   "pending_development_check": {
-    "status": "requested_unverified",
+    "status": "development_passed",
     "requested_at": "2026-12-05T03:13:10Z",
     "scope": "complete transitive source closure for the two listed endpoints",
     "requested_endpoints": [
@@ -397,7 +397,9 @@
     "previous_source_commit": "1d47a4876e723bb3b21192efedeafc9496dcc4b8",
     "run_id": 47472016621,
     "job_id": 145522582257,
-    "source_commit": "83aedd1d31a520c3e8be46090686e3c9f8ee27d7"
+    "source_commit": "83aedd1d31a520c3e8be46090686e3c9f8ee27d7",
+    "receipt_sha256": "3e83d1fe3319d63fb47bf43e8dba81644c7225a92cdf9a9e6c946d87eb93b028",
+    "passed_declarations": 326
   },
   "cumulative_source_catalog": {
     "path": "research/math-fleet/workers/w34/checker/development-catalog.json",
@@ -618,53 +620,25 @@
     ]
   },
   "latest_core_development_check": {
-    "run_id": 47470641200,
-    "job_id": 145518133691,
-    "source_commit": "1d47a4876e723bb3b21192efedeafc9496dcc4b8",
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47470641200",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47470641200/artifact/development-receipt.json",
-    "receipt_sha256": "128f9b695d0b2505fade5ac1c3d57d956a8aac3469570171888333349e474103",
-    "receipt_git_blob": "0a7952338205a05893125cf6fd5d347a557f216f",
-    "artifact_id": 15911853688,
-    "artifact_zip_sha256": "dc376fe9806899f727c7dbf048edb35155dba0d30d62fc3bbf485f16529b9def",
-    "status": "development_failed",
-    "requested_modules": 70,
-    "requested_declarations": 335,
-    "passing_modules": 65,
-    "passed_declarations": 324,
+    "run_id": 47472016621,
+    "job_id": 145522582257,
+    "source_commit": "83aedd1d31a520c3e8be46090686e3c9f8ee27d7",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47472016621",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47472016621/artifact/development-receipt.json",
+    "receipt_sha256": "3e83d1fe3319d63fb47bf43e8dba81644c7225a92cdf9a9e6c946d87eb93b028",
+    "receipt_git_blob": "2d3af41444b8cac728aed4776629871f1b1bbf10",
+    "artifact_id": 15912931174,
+    "artifact_zip_sha256": "856dbd3aa5ebb0fd025cfe68515aaa83e34849c77b9b20114debc592ad6dd949",
+    "status": "development_passed",
+    "requested_modules": 69,
+    "requested_declarations": 326,
+    "passing_modules": 69,
+    "passed_declarations": 326,
     "standard_axioms_only": true,
     "official_checked": false,
-    "directly_failed_modules": [
-      "W34ArcInverse"
-    ],
-    "failed_modules": [
-      "W34ArcInverse",
-      "W34B3ArcInverse",
-      "W34FourierPeakInverse",
-      "W34SpreadPeak",
-      "W34SeparatedRoot"
-    ],
-    "compile_warnings": [
-      {
-        "module": "W34PerfectClassification",
-        "headers": [
-          "W34PerfectClassification.lean:33:2: warning: Try this: ",
-          "W34PerfectClassification.lean:34:2: warning: Try this: "
-        ]
-      },
-      {
-        "module": "W34LatticeStrip",
-        "headers": [
-          "W34LatticeStrip.lean:57:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
-        ]
-      },
-      {
-        "module": "W34SpreadReduction",
-        "headers": [
-          "W34SpreadReduction.lean:29:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead."
-        ]
-      }
-    ],
+    "directly_failed_modules": [],
+    "failed_modules": [],
+    "compile_warnings": [],
     "accepted_module_names": [
       "W34Signed",
       "W34Affine",
@@ -727,15 +701,19 @@
       "W34LatticeStrip",
       "W34StripCollinearity",
       "W34RootLimsup",
+      "W34ArcInverse",
+      "W34B3ArcInverse",
       "W34FourierPeak",
+      "W34FourierPeakInverse",
       "W34ResidueCompression",
       "W34SpreadReduction",
-      "W34FiniteRecords"
+      "W34SpreadPeak",
+      "W34SeparatedRoot"
     ],
     "canonical_lower": {
       "requested": true,
       "status": "built",
-      "reference_git_blob": "cb8ec9107acfe60e5abfd61eead06b9978b80977",
+      "reference_git_blob": "3df2753eb79a5027116c28132a65eedba3979ac7",
       "source": {
         "commit": "376d9f4680c31697433c5452c268a9c3feadc85c",
         "path": "proofs/Erdos241.erdos_241.variants.lower_bound.lean",
@@ -757,14 +735,14 @@
         ]
       },
       "error": null,
-      "compile_seconds": 28.383,
-      "audit_seconds": 4.425,
+      "compile_seconds": 27.963,
+      "audit_seconds": 4.324,
       "standard_axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "olean_sha256": "6363eb9c2b956db4088afe56d86fa2b3449718155b80b3c40a6cbf5262e2d7c9",
+      "olean_sha256": "45a299c64243b372bcc9151dc836dbbd801ba1dc549ba775db429e2fd48ec83f",
       "compiler_log_bytes": 575
     }
   },
@@ -803,9 +781,9 @@
     ]
   },
   "verified_finite_group_classification": {
-    "run_id": 47470641200,
-    "source_commit": "1d47a4876e723bb3b21192efedeafc9496dcc4b8",
-    "receipt_sha256": "128f9b695d0b2505fade5ac1c3d57d956a8aac3469570171888333349e474103",
+    "run_id": 47472016621,
+    "source_commit": "83aedd1d31a520c3e8be46090686e3c9f8ee27d7",
+    "receipt_sha256": "3e83d1fe3319d63fb47bf43e8dba81644c7225a92cdf9a9e6c946d87eb93b028",
     "accepted_declarations": [
       "W34PerfectClassification.exists_signed_hole",
       "W34PerfectClassification.signedSupport_ne_univ",

@@ -453,3 +453,11 @@ This request recompiles the complete transitive source closures of the finite-gr
 ## 2026-12-05T03:14:02Z Exact current-source coverage
 
 At source 83aedd1d31a520c3e8be46090686e3c9f8ee27d7, 141 of 159 inventory modules and 795 of 872 named declarations have matching complete dependency closures in the listed archived receipts. The index under checks/coverage-current-sources-20261205T0313Z.json records each module, its direct imports, current hash and matching run. It preserves separate historical proof claims for sources replaced by later linter cleanups. The current core request contains 69 modules/326 named audits for PerfectClassification and SeparatedRoot. The digit/residue and White requests have separate source and run pointers. The original root remains open.
+
+## 2026-12-05T03:25:25Z core development result
+
+Run 47472016621 on 83aedd1d31a520c3e8be46090686e3c9f8ee27d7 compiled and audited 69 of 69 modules (326 of 326 requested names). Accepted declarations use the standard allowed axioms. Arithmetic or analytic conclusions remain scoped to their accepted statements. The development job recorded 0 direct failures. The other failed modules, if present, are identified individually in the original receipt. 0 accepted modules had nonempty compiler output. The unmodified artifact members, including actual compile and audit invocations, are under checks/run-47472016621/artifact, with provenance beside them. The complete original interval theorem remains IN_PROGRESS with one explicit cubic-density gap.
+
+The complete finite abelian group signed-support classification is verified in this receipt. For every B3 subset A with at least four elements there exists a group element outside A+A−A. This finite result does not supply the coefficient-one upper bound in the original interval problem.
+
+Additional accepted statements: W34VerifiedLowerBridge.root_iff_density_limits, W34RootLimsup.root_iff_upperLimit_one, W34SpreadReduction.root_iff_spreadUpper, W34FourierPeak.captured_arc, W34SeparatedRoot.root_iff_separatedUpper.
