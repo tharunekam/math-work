@@ -93,7 +93,20 @@ jobs:
           (cd canonical && sha256sum "$proof") | tee results/proof.sha256
           cd canonical
           status=0
-          OMA_FC="$GITHUB_WORKSPACE/formal" bash tools/check.sh "$proof" "$GITHUB_WORKSPACE/results/verdict.json" > "$GITHUB_WORKSPACE/results/check.log" 2>&1 || status=$?
+          BASH_XTRACEFD=3 OMA_FC="$GITHUB_WORKSPACE/formal" bash -x tools/check.sh "$proof" "$GITHUB_WORKSPACE/results/verdict.json" 3>"$RUNNER_TEMP/w156-stock.trace" > "$GITHUB_WORKSPACE/results/check.log" 2>&1 || status=$?
+          python - "$RUNNER_TEMP/w156-stock.trace" "$GITHUB_WORKSPACE/results/lean-diagnostics.log" <<'PY'
+          import json
+          import pathlib
+          import re
+          import sys
+          trace = pathlib.Path(sys.argv[1]).read_text(errors="replace")
+          pattern = re.compile(r'\{[^\n]*?"severity"\s*:\s*"(?:error|warning)"[^\n]*?\}(?=\n|$)')
+          all_matches = dict.fromkeys(pattern.findall(trace))
+          with open(sys.argv[2], "w") as out:
+              for message in all_matches:
+                  print(message, file=out)
+          PY
+          rm -f "$RUNNER_TEMP/w156-stock.trace"
           cat "$GITHUB_WORKSPACE/results/check.log"
           cat "$GITHUB_WORKSPACE/results/verdict.json"
           test "$status" = 0
