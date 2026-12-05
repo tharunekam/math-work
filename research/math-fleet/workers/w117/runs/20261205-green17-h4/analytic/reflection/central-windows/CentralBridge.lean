@@ -5,7 +5,7 @@ import CanonicalMirror280
 namespace Green17Mirror280.Central
 open Green17Mirror280 Green17Mirror280.Single Green17Dyadic
 
-private theorem good279 (f : Nat → Bool) (red : NoAP 279 2 f true) (blue : NoAP 279 16 f false) :
+theorem good279 (f : Nat → Bool) (red : NoAP 279 2 f true) (blue : NoAP 279 16 f false) :
     all279.eval f=true := by
   have block (m : Nat) (p : Bool) (free : NoAP 279 m f (!p))
       {c : List (Nat × Bool)} (hc : c∈family279 m p) : c.any (fun l => f l.1==l.2)=true := by
