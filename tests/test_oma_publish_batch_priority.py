@@ -89,17 +89,28 @@ class BatchPriority(TestCase):
         })
 
     def test_fork_sync_without_local_history_uses_a_server_verified_fast_forward(self):
-        old, canonical = "a" * 40, "b" * 40
-        for after in (old, canonical):
-            with self.subTest(after=after), ExitStack() as stack:
+        old, canonical, concurrent = (letter * 40 for letter in "abc")
+        for observed, after in ((old, old), (old, canonical), (canonical, canonical), (concurrent, concurrent)):
+            with self.subTest(observed=observed, after=after), ExitStack() as stack:
                 stack.enter_context(mock.patch.object(publisher, "fork_main_tip", side_effect=[old, after]))
                 stack.enter_context(mock.patch.object(publisher, "local_commit", return_value=False))
                 api = stack.enter_context(mock.patch.object(
                     publisher, "gh_json", side_effect=publisher.Unavailable("response lost")))
+                lookup = stack.enter_context(mock.patch.object(
+                    publisher, "github_main_ref", return_value={"id": "fork-main", "target": {"oid": observed}}))
+                graphql = stack.enter_context(mock.patch.object(
+                    publisher, "publisher_graphql", side_effect=publisher.Unavailable("response lost")))
                 git = stack.enter_context(mock.patch.object(publisher, "run"))
                 result = publisher.sync_fork_main("fork", canonical, False)
             api.assert_called_once_with("--method", "PATCH", f"repos/{publisher.FORK}/git/refs/heads/main",
                                         "-f", f"sha={canonical}", "-F", "force=false")
+            lookup.assert_called_once_with(publisher.FORK)
+            if observed == old:
+                graphql.assert_called_once()
+                self.assertIn("force: false", graphql.call_args.args[0])
+                self.assertEqual(graphql.call_args.kwargs, {"ref": "fork-main", "head": canonical})
+            else:
+                graphql.assert_not_called()
             git.assert_not_called()
             self.assertEqual(result, {"status": "current" if after == canonical else "retry",
                                       "head": after, "upstream": canonical})
@@ -236,6 +247,35 @@ build_open_paths() {{
         self.assertEqual(selected(available[:1]), [])
         self.assertEqual(selected(available[:1], {statement: "a" * 40}), [proof])
         self.assertEqual(selected(older + available), [row["path"] for row in older])
+
+    def test_publisher_reports_incomplete_groups_as_waiting(self):
+        pair = [LATIN, A172125]
+        candidates = [
+            {"path": path, "source": path.encode(), "digest": publisher.sha256(path.encode()), "paired_paths": pair}
+            for path in pair
+        ]
+        state = {"batches": {}, "receipts": {}}
+        args = SimpleNamespace(math_work=None, oma=None, state_dir=None, dry_run=True)
+        upstream = {"head": "a" * 40, "files": {}}
+        with ExitStack() as stack:
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            patch("fetch_context", return_value=("main", {"targets": {}}, upstream))
+            patch("load_starter_batches")
+            patch("load_verified_fork")
+            patch("sync_fork_main")
+            patch("own_open_paths", return_value=set())
+            patch("checked_worker_candidates", return_value=[])
+            patch("archived_ready", return_value=candidates)
+            patch("retired_ready", return_value=[])
+            earlier = patch("earlier_paths", return_value={LATIN: 123})
+            publisher.publish(args, None, state, priority_paths=lambda _: set())
+            self.assertEqual(state["handoff_status"]["awaiting_submission_group"], 1)
+            self.assertEqual(state["handoff_status"]["ready_for_checker"], 0)
+            earlier.return_value = {}
+            publisher.publish(args, None, state, priority_paths=lambda _: set())
+            self.assertEqual(state["handoff_status"]["awaiting_submission_group"], 0)
+            self.assertEqual(state["handoff_status"]["ready_for_checker"], 2)
 
     def test_archive_keeps_four_leaves_with_their_reduction(self):
         parent = "reductions/mo-1234.R1.lean"

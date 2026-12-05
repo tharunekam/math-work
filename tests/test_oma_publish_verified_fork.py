@@ -197,6 +197,38 @@ class VerifiedForkTests(TestCase):
             publisher.verified_fork_current("math-work", "fork", entry, self.upstream, {}, "state")
 
 
+class VerifiedCatalogTests(TestCase):
+    def test_only_unrelated_lean_status_annotations_preserve_verified_inputs(self):
+        catalog = {"meta": {"upstreamCommit": "pinned"}, "problems": [
+            {"id": "Erdos107.erdos_107", "erdosState": "open"},
+            {"id": "Erdos111.erdos_111", "erdosState": "disproved"}]}
+        batch = {"base": "old", "verified_fork": True,
+                 "files": {"proofs/Erdos107.erdos_107.R1.H2.lean": "a" * 40}}
+        new = deepcopy(catalog)
+        new["problems"][1]["erdosState"] = "disproved (Lean)"
+        with mock.patch.object(publisher, "git_text", return_value="data/catalog.json") as changed, \
+                mock.patch.object(publisher, "tree", return_value=publisher.CATALOG_STATUS_READERS) as readers, \
+                mock.patch.object(publisher, "repo_json", side_effect=lambda _, rev, __:
+                                  deepcopy(catalog if rev == "old" else new)):
+            def current():
+                return publisher.check_batch_inputs("repo", "new", batch)
+            self.assertTrue(current())
+            batch["verified_fork"] = False
+            self.assertFalse(current())
+            batch["verified_fork"] = True
+            for obj, key, value in [(new["problems"][0], "erdosState", "open (Lean)"),
+                                    (new["problems"][1], "erdosState", "proved (Lean)"),
+                                    (new["meta"], "upstreamCommit", "another pin"),
+                                    (new["problems"][1], "statement", "another statement")]:
+                with self.subTest(key=key, value=value), mock.patch.dict(obj, {key: value}):
+                    self.assertFalse(current())
+            readers.return_value = {}
+            self.assertFalse(current())
+            readers.return_value = publisher.CATALOG_STATUS_READERS
+            changed.return_value = "data/catalog.json\ntools/oma_stage.lean"
+            self.assertFalse(current())
+
+
 class VerifiedGitPriorityTests(TestCase):
     def history(self, state_dir):
         oma = state_dir / "fixture"

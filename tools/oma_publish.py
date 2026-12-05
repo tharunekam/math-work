@@ -43,6 +43,8 @@ BATCH_REF = re.compile(r"oma/batch-[A-Za-z0-9-]{1,80}")
 LABEL = "com.tharunekam.math-work-publisher"
 INTERVAL = 1800
 CHECKS_PER_RUN = 6
+CATALOG_STATUS_READERS = {"tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+                          "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61"}
 SOURCE_DIRECTORIES = ("proofs", "reductions", "statements")
 SITE_CONSENT = ("I publish these files under the Apache License 2.0, as when opening a pull request to "
                 "lefttosolve2/open-math-agents (consent v1)")
@@ -732,7 +734,7 @@ def retry_cooling_down(cached, row, state_dir):
     return True
 
 
-def check_inputs(requested, upstream_files):
+def check_inputs(requested, upstream_files, *, limit=CHECKS_PER_RUN):
     available = {row["path"]: row for row in requested}
     selected = {}
     for path, row in available.items():
@@ -740,7 +742,7 @@ def check_inputs(requested, upstream_files):
             continue
         group = row.get("paired_paths", [path])
         needed = [member for member in group if member == path or member not in upstream_files]
-        if any(member not in available for member in needed) or len(selected.keys() | set(needed)) > CHECKS_PER_RUN:
+        if any(member not in available for member in needed) or len(selected.keys() | set(needed)) > limit:
             continue
         staged = set(selected)
         for member in needed:
@@ -843,6 +845,20 @@ def prepare_batch(oma, base, accepted, state_dir):
                                for path, row in accepted.items() if row["worker"]}}
 
 
+def catalog_with_checked_statuses(oma, revision, checked_ids):
+    catalog = repo_json(oma, revision, "data/catalog.json")
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("problems"), list):
+        raise ValueError("invalid upstream problem catalog")
+    for row in catalog["problems"]:
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+            raise ValueError("invalid upstream catalog row")
+        status = row.get("erdosState")
+        if row["id"] not in checked_ids and isinstance(status, str) and status in {
+                "open (Lean)", "proved (Lean)", "disproved (Lean)", "solved (Lean)"}:
+            row["erdosState"] = status.removesuffix(" (Lean)")
+    return json.dumps(catalog, sort_keys=True, separators=(",", ":"))
+
+
 def check_batch_inputs(oma, upstream, batch):
     # Preserve the checked definitions and tool inputs while retrying a batch.
     proof_inputs = {"tools/check.sh", "tools/lint.py", "tools/oma_stage.lean",
@@ -855,7 +871,18 @@ def check_batch_inputs(oma, upstream, batch):
         root = re.split(r"\.R[0-9]+(?=\.|$)", target, maxsplit=1)[0]
         proof_inputs.add(f"statements/{root}.lean")
     changed = git_text(oma, "diff", "--name-only", batch["base"], upstream, "--", *sorted(proof_inputs))
-    return not changed
+    if changed != "data/catalog.json" or not batch.get("verified_fork"):
+        return not changed
+    # These stock readers use the formal-conjectures pin and classify the target
+    # by the leading status word. Keep the original full-blob check for other versions.
+    if tree(oma, upstream, sorted(CATALOG_STATUS_READERS)) != CATALOG_STATUS_READERS:
+        return False
+    checked_ids = set()
+    for path in batch["files"]:
+        parts = Path(path).stem.split(".")
+        checked_ids.update(".".join(parts[:end]) for end in range(1, len(parts) + 1))
+    return (catalog_with_checked_statuses(oma, batch["base"], checked_ids)
+            == catalog_with_checked_statuses(oma, upstream, checked_ids))
 
 
 def create_pr(batch):
@@ -1563,10 +1590,10 @@ def upstream_tree_snapshot(oma, canonical):
             "unavailable_directories": unavailable_dirs}
 
 
-def github_main(repository):
+def github_main_ref(repository):
     query = """query($owner: String!, $name: String!) {
       repository(owner: $owner, name: $name) { nameWithOwner ref(qualifiedName: "refs/heads/main") {
-        name target { oid }
+        id name target { oid }
       } }
     }"""
     owner, name = repository.split("/")
@@ -1574,7 +1601,11 @@ def github_main(repository):
     if (not repo or repo["nameWithOwner"].lower() != repository or not repo["ref"]
             or repo["ref"]["name"] != "main" or not GIT_SHA.fullmatch(repo["ref"]["target"]["oid"] or "")):
         raise Unavailable(f"GitHub did not confirm the main ref for {repository}")
-    return repo["ref"]["target"]["oid"]
+    return repo["ref"]
+
+
+def github_main(repository):
+    return github_main_ref(repository)["target"]["oid"]
 
 
 def signed_checkout(oma, state_dir):
@@ -1677,6 +1708,21 @@ def fork_main_tip(oma):
     return fork_tip(oma, "main")
 
 
+def fast_forward_fork_on_github(before, canonical):
+    try:
+        gh_json("--method", "PATCH", f"repos/{FORK}/git/refs/heads/main", "-f", f"sha={canonical}",
+                "-F", "force=false")
+    except (Unavailable, ValueError):
+        ref = github_main_ref(FORK)
+        # The REST request may have succeeded or another publisher may have
+        # advanced the fork. Retry only from the head we originally observed.
+        if ref["target"]["oid"] == before:
+            mutation = """mutation($ref: ID!, $head: GitObjectID!) {
+              updateRef(input: {refId: $ref, oid: $head, force: false}) { ref { target { oid } } }
+            }"""
+            publisher_graphql(mutation, ref=ref["id"], head=canonical)
+
+
 def sync_fork_main(oma, canonical, dry_run):
     before = fork_main_tip(oma)
     if before == canonical:
@@ -1697,9 +1743,8 @@ def sync_fork_main(oma, canonical, dry_run):
         else:
             # The upstream commit is in GitHub's fork network. Ask GitHub to
             # verify the fast-forward when the full checkout lacks the commit.
-            gh_json("--method", "PATCH", f"repos/{FORK}/git/refs/heads/main", "-f", f"sha={canonical}",
-                    "-F", "force=false")
-    except (Unavailable, ValueError):
+            fast_forward_fork_on_github(before, canonical)
+    except (Unavailable, ValueError, KeyError):
         pass  # Read the actual remote ref after an uncertain response.
     after = fork_main_tip(oma)
     return {"status": "current" if after == canonical else "retry", "head": after, "upstream": canonical}
@@ -2148,12 +2193,15 @@ def publish(args, state_file, state, priority_paths=None):
                                            and upstream_paths_known(upstream, [row["path"]])]
     staged = {row["path"] for row in checkable}
     unblocked = [row for row in checkable if not waiting_for_prerequisite(row, upstream["files"], staged)]
+    # Count all complete groups independently of this run's checker budget.
+    ready = check_inputs(unblocked, upstream["files"], limit=len(unblocked))
     state["handoff_status"].update(earlier_pull_request_files=len(earlier_prs),
                                    earlier_receipt_files=len(earlier_receipts),
                                    held_for_filing_order=len(competitors),
                                    awaiting_git_checkout=len(eligible) - len(checkable),
                                    awaiting_prerequisite=len(checkable) - len(unblocked),
-                                   ready_for_checker=len(unblocked))
+                                   awaiting_submission_group=len(unblocked) - len(ready),
+                                   ready_for_checker=len(ready))
     if args.dry_run:
         return
     accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, unblocked, state["receipts"])
