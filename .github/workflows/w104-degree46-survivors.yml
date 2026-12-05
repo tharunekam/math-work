@@ -1,0 +1,68 @@
+name: W104 degree-46 surviving powers full-field replay
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree46-survivors.yml'
+      - 'research/math-fleet/workers/w104/runs/degree46-finished/resolve_slice.py'
+      - 'research/math-fleet/workers/w104/runs/degree46-finished/selected-slices.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  ROOT: research/math-fleet/workers/w104/runs
+jobs:
+  select:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    outputs:
+      indices: ${{ steps.list.outputs.indices }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs/degree46-finished
+      - id: list
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ['ROOT'])/'degree46-finished/selected-slices.json').read_text())
+          assert d['screen_run']==47512733169 and all(i in range(24) for i in d['slices'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('indices='+json.dumps(d['slices']),file=f)
+          PY
+  verify:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        index: ${{ fromJSON(needs.select.outputs.indices) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree46-finished
+            research/math-fleet/workers/w104/runs/quadratic-census
+            research/math-fleet/workers/w104/runs/fixed-cores-finite
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47512733169
+          name: degree46-slice-${{ matrix.index }}
+          path: screen
+      - name: Resolve all actual residuals and replay original powers
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -mpclmul "$ROOT/degree46-finished/sparse_norm.cpp" -o "$RUNNER_TEMP/sparse"
+          g++ -std=c++17 -O3 -mpclmul "$ROOT/quadratic-census/lowmem_collision.cpp" -o "$RUNNER_TEMP/general"
+          python3 "$ROOT/degree46-finished/resolve_slice.py" ${{ matrix.index }} screen outcome "$RUNNER_TEMP/sparse" "$RUNNER_TEMP/general"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-degree46-slice-${{ matrix.index }}
+          path: outcome/
+          if-no-files-found: error
