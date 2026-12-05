@@ -56,6 +56,8 @@ end W40CompactRoot
 import CompactRoot
 {imports}
 
+/-! The 95 compact geometric cases and 61 reflected pairs prove the original Erdős 107 reduction target. -/
+
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 10000000 in
 theorem W40CompactHybrid.solution : {TARGET} :=
