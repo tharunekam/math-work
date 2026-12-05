@@ -45,13 +45,15 @@ theorem shift_iff {A : Finset ℕ} (hA : IsB3 A) {x y : ℕ} (hx : x ∈ A)
     · exact ⟨p, hp, by omega⟩
     exact (hxy (signedTriple_unique hA hp hq hx hr hw hy hnat hxp hxq).1).elim
   · rintro ⟨z, hz, rfl⟩
-    exact ⟨sum_mem hx hz, by convert sum_mem hy hz using 1 <;> ring⟩
+    refine ⟨sum_mem hx hz, ?_⟩
+    convert sum_mem hy hz using 1
+    ring
 
 /-- In the order a → b → c every translated copy of (a,b,c) starts a chain. -/
 theorem forward_starts {A : Finset ℕ} (hA : IsB3 A) {a b c : ℕ}
     (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A) (hab : a ≠ b) :
     starts A ((b : ℤ) - a) ((c : ℤ) - b) =
-      A.image (fun z => (a : ℤ) + z) := by
+      A.image (fun z : ℕ => (a : ℤ) + (z : ℤ)) := by
   ext s
   constructor
   · intro hs
@@ -61,8 +63,10 @@ theorem forward_starts {A : Finset ℕ} (hA : IsB3 A) {a b c : ℕ}
   · intro hs
     obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hs
     refine Finset.mem_filter.mpr ⟨sum_mem ha hz, ?_, ?_⟩
-    · convert sum_mem hb hz using 1 <;> ring
-    · convert sum_mem hc hz using 1 <;> ring
+    · convert sum_mem hb hz using 1
+      ring
+    · convert sum_mem hc hz using 1
+      ring
 
 /-- In the reverse lag order the only chain passes through the sums of the
 three two-element subsets of {a,b,c}. -/
@@ -85,8 +89,10 @@ theorem reverse_starts {A : Finset ℕ} (hA : IsB3 A) {a b c : ℕ}
   · intro hs
     obtain rfl := Finset.mem_singleton.mp hs
     refine Finset.mem_filter.mpr ⟨sum_mem ha hb, ?_, ?_⟩
-    · convert sum_mem ha hc using 1 <;> ring
-    · convert sum_mem hb hc using 1 <;> ring
+    · convert sum_mem ha hc using 1
+      ring
+    · convert sum_mem hb hc using 1
+      ring
 
 /-- Exact ordered correlation imbalance for every distinct triple, without averaging. -/
 theorem ordered_counts {A : Finset ℕ} (hA : IsB3 A) {a b c : ℕ}
