@@ -127,7 +127,8 @@ theorem marked_shadow {m n : ℕ} {Y : Family m} {q : Face m} {v : Fin m}
   let edges := qᶜ.image (fun j => insert j (q.erase v))
   have inj : Set.InjOn (fun j => insert j (q.erase v)) (↑qᶜ : Set (Fin m)) := by
     intro i hi j _ same
-    have mem : i∈insert j (q.erase v) := same ▸ Finset.mem_insert_self _ _
+    change insert i (q.erase v)=insert j (q.erase v) at same
+    have mem : i∈insert j (q.erase v) := by rw [←same]; exact Finset.mem_insert_self _ _
     exact (Finset.mem_insert.mp mem).elim id (fun h => False.elim ((Finset.mem_compl.mp hi) (Finset.mem_of_mem_erase h)))
   have count : edges.card=m-n+1 := by
     rw [show edges=qᶜ.image (fun j => insert j (q.erase v)) by rfl,Finset.card_image_of_injOn inj,
@@ -142,7 +143,8 @@ theorem marked_shadow {m n : ℕ} {Y : Family m} {q : Face m} {v : Fin m}
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_,?_,?_⟩
     · rw [Finset.card_insert_of_notMem je,Finset.card_erase_of_mem vq,dq]
       omega
-    · exact Finset.notMem_insert.mpr ⟨Ne.symm jv,Finset.notMem_erase _ _⟩
+    · intro hv
+      exact (Finset.mem_insert.mp hv).elim (fun h => jv h.symm) (Finset.notMem_erase _ _)
     · rw [Finset.insert_comm,Finset.insert_erase vq]
       exact fun h => out (complex.2 _ h _ ⟨v,vq⟩ (Finset.subset_insert _ _))
   exact count ▸ Finset.card_le_card sub
