@@ -1,0 +1,57 @@
+name: Verify publication state for the W50 exact handoff
+on:
+  push:
+    branches: [research/w68-claim-refresh-20261205]
+    paths: [.github/workflows/w68-handoff-delivery.yml]
+permissions:
+  contents: read
+jobs:
+  delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Inspect site priority, current trees and fork submission
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, json, pathlib, subprocess, tempfile, urllib.parse, urllib.request
+          def emit(key,value):
+              print('W50_EVIDENCE',json.dumps([key,value],sort_keys=True,separators=(',',':')),flush=True)
+          p='proofs/erdos-132.R1.H1.R2.H3.R1.H1.lean'
+          q='reductions/erdos-132.R1.H1.R2.H3.R1.lean'
+          group=[p,'reductions/Erdos30.erdos_30.R3.H2.R1.H2.R2.lean','proofs/Erdos30.erdos_30.R3.H2.R1.H2.R2.H1.lean','proofs/Erdos1052.erdos_1052.R49.H2.R1.H3.lean']
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'tharunekam-math-work-publication-readback','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=18) as response:
+                  return json.load(response)
+          for endpoint in ('queue','pending'):
+              url='https://lefttosolve.com/api/'+endpoint+'?'+urllib.parse.urlencode({'view':'earliest','paths':','.join(group)})
+              try:
+                  data=get(url)
+                  emit(endpoint,{k:v for k,v in data.items() if k in ('enabled','live','at','listedFrom','earliest','mode')})
+              except Exception as exc:emit(endpoint,{'unverified':str(exc)})
+          api='https://github.com/lefttosolve2/open-math-agents.git'
+          fork='https://github.com/tharunekam/open-math-agents.git'
+          fork_ref='refs/heads/w50-erdos-132-seven-point-proof'
+          pr_ref='refs/pull/186931/head'
+          def git(*args):
+              return subprocess.check_output(['git',*args],text=True,stderr=subprocess.DEVNULL,timeout=90)
+          refs={}
+          for key,repo,ref in [('upstream_main',api,'refs/heads/main'),('fork_head',fork,fork_ref),('foreign_batch',api,pr_ref)]:
+              try:refs[key]=git('ls-remote',repo,ref).strip().split()[0]
+              except Exception as exc:emit(key,{'unverified':str(exc)})
+          emit('refs',refs)
+          for key,sha in refs.items():
+              with tempfile.TemporaryDirectory() as tmp:
+                  try:
+                      git('-C',tmp,'init','-q','--bare')
+                      src=fork if key=='fork_head' else api
+                      git('-C',tmp,'fetch','-q','--no-write-fetch-head','--depth=1','--filter=blob:none','--no-tags',src,sha)
+                      emit(key,{'commit':sha,'target_and_prerequisite_tree_entries':git('-C',tmp,'ls-tree','-r',sha,'--',p,q).splitlines()})
+                  except Exception as exc:emit(key,{'unverified':str(exc)})
+          args=['gh','api','--method','GET','repos/lefttosolve2/open-math-agents/pulls','-f','state=all','-f','head=tharunekam:w50-erdos-132-seven-point-proof','-f','per_page=25','--jq','map({number,state,merged_at,head:.head.sha,base:.base.ref})']
+          result=subprocess.run(args,text=True,capture_output=True,timeout=45)
+          emit('submission_fork_head_prs',json.loads(result.stdout) if not result.returncode else {'unverified':result.stderr[:250]})
+          emit('as_of',datetime.datetime.now(datetime.timezone.utc).isoformat())
+          PY
