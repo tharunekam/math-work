@@ -338,7 +338,9 @@ private theorem linear_readout_calculus {V F G : Type*} [NormedAddCommGroup V] [
     ContDiffOn ℝ ∞ (fun q ↦ read (C q)) Ω ∧
     ∀ y, Ω ∈ 𝓝 y → ∀ v : V, read (fderiv ℝ C y v) = fderiv ℝ (fun q ↦ read (C q)) y v := by
   let A : F →ₗ[ℝ] G := { toFun := read, map_add' := hadd, map_smul' := hsmul }
-  let L := A.mkContinuous 1 (fun x ↦ by simpa only [one_mul] using bound x)
+  let L := A.mkContinuous 1 (fun x ↦ by
+    change ‖read x‖ ≤ (1 : ℝ) * ‖x‖
+    simpa only [one_mul] using bound x)
   refine ⟨L.contDiff.comp_contDiffOn smooth, ?_⟩
   intro y near v
   have hy := ((smooth.contDiffAt near).differentiableAt (by simp)).hasFDerivAt
@@ -441,7 +443,9 @@ private def boundedReadout {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
     (smul : ∀ (r : ℝ) x, read (r • x) = r • read x)
     (bound : ∀ x, ‖read x‖ ≤ ‖x‖) : F →L[ℝ] G :=
   let L : F →ₗ[ℝ] G := { toFun := read, map_add' := add, map_smul' := smul }
-  L.mkContinuous 1 (fun x ↦ by simpa only [one_mul] using bound x)
+  L.mkContinuous 1 (fun x ↦ by
+    change ‖read x‖ ≤ (1 : ℝ) * ‖x‖
+    simpa only [one_mul] using bound x)
 
 private def tensorMap (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d :=
   @boundedReadout (Cubic d) (ConnectionTensor d) (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _

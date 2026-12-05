@@ -24,7 +24,9 @@ private def boundedReadout {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
     (smul : ∀ (r : ℝ) x, read (r • x) = r • read x)
     (bound : ∀ x, ‖read x‖ ≤ ‖x‖) : F →L[ℝ] G :=
   let L : F →ₗ[ℝ] G := { toFun := read, map_add' := add, map_smul' := smul }
-  L.mkContinuous 1 (fun x ↦ by simpa only [one_mul] using bound x)
+  L.mkContinuous 1 (fun x ↦ by
+    change ‖read x‖ ≤ (1 : ℝ) * ‖x‖
+    simpa only [one_mul] using bound x)
 
 private def tensorMap (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d :=
   @boundedReadout (Cubic d) (ConnectionTensor d) (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _

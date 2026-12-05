@@ -429,7 +429,9 @@ private theorem linear_readout_calculus {V F G : Type*} [NormedAddCommGroup V] [
     ContDiffOn ℝ ∞ (fun q ↦ read (C q)) Ω ∧
     ∀ y, Ω ∈ 𝓝 y → ∀ v : V, read (fderiv ℝ C y v) = fderiv ℝ (fun q ↦ read (C q)) y v := by
   let A : F →ₗ[ℝ] G := { toFun := read, map_add' := hadd, map_smul' := hsmul }
-  let L := A.mkContinuous 1 (fun x ↦ by simpa only [one_mul] using bound x)
+  let L := A.mkContinuous 1 (fun x ↦ by
+    change ‖read x‖ ≤ (1 : ℝ) * ‖x‖
+    simpa only [one_mul] using bound x)
   refine ⟨L.contDiff.comp_contDiffOn smooth, ?_⟩
   intro y near v
   have hy := ((smooth.contDiffAt near).differentiableAt (by simp)).hasFDerivAt
@@ -454,7 +456,7 @@ theorem dimension_reduction_factor : OMA.R_arxiv_2609_07551_R1.H3 := by
       ((fderiv ℝ C y v : Cubic d) : ConnectionTensor d) = fderiv ℝ B y v := by
     have h := (cubic_readout smoothC).2 y (openΩ.mem_nhds hy) v
     have eq : (fun q ↦ ((C q : Cubic d) : ConnectionTensor d)) =ᶠ[𝓝 y] B :=
-      (openΩ.mem_nhds hy).mono fun q hq ↦ agree q hq
+      (show ∀ᶠ q in 𝓝 y, q ∈ Ω from openΩ.mem_nhds hy).mono fun q hq ↦ agree q hq
     exact h.trans (DFunLike.congr_fun (eq.fderiv_eq (𝕜 := ℝ)) v)
   have fixed : D ≤ EuclideanMidpointRigidity.fixedDirections C (ball p s) := by
     intro z hz y hy

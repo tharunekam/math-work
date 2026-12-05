@@ -18,7 +18,7 @@ theorem directional_rigidity_of_raw_scalar_law (raw : MidpointCatalogJets.RawSca
   have lift (xs : List (Space d)) (x : Space d) (hx : x ∈ Ω) :
       directions B xs x = (directions C xs x : Cubic d).val := by
     have same : B =ᶠ[𝓝 x] L ∘ C :=
-      (openΩ.mem_nhds hx).mono fun t ht ↦ (agree t ht).symm
+      (show ∀ᶠ t in 𝓝 x, t ∈ Ω from openΩ.mem_nhds hx).mono fun t ht ↦ (agree t ht).symm
     have map := @EuclideanMidpointRigidity.directions.linear_map (Space d) (Cubic d)
       (ConnectionTensor d) _ _ (EuclideanMidpointRigidity.cubicNormedAddCommGroup d)
       (EuclideanMidpointRigidity.cubicNormedSpace d) _ _ Ω C openΩ smoothC L xs

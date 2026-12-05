@@ -90,6 +90,8 @@ for before, after in replace.items():
     assert source.count(before) == 1, before
     source = source.replace(before,after)
 native = (folder/"NativeReadoutFactor.lean").read_text()
+native = native.replace("fun x ↦ by simpa only [one_mul] using bound x", "fun x ↦ by\n    change ‖read x‖ ≤ (1 : ℝ) * ‖x‖\n    simpa only [one_mul] using bound x")
+native = native.replace("(openΩ.mem_nhds hy).mono fun q hq ↦ agree q hq", "(show ∀ᶠ q in 𝓝 y, q ∈ Ω from openΩ.mem_nhds hy).mono fun q hq ↦ agree q hq")
 read = native[native.index("private theorem linear_readout_calculus"):native.index("theorem dimension_reduction_factor")]
 coeff = native[native.index("  have coeff (y : Space d)"):native.index("  have fixed : D ≤ ")]
 source += """

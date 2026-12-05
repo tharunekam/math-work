@@ -1,10 +1,11 @@
-name: W100 prove the complementary tensor factor
+name: W100 verify orthogonal descent and the tensor scalar-law transfer
 on:
   push:
     branches: [research/math-fleet/w100]
     paths:
       - '.github/workflows/w100-midpoint-h3.yml'
       - 'research/math-fleet/workers/w100/midpoint-packaging/compact-f7/MidpointFactor.lean'
+      - 'research/math-fleet/workers/w100/midpoint-packaging/compact-f7/RawScalarTransfer.lean'
 permissions:
   contents: read
 jobs:
@@ -25,6 +26,7 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.lean
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/MidpointFactor.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/RawScalarTransfer.lean
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -53,12 +55,16 @@ jobs:
           mkdir -p results formal/OMAStatements
           cp "work/$SOURCE" formal/MidpointReduction.lean
           cp "work/research/math-fleet/workers/w100/midpoint-packaging/compact-f7/MidpointFactor.lean" formal/MidpointFactor.lean
+          cp "work/research/math-fleet/workers/w100/midpoint-packaging/compact-f7/RawScalarTransfer.lean" formal/RawScalarTransfer.lean
           cp "canonical/statements/$PROBLEM.lean" formal/OMAStatements/S_arxiv_2609_07551.lean
           cd formal
           echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  MidpointReduction.lean" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  OMAStatements/S_arxiv_2609_07551.lean" | sha256sum -c -
-          sha256sum MidpointFactor.lean > ../results/source.sha256
+          echo "e99f7c37518e1d080e428e8cd57c9ec5a58cb8fd5dc486dd514fdbf28f0612e9  MidpointFactor.lean" | sha256sum -c -
+          echo "c30cebc784c7738514297ba96ba9895469a9b433d4a11a3920aacefe95ef7360  RawScalarTransfer.lean" | sha256sum -c -
+          sha256sum MidpointFactor.lean RawScalarTransfer.lean > ../results/source.sha256
       - name: Install the catalog Lean and Mathlib
+        id: toolchain
         run: |
           set -euo pipefail
           installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
@@ -84,6 +90,16 @@ jobs:
           printf '%s\n' 'import MidpointFactor' '#check (MidpointCatalogBridge.dimension_reduction_factor : OMA.R_arxiv_2609_07551_R1.H3)' '#print axioms MidpointCatalogBridge.dimension_reduction_factor' > VerifyFactor.lean
           lake env lean VerifyFactor.lean |& tee ../results/axioms.log
           if grep -E 'sorryAx|admitAx' ../results/axioms.log; then exit 1; fi
+      - name: Compile and reimport the raw-to-native scalar law independently
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          cd formal
+          lake env lean -o .lake/build/lib/lean/RawScalarTransfer.olean RawScalarTransfer.lean |& tee ../results/raw-transfer.log
+          printf '%s\n' 'import RawScalarTransfer' '#print axioms MidpointCatalogJets.native_scalar_law_of_readout' > VerifyTransfer.lean
+          lake env lean VerifyTransfer.lean |& tee ../results/raw-axioms.log
+          grep -Fq 'depends on axioms:' ../results/raw-axioms.log
+          if grep -E 'sorryAx|admitAx' ../results/raw-axioms.log; then exit 1; fi
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

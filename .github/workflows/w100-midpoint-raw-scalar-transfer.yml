@@ -1,10 +1,6 @@
 name: W100 verify scalar amplitude transfer from catalog tensor jets
 on:
-  push:
-    branches: [research/math-fleet/w100]
-    paths:
-      - '.github/workflows/w100-midpoint-raw-scalar-transfer.yml'
-      - 'research/math-fleet/workers/w100/midpoint-packaging/compact-f7/RawScalarTransfer.lean'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -53,7 +49,7 @@ jobs:
           cp "work/$W100/midpoint-packaging/compact-f7/RawScalarTransfer.lean" formal/
           cp "canonical/statements/$PROBLEM.lean" formal/OMAStatements/S_arxiv_2609_07551.lean
           cd formal
-          echo "d1654e7913f945ea6e327b8f190d6d4d3af51ee9ffd547f5cae169ee06ab1377  RawScalarTransfer.lean" | sha256sum -c -
+          echo "c30cebc784c7738514297ba96ba9895469a9b433d4a11a3920aacefe95ef7360  RawScalarTransfer.lean" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  OMAStatements/S_arxiv_2609_07551.lean" | sha256sum -c -
       - name: Install the catalog Lean and Mathlib
         run: |
