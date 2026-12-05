@@ -1,0 +1,54 @@
+name: W112 verify actual nonorientable completion
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-gen2-verify-unit.yml]
+permissions:
+  contents: write
+jobs:
+  finite-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Independently rebuild actual integer boundary and retain output
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=research/lefttosolve/mo-364725/nonorientable-cylinder
+          pinned=210ff5a4d2b6f2cf2ce81681433ded1305b25d35
+          work=$(mktemp -d)
+          git fetch -q --no-tags --depth=1 origin "$pinned"
+          git show "$pinned:$target/face-matrix.cpp" > "$work/face-matrix.cpp"
+          git show "$pinned:$target/verify-physical.cpp" > "$work/verify-physical.cpp"
+          mkdir -p "$work/results"
+          g++ --version > "$work/results/compiler.txt"
+          g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Werror "$work/face-matrix.cpp" -o "$work/face-matrix"
+          g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Werror "$work/verify-physical.cpp" -o "$work/verify-physical"
+          "$work/face-matrix" 0 1 "$work/selected.bin" > "$work/results/discovery.json"
+          "$work/verify-physical" "$work/selected.bin" > "$work/results/physical-verification.json"
+          digest=$(sha256sum "$work/selected.bin" | cut -d' ' -f1)
+          test "$digest" = 94853a6a1d73fae51ec83b0b4e49f6d39012563aa238cd960726c0f33a545965
+          jq -e '.actual_square_order==698040 and .physical_nonzeros==1395367 and .physical_absolute_determinant==1' "$work/results/physical-verification.json"
+          gzip -9 -n -c "$work/selected.bin" > "$work/results/selected.bin.gz"
+          jq -n --arg sha "$pinned" --arg run "$GITHUB_RUN_ID" --arg digest "$digest" --arg archive "$(sha256sum "$work/results/selected.bin.gz" | cut -d' ' -f1)" '{source_commit:$sha,run:$run,certificate_sha256:$digest,compressed_sha256:$archive,generator:["face-matrix","0","1","selected.bin"],checker:["verify-physical","selected.bin"],exit_code:0}' > "$work/results/replay.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=research/math-fleet/w112
+          path="$target/receipts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export GIT_INDEX_FILE="$work/index"
+          for attempt in 1 2 3 4; do
+            git fetch -q --no-tags --depth=1 origin "refs/heads/$branch:refs/remotes/origin/replay-base"
+            base=$(git rev-parse refs/remotes/origin/replay-base)
+            git read-tree "$base"
+            for file in "$work/results/"*; do
+              hash=$(git hash-object -w "$file")
+              git update-index --add --cacheinfo "100644,$hash,$path/$(basename "$file")"
+            done
+            commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "mo-364725: archive exact nonorientable boundary replay $GITHUB_RUN_ID")
+            if git push -q origin "$commit:refs/heads/$branch"; then
+              echo "receipt_commit=$commit"
+              exit 0
+            fi
+          done
+          exit 1
