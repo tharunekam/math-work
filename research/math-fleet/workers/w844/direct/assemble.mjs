@@ -8,6 +8,7 @@ export function decls(source){
  const rx=/^(?:(?:private|noncomputable|protected|unsafe|partial|nonrec) )*(?:def|theorem|lemma|abbrev|structure|class|inductive)\s+([\p{L}_][\p{L}\p{N}_'!?]*)/u;
  const finish=(i)=>{if(ds.length>upper)ds.at(-1).body=ls.slice(ds.at(-1).j,i).join('\n').trimEnd();};
  for(let i=0;i<ls.length;i++){const l=ls[i];if(l.startsWith('namespace ')){ns=l.slice(10);upper=ds.length;let j=i-1;while(j>=0&&!/^section\s*$/.test(ls[j])&&!/^end\b/.test(ls[j]))j--;ctx=ls.slice(j+1,i).join('\n');continue;}if(ns&&l==='end '+ns){finish(i);ns='';continue;}if(!ns)continue;
+ if(l.startsWith('open ')){ctx+='\n'+l;continue;}
  const m=l.match(rx);if(!m&&!l.startsWith('instance '))continue;let j=i;while(j>0&&/^(set_option|@\[)/.test(ls[j-1]))j--;
  finish(j);const name=m?m[1]:'inst_'+(l.includes('Surv')?'surv':'lv');ds.push({key:ns+'.'+name,ns,name,ctx,i,j,body:''});}
  return ds;}

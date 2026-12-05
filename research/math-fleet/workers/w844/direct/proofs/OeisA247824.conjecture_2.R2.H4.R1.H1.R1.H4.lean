@@ -103,7 +103,121 @@ theorem testBit_clr {A s p depth S j : ℕ} (hp : p % 2 = 1) (hlen : S + p ≤ p
   have := (dvd_odd_iff (A := A) (j := j) hp)
   rw [add_comm j] at this
   simp only [this]
+def sieveSeg (A S : ℕ) : List (ℕ × ℕ) → ℕ → ℕ
+  | [], s => s
+  | e :: t, s => sieveSeg A S t
+      (Nat.land s (Nat.shiftRight e.2 (Nat.mod (Nat.add A (Nat.div (Nat.add e.1 1) 2)) e.1)))
+def ValidPat (S : ℕ) (e : ℕ × ℕ) : Prop :=
+  e.1 % 2 = 1 ∧ ∃ depth, S + e.1 ≤ e.1 * 2 ^ depth ∧ e.2 = cpat e.1 depth (S + e.1)
+theorem testBit_sieveSeg {A S j : ℕ} (hj : j < S) : ∀ (L : List (ℕ × ℕ)) (s : ℕ),
+    (∀ e ∈ L, ValidPat S e) →
+    ((sieveSeg A S L s).testBit j = true ↔
+      (s.testBit j = true ∧ ∀ e ∈ L, ¬ e.1 ∣ 2 * (A + j) + 1)) := by
+  intro L
+  induction L with
+  | nil => intro s _; simp [sieveSeg]
+  | cons e t ih =>
+    intro s hv
+    obtain ⟨hodd, depth, hlen, hpat⟩ := hv e (by simp)
+    have hstep : Nat.land s (Nat.shiftRight e.2 (Nat.mod (Nat.add A (Nat.div (Nat.add e.1 1) 2)) e.1))
+        = clr A s e.1 depth S := by
+      rw [hpat]; rfl
+    simp only [sieveSeg]
+    rw [hstep, ih _ (fun e' he' => hv e' (List.mem_cons_of_mem _ he')),
+      testBit_clr hodd hlen hj]
+    simp only [Bool.and_eq_true, decide_eq_true_eq, List.mem_cons, forall_eq_or_imp]
+    tauto
 end H2Seg
+end
+section
+open H2Seg
+namespace H2Small
+def ValidC (N : ℕ) (e : ℕ × ℕ) : Prop :=
+  0 < e.1 ∧ ∃ depth, N ≤ e.1 * 2 ^ depth ∧ e.2 = cpat e.1 depth N
+def landFold : List (ℕ × ℕ) → ℕ → ℕ
+  | [], s => s
+  | e :: t, s => landFold t (Nat.land s e.2)
+theorem testBit_landFold {N k : ℕ} (hk : k < N) : ∀ (L : List (ℕ × ℕ)) (s : ℕ),
+    (∀ e ∈ L, ValidC N e) →
+    ((landFold L s).testBit k = true ↔ (s.testBit k = true ∧ ∀ e ∈ L, ¬ e.1 ∣ k)) := by
+  intro L
+  induction L with
+  | nil => intro s _; simp [landFold]
+  | cons e t ih =>
+    intro s hv
+    obtain ⟨hp, depth, hlen, hpat⟩ := hv e (by simp)
+    simp only [landFold]
+    rw [ih _ (fun e' he' => hv e' (List.mem_cons_of_mem _ he'))]
+    have : (Nat.land s e.2).testBit k = (s.testBit k && (cpat e.1 depth N).testBit k) := by
+      rw [hpat]; exact Nat.testBit_and _ _ _
+    rw [this, testBit_cpat hp hlen hk]
+    simp only [Bool.and_eq_true, decide_eq_true_eq, List.mem_cons, forall_eq_or_imp]
+    tauto
+def ValidM (N : ℕ) (e : ℕ × ℕ) : Prop :=
+  0 < e.1 ∧ ∃ depth, N ≤ e.1 * 2 ^ depth ∧ e.2 = periodic e.1 depth
+def xorFold : List (ℕ × ℕ) → ℕ → ℕ
+  | [], s => s
+  | e :: t, s => xorFold t (Nat.xor s e.2)
+theorem testBit_xorFold {N k : ℕ} (hk : k < N) : ∀ (L : List (ℕ × ℕ)) (s : ℕ),
+    (∀ e ∈ L, ValidM N e) →
+    (xorFold L s).testBit k = (s.testBit k ^^ decide ((L.filter (fun e => e.1 ∣ k)).length % 2 = 1)) := by
+  intro L
+  induction L with
+  | nil => intro s _; simp [xorFold]
+  | cons e t ih =>
+    intro s hv
+    obtain ⟨hp, depth, hlen, hpat⟩ := hv e (by simp)
+    simp only [xorFold]
+    rw [ih _ (fun e' he' => hv e' (List.mem_cons_of_mem _ he'))]
+    have : (Nat.xor s e.2).testBit k = (s.testBit k ^^ (periodic e.1 depth).testBit k) := by
+      rw [hpat]; exact Nat.testBit_xor _ _ _
+    rw [this, testBit_periodic hp]
+    have hk' : k < e.1 * 2 ^ depth := lt_of_lt_of_le hk hlen
+    by_cases hd : e.1 ∣ k
+    · have hm : k % e.1 = 0 := Nat.mod_eq_zero_of_dvd hd
+      simp only [hk', hm, and_self, decide_true, List.filter_cons, hd, List.length_cons]
+      cases s.testBit k <;> cases h : decide ((List.filter (fun e => decide (e.1 ∣ k)) t).length % 2 = 1) <;>
+        simp_all <;> omega
+    · have hm : k % e.1 ≠ 0 := fun h => hd (Nat.dvd_of_mod_eq_zero h)
+      simp [hm, List.filter_cons, hd]
+end H2Small
+end
+section
+open ArithmeticFunction
+namespace H2Mu
+theorem mu_eq {n : ℕ} (hn : n ≠ 0) (hsq : Squarefree n) :
+    moebius n = (-1) ^ n.primeFactors.card := by
+  rw [moebius_apply_of_squarefree hsq,
+    ← (cardDistinctFactors_eq_cardFactors_iff_squarefree hn).mpr hsq,
+    cardDistinctFactors_apply, Nat.primeFactors, List.card_toFinset]
+theorem card_pf_eq {n y : ℕ} {PL : List ℕ} (hnd : PL.Nodup)
+    (hPL : ∀ p, p ∈ PL ↔ p.Prime ∧ p ≤ y) (h1 : 1 ≤ n) (hy : n ≤ y) :
+    n.primeFactors.card = (PL.filter (fun p => p ∣ n)).length := by
+  rw [← List.toFinset_card_of_nodup (hnd.filter _)]
+  congr 1
+  ext p
+  simp only [Nat.mem_primeFactors, List.mem_toFinset, List.mem_filter, hPL, decide_eq_true_eq]
+  constructor
+  · rintro ⟨hp, hd, _⟩
+    exact ⟨⟨hp, le_trans (Nat.le_of_dvd (by omega) hd) hy⟩, hd⟩
+  · rintro ⟨⟨hp, _⟩, hd⟩
+    exact ⟨hp, hd, by omega⟩
+theorem sqfree_iff {n y : ℕ} (h1 : 1 ≤ n) (hy : n ≤ y) :
+    Squarefree n ↔ ∀ m, 2 ≤ m → m * m ≤ y → ¬ (m * m) ∣ n := by
+  constructor
+  · intro hs m hm _ hd
+    have := hs m hd
+    rw [Nat.isUnit_iff] at this
+    omega
+  · intro h x hx
+    rw [Nat.isUnit_iff]
+    by_contra hne
+    rcases Nat.lt_or_ge x 2 with hlt | hge
+    · interval_cases x
+      · simp at hx; omega
+      · exact hne rfl
+    · exact h x hge (le_trans (Nat.le_of_dvd (by omega) hx) hy) hx
+end H2Mu
 end
 section
 namespace H2Enum
@@ -303,6 +417,21 @@ theorem phi_succ_of_prime {p : ℕ} (hp : p.Prime) (z : ℕ) :
         exact h3 d hd h2d (hdvd.mul_left p)
   rw [hA, hB]
   omega
+theorem phi_telescope (z k0 : ℕ) : ∀ K, k0 ≤ K →
+    Φ z K + ∑ p ∈ (Ico k0 K).filter Nat.Prime, Φ (z / p) p = Φ z k0 := by
+  intro K hK
+  induction K, hK using Nat.le_induction with
+  | base => simp
+  | succ K hK ih =>
+    rw [← ih]
+    have hIco : Ico k0 (K + 1) = insert K (Ico k0 K) := by
+      ext n; simp only [mem_Ico, mem_insert]; omega
+    have hnot : K ∉ Ico k0 K := by simp
+    by_cases hp : K.Prime
+    · rw [hIco, filter_insert, if_pos hp, sum_insert (by simp)]
+      rw [← phi_succ_of_prime hp z]
+      ring
+    · rw [hIco, filter_insert, if_neg hp, phi_succ_of_not_prime hp]
 theorem phi_easy {z k : ℕ} (hk : 2 ≤ k) (hz : z < k ^ 2) (hkz : k ≤ z + 1) :
     Φ z k + Nat.primeCounting (k - 1) = 1 + Nat.primeCounting z := by
   have hset : (Icc 1 z).filter (fun n => ∀ m < k, 2 ≤ m → ¬ m ∣ n) =
@@ -349,18 +478,202 @@ end H2Phi
 end
 section
 open Finset ArithmeticFunction
+open H2Phi
 namespace H2Lmo
 def SFP (P : ℕ → Prop) [DecidablePred P] (y : ℕ) : Finset ℕ :=
   (Icc 1 y).filter (fun n => Squarefree n ∧ ∀ q ∈ n.primeFactors, P q)
+theorem mu_prime_mul {p m : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) : moebius (p * m) = - moebius m := by
+  rw [isMultiplicative_moebius.map_mul_of_coprime ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpm),
+    moebius_apply_prime hp]
+  ring
+theorem sum_split {p : ℕ} (hp : p.Prime) (y : ℕ) (P : ℕ → Prop) [DecidablePred P]
+    (hPp : ¬ P p) (f : ℕ → ℤ) :
+    ∑ n ∈ SFP (fun q => P q ∨ q = p) y, f n =
+      ∑ n ∈ SFP P y, f n + ∑ m ∈ SFP P (y / p), f (p * m) := by
+  have hp0 : p ≠ 0 := hp.ne_zero
+  have hdisj : Disjoint (SFP P y) ((SFP P (y / p)).image (p * ·)) := by
+    rw [disjoint_left]
+    intro n hn hn'
+    obtain ⟨m, hm, rfl⟩ := mem_image.mp hn'
+    simp only [SFP, mem_filter, mem_Icc] at hn hm
+    have hm0 : m ≠ 0 := by omega
+    have : p ∈ (p * m).primeFactors := by
+      rw [Nat.primeFactors_mul hp0 hm0, hp.primeFactors]; simp
+    exact hPp (hn.2.2 p this)
+  have hinj : Set.InjOn (p * ·) (SFP P (y / p) : Set ℕ) := by
+    intro a _ b _ h; exact Nat.eq_of_mul_eq_mul_left hp.pos h
+  rw [← sum_image hinj, ← sum_union hdisj]
+  congr 1
+  ext n
+  simp only [SFP, mem_filter, mem_Icc, mem_union, mem_image]
+  constructor
+  · rintro ⟨⟨h1, h2⟩, hsq, hP⟩
+    by_cases hpn : p ∣ n
+    · right
+      obtain ⟨m, rfl⟩ := hpn
+      have hm0 : m ≠ 0 := by rintro rfl; simp at h1
+      obtain ⟨_, _, hsqm⟩ := Nat.squarefree_mul_iff.mp hsq
+      have hcop := (Nat.squarefree_mul_iff.mp hsq).1
+      have hpm : ¬ p ∣ m := (Nat.Prime.coprime_iff_not_dvd hp).mp hcop
+      refine ⟨m, ⟨⟨by omega, ?_⟩, hsqm, ?_⟩, rfl⟩
+      · exact (Nat.le_div_iff_mul_le hp.pos).mpr (by linarith [mul_comm p m])
+      · intro q hq
+        have hq' : q ∈ (p * m).primeFactors := by
+          rw [Nat.primeFactors_mul hp0 hm0]; exact mem_union_right _ hq
+        rcases hP q hq' with h | h
+        · exact h
+        · subst h
+          exact absurd (Nat.dvd_of_mem_primeFactors hq) hpm
+    · left
+      refine ⟨⟨h1, h2⟩, hsq, fun q hq => ?_⟩
+      rcases hP q hq with h | h
+      · exact h
+      · subst h; exact absurd (Nat.dvd_of_mem_primeFactors hq) hpn
+  · rintro (⟨⟨h1, h2⟩, hsq, hP⟩ | ⟨m, ⟨⟨h1, h2⟩, hsq, hP⟩, rfl⟩)
+    · exact ⟨⟨h1, h2⟩, hsq, fun q hq => Or.inl (hP q hq)⟩
+    · have hm0 : m ≠ 0 := by omega
+      have hpm : ¬ p ∣ m := by
+        intro hdvd
+        have := hP p (Nat.mem_primeFactors.mpr ⟨hp, hdvd, hm0⟩)
+        exact hPp this
+      refine ⟨⟨by nlinarith [hp.two_le], ?_⟩, ?_, ?_⟩
+      · have := Nat.div_mul_le_self y p
+        nlinarith [Nat.mul_le_mul_left p h2]
+      · exact Nat.squarefree_mul_iff.mpr
+          ⟨(Nat.Prime.coprime_iff_not_dvd hp).mpr hpm, hp.prime.squarefree, hsq⟩
+      · intro q hq
+        rw [Nat.primeFactors_mul hp0 hm0, hp.primeFactors] at hq
+        rcases mem_union.mp hq with h | h
+        · exact Or.inr (mem_singleton.mp h)
+        · exact Or.inl (hP q h)
 def Ord (k y z : ℕ) : ℤ := ∑ n ∈ SFP (· < k) y, moebius n * ((z / n : ℕ) : ℤ)
 def Inner (r k y z : ℕ) : ℤ :=
   ∑ n ∈ SFP (fun q => r < q ∧ q < k) y,
     if y < n * r then moebius n * ((Φ (z / (n * r)) r : ℕ) : ℤ) else 0
 def Spec (k y z : ℕ) : ℤ := ∑ r ∈ (range k).filter Nat.Prime, Inner r k y z
+theorem SFP_congr {P Q : ℕ → Prop} [DecidablePred P] [DecidablePred Q]
+    (h : ∀ q, q.Prime → (P q ↔ Q q)) (y : ℕ) : SFP P y = SFP Q y := by
+  unfold SFP
+  apply filter_congr
+  intro n _
+  constructor
+  · rintro ⟨hs, hP⟩; exact ⟨hs, fun q hq => (h q (Nat.prime_of_mem_primeFactors hq)).mp (hP q hq)⟩
+  · rintro ⟨hs, hP⟩; exact ⟨hs, fun q hq => (h q (Nat.prime_of_mem_primeFactors hq)).mpr (hP q hq)⟩
+theorem SFP_zero (P : ℕ → Prop) [DecidablePred P] : SFP P 0 = ∅ := by
+  unfold SFP; simp
+theorem SFP_empty_factors (P : ℕ → Prop) [DecidablePred P] (hP : ∀ q, q.Prime → ¬ P q)
+    {y : ℕ} (hy : 1 ≤ y) : SFP P y = {1} := by
+  ext n
+  simp only [SFP, mem_filter, mem_Icc, mem_singleton]
+  constructor
+  · rintro ⟨⟨h1, _⟩, _, hq⟩
+    by_contra hn
+    have hn1 : n ≠ 1 := hn
+    obtain ⟨q, hq1, hq2⟩ := Nat.exists_prime_and_dvd hn1
+    exact hP q hq1 (hq q (Nat.mem_primeFactors.mpr ⟨hq1, hq2, by omega⟩))
+  · rintro rfl
+    exact ⟨⟨le_rfl, hy⟩, squarefree_one, by simp⟩
+theorem not_dvd_of_mem {P : ℕ → Prop} [DecidablePred P] {p m y : ℕ} (hp : p.Prime)
+    (hPp : ¬ P p) (hm : m ∈ SFP P y) : ¬ p ∣ m := by
+  intro h
+  simp only [SFP, mem_filter, mem_Icc] at hm
+  exact hPp (hm.2.2 p (Nat.mem_primeFactors.mpr ⟨hp, h, by omega⟩))
+theorem ord_step {p : ℕ} (hp : p.Prime) (y z : ℕ) :
+    Ord (p + 1) y z = Ord p y z - Ord p (y / p) (z / p) := by
+  unfold Ord
+  rw [SFP_congr (P := (· < p + 1)) (Q := fun q => q < p ∨ q = p) (fun q _ => by omega) y,
+    sum_split hp y (· < p) (lt_irrefl p)]
+  rw [sub_eq_add_neg, ← sum_neg_distrib]
+  congr 1
+  apply sum_congr rfl
+  intro m hm
+  rw [mu_prime_mul hp (not_dvd_of_mem (P := (· < p)) hp (lt_irrefl p) hm), Nat.mul_comm p m,
+    ← Nat.div_div_eq_div_mul z m p, Nat.div_div_eq_div_mul, Nat.mul_comm m p,
+    ← Nat.div_div_eq_div_mul]
+  ring
+theorem inner_step {p r : ℕ} (hp : p.Prime) (hr : r < p) (y z : ℕ) :
+    Inner r (p + 1) y z = Inner r p y z - Inner r p (y / p) (z / p) := by
+  unfold Inner
+  rw [SFP_congr (P := fun q => r < q ∧ q < p + 1) (Q := fun q => (r < q ∧ q < p) ∨ q = p)
+      (fun q _ => by omega) y,
+    sum_split hp y (fun q => r < q ∧ q < p) (by omega)]
+  rw [sub_eq_add_neg, ← sum_neg_distrib]
+  congr 1
+  apply sum_congr rfl
+  intro m hm
+  have hpm := not_dvd_of_mem hp (P := fun q => r < q ∧ q < p) (by omega) hm
+  have hcond : (y < p * m * r) ↔ (y / p < m * r) := by
+    rw [Nat.div_lt_iff_lt_mul hp.pos]
+    constructor <;> intro h <;> linarith [mul_comm p (m * r), mul_assoc p m r]
+  have hz : z / (p * m * r) = z / p / (m * r) := by
+    rw [Nat.div_div_eq_div_mul, mul_assoc]
+  by_cases hc : y / p < m * r
+  · rw [if_pos (hcond.mpr hc), if_pos hc, mu_prime_mul hp hpm, hz]; ring
+  · rw [if_neg (fun h => hc (hcond.mp h)), if_neg hc]; ring
+theorem inner_self {p : ℕ} (hp : p.Prime) {y : ℕ} (hy : 1 ≤ y) (z : ℕ) :
+    Inner p (p + 1) y z = if y < p then ((Φ (z / p) p : ℕ) : ℤ) else 0 := by
+  unfold Inner
+  rw [SFP_empty_factors _ (fun q _ => by omega) hy]
+  simp
+theorem lmo (k : ℕ) : ∀ y, 1 ≤ y → ∀ z, ((Φ z k : ℕ) : ℤ) = Ord k y z - Spec k y z := by
+  induction k with
+  | zero =>
+    intro y hy z
+    have h1 : SFP (· < 0) y = {1} := SFP_empty_factors _ (fun q _ => by omega) hy
+    unfold Ord Spec
+    rw [h1]
+    simp [phi_le_two z 0 (by omega)]
+  | succ k ih =>
+    intro y hy z
+    by_cases hk : k.Prime
+    · have hstep := phi_succ_of_prime hk z
+      have hspec : Spec (k + 1) y z = Spec k y z - Spec k (y / k) (z / k) +
+          (if y < k then ((Φ (z / k) k : ℕ) : ℤ) else 0) := by
+        unfold Spec
+        have hr : (range (k + 1)).filter Nat.Prime = insert k ((range k).filter Nat.Prime) := by
+          rw [range_add_one, filter_insert, if_pos hk]
+        rw [hr, sum_insert (by simp), inner_self hk hy, ← sum_sub_distrib]
+        rw [add_comm]
+        congr 1
+        apply sum_congr rfl
+        intro r hr'
+        exact inner_step hk (by simpa using (mem_filter.mp hr').1) y z
+      rw [hspec, ord_step hk]
+      have hphi : ((Φ z (k + 1) : ℕ) : ℤ) = Φ z k - Φ (z / k) k := by omega
+      rw [hphi, ih y hy z]
+      by_cases hyk : y < k
+      · have h0 : y / k = 0 := Nat.div_eq_of_lt hyk
+        have ho : Ord k 0 (z / k) = 0 := by simp [Ord, SFP_zero]
+        have hs : Spec k 0 (z / k) = 0 := by simp [Spec, Inner, SFP_zero]
+        rw [if_pos hyk, h0, ho, hs]
+        ring
+      · rw [if_neg hyk, ih (y / k) ((Nat.le_div_iff_mul_le hk.pos).mpr (by omega)) (z / k)]
+        ring
+    · have hphi := phi_succ_of_not_prime hk z
+      have hord : Ord (k + 1) y z = Ord k y z := by
+        unfold Ord
+        rw [SFP_congr (P := (· < k + 1)) (Q := (· < k))
+          (fun q hq => ⟨fun h => by
+            rcases (show q < k ∨ q = k by omega) with h | h
+            · exact h
+            · exact absurd (h ▸ hq) hk, fun h => by omega⟩) y]
+      have hspec : Spec (k + 1) y z = Spec k y z := by
+        unfold Spec
+        rw [range_add_one, filter_insert, if_neg hk]
+        apply sum_congr rfl
+        intro r _
+        unfold Inner
+        rw [SFP_congr (P := fun q => r < q ∧ q < k + 1) (Q := fun q => r < q ∧ q < k)
+          (fun q hq => ⟨fun h => ⟨h.1, by
+            rcases (show q < k ∨ q = k by omega) with h' | h'
+            · exact h'
+            · exact absurd (h' ▸ hq) hk⟩, fun h => ⟨h.1, by omega⟩⟩) y]
+      rw [hphi, hord, hspec, ih y hy z]
 end H2Lmo
 end
 section
 open Finset
+open H2Seg H2Small H2Mu H2Enum
 namespace H2Masks
 noncomputable def lmap (f : ℕ → ℕ × ℕ) (l : List ℕ) : List (ℕ × ℕ) :=
   List.rec (motive := fun _ => List (ℕ × ℕ)) [] (fun a _ ih => f a :: ih) l
@@ -823,6 +1136,7 @@ end H2Pop
 end
 section
 open Finset
+open H2Phi H2Seg H2Pop
 namespace H2Count
 def Surv (k n : ℕ) : Prop := ∀ m < k, 2 ≤ m → ¬ m ∣ n
 instance (k n : ℕ) : Decidable (Surv k n) := by unfold Surv; infer_instance
@@ -843,6 +1157,26 @@ theorem surv_iff {k n : ℕ} {L : List (ℕ × ℕ)} (hk : 3 ≤ k) (hn : n % 2 
       exact h e he (hep ▸ hqn)
   · intro h e he hdvd
     exact h e.1 (hL.1 e he).2 (by have := (hL.1 e he).1; omega) hdvd
+theorem phi_odd {z k : ℕ} (hk : 3 ≤ k) :
+    Φ z k = ((range ((z + 1) / 2)).filter (fun i => Surv k (2 * i + 1))).card := by
+  unfold Φ
+  symm
+  apply card_bij (fun i _ => 2 * i + 1)
+  · intro i hi
+    simp only [mem_filter, mem_range, mem_Icc] at hi ⊢
+    exact ⟨⟨by omega, by omega⟩, hi.2⟩
+  · intro a _ b _ h; omega
+  · intro n hn
+    simp only [mem_filter, mem_Icc] at hn
+    obtain ⟨⟨h1, h2⟩, h3⟩ := hn
+    have hodd : n % 2 = 1 := by
+      by_contra hc
+      exact h3 2 (by omega) le_rfl (Nat.dvd_of_mod_eq_zero (by omega))
+    refine ⟨n / 2, ?_, by omega⟩
+    simp only [mem_filter, mem_range]
+    refine ⟨by omega, ?_⟩
+    have : 2 * (n / 2) + 1 = n := by omega
+    rw [this]; exact h3
 theorem seg_count {A S t k : ℕ} {L : List (ℕ × ℕ)} (hk : 3 ≤ k) (ht : t ≤ S)
     (hv : ∀ e ∈ L, ValidPat S e) (hL : Complete k L) (N : ℕ) (hN : S ≤ N) :
     cntBits (sieveSeg A S L (2 ^ S - 1) % 2 ^ t) N =
@@ -879,6 +1213,42 @@ open Finset
 open H2Phi H2Seg H2Pop H2Count
 namespace H2Demo
 def depthOf (S p : ℕ) : ℕ := Nat.add (Nat.log2 (Nat.div (Nat.add S p) p)) 1
+def oddPats (S k : ℕ) : List (ℕ × ℕ) :=
+  ((List.range k).filter (fun m => Nat.ble 3 m && Nat.beq (Nat.mod m 2) 1)).map
+    (fun p => (p, cpat p (depthOf S p) (Nat.add S p)))
+theorem mem_oddPats {S k : ℕ} {e : ℕ × ℕ} (he : e ∈ oddPats S k) :
+    ∃ p, p < k ∧ 3 ≤ p ∧ p % 2 = 1 ∧ e = (p, cpat p (depthOf S p) (Nat.add S p)) := by
+  unfold oddPats at he
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp he
+  obtain ⟨hpk, hb⟩ := List.mem_filter.mp hp
+  rw [Bool.and_eq_true] at hb
+  exact ⟨p, List.mem_range.mp hpk, Nat.le_of_ble_eq_true hb.1, Nat.eq_of_beq_eq_true hb.2, rfl⟩
+theorem oddPats_valid (S k : ℕ) : ∀ e ∈ oddPats S k, ValidPat S e := by
+  intro e he
+  obtain ⟨p, _, h3, hodd, rfl⟩ := mem_oddPats he
+  refine ⟨hodd, depthOf S p, ?_, rfl⟩
+  have hp : 0 < p := by omega
+  have h1 := @Nat.lt_log2_self ((S + p) / p)
+  have h2 := Nat.lt_mul_div_succ (S + p) hp
+  show S + p ≤ p * 2 ^ (Nat.log2 ((S + p) / p) + 1)
+  calc S + p ≤ p * ((S + p) / p + 1) := h2.le
+    _ ≤ p * 2 ^ (Nat.log2 ((S + p) / p) + 1) := Nat.mul_le_mul_left p h1
+theorem oddPats_complete {S k : ℕ} : Complete k (oddPats S k) := by
+  constructor
+  · intro e he
+    obtain ⟨p, hk, h3, _, rfl⟩ := mem_oddPats he
+    exact ⟨h3, hk⟩
+  · intro p hp h3 hk
+    refine ⟨(p, cpat p (depthOf S p) (Nat.add S p)), ?_, rfl⟩
+    unfold oddPats
+    apply List.mem_map.mpr
+    refine ⟨p, List.mem_filter.mpr ⟨List.mem_range.mpr hk, ?_⟩, rfl⟩
+    have hodd : p % 2 = 1 := by
+      rcases hp.eq_two_or_odd with h | h
+      · omega
+      · exact h
+    rw [Bool.and_eq_true]
+    exact ⟨Nat.ble_eq.mpr h3, Nat.beq_eq.mpr hodd⟩
 end H2Demo
 end
 section
@@ -962,6 +1332,7 @@ end H2Bits
 end
 section
 open Finset
+open H2Phi H2Seg H2Pop H2Count H2Demo H2Bits
 namespace H2Glue
 noncomputable def lsum (f : ℕ → ℕ) (l : List ℕ) : ℕ :=
   List.rec (motive := fun _ => ℕ) 0 (fun a _ ih => Nat.add (f a) ih) l
@@ -969,6 +1340,7 @@ theorem lsum_eq (f : ℕ → ℕ) (l : List ℕ) : lsum f l = (l.map f).sum := b
   induction l with
   | nil => rfl
   | cons a t ih => simp only [lsum] at ih ⊢; rw [List.map_cons, List.sum_cons, ← ih]; rfl
+def oddTab (S k : ℕ) : ℕ := sieveSeg 0 S (oddPats S k) (Nat.sub (Nat.pow 2 S) 1)
 theorem surv_prime {k n : ℕ} (hk : 2 ≤ k) (hkn : k ≤ n) (hn : n < k ^ 2) :
     Surv k n ↔ n.Prime := by
   constructor
@@ -984,10 +1356,58 @@ theorem surv_prime {k n : ℕ} (hk : 2 ≤ k) (hkn : k ≤ n) (hn : n < k ^ 2) :
     omega
   · intro hp m hm h2 hd
     rcases (Nat.dvd_prime hp).mp hd with c | c <;> omega
+noncomputable def primesIn (S k a b : ℕ) : List ℕ :=
+  (bitsDesc (Nat.sub (Nat.div b 2) (Nat.div a 2))
+      (Nat.mod (Nat.shiftRight (oddTab S k) (Nat.div a 2))
+        (Nat.pow 2 (Nat.sub (Nat.div b 2) (Nat.div a 2))))).map
+    (fun j => Nat.add (Nat.mul 2 (Nat.add (Nat.div a 2) j)) 1)
+theorem mem_primesIn {S k a b : ℕ} (hk : 3 ≤ k) (hka : k ≤ a) (hb : b ≤ k ^ 2)
+    (hS : b / 2 ≤ S) (p : ℕ) :
+    p ∈ primesIn S k a b ↔ p.Prime ∧ a ≤ p ∧ p < b := by
+  set lo := a / 2 with hlo
+  set len := b / 2 - a / 2 with hlen
+  have hlt : (oddTab S k >>> lo) % 2 ^ len < 2 ^ len := Nat.mod_lt _ (by positivity)
+  obtain ⟨hm, _, _⟩ := bitsDesc_spec len _ hlt
+  unfold primesIn
+  show p ∈ (bitsDesc len ((oddTab S k >>> lo) % 2 ^ len)).map (fun j => 2 * (lo + j) + 1) ↔ _
+  rw [List.mem_map]
+  constructor
+  · rintro ⟨j, hj, rfl⟩
+    rw [hm, Nat.testBit_mod_two_pow, Nat.testBit_shiftRight] at hj
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hj
+    obtain ⟨hjl, hbit⟩ := hj
+    have hjS : lo + j < S := by omega
+    unfold oddTab at hbit
+    rw [show Nat.sub (Nat.pow 2 S) 1 = 2 ^ S - 1 from rfl,
+      testBit_sieveSeg hjS _ _ (oddPats_valid S k), Nat.testBit_two_pow_sub_one] at hbit
+    rw [zero_add] at hbit
+    have hsurv := (surv_iff hk (by omega) oddPats_complete).mp hbit.2
+    have h1 : a ≤ 2 * (lo + j) + 1 := by omega
+    have h2 : 2 * (lo + j) + 1 < b := by omega
+    exact ⟨(surv_prime (by omega) (by omega) (by omega)).mp hsurv, h1, h2⟩
+  · rintro ⟨hp, h1, h2⟩
+    have hodd : p % 2 = 1 := by
+      rcases hp.eq_two_or_odd with h | h
+      · omega
+      · exact h
+    refine ⟨p / 2 - lo, ?_, by omega⟩
+    rw [hm, Nat.testBit_mod_two_pow, Nat.testBit_shiftRight]
+    simp only [Bool.and_eq_true, decide_eq_true_eq]
+    refine ⟨by omega, ?_⟩
+    have hjS : lo + (p / 2 - lo) < S := by omega
+    unfold oddTab
+    rw [show Nat.sub (Nat.pow 2 S) 1 = 2 ^ S - 1 from rfl,
+      testBit_sieveSeg hjS _ _ (oddPats_valid S k), Nat.testBit_two_pow_sub_one]
+    refine ⟨by simp; omega, ?_⟩
+    have heq : 2 * (0 + (lo + (p / 2 - lo))) + 1 = p := by omega
+    rw [heq]
+    exact (surv_iff hk hodd oddPats_complete).mpr
+      ((surv_prime (by omega) (by omega) (by omega)).mpr hp)
 end H2Glue
 end
 section
 open Finset
+open H2Glue H2Enum H2Seg H2Count H2Demo H2Masks
 namespace H2Primes
 noncomputable def lmapN (f : ℕ → ℕ) (l : List ℕ) : List ℕ :=
   List.rec (motive := fun _ => List ℕ) [] (fun a _ ih => f a :: ih) l
@@ -1067,6 +1487,7 @@ end H2Primes
 end
 section
 open Finset
+open H2Phi H2Seg H2Pop H2Count H2Demo H2Glue H2Enum H2Masks H2Primes
 namespace H2SegT
 noncomputable def primePats (S : ℕ) (PL : List ℕ) : List (ℕ × ℕ) :=
   lmap (fun p => (p, cpat p (depthOf S p) (Nat.add S p)))
@@ -1248,26 +1669,241 @@ end H2Middle
 end
 section
 open Finset
+namespace H2PrefixProduct
+def pack (B : ℕ) (f : ℕ → ℕ) (n : ℕ) : ℕ :=
+  ∑ i ∈ range n, f i * B^i
+def rep (B n : ℕ) : ℕ := ∑ i ∈ range n, B^i
+def pre (f : ℕ → ℕ) (i : ℕ) : ℕ := ∑ j ∈ range (i+1), f j
+theorem pack_head (B : ℕ) (f : ℕ → ℕ) (n : ℕ) :
+    pack B f (n+1) = f 0 + B * pack B (fun i => f (i+1)) n := by
+  unfold pack
+  rw [sum_range_succ', mul_sum]
+  simp only [pow_zero, mul_one, pow_succ]
+  simp only [mul_left_comm, mul_comm, mul_assoc, add_comm]
+theorem pre_head (f : ℕ → ℕ) (i : ℕ) :
+    pre f (i+1) = f 0 + pre (fun j => f (j+1)) i := by
+  unfold pre
+  rw [sum_range_succ']
+  exact add_comm _ _
+theorem pack_prefix_head (B : ℕ) (f : ℕ → ℕ) (n : ℕ) :
+    pack B (pre f) (n+1) =
+      f 0 * rep B (n+1) + B * pack B (pre (fun j => f (j+1))) n := by
+  rw [pack_head]
+  simp only [pre_head, pack, add_mul, sum_add_distrib, ← mul_sum, rep]
+  rw [sum_range_succ' (f := fun i => B^i)]
+  simp only [pow_succ, ← sum_mul, pow_zero, pre, Nat.zero_add, sum_range_one]
+  ring
+theorem prefix_product (B : ℕ) (n : ℕ) (f : ℕ → ℕ) :
+    pack B f n * rep B n ≡ pack B (pre f) n [MOD B^n] := by
+  induction n generalizing f with
+  | zero => simp [pack, rep, Nat.ModEq]
+  | succ n ih =>
+    rw [pack_prefix_head, pack_head, add_mul]
+    apply Nat.ModEq.add_left
+    rw [mul_assoc]
+    have h := (ih (fun i => f (i+1))).mul_left' B
+    rw [← pow_succ'] at h
+    apply Nat.ModEq.trans _ h
+    rw [rep, sum_range_succ, mul_add, mul_add]
+    apply Nat.ModEq.symm
+    rw [show B * (pack B (fun i => f (i+1)) n * B^n) =
+        pack B (fun i => f (i+1)) n * B^(n+1) by ring]
+    simp [Nat.ModEq, rep]
+theorem pack_digits (B t n : ℕ) :
+    pack B (fun i => t / B^i % B) n = t % B^n := by
+  induction n with
+  | zero => simp [pack, Nat.mod_one]
+  | succ n ih =>
+    rw [pack, sum_range_succ, ← pack, ih, pow_succ, Nat.mod_mul]
+    ac_rfl
+theorem field_of_pack {B n : ℕ} (hB : 0 < B) (f : ℕ → ℕ) (hf : ∀ i < n, f i < B)
+    (i : ℕ) (hi : i < n) : pack B f n / B^i % B = f i := by
+  induction n generalizing i f with
+  | zero => omega
+  | succ n ih =>
+    rw [pack_head]
+    have h0 := hf 0 (by omega)
+    cases i with
+    | zero => simp [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt h0]
+    | succ i =>
+      rw [pow_succ', ← Nat.div_div_eq_div_mul, Nat.add_mul_div_left _ _ hB,
+        Nat.div_eq_of_lt h0, zero_add]
+      exact ih _ (fun j hj => hf (j+1) (by omega)) i (by omega)
+theorem rep_eq {B : ℕ} (hB : 1 < B) (n : ℕ) : rep B n = (B^n-1)/(B-1) := by
+  unfold rep
+  rw [← geom_sum_mul_of_one_le hB.le n, Nat.mul_div_cancel _ (by omega)]
+theorem prefix_field {B t n i : ℕ} (hB : 1 < B) (hi : i < n)
+    (f : ℕ → ℕ) (hd : ∀ j < n, t / B^j % B = f j) (hb : ∀ j < n, pre f j < B) :
+    (t * ((B^n-1)/(B-1))) / B^i % B = pre f i := by
+  have he : pack B f n = t % B^n := by
+    rw [← pack_digits]
+    apply sum_congr rfl
+    intro j hj
+    exact congrArg (fun a => a * B^j) (hd j (mem_range.mp hj)).symm
+  have ht : t ≡ pack B f n [MOD B^n] := he ▸ (Nat.mod_modEq _ _).symm
+  have h := ((ht.mul_right (rep B n)).trans (prefix_product B n f)).of_dvd
+    (pow_dvd_pow B (show i+1 ≤ n by omega))
+  unfold Nat.ModEq at h
+  rw [pow_succ] at h
+  rw [← rep_eq hB, ← Nat.mod_mul_right_div_self, h, Nat.mod_mul_right_div_self,
+    field_of_pack (by omega) _ hb i hi]
+end H2PrefixProduct
+end
+section
+open Finset
+open H2Seg H2Pop H2Count
 namespace H2SegG
 def sieveSegG (A S g : ℕ) : List (ℕ × ℕ) → ℕ → ℕ
   | [], s => s
   | e :: t, s => sieveSegG A S g t
       (Nat.land s (Nat.shiftRight e.2 (Nat.mul g (Nat.mod (Nat.add A (Nat.div (Nat.add e.1 1) 2)) e.1))))
+def ValidPatG (S g : ℕ) (e : ℕ × ℕ) : Prop :=
+  e.1 % 2 = 1 ∧ ∃ depth, g * (S + e.1) ≤ (g * e.1) * 2 ^ depth ∧
+    e.2 = cpat (g * e.1) depth (g * (S + e.1))
+theorem testBit_sieveSegG {A S g : ℕ} (hg : 0 < g) : ∀ (L : List (ℕ × ℕ)) (s : ℕ),
+    (∀ e ∈ L, ValidPatG S g e) → ∀ i, i < g * S →
+    ((sieveSegG A S g L s).testBit i = true ↔
+      (s.testBit i = true ∧ (g ∣ i → ∀ e ∈ L, ¬ e.1 ∣ 2 * (A + i / g) + 1))) := by
+  intro L
+  induction L with
+  | nil => intro s _ i _; simp [sieveSegG]
+  | cons e t ih =>
+    intro s hv i hi
+    obtain ⟨hodd, depth, hlen, hpat⟩ := hv e (by simp)
+    have hp : 0 < e.1 := by omega
+    set r := (A + (e.1 + 1) / 2) % e.1 with hr
+    have hrp : r < e.1 := Nat.mod_lt _ hp
+    simp only [sieveSegG]
+    rw [ih _ (fun e' he' => hv e' (List.mem_cons_of_mem _ he')) i hi]
+    have hstep : (Nat.land s (Nat.shiftRight e.2 (Nat.mul g
+        (Nat.mod (Nat.add A (Nat.div (Nat.add e.1 1) 2)) e.1)))).testBit i =
+        (s.testBit i && (cpat (g * e.1) depth (g * (S + e.1))).testBit (g * r + i)) := by
+      rw [hpat]
+      show (s &&& (_ >>> (g * r))).testBit i = _
+      rw [Nat.testBit_and, Nat.testBit_shiftRight]
+    have hlt : g * r + i < g * (S + e.1) := by nlinarith
+    rw [hstep, testBit_cpat (by positivity) hlen hlt]
+    have key : g ∣ i → (g * e.1 ∣ g * r + i ↔ e.1 ∣ 2 * (A + i / g) + 1) := by
+      intro hgi
+      obtain ⟨j, rfl⟩ := hgi
+      rw [Nat.mul_div_cancel_left j hg, ← Nat.mul_add, Nat.mul_dvd_mul_iff_left hg,
+        dvd_odd_iff hodd, add_comm j r]
+    have hnot : ¬ g ∣ i → ¬ (g * e.1 ∣ g * r + i) := by
+      intro hgi h
+      exact hgi ((Nat.dvd_add_right (dvd_mul_right g r)).mp (dvd_trans (dvd_mul_right g e.1) h))
+    simp only [Bool.and_eq_true, decide_eq_true_eq, List.mem_cons, forall_eq_or_imp]
+    by_cases hgi : g ∣ i
+    · rw [key hgi]; tauto
+    · have := hnot hgi; tauto
+theorem testBit_full {g d i : ℕ} (hg : 0 < g) :
+    (periodic g d).testBit i = true ↔ (i < g * 2 ^ d ∧ g ∣ i) := by
+  rw [testBit_periodic hg]
+  simp [Nat.dvd_iff_mod_eq_zero]
 end H2SegG
 end
 section
-open Finset H2Seg H2SegT H2Count H2SegG H2Masks H2Demo
+open Finset H2Seg H2SegT H2Count H2SegG H2PrefixProduct H2Masks H2Demo
 namespace H2PackedRank
 def entry (S g p : ℕ) : ℕ × ℕ :=
   (p, cpat (Nat.mul g p) (depthOf S p) (Nat.mul g (Nat.add S p)))
 noncomputable def pats (S g : ℕ) (PL : List ℕ) :=
   lmap (entry S g) (PL.filter fun p => Nat.beq (Nat.mod p 2) 1)
+theorem valid {S g : ℕ} {PL : List ℕ} : ∀ e ∈ pats S g PL, ValidPatG S g e := by
+  intro e he
+  unfold pats at he
+  rw [lmap_eq] at he
+  obtain ⟨p,hp,rfl⟩ := List.mem_map.mp he
+  obtain ⟨_,h⟩ := List.mem_filter.mp hp
+  have ho : p % 2 = 1 := Nat.eq_of_beq_eq_true h
+  refine ⟨ho,depthOf S p,?_,rfl⟩
+  have hp : 0 < p := by omega
+  have ha := Nat.lt_mul_div_succ (S+p) hp
+  have hb := @Nat.lt_log2_self ((S+p)/p)
+  change g*(S+p) ≤ g*p*2^(Nat.log2 ((S+p)/p)+1)
+  rw [Nat.mul_assoc]
+  exact Nat.mul_le_mul_left g (ha.le.trans (Nat.mul_le_mul_left p hb))
+theorem complete {S g k : ℕ} {PL : List ℕ} (hp : PrimeList (k-1) PL) (hk : 3 ≤ k) :
+    Complete k (pats S g PL) := by
+  unfold pats
+  rw [lmap_eq]
+  constructor
+  · intro e he
+    obtain ⟨p,hpMem,rfl⟩ := List.mem_map.mp he
+    obtain ⟨h,hodd⟩ := List.mem_filter.mp hpMem
+    obtain ⟨hpr,hlt⟩ := (hp.mem p).mp h
+    have := hpr.two_le
+    have ho : p % 2 = 1 := Nat.eq_of_beq_eq_true hodd
+    change 3 ≤ p ∧ p < k
+    omega
+  · intro p hpr h3 hlt
+    refine ⟨entry S g p, List.mem_map.mpr ⟨p,List.mem_filter.mpr ⟨(hp.mem p).mpr ⟨hpr,by omega⟩,?_⟩,rfl⟩,rfl⟩
+    exact Nat.beq_eq.mpr (hpr.eq_two_or_odd.resolve_left (by omega))
 noncomputable def tab (A d g : ℕ) (PL : List ℕ) :=
   sieveSegG A (Nat.pow 2 d) g (pats (Nat.pow 2 d) g PL) (periodic g d)
+private theorem bit_one {b : ℕ} (hb : b ≠ 0) : (1 : ℕ).testBit b = false :=
+  Nat.testBit_lt_two_pow (one_lt_pow₀ (by decide) hb)
+theorem field {A d g k : ℕ} {PL : List ℕ} (hk : 3 ≤ k) (hg : 0 < g)
+    (hPL : PrimeList (k-1) PL) {j : ℕ} (hj : j < 2^d) :
+    tab A d g PL / (2^g)^j % 2^g = if Surv k (2*(A+j)+1) then 1 else 0 := by
+  apply Nat.eq_of_testBit_eq
+  intro b
+  rw [← pow_mul, ← Nat.shiftRight_eq_div_pow, Nat.testBit_mod_two_pow, Nat.testBit_shiftRight]
+  by_cases hb : b < g
+  · simp only [hb, decide_true, Bool.true_and]
+    have hlim : g*j+b < g*2^d := by
+      calc
+        g*j+b < g*(j+1) := by rw [Nat.mul_succ]; omega
+        _ ≤ _ := Nat.mul_le_mul_left g hj
+    have he := testBit_sieveSegG (A := A) hg (pats (2^d) g PL) (periodic g d)
+      valid (g*j+b) hlim
+    rw [testBit_full hg] at he
+    by_cases h0 : b = 0
+    · subst b
+      simp only [Nat.add_zero, dvd_mul_right, Nat.mul_div_cancel_left _ hg,
+        true_implies, true_and, hlim] at he
+      rw [surv_iff hk (by omega) (complete hPL hk)] at he
+      have hjg := Nat.mul_lt_mul_of_pos_left hj hg
+      simp only [hjg, and_self, true_and] at he
+      by_cases hs : Surv k (2*(A+j)+1)
+      · simpa [hs, tab] using he.mpr hs
+      · simpa [hs, tab] using Bool.eq_false_iff.mpr (fun h => hs (he.mp h))
+    · have hnd : ¬g ∣ g*j+b := by
+        rw [Nat.dvd_add_right (dvd_mul_right g j)]
+        exact fun h => (Nat.le_of_dvd (by omega) h).not_gt hb
+      have hfalse := Bool.eq_false_iff.mpr (fun h => hnd (he.mp h).1.2)
+      simpa [tab, bit_one h0, hfalse] using
+        (show false = (if Surv k (2*(A+j)+1) then 1 else 0 : ℕ).testBit b by
+          split <;> simp [bit_one h0])
+  · have hb0 : b ≠ 0 := by omega
+    simp only [hb, decide_false, Bool.false_and]
+    split <;> simp [bit_one hb0]
 noncomputable def packed (A d g : ℕ) (PL : List ℕ) : ℕ :=
   Nat.mul (tab A d g PL)
     (Nat.div (Nat.sub (Nat.pow 2 (Nat.mul g (Nat.pow 2 d))) 1) (Nat.sub (Nat.pow 2 g) 1))
 def atField (v g j : ℕ) := Nat.mod (Nat.shiftRight v (Nat.mul g j)) (Nat.pow 2 g)
+theorem count_prefix {A d g k : ℕ} {PL : List ℕ} (hk : 3 ≤ k) (hd : d < g)
+    (hPL : PrimeList (k-1) PL) {j : ℕ} (hj : j < 2^d) :
+    Fc k (A+(j+1)) = Fc k A + atField (packed A d g PL) g j := by
+  let f := fun i => if Surv k (2*(A+i)+1) then 1 else 0
+  have hb : ∀ i < 2^d, pre f i < 2^g := by
+    intro i hi
+    have hle : pre f i ≤ ∑ _a ∈ range (i+1), 1 := by
+      apply sum_le_sum
+      intro a _
+      dsimp [f]
+      split <;> decide
+    simp only [sum_const, card_range, smul_eq_mul, mul_one] at hle
+    exact lt_of_le_of_lt (hle.trans hi) (Nat.pow_lt_pow_right (by decide) hd)
+  have hf := prefix_field (t := tab A d g PL) (one_lt_pow₀ (by decide : 1 < (2:ℕ)) (by omega : g ≠ 0))
+    hj f (fun _ hj => field hk (by omega) hPL hj) hb
+  have hev : atField (packed A d g PL) g j = pre f j := by
+    change ((tab A d g PL * ((2^(g*2^d)-1)/(2^g-1))) >>> (g*j)) % 2^g = _
+    rw [Nat.shiftRight_eq_div_pow]
+    simpa only [← pow_mul] using hf
+  rw [hev]
+  unfold Fc pre
+  simp only [card_filter]
+  rw [sum_range_add]
 end H2PackedRank
 end
 section
@@ -1332,6 +1968,7 @@ end H2PrimeLevels
 end
 section
 open Finset
+open H2Pop
 namespace H2Query
 theorem cnt_split {T o t C N1 N2 N3 : ℕ} (hot : o ≤ t) (htC : t ≤ o + C) (h1 : t ≤ N1) (h2 : o ≤ N2)
     (h3 : t - o ≤ N3) :
@@ -1378,6 +2015,7 @@ theorem cnt_split {T o t C N1 N2 N3 : ℕ} (hot : o ≤ t) (htC : t ≤ o + C) (
 end H2Query
 end
 section
+open H2Pop
 namespace H2Query
 def mkC (T g W w C o : ℕ) : ℕ × ℕ × ℕ :=
   (o, classSum (Nat.mod T (Nat.pow 2 o)) g W g, Nat.mod (Nat.shiftRight T o) (Nat.pow 2 C))
@@ -1400,6 +2038,7 @@ end H2Query
 end
 section
 open Finset
+open H2Phi H2Seg H2Pop H2Count H2Demo H2Glue H2Enum H2Masks H2Primes H2SegT
 namespace H2P2
 noncomputable def primesSeg (S k a b d : ℕ) (PL : List ℕ) : List ℕ :=
   lmapN (fun j => Nat.add (Nat.mul 2 (Nat.add (Nat.div a 2) j)) 1)
@@ -1540,7 +2179,24 @@ end H2P2
 end
 section
 open Finset
+open H2Enum H2Glue H2P2 H2SegT H2PackedRank
 namespace H2EasyI
+theorem list_sum_modEq {M : ℕ} (l : List ℕ) (f g : ℕ → ℕ) (h : ∀ a ∈ l, f a ≡ g a [MOD M]) :
+    (l.map f).sum ≡ (l.map g).sum [MOD M] := by
+  induction l with
+  | nil => rfl
+  | cons a t ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact (h a (by simp)).add (ih (fun b hb => h b (List.mem_cons_of_mem _ hb)))
+noncomputable def pbits (L : List ℕ) : ℕ :=
+  List.rec (motive := fun _ => ℕ) 0 (fun p _ ih => Nat.lor (Nat.pow 2 p) ih) L
+theorem testBit_pbits (L : List ℕ) (i : ℕ) : (pbits L).testBit i = true ↔ i ∈ L := by
+  induction L with
+  | nil => simp [pbits]
+  | cons a t ih =>
+    show (2 ^ a ||| pbits t).testBit i = true ↔ _
+    rw [Nat.testBit_or, Bool.or_eq_true, ih, Nat.testBit_two_pow, List.mem_cons]
+    simp [eq_comm]
 noncomputable def ival (B a b dd : ℕ) : List ℕ :=
   enumAcc dd (Nat.mod (Nat.shiftRight B a) (Nat.pow 2 (Nat.sub b a))) a []
 theorem ival_spec {B a b dd : ℕ} (h : b - a ≤ 2 ^ dd) :
@@ -1561,6 +2217,27 @@ theorem sum_ival {B a b dd : ℕ} (h : b - a ≤ 2 ^ dd) {s : Finset ℕ}
   rw [lsum_eq, ← List.sum_toFinset f hnd]
   congr 1; ext i; rw [List.mem_toFinset, hm, hs]
 def tt (x r p : ℕ) : ℕ := (x / r / p + 1) / 2
+theorem seg_iff {x r p D j : ℕ} (hp : 0 < p) (hD : 0 < D) :
+    (1 ≤ tt x r p ∧ (tt x r p - 1) / D = j) ↔
+      (x / r / (2 * ((j + 1) * D) + 1) < p ∧ p ≤ x / r / (2 * (j * D) + 1)) := by
+  unfold tt
+  have e1 := lt_seg (x := x / r) (c := (j + 1) * D + 1) hp (by omega)
+  have e2 := le_seg (x := x / r) (c := j * D + 1) hp (by omega)
+  rw [show 2 * ((j + 1) * D + 1) - 1 = 2 * ((j + 1) * D) + 1 by ring_nf; omega] at e1
+  rw [show 2 * (j * D + 1) - 1 = 2 * (j * D) + 1 by ring_nf; omega] at e2
+  rw [← e1, ← e2]
+  set t := (x / r / p + 1) / 2
+  constructor
+  · rintro ⟨h1, h2⟩
+    have a := Nat.div_mul_le_self (t - 1) D
+    have b := Nat.lt_mul_div_succ (t - 1) hD
+    rw [h2] at a b
+    have m1 : D * (j + 1) = j * D + D := by ring
+    have m2 : (j + 1) * D = j * D + D := by ring
+    constructor <;> omega
+  · rintro ⟨h1, h2⟩
+    have m2 : (j + 1) * D = j * D + D := by ring
+    refine ⟨by omega, Nat.div_eq_of_lt_le ?_ ?_⟩ <;> omega
 def Sset (Re y : ℕ) : Finset ℕ := (Icc Re y).filter Nat.Prime
 def Pset (r y : ℕ) : Finset ℕ := (Ioc r y).filter Nat.Prime
 def segOf (D x r p : ℕ) : ℕ := (tt x r p - 1) / D
@@ -1572,6 +2249,152 @@ theorem QI_zero (x y Re ke D M : ℕ) : QI x y Re ke D M 0 (0, 0) := by
   · simp [Fc]; rfl
   · simp; rfl
 noncomputable def ivalA (B a b : ℕ) : List ℕ := ival B a b (Nat.add (Nat.log2 (Nat.sub b a)) 1)
+theorem ivalA_spec {B a b : ℕ} :
+    (ivalA B a b).Nodup ∧ ∀ i, i ∈ ivalA B a b ↔ a ≤ i ∧ i < b ∧ B.testBit i = true :=
+  ival_spec (le_of_lt Nat.lt_log2_self)
+noncomputable def innerL (x y D dd PB j r : ℕ) : List ℕ :=
+  ivalA PB (max (r + 1) (x / r / (2 * ((j + 1) * D) + 1) + 1)) (min (y + 1) (x / r / (2 * (j * D) + 1) + 1))
+theorem innerL_spec {x y D dd PB j r : ℕ} (hdd : y + 1 ≤ 2 ^ dd) :
+    (innerL x y D dd PB j r).Nodup ∧ ∀ p, p ∈ innerL x y D dd PB j r ↔
+      max (r + 1) (x / r / (2 * ((j + 1) * D) + 1) + 1) ≤ p ∧
+      p < min (y + 1) (x / r / (2 * (j * D) + 1) + 1) ∧ PB.testBit p = true := by
+  unfold innerL
+  exact ivalA_spec
+noncomputable def stepI (x y d g M dd ra rb : ℕ) (PLe PLy : List ℕ) (v : ℕ × ℕ) (j : ℕ) : ℕ × ℕ :=
+  let T := packed (j * 2 ^ d) d g PLe
+  let PB := pbits PLy
+  ((v.1 + atField T g (2 ^ d - 1)) % M,
+   (v.2 + lsum (fun r => lsum (fun p => v.1 + atField T g (tt x r p - j * 2 ^ d - 1))
+      (innerL x y (2 ^ d) dd PB j r)) (ival PB ra (rb + 1) dd)) % M)
+theorem stepI_spec {x y Re ke d g M dd ra rb j : ℕ} {PLe PLy : List ℕ} {v v' : ℕ × ℕ}
+    (hPLy : H2Masks.PrimeList y PLy) (hPLe : H2Masks.PrimeList (ke - 1) PLe) (hke : 3 ≤ ke)
+    (hdg : d < g) (hdd : y + 1 ≤ 2 ^ dd) (hRe : Re ≤ ra) (hrb : rb ≤ y) (hy2 : y * y ≤ x)
+    (hlo : ∀ r ∈ Sset Re y, r < ra → y ≤ x / r / (2 * ((j + 1) * 2 ^ d) + 1))
+    (hhi : ∀ r ∈ Sset Re y, rb < r → x / r / (2 * (j * 2 ^ d) + 1) ≤ r)
+    (hQ : QI x y Re ke (2 ^ d) M j v) (h : stepI x y d g M dd ra rb PLe PLy v j = v') :
+    QI x y Re ke (2 ^ d) M (j + 1) v' := by
+  subst h
+  obtain ⟨hb, ha⟩ := hQ
+  set D := 2 ^ d with hD
+  have hD0 : 0 < D := by positivity
+  set T := packed (j * D) d g PLe with hT
+  set PB := pbits PLy with hPB
+  have hPBb : ∀ i, PB.testBit i = true ↔ i.Prime ∧ i ≤ y := by
+    intro i; rw [hPB, testBit_pbits, hPLy.mem]
+  have hcp : ∀ r p, 0 < r → 0 < p → 1 ≤ tt x r p → (tt x r p - 1) / D = j →
+      Fc ke (tt x r p) ≡ v.1 + atField T g (tt x r p - j * D - 1) [MOD M] := by
+    intro r p _ _ h1 h2
+    have a := Nat.div_mul_le_self (tt x r p - 1) D
+    have b := Nat.lt_mul_div_succ (tt x r p - 1) hD0
+    rw [h2] at a b
+    have hm : D * (j + 1) = j * D + D := by ring
+    have hc := count_prefix (A := j * D) (d := d) (g := g) (k := ke) hke hdg hPLe
+      (j := tt x r p - j * D - 1) (by omega)
+    rw [show j * D + (tt x r p - j * D - 1 + 1) = tt x r p by omega] at hc
+    rw [hc]
+    exact Nat.ModEq.add_right _ hb
+  constructor
+  · -- base
+    have hc := count_prefix (A := j * D) (d := d) (g := g) (k := ke) hke hdg hPLe (j := D - 1) (by omega)
+    rw [show j * D + (D - 1 + 1) = (j + 1) * D by rw [Nat.sub_add_cancel hD0]; ring] at hc
+    show Fc ke ((j + 1) * D) ≡ (v.1 + atField T g (D - 1)) % M [MOD M]
+    rw [hc]
+    exact (Nat.ModEq.add_right _ hb).trans (Nat.mod_modEq _ _).symm
+  · -- partial sums
+    show _ ≡ (v.2 + _) % M [MOD M]
+    refine Nat.ModEq.trans ?_ (Nat.mod_modEq _ _).symm
+    have hsplit : ∀ r ∈ Sset Re y, ∑ p ∈ (Pset r y).filter (fun p => segOf D x r p < j + 1), Fc ke (tt x r p) =
+        ∑ p ∈ (Pset r y).filter (fun p => segOf D x r p < j), Fc ke (tt x r p) +
+        ∑ p ∈ (Pset r y).filter (fun p => segOf D x r p = j), Fc ke (tt x r p) := by
+      intro r _
+      rw [← sum_union]
+      · congr 1; ext p; simp only [mem_filter, mem_union]
+        by_cases hp : p ∈ Pset r y <;> simp [hp]; omega
+      · rw [disjoint_filter]; intro p _ h1 h2; omega
+    rw [sum_congr rfl hsplit, sum_add_distrib]
+    refine Nat.ModEq.add ha ?_
+    have hrs : (Sset Re y).filter (fun r => ra ≤ r ∧ r ≤ rb) = (ival PB ra (rb + 1) dd).toFinset := by
+      ext r
+      rw [mem_filter, List.mem_toFinset, (ival_spec (by omega)).2, hPBb]
+      simp only [Sset, mem_filter, mem_Icc]
+      constructor
+      · rintro ⟨⟨⟨_, h2⟩, h3⟩, h4, h5⟩; exact ⟨h4, by omega, h3, h2⟩
+      · rintro ⟨h4, h5, h3, h2⟩; exact ⟨⟨⟨by omega, h2⟩, h3⟩, h4, by omega⟩
+    have hout : ∀ r ∈ Sset Re y, ¬ (ra ≤ r ∧ r ≤ rb) →
+        ∑ p ∈ (Pset r y).filter (fun p => segOf D x r p = j), Fc ke (tt x r p) = 0 := by
+      intro r hr hn
+      apply sum_eq_zero
+      intro p hp
+      exfalso
+      simp only [Pset, mem_filter, mem_Ioc] at hp
+      obtain ⟨⟨⟨hrp, hpy⟩, hpp⟩, hseg⟩ := hp
+      have hr0 : 0 < r := by simp only [Sset, mem_filter] at hr; exact hr.2.pos
+      have htt : 1 ≤ tt x r p := by
+        unfold tt
+        have : 1 ≤ x / r / p := by
+          rw [Nat.div_div_eq_div_mul]
+          exact (Nat.le_div_iff_mul_le (Nat.mul_pos hr0 hpp.pos)).mpr (by nlinarith)
+        omega
+      obtain ⟨i1, i2⟩ := (seg_iff (x := x) (r := r) (p := p) (D := D) (j := j) hpp.pos hD0).mp ⟨htt, hseg⟩
+      rcases not_and_or.mp hn with h | h
+      · have := hlo r hr (by omega); omega
+      · have := hhi r hr (by omega); omega
+    rw [← sum_filter_add_sum_filter_not (Sset Re y) (fun r => ra ≤ r ∧ r ≤ rb)]
+    rw [sum_eq_zero (fun r hr => hout r (mem_filter.mp hr).1 (mem_filter.mp hr).2), add_zero, hrs,
+      List.sum_toFinset _ (ival_spec (by omega)).1, ← lsum_eq]
+    rw [lsum_eq, lsum_eq]
+    apply list_sum_modEq
+    intro r hr
+    obtain ⟨hr1, hr2, hr3⟩ := ((ival_spec (by omega)).2 r).mp hr
+    rw [hPBb] at hr3
+    have hr0 : 0 < r := hr3.1.pos
+    have hset : (Pset r y).filter (fun p => segOf D x r p = j) = (innerL x y D dd PB j r).toFinset := by
+      ext p
+      rw [mem_filter, List.mem_toFinset, (innerL_spec hdd).2, hPBb]
+      simp only [Pset, mem_filter, mem_Ioc]
+      constructor
+      · rintro ⟨⟨⟨hrp, hpy⟩, hpp⟩, hseg⟩
+        have htt : 1 ≤ tt x r p := by
+          unfold tt
+          have : 1 ≤ x / r / p := by
+            rw [Nat.div_div_eq_div_mul]
+            exact (Nat.le_div_iff_mul_le (Nat.mul_pos hr0 hpp.pos)).mpr (by nlinarith)
+          omega
+        obtain ⟨i1, i2⟩ := (seg_iff (x := x) (r := r) (p := p) (D := D) (j := j) hpp.pos hD0).mp ⟨htt, hseg⟩
+        exact ⟨max_le (by omega) (by omega), lt_min (by omega) (by omega), hpp, hpy⟩
+      · rintro ⟨h1, h2, hpp, hpy⟩
+        have a1 := le_of_max_le_left h1; have a2 := le_of_max_le_right h1
+        have b1 := lt_of_lt_of_le h2 (min_le_left _ _); have b2 := lt_of_lt_of_le h2 (min_le_right _ _)
+        have := (seg_iff (x := x) (r := r) (p := p) (D := D) (j := j) hpp.pos hD0).mpr ⟨by omega, by omega⟩
+        exact ⟨⟨⟨by omega, hpy⟩, hpp⟩, this.2⟩
+    rw [hset, List.sum_toFinset _ (innerL_spec hdd).1, ← lsum_eq, lsum_eq, lsum_eq]
+    apply list_sum_modEq
+    intro p hp
+    obtain ⟨hp1, hp2, hp3⟩ := ((innerL_spec hdd).2 p).mp hp
+    rw [hPBb] at hp3
+    have htt : 1 ≤ tt x r p := by
+      unfold tt
+      have : 1 ≤ x / r / p := by
+        rw [Nat.div_div_eq_div_mul]
+        exact (Nat.le_div_iff_mul_le (Nat.mul_pos hr0 hp3.1.pos)).mpr (by nlinarith [hr2, hp3.2])
+      omega
+    have hseg := (seg_iff (x := x) (r := r) (p := p) (D := D) (j := j) hp3.1.pos hD0).mpr
+      ⟨by have := le_of_max_le_right hp1; omega, by have := lt_of_lt_of_le hp2 (min_le_right _ _); omega⟩
+    exact hcp r p hr0 hp3.1.pos htt hseg.2
+theorem hhi_of {x y Re rb c : ℕ} (h : x / (rb + 1) / c ≤ rb + 1) :
+    ∀ r ∈ Sset Re y, rb < r → x / r / c ≤ r := by
+  intro r _ hr
+  have : x / r / c ≤ x / (rb + 1) / c := Nat.div_le_div_right (Nat.div_le_div_left (by omega) (by omega))
+  omega
+theorem hlo_of {x y Re ra c : ℕ} (h : ra ≤ Re ∨ (2 ≤ ra ∧ y ≤ x / (ra - 1) / c)) :
+    ∀ r ∈ Sset Re y, r < ra → y ≤ x / r / c := by
+  intro r hr hra
+  simp only [Sset, mem_filter, mem_Icc] at hr
+  rcases h with h | ⟨h1, h2⟩
+  · omega
+  · have : x / (ra - 1) / c ≤ x / r / c :=
+      Nat.div_le_div_right (Nat.div_le_div_left (by omega) hr.2.pos)
+    omega
 theorem QI_final {x y Re ke D M NS : ℕ} {v : ℕ × ℕ} (hQ : QI x y Re ke D M NS v)
     (hall : ∀ r ∈ Sset Re y, ∀ p ∈ Pset r y, segOf D x r p < NS) :
     ∑ r ∈ Sset Re y, ∑ p ∈ Pset r y, Fc ke (tt x r p) ≡ v.2 [MOD M] := by
@@ -2035,6 +2858,7 @@ end H2MiddleRun
 end
 section
 open Finset
+open H2Glue H2EasyI
 namespace H2Cursor
 noncomputable def dropLT (a : ℕ) (l : List ℕ) : List ℕ :=
   List.rec (motive := fun _ => List ℕ) [] (fun p t ih => Bool.rec (p :: t) ih (Nat.blt p a)) l
@@ -2479,6 +3303,7 @@ end H2EasyI
 end
 section
 open Finset
+open H2EasyI H2Phi H2SegT H2Lmo
 namespace H2EasyIFinal
 theorem rank_sum (f : ℕ → ℤ) (S : Finset ℕ) :
     ∑ r ∈ S, f ((S.filter (fun q => r < q)).card) = ∑ k ∈ range S.card, f k := by
@@ -2935,6 +3760,47 @@ end H2Levels
 end
 section
 open Finset
+namespace H2Phi
+theorem pi_assembly {x y K : ℕ} (hK : x < K ^ 2) (hK2 : (K - 1) ^ 2 ≤ x) (h2K : 2 ≤ K)
+    (hy : x < (y + 1) ^ 3) (hyK : y + 1 ≤ K) :
+    Φ x (y + 1) + ∑ p ∈ (Ico (y + 1) K).filter Nat.Prime, Nat.primeCounting (p - 1) +
+        Nat.primeCounting (K - 1) =
+      1 + Nat.primeCounting x +
+        ∑ p ∈ (Ico (y + 1) K).filter Nat.Prime, (1 + Nat.primeCounting (x / p)) := by
+  have htel := phi_telescope x (y + 1) K hyK
+  have hKx : K ≤ x + 1 := by
+    rcases Nat.lt_or_ge (x + 1) K with h | h
+    · have : (x + 1) ^ 2 ≤ (K - 1) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+      nlinarith
+    · exact h
+  have hend := phi_easy h2K hK hKx
+  have hterm : ∀ p ∈ (Ico (y + 1) K).filter Nat.Prime,
+      Φ (x / p) p + Nat.primeCounting (p - 1) = 1 + Nat.primeCounting (x / p) := by
+    intro p hp
+    simp only [mem_filter, mem_Ico] at hp
+    obtain ⟨⟨h1, h2⟩, hpr⟩ := hp
+    have hp2 := hpr.two_le
+    apply phi_easy hp2
+    · have hcube : x < p ^ 3 := lt_of_lt_of_le hy (Nat.pow_le_pow_left h1 3)
+      have := Nat.div_mul_le_self x p
+      by_contra hc
+      replace hc := Nat.le_of_not_lt hc
+      have : p ^ 2 * p ≤ x / p * p := Nat.mul_le_mul_right p hc
+      nlinarith
+    · have hpk : p ≤ K - 1 := by omega
+      have hsq : p * p ≤ x := by nlinarith [Nat.pow_le_pow_left hpk 2]
+      have : p ≤ x / p := (Nat.le_div_iff_mul_le (by omega)).mpr hsq
+      omega
+  rw [← htel]
+  have hsum := sum_congr rfl hterm
+  rw [sum_add_distrib] at hsum
+  rw [← hsum]
+  omega
+end H2Phi
+end
+section
+open Finset
+open H2Phi H2Lmo H2Masks H2Enum H2Primes
 namespace H2Assemble
 theorem master {x y K : ℕ} (hK : x < K ^ 2) (hK2 : (K - 1) ^ 2 ≤ x) (h2K : 2 ≤ K)
     (hy : x < (y + 1) ^ 3) (hyK : y + 1 ≤ K) (hy1 : 1 ≤ y) :

@@ -97,6 +97,29 @@ jobs:
           cat ../results/verdict.json
           test "$rc" = 0
           jq -e '.verdict == "accepted"' ../results/verdict.json
+      - name: Retain earliest Lean diagnostics after stock rejection
+        if: failure() && hashFiles('results/verdict.json') != ''
+        shell: bash
+        run: |
+          if jq -e '.reason == "does not compile"' results/verdict.json >/dev/null; then
+            cp canonical/"$PROOF" formal/W844Diagnostic.lean
+            (cd formal && timeout 420 lake env lean --json W844Diagnostic.lean) > results/lean-diagnostic.jsonl 2>&1 || true
+            python3 - <<'PY'
+          import json, pathlib
+          path = pathlib.Path('results/lean-diagnostic.jsonl')
+          messages = []
+          for line in path.read_text().splitlines():
+              try:
+                  diag = json.loads(line)
+              except ValueError:
+                  continue
+              if diag.get('severity') == 'error':
+                  messages.append(diag)
+          path.write_text('\n'.join(json.dumps(d, ensure_ascii=False) for d in messages[:20]) + '\n')
+          for d in messages[:5]:
+              print(d.get('pos'), str(d.get('data'))[:1200])
+          PY
+          fi
       - name: Save reproducible checker evidence
         if: always() && hashFiles('results/verdict.json') != ''
         env:
