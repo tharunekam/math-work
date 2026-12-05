@@ -1,0 +1,81 @@
+name: W50 kernel-verify the repaired 10099-word frequency theorem on native Windows
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-native-chunk-frequency.yml
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    concurrency:
+      group: w50-frequency-native-windows
+      cancel-in-progress: true
+    steps:
+      - name: Preserve exact source bytes under native Windows
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 723a2999f2e6c41ad8ebe6eee3af1c518fab3fd6
+          path: fleet
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile each Init-only module and audit the four theorem axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p proof results
+          packet=research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+          cp "fleet/$packet/ExtensionCensusCore.lean" "evidence/$packet/ChunkFrequency.lean" proof/
+          sha256sum "fleet/$packet/ExtensionCensusCore.lean" "evidence/$packet/ChunkFrequency.lean" | tee results/source-hashes.txt
+          for repository in fleet evidence; do git -C "$repository" rev-parse HEAD; done | tee results/commits.txt
+          cd proof
+          export LEAN_PATH="$(cygpath -w "$PWD")"
+          lean --version | tee ../results/version.txt
+          echo 'lean -j1 -o ExtensionCensusCore.olean ExtensionCensusCore.lean'
+          lean -j1 -o ExtensionCensusCore.olean ExtensionCensusCore.lean 2>&1 | tee ../results/core.log
+          echo 'lean -j1 -o ChunkFrequency.olean ChunkFrequency.lean' | tee ../results/command.txt
+          lean -j1 -o ChunkFrequency.olean ChunkFrequency.lean 2>&1 | tee ../results/kernel.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('../results/kernel.log').read_text()
+          names = dict(re.findall(r"'Erdos132\.ChunkFrequency\.([^']+)' depends on axioms: \[([^\]]*)\]", log))
+          names.update(dict.fromkeys(re.findall(r"'Erdos132\.ChunkFrequency\.([^']+)' does not depend on any axioms", log), ''))
+          assert set(names) == {'lookup_correct','fast_correct','fast_rare_eq','three_sound'}, names
+          assert all(set(c.strip() for c in v.split(',') if c.strip()) <= {'propext','Quot.sound','Classical.choice'} for v in names.values()), names
+          assert 'sorryAx' not in log and "declaration uses 'sorry'" not in log
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compact-chunk-foundation-windows-2022
+          path: results/
