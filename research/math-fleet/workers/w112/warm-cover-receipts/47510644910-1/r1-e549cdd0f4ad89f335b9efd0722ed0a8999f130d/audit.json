@@ -1,0 +1,49 @@
+{
+  "source_commit": "e549cdd0f4ad89f335b9efd0722ed0a8999f130d",
+  "accepted": false,
+  "commands": 11,
+  "sources": 11,
+  "declared": 8,
+  "audited": 4,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "passed",
+    "TwoBlockShadow": "compile-failed",
+    "TwoMissingRidges": "passed",
+    "QuantitativeLower": "passed",
+    "QuadraticLower": "passed",
+    "StoppingShadows": "dependency-failed"
+  },
+  "failed_commands": [
+    {
+      "command": "TwoBlockShadow",
+      "exit_code": 1,
+      "stdout": "TwoBlockShadow.lean:63:53: error: Application type mismatch: The argument\n  low\nhas type\n  x \u2208 P\nbut is expected to have type\n  \u2191x \u2208 Iio \u2191a\nin the application\n  mem_Iio.mp low\nTwoBlockShadow.lean:172:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  l \u2265 0\n  k \u2265 0\n  j \u2265 0\n  j - k \u2265 0\n  h \u2265 0\n  2*h - j + k \u2265 0\n  g \u2265 0\n  g - 2*h + j - k \u2265 0\n  g - h - l \u2264 -1\n  f \u2265 1\n  f \u2265 1\n  f \u2265 1\n  e \u2265 1\n  e - f \u2264 -1\n  d \u2265 0\n  d - f \u2265 1\n  c \u2265 0\n  c - 2*f \u2265 -2\nwhere\n c := \u2191(#S)\n d := \u2191m\n e := \u2191i\n f := \u2191(#V)\n g := \u2191(#(\u2202^[i] S))\n h := \u2191((r + 1).choose (r - i))\n j := \u2191(r.succ.choose i.succ)\n k := \u2191(r.choose i.succ)\n l := \u2191(r.choose (i + 1))\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.BinarySecondWeight.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.star_of_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.missing_count_of_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.extend_layer_of_few_missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
