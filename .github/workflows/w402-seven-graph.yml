@@ -1,0 +1,151 @@
+name: Stock-check the seven-file W402 graph proof
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-seven-graph.yml'
+      - 'research/math-fleet/workers/w402/checker/stage_seven.py'
+      - 'research/math-fleet/workers/w402/checker/seven-packet.json'
+      - 'research/math-fleet/workers/w402/checker/check_public_packet.sh'
+permissions:
+  contents: read
+concurrency:
+  group: w402-seven-graph-stock
+  cancel-in-progress: false
+env:
+  CANONICAL: 8988873ef82ac3eb5cd29276bf6ab8f761e609c8
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - name: Check exact source hashes, every static gate, and the eight direct numerical modules
+        run: |
+          set -euo pipefail
+          worker=evidence/research/math-fleet/workers/w402
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          python3 "$worker/checker/stage_seven.py" "$worker" canonical packet
+      - name: Preserve sources and outcome of every static check
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-seven-graph-files-${{ github.run_id }}
+          path: packet/
+          retention-days: 30
+  pilot:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env:
+      LANE: pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w402-seven-graph-files-${{ github.run_id }}
+          path: packet
+      - name: Run the original isolated checker against each assigned graph theorem
+        run: bash evidence/research/math-fleet/workers/w402/checker/check_public_packet.sh
+      - name: Archive original verdicts, commands and exit statuses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-seven-graph-${{ env.LANE }}-${{ github.run_id }}
+          path: result/
+          retention-days: 30
+  remaining:
+    needs: pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [group0, group1, group2, group3]
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w402-seven-graph-files-${{ github.run_id }}
+          path: packet
+      - name: Run the original isolated checker against each assigned graph theorem
+        run: bash evidence/research/math-fleet/workers/w402/checker/check_public_packet.sh
+      - name: Archive original verdicts, commands and exit statuses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-seven-graph-${{ env.LANE }}-${{ github.run_id }}
+          path: result/
+          retention-days: 30
