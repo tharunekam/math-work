@@ -1,0 +1,21 @@
+# Endpoint re-insertion on the W138 seven-pin instance
+
+Remove vertex 0 and label the remaining vertices 1 through 15. For removal of vertex 15, reverse the 16 labels and preserve the colors before applying the same formulas. Every old model must satisfy the seven pins, all packet inequalities, the two forbidden monochromatic sizes, and the absence of both kinds of joined pair. Endpoints may have overlapping interior arms.
+
+Write U(i,j) for the sign of (0,i,j). For each old triple i<j<k, its true sign forces U(i,j) ≤ U(i,k) ≤ U(j,k). Its false sign forces the reverse chain. This is the packet condition on (0,i,j,k).
+
+Each old true four-chain beginning at (i,j) forces U(i,j) false. Each old false five-chain beginning at (i,j) forces U(i,j) true. Only these chains can become a forbidden new monochromatic set. The chain criterion follows from packet monotonicity, and check-witnesses.mjs tests monochromaticity using every triple independently.
+
+Any joined pair involving the missing minimum must start at 0. For a fixed other endpoint h, old signs g(x,y,h)=true and g(u,v,h)=false yield the implication U(x,y) → U(u,v), since otherwise the two four-chains join. When g(u,v,w)=g(v,w,h)=false, every x<h yields U(x,h) → U(u,v), since otherwise a true three-chain and false five-chain join. These implications, the packet implications, and the two kinds of unit constraints encode every new violation. If the positive false-five hypothesis persists in the old model, any extension of these constraints satisfies that positive hypothesis too.
+
+Thus an endpoint sign assignment exists exactly when the forward closure of the forced true pairs misses the forced false pairs. A shortest path gives a concrete impossibility witness. The attached three 455-bit orientations are independently checked by `node check-witnesses.mjs`. They include a left-deletion example needing a packet followed by a joined-four implication, with no packet-only contradiction, and a right-deletion example needing a joined-four implication. No assumptions about distinct interiors enter the check.
+
+## Numerical bounds and verification status
+
+Enumeration projected old colorings to *only* the pair of forced-true and forced-false masks on 105 possible new signs. A Boolean indicator for each old monochromatic arm was linked in both directions to the conjunction of its adjacent signs. The disjunction of each family with the same starting pair was linked in both directions to the relevant mask bit. After each model the exact 210-bit projection was blocked. Every returned model was scanned independently for all old packets, old fully monochromatic sets, and joined pairs, and both 105-bit masks were recomputed.
+
+At least 128 distinct such projections were found for each endpoint after 40.6472 and 43.3541 seconds respectively. These are lower bounds. The first 128 on each side all have a direct unit clash. The attached model series separately exhibits disjoint unit masks. Distinct syntactic constraints may imply the same unsatisfiable Boolean function. This enumeration is no count of equivalence classes of Boolean functions.
+
+A bounded reachability SAT encoding introduced marker levels 0, 1 and 2 and a pair of auxiliary markers at each common upper endpoint h for the joined-four and joined-three/five edges. A valid coloring avoiding the first two levels of conflict would yield a model by labeling each level with its actual reachable pairs. Conversely a choice of marker sets satisfying the forward clauses contains that closure. Both endpoint instances with an old positive false five were UNSAT at depth 2 (7.6754 and 8.1495 seconds). At depth 1 both were SAT and the resulting orientations were independently checked to have shortest path 2. Forbidding every old false five in the other old constraints was itself UNSAT on both sides (0.165 and 0.309 seconds). These upper bound observations are currently recorded as external solver results. The closure upper bound has not been compiled into a Lean proof. Raw traces for independent proof replay are being collected separately.
+
+The original direct canonical H1 and all proposed parent/child check statuses are tracked separately. This packet has no effect on upstream claims or submission status.
