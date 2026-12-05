@@ -1,0 +1,53 @@
+name: Renew the active W104 research checkpoint
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths: ['.github/workflows/w104-current-heartbeat.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w104'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          sparse-checkout: research/agent-operations
+      - name: Renew the single currently owned task using the pinned registry planner
+        env:
+          CHECKPOINT: ae0012e64bd4144e58c24b22e6eceb02fe4f5d23
+          PLANNER: 514a7c410f566e29e13097353ed2e9ac8062526e
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch -q --depth=1 origin "$PLANNER" "$CHECKPOINT"
+          test "$(git rev-parse "$PLANNER:tools/agent_claims.py")" = 03eace2012e8420453fafd4702a0f93d5927b545
+          git show "$PLANNER:tools/agent_claims.py" > "$RUNNER_TEMP/planner.py"
+          path=research/agent-operations/CONTROL.json
+          legacy_path=research/math-fleet/CONTROL.json
+          checkpoint_path=research/math-fleet/workers/w104/runs/torus-subfields/README.md
+          git cat-file -e "$CHECKPOINT:$checkpoint_path"
+          for attempt in 1 2 3; do
+            git fetch -q --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            expected=$(git rev-parse refs/remotes/origin/agent-operations)
+            legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
+            git checkout -q --detach "$expected"
+            git show "$legacy:$legacy_path" > "$RUNNER_TEMP/legacy.json"
+            jq -n --arg now "$(date -u +%Y-%m-%dT%H:%M:%S.%6NZ)" --arg commit "$CHECKPOINT" --arg path "$checkpoint_path" '{op:"heartbeat",track:"lefttosolve",task:"oeis-a401119",run_id:"w104-continuation-d40-20261205",generation:3,now:$now,checkpoint:{commit:$commit,path:$path}}' > "$RUNNER_TEMP/action.json"
+            python3 "$RUNNER_TEMP/planner.py" --state "$path" --head "$expected" --blob "$(git rev-parse "$expected:$path")" --legacy-state "$RUNNER_TEMP/legacy.json" --legacy-head "$legacy" --legacy-blob "$(git rev-parse "$legacy:$legacy_path")" --action "$RUNNER_TEMP/action.json" > "$RUNNER_TEMP/proposal.json"
+            jq -e --arg expected "$expected" '.changed == true and .status == "heartbeat" and .expected_head == $expected' "$RUNNER_TEMP/proposal.json" >/dev/null
+            jq -jr .content "$RUNNER_TEMP/proposal.json" > "$path"
+            test "$(git hash-object "$path")" = "$(jq -r .new_blob "$RUNNER_TEMP/proposal.json")"
+            git add "$path"
+            git commit -qm 'A401119: renew W104 ownership with the verified subfield checkpoint'
+            if git push origin HEAD:refs/heads/agent-operations; then
+              echo "Published registry heartbeat $(git rev-parse HEAD)"
+              jq -c '.tasks["lefttosolve:oeis-a401119"]' "$path"
+              exit 0
+            fi
+          done
+          exit 1
