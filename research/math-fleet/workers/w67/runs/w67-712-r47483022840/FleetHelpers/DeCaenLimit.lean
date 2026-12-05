@@ -16,7 +16,6 @@ theorem integer_form {n k a e : ℕ} (hn : a < n) (he : e ≤ n.choose (a+1))
       (1-(e : ℝ)/(n.choose (a+1) : ℝ))*(n.choose (a+1) : ℝ) =
       ((k-1).choose a : ℝ)*((n-a : ℕ) : ℝ)*((n.choose (a+1) : ℝ)-(e : ℝ)) := by
     field_simp
-    ring
   rw [rhs,← Nat.cast_sub he] at m
   exact_mod_cast m
 
