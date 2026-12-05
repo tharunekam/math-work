@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/w101-side140-area.yml'
       - 'research/math-fleet/workers/w101/packing/side140-area/Area.lean'
+concurrency:
+  group: w101-side140-area
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -59,10 +62,10 @@ jobs:
           cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
           cp "$top/work/research/math-fleet/workers/w101/packing/side140-area/Area.lean" "$mods/Area.lean"
           export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
-          lean --root="$mods" -o "$mods/OMAStatements/S_mo_314229.olean" "$mods/OMAStatements/S_mo_314229.lean" > "$top/results/official.log"
-          printf 'lean --root=%s %s/Area.lean\n' "$mods" "$mods" | tee ../results/command.txt
+          lean -j1 --root="$mods" -o "$mods/OMAStatements/S_mo_314229.olean" "$mods/OMAStatements/S_mo_314229.lean" > "$top/results/official.log"
+          printf 'lean -j1 --root=%s %s/Area.lean\n' "$mods" "$mods" | tee ../results/command.txt
           rc=0
-          lean --root="$mods" "$mods/Area.lean" > ../results/stdout 2>&1 || rc=$?
+          lean -j1 --root="$mods" "$mods/Area.lean" > ../results/stdout 2>&1 || rc=$?
           cat ../results/stdout
           echo "$rc" | tee ../results/exit
           test "$rc" = 0

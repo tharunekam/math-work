@@ -113,10 +113,9 @@ set_option maxHeartbeats 1200000 in
 private theorem anchor_data : ∀ A ∈ anchors,
     A ⊆ Finset.Icc 1 48 ∧ (∑ k ∈ A, k*(k+1)) = 19600 := by decide
 
-theorem complement_area {N : ℕ} (lo : 48 ≤ N) {A : Finset ℕ} (ha : A ∈ anchors)
-    (tiled : Tiles (Finset.Icc 1 N \ A)) :
-    ∃ s : ℕ, 0 < s ∧ 3*(s^2+19600) = N*(N+1)*(N+2) := by
-  obtain ⟨s, hs, area⟩ := registered_tiles_area tiled
+theorem equation_of_complement_side {N s : ℕ} (lo : 48 ≤ N) {A : Finset ℕ} (ha : A ∈ anchors)
+    (area : (∑ k ∈ Finset.Icc 1 N \ A, k*(k+1)) = s^2) :
+    3*(s^2+19600) = N*(N+1)*(N+2) := by
   obtain ⟨small, anchor_area⟩ := anchor_data A ha
   have sub : A ⊆ Finset.Icc 1 N := by
     intro k hk
@@ -124,7 +123,15 @@ theorem complement_area {N : ℕ} (lo : 48 ≤ N) {A : Finset ℕ} (ha : A ∈ a
     exact Finset.mem_Icc.mpr ⟨lower, upper.trans lo⟩
   have separated := Finset.sum_sdiff sub (f := fun k : ℕ => k*(k+1))
   rw [area, anchor_area] at separated
-  exact ⟨s, hs, by rw [separated]; exact prefix_area N⟩
+  rw [separated]
+  exact prefix_area N
+
+theorem complement_area {N : ℕ} (lo : 48 ≤ N) {A : Finset ℕ} (ha : A ∈ anchors)
+    (tiled : Tiles (Finset.Icc 1 N \ A)) :
+    ∃ s : ℕ, 0 < s ∧ (∑ k ∈ Finset.Icc 1 N \ A, k*(k+1)) = s^2 ∧
+      3*(s^2+19600) = N*(N+1)*(N+2) := by
+  obtain ⟨s, hs, area⟩ := registered_tiles_area tiled
+  exact ⟨s, hs, area, equation_of_complement_side lo ha area⟩
 
 /-- The scaled elliptic relation in integers avoids truncated subtraction. -/
 theorem elliptic_iff (N s : ℕ) :
@@ -136,21 +143,45 @@ theorem elliptic_iff (N s : ℕ) :
   rw [cast_eq]
   constructor <;> intro h <;> nlinarith only [h]
 
-private def floorSide (n : ℕ) := Nat.sqrt (n*(n+1)*(n+2)/3-19600)
+/-- A fixed number of integer Newton steps supplies a candidate lower side.
+The checker certifies the two strict square bounds for each queried prefix. -/
+private def improve (area : ℕ) : ℕ → ℕ → ℕ
+  | 0, guess => guess
+  | k+1, guess => improve area k (min guess ((guess+area/guess)/2))
+
+private def sideHint (n : ℕ) := improve (n*(n+1)*(n+2)/3-19600) 12 10000
+
+private def gap (n : ℕ) : Bool :=
+  if 48 ≤ n ∧ n ≠ 48 ∧ n ≠ 624 then
+    decide (3*((sideHint n)^2+19600) < n*(n+1)*(n+2) ∧
+      n*(n+1)*(n+2) < 3*((sideHint n+1)^2+19600))
+  else true
+
+private def allGaps : ℕ → Bool
+  | 0 => true
+  | n+1 => gap n && allGaps n
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 8000000 in
-private theorem finite_gaps : ∀ i : Fin 625, 48 ≤ i.val → i.val ≠ 48 → i.val ≠ 624 →
-    3*((floorSide i.val)^2+19600) < i.val*(i.val+1)*(i.val+2) ∧
-    i.val*(i.val+1)*(i.val+2) < 3*((floorSide i.val+1)^2+19600) := by decide
+private theorem interval_gaps : allGaps 625 = true := by decide
 
-private theorem equal_sides {a b : ℕ} (he : a^2 = b^2) : a = b := by
-  by_contra ne
-  rcases lt_or_gt_of_ne ne with h | h
-  · have strict : a^2 < b^2 := by gcongr
-    omega
-  · have strict : b^2 < a^2 := by gcongr
-    omega
+private theorem gap_of_lt (m i : ℕ) (hm : allGaps m = true) (hi : i < m) : gap i = true := by
+  induction m with
+  | zero => omega
+  | succ m ih =>
+    have both : gap m = true ∧ allGaps m = true := by simpa [allGaps] using hm
+    by_cases e : i = m
+    · simpa [e] using both.1
+    · exact ih both.2 (by omega)
+
+private theorem finite_gaps (i : Fin 625) (lo : 48 ≤ i.val) (a : i.val ≠ 48) (b : i.val ≠ 624) :
+    3*((sideHint i.val)^2+19600) < i.val*(i.val+1)*(i.val+2) ∧
+      i.val*(i.val+1)*(i.val+2) < 3*((sideHint i.val+1)^2+19600) := by
+  have h := gap_of_lt 625 i.val interval_gaps i.isLt
+  simpa [gap, lo, a, b] using h
+
+private theorem equal_sides {a b : ℕ} (he : a^2 = b^2) : a = b :=
+  Nat.mul_self_inj.mp (by simpa [Nat.pow_two] using he)
 
 /-- Exact classification of area-compatible side lengths in the closed range. -/
 theorem bounded_iff (N s : ℕ) (lo : 48 ≤ N) (hi : N ≤ 624) :
@@ -167,16 +198,24 @@ theorem bounded_iff (N s : ℕ) (lo : 48 ≤ N) (hi : N ≤ 624) :
       right
       exact ⟨rfl, equal_sides (by omega)⟩
     obtain ⟨below,above⟩ := finite_gaps ⟨N, by omega⟩ lo first last
-    change 3*(floorSide N ^ 2 + 19600) < N*(N+1)*(N+2) at below
-    change N*(N+1)*(N+2) < 3*((floorSide N+1)^2+19600) at above
-    by_cases h : s ≤ floorSide N
-    · have sq : s^2 ≤ (floorSide N)^2 := by gcongr
+    change 3*(sideHint N ^ 2 + 19600) < N*(N+1)*(N+2) at below
+    change N*(N+1)*(N+2) < 3*((sideHint N+1)^2+19600) at above
+    by_cases h : s ≤ sideHint N
+    · have sq : s^2 ≤ (sideHint N)^2 := Nat.pow_le_pow_left h 2
       omega
-    · have hs : floorSide N + 1 ≤ s := by omega
-      have sq : (floorSide N+1)^2 ≤ s^2 := by gcongr
+    · have hs : sideHint N + 1 ≤ s := by omega
+      have sq : (sideHint N+1)^2 ≤ s^2 := Nat.pow_le_pow_left hs 2
       omega
   · rintro (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩) <;> decide
 
+theorem bounded_complement {N : ℕ} (lo : 48 ≤ N) (hi : N ≤ 624)
+    {A : Finset ℕ} (ha : A ∈ anchors) (tiled : Tiles (Finset.Icc 1 N \ A)) :
+    ∃ s : ℕ, (∑ k ∈ Finset.Icc 1 N \ A, k*(k+1)) = s^2 ∧
+       ((N=48 ∧ s=140) ∨ (N=624 ∧ s=9020)) := by
+  obtain ⟨s, _, area, eqn⟩ := complement_area lo ha tiled
+  exact ⟨s, area, (bounded_iff N s lo hi).mp eqn⟩
+
+#print axioms bounded_complement
 #print axioms area_of_cover
 #print axioms complement_area
 #print axioms elliptic_iff
