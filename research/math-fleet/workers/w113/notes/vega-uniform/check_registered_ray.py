@@ -47,7 +47,10 @@ TARGETS = {
                   'sharp value 1/50 approached within the strictly admissible all-low cell'),
     'cycle-balls': ('cycle-ball-request.json', 'cycle-ball-verdict', 'cycle-ball-source-bindings.json',
                     'accepted-cycle-balls.json', 'VegaCycleBalls.all_original_balls',
-                    '66 closed L1 neighborhoods on the registered graph indexed by all induced five-cycles')
+                    '66 closed L1 neighborhoods on the registered graph indexed by all induced five-cycles'),
+    'cycle-tubes': ('cycle-tube-request.json', 'cycle-tube-verdict', 'cycle-tube-source-bindings.json',
+                    'accepted-cycle-tubes.json', 'VegaCycleTubes.all_original_tubes',
+                    'closed L1 neighborhoods along 66 complete paths on the original weighted graph')
 }
 
 def main(target='sharp-ray'):
@@ -86,11 +89,13 @@ def main(target='sharp-ray'):
     assert native.sha(provenance) == request['source_registry_sha256']
     for entry in request.get('data', []):
         assert native.sha(SOURCE / entry['source']) == entry['sha256'], entry['source']
-    if target == 'cycle-balls':
+    if target in ('cycle-balls', 'cycle-tubes'):
         family = HERE / 'cycle-envelope'
         replay = {}
-        for program, expected in [('orbit_envelopes.mjs', 'all-cycles.json'),
-                                  ('verify_control_table.mjs', 'all-controls.txt')]:
+        programs = [('orbit_envelopes.mjs', 'all-cycles.json'),
+                    ('verify_control_table.mjs', 'all-controls.txt')] if target == 'cycle-balls' else [
+                        ('certify_tube_intervals.mjs', 'tube-witnesses.json')]
+        for program, expected in programs:
             dest = out / (expected + '.replayed')
             with dest.open('wb') as stream:
                 subprocess.run(['node', str(family / program)], stdout=stream, check=True)
@@ -110,7 +115,7 @@ def main(target='sharp-ray'):
             try:
                 shutil.copyfile(source, FORMAL / (name + '.lean'))
                 passed[name] = native.compile_module(env, name, e['theorems'])
-                if e['theorems']:
+                if e['theorems'] or target == 'cycle-tubes':
                     shutil.copyfile(FORMAL / (name + '.olean'), out / (name + '.olean'))
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 errors[name] = {'diagnostic': str(exc)}
