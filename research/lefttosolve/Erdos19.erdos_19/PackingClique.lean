@@ -160,9 +160,9 @@ theorem leader_incidence_bound {n r : ℕ} (U V : Finset (Finset (Fin n)))
       _ = ∑ v : Fin n, (pencil v).card := by
         apply sum_congr rfl
         intro v _
-        rw [sum_boole]
+        simp [sum_boole, pencil]
   have pooled := sum_le_sum (s := (univ : Finset (Fin n))) (fun v _ => each v)
   simpa only [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul,
-    ← incidences] using pooled
+    ← incidences, Nat.mul_add] using pooled
 
 end Erdos19Packing

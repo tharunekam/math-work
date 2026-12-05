@@ -33,7 +33,7 @@ private theorem pencil_count {n r : ℕ} (W : Finset (Finset (Fin n)))
       exact Nat.sub_le_sub_right (size C (mem_filter.mp hC).1) 1
     _ = (P.biUnion (fun C => C.erase v)).card := (card_biUnion apart).symm
     _ ≤ ((univ : Finset (Fin n)).erase v).card := card_le_card cover
-    _ = n - 1 := by simp
+    _ = n - 1 := by rw [card_erase_of_mem (mem_univ v), card_univ, Fintype.card_fin]
 
 /-- Outside the pencil at the intersection of A and B, a line meeting both
 is uniquely identified by its two intersection points. -/
@@ -74,6 +74,22 @@ theorem two_transversals {n : ℕ} (W : Finset (Finset (Fin n)))
       have equalCenter := card_le_one.mp (linear A hA B hB hne) _ intoAB _ (mem_inter.mpr ⟨hvA, hvB⟩)
       exact off (equalCenter ▸ ac.2)
   simpa only [card_product, card_erase_of_mem hvA, card_erase_of_mem hvB] using pair_bound
+
+/-- Size of a common closed neighborhood, allowing unequal sizes of the two
+distinguished lines. W may be the family of all lines meeting both of them. -/
+theorem common_neighborhood_budget {n r : ℕ} (W : Finset (Finset (Fin n)))
+    (hr : 2 ≤ r) (size : ∀ C ∈ W, r ≤ C.card)
+    (linear : ∀ A ∈ W, ∀ B ∈ W, A ≠ B → (A ∩ B).card ≤ 1)
+    {A B : Finset (Fin n)} (hA : A ∈ W) (hB : B ∈ W) (hne : A ≠ B)
+    {v : Fin n} (hvA : v ∈ A) (hvB : v ∈ B)
+    (hitA : ∀ C ∈ W, (A ∩ C).Nonempty) (hitB : ∀ C ∈ W, (B ∩ C).Nonempty) :
+    W.card ≤ (n - 1) / (r - 1) + (A.card - 1) * (B.card - 1) := by
+  classical
+  have onPencil := (Nat.le_div_iff_mul_le (show 0 < r - 1 by omega)).mpr
+    (pencil_count W size linear v)
+  have offPencil := two_transversals W linear hA hB hne hvA hvB hitA hitB
+  have split := card_filter_add_card_filter_not (s := W) (p := fun C => v ∈ C)
+  omega
 
 /-- In the uniform high-rank obstruction, at most one uncovered line can
 meet every representative. This already holds if n is at least 2(r-1)². -/

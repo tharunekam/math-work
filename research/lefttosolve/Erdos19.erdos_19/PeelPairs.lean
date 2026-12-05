@@ -7,7 +7,7 @@ namespace W64.PairPalette
     only describes the formal value of the total coloring outside the family. -/
 theorem color_of_peeling {E K : Type*} [DecidableEq E] [DecidableEq K]
     (F : Finset E) (L : E → Finset K) (R : E → E → Prop)
-    [DecidableRel R] (hsym : Symmetric R) (hirr : ∀ x, ¬ R x x)
+    [DecidableRel R] (hsym : ∀ ⦃i j⦄, R i j → R j i) (hirr : ∀ x, ¬ R x x)
     (fallback : K)
     (peel : ∀ S ⊆ F, S.Nonempty → ∃ e ∈ S, (S.filter (R e)).card < (L e).card) :
     ∃ c : E → K, (∀ e ∈ F, c e ∈ L e) ∧
