@@ -17,7 +17,11 @@ open OMA.S_opg_refuting_random_3sat_instances_on_o_n_clauses_weak_form
 
 inductive Field
   | headerN | headerT | first | second | third
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Field where
+  elems := {.headerN, .headerT, .first, .second, .third}
+  complete x := by cases x <;> first | decide | simp
 
 inductive Phase
   | unary | startClause | signSecond | signThird | discard
@@ -140,7 +144,11 @@ open Turing Polynomial
 
 inductive Tape
   | input | output | budget
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Tape where
+  elems := {.input, .output, .budget}
+  complete x := by cases x <;> first | decide | simp
 
 inductive Label
   | reading (ph : Phase) | clearing | reversing
@@ -188,29 +196,29 @@ def machine : FinTM2 where
   initialState := none
   m := code
 
-def stacks (xs ys zs : List Bool) : Tape → List Bool
+def tapeContents (xs ys zs : List Bool) : Tape → List Bool
   | .input => xs
   | .output => ys
   | .budget => zs
 
-@[simp] theorem stacks_in (xs ys zs : List Bool) : stacks xs ys zs .input = xs := rfl
-@[simp] theorem stacks_out (xs ys zs : List Bool) : stacks xs ys zs .output = ys := rfl
-@[simp] theorem stacks_budget (xs ys zs : List Bool) : stacks xs ys zs .budget = zs := rfl
+@[simp] theorem stacks_in (xs ys zs : List Bool) : tapeContents xs ys zs .input = xs := rfl
+@[simp] theorem stacks_out (xs ys zs : List Bool) : tapeContents xs ys zs .output = ys := rfl
+@[simp] theorem stacks_budget (xs ys zs : List Bool) : tapeContents xs ys zs .budget = zs := rfl
 
 @[simp] theorem update_input (xs ys zs v : List Bool) :
-    Function.update (stacks xs ys zs) .input v = stacks v ys zs := by
-  funext i; cases i <;> simp [stacks, Function.update]
+    Function.update (tapeContents xs ys zs) .input v = tapeContents v ys zs := by
+  funext i; cases i <;> simp [tapeContents, Function.update]
 
 @[simp] theorem update_output (xs ys zs v : List Bool) :
-    Function.update (stacks xs ys zs) .output v = stacks xs v zs := by
-  funext i; cases i <;> simp [stacks, Function.update]
+    Function.update (tapeContents xs ys zs) .output v = tapeContents xs v zs := by
+  funext i; cases i <;> simp [tapeContents, Function.update]
 
 @[simp] theorem update_budget (xs ys zs v : List Bool) :
-    Function.update (stacks xs ys zs) .budget v = stacks xs ys v := by
-  funext i; cases i <;> simp [stacks, Function.update]
+    Function.update (tapeContents xs ys zs) .budget v = tapeContents xs ys v := by
+  funext i; cases i <;> simp [tapeContents, Function.update]
 
 def cfg (label : Option Label) (xs ys : List Bool) (k : ℕ) : machine.Cfg :=
-  ⟨label, none, stacks xs ys (List.replicate k true)⟩
+  ⟨label, none, tapeContents xs ys (List.replicate k true)⟩
 
 def remember (emit b : Bool) (ys : List Bool) := if emit then b :: ys else ys
 
@@ -225,7 +233,7 @@ private theorem eq_cfg (a b : machine.Cfg) (l : a.l = b.l) (v : a.var = b.var)
 
 theorem perform_step (a : Action) (b : Bool) (s : Option Bool)
     (xs ys : List Bool) (k : ℕ) :
-    TM2.stepAux (perform a b) s (stacks xs ys (List.replicate k true)) =
+    TM2.stepAux (perform a b) s (tapeContents xs ys (List.replicate k true)) =
       cfg (some (.reading a.next)) xs (remember a.emit b ys) (nextCount a.count k) := by
   rcases a with ⟨ph,e,op⟩
   cases e <;> cases op <;> cases k <;>
@@ -233,7 +241,7 @@ theorem perform_step (a : Action) (b : Bool) (s : Option Bool)
 
 theorem inspect_step (ph : Phase) (b : Bool) (s : Option Bool) (xs ys : List Bool) (k : ℕ) :
     let a := transition ph (present k) b
-    TM2.stepAux (inspectBudget ph b) s (stacks xs ys (List.replicate k true)) =
+    TM2.stepAux (inspectBudget ph b) s (tapeContents xs ys (List.replicate k true)) =
       cfg (some (.reading a.next)) xs (remember a.emit b ys) (nextCount a.count k) := by
   cases k with
   | zero => exact perform_step (transition ph false b) b none xs ys 0
@@ -246,12 +254,12 @@ theorem reading_step (ph : Phase) (k : ℕ) (b : Bool) (xs ys : List Bool) :
   cases b with
   | false =>
       change some (TM2.stepAux (inspectBudget ph false) (some false)
-        (Function.update (stacks (false::xs) ys (List.replicate k true)) .input xs)) = _
+        (Function.update (tapeContents (false::xs) ys (List.replicate k true)) .input xs)) = _
       rw [update_input]
       exact congrArg some (inspect_step ph false (some false) xs ys k)
   | true =>
       change some (TM2.stepAux (inspectBudget ph true) (some true)
-        (Function.update (stacks (true::xs) ys (List.replicate k true)) .input xs)) = _
+        (Function.update (tapeContents (true::xs) ys (List.replicate k true)) .input xs)) = _
       rw [update_input]
       exact congrArg some (inspect_step ph true (some true) xs ys k)
 
@@ -323,7 +331,10 @@ theorem clear_run (ys : List Bool) (k : ℕ) :
     exact first_step (clear_succ ys k) ih
 
 theorem budget_growth (op : CounterOp) (k : ℕ) : nextCount op k ≤ k+1 := by
-  cases op <;> simp [nextCount] <;> omega
+  cases op with
+  | same => change k ≤ k+1; omega
+  | add => exact Nat.le_refl _
+  | sub => change k-1 ≤ k+1; omega
 
 theorem remember_growth (emit b : Bool) (ys : List Bool) :
     (remember emit b ys).length ≤ ys.length+1 := by
@@ -369,21 +380,27 @@ theorem halt_as_cfg (xs : List Bool) : haltList machine xs = cfg none xs [] 0 :=
   cases i <;> rfl
 
 theorem polytime : Nonempty (TM2ComputableInPolyTime (id : List Bool → List Bool) id parse) := by
-  refine ⟨{ tm := machine, inputAlphabet := Equiv.refl _, outputAlphabet := Equiv.refl _,
-            time := 3*X+3, outputsFun := ?_ }⟩
+  refine ⟨{
+    tm := machine
+    inputAlphabet := Equiv.refl _
+    outputAlphabet := Equiv.refl _
+    time := 3*X+3
+    outputsFun := ?_ }⟩
   intro xs
   let execution := reading_run .unary xs [] 0
   let m := execution.choose
-  have hm := execution.choose_spec.1
-  have hr := execution.choose_spec.2
-  change TM2OutputsInTime machine (xs.map id) (some ((parse xs).map id)) ((3*X+3 : Polynomial ℕ).eval xs.length)
+  have hm : m ≤ 3*xs.length + 0 + ([] : List Bool).length + 3 := execution.choose_spec.1
+  have hr : run (cfg (some (.reading .unary)) xs [] 0)
+      (cfg none (([] : List Bool).reverse ++ scan .unary 0 xs) [] 0) m := execution.choose_spec.2
+  change TM2OutputsInTime machine (xs.map id) (some ((parse xs).map id))
+    ((3*X+3 : Polynomial ℕ).eval xs.length)
   have transport (u v : List Bool) (hu : u = xs) (hv : v = parse xs) :
       TM2OutputsInTime machine u (some v) ((3*X+3 : Polynomial ℕ).eval xs.length) := by
     subst u
     subst v
     refine ⟨⟨m, ?_⟩, ?_⟩
-    · change (fun c : Option machine.Cfg => c.bind machine.step)^[m] (some (initList machine xs)) =
-          some (haltList machine (parse xs))
+    · change (fun c : Option machine.Cfg => c.bind machine.step)^[m]
+        (some (initList machine xs)) = some (haltList machine (parse xs))
       rw [init_as_cfg, halt_as_cfg]
       simpa [parse, run] using hr
     · simpa using hm
