@@ -133,5 +133,37 @@ theorem tiles_all_scales (t : ℕ) (scale : 2 ≤ t) :
     obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp hl
     exact (dims k hk).2.2.1
 
+/-- The largest tile is the perturbation of the 50-square in the lower-left
+corner. Its horizontal endpoints are unshifted and its top endpoint is raised. -/
+theorem largest_label (t : ℕ) (scale : 2 ≤ t) :
+    t*50 ∈ labels t ∧ ∀ l ∈ labels t, l ≤ t*50 := by
+  have fifty : warpLabel t xBit yBit left bottom 50 = t*50 := by
+    change min (t*50 + xBit 50 - (t*0 + xBit 0))
+      (t*50 + yBit 50 - (t*0 + yBit 0)) = t*50
+    have x50 : xBit 50 = 0 := by decide
+    have y50 : yBit 50 = 1 := by decide
+    have x0 : xBit 0 = 0 := by decide
+    have y0 : yBit 0 = 0 := by decide
+    simp [x50,y50,x0,y0]
+  constructor
+  · exact Finset.mem_image.mpr ⟨50,by decide,fifty⟩
+  · intro l hl
+    obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp hl
+    have bound : ∀ a : ↥sizes, a.val ≤ 50 := by decide
+    have dims := warp_dimensions t scale xBit yBit left bottom binary_x binary_y k
+      (sizes_positive k hk) (bit_change k hk)
+    exact dims.2.2.2.1.trans (Nat.mul_le_mul_left t (bound ⟨k,hk⟩))
+
+/-- The parameter gives infinitely many distinct label sets: their maxima
+are the distinct positive multiples 50*(n+2). -/
+theorem scale_labels_injective : Function.Injective (fun n : ℕ => labels (n+2)) := by
+  intro n m same
+  obtain ⟨nx,nmax⟩ := largest_label (n+2) (by omega)
+  obtain ⟨mx,mmax⟩ := largest_label (m+2) (by omega)
+  change labels (n+2) = labels (m+2) at same
+  have hn := mmax _ (same ▸ nx)
+  have hm := nmax _ (same.symm ▸ mx)
+  omega
+
 end Duijvestijn112
 end OblongPacking
