@@ -148,7 +148,7 @@ private theorem nine_word (k : Nat) :
 private theorem ten_power_mod_three (k : Nat) : 10^k%3=1 := by
   induction k with
   | zero => decide
-  | succ k ih => rw [Nat.pow_succ,Nat.mul_mod,ih]; decide
+  | succ k ih => rw [Nat.pow_succ,Nat.mul_mod,ih]
 
 private theorem nine_bad (k : Nat) : difference (tri (rep 9 (k+2)))%3=2 := by
   rw [nine_word]
@@ -178,8 +178,11 @@ private theorem nine_bad (k : Nat) : difference (tri (rep 9 (k+2)))%3=2 := by
   have g1 : gap 0 5=5 := by decide
   have g2 : gap 5 9=4 := by decide
   rw [g1,g2]
-  simp only [Nat.mul_mod,Nat.add_mod,ten_power_mod_three]
-  decide
+  have hout : (5+10*(4+10*(10^k*5)))%3=2 := by
+    have := ten_power_mod_three k
+    omega
+  simpa only [ten_power_mod_three,hout] using
+    Nat.mul_mod (10^k) (5+10*(4+10*(10^k*5))) 3
 
 theorem nine_complete (k : Nat) (hk : 0<k) :
     (∃ j, difference (tri (rep 9 k))=tri j) ↔ k=1 := by
