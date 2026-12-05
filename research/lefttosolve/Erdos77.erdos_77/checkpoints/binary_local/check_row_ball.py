@@ -11,7 +11,8 @@ MODULES = {
     "RamseyRowBallArithmetic": 3,
     "RamseyRowBallCounting": 2,
     "RamseyRowBallNative": 1,
-    "RamseyRowBallAmbient": 1
+    "RamseyRowBallAmbient": 1,
+    "RamseyRowBallPacking": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
