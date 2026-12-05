@@ -1,4 +1,8 @@
-import Std
+prelude
+import Init.Data.Nat.Div.Basic
+import Init.Data.Nat.Bitwise.Basic
+import Init.Data.List.Range
+import Init.Data.List.Lemmas
 
 /-! Restrictions on the internal line orbits of prime-order automorphisms
 in a Steiner triple system with 13-point triangle hulls. The file checks
