@@ -96,4 +96,101 @@ theorem lift_contracted_basis {A : R → C → ℤ} {S J : Finset C} {i : R} {b 
     · exact wb
     · exact vanish c hj
 
+
+section Sparse
+
+variable [DecidableEq R]
+
+def axis (i : R) (v : ℤ) (r : R) : ℤ := if r = i then v else 0
+
+def Sign (v : ℤ) : Prop := v = 1 ∨ v = -1
+
+def Atom (f : R → ℤ) : Prop :=
+  f = 0 ∨ ∃ i v, Sign v ∧ f = axis i v
+
+/-- Two signed atoms, including zero or a repeated row. A repeated row
+represents zero or a doubled singleton. -/
+def TwoSparse (f : R → ℤ) : Prop :=
+  ∃ x y : R → ℤ, Atom x ∧ Atom y ∧ f = x + y
+
+def Edge (f : R → ℤ) : Prop :=
+  ∃ i j : R, ∃ a b : ℤ, i ≠ j ∧ Sign a ∧ Sign b ∧ f = axis i a + axis j b
+
+private def remove (i : R) (p x : R → ℤ) (r : R) : ℤ := x r - p i * x i * p r
+
+private theorem remove_add (i : R) (p x y : R → ℤ) :
+    remove i p (x+y) = remove i p x + remove i p y := by
+  funext r
+  simp only [remove, Pi.add_apply]
+  ring
+
+private theorem remove_axis_other (i k : R) (p : R → ℤ) (t : ℤ) (hk : k ≠ i) :
+    remove i p (axis k t) = axis k t := by
+  funext r
+  simp [remove,axis,hk.symm]
+
+private theorem remove_axis_pivot {i j : R} (hij : i ≠ j) {a : ℤ} (ha : Sign a) (b t : ℤ) :
+    remove i (axis i a + axis j b) (axis i t) = axis j (-a * t * b) := by
+  funext r
+  rcases ha with rfl | rfl
+  all_goals by_cases ri : r = i
+  all_goals by_cases rj : r = j
+  all_goals simp_all [remove,axis]
+  all_goals ring
+
+private theorem remove_atom {i j : R} (hij : i ≠ j) {a b : ℤ} (ha : Sign a) (hb : Sign b)
+    {x : R → ℤ} (hx : Atom x) : Atom (remove i (axis i a + axis j b) x) := by
+  rcases hx with rfl | ⟨k,t,ht,rfl⟩
+  · left
+    funext r
+    simp [remove]
+  · by_cases hk : k = i
+    · subst k
+      right
+      refine ⟨j,-a * t * b,?_,remove_axis_pivot hij ha b t⟩
+      rcases ha with rfl | rfl
+      all_goals rcases hb with rfl | rfl
+      all_goals rcases ht with rfl | rfl
+      all_goals norm_num [Sign]
+    · exact Or.inr ⟨k,t,ht,remove_axis_other i k _ t hk⟩
+
+/-- The whole enlarged sparse class is closed under contraction of a
+two-row signed unit column, including the parallel-edge coincidence cases. -/
+theorem twoSparse_contract {A : R → C → ℤ} {i j : R} {b c : C} {a d : ℤ}
+    (hij : i ≠ j) (ha : Sign a) (hd : Sign d)
+    (pivot : (fun r => A r b) = axis i a + axis j d) (hc : TwoSparse (fun r => A r c)) :
+    TwoSparse (fun r => contract A i b r c) := by
+  obtain ⟨x,y,hx,hy,eq⟩ := hc
+  change TwoSparse (remove i (fun r => A r b) (fun r => A r c))
+  rw [pivot,eq,remove_add]
+  exact ⟨_,_,remove_atom hij ha hd hx,remove_atom hij ha hd hy,rfl⟩
+
+private theorem nonedge_single {f : R → ℤ} (hc : TwoSparse f) (no : ¬Edge f) :
+    f = 0 ∨ ∃ i v, -2 ≤ v ∧ v ≤ 2 ∧ f = axis i v := by
+  obtain ⟨x,y,hx,hy,rfl⟩ := hc
+  rcases hx with rfl | ⟨i,a,ha,rfl⟩
+  · rcases hy with rfl | ⟨j,b,hb,rfl⟩
+    · exact Or.inl (zero_add _)
+    · refine Or.inr ⟨j,b,?_,?_,zero_add _⟩
+      all_goals rcases hb with rfl | rfl
+      all_goals norm_num
+  · rcases hy with rfl | ⟨j,b,hb,rfl⟩
+    · refine Or.inr ⟨i,a,?_,?_,add_zero _⟩
+      all_goals rcases ha with rfl | rfl
+      all_goals norm_num
+    · by_cases h : i = j
+      · subst j
+        refine Or.inr ⟨i,a+b,?_,?_,?_⟩
+        · rcases ha with rfl | rfl
+          all_goals rcases hb with rfl | rfl
+          all_goals norm_num
+        · rcases ha with rfl | rfl
+          all_goals rcases hb with rfl | rfl
+          all_goals norm_num
+        · funext s
+          by_cases e : s=i <;> simp [axis,e]
+      · exact (no ⟨i,j,a,b,h,ha,hb,rfl⟩).elim
+
+end Sparse
+
 end W112.SignedColumnBasis
