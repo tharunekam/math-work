@@ -1,4 +1,4 @@
-name: Verify two-phase bounds for rotating complex configurations
+name: Verify exact extremal rotation spectra and distinct-displacement orientations
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -17,7 +17,7 @@ jobs:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b3be975df77966fa97224f0d7ed63cafb7631d42
+          ref: 38ebfd0c91741bdb14ad9d89f84344e4220c8d72
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -65,10 +65,12 @@ jobs:
             python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
             echo "::endgroup::"
           }
-          cp "$packet/incidence/RotationExceptions.lean" RotationExceptions.lean
-          check_module RotationExceptions
-          cp "$packet/incidence/RotationCoincidence.lean" RotationCoincidence.lean
-          check_module RotationCoincidence
-          cp "$packet/incidence/GenericRotationSpectrum.lean" GenericRotationSpectrum.lean
-          check_module GenericRotationSpectrum
+          for name in RotationRationalParameters DistinctDisplacements RotationExceptions RotationCoincidence GenericRotationSpectrum RotationSpectrumMaximum; do
+            cp "$packet/incidence/$name.lean" "$name.lean"
+            check_module "$name"
+          done
+          node "$packet/checks/replay_rotation_signature.mjs" > signature-replay.json
+          diff -u "$packet/checks/rotation-signature-replay.json" signature-replay.json
+          node "$packet/checks/replay_rigid_placement.mjs" > placement-replay.json
+          diff -u "$packet/checks/rigid-placement-replay.json" placement-replay.json
           exit "$failed"
