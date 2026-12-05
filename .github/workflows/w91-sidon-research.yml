@@ -15,17 +15,20 @@ on:
       dyadic:
         type: boolean
         default: false
+      spectral:
+        type: boolean
+        default: false
       rulers:
         type: boolean
         default: false
 permissions:
   contents: read
 concurrency:
-  group: w91-sidon-research-kernel${{ inputs.rulers && '-rulers' || inputs.dyadic && '-dyadic' || '' }}
+  group: w91-sidon-research-kernel-x64-2204${{ inputs.spectral && '-spacing' || inputs.rulers && '-rulers' || inputs.dyadic && '-dyadic' || '' }}
   cancel-in-progress: false
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 35
     steps:
       - name: Check out the exact research commit
@@ -59,11 +62,13 @@ jobs:
         env:
           DYADIC_ONLY: ${{ inputs.dyadic }}
           RULERS_ONLY: ${{ inputs.rulers }}
+          SPECTRAL_ONLY: ${{ inputs.spectral }}
         run: |
           set -euo pipefail
           extra=()
           if [[ "$DYADIC_ONLY" == true ]]; then extra+=(--dyadic); fi
           if [[ "$RULERS_ONLY" == true ]]; then extra+=(--rulers); fi
+          if [[ "$SPECTRAL_ONLY" == true ]]; then extra+=(--spectral); fi
           python3 evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py --fc "$GITHUB_WORKSPACE/formal" --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --results "$GITHUB_WORKSPACE/results" "${extra[@]}"
       - name: Preserve standalone research receipts
         if: always()

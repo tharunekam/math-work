@@ -19,6 +19,9 @@ import SingerStationaryLags
 import SingerCyclicDeficit
 import SingerOneGap
 import SingerCumulativeLags
+import SingerScoreEnvelope
+import SingerTerminalBound
+import FiniteSidonSpacing
 import RokickiDogon606
 import RokickiDogon1312
 import RokickiDogon2046
@@ -479,3 +482,9 @@ import CyclicBoundary
 #print axioms W91.RokickiDogon1312.drop_of_magnitude_14
 #print axioms W91.RokickiDogon2046.square_surplus
 #print axioms W91.RokickiDogon2046.drop_of_magnitude_16
+#print axioms W91.SingerCumulativeLags.later_l1
+#print axioms W91.SingerScoreEnvelope.actual_upperScore_nonneg
+#print axioms W91.SingerTerminalBound.weighted_budget_le
+#print axioms W91.SingerTerminalBound.upperScore_negative
+#print axioms W91.FiniteSidonSpacing.ordered_gap
+#print axioms W91.FiniteSidonSpacing.finite_sidon_gap

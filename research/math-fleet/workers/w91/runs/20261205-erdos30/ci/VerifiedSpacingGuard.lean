@@ -1,0 +1,61 @@
+import SingerCyclicLags
+import SingerSmoothedLags
+import SingerUniformFourier
+import SingerStationaryLags
+import SingerCyclicDeficit
+import SingerOneGap
+import SingerCumulativeLags
+import SingerScoreEnvelope
+import SingerTerminalBound
+import FiniteSidonSpacing
+
+#print axioms W91.SingerCyclicLags.exists_ordered_labels
+#print axioms W91.SingerCyclicLags.sum_distance
+#print axioms W91.SingerCyclicLags.distance_eq_sum_gaps
+#print axioms W91.SingerCyclicLags.distance_bounds
+#print axioms W91.SingerCyclicLags.lag_injective
+#print axioms W91.SingerCyclicLags.normalized_mean
+#print axioms W91.SingerCyclicLags.nine_lag_facts
+#print axioms W91.SingerCyclicLags.nine_lags_of_finset
+#print axioms W91.SingerSmoothedLags.disjoint_cells
+#print axioms W91.SingerSmoothedLags.density_le_height
+#print axioms W91.SingerSmoothedLags.density_nonneg
+#print axioms W91.SingerSmoothedLags.density_integrable
+#print axioms W91.SingerSmoothedLags.mass
+#print axioms W91.SingerSmoothedLags.first_moment
+#print axioms W91.SingerSmoothedLags.lag_mass
+#print axioms W91.SingerSmoothedLags.lag_first_moment
+#print axioms W91.SingerSmoothedLags.sum_lagDensity_le_one
+#print axioms W91.SingerUniformFourier.box_test
+#print axioms W91.SingerUniformFourier.density_test
+#print axioms W91.SingerUniformFourier.box_cosine
+#print axioms W91.SingerUniformFourier.lag_cosine
+#print axioms W91.SingerUniformFourier.sinc_damping
+#print axioms W91.SingerStationaryLags.distance_add
+#print axioms W91.SingerStationaryLags.raw_tenScore_nonneg
+#print axioms W91.SingerStationaryLags.smoothed_tenScore_nonneg
+#print axioms W91.SingerCyclicDeficit.lag_cell_bounds
+#print axioms W91.SingerCyclicDeficit.lagDensity_zero_outside
+#print axioms W91.SingerCyclicDeficit.cell_lower_with_cost
+#print axioms W91.SingerCyclicDeficit.raw_cost_le_deficit
+#print axioms W91.SingerCyclicDeficit.mean_total_cost_le
+#print axioms W91.SingerCyclicDeficit.short_lag_integrals
+#print axioms W91.SingerOneGap.primitive_area
+#print axioms W91.SingerOneGap.hinge_primitive
+#print axioms W91.SingerOneGap.compare_one_gap
+#print axioms W91.SingerOneGap.actual_one_gap
+#print axioms W91.SingerCumulativeLags.lag_support
+#print axioms W91.SingerCumulativeLags.signed_integrable
+#print axioms W91.SingerCumulativeLags.signed_moments
+#print axioms W91.SingerCumulativeLags.D_left
+#print axioms W91.SingerCumulativeLags.D_continuous
+#print axioms W91.SingerCumulativeLags.D_ac
+#print axioms W91.SingerCumulativeLags.D_left_zero
+#print axioms W91.SingerCumulativeLags.paired_actual
+#print axioms W91.SingerCumulativeLags.first_l1
+#print axioms W91.SingerCumulativeLags.later_l1
+#print axioms W91.SingerScoreEnvelope.actual_upperScore_nonneg
+#print axioms W91.SingerTerminalBound.weighted_budget_le
+#print axioms W91.SingerTerminalBound.upperScore_negative
+#print axioms W91.FiniteSidonSpacing.ordered_gap
+#print axioms W91.FiniteSidonSpacing.finite_sidon_gap

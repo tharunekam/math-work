@@ -275,4 +275,92 @@ theorem first_l1 {p : ZMod k → ZMod M} (hp : ordered p) (hk : 9 < k)
     (htail _ ⟨le_rfl,by norm_num⟩) htail
   simpa only [sub_self,mul_zero,add_zero] using hh
 
+noncomputable def hingeTerm (α : ℝ) (s : ℕ) : ℝ :=
+  (cut/((s:ℝ)/2-noise))*((s:ℝ)*α)
+
+noncomputable def tailTerm (α : ℝ) (s : ℕ) : ℝ :=
+  ((s:ℝ)*α)/((s:ℝ)/2-noise-cut)
+
+noncomputable def leftBudget (α : ℝ) (n : ℕ) : ℝ :=
+  excess+∑ h : Fin n, hingeTerm α (h.val+2)
+
+noncomputable def heightBudget (α : ℝ) (n : ℕ) : ℝ :=
+  (excess-α)/(cut-(1/2+excess))-excess+∑ h : Fin n, tailTerm α (h.val+2)
+
+/-- All higher cumulative transport bounds use the same actual one-gap shortfall.
+The argument n counts the number of lags after the second. -/
+theorem later_l1 {p : ZMod k → ZMod M} (hp : ordered p) (hk : 9 < k)
+    (hS : IsSidon (Set.range p)) (hsize : M ≤ k^2)
+    (hn : ((k:ℝ)/M)/2 ≤ noise) (hg : ∀ i, rawGap p i ≤ 3/2+1/10000)
+    (n : ℕ) (hJ : n+2 ≤ 9) :
+    (∫ x in 0..16, |D p (n+2) x|) ≤ 2*(leftBudget (oneGapDeficit p) (n+1)+
+      (((n+2:ℕ):ℝ)+1/2-cut)*heightBudget (oneGapDeficit p) (n+1)) := by
+  let α := oneGapDeficit p
+  let s (h : Fin (n+1)) := h.val+2
+  let F (h : Fin (n+1)) := cumulative (lagDensity p (s h)) 0
+  have hc : (0:ℝ) ≤ cut := by norm_num [cut]
+  have hc15 : cut ≤ 3/2 := by norm_num [cut]
+  have hJ₂ : (2:ℝ) ≤ ((n+2:ℕ):ℝ) := by exact_mod_cast (by omega : 2 ≤ n+2)
+  have hJ₉ : ((n+2:ℕ):ℝ) ≤ 9 := by exact_mod_cast hJ
+  have hr₂ (h : Fin (n+1)) : 2 ≤ s h := by dsimp [s]; omega
+  have hr₉ (h : Fin (n+1)) : s h ≤ 9 := by dsimp [s]; omega
+  have hrR (h : Fin (n+1)) : (2:ℝ) ≤ (s h:ℝ) := by exact_mod_cast hr₂ h
+  have hcomp : Comparison (lagDensity p 1) excess cut α := actual_one_gap hp (by omega) hS hsize hn hg
+  have hcut (h : Fin (n+1)) : cut < (s h:ℝ)/2-noise := by
+    dsimp [cut,noise]; linarith [hrR h]
+  have hz (h : Fin (n+1)) (x : ℝ) (hx : x ≤ 0) : lagDensity p (s h) x=0 :=
+    lag_support hp hk hn hg (by have := hr₂ h; omega) (hr₉ h) x (fun hm => (not_lt_of_ge hx) hm.1)
+  have hshort (h : Fin (n+1)) : (∫ x in Iic cut, lagDensity p (s h) x) ≤ tailTerm α (s h) ∧
+      (∫ x, max (cut-x) 0*lagDensity p (s h) x) ≤ hingeTerm α (s h) :=
+    short_lag_integrals hp (s h) (by have := hr₂ h; omega) (by have := hr₉ h; omega) hn hc (hcut h)
+  have hP (h : Fin (n+1)) : F h cut ≤ tailTerm α (s h) :=
+    (cdf_Iic _ (hz h) cut hc).trans_le (hshort h).1
+  have hL (h : Fin (n+1)) : (∫ x in 0..cut, F h x) ≤ hingeTerm α (s h) :=
+    (hinge_primitive _ (lag_integrable p _) (hz h) cut hc).symm.trans_le (hshort h).2
+  have hF (h : Fin (n+1)) : Continuous (F h) := F_cont p _
+  have hFsum : Continuous (fun x => ∑ h : Fin (n+1), F h x) :=
+    continuous_finsetSum Finset.univ (fun h _ => hF h)
+  have hsum_nn {x : ℝ} (hx : 0 ≤ x) : 0 ≤ ∑ h : Fin (n+1), F h x :=
+    Finset.sum_nonneg (fun h _ => intervalIntegral.integral_nonneg hx (fun z _ => lag_nonneg p (s h) z))
+  have hleft : (∫ x in 0..cut, max (D p (n+2) x) 0) ≤ leftBudget α (n+1) := by
+    calc
+      _ ≤ ∫ x in 0..cut, positiveBase p x+∑ h : Fin (n+1), F h x := by
+        apply intervalIntegral.integral_mono_on hc
+          (((D_continuous p (n+2)).max continuous_const).intervalIntegrable _ _)
+          (((positiveBase_cont p).add hFsum).intervalIntegrable _ _)
+        intro x hx
+        rw [D_split p (n+1) hx.1 (hx.2.trans hc15)]
+        apply max_le
+        · exact add_le_add_right (le_max_left _ _) _
+        · exact add_nonneg (le_max_right _ _) (hsum_nn hx.1)
+      _ = (∫ x in 0..cut, positiveBase p x)+∑ h : Fin (n+1), ∫ x in 0..cut, F h x := by
+        rw [intervalIntegral.integral_add ((positiveBase_cont p).intervalIntegrable _ _)
+          (hFsum.intervalIntegrable _ _),intervalIntegral.integral_finsetSum (fun h _ => (hF h).intervalIntegrable _ _)]
+      _ ≤ _ := add_le_add (base_truncated hcomp hc (by norm_num [cut,excess,noise]))
+        (Finset.sum_le_sum (fun h _ => hL h))
+  have hheight : D p (n+2) cut ≤ heightBudget α (n+1) := by
+    rw [D_split p (n+1) hc hc15]
+    have hun : unitCDF (1/2) cut=cut-1/2 := by norm_num [unitCDF,cut]
+    rw [hun]
+    exact add_le_add hcomp.unshifted_height (Finset.sum_le_sum (fun h _ => hP h))
+  have hfirst : α ≤ tailTerm α 2 := by
+    change α ≤ 2*α/((2:ℝ)/2-noise-cut)
+    apply (le_div_iff₀ (by norm_num [noise,cut])).mpr
+    dsimp [noise,cut]
+    linarith [hcomp.deficit_nonneg]
+  have hsingle : tailTerm α 2 ≤ ∑ h : Fin (n+1), tailTerm α (s h) := by
+    have hterms (h : Fin (n+1)) : 0 ≤ tailTerm α (s h) :=
+      div_nonneg (mul_nonneg (Nat.cast_nonneg _) hcomp.deficit_nonneg) (sub_nonneg.mpr (hcut h).le)
+    exact Finset.single_le_sum (fun h _ => hterms h) (Finset.mem_univ (0 : Fin (n+1)))
+  have hrect : excess-α ≤ (excess-α)/(cut-(1/2+excess)) := by
+    apply (le_div_iff₀ (by norm_num [cut,excess,noise])).mpr
+    have hh : cut-(1/2+excess) ≤ 1 := by norm_num [cut,excess,noise]
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hh (sub_nonneg.mpr hcomp.deficit_le)
+  have hNN : 0 ≤ heightBudget α (n+1) := by
+    change 0 ≤ (excess-α)/(cut-(1/2+excess))-excess+∑ h : Fin (n+1), tailTerm α (s h)
+    linarith
+  obtain ⟨harea,hmono,htail⟩ := D_shape hp hk hS hsize hn hg (n+2) hJ cut (by norm_num [cut])
+  exact cdf_abs_area_le (D p (n+2)) (D_continuous p (n+2)) (l := 0) (c := cut)
+    (b := ((n+2:ℕ):ℝ)+1/2) (r := 16) (by linarith) (by linarith) hNN harea hleft hmono hheight htail
+
 end W91.SingerCumulativeLags
