@@ -33,7 +33,7 @@ theorem select {α : Type*} [DecidableEq α] (T : Finset α) (w : α → Finset 
     have smaller : V.card < n := by
       have c : V.card ≤ (U.erase x).card := card_le_card sdiff_subset
       rw [card_erase_of_mem xU] at c
-      have pos := card_pos.mpr nonempty
+      have pos : 0 < U.card := card_pos.mpr ⟨x,xU⟩
       omega
     have subV : V ⊆ U := fun y hy => (mem_erase.mp (mem_sdiff.mp hy).1).2
     obtain ⟨l,nd,contained,cost,ordered⟩ := ih V.card smaller V rfl (subV.trans sub)
