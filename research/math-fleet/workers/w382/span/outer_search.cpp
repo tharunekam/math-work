@@ -195,7 +195,7 @@ int main(int argc,char **argv) {
     if (argc==5 && std::string(argv[1])=="--catalogue") {
         int width=std::stoi(argv[2]), threshold=std::stoi(argv[3]);
         if (width<17 || width>45 || threshold<1 || threshold>width) return 2;
-        Catalogue catalogue(width,threshold,true);
+        Catalogue catalogue(width,threshold,true,1);
         std::sort(catalogue.profiles.begin(),catalogue.profiles.end());
         std::ofstream output(argv[4],std::ios::binary);
         std::size_t count=0;

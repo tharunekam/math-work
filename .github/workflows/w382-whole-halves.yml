@@ -1,0 +1,111 @@
+name: Verify the complete 21- and 22-point half-interval catalogues
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-whole-halves.yml'
+      - 'research/math-fleet/workers/w382/erasures/whole_halves.py'
+      - 'research/math-fleet/workers/w382/erasures/unit_solver.cpp'
+permissions:
+  contents: read
+concurrency:
+  group: w382-whole-halves
+  cancel-in-progress: false
+env:
+  WORKER: research/math-fleet/workers/w382
+jobs:
+  physical:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {population: 21, lane: 0, lanes: 32}
+          - {population: 21, lane: 1, lanes: 32}
+          - {population: 21, lane: 2, lanes: 32}
+          - {population: 21, lane: 3, lanes: 32}
+          - {population: 21, lane: 4, lanes: 32}
+          - {population: 21, lane: 5, lanes: 32}
+          - {population: 21, lane: 6, lanes: 32}
+          - {population: 21, lane: 7, lanes: 32}
+          - {population: 21, lane: 8, lanes: 32}
+          - {population: 21, lane: 9, lanes: 32}
+          - {population: 21, lane: 10, lanes: 32}
+          - {population: 21, lane: 11, lanes: 32}
+          - {population: 21, lane: 12, lanes: 32}
+          - {population: 21, lane: 13, lanes: 32}
+          - {population: 21, lane: 14, lanes: 32}
+          - {population: 21, lane: 15, lanes: 32}
+          - {population: 21, lane: 16, lanes: 32}
+          - {population: 21, lane: 17, lanes: 32}
+          - {population: 21, lane: 18, lanes: 32}
+          - {population: 21, lane: 19, lanes: 32}
+          - {population: 21, lane: 20, lanes: 32}
+          - {population: 21, lane: 21, lanes: 32}
+          - {population: 21, lane: 22, lanes: 32}
+          - {population: 21, lane: 23, lanes: 32}
+          - {population: 21, lane: 24, lanes: 32}
+          - {population: 21, lane: 25, lanes: 32}
+          - {population: 21, lane: 26, lanes: 32}
+          - {population: 21, lane: 27, lanes: 32}
+          - {population: 21, lane: 28, lanes: 32}
+          - {population: 21, lane: 29, lanes: 32}
+          - {population: 21, lane: 30, lanes: 32}
+          - {population: 21, lane: 31, lanes: 32}
+          - {population: 22, lane: 0, lanes: 3}
+          - {population: 22, lane: 1, lanes: 3}
+          - {population: 22, lane: 2, lanes: 3}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/span
+            research/math-fleet/workers/w382/erasures
+      - name: Compile the enumerator and the physical certificate search
+        run: |
+          if ! command -v g++ >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install g++
+          fi
+          g++ --version
+          python3 --version
+          g++ -pipe -std=c++20 -O3 -march=native "$WORKER/span/outer_search.cpp" -o enumerate
+          g++ -pipe -std=c++20 -O3 -march=native "$WORKER/erasures/unit_solver.cpp" -o certify
+      - name: Search and independently verify every mask in the assigned interval
+        run: |
+          ./enumerate --catalogue 45 "${{ matrix.population }}" catalogue.bin
+          python3 "$WORKER/erasures/whole_halves.py" lane catalogue.bin ./certify certified "${{ matrix.population }}" "${{ matrix.lane }}" "${{ matrix.lanes }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-halves-${{ matrix.population }}-${{ matrix.lane }}
+          path: |
+            certified/summary-*.json
+            certified/physical-*.jsonl.gz
+            certified/cpp-*.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+  join:
+    needs: physical
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/erasures
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: physical-halves-*
+          path: certified
+          merge-multiple: true
+      - name: Check exhaustive coverage and the compressed and expanded certificate hashes
+        run: python3 "$WORKER/erasures/whole_halves.py" join certified
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: whole-physical-halves-${{ github.sha }}
+          path: certified/complete.json
+          if-no-files-found: error
+          retention-days: 30
