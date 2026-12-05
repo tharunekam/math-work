@@ -2,6 +2,7 @@
 import hashlib
 import os
 import tempfile
+import time
 import json
 import subprocess
 import urllib.parse
@@ -26,6 +27,43 @@ def api(url):
     with urllib.request.urlopen(request, timeout=40) as response:
         assert response.status == 200
         return json.load(response)
+
+
+def rest_json(endpoint):
+    for attempt in range(5):
+        result = subprocess.run(["gh", "api", endpoint], capture_output=True)
+        if result.returncode == 0:
+            try:
+                return json.loads(result.stdout)
+            except ValueError:
+                pass
+        if attempt == 4:
+            raise RuntimeError(f"Cannot read {endpoint}: {result.stderr.decode()[:350]}")
+        time.sleep(2 ** attempt)
+
+
+def missing_ref_paths(n, wanted):
+    endpoint = f"repos/{UP}/pulls/{n}"
+    before = rest_json(endpoint)
+    if before["state"] == "closed":
+        return []
+    # This one-file head no longer has an advertised refs/pull ref. Its complete
+    # GitHub files response is archived beside this preflight, pinned to the SHA.
+    prior = json.loads(Path(__file__).with_name("w116-reviewed-heads.json").read_text())
+    known = prior.get(str(n))
+    if known and known["head"] == before["head"]["sha"] and len(known["files"]) == before["changed_files"]:
+        files = known["files"]
+    else:
+        count = before["changed_files"]
+        assert count < 3000
+        files = []
+        for page in range(1, (count + 99) // 100 + 1):
+            rows = rest_json(f"{endpoint}/files?per_page=100&page={page}")
+            files.extend(row["filename"] for row in rows)
+        assert len(files) == count
+    after = rest_json(endpoint)
+    assert after["head"]["sha"] == before["head"]["sha"]
+    return sorted(wanted.intersection(files))
 
 
 def open_batch_additions(canonical_repo, canonical, wanted):
@@ -59,16 +97,7 @@ def open_batch_additions(canonical_repo, canonical, wanted):
                                 live[n], "--", *sorted(base_missing)).decode().splitlines()
                 else:
                     missing_heads.append(n)
-                    pr = json.loads(subprocess.check_output(["gh", "api", f"repos/{UP}/pulls/{n}"]))
-                    if pr["state"] == "closed":
-                        continue
-                    pages = json.loads(subprocess.check_output(["gh", "api", "--paginate", "--slurp",
-                        f"repos/{UP}/pulls/{n}/files?per_page=100"]))
-                    files = [row for page in pages for row in page]
-                    assert len(files) == pr["changed_files"] and len(files) < 3000
-                    paths = sorted(base_missing.intersection(row["filename"] for row in files))
-                    confirm = json.loads(subprocess.check_output(["gh", "api", f"repos/{UP}/pulls/{n}"]))
-                    assert pr["head"]["sha"] == confirm["head"]["sha"]
+                    paths = missing_ref_paths(n, base_missing)
                 if paths:
                     matches[str(n)] = paths
             if start % 960 == 0:
