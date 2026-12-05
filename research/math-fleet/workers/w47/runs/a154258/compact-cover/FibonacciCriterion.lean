@@ -25,14 +25,14 @@ theorem progression_of_shift_cover {k ε : Nat} (he : ε < 2)
     by_cases hz : z%2=ε
     · exact ⟨z,hz,Nat.ModEq.refl _⟩
     · obtain ⟨j,hj⟩ := oddM
-      exact ⟨z+M,by omega,by simp [Nat.ModEq, Nat.add_mod]⟩
+      exact ⟨z+M,by omega,by simp [Nat.ModEq]⟩
   let P := D.image Prod.fst
   have local_mem (n p s t : Nat) (hclass : n ≡ r [MOD 2*M])
       (hp : p.Prime) (ho : Odd p) (hs : 1<s) (ht : 1<t)
       (odd : Odd (Nat.fib s) ∨ Odd (Nat.fib t))
       (eqn : p + Nat.fib s + (Nat.fib t)^2 = n) : p ∈ P := by
     let x := Nat.fib s + (Nat.fib t)^2
-    have ep : n%2=ε := (hclass.of_dvd (dvd_mul_right 2 M)).trans par
+    have ep : n%2=ε := Eq.trans (hclass.of_dvd (dvd_mul_right 2 M) : n%2 = r%2) par
     have px : p+x=n := by simpa [x,Nat.add_assoc] using eqn
     have hx : x ∈ Shifts ε := by
       refine ⟨s,t,hs,ht,odd,rfl,?_⟩
@@ -53,15 +53,15 @@ theorem progression_of_shift_cover {k ε : Nat} (he : ε < 2)
   obtain ⟨b,d,hd,div,base,avoid⟩ :=
     A154258.Period.subprogression_of_local_cover (r := r) (M := 2*M) (by omega) P local_mem
   have evenStep : 2 ∣ d := (dvd_mul_right 2 M).trans div
-  have evenBase : b%2=ε := (base.of_dvd (dvd_mul_right 2 M)).trans par
+  have evenBase : b%2=ε := Eq.trans (base.of_dvd (dvd_mul_right 2 M) : b%2 = r%2) par
   refine ⟨b+d*5,d,by omega,hd,?_⟩
   intro j
   have rew : b+d*5+d*j = b+d*(5+j) := by rw [Nat.mul_add, Nat.add_assoc]
   rw [rew]
   refine ⟨?_,avoid (5+j)⟩
   have even : 2 ∣ d*(5+j) := dvd_mul_of_dvd_left evenStep _
-  simpa using ((Nat.ModEq.refl b).add even.modEq_zero_nat).trans
-    (show b+0 ≡ ε [MOD 2] by simpa [Nat.ModEq, Nat.mod_eq_of_lt he] using evenBase)
+  exact Eq.trans (show (b+d*(5+j))%2 = b%2 by
+    simpa only [Nat.ModEq, Nat.add_zero] using (Nat.ModEq.refl b).add even.modEq_zero_nat) evenBase
 
 /-- If Sun's conjecture holds, for either parity and any fixed prime budget,
 a single finite list of shifts defeats that budget at all sufficiently large inputs. -/
