@@ -97,7 +97,9 @@ private theorem pad (b : ℕ) (entry : C.allowed b (label b) 0 (atBlock b)) (k :
     have wall := hc b (C.length (label b)+k) (by unfold blockLength; omega)
     rw [if_neg (by omega : ¬ C.length (label b)+k < C.length (label b))] at wall
     apply C.idle (b+1) (label (b+1))
-    · simpa only [age, Nat.add_assoc] using wall
+    · change Rule30.centerColumn ((atBlock b + C.length (label b)) + k) = false
+      rw [Nat.add_assoc]
+      exact wall
     · exact ih (by omega)
 
 private theorem starts (b : ℕ) : C.allowed b (label b) 0
