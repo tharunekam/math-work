@@ -78,7 +78,7 @@ def run(build, results, workers, lean):
         start = time.monotonic()
         with log.open("w") as stream:
             process = subprocess.run([lean, "-j1", "-o", str(output), str(source)], stdout=stream,
-                                     stderr=subprocess.STDOUT, env=env, timeout=1200)
+                                     stderr=subprocess.STDOUT, env=env, cwd=source.parent, timeout=1200)
         text = log.read_text()
         if process.returncode != 0 or not output.is_file():
             print(text[-3500:], flush=True)
