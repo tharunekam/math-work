@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const certificate=JSON.parse(readFileSync(new URL('run-certificate.json',import.meta.url)));
-const width=58;
+const recurrent = process.argv.includes('--recurrent');
+const filename = recurrent ? 'recurrent.json' : 'run-certificate.json';
+const certificate = JSON.parse(readFileSync(new URL(filename,import.meta.url)));
+const width = recurrent ? 52 : 58;
+if (recurrent) assert.equal(certificate.width,width);
 const next=Array.from({length:1024},(_,mask)=>Array.from({length:10},(_,d)=>{
   let reached=0;
   for(let a=0;a<10;a++){
@@ -106,12 +109,54 @@ for(const t of [42,43]){
 }
 assert.equal(retained,certificate.retained_transitions);
 assert.equal(excluded,certificate.symbolically_rejected_transitions);
-assert.equal(certificate.witnesses.length,57);
-for(const [k,r] of certificate.witnesses.entries()){
+const original = recurrent ? JSON.parse(readFileSync(new URL('run-certificate.json',import.meta.url))) : certificate;
+assert.equal(original.witnesses.length,57);
+for(const [k,r] of original.witnesses.entries()){
   assert.equal(r.index,787+k);
   assert(Number(r.preimage[0])>0);
   const w=[...r.preimage].map(Number);
   const value=BigInt(w.slice(1).map((d,i)=>Math.abs(d-w[i])).join(''));
   assert.equal(value,triangle(BigInt(r.index)));
 }
-process.stdout.write(JSON.stringify({finite_layers:[5,43],templates:[templates[0].length,templates[1].length],excluded,retained,consecutive_witnesses:57})+'\n');
+if (recurrent) {
+  const possible = [787,788,789,790,791,792];
+  for (const labels of Object.values(templates)) {
+    const fixed = [];
+    for (const [a,b] of labels) {
+      const [an,ad] = fraction(a), [bn,bd] = fraction(b);
+      assert(ad>0n && bd>0n && an>=0n && an<=2n*ad);
+      assert(bn>=-844n*bd && bn<=844n*bd);
+      if (an===0n) { assert.equal(bd,1n); fixed.push(Number(bn)); }
+    }
+    assert.deepEqual(fixed.sort((a,b)=>a-b),possible);
+  }
+  assert.deepEqual(certificate.exact_starts,possible);
+  assert.deepEqual(certificate.unique_maximal_run,[787,843]);
+  assert.equal(walk(String(triangle(786n))),0);
+  assert.equal(walk(String(triangle(844n))),0);
+  const offsets = certificate.family.map(row=>row.offset);
+  assert.deepEqual(offsets,Array.from({length:51},(_,s)=>s));
+  for (const {offset,head,blocks} of certificate.family) {
+    assert(/^[1-9][0-9]*$/.test(head));
+    assert.equal(blocks.length,4);
+    let state = walk(head);
+    for (const [digit,tail] of blocks) {
+      assert(/^[0-9]$/.test(digit) && /^[0-9]{6}$/.test(tail));
+      state = walk(digit.repeat(18),state);
+      assert.equal(walk(digit.repeat(2),state),state);
+      state = walk(tail,state);
+    }
+    assert(state);
+    function index(k) {
+      const x = 10n**BigInt(k);
+      return (1000n*x*x+500n*x)/3n-11n+BigInt(offset);
+    }
+    for (let k=4;k<24;k+=2) assert(walk(String(triangle(index(k)))));
+    // The formula encoded in four width-k blocks has degree at most four in 10^k.
+    for (const k of [24,26,28,30,32]) {
+      const word = head+blocks.map(([d,tail])=>d.repeat(k-6)+tail).join('');
+      assert.equal(BigInt(word),triangle(index(k)));
+    }
+  }
+}
+process.stdout.write(JSON.stringify({width,finite_layers:[5,43],templates:[templates[0].length,templates[1].length],excluded,retained,consecutive_witnesses:57})+'\n');
