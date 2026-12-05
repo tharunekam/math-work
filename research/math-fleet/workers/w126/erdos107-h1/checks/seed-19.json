@@ -1,0 +1,48 @@
+{
+  "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1",
+  "source_commit": "6409fd05c1a2b56127a783bff40fb6fd52727f7b",
+  "certificate_commit": "d8d21f94f4e924ddd9f73079b455549894536274",
+  "cnf_sha256": "6348bd141690d28532df0e78a9156add3f7bec634fd133fada1257ca56131613",
+  "lrat_sha256": "305a2e67ea2b89150ee86edc2510e438a1236cf5a7fa2e4f6e59062d0331a7b2",
+  "input": {
+    "variables": 1040,
+    "clauses": 35751,
+    "fixed_units": [
+      441,
+      -477,
+      442,
+      449,
+      -275,
+      541,
+      484
+    ]
+  },
+  "crosscheck": {
+    "solver": "Z3 4.13.3.0",
+    "result": "unsat",
+    "exit_code": 0
+  },
+  "certificate": {
+    "solver": "CaDiCaL rel-2.1.2",
+    "solver_commit": "3ff42f04384489916f017acd6d5e7cbfa7257be7",
+    "permutation": "Python random.Random(19).shuffle(permutation)",
+    "options": [
+      "--plain",
+      "--stabilizeonly",
+      "--no-chrono",
+      "--lrat",
+      "--no-binary"
+    ],
+    "learned_clauses": 6508,
+    "antecedent_references": 159864,
+    "original_clauses_used": 6708
+  },
+  "check": {
+    "command": "lrat-check H1.cnf seed-19.lrat",
+    "upstream": "marijnheule/drat-trim",
+    "version": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "stdout": "c parsed a formula with 1040 variables and 35751 clauses\nc VERIFIED\nc allocated 1024 361977 10400\nc Added clauses = 42259.  Deleted clauses = 0.  Max live clauses = 42259\nc verification time = 0.11 secs",
+    "exit_code": 0
+  },
+  "lean_scope": "Packed Lean source initially rendered at 836040 bytes. Exact checker acceptance remains pending."
+}
