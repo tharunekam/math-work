@@ -31,7 +31,9 @@ The structural test reads the published single-file part-001, authenticates its 
 From this directory, run the following after the aggregate checker succeeds. The fork checkout must be at the exact published head and contain the checker base, parent, registered sources, and stock checker files. Set the arguments to the real request, clean checkout, GitHub run and artifact IDs, original downloaded ZIP, and output directory.
 
 ```sh
-python3 -S post_clean.py "$REQUEST" "$FORK_CHECKOUT" "$RUN" "$ARTIFACT" "$ORIGINAL_ZIP" "$OUTPUT"
+python3 -S post_clean.py "$REQUEST" "$FORK_CHECKOUT" "$RUN" "$ARTIFACT" "$ORIGINAL_ZIP" "$OUTPUT" --worker-checkout "$MATH_WORK"
 ```
 
 The command authenticates the original source packet and every first-pass verdict, verifies the GitHub aggregate job and the downloaded clean ZIP, and independently replays every lane. It checks the live fork branch, the one-parent source-only delta, and the prerequisites on canonical main. It writes one source, one raw clean verdict and one publisher entry per file, both complete evidence archives, and the ready-to-post PR title and filename table. A rerun accepts an identical output directory. A conflicting or already upstream target needs its own review before filing.
+
+The worker checkout must point to `tharunekam/math-work`. The archive operation installs the complete publication packet under `release/clean-batches/verified-packets/<part>/<fork-commit>` on W113. Original files larger than 32 MiB are chunked with an ordered size and SHA-256 manifest. Existing source or packet bytes must match the accepted ones on every retry.

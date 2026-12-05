@@ -16,6 +16,7 @@ from types import SimpleNamespace
 import zipfile
 
 import clean_batch as cb
+from archive_clean_packet import persist
 
 ACCOUNT = 'tharunekam/math-work'
 ARCHIVE = 'verification/oma-publication'
@@ -264,7 +265,7 @@ def write_part(request, binding, verdict, lanes, fetch_source, identity, index, 
             'original_clean_artifact':identity,'files':len(records),'target_rows':'ready-entries.json',
             'source_and_verdict_root':ARCHIVE,'upstream_pr':None,'signed_submission':None}
 
-def main(request_path, fork, run, artifact_id, zip_path, destination):
+def main(request_path, fork, run, artifact_id, zip_path, destination, worker_repo=None):
     req=cb.marker(request_path);packed=zip_path.read_bytes()
     artifact=gh_json(f'repos/{ACCOUNT}/actions/artifacts/{artifact_id}')
     execution=gh_json(f'repos/{ACCOUNT}/actions/runs/{run}')
@@ -298,11 +299,18 @@ def main(request_path, fork, run, artifact_id, zip_path, destination):
             shutil.copyfile(ix,out/ix.name);shutil.copyfile(packet,out/packet.name)
             (out/'READY_FOR_PUBLISH.json').write_bytes(json_bytes(doc));(out/'original-clean.zip').write_bytes(packed)
             install_packet(out,destination)
-    print(json.dumps({'packet':doc,'current_upstream_rechecked':live['upstream']['commit']},sort_keys=True))
+    result={'packet':doc,'current_upstream_rechecked':live['upstream']['commit']}
+    if worker_repo is not None:
+        remote=cb.git(worker_repo,'remote','get-url','--push','origin').decode().strip().removesuffix('.git')
+        cb.need(remote in ('https://github.com/'+ACCOUNT,'git@github.com:'+ACCOUNT,'ssh://git@github.com/'+ACCOUNT),
+                'worker checkout has a different destination repository')
+        result['worker_registration']=persist(worker_repo,destination,req['part'],req['fork_commit'])
+    print(json.dumps(result,sort_keys=True))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('request',type=Path);ap.add_argument('fork',type=Path)
     ap.add_argument('run',type=int);ap.add_argument('artifact',type=int)
     ap.add_argument('original_clean_zip',type=Path);ap.add_argument('output',type=Path)
-    a=ap.parse_args();main(a.request,a.fork,a.run,a.artifact,a.original_clean_zip,a.output)
+    ap.add_argument('--worker-checkout',type=Path,help='Register the complete packet on the W113 worker branch')
+    a=ap.parse_args();main(a.request,a.fork,a.run,a.artifact,a.original_clean_zip,a.output,a.worker_checkout)
