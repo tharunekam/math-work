@@ -15,9 +15,9 @@ theorem project_fourier (A : Finset ℕ) (θ : ℝ) :
   let β := z.arg / (2*Real.pi)
   have hβ : 2*Real.pi*β = z.arg := by dsimp [β]; field_simp
   have hr : z.re = ∑ a ∈ A, Real.cos (2*Real.pi*((a:ℝ)*θ)) := by
-    simp [z, fourierSum, Complex.exp_ofReal_mul_I_re]
+    simp only [z, fourierSum, Complex.re_sum, Complex.exp_ofReal_mul_I_re]
   have hi : z.im = ∑ a ∈ A, Real.sin (2*Real.pi*((a:ℝ)*θ)) := by
-    simp [z, fourierSum, Complex.exp_ofReal_mul_I_im]
+    simp only [z, fourierSum, Complex.im_sum, Complex.exp_ofReal_mul_I_im]
   refine ⟨β,?_⟩
   calc
     _ = (∑ a ∈ A, Real.cos (2*Real.pi*((a:ℝ)*θ))) * Real.cos z.arg +
@@ -50,14 +50,14 @@ theorem round_cos_deficit (x : ℝ) :
   nlinarith only [hsq]
 
 theorem captured_arc (A : Finset ℕ) (θ δ : ℝ) (hd : 0 ≤ δ) :
-    ∃ (β : ℝ) (D : Finset ℕ), D ⊆ A ∧ (∀ a ∈ D, inArc θ β δ a) ∧
+    ∃ (β : ℝ) (D : Finset ℕ), D ⊆ A ∧ (∀ a : ℕ, a ∈ D → inArc θ β δ (a : ℤ)) ∧
       8*δ^2*((A.card:ℝ)-(D.card:ℝ)) ≤ (A.card:ℝ)-‖fourierSum A θ‖ := by
   classical
   obtain ⟨β,hβ⟩ := project_fourier A θ
-  let D := A.filter (fun a => inArc θ β δ a)
+  let D : Finset ℕ := A.filter (fun a : ℕ => inArc θ β δ (a : ℤ))
   have hD : D ⊆ A := Finset.filter_subset _ _
   let g := fun a : ℕ => 1-Real.cos (2*Real.pi*((a:ℝ)*θ-β))
-  have hgood : ∀ a ∈ D, inArc θ β δ a := fun _ ha => (Finset.mem_filter.mp ha).2
+  have hgood : ∀ a : ℕ, a ∈ D → inArc θ β δ (a : ℤ) := fun _ ha => (Finset.mem_filter.mp ha).2
   refine ⟨β,D,hD,hgood,?_⟩
   have hbad (a : ℕ) (ha : a ∈ A \ D) : 8*δ^2 ≤ g a := by
     let x := (a:ℝ)*θ-β

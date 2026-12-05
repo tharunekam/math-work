@@ -29,7 +29,6 @@ theorem signedSupport_ne_univ_of_four_dvd {A : Finset G} (hB3 : IsB3 A) (h4 : 4 
     have h := perfect_order_identity hB3 hS
     rw [hn] at h
     norm_num at h
-    exact Fintype.card_ne_zero (by exact_mod_cast h)
   | succ k =>
     let v := 2*(k+1)*(4*k+3)+1
     have hk : A.card=4*(k+1) := hn
@@ -37,12 +36,13 @@ theorem signedSupport_ne_univ_of_four_dvd {A : Finset G} (hB3 : IsB3 A) (h4 : 4 
     have hodd : Odd v := ⟨(k+1)*(4*k+3),by dsimp [v]; ring⟩
     have hb : (2*(k+1)).Coprime v := by
       dsimp [v]
-      simp only [Nat.coprime_mul_left_add_right,Nat.coprime_mul_right_add_right,Nat.coprime_one_right]
+      rw [Nat.coprime_mul_left_add_right]
+      simp [Nat.Coprime]
     have hc : A.card.Coprime v := by
       rw [show A.card=2*(2*(k+1)) by rw [hk]; ring]
       exact hodd.coprime_two_left.mul_left hb
-    letI : Fintype (torsion G A.card) := Fintype.ofFinite _
-    letI : Fintype (torsion G v) := Fintype.ofFinite _
+    let _ : Fintype (torsion G A.card) := Fintype.ofFinite _
+    let _ : Fintype (torsion G v) := Fintype.ofFinite _
     have hcards := factor_cards G hc hord
     simp only [Nat.card_eq_fintype_card] at hcards
     obtain ⟨f,_,hB,hP⟩ := W34FourHallGraph.graph_form_of_four_dvd hB3 hS hc hord

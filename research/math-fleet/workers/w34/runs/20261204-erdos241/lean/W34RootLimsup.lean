@@ -25,7 +25,7 @@ theorem cubic_upper_of_limsup (h : upperLimit ≤ 1) : UniformCubicUpper := by
   filter_upwards [eventual_maximumDensity he,Filter.eventually_ge_atTop 1] with N hn hN
   intro A hs hb
   have hN' : (0:ℝ) < (N:ℝ) := by exact_mod_cast (show 0 < N by omega)
-  have hv : maximumDensity N ≤ 1+ε := hn.le.trans (add_le_add_right h _)
+  have hv : maximumDensity N ≤ 1+ε := by linarith only [hn, h]
   have hm := (div_le_iff₀ hN').mp hv
   have hcard : (A.card:ℝ) ≤ (Erdos241.f N 3:ℝ) := by
     rw [f_eq_maxCard]

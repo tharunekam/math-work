@@ -38,7 +38,7 @@ theorem compress {D : Finset ℕ} {N q r : ℕ} (hb : IsBh D r)
       obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hx
       obtain ⟨t,ht,rfl⟩ := Finset.mem_image.mp hj
       have htN := (Finset.mem_Icc.mp (hN ht)).2
-      exact Finset.mem_Icc.mpr ⟨by omega,Nat.add_le_add_right (Nat.div_le_div_right htN) 1⟩
+      exact Finset.mem_Icc.mpr ⟨Nat.succ_le_succ (Nat.zero_le _), Nat.add_le_add_right (Nat.div_le_div_right htN) 1⟩
     · rw [Finset.card_image_of_injective _ (fun _ _ h => Nat.add_right_cancel h)]
       exact Finset.card_image_of_injOn hinj
   · have he := Finset.not_nonempty_iff_eq_empty.mp hn
