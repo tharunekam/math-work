@@ -104,6 +104,8 @@ import CyclicBoundary
 import CyclicGapInterval
 import DoublePrimeDropCount
 import SidonProduct
+import PrimePowerDropCount
+import PartialCostasRuler
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -512,3 +514,8 @@ import SidonProduct
 #print axioms W91.SidonProduct.common_sources_le_palette
 #print axioms W91.SidonProduct.two_difference_lifts
 #print axioms W91.SidonProduct.positive_multiple_pair_count
+#print axioms W91.PrimePowerDropCount.twice_odd_prime_power_count_le_drops
+#print axioms W91.PrimePowerDropCount.at_least_fourteen
+#print axioms W91.PartialCostasRuler.graph_sidon
+#print axioms W91.PartialCostasRuler.integer_interval
+#print axioms W91.PartialCostasRuler.floor_error
