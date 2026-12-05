@@ -15,6 +15,26 @@ def upper_bounds(n, p, energy):
     raise AssertionError("no possible occupancy")
 
 
+def verify_small_histograms():
+    """Compute the constrained minimum directly for every small first entry."""
+    total = 0
+    for n in range(16):
+        for p in range(2, 8):
+            observed = [None] * (n + 1)
+            for bars in combinations(range(n + p - 1), p - 1):
+                offsets = (-1, *bars, n + p - 1)
+                entries = [j - i - 1 for i, j in zip(offsets, offsets[1:])]
+                m = entries[0]
+                energy = sum(v * v for v in entries)
+                if observed[m] is None or energy < observed[m]:
+                    observed[m] = energy
+                total += 1
+            for m, actual in enumerate(observed):
+                q, r = divmod(n-m, p-1)
+                assert actual == m*m + (p-1)*q*q + (2*q+1)*r
+    assert total == 245140
+
+
 def replay(fixed_count):
     primes = [2, 3, 5, 7, 11, 13, 17, 19, 23]
     certified = [0] * 7
@@ -33,6 +53,7 @@ def replay(fixed_count):
             actual = max(counts.values(), default=0)
             assert actual <= integer <= continuous
             length_cap = (40 + p - 1) // p
+            assert actual <= (length_cap + 1) // 2 <= length_cap
             for k, add in enumerate((continuous, integer, actual,
                                      min(continuous, length_cap),
                                      min(integer, length_cap),
@@ -49,7 +70,11 @@ def replay(fixed_count):
 
 
 if __name__ == "__main__":
+    verify_small_histograms()
     results = [replay(k) for k in [3, 4, 5]]
     assert [(r["real"], r["integer"], r["exact_rows"]) for r in results] == [
         (0, 20, 26), (0, 206, 206), (680, 2310, 2310)]
+    assert [(r["real_capped"], r["integer_capped"], r["real_parity_capped"],
+             r["integer_parity_capped"]) for r in results] == [
+        (0, 20, 2, 22), (0, 206, 58, 206), (680, 2310, 1918, 2310)]
     print(json.dumps(results, indent=2))
