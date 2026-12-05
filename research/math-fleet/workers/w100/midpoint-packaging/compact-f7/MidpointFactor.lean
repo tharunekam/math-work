@@ -70,7 +70,7 @@ namespace EuclideanMidpointRigidity
 
 abbrev Space (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
-abbrev cubicSubspace (d : ℕ) :
+def cubicSubspace (d : ℕ) :
     Submodule ℝ (Space d →L[ℝ] Space d →L[ℝ] Space d) where
   carrier := {B | (∀ u v, B u v = B v u) ∧
     ∀ u v w, ⟪B u v, w⟫_ℝ = ⟪v, B u w⟫_ℝ}
@@ -86,6 +86,20 @@ abbrev cubicSubspace (d : ℕ) :
 
 abbrev Cubic (d : ℕ) : Type := cubicSubspace d
 
+section
+
+instance cubicNormedAddCommGroup (d : ℕ) : NormedAddCommGroup (Cubic d) :=
+  Submodule.normedAddCommGroup (𝕜 := ℝ) (E := Space d →L[ℝ] Space d →L[ℝ] Space d)
+    (cubicSubspace d)
+
+instance cubicNormedSpace (d : ℕ) : NormedSpace ℝ (Cubic d) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (E := Space d →L[ℝ] Space d →L[ℝ] Space d)
+    (cubicSubspace d)
+
+instance cubicMulAction (d : ℕ) : MulAction ℝ (Cubic d) :=
+  (cubicNormedSpace d).toModule.toDistribMulAction.toMulAction
+
+end
 
 variable {d : ℕ}
 
@@ -407,29 +421,48 @@ private theorem factor_midpoint {d : ℕ} {Ω : Set (Space d)} {B : Space d → 
   have projected := congrArg (projection Dᗮ) pair
   simpa only [I, projection_inclusion] using projected
 
-private abbrev tensorValue (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d :=
-  (EuclideanMidpointRigidity.cubicSubspace d).subtypeL
+private theorem linear_readout_calculus {V F G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (read : F → G) (hadd : ∀ x y, read (x+y) = read x + read y)
+    (hsmul : ∀ (a : ℝ) x, read (a • x) = a • read x)
+    (bound : ∀ x, ‖read x‖ ≤ ‖x‖) {Ω : Set V} {C : V → F} (smooth : ContDiffOn ℝ ∞ C Ω) :
+    ContDiffOn ℝ ∞ (fun q ↦ read (C q)) Ω ∧
+    ∀ y, Ω ∈ 𝓝 y → ∀ v : V, read (fderiv ℝ C y v) = fderiv ℝ (fun q ↦ read (C q)) y v := by
+  let A : F →ₗ[ℝ] G := { toFun := read, map_add' := hadd, map_smul' := hsmul }
+  let L := A.mkContinuous 1 (fun x ↦ by simpa only [one_mul] using bound x)
+  refine ⟨L.contDiff.comp_contDiffOn smooth, ?_⟩
+  intro y near v
+  have hy := ((smooth.contDiffAt near).differentiableAt (by simp)).hasFDerivAt
+  exact DFunLike.congr_fun (L.hasFDerivAt.comp y hy).fderiv.symm v
+
+private theorem cubic_readout {n d : ℕ} {Ω : Set (Space n)} {C : Space n → Cubic d}
+    (smooth : ContDiffOn ℝ ∞ C Ω) :
+    ContDiffOn ℝ ∞ (fun q ↦ ((C q : Cubic d) : ConnectionTensor d)) Ω ∧
+    ∀ y, Ω ∈ 𝓝 y → ∀ v : Space n,
+      ((fderiv ℝ C y v : Cubic d) : ConnectionTensor d) =
+        fderiv ℝ (fun q ↦ ((C q : Cubic d) : ConnectionTensor d)) y v :=
+  @linear_readout_calculus (Space n) (Cubic d) (ConnectionTensor d) _ _
+    (EuclideanMidpointRigidity.cubicNormedAddCommGroup d)
+    (EuclideanMidpointRigidity.cubicNormedSpace d) _ _
+    (fun c ↦ c.val) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ le_rfl) Ω C smooth
 
 theorem dimension_reduction_factor : OMA.R_arxiv_2609_07551_R1.H3 := by
   intro d Ω B openΩ smoothB symmetric midpoint p hp s hs sub D nonzero block
   obtain ⟨C, smoothC, agree⟩ := smooth_lift (EuclideanMidpointRigidity.cubicSubspace d)
     smoothB (fun x hx ↦ symmetric_tensor (symmetric x hx))
-  have da (x : Space d) (hx : x ∈ Ω) :
-      (tensorValue d).comp (fderiv ℝ C x) = fderiv ℝ B x := by
-    have dc := ((smoothC.contDiffAt (openΩ.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
-    have hd := (tensorValue d).hasFDerivAt.comp x dc
-    have ev : B =ᶠ[𝓝 x] fun y ↦ (C y : ConnectionTensor d) :=
-      (openΩ.mem_nhds hx).mono fun y hy ↦ (agree y hy).symm
-    exact (hd.congr_of_eventuallyEq ev).fderiv.symm
+  have coeff (y : Space d) (hy : y ∈ Ω) (v : Space d) :
+      ((fderiv ℝ C y v : Cubic d) : ConnectionTensor d) = fderiv ℝ B y v := by
+    have h := (cubic_readout smoothC).2 y (openΩ.mem_nhds hy) v
+    have eq : (fun q ↦ ((C q : Cubic d) : ConnectionTensor d)) =ᶠ[𝓝 y] B :=
+      (openΩ.mem_nhds hy).mono fun q hq ↦ agree q hq
+    exact h.trans (DFunLike.congr_fun (eq.fderiv_eq (𝕜 := ℝ)) v)
   have fixed : D ≤ EuclideanMidpointRigidity.fixedDirections C (ball p s) := by
     intro z hz y hy
     have data := block y hy z hz
-    have coeff (v : Space d) : ((fderiv ℝ C y v : Cubic d) : ConnectionTensor d) = fderiv ℝ B y v :=
-      DFunLike.congr_fun (da y (sub hy)) v
-    refine ⟨Subtype.ext ((coeff z).trans data.1), ?_⟩
+    refine ⟨Subtype.ext ((coeff y (sub hy) z).trans data.1), ?_⟩
     intro v w
     change ((fderiv ℝ C y v : Cubic d) : ConnectionTensor d) z w = 0
-    rw [coeff v]
+    rw [coeff y (sub hy) v]
     exact data.2.1 v w
   obtain ⟨z,hz,hn⟩ : ∃ z ∈ D, z ≠ 0 := by
     by_contra! allzero
@@ -458,7 +491,7 @@ theorem dimension_reduction_factor : OMA.R_arxiv_2609_07551_R1.H3 := by
     rw [agree _ (maps ha)]
     exact (block _ (lift_mem D ha) u hu).2.2 _
   refine ⟨m, EuclideanMidpointRigidity.smaller_complement hz hn, rfl, L,
-    (tensorValue m).contDiff.comp_contDiffOn (smooth_field D (smoothC.mono sub)), ?_,
+    (cubic_readout (smooth_field D (smoothC.mono sub))).1, ?_,
     factor_midpoint midpoint D p s maps force, ?_⟩
   · intro a _ u v w
     let c := field D C p a
@@ -470,8 +503,9 @@ theorem dimension_reduction_factor : OMA.R_arxiv_2609_07551_R1.H3 := by
     have hc : ∀ a ∈ ball 0 s, field D C p a = field D C p 0 :=
       fun a ha ↦ Subtype.ext (constant a ha 0 (mem_ball_self hs))
     have stat := stationary_of_constant_factor D hs (smoothC.mono sub) fixed hc
-    rw [← da p hp,stat]
-    simp
+    apply ContinuousLinearMap.ext
+    intro v
+    simpa [stat] using (coeff p hp v).symm
 
 end MidpointCatalogBridge
 end
