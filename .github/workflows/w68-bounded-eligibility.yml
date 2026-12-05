@@ -1,0 +1,75 @@
+name: W68 bounded eligibility audit
+on:
+  push:
+    branches: [research/math-fleet/w68]
+    paths:
+      - research/math-fleet/workers/w68/eligibility/**
+      - research/math-fleet/workers/w68/preflight/claim_tail.py
+      - research/math-fleet/workers/w68/preflight/test_claim_tail.py
+      - .github/workflows/w68-bounded-eligibility.yml
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: w68-bounded-eligibility
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w68/eligibility
+            research/math-fleet/workers/w68/preflight
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 865ed1f7d06708de729e7de62260e0db78207ed0
+          sparse-checkout: research/math-fleet/workers/w67/preflight
+          persist-credentials: false
+          path: checked
+      - name: Test canonical inheritance and exact path checks
+        run: |
+          python3 -I research/math-fleet/workers/w68/eligibility/check.py checked
+          python3 -I research/math-fleet/workers/w68/preflight/test_claim_tail.py
+      - name: Identify previous attempt
+        id: previous
+        run: echo "attempt=$((GITHUB_RUN_ATTEMPT - 1))" >> "$GITHUB_OUTPUT"
+      - name: Restore the prior immutable-object checkpoint
+        if: github.run_attempt > 1
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: w68-eligibility-${{ github.run_id }}-${{ steps.previous.outputs.attempt }}
+          path: previous
+      - name: Check certified native observations against new targets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p eligibility-result
+          if test -s previous/cache.sqlite; then
+            cp previous/cache.sqlite* eligibility-result/
+          fi
+          python3 -I research/math-fleet/workers/w68/eligibility/audit.py --source checked
+      - name: Refresh pull requests, fork refs and canonical target files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          summary=eligibility-result/summary.json
+          sha=$(sha256sum "$summary" | cut -d' ' -f1)
+          python3 -I research/math-fleet/workers/w68/preflight/claim_tail.py \
+            --native-zip eligibility-input/15917524506.zip \
+            --initial-summary "$summary" --summary-sha256 "$sha" \
+            --output eligibility-result/tail.json
+      - name: Preserve results and resumable cache
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w68-eligibility-${{ github.run_id }}-${{ github.run_attempt }}
+          path: eligibility-result/
+          if-no-files-found: warn
+          retention-days: 30
