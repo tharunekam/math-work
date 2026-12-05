@@ -39,10 +39,32 @@ for p in primes:
     doubles = {tuple(sorted(row)) for row in classes.values() if len(row)==2}
     assert doubles == expected[p]
 assert sum(map(len,expected.values())) == 3*k == spec["pairCount"]
+# Audit the implicit full primorial assignment without materializing a large row table.
+actual = spec["realization"]
+lo,hi = actual["interval"]
+assert (lo,hi) == (min(points),max(points))
+flags = bytearray(b"\\x01")*(hi-lo+1)
+for r in small:
+    start = (-lo)%r
+    flags[start::r] = bytes(len(flags[start::r]))
+assert sum(flags) == actual["survivors_after_small_zero_rows"]
+need = sum(flags)-len(points)
+assert need == actual["other_survivors_to_remove"]
+cut = actual["cutoff"]
+prime_flags = bytearray(b"\\x01")*(cut+1)
+prime_flags[:2] = bytes(2)
+for q in range(2,isqrt(cut)+1):
+    if prime_flags[q]:
+        prime_flags[q*q::q] = bytes(len(prime_flags[q*q::q]))
+start = actual["fixing_prime_lower_exclusive"]
+assert prime_flags[cut] and sum(prime_flags[start+1:]) == need
+assert start >= hi-lo and len(set(actual["free_dummy_primes"])) == 3*k//4
+assert all(hi-lo < p <= start and prime_flags[p] for p in actual["free_dummy_primes"])
+assert not set(primes).intersection(actual["free_dummy_primes"])
 assert k%8 == 0
 t = k//8
 assert str(comb(4*k-4,t)) == spec["distinct_survivor_states_lower"]
 print(json.dumps({"k":k,"span":spec["span"],"points":len(points),"special_primes":2*k,
-                  "pair_classes":3*k,"dummy_primes":3*k//4,"nonterminal_depth":t,
+                  "cutoff":cut,"fixing_primes":need,"pair_classes":3*k,"dummy_primes":3*k//4,"nonterminal_depth":t,
                   "distinct_nonterminal_states_at_depth":comb(4*k-4,t),
                   "distinct_states_at_next_depth":comb(4*k-4,t+1)},sort_keys=True))
