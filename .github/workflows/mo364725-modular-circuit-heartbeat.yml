@@ -1,0 +1,57 @@
+name: MO364725 modular circuit ownership checkpoint
+on:
+  push:
+    branches: [research/mo364725-modular-circuit-20261205t1439z]
+    paths: [.github/workflows/mo364725-modular-circuit-heartbeat.yml]
+permissions:
+  contents: write
+jobs:
+  claim:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/support/mo364725-modular-circuit/
+      - name: Checkpoint modular circuit source under its existing owner's fence
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=support-35243ee147306fe8dfbaa9fd4f825632b7dfc8964d24399c8c9c8bef71080761
+          run=mo364725-modular-circuit-20261205t1439z
+          key=cleanup:$target
+          state=research/agent-operations/CONTROL.json
+          oldstate=research/math-fleet/CONTROL.json
+          work=$(mktemp -d)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            base=$(git rev-parse origin/agent-operations)
+            old=$(git rev-parse origin/math-fleet-control)
+            git show "$base:$state" > "$work/modern"
+            git show "$old:$oldstate" > "$work/legacy"
+            git show "$base:tools/agent_claims.py" > "$work/planner.py"
+            jq -n --arg task "$target" --arg run "$run" --arg now "$(date -u +%FT%TZ)" '{op:"heartbeat",track:"cleanup",task:$task,run_id:$run,now:$now,generation:1,checkpoint:{commit:"75d66eb618865bdd26242ea9cf3c7c93477eae92",path:"research/math-fleet/support/mo364725-modular-circuit/ModularCircuit.lean"}}' > "$work/action"
+            python3 -I "$work/planner.py" --state "$work/modern" --action "$work/action" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$work/legacy" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$oldstate")" > "$work/plan"
+            jq 'del(.content,.earlier_tasks)' "$work/plan"
+            if ! jq -e .changed "$work/plan" >/dev/null; then
+              jq -e --arg k "$key" --arg r "$run" '.tasks[$k] | select(.run_id==$r and .generation==1 and .expires_at!=null and .checkpoint.commit=="75d66eb618865bdd26242ea9cf3c7c93477eae92")' "$work/modern" && exit 0
+              exit 1
+            fi
+            jq -e --arg r "$run" '.status=="heartbeat" and .generation==1 and .run_id==$r' "$work/plan" >/dev/null
+            blob=$(jq -j .content "$work/plan" | git hash-object -w --stdin)
+            test "$blob" = "$(jq -r .new_blob "$work/plan")"
+            export GIT_INDEX_FILE="$work/index"
+            git read-tree "$base"
+            git update-index --cacheinfo "100644,$blob,$state"
+            commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "MO364725: renew modular circuit gen1 with exact source checkpoint")
+            test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$old" || continue
+            if git push -q origin "$commit:refs/heads/agent-operations"; then
+              git fetch -q --no-tags origin refs/heads/agent-operations
+              git show "FETCH_HEAD:$state" | jq -e --arg k "$key" --arg r "$run" '.tasks[$k] | select(.run_id==$r and .generation>=1 and .generation==1 and .expires_at!=null and .checkpoint.commit=="75d66eb618865bdd26242ea9cf3c7c93477eae92")'
+              echo "registry_commit=$commit"
+              exit 0
+            fi
+          done
+          exit 1
