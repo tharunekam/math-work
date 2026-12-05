@@ -545,7 +545,7 @@ theorem negative_state_difference {R : Type*} [CommRing R] [IsDomain R]
   rw [hz,hy] at e1
   have hA : f (R := R) a * (f (d+1)+1) = 0 := by linear_combination -e0
   have hB : f (R := R) (a+1) * (f (d+1)+1) = 0 := by linear_combination -e1
-  have hnon : f (R := R) a ≠ 0 ∨ f (a+1) ≠ 0 := by
+  have hnon : f (R := R) a ≠ 0 ∨ f (R := R) (a+1) ≠ 0 := by
     by_contra! h
     have w := wronskian (R := R) a 1
     rw [h.1,h.2] at w
