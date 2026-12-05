@@ -1,0 +1,114 @@
+name: W92 pinned Lean verification
+
+on:
+  push:
+    branches:
+      - research/math-fleet/w92
+    paths:
+      - .github/workflows/w92-lean-verification.yml
+      - research/math-fleet/workers/w92/runs/20261205T0534Z/verification/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w92-pinned-lean-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w92'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - name: Check out the exact verification packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w92-lean-verification.yml
+            /research/math-fleet/workers/w92/runs/20261205T0534Z/verification/
+
+      - name: Check out the pinned official checker and canonical prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ab2cc0806bb982e6b8a0704a38fea3a2556dd2dc
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/
+            /reductions/
+
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Verify installer and install the pinned Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w92/runs/20261205T0534Z/verification"
+          bootstrap="$RUNNER_TEMP/w92-lean-bootstrap"
+          mkdir -p "$bootstrap"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check | tee "$bootstrap/installer-check.log"
+          sh "$packet/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$bootstrap/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$bootstrap/toolchain-install.log"
+          "$HOME/.elan/bin/elan" --version | tee "$bootstrap/elan-version.log"
+
+      - name: Compile helpers or run the unmodified official checker
+        shell: bash
+        run: |
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w92/runs/20261205T0534Z/verification/run_verification.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --results "$GITHUB_WORKSPACE/results" \
+            --packet research/math-fleet/workers/w92/runs/20261205T0534Z/verification
+
+      - name: Preserve bootstrap logs and checksum all receipts
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/results/bootstrap"
+          if [ -d "$RUNNER_TEMP/w92-lean-bootstrap" ]; then
+            cp -a "$RUNNER_TEMP/w92-lean-bootstrap/." "$GITHUB_WORKSPACE/results/bootstrap/"
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['GITHUB_WORKSPACE']) / 'results'
+          if not (root / 'result.json').exists():
+              (root / 'result.json').write_text(json.dumps({
+                  'status': 'infrastructure_fault',
+                  'official_checked': False,
+                  'upstream_merged': False,
+                  'github_sha': os.environ.get('GITHUB_SHA'),
+                  'github_run_id': os.environ.get('GITHUB_RUN_ID'),
+                  'error': 'The verification driver produced no result; inspect bootstrap logs.'
+              }, indent=2) + '\n')
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS']
+          (root / 'SHA256SUMS').write_text('\n'.join(rows) + '\n')
+          PY
+
+      - name: Upload complete source and checker receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w92-lean-verification-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+

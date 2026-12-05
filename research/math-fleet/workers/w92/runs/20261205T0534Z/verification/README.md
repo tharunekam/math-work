@@ -1,0 +1,7 @@
+# W92 verification
+
+The active packet imports the three canonical reductions of `Erdos470.erdos_470.parts.ii`, inspects their hypotheses and checks the axioms of each reduction's `main`. Its source contains only imports and type inspections. The root target is `Set.Infinite Erdos470.PrimitiveWeird`.
+
+The W92 workflow is triggered by a push to its workflow file or this verification directory on `research/math-fleet/w92`. It stages the R1, R2 and R3 modules from the pinned upstream checkout. The files under `context/` preserve the reduction sources for reference. The runner and installer come from the verified W33 baseline at `375be0ac0a8fc5c08fb9f1f82389496f8fb5ef80`.
+
+For official verification, run `python3 research/math-fleet/workers/w92/runs/20261205T0534Z/verification/prepare_official.py /path/to/finished.lean --checker /path/to/pinned-open-math-agents` from the evidence repository. The script validates the finished candidate using upstream lint, then updates the packet's source and request together for the next commit. The exact positive declaration is `theorem OMA.solution : type_of% @Erdos470.erdos_470.parts.ii := ...`. The checker also supports the exact negation as `OMA.disproof`. On push, official mode invokes the upstream `tools/check.sh proofs/Erdos470.erdos_470.parts.ii.lean verdict.json`. The resulting artifact includes the verdict, source digest, toolchain pins, exit codes and axiom audit.
