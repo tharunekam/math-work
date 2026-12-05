@@ -65,6 +65,7 @@ theorem minority_from_charges (A B : Finset V) (P : V → V → Prop) (r : ℕ)
   have h2 := Nat.mul_lt_mul_of_pos_right hbLarge (show 0 < A.card by omega)
   nlinarith only [htotal, h1, h2]
 
+omit [DecidableEq V] in
 /-- Fix two vertices of a triple system. For two candidate third vertices x,y,
 the two pivot link counts have a common summand (the other two faces). Thus
 oppositely colored flexible extensions cannot both have the ambiguous count

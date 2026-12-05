@@ -12,7 +12,7 @@ import sys
 
 
 def command(argv):
-    p = subprocess.run(argv, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    p = subprocess.run(argv, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8")
     return {"command": argv, "exit": p.returncode, "output": p.stdout}
 
 
@@ -35,6 +35,8 @@ def clean_audit(names, result):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path)
     parser.add_argument("result", type=Path)
@@ -48,11 +50,11 @@ def main():
     audits = Path("W390Audits").resolve()
     audits.mkdir(exist_ok=True)
     cache_path = objects / "records.json"
-    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
-    manifest = json.loads((args.source / "helpers.json").read_text())
+    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
+    manifest = json.loads((args.source / "helpers.json").read_text(encoding="utf-8"))
     registered = {}
     if args.registered_only:
-        binding = json.loads((args.source / "candidate-binding.json").read_text())
+        binding = json.loads((args.source / "candidate-binding.json").read_text(encoding="utf-8"))
         registered = {name + ".lean": sha for name, sha in binding["modules"].items()}
         if not registered or not registered.keys() <= manifest.keys():
             raise ValueError("Registered theorem references modules missing from helpers.json")
@@ -80,7 +82,7 @@ def main():
         dependencies[file] = [modules[m] for m in imports if m in modules]
         external.update(m for m in imports if m not in modules)
     warm_path = Path("W390Warm.lean")
-    warm_path.write_text("".join(f"import {m}\n" for m in sorted(external)))
+    warm_path.write_text("".join(f"import {m}\n" for m in sorted(external)), encoding="utf-8")
     warm = command(["lake", "lean", warm_path.name])
     if warm["exit"]:
         raise RuntimeError(warm["output"])
@@ -114,7 +116,7 @@ raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
         if cmp["exit"] == 0:
             audit_path = audits / (module + "Audit.lean")
             audit_path.write_text(f"import {module}\n\n/-! # Axiom audit -/\n\n" +
-                                  "".join(f"#print axioms _root_.{n}\n" for n in manifest[file]))
+                                  "".join(f"#print axioms _root_.{n}\n" for n in manifest[file]), encoding="utf-8")
             audit = command(env_cmd + [str(audit_path)])
             audited = clean_audit(manifest[file], audit)
             record.update(audit=audit, importable=audited, passed=audited and not cmp["output"].strip())
@@ -131,13 +133,13 @@ raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
                 records[file] = result
                 print(file, "passed" if result["passed"] else result.get("compile", {}).get("output",
                       "waiting for " + ", ".join(result.get("skipped_dependencies", []))), flush=True)
-    cache_path.write_text(json.dumps(cache))
+    cache_path.write_text(json.dumps(cache), encoding="utf-8")
     report = {"commit": args.revision, "scope": "registered" if registered else "all",
               "lean": command(["lean", "--version"]),
               "platform": {"system": platform.system(), "machine": platform.machine()},
               "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "files": {f: records[f] for f in manifest}, "passed": all(v["passed"] for v in records.values())}
-    (args.result / "helper-receipt.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    (args.result / "helper-receipt.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Verified" if report["passed"] else "Corrections required", args.revision, flush=True)
 
 

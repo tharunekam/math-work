@@ -64,7 +64,8 @@ theorem homogeneous (d a b c A B C q M : ℝ) (hd : 0 ≤ d) (hq : 0 < q) (hM : 
   have eq : difference d a b c A B C (M/q)*q^3 =
       (d*M^3+a*q*M^2+b*q^2*M+c*q^3)-(A*q*M^2+B*q^2*M+C*q^3) := by
     unfold difference
-    field_simp [hq.ne'] <;> ring
+    field_simp [hq.ne']
+    ring
   exact sub_nonneg.mp (eq ▸ scaled)
 
 end W390CubicDistance

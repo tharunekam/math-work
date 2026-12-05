@@ -98,10 +98,10 @@ jobs:
         working-directory: formal
         run: |
           set -euo pipefail
-          python -I "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/registered "$GITHUB_SHA" --registered-only
+          python -I -X utf8 "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/registered "$GITHUB_SHA" --registered-only
           jq -e '.scope == "registered" and .passed == true' ../results/registered/helper-receipt.json
       - name: Upload the registered proof diagnostics before research checks
-        if: always() && hashFiles('results/registered/helper-receipt.json') != ''
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w390-windows-registered-${{ github.sha }}-${{ github.run_attempt }}
@@ -117,7 +117,7 @@ jobs:
         working-directory: formal
         run: |
           set -euo pipefail
-          python -I "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/check "$GITHUB_SHA"
+          python -I -X utf8 "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/check "$GITHUB_SHA"
           jq -e '.passed == true' ../results/check/helper-receipt.json
       - name: Upload exact per-module receipts
         if: always()
@@ -132,11 +132,11 @@ jobs:
           retention-days: 14
       - name: Recheck a changed proof revision on the pinned runner
         id: repair1
-        if: steps.original.outcome == 'failure' && hashFiles('results/check/helper-receipt.json') != ''
+        if: steps.original.outcome == 'failure'
         working-directory: formal
         env:
           PREVIOUS_REVISION: ${{ github.sha }}
-        run: python -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-1
+        run: python -I -X utf8 "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-1
       - name: Upload the revision-specific kernel report
         if: steps.repair1.outputs.checked == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -154,7 +154,7 @@ jobs:
         working-directory: formal
         env:
           PREVIOUS_REVISION: ${{ steps.repair1.outputs.revision }}
-        run: python -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-2
+        run: python -I -X utf8 "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-2
       - name: Upload the revision-specific kernel report
         if: steps.repair2.outputs.checked == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -172,7 +172,7 @@ jobs:
         working-directory: formal
         env:
           PREVIOUS_REVISION: ${{ steps.repair2.outputs.revision }}
-        run: python -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-3
+        run: python -I -X utf8 "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-3
       - name: Upload the revision-specific kernel report
         if: steps.repair3.outputs.checked == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

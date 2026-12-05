@@ -270,7 +270,7 @@ theorem sum_missedHigh_le (w : V → V → ℕ) (r k : ℕ) :
           exact absent (Finset.mem_filter.mpr ⟨Finset.mem_univ _, neq⟩)
       simp_rw [mem]
       rw [indicator_card samples, show samples.card = (Finset.univ \ forceSet w c).card^k by
-        simp [samples, Fintype.card_piFinset_const]]
+        simp [samples]]
       rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ]
       exact Nat.pow_le_pow_left (by omega) k
     · simp [missedHigh, large]

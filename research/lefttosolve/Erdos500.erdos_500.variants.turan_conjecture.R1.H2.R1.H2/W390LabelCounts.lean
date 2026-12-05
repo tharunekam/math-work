@@ -38,6 +38,7 @@ theorem labelCell_card (c : V → I) (p : LabelTriple I) :
     _ = Fintype.card (Cell c p.1 p.2.1 p.2.2) := Fintype.card_congr (labelCellEquiv c p)
     _ = _ := by simp only [Cell, Fintype.card_prod, cellPopulation]
 
+omit [Fintype I] [DecidableEq V] in
 /-- A table constant on each selected class cell has its natural population weight. -/
 theorem sum_cell_constants (c : V → I) (D : Finset (LabelTriple I)) (w : LabelTriple I → ℝ) :
     (∑ t ∈ (Finset.univ : Finset (LabelTriple V)).filter (fun t => labels c t ∈ D),

@@ -163,8 +163,7 @@ theorem optional_induced_card_le_one {L U : Finset (Finset V)} (hlu : L ⊆ U)
   have hadd := Finset.card_sdiff_add_card_eq_card (induce_mono hlu S)
   have hu := induced_card_le_three hunif hp.1 S hs
   rcases hp.2 S hs with hzero | htwo
-  · rw [hzero, Finset.card_empty] at hadd
-    omega
+  · simp [hzero]
   · omega
 
 /-- Two optional triples cannot share a pair. -/
