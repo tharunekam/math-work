@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Prime.Defs
-import FiniteGap98
-import GapWitnesses
+module
+
+public import Mathlib.Data.Nat.Prime.Defs
+public import FiniteGap98
+public import GapWitnesses
+
+@[expose] public section
 
 namespace A154258.ShiftDifference
 
