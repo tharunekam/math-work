@@ -59,10 +59,12 @@ theorem costMean_lower {m n k i : ℕ} (hk : 0 < k) (hm : k ≤ m)
       _ ≤ _ := div_le_div_of_nonneg_right hrow hd.le
     rw [costMean]
     change _ ≤ costMean m n k i + rowMean m (i+1)/D
-    convert add_le_add (ih (by omega)) hinc using 1
-    push_cast
-    field_simp [ne_of_gt hm', ne_of_gt hn']
-    <;> ring
+    calc
+      _ = (i : ℝ) * ((i : ℝ) + 1) / (2 * (m : ℝ) * n) +
+          (((i + 1 : ℕ) : ℝ) / m) / n := by
+        push_cast
+        field_simp [ne_of_gt hm', ne_of_gt hn'] <;> ring
+      _ ≤ _ := add_le_add (ih (by omega)) hinc
 
 /-- The derivative of the original matching integral at normalized price zero. -/
 theorem physical_deriv_at_zero {m n k : ℕ} (hk : 2 ≤ k) (hm : k ≤ m) (hn : k ≤ n) :
