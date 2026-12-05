@@ -442,7 +442,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(contains(github.event.head_commit.message, '[descendants]') && '["descendants"]' || '["quick","sweep"]') }}
+        mode: ${{ fromJSON(contains(github.event.head_commit.message, '[descendants]') && '["descendants"]' || contains(github.event.head_commit.message, '[exact-objects]') && '["sweep"]' || '["quick","sweep"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

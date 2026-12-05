@@ -153,58 +153,99 @@ def graphql(query, **parameters):
     raise ValueError("GitHub GraphQL coverage error: " + (result.stdout + result.stderr)[-750:])
 
 def sweep(work):
+    # The registered target is absent on the canonical base. Inspecting the
+    # exact path in each immutable PR head also includes oversized batch diffs.
     query = """query($after:String,$pageSize:Int!){
       repository(owner:"lefttosolve2",name:"open-math-agents"){
         pullRequests(states:OPEN,baseRefName:"main",first:$pageSize,after:$after,orderBy:{field:CREATED_AT,direction:DESC}){
           totalCount pageInfo{hasNextPage endCursor}
-          nodes{number changedFiles headRefOid createdAt author{login}
-            files(first:100){nodes{path} pageInfo{hasNextPage endCursor}}}
+          nodes{number headRefOid createdAt author{login} headRepository{nameWithOwner}}
         }
       }
       rateLimit{remaining resetAt}
     }"""
-    more = """query($n:Int!,$after:String!){
-      repository(owner:"lefttosolve2",name:"open-math-agents"){pullRequest(number:$n){
-          files(first:100,after:$after){nodes{path} pageInfo{hasNextPage endCursor}}
-      }} }"""
-    after, hits, checked, paths, seen, first_count, start = None, [], 0, 0, set(), None, now()
+    after, checked, first_count = None, 0, None
+    inventory, hits, seen = [], [], set()
     digest = hashlib.sha256()
-    while True:
-        data = graphql(query, after=after, pageSize=100)
-        conn = data["repository"]["pullRequests"]
-        if first_count is None:
-            first_count = conn["totalCount"]
-        for pr in conn["nodes"]:
-            n = pr["number"]
-            if n in seen:
-                continue
-            seen.add(n)
-            fs = pr["files"]
-            names = [r["path"] for r in fs["nodes"]]
-            while fs["pageInfo"]["hasNextPage"]:
-                fs = graphql(more, n=n, after=fs["pageInfo"]["endCursor"])["repository"]["pullRequest"]["files"]
-                names.extend(r["path"] for r in fs["nodes"])
-            if len(names) != pr["changedFiles"]:
-                # GitHub caps extremely large diffs. Querying the exact nominated head path
-                # also detects a protected file whose diff fell beyond that cap.
-                target = source(UPSTREAM, pr["headRefOid"], TARGET)
-                if target and TARGET not in names:
-                    names.append(TARGET)
-            if TARGET in names:
-                hits.append({"pr": n, "head": pr["headRefOid"], "author": (pr["author"] or {}).get("login"),
-                             "created": pr["createdAt"]})
-            digest.update((str(n) + " " + pr["headRefOid"] + " " + "\t".join(names) + "\n").encode())
-            checked += 1
-            paths += len(names)
-        if checked % 1000 == 0:
-            print(f"Read all visible changed files of {checked} open upstream PRs ({paths} paths)", flush=True)
-        if not conn["pageInfo"]["hasNextPage"]:
-            break
-        after = conn["pageInfo"]["endCursor"]
-    return {"began_utc": start, "finished_utc": now(), "reported_open_prs_at_start": first_count,
-            "distinct_all_author_open_prs": checked, "observed_changed_paths": paths,
-            "inventory_sha256": digest.hexdigest(), "exact_file_hits": hits, "target": TARGET,
-            "refreshed_official_ledger": queue(), "canonical_final": main_state()}
+    checkpoint = work / "sweep-checkpoint.json"
+    result = {"began_utc":now(), "target":TARGET, "coverage_complete":False}
+    page_size = 100
+
+    def save():
+        result.update({"distinct_all_author_open_prs":checked, "exact_file_hits":hits,
+                       "inventory_sha256":digest.hexdigest(), "after":after})
+        checkpoint.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+
+    def wait_for_limit(data):
+        rate = data.get("rateLimit")
+        if not rate or rate["remaining"] > 5:
+            return
+        reset = datetime.fromisoformat(rate["resetAt"].replace("Z","+00:00")).timestamp()
+        print("Waiting for the native GraphQL quota to reset", flush=True)
+        while time.time() < reset + 2:
+            time.sleep(min(50, reset + 2 - time.time()))
+
+    try:
+        while True:
+            try:
+                data = graphql(query, after=after, pageSize=page_size)
+            except ValueError:
+                if page_size <= 20:
+                    raise
+                page_size = 20
+                data = graphql(query, after=after, pageSize=page_size)
+            conn = data["repository"]["pullRequests"]
+            if first_count is None:
+                first_count = conn["totalCount"]
+                result["reported_open_prs_at_start"] = first_count
+            wait_for_limit(data)
+            prs = [p for p in conn["nodes"] if p["number"] not in seen]
+            clauses = []
+            for index, pr in enumerate(prs):
+                # Check the actual commit object too. A missing fork commit must
+                # never be mistaken for an absent target file.
+                revision = pr["headRefOid"]
+                clauses.extend([f'c{index}:object(expression:"{revision}"){{oid}}',
+                                f'f{index}:object(expression:"{revision}:{TARGET}"){{oid}}'])
+            bodies = graphql('query{repository(owner:"lefttosolve2",name:"open-math-agents"){' +
+                             " ".join(clauses) + '} rateLimit{remaining resetAt}}')
+            objects = bodies["repository"]
+            for index, pr in enumerate(prs):
+                revision = pr["headRefOid"]
+                commit = objects["c"+str(index)]
+                blob = objects["f"+str(index)]
+                if not commit:
+                    fork = pr["headRepository"]
+                    if not fork:
+                        raise ValueError("unavailable immutable head for PR "+str(pr["number"]))
+                    commit = repository(fork["nameWithOwner"], "git/commits/"+revision)
+                    blob = source(fork["nameWithOwner"], revision, TARGET)
+                if (commit.get("oid") or commit.get("sha")) != revision:
+                    raise ValueError("wrong immutable PR head")
+                file_blob = (blob.get("oid") or blob.get("sha")) if blob else None
+                entry = [pr["number"],revision,file_blob]
+                inventory.append(entry)
+                digest.update((json.dumps(entry)+"\n").encode())
+                if file_blob:
+                    hits.append({"pr":pr["number"],"head":revision,"blob":file_blob,
+                                 "author":(pr["author"] or {}).get("login"),"created":pr["createdAt"]})
+                checked += 1
+                seen.add(pr["number"])
+            wait_for_limit(bodies)
+            save()
+            if checked % 1000 == 0:
+                print(f"Inspected the exact target object in {checked} all-author PR heads",flush=True)
+            if not conn["pageInfo"]["hasNextPage"]:
+                break
+            after = conn["pageInfo"]["endCursor"]
+        result.update({"coverage_complete":True, "finished_utc":now(),
+                       "refreshed_official_ledger":queue(), "canonical_final":main_state()})
+    except Exception as err:
+        result["error"] = str(err)
+        result["finished_utc"] = now()
+    result["immutable_pr_head_inventory"] = inventory
+    save()
+    return result
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
