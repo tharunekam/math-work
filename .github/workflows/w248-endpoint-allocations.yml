@@ -1,0 +1,54 @@
+name: W248 endpoint allocation for sharp signed growth
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/structure/sharp-adjacent-growth/kernel/*.lean'
+      - '.github/workflows/w248-endpoint-allocations.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/structure/sharp-adjacent-growth
+            research/math-fleet/workers/w248/enumeration
+      - name: Verify the symbolic recurrence and pin stock Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/structure/sharp-adjacent-growth
+          mkdir -p receipt/src receipt/objects receipt/logs
+          cp "$src"/kernel/*.lean receipt/src/
+          node "$src/verify-interior.cjs" | tee receipt/symbolic-certificate.log
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c | tee receipt/release.log
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the general allocation theorem and eight complete lifted integral word graphs
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
+          export LEAN_PATH="$PWD/receipt/objects"
+          sha256sum receipt/src/*.lean > receipt/sources.sha256
+          for name in EndpointAllocation IntegralEndpoint{2..9}; do
+            lean -j1 -R receipt/src -o "receipt/objects/$name.olean" "receipt/src/$name.lean" 2>&1 | tee "receipt/logs/$name.log"
+            grep -E 'depends on axioms|does not depend on any axioms' "receipt/logs/$name.log"
+            if grep -F sorryAx "receipt/logs/$name.log"; then exit 1; fi
+          done
+          sha256sum receipt/objects/*.olean > receipt/objects.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-endpoint-allocations-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
