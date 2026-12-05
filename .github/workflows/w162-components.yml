@@ -1,0 +1,61 @@
+name: w162 Størmer component verification
+on:
+  push:
+    branches: [research/math-fleet/w162]
+    paths:
+      - research/math-fleet/workers/w162/checker-request.json
+permissions:
+  contents: read
+concurrency:
+  group: w162-components-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w162
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and identify the canonical compiler and mathematics library
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum -c -
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          lake env lean --version | tee ../receipts/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' ../receipts/lean-version.txt
+          lake exe cache get > ../receipts/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../receipts/package-pins.tsv
+          while read -r name sha; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$sha"; done < ../receipts/package-pins.tsv
+          cp lake-manifest.json ../receipts/
+      - name: Compile each requested component and check the named declarations
+        working-directory: formal
+        run: python3 -I ../evidence/research/math-fleet/workers/w162/check_components.py ../evidence ../receipts
+      - name: Archive component inputs, compiler receipts, diagnostics and axiom audits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w162-component-receipts-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 30
