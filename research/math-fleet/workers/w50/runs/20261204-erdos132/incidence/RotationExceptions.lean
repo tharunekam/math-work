@@ -49,7 +49,10 @@ private theorem finite_of_cover {A : Set ℂ} (cover : ∃ F : Finset ℂ, F.car
 theorem card_le_of_cover {A : Set ℂ} (cover : ∃ F : Finset ℂ, F.card ≤ 2 ∧ A ⊆ (F : Set ℂ))
     (U : Finset ℂ) (inside : (U : Set ℂ) ⊆ A) : U.card ≤ 2 := by
   obtain ⟨F,small,encloses⟩ := cover
-  exact (Finset.card_le_card (show U ⊆ F from fun _ h => encloses (inside h))).trans small
+  have sub : U ⊆ F := by
+    intro u hu
+    exact encloses (inside hu)
+  exact (Finset.card_le_card sub).trans small
 
 private theorem projection_subcover {A : Set ℂ} {z : ℂ} (nz : z ≠ 0) (t : ℝ)
     (sub : A ⊆ {u : ℂ | ‖u‖=1 ∧ (u*z).re=t}) :
@@ -69,7 +72,7 @@ theorem fixed_length_cover {a b : ℂ} (ha : a≠0) (hb : b≠0) (d : ℝ) :
   rintro u ⟨hu,eq⟩
   refine ⟨hu,?_⟩
   have h := rotate_norm_sq a b u hu
-  rw [eq,mul_assoc] at h
+  rw [eq,mul_assoc u b (conj a)] at h
   linarith only [h]
 
 theorem fixed_left_cover {a b c : ℂ} (ha : a≠0) (ne : b≠c) :
