@@ -47,7 +47,8 @@ theorem two_singletons_find_split {n r : ℕ} (K : Finset (Finset (Fin n)))
   have cardG : G.card ≤ S.card := by simpa using Fintype.card_le_of_injective f inj
   have yStill : y ∈ W.erase x := mem_erase.mpr ⟨xy.symm, yW⟩
   have sCard : S.card = W.card - 1 - 1 := by
-    rw [S, card_erase_of_mem yStill, card_erase_of_mem xW]
+    change ((W.erase x).erase y).card = W.card - 1 - 1
+    rw [card_erase_of_mem yStill, card_erase_of_mem xW]
   have two : 2 ≤ W.card := by
     have sub : ({x, y} : Finset (Finset (Fin n))) ⊆ W := by
       rw [insert_subset_iff, singleton_subset_iff]
@@ -85,11 +86,14 @@ theorem split_class_for_singletons {α : Type*} [DecidableEq α]
   have add {z : α} {f : Finset α} (sub : f ⊆ g) (can : ∀ a ∈ f, compatible z a) :
       ∀ a ∈ insert z f, ∀ b ∈ insert z f, a ≠ b → compatible a b := by
     intro a ha b hb ne
-    rcases mem_insert.mp ha with rfl | ha <;> rcases mem_insert.mp hb with rfl | hb
-    · exact (ne rfl).elim
-    · exact can _ hb
-    · exact sym _ _ (can _ ha)
-    · exact proper a (sub ha) b (sub hb) ne
+    by_cases az : a = z
+    · subst a
+      exact can b ((mem_insert.mp hb).resolve_left ne.symm)
+    by_cases bz : b = z
+    · subst b
+      exact sym z a (can a ((mem_insert.mp ha).resolve_left az))
+    exact proper a (sub ((mem_insert.mp ha).resolve_left az)) b
+      (sub ((mem_insert.mp hb).resolve_left bz)) ne
   refine ⟨insert x p, insert y q, ?_, add (filter_subset _ _) (fun _ h => (mem_filter.mp h).2),
     add (filter_subset _ _) (fun a h => (splittable a (mem_filter.mp h).1).resolve_left
       (mem_filter.mp h).2)⟩

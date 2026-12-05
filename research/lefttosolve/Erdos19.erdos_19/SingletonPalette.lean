@@ -81,7 +81,10 @@ theorem extend_singleton_deletion_coloring {n r : ℕ}
       exact (entry hA).2.2.symm.trans (entry hB).2.2
     have howMany : n < G.card + 2 := by
       have eqn : G.card = n - 1 := by
-        rw [G, card_image_of_injOn inj, J, card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]
+        change (J.image F).card = n - 1
+        rw [card_image_of_injOn inj]
+        change ((univ : Finset (Fin n)).erase (c y)).card = n - 1
+        rw [card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]
       omega
     have inc : ∀ g ∈ G, g ⊆ K := by
       intro g hg
