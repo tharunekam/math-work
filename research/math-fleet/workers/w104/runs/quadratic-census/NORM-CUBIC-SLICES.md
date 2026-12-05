@@ -103,11 +103,11 @@ For every A∉GF(2), define
 
 The denominator is nonzero, and L_B(A)=0 by direct substitution. Hence this B has a kernel with at least four elements. Whenever B≠0,1 and the trace test above vanishes, its four-input slice meets another slice contributing at least two and Δ≥6 follows. This sufficient condition involves only arithmetic on K.
 
-If m is odd and gcd(k+1,m)=1, the hypothesis Δ≤4 would force the set of B obtained from the pairs {A,A+1}, A outside GF(2), and the set of B above passing the trace-zero test to partition K outside 0,1. Indeed L_0 has kernel size 2 by the gcd condition and L_1 always has kernel size 2. Every remaining A pair gives a single heavy B, and any duplication between different pairs would produce an eight-input kernel. There are Q/2−1 such pairs. Since B↦((B+1)/B)^E permutes K outside 0,1, for odd m the trace-zero test also has Q/2−1 solutions there. Transversality forces disjointness. Excluding this partition in full generality remains open.
+If m is odd and gcd(k+1,m)=1, the hypothesis Δ≤4 would force the set of B obtained from the pairs {A,A+1}, A outside GF(2), and the set of B above passing the trace-zero test to partition K outside 0,1. Indeed L_0 has kernel size 2 by the gcd condition and L_1 always has kernel size 2. Every remaining A pair gives a single heavy B, and any duplication between different pairs would produce an eight-input kernel. There are Q/2−1 such pairs. Since B↦((B+1)/B)^E permutes K outside 0,1, for odd m the trace-zero test also has Q/2−1 solutions there. Transversality forces disjointness. ANTIPODAL-CUBICS.md excludes this partition in full generality by a power sum.
 
 ## The central coprime gap
 
-When m is odd, m≥5, and k=(m−1)/2, the projected-slice argument gives Δ≥6. The exact value eight for this gap and for k=1 in odd half-degree is due to Xiong, Yan and Yuan, *On some differential properties of power functions*, Designs, Codes and Cryptography. Multiplication of d by 2^((m+1)/2) modulo Q²−1 yields their exponent Q+2^((m+1)/2)+1. [Original paper](https://doi.org/10.1007/s10623-017-0416-7)
+When m is odd, m≥5, and k=(m−1)/2, the projected-slice argument gives Δ≥6. The exact value eight for this gap and for k=1 in odd half-degree is due to Xiong, Yan and Yuan, *On a conjecture of differentially 8-uniform power functions*, Designs, Codes and Cryptography. Multiplication of d by 2^((m+1)/2) modulo Q²−1 yields their exponent Q+2^((m+1)/2)+1. [Original paper](https://doi.org/10.1007/s10623-017-0416-7)
 
 For a direct lower bound put θ=σ⁻¹. Then θ² is the squaring map and (θ−1)(θ+1)=1 as a multiplicative exponent modulo Q−1. Applying θ to all derivative outputs and writing Y=B+1 gives the projected polynomial Y^(θ+1)+Y. The linear image within the B slice is given by
 
@@ -122,4 +122,4 @@ The last equality uses θ(θ+1)=θ+2 in exponent arithmetic and trace invariance
 
 ## Pullback to ambient exponents
 
-Each obstruction passes to any multiple of the field degree, for every power agreeing with the excluded power on the subfield. Frobenius rotation preserves the fiber sizes. For invertible powers, compositional inversion also preserves the maximum fiber size. In particular the ambient exponent can have arbitrary binary weight. These exclusions leave open many other exponents, including noncentral cubic gaps k coprime to m in the middle range. They do not supply a general characterization of the remaining powers.
+Each obstruction passes to any multiple of the field degree, for every power agreeing with the excluded power on the subfield. Frobenius rotation preserves the fiber sizes. For invertible powers, compositional inversion also preserves the maximum fiber size. In particular the ambient exponent can have arbitrary binary weight. The power-sum proof in ANTIPODAL-CUBICS.md covers the remaining gaps in this cubic family. Cubic powers without an antipodal pair and other unrestricted exponents still require further arguments.
