@@ -91,6 +91,18 @@ Apply the same one- and two-form sieve bounds to $E_n^2$. Since $B=m^{o(1)}$,
 \]
 There are at most $2H/M$ candidate inputs. Removing those with $\nu_n<c(M/\varphi(M))m/B^2$, for sufficiently small fixed $c$, leaves at least half the lower bound for $\sum\nu_n$. Cauchy–Schwarz on the remaining set, using $\nu_n\le E_n$, gives the asserted $\gg H/(M\log(2B))$ inputs.
 
+## Isolation among all pairs in two short index intervals
+
+Here the candidate graph can comprise **every** admissible pair in two contiguous index intervals. For fixed $\epsilon>0$ choose intervals of equal integer length
+\[
+ T=\left\lfloor c_\epsilon{\varphi(M)\over M}\,{m\over B^2}\right\rfloor
+\]
+within the two original bands, with $c_\epsilon$ sufficiently small. Uniformly in all $q\le m^A$, one has $T=m^{1-o(1)}$ and $T/B\to\infty$. Let $D$ consist of all locally admissible pairs in their Cartesian product. Then $N=|D|\gg T^2/B^2$ by the box bound.
+
+For a consecutive index interval of length $T$ located within the original bands, the polynomial-shift moment proof actually gives $O_r(T+(\log(2m))^r)=O_r(T)$: the divisibility count is $O(T/T(d)+1)$, and the cutoff for prime divisors is still $m^2$ because sizes remain $\exp(O(m))$. The sum of the weights of **all** common-index collisions, before requiring primality, is therefore $O(T^3)$ by the first-moment version. The count after requiring two primes and summing inputs is $O(HMT^3/(\varphi(M)^2m^2))$. The edge first moment is $\gg HN/(\varphi(M)m)\gg HT^2/(\varphi(M)mB^2)$. Thus, by choosing $c_\epsilon$ small, at most an $\epsilon$-fraction of all represented incidences have another represented edge with the same ordinary or squared index. This time isolation is relative to the entire pair of intervals. A represented edge automatically has the requisite local parity and reduced residual since its prime is $\asymp X$ while $q\le m^A$.
+
+The argument for arbitrary edge pairs now fixes three indices in intervals of length $T$ and uses $N^2\gg T^4/B^4$. It yields mean singular weight $O(\log(2B)+B^4\log(2m)/T)=O(\log(2B))$. Since $MN/(\varphi(M)m)\to\infty$, the off-diagonal bound dominates the single-edge second-moment term. At least $\gg H/(M\log(2B))$ inputs consequently have $\gg MN/(\varphi(M)m)$ isolated witnesses each. A lower bound for this latter scale is $\gg_\epsilon(\varphi(M)/M)m/B^6$. If $k$ is bounded, the two intervals have length comparable to $m$, so their power-band widths are bounded below independently of $X$, and the conclusion gives optimal-order isolated matches on a positive fraction of the class.
+
 ## Consequence for almost all polynomial-sized moduli
 
 Apply the same argument on the common good-modulus set of [the progression proof](GROWING-MODULUS-MATCHING.md). In $Q<q\le2Q$, $Q\le X^\rho$, put $Y=\log m$, $K=\lceil(\log\log Y)^2\rceil$ and $B'=6\cdot3^K$. Before imposing large prime factors, select exactly one locally admissible pair per $B'\times B'$ box for the at most $K$ small odd prime divisors. The previously established large-prime loss is $o(m^2/(B')^2)$ even counting **all** pairs, so removing spoiled pairs retains a constant fraction of the selected pairs, with maximum degree $O(m/B')$. The prime supply for all translated intervals and reduced classes holds simultaneously off the same minorant exceptional set.
