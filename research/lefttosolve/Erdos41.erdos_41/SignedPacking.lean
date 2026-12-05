@@ -310,4 +310,34 @@ theorem signed_triples_from_integer_bins {A : Set ℕ} (hA : NtupleCondition A 3
 
 #print axioms signed_triples_from_integer_bins
 
+
+/-- The ordinary integer signed sum of two equal middle-digit classes and one
+anchor can land only in the anchor's class or its immediate neighbors.
+This is the exact decomposition before reducing the middle digit modulo r;
+negative low remainders are included. -/
+theorem middle_digit_signed_carry (q r h₁ h₂ h₃ s t v₁ v₂ v₃ : ℤ)
+    (hq : 0 < q) (hv₁ : 0 ≤ v₁ ∧ v₁ < q)
+    (hv₂ : 0 ≤ v₂ ∧ v₂ < q) (hv₃ : 0 ≤ v₃ ∧ v₃ < q) :
+    ∃ e v : ℤ, -1 ≤ e ∧ e ≤ 1 ∧ 0 ≤ v ∧ v < q ∧
+      (q * (r * h₁ + s) + v₁) + (q * (r * h₂ + t) + v₂) -
+        (q * (r * h₃ + t) + v₃) =
+      q * (r * (h₁ + h₂ - h₃) + s + e) + v := by
+  have hc : ∃ e v : ℤ, -1 ≤ e ∧ e ≤ 1 ∧ 0 ≤ v ∧ v < q ∧
+      v₁ + v₂ - v₃ = q * e + v := by
+    by_cases hn : v₁ + v₂ - v₃ < 0
+    · refine ⟨-1, v₁ + v₂ - v₃ + q, by omega, by omega, by omega, by omega, ?_⟩
+      ring
+    · by_cases hp : v₁ + v₂ - v₃ < q
+      · refine ⟨0, v₁ + v₂ - v₃, by omega, by omega, by omega, hp, ?_⟩
+        ring
+      · refine ⟨1, v₁ + v₂ - v₃ - q, by omega, by omega, by omega, by omega, ?_⟩
+        ring
+  obtain ⟨e, v, he₁, he₂, hv₀, hvq, heq⟩ := hc
+  refine ⟨e, v, he₁, he₂, hv₀, hvq, ?_⟩
+  calc
+    _ = q * (r * (h₁ + h₂ - h₃) + s) + (v₁ + v₂ - v₃) := by ring
+    _ = _ := by rw [heq]; ring
+
+#print axioms middle_digit_signed_carry
+
 end Erdos41
