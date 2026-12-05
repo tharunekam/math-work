@@ -1,0 +1,8 @@
+Eight learned pivot choices per original residual
+===============================================
+
+On 15 pinned p=118 original residuals the unchanged learned-pair search has 6,851 terminal branches. A weighted score over every candidate gives 7,740. Restricting that score to candidates on the shortest positive row gives 6,671. Choosing the best of those three policies once for each entire case gives 6,213. Choosing separately after the first three binary decisions gives 6,060. Thirteen cases improve and two tie the original search. The independent replay checks every output counter and every chosen policy. The all-zero schedule recovers the original counter vector for all 15 cases.
+
+Potentially red branch points and both color arms retain the geometric rules from the original solver. These results measure native search and carry no additional claim about kernel coverage. The method fits in eight ternary digits per root, with all 120 digits across the 15 roots packed into 24 bytes as a single big-endian base-three number. Concatenated order is the case order in subtree-pilot.json. Integer hexadecimal 0019bc890dcbf14287ce40603a6897e575e30627b56f3b47. The published replay checks the length and alphabet of a supplied schedule before reading a branch index. Four malformed schedules were independently rejected and the 1146 schedule was rechecked with this guarded executable.
+
+The concurrent corpus replay has 595 of 924 exact original inputs and 800418 terminal branches in this checkpoint. The source board inputs for the pilot and corpus comparison share SHA-256 ac4f24ee8ed25d66c91ce37b456a31202a86d7f29f543e7ea1221481672e68ff.
