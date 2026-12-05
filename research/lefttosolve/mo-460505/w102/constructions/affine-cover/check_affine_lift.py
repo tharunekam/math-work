@@ -93,6 +93,29 @@ def order_nine():
                 triangle_size=9, tangent_lines_per_image=54, pencil_bound=21)
 
 
+def projective_order_three():
+    # Unique homogeneous representatives with first nonzero coordinate 1.
+    proj = [p for p in points(3) if next((a for a in p if a), None) == 1]
+    lines = [frozenset(i for i, x in enumerate(proj)
+                       if sum(a*b for a, b in zip(x, normal)) % 3 == 0)
+             for normal in proj]
+    assert len(proj) == len(lines) == 13 and all(len(line) == 4 for line in lines)
+    pencils = [[j for j, line in enumerate(lines) if i in line] for i in range(13)]
+    equal_sums = 0
+    for weights in product((1, 3), repeat=13):
+        sizes = [sum(weights[i] for i in line) for line in lines]
+        total = sum(weights)
+        for i, pencil in enumerate(pencils):
+            assert sum(sizes[j] for j in pencil) == total + 3*weights[i]
+        if len(set(sizes)) == 1:
+            assert len(set(weights)) == 1
+            equal_sums += 1
+    assert equal_sums == 2
+    return dict(points=13, lines=13, line_size=4, weightings=2**13,
+                constant_strip_sum_weightings=equal_sums)
+
+
 if __name__ == "__main__":
     print(json.dumps({"AG(3,3) to AG(2,3)": order_three(),
-                      "AG(5,3) to AG(2,9)": order_nine()}, indent=2, sort_keys=True))
+                      "AG(5,3) to AG(2,9)": order_nine(),
+                      "PG(2,3) weights": projective_order_three()}, indent=2, sort_keys=True))
