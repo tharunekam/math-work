@@ -1,0 +1,63 @@
+name: Public priority read for mo-341865
+on:
+  push:
+    branches: [research/priority/mo-341865]
+    paths: [.github/workflows/public-priority-mo341865.yml]
+permissions: {}
+jobs:
+  public-read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check priority for the rational matrix diameter problem
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import hashlib
+          import json
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          base = 'https://www.lefttosolve.com'
+          problem = 'mo-341865'
+          path = 'proofs/mo-341865.lean'
+          requests = [
+              ('all_author_earliest', '/api/queue', {'view':'earliest', 'paths':path}),
+              ('public_author_pending', '/api/pending', {'view':'earliest','paths':path,'by':'tharunekam'}),
+
+              ('current_public_board', '/api/desk/board', {'problem':problem}),
+          ]
+          def visible(v):
+              if isinstance(v, dict):
+                  return {k:visible(a) for k,a in v.items() if
+                          not any(x in k.lower() for x in ('lease','token','secret','credential','password','cookie'))}
+              if isinstance(v,list):
+                  return [visible(a) for a in v]
+              return v
+
+          for name, route, query in requests:
+              url = base + route + '?' + urllib.parse.urlencode(query)
+              req = urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
+              stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as res:
+                      if urllib.parse.urlsplit(res.geturl()).hostname not in ('www.lefttosolve.com','lefttosolve.com'):
+                          raise ValueError('unexpected redirect destination')
+                      body = res.read(1000001)
+                      if len(body)>1000000:
+                          raise ValueError('public response exceeds one megabyte')
+                      obj = json.loads(body)
+                      raw = json.dumps(visible(obj),ensure_ascii=True,separators=(',',':'))
+                      print(json.dumps({'kind':name,'time':stamp,'status':res.status,
+                                        'length':len(body),'sha256':hashlib.sha256(body).hexdigest(),
+                                        'reported_content_length':len(raw)}))
+                      if len(raw)<=85000:
+                          for at in range(0,len(raw),3800):
+                              print(name+'.part.'+str(at)+' '+raw[at:at+3800])
+                      else:
+                          print(name+' public response exceeded display limit; no negative result inferred')
+              except (OSError, ValueError, urllib.error.HTTPError) as ex:
+                  print(json.dumps({'kind':name,'time':stamp,'error':type(ex).__name__,'detail':str(ex)[:200]}))
+          PY
