@@ -57,7 +57,8 @@ theorem mobile_family {n : ℕ} (K : Finset (Finset (Fin n))) (x : Finset (Fin n
     intro y hy
     obtain ⟨i, _, hYi⟩ := mem_biUnion.mp hy
     exact (mem_filter.mp hYi).1
-  refine ⟨hit, bigT, S, sub, by omega, ?_⟩
+  have countS : 2 * n ≤ S.card + T.card := by rw [sizeS]; exact many
+  refine ⟨hit, bigT, S, sub, countS, ?_⟩
   intro y hy
   obtain ⟨i, hi, hYi⟩ := mem_biUnion.mp hy
   obtain ⟨hYT, hci⟩ := mem_filter.mp hYi
