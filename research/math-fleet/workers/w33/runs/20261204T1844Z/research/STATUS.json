@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T23:38:45.905316+00:00",
+  "recorded_at_utc": "2026-12-05T01:47:38Z",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
-  "run_id": "w33-20261204t1844z-erdos86",
+  "run_id": "w33-20261205t0147z-erdos86",
   "status": "IN_PROGRESS",
   "root_proved": false,
   "official_checked": false,
@@ -326,6 +326,11 @@
       "kind": "global_compression_obstruction",
       "result": "All exact Q3 maxima fail coordinate compression on every axis. For a sequence approaching the limiting global density λ, the proportion of bad axes has liminf at least λ²/[2(1−λ)]≥1/4. Ordinary comparison in every exact maximizer: writing U=A∪B,K=A∩B for its two facets, e(U)−e(F)≥α(F∩K)−α(K) for every square-free transverse comparator F.",
       "verification": "Double-counted upward pairs and relative layers. This is an ordinary manuscript; the separately mechanized subcube inequality is documented in run21. No root claim."
+    },
+    {
+      "kind": "exact_simultaneous_fiber_repair",
+      "result": "For any family of replacement internal fiber graphs, the exact crossing-only repair loss is the sum of maximum matching numbers of the mixed-square conflict graphs on retained crossing sites. Global maximality yields the simultaneous gain bound, exact hybrid internal/crossing deletion cost and a sharper single-fiber deficit bound using the union of forbidden internal edges.",
+      "verification": "Ordinary proof by the three face types and bipartite cover/matching equality. Exact Q3 replay: 702284 original/competitor cases, 10102 distinct crossing cases independently compared with brute-force whole-boundary deletion; 1936 global comparisons. Separate reviewer not yet obtained. Pinned BoundaryRepair.lean candidate not yet checked; multi-fiber matching theorem remains ordinary mathematics."
     }
   ],
   "verifier": {
@@ -333,7 +338,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run21 archive: exploratory_compile_passed",
+    "status": "BoundaryRepair.lean candidate queued on push; no new Lean receipt yet",
     "official_checked": false,
     "attempts": [
       {
@@ -630,13 +635,14 @@
       }
     ],
     "active_run": null,
-    "pending_request_sha256": null
+    "pending_request_sha256": "f0d8a67d6040ef304058228e2298f2f1f084eb9ccddd137eefa3346242db350b"
   },
-  "remaining": "Canonical defect D is verified. A bound D₊=o(n²2ⁿ) along some true global maximizers would suffice; no such bound, or other proof excluding fixed positive mean surplus, is known here. See research/geodesics/ROOT_GAP_AND_VERIFIED_INPUTS.md.",
+  "remaining": "Find a profitable simultaneous-fiber or other genuine global exchange excluding quadratic D_+, or prove the mean degree upper bound. Root remains unproved.",
   "coordination": {
-    "operations_lease_last_write": "c07126e5703e57c3ec7190252708651266db5e41",
+    "operations_lease_last_write": "7e4bb37d014baba6f687a278ea6ce58e609e2821",
     "site_exact_registration": true,
-    "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active."
+    "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active.",
+    "successor_generation": 2
   },
   "prior_fleet_audit": "research/prior-fleet-audit-20261204T2050Z.json",
   "supporting_search": {
@@ -656,5 +662,6 @@
     "tools_and_catalog_blob_identical_to_checker_pin": true,
     "inspected_open_pr_heads": 18,
     "inspected_heads_touching_exact_root": 0
-  }
+  },
+  "previous_run_id": "w33-20261204t1844z-erdos86"
 }
