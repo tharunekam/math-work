@@ -2,7 +2,7 @@
 
 Let C₄ be the infimum, over all Rule 30 initial rows and fixed strips of four adjacent columns, of the lower asymptotic white fraction. The [previous strip bounds](https://github.com/lhallee/rule30-open/blob/main/Rule30Open/Foundations/StripWhiteDensity.md) gave C₄ in [11/28,2/5], with the universal lower endpoint computational at the time. The file `four-column/FourStrip.lean` now proves the lower bound in pinned Lean, with the finite estimate 11N≤7W₄(N)+15.
 
-The construction below gives an upper bound for the **upper** asymptotic fraction of a genuine whole-line orbit, for every specified initial nonnegative half-line. For the 20-cell strategy, 26W₄(N)≤41N+177 simultaneously for all N. Thus 11/28≤C₄≤41/104, a gap of 1/728. The prescribed half-line may coincide with the nonnegative half of the prize seed; the constructed negative half may differ, and Problem 2 remains open.
+The construction below gives an upper bound for the **upper** asymptotic fraction of a genuine whole-line orbit, for every specified initial nonnegative half-line. For the 22-cell strategy, 33W₄(N)≤52N+225 simultaneously for all N. Thus 11/28≤C₄≤13/33, a gap of 1/924. The prescribed half-line may coincide with the nonnegative half of the prize seed; the constructed negative half may differ, and Problem 2 remains open.
 
 ## Finite game and potential
 
@@ -15,7 +15,7 @@ Starting with P=0, replace each entry by the maximum of its previous value and
 
     q·w(s)−p + max over r of (min over l of P(S(s,l,r))).
 
-Each recorded table stabilized after finitely many integer updates. Its validity only requires checking the displayed inequality. The independent replay in `control/controlled_upper.mjs` reconstructs every successor cellwise and checks each state and both right inputs. The 20-cell table has 1,048,576 states and 2,097,152 such checks. The normalized table digest and iterations are in `receipts/ControlledUpper.cellwise.json`.
+Each recorded table stabilized after finitely many integer updates. Its validity only requires checking the displayed inequality. The independent replay in `control/controlled_upper.mjs` reconstructs every successor cellwise and checks each state and both right inputs. The 22-cell table has 4,194,304 states and 8,388,608 such checks. The normalized table digest and iterations are in `receipts/ControlledUpper.cellwise.json`.
 
 | Target columns | K | q | p | max P | Asymptotic white fraction |
 |---|---:|---:|---:|---:|---:|
@@ -23,6 +23,7 @@ Each recorded table stabilized after finitely many integer updates. Its validity
 | Four | 10 | 12 | 19 | 79 | 19/48 |
 | Four | 16 | 19 | 30 | 129 | 15/38 |
 | Four | 20 | 26 | 41 | 177 | 41/104 |
+| Four | 22 | 33 | 52 | 225 | 13/33 |
 
 ## Realizing the control in an honest lattice orbit
 
