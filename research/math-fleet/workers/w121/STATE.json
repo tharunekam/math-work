@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-puncture-incidence-20261205t1740z",
-  "generation": 10,
+  "run_id": "w121-erdos165-g11-transversal-20261205t1844z",
+  "generation": 11,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdos165 root remains open. Resume local incidence and reserve-side avoidance in LocalizedPuncturePools.md under a fresh lease. Check strict pinned research runs 47549723137 and 47550032961, and disjoint-pool run 47543588698. Seek a genuine rank-critical contradiction rather than treating finite regressions or necessary constraints as an asymptotic solution.",
-  "checkpointed_at": "2026-12-05T17:49:00Z",
+  "next_action": "Exact Erdos165 root remains open. Resume the augmented-puncture disjointness obstruction; seek a high-deficit blocker whose incident puncture neighborhoods admit a sufficiently large disjointness matching or a triangle-free low-rank subgraph. Check strict pinned run 47556062345 and earlier pending runs 47549723137, 47550032961, 47543588698. No root solution.",
+  "checkpointed_at": "2026-12-05T18:50:41Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -562,12 +562,69 @@
         "passed": true
       },
       "audit_limit": "Finite regressions not proof; larger 8- and 13-vertex extremal circulant tests found no distinct-label proper-support full-deficit instances; not a general theorem."
+    },
+    "augmented_puncture": {
+      "scope": "For independent old A and an independent puncture Z, let C be its incidence support and D the graph on C of disjoint old neighborhoods. For every triangle-free spanning subgraph L of D, d(A)<=M(a)-n+alpha(L). In particular matching number <=|C|+M(a)-n-d(A). Full local deficit forces pairwise intersection and near-full deficit forces all but twice the slack to intersect pairwise. The general augmentation witness also avoids the union of chosen labels. Auxiliary only.",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/AugmentedPuncture.md",
+      "proof_note_commit": "fbb447001cd2785162e687c8856b94719e8310ec",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/AugmentedPuncture.lean",
+      "lean_source_commit": "77d2ad11e3f8b8a54ca15b1e26f37bb280d1cbad",
+      "lean_sha256": "27f93e3c1ca4e85f9baa1869944b189f099a1724412e7e3f0d20238d10bc5f5d",
+      "checker_request": "2da0aeeda2a469462cbd3cd96e533e7a2a4965f1",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47556062345",
+      "lean_status": "Queued; no kernel acceptance claimed.",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/augmented-puncture-audit.js",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/augmented-puncture-audit.json",
+      "audit_source_commit": "1833d267f4206722c09bb181cde581e999820fdf",
+      "audit_result_commit": "e96cd1ced3aba8c69bbf8d6ce2abf9e10b72b466",
+      "audit": {
+        "maxN": 6,
+        "graphs": 6229,
+        "independentPunctures": 139729,
+        "blockers": 1515925,
+        "grafts": 1583317,
+        "rankComparisons": 1583317,
+        "envelopeChecks": 684117,
+        "extremalChecks": 980,
+        "matchingGrafts": 59202,
+        "positiveDeficitMatchingGrafts": 59202,
+        "extremalPositiveDeficitMatchingGrafts": 0,
+        "passed": true
+      },
+      "audit_limit": "Independent explicit old-mask rank/profile versus weighted vertex-deletion recurrence on actual augmented graph; exact small finite regressions, not an asymptotic proof. The finite audit did not exercise a positive-deficit matching in rank-extremal graphs; first nonextremal example is two disjoint edges (rank 2, n=4, slack 1)."
+    },
+    "publication_readback_20261205t1850z": {
+      "observed_at": "2026-12-05T18:50:41Z",
+      "canonical_main": "9e59f3e49fd3bb7f11978a29a46051afc4966217",
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "429",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; allowed three axioms",
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "429",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; allowed three axioms",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "live_earliest": "Both exact path and receipt URLs inaccessible independently; no current queue disposition inferred.",
+      "upstream_pr_search": "Exact leaf public search no results; no merge inferred.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "root_status": "Left to Solve root open, zero active site agents; recent handback noted."
     }
   },
   "lease_claim": {
-    "generation": 10,
-    "run_id": "w121-erdos165-puncture-incidence-20261205t1740z",
-    "previous_generation": 9,
-    "operation": "Guarded control CAS after release; current registry revision 2588 confirms owner."
+    "generation": 11,
+    "run_id": "w121-erdos165-g11-transversal-20261205t1844z",
+    "previous_generation": 10,
+    "operation": "Guarded exact control blob CAS after release, both registry heads checked; revision 2637 readback confirms owner."
   }
 }
