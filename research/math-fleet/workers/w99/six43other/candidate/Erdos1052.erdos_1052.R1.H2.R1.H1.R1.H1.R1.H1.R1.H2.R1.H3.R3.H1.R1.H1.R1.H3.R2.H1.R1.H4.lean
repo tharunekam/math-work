@@ -9,6 +9,8 @@ bdf744946c13d14286c669c21d63d893bddc930e. @jaredsaintaubin introduced the ten-pr
 cancellation using earlier work of @sobrien032. The immediate parent and the four-way split at
 43 are @mkahugu's. The present price vector, rational fee certificate, forced alternatives,
 four squarefree residuals and numerical traversals are by @tharunekam.
+A successor with repeated reserves closes by Feasible.distinct. Identical
+closed states across these four traversals reuse their earlier proofs.
 -/
 /-!
 For the 43-present case of epowell40's #67803, a finite multiplicative price bound
@@ -3575,7 +3577,7 @@ end BudgetWalk.Market.Rebate
 namespace BudgetWalk.Literal
 open Ambient Market
 def cache (cs : List Key) (N t : ℕ) (O : List ℕ) : Bool :=
-  cs.any (fun c => c.N == N && c.t == t && c.O == O)
+  if O.Nodup then cs.any (fun c => c.N == N && c.t == t && c.O == O) else true
 def Closed (cs : List Key) := ∀ k ∈ cs, Dead k.N k.t k.O
 theorem nilClosed : Closed [] := by simp [Closed]
 theorem pushClosed {k : Key} {ks : List Key} (hk : Dead k.N k.t k.O) (hs : Closed ks) : Closed (k::ks) := by
@@ -3586,10 +3588,15 @@ theorem pushClosed {k : Key} {ks : List Key} (hk : Dead k.N k.t k.O) (hs : Close
 theorem cacheClosed (cs : List Key) (c : Closed cs) (N t : ℕ) (O : List ℕ) :
     cache cs N t O = true → Dead N t O := by
   intro yes
-  obtain ⟨k,mem,eq⟩ := List.any_eq_true.mp yes
-  simp only [Bool.and_eq_true,beq_iff_eq] at eq
-  obtain ⟨⟨rfl,rfl⟩,rfl⟩ := eq
-  exact c _ mem
+  by_cases hd : O.Nodup
+  · have hit : cs.any (fun k => k.N == N && k.t == t && k.O == O) = true := by
+      simpa only [cache, if_pos hd] using yes
+    obtain ⟨k,mem,eq⟩ := List.any_eq_true.mp hit
+    simp only [Bool.and_eq_true,beq_iff_eq] at eq
+    obtain ⟨⟨rfl,rfl⟩,rfl⟩ := eq
+    exact c _ mem
+  · intro R f
+    exact hd f.distinct
 def proposeParts (k : Key) (cs : List Key) := Market.Rebate.certificate pool (cache cs) 240 k.N k.t k.O
 theorem stitch (k : Key) (cs : List Key) (p : Market.Rebate.Parts) (c : Closed cs)
     (h : Market.Rebate.Checked pool (cache cs) p := by
@@ -4348,21 +4355,9 @@ set_option maxHeartbeats 150000000 in
 theorem passed92 : Market.Rebate.Checked pool (cache cl92) part92 := verifyParts _ _
 theorem done92 : Dead ck92.N ck92.t ck92.O := stitch ck92 cl92 part92 nilClosed passed92
 def ck93 : Key := ⟨1048448,108,[1048447, 131071, 8221, 191, 13, 3967, 18541, 524287]⟩
-def cl93 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part93 : Market.Rebate.Parts := eval% proposeParts ck93 cl93
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed93 : Market.Rebate.Checked pool (cache cl93) part93 := verifyParts _ _
-theorem done93 : Dead ck93.N ck93.t ck93.O := stitch ck93 cl93 part93 nilClosed passed93
+theorem done93 : Dead ck93.N ck93.t ck93.O := done77
 def ck94 : Key := ⟨18542,65,[18541, 8191, 3967, 13, 191, 8221]⟩
-def cl94 : List Key := [ck93]
-set_option maxRecDepth 131072 in
-noncomputable def part94 : Market.Rebate.Parts := eval% proposeParts ck94 cl94
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed94 : Market.Rebate.Checked pool (cache cl94) part94 := verifyParts _ _
-theorem done94 : Dead ck94.N ck94.t ck94.O := stitch ck94 cl94 part94 (pushClosed done93 nilClosed) passed94
+theorem done94 : Dead ck94.N ck94.t ck94.O := done78
 def ck95 : Key := ⟨8222,64,[8221, 191, 73, 13, 127, 3967, 8191]⟩
 def cl95 : List Key := [ck94]
 set_option maxRecDepth 131072 in
@@ -4404,21 +4399,9 @@ set_option maxHeartbeats 150000000 in
 theorem passed99 : Market.Rebate.Checked pool (cache cl99) part99 := verifyParts _ _
 theorem done99 : Dead ck99.N ck99.t ck99.O := stitch ck99 cl99 part99 nilClosed passed99
 def ck100 : Key := ⟨149504,93,[149503, 16447, 1663, 127, 31, 191, 8191, 131071]⟩
-def cl100 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part100 : Market.Rebate.Parts := eval% proposeParts ck100 cl100
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed100 : Market.Rebate.Checked pool (cache cl100) part100 := verifyParts _ _
-theorem done100 : Dead ck100.N ck100.t ck100.O := stitch ck100 cl100 part100 nilClosed passed100
+theorem done100 : Dead ck100.N ck100.t ck100.O := done84
 def ck101 : Key := ⟨74168,68,[74167, 8191, 191, 31, 1663, 16447]⟩
-def cl101 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part101 : Market.Rebate.Parts := eval% proposeParts ck101 cl101
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed101 : Market.Rebate.Checked pool (cache cl101) part101 := verifyParts _ _
-theorem done101 : Dead ck101.N ck101.t ck101.O := stitch ck101 cl101 part101 nilClosed passed101
+theorem done101 : Dead ck101.N ck101.t ck101.O := done85
 def ck102 : Key := ⟨63488,76,[63487, 8191, 191, 73, 127, 1663, 16447]⟩
 def cl102 : List Key := []
 set_option maxRecDepth 131072 in
@@ -4476,85 +4459,25 @@ set_option maxHeartbeats 150000000 in
 theorem passed108 : Market.Rebate.Checked pool (cache cl108) part108 := verifyParts _ _
 theorem done108 : Dead ck108.N ck108.t ck108.O := stitch ck108 cl108 part108 (pushClosed done92 (pushClosed done107 nilClosed)) passed108
 def ck109 : Key := ⟨7928,63,[7927, 4111, 1663, 127, 73, 6121]⟩
-def cl109 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part109 : Market.Rebate.Parts := eval% proposeParts ck109 cl109
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed109 : Market.Rebate.Checked pool (cache cl109) part109 := verifyParts _ _
-theorem done109 : Dead ck109.N ck109.t ck109.O := stitch ck109 cl109 part109 nilClosed passed109
+theorem done109 : Dead ck109.N ck109.t ck109.O := done92
 def ck110 : Key := ⟨9932,73,[9931, 7933, 6121, 127, 6277, 8191]⟩
-def cl110 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part110 : Market.Rebate.Parts := eval% proposeParts ck110 cl110
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed110 : Market.Rebate.Checked pool (cache cl110) part110 := verifyParts _ _
-theorem done110 : Dead ck110.N ck110.t ck110.O := stitch ck110 cl110 part110 nilClosed passed110
+theorem done110 : Dead ck110.N ck110.t ck110.O := done1
 def ck111 : Key := ⟨63464,84,[63463, 12241, 8191, 127, 73, 5503, 19861]⟩
-def cl111 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part111 : Market.Rebate.Parts := eval% proposeParts ck111 cl111
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed111 : Market.Rebate.Checked pool (cache cl111) part111 := verifyParts _ _
-theorem done111 : Dead ck111.N ck111.t ck111.O := stitch ck111 cl111 part111 nilClosed passed111
+theorem done111 : Dead ck111.N ck111.t ck111.O := done2
 def ck112 : Key := ⟨19862,81,[19861, 7933, 5503, 73, 127, 8191, 12241]⟩
-def cl112 : List Key := [ck111]
-set_option maxRecDepth 131072 in
-noncomputable def part112 : Market.Rebate.Parts := eval% proposeParts ck112 cl112
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed112 : Market.Rebate.Checked pool (cache cl112) part112 := verifyParts _ _
-theorem done112 : Dead ck112.N ck112.t ck112.O := stitch ck112 cl112 part112 (pushClosed done111 nilClosed) passed112
+theorem done112 : Dead ck112.N ck112.t ck112.O := done3
 def ck113 : Key := ⟨391712,103,[391711, 16381, 9931, 7933, 5503, 73, 127, 131071]⟩
-def cl113 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part113 : Market.Rebate.Parts := eval% proposeParts ck113 cl113
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed113 : Market.Rebate.Checked pool (cache cl113) part113 := verifyParts _ _
-theorem done113 : Dead ck113.N ck113.t ck113.O := stitch ck113 cl113 part113 nilClosed passed113
+theorem done113 : Dead ck113.N ck113.t ck113.O := done4
 def ck114 : Key := ⟨97928,84,[97927, 127, 73, 5503, 7933, 9931, 16381]⟩
-def cl114 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part114 : Market.Rebate.Parts := eval% proposeParts ck114 cl114
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed114 : Market.Rebate.Checked pool (cache cl114) part114 := verifyParts _ _
-theorem done114 : Dead ck114.N ck114.t ck114.O := stitch ck114 cl114 part114 nilClosed passed114
+theorem done114 : Dead ck114.N ck114.t ck114.O := done5
 def ck115 : Key := ⟨16382,81,[16381, 9931, 7933, 5503, 73, 127, 12241]⟩
-def cl115 : List Key := [ck113,ck114]
-set_option maxRecDepth 131072 in
-noncomputable def part115 : Market.Rebate.Parts := eval% proposeParts ck115 cl115
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed115 : Market.Rebate.Checked pool (cache cl115) part115 := verifyParts _ _
-theorem done115 : Dead ck115.N ck115.t ck115.O := stitch ck115 cl115 part115 (pushClosed done113 (pushClosed done114 nilClosed)) passed115
+theorem done115 : Dead ck115.N ck115.t ck115.O := done6
 def ck116 : Key := ⟨9344,84,[9343, 7933, 5503, 191, 13, 127, 6121, 8191]⟩
-def cl116 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part116 : Market.Rebate.Parts := eval% proposeParts ck116 cl116
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed116 : Market.Rebate.Checked pool (cache cl116) part116 := verifyParts _ _
-theorem done116 : Dead ck116.N ck116.t ck116.O := stitch ck116 cl116 part116 nilClosed passed116
+theorem done116 : Dead ck116.N ck116.t ck116.O := done7
 def ck117 : Key := ⟨60728,84,[60727, 8191, 5503, 191, 127, 7933, 12241]⟩
-def cl117 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part117 : Market.Rebate.Parts := eval% proposeParts ck117 cl117
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed117 : Market.Rebate.Checked pool (cache cl117) part117 := verifyParts _ _
-theorem done117 : Dead ck117.N ck117.t ck117.O := stitch ck117 cl117 part117 nilClosed passed117
+theorem done117 : Dead ck117.N ck117.t ck117.O := done8
 def ck118 : Key := ⟨7592,66,[7591, 5503, 191, 127, 3967, 6121]⟩
-def cl118 : List Key := [ck117]
-set_option maxRecDepth 131072 in
-noncomputable def part118 : Market.Rebate.Parts := eval% proposeParts ck118 cl118
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed118 : Market.Rebate.Checked pool (cache cl118) part118 := verifyParts _ _
-theorem done118 : Dead ck118.N ck118.t ck118.O := stitch ck118 cl118 part118 (pushClosed done117 nilClosed) passed118
+theorem done118 : Dead ck118.N ck118.t ck118.O := done9
 def ck119 : Key := ⟨5504,62,[5503, 3061, 191, 73, 13, 127, 3967]⟩
 def cl119 : List Key := [ck112,ck115,ck116,ck118]
 set_option maxRecDepth 131072 in
@@ -4564,37 +4487,13 @@ set_option maxHeartbeats 150000000 in
 theorem passed119 : Market.Rebate.Checked pool (cache cl119) part119 := verifyParts _ _
 theorem done119 : Dead ck119.N ck119.t ck119.O := stitch ck119 cl119 part119 (pushClosed done112 (pushClosed done115 (pushClosed done116 (pushClosed done118 nilClosed)))) passed119
 def ck120 : Key := ⟨97928,85,[97927, 9343, 43, 191, 3967, 8191, 52813]⟩
-def cl120 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part120 : Market.Rebate.Parts := eval% proposeParts ck120 cl120
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed120 : Market.Rebate.Checked pool (cache cl120) part120 := verifyParts _ _
-theorem done120 : Dead ck120.N ck120.t ck120.O := stitch ck120 cl120 part120 nilClosed passed120
+theorem done120 : Dead ck120.N ck120.t ck120.O := done11
 def ck121 : Key := ⟨24482,79,[24481, 9343, 3301, 43, 191, 3967, 8191]⟩
-def cl121 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part121 : Market.Rebate.Parts := eval% proposeParts ck121 cl121
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed121 : Market.Rebate.Checked pool (cache cl121) part121 := verifyParts _ _
-theorem done121 : Dead ck121.N ck121.t ck121.O := stitch ck121 cl121 part121 nilClosed passed121
+theorem done121 : Dead ck121.N ck121.t ck121.O := done12
 def ck122 : Key := ⟨16382,79,[16381, 9343, 3301, 43, 191, 3967, 12241]⟩
-def cl122 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part122 : Market.Rebate.Parts := eval% proposeParts ck122 cl122
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed122 : Market.Rebate.Checked pool (cache cl122) part122 := verifyParts _ _
-theorem done122 : Dead ck122.N ck122.t ck122.O := stitch ck122 cl122 part122 nilClosed passed122
+theorem done122 : Dead ck122.N ck122.t ck122.O := done13
 def ck123 : Key := ⟨12242,78,[12241, 8191, 3967, 191, 43, 3301, 9343]⟩
-def cl123 : List Key := [ck120,ck121,ck122]
-set_option maxRecDepth 131072 in
-noncomputable def part123 : Market.Rebate.Parts := eval% proposeParts ck123 cl123
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed123 : Market.Rebate.Checked pool (cache cl123) part123 := verifyParts _ _
-theorem done123 : Dead ck123.N ck123.t ck123.O := stitch ck123 cl123 part123 (pushClosed done120 (pushClosed done121 (pushClosed done122 nilClosed))) passed123
+theorem done123 : Dead ck123.N ck123.t ck123.O := done14
 def ck124 : Key := ⟨262112,97,[262111, 26407, 43, 73, 191, 7933, 12241, 131071]⟩
 def cl124 : List Key := []
 set_option maxRecDepth 131072 in
@@ -4604,13 +4503,7 @@ set_option maxHeartbeats 150000000 in
 theorem passed124 : Market.Rebate.Checked pool (cache cl124) part124 := verifyParts _ _
 theorem done124 : Dead ck124.N ck124.t ck124.O := stitch ck124 cl124 part124 nilClosed passed124
 def ck125 : Key := ⟨223088,96,[223087, 26407, 8191, 43, 7933, 12241, 131071]⟩
-def cl125 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part125 : Market.Rebate.Parts := eval% proposeParts ck125 cl125
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed125 : Market.Rebate.Checked pool (cache cl125) part125 := verifyParts _ _
-theorem done125 : Dead ck125.N ck125.t ck125.O := stitch ck125 cl125 part125 nilClosed passed125
+theorem done125 : Dead ck125.N ck125.t ck125.O := done16
 def ck126 : Key := ⟨131072,92,[131071, 12241, 7933, 191, 73, 43, 8191, 26407]⟩
 def cl126 : List Key := [ck124,ck125]
 set_option maxRecDepth 131072 in
@@ -4628,13 +4521,7 @@ set_option maxHeartbeats 150000000 in
 theorem passed127 : Market.Rebate.Checked pool (cache cl127) part127 := verifyParts _ _
 theorem done127 : Dead ck127.N ck127.t ck127.O := stitch ck127 cl127 part127 (pushClosed done126 nilClosed) passed127
 def ck128 : Key := ⟨6278,58,[6277, 3967, 191, 3301, 6121]⟩
-def cl128 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part128 : Market.Rebate.Parts := eval% proposeParts ck128 cl128
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed128 : Market.Rebate.Checked pool (cache cl128) part128 := verifyParts _ _
-theorem done128 : Dead ck128.N ck128.t ck128.O := stitch ck128 cl128 part128 nilClosed passed128
+theorem done128 : Dead ck128.N ck128.t ck128.O := done19
 def ck129 : Key := ⟨5504,63,[5503, 3301, 73, 191, 3061, 3967]⟩
 def cl129 : List Key := []
 set_option maxRecDepth 131072 in
@@ -4652,77 +4539,23 @@ set_option maxHeartbeats 150000000 in
 theorem passed130 : Market.Rebate.Checked pool (cache cl130) part130 := verifyParts _ _
 theorem done130 : Dead ck130.N ck130.t ck130.O := stitch ck130 cl130 part130 (pushClosed done123 (pushClosed done127 (pushClosed done128 (pushClosed done129 nilClosed)))) passed130
 def ck131 : Key := ⟨9344,89,[9343, 7933, 1531, 127, 191, 1663, 5503, 8191]⟩
-def cl131 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part131 : Market.Rebate.Parts := eval% proposeParts ck131 cl131
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed131 : Market.Rebate.Checked pool (cache cl131) part131 := verifyParts _ _
-theorem done131 : Dead ck131.N ck131.t ck131.O := stitch ck131 cl131 part131 nilClosed passed131
+theorem done131 : Dead ck131.N ck131.t ck131.O := done22
 def ck132 : Key := ⟨131072,92,[131071, 12241, 1663, 191, 31, 127, 16381, 50221]⟩
-def cl132 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part132 : Market.Rebate.Parts := eval% proposeParts ck132 cl132
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed132 : Market.Rebate.Checked pool (cache cl132) part132 := verifyParts _ _
-theorem done132 : Dead ck132.N ck132.t ck132.O := stitch ck132 cl132 part132 nilClosed passed132
+theorem done132 : Dead ck132.N ck132.t ck132.O := done23
 def ck133 : Key := ⟨3405824,138,[3405823, 524287, 253951, 18541, 191, 43, 16381, 131071, 783421]⟩
-def cl133 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part133 : Market.Rebate.Parts := eval% proposeParts ck133 cl133
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed133 : Market.Rebate.Checked pool (cache cl133) part133 := verifyParts _ _
-theorem done133 : Dead ck133.N ck133.t ck133.O := stitch ck133 cl133 part133 nilClosed passed133
+theorem done133 : Dead ck133.N ck133.t ck133.O := done24
 def ck134 : Key := ⟨2373248,134,[2373247, 524287, 253951, 1663, 191, 43, 16381, 131071, 783421]⟩
-def cl134 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part134 : Market.Rebate.Parts := eval% proposeParts ck134 cl134
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed134 : Market.Rebate.Checked pool (cache cl134) part134 := verifyParts _ _
-theorem done134 : Dead ck134.N ck134.t ck134.O := stitch ck134 cl134 part134 nilClosed passed134
+theorem done134 : Dead ck134.N ck134.t ck134.O := done25
 def ck135 : Key := ⟨2288288,132,[2288287, 524287, 253951, 18541, 191, 16381, 131071, 783421]⟩
-def cl135 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part135 : Market.Rebate.Parts := eval% proposeParts ck135 cl135
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed135 : Market.Rebate.Checked pool (cache cl135) part135 := verifyParts _ _
-theorem done135 : Dead ck135.N ck135.t ck135.O := stitch ck135 cl135 part135 nilClosed passed135
+theorem done135 : Dead ck135.N ck135.t ck135.O := done26
 def ck136 : Key := ⟨783422,127,[783421, 131071, 16381, 43, 191, 1663, 18541, 253951, 524287]⟩
-def cl136 : List Key := [ck133,ck134,ck135]
-set_option maxRecDepth 131072 in
-noncomputable def part136 : Market.Rebate.Parts := eval% proposeParts ck136 cl136
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed136 : Market.Rebate.Checked pool (cache cl136) part136 := verifyParts _ _
-theorem done136 : Dead ck136.N ck136.t ck136.O := stitch ck136 cl136 part136 (pushClosed done133 (pushClosed done134 (pushClosed done135 nilClosed))) passed136
+theorem done136 : Dead ck136.N ck136.t ck136.O := done27
 def ck137 : Key := ⟨391712,107,[391711, 131071, 16381, 43, 191, 1663, 18541, 253951]⟩
-def cl137 : List Key := [ck136]
-set_option maxRecDepth 131072 in
-noncomputable def part137 : Market.Rebate.Parts := eval% proposeParts ck137 cl137
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed137 : Market.Rebate.Checked pool (cache cl137) part137 := verifyParts _ _
-theorem done137 : Dead ck137.N ck137.t ck137.O := stitch ck137 cl137 part137 (pushClosed done136 nilClosed) passed137
+theorem done137 : Dead ck137.N ck137.t ck137.O := done28
 def ck138 : Key := ⟨18542,72,[18541, 12241, 1663, 191, 43, 31, 16381]⟩
-def cl138 : List Key := [ck137]
-set_option maxRecDepth 131072 in
-noncomputable def part138 : Market.Rebate.Parts := eval% proposeParts ck138 cl138
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed138 : Market.Rebate.Checked pool (cache cl138) part138 := verifyParts _ _
-theorem done138 : Dead ck138.N ck138.t ck138.O := stitch ck138 cl138 part138 (pushClosed done137 nilClosed) passed138
+theorem done138 : Dead ck138.N ck138.t ck138.O := done29
 def ck139 : Key := ⟨74168,76,[74167, 10663, 1663, 191, 8191, 12241]⟩
-def cl139 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part139 : Market.Rebate.Parts := eval% proposeParts ck139 cl139
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed139 : Market.Rebate.Checked pool (cache cl139) part139 := verifyParts _ _
-theorem done139 : Dead ck139.N ck139.t ck139.O := stitch ck139 cl139 part139 nilClosed passed139
+theorem done139 : Dead ck139.N ck139.t ck139.O := done30
 def ck140 : Key := ⟨10664,72,[10663, 6121, 1663, 191, 73, 127, 8191]⟩
 def cl140 : List Key := [ck139]
 set_option maxRecDepth 131072 in
@@ -4732,85 +4565,25 @@ set_option maxHeartbeats 150000000 in
 theorem passed140 : Market.Rebate.Checked pool (cache cl140) part140 := verifyParts _ _
 theorem done140 : Dead ck140.N ck140.t ck140.O := stitch ck140 cl140 part140 (pushClosed done139 nilClosed) passed140
 def ck141 : Key := ⟨507902,122,[507901, 388111, 43, 1663, 9343, 131071, 262111, 391711]⟩
-def cl141 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part141 : Market.Rebate.Parts := eval% proposeParts ck141 cl141
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed141 : Market.Rebate.Checked pool (cache cl141) part141 := verifyParts _ _
-theorem done141 : Dead ck141.N ck141.t ck141.O := stitch ck141 cl141 part141 nilClosed passed141
+theorem done141 : Dead ck141.N ck141.t ck141.O := done32
 def ck142 : Key := ⟨391712,121,[391711, 262111, 131071, 9343, 1663, 43, 253951, 388111]⟩
-def cl142 : List Key := [ck141]
-set_option maxRecDepth 131072 in
-noncomputable def part142 : Market.Rebate.Parts := eval% proposeParts ck142 cl142
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed142 : Market.Rebate.Checked pool (cache cl142) part142 := verifyParts _ _
-theorem done142 : Dead ck142.N ck142.t ck142.O := stitch ck142 cl142 part142 (pushClosed done141 nilClosed) passed142
+theorem done142 : Dead ck142.N ck142.t ck142.O := done33
 def ck143 : Key := ⟨262112,102,[262111, 97927, 9343, 1663, 191, 43, 31, 127, 131071]⟩
-def cl143 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part143 : Market.Rebate.Parts := eval% proposeParts ck143 cl143
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed143 : Market.Rebate.Checked pool (cache cl143) part143 := verifyParts _ _
-theorem done143 : Dead ck143.N ck143.t ck143.O := stitch ck143 cl143 part143 nilClosed passed143
+theorem done143 : Dead ck143.N ck143.t ck143.O := done34
 def ck144 : Key := ⟨1048448,136,[1048447, 253951, 97927, 9343, 1663, 191, 43, 127, 131071, 524287]⟩
-def cl144 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part144 : Market.Rebate.Parts := eval% proposeParts ck144 cl144
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed144 : Market.Rebate.Checked pool (cache cl144) part144 := verifyParts _ _
-theorem done144 : Dead ck144.N ck144.t ck144.O := stitch ck144 cl144 part144 nilClosed passed144
+theorem done144 : Dead ck144.N ck144.t ck144.O := done35
 def ck145 : Key := ⟨262112,115,[262111, 131071, 127, 43, 191, 1663, 9343, 97927, 253951]⟩
-def cl145 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part145 : Market.Rebate.Parts := eval% proposeParts ck145 cl145
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed145 : Market.Rebate.Checked pool (cache cl145) part145 := verifyParts _ _
-theorem done145 : Dead ck145.N ck145.t ck145.O := stitch ck145 cl145 part145 nilClosed passed145
+theorem done145 : Dead ck145.N ck145.t ck145.O := done36
 def ck146 : Key := ⟨253952,110,[253951, 97927, 9343, 1663, 191, 43, 127, 8191, 131071]⟩
-def cl146 : List Key := [ck144,ck145]
-set_option maxRecDepth 131072 in
-noncomputable def part146 : Market.Rebate.Parts := eval% proposeParts ck146 cl146
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed146 : Market.Rebate.Checked pool (cache cl146) part146 := verifyParts _ _
-theorem done146 : Dead ck146.N ck146.t ck146.O := stitch ck146 cl146 part146 (pushClosed done144 (pushClosed done145 nilClosed)) passed146
+theorem done146 : Dead ck146.N ck146.t ck146.O := done37
 def ck147 : Key := ⟨97928,80,[97927, 9343, 1663, 191, 43, 31, 127, 8191]⟩
-def cl147 : List Key := [ck143,ck146]
-set_option maxRecDepth 131072 in
-noncomputable def part147 : Market.Rebate.Parts := eval% proposeParts ck147 cl147
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed147 : Market.Rebate.Checked pool (cache cl147) part147 := verifyParts _ _
-theorem done147 : Dead ck147.N ck147.t ck147.O := stitch ck147 cl147 part147 (pushClosed done143 (pushClosed done146 nilClosed)) passed147
+theorem done147 : Dead ck147.N ck147.t ck147.O := done38
 def ck148 : Key := ⟨63488,88,[63487, 9343, 1663, 191, 43, 127, 8191, 12241]⟩
-def cl148 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part148 : Market.Rebate.Parts := eval% proposeParts ck148 cl148
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed148 : Market.Rebate.Checked pool (cache cl148) part148 := verifyParts _ _
-theorem done148 : Dead ck148.N ck148.t ck148.O := stitch ck148 cl148 part148 nilClosed passed148
+theorem done148 : Dead ck148.N ck148.t ck148.O := done39
 def ck149 : Key := ⟨10664,79,[10663, 8191, 127, 191, 1663, 6121, 9343]⟩
-def cl149 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part149 : Market.Rebate.Parts := eval% proposeParts ck149 cl149
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed149 : Market.Rebate.Checked pool (cache cl149) part149 := verifyParts _ _
-theorem done149 : Dead ck149.N ck149.t ck149.O := stitch ck149 cl149 part149 nilClosed passed149
+theorem done149 : Dead ck149.N ck149.t ck149.O := done40
 def ck150 : Key := ⟨9344,76,[9343, 6121, 1663, 191, 43, 31, 127, 8191]⟩
-def cl150 : List Key := [ck142,ck147,ck148,ck149]
-set_option maxRecDepth 131072 in
-noncomputable def part150 : Market.Rebate.Parts := eval% proposeParts ck150 cl150
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed150 : Market.Rebate.Checked pool (cache cl150) part150 := verifyParts _ _
-theorem done150 : Dead ck150.N ck150.t ck150.O := stitch ck150 cl150 part150 (pushClosed done142 (pushClosed done147 (pushClosed done148 (pushClosed done149 nilClosed)))) passed150
+theorem done150 : Dead ck150.N ck150.t ck150.O := done41
 def ck151 : Key := ⟨8192,69,[8191, 127, 31, 43, 73, 191, 1663, 6121]⟩
 def cl151 : List Key := [ck132,ck138,ck140,ck150]
 set_option maxRecDepth 131072 in
@@ -4828,37 +4601,13 @@ set_option maxHeartbeats 150000000 in
 theorem passed152 : Market.Rebate.Checked pool (cache cl152) part152 := verifyParts _ _
 theorem done152 : Dead ck152.N ck152.t ck152.O := stitch ck152 cl152 part152 nilClosed passed152
 def ck153 : Key := ⟨6278,57,[6277, 127, 31, 191, 1663, 6121]⟩
-def cl153 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part153 : Market.Rebate.Parts := eval% proposeParts ck153 cl153
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed153 : Market.Rebate.Checked pool (cache cl153) part153 := verifyParts _ _
-theorem done153 : Dead ck153.N ck153.t ck153.O := stitch ck153 cl153 part153 nilClosed passed153
+theorem done153 : Dead ck153.N ck153.t ck153.O := done44
 def ck154 : Key := ⟨262112,114,[262111, 131071, 5503, 1663, 191, 6121, 74167, 253951]⟩
-def cl154 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part154 : Market.Rebate.Parts := eval% proposeParts ck154 cl154
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed154 : Market.Rebate.Checked pool (cache cl154) part154 := verifyParts _ _
-theorem done154 : Dead ck154.N ck154.t ck154.O := stitch ck154 cl154 part154 nilClosed passed154
+theorem done154 : Dead ck154.N ck154.t ck154.O := done45
 def ck155 : Key := ⟨223088,108,[223087, 63487, 6121, 127, 1663, 5503, 8191, 131071]⟩
-def cl155 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part155 : Market.Rebate.Parts := eval% proposeParts ck155 cl155
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed155 : Market.Rebate.Checked pool (cache cl155) part155 := verifyParts _ _
-theorem done155 : Dead ck155.N ck155.t ck155.O := stitch ck155 cl155 part155 nilClosed passed155
+theorem done155 : Dead ck155.N ck155.t ck155.O := done46
 def ck156 : Key := ⟨149504,115,[149503, 63487, 6121, 127, 191, 1663, 5503, 8191, 131071]⟩
-def cl156 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part156 : Market.Rebate.Parts := eval% proposeParts ck156 cl156
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed156 : Market.Rebate.Checked pool (cache cl156) part156 := verifyParts _ _
-theorem done156 : Dead ck156.N ck156.t ck156.O := stitch ck156 cl156 part156 nilClosed passed156
+theorem done156 : Dead ck156.N ck156.t ck156.O := done47
 def ck157 : Key := ⟨131072,104,[131071, 8191, 5503, 1663, 191, 73, 127, 6121, 63487]⟩
 def cl157 : List Key := [ck155,ck156]
 set_option maxRecDepth 131072 in
@@ -4900,29 +4649,11 @@ set_option maxHeartbeats 150000000 in
 theorem passed161 : Market.Rebate.Checked pool (cache cl161) part161 := verifyParts _ _
 theorem done161 : Dead ck161.N ck161.t ck161.O := stitch ck161 cl161 part161 (pushClosed done160 nilClosed) passed161
 def ck162 : Key := ⟨126944,87,[126943, 8191, 3061, 127, 43, 191, 1663, 9343]⟩
-def cl162 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part162 : Market.Rebate.Parts := eval% proposeParts ck162 cl162
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed162 : Market.Rebate.Checked pool (cache cl162) part162 := verifyParts _ _
-theorem done162 : Dead ck162.N ck162.t ck162.O := stitch ck162 cl162 part162 nilClosed passed162
+theorem done162 : Dead ck162.N ck162.t ck162.O := done53
 def ck163 : Key := ⟨9344,82,[9343, 3967, 1663, 191, 43, 127, 3061, 8191]⟩
-def cl163 : List Key := [ck162]
-set_option maxRecDepth 131072 in
-noncomputable def part163 : Market.Rebate.Parts := eval% proposeParts ck163 cl163
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed163 : Market.Rebate.Checked pool (cache cl163) part163 := verifyParts _ _
-theorem done163 : Dead ck163.N ck163.t ck163.O := stitch ck163 cl163 part163 (pushClosed done162 nilClosed) passed163
+theorem done163 : Dead ck163.N ck163.t ck163.O := done54
 def ck164 : Key := ⟨6278,63,[6277, 3061, 127, 191, 1663, 3967]⟩
-def cl164 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part164 : Market.Rebate.Parts := eval% proposeParts ck164 cl164
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed164 : Market.Rebate.Checked pool (cache cl164) part164 := verifyParts _ _
-theorem done164 : Dead ck164.N ck164.t ck164.O := stitch ck164 cl164 part164 nilClosed passed164
+theorem done164 : Dead ck164.N ck164.t ck164.O := done55
 def ck165 : Key := ⟨6122,63,[6121, 127, 43, 73, 191, 1663, 3967]⟩
 def cl165 : List Key := []
 set_option maxRecDepth 131072 in
@@ -4988,21 +4719,9 @@ set_option maxHeartbeats 150000000 in
 theorem passed172 : Market.Rebate.Checked pool (cache cl172) part172 := verifyParts _ _
 theorem done172 : Dead ck172.N ck172.t ck172.O := stitch ck172 cl172 part172 (pushClosed done171 nilClosed) passed172
 def ck173 : Key := ⟨16382,71,[16381, 1531, 73, 43, 127, 7927, 9931]⟩
-def cl173 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part173 : Market.Rebate.Parts := eval% proposeParts ck173 cl173
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed173 : Market.Rebate.Checked pool (cache cl173) part173 := verifyParts _ _
-theorem done173 : Dead ck173.N ck173.t ck173.O := stitch ck173 cl173 part173 nilClosed passed173
+theorem done173 : Dead ck173.N ck173.t ck173.O := done64
 def ck174 : Key := ⟨9344,75,[9343, 7927, 127, 13, 43, 191, 1531, 8191]⟩
-def cl174 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part174 : Market.Rebate.Parts := eval% proposeParts ck174 cl174
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed174 : Market.Rebate.Checked pool (cache cl174) part174 := verifyParts _ _
-theorem done174 : Dead ck174.N ck174.t ck174.O := stitch ck174 cl174 part174 nilClosed passed174
+theorem done174 : Dead ck174.N ck174.t ck174.O := done65
 def ck175 : Key := ⟨7928,55,[7927, 127, 13, 43, 73, 191, 1531]⟩
 def cl175 : List Key := [ck173,ck174]
 set_option maxRecDepth 131072 in
@@ -5012,37 +4731,13 @@ set_option maxHeartbeats 150000000 in
 theorem passed175 : Market.Rebate.Checked pool (cache cl175) part175 := verifyParts _ _
 theorem done175 : Dead ck175.N ck175.t ck175.O := stitch ck175 cl175 part175 (pushClosed done173 (pushClosed done174 nilClosed)) passed175
 def ck176 : Key := ⟨6278,53,[6277, 991, 127, 13, 191, 1531]⟩
-def cl176 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part176 : Market.Rebate.Parts := eval% proposeParts ck176 cl176
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed176 : Market.Rebate.Checked pool (cache cl176) part176 := verifyParts _ _
-theorem done176 : Dead ck176.N ck176.t ck176.O := stitch ck176 cl176 part176 nilClosed passed176
+theorem done176 : Dead ck176.N ck176.t ck176.O := done67
 def ck177 : Key := ⟨9932,74,[9931, 5503, 991, 127, 73, 1531, 8191]⟩
-def cl177 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part177 : Market.Rebate.Parts := eval% proposeParts ck177 cl177
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed177 : Market.Rebate.Checked pool (cache cl177) part177 := verifyParts _ _
-theorem done177 : Dead ck177.N ck177.t ck177.O := stitch ck177 cl177 part177 nilClosed passed177
+theorem done177 : Dead ck177.N ck177.t ck177.O := done68
 def ck178 : Key := ⟨131072,96,[131071, 8191, 1531, 191, 13, 127, 991, 5503, 9343]⟩
-def cl178 : List Key := []
-set_option maxRecDepth 131072 in
-noncomputable def part178 : Market.Rebate.Parts := eval% proposeParts ck178 cl178
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed178 : Market.Rebate.Checked pool (cache cl178) part178 := verifyParts _ _
-theorem done178 : Dead ck178.N ck178.t ck178.O := stitch ck178 cl178 part178 nilClosed passed178
+theorem done178 : Dead ck178.N ck178.t ck178.O := done69
 def ck179 : Key := ⟨9344,79,[9343, 5503, 991, 127, 13, 191, 1531, 8191]⟩
-def cl179 : List Key := [ck178]
-set_option maxRecDepth 131072 in
-noncomputable def part179 : Market.Rebate.Parts := eval% proposeParts ck179 cl179
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 150000000 in
-theorem passed179 : Market.Rebate.Checked pool (cache cl179) part179 := verifyParts _ _
-theorem done179 : Dead ck179.N ck179.t ck179.O := stitch ck179 cl179 part179 (pushClosed done178 nilClosed) passed179
+theorem done179 : Dead ck179.N ck179.t ck179.O := done70
 def ck180 : Key := ⟨5504,59,[5503, 991, 127, 13, 73, 191, 1531]⟩
 def cl180 : List Key := [ck177,ck179]
 set_option maxRecDepth 131072 in

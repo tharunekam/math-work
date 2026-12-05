@@ -27,11 +27,11 @@ clean_cases = [
      'ae568002c0bd5eb8381202e51f474277ce66d6df',
      '2f9e858849ab3f24fdbc1339ae13e93cb3ee6407'),
     ('six-budget-47-after43', 'six47after43', parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H1',
-     'fa859800816d3f5a8265d736c5c347aeea86adab',
-     '854bcdc44a84f7d03d53339444246f53a3ef0797'),
+     'd78bcb588ac3eb4057842895bf2e347c967c414e',
+     '2b29d9fdd8a6530b5a853eb222ef85caa91d238f'),
     ('six-budget-43-other', 'six43other', parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H4',
-     'fa859800816d3f5a8265d736c5c347aeea86adab',
-     '19104582f33bd88668e17a7e95f6a8ad971ce2bc'),
+     'd78bcb588ac3eb4057842895bf2e347c967c414e',
+     'dffb36bbb8702e20b96a7bea2df44849d351d365'),
 ]
 for case, area, target, base, head in clean_cases:
     bundle = f'{area}/submission/clean-submission.bundle'
