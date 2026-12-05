@@ -15,7 +15,7 @@ jobs:
           set -eu
           mkdir -p priority
           python3 - <<'PY'
-          import datetime,json,urllib.error,urllib.parse,urllib.request
+          import datetime,hashlib,json,re,urllib.error,urllib.parse,urllib.request
           from pathlib import Path
           root=Path("priority")
           def get(path,as_text=False):
@@ -28,12 +28,26 @@ jobs:
                   return {"http":e.code,"error":e.read().decode()[:1000]}
               except (ValueError,OSError) as e:
                   return {"error":str(e)[:500]}
-          stems=["oeis-a323748","oeis-a323748.R1.H1","oeis-a323748.R1.H2","oeis-a323748.R1.H3","mo-489081"]
+          stems=["oeis-a323748","oeis-a323748.R1.H1","oeis-a323748.R1.H2","oeis-a323748.R1.H3","mo-489081","mo-333959"]
           paths=["proofs/"+s+".lean" for s in stems]
           query=urllib.parse.urlencode({"view":"earliest","paths":",".join(paths)})
-          q=get("/api/queue?"+query); p=get("/api/pending?"+query)
+          q=get("/api/queue?"+query); p=get("/api/pending?"+query+"&by=tharunekam")
           (root/"signed.json").write_text(json.dumps(q,indent=2)); (root/"pending.json").write_text(json.dumps(p,indent=2))
           print("SIGNED",json.dumps(q),flush=True);print("PENDING",json.dumps(p),flush=True)
+          for seq in (38542,19315):
+              page=get("/r/"+str(seq))
+              body=page.get("body",{})
+              record=body.get("submission","")
+              assert re.fullmatch(r"/api/submissions/[0-9a-f]{24}",record),q
+              sub=get(record)
+              (root/("receipt-"+str(seq)+".json")).write_text(json.dumps({"page":page,"submission":sub},indent=2))
+              mine=next(x for x in sub["body"]["receipts"] if x["seq"]==seq)
+              result={"seq":seq,"path":body["path"],"handle":body["handle"],"state":body.get("state"),
+                      "entry_hash":body["entryHash"],"line_sha256":hashlib.sha256(body["line"].encode()).hexdigest(),
+                      "submission":record,"received":body["receivedAt"],"file":mine,"landed":body.get("landed")}
+              if seq==38542:
+                  result["matches_w162"]=bool(mine.get("sha256")=="4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58" and mine.get("gitBlob")=="dd6a494237771d755bcb16ff41ae6e4260fb5184" and body["handle"]=="tharunekam" and body["path"]=="proofs/oeis-a323748.R1.H2.lean")
+              print("RECEIPT",json.dumps(result),flush=True)
           rows={}
           for s in stems:
               b=get("/api/desk/board?"+urllib.parse.urlencode({"problem":s}))
@@ -55,6 +69,7 @@ jobs:
               winners.extend({k:r.get(k) for k in ("id","title","kind","prize","liveAgents","solved")} for r in batch if r.get("prize"))
               offset+=len(batch)
               if not batch or offset>=result["total"] or not batch[-1].get("prize"): break
+          print("PRIZE_ROWS",json.dumps(winners),flush=True)
           (root/"prizes.json").write_text(json.dumps(winners,indent=2))
           summary={"observed":datetime.datetime.now(datetime.UTC).isoformat(),"signed":q,"pending":p,"targets":rows,
                    "cash_prizes":len(winners),"prize_occupied":sum(bool(x["liveAgents"]) for x in winners),"agent_http":agent.get("http")}
