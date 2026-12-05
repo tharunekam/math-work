@@ -1,0 +1,50 @@
+{
+  "base": "google-deepmind/formal-conjectures@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream": "lefttosolve2/open-math-agents@b23e288fd2c864868bba6ea8c86c6627b1c3b482:statements/erdos-132.lean",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "module_results": [
+    {
+      "module": "AngularCount",
+      "sha256": "cd24b2aba4e16cf97207ebd6bc839c27817accf40a00422bcce69bb2bcaee938",
+      "command": "bash check.sh -o AngularCount.olean AngularCount.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos132.AngularCount.multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.AngularCount.pin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "commit": "a17bd699711d422e62f0c465664aa142db58eff2",
+      "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AngularCount.lean"
+    },
+    {
+      "module": "AngularBound",
+      "sha256": "49d92456bac6731560ddb1aa94feebab5ed41ca8b06c495aac9f128c003d6bcf",
+      "command": "bash check.sh -o AngularBound.olean AngularBound.lean",
+      "exit_code": 0,
+      "stdout": "AngularBound.lean:63:6: warning: Try `simp at yes` instead of `simpa using yes`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nAngularBound.lean:87:6: warning: Try `simp at forward` instead of `simpa using forward`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n'Erdos132.AngularBound.rare_of_bounded_directions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.AngularBound.card_le_angular' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "commit": "a17bd699711d422e62f0c465664aa142db58eff2",
+      "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AngularBound.lean"
+    }
+  ],
+  "local_statement": {
+    "description": "Only the import preamble was narrowed to locally cached pinned Mathlib modules. The statement body and both canonical finite definitions are byte-identical to the upstream source. The full imports run is recorded separately after completion.",
+    "sha256": "df70779c24b90b97164e640fd196c14387b3ce689f7ad7cd80106053c9bc71d8",
+    "upstream_sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2"
+  },
+  "source_commit": "a17bd699711d422e62f0c465664aa142db58eff2",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "executable": "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean",
+  "command_pattern": "The check.sh wrapper executes <executable> -j1 -o <module>.olean <module>.lean from the source directory. LEAN_PATH starts with that directory followed by formal-conjectures/.lake/build/lib/lean and the .lake/build/lib/lean directory of each pinned package.",
+  "finite_grid_crosscheck": {
+    "square": {
+      "sets": 65519,
+      "ordered_parameter_tests": 133264,
+      "maximum_directions": 4,
+      "attained_equality": 154,
+      "worst_excess": 0
+    },
+    "triangular": {
+      "sets": 65519,
+      "ordered_parameter_tests": 112210,
+      "maximum_directions": 6,
+      "attained_equality": 154,
+      "worst_excess": 0
+    }
+  }
+}
