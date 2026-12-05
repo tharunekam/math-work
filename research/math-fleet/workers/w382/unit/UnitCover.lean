@@ -48,7 +48,7 @@ private theorem mass_add' (xs : List Nat) (f g : Nat → Nat) :
   induction xs with
   | nil => rfl
   | cons i t ih =>
-    change _ + mass t _ = (_ + mass t f) + (_ + mass t g)
+    change (f i + g i) + mass t (fun j => f j + g j) = (f i + mass t f) + (g i + mass t g)
     rw [ih]
     omega
 
@@ -76,12 +76,12 @@ private theorem mass_zero' (xs : List Nat) : mass xs (fun _ => 0) = 0 := by
 private theorem physical (rs : List Cell) (s : Nat → Bool) (free : Free s 90) :
     mass domain (fun i => if s i then multiplicity rs i else 0) ≤ caps rs := by
   induction rs with
-  | nil => simpa only [multiplicity,ite_self,mass_zero'] using (Nat.le_refl 0)
+  | nil => simp [multiplicity,caps,mass_zero']
   | cons r rs ih =>
     have eq : (fun i => if s i then multiplicity (r::rs) i else 0) =
         (fun i => (if s i && r.bits.testBit i then 1 else 0) + (if s i then multiplicity rs i else 0)) := by
       funext i
-      cases hs : s i <;> cases hb : r.bits.testBit i <;> simp [multiplicity,hs,hb]
+      cases hs : s i <;> cases hb : r.bits.testBit i <;> simp [multiplicity,hb]
     rw [eq,mass_add',mass_ones]
     exact Nat.add_le_add (r.sound s free) ih
 
@@ -146,7 +146,8 @@ theorem leaf (rs : List Cell) {yes no b : Nat}
         | false =>
           have n : no.testBit i = false := Bool.eq_false_iff.mpr (fun v => Bool.noConfusion ((banned i hi v).symm.trans h))
           have unused : (outside rs yes no).testBit i = true := by
-            simp [outside,Nat.testBit_xor,Nat.testBit_or,Nat.testBit_two_pow_sub_one,hi,c,y,n]
+            simp only [outside,Nat.testBit_xor,Nat.testBit_or,Nat.testBit_two_pow_sub_one]
+            simp [hi,c,y,n]
           simp [unused]
   have total := mass_le' domain _ _ point
   rw [mass_add',mass_add',mass_add',mass_ones,mass_ones,mass_ones,counted_range,counted] at total
@@ -209,9 +210,11 @@ theorem prefix_case {m b : Nat} (cert : Upper (initial m) (absent m) b)
     by_cases hi : i < 45
     · cases selected : m.testBit i with
       | false => exact (same i hi).symm.trans selected
-      | true => simp [absent,initial,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one,
-          hi,selected] at h
-    · simp [absent,initial,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one,hi] at h
+      | true =>
+        simp only [absent,initial,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one] at h
+        simp [hi,selected] at h
+    · simp only [absent,initial,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one] at h
+      simp [hi] at h
 
 #print axioms fromWindow
 #print axioms leaf
