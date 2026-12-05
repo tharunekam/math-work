@@ -105,12 +105,23 @@ jobs:
            oh=sha("refs/audit/ops");lh=sha("refs/audit/legacy");op="research/agent-operations/CONTROL.json";legacy="research/math-fleet/CONTROL.json"
            before=git("show",oh+":"+op);leg=git("show",lh+":"+legacy);engine=git("show",oh+":tools/agent_claims.py");ctx={}
            exec(compile(engine,"tools/agent_claims.py","exec"),ctx)
-           plan=ctx["plan"](before,dict(action,now=utc(),track="lefttosolve",task=target,run_id=run),oh,sha(oh+":"+op),legacy_raw=leg,legacy_head=lh,legacy_blob=sha(lh+":"+legacy))
+           kwargs=dict(legacy_raw=leg,legacy_head=lh,legacy_blob=sha(lh+":"+legacy))
+           now=utc();full_action=dict(action,now=now,track="lefttosolve",task=target,run_id=run);parent_for_registry=oh
+           plan=ctx["plan"](before,full_action,oh,sha(oh+":"+op),**kwargs)
+           if action["op"]=="claim" and target==TARGET and plan.get("status")=="finish_existing_work":
+            # Existing W43 historical work was not separately registered at its later canonical endpoint.
+            # Use the one-task generation-zero registration from agent-operations f6cde3f, then invoke the unchanged planner.
+            seeded=json.loads(before);k="lefttosolve:"+target;assert k not in seeded["tasks"]
+            seeded["tasks"][k]={"checkpoint":{"commit":"95984cf19e2e7654163d313ff5c97a2a0fbfc29e","path":"research/math-fleet/workers/w43/STATE.json"},"expires_at":None,"generation":0,"opened_at":now,"phase":"work","reason":"User-directed recovery of numerical W43 node 590550, below node 38392, as the exact positive c=2 W witness in TheBarLab reduction PR 94062. The whole-root W36/W43 and currently owned W99 exponent-seven/next-prime-13 proofs are separate. Retain all live owners and signed submissions.","run_id":None}
+            seeded["revision"]+=1
+            seeded_raw=form(seeded);parent_for_registry=commit(oh,{op:seeded_raw},"Register existing W43 node 590550 as its exact independent 43-case certificate endpoint")
+            plan=ctx["plan"](seeded_raw,full_action,parent_for_registry,sha(parent_for_registry+":"+op),**kwargs)
+            record["historic_registration"]=parent_for_registry;record["previous_w43_node"]=590550;record["w99_disjoint_checkpoint"]="316b8d9d00d2ecfc1d79a37c69f5d036ce64129f";log()
            assert plan.get("changed") and plan["status"]==action["op"], ("claim planner refused", {k:plan.get(k) for k in ["status","reason","error"]})
            raw=plan["content"].encode();assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==plan["new_blob"]
            a=json.loads(before);b=json.loads(raw);key="lefttosolve:"+target;old=a["tasks"].pop(key,None);new=b["tasks"].pop(key);b["revision"]=a["revision"];assert a==b
            assert new["run_id"]==run
-           return oh,lh,op,raw,new,old
+           return oh,lh,op,raw,new,old,parent_for_registry
           def workflow():
            git("config","user.name","math-fleet recovery");git("config","user.email","github-actions[bot]@users.noreply.github.com")
            git("config","remote.origin.promisor","true");git("config","remote.origin.partialclonefilter","blob:none")
@@ -150,10 +161,10 @@ jobs:
             record["stage"]="worker-claims";log();remote=workers()
             w="w"+str(max(int(p.rsplit("/w",1)[1]) for p in remote)+1).zfill(2);b=RESEARCH+w;br="refs/heads/"+b
             record["stage"]="official-claim-planner";log()
-            run=w+"-20261205-erdos1052-43-certificate";oh,lh,op,raw,new,old=operations(TARGET,run,{"op":"claim"})
+            run=w+"-20261205-erdos1052-43-certificate";oh,lh,op,raw,new,old,registered=operations(TARGET,run,{"op":"claim"})
             main=sha("refs/audit/main");when=utc();home=RESEARCH+"workers/"+w+"/";packet=home+"runs/20261205-erdos1052-43-certificate/"
             claim={"schema_version":1,"problem_id":TARGET,"url":"https://www.lefttosolve.com/p/"+TARGET,"timestamp":when,"worker":w,"worker_branch":b,"run_id":run,"status":"IN_PROGRESS","operations_generation":new["generation"],"expires_at":new["expires_at"],"official_path":PATH,"prerequisite_path":PARENT_PATH,"prerequisite_blob":PARENT_BLOB,"canonical_commit":base,"ancestry":"Original W43/W36 work; TheBarLab reduction PR 94062; numerical W43 node 590550. Prior researcher branches remain separately owned.","prior_control_record":old,"current_packet":packet.rstrip("/"),"official_checked":False}
-            newops=commit(oh,{op:raw},"Claim "+TARGET+" for "+w+" using official generation "+str(new["generation"]))
+            newops=commit(registered,{op:raw},"Claim "+TARGET+" for "+w+" using official generation "+str(new["generation"]))
             first=commit(main,{home+"CLAIM.json":form(claim),home+"STATE.json":form(claim),packet+"preclaim.json":form(record)},w+": claim "+TARGET+"; exact certificate pending")
             # Verify the read-set and use a two-ref atomic CAS to forbid double workers or double target ownership.
             current=refs("origin","refs/heads/agent-operations","refs/heads/math-fleet-control");assert current.get("refs/heads/math-fleet-control")==lh
@@ -170,8 +181,8 @@ jobs:
              workers(skip=br);record["site_after"]=site();log()
             except Exception as conflict:
              if "earlier filing" not in str(conflict) and "worker claim file mentions exact endpoint" not in str(conflict):raise
-             ch,cl,co,cr,blocked,_=operations(TARGET,run,{"op":"block","generation":new["generation"],"reason":"A conflicting exact claim or filing appeared in the immediate post-claim comparison: "+str(conflict)})
-             released=commit(ch,{co:cr},w+": yield exact endpoint after competing post-claim evidence")
+             ch,cl,co,cr,blocked,_,block_parent=operations(TARGET,run,{"op":"block","generation":new["generation"],"reason":"A conflicting exact claim or filing appeared in the immediate post-claim comparison: "+str(conflict)})
+             released=commit(block_parent,{co:cr},w+": yield exact endpoint after competing post-claim evidence")
              ys=dict(claim,status="YIELDED",reason=str(conflict));yielded=commit(first,{home+"CLAIM.json":form(ys),home+"STATE.json":form(ys)},w+": record conflicting exact endpoint without starting proof work")
              git("push","--atomic","--force-with-lease=refs/heads/agent-operations:"+ch,"--force-with-lease="+br+":"+first,"origin",released+":refs/heads/agent-operations",yielded+":"+br)
              record.update(state="YIELDED",reason=str(conflict));log();return
