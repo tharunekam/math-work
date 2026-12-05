@@ -4899,6 +4899,8 @@ noncomputable def quotientPointResidue (A : Type) [CommRing A] (I : Ideal A)
   RingEquiv.ofBijective (Ideal.quotientMap m.asIdeal (Ideal.Quotient.mk I) le_rfl)
     ⟨Ideal.quotientMap_injective, Ideal.quotientMap_surjective Ideal.Quotient.mk_surjective⟩
 
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- A component and the part of a second component away from an element
 vanishing on the first inject disjointly into the closed points. Both maps
 preserve the actual residue fields and hence the Dirichlet weight. -/
@@ -4911,10 +4913,10 @@ theorem two_component_sum_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
   let B := A ⧸ Q
   let b := Ideal.Quotient.mk Q a
   let C := Localization.Away b
-  letI : Algebra.FiniteType ℤ B :=
+  letI hftB : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mk Q).toIntAlgHom Ideal.Quotient.mk_surjective
   let l := fun m : MaximalSpectrum (A ⧸ P) => (quotientClosedPointsEquiv A P m).1
-  let u := closedPointsLocalizedEquiv B b
+  let u := @closedPointsLocalizedEquiv B _ hftB b
   let r := fun m : MaximalSpectrum C => (quotientClosedPointsEquiv A Q (u m).1).1
   have hl : Function.Injective l := Subtype.val_injective.comp (quotientClosedPointsEquiv A P).injective
   have hr : Function.Injective r :=
@@ -4942,7 +4944,7 @@ theorem two_component_sum_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     rw [Nat.card_congr (quotientPointResidue A P x).toEquiv]
   have hrw (y : MaximalSpectrum C) : w (r y) = pointWeight C d t y := by
     unfold w pointWeight
-    rw [Nat.card_congr ((quotientPointResidue A Q (u y).1).trans (localizedResidueEquiv B b y)).toEquiv]
+    rw [Nat.card_congr ((quotientPointResidue A Q (u y).1).trans (@localizedResidueEquiv B _ hftB b y)).toEquiv]
   rw [tsum_congr hlw, tsum_congr hrw] at hsum
   exact hsum.symm.le.trans hle
 
@@ -7034,6 +7036,8 @@ theorem exists_private_function (A : Type) [CommRing A] [IsNoetherianRing A]
     exact hQ i hmem
   · exact P.1.mem_of_dvd (Finset.dvd_prod_of_mem f (Finset.mem_univ P)) (hP P hne)
 
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- At every closed point of the private open the local prime interval in
 the minimal quotient agrees with the ambient interval. -/
 theorem private_open_uniform_dimension (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
@@ -7043,8 +7047,8 @@ theorem private_open_uniform_dimension (A : Type) [CommRing A] [Algebra.FiniteTy
     ringKrullDim (Stalk r) = D := by
   let B := A ⧸ Q.1
   let b := Ideal.Quotient.mk Q.1 f
-  letI : Algebra.FiniteType ℤ B := quotient_int_finiteType A Q.1 _
-  let u := closedPointsLocalizedEquiv B b
+  letI hftB : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) := quotient_int_finiteType A Q.1 _
+  let u := @closedPointsLocalizedEquiv B _ hftB b
   let q := quotientClosedPointsEquiv A Q.1
   let t := (u r).1
   let s := (q t).1
@@ -7058,7 +7062,7 @@ theorem private_open_uniform_dimension (A : Type) [CommRing A] [Algebra.FiniteTy
   let t' := q.symm ⟨s, hs⟩
   have ht : t' = t := q.symm_apply_apply t
   calc
-    _ = ringKrullDim (Stalk t) := localizedClosedDimension B b r
+    _ = ringKrullDim (Stalk t) := @localizedClosedDimension B _ hftB b r
     _ = ringKrullDim (Stalk t') := congrArg (fun m : MaximalSpectrum B => ringKrullDim (Stalk m)) ht.symm
     _ = ringKrullDim (Stalk s) := he.symm
     _ = D := hD s
