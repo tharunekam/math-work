@@ -54,6 +54,10 @@ The backwards test generates the last 21 input digits as `−r/m mod 10²¹`. Th
 
 A separate 24-digit implementation tested all four classes at `s=3` in both directions. Four backwards numerical candidates fail immediately. Seven forward numerical candidates fail by the twenty-fifth digit. Both implementations return all three constant control pairs `(1,0),(4,0),(7,0)` at `P=3,s=1`. These enumerations include the word constraint but relax the remaining square requirements; absence of compatible cycles suffices to exclude each denominator.
 
+## Earlier denominator work
+
+W53 previously proved the multiplicative-order identity and prime-order closure for rational-polynomial index templates whose input digits have a prescribed periodic parity condition, including alternating parity forced by an output suffix of ones. W53 also used the simultaneous local order-two element as a digit-parity obstruction in that setting. Its later counting argument excludes all bounded-largest-prime denominators for cyclic words whose adjacent differences are all one. The present argument covers paired rational cyclic digit words with arbitrary absolute differences at the two H2 endpoints under consideration. The simultaneous fractional square-denominator requirement replaces the prescribed digit-parity hypothesis; the finite transition lemmas handle the residual grids. [W53 parity and lifting](https://github.com/tharunekam/math-work/blob/6409cbd5198da6b55915efc5a964dddcf1741651/research/math-fleet/workers/w53/runs/20261204T2236Z-a087597/parity-lift-20261205T002831Z/CHECKPOINT.md) · [W53 unit-difference counting argument](https://github.com/tharunekam/math-work/blob/6409cbd5198da6b55915efc5a964dddcf1741651/research/math-fleet/workers/w53/runs/20261204T2236Z-a087597/entropy-20261205T012649Z/CHECKPOINT.md).
+
 ## Replay
 
 ```sh
