@@ -12,7 +12,7 @@ theorem single_prime_window (Q a H j : Nat) (pos : 0 < Q) (inside : j ≤ H)
   have memdrop (d : Nat) : d ∈ drop ↔ d ≤ H ∧ d ≠ j := by
     simp [drop,Nat.lt_succ_iff]
   have prepared := isolate Q a H pos [j]
-    (by intro u hu; have eqn : u=j := by simpa using hu; exact eqn ▸ inside)
+    (by intro u hu; have eqn : u=j := by simpa using hu; subst u; exact inside)
     (by intro u hu; have eqn : u=j := by simpa using hu; subst u; exact unit) drop
     (by
       intro d hd
@@ -29,6 +29,20 @@ theorem single_prime_window (Q a H j : Nat) (pos : 0 < Q) (inside : j ≤ H)
     exact excluded d ((memdrop d).mpr ⟨hd,ne⟩) hdprime
   · rintro rfl
     exact prime
+
+/-- Local coprimality exactly characterizes recurring isolated prime offsets in an AP. -/
+theorem single_prime_window_iff (Q a H j : Nat) (pos : 0 < Q) (inside : j ≤ H) :
+    (∀ B, ∃ y > B, y ≡ a [MOD Q] ∧ (y+j).Prime ∧ Odd (y+j) ∧
+        ∀ d ≤ H, (y+d).Prime ↔ d=j) ↔ (a+j).Coprime Q := by
+  constructor
+  · intro occurs
+    obtain ⟨y,large,eqn,prime,_,_⟩ := occurs Q
+    have cop : (y+j).Coprime Q := prime.coprime_iff_not_dvd.mpr (by
+      intro divides
+      have := Nat.le_of_dvd pos divides
+      omega)
+    exact (eqn.add_right j).gcd_eq.symm.trans cop
+  · exact fun unit B => single_prime_window Q a H j pos inside unit B
 
 /-- For any eligible shift and reduced prime residue, the largest prime at most n
 can give precisely that shift, with any fixed composite interval continuing above n. -/
@@ -53,3 +67,5 @@ end A154258.PrimeOffsets
 
 #print axioms A154258.PrimeOffsets.single_prime_window
 #print axioms A154258.PrimeOffsets.largest_prime_gives_witness
+
+#print axioms A154258.PrimeOffsets.single_prime_window_iff
