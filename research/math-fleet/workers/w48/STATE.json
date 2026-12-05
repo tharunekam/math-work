@@ -17,10 +17,10 @@
     "root_proof_pr_found": false,
     "site_reported_active_agents": 0,
     "remaining_root_goals": 1,
-    "latest_upstream_recheck": "fa712f5473d9c7a0bfe487e554a19941134d99ad",
+    "latest_upstream_recheck": "3bf18c2d22a8ab118badefe93d435c9c5a10e749",
     "latest_root_path_present": false,
     "pin_and_original_R2_unchanged": true,
-    "latest_official_desk_audit": "Official agent brief dated 2026-12-05T03:20Z and root page: root open, zero active agents, no exact root proof in upstream search; inspected existing concentration, signed-packing, finite-prefix and continuum results. No root submission."
+    "latest_official_desk_audit": "Official agent brief dated 2026-12-05T04:14Z and root page: root open, zero active agents; existing concentration, continuum countermodel and partial notes inspected. Upstream search found open R3, R3.H1, pairwise and batch PRs but no exact root proof; exact root file returns 404. erdosproblems.com direct request unavailable; desk records open."
   },
   "research": {
     "finite_search": "Depth 13 optimum 1188/2197. Independent C++ and Python strict enumerations returned identical depth profiles, with 19,561,113 visited nodes, zero terminal rows, and a matching 455-sum witness at equality.",
@@ -41,7 +41,7 @@
     ],
     "restricted_countermodel": "SidonCountermodel.md constructs a B2 sequence with cubic growth, large jumps and uniformly sparse translated differences. It explicitly violates B3. These properties alone cannot finish the irregular case.",
     "latest_canonical_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/29face8.txt",
-    "outstanding_discrete_route": "Variance-sensitive deletion improves the exact cross-scale window to H≫q^(9/4) log^2 q for fixed 1% deletion, or H≫q^2 log^2 q for deletion <=sqrt(q). Need a structural theorem forcing recurring Fourier-flat components or an obstruction valid without flatness. Earlier carry exception remains O(q), and the continuum and Sidon countermodels still rule out coarser arguments. Exact root unboundedness or genuine infinite counterexample remains open.",
+    "outstanding_discrete_route": "New arbitrary-block mesoscopic histogram obstruction gives O(1) disjoint critical-size blocks with relative variance <1-epsilon at common bin width. Averaged alignment proves robust flat-cloud obstruction for any fixed deletion <1/2 in power bands r<3/2, log-free W>>q². Need force enough such blocks or find a structural incompatibility for high-variance blocks. Existing continuum/Sidon countermodels still block coarse approaches; carry exceptions remain critical order. Exact root unboundedness or genuine infinite counterexample remains open.",
     "two_scale_correlation": {
       "written_proof": "research/lefttosolve/Erdos41.erdos_41/TwoScaleCorrelation.md",
       "source_commit": "02f89a847b8337fece7500ec8c6b636ccea5bcdd",
@@ -97,6 +97,15 @@
       "source_commit": "d3cf3b08deec9ae671cb049357b0c2368c628e1e",
       "result": "For Fourier-flat q-cloud with modulus M=q^3-1, cyclic local degree variance over its vertices satisfies V<=C^2 q^2 h/M+C^3 q^(3/2)(1+log M)^2. Restricted central convolution error <=C q^(3/2) h L/M+C^2 q(1+L)L. Cauchy-Schwarz controls adversarial deletion of t vertices. With t<=min(q/100,q^beta), common signed window H need only dominate q^2 L^2+q^(7/4+beta/2)L, yielding O(1) geometrically separated embedded clouds in every power band [X,X^r] for r<3/max(2,7/4+beta/2). In particular r<4/3 at 1% deletion, r<3/2 for t<=sqrt(q), improving optimized prior r<6/5. No modular B3 hypothesis is used on cloud. Written Fourier proof, no full formalization.",
       "sanity_checks": "30 translated prime-field clouds, 2412 windows, 38277 exact safe-integer no-wrap/Cauchy-Schwarz/endpoint checks and 19191 numerical inequality checks; all passed. verify_flat_cloud_variance.js commit 18b21bf203773a633364dd680c16f57eca3ae9c9."
+    },
+    "mesoscopic_bins": {
+      "written_proof": "research/lefttosolve/Erdos41.erdos_41/MesoscopicBins.md",
+      "source_commit": "851b4df49b52c147b6e69fdd26bf1f1cf42ec3ab",
+      "result": "Exact noncyclic histogram lower bound C_m >= (q²/J)(1-lambda-2sqrt(lambda delta)-delta), where delta=J sum(n_j-q/J)²/q² and lambda=(2m+1)/J. Every qualifying anchor x with m=floor(x/W) gives C_m distinct signed triples in [-2W,2W]. Any disjoint critical-size blocks of common bin width W and delta<=1-epsilon consume Omega(W) integers each and hence only O(1) such blocks can coexist. Applies to arbitrary integer B3 subsets, not merely clouds. For flat cyclic q-clouds, average over offsets gives complete-bin squared discrepancy <=C²q; at W/q²→∞ and W/M→0 this yields delta<1 after *any fixed deletion fraction alpha<1/2*. A suffix restriction ensures geometrically separated clouds are disjoint. Thus O(1) occurrences per power band [X,X^r] for every r<3/2, even after fixed deletion below half, with no logarithmic factor in the width lower bound. Improves previous 1% deletion r<4/3. The one-half threshold in the profile method is sharp at an alternating-bin pattern, not a universal B3 obstruction.",
+      "sanity_checks": "91509 histogram instances (65 with positive squared deficit), 400 alignment checks, 4800 deletion Cauchy checks, 10638 signed triple checks and 4040 shared-window instances; all passed exact integer arithmetic. Script verify_mesoscopic_bins.js commit 69f74c42c92dfb82841d1b315f46bc46222faf4f.",
+      "formal_source_commit": "db23882705c4c11c720d5be2e67b6e709b2556e6",
+      "formal_check_run": "https://github.com/tharunekam/math-work/actions/runs/47483239034",
+      "formal_check_status": "In progress; new signed_triples_from_integer_bins theorem has no local Lean verdict. Previous canonical 12-module run successful. Full histogram/Fourier theorem written only."
     }
   }
 }
