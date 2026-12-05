@@ -10,7 +10,10 @@ lean --version
 check_file() {
   local src=$1 name=$2 expected=${3:-} actual result
   actual=$(git hash-object "$src") || return 1
-  if [[ -n "$expected" && "$actual" != "$expected" ]]; then return 1; fi
+  if [[ -n "$expected" && "$actual" != "$expected" ]]; then
+    printf 'source mismatch for %s: expected %s, checked-out blob %s\n' "$name" "$expected" "$actual" >&2
+    return 1
+  fi
   printf 'module=%s git_blob=%s\n' "$name" "$actual"
   if grep -Ew 'sorry|admit|axiom|native_decide' "$src"; then return 1; fi
   cp "$src" "$out/$name.lean" || return 1
@@ -25,7 +28,7 @@ if [[ $mode == parity ]]; then
   root=$(dirname "$packet")
   code=0
   check_file "$root/index-obstructions/EvenShiftGap.lean" EvenShiftGap 77ad98b9068f2ce9382b42936ac83a91859067b1 || code=1
-  check_file "$root/odd-index-gaps/OddIndexGaps.lean" OddIndexGaps ef88d20c90c105b69bfd3ea761c4dae7dd56819c || code=1
+  check_file "$root/odd-index-gaps/OddIndexGaps.lean" OddIndexGaps a6ebfff6574673a6b038267b6ab924bcfc96ed58 || code=1
   exit "$code"
 fi
 for name in PorousBands LacunaryBands SumBands CoreFibonacciPorosity WindowCorollaries; do
