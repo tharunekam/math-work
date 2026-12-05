@@ -67,7 +67,7 @@ theorem expansion {A S B T : Finset G} (h : IsB3 A) (hB : B ⊆ A) (h0 : 0 ∉ S
       · exact Prod.ext rfl hh.2.symm
       · have hz : d=0 := add_right_cancel (show d+c=0+c by simpa using hh.1)
         exact (h0 (hz ▸ hd)).elim
-  have hmap : (good : Set (G × G)).MapsTo (fun p => p.1+p.2) (T \ A) := by
+  have hmap : (good : Set (G × G)).MapsTo (fun p => p.1+p.2) ((T \ A : Finset G) : Set G) := by
     intro p hp
     rcases Finset.mem_filter.mp hp with ⟨hp,hp'⟩
     rcases Finset.mem_product.mp hp with ⟨hd,hc⟩

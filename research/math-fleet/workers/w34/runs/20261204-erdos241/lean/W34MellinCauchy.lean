@@ -38,7 +38,7 @@ theorem weighted_square_log (f : ℝ → ℝ) (hf : Continuous f)
     rw [intervalIntegral.integral_add (h1.sub h2) h3,
         intervalIntegral.integral_sub h1 h2,
         intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
-        intervalIntegral.integral_inv_of_pos hB (hB.trans hBR)] at hp
+        integral_inv_of_pos hB (hB.trans hBR)] at hp
     dsimp [J, K, L]
     linarith
   let v := J / L
@@ -63,6 +63,7 @@ theorem two_sided_square_log (g : ℝ → ℝ) (hg : Continuous g)
       ((continuous_id.mul ((hg.add hneg).pow 2)).intervalIntegrable B R)
       ((continuous_const.mul (continuous_id.mul ((hg.pow 2).add (hneg.pow 2)))).intervalIntegrable B R)
     intro t ht
+    change t * (g t + g (-t)) ^ 2 ≤ 2 * (t * (g t ^ 2 + g (-t) ^ 2))
     nlinarith [mul_nonneg (hB.trans_le ht.1).le (sq_nonneg (g t - g (-t)))]
   rw [intervalIntegral.integral_const_mul] at hpoint
   have hL := (Real.log_pos ((one_lt_div hB).2 hBR)).le

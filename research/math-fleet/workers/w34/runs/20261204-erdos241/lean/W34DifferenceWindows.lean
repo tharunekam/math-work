@@ -58,7 +58,6 @@ theorem selected_bound {A : Finset ℕ} (h : IsB3 A) {S R : Finset ℤ}
         apply Finset.mem_inter.mpr
         refine ⟨hS hx,Finset.mem_image.mpr ⟨p.2,hS hy,?_⟩⟩
         change p.1-p.2=t at htp
-        change p.2+t=p.1
         omega
       · intro p hp q hq he
         have hp' := (Finset.mem_filter.mp hp).2

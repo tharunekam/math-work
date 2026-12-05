@@ -1,0 +1,16 @@
+/home/runner/work/_temp/w34-lean-i90qqj0i/W34MellinCauchy.lean:41:8: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_inv_of_pos`
+/home/runner/work/_temp/w34-lean-i90qqj0i/W34MellinCauchy.lean:66:4: error: linarith failed to find a contradiction
+g : ℝ → ℝ
+hg : Continuous g
+B R : ℝ
+hB : 0 < B
+hBR : B < R
+hneg : Continuous fun t => g (-t)
+hc :
+  ((∫ (x : ℝ) in B..R, g x) + ∫ (x : ℝ) in -R..-B, g x) ^ 2 ≤
+    Real.log (R / B) * ∫ (t : ℝ) in B..R, t * (g t + g (-t)) ^ 2
+t : ℝ
+ht : t ∈ Icc B R
+a✝ : ((fun x => 2) * (id * (g ^ 2 + (fun t => g (-t)) ^ 2))) t < (id * (g + fun t => g (-t)) ^ 2) t
+⊢ False
+failed

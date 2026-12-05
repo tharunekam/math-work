@@ -1,0 +1,43 @@
+/home/runner/work/_temp/w34-lean-i90qqj0i/W34LateRecords.lean:109:37: error: linarith failed to find a contradiction
+hh : LateUpper
+hbig : 1 < upperLimit
+hpos : 0 < upperLimit
+y : ℝ := max ((1 + upperLimit) / 2) (999 / 1000 * upperLimit)
+hy : y < upperLimit
+h1y : 1 ≤ y
+T : ℕ
+hT : ∀ (b : ℕ), T ≤ b → maximumDensity b < upperLimit + upperLimit / 1000
+S : ℕ := max 27 T
+K : ℕ
+hSK : S ^ 3 + 1 ≤ K
+hK : 0 < K
+h :
+  ∀ (N : ℕ),
+    IsRecord K N →
+      200 * K ≤ N →
+        ∀ A ⊆ Finset.Icc 1 N,
+          IsBh A 3 →
+            A.card = Erdos241.f N 3 → N ≤ A.card ^ 3 → Spread A → Separated A N → score K N ≤ 1 + (upperLimit - 1) / 2
+hKr : 0 < ↑K
+M N : ℕ
+left✝ : N ≤ M
+hr : IsRecord K N
+hmn : score K M ≤ score K N
+A : Finset ℕ
+hs : A ⊆ Finset.Icc 1 N
+hb : IsBh A 3
+hc : A.card = maxCard N 3
+ha : A.card = Erdos241.f N 3
+hp : 0 < ↑N + ↑K
+hsmall : ¬N < S
+hTN : T ≤ N
+hn : 27 ≤ N
+hlate : ¬200 * K ≤ N
+hnpos : 0 < ↑N
+hnear : ↑(Erdos241.f N 3) ^ 3 / ↑N < upperLimit + upperLimit / 1000
+hf : ↑(Erdos241.f N 3) ^ 3 < (upperLimit + upperLimit / 1000) * ↑N
+hNK : ↑N ≤ 200 * ↑K
+hmul : upperLimit * ↑N ≤ upperLimit * (200 * ↑K)
+a✝ : 999 / 1000 * upperLimit * (↑N + ↑K) < ↑(Erdos241.f N 3) ^ 3
+⊢ False
+failed

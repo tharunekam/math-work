@@ -106,7 +106,7 @@ theorem limsup_le_one_of_late (hh : LateUpper) : upperLimit≤1 := by
       have hNK : (N:ℝ)≤200*(K:ℝ) := by exact_mod_cast (Nat.le_of_lt (Nat.lt_of_not_ge hlate))
       have hmul := mul_le_mul_of_nonneg_left hNK hpos.le
       apply le_trans _ (le_max_right _ _)
-      exact (div_le_iff₀ hp).mpr (by nlinarith only [hf,hmul])
+      exact (div_le_iff₀ hp).mpr (by nlinarith only [hf,hmul,mul_nonneg hpos.le hKr.le])
   have hgap : 0<(upperLimit-y)/2 := by linarith only [hy]
   obtain ⟨J,hJ⟩ := exists_nat_gt (y*(K:ℝ)/((upperLimit-y)/2))
   have hev : ∀ᶠ N : ℕ in atTop, maximumDensity N≤(upperLimit+y)/2 := by

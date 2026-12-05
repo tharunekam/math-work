@@ -11,7 +11,7 @@ namespace W34DifferencePrefix
 
 open W34Signed W34Difference
 
-def positiveThrough (A : Finset ℕ) (T : ℤ) : Finset ℤ :=
+noncomputable def positiveThrough (A : Finset ℕ) (T : ℤ) : Finset ℤ :=
   differenceSet A ∩ Finset.Icc 1 T
 
 theorem reflected_overlap {A : Finset ℕ} (h : IsB3 A) {a b : ℕ}
