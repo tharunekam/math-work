@@ -1,0 +1,88 @@
+name: W248 exact registered translation predecessor fork
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/geometry/OriginalRotationFork.lean'
+      - '.github/workflows/w248-registered-translation-fork.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w248-registered-translation-fork
+  cancel-in-progress: false
+jobs:
+  registered-fork:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w248/geometry
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1a6e8d6854414ca4d7e83180524c68d3c143bbcf
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: statements
+      - name: Install the pinned official Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts/src/OMAStatements receipts/build/OMAStatements
+          cp canonical/statements/mo-515077.lean receipts/src/OMAStatements/S_mo_515077.lean
+          echo '4f0551a6347516f295d8280dac1c3c329287e4e12dcd3c95804f72c68e55cd97  receipts/src/OMAStatements/S_mo_515077.lean' | sha256sum -c
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c | tee receipts/release-check.txt
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Acquire pinned project dependencies
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lean --version | tee ../receipts/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipts/lean-version.txt
+          lake exe cache get > ../receipts/cache.log 2>&1 || { tail -100 ../receipts/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../receipts/mathlib-head
+          grep -Fx 0df444a360eaa60ab8c11dca51a86af692955474 ../receipts/mathlib-head
+      - name: Compile the original complete statement and the research lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$PWD/receipts/src"
+          out="$PWD/receipts/build"
+          logs="$PWD/receipts"
+          base=evidence/research/math-fleet/workers/w248
+          cp "$base/geometry/OriginalRotationFork.lean" "$src/"
+          export LEAN_PATH="$out:$(cd formal && lake env printenv LEAN_PATH)"
+          sha256sum "$src"/OMAStatements/*.lean "$src"/*.lean | tee "$logs/sources.sha256"
+          lean -R "$src" -o "$out/OMAStatements/S_mo_515077.olean" "$src/OMAStatements/S_mo_515077.lean" 2>&1 | tee "$logs/statement.log"
+          for name in OriginalRotationFork; do
+            source="$src/$name.lean"
+            if test -f "$source"; then
+              name=$(basename "$source" .lean)
+              lean -R "$src" -o "$out/$name.olean" "$source" 2>&1 | tee "$logs/$name.log"
+              grep -E 'depends on axioms|does not depend on any axioms' "$logs/$name.log"
+              if grep -F 'sorryAx' "$logs/$name.log"; then exit 1; fi
+              if grep -E 'sorryAx|(^|[[:space:]])(sorry|admit|axiom)([[:space:]]|$)' "$source"; then exit 1; fi
+            fi
+          done
+          sha256sum "$out"/OMAStatements/*.olean "$out"/*.olean | tee "$logs/objects.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-registered-translation-fork-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
+          retention-days: 30
