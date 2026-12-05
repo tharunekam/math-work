@@ -35,7 +35,7 @@ theorem choices_complete {cap : ℕ} {xs : List ℕ} {U : Finset ℕ}
         have hf' := List.mem_cons.mp (List.mem_toFinset.mp (hs (Finset.mem_of_mem_erase hf)))
         exact List.mem_toFinset.mpr (hf'.resolve_left (Finset.mem_erase.mp hf).1)
       have he : (∏ f ∈ U, f) = x*(∏ f ∈ V, f) := (Finset.mul_prod_erase U id hx).symm
-      have hpositive : 1 ≤ x := hp x List.mem_cons_self
+      have hpositive : 1 ≤ x := hp x (by simp)
       have hcap : (∏ f ∈ V, f) ≤ cap := by
         have hle := Nat.mul_le_mul_right (∏ f ∈ V, f) hpositive
         rw [one_mul, ← he] at hle
@@ -66,5 +66,57 @@ theorem choices_complete {cap : ℕ} {xs : List ℕ} {U : Finset ℕ}
         · subst f
           simp [hx]
         · simp [hf]
+
+abbrev Child := ℕ × ℕ × ℕ × List ℕ
+
+def children (comp : ℕ → Bool) (b c D : ℕ) (xs : List ℕ) (z : ℕ) : List Child :=
+  let pairs := choices (z+1) xs
+  let out := (List.range ((z+1).log2+1)).flatMap fun k =>
+    if k = 0 then [] else (List.range (c+1)).flatMap fun j =>
+      pairs.filterMap fun a =>
+        let y := 2^k * 3^j * a.1 - 1
+        if b < y ∧ y < z ∧ y ≠ 23 ∧ y ≠ 137 ∧ y ≠ 547 ∧ comp y = false then
+          some (y, c-j, D*2^k, (y :: a.2).mergeSort Nat.ble)
+        else none
+  out.mergeSort (fun u v => Nat.ble u.1 v.1)
+
+theorem children_cover {comp : ℕ → Bool} {b c D z : ℕ} {xs : List ℕ}
+    {k : Fin ((z+1).log2+1)} {j : Fin (c+1)} {U : Finset ℕ}
+    (hn : xs.Nodup) (hp : ∀ x ∈ xs, 0 < x) (hs : U ⊆ xs.toFinset)
+    (hk : 1 ≤ k.val) :
+    let y := 2^k.val * 3^j.val * (∏ f ∈ U, f)-1
+    b < y → y < z → y ∉ ({23,137,547} : Finset ℕ) → comp y = false →
+    ∃ vs, (y,c-j.val,D*2^k.val,vs) ∈ children comp b c D xs z ∧
+      vs.toFinset = insert y (xs.toFinset \ U) := by
+  dsimp only
+  let y := 2^k.val * 3^j.val * (∏ f ∈ U, f)-1
+  change b < y → y < z → y ∉ ({23,137,547} : Finset ℕ) → comp y = false → _
+  intro hb hz he hc
+  have hn23 : y ≠ 23 := fun h => he (by simp [h])
+  have hn137 : y ≠ 137 := fun h => he (by simp [h])
+  have hn547 : y ≠ 547 := fun h => he (by simp [h])
+  have hcap : (∏ f ∈ U, f) ≤ z+1 := by
+    have ha : 1 ≤ 2^k.val * 3^j.val := Nat.succ_le_of_lt (by positivity : 0 < (2:ℕ)^k.val * 3^j.val)
+    have hm := Nat.mul_le_mul_right (∏ f ∈ U, f) ha
+    rw [one_mul] at hm
+    dsimp only [y] at hz
+    omega
+  obtain ⟨vs, hv, hs'⟩ := choices_complete hn hp hs hcap
+  let sorted := (y::vs).mergeSort Nat.ble
+  refine ⟨sorted, ?_, ?_⟩
+  · unfold children
+    simp only [List.mem_mergeSort]
+    apply List.mem_flatMap.mpr
+    refine ⟨k.val, List.mem_range.mpr k.isLt, ?_⟩
+    rw [if_neg (by omega : k.val ≠ 0)]
+    apply List.mem_flatMap.mpr
+    refine ⟨j.val, List.mem_range.mpr j.isLt, ?_⟩
+    apply List.mem_filterMap.mpr
+    refine ⟨(∏ f ∈ U, f, vs), hv, ?_⟩
+    change (if b < y ∧ y < z ∧ y ≠ 23 ∧ y ≠ 137 ∧ y ≠ 547 ∧ comp y = false then
+      some (y, c-j.val, D*2^k.val, sorted) else none) = _
+    rw [if_pos ⟨hb,hz,hn23,hn137,hn547,hc⟩]
+  · ext f
+    simp [sorted, hs']
 
 end MathFleet.W114.PositiveSelections
