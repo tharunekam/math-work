@@ -52,44 +52,58 @@ def copy_hash(source, dest):
 
 
 def download_exact(metadata, destination, chunk_size=8 * 1024 * 1024):
-    """Read explicit checked ranges; truncation never becomes a positive object receipt."""
+    """Read bounded explicit ranges and verify one digest across all original ZIP bytes."""
+    from concurrent.futures import ThreadPoolExecutor
     from http.client import IncompleteRead
     from time import sleep
+    from urllib.parse import urlsplit
 
-    url = f'https://nightly.link/tharunekam/math-work/actions/artifacts/{int(metadata["id"])}.zip'
+    origin = f'https://nightly.link/tharunekam/math-work/actions/artifacts/{int(metadata["id"])}.zip'
     size = metadata["size_in_bytes"]
+
+    def get_range(start, address):
+        stop = min(size, start + chunk_size)
+        interval = f"bytes={start}-{stop - 1}"
+        headers = {
+            "Range": interval,
+            "x-ms-range": interval,
+            "Accept-Encoding": "identity",
+            "User-Agent": "W113 native object export readback",
+        }
+        for attempt in range(3):
+            try:
+                with urlopen(Request(address, headers=headers), timeout=65) as response:
+                    correct_range = f"bytes {start}-{stop - 1}/{size}"
+                    if response.status != 206 or response.headers.get("Content-Range") != correct_range:
+                        raise ValueError("Storage returned a different ZIP byte range")
+                    actual = response.url
+                    block = response.read(stop - start + 1)
+                if len(block) != stop - start:
+                    raise ValueError("Truncated original ZIP byte range")
+                return block, actual
+            except (OSError, IncompleteRead, ValueError):
+                if attempt == 2:
+                    raise
+                address = origin
+                sleep(attempt + 1)
+
+    first, redirected = get_range(0, origin)
+    host = urlsplit(redirected).hostname or ""
+    address = redirected if host.endswith(".blob.core.windows.net") else origin
     total = hashlib.sha256()
-    with destination.open("wb") as target:
-        for start in range(0, size, chunk_size):
-            stop = min(size, start + chunk_size)
-            interval = f"bytes={start}-{stop-1}"
-            headers = {
-                "Range": interval,
-                "x-ms-range": interval,
-                "Accept-Encoding": "identity",
-                "User-Agent": "W113 native object export readback",
-            }
-            for attempt in range(3):
-                try:
-                    with urlopen(Request(url, headers=headers), timeout=60) as response:
-                        if (
-                            response.status != 206
-                            or response.headers.get("Content-Range")
-                            != f"bytes {start}-{stop-1}/{size}"
-                        ):
-                            raise ValueError("Storage returned a different ZIP byte range")
-                        block = response.read(stop - start + 1)
-                    if len(block) != stop - start:
-                        raise ValueError("Truncated GitHub artifact byte range")
-                    break
-                except (OSError, IncompleteRead, ValueError):
-                    if attempt == 2:
-                        raise
-                    sleep(attempt + 1)
-            total.update(block)
-            target.write(block)
+    workers = 4
+    with destination.open("wb") as target, ThreadPoolExecutor(max_workers=workers) as pool:
+        target.write(first)
+        total.update(first)
+        for start in range(chunk_size, size, workers * chunk_size):
+            offsets = range(start, min(size, start + workers * chunk_size), chunk_size)
+            futures = [pool.submit(get_range, offset, address) for offset in offsets]
+            for future in futures:
+                block, _ = future.result()
+                target.write(block)
+                total.update(block)
     if destination.stat().st_size != size or "sha256:" + total.hexdigest() != metadata["digest"]:
-        raise ValueError("Complete original ZIP differs from the GitHub artifact metadata")
+        raise ValueError("Complete original ZIP differs from its registered GitHub artifact")
 
 
 def sources(path, region):
@@ -132,10 +146,11 @@ def tar_object_hashes(zstd_path):
     return hashes
 
 
-def inspect(region, artifact, original_zip, source_tar, previous_zip=None):
+def inspect(region, artifact, original_zip, source_tar, previous_zip=None, streamed=None):
     run, head, source_head, modules, leaves, policies = RUNS[region]
     assert artifact["size_in_bytes"] == original_zip.stat().st_size
-    assert "sha256:" + hash_file(original_zip) == artifact["digest"]
+    original_digest = hash_file(original_zip) if streamed is None else streamed["zip_sha256"]
+    assert "sha256:" + original_digest == artifact["digest"]
     assert artifact["workflow_run"]["id"] == run and artifact["workflow_run"]["head_sha"] == head
     assert artifact["workflow_run"]["head_branch"] == "research/math-fleet/w113"
     assert (
@@ -213,12 +228,16 @@ def inspect(region, artifact, original_zip, source_tar, previous_zip=None):
         finally:
             if borrowed:
                 borrowed.close()
-        with tempfile.TemporaryDirectory(prefix="w113-regional-") as temp:
-            zstd = Path(temp) / "regional.tar.zst"
-            with archive.open(by_name[key + ".tar.zst"]) as source, zstd.open("wb") as destination:
-                count, hashed = copy_hash(source, destination)
-            assert (count, hashed) == (meta["bytes"], meta["sha256"])
-            assert tar_object_hashes(zstd) == by_module
+        if streamed is not None:
+            assert (streamed["object_archive_bytes"], streamed["object_archive_sha256"]) == (meta["bytes"], meta["sha256"])
+            assert streamed["file_sha256"] == by_module
+        else:
+            with tempfile.TemporaryDirectory(prefix="w113-regional-") as temp:
+                zstd = Path(temp) / "regional.tar.zst"
+                with archive.open(by_name[key + ".tar.zst"]) as source, zstd.open("wb") as destination:
+                    count, hashed = copy_hash(source, destination)
+                assert (count, hashed) == (meta["bytes"], meta["sha256"])
+                assert tar_object_hashes(zstd) == by_module
     return {
         "run": run,
         "worker_commit": head,
