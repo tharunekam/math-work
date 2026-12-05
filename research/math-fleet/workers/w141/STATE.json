@@ -30,21 +30,21 @@
       "source_bytes": 368101,
       "independent_replay": "cert/full-source-audit.json",
       "upstream_lint": "cert/lint.json",
-      "official_status": "awaiting pinned stock checker after row-evaluation and conditional repairs"
+      "official_status": "The stock checker rejected generation 3 with an empty diagnostic."
     },
     "quotient": {
-      "sha256": "1eaa98d002bcd194ed8c58bd509c00c48eac03a5d227c1ebe67f42b3a4b84fc4",
-      "source_bytes": 70546,
+      "sha256": "6664adafca65797aba86d34f5bd4b046434f3a7a4361f104c479aed3c5000cd9",
+      "source_bytes": 70570,
       "independent_replay": "quotient/source-audit.json",
       "upstream_lint": "quotient/lint.json",
-      "official_status": "awaiting pinned stock checker after row-evaluation and conditional repairs"
+      "official_status": "pending stock verification after replacing the unresolved Bool.and_eq_true.mp projection with a direct simplification"
     },
     "subgraph": {
-      "sha256": "b0751c9e1db712d6b8da72dbcfcae0e05b1f7d849722b76fe3428ae9fcb7e9f0",
-      "source_bytes": 54589,
+      "sha256": "7b250e8625be9c1c7944151220f7e6f6f32be26a4171fbccaa6f67ae10ac13a3",
+      "source_bytes": 54613,
       "independent_replay": "subgraph/source-audit.json",
       "upstream_lint": "subgraph/lint.json",
-      "official_status": "awaiting pinned stock checker after row-evaluation and conditional repairs",
+      "official_status": "pending stock verification after replacing the unresolved Bool.and_eq_true.mp projection with a direct simplification",
       "kernel_probes": {
         "eight_isolated_successes": "checker/numeric-47513299867.json",
         "repeat_and_combined": "checker/numeric-47515040909.json",
@@ -54,7 +54,7 @@
       }
     }
   },
-  "verification": "The stock checker rejected the previous candidates. The new sources use bounded range scans for neighbor names and mask keys, apply the degree bound before the powerset image, and explicitly expose each action conditional. All three sources pass exact-target lint and the independent finite certificate checks. Acceptance awaits the stock Lean checker.",
+  "verification": "The corrected 57- and 35-row files differ from generation 3 only by expanding the boolean conjunction with simp and destructuring the resulting pair. Both pass the canonical exact-target linter and independent source replay. An official accepted kernel receipt is pending.",
   "previous_official_run": {
     "run": "https://github.com/tharunekam/math-work/actions/runs/47502702988",
     "source_commit": "8212438d8992655fa33aebc19a656df450c4b6ee",
@@ -93,5 +93,21 @@
     ],
     "first_kernel_receipt": "checker/analytic-47515925741.json",
     "formal_work": "The triangle-free root proof and triangle intersection argument are being checked as analytic modules. The official whole-theorem workflows use the independent finite graph certificate."
+  },
+  "generation_3_official_runs": {
+    "source_commit": "ddf824c13713674aa25306ff29b6432bf402708e",
+    "full_tree": {
+      "run": 47513213289,
+      "verdict": "rejected",
+      "archive": "checker/full-47513213289.zip",
+      "sha256": "2b3845710282b887fdf84a37eb67ea8d609396ef8855b94ebc560c4460adbe53"
+    },
+    "quotient": {
+      "run": 47513213291,
+      "verdict": "rejected",
+      "archive": "checker/quotient-47513213291.zip",
+      "sha256": "d02eb54783083ef455275e207cdc778f909e0c527afff6da61c4575205fce83b",
+      "error": "Unknown constant Bool.and_eq_true.mp at line 542; the dependent rcases failed. The checker continued to the OMA.solution axiom audit."
+    }
   }
 }

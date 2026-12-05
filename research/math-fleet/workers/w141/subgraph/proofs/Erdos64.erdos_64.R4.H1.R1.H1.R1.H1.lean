@@ -539,7 +539,8 @@ theorem quotient_sound {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel
     simp only [cycleWitness, Bool.and_eq_true] at checked
     exact witnessed_sound grown h4 h8 checked.1 (linked_sound grown checked.2)
   · rw [if_neg odd] at checked
-    obtain ⟨less, copy⟩ := Bool.and_eq_true.mp checked
+    simp only [Bool.and_eq_true] at checked
+    obtain ⟨less, copy⟩ := checked
     have earlier := of_decide_eq_true less
     obtain ⟨zs, sub⟩ := copyOK_sound grown _ _ copy
     exact ih _ earlier (lt_trans earlier hi) zs sub
