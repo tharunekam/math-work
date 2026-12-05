@@ -33,14 +33,16 @@ theorem HCComparedTrace.reads {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : 
     subst_vars
     exact .north dir ih
 
-theorem hcBackPath_compared (s : Finset Cell) (t : HCGrid) (p : Cell)
-    (fuel : ℕ) (a : Cell) (xs : List Cell) (h : hcBackPath s t p fuel a = some xs) :
-    HCComparedTrace s t p a xs := by
-  have reads := hcBackPath_reads s t p fuel a xs h
+theorem HCBackReads.compared {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : List Cell}
+    (reads : HCBackReads s t p a xs) : HCComparedTrace s t p a xs := by
   induction reads with
   | done => exact .done
   | west dir _ ih => exact .west rfl dir ih
   | north dir _ ih => exact .north rfl dir ih
+
+theorem hcBackPath_compared (s : Finset Cell) (t : HCGrid) (p : Cell)
+    (fuel : ℕ) (a : Cell) (xs : List Cell) (h : hcBackPath s t p fuel a = some xs) :
+    HCComparedTrace s t p a xs := (hcBackPath_reads s t p fuel a xs h).compared
 
 theorem HCComparedTrace.west_dir {s : Finset Cell} {t : HCGrid} {p a : Cell}
     {xs : List Cell} {i j : ℕ} (tr : HCComparedTrace s t p a xs) (edge : HCWestIn i j xs) :
