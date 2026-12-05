@@ -1,0 +1,63 @@
+name: Check the antipodal convex-hull deletion lemmas
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-antipodal-hull.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-antipodal-hull
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Compile the independent hull lemma
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          cp "$packet/symmetry/AntipodalHull.lean" AntipodalHull.lean
+          echo "::group::AntipodalHull"
+          sha256sum AntipodalHull.lean
+          echo "+ lean -o AntipodalHull.olean AntipodalHull.lean"
+          set +e
+          lean -o AntipodalHull.olean AntipodalHull.lean 2>&1 | tee AntipodalHull.log
+          status=("${PIPESTATUS[@]}")
+          set -e
+          echo "Lean exit ${status[0]}"
+          test "${status[0]}" = 0 && test "${status[1]}" = 0
+          python "$packet/checks/audit_lean_log.py" AntipodalHull.lean AntipodalHull.log
+          echo "::endgroup::"
