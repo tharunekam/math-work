@@ -1,0 +1,55 @@
+name: W117 certify signed descriptions for all Green17 cuts
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths:
+      - '.github/workflows/w117-green17-signed-states.yml'
+      - 'research/math-fleet/workers/w117/chunk-verification/SignedOfCut.lean'
+      - 'research/math-fleet/workers/w117/chunk-verification/signed_states.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          prefix=$("$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --print-prefix)
+          echo "LEAN_EXE=$prefix/bin/lean" >> "$GITHUB_ENV"
+      - name: Check exact signed descriptions and their geometric consequence
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="research/math-fleet/workers/w117/chunk-verification"
+          mkdir signed
+          echo "a44bd4152a00e5b09a5b60d7a56377d0b0bb6b40357b71c5000848f171f96609  $packet/verified/cut006-objects.tar.xz" | sha256sum -c
+          tar -xJf "$packet/verified/cut006-objects.tar.xz" -C signed
+          cp "$packet/SignedOfCut.lean" signed/
+          python "$packet/signed_states.py" research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2354/hitting-formal/ChunkedEightAudit.lean signed
+          cd signed
+          export LEAN_PATH="$PWD"
+          "$LEAN_EXE" --version | tee version.txt
+          for module in SignedOfCut AllSignedStates; do
+            { time "$LEAN_EXE" -Dexponentiation.threshold=1024 -j 1 -M 4200 -s 32768 -o "$module.olean" "$module.lean"; } 2>&1 | tee "$module.log"
+            if grep -E 'warning:|error:|sorryAx|Lean.ofReduceBool' "$module.log"; then exit 1; fi
+          done
+          grep -F "'GreenHitting.signedConsequence220' depends on axioms:" AllSignedStates.log
+          sha256sum *.lean SignedOfCut.olean AllSignedStates.olean signed-coordinates.json | tee digests.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: signed-descriptions-all-221
+          path: |
+            signed/*.lean
+            signed/SignedOfCut.olean
+            signed/AllSignedStates.olean
+            signed/*.log
+            signed/*.json
+            signed/*.txt
