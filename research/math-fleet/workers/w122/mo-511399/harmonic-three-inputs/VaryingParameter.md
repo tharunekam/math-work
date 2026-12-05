@@ -1,0 +1,23 @@
+# No algebraic curve carries infinitely many positive integral models with varying n
+
+Fix a positive integer a. On the harmonic four-mark family, T=n+[n(n²−4)/a]b and T²−(n²−3)z²=3. Every algebraic curve on this surface with nonconstant n contains only finitely many positive integral (n,b,z), n≥3. This holds for every curve degree and genus. Each fixed n still has infinitely many models; the theorem describes what happens when n varies.
+
+In fact it suffices that T−n vanishes at every regular point with n=2, and that T tends to infinity along any integral sequence with n tending to infinity. Both conditions follow from the displayed polynomial expression when b is positive.
+
+Take the affine curve in the full coordinates (n,b,z) and its smooth projective normalization C. An irreducible component with infinitely many rational points is defined over Q and geometrically irreducible. The finitely many singular points can be removed. The normalization is integral over the affine coordinate ring, so the integer points lift to S-integral points after clearing a finite set of fixed constants. By Siegel, C has genus zero and the complement of the affine normalization has at most two geometric points. https://doi.org/10.1007/s00209-022-03030-7
+
+In fact this complement is one closed point over Q. It cannot be empty since n is nonconstant. If both geometric points were rational, choose a rational coordinate u on C vanishing at one and with a simple pole at the other. The affine normalization has coordinate ring Q[u,u⁻¹], integral over the original affine ring. Each of u and u⁻¹ satisfies a monic equation with coefficients in Q[n,b,z]. On integer triples these equations have coefficients with uniformly bounded denominators, independent of the triple. Multiplying u and u⁻¹ by a fixed positive integer clears those denominators in their respective monic equations, so both have uniformly bounded rational denominators. Only finitely many rational u can meet this condition. Thus the removed geometric points comprise either one rational point or one conjugate pair. Since n has a pole somewhere, it has a pole at every geometric point of this single closed point. In particular every preimage of n=2 lies in the affine normalization where b,z are regular.
+
+In the function field F=Q(C), adjoin r with r²=n²−3. If r already belongs to F, U=n+r is a nonconstant unit on the affine normalization, with inverse (n−r)/3. Its principal divisor is supported on a single closed point, which is impossible for a nonconstant function since a principal divisor has degree zero. Thus L=F(r) is a field extension of degree two, possibly enlarging the constant field. At the pole of n, (r/n)²=1−3/n² has the two distinct simple residue roots +1,−1. The quadratic extension therefore splits into two distinct places above this closed point. At all other places r is integral.
+
+Now the functions U=n+r and V=T+zr in L satisfy
+     
+    U(n−r)=3,     V(T−zr)=3.
+
+Each is a unit away from just those two places. Their divisors lie in the rank-one group of degree-zero divisors supported on those places. The function U is nonconstant since n=(U+3/U)/2. Hence V^e=γU^m for some positive integer e, integer m, and constant γ in the full constant field of L. This argument allows any algebraic enlargement of constants.
+
+Fix one geometric component after embedding that constant field into an algebraic closure. The nonconstant function U on its compact normalization is surjective. Choose points with U=1 and U=3 on this same component. Both have n=2 and hence regular b,z, T=2. Since r²=1 and z²=1 there, each V belongs to {1,3}. Taking the quotient of the two evaluations of the displayed relation yields 3^m=(V(3)/V(1))^e. Therefore m is 0,e or −e.
+
+If m=0 then V, and consequently T=(V+3/V)/2, is constant. The positive integral triples would have n unbounded since each fiber of the nonconstant n on a curve is finite. But T≥n there. If m=e then V/U is constant, its value at U=1 is exactly one, and V=U. If m=−e then VU is constant and its value at U=1 is exactly three, giving V=3/U. These evaluations determine the constants including their possible root-of-unity factors. In the last two cases T=n identically, so b=0 on the dense open set with n(n²−4)≠0. Both contradict infinitely many positive integral triples.
+
+A finite collection of algebraic curves with varying n therefore cannot produce the known infinite discrete family by specializing an integer parameter on those curves. This conclusion leaves untouched the known Pell curves at each fixed n and any additional marked fibers that might occur individually.

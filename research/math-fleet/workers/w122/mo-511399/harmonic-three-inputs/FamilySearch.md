@@ -1,0 +1,9 @@
+# Finite search in the harmonic families
+
+For n=3,…,2048, all admissible a and 1≤b≤10¹⁵⁰, chebyshev_family.py enumerates every solution of T²−(n²−3)z²=3 with T=n+[n(n²−4)/a]b and z positive. It visited 1,947,738 convergents and verified the four integral ordinates on all 787 nondegenerate source tuples. Primitive normalization divides all three coefficients by their gcd and multiplies the marked inputs by that gcd. This produced 485 distinct ordered models.
+
+Completeness follows since gcd(T,z)=1 and 3 does not divide z. For a solution choose 0≤r<3 with T≡rz (mod 3) and put p=(T−rz)/3. Then |p/z−(√D−r)/3|=1/[z(T+√D z)]<1/(2z²), D=n²−3. Thus p/z is an ordinary reduced continued-fraction convergent. The program enumerates all possible r and stops each recurrence only when its denominator exceeds the explicit maximum z.
+
+On all 485 models, exact integer-square tests after modular sieving gave no further positive input through 262,144 (210,553 exact integer roots tested). On the 26 sources with second primitive coefficient below 10¹², the same search through 1,048,576 gave no further positive input (14,142 exact tests). The finite range here is independent of the all-height results on two specified fibers in CompleteRankFive.md.
+
+To reproduce, run python chebyshev_family.py --output harmonic-models.txt and feed the file into the coefficient_screen.cpp program from the coefficient-neighbors packet with bound 262144. The first program checks all four designated ordinates exactly, including any outside the search bound. The finite counts in this note were also obtained in an independent JavaScript BigInt implementation.
