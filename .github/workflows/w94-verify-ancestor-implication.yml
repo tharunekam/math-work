@@ -1,0 +1,123 @@
+name: W94 ancestor implication
+on:
+  push:
+    branches: [research/math-fleet/w94]
+    paths: [.github/workflows/w94-verify-ancestor-implication.yml]
+permissions:
+  contents: read
+jobs:
+  bridge:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w94'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2c5a406cf4e1495516aeefc7fa2548cd69f71f76
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w94/AncestorImplication.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+          path: witness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w35/hosted/elan-init.sh
+            /research/math-fleet/workers/w35/official-forest-v2/canonical-cache.tar.gz
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 96afaee5bdb1beee8496319c0513faccc76625ed
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/proof_checkout.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage canonical declarations and pin source identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results formal/OMAReductions
+          python3 - <<'PY'
+          import hashlib, json, re, shutil, subprocess, tarfile
+          from pathlib import Path
+          def git(directory, *args):
+              return subprocess.check_output(["git", "-C", directory, *args], text=True).strip()
+          assert git("canonical","rev-parse","HEAD") == "96afaee5bdb1beee8496319c0513faccc76625ed"
+          assert git("formal","rev-parse","HEAD") == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          assert git("worker","rev-parse","HEAD") == "2c5a406cf4e1495516aeefc7fa2548cd69f71f76"
+          rows = []
+          pack = Path("witness/research/math-fleet/workers/w35/official-forest-v2/canonical-cache.tar.gz")
+          assert hashlib.sha256(pack.read_bytes()).hexdigest() == "3a7edc4678775af7da5225f19d97f766886278161b127900c97977943fd797c7"
+          with tarfile.open(pack) as ar:
+              for rel in ["reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.lean","reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.lean","reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.lean","reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean","reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean","reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean","reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean","reductions/Erdos1052.erdos_1052.R1.H2.R1.lean","reductions/Erdos1052.erdos_1052.R1.lean"]:
+                  blob = git("canonical", "rev-parse", "HEAD:" + rel)
+                  data = ar.extractfile(rel).read()
+                  if hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() != blob:
+                      data = subprocess.check_output(["git","-C","canonical","cat-file","blob",blob])
+                  assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == blob
+                  module = 'R_' + re.sub(r'[^A-Za-z0-9]', '_', Path(rel).stem) + '.lean'
+                  Path("formal/OMAReductions", module).write_bytes(data)
+                  rows.append(dict(path=rel, module=module, git_blob=blob, sha256=hashlib.sha256(data).hexdigest()))
+          assert len(rows) == 9
+          Path("results/prerequisites.json").write_text(json.dumps(rows, indent=2)+"\n")
+          src = "research/math-fleet/workers/w94/AncestorImplication.lean"
+          assert git("worker", "hash-object", src) == "e7dda7bd744eecd6e926b05d6021bfa58e19d78c"
+          for out in ("formal/AncestorImplication.lean", "results/AncestorImplication.lean"):
+              shutil.copyfile(Path("worker",src), out)
+          with Path("formal/lakefile.toml").open("a") as f:
+              f.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PY
+      - name: Install Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="witness/research/math-fleet/workers/w35/hosted/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$p" | sha256sum --check
+          sh "$p" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Compile exact bridge and check transitive axioms
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          exec > >(tee ../results/lean.stdout.log) 2> >(tee ../results/lean.stderr.log >&2)
+          set -x
+          lean --version | tee ../results/version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          lake build OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2_R3_H1_R1_H2_R1 > ../results/build.log 2>&1
+          lake env lean -DwarningAsError=true AncestorImplication.lean
+          cp AncestorImplication.lean BridgeAudit.lean
+          printf '\n#print axioms _root_.W94.ancestor_implies_w35\n' >> BridgeAudit.lean
+          lake env lean -DwarningAsError=true BridgeAudit.lean | tee ../results/axioms.log
+          python3 - <<'PY'
+          import re, pathlib
+          s = pathlib.Path("../results/axioms.log").read_text().strip()
+          if s != "'W94.ancestor_implies_w35' does not depend on any axioms":
+              m = re.fullmatch(r"'W94\.ancestor_implies_w35' depends on axioms: \[([^\]]*)\]", s)
+              assert m and {a.strip() for a in m[1].split(",")} <= {"propext","Classical.choice","Quot.sound"}, s
+          PY
+          echo 'exit code 0' > ../results/exit-status.txt
+      - name: Hash outputs
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          (cd results && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w94-ancestor-implication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
