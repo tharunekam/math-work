@@ -60,10 +60,14 @@ jobs:
                       raise ValueError('profile too large')
                   parser = VisibleProfile()
                   parser.feed(body.decode('utf-8'))
+                  handle_hits = 0
                   for i,v in enumerate(parser.words):
-                      if any(q in v.lower() for q in ('points','rank','solved','taken')):
-                          if i<180:
-                              print('profile',i,parser.words[max(0,i-3):i+4])
+                      item = v.strip().lower()
+                      if 'tharunekam' in item and len(v)<300 and handle_hits<12:
+                          print('account_context',i,parser.words[max(0,i-3):i+22])
+                          handle_hits += 1
+                      if item in ('points','rank','solved','taken','total points','points rank','open problems solved','lean proofs'):
+                          print('stat_context',i,parser.words[max(0,i-3):i+4])
                   print('profile_stamp',datetime.datetime.now(datetime.timezone.utc).isoformat(),res.status,
                         'sha256',hashlib.sha256(body).hexdigest())
           except (OSError,ValueError) as e:
