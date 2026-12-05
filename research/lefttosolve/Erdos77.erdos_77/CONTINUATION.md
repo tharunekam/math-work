@@ -233,3 +233,7 @@ Read [HornClosure.md](HornClosure.md). Pair-expanded 2-SAT criterion (83) is exa
 ## Successor: verified HornClosure
 
 Pinned check 47452347284 passed all nine modules (41 declaration audits, seven new), zero Lean warnings/errors, approved axioms only. Promoted exact verified source with SHA-256 `ef69665321921b3318ec52c5e6e521b550dd4e84886cdf0f92173498cd012308`. Checked dependency hashes match previous records. See [receipt](HostedHelperCheck.run47452347284.json). There are now 32 verified helpers. The full parent remains open with two holes.
+
+## Successor: one-color-conditioned full witness census
+
+Read [OneColorSelection.md](OneColorSelection.md). Exact product (87) follows from opposite-color rectangle linearity under independent one-per-red choices. All red rectangles are deterministically killed. Capped endpoint charge (88) uses exact violation probabilities; minimal red transversals give private witness fans (89). The new Lean draft awaits pinned verification; no parent result.
