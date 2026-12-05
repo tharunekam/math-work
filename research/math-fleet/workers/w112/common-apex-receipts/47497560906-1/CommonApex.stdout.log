@@ -1,0 +1,47 @@
+CommonApex.lean:120:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h t
+in the target expression
+  (fun t => h t + w t) t = 0
+
+m p : ℕ
+X R : Family m
+hX : IsComplex X
+dimX : HasDim X (p + 2)
+acX : Acyclic X
+a : Fin m
+degrees : ∀ r ∈ R, Finset.card r = p + 2
+off : ∀ r ∈ R, a ∉ r
+unused : ∀ r ∈ R, ∀ v ∉ r, insert v r ∉ X
+cover : Covered X R (p + 2)
+J : Family m
+hJ : J ⊆ candidates R (p + 2)
+fresh : ∀ t ∈ J, t ∉ X
+coords : ∀ (f : Face m → ℤ), Supported (candidates R (p + 2)) f → ∃! w, Supported J w ∧ ∀ s ∉ X, bd w s = bd f s
+U : Family m := tops a R
+kinds : ∀ {t : Face m}, t ∈ J → Finset.card t = p + 3 ∧ avoids R t
+uinfo : ∀ {t : Face m}, t ∈ U → Finset.card t = p + 3 ∧ t ∉ X
+apart : ∀ {t : Face m}, t ∈ J → t ∈ U → False
+z : Face m → ℤ
+gz : Grade (p + 1 + 1) z
+cz : ∀ (s : Finset (Fin m)), bd z s = 0
+h : Face m → ℤ := sectionChain a R z
+sh : Supported U h
+gh : Grade (p + 3) h
+d : Face m → ℤ := fun t => z t + -1 * bd h t
+gd : Grade (p + 2) d
+cd : ∀ (t : Face m), bd d t = 0
+vanish : ∀ r ∈ R, d r = 0
+f : Face m → ℤ
+gf : Grade (p + 3) f
+fill : ∀ (t : Finset (Fin m)), bd f t = d t
+away : ∀ (t : Face m), (∃ r ∈ R, r ⊆ t) → f t = 0
+sf : Supported (candidates R (p + 2)) f
+w : Face m → ℤ
+unique : ∀ (y : Face m → ℤ), (fun w => Supported J w ∧ ∀ s ∉ X, bd w s = bd f s) y → y = w
+sw : Supported J w
+rep : ∀ s ∉ X, bd w s = bd f s
+t : Finset (Fin m)
+nz : (fun t => h t + w t) t ≠ 0
+hu : t ∉ U
+no : t ∉ J
+⊢ (fun t => h t + w t) t = 0
