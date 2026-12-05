@@ -31,3 +31,23 @@ Finally v=2^(L+hᵥ)/W(Tᵥ)>2^hᵥ(X−1). This gives a prime >2^(2L+3). The fu
       > 2^[a+(3L²+9L)/2+6].
 
 Here (1+u)^(L+2)<2 for L≥5 by the binomial expansion and (L+2)/2ᴸ≤1/2. Substituting L≥2·10¹¹ proves the stated bounds. Under the stronger hypothesis Ω(m)>R+1, the [prime-power cutoff](HUNDRED-BILLION-CUTOFF.md) separately gives a≥2·10²² and hence n>2^(8·10²²). The full statements are written proofs supported by exact finite replays. Their Lean formalizations are incomplete.
+
+## Several components and the twin Mersenne exponent conjecture
+
+The [squarefree odd-support classification](SQUAREFREE-ODD-SUPPORT.md) leaves only the index d=3 as a possible free odd-support squarefree component. Let η be 1 if this free component occurs and 0 otherwise, and put
+
+    k = max(0, τ(m)−R−1−η).
+
+Then at least k distinct free components have odd support and non-squarefree index. Their parameters s are distinct, since equal s would require the same ordinary least terminal. Each produces the twin Mersenne exponent pair (2s+1,2s+3). The [first-missing-vertex proof](PERIODIC-FIRST-MISSING.md) gives 645120 dividing s+1, and the unrestricted cutoff gives s≥10¹¹. These two facts together give s≥100000051199.
+
+Write s₀=100000051199 and P=645120. Sorting any k of the components gives sᵢ≥s₀+iP for 0≤i<k. The components have disjoint ordinary vertices. Applying the per-component count and product proofs above therefore gives
+
+    number of ordinary odd prime factors ≥ k(2s₀+2)+P k(k−1),
+
+and for k≥1,
+
+    log₂(n) > a + ∑_{0≤i<k} [6(s₀+iP)² + 9(s₀+iP) + 6].
+
+In particular, one excess component forces at least 200,000,102,400 ordinary odd prime factors. In the logarithmic bound the factor 2ᵃ is included just once, since the subproducts being multiplied here contain only odd primes.
+
+Liang Li's [twin Mersenne exponent conjecture](https://mathoverflow.net/questions/403391/twin-mersenne-exponent-conjecture) asserts in particular that the largest such pair is (17,19). That assertion would imply τ(m)≤R+1+η for every n in this binary-valuation class. Unconditionally, any counterexample to that divisor bound produces a pair above 200 billion, and unbounded τ(m)−R across such integers would imply infinitely many distinct twin Mersenne exponent pairs. The implications above leave the twin Mersenne conjecture open.
