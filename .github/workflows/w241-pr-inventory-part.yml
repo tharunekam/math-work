@@ -1,0 +1,58 @@
+name: Read a bounded part of the complete open and recent pull request inventory
+on:
+  workflow_call:
+    inputs:
+      slot:
+        required: true
+        type: number
+      previous:
+        required: true
+        type: number
+      source_run:
+        required: false
+        type: number
+        default: 0
+      source_commit:
+        required: false
+        type: string
+        default: ''
+    outputs:
+      complete:
+        value: ${{ jobs.read.outputs.complete }}
+      progress:
+        value: ${{ jobs.read.outputs.progress }}
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    outputs:
+      complete: ${{ steps.census.outputs.complete }}
+      progress: ${{ steps.census.outputs.progress }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w241/next-census
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.previous >= 0
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run || github.run_id }}
+          name: w241-pr-inventory-${{ inputs.previous }}-${{ inputs.source_commit || github.sha }}
+          path: filings/
+      - id: census
+        name: Read and validate immutable file lists from the recorded cursor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w241/next-census/pr_inventory.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-pr-inventory-${{ inputs.slot }}-${{ github.sha }}
+          path: filings/state.json.gz
+          if-no-files-found: error
+          retention-days: 30
