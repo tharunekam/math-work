@@ -8515,7 +8515,6 @@ theorem localizationProdMap_apply (x : R) (p : minimalPrimes R) :
   haveI := p.2.isPrime
   localizationProdMap R x p = algebraMap R (Localization.AtPrime p.1) x :=
  rfl
-variable {R} in
 lemma nilradical_eq_sInf_minimalPrimes :
   nilradical R = sInf (minimalPrimes R) := by
  rw [nilradical_eq_sInf]
