@@ -1,0 +1,200 @@
+name: W40 shortened 35244-visit geometric proof in the upstream six-GiB batch sandbox
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-witness-tape-official.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape/official-request.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 75
+    env:
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+      OMA_CHECK_GIT_SOURCE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/canonical-prerequisites.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/formal-source-provenance.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/native_lake.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/reflection-candidate/warm_check.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/occurrence-queue/serial-variant/scoped_batch.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape/official-request.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean.xz
+      - name: Read the pinned revisions from the candidate request
+        id: request
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          root = Path('evidence') / os.environ['PACKET'] / 'resume-g2/world-board/witness-tape'
+          request = json.loads((root / 'official-request.json').read_bytes())
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              for key in ('upstream_base', 'formal_conjectures', 'cache_commit'):
+                  value = request[key]
+                  if not re.fullmatch('[0-9a-f]{40}', value):
+                      raise ValueError(key)
+                  print(f'{key}={value}', file=out)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: canonical
+          ref: ${{ steps.request.outputs.upstream_base }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/batch-check.yml
+            /tools/
+            /data/catalog.json
+            /reductions/Erdos107.erdos_107*
+            /statements/Erdos107.erdos_107*
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: ${{ steps.request.outputs.formal_conjectures }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          path: native-seed
+          ref: ${{ steps.request.outputs.cache_commit }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/native-lake/complete
+      - name: Verify the exact current upstream prerequisite, checker and target presence
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 2e623570ffe2d0a069edaa2079ebf88a97070843
+          test "$(git rev-parse HEAD:reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean)" = bbf68921225f11cb14b6ef57171b2ef4841fdd2f
+          test "$(git rev-parse HEAD:tools/check.sh)" = 86418813a1ec40ac6f59c89920c7201c5788af1a
+          test "$(git rev-parse HEAD:tools/batch_check.sh)" = e85399f5ac134e0734ada759c5737f37d59776b7
+          test "$(git rev-parse HEAD:.github/workflows/batch-check.yml)" = 9ae6ae58df1a3c515e8bad7f61873032d4437408
+          git ls-tree HEAD -- "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean" > "$RUNNER_TEMP/w40-canonical-path"
+          if test -s "$RUNNER_TEMP/w40-canonical-path"; then
+            cat "$RUNNER_TEMP/w40-canonical-path"
+            exit 1
+          fi
+      - name: Restore the pinned Lean toolchain and its Mathlib cache
+        run: |
+          set -euo pipefail
+          script="evidence/$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum -c
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p results
+          cd formal
+          "$HOME/.elan/bin/lean" --version | tee ../results/lean-version.txt
+          grep -F 819816b2 ../results/lean-version.txt
+          "$HOME/.elan/bin/lake" exe cache get > ../results/mathlib-cache.log 2>&1 || "$HOME/.elan/bin/lake" exe cache get >> ../results/mathlib-cache.log 2>&1
+      - name: Run official lint, stage the exact target, and authenticate the native seed on the new base
+        run: |
+          set -euo pipefail
+          root="evidence/$PACKET/resume-g2/occurrence-queue"
+          staged="$root/witness-tape-driver"
+          mkdir -p "$staged"
+          cp "$root/serial-variant/scoped_batch.py" "$staged/"
+          cp "$root/../world-board/witness-tape/official-request.json" "$root/../world-board/witness-tape/"*.lean.xz "$staged/"
+          cmp "$root/serial-variant/scoped_batch.py" "$staged/scoped_batch.py"
+          python3 "$staged/scoped_batch.py" materialize
+          driver="evidence/$PACKET/resume-g2/occurrence-official-stage/warm_check.py"
+          python3 "$driver" prepare
+          python3 "$driver" restore
+      - name: Retain the exact candidate and all provenance before proof checking
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-witness-tape-inputs-${{ github.sha }}
+          path: |
+            results/*.lean
+            results/*.json
+            results/*.txt
+          retention-days: 30
+          if-no-files-found: error
+      - name: Ask Lake to reuse current native products and repair stale dependencies normally
+        run: |
+          set -euo pipefail
+          driver="evidence/$PACKET/resume-g2/hosted/native_lake.py"
+          python3 "$driver" verify-cache || python3 "$driver" repair-cache
+      - name: Retain the genuine native recheck separately
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-witness-tape-warm-${{ github.sha }}
+          path: |
+            results/lake-no-build-recheck*
+            results/fresh-runner*
+            results/native-seed.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Verify the real Ubuntu 26.04 cgroup and upstream bubblewrap capability
+        run: |
+          set -euo pipefail
+          command -v bwrap >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap; }
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          python3 "evidence/$PACKET/resume-g2/occurrence-queue/witness-tape-driver/scoped_batch.py" preflight
+      - name: Retain the one-file input and measured limits before the batch sandbox starts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-witness-tape-cap-${{ github.sha }}
+          path: |
+            results/batch-input.json
+            results/scope-preflight.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Run upstream batch_check.sh with an external cgroup observer
+        run: |
+          set -euo pipefail
+          driver="evidence/$PACKET/resume-g2/occurrence-queue/witness-tape-driver/scoped_batch.py"
+          (
+            set +e
+            python3 "$driver" check > "$RUNNER_TEMP/occurrence-batch.log" 2>&1
+            rc=$?
+            echo "$rc" > "$RUNNER_TEMP/occurrence-check-exit.tmp"
+            mv "$RUNNER_TEMP/occurrence-check-exit.tmp" "$RUNNER_TEMP/occurrence-check-exit"
+          ) </dev/null >/dev/null 2>&1 &
+          echo "$!" > "$RUNNER_TEMP/occurrence-check-pid"
+      - name: Observe the actual checker scope and Lean submission
+        run: |
+          set -euo pipefail
+          for _ in $(seq 1 120); do
+            [ -s results/submission-first.json ] && break
+            [ -s "$RUNNER_TEMP/occurrence-check-exit" ] && break
+            sleep 2
+          done
+          test ! -e results/scope-first.json || cat results/scope-first.json
+      - name: Retain early external measurements
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-witness-tape-early-${{ github.sha }}
+          path: |
+            results/scope-first.json
+            results/submission-first.json
+            results/scope-samples.jsonl
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Await the official sandbox verdict and external memory counters
+        run: |
+          set -euo pipefail
+          while [ ! -s "$RUNNER_TEMP/occurrence-check-exit" ]; do
+            kill -0 "$(cat "$RUNNER_TEMP/occurrence-check-pid")" || { echo "External observer exited without a receipt"; exit 2; }
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/occurrence-batch.log"
+          exit "$(cat "$RUNNER_TEMP/occurrence-check-exit")"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w40-witness-tape-official-${{ github.sha }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
