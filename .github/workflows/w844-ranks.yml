@@ -16,7 +16,7 @@ permissions:
   contents: write
 jobs:
   plan:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-26.04
     outputs:
       paths: ${{ steps.files.outputs.paths }}
     steps:
@@ -44,7 +44,7 @@ jobs:
           PY
   check:
     needs: plan
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 115
     strategy:
       fail-fast: false

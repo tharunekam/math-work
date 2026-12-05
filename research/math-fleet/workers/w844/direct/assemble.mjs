@@ -38,7 +38,7 @@ export function direct(sources, parse, options={}) {
   if(nsY[d.ns]&&/^m\d+$/.test(d.name))t=t.replace(/:= advM (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (m\d+)/,':= advM $2 $3 $4 $6 $8');
   if(/^H2EI[12]$/.test(d.ns)&&d.name==='adv')t=t.replace('(d g a b : ℕ) (u v : ℕ × ℕ)','(d g : ℕ) {a b : ℕ} {u v : ℕ × ℕ}');
   if(/^H2EI[12]$/.test(d.ns)&&/^q\d+_\d+$/.test(d.name))t=t.replace(/:= adv (\d+) (\d+) \d+ \d+ \(\d+,\d+\) \(\d+,\d+\) /,':= adv $1 $2 ');
-  return t;}
+  return t.split("\n").map(line=>line.trimEnd()).join("\n");}
  let lastNs='';for(const d of all.values()){if(!retained.has(d.key))continue;const ctx=d.ctx.split('\n').filter(l=>l.startsWith('open ')).map(l=>l.split(/\s+/).filter(n=>!/^H[12]|^W844/.test(n)||names.has(n)).join(' ')).filter(l=>l!=='open').join('\n');const sig=d.ns+'|'+ctx;if(sig!==last){if(last)parts.push('end '+lastNs+'\nend\n');parts.push('section\n'+(ctx?ctx+'\n':'')+'namespace '+d.ns+'\n');last=sig;lastNs=d.ns;}parts.push(convert(d)+'\n');names.add(d.ns);}
  if(last)parts.push('end '+lastNs+'\nend\n');
  const imports=sources[2].split('\n').filter(l=>l.startsWith('import ')).join('\n').replace('R2_H4_R1_H1_R1_H4_R1','R2_H4_R1_H1_R1');

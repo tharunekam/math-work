@@ -8,6 +8,10 @@ import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Tactic
 
 
+-- Credit: @tharunekam constructed the absolute prime-count certificates.
+-- Prior Lean work: @tushargupta-hy developed the segmented sieve and modular
+-- certificates. @VestigeClub formalized the reduction to the endpoint bounds.
+
 /-! The exact large-rank evaluation uses the prior LMO identities, masks and modular
 certificates of @tushargupta-hy (upstream #167887, #168753 and #188865).
 The arithmetic below checks absolute quotient states and Category I sums,
@@ -2646,7 +2650,7 @@ theorem piece_ok {T B w a b A S g W V k M : ℕ} (ht : Matches T A S k)
     prefixTotal B w a b k (A+S) ≡ prefixTotal B w a b k A + piece T B w a b A S g W V [MOD M] := by
   let u := cut w a b (A+S)
   let v := cut w a b A
-  have hau : a ≤ u := le_max_left .. 
+  have hau : a ≤ u := le_max_left ..
   have hvb : v ≤ b := max_le hab (min_le_left ..)
   have huv : u ≤ v := by
     apply max_le_max_left
@@ -3723,7 +3727,7 @@ theorem fold_eq (A S : ℕ) (l : List ℕ) (m : ℕ) :
       unfold update pattern clr cpat
       rw [period_eq]
 noncomputable def table (A S : ℕ) (l : List ℕ) := fold A S l (Nat.sub (Nat.pow 2 S) 1)
-theorem table_eq (A S : ℕ) (l : List ℕ) : table A S l = segTab A S l := fold_eq .. 
+theorem table_eq (A S : ℕ) (l : List ℕ) : table A S l = segTab A S l := fold_eq ..
 end H2FastTable
 end
 

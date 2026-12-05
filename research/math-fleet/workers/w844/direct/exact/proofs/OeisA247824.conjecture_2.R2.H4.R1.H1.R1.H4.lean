@@ -1644,7 +1644,7 @@ theorem piece_ok {T B w a b A S g W V k M : ℕ} (ht : Matches T A S k)
     prefixTotal B w a b k (A+S) ≡ prefixTotal B w a b k A + piece T B w a b A S g W V [MOD M] := by
   let u := cut w a b (A+S)
   let v := cut w a b A
-  have hau : a ≤ u := le_max_left .. 
+  have hau : a ≤ u := le_max_left ..
   have hvb : v ≤ b := max_le hab (min_le_left ..)
   have huv : u ≤ v := by
     apply max_le_max_left
