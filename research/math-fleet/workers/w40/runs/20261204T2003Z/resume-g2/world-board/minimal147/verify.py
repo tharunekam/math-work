@@ -102,7 +102,6 @@ def main : IO Unit := do
     engine=sys.argv[5] if len(sys.argv)>5 else "original"
     if expected_visits<1 or expected_visits>52664 or engine not in {"original","specialized"}:
         raise ValueError("Unexpected proof replay configuration")
-    import re
     physical_stages=len(re.findall(r"^def b\d+ := advance ",src,re.M))
     if physical_stages!=147: raise ValueError("Incorrect number of physical transitions")
     native=native.replace("List.range 220", "List.range "+str(physical_stages)).replace("52664",str(expected_visits))
