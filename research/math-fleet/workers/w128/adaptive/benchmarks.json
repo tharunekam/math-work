@@ -1,0 +1,87 @@
+{
+  "scope": "Adaptive numeric search benchmarks. Numerical replay verifies the conditional certificates against the indicated interval-bound table. Lean theorem status is recorded in separate receipts.",
+  "banks": {
+    "verified": [
+      [
+        4,
+        3
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        18,
+        11
+      ],
+      [
+        24,
+        14
+      ],
+      [
+        30,
+        18
+      ]
+    ],
+    "verified32": "verified extended by (32,18)",
+    "prior": "all plateau widths below the target in the separate exhaustive search table through 88",
+    "literature": "all plateau widths below the target in the published A003003 witness table, including 89 for the length-90 probe"
+  },
+  "baseline39": {
+    "4AP_only_binary_splits": 13169,
+    "disjoint_affine_binary_splits": 7309
+  },
+  "results": [
+    {
+      "file": "lp-32-verified.json",
+      "length": 32,
+      "upper": 18,
+      "bank": "verified",
+      "splits": 239,
+      "leaves": 240,
+      "priced_window_occurrences": 4292,
+      "sha256": "0cf53b9826cc6cc176e2ef75d30f083f646d02f5ab411195d04a5a1fdcd1c437",
+      "integer_replay": "passed"
+    },
+    {
+      "file": "warm-39-21-prior.json",
+      "length": 39,
+      "upper": 21,
+      "bank": "prior",
+      "splits": 944,
+      "leaves": 945,
+      "priced_window_occurrences": 19708,
+      "sha256": "12642caa0a4e64cb8f5501ae2e2c6cd81a07ac48223f17c6dc6d449f55d15d97",
+      "integer_replay": "passed"
+    },
+    {
+      "file": "warm-45-25-verified32.json",
+      "length": 45,
+      "upper": 25,
+      "bank": "verified32",
+      "splits": 709,
+      "leaves": 710,
+      "priced_window_occurrences": 19026,
+      "sha256": "a32ac88a8de5ff1c0bab67614354a9a0bb615ef6f0fac5d6c9c9c3a4304cf2ad",
+      "integer_replay": "passed"
+    },
+    {
+      "file": "warm-45-24-verified32.json",
+      "length": 45,
+      "upper": 24,
+      "bank": "verified32",
+      "splits": 5333,
+      "leaves": 5334,
+      "priced_window_occurrences": 133920,
+      "sha256": "662b8fecc129eb144cc58876d8b6b1f106c7e1deda7e9eee7abe78047dbea6d4",
+      "integer_replay": "passed"
+    }
+  ],
+  "length90_exploration": {
+    "exact_target": 40,
+    "bank": "literature",
+    "ordinary_LP_root": 41.0,
+    "warm_LP_nodes_completed": 2500,
+    "complete": false
+  }
+}
