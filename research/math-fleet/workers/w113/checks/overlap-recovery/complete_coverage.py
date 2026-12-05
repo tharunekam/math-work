@@ -67,6 +67,14 @@ def metadata(n):
             time.sleep(2 ** retry)
 
 
+def verified_objects(repo, keys):
+    for oid, kind, data in contents(repo, keys):
+        header=kind+b" "+str(len(data)).encode()+b"\0"
+        if hashlib.sha1(header+data).hexdigest()!=oid:
+            raise ValueError("Git object differs from its advertised ID")
+        yield oid, kind, data
+
+
 def inspect_group(repository, rows, cache, scratch):
     if not SAFE_REPO.fullmatch(repository) or not all(SHA.fullmatch(row["head"]) for row in rows):
         raise ValueError("invalid immutable Git request")
@@ -78,13 +86,13 @@ def inspect_group(repository, rows, cache, scratch):
         git(repo, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--depth=1",
             "--filter=tree:0", "fork", *sorted(heads))
         roots = {}
-        for h, kind, data in contents(repo, heads):
+        for h, kind, data in verified_objects(repo, heads):
             if kind != b"commit" or not data.startswith(b"tree "):
                 raise ValueError("unexpected Git commit")
             roots[h] = data.splitlines()[0][5:].decode()
         fetch_trees(repo, "fork", roots.values())
         dirs = {}
-        for h, kind, data in contents(repo, roots.values()):
+        for h, kind, data in verified_objects(repo, roots.values()):
             if kind != b"tree":
                 raise ValueError("unexpected Git root")
             dirs[h] = {p.decode(): o for p, o in tree(data) if p in (b"reductions", b"proofs")}
@@ -92,11 +100,11 @@ def inspect_group(repository, rows, cache, scratch):
         hits = {v: cache[v] for v in needed if v in cache}
         fresh = needed - hits.keys()
         fetch_trees(repo, "fork", fresh)
-        for h, kind, data in contents(repo, fresh):
+        for h, kind, data in verified_objects(repo, fresh):
             if kind != b"tree":
                 raise ValueError("unexpected source directory")
             hits[h] = {p.decode(): oid for p, oid in tree(data) if any(p.startswith(n) for n in NEEDLES)}
-        return [{**r, "tree": roots[r["head"]], "dirs": dirs[roots[r["head"]]],
+        return [{**r, "transport_repository": repository, "tree": roots[r["head"]], "dirs": dirs[roots[r["head"]]],
                  "matches": {d + "/" + p: oid for d, h in dirs[roots[r["head"]]].items()
                              for p, oid in hits[h].items()}} for r in rows]
 
@@ -110,7 +118,7 @@ def merge_cache(cache, rows):
             cache[h] = hits
 
 
-def main(previous, census_file, output, seeds):
+def main(previous, census_file, output, seeds, available_only, upstream_first):
     output.mkdir(exist_ok=True, parents=True)
     if hashlib.sha256(previous.read_bytes()).hexdigest() != EXPECTED_ORIGINAL:
         raise ValueError("incorrect original artifact")
@@ -141,7 +149,7 @@ def main(previous, census_file, output, seeds):
     if meta_file.exists():
         initial.update(json.loads(meta_file.read_bytes()))
     meta = {str(n): initial[str(n)] for n in missing if str(n) in initial}
-    remaining = sorted(missing - {int(n) for n in meta})
+    remaining = [] if available_only else sorted(missing - {int(n) for n in meta})
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
         threads = {pool.submit(metadata, n): n for n in remaining}
         for task in concurrent.futures.as_completed(threads):
@@ -158,6 +166,9 @@ def main(previous, census_file, output, seeds):
         if record.get("repository"):
             groups.setdefault(record["repository"], []).append(record)
     queue = [(k, v[i:i+16]) for k,v in groups.items() for i in range(0,len(v),16)]
+    if upstream_first:
+        known=[r for rows in groups.values() for r in rows]
+        queue=[(REPO, known[i:i+32]) for i in range(0,len(known),32)]
     failures = []
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         active = {}
@@ -174,6 +185,8 @@ def main(previous, census_file, output, seeds):
                     if len(group)>1:
                         half=len(group)//2
                         queue.extend([(fork,group[:half]),(fork,group[half:])])
+                    elif upstream_first and fork==REPO and group[0]["repository"]!=REPO:
+                        queue.append((group[0]["repository"],group))
                     else:
                         failures.append([group[0]["pr"],str(exc)])
                     continue
@@ -207,5 +220,7 @@ if __name__ == "__main__":
     for arg in ("previous","census","output"):
         parser.add_argument(arg,type=Path)
     parser.add_argument("--seeds",type=Path)
+    parser.add_argument("--upstream-first",action="store_true",help="Fetch contributor commit IDs through the upstream fork network in batches.")
+    parser.add_argument("--available-only",action="store_true",help="Inspect already authenticated metadata and leave unknown heads explicit.")
     args=parser.parse_args()
-    main(args.previous,args.census,args.output,args.seeds)
+    main(args.previous,args.census,args.output,args.seeds,args.available_only,args.upstream_first)
