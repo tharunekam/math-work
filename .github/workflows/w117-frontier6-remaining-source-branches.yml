@@ -1,0 +1,50 @@
+name: Source-check disjoint AP branches of seven unresolved historical W117 guards
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/remaining-source-branches/request.json']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [1443, 1525, 1437, 1714, 1694, 1316, 1704]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/remaining-source-branches/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: a0a1cf11d54b2e4046c9d7e97686fd57fda048d6
+          path: producer
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/hit_original.c
+      - name: Build the known original arithmetic-progression certificate producer
+        run: |
+          set -euo pipefail
+          test "$(git -C producer rev-parse HEAD)" = a0a1cf11d54b2e4046c9d7e97686fd57fda048d6
+          echo '9ebca222efae4fca921353146471c4be826204110c09c8187c69371320303673  producer/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/hit_original.c' | sha256sum -c -
+          cc -std=c11 -D_POSIX_C_SOURCE=200809L -O3 -mpopcnt producer/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/hit_original.c -o hit
+      - name: Check the original RUP cover and independently replay each complete arithmetic-progression certificate
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/remaining-source-branches/search.py evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf ./hit evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json receipts ${{ matrix.id }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-historical-${{ matrix.id }}-disjoint-original-AP-cases
+          path: receipts
+          if-no-files-found: error
