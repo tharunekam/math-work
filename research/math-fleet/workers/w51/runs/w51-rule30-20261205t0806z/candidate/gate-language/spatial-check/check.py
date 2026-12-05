@@ -16,8 +16,14 @@ version = subprocess.check_output(['lean', '--version'], text=True).strip()
 assert '4.33.1' in version and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
 release = os.environ.get('LEAN_RELEASE_SHA256', '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235')
 platforms = {'890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235':'x86_64-unknown-linux-gnu',
-             '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d':'aarch64-apple-darwin'}
-assert release in platforms and platforms[release] in version
+             '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d':'aarch64-apple-darwin',
+             'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d':'windows'}
+assert release in platforms
+if platforms[release] == 'windows':
+    assert sys.platform == 'win32' and 'x86_64' in version
+    assert 'windows' in version.lower() or 'mingw' in version.lower()
+else:
+    assert platforms[release] in version
 receipt = {'lean': version, 'source_commit': os.environ['GITHUB_SHA'], 'run': os.environ['GITHUB_RUN_ID'],
            'release_sha256': release,
            'files': {}, 'root_proved': False}
