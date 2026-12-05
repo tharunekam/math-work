@@ -1,0 +1,81 @@
+{
+  "purpose": "Direct module acceptance on ARM. The dependent near_convex_odd_of_inputs wrapper had a nested membership type mismatch in this run and is excluded.",
+  "source_commit": "be4c4b30c4889be465aec976b7d6fba68e3519fe",
+  "checker_commit": "8d0ff1de085526ec786bcc279f70ec8590697ad3",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "2026-12-05T17:48:23.4673330Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "run": 47548942931,
+  "job": 145763917102,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47548942931/job/145763917102",
+  "accepted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "AntipodalHull",
+      "source_sha256": "f99522064f9f6cb12cee220b766d25e636566394ccdcb3074f54bb6dac17c301",
+      "command": "lean -o AntipodalHull.olean AntipodalHull.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T17:49:34.3018446Z ##[group]AntipodalHull",
+        "2026-12-05T17:49:34.3030054Z f99522064f9f6cb12cee220b766d25e636566394ccdcb3074f54bb6dac17c301  AntipodalHull.lean",
+        "2026-12-05T17:49:34.3031514Z + lean -o AntipodalHull.olean AntipodalHull.lean",
+        "2026-12-05T17:49:35.6563758Z 'Erdos132.AntipodalHull.hull_pair_covered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T17:49:35.6564502Z 'Erdos132.AntipodalHull.endpoint_in_old_hull' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T17:49:35.7366063Z Lean exit 0",
+        "2026-12-05T17:49:35.7567492Z Axiom audit passed for AntipodalHull.lean",
+        "2026-12-05T17:49:35.7609818Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "AntipodalVertex",
+      "source_sha256": "59ae94e5a7baacc24065cdc60fbb25110844a38675fdeb016deda5cd9364e6b0",
+      "command": "lean -o AntipodalVertex.olean AntipodalVertex.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T17:49:35.7625020Z ##[group]AntipodalVertex",
+        "2026-12-05T17:49:35.7636104Z 59ae94e5a7baacc24065cdc60fbb25110844a38675fdeb016deda5cd9364e6b0  AntipodalVertex.lean",
+        "2026-12-05T17:49:35.7637730Z + lean -o AntipodalVertex.olean AntipodalVertex.lean",
+        "2026-12-05T17:49:37.2875896Z 'Erdos132.AntipodalHull.center_away' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T17:49:37.2893167Z 'Erdos132.AntipodalHull.recover_erased_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T17:49:37.3672037Z Lean exit 0",
+        "2026-12-05T17:49:37.3861885Z Axiom audit passed for AntipodalVertex.lean",
+        "2026-12-05T17:49:37.3900317Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "AntipodalDeletion",
+      "source_sha256": "406c27b82c3a0148343e21b8b885c6c58255671c0949a46045d11b48f94c0369",
+      "command": "lean -o AntipodalDeletion.olean AntipodalDeletion.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T17:49:37.3914674Z ##[group]AntipodalDeletion",
+        "2026-12-05T17:49:37.3927049Z 406c27b82c3a0148343e21b8b885c6c58255671c0949a46045d11b48f94c0369  AntipodalDeletion.lean",
+        "2026-12-05T17:49:37.3928799Z + lean -o AntipodalDeletion.olean AntipodalDeletion.lean",
+        "2026-12-05T17:49:38.7733703Z 'Erdos132.AntipodalHull.center_outside' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T17:49:38.7734425Z 'Erdos132.AntipodalHull.erase_center_convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T17:49:38.8560511Z Lean exit 0",
+        "2026-12-05T17:49:38.8755700Z Axiom audit passed for AntipodalDeletion.lean",
+        "2026-12-05T17:49:38.8795942Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "OddConvexErase",
+      "source_sha256": "3190ea18b3b85459b4f32d64bcce311aad8e188cea18c1ae88d1046cadfdc361",
+      "command": "lean -o OddConvexErase.olean OddConvexErase.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T17:50:26.2974156Z ##[group]OddConvexErase",
+        "2026-12-05T17:50:26.2986874Z 3190ea18b3b85459b4f32d64bcce311aad8e188cea18c1ae88d1046cadfdc361  OddConvexErase.lean",
+        "2026-12-05T17:50:26.2988054Z + lean -o OddConvexErase.olean OddConvexErase.lean",
+        "2026-12-05T17:50:30.2454243Z 'Erdos132.CentralSaturation.odd_of_convex_erase' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T17:50:30.4784928Z Lean exit 0",
+        "2026-12-05T17:50:30.4983585Z Axiom audit passed for OddConvexErase.lean",
+        "2026-12-05T17:50:30.5024499Z ##[endgroup]"
+      ]
+    }
+  ]
+}
