@@ -96,7 +96,7 @@ theorem witnesses_of_rows {n m p fixed : ℕ} (hn : 2≤n) (hm : 0<m) (hp : p≤
 private theorem lookup_mem {α : Type*} [Inhabited α] (L : List α) (i : ℕ) (hi : i<L.length) :
     (L[i]?).getD default ∈ L := by
   rw [List.getElem?_eq_getElem hi]
-  simpa only [Option.getD_some] using (List.getElem_mem (l := L) (i := i) hi)
+  exact List.getElem_mem hi
 
 /-- The two zero-based row identifiers in a verified computational witness
 give two distinct positive real values of physical weight at most n+m. -/
