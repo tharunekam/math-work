@@ -10,7 +10,7 @@ import numpy as np
 from nonsquare_rectangle_lifts import geometry, inverse_model
 from scipy.linalg import qr
 
-def check(source, signature_file, order, requested=None,gap=0):
+def check(source, signature_file, order, requested=None,gap=0,catalog=None):
     raw=Path(signature_file).read_bytes()
     length=(order+1+32+7)//8
     assert len(raw)%length==0
@@ -21,7 +21,7 @@ def check(source, signature_file, order, requested=None,gap=0):
         axis=(z>>order)&1
         line=z>>(order+1)
         by_network[line,axis].append(signs)
-    masks=set(); cells=0; found=[]
+    masks=set(); cells=0; found=[]; entries=[]
     with ZipFile(source) as archive:
         file=archive.open(next(x for x in archive.namelist() if x.lower().endswith(".bkp")))
         for line,row in enumerate(file):
@@ -61,14 +61,18 @@ def check(source, signature_file, order, requested=None,gap=0):
                 for i,labels in enumerate(ks):
                     mask=sum(1<<(int(k)-1) for k in labels)
                     assert mask not in masks;masks.add(mask)
+                    if catalog is not None:entries.append((mask,int(side[i])))
                     if mask==requested:
                         found.append(dict(mask=f"{mask:x}",side=int(side[i]),sourceLine=line,axis=axis,
                             placements=[list(map(int,p)) for p in zip(labels,x[i],y[i],w0[i],h0[i])]))
     assert not by_network and len(masks)==len(raw)//length
+    if catalog is not None:
+        with Path(catalog).open('w') as out:
+            for mask,side in sorted(entries):print(side,f'{mask:x}',file=out)
     return dict(sourceSHA256=sha256(Path(source).read_bytes()).hexdigest(),witnessSHA256=sha256(raw).hexdigest(),
                 order=order,records=len(masks),totalTiledArea=cells,match=found)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("source");p.add_argument("signatures");p.add_argument("order",type=int)
-    p.add_argument("--mask",type=lambda s:int(s,16));p.add_argument("--outer-gap",type=int,choices=(0,1),default=0)
-    a=p.parse_args();print(json.dumps(check(a.source,a.signatures,a.order,a.mask,a.outer_gap)))
+    p.add_argument("--catalog");p.add_argument("--mask",type=lambda s:int(s,16));p.add_argument("--outer-gap",type=int,choices=(0,1),default=0)
+    a=p.parse_args();print(json.dumps(check(a.source,a.signatures,a.order,a.mask,a.outer_gap,a.catalog)))
