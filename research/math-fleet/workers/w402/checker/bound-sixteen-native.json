@@ -1,0 +1,23 @@
+{
+  "bound": 16,
+  "generated_rows": 6156,
+  "complete": true,
+  "rows": 6156,
+  "witnesses": {
+    "cycle_8": 37958,
+    "cycle_4": 15618,
+    "identity": 6741,
+    "embedding": 14560,
+    "cycle_16": 46
+  },
+  "kind": "Witness audit and independent generator reproduction, before a Lean kernel replay",
+  "certificate_sha256": "11f744a5515e311f98dca1be5f12604b9d61718cf3308929abc063086610c0fd",
+  "proof_source_sha256": "16ee6fd0bc9d3fb5b48be84297d1319451c38d5fffa56d0f432abe37a3af9c76",
+  "generator_commit": "53c6053b422dd28f618fb7904b77bb2044a9498b",
+  "commands": [
+    "python build_primary.py --bound 16 --minutes 18 --out durable16",
+    "python compact_rows.py 16 --embeddings --json fresh-sixteen.json",
+    "sha256sum durable16/certificate.json fresh-sixteen.json"
+  ],
+  "both_outputs_identical": true
+}
