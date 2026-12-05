@@ -28,7 +28,7 @@ theorem physical_input (F : Family) (lo c : Nat) :
   · simp only [hr,true_and]
     have small : r=0 ∨ r=1 := by omega
     rcases small with rfl | rfl
-    · rw [inputDigit,pair_low,decide_eq_true_eq]
+    · rw [inputDigit,pair_low,decide_eq_true_eq,Nat.add_zero]
     · rw [inputDigit,pair_high,decide_eq_true_eq]
   · simp [hr]
 
