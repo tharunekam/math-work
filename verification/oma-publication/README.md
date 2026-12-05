@@ -64,3 +64,5 @@ The follow-up recovered seven checked proofs and two reviewed statements from re
 The audit also encountered an unregistered statement draft, a disabled step disproof, and proof variants that failed the checker or were shorter by less than the upstream threshold. Those artifacts remain in their original branches.
 
 See the [fleet setup guide](../../FLEET_SETUP.md#automatic-publication) for scheduled status and the worker handoff format.
+
+On December 5, upstream merged the full OEIS A262242 and A263190 proofs and reduction steps for OEIS A093328, Vizing’s conjecture, and Erdős 713(i). The [merge record and official checker verdicts](fleet-landings-20261205T0455Z/MERGED.json) link each theorem to its proof source and merge commit.
