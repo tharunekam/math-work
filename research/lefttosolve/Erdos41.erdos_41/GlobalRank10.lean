@@ -1,6 +1,7 @@
 module
 prelude
 public import GlobalCubicCertificate
+public import GlobalRank10Tree
 
 @[expose] public section
 namespace Erdos41.GlobalRank10
@@ -15,7 +16,7 @@ theorem attained : GlobalCubicCertificate.Attains row 10 215 512 7 := by
     by decide,by decide,by decide⟩
 
 theorem refuted : FrontierCachedSearch.run 419 (fun i => (215*i^3-1)/512) 9 1 [0]=true := by
-  decide +kernel
+  exact GlobalRank10Certificate.part_0
 
 /-- Sharp global minimax at rank 10, including every unprescribed first entry. -/
 theorem sharp :
