@@ -1,0 +1,56 @@
+{
+  "scope": "Independent review; no ownership transfer or edit to the live W91 branch.",
+  "problem": "Erdos30.erdos_30",
+  "observed_worker_head": "efc9ee8a0ed9a62b872e402a3a81a144dfc70920",
+  "pinned_source": "e552536e6c737ee839031b753e60b01fd54fde63",
+  "verified_crop": {
+    "run": 47522416840,
+    "artifact": 15936540175,
+    "archive_sha256": "aea5b0b535fcb70a2aabd9a0ac05e7d6c797bf9612e0c62fe031d742c25174c5",
+    "receipt_sha256": "61dba1df6ccd1561ec344d51da5f92eb92824c60129c30cd8826d7c962460949",
+    "compiler_steps": 51,
+    "clean_steps": 51,
+    "guard": "VerifiedPhaseCropsGuard",
+    "axiom_reports": [
+      "W91.PhaseArchive.Crops.every_size",
+      "W91.PhaseArchive.Crops.all_sizes",
+      "W91.PhaseArchive.Crops.all_intervals"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_conclusion": "For N : Nat, 20 ≤ N and N ≤ 97963 imply (N+5).sqrt + 1 ≤ (Finset.Icc 1 N : Finset Nat).maxSidonSubsetCard.",
+    "source": "lower/phase-integer-powers/contiguous/PhaseCropInterval.lean",
+    "source_blob": "0e767a58b36c1618776dbd0f47db1b671a8fb4a2",
+    "source_sha256_from_receipt": "dff00ad80c6a4dbe155876b8650389cb4b3bce26d82fce380ac6c30e74c48bf4",
+    "method": "Downloaded original archive; matched published SHA-256; verified every receipt log SHA-256 and every reported .olean SHA-256; read the original complete guard output and the immutable exact target source. Did not independently fetch and rehash all 51 source files or rerun Lean locally."
+  },
+  "rectangle": {
+    "run": 47522416929,
+    "artifact": 15936087142,
+    "archive_sha256": "b76eba76d03a02a4c2a36b96286cefcf1776e798fc4eefbc8b866fc2968178df",
+    "receipt_sha256": "7e13d39c75d06d4d1c5a2973f2f2e982bdca57f46a39d5aeb2baedf4a855d487",
+    "steps": 44,
+    "exit_zero": 29,
+    "verified": false,
+    "diagnostics": [
+      {
+        "file": "lower/phase-rectangles/BosePhaseLaps.lean",
+        "line": 78,
+        "error": "After simp, atTime_add t n s 1 i has RHS atTime t n (atTime t n s 1) i; expected atTime t n (step t n s) i.",
+        "candidate_fix": "Add `have h_one : atTime t n s 1 = step t n s := rfl` immediately inside the hstep proof, then use `simpa only [Nat.one_add,Nat.succ_eq_add_one,h_one] using atTime_add t n s 1 i`."
+      },
+      {
+        "file": "lower/phase-primes/CertifiedPhaseBlocks.lean",
+        "line": 47,
+        "error": "After simp, state_add t n s 1 i has RHS state t n (state t n s 1) i; expected state t n (step t n s) i.",
+        "candidate_fix": "Add `have h_one : state t n s 1 = step t n s := rfl` immediately inside shift, then use `simpa only [Nat.one_add, Nat.succ_eq_add_one, h_one] using state_add t n s 1 i`."
+      }
+    ],
+    "explanation": "The pinned BosePhaseWindow.states recurrence has states t n u v 0 = (u,v) and states t n u v (i+1) = (a.2,t*a.2-n*a.1). At index one both proposed equalities are definitional. The fixes are source-reviewed candidates, not yet Lean verified. Other listed missing-module errors are downstream of these two root failures."
+  },
+  "full_target_proved": false,
+  "official_oma_verdict": null
+}
