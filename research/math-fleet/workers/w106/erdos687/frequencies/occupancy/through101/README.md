@@ -59,3 +59,5 @@ python3 -I verify_table.py "$out/wheel" diagonal-occupancy.csv --output "$out/in
 cmp "$out/independent.csv" diagonal-occupancy.csv
 python3 -I check_span_moments.py
 ~~~
+
+For all 27 passing R5 tests, exact polynomial upper bounds and competing integer histograms give the minimum number of supplied moments needed to force the inequality. [Minimum moment orders and verifiable certificates](MOMENT-DEPTH.md)
