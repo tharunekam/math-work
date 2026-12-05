@@ -34,13 +34,16 @@ theorem cubic_envelope {x k : ℝ} (hx : 0 ≤ x)
   let p : ℝ := 1.515464 * x^2 + 1.53109 * x + 4
   have h₀ : 0 < g * p^3 - 2 * (x^3 + p)^2 - 2 := by
     dsimp [g, p]
-    ring_nf <;> positivity
+    ring_nf
+    positivity
   have h₁ : 0 ≤ 3 * g * p^2 - 4 * (x^3 + p) := by
     dsimp [g, p]
-    ring_nf <;> positivity
+    ring_nf
+    positivity
   have h₂ : 0 ≤ 3 * g * p - 2 := by
     dsimp [g, p]
-    ring_nf <;> positivity
+    ring_nf
+    positivity
   change k ≤ p
   by_contra! hh
   let d := k - p

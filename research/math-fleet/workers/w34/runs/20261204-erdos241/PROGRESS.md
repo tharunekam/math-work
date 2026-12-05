@@ -395,3 +395,11 @@ GitHub still reported zero jobs in the pending 70-module core request. The faile
 ## Core verification moved without duplicate computation at 2026-12-05T02:48:35Z
 
 GitHub marked the original 70-module run 47467103376 cancelled, and its API reported exactly zero jobs. The disjoint algebra request is run 47469607162. The worker reissued the identical core manifest in the isolated core group after checking its SHA256, all 70 source Git blobs, the worker driver, and the pinned prerequisite objects against the original request. No mathematical results were claimed from the superseded run. The original failed full-run and White checks were left in place.
+
+## 2026-12-05T02:55:58Z Independent algebra, interval research and final runner evidence
+
+The three-module algebra run 47469607162 on ab05de4eeca8fd7f29b0de87212f2379034651df verified both W34WhiteFiniteAlgebra declarations with the standard axioms. Its compile log contains three style warnings. KernelVariance and QuantileCenters produced direct diagnostics. The exact 18 artifact members and independent command audit are under checks/run-47469607162. The next generic request checks corrected KernelVariance and QuantileCenters with the four-declaration sextuple sieve. The corrected White finite algebra is checkpointed for the separate White family.
+
+The historical 142-module run 47464307530 finished cancelled, the upload step was skipped and GitHub returned no artifacts. The completed job log returned HTTP 404. Its final GitHub metadata is preserved under checks/run-47464307530/github. No declarations are credited to it. Core and White continue in separate jobs.
+
+This checkpoint also stores the signed residue-window candidate, the bounded-read digit and spread local-limit manuscripts, the signed-cap witness and numerical profile probe, the Bose–Chowla sign quotient analysis and its replay, plus the latest upstream resync. Written analysis and numerical replays remain distinct from Lean evidence. The excluded root proof still has one open cubic-density bound; official_checked remains false.

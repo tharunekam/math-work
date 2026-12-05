@@ -5,11 +5,11 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-05T02:48:35Z",
+  "timestamp": "2026-12-05T02:55:58Z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "82585ae2de9b41194bdd67f444d3e782ac241765",
+  "operations_claim_commit": "6dda3ce7e6874ae9ed4e3c6285eef3eafaeacd85",
   "generation": 1,
-  "expires_at": "2026-12-05T04:15:14Z",
+  "expires_at": "2026-12-05T04:25:19Z",
   "upstream_path": "proofs/Erdos241.erdos_241.lean",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "scope": "Full B3 asymptotic f(N,3) ~ N^(1/3), with repetitions allowed.",
@@ -400,17 +400,17 @@
   },
   "cumulative_source_catalog": {
     "path": "research/math-fleet/workers/w34/checker/development-catalog.json",
-    "module_count": 156,
-    "declared_checks": 853,
-    "sha256": "1d80cbcd947af3679ef864b516e2eae6023c20af9e5ebd1d598fd42ded1dad08",
+    "module_count": 158,
+    "declared_checks": 864,
+    "sha256": "cf269645e2e273322402832332c5984a3a7d86ca6d3fe6e3784fcd2e40ca525d",
     "scope": "source inventory; not a single verification receipt"
   },
   "unreceipted_development_run": {
     "run_id": 47464307530,
     "job_id": 145497179518,
     "source_commit": "37f8f3c960fcef11912f393e52668925695cafce",
-    "workflow_status": "in_progress",
-    "workflow_conclusion": null,
+    "workflow_status": "completed",
+    "workflow_conclusion": "cancelled",
     "compile_step": {
       "name": "Compile requested modules and audit their declarations",
       "status": "completed",
@@ -428,10 +428,12 @@
       "completed_at": "2026-12-05T02:18:16Z"
     },
     "artifact_count": 0,
-    "observed_at_utc": "2026-12-05T02:21:55Z",
+    "observed_at_utc": "2026-12-05T02:55:58Z",
     "development_receipt_available": false,
     "individual_declarations_from_this_run_verified": 0,
-    "final_logs_pending": true
+    "final_logs_pending": false,
+    "job_completed_at": "2026-12-05T02:49:42Z",
+    "job_log_http_status": 404
   },
   "unverified_queued_sources": {
     "parked": {
@@ -562,15 +564,49 @@
     "status": "requested_unverified",
     "family": "generic",
     "module_count": 3,
-    "declaration_count": 16,
-    "request_sha256": "7d6f584834a29764d8fc49cbb613cf6a15b5e9a6518380d26bf37be074142e3a",
+    "declaration_count": 18,
+    "request_sha256": "743b0f6cac05a9e431cf090e2b172e66ce46033fc5dde6bde41ddf55d1707d76",
     "targets": [
       "W34KernelVariance",
       "W34QuantileCenters",
-      "W34WhiteFiniteAlgebra"
+      "W34SextupleSieve"
     ],
-    "official_checked": false,
+    "official_checked": false
+  },
+  "latest_algebra_development_check": {
     "run_id": 47469607162,
-    "source_commit": "ab05de4eeca8fd7f29b0de87212f2379034651df"
+    "job_id": 145515343015,
+    "source_commit": "ab05de4eeca8fd7f29b0de87212f2379034651df",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47469607162",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47469607162/artifact/development-receipt.json",
+    "receipt_sha256": "0dbcda9c1a43b74b3ae652ece161629a6e0c23b8fb1a89d516b2e671541cde82",
+    "receipt_git_blob": "07e4be626204a25f8e98cbdc3cd54bab9e04f8f5",
+    "artifact_id": 15911073894,
+    "artifact_zip_sha256": "f868f105e86dbaef8de08036eddfd626b82a95939b4f6c920b8b55f8c4e14b3a",
+    "status": "development_failed",
+    "requested_modules": 3,
+    "requested_declarations": 16,
+    "passing_modules": 1,
+    "passed_declarations": 2,
+    "standard_axioms_only": true,
+    "official_checked": false,
+    "directly_failed_modules": [
+      "W34KernelVariance",
+      "W34QuantileCenters"
+    ],
+    "failed_modules": [
+      "W34KernelVariance",
+      "W34QuantileCenters"
+    ],
+    "compile_warnings": [
+      {
+        "module": "W34WhiteFiniteAlgebra",
+        "headers": [
+          "W34WhiteFiniteAlgebra.lean:37:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "W34WhiteFiniteAlgebra.lean:40:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "W34WhiteFiniteAlgebra.lean:43:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+        ]
+      }
+    ]
   }
 }
