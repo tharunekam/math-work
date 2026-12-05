@@ -1,6 +1,9 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H2_R1_H1_R1_H2_R1
 
 /-!
+@OjusSinghal proved the 397-to-199 exclusion for 11 in `odd_sieve_extra`
+(upstream PR #81300). This specializes that argument using the registered parent.
+
 A factor 11 in the two-adic valuation gives the prime divisor 397 of `2^22+1`.
 Only 53 may occur twice among the odd prime divisors. Thus 397 occurs once,
 and its unitary divisor factor 398 forces 199 to divide the perfect number.
