@@ -67,7 +67,7 @@ jobs:
           while IFS=$'\t' read -r name rev; do
             test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
           done < "$out/packages.tsv"
-          lake build FormalConjectures.ErdosProblems.41
+          lake build FormalConjectures/ErdosProblems/41.lean
 
       - name: Compile helpers, replay their declarations and audit every transitive axiom
         working-directory: formal
