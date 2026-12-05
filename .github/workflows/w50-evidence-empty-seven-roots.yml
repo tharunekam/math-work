@@ -1,0 +1,105 @@
+name: Prove two seven-site obstructions over all 4096 profiles
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/check_empty_single_roots.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-empty-seven-root-exclusions
+  cancel-in-progress: false
+jobs:
+  unconditional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CERT: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Verify the pinned arithmetic and geometric kernels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47514128308" --jq .head_sha)" = 560908bb90bc22e72dd59a7b272d79295f9552ee
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47507672193" --jq .head_sha)" = a7beafa866d47a60b9dd64cdfdf9c7a0060dafb1
+          for job in 145655744544 145647737947 145647737953 145647737940 145647737972 145647738041; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job" --jq .conclusion)" = success
+          done
+          while read -r id expected; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq .digest)" = "$expected"
+          done <<'DIGESTS'
+          15931642837 sha256:f3335205fc646f15ad4e25035d095e2bdd0b9eb2d8f5b9c33dbae96ddd4ee11e
+          15931386969 sha256:1ff6fe7a22ad81059d8c6d4224c066b9e3e8c43e8b2231f9871ebba4cdb9309a
+          15931419417 sha256:7af2bceb48bdbde6c651f442223baa8bcf7451a00ed283c679e8ed9b983db035
+          15931805593 sha256:34eb9d8bc72d0912e830ba3803d7a88331cc0140d175251717fb4069bd570f28
+          15933931772 sha256:78960288a0b92dd7d7924a77334bd1d8a47ff7b2eb6536c5451df4dbac61d877
+          15933704433 sha256:c98c89e85cb447da7e9e5d8f702601bdf103808f2badeb45e4baab597a46fb78
+          DIGESTS
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47514128308
+          name: w50-arithmetic-support
+          path: support
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47507672193
+          name: w50-mask-shard-0
+          path: geometry
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47507672193
+          name: w50-mask-shard-1
+          path: geometry
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47507672193
+          name: w50-mask-shard-2
+          path: geometry
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47507672193
+          name: w50-mask-shard-3
+          path: geometry
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47507672193
+          name: w50-mask-shard-4
+          path: geometry
+      - name: Check both universal seventh-site exclusions and the nine-site corollaries
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p proof
+          git rev-parse HEAD
+          python "$CERT/check_empty_single_roots.py" support geometry proof | tee proof/kernel.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-empty-universal-seven-roots
+          path: |
+            proof/kernel.log
+            proof/source-sha256.json
+            proof/*/*.lean
+            proof/*/*.log
+            proof/*/single-row.tsv.xz
+            proof/*/EmptyRoot*Bound.olean*
+          retention-days: 30
+          if-no-files-found: error
