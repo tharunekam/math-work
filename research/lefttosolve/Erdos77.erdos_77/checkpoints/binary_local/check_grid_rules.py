@@ -32,7 +32,8 @@ MODULES = {
     "ErdosGridRulesNative": 5,
     "ErdosGridDensePacking": 4,
     "ErdosGridTilings": 2,
-    "ErdosGridEdits": 4
+    "ErdosGridEdits": 4,
+    "ErdosGridLabels": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
