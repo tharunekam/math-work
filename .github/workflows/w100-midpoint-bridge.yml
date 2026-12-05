@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pin: ${{ fromJSON(startsWith(github.event.head_commit.message, '[catalog-only]') && '["catalog"]' || '["catalog","jones"]') }}
+        pin: ${{ fromJSON(startsWith(github.event.head_commit.message, '[catalog-only]') && '["catalog"]' || startsWith(github.event.head_commit.message, '[native-only]') && '["jones"]' || '["catalog","jones"]') }}
     env:
       PIN: ${{ matrix.pin }}
       PACKET: research/math-fleet/workers/w100/midpoint-bridge
@@ -92,7 +92,7 @@ jobs:
           cp "$root/work/$PACKET/"*.lean .
           lake env lean -o .lake/build/lib/lean/BridgeCore.olean BridgeCore.lean |& tee "$root/results/core.log"
       - name: Trace Jones's rigidity proof independently of the catalog interface
-        if: ${{ !cancelled() && matrix.pin == 'jones' && env.PROJECT != '' }}
+        if: ${{ !cancelled() && matrix.pin == 'jones' && env.PROJECT != '' && !startsWith(github.event.head_commit.message, '[native-only]') }}
         run: |
           set -euo pipefail
           root=$PWD
