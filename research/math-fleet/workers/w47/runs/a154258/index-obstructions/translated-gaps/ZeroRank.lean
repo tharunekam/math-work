@@ -1,5 +1,6 @@
 module
 public import Init
+public import Init.Omega
 
 @[expose] public section
 namespace A154258.Gaps

@@ -35,7 +35,9 @@ theorem eligible_congr {e s t u v : Nat} (start : Eligible e u v)
   have tmod := fib_mod_six tv
   have newOdd : Odd (Nat.fib s) ∨ Odd (Nat.fib t) := by
     simpa only [Nat.odd_iff,smod,tmod] using odd
-  exact ⟨hs,ht,newOdd,((Nat.ModEq.refl 1).add (es.add (et.pow 2))).trans phase⟩
+  have same : (1+(Nat.fib s+(Nat.fib t)^2))%2 = (1+(Nat.fib u+(Nat.fib v)^2))%2 :=
+    (Nat.ModEq.refl 1).add (es.add (et.pow 2))
+  exact ⟨hs,ht,newOdd,same.trans phase⟩
 
 /-- A finite translated square recognizes any finite prime assignment that
 misses an eligible shift in the original A154258 parity domain. -/
