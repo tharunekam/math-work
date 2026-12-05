@@ -52,3 +52,5 @@ Run the verifier from this directory. It reads both occupancy tables and the gro
 python3 -I moment_depth.py
 python3 -I moment_depth.py --regenerate | cmp - moment-depth-certificates.json
 ~~~
+
+The [asymptotic moment-order obstruction](../../../amplification/MOMENT-ORDER-BARRIER.md) gives a lower bound growing with $x$ for every fixed R5 exponent parameter. It includes explicit integral phase transfers and examples beyond the measured histograms.
