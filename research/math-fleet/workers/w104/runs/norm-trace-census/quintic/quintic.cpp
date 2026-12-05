@@ -1,15 +1,16 @@
-// Original-field search for the inverse-ground quintic shifts using the trace and norm of the derivative.
+// Original-field search for the inverse-ground odd-order shifts using the trace and norm of the derivative.
 #include <wmmintrin.h>
 #include <array>
 #include <cstdint>
 #include <cstdlib>
+#include <numeric>
 #include <iostream>
 #include <stdexcept>
 #include <vector>
 #include <algorithm>
 using U=uint64_t;
 using Z=unsigned __int128;
-unsigned g,n,j,q0;
+unsigned g,n,j,q0,hdeg;
 U mask,low;
 U mul(U a,U b){
  auto p=_mm_clmulepi64_si128(_mm_cvtsi64_si128(a),_mm_cvtsi64_si128(b),0);
@@ -45,15 +46,21 @@ void emit(U r,U W,U C,U p2){
  Z q=Z(1)<<n,d=q-1-(Z(1)<<(g*j));d+=(q-1)*(((q+2-d%(q+1))*(q/2))%(q+1));
  auto print=[](Z a){char buf[60];unsigned k=0;do{buf[k++]='0'+a%10;a/=10;}while(a);while(k)std::cout<<buf[--k];};
  std::vector<EL> points;
- for(unsigned i=0;i<5;i++){points.push_back(x);points.push_back(add(x,{1,0}));x=lp(x,Z(q0)*q0);}
+ for(unsigned i=0;i<hdeg;i++){points.push_back(x);points.push_back(add(x,{1,0}));x=lp(x,Z(q0)*q0);}
  for(unsigned i=0;i<points.size();i++){for(unsigned k=0;k<i;k++)if(points[i]==points[k])throw std::runtime_error("repeated");if(!(add(lp(points[i],d),lp(add(points[i],{1,0}),d))==y))throw std::runtime_error("derivative");}
- std::cout<<"{\"g\":"<<g<<",\"j\":"<<j<<",\"base_modulus_low\":"<<low<<",\"eta\":"<<eta<<",\"r\":"<<r<<",\"W\":"<<W<<",\"C\":"<<C<<",\"exponent\":";print(d);std::cout<<",\"output\":";print((Z(y.b)<<n)|y.a);std::cout<<",\"points\":[";
+ std::cout<<"{\"g\":"<<g<<",\"h\":"<<hdeg<<",\"j\":"<<j<<",\"base_modulus_low\":"<<low<<",\"eta\":"<<eta<<",\"r\":"<<r<<",\"W\":"<<W<<",\"C\":"<<C<<",\"exponent\":";print(d);std::cout<<",\"output\":";print((Z(y.b)<<n)|y.a);std::cout<<",\"points\":[";
  for(unsigned k=0;k<points.size();k++){if(k)std::cout<<",";print((Z(points[k].b)<<n)|points[k].a);}std::cout<<"]}\n";
 }
 struct Vec{U w,w2,l,z,z2;Vec operator^(const Vec &v)const{return {w^v.w,w2^v.w2,l^v.l,z^v.z,z2^v.z2};}};
 U state;
 U randomword(){U z=(state+=0x9e3779b97f4a7c15ULL);z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;return (z^(z>>31))&mask;}
-int main(int argc,char**argv){if(argc!=5)return 3;g=std::stoul(argv[1]);j=std::stoul(argv[2]);state=std::stoull(argv[3]);U limit=std::stoull(argv[4]);if((g!=4&&g!=8)||(j!=1&&j!=2))return 3;n=5*g;q0=1u<<g;low=g==4?9:57;mask=(U(1)<<n)-1;
+int main(int argc,char**argv){if(argc!=5&&argc!=6)return 3;
+ g=std::stoul(argv[1]);j=std::stoul(argv[2]);state=std::stoull(argv[3]);U limit=std::stoull(argv[4]);
+ hdeg=argc==6?std::stoul(argv[5]):5;
+ if((hdeg!=7&&hdeg!=5)||j==0||j>=hdeg||std::gcd(j,hdeg)!=1||g>8)return 3;
+ n=hdeg*g;q0=1u<<g;
+ switch(n){case 15:low=3;break;case 20:case 25:case 28:low=9;break;case 40:low=57;break;default:return 3;}
+ mask=(U(1)<<n)-1;
  auto forward=[](U a){for(unsigned h=0;h<g*j;h++)a=sq(a);return a;};fr.set(forward);fr2.set([](U a){return fr(fr(a));});
  for(unsigned i=0;i<n;i++){U a=U(1)<<i;auto [v,c]=reduce(sq(a)^a,a);if(v){pivot[top(v)]=v;pre[top(v)]=c;}}
  AS.set([](U a){auto [v,c]=reduce(a,0);return c|(U(bool(v))<<n);});
@@ -64,8 +71,9 @@ int main(int argc,char**argv){if(argc!=5)return 3;g=std::stoul(argv[1]);j=std::s
  U gen=0;for(U a=2;!gen&&a<mask;a++){U b=pw(a,mask/(q0-1));std::vector<U> orbit;U x=1;do{orbit.push_back(x);x=mul(x,b);}while(x!=1&&orbit.size()<q0);if(orbit.size()==q0-1)gen=b;}
  kfield={0};U z=1,trMask=0;for(unsigned i=0;i<g;i++){if(trace(z)){trMask|=1u<<i;if(!eta)eta=z;}unsigned len=kfield.size();for(unsigned k=0;k<len;k++)kfield.push_back(kfield[k]^z);z=mul(z,gen);}
  if(!eta)throw std::runtime_error("eta");
- for(U it=0;it<limit;it++){U r=randomword();if(r<2||fr(r)==r)continue;U r1=fr(r),r2=fr(r1),r3=fr(r2),r4=fr(r3);
- U R=mul(mul(mul(r,r2),r4),inv(mul(r1,r3)));if(mul(R,fr(R))!=sq(r))throw std::runtime_error("inverse Frobenius norm");
+ for(U it=0;it<limit;it++){U r=randomword();if(r<2||fr(r)==r)continue;U r1=fr(r),r2=fr(r1),u=r,numer=r,den=1;
+ for(unsigned v=1;v<hdeg;v++){u=fr(u);if(v%2)den=mul(den,u);else numer=mul(numer,u);}
+ U R=mul(numer,inv(den));if(mul(R,fr(R))!=sq(r))throw std::runtime_error("inverse Frobenius norm");
  U A=sq(r)^R,B=r^R;if(!A||!B||R==1)continue;
  U bA=mul(B,inv(A)),scale=mul(mul(A,1^R),inv(sq(B)));
  U K=mul(mul(mul(r^1,r1^1),mul(R^1,fr(R)^1)),inv(sq(r))),kRatio=mul(K,inv(fr(K)));

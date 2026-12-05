@@ -1,4 +1,4 @@
-name: W104 degree-80 quintic inverse shifts
+name: W104 original quintic and septic fibres
 on:
   push:
     branches: [research/math-fleet/w104]
@@ -15,22 +15,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        j: [1,2]
+        include:
+          - { g: 4, h: 7, j: 1, seed: 14671288324691221 }
+          - { g: 4, h: 7, j: 2, seed: 58845618189330579 }
+          - { g: 4, h: 7, j: 3, seed: 432101 }
+          - { g: 8, h: 5, j: 1, seed: 151843837 }
+          - { g: 8, h: 5, j: 2, seed: 4694915296438932965 }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w104/runs/norm-trace-census/quintic
-      - name: Find and independently evaluate ten original inputs
+      - name: Find and independently evaluate the original inputs
         run: |
           set -euo pipefail
           mkdir -p results
           g++ -O3 -std=c++17 -mpclmul -Wall -Wextra -Werror research/math-fleet/workers/w104/runs/norm-trace-census/quintic/quintic.cpp -o "$RUNNER_TEMP/quintic"
-          "$RUNNER_TEMP/quintic" 4 ${{ matrix.j }} 31337 2000000 > results/degree40.json
-          "$RUNNER_TEMP/quintic" 8 ${{ matrix.j }} 151843837 180000000 > results/degree80.json 2> results/search.log
-          cat results/degree80.json
+          "$RUNNER_TEMP/quintic" ${{ matrix.g }} ${{ matrix.j }} ${{ matrix.seed }} 350000000 ${{ matrix.h }} >results/original.json 2>results/search.log
+          cat results/original.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: original-quintic-shift-${{ matrix.j }}
+          name: original-odd-${{ matrix.g }}-${{ matrix.h }}-${{ matrix.j }}
           path: results/
