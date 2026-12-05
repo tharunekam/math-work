@@ -4,8 +4,8 @@
   "branch": "research/math-fleet/w32",
   "target": "Erdos661.erdos_661",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-05T22:00:00Z",
-  "run_id": "lts-w32-20261205t215444z",
+  "updated_at": "2026-12-05T23:03:00Z",
+  "run_id": "lts-w32-20261205t225550z",
   "packet": "research/math-fleet/workers/w32/runs/20261204t184232z",
   "pr": null,
   "full_root_accepted": false,
@@ -15,7 +15,7 @@
   "candidate_helper": "450 research declarations (442 clean baseline plus 8 elementary extensions)",
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
-  "next_step": "Read actual 47562996794 verdict, archive and repair; integrate previous ternary and new gcd-reduction elementary extensions after pinned verdict. Seek positive balanced construction. Mixed alphabet sparse experiment has no asymptotic gain.",
+  "next_step": "Read actual 47562996794 verdict; archive and repair before replacing pinned aggregate. Integrate standalone ternary, gcd-reduction and phase-CRT extensions after verdict. Investigate new positive balanced families rather than repeating nearest-tag color optimization. Phase filter only necessary, no asymptotic construction.",
   "submission_eligible": false,
   "helper_workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47544841111",
   "helper_source_sha256": "6dbb7aad70ada7cf111cba61023eeb7565687f8e34a2d214b291a4a4bccdc49d",
@@ -192,26 +192,42 @@
     "ternary_root_difference_collision": "ORDINARY_PROOF_SIXTH_POWER_GAUSSIAN_NORM_RIGIDITY_NOT_KERNEL_VERIFIED",
     "ternary_root_sparse_masks": "30_COMPLETE_EXACT_CASE_RECOUNTS_523776_PAIRS_ALL_PRIMITIVE_NO_GAIN",
     "mixed_alphabet_gcd_reduction": "ORDINARY_PROOF_COMMON_GAUSSIAN_GCD_WEIGHTED_SUPPORT_SEPARATION_NOT_KERNEL_VERIFIED",
-    "mixed_alphabet_sparse_masks": "30_EXACT_COMPLETE_PALETTE_RECOUNTS_523776_PAIRS_2046_SAME_SUPPORT_SINGLETON_CERTIFICATES_46_COLLISION_PAIRS_ALL_PRIMITIVE_NO_GAIN"
+    "mixed_alphabet_sparse_masks": "30_EXACT_COMPLETE_PALETTE_RECOUNTS_523776_PAIRS_2046_SAME_SUPPORT_SINGLETON_CERTIFICATES_46_COLLISION_PAIRS_ALL_PRIMITIVE_NO_GAIN",
+    "phase_resolved_dot_product_crt": "ORDINARY_PROOF_AND_SAME_WORKER_ARITHMETIC_REVIEW_NORMALIZED_DOT_DET_CONGRUENCES_NOT_KERNEL_VERIFIED",
+    "balanced_crt_exchange": "12_EXACT_RECOUNTED_WINNERS_65280_PAIRS_ALL_PRIMITIVE_ALL_IMPROVE_INITIAL_NO_GRID_WIN",
+    "phase_crt_probes": "49102_HYPOTHETICAL_PROBES_2849_SUPPORT_ELIGIBLE_2848_OLD_PASS_2060_NEW_EXCLUDED_5_ACTUAL_COLLISIONS_ALL_FEASIBLE"
   },
   "last_rejected_run": "https://github.com/tharunekam/math-work/actions/runs/47522875021",
   "helper_verified_source_sha256": "6dbb7aad70ada7cf111cba61023eeb7565687f8e34a2d214b291a4a4bccdc49d",
   "last_zero_warning_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/checks/run-47544841111/research-receipt.json",
   "handoff": {
-    "previous_run": "lts-w32-20261205t205000z",
-    "current_run": "lts-w32-20261205t215444z",
-    "generation": 21,
-    "acquire_commit": "e07888b73f155fb924f0068ac238c7b021900241",
-    "site_lease": "Exact public target open with zero agents; pending endpoint inaccessible; no site lease."
+    "previous_run": "lts-w32-20261205t215444z",
+    "current_run": "lts-w32-20261205t225550z",
+    "generation": 22,
+    "acquire_commit": "6a094078a6377d47955b218d3c005dce4fddedef",
+    "site_lease": "Public exact target open, zero agents on page readback; pending endpoint inaccessible; no site lease."
   },
   "helper_candidate_declarations": 450,
   "helper_candidate_main_theorem": "Fleet661.small_nat_dvd_eq_zero",
   "pending_research_status": "QUEUED",
-  "ownership_generation": 21,
+  "ownership_generation": 22,
   "helper_candidate_sha256": "ac0bcf127038587ee4dd80055ab438a849b214f6291c9662ea68a5456ea9a53e",
   "pending_research_source_sha256": "ac0bcf127038587ee4dd80055ab438a849b214f6291c9662ea68a5456ea9a53e",
   "superseded_digest_check": "https://github.com/tharunekam/math-work/actions/runs/47497081544 (queued at observation; manifest retained prior digest; superseded by corrected source-bound check)",
-  "new_research_candidate": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261205t215444z/gcd-reduction-lean-extension.lean",
+  "new_research_candidate": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261205t225550z/phase-crt-lean-extension.lean",
   "pending_research_run": "https://github.com/tharunekam/math-work/actions/runs/47562996794",
-  "pending_research_commit": "2a4185bea35957371a0ebe1e91ddafdab0b33b6d"
+  "pending_research_commit": "2a4185bea35957371a0ebe1e91ddafdab0b33b6d",
+  "latest_research_checkpoint": {
+    "commit": "da93abb61ec451f9934b808b569cc198f6e0116b",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261205t225550z/PHASE-CRT.md"
+  },
+  "latest_run_review": {
+    "case_count": 12,
+    "winning_cross_pairs": 65280,
+    "actual_collision_pairs": 5,
+    "hypothetical_prior_pass": 2848,
+    "hypothetical_new_excluded": 2060,
+    "independent_human_review": false,
+    "local_lean_available": false
+  }
 }
