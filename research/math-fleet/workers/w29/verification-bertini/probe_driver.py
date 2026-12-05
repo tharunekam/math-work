@@ -27,6 +27,27 @@ invoke = COMMON["invoke"]
 utc = COMMON["utc"]
 
 
+MODULES = ("W29MonicCount", "W29Bertini", "W29AffineChart")
+
+
+def research_modules(request, packet):
+    """Check all source identities in their explicit Lean import order."""
+    hashes = request.get("research_modules")
+    if hashes is None:
+        return []
+    names = [name + ".lean" for name in MODULES]
+    require(isinstance(hashes, dict) and set(hashes) == set(names),
+            "invalid research module inventory")
+    for i, name in enumerate(names):
+        source = relative(packet, name)
+        require(source.stat().st_size <= 524288, "research module exceeds 512 KiB")
+        require(identity(source)["sha256"] == hashes[name], "research module identity differs")
+        first = request["import_module"] if i == 0 else MODULES[i - 1]
+        require(source.read_text(encoding="utf-8").startswith("import " + first + "\n"),
+                "unexpected research module prerequisite")
+    return names
+
+
 def request_at(packet):
     request = json.loads((packet / "probe_request.json").read_text())
     require(request.get("schema_version") == 1 and request.get("mode") == "research_only", "wrong research request mode")
@@ -47,6 +68,7 @@ def request_at(packet):
     require(COMMON["SOURCE_PATH"].fullmatch(prerequisite["path"]) is not None and prerequisite["path"].startswith(("reductions/", "statements/")), "invalid canonical prerequisite")
     require(COMMON["SHA1"].fullmatch(prerequisite["git_blob"]) is not None, "invalid canonical prerequisite identity")
     require(sha256((packet / "elan-init.sh").read_bytes()) == COMMON["INSTALLER_SHA256"], "installer hash mismatch")
+    research_modules(request, packet)
     return request
 
 
@@ -117,7 +139,8 @@ def run(args):
         require(git(formal, "rev-parse", "HEAD") == COMMON["FORMAL_COMMIT"], "wrong Formal Conjectures checkout")
         require(not git(formal, "diff", "--name-only", "HEAD", "--"), "runtime starts modified")
         require(json.loads((checker / "data/catalog.json").read_text())["meta"]["upstreamCommit"] == COMMON["FORMAL_COMMIT"], "canonical runtime pin changed")
-        for name in ("probe_request.json", "probe_driver.py", "driver.py", "probe.lean"):
+        dependencies = research_modules(request, packet)
+        for name in ["probe_request.json", "probe_driver.py", "driver.py", "probe.lean", *dependencies]:
             shutil.copyfile(packet / name, results / name)
         before = [COMMON["canonical_identity"](checker, p) for p in COMMON["TRUSTED_PATHS"]]
         write_json(results / "checker-before.json", before)
@@ -168,7 +191,27 @@ def run(args):
                 "-e", "LANG=C.UTF-8", "-e", "HOME=/tmp", "-e", "PATH=" + str(toolchain / "bin") + ":/usr/bin:/bin",
                 "-w", str(formal), image, "lake", "env", "stdbuf", "-oL", "-eL",
                 "lean", "-j1", "--json", "/probe/probe.lean"]
+        if dependencies:
+            # Each source compiles in the same network-free, read-only runtime.
+            # Only freshly compiled .olean files from this invocation are on /out.
+            compile_modules = """
+set -eu
+export LEAN_PATH="/out:${LEAN_PATH:-}"
+for name in "$@"; do
+    lean -j1 --json --root=/probe -o "/out/$name.olean" "/probe/$name.lean"
+done
+exec lean -j1 --json --root=/probe /probe/probe.lean
+"""
+            argv = argv[:-4] + ["sh", "-c", compile_modules, "w29-modules", *MODULES]
         rc = invoke(argv, formal, results, "research-lean", env, request["timeout_seconds"])
+        if dependencies:
+            research_modules(request, packet)
+            write_json(results / "research-module-identities.json", {
+                name: {"source": identity(packet / (name + ".lean")),
+                       "compiled": identity(sandbox_out / (name + ".olean"))
+                           if (sandbox_out / (name + ".olean")).exists() else None}
+                for name in MODULES})
+
         outcome.update(compiler_exit_code=rc, compiler_success=rc == 0, status="research_compile_success" if rc == 0 else "research_compile_failure")
         require(before == [COMMON["canonical_identity"](checker, p) for p in COMMON["TRUSTED_PATHS"]], "canonical checker inputs changed")
         require(identity(packet / "probe.lean")["sha256"] == request["source_sha256"], "research source changed")
