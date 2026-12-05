@@ -10,9 +10,9 @@ abbrev V := Fin 13
 def registered (i j : V) : Prop := Vega13Colors.edge13 i j = true
 instance : DecidableRel registered := fun _ _ => inferInstanceAs (Decidable (_ = true))
 def cycleSupport : Finset V := {0,5,6,7,8}
-def boundary (i : V) : ℝ := if i∈cycleSupport then 1/5 else 0
-def uniform (_ : V) : ℝ := 1/13
-def ray (e : ℝ) (i : V) : ℝ := (1-e)*boundary i+e*uniform i
+noncomputable def boundary (i : V) : ℝ := if i∈cycleSupport then 1/5 else 0
+noncomputable def uniform (_ : V) : ℝ := 1/13
+noncomputable def ray (e : ℝ) (i : V) : ℝ := (1-e)*boundary i+e*uniform i
 
 private theorem on_support (f : V → ℝ) (h : ∀ i, i∉cycleSupport → f i=0) :
     (∑ i, f i) = ∑ i ∈ cycleSupport, f i :=

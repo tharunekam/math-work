@@ -4,7 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 namespace VegaC00Sharp
-def quadratic (a b c x : ℝ) := a+b*x+c*x*x
+noncomputable def quadratic (a b c x : ℝ) := a+b*x+c*x*x
 
 /-- The three Bernstein controls certify a quadratic on its full closed interval. -/
 theorem nonnegative_on_interval (a b c l r t : ℝ) (hlt : l≤t) (htr : t≤r)
