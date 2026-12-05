@@ -1,0 +1,62 @@
+name: W113 verify the remaining Vega cell and the weighted restriction
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-deletions/frontier/request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-vega-frontier-original
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 260
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        persist-credentials: false
+        sparse-checkout: research/math-fleet/workers/w113/notes/vega-deletions
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        ref: 05bd98fb1aea37d8b88a1d98b19e7c7428d79f2c
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/release/final/integrated.py
+          /research/math-fleet/workers/w113/bridge/*.lean.xz.b64
+          /research/math-fleet/workers/w113/release/physical/tools/assembly/
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: heavy
+        ref: 45e3f50ac2ff49f5abc05a55431c7020a27c1a5d
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w110/native/verify_parent.py
+          /research/math-fleet/workers/w110/native/source-bindings.json
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: lefttosolve2/open-math-agents
+        path: upstream
+        ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Check the exact weighted Vega conclusions with the original objects
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w113-weighted-frontier-${{ github.sha }}
+        path: frontier-verdict/
+        if-no-files-found: warn
+        retention-days: 30
