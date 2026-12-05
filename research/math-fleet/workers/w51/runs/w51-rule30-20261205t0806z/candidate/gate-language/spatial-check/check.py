@@ -73,6 +73,11 @@ def compile_module(name):
         'exports':names, 'axioms':reports, 'diagnostics':diagnostics, 'passed':passed,
         'olean_sha256':sha256(obj.read_bytes()).hexdigest() if obj.exists() else None}
     print(f"{name}: {len(reports)}/{len(names)} exports, exit {check.returncode}, passed {passed}", flush=True)
+    if not passed:
+        for diagnostic in diagnostics:
+            print(name, json.dumps(diagnostic, ensure_ascii=False), flush=True)
+        if check.stderr:
+            print(name, check.stderr.decode(errors='replace'), flush=True)
 if len(sys.argv)>2:
     targets=sys.argv[2:]
 elif os.environ.get('W51_SCOPED_CHANGES')=='1':
@@ -99,9 +104,12 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     if 'gate-language' in groups:
         gate={Path(p).stem for p in changed if '/candidate/gate-language/' in p and p.endswith('.lean')}
         recognition={'W51PhaseRecognition','W51SpatialDecode'}
+        phase_forks={'W51PhaseForkIntervals','W51PhaseForkSchedule'}
         if gate & recognition:
             targets.append('W51SpatialDecode')
-        if gate - recognition:
+        if gate & phase_forks:
+            targets.append('W51PhaseForkSchedule')
+        if gate - recognition - phase_forks:
             targets.extend(['W51PhaseGrowth','W51PhysicalComplexity'])
     if not targets:
         targets=['W51DenseResetPhysical','W51DensePeriods','W51PhaseGrowth','W51SevenCatalogue']
@@ -145,4 +153,11 @@ if 'W51SpatialDecode' in seen:
         print(replay.stderr.decode(),file=sys.stderr)
         raise SystemExit(replay.returncode)
     (out/'recognition.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
+if 'W51PhaseForkSchedule' in seen:
+    replay=subprocess.run([sys.executable,str(base/'check_fork_schedule.py'),'--verify',str(base)],capture_output=True)
+    (out/'fork-schedule.stderr').write_bytes(replay.stderr)
+    if replay.returncode:
+        print(replay.stderr.decode(),file=sys.stderr)
+        raise SystemExit(replay.returncode)
+    (out/'fork-schedule.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
 raise SystemExit(0 if receipt['passed'] else 1)

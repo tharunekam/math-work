@@ -85,7 +85,8 @@ with zipfile.ZipFile(args.archive) as z:
         results[name]={'matched_git_source':expected,'path':path,'passed':green,'declarations':len(replies),'exit':v['exit']}
     assert r['passed']==all(a['passed'] for a in results.values())
     independent={}
-    tasks=[('recognition.json','check_recognition.py',['W51PhaseRecognition.lean','W51SpatialDecode.lean'],None),
+    tasks=[('fork-schedule.json','check_fork_schedule.py',['W51PhaseForkIntervals.lean','W51PhaseForkSchedule.lean'],None),
+           ('recognition.json','check_recognition.py',['W51PhaseRecognition.lean','W51SpatialDecode.lean'],None),
            ('minimax.json','check_game.py',['W51DenseOnline.lean','W51DenseSharp.lean'],None),
            ('reset.json','check_reset.py',['W51DenseReset.lean'],'W51DenseReset.lean'),
            ('trigger.json','check_trigger.py',['W51DenseReset.lean','W51DenseTrigger.lean'],None),
@@ -108,7 +109,7 @@ with zipfile.ZipFile(args.archive) as z:
                 if name[:-5]+'.source.lean' in z.namelist():
                     assert z.read(name[:-5]+'.source.lean')==raw
                 (folder/name).write_bytes(raw)
-            collection='gate-language' if script=='check_recognition.py' else 'seven-history' if script in ('check_history.py','check_sync.py','check_witness_data.py','all_columns.py','check_last_driver.py') else 'dense-periods'
+            collection='gate-language' if script in ('check_recognition.py','check_fork_schedule.py') else 'seven-history' if script in ('check_history.py','check_sync.py','check_witness_data.py','all_columns.py','check_last_driver.py') else 'dense-periods'
             (folder/script).write_bytes(git('show',args.commit+':'+scope+'/'+collection+'/'+script))
             fresh=json.loads(subprocess.check_output(['python',folder/script,*(['--verify-banks',folder] if script=='all_columns.py' else [] if script=='check_last_driver.py' else ['--verify',folder/argument if argument else folder])]))
             assert fresh==numerical
