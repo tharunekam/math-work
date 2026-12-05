@@ -491,22 +491,37 @@ def verified_release_authorized(math_work, entry):
                  or dt.datetime.fromisoformat(owner["expires_at"]) > dt.datetime.now(dt.UTC)))
 
 
-def verified_fork_current(math_work, oma, entry, upstream, state):
+def verified_fork_inputs_current(math_work, oma, entry, upstream):
     if not entry["release_current"]:
         return False
     paths = set(entry["exclusions"])
-    all_paths = paths.union(entry["prerequisites"])
-    if (not verified_release_authorized(math_work, entry)
-            or upstream.get("checker_changes")
-            or not upstream_paths_known(upstream, all_paths) or not paths.isdisjoint(upstream["files"])
-            or any(upstream["files"].get(path) != oid for path, oid in entry["prerequisites"].items())
-            or fork_tip(oma, entry["branch"]) != entry["head"] or existing_pr(entry["branch"])
-            or not check_batch_inputs(oma, upstream["head"], entry)):
+    return (verified_release_authorized(math_work, entry)
+            and not upstream.get("checker_changes")
+            and upstream_paths_known(upstream, paths.union(entry["prerequisites"]))
+            and paths.isdisjoint(upstream["files"])
+            and all(upstream["files"].get(path) == oid for path, oid in entry["prerequisites"].items())
+            and fork_tip(oma, entry["branch"]) == entry["head"] and not existing_pr(entry["branch"])
+            and check_batch_inputs(oma, upstream["head"], entry)
+            and not earlier_paths(paths, include_owner=True) and not site_earliest(paths))
+
+
+def verified_fork_current(math_work, oma, entry, upstream, state, state_dir=None, allow_tree_snapshot=False):
+    if not verified_fork_inputs_current(math_work, oma, entry, upstream):
         return False
-    # The worker released these paths conditionally on all-author GitHub and
-    # signed filing order, including direct proofs of enclosing targets.
-    return (not earlier_paths(paths, include_owner=True) and not site_earliest(paths)
-            and paths.isdisjoint(competing_batch_paths(state)))
+    paths = set(entry["exclusions"])
+    try:
+        return paths.isdisjoint(competing_batch_paths(state))
+    except Unavailable:
+        if state_dir is None:
+            raise
+    try:
+        competing = verified_git_batch_paths(oma, upstream["head"], state_dir, state)
+    except (KeyError, TypeError, IndexError, AttributeError, ValueError) as error:
+        raise Unavailable("invalid native batch priority evidence") from error
+    # A first native fetch can take minutes. Recheck custody, fork, upstream inputs,
+    # and the signed/PR priority indices before allowing the already-checked batch.
+    return (paths.isdisjoint(competing)
+            and verified_fork_inputs_current(math_work, oma, entry, fetch_upstream(oma, allow_tree_snapshot)))
 
 
 def record_status(batch, upstream_files, pr):
@@ -897,7 +912,8 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
     if not allow_submit or entry["next_attempt"] > time.time():
         return False
     pinned = entry.get("verified_fork")
-    if pinned and not verified_fork_current(math_work, oma, entry, upstream, state):
+    state_dir = Path(state_file).parent if pinned and state_file is not None else None
+    if pinned and not verified_fork_current(math_work, oma, entry, upstream, state, state_dir, site is not None):
         entry["status"] = "verified_fork_hold"
         return False
     if open_paths and set(entry.get("exclusions", entry["files"])).intersection(open_paths):
@@ -935,7 +951,7 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
             before_post = site.get("before_post")
             if pinned:
                 def before_post():
-                    return verified_fork_current(math_work, oma, entry, fetch_upstream(oma, True), state)
+                    return verified_fork_current(math_work, oma, entry, fetch_upstream(oma, True), state, state_dir, True)
             record = submit_site_batch(oma, entry, site["directory"], site["key"], site["limits"],
                                        before_post=before_post)
         except (Unavailable, ValueError, KeyError) as error:
@@ -974,7 +990,7 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
         if set(entry["files"]).intersection(priority_paths(state)):
             entry["status"] = "overlapping_pr"
             return False
-    if pinned and not verified_fork_current(math_work, oma, entry, fetch_upstream(oma), state):
+    if pinned and not verified_fork_current(math_work, oma, entry, fetch_upstream(oma), state, state_dir):
         entry["status"] = "verified_fork_hold"
         return False
     entry.update(status="checking_pr_response", next_attempt=int(time.time()) + INTERVAL)
@@ -1179,20 +1195,117 @@ def collect_competing_batch_paths(state):
     return {path for number in batches for path in cache[str(number)]["paths"]}
 
 
+def verified_batch_revisions(oma, canonical, state_dir, since=None):
+    """Return a complete open batch roster with immutable Git trees' commit IDs."""
+    try:
+        # changedFiles can make the GraphQL search itself fail before returning a single PR.
+        rows = open_competing_batches(updated_since=since or "1970-01-01T00:00:00Z")
+        revisions = {n: (r["baseRefOid"], r["headRefOid"]) for n, r in rows.items()}
+    except (Unavailable, KeyError, TypeError, ValueError):
+        # The upstream helper's windowed REST search detects gaps, including reopened
+        # batches. Join its complete list to REST pull metadata, which includes both OIDs.
+        with tempfile.TemporaryDirectory(dir=state_dir, prefix="verified-batch-roster-") as tmp:
+            folder = Path(tmp)
+            library, queue = folder / "batch_lib.sh", folder / "queue.tsv"
+            library.write_bytes(git_blob(oma, canonical, "tools/batch_lib.sh"))
+            env = dict(os.environ)
+            coreutils = Path("/opt/homebrew/opt/coreutils/libexec/gnubin")
+            if coreutils.is_dir():
+                env["PATH"] = str(coreutils) + os.pathsep + env["PATH"]
+            run("bash", "-uo", "pipefail", "-c", 'source "$1" && REPO=$2 && list_open_batches "$3"',
+                "verified-batch-roster", str(library), UPSTREAM, str(queue), env=env, timeout=1000)
+            expected = {int(row.split()[0]) for row in queue.read_text().splitlines()}
+        fields = ('.[] | select(.title | test("^\\\\s*\\\\[batch\\\\]"; "i")) | '
+                  '[.number, .base.sha, .head.sha] | @tsv')
+        result = run("gh", "api", "--paginate", "--method", "GET", f"repos/{UPSTREAM}/pulls",
+                     "-f", "state=open", "-f", "base=main", "-f", "sort=created", "-f", "direction=asc",
+                     "-F", "per_page=100", "--jq", fields, timeout=1600)
+        revisions = {}
+        for line in result.stdout.decode().splitlines():
+            number, base, head = line.split("\t")
+            n = int(number)
+            if n in revisions:
+                raise Unavailable("duplicate PR in the REST batch revision inventory")
+            revisions[n] = (base, head)
+        # A live listing can gain PRs while it is paginated. Keep all additions and
+        # resolve each missing number individually before treating the roster as complete.
+        for number in expected - revisions.keys():
+            pr = gh_json(f"repos/{UPSTREAM}/pulls/{number}")
+            if pr.get("number") != number or pr.get("state") not in {"open", "closed"}:
+                raise Unavailable("the REST lookup could not account for an open batch")
+            if pr["state"] == "open" and pr["base"]["ref"] == "main" and re.match(r"^\s*\[batch\]", pr["title"], re.I):
+                revisions[number] = (pr["base"]["sha"], pr["head"]["sha"])
+    if any(not GIT_SHA.fullmatch(oid or "") for pair in revisions.values() for oid in pair):
+        raise Unavailable("missing or invalid immutable open batch revision")
+    return revisions
+
+
+def verified_git_batch_paths(oma, canonical, state_dir, state):
+    """Use complete native diffs from the PR's own base and head; never credit an unreadable PR."""
+    index = GitBatchPriority(oma, canonical, state_dir, directory="verified-batch-index")
+    index.prepare_repo()
+    if git_text(index.repo, "rev-parse", "--is-shallow-repository") != "false":
+        raise Unavailable("verified batch priority requires complete Git commit ancestry")
+    since = (dt.datetime.now(dt.UTC) - dt.timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    revisions = verified_batch_revisions(oma, canonical, state_dir)
+    cache = state.setdefault("verified_git_batch_files", {})
+    graphql_cache = state.get("competing_batch_files", {})
+    for _ in range(4):
+        for n, pair in revisions.items():
+            previous = graphql_cache.get(str(n), {})
+            if previous.get("identity", [])[:2] == list(pair):
+                cache[str(n)] = {"revision": list(pair), "paths": previous["paths"]}
+        missing = [(n, pair) for n, pair in revisions.items()
+                   if cache.get(str(n), {}).get("revision") != list(pair)]
+        for offset in range(0, len(missing), 50):
+            group = missing[offset:offset + 50]
+            oids = sorted({oid for _, pair in group for oid in pair})
+            available = git(index.repo, "cat-file", "--batch-check=%(objectname) %(objecttype)",
+                            data=("\n".join(oids) + "\n").encode(),
+                            env=dict(os.environ, GIT_NO_LAZY_FETCH="1")).decode().splitlines()
+            needed = [oid for oid, row in zip(oids, available, strict=True) if row != f"{oid} commit"]
+            if needed:
+                refs = [f"+{oid}:refs/verified-batches/{oid}" for oid in needed]
+                git(index.repo, "fetch", "--no-tags", "--no-write-fetch-head", "--filter=tree:0", "origin",
+                    *refs, timeout=600)
+            for n, (base, head) in group:
+                env = dict(os.environ, GIT_SHALLOW_FILE=os.devnull, GIT_NO_LAZY_FETCH="1")
+                try:
+                    common = git_text(index.repo, "merge-base", "--all", base, head, env=env).splitlines()
+                except Unavailable:
+                    # Tips in the signed checkout's shallow alternate can hide missing parents.
+                    # Fetch their complete commit graph without negotiating from the incomplete tips.
+                    git(index.repo, "fetch", "--refetch", "--filter=tree:0", "--no-tags",
+                        "--no-write-fetch-head", "origin", base, head, timeout=600)
+                    common = git_text(index.repo, "merge-base", "--all", base, head, env=env).splitlines()
+                if len(common) != 1 or not GIT_SHA.fullmatch(common[0]):
+                    raise Unavailable(f"no unique merge base for open PR {n}")
+                names = git(index.repo, "diff", "--name-only", "--no-renames", "-z", common[0], head)
+                paths = [p for p in names.decode("utf-8", "surrogateescape").split("\0")
+                         if SOURCE_PATH.fullmatch(p)]
+                cache[str(n)] = {"revision": [base, head], "paths": paths}
+        # Include every opened, reopened or revised batch during the expensive pass.
+        # Keeping a closed PR until the next full roster can only withhold a filing.
+        next_since = (dt.datetime.now(dt.UTC) - dt.timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        revisions.update(verified_batch_revisions(oma, canonical, state_dir, since=since))
+        if all(cache.get(str(n), {}).get("revision") == list(pair) for n, pair in revisions.items()):
+            return {p for n in revisions for p in cache[str(n)]["paths"]}
+        since = next_since
+    raise Unavailable("open batch revisions kept changing during the native priority check")
+
+
 class GitBatchPriority:
     """Use upstream's Git path index and refresh PRs updated during a run."""
 
-    def __init__(self, oma, canonical, state_dir):
+    def __init__(self, oma, canonical, state_dir, directory="batch-index"):
         self.oma = oma
         self.canonical = canonical
         self.state_dir = state_dir
-        self.repo = state_dir / "batch-index"
+        self.repo = state_dir / directory
         self.paths = set()
         self.since = None
 
-    def open_paths(self, state):
-        previous = self.since
-        since = (dt.datetime.now(dt.UTC) - dt.timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    def prepare_repo(self):
         if not (self.repo / ".git").is_dir():
             self.repo.mkdir(parents=True, exist_ok=True)
             git(self.repo, "init", "--quiet")
@@ -1201,6 +1314,11 @@ class GitBatchPriority:
             (self.repo / ".git/objects/info/alternates").write_text(objects + "\n")
         if git_text(self.repo, "remote", "get-url", "origin") != f"https://github.com/{UPSTREAM}.git":
             raise Unavailable("the batch index has an unexpected origin")
+
+    def open_paths(self, state):
+        previous = self.since
+        since = (dt.datetime.now(dt.UTC) - dt.timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        self.prepare_repo()
 
         with tempfile.TemporaryDirectory(dir=self.state_dir, prefix="batch-paths-") as tmp:
             scratch = Path(tmp)
