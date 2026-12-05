@@ -14,7 +14,7 @@ private theorem sum_signed (f : Int → Bool) (a : Int) (n : Nat) :
     simp only [spanN,spanI,Int.ofNat_add,signed]
     omega
 
-private theorem subrow (x : Nat → Int → Bool) (t d e : Nat) (ed : e≤d) :
+theorem subrow (x : Nat → Int → Bool) (t d e : Nat) (ed : e≤d) :
     spanI (fun z=>signed (x (t+d) z)) (-(t:Int)+(e:Int)) (2*t+1)≤rowExcess x (t+d)+4*(d:Int) := by
   let f:=fun z=>FourStrip.white (x (t+d) z)
   let b:=-((t+d:Nat):Int)
