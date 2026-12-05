@@ -28,6 +28,7 @@ theorem linear_card (N : ℕ) : (linearIndices N).card = N := by
   rw [Finset.card_image_of_injective]
   · exact Finset.card_range N
   · intro i j h
+    change 3*(2*N+i)+1 = 3*(2*N+j)+1 at h
     omega
 
 theorem square_card (N : ℕ) : (squareIndices N).card = N := by
@@ -35,6 +36,7 @@ theorem square_card (N : ℕ) : (squareIndices N).card = N := by
   rw [Finset.card_image_of_injective]
   · exact Finset.card_range N
   · intro i j h
+    change N+i+2 = N+j+2 at h
     omega
 
 theorem linear_bounds {s N : ℕ} (hs : s ∈ linearIndices N) :
@@ -49,7 +51,7 @@ theorem square_bounds {t N : ℕ} (ht : t ∈ squareIndices N) :
   have hj' := Finset.mem_range.mp hj
   omega
 
-theorem square_double_below_linear {N s t : ℕ} (hN : 2 ≤ N)
+theorem square_double_below_linear {N s t : ℕ} (_hN : 2 ≤ N)
     (hs : s ∈ linearIndices N) (ht : t ∈ squareIndices N) : 2*t+1 ≤ s := by
   obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hs
   obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp ht

@@ -1,0 +1,15 @@
+{
+  "repository": "tharunekam/math-work",
+  "workflow_run": 47529117685,
+  "job": 145702136246,
+  "conclusion": "success",
+  "workflow_commit": "93d2037b91d0e16de5f3b11766e8abe3e914afbc",
+  "verified_input_commit": "ffbc332be556a06c24f5544b95aa5489b54e9ffa",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "complete_job_log_sha256": "bc43999aa462d04db31087b75b20326b13d39931652528e319925bad95243cb3",
+  "command": "lake env bash \"$out/verify.sh\"",
+  "checker_script": "set -euo pipefail\nexport LEAN_PATH=\"$out:${LEAN_PATH:-}\"\necho \"source=$GITHUB_SHA\"\necho \"input_source=$(git -C \"$GITHUB_WORKSPACE/evidence\" rev-parse HEAD)\"\necho 'command=lake env bash \"$out/verify.sh\"'\nlean --version\nwhile read -r name expected; do\n  path=\"$packet/$name.lean\"\n  blob=$(git hash-object \"$path\")\n  [[ $blob == \"$expected\" ]]\n  printf 'module=%s git_blob=%s\\n' \"$name\" \"$blob\"\n  if grep -Ew 'sorry|admit|axiom|native_decide' \"$path\"; then exit 1; fi\n  cp \"$path\" \"$out/$name.lean\"\n  lean --root=\"$out\" -j1 -DautoImplicit=false -o \"$out/$name.olean\" \"$out/$name.lean\" 2>&1 | tee \"$out/$name.log\"\n  test -s \"$out/$name.olean\"\n  if grep -E 'sorryAx|error:|warning:' \"$out/$name.log\"; then exit 1; fi\ndone <<'SOURCES'\nSparseOrbit b67c3f5026df6d1f8bd97f746956ff3633d27a44\nSparsePairExclusion 82458751c33651e0c357e13e31cccab0c9dab45c\nCyclicGap e765a92045f13f54da4f28ecbfa95a6cf57e6d18\nCoverPeriodicity c2bbbfe71d2816349e4471d72c1fe5bd86eba770\nCyclicGapComplex 40df39ae08c0fd82d93ef9fe1154924b29dc2565\nSOURCES\n",
+  "stdout": "source=93d2037b91d0e16de5f3b11766e8abe3e914afbc\ninput_source=ffbc332be556a06c24f5544b95aa5489b54e9ffa\ncommand=lake env bash \"$out/verify.sh\"\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\nmodule=SparseOrbit git_blob=b67c3f5026df6d1f8bd97f746956ff3633d27a44\n'A154258.SparseOrbit.wave_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]\nmodule=SparsePairExclusion git_blob=82458751c33651e0c357e13e31cccab0c9dab45c\n'A154258.SparseOrbit.grouped_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\nmodule=CyclicGap git_blob=e765a92045f13f54da4f28ecbfa95a6cf57e6d18\n'A154258.SparseOrbit.cyclic_gap_of_characters' depends on axioms: [propext, Classical.choice, Quot.sound]\nmodule=CoverPeriodicity git_blob=c2bbbfe71d2816349e4471d72c1fe5bd86eba770\n'A154258.SparseOrbit.covered_add_period' depends on axioms: [propext]\n'A154258.SparseOrbit.tail_covers_all' depends on axioms: [propext, Quot.sound]\nmodule=CyclicGapComplex git_blob=40df39ae08c0fd82d93ef9fe1154924b29dc2565\n'A154258.SparseOrbit.cyclic_cover_iff_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.SparseOrbit.cyclic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\nchecker_exit=0\n",
+  "checker_exit": 0
+}
