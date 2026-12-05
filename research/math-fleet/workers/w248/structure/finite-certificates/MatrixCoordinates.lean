@@ -16,7 +16,11 @@ open OMA.S_mo_515077 DistanceCertificate
 
 inductive Move where
   | rotate | unrotate | translate | untranslate
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Move where
+  elems := {.rotate, .unrotate, .translate, .untranslate}
+  complete x := by cases x <;> simp
 
 private abbrev G (n : ℕ) := SL(2, ZMod n)
 
@@ -78,12 +82,12 @@ private abbrev T (n : ℕ) : G n :=
   Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod n)) ModularGroup.T
 
 private theorem read_S (n : ℕ) : read (S n)=⟨0,-1,1,0⟩ := by
-  apply Entries.ext <;>
-    simp [read,S,Matrix.SpecialLinearGroup.map,ModularGroup.S]
+  change (⟨((0 : ℤ) : ZMod n), ((-1 : ℤ) : ZMod n), ((1 : ℤ) : ZMod n), ((0 : ℤ) : ZMod n)⟩ : Entries (ZMod n)) = _
+  simp
 
 private theorem read_T (n : ℕ) : read (T n)=⟨1,1,0,1⟩ := by
-  apply Entries.ext <;>
-    simp [read,T,Matrix.SpecialLinearGroup.map,ModularGroup.T]
+  change (⟨((1 : ℤ) : ZMod n), ((1 : ℤ) : ZMod n), ((0 : ℤ) : ZMod n), ((1 : ℤ) : ZMod n)⟩ : Entries (ZMod n)) = _
+  simp
 
 private def letter (n : ℕ) : Move → G n
   | .rotate => S n
@@ -124,11 +128,19 @@ private theorem read_step {n : ℕ} (j : Move) (x : G n) :
   | rotate => exact read_rotate x
   | translate => exact read_translate x
   | unrotate =>
-    have h := congrArg (move (reverse .rotate)) (read_rotate ((S n)⁻¹*x))
-    simpa only [move_reverse, mul_inv_cancel_left, reverse,letter] using h.symm
+    calc
+      read ((S n)⁻¹*x) = move (reverse .rotate) (move .rotate (read ((S n)⁻¹*x))) :=
+        (move_reverse .rotate _).symm
+      _ = move (reverse .rotate) (read (S n*((S n)⁻¹*x))) :=
+        congrArg (move (reverse .rotate)) (read_rotate ((S n)⁻¹*x)).symm
+      _ = move (reverse .rotate) (read x) := by rw [mul_inv_cancel_left]
   | untranslate =>
-    have h := congrArg (move (reverse .translate)) (read_translate ((T n)⁻¹*x))
-    simpa only [move_reverse, mul_inv_cancel_left, reverse,letter] using h.symm
+    calc
+      read ((T n)⁻¹*x) = move (reverse .translate) (move .translate (read ((T n)⁻¹*x))) :=
+        (move_reverse .translate _).symm
+      _ = move (reverse .translate) (read (T n*((T n)⁻¹*x))) :=
+        congrArg (move (reverse .translate)) (read_translate ((T n)⁻¹*x)).symm
+      _ = move (reverse .translate) (read x) := by rw [mul_inv_cancel_left]
 
 /-- Finite table checks for all four signed moves of the registered group. -/
 structure Checks {n : ℕ} (label : Entries (ZMod n) → ℕ) : Prop where
@@ -167,8 +179,8 @@ theorem layerSize_eq_label {n : ℕ} {label : Entries (ZMod n) → ℕ}
   exact
     { toFun := fun x => ⟨read x.val,read_det _,x.property⟩
       invFun := fun q => ⟨build q.val q.property.1, by simpa only [read_build] using q.property.2⟩
-      left_inv := fun x => Subtype.ext (read_injective (read_build _ _))
-      right_inv := fun q => Subtype.ext (read_build _ _) }
+      left_inv := fun x => Subtype.ext (read_injective (read_build (read x.val) (read_det x.val)))
+      right_inv := fun q => Subtype.ext (read_build q.val q.property.1) }
 
 def count (n : ℕ) [NeZero n] (label : Entries (ZMod n) → ℕ) (d : ℕ) : ℕ :=
   (Finset.univ.filter (fun q => det q=1 ∧ label q=d)).card
@@ -194,8 +206,8 @@ theorem unimodal_of_finite_checks {n : ℕ} [NeZero n] {label : Entries (ZMod n)
     (top : ∀ q, det q=1 → label q ≤ D)
     (rise : ∀ i : Fin peak, count n label i ≤ count n label ((i:ℕ)+1))
     (fall : ∀ i : Fin (D+1), peak ≤ (i:ℕ) → count n label ((i:ℕ)+1) ≤ count n label i) :
-    ∃ m : ℕ, (∀ d<m, layerSize n d ≤ layerSize n (d+1)) ∧
-      (∀ d≥m, layerSize n (d+1) ≤ layerSize n d) := by
+    ∃ m : ℕ, (∀ d < m, layerSize n d ≤ layerSize n (d+1)) ∧
+      (∀ d ≥ m, layerSize n (d+1) ≤ layerSize n d) := by
   refine ⟨peak,?_,?_⟩
   · intro d hd
     simpa only [layers t] using rise ⟨d,hd⟩

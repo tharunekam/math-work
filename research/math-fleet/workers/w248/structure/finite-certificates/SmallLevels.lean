@@ -25,8 +25,8 @@ theorem values3 : [layerSize 3 0,layerSize 3 1,layerSize 3 2,layerSize 3 3] =
     [1,4,9,10] := by
   simpa only [layers checked3] using table3
 
-theorem unimodal3 : ∃ m : ℕ, (∀ d<m, layerSize 3 d ≤ layerSize 3 (d+1)) ∧
-    (∀ d≥m, layerSize 3 (d+1) ≤ layerSize 3 d) := by
+theorem unimodal3 : ∃ m : ℕ, (∀ d < m, layerSize 3 d ≤ layerSize 3 (d+1)) ∧
+    (∀ d ≥ m, layerSize 3 (d+1) ≤ layerSize 3 d) := by
   exact unimodal_of_finite_checks checked3 3 3 (by decide) (by decide) (by decide)
 
 #print axioms values3
@@ -57,8 +57,8 @@ theorem values4 : [layerSize 4 0,layerSize 4 1,layerSize 4 2,layerSize 4 3,layer
     [1,4,10,14,11,6,2] := by
   simpa only [layers checked4] using table4
 
-theorem unimodal4 : ∃ m : ℕ, (∀ d<m, layerSize 4 d ≤ layerSize 4 (d+1)) ∧
-    (∀ d≥m, layerSize 4 (d+1) ≤ layerSize 4 d) := by
+theorem unimodal4 : ∃ m : ℕ, (∀ d < m, layerSize 4 d ≤ layerSize 4 (d+1)) ∧
+    (∀ d ≥ m, layerSize 4 (d+1) ≤ layerSize 4 d) := by
   exact unimodal_of_finite_checks checked4 3 6 (by decide) (by decide) (by decide)
 
 #print axioms values4
@@ -103,8 +103,8 @@ theorem values5 : [layerSize 5 0,layerSize 5 1,layerSize 5 2,layerSize 5 3,layer
     [1,4,11,18,22,20,20,16,6,2] := by
   simpa only [layers checked5] using table5
 
-theorem unimodal5 : ∃ m : ℕ, (∀ d<m, layerSize 5 d ≤ layerSize 5 (d+1)) ∧
-    (∀ d≥m, layerSize 5 (d+1) ≤ layerSize 5 d) := by
+theorem unimodal5 : ∃ m : ℕ, (∀ d < m, layerSize 5 d ≤ layerSize 5 (d+1)) ∧
+    (∀ d ≥ m, layerSize 5 (d+1) ≤ layerSize 5 d) := by
   exact unimodal_of_finite_checks checked5 4 9 (by decide) (by decide) (by decide)
 
 #print axioms values5
