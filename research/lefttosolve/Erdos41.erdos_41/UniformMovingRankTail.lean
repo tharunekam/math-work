@@ -19,19 +19,16 @@ theorem width_le_levels (h : Nat) (hp : 0<h) : h≤levels h := by
 
 /-- The cost of the initial rank height takes only linearly many binary
 exponents in the number of cube scales. -/
-theorem binary_price (h : Nat) (hp : 0<h) : 4608*(lower h 1+1)≤2^(5*levels h+16) := by
-  let L := levels h
-  have hpow := Nat.le_trans (width_le_levels h hp) (Nat.le_of_lt (Nat.lt_pow_self (n:=L) (a:=2) (by decide)))
-  have stretch : lower h 1=4*h*16^L := by simp only [lower,CrossingScaleGeometry.base,Nat.mul_one,L]
+private theorem binary_core (h L : Nat) (hpow : h≤2^L) : 4608*(4*h*16^L+1)≤2^(5*L+16) := by
   have cap := Nat.mul_le_mul_right (16^L) (Nat.mul_le_mul_left 4 hpow)
   have prod : 4*2^L*16^L=2^(5*L+2) := by
     have eq : 16^L=2^(4*L) := by rw [Nat.pow_mul]
     rw [eq]
     change 2^2*2^L*2^(4*L)=2^(5*L+2)
-    rw [←Nat.pow_add,←Nat.pow_add,show 2+L+4*L=5*L+2 by omega]
-  rw [prod,←stretch] at cap
+    rw [←Nat.pow_add 2 2 L,←Nat.pow_add 2 (2+L) (4*L),show 2+L+4*L=5*L+2 by omega]
+  rw [prod] at cap
   have pos : 0<2^(5*L+2) := Nat.pow_pos (by decide)
-  have grow : lower h 1+1≤2*2^(5*L+2) := by omega
+  have grow : 4*h*16^L+1≤2*2^(5*L+2) := by omega
   have final := Nat.mul_le_mul (by decide : 4608≤8192) grow
   have combine : 8192*(2*2^(5*L+2))=2^(5*L+16) := by
     rw [←Nat.mul_assoc]
@@ -39,6 +36,10 @@ theorem binary_price (h : Nat) (hp : 0<h) : 4608*(lower h 1+1)≤2^(5*levels h+1
     rw [←Nat.pow_add,show 14+(5*L+2)=5*L+16 by omega]
   rw [combine] at final
   exact final
+
+theorem binary_price (h : Nat) (hp : 0<h) : 4608*(lower h 1+1)≤2^(5*levels h+16) := by
+  have pow := Nat.le_trans (width_le_levels h hp) (Nat.le_of_lt (Nat.lt_pow_self (n:=levels h) (a:=2) (by decide)))
+  simpa only [WideEmptyStarts.lower,CrossingScaleGeometry.base,Nat.mul_one] using binary_core h (levels h) pow
 
 def threshold (K : Nat) := 16*(6*levels (54*(4*K)+1)+16)
 
