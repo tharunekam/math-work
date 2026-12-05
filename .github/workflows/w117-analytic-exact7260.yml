@@ -1,0 +1,76 @@
+name: Recheck all Green17 sparse-139 nonextensions, including the four known-only endpoints
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/uniform-replay-selection.json']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/endpoint24/native-7254/
+      - name: Verify the 7260 unrestricted original 278-cell embeddings and the exact baseline census
+        run: |
+          set -euo pipefail
+          src="$PWD/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/"
+          mkdir -p results work/sharp work/decision work/uniform
+          cat "$src"/all-native-7256/part-* > work/decision.tar.xz
+          cat "$src"/uniform-7258/part-* > work/uniform.tar.xz
+          cat 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/endpoint24/native-7254'/part-* > work/sharp.tar.xz
+          printf '%s  %s\n' d34e2d2dfea261990911eb44c01e1aa66467d4da055cde86a6aa52f3e8c81d2c work/decision.tar.xz 609b18c340b79046b90e76bbca132f9fc5a69a4217a4aebb2ec3fa72d183969b work/sharp.tar.xz | sha256sum -c -
+          python3 -I -c 'import hashlib,json,pathlib,sys;assert hashlib.sha256(pathlib.Path("work/uniform.tar.xz").read_bytes()).hexdigest()==json.load(open(sys.argv[1]))["sha256"]' "$src/uniform-7258-receipt.json"
+          tar -xJf work/sharp.tar.xz -C work/sharp
+          tar -xJf work/decision.tar.xz -C work/decision
+          tar -xJf work/uniform.tar.xz -C work/uniform
+          g++ -std=c++20 -O3 -DNDEBUG "$src/replay.cpp" -o work/replay
+          python3 -I "$src/decode.py" work/sharp/full.sharp.txt work/decision work/7256.tape
+          /usr/bin/time -f 'seconds=%e max_kib=%M' -o results/replay-time.txt work/replay work/7256.tape | tee results/independent.log
+          grep -F 'verified=7256' results/independent.log
+          node work/decision/lookahead.js check work/uniform/extras-uniform.txt work/uniform/uniform-extra-proofs.json 0 10000 | tee results/remaining-four.log
+          grep -F '"checked":4' results/remaining-four.log
+          sha256sum work/7256.tape work/sharp/full.sharp.txt work/uniform/full.uniform.txt work/uniform.tar.xz "$src/replay.cpp" "$src/decode.py" > results/hashes.txt
+          cp work/uniform/{baseline-receipt.json,uniform-signature-receipt.json,blue-and-red-uniform.json} results/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-independent-7260-nonextensions
+          path: results
+  conditional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/93/install93.sh
+      - run: mkdir results && bash 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/93/install93.sh'
+      - name: Verify original even and reflected odd orientations for all four extra twelve-red configurations
+        run: |
+          set -euo pipefail
+          cp 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/'Embed12Rules.lean 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/'Embed12Extra*.lean results/
+          cd results
+          export LEAN_PATH="$PWD"
+          for f in Embed12Rules Embed12Extra0 Embed12Extra1 Embed12Extra2 Embed12Extra3; do
+            /usr/bin/time -f 'seconds=%e max_kib=%M' -o "$f.time" lean -j1 -DElab.async=false -o "$f.olean" "$f.lean" > "$f.log" 2>&1 || { cat "$f.log"; exit 1; }
+            cat "$f.log"
+            if grep -E 'sorryAx|Lean.ofReduceBool|: error:|: warning:' "$f.log"; then exit 1; fi
+          done
+          sha256sum *.lean *.olean > hashes.txt
+          tar -cJf extra-objects.tar.xz *.olean
+          rm -- *.olean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-original-four-extra-shapes
+          path: results
