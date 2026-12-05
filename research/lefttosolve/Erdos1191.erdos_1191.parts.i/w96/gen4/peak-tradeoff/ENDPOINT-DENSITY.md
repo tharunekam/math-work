@@ -1,0 +1,93 @@
+# Density of large endpoints in a perfect difference set
+
+Let $A$ be a set of nonnegative integers in which every positive difference has at most one representation. Write $H_C(N)$ for the number of integers $1\le d\le N$ represented by $y-x=d$ with $x,y\in A$ and $y\le Cd$. In a perfect difference set all these differences exist, and $a_d$ denotes the larger endpoint in the representation of $d$.
+
+**Theorem.** There is a function $S(C)<1$ for $C\ge1$, independent of the ruler, such that
+$$
+ \limsup_{N\to\infty}H_C(N)/N\le S(C).
+$$
+For the explicit variational choice below,
+$$
+ \lim_{C\to\infty}C^{2/3}(1-S(C))=\kappa,\qquad
+ \kappa=\frac{|a_1^{\rm Ai}|}{6^{1/3}}=1.2867100949\ldots ,
+$$
+where $a_1^{\rm Ai}$ is the largest negative zero of the Airy function. In particular, given $\eta>0$, every sufficiently large $C$ and every perfect difference set satisfy
+$$
+ \liminf_{N\to\infty}\frac1N\#\{1\le d\le N:a_d>Cd\}
+ \ \ge\ (\kappa-\eta)C^{-2/3}.
+$$
+The limit in $N$ is taken at fixed $C$. The constant is sharp for the variational class defined here. Determining the optimal order and constant over integer rulers requires additional information.
+
+## From distinct integer differences to an integral
+
+Fix $C$ and put $S_N=A\cap[0,CN]$, $m_N=|S_N|$. Distinct positive differences give $\binom{m_N}{2}\le\lfloor CN\rfloor$. Put $h=\lfloor N^{3/4}\rfloor$ and form the measure and its interval average
+$$
+ \mu_N=N^{-1/2}\sum_{a\in S_N}\delta_{a/N},\qquad
+ F_N(u)=\frac{\sqrt N}{h}\sum_{a\in S_N}{\bf1}_{[a/N,(a+h)/N)}(u).
+$$
+The overlap of two unscaled windows at distance $d<h$ has length $h-d$. Each positive $d$ occurs at most once, so
+$$
+ \|F_N\|_2^2\le\frac{m_Nh+2\sum_{1\le d<h}(h-d)}{h^2}
+ =1+\frac{m_N-1}h .
+$$
+The right side tends to one. The masses $m_N/\sqrt N$ are bounded at fixed $C$. Consequently a continuous test function integrated against $F_N\,du$ or against $\mu_N$ gives values differing by $o(1)$, since $h/N\to0$. On a subsequence realizing the limsup, pass to a further weakly convergent subsequence. The common limit is $f(u)\,du$ with $f\ge0$, $\|f\|_2\le1$, and support in $[0,C]$. This follows by weak compactness in $L^2$ on the fixed interval $[0,C+1]$.
+
+The product measures converge weakly as well, by approximation with finite sums of products of continuous functions on the compact square. The region $0<y-x\le1,\ y\le C(y-x)$ has boundary in finitely many lines, all null for the limiting product measure. Its mass under $\mu_N\otimes\mu_N$ is exactly $H_C(N)/N$, including for rulers containing zero. Define $T_tf(y)=f(y-t)$, extending $f$ by zero on the real line, and set
+$$
+ J_C(f)=\int_0^1\int_{y\le Ct} f(y)f(y-t)\,dy\,dt,\qquad
+ S(C)=\sup_{\substack{f\ge0,\ \|f\|_2=1\\
+                        \operatorname{supp} f\subset[0,C]}} J_C(f).
+$$
+The limit of the counting ratios is $J_C(f)$. Homogeneity and positivity give the upper bound by $S(C)$, also when the limit measure is zero. Cauchy–Schwarz gives $S(C)\le1$.
+
+## An explicit bound for every slope
+
+For an admissible $f$ write $\delta=1-J_C(f)$. The full correlation and the missing part of its domain give
+$$
+ \delta\ge\frac12\int_0^1\|f-T_tf\|_2^2\,dt,\qquad
+ \delta\ge\frac1{2C}\int_0^C y f(y)^2\,dy .
+$$
+For the first inequality drop the domain restriction using positivity, then expand the squared norm. For the second, dominate $2f(y)f(y-t)$ by the sum of their squares on the accepted region. The second square integrates to at most one, and the first loses exactly $\int (y/C)f(y)^2\,dy$. In particular $\delta>0$.
+
+Put $R=25C\delta/8$. The mass of $f^2$ in $[R,\infty)$ is at most $16/25$. For $0<t\le1$ choose $m=\lfloor R/t\rfloor+1$. Only $y\ge mt>R$ contributes to $\langle f,T_{mt}f\rangle$, which is at most $4/5$ by Cauchy–Schwarz. Telescoping $m$ equal translates of the one-step difference gives
+$$
+ \|f-T_tf\|_2^2\ge\frac{\|f-T_{mt}f\|_2^2}{m^2}
+ \ge\frac{2}{5}\frac{t^2}{(R+t)^2}.
+$$
+Integration yields $\delta(1+25C\delta/8)^2\ge1/15$. The left side is strictly increasing in $\delta\ge0$, so $1-S(C)$ is at least the unique positive root of the corresponding equality for every $C$. This alone gives a lower bound of order $C^{-2/3}$ with leading coefficient $(64/9375)^{1/3}$.
+
+## Sharp asymptotic in the variational problem
+
+Write $\varepsilon=C^{-1/3}$ and $f(y)=\sqrt{\varepsilon}\,g(\varepsilon y)$. The new functions are nonnegative, normalized in $L^2(\mathbb R)$, and vanish outside $[0,\varepsilon^{-2}]$. Use the unitary Fourier transform with phase $e^{-iz\xi}$. Let $\operatorname{sinc}u=\sin(u)/u$ with value one at zero. Plancherel and the substitution $t=\varepsilon^2s,\ z=\varepsilon y$ on the rejected region give the exact identity
+$$
+ \frac{1-J_C(f)}{\varepsilon^2}
+ =
+ \int_{\mathbb R}\frac{1-\operatorname{sinc}(\varepsilon\xi)}{\varepsilon^2}
+       |\widehat g(\xi)|^2\,d\xi
+ +\int_0^{\varepsilon^{-2}}\int_{z>s}g(z)g(z-\varepsilon^3s)\,dz\,ds .
+ \tag{1}
+$$
+Indeed, the unrestricted average correlation at shifts $\varepsilon t$ has Fourier multiplier $\int_0^1\cos(\varepsilon t\xi)\,dt$. Both terms in (1) are nonnegative.
+
+For a fixed normalized nonnegative $g\in C_c^\infty(0,\infty)$ the first term tends to $\|g'\|_2^2/6$. This uses $1-\operatorname{sinc}u=\int_0^1(1-\cos(tu))\,dt\le u^2/6$. The second integrand vanishes for $s>\sup\operatorname{supp}g$. Strong continuity of translations and Cauchy–Schwarz give its limit $\int_0^\infty z g(z)^2\,dz$. Thus the limiting upper bound for the infimum of (1) is the infimum of the sum of this kinetic energy and the linear potential over compactly supported tests.
+
+For the lower bound let $\varepsilon_j\downarrow0$ and choose functions whose scaled losses differ from the respective infima by $o(1)$. The preceding fixed test bounds their losses by a common $K$. The elementary moment estimate gives $\int z g_j^2\,dz\le2K$. The continuous multiplier $1-\operatorname{sinc}u$ is positive off zero, is asymptotic to $u^2/6$ at zero, and tends to one at infinity. It therefore dominates a positive constant times $\min(u^2,1)$. Equation (1) implies, for $L\le\varepsilon_j^{-1}$,
+$$
+ \int_{|\xi|\ge L}|\widehat g_j|^2\,d\xi\ \ll\ K/L^2 .
+$$
+The sequence is tight in position by its moment and tight in frequency by this estimate, handling finitely many small $j$ separately. It is relatively compact in $L^2$ by the Fourier compactness criterion. Equivalently, split the Fourier formula for small translations at $L$ and apply the Kolmogorov–Riesz theorem. Pass to $g_j\to g$ strongly in $L^2$, preserving nonnegativity, unit squared norm, and support in the positive half-line. [R. L. Pego, *Compactness in L² and the Fourier transform* (1985), pp. 252–254](https://doi.org/10.2307/2044522).
+
+On each bounded frequency interval the multipliers converge uniformly to $\xi^2/6$. Strong convergence and increasing these intervals give the kinetic liminf $\|g'\|_2^2/6$ as a lower bound. In particular $g\in H^1(\mathbb R)$ and its restriction to $(0,\infty)$ has zero trace at the origin. On each $s\in[0,R]$, the product $g_j(\cdot)g_j(\cdot-\varepsilon_j^3s)$ converges to $g^2$ in $L^1$, uniformly in $s$. Its norm difference is at most $2\|g_j-g\|_2+\sup_{|v|\le\varepsilon_j^3R}\|T_vg-g\|_2$. Discard $s>R$ by positivity, integrate, and send $R$ to infinity. The potential liminf is at least $\int z g^2\,dz$. These two estimates bound the scaled liminf from below by the bottom of the Dirichlet form on the positive half-line.
+
+To evaluate that bottom, put $G(z)=\operatorname{Ai}(6^{1/3}(z-\kappa))$ for $z\ge0$, where $\kappa=|a_1^{\rm Ai}|/6^{1/3}$. Then $G(0)=0$, $G>0$ inside the half-line, and $-G''/6+zG=\kappa G$. For smooth compactly supported real $v$ inside the half-line, integration by parts gives
+$$
+ \int_0^\infty \bigl(|v'|^2/6+(z-\kappa)v^2\bigr)\,dz
+  =\tfrac16\int_0^\infty G^2 |(v/G)'|^2\,dz\ge0 .
+$$
+The lower bound extends to $H_0^1$ functions of finite first moment by cutoff and approximation. The Airy solution has a simple zero at the origin and decays exponentially at infinity together with its derivative. Smooth cutoffs of $G$ away from zero and infinity converge in the form norm and can be kept nonnegative. Their normalized form values tend to $\kappa$. These cutoffs give the matching upper bound in (1), proving the stated limit. [NIST DLMF, Airy differential equation](https://dlmf.nist.gov/9.2), [asymptotics](https://dlmf.nist.gov/9.7), [zeros](https://dlmf.nist.gov/9.9).
+
+## Relation to Erdős 1194
+
+Erdős 1194 asks how rapidly the larger endpoint must grow. The problem discussion includes substantially larger lower bounds along infinitely many individual differences, including a logarithmic refinement by Lech Mazur. Here the threshold is linear and the conclusion counts a positive proportion in the limit inferior over cutoffs, with a quantified loss as the slope increases. Cilleruelo and Nathanson's construction transfers dense Sidon sets to perfect difference sets. The companion W96 note treats fast subsequences, endpoint sums and constructions. [Erdős 1194 discussion](https://www.erdosproblems.com/forum/thread/1194), [Cilleruelo and Nathanson (2008)](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf), [companion note](../two-stride/limits/PERFECT-GAP-FREQUENCY.md).
+
+This is an ordinary mathematical proof with a second reading of the scaling, tightness, boundary trace and variational constant. The endpoint theorem and limiting argument have no Lean kernel receipt in this packet.
