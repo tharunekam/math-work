@@ -25,12 +25,12 @@ noncomputable def permutation {w r : ℕ} {c : Certificate} (h : Checked w r c) 
     Equiv.Perm Vertex :=
   Equiv.ofBijective (site h) ⟨site_injective h,Finite.injective_iff_surjective.mp (site_injective h)⟩
 
-private theorem ordered (w : ℕ) (e : Edge) :
+theorem ordered (w : ℕ) (e : Edge) :
     colour w e.val.1.val e.val.2.val = code w e := by
   have lt : e.val.1.val < e.val.2.val := e.property
   simp only [colour, min_eq_left lt.le, max_eq_right lt.le, code, Erdos132.ThirteenCuts.colour]
 
-private theorem transported (w : ℕ) (σ : Equiv.Perm Vertex) (e : Edge) :
+theorem transported (w : ℕ) (σ : Equiv.Perm Vertex) (e : Edge) :
     code w (edge σ e) = colour w (σ e.val.1).val (σ e.val.2).val := by
   by_cases h : σ e.val.1 < σ e.val.2
   · have h' : (σ e.val.1).val ≤ (σ e.val.2).val := h.le
