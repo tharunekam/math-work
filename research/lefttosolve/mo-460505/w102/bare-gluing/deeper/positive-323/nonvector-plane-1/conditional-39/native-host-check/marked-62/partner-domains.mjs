@@ -1,5 +1,5 @@
 // Necessary constraints on a 27-point marked plane given the complete signed mask.
-export function engine(root, physical, implications, model, mask, {periods: usePeriods = false, partition = false, exactTail = false, exterior = false} = {}) {
+export function engine(root, physical, implications, model, mask, {periods: usePeriods = false, partition = false, exactTail = false, exterior = false, packing = false} = {}) {
   const n = 2187;
   const add = new Int16Array(n * n), neg = new Int16Array(n), rep = new Int16Array(n);
   for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
@@ -32,21 +32,32 @@ export function engine(root, physical, implications, model, mask, {periods: useP
   const live = physical.records.filter(r => r.terminal === null);
   const cascade = new Map(live.map(r => [r.point, [...new Set([...r.points, ...(implications[r.point] || [])])]]));
   const original = [...new Set([...base, ...live.map(r => r.point)])].sort((a,b) => a-b);
-  function completePointSet(points, inside, state, legal, allowed, domains) {
+  function completePointSet(points, inside, state, legal, allowed, domains, extraRequirements) {
     const missing=27-points.length;
-    if(missing<0 || missing>1) throw Error('Exact tail expects 26 or 27 points.');
-    const proposed=missing===0?[null]:original.filter(x=>!inside[x]&&allowed[x]);
+    if(missing<0 || missing>7) throw Error('Unexpected exact-tail size.');
+    const extras=original.filter(x=>!inside[x]&&allowed[x]),nExtra=extras.length;
+    let count=1;
+    for(let i=1;i<=missing;i++)count=count*(nExtra+1-i)/i;
+    if(count>15000)return null;
+    const proposed=[];
+    function choose(current,start) {
+      if(current.length===missing){proposed.push(current.slice());return;}
+      for(let i=start;i<=nExtra-(missing-current.length);i++){
+        current.push(extras[i]);choose(current,i+1);current.pop();
+      }
+    }
+    choose([],0);
     const forcing=[];
     for(const options of domains.values()) {
       const extras=[...options.values()];
-      if(!extras.some(xs=>!xs.length))forcing.push(new Set(extras.filter(xs=>xs.length===1).map(xs=>xs[0])));
+      if(!extras.some(xs=>!xs.length))forcing.push(extras);
     }
     const viable=[];
-    for(const last of proposed) {
-      if(last!==null && forcing.some(xs=>!xs.has(last)))continue;
-      // Mutating a scratch membership bit here never extends the search assumptions.
-      if(last!==null)inside[last]=1;
-      const target=last===null?points:[...points,last], groups=new Map();
+    for(const added of proposed) {
+      if(added.some(x=>(extraRequirements.get(x)||[]).some(y=>!added.includes(y))) ||
+          forcing.some(options=>!options.some(xs=>xs.every(x=>added.includes(x)))))continue;
+      for(const x of added)inside[x]=1;
+      const target=[...points,...added], groups=new Map();
       let possible=true;
       for(let i=1;i<27&&possible;i++)for(let j=0;j<i;j++){
         const a=target[i],b=target[j],d=axis(a,b),p=plus(a,b);
@@ -71,8 +82,8 @@ export function engine(root, physical, implications, model, mask, {periods: useP
         }
         if(!supported){possible=false;break;}
       }
-      if(last!==null)inside[last]=0;
-      if(possible)viable.push(last);
+      for(const x of added)inside[x]=0;
+      if(possible)viable.push(added);
     }
     return viable;
   }
@@ -104,7 +115,7 @@ export function engine(root, physical, implications, model, mask, {periods: useP
     }
     for(const [d,t] of assumptions) if(!terminal) enforce(d,t);
     let changed = true, passes = 0, partnerDeletions = 0, best = null;
-    const periods=new Set();
+    const periods=new Set(),extraRequirements=new Map();
     function propagateExterior(){
       const long=new Uint8Array(nonshort);
       for(let d=1;d<n;d++)if(state[d]>0){long[d]=1;long[rep[state[d]]]=1;}
@@ -149,6 +160,36 @@ export function engine(root, physical, implications, model, mask, {periods: useP
           }
           if(impossible && forbid(x))again=true;
           if(terminal)break;
+        }
+        if(terminal)break;
+        if(!packing)continue;
+        const remains=27-points.length;
+        for(const candidate of original){
+          if(inside[candidate] || !allowed[candidate])continue;
+          const extras=[];
+          let impossible=false;
+          const addExtra=x=>{
+            if(inside[x]||impossible||extras.includes(x))return;
+            if(!allowed[x]||extras.length>=remains){impossible=true;return;}
+            extras.push(x);
+          };
+          addExtra(candidate);
+          for(let i=0;i<extras.length&&!impossible;i++){
+            const x=extras[i];
+            for(const y of cascade.get(x)||[])addExtra(y);
+            for(const y of implications[x]||[])addExtra(y);
+            for(const a of points){const t=state[axis(a,x)];if(t>=0)addExtra(minus(t,plus(x,a)));}
+            for(let j=0;j<i;j++){const a=extras[j],t=state[axis(a,x)];if(t>=0)addExtra(minus(t,plus(x,a)));}
+          }
+          if(impossible){if(forbid(candidate))again=true;}
+          else extraRequirements.set(candidate,extras.filter(x=>x!==candidate));
+        }
+        if(terminal)break;
+        const possible=original.filter(x=>allowed[x]);
+        if(possible.length<27){terminal=['admissible-capacity',possible.length];break;}
+        if(possible.length===27 && points.length<27){
+          for(const x of possible)point(x);
+          changed=true;break;
         }
       }
     }
@@ -270,10 +311,10 @@ export function engine(root, physical, implications, model, mask, {periods: useP
         for (const x of intersection || []) point(x);
         if (terminal) break;
       }
-      if (exactTail && !terminal && !changed && oldCount===points.length && points.length>=26){
-        const lasts=completePointSet(points,inside,state,legal,allowed,domains);
-        if(!lasts.length){terminal=['exact-tail',points.length];break;}
-        if(points.length===26 && lasts.length===1)point(lasts[0]);
+      if (exactTail && !terminal && !changed && oldCount===points.length && points.length>=(packing?20:26)){
+        const lasts=completePointSet(points,inside,state,legal,allowed,domains,extraRequirements);
+        if(lasts && !lasts.length){terminal=[packing?'exact-completions':'exact-tail',points.length];break;}
+        if(lasts)for(const x of lasts[0])if(lasts.every(xs=>xs.includes(x)))point(x);
       }
       if (oldCount !== points.length) changed = true;
     }
