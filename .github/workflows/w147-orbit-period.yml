@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w147-orbit-period.yml'
       - 'research/math-fleet/workers/w147/sha/FiniteCocycleOrbit.lean'
       - 'research/math-fleet/workers/w147/sha/OrbitPeriod.lean'
+      - 'research/math-fleet/workers/w147/sha-quotients/*.lean'
+      - 'research/math-fleet/workers/w147/sha-layers/Finite*.lean'
 permissions:
   contents: read
 concurrency:
@@ -19,7 +21,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: worker
-          sparse-checkout: research/math-fleet/workers/w147/sha
+          sparse-checkout: |
+            research/math-fleet/workers/w147/sha
+            research/math-fleet/workers/w147/sha-layers
+            research/math-fleet/workers/w147/sha-quotients
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -34,6 +39,8 @@ jobs:
           mkdir -p results formal/BSDResearch
           git -C worker rev-parse HEAD > results/worker-commit
           cp worker/research/math-fleet/workers/w147/sha/{FiniteCocycleOrbit,OrbitPeriod}.lean formal/BSDResearch/
+          cp worker/research/math-fleet/workers/w147/sha-layers/Finite*.lean formal/BSDResearch/
+          cp worker/research/math-fleet/workers/w147/sha-quotients/*.lean formal/BSDResearch/
           sha256sum formal/BSDResearch/*.lean > results/source-sha256
           curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
@@ -41,14 +48,35 @@ jobs:
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee ../results/toolchain
-          lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Data.Fintype.BigOperators Mathlib.SetTheory.Cardinal.Finite Mathlib.GroupTheory.QuotientGroup.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Tactic.Abel
+          lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Data.Fintype.BigOperators Mathlib.SetTheory.Cardinal.Finite Mathlib.GroupTheory.QuotientGroup.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Tactic.Abel Mathlib.Data.Nat.Factorization.Induction Mathlib.Data.Set.Finite.Lattice
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD:$LEAN_PATH"; lean -j1 -o BSDResearch/FiniteCocycleOrbit.olean BSDResearch/FiniteCocycleOrbit.lean 2>&1 | tee ../results/orbit.log; lean -j1 BSDResearch/OrbitPeriod.lean 2>&1 | tee ../results/period.log'
+          lake env bash <<'W147_KERNEL'
+          set -uo pipefail
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          check_module() {
+            lean -j1 -o "BSDResearch/$1.olean" "BSDResearch/$1.lean" 2>&1 | tee "../results/$2.log"
+            local result=${PIPESTATUS[0]}
+            echo "$result" > "../results/$2.exit"
+            return "$result"
+          }
+          status=0
+          if check_module FiniteCocycleOrbit orbit && check_module OrbitPeriod period; then
+            check_module FiniteQuotientPeriod quotient || status=1
+          else
+            status=1
+          fi
+          if check_module FiniteTorsionLayers layers; then
+            check_module FinitePrimeKernels primes || status=1
+          else
+            status=1
+          fi
+          exit "$status"
+          W147_KERNEL
           python3 - <<'PY'
           import re
           from pathlib import Path
-          raw='\n'.join(Path('../results/'+p+'.log').read_text() for p in ('orbit','period'))
-          for name in ['finiteRange_annihilator','period_dvd_equivalent_image','principal_of_coprime_annihilators']:
+          raw='\n'.join(Path('../results/'+p+'.log').read_text() for p in ('orbit','period','quotient','layers','primes'))
+          for name in ['finiteRange_annihilator','period_dvd_equivalent_image','principal_of_coprime_annihilators','period_dvd_card_of_finite_quotient','finite_killed_mul','finite_killed_pow','finite_killed_of_prime_kernels','finite_iff_uniform_annihilator']:
               m=re.search("'BSDResearch."+name+"' depends on axioms: \\[([^\\]]*)\\]",raw,re.S)
               assert m and set(s.strip() for s in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'}, name
           PY
