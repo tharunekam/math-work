@@ -23,7 +23,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T09:03:52.615Z",
+  "updated_at": "2026-12-05T09:10:07.548Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -33,7 +33,7 @@
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean": "4.33.1"
   },
-  "remaining": "Compile and repair the new modules; formalize the primitive-point existence and finite enumeration if helpful. To solve the original prize theorem, a subpower all-N lower bound together with its matching upper estimate is still required.",
+  "remaining": "Verify the 194-ruler source and new analytic and arithmetic modules on the exact pins. Connect the finite cyclic lag laws to the signed-density theorem. The full prize statement still needs subpower upper and lower errors at every N.",
   "excluded_overlap": [
     "Foreign PR184806 covers the Lindstrom variant.",
     "Foreign PR192800 covers a new perfect-square reduction R5 and its basic H1 bridge.",
@@ -556,7 +556,7 @@
       "result": "No released and unfiled exact leaf follows from the current 226 formally verified declarations. The nearest unsolved uniform cyclic target requires every large integer parameter."
     }
   },
-  "latest_lower_result": "Added a general longer-arc criterion using any marked interior point between the unique endpoints. A quartic identity gives two simultaneous Bose secant tests. Kernel verification pending.",
+  "latest_lower_result": "Uniform spacing gain for every Singer and Bose order, independent finite-range integer constructions and unconditional checked bounds at two explicit lengths.",
   "latest_upper_result": {
     "status": "ORDINARY_PROOF",
     "result": "An independently reviewed ordinary argument constructs a feasible degree-four moment matrix for the specified Boolean equality encoding, with a cardinality surplus of order n^(1/4).",
@@ -766,8 +766,8 @@
     "run": 47498869154,
     "job": 145608114462,
     "status": "VERIFIED",
-    "diagnostics": "Kernel recursion depth on both high-order rows. decide failed on the two sorted-ruler examples. Guard depends on the two rows. Corrections in progress.",
-    "repairs": "Each prime divisor has an explicit kernel norm_num proof. The ground integer cases use a structurally recursive bitmap. The stress guard now audits 14 declarations; awaiting checker.",
+    "diagnostics": "The first stress build failed on prime-certificate recursion and sorted-ruler reduction. Run 47498869154 verified both repairs.",
+    "repairs": "Explicit prime-factor certificates and a recursive bitmap verified in the 14-declaration guard.",
     "repair_commit": "f86cb9670080f45945c7c11f97b22720e422a0c0",
     "previous_failed_run": 47497003478,
     "successful_source_commit": "f86cb9670080f45945c7c11f97b22720e422a0c0",
@@ -952,5 +952,42 @@
       "W91.SingerLagDeficit.short_lag_bounds"
     ],
     "scope": "Field certificates to fifth-site interval bound, signed CDF/Fourier transport and centered-smoothing short-lag estimates. The original Erdos 30 statement remains open."
+  },
+  "uniform_singer_bose_spacing": {
+    "status": "ORDINARY_PROOF_AND_INDEPENDENT_INTEGER_REPLAY",
+    "factor": "strictly greater than 15001/10000 times the mean spacing",
+    "singer_orders": "every r >= 2",
+    "bose_orders": "every q >= 3",
+    "proof": "lower/uniform-singer-bose-spacing.md",
+    "replay": {
+      "orders_checked": 9999999,
+      "first_order": 2,
+      "last_order": 10000000,
+      "bose_analytic_orders_checked": 9999997,
+      "bose_minimum_unrounded_integer_margin": 9976,
+      "bose_order_three_normalized_sets": 6,
+      "bose_order_three_minimum_gap": 5,
+      "minimum_unrounded_integer_margin": 4987,
+      "smallest_rounded_ratio": {
+        "order": 9998244,
+        "numerator": 149957877772900,
+        "denominator": 99964893081781
+      },
+      "first_failure_of_distinct_spacings_only": 4997
+    },
+    "kernel_arithmetic": "AWAITING_KERNEL",
+    "guarded_declarations": [
+      "W91.UniformSpacingBridge.endpoint",
+      "W91.UniformSpacingBridge.block_positive",
+      "W91.UniformSpacingBridge.bose_of_count",
+      "W91.UniformSpacingBridge.singer_of_count"
+    ]
+  },
+  "contribution_cleanup": {
+    "pr": "https://github.com/tharunekam/math-work/pull/254",
+    "merged": "1e160eb0491b7fb270a48ff36d0b90967e8e4bfb",
+    "id": "3B0F-6910-7AD4-E146",
+    "first_solution": false,
+    "source_worker": "w02"
   }
 }

@@ -5,6 +5,7 @@ import CertifiedPhaseExamples
 import SingerCDFTransport
 import SingerSignedDensity
 import SingerLagDeficit
+import UniformSpacingBridge
 import EisensteinGapConstruction
 import EisensteinUnboundedDefect
 import SingerLagGram
@@ -384,3 +385,7 @@ import CyclicBoundary
 #print axioms W91.SingerLagDeficit.deficit_le_smoothed
 #print axioms W91.SingerLagDeficit.sum_cost_le
 #print axioms W91.SingerLagDeficit.short_lag_bounds
+#print axioms W91.UniformSpacingBridge.endpoint
+#print axioms W91.UniformSpacingBridge.block_positive
+#print axioms W91.UniformSpacingBridge.bose_of_count
+#print axioms W91.UniformSpacingBridge.singer_of_count

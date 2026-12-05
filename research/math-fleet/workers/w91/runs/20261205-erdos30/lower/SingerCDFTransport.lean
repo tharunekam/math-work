@@ -80,10 +80,11 @@ theorem cdf_abs_area_le (D : ℝ → ℝ) (hD : Continuous D) {l c b r A H : ℝ
       _ = ∫ x in l..r, 2*P x-D x := by
         apply intervalIntegral.integral_congr
         intro x _
+        change |D x| = 2*max (D x) 0-D x
         by_cases hx : 0 ≤ D x
-        · rw [abs_of_nonneg hx, P, max_eq_left hx]
+        · rw [abs_of_nonneg hx, max_eq_left hx]
           ring
-        · rw [abs_of_neg (lt_of_not_ge hx), P, max_eq_right (le_of_not_ge hx)]
+        · rw [abs_of_neg (lt_of_not_ge hx), max_eq_right (le_of_not_ge hx)]
           ring
       _ = _ := by
         rw [intervalIntegral.integral_sub ((hP.intervalIntegrable l r).const_mul 2)
