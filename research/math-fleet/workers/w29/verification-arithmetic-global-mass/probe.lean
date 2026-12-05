@@ -5824,6 +5824,15 @@ theorem canonical_int_finiteType (A : Type) [CommRing A] (u : Algebra ℤ A)
     @Algebra.FiniteType ℤ A _ _ (Ring.toIntAlgebra A) :=
   (Subsingleton.elim u (Ring.toIntAlgebra A)) ▸ h
 
+/-- A quotient of a finite-type integer algebra is finite type for its unique
+integer algebra structure, including localized models with multiple instances. -/
+theorem quotient_int_finiteType (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
+    (I : Ideal A) (u : Algebra ℤ (A ⧸ I)) : @Algebra.FiniteType ℤ (A ⧸ I) _ _ u := by
+  let v : Algebra ℤ (A ⧸ I) := inferInstance
+  have h : @Algebra.FiniteType ℤ (A ⧸ I) _ _ v :=
+    Algebra.FiniteType.of_surjective (Ideal.Quotient.mk I).toIntAlgHom Ideal.Quotient.mk_surjective
+  exact (Subsingleton.elim v u) ▸ h
+
 /-- A principal open meeting a minimal component has the full ambient
 closed-point dimension when those dimensions are uniform. A private closed
 point can be selected inside the prescribed open. -/
@@ -5834,7 +5843,7 @@ theorem component_open_dimension (A : Type) [CommRing A] [Algebra.FiniteType ℤ
   let B := A ⧸ Q.1
   let b := Ideal.Quotient.mk Q.1 a
   let C := Localization.Away b
-  letI ftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.of_surjective (Ideal.Quotient.mk Q.1).toIntAlgHom Ideal.Quotient.mk_surjective
+  letI ftB : Algebra.FiniteType ℤ B := quotient_int_finiteType A Q.1 _
   letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) := canonical_int_finiteType B _ ftB
   letI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℤ A
   letI : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
@@ -5903,7 +5912,7 @@ theorem charZero_domain_transfer_of_domain_mass
   · intro P
     letI : P.1.IsPrime := P.property.1.1
     letI : CharZero (A ⧸ P.1) := target_integer_open_component_charZero e z P
-    letI ftP : Algebra.FiniteType ℤ (A ⧸ P.1) := Algebra.FiniteType.of_surjective (Ideal.Quotient.mk P.1).toIntAlgHom Ideal.Quotient.mk_surjective
+    letI ftP : Algebra.FiniteType ℤ (A ⧸ P.1) := quotient_int_finiteType A P.1 _
     letI : @Algebra.FiniteType ℤ (A ⧸ P.1) _ _ (Ring.toIntAlgebra (A ⧸ P.1)) := canonical_int_finiteType (A ⧸ P.1) _ ftP
     exact massOne _ d (hcomp P)
   · intro Q a ha
@@ -5912,7 +5921,7 @@ theorem charZero_domain_transfer_of_domain_mass
     let C := Localization.Away b
     letI : Q.1.IsPrime := Q.property.1.1
     letI : CharZero B := target_integer_open_component_charZero e z Q
-    letI ftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.of_surjective (Ideal.Quotient.mk Q.1).toIntAlgHom Ideal.Quotient.mk_surjective
+    letI ftB : Algebra.FiniteType ℤ B := quotient_int_finiteType A Q.1 _
     letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) := canonical_int_finiteType B _ ftB
     have hb : b ≠ 0 := fun h => ha (Ideal.Quotient.eq_zero_iff_mem.mp h)
     have hbp := powers_le_nonZeroDivisors_of_noZeroDivisors hb
@@ -6021,9 +6030,9 @@ theorem domain_of_component_subopen_masses (A : Type) [CommRing A] [Nontrivial A
   let E := A ⧸ Q.1
   let x := Ideal.Quotient.mk Q.1 a
   let C := Localization.Away x
-  letI ftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.of_surjective (Ideal.Quotient.mk P.1).toIntAlgHom Ideal.Quotient.mk_surjective
+  letI ftB : Algebra.FiniteType ℤ B := quotient_int_finiteType A P.1 _
   letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) := canonical_int_finiteType B _ ftB
-  letI ftE : Algebra.FiniteType ℤ E := Algebra.FiniteType.of_surjective (Ideal.Quotient.mk Q.1).toIntAlgHom Ideal.Quotient.mk_surjective
+  letI ftE : Algebra.FiniteType ℤ E := quotient_int_finiteType A Q.1 _
   letI : @Algebra.FiniteType ℤ E _ _ (Ring.toIntAlgebra E) := canonical_int_finiteType E _ ftE
   letI ftC : Algebra.FiniteType ℤ C := Algebra.FiniteType.trans (S := E) inferInstance inferInstance
   letI : @Algebra.FiniteType ℤ C _ _ (Ring.toIntAlgebra C) := canonical_int_finiteType C _ ftC
@@ -6126,7 +6135,7 @@ theorem charZero_domain_transfer_of_domain_integer_open_mass
   · intro P
     letI : P.1.IsPrime := P.property.1.1
     letI : CharZero (A ⧸ P.1) := target_integer_open_component_charZero e n P
-    letI ftP : Algebra.FiniteType ℤ (A ⧸ P.1) := Algebra.FiniteType.of_surjective (Ideal.Quotient.mk P.1).toIntAlgHom Ideal.Quotient.mk_surjective
+    letI ftP : Algebra.FiniteType ℤ (A ⧸ P.1) := quotient_int_finiteType A P.1 _
     letI : @Algebra.FiniteType ℤ (A ⧸ P.1) _ _ (Ring.toIntAlgebra (A ⧸ P.1)) := canonical_int_finiteType (A ⧸ P.1) _ ftP
     obtain ⟨b, _, hb⟩ := massOpen (A ⧸ P.1) d (hcomp P)
     exact ⟨(b : A ⧸ P.1), hb⟩
@@ -6136,7 +6145,7 @@ theorem charZero_domain_transfer_of_domain_integer_open_mass
     let C := Localization.Away b
     letI : Q.1.IsPrime := Q.property.1.1
     letI : CharZero B := target_integer_open_component_charZero e n Q
-    letI ftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.of_surjective (Ideal.Quotient.mk Q.1).toIntAlgHom Ideal.Quotient.mk_surjective
+    letI ftB : Algebra.FiniteType ℤ B := quotient_int_finiteType A Q.1 _
     letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) := canonical_int_finiteType B _ ftB
     have hb : b ≠ 0 := fun h => ha (Ideal.Quotient.eq_zero_iff_mem.mp h)
     have hbp := powers_le_nonZeroDivisors_of_noZeroDivisors hb
@@ -6216,3 +6225,319 @@ theorem mass_one_of_negligible_boundary (A : Type) [CommRing A] [Algebra.FiniteT
 end ProfiniteDomain.TwoComponentMass
 #print axioms ProfiniteDomain.TwoComponentMass.principal_boundary_partition
 #print axioms ProfiniteDomain.TwoComponentMass.mass_one_of_negligible_boundary
+
+
+
+
+namespace ProfiniteDomain.TwoComponentMass
+
+open ProfiniteDomain.ArithmeticCoefficientFibers ProfiniteDomain.RealPointMass
+open Filter Topology
+
+/-- Overlaps between finitely many closed pieces can only increase the sum
+of their nonnegative point weights. A section chooses one occurrence of
+each ambient point, preserving the full finite residue field. -/
+theorem finite_closed_cover_weight_le {ι : Type} [Fintype ι]
+    (A : Type) [CommRing A] (I : ι → Ideal A)
+    (cover : ∀ m : MaximalSpectrum A, ∃ i, I i ≤ m.asIdeal)
+    (d : ℕ) (t : ℝ) (hs : ∀ i, Summable (pointWeight (A ⧸ I i) d t)) :
+    Summable (pointWeight A d t) ∧
+      tsum (pointWeight A d t) ≤ ∑ i, tsum (pointWeight (A ⧸ I i) d t) := by
+  classical
+  let X := Σ i, MaximalSpectrum (A ⧸ I i)
+  let f := fun v : X => pointWeight (A ⧸ I v.1) d t v.2
+  let g := fun v : X => (quotientClosedPointsEquiv A (I v.1) v.2).1
+  have hg : Function.Surjective g := by
+    intro m
+    obtain ⟨i, him⟩ := cover m
+    let q := quotientClosedPointsEquiv A (I i)
+    exact ⟨⟨i, q.symm ⟨m, him⟩⟩, congrArg Subtype.val (q.apply_symm_apply ⟨m, him⟩)⟩
+  let j := Function.surjInv hg
+  have hj : Function.RightInverse j g := Function.rightInverse_surjInv hg
+  have hweight (v : X) : pointWeight A d t (g v) = f v := by
+    change (Nat.card (A ⧸ (g v).asIdeal) : ℝ) ^ _ = _
+    rw [Nat.card_congr (quotientPointResidue A (I v.1) v.2).toEquiv]
+    rfl
+  have hw (m : MaximalSpectrum A) : (f ∘ j) m = pointWeight A d t m :=
+    (hweight (j m)).symm.trans (congrArg (pointWeight A d t) (hj m))
+  have hf : Summable f := (summable_sigma_of_nonneg
+    (show ∀ v, 0 ≤ f v from fun v => Real.rpow_nonneg (Nat.cast_nonneg _) _)).2
+    ⟨hs, Summable.of_finite⟩
+  refine ⟨(hf.comp_injective hj.injective).congr hw, ?_⟩
+  calc
+    _ = tsum (f ∘ j) := (tsum_congr hw).symm
+    _ ≤ tsum f := tsum_comp_le_tsum_of_inj hf (fun v => Real.rpow_nonneg (Nat.cast_nonneg _) _) hj.injective
+    _ = _ := by simpa only [tsum_fintype] using hf.tsum_sigma' hs
+
+/-- A finite closed cover by negligible pieces is negligible, even when
+several pieces meet or the original ring is nonreduced. -/
+theorem zero_mass_of_finite_closed_cover {ι : Type} [Fintype ι]
+    (A : Type) [CommRing A] (I : ι → Ideal A)
+    (cover : ∀ m : MaximalSpectrum A, ∃ i, I i ≤ m.asIdeal)
+    (d : ℕ) (hs : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight (A ⧸ I i) d t))
+    (hz : ∀ i, Tendsto (normalizedMass (A ⧸ I i) d) (𝓝[>] (0 : ℝ)) (𝓝 0)) :
+    (∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight A d t)) ∧
+      Tendsto (normalizedMass A d) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  classical
+  have hall := Filter.eventually_all.mpr hs
+  refine ⟨hall.mono (fun t ht => (finite_closed_cover_weight_le A I cover d t ht).1), ?_⟩
+  have hupper : Tendsto (fun t : ℝ => ∑ i, normalizedMass (A ⧸ I i) d t)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    simpa using tendsto_finsetSum (s := Finset.univ) (fun i _ => hz i)
+  have hlog : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 ≤ Real.log (1 / t) := by
+    filter_upwards [self_mem_nhdsWithin,
+      (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds] with t h0 h1
+    exact Real.log_nonneg ((one_le_div (show 0 < t from h0)).mpr h1.le)
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hupper
+  · filter_upwards [hlog] with t ht
+    exact div_nonneg (tsum_nonneg fun m => Real.rpow_nonneg (Nat.cast_nonneg _) _) ht
+  · filter_upwards [hlog, hall] with t ht hst
+    unfold normalizedMass
+    rw [← Finset.sum_div]
+    exact div_le_div_of_nonneg_right (finite_closed_cover_weight_le A I cover d t hst).2 ht
+
+/-- It suffices to estimate the reduced irreducible components of a
+Noetherian closed boundary. -/
+theorem zero_mass_of_minimal_components (A : Type) [CommRing A] [IsNoetherianRing A] (d : ℕ)
+    (hs : ∀ P : minimalPrimes A, ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight (A ⧸ P.1) d t))
+    (hz : ∀ P : minimalPrimes A, Tendsto (normalizedMass (A ⧸ P.1) d) (𝓝[>] (0 : ℝ)) (𝓝 0)) :
+    (∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight A d t)) ∧
+      Tendsto (normalizedMass A d) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  classical
+  letI := (minimalPrimes.finite_of_isNoetherianRing A).fintype
+  apply zero_mass_of_finite_closed_cover A (fun P : minimalPrimes A => P.1) _ d hs hz
+  intro m
+  obtain ⟨P, hP, hPm⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal A)) (J := m.asIdeal) bot_le
+  exact ⟨⟨P, hP⟩, hPm⟩
+
+end ProfiniteDomain.TwoComponentMass
+#print axioms ProfiniteDomain.TwoComponentMass.finite_closed_cover_weight_le
+#print axioms ProfiniteDomain.TwoComponentMass.zero_mass_of_finite_closed_cover
+#print axioms ProfiniteDomain.TwoComponentMass.zero_mass_of_minimal_components
+
+
+
+
+namespace ProfiniteDomain.TwoComponentMass
+
+open ProfiniteDomain.Decomposition ProfiniteDomain.RealPointMass
+open ProfiniteDomain.ArithmeticCoefficientFibers Filter Topology
+
+/-- Over the product integer, every remaining closed point belongs to at
+least one of the prescribed integer opens on the components. Each chosen
+lift has the same residue field as the original closed point. -/
+theorem integer_open_cover_weight_le {ι : Type} [Fintype ι]
+    (A : Type) [CommRing A] [Algebra.FiniteType ℤ A] (I : ι → Ideal A)
+    (cover : ∀ m : MaximalSpectrum A, ∃ i, I i ≤ m.asIdeal)
+    (z : ι → ℤ) (n : ℤ) (hn : ∀ i, z i ∣ n) (d : ℕ) (t : ℝ)
+    (hs : ∀ i, Summable (pointWeight (Localization.Away (z i : A ⧸ I i)) d t)) :
+    Summable (pointWeight (Localization.Away (n : A)) d t) ∧
+      tsum (pointWeight (Localization.Away (n : A)) d t) ≤
+        ∑ i, tsum (pointWeight (Localization.Away (z i : A ⧸ I i)) d t) := by
+  classical
+  let B := fun i => A ⧸ I i
+  let C := fun i => Localization.Away (z i : B i)
+  let V := Localization.Away (n : A)
+  letI ft (i : ι) : Algebra.FiniteType ℤ (B i) :=
+    quotient_int_finiteType A (I i) _
+  letI (i : ι) : @Algebra.FiniteType ℤ (B i) _ _ (Ring.toIntAlgebra (B i)) :=
+    canonical_int_finiteType (B i) _ (ft i)
+  let v := closedPointsLocalizedEquiv A (n : A)
+  let q := fun i => quotientClosedPointsEquiv A (I i)
+  let u := fun i => closedPointsLocalizedEquiv (B i) (z i : B i)
+  let X := Σ i, MaximalSpectrum (C i)
+  let f := fun x : X => pointWeight (C x.1) d t x.2
+  let g := fun x : X => (q x.1 ((u x.1) x.2).1).1
+  have lift (m : MaximalSpectrum V) : ∃ x : X, g x = (v m).1 := by
+    obtain ⟨i, him⟩ := cover (v m).1
+    let m₀ := (v m).1
+    let y := (q i).symm ⟨m₀, him⟩
+    have hy : (q i y).1 = m₀ := congrArg Subtype.val ((q i).apply_symm_apply ⟨m₀, him⟩)
+    have hyz : (z i : B i) ∉ y.asIdeal := by
+      intro hz
+      obtain ⟨k, hnk⟩ := hn i
+      have hmem : (z i : A) ∈ (q i y).1.asIdeal := by
+        change Ideal.Quotient.mk (I i) (z i : A) ∈ y.asIdeal
+        simpa only [map_intCast] using hz
+      rw [hy] at hmem
+      apply (v m).2
+      rw [hnk, Int.cast_mul]
+      exact m₀.asIdeal.mul_mem_right (k : A) hmem
+    let x := (u i).symm ⟨y, hyz⟩
+    have hx : ((u i) x).1 = y := congrArg Subtype.val ((u i).apply_symm_apply ⟨y, hyz⟩)
+    exact ⟨⟨i, x⟩, (congrArg (fun r => (q i r).1) hx).trans hy⟩
+  choose j hj using lift
+  have hi : Function.Injective j := by
+    intro x y h
+    apply v.injective
+    apply Subtype.ext
+    exact (hj x).symm.trans ((congrArg g h).trans (hj y))
+  have wg (x : X) : pointWeight A d t (g x) = f x := by
+    let r := ((u x.1) x.2).1
+    have er := (quotientPointResidue A (I x.1) r).trans
+      (localizedResidueEquiv (B x.1) (z x.1 : B x.1) x.2)
+    change (Nat.card (A ⧸ (g x).asIdeal) : ℝ) ^ _ = _
+    rw [Nat.card_congr er.toEquiv]
+    rfl
+  have wv (m : MaximalSpectrum V) : pointWeight A d t (v m).1 = pointWeight V d t m := by
+    unfold pointWeight
+    rw [Nat.card_congr (localizedResidueEquiv A (n : A) m).toEquiv]
+  have hw (m : MaximalSpectrum V) : (f ∘ j) m = pointWeight V d t m :=
+    (wg (j m)).symm.trans ((congrArg (pointWeight A d t) (hj m)).trans (wv m))
+  have hf : Summable f := (summable_sigma_of_nonneg
+    (show ∀ x, 0 ≤ f x from fun x => Real.rpow_nonneg (Nat.cast_nonneg _) _)).2
+    ⟨hs, Summable.of_finite⟩
+  refine ⟨(hf.comp_injective hi).congr hw, ?_⟩
+  calc
+    _ = tsum (f ∘ j) := (tsum_congr hw).symm
+    _ ≤ tsum f := tsum_comp_le_tsum_of_inj hf (fun x => Real.rpow_nonneg (Nat.cast_nonneg _) _) hi
+    _ = _ := by simpa only [tsum_fintype] using hf.tsum_sigma' hs
+
+/-- A finite set of independently chosen component opens with order zero
+produces a single nonzero integer open of the whole boundary with order zero. -/
+theorem exists_zero_mass_integer_open_of_component_opens (A : Type) [CommRing A]
+    [Algebra.FiniteType ℤ A] (d : ℕ)
+    (h : ∀ P : minimalPrimes A, ∃ z : ℤ, z ≠ 0 ∧
+      (∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight (Localization.Away (z : A ⧸ P.1)) d t)) ∧
+      Tendsto (normalizedMass (Localization.Away (z : A ⧸ P.1)) d) (𝓝[>] (0 : ℝ)) (𝓝 0)) :
+    ∃ n : ℤ, n ≠ 0 ∧ ∀ m : ℤ, n ∣ m →
+      (∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight (Localization.Away (m : A)) d t)) ∧
+      Tendsto (normalizedMass (Localization.Away (m : A)) d) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  classical
+  letI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℤ A
+  letI := (minimalPrimes.finite_of_isNoetherianRing A).fintype
+  choose z hnz hs hz using h
+  let n := ∏ P, z P
+  have hn : n ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun P _ => hnz P)
+  have hdvd (P : minimalPrimes A) : z P ∣ n := Finset.dvd_prod_of_mem z (Finset.mem_univ P)
+  have cover (m : MaximalSpectrum A) : ∃ P : minimalPrimes A, P.1 ≤ m.asIdeal := by
+    obtain ⟨P, hP, hPm⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal A)) (J := m.asIdeal) bot_le
+    exact ⟨⟨P, hP⟩, hPm⟩
+  have hall := Filter.eventually_all.mpr hs
+  refine ⟨n, hn, fun m hnm => ?_⟩
+  have hb := fun t => integer_open_cover_weight_le A (fun P : minimalPrimes A => P.1) cover z m (fun P => (hdvd P).trans hnm) d t
+  refine ⟨hall.mono (fun t ht => (hb t ht).1), ?_⟩
+  have hupper : Tendsto (fun t : ℝ => ∑ P, normalizedMass (Localization.Away (z P : A ⧸ P.1)) d t)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    simpa using tendsto_finsetSum (s := Finset.univ) (fun i _ => hz i)
+  have hlog : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 ≤ Real.log (1 / t) := by
+    filter_upwards [self_mem_nhdsWithin,
+      (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds] with t h0 h1
+    exact Real.log_nonneg ((one_le_div (show 0 < t from h0)).mpr h1.le)
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hupper
+  · filter_upwards [hlog] with t ht
+    exact div_nonneg (tsum_nonneg fun m => Real.rpow_nonneg (Nat.cast_nonneg _) _) ht
+  · filter_upwards [hlog, hall] with t ht hst
+    unfold normalizedMass
+    rw [← Finset.sum_div]
+    exact div_le_div_of_nonneg_right (hb t hst).2 ht
+
+end ProfiniteDomain.TwoComponentMass
+#print axioms ProfiniteDomain.TwoComponentMass.integer_open_cover_weight_le
+#print axioms ProfiniteDomain.TwoComponentMass.exists_zero_mass_integer_open_of_component_opens
+
+
+
+
+namespace ProfiniteDomain.TwoComponentMass
+
+open ProfiniteDomain.Decomposition ProfiniteDomain.RealPointMass
+open Filter Topology
+
+/-- Raising the real Dirichlet exponent preserves an order-zero estimate
+because every finite residue field has at least one element. -/
+theorem negligible_of_larger_exponent (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
+    (k D : ℕ) (hk : k ≤ D)
+    (hs : ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight A k t))
+    (hz : Tendsto (normalizedMass A k) (𝓝[>] (0 : ℝ)) (𝓝 0)) :
+    (∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight A D t)) ∧
+      Tendsto (normalizedMass A D) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  have hweight (t : ℝ) (m : MaximalSpectrum A) : pointWeight A D t m ≤ pointWeight A k t m := by
+    letI : Finite (A ⧸ m.asIdeal) := Arithmetic.finite_closed_residue A m
+    have hcard : (1 : ℝ) ≤ (Nat.card (A ⧸ m.asIdeal) : ℝ) := by
+      exact_mod_cast (Nat.one_le_iff_ne_zero.mpr (Nat.card_pos (α := A ⧸ m.asIdeal)).ne')
+    apply Real.rpow_le_rpow_of_exponent_le hcard
+    have hcast : (k : ℝ) ≤ (D : ℝ) := by exact_mod_cast hk
+    linarith
+  have hsum (t : ℝ) (hst : Summable (pointWeight A k t)) :
+      Summable (pointWeight A D t) := Summable.of_nonneg_of_le
+    (fun m => Real.rpow_nonneg (Nat.cast_nonneg _) _) (hweight t) hst
+  refine ⟨hs.mono hsum, ?_⟩
+  have hlog : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 ≤ Real.log (1 / t) := by
+    filter_upwards [self_mem_nhdsWithin,
+      (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds] with t h0 h1
+    exact Real.log_nonneg ((one_le_div (show 0 < t from h0)).mpr h1.le)
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hz
+  · filter_upwards [hlog] with t ht
+    exact div_nonneg (tsum_nonneg fun m => Real.rpow_nonneg (Nat.cast_nonneg _) _) ht
+  · filter_upwards [hlog, hs] with t ht hst
+    exact div_le_div_of_nonneg_right ((hsum t hst).tsum_le_tsum (hweight t) hst) ht
+
+/-- The dimension of a principal open is bounded by that of the original
+finite-type integer algebra. -/
+theorem dimension_principal_open_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
+    (a : A) : ringKrullDim (Localization.Away a) ≤ ringKrullDim A := by
+  apply (ringKrullDim_le_iff_isMaximal_height_le _).mpr
+  intro I hI
+  let m : MaximalSpectrum (Localization.Away a) := ⟨I, hI⟩
+  letI : I.IsPrime := hI.isPrime
+  let r := (closedPointsLocalizedEquiv A a m).1
+  exact (IsLocalization.AtPrime.ringKrullDim_eq_height I (Stalk m)).symm.le.trans
+    ((localizedClosedDimension A a m).le.trans
+      ((IsLocalization.AtPrime.ringKrullDim_eq_height r.asIdeal (Stalk r)).le.trans
+        (Ideal.height_le_ringKrullDim_of_ne_top r.isMaximal.ne_top)))
+
+/-- Every finite-type arithmetic ring of dimension strictly below D has a
+single nonzero integer after whose inversion its order-D point mass is zero.
+All further integer restrictions work as well. -/
+theorem exists_negligible_integer_open_of_dimension_gap (A : Type) [CommRing A]
+    [Algebra.FiniteType ℤ A] (D : ℕ) (gap : ringKrullDim A + 1 ≤ (D : WithBot ℕ∞)) :
+    ∃ n : ℤ, n ≠ 0 ∧ ∀ m : ℤ, n ∣ m →
+      (∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight (Localization.Away (m : A)) D t)) ∧
+      Tendsto (normalizedMass (Localization.Away (m : A)) D) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  apply exists_zero_mass_integer_open_of_component_opens A D
+  intro P
+  let B := A ⧸ P.1
+  letI : P.1.IsPrime := P.property.1.1
+  letI ftB : Algebra.FiniteType ℤ B :=
+    quotient_int_finiteType A P.1 _
+  letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) := canonical_int_finiteType B _ ftB
+  rcases CharP.exists' B with hzero | ⟨p, hprime, hchar⟩
+  · letI : CharZero B := hzero
+    obtain ⟨z, hz, k, hdim, hs, hm⟩ := ArithmeticGlobalMass.exists_integer_open_negligible_mass B
+    let T := Localization.Away (z : B)
+    letI ftT : Algebra.FiniteType ℤ T := Algebra.FiniteType.trans (S := B) inferInstance inferInstance
+    letI : @Algebra.FiniteType ℤ T _ _ (Ring.toIntAlgebra T) := canonical_int_finiteType T _ ftT
+    have hbound : ringKrullDim T ≤ ringKrullDim A :=
+      (dimension_principal_open_le B (z : B)).trans (ringKrullDim_quotient_le P.1)
+    have hdimle : ((k + 1 : ℕ) : WithBot ℕ∞) + 1 ≤ (D : WithBot ℕ∞) := by
+      rw [← hdim]
+      exact (add_le_add_right hbound 1).trans gap
+    have hk : k + 2 ≤ D := by exact_mod_cast hdimle
+    have hw (t : ℝ) : ArithmeticGlobalMass.pointWeight T k (1 + t) = pointWeight T (k + 2) t := by
+      funext m
+      unfold ArithmeticGlobalMass.pointWeight pointWeight
+      push_cast
+      congr 1
+      ring
+    refine ⟨z, hz, negligible_of_larger_exponent T (k + 2) D hk ?_ ?_⟩
+    · filter_upwards [self_mem_nhdsWithin] with t ht
+      rw [← hw]
+      exact hs t ht
+    · apply hm.congr
+      intro t
+      change tsum (ArithmeticGlobalMass.pointWeight T k (1 + t)) / _ = tsum (pointWeight T (k + 2) t) / _
+      rw [hw]
+  · letI : CharP B p := hchar
+    have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hprime.out.ne_zero
+    let T := Localization.Away ((p : ℤ) : B)
+    let u := closedPointsLocalizedEquiv B ((p : ℤ) : B)
+    have hpB : ((p : ℤ) : B) = 0 := by simpa only [Int.cast_natCast] using CharP.cast_eq_zero B p
+    letI : IsEmpty (MaximalSpectrum T) := ⟨fun r => (u r).2 (hpB ▸ (u r).1.asIdeal.zero_mem)⟩
+    refine ⟨(p : ℤ), hp0, Filter.Eventually.of_forall (fun _ => Summable.of_finite), ?_⟩
+    simpa [normalizedMass] using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝[>] 0) (𝓝 0))
+
+end ProfiniteDomain.TwoComponentMass
+#print axioms ProfiniteDomain.TwoComponentMass.negligible_of_larger_exponent
+#print axioms ProfiniteDomain.TwoComponentMass.dimension_principal_open_le
+#print axioms ProfiniteDomain.TwoComponentMass.exists_negligible_integer_open_of_dimension_gap
