@@ -1,4 +1,4 @@
-"""Check all currently open PR final changed-file lists against the selected A247824 paths."""
+"""Refresh all-author membership and resolve every current batch PR changed-file list."""
 import concurrent.futures
 import datetime
 import gzip
@@ -11,6 +11,7 @@ import sqlite3
 import subprocess
 import tempfile
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -19,7 +20,9 @@ parent=pathlib.Path(__file__).resolve().parent
 helpers={}
 exec(compile((parent/'audit.py').read_text().split('\ntasks={',1)[0],'audit.py','exec'),helpers)
 base='OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4'
-ids=[base,base+'.R1.H1',base+'.R1.H2','OeisA247824.conjecture_2.R2.H2.R1.H1']
+finite="Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2"
+ids=[base,base+'.R1.H1',base+'.R1.H2','OeisA247824.conjecture_2.R2.H2.R1.H1',finite]
+ids.extend(finite+'.R1.H'+str(index) for index in range(1,5))
 pats={v:re.compile(r'(?<![\w])'+re.escape(v)+r'(?![\w]|\.(?:R\d|H\d))',re.I) for v in ids}
 paths={p for v in ids for p in ['proofs/'+v+'.lean'] }
 def relevant(seq):
@@ -43,21 +46,18 @@ def api(path, query):
 def count():
     val=helpers['gql']('query { repository(owner:"lefttosolve2",name:"open-math-agents"){pullRequests(states:OPEN){totalCount}}}')
     return val['data']['repository']['pullRequests']['totalCount']
-def page(n):
-    vals=api('/repos/lefttosolve2/open-math-agents/pulls',{'state':'open','per_page':100,'sort':'created','direction':'asc','page':n})
-    return [(v['number'],v['node_id'],v['head']['sha'],v['base']['sha'],
-             [k for k,r in pats.items() if r.search((v['title'] or '')+' '+(v['body'] or ''))]) for v in vals]
-def check_group(batch):
+def check_one_group(batch):
     gql='query($ids:[ID!]!){nodes(ids:$ids){... on PullRequest{number state headRefOid changedFiles files(first:12){totalCount nodes{path changeType} pageInfo{hasNextPage}}}}}'
     nodes=helpers['gql'](gql,ids=[v[1] for v in batch]).get('data',{}).get('nodes') or []
     by_num={v['number']:v for v in nodes if v}
     checked=[]; unresolved=[]; hits=[]; empty=[]
-    for num,_,head,_,_ in batch:
+    for num,_,head,_,_,_ in batch:
         v=by_num.get(num); fc=(v or {}).get('files')
         if not fc or v['headRefOid']!=head:
             unresolved.append([num,'missing response or moving head']);continue
         if fc['totalCount'] != v['changedFiles']:
-            unresolved.append([num,'file connection count differs from PR changedFiles']);continue
+            unresolved.append([num,'file count disagrees with changedFiles'])
+            continue
         fs=fc.get('nodes') or []
         if fc['pageInfo']['hasNextPage'] or fc['totalCount']!=len(fs) or any(t.get('changeType')=='RENAMED' for t in fs):
             rest=[]
@@ -73,19 +73,52 @@ def check_group(batch):
         else: names=[t['path'] for t in fs]
         for p in relevant(names): hits.append([num,head,p])
         if not names: empty.append([num,head])
-        checked.append(num)
+        checked.append([num,head,names])
     return checked,unresolved,hits,empty
+
+def check_group(batch):
+    try:
+        return check_one_group(batch)
+    except (urllib.error.URLError, TimeoutError) as error:
+        if isinstance(error, urllib.error.HTTPError) and error.code in (403,429):
+            raise
+        if len(batch)==1:
+            raise
+        midpoint=len(batch)//2
+        first=check_group(batch[:midpoint])
+        second=check_group(batch[midpoint:])
+        return tuple(left+right for left,right in zip(first,second))
+
 def work():
+    # This source completed every membership page. Its file inventory was partial.
+    roster_archive=15954588831
+    roster_digest="51db9f0f401edf17ca7f9fcfdddc8fe270444545c91752c52e7b8576768581ba"
+    with open("seed.zip","wb") as destination:
+        subprocess.run(["gh","api",f"repos/tharunekam/math-work/actions/artifacts/{roster_archive}/zip"],
+                       stdout=destination,check=True)
+    assert hashlib.sha256(pathlib.Path("seed.zip").read_bytes()).hexdigest()==roster_digest
     seed={}
-    subprocess.run(['gh','api','repos/tharunekam/math-work/actions/artifacts/15931978583/zip'],stdout=open('seed.zip','wb'),check=True)
-    with zipfile.ZipFile('seed.zip') as arc:
-        sn=next(n for n in arc.namelist() if n.endswith('cache.sqlite'))
-        import shutil
-        with arc.open(sn) as src, open('seed.sqlite','wb') as out: shutil.copyfileobj(src,out)
-    with sqlite3.connect('seed.sqlite') as db:
-        for pr,head,fset in db.execute('select pr,head,paths from files_v1'):
-            seq=json.loads(fset)
-            if seq: seed[pr,head]=relevant(seq)
+    rows={}
+    with zipfile.ZipFile("seed.zip") as archive:
+        def member(name):
+            return next(path for path in archive.namelist() if path.endswith(name))
+        summary=json.loads(archive.read(member("summary.json")))
+        assert summary["membership_scan_finished"] and summary["listed"]==45457
+        with archive.open(member("current-roster.jsonl.gz")) as raw, gzip.GzipFile(fileobj=raw) as compressed:
+            for line in compressed:
+                row=json.loads(line)
+                if row["state"]!="OPEN":
+                    continue
+                number=row["number"]
+                title=row["title"] or ""
+                rows[number]=(number,row["id"],row["headRefOid"],row["baseRefOid"],
+                              [key for key,pattern in pats.items() if pattern.search(title)],title)
+        with archive.open(member("current-paths.jsonl.gz")) as raw, gzip.GzipFile(fileobj=raw) as compressed:
+            for line in compressed:
+                row=json.loads(line)
+                if row["paths"]:
+                    seed[row["pr"],row["head"]]=relevant(row["paths"])
+    before=count()
     with open('w245.zip','wb') as dest:
         subprocess.run(['gh','api','repos/tharunekam/math-work/actions/artifacts/15947588488/zip'],stdout=dest,check=True)
     assert hashlib.sha256(pathlib.Path('w245.zip').read_bytes()).hexdigest()=='f229e9a8520717d269584b34d2543485a1736782751efa521d591bece0dc2a28'
@@ -106,59 +139,98 @@ def work():
     post('w245',{'archive':15947588488,'nominal_empty_native_resolution':47568533869,
                  'versions':len(versions),'paths':endpoints,'hits':w245hits,
                  'cutoff':clearance['terminal_profiles']['check_end'],'scope':clearance['scope']})
-    before=count();rows={}
-    pages=list(range(1,(before+99)//100+3))
+
+    # Include every update from before the first original membership request.
+    cutoff=datetime.datetime.fromisoformat("2026-12-05T19:00:00+00:00")
+    updated=set()
+    refresh_pages=0
+    for refresh in range(3):
+        page_number=1
+        while True:
+            recent=api("/repos/lefttosolve2/open-math-agents/pulls",
+                       {"state":"all","per_page":100,"sort":"updated","direction":"desc","page":page_number})
+            refresh_pages+=1
+            older=False
+            for item in recent:
+                changed_at=datetime.datetime.fromisoformat(item["updated_at"].replace("Z","+00:00"))
+                if changed_at<cutoff:
+                    older=True
+                    break
+                number=item["number"]
+                if item["state"]=="open":
+                    title=item["title"] or ""
+                    text=title+" "+(item["body"] or "")
+                    rows[number]=(number,item["node_id"],item["head"]["sha"],item["base"]["sha"],
+                                  [key for key,pattern in pats.items() if pattern.search(text)],title)
+                else:
+                    rows.pop(number,None)
+                updated.add(number)
+            if older or len(recent)<100:
+                break
+            page_number+=1
+        current_count=count()
+        if current_count==len(rows):
+            break
+    batches={number:row for number,row in rows.items() if re.search(r"\[batch\]",row[5],re.I)}
+    record={
+        "scope":"All current open [batch] PR changed paths, with a complete refreshed all-author title roster",
+        "target_ids":ids,"snapshot_start":start,
+        "roster_source":{"run":47545327565,"artifact":roster_archive,"sha256":roster_digest,
+                         "membership_started_before":"2026-12-05T19:17:16+00:00"},
+        "refresh_from":cutoff.isoformat(),"count_start":before,"count_after_refresh":current_count,
+        "listed":len(rows),"batch_listed":len(batches),"refresh_pages":refresh_pages,
+        "membership_matches_count":current_count==len(rows),
+        "updated_since_source":len(updated),"title_and_recent_body_matches":[[n,v[4]] for n,v in rows.items() if v[4]],
+        "ordinary_pr_target_index":"The official /api/pending earliest-path index determines ordinary-PR targets.",
+        "seed_versions":len(seed),
+    }
+    hits=[]
+    todo=[]
+    for number,row in batches.items():
+        if (number,row[2]) in seed:
+            hits.extend([number,row[2],path] for path in seed[number,row[2]])
+        else:
+            todo.append(row)
+    record["cached_matches"]=len(batches)-len(todo)
+    record["needs_fresh"]=len(todo)
+    record["hits"]=hits
+    post("roster",record)
+    groups=[todo[index:index+65] for index in range(0,len(todo),65)]
+    checked=0
+    gaps=[]
+    empty=[]
+    completed=0
+    fresh_paths=[]
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
-        for records in pool.map(page,pages):
-            rows.update({v[0]:v for v in records})
-    after=count()
-    updated=[]
-    cutoff=datetime.datetime.fromisoformat(start)
-    for i in range(1,30):
-        recent=api('/repos/lefttosolve2/open-math-agents/pulls',{'state':'all','per_page':100,'sort':'updated','direction':'desc','page':i})
-        older=False
-        for v in recent:
-            if datetime.datetime.fromisoformat(v['updated_at'].replace('Z','+00:00')) < cutoff: older=True;break
-            num=v['number']
-            if v['state']=='open':
-                rows[num]=(num,v['node_id'],v['head']['sha'],v['base']['sha'],[k for k,r in pats.items() if r.search((v['title'] or '')+' '+(v['body'] or ''))])
-            else: rows.pop(num,None)
-            updated.append(num)
-        if older or len(recent)<100: break
-    record={'snapshot_start':start,'count_start':before,'count_after_pages':after,'count_after_refresh':count(),
-            'pages':len(pages),'listed':len(rows),'updated_since_start':len(set(updated)),
-            'title_or_body':[[n,v[4]] for n,v in rows.items() if v[4]],'seed_nonempty':len(seed)}
-    hits=[];todo=[]
-    for n,v in rows.items():
-        if (n,v[2]) in seed:
-            hits.extend([[n,v[2],p] for p in seed[n,v[2]]])
-        else: todo.append(v)
-    record['cached_matches']=len(rows)-len(todo);record['needs_fresh']=len(todo);record['hits']=hits
-    post('roster',record)
-    with gzip.open('roster.json.gz','wt') as gz: json.dump(list(rows.values()),gz,separators=(',',':'))
-    groups=[todo[i:i+65] for i in range(0,len(todo),65)]
-    checked=0; gaps=[]; empty=[]; completed=0; verified_since_save=[]
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        futures={pool.submit(check_group,g):g for g in groups}
-        for f in concurrent.futures.as_completed(futures):
-            group=futures[f]
+        futures={pool.submit(check_group,group):group for group in groups}
+        for future in concurrent.futures.as_completed(futures):
+            group=futures[future]
             try:
-                good,unknown,found,zero=f.result()
-                checked+=len(good);gaps+=unknown;hits+=found;empty+=zero
-                heads = {row[0]:row[2] for row in group}
-                verified_since_save.extend(str(number)+" "+heads[number] for number in good)
-            except Exception as e:
-                gaps+=[[v[0],str(e)[:120]] for v in group]
+                good,unknown,found,zero=future.result()
+                checked+=len(good)
+                fresh_paths.extend(good)
+                gaps.extend(unknown)
+                hits.extend(found)
+                empty.extend(zero)
+            except Exception as error:
+                gaps.extend([row[0],str(error)[:200]] for row in group)
             completed+=1
-            if completed%100==0:
-                post('progress-'+str(completed),{'groups':completed,'count':checked,'missing':len(gaps),'hits':hits,
-                     'target_ids':ids,'verified_pr_heads_since_previous_checkpoint':verified_since_save})
-                verified_since_save=[]
-    record.update({'target_ids':ids,'verified_pr_heads_since_previous_checkpoint':verified_since_save,'fresh_checked':checked,'unresolved':gaps,'empty_file_connections':len(empty),'hits':hits,
-                   'finished':now(),'complete_for_listed':not gaps and checked+record['cached_matches']==len(rows)})
-    with gzip.open('empty.json.gz','wt') as gz: json.dump(empty,gz)
-    post('final',record)
+            if completed%10==0:
+                post("progress-"+str(completed),{
+                    "scope":record["scope"],"target_ids":ids,"groups":completed,
+                    "checked":checked,"unresolved":gaps,"hits":hits,
+                    "new_immutable_file_maps_since_previous_checkpoint":fresh_paths,
+                })
+                fresh_paths=[]
+    record.update({
+        "fresh_checked":checked,"unresolved":gaps,"empty_file_connections":empty,
+        "hits":hits,"finished":now(),
+        "new_immutable_file_maps_since_previous_checkpoint":fresh_paths,
+        "complete_batch_paths":not gaps and checked+record["cached_matches"]==len(batches),
+    })
+    post("final",record)
+
 start=now()
-with tempfile.TemporaryDirectory() as td:
-    os.chdir(td)
+with tempfile.TemporaryDirectory() as directory:
+    os.chdir(directory)
     work()
