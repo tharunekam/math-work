@@ -1,0 +1,150 @@
+'Ramsey552.RegularTuran.ratio_tends_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Ramsey552.RegularTuran.ratio_tends_to_one : Filter.Tendsto
+  (fun n => ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)) / ↑(Ramsey552.NativeExtrema.regularNumber n))
+  Filter.atTop (nhds 1) :=
+have half := fun n =>
+  Eq.mpr
+    (id
+      (congrArg
+        (fun _a =>
+          ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)) / ↑(Ramsey552.NativeExtrema.regularNumber n) = _a)
+        (Ramsey552.TuranLimit.ratio.eq_1 n)))
+    (Eq.mpr
+      (id
+        (congrArg
+          (fun _a =>
+            ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)) / ↑(Ramsey552.NativeExtrema.regularNumber n) =
+              ↑_a / ↑(Ramsey552.TuranExtrema.rexDirected n))
+          (Ramsey552.NativeExtrema.ordinary_ex n)))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun _a =>
+              ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)) / ↑(Ramsey552.NativeExtrema.regularNumber n) =
+                ↑(2 * ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) / ↑_a)
+            (Ramsey552.NativeExtrema.ordinary_rex n)))
+        (Eq.mpr
+          (id
+            (congrArg
+              (Eq
+                (↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)) /
+                  ↑(Ramsey552.NativeExtrema.regularNumber n)))
+              (congr
+                (congrArg HDiv.hDiv
+                  (Eq.trans (Int.cast_mul 2 ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))
+                    (congr (congrArg HMul.hMul (Int.cast_ofNat 2))
+                      (Int.cast_natCast (SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))))))
+                (Eq.trans (Int.cast_mul 2 ↑(Ramsey552.NativeExtrema.regularNumber n))
+                  (congr (congrArg HMul.hMul (Int.cast_ofNat 2))
+                    (Int.cast_natCast (Ramsey552.NativeExtrema.regularNumber n)))))))
+          (if zero : Ramsey552.NativeExtrema.regularNumber n = 0 then
+            of_eq_true
+              (Eq.trans
+                (congr
+                  (congrArg Eq
+                    (Eq.trans
+                      (congrArg (HDiv.hDiv ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))
+                        (Eq.trans (congrArg Nat.cast zero) (CharP.cast_eq_zero ℝ 0)))
+                      (div_zero ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))))
+                  (Eq.trans
+                    (congrArg (HDiv.hDiv (2 * ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))))
+                      (Eq.trans (congrArg (HMul.hMul 2) (Eq.trans (congrArg Nat.cast zero) (CharP.cast_eq_zero ℝ 0)))
+                        (mul_zero 2)))
+                    (div_zero (2 * ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))))))
+                (eq_self 0))
+          else
+            have h :=
+              cast
+                (Eq.symm
+                  (Eq.trans (congrArg (Ne ↑(Ramsey552.NativeExtrema.regularNumber n)) (Eq.symm Nat.cast_zero))
+                    (congrArg Not Nat.cast_inj._simp_1)))
+                zero;
+            of_eq_true
+              (Eq.trans
+                (Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq
+                  (Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul (Eq.trans (congr_arg₂ HDiv.hDiv rfl rfl) rfl)
+                    (Eq.trans
+                      (Mathlib.Tactic.FieldSimp.NF.div_eq_eval
+                        (Eq.trans (Eq.refl ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))
+                          (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval
+                            ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))))
+                        (Eq.trans (Eq.refl ↑(Ramsey552.NativeExtrema.regularNumber n))
+                          (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval ↑(Ramsey552.NativeExtrema.regularNumber n)))
+                        (Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃ (1, ↑(Ramsey552.NativeExtrema.regularNumber n))
+                          (div_one ((1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) ::ᵣ []).eval)))
+                      (Eq.symm
+                        (Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval (-1)
+                          (↑(Ramsey552.NativeExtrema.regularNumber n))
+                          (Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons 1
+                            (↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))
+                            (one_mul (Mathlib.Tactic.FieldSimp.NF.eval []))))))
+                    rfl
+                    (Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst
+                      (Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div 1
+                        (↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) (Eq.symm (div_one 1)))
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => _a = ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))
+                            (Mathlib.Tactic.FieldSimp.NF.eval_cons
+                              (1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) [])))
+                        (Eq.trans
+                          (one_mul
+                            (Mathlib.Tactic.FieldSimp.zpow'
+                              (1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))).2
+                              (1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))).1))
+                          (Mathlib.Tactic.FieldSimp.zpow'_one
+                            ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))))))
+                  (Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul
+                    (Eq.trans
+                      (congr_arg₂ HDiv.hDiv (Eq.trans (congr_arg₂ HMul.hMul rfl rfl) rfl)
+                        (Eq.trans (congr_arg₂ HMul.hMul rfl rfl) rfl))
+                      rfl)
+                    (Eq.trans
+                      (Mathlib.Tactic.FieldSimp.NF.div_eq_eval
+                        (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval
+                          (Eq.trans (Eq.refl 2) (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval 2))
+                          (Eq.trans (Eq.refl ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))
+                            (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval
+                              ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))))
+                          (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁ (1, 2)
+                            (one_mul ((1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) ::ᵣ []).eval)))
+                        (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval
+                          (Eq.trans (Eq.refl 2) (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval 2))
+                          (Eq.trans (Eq.refl ↑(Ramsey552.NativeExtrema.regularNumber n))
+                            (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval ↑(Ramsey552.NativeExtrema.regularNumber n)))
+                          (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁ (1, 2)
+                            (one_mul ((1, ↑(Ramsey552.NativeExtrema.regularNumber n)) ::ᵣ []).eval)))
+                        (Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂ 1 1 2
+                          (Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃ (1, ↑(Ramsey552.NativeExtrema.regularNumber n))
+                            (div_one ((1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) ::ᵣ []).eval))))
+                      (Eq.symm
+                        (Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero
+                          (Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval (-1)
+                            (↑(Ramsey552.NativeExtrema.regularNumber n))
+                            (Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons 1
+                              (↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))
+                              (one_mul (Mathlib.Tactic.FieldSimp.NF.eval []))))
+                          (Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero (of_decide_eq_true (id (Eq.refl true)))
+                            (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+                            ((1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) ::ᵣ [])))))
+                    rfl
+                    (Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst
+                      (Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div 1
+                        (↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) (Eq.symm (div_one 1)))
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => _a = ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))
+                            (Mathlib.Tactic.FieldSimp.NF.eval_cons
+                              (1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))) [])))
+                        (Eq.trans
+                          (one_mul
+                            (Mathlib.Tactic.FieldSimp.zpow'
+                              (1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))).2
+                              (1, ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))).1))
+                          (Mathlib.Tactic.FieldSimp.zpow'_one
+                            ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4)))))))
+                  (Mathlib.Tactic.FieldSimp.NF.cons_ne_zero (-1) h one_ne_zero))
+                (eq_self ↑(SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph 4))))))));
+have eq := funext half;
+Eq.mpr (id (congrArg (fun _a => Filter.Tendsto _a Filter.atTop (nhds 1)) eq)) Ramsey552.TuranLimit.tends_to_one
