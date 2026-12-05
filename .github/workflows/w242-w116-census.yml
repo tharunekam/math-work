@@ -9,7 +9,7 @@ permissions:
   pull-requests: read
 jobs:
   census:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -33,6 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          python3 -c 'import datetime; assert datetime.UTC is datetime.timezone.utc'
           test "$(git rev-parse HEAD)" = 86970395ade1bac107b6b5cdfb0fe04f33d80cdd
           test "$(git -C ../packet rev-parse HEAD)" = 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
           python3 - <<'PY'
