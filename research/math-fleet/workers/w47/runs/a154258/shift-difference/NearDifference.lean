@@ -14,7 +14,7 @@ private theorem self_le_sq {x : Nat} (hx : 0 < x) : x ≤ x^2 := by
 /-- Strict near-collision of two different square levels. The nonzero
 difference must be a single Fibonacci value, with the specified orientation. -/
 theorem near_large (i s u v : Nat) (hi : 1 ≤ i)
-    (hs : 2 ≤ s) (hu : 2 ≤ u) (hv : 2 ≤ v) (hut : u < i+6)
+    (hs : 2 ≤ s) (_hu : 2 ≤ u) (hv : 2 ≤ v) (hut : u < i+6)
     (h1 : Nat.fib s + Nat.fib (i+6)^2 <
       Nat.fib v + Nat.fib u^2 + Nat.fib (i+2))
     (h2 : Nat.fib v + Nat.fib u^2 <
@@ -240,6 +240,7 @@ private theorem reduce_large (K H d s t b u : Nat)
   have hdf : d=Nat.fib s := by
     unfold Gap shift at hg
     rcases hg with h|h <;> rcases hnear with hn|hn <;> omega
+  have hslo := hs.1
   apply rectangle_small K H d (s+1) 2 (s+2) 2 hK hH hdH
   · exact ⟨by omega,by decide,Or.inr odd_two⟩
   · exact ⟨by omega,by decide,Or.inr odd_two⟩

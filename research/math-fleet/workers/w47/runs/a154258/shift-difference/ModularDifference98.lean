@@ -2,6 +2,7 @@ module
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Data.Nat.ModEq
 public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Fintype.Prod
 
 public section
 namespace A154258.ModularDifference98
@@ -53,7 +54,7 @@ theorem period (m : Nat) (hm : 0<m) :
   refine ⟨T,hT,?_⟩
   intro n k
   induction k with
-  | zero => simp
+  | zero => simpa only [Nat.zero_mul,Nat.add_zero] using (Nat.ModEq.refl (Nat.fib n) : Nat.ModEq m (Nat.fib n) (Nat.fib n))
   | succ k ih =>
     rw [Nat.succ_mul,← Nat.add_assoc]
     exact (one _).1.trans ih
