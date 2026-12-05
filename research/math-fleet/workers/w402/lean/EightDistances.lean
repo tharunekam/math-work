@@ -25,9 +25,11 @@ theorem suffice_eight_distances
   intro X _ H _ a b conn ab apart atA atB lo hi rest near
   have minimum (v : X) : 2 ≤ H.degree v := by
     by_cases va : v = a
-    · rw [va,atA]
+    · subst v
+      exact atA.ge
     by_cases vb : v = b
-    · rw [vb,atB]
+    · subst v
+      exact atB.ge
     exact (by decide : 2 ≤ 3).trans (rest v va vb)
   by_cases distant : 10 ≤ H.dist a b
   · exact long_mark_distance H conn distant hi minimum rest

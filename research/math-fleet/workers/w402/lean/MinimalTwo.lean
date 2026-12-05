@@ -35,9 +35,11 @@ theorem suffice_two_nonadjacent
         (rest : ∀ z, z ≠ a → z ≠ b → 3 ≤ J.degree z) : Dyadic J := by
       have base (z : X) : 2 ≤ J.degree z := by
         by_cases za : z = a
-        · simp [za,atA]
+        · subst z
+          exact atA.ge
         by_cases zb : z = b
-        · simp [zb,atB]
+        · subst z
+          exact atB.ge
         exact (by decide : 2 ≤ 3).trans (rest z za zb)
       by_cases conn : J.Connected
       · by_cases spare : ∃ w, (J.Adj a w ∨ J.Adj b w) ∧ 4 ≤ J.degree w

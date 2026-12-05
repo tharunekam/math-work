@@ -4,6 +4,15 @@ on:
     branches: [research/math-fleet/w402]
     paths:
       - '.github/workflows/w402-graph-helpers.yml'
+      - 'research/math-fleet/workers/w402/lean/MinimalTwo.lean'
+      - 'research/math-fleet/workers/w402/lean/BridgeReduction.lean'
+      - 'research/math-fleet/workers/w402/lean/Ring5Arc2.lean'
+      - 'research/math-fleet/workers/w402/lean/SaturatedLocal.lean'
+      - 'research/math-fleet/workers/w402/lean/ReverseEars.lean'
+      - 'research/math-fleet/workers/w402/lean/OrientedEars2.lean'
+      - 'research/math-fleet/workers/w402/lean/OrientedEars3.lean'
+      - 'research/math-fleet/workers/w402/lean/OrientedEars4.lean'
+      - 'research/math-fleet/workers/w402/lean/OrientedEars5.lean'
       - 'research/math-fleet/workers/w402/lean/PathEars.lean'
       - 'research/math-fleet/workers/w402/lean/EarSeed.lean'
       - 'research/math-fleet/workers/w402/lean/EarCases2.lean'
@@ -42,7 +51,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth NamedSearch MarkedCopy SquareCounting CycleWitness RowCertificate ConnectedReduction DisconnectedReduction AdjacentLow BoundaryReduction PendantTriangle LowClassification SingleDefect NoDefects NearDefect MinimalTwo Geodesic DistanceBound GeodesicSeed Shortcuts GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 LongDistance EightDistances PathEars ExactGuards LocalDegree EarSeed EarCases2 MarkedRing PackedRows PackedRing PackedLocal CompactLocal NamedRingPlacement BridgeReduction CutSeparation BypassRing)
+          modules=(DegreeGrowth NamedSearch MarkedCopy SquareCounting CycleWitness RowCertificate ConnectedReduction DisconnectedReduction AdjacentLow BoundaryReduction PendantTriangle LowClassification SingleDefect NoDefects NearDefect MinimalTwo Geodesic DistanceBound GeodesicSeed Shortcuts GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 LongDistance EightDistances PathEars ExactGuards LocalDegree EarSeed EarCases2 MarkedRing PackedRows PackedRing PackedLocal CompactLocal NamedRingPlacement BridgeReduction CutSeparation BypassRing SaturatedLocal ReverseEars OrientedEars2 OrientedEars3 OrientedEars4 OrientedEars5 Ring5Arc2)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -83,6 +92,15 @@ jobs:
             printf '%s\n' "$code" > "../receipts/Audit$module.exit"
             cat "../receipts/Audit$module.log"
           }
+          audit MinimalTwo suffice_two_nonadjacent
+          audit ExactGuards metric_conclude crowded_mark_impossible
+          audit Ring5Arc2 Ring5Arc2.complete
+          audit BridgeReduction one_bridge_side cut_side_reduce
+          audit ReverseEars PathEars.across_two unoriented_seed
+          audit OrientedEars2 OrientedEars2.suffice
+          audit OrientedEars3 OrientedEars3.suffice
+          audit OrientedEars4 OrientedEars4.suffice
+          audit OrientedEars5 OrientedEars5.suffice
           audit LocalDegree full_neighbor_impossible local_search_conclude
           audit LongDistance long_mark_distance
           audit EightDistances suffice_eight_distances

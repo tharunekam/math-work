@@ -58,6 +58,7 @@ theorem one_bridge_side {V : Type} [Fintype V] [DecidableEq V]
 
 /-- One side of a vertex separation reduces whether the separating vertex
 has one internal neighbor or several. -/
+set_option maxHeartbeats 1500000 in
 theorem cut_side_reduce {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset V)
     (s : Set V) [DecidablePred (· ∈ s)] (v other : V) (outside : v ∉ s)
@@ -71,6 +72,8 @@ theorem cut_side_reduce {V : Type} [Fintype V] [DecidableEq V]
     Dyadic G := by
   classical
   let side : Set V := insert v s
+  -- Use the same subtype enumeration as the abstract separation lemma.
+  letI : Fintype side := Subtype.fintype (· ∈ side)
   let H := G.induce side
   let cut : side := ⟨v,Set.mem_insert _ _⟩
   have smallerSide : Fintype.card side < Fintype.card V :=

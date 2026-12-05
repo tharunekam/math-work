@@ -203,7 +203,8 @@ def render_payload(data,payload):
         return f"(if k < {mid} then {choose(lo, mid)} else {choose(mid, hi)})"
 
     out.extend(["private def entry (i : ℕ) : SearchRow × List RingWitness :=",
-                f"  let k := i / {width}", f'  let text := {choose(0, banks)}[i%{width}]?.getD ""',
+                *([f"  let k := i / {width}"] if banks > 1 else []),
+                f'  let text := {choose(0, banks)}[i%{width}]?.getD ""',
                 f"  decodeRingCell {bound} i text", "", "private def db (i : ℕ) : SearchRow := (entry i).1",
                 "private def witness (i j : ℕ) : RingWitness := (entry i).2[j]?.getD .none",
                 f"private def guard (i j k : ℕ) (E : EdgeList) : Bool := ringOK {n} k E (witness i j)",

@@ -11,7 +11,6 @@ private def bank0 : Array String := #[
   "LQWViBhl"]
 
 private def entry (i : ℕ) : SearchRow × List RingWitness :=
-  let k := i / 32
   let text := bank0[i%32]?.getD ""
   decodeRingCell 8 i text
 
