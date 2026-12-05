@@ -28,12 +28,13 @@ def branch_source(src):
         local = re.fullmatch(r'attribute \[local instance\] (\S+)',line)
         if local:
             name=local[1]
-            lines.append('local instance : type_of% @'+name+' := @'+name)
+            lines.append('noncomputable local instance : type_of% @'+name+' := @'+name)
             continue
-        if re.match(r'^(?:(?:private|protected|noncomputable) )*(?:theorem|lemma|def|abbrev)\s+',line):
-            lines.extend(('set_option maxHeartbeats 2000000 in','set_option synthInstance.maxHeartbeats 200000 in'))
         lines.append(line)
-    return '\n'.join(lines)
+    # A single enclosing section preserves docstrings, attributes, and declaration headers.
+    return '\n'.join(['set_option maxHeartbeats 2000000 in',
+                      'set_option synthInstance.maxHeartbeats 200000 in','section',*lines,'end'])
+
 
 def nonempty_scopes(source):
     frames=[[]]
