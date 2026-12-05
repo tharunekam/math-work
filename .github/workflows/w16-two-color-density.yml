@@ -1,0 +1,89 @@
+name: W16 two-color Ramsey neighborhood density
+on:
+  push:
+    branches: [verification/w16-erdos77-binary-local-20261205]
+    paths:
+      - '.github/workflows/w16-two-color-density.yml'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyHarris.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwoClosures.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/density-drafts/*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_two_color_density.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 22
+    env:
+      LEAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PACKET: research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local
+      INSTALLER: cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/*.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/density-drafts/*.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_two_color_density.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: afe518111ea702c7d57beedf2217add50a3b6f80
+          path: prerequisite
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean-toolchain
+            /lake-manifest.json
+      - name: Verify the pinned Lean distribution
+        run: |
+          set -euo pipefail
+          mkdir -p result build
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum -c -
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = "$LEAN_TOOLCHAIN"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c -
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$LEAN_TOOLCHAIN"
+          "$HOME/.elan/bin/elan" run "$LEAN_TOOLCHAIN" lean --version | tee result/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' result/lean-version.txt
+          printf '%s\n' "$GITHUB_SHA" > result/source-commit.txt
+      - name: Compile the exact closure and both one- and two-color density bounds
+        run: |
+          set -euo pipefail
+          lean=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          test "$(git -C prerequisite rev-parse HEAD)" = afe518111ea702c7d57beedf2217add50a3b6f80
+          for mod in BinaryFibers BinaryGraphCaps BinaryBent BinaryTripleException RamseyTripleEnergy; do
+            cp "prerequisite/$PACKET/$mod.lean" build/
+          done
+          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseySharpRows RamseyHarris RamseyTwoClosures; do
+            cp "evidence/$PACKET/$mod.lean" build/
+          done
+          for mod in RamseyAdjacentCount RamseyQuarterDensity; do
+            cp "evidence/$PACKET/density-drafts/$mod.lean" build/
+          done
+          python3 "evidence/$PACKET/check_two_color_density.py" --lean "$lean" --commit "$GITHUB_SHA" --source build --output result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w16-two-color-density-${{ github.sha }}
+          path: |
+            result/receipt.json
+            result/logs/
+            result/lean-version.txt
+            result/source-commit.txt
+          retention-days: 30
