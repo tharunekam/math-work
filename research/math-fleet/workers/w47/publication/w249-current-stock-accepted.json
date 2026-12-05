@@ -1,0 +1,107 @@
+{
+  "as_of": "2026-12-05T19:14:01Z",
+  "stock_run": 47552550022,
+  "job": 145775315527,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47552550022/job/145775315527",
+  "conclusion": "success",
+  "checker": {
+    "name": "Check all three exact files on the clean tree in prerequisite order",
+    "status": "completed",
+    "conclusion": "success",
+    "number": 8,
+    "started_at": "2026-12-05T19:00:41Z",
+    "completed_at": "2026-12-05T19:13:56Z"
+  },
+  "accepted_files": [
+    {
+      "path": "reductions/mo-314229.R2.lean",
+      "blob": "6c9bbde803f012d4fdc7bd56e9e48ec90a8ff3c0",
+      "bytes": 4415,
+      "sha256": "9cdb84fe6f7001e226f52533fd4bb3a761b431ae05f825ba0783fc50c8c74c25",
+      "verdict": {
+        "file": "reductions/mo-314229.R2.lean",
+        "type": "reduction",
+        "problem": "mo-314229.R2",
+        "hypotheses": [
+          "Tiles {2, 3, 10, 16, 17, 18, 22, 24, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 46, 48} ∧\n  Tiles {2, 6, 12, 14, 15, 21, 22, 25, 27, 28, 32, 33, 34, 35, 36, 37, 42, 44, 47, 48} ∧\n  Tiles {2, 5, 12, 14, 15, 21, 22, 25, 27, 28, 31, 33, 34, 35, 36, 38, 42, 44, 47, 48} ∧\n  Tiles {1, 2, 4, 10, 16, 17, 19, 20, 24, 27, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48} ∧\n  Tiles {1, 2, 3, 10, 16, 17, 19, 20, 23, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48} ∧\n  Tiles {3, 4, 5, 6, 11, 12, 17, 22, 23, 24, 25, 26, 27, 29, 40, 42, 44, 45, 46, 47, 48} ∧\n  Tiles {3, 4, 12, 14, 15, 22, 23, 24, 25, 26, 27, 30, 40, 42, 44, 45, 46, 47, 48}",
+          "∃ N : ℕ, 48 ≤ N ∧ (\n    Tiles (Finset.Icc 1 N \\ {2, 3, 10, 16, 17, 18, 22, 24, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 46, 48}) ∨\n    Tiles (Finset.Icc 1 N \\ {2, 6, 12, 14, 15, 21, 22, 25, 27, 28, 32, 33, 34, 35, 36, 37, 42, 44, 47, 48}) ∨\n    Tiles (Finset.Icc 1 N \\ {2, 5, 12, 14, 15, 21, 22, 25, 27, 28, 31, 33, 34, 35, 36, 38, 42, 44, 47, 48}) ∨\n    Tiles (Finset.Icc 1 N \\ {1, 2, 4, 10, 16, 17, 19, 20, 24, 27, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48}) ∨\n    Tiles (Finset.Icc 1 N \\ {1, 2, 3, 10, 16, 17, 19, 20, 23, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48}) ∨\n    Tiles (Finset.Icc 1 N \\ {3, 4, 5, 6, 11, 12, 17, 22, 23, 24, 25, 26, 27, 29, 40, 42, 44, 45, 46, 47, 48}) ∨\n    Tiles (Finset.Icc 1 N \\ {3, 4, 12, 14, 15, 22, 23, 24, 25, 26, 27, 30, 40, 42, 44, 45, 46, 47, 48}))"
+        ],
+        "module": "OMAReductions.R_mo_314229_R2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_mo_314229_R2.main",
+        "imports": "OMAStatements.S_mo_314229",
+        "errors": [],
+        "target": "type_of% @OMA.S_mo_314229.main",
+        "decl": "OMA.S_mo_314229.main",
+        "prerequisite": "statements/mo-314229.lean",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_88cd9f91e1419969f052c21d244e30b7\n'OMA.R_mo_314229_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "path": "proofs/mo-314229.R2.H1.lean",
+      "blob": "1312154b5f19491452d9589efdab7e427bb53245",
+      "bytes": 12885,
+      "sha256": "cc9f114e29dd561de6b051038501a0a5f6a29b71f7624c0c045d53ad04a3652d",
+      "verdict": {
+        "file": "proofs/mo-314229.R2.H1.lean",
+        "type": "step",
+        "problem": "mo-314229.R2.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_314229_R2",
+        "errors": [],
+        "target": "OMA.R_mo_314229_R2.H1",
+        "prerequisite": "reductions/mo-314229.R2.lean",
+        "needsReduction": "mo-314229.R2",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_9b845618088bbd88315c775a1703dd0c\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "path": "proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+      "blob": "a89c85a20bab0c50925fa7217f90b8f30d8058b7",
+      "bytes": 483326,
+      "sha256": "5feaeb9a06afecae35fb2e4f9e374239caa9c95bca095e317c6ebee677463c7b",
+      "verdict": {
+        "file": "proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+        "type": "step",
+        "problem": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H1_R1.H3",
+        "prerequisite": "reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean",
+        "needsReduction": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_c643683ccc1749b8c0d80ce309770dcf\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "clean_commit": "620e5ca15371abc3dd5f7699a16fd380cc293e8a",
+  "confirmed_git_bundle_output": [
+    "620e5ca15371abc3dd5f7699a16fd380cc293e8a refs/heads/verified-candidate"
+  ],
+  "official_public_fork": "a9a1a308ccf4a665a3d7eb28c0e971a9fc56ebc3",
+  "sole_parent": "8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2",
+  "tree": "e8088af8a50ba66fea056734ea29bae7dfc4a98f",
+  "artifact": {
+    "id": 15947864851,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47552550022/artifacts/15947864851",
+    "digest": "sha256:6f59470ffadb630abb21698e024700a23e9ac0bc28895d76aa39aff5db8181bb",
+    "size_in_bytes": 364702
+  },
+  "raw_job_log_git_blob": "144824a0b834d6e6d4e67d375a66caea8b0726f3",
+  "sha256_of_archive_prior_run": "30a0a7d26dabf04a1a92ebe5fd224c7089ea6015cf31e2e2b8e069b909593578",
+  "upstream_pr_at_exact_head": []
+}
