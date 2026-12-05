@@ -1,4 +1,5 @@
 """Derive the catalog fixed-product implication from the universal scalar jet law."""
+import argparse
 from collections import defaultdict
 from pathlib import Path
 import gzip
@@ -12,10 +13,19 @@ work = folder.parent
 sys.path.insert(0, str(work / "packaging"))
 from source_graph import command_nodes
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--catalog-law", action="store_true", help="Include the unbundled quartic/sixth tensor law and its transfer")
+args = parser.parse_args()
+
 prefix = "EuclideanMidpointRigidity."
 cut = prefix + "MidpointJetEquations.amplitude_constant"
 roots = [prefix + name for name in ("fixed_product", "MidpointJetEquations.of_midpoint", "K_neg_coeff")]
 roots += ["MidpointCatalogBridge." + name for name in ("smooth_lift", "symmetric_tensor", "canonical_of_registered")]
+
+if args.catalog_law:
+    import tensor_jet_interface as jets
+    roots += [prefix + n for n in ("Jet.value_scale", "Jet.value_literal", "Jet.affineSixth", "Jet.higherSixth",
+                                   "Jet.Tree.realize", "Jet.fieldDerivatives", "symmetricPart_apply", "listForm")]
 old = (folder / "F7.lean").read_bytes()
 new = (folder / "JointF10.lean").read_bytes()
 assert hashlib.sha256(new).hexdigest() == "7bbd09343fc7fb6f4d70a9b2549b7024c7271bff10a2ed48829f63934b2f3fa9"
@@ -132,6 +142,12 @@ theorem registered_fixed_product (scalarAmplitude : JetScalarAmplitudeLaw) {d : 
 end MidpointCatalogBridge.FixedProduct
 end
 """
+if args.catalog_law:
+    source = source.replace("private theorem cubic_readout", "theorem cubic_readout")
+    source += jets.jet + jets.bridge
+    source += (folder/"raw_scalar_jet_transfer.lean.inc").read_text()
+    source += (folder/"registered_fixed_product_raw.lean.inc").read_text()
 raw = source.encode()
-(folder/"RegisteredFixedProduct.lean").write_bytes(raw)
+name = "RegisteredFixedProductRaw.lean" if args.catalog_law else "RegisteredFixedProduct.lean"
+(folder/name).write_bytes(raw)
 print(json.dumps(dict(bytes=len(raw),nodes=len(seen),modules=len(keep),sha256=hashlib.sha256(raw).hexdigest())))
