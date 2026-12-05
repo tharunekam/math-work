@@ -66,9 +66,12 @@ class Enumerator {
   bool search(int live){
     if(++visited>node_limit){stopped=true;return false;}
     int open=0,best=maxfacets+1;
+    const int remain=maxfacets-(int)family.size();
+    std::vector<Word> open_ridges;
     Word chosen_ridge=0, choices=0, current=bit(live)-1;
     for(const auto &[r,signature]:incidence)if(std::has_single_bit(signature)){
       ++open;
+      open_ridges.push_back(r);
       Word options=0;
       for(Word v=current&~r;v;v-=first(v))
         if(!forbidden.contains(r|first(v)))options|=first(v);
@@ -80,11 +83,34 @@ class Enumerator {
       }
     }
     if(!open)return true;
-    if(!best || open>dimension*(maxfacets-(int)family.size())){++size_prunes;return false;}
+    if(!best || open>dimension*remain){++size_prunes;return false;}
+    // A future facet can cover two current free ridges only if their union
+    // is itself an allowed k-facet. Pairwise incompatible open ridges must
+    // be completed by distinct future facets.
+    std::sort(open_ridges.begin(),open_ridges.end());
+    std::vector<Word> packing;
+    for(Word r:open_ridges){
+      bool incompatible=true;
+      for(Word t:packing){
+        Word f=r|t;
+        if(std::popcount(f)==dimension && !forbidden.contains(f)){incompatible=false;break;}
+      }
+      if(incompatible){
+        packing.push_back(r);
+        if((int)packing.size()>remain){++size_prunes;return false;}
+      }
+    }
     Word tried=0;
     // Increasing vertex index puts the unique new-vertex branch last.
     for(Word v=choices;v;v-=first(v)){
       Word x=first(v),f=chosen_ridge|x;
+      // A new ridge seen in no earlier facet must occur in another, later
+      // facet. Two ridges of f cannot use the same other facet.
+      int fresh=0;
+      for(Word r:ridges(f))fresh+=!incidence.contains(r);
+      if(fresh>=remain){
+        ++size_prunes;tried|=x;forbidden.insert(f);continue;
+      }
       bool independent=push(f);
       if(independent && search(live+int(x==bit(live))))return true;
       if(!independent)++rank_prunes;
