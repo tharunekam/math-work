@@ -5,7 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w99/assembly/Erdos1052*.lean'
       - 'research/math-fleet/workers/w99/leaf13/candidate/*.lean'
-      - 'research/math-fleet/workers/w99/six47/candidate/*.lean'
+      - 'research/math-fleet/workers/w99/leaf13/submission/clean-submission.bundle'
       - 'research/math-fleet/workers/w99/six47after43/candidate/*.lean'
   workflow_dispatch:
 permissions:
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      CANONICAL: dd6ddf0a43d7f68e563e0c11941fe4f291a36b96
+      CANONICAL: ${{ matrix.canonical || 'dd6ddf0a43d7f68e563e0c11941fe4f291a36b96' }}
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       ID: ${{ matrix.id }}
       FOLDER: ${{ matrix.folder }}
@@ -65,6 +65,23 @@ jobs:
           ref: ${{ env.FORMAL }}
           path: formal
           persist-credentials: false
+      - name: Restore the exact one-file clean submission commit
+        if: matrix.case == 'clean-next-prime-13'
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          bundle="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w99/leaf13/submission/clean-submission.bundle"
+          git bundle verify "$bundle"
+          git bundle unbundle "$bundle"
+          git -c advice.detachedHead=false checkout --detach 2f9e858849ab3f24fdbc1339ae13e93cb3ee6407
+          test "$(git rev-parse HEAD^)" = "$CANONICAL"
+          test "$(git diff --name-status HEAD^ HEAD)" = "$(printf 'A\t%s' "proofs/$ID.lean")"
+          git restore --source=HEAD --worktree --ignore-skip-worktree-bits -- "proofs/$ID.lean"
+          cmp "proofs/$ID.lean" "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w99/$FOLDER/$ID.lean"
+          test -z "$(git status --porcelain)"
+          mkdir -p ../results
+          git rev-parse HEAD > ../results/clean-submission-commit
+          git rev-parse HEAD^{tree} > ../results/clean-submission-tree
       - name: Stage the exact input and pin its toolchain
         shell: bash
         run: |
@@ -73,7 +90,11 @@ jobs:
           cp "evidence/research/math-fleet/workers/w99/$FOLDER/$ID.lean" "canonical/proofs/$ID.lean"
           sha256sum "canonical/proofs/$ID.lean" > results/input.sha256
           git -C evidence rev-parse HEAD > results/evidence-commit
-          git -C canonical rev-parse HEAD > results/canonical-commit
+          if [[ -f results/clean-submission-commit ]]; then
+            git -C canonical rev-parse HEAD^ > results/canonical-commit
+          else
+            git -C canonical rev-parse HEAD > results/canonical-commit
+          fi
           git -C formal rev-parse HEAD > results/formal-commit
           test "$(cat results/canonical-commit)" = "$CANONICAL"
           test "$(cat results/formal-commit)" = "$FORMAL"
