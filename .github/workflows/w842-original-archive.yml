@@ -1,0 +1,50 @@
+name: Audit and retain the original accepted W842 archive
+on:
+  push:
+    branches: [verification/w842-original-47554836539]
+    paths:
+      - 'research/math-fleet/receipt-tools/w842-original-47554836539/**'
+      - '.github/workflows/w842-original-archive.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w842-original-47554836539
+  cancel-in-progress: false
+jobs:
+  retain:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Read the pinned archive auditor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/receipt-tools/w842-original-47554836539
+      - name: Verify the original archive and read current public snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/receipt-tools/w842-original-47554836539/audit.py "$PWD/result"
+      - name: Retain auditor source and outer checksums
+        if: always()
+        run: |
+          mkdir -p result
+          cp -a research/math-fleet/receipt-tools/w842-original-47554836539 result/auditor-source
+          printf '%s\n' "${{ github.sha }}" > result/auditor-source-commit.txt
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root = Path("result")
+          paths = sorted(p for p in root.rglob("*") if p.is_file() and p != root / "SHA256SUMS")
+          (root / "SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + str(p.relative_to(root)) + "\n" for p in paths))
+          PY
+      - name: Preserve original ZIP and complete audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w842-original-47554836539-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
+          if-no-files-found: error
