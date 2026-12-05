@@ -5,11 +5,14 @@ on:
     paths:
       - .github/workflows/w92-filing-audit.yml
       - research/math-fleet/workers/w92/filing_audit.py
+      - research/math-fleet/workers/w92/filing_report.py
+      - research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/filing-47487904383/replay-request.json
 permissions:
   contents: read
   pull-requests: read
 jobs:
   audit:
+    if: ${{ !contains(github.event.head_commit.message, '[filing-receipt]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 95
     steps:
@@ -26,3 +29,19 @@ jobs:
         with:
           name: w92-exact-filing-audit
           path: census-result/
+  receipt:
+    if: ${{ github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w92' && contains(github.event.head_commit.message, '[filing-receipt]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w92
+      - name: Check the immutable filing artifact and recorded site response
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w92/filing_report.py research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/filing-47487904383/replay-request.json
