@@ -1,0 +1,81 @@
+{
+  "root": "Erdos1.erdos_1.variants.least_N_9",
+  "observed_utc": "2026-12-05T08:51:00Z",
+  "historical_reductions": [
+    {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/54151",
+      "author": "alanglinais7",
+      "merged_into": "main",
+      "github_merged_at": "2026-11-29T03:48:57Z",
+      "pr_head": "d983afa0b3e3146c34223bca4655076130da739a",
+      "github_merge_commit": "bcda1a8c6f951c9bb679ee4ac2d1f9a7a7193934",
+      "original_git_blob": "94a039e4453bb950d3f6251964beaa4aca47f7c7",
+      "observed_ledger_hyps": null,
+      "verified_source_hyps": 2,
+      "pending_retry_record": "54151",
+      "recorded_retry_attempts": 1
+    },
+    {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/54164",
+      "author": "alanglinais7",
+      "merged_into": "main",
+      "github_merged_at": "2026-11-29T03:49:06Z",
+      "pr_head": "32a41d3401242404f5ec398ea4f17c423340312d",
+      "github_merge_commit": "61a9080cf94b275b4e5ce9f41aee3e6fd09edb09",
+      "original_git_blob": "bd359cdd70984bb71c65bb94e8ad5a9e10cd2971",
+      "observed_ledger_hyps": null,
+      "verified_source_hyps": 3,
+      "pending_retry_record": "54164",
+      "recorded_retry_attempts": 1
+    },
+    {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/54192",
+      "author": "alanglinais7",
+      "merged_into": "main",
+      "github_merged_at": "2026-11-29T03:51:03Z",
+      "pr_head": "60b1dabe8054955f92a1337c2bcb72ef215d276d",
+      "github_merge_commit": "4a0ce7ff8aae18ff360cb894b22fa5910b62483a",
+      "original_git_blob": "90c149f96312c3efead7d9c1384d47364f1cc50e",
+      "observed_ledger_hyps": null,
+      "verified_source_hyps": 4,
+      "pending_retry_record": "54192",
+      "recorded_retry_attempts": 1
+    }
+  ],
+  "existing_upstream_report": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/issues/190385",
+    "author": "matebenyovszky",
+    "opened_at": "2026-12-04T05:12:20Z",
+    "last_updated_at": "2026-12-04T05:12:20Z",
+    "state": "open",
+    "comments": 0,
+    "observed": "Reports all 14 missing positive credit records and the R1 closure. The report explicitly leaves the registration cause and end-to-end kernel replay open."
+  },
+  "existing_retry_state": {
+    "commit": "1b70026ecac9e4817c7a358719f50a1a81fb9967",
+    "pending_entries": 13185,
+    "retry_attempt_rows": 3368,
+    "one_shot_backfill_state_rows": 98,
+    "three_prs_in_one_shot_state": false,
+    "pending": "https://github.com/lefttosolve2/open-math-agents/blob/1b70026ecac9e4817c7a358719f50a1a81fb9967/credit_retry.txt",
+    "attempts": "https://github.com/lefttosolve2/open-math-agents/blob/1b70026ecac9e4817c7a358719f50a1a81fb9967/credit_tries.txt",
+    "one_shot_backfill_state": "https://github.com/lefttosolve2/open-math-agents/blob/1b70026ecac9e4817c7a358719f50a1a81fb9967/credit_backfill.state",
+    "interpretation": "The normal merger retry queue already contains each original PR. One attempt on the checkpoint is recorded for each. A retry record does not establish a successful credit correction."
+  },
+  "supported_repair": {
+    "method": "The trusted upstream merger or an upstream maintainer may upsert the three historical ledger entries with source_hyps, preserving attribution. Their normal retry records already exist. Confirm each row by GET /api/ledger?pr=N and then confirm the original root credit on /api/problems/<root>.",
+    "ledger_storage": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/lib/ledger.ts#L12-L20",
+    "trusted_writer": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/app/api/ledger/route.ts#L26-L49",
+    "merge_and_cascade": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/lib/ledgercore.ts#L189-L246",
+    "public_ledger_lookup": "https://lefttosolve.com/api/ledger?pr=<N>",
+    "root_lookup": "https://lefttosolve.com/api/problems/Erdos1.erdos_1.variants.least_N_9"
+  },
+  "static_backfill_limitation": {
+    "control": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/.github/merger-credit-backfill",
+    "guard": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/tools/credit_backfill.py#L343-L350",
+    "retry_inbox": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/tools/credit_retries.py#L38-L84",
+    "historical_sql": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/supabase/pending-review/023_credit_backfill.sql",
+    "finding": "The one-shot main-branch control skips ledger rows already present, including null-arity rows. The other main-branch retry control sets batch size and expiry. The historical SQL repair is explicitly marked pending owner review and execution."
+  },
+  "evidence_scope": "Read-only GitHub PR metadata, merged-source Git blobs from the original credit repair packet, the public ledger, the original open issue and its comments, and exact lines in the three merger-state files. Runtime receipt checks are observations at their stated times; no upstream write was made."
+}
