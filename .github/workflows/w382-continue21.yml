@@ -1,0 +1,77 @@
+name: Finish the 21-point physical replay from the verified 4,194,304-profile checkpoint
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-continue21.yml'
+      - 'research/math-fleet/workers/w382/erasures/resume21.py'
+permissions:
+  contents: read
+concurrency:
+  group: w382-continue21
+  cancel-in-progress: false
+env:
+  SRC: research/math-fleet/workers/w382/erasures
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/erasures
+      - run: |
+          g++ -std=c++20 -O3 -march=native "$SRC/lookahead.cpp" -o enumerate
+          ./enumerate 21 catalogue.bin
+          echo 'f0b861b586df0e271086aed0f92bb4b5bd34e02949e756e36405c21ae0223087  catalogue.bin' | sha256sum -c -
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: consecutive-21-catalogue
+          path: catalogue.bin
+          if-no-files-found: error
+          retention-days: 14
+  tail:
+    needs: catalogue
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - *checkout
+      - &get_catalogue
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: consecutive-21-catalogue
+      - run: |
+          g++ -std=c++20 -O3 -march=native "$SRC/unit_solver.cpp" -o certify
+          python3 "$SRC/resume21.py" lane catalogue.bin verified --solver certify --index "${{ matrix.lane }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: continuation-21-${{ matrix.lane }}
+          path: verified/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+  join:
+    needs: tail
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - *get_catalogue
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: continuation-21-*
+          path: verified
+          merge-multiple: true
+      - run: python3 "$SRC/resume21.py" join catalogue.bin verified
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-21-consecutive-catalogue-${{ github.sha }}
+          path: verified/complete-21.json
+          if-no-files-found: error
+          retention-days: 30
