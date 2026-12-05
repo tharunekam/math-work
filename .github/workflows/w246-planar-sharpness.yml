@@ -1,0 +1,70 @@
+name: Prove the exact three-family sharpness of the W246 Erdős 107 step
+on:
+  push:
+    branches: [research/math-fleet/w246]
+    paths:
+      - '.github/workflows/w246-planar-sharpness.yml'
+      - 'research/math-fleet/workers/w246/research/planar-sharpness/**'
+permissions:
+  contents: read
+concurrency:
+  group: w246-planar-sharpness
+  cancel-in-progress: true
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      CASE: research/math-fleet/workers/w246/research/planar-sharpness
+      GENERIC: research/math-fleet/workers/w126/erdos107-h1/planar-deletions/lean
+      CONVEX: research/math-fleet/workers/w140/research/convex-six
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w246/research/planar-sharpness
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9bbabd1374399592c4aa552c63d16df44c77ba01
+          path: generic
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w126/erdos107-h1/planar-deletions/lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 73a5c7de3a63fc92b8bd71438f824d207fff3a83
+          path: convex
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w140/research/convex-six
+      - name: Verify every integer-coordinate witness and all source revisions
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C work rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C generic rev-parse HEAD)" = 9bbabd1374399592c4aa552c63d16df44c77ba01
+          test "$(git -C convex rev-parse HEAD)" = 73a5c7de3a63fc92b8bd71438f824d207fff3a83
+          printf '%s\n' "$GITHUB_SHA" > result/worker-commit.txt
+          python3 "work/$CASE/verify.py" | tee result/coordinates.stdout
+      - name: Run the Lean kernel on each generated proof and check the final axiom reports
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          python3 "work/$CASE/project.py" "generic/$GENERIC" "convex/$CONVEX" project result
+      - name: Keep original sources, module hashes, commands, and diagnostic streams
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w246-three-families-${{ github.sha }}
+          path: |
+            result
+            project/*.lean
+            project/order.txt
+          retention-days: 60
