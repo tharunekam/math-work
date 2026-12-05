@@ -32,7 +32,7 @@ a(2n+1)=x_n(0)\mathbin{\mathrm{xor}}x_n(1)=a(n).
 $$
 A positive age has $a(t)=1$ exactly when its binary expansion consists entirely of ones. For lag one and $t\ge1$ the masked signal differs at $t,t+1$ precisely when $t=2^k-1$ or $t=2^k-2$ for some positive $k$. These times have unbounded gaps and counting function of order $\log t$.
 
-This proves a barrier for arguments based only on the shared structural properties. It even preserves the quadratic term in the Boolean polynomial for the update. At a black center Rule 30 returns $1-L$, while Rule 210 returns $L$; the two singleton configurations already differ after one tick. Rule 30's permanently black cell immediately inside its left edge is one example of additional information that distinguishes the dynamics. The example supplies no counterexample for Rule 30.
+This proves a barrier for arguments based only on the shared structural properties. It even preserves the quadratic term in the Boolean polynomial for the update. At a black center Rule 30 returns $1-L$, while Rule 210 returns $L$; the two singleton configurations already differ after one tick. Rule 30's permanently black cell immediately inside its left edge is one example of additional information that distinguishes the dynamics. There is also a short distinction for this particular clock: under a permanently white Rule 30 center, site 1 obeys $e(t+1)=e(t)\lor x_t(2)$, so its trace is nondecreasing and eventually constant. Finite masked Jen excludes that behavior. Rule 210 lacks this monotonicity. The example supplies no counterexample for Rule 30 or for any argument using its white-run monotonicity.
 
 ## No fixed excess after the sampled period
 
