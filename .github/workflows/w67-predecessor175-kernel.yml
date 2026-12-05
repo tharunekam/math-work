@@ -1,0 +1,186 @@
+name: W67 order-13 predecessor kernel
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/hosted-check/predecessor175-request.json]
+permissions:
+  contents: read
+env:
+  WORKER: worker/research/math-fleet/workers/w67
+  REQUEST: worker/research/math-fleet/workers/w67/hosted-check/predecessor175-request.json
+jobs:
+  foundation:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w67/hosted-check
+            research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/thirteen/order175-execution
+      - name: Verify the packet and install the pinned compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C worker rev-parse HEAD > worker-commit.txt
+          test "$(cat worker-commit.txt)" = "$GITHUB_SHA"
+          packet=$(jq -er '.packet_path' "$REQUEST")
+          expected=$(jq -er '.packet_tree' "$REQUEST")
+          test "$(git -C worker rev-parse "$GITHUB_SHA:$packet")" = "$expected"
+          printf 'PACKET=worker/%s\n' "$packet" >> "$GITHUB_ENV"
+          toolchain=$(jq -er '.toolchain | select(. == "leanprover/lean4:v4.33.1")' "$REQUEST")
+          installer="$RUNNER_TEMP/predecessor-elan"
+          mkdir -p "$installer"
+          curl --fail --silent --show-error --location --retry 3 --max-time 180 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$installer/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$installer/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$installer/elan.tar.gz" -C "$installer"
+          export ELAN_HOME="$RUNNER_TEMP/predecessor-elan-home"
+          "$installer/elan-init" -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install "$toolchain"
+          export ELAN_TOOLCHAIN="$toolchain"
+          binary=$("$ELAN_HOME/bin/elan" which lean)
+          printf 'COMPILER_BIN=%s\n' "$(dirname "$binary")" >> "$GITHUB_ENV"
+      - name: Compile and audit the shared certificate and geometry modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/predecessor-offline"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups \
+            env -i HOME="$RUNNER_TEMP/predecessor-offline" LANG=C.UTF-8 PATH="$COMPILER_BIN:/usr/bin:/bin" \
+            python3 -I "$WORKER/hosted-check/predecessor175.py" "$PACKET" "$REQUEST" foundation
+      - name: Retain compiler outputs, axiom audit and content-addressed OLeans
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: predecessor175-foundation
+          path: results/
+          if-no-files-found: error
+          overwrite: true
+  part:
+    needs: foundation
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w67/hosted-check
+            research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/thirteen/order175-execution
+      - name: Restore the checked prerequisite modules
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: predecessor175-foundation
+          path: parts/predecessor175-foundation
+      - name: Verify the packet and install the pinned compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C worker rev-parse HEAD > worker-commit.txt
+          test "$(cat worker-commit.txt)" = "$GITHUB_SHA"
+          packet=$(jq -er '.packet_path' "$REQUEST")
+          expected=$(jq -er '.packet_tree' "$REQUEST")
+          test "$(git -C worker rev-parse "$GITHUB_SHA:$packet")" = "$expected"
+          printf 'PACKET=worker/%s\n' "$packet" >> "$GITHUB_ENV"
+          toolchain=$(jq -er '.toolchain | select(. == "leanprover/lean4:v4.33.1")' "$REQUEST")
+          installer="$RUNNER_TEMP/predecessor-elan"
+          mkdir -p "$installer"
+          curl --fail --silent --show-error --location --retry 3 --max-time 180 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$installer/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$installer/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$installer/elan.tar.gz" -C "$installer"
+          export ELAN_HOME="$RUNNER_TEMP/predecessor-elan-home"
+          "$installer/elan-init" -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install "$toolchain"
+          export ELAN_TOOLCHAIN="$toolchain"
+          binary=$("$ELAN_HOME/bin/elan" which lean)
+          printf 'COMPILER_BIN=%s\n' "$(dirname "$binary")" >> "$GITHUB_ENV"
+      - name: Compile and audit the assigned order-12 parents
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/predecessor-offline"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups \
+            env -i HOME="$RUNNER_TEMP/predecessor-offline" LANG=C.UTF-8 PATH="$COMPILER_BIN:/usr/bin:/bin" \
+            python3 -I "$WORKER/hosted-check/predecessor175.py" "$PACKET" "$REQUEST" part --shard "$SHARD"
+      - name: Retain compiler outputs, axiom audit and content-addressed OLeans
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: predecessor175-part-${{ matrix.shard }}
+          path: results/
+          if-no-files-found: error
+          overwrite: true
+  cohort:
+    needs: [foundation, part]
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w67/hosted-check
+            research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/thirteen/order175-execution
+      - name: Restore the checked prerequisite modules
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: predecessor175-*
+          path: parts
+      - name: Verify the packet and install the pinned compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C worker rev-parse HEAD > worker-commit.txt
+          test "$(cat worker-commit.txt)" = "$GITHUB_SHA"
+          packet=$(jq -er '.packet_path' "$REQUEST")
+          expected=$(jq -er '.packet_tree' "$REQUEST")
+          test "$(git -C worker rev-parse "$GITHUB_SHA:$packet")" = "$expected"
+          printf 'PACKET=worker/%s\n' "$packet" >> "$GITHUB_ENV"
+          toolchain=$(jq -er '.toolchain | select(. == "leanprover/lean4:v4.33.1")' "$REQUEST")
+          installer="$RUNNER_TEMP/predecessor-elan"
+          mkdir -p "$installer"
+          curl --fail --silent --show-error --location --retry 3 --max-time 180 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$installer/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$installer/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$installer/elan.tar.gz" -C "$installer"
+          export ELAN_HOME="$RUNNER_TEMP/predecessor-elan-home"
+          "$installer/elan-init" -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install "$toolchain"
+          export ELAN_TOOLCHAIN="$toolchain"
+          binary=$("$ELAN_HOME/bin/elan" which lean)
+          printf 'COMPILER_BIN=%s\n' "$(dirname "$binary")" >> "$GITHUB_ENV"
+      - name: Compile and audit the 93-parent theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/predecessor-offline"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups \
+            env -i HOME="$RUNNER_TEMP/predecessor-offline" LANG=C.UTF-8 PATH="$COMPILER_BIN:/usr/bin:/bin" \
+            python3 -I "$WORKER/hosted-check/predecessor175.py" "$PACKET" "$REQUEST" cohort
+      - name: Retain compiler outputs, axiom audit and content-addressed OLeans
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: predecessor175-cohort
+          path: results/
+          if-no-files-found: error
+          overwrite: true

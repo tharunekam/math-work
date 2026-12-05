@@ -1,0 +1,59 @@
+{
+  "schema": "w67-order19-marked-catalogue-gluing-v1",
+  "finite_problem": "Exclude a 575-edge K4^3-free family on 19 vertices under the published ex17=405 and complete 2028 order-17 extremizer roster, plus the independently handled branch of maximum 18-vertex deletion 486.",
+  "lemma": {
+    "inputs": "Let n≥2 and let F be a K4^3-free n-vertex 3-graph of size M with all one-vertex deletions bounded by m. Let d=M−m. If n*m−(n−3)*M≤n−2, then at least two distinct vertices have degree d.",
+    "proof": "Each degree equals d+e_v for a nonnegative integer e_v. Their sum gives Σe_v = n*m−(n−3)*M. Every vertex of degree>d consumes at least one unit.",
+    "gluing": "Choose two degree-d vertices y,z. The remaining K is the same two-deletion inside both (n−1)-point extrema. Their links P,Q on K are graphs of cardinality m−|K|. For C={v:vyz in F}, one has |C|=M−2m+|K|. All triples of F are exactly K, the P edges with y, the Q edges with z, and the C triples with both y,z. The sole additional tetrahedron obstruction is that C is independent in P∩Q. Each old degree equals deg_K(v)+deg_P(v)+deg_Q(v)+[v∈C].",
+    "degree_pruning": "In particular a partial degree below d−1 is impossible, and any partial degree equal to d−1 forces membership in C. These are exact necessary filters. An enumeration over all admissible (K,P,Q,C) is complete when all marked extrema and all isomorphisms of their common K are represented."
+  },
+  "layers": [
+    {
+      "n": 18,
+      "M": 485,
+      "m": 405,
+      "d": 80,
+      "excess": 15,
+      "min_number_of_degree_d": 3,
+      "size_of_C": "|K|−325",
+      "upper_K": 335,
+      "numerical_moduli": "34,476 marked deletions from 2,028 canonical extrema; 11,119 canonical cores, historical covering graph inputs used only at order17."
+    },
+    {
+      "n": 19,
+      "M": 575,
+      "m": 485,
+      "d": 90,
+      "excess": 15,
+      "min_number_of_degree_d": 4,
+      "size_of_C": "|K|−395",
+      "upper_K": 405,
+      "case_split": "Under prior ≤575 and conditioned on maximum 18-deletion ≤485. Any H with maximum486 is excluded by separate 16 one-link exact duals 9ebc2bcb3951a534b4eb01ebc59faf9fcc2f04da."
+    }
+  ],
+  "implementation": {
+    "marked19.py": "a6049f7b52c5c2ad746cb187dd98a377bb8a13f8",
+    "glue19.py": "ce7f8742f96ea839de0f93811634b44adc39b73e",
+    "mark_485.py": "a521194406ce20c29d247acb46c401afc2fbc1c8",
+    "glue575.py": "f860d3b3ffc50025b13589a507b56a44466c4426",
+    "math_inputs": "b504d325515997f23f0e968ac24de0df68562e79",
+    "canonicalizer": "pynauty 2.8.8.1; color classes distinguish original vertices and triangle incidence vertices. The generator explicitly checks each returned automorphism preserves every triple, then breadth-first expands the full orbit of each marked link."
+  },
+  "markings": {
+    "blob": "695d78eda04d8fa6576ce6856ee5cae95436cd3d",
+    "base64_blob": "f3be13ef22430847331f7089fac7a54d320466f9",
+    "gzip_sha256": "929421e601ddb9159f0ff51135114c87f76a13d485e8b80f8ecf95fd84082c55",
+    "raw_sha256": "38ba7f8be0c26c02ee59d925e401ac92e845688f220ad658694a7f9a08d402f2",
+    "raw_bytes": 344760,
+    "encoding": "Exactly 34476 little-endian <HQ records in published parent/deleted-vertex order. A 16-bit canonical core ID followed by sixteen 4-bit labels at shifts 4*i. The permutation maps original compressed coordinates (after deletion) to the common canonical ground set; core and link are reconstructed from original published mask.",
+    "sizes": {
+      "330": 32,
+      "331": 409,
+      "332": 2015,
+      "333": 4281,
+      "334": 3583,
+      "335": 799
+    },
+    "canonical_indexing": "ascending unsigned numerical triple mask"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "PairDegreeBitmap": {
+      "source_blob": "298c92be4858cc899b0810af64527e7c5ea0901e",
+      "source_sha256": "d7c5b2759f1512dcb304139dd8c4031273d7e1a2f84019f1b924154a1abcfd34",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/PairDegreeBitmap.olean",
+        "FleetHelpers/PairDegreeBitmap.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 3.27,
+      "user_cpu_s": 0.48139,
+      "system_cpu_s": 0.14865699999999998,
+      "peak_rss_kib": 784188,
+      "olean_sha256": "87255edf9f09bcc65d386fdf45311e11fa8d3170e7d13f9d3cd2c00aa51bcf4b"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-PairDegreeBitmap.lean"
+    ],
+    "source": "import FleetHelpers.PairDegreeBitmap\n#print axioms FleetHelpers.PairDegreeBitmap.bits_append\n#print axioms FleetHelpers.PairDegreeBitmap.pairCuts_eq\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.PairDegreeBitmap.bits_append' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.PairDegreeBitmap.pairCuts_eq' depends on axioms: [propext, Quot.sound]\n"
+  }
+}

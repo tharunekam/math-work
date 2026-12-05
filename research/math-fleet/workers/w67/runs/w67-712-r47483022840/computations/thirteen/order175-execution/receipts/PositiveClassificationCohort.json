@@ -1,0 +1,60 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "PairDegreeFrontier": {
+      "source_blob": "9094c032491bbf3b197da6a4dfae131a81c6228b",
+      "source_sha256": "71056cfe287272a86a58c58a6118d4a358d779385b278ca09d65f9cb2730eb6c",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/PairDegreeFrontier.olean",
+        "FleetHelpers/PairDegreeFrontier.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 2.187,
+      "user_cpu_s": 0.419693,
+      "system_cpu_s": 0.13930099999999998,
+      "peak_rss_kib": 781392,
+      "olean_sha256": "84c9ac83d9a87a5ac63a1f9e0724ed7726876f977e9ff6923515541ba7c11e3d"
+    },
+    "PairClassificationCohort": {
+      "source_blob": "3b50b94a1ddd4583fd234174df123e08715d381e",
+      "source_sha256": "f7b05a2d9ad8d2b2852f28b7932d738a87576b84dd861093a8097f811f3b2117",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/PairClassificationCohort.olean",
+        "FleetHelpers/PairClassificationCohort.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 2.357,
+      "user_cpu_s": 0.380835,
+      "system_cpu_s": 0.253169,
+      "peak_rss_kib": 780048,
+      "olean_sha256": "6c9f28139a56964be939f401e68a03fd939ba578282557d4bff82a5f65ecc9fa"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-PairClassificationCohort.lean"
+    ],
+    "source": "import FleetHelpers.PairDegreeFrontier\nimport FleetHelpers.PairClassificationCohort\n#print axioms FleetHelpers.PairClassificationCohort.start\n#print axioms FleetHelpers.PairClassificationCohort.cons\n#print axioms FleetHelpers.PairClassificationCohort.join\n#print axioms FleetHelpers.PairClassificationCohort.of_mask\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.PairClassificationCohort.start' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.PairClassificationCohort.cons' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.PairClassificationCohort.join' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.PairClassificationCohort.of_mask' depends on axioms: [propext, Quot.sound]\n"
+  }
+}
