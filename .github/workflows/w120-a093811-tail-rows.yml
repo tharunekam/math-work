@@ -1,0 +1,78 @@
+name: Check the A093811 analytic tail row certificate
+on:
+  push:
+    branches: [research/math-fleet/w120]
+    paths:
+      - .github/workflows/w120-a093811-tail-rows.yml
+      - research/math-fleet/workers/w120/a093811-tail/Certificate.lean
+      - research/math-fleet/workers/w120/a093811-tail/HeadRows.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out the immutable worker input
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w120/a093811-tail
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check all ninety mantissas and the exact digit-product row bridge
+        run: |
+          set -euo pipefail
+          mkdir results
+          dest="$GITHUB_WORKSPACE/results"
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w120/a093811-tail"
+          cp "$src/Certificate.lean" "$src/HeadRows.lean" formal/
+          cd formal
+          sha256sum Certificate.lean HeadRows.lean | tee "$dest/sources.sha256"
+          cat > DigitMass.lean <<'LEAN'
+          import Mathlib.Data.Nat.Digits.Lemmas
+          import Mathlib.Algebra.BigOperators.Intervals
+          import Mathlib.Order.Interval.Finset.SuccPred
+          import Mathlib.Tactic.Ring
+          namespace OMA.A093811Tail
+          def weight (x : ℕ) : ℕ := (Nat.digits 10 x).prod
+          end OMA.A093811Tail
+          LEAN
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          for mod in Certificate DigitMass HeadRows; do
+            rc=0
+            lean -j1 -DwarningAsError=true -o "$mod.olean" "$mod.lean" > "$dest/$mod.log" 2>&1 || rc=$?
+            cat "$dest/$mod.log"
+            echo "$rc" | tee "$dest/$mod.exit"
+            test "$rc" = 0
+          done
+      - name: Preserve compiler results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w120-tail-rows-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
