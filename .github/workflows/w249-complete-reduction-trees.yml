@@ -1,0 +1,116 @@
+name: Find missing root proofs with complete upstream reduction trees
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-complete-reduction-trees.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/
+      - name: Traverse all canonical reduction files and check public filing priority
+        run: |
+          python3 - <<'PY'
+          import collections
+          import datetime
+          import json
+          import re
+          import subprocess
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+          
+          def tree(directory):
+              names = subprocess.check_output(["git", "-C", "upstream", "ls-tree", "--name-only", "HEAD:" + directory], text=True)
+              return {p[:-5] for p in names.splitlines() if p.endswith(".lean")}
+          
+          def public(path, **parameters):
+              query = urllib.parse.urlencode(parameters)
+              request = urllib.request.Request("https://lefttosolve.com" + path + ("?" + query if query else ""),
+                                              headers={"User-Agent": "math-work-reduction-audit"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+          
+          reductions = collections.defaultdict(list)
+          duplicate = []
+          unparsed = []
+          definition = re.compile(r"(?m)^\s*(?:(?:noncomputable|protected|private)\s+)*(?:def|abbrev)\s+(?:[A-Za-z_][\w']*\.)*H([1-9]\d*)\b")
+          for file in Path("upstream/reductions").glob("*.lean"):
+              name = file.stem
+              parent = re.fullmatch(r"(.+)\.R([1-9]\d*)", name)
+              if parent is None:
+                  continue
+              body = file.read_text(encoding="utf-8")
+              declared = sorted({int(n) for n in definition.findall(body)})
+              if not declared or declared != list(range(1, max(declared) + 1)):
+                  unparsed.append(name)
+                  continue
+              reductions[parent.group(1)].append((name, [name + ".H" + str(h) for h in declared]))
+          
+          proofs = tree("proofs")
+          def grounded(target):
+              if target in proofs:
+                  return {"proof": target}
+              for red, children in sorted(reductions.get(target, []), key=lambda pair: len(pair[1])):
+                  evidence = [grounded(child) for child in children]
+                  if all(evidence):
+                      return {"reduction": red, "children": evidence}
+              return None
+          
+          roots = sorted(n for n in reductions if not re.search(r"\.R[1-9]\d*\.H[1-9]\d*(?:\.|$)", n) and n not in proofs)
+          possible = {n: proof for n in roots if (proof := grounded(n)) is not None}
+          empties = []
+          public_evidence = {}
+          # Per-file queue priority applies even when a batch title omits the theorem.
+          batch = []
+          def classify(names):
+              if not names:
+                  return
+              paths = ["proofs/" + n + ".lean" for n in names]
+              signed = public("/api/queue", view="earliest", paths=",".join(paths))
+              pending = public("/api/pending", view="earliest", paths=",".join(paths), by="tharunekam")
+              assert signed.get("live") is True and isinstance(signed.get("earliest"), dict) and isinstance(pending.get("earliest"), dict)
+              for n, path in zip(names, paths):
+                  row = {"signed": signed["earliest"].get(path), "pending": pending["earliest"].get(path)}
+                  public_evidence[n] = row
+                  if not any(row.values()):
+                      empties.append(n)
+          
+          for name in possible:
+              if len(batch) >= 75 or sum(map(len, batch)) + len(name) + 20 * len(batch) > 4800:
+                  classify(batch)
+                  batch = []
+              batch.append(name)
+          classify(batch)
+          
+          cards = {}
+          for n in empties[:80]:
+              card = public("/api/problems/" + urllib.parse.quote(n, safe=""))
+              cards[n] = {k: card.get(k) for k in ("id", "title", "prize", "kind", "liveAgents", "blocked", "solved", "solution", "refuted")}
+          result = {"time": datetime.datetime.now(datetime.UTC).isoformat(),
+                    "canonical": subprocess.check_output(["git", "-C", "upstream", "rev-parse", "HEAD"], text=True).strip(),
+                    "scanned_reductions": sum(map(len, reductions.values())), "unparsed_count": len(unparsed),
+                    "unparsed_examples": unparsed[:30], "unproved_roots_with_a_reduction": len(roots),
+                    "present_dependency_trees": len(possible), "empty_public_filing": empties,
+                    "public_priority": public_evidence, "dependency_trees": possible, "cards": cards,
+                    "scope": "Each reported leaf has a proof-path blob in this upstream commit. Polarity, exact canonical theorem types, provenance, claims, all-author PRs and compilation still require individual validation before any work or publication."}
+          Path("audit.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+          print("COVERAGE", json.dumps({k: result[k] for k in ("canonical","scanned_reductions","unparsed_count","unparsed_examples","unproved_roots_with_a_reduction","present_dependency_trees","empty_public_filing")}, ensure_ascii=False), flush=True)
+          for n in empties:
+              print("CANDIDATE", n, json.dumps(cards.get(n, {}), ensure_ascii=False), json.dumps(possible[n], ensure_ascii=False)[:2500], flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-upstream-reduction-trees
+          path: audit.json
+          if-no-files-found: error
