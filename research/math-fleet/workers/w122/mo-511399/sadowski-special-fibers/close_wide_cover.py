@@ -16,7 +16,7 @@ def close(idx):
     r=z['original_rank_record'].copy();r['reduced']=r['reduced']+[pts];S=[-1]+z['selmer']['primes'];words=known_classes(z['selmer']['roots'],S,r['reduced'])
     assert len(words)==1<<(len(r['reduced'])+2) and len(words)==z['independent_size_after']
     r['lower']=len(r['reduced']);assert r['lower']==r['upper'];assert r['upper']<=z['selmer']['upper']
-    verified_model(r,7,10,150);r['uniform_bounds_passed']=True;r['extra_attempts']=[['quartic',idx,z['height'],z['chart_point']]]
+    verified_model(r,9,10,150,60);r['uniform_bounds_passed']=True;r['extra_attempts']=[['quartic',idx,z['height'],z['chart_point']]]
     record=proof(r);assert record['rank']==record['kummer']==r['upper']
     (root/f'wide-recovery-cover-{idx}.jsonl').write_text(json.dumps(r,separators=(',',':'))+'\n')
     (root/f'wide-recovered-global-{idx}.json').write_text(json.dumps(record,separators=(',',':'))+'\n')
