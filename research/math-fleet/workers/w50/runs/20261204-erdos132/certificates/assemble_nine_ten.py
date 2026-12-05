@@ -10,6 +10,7 @@ import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
+from w50_inventory import verify_inventory
 
 REPO = "tharunekam/math-work"
 NAMES = ["w50-realized-six-geometry", "w50-early-six-objects",
@@ -51,7 +52,7 @@ def unpack_object_tar(archive, dest):
                     shutil.copyfileobj(tar.extractfile(member), output)
         if proc.wait():
             raise ValueError("could not decompress the verified Lean objects")
-    subprocess.run(["sha256sum", "--strict", "--quiet", "-c", "SHA256SUMS"], cwd=dest, check=True)
+    verify_inventory(dest)
 
 
 RETAINED_ORIGINAL = "w50-original-six-interval-universal-kernel"
