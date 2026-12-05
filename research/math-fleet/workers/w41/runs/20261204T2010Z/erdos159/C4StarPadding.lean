@@ -90,13 +90,12 @@ private theorem pad_independent_card {V : Type} (G : SimpleGraph V) (n : ℕ)
 private theorem pad_no_large_complement {V : Type} (G : SimpleGraph V) (n : ℕ)
     (hcomp : ¬ (completeGraph (Fin n)).IsContained Gᶜ) :
     ¬ (completeGraph (Fin (2*n+1))).IsContained (G ⊕g Star n)ᶜ := by
-  intro h
-  apply h.not_cliqueFree
-  apply SimpleGraph.cliqueFree_compl.mpr
-  intro S hS
-  have hbound := pad_independent_card G n hcomp S hS.isIndepSet
-  have heq := hS.card_eq
-  omega
+  have hfree : (G ⊕g Star n).IndepSetFree (2*n+1) := by
+    intro S hS
+    have hbound := pad_independent_card G n hcomp S hS.isIndepSet
+    have heq := hS.card_eq
+    omega
+  exact fun h => h.not_cliqueFree (SimpleGraph.cliqueFree_compl.mpr hfree)
 
 /-- Adjoin a star with n+1 leaves and relabel its disjoint union with G by Fin M.
 The resulting threshold is 2n+1 and the center has more than half that many neighbors. -/
@@ -132,16 +131,18 @@ theorem exists_high_degree_padding (n m : ℕ) (G : SimpleGraph (Fin m))
     have hinj : Function.Injective leaf := by
       intro i j hij
       exact Sum.inr.inj (Sum.inr.inj (e.symm.injective hij))
-    have hsubset : (Finset.univ.image leaf) ⊆
-        (Finset.univ.filter (H.Adj (e.symm center))) := by
+    refine ⟨e.symm center, ?_⟩
+    apply lt_of_lt_of_le (show 2*n+1 < 2*(n+1) by omega)
+    apply Nat.mul_le_mul_left
+    calc
+      n+1 = (Finset.univ.image leaf).card := by
+        rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
+      _ ≤ _ := Finset.card_le_card (by
       intro x hx
       obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
       apply Finset.mem_filter.mpr
       refine ⟨Finset.mem_univ _,?_⟩
       change P.Adj (e (e.symm center)) (e (e.symm (Sum.inr (Sum.inr i))))
-      simp [P,center,SimpleGraph.sum,Star,completeBipartiteGraph]
-    have hcard := Finset.card_le_card hsubset
-    rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin] at hcard
-    exact ⟨e.symm center,by omega⟩
+      simp [P,center,SimpleGraph.sum,Star,completeBipartiteGraph])
 
 end Erdos159StarPadding

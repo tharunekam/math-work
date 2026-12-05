@@ -94,6 +94,8 @@ def main():
         require("version 4.33.1" in version and spec["lean_compiler_commit"] in version,
                 "unexpected Lean compiler identity")
         receipt["lean_version"] = version.strip()
+        invoke(["lake", "build", "FormalConjectures.ErdosProblems.«159»"],
+               "formal-problem-build", timeout=1200)
         work = Path(tempfile.mkdtemp(prefix="erdos159-helper-"))
         env["LEAN_PATH"] = str(work) + os.pathsep + env.get("LEAN_PATH", "")
         for source in spec["sources"]:
