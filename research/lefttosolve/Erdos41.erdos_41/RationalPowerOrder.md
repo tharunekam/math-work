@@ -6,7 +6,7 @@ Let p>q≥1 be coprime integers, C>0 and λ=p/q. Let (a_n) be any integer sequen
 
 Here Bₕ means that unordered h-term sums are unique, allowing repeated terms. For large n the terms are positive and strictly increasing because Cλ^n(λ−1) tends to infinity. The statement refers to tails as sets of integers.
 
-In particular, floor((3/2)^n) is eventually B₄ and no tail is B₅. The same two conclusions hold for every bounded integer perturbation. The separate pinned calculation in `ThreeHalvesPowerTail.md` gives 11 as the exact B₃ starting exponent for the unperturbed floors.
+In particular, floor((3/2)^n) is eventually B₄ and no tail is B₅. The same two conclusions hold for every bounded integer perturbation. The separate pinned calculation in `ThreeHalvesPowerTail.md` gives 11 as the exact B₃ starting exponent for the unperturbed floors. The [fourth-order kernel classification](ThreeHalvesFourthOrder.md) gives 21 as their exact B₄ starting exponent in the original multiset signature.
 
 ## Fixed-length signed power sums are separated
 
