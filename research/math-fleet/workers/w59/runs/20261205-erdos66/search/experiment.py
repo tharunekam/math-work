@@ -138,7 +138,13 @@ def run():
 
 
 if __name__ == '__main__':
-    if plan.get('mode') == 'lp-refit':
+    if plan.get('mode') == 'boolean-faces':
+        settings = plan['boolean_faces']
+        runner = search / 'hosted_boolean_faces.py'
+        subprocess.run([sys.executable, '-u', str(runner), '--seconds', str(settings['seconds']),
+                        '--target', str(settings['target']), '--seed', str(settings['seed']),
+                        '--jobs', str(settings['jobs'])], check=True)
+    elif plan.get('mode') == 'lp-refit':
         refit = plan['lp_refit']
         runner = search / 'hosted_lp_refits.py'
         if hashlib.sha256(runner.read_bytes()).hexdigest() != refit['solver_sha256']:
