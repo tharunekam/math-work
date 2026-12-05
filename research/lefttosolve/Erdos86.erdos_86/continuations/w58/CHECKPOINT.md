@@ -2,6 +2,12 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## December 5, 19:43 UTC — verified research handoff
+
+The canonical graph certificate for the 113-edge acyclic six-cube is in worker commit `6e15762f60c56bb9a8170cd76c9f6696db850ee2`, source blob `0369e12604eb3da4efb7aba25cd833f159f9dcb9`. The dedicated checker is queued at `603a4a3944b04d9771083407a564114c679f1711` and audits the formal graph witness and face histogram against pinned Lean. Numerical validation remains separate from that pending kernel verdict. The independent seven-cube replay covers all 46,080 placements of two isometric copies of this six-cube seed. Exactly 258 edges are attainable with those prescribed facets. The unrestricted seven-cube maximum does not follow from that computation. [Q6 verifier](https://github.com/tharunekam/math-work/actions/runs/47560988957) · [Q7 proof and replay](acyclic_113_facet_pairs.md) · [Current jobs and source identities](receipts/20261205T1943Z-handoff.json)
+
+The released execution token is `w58-audit-20261205t1746z-band`. The official run and generation are recorded in STATE.json. The scheduled recovery remains active. Before writing, read the live worker and both registry heads, and acquire only an explicit HANDOFF by expected-head update. The exact root retains one proof placeholder.
+
 ## December 5, 19:38 UTC — finite conjecture disproved at dimension six
 
 An explicit topological order yields a square-free six-cube with 113 edges and one empty square. All six directions exceed half density. Its vertex degree histogram is 2, 10, 18, 22, 10, 2 at degrees 1 through 6. The exact maxima through five dimensions are 8, 20 and 48 for dimensions 3, 4 and 5. Their suggested general formula first fails in dimension six. Replicating the six-cube across successive facets with one parity of rungs gives $(n+1)2^{n-2}+2^{n-6}$ edges for every $n\ge6$, still of limiting density one half. The full six-dimensional maximum remains unknown. Two independent exact checkers recovered all 113 edges from the order, inspected each of the 240 squares and found the canonical orientation acyclic. [Order, proof and replay](acyclic_q6_insertion.md)
