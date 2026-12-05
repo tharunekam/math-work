@@ -1,5 +1,5 @@
 import W390SecondaryCost
-import W390UnequalWeights
+import W390LayerPolynomial
 
 /-! Exact edit cost of the explicit clean repair in every positive unequal-size blowup. -/
 namespace W390UnequalAttainment
@@ -12,30 +12,15 @@ def polynomial (q M : ℕ) := 420681960*q^3 + 353551860*(q^2*M) + 122974560*(q*M
 def layers (H : Graph) (q M : ℕ) :=
   layerCost H 0*q^3 + layerCost H 1*(q^2*M) + layerCost H 2*(q*M^2) + layerCost H 3*M^3
 
-private theorem edit_card (H : Graph) (hH : H ⊆ Finset.univ.powersetCard 3)
-    (t : Finset Vertex) (ht : t ∈ edits witness H) : t.card = 3 := by
-  rcases Finset.mem_union.mp ht with hw | hh
-  · exact (Finset.mem_powersetCard.mp (witness_uniform (Finset.mem_sdiff.mp hw).1)).2
-  · exact (Finset.mem_powersetCard.mp (hH (Finset.mem_sdiff.mp hh).1)).2
-
 variable {V : Type*} [Fintype V]
 
 /-- Partition the weighted symmetric difference by the number of heavy vertices. -/
 theorem weighted_cost_layers (c : V → Vertex) (q M : ℕ)
     (sizes : ∀ i, Fintype.card (Fiber c i) = classSize baseSize heavy q M i)
     (H : Graph) (hH : H ⊆ Finset.univ.powersetCard 3) : weightedCost c witness H = layers H q M := by
-  classical
-  unfold weightedCost layers layerCost layerEdits
-  simp only [Finset.sum_filter, Finset.sum_mul, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro t ht
-  have hthree := edit_card H hH t ht
-  have card := Finset.card_inter_add_card_sdiff t heavy
-  have outside : (t \ heavy).card = 3 - (t ∩ heavy).card := by omega
-  have count : (t ∩ heavy).card = 0 ∨ (t ∩ heavy).card = 1 ∨
-      (t ∩ heavy).card = 2 ∨ (t ∩ heavy).card = 3 := by omega
-  rw [weight_eq c baseSize heavy t q M sizes, outside]
-  rcases count with k | k | k | k <;> rw [k] <;> norm_num [coefficient, boundaryWeight] <;> ring
+  rw [W390LayerPolynomial.weighted_cost c q M sizes H hH]
+  unfold layers
+  ac_rfl
 
 /-- The joint minimizer of the three finite coefficients realizes this cubic exactly. -/
 theorem minimizing_cost (q M : ℕ) : layers minimizingGraph q M = polynomial q M := by
