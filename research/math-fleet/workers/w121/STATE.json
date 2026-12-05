@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-transversal-profile-20261205t1138z",
-  "generation": 5,
+  "run_id": "w121-erdos165-seed-conflict-20261205t1238z",
+  "generation": 6,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Read ReferenceSeparator.md and the pinned research-module runs 47511208752 and 47516212295. The finite reference-cut rank profile, giant support component under punctures, and linear reference-support treewidth obstruction rule out a sublinear support-treewidth approach on deletion-critical counterexamples. Attack simultaneous seed extension and outside-edge interactions, or an independent obstruction. Exact Ramsey root still open.",
-  "checkpointed_at": "2026-12-05T11:48:00Z",
+  "next_action": "Read GreedyLayerMatching.md, the two pinned module checks 47521699029 (NearExchange repair plus SupportConnectivity) and 47521702400 (GreedyLayerMatching), and their compiler logs. The finite ReferenceSeparator module compiled with only the permitted axioms. The new greedy-layer theorem produces simultaneous pairwise covering matchings, cyclic path/cycle covers with exact path count, and large edge-disjoint collision/noncollision matchings among two outside layers in every hypothetical deletion-critical counterexample. Attack interactions from the actual unselected H-edges between many near-maximum layers or another independent obstruction. No root solution.",
+  "checkpointed_at": "2026-12-05T12:50:50Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -70,13 +70,16 @@
       "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/NearExchange.lean",
       "lean_sha256": "5c8b1f100d638eaf1691d9d9a01e2e5a7cb361ec0607328c5de3716988444172",
       "checker_request_commit": "993a883164fa01df5ed744062825cdeae201a682",
-      "lean_status": "Original pinned run 47501179930 failed with subtype elaboration and attached-finset cardinality errors. A repair is in source commit 8dbe6965795cc07e1a82239380854e94c8297ddd, queued in run 47511208752. Do not call this module compiled until a successful pinned replay and allowed axiom list are observed.",
+      "lean_status": "Pinned run 47511208752 failed: NearExchange.lean:110 applies implicit Finset.card_attach to an argument; the third theorem carried sorryAx due to this error. Precisely repaired at 5ad676ce1854710dae055f750747a2e55f3df2c8; recheck 47521699029 queued. No SupportConnectivity compiler acceptance yet.",
       "finite_audit": "research/math-fleet/workers/w121/runs/erdos165/residual/exchange_components.json",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/exchange_components.py",
       "audit_source_sha256": "494e6a78f3b66265263b2b09a3c0437ec34a264a325108762e83363a190b32ca",
       "audit_result_sha256": "87740870c15dc0c50ba2f83b579f9f8b8be2623834a22b4878dba9e631e72e4e",
       "scope": "Auxiliary Hall injection and component packing; necessary macroscopic active exchange components for deletion-critical potential counterexamples; no full result.",
-      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47501179930"
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47501179930",
+      "repair_request": "bd338845c81d372744614fa62c53dbf89045eecc",
+      "repair_run": "https://github.com/tharunekam/math-work/actions/runs/47521699029",
+      "repair_sha256": "06189155f17148722cc7c73660b3394fae70e38c008508e9663eb2836446cace"
     },
     "critical_cut_expansion": {
       "source_commit": "a54e64f3d11d329f58b2a4dabc059f2485cb1728",
@@ -146,7 +149,7 @@
       "repaired_near_exchange_sha256": "21fd6d233aafe2f75a2bfa2f10764e759c7fe324edd44f4dd114d7d35d0f29a4",
       "checker_request_commit": "d713697c3b8132ae9e7bbb5c83b7090c4771eff4",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47511208752",
-      "lean_status": "Queued; no successful compilation or official checker verdict yet.",
+      "lean_status": "Pinned run 47511208752 failed: NearExchange.lean:110 applies implicit Finset.card_attach to an argument; the third theorem carried sorryAx due to this error. Precisely repaired at 5ad676ce1854710dae055f750747a2e55f3df2c8; recheck 47521699029 queued. No SupportConnectivity compiler acceptance yet.",
       "finite_audit": "research/math-fleet/workers/w121/runs/erdos165/residual/activation-audit.json",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/activation-audit.js",
       "audit_source_sha256": "da3587095bc21819ef5aceb8c2319cbeec48509feb9e6a1f8cd96382bfb131a1",
@@ -244,7 +247,7 @@
       "lean_sha256": "6aced33a922b27c9d310f2623cb85282fd5fbbbc3d3e54958b2f8b161357d9aa",
       "checker_request_commit": "2ab17ef0ef132c44fee6b0c7e015ca504acceba8",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47516212295",
-      "lean_status": "Queued, not yet compiled. Research module only.",
+      "lean_status": "Pinned research-module compilation successful; ReferenceSeparator.rank_bound_of_reference and reference_separator_profile, and both CutExpansion declarations, depend only on propext, Classical.choice, Quot.sound. Not official root acceptance.",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/reference-separator-audit.js",
       "audit_source_sha256": "affc7205e8626c542a5ae21500cd0e497d805ecef5a7c8e4755903e0c1cb1476",
       "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/reference-separator-audit.json",
@@ -261,7 +264,13 @@
         "isolatedChecks": 946703,
         "passed": true
       },
-      "independence": "Two separately implemented algorithms: subset deletion rank recurrence and component-union enumeration versus explicit independent-subset rank and oriented partition enumeration. Outputs agree exactly. This is a finite audit only."
+      "independence": "Two separately implemented algorithms: subset deletion rank recurrence and component-union enumeration versus explicit independent-subset rank and oriented partition enumeration. Outputs agree exactly. This is a finite audit only.",
+      "compiler_job": "https://github.com/tharunekam/math-work/actions/runs/47516212295/job/145662221669",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "publication_readback_20261205t1148z": {
       "observed_at": "2026-12-05T11:48:00Z",
@@ -293,11 +302,71 @@
       "upstream_pr_search": "Only earlier reduction PRs 173872, 173878, 171716 returned; no new exact leaf PR observed.",
       "canonical_merge_confirmed": false,
       "no_duplicate_filing": true
+    },
+    "greedy_layer_matching": {
+      "source_commit": "2e096642993c50d4df125af685c57617df514300",
+      "proof_note_commit": "ba8e34cc567cc53ce023328f67607015e09f418a",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/GreedyLayerMatching.md",
+      "note_sha256": "0be61a493fae8ac2362cfa88a720bcdaaa42d72b823e662fa6172a859233803d",
+      "scope": "Finite simultaneous greedy-layer Hall matchings and a cyclic q-layer cover with exactly first-rank minus last-rank path components; cycles have length divisible by q (at least six for q=3 in triangle-free graphs). For deletion-critical graphs q near-maximum layers after small arbitrary outside punctures have o(a) path components, and for three layers the two later layers have a-O(log a) conflict and a-O(log a) nonedge collision matchings. No novelty or root claim.",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/GreedyLayerMatching.lean",
+      "lean_source_commit": "3dd8528c6537d725ad6b839a301beffc0c276478",
+      "lean_sha256": "01c13dc889a89c7e024ae453b016aa9754c21b08e4097893d3bbaa35ffe5fec1",
+      "checker_request_commit": "7836490964421aa3af5c07c30628c2f650f45f83",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47521702400",
+      "lean_status": "Queued research module. Not yet compiled; no OMA.solution or root acceptance.",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/greedy-layer-audit.js",
+      "audit_source_sha256": "00ddf7562c199617a6ba0b57f90bddec2935015c38e95508015418212ce2f1cf",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/greedy-layer-audit.json",
+      "audit_result_sha256": "8d99142a1a85fdf3f6146638fc8026734af2c84ae0a89823a32dceefcd66c08f",
+      "audit": {
+        "graphs": 6229,
+        "greedyTriples": 20128,
+        "greedyPrefixes": 80512,
+        "pairChecks": 684352,
+        "cycleCoverChecks": 80512,
+        "slotOverlapChecks": 20128,
+        "noncollisionChecks": 11064,
+        "shortPathChecks": 559028,
+        "passed": true
+      },
+      "independence": "Two algorithms independently calculate ranks (deletion DP vs explicit subsets), covering injections (augmenting paths vs backtracking), and components (stack traversal vs path-endpoint traversal). Counts agree exactly; finite regression only."
+    },
+    "publication_readback_20261205t1250z": {
+      "observed_at": "2026-12-05T12:50:50Z",
+      "canonical_main": "d314939e40a7987218d7041dba0cf77aa8226ec8",
+      "h2": {
+        "sequence": 36646,
+        "submission": "https://lefttosolve.com/api/submissions/bccd97847958dd9ee57586ea",
+        "archived_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; allowed three axioms",
+        "canonical_read": "404 exact path at pinned canonical head",
+        "fork_read": "429",
+        "clean_job": "https://github.com/tharunekam/math-work/actions/runs/47495571912/job/145597802428",
+        "clean_job_conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "submission": "https://lefttosolve.com/api/submissions/f33e8b473e6d4780e48d40d8",
+        "archived_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; allowed three axioms",
+        "canonical_read": "429 exact path at pinned canonical head",
+        "fork_read": "429",
+        "clean_job": "https://github.com/tharunekam/math-work/actions/runs/47490321343/job/145581326891",
+        "clean_job_conclusion": "success"
+      },
+      "live_earliest": "Both exact paths independently attempted via /api/queue and /api/pending and both signed submission URLs; web reader inaccessible",
+      "upstream_pr_search": "Only older related reductions 173872, 173878, 171716; no exact-leaf PR seen",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "root_status": "Live Left to Solve Erdos165 card open, zero active site agents at read."
     }
   },
   "lease_claim": {
-    "commit": "98fb9a21484b58b513f473194d03765a9af05296",
-    "generation": 5,
-    "run_id": "w121-erdos165-transversal-profile-20261205t1138z"
+    "commit": "4b063f16235e4892f904eeead2a77f80d8878b6f",
+    "generation": 6,
+    "run_id": "w121-erdos165-seed-conflict-20261205t1238z"
   }
 }
