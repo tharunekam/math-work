@@ -1,0 +1,123 @@
+name: W16 critical Ramsey modular arity bound
+on:
+  push:
+    branches: [verification/w16-erdos77-binary-local-20261205]
+    paths:
+      - '.github/workflows/w16-modular-arity.yml'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentFinite.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinTree.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinRefine.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinForest.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthMoment.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthPieces.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthGraph.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentModular.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_modular_arity.py'
+permissions:
+  contents: read
+concurrency:
+  group: w16-modular-arity-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      RESEARCH: research/lefttosolve/Erdos77.erdos_77
+      INSTALLER: cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 635600fa927293dbbf96f81231beddb703aafacd
+          path: prerequisite
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: yidiq7/ProbMethodCombinatorics
+          ref: 12a1781f83ae71745f9bf2ca67afb717125508e5
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ProbMethodCombinatorics/Ramsey.lean
+            /lean-toolchain
+            /lake-manifest.json
+      - name: Verify toolchain and frozen dependency sources
+        run: |
+          set -euo pipefail
+          mkdir -p results stage
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(git -C prerequisite rev-parse HEAD)" = 635600fa927293dbbf96f81231beddb703aafacd
+          (cd formal && lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey) > results/ramsey-build.log 2>&1
+          test "$(git -C published rev-parse HEAD)" = 12a1781f83ae71745f9bf2ca67afb717125508e5
+          cp published/ProbMethodCombinatorics/Ramsey.lean stage/ErdosFirstMomentExternal.lean
+          cp "prerequisite/$RESEARCH/RamseyBounds.Checkpoint3.lean" stage/RamseyBounds.lean
+          printf '%s  %s\n' 1f8a9fc49f7d597c52ecdadfb27a67c4fb822468a71ac851c99b988f33162777 stage/ErdosFirstMomentExternal.lean 355fa2e3893b64436b071f82b222f5b50ab000afcf47703f6ed3fbc2894353f1 stage/RamseyBounds.lean | sha256sum --check
+          cp published/lean-toolchain results/external-original-lean-toolchain
+          cp published/lake-manifest.json results/external-original-lake-manifest.json
+          for mod in ErdosFirstMomentFinite RamseyTwinTree RamseyTwinRefine RamseyTwinForest RamseyWidthMoment RamseyWidthPieces RamseyWidthGraph ErdosFirstMomentModular; do
+            cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
+          done
+          sha256sum stage/*.lean > results/source.sha256
+          cp formal/lake-manifest.json results/
+      - name: Verify the finite Ramsey threshold and critical modular-width restriction
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean_bin=$(cd formal && elan which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          lean_path=$(cd formal && lake env printenv LEAN_PATH)
+          root="$RUNNER_TEMP/w16-native-proof-root"
+          mkdir -p "$root"/{usr,etc,tmp,src,out} "$RUNNER_TEMP/w16-checked"
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$root/$name"; done
+          tar -C "$root" -cf - . | docker import - w16-native-proof:local > /dev/null
+          status=0
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:ro" \
+            -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-checked:/out:rw" \
+            -v "$PWD/evidence/$RESEARCH/checkpoints/binary_local/check_modular_arity.py:/checker.py:ro" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -w "$PWD/formal" w16-native-proof:local \
+            python3 /checker.py --lean "$lean_bin" --commit "$GITHUB_SHA" --source /src --output /out --core-overlay "$lean_path" || status=$?
+          if test -f "$RUNNER_TEMP/w16-checked/receipt.json"; then cp "$RUNNER_TEMP/w16-checked/receipt.json" results/; fi
+          if test -d "$RUNNER_TEMP/w16-checked/logs"; then cp -R "$RUNNER_TEMP/w16-checked/logs" results/; fi
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w16-modular-arity-${{ github.sha }}
+          path: results/
+          retention-days: 30
