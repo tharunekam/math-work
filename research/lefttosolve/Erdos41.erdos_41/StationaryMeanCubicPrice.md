@@ -124,7 +124,7 @@ The discrete worker sharpened the primitive quadruple estimate by placing a weig
 
     J=√2 ∫₀¹ dt/√[t(1−t+t²)],       C₁=J²/6=1.55018657930360183984401948….
 
-The nonproduct pair envelope and J are that worker's construction. We extend its limsup barrier here to the unconditional lower mean over every diverging logarithmic rank interval.
+The nonproduct pair envelope and J are that worker's construction, with an [effective finite cutoff proof](PairWeightedCubicHorizon.md). We extend its limsup barrier here to the unconditional lower mean over every diverging logarithmic rank interval.
 
 For each quantile tangent Q let H≥0 be an integrable rank function on (0,1). If W(u,v)²≤(H(u)+H(v))/2 and ω is the image of W(u,v)du dv under (u,v)↦Q(u)+Q(v), then
 
