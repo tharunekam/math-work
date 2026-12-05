@@ -1,0 +1,70 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": {
+    "FieldWindowCore.lean": "2d5219b582c4cac3ec2f7d4c1e4d8fa0742812115c749aa3e5627eb5939b91e0",
+    "ProjectiveFieldBarrier.lean": "536bbaffcf734f12a0a2075ebea93bfc0832881e8d07dc388ba4625375a2a486",
+    "CyclicRingLift.lean": "004af82ec8ddd9c18b840b0fef96ccdac0a49c8beea70bd19f50d652ca0c6091",
+    "CyclicScheduledBarrier.lean": "cf9aef76cfc3e5501384b98f7f2ad6533902efa499937e1c484593b38f44b863"
+  },
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "FieldWindowCore.olean",
+        "FieldWindowCore.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Ramsey552.FieldWindowCore.coprime_split' depends on axioms: [propext, Quot.sound]\n'Ramsey552.FieldWindowCore.example_138' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.FieldWindowCore.field_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.FieldWindowCore.not_prime_power' depends on axioms: [propext, Quot.sound]\n'Ramsey552.FieldWindowCore.infinitely_many_uncovered_bands' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stdout_sha256": "99267736cabde73bbc3d42de0d5f3e3e4d024e738d78de2baddac353463d7be7"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "ProjectiveFieldBarrier.olean",
+        "ProjectiveFieldBarrier.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Ramsey552.ProjectiveFieldBarrier.prime_power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.ProjectiveFieldBarrier.field_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.ProjectiveFieldBarrier.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.ProjectiveFieldBarrier.projective_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.ProjectiveFieldBarrier.projective_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stdout_sha256": "ca06143d5357d8ce52ceac44ae91bfc1f725830c9894b3e3483176a5140a1140"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "CyclicRingLift.olean",
+        "CyclicRingLift.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Ramsey552.CyclicRingLift.lift_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.CyclicRingLift.dense_composite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.CyclicRingLift.dense_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stdout_sha256": "89163ac8eb57457a8f7fa6221b7ffdb7296eb56b4d942fc07984fde08dece0be"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "CyclicScheduledBarrier.olean",
+        "CyclicScheduledBarrier.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Ramsey552.CyclicScheduledBarrier.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stdout_sha256": "c828a4343b19b9d0b4456afa24c60425b643b7f49363ccf306ce4b8c9425ee7a"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "Reimport.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Ramsey552.ProjectiveFieldBarrier.prime_power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.ProjectiveFieldBarrier.field_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.ProjectiveFieldBarrier.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.ProjectiveFieldBarrier.projective_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.ProjectiveFieldBarrier.projective_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.CyclicRingLift.lift_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.CyclicRingLift.dense_composite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.CyclicRingLift.dense_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.CyclicScheduledBarrier.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stdout_sha256": "f1696125a56bea4762d840b375bd7b1f56ce2f87a245e925faaec2bd53d7e652"
+    }
+  ],
+  "reimport_source": "import CyclicScheduledBarrier\n#print axioms Ramsey552.ProjectiveFieldBarrier.prime_power_gap\n#print axioms Ramsey552.ProjectiveFieldBarrier.field_range\n#print axioms Ramsey552.ProjectiveFieldBarrier.uncovered\n#print axioms Ramsey552.ProjectiveFieldBarrier.projective_uncovered\n#print axioms Ramsey552.ProjectiveFieldBarrier.projective_intersection\n#print axioms Ramsey552.CyclicRingLift.lift_rectangle\n#print axioms Ramsey552.CyclicRingLift.dense_composite\n#print axioms Ramsey552.CyclicRingLift.dense_obstruction\n#print axioms Ramsey552.CyclicScheduledBarrier.uncovered\n"
+}
