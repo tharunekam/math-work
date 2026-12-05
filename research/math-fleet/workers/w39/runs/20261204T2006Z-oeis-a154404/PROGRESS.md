@@ -239,3 +239,6 @@ The new Lean entrypoint combines the already compiled five-row exclusion and the
 
 
 Exhausted all 9,054 eligible Fibonacci indices for C₆ = 132. Exactly 6,036 residuals are even or at most two, 2,725 have a proper small factor and 293 odd residuals fail the base-two Fermat condition. Together with the earlier five excluded rows and the certified C₇ witness, the minimum Catalan index at this integer is seven.
+
+
+Lean 4.33.1 accepted both elementary elliptic-curve group-order lemmas on the canonical pin and reported only propext, Classical.choice and Quot.sound. Archive the raw job log. The next staged compile targets the actual Lucas leaf, scalar transitions and the final elliptic row, each with separate diagnostics.

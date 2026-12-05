@@ -1,0 +1,114 @@
+name: W39 elliptic trace and final ECPP row
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-ecpp-trace.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/ComputedTrace.lean
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/Terminal.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 33
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore and record the pinned runtime
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          mkdir results
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.33.1"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          { lake env lean --version; git rev-parse HEAD; git -C .lake/packages/mathlib rev-parse HEAD; } | tee ../results/toolchain.log
+      - name: Compile generic reduction, terminal Lucas base, and actual ECPP row 208
+        timeout-minutes: 17
+        run: |
+          set -euo pipefail
+          packet=evidence/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean
+          cp "$packet/"{ElementaryECPP,ComputedTrace,Terminal}.lean results/
+          cd formal
+          python3 - <<'PY'
+          from pathlib import Path
+          src = Path("../results")
+          (Path("ElementaryECPP.lean")).write_bytes((src/"ElementaryECPP.lean").read_bytes())
+          (Path("ComputedTrace.lean")).write_bytes((src/"ComputedTrace.lean").read_bytes())
+          leaf = (src/"Terminal.lean").read_text()
+          start = "set_option maxRecDepth 100000 in"
+          assert leaf.count(start) == 1
+          left, right = leaf.split(start)
+          Path("LucasBase.lean").write_text(left + "end W39ECPPTerminal\n")
+          Path("Terminal208.lean").write_text("import ElementaryECPP\nimport ComputedTrace\nimport LucasBase\nnamespace W39ECPPTerminal\n" + start + right)
+          PY
+          lake env python3 - <<'PY'
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+          report = {}
+          out = Path("../results")
+          env = {**os.environ, "LEAN_PATH": str(Path.cwd()) + os.pathsep + os.environ.get("LEAN_PATH", "")}
+          modules = {
+              "ElementaryECPP": ["W39ElementaryECPP.prime_order_bound", "W39ElementaryECPP.prime_of_reduced_torsion"],
+              "LucasBase": ["W39ECPPTerminal.prime1897318249", "W39ECPPTerminal.prime26399286116587"],
+              "ComputedTrace": ["Hex.ECPP.secant_rep", "Hex.ECPP.tangent_rep", "Hex.ECPP.computedAdd_rep", "Hex.ECPP.computedBits_rep", "Hex.ECPP.reduced_torsion_of_computedBits", "Hex.ECPP.demo_scalar"],
+              "Terminal208": ["W39ECPPTerminal.row208_scalar", "W39ECPPTerminal.row208_prime"],
+          }
+          for module, names in modules.items():
+              if module == "Terminal208" and any(not r["passed"] for r in report.values()):
+                  break
+              path = Path(module + ".lean")
+              with path.open("a") as f:
+                  for n in names:
+                      print("\n#print axioms " + n, file=f)
+              (out/(module + ".checked.lean")).write_bytes(path.read_bytes())
+              cmd = ["timeout", "--kill-after=10s", "225s", "lean", "-o", module + ".olean", str(path)]
+              p = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              (out/(module + ".log")).write_bytes(p.stdout)
+              print(p.stdout.decode(errors="replace"), flush=True)
+              raw = p.stdout.decode(errors="replace")
+              checks = {}
+              passed = p.returncode == 0
+              for n in names:
+                  dep = re.findall("'" + re.escape(n) + r"' depends on axioms:\s*\[([^\]]*)\]", raw)
+                  no = re.findall("'" + re.escape(n) + r"' does not depend on any axioms", raw)
+                  if len(dep) + len(no) != 1:
+                      passed = False
+                      continue
+                  axioms = sorted(a.strip() for a in dep[0].split(",") if a.strip()) if dep else []
+                  if set(axioms) - {"Classical.choice", "Quot.sound", "propext"}:
+                      passed = False
+                  checks[n] = axioms
+              report[module] = {"command": cmd, "exit_code": p.returncode, "axioms": checks, "passed": passed}
+              (out/"stages.json").write_text(json.dumps(report, indent=2) + "\n")
+          sys.exit(0 if len(report) == len(modules) and all(r["passed"] for r in report.values()) else 1)
+          PY
+      - name: Preserve original sources, checked sources, and raw per-module logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-ecpp-trace-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
