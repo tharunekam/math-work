@@ -17,7 +17,7 @@ jobs:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b3dd68c0b4801a69f88dc8926d3dd72a754edeb4
+          ref: bbd44ccfa4f07219dd280d0e0c4b06a41afc7199
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -31,6 +31,16 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularFoldWeights.lean
+      - name: Read the exact witness expression datatype and evaluation rules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 52c0159483081d456403ed2c1bdd734d80abff30
+          path: expressions
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CyclotomicRadiusWitness.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PolygonPolynomial.lean
       - name: Read the pinned formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -75,7 +85,11 @@ jobs:
           }
           cp "$GITHUB_WORKSPACE/weight/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularFoldWeights.lean" RegularFoldWeights.lean
           check_module RegularFoldWeights
-          for name in RegularCyclotomicCosine RegularChordAngles RegularChordOrder RegularChordFibers RegularChordWeights RegularChordPolynomial; do
+          for name in CyclotomicRadiusWitness PolygonPolynomial; do
+            cp "$GITHUB_WORKSPACE/expressions/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/$name.lean" "$name.lean"
+            check_module "$name"
+          done
+          for name in RegularCyclotomicCosine RegularChordAngles RegularChordOrder RegularChordFibers RegularChordWeights RegularChordPolynomial RegularChordExpression; do
             cp "$packet/rings/$name.lean" "$name.lean"
             check_module "$name"
           done
