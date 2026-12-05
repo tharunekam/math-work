@@ -147,7 +147,7 @@ end OMA.BSDDuplication
 namespace OMA.BSDHeightLimit
 
 open WeierstrassCurve Filter
-open scoped Topology
+open scoped Classical Topology
 open OMA.S_wp_birch_and_swinnerton_dyer_conjecture
 
 variable {K : Type*} [Field K] [NumberField K] {E : Affine K} [E.IsElliptic]
@@ -250,7 +250,10 @@ theorem gram_quadraticForm_int {r : ℕ} (P : Fin r → E.Point) (z : Fin r → 
       canonicalHeight (∑ i, z i • P i) := by
   let M : Matrix (Fin r) (Fin 1) ℤ := fun i _ ↦ z i
   have h := congrArg (fun N : Matrix (Fin 1) (Fin 1) ℝ ↦ N 0 0) (gram_transformTuple P M)
-  rw [Matrix.mul_assoc] at h
+  have hM : M.map (Int.castRingHom ℝ) = (fun i _ ↦ (z i : ℝ)) := by
+    ext i j
+    rfl
+  rw [hM, Matrix.mul_assoc] at h
   simpa only [gram, transformTuple, M, Matrix.mul_apply, Matrix.transpose_apply,
     Matrix.map_apply, Matrix.mulVec, dotProduct, pairing_diagonal] using h.symm
 
