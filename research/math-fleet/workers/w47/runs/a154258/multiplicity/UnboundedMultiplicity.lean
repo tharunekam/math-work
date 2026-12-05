@@ -1,9 +1,12 @@
 module
 
 public import PrimeScale
+public import FiberBudget
 public import SunGrid
+public import SeparatedShifts
 public import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic.Linarith
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Data.Nat.Prime.Basic
 
 public section
 namespace A154258.Multiplicity
@@ -16,11 +19,12 @@ def Witness (n : ℕ) (w : Triple) : Prop :=
   w.1.Prime ∧ Odd w.1 ∧ 1 < w.2.1 ∧ 1 < w.2.2 ∧
   (Odd (Nat.fib w.2.1) ∨ Odd (Nat.fib w.2.2)) ∧ total w = n
 
-theorem unbounded_multiplicity (K B : ℕ) :
+theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
     ∃ n > B, ∃ W : Finset Triple, K < W.card ∧
-      ∀ w ∈ W, Witness n w ∧ B < w.2.1 ∧ B < w.2.2 := by
+      (∀ w ∈ W, Witness n w ∧ B < w.2.1 ∧ B < w.2.2) ∧
+      Set.InjOn (fun w : Triple => w.1) (W : Set Triple) := by
   let N := B + 200*(K+1) + 1
-  let m := 6*N+2
+  let m := 9*N+2
   let X := 2^m
   let P := (Nat.primesLE X).erase 2
   let S := P ×ˢ (linearIndices N ×ˢ squareIndices N)
@@ -40,7 +44,7 @@ theorem unbounded_multiplicity (K B : ℕ) :
     have h := prime_scale m hm
     change X ≤ (Nat.primeCounting X+2)*m+1 at h
     rw [hcount] at h
-    nlinarith only [h, Nat.mul_le_mul_left m (show 1 ≤ P.card by omega), hm, hP]
+    exact prime_box_size hm hP (by simpa only [Nat.add_assoc] using h)
   have point {w : Triple} (hw : w ∈ S) :
       Witness (total w) w ∧ B < w.2.1 ∧ B < w.2.2 ∧
       B < total w ∧ total w ≤ 3*X := by
@@ -63,17 +67,8 @@ theorem unbounded_multiplicity (K B : ℕ) :
       by omega,by omega,by omega,by omega⟩
   have cardS : S.card = P.card*(N*N) := by
     simp only [S,Finset.card_product,linear_card,square_card]
-  have hscale : (3*X+1)*K < P.card*(N*N) := by
-    have hbig : 15*m+1 ≤ 100*N := by dsimp [m]; omega
-    have h1 : 3*X+1 ≤ P.card*(15*m+1) := by nlinarith only [primeBound,hP]
-    have h2' : (15*m+1)*K < N*N := by
-      have ha := Nat.mul_le_mul_right K hbig
-      have hb := Nat.mul_lt_mul_of_pos_left (show 100*K < N by omega) (show 0 < N by omega)
-      nlinarith only [ha,hb]
-    calc
-      (3*X+1)*K ≤ (P.card*(15*m+1))*K := Nat.mul_le_mul_right K h1
-      _ = P.card*((15*m+1)*K) := Nat.mul_assoc _ _ _
-      _ < P.card*(N*N) := Nat.mul_lt_mul_of_pos_left h2' hP
+  have hscale : (3*X+1)*K < P.card*(N*N) :=
+    fiber_box_dominates primeBound hP hN.1 (by dsimp [m]; omega)
   have maps : ∀ w ∈ S, total w ∈ T := by
     intro w hw
     exact Finset.mem_range.mpr (by have h := (point hw).2.2.2.2; omega)
@@ -83,11 +78,40 @@ theorem unbounded_multiplicity (K B : ℕ) :
   obtain ⟨hvs,hvn⟩ := Finset.mem_filter.mp hv
   have hn := (point hvs).2.2.2.1
   refine ⟨n,by omega,S.filter fun w => total w = n,h,?_⟩
-  intro w hw
-  obtain ⟨hws,hwn⟩ := Finset.mem_filter.mp hw
-  obtain ⟨hwit,hs,ht,_⟩ := point hws
-  exact ⟨hwn ▸ hwit,hs,ht⟩
+  constructor
+  · intro w hw
+    obtain ⟨hws,hwn⟩ := Finset.mem_filter.mp hw
+    obtain ⟨hwit,hs,ht,_⟩ := point hws
+    exact ⟨hwn ▸ hwit,hs,ht⟩
+  · rintro ⟨p,s,t⟩ hw ⟨q,u,v⟩ hz hp
+    change p=q at hp
+    subst q
+    obtain ⟨hw,hnw⟩ := Finset.mem_filter.mp hw
+    obtain ⟨hz,hnz⟩ := Finset.mem_filter.mp hz
+    obtain ⟨_,hs,ht⟩ := (show p ∈ P ∧ s ∈ linearIndices N ∧ t ∈ squareIndices N by
+      simpa only [S,Finset.mem_product] using hw)
+    obtain ⟨_,hu,hv⟩ := (show p ∈ P ∧ u ∈ linearIndices N ∧ v ∈ squareIndices N by
+      simpa only [S,Finset.mem_product] using hz)
+    have ht1 := (square_bounds ht).1
+    have hv1 := (square_bounds hv).1
+    have hsum : Nat.fib s+Nat.fib t^2 = Nat.fib u+Nat.fib v^2 := by
+      change p+Nat.fib s+Nat.fib t^2=n at hnw
+      change p+Nat.fib u+Nat.fib v^2=n at hnz
+      omega
+    obtain ⟨rfl,rfl⟩ := separated_shift_injective
+      (square_double_below_linear (by omega) hs ht)
+      (square_double_below_linear (by omega) hu hv) (linear_separated hs hu)
+      (by omega) (by omega) hsum
+    rfl
+
+theorem unbounded_multiplicity (K B : ℕ) :
+    ∃ n > B, ∃ W : Finset Triple, K < W.card ∧
+      ∀ w ∈ W, Witness n w ∧ B < w.2.1 ∧ B < w.2.2 := by
+  obtain ⟨n,hn,W,hW,h,_⟩ := unbounded_multiplicity_distinct_primes K B
+  exact ⟨n,hn,W,hW,h⟩
 
 end A154258.Multiplicity
+
+#print axioms A154258.Multiplicity.unbounded_multiplicity_distinct_primes
 
 #print axioms A154258.Multiplicity.unbounded_multiplicity

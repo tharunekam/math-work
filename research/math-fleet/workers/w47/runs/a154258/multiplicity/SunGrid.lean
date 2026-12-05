@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.Data.Nat.Fib.Basic
-public import Mathlib.Data.Nat.Prime.Basic
-public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Range
 
 public section
 namespace A154258.Multiplicity
@@ -34,7 +34,7 @@ theorem fib_le_two_pow (i : ℕ) : Nat.fib i ≤ 2^i := by
 /-- Every member of the finite family is an exact witness of the Sun equation
 at its own sum. Its ordinary Fibonacci index has fixed odd-value parity. -/
 def linearIndices (N : ℕ) : Finset ℕ :=
-  (Finset.range N).image fun i => 3*(N+i)+1
+  (Finset.range N).image fun i => 3*(2*N+i)+1
 
 def squareIndices (N : ℕ) : Finset ℕ :=
   (Finset.range N).image fun j => N+j+2
@@ -54,7 +54,7 @@ theorem square_card (N : ℕ) : (squareIndices N).card = N := by
     omega
 
 theorem linear_bounds {s N : ℕ} (hs : s ∈ linearIndices N) :
-    3*N < s ∧ s ≤ 6*N+2 ∧ Odd (Nat.fib s) := by
+    6*N < s ∧ s ≤ 9*N+2 ∧ Odd (Nat.fib s) := by
   obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hs
   have hi' := Finset.mem_range.mp hi
   exact ⟨by omega,by omega,fib_odd_three_mul_add_one _⟩
@@ -63,6 +63,20 @@ theorem square_bounds {t N : ℕ} (ht : t ∈ squareIndices N) :
     N < t ∧ 2*t ≤ 6*N+2 := by
   obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp ht
   have hj' := Finset.mem_range.mp hj
+  omega
+
+theorem square_double_below_linear {N s t : ℕ} (hN : 2 ≤ N)
+    (hs : s ∈ linearIndices N) (ht : t ∈ squareIndices N) : 2*t+1 ≤ s := by
+  obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hs
+  obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp ht
+  have hi' := Finset.mem_range.mp hi
+  have hj' := Finset.mem_range.mp hj
+  omega
+
+theorem linear_separated {N s u : ℕ} (hs : s ∈ linearIndices N) (hu : u ∈ linearIndices N) :
+    s=u ∨ s+2≤u ∨ u+2≤s := by
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hs
+  obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hu
   omega
 
 end A154258.Multiplicity

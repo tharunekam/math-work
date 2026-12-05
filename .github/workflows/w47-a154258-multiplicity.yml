@@ -31,7 +31,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake env lean --version
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
-          lake exe cache get Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Fib.Basic Mathlib.Combinatorics.Pigeonhole Mathlib.Tactic Mathlib.Data.Finset.Prod
+          lake exe cache get Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Fib.Basic Mathlib.Combinatorics.Pigeonhole Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Data.Finset.Prod
       - name: Check each lemma file and its axiom report
         working-directory: formal
         run: |

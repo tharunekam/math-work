@@ -1,7 +1,10 @@
 module
 
-public import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Tactic
+public import Mathlib.NumberTheory.PrimeCounting
+import Mathlib.NumberTheory.Chebyshev
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
 
 public section
 
