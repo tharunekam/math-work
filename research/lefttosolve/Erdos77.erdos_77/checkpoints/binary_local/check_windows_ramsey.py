@@ -45,7 +45,7 @@ def main(args):
     out=root/"results"; stage=root/"stage"; out.mkdir(exist_ok=True); stage.mkdir(exist_ok=True)
     if head(ev)!=os.environ["GITHUB_SHA"] or head(old)!=args.prerequisite or head(formal)!=FORMAL:
         raise ValueError("repository head drift")
-    if args.suite in ("cell","first-moment","width") and head(pub)!=PUBLISHED:
+    if args.suite in ("ball","cell","first-moment","width") and head(pub)!=PUBLISHED:
         raise ValueError("published first-moment revision drift")
     manifest=require_hash(blob(formal,"lake-manifest.json"),"c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9")
     (out/"lake-manifest.json").write_bytes(manifest)

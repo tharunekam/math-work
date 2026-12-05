@@ -8,11 +8,15 @@ import re
 import subprocess
 
 MODULES = {
+    "Support": 4,
+    "ErdosFirstMomentExternal": 0,
+    "ErdosCellFirstMoment": 3,
     "RamseyRowBallArithmetic": 3,
     "RamseyRowBallCounting": 2,
     "RamseyRowBallNative": 1,
     "RamseyRowBallAmbient": 1,
-    "RamseyRowBallPacking": 4
+    "RamseyRowBallPacking": 4,
+    "RamseyRowBallCritical": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
