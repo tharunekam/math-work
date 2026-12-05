@@ -45,9 +45,10 @@ end Green17Bridge.Historical.Part{group:02d}
 """
 
 
-def assemble(count):
-    imports = "\n".join(f"import HistoricalPart{i:02d}" for i in range(count))
-    parts = [f"Part{i:02d}" for i in range(count)]
+def assemble(count, module_stem="HistoricalPart", group_stem="Part", guard_count=432,
+             assembly_namespace="Green17Bridge.Historical"):
+    imports = "\n".join(f"import {module_stem}{i:02d}" for i in range(count))
+    parts = [f"{group_stem}{i:02d}" for i in range(count)]
     expression = parts[-1] + ".guards"
     for part in reversed(parts[:-1]):
         expression = f"{part}.guards ++ ({expression})"
@@ -56,7 +57,7 @@ def assemble(count):
     return f"""{imports}
 import HistoricalCover
 
-namespace Green17Bridge.Historical
+namespace {assembly_namespace}
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -64,7 +65,7 @@ set_option maxHeartbeats 0
 def certifiedGuards : List (List (Literal Nat)) :=
   {expression}
 
-theorem certified_count : certifiedGuards.length = 432 := by decide +kernel
+theorem certified_count : certifiedGuards.length = {guard_count} := by decide +kernel
 
 theorem certified_excludes (cube : List (Literal Nat)) (h : cube ∈ certifiedGuards) :
     ExcludesCube counterexampleCNF cube := by
@@ -84,11 +85,11 @@ theorem unsat_of_remaining
   · exact certified_excludes cube h f hs hm
   · exact remaining cube htree h f hs hm
 
-end Green17Bridge.Historical
+end {assembly_namespace}
 
-#print axioms Green17Bridge.Historical.certified_count
-#print axioms Green17Bridge.Historical.certified_excludes
-#print axioms Green17Bridge.Historical.unsat_of_remaining
+#print axioms {assembly_namespace}.certified_count
+#print axioms {assembly_namespace}.certified_excludes
+#print axioms {assembly_namespace}.unsat_of_remaining
 """
 
 

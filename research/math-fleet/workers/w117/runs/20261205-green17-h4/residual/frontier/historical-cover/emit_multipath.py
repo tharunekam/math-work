@@ -14,6 +14,7 @@ sys.path[:0] = [str(root), str(root / "sparse")]
 from emit_sparse_case import lean_list, literal, make_rows
 from residual_rup import read_inputs, replay
 from verify import read_source
+from emit_kernels import assemble
 
 
 def certificates():
@@ -93,6 +94,8 @@ end Green17Bridge.Historical.Multi{n:02d}
 
 #print axioms Green17Bridge.Historical.Multi{n:02d}.excludes
 """)
+    summary = assemble(34, "HistoricalMulti", "Multi", 170, "Green17Bridge.Historical.MultipathResults")
+    (out/"HistoricalMultipath.lean").write_text(summary)
     return len(data)
 
 

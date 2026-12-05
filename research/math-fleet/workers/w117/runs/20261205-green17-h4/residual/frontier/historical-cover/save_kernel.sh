@@ -12,7 +12,7 @@ for attempt in {1..15}; do
   count=0
   for path in "$out"/*.lean "$out"/*.receipt; do
     file=${path##*/}
-    case "$file" in HistoricalPart[0-9][0-9].lean|HistoricalPart[0-9][0-9].receipt|HistoricalRemaining.lean|HistoricalRemaining.receipt) ;; *) exit 2 ;; esac
+    case "$file" in HistoricalPart[0-9][0-9].lean|HistoricalPart[0-9][0-9].receipt|HistoricalRemaining.lean|HistoricalRemaining.receipt|HistoricalMulti[0-9][0-9].lean|HistoricalMulti[0-9][0-9].receipt|HistoricalMultipath.lean|HistoricalMultipath.receipt) ;; *) exit 2 ;; esac
     target="$dest/$file"
     blob=$(git hash-object -w -- "$path")
     if old=$(git rev-parse --verify "$parent:$target" 2>/dev/null); then

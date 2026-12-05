@@ -1,0 +1,84 @@
+name: Check 170 historical Green17 multipath terminal refutations in ordinary Lean
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-historical-multipath.yml']
+permissions:
+  contents: write
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Verify raw inputs and produce ordinary Lean modules
+        run: |
+          set -euo pipefail
+          evidence="$PWD/evidence"
+          src="$evidence/$MATH_DIR/frontier/historical-cover"
+          python3 "$src/verify.py"
+          python3 "$src/emit_multipath.py" formal
+          cp "$src/"{HistoricalMultiCore,HistoricalCover}.lean formal/
+          cp "$evidence/$MATH_DIR/"{KernelBridge,ResidualCases}.lean formal/
+          cp "$evidence/$MATH_DIR/coverage/CaseTree.lean" "$evidence/$MATH_DIR/sparse/SparseCore.lean" formal/
+          cd formal
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD:$LEAN_PATH"; for m in KernelBridge ResidualCases CaseTree SparseCore HistoricalMultiCore HistoricalCover; do lean -DwarningAsError=true -o "$m.olean" "$m.lean"; done'
+      - name: Check and checkpoint each independent group and the combined reduction
+        run: |
+          set -euo pipefail
+          evidence="$PWD/evidence"
+          math="$evidence/$MATH_DIR"
+          out="$RUNNER_TEMP/historical-verified"
+          mkdir -p "$out"
+          cd formal
+          for src in HistoricalMulti[0-9][0-9].lean HistoricalMultipath.lean; do
+            module=${src%.lean}
+            report="$RUNNER_TEMP/$module.working"
+            echo "worker=$GITHUB_SHA dependency=9097e2f90e66d2f6244209cb1c07f7120d17ec53 run=$GITHUB_RUN_ID" > "$report"
+            lean --version >> "$report"
+            echo "lake env bash -c 'export LEAN_PATH=\$PWD:\$LEAN_PATH; lean -DwarningAsError=true -o $module.olean $module.lean'" >> "$report"
+            lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$module" 2>&1 | tee -a "$report"
+            if [[ "$module" == HistoricalMultipath ]]; then
+              python3 "$math/sparse/check_axioms.py" "$report" 'unsat_of_remaining'
+            else
+              python3 "$math/sparse/check_axioms.py" "$report" 'excludes'
+            fi
+            sha256sum "$src" "$module.olean" >> "$report"
+            echo 'exit_status=0' >> "$report"
+            cp "$src" "$out"
+            mv "$report" "$out/$module.receipt"
+            (cd "$evidence" && bash "$math/frontier/historical-cover/save_kernel.sh" "$out")
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-170-multipath-kernel
+          path: |
+            ${{ runner.temp }}/historical-verified/
+            formal/Historical*.olean
+          retention-days: 30
