@@ -158,7 +158,7 @@ theorem terminal_exact (m : ℕ) :
     have inj := card_le_card_of_injOn (s:=(univ : Finset (Index m × Bool))) (t:=E) f
       (fun p _ => image_mem p) finj.injOn
     simpa [Index,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using inj
-  have sq : d^2=((3:ℤ)^m : ℝ) := by
+  have sq : d^2=(((3:ℤ)^m : ℤ) : ℝ) := by
     dsimp [d]
     rw [Real.sq_sqrt (by positivity)]
     norm_cast
