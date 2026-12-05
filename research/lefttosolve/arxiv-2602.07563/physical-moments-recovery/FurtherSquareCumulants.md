@@ -5,7 +5,7 @@ $$
  \frac{(p-1)!}{k^{p-1}}\ \le\ \kappa_p(C_{k,k,k})\ \le\
  \frac{2(p-1)!}{k^{p-1}}.
 $$
-This proves the two numerical bounds directly following Wästlund’s Conjecture 10 for these individual squares, simultaneously over infinitely many orders. The earlier [square Schur checks](../integer-schur-squares-lean-receipt.json) and [all-rank physical recurrence](../h1-preflight/REPRODUCE_H1.md) establish the method and transform identification. The present replay adds a disk strictly larger than one, exact finite power-sum inequalities, and a proved infinite-order tail. Its arithmetic uses Python integers and rational numbers.
+This proves the two numerical bounds directly following Wästlund’s Conjecture 10 for these individual squares, simultaneously over infinitely many orders. The earlier [exact origin-disk results on squares of ranks 3 through 20](https://github.com/tharunekam/math-work/blob/a00fe06841c40cc826f974d8b40b4fc6578be442/research/lefttosolve/arxiv-2602.07563/FINITE_SQUARE_ORIGIN.md) already isolated each simple nearest positive numerator zero and enclosed it strictly outside the unit disk. The earlier [square Schur checks](../integer-schur-squares-lean-receipt.json) and [all-rank physical recurrence](../h1-preflight/REPRODUCE_H1.md) establish the method and transform identification. The present replay uses checked larger-than-unit disks to establish additional finite power-sum inequalities and a proved infinite-order tail. Its arithmetic uses Python integers and rational numbers.
 
 ## Recurrence and power sums
 
