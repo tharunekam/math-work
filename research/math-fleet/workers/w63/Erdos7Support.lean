@@ -155,3 +155,47 @@ theorem avoidCoprimeTowers (s : Finset ℕ) (height : ℕ → ℕ) (a : ℕ → 
 #print axioms avoidCoprimeTowers
 
 end Erdos7Research
+
+namespace Erdos7Research
+
+/-- A strict covering system of the integers cannot consist entirely of
+positive powers of primes. The residues are those of the upstream structure. -/
+theorem not_all_prime_power_moduli (C : StrictCoveringSystem ℤ) :
+    ¬ ∀ i, ∃ p : ℕ, p.Prime ∧ ∃ k : ℕ,
+      C.moduli i = Ideal.span {((p ^ (k + 1) : ℕ) : ℤ)} := by
+  classical
+  intro hall
+  letI : Fintype C.ι := C.fintypeIndex
+  choose base hprime exp heq using hall
+  let primes : Finset ℕ := Finset.univ.image base
+  let height : ℕ := Finset.univ.sup (fun i => exp i + 1)
+  have hbase (i : C.ι) : base i ∈ primes := Finset.mem_image_of_mem _ (Finset.mem_univ i)
+  have hpr (p : ℕ) (hp : p ∈ primes) : p.Prime := by
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hp
+    exact hprime i
+  have hc : (primes : Set ℕ).Pairwise Nat.Coprime := by
+    intro p hp q hq hne
+    exact (Nat.coprime_primes (hpr p hp) (hpr q hq)).mpr hne
+  let modulus (p k : ℕ) : Ideal ℤ := Ideal.span {((p ^ (k + 1) : ℕ) : ℤ)}
+  let residue (p k : ℕ) : ℤ :=
+    if h : ∃ i, C.moduli i = modulus p k then C.residue h.choose else 0
+  obtain ⟨x, hx⟩ := avoidCoprimeTowers primes (fun _ => height) residue
+    (fun p hp => (hpr p hp).two_le) hc
+  obtain ⟨i, hi⟩ := covered C.toCoveringSystem x
+  have hslot : ∃ j, C.moduli j = modulus (base i) (exp i) := ⟨i, heq i⟩
+  have hsame : hslot.choose = i := C.injective_moduli (hslot.choose_spec.trans (heq i).symm)
+  have hres : residue (base i) (exp i) = C.residue i := by
+    dsimp only [residue]
+    rw [dif_pos hslot, hsame]
+  have hheight : exp i < height :=
+    lt_of_lt_of_le (Nat.lt_succ_self _) (Finset.le_sup (f := fun j => exp j + 1) (Finset.mem_univ i))
+  apply hx (base i) (hbase i) (exp i) hheight
+  rw [hres, Int.modEq_iff_dvd]
+  have hneg : C.residue i - x ∈ C.moduli i := by
+    simpa only [neg_sub] using (C.moduli i).neg_mem hi
+  rw [heq i] at hneg
+  exact Ideal.mem_span_singleton.mp hneg
+
+#print axioms not_all_prime_power_moduli
+
+end Erdos7Research
