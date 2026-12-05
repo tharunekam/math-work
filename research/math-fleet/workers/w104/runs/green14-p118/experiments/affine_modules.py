@@ -54,7 +54,7 @@ def emit(trace,case,out,size):
     for start in range(0,len(data),size):
         label=name+"B"+str(len(modules)-1)
         lines=["import "+modules[-1],"namespace "+namespace,"set_option maxRecDepth 3000",
-               "set_option maxHeartbeats 0"]
+               "set_option maxHeartbeats 0", "set_option exponentiation.threshold 1024"]
         for i in range(start,min(len(data),start+size)):
             tag,*v=trace["nodes"][i]
             bits=",".join(hex(n) for n in data[i])

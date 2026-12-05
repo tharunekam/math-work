@@ -1,0 +1,5 @@
+# A complete 35,679-byte affine refutation of original board 1146
+
+The pinned Lean 4.33.1 kernel accepted the complete original residual from all of its actual input pins with only propext, Classical.choice and Quot.sound. The generated proof has 96 leaves, 277 forced red steps and 95 binary branches. Its input is a progression mask at each row step and a position at each binary choice. The theorem needs no list of per-cell red-pair explanations. The exact source and ordinary kernel receipt are provided. Checking used 41.513 seconds of CPU, 419.305 seconds wall time and 219,232 KiB peak on the shared host. Original 1146 was already certified by another method, so the count of distinct proved original residuals stays at eight.
+
+The separate 5,060-lane native test compares independent variable shifts in batches of 1, 2, 3, 7, 16, 31, 64 and 129 colorings to the single-board four-mask formulas. It compares all five bitmap fields after every red insertion, including the two boundary pivots. Further whole original boards require their own kernel receipts.
