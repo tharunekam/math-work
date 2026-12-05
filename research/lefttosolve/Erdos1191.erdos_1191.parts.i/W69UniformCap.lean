@@ -1,5 +1,7 @@
 import W69Equivalence
 
+/-! # Uniform dyadic caps for a possible counterexample -/
+
 namespace W69UniformCap
 
 /-- A counterexample can be sought with one integer coefficient and a cap at
