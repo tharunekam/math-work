@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -55,6 +56,81 @@ def aggregate(output, imports, ranges):
     compile_files(shutil.which('lean'),output,imports,output,{file.name:hashlib.sha256(file.read_bytes()).hexdigest()},[file.stem])
 
 
+def archive_dependencies(work, checked, bound, support, numeric, batches, release):
+    """Make one importable object bundle and audit it in a clean LEAN_PATH."""
+    objects=checked/'imports'
+    objects.mkdir()
+    written={}
+    pattern=re.compile(r'([A-Z][A-Za-z0-9]*)\.olean(?:\.(?:private|server))?')
+    for directory in [support,numeric,bound,checked]:
+        for file in directory.iterdir():
+            if not file.is_file() or not pattern.fullmatch(file.name):
+                continue
+            b=file.read_bytes()
+            digest=hashlib.sha256(b).hexdigest()
+            if file.name in written:
+                if written[file.name]['sha256']!=digest:
+                    raise ValueError('incompatible transitive object '+file.name)
+                continue
+            (objects/file.name).write_bytes(b)
+            written[file.name]={'sha256':digest,'bytes':len(b)}
+    if 'RetainedSixClassification.olean' not in written:
+        raise ValueError('the final theorem module is not present')
+    run=os.environ['GITHUB_RUN_ID']
+    entries=json.loads(subprocess.check_output(['gh','api',f'repos/tharunekam/math-work/actions/runs/{run}/artifacts?per_page=100'],text=True))['artifacts']
+    expected={f"w50-retained-bound-{b['first']}" for b in batches}
+    handles={a['name']:a for a in entries if a['name'] in expected and not a['expired']}
+    if set(handles)!=expected:
+        raise ValueError('one or more bound interval artifacts are absent')
+    interval_records=[]
+    for name in sorted(handles):
+        art=handles[name]
+        target=work/'bound-verify.zip'
+        with target.open('wb') as f:
+            subprocess.run(['gh','api',f"repos/tharunekam/math-work/actions/artifacts/{art['id']}/zip"],stdout=f,check=True)
+        with target.open('rb') as f:
+            if hashlib.file_digest(f,'sha256').hexdigest()!=art['digest'].removeprefix('sha256:'):
+                raise ValueError('bound interval archive failed SHA-256 verification')
+        with ZipFile(target) as archive:
+            seen=0
+            for n in archive.namelist():
+                if not pattern.fullmatch(n):
+                    continue
+                if hashlib.sha256(archive.read(n)).hexdigest()!=written[n]['sha256']:
+                    raise ValueError('aggregate differs from original bound interval '+n)
+                seen+=1
+            if not seen:
+                raise ValueError('empty bound interval archive')
+        target.unlink()
+        interval_records.append({'name':name,'id':art['id'],'digest':art['digest'],'bytes':art['size_in_bytes']})
+    smoke=work/'clean-import-smoke'
+    smoke.mkdir()
+    name='RetainedSixImportAudit'
+    source=smoke/(name+'.lean')
+    source.write_text('module\npublic import RetainedSixClassification\npublic section\n'+
+        'namespace Erdos132.Coverage.RetainedSixImportAudit\n'+
+        'theorem check (i : Catalogue.Id) (lo : 5359 ≤ i.val) (hi : i.val ≤ 5469)\n'+
+        '    (six : Catalogue.sites i = 6) (live : ReducedExcluded.excluded i = false)\n'+
+        '    (t : TriangleJoin.Triple) : ProjectionFinish.Classified (ProjectionFinish.ambient (Catalogue.codes i) t) :=\n'+
+        '  RetainedSixClassification.classify i lo hi six live t\n'+
+        'end Erdos132.Coverage.RetainedSixImportAudit\n#print axioms Erdos132.Coverage.RetainedSixImportAudit.check\n')
+    compile_files(shutil.which('lean'),smoke,[objects],smoke,{source.name:hashlib.sha256(source.read_bytes()).hexdigest()},[name])
+    for suffix in ['.lean','.checked.json','.log']:
+        shutil.copy2(smoke/(name+suffix),checked/(name+suffix))
+    record={'github_run':run,'compiler':subprocess.check_output(['lean','--version'],text=True).strip(),
+        'module':'RetainedSixClassification','import_path':'imports','initial_numerical_artifacts':release['numeric'],
+        'geometric_and_terminal_support_artifacts':release['support'],'bound_interval_artifacts':interval_records,
+        'compiled_objects':dict(sorted(written.items())),'clean_import':name+'.checked.json'}
+    (checked/'transitive-objects.json').write_text(json.dumps(record,indent=2)+'\n')
+    (checked/'transitive-sha256sums.txt').write_text(''.join(written[n]['sha256']+'  imports/'+n+'\n' for n in sorted(written)))
+    srcs=checked/'interval-source'
+    srcs.mkdir()
+    for leaf in bound.iterdir():
+        if leaf.is_file() and (leaf.suffix=='.lean' or leaf.name.endswith('-manifest.json') or leaf.name.endswith('-kernel.log')):
+            shutil.copy2(leaf,srcs/leaf.name)
+    print(len(written),'ordinary compiled Lean files verified in a clean import-only process; exit status 0',flush=True)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode',choices=['chunk','aggregate'])
@@ -86,6 +162,7 @@ def main():
             for a in batches:
                 numerical(a,numeric,temp,False)
             aggregate(output,[opt.bound_input.resolve(),numeric,support],ranges)
+            archive_dependencies(work,output,opt.bound_input.resolve(),support,numeric,batches,data)
             return
         a=next(x for x in batches if x['first']==opt.first)
         first,last=a['first'],a['last']
