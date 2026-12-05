@@ -114,11 +114,14 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
         gate={Path(p).stem for p in changed if '/candidate/gate-language/' in p and p.endswith('.lean')}
         recognition={'W51PhaseRecognition','W51SpatialDecode'}
         phase_forks={'W51PhaseForkIntervals','W51PhaseForkSchedule'}
+        refinement={'W51PhaseTower','W51PhaseCongruence'}
+        if gate & refinement:
+            targets.append('W51PhaseCongruence')
         if gate & recognition:
             targets.append('W51SpatialDecode')
         if gate & phase_forks:
             targets.append('W51PhaseForkSchedule')
-        if gate - recognition - phase_forks:
+        if gate - recognition - phase_forks - refinement:
             targets.extend(['W51PhaseGrowth','W51PhysicalComplexity'])
     if not targets:
         targets=['W51DenseResetPhysical','W51DensePeriods','W51PhaseGrowth','W51SevenCatalogue']
