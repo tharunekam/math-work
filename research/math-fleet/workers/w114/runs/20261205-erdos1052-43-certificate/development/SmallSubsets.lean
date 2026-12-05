@@ -39,7 +39,7 @@ theorem smallSubsets_complete (cap : ℕ) (xs : List ℕ)
 
 theorem product_le_candidate_succ (k j : ℕ) (U : Finset ℕ) :
     (∏ f ∈ U, f) ≤ candidate k j U + 1 := by
-  have hm : 1 ≤ 2^k * 3^j := by positivity
+  have hm : 1 ≤ 2^k * 3^j := Nat.succ_le_of_lt (by positivity : 0 < (2 : ℕ)^k * 3^j)
   have h : (∏ f ∈ U, f) ≤ (2^k * 3^j) * (∏ f ∈ U, f) := by
     simpa using Nat.mul_le_mul_right (∏ f ∈ U, f) hm
   unfold candidate
