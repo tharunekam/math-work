@@ -99,7 +99,9 @@ private def checkChargesRec (z H M2 : ℕ) : List ℕ → List ℕ → ℕ → �
     and (checkChargesRec z H M2 xs a p s)
       (let fp := Nat.mul f p
        cond (Nat.blt H (Nat.sub (Nat.mul 2 fp) 1)) true
-         (checkChargesRec z H M2 xs a fp (Nat.add cf s)))
+         (cond (Nat.ble M2 (Nat.mul (Nat.add cf s)
+             (Nat.sub (max z (Nat.sub (Nat.mul 2 fp) 1)) 1))) true
+           (checkChargesRec z H M2 xs a fp (Nat.add cf s))))
   | _, _, _, _ => false
 
 private def checkCongRec (lo hi : ℕ) : List ℕ → ℕ → Bool
@@ -856,11 +858,21 @@ private lemma checkChargesRec_sound {z H M2 : ℕ} :
         omega
       · have hok2 := hok.2
         rw [(nblt_f H (2 * (f * p) - 1)).mpr hprune, cond_false] at hok2
-        have hfp_ge : 1 ≤ f * p := by nlinarith
-        have hP1' : 1 < (f * p) * ∏ g ∈ U.erase f, g := hPeq ▸ hP1
-        have hres := checkChargesRec_sound hn.2 hlen' hgt_xs hfp_ge hok2 hsub hP1' j
-        simp only [← hPeq, ← hSeq] at hres
-        exact hres hqz hqH hqp
+        by_cases hpaid : M2 ≤ (cf+s) * (max z (2*(f*p)-1)-1)
+        · have hp_le : f*p ≤ P := by rw [hPeq]; exact Nat.le_mul_of_pos_right _ hprod_ge
+          have hpow : 2*P ≤ 2^j*(2*P) := Nat.le_mul_of_pos_left _ Nat.one_le_two_pow
+          have hqlo : max z (2*(f*p)-1) ≤ q := by
+            apply max_le hqz
+            dsimp only [q]
+            omega
+          have hcost : cf+s ≤ S := by rw [hSeq]; omega
+          exact hpaid.trans (Nat.mul_le_mul hcost (Nat.sub_le_sub_right hqlo 1))
+        · rw [(nble_f M2 ((cf+s)*(max z (2*(f*p)-1)-1))).mpr hpaid, cond_false] at hok2
+          have hfp_ge : 1 ≤ f * p := by nlinarith
+          have hP1' : 1 < (f * p) * ∏ g ∈ U.erase f, g := hPeq ▸ hP1
+          have hres := checkChargesRec_sound hn.2 hlen' hgt_xs hfp_ge hok2 hsub hP1' j
+          simp only [← hPeq, ← hSeq] at hres
+          exact hres hqz hqH hqp
     · have he : U.erase f = U := Finset.erase_eq_of_notMem hf
       rw [he] at hsub hsum_congr
       intro P S hP1 j q hqz hqH hqp
