@@ -33,6 +33,9 @@ def pack(packet, output):
         # Retain the unrestricted 5–8 proof. Only replace decision-enabled
         # numeric simplification as in the accepted seven-site proof.
         source = specialize("Range" + name, source)
+        # Mathlib also declares the token ≤s for a spanning subgraph. Separate
+        # it from the following identifier when all 77 modules share imports.
+        source = source.replace("≤sqDist", "≤ sqDist")
         if name == "FiveCycle":
             # FiveColors and FiveCycle each define 32 module-private case splits
             # in Erdos132.FiveColors. Give the latter its own names when inlined.

@@ -9143,8 +9143,8 @@ private theorem lens_bounds (a b p : Plane) (ab : a≠b) (ap : a≠p) (bp : b≠
 
 private theorem opposite_sides (a b c d : Plane) (ab : a≠b)
     (ac : a≠c) (bc : b≠c) (ad : a≠d) (bd : b≠d) (eq : sqDist c d=sqDist a b)
-    (acD : sqDist a c≤sqDist a b) (bcD : sqDist b c≤sqDist a b)
-    (adD : sqDist a d≤sqDist a b) (bdD : sqDist b d≤sqDist a b) :
+    (acD : sqDist a c≤ sqDist a b) (bcD : sqDist b c≤ sqDist a b)
+    (adD : sqDist a d≤ sqDist a b) (bdD : sqDist b d≤ sqDist a b) :
     Y a b c * Y a b d < 0 := by
   by_contra! pos
   obtain ⟨cx,cX,cl,ch⟩ := lens_bounds a b c ab ac bc acD bcD

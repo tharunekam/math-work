@@ -87,9 +87,11 @@ jobs:
           lean --version | tee ../results/toolchain.txt
           lake exe cache get
       - name: Run the official type and axiom checker
+        id: canonical
         working-directory: checker
         shell: bash
         run: |
+          set +e
           set -uo pipefail
           export OMA_FC="$GITHUB_WORKSPACE/formal"
           echo "OMA_FC=$OMA_FC bash tools/check.sh $PROOF $GITHUB_WORKSPACE/results/verdict.json" | tee ../results/command.txt
@@ -98,6 +100,24 @@ jobs:
           echo "Checker exit ${status[0]}" | tee ../results/status.txt
           cat ../results/verdict.json || exit 1
           (( status[0] == 0 && status[1] == 0 ))
+      - name: Keep complete Lean diagnostics for a rejected file
+        if: failure() && steps.canonical.outcome == 'failure'
+        working-directory: formal
+        shell: bash
+        run: |
+          set +e
+          lake env lean --json "$GITHUB_WORKSPACE/checker/$PROOF" > ../results/diagnostics.jsonl 2> ../results/diagnostics.stderr
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          for line in Path("../results/diagnostics.jsonl").read_text().splitlines():
+              try:
+                  item = json.loads(line)
+              except ValueError:
+                  continue
+              if item.get("severity") == "error":
+                  print(item.get("pos"), item.get("data"))
+          PY
       - name: Save the single proof and checker evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
