@@ -11,10 +11,11 @@ current, previous, formal, out = map(lambda p: Path(p).resolve(), sys.argv[1:])
 out.mkdir(exist_ok=True)
 source = out / "sources"
 source.mkdir()
-roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "W61EventualCodegrees", "Classification"]
+roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "W61EventualCodegrees", "W61ChromaticWitness", "Classification"]
 audits = {
     "W61OmegaBlockSelection": ["W61OmegaBlockSelection.cofinal_selection", "W61OmegaBlockSelection.independent_copy", "W61OmegaBlockSelection.copy_of_bounded_sections"],
     "W61EventualCodegrees": ["W61EventualCodegrees.split_omega", "W61EventualCodegrees.simultaneous"],
+    "W61ChromaticWitness": ["W61ChromaticWitness.notColorable", "W61ChromaticWitness.finite_witness"],
     "Classification": ["Erdos592Research.assemble"],
     "W19CommonBlockHits": ["W19CommonBlockHits." + n for n in ("mem_hit", "hit_full", "localized", "distinct_witnesses")],
     "W61DiagonalBlockHits": ["W61DiagonalBlockHits." + n for n in ("mem_prune", "bounded_on_full_copy", "eventually_hits_blocks")],
@@ -24,7 +25,7 @@ external = set()
 def visit(module):
     if module in ordered:
         return
-    paths = [current / (module + ".lean")]
+    paths = [current / (module + ".lean"), current / "candidates" / (module + ".lean")]
     if module.startswith("W19"):
         folders = ["drafts"] if module == "W19CommonTwoHop" else ["lean", "finite-model"]
         paths.extend(previous / folder / (module + ".lean") for folder in folders)

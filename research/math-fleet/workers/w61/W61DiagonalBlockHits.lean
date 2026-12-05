@@ -71,7 +71,7 @@ theorem eventually_hits_blocks [Countable V] [Nonempty V] {γ : Ordinal.{u}}
         (∀ i, ∃ z : V, ∀ y ∈ W, z < y → ∃ x ∈ B i, G.Adj x y) ∧
         (∀ v : V, ∃ z : V, ∀ y ∈ W, z < y → ¬ G.Adj v y) := by
   classical
-  letI : NoMaxOrder V := isSuccPrelimit_type_lt_iff.mp (hV ▸
+  let : NoMaxOrder V := isSuccPrelimit_type_lt_iff.mp (hV ▸
     (isSuccLimit_opow_left isSuccLimit_omega0 (opow_ne_zero _ omega0_ne_zero)).isSuccPrelimit)
   obtain ⟨R,sub,rank,θ,hθ,stop⟩ := localize hV G S full no
   refine ⟨R,sub,rank,θ,hθ,?_⟩

@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«592»
 
+/-! Assembly of the two directions of the ordinal Ramsey classification. -/
+
 open Cardinal Ordinal
 
 namespace Erdos592Research
