@@ -1,0 +1,61 @@
+name: W241 six-point classification in Lean
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-sixpoint.yml'
+      - 'research/math-fleet/workers/w241/sixpoint/Classification.lean'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/sixpoint
+            research/lefttosolve/oeis-a271648/checker
+      - name: Check the classification in the pinned core Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          source=research/math-fleet/workers/w241/sixpoint/Classification.lean
+          sha256sum "$source" >result/source.sha256
+          git rev-parse HEAD >result/worker-commit.txt
+          expected=819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee result/lean-version.txt
+          grep -F "$expected" result/lean-version.txt
+          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean $source" >result/command.txt
+          rc=0
+          elan run leanprover/lean4:v4.33.1 lean "$source" >result/lean.log 2>&1 || rc=$?
+          cat result/lean.log
+          printf '%s\n' "$rc" >result/lean.exit
+          test "$rc" = 0
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import re
+          log=Path("result/lean.log").read_text()
+          name="'W241SixPoints.counts'"
+          if name not in log:
+              raise ValueError("no axiom audit for the actual declaration")
+          if name+" does not depend on any axioms" not in log:
+              result=re.search(re.escape(name)+r" depends on axioms: \[([^\]]*)\]",log)
+              if result is None or set(map(str.strip,result.group(1).split(",")))-{"propext","Classical.choice","Quot.sound"}:
+                  raise ValueError("unexpected axiom report: "+log)
+          PYTHON
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-six-point-classification-${{ github.sha }}
+          path: result/
+          retention-days: 30
