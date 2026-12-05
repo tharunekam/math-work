@@ -28,96 +28,105 @@ ordinary uncompactified normalization. If it has no such atom, (1)
 requires unbounded finite support and gives an infinite exponential moment
 for every positive exponential rate.
 
-## A simultaneous estimate for quantiles across profiles
+## A full logarithmic integral for individual profiles
 
-For \(j\ge1\), define
+In fact, writing \(\ell_\nu(t)=\log^+(c_0/X(t))\), one has
 \[
- \eta_j=\sup_{t\ge1}\frac{\Pi(G=1,\ X(t)<c_0 2^{-j})}{t}.
+ \mathbb E_\Pi\!\left[{\bf1}_{\{G=1\}}\int_1^\infty
+       \ell_\nu(t)\frac{dt}{t^2}\right]\le 129\log 2. \tag{2}
 \]
-The sequence is nonincreasing and satisfies
+The integrand is taken as zero for \(G=0\). Thus the full integral,
+with no correction in its denominator, is finite for almost every
+individual good profile. The proof also gives a uniform finite-interval
+version below. Equation (2) strengthens the corresponding conclusion for
+one averaged measure in [RankAveragedGapTails.md](RankAveragedGapTails.md).
+
+For \(j\ge1\) and any finite nonempty grid \(T\subset[1,\infty)\) define
 \[
- \sum_{j\ge1}\eta_j\le128. \tag{2}
+ Y_{j,T}(G,\nu)=
+  \max_{t\in T}\frac1t{\bf1}_{\{G=1,\ X(t)<c_02^{-j}\}}.
 \]
-To see this, take finitely many indices \(j\) and independently select
-thresholds \(t_j\ge1\). Apply the finite cell inequality from
-[ExponentialGapMoments.md](ExponentialGapMoments.md) at \(H=2^{3s}\)
-and block \(m_j=2^{s+3+j}\). For all sufficiently large \(s\), every
-chosen index and threshold meets its admissibility conditions. If the
-block is good and \(\mu_{s+3+j}([t_j,\infty])<c_02^{-j}\), its length
-above \(t_jm_j^2\) is at most \(m_j^2H^{1/3}/A\). Thus
+For each fixed \(j,T\), this bounded function is lower semicontinuous:
+mass of a closed tail is upper semicontinuous, the good flag is discrete,
+and a finite maximum preserves lower semicontinuity.
+
+Take a finite collection of indices \(j\). In the finite inequality of
+[ExponentialGapMoments.md](ExponentialGapMoments.md), use \(H=2^{3s}\)
+and \(m_j=2^{s+3+j}\). For sufficiently large \(s\), every index in the
+collection and every threshold in \(T\) meets the admissibility conditions.
+If the block is good and \(\mu_{s+3+j}([t,\infty])<c_02^{-j}\), its
+length above \(t m_j^2\) is at most \(m_j^2H^{1/3}/A\).
+For each starting point \(s\) and each \(j\), choose a threshold attaining
+the finite maximum **for that particular observed block**. The finite
+signed-cell estimate applies to all those choices simultaneously:
 \[
- \sum_j\frac1{t_j}
- {\bf1}_{\{G_{s+3+j}=1,\ \mu_{s+3+j}([t_j,\infty])<c_02^{-j}\}}
- \le128 .
+ \sum_j Y_{j,T}(G_{s+3+j},\mu_{s+3+j})\le128. \tag{3}
 \]
-Average in \(s\) over the intervals producing \(\Pi\). For fixed \(j\),
-translation by \(3+j\) changes the mean by at most \(2(3+j)/|I|\).
-The event in the indicator is open in the profile space: mass of a
-closed tail is upper semicontinuous, and the good flag is discrete.
-Portmanteau gives a limiting lower probability at least its probability
-under \(\Pi\). Taking the finite independent suprema yields (2).
-The lower frequency of good blocks follows because every \(Q\) consecutive
-blocks contain one good block.
+This order of choices places the maximum *inside* the eventual expectation.
 
-For any integer \(B\ge1\), Cauchy condensation of (2) gives
+Average in \(s\) over the intervals producing \(\Pi\). Translation by
+\(3+j\) changes the mean of a bounded observable by at most
+\(2(3+j)/|I|\). Portmanteau for the bounded lower semicontinuous
+observables gives
+\(\sum_j\mathbb E_\Pi Y_{j,T}\le128\).
+Choosing nested finite grids exhausting the rationals \(t\ge1\)
+and letting the index set increase gives by monotone convergence
 \[
- \sum_{k\ge0}\Pi\!\left(G=1,\ 
-       X(B2^k)<c_0\,2^{-2^k}\right)
- \le B\sum_{k\ge0}2^k\eta_{2^k}<\infty.
+ \sum_{j\ge1}\mathbb E_\Pi\!\left[
+  {\bf1}_{\{G=1\}}\sup_{\substack{t\ge1\ {\rm rational}\\ X(t)<c_02^{-j}}}
+                  \frac1t\right]\le128 , \tag{4}
 \]
-Borel–Cantelli requires no independence. Almost surely on \(G=1\), for
-every integer \(B\), the lower tail bound holds at \(B2^k\) for every
-sufficiently large \(k\). Interpolation by monotonicity gives
-\(\limsup_{t\to\infty}t^{-1}\log^+(c_0/X(t))\le2\log(2)/B\).
-Let \(B\) tend to infinity to obtain (1).
+where the empty supremum is zero. For each fixed profile the strict
+sublevel set in \(t\) is a ray up to its endpoint. Consequently its
+\(dt/t^2\)-integral equals the displayed rational supremum. With
+\(N_\nu(t)=\#\{j\ge1:X(t)<c_02^{-j}\}\), Tonelli gives
+\(\mathbb E[{\bf1}_{\{G=1\}}\int_1^\infty N_\nu(t)\,dt/t^2]\le128\).
+The eligible indices are an initial segment, and
+\(\ell_\nu(t)\le(N_\nu(t)+1)\log2\). This proves (2).
+Every \(Q\) consecutive blocks contain a good one, which proves the
+stated positive lower probability of \(G=1\).
 
-## An integrable constraint on the law of individual profiles
-
-Put \(\ell(t)=\log^+(c_0/X(t))\). There is an absolute constant \(C\)
-such that
+Since \(\ell_\nu\) is nondecreasing, finiteness of its integral implies
+that it is finite at all \(t\) and
 \[
- \mathbb E_\Pi\!\left[
- {\bf1}_{\{G=1\}}\int_1^\infty
-  \frac{\ell(t)}{\log(2+\ell(t))}\frac{dt}{t^2}\right]\le C. \tag{3}
+ \frac{\ell_\nu(t)}t\le\int_t^\infty\ell_\nu(s)\frac{ds}{s^2}\longrightarrow0.
 \]
-The random integrand is defined to be zero on the event \(G=0\).
-In fact for a fixed \(j\), integration of
-\(\Pi(G=1,\ X(t)<c_02^{-j})\le\min(1,t\eta_j)\) over \(dt/t^2\)
-gives at most \(\eta_j(1+\log(1/\eta_j))\), interpreted as zero at
-\(\eta_j=0\). Dividing by \(\log(j+1)\) makes this summable. When
-\(\eta_j\ge(j+1)^{-2}\) it is bounded by a constant times \(\eta_j\).
-When \(\eta_j<(j+1)^{-2}\), monotonicity of
-\(u(1+\log(1/u))\) on \((0,1]\) instead gives a constant times
-\((j+1)^{-2}\).
+This proves (1). For each fixed law, also
+\(\mathbb E[{\bf1}_{\{G=1\}}\ell_\nu(t)]/t\to0\), by (2) and dominated
+convergence on the integral tails. Thus even the geometric mean across
+good profiles of \(\min(1,X(t)/c_0)\) decays only subexponentially.
 
-Write \(N(t)=\#\{j\ge1:X(t)<c_02^{-j}\}\). The eligible indices are
-an initial interval and \(\ell(t)\le(N(t)+1)\log2\). The sum
-\(\sum_{j\le N(t)}1/\log(j+1)\) bounds \(N(t)/\log(N(t)+1)\) from below
-when \(N(t)>0\). Tonelli and the preceding summability prove (3).
-The stronger, undivided logarithmic integral for the single *averaged*
-measure is established in [RankAveragedGapTails.md](RankAveragedGapTails.md).
+For each profile satisfying (2) pointwise, every nonincreasing nonnegative
+envelope \(E(t)\) with
+\(\int_1^\infty\log^+(c_0/E(t))\,dt/t^2=\infty\) must be exceeded at
+arbitrarily large \(t\). If it were an eventual upper bound for \(X\), the
+integral of \(\ell_\nu\) would diverge. This is simultaneous for all such
+envelopes for that profile, including any fixed multiple of
+\(\exp[-t/\log(2+t)]\) and iterated-log variants with divergent integral.
 
-## Failure of fixed tail envelopes for almost every good profile
+## A finite-interval version with no topology or probability
 
-Let \(E(t)\) be any fixed, nonincreasing, nonnegative envelope on
-\([1,\infty)\) such that
+For \(j\le J\) and \(1\le t\le M\) choose \(s\) sufficiently large for
+all these blocks and thresholds to be admissible. Explicitly the rank and
+threshold requirements follow from
+\(s\ge4J+20\) and \(s\ge2J+8+\lceil\log_2 M\rceil\), together with the
+initial lower-size requirement of the finite cell estimate. Let
+\(I=[a,b]\) be an integer interval of rank exponents for which
+\(a-3-J\) already satisfies these lower bounds. Sum (3) over
+\(s\in[a-3-J,b-4]\). For each \(1\le j\le J\), the translated terms
+include all \(r\in I\). Nonnegativity gives
 \[
- \int_1^\infty\log^+(c_0/E(t))\,dt/t^2=\infty.
+ \sum_{r\in I}\sum_{j=1}^J Y_{j,T}(G_r,\mu_r)
+       \le128(|I|+J-1) \tag{5}
 \]
-Then for \(\Pi\)-almost every good profile, \(X(t)>E(t)\) at arbitrarily
-large \(t\). This statement holds simultaneously for every member of any
-prescribed countable family of envelopes, including any fixed multiples
-of \(\exp[-t/\log(2+t)]\) and of its iterated-log variants with divergent
-integral.
-
-Indeed, if \(X(t)\le E(t)\) eventually with positive good-profile
-probability, some fixed integer \(t_0\) and positive probability
-\(\rho\) work for all \(t\ge t_0\). Measurability can be read using the
-countable set of fixed test thresholds in the following argument.
-Let \(T_j=\inf\{t\ge t_0:E(t)<c_02^{-j}\}\), with infinity allowed.
-The layer count of \(\log^+(c_0/E(t))\), integrated over \(dt/t^2\),
-gives \(\sum_j1/T_j=\infty\). For any finite \(T_j\) one can choose a
-deterministic \(t_j<2T_j\) in that strict level set. Then
-\(\eta_j\ge\rho/t_j\); summation contradicts (2). The conclusions apply
-to every weak interval law; special subsequences of good blocks with
-vanishing interval frequency need not represent a typical profile.
+for all finite rational grids \(T\subset[1,M]\). In particular, writing
+\(N_r(t)=\#\{j\ge1:\mu_r([t,\infty])<c_02^{-j}\}\), exhaustion of
+the grids and integration over \(dt/t^2\) give
+\[
+ \sum_{r\in I} G_r\int_1^M\min(J,N_r(t))\frac{dt}{t^2}
+       \le128(|I|+J-1).
+\]
+An endpoint at an irrational \(M\) does not affect the integral. The
+cutoffs here matter because every single finite block has finite support.
+The almost-sure conclusions concern limits of interval laws, and permit
+exceptional subsequences of good blocks with vanishing interval frequency.
