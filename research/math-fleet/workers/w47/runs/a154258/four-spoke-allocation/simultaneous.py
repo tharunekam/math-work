@@ -12,7 +12,7 @@ for base in BASES:
     q={():F(1)}
     for V in subsets(P):
         if not V or len(V)>4:continue
-        q[V]=q[V[1:]]-sum(w[S]*q[tuple(x for x in V if x not in S)] for S in subsets(V) if S and V[0] in S)
+        q[V]=q[V[1:]]-sum(w[S]*q[tuple(x for x in V if x not in S)] for S in subsets(V) if V[0] in S)
         assert q[V]>0
     @lru_cache(None)
     def opt(V):
