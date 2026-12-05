@@ -63,5 +63,9 @@ int main(){
         cout<<order;
         for(auto n:s.counts)cout<<" "<<n;
         cout<<endl;
+        sort(s.best.begin(),s.best.end());
+        cerr<<order;
+        for(int y:s.best)cerr<<" "<<y;
+        cerr<<endl;
     } while(next_permutation(order.begin(),order.end()));
 }
