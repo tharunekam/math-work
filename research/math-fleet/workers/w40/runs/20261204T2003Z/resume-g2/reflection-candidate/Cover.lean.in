@@ -1,0 +1,52 @@
+namespace W40FullCover
+open W40Coloring W40Reflection W40PairData W40FullPairs
+
+@@CUBES@@
+
+def loc (a b : Nat) : Nat :=
+  let lo := min a b
+  let hi := max a b
+  let r := (routes[lo]?).getD 0
+  r%2048+(unpack 9 (r>>>11)).idxOf hi
+
+def matched (n m : Nat) : Bool :=
+  let i := loc n m
+  let e := record i
+  decide (i < 1899) && ((left e == n && right e == m) || (left e == m && right e == n))
+
+def ruled (n m : Nat) : Bool := incompatible (cube n) (cube m) || matched n m
+
+theorem matched_target {n m : Nat} (ok : matched n m = true) (passes : Passed) {h : Coloring}
+    (p : Holds h (cube n)) (q : Holds (mirror h) (cube m)) : Target h := by
+  obtain ⟨lo,sg⟩ := Bool.and_eq_true_iff.mp ok
+  have valid : loc n m < 1899 := of_decide_eq_true lo
+  rcases Bool.or_eq_true_iff.mp sg with dir | rev
+  · obtain ⟨hl,hr⟩ := Bool.and_eq_true_iff.mp dir
+    have l : left (record (loc n m)) = n := eq_of_beq hl
+    have r : right (record (loc n m)) = m := eq_of_beq hr
+    exact pair_target valid passes (l.symm ▸ p) (r.symm ▸ q)
+  · obtain ⟨hl,hr⟩ := Bool.and_eq_true_iff.mp rev
+    have l : left (record (loc n m)) = m := eq_of_beq hl
+    have r : right (record (loc n m)) = n := eq_of_beq hr
+    apply target_mirror h
+    apply pair_target valid passes (l.symm ▸ q)
+    rw [r,mirror_twice]
+    exact p
+
+@@CHECK_COVER@@
+
+theorem cover (passes : Passed) (h : Coloring) : Target h := by
+  have emptyHolds (g : Coloring) : Holds g [] := by intro e he; cases he
+  rcases classify h Target tree [] emptyTree (emptyHolds h) with yes | ⟨p,hp,sp⟩
+  · exact yes
+  rcases classify (mirror h) Target tree [] emptyTree (emptyHolds _) with yes | ⟨q,hq,sq⟩
+  · exact target_mirror h yes
+  rw [paths] at hp hq
+  obtain ⟨n,hn,rfl⟩ := List.mem_map.mp hp
+  obtain ⟨m,hm,rfl⟩ := List.mem_map.mp hq
+  have r := List.all_eq_true.mp (List.all_eq_true.mp all_ruled n hn) m hm
+  rcases Bool.or_eq_true_iff.mp r with bad | good
+  · exact False.elim (exclude sp sq bad)
+  · exact matched_target good passes sp sq
+
+end W40FullCover
