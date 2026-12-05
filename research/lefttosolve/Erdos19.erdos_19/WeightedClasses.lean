@@ -80,4 +80,23 @@ theorem weighted_three_hole_classes {α : Type*} [DecidableEq α]
     _ ≤ _ := Nat.add_le_add (Nat.add_le_add (noOvercount (fun a => P a ∧ Q a))
       (noOvercount (fun a => P a ∧ R a))) (noOvercount (fun a => Q a ∧ R a))
 
+/-- Count three places per nonempty color class. A singleton leaves two
+places empty and a pair leaves one. Disjoint classes count each member once. -/
+theorem nonempty_class_count {α : Type*} [DecidableEq α] (G : Finset (Finset α))
+    (occupied : ∀ g ∈ G, g.Nonempty)
+    (apart : ∀ g ∈ G, ∀ h ∈ G, g ≠ h → Disjoint g h) :
+    3 * G.card ≤ (G.biUnion id).card +
+      2 * (G.filter (fun g => g.card = 1)).card + (G.filter (fun g => g.card = 2)).card := by
+  classical
+  have localCount (g) (hg : g ∈ G) :
+      3 ≤ g.card + (if g.card = 1 then 2 else 0) + (if g.card = 2 then 1 else 0) := by
+    have positive := card_pos.mpr (occupied g hg)
+    split_ifs <;> omega
+  have dis : (G : Set (Finset α)).PairwiseDisjoint id := by
+    intro g hg h hh ne
+    exact apart g hg h hh ne
+  have count := sum_le_sum (s := G) localCount
+  rw [card_biUnion dis]
+  simpa [sum_add_distrib, ← sum_filter, Nat.mul_comm] using count
+
 end Erdos19Packing
