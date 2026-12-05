@@ -71,9 +71,9 @@ def git(cwd,*args,data=None,env=None,check=True):
     if check and q.returncode:raise RuntimeError(f"Git operation {args[0]} failed: "+q.stderr.decode(errors="replace")[-420:])
     return q
 
-def submit(m,src,title,body):
+def submit(m,src,title,body,branch):
     token=os.getenv("W113_PUBLISH_TOKEN") or os.getenv("GH_TOKEN")
-    base=m["upstream"];branch="proofs/erdos128-pentagon-light-"+base[:12]
+    base=m["upstream"]
     status={"status":"READY_FOR_PUBLISH","fork":FORK,"upstream":UPSTREAM,"base":base,"branch":branch}
     if not token:return dict(status,detail="The job has a worker-repository credential only.")
     env=dict(os.environ,GH_TOKEN=token)
@@ -160,16 +160,29 @@ def main():
     need(sha(STAGE/"sources.tar.xz")==m["archive_sha256"] and m["closed_tree"],"proposal packet changed")
     raw=OUT/"upstream-files";load_sources(STAGE/"sources.tar.xz",raw);check_tree(raw,m["files"])
     rows,new=accepted(m,region)
-    title="[batch] Prove the pentagon-light weighted Vega13 case of Erdos128"
-    body=OUT/"PR-body.md";body.write_text(f"This submission closes the pentagon-light weighted Vega13 obligation `{ROOT}` through {len(rows)} official Lean reductions and proofs. Each terminal source uses the original registered signature.\n\nThe unchanged upstream checker accepted every submitted source. A separate Lean compilation proved the closed H1 statement `{TYPE}` using only {', '.join(region['axioms'])}.\n\n[Full integrated and per-file checks](https://github.com/tharunekam/math-work/actions/runs/{RUN})\n")
-    (OUT/"PR-title.txt").write_text(title+"\n")
-    try:status=submit(m,raw,title,body)
-    except (OSError,subprocess.TimeoutExpired,RuntimeError) as e:
-        status={"status":"READY_FOR_PUBLISH","base":m["upstream"],"fork":FORK,"upstream":UPSTREAM,
-                "branch":"proofs/erdos128-pentagon-light-"+m["upstream"][:12],"detail":"Publication interrupted: "+type(e).__name__}
+    from batch_plan import make_plan, write_packets
+    plan=make_plan(m["files"],m["preexisting"],ROOT)
+    write_packets(OUT,plan,ROOT,RUN,m["upstream"],rows)
+    results={}
+    for part in plan:
+        name=part["id"]
+        if part["after"]:
+            results[name]={"status":"WAITING_FOR_PREREQUISITES","requires_batches":part["after"]}
+            continue
+        subset=dict(m,files={t:m["files"][t] for t in part["paths"]},preexisting=[])
+        directory=OUT/"batches"/name
+        try:
+            results[name]=submit(subset,raw,(directory/"PR-title.txt").read_text().strip(),
+                                 directory/"PR-body.md",part["branch"])
+        except (OSError,subprocess.TimeoutExpired,RuntimeError) as e:
+            results[name]={"status":"READY_FOR_PUBLISH","detail":type(e).__name__}
+    status={"status":"ALREADY_UPSTREAM" if not plan else
+                     "MERGED" if all(r["status"] in ("MERGED","ALREADY_UPSTREAM") for r in results.values()) else
+                     "SUBMITTED" if all(r["status"] in ("SUBMITTED","MERGED","ALREADY_UPSTREAM") for r in results.values()) else
+                     "READY_FOR_PUBLISH","fork":FORK,"upstream":UPSTREAM,"base":m["upstream"],"batches":results}
     if status["status"]=="READY_FOR_PUBLISH":
-        write(OUT/"READY_FOR_PUBLISH.json",dict(status,source_root="upstream-files",archive="upstream-files.tar.xz",pr_title=title,pr_body="PR-body.md",
-              raw_receipts="receipt-zips",manifest="verified-manifest.json"))
+        write(OUT/"READY_FOR_PUBLISH.json",dict(status,source_root="upstream-files",archive="upstream-files.tar.xz",
+              batch_plan="batch-plan.json",batch_packets="batches",raw_receipts="receipt-zips",manifest="verified-manifest.json"))
     write(OUT/"publication.json",status);manifest={"status":status["status"],"upstream_base":m["upstream"],"proof_commit":region["proof_commit"],
           "target":ROOT,"full_H1":region,"official_files":m["files"],"source_archive_sha256":m["archive_sha256"],"tested_paths":rows,
           "source_archives":m["physical_archives"],"current_checker_zips":new,"original_checker_zips":m["original_receipt_archives"],
