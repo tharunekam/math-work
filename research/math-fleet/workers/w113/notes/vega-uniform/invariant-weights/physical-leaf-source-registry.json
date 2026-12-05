@@ -1,0 +1,70 @@
+{
+  "source_certificate": "710404593e726eee0c995059596f3c6859a9c010",
+  "geometry": "f5a0e65770abb7142ec034fdc5fe278af4823e3a",
+  "original_physical_definitions": "bb1388b96b9347c6a781649c01f48c4576771a8d",
+  "direct_native_donors": {
+    "transport": "VegaTransport.transfer",
+    "capacity_deficit": "VegaTransport.deficit_le_half_l1",
+    "graph_symmetry": "VegaTube.symmetric_form"
+  },
+  "modules": [
+    {
+      "module": "InvariantLeafInterpolation",
+      "sha256": "3ae2e1786199286a25ed382629508fe417efe7398e0cb7f9967b86e961a61e6d",
+      "git_blob": "827bee5ecaecb6c25620be9c178b73047b22e53c",
+      "imports": [
+        "AnchorRadius",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ]
+    },
+    {
+      "module": "InvariantLeafNormalization",
+      "sha256": "b157dcbe81c0a7a145a4d3bca9d3ad88d8bc1a78b7b7fb02c706d65da757a3f5",
+      "git_blob": "f977c023cecbc7e92b8d6fed15e0fedf2e8e4b71",
+      "imports": [
+        "InvariantSubdivisionKernel",
+        "InvariantLeafInterpolation",
+        "H1Bridge",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "InvariantLeafCoordinates",
+      "sha256": "90117ba24640092b51446b3f366cbb85ae42c65b279372d858a8da831893fa42",
+      "git_blob": "45535f5391210bbc590bc51a591d64b3c6200a3c",
+      "imports": [
+        "InvariantLeafNormalization",
+        "InvariantSubdivisionGeometry",
+        "InvariantTwoPolicies"
+      ]
+    },
+    {
+      "module": "InvariantPolicyTransferLeaves",
+      "sha256": "817cd127f9affb628d483b38416bcceb457da19c764c5d9951ddc9fbac346cee",
+      "git_blob": "8244a7324d5e9107f97010b11036a72f067f3e95",
+      "imports": [
+        "InvariantLeafCoordinates",
+        "TubeInterpolation"
+      ]
+    }
+  ],
+  "policy": {
+    "theorem": "VegaInvariantSubdivision.Leaf.policy_original",
+    "corner_denominator": "2*d",
+    "native_test": "20 * ordered_bilinear + 1 <= 3*d*d",
+    "unordered_margin": "1/(160*d^2)"
+  },
+  "transfer": {
+    "theorem": "VegaInvariantSubdivision.Leaf.transfer_original",
+    "center_capacity_denominator": "4*d",
+    "center_selector_denominator": "z=8*d",
+    "native_L1": "L=sum_v abs(4*corner_raw_v-center_sum_raw_v)",
+    "full_real_corner_distance": "2*L/z",
+    "native_test": "160*(e+L*z)+1 <= 6*z*z",
+    "unordered_margin": "1/(320*z^2)"
+  },
+  "status": "Lean proof source; no separate native run was launched."
+}
