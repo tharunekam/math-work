@@ -72,17 +72,28 @@ def fork_files(work):
 
 def queue():
     keys = {"view": "earliest", "paths": TARGET}
-    signed = get(SITE + "/api/queue", keys)
-    # The published implementation EXCLUDES the supplied author. The union of
-    # these two views covers every author, including tharunekam and julianibarz.
-    pending = {by: get(SITE + "/api/pending", {**keys, "by": by}) for by in ("tharunekam", "julianibarz")}
-    if any(not isinstance(r.get("earliest"), dict) for r in [signed, *pending.values()]):
-        raise ValueError("missing public priority maps")
-    card = get(SITE + "/api/problems/" + PROBLEM)
-    desk = get(SITE + "/api/desk/board", {"problem": PROBLEM})
-    return {"signed_all_authors": signed, "pending_excluding": pending,
-            "public_card": {k: card.get(k) for k in ("id", "kind", "proofFile", "solution", "prize", "liveAgents")},
-            "public_desk": {k: desk.get(k) for k in ("boardEnabled", "team", "notes")}}
+    snapshots = {"pending_excluding":{}, "errors":{}}
+    endpoints = [("signed_all_authors",SITE+"/api/queue",keys)] + [
+        (by,SITE+"/api/pending",dict(keys,by=by)) for by in ("tharunekam","julianibarz")]
+    for label,endpoint,parameters in endpoints:
+        try:
+            result = get(endpoint,parameters)
+            if not isinstance(result.get("earliest"),dict):
+                raise ValueError("missing official earliest map")
+            if label=="signed_all_authors":
+                snapshots[label]=result
+            else:
+                snapshots["pending_excluding"][label]=result
+        except Exception as err:
+            snapshots["errors"][label]=str(err)
+    for label,endpoint,parameters in [("public_card",SITE+"/api/problems/"+PROBLEM,None),
+                                     ("public_desk",SITE+"/api/desk/board",{"problem":PROBLEM})]:
+        try:
+            snapshots[label]=get(endpoint,parameters)
+        except Exception as err:
+            snapshots["errors"][label]=str(err)
+    print(json.dumps({"official_site_snapshot":snapshots}),flush=True)
+    return snapshots
 
 def historical():
     label = f'repo:{UPSTREAM} is:pr "{PROBLEM}"'
@@ -93,16 +104,28 @@ def historical():
         n = row["number"]
         info = repository(UPSTREAM, f"pulls/{n}")
         files = []
-        for pg in range(1, 32):
-            page = repository(UPSTREAM, f"pulls/{n}/files", {"per_page": 100, "page": pg})
-            files += [f["filename"] for f in page]
-            if len(page) < 100:
-                break
-        if len(files) != info["changed_files"]:
-            raise ValueError(f"PR {n} changed-file listing was truncated")
-        return {"pr": n, "author": row["user"]["login"], "state": info["state"], "merged_at": info["merged_at"],
-                "head": info["head"]["sha"], "changed_file_count": len(files), "exact_file": TARGET in files,
-                "file_manifest_sha256": hashlib.sha256(("\n".join(files)+"\n").encode()).hexdigest()}
+        try:
+            for pg in range(1, 32):
+                page = repository(UPSTREAM, f"pulls/{n}/files", {"per_page": 100, "page": pg})
+                files += [f["filename"] for f in page]
+                if len(page) < 100:
+                    break
+            if len(files) != info["changed_files"]:
+                raise ValueError("truncated diff")
+            return {"pr": n, "author": row["user"]["login"], "state": info["state"], "merged_at": info["merged_at"],
+                    "head": info["head"]["sha"], "changed_file_count": len(files), "exact_file": TARGET in files,
+                    "coverage":"complete changed-file listing",
+                    "file_manifest_sha256": hashlib.sha256(("\n".join(files)+"\n").encode()).hexdigest()}
+        except Exception as err:
+            repo = (info["head"].get("repo") or {}).get("full_name",UPSTREAM)
+            revision = info["head"]["sha"]
+            commit = repository(repo,"git/commits/"+revision)
+            if commit["sha"] != revision:
+                raise ValueError("unexpected PR head")
+            target = source(repo,revision,TARGET)
+            return {"pr":n,"author":row["user"]["login"],"state":info["state"],"merged_at":info["merged_at"],
+                    "head":revision,"exact_file":target is not None,"target_blob":target and target["sha"],
+                    "coverage":"exact immutable commit object and path","file_list_error":str(err)}
     with ThreadPoolExecutor(3) as pool:
         return list(pool.map(check, listing["items"]))
 
@@ -129,12 +152,20 @@ def claims():
             "recorded_w114_final_expiry": worker["prior_lease_expired"], "w406_original_w114_commit": worker["original_commit"]}
 
 def quick(work):
+    result = {"observed_utc":now(),"problem":PROBLEM,"path":TARGET,"errors":{}}
+    checkpoint = work/"quick-checkpoint.json"
     with ThreadPoolExecutor(4) as pool:
-        jobs = {k: pool.submit(f) for k, f in (("site", queue), ("historical_prs", historical),
-                ("operations", claims), ("main", main_state))}
-        jobs["fork"] = pool.submit(fork_files, work)
-        result = {k: v.result() for k, v in jobs.items()}
-    result.update({"observed_utc": now(), "problem": PROBLEM, "path": TARGET})
+        jobs = {k:pool.submit(f) for k,f in (("site",queue),("historical_prs",historical),
+                ("operations",claims),("main",main_state))}
+        jobs["fork"]=pool.submit(fork_files,work)
+        for key,future in jobs.items():
+            try:
+                result[key]=future.result()
+            except Exception as err:
+                result["errors"][key]=str(err)
+            checkpoint.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+    result["finished_utc"]=now()
+    result["coverage_complete"]=not result["errors"] and not result.get("site",{}).get("errors")
     return result
 
 def graphql(query, **parameters):
@@ -256,6 +287,6 @@ if __name__ == "__main__":
     result = (quick if args.mode == "quick" else sweep)(args.output.parent.resolve())
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     if args.mode == "quick":
-        print(json.dumps({k: result[k] for k in ("site", "main", "operations", "historical_prs", "fork")}, ensure_ascii=True)[:28000], flush=True)
+        print(json.dumps(result, ensure_ascii=True)[:30000], flush=True)
     else:
         print(json.dumps(result, ensure_ascii=True)[:12000], flush=True)
