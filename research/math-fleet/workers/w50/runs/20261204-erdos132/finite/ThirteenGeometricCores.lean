@@ -17,7 +17,10 @@ theorem geometric_cores (complete : ∀ e ∈ edges, checkSecond e=true)
     (few : (rareDistances A).card≤2) :
     (∃ B ⊆ A, B.card=10 ∧ (spectrum B).card≤6) ∨
     ∃ B ⊆ A, B.card=9 ∧ (spectrum B).card≤6 ∧
-      ∃ u ∈ rareDistances A, ∃ t ∈ rareDistances A, u≠t ∧ u ∉ spectrum B ∧
+      ∃ u ∈ rareDistances A, ∃ t ∈ rareDistances A, u≠t ∧ rareDistances A={u,t} ∧
+        pairMultiplicity A u=4 ∧ pairMultiplicity A t=4 ∧
+        Erdos132.OddScarceCore.MatchingOn A u ∧ Erdos132.OddScarceCore.MatchingOn A t ∧
+        u ∉ spectrum B ∧
         (pairMultiplicity B t=1 ∨ pairMultiplicity B t=2) := by
   classical
   rcases Erdos132.OddScarceCore.thirteen_dichotomy size wide few with h | h
@@ -52,7 +55,7 @@ theorem geometric_cores (complete : ∀ e ∈ edges, checkSecond e=true)
       (S.code.strictMono (by decide : (2:Fin 4)<3))
       (S.apart 0 1 (by decide)) (S.apart 0 2 (by decide)) (S.apart 0 3 (by decide))
       (S.apart 1 2 (by decide)) (S.apart 1 3 (by decide)) (S.apart 2 3 (by decide))
-  exact ⟨B,full ▸ inside,nine,sp,u,rareU,t,rareT,diff,absent,mult⟩
+  exact ⟨B,full ▸ inside,nine,sp,u,rareU,t,rareT,diff,classes,mu,mt,hu,ht,absent,mult⟩
 
 end Erdos132.ThirteenGeometricCores
 #print axioms Erdos132.ThirteenGeometricCores.geometric_cores
