@@ -287,4 +287,27 @@ theorem signed_triples_symmetric_window {A : Set ℕ} (hA : NtupleCondition A 3)
 
 #print axioms signed_triples_symmetric_window
 
+/-- Exact noncyclic bins, possibly in different translated blocks, give one common
+signed integer window. The anchor's bin number is m; both paired vertices lie
+strictly above the anchor, in bins j and j+m of their own block. -/
+theorem signed_triples_from_integer_bins {A : Set ℕ} (hA : NtupleCondition A 3)
+    (S : Finset (ℕ × ℕ × ℕ)) (W : ℕ)
+    (hS : ∀ t ∈ S, t.1 ∈ A ∧ t.2.1 ∈ A ∧ t.2.2 ∈ A ∧
+      ∃ T j m : ℕ, 0 < m ∧ m+1 ≤ j ∧
+        m*W ≤ t.1 ∧ t.1 < (m+1)*W ∧
+        T+j*W ≤ t.2.1 ∧ t.2.1 < T+(j+1)*W ∧
+        T+(j+m)*W ≤ t.2.2 ∧ t.2.2 < T+(j+m+1)*W) :
+    S.card ≤ 4*W+1 := by
+  have h := signed_triples_symmetric_window hA S (2*W) (by
+    intro t ht
+    obtain ⟨hx,hy,hz,T,j,m,hm,hj,hxl,hxu,hyl,hyu,hzl,hzu⟩ := hS t ht
+    have hjw := Nat.mul_le_mul_right W hj
+    have hmw : W ≤ m*W := by
+      simpa using Nat.mul_le_mul_right W (show 1 ≤ m by omega)
+    simp only [Nat.add_mul, Nat.one_mul] at hxu hyu hzl hzu hjw
+    exact ⟨hx,hy,hz,by omega,by omega,by omega,by omega,by omega⟩)
+  omega
+
+#print axioms signed_triples_from_integer_bins
+
 end Erdos41
