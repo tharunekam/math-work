@@ -1,0 +1,57 @@
+{
+  "evidence_commit": "2bde8339b05c00937c430ec7a06a0677b9c0b696",
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47506351917/job/145631398605",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "job_conclusion": "success",
+  "check": [
+    {
+      "module": "CoverageCore.lean",
+      "source_sha256": "0a834fbd7e32cd6a3ecaf89351473f19240539641bc312ec34f5dbc4fa02a780",
+      "command": "lean -o CoverageCore.olean CoverageCore.lean",
+      "complete_stdout_stderr": "",
+      "exit_status": 0,
+      "axiom_audit": "Axiom audit passed for CoverageCore.lean"
+    },
+    {
+      "module": "CoverageCatalogue.lean",
+      "source_sha256": "3b7db34bc2f0de9eeaa663fb0b202d9f6d0b1d40b27d6bf55601e6dab7958379",
+      "command": "lean -o CoverageCatalogue.olean CoverageCatalogue.lean",
+      "complete_stdout_stderr": "'Erdos132.Coverage.Catalogue.eligible_iff' depends on axioms: [propext, Quot.sound]\n'Erdos132.Coverage.Catalogue.retained_nine_entries' depends on axioms: [propext]\n",
+      "exit_status": 0,
+      "axiom_audit": "Axiom audit passed for CoverageCatalogue.lean"
+    },
+    {
+      "module": "NineLookup.lean",
+      "source_sha256": "72ff6578e41b31a42318e74211ff875bb3d250bf0ba0fba1880309d73bfabb44",
+      "command": "lean -o NineLookup.olean NineLookup.lean",
+      "complete_stdout_stderr": "'Erdos132.Coverage.NineLookup.code_of' depends on axioms: [propext, Quot.sound]\n",
+      "exit_status": 0,
+      "axiom_audit": "Axiom audit passed for NineLookup.lean"
+    },
+    {
+      "module": "TenDeletionBudget.lean",
+      "source_sha256": "cb48277ea6b2f68d2c6d650fbcd1038963c33b4d96c046070f73e0d3786e3694",
+      "command": "lean -o TenDeletionBudget.olean TenDeletionBudget.lean",
+      "complete_stdout_stderr": "'Erdos132.TenDeletionBudget.no_viable' depends on axioms: [propext, Quot.sound]\n",
+      "exit_status": 0,
+      "axiom_audit": "Axiom audit passed for TenDeletionBudget.lean"
+    },
+    {
+      "module": "TenDeletionSoundness.lean",
+      "source_sha256": "62851d2f0c13c5e7b433b6c434786fe4fe8f898aadbdbc0ff9f8a51eece85c52",
+      "command": "lean -o TenDeletionSoundness.olean TenDeletionSoundness.lean",
+      "complete_stdout_stderr": "'Erdos132.TenDeletionBudget.hist_total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TenDeletionBudget.viable_of_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TenDeletionBudget.no_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_status": 0,
+      "axiom_audit": "Axiom audit passed for TenDeletionSoundness.lean"
+    },
+    {
+      "module": "TenDeletionDeck.lean",
+      "source_sha256": "c3fb3a91190d81509665cc773b7452565a03b4f67c47fe8c70621eeaaa5c767e",
+      "command": "lean -o TenDeletionDeck.olean TenDeletionDeck.lean",
+      "complete_stdout_stderr": "'Erdos132.TenDeletionBudget.actualDeck_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TenDeletionBudget.some_bad_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_status": 0,
+      "axiom_audit": "Axiom audit passed for TenDeletionDeck.lean"
+    }
+  ],
+  "scope": "For any of the four retained nine-site models and any function assigning the nine new edges one of four colours, some old-vertex deletion has a sum of squared colour counts outside {378,324,432,402}. This provably eliminates every one of the 1,048,576 possible extensions, without assuming the realizable nine-site classification."
+}
