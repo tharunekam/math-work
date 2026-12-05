@@ -1,4 +1,4 @@
-name: MO316208 scoped one-shot checked-artifact handoff
+name: MO316208 scoped whole-pole candidate search
 on:
   push:
     branches: ['research/agent-claims-host-mo316208-auto-20261205t0350z']
@@ -17,7 +17,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, json, urllib.request, base64, hashlib
-          path="cleanup/mo316208-upper-cap-support-998114cb/successor-host-20261205t0354z-archive.py"
+          path="cleanup/mo316208-upper-cap-support-998114cb/successor-host-20261205t0638z-pole-mitm.py"
           url="https://api.github.com/repos/tharunekam/math-work/contents/"+path+"?ref="+os.environ["GITHUB_SHA"]
           req=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_AUTH_TOKEN"],"Accept":"application/vnd.github+json"})
           with urllib.request.urlopen(req,timeout=25) as r: obj=json.load(r)
@@ -26,7 +26,11 @@ jobs:
           open("runner.py","wb").write(raw)
           print("RUNNER_SHA256="+hashlib.sha256(raw).hexdigest())
           PY
-      - name: Verify and archive exact checked research artifact under fresh fence
+      - name: Install and verify pinned numerical dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install 'numpy==2.3.5' 'scipy==1.17.0'
+      - name: Run bounded exact-pole candidate search under fresh fence
         env:
           GH_AUTH_TOKEN: ${{ github.token }}
-        run: python3 runner.py
+        run: .venv/bin/python runner.py
