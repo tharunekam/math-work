@@ -1,0 +1,34 @@
+namespace LiveNative
+open W40PackedBoard
+def mask : Nat := (1 <<< 17329)-1
+def live (b : Board) := mask ^^^ (conflicts b 1040 &&& mask)
+def dump : W40MaskTrie.Trie → List String → List String
+  | .empty, out => "-" :: out
+  | .node n l r, out => toString n :: dump l (dump r out)
+def run (period : Nat) (capture : Bool) : IO Unit := do
+  let mut b := LiveSeed.board
+  let mut u := mask
+  let mut logs : Array (Nat × Nat) := #[]
+  let start ← IO.monoNanosNow
+  for i in [:220] do
+    if period != 0 && i % period == 0 then
+      u := live b
+      logs := logs.push (i,u)
+    if capture && i == 192 then
+      IO.FS.writeFile "masked-start.trace" (String.intercalate "\n" (dump b.bits []))
+      IO.FS.writeFile "masked-start.mask" (toString u)
+    if u != 0 then
+      b := W40TrieFastSweep.sweepFast ((W40RiceTape.span i 1).map W40Joint.read) u b
+    if capture && i == 192 then
+      IO.FS.writeFile "masked-next.trace" (String.intercalate "\n" (dump b.bits []))
+  let last := live b
+  unless last == 0 do throw (IO.userError "terminal conflicts incomplete")
+  let stop ← IO.monoNanosNow
+  IO.println s!"TIMING {period} {stop-start}"
+  for (i,value) in logs do
+    IO.println s!"SLAB {period} {i} {value}"
+  IO.println s!"SLAB {period} 220 {last}"
+end LiveNative
+def main (args : List String) : IO Unit := do
+  let k := ((args.head?).getD "0").toNat!
+  LiveNative.run k (args.contains "capture")
