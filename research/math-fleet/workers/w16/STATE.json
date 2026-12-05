@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T23:13:54Z",
+  "updated_at": "2026-12-05T23:31:26Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -2300,5 +2300,127 @@
     "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
     "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/erdos-linear-prefactor-and-subsequences-run-47579148808.zip",
     "classification": "Nine strict modules, 27 approved-axiom audits. R(k)/(sqrt 2)^k > k/16 for every k≥6, so the ratio tends to positive infinity. Every convergent subsequence of the canonical kth roots has limit in [sqrt 2,4], a strictly increasing convergent subsequence exists, and every root at k≥16 lies strictly above sqrt 2. The exact external-to-native coloring Ramsey number equivalence, alteration theorem, and central-binomial upper bound also passed. These are classical bounds with prior source attribution; no convergence of the full sequence is claimed."
+  },
+  "native_cell_partial_145862000373": {
+    "run": 47579982440,
+    "job": 145862000373,
+    "suite": "cell",
+    "commit": "ff9c36a155bee265dfc61ffeec8a1fc9786e2373",
+    "git_blob": "d55f0a2f4632249f6abc8e8e7aa28d833c1925a7",
+    "sha256": "bbc49cd8a7a5c0b7a05220811462662c11aa6951339eb587ce6b24d63c7000a3",
+    "bytes": 21899,
+    "receipt_sha256": "fe779cca2269a988ecdb35d164058dae1163c35638bd74a01845aae034d03f8d",
+    "modules": 35,
+    "verified_axiom_audits": 75,
+    "accepted_modules": [
+      "RamseyGridRules",
+      "RamseyCriticalRows",
+      "BinaryFibers",
+      "RamseyCubeWalk",
+      "RamseyTripleEnergy",
+      "RamseyCycleGap",
+      "BinaryGraphCaps",
+      "BinaryBent",
+      "BinaryTripleException",
+      "RamseySwitchRigidity",
+      "RamseySwitchGraph",
+      "RamseySwitchKernel",
+      "RamseyCubeFamily",
+      "RamseyCriticalDensity",
+      "Support",
+      "RamseyCriticalNative",
+      "RamseySpliceTools",
+      "RamseyPivotSplice",
+      "RamseyPivotThreshold",
+      "RamseyNativeThreshold",
+      "RamseyCellDensity",
+      "RamseyGridBinomial",
+      "ErdosFirstMomentExternal",
+      "ErdosCellFirstMoment"
+    ],
+    "failed": [
+      {
+        "name": "RamseyCellExponent",
+        "diagnostics": [
+          "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+          "exponent 1765 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold",
+          "exponent 1722 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold",
+          "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+        ]
+      },
+      {
+        "name": "RamseyGridPacking",
+        "diagnostics": [
+          "Application type mismatch: The argument\n  Fin.elim0\nhas type\n  Fin 0 → ?m.46\nbut is expected to have type\n  ∀ (i : Fin 0), i.elim0 ⊆ U ∧ G.IsNClique r i.elim0\nin the application\n  And.intro Fin.elim0"
+        ]
+      },
+      {
+        "name": "ErdosGridRulesNative",
+        "blocked": [
+          "RamseyGridPacking"
+        ]
+      },
+      {
+        "name": "RamseyCellGraph",
+        "blocked": [
+          "ErdosGridRulesNative"
+        ]
+      },
+      {
+        "name": "RamseyCellBooks",
+        "blocked": [
+          "RamseyCellGraph"
+        ]
+      },
+      {
+        "name": "RamseyCellGrid",
+        "blocked": [
+          "RamseyCellBooks"
+        ]
+      },
+      {
+        "name": "RamseyCellSufficient",
+        "blocked": [
+          "RamseyCellGrid"
+        ]
+      },
+      {
+        "name": "RamseyCellFortyTwo",
+        "blocked": [
+          "RamseyCellSufficient"
+        ]
+      },
+      {
+        "name": "RamseyCellCritical",
+        "blocked": [
+          "RamseyCellFortyTwo",
+          "RamseyCellExponent"
+        ]
+      },
+      {
+        "name": "RamseyCellAtom",
+        "blocked": [
+          "RamseyCellSufficient"
+        ]
+      },
+      {
+        "name": "RamseyCellAtomCritical",
+        "blocked": [
+          "RamseyCellAtom",
+          "RamseyCellCritical"
+        ]
+      }
+    ],
+    "exit": 1,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47579982440/job/145862000373",
+    "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
+    "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/windows-cell-grid-partial-75-audits-run-47579982440.zip",
+    "classification": "24 accepted modules and 75 audits. Includes the corrected 16-rule classification and the authentic classical first-moment transfer into the Support namespace. Remaining recorded failures are pre-repair packing and explicit exponent bounds."
+  },
+  "row_ball_research_40372941": {
+    "source": "40372941aeb355e235acecbf92775f7b1ee9a66c",
+    "status": "IN_PROGRESS",
+    "classification": "The elementary Turán/disagreement derivation and sharp graph families are written, with an exact exhaustive test of 1,004,341 graph/anchor/radius configurations. Five native Lean sources are undergoing independent strict gate verification; no formal acceptance or canonical convergence claimed."
   }
 }
