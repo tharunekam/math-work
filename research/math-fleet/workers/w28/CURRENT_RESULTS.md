@@ -58,3 +58,6 @@ For every solution at unit defect whose N is divisible by 17, N has at least fou
 
 
 Lean accepted MathFleet.W28.neutral_cofactor_packet in [run 47485060070](https://github.com/tharunekam/math-work/actions/runs/47485060070). This certifies the cototient square bound, the exact coprime neutral-multiple identity and its prime-and-size equivalence for every positive pair of coefficients under the stated hypotheses.
+
+
+Lean accepted MathFleet.W28.FiveSupport.five_support_certificate in [run 47485185478](https://github.com/tharunekam/math-work/actions/runs/47485185478). The kernel verifies the finite Euler products, all finite geometric-tail estimates, the numerical exclusions and their contradiction from the Euler comparison for an actual input. The full structural comparison for all m is proved in the accompanying paper.
