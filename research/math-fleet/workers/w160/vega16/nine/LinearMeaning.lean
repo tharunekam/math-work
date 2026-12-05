@@ -60,4 +60,58 @@ theorem reconstruct (caps signs mult : Array ℕ) (den : ℕ) (w : V → ℝ)
     · have hval : x.val ≠ y.val := fun he => hxy (Fin.ext he)
       simp [hval,hxy]
 
+def conic : List (ℕ × ℕ) → ℕ → ℤ
+  | [], _ => 0
+  | p :: rest, x => (p.1 : ℤ) * coeff p.2 x + conic rest x
+
+def implicationOK (den target : ℕ) (terms : List (ℕ × ℕ)) : Bool :=
+  decide (0 < den) && (List.range 9).all (fun x =>
+    decide ((den : ℤ) * coeff target x = conic terms x))
+
+theorem conic_nonneg (terms : List (ℕ × ℕ)) (w : V → ℝ)
+    (h : ∀ p ∈ terms, 0 ≤ eval p.2 w) : 0 ≤ ∑ x : V, (conic terms x.val : ℝ) * w x := by
+  induction terms with
+  | nil => simp [conic]
+  | cons p rest ih =>
+    have hr := ih (fun q hq => h q (List.mem_cons_of_mem _ hq))
+    have hp := h p (List.mem_cons_self)
+    calc
+      0 ≤ (p.1 : ℝ) * eval p.2 w + ∑ x : V, (conic rest x.val : ℝ) * w x :=
+        add_nonneg (mul_nonneg (Nat.cast_nonneg _) hp) hr
+      _ = _ := by
+        simp only [eval, Finset.mul_sum, ← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro x _
+        simp [conic] <;> ring
+
+theorem implication (den target : ℕ) (terms : List (ℕ × ℕ)) (w : V → ℝ)
+    (hc : implicationOK den target terms = true)
+    (hterms : ∀ p ∈ terms, 0 ≤ eval p.2 w) : 0 ≤ eval target w := by
+  simp only [implicationOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range] at hc
+  have hd : (0 : ℝ) < den := by exact_mod_cast hc.1
+  have hscale (x : V) : (den : ℝ) * (coeff target x.val : ℝ) = (conic terms x.val : ℝ) := by
+    exact_mod_cast hc.2 x.val x.isLt
+  have ht : (den : ℝ) * eval target w = ∑ x : V, (conic terms x.val : ℝ) * w x := by
+    simp only [eval, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro x _
+    rw [← hscale]
+    ring
+  have h := conic_nonneg terms w hterms
+  rw [← ht] at h
+  by_contra! hn
+  exact (not_lt_of_ge h) (mul_neg_of_pos_of_neg hd hn)
+
+def oppositeOK (a b : ℕ) : Bool := (List.range 9).all (fun x => decide (coeff b x = -coeff a x))
+
+theorem opposite (a b : ℕ) (w : V → ℝ) (h : oppositeOK a b = true) : eval b w = -eval a w := by
+  simp only [oppositeOK, List.all_eq_true, List.mem_range, decide_eq_true_eq] at h
+  unfold eval
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [h x.val x.isLt]
+  push_cast
+  ring
+
 end W160LinearMeaning
