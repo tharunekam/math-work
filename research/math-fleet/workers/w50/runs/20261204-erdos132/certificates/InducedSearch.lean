@@ -59,7 +59,7 @@ private theorem addEdges_sound {m n} (s : Edge m) (l : Edge n) (v : Fin m → Fi
     have tail : Tracks v rest := fun q h => pv q (List.mem_cons_of_mem _ h)
     by_cases eq : a = i
     · subst a
-      simpa only [addEdges, if_pos rfl] using ih tail cs pc
+      simpa [addEdges] using ih tail cs pc
     · have neq : v a ≠ v i := fun h => eq (vi _ _ h)
       have ledge := edge a i eq
       have compatibleNow : compatible cs (s a i) (l (v a) (v i)) = true := by
