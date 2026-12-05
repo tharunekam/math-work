@@ -1,0 +1,45 @@
+name: Plan Alspach PR 181060 landing record
+on:
+  push:
+    branches: ['verification/alspach-pr181060-planner']
+    paths:
+      - '.github/workflows/alspach-pr181060-planner.yml'
+      - 'verification/alspach-pr181060-planner/request.json'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/alspach-pr181060-planner/request.json
+      - name: Run the native operations planner and verify landing bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q ops-registry
+          git -C ops-registry remote add origin https://github.com/tharunekam/math-work.git
+          git -C ops-registry fetch -q --depth=1 --filter=blob:none origin refs/heads/agent-operations
+          head=$(git -C ops-registry rev-parse FETCH_HEAD)
+          control=research/agent-operations/CONTROL.json
+          blob=$(git -C ops-registry rev-parse "$head:$control")
+          git -C ops-registry show "$head:$control" > control.json
+          git -C ops-registry show "$head:tools/agent_claims.py" > agent_claims.py
+          jq -e '.track=="cleanup" and .task=="alspach-pr181060-landing" and .run_id=="alspach-181060-landing-dec05t1055z" and (.op=="claim" or .op=="complete")' verification/alspach-pr181060-planner/request.json >/dev/null
+          jq --arg now "$(date -u +%FT%TZ)" '.now=$now' verification/alspach-pr181060-planner/request.json > action.json
+          python3 agent_claims.py --state control.json --action action.json --head "$head" --blob "$blob" > plan.json
+          jq -c 'if .changed then .task as $t | . + {planned_entry: ((.content|fromjson).tasks[$t])} | del(.content) else . end' plan.json | sed 's/^/LANDING_PLAN /'
+          git init -q upstream
+          git -C upstream remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          path=proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.lean
+          for sha in f9f81943bc3c05a5a86d2c6fb752c72cb3e9c08d a2ab76a4347d65783e6070f17aecbe8315470bda 3afccaadc63f660d7fec0d6b826f78f96c3624ce; do
+            git -C upstream fetch -q --depth=1 --filter=tree:0 origin "$sha"
+            test "$(git -C upstream rev-parse "$sha:$path")" = 927565d771c0724fed7ac02a9865f9db29d6854d
+          done
+          git -C upstream cat-file blob 927565d771c0724fed7ac02a9865f9db29d6854d > proof.lean
+          echo "LANDING_BYTES $(wc -c < proof.lean) $(sha256sum proof.lean | cut -d' ' -f1)"
