@@ -58,17 +58,28 @@ def reconstruct (g : Form K) (a b c : K × K) (r s t : K) : K × K :=
   let den := 2*det l h
   ((h.2*e-l.2*f)/den,(l.1*f-h.1*e)/den)
 
+theorem linear_row (g : Form K) (p a b : K × K) :
+    rhs g a b (distance g p a) (distance g p b)=
+      2*((row g a b).1*p.1+(row g a b).2*p.2) := by
+  simp only [rhs,row,dual,difference,distance,norm]
+  ring
+
+private theorem inverse_rows (l h p : K × K) (two : (2:K)≠0) (nz : det l h≠0) :
+    ((h.2*(2*(l.1*p.1+l.2*p.2))-l.2*(2*(h.1*p.1+h.2*p.2)))/(2*det l h),
+     (l.1*(2*(h.1*p.1+h.2*p.2))-h.1*(2*(l.1*p.1+l.2*p.2)))/(2*det l h))=p := by
+  have den := mul_ne_zero two nz
+  apply Prod.ext
+  · apply (div_eq_iff den).mpr
+    unfold det
+    ring
+  · apply (div_eq_iff den).mpr
+    unfold det
+    ring
+
 theorem reconstruct_actual (two : (2:K)≠0) (g : Form K) (p a b c : K × K)
     (nonzero : det (row g a b) (row g a c)≠0) :
     reconstruct g a b c (distance g p a) (distance g p b) (distance g p c) = p := by
-  have den := mul_ne_zero two nonzero
-  apply Prod.ext
-  · apply (div_eq_iff den).mpr
-    simp only [rhs,norm,row,dual,distance,difference,det]
-    ring
-  · apply (div_eq_iff den).mpr
-    simp only [rhs,norm,row,dual,distance,difference,det]
-    ring
+  simpa only [reconstruct,linear_row] using inverse_rows (row g a b) (row g a c) p two nonzero
 
 def mapForm (f : K →+* L) (g : Form K) : Form L := ⟨f g.xx,f g.xy,f g.yy⟩
 def mapPoint (f : K →+* L) (p : K × K) : L × L := (f p.1,f p.2)

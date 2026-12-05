@@ -8,6 +8,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/GramChart.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldExtension.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionAnchors.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ScaledCoreChart.lean
 permissions:
   contents: read
 concurrency:
@@ -76,7 +77,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/FieldTrilateration finite/PlanarGram finite/GramChart finite/ExtensionAnchors finite/FieldExtension; do
+          for module in finite/FieldTrilateration finite/PlanarGram finite/GramChart finite/ExtensionAnchors finite/FieldExtension finite/ScaledCoreChart; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
