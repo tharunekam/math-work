@@ -25,7 +25,7 @@ theorem card_vertices (f : Face) : (vertices f).card = 3 := by
 
 theorem card_incident (z : Index) : (incident z).card = 6 := by
   obtain ⟨i,j⟩ := z
-  simp [incident,Finset.card_insert_eq_ite,Prod.ext_iff] <;> split_ifs <;> omega
+  simp [incident,Finset.card_insert_eq_ite,Prod.ext_iff] <;> (try split_ifs) <;> omega
 
 theorem incident_iff (z : Index) (f : Face) : f ∈ incident z ↔ z ∈ vertices f := by
   obtain ⟨x,y⟩ := z
