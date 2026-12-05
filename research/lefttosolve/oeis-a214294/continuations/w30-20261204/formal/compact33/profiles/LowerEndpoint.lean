@@ -118,7 +118,7 @@ theorem digit_low (s : Seam) (r : Nat) : low (digit s r)=decide (r∈s.first) :=
   by_cases a : r∈s.first <;> by_cases b : r∈s.second <;> simp [low,digit,a,b]
 
 theorem digit_high (s : Seam) (r : Nat) : high (digit s r)=decide (r∈s.second) := by
-  by_cases a : r∈s.first <;> by_cases b : r∈s.second <;> simp [high,digit,a,b]
+  by_cases a : r∈s.first <;> by_cases b : r∈s.second <;> simp [high,digit,a,b] <;> decide
 
 theorem digit_fits {base l r : Seam} (h : Joinable base l r) (i : Nat) :
     Fits (digit base i) (digit l i) (digit r i) := by
@@ -247,22 +247,26 @@ theorem class_exclusion (t : Table) (q : ClassRoots) (n cap : Nat)
     (hcost : joinedCost (Finset.range n) l r lc rc≤cap)
     (firstL : Chart t q.firstL (cap/2) (word l n 0) lc)
     (firstR : Chart t q.firstR (cap/2) (word r n 0) rc)
-    (refL : Chart t q.refL (leftBudget q cap) (word l n 0) lc)
-    (refR : Chart t q.refR (rightBudget q cap) (word r n 0) rc)
+    (refL : floor q.firstL (cap/2)+floor q.firstR (cap/2)≤cap →
+      Chart t q.refL (leftBudget q cap) (word l n 0) lc)
+    (refR : floor q.refL (leftBudget q cap)+floor q.firstR (cap/2)≤cap →
+      Chart t q.refR (rightBudget q cap) (word r n 0) rc)
     (pass : classCheck t q (word base n 0) cap=true) : False := by
   have a := floor_sound firstL
   have b := floor_sound firstR
-  have a' := floor_sound refL
-  have b' := floor_sound refR
   have cheap : lc+rc≤cap := by unfold joinedCost at hcost; omega
   have noFirst : ¬cap<floor q.firstL (cap/2)+floor q.firstR (cap/2) := by omega
+  have refL' := refL (by omega)
+  have a' := floor_sound refL'
   have noLeft : ¬cap<floor q.refL (leftBudget q cap)+floor q.firstR (cap/2) := by omega
+  have refR' := refR (by omega)
+  have b' := floor_sound refR'
   have noRight : ¬cap<floor q.refL (leftBudget q cap)+floor q.refR (rightBudget q cap) := by omega
   simp only [classCheck,if_neg noFirst,if_neg noLeft,if_neg noRight] at pass
   have leftCheap : lc≤leftBudget q cap := by unfold leftBudget; omega
   have rightCheap : rc≤rightBudget q cap := by unfold rightBudget; omega
-  obtain ⟨wl,wc⟩ := refL leftCheap
-  obtain ⟨rl,rcost⟩ := refR rightCheap
+  obtain ⟨wl,wc⟩ := refL' leftCheap
+  obtain ⟨rl,rcost⟩ := refR' rightCheap
   exact physical_exclusion t n cap q.refL q.refR base l r join lc rc wl rl wc rcost hcost pass
 
 end CapDP.LowerEndpoint
