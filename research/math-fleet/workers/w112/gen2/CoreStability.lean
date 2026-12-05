@@ -57,7 +57,7 @@ theorem exact_core {m p : ℕ} {M : Family m} {K : Face m} (stop : Stopping M)
 /-- After removing coordinates shared by all faces, the number of live
 vertices is at most the number of physical members of a stopping family. -/
 theorem vertices_le_members {m p : ℕ} {M : Family m} (stop : Stopping M)
-    (degrees : ∀s∈M,s.card=p) (room : 0<m-p)
+    (degrees : ∀s∈M,s.card=p) (room : 0 < m-p)
     (omitted : ∀u : Fin m,∃s∈M,u∉s) : m≤M.card := by
   classical
   have rows (u : Fin m) : (M.filter (fun t => u∉t)).card=
