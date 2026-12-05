@@ -7,14 +7,15 @@ on:
       - research/math-fleet/workers/w406/positive/ProofSort.lean
       - research/math-fleet/workers/w406/positive/PositiveOneStep.lean
       - research/math-fleet/workers/w406/positive/prepare.py
+      - research/math-fleet/workers/w406/positive/catalogue.py
 permissions:
   contents: read
-concurrency:
-  group: math-fleet-w406-positive
-  cancel-in-progress: true
 jobs:
   check:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-positive
+      cancel-in-progress: true
+    if: "!contains(github.event.head_commit.message, '[catalogue]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -173,6 +174,68 @@ jobs:
             cp "$dir/"* "$dest/"
             git add -- "$dest/"
             git commit -m "Erdos1052–43: preserve positive one-step run $GITHUB_RUN_ID and exact native diagnostics"
+            if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
+          done
+          exit 1
+
+  catalogue:
+    if: contains(github.event.head_commit.message, '[catalogue]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 65636a5254d440b7e5af90fe02a3531c0cb5b653
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: continuation
+          sparse-checkout: research/math-fleet/workers/w406/positive
+      - name: Install the pinned release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/native/results"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Replay and kernel-check every positive or terminal row
+        run: python3 continuation/research/math-fleet/workers/w406/positive/catalogue.py evidence native --kernel --workers 2
+      - name: Preserve all commands, raw outputs and source digests
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-catalogue-${{ github.sha }}-${{ github.run_attempt }}
+          path: native/results/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive log and receipt on the W406 worker branch
+        if: always() && hashFiles('native/results/*.json') != ''
+        shell: bash
+        working-directory: continuation
+        run: |
+          set -euo pipefail
+          shared="$GITHUB_WORKSPACE/native/results"
+          git config user.name "math-fleet Lean checker"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          receipt="research/math-fleet/workers/w406/positive/receipts/catalogue-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w406
+            git checkout --quiet --detach FETCH_HEAD
+            if test -d "$receipt"; then exit 0; fi
+            mkdir -p "$receipt"
+            tar -C "$shared" -czf "$receipt/commands-and-output.tar.gz" .
+            if test -s "$shared/catalogue.json"; then cp "$shared/catalogue.json" "$receipt/summary.json"; fi
+            git add -- "$receipt"
+            git commit -m "Erdos1052–43: preserve native catalogue diagnostics from run $GITHUB_RUN_ID"
             if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
           done
           exit 1
