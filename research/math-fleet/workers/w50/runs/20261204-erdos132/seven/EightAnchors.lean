@@ -74,7 +74,45 @@ theorem centered_anchor_unique (o u v z t : Plane) {a : ℝ}
   have hz : sqDist z t=0 := (mul_eq_zero.mp h).resolve_left hp.ne'
   exact dist_eq_zero.mp ((sq_eq_zero_iff).mp hz)
 
+/-- Only three codes can extend a centered equilateral triangle.
+The code index is a finite pigeonhole certificate, independent of the
+distances between the four proposed extensions. -/
+theorem centered_eight_impossible (o u v w : Plane) (p : Fin 4 → Plane)
+    (pi : Function.Injective p) {a y : ℝ} (ha : 0<a) (hy : 3<y)
+    (hou : sqDist o u=a) (hov : sqDist o v=a) (how : sqDist o w=a)
+    (huv : sqDist u v=3*a) (huw : sqDist u w=3*a) (hvw : sqDist v w=3*a)
+    (codes : ∀ i, ∀ q ∈ ([o,u,v,w] : List Plane),
+      sqDist q (p i)/a=1 ∨ sqDist q (p i)/a=3 ∨ sqDist q (p i)/a=y) :
+    False := by
+  classical
+  let U (j : Fin 3) : ℝ := if j=2 then y else 1
+  let V (j : Fin 3) : ℝ := if j=1 then y else 1
+  have code (i : Fin 4) : ∃ j : Fin 3,
+      sqDist o (p i)/a=1 ∧ sqDist u (p i)/a=U j ∧ sqDist v (p i)/a=V j := by
+    have hm := scaled_centered_triangle_moments o u v w (p i) ha hou hov how huv huw hvw
+    obtain ⟨ht,_,h⟩ := centered_triangle_code y _ _ _ _ hy
+      (codes i o (by simp)) (codes i u (by simp)) (codes i v (by simp))
+      (codes i w (by simp)) hm.1 hm.2
+    rcases h with ⟨hd,he,hf⟩|⟨hd,he,hf⟩|⟨hd,he,hf⟩
+    · exact ⟨0,ht,by simpa [U] using hd,by simpa [V] using he⟩
+    · exact ⟨1,ht,by simpa [U] using hd,by simpa [V] using he⟩
+    · exact ⟨2,ht,by simpa [U] using hd,by simpa [V] using he⟩
+  choose idx h0 h1 h2 using code
+  have ii : Function.Injective idx := by
+    intro i j h
+    have eqdist (q : Plane) (c : ℝ)
+        (hi : sqDist q (p i)/a=c) (hj : sqDist q (p j)/a=c) :
+        sqDist q (p i)=sqDist q (p j) :=
+      ((div_eq_iff ha.ne').mp hi).trans ((div_eq_iff ha.ne').mp hj).symm
+    have eo := eqdist o 1 (h0 i) (h0 j)
+    have eu := eqdist u (U (idx i)) (h1 i) (by rw [h]; exact h1 j)
+    have ev := eqdist v (V (idx i)) (h2 i) (by rw [h]; exact h2 j)
+    exact pi (centered_anchor_unique o u v (p i) (p j) ha hou hov huv eo eu ev)
+  have hc := Fintype.card_le_of_injective idx ii
+  norm_num at hc
+
 end Erdos132.Seven
 #print axioms Erdos132.Seven.rhombus_no_four_codes
 #print axioms Erdos132.Seven.unit_rhombus_eight_impossible
 #print axioms Erdos132.Seven.centered_anchor_unique
+#print axioms Erdos132.Seven.centered_eight_impossible
