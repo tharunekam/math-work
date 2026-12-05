@@ -1,0 +1,33 @@
+name: W67 PR search query timing
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/preflight/parallel/probe-windows.json]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  benchmark:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight/parallel
+          persist-credentials: false
+      - name: Compare search latency and rate cost on six known windows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          p=research/math-fleet/workers/w67/preflight/parallel
+          python3 -I "$p/pr_census_fast.py" --benchmark "$p/probe-windows.json" --state census-probe --minutes 3
+      - name: Preserve timing, actual response counts and rate costs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-census-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: census-probe/benchmark.json
+          if-no-files-found: error
+          retention-days: 30
