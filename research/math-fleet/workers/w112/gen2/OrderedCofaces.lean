@@ -8,7 +8,8 @@ namespace W112.OrderedCofaces
 open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.DualShape
 open W112.FinitePhysicalSelection W112.PhysicalIncidenceMatrix
 open W112.PhysicalColumnRelations W112.OmittedChamberCriterion
-open W112.ComplementaryCofaces W112.DualPhysicalSurjectivity (fullDual)
+open W112.ComplementaryCofaces
+open W112.DualPhysicalSurjectivity (fullDual)
 
 theorem unit_of_ordered_signs {I : Type*} [Fintype I] [DecidableEq I]
     {s : ℕ} (M : Matrix I I ℤ) (order : Fin s ≃ I)
