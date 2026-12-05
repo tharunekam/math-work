@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/w388-mixed-prime.yml'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/method/*.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/WeightedCapacity.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/method/verify_method_audits.py'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/method/verify_matching_gap.py'
 permissions:
   contents: read
@@ -23,6 +25,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+            /research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/WeightedCapacity.lean
             /research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/method/
       - name: Check the integer verifier and the pinned Lean proofs
         shell: bash
@@ -31,7 +34,7 @@ jobs:
           mkdir results
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD | tee results/commit.txt
-          sha256sum "$METHOD"/*.lean "$METHOD/verify_matching_gap.py" | tee results/source.sha256
+          sha256sum "$METHOD/../WeightedCapacity.lean" "$METHOD"/*.lean "$METHOD/verify_matching_gap.py" | tee results/source.sha256
           python3 "$METHOD/verify_matching_gap.py" | tee results/integer-replay.json
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$INSTALLER" | sha256sum --check
           bash "$INSTALLER" -y --no-modify-path --default-toolchain none
@@ -41,10 +44,10 @@ jobs:
           grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/version.txt
           build="$RUNNER_TEMP/w388-method"
           mkdir "$build"
-          cp "$METHOD"/*.lean "$build"
+          cp "$METHOD/../WeightedCapacity.lean" "$METHOD"/*.lean "$build"
           export LEAN_PATH="$build"
           status=0
-          for name in CertificateBarrier DecisionLeafCount PairClass MatchingGap; do
+          for name in WeightedCapacity CertificateBarrier DecisionLeafCount PairClass MatchingGap; do
             printf 'lean +%s -j1 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$TOOLCHAIN" "$name" "$name" >> results/commands.txt
             set +e
             (cd "$build" && lean "+$TOOLCHAIN" -j1 -DElab.async=false -DwarningAsError=true --json -o "$name.olean" "$name.lean") > "results/$name.jsonl" 2>&1
@@ -54,6 +57,7 @@ jobs:
             echo "$code" > "results/$name.exit"
             if [[ "$code" != 0 ]]; then status=1; else sha256sum "$build/$name.olean" >> results/olean.sha256; fi
           done
+          if [[ "$status" = 0 ]]; then python3 "$METHOD/verify_method_audits.py" results; fi
           exit "$status"
       - name: Preserve module outputs
         if: always()

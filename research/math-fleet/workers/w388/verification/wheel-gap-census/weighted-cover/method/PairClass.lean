@@ -36,6 +36,23 @@ theorem two_or_four {a b q : Nat} (hq : 0 < q) (odd : q % 2 = 1)
   · right
     simpa [e, Nat.mul_comm] using repr
 
+private theorem short_subspans {a b c width : Nat} (ab : a<b) (bc : b<c)
+    (span : c-a<width) : b-a<width ∧ c-b<width := by
+  constructor <;> omega
+
+private theorem adjacent_jumps {a b c q : Nat} (positive : 0<q) (span : c-a<6*q)
+    (first : b=a+2*q ∨ b=a+4*q) (second : c=b+2*q ∨ c=b+4*q) :
+    b=a+2*q ∧ c=a+4*q := by
+  rcases first with rfl | rfl <;> rcases second with rfl | rfl <;> constructor <;> omega
+
+private theorem residue_table {u v w : Nat} (hu : u<3) (hv : v<3) (hw : w<3) (nz : v≠0) :
+    u=w ∨ (u+((2%3)*v)%3)%3=w ∨ (u+((4%3)*v)%3)%3=w := by
+  have us : u=0 ∨ u=1 ∨ u=2 := by omega
+  have vs : v=1 ∨ v=2 := by omega
+  have ws : w=0 ∨ w=1 ∨ w=2 := by omega
+  rcases us with rfl | rfl | rfl <;> rcases vs with rfl | rfl <;>
+    rcases ws with rfl | rfl | rfl <;> decide
+
 /-- After any residue modulo 3 has been excluded, a free class cannot contain three
     survivors in a span shorter than six times its prime. -/
 theorem no_three_in_class {a b c q bad : Nat} (hq : 0 < q)
@@ -44,19 +61,19 @@ theorem no_three_in_class {a b c q bad : Nat} (hq : 0 < q)
     (ab : a%q=b%q) (bc : b%q=c%q)
     (op : a%2=b%2) (op' : b%2=c%2)
     (ha : a%3 ≠ bad) (hb : b%3 ≠ bad) (hc : c%3 ≠ bad) : False := by
-  have h₁ := two_or_four hq odd asc (by omega) ab op
-  have h₂ := two_or_four hq odd asc' (by omega) bc op'
-  have bh : b=a+2*q := by omega
-  have ch : c=a+4*q := by omega
+  obtain ⟨left_span,right_span⟩ := short_subspans asc asc' span
+  have h₁ := two_or_four hq odd asc left_span ab op
+  have h₂ := two_or_four hq odd asc' right_span bc op'
+  obtain ⟨bh,ch⟩ := adjacent_jumps hq span h₁ h₂
   have reduce (k : Nat) : (a+k*q)%3 = (a%3+((k%3)*(q%3))%3)%3 := by
     rw [Nat.add_mod a (k*q) 3, Nat.mul_mod k q 3]
   rw [bh, reduce 2] at hb
   rw [ch, reduce 4] at hc
-  have ac : a%3=0 ∨ a%3=1 ∨ a%3=2 := by omega
-  have qc : q%3=1 ∨ q%3=2 := by omega
-  have dc : bad=0 ∨ bad=1 ∨ bad=2 := by omega
-  rcases ac with h | h | h <;> rcases qc with j | j <;>
-    rcases dc with v | v | v <;> simp_all
+  rcases residue_table (Nat.mod_lt a (by decide : 0<3))
+      (Nat.mod_lt q (by decide : 0<3)) valid unit3 with h | h | h
+  · exact ha h
+  · exact hb h
+  · exact hc h
 
 #print axioms two_or_four
 #print axioms no_three_in_class
