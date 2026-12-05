@@ -1,0 +1,43 @@
+name: Observe the positive full W113 delivery
+on:
+  workflow_call:
+    inputs:
+      window:
+        type: number
+        required: true
+    outputs:
+      state:
+        value: ${{ jobs.observe.outputs.state }}
+      delivery:
+        value: ${{ jobs.observe.outputs.delivery }}
+permissions:
+  contents: read
+jobs:
+  observe:
+    outputs:
+      state: ${{ steps.poll.outputs.state }}
+      delivery: ${{ steps.poll.outputs.delivery }}
+    timeout-minutes: 128
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/clean-batches/register_delivery.py
+          /research/math-fleet/workers/w113/release/clean-batches/clean_batch.py
+          /research/math-fleet/workers/w113/release/clean-batches/stock_checker.py
+          /research/math-fleet/workers/w113/release/final/batch_plan.py
+    - id: poll
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PYTHONPATH: research/math-fleet/workers/w113/release/final
+      run: python3 -S research/math-fleet/workers/w113/release/clean-batches/register_delivery.py watch --minutes 120
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w113-final-registration-watch-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.window }}
+        path: delivery-observer.json
+        if-no-files-found: warn
+        retention-days: 30
