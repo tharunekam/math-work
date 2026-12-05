@@ -1,0 +1,94 @@
+name: W113 clean fork root reduction
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-clean-fork-root.yml
+permissions:
+  contents: read
+jobs:
+  original-check:
+    name: Run upstream checker on the published root
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      FORK_HEAD: 6ebe27797618dc81873f5510f80019211833218c
+      BASE: e49b333098e13e030562f10232bcdb2367e9a9f8
+      TARGET: reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.lean
+      TARGET_SHA256: cf381178b133020fdce0be5f525184378f48ab8f4d56b0824d93d2d967b299ab
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - name: Check out the exact single-file submission
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 6ebe27797618dc81873f5510f80019211833218c
+          fetch-depth: 2
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.lean
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate the clean commit and pinned Lean
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          test "$(git rev-parse HEAD)" = "$FORK_HEAD"
+          test "$(git rev-list -1 --parents HEAD)" = "$FORK_HEAD $BASE"
+          test "$(git diff --no-renames --name-status "$BASE" "$FORK_HEAD")" = "$(printf 'A\t%s' "$TARGET")"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git rev-parse "HEAD:$TARGET")" = 5faaf8931f07309f938fdb2b4502770e2bfb41fe
+          printf '%s  %s\n' "$TARGET_SHA256" "$TARGET" | sha256sum --check -
+          printf '%s\n' "$TARGET" > ../results/target.txt
+          git rev-list -1 --parents HEAD > ../results/fork-head-and-parent.txt
+          git diff --no-renames --name-status "$BASE" "$FORK_HEAD" > ../results/changed-paths.txt
+          test "$(git -C ../formal rev-parse HEAD)" = "$FORMAL"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned Mathlib dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the unmodified upstream static and Lean checkers
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          { git rev-parse HEAD; git -C "$OMA_FC" rev-parse HEAD; lean --version; sha256sum "$TARGET" tools/check.sh tools/lint.py; } > ../results/versions.txt
+          python3 -I tools/lint.py "$TARGET" data/catalog.json > ../results/lint.json
+          echo "bash tools/check.sh $TARGET $GITHUB_WORKSPACE/results/verdict.json" > ../results/command.txt
+          set +e
+          bash tools/check.sh "$TARGET" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check.stdout 2> ../results/check.stderr
+          rc=$?
+          set -e
+          echo "$rc" > ../results/exit-code.txt
+          cat ../results/check.stdout ../results/check.stderr
+          test "$rc" -eq 0
+          python3 -I -c 'import json,os; v=json.load(open("../results/verdict.json")); l=json.load(open("../results/lint.json")); assert l["ok"] and v["verdict"]=="accepted" and v["file"]==os.environ["TARGET"] and v["type"]=="reduction"'
+      - name: Archive the original checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-clean-fork-root-6ebe27797618dc81873f5510f80019211833218c
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
