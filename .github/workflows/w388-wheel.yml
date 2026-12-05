@@ -1,0 +1,52 @@
+name: W388 wheel translation kernel
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths: ['research/math-fleet/workers/w388/research/*.lean']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w388/
+      - name: Restore pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check every wheel lemma and preserve complete standard output
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w388/research
+          audit="../checks/wheel/$GITHUB_SHA"
+          mkdir -p "$audit"
+          lean --version | tee "$audit/lean-version.txt"
+          command='lean -j1 -DwarningAsError=true --json -o WheelTranslation.olean WheelTranslation.lean'
+          echo "$command" >"$audit/command.txt"
+          rc=0
+          $command >"$audit/checker.log" 2>&1 || rc=$?
+          echo "$rc" >"$audit/exit.txt"
+          cat "$audit/checker.log"
+          sha256sum WheelTranslation.lean >"$audit/source.sha256"
+          if [ "$rc" = 0 ]; then sha256sum WheelTranslation.olean >"$audit/output.sha256"; fi
+          echo "$GITHUB_SHA" > "$audit/commit.txt"
+          git config user.name 'math-work verification'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$audit"
+          git commit -m "Erdos687(i) record exact wheel compiler exit $rc and complete diagnostics"
+          for retry in 1 2 3 4; do
+            if git push origin HEAD:refs/heads/research/math-fleet/w388; then break; fi
+            git pull --rebase origin research/math-fleet/w388
+          done
+          test "$rc" = 0
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$audit/checker.log")" -ge 4
+          ! grep -F 'sorryAx' "$audit/checker.log"
