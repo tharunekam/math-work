@@ -1,0 +1,79 @@
+name: Verify the C90 all-67 finite degree-cover theorem
+on:
+  push:
+    branches: [verification/mo316208-c90-67tiles-e88d2515-20261204]
+    paths:
+      - cleanup/mo316208-upper-cap-support-998114cb/verification-cap67/request.json
+
+permissions:
+  contents: read
+
+jobs:
+  prove-all-67:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/mo316208-c90-67tiles-e88d2515-20261204' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      C90_67_MANIFEST_SHA256: 0c2eb431400aa906de68432a21679c8930291bb5b5d7a7277a5d720c597be87f
+      C90_67_DRIVER_SHA256: b44c9479b2ebf94016a87f2d788b04a531d17740927e14d3092723b9e9cf80b2
+    steps:
+      - name: Check out the exact research request and pinned modules
+        id: checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/mo316208-c90-67tiles.yml
+            /cleanup/mo316208-upper-cap-support-998114cb/verification-cap67/verify_c90_67.py
+            /cleanup/mo316208-upper-cap-support-998114cb/verification-cap67/request.json
+            /cleanup/mo316208-upper-cap-support-998114cb/cap-review/exact67/source-manifest.json
+            /cleanup/mo316208-upper-cap-support-998114cb/cap-review/exact67/*.lean
+
+      - name: Verify inputs, compile all kernels, and audit the exact theorem
+        id: compile
+        shell: bash
+        run: |
+          set -euo pipefail
+          driver=cleanup/mo316208-upper-cap-support-998114cb/verification-cap67/verify_c90_67.py
+          manifest=cleanup/mo316208-upper-cap-support-998114cb/cap-review/exact67/source-manifest.json
+          printf '%s  %s\n' "$C90_67_DRIVER_SHA256" "$driver" "$C90_67_MANIFEST_SHA256" "$manifest" | sha256sum --strict --check
+          python3 -I "$driver"
+
+      - name: Preserve a failure receipt if checkout or verifier bootstrap failed
+        if: always()
+        shell: bash
+        env:
+          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+          COMPILER_OUTCOME: ${{ steps.compile.outcome }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          out=Path(os.environ['RUNNER_TEMP'])/'c90-67-evidence'
+          out.mkdir(exist_ok=True)
+          verdict=out/'research-verdict.json'
+          if not verdict.is_file():
+              record={'kind':'finite_c90_67_degree_cover_research_lemma','status':'no_verifier_receipt',
+                      'theorem':'ExactTileC90All.noEligibleDegreeCover','research_lemma_checked':False,
+                      'canonical_mo316208_checked':False,'publication_ready':False,
+                      'event_sha':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
+                      'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'checkout':os.environ['CHECKOUT_OUTCOME'],
+                      'compile':os.environ['COMPILER_OUTCOME']}
+              verdict.write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+          if not (out/'SHA256SUMS').is_file():
+              files=sorted(p for p in out.rglob('*') if p.is_file() and p.name!='SHA256SUMS')
+              (out/'SHA256SUMS').write_text(''.join(
+                  f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out)}\n' for p in files))
+          PY
+
+      - name: Archive all sources, raw compiler diagnostics and the verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo316208-c90-67tiles-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/c90-67-evidence/
+          if-no-files-found: error
+          retention-days: 30
