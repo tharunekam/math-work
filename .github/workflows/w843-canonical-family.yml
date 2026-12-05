@@ -1,0 +1,25 @@
+name: Audit Jacobsthal reduction statements and the checked signed W241 packet
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-canonical-family.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/operations
+      - name: Verify each canonical Git blob and read the current publication indices
+        run: python3 -I research/math-fleet/workers/w843/operations/canonical_family.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-jacobsthal-family-${{ github.sha }}
+          path: results/
+          retention-days: 30
