@@ -1,7 +1,7 @@
 """Create optionally restartable submodules for one certified transfer between two fixed literal tries."""
 from argparse import ArgumentParser
 from pathlib import Path
-import hashlib,json,lzma,os,shutil,subprocess,sys,tarfile,time,zipfile
+import hashlib,json,lzma,os,re,shutil,subprocess,sys,tarfile,time,zipfile
 p=ArgumentParser(description=__doc__)
 p.add_argument("package",type=Path);p.add_argument("out",type=Path);p.add_argument("mode",choices=["wave","seed","final","root","prepare"])
 p.add_argument("--wave",type=int,default=0);p.add_argument("--restore",type=Path);p.add_argument("--generate-only",action="store_true");p.add_argument("--emit-objects",action="store_true")
@@ -11,6 +11,11 @@ version=subprocess.check_output([lean,"--version"],text=True).strip()
 report=w/"report";report.mkdir(exist_ok=True);h=lambda b:hashlib.sha256(b).hexdigest()
 env=dict(os.environ,LEAN_PATH=str(w)+(":"+os.environ["LEAN_PATH"] if os.environ.get("LEAN_PATH") else ""))
 receipts=[];owned=[]
+def allowed_axioms(stdout):
+    for group in re.findall(r"depends on axioms: \[([^\]]*)\]", stdout):
+        if not {x.strip() for x in group.split(",") if x.strip()} <= {"propext","Classical.choice","Quot.sound"}:
+            return False
+    return True
 def check(name,*,own=True):
     src=w/(name+".lean");obj=w/(name+".olean");rec=w/(name+".json")
     if own:owned.append(name)
@@ -20,7 +25,7 @@ def check(name,*,own=True):
         before=time.monotonic();r=subprocess.run(cmd,cwd=w,env=env,capture_output=True,text=True)
         info=dict(command=cmd,version=version,seconds=round(time.monotonic()-before,3),exit=r.returncode,source_sha256=h(src.read_bytes()),olean_sha256=h(obj.read_bytes()) if obj.exists() else None,stdout=r.stdout,stderr=r.stderr)
         rec.write_text(json.dumps(info,indent=2)+"\n");print(name,info["seconds"],r.returncode,flush=True)
-        if r.returncode or r.stderr or "sorryAx" in r.stdout or "warning:" in r.stdout or "error:" in r.stdout:raise RuntimeError(str(info)[-1500:])
+        if not allowed_axioms(r.stdout) or r.returncode or r.stderr or "sorryAx" in r.stdout or "warning:" in r.stdout or "error:" in r.stdout:raise RuntimeError(str(info)[-1500:])
     info=json.loads(rec.read_bytes());assert info["exit"]==0 and info["olean_sha256"]==h(obj.read_bytes());receipts.append(name)
 def copy(name,folder):
     shutil.copyfile(folder/(name+".lean"),w/(name+".lean"))
@@ -39,7 +44,7 @@ if a.mode=="root":
                 target=w/m.name;data=src.extractfile(m).read()
                 if m.name.endswith((".olean",".lean")):
                     name=target.stem;rec=receipts_in[name]
-                    assert rec["exit"]==0 and "819816b2" in rec["version"] and rec["stderr"]=="" and all(bad not in rec["stdout"] for bad in ["sorryAx","warning:","error:"])
+                    assert allowed_axioms(rec["stdout"]) and rec["exit"]==0 and "819816b2" in rec["version"] and rec["stderr"]=="" and all(bad not in rec["stdout"] for bad in ["sorryAx","warning:","error:"])
                     assert h(data)==rec["source_sha256" if target.suffix==".lean" else "olean_sha256"]
                 if target.exists():assert target.read_bytes()==data or m.name.endswith(".json"),m.name
                 else:target.write_bytes(data)
@@ -102,8 +107,13 @@ elif a.mode=="root":
     # structural covering argument under a fresh namespace with the new kernel-bound proof source.
     raw=raw[:raw.index("theorem W40FullCover.exactTarget")];raw=raw.replace("W40FullPairs.Passed","W40BoundPairs.Passed").replace("W40FullPairs.pair_target","W40BoundPairs.pair_target").replace("namespace W40FullCover","namespace W40BoundCover").replace("end W40FullCover","end W40BoundCover")
     raw=raw.replace("(passes : Passed)","(passes : W40BoundPairs.Passed)").replace("exact pair_target ","exact W40BoundPairs.pair_target ").replace("apply pair_target ","apply W40BoundPairs.pair_target ")
-    imports="import BoundaryInitial\nimport BoundaryFinal\nimport RowAudit\n"+"".join(f"import WaveTransfer{i}\n" for i in range(22))
-    body=(here/"RootBody.lean.txt").read_text();(w/"WaveRoot.lean").write_text(imports+body+"\n"+raw+'\ntheorem W40BoundCover.solved : ∀ h : W40Coloring.Coloring, W40Reflection.Target h := W40BoundCover.cover W40BoundPairs.solved\n#print axioms W40BoundCover.solved\n')
+    imports="import WaveOuter\nimport BoundaryInitial\nimport BoundaryFinal\nimport RowAudit\n"+"".join(f"import WaveTransfer{i}\n" for i in range(22))
+    body=(here/"RootBody.lean.txt").read_text()
+    split=body.index("private theorem maskBit")
+    (w/"WaveOuter.lean").write_text("import Common\n"+body[:split]+"end W40BoundPairs\n"+raw+"\n#print axioms W40BoundCover.cover\n")
+    check("WaveOuter")
+    core="namespace W40BoundPairs\nset_option maxRecDepth 131072\nset_option maxHeartbeats 10000000\nopen W40PackedBoard W40SharedWorlds W40Joint W40Coloring W40Reflection W40PairData W40FullPairs\n"+body[split:]
+    (w/"WaveRoot.lean").write_text(imports+core+"\ntheorem W40BoundCover.solved : ∀ h : W40Coloring.Coloring, W40Reflection.Target h := W40BoundCover.cover W40BoundPairs.solved\n#print axioms W40BoundCover.solved\n")
     check("WaveRoot")
 if not a.generate_only:
     (report/"receipts.json").write_text(json.dumps({name:json.loads((w/(name+".json")).read_bytes()) for name in receipts},separators=(',',':'))+'\n')
