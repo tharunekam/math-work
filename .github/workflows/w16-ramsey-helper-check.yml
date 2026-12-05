@@ -56,7 +56,9 @@ jobs:
           cp "evidence/$RESEARCH/Support.lean" "evidence/$RESEARCH/JointWitnessHall.lean" "evidence/$RESEARCH/InterfaceCore.lean" "evidence/$RESEARCH/ShortCore.lean" "evidence/$RESEARCH/ShortDeficiency.lean" "evidence/$RESEARCH/MixedCoreCapacity.lean" "evidence/$RESEARCH/ForestShort.lean" "evidence/$RESEARCH/BipartiteShort.lean" stage/
           cp "evidence/$RESEARCH/HornClosure.lean" stage/
           printf '%s  %s\n' ef69665321921b3318ec52c5e6e521b550dd4e84886cdf0f92173498cd012308 stage/HornClosure.lean | sha256sum --check
-          for mod in OneColorSelection; do
+          cp "evidence/$RESEARCH/OneColorSelection.lean" stage/
+          printf '%s  %s\n' b028840c6235b8869839e900861934fa3bf748eb3d1163dcb55400c4998aa7db stage/OneColorSelection.lean | sha256sum --check
+          for mod in PrioritySelection; do
             cp "evidence/$RESEARCH/drafts/$mod.lean" stage/
           done
           printf '%s  %s\n' 69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6 stage/Support.lean | sha256sum --check
@@ -90,12 +92,12 @@ jobs:
             -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-ramsey-out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
             -e LEAN_PATH="/out:$lean_path" -w "$PWD/formal" w16-ramsey-rootfs:local \
-            bash -c 'set +e; for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure OneColorSelection; do
+            bash -c 'set +e; for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure OneColorSelection PrioritySelection; do
               lean -j1 -DwarningAsError=true --json --root=/src -o "/out/$mod.olean" "/src/$mod.lean" > "/out/$mod.log" 2>&1
               code=$?; printf "%s\n" "$code" > "/out/$mod.exit"
             done' > results/compile-console.log 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/runner.exit
-          for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure OneColorSelection; do
+          for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure OneColorSelection PrioritySelection; do
             cp "$RUNNER_TEMP/w16-ramsey-out/$mod.log" "$RUNNER_TEMP/w16-ramsey-out/$mod.exit" results/ || true
           done
           python3 - <<'PY'
@@ -103,7 +105,7 @@ jobs:
           out=pathlib.Path('results')
           allowed={'propext','Classical.choice','Quot.sound'}
           result={'kind':'development_helper_check','parent_complete':False,'official_checker_run':False,'modules':{}}
-          for mod,count in [('Support',None),('JointWitnessHall',1),('InterfaceCore',6),('ShortCore',6),('ShortDeficiency',3),('MixedCoreCapacity',5),('ForestShort',3),('BipartiteShort',6),('HornClosure',7),('OneColorSelection',4)]:
+          for mod,count in [('Support',None),('JointWitnessHall',1),('InterfaceCore',6),('ShortCore',6),('ShortDeficiency',3),('MixedCoreCapacity',5),('ForestShort',3),('BipartiteShort',6),('HornClosure',7),('OneColorSelection',4),('PrioritySelection',3)]:
               src=pathlib.Path('stage',mod+'.lean')
               log=out/(mod+'.log')
               code=out/(mod+'.exit')

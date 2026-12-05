@@ -243,3 +243,7 @@ The noncopy experiment passed 1500 exact residual-cost checks, 2703 exhaustive o
 ## Successor: verified one-color selection kernel
 
 Pinned run 47465014045 passed all ten modules (45 audits, four new), zero Lean warnings/errors, approved axioms only. Promoted exact verified source with SHA-256 `b028840c6235b8869839e900861934fa3bf748eb3d1163dcb55400c4998aa7db`. Checked dependency hashes match previous records. See [receipt](HostedHelperCheck.run47465014045.json). There are now 33 verified helpers. The probability product and optimization remain written results, not kernel-certified. The parent remains open with two holes.
+
+## Successor: shared priority selection
+
+Read [PrioritySelection.md](PrioritySelection.md). Reused per-pair priorities give exact conditional product (93), graph-specific read-load Holder bound (94), moment and common-competitor caps (95), strict cap separation from all independent clause laws, and exact local order DP (96). Restricted long-long separated-scale estimate is proved, not full thin/short obstruction control. New PrioritySelection draft pending pinned check; 33 verified helpers unchanged. Parent remains open.
