@@ -68,6 +68,7 @@ theorem gap (j s t : ℕ) (ht : 2 ≤ t) :
       · right
         have h₁ := fib_mono (show 2*(j+2)+1 ≤ s by omega)
         rw [fib_two_mul_add_one] at h₁
+        change fib (j+3)^2 + fib (j+2)^2 ≤ fib s at h₁
         have h₂ : 0 < fib (j+2)^2 := pow_pos (fib_pos.mpr (by omega)) _
         rw [doubling]
         omega
