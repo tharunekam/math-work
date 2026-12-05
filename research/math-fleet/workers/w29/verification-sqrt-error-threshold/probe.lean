@@ -6749,6 +6749,12 @@ private def IntermediateField.ringEquivOfMemIff {F F' E : Type*} [Field F] [Fiel
   right_inv _ := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
+private theorem IntermediateField.coe_ringEquivOfMemIff {F F' E : Type*} [Field F] [Field F']
+    [Field E] [Algebra F E] [Algebra F' E] (S : IntermediateField F E)
+    (T : IntermediateField F' E) (h : ∀ y : E, y ∈ S ↔ y ∈ T) (z : ↥S) :
+    ((IntermediateField.ringEquivOfMemIff S T h z : ↥T) : E) = (z : E) :=
+  rfl
+attribute [local simp] IntermediateField.coe_ringEquivOfMemIff
 section RatFuncMap
 variable {M L : Type u} [Field M] [Field L] [Algebra M L]
 private theorem algebraMap_ratFunc_algebraMap (p : M[X]) :
@@ -8504,6 +8510,11 @@ noncomputable def localizationProdMap :
   RingHom.pi (fun p =>
     haveI : p.val.IsPrime := p.property.isPrime
     algebraMap R (Localization.AtPrime (p.val : Ideal R)))
+@[simp]
+theorem localizationProdMap_apply (x : R) (p : minimalPrimes R) :
+    haveI := p.2.isPrime
+    localizationProdMap R x p = algebraMap R (Localization.AtPrime p.1) x :=
+  rfl
 variable {R} in
 lemma nilradical_eq_sInf_minimalPrimes :
     nilradical R = sInf (minimalPrimes R) := by
