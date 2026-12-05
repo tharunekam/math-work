@@ -14,7 +14,7 @@ open scoped Classical
 noncomputable def squares (A : Finset Plane) : Finset ℝ :=
   (spectrum A).image (fun d => d^2)
 
-private theorem square_mem {A : Finset Plane} {x y : Plane} (hx : x ∈ A) (hy : y ∈ A)
+theorem square_mem {A : Finset Plane} {x y : Plane} (hx : x ∈ A) (hy : y ∈ A)
     (K : Subfield ℝ) (h : (squares A : Set ℝ) ⊆ K) : sqDist x y ∈ K := by
   by_cases same : x=y
   · simpa [same,PlanarGram.sqDist] using K.zero_mem
@@ -69,7 +69,7 @@ theorem anchors (A : Finset Plane) :
       (not_not.mp (fun bad => full ⟨x,hx,bad⟩)) (square_mem ha hb K lens)
       (K.sub_mem (square_mem hx ha K lens) (square_mem hx hb K lens))
 
-private theorem contains_values {A : Finset Plane} {K : Subfield ℝ}
+theorem contains_values {A : Finset Plane} {K : Subfield ℝ}
     (h : ∀ x ∈ A, x ∈ locus K) : (values A : Set ℝ) ⊆ K := by
   intro t ht
   rcases mem_union.mp ht with f|g
