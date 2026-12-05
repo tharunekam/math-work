@@ -17,7 +17,7 @@ jobs:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b0d49d2d643704f3b1f005878bb8314cf059e530
+          ref: f9204da26ff9eb885c533365612b41ea0ec85f85
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -26,7 +26,7 @@ jobs:
       - name: Read the exact template placement and planar chart
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 2d9d6f3f59df07673733e0f4df0e3acf837ffe0f
+          ref: 0512957a8eaaafc162a20e81477490a9ad294b62
           path: placement
           persist-credentials: false
           sparse-checkout: |
@@ -95,11 +95,13 @@ jobs:
           sha256sum OMAStatements/S_erdos_132.lean
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
           source_dir="research/math-fleet/workers/w50/runs/20261204-erdos132"
-          for entry in placement:incidence/IncidenceBudget placement:incidence/CircleIncidence placement:lines/CollinearRare placement:rings/SeparatedCircles placement:rings/TwoRingGeometry placement:rings/RegularRingCoordinates evidence:incidence/RotationRationalParameters evidence:incidence/DistinctDisplacements evidence:incidence/RotationExceptions evidence:incidence/RotationCoincidence evidence:incidence/GenericRotationSpectrum placement:incidence/TemplateRotation placement:incidence/TemplatePlacement placement:rings/TemplateCrossRarity translation:rings/TranslationParabola translation:rings/GenericTranslation translation:rings/TranslationParameterBudget evidence:incidence/PhysicalRotationSpectrum evidence:incidence/GenericRigidPlacement evidence:incidence/RotationRadialPalettes evidence:incidence/RadialPaletteOverlap placement:rings/PinInsertion placement:incidence/GenericTemplateRarity placement:incidence/RotationSignatureRarity evidence:incidence/RadialPaletteRarity; do
+          for entry in placement:incidence/IncidenceBudget placement:incidence/CircleIncidence placement:lines/CollinearRare placement:rings/SeparatedCircles placement:rings/TwoRingGeometry placement:rings/RegularRingCoordinates evidence:incidence/RotationRationalParameters evidence:incidence/DistinctDisplacements evidence:incidence/RotationExceptions evidence:incidence/RotationCoincidence evidence:incidence/GenericRotationSpectrum placement:incidence/TemplateRotation placement:incidence/TemplatePlacement placement:rings/TemplateCrossRarity translation:rings/TranslationParabola translation:rings/GenericTranslation translation:rings/TranslationParameterBudget evidence:incidence/PhysicalRotationSpectrum evidence:incidence/GenericRigidPlacement evidence:incidence/RotationRadialPalettes evidence:incidence/RadialPaletteOverlap placement:rings/PinInsertion placement:incidence/GenericTemplateRarity placement:incidence/RotationSignatureRarity evidence:incidence/RadialPaletteRarity evidence:incidence/RadialRaySharpness evidence:incidence/RadialOccupancy evidence:incidence/RadialOccupancyRarity; do
             source_repo="${entry%%:*}"
             module="${entry#*:}"
             name="${module##*/}"
             cp "$GITHUB_WORKSPACE/$source_repo/$source_dir/$module.lean" "$name.lean"
             check_module "$name"
           done
+          node "$packet/checks/replay_radial_occupancy.mjs" > radial-occupancy.json
+          diff -u "$packet/checks/radial-occupancy-replay.json" radial-occupancy.json
           exit "$failed"
