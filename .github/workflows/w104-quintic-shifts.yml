@@ -1,0 +1,36 @@
+name: W104 degree-80 quintic inverse shifts
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-quintic-shifts.yml'
+      - 'research/math-fleet/workers/w104/runs/norm-trace-census/quintic/quintic.cpp'
+permissions:
+  contents: read
+jobs:
+  original:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      matrix:
+        j: [1,2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs/norm-trace-census/quintic
+      - name: Find and independently evaluate ten original inputs
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          g++ -O3 -std=c++17 -mpclmul -Wall -Wextra -Werror research/math-fleet/workers/w104/runs/norm-trace-census/quintic/quintic.cpp -o "$RUNNER_TEMP/quintic"
+          "$RUNNER_TEMP/quintic" 4 ${{ matrix.j }} 31337 2000000 > results/degree40.json
+          "$RUNNER_TEMP/quintic" 8 ${{ matrix.j }} 151843837 180000000 > results/degree80.json 2> results/search.log
+          cat results/degree80.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-quintic-shift-${{ matrix.j }}
+          path: results/
