@@ -47,7 +47,8 @@ theorem eight_cube_vacancy (H : SimpleGraph (Fin 8 → Bool))
     (he : 683 ≤ H.edgeSet.ncard) :
     oppositeCount H + 8 ≤ emptyCount H := by
   have h := integer_empty_bound H hH hfree 5
-  norm_num at h
+  rw [show (2 : ℤ)^8 * (8*(8-1) - 4*5*(5+1)) = -16384 by decide,
+      show (16 : ℤ)*5 - 8*(8-1) = 24 by decide] at h
   omega
 
 theorem eight_cube_covered_upper (H : SimpleGraph (Fin 8 → Bool))
