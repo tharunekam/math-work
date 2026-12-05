@@ -18,16 +18,37 @@ def check(worker, results):
     for source in sources:
         by_name.setdefault(source.stem, []).append(source)
     dependencies = {}
-    for source in sources:
-        imports = re.findall(r'^\s*(?:(?:public|private|meta|all)\s+)*import\s+([\w.]+)', source.read_text(), re.MULTILINE)
+    signatures = {}
+    resolving = set()
+
+    def resolve(source):
+        if source in signatures:
+            return signatures[source]
+        if source in resolving:
+            raise ValueError(f'Circular local import at {source}')
+        resolving.add(source)
+        data = source.read_bytes()
+        digest = hashlib.sha256(data)
+        imports = re.findall(r'^\s*(?:(?:public|private|meta|all)\s+)*import\s+([\w.]+)', data.decode(), re.MULTILINE)
         dependencies[source] = []
         for name in imports:
-            if name not in by_name: continue
+            if name not in by_name:
+                continue
             matches = by_name[name]
-            same = [p for p in matches if p.parent == source.parent]
-            if same: matches = same
-            if len(matches) != 1: raise ValueError(f'Ambiguous local import {name} in {source}')
-            dependencies[source].append(matches[0])
+            siblings = [p for p in matches if p.parent == source.parent]
+            choices = siblings or matches
+            fingerprints = {resolve(p) for p in choices}
+            if len(fingerprints) != 1:
+                raise ValueError(f'Ambiguous local import {name} in {source}: {choices}')
+            dependency = choices[0]
+            dependencies[source].append(dependency)
+            digest.update(b'\0' + name.encode() + b'\0' + signatures[dependency])
+        signatures[source] = digest.digest()
+        resolving.remove(source)
+        return signatures[source]
+
+    for source in sources:
+        resolve(source)
     compiled = set()
     visiting = set()
     receipt = []
@@ -43,8 +64,14 @@ def check(worker, results):
             build_dir = scratch / relative.parent
             build_dir.mkdir(parents=True,exist_ok=True)
             artifact = build_dir/(source.stem+'.olean')
-            dep_dirs = [str(scratch / dep.relative_to(worker).parent) for dep in dependencies[source]]
-            dep_dirs.extend(str(scratch / dep.relative_to(worker).parent) for dep in sorted(compiled))
+            lookup = dict.fromkeys(dependencies[source])
+            frontier = list(lookup)
+            for dependency in frontier:
+                for child in dependencies[dependency]:
+                    if child not in lookup:
+                        lookup[child] = None
+                        frontier.append(child)
+            dep_dirs = [str(scratch / dep.relative_to(worker).parent) for dep in lookup]
             search = list(dict.fromkeys([*dep_dirs,os.environ.get('LEAN_PATH','')]))
             command=['lean','-R',str(source.parent),'-o',str(artifact),str(source)]
             run=subprocess.run(command,env={**os.environ,'LEAN_PATH':os.pathsep.join(search)},capture_output=True,text=True,timeout=1200)
