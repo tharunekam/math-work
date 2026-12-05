@@ -12,6 +12,9 @@ concurrency:
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w114'
+    outputs:
+      artifact: ${{ steps.saved.outputs.artifact-id }}
+      digest: ${{ steps.saved.outputs.artifact-digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
@@ -71,6 +74,7 @@ jobs:
         shell: bash
         run: python3 evidence/research/math-fleet/workers/w114/checker/run_development.py check "$GITHUB_WORKSPACE"
       - name: Preserve source, axiom reports and complete command outputs
+        id: saved
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -78,3 +82,62 @@ jobs:
           path: results/
           if-no-files-found: error
           retention-days: 30
+
+  archive:
+    needs: check
+    if: always() && needs.check.outputs.artifact != '' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w114'
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/checker/receipts
+      - name: Archive the immutable checker ZIP and its exact diagnostic reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ needs.check.outputs.artifact }}
+          DIGEST: ${{ needs.check.outputs.digest }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/w114-verified"
+          mkdir -p "$dir"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > "$dir/original.zip"
+          printf '%s  %s\n' "${DIGEST#sha256:}" "$dir/original.zip" | sha256sum -c --strict
+          python3 - "$dir" <<'PY'
+          import json, os, pathlib, re, sys, zipfile
+          root = pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(root / "original.zip") as bundle:
+              if "development-receipt.json" not in bundle.namelist():
+                  sys.exit(0)
+              raw = bundle.read("development-receipt.json")
+              receipt = json.loads(raw)
+              assert str(receipt["run_id"]) == os.environ["GITHUB_RUN_ID"]
+              assert receipt["worker_commit"] == os.environ["GITHUB_SHA"]
+              (root / "development-receipt.json").write_bytes(raw)
+              for name in bundle.namelist():
+                  if name == "lean-version.txt" or re.fullmatch(r"(?:axioms|module)-[0-9]+\.(?:stdout|stderr)", name):
+                      data = bundle.read(name)
+                      if data.strip():
+                          (root / name).write_bytes(data)
+          PY
+          test -f "$dir/development-receipt.json" || exit 0
+          root=research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/checker/receipts
+          dest="$root/$GITHUB_RUN_ID"
+          if test "$GITHUB_RUN_ATTEMPT" != 1; then dest="$dest-attempt-$GITHUB_RUN_ATTEMPT"; fi
+          git config user.name 'math-fleet Lean checker'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w114
+            git checkout --quiet --detach FETCH_HEAD
+            if test -f "$dest/original.zip"; then cmp "$dest/original.zip" "$dir/original.zip"; exit 0; fi
+            mkdir -p "$dest"
+            cp "$dir/"* "$dest/"
+            git add -- "$dest/"
+            git commit -m "W114: preserve original kernel run $GITHUB_RUN_ID, axioms and compiler output; 1 target work item"
+            if git push origin HEAD:refs/heads/research/math-fleet/w114; then exit 0; fi
+          done
+          exit 1
