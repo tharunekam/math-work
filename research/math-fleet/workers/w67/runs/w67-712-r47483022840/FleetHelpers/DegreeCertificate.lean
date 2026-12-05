@@ -8,6 +8,7 @@ open FleetHelpers.DualCertificate FleetHelpers.LinkCertificate
 structure DegreeCut where
   star : List Nat
   minimum : Nat
+deriving DecidableEq
 
 def degreeCount (size mask : Nat) (star : List Nat) : Nat :=
   ((List.range size).filter (fun i => decide (i ∈ star) && mask.testBit i)).length
@@ -42,7 +43,10 @@ private theorem star_dot (l : List Nat) (m : Nat) (star : List Nat) :
 theorem degreeRow_eval (n m : Nat) (d : DegreeCut) :
     (degreeRow n d).eval (marks n m) = (degreeCount n m d.star : Int) - d.minimum := by
   have h := star_dot (List.range n) m d.star
-  unfold degreeRow Row.eval marks degreeCount
+  change (((List.range n).filter (fun i => decide (i ∈ d.star))).length : Int) - (d.minimum : Int) +
+    dot ((List.range n).map (fun i => if m.testBit i then 0 else 1))
+      ((List.range n).map (fun i => if i ∈ d.star then -1 else 0)) =
+    (((List.range n).filter (fun i => decide (i ∈ d.star) && m.testBit i)).length : Int) - d.minimum
   omega
 
 private theorem dot_ones (x : List Int) : dot x (List.replicate x.length 1) = x.sum := by
@@ -104,7 +108,7 @@ theorem holds_if_unlisted (c : LinkCase) (cuts : List DegreeCut) (m : Nat)
     obtain ⟨i,_,rfl⟩ := List.mem_map.mp hv
     split <;> decide
   have base : Holds c.input (marks c.size m) := by
-    apply holds_of_hits _ _ _ _ len box _ total.le
+    apply holds_of_hits _ _ _ _ len box _ (by omega)
     intro q hq
     rcases List.mem_append.mp hq with old | blocked
     · obtain ⟨i,hi,hr,hb⟩ := hit q old
