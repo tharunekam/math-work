@@ -94,7 +94,7 @@ theorem quartic_threshold (ε : ℝ) (hε : 0 < ε) :
   calc
     (390625/54 : ℝ)*(1+15*(5/(m : ℝ))) =
         390625/54 + (390625/54 : ℝ)*75/(m : ℝ) := by ring
-    _ < _ := add_lt_add_left err _
+    _ < _ := by linarith only [err]
 
 /-- Every valid, possibly nonmonotone choice of thresholds has right-hand
 limsup of its quartic ratio at most 390625/54. -/
