@@ -10,7 +10,7 @@ def originalCurve (k : Fin 66) (t : ℝ) (v : W113Vega13.Vertex) : ℝ :=
   curve (schedule k).1 t (FlatVega.flatten v)
 
 private theorem matches_energy {k l r : Nat} {f g : Nat → Nat}
-    (h : matches k l r (sparseMixed f g) = true) :
+    (h : VegaCycleTubes.matches k l r (sparseMixed f g) = true) :
     VegaTransport.form FlatVega.graph (RealBridge.slotVector l f) (RealBridge.slotVector r g)/2 =
       polarizedTarget k (slotValue l) (slotValue r) := by
   unfold RealBridge.slotVector

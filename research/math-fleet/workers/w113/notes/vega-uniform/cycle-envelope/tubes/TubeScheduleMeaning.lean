@@ -10,9 +10,9 @@ theorem both_true (a b : Bool) : both a b=true ↔ a=true ∧ b=true := by
 theorem valid_data {m : Nat} {x : Span} (h : valid m x=true) :
     x.lo<x.hi ∧ x.hi≤4 ∧ fits m x.lo (half m x.lo x)=true ∧
     fits m x.hi (half m x.hi x)=true ∧
-    matches x.target x.lo x.lo (sparseMixed (half m x.lo x) (half m x.lo x))=true ∧
-    matches x.target x.lo x.hi (sparseMixed (half m x.lo x) (half m x.hi x))=true ∧
-    matches x.target x.hi x.hi (sparseMixed (half m x.hi x) (half m x.hi x))=true := by
+    VegaCycleTubes.matches x.target x.lo x.lo (sparseMixed (half m x.lo x) (half m x.lo x))=true ∧
+    VegaCycleTubes.matches x.target x.lo x.hi (sparseMixed (half m x.lo x) (half m x.hi x))=true ∧
+    VegaCycleTubes.matches x.target x.hi x.hi (sparseMixed (half m x.hi x) (half m x.hi x))=true := by
   simp only [valid,both_true,Nat.ble_eq] at h
   obtain ⟨lo,hi,_,_,_,fl,fr,ll,lr,_,rr⟩ := h
   exact ⟨lo,hi,fl,fr,ll,lr,rr⟩
