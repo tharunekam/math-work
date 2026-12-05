@@ -22,8 +22,14 @@ The 27-point example is a single plane. The requested 3-dimensional existence th
 
 ## Latest constructive checkpoint
 
-A translation-invariant Steiner triple system on 2,187 points now has 2754 distinct certified 27-point triangle hulls. They comprise 2025 cosets of 25 vector planes and 729 translates of a nonvector plane spanning the seven-dimensional ambient vector space. Filling unused directions by ordinary triples gives a complete pair design with some 9-point hulls. The remaining task is to achieve uniform plane size together with the registered four-point generation condition. See constructions/bose-host-verification.json and constructions/BosePlane27-receipt.json.
+A translation-invariant Steiner triple system on 2,187 points now has 2835 distinct certified 27-point triangle hulls. They comprise 2106 cosets of 26 vector planes and 729 translates of a nonvector plane spanning the seven-dimensional ambient vector space. Filling unused directions by ordinary triples gives a complete pair design with some 9-point hulls. The explicit completion has nonuniform plane sizes. See constructions/bose-host-verification.json and constructions/BosePlane27-receipt.json.
 
 A balanced completion in this translation class requires at least 162 free translation orbits and at least 663 grids with two pairs of short diagonals. See constructions/GRID-ORBIT-BOUND.md and constructions/GridOrbit.lean. The field representation obstructions for local 13-, 25-, and 27-point planes and the finite certificates are retained separately.
 
 All 22 declaration audit results, full command lines, raw compiler output and input hashes from successful run 47487817459 are checked into receipts/run-47487817459/. The prior full source archive is at commit 66f899ae342f2df67b8a252770447826d7975101. The current research sources are available as individual files.
+
+## Fixed-line obstruction and verified research status
+
+The particular Bose fragment cannot extend to a geometry whose triangle hulls all have 27 points. A seed of three points, 0, 3 and 26, forces 28 distinct points. Only 12 prescribed line orbits are needed. The proof and the complete witness are in constructions/BOSE-CLOSURE.md and constructions/BoseForced.lean. The existing family of 27-point planes remains an explicit local construction. Research has moved to testing other partial designs before extending them. The unrestricted original is still open.
+
+The pinned six-module audit was expanded successfully to 21 research modules and 221 named declarations. All exit codes were zero and every axiom set was checked. Full receipt, commands and compiler output are in receipts/run-47490470423/. Exact checked commit fafd1c3d91a2b4e701d058c31707a85158d3c4b5. Hosted run https://github.com/tharunekam/math-work/actions/runs/47490470423 .

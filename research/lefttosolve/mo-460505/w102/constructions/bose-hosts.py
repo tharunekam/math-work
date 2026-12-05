@@ -101,8 +101,21 @@ def extend(rem, ns, short, forbidden, selected, best, budget):
 if __name__=='__main__':
     import sys
     best=[]
-    for _ in range(int(sys.argv[1]) if len(sys.argv)>1 else 20):
-        if extend(set(range(36)),base_ns,1<<idx(s),0,[],best,[40]):break
+    if len(sys.argv)>2:
+        checkpoint=json.loads(Path(sys.argv[2]).read_text())
+        best=[(h['initial_long_orbit'],idx(tuple(h['other_vertex_on_occupied_support'])),
+              idx(tuple(h['third_vertex']))) for h in checkpoint['host_vertices']]
+    for trial in range(int(sys.argv[1]) if len(sys.argv)>1 else 20):
+        kept=[]
+        if best and trial%12:
+            kept=rng.sample(best,max(0,len(best)-rng.randint(4,12)))
+        ns=base_ns; native=1<<idx(s); forbidden=0
+        for i,v,a in kept:
+            new,sh,fs,_,_=next(t for t in options[i] if t[3:]==(v,a))
+            for u in names(sh&~native):
+                for h in names(native):forbidden|=restline(u,h)
+            ns|=new;native|=sh;forbidden|=fs
+        if extend(set(range(36))-{i for i,_,_ in kept},ns,native,forbidden,kept,best,[30]):break
     result={'candidate_counts':[len(x) for x in options],'placed':len(best),
             'host_vertices':[{'initial_long_orbit':i, 'existing_hole':PG[holes[i]],
                 'other_vertex_on_occupied_support':PG[v],'third_vertex':PG[a]} for i,v,a in best]}

@@ -5,7 +5,7 @@ from pathlib import Path
 
 root=Path(__file__).parent
 fragment=json.loads((root/'bose-fragment.json').read_text())
-selected=json.loads((root/'bose-hosts.json').read_text())
+selected=json.loads((root/globals().get('host_filename','bose-hosts.json')).read_text())
 zero=(0,)*7; vert=(0,)*6+(1,)
 def add(a,b):return tuple((x+y)%3 for x,y in zip(a,b))
 def neg(a):return tuple(-x%3 for x in a)
