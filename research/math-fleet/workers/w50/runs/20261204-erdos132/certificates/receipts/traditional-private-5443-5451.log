@@ -1,0 +1,1176 @@
+﻿2026-12-05T21:05:29.7879643Z Current runner version: '2.338.2'
+2026-12-05T21:05:29.7910217Z ##[group]Runner Image Provisioner
+2026-12-05T21:05:29.7911192Z Hosted Compute Agent
+2026-12-05T21:05:29.7911840Z Version: 20261111.635
+2026-12-05T21:05:29.7912662Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T21:05:29.7913425Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T21:05:29.7914292Z Worker ID: {12ab734d-c93f-491d-b7c7-ccc9dca6e9ad}
+2026-12-05T21:05:29.7915042Z Region: southcentralus
+2026-12-05T21:05:29.7915649Z Cloud: Azure
+2026-12-05T21:05:29.7916541Z ##[endgroup]
+2026-12-05T21:05:29.7918391Z ##[group]Operating System
+2026-12-05T21:05:29.7919061Z Ubuntu
+2026-12-05T21:05:29.7919809Z 24.04.5
+2026-12-05T21:05:29.7920409Z LTS
+2026-12-05T21:05:29.7921031Z ##[endgroup]
+2026-12-05T21:05:29.7921604Z ##[group]Runner Image
+2026-12-05T21:05:29.7922230Z Image: ubuntu-24.04-arm
+2026-12-05T21:05:29.7923003Z Version: 20261129.199.1
+2026-12-05T21:05:29.7924349Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-05T21:05:29.7926180Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199
+2026-12-05T21:05:29.7927593Z ##[endgroup]
+2026-12-05T21:05:29.7929347Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T21:05:29.7932661Z Contents: read
+2026-12-05T21:05:29.7933484Z Metadata: read
+2026-12-05T21:05:29.7934050Z ##[endgroup]
+2026-12-05T21:05:29.7937064Z Secret source: Actions
+2026-12-05T21:05:29.7938125Z Cache mode: write
+2026-12-05T21:05:29.7939029Z Prepare workflow directory
+2026-12-05T21:05:29.8338064Z Prepare all required actions
+2026-12-05T21:05:29.8415536Z Getting action download info
+2026-12-05T21:05:30.1090779Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T21:05:30.2231881Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T21:05:30.4142630Z Complete job name: rebuild (5443, 5451)
+2026-12-05T21:05:30.5133920Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T21:05:30.5135762Z with:
+2026-12-05T21:05:30.5136802Z   persist-credentials: false
+2026-12-05T21:05:30.5138555Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-05T21:05:30.5140203Z   repository: tharunekam/math-work
+2026-12-05T21:05:30.5144038Z   token: ***
+2026-12-05T21:05:30.5144687Z   ssh-strict: true
+2026-12-05T21:05:30.5145277Z   ssh-user: git
+2026-12-05T21:05:30.5145897Z   clean: true
+2026-12-05T21:05:30.5146847Z   sparse-checkout-cone-mode: true
+2026-12-05T21:05:30.5147574Z   fetch-depth: 1
+2026-12-05T21:05:30.5148250Z   fetch-tags: false
+2026-12-05T21:05:30.5148826Z   show-progress: true
+2026-12-05T21:05:30.5149435Z   lfs: false
+2026-12-05T21:05:30.5150036Z   submodules: false
+2026-12-05T21:05:30.5150721Z   set-safe-directory: true
+2026-12-05T21:05:30.5151520Z   allow-unsafe-pr-checkout: false
+2026-12-05T21:05:30.5152786Z ##[endgroup]
+2026-12-05T21:05:30.6082433Z Syncing repository: tharunekam/math-work
+2026-12-05T21:05:30.6084855Z ##[group]Getting Git version info
+2026-12-05T21:05:30.6085870Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-05T21:05:30.6087558Z [command]/usr/bin/git version
+2026-12-05T21:05:30.6107633Z git version 2.56.1
+2026-12-05T21:05:30.6125912Z ##[endgroup]
+2026-12-05T21:05:30.6140936Z Temporarily overriding HOME='/home/runner/work/_temp/f92c4008-8536-4063-94c1-6e2d05aed1e5' before making global git config changes
+2026-12-05T21:05:30.6158962Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T21:05:30.6161272Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T21:05:30.6179665Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-05T21:05:30.6184120Z ##[group]Initializing the repository
+2026-12-05T21:05:30.6188492Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-05T21:05:30.6260809Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T21:05:30.6262011Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T21:05:30.6263254Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T21:05:30.6264111Z hint: call:
+2026-12-05T21:05:30.6264758Z hint:
+2026-12-05T21:05:30.6265411Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T21:05:30.6266131Z hint:
+2026-12-05T21:05:30.6267203Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T21:05:30.6268219Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T21:05:30.6269166Z hint:
+2026-12-05T21:05:30.6269730Z hint: 	git branch -m <name>
+2026-12-05T21:05:30.6270298Z hint:
+2026-12-05T21:05:30.6271164Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T21:05:30.6272352Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-05T21:05:30.6274512Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T21:05:30.6312278Z ##[endgroup]
+2026-12-05T21:05:30.6313286Z ##[group]Disabling automatic garbage collection
+2026-12-05T21:05:30.6315058Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T21:05:30.6347261Z ##[endgroup]
+2026-12-05T21:05:30.6348294Z ##[group]Setting up auth
+2026-12-05T21:05:30.6352138Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T21:05:30.6385692Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T21:05:30.6685504Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T21:05:30.6717511Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T21:05:30.6936486Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T21:05:30.6968251Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T21:05:30.7197154Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T21:05:30.7238022Z ##[endgroup]
+2026-12-05T21:05:30.7239094Z ##[group]Fetching the repository
+2026-12-05T21:05:30.7246147Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +385499fdce772ede8df7d08b1eae1c8d809a4dc8:refs/remotes/origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-05T21:05:31.1393044Z From https://github.com/tharunekam/math-work
+2026-12-05T21:05:31.1394379Z  * [new ref]         385499fdce772ede8df7d08b1eae1c8d809a4dc8 -> origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-05T21:05:31.1397582Z ##[endgroup]
+2026-12-05T21:05:31.1398669Z ##[group]Determining the checkout info
+2026-12-05T21:05:31.1399787Z ##[endgroup]
+2026-12-05T21:05:31.1400908Z ##[group]Setting up sparse checkout
+2026-12-05T21:05:31.1405204Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/certificates research/math-fleet/workers/w50/runs/20261204-erdos132/checks cleanup/issue84-divisor-density-proof-review/checker
+2026-12-05T21:05:31.1440524Z ##[endgroup]
+2026-12-05T21:05:31.1441672Z ##[group]Checking out the ref
+2026-12-05T21:05:31.1444484Z [command]/usr/bin/git checkout --progress --force -B evidence/w50-erdos132-triangle-join-20261205-0840 refs/remotes/origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-05T21:05:33.5695490Z Updating files:   0% (1/657)
+2026-12-05T21:05:33.5697498Z Updating files:   1% (7/657)
+2026-12-05T21:05:33.5703488Z Updating files:   2% (14/657)
+2026-12-05T21:05:33.5704934Z Updating files:   3% (20/657)
+2026-12-05T21:05:33.5706060Z Updating files:   4% (27/657)
+2026-12-05T21:05:33.5713278Z Updating files:   5% (33/657)
+2026-12-05T21:05:33.5715347Z Updating files:   6% (40/657)
+2026-12-05T21:05:33.5720951Z Updating files:   7% (46/657)
+2026-12-05T21:05:33.5723053Z Updating files:   8% (53/657)
+2026-12-05T21:05:33.5725213Z Updating files:   9% (60/657)
+2026-12-05T21:05:33.5727000Z Updating files:  10% (66/657)
+2026-12-05T21:05:33.5732751Z Updating files:  11% (73/657)
+2026-12-05T21:05:33.5734524Z Updating files:  12% (79/657)
+2026-12-05T21:05:33.5735910Z Updating files:  13% (86/657)
+2026-12-05T21:05:33.5738966Z Updating files:  14% (92/657)
+2026-12-05T21:05:33.5740215Z Updating files:  15% (99/657)
+2026-12-05T21:05:33.5744120Z Updating files:  16% (106/657)
+2026-12-05T21:05:33.5745432Z Updating files:  17% (112/657)
+2026-12-05T21:05:33.5984836Z Updating files:  18% (119/657)
+2026-12-05T21:05:33.6121128Z Updating files:  19% (125/657)
+2026-12-05T21:05:33.6258752Z Updating files:  20% (132/657)
+2026-12-05T21:05:33.6488090Z Updating files:  21% (138/657)
+2026-12-05T21:05:33.7527654Z Updating files:  22% (145/657)
+2026-12-05T21:05:33.8353156Z Updating files:  23% (152/657)
+2026-12-05T21:05:33.8409323Z Updating files:  24% (158/657)
+2026-12-05T21:05:33.8598991Z Updating files:  25% (165/657)
+2026-12-05T21:05:33.8603552Z Updating files:  26% (171/657)
+2026-12-05T21:05:33.8606100Z Updating files:  27% (178/657)
+2026-12-05T21:05:33.8608390Z Updating files:  28% (184/657)
+2026-12-05T21:05:33.8611021Z Updating files:  29% (191/657)
+2026-12-05T21:05:33.8615641Z Updating files:  30% (198/657)
+2026-12-05T21:05:33.8617653Z Updating files:  31% (204/657)
+2026-12-05T21:05:33.8619713Z Updating files:  32% (211/657)
+2026-12-05T21:05:33.8622074Z Updating files:  33% (217/657)
+2026-12-05T21:05:33.8624571Z Updating files:  34% (224/657)
+2026-12-05T21:05:33.8627208Z Updating files:  35% (230/657)
+2026-12-05T21:05:33.8638380Z Updating files:  36% (237/657)
+2026-12-05T21:05:33.8639041Z Updating files:  37% (244/657)
+2026-12-05T21:05:33.8639499Z Updating files:  38% (250/657)
+2026-12-05T21:05:33.8641770Z Updating files:  39% (257/657)
+2026-12-05T21:05:33.8645351Z Updating files:  40% (263/657)
+2026-12-05T21:05:33.8647844Z Updating files:  41% (270/657)
+2026-12-05T21:05:33.8656718Z Updating files:  42% (276/657)
+2026-12-05T21:05:33.8659323Z Updating files:  43% (283/657)
+2026-12-05T21:05:33.8661582Z Updating files:  44% (290/657)
+2026-12-05T21:05:33.8663456Z Updating files:  45% (296/657)
+2026-12-05T21:05:33.8664848Z Updating files:  46% (303/657)
+2026-12-05T21:05:33.8666937Z Updating files:  47% (309/657)
+2026-12-05T21:05:33.8670744Z Updating files:  48% (316/657)
+2026-12-05T21:05:33.8672200Z Updating files:  49% (322/657)
+2026-12-05T21:05:33.8674350Z Updating files:  50% (329/657)
+2026-12-05T21:05:33.8676921Z Updating files:  51% (336/657)
+2026-12-05T21:05:33.8682423Z Updating files:  52% (342/657)
+2026-12-05T21:05:33.8684793Z Updating files:  53% (349/657)
+2026-12-05T21:05:33.8685378Z Updating files:  54% (355/657)
+2026-12-05T21:05:33.8735861Z Updating files:  55% (362/657)
+2026-12-05T21:05:33.8748404Z Updating files:  56% (368/657)
+2026-12-05T21:05:33.8791742Z Updating files:  57% (375/657)
+2026-12-05T21:05:33.8792757Z Updating files:  58% (382/657)
+2026-12-05T21:05:33.8803745Z Updating files:  59% (388/657)
+2026-12-05T21:05:33.8835774Z Updating files:  60% (395/657)
+2026-12-05T21:05:33.8869224Z Updating files:  61% (401/657)
+2026-12-05T21:05:33.8891762Z Updating files:  62% (408/657)
+2026-12-05T21:05:33.8904263Z Updating files:  63% (414/657)
+2026-12-05T21:05:33.8933756Z Updating files:  64% (421/657)
+2026-12-05T21:05:33.8944990Z Updating files:  65% (428/657)
+2026-12-05T21:05:33.8964593Z Updating files:  66% (434/657)
+2026-12-05T21:05:33.8976752Z Updating files:  67% (441/657)
+2026-12-05T21:05:33.8981626Z Updating files:  68% (447/657)
+2026-12-05T21:05:33.8983558Z Updating files:  69% (454/657)
+2026-12-05T21:05:33.8990691Z Updating files:  70% (460/657)
+2026-12-05T21:05:33.9002918Z Updating files:  71% (467/657)
+2026-12-05T21:05:33.9012596Z Updating files:  72% (474/657)
+2026-12-05T21:05:33.9028290Z Updating files:  73% (480/657)
+2026-12-05T21:05:33.9030921Z Updating files:  74% (487/657)
+2026-12-05T21:05:33.9045160Z Updating files:  75% (493/657)
+2026-12-05T21:05:33.9045857Z Updating files:  76% (500/657)
+2026-12-05T21:05:33.9056288Z Updating files:  77% (506/657)
+2026-12-05T21:05:33.9067328Z Updating files:  78% (513/657)
+2026-12-05T21:05:33.9068236Z Updating files:  79% (520/657)
+2026-12-05T21:05:33.9071668Z Updating files:  80% (526/657)
+2026-12-05T21:05:33.9078475Z Updating files:  81% (533/657)
+2026-12-05T21:05:33.9080555Z Updating files:  82% (539/657)
+2026-12-05T21:05:33.9082386Z Updating files:  83% (546/657)
+2026-12-05T21:05:33.9085574Z Updating files:  84% (552/657)
+2026-12-05T21:05:33.9088034Z Updating files:  85% (559/657)
+2026-12-05T21:05:33.9089959Z Updating files:  86% (566/657)
+2026-12-05T21:05:33.9092076Z Updating files:  87% (572/657)
+2026-12-05T21:05:33.9101223Z Updating files:  88% (579/657)
+2026-12-05T21:05:33.9102399Z Updating files:  89% (585/657)
+2026-12-05T21:05:33.9106812Z Updating files:  90% (592/657)
+2026-12-05T21:05:33.9108732Z Updating files:  91% (598/657)
+2026-12-05T21:05:33.9111479Z Updating files:  92% (605/657)
+2026-12-05T21:05:33.9112688Z Updating files:  93% (612/657)
+2026-12-05T21:05:33.9123437Z Updating files:  94% (618/657)
+2026-12-05T21:05:33.9125431Z Updating files:  95% (625/657)
+2026-12-05T21:05:33.9128374Z Updating files:  96% (631/657)
+2026-12-05T21:05:33.9130627Z Updating files:  97% (638/657)
+2026-12-05T21:05:33.9132861Z Updating files:  98% (644/657)
+2026-12-05T21:05:33.9135570Z Updating files:  99% (651/657)
+2026-12-05T21:05:33.9136089Z Updating files: 100% (657/657)
+2026-12-05T21:05:33.9136582Z Updating files: 100% (657/657), done.
+2026-12-05T21:05:34.1258106Z Switched to a new branch 'evidence/w50-erdos132-triangle-join-20261205-0840'
+2026-12-05T21:05:34.1259772Z branch 'evidence/w50-erdos132-triangle-join-20261205-0840' set up to track 'origin/evidence/w50-erdos132-triangle-join-20261205-0840'.
+2026-12-05T21:05:34.1290945Z ##[endgroup]
+2026-12-05T21:05:34.1330862Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T21:05:34.1354040Z 385499fdce772ede8df7d08b1eae1c8d809a4dc8
+2026-12-05T21:05:34.1363144Z ##[group]Removing auth
+2026-12-05T21:05:34.1366839Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T21:05:34.1395781Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T21:05:34.1615359Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T21:05:34.1637828Z http.https://github.com/.extraheader
+2026-12-05T21:05:34.1644820Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T21:05:34.1675673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T21:05:34.1892436Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T21:05:34.1921246Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T21:05:34.2139658Z ##[endgroup]
+2026-12-05T21:05:34.2349862Z ##[group]Run set -euo pipefail
+2026-12-05T21:05:34.2350500Z [36;1mset -euo pipefail[0m
+2026-12-05T21:05:34.2351103Z [36;1minstaller=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-05T21:05:34.2351801Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-05T21:05:34.2352801Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1[0m
+2026-12-05T21:05:34.2353395Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-05T21:05:34.2390080Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:05:34.2390515Z ##[endgroup]
+2026-12-05T21:05:34.2487430Z cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-05T21:05:34.2582204Z info: downloading installer
+2026-12-05T21:05:34.8278202Z info: default toolchain set to 'leanprover/lean4:v4.33.1'
+2026-12-05T21:05:34.8426023Z ##[group]Run set -euo pipefail
+2026-12-05T21:05:34.8426864Z [36;1mset -euo pipefail[0m
+2026-12-05T21:05:34.8427166Z [36;1mgit rev-parse HEAD[0m
+2026-12-05T21:05:34.8427936Z [36;1mpython 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/restore_retained_private_from_git.py' private work --first 5443 --last 5451 | tee private.log[0m
+2026-12-05T21:05:34.8428877Z [36;1mcp private.log work/private/kernel-5443.log[0m
+2026-12-05T21:05:34.8462326Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:05:34.8462678Z ##[endgroup]
+2026-12-05T21:05:34.8529109Z 385499fdce772ede8df7d08b1eae1c8d809a4dc8
+2026-12-05T21:05:39.8000437Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T21:05:39.8001211Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T21:05:39.8001748Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T21:05:39.8002400Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T21:05:39.8004845Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T21:05:39.8005383Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T21:05:40.2890762Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+2026-12-05T21:05:48.5765792Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-05T21:05:55.1226860Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T21:05:55.1233284Z 2c989eb1a4ed4eb6aad8eedf5b611e375cd4d562eec5eb2325bacc641dd50ac5 ProjectionR5443Masks0.lean
+2026-12-05T21:05:55.1234877Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp0kvw3ppn/ProjectionR5443Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks0.lean
+2026-12-05T21:06:02.0695404Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:02.0945128Z Axiom audit passed for ProjectionR5443Masks0.lean
+2026-12-05T21:06:02.0955046Z d43ddce06ca6973b0c6e95ae6c0fbf836f68456e28d25e57a2ee512d859601ea ProjectionR5443Masks1.lean
+2026-12-05T21:06:02.0956807Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmprmkcw2bp/ProjectionR5443Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks1.lean
+2026-12-05T21:06:08.9150883Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:08.9401610Z Axiom audit passed for ProjectionR5443Masks1.lean
+2026-12-05T21:06:08.9411662Z ded42498d5b5e744558559675ea42cd1e96b3e3482cb4b8882990086cc2a48f6 ProjectionR5443Masks2.lean
+2026-12-05T21:06:08.9412989Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp55wh70ro/ProjectionR5443Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks2.lean
+2026-12-05T21:06:15.2277148Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:15.2537209Z Axiom audit passed for ProjectionR5443Masks2.lean
+2026-12-05T21:06:15.2546715Z 74a31839cf77870b88bdf62f04d747fcc12c49725ce226df3b8f3a451ce8a0e7 ProjectionR5443Masks3.lean
+2026-12-05T21:06:15.2548684Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmps6sj1b06/ProjectionR5443Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks3.lean
+2026-12-05T21:06:20.9418717Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:20.9660454Z Axiom audit passed for ProjectionR5443Masks3.lean
+2026-12-05T21:06:20.9670005Z 3cb53638a51b72229f74d03aa98c6819aaff2e17d969df730f53cf17abdc5d93 ProjectionR5443Masks4.lean
+2026-12-05T21:06:20.9671552Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp8i100m74/ProjectionR5443Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks4.lean
+2026-12-05T21:06:26.0249428Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:26.0494641Z Axiom audit passed for ProjectionR5443Masks4.lean
+2026-12-05T21:06:26.0507737Z ad11bfb2595f0bedf1c7633813c18326a9cd3bdaadae53903901c8099df00227 ProjectionR5443Masks5.lean
+2026-12-05T21:06:26.0509226Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpwz4by_0s/ProjectionR5443Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks5.lean
+2026-12-05T21:06:32.6496444Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:32.6738810Z Axiom audit passed for ProjectionR5443Masks5.lean
+2026-12-05T21:06:32.6748673Z d9e0208a6290a13fa8481a575e3480aa22a37e8d829a1d0844a0c1d0d9ffbd36 ProjectionR5443Masks6.lean
+2026-12-05T21:06:32.6749985Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp1bl9nhsz/ProjectionR5443Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks6.lean
+2026-12-05T21:06:37.6848571Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:37.7092430Z Axiom audit passed for ProjectionR5443Masks6.lean
+2026-12-05T21:06:37.7102362Z 72e86faca90e12fb89b582ae72a1a436dd231416de75881aaa5b0f7cd22dea6c ProjectionR5443Masks7.lean
+2026-12-05T21:06:37.7105669Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp70s__o83/ProjectionR5443Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks7.lean
+2026-12-05T21:06:44.0349060Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:44.0592495Z Axiom audit passed for ProjectionR5443Masks7.lean
+2026-12-05T21:06:44.0601708Z cb1a4dd443d5aa8165543ba52c0325f20143285f39a9e2f7ca29a090357aeb48 ProjectionR5443Masks8.lean
+2026-12-05T21:06:44.0603427Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp3kdn6j_i/ProjectionR5443Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks8.lean
+2026-12-05T21:06:51.7266655Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:51.7507329Z Axiom audit passed for ProjectionR5443Masks8.lean
+2026-12-05T21:06:51.7516594Z e3a8eda16284357454173b28861391cd428f12d897d5ccd8d67ed3267e2dce31 ProjectionR5443Masks9.lean
+2026-12-05T21:06:51.7518196Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_5wuuimo/ProjectionR5443Masks9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks9.lean
+2026-12-05T21:06:53.6480562Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:53.6720269Z Axiom audit passed for ProjectionR5443Masks9.lean
+2026-12-05T21:06:53.6728851Z 19ce4500479f3fa5ead1cbffe3c0147ba22c9e14bdf18b67a2842c0e19331c7b ProjectionR5443Masks10.lean
+2026-12-05T21:06:53.6730362Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmphqxrwoiq/ProjectionR5443Masks10.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Masks10.lean
+2026-12-05T21:06:54.1388268Z 'Erdos132.Coverage.ProjectionRoot.R5443.mask323' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:06:54.1630753Z Axiom audit passed for ProjectionR5443Masks10.lean
+2026-12-05T21:06:54.1640833Z 4e2c9eb5a1719f3b96ddf036e6cf815636bcae1c3d1ac0f36e0a6bff12114a39 ProjectionR5443Rows0.lean
+2026-12-05T21:06:54.1642400Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp1dwgm_ny/ProjectionR5443Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Rows0.lean
+2026-12-05T21:06:56.9091343Z 'Erdos132.Coverage.ProjectionRoot.R5443.pairs1268_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:06:56.9354786Z Axiom audit passed for ProjectionR5443Rows0.lean
+2026-12-05T21:06:56.9368137Z acb2daf1b3c75e21ec49e062731b9c8f3cae0709bfd3a4cc62e1ba58868b279b ProjectionR5443Rows1.lean
+2026-12-05T21:06:56.9369660Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpj7nhvyiu/ProjectionR5443Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Rows1.lean
+2026-12-05T21:06:59.6113643Z 'Erdos132.Coverage.ProjectionRoot.R5443.pairs2935_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:06:59.6375979Z Axiom audit passed for ProjectionR5443Rows1.lean
+2026-12-05T21:06:59.6389404Z 2aee3aa048a9e41fdd77bf622642471970c0157a21730c2330d6d9546ccc6716 ProjectionR5443Rows2.lean
+2026-12-05T21:06:59.6390955Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpttonzvot/ProjectionR5443Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443Rows2.lean
+2026-12-05T21:07:01.0378980Z 'Erdos132.Coverage.ProjectionRoot.R5443.pairs3439_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:07:01.0627841Z Axiom audit passed for ProjectionR5443Rows2.lean
+2026-12-05T21:07:01.0637140Z 097610cbed09d736e29801e71bc06410f25b1e500cb46f0313e2f3049f55cb26 ProjectionR5443.lean
+2026-12-05T21:07:01.0638400Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpkazht5wr/ProjectionR5443.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5443.lean
+2026-12-05T21:07:01.4415201Z 'Erdos132.Coverage.ProjectionRoot.R5443.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:07:01.4416289Z 'Erdos132.Coverage.ProjectionRoot.R5443.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:07:01.4651420Z Axiom audit passed for ProjectionR5443.lean
+2026-12-05T21:07:01.4659766Z 7d5f893cbae85c7584a9f56f5a0a8e68e7aecdad4b388c3c74a47f5c9bc9cfd8 ProjectionR5444Masks0.lean
+2026-12-05T21:07:08.0550355Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpb3ywz640/ProjectionR5444Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks0.lean
+2026-12-05T21:07:08.0551927Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:08.0801394Z Axiom audit passed for ProjectionR5444Masks0.lean
+2026-12-05T21:07:08.0812750Z 3017be4a5f951bc2cf478f41ceda02eb305f9eace5c68c5d0c859c895b39e9ce ProjectionR5444Masks1.lean
+2026-12-05T21:07:08.0814100Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp5wm5q4wv/ProjectionR5444Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks1.lean
+2026-12-05T21:07:14.7804466Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:14.8046118Z Axiom audit passed for ProjectionR5444Masks1.lean
+2026-12-05T21:07:14.8055695Z c48617784c98206713768b2fbd98788d8c74837c099dc03e726a8847c1cac641 ProjectionR5444Masks2.lean
+2026-12-05T21:07:14.8057778Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp4c1suafx/ProjectionR5444Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks2.lean
+2026-12-05T21:07:19.8744952Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:19.8991781Z Axiom audit passed for ProjectionR5444Masks2.lean
+2026-12-05T21:07:19.9001792Z 23a296041780036ace65b51d5dffa1dcaac30217059972086bb549ce1c7ed39c ProjectionR5444Masks3.lean
+2026-12-05T21:07:19.9003304Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpb45nus17/ProjectionR5444Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks3.lean
+2026-12-05T21:07:25.1309433Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:25.1556729Z Axiom audit passed for ProjectionR5444Masks3.lean
+2026-12-05T21:07:25.1566260Z af0cb652d244114e42d8342ef0f1e15fac17ae72904fe1f45255caad0b478bdb ProjectionR5444Masks4.lean
+2026-12-05T21:07:25.1567879Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpkvr44xqp/ProjectionR5444Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks4.lean
+2026-12-05T21:07:30.7544415Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:30.7788383Z Axiom audit passed for ProjectionR5444Masks4.lean
+2026-12-05T21:07:30.7798046Z 083df71c169af260eb62f458d99e56bf537f15609149b1c9b5978967c2a73ace ProjectionR5444Masks5.lean
+2026-12-05T21:07:30.7799635Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpa1282a13/ProjectionR5444Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks5.lean
+2026-12-05T21:07:36.0205038Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:36.0445203Z Axiom audit passed for ProjectionR5444Masks5.lean
+2026-12-05T21:07:36.0454486Z 26c203ee275134e8e4fc7a02178574df4631ea161d4cf3dde7fa05890d14100f ProjectionR5444Masks6.lean
+2026-12-05T21:07:36.0455950Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpxbvl6df8/ProjectionR5444Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks6.lean
+2026-12-05T21:07:39.8964274Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:39.9205473Z Axiom audit passed for ProjectionR5444Masks6.lean
+2026-12-05T21:07:39.9214395Z 273c481b9e9fda4fef998cefdf3ed4cb5bc4f6c0e7cf2778e9fd21491b01de99 ProjectionR5444Masks7.lean
+2026-12-05T21:07:39.9215941Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpda9n7pur/ProjectionR5444Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks7.lean
+2026-12-05T21:07:48.8059621Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:48.8300382Z Axiom audit passed for ProjectionR5444Masks7.lean
+2026-12-05T21:07:48.8309233Z b0ea2645b57a22a3a3f766024bbe4a56c9e20b35448bea5a427ab36aad4f17fe ProjectionR5444Masks8.lean
+2026-12-05T21:07:48.8311106Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpw48ivjyd/ProjectionR5444Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Masks8.lean
+2026-12-05T21:07:52.2730433Z 'Erdos132.Coverage.ProjectionRoot.R5444.mask269' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:07:52.2971245Z Axiom audit passed for ProjectionR5444Masks8.lean
+2026-12-05T21:07:52.2981198Z 097c1e73d5271f54cd619c6ec81e5264108833686f819019b06523a7937b199b ProjectionR5444Rows0.lean
+2026-12-05T21:07:52.2982595Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp23cewl7_/ProjectionR5444Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Rows0.lean
+2026-12-05T21:07:54.8620320Z 'Erdos132.Coverage.ProjectionRoot.R5444.pairs807_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:07:54.8882899Z Axiom audit passed for ProjectionR5444Rows0.lean
+2026-12-05T21:07:54.8896603Z 6d228de517d339b7fe969a3ef42babaf8bae207a8a35207ada3a748af3e4ebf9 ProjectionR5444Rows1.lean
+2026-12-05T21:07:54.8898068Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpdr0z43wv/ProjectionR5444Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Rows1.lean
+2026-12-05T21:07:57.2314513Z 'Erdos132.Coverage.ProjectionRoot.R5444.pairs2447_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:07:57.2568590Z Axiom audit passed for ProjectionR5444Rows1.lean
+2026-12-05T21:07:57.2580420Z 16f37dda63d1ae20d390123f0c0312ab45cabeba2097b443a8bf25606e829c45 ProjectionR5444Rows2.lean
+2026-12-05T21:07:57.2581809Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpeeofvtm2/ProjectionR5444Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444Rows2.lean
+2026-12-05T21:07:58.8468160Z 'Erdos132.Coverage.ProjectionRoot.R5444.pairs3977_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:07:58.8719019Z Axiom audit passed for ProjectionR5444Rows2.lean
+2026-12-05T21:07:58.8728715Z 2a19ef8421d226db888dbd117ab56313844d19680c61d5ad16886fd5489f2ee9 ProjectionR5444.lean
+2026-12-05T21:07:58.8730164Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp1k36g53o/ProjectionR5444.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5444.lean
+2026-12-05T21:07:59.2575509Z 'Erdos132.Coverage.ProjectionRoot.R5444.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:07:59.2576752Z 'Erdos132.Coverage.ProjectionRoot.R5444.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:07:59.2815642Z Axiom audit passed for ProjectionR5444.lean
+2026-12-05T21:07:59.2823968Z 3a795e6949388fdf60857623fd4eb806967006145a42ed34132bf62346c39f0c ProjectionR5445Masks0.lean
+2026-12-05T21:07:59.2825457Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpta84xf8t/ProjectionR5445Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks0.lean
+2026-12-05T21:08:05.6017154Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:05.6261908Z Axiom audit passed for ProjectionR5445Masks0.lean
+2026-12-05T21:08:05.6271267Z 6548293450107281909af76e1e0f940eb37830bfd6dcd89c55e361df9e0b0243 ProjectionR5445Masks1.lean
+2026-12-05T21:08:05.6272801Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpjixs4ggo/ProjectionR5445Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks1.lean
+2026-12-05T21:08:11.8225511Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:11.8466112Z Axiom audit passed for ProjectionR5445Masks1.lean
+2026-12-05T21:08:11.8475606Z 93522c579bd5438206913ab7499db427c41881ccc0471a7df4ffd390699fc655 ProjectionR5445Masks2.lean
+2026-12-05T21:08:18.4342528Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpx1qyrted/ProjectionR5445Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks2.lean
+2026-12-05T21:08:18.4343914Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:18.4582815Z Axiom audit passed for ProjectionR5445Masks2.lean
+2026-12-05T21:08:18.4592834Z d062304d54b637689aa679af8d44e509f12d36f2b5e56e02a8e168de899d5c95 ProjectionR5445Masks3.lean
+2026-12-05T21:08:18.4594357Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpr5v9pbwx/ProjectionR5445Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks3.lean
+2026-12-05T21:08:25.4441896Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:25.4683294Z Axiom audit passed for ProjectionR5445Masks3.lean
+2026-12-05T21:08:25.4692432Z 68521bf6df605aa77209f58a6cac901b54cad38a0c32496fc6f02cf493b8cf0b ProjectionR5445Masks4.lean
+2026-12-05T21:08:25.4693882Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpegffvwzc/ProjectionR5445Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks4.lean
+2026-12-05T21:08:31.0278266Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:31.0522416Z Axiom audit passed for ProjectionR5445Masks4.lean
+2026-12-05T21:08:31.0532533Z 0d4a3abe1ae7fa28164557144e44e096367eda0ff9588f2d290966870e4e5a7c ProjectionR5445Masks5.lean
+2026-12-05T21:08:31.0533811Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp1cxsnweh/ProjectionR5445Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks5.lean
+2026-12-05T21:08:36.4123897Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:36.4363675Z Axiom audit passed for ProjectionR5445Masks5.lean
+2026-12-05T21:08:36.4372995Z 8dc2a890180d5fd6fb7c9132dc06b8ec9e10923e90e6e28788181199d0e16001 ProjectionR5445Masks6.lean
+2026-12-05T21:08:36.4374411Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmph4ij4k89/ProjectionR5445Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks6.lean
+2026-12-05T21:08:41.5073403Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:41.5318170Z Axiom audit passed for ProjectionR5445Masks6.lean
+2026-12-05T21:08:41.5327258Z 75facb2d04e09984c03d408a439c660cc8c08c92dfd8b61de704ab130c1be63e ProjectionR5445Masks7.lean
+2026-12-05T21:08:41.5328677Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpc38lwy67/ProjectionR5445Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks7.lean
+2026-12-05T21:08:46.9834684Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:47.0077040Z Axiom audit passed for ProjectionR5445Masks7.lean
+2026-12-05T21:08:47.0086481Z 7f81c71d3c4fbb009d600087cc9a28c2b1e25cfed121eee93d5e6c169de9f1fd ProjectionR5445Masks8.lean
+2026-12-05T21:08:47.0087883Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpy56x1h52/ProjectionR5445Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks8.lean
+2026-12-05T21:08:52.9849573Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:53.0094662Z Axiom audit passed for ProjectionR5445Masks8.lean
+2026-12-05T21:08:53.0104014Z faea0f633795dfd0ea5e5d4122c0f1bd0e3575959693f260d6f6fde899d3f0ff ProjectionR5445Masks9.lean
+2026-12-05T21:08:53.0105389Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp0rlftej9/ProjectionR5445Masks9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks9.lean
+2026-12-05T21:08:59.6227575Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:08:59.6473786Z Axiom audit passed for ProjectionR5445Masks9.lean
+2026-12-05T21:08:59.6483671Z fdcdf979253ca45e44743c1f4ac9878a06b1af9a7b6f4ae006c3ee368d25b067 ProjectionR5445Masks10.lean
+2026-12-05T21:08:59.6484969Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpn5f7s5y1/ProjectionR5445Masks10.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks10.lean
+2026-12-05T21:09:04.6908113Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:04.7153665Z Axiom audit passed for ProjectionR5445Masks10.lean
+2026-12-05T21:09:04.7163083Z e593a6ba5651336046ac1fb49ae22303d0c75f9af2964266c6479e5f4e04c41e ProjectionR5445Masks11.lean
+2026-12-05T21:09:04.7164387Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_zaf39_y/ProjectionR5445Masks11.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks11.lean
+2026-12-05T21:09:10.6705287Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:10.6947913Z Axiom audit passed for ProjectionR5445Masks11.lean
+2026-12-05T21:09:10.6957311Z 74b2474ac26001a093d528d1ef843b50f98b848bac1b52521bb03c66452649b2 ProjectionR5445Masks12.lean
+2026-12-05T21:09:10.6958668Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmprcvyjzyh/ProjectionR5445Masks12.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks12.lean
+2026-12-05T21:09:16.3665999Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:16.3906445Z Axiom audit passed for ProjectionR5445Masks12.lean
+2026-12-05T21:09:16.3915884Z 4361a580527e0e999d873c294244f3fa7cff7ecbd88627af0a6b12383c7904a7 ProjectionR5445Masks13.lean
+2026-12-05T21:09:16.3917319Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp2ey713r1/ProjectionR5445Masks13.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks13.lean
+2026-12-05T21:09:22.3675685Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:22.3922328Z Axiom audit passed for ProjectionR5445Masks13.lean
+2026-12-05T21:09:22.3931893Z a8fd492431db8bb4891e919f7ec271790716cc4d98029f187cab33fff7a601f3 ProjectionR5445Masks14.lean
+2026-12-05T21:09:22.3933513Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpwtgexk1d/ProjectionR5445Masks14.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks14.lean
+2026-12-05T21:09:28.0127630Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:28.0374314Z Axiom audit passed for ProjectionR5445Masks14.lean
+2026-12-05T21:09:28.0383935Z b63bdb15c73c3c5c4df4784a7571bdb83c50b9a74f2ba923bb750199219576de ProjectionR5445Masks15.lean
+2026-12-05T21:09:28.0385311Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmple04xs33/ProjectionR5445Masks15.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks15.lean
+2026-12-05T21:09:33.1624483Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask511' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:33.1880109Z Axiom audit passed for ProjectionR5445Masks15.lean
+2026-12-05T21:09:33.1888980Z c600ed551c5eeb4e2baabf0c531d03c320a9fe38ce76d38ef33959b8f4622923 ProjectionR5445Masks16.lean
+2026-12-05T21:09:33.1890574Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpp_vnziq6/ProjectionR5445Masks16.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks16.lean
+2026-12-05T21:09:39.1166691Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask543' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:39.1414901Z Axiom audit passed for ProjectionR5445Masks16.lean
+2026-12-05T21:09:39.1423567Z 0b6ca71aed27856ba0c7cb7850636108f2422c54e3c97cb4af654a8f70afc275 ProjectionR5445Masks17.lean
+2026-12-05T21:09:39.1425093Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpgizl0i95/ProjectionR5445Masks17.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks17.lean
+2026-12-05T21:09:45.3384201Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask575' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:45.3626733Z Axiom audit passed for ProjectionR5445Masks17.lean
+2026-12-05T21:09:45.3635984Z 4178503be375f56745588b466b06614fd1b3cb65355d39a975be135049c19ed1 ProjectionR5445Masks18.lean
+2026-12-05T21:09:45.3637677Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp0ea287w7/ProjectionR5445Masks18.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks18.lean
+2026-12-05T21:09:52.0992974Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask607' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:52.1244643Z Axiom audit passed for ProjectionR5445Masks18.lean
+2026-12-05T21:09:52.1254070Z c6e57490bcc3e84cedc8cf41a832c96596dcb21d1da3fcf02301afc28def8392 ProjectionR5445Masks19.lean
+2026-12-05T21:09:56.0988488Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpw_brse5n/ProjectionR5445Masks19.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks19.lean
+2026-12-05T21:09:56.0989841Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask639' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:56.1228221Z Axiom audit passed for ProjectionR5445Masks19.lean
+2026-12-05T21:09:56.1236670Z be6af6e54245d2fc000060945d981690dc4b84fdce3964961b1c12b197b04c32 ProjectionR5445Masks20.lean
+2026-12-05T21:09:56.1238143Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_0swi752/ProjectionR5445Masks20.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks20.lean
+2026-12-05T21:09:59.7972974Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask671' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:09:59.8221072Z Axiom audit passed for ProjectionR5445Masks20.lean
+2026-12-05T21:09:59.8231105Z 5d5e4613c8f1167f656df0300ca9f9946d0b4f5c166ed519167532263a4ab792 ProjectionR5445Masks21.lean
+2026-12-05T21:09:59.8232609Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpgx0ysz8u/ProjectionR5445Masks21.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks21.lean
+2026-12-05T21:10:03.1026805Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask703' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:03.1275857Z Axiom audit passed for ProjectionR5445Masks21.lean
+2026-12-05T21:10:03.1286215Z f71cd403023d285ac1bdb28cd6fa648be5e535d917fd3cc0685b22578e58e67a ProjectionR5445Masks22.lean
+2026-12-05T21:10:03.1288565Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmphgy0c6_h/ProjectionR5445Masks22.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks22.lean
+2026-12-05T21:10:06.8945160Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask735' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:06.9201246Z Axiom audit passed for ProjectionR5445Masks22.lean
+2026-12-05T21:10:06.9210886Z a94a52876b404692183c586be712a6d2cd2a2018454bde586f0b08a8e94d0e35 ProjectionR5445Masks23.lean
+2026-12-05T21:10:06.9212192Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpjpif2d9k/ProjectionR5445Masks23.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks23.lean
+2026-12-05T21:10:10.6643695Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask767' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:10.6885824Z Axiom audit passed for ProjectionR5445Masks23.lean
+2026-12-05T21:10:10.6895191Z 7d73681d4a06d174be154170bfe743e3b146ae197eb620381d7032413fdde58f ProjectionR5445Masks24.lean
+2026-12-05T21:10:10.6896673Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpbz8mrue9/ProjectionR5445Masks24.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks24.lean
+2026-12-05T21:10:15.4637815Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask799' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:15.4880909Z Axiom audit passed for ProjectionR5445Masks24.lean
+2026-12-05T21:10:15.4890607Z cfafc4cdb386a52fea37c4a54fc541af07725ae08b54648dc56da0779df0af26 ProjectionR5445Masks25.lean
+2026-12-05T21:10:15.4891927Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp978p7cdf/ProjectionR5445Masks25.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks25.lean
+2026-12-05T21:10:20.5385735Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask831' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:20.5628311Z Axiom audit passed for ProjectionR5445Masks25.lean
+2026-12-05T21:10:20.5637280Z b702109da49d2e41d467970fd6fac1c37a3f8cb84bae05b8d4ca2ba5ff2ea412 ProjectionR5445Masks26.lean
+2026-12-05T21:10:20.5638612Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp3klvawwg/ProjectionR5445Masks26.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks26.lean
+2026-12-05T21:10:26.4766838Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask863' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:26.5025527Z Axiom audit passed for ProjectionR5445Masks26.lean
+2026-12-05T21:10:26.5035184Z c4026db9d2738f2e85969533b16afd890b4e111c1ba015e870b0ac2876a26104 ProjectionR5445Masks27.lean
+2026-12-05T21:10:26.5036693Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpkk4ljmgo/ProjectionR5445Masks27.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks27.lean
+2026-12-05T21:10:29.6707960Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask895' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:29.6953629Z Axiom audit passed for ProjectionR5445Masks27.lean
+2026-12-05T21:10:29.6963030Z 296fc0a1b49f258196f66df0e05b488d46759958fb05c3b1e8ea879f11fd2b27 ProjectionR5445Masks28.lean
+2026-12-05T21:10:29.6964374Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp94pd709t/ProjectionR5445Masks28.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks28.lean
+2026-12-05T21:10:33.6741806Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask927' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:33.6986968Z Axiom audit passed for ProjectionR5445Masks28.lean
+2026-12-05T21:10:33.6997117Z 37c16754a570c8c0522a6c0dbf5af1d1bb4cf896c103acfc75ef45fd32955d79 ProjectionR5445Masks29.lean
+2026-12-05T21:10:33.6998750Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpk2me3zci/ProjectionR5445Masks29.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks29.lean
+2026-12-05T21:10:37.2262739Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask959' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:37.2521429Z Axiom audit passed for ProjectionR5445Masks29.lean
+2026-12-05T21:10:37.2531272Z 1d198fe33a0c22eed6695014ce4f1983b72708e9cb2bc8e6f6a5848f82f8d131 ProjectionR5445Masks30.lean
+2026-12-05T21:10:37.2532567Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp0myulp4l/ProjectionR5445Masks30.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks30.lean
+2026-12-05T21:10:41.5624298Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask991' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:41.5877612Z Axiom audit passed for ProjectionR5445Masks30.lean
+2026-12-05T21:10:41.5888177Z 8c646c79d7655bf8979fc8a430988fe77536994ec19ec00aa69aa9d11fc486b1 ProjectionR5445Masks31.lean
+2026-12-05T21:10:41.5889534Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpd0fptncv/ProjectionR5445Masks31.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks31.lean
+2026-12-05T21:10:44.6341550Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask1023' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:44.6584729Z Axiom audit passed for ProjectionR5445Masks31.lean
+2026-12-05T21:10:44.6594196Z 8836328e1fe4c6299965a91181f0f38a4054b3411edf5cc0b11264b6afbb0d81 ProjectionR5445Masks32.lean
+2026-12-05T21:10:44.6595564Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpydgl77_k/ProjectionR5445Masks32.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks32.lean
+2026-12-05T21:10:50.8657965Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask1055' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:50.8903000Z Axiom audit passed for ProjectionR5445Masks32.lean
+2026-12-05T21:10:50.8912450Z 05114308f718a9e2bab6ce20628b2d9239bb060f11d34aaac657e1061c42bed3 ProjectionR5445Masks33.lean
+2026-12-05T21:10:50.8913778Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpzy61gok3/ProjectionR5445Masks33.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Masks33.lean
+2026-12-05T21:10:58.4119481Z 'Erdos132.Coverage.ProjectionRoot.R5445.mask1071' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:10:58.4354430Z Axiom audit passed for ProjectionR5445Masks33.lean
+2026-12-05T21:10:58.4363917Z 284f30558d15f5a4aa3e8a5673f74f6d960725cee775e7bd4edebb219ce91dec ProjectionR5445Rows0.lean
+2026-12-05T21:10:58.4365224Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp5lxmvod9/ProjectionR5445Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows0.lean
+2026-12-05T21:11:02.0157729Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs766_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:02.0421624Z Axiom audit passed for ProjectionR5445Rows0.lean
+2026-12-05T21:11:02.0433566Z e512f68854320e1fb3a88fd94e6e111408baa55733cc495bbb25039d70a1964f ProjectionR5445Rows1.lean
+2026-12-05T21:11:02.0434908Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_cqwbpk2/ProjectionR5445Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows1.lean
+2026-12-05T21:11:05.6299267Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs1014_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:05.6562600Z Axiom audit passed for ProjectionR5445Rows1.lean
+2026-12-05T21:11:05.6574044Z 5abffa6ef7abeec01a1bb4f53424e8fd3b7c30c25aa9ba7f9d54703a7a9e5b03 ProjectionR5445Rows2.lean
+2026-12-05T21:11:05.6575396Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp5rgwps57/ProjectionR5445Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows2.lean
+2026-12-05T21:11:09.0146391Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs2028_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:09.0407778Z Axiom audit passed for ProjectionR5445Rows2.lean
+2026-12-05T21:11:09.0418846Z c25af2d4fd46f95f6f70f9de0ed5986d2f0b801a7675901258a8121136dd1e86 ProjectionR5445Rows3.lean
+2026-12-05T21:11:09.0420226Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpyd6d7ei6/ProjectionR5445Rows3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows3.lean
+2026-12-05T21:11:12.9069449Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs2567_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:12.9331912Z Axiom audit passed for ProjectionR5445Rows3.lean
+2026-12-05T21:11:12.9343980Z 4bbf8939b0a5ba77603dd6c0dde1b466301ac03bafb5affb0de23681b870d68d ProjectionR5445Rows4.lean
+2026-12-05T21:11:12.9345464Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmps79mvt2v/ProjectionR5445Rows4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows4.lean
+2026-12-05T21:11:17.2193995Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs2805_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:17.2464899Z Axiom audit passed for ProjectionR5445Rows4.lean
+2026-12-05T21:11:17.2479188Z 32b1930a4ecec71d74ffe357748dcc16dcf458044eca3fb7ff9d0ea0fbf56f3e ProjectionR5445Rows5.lean
+2026-12-05T21:11:17.2480687Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp23_latyo/ProjectionR5445Rows5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows5.lean
+2026-12-05T21:11:21.1693881Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs3195_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:21.1974701Z Axiom audit passed for ProjectionR5445Rows5.lean
+2026-12-05T21:11:21.1987885Z 81b1fd13711067d16db4abeead9530331b74a2f749545834813f0fd022c540c9 ProjectionR5445Rows6.lean
+2026-12-05T21:11:21.1989414Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpft8io7kq/ProjectionR5445Rows6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows6.lean
+2026-12-05T21:11:24.6475187Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs3391_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:24.6757971Z Axiom audit passed for ProjectionR5445Rows6.lean
+2026-12-05T21:11:24.6769716Z 882759100c73d08032f61723b33a9e69edb77cfb65e910ba602bd72b2d99b774 ProjectionR5445Rows7.lean
+2026-12-05T21:11:28.4861496Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpi7ks39hf/ProjectionR5445Rows7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows7.lean
+2026-12-05T21:11:28.4863317Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs3827_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:28.5125036Z Axiom audit passed for ProjectionR5445Rows7.lean
+2026-12-05T21:11:28.5137154Z c65997476470b58ac68fddb14c54706fca854a17da4b0677dedbe79c47ec24f5 ProjectionR5445Rows8.lean
+2026-12-05T21:11:28.5138877Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmph9s5rgzd/ProjectionR5445Rows8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows8.lean
+2026-12-05T21:11:32.1247687Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs3920_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:32.1510154Z Axiom audit passed for ProjectionR5445Rows8.lean
+2026-12-05T21:11:32.1521575Z 24285f40f4ab28821d375d5bf4dd466d76e44b5f1d35adda22ac1da00367f4e6 ProjectionR5445Rows9.lean
+2026-12-05T21:11:32.1523116Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpn9q_2svh/ProjectionR5445Rows9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows9.lean
+2026-12-05T21:11:35.6940863Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs4023_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:35.7208320Z Axiom audit passed for ProjectionR5445Rows9.lean
+2026-12-05T21:11:35.7219715Z ad5e2b57ed02c419030d23eb46529d3ebfb5cb67ae118edc38d00379c83fff0e ProjectionR5445Rows10.lean
+2026-12-05T21:11:35.7221247Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpcrbz4oh4/ProjectionR5445Rows10.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows10.lean
+2026-12-05T21:11:39.2595638Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs4073_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:39.2862015Z Axiom audit passed for ProjectionR5445Rows10.lean
+2026-12-05T21:11:39.2873073Z 635d53c9fd5fb0430badd6a58ad594ce96650500bf9fdb2143b0a0569baecd0b ProjectionR5445Rows11.lean
+2026-12-05T21:11:39.2874627Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpuro4mdnl/ProjectionR5445Rows11.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445Rows11.lean
+2026-12-05T21:11:41.1980185Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs4095_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:41.2233531Z Axiom audit passed for ProjectionR5445Rows11.lean
+2026-12-05T21:11:41.2242997Z 823728ac07872d8a482fef7566bb0c95887a31e3f2cb1a4db0790764350b5c70 ProjectionR5445.lean
+2026-12-05T21:11:41.2244423Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmppdzn9dhi/ProjectionR5445.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5445.lean
+2026-12-05T21:11:48.4972109Z 'Erdos132.Coverage.ProjectionRoot.R5445.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:48.4973182Z 'Erdos132.Coverage.ProjectionRoot.R5445.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:11:48.5210690Z Axiom audit passed for ProjectionR5445.lean
+2026-12-05T21:11:48.5219962Z 33d576ada9fe8a493ff9ad39a946d0dee4ae379afc877469ef3c1a3f4ef07c45 ProjectionR5446Masks0.lean
+2026-12-05T21:11:48.5221244Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpb5lv73lo/ProjectionR5446Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks0.lean
+2026-12-05T21:11:55.2570237Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:11:55.2819650Z Axiom audit passed for ProjectionR5446Masks0.lean
+2026-12-05T21:11:55.2829221Z dfea0d25a0787652408abf531451d62e3513ec9bedea6c3bbf17fb46d9d2459a ProjectionR5446Masks1.lean
+2026-12-05T21:11:55.2830515Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpzgdowrmz/ProjectionR5446Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks1.lean
+2026-12-05T21:12:01.3525218Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:01.3771597Z Axiom audit passed for ProjectionR5446Masks1.lean
+2026-12-05T21:12:01.3781214Z 8ea763a8de47bd49394260942eb80a9799ee274385d8628e7d591f1d7e570681 ProjectionR5446Masks2.lean
+2026-12-05T21:12:01.3782523Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpwkea1pyb/ProjectionR5446Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks2.lean
+2026-12-05T21:12:07.4376919Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:07.4618422Z Axiom audit passed for ProjectionR5446Masks2.lean
+2026-12-05T21:12:07.4628585Z 9f7b05819e4272dba717b1709b693db0abb24284d85980df6665c1d5210980a7 ProjectionR5446Masks3.lean
+2026-12-05T21:12:07.4629953Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpnaq2bs_n/ProjectionR5446Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks3.lean
+2026-12-05T21:12:13.7339846Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:13.7583972Z Axiom audit passed for ProjectionR5446Masks3.lean
+2026-12-05T21:12:13.7593409Z 49640690457bc7e3f32066573f25256554b5b5f6538ea1ff020ad510fdc13207 ProjectionR5446Masks4.lean
+2026-12-05T21:12:13.7594728Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpom4fy7tr/ProjectionR5446Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks4.lean
+2026-12-05T21:12:19.6834631Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:19.7084204Z Axiom audit passed for ProjectionR5446Masks4.lean
+2026-12-05T21:12:19.7095934Z 1432c94e41cdf0d5fee7e484411673e958b65108cd92dad051c626372c292c1d ProjectionR5446Masks5.lean
+2026-12-05T21:12:19.7097422Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp5_pfgxpl/ProjectionR5446Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks5.lean
+2026-12-05T21:12:26.2067499Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:26.2327710Z Axiom audit passed for ProjectionR5446Masks5.lean
+2026-12-05T21:12:26.2337575Z 5618c19bb5879b0e8c6e49c0a34e5c8c2fef70ef70efbedf650f1144fb805e1e ProjectionR5446Masks6.lean
+2026-12-05T21:12:26.2338897Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_ni7hzwm/ProjectionR5446Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks6.lean
+2026-12-05T21:12:31.4178155Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:31.4437306Z Axiom audit passed for ProjectionR5446Masks6.lean
+2026-12-05T21:12:31.4447155Z 9191fdbb97612e7410b7921d8e7b8d8d675980bf6ec85802ad2969da43499f98 ProjectionR5446Masks7.lean
+2026-12-05T21:12:31.4448716Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpolo22lim/ProjectionR5446Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks7.lean
+2026-12-05T21:12:35.9057270Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:35.9303887Z Axiom audit passed for ProjectionR5446Masks7.lean
+2026-12-05T21:12:35.9312902Z d5500de8710b17ef9f1c9d1a6d5768df59b69cf7259b1518ed5274525bb6815d ProjectionR5446Masks8.lean
+2026-12-05T21:12:35.9314813Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp19ob5npt/ProjectionR5446Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks8.lean
+2026-12-05T21:12:42.2177574Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:42.2430646Z Axiom audit passed for ProjectionR5446Masks8.lean
+2026-12-05T21:12:42.2440112Z a5f41c43b28727449fbc533b96f2eb63a225f95d4eea60a54f7fa3372dc5dfeb ProjectionR5446Masks9.lean
+2026-12-05T21:12:42.2441630Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmps21kltan/ProjectionR5446Masks9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Masks9.lean
+2026-12-05T21:12:49.1311541Z 'Erdos132.Coverage.ProjectionRoot.R5446.mask299' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:12:49.1561836Z Axiom audit passed for ProjectionR5446Masks9.lean
+2026-12-05T21:12:49.1571219Z db47286c2d5f73062b56ba2ee00090f53fd9e0a6dd9ab40e4dc426286574d5ee ProjectionR5446Rows0.lean
+2026-12-05T21:12:49.1572719Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpqi8yk4rm/ProjectionR5446Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Rows0.lean
+2026-12-05T21:12:51.6646022Z 'Erdos132.Coverage.ProjectionRoot.R5446.pairs953_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:12:51.6909670Z Axiom audit passed for ProjectionR5446Rows0.lean
+2026-12-05T21:12:51.6920810Z 45b3cd6c9801bd94db275c9b1c6b22cc5c5448bb0686c834af53f2281e47f2d8 ProjectionR5446Rows1.lean
+2026-12-05T21:12:51.6922258Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpco9kfomm/ProjectionR5446Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Rows1.lean
+2026-12-05T21:12:54.1907596Z 'Erdos132.Coverage.ProjectionRoot.R5446.pairs1550_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:12:54.2174313Z Axiom audit passed for ProjectionR5446Rows1.lean
+2026-12-05T21:12:54.2185395Z bfdce0bcb20812905502e92c32b6ab4659383ae4bdb278df4f369d85de33b13d ProjectionR5446Rows2.lean
+2026-12-05T21:12:54.2186946Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpiiuhdlf_/ProjectionR5446Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446Rows2.lean
+2026-12-05T21:12:56.5527831Z 'Erdos132.Coverage.ProjectionRoot.R5446.pairs3337_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:12:56.5792530Z Axiom audit passed for ProjectionR5446Rows2.lean
+2026-12-05T21:12:56.5802401Z eed332169dd2fe87b56823e1c8ef422e67d267677c777953fc3996dceaff5176 ProjectionR5446.lean
+2026-12-05T21:12:56.5803874Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpzgcsli51/ProjectionR5446.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5446.lean
+2026-12-05T21:12:56.9784275Z 'Erdos132.Coverage.ProjectionRoot.R5446.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:12:56.9785169Z 'Erdos132.Coverage.ProjectionRoot.R5446.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:12:57.0025311Z Axiom audit passed for ProjectionR5446.lean
+2026-12-05T21:12:57.0034137Z ed07db33a0a53fcac09bfe3197b504ae90290be44252d98d8300bdf157b4bef0 ProjectionR5447Masks0.lean
+2026-12-05T21:12:57.0036042Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpck_eo78m/ProjectionR5447Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks0.lean
+2026-12-05T21:13:03.9946881Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:04.0197216Z Axiom audit passed for ProjectionR5447Masks0.lean
+2026-12-05T21:13:04.0206623Z a9a91fdbe0d8c7b0db5a45f8853e4ee0d0736e1c0d16c3cde62127d9b8ee250f ProjectionR5447Masks1.lean
+2026-12-05T21:13:04.0208309Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp9ogx8wdx/ProjectionR5447Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks1.lean
+2026-12-05T21:13:09.9115282Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:09.9374146Z Axiom audit passed for ProjectionR5447Masks1.lean
+2026-12-05T21:13:09.9383648Z c28b9eada25127aca77e357313c04f6cf740aee3a9c48af59ef7d06368e8aba9 ProjectionR5447Masks2.lean
+2026-12-05T21:13:09.9385196Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpzxbfkyvq/ProjectionR5447Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks2.lean
+2026-12-05T21:13:15.9921335Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:16.0175509Z Axiom audit passed for ProjectionR5447Masks2.lean
+2026-12-05T21:13:16.0185045Z eea2f4296e8b61211a747e42e10a5991b20c747f353b4f7765a6dc2815448d55 ProjectionR5447Masks3.lean
+2026-12-05T21:13:16.0186445Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpbu21onw8/ProjectionR5447Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks3.lean
+2026-12-05T21:13:21.7412630Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:21.7662056Z Axiom audit passed for ProjectionR5447Masks3.lean
+2026-12-05T21:13:21.7671611Z a1be81ba5662c5259caa025a5d4958ebc7ef2fa9ffafdbb21ebb7d942294b7a8 ProjectionR5447Masks4.lean
+2026-12-05T21:13:21.7672946Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpnmpkjwp1/ProjectionR5447Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks4.lean
+2026-12-05T21:13:27.4567357Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:27.4820841Z Axiom audit passed for ProjectionR5447Masks4.lean
+2026-12-05T21:13:27.4830317Z 9a0a8ef56a173baa661ae8ac7bbd6283a128fa03725614e481642df03a7e4be1 ProjectionR5447Masks5.lean
+2026-12-05T21:13:27.4831665Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpmv1jdxu4/ProjectionR5447Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks5.lean
+2026-12-05T21:13:32.5463331Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:32.5710163Z Axiom audit passed for ProjectionR5447Masks5.lean
+2026-12-05T21:13:32.5719459Z cf60df52ace171cb1ea87b145b64550f8b0361a9311e2e080bdb4559b38b9522 ProjectionR5447Masks6.lean
+2026-12-05T21:13:32.5720982Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmphyzydqrp/ProjectionR5447Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks6.lean
+2026-12-05T21:13:38.2144702Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:38.2393701Z Axiom audit passed for ProjectionR5447Masks6.lean
+2026-12-05T21:13:38.2403322Z ab1f0f98e68321c7cec15cece9469a7af23185a116717e33216f32a5a33f18e5 ProjectionR5447Masks7.lean
+2026-12-05T21:13:38.2404809Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpiczr294g/ProjectionR5447Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks7.lean
+2026-12-05T21:13:44.3971862Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:44.4215131Z Axiom audit passed for ProjectionR5447Masks7.lean
+2026-12-05T21:13:44.4224538Z 2fe08084b1f9b12345553deabdaf2c070ee49a82ba801d197b07e8b755203515 ProjectionR5447Masks8.lean
+2026-12-05T21:13:44.4225858Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp7v8s5ieg/ProjectionR5447Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks8.lean
+2026-12-05T21:13:49.7632982Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:49.7880617Z Axiom audit passed for ProjectionR5447Masks8.lean
+2026-12-05T21:13:49.7889317Z 409e2e590be259e0d3d2a05ba024967134c18e26a095d114acbb4c1ecf5703bf ProjectionR5447Masks9.lean
+2026-12-05T21:13:49.7890608Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpa86y7h3h/ProjectionR5447Masks9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks9.lean
+2026-12-05T21:13:55.7573988Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:13:55.7819667Z Axiom audit passed for ProjectionR5447Masks9.lean
+2026-12-05T21:13:55.7828948Z 811f4a76875f115a2269578bd023acb6195e6e9b469f06ba153793e73aa207c1 ProjectionR5447Masks10.lean
+2026-12-05T21:13:55.7830303Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp1n5hw6b8/ProjectionR5447Masks10.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks10.lean
+2026-12-05T21:14:01.4249352Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:01.4503522Z Axiom audit passed for ProjectionR5447Masks10.lean
+2026-12-05T21:14:01.4513520Z 31cdb41cd04a848600965233de88cb1d27a31434072703de9d9dc2c06e2ccc1c ProjectionR5447Masks11.lean
+2026-12-05T21:14:01.4514839Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmphncu5y85/ProjectionR5447Masks11.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks11.lean
+2026-12-05T21:14:06.8594586Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:06.8845308Z Axiom audit passed for ProjectionR5447Masks11.lean
+2026-12-05T21:14:06.8854528Z 00f45da500cb75aa06666be484affc1893089d41f36f73eb40fd6b7fced64e6e ProjectionR5447Masks12.lean
+2026-12-05T21:14:06.8855857Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpw2xnzf14/ProjectionR5447Masks12.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks12.lean
+2026-12-05T21:14:13.1169800Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:13.1425413Z Axiom audit passed for ProjectionR5447Masks12.lean
+2026-12-05T21:14:13.1433836Z 9598c35e73ecc0bd98fb8e82c48848d774ba9877ba449572bc2bb91d08babf64 ProjectionR5447Masks13.lean
+2026-12-05T21:14:13.1435137Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpakimzwy2/ProjectionR5447Masks13.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks13.lean
+2026-12-05T21:14:19.2650950Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:19.2898628Z Axiom audit passed for ProjectionR5447Masks13.lean
+2026-12-05T21:14:19.2908099Z 95ee5f81a5c1d4fe9b32dcf9f550aa9fb43d196860d04ecd6e472083138a1adf ProjectionR5447Masks14.lean
+2026-12-05T21:14:19.2909748Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpjt32yt1c/ProjectionR5447Masks14.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks14.lean
+2026-12-05T21:14:25.2768818Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:25.3019549Z Axiom audit passed for ProjectionR5447Masks14.lean
+2026-12-05T21:14:25.3036248Z de38765c2462f21bab0581b691cd014c6bd27a9666c3aa22a65f59cbda45e76e ProjectionR5447Masks15.lean
+2026-12-05T21:14:25.3037645Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpcm6099ax/ProjectionR5447Masks15.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks15.lean
+2026-12-05T21:14:28.9547221Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask511' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:28.9794506Z Axiom audit passed for ProjectionR5447Masks15.lean
+2026-12-05T21:14:28.9804736Z 7c1575b1cd1e12aa47b5c8ae5273c03dea2e317c6c8a1433ca8325602bba9f39 ProjectionR5447Masks16.lean
+2026-12-05T21:14:28.9806107Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpsijiedna/ProjectionR5447Masks16.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks16.lean
+2026-12-05T21:14:32.5829026Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask543' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:32.6076537Z Axiom audit passed for ProjectionR5447Masks16.lean
+2026-12-05T21:14:32.6085463Z 040275ac55e687e6c43c6100a570b064d5bb447838b3e20ac2689424bfc07d3b ProjectionR5447Masks17.lean
+2026-12-05T21:14:32.6086916Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpkgispa1p/ProjectionR5447Masks17.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks17.lean
+2026-12-05T21:14:36.2103350Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask575' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:36.2351543Z Axiom audit passed for ProjectionR5447Masks17.lean
+2026-12-05T21:14:36.2360392Z 1a947902bf0ce4c7f4c7e5b84e8b9baba28f97492edb2af4cb580398b91910a5 ProjectionR5447Masks18.lean
+2026-12-05T21:14:36.2361740Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmppj5fmnt6/ProjectionR5447Masks18.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks18.lean
+2026-12-05T21:14:40.7420274Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask607' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:40.7668955Z Axiom audit passed for ProjectionR5447Masks18.lean
+2026-12-05T21:14:40.7678175Z 95377e24fa123b369f3f4446972a3c7b65286aa4cd873be3b76c8be0e6192c64 ProjectionR5447Masks19.lean
+2026-12-05T21:14:40.7679605Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp5p1mi2ou/ProjectionR5447Masks19.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks19.lean
+2026-12-05T21:14:45.2159490Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask639' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:45.2414509Z Axiom audit passed for ProjectionR5447Masks19.lean
+2026-12-05T21:14:45.2424697Z 4425652ffb0923a1682836a0bf65be4e1f5627cdc15a5594f15a3c1ccb62345b ProjectionR5447Masks20.lean
+2026-12-05T21:14:45.2426020Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpy8bcn_cy/ProjectionR5447Masks20.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks20.lean
+2026-12-05T21:14:48.9601473Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask671' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:48.9845964Z Axiom audit passed for ProjectionR5447Masks20.lean
+2026-12-05T21:14:48.9855317Z fa18112ec2f33e56626e15ee9e15f26d50be93830fcf385048a71150cc020328 ProjectionR5447Masks21.lean
+2026-12-05T21:14:48.9856954Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpo8ydr8dw/ProjectionR5447Masks21.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks21.lean
+2026-12-05T21:14:53.3606881Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask703' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:53.3853263Z Axiom audit passed for ProjectionR5447Masks21.lean
+2026-12-05T21:14:53.3862539Z dcae778159d15665b4743b5c6f27b2b2cdf708dffa104dbcab2cf48050b0f929 ProjectionR5447Masks22.lean
+2026-12-05T21:14:59.7711496Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpcn347hjf/ProjectionR5447Masks22.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks22.lean
+2026-12-05T21:14:59.7713484Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask735' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:14:59.7959738Z Axiom audit passed for ProjectionR5447Masks22.lean
+2026-12-05T21:14:59.7969539Z d5973f454379480b9745c889d05f0e74f2461cf17306fe0077bc99b422b84c07 ProjectionR5447Masks23.lean
+2026-12-05T21:14:59.7971106Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmppaxjtrbn/ProjectionR5447Masks23.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks23.lean
+2026-12-05T21:15:05.3662675Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask767' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:05.3922343Z Axiom audit passed for ProjectionR5447Masks23.lean
+2026-12-05T21:15:05.3932494Z d7c00b1889c5d77eed59387e81be4d3c9b5fb9f586ec271348f7880f4ed4c70e ProjectionR5447Masks24.lean
+2026-12-05T21:15:05.3934073Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpclxj622m/ProjectionR5447Masks24.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks24.lean
+2026-12-05T21:15:10.7013781Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask799' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:10.7262664Z Axiom audit passed for ProjectionR5447Masks24.lean
+2026-12-05T21:15:10.7272693Z d9e0480aa0184afb562a1a612d0ac12614e966cd22ba9516d7934adb572ea75c ProjectionR5447Masks25.lean
+2026-12-05T21:15:10.7274224Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpoyomy4tg/ProjectionR5447Masks25.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks25.lean
+2026-12-05T21:15:15.3206801Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask831' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:15.3456053Z Axiom audit passed for ProjectionR5447Masks25.lean
+2026-12-05T21:15:15.3465002Z 123a10ffbc8dcc04e1551d6440b8224528bec742b5434a5162ad3dcf5f49097f ProjectionR5447Masks26.lean
+2026-12-05T21:15:15.3466718Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmprs0rckdn/ProjectionR5447Masks26.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks26.lean
+2026-12-05T21:15:18.6362218Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask863' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:18.6610366Z Axiom audit passed for ProjectionR5447Masks26.lean
+2026-12-05T21:15:18.6619314Z 5156b9b5c82b6024d5e7d4579e6a077289236842f0e2a60464887c7eebc98f30 ProjectionR5447Masks27.lean
+2026-12-05T21:15:18.6620798Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_1b6wu9r/ProjectionR5447Masks27.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks27.lean
+2026-12-05T21:15:22.7866057Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask895' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:22.8119562Z Axiom audit passed for ProjectionR5447Masks27.lean
+2026-12-05T21:15:22.8129063Z 3094f94c2ee13009efdf163644e7c2637be792aaefd526099a34518f20b20441 ProjectionR5447Masks28.lean
+2026-12-05T21:15:22.8130479Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpy2zm5juo/ProjectionR5447Masks28.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks28.lean
+2026-12-05T21:15:26.5731911Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask927' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:26.5976259Z Axiom audit passed for ProjectionR5447Masks28.lean
+2026-12-05T21:15:26.5986653Z d51dd7e267c050c4f42c647aedf0f55b7175831bf8312620e1d82f11d20e7263 ProjectionR5447Masks29.lean
+2026-12-05T21:15:26.5988194Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmphjp7p66t/ProjectionR5447Masks29.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks29.lean
+2026-12-05T21:15:30.3870178Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask959' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:30.4115050Z Axiom audit passed for ProjectionR5447Masks29.lean
+2026-12-05T21:15:30.4124141Z dd2cd1a9a0b0e516fb3db3a5c8c8a69a2bf0476e86a1bbe75b13275e9b52c999 ProjectionR5447Masks30.lean
+2026-12-05T21:15:30.4125428Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpg_o0xr1w/ProjectionR5447Masks30.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks30.lean
+2026-12-05T21:15:37.5937501Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask991' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:37.6178742Z Axiom audit passed for ProjectionR5447Masks30.lean
+2026-12-05T21:15:37.6188121Z bf0cc6ef1c174552df749184b441ae75f64c2d9511dae08e14678937941c3acd ProjectionR5447Masks31.lean
+2026-12-05T21:15:37.6189685Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpxfpi9ifj/ProjectionR5447Masks31.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Masks31.lean
+2026-12-05T21:15:43.2328367Z 'Erdos132.Coverage.ProjectionRoot.R5447.mask1020' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:15:43.2567757Z Axiom audit passed for ProjectionR5447Masks31.lean
+2026-12-05T21:15:43.2577054Z b6ceb768f73976ee5c7cbd4576f9ca31ecde34dc519611f76822a4d68e27d926 ProjectionR5447Rows0.lean
+2026-12-05T21:15:43.2578486Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpa01ureug/ProjectionR5447Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows0.lean
+2026-12-05T21:15:46.8580246Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs399_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:15:46.8846579Z Axiom audit passed for ProjectionR5447Rows0.lean
+2026-12-05T21:15:46.8858693Z 02defe787aa2a39b8dbe1143784641cac2349d11be097b3a212da593b492a7b4 ProjectionR5447Rows1.lean
+2026-12-05T21:15:46.8860215Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp7kvsi20t/ProjectionR5447Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows1.lean
+2026-12-05T21:15:50.3089326Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs833_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:15:50.3362016Z Axiom audit passed for ProjectionR5447Rows1.lean
+2026-12-05T21:15:50.3374512Z 9fbfe96ba45d00ede03490f2a65463cc1823797a15978f6b594cbca927cab073 ProjectionR5447Rows2.lean
+2026-12-05T21:15:54.0613091Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp6jjisrm7/ProjectionR5447Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows2.lean
+2026-12-05T21:15:54.0614561Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs1119_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:15:54.0877780Z Axiom audit passed for ProjectionR5447Rows2.lean
+2026-12-05T21:15:54.0890035Z d249e9bfc7873a1bc44a00fa5322c15e13c4725151dc44218bb8e08f6e6de02d ProjectionR5447Rows3.lean
+2026-12-05T21:15:54.0891358Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpwf9xoxfk/ProjectionR5447Rows3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows3.lean
+2026-12-05T21:15:57.6606471Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs1291_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:15:57.6866083Z Axiom audit passed for ProjectionR5447Rows3.lean
+2026-12-05T21:15:57.6878056Z fe65febfd9353fc06db3f2c86cb042e5fbd7c500ad24fddde501cb6c9d0083e4 ProjectionR5447Rows4.lean
+2026-12-05T21:15:57.6879515Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp1vb3nfj1/ProjectionR5447Rows4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows4.lean
+2026-12-05T21:16:01.0105310Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs1638_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:16:01.0370229Z Axiom audit passed for ProjectionR5447Rows4.lean
+2026-12-05T21:16:01.0381245Z 847f8fb472b3d5773832039aea37ad7b42a6ac9d9fcb299863347a3fd94c6a3b ProjectionR5447Rows5.lean
+2026-12-05T21:16:01.0382510Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpodeivlbi/ProjectionR5447Rows5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows5.lean
+2026-12-05T21:16:04.5671703Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs1765_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:16:04.5947972Z Axiom audit passed for ProjectionR5447Rows5.lean
+2026-12-05T21:16:04.5959794Z 9a614ba5b07fea3db68412a6a581f149ecb7da01f0de66a503ef55d0def24e3c ProjectionR5447Rows6.lean
+2026-12-05T21:16:04.5961101Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp367cpa67/ProjectionR5447Rows6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows6.lean
+2026-12-05T21:16:08.0600848Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs1910_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:16:08.0865172Z Axiom audit passed for ProjectionR5447Rows6.lean
+2026-12-05T21:16:08.0878368Z bae82b4c07ebc84fecbe4271055b891b7cba2308b47394ac159e8c6f2e5ef83c ProjectionR5447Rows7.lean
+2026-12-05T21:16:08.0879681Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmps0n6_bk1/ProjectionR5447Rows7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows7.lean
+2026-12-05T21:16:11.3045701Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs2419_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:16:11.3307431Z Axiom audit passed for ProjectionR5447Rows7.lean
+2026-12-05T21:16:11.3319393Z 0f7800a996e288623e28e3d9468e903f33d17d658fa2c0b7c8de164545394ee8 ProjectionR5447Rows8.lean
+2026-12-05T21:16:11.3321053Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp3zj0q9eo/ProjectionR5447Rows8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows8.lean
+2026-12-05T21:16:14.8920921Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs3652_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:16:14.9183651Z Axiom audit passed for ProjectionR5447Rows8.lean
+2026-12-05T21:16:14.9196189Z 53471c5179f86942c60547e0cac596a746ba339e0343f620415d208e3d836bda ProjectionR5447Rows9.lean
+2026-12-05T21:16:14.9197695Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpx7w8x0c3/ProjectionR5447Rows9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447Rows9.lean
+2026-12-05T21:16:15.9901005Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs3719_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:16:16.0144391Z Axiom audit passed for ProjectionR5447Rows9.lean
+2026-12-05T21:16:16.0153262Z bc2948771f26447ef0178665a8231e5258c56b36d89b56fa01ad89fb3b5d15f4 ProjectionR5447.lean
+2026-12-05T21:16:16.0154465Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpg6ttxgt7/ProjectionR5447.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5447.lean
+2026-12-05T21:16:19.5453709Z 'Erdos132.Coverage.ProjectionRoot.R5447.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:16:19.5454614Z 'Erdos132.Coverage.ProjectionRoot.R5447.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:16:19.5694348Z Axiom audit passed for ProjectionR5447.lean
+2026-12-05T21:16:19.5702759Z 53b26d092597d79fce7f5452b9dba7d148f82f9f1ade035ea6630829d9c59ceb ProjectionR5448Masks0.lean
+2026-12-05T21:16:19.5704261Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_0civz2z/ProjectionR5448Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks0.lean
+2026-12-05T21:16:26.0874023Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:16:26.1123800Z Axiom audit passed for ProjectionR5448Masks0.lean
+2026-12-05T21:16:26.1132720Z f437f7c0136b4709234ea4a48dcedc88bfaff6d194d0aa8f2f29925a760ac4ef ProjectionR5448Masks1.lean
+2026-12-05T21:16:26.1134059Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp4mdaly11/ProjectionR5448Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks1.lean
+2026-12-05T21:16:32.2221847Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:16:32.2476602Z Axiom audit passed for ProjectionR5448Masks1.lean
+2026-12-05T21:16:32.2486782Z 232fc38c5e2831c294f253bbd6ff35e09fc8107761906f7c2105a6e1c8b4b6b6 ProjectionR5448Masks2.lean
+2026-12-05T21:16:32.2488114Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp74x3hzjc/ProjectionR5448Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks2.lean
+2026-12-05T21:16:38.8113228Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:16:38.8360066Z Axiom audit passed for ProjectionR5448Masks2.lean
+2026-12-05T21:16:38.8369201Z 29aff01a0a63eace85ed755222578682a72134d424c4ae225cbf42f9b68ce0eb ProjectionR5448Masks3.lean
+2026-12-05T21:16:38.8370502Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpo96fwq0_/ProjectionR5448Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks3.lean
+2026-12-05T21:16:44.0560187Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:16:44.0803678Z Axiom audit passed for ProjectionR5448Masks3.lean
+2026-12-05T21:16:44.0813694Z 2a5fe5be2354a490d4a82c0f8e7d26009b2fc982fafe094884c90d52bacffb8c ProjectionR5448Masks4.lean
+2026-12-05T21:16:44.0815399Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpx9d3eq07/ProjectionR5448Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks4.lean
+2026-12-05T21:16:49.1395369Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:16:49.1640146Z Axiom audit passed for ProjectionR5448Masks4.lean
+2026-12-05T21:16:49.1649950Z b76e545db42c486cb0b9906f1cf5b970c55a180f0f711503d3825f415720b488 ProjectionR5448Masks5.lean
+2026-12-05T21:16:49.1651451Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmppetcraob/ProjectionR5448Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks5.lean
+2026-12-05T21:16:54.6297604Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:16:54.6544983Z Axiom audit passed for ProjectionR5448Masks5.lean
+2026-12-05T21:16:54.6554143Z 17e39c5d26906e6a3075307c4679dd10f4a0e9ad35b5600cf0483d3971e73cf8 ProjectionR5448Masks6.lean
+2026-12-05T21:16:54.6556210Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpsuzhhi29/ProjectionR5448Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks6.lean
+2026-12-05T21:17:08.7529863Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:08.7775707Z Axiom audit passed for ProjectionR5448Masks6.lean
+2026-12-05T21:17:08.7786550Z c0f9ac39e8135aa842499aeaa983c39997d423e34fa665e2a058d9a761a79e95 ProjectionR5448Masks7.lean
+2026-12-05T21:17:08.7787931Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpg31ukkrr/ProjectionR5448Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks7.lean
+2026-12-05T21:17:10.6177968Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:10.6418263Z Axiom audit passed for ProjectionR5448Masks7.lean
+2026-12-05T21:17:10.6426960Z 37d69e47ee1ee427bda6eb5ca5e57854359fdb11b4508d396db8543fe4028a96 ProjectionR5448Masks8.lean
+2026-12-05T21:17:10.6428302Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpvzkwdqhh/ProjectionR5448Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Masks8.lean
+2026-12-05T21:17:11.6396975Z 'Erdos132.Coverage.ProjectionRoot.R5448.mask270' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:11.6634701Z Axiom audit passed for ProjectionR5448Masks8.lean
+2026-12-05T21:17:11.6644874Z d529adbd0192ac517f1ff6ac3198f723b3791d77ecef33ddf0f62ced8cdbed9a ProjectionR5448Rows0.lean
+2026-12-05T21:17:11.6646264Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpatt_prgz/ProjectionR5448Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Rows0.lean
+2026-12-05T21:17:14.2848800Z 'Erdos132.Coverage.ProjectionRoot.R5448.pairs1856_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:17:14.3117794Z Axiom audit passed for ProjectionR5448Rows0.lean
+2026-12-05T21:17:14.3128930Z e196b3ef47525686beaeb0c3227c478ad2b3c1f050c93e5eb0121dfd7dace3d0 ProjectionR5448Rows1.lean
+2026-12-05T21:17:14.3130227Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_ige5rxv/ProjectionR5448Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Rows1.lean
+2026-12-05T21:17:16.8085531Z 'Erdos132.Coverage.ProjectionRoot.R5448.pairs3719_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:17:16.8346430Z Axiom audit passed for ProjectionR5448Rows1.lean
+2026-12-05T21:17:16.8356629Z 5da99d2de1f9bf3b19f0874e6c53eaf7e02b9b1342e49c9c21b0b5bef0dffb98 ProjectionR5448Rows2.lean
+2026-12-05T21:17:16.8358445Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpm2h23tnx/ProjectionR5448Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448Rows2.lean
+2026-12-05T21:17:17.1356045Z 'Erdos132.Coverage.ProjectionRoot.R5448.pairs3719_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:17:17.1598100Z Axiom audit passed for ProjectionR5448Rows2.lean
+2026-12-05T21:17:17.1606215Z 3fda9aa5d44ab1e18ad1229a584b369620163429e648ebc0947155b603025703 ProjectionR5448.lean
+2026-12-05T21:17:17.1607688Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpjj8tn19k/ProjectionR5448.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5448.lean
+2026-12-05T21:17:17.4988026Z 'Erdos132.Coverage.ProjectionRoot.R5448.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:17:17.4988938Z 'Erdos132.Coverage.ProjectionRoot.R5448.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:17:17.5240157Z Axiom audit passed for ProjectionR5448.lean
+2026-12-05T21:17:17.5249196Z 7809a5deb54eb858be3da66e0301f95b2586e61a30846c8dedfcc70d15b1e05e ProjectionR5449Masks0.lean
+2026-12-05T21:17:17.5250547Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpso_n7kdn/ProjectionR5449Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks0.lean
+2026-12-05T21:17:24.7818466Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:24.8067478Z Axiom audit passed for ProjectionR5449Masks0.lean
+2026-12-05T21:17:24.8077350Z 7f50c8192550203651bb31adcee76994f6a8221a53b55db89047f759879b12da ProjectionR5449Masks1.lean
+2026-12-05T21:17:24.8079267Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpnjqv24oa/ProjectionR5449Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks1.lean
+2026-12-05T21:17:31.0094509Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:31.0335421Z Axiom audit passed for ProjectionR5449Masks1.lean
+2026-12-05T21:17:31.0345042Z fe6f46087048dcb0db9ae01202f821a0feeadd27ce4871baf04aa44134bb21bd ProjectionR5449Masks2.lean
+2026-12-05T21:17:31.0346728Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp6tg3hjqo/ProjectionR5449Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks2.lean
+2026-12-05T21:17:37.0855551Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:37.1101942Z Axiom audit passed for ProjectionR5449Masks2.lean
+2026-12-05T21:17:37.1111090Z 202172822be8e9448db1878003a45e56f03ac966a2bd140521c17855aa5d5ccf ProjectionR5449Masks3.lean
+2026-12-05T21:17:37.1112594Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpxeczn83z/ProjectionR5449Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks3.lean
+2026-12-05T21:17:41.9667165Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:41.9910961Z Axiom audit passed for ProjectionR5449Masks3.lean
+2026-12-05T21:17:41.9920649Z 2be7d8d4c286a2a48404bccef8694e464fc475e01790ae41d5cb153e416908d2 ProjectionR5449Masks4.lean
+2026-12-05T21:17:41.9922225Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp8jh2rsgl/ProjectionR5449Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks4.lean
+2026-12-05T21:17:47.0979134Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:47.1229475Z Axiom audit passed for ProjectionR5449Masks4.lean
+2026-12-05T21:17:47.1239497Z 5596ade331436e067096317e6fa2161c92ba6695daa2aae532ef662c02c50f74 ProjectionR5449Masks5.lean
+2026-12-05T21:17:47.1240805Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpxt0sygyc/ProjectionR5449Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks5.lean
+2026-12-05T21:17:53.3926082Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:53.4174422Z Axiom audit passed for ProjectionR5449Masks5.lean
+2026-12-05T21:17:53.4183976Z fe46f156ffac9c6134d07f4d066580da7968177a2a426d688c62de7b188c947a ProjectionR5449Masks6.lean
+2026-12-05T21:17:53.4185488Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpst4rieqn/ProjectionR5449Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks6.lean
+2026-12-05T21:17:58.8588128Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:17:58.8839976Z Axiom audit passed for ProjectionR5449Masks6.lean
+2026-12-05T21:17:58.8851545Z c1305bbee5b6623c61cf206ddb21004ca2f84b29116939e81b2e237742ccf7e3 ProjectionR5449Masks7.lean
+2026-12-05T21:17:58.8853171Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmplwzwskf9/ProjectionR5449Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks7.lean
+2026-12-05T21:18:07.7739362Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:18:07.7983774Z Axiom audit passed for ProjectionR5449Masks7.lean
+2026-12-05T21:18:07.7993339Z a09364b15e92218e76443749a7780a5970f7c15582c64d08a1c5b130c85db881 ProjectionR5449Masks8.lean
+2026-12-05T21:18:07.7994812Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpsta623j5/ProjectionR5449Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks8.lean
+2026-12-05T21:18:14.2878083Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:18:14.3126126Z Axiom audit passed for ProjectionR5449Masks8.lean
+2026-12-05T21:18:14.3135426Z 0d8d8a86e4228a4febd6972bd3d4047ee2b8d2f213570010d5beb688b9dcc66b ProjectionR5449Masks9.lean
+2026-12-05T21:18:14.3136980Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpn8apo8cq/ProjectionR5449Masks9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Masks9.lean
+2026-12-05T21:18:15.9696714Z 'Erdos132.Coverage.ProjectionRoot.R5449.mask314' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:18:15.9935379Z Axiom audit passed for ProjectionR5449Masks9.lean
+2026-12-05T21:18:15.9945377Z 4f6784cbf35c53881d178152368316f68f1267878f70524fdbe124cfe42b5adb ProjectionR5449Rows0.lean
+2026-12-05T21:18:15.9946996Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp92p88muc/ProjectionR5449Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Rows0.lean
+2026-12-05T21:18:18.6541271Z 'Erdos132.Coverage.ProjectionRoot.R5449.pairs1172_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:18:18.6806853Z Axiom audit passed for ProjectionR5449Rows0.lean
+2026-12-05T21:18:18.6817792Z 7666cef14ac92a9f2554263776049260135f4745f498bc5478205b4b58779c30 ProjectionR5449Rows1.lean
+2026-12-05T21:18:18.6819382Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp1u8lflvf/ProjectionR5449Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Rows1.lean
+2026-12-05T21:18:21.2589637Z 'Erdos132.Coverage.ProjectionRoot.R5449.pairs2672_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:18:21.2852156Z Axiom audit passed for ProjectionR5449Rows1.lean
+2026-12-05T21:18:21.2863689Z 6fdff8c9e42fbb47ce7b3a242af52a685ba86c4d4e0298a4bbc6dcf85b32f6f3 ProjectionR5449Rows2.lean
+2026-12-05T21:18:21.2865087Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpul5erued/ProjectionR5449Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449Rows2.lean
+2026-12-05T21:18:22.4805069Z 'Erdos132.Coverage.ProjectionRoot.R5449.pairs3595_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:18:22.5056592Z Axiom audit passed for ProjectionR5449Rows2.lean
+2026-12-05T21:18:22.5065641Z 757bbceb3f0a459dbeb7c2f456cf8147a62e0c4b0b647fbabe1a56b6b07c3643 ProjectionR5449.lean
+2026-12-05T21:18:22.5067008Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp8l2e4s57/ProjectionR5449.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5449.lean
+2026-12-05T21:18:22.8782878Z 'Erdos132.Coverage.ProjectionRoot.R5449.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:18:22.8783800Z 'Erdos132.Coverage.ProjectionRoot.R5449.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:18:22.9031426Z Axiom audit passed for ProjectionR5449.lean
+2026-12-05T21:18:22.9039963Z be82b845586097a0081807f4d2ab05dad5f4816fd98b66ed16cad836b9d87061 ProjectionR5450Masks0.lean
+2026-12-05T21:18:22.9041531Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp8hmhti2o/ProjectionR5450Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks0.lean
+2026-12-05T21:18:29.6158657Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:18:29.6404000Z Axiom audit passed for ProjectionR5450Masks0.lean
+2026-12-05T21:18:29.6413432Z dbcabbe0d5a10f499b22b906b3a378b9d4e09d6cab406f1427458381a29622ec ProjectionR5450Masks1.lean
+2026-12-05T21:18:29.6415005Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpz9obcxcs/ProjectionR5450Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks1.lean
+2026-12-05T21:18:36.5114861Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:18:36.5355276Z Axiom audit passed for ProjectionR5450Masks1.lean
+2026-12-05T21:18:36.5364399Z 19ef6b1f715ad756056e0ec249362e684ed6c7cdc3ee155b6ee66d40006e440e ProjectionR5450Masks2.lean
+2026-12-05T21:18:36.5365730Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpcga2m5rz/ProjectionR5450Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks2.lean
+2026-12-05T21:18:43.2498565Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:18:43.2744425Z Axiom audit passed for ProjectionR5450Masks2.lean
+2026-12-05T21:18:43.2753126Z 80fa27be1c6fea21fc9036b5fdeda78e94c85cc90ff0a93837fb73deae4c7522 ProjectionR5450Masks3.lean
+2026-12-05T21:18:43.2754418Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpwgljrx8h/ProjectionR5450Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks3.lean
+2026-12-05T21:18:49.0387345Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:18:49.0632685Z Axiom audit passed for ProjectionR5450Masks3.lean
+2026-12-05T21:18:49.0640828Z 240dd0b8a573b4714c4faf05f4c8bb575348b4f7b815a766daec0a20721682e5 ProjectionR5450Masks4.lean
+2026-12-05T21:18:49.0642108Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmptrccwujq/ProjectionR5450Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks4.lean
+2026-12-05T21:18:55.6267046Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:18:55.6511317Z Axiom audit passed for ProjectionR5450Masks4.lean
+2026-12-05T21:18:55.6520812Z a54fda36999837b5935a3aee5386a46ec48b2138d5b14afafb30c7d34b4a7d5f ProjectionR5450Masks5.lean
+2026-12-05T21:18:55.6522122Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpe6c4x_81/ProjectionR5450Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks5.lean
+2026-12-05T21:19:02.1779174Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:02.2028161Z Axiom audit passed for ProjectionR5450Masks5.lean
+2026-12-05T21:19:02.2037481Z 4812b045c5e61b26487ef51ae2e7b0f255b9ba2aa8562aa314e42d72500ce8f5 ProjectionR5450Masks6.lean
+2026-12-05T21:19:02.2038798Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp4__kv4yc/ProjectionR5450Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks6.lean
+2026-12-05T21:19:07.9838301Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:08.0091526Z Axiom audit passed for ProjectionR5450Masks6.lean
+2026-12-05T21:19:08.0100699Z 6aadc654d579be8f149b001d9bd80cc29e3ff89e792047ee24bce5a1696c8dfa ProjectionR5450Masks7.lean
+2026-12-05T21:19:08.0102002Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp7qkmo0y4/ProjectionR5450Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks7.lean
+2026-12-05T21:19:14.0996468Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:14.1237136Z Axiom audit passed for ProjectionR5450Masks7.lean
+2026-12-05T21:19:14.1245580Z f81d3dbbec80391629969d5665317dd1e8b883bba2c87d170da6e7f28ce1088e ProjectionR5450Masks8.lean
+2026-12-05T21:19:14.1247111Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpnesvpda0/ProjectionR5450Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks8.lean
+2026-12-05T21:19:18.7731824Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:18.7987515Z Axiom audit passed for ProjectionR5450Masks8.lean
+2026-12-05T21:19:18.7997314Z 5708ae9e88e2415aa721219c002801d620d10fdafae0fd0bb93ae560b4104708 ProjectionR5450Masks9.lean
+2026-12-05T21:19:18.7998619Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpwsgov22c/ProjectionR5450Masks9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks9.lean
+2026-12-05T21:19:22.8413636Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:22.8660457Z Axiom audit passed for ProjectionR5450Masks9.lean
+2026-12-05T21:19:22.8670711Z ba2c69f52b4928d16d941f082b915bf81f1d5e097727e4fc855bd83f5607bad2 ProjectionR5450Masks10.lean
+2026-12-05T21:19:22.8672522Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpb3v2mbyf/ProjectionR5450Masks10.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks10.lean
+2026-12-05T21:19:28.8291511Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:28.8542908Z Axiom audit passed for ProjectionR5450Masks10.lean
+2026-12-05T21:19:28.8552460Z 88c997010f3aca65021e723d4de2bb998fdb80c9378dfa50f1910ff9efca2f39 ProjectionR5450Masks11.lean
+2026-12-05T21:19:28.8553787Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmppm2jhwsd/ProjectionR5450Masks11.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks11.lean
+2026-12-05T21:19:34.7655009Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:34.7899490Z Axiom audit passed for ProjectionR5450Masks11.lean
+2026-12-05T21:19:34.7908893Z 2671ad3a65f61d5f312224d1de4170e5905854f0383f530c9d840a88e6c76ad5 ProjectionR5450Masks12.lean
+2026-12-05T21:19:34.7910401Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpzrr6jxwv/ProjectionR5450Masks12.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks12.lean
+2026-12-05T21:19:39.8495235Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:39.8739688Z Axiom audit passed for ProjectionR5450Masks12.lean
+2026-12-05T21:19:39.8749850Z 61157fce153afe05d8acada921ceb0e287614b38db2f865049e67e34aa9a73ce ProjectionR5450Masks13.lean
+2026-12-05T21:19:39.8751220Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpsd6mqosy/ProjectionR5450Masks13.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks13.lean
+2026-12-05T21:19:45.0329088Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:45.0572155Z Axiom audit passed for ProjectionR5450Masks13.lean
+2026-12-05T21:19:45.0582833Z 8ab67eada56be9c7ed5bc350c0e9e00f96ac483601b40dae7360aaa5b4f6f18a ProjectionR5450Masks14.lean
+2026-12-05T21:19:45.0584369Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpvvbss71l/ProjectionR5450Masks14.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks14.lean
+2026-12-05T21:19:48.9416024Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:19:48.9658629Z Axiom audit passed for ProjectionR5450Masks14.lean
+2026-12-05T21:19:48.9668310Z 0b06c27c5f1ef5138154282036bea417709af3c27dba9493f10020bab3be2909 ProjectionR5450Masks15.lean
+2026-12-05T21:19:48.9669816Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpvr0q9xco/ProjectionR5450Masks15.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks15.lean
+2026-12-05T21:20:00.8430373Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask511' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:00.8675438Z Axiom audit passed for ProjectionR5450Masks15.lean
+2026-12-05T21:20:00.8685336Z 4d659218abc65f0f02329c8b1b984b137c6171f4cd3e17515b625a1664c5b118 ProjectionR5450Masks16.lean
+2026-12-05T21:20:00.8686891Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp0fhnxkm3/ProjectionR5450Masks16.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks16.lean
+2026-12-05T21:20:02.6858180Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask543' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:02.7096211Z Axiom audit passed for ProjectionR5450Masks16.lean
+2026-12-05T21:20:02.7106003Z 147c59738c629d8facdaafb1c61969e0f132e02177d6ee55d7677dca4bccd89c ProjectionR5450Masks17.lean
+2026-12-05T21:20:02.7107953Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpgq_gu5cr/ProjectionR5450Masks17.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks17.lean
+2026-12-05T21:20:04.5153009Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask575' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:04.5390561Z Axiom audit passed for ProjectionR5450Masks17.lean
+2026-12-05T21:20:04.5399355Z 311734c6f3a78056f771579675c80384f6132469eaafaf8938aebbbb9ab095ec ProjectionR5450Masks18.lean
+2026-12-05T21:20:04.5400786Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmphhhgsg6y/ProjectionR5450Masks18.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks18.lean
+2026-12-05T21:20:06.3751579Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask607' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:06.3992672Z Axiom audit passed for ProjectionR5450Masks18.lean
+2026-12-05T21:20:06.4002599Z e31d3b45566c3182dd24b966b8b4f97f730f85dea5603f20463e4d9b2db5ed76 ProjectionR5450Masks19.lean
+2026-12-05T21:20:06.4004120Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpik53v5xq/ProjectionR5450Masks19.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Masks19.lean
+2026-12-05T21:20:07.3975036Z 'Erdos132.Coverage.ProjectionRoot.R5450.mask620' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:07.4214265Z Axiom audit passed for ProjectionR5450Masks19.lean
+2026-12-05T21:20:07.4223113Z d5cfda4e254dd3434d1060d144dea35f581235f4b29acc05007c38bc232cd84b ProjectionR5450Rows0.lean
+2026-12-05T21:20:07.4224422Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp1blndrq0/ProjectionR5450Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Rows0.lean
+2026-12-05T21:20:10.5508935Z 'Erdos132.Coverage.ProjectionRoot.R5450.pairs1211_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:20:10.5771739Z Axiom audit passed for ProjectionR5450Rows0.lean
+2026-12-05T21:20:10.5784881Z 7ef2189535bad7326d9c1b8556dd3bf34382e6b07b2d1c1555fffba105ce9264 ProjectionR5450Rows1.lean
+2026-12-05T21:20:10.5786180Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp7g4sd4fd/ProjectionR5450Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Rows1.lean
+2026-12-05T21:20:13.7319562Z 'Erdos132.Coverage.ProjectionRoot.R5450.pairs1807_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:20:13.7584291Z Axiom audit passed for ProjectionR5450Rows1.lean
+2026-12-05T21:20:13.7598772Z 87f4fec2624b8bbfdff874beb6710615404f04d83126f779195565fdf928187f ProjectionR5450Rows2.lean
+2026-12-05T21:20:13.7600205Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp3xqs88st/ProjectionR5450Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Rows2.lean
+2026-12-05T21:20:16.7535361Z 'Erdos132.Coverage.ProjectionRoot.R5450.pairs2348_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:20:16.7796436Z Axiom audit passed for ProjectionR5450Rows2.lean
+2026-12-05T21:20:16.7810336Z 51954440337494f515abc700b5869ecb120ecc077df3514f8109cd16f2259acb ProjectionR5450Rows3.lean
+2026-12-05T21:20:16.7812191Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpkhsh0xbq/ProjectionR5450Rows3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Rows3.lean
+2026-12-05T21:20:19.7490424Z 'Erdos132.Coverage.ProjectionRoot.R5450.pairs3447_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:20:19.7750472Z Axiom audit passed for ProjectionR5450Rows3.lean
+2026-12-05T21:20:19.7763375Z 12803168cd856935bccd5839270778167d1721e50232020b44b0d06f004204ad ProjectionR5450Rows4.lean
+2026-12-05T21:20:19.7764835Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpbrgkyz5r/ProjectionR5450Rows4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450Rows4.lean
+2026-12-05T21:20:20.7070591Z 'Erdos132.Coverage.ProjectionRoot.R5450.pairs3959_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:20:20.7310688Z Axiom audit passed for ProjectionR5450Rows4.lean
+2026-12-05T21:20:20.7319130Z 53e062d462107091ee857a05566f1638d9f0e1b08dc43f11751210f69c3de02a ProjectionR5450.lean
+2026-12-05T21:20:20.7320338Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpst_pzh77/ProjectionR5450.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5450.lean
+2026-12-05T21:20:21.3090614Z 'Erdos132.Coverage.ProjectionRoot.R5450.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:20:21.3091767Z 'Erdos132.Coverage.ProjectionRoot.R5450.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:20:21.3329408Z Axiom audit passed for ProjectionR5450.lean
+2026-12-05T21:20:21.3337719Z 1996a6c6bf4c107c428078db06109cd8146f184f35e85bb7e2e94add2f37b5cc ProjectionR5451Masks0.lean
+2026-12-05T21:20:21.3339503Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpmj34ifkk/ProjectionR5451Masks0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks0.lean
+2026-12-05T21:20:28.7108270Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask31' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:28.7365787Z Axiom audit passed for ProjectionR5451Masks0.lean
+2026-12-05T21:20:28.7375818Z b5fe54370979e2edb8adb4db3c0c274e652e154ff4175a8356c17ee4049b9899 ProjectionR5451Masks1.lean
+2026-12-05T21:20:28.7377368Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp9qnszcxh/ProjectionR5451Masks1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks1.lean
+2026-12-05T21:20:35.0677692Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask63' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:35.0925828Z Axiom audit passed for ProjectionR5451Masks1.lean
+2026-12-05T21:20:35.0935532Z 552a552108b003c7773244c1b43e2daf9bd5863b3b0fd72ebe54c8f69757aac1 ProjectionR5451Masks2.lean
+2026-12-05T21:20:35.0936966Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpu74kz9o0/ProjectionR5451Masks2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks2.lean
+2026-12-05T21:20:41.5267074Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask95' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:41.5513511Z Axiom audit passed for ProjectionR5451Masks2.lean
+2026-12-05T21:20:41.5523932Z 0efce29aae201d09f38a29dbaa2bd03ac4f6a4872c78d7bb2c6692e1d4b5b13f ProjectionR5451Masks3.lean
+2026-12-05T21:20:41.5525318Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmppscfo61t/ProjectionR5451Masks3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks3.lean
+2026-12-05T21:20:47.8578595Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask127' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:47.8827960Z Axiom audit passed for ProjectionR5451Masks3.lean
+2026-12-05T21:20:47.8837054Z 5560102c1ccf1f92c21949121bb7d7ca49e555d591838ce2d5f5a1a9ca382d39 ProjectionR5451Masks4.lean
+2026-12-05T21:20:47.8838684Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpq_ymckz1/ProjectionR5451Masks4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks4.lean
+2026-12-05T21:20:54.7577105Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask159' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:20:54.7826841Z Axiom audit passed for ProjectionR5451Masks4.lean
+2026-12-05T21:20:54.7836859Z 02c99f968b85b60f559fad925c5e5c06b85c19f15fd6a1992503309713c86493 ProjectionR5451Masks5.lean
+2026-12-05T21:20:54.7838196Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpmgal4cpf/ProjectionR5451Masks5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks5.lean
+2026-12-05T21:21:01.3601006Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask191' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:01.3853082Z Axiom audit passed for ProjectionR5451Masks5.lean
+2026-12-05T21:21:01.3863051Z 595d2c6252784bb65d7798cf73d5d587b6cff4c06e4b5edf6b6a00f7ee40c94a ProjectionR5451Masks6.lean
+2026-12-05T21:21:01.3864278Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpo6cigwvn/ProjectionR5451Masks6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks6.lean
+2026-12-05T21:21:07.7805986Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask223' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:07.8061577Z Axiom audit passed for ProjectionR5451Masks6.lean
+2026-12-05T21:21:07.8072245Z 1a46b93b7a67808393f6af7fdcd9e3eaa9d02b0f1f53b54b1e4848c32c657240 ProjectionR5451Masks7.lean
+2026-12-05T21:21:07.8073459Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpe1g0sry3/ProjectionR5451Masks7.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks7.lean
+2026-12-05T21:21:14.3131516Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask255' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:14.3378659Z Axiom audit passed for ProjectionR5451Masks7.lean
+2026-12-05T21:21:14.3388300Z 5a9e0007cf7733a8c78da8f0ec81bff60ac43187d3a521c96effcd80edefe57b ProjectionR5451Masks8.lean
+2026-12-05T21:21:14.3389512Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp660rdbdr/ProjectionR5451Masks8.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks8.lean
+2026-12-05T21:21:20.5297861Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask287' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:20.5550724Z Axiom audit passed for ProjectionR5451Masks8.lean
+2026-12-05T21:21:20.5560756Z e13c21fa39875f1fe4e6edfc6d80af77cd6162e338623c2318fc5c818c2f3c34 ProjectionR5451Masks9.lean
+2026-12-05T21:21:20.5562119Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpghy2ucmh/ProjectionR5451Masks9.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks9.lean
+2026-12-05T21:21:26.2577972Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask319' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:26.2836817Z Axiom audit passed for ProjectionR5451Masks9.lean
+2026-12-05T21:21:26.2846065Z 0ac1b1a829ad8b4618217bb6dcb9d236a94e548fa6a68f3280a069f17a434708 ProjectionR5451Masks10.lean
+2026-12-05T21:21:26.2847373Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpbfmffe6w/ProjectionR5451Masks10.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks10.lean
+2026-12-05T21:21:29.9352982Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask351' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:29.9602534Z Axiom audit passed for ProjectionR5451Masks10.lean
+2026-12-05T21:21:29.9612955Z 089470a6a7648b264ff6c054a87b54545afcb3627ba44325452a11dd5950de3b ProjectionR5451Masks11.lean
+2026-12-05T21:21:29.9614208Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpmed36zid/ProjectionR5451Masks11.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks11.lean
+2026-12-05T21:21:34.8416159Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask383' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:34.8663422Z Axiom audit passed for ProjectionR5451Masks11.lean
+2026-12-05T21:21:34.8673443Z db05af7718b90fad9d31c0886a1a202c464cd991b990ec266f1c9e09b912ec12 ProjectionR5451Masks12.lean
+2026-12-05T21:21:34.8674647Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp7tv0qg0_/ProjectionR5451Masks12.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks12.lean
+2026-12-05T21:21:40.3796673Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask415' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:40.4041578Z Axiom audit passed for ProjectionR5451Masks12.lean
+2026-12-05T21:21:40.4051149Z 5460fb19a739451ff27a54655ff2d0a50dfddda08a318d063e7437cb567c435f ProjectionR5451Masks13.lean
+2026-12-05T21:21:40.4052347Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpoa7twlmy/ProjectionR5451Masks13.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks13.lean
+2026-12-05T21:21:45.3497169Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask447' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:45.3746840Z Axiom audit passed for ProjectionR5451Masks13.lean
+2026-12-05T21:21:45.3756148Z f91a40b613933ae2e80b1f98fae2c7014d7ce55eb690a0365c4a1d1f53b56fa7 ProjectionR5451Masks14.lean
+2026-12-05T21:21:45.3757502Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmppzax_vl6/ProjectionR5451Masks14.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks14.lean
+2026-12-05T21:21:48.8607237Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask479' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:48.8860964Z Axiom audit passed for ProjectionR5451Masks14.lean
+2026-12-05T21:21:48.8871731Z 43eed288c8ac357a9dfc922ffebcea6a2642926d9d10930722095ab0e6a3b4ea ProjectionR5451Masks15.lean
+2026-12-05T21:21:48.8872937Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpq8mofyo7/ProjectionR5451Masks15.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks15.lean
+2026-12-05T21:21:53.9893611Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask511' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:21:54.0144017Z Axiom audit passed for ProjectionR5451Masks15.lean
+2026-12-05T21:21:54.0153901Z 52331d0ce60afdf3bf3f9cbcf8ddda92b5480d4432e7e7c620e779412621a89b ProjectionR5451Masks17.lean
+2026-12-05T21:21:54.0155179Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp7kf3buxs/ProjectionR5451Masks17.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks17.lean
+2026-12-05T21:22:00.0864012Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask575' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:00.1112026Z Axiom audit passed for ProjectionR5451Masks17.lean
+2026-12-05T21:22:00.1121515Z 67a3db78d430bac342eaf1745ea72d78aff68e2b34dd14b20968a0c606193997 ProjectionR5451Masks18.lean
+2026-12-05T21:22:00.1122714Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp0ooh5gmu/ProjectionR5451Masks18.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks18.lean
+2026-12-05T21:22:05.2881409Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask607' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:05.3124079Z Axiom audit passed for ProjectionR5451Masks18.lean
+2026-12-05T21:22:05.3133216Z 17179d3fc28573190d3911ebc521cbaf4b35644cd8b2b3decd3a2d07c12729f8 ProjectionR5451Masks19.lean
+2026-12-05T21:22:05.3134420Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp8qi_5228/ProjectionR5451Masks19.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks19.lean
+2026-12-05T21:22:08.4455594Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask639' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:08.4704966Z Axiom audit passed for ProjectionR5451Masks19.lean
+2026-12-05T21:22:08.4714924Z 85fd575ba85b41f1c0abfcaaa4bf9d476bde473f17f89cfe79fe35b3e5e7417d ProjectionR5451Masks20.lean
+2026-12-05T21:22:08.4716203Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpght2ufc8/ProjectionR5451Masks20.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks20.lean
+2026-12-05T21:22:12.3428620Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask671' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:12.3675839Z Axiom audit passed for ProjectionR5451Masks20.lean
+2026-12-05T21:22:12.3685311Z 4c4e31808aa0ec324375e204a4a6ec46e47739473a31ccb5c06c5978c95befcc ProjectionR5451Masks21.lean
+2026-12-05T21:22:12.3686591Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp95f0q789/ProjectionR5451Masks21.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks21.lean
+2026-12-05T21:22:15.5455663Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask703' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:15.5702712Z Axiom audit passed for ProjectionR5451Masks21.lean
+2026-12-05T21:22:15.5712619Z 701741a71d5860325526324a64fc0bbb4f9cc1471380bacee2a32b60d9560101 ProjectionR5451Masks22.lean
+2026-12-05T21:22:15.5713855Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpk2h6o6t2/ProjectionR5451Masks22.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks22.lean
+2026-12-05T21:22:20.2175329Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask735' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:20.2428909Z Axiom audit passed for ProjectionR5451Masks22.lean
+2026-12-05T21:22:20.2438990Z ef447c467c831bafeb16fcf3d1c602d86f7e062434e1408b17d89b7cd9f9f16c ProjectionR5451Masks23.lean
+2026-12-05T21:22:20.2440196Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpt0ftn7jn/ProjectionR5451Masks23.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks23.lean
+2026-12-05T21:22:30.1459545Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask767' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:30.1707517Z Axiom audit passed for ProjectionR5451Masks23.lean
+2026-12-05T21:22:30.1716681Z 3b1d23b175fc55d42153f798f5e05798967eea99056c0ea4142cd4ce6894e90f ProjectionR5451Masks24.lean
+2026-12-05T21:22:30.1717875Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp_8mlpl5i/ProjectionR5451Masks24.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks24.lean
+2026-12-05T21:22:31.2977834Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask785' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:31.3216029Z Axiom audit passed for ProjectionR5451Masks24.lean
+2026-12-05T21:22:31.3225636Z 377037151ac1cc4321e73418850ef905fc9f8cce64b656a57ef4bfea0b22705a ProjectionR5451Rows0.lean
+2026-12-05T21:22:31.3227330Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp48_spdvv/ProjectionR5451Rows0.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Rows0.lean
+2026-12-05T21:22:34.5470861Z 'Erdos132.Coverage.ProjectionRoot.R5451.pairs924_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:34.5741321Z Axiom audit passed for ProjectionR5451Rows0.lean
+2026-12-05T21:22:34.5754572Z 8a6b66febda54e3433be68cd11d2a7d52c601d30c40908f4f06f2f9d2a653062 ProjectionR5451Masks16.lean
+2026-12-05T21:22:34.5755779Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp7u128bbz/ProjectionR5451Masks16.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Masks16.lean
+2026-12-05T21:22:40.5046160Z 'Erdos132.Coverage.ProjectionRoot.R5451.mask543' depends on axioms: [propext, Quot.sound]
+2026-12-05T21:22:40.5291158Z Axiom audit passed for ProjectionR5451Masks16.lean
+2026-12-05T21:22:40.5301068Z 2fc52edce05e34178551d18eb0e0d5beedfde0ca5cec3b8d321aee30bdc49bb5 ProjectionR5451Rows1.lean
+2026-12-05T21:22:40.5302306Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp0ccndy3d/ProjectionR5451Rows1.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Rows1.lean
+2026-12-05T21:22:43.6948956Z 'Erdos132.Coverage.ProjectionRoot.R5451.pairs1645_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:43.7219105Z Axiom audit passed for ProjectionR5451Rows1.lean
+2026-12-05T21:22:43.7232038Z 69c80a2918bbf816171e164e930e4f4b0398daa0044b06acc631674772e130a3 ProjectionR5451Rows2.lean
+2026-12-05T21:22:43.7233231Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp0ckhgw35/ProjectionR5451Rows2.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Rows2.lean
+2026-12-05T21:22:46.6500661Z 'Erdos132.Coverage.ProjectionRoot.R5451.pairs2179_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:46.6770968Z Axiom audit passed for ProjectionR5451Rows2.lean
+2026-12-05T21:22:46.6783773Z ce5fabd051a686b7f1fed727d24880fc3a81b505ef5487d98b9455bd9b78d09a ProjectionR5451Rows3.lean
+2026-12-05T21:22:46.6784953Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpgy6l6l_a/ProjectionR5451Rows3.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Rows3.lean
+2026-12-05T21:22:49.6185132Z 'Erdos132.Coverage.ProjectionRoot.R5451.pairs2508_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:49.6447300Z Axiom audit passed for ProjectionR5451Rows3.lean
+2026-12-05T21:22:49.6460808Z ae0425c15a73330427b3aa52f461b2b128804a7865f491005e5f08187a6ddf75 ProjectionR5451Rows4.lean
+2026-12-05T21:22:49.6462021Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmptgy5yieq/ProjectionR5451Rows4.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Rows4.lean
+2026-12-05T21:22:52.8905799Z 'Erdos132.Coverage.ProjectionRoot.R5451.pairs3228_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:52.9175239Z Axiom audit passed for ProjectionR5451Rows4.lean
+2026-12-05T21:22:52.9189740Z ccae1604e3b03e9a2660216b06078b2ff4fa2975788c98d4c6d39db862f04f63 ProjectionR5451Rows5.lean
+2026-12-05T21:22:52.9191317Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmp7vszklxo/ProjectionR5451Rows5.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Rows5.lean
+2026-12-05T21:22:56.0994677Z 'Erdos132.Coverage.ProjectionRoot.R5451.pairs3821_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:56.1256439Z Axiom audit passed for ProjectionR5451Rows5.lean
+2026-12-05T21:22:56.1269260Z 759400b9bf77e0fe3ec8189ddd9a5fa5ca2909febdae4c3ff6949f83e93cdfa7 ProjectionR5451Rows6.lean
+2026-12-05T21:22:56.1270520Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpybwe15m2/ProjectionR5451Rows6.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451Rows6.lean
+2026-12-05T21:22:57.1328082Z 'Erdos132.Coverage.ProjectionRoot.R5451.pairs4005_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:57.1577158Z Axiom audit passed for ProjectionR5451Rows6.lean
+2026-12-05T21:22:57.1586479Z 805d01ae697c4873be8a9b9ce7851f9fc0007c039dd2b623713c00258cba2910 ProjectionR5451.lean
+2026-12-05T21:22:57.1587627Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/work/numeric -o /home/runner/work/math-work/math-work/work/private/tmpqipoxna0/ProjectionR5451.olean /home/runner/work/math-work/math-work/work/numeric/ProjectionR5451.lean
+2026-12-05T21:22:58.3190921Z 'Erdos132.Coverage.ProjectionRoot.R5451.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:58.3191696Z 'Erdos132.Coverage.ProjectionRoot.R5451.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T21:22:58.3439357Z Axiom audit passed for ProjectionR5451.lean
+2026-12-05T21:22:58.3445098Z 218 source modules passed; exit status 0
+2026-12-05T21:22:58.4342051Z 218 previously private arithmetic imports kernel-verified
+2026-12-05T21:22:58.5299835Z 218 original private implementation modules verified for roots 5443 to 5451
+2026-12-05T21:22:58.5468087Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T21:22:58.5468509Z with:
+2026-12-05T21:22:58.5468689Z   name: w50-git-private-5443
+2026-12-05T21:22:58.5468897Z   path: work/private/
+2026-12-05T21:22:58.5469081Z   retention-days: 21
+2026-12-05T21:22:58.5469269Z   if-no-files-found: error
+2026-12-05T21:22:58.5469470Z   compression-level: 6
+2026-12-05T21:22:58.5469655Z   overwrite: false
+2026-12-05T21:22:58.5469841Z   include-hidden-files: false
+2026-12-05T21:22:58.5470160Z ##[endgroup]
+2026-12-05T21:22:58.6955021Z (node:4156) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T21:22:58.6955699Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T21:22:58.8563090Z With the provided path, there will be 1528 files uploaded
+2026-12-05T21:22:58.8567233Z Artifact name is valid!
+2026-12-05T21:22:58.8567842Z Root directory input is valid!
+2026-12-05T21:22:59.1736118Z Beginning upload of artifact content to blob storage
+2026-12-05T21:23:00.1297818Z (node:4156) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T21:23:00.7042371Z Uploaded bytes 8388608
+2026-12-05T21:23:01.2452159Z Uploaded bytes 16777216
+2026-12-05T21:23:02.1926770Z Uploaded bytes 25165824
+2026-12-05T21:23:02.7881562Z Uploaded bytes 31432127
+2026-12-05T21:23:02.8397762Z Finished uploading artifact content to blob storage!
+2026-12-05T21:23:02.8399903Z SHA256 digest of uploaded artifact zip is 69ca2489741c45dab81b50efa6bf514a0ea599f84fbbe6a4ebd0f1903eb517ea
+2026-12-05T21:23:02.8402071Z Finalizing artifact upload
+2026-12-05T21:23:03.1967868Z Artifact w50-git-private-5443.zip successfully finalized. Artifact ID 15954037663
+2026-12-05T21:23:03.1968628Z Artifact w50-git-private-5443 has been successfully uploaded! Final size is 31432127 bytes. Artifact ID is 15954037663
+2026-12-05T21:23:03.1972054Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47557699978/artifacts/15954037663
+2026-12-05T21:23:03.2279829Z Post job cleanup.
+2026-12-05T21:23:03.3046096Z [command]/usr/bin/git version
+2026-12-05T21:23:03.3086562Z git version 2.56.1
+2026-12-05T21:23:03.3121058Z Temporarily overriding HOME='/home/runner/work/_temp/f0ff57e4-d3a6-4061-b9f2-519dcbbcdb33' before making global git config changes
+2026-12-05T21:23:03.3122863Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T21:23:03.3125677Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T21:23:03.3164842Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T21:23:03.3197718Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T21:23:03.3434480Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T21:23:03.3467811Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T21:23:03.3699952Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T21:23:03.3731604Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T21:23:03.4107526Z Cleaning up orphan processes
+2026-12-05T21:23:03.4543784Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
