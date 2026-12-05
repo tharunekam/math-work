@@ -69,7 +69,10 @@ def toHCTableau {shape : YoungDiagram} {k : ℕ}
     (T : BoundedTableau shape k) : HCTableau shape k where
   entry i j := (T.val i j : ℤ) + 1
   positive i j := by omega
-  bounded i j h := by have := T.property (i, j) h; omega
+  bounded i j h := by
+    have hu := T.property (i, j) h
+    change T.val i j < k at hu
+    omega
   rows {i j₁ j₂} h hc := by have := T.val.row_weak h hc; omega
   cols {i₁ i₂ j} h hc := by have := T.val.col_strict h hc; omega
   outside i j h := by simp [T.val.zeros h]
