@@ -1,0 +1,49 @@
+name: W108 geometric and RUP soundness
+on:
+  push:
+    branches: [research/math-fleet/w108]
+    paths:
+      - .github/workflows/w108-bridge.yml
+      - research/math-fleet/workers/w108/verification/Bridge.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w108-bridge-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w108/verification
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile all original-clause and implication-checker soundness arguments
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get Mathlib.Data.Finset.Card Mathlib.Order.Fin.Basic
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          source_file="../worker/research/math-fleet/workers/w108/verification/Bridge.lean"
+          sha256sum "$source_file"
+          lake env lean "$source_file" 2>&1 | tee ../bridge.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w108-bridge-${{ github.run_id }}
+          path: bridge.log
