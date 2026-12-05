@@ -47,4 +47,21 @@ Group the same entries by the absolute resolution exponent h=3k+3−t, so Rθ=2^
 
 For the upper logarithmic Banach conclusion, in a dyadic shell the harmonic weight of the occupied indices is bounded by their number divided by 2^k. All but ρn shells contribute ≤ε each, and the others ≤1 each. Two incomplete edge shells add only a constant. Let ε,ρ tend to zero. A fixed enlargement by H neighboring root cells changes the occupation bound only by a fixed factor and edge effects, or follows by individually translating the log-null set.
 
+## Rate, growing empty runs, and a conditional root criterion
+
+Write log* x for the number of successive base-two logarithms needed to fall below 2, and use harmless fixed lower cutoffs for small arguments. There are absolute C,c>0 such that for all sufficiently long root-index windows [U,V], and every finite or infinite integer B₃ set,
+
+    (1/log(V/U)) ∑_{U≤k≤V, cell k occupied} 1/k
+         ≤ C exp(−c log* log(V/U)).
+
+To check the inversion, set ε=ρ=1/u, u≥2, and P=ceil(10⁸u⁵(J+10)³). The displayed recursion gives d_(j+1)+1 ≤ 2^[P(d_j+1)] and n₀≤2^[P(d_J+1)]. For K_j=max(P,d_j+1)≥4 one step is bounded by three iterations of x↦2^x started at K_j, since P(d_j+1)≤K_j²≤2^K_j. Also log* P=O(log(2u)) and J=O(log(2u)). Thus log* n₀≤C₀ log(2u) for an absolute C₀. For n dyadic shells choose u=exp(log* n/(4C₀)) once n is large. Then log* n₀<log* n, hence n≥n₀. The occupancy average is at most 2/u up to edge terms.
+
+The harmonic proportion within H cells of any occupied cell is at most C[log(2H+2)/log(V/U) + H exp(−c log* log(V/U))] for 1≤H≤exp((c/2)log* log(V/U)). Indices or neighbors below 2H+2 cost O(log(2H+2)) unnormalized. Above this cutoff each first-coordinate harmonic weight is at most a fixed multiple of its neighbor's, with at most 2H+1 preimages. The expanded interval has log length comparable to the original length, counting a possible bounded-log additive edge. In particular the empty run length may grow as floor(exp((c/2)log* log(V/U))) while the occupied-neighborhood proportion still goes to zero uniformly over the input and starting index. For an initial log window this implies growing cubic-cell radii of order exp(c′ log* k) are missed at logarithmic density one, with some c′>0. The uniform statement uses the window length in its variable radius.
+
+Let M_k count particles in the kth cubic cell. If M_k≤exp(c′ log* k) eventually for sufficiently small absolute c′>0, then
+
+    (1/log T) ∑_{1≤k≤T} M_k/k → 0.
+
+Indeed the running upper envelope multiplies the preceding initial occupancy rate, and log* log T differs from log* T by a bounded amount. Partial summation, or integrating the counting function A(s³)/s², then gives vanishing initial logarithmic mean of A(s³)/s. In particular liminf A(x)/x^(1/3)=0 in this multiplicity-growth class. Conversely a hypothetical positive-lower-density candidate necessarily places all nonvanishing harmonic particle mass in cubic cells of multiplicity exceeding exp(c′ log* T) when averaged over k≤T. These rates are extremely slow and do not bound the multiplicity of an arbitrary B₃ set.
+
 The effective statement applies to arbitrary multiplicities inside a selected occupied cell; the proof uses just one representative there. It places no upper bound on the count of the unselected vertices, which is the remaining distinction from the Erdős root.
