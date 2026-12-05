@@ -1,0 +1,22 @@
+name: Inspect released MO460505 live desk and actual fork branches
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/prior-mo-460505-public-preflight.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/audits/20261205T0530Z-mo-460505/live_desk_signed_receipts_and_fork.py
+          persist-credentials: false
+      - run: python3 research/math-fleet/audits/20261205T0530Z-mo-460505/live_desk_signed_receipts_and_fork.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo-460505-public-readback
+          path: mo-460505-public-site-and-fork.json
