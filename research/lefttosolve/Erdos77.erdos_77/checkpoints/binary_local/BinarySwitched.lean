@@ -27,9 +27,9 @@ private theorem sum_nonzero (n : Nat) {u v : Cube n} (h : u ≠ v) : add n u v �
     cases hv
     exact h rfl
 
-private def joint (s t w p q r : Bool) : Int := if s=p ∧ t=q ∧ w=r then 1 else 0
+def joint (s t w p q r : Bool) : Int := if s=p ∧ t=q ∧ w=r then 1 else 0
 
-private def row (t : Nat) (s : Bool) (u x : Cube (dim t)) : Int := phase s * character t u x
+def row (t : Nat) (s : Bool) (u x : Cube (dim t)) : Int := phase s * character t u x
 
 private theorem row_upper (t : Nat) (s : Bool) (u : Cube (dim t)) :
     total (dim t) (row t s u) ≤ (2:Int)^t := by
@@ -37,12 +37,15 @@ private theorem row_upper (t : Nat) (s : Bool) (u : Cube (dim t)) :
   rcases walsh_two_values t s u with h|h <;> change total _ (fun x => phase s * character t u x) ≤ _
   all_goals omega
 
-/-- Uniform third-order upper bound on the entire binary cube, including additive triples. -/
-theorem switched_raw_triple (t : Nat) (u v w : Cube (dim t))
+/-- Exact expansion into four quadratic Walsh coefficients and three zero linear coefficients. -/
+theorem switched_raw_sum (t : Nat) (u v w : Cube (dim t))
     (huv : u≠v) (huw : u≠w) (hvw : v≠w) (a b c : Bool) :
     8*total (dim t) (fun x => joint a b c
       (quadratic t x ^^ dot (dim t) u x) (quadratic t x ^^ dot (dim t) v x)
-      (quadratic t x ^^ dot (dim t) w x)) ≤ (2:Int)^(dim t)+4*(2:Int)^t := by
+      (quadratic t x ^^ dot (dim t) w x)) =
+        (2:Int)^(dim t) + total (dim t) (row t a u) + total (dim t) (row t b v) +
+        total (dim t) (row t c w) + total (dim t) (row t ((a ^^ b) ^^ c)
+          (add (dim t) (add (dim t) u v) w)) := by
   let n := dim t
   have pt (x : Cube n) : 8*joint a b c
       (quadratic t x ^^ dot n u x) (quadratic t x ^^ dot n v x) (quadratic t x ^^ dot n w x) =
@@ -58,6 +61,16 @@ theorem switched_raw_triple (t : Nat) (u v w : Cube (dim t))
   simp only [sum_scale,sum_add,total_one,linear_zero n (a ^^ b) _ (sum_nonzero n huv),
     linear_zero n (a ^^ c) _ (sum_nonzero n huw),linear_zero n (b ^^ c) _ (sum_nonzero n hvw),
     Int.add_zero] at h
+  exact h
+
+/-- Uniform third-order upper bound on the entire binary cube, including additive triples. -/
+theorem switched_raw_triple (t : Nat) (u v w : Cube (dim t))
+    (huv : u≠v) (huw : u≠w) (hvw : v≠w) (a b c : Bool) :
+    8*total (dim t) (fun x => joint a b c
+      (quadratic t x ^^ dot (dim t) u x) (quadratic t x ^^ dot (dim t) v x)
+      (quadratic t x ^^ dot (dim t) w x)) ≤ (2:Int)^(dim t)+4*(2:Int)^t := by
+  let n := dim t
+  have h := switched_raw_sum t u v w huv huw hvw a b c
   have h1:=row_upper t a u
   have h2:=row_upper t b v
   have h3:=row_upper t c w
@@ -100,5 +113,6 @@ theorem switched_triple_neighbors (t : Nat) (u v w : Cube (dim t))
 
 end Erdos77BinarySwitch
 
+#print axioms Erdos77BinarySwitch.switched_raw_sum
 #print axioms Erdos77BinarySwitch.switched_raw_triple
 #print axioms Erdos77BinarySwitch.switched_triple_neighbors
