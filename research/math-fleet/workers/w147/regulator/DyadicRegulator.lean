@@ -13,6 +13,7 @@ arbitrary, and their differences are annihilated by powers of two.
 namespace OMA.S_wp_birch_and_swinnerton_dyer_conjecture.DyadicRegulator
 
 open WeierstrassCurve Filter
+open scoped Classical
 
 variable {K : Type*} [Field K] [NumberField K] {E : Affine K}
 
@@ -43,6 +44,7 @@ theorem regulator_eq_of_dyadic_orbits {r : ℕ} (P Q : Fin r → E.Point)
     refine ⟨max a b, ?_⟩
     rw [nsmul_add, nsmul_add, orbit_agrees_from ha (le_max_left a b),
       orbit_agrees_from hb (le_max_right a b)]
+  unfold regulator
   apply congrArg (fun M : Matrix (Fin r) (Fin r) ℝ ↦ |M.det|)
   funext i j
   change (canonicalHeight (P i + P j) - canonicalHeight (P i) - canonicalHeight (P j)) / 2 =
