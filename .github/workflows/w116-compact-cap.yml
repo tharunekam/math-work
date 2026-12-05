@@ -1,0 +1,163 @@
+name: W116 compact fourth case with the canonical 6 GiB checker
+'on':
+  push:
+    branches:
+    - research/math-fleet/w116
+    paths:
+    - .github/workflows/w116-compact-cap.yml
+    - research/math-fleet/workers/w116/verification/compact/**
+permissions:
+  contents: read
+env:
+  PROBLEM: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2
+  CHECKER_REF: 79b77c7d2e9712f64412e890c98c5c47c0f29502
+  FC_REF: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB_REF: 0df444a360eaa60ab8c11dca51a86af692955474
+  ITEM: proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H4.lean
+  REDUCTION: reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean
+  TARGET: OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1.H4
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+    - name: Check out the exact candidate
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: worker
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /research/math-fleet/workers/w116/verification/compact/
+    - name: Check out the official checker and reduction ancestors
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: lefttosolve2/open-math-agents
+        ref: ${{ env.CHECKER_REF }}
+        path: checker
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /tools/
+          /data/catalog.json
+          /data/extra.json
+          /data/extra2.json
+          /data/extra3.json.gz
+          /data/placeholders.json
+          /reductions/Erdos107.erdos_107.R1.lean
+          /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+          /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+          /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+          /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+          /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.lean
+          /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.lean
+    - name: Check out the pinned Formal Conjectures project
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: ${{ env.FC_REF }}
+        path: formal
+        persist-credentials: false
+    - name: Construct the canonical reduction and proof phases
+      shell: bash
+      run: |
+        set -euo pipefail
+        folder="$GITHUB_WORKSPACE/worker/research/math-fleet/workers/w116/verification/compact"
+        test "$(git -C checker rev-parse HEAD)" = "$CHECKER_REF"
+        test "$(git -C formal rev-parse HEAD)" = "$FC_REF"
+        test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+        test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+        mkdir -p checker/proofs results checker/statements
+        cp "$folder/$REDUCTION" "checker/$REDUCTION"
+        cp "$folder/$ITEM" "checker/$ITEM"
+        cp "$folder/manifest.json" results/manifest.json
+        python3 - <<'PYCHECK'
+        import os,json,hashlib
+        from pathlib import Path
+        m=json.loads(Path('results/manifest.json').read_text())
+        for item in (os.environ['REDUCTION'],os.environ['ITEM']):
+         d=(Path('checker')/item).read_bytes();assert hashlib.sha256(d).hexdigest()==m[item]['sha256'] and len(d)==m[item]['bytes']
+        PYCHECK
+        cd checker
+        export GIT_AUTHOR_DATE=2026-12-05T00:00:00Z GIT_COMMITTER_DATE=2026-12-05T00:00:00Z
+        export GIT_INDEX_FILE="$RUNNER_TEMP/w116-phase-index"
+        git -c core.sparseCheckout=false read-tree "$CHECKER_REF"
+        one_file() {
+         local parent="$1" f="$2" blob tree child
+         blob=$(git hash-object -w "$f")
+         git -c core.sparseCheckout=false update-index --add --cacheinfo "100644,$blob,$f"
+         tree=$(git -c core.sparseCheckout=false write-tree)
+         child=$(git -c user.name='W116 checker replay' -c user.email='research@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m "Check $f")
+         test "$(git diff --name-only --diff-filter=A "$parent" "$child")" = "$f"
+         test "$(git diff --name-only "$parent" "$child")" = "$f"
+         echo "$child"
+        }
+        phase=$(one_file "$CHECKER_REF" "$REDUCTION")
+        head=$(one_file "$phase" "$ITEM")
+        git update-ref HEAD "$phase" "$CHECKER_REF"
+        echo "PHASE=$phase" >> "$GITHUB_ENV"
+        echo "SUBMISSION_REF=$head" >> "$GITHUB_ENV"
+        git diff --name-status "$CHECKER_REF" "$head" > ../results/source-diff.tsv
+        python3 -I tools/lint.py "$ITEM" data/catalog.json > ../results/static.json
+    - name: Install Lean and retrieve the pinned Mathlib cache
+      shell: bash
+      run: |
+        set -euo pipefail
+        curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+        sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+        export PATH="$HOME/.elan/bin:$PATH"
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        cd formal
+        lean --version | tee ../results/lean-version.txt
+        lake exe cache get
+        lake build FormalConjecturesUtil FormalConjecturesForMathlib
+        test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REF"
+    - name: Check the fourth case in a capped production sandbox
+      shell: bash
+      run: |
+        set -euo pipefail
+        export OMA_FC="$GITHUB_WORKSPACE/formal" WS="$GITHUB_WORKSPACE/checker" BC="$GITHUB_WORKSPACE/batch-work"
+        export ELAN_HOME="$HOME/.elan" CHECK_MEM=6G
+        command -v bwrap >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap; }
+        sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+        mkdir -p "$BC"
+        test "$(git -C "$WS" rev-parse HEAD)" = "$PHASE"
+        test "$(git -C "$WS" show -s --format=%P "$SUBMISSION_REF")" = "$PHASE"
+        python3 -u - <<'PYMON' > results/cgroup.jsonl &
+        import time,json
+        from pathlib import Path
+        while True:
+         for scope in Path('/sys/fs/cgroup/system.slice').glob('run-*.scope'):
+          try:
+           if (scope/'memory.max').read_text().strip()!='6442450944':continue
+           print(json.dumps(dict(t=time.time(),scope=scope.name,peak=(scope/'memory.peak').read_text().strip(),events=(scope/'memory.events').read_text().strip(),swap=(scope/'memory.swap.max').read_text().strip())),flush=True)
+          except OSError:pass
+         time.sleep(1)
+        PYMON
+        probe=$!
+        trap 'kill "$probe" 2>/dev/null || true' EXIT
+        set +e
+        BASH_XTRACEFD=3 bash -x "$WS/tools/batch_check.sh" commit "$BC/check" 0 "$SUBMISSION_REF" 3>"$BC/trace" | tee results/batch.log
+        wrapper=${PIPESTATUS[0]}
+        set -e
+        echo "$wrapper" > results/wrapper-exit.txt
+        for name in verdict.json lint.json lint.log sandbox.log diff.txt; do
+         if test -f "$BC/check/$name"; then cp "$BC/check/$name" "results/$name"; fi
+        done
+        test -f "$BC/cap.ok" && ! test -f "$BC/cap.no"
+        test "$wrapper" = 0
+        sed -nE 's/^\++ RC=([0-9]+)$/\1/p' "$BC/trace" | tail -1 > results/exit-code.txt
+        python3 - <<'PYSTATUS'
+        import json,os
+        from pathlib import Path
+        out=Path('results');j=json.loads((out/'verdict.json').read_text());exit_code=(out/'exit-code.txt').read_text().strip();item=os.environ['ITEM']
+        rec={'file':item,'sha256':json.loads((out/'manifest.json').read_text())[item]['sha256'],'command':['bash','tools/batch_check.sh','commit','$BC/check','0',os.environ['SUBMISSION_REF']],'base':os.environ['CHECKER_REF'],'phase':os.environ['PHASE'],'commit':os.environ['SUBMISSION_REF'],'source_worker':os.environ['GITHUB_SHA'],'max_bytes':6442450944,'max_swap':0,'exit_code':exit_code,'verdict':j}
+        (out/'receipt.json').write_text(json.dumps(rec,indent=2)+'\n')
+        assert exit_code=='0' and j.get('verdict')=='accepted' and j.get('ok') is True and j.get('file')==item,j
+        assert j.get('theorem')=='OMA.solution' and j.get('target')==os.environ['TARGET'],j
+        PYSTATUS
+    - name: Archive checker evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w116-compact-cap-${{ github.run_id }}
+        path: results/
