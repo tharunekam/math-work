@@ -38,6 +38,22 @@ of determinant $+1$, up to signs and permutations.
 
 If no $A$–$B$ corridor can be isolated, every one of 33 has at least one extra vertex. Every simple interface requires at least two, apart from at most one exception across both balls, since only one extra vertex can map to the common lap basepoint. Therefore the total number of distinct extra vertex labels is at least $33+11-1=43$. Since only $L-2$ are available, every such fixed relative triangulation with $3\le L\le44$ has a physical unit. W01 proved `L ≤ 34` for the same unrestricted interiors, all lengths with graph precompletion, and the standard collared situation. The extension to 44 uses the planar two-interface deletion and the odd valence count. It does not require adding vertices or precompleting the graph. Higher lengths without graph precompletion and the unrestricted MO-364725 theorem remain open in this argument.
 
+## Dependence on the girth of the tile adjacency graph
+
+Label the target circle in cyclic order $v_0,v_1,\ldots,v_{L-1}$ with $v_0$ the image of the tile junctions. Fix $e=v_1v_2$. Write $g$ for a common lower bound on the girth of the two normalized tile dual multigraphs. A parallel pair counts as a cycle of length two.
+
+Consider an $A$–$B$ corridor with star $H$ and interface $I$. Suppose no extra vertex of $H$ maps to $v_0$. The junction graph remains connected after deleting the open edge $I$ and every other open interface with an extra vertex of $H$, provided the deleted interface duals form a forest. The original junction vertices avoid $H$ by hypothesis. On each other interface the lift of $e$ has a path to a junction over $v_0$ along the side through its lift of $v_1$. This side requires just one further edge, the lift of $v_1v_0$, because the interface is a single simplicial lap. Its lifted $v_1$ and $v_2$ are outside $H$ by nondegeneracy and uniqueness of the chosen lifted endpoints in that star. Its junction over $v_0$ is outside $H$ by assumption. The side avoids $H$ even if many extra vertices occur elsewhere on this same interface. The compact-path perturbation then isolates the selected corridor.
+
+Consequently every unisolatable corridor avoiding the basepoint requires at least $g-1$ extra vertices, since the designated interface and the hit interfaces must contain at least $g$ different dual edges. If all 33 corridors fail, at most one of them can use the common basepoint and that corridor requires at least one extra vertex. For $g\ge2$ the necessary count is
+$
+L-2\ \ge\ 32(g-1)+1.
+$
+Thus for $g\ge4$ these fixed, uncollared relative triangulations have units throughout $L\le98$. For $g\ge6$ the range is $L\le162$. The unconditional range through 44 above also applies to source duals with parallel edges.
+
+The stronger cases occur for actual sphere maps. Before subdividing each edge by the positive degree-two tile, take source planar graphs on the negative tiles. Loopless negative graphs give tile-dual girth at least four. Simple negative graphs give girth at least six. For the first sphere two copies of the tetrahedral graph glued along an edge give a simple planar graph of degrees $5,5,3,3,3,3$. For the second truncate the three vertices of one face of a tetrahedron. This yields a simple cubic polyhedral graph on ten vertices with a hexagonal face. Add the three edges of a triangle on alternating vertices within that face. Its three chosen vertices now have degree five, with the other seven still of degree three. Taking planar duals after the positive edge subdivisions and placing one target-circle lap on each interface gives W01's stipulated minimal coherent disk tiles and their integral relation columns.
+
+The W112 fleet reviewer independently verified the two-interface detour and the unconditional cutoff through 44 at the original note commit `9553e803eefe044bce7081f00efc134547475b5c`.
+
 ## Prior work and verification scope
 
 W01's `DIRECT-DUAL-OBSTRUCTION.md`, `TWO-SHEET-COLLAR.md`, `TWO-SHEET-FIXED-TRIANGULATION.md`, `TWO-SHEET-COMPLETE-GRAPH.md` and `SHORT-SEAM-TWO-DISKS.md` are under `cd97f75976c0a8368f0ecf97e35b75cd25c3a37f:research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/theory/`. The underlying two-Moore example is credited to Vic Reiner in Duval, Klivans and Martin, *Critical groups of simplicial complexes*, Remark 3.5. [Journal version](https://jeremymartinmath.github.io/papers/critical.pdf)
