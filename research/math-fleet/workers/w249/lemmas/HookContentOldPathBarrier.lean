@@ -56,7 +56,8 @@ def hcPathCeiling (s : Finset Cell) (p a : Cell) (xs : List Cell) (j : ℕ) : �
 theorem hcPathCeiling_mono (s : Finset Cell) (p a : Cell) (xs : List Cell) :
     Monotone (hcPathCeiling s p a xs) := by
   intro j k hj
-  have mono := hcColumnFloor_mono p xs (Nat.succ_le_succ hj)
+  have mono : hcColumnFloor p xs (j+1) ≤ hcColumnFloor p xs (k+1) :=
+    hcColumnFloor_mono p xs (Nat.succ_le_succ hj)
   unfold hcPathCeiling
   by_cases first : a.2 ≤ j <;> by_cases second : a.2 ≤ k <;>
     simp only [first,second,if_true,if_false] <;> omega
@@ -91,7 +92,7 @@ theorem hcCeiling_of_backward (shape : YoungDiagram) (t : HCGrid) (p a : Cell)
     have choice := tr.west_dir west
     have anchor : p.2 < c.2+1 := by omega
     have downEq : (r,c.2) = hcDown c := Prod.ext row.symm rfl
-    have upperEq : (r-1,c.2+1) = hcRight c := Prod.ext (by omega) rfl
+    have upperEq : (r-1,c.2+1) = hcRight c := Prod.ext (show r-1 = c.1 by omega) rfl
     have chosen : hcBackwardChoice (some (t (hcDown c))) (some (t (hcRight c))) = .right := by
       simpa [hcBackDir,anchor,rpos,hcRead,downEq,upperEq,downMem,upperMem] using choice
     exact hcWall_from_backward_left _ _ chosen
