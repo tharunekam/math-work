@@ -4,7 +4,7 @@ open scoped BigOperators
 
 namespace MathFleet.W58.FaceSpectrum
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {ι : Type*} [Fintype ι]
 
 /-- Double-count the energy of all pairs at one Walsh frequency.
 The left side includes the diagonal. -/

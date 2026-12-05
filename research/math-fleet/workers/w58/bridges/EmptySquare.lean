@@ -59,7 +59,41 @@ theorem no_empty_square_bound {n : ℕ} (H : SimpleGraph (Fin n → Bool))
   apply (mul_le_mul_iff_right₀ hp).mp
   linear_combination h
 
+/-- The density in the upstream normalization forces a square when the graph
+also meets every coordinate face and the dimension exceeds the finite cutoff. -/
+theorem root_without_empty_faces :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in Filter.atTop, ∀ H : SimpleGraph (Fin n → Bool),
+      H ≤ hypercube n → emptyCount H = 0 →
+      (1 / 2 + ε) * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) →
+      cycleGraph 4 ⊑ H := by
+  intro ε hε
+  have hε2 : 0 < 4 * ε ^ 2 := by positivity
+  obtain ⟨N, hN⟩ := exists_nat_gt (1 / (4 * ε ^ 2))
+  filter_upwards [Filter.eventually_ge_atTop (N + 1)] with n hn
+  intro H hH h0 he
+  by_contra hf
+  have hs := no_empty_square_bound H hH hf h0
+  have hn0 : 0 < n := by omega
+  have hp : (0 : ℝ) < n := by exact_mod_cast hn0
+  have hdim : (1 : ℝ) < (n : ℝ) * (4 * ε ^ 2) :=
+    (div_lt_iff₀ hε2).mp (hN.trans_le (by exact_mod_cast (show N ≤ n by omega)))
+  have hn1 : n - 1 + 1 = n := by omega
+  have hpow : (2 : ℝ) ^ n = 2 ^ (n - 1) * 2 := by
+    conv_lhs => rw [← hn1]
+    rw [pow_succ]
+  have hd : (1 / 2 + ε) * (n : ℝ) ≤ meanDegree H := by
+    unfold meanDegree
+    apply (le_div_iff₀ (by positivity)).mpr
+    rw [hpow]
+    linarith only [he]
+  have hdiff : ε * n ≤ meanDegree H - (n : ℝ) / 2 := by linarith
+  have hsquare := mul_self_le_mul_self (show 0 ≤ ε * (n : ℝ) by positivity) hdiff
+  have hdim' := mul_lt_mul_of_pos_right hdim hp
+  nlinarith only [hs, hsquare, hdim']
+
 end MathFleet.W58.EmptySquare
 
 #print axioms MathFleet.W58.EmptySquare.empty_square_bound
 #print axioms MathFleet.W58.EmptySquare.no_empty_square_bound
+
+#print axioms MathFleet.W58.EmptySquare.root_without_empty_faces

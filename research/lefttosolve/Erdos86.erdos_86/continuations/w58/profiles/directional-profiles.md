@@ -51,3 +51,9 @@ Here e_i counts H's edges in direction i. If λ_ij≥0 is any fractional perfect
 If H is invariant under independent permutations within disjoint coordinate blocks each of size ≥2, assign weight 1/(m−1) to each pair within a block of size m. This yields ρ≤1/2 for every such H. This symmetry condition differs from equality of membership bits across columns at the same even site. It permits those bits to vary with the corresponding coordinate values.
 
 The rank, profile-error and transposition estimates give conditional upper bounds and unconditional structural constraints. None proves the universal asymptotic half-density conjecture.
+
+## Size of the mismatch budget on odd-face signings
+
+Even a sharp known subclass can have a large mismatch count for every coordinate pairing. Suppose every coordinate face has an odd number of retained edges. Each such face then has one or three retained edges. In either case, the two reflection orbits of edges contain exactly one orbit with unequal bits. Equivalently exactly one of the two vertices fixed by the coordinate transposition has different incidence bits in its two directions. This gives exactly 2^(n−2) mismatches for every pair of directions, even after conjugating the swap by a cube translation. It follows that a proof based on vanishing unsigned mismatch counts would exclude this subclass.
+
+Such signings exist in every dimension. In coordinates numbered from 1, assign the sign (−1)^(x₁+⋯+xᵢ₋₁) to the edge in direction i at x, retaining the positive signs. Along a square on i<j, the i-sign is unchanged by toggling j, and the j-sign changes under toggling i. Hence every face has sign product −1. Direction 1 is entirely present and every higher direction is present exactly half the time, so density is (n+1)/(2n). A single fixed positive density excess would require distinguishing the contribution of three-edge faces from that of one-edge faces.

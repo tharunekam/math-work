@@ -77,6 +77,11 @@ def check(dimension):
                 reflected = bool(graph & edge(swap(x), j if a == i else i))
                 retained += current
                 mismatch += current != reflected
+            bad = sum(
+                bool(graph & edge(x, i)) != bool(graph & edge(x, j))
+                for x in vertices if swap(x) == x
+            )
+            assert mismatch == 2 * bad
             assert 2 * retained <= (1 << dimension) + mismatch
             face_checks += 1
     return dict(dimension=dimension, spanning_subgraphs=1 << len(keys),
