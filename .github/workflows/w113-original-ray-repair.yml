@@ -1,0 +1,107 @@
+name: W113 check repaired real Vega13 ray bounds using the original 53248 policies
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/immutable-request.json
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w113-original-ray-481-targeted-repair
+  cancel-in-progress: false
+jobs:
+  repaired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 260
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: trigger
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/immutable-request.json
+      - id: sources
+        name: Read the approved immutable repair
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          marker=json.loads(Path('trigger/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/immutable-request.json').read_bytes())
+          assert re.fullmatch('[a-f0-9]{64}',marker['plan_sha256'])
+          assert set(marker['repairs'])=={'C00BoundaryLower','RayRationalDomain'}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for k in ('recipe_commit','proof_commit'):
+                  assert re.fullmatch('[a-f0-9]{40}',marker[k])
+                  print(k+'='+marker[k],file=f)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: recipe
+          ref: ${{ steps.sources.outputs.recipe_commit }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/
+      - name: Compile both exact Python source files before restoring Lean
+        run: python3 -m py_compile recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/{check_retry,restore_originals}.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proof
+          ref: ${{ steps.sources.outputs.proof_commit }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/*.lean
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00PrimitiveGuard.lean
+            /research/math-fleet/workers/w113/notes/vega-deletions/ThreeColors.lean
+            /research/math-fleet/workers/w113/transport/box/
+            /research/math-fleet/workers/w113/transport/Transport.lean
+            /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
+            /research/math-fleet/workers/w113/uniform/ray-upper/
+            /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: baseline
+          ref: cfd1d1090335bebf8d912cffa04c62f58c99aeb6
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/*.py
+            /research/math-fleet/workers/w113/notes/vega-uniform/original-minimum-request.json
+            /research/math-fleet/workers/w113/notes/vega-uniform/original-minimum-source-bindings.json
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/original-ray/verify_insert_transitions.mjs
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/original-ray/insert-transitions.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original
+          repository: lefttosolve2/open-math-agents
+          ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+            /research/math-fleet/workers/w113/release/final/integrated.py
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - name: Reuse all original positive objects and check the repaired real bounds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/check_retry.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-481-original-positive-reuse-${{ github.sha }}
+          path: ray-minimum-retry-verdict/
+          if-no-files-found: warn
+          retention-days: 30
