@@ -11,8 +11,8 @@
   "canonical_base": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
   "scope": "Finite 16-point signotope branch H4 of Erd\u0151s 107. Both last orientations are false.",
   "root_proved": false,
-  "step_proved": false,
-  "official_checked": false,
+  "step_proved": true,
+  "official_checked": true,
   "claim_evidence": {
     "canonical_proof_absent": true,
     "exact_open_prs": 0,
@@ -45,7 +45,7 @@
     "official_artifact_sha256": "36f384a56c7f4074db0fee9bf7528a3914dc2142527cc5c33c317e864d68d3ec",
     "receipt_commit": "c62191920efe221d5bcb495b735d5141486257ad"
   },
-  "last_updated_at": "2026-12-05T10:12:32Z",
+  "last_updated_at": "2026-12-05T10:15:00Z",
   "alternatives": {
     "guided": {
       "source_commit": "56dcc81bf62733a08b3ec55f19ca53d28d058150",
@@ -61,7 +61,7 @@
       "source_commit": "3853caa01d8f5cfdee2718dd4302b3919ca1aeb7",
       "audit_commit": "e47e2f2608de5db8aa45460fa24f5a05d18a971f",
       "official_run": "https://github.com/tharunekam/math-work/actions/runs/47500521802",
-      "status": "All three reductions and six of eight leaf cases accepted. Last two leaves are still being checked.",
+      "status": "COMPLETE. Three exact reductions and all eight leaves are kernel-accepted. The eight leaf signatures fill all hypotheses of the three reductions.",
       "contents": "Three exhaustive registered-form reductions and eight exact standalone leaf proofs. Every file passed upstream lint and every final leaf passed an independent source-based LRAT replay.",
       "reduction_receipt": {
         "artifact_id": 15926019862,
@@ -80,7 +80,9 @@
         "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H3.lean",
         "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H4.lean",
         "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H1.lean",
-        "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.lean"
+        "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.lean",
+        "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H3.lean",
+        "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H4.lean"
       ],
       "group_1": {
         "job": 145613283109,
@@ -102,7 +104,16 @@
         "archive": "research/math-fleet/workers/w129/checker/sign-cases-group3.zip",
         "sha256": "1828a6cf18eb6397f8d51b5f9245d7a3fde8d772e70b981ed8810ac1cdc88231",
         "result": "Both files accepted by the canonical kernel checker with the allowed axioms."
-      }
+      },
+      "group_4": {
+        "job": 145613283248,
+        "artifact": 15927816927,
+        "archive": "research/math-fleet/workers/w129/checker/sign-cases-group4.zip",
+        "sha256": "7392244c99b9dcab2b65b10ca7dfd184af7dea6efe406d603b72059908994220",
+        "result": "Both files accepted by the canonical kernel checker with the allowed axioms."
+      },
+      "assembly_receipt": "research/math-fleet/workers/w129/checker/complete-assembly.json",
+      "assembly_term": "research/math-fleet/workers/w129/split/EightCaseAssembly.lean"
     },
     "variable_guide": {
       "source_commit": "70e0e7140b298bfa44aee3c9bd6739f42052fd3f",
@@ -131,10 +142,12 @@
     }
   },
   "publication": {
-    "status": "IN_PROGRESS",
-    "upstream_pr": null,
-    "eligible": false,
-    "reason": "Waiting for an accepted official proof or all checked files of the complete eight-case route."
+    "stage": "Verified distributed case proof, preparing clean two-stage upstream submission",
+    "order": [
+      "One top reduction",
+      "Two child reductions and all eight proofs after the top reduction lands"
+    ],
+    "upstream_pr": null
   },
   "last_canonical_check": {
     "head": "6d61a98f60808a39b0fcc1653c0b67f7c5922dce",
