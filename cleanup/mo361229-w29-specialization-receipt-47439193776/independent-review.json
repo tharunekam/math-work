@@ -1,0 +1,246 @@
+{
+  "run": 47439193776,
+  "job": 145412130613,
+  "artifact": 15898701754,
+  "artifact_sha256": "349391a740cdd4a23453628606d41a7ff986f33a1b6667b4ccffb9edac241abb",
+  "manifest_files_verified": 36,
+  "source_commit": "898814fbbd789fdabb7c0d949dbec33aed8c82b7",
+  "source_path": "research/math-fleet/workers/w29/verification-generic-line-specialization/probe.lean",
+  "source_sha256": "1ac4b7f779c401c49559665fb65baa70239e987faac7315952fb91a4497cac0c",
+  "statement_git_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker_commit": "2ca7d2f4845b4991546c3ccb44a2289b88c7e0a5",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_exit": 0,
+  "compiler_stderr_bytes": 0,
+  "compiler_errors": 0,
+  "compiler_style_warnings": 5,
+  "axioms": {
+    "MvPolynomial.exists_away_irreducible_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ProfiniteDomain.GenericLine.genericLinePolynomialCoordinates_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ProfiniteDomain.GenericLine.exists_away_genericLine_absolutelyIrreducible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "official_checked": false,
+  "parent_problem_solved": false,
+  "target": "mo-361229",
+  "proof_author": "W29 research worker in tharunekam/math-work",
+  "review_scope": "Independent recovery and validation of the existing W29 specialization proof receipt. The research helper theorems were written and compiled by W29.",
+  "source_url": "https://github.com/tharunekam/math-work/blob/898814fbbd789fdabb7c0d949dbec33aed8c82b7/research/math-fleet/workers/w29/verification-generic-line-specialization/probe.lean",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47439193776/job/145412130613",
+  "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47439193776/artifacts/15898701754",
+  "requested_theorems": [
+    "MvPolynomial.exists_away_irreducible_map",
+    "ProfiniteDomain.GenericLine.genericLinePolynomialCoordinates_scaled",
+    "ProfiniteDomain.GenericLine.exists_away_genericLine_absolutelyIrreducible"
+  ],
+  "kernel_invocation": {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "512",
+      "--memory",
+      "6g",
+      "--user",
+      "1001:1001",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+      "-v",
+      "/usr:/usr:ro",
+      "-v",
+      "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+      "-v",
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-generic-line-specialization:/probe:ro",
+      "-v",
+      "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+      "-e",
+      "LANG=C.UTF-8",
+      "-e",
+      "HOME=/tmp",
+      "-e",
+      "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+      "-w",
+      "/home/runner/work/math-work/math-work/formal",
+      "w29-lean-probe-rootfs:local",
+      "lake",
+      "env",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lean",
+      "-j1",
+      "--json",
+      "/probe/probe.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "elapsed_seconds": 11.393,
+    "exit_code": 0,
+    "finished_at": "2026-12-04T22:46:16.990556+00:00",
+    "started_at": "2026-12-04T22:46:05.597367+00:00",
+    "timed_out": false
+  },
+  "kernel_stdout": [
+    {
+      "caption": "",
+      "data": "Try this: \n  letI\u0335\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 71,
+        "line": 374
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 373
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 71,
+        "line": 376
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 375
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 81,
+        "line": 380
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 379
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 65,
+        "line": 381
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 381
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`",
+      "endPos": {
+        "column": 45,
+        "line": 401
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.style.haveILetI",
+      "pos": {
+        "column": 2,
+        "line": 399
+      },
+      "severity": "warning"
+    },
+    {
+      "caption": "",
+      "data": "'MvPolynomial.exists_away_irreducible_map' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 497
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 497
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'ProfiniteDomain.GenericLine.genericLinePolynomialCoordinates_scaled' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 498
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 498
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'ProfiniteDomain.GenericLine.exists_away_genericLine_absolutelyIrreducible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 499
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 499
+      },
+      "severity": "information"
+    }
+  ],
+  "kernel_stderr": "",
+  "review_method": "Verified GitHub artifact digest and all 36 entries of SHA256SUMS, matched probe.lean and probe_request.json byte for byte against the immutable source commit, compared runtime-before and runtime-after, and inspected the raw JSON diagnostics for the full requested declaration list."
+}
