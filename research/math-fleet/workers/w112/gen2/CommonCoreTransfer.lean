@@ -120,6 +120,32 @@ theorem graphic_transfer (select : J ↪ PhysicalFace m) {r H : PhysicalFace m}
   rw [Finset.card_sdiff_of_subset sub,degree]
   omega
 
+/-- With arbitrary core and top labels the transfer is still a directed-edge
+boundary: a nonzero entry forces the correct degree and containment. -/
+theorem graphic_transfer_all (select : J ↪ PhysicalFace m) (r H : PhysicalFace m) :
+    twoTerm (transfer select r H) := by
+  classical
+  by_cases hit : ∃ a,transfer select r H a≠0
+  · obtain ⟨a,nonzero⟩ := hit
+    have off := (Finset.mem_sdiff.mp (supported_outside_core select r H a nonzero)).2
+    have pick : ∃ j,simplexEntry (insert a r) (select j) * simplexEntry (select j) H≠0 := by
+      by_contra! zero
+      simp [transfer,off,zero] at nonzero
+    obtain ⟨j,hj⟩ := pick
+    obtain ⟨l,u⟩ := mul_ne_zero_iff.mp hj
+    obtain ⟨first,ds⟩ := bd_unit_support l
+    obtain ⟨second,dt⟩ := bd_unit_support u
+    apply graphic_transfer select ((Finset.subset_insert a r).trans (first.trans second))
+    rw [Finset.card_insert_of_notMem off] at ds
+    omega
+  · refine ⟨none,none,fun a => ?_⟩
+    have zero : transfer select r H a=0 := by
+      by_contra ne
+      exact hit ⟨a,ne⟩
+    change transfer select r H a=(if none=some a then (1 : ℤ) else 0)-(if none=some a then 1 else 0)
+    simp [zero]
+
 #print axioms W112.CommonCoreTransfer.graphic_transfer
+#print axioms W112.CommonCoreTransfer.graphic_transfer_all
 
 end W112.CommonCoreTransfer
