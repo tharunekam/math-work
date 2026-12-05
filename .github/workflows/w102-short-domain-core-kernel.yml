@@ -79,7 +79,10 @@ jobs:
               pathlib.Path("stage",name+".lean").write_bytes(source)
           pathlib.Path("receipts/dependencies").write_text("".join(d["module"]+"\n" for d in deps))
           pathlib.Path("stage",mod+".lean").write_bytes(data)
-          pathlib.Path("stage/Audit.lean").write_text("import "+mod+"\n"+"".join("#print axioms "+s+"\n" for s in q["declarations"]))
+          additional=q.get("audit_imports",[])
+          assert all(name in {d["module"] for d in deps} for name in additional)
+          assert len(set(additional))==len(additional)
+          pathlib.Path("stage/Audit.lean").write_text("".join("import "+name+"\n" for name in [*additional,mod])+"".join("#print axioms "+s+"\n" for s in q["declarations"]))
           pathlib.Path("receipts/module").write_text(mod)
           pathlib.Path("receipts/identity.txt").write_text("source_commit="+commit+"\ngit_blob="+blob+"\ntrigger="+os.environ["GITHUB_SHA"]+"\nrun="+os.environ["GITHUB_RUN_ID"]+"\n")
           PY
