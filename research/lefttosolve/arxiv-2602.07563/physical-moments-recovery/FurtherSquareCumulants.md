@@ -1,11 +1,11 @@
 # Exact all-order cumulant bounds on further perfect-matching squares
 
-For each perfect-matching square listed in [the exact output](evidence/square-all-orders.txt), every positive integer order satisfies
+For each perfect-matching square listed in the [Python replay](evidence/square-all-orders.txt) or the [C++/GMP replay](evidence/square-all-orders-gmp.txt), every positive integer order satisfies
 $$
  \frac{(p-1)!}{k^{p-1}}\ \le\ \kappa_p(C_{k,k,k})\ \le\
  \frac{2(p-1)!}{k^{p-1}}.
 $$
-This proves the two numerical bounds directly following Wästlund’s Conjecture 10 for these individual squares, simultaneously over infinitely many orders. The earlier [exact origin-disk results on squares of ranks 3 through 20](https://github.com/tharunekam/math-work/blob/a00fe06841c40cc826f974d8b40b4fc6578be442/research/lefttosolve/arxiv-2602.07563/FINITE_SQUARE_ORIGIN.md) already isolated each simple nearest positive numerator zero and enclosed it strictly outside the unit disk. The earlier [square Schur checks](../integer-schur-squares-lean-receipt.json) and [all-rank physical recurrence](../h1-preflight/REPRODUCE_H1.md) establish the method and transform identification. The present replay uses checked larger-than-unit disks to establish additional finite power-sum inequalities and a proved infinite-order tail. Its arithmetic uses Python integers and rational numbers.
+This proves the two numerical bounds directly following Wästlund’s Conjecture 10 for these individual squares, simultaneously over infinitely many orders. The earlier [exact origin-disk results on squares of ranks 3 through 20](https://github.com/tharunekam/math-work/blob/a00fe06841c40cc826f974d8b40b4fc6578be442/research/lefttosolve/arxiv-2602.07563/FINITE_SQUARE_ORIGIN.md) already isolated each simple nearest positive numerator zero and enclosed it strictly outside the unit disk. The earlier [square Schur checks](../integer-schur-squares-lean-receipt.json) and [all-rank physical recurrence](../h1-preflight/REPRODUCE_H1.md) establish the method and transform identification. The present replay uses checked larger-than-unit disks to establish additional finite power-sum inequalities and a proved infinite-order tail. The two forward implementations use Python or GMP integers and rational numbers.
 
 ## Recurrence and power sums
 
@@ -19,4 +19,4 @@ $$
 $$
 Once this rational upper bound falls strictly below 1, all later orders lie strictly between $2k-2$ and $2k$. For the preceding orders the checker computes the numerator power sums by Newton’s identities. A single integer scale $B$ makes all $B\alpha$ and all scaled coefficients $B^i[u^i]P$ integral. It verifies $k B^p\le B^p H_p\le2k B^p$ entirely by exact integer comparisons. The printed tail cutoff and finite-order count separate these two parts of the argument.
 
-The checker is [check_square_all_orders.py](check_square_all_orders.py). The original bounds appear in [Wästlund, §4.2](https://arxiv.org/html/2602.07563v1#S4.SS2).
+The [Python checker](check_square_all_orders.py) and the [C++/GMP checker](check_square_all_orders.cpp) use different common-scale and search implementations. Compile the latter with `c++ -std=c++17 -O2 check_square_all_orders.cpp -lgmpxx -lgmp -o square-check` and pass the desired positive square ranks from 2 onward. The original bounds appear in [Wästlund, §4.2](https://arxiv.org/html/2602.07563v1#S4.SS2).
