@@ -6,6 +6,8 @@ on:
       - .github/workflows/w50-two-radii-cover.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ThreeDiameterNeighbors.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/TwoRadiiCover.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/UpperCoverRarity.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/two_radii_sharpness.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairCover.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStar.lean
 permissions:
@@ -67,20 +69,20 @@ jobs:
           import hashlib
           root=Path("evidence/research/math-fleet/workers/w50/runs/20261204-erdos132")
           folder=root/"vesztergombi"
-          sources=[Path("upstream/statements/erdos-132.lean"),Path("upstream/reductions/erdos-132.R2.lean"),root/"canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",folder/"ExtremeLayerSupport.lean",folder/"LongerPairStar.lean",folder/"ThreeDiameterNeighbors.lean",folder/"LongerPairCover.lean",folder/"TwoRadiiCover.lean"]
+          sources=[Path("upstream/statements/erdos-132.lean"),Path("upstream/reductions/erdos-132.R2.lean"),root/"canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",folder/"ExtremeLayerSupport.lean",folder/"LongerPairStar.lean",folder/"ThreeDiameterNeighbors.lean",folder/"LongerPairCover.lean",folder/"TwoRadiiCover.lean",folder/"UpperCoverRarity.lean"]
           raw=[p.read_bytes() for p in sources]
           hashes=[hashlib.sha256(x).hexdigest() for x in raw]
           assert hashes[2]=="263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777"
           def strip_imports(s): return "\n".join(l for l in s.splitlines() if not l.startswith("import "))
           def between(s,a,b): return s[s.index(a):s.index(b,s.index(a)+len(a))]
-          stmt,r2,canon,support,star,three,cover,two=[b.decode() for b in raw]
+          stmt,r2,canon,support,star,three,cover,two,upper=[b.decode() for b in raw]
           core=between(canon,"namespace Erdos132.SecondDistanceCore","theorem neighbor_erase")+"\nend Erdos132.SecondDistanceCore\n"
           plane=between(canon,"-- RankOneInner\n","-- RankOneMiddle\n")
           support_defs="namespace Erdos132.ExtremeLayerSupport\nopen Finset Erdos132.RankOneInner\nopen OMA.S_erdos_132 (pairMultiplicity)\nopen scoped Classical\n"+between(support,"def Supports","private theorem top_two_count")+between(support,"private theorem support_multiplicity_le","/-- The rank-zero")+"\nend Erdos132.ExtremeLayerSupport\n"
           star_core=star.split("/-- If the diameter edges share")[0]+"\nend Erdos132.ExtremeLayerSupport\n"+"\n".join(l for l in star.splitlines() if l.startswith("#print axioms") and "no_deep" not in l)
           axes=between(canon,"namespace Erdos132.InnerThreeOuter","private theorem chart_norm")+"\nend Erdos132.InnerThreeOuter\n"
           coords=between(canon,"namespace Erdos132.InnerTwoRed","theorem R_gt")+"\nend Erdos132.InnerTwoRed\n"
-          source="\n\n".join([stmt,strip_imports(r2),core,plane,axes,coords,support_defs,star_core,three,cover,two])+"\n"
+          source="\n\n".join([stmt,strip_imports(r2),core,plane,axes,coords,support_defs,star_core,three,cover,two,upper])+"\n"
           generated=Path("formal/TwoRadiiCoverFocused.lean")
           generated.write_text(source)
           Path("results/hashes.txt").write_text("\n".join(h+"  "+str(p) for h,p in zip(hashes,sources))+"\n"+hashlib.sha256(generated.read_bytes()).hexdigest()+"  "+str(generated)+"\n")
@@ -88,6 +90,19 @@ jobs:
           PY
           git -C upstream rev-parse HEAD | tee results/upstream.txt
           git -C evidence rev-parse HEAD | tee results/worker.txt
+      - name: Verify the exact 2266-site sharpness example
+        shell: bash
+        run: |
+          set -euo pipefail
+          script=evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/two_radii_sharpness.py
+          sha256sum "$script" | tee results/example-source.txt
+          python3 "$script" 50 | tee results/sharpness-n50.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          x=json.loads(Path('results/sharpness-n50.json').read_text())
+          assert (x['A_size'],x['multiplicity_d'],x['multiplicity_D'])==(2266,2306,2288)
+          PY
       - name: Check the cover estimate for two radii
         shell: bash
         run: |
@@ -100,8 +115,8 @@ jobs:
           import re
           from pathlib import Path
           out=Path("../results/kernel.log").read_text()
-          reports=re.findall(r"'(Erdos132\.ExtremeLayerSupport\.(?:larger_contacts_nonisolates|two_radii_cover))' depends on axioms: \[([^\]]*)\]",out)
-          assert len(reports)==2,reports
+          reports=re.findall(r"'(Erdos132\.ExtremeLayerSupport\.(?:larger_contacts_nonisolates|two_radii_cover|two_popular_cover_size|at_most_one_popular_upper|upper_spectrum_le_rare_add_one))' depends on axioms: \[([^\]]*)\]",out)
+          assert len(reports)==5,reports
           assert all({a.strip() for a in deps.split(",")}<={"propext","Classical.choice","Quot.sound"} for _,deps in reports)
           PY
       - if: always()
