@@ -69,7 +69,7 @@ private theorem reverse_edge {n : ℕ} {x y : Reached n} (e : edge n x y) : edge
 
 private theorem distance_step {n : ℕ} {x y : Reached n} (e : edge n x y) :
     wordHeight n y ≤ wordHeight n x + 1 := by
-  have shortest := (word_iff.mpr (Reachable.height_spec (HasWordOfLength n) x))
+  have shortest := ((word_iff (x := x)).mpr (Reachable.height_spec (HasWordOfLength n) x))
   exact Reachable.height_le _ y (word_iff.mp (OppositeParity.Word.extend shortest e))
 
 /-- Any least opposite-parity spelling of an actual registered matrix has
@@ -96,5 +96,61 @@ theorem registered_vertical_minimum {n d : ℕ} (x : Reached n)
 
 #print axioms word_iff
 #print axioms registered_vertical_minimum
+
+
+private theorem translated_power_word (n k : ℕ) :
+    HasWordOfLength n ((Registered.translation n)^k) k := by
+  induction k with
+  | zero => simpa only [pow_zero] using one_word n
+  | succ k ih =>
+    simpa only [pow_succ] using Registered.append_letter ih (Registered.translation_mem n)
+
+private theorem translation_period (n : ℕ) : (Registered.translation n)^n = 1 := by
+  have hm : ModularGroup.T ^ (n : ℤ) ∈ CongruenceSubgroup.Gamma n := by
+    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (n : ℤ) (n : ℤ) (dvd_refl _)
+  have he := CongruenceSubgroup.Gamma_mem'.mp hm
+  simpa [Registered.translation] using he
+
+private theorem join_words {n a b : ℕ} {x y : SL(2, ZMod n)}
+    (p : HasWordOfLength n x a) (q : HasWordOfLength n y b) :
+    HasWordOfLength n (x*y) (a+b) := by
+  obtain ⟨u, hu, lu, pu⟩ := p
+  obtain ⟨v, hv, lv, pv⟩ := q
+  refine ⟨u++v, by simp [hu,hv], ?_, by simp [List.prod_append,pu,pv]⟩
+  intro z hz
+  rcases List.mem_append.mp hz with h | h
+  · exact lu z h
+  · exact lv z h
+
+/-- At odd level the n translations representing the identity supply
+an opposite-parity word for every reached matrix. -/
+theorem odd_opposite_exists {n : ℕ} (hn : Odd n) (x : Reached n) :
+    ∃ d, HasWordOfLength n x.val d ∧ d % 2 ≠ wordHeight n x % 2 := by
+  have turn : HasWordOfLength n 1 n := by
+    simpa only [translation_period] using translated_power_word n n
+  refine ⟨n + wordHeight n x, ?_, ?_⟩
+  · simpa only [one_mul] using join_words turn (Reachable.height_spec (HasWordOfLength n) x)
+  · obtain ⟨j, hj⟩ := hn
+    omega
+
+/-- An unconditional odd-level instance of the exact descent-cost formula
+with both minimum witnesses in the registered metric. -/
+theorem odd_registered_minimum {n : ℕ} (hn : Odd n) (x : Reached n) :
+    ∃ d k, HasWordOfLength n x.val d ∧ d % 2 ≠ wordHeight n x % 2 ∧
+      d = wordHeight n x + 1 + 2*k ∧
+      OppositeParity.Vertical (edge n) (wordHeight n) x k ∧
+      (∀ e, HasWordOfLength n x.val e → e % 2 ≠ wordHeight n x % 2 → d ≤ e) ∧
+      ∀ j, OppositeParity.Vertical (edge n) (wordHeight n) x j → k ≤ j := by
+  classical
+  have existsWord := odd_opposite_exists hn x
+  let d := Nat.find existsWord
+  have pd : HasWordOfLength n x.val d ∧ d % 2 ≠ wordHeight n x % 2 := Nat.find_spec existsWord
+  have least (e) (w : HasWordOfLength n x.val e) (par : e % 2 ≠ wordHeight n x % 2) :
+      d ≤ e := Nat.find_min' existsWord ⟨w,par⟩
+  obtain ⟨k, cert, value, minCost⟩ := registered_vertical_minimum x pd.1 pd.2 least
+  exact ⟨d,k,pd.1,pd.2,value,cert,least,minCost⟩
+
+#print axioms odd_opposite_exists
+#print axioms odd_registered_minimum
 
 end MO515077.RegisteredParityCost
