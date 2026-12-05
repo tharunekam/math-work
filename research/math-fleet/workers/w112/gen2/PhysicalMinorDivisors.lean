@@ -89,4 +89,54 @@ theorem ambient_unit_of_exceptional_divisor {m n p : ℕ} {X : Family m}
   by_contra no
   exact h (bad k (fun he => no (Or.inl he)) (fun he => no (Or.inr he)))
 
+theorem board_extension_iff_ambient {m n p : ℕ} {X : Family m} (dim : m = n+(p+1)+2)
+    (hn : 0 < n) (a : Fin m) (cx : IsComplex X) (dx : HasDim X n)
+    (vx : ∀ v : Fin m, {v} ∈ X) :
+    (∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ s : Face m, s.card=n → s ∈ Y) ↔ HasAmbientUnit a X p := by
+  rw [W112.RegisteredPhysicalCriterion.extension_iff_projected_rows dim hn cx dx vx a,
+    ←board_unit_iff dim dx a]
+  constructor
+  · rintro ⟨T,b⟩
+    have h := (basis_iff_bijective a (registered T.val) p).mp b
+    have onto : Function.Bijective (matrix a (registered T.val) p).mulVec := by
+      have eq := funext (matrix_mulVec a (registered T.val) p)
+      rwa [eq]
+    obtain ⟨e,det⟩ := (W112.UnimodularPhysicalSelection.bijective_iff_unit_ordering _).mp onto
+    exact ⟨T,e,det⟩
+  · rintro ⟨T,e,det⟩
+    have h := (W112.UnimodularPhysicalSelection.bijective_iff_unit_ordering
+      (matrix a (registered T.val) p)).mpr ⟨e,det⟩
+    rw [funext (matrix_mulVec a (registered T.val) p)] at h
+    exact ⟨T,(basis_iff_bijective a (registered T.val) p).mpr h⟩
+
+theorem every_prime_has_physical_basis {m n p : ℕ} {X : Family m}
+    (dim : m = n+(p+1)+2) (a : Fin m) (cx : IsComplex X) (dx : HasDim X n)
+    (vx : ∀ v : Fin m, {v} ∈ X) (ax : Acyclic X) (q : ℕ) (hq : Nat.Prime q) :
+    ∃ k : Ridge a p ↪ Chamber (fullDual X) p,
+      ¬ (q : ℤ) ∣ ((matrix a (fullDual X) p).submatrix id k).det := by
+  apply minor_avoiding_divisor _ (ambient_matrix_surjective dim a cx dx vx ax)
+  intro h
+  have nd : q ∣ 1 := by exact_mod_cast h
+  have le := Nat.le_of_dvd (by decide : 0 < 1) nd
+  have ll := hq.two_le
+  omega
+
+/-- In particular, a uniform bound of two on the absolute values of the
+full physical minors gives an integral registered extension, including all
+of its prescribed original faces. -/
+theorem extension_of_small_minors {m n p : ℕ} {X : Family m} (dim : m = n+(p+1)+2)
+    (hn : 0 < n) (a : Fin m) (cx : IsComplex X) (dx : HasDim X n)
+    (vx : ∀ v : Fin m, {v} ∈ X) (ax : Acyclic X)
+    (bound : ∀ k : Ridge a p ↪ Chamber (fullDual X) p,
+      -2 ≤ ((matrix a (fullDual X) p).submatrix id k).det ∧
+        ((matrix a (fullDual X) p).submatrix id k).det ≤ 2) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ s : Face m, s.card=n → s ∈ Y := by
+  apply (board_extension_iff_ambient dim hn a cx dx vx).mpr
+  apply ambient_unit_of_exceptional_divisor dim a cx dx vx ax 2 (by norm_num)
+  intro k pos neg
+  have h := bound k
+  omega
+
 end W112.PhysicalMinorDivisors
