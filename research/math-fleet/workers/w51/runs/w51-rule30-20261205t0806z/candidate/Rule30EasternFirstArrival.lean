@@ -108,4 +108,58 @@ theorem dyadic_agreement (d k r : ℕ) (hr : r ≤ k) :
   rw [actual_add]
   exact step_pow_two k (actual d) j hj
 
+private theorem has_mismatch (p : ℕ) (positive : 0 < p) :
+    ∃ r : ℕ, trace 0 r ≠ trace p r := by
+  obtain ⟨r, _, bad⟩ := distinct_sites 0 p positive
+  exact ⟨r, by simpa using bad⟩
+
+/-- Least differing age for two eastern first-arrival records at distance p. -/
+noncomputable def firstMismatch (p : ℕ) (positive : 0 < p) : ℕ :=
+  Nat.find (has_mismatch p positive)
+
+theorem firstMismatch_spec (p : ℕ) (positive : 0 < p) :
+    trace 0 (firstMismatch p positive) ≠ trace p (firstMismatch p positive) :=
+  Nat.find_spec (has_mismatch p positive)
+
+theorem firstMismatch_min (p : ℕ) (positive : 0 < p) (r : ℕ)
+    (earlier : r < firstMismatch p positive) : trace 0 r = trace p r := by
+  classical
+  exact not_not.mp (Nat.find_min (has_mismatch p positive) earlier)
+
+private theorem agree_after_two_flips {a b c : Bool} (ab : a ≠ b) (bc : b ≠ c) :
+    a = c := by
+  cases a <;> cases b <;> cases c <;> simp_all
+
+/-- The first bit that flips at displacement p flips back when that
+displacement is taken twice. The entire prefix through that bit returns. -/
+theorem agree_through_doubled (p k : ℕ) (early : ∀ r < k, trace 0 r = trace p r)
+    (bad : trace 0 k ≠ trace p k) :
+    ∀ r ≤ k, trace 0 r = trace (2*p) r := by
+  have add : p+p = 2*p := by omega
+  have second (r : ℕ) (hr : r < k) : trace p r = trace (2*p) r := by
+    have bit := (common_shift 0 p p r).mpr (fun i hi => early i (by omega)) r (Nat.le_refl _)
+    simpa only [Nat.zero_add, add] using bit
+  have flip : trace p k ≠ trace (2*p) k := by
+    intro same
+    have moved : ∀ r ≤ k, trace (0+p) r = trace (p+p) r := by
+      intro r hr
+      simp only [Nat.zero_add, add]
+      by_cases eq : r = k
+      · simpa [eq] using same
+      · exact second r (by omega)
+    exact bad ((common_shift 0 p p k).mp moved k (Nat.le_refl _))
+  intro r bound
+  by_cases eq : r = k
+  · subst r
+    exact agree_after_two_flips bad flip
+  · exact (early r (by omega)).trans (second r (by omega))
+
+/-- Doubling any eastern displacement strictly delays its first discrepancy. -/
+theorem firstMismatch_double_strict (p : ℕ) (positive : 0 < p) :
+    firstMismatch p positive < firstMismatch (2*p) (by omega) := by
+  have good := agree_through_doubled p (firstMismatch p positive)
+    (firstMismatch_min p positive) (firstMismatch_spec p positive)
+  by_contra! early
+  exact firstMismatch_spec (2*p) (by omega) (good _ early)
+
 end W51.EasternFirstArrival

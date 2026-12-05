@@ -42,6 +42,8 @@ def main():
         for d in range(farthest + 1 - (1 << k)):
             assert (readings[d] ^ readings[d + (1 << k)]) % (1 << (k+1)) == 0
             dyadic_count += 1
+    for gap in range(1, farthest//2+1):
+        assert first_by_gap[gap] < first_by_gap[2*gap]
     source = Path(__file__).with_name('Rule30EasternFirstArrival.lean')
     print(json.dumps({
         'source_sha256': sha256(source.read_bytes()).hexdigest(),
@@ -50,6 +52,7 @@ def main():
         'distinct_site_pairs': pair_count,
         'largest_first_mismatch_observed': max_first,
         'dyadic_prefix_comparisons': dyadic_count,
+        'strict_doublings_checked': farthest//2,
         'kernel_checked': False,
     }, indent=2))
 
