@@ -23,7 +23,7 @@ struct Profile {
             int i=tets.size();idx[r]=i;tets.push_back(r);maxdeg[i]=2+excess[r];excess_sum+=excess[r];}
         T=(5*f-excess_sum)/2;int bound=T-f-10;
         for(int v=0;v<9;++v){int e=0;for(int r:tets)if(r>>v&1)e+=excess[r];
-            maxdeg[126+v]=std::min(f-14,(2*bound+e)/4);
+            maxdeg[126+v]=(2*bound+e)/4;
             cap_sum+=maxdeg[126+v];}
         for(int v=0;v<9;++v)minvertex[v]=maxdeg[126+v]-(cap_sum-5*f);
         for(unsigned t=0;t<512;++t)if(std::popcount(t)==5){
@@ -56,15 +56,17 @@ struct Profile {
     }
 };
 int main(int argc,char**argv){
-    if(argc!=4)return 2;int f=std::atoi(argv[1]),profile=std::atoi(argv[2]),extra=std::atoi(argv[3]);
+    if(argc<4)return 2;int f=std::atoi(argv[1]),profile=std::atoi(argv[2]),extra=std::atoi(argv[3]);
     std::array<int,512> excess{};int U=(1<<6)-1;
-    if(profile==8){int A=3,B=60;
+    if(profile==0){
+        for(int i=3;i<argc;++i){int r=std::atoi(argv[i]);if(r<0||r>=512||std::popcount(unsigned(r))!=4)return 2;++excess[r];}
+    }else if(profile==8){int A=3,B=60;
         for(int r=0;r<=U;++r)if(std::popcount(unsigned(r))==4&&std::popcount(unsigned((U^r)&A))==1&&std::popcount(unsigned((U^r)&B))==1)excess[r]=1;
     }else if(profile>=11&&profile<=13){int k=profile-10;
         int P=31,Q=(1<<k)-1;for(int i=0;i<5-k;++i)Q|=1<<(5+i);
         for(int t:{P,Q})for(unsigned b=t;b;b&=b-1)++excess[t^(b&-b)];
     }else return 2;
-    if(extra){if(extra>=512||extra<=0||std::popcount(unsigned(extra))!=4)return 2;excess[extra]+=2;}
+    if(profile!=0 && extra){if(extra>=512||extra<=0||std::popcount(unsigned(extra))!=4)return 2;excess[extra]+=2;}
     Profile s;s.f=f;s.init(excess);s.search((W(1)<<126)-1);
     std::cerr<<f<<" "<<profile<<" "<<extra<<" "<<s.T<<" "<<s.nodes<<" "<<s.completed<<" "<<s.units<<" "<<s.deficient<<" "<<s.unresolved<<"\n";
 }
