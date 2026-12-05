@@ -36,7 +36,6 @@ theorem weighted_mobile_density_bound {n r k : ℕ} (K S : Finset (Finset (Fin n
   classical
   let hits (Y A : Finset (Fin n)) := (Y ∩ A).Nonempty
   let D := (K.erase X).filter (fun A => ¬ hits X A)
-  let M := (n - 1) / (r - 1) + (r - 1) * (r - 1)
   apply incidence_count S D hits (fun A => r * A.card)
   · intro Y hYS
     obtain ⟨hYE, xy⟩ := mobile Y hYS
@@ -78,7 +77,6 @@ theorem weighted_mobile_density_bound {n r k : ℕ} (K S : Finset (Finset (Fin n
       tauto
     have split := card_filter_add_card_filter_not (s := N) (p := hits X)
     rw [outside] at split
-    dsimp only [M]
     omega
   · intro A hA
     obtain ⟨_, misses⟩ := mem_filter.mp hA
