@@ -95,19 +95,26 @@ def main():
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--shards", type=int, default=16)
     parser.add_argument("--budget", type=int, default=4000000)
+    parser.add_argument("--start-shard", type=int, default=0)
+    parser.add_argument("--end-shard", type=int)
     args = parser.parse_args()
     if min(args.workers, args.shards, args.budget) < 1:
         parser.error("workers, shards, and budget must be positive")
+    end = args.shards if args.end_shard is None else args.end_shard
+    if not 0 <= args.start_shard < end <= args.shards:
+        parser.error("expected a nonempty shard interval within the declared partition")
     inv = json.loads(args.inventory.read_text())
     if not (min(inv["labels"]) + 1 < sorted(inv["labels"])[1] and max(inv["labels"]) + 1 < inv["side"]):
         raise ValueError("smallest tile boundary lemma does not apply")
     args.results.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         jobs = [pool.submit(run_shard, i, args.shards, args.executable.resolve(), inv, args.results, args.budget)
-                for i in range(args.shards)]
+                for i in range(args.start_shard, end)]
         records = [future.result() for future in jobs]
     summary = {"side":inv["side"],"labels":inv["labels"],"total_shards":args.shards,
-               "status":"witness" if any(r["status"] == "witness" for r in records) else "excluded",
+               "range":[args.start_shard, end],
+               "status":"witness" if any(r["status"] == "witness" for r in records) else
+                        "excluded" if len(records) == args.shards else "range_excluded",
                "rows_exhausted":sum(r["rows_exhausted"] for r in records),
                "rows_with_smallest_ruled_out":first_rows(inv["labels"],inv["side"],None) -
                                               first_rows(inv["labels"],inv["side"],min(inv["labels"])),
