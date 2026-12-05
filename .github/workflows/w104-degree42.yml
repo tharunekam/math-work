@@ -1,0 +1,73 @@
+name: W104 degree-42 exhaustive census
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree42.yml'
+      - 'research/math-fleet/workers/w104/runs/degree42/hosted.py'
+permissions:
+  contents: read
+env:
+  DRIVER: research/math-fleet/workers/w104/runs/degree42/hosted.py
+jobs:
+  base:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - run: python3 "$DRIVER" base "$RUNNER_TEMP/bases"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: degree42-bases
+          path: ${{ runner.temp }}/bases/base*.csv
+  sweep:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: degree42-bases
+          path: ${{ runner.temp }}/bases
+      - run: python3 "$DRIVER" sweep "$RUNNER_TEMP/sweep" --inputs "$RUNNER_TEMP/bases" --index ${{ matrix.index }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: degree42-part-${{ matrix.index }}
+          path: |
+            ${{ runner.temp }}/sweep/*.csv
+            ${{ runner.temp }}/sweep/*.log
+            ${{ runner.temp }}/sweep/*.json
+  finish:
+    needs: sweep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: ${{ runner.temp }}/parts
+          pattern: degree42-*
+      - run: python3 "$DRIVER" finish "$RUNNER_TEMP/final" --inputs "$RUNNER_TEMP/parts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: degree42-final
+          path: |
+            ${{ runner.temp }}/final/*.csv
+            ${{ runner.temp }}/final/*.tsv
+            ${{ runner.temp }}/final/*.json

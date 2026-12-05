@@ -68,6 +68,7 @@ def main():
     dest.mkdir(exist_ok=True,parents=True)
     specs={s:allowed_residues(args.m,s,args.projection) for s in good(args.base)}
     counts=Counter()
+    last_residue = {}
     digest=hashlib.sha256()
     low=args.low_bits
     argv=[str(Path(args.sieve).resolve()),str(args.m),low,str(args.base)]
@@ -100,6 +101,8 @@ def main():
             modulus,allowed,_=specs[s]
             assert r%modulus in allowed and 1<=r<=1<<(args.m-1)
             assert gcd(r,(1<<args.m)+1)==1
+            assert r > last_residue.get(s, 0), (s, r, "repeated or unordered torus residue")
+            last_residue[s] = r
             counts[s]+=1
             if result==b'survives':
                 survivors.write(row)
