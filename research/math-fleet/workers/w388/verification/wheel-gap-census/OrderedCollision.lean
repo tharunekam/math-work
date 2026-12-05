@@ -2,7 +2,7 @@ prelude
 import Init.Omega
 import Init.Data.Nat.Coprime
 import Init.Data.List.Nat.Prod
-import Init.Data.List.Range
+import Init.Data.List.Nat.Range
 import Init.Data.List.Lemmas
 
 namespace Wheel71
