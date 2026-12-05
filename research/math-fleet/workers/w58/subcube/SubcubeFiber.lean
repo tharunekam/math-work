@@ -23,6 +23,7 @@ noncomputable def active (r : I → Row I) (x : Finset I) : Finset I := by
   classical
   exact Finset.univ.filter fun i => (r i).Holds x
 
+omit [DecidableEq I] in
 @[simp] theorem mem_active (r : I → Row I) (x : Finset I) (i : I) :
     i ∈ active r x ↔ (r i).Holds x := by
   classical
@@ -42,6 +43,7 @@ noncomputable def fiber (r : I → Row I) (y : Finset I) : Finset (Finset I) := 
   classical
   simp [fiber]
 
+omit [Fintype I] in
 theorem Row.holds_toggle {r : Row I} {i : I} {x : Finset I}
     (hfree : r.FreeAt i) (hx : r.Holds x) : r.Holds (x ∆ {i}) := by
   refine ⟨hx.1, ?_, ?_⟩
@@ -52,6 +54,7 @@ theorem Row.holds_toggle {r : Row I} {i : I} {x : Finset I}
     have hki : k ≠ i := by rintro rfl; exact hfree.2 hk
     simpa [Finset.mem_symmDiff, hki] using hx.2.2 k hk
 
+omit [DecidableEq I] [Fintype I] in
 /-- If two satisfying vertices disagree on a bit, no literal fixes it. -/
 private theorem free_of_disagreement {r : Row I} {x z : Finset I} {k : I}
     (hx : r.Holds x) (hz : r.Holds z) (h : k ∈ x ↔ k ∉ z) : r.FreeAt k := by
@@ -61,10 +64,12 @@ private theorem free_of_disagreement {r : Row I} {x z : Finset I} {k : I}
   · intro hk
     exact hx.2.2 k hk (h.mpr (hz.2.2 k hk))
 
+omit [Fintype I] in
 private theorem different_toggles {y B C : Finset I} {k : I} (hb : k ∈ B) (hc : k ∉ C) :
     k ∈ y ∆ B ↔ k ∉ y ∆ C := by
   by_cases h : k ∈ y <;> simp [Finset.mem_symmDiff, h, hb, hc]
 
+omit [Fintype I] in
 private theorem trace_mem {P B T : Finset I} {k : I} (hk : k ∈ P) (h : P ∩ B = T) :
     k ∈ B ↔ k ∈ T := by
   calc
