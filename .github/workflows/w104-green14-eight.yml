@@ -1,4 +1,4 @@
-name: W104 Green14 eight original residuals in the Lean kernel
+name: W104 Green14 remaining archive residuals in independent Lean modules
 on:
   push:
     branches: [research/math-fleet/w104]
@@ -10,6 +10,10 @@ permissions:
 jobs:
   kernel:
     if: github.repository == 'tharunekam/math-work'
+    strategy:
+      fail-fast: false
+      matrix:
+        residual: [1047, 1051, 122, 1343]
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -53,18 +57,18 @@ jobs:
           python3 "$packet/core_replay.py" --lean "$LEAN_BIN" --build build --w04 "$prior/kernel-stage2-20261203T1445" \
             BitWindowSound LaneGeometry PropagationSound LaneIteration BranchCover PackedCover PinnedStart StagedSweep StripeCover
           cp "$packet/experiments/SplitPins.lean" build/
-      - name: Verify all eight concrete original residuals
+      - name: Verify one complete original residual in bounded Lean modules
         timeout-minutes: 70
         shell: bash
         run: |
           set -euo pipefail
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/green14-p118"
-          python3 "$packet/experiments/chunks/check_archive.py" build inputs "$LEAN_BIN"
+          python3 "$packet/experiments/chunks/check_archive.py" build inputs "$LEAN_BIN" "${{ matrix.residual }}"
       - name: Preserve complete kernel results and exact input sources
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: green14-eight-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          name: green14-archive-${{ matrix.residual }}-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             build/*.lean
             build/*.json

@@ -114,10 +114,32 @@ def check(name,info):
     if proc.returncode or "sorryAx" in log:
         raise SystemExit(1)
 
+def check_groups(name, info):
+    from group_modules import check as modular_check
+    started = time.monotonic()
+    try:
+        report = modular_check(build / (name + ".lean"), build, Path(lean), 1400)
+    except (OSError, RuntimeError, ValueError) as error:
+        info.update({"module": name, "exit": 1, "diagnostic": str(error)})
+        (build / (name + ".json")).write_text(json.dumps(info, indent=2) + "\n")
+        return False
+    final = report["checked_modules"][-1]
+    if "depends on axioms" not in final["output"]:
+        raise ValueError("joint root produced no axiom report")
+    info.update({"module": name, "exit": 0, "elapsed_seconds": round(time.monotonic() - started, 3),
+                 "checked_modules": len(report["checked_modules"]), "diagnostic": final["output"]})
+    (build / (name + ".json")).write_text(json.dumps(info, indent=2) + "\n")
+    print(json.dumps(info), flush=True)
+    return True
+
+
 version = subprocess.check_output([lean,"--version"],text=True).strip()
 if "4.33.1" not in version or "819816b2" not in version:
     raise ValueError("pinned version required")
 check("SplitPins",{"version":version})
 records=json.loads((original/"compact-traces.json").read_text())["leaves"]
-for case in [1146,731,498,1152,1047,1051,122,1343]:
-    check(*make_module(case,records[str(case)]))
+results = []
+for case in [int(v) for v in sys.argv[4:]] or [1146,731,498,1152,1047,1051,122,1343]:
+    results.append(check_groups(*make_module(case,records[str(case)])))
+if not all(results):
+    raise SystemExit(1)
