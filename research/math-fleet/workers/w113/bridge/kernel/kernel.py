@@ -24,6 +24,14 @@ FORMAL_PIN='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 MATHLIB='0df444a360eaa60ab8c11dca51a86af692955474'
 ROOT='OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H1_R1'
 LANES=8
+NEGATIVE_NS='W113Vega13.C00Subtree2'
+NEGATIVE_WRAPPER='H1Cell00SevenVertices'
+NEGATIVE_TARGET='W113Vega13.OriginalSevenVertexHalf.sparse_of_seven_le'
+NEGATIVE_TYPE='''∀ (w : W113Vega13.Vertex → ℝ), W113Vega13.Admissible w →
+  W113Vega13.InStrongCell (W113Vega13.OuterForms.bits 0) w →
+  w (.inl 2) + w (.inl 3) + w (.inr 0) + w (.inr 2) +
+    w (.inr 3) + w (.inr 5) + w (.inr 6) ≤ 1 / 2 → W113Vega13.SparseHalf w'''
+
 
 def digest(p):
     h=hashlib.sha256()
@@ -87,6 +95,17 @@ def setup():
     compile_one('H1Bridge');compile_one(manifest['context'])
     probe=max(manifest['modules'],key=lambda n:manifest['modules'][n]['bytes'])
     compile_one(probe,trace=True);write(SH/'probe.json',{'name':probe})
+    if request['namespace']==NEGATIVE_NS:
+        wrapper=bridge/(NEGATIVE_WRAPPER+'.lean')
+        assert digest(wrapper)==request['wrapper_sha256']
+        shutil.copyfile(wrapper,FORMAL/wrapper.name)
+        imports=(FORMAL/'H1KernelWrapperImports.lean')
+        imports.write_text('import Mathlib.Algebra.BigOperators.Fin\n')
+        (SH/'trace.txt').rename(SH/'proof-trace.txt')
+        compile_one('H1KernelWrapperImports',trace=True)
+        with (SH/'trace.txt').open('ab') as dst, (SH/'proof-trace.txt').open('rb') as src:
+            shutil.copyfileobj(src,dst)
+        (SH/'proof-trace.txt').unlink()
     paths=set()
     for line in (SH/'trace.txt').open(errors='replace'):
         match=re.search(r' = [0-9]+<(/[^<>]+)>\s*$',line)
@@ -145,6 +164,34 @@ def leaf(lane):
     write(RECEIPTS/f'lane{lane}.json',{'github_sha':os.environ['GITHUB_SHA'],'lane':lane,'modules':names})
     nameset.append((RECEIPTS/f'lane{lane}.json').relative_to(WS))
     subprocess.run(['tar','-I','zstd -T2 -3','-cf',f'kernel-lane-{lane}.tar.zst',*map(str,nameset)],cwd=WS,check=True)
+def export_region(man,req,verdict):
+    names=['H1Bridge',man['context'],*sorted(man['modules']),man['entry']]
+    if man['namespace']==NEGATIVE_NS:names.append(NEGATIVE_WRAPPER)
+    files={}
+    for name in names:
+        receipt=read(RECEIPTS/(name+'.json'))
+        expected=man['file_sha256'].get(name+'.lean')
+        if name=='H1Bridge':expected=req['bridge_sha256']
+        if name==NEGATIVE_WRAPPER:expected=req['wrapper_sha256']
+        assert expected and receipt['exit']==0 and receipt['source_sha256']==expected
+        assert name+'.olean' in receipt['outputs']
+        for file,sha in receipt['outputs'].items():
+            assert file not in files and Path(file).name==file
+            assert digest(FORMAL/file)==sha
+            files[file]=sha
+    ident=man['namespace'].rsplit('.',1)[1]
+    assert re.fullmatch(r'C[0-9]{2}(?:Subtree[0-9]+)?',ident)
+    archive=RECEIPTS/('W113Vega13-'+ident+'-olean.tar.zst')
+    subprocess.run(['tar','--sort=name','--mtime=@0','--owner=0','--group=0',
+                    '-I','zstd -T2 -4','-cf',str(archive),'-C',str(FORMAL),*sorted(files)],check=True)
+    entry={'namespace':man['namespace'],'theorem':verdict['target'],'lean':verdict['runtime']['lean'],
+           'formal':FORMAL_PIN,'mathlib':MATHLIB,'upstream':ORIGIN,'github_sha':verdict['runtime']['github_sha'],
+           'source_archive_sha256':req['archive_sha256'],'source_sha256':man['original_sha256'],
+           'module_sources':{name:read(RECEIPTS/(name+'.json'))['source_sha256'] for name in names},
+           'file_sha256':files,'archive':archive.name,'sha256':digest(archive),'bytes':archive.stat().st_size}
+    write(RECEIPTS/('W113Vega13-'+ident+'-olean.json'),entry)
+    return {'name':archive.name,'sha256':entry['sha256'],'bytes':entry['bytes'],'modules':len(names)}
+
 def join():
     man=read(STAGE/'manifest.json');req=read(SH/'request.json');allnames=[]
     for lane,names in enumerate(division(man)):
@@ -153,16 +200,28 @@ def join():
     for n in allnames:
         r=read(RECEIPTS/(n+'.json'));assert r['exit']==0 and r['source_sha256']==man['file_sha256'][n+'.lean']
         assert r['outputs'] and all(digest(FORMAL/f)==sha for f,sha in r['outputs'].items())
-    e=man['entry'];compile_one(e);target=man['namespace']+'.solved';code=int(man['namespace'].rsplit('.C',1)[1])
-    smoke=FORMAL/'H1KernelTarget.lean';smoke.write_text(f'import {e}\nexample : W113Vega13.ChildRouter.SolvesCell {code} := {target}\n#print axioms {target}\n')
+    e=man['entry'];compile_one(e)
+    if man['namespace']==NEGATIVE_NS:
+        assert digest(FORMAL/(NEGATIVE_WRAPPER+'.lean'))==req['wrapper_sha256']
+        compile_one(NEGATIVE_WRAPPER)
+        module,target,target_type=NEGATIVE_WRAPPER,NEGATIVE_TARGET,NEGATIVE_TYPE
+    else:
+        code=int(man['namespace'].rsplit('.C',1)[1])
+        module,target,target_type=e,man['namespace']+'.solved',f'W113Vega13.ChildRouter.SolvesCell {code}'
+    smoke=FORMAL/'H1KernelTarget.lean'
+    smoke.write_text(f'import {module}\nexample : {target_type} := {target}\n#print axioms {target}\n')
     compile_one('H1KernelTarget');log=(RECEIPTS/'H1KernelTarget.log').read_text()
     match=re.search(re.escape(target)+r"""'? depends on axioms:\s*\[([^\]]*)\]""",log,re.S)
     if match:
         ax=sorted(x.strip() for x in match[1].split(',') if x.strip());assert set(ax)<={'propext','Classical.choice','Quot.sound'}
     else:assert target in log and 'does not depend on any axioms' in log;ax=[]
-    result={'target':target,'type':f'W113Vega13.ChildRouter.SolvesCell {code}','axioms':ax,'verified':True,'runtime':read(SH/'runtime.json'),
+    result={'target':target,'type':target_type,'axioms':ax,'verified':True,'runtime':read(SH/'runtime.json'),
             'archive':req['archive_sha256'],'source':man['original_sha256'],'leaves':man['leaves'],'policies':req['policies'],
             'independent_modules':man['leaf_modules'],'module_seconds':sum(read(RECEIPTS/(n+'.json'))['seconds'] for n in allnames)}
+    if man['namespace']==NEGATIVE_NS:
+        result['wrapper_sha256']=req['wrapper_sha256']
+        result['wire_target']=NEGATIVE_NS+'.solve0'
+    result['regional_olean_export']=export_region(man,req,result)
     write(RECEIPTS/'verdict.json',result);print(json.dumps(result),flush=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('phase',choices=('prepare','leaf','join'));ap.add_argument('--lane',type=int);a=ap.parse_args()
