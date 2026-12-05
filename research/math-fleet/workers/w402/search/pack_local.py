@@ -29,7 +29,11 @@ def render(data,payload):
                 f"  decodeLocalCell {bound} i text", "", "private def db (i : ℕ) : SearchRow := (entry i).1",
                 "private def witness (i j : ℕ) : LocalWitness := (entry i).2[j]?.getD (.ordinary .none)",
                 f"private def guard (i j k : ℕ) (E : EdgeList) : Bool := localOK {d} k E (witness i j)",
-                "", JOIN, ""])
+                "", JOIN, "",
+                f"private abbrev Good (i : ℕ) := guardedRowValid db guard {bound} i = true",
+                "private abbrev Segment (offset length : ℕ) := ∀ j : Fin length, Good (offset+j.val)",
+                "private theorem append {a l r : ℕ} (hl : Segment a l) (hr : Segment (a+l) r) : Segment a (l+r) :=",
+                "  join (P := Good) (offset := a) (left := l) (right := r) hl hr", ""])
     counter = 0
 
     def verify(lo, hi):
@@ -42,10 +46,8 @@ def render(data,payload):
         else:
             mid = (lo + hi) // 2
             left, right = verify(lo, mid), verify(mid, hi)
-            value = (f"join (P := fun i => guardedRowValid db guard {bound} i = true) "
-                     f"(offset := {lo}) (left := {mid-lo}) (right := {hi-mid}) {left} {right}")
-        out.extend([f"private theorem {name} : ∀ j : Fin {hi-lo}, "
-                    f"guardedRowValid db guard {bound} ({lo}+j.val) = true :=", "  " + value, ""])
+            value = f"append {left} {right}"
+        out.extend([f"private theorem {name} : Segment {lo} {hi-lo} :=", "  " + value, ""])
         return name
 
     checked = verify(0, len(rows))
