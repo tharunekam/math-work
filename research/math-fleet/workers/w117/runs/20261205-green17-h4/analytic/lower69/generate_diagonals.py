@@ -17,7 +17,8 @@ def gen(p,hints):
  assert needed<=fixed.keys() and kept[-1][1]==0
  v=lambda l:'v'+str(abs(l))
  m='diagonal_'+'_'.join(str(a)+'_'+str(b) for a,b in p);s=f'theorem {m} (f : Nat → Bool) (m : Green17Tight139.Original278 f)'
- for side,(pos,u) in enumerate(p):s+=f' (p{side} : Pattern f {pos} {u})'
+ label=lambda side: ('p' if any(fixed[l][0]==side for l in needed) else '_p')+str(side)
+ for side,(pos,u) in enumerate(p):s+=f' ({label(side)} : Pattern f {pos} {u})'
  s+=' : False := by\n'
  for l in sorted(needed,key=abs):
   side,i=fixed[l];bit='true' if l>0 else 'false'

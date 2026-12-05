@@ -36,7 +36,41 @@ theorem no_blue (f : Nat → Bool) (m : Original278 f) (a d : Nat) (pos : 0<d) (
     (h16 : f (a+16*d)=false) : False := by
   obtain ⟨t,lt,red⟩ := m.hit a d pos fit
   have domain : t=0 ∨ t=1 ∨ t=2 ∨ t=3 ∨ t=4 ∨ t=5 ∨ t=6 ∨ t=7 ∨ t=8 ∨ t=9 ∨ t=10 ∨ t=11 ∨ t=12 ∨ t=13 ∨ t=14 ∨ t=15 ∨ t=16 := by omega
-  rcases domain with e|e|e|e|e|e|e|e|e|e|e|e|e|e|e|e|e <;> subst t <;> contradiction
+  rcases domain with e|e|e|e|e|e|e|e|e|e|e|e|e|e|e|e|e <;> subst t
+  · rw [h0] at red
+    contradiction
+  · rw [h1] at red
+    contradiction
+  · rw [h2] at red
+    contradiction
+  · rw [h3] at red
+    contradiction
+  · rw [h4] at red
+    contradiction
+  · rw [h5] at red
+    contradiction
+  · rw [h6] at red
+    contradiction
+  · rw [h7] at red
+    contradiction
+  · rw [h8] at red
+    contradiction
+  · rw [h9] at red
+    contradiction
+  · rw [h10] at red
+    contradiction
+  · rw [h11] at red
+    contradiction
+  · rw [h12] at red
+    contradiction
+  · rw [h13] at red
+    contradiction
+  · rw [h14] at red
+    contradiction
+  · rw [h15] at red
+    contradiction
+  · rw [h16] at red
+    contradiction
 
 #print axioms no_blue
 end Green17Four69

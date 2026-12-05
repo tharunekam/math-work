@@ -94,7 +94,7 @@ jobs:
           cp "$code/lower69/propagate.py" "$RUNNER_TEMP/prop69/propagate.py"
           python3 -I "$RUNNER_TEMP/prop69/propagate.py"
           python3 -I "$code/lower69/generate_diagonals.py" . "$RUNNER_TEMP/prop69"
-          printf '%s  %s\n' 09b4b95a852dde8775d15299ea232a5cdaa1afc1626cf578dca86b1ca91b7e1b "$code/lower69/complete-69-joined-sources.tar.xz" | sha256sum -c -
+          printf '%s  %s\n' a6d2b57fa312abaac016f65ee181ea64a8dd98eb90125192574006d15eb24284 "$code/lower69/complete-69-joined-sources.tar.xz" | sha256sum -c -
           tar -xJf "$code/lower69/complete-69-joined-sources.tar.xz" -C "$RUNNER_TEMP/immutable69"
           for f in "$RUNNER_TEMP/immutable69/"*; do cmp "$f" "$(basename "$f")"; done
           cp four69-manifest.json diagonal-sources.json "$root/results/"
